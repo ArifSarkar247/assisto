@@ -167,6 +167,7 @@ class CallNetPolicy {
   int rung;
   int _downRun = 0, _upRun = 0, _sinceUp = 1 << 20, _samples = 0;
   int _upWait = rungUpAfter;
+  int _probedRung = -1; // the rung the last up-step went to
 
   /// smoothed available send bitrate (kbit/s, EMA) — the next call's
   /// capture decision reads it (CallVideoProfile.lastUplinkKbps).
@@ -276,8 +277,9 @@ class CallNetPolicy {
       if (++_downRun >= rungDownAfter) {
         rung = cur + 1;
         _downRun = 0;
-        // a probe that failed quickly: wait twice as long next time
-        if (_sinceUp <= 10) {
+        // a probe that failed quickly (the rung it went to could not hold):
+        // wait twice as long next time
+        if (_sinceUp <= 10 && cur == _probedRung) {
           _upWait = (_upWait * 2).clamp(rungUpAfter, maxRungUpAfter);
         }
       }
@@ -287,6 +289,7 @@ class CallNetPolicy {
     if (cur > _topRung && e >= ladder[cur].maxBps / 1000 * 0.9) {
       if (++_upRun >= _upWait) {
         rung = cur - 1;
+        _probedRung = rung;
         _upRun = 0;
         _sinceUp = 0;
       }

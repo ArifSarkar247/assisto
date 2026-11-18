@@ -103,8 +103,10 @@ void main() {
       expect(p.plan.videoScaleDown, closeTo(2.25, 0.001));
       expect(p.plan.videoMaxFps, 20);
       // uplink back: probes up one rung at a time
-      expect(feedUntil(p, 2500, 6, 1), isNotNull);
-      expect(feedUntil(p, 2500, 6, 0), isNotNull);
+      // the 720p climb fell back within 10 samples: its next probe waits
+      // twice as long (6 samples), a real drop below it does not count
+      expect(feedUntil(p, 2500, 10, 1), isNotNull);
+      expect(feedUntil(p, 2500, 12, 0), isNotNull);
       expect(p.targetHeight, 720);
       expect(p.uplinkKbps, greaterThan(1500));
     });
