@@ -38,6 +38,7 @@ import 'package:assisto/screens/lp2/lp_vocab.dart'; // lpapp
 import 'fake_account_security.dart'; // recovery
 import 'package:assisto/screens/account_security_screen.dart'; // recovery
 import 'package:assisto/screens/account_recovery_screens.dart'; // recovery
+import 'package:assisto/screens/lost_phone_check_screen.dart'; // gap-recovery
 import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson; // sjalarm, train-app
 import 'p2_shots.dart'; // p2-money
 import 'p5_shots.dart'; // p5-growth
@@ -51,6 +52,7 @@ import 'bubbles2_shots.dart'; // bubbles2
 import 'at100_shots.dart'; // at100
 import 'city_shots.dart'; // cityapp
 import 'city_map_shots.dart'; // mapapp
+import 'gap_nearby_shots.dart'; // gap-nearby
 import 'aivoice_shots.dart'; // aivoice
 import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
@@ -410,6 +412,7 @@ import 'mktengine_shots.dart'; // mktengine Marketing Engine
 import 'bizai_shots.dart'; // bizai
 import 'bizai2_shots.dart'; // bizai2
 import 'p4_world_shots.dart'; // p4-world
+import 'homefeed_shots.dart'; // homefeed
 import 'p3farm_shots.dart'; // p3farm
 import 'c2_calls_shots.dart'; // c2-calls
 import 'b1_calls_shots.dart'; // b1-calls
@@ -913,6 +916,8 @@ Map<String, GallerySpec> gallerySpecs() {
     'recov_support_form': (build: (_) => SupportRecoveryScreen(backend: FakeAccountSecurity(), otpBackend: FakeOtpBackend(), store: MemoryRefStore()), mode: FakeMode.data, full: true),
     'recov_support_status': (build: (_) => SupportRecoveryScreen(backend: FakeAccountSecurity(), otpBackend: FakeOtpBackend(), store: MemoryRefStore({'ref': 'AB12CD34', 'secret': 's', 'contact': '01611000004'})), mode: FakeMode.data, full: true),
     // ---- /recovery ----
+    // gap-recovery: "Is your old phone lost?" right after a code sign-in
+    'recov_lost_check': (build: (_) => LostPhoneCheckScreen(backend: FakeAccountSecurity(), others: FakeAccountSecurity.sample().devices.where((d) => !d.current).toList()), mode: FakeMode.data, full: true),
     // emailrel: saved sign-in email bounces -> "please check your email address"
     'emailrel_bouncing': (build: (_) => EmailVerifyScreen(backend: FakeOtpBackend(emailEnabled: true, verifiedEmail: 'rahim@example.com', emailBouncing: true)), mode: FakeMode.data, full: true),
     // framebar: SMS off at launch -> honest email-code sign-in
@@ -1368,6 +1373,7 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in p1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     for (final e in g1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // g1-bizagent
     for (final e in p4WorldShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // p4-world
+    for (final e in homefeedShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // homefeed
     for (final e in p3farmShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // p3farm
     // ---- a1 Premium QA: screens that had no gallery shot ----
     'ai_chat': (build: (_) => const AiChatScreen(), mode: FakeMode.data, full: true),
@@ -1473,6 +1479,8 @@ Map<String, GallerySpec> gallerySpecs() {
     'cmn_consent_money': (build: (_) => const NotifConsentScreen(feature: 'money'), mode: FakeMode.data, full: true),
     'cmn_consent_call': (build: (_) => const NotifConsentScreen(feature: 'call'), mode: FakeMode.data, full: true),
     'cmn_review': (build: (_) { SharedPreferences.setMockInitialValues({'cm_consent_money_v1': 'x', 'cm_money_on': true}); NotifListenChannel.instance = FakeNotifBridge(queue: fakeMoneyQueue()); return const MoneyNotifReviewScreen(focusId: 1); }, mode: FakeMode.data, full: true),
+    // gap-callmoney: SMS + app of one payment = one card; unclear amount -> type it
+    'cmn_review_gaps': (build: (_) { SharedPreferences.setMockInitialValues({'cm_consent_money_v1': 'x', 'cm_money_on': true}); NotifListenChannel.instance = FakeNotifBridge(queue: fakeMoneyQueueGaps()); return const MoneyNotifReviewScreen(focusId: 11); }, mode: FakeMode.data, full: true),
     'cmn_review_empty': (build: (_) { SharedPreferences.setMockInitialValues({}); NotifListenChannel.instance = FakeNotifBridge(); return const MoneyNotifReviewScreen(); }, mode: FakeMode.empty, full: true),
     'cmn_callnote': (build: (_) => const Scaffold(body: CallNoteSheet(launch: NotifLaunch(kind: 'callnote', mode: 'type', source: 'sim'), offline: true)), mode: FakeMode.data, full: true),
     // ai-reply-notif: consent, per-app list (on / off / revoked + unlock), companion card preview
@@ -1581,6 +1589,7 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in at100Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // cityapp: City Service (route options, steps, metro guide, around me, live, women, offices)
     for (final e in cityShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    for (final e in gapNearbyShots.entries) e.key: (build: e.value, mode: FakeMode.fail, full: true), // gap-nearby
     for (final e in cityEmptyShots.entries) e.key: (build: e.value, mode: FakeMode.empty, full: true),
     // mapapp: City map (Badda, Motijheel, Mirpur routes, airport, Google view, trip card)
     for (final e in cityMapShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),

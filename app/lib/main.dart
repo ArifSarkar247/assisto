@@ -1,4 +1,5 @@
 import 'family_v3/family_entry.dart'; // fcscreen
+import 'diag/app_version.dart'; // min-build
 import 'messaging/bubble_card.dart' show maybeAskBubblesOnInstallDay; // bubbles2
 import 'audio/audio_route_service.dart' show AudioRouteService;
 import 'feature_flags.dart' show FeatureFlags; // feature-flags
@@ -75,6 +76,8 @@ import 'perf/low_data.dart' show LowDataMode; // faststart
 import 'perf/circle_warm.dart'; // faststart
 import 'invite/invite_link.dart'; // invite-join
 import 'invite/space_link.dart'; // channels: /ch/ + /cm/ links
+import 'halaladz/halaladz_link.dart'; // halaladz
+import 'halaladz/halaladz_screen.dart'; // halaladz
 import 'screens/messenger/communities_home_screen.dart' show SpaceLinkScreen; // channels
 import 'invite/invite_router.dart'; // invite-join
 import 'services/missing_nearby_sync.dart'; // missing
@@ -179,6 +182,9 @@ void main() {
       // own-device: load the hashed install id for the X-Device-Id header
       // (SharedPreferences only, never throws, not awaited).
       unawaited(DeviceId.get());
+      // min-build: full app version for the X-App-Version header (one
+      // guarded package-info read, never throws, not awaited)
+      unawaited(AppVersion.resolve());
       // perf2gb: cap the decoded-image cache on 2-3 GB phones (one guarded,
       // time-boxed device_info read, after the first frame; never throws).
       unawaited(LowRamTuning.apply());
@@ -352,6 +358,8 @@ class AssistoApp extends StatelessWidget {
               SpaceLink.route(s, (l) => SpaceLinkScreen(link: l)) ??
               PhoneCamLink.route(s) ?? // cctvphone: /pc/<code> pairing link
               ShopChatLink.route(s) ?? // bizai: /shop/<code> shop chat
+              HalalAdzDeepLink.route( // halaladz: assisto://link-halaladz?code=
+                  s, (code) => HalalAdzScreen(initialCode: code)) ??
               WebPhotoLink.route(
                   s, (token) => WebPhotoLinkScreen(token: token)),
         );
@@ -418,6 +426,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
           context,
           PlatformDispatcher.instance.defaultRouteName,
           (l) => SpaceLinkScreen(link: l));
+      // halaladz: cold-start assisto://link-halaladz?code=CODE
+      HalalAdzDeepLink.maybeOpenColdStart(
+          context,
+          PlatformDispatcher.instance.defaultRouteName,
+          (code) => HalalAdzScreen(initialCode: code),
+          loggedIn: context.read<AppState>().loggedIn);
     });
   }
 
@@ -558,6 +572,9 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       } catch (_) {}
     }
     if (state == AppLifecycleState.paused) {
+      try {
+        context.read<AppState>().reminderFresh.foreground = false; // proof-notif
+      } catch (_) {}
       PlayUpdate.onBackground(); // ota1: install a downloaded Play update
       JourneyHabits.onBackground(); // sjstart2: suggestions only while open
     }
@@ -571,7 +588,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       // remmeter: exact-alarm access may have changed in Settings; measure
       // how late the delivered reminders really were (local only).
       try {
-        context.read<AppState>().syncReminderAlarms();
+        final app = context.read<AppState>();
+        app.syncReminderAlarms();
+        // proof-notif: back in front -> fetch reminders made elsewhere
+        // meanwhile (throttled), so their phone alarms are set
+        app.reminderFresh.foreground = true;
+        app.refreshReminders();
         unawaited(ReminderAlarms.measure());
       } catch (_) {}
       _maybeNotifOpen(); // play-fgs
@@ -754,6 +776,18 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
         try {
           Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => SpaceLinkScreen(link: spaceLink)));
+        } catch (_) {}
+      });
+    }
+    // halaladz: a HalalAdz link code that arrived signed out.
+    final hzCode = HalalAdzDeepLink.pending;
+    if (hzCode != null) {
+      HalalAdzDeepLink.pending = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => HalalAdzScreen(initialCode: hzCode)));
         } catch (_) {}
       });
     }

@@ -14,12 +14,14 @@ import 'models.dart';
 import 'sync_repo.dart';
 import 'reminders/reminder_alarms.dart' show ReminderAlarms; // remmeter
 import 'reminders/reminder_actions.dart' show ReminderActions; // remnotes
+import 'reminders/reminder_freshness.dart'; // proof-notif
 import 'notifications.dart' show Notifications; // remnotes
 import 'background.dart';
 import 'push/push_service.dart';
 import 'security/secret_store.dart';
 import 'services/error_report.dart';
 import 'services/own_device_guard.dart'; // grab-guard
+import 'family_sos/sos_numbers_sync.dart'; // sos-numbers
 import 'crypto/e2e.dart';
 import 'crypto/key_service.dart';
 import 'crypto/identity_vault.dart';
@@ -27,6 +29,9 @@ import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
 import 'offline/offline_store.dart'; // offline1st
 import 'dart:io' show Platform; // offline1st
+import 'services/khata_offline.dart' show KhataOffline; // proof-ledger
+import 'services/cashbox_offline.dart' show CashboxOffline; // proof-ledger
+import 'screens/mess/mess_store.dart' show MessOutbox; // proof-ledger
 
 class AppState extends ChangeNotifier {
   ApiClient api = ApiClient(); // non-final so tests/previews can inject a fake
@@ -215,6 +220,18 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// proof-notif: the reminder list re-syncs while the app is open (push,
+  /// resume, every 10 min in front) so reminders made elsewhere get their
+  /// phone alarm without a restart. See reminder_freshness.dart.
+  late final ReminderFreshness reminderFresh =
+      ReminderFreshness(sync: () => reminders.sync());
+
+  /// Re-fetch the reminder list (throttled unless [force]). Never throws.
+  void refreshReminders({bool force = false}) {
+    if (!loggedIn) return;
+    unawaited(reminderFresh.kick(force: force));
+  }
+
   Future<bool> undoLast() async {
     final ok = await api.undo();
     if (ok) {
@@ -343,6 +360,12 @@ class AppState extends ChangeNotifier {
     loading = false;
     notifyListeners();
     unawaited(FeatureFlags.instance.refreshWith(api)); // feature-flags
+    // proof-ledger: money typed offline (khata, cashbox, mess) goes up by
+    // itself a few seconds after the app opens signed in — before, it waited
+    // until the owner happened to open that one screen again.
+    if (api.token != null && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      Timer(const Duration(seconds: 4), () => unawaited(_syncMoneyOutboxes()));
+    }
     // Tell us (once per launch) when local storage misbehaves on a device, so
     // a real root cause shows up in the server log instead of being swallowed.
     final pe = prefsError;
@@ -371,6 +394,9 @@ class AppState extends ChangeNotifier {
         // never holds the cold start. sync() never throws.
         unawaited(sync());
         _syncAll();
+        reminderFresh.startPeriodic(); // proof-notif
+        // sos-numbers (P0): the family's emergency numbers on this phone
+        unawaited(SosNumbersSync.sync(api));
         // Background poller must never block or crash startup.
         unawaited(Background.start());
       }
@@ -378,6 +404,7 @@ class AppState extends ChangeNotifier {
       if (isRevoked(e)) {
         await _clearSession();
       } else {
+        SosNumbersSync.noteOffline(); // sos-numbers
         online = false;
       }
     } finally {
@@ -437,7 +464,39 @@ class AppState extends ChangeNotifier {
       // back online: confirm the session (a revoked one signs out NOW) and
       // sync what waited.
       if (api.token != null) unawaited(_refreshSession());
+      unawaited(_syncMoneyOutboxes()); // proof-ledger
     });
+  }
+
+  /// proof-ledger: send what waited on the phone. Each outbox is
+  /// single-flight and idempotent on its client_id (the server books an id
+  /// at most once), so a call racing a screen's own sync is harmless. Reads
+  /// local prefs only when nothing is pending — no network at all.
+  bool _moneySyncing = false;
+  Future<void> _syncMoneyOutboxes() async {
+    if (_moneySyncing || api.token == null) return;
+    _moneySyncing = true;
+    try {
+      try {
+        if ((await KhataOffline.all()).any((o) => o.isPending)) await KhataOffline.sync(api);
+      } catch (e) {
+        reportNonFatal('money.sync.khata', e);
+      }
+      try {
+        if ((await CashboxOffline.all()).any((o) => o.isPending)) {
+          await CashboxOffline.sync(api);
+        }
+      } catch (e) {
+        reportNonFatal('money.sync.cashbox', e);
+      }
+      try {
+        if (await MessOutbox.pending() > 0) await MessOutbox.flush(api);
+      } catch (e) {
+        reportNonFatal('money.sync.mess', e);
+      }
+    } finally {
+      _moneySyncing = false;
+    }
   }
 
   /// bubbles (owner 2 Nov): the floating chat window's OWN engine needs only
@@ -517,11 +576,14 @@ class AppState extends ChangeNotifier {
     if (checkGrace) await _checkDeletionGrace();
     // feature-flags: this account's set (owner / tester preview included).
     unawaited(FeatureFlags.instance.refreshWith(api, force: true));
+    // sos-numbers (P0): SOS call / SMS has the family's numbers right away
+    unawaited(SosNumbersSync.sync(api));
     await _publishIdentityKey();
     await reconcileLanguage();
     unawaited(Background.start());
     await sync();
     _syncAll();
+    reminderFresh.startPeriodic(); // proof-notif
     notifyListeners();
   }
 
@@ -592,6 +654,8 @@ class AppState extends ChangeNotifier {
     FeatureFlags.instance.forgetUser(); // feature-flags
     notifyListeners();
     await _step('logout.token', SecretStore.instance.delete('token'));
+    // sos-numbers: the next account never texts this account's family
+    await _step('logout.sos_numbers', SosNumbersSync.clear());
     // offline1st: the cached profile + this account's offline copies go too
     await _step('logout.offline_me', CachedSession.clear());
     await _step('logout.offline', OfflineStore.instance.clearAccount(oldUid));

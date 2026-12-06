@@ -84,7 +84,11 @@ void registerAntiTheftNineFlows() {
         return ev != null;
       }, seconds: 60);
       final lat = (ev!['lat'] as num?)?.toDouble();
-      if (lat == null || (lat - atLat).abs() > 0.01) throw TestFailure('photo without location: $ev');
+      if (lat == null || (lat - atLat).abs() > 0.01) {
+        final st = await AtKit.state(f);
+        throw TestFailure('photo without location: $ev; engine loc: '
+            'enabled=${st['locEnabled']} perm=${st['locPermission']} fixAgeS=${st['fixAgeS']}');
+      }
       if (ev!['has_photo'] != true) throw TestFailure('event has no photo: $ev');
       final pushes = await f.net(() => AtKit.pushesToA(t0));
       final p = pushes.where((r) => '${(r['data'] as Map?)?['antitheft_kind']}' == 'intruder_photo').firstOrNull;
@@ -202,11 +206,19 @@ void registerAntiTheftNineFlows() {
         final r = await AtKit.inject(f, _snatch);
         if (r['fired'] != true) throw TestFailure('grab not detected: $r');
         Map? push;
-        await f.eventually('A got the grab push', () async {
-          final rows = await AtKit.pushesToA(t0);
-          push = rows.where((p) => '${(p['data'] as Map?)?['antitheft_kind']}' == 'snatch').firstOrNull;
-          return push != null;
-        }, seconds: 60);
+        try {
+          await f.eventually('A got the grab push', () async {
+            final rows = await AtKit.pushesToA(t0);
+            push = rows.where((p) => '${(p['data'] as Map?)?['antitheft_kind']}' == 'snatch').firstOrNull;
+            return push != null;
+          }, seconds: 60);
+        } catch (e) {
+          // diagnostics: what the server holds for B (owner view) + the engine
+          final evs = await f.net(() => AtKit.events(AtKit.b!));
+          final st = await AtKit.state(f);
+          throw TestFailure('$e; B snatch events: '
+              '${evs.where((x) => x['kind'] == 'snatch').take(2).toList()}; engine: $st');
+        }
         if (push!['high'] != true) throw TestFailure('grab push is not high priority: $push');
         final evs = await f.net(() => AtKit.events(AtKit.b!));
         final ev = evs.where((e) => e['kind'] == 'snatch').firstOrNull;

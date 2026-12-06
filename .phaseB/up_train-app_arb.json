@@ -250,9 +250,15 @@
     "@tr2PasteHint": {
       "description": "train-app (Train Tracker V2)"
     },
-    "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳4). Open the reply, tap Share, then Assisto — or copy it and paste here.",
+    "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳{cost}). Open the reply, tap Share, then Assisto — or copy it and paste here.",
     "@tr2PasteHow": {
-      "description": "train-app (Train Tracker V2)"
+      "description": "train-app (Train Tracker V2)",
+      "placeholders": {
+        "cost": {
+          "type": "String",
+          "description": "the railway SMS fee in the UI digits (train_paste_screen.dart kRailSmsFeeTaka)"
+        }
+      }
     },
     "tr2PasteHowTitle": "How to get the 16318 reply",
     "@tr2PasteHowTitle": {
@@ -401,7 +407,7 @@
     "tr2PasteBody": "১৬৩১৮-এর SMS উত্তর, বা ফেসবুক, টেলিগ্রাম বা হোয়াটসঅ্যাপ গ্রুপের পোস্ট এখানে পেস্ট করুন। আমরা ট্রেন, স্টেশন ও সময় খুঁজে নিই, আর অন্য তথ্যের সাথে মিলিয়ে তারপর সবার জন্য হালনাগাদ করি।",
     "tr2PasteButton": "১৬৩১৮-এর উত্তর বা গ্রুপের পোস্ট দিন",
     "tr2PasteHint": "লেখাটি এখানে পেস্ট করুন",
-    "tr2PasteHow": "আপনার SMS অ্যাপ থেকে TR আর ট্রেন নম্বর লিখে ১৬৩১৮-এ পাঠান (খরচ ৳৪)। উত্তরটি খুলে শেয়ার চাপুন, তারপর Assisto — অথবা কপি করে এখানে পেস্ট করুন।",
+    "tr2PasteHow": "আপনার SMS অ্যাপ থেকে TR আর ট্রেন নম্বর লিখে ১৬৩১৮-এ পাঠান (খরচ ৳{cost})। উত্তরটি খুলে শেয়ার চাপুন, তারপর Assisto — অথবা কপি করে এখানে পেস্ট করুন।",
     "tr2PasteHowTitle": "১৬৩১৮-এর উত্তর কীভাবে পাবেন",
     "tr2PasteNever": "Assisto নিজে থেকে কখনো আপনার SMS বা অন্য কোনো অ্যাপ পড়ে না — শুধু আপনি এখানে যা দেন।",
     "tr2PastePaste": "পেস্ট করুন",

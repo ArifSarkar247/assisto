@@ -26,9 +26,9 @@ on:
         type: boolean
         default: false
       group:
-        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e)"
+        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money)"
         type: choice
-        options: [e2e, offline, start+sjproof, start+atproof, start+atnine, start+atproof+atnine, start+atbattery]
+        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery]
         default: e2e
       api_level:
         description: "antitheft-nine: emulator Android API level (26 = Android 8, 33, 34 = Android 14). atnine/atbattery use the google_apis image (adb root for the FCM wake-up)"
@@ -73,6 +73,9 @@ jobs:
       E2E_TARGET: ${{ (contains(inputs.group || '', 'atnine') || contains(inputs.group || '', 'atbattery')) && 'google_apis' || 'default' }}
       E2E_CAMFRONT: ${{ contains(inputs.group || '', 'atnine') && 'emulated' || 'none' }}
       E2E_AT_COOLDOWN_MIN: ${{ contains(inputs.group || '', 'atnine') && '0' || '' }}
+      # gap-recovery: the recovery proof only — captured company email + its seed
+      E2E_FAKE_EMAIL: ${{ contains(inputs.group, 'recovery') && '1' || '' }}
+      E2E_EXTRA_SEED: ${{ contains(inputs.group, 'recovery') && 'seed_recovery' || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk (the emulator image needs ~8 GB)

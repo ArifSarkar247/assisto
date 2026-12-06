@@ -46,7 +46,10 @@ prep_device() {
   # (rightly) ignores a grab of a CHARGING phone -> every anti-theft run
   # starts unplugged, like a phone in a pocket / on a shop counter.
   case ",${REALITY_ONLY:-}," in *atproof*|*atnine*|*atbattery*)
-    timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true ;;
+    timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true
+    # antitheft-nine: location ON (the google_apis image can start with it off;
+    # then no event carries a location)
+    timeout 10 adb shell cmd location set-location-enabled true >/dev/null 2>&1 || true ;;
   esac
   # rf1: NO soft keyboard. Run 40205920547: 4 of 6 emulator deaths came seconds
   # after "showSoftInput ... show(ime())" (the IME window + the app's viewport
@@ -132,6 +135,9 @@ net_mode() {  # $1 = off|on
     timeout 20 adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
     timeout 10 adb shell svc wifi enable >/dev/null 2>&1 || true
     timeout 10 adb shell svc data enable >/dev/null 2>&1 || true
+    timeout 10 adb emu network speed full >/dev/null 2>&1 || true  # flag-cctv-e2e
+    sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >/dev/null 2>&1 || true  # flag-cctv-e2e
+    sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true  # cctv-preview: never leave 2G on
   fi
 }
 ( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
@@ -140,6 +146,47 @@ net_mode() {  # $1 = off|on
         net_mode "$mode"
         timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
         echo "$(date +%T) net $mode $f" >> "$OUT/net.log"
+      done ) &
+
+# flag-cctv-e2e: the CCTV alert flow asks for a slow network and for the
+# notification shade. `REALITY_NETSPEED <gprs|edge|full> <file>` sets the
+# emulator's modem speed + latency (adb emu; adb itself is not throttled);
+# `REALITY_SHADE <open|close> <file>` pulls the shade down / up so the next
+# REALITY_SHOT shows the real notification. Both ack like a screenshot.
+( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+    | grep --line-buffered -oE 'REALITY_(NETSPEED|SHADE) [a-z]+ [A-Za-z0-9_.-]+' \
+    | while read -r cmd arg f; do
+        case "$cmd:$arg" in
+          REALITY_NETSPEED:full) timeout 10 adb emu network speed full >/dev/null 2>&1 || true
+                                 timeout 10 adb emu network delay none >/dev/null 2>&1 || true
+                                 sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true ;;
+          # block = the phone cannot reach the test backend at all. Done on
+          # the RUNNER (the emulator's 10.0.2.2:8700 is the host's loopback
+          # :8700): airplane mode and an in-device iptables (no su on this
+          # image) both left it reachable (runs 44181292975, 44219548996).
+          # Real TCP resets; unblock removes the rule.
+          REALITY_NETSPEED:block)   sudo -n iptables -I INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >> "$OUT/net.log" 2>&1 || echo "block failed" >> "$OUT/net.log" ;;
+          REALITY_NETSPEED:unblock) for _ in 1 2 3; do sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >/dev/null 2>&1 || break; done ;;
+          # cctv-preview: `adb emu network speed` did NOT slow the app's
+          # traffic to 10.0.2.2 (run 44247913973: /shop/events in 78 ms on
+          # "gprs"). The real limit is on the runner: everything the backend
+          # (:8700) sends to the phone goes through netem (rate + delay);
+          # adb, the emulator console and the shot watcher are untouched.
+          # 2g = 64 kbit/s down, 300 ms each way (a busy 2G / weak EDGE cell).
+          REALITY_NETSPEED:*)    timeout 10 adb emu network speed "$arg" >/dev/null 2>&1 || true
+                                 timeout 10 adb emu network delay gprs >/dev/null 2>&1 || true
+                                 case "$arg" in edge) rate=200kbit ;; *) rate=64kbit ;; esac
+                                 sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true
+                                 { sudo -n tc qdisc add dev lo root handle 1: prio bands 3 &&
+                                   sudo -n tc qdisc add dev lo parent 1:3 handle 30: netem delay 300ms rate "$rate" &&
+                                   sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip sport 8700 0xffff flowid 1:3 &&
+                                   sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip dport 8700 0xffff flowid 1:3 ; } >> "$OUT/net.log" 2>&1 \
+                                   || echo "tc netem failed" >> "$OUT/net.log" ;;
+          REALITY_SHADE:open)    timeout 10 adb shell cmd statusbar expand-notifications >/dev/null 2>&1 || true ;;
+          REALITY_SHADE:close)   timeout 10 adb shell cmd statusbar collapse >/dev/null 2>&1 || true ;;
+        esac
+        timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
+        echo "$(date +%T) $cmd $arg $f" >> "$OUT/net.log"
       done ) &
 
 # sjproof: FAKE GPS for the Safe Journey proof. The app prints
@@ -186,8 +233,12 @@ net_mode() {  # $1 = off|on
 #   traces      push the labelled sensor traces (test/fixtures) to <out>/traces
 #   pin_on      set the emulator's SECURE screen lock (PIN 1379)
 #   lock_unlock screen off -> on -> unlock WITH the PIN (real USER_PRESENT)
-#   lockshot    screen off -> on, screenshot the LOCK SCREEN to shots/<file>.png,
-#               then unlock (PIN if set)
+#   lockshot    a PIN lock for the moment (else an emulator with no lock goes
+#               straight back to the app), screen off -> on, screenshot the
+#               LOCK SCREEN to shots/<file>.png, unlock with the PIN, PIN off
+#   unplug      the emulator stops "charging" (a grab on the charger is ignored
+#               by design, and the emulator always reports AC power)
+#   battery_reset  the real (emulated) battery state again
 #   pin_off     remove the PIN again (always run by the flow's cleanup)
 AT_PIN=1379
 at_unlock() {
@@ -213,13 +264,20 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
       timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
       at_unlock
       timeout 10 adb shell dumpsys window 2>/dev/null | grep -E 'mDreamingLockscreen|isKeyguardShowing|mShowingLockscreen' | head -3 ;;
+    unplug)
+      timeout 10 adb shell dumpsys battery unplug 2>&1
+      timeout 10 adb shell dumpsys battery set status 3 2>&1   # DISCHARGING
+      echo unplugged ;;
+    battery_reset) timeout 10 adb shell dumpsys battery reset 2>&1; echo reset ;;
     lockshot)
+      timeout 20 adb shell locksettings set-pin "$AT_PIN" >/dev/null 2>&1 || true
       timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
       timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true; sleep 2
       timeout 20 adb exec-out screencap -p > "$OUT/shots/$2.png" 2>/dev/null || true
       [ -s "$OUT/shots/$2.png" ] && echo "shot $2.png" || echo "shot MISSING"
       timeout 10 adb shell dumpsys notification --noredact 2>/dev/null | grep -c 'assisto_lost_message' | sed 's/^/lost_notif_records=/'
-      at_unlock ;;
+      at_unlock
+      timeout 20 adb shell locksettings clear --old "$AT_PIN" >/dev/null 2>&1 || true ;;
     # antitheft-nine verbs:
     #   admin_on   make Assisto the device admin (the owner's "lock" switch)
     #   doze_on    unplug + screen off + force Doze (deep idle)
@@ -297,7 +355,9 @@ run_group() {  # $1 = group, $2 = attempt label
   left=$(( DEADLINE - $(date +%s) ))
   [ "$left" -gt 120 ] || { echo "== out of time before group $g" | tee -a "$OUT/drive.log"; return 2; }
   if ! alive; then restart_emulator || return 2; fi
-  net_mode on  # offline1st: a flow that died offline never leaves the network off
+  # offline1st: a flow that died offline never leaves the network off
+  # (proof-ledger: except drive 2 of "ledger", which must START offline)
+  [ -n "${LEDGER_KEEP_NET:-}" ] || net_mode on
   local bin=() att="$OUT/.attempt.log"
   [ -n "$APK" ] && [ -f "$APK" ] && [ "${3:-}" != "build" ] && bin=(--use-application-binary "$APK")
   echo "== flutter drive group=$g$2 ($(date +%T), ${left}s left) ${bin[*]:-(builds)}" | tee -a "$OUT/drive.log"
@@ -360,6 +420,30 @@ push_skips() {  # keep the skip list on the device while the drive installs
       sleep 3
     done ) &
 }
+
+# proof-ledger: group "ledger" = TWO drives with a REAL app kill between them.
+# Drive 1 logs in and types khata / cashbox / mess rows in airplane mode
+# (ldg1, ends with the network still OFF); then `am force-stop` kills the app
+# process; drive 2 is a NEW process that starts offline (ldg2: rows still on
+# the phone -> online -> synced once; ldg3 mess month close; ldg4 invoices).
+if [ "$GROUPS_RUN" = "start+ledger" ]; then
+  # drive 1: NO skip push before the app's first run — adb would create the
+  # evidence dir as the shell user and the app could not write results.json
+  # (run 44244818882: "Permission denied"). The app registers only ldg1
+  # until the host's marker file exists.
+  : > "$SKIP_LOCAL"
+  run_group "start+ledger" " (ledger drive 1)"
+  echo "== ledger: killing the app for real (am force-stop $PKG); airplane mode stays as drive 1 left it" | tee -a "$OUT/drive.log"
+  T=20 A shell am force-stop "$PKG" >/dev/null 2>&1 || true
+  sleep 3
+  echo "pidof after force-stop: '$(T=10 A shell pidof "$PKG" 2>/dev/null | tr -d '\r')'" | tee -a "$OUT/drive.log"
+  T=10 A shell "echo after-kill > $DEV/ledger_phase2" >/dev/null 2>&1 || true
+  printf '%s\n' 01_language 02_login 03_onboarding > "$SKIP_LOCAL"
+  push_skips
+  LEDGER_KEEP_NET=1 run_group "start+ledger" " (ledger drive 2, after the kill)"
+  net_mode on
+  GROUPS_RUN=""
+fi
 
 for g in $GROUPS_RUN; do
   n=1

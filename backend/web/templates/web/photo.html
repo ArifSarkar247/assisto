@@ -1,4 +1,6 @@
 {% extends "web/base.html" %}
+{# the /photo funnel is a no-JS page by design (fast on 2G; web.tests_w1_webphoto): no ad script here #}
+{% block hz_ads %}{% endblock %}
 {% block title %}{{ T.photo_title }}{% endblock %}
 {% block og %}
 <meta property="og:title" content="{{ T.photo_title }}">

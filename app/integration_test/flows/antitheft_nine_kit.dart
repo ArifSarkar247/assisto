@@ -170,6 +170,9 @@ class AtKit {
   static Future<void> arm(RFlow f, {List<String> traceNames = const []}) async {
     a ??= await f.h.backend();
     b ??= await f.h.backend(userB: true);
+    // a grab of a CHARGING phone is ignored by design; an earlier flow
+    // (at07 cleanup) may have plugged the emulator back in
+    await host(f, 'unplug');
     await geo(f);
     if (traceNames.isNotEmpty) await loadTraces(f, traceNames);
     await f.net(() => b!.postJsonRaw('/security/pin/set', {'new_pin': atPin}));
