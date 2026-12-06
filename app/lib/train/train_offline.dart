@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api.dart';
 import 'train_api.dart';
 import 'train_share_service.dart' show trainDistM;
+import 'train_sms_parse.dart' show trainAsciiDigits; // train-real
 import 'train_v2_native.dart';
 
 /// train-app (Train Tracker V2, D): OFFLINE like the best offline train apps.
@@ -554,9 +555,10 @@ class TrainOutbox extends ValueNotifier<int> {
 /// end); now the same rows come from the pack on the phone. [q] matches the
 /// number (Bangla digits too), either name or any stop, like the server.
 List<Map<String, dynamic>> trainOfflineSearch(TrainOfflinePack p, String q, {int limit = 60}) {
-  // Bangla digits U+09E6..U+09EF -> ASCII (code points: no Bangla in Dart source)
-  final norm = String.fromCharCodes(q.trim().toLowerCase().runes.map(
-      (c) => c >= 0x09E6 && c <= 0x09EF ? 0x30 + c - 0x09E6 : c));
+  // Bangla digits -> ASCII, and one form for the nukta letters (a keyboard
+  // types U+09A1 U+09BC where the data has U+09DC) — train-real
+  String c(String x) => trainAsciiDigits(x.toLowerCase());
+  final norm = c(q.trim());
   String hm(int m) {
     final x = ((m % 1440) + 1440) % 1440;
     return '${(x ~/ 60).toString().padLeft(2, '0')}:${(x % 60).toString().padLeft(2, '0')}';
@@ -566,10 +568,10 @@ List<Map<String, dynamic>> trainOfflineSearch(TrainOfflinePack p, String q, {int
   for (final t in p.trains.values) {
     if (t.stops.isEmpty) continue;
     final names = [
-      t.no.toLowerCase(),
-      t.nameBn.toLowerCase(),
-      t.nameEn.toLowerCase(),
-      for (final s in t.stops) ...[s.bn.toLowerCase(), s.en.toLowerCase()],
+      c(t.no),
+      c(t.nameBn),
+      c(t.nameEn),
+      for (final s in t.stops) ...[c(s.bn), c(s.en)],
     ];
     if (norm.isNotEmpty && !names.any((n) => n.isNotEmpty && n.contains(norm))) continue;
     final a = t.stops.first, b = t.stops.last;

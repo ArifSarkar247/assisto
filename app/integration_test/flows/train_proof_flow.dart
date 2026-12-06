@@ -33,9 +33,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/train/dest_alarm_screen.dart'; // train-real
 import 'package:assisto/screens/train/train_line_view.dart';
 import 'package:assisto/screens/train/train_paste_screen.dart';
 import 'package:assisto/screens/train/train_tracker_screen.dart';
+import 'package:assisto/screens/train/train_v2_widgets.dart' show trainDhakaHm; // train-real
+import 'package:assisto/train/dest_alarm_service.dart'; // train-real
 
 import '../support/harness.dart';
 
@@ -214,6 +217,32 @@ Future<void> _airplane(RFlow f, bool on) async {
   await f.eventually(on ? 'backend unreachable (airplane on)' : 'backend reachable again',
       () async => (await _reachable()) != on,
       seconds: on ? 30 : 90);
+}
+
+
+// ---------------------------------------------------------------- train-real
+/// Screen OFF, GPS onto the stop, wait for the alarm to wake the phone; the
+/// host's record (power, top activity, full-screen notification, alarm
+/// audio, a screenshot) comes back as the ack. See tools/reality/run_flows.sh.
+Future<Map<String, String>> _alarmScreenOff(RFlow f, double lat, double lng) async {
+  final file = 'tp7_alarm_screen_off_$_tag';
+  final d = await f.tester.runAsync(() => f.h.outDir());
+  final ack = File('${d!.path}/acks/$file');
+  // ignore: avoid_print
+  print('REALITY_ALARMOFF ${lat.toStringAsFixed(6)} ${lng.toStringAsFixed(6)} $file');
+  final end = DateTime.now().add(const Duration(seconds: 260));
+  while (DateTime.now().isBefore(end)) {
+    await f.tester.pump(const Duration(milliseconds: 500));
+    if (await f.tester.runAsync(() => ack.exists()) == true) break;
+  }
+  final txt = await f.tester.runAsync(() async => await ack.exists() ? ack.readAsString() : '') ?? '';
+  final out = <String, String>{};
+  for (final line in txt.split('\n')) {
+    final i = line.indexOf('=');
+    if (i > 0) out[line.substring(0, i).trim()] = line.substring(i + 1).trim();
+  }
+  (f.r.steps.isNotEmpty ? f.r.steps.last : null)?.shots.add('$file.png');
+  return out;
 }
 
 // ---------------------------------------------------------------- flows
@@ -515,4 +544,122 @@ void registerTrainProofFlows() {
       await _airplane(f, false);
     }
   }, timeout: const Duration(minutes: 7));
+
+  // train-real (owner 6 Dec): the REAL user path end to end — search the
+  // station I am at -> pick my train -> where is it now, honestly "as of"
+  // + from what -> set the get-off alarm -> fall asleep (screen OFF) -> the
+  // alarm wakes the phone near the stop. Bangla digits on every screen.
+  realityFlow('tp7_user_path_alarm', 'Train Tracker', 'Real user path: search station -> pick train -> live position + delay with "as of" + source -> get-off alarm rings with the SCREEN OFF (bn + en, Bangla digits)',
+      (f) async {
+    await _lang(f, 'en');
+    late Map<String, dynamic> next, prev;
+    await f.step('train running now with 3 riders (fake clock + real /train/ping)', () async {
+      final c = await _sim(f, {
+        'op': 'clock',
+        'no': _no,
+        'minutes_after_dep': 300,
+        'device_today': trainIsoDate(DateTime.now()),
+      });
+      _date = '${c['date']}';
+      final g = await _sim(f, {'op': 'riders', 'no': _no, 'date': _date, 'minutes': 6, 'delay_min': 10});
+      final riders = (g['riders'] as List).cast<List>();
+      for (var k = 0; k < riders.length; k++) {
+        final api = await _rider(f, k);
+        final tr = await f.net(() => api.postJson('/train/$_no/trip', {'date': _date}));
+        final r = await f.net(() => api.postJson('/train/ping', {'token': tr['token'], 'points': riders[k]}));
+        expect((r['accepted'] as num).toInt(), greaterThanOrEqualTo(riders[k].length - 1));
+      }
+    });
+    await f.step('search the station I am at: Bogura -> trains with the time THERE', () async {
+      await _openList(f);
+      await _search(f, 'Bogura');
+      await f.waitFor(_k('tr2_at_$_no'), seconds: 20, what: 'Rangpur Express at Bogura');
+      await f.waitFor(find.text(f.t.tr2AtStation('Bogura', '15:41')), what: '"At Bogura: 15:41"');
+      await f.shot('station_search_en');
+      await _lang(f, 'bn');
+      try {
+        await _search(f, '\u09ac\u0997\u09c1\u09a1\u09bc\u09be'); // Bogura as a Bangla keyboard types it (\u09a1+\u09bc)
+        await f.waitFor(_k('tr2_at_$_no'), seconds: 20, what: 'Bangla station search');
+        await f.waitFor(find.descendant(of: _k('tr2_at_$_no'), matching: _sees('\u09e7\u09eb:\u09ea\u09e7'), matchRoot: true),
+            what: 'Bangla digits for 15:41');
+        await f.shot('station_search_bn');
+      } finally {
+        await _lang(f, 'en');
+      }
+    });
+    await f.step('pick the train -> live + delay, "As of HH:MM · GPS from 3 riders"', () async {
+      await _search(f, 'Bogura');
+      final now = DateTime.now();
+      final day = DateTime.parse(_date).difference(DateTime(now.year, now.month, now.day)).inDays;
+      await f.tap(find.text(day < 0 ? f.t.trYesterday : (day > 0 ? f.t.trTomorrow : f.t.trToday)).first,
+          settleSeconds: 2);
+      await f.tap(_k('tr2_at_$_no'), settleSeconds: 3);
+      if (!await f.appears(find.byType(TrainLiveScreen), seconds: 10)) {
+        f.note('row tap did not open the train page (ad gate?) — pushed it');
+        await f.pushScreen(TrainLiveScreen(no: _no, date: _date));
+      }
+      final v = await f.net(() => _api(f).getJson('/train/$_no/live?date=$_date'));
+      final hm = trainDhakaHm('${(v['freshness'] as Map)['updated_at']}');
+      final line = _m(v['line']);
+      final st = (line['stations'] as List).cast<Map>();
+      next = _m(st[(line['next_index'] as num).toInt()]);
+      prev = _m(st[(line['now_index'] as num).toInt()]);
+      await _shots(f, 'live_as_of', check: (bn) async {
+        final t = _t(f, bn);
+        await f.waitFor(_chip(t.tr2FreshLive), seconds: 30, what: 'chip Live');
+        await f.waitFor(find.text(_d(bn, t.tr2AsOf(hm, t.tr2SrcRiders('3')))), what: '"as of" + source');
+        await f.waitFor(_sees(_d(bn, t.sjtLateChip('${v['delay_min']}'))), what: 'the delay');
+      });
+    });
+    await f.step('get-off alarm for the next station (from the timeline)', () async {
+      // the phone at the last station passed: the alarm watches the leg from here
+      await _geo(f, (prev['lat'] as num).toDouble(), (prev['lng'] as num).toDouble());
+      final name = find.descendant(of: find.byType(TrainLineView), matching: find.text('${next['en']}'));
+      await f.scrollTo(name);
+      await f.tap(name.first, settleSeconds: 2);
+      await f.waitFor(_k('tr2_station_sheet'), what: 'station sheet');
+      await f.tap(_k('tr2_ci_alarm'), settleSeconds: 3);
+      await f.waitFor(find.byType(DestAlarmScreen), what: 'get-off alarm screen');
+      await f.scrollTo(_k('da_start'));
+      await f.shot('alarm_setup_en');
+      await f.tap(_k('da_start'), settleSeconds: 3);
+      if (await f.appears(_k('tr2_alarm_ask'), seconds: 5)) {
+        await f.tap(_k('tr2_alarm_no'), settleSeconds: 2); // "help other riders?" — no
+      }
+      await f.eventually('the alarm is watching',
+          () async => DestAlarmController.I.value.phase == DestAlarmPhase.watching, seconds: 20);
+      final tgt = DestAlarmController.I.value.plan!.target;
+      f.note('alarm for "${tgt.name}"; service=${DestAlarmController.I.value.serviceOn}');
+      await f.shot('alarm_watching_en');
+    });
+    try {
+      await f.step('screen OFF, the train reaches the stop -> the alarm wakes the phone', () async {
+        final tgt = DestAlarmController.I.value.plan!.target;
+        final rec = await _alarmScreenOff(f, tgt.lat, tgt.lng);
+        f.note('host: $rec');
+        expect(rec['before'], contains('Asleep'), reason: 'the screen was really off: $rec');
+        expect(int.tryParse(rec['woke_after_s'] ?? '0') ?? 0, greaterThan(0),
+            reason: 'the alarm turned the screen on: $rec');
+        expect(int.tryParse(rec['alarm_notif'] ?? '0') ?? 0, greaterThan(0), reason: 'alarm notification: $rec');
+        if ((int.tryParse(rec['alarm_audio'] ?? '0') ?? 0) == 0) {
+          f.note('no ALARM-stream player seen (emulator runs -noaudio) — sound proven on the real phone');
+        }
+        await f.eventually('the alarm is ringing',
+            () async => DestAlarmController.I.value.phase == DestAlarmPhase.ringing, seconds: 30);
+      });
+      await f.step('the ringing screen (bn + en, Bangla digits) -> "I am awake" stops it', () async {
+        if (find.byType(DestAlarmScreen).evaluate().isEmpty) {
+          await f.pushScreen(const DestAlarmScreen());
+        }
+        await _shots(f, 'alarm_ringing', check: (bn) async {
+          await f.waitFor(find.text(_t(f, bn).trImAwake), seconds: 20, what: '"I am awake"');
+        });
+        await f.tap(find.text(f.t.trImAwake).first, settleSeconds: 2);
+        await f.eventually('"I am awake" stops the alarm',
+            () async => DestAlarmController.I.value.phase == DestAlarmPhase.off, seconds: 15);
+      });
+    } finally {
+      await f.net(() => DestAlarmController.I.stop());
+    }
+  }, timeout: const Duration(minutes: 9));
 }

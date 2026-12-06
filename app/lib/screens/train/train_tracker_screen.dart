@@ -294,6 +294,12 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
             const SizedBox(height: Gap.xxs),
             Text(route, style: AType.bodyMedium),
             Text(d(t.trDepArr('${tr['dep']}', '${tr['arr']}')), style: AType.bodySmall),
+            // train-real: searched a station -> when THIS train is there
+            if (tr['at'] is Map && '${(tr['at'] as Map)['time'] ?? ''}'.isNotEmpty)
+              Text(
+                  d(t.tr2AtStation(trainStation(tr['at'] as Map, bn), '${(tr['at'] as Map)['time']}')),
+                  key: ValueKey('tr2_at_${tr['no']}'),
+                  style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
             // train-app: suspended trains (e.g. cross-border) say so clearly
             if (trainSuspended(tr))
               Padding(
@@ -748,6 +754,14 @@ class _TrainLiveScreenState extends State<TrainLiveScreen> {
           TrainFreshChip(
               fresh: trainFreshOf(v, sinceLoadS: DateTime.now().difference(_loadedAt).inSeconds)),
         ]),
+        // train-real: when and from what (never "live" for an estimate)
+        if (trainAsOfLine(t, v) case final asOf?)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Text(_d(asOf),
+                key: const ValueKey('tr2_asof'),
+                style: AType.bodyMedium.copyWith(color: cs.ds.muted)),
+          ),
         const SizedBox(height: Gap.sm),
         Semantics(
           container: true,

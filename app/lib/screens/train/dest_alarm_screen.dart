@@ -881,6 +881,7 @@ class _DestAlarmScreenState extends State<DestAlarmScreen>
         ..._familyControls(t),
         const SizedBox(height: Gap.md),
         FilledButton.icon(
+          key: const ValueKey('da_start'), // train-real: the E2E taps it by key
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           icon: const Icon(Icons.alarm_on_rounded),
           label: Text(t.trAlarmStart),

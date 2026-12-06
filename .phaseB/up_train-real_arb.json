@@ -1,0 +1,77 @@
+{
+ "en": {
+  "tr2AsOf": "As of {time} · {source}",
+  "@tr2AsOf": {
+   "description": "train-real: Train Tracker live page — tr2AsOf",
+   "placeholders": {
+    "time": {
+     "type": "String"
+    },
+    "source": {
+     "type": "String"
+    }
+   }
+  },
+  "tr2EstimateFrom": "Estimate · {source}",
+  "@tr2EstimateFrom": {
+   "description": "train-real: Train Tracker live page — tr2EstimateFrom",
+   "placeholders": {
+    "source": {
+     "type": "String"
+    }
+   }
+  },
+  "tr2SrcRiders": "GPS from {n} riders",
+  "@tr2SrcRiders": {
+   "description": "train-real: Train Tracker live page — tr2SrcRiders",
+   "placeholders": {
+    "n": {
+     "type": "String"
+    }
+   }
+  },
+  "tr2SrcTower": "mobile towers",
+  "@tr2SrcTower": {
+   "description": "train-real: Train Tracker live page — tr2SrcTower"
+  },
+  "tr2SrcCheckin": "station reports",
+  "@tr2SrcCheckin": {
+   "description": "train-real: Train Tracker live page — tr2SrcCheckin"
+  },
+  "tr2SrcText": "a shared 16318 reply or post",
+  "@tr2SrcText": {
+   "description": "train-real: Train Tracker live page — tr2SrcText"
+  },
+  "tr2SrcLearned": "the usual delay on this day, not live",
+  "@tr2SrcLearned": {
+   "description": "train-real: Train Tracker live page — tr2SrcLearned"
+  },
+  "tr2SrcTimetable": "the official timetable, not live",
+  "@tr2SrcTimetable": {
+   "description": "train-real: Train Tracker live page — tr2SrcTimetable"
+  },
+  "tr2AtStation": "At {station}: {time}",
+  "@tr2AtStation": {
+   "description": "train-real: Train Tracker live page — tr2AtStation",
+   "placeholders": {
+    "station": {
+     "type": "String"
+    },
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "bn": {
+  "tr2AsOf": "সর্বশেষ {time} · {source}",
+  "tr2EstimateFrom": "আনুমানিক · {source}",
+  "tr2SrcRiders": "{n} জন যাত্রীর GPS",
+  "tr2SrcTower": "মোবাইল টাওয়ার",
+  "tr2SrcCheckin": "স্টেশনের রিপোর্ট",
+  "tr2SrcText": "শেয়ার করা ১৬৩১৮ উত্তর বা পোস্ট",
+  "tr2SrcLearned": "এই দিনের সাধারণ দেরি, লাইভ নয়",
+  "tr2SrcTimetable": "অফিসিয়াল সময়সূচি, লাইভ নয়",
+  "tr2AtStation": "{station}-এ: {time}"
+ }
+}

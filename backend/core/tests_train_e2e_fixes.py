@@ -192,3 +192,36 @@ class PassedStationAndOldReportTests(EngineBase):
         self.assertEqual(r["mode"], "reported")
         self.assertGreater(r["ch"], _ch(IBRAHIMABAD))
         self.assertLess(r["confidence"], 0.5)
+
+
+class StationSearchTests(TestCase):
+    """train-real: "I am at Bogura — which train, when?" A station search
+    says when each train is THERE, in clock order; a train search does not."""
+
+    def test_station_search_gives_the_time_at_that_station_in_order(self):
+        rows = TS.search("Bogura")
+        at = [r for r in rows if r.get("at")]
+        self.assertTrue(at, "trains stopping at Bogura")
+        r771 = next(r for r in at if r["no"] == "771")
+        self.assertEqual((r771["at"]["id"], r771["at"]["arr"], r771["at"]["dep"], r771["at"]["time"]),
+                         ("bogura", "15:36", "15:41", "15:41"))
+        times = [r["at"]["time"] for r in at]
+        self.assertEqual(times, sorted(times))
+        # trains that stop there come before rows that only matched otherwise
+        first_plain = next((i for i, r in enumerate(rows) if not r.get("at")), len(rows))
+        self.assertTrue(all(r.get("at") for r in rows[:first_plain]))
+
+    def test_train_search_has_no_station_time(self):
+        for q in ("771", "Rangpur Express"):
+            self.assertFalse(any(r.get("at") for r in TS.search(q)), q)
+
+    def test_destination_only_arrival(self):
+        r = next(r for r in TS.search("Rangpur") if r["no"] == "771")
+        self.assertEqual((r["at"]["arr"], r["at"]["dep"], r["at"]["time"]), ("19:00", None, "19:00"))
+
+    def test_bangla_typed_with_a_keyboard_finds_the_station(self):
+        # the data has U+09DC; a keyboard types U+09A1 U+09BC — same word
+        typed = "\u09ac\u0997\u09c1\u09a1\u09bc\u09be"
+        r = next(r for r in TS.search(typed) if r["no"] == "771")
+        self.assertEqual(r["at"]["id"], "bogura")
+        self.assertEqual(r["at"]["time"], "15:41")

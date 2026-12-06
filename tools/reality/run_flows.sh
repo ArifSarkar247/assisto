@@ -272,6 +272,45 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
         echo "$(date +%T) host $verb $f: $(tr '\n' ' ' < "$OUT/.host_$f.txt" | head -c 300)" >> "$OUT/host.log"
       done ) &
 
+# train-real: the get-off alarm with the SCREEN OFF (a sleeping passenger).
+# The app prints `REALITY_ALARMOFF <lat> <lng> <file>`: the host turns the
+# screen off, moves the GPS onto the stop, waits up to 180 s for the alarm to
+# wake the screen, then records what the passenger would notice — screen on
+# (power), the alarm on top (activity), its full-screen notification
+# (channel dest_alarm_ring), sound on the ALARM stream — and a screenshot,
+# then wakes the phone again. The record is the ack (the app reads it).
+( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+    | grep --line-buffered -oE 'REALITY_ALARMOFF -?[0-9.]+ -?[0-9.]+ [A-Za-z0-9_.-]+' \
+    | while read -r _ lat lng f; do
+        {
+          timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 4
+          echo "before=$(timeout 10 adb shell dumpsys power 2>/dev/null | grep -oE 'mWakefulness=[A-Za-z]+' | head -1)"
+          timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true
+          woke=0
+          for i in $(seq 1 60); do
+            sleep 3
+            if timeout 10 adb shell dumpsys power 2>/dev/null | grep -q 'mWakefulness=Awake'; then woke=$((i * 3)); break; fi
+            [ $((i % 5)) -eq 0 ] && { timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true; }
+          done
+          sleep 3
+          echo "woke_after_s=$woke"
+          echo "after=$(timeout 10 adb shell dumpsys power 2>/dev/null | grep -oE 'mWakefulness=[A-Za-z]+' | head -1)"
+          echo "keyguard=$(timeout 10 adb shell dumpsys window 2>/dev/null | grep -oE 'isKeyguardShowing=(true|false)|mShowingLockscreen=(true|false)' | head -1)"
+          echo "top=$(timeout 10 adb shell dumpsys activity activities 2>/dev/null | grep -E 'topResumedActivity|mResumedActivity' | head -1 | tr -s ' ')"
+          timeout 10 adb shell dumpsys notification --noredact > "$OUT/.notif_$f.txt" 2>/dev/null || true
+          echo "alarm_notif=$(grep -c 'dest_alarm_ring' "$OUT/.notif_$f.txt")"
+          echo "fullscreen=$(grep -A60 'dest_alarm_ring' "$OUT/.notif_$f.txt" | grep -ci 'fullscreenintent=PendingIntent')"
+          echo "alarm_audio=$(timeout 10 adb shell dumpsys audio 2>/dev/null | grep 'usage=USAGE_ALARM' | grep -c 'state:started')"
+          timeout 20 adb exec-out screencap -p > "$OUT/shots/$f.png" 2>/dev/null || true
+          [ -s "$OUT/shots/$f.png" ] && echo "shot=$f.png" || echo "shot=MISSING"
+          timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+          timeout 10 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+        } > "$OUT/.alarmoff_$f.txt" 2>&1
+        timeout 10 adb shell "mkdir -p $DEV/acks" >/dev/null 2>&1 || true
+        timeout 20 adb push "$OUT/.alarmoff_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
+        echo "$(date +%T) alarmoff $f: $(tr '\n' ' ' < "$OUT/.alarmoff_$f.txt" | head -c 400)" >> "$OUT/host.log"
+      done ) &
+
 echo "== settle 60 s after boot"; sleep 60
 # rt2: a "+" joins groups into ONE drive / app process (the matrix job runs
 # "start+personal": log in, then the group, on a fresh emulator).

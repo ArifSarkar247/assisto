@@ -425,3 +425,35 @@ class TrainAlarmShareLink {
     if (sh.sharing && sh.value.by == 'alarm') unawaited(sh.stop());
   }
 }
+
+/// train-real: Dhaka time "HH:MM" of an ISO moment (Bangladesh trains run on
+/// Dhaka time, UTC+6, whatever the phone's zone).
+String trainDhakaHm(String? iso) {
+  final d = DateTime.tryParse(iso ?? '');
+  if (d == null) return '';
+  final l = d.toUtc().add(const Duration(hours: 6));
+  return '${l.hour.toString().padLeft(2, '0')}:${l.minute.toString().padLeft(2, '0')}';
+}
+
+/// train-real: the honest "as of" line under the freshness chip — WHEN the
+/// shown position was last confirmed and FROM WHAT (riders' GPS, towers,
+/// station reports, a shared 16318 reply, the learned usual delay, or the
+/// timetable). Never claims "live" for an estimate. null = nothing to say.
+String? trainAsOfLine(AppLocalizations t, Map<String, dynamic> v) {
+  final e = v['engine'] is Map ? Map<String, dynamic>.from(v['engine'] as Map) : const <String, dynamic>{};
+  final f = v['freshness'] is Map ? Map<String, dynamic>.from(v['freshness'] as Map) : const <String, dynamic>{};
+  final mode = '${e['mode'] ?? v['mode'] ?? ''}';
+  final src = '${e['src'] ?? ''}';
+  final n = (e['contributors'] as num?)?.toInt() ?? (v['sharers'] as num?)?.toInt() ?? 0;
+  final String source = switch (src) {
+    'gps' => t.tr2SrcRiders('$n'),
+    'cell' => t.tr2SrcTower,
+    'checkin' => t.tr2SrcCheckin,
+    'text' => t.tr2SrcText,
+    'learned' => t.tr2SrcLearned,
+    _ => mode == 'predicted' ? t.tr2SrcLearned : t.tr2SrcTimetable,
+  };
+  final at = trainDhakaHm('${f['updated_at'] ?? ''}');
+  if (at.isNotEmpty && (mode == 'live' || mode == 'reported')) return t.tr2AsOf(at, source);
+  return t.tr2EstimateFrom(source);
+}
