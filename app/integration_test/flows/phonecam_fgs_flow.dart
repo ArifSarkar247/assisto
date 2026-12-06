@@ -272,6 +272,14 @@ Future<void> _flow(RFlow f) async {
   });
 
   await f.step('SCREEN OFF: the service holds the camera, frames flow, a 2nd alert with a photo reaches B', () async {
+    // The owner checks alert 1 and taps "Correct" (a real owner action).
+    // Without it the server GROUPS a new motion alert of the same camera into
+    // the open one for 10 min (count +1, no new push) — run 44299335873.
+    for (final e in await f.net(() => _snapEvents(a, site, camId))) {
+      if ('${e['status'] ?? 'open'}' == 'open') {
+        await f.net(() => a.postJson('/shop/events/${e['id']}/mark', {'status': 'correct'}));
+      }
+    }
     final before = await f.net(() => _snapEvents(b, site, camId));
     final t1 = ((await f.net(() => a.getJson('/ci-e2e/outbox?kind=none')))['now'] as num).toDouble();
     f.note('screen off: ${await _sidecar(f, 'SLEEP')}');

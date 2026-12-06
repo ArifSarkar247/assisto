@@ -38,11 +38,11 @@
 
 **কেন লাগে:** পুরনো ফোনকে দোকান বা বাড়ির পাহারাদার বানালে স্ক্রিন সারারাত খোলা রাখতে হয়। এতে ব্যাটারি আর স্ক্রিন দুটোরই ক্ষতি হয়। স্ক্রিন বন্ধ রেখে ক্যামেরা চালু রাখতে Android একটা নিয়ম চায়: ক্যামেরা-ধরনের foreground service (FGS), আর তার সাথে সবসময় দেখা যায় এমন নোটিফিকেশন।
 
-**এখন কী অবস্থা:**
-- এখন ফোন-ক্যামেরা চলে শুধু স্ক্রিন খোলা থাকলে (`keepScreenOn`)। তাই কোনো বিল্ডে camera FGS নেই।
-- cctv-guardbox লেন এটা বানাচ্ছে। সুইচ বন্ধ থাকলে Play বিল্ড থেকে `FOREGROUND_SERVICE_CAMERA` আর camera-টাইপ সার্ভিস নিজে থেকেই বাদ যায়। অ্যাপ বুঝতে পারে `PLAY_CAMERA_FGS` দিয়ে।
-- তখন Play-তে শুধু "স্ক্রিন খোলা রেখে পাহারা" দেখাবে, ভাঙা বোতাম দেখাবে না।
-- **লেনের জন্য নোট:** গার্ড বক্স যদি Wi-Fi-র IP ক্যামেরা দেখে (ফোনের নিজের ক্যামেরা নয়), তাহলে টাইপ হবে **connectedDevice**, camera নয়। সেক্ষেত্রে লেন `ITEMS`-এ আরেকটা key যোগ করবে, আর এই অংশের লেখায় "Connected device" বসাবে।
+**এখন কী অবস্থা (cctv-guardbox, ৬ Dec):**
+- বানানো শেষ: `PhoneCamService` (টাইপ camera)। চালু হয় শুধু "এই ফোনকে ক্যামেরা বানান" পাতায় **Start** চাপলে; সবসময় নোটিফিকেশন "This phone is working as a camera" + **Stop**; ফোন চালু হলে নিজে চালু হয় না; অ্যাপ সরিয়ে দিলে থামে। স্ক্রিন বন্ধে শুধু নড়াচড়া হলে একটি ছবি; ক্লিপ শুধু স্ক্রিন খোলা থাকলে; শব্দ কখনো নয়।
+- ওয়েবসাইট APK-তে সবসময় আছে। Play বিল্ডে সুইচ বন্ধ থাকলে অনুমতি আর সার্ভিস বাদ যায়, অ্যাপ (`PLAY_CAMERA_FGS=false`) সৎভাবে "স্ক্রিন খোলা রাখুন" দেখায় — কোনো ভাঙা বোতাম নেই।
+- Wi-Fi IP ক্যামেরার গার্ড বক্স মোড ফোনের ক্যামেরা ছোঁয় না আর স্ক্রিন খোলা রেখে চলে — তাই সেখানে কোনো FGS বা নতুন অনুমতি নেই (connectedDevice key লাগবে না)।
+- এমুলেটর প্রমাণ: `guardbox-fgs.yml` (জোড়া → Start → নোটিফিকেশন → ছবিসহ সতর্কতা দ্বিতীয় অ্যাকাউন্টে → লাইভ → স্ক্রিন বন্ধে সতর্কতা → Stop)। বিস্তারিত: `PLAY_DECL_GUARDBOX_BN.md`।
 
 **Policy:** Foreground service permissions — Camera (`FOREGROUND_SERVICE_CAMERA`)। সাথে User Data → Prominent disclosure, আর নজরদারি বা স্টকারওয়্যার নীতি (শুধু নিজের জায়গা, সবসময় নোটিফিকেশন)।
 
@@ -54,16 +54,16 @@
 5. নিচের ইংরেজি লেখা পেস্ট করুন → ভিডিও লিংক দিন → **Save** → **Send changes for review**।
 
 ```
-Assisto Home & Shop Watchman: the user turns their own old phone into a camera for their own shop or home. It starts only when the user taps "Start watching" on that phone after reading our disclosure. A camera-type foreground service keeps the camera on while the screen is off, so the old phone does not have to keep its screen lit all night. While it runs, Android's camera indicator and our ongoing notification "Assisto is watching this spot" with a Stop button are always visible. When something looks unusual, one still photo (and an encrypted short clip only the owner can open) is sent to the owner. It never records audio, never starts at boot or in the background by itself, and stops on Stop, low battery or when the user leaves the watch screen settings.
+Assisto "Use this phone as a camera": the user turns their own old phone into a camera for their own shop or home. It starts only when the user taps Start on that screen, after granting the camera permission. A camera-type foreground service keeps watching while the screen is off, so the old phone does not have to keep its screen lit all night. While it runs, Android's camera indicator and our ongoing notification "This phone is working as a camera" with a Stop button are always visible. With the screen off only still frames are checked on the phone; when there is movement, one photo is sent to the owner (and family members the owner allowed), and the owner can open live view. No video is recorded and no audio is captured with the screen off. It never starts at boot or by itself, and stops on Stop (notification or screen) or when the user closes the app.
 Impact if delayed or stopped: the shop or home is not watched while the screen is off; the user must keep the screen on all night.
 ```
 
 **Video (≤৩০ সে):**
-1. পুরনো ফোনে Assisto → মেনু → বাড়ি ও দোকানের পাহারাদার → "এই ফোনটিই ক্যামেরা"।
-2. আমাদের ব্যাখ্যা-পাতা দেখান → "পাহারা শুরু"।
-3. পাওয়ার বোতাম চাপুন (স্ক্রিন বন্ধ)। আবার খুলে নোটিফিকেশন নামান: "Assisto is watching" আর **Stop** দেখান।
-4. হাত নাড়ুন। মালিকের ফোনে সতর্কতার ছবি এসেছে, দেখান।
-5. নোটিফিকেশনের **Stop** চাপুন।
+1. পুরনো ফোনে Assisto → মেনু → পরিবার ও নিরাপত্তা → CCTV পাহারা → "এই ফোনকে ক্যামেরা বানান" (আগে থেকে জোড়া লাগানো)।
+2. **Start** চাপুন → লাল "এই ফোন ক্যামেরা" ব্যানার।
+3. পাওয়ার বোতাম চাপুন (স্ক্রিন বন্ধ)। আবার খুলে নোটিফিকেশন নামান: "This phone is working as a camera" আর **Stop** দেখান।
+4. স্ক্রিন বন্ধ রেখে সামনে হাঁটুন। মালিকের ফোনে ছবিসহ সতর্কতা এসেছে, দেখান।
+5. নোটিফিকেশনের **Stop** চাপুন → নোটিফিকেশন চলে গেছে।
 
 **Risk:**
 - Google দুটো প্রশ্ন তুলতে পারে: "স্ক্রিন বন্ধে ক্যামেরা = লুকিয়ে নজরদারি?" আর "ক্যামেরা FGS শুধু ভিডিও-কলের মতো কাজে"।
@@ -72,7 +72,7 @@ Impact if delayed or stopped: the shop or home is not watched while the screen i
 
 **Switch:** `guardbox_camera` → `PLAY_CAMERA_FGS=true`।
 - **কবে চালু:** cctv-guardbox লেন মার্জ হওয়ার পরে, আর আপনি ফর্ম জমা দেওয়ার পরে, পরের ইন্টিগ্রেশন বিল্ডে (b331 বা তার পরে)।
-- **আগে দরকার:** অনুমতি-পাতায় `fgs_camera` এন্ট্রি (নিচে খসড়া আছে)।
+- **আগে দরকার:** অনুমতি-পাতায় `fgs_camera` এন্ট্রি — cctv-guardbox লেনে `backend/web/legal_content.py`-এ যোগ করা হয়েছে।
 
 <a id="decl-screen_share"></a>
 ## ৩. ভিডিও কলে স্ক্রিন শেয়ার (`screen_share`)
