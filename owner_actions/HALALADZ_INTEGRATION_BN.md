@@ -1,6 +1,6 @@
 # HalalAdz ইন্টিগ্রেশন (Assisto) — মালিকের জন্য সংক্ষেপে
 
-শাখা: `ci/halaladz` · মাইগ্রেশন: `core/migrations/0179_halaladz.py` (লাইভ DB-তে এখনো চালানো হয়নি)
+শাখা: `ci/halaladz` · মাইগ্রেশন: `core/migrations/0174_halaladz.py` (লাইভ DB-তে এখনো চালানো হয়নি)
 
 ## ১. কী তৈরি হলো
 1. **অফিসিয়াল HalalAdz কমিউনিটি** — নতুন কোনো আলাদা সিস্টেম নয়; Assisto-র আগের চ্যানেল + কমিউনিটি ব্যবস্থাই ব্যবহার হয়েছে।
@@ -19,7 +19,7 @@
 2. সিক্রেট ফাইলে একটি লাইন যোগ করুন (মান = HalalAdz সার্ভারের `HZ_ASSISTO_SECRET`-এর হুবহু একই মান):
    `nano /home/ubuntu/.assisto_secrets.env` → নতুন লাইন: `HALALADZ_SHARED_SECRET=<একই মান>` → সেভ।
 3. `chmod 600 /home/ubuntu/.assisto_secrets.env`
-4. Claude-কে শুধু বলুন: "HalalAdz secret দিয়েছি, মাইগ্রেশন চালিয়ে রিস্টার্ট করো।" (মাইগ্রেশন `0179_halaladz` + সার্ভিস রিস্টার্ট Claude করবে।)
+4. Claude-কে শুধু বলুন: "HalalAdz secret দিয়েছি, মাইগ্রেশন চালিয়ে রিস্টার্ট করো।" (মাইগ্রেশন `0174_halaladz` + সার্ভিস রিস্টার্ট Claude করবে।)
 
 ## ৩. কমিউনিটি কমান্ড (মাইগ্রেশনের পরে, একবার; আবার চালালেও কিছু ডুপ্লিকেট হয় না)
 `cd /home/ubuntu/assisto/backend && ../.venv/bin/python manage.py halaladz_community --owner <আপনার ইউজার আইডি বা ফোন নম্বর>`
