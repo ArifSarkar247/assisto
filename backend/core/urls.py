@@ -2040,6 +2040,7 @@ urlpatterns += [
     path("cctv/connect/links/<int:pk>/devices", ccv.LinkDevicesView.as_view()),
     path("cctv/connect/links/<int:pk>/import", ccv.LinkImportView.as_view()),
     path("cctv/connect/cameras/<int:pk>/stream", ccv.CameraStreamView.as_view()),
+    path("cctv/connect/cameras/<int:pk>/recordings", ccv.CameraRecordingsView.as_view()),  # imou-rt
     path("cctv/health/sites/<int:pk>", ccv.SiteHealthView.as_view()),
     path("shop/gateway/dvr-health", ccv.GatewayHealthView.as_view()),
     path("cctv/dolynk/callback/<str:token>", ccv.DolynkCallbackView.as_view()),
