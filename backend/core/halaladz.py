@@ -185,6 +185,10 @@ def request_link(user, code):
     ts = int(time.time())
     headers = {"Content-Type": "application/json",
                "User-Agent": "Assisto-HalalAdz/1",
+               # 6 Dec: HalalAdz reads the same header names in both directions
+               # (X-HZ-*); the X-Assisto-* copies stay for the first spec.
+               "X-HZ-Timestamp": str(ts),
+               "X-HZ-Signature": outbound_signature(ts, raw),
                "X-Assisto-Timestamp": str(ts),
                "X-Assisto-Signature": outbound_signature(ts, raw)}
     status, js = _post(api_base() + LINK_PATH, raw, headers)

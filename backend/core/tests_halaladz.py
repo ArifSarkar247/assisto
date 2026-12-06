@@ -135,9 +135,12 @@ class LinkTests(TestCase):
         body = json.loads(seen["raw"])
         self.assertEqual(body, {"code": "AB12CD34", "assisto_user_id": str(self.u.id)})
         ts = seen["headers"]["X-Assisto-Timestamp"]
-        self.assertEqual(seen["headers"]["X-Assisto-Signature"],
-                         hmac.new(SECRET.encode(), ts.encode() + b"." + seen["raw"],
-                                  hashlib.sha256).hexdigest())
+        want = hmac.new(SECRET.encode(), ts.encode() + b"." + seen["raw"],
+                        hashlib.sha256).hexdigest()
+        self.assertEqual(seen["headers"]["X-Assisto-Signature"], want)
+        # 6 Dec: HalalAdz reads X-HZ-* in both directions
+        self.assertEqual(seen["headers"]["X-HZ-Signature"], want)
+        self.assertEqual(seen["headers"]["X-HZ-Timestamp"], ts)
         st = self.c.get("%s/halaladz/status" % V).json()
         self.assertTrue(st["enabled"] and st["linked"])
         self.assertEqual(st["account"]["hz_account_id"], "hz-901")
