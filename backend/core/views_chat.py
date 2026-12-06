@@ -653,6 +653,20 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
         reply, card = CG.respond(user, crisis, lang, surface="chat")
         return reply, {"source": "crisis", "credits": 0, "crisis": CG.log_detail(crisis),
                        "cards": [card]}, [card]
+    if user is not None and not follow:
+        # aichat-nine (live P0, e2e7): an unambiguous "log X taka spent /
+        # earned" message gets its confirm card at once, free, with no model
+        # call. Before, the card depended on the model (no card when it
+        # skipped or garbled the ACTION line, when AI was busy / paused, or
+        # when the credits were out — the app then showed "buy credits"
+        # for writing down a ৳50 tea). Still only a proposal: nothing is
+        # written until the user taps Yes.
+        from . import ai_tools as _AT
+        sn = _AT.money_safety_net(text)
+        if sn is not None:
+            card = _AT.propose(user, sn, lang)
+            return _AT.money_log_reply(sn, lang), {
+                "source": "tool", "tool": "money_log", "credits": 0, "cards": [card]}, [card]
 
     # user-data context (deterministic, never fabricated) — reused as the
     # DATA the model may ground on, and as the Brain fallback itself.

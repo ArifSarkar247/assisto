@@ -84,10 +84,12 @@ class SafetyNetEngineTests(TestCase):
         self.assertEqual(Transaction.objects.filter(user=u, kind="expense").count(), 1)
 
     def test_model_action_line_wins(self):
+        # aichat-nine: an unambiguous log never reaches the model (instant
+        # free card); a message the rule leaves alone still uses the model's line
         u = _u("+8801311991002")
         _r, _m, cards = self._run(
-            u, "চায়ে ৫০ টাকা খরচ লিখে রাখো",
-            'নিশ্চিত করুন।\nACTION: {"type": "expense", "amount": 50, "category": "চা"}')
+            u, "রাতের খাবারের বিল ভাগ করে আমার অংশটা ৩২০ টাকা হিসাব করে নাও",
+            'নিশ্চিত করুন।\nACTION: {"type": "expense", "amount": 320, "category": "খাবার"}')
         conf = [c for c in cards if c.get("type") == "confirm_action"]
         self.assertEqual(len(conf), 1)
         row = PaCollectionItem.objects.get(user=u, collection=AT.PENDING)

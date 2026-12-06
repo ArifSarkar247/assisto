@@ -735,6 +735,41 @@ void registerAichatProofFlows() {
   }, timeout: const Duration(minutes: 5));
 
 
+  // aichat-nine (live P0, e2e7): writing an expense in the chat brings the
+  // confirm card in Bangla, English and romanized Bangla — free, no model
+  // call — and Yes saves exactly that expense.
+  realityFlow('e2e2m_money_card_langs', 'E2E proof',
+      'Chat -> money confirm card -> Yes -> saved: Bangla "চা ৪০ টাকা", English "tea 35 tk spent", romanized "rickshaw 60 taka khoroch"',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    await f.openHomeChat();
+    final cases = [
+      ('চা ৪০ টাকা', 40.0, 'চা'),
+      ('tea 35 tk spent, note it', 35.0, 'tea'),
+      ('rickshaw 60 taka khoroch likhe rakho', 60.0, 'rickshaw'),
+    ];
+    for (final c in cases) {
+      await f.step('"${c.$1}" -> card -> Yes -> ৳${c.$2.toInt()} saved', () async {
+        final yesBefore = find.byKey(const Key('ai-confirm-yes')).evaluate().length;
+        final before = (await f.net(() => api.listItems('transactions'))).length;
+        await _askHome(f, c.$1);
+        await f.eventually('a new confirm card', () async =>
+            find.byKey(const Key('ai-confirm-yes')).evaluate().length > yesBefore, seconds: 30);
+        await f.shot('card-${c.$3}');
+        final mid = (await f.net(() => api.listItems('transactions'))).length;
+        if (mid != before) throw TestFailure('saved before Yes: "${c.$1}"');
+        await f.tap(find.byKey(const Key('ai-confirm-yes')).last, settleSeconds: 3);
+        await f.eventually('expense ৳${c.$2} (${c.$3}) on the server', () async {
+          final rows = await api.listItems('transactions');
+          return rows.any((r) => '${r['kind']}' == 'expense' &&
+              double.tryParse('${r['amount']}') == c.$2 && '${r['category']}'.contains(c.$3));
+        });
+        await f.shot('saved-${c.$3}');
+      });
+    }
+  }, timeout: const Duration(minutes: 5));
+
   // aichat-nine: romanized Bangla in -> Bangla (Bengali script) out, and the
   // answer STREAMS: the first sentence is on screen while the model is still
   // writing (CI fake: one sentence every E2E_AI_STREAM_MS = 400 ms).

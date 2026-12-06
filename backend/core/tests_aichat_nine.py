@@ -453,3 +453,80 @@ class PhotoAnswerTests(_VBase):
         self.assertIn("next step", sp)
         self.assertIn("Bengali script", sp)
         self.assertTrue(V_URL)
+
+
+# ====================================================================== money card (live P0, e2e7)
+class MoneyCardWithoutModelTests(TestCase):
+    """Live P0 (REMAINING_WORK row 1, e2e7): writing an expense in chat gave
+    no confirm card whenever the card depended on the model — AI busy or
+    paused, credits out (the app showed "buy credits" for a ৳50 tea), the
+    ACTION line skipped or wrong, or a short note with no verb ("চা ৫০ টাকা").
+    Now the card comes first, free, with no model call."""
+
+    def setUp(self):
+        self.u = User.objects.create_user(name="Mina", phone="01711000393", password="x")
+        self.u.ai_credits = 0
+        self.u.save()
+        self.c = APIClient(HTTP_X_ASSISTO_CREDOUT="1")
+        self.c.force_authenticate(self.u)
+
+    def _card(self, body):
+        cards = [c for c in body.get("cards") or [] if c.get("type") == "confirm_action"]
+        self.assertEqual(len(cards), 1, body)
+        return cards[0]
+
+    def test_home_chat_card_with_no_ai_and_no_credits_in_three_languages(self):
+        from core.models import Transaction
+        gen = mock.Mock(side_effect=AssertionError("the model must not be called"))
+        cases = [("চায়ে ৫০ টাকা খরচ লিখে রাখো", "50", "চা"),
+                 ("চা ৪০ টাকা", "40", "চা"),
+                 ("spent 120 tk on lunch, note it", "120", "lunch"),
+                 ("tea 30 tk", "30", "tea"),
+                 ("cha te 30 taka khoroch likhe rakho", "30", "cha"),
+                 ("rickshaw 60 taka", "60", "rickshaw")]
+        with mock.patch.object(ai, "available", return_value=False), \
+                mock.patch.object(ai, "generate", gen):
+            for text, amt, cat in cases:
+                r = self.c.post("/api/v1/agent", {"text": text}, format="json")
+                self.assertEqual(r.status_code, 200, (text, r.content[:200]))
+                card = self._card(r.json())
+                self.assertEqual(card["action"], "expense", text)
+                self.assertIn(amt, card["title"].translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")), text)
+                self.assertEqual(int(r.json().get("credits") or 0), 0, text)
+                self.assertEqual(Transaction.objects.filter(user=self.u).count(), 0)  # not before Yes
+                from core import ai_tools as AT
+                st, b = AT.confirm(self.u, card["pending_id"], True)
+                self.assertEqual(st, 200)
+                t = Transaction.objects.filter(user=self.u).order_by("-id").first()
+                self.assertEqual((t.kind, str(int(t.amount))), ("expense", amt), text)
+                self.assertIn(cat, t.category, text)
+                t.delete()
+        gen.assert_not_called()
+
+    def test_assisto_ai_card_even_when_credits_are_out(self):
+        s = ChatSession.objects.create(user=self.u, source="ai")
+        with mock.patch.object(ai, "available", return_value=True), \
+                mock.patch.object(ai, "generate",
+                                  side_effect=ai.AIUnavailable("credits")):
+            r = self.c.post("/api/v1/chat/sessions/%d/send" % s.id,
+                            {"text": "রিকশা ভাড়া ৪০ টাকা দিলাম লিখে রাখো"}, format="json")
+        self.assertEqual(r.status_code, 200, r.content[:300])     # before: 402 buy-credits
+        self.assertEqual(r.json()["cards"][0]["type"], "confirm_action")
+        self.assertIn("৪০", r.json()["message"]["text"])
+
+    def test_yesterday_spend_is_saved_on_yesterday(self):
+        from datetime import timedelta
+        from core import ai_tools as AT
+        from core.models import Transaction
+        p = AT.money_safety_net("কাল ৫০০ টাকা খরচ করেছি বাজারে")
+        self.assertIsNotNone(p)
+        card = AT.propose(self.u, p, "bn")
+        AT.confirm(self.u, card["pending_id"], True)
+        t = Transaction.objects.get(user=self.u)
+        self.assertEqual(t.date, timezone.localdate() - timedelta(days=1))
+
+    def test_questions_and_vague_lines_still_go_to_the_model(self):
+        from core import ai_tools as AT
+        for t in ("চায়ের দাম কত টাকা?", "500 taka is a lot for tea", "৫০০ টাকা",
+                  "how much did I spend on tea?", "রহিমকে ৫০০ টাকা ধার দিলাম লিখে রাখো"):
+            self.assertIsNone(AT.money_safety_net(t), t)
