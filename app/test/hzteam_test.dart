@@ -146,11 +146,12 @@ void main() {
     final btn = tester.getSize(find.byKey(const Key('managed-banner-back')));
     expect(btn.height, greaterThanOrEqualTo(48));
 
-    await tester.pumpWidget(_app(const ManagedSwitchTile(debugProfiles: [
+    await tester.pumpWidget(_app(const ManagedSwitchTile(key: ValueKey('with'), debugProfiles: [
       {'id': 61, 'name': 'HalalAdz Team'}
     ])));
     expect(find.text('Switch to HalalAdz Team'), findsOneWidget);
-    await tester.pumpWidget(_app(const ManagedSwitchTile(debugProfiles: [])));
+    await tester.pumpWidget(_app(
+        const ManagedSwitchTile(key: ValueKey('none'), debugProfiles: [])));
     expect(find.byType(ListTile), findsNothing); // no dead tile
   });
 }
