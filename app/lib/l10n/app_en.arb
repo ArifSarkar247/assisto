@@ -55678,5 +55678,13 @@
   "lvgSd": "SD",
   "lvgHd": "HD",
   "lvgBigNote": "HD (main stream). Going back returns to the small low-data tiles.",
-  "lvgOneStream": "This camera has one stream only, so its tile uses the same picture size."
+  "lvgOneStream": "This camera has one stream only, so its tile uses the same picture size.",
+  "gcvPbOffline": "The camera is offline right now — recordings come from its SD card, so check its power and Wi-Fi, then try again.",
+  "@gcvPbOffline": {
+    "description": "imou-rt: playback day list says camera offline"
+  },
+  "gcvPbDayNone": "No recordings on this day. Check that a micro SD card is in the camera, or pick another day.",
+  "@gcvPbDayNone": {
+    "description": "imou-rt: day list empty"
+  }
 }
