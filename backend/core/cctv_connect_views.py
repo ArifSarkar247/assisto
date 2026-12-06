@@ -240,6 +240,25 @@ def devbind_allowed(user, pid):
 
 
 def devbind(user, site, pid, serial, code, consent, category=None):
+    """_devbind + one line in the owner's real-test log (imou-rt: only the
+    owner's / admin's own place; the code itself is never written)."""
+    from .logic import cctv_realtest as RT
+    try:
+        link, devices = _devbind(user, site, pid, serial, code, consent, category)
+    except BindRefused as e:
+        RT.record(site, "link", False, (e.extra or {}).get("vendor_code") or e.code,
+                  vendor=pid, serial=serial)
+        raise
+    RT.record(site, "link", True, vendor=pid, serial=serial, devices=len(devices))
+    for d in devices[:4]:
+        on = d.get("online") if isinstance(d, dict) else None
+        if on is not None:
+            RT.record(site, "online", bool(on), "" if on else "offline", vendor=pid,
+                      serial=d.get("serial") or serial, channels=len(d.get("channels") or []))
+    return link, devices
+
+
+def _devbind(user, site, pid, serial, code, consent, category=None):
     """Bind ONE device to our developer account with its label code (used
     once, never stored) after the camera owner's on-screen consent.
     -> (link, devices). Raises BindRefused."""
@@ -707,14 +726,27 @@ class CameraStreamView(WMV._OwnerBase):
             return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
         kind = request.data.get("kind")
         kind = kind if kind in STREAM_KINDS else "live"
+        from .logic import cctv_realtest as RT
+        t0 = time.monotonic()
+        step = "playback" if kind in ("playback", "clip") else ("live" if kind == "live" else None)
         try:
             out = stream_for(cam, kind, SV._coerce_bool(request.data.get("hd")),
                              request.data.get("start"), request.data.get("end"),
                              task=request.data.get("task"))
         except CC.ConnectError as e:
+            if step:
+                RT.record(cam.site, step, False, e.code, vendor=cam.vendor, camera_id=cam.id,
+                          ms=int((time.monotonic() - t0) * 1000))
             return _cerr(lang, e, status=503 if e.hint == "not_configured" else 502)
         except (TypeError, ValueError):
             return _err(lang, "সময় ঠিক নেই।", "Bad time range.", status=422)
+        if step:
+            ok = out.get("proto") in ("hls", "rtsp", "flv") or bool(out.get("url"))
+            RT.record(cam.site, step, ok, "" if ok else str(out.get("proto") or "no_stream"),
+                      vendor=cam.vendor, camera_id=cam.id, proto=out.get("proto"),
+                      host=RT.host_of(out.get("url")), source=out.get("source"),
+                      records=len(out.get("records") or []) if "records" in out else None,
+                      ms=int((time.monotonic() - t0) * 1000))
         if role != "owner":
             CTV.log_access(cam.site, kind if kind == "live" else "live", user=request.user,
                            camera_id=cam.id)

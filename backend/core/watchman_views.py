@@ -671,6 +671,15 @@ class ImouCallbackView(APIView):
                 "site").first()
             if cam is None:
                 out.append({"ignored": "unknown_camera"})
+                # imou-rt: the owner's test camera pushed but is not linked yet
+                try:
+                    from .logic import cctv_realtest as RT
+                    RT.record(RT.site_for_serial("imou", a["device_id"]), "push_unlinked",
+                              False, "unknown_camera", serial=a["device_id"],
+                              latency_s=IM.push_latency(a.get("at"), now.timestamp()),
+                              human=a["human"])
+                except Exception:  # noqa: BLE001
+                    pass
                 continue
             # cctv100: the Imou cloud re-sends a callback it thinks we missed
             # (slow answer, network blip) — the same alarmId must not alert
@@ -713,6 +722,20 @@ class ImouCallbackView(APIView):
                                 "signals": sig}, now, snap)
             out.append({"raised": ev is not None,
                         "grouped": bool(decision.get("grouped")), "latency_s": lat})
+            # imou-rt: one line in the owner's own real-test log
+            try:
+                from .logic import cctv_realtest as RT
+                why = ("raised" if ev is not None else
+                       "grouped" if decision.get("grouped") else
+                       str(decision.get("reason") or decision.get("why") or "not_raised"))
+                RT.record(cam.site, "alert", ev is not None or bool(decision.get("grouped")),
+                          "" if (ev is not None or decision.get("grouped")) else why,
+                          serial=a["device_id"], camera_id=cam.id, latency_s=lat,
+                          human=a["human"], photo=snap is not None, decision=why,
+                          host=(compat.get("imou_pic_host_refused") or "") if (
+                              a["pic"] and not IM.snapshot_url_allowed(a["pic"])) else "")
+            except Exception:  # noqa: BLE001
+                pass
         return Response({"ok": True, "events": out})
 
 
