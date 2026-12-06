@@ -54,7 +54,10 @@ class _FakeTagNative {
         case 'connect':
           connects++;
           final ok = radio == 'ready' && inRange;
-          if (ok) unawaited(Future(() => send('connected')));
+          // the native side says "connected" after service discovery; from
+          // inside the channel handler it must NOT pump (the flow's own tap is
+          // pumping: run 47610705284 died on a guarded-pump conflict)
+          if (ok) unawaited(Future(() => deliver('connected')));
           return ok;
         case 'ring':
           rings.add((a['level'] as num).toInt());
@@ -79,6 +82,12 @@ class _FakeTagNative {
   /// native -> Dart "event" (never awaits the messenger itself: the reply
   /// callback says it was handled; 5 s cap)
   Future<void> send(String type, {bool user = false, bool radioOff = false}) async {
+    await deliver(type, user: user, radioOff: radioOff);
+    await tester.pump();
+  }
+
+  /// the event only (no pump): safe from inside the mock channel handler
+  Future<void> deliver(String type, {bool user = false, bool radioOff = false}) async {
     final done = Completer<void>();
     unawaited(tester.binding.defaultBinaryMessenger.handlePlatformMessage(
         _chName,
@@ -91,7 +100,6 @@ class _FakeTagNative {
       if (!done.isCompleted) done.complete();
     }));
     await done.future.timeout(const Duration(seconds: 5), onTimeout: () {});
-    await tester.pump();
   }
 }
 
