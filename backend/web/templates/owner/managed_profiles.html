@@ -1,0 +1,20 @@
+{% extends "owner/base.html" %}
+{% block heading %}{{ L.title }}{% endblock %}
+{% block content %}
+<p class="small mut">{{ L.how }}</p>
+{% if rows %}
+<div class="card tbl"><table><thead><tr><th>{{ L.profile }}</th><th>{{ L.manager }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td>{{ r.profile.name|default:"—" }} <span class="small mut">#{{ r.profile_id }}</span></td>
+<td>{{ r.manager.name|default:"—" }} <span class="small mut">#{{ r.manager_id }}</span></td>
+<td><form method="post" action="/owner/managed-profiles">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="remove"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn ghost">{{ L.remove }}</button></form></td>
+</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">{{ L.none }}</p>{% endif %}
+<form method="post" action="/owner/managed-profiles" class="inline card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="add">
+<label>{{ L.pid }}<input name="profile_id" required maxlength="190"></label>
+<label>{{ L.mgr }}<input name="manager" required maxlength="190"></label>
+<button class="btn primary">{{ L.add }}</button></form>
+{% if log %}<h3>{{ L.log }}</h3>
+<div class="card tbl"><table><tbody>{% for x in log %}<tr><td class="small">{{ x.at|date:"Y-m-d H:i" }}</td><td>{{ x.action }}</td><td>{{ x.profile.name|default:"—" }}</td><td>{{ x.manager.name|default:"—" }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}
