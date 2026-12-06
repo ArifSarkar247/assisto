@@ -177,8 +177,8 @@ def _post(url, raw_body, headers, timeout=HTTP_TIMEOUT_S):
     return code, js if isinstance(js, dict) else {}
 
 
-_ID_KEYS = ("hz_account_id", "account_id", "publisher_id", "advertiser_id", "user_id", "id")
-_NAME_KEYS = ("display_name", "name", "publisher_name", "account_name", "business_name")
+_ID_KEYS = ("halaladz_user_id", "hz_account_id", "halaladz_account_id", "account_id", "publisher_id", "advertiser_id", "user_id", "id")
+_NAME_KEYS = ("display_name", "halaladz_name", "halaladz_display_name", "name", "publisher_name", "account_name", "business_name")
 
 
 def parse_link_reply(js):

@@ -303,7 +303,8 @@ class HalalAdzNotifyView(APIView):
         if uid.isdigit():
             link = (HalalAdzLink.objects.filter(user_id=int(uid), user__is_active=True)
                     .select_related("user").first())
-        hz_acc = str(d.get("hz_account_id") or "").strip()
+        # HalalAdz sends its own id as halaladz_user_id (string); hz_account_id = first spec
+        hz_acc = str(d.get("halaladz_user_id") or d.get("hz_account_id") or "").strip()
         if link is not None and hz_acc and hz_acc != link.hz_account_id:
             link = None
         if link is None:
