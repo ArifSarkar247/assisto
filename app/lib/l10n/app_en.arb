@@ -55551,5 +55551,11 @@
   "hzCommunityShare": "Share link and QR",
   "@hzCommunityShare": {
     "description": "Tooltip: share the channel / community invite link + QR."
-  }
+  },
+  "sosNumbersUnavailable": "Your family's saved emergency numbers could not be loaded — no internet. Call 999 below still works; your SOS reaches the family when the internet is back.",
+  "@sosNumbersUnavailable": {
+    "description": "Emergency page: no saved numbers on this phone and the server could not be reached."
+  },
+  "sosNumbersRetry": "Try again",
+  "@sosNumbersRetry": {}
 }

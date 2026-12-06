@@ -26641,5 +26641,7 @@
   "hzCommunityTitle": "অফিসিয়াল HalalAdz কমিউনিটি",
   "hzCommunityChannel": "ঘোষণা চ্যানেল",
   "hzCommunityGroup": "আলোচনা কমিউনিটি",
-  "hzCommunityShare": "লিংক ও QR শেয়ার করুন"
+  "hzCommunityShare": "লিংক ও QR শেয়ার করুন",
+  "sosNumbersUnavailable": "পরিবারের সংরক্ষিত জরুরি নম্বর আনা যায়নি — ইন্টারনেট নেই। নিচের ৯৯৯-এ কল এখনো করা যায়; ইন্টারনেট ফিরলে আপনার SOS পরিবারের কাছে যাবে।",
+  "sosNumbersRetry": "আবার চেষ্টা করুন"
 }
