@@ -87,8 +87,15 @@ const kGateConfirmFrames = 3;
 /// the photo is grey / IR or dark — same rule as the Shop Box night.py).
 const kPersonScoreDay = 0.45;
 const kPersonScoreNight = 0.30;
-const kNightSpreadMax = 10.0;
+// cctv-accuracy: 10 -> 3 (real IR = spread 0.0; grey daylight 3.4-9.8, tools/cctvacc)
+const kNightSpreadMax = 3.0;
 const kNightLumaMax = 40.0;
+
+/// cctv-accuracy: a DAY person on the phone / IP-camera Guard Box must be on
+/// the next picture too (2 pictures in a row, ~0.3 s apart). On the labelled
+/// real clips (tools/cctvacc, CI) this removed the single-picture false
+/// alerts (a kitten close-up, rain running down the lens) and missed no person.
+const kPhoneDayConfirm = 2;
 
 /// cctvacc2: night enhancement (GuardBoxChannel.kt enhanceNight = night.py
 /// enhance) and the 2-frame night person check — same values as the Shop Box.
