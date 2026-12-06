@@ -198,7 +198,11 @@ HINTS = {
 
 
 def hint(code, lang="bn"):
-    return HINTS["bn" if lang == "bn" else "en"].get(str(code or ""), "")
+    """The owner-words reason for a code; adapter hints ("wrong_code",
+    "taken", "offline") read the same as their "vendor_" forms."""
+    h = HINTS["bn" if lang == "bn" else "en"]
+    c = str(code or "")
+    return h.get(c) or h.get("vendor_" + c, "")
 
 
 def describe(e, lang="bn"):
