@@ -9676,6 +9676,10 @@ class HalalAdzLink(models.Model):
     hz_account_id = models.CharField(max_length=64, unique=True)
     display_name = models.CharField(max_length=120, blank=True, default="")
     linked_at = models.DateTimeField(auto_now_add=True)
+    # hzteam (6 Dec): the HalalAdz link reply said this account is a PUBLISHER
+    # (account_type/role/type == "publisher" or is_publisher true). Publishers
+    # join the official community's groups at once; everyone else asks first.
+    is_publisher = models.BooleanField(default=False)
 
 
 class HalalAdzEvent(models.Model):
@@ -9699,7 +9703,59 @@ class HalalAdzOfficial(models.Model):
                                   on_delete=models.SET_NULL, related_name="+")
     group = models.ForeignKey("CommunityGroup", null=True, blank=True,
                               on_delete=models.SET_NULL, related_name="+")
+    # hzteam (6 Dec): the "HalalAdz Help" bot — a real, visible member of ONE
+    # group only (help_group, "Help and questions"); its E2E key is derived on
+    # the server from HALALADZ_SUPPORT_SECRET (core/halaladz_bot.py).
+    help_group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    bot_user = models.ForeignKey(User, null=True, blank=True,
+                                 on_delete=models.SET_NULL, related_name="+")
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class HalalAdzBotQuestion(models.Model):
+    """hzteam: one row per group message the bot looked at — max ONE reply
+    per question (unique message). state answered|private|handoff|skipped.
+    No plaintext is kept here."""
+    message = models.OneToOneField("CircleMessage", on_delete=models.CASCADE,
+                                   related_name="+")
+    state = models.CharField(max_length=10, default="")
+    confidence = models.FloatField(null=True, blank=True)
+    reply = models.ForeignKey("CircleMessage", null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ManagedProfileManager(models.Model):
+    """hzteam (6 Dec): `manager` (a personal account) may act as the official
+    profile `profile` (e.g. "HalalAdz Team") from their own phone. Added and
+    removed in Owner Admin only."""
+    profile = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="managed_by")
+    manager = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="manages_profiles")
+    added_by = models.ForeignKey(User, null=True, blank=True,
+                                 on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("profile", "manager")]
+
+
+class ManagedSwitchLog(models.Model):
+    """hzteam: audit log — every switch in/out, expiry and refused try."""
+    profile = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    manager = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    session = models.ForeignKey("DeviceSession", null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    action = models.CharField(max_length=12)   # switch|back|denied|add|remove
+    ip = models.CharField(max_length=45, blank=True, default="")
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-at"]
 
 
 class SupportMessage(models.Model):

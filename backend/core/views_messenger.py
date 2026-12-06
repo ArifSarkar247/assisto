@@ -640,7 +640,8 @@ class CommunityGroupsListView(APIView):
                      "description": g.description, "rules": g.rules,
                      "announcements_only": g.announcements_only,
                      "member_count": counts.get(g.id, 0),
-                     "circle_group_id": g.circle_group_id}
+                     "circle_group_id": g.circle_group_id,
+                     "bot_notice": _hz_notice(g.id)}
                     for g in groups]
         active = list(CommunityMember.objects.filter(
             community=community, member=request.user, status="active"
@@ -691,8 +692,12 @@ class CommunityGroupJoinView(APIView):
         # channels: topic groups are for community members; outsiders first
         # join the community (link / invite -> admin approval).
         in_community = CS.community_role(group.community, request.user) is not None
+        # hzteam: linked HalalAdz publishers join any official-community
+        # group at once (even before the community itself).
+        from . import halaladz as HZ
+        hz_now = HZ.publisher_instant_join(request.user, group.community)
         if not in_community and (group.kind != "announcements"
-                                 and not group.community.is_public):
+                                 and not group.community.is_public) and not hz_now:
             return _forbidden("join_community_first")
         size = CommunityMember.objects.filter(group=group, status="active").count()
         already = CommunityMember.objects.filter(
@@ -704,7 +709,8 @@ class CommunityGroupJoinView(APIView):
         has_pending = CommunityJoinRequest.objects.filter(
             group=group, requester=request.user, state="pending").exists()
         decision = mcom.request_to_join(
-            {"join_mode": group.join_mode, "size_limit": group.size_limit},
+            {"join_mode": "open" if hz_now else group.join_mode,
+             "size_limit": group.size_limit},
             size, already_member=already, has_pending=has_pending)
         if not decision["allowed"]:
             return _badreq(decision["reason"])
@@ -716,6 +722,11 @@ class CommunityGroupJoinView(APIView):
                 m.status = "active"
                 m.save(update_fields=["status"])
             CS.mirror_member(group, request.user.id, m.role)
+            if hz_now and not in_community:   # hzteam: + the announcements
+                ann = CommunityGroup.objects.filter(
+                    community=group.community, kind="announcements").first()
+                if ann is not None and ann.pk != group.pk:
+                    HZ.join_now(ann, request.user)
             return Response({"action": "joined", "group_id": group.id,
                              "circle_group_id": group.circle_group_id})
         jr = CommunityJoinRequest.objects.create(
@@ -2459,3 +2470,12 @@ class BroadcastSendView(APIView):
         for p in plan:
             p["member_id"] = peer_by_user.get(p["recipient_id"])
         return Response({"ok": True, "fanout": plan, "count": len(plan)})
+
+
+def _hz_notice(gid):
+    """hzteam: {bn, en} 'the HalalAdz Help bot reads this group' or None."""
+    try:
+        from . import halaladz_bot
+        return halaladz_bot.notice_for_community_group(gid)
+    except Exception:  # noqa: BLE001
+        return None

@@ -125,6 +125,9 @@ MAP_TILE_MAX_ZOOM = int(os.getenv("MAP_TILE_MAX_ZOOM", "19"))
 # = the whole HalalAdz link + notify + support feature is OFF (503/disabled).
 HALALADZ_SHARED_SECRET = os.getenv("HALALADZ_SHARED_SECRET", "")
 HALALADZ_API_BASE = os.getenv("HALALADZ_API_BASE", "https://api.halaladz.com")
+# hzteam: SEPARATE secret for the support-answer API (HalalAdz Help bot);
+# the bot stays OFF while it is empty. Set with bin/set-secret.
+HALALADZ_SUPPORT_SECRET = os.getenv("HALALADZ_SUPPORT_SECRET", "")
 # ---- /halaladz ----
 
 # Relay bandwidth budget the bandwidth alert compares against (bytes/s;
