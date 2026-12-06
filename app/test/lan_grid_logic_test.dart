@@ -27,6 +27,12 @@ class _NoDecoder implements IpDecoder {
   Future<void> close() async {}
 }
 
+/// No keystore in widget tests: "nothing saved yet".
+class _EmptyStore extends LanGridStore {
+  @override
+  Future<LanGridConfig?> load() async => null;
+}
+
 Widget _app(Widget home, {String lang = 'en', double scale = 1.0, bool dark = false}) => MaterialApp(
       key: UniqueKey(),
       locale: Locale(lang),
@@ -225,7 +231,7 @@ void main() {
 
     testWidgets('set-up form: needs an address; nothing typed = an honest message', (tester) async {
       phone(tester, height: 1400);
-      await tester.pumpWidget(_app(const LanGridScreen()));
+      await tester.pumpWidget(_app(LanGridScreen(store: _EmptyStore())));
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byKey(const ValueKey('lvg-host')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('lvg-save')));
@@ -238,7 +244,7 @@ void main() {
       for (final lang in ['en', 'bn']) {
         testWidgets('200% text, $lang, dark=$dark: form and 3x3 grid have no overflow', (tester) async {
           phone(tester);
-          await tester.pumpWidget(_app(const LanGridScreen(), lang: lang, scale: 2.0, dark: dark));
+          await tester.pumpWidget(_app(LanGridScreen(store: _EmptyStore()), lang: lang, scale: 2.0, dark: dark));
           await tester.pump(const Duration(milliseconds: 500));
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(_app(

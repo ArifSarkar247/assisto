@@ -624,7 +624,7 @@ class LanTile extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white, fontSize: 12)),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white)),
                     ),
                   ),
                 Positioned(
@@ -637,7 +637,7 @@ class LanTile extends StatelessWidget {
                     child: Text(live ? '${feed.cam.name} · $q' : feed.cam.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
                   ),
                 ),
               ]),
@@ -696,7 +696,8 @@ class _LanBigViewState extends State<LanBigView> {
                       ? RawImage(key: const ValueKey('lvg-big'), image: f.image, fit: BoxFit.contain)
                       : Center(
                           child: Text(LanTile.statusText(t, f.status),
-                              textAlign: TextAlign.center, style: const TextStyle(color: Colors.white)),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white)),
                         ),
                 ),
               ),
@@ -704,7 +705,8 @@ class _LanBigViewState extends State<LanBigView> {
             Padding(
               padding: const EdgeInsets.all(12),
               child: Text(f.cam.singleStream ? t.lvgOneStream : t.lvgBigNote,
-                  textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70)),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70)),
             ),
           ]),
         ),
