@@ -134,20 +134,55 @@ def _verified():
 _BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
+def _canon(s):
+    """train-real: one form for Bangla text — a keyboard types ড + ় where
+    the data has the single letter ড় (U+09DC); NFC makes both the same."""
+    import unicodedata
+    return unicodedata.normalize("NFC", str(s or "")).lower()
+
+
 def search(q):
     # train-e2e: "৭৭১" (Bangla digits) and the English name ("Rangpur
     # Express") found nothing before
-    q = str(q or "").strip().lower().translate(_BN_DIGITS)
+    q = _canon(q).strip().translate(_BN_DIGITS)
     out = []
     checked = checked_nos()
+    here = _station_query(q)
     for t in TG.timetable()["trains"]:
-        names = [t["no"].lower(), t["name_bn"].lower(), str(t.get("name_en") or "").lower()]
+        names = [_canon(t["no"]), _canon(t["name_bn"]), _canon(t.get("name_en"))]
         for s in t["stops"]:
             st = TG.stations().get(s["st"]) or {}
-            names += [st.get("bn", "").lower(), st.get("en", "").lower()]
+            names += [_canon(st.get("bn")), _canon(st.get("en"))]
         if not q or any(q in n for n in names if n):
-            out.append(train_summary(t, checked))
+            row = train_summary(t, checked)
+            # train-real: "I am at Bogura — which train, when?" The row says
+            # when THIS train is at the searched station (official time).
+            stop = next((s for s in t["stops"] if s["st"] in here), None) if here else None
+            if stop is not None:
+                info = TG.stations().get(stop["st"]) or {}
+                row["at"] = {"id": stop["st"], "bn": info.get("bn", ""), "en": info.get("en", ""),
+                             "arr": stop.get("arr"), "dep": stop.get("dep"),
+                             "time": stop.get("dep") or stop.get("arr")}
+            out.append(row)
+    if here:
+        # trains that stop there first, in clock order; the rest after
+        out.sort(key=lambda r: (0, r["at"]["time"] or "99:99") if r.get("at") else (1, ""))
     return out[:60]
+
+
+def _station_query(q):
+    """Station codes the query names: exact name first, else a name that
+    starts with it (3+ letters). Empty when the query is a train."""
+    if len(q) < 3 or q.isdigit():
+        return set()
+    exact, start = set(), set()
+    for code, st in TG.stations().items():
+        for n in (_canon(st.get("bn")), _canon(st.get("en"))):
+            if n and n == q:
+                exact.add(code)
+            elif n and n.startswith(q):
+                start.add(code)
+    return exact or start
 
 
 def data_meta():
