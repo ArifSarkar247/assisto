@@ -650,6 +650,10 @@ Map<String, GallerySpec> gallerySpecs() {
     'chx_communities_empty': (build: (_) => CommunitiesHomeScreen(identity: _identity), mode: FakeMode.empty, full: true),
     'chx_community': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 31, 'name': l == 'bn' ? 'মিরপুর ১০ প্রতিবেশী' : 'Mirpur 10 neighbours', 'viewer_role': 'admin', 'description': l == 'bn' ? 'ব্লক সি — বাজার, নিরাপত্তা, পানি-বিদ্যুৎ' : 'Block C — market, security, utilities'}, identity: _identity), mode: FakeMode.data, full: true),
     'chx_join_link': (build: (_) => SpaceLinkScreen(link: SpaceLink.parse('https://lifeassisto.com/cm/k7m2p9q4rt')!), mode: FakeMode.data, full: true),
+    // cm-invite-count: the 6-group HalalAdz community — rules under
+    // Announcements / Help, "1 member" / "2 members" / bn digits.
+    'cmx_halaladz': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
+    'cmx_halaladz_bottom': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
     // m3-circle: My Circle like WhatsApp — Add flow states, New chat, Requests.
     'm3_add_circle': (build: (_) => const M3AddToCircleScreen(), mode: FakeMode.data, full: true),
     'm3_add_found': (build: (_) => const M3AddToCircleScreen(initialNumber: '+880 1711-000777'), mode: FakeMode.data, full: true),

@@ -12,7 +12,6 @@ import '../../messenger_community_api.dart';
 import '../../messenger_group_api.dart';
 import '../../state.dart';
 import '../../theme.dart';
-import '../../widgets/notif_models.dart' show notifLocalizeDigits; // launchsweep
 import '../../widgets/msgr_community_card.dart';
 import '../../widgets/msgr_mod_report_sheet.dart';
 import '../../widgets/space_invite_sheet.dart'; // channels
@@ -21,6 +20,7 @@ import 'package:assisto/widgets/app_sheet.dart';
 import 'community_members_screen.dart';
 import 'community_message_requests_screen.dart';
 import 'community_settings_screen.dart';
+import '../../widgets/count_text.dart'; // cm-invite-count
 import '../../ads/sponsor_widgets.dart' show SponsoredPostSlot; // p2-money
 import '../../feature_gates.dart' show kCommunityAlertsBuilt; // f6
 
@@ -616,7 +616,65 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
     );
   }
 
+  /// cm-invite-count (owner 6 Dec): a group's rules are visible right under
+  /// its card (tap = the rules dialog, with Edit for admins), so a newcomer
+  /// reads them before joining — not hidden behind the overflow menu.
   Widget _groupCard(Map<String, dynamic> g, {bool announcements = false}) {
+    final card = _groupCardBody(g, announcements: announcements);
+    final rules = '${g['rules'] ?? ''}'.trim();
+    if (rules.isEmpty) return card;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        card,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.sm),
+          child: Semantics(
+            button: true,
+            label: _t.communityViewRules,
+            child: InkWell(
+              key: ValueKey('cm-rules-${g['id']}'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _viewRules(g),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: Gap.md, vertical: Gap.sm),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.rule_rounded,
+                          size: 18, color: scheme.ds.primaryInk),
+                      const SizedBox(width: Gap.sm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(_t.communityRulesTitle,
+                                style: AType.labelMedium.copyWith(
+                                    color: scheme.ds.primaryInk,
+                                    fontWeight: FontWeight.w700)),
+                            Text(rules,
+                                style: AType.bodySmall
+                                    .copyWith(color: scheme.ds.muted)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _groupCardBody(Map<String, dynamic> g, {bool announcements = false}) {
     final state = '${g['_state'] ?? 'joined'}';
     if (state != 'joined') {
       final openJoin = '${g['join_mode'] ?? 'request'}' == 'open';
@@ -624,7 +682,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
         name: '${g['name'] ?? ''}',
         description: '${g['description'] ?? ''}',
         photoRef: g['photo_ref']?.toString(),
-        countLabel: _t.communityMemberCount(notifLocalizeDigits(context, '${g['member_count'] ?? 0}')),
+        countLabel: memberCountText(context, g['member_count']),
         trailing: state == 'requested'
             ? MsgrActionChip(
                 label: _t.communityRequested,
@@ -647,7 +705,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
       name: '${g['name'] ?? ''}',
       description: '${g['description'] ?? ''}',
       photoRef: g['photo_ref']?.toString(),
-      countLabel: _t.communityMemberCount(notifLocalizeDigits(context, '$count')),
+      countLabel: memberCountText(context, count),
       badge: announcementsOnly
           ? Row(
               mainAxisSize: MainAxisSize.min,

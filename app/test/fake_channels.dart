@@ -103,6 +103,38 @@ Map<String, dynamic>? fakeChannelsGet(String path,
             'member_count': 312, 'group_count': 3, 'viewer_role': null,
             'state': 'none'};
   }
+  // cm-invite-count: the 6-group HalalAdz-style community (sample rules,
+  // member counts 1 / 2 / large) for the gallery.
+  if (p == 'community/35/groups') {
+    Map<String, dynamic> grp(int id, String name, String kind, int n,
+            {String rules = '', String join = 'open'}) =>
+        {'id': id, 'name': name, 'kind': kind, 'join_mode': join,
+         'member_count': n, 'rules': rules, 'circle_group_id': 950 + id,
+         if (kind == 'announcements') 'announcements_only': true};
+    return {
+      'viewer_role': 'member',
+      'joined': [
+        grp(61, 'ঘোষণা · Announcements', 'announcements', 2,
+            join: 'request',
+            rules: bn
+                ? '১. এখানে শুধু HalalAdz Team পোস্ট করে।\n২. পেমেন্ট, নীতি ও অ্যাপ আপডেটের খবর এখানে আসে।'
+                : '1. Only the HalalAdz Team posts here.\n2. Payments, policy and app update news comes here.'),
+        grp(62, 'সাহায্য ও প্রশ্ন · Help and questions', 'topic', 1,
+            rules: bn
+                ? '১. প্রশ্ন সংক্ষেপে লিখুন, স্ক্রিনশট দিন।\n২. ফোন নম্বর বা পাসওয়ার্ড কখনো পোস্ট করবেন না।\n৩. সম্মান রেখে কথা বলুন।'
+                : '1. Ask briefly and add a screenshot.\n2. Never post a phone number or password.\n3. Be respectful.'),
+      ],
+      'joinable': [
+        grp(63, 'প্রকাশক কর্নার · Publisher corner', 'topic', 2),
+        grp(64, 'বিজ্ঞাপনদাতা কর্নার · Advertiser corner', 'topic', 1),
+        grp(65, 'ডেভেলপার ও SDK · Developers and SDK', 'topic', 0,
+            join: 'request'),
+        grp(66, 'পরামর্শ · Suggestions', 'topic', 12500),
+      ],
+      'requested': [],
+      'join_requests': [],
+    };
+  }
   final g = RegExp(r'^community/(\d+)/(groups|invite)$').firstMatch(p);
   if (g != null) {
     if (g.group(2) == 'invite') {
