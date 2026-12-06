@@ -1,0 +1,3 @@
+antitheft-nine state (paused 6 Dec): branch agent/antitheft-nine (merged origin/ci/b333); ARB test branch ci/antitheft-nine2-arb; checks 47622740710 GREEN on f5025e9f.
+E2E API 34 run 47620100650: 8/10 pass (alarm in Doze 0.9 s, lock, p95 grab->family 16.1 s, photo reaches A); the 2 location fails are fixed in f5025e9f, verification run 47626121835 (status at pause in report).
+Next: read 47626121835 result; API 26 run (group start+atproof+atnine, api_level 26); battery hour (start+atbattery); then send green sha to integrator aa4b20e8703c2cd9d; base fix train_paste_screen import also needed on b333.
