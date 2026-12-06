@@ -148,9 +148,12 @@ void main() {
       expect(p.targetHeight, 480);
     });
 
-    test('only an extreme path pauses: estimate < 40 kbit/s, or > 15 % loss', () {
+    test('only an extreme path pauses: estimate < 20 kbit/s, or > 15 % loss', () {
       final hard = CallNetPolicy();
-      final a = [for (var i = 0; i < 3; i++) hard.onSample(s(35, 200, 1), sendingVideo: true)];
+      final a = [for (var i = 0; i < 3; i++) hard.onSample(s(15, 200, 1), sendingVideo: true)];
+      final keep = CallNetPolicy();
+      final k = [for (var i = 0; i < 6; i++) keep.onSample(s(31, 360, 3), sendingVideo: true)];
+      expect(k.any((x) => x.paused), isFalse, reason: 'calls2emu 47621014839: 31 kbit/s keeps a tiny picture');
       expect(a.last.paused, isTrue);
       final lossy = CallNetPolicy();
       final b = [for (var i = 0; i < 3; i++) lossy.onSample(s(900, 120, 18), sendingVideo: true)];
