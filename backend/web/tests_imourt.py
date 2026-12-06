@@ -163,7 +163,8 @@ class RealTestFlowTests(_Base):
         self.link(code="WRONG1")
         e = [x for x in self.owner_events() if x["step"] == "link"][-1]
         self.assertFalse(e["ok"])
-        self.assertIn(e["code"], ("DV1003", "vendor_wrong_code"))
+        self.assertIn(e["code"], ("DV1003", "wrong_code", "vendor_wrong_code"))
+        self.assertTrue(RT.hint(e["code"], "en").startswith("Safety Code wrong"))
         html = self.c.get("/owner/imou-devices").content.decode()
         self.assertIn('data-check="link" data-state="fail"', html)
         self.assertNotIn("WRONG1", html + json.dumps(self.owner_events()))
