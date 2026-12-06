@@ -1281,6 +1281,15 @@ EN.update({
     "ff_before": "Before", "ff_after": "After", "ff_rejected": "Rejected",
     "ff_no_log": "No changes yet.",
     "m_ff_dod": "Not saved: DONE needs all 9 checks ticked.",
+    "ff_pt_title": "Preview testers (see every OFF feature)",
+    "ff_pt_intro": "Accounts on this list see every switched-off feature as a preview, exactly like you, on any phone. Everyone else does not. Remove an account to take the previews away.",
+    "ff_pt_empty": "No preview testers yet. Add a tester's phone number or email below.",
+    "ff_pt_remove": "remove", "ff_pt_remove_btn": "Remove ticked",
+    "ff_pt_add": "Add testers (phone number or email of their Assisto account)",
+    "ff_pt_add_note": "Separate several with commas or new lines. Only the account id is stored; the list shows a masked number or email.",
+    "ff_pt_add_btn": "Add testers",
+    "ff_where": "Where in the app",
+    "m_ff_pt_notfound": "Not saved: an entry matches no active Assisto account. Check the phone number or email and try again.",
 })
 BN.update({
     "nav_features": "ফিচার",
@@ -1309,6 +1318,15 @@ BN.update({
     "ff_before": "আগে", "ff_after": "পরে", "ff_rejected": "বাতিল",
     "ff_no_log": "এখনো কোনো পরিবর্তন নেই।",
     "m_ff_dod": "সংরক্ষণ হয়নি: সম্পন্ন রাখতে ৯টি শর্তেই টিক লাগবে।",
+    "ff_pt_title": "প্রিভিউ টেস্টার (সব বন্ধ ফিচার দেখেন)",
+    "ff_pt_intro": "এই তালিকার অ্যাকাউন্টগুলো ঠিক আপনার মতো সব বন্ধ ফিচার প্রিভিউ হিসেবে দেখেন, যেকোনো ফোনে। অন্য কেউ দেখেন না। কাউকে সরালে তাঁর প্রিভিউ বন্ধ হয়ে যায়।",
+    "ff_pt_empty": "এখনো কোনো প্রিভিউ টেস্টার নেই। নিচে টেস্টারের ফোন নম্বর বা ইমেইল যোগ করুন।",
+    "ff_pt_remove": "সরান", "ff_pt_remove_btn": "টিক দেওয়াগুলো সরান",
+    "ff_pt_add": "টেস্টার যোগ করুন (তাঁর Assisto অ্যাকাউন্টের ফোন নম্বর বা ইমেইল)",
+    "ff_pt_add_note": "একাধিক হলে কমা বা নতুন লাইনে লিখুন। শুধু অ্যাকাউন্ট নম্বর রাখা হয়; তালিকায় নম্বর বা ইমেইল ঢাকা অবস্থায় দেখায়।",
+    "ff_pt_add_btn": "টেস্টার যোগ করুন",
+    "ff_where": "অ্যাপে কোথায়",
+    "m_ff_pt_notfound": "সংরক্ষণ হয়নি: একটি লেখা কোনো চালু Assisto অ্যাকাউন্টের সাথে মেলেনি। ফোন নম্বর বা ইমেইল দেখে আবার চেষ্টা করুন।",
 })
 # ---- /feature-flags ----
 
@@ -2567,3 +2585,31 @@ BN.update({
     "lh_p0_register_5xx": "অ্যাকাউন্ট খোলায় সার্ভার এরর", "lh_p0_server_5xx_spike": "সার্ভার এরর হঠাৎ বেড়েছে",
 })
 # ---- /livemon ----
+# ---- ads-guard ---- Ads page: where the numbers come from (owner 17 Nov)
+EN.update({
+    "ads_src_label": "Source of these numbers:",
+    "ads_src_events": "app events — estimated (each phone reports the impression, click and Google's estimated value per impression). Not the AdMob payout.",
+    "ads_src_api": "AdMob Reporting API",
+    "ads_src_real": "Real-ad impressions", "ads_src_test": "Test-ad impressions (not income)",
+    "ads_src_last": "Last event",
+    "ads_src_ids_off": "Real AdMob ids are OFF: every ad is a Google test ad and earns nothing; nothing here is income.",
+    "ads_src_no_api": "No AdMob Reporting API sync is connected, so there is no last-sync time; AdMob's own Reports page is the true payout figure. To connect it later (needs your Google login once):",
+    "ads_src_step1": "Google Cloud Console → a project → APIs & Services → Library → enable “AdMob API”.",
+    "ads_src_step2": "OAuth consent screen → External → add your AdMob Google account as a test user.",
+    "ads_src_step3": "Credentials → Create credentials → OAuth client ID (type: Web application, redirect https://lifeassisto.com/owner/admob/oauth) → copy the client ID and secret.",
+    "ads_src_step4": "Send them to the developer; you then sign in once with the AdMob account (scope admob.readonly). Service accounts are not supported by the AdMob API.",
+})
+BN.update({
+    "ads_src_label": "এই সংখ্যাগুলো কোথা থেকে:",
+    "ads_src_events": "অ্যাপের ইভেন্ট — আনুমানিক (প্রতিটি ফোন ইমপ্রেশন, ক্লিক ও প্রতি ইমপ্রেশনে Google-এর আনুমানিক মান পাঠায়)। এটি AdMob-এর আসল পেমেন্ট নয়।",
+    "ads_src_api": "AdMob Reporting API",
+    "ads_src_real": "আসল বিজ্ঞাপনের ইমপ্রেশন", "ads_src_test": "টেস্ট বিজ্ঞাপনের ইমপ্রেশন (আয় নয়)",
+    "ads_src_last": "শেষ ইভেন্ট",
+    "ads_src_ids_off": "আসল AdMob আইডি বন্ধ: সব বিজ্ঞাপন Google-এর টেস্ট বিজ্ঞাপন, কোনো আয় হয় না; এখানে কিছুই আয় নয়।",
+    "ads_src_no_api": "AdMob Reporting API সংযুক্ত নেই, তাই “শেষ সিঙ্ক” সময় নেই; আসল আয় AdMob-এর Reports পাতায়। পরে সংযোগ করতে (একবার আপনার Google লগইন লাগবে):",
+    "ads_src_step1": "Google Cloud Console → একটি প্রজেক্ট → APIs & Services → Library → “AdMob API” চালু করুন।",
+    "ads_src_step2": "OAuth consent screen → External → আপনার AdMob-এর Google অ্যাকাউন্টকে test user হিসেবে যোগ করুন।",
+    "ads_src_step3": "Credentials → Create credentials → OAuth client ID (ধরন: Web application, redirect https://lifeassisto.com/owner/admob/oauth) → client ID ও secret কপি করুন।",
+    "ads_src_step4": "এগুলো ডেভেলপারকে দিন; তারপর AdMob অ্যাকাউন্ট দিয়ে একবার সাইন-ইন (scope admob.readonly)। AdMob API-তে service account চলে না।",
+})
+# ---- /ads-guard ----

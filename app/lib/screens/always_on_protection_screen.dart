@@ -13,6 +13,7 @@ import '../config.dart';
 import '../l10n/app_localizations.dart';
 import '../services/antitheft_resume.dart'; // at-heartbeat
 import '../services/antitheft_service.dart';
+import '../services/antitheft_logic.dart' show SnatchSensitivity; // flag-antitheft
 import '../services/own_device_guard.dart'; // grab-guard
 import 'battery_guidance_screen.dart';
 import 'intruder_consent_screen.dart'; // at100
@@ -269,6 +270,7 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
     String? homeWifi,
     String? wifiHash,
     bool? alertNominee,
+    String? snatchSensitivity,
   }) async {
     final tr = AppLocalizations.of(context);
     final pin = await const SecurityGuard().askPin(context, tr);
@@ -285,6 +287,7 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
         homeWifi: homeWifi,
         wifiHash: wifiHash,
         alertNominee: alertNominee,
+        snatchSensitivity: snatchSensitivity,
       );
       IntruderSnap.after(resp); // at100: wrong PIN -> consented photo
       if (resp['reason'] == 'no_wifi') {
@@ -298,6 +301,7 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
           await AntiTheftService.configure(cfg.cast<String, dynamic>());
         }
         await _load();
+        if (snatchSensitivity != null) _snack(tr.fatSensSaved);
       } else {
         _snack(tr.securityBadPin);
       }
@@ -496,6 +500,49 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
     return DateFormat('d MMM, h:mm a', lang).format(d.toLocal());
   }
 
+  /// flag-antitheft: the owner's grab sensitivity (PIN-gated on save).
+  Widget _sensitivityCard(AppLocalizations tr) {
+    final cur = SnatchSensitivity.clean(_state['snatch_sensitivity'] as String?);
+    Widget option(String value, String title, String body) {
+      final on = cur == value;
+      return Semantics(
+        selected: on,
+        inMutuallyExclusiveGroup: true,
+        child: ListTile(
+          minVerticalPadding: Gap.sm,
+          leading: Icon(on
+              ? Icons.radio_button_checked_rounded
+              : Icons.radio_button_unchecked_rounded),
+          title: Text(title),
+          subtitle: Text(body),
+          onTap: _busy || on
+              ? null
+              : () => _saveSettings(snatchSensitivity: value),
+        ),
+      );
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.directions_run_rounded),
+              title: Text(tr.fatSensTitle),
+              subtitle: Text(tr.fatSensBody),
+            ),
+            option(SnatchSensitivity.low, tr.fatSensLow, tr.fatSensLowBody),
+            option(SnatchSensitivity.normal, tr.fatSensNormal,
+                tr.fatSensNormalBody),
+            option(SnatchSensitivity.high, tr.fatSensHigh, tr.fatSensHighBody),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _nightGuardCard(AppLocalizations tr) {
     final count = (_state['home_wifi_count'] as num?)?.toInt() ?? 0;
     return DsCard(padding: EdgeInsets.zero, child: Padding(
@@ -571,6 +618,8 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
           const SizedBox(height: Gap.md),
           _nightGuardCard(tr),
           const SizedBox(height: Gap.md),
+          _sensitivityCard(tr), // flag-antitheft
+          const SizedBox(height: Gap.md),
           _timelineLink(tr),
           const SizedBox(height: Gap.md),
         ],
@@ -587,16 +636,14 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
     // When the server says ON but the native service is NOT running, say so
     // honestly (battery optimisation can kill it — guidance below).
     final degraded = on && !_running;
-    final bg = !on
-        ? Brand.warning.withValues(alpha: 0.14)
-        : (degraded
-            ? Brand.warning.withValues(alpha: 0.14)
-            : Brand.success.withValues(alpha: 0.12));
+    // design3: OPAQUE tinted surfaces (a translucent tint let the card's
+    // blue shadow through — the "on" card looked muddy) + AA inks
+    final ds = DsTokens.of(context);
+    final warnBg = Color.alphaBlend(Brand.warning.withValues(alpha: 0.14), ds.card);
+    final bg = !on ? warnBg : (degraded ? warnBg : ds.successBg);
     final fg = !on
         ? Brand.warnInk(context)
-        : (degraded
-            ? Brand.warnInk(context)
-            : AssistoTokens.of(context).success);
+        : (degraded ? Brand.warnInk(context) : ds.successInk);
     final title = !on
         ? tr.atStateOff
         : (degraded ? tr.atStateDegraded : tr.atStateOn);
@@ -622,11 +669,20 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(color: fg, fontWeight: FontWeight.w700)),
+                      Row(children: [
+                        Flexible(
+                          child: Text(title,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(color: fg, fontWeight: FontWeight.w700)),
+                        ),
+                        // design3: a gently pulsing dot while protection runs
+                        if (on && !degraded) ...[
+                          const SizedBox(width: Gap.sm),
+                          DsStatusDot(color: ds.success),
+                        ],
+                      ]),
                       const SizedBox(height: Gap.xxs),
                       Text(body,
                           style: Theme.of(context).textTheme.bodySmall),
@@ -638,17 +694,9 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
             const SizedBox(height: Gap.sm),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: _busy
-                  ? const Padding(
-                      padding: EdgeInsets.all(Gap.sm),
-                      child: SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2)),
-                    )
-                  : (!on
-                      ? DsButton(onPressed: _enable, icon: Icons.shield_rounded, label: tr.atTurnOn)
-                      : DsButton.secondary(onPressed: _disable, icon: Icons.lock_open_rounded, label: tr.atTurnOff)),
+              child: !on
+                  ? DsButton(busy: _busy, onPressed: _enable, icon: Icons.shield_rounded, label: tr.atTurnOn)
+                  : DsButton.secondary(busy: _busy, onPressed: _disable, icon: Icons.lock_open_rounded, label: tr.atTurnOff),
             ),
           ],
         ),

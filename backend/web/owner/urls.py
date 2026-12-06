@@ -12,6 +12,7 @@ from . import views_cctvtraffic as CCTVT   # cctvguard
 from . import views_imoudev as IMOUDEV   # cctvconnect
 from . import views_cctvpartners as CCTVP  # cctvroles
 from . import views_mapsusage as MAPSU   # mapscost
+from . import views_trackerpkt as TRKPKT   # flag-vehicle
 from . import views_emailhealth as EMAILH   # emailrel
 from . import views_safeplans as SAFEP   # safeplans
 from . import views_plans as PLANSV      # plansprep: Plans & prices
@@ -48,6 +49,7 @@ from . import views_market as MKT     # amarket
 from . import views_safety as SAF    # adminsafe: stats, actions, appeals, staff
 from . import views_buylinks as BUY   # chipbuy2: own-shop buy links
 from . import views_recovery as RCV   # recovery: account recovery queue
+from . import views_halaladz as HZS   # halaladz: HalalAdz support inbox
 
 _ASSETS = {"owner.css": "text/css; charset=utf-8",
            "owner.js": "application/javascript; charset=utf-8"}
@@ -154,6 +156,8 @@ urlpatterns = [
     path("ai", AIRT.ai_page),                                     # ai-router
     path("ai-usage", AIU.ai_usage),                              # aifinal: AI usage log
     path("ai-levels", AILV.ai_levels),                           # aifinal: answer levels
+    path("features/preview-testers", FF1.preview_testers_save),   # preview-testers
+    path("tracker-packets", TRKPKT.tracker_packets),   # flag-vehicle: raw tracker packets
     path("features/<str:key>", FF1.feature_save),                # feature-flags
     path("ai-reports", AIR.ai_reports),                          # ai-report
     path("ai-reports/<int:pk>/resolve", AIR.ai_report_resolve),  # ai-report
@@ -180,6 +184,9 @@ urlpatterns = [
     path("missing/<int:pk>/act", MIS.missing_action),              # missing
     path("recovery", RCV.recovery),                                # recovery
     path("recovery/<int:pk>/act", RCV.recovery_action),            # recovery
+    path("halaladz-support", HZS.hz_inbox),                        # halaladz
+    path("halaladz-support/<int:pk>", HZS.hz_thread),              # halaladz
+    path("halaladz-support/<int:pk>/act", HZS.hz_thread_act),      # halaladz
     path("blood", BLD.blood),                                      # blood
     path("blood/<int:pk>/act", BLD.blood_action),                  # blood
     path("blood/slip/<int:pk>", BLD.blood_slip),                   # blood
