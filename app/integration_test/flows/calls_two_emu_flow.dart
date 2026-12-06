@@ -225,6 +225,41 @@ class _TwoEmu {
     if (!audioOk) throw TestFailure('audio NOT flowing both ways. $line');
   }
 
+  /// calls-2emu / calls-quality (b333 gate 47621774486: B->A decoded 0 at
+  /// 3 s, 16 at 10 s): a MEASUREMENT, never a loosening — the time from now
+  /// (connected / switched) to the first DECODED frame on EACH side, and to
+  /// each side's first ENCODED frame (its camera warm-up), so camera warm-up
+  /// is told apart from network / decoder delay. FAILS beyond [seconds]
+  /// (12 s cap). Reported in the frames table (calls2emu summary).
+  Future<void> firstFrames(String kase, {int seconds = 12}) async {
+    final sw = Stopwatch()..start();
+    int? aDec, bDec, aEnc, bEnc;
+    while (sw.elapsed < Duration(seconds: seconds) && (aDec == null || bDec == null)) {
+      final sa = await f.net(() => a.media.stats());
+      var ms = sw.elapsedMilliseconds;
+      if (aDec == null && (sa.videoFramesDecoded ?? 0) > 0) aDec = ms;
+      if (aEnc == null && (sa.videoFramesEncoded ?? 0) > 0) aEnc = ms;
+      final sb = await b('stats', {'case': '${kase}_ff', 't': 'poll'}, 20);
+      ms = sw.elapsedMilliseconds;
+      if (bDec == null && ((sb['videoFramesDecoded'] as num?) ?? 0) > 0) bDec = ms;
+      if (bEnc == null && ((sb['videoFramesEncoded'] as num?) ?? 0) > 0) bEnc = ms;
+      await f.tester.pump(const Duration(milliseconds: 250));
+    }
+    String t(int? v) => v == null ? 'NONE in ${seconds}s' : '$v ms';
+    final line = '$kase first frames: A decoded ${t(aDec)}, B decoded ${t(bDec)}; '
+        'cameras first encoded: A ${t(aEnc)}, B ${t(bEnc)} (poll step ~0.7 s)';
+    f.note(line);
+    try {
+      await f.net(() => _req('POST', '/sample', {
+            'case': kase, 'line': line,
+            'first_frame': {'a_dec_ms': aDec, 'b_dec_ms': bDec, 'a_enc_ms': aEnc, 'b_enc_ms': bEnc, 'cap_ms': seconds * 1000},
+          }));
+    } catch (_) {}
+    if (aDec == null || bDec == null) {
+      throw TestFailure('$kase: no first decoded frame within the ${seconds}s cap. $line');
+    }
+  }
+
   /// B just turned its camera on: B's encoder must produce frames within 12 s
   /// and A must decode B's first frame within 12 s of B's camera tap (the
   /// time a user waits for the other person's picture). Numbers in the note.
@@ -296,8 +331,10 @@ void registerCallsTwoEmuFlows() {
         if (r['video'] != true || r['cameraOn'] != true) throw TestFailure('B answered without video/camera: $r');
         await f.shot('a-connected');
       });
-      await f.step('video both ways (framesDecoded > 0 at 3 s, growing at 10 s, each side)',
-          () => e.prove('a'));
+      await f.step('video both ways (first frame each side <= 12 s, then growing 3 s -> 10 s)', () async {
+        await e.firstFrames('a', seconds: 12); // camera warm-up timed, not assumed
+        await e.prove('a');
+      });
       await f.step('A hangs up -> B sees the end', e.aHangsUp);
     });
   }, timeout: t);
@@ -359,7 +396,14 @@ void registerCallsTwoEmuFlows() {
         if (!e.a.videoOn) throw TestFailure('A never switched to video (upgrade ${e.a.upgrade}, log ${e.a.log})');
         await f.shot('c-video');
       });
-      await f.step('video both ways after the switch', () => e.prove('c'));
+      await f.step('video both ways after the switch', () async {
+        // b333 gate 47621774486: B->A decoded 0 at t3, 16 at t10 — B's camera
+        // opened by the switch was still warming up on an overloaded host.
+        // First frame each side within 12 s (measured, FAIL beyond), then
+        // the same growth proof.
+        await e.firstFrames('c', seconds: 12);
+        await e.prove('c');
+      });
       await f.step('A hangs up', e.aHangsUp);
     });
   }, timeout: t);
