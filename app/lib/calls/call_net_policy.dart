@@ -12,8 +12,9 @@ import 'call_controller.dart' show MediaStats;
 ///    Opus in-band FEC + DTX are always on (lost packets are rebuilt from the
 ///    next one; silence costs ~nothing) — imo's trick for 2G/3G voice;
 ///  * the cap for OUR outgoing video (bitrate / fps / resolution scale):
-///      normal 600 kbit/s 24 fps -> fair 350 kbit/s 20 fps;
-///      low-data 200 kbit/s 15 fps at half resolution;
+///      calls-quality ladder 720p 1.5 Mbit/s -> 480p 600k -> 320p 350k 20 fps
+///      -> 240p 150k 10 fps -> 180p 80k 8 fps (fair net caps at 320p, poor
+///      at 240p); low-data at most 240p 200 kbit/s 15 fps;
 ///  * AUDIO-ONLY FALLBACK: when the uplink can't carry video (available send
 ///    bandwidth < [pauseBelowKbps] or loss > [pauseLossPct] for
 ///    [pauseAfter] samples ≈ 6 s) our video is PAUSED — the voice goes on
@@ -25,6 +26,34 @@ import 'call_controller.dart' show MediaStats;
 /// The other phone runs the same policy for ITS uplink, so both directions
 /// adapt. Hysteresis everywhere: one bad sample never flips anything.
 enum NetTier { good, fair, poor }
+
+/// calls-quality: the camera capture size (decided once, at camera open).
+enum VideoCapture { hd720, sd480 }
+
+/// Below this smoothed uplink (kbit/s) the NEXT call opens the camera at
+/// 480p even on a capable phone.
+const double weakUplinkKbps = 900;
+
+/// 720p only on a phone with more than ~3 GB RAM (MemoryInfo.totalMem; a
+/// "3 GB" phone reports ~2.7–2.9 GB, so 3328 MB is the cut, as in
+/// LowRamTuning), not flagged low-RAM, and no weak uplink measured last call.
+/// Unknown RAM (0) = 480p (safe).
+VideoCapture videoCaptureFor(
+    {required int ramMb, required bool lowRam, double? lastUplinkKbps}) {
+  if (lowRam || ramMb <= 3328) return VideoCapture.sd480;
+  if (lastUplinkKbps != null && lastUplinkKbps < weakUplinkKbps) {
+    return VideoCapture.sd480;
+  }
+  return VideoCapture.hd720;
+}
+
+/// calls-quality: one rung of the live resolution ladder.
+class VideoRung {
+  const VideoRung(this.height, this.maxBps, this.fps);
+  final int height; // target picture height (720 / 480 / 320)
+  final int maxBps;
+  final int fps;
+}
 
 class MediaPlan {
   const MediaPlan({
@@ -89,15 +118,65 @@ class PolicyStep {
 class CallNetPolicy {
   CallNetPolicy({
     this.lowData = false,
-    this.pauseBelowKbps = 120,
+    this.pauseBelowKbps = 40,
     this.pauseLossPct = 15,
-    this.resumeAboveKbps = 250,
+    this.resumeAboveKbps = 120,
     this.pauseAfter = 3,
     this.resumeAfter = 5,
     this.tierAfter = 2,
     this.probeAfterSamples = 10,
     this.maxProbeAfterSamples = 60,
-  });
+    this.hd = false,
+  }) : rung = 1; // calls-quality: start at 480p, climb to 720p on a good uplink
+
+  /// calls-quality: the camera was opened at 720p ([VideoCapture.hd720]).
+  /// false = 480p capture: the ladder starts at 480p (the old plan values).
+  final bool hd;
+
+  /// The live resolution ladder (index = [rung]): 720p 1.5 Mbit/s, 480p
+  /// 600 kbit/s, 320p 350 kbit/s. Every call starts at 480p (a 720p first
+  /// keyframe on a 300 kbit/s start estimate took > 15 s to arrive on the CI
+  /// emulators, calls2emu 44254417569) and a 720p camera climbs to 720p
+  /// after [rungUpAfter] samples of an uplink that fills the 480p cap. The
+  /// ladder follows the uplink while the camera is OFF too, so turning the
+  /// camera on starts at a size the link can carry right now. Down one rung when the smoothed available
+  /// send bitrate stays under [rungDownKbps] for [rungDownAfter] samples;
+  /// up one rung (a probe) after [rungUpAfter] samples of an uplink that
+  /// fills the current cap — a probe that falls back within 10 samples
+  /// doubles the wait (max [maxRungUpAfter]). A fair/poor network (loss,
+  /// RTT, jitter) caps the ladder at 320p.
+  /// calls-quality (lead 18 Nov, world-class weak networks): below 320p the
+  /// picture keeps going small and slow — 240p 10 fps at 150 kbit/s, 180p
+  /// 8 fps at 80 kbit/s — instead of the old audio-only pause at < 120
+  /// kbit/s; video pauses only under [pauseBelowKbps] (40 kbit/s) or > 15 %
+  /// loss. The call screen says "Poor connection" meanwhile (CallQuality).
+  static const ladder = [
+    VideoRung(720, 1500000, 24),
+    VideoRung(480, 600000, 24),
+    VideoRung(320, 350000, 20),
+    VideoRung(240, 150000, 10),
+    VideoRung(180, 80000, 8),
+  ];
+  static const bottomRung = 4;
+  static const rungDownKbps = [900.0, 380.0, 200.0, 110.0];
+  static const rungDownAfter = 2;
+  static const rungUpAfter = 3;
+  static const maxRungUpAfter = 24;
+
+  /// current ladder rung (0 = 720p, 1 = 480p, 2 = 320p)
+  int rung;
+  int _downRun = 0, _upRun = 0, _sinceUp = 1 << 20, _samples = 0;
+  int _upWait = rungUpAfter;
+  int _probedRung = -1; // the rung the last up-step went to
+
+  /// smoothed available send bitrate (kbit/s, EMA) — the next call's
+  /// capture decision reads it (CallVideoProfile.lastUplinkKbps).
+  double? uplinkKbps;
+
+  /// the camera's own height for this call (720 or 480)
+  int get captureHeight => hd ? 720 : 480;
+
+  int get _topRung => hd ? 0 : 1;
 
   /// The person chose "Low-data calls" (or the other phone asked for it).
   bool lowData;
@@ -158,21 +237,73 @@ class CallNetPolicy {
         NetTier.poor => audioPoor,
       };
     }
-    final fair = tier != NetTier.good;
+    // calls-quality: a fair network caps the ladder at 320p, a poor one at
+    // 240p; the uplink may take it lower still
+    final cap = switch (tier) {
+      NetTier.good => _topRung,
+      NetTier.fair => 2,
+      NetTier.poor => 3,
+    };
+    final cur = rung.clamp(_topRung, bottomRung);
+    final r = ladder[cur > cap ? cur : cap];
+    // low-data: at most ~240p, 200 kbit/s, 15 fps (lower rungs still win)
+    final h = lowData && r.height > 240 ? 240 : r.height;
     return MediaPlan(
       audioMaxBps: a,
-      videoMaxBps: lowData ? 200000 : (fair ? 350000 : 600000),
-      videoMaxFps: lowData ? 15 : (fair ? 20 : 24),
-      videoScaleDown: lowData ? 2.0 : 1.0,
+      videoMaxBps: lowData && r.maxBps > 200000 ? 200000 : r.maxBps,
+      videoMaxFps: lowData && r.fps > 15 ? 15 : r.fps,
+      videoScaleDown: captureHeight / h < 1 ? 1.0 : captureHeight / h,
       videoActive: !videoPaused,
       opusPtimeMs: lowData ? 60 : null,
     );
+  }
+
+  /// The target picture height of our outgoing video right now.
+  int get targetHeight => (captureHeight / plan.videoScaleDown).round();
+
+  /// calls-quality: one step of the resolution ladder (uplink only; the
+  /// tier cap is applied in [plan]). Missing numbers never move it.
+  void _stepRung(double? kbps) {
+    _samples++;
+    if (kbps == null || kbps <= 0) return;
+    final u = uplinkKbps;
+    uplinkKbps = u == null ? kbps : u * 0.6 + kbps * 0.4;
+    if (_samples <= 1) return; // the estimate is still ramping up
+    _sinceUp++;
+    final e = uplinkKbps!;
+    final cur = rung.clamp(_topRung, bottomRung);
+    if (cur < bottomRung && e < rungDownKbps[cur]) {
+      _upRun = 0;
+      if (++_downRun >= rungDownAfter) {
+        rung = cur + 1;
+        _downRun = 0;
+        // a probe that failed quickly (the rung it went to could not hold):
+        // wait twice as long next time
+        if (_sinceUp <= 10 && cur == _probedRung) {
+          _upWait = (_upWait * 2).clamp(rungUpAfter, maxRungUpAfter);
+        }
+      }
+      return;
+    }
+    _downRun = 0;
+    if (cur > _topRung && e >= ladder[cur].maxBps / 1000 * 0.9) {
+      if (++_upRun >= _upWait) {
+        rung = cur - 1;
+        _probedRung = rung;
+        _upRun = 0;
+        _sinceUp = 0;
+      }
+    } else {
+      _upRun = 0;
+      if (_sinceUp > 10) _upWait = rungUpAfter; // the last probe held
+    }
   }
 
   /// One stats sample. [sendingVideo] = our camera is on in a video call
   /// (the pause logic is idle otherwise).
   PolicyStep onSample(MediaStats s, {required bool sendingVideo}) {
     _stepTier(tierOf(s));
+    _stepRung(s.availableKbps);
     var paused = false, resumed = false;
     if (!sendingVideo) {
       // voice call / camera off: nothing to pause; forget any pause state
@@ -184,6 +315,11 @@ class CallNetPolicy {
     }
     final b = s.availableKbps;
     final l = s.lossPct ?? 0;
+    // calls-quality (calls2emu 44261908414 + lead 18 Nov): on a 3G-like path
+    // libwebrtc's estimate under-reads (~60 kbit/s) and video was paused for
+    // 20 s although the link had room. Now the picture steps down to 180p
+    // 8 fps first; it pauses only under [pauseBelowKbps] (40 kbit/s — not
+    // even a 180p picture fits) or above [pauseLossPct] loss.
     final bad = (b != null && b < pauseBelowKbps) || l > pauseLossPct;
     final good = (b == null || b >= resumeAboveKbps) && l < 5;
     if (!videoPaused) {
