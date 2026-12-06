@@ -33,6 +33,8 @@ import '../messaging/chat_decor/decor_store.dart';
 import '../api.dart' show ApiClient; // bubbles2
 import '../messaging/in_call_bubbles.dart'; // bubbles2
 import '../push/push_service.dart' show appNavigatorKey; // bubbles2
+import '../calls/ring_checklist.dart' show RingCheckGate; // calls-quality
+import 'ring_checklist_screen.dart'; // calls-quality
 import '../calls/webrtc_media.dart' deferred as rtc;
 import '../l10n/app_localizations.dart';
 import '../push/lock_screen_guard.dart';
@@ -512,6 +514,16 @@ class _CircleCallScreenState extends State<CircleCallScreen>
 
   @override
   void dispose() {
+    // calls-quality (ring delivery per brand): after the FIRST call, a phone
+    // that still misses a ring setting gets the checklist once
+    if (_c?.isEnded ?? false) {
+      final incoming = !widget.outgoing;
+      RingCheckGate.afterCall(appNavigatorKey.currentState,
+          () => const RingChecklistScreen(firstRun: true),
+          // one prompt at a time: after an incoming call the Android 14
+          // full-screen dialog (play-fsi) may own this moment
+          skipNow: () async => incoming && !(await CallNative.canFullScreen()));
+    }
     final ar = AudioRouteService.instance;
     if (ar.askBluetooth == _askBluetooth) ar.askBluetooth = null;
     CallNative.inPip.removeListener(_onPip);

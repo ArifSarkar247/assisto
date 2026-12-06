@@ -45,6 +45,9 @@ import 'package:assisto/screens/circle_call_screen.dart';
 import 'package:assisto/audio/audio_route_service.dart'; // calls-quality
 import 'package:assisto/calls/call_native.dart'; // calls-quality
 import 'package:assisto/calls/call_video_profile.dart'; // calls-quality
+import 'package:assisto/calls/ring_checklist.dart'; // calls-quality
+import 'package:assisto/screens/ring_checklist_screen.dart'; // calls-quality
+import 'package:shared_preferences/shared_preferences.dart'; // calls-quality
 import 'package:assisto/perf/low_ram.dart'; // calls-quality
 
 import '../support/call_quality_watch.dart'; // calls-quality
@@ -900,6 +903,42 @@ void registerCallsQualityFlows() {
       await f.step('A hangs up', e.aHangsUp);
     });
   }, timeout: t);
+
+  realityFlow('18q_ringsetup', 'My Circle', 'Two emulators: after the FIRST call, the ring-setup checklist opens once (ring delivery per brand)',
+      (f) async {
+    await f.home();
+    final e = _TwoEmu(f);
+    await e.reset();
+    final prefs = await f.net(SharedPreferences.getInstance);
+    await f.net(() => prefs.remove(RingCheckGate.afterCallKey));
+    RingCheckGate.armed = true; // what main.dart does on a phone
+    try {
+      await e.kase('q_ring', () async {
+        await f.step('A voice-calls B; B answers; A hangs up', () async {
+          await e.qCall(video: false);
+          await f.tap(find.byKey(const Key('call-hangup')), settleSeconds: 2);
+          await e.b('waitEnded', const {}, 30);
+        });
+        await f.step('the ring-setup checklist opens right after the call (this phone misses a step)', () async {
+          await f.waitFor(find.byType(RingChecklistScreen), seconds: 10, what: 'ring checklist after the first call');
+          final rows = await f.net(() => RingChecklist.refresh());
+          f.note('q_ring: checklist rows ${rows.map((r) => r.toString()).toList()}');
+          await f.shot('q-ring-after-first-call');
+          await f.backToHome();
+        });
+        await f.step('a second call does NOT open it again', () async {
+          await e.qCall(video: false);
+          await e.aHangsUp();
+          await f.pumpFor(const Duration(seconds: 3));
+          if (find.byType(RingChecklistScreen).evaluate().isNotEmpty) {
+            throw TestFailure('the checklist opened again after the second call');
+          }
+        });
+      });
+    } finally {
+      RingCheckGate.armed = false;
+    }
+  }, timeout: const Duration(minutes: 6));
 
   realityFlow('18q_pip', 'My Circle', 'Two emulators: Home mid video call -> picture-in-picture, video keeps flowing, return restores',
       (f) async {
