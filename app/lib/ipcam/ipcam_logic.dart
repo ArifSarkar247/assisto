@@ -52,6 +52,8 @@ Future<(List<List<double>>?, T)> checkPersonOnce<T>(
   T first, {
   required Future<T?> Function() next,
   required bool Function() nightPending,
+  bool Function()? lastWasNight,
+  int dayConfirm = 1,
 }) async {
   var boxes = await detect(first);
   if (boxes != null && boxes.isEmpty && nightPending()) {
@@ -59,6 +61,14 @@ Future<(List<List<double>>?, T)> checkPersonOnce<T>(
     if (p2 != null) {
       final b2 = await detect(p2);
       if (b2 != null && b2.isNotEmpty) return (b2, p2);
+    }
+  }
+  // cctv-accuracy: a DAY person must also be on the next picture(s)
+  if (boxes != null && boxes.isNotEmpty && dayConfirm > 1 && !(lastWasNight?.call() ?? false)) {
+    for (var i = 1; i < dayConfirm; i++) {
+      final p2 = await next();
+      final b2 = p2 == null ? null : await detect(p2);
+      if (b2 == null || b2.isEmpty) return (<List<double>>[], first);
     }
   }
   return (boxes, first);

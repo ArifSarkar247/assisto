@@ -525,7 +525,7 @@ class _IpCamGuardScreenState extends State<IpCamGuardScreen> {
             next: () async {
               final p = _pipe;
               return p == null ? null : await p.grab(maxW: 640);
-            }, nightPending: () => guardNightPending);
+            }, nightPending: () => guardNightPending, lastWasNight: () => guardLastNight, dayConfirm: kPhoneDayConfirm);
       } catch (_) {
         boxes = null;
       }

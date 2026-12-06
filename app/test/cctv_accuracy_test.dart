@@ -4,7 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/ipcam/ipcam_logic.dart';
-import 'package:assisto/shop_motion.dart' show NightConfirm;
+import 'package:assisto/shop_motion.dart' show NightConfirm, kPhoneDayConfirm;
 
 void main() {
   group('checkPersonOnce (ipcam night re-check)', () {
@@ -61,6 +61,25 @@ void main() {
       }, nightPending: () => false);
       expect(boxes, hasLength(1));
       expect(asked, 0);
+    });
+
+    test('day: a person on ONE picture only (kitten, rain on the lens) is not an alert', () async {
+      final seen = [true, false];
+      var i = 0;
+      final (b, _) = await checkPersonOnce<int>((_) async => seen[i++] ? [<double>[0, 0, 1, 1, 0.6]] : <List<double>>[], 1,
+          next: () async => 2, nightPending: () => false, lastWasNight: () => false, dayConfirm: kPhoneDayConfirm);
+      expect(b, isEmpty);
+      i = 0;
+      final both = [true, true];
+      final (b2, p2) = await checkPersonOnce<int>((_) async => both[i++] ? [<double>[0, 0, 1, 1, 0.6]] : <List<double>>[], 1,
+          next: () async => 2, nightPending: () => false, lastWasNight: () => false, dayConfirm: kPhoneDayConfirm);
+      expect(b2, hasLength(1));
+      expect(p2, 1, reason: 'the first picture is the alert photo');
+      // a night check is not asked twice by this rule (night has its own)
+      i = 0;
+      final (b3, _) = await checkPersonOnce<int>((_) async => seen[i++] ? [<double>[0, 0, 1, 1, 0.6]] : <List<double>>[], 1,
+          next: () async => 2, nightPending: () => false, lastWasNight: () => true, dayConfirm: kPhoneDayConfirm);
+      expect(b3, hasLength(1));
     });
 
     test('no person and nothing pending: no second picture; a lost camera is safe', () async {

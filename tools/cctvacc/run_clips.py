@@ -86,6 +86,13 @@ class Setting:
                  "on" if self.ipcam_night_recheck else "off", self.spread_max))
 
 
+def ship_day_confirm() -> int:
+    """cctv_thresholds.json phone_day_confirm (phone / IP-camera Guard Box)."""
+    p = os.path.join(ROOT, "edge", "shopbox", "shopbox", "cctv_thresholds.json")
+    with open(p, encoding="utf-8") as f:
+        return int(json.load(f).get("phone_day_confirm", 1))
+
+
 def shipped(name: str = "before") -> Setting:
     from shopbox import thresholds as T
     from shopbox.night import NIGHT_SPREAD_MAX, PERSON_SCORE_NIGHT
@@ -494,10 +501,11 @@ def main(argv=None) -> int:
     # colour spread of exactly 0.0, grey daylight / rain 3.4-9.8 (see the
     # "decoded" lines). The sweep's best-on-dev setting and two stricter
     # variants are reported next to it so nothing is hidden.
-    after = replace(before, name="after", ipcam_night_recheck=True, spread_max=SHIP_SPREAD_MAX)
+    after = replace(before, name="after", ipcam_night_recheck=True, spread_max=SHIP_SPREAD_MAX,
+                    day_confirm=ship_day_confirm())
     variants = {
         "best_on_dev": best_dev,
-        "after+day_confirm2": replace(after, day_confirm=2),
+        "after_without_day_confirm": replace(after, day_confirm=1),
         "after+day0.50": replace(after, day_thr=0.50),
         "after+day0.50+confirm2": replace(after, day_thr=0.50, day_confirm=2),
     }
