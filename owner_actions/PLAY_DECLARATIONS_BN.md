@@ -54,13 +54,13 @@
 5. নিচের ইংরেজি লেখা পেস্ট করুন → ভিডিও লিংক দিন → **Save** → **Send changes for review**।
 
 ```
-Assisto "Use this phone as a camera": the user turns their own old phone into a camera for their own shop or home. It starts only when the user taps Start on that screen, after granting the camera permission. A camera-type foreground service keeps watching while the screen is off, so the old phone does not have to keep its screen lit all night. While it runs, Android's camera indicator and our ongoing notification "This phone is working as a camera" with a Stop button are always visible. With the screen off only still frames are checked on the phone; when there is movement, one photo is sent to the owner (and family members the owner allowed), and the owner can open live view. No video is recorded and no audio is captured with the screen off. It never starts at boot or by itself, and stops on Stop (notification or screen) or when the user closes the app.
+Assisto "Use this phone as a camera": the user turns their own old phone into a camera for their own shop or home. It starts only when the user taps "Start camera" on that screen, after granting the camera permission. A camera-type foreground service keeps watching while the screen is off, so the old phone does not have to keep its screen lit all night. While it runs, Android's camera indicator and our ongoing notification "This phone is working as a camera" with a Stop button are always visible. With the screen off only still frames are checked on the phone; when there is movement, one photo is sent to the owner (and family members the owner allowed), and the owner can open live view. No video is recorded and no audio is captured with the screen off. It never starts at boot or by itself, and stops on Stop (notification or screen) or when the user closes the app.
 Impact if delayed or stopped: the shop or home is not watched while the screen is off; the user must keep the screen on all night.
 ```
 
 **Video (≤৩০ সে):**
 1. পুরনো ফোনে Assisto → মেনু → পরিবার ও নিরাপত্তা → CCTV পাহারা → "এই ফোনকে ক্যামেরা বানান" (আগে থেকে জোড়া লাগানো)।
-2. **Start** চাপুন → লাল "এই ফোন ক্যামেরা" ব্যানার।
+2. **Start camera** চাপুন → লাল "এই ফোন ক্যামেরা" ব্যানার।
 3. পাওয়ার বোতাম চাপুন (স্ক্রিন বন্ধ)। আবার খুলে নোটিফিকেশন নামান: "This phone is working as a camera" আর **Stop** দেখান।
 4. স্ক্রিন বন্ধ রেখে সামনে হাঁটুন। মালিকের ফোনে ছবিসহ সতর্কতা এসেছে, দেখান।
 5. নোটিফিকেশনের **Stop** চাপুন → নোটিফিকেশন চলে গেছে।
