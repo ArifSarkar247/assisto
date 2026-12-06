@@ -742,6 +742,10 @@ def _decoy_verify(canon, addr, purpose, now, lim):
     raise OtpError("invalid_code", 400, attempts_left=left)
 
 
+# gap-recovery: a code typed with Bangla digits verifies like ASCII digits
+_BN_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
 def verify(phone, purpose, code, email=None):
     """Check `code` for phone+purpose (or, with phone=None, the email-only
     identity `email`). Returns the RAW otp_proof token (give it to the client
