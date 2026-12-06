@@ -17,9 +17,20 @@ abstract class CctvPlaybackSource {
   Future<Map<String, dynamic>> playback(int cameraId, int startEpoch, int endEpoch);
 }
 
-class ApiCctvPlaybackSource implements CctvPlaybackSource {
+/// imou-rt: the day's recording list (GET cctv/connect/cameras/<id>/
+/// recordings?day=YYYY-MM-DD) — marks which hours hold a recording BEFORE
+/// any video link is made, and says when the camera is offline / its link
+/// must be renewed. Optional: a source without it keeps the tap-an-hour flow.
+abstract class CctvRecordingsListSource {
+  Future<Map<String, dynamic>> recordings(int cameraId, String day);
+}
+
+class ApiCctvPlaybackSource implements CctvPlaybackSource, CctvRecordingsListSource {
   final ApiClient api;
   ApiCctvPlaybackSource(this.api);
+  @override
+  Future<Map<String, dynamic>> recordings(int cameraId, String day) =>
+      api.getJson('/cctv/connect/cameras/$cameraId/recordings?day=$day');
   @override
   Future<Map<String, dynamic>> playback(int cameraId, int startEpoch, int endEpoch) =>
       api.postJson('/cctv/connect/cameras/$cameraId/stream',
@@ -30,7 +41,7 @@ class ApiCctvPlaybackSource implements CctvPlaybackSource {
 enum PbHour { unknown, recorded, empty }
 
 /// The plain-language reason a playback could not start.
-enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network }
+enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network, offline }
 
 PbProblem pbProblemOf(Object e) {
   if (e is ApiException) {
@@ -74,6 +85,60 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
   bool _playErr = false;
 
   DateTime get _now => (widget.clock ?? DateTime.now)();
+
+  /// imou-rt: the day list's verdict for the camera (offline / relink), shown
+  /// above the timeline; PbProblem.none when fine or unknown.
+  PbProblem _dayProblem = PbProblem.none;
+  int _dayCount = -1; // recordings found that day (-1 = not asked)
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadDay());
+  }
+
+  String _dayKey(int back) {
+    final d = _dayStart(back);
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _loadDay() async {
+    final src = _src;
+    if (src is! CctvRecordingsListSource) return;
+    final back = _daysBack;
+    Map<String, dynamic> r;
+    try {
+      r = await src.recordings(widget.cameraId, _dayKey(back));
+    } catch (_) {
+      return; // the hour taps still work
+    }
+    if (!mounted || back != _daysBack) return;
+    final state = (r['state'] ?? '').toString();
+    setState(() {
+      _dayProblem = state == 'offline'
+          ? PbProblem.offline
+          : state == 'relink'
+              ? PbProblem.revoked
+              : PbProblem.none;
+      if (state != 'ok' && state != 'none') return;
+      final segs = wmList(r['segments']);
+      _dayCount = segs.length;
+      final day0 = _dayStart(back);
+      final rec = <int>{};
+      for (final sg in segs) {
+        final a = DateTime.fromMillisecondsSinceEpoch(((sg['start'] as num) * 1000).round());
+        final b = DateTime.fromMillisecondsSinceEpoch(((sg['end'] as num) * 1000).round());
+        for (var h = 0; h < 24; h++) {
+          final hs = day0.add(Duration(hours: h));
+          if (a.isBefore(hs.add(const Duration(hours: 1))) && b.isAfter(hs)) rec.add(h);
+        }
+      }
+      for (var h = 0; h < 24; h++) {
+        if (day0.add(Duration(hours: h)).isAfter(_now)) continue;
+        _hours['$back:$h'] = rec.contains(h) ? PbHour.recorded : PbHour.empty;
+      }
+    });
+  }
 
   DateTime _dayStart(int back) {
     final n = _now;
@@ -174,6 +239,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
         PbProblem.notConfigured => t.gcvPbNotConfigured,
         PbProblem.revoked => t.gcvPbRevoked,
         PbProblem.network => t.gcvPbNetwork,
+        PbProblem.offline => t.gcvPbOffline,
         PbProblem.none => '',
       };
 
@@ -215,13 +281,27 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
                         _hour = null;
                         _problem = PbProblem.none;
                         _records = const [];
+                        _dayProblem = PbProblem.none;
+                        _dayCount = -1;
                       });
+                      _loadDay();
                     },
                   ),
                 ),
             ]),
           ),
           const SizedBox(height: 12),
+          if (_dayProblem != PbProblem.none)
+            _ProblemCard(
+                key: ValueKey('gcv-pb-day-${_dayProblem.name}'),
+                text: _dayProblem == PbProblem.offline ? t.gcvPbOffline : t.gcvPbRevoked,
+                retry: t.wmRetry,
+                onRetry: _loadDay),
+          if (_dayCount == 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(t.gcvPbDayNone, key: const ValueKey('gcv-pb-day-none')),
+            ),
           Text(t.gcvPbPickHour, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           // the day timeline: 24 hour cells, 6 per row; the future is off
