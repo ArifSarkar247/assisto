@@ -246,7 +246,7 @@ class ImouClient:
         return self.call("deviceStorage", {"token": self.token(),
                                            "deviceId": device_id}) or {}
 
-    def local_records(self, device_id, channel_id, begin_str, end_str):
+    def local_records(self, device_id, channel_id, begin_str, end_str, query_range="1-10"):
         """queryLocalRecords: the SD-card recordings in the window (proves a
         recording exists). The Open HTTP API has NO download of an SD
         recording (playback needs the Imou SDK in the app), so no clip
@@ -254,7 +254,7 @@ class ImouClient:
         data = self.call("queryLocalRecords", {
             "token": self.token(), "deviceId": device_id,
             "channelId": str(channel_id), "beginTime": begin_str,
-            "endTime": end_str, "type": "All", "queryRange": "1-10"}) or {}
+            "endTime": end_str, "type": "All", "queryRange": query_range}) or {}
         return data.get("records") or []
 
 

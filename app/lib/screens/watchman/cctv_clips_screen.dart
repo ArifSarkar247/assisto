@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../api.dart';
 import '../../billing/cctv_plan_screen.dart';
 import '../../cashguard/cashguard_source.dart';
+import '../../cctvconnect/recordings_screen.dart';
 import '../../cctvx/cctvx_source.dart';
 import '../../ds/ds.dart';
 import '../../l10n/app_localizations.dart';
@@ -42,13 +43,17 @@ class CctvClipsScreen extends StatefulWidget {
 
   /// Tests: the clip sheet's source (else the app's API).
   final CashGuardSource? cash;
+
+  /// imou-rt tests: the SD-recordings source (else the app's API).
+  final CctvRecordingsSource? recordings;
   const CctvClipsScreen(
       {super.key,
       this.source,
       required this.siteId,
       this.siteName = '',
       required this.owner,
-      this.cash});
+      this.cash,
+      this.recordings});
 
   @override
   State<CctvClipsScreen> createState() => _CctvClipsScreenState();
@@ -186,6 +191,27 @@ class _CctvClipsScreenState extends State<CctvClipsScreen> {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context)
                         .push(MaterialPageRoute(builder: (_) => const CctvPlanScreen())),
+                  ),
+                ),
+              ),
+            // imou-rt: the camera's own SD-card recordings (Imou cloud playback)
+            for (final c in wmList(d?['sd_cameras']))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: DsCard(
+                  padding: EdgeInsets.zero,
+                  child: ListTile(
+                    key: ValueKey('irc-entry-${c['id']}'),
+                    minVerticalPadding: 12,
+                    leading: const Icon(Icons.sd_card_outlined),
+                    title: Text(t.ircEntryTitle((c['name'] ?? '').toString())),
+                    subtitle: Text(t.ircEntrySub),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => CctvRecordingsScreen(
+                            cameraId: (c['id'] as num).toInt(),
+                            cameraName: (c['name'] ?? '').toString(),
+                            source: widget.recordings))),
                   ),
                 ),
               ),

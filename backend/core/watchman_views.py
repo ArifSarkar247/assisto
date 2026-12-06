@@ -1132,4 +1132,25 @@ class WatchmanClipsView(_OwnerBase):
             # an upsell line only for the owner, only when some camera keeps
             # clips for less than 30 days (never to family / staff)
             "upsell": role == "owner" and bool(short),
+            # imou-rt: cameras whose SD-card recordings play from the brand
+            # cloud (Imou) — only for people who may watch that camera live
+            "sd_cameras": _sd_cameras(cams, role, request.user),
         })
+
+
+def _sd_cameras(cams, role, user):
+    out = []
+    try:
+        from . import cctv_team_views as CTV
+        v = None
+        for c in cams:
+            if (c.vendor or "") != "imou" or not c.vendor_ref or not c.enabled:
+                continue
+            if role != "owner":
+                v = v or CTV.viewer_of(c.site, user)
+                if not CTV.viewer_live_ok(c, v):
+                    continue
+            out.append({"id": c.id, "name": c.name or ""})
+    except Exception:  # noqa: BLE001 — the clip list never fails for this
+        log.debug("sd cameras failed", exc_info=True)
+    return out
