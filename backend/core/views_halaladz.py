@@ -17,6 +17,7 @@ Everything except the owner inbox answers 503 {"detail":"disabled"} while
 settings.HALALADZ_SHARED_SECRET is empty.
 """
 import json
+import logging
 import uuid
 
 from django.core.files.base import ContentFile
@@ -28,6 +29,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import halaladz as HZ
+
+# owner 6 Dec: prove the RUNNING process loaded the secret (fingerprint only)
+logging.getLogger("core.halaladz").warning(
+    "halaladz: shared secret fingerprint sha256[:8]=%s", HZ.secret_fingerprint())
 from .i18n import req_lang
 from .models import HalalAdzEvent, HalalAdzLink, SupportMessage, SupportTicket
 
@@ -249,7 +254,9 @@ class HalalAdzOwnerResolveView(APIView):
 # ------------------------------------------------------------------ notify
 class HalalAdzNotifyView(APIView):
     """POST /api/integrations/halaladz/notify — called by the HalalAdz server.
-    Header X-HZ-Signature = hex HMAC-SHA256(secret, raw body). Body JSON:
+    Headers X-HZ-Timestamp (unix s, +-300) + X-HZ-Signature = lowercase hex
+    HMAC-SHA256(secret, "<ts>." + raw body) — how HalalAdz signs; without
+    X-HZ-Timestamp: HMAC over the raw body and "timestamp" in the body. Body JSON:
     {event_id, timestamp, assisto_user_id, type?, title|title_bn/title_en,
      body|body_bn/body_en, url?}. 200 delivered | 200 duplicate | 400 bad |
     401 bad signature / stale | 404 unknown user | 503 feature off."""
@@ -265,7 +272,8 @@ class HalalAdzNotifyView(APIView):
         if len(raw) > NOTIFY_MAX_BYTES:
             return Response({"detail": "too_large"},
                             status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
-        if not HZ.verify_inbound(raw, request.META.get("HTTP_X_HZ_SIGNATURE")):
+        ts_hdr = (request.META.get("HTTP_X_HZ_TIMESTAMP") or "").strip()
+        if not HZ.verify_inbound(raw, request.META.get("HTTP_X_HZ_SIGNATURE"), ts_hdr):
             return Response({"detail": "bad_signature"},
                             status=status.HTTP_401_UNAUTHORIZED)
         try:
@@ -274,7 +282,7 @@ class HalalAdzNotifyView(APIView):
             return Response({"detail": "bad_json"}, status=status.HTTP_400_BAD_REQUEST)
         if not isinstance(d, dict):
             return Response({"detail": "bad_json"}, status=status.HTTP_400_BAD_REQUEST)
-        if not HZ.fresh(d.get("timestamp")):
+        if not HZ.fresh(ts_hdr or d.get("timestamp")):
             return Response({"detail": "stale"}, status=status.HTTP_401_UNAUTHORIZED)
         eid = str(d.get("event_id") or "")
         if not HZ.EVENT_ID_RE.match(eid):
@@ -295,7 +303,8 @@ class HalalAdzNotifyView(APIView):
         if uid.isdigit():
             link = (HalalAdzLink.objects.filter(user_id=int(uid), user__is_active=True)
                     .select_related("user").first())
-        hz_acc = str(d.get("hz_account_id") or "").strip()
+        # HalalAdz sends its own id as halaladz_user_id (string); hz_account_id = first spec
+        hz_acc = str(d.get("halaladz_user_id") or d.get("hz_account_id") or "").strip()
         if link is not None and hz_acc and hz_acc != link.hz_account_id:
             link = None
         if link is None:
@@ -308,5 +317,9 @@ class HalalAdzNotifyView(APIView):
         except IntegrityError:
             return Response({"status": "duplicate", "event_id": eid})
         HZ.deliver(link.user, title_bn, title_en, body_bn, body_en, url, eid)
+        # HalalAdz unlinked on its side: drop our link too so both sides agree
+        if str(d.get("type") or "").strip().lower() in ("unlinked", "unlink", "account_unlinked"):
+            HalalAdzLink.objects.filter(pk=link.pk).delete()
+            return Response({"status": "delivered", "event_id": eid, "linked": False})
         return Response({"status": "delivered", "event_id": eid})
 
