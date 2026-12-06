@@ -235,7 +235,8 @@ Future<Map<String, String>> _alarmScreenOff(RFlow f, double lat, double lng) asy
     await f.tester.pump(const Duration(milliseconds: 500));
     if (await f.tester.runAsync(() => ack.exists()) == true) break;
   }
-  final txt = await f.tester.runAsync(() async => await ack.exists() ? ack.readAsString() : '') ?? '';
+  final String txt =
+      await f.tester.runAsync<String>(() async => await ack.exists() ? ack.readAsString() : '') ?? '';
   final out = <String, String>{};
   for (final line in txt.split('\n')) {
     final i = line.indexOf('=');

@@ -16,12 +16,12 @@ import '../../train/train_sms_parse.dart';
 import '../../train/train_v2_native.dart';
 import '../../widgets/app_sheet.dart' show withNavBarInset;
 import '../../widgets/local_counter.dart';
+import '../../widgets/notif_models.dart' show notifLocalizeDigits;
 
 /// The railway's own SMS fee for "TR <train no>" to 16318 (operator-charged,
 /// not an Assisto price; Bangladesh Railway SMS service). Shown in the
 /// "how to paste" help through the tr2PasteHow {cost} placeholder.
 const int kRailSmsFeeTaka = 4;
-import '../../widgets/notif_models.dart' show notifLocalizeDigits;
 
 /// train-app (Train Tracker V2, F): "Share a train update". The user pastes
 /// — or shares from another app with Android's Share → Assisto — ANY text:
