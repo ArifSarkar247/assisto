@@ -54,6 +54,7 @@ def _account(link):
     if link is None:
         return None
     return {"hz_account_id": link.hz_account_id, "display_name": link.display_name,
+            "is_publisher": bool(link.is_publisher),
             "linked_at": link.linked_at.isoformat() if link.linked_at else None}
 
 
@@ -91,7 +92,8 @@ class HalalAdzLinkView(APIView):
         link, _ = HalalAdzLink.objects.update_or_create(
             user=request.user,
             defaults={"hz_account_id": acc["hz_account_id"],
-                      "display_name": acc["display_name"]})
+                      "display_name": acc["display_name"],
+                      "is_publisher": bool(acc.get("is_publisher"))})
         return Response({"linked": True, "account": _account(link)})
 
 

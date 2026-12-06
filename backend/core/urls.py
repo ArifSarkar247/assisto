@@ -2123,3 +2123,14 @@ urlpatterns += [
          hzv.HalalAdzOwnerResolveView.as_view()),
 ]
 # ---- /halaladz ----
+# ---- hzteam ---- managed official profile (account switch) + bot status
+from . import views_managed as mgv  # noqa: E402
+urlpatterns += [
+    path("managed/profiles", mgv.ManagedProfilesView.as_view()),
+    path("managed/switch", mgv.ManagedSwitchView.as_view()),
+    path("managed/back", mgv.ManagedBackView.as_view()),
+    path("owner/managed-managers", mgv.OwnerManagedManagersView.as_view()),
+    path("owner/managed-managers/<int:pk>/remove",
+         mgv.OwnerManagedManagerRemoveView.as_view()),
+]
+# ---- /hzteam ----

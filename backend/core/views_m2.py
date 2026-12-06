@@ -108,10 +108,20 @@ def _group_dict(group, me):
         "my_role": (mine.role if mine else None),
         "my_member_id": (mine.id if mine else None),
         "created_at": group.created_at.isoformat(),
+        # hzteam: honest line when the HalalAdz Help bot reads this group
+        "bot_notice": _bot_notice(group.id),
         # m1-messenger: the viewer's ⋮ state (mute / disappearing / theme /
         # favourite) so a reload shows what the server actually holds.
         **_m1_group_prefs(group, me),
     }
+
+
+def _bot_notice(gid):
+    try:
+        from . import halaladz_bot
+        return halaladz_bot.notice_for_circle_group(gid)
+    except Exception:
+        return None
 
 
 def _m1_group_prefs(group, me):
@@ -238,6 +248,11 @@ class CircleGroupMembersView(APIView):
         out = []
         rows = list(rows)
         edges = _my_call_edges(me, [r.member for r in rows])  # callsbar
+        try:   # hzteam: the HalalAdz Help bot is labelled as a bot
+            from . import halaladz_bot
+            bot_id = halaladz_bot.bot_user_id()
+        except Exception:
+            bot_id = None
         for r in rows:
             is_self = (r.member_id == me.id)
             hist = []
@@ -261,6 +276,7 @@ class CircleGroupMembersView(APIView):
                 "key_id": kid,
                 "key_history": hist,
                 "is_self": is_self,
+                "is_bot": bool(bot_id and r.member_id == bot_id),
                 # callsbar: my circle edge for a one-tap 1:1 call (or None)
                 "circle_member_id": edges.get(r.member_id),
                 "my_member_id": (mine.id if mine else None),
@@ -520,6 +536,8 @@ class CircleGroupMessagesView(APIView):
                 group=g, status=G.MEMBERSHIP_ACTIVE).exclude(
                 member=request.user).values_list("member_id", flat=True))
         push.hook_group_message(request.user, g, x)   # key-gated, never raises
+        from . import halaladz_bot   # hzteam: help-group bot (cheap gate)
+        halaladz_bot.on_group_message(g, x)
         return Response({"id": x.id, "ok": True, "mentions": mentions},
                         status=status.HTTP_201_CREATED)
 
