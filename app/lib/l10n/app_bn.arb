@@ -26650,5 +26650,14 @@
   "vehHoldNo": "এখন না",
   "vehHoldQueued": "গাড়ি থামার অপেক্ষায়। তখনই ইঞ্জিন বন্ধের নির্দেশ যাবে (সর্বোচ্চ {min} মিনিট)।",
   "vehCmdStHeld": "গাড়ি থামার অপেক্ষায় (সর্বোচ্চ {min} মিনিট)",
-  "vehCmdStNeverStopped": "পাঠানো হয়নি: গাড়ি সময়মতো থামেনি"
+  "vehCmdStNeverStopped": "পাঠানো হয়নি: গাড়ি সময়মতো থামেনি",
+  "tr2AsOf": "সর্বশেষ {time} · {source}",
+  "tr2EstimateFrom": "আনুমানিক · {source}",
+  "tr2SrcRiders": "{n} জন যাত্রীর GPS",
+  "tr2SrcTower": "মোবাইল টাওয়ার",
+  "tr2SrcCheckin": "স্টেশনের রিপোর্ট",
+  "tr2SrcText": "শেয়ার করা ১৬৩১৮ উত্তর বা পোস্ট",
+  "tr2SrcLearned": "এই দিনের সাধারণ দেরি, লাইভ নয়",
+  "tr2SrcTimetable": "অফিসিয়াল সময়সূচি, লাইভ নয়",
+  "tr2AtStation": "{station}-এ: {time}"
 }
