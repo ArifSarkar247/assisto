@@ -53298,9 +53298,15 @@
   "@tr2PasteHint": {
     "description": "train-app (Train Tracker V2)"
   },
-  "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳4). Open the reply, tap Share, then Assisto — or copy it and paste here.",
+  "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳{cost}). Open the reply, tap Share, then Assisto — or copy it and paste here.",
   "@tr2PasteHow": {
-    "description": "train-app (Train Tracker V2)"
+    "description": "train-app (Train Tracker V2)",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "the railway SMS fee in the UI digits (train_paste_screen.dart kRailSmsFeeTaka)"
+      }
+    }
   },
   "tr2PasteHowTitle": "How to get the 16318 reply",
   "@tr2PasteHowTitle": {

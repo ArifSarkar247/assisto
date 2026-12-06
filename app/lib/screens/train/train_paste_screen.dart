@@ -16,6 +16,11 @@ import '../../train/train_sms_parse.dart';
 import '../../train/train_v2_native.dart';
 import '../../widgets/app_sheet.dart' show withNavBarInset;
 import '../../widgets/local_counter.dart';
+
+/// The railway's own SMS fee for "TR <train no>" to 16318 (operator-charged,
+/// not an Assisto price; Bangladesh Railway SMS service). Shown in the
+/// "how to paste" help through the tr2PasteHow {cost} placeholder.
+const int kRailSmsFeeTaka = 4;
 import '../../widgets/notif_models.dart' show notifLocalizeDigits;
 
 /// train-app (Train Tracker V2, F): "Share a train update". The user pastes
@@ -235,7 +240,7 @@ class _TrainPasteScreenState extends State<TrainPasteScreen> {
           const SizedBox(height: Gap.lg),
           Text(t.tr2PasteHowTitle, style: AType.titleSmall),
           const SizedBox(height: Gap.xs),
-          Text(d(t.tr2PasteHow), style: AType.bodySmall.copyWith(color: ds.muted)),
+          Text(d(t.tr2PasteHow('$kRailSmsFeeTaka')), style: AType.bodySmall.copyWith(color: ds.muted)),
           const SizedBox(height: Gap.xs),
           Text(t.tr2PasteNever, style: AType.bodySmall.copyWith(color: ds.muted)),
         ],
