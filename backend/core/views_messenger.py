@@ -161,7 +161,7 @@ class ContactHashingContractView(APIView):
     def get(self, request):
         from .phone import HASH_HEX_LEN, SALT_VERSION, allow_unverified_matching
         base = getattr(settings, "APP_DEEP_LINK_BASE_HTTPS",
-                       "https://assisto.asalify.com")
+                       "https://lifeassisto.com")
         c = mc.hashing_contract(base)
         c.update({
             "salt": _match_salt(),
@@ -2011,7 +2011,7 @@ class AdminUserActionView(APIView):
 
 def _app_base(request):
     return getattr(settings, "APP_DEEP_LINK_BASE_HTTPS",
-                   "https://assisto.asalify.com")
+                   "https://lifeassisto.com")
 
 
 # ---- STARRED messages ----

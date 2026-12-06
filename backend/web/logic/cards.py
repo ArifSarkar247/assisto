@@ -69,7 +69,7 @@ def _vgrad(size, top, bottom):
 def _footer(draw, size):
     w, h = size
     f = font(34)
-    txt = "Assisto · assisto.asalify.com"
+    txt = "Assisto · lifeassisto.com"
     tw = draw.textlength(txt, font=f)
     draw.text((w / 2 - tw / 2, h - 70), txt, font=f, fill=(255, 255, 255))
 

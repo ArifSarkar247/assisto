@@ -310,3 +310,7 @@ PHOTO_WORKER_INLINE = False   # tests only: run a queued item right away
 PLAY_SERVICE_ACCOUNT_JSON = os.getenv(
     "PLAY_SERVICE_ACCOUNT_JSON", "/home/ubuntu/owner_private/play_service_account.json")
 PLAY_PACKAGE_NAME = os.getenv("PLAY_PACKAGE_NAME", "com.assisto.assisto")
+
+# 6 Dec: https base for shared links (/i/, /g/, QR). The old assisto.asalify.com
+# domain is retired (it now points at the old server and fails TLS).
+APP_DEEP_LINK_BASE_HTTPS = os.environ.get("APP_DEEP_LINK_BASE_HTTPS", "https://lifeassisto.com")
