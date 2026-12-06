@@ -6,8 +6,8 @@ import '../l10n/app_localizations.dart';
 import '../state.dart';
 import 'managed_switch.dart';
 
-/// hzteam — the app-wide strip "আপনি HalalAdz Team হিসেবে আছেন · ফিরে যান"
-/// while this phone acts as a managed official profile. Sits above every
+/// hzteam — the app-wide strip "You are acting as HalalAdz Team · Switch
+/// back" (mgdBanner / mgdSwitchBack) while this phone acts as a managed official profile. Sits above every
 /// screen (MaterialApp.builder, like the offline strip); draws NOTHING
 /// otherwise. Text + icon (never colour-only), 48dp button, wraps at 200%.
 class ManagedBannerHost extends StatelessWidget {
@@ -52,7 +52,10 @@ class _ManagedBannerState extends State<ManagedBanner> {
     setState(() => _busy = true);
     try {
       await context.read<AppState>().switchBackFromManaged();
-    } catch (_) {}
+    } catch (_) {
+      // best-effort: nothing changed on the phone; the strip and its button
+      // stay, so the next tap simply tries again
+    }
     if (mounted) setState(() => _busy = false);
   }
 
@@ -106,9 +109,9 @@ class _ManagedBannerState extends State<ManagedBanner> {
   }
 }
 
-/// hzteam — drawer entry: "HalalAdz Team হিসেবে চালান" for each official
-/// profile this account manages (server list; NOTHING drawn when there is
-/// none — never a dead tile), or "ফিরে যান" while switched.
+/// hzteam — drawer entry: "Switch to HalalAdz Team" (mgdSwitchTo) for each
+/// official profile this account manages (server list; NOTHING drawn when
+/// there is none — never a dead tile), or "Switch back" while switched.
 class ManagedSwitchTile extends StatefulWidget {
   const ManagedSwitchTile({super.key, this.api, this.debugProfiles});
 
@@ -196,7 +199,10 @@ class _ManagedSwitchTileState extends State<ManagedSwitchTile> {
         key: const Key('drawer_managed_back'),
         leading: Icon(Icons.undo_rounded, color: scheme.primary),
         title: Text(t.mgdSwitchBack,
-            style: const TextStyle(fontWeight: FontWeight.w600)),
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600)),
         subtitle: Text(t.mgdBanner(a.name), maxLines: 2),
         onTap: () => context.read<AppState>().switchBackFromManaged(),
       );
@@ -210,7 +216,10 @@ class _ManagedSwitchTileState extends State<ManagedSwitchTile> {
           title: Text(t.mgdSwitchTo('${p['name'] ?? ''}'),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w600)),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600)),
           subtitle: Text(t.mgdSwitchSub, maxLines: 2),
           onTap: () => _switch(p),
         ),
