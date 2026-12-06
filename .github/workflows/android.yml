@@ -1834,6 +1834,12 @@ jobs:
           AAB=build/app/outputs/bundle/release/app-release.aab
           # the bundle's own (protobuf) manifest keeps permission names as text
           unzip -p "$AAB" base/manifest/AndroidManifest.xml > /tmp/play-manifest.pb
+          # crash-map: the bundle must carry the native debug symbols (Play
+          # Vitals symbolicates native crashes from them)
+          if ! unzip -l "$AAB" | grep -q "BUNDLE-METADATA/com.android.tools.build.debugsymbols/"; then
+            echo "::error::no native debug symbols (BUNDLE-METADATA/com.android.tools.build.debugsymbols) in the AAB"; exit 1
+          fi
+          echo "native debug symbols: $(unzip -l "$AAB" | grep -c 'BUNDLE-METADATA/com.android.tools.build.debugsymbols/') files in the AAB"
           if grep -a -q REQUEST_INSTALL_PACKAGES /tmp/play-manifest.pb; then
             echo "::error::REQUEST_INSTALL_PACKAGES still in the Play bundle manifest"; exit 1
           fi
