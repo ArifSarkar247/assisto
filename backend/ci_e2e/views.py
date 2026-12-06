@@ -7,7 +7,7 @@ POST /api/v1/ci-e2e/tick {job, advance_min}
         job = push_due_reminders | carecall_tick | journey_sweep
               | ezviz_poll_alarms | cctv_connect_tick (camflows)
 camflows (E2E_VENDOR_SIM=1, see vendor_sim.py):
-POST /api/v1/ci-e2e/vendor-sim {op: add_device|push_alarm|state, vendor, serial, ...}
+POST /api/v1/ci-e2e/vendor-sim {op: add_device|push_alarm|repush|state, vendor, serial, ...}
 GET  /api/v1/ci-e2e/hls/<vendor>/<serial>/<file>   the fake vendor HLS (phone plays it)
 GET  /api/v1/ci-e2e/imou/h5?state=                 the fake Imou consent page
 GET  /api/v1/ci-e2e/imou/h5/allow?state=           "Allow" -> our real redirect URI
@@ -93,6 +93,12 @@ class VendorSimView(APIView):
                                     str(d.get("kind") or "human"), str(d.get("deliver") or "store"))
             except KeyError:
                 return Response({"ok": False, "reason": "unknown_device"}, status=404)
+        elif op == "repush" and vendor == "dolynk":
+            # flag-cctv-e2e: the vendor re-sends a message it thinks we missed
+            try:
+                out = VS.dolynk_repush(serial, str(d.get("msg_id") or ""))
+            except (KeyError, IndexError):
+                return Response({"ok": False, "reason": "unknown_device"}, status=404)
         elif op == "state":
             out = VS.state(vendor, serial)
         else:
@@ -122,6 +128,9 @@ class FakeHlsView(APIView):
         VS.HITS["hls"].append("%s/%s/%s" % (vendor, serial.upper(), name))
         with open(path, "rb") as fh:
             body = fh.read()
+        # flag-cctv-e2e: data use per live minute (what the phone downloaded)
+        with VS._LOCK:
+            VS.HITS["hls_bytes"][serial.upper()] = VS.HITS["hls_bytes"].get(serial.upper(), 0) + len(body)
         ctype = "application/vnd.apple.mpegurl" if fn.endswith(".m3u8") else "video/mp2t"
         resp = HttpResponse(body, content_type=ctype)
         resp["Cache-Control"] = "no-store"
@@ -335,3 +344,30 @@ class SjSimView(APIView):
         return {"no": t["no"], "name": t.get("name", ""), "date": day.isoformat(),
                 "accepted": acc, "sharers": v.get("sharers"), "mode": v.get("mode"),
                 "true_chainage_m": round(true_ch), "error_m": None if err is None else round(err)}
+
+
+# ---------------------------------------------------------------- train-e2e
+class TrainSimView(APIView):
+    """train-e2e: fake clock + scripted riders for the Train Tracker E2E
+    (ci_e2e/train_sim.py). Every rider point still goes through the real
+    /train endpoints; this only generates points and reads back state."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        from . import train_sim as TSIM
+        d = request.data or {}
+        op = str(d.get("op") or "")
+        fn = TSIM.OPS.get(op)
+        if fn is None:
+            return Response({"ok": False, "reason": "unknown_op", "ops": sorted(TSIM.OPS)},
+                            status=400)
+        try:
+            with _TICK_LOCK:
+                out = fn(d)
+        except (ValueError, KeyError) as e:
+            return Response({"ok": False, "reason": str(e)[:200]}, status=400)
+        if out.get("ok") is False:
+            return Response(out, status=409)
+        fakes.record("train_sim", op=op, out={k: v for k, v in out.items()
+                                              if k not in ("riders", "outlier", "stations")})
+        return Response(dict(out, ok=True))

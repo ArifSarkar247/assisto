@@ -54841,6 +54841,22 @@
   "@itgStopAlarm": {
     "description": "flag-itag: Bluetooth iTag tag screen"
   },
+  "clnTypeAmount": "Amount (taka)",
+  "@clnTypeAmount": {
+    "description": "gap-callmoney: label of the field where the user types the amount of an unclear wallet/bank message"
+  },
+  "clnUnclearAmount": "Couldn't read the amount — please type it and choose income or expense.",
+  "@clnUnclearAmount": {
+    "description": "gap-callmoney: a wallet/bank message whose amount could not be read"
+  },
+  "clnTypeName": "Type a name",
+  "@clnTypeName": {
+    "description": "gap-callmoney: after-call due entry, type the person's name when they are not in My Circle"
+  },
+  "clnNameHint": "e.g. Rahim (customer)",
+  "@clnNameHint": {
+    "description": "gap-callmoney: hint in the type-a-name field"
+  },
   "gcvShopBoxPlanNote": "Shop Box comes with the CCTV plan (2 cameras and up, with a free trial — prices on the CCTV plan page) or the Business plan. A camera beyond your plan uses credits — the exact number is shown when you add it.",
   "@gcvShopBoxPlanNote": {
     "description": "gap-cctv: Shop Box lock — which plans unlock it (same rule as the server)"
@@ -55021,5 +55037,72 @@
         "type": "String"
       }
     }
+  },
+  "gbzStopByLink": "They tapped the stop link in your SMS on {date}.",
+  "@gbzStopByLink": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gbzStopByChat": "They wrote STOP in a WhatsApp / Messenger chat on {date}.",
+  "@gbzStopByChat": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gbzStopByApp": "They pressed Stop in the Assisto app on {date}.",
+  "@gbzStopByApp": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gbzStopByOwner": "You marked them as STOP on {date}.",
+  "@gbzStopByOwner": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gbzStopUndo": "Only the customer can turn messages back on: they write START to you, or tap the link in your SMS again.",
+  "@gbzStopUndo": {},
+  "tr2ReportNotTaken": "Not counted — please try again later",
+  "@tr2ReportNotTaken": {
+    "description": "train-e2e: the server refused a station report or a shared train text (too many reports, wrong station); shown instead of 'saved, sent later'"
+  },
+  "tr2DataNoteOfficial": "Times: Bangladesh Railway official timetable (railway.gov.bd) — approximate until checked. Map © OpenStreetMap contributors (ODbL). Free to use.",
+  "@tr2DataNoteOfficial": {
+    "description": "train-e2e: data note under the train list (replaces trDataNote2, which still named Wikipedia as the source)"
+  },
+  "gcvTuyaAccessId": "Access ID (from your Tuya developer project)",
+  "@gcvTuyaAccessId": {
+    "description": "gap-cctv: Tuya / Smart Life own-project Access ID field"
+  },
+  "gcvTuyaAccessSecret": "Access Secret",
+  "gcvPhoneHint": "01XXXXXXXXX",
+  "@gcvPhoneHint": {
+    "description": "gap-cctv: phone number hint (Bangla digits in Bangla)"
+  },
+  "caeSnapSlow": "Slow network — the photo is still loading…",
+  "@caeSnapSlow": {
+    "description": "flag-cctv-e2e: CCTV alert card, the alert photo is still downloading after 3 s (2G)"
+  },
+  "caeSnapFailed": "The photo didn't load. Check the internet — we'll also try again by ourselves.",
+  "@caeSnapFailed": {
+    "description": "flag-cctv-e2e: CCTV alert card, the photo failed for a network reason (not deleted)"
+  },
+  "caeAutoRetry": "No internet right now. The alerts will load by themselves when it's back.",
+  "@caeAutoRetry": {
+    "description": "flag-cctv-e2e: CCTV alerts list could not load; it retries automatically"
+  },
+  "ccErrPastTime": "That time has already passed on that day. Pick a later time, or change the date.",
+  "@ccErrPastTime": {
+    "description": "gap-carecall: Care Call New screen error when a one-time call's date + time is already in the past on the receiver's clock"
   }
 }

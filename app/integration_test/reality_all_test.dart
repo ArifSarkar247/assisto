@@ -12,8 +12,10 @@ import 'flows/antitheft_snatch_flow.dart'; // at100
 import 'flows/billing_flow.dart';
 import 'flows/budget_remittance_flow.dart';
 import 'flows/city_flow.dart'; // gap-city
+import 'flows/carecall_proof_flow.dart'; // gap-carecall
 import 'flows/business_flow.dart';
 import 'flows/camflows_flow.dart'; // camflows
+import 'flows/cctv_alert_flow.dart'; // flag-cctv-e2e
 import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/crm100_flow.dart'; // crm100
 import 'flows/circle_real_call_flow.dart';
@@ -42,10 +44,12 @@ import 'flows/journey_v2_flow.dart'; // qjourney
 import 'flows/kidswatch_flow.dart'; // gap-kidswatch
 import 'flows/sj_proof_flow.dart'; // sjproof
 import 'flows/antitheft_e2e_flow.dart'; // antitheft-e2e
+import 'flows/train_proof_flow.dart'; // train-e2e
 import 'flows/sweep_flow.dart';
 import 'flows/save_sweep_flow.dart'; // savesweep
 import 'flows/lp_flow.dart'; // gap-lp
 import 'flows/ai_reply_flow.dart'; // ai-reply-core
+import 'flows/ledger_proof_flow.dart'; // proof-ledger
 import 'support/harness.dart';
 
 void main() {
@@ -90,8 +94,12 @@ void main() {
   if (only.split(',').contains('e2e')) registerE2eProofFlows();
   // camflows: CCTV brand clouds need settings_e2eproof + the vendor sim -> opt-in (camflows.yml)
   if (only.split(',').contains('camflows')) registerCamflowsFlows();
+  // flag-cctv-e2e: CCTV alert -> action (same fakes as camflows) -> opt-in (camflows.yml only=start,cctv)
+  if (only.split(',').contains('cctv')) registerCctvAlertFlows();
   // sjproof: Safe Journey V2 proof needs settings_e2eproof's sj-sim + fakes -> opt-in (e2e.yml start+sjproof)
   if (only.split(',').contains('sjproof')) registerSjProofFlows();
+  // train-e2e: Train Tracker E2E needs settings_e2eproof's train-sim + Redis -> opt-in (train-e2e.yml)
+  if (only.split(',').contains('trainproof')) registerTrainProofFlows();
   // ai-reply-core: My Circle AI reply needs the e2e fake AI + flag -> opt-in (REALITY_ONLY=aireply)
   if (only.split(',').contains('aireply')) registerAiReplyFlows();
   // antitheft-e2e: native engine + sensor traces + secure lock + SIM hook
@@ -103,8 +111,14 @@ void main() {
   // channel (calls2emu.yml / tools/calls2emu/run.sh) -> opt-in only
   if (only.split(',').contains('calls2emu')) registerCallsTwoEmuFlows();
   if (only.split(',').contains('calls2emu')) registerCallsQualityFlows(); // calls-quality
+  // gap-carecall: Care Call main path (needs settings_e2eproof's tick + outbox) -> opt-in (e2e.yml start+carecall)
+  if (only.split(',').contains('carecall')) registerCareCallProofFlows();
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)
+  // proof-ledger: offline khata / cashbox / mess across a REAL app kill +
+  // mess month close + invoice papers — opt-in group 'ledger' only (two
+  // drives, tools/reality/run_flows.sh)
+  if (only.split(',').contains('ledger')) registerLedgerProofFlows();
   if (only.split(',').contains('e2e') || only.split(',').contains('offline')) {
     registerOfflineFirstFlows();
   }

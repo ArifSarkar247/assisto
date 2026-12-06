@@ -62,3 +62,6 @@ if os.getenv("C2E_TURN_SECRET"):
     TURN_HOST = os.getenv("C2E_TURN_HOST", "10.0.2.2")
     TURN_PORT = 3478
     TURN_TLS_PORT = 0
+# train-e2e: the Train Tracker E2E (train-e2e.yml) runs a real Redis service
+# for the live state (`train:live:<no>`); every other e2e keeps the cache.
+TRAIN_LIVE_REDIS_URL = os.getenv("TRAIN_LIVE_REDIS_URL", "")
