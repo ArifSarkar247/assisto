@@ -75,6 +75,14 @@ class LanTileFeed extends ChangeNotifier {
   int _gen = 0;
   bool _disposed = false;
 
+  /// Decoder-side counters for the CI measurement (units in / fed, key
+  /// pictures only, dropped, decoder reopen count).
+  Map<String, Object?> pipeStats() {
+    final p = _pipe;
+    if (p == null) return const {};
+    return {'in': p.unitsIn, 'fed': p.unitsFed, 'key_only': p.gate.keyOnly, 'drop': p.gate.dropped, 'dfail': p.decodeFails};
+  }
+
   /// Every byte this camera sent this phone since the grid opened.
   int get bytesNow => _bytesBase + (_pipe?.bytesIn ?? 0);
 
@@ -339,6 +347,7 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
         'kb_min': k.round(),
         'frames': f.frames,
         'bytes': f.bytesNow,
+        ...f.pipeStats(),
       });
     }
     setState(() => _mbPerMin = kb / 1024);

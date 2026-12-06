@@ -50,7 +50,20 @@ object IpCamDecoder {
     private val main = Handler(Looper.getMainLooper())
     const val MAX_SLOTS = 10
     private const val DEFAULT_ID = "guard"
-    private val slots = HashMap<String, Slot>()   // touched only on [worker]
+    // one slot per camera; each slot is touched only on ITS OWN thread
+    private val slots = java.util.concurrent.ConcurrentHashMap<String, Slot>()
+
+    // cctv-accuracy (2 GB emulator measurement): ONE shared thread let a
+    // decoder waiting for an input buffer (up to 80 ms) stall every other
+    // camera -> the tiles fell back to key pictures only (~0.5 fps). Each
+    // slot now has its own thread. Created / looked up on the main thread.
+    private val workers = HashMap<String, java.util.concurrent.ExecutorService>()
+
+    private fun ex(id: String): java.util.concurrent.ExecutorService {
+        workers[id]?.let { return it }
+        if (workers.size >= MAX_SLOTS + 1) return worker
+        return Executors.newSingleThreadExecutor().also { workers[id] = it }
+    }
 
     private class Grab(val result: MethodChannel.Result, val gw: Int, val maxW: Int, val q: Int)
 
@@ -96,7 +109,7 @@ object IpCamDecoder {
                 val q = (call.argument<Int>("q") ?: 70).coerceIn(30, 95)
                 val timeoutMs = (call.argument<Int>("timeoutMs") ?: 3000).coerceIn(200, 15000)
                 val g = Grab(result, gw, maxW, q)
-                worker.execute {
+                ex(id).execute {
                     val sl = slot(id, false)
                     if (sl == null) {
                         reply(result, err("closed"))
@@ -112,7 +125,7 @@ object IpCamDecoder {
                     }
                 }
                 main.postDelayed({
-                    worker.execute {
+                    ex(id).execute {
                         val sl = slots[id]
                         if (sl != null && sl.grab === g) {
                             sl.grab = null
@@ -121,14 +134,14 @@ object IpCamDecoder {
                     }
                 }, timeoutMs.toLong())
             }
-            "decClose" -> run(result) { closeSlot(id); mapOf("ok" to true) }
+            "decClose" -> run(result, id) { closeSlot(id); mapOf("ok" to true) }
             else -> return false
         }
         return true
     }
 
     private fun run(result: MethodChannel.Result, id: String? = null, body: () -> Map<String, Any?>) {
-        worker.execute {
+        (if (id != null) ex(id) else worker).execute {
             val out = try {
                 body()
             } catch (t: Throwable) {
