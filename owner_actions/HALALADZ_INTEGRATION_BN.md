@@ -69,7 +69,9 @@ signature: 0589adca3670a07e551121156f8819e1caa639d752570175dc528eac04702d0e
 Headers:
 ```
 Content-Type: application/json
-X-HZ-Signature: hex(HMAC_SHA256(secret, <raw body>))      ("sha256=<hex>" is also accepted)
+X-HZ-Timestamp: <unix seconds>
+X-HZ-Signature: hex(HMAC_SHA256(secret, "<X-HZ-Timestamp>" + "." + <raw body>))   (lowercase hex; "sha256=<hex>" also accepted; ±300 s)
+(6 Dec: this is how HalalAdz signs and is the preferred scheme. Without X-HZ-Timestamp the older form — HMAC over the raw body with "timestamp" inside the body — is still accepted.)
 ```
 Body (max 16 KB):
 

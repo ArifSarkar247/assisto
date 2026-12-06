@@ -25,5 +25,5 @@ class HalalAdzWebTests(TestCase):
             self.assertLess(h.index(TAG), h.index("</head>"), path)
 
     def test_no_tag_on_payment_account_pages(self):
-        for path in ("/premium", "/pay/return", "/delete-account"):
+        for path in ("/premium", "/pay/return", "/delete-account", "/photo"):
             self.assertNotIn("cdn.halaladz.com", self._html(path), path)
