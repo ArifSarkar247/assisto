@@ -556,6 +556,24 @@ class _CircleGroupInfoScreenState extends State<CircleGroupInfoScreen> {
                   textAlign: TextAlign.center,
                   style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
             ],
+            // hzteam: honest line — the HalalAdz Help bot reads this group
+            if (_group['bot_notice'] is Map) ...[
+              const SizedBox(height: Gap.md),
+              Row(
+                key: const Key('group-bot-notice'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.smart_toy_outlined,
+                      size: 18, color: scheme.onSurfaceVariant),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(
+                    child: Text(AppLocalizations.of(context).cmxHzBotNotice,
+                        style: AType.bodySmall
+                            .copyWith(color: scheme.onSurfaceVariant)),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       );

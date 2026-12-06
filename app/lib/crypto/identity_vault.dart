@@ -218,6 +218,16 @@ class IdentityVault {
     return merged.length;
   }
 
+  /// hzteam: the stored identity changed under us (account switch to/from a
+  /// managed official profile swapped the slots) — drop the in-memory copy
+  /// so the next [get] reads the NEW account's own key. Never deletes keys.
+  void forgetCached() {
+    _cached = null;
+    _ringCache = null;
+    _inflight = null;
+    ringSnapshot = const [];
+  }
+
   /// TESTS: forget in-memory state (simulates an app restart).
   void resetForTests() {
     _cached = null;

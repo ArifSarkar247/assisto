@@ -73,6 +73,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
   String? _role;
   bool get _isAdmin => (_role ?? widget.community['viewer_role']) == 'admin';
   final _busy = <String>{};
+  bool _instantJoin = false; // hzteam
 
   Future<void> _load() async {
     if (mounted) setState(() => _loading = true);
@@ -95,6 +96,9 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
         g['_state'] = 'requested';
       }
       if (r['viewer_role'] != null) _role = '${r['viewer_role']}';
+      // hzteam: a linked HalalAdz publisher joins the official groups at once
+      final cv = r['community'];
+      _instantJoin = cv is Map && cv['instant_join'] == true;
       final all = [...joined, ...requested, ...joinable];
       _announcements = all.firstWhere(
         (g) => '${g['kind'] ?? ''}' == 'announcements',
@@ -552,6 +556,23 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
                     ),
                   ),
                   if (!_backendReady) _pending(scheme),
+                  // hzteam: why the buttons say "Join" (not "Ask to join")
+                  if (_instantJoin && !_isAdmin)
+                    Padding(
+                      key: const Key('cm-hz-instant'),
+                      padding: const EdgeInsets.fromLTRB(
+                          Gap.lg, 0, Gap.lg, Gap.sm),
+                      child: Row(children: [
+                        Icon(Icons.verified_rounded,
+                            size: 18, color: scheme.ds.primaryInk),
+                        const SizedBox(width: Gap.sm),
+                        Expanded(
+                          child: Text(_t.cmxHzInstantJoin,
+                              style: AType.bodySmall
+                                  .copyWith(color: scheme.ds.primaryInk)),
+                        ),
+                      ]),
+                    ),
                   // join requests waiting for the admin come first
                   if (_isAdmin && _joinRequests.isNotEmpty) ...[
                     _header(_t.communityPendingRequests, scheme),
@@ -620,7 +641,9 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
   /// its card (tap = the rules dialog, with Edit for admins), so a newcomer
   /// reads them before joining — not hidden behind the overflow menu.
   Widget _groupCard(Map<String, dynamic> g, {bool announcements = false}) {
-    final card = _groupCardBody(g, announcements: announcements);
+    final card0 = _groupCardBody(g, announcements: announcements);
+    // hzteam: the honest "the HalalAdz Help bot reads this group" line
+    final card = g['bot_notice'] is Map ? _withBotNotice(card0, g) : card0;
     final rules = '${g['rules'] ?? ''}'.trim();
     if (rules.isEmpty) return card;
     final scheme = Theme.of(context).colorScheme;
@@ -674,10 +697,39 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
     );
   }
 
+  /// hzteam: visible + honest — the bot is a member of this group only and
+  /// reads its messages to answer questions.
+  Widget _withBotNotice(Widget card, Map<String, dynamic> g) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        card,
+        Padding(
+          key: ValueKey('cm-bot-${g['id']}'),
+          padding: const EdgeInsets.fromLTRB(Gap.lg + Gap.md, 0, Gap.lg, Gap.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.smart_toy_outlined, size: 18, color: scheme.ds.muted),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(_t.cmxHzBotNotice,
+                    style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _groupCardBody(Map<String, dynamic> g, {bool announcements = false}) {
     final state = '${g['_state'] ?? 'joined'}';
     if (state != 'joined') {
-      final openJoin = '${g['join_mode'] ?? 'request'}' == 'open';
+      final openJoin =
+          _instantJoin || '${g['join_mode'] ?? 'request'}' == 'open';
       return MsgrCommunityCard(
         name: '${g['name'] ?? ''}',
         description: '${g['description'] ?? ''}',

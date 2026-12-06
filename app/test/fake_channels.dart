@@ -135,6 +135,56 @@ Map<String, dynamic>? fakeChannelsGet(String path,
       'join_requests': [],
     };
   }
+  // hzteam: the official HalalAdz publisher community with its 7 groups —
+  // 36 = a linked publisher (instant join), 37 = everyone else (ask first),
+  // 38 = the HalalAdz Team itself (admin, join requests). Sample data only.
+  final hz = RegExp(r'^community/(3[678])/groups$').firstMatch(p);
+  if (hz != null) {
+    final view = hz.group(1)!;
+    final notice = {'bn': 'bot', 'en': 'bot', 'bot_user_id': 900};
+    Map<String, dynamic> grp(int id, String name, String kind, int n,
+            {String rules = '', bool bot = false}) =>
+        {'id': id, 'name': name, 'kind': kind,
+         'join_mode': 'request',
+         'member_count': n, 'rules': rules, 'circle_group_id': 960 + id,
+         if (bot) 'bot_notice': notice,
+         if (kind == 'announcements') 'announcements_only': true};
+    final ann = grp(2, 'Announcements', 'announcements', 1840,
+        rules: bn
+            ? '১. এখানে শুধু HalalAdz Team পোস্ট করে।'
+            : '1. Only the HalalAdz Team posts here.');
+    final help = grp(3, 'Help and questions', 'topic', 612, bot: true,
+        rules: bn
+            ? '১. প্রশ্ন সংক্ষেপে লিখুন।\n২. পাসওয়ার্ড বা OTP কখনো পোস্ট করবেন না।'
+            : '1. Ask briefly.\n2. Never post a password or OTP.');
+    final topics = [
+      grp(4, 'Earning tips', 'topic', 1205),
+      grp(5, 'Apps and SDK', 'topic', 233),
+      grp(6, 'Websites and blogs', 'topic', 418),
+      grp(7, 'YouTube and social creators', 'topic', 377),
+      grp(8, 'Suggestions', 'topic', 95),
+    ];
+    final team = view == '38';
+    return {
+      'viewer_role': team ? 'admin' : 'member',
+      'community': {'id': int.parse(view), 'name': 'HalalAdz Publisher Community',
+                    'instant_join': view == '36',
+                    'viewer_role': team ? 'admin' : 'member'},
+      'joined': team ? [ann, help, ...topics] : [ann, if (view == '36') help],
+      'joinable': team
+          ? []
+          : (view == '36' ? topics : [help, ...topics.skip(1)]),
+      'requested': view == '37' ? [topics.first] : [],
+      'join_requests': team
+          ? [
+              {'id': 81, 'group_id': 4, 'group_name': 'Earning tips',
+               'requester_name': bn ? 'রুবিনা ইয়াসমিন' : 'Rubina Yasmin'},
+              {'id': 82, 'group_id': 6, 'group_name': 'Websites and blogs',
+               'requester_name': bn ? 'তানভীর হাসান' : 'Tanvir Hasan'},
+            ]
+          : [],
+    };
+  }
   final g = RegExp(r'^community/(\d+)/(groups|invite)$').firstMatch(p);
   if (g != null) {
     if (g.group(2) == 'invite') {

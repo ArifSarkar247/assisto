@@ -129,6 +129,9 @@ import 'package:assisto/screens/messenger/channel_list_screen.dart' show Channel
 import 'package:assisto/screens/messenger/channel_detail_screen.dart' show ChannelDetailScreen; // channels
 import 'package:assisto/screens/messenger/discover_screen.dart' show DiscoverScreen; // channels
 import 'package:assisto/screens/messenger/community_detail_screen.dart' show CommunityDetailScreen; // channels
+import 'package:assisto/halaladz/managed_switch.dart' show ManagedActive; // hzteam
+import 'package:assisto/halaladz/managed_ui.dart' show ManagedBannerHost, ManagedSwitchTile; // hzteam
+import 'package:assisto/widgets/circle_group_member_tile.dart' show CircleGroupMemberTile; // hzteam
 import 'package:assisto/screens/messenger/communities_home_screen.dart'; // channels
 import 'package:assisto/invite/space_link.dart'; // channels
 import 'package:assisto/widgets/space_invite_sheet.dart'; // channels
@@ -654,6 +657,23 @@ Map<String, GallerySpec> gallerySpecs() {
     // Announcements / Help, "1 member" / "2 members" / bn digits.
     'cmx_halaladz': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
     'cmx_halaladz_bottom': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
+    // hzteam: official community (7 groups) — publisher joins at once vs
+    // everyone else asks; owner acting as HalalAdz Team; the bot member.
+    'hzteam_publisher': (build: (_) => CommunityDetailScreen(community: const <String, dynamic>{'id': 36, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'member'}, identity: _identity), mode: FakeMode.data, full: true),
+    'hzteam_request': (build: (_) => CommunityDetailScreen(community: const <String, dynamic>{'id': 37, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'member'}, identity: _identity), mode: FakeMode.data, full: true),
+    'hzteam_switched': (build: (_) => ManagedBannerHost(debugActive: const ManagedActive(profileId: 61, name: 'HalalAdz Team'), child: CommunityDetailScreen(community: const <String, dynamic>{'id': 38, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'admin'}, identity: _identity)), mode: FakeMode.data, full: true),
+    'hzteam_bot_members': (build: (_) => Scaffold(appBar: AppBar(title: const Text('Help and questions')), body: ListView(children: [
+          for (final m in const [
+            {'name': 'HalalAdz Team', 'role': 'admin', 'is_self': false},
+            {'name': 'HalalAdz Help', 'role': 'member', 'is_bot': true, 'is_self': false},
+            {'name': 'Rubina Yasmin', 'role': 'member', 'is_self': false},
+            {'name': 'Tanvir Hasan', 'role': 'member', 'is_self': true},
+          ])
+            CircleGroupMemberTile(member: m, viewerIsAdmin: false, adminCount: 1, onPromote: () {}, onDemote: () {}, onRemove: () {}),
+        ])), mode: FakeMode.data, full: true),
+    'hzteam_drawer_switch': (build: (_) => Scaffold(appBar: AppBar(title: const Text('Assisto')), body: ListView(children: const [
+          ManagedSwitchTile(debugProfiles: [{'id': 61, 'name': 'HalalAdz Team'}]),
+        ])), mode: FakeMode.data, full: true),
     // m3-circle: My Circle like WhatsApp — Add flow states, New chat, Requests.
     'm3_add_circle': (build: (_) => const M3AddToCircleScreen(), mode: FakeMode.data, full: true),
     'm3_add_found': (build: (_) => const M3AddToCircleScreen(initialNumber: '+880 1711-000777'), mode: FakeMode.data, full: true),

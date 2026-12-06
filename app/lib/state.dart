@@ -25,6 +25,7 @@ import 'family_sos/sos_numbers_sync.dart'; // sos-numbers
 import 'crypto/e2e.dart';
 import 'crypto/key_service.dart';
 import 'crypto/identity_vault.dart';
+import 'halaladz/managed_switch.dart'; // hzteam
 import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
 import 'offline/offline_store.dart'; // offline1st
@@ -309,6 +310,11 @@ class AppState extends ChangeNotifier {
     PerfMarks.once('init_flags'); // faststart
     String? t;
     try {
+      // hzteam: switched to a managed profile? (finishes a cut-short
+      // switch back before the token is read)
+      try {
+        await ManagedSwitch.instance.load();
+      } catch (_) {}
       t = await SecretStore.instance.read('token');
       api.token = t;
     } catch (_) {}
@@ -386,7 +392,7 @@ class AppState extends ChangeNotifier {
       user = fresh;
       sessionFromCache = false;
       online = true;
-      unawaited(OwnDeviceGuard.rememberUser(fresh.id)); // grab-guard
+      if (!_managed) unawaited(OwnDeviceGuard.rememberUser(fresh.id)); // grab-guard
       await reconcileLanguage();
       if (!_startedOnline) {
         _startedOnline = true;
@@ -396,7 +402,7 @@ class AppState extends ChangeNotifier {
         _syncAll();
         reminderFresh.startPeriodic(); // proof-notif
         // sos-numbers (P0): the family's emergency numbers on this phone
-        unawaited(SosNumbersSync.sync(api));
+        if (!_managed) unawaited(SosNumbersSync.sync(api));
         // Background poller must never block or crash startup.
         unawaited(Background.start());
       }
@@ -569,7 +575,9 @@ class AppState extends ChangeNotifier {
     user = signedIn;
     sessionFromCache = false; // offline1st
     _startedOnline = true; // offline1st: the steps below start sync + poller
-    unawaited(OwnDeviceGuard.rememberUser(signedIn.id)); // grab-guard
+    // hzteam: while acting as a managed profile, this phone's anti-theft
+    // guard and SOS numbers stay the PERSONAL account's (never the team's)
+    if (!_managed) unawaited(OwnDeviceGuard.rememberUser(signedIn.id)); // grab-guard
     if (!await SecretStore.instance.write('token', token)) {
       reportNonFatal('auth.token_write', SecretStore.instance.lastError);
     }
@@ -577,7 +585,7 @@ class AppState extends ChangeNotifier {
     // feature-flags: this account's set (owner / tester preview included).
     unawaited(FeatureFlags.instance.refreshWith(api, force: true));
     // sos-numbers (P0): SOS call / SMS has the family's numbers right away
-    unawaited(SosNumbersSync.sync(api));
+    if (!_managed) unawaited(SosNumbersSync.sync(api));
     await _publishIdentityKey();
     await reconcileLanguage();
     unawaited(Background.start());
@@ -615,6 +623,8 @@ class AppState extends ChangeNotifier {
   /// logout did nothing on OPPO). Server + push cleanup run afterwards in the
   /// background, each step time-boxed and independent.
   Future<void> logout() async {
+    // hzteam: "sign out" while acting as a managed profile = switch back
+    if (_managed && await switchBackFromManaged()) return;
     final oldToken = api.token;
     await _signOutLocally();
     unawaited(_serverSignOut(oldToken));
@@ -676,7 +686,68 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<void> _clearSession() => _signOutLocally();
+  Future<void> _clearSession() async {
+    // hzteam: the managed session ended (4 h expiry / removed) -> back to the
+    // personal account on this phone, never a full sign-out.
+    if (_managed && await switchBackFromManaged()) return;
+    await _signOutLocally();
+  }
+
+  // ------------------------------------------------ hzteam: account switch
+  bool get _managed => ManagedSwitch.instance.isActive;
+
+  /// Act as the managed official profile [profileId] (server-checked).
+  /// False (nothing changed) when refused or offline.
+  Future<bool> switchToManaged(int profileId, String name) async {
+    final personal = api.token;
+    if (personal == null || _managed) return false;
+    final ms = ManagedSwitch.instance;
+    final res = await ms.requestSwitch(api, profileId);
+    if (res == null) return false;
+    await ms.enter(
+        personalToken: personal,
+        profileId: profileId,
+        profileName: res.user.name.isNotEmpty ? res.user.name : name,
+        expiresAt: res.expiresAt);
+    await _swapLocally(res.token, res.user);
+    return true;
+  }
+
+  /// One tap back to the personal account. False when nothing was parked.
+  Future<bool> switchBackFromManaged() async {
+    final managedToken = api.token;
+    final personal = await ManagedSwitch.instance.leave();
+    if (personal == null) return false;
+    unawaited(ManagedSwitch.revokeOnServer(managedToken));
+    AppUser? me;
+    try {
+      me = await ApiClient.detached(personal)
+          .me()
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      me = null;
+    }
+    me ??= await minimalUser(lang: locale?.languageCode);
+    await _swapLocally(personal, me);
+    return true;
+  }
+
+  /// Change the signed-in account on THIS phone without a server sign-out:
+  /// this account's local copies go (like sign-out), the other is adopted.
+  Future<void> _swapLocally(String token, AppUser next) async {
+    final oldUid = _user?.id;
+    memory = [];
+    FeatureFlags.instance.forgetUser();
+    await _step('swap.offline_me', CachedSession.clear());
+    await _step('swap.offline', OfflineStore.instance.clearAccount(oldUid));
+    await _step('swap.background', Background.stop());
+    await _step('swap.aireply', AiReplyNotifService.signOut());
+    await _step('swap.db', db.clearAll());
+    for (final r in _repos) {
+      await _step('swap.repo', r.clear());
+    }
+    await _finishSignIn(token, next, checkGrace: false);
+  }
 
   Future<void> deleteAccount() async {
     // The server must accept the deletion first (that can fail — the caller
