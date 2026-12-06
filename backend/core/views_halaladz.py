@@ -317,5 +317,9 @@ class HalalAdzNotifyView(APIView):
         except IntegrityError:
             return Response({"status": "duplicate", "event_id": eid})
         HZ.deliver(link.user, title_bn, title_en, body_bn, body_en, url, eid)
+        # HalalAdz unlinked on its side: drop our link too so both sides agree
+        if str(d.get("type") or "").strip().lower() in ("unlinked", "unlink", "account_unlinked"):
+            HalalAdzLink.objects.filter(pk=link.pk).delete()
+            return Response({"status": "delivered", "event_id": eid, "linked": False})
         return Response({"status": "delivered", "event_id": eid})
 
