@@ -1,0 +1,3 @@
+train-real (row 41) PAUSED 6 Dec: agent/train-real a905a19a = b333 + main + station-search time, "as of + source" line, Bangla-keyboard search fix, tp7 user-path flow (alarm with screen OFF via REALITY_ALARMOFF), owner checklist.
+Last checks 47619657637: backend + all 4 Flutter shards green; only a flow typing error, fixed in a905a19a (re-check 47623045305 cancelled by the pause). ARB: .phaseB/up_train-real_arb.json; CI branch ci/train-e2e-real-arb (no -f).
+On RESUME: push to ci/train-e2e-real-arb -> checks; when green, empty "[train-e2e]" commit -> emulator proof (tp1-tp7); fix findings; GREEN sha to aa4b20e8703c2cd9d; tell the integrator: b333+main merge puts an import after kRailSmsFeeTaka (train_paste_screen.dart).
