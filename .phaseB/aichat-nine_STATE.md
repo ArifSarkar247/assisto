@@ -1,3 +1,3 @@
 aichat-nine state (paused 6 Dec): branch agent/aichat-nine @ d1cca22c (main merged), checks 47619860038 GREEN (backend+flutter); live P0 e2e7 fixed (money card first, free, no model; bn/en/romanized; past date kept).
-Pending: emulator proof e2e.yml group=start+aichat (run 47623469836 cancelled by the pause) — re-dispatch on RESUME; then GREEN to integrator aa4b20e8703c2cd9d.
+Emulator run 47623469836 (group start+aichat): e2e2 PASS, e2e2c continue PASS, e2e2m money card bn/en/romanized PASS (P0 proven); e2e2r (romanized streamed TTFT flow) FAIL "answer never shown" — to debug on RESUME, then GREEN to integrator aa4b20e8703c2cd9d.
 Also on branch: real token streaming (server TTFT 38-59 ms vs 2.06 s total in CI), 80-case answer-quality eval (offline 80/80, live = owner real-key nightly), romanized Bangla, photo-answer fixes; no ARB keys, no migration.
