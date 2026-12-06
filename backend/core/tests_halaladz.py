@@ -401,3 +401,51 @@ class CommunityCommandTests(TestCase):
         from django.core.management.base import CommandError
         with self.assertRaises(CommandError):
             call_command("halaladz_community", "--owner", "424242", stdout=StringIO())
+
+
+class HalalAdzHeaderTimestampSigningTests(TestCase):
+    """owner 6 Dec: HalalAdz signs "<X-HZ-Timestamp>." + raw body."""
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from core.models import HalalAdzLink
+        self.u = get_user_model().objects.create_user(phone="01711000555", password="x-pass-123")
+        HalalAdzLink.objects.create(user=self.u, hz_account_id="hz-7", display_name="Test")
+
+    def _post(self, body, ts, sig=None, prefix=""):
+        import hashlib, hmac, json
+        raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode()
+        if sig is None:
+            sig = hmac.new(b"unit-test-secret-1234", str(ts).encode() + b"." + raw,
+                           hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET="unit-test-secret-1234"), \
+                mock.patch("core.halaladz.deliver"):
+            return self.client.post("/api/integrations/halaladz/notify", data=raw,
+                                    content_type="application/json",
+                                    HTTP_X_HZ_TIMESTAMP=str(ts),
+                                    HTTP_X_HZ_SIGNATURE=prefix + sig)
+
+    def _body(self, eid):
+        return {"event_id": eid, "assisto_user_id": str(self.u.id),
+                "title_bn": "পরীক্ষা", "title_en": "Test", "url": "https://halaladz.com/x"}
+
+    def test_header_scheme_ok_without_body_timestamp(self):
+        import time
+        r = self._post(self._body("e-h1"), int(time.time()))
+        self.assertEqual(r.status_code, 200, r.content)
+
+    def test_sha256_prefix_ok(self):
+        import time
+        ts = int(time.time())
+        import hashlib, hmac, json
+        raw = json.dumps(self._body("e-h2"), separators=(",", ":"), ensure_ascii=False).encode()
+        sig = hmac.new(b"unit-test-secret-1234", str(ts).encode() + b"." + raw, hashlib.sha256).hexdigest()
+        self.assertEqual(self._post(self._body("e-h2"), ts, sig=sig, prefix="sha256=").status_code, 200)
+
+    def test_old_header_timestamp_rejected(self):
+        import time
+        r = self._post(self._body("e-h3"), int(time.time()) - 301)
+        self.assertEqual(r.status_code, 401)
+
+    def test_wrong_signature_rejected(self):
+        import time
+        self.assertEqual(self._post(self._body("e-h4"), int(time.time()), sig="0" * 64).status_code, 401)

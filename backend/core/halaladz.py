@@ -88,15 +88,25 @@ def outbound_signature(ts: int, raw_body: bytes, key: str | None = None) -> str:
     return sign(str(int(ts)).encode("ascii") + b"." + raw_body, key)
 
 
-def verify_inbound(raw_body: bytes, header: str | None) -> bool:
-    """X-HZ-Signature (hex, optional "sha256=" prefix) over the RAW body.
+def verify_inbound(raw_body: bytes, header: str | None, ts_header: str | None = None) -> bool:
+    """X-HZ-Signature (lowercase hex, optional "sha256=" prefix).
+    With X-HZ-Timestamp (how HalalAdz signs): HMAC over b"<ts>." + RAW body.
+    Without it (first spec): HMAC over the RAW body; the body carries "timestamp".
     Constant-time compare; False when the feature is off."""
     if not enabled() or not header:
         return False
     got = str(header).strip()
     if got.lower().startswith("sha256="):
         got = got[7:]
-    return hmac.compare_digest(sign(raw_body).lower(), got.lower())
+    ts = str(ts_header or "").strip()
+    msg = (ts.encode("ascii", "replace") + b"." + raw_body) if ts else raw_body
+    return hmac.compare_digest(sign(msg).lower(), got.lower())
+
+
+def secret_fingerprint() -> str:
+    """First 8 hex of sha256(secret) — safe to log, never the secret."""
+    s = secret()
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:8] if s else "unset"
 
 
 def fresh(ts, now=None) -> bool:
