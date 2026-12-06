@@ -219,7 +219,9 @@ class _ItagScreenState extends State<ItagScreen> with WidgetsBindingObserver {
       body: ListView(
         padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
         children: [
-          if (c.watching) ...[
+          // itag-proof: never a green "watching" banner while Bluetooth is off
+          // (reality 47620566694 shot 08 showed both at once)
+          if (c.watching && !c.radioOff) ...[
             DsCard(
               key: const Key('itag-watch-banner'),
               tone: DsTone.success,
