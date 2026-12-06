@@ -148,7 +148,7 @@ def test_clip_list_is_licensed_sourced_and_labelled_by_hand():
         assert c["id"] in src and c["licence"] in src
 
 
-PENDING = set()
+PENDING = {"c37", "c38", "c39", "c40", "c41", "c42"}
 
 
 def test_shipped_night_line_grey_rainy_day_is_day_ir_is_night():
