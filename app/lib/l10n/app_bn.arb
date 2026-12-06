@@ -26650,5 +26650,7 @@
   "vehHoldNo": "এখন না",
   "vehHoldQueued": "গাড়ি থামার অপেক্ষায়। তখনই ইঞ্জিন বন্ধের নির্দেশ যাবে (সর্বোচ্চ {min} মিনিট)।",
   "vehCmdStHeld": "গাড়ি থামার অপেক্ষায় (সর্বোচ্চ {min} মিনিট)",
-  "vehCmdStNeverStopped": "পাঠানো হয়নি: গাড়ি সময়মতো থামেনি"
+  "vehCmdStNeverStopped": "পাঠানো হয়নি: গাড়ি সময়মতো থামেনি",
+  "memberCountPl": "{count, plural, other{{n} জন সদস্য}}",
+  "followerCountPl": "{count, plural, other{{n} জন ফলোয়ার}}"
 }

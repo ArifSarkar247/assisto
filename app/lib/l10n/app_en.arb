@@ -55600,5 +55600,29 @@
   "vehCmdStNeverStopped": "not sent: the vehicle did not stop in time",
   "@vehCmdStNeverStopped": {
     "description": "vehicle-e2e: command row state when a held cut expired because the vehicle never stopped"
+  },
+  "memberCountPl": "{count, plural, =1{{n} member} other{{n} members}}",
+  "@memberCountPl": {
+    "description": "cm-invite-count: member count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "followerCountPl": "{count, plural, =1{{n} follower} other{{n} followers}}",
+  "@followerCountPl": {
+    "description": "cm-invite-count: follower count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
   }
 }
