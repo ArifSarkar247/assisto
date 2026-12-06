@@ -452,3 +452,14 @@ class HalalAdzHeaderTimestampSigningTests(TestCase):
     def test_wrong_signature_rejected(self):
         import time
         self.assertEqual(self._post(self._body("e-h4"), int(time.time()), sig="0" * 64).status_code, 401)
+
+
+class HalalAdzLinkReplyShapeTests(TestCase):
+    """6 Dec: HalalAdz's 200 reply may nest the account."""
+    def test_shapes(self):
+        from core.halaladz import parse_link_reply as P
+        self.assertEqual(P({"hz_account_id": "a1", "display_name": "X"}), ("a1", "X"))
+        self.assertEqual(P({"ok": True, "publisher": {"id": 42, "name": "Demo"}}), ("42", "Demo"))
+        self.assertEqual(P({"account": {"account_id": "z9", "display_name": "D"}}), ("z9", "D"))
+        self.assertEqual(P({"linked": True, "id": "not-an-account"}), ("", ""))
+        self.assertEqual(P({}), ("", ""))
