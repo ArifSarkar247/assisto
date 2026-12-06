@@ -108,4 +108,12 @@ void main() {
     expect(_after(s, 'private val flushFastRun', 200), contains('doHeartbeat(waitFix = false)'));
     expect(s, isNot(contains('bg.post { try { doHeartbeat() } catch (_: Throwable) {} }')));
   });
+
+  test('a fresh fix asks every enabled provider (not only fused)', () {
+    final l = _read('LastLocation.kt');
+    final b = _after(l, 'val provs = enabledProviders(lm)', 1200);
+    expect(b, contains('provs.forEachIndexed'));
+    expect(b, contains('out.compareAndSet(null, loc)'));
+    expect(b, contains('cancels.forEach'));
+  });
 }

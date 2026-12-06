@@ -144,3 +144,32 @@ class CheckinCarriesSwitchesTests(_Nine):
         self.assertEqual(r.status_code, 200, r.data)
         self.phone.refresh_from_db()
         self.assertEqual(self.phone.wrong_pin_count, 0)
+
+
+class SentAlertKeepsLocationTests(_Nine):
+    """antitheft-nine: the phone now sends a grab AT ONCE (cached fix or
+    none) and the fresh fix follows in a check-in; the SENT alert keeps the
+    location it went out with."""
+
+    def test_grab_without_fix_gets_the_checkin_fix_when_sent(self):
+        t0 = timezone.now()
+        r = self._ingest([{"id": "n-nofix", "kind": "snatch", "at": _ms(t0),
+                           "data": _grab_data(SNATCH_FROM_TABLE, confirm="pending")}])
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertIsNone(self._ev("n-nofix").lat)
+        # the fresh fix arrives seconds later with a check-in
+        self._ingest([{"id": "hb-fix", "kind": "heartbeat",
+                       "at": _ms(t0 + timedelta(seconds=5)),
+                       "lat": LAT, "lng": LNG, "acc": 9.0,
+                       "fix_at": _ms(t0 + timedelta(seconds=5))}])
+        self.assertEqual(self._escalate_after(t0), 1)
+        ev = self._ev("n-nofix")
+        self.assertEqual((ev.lat, ev.lng), (LAT, LNG))
+        self.assertEqual(self._family_snatch_alerts(), 1)
+
+    def test_a_dropped_grab_still_keeps_no_location(self):
+        t0 = timezone.now()
+        self._grab("n-drop", SNATCH_FROM_TABLE, t0)
+        self.client.post("/api/v1/security/engine/false-alarm",
+                         {"pin": self.PIN}, format="json")
+        self.assertIsNone(self._ev("n-drop").lat)
