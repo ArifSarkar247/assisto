@@ -16,6 +16,7 @@ import 'flows/carecall_proof_flow.dart'; // gap-carecall
 import 'flows/business_flow.dart';
 import 'flows/camflows_flow.dart'; // camflows
 import 'flows/cctv_alert_flow.dart'; // flag-cctv-e2e
+import 'flows/phonecam_fgs_flow.dart'; // guardbox-play
 import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/crm100_flow.dart'; // crm100
 import 'flows/circle_real_call_flow.dart';
@@ -106,6 +107,8 @@ void main() {
   if (only.split(',').contains('camflows')) registerCamflowsFlows();
   // flag-cctv-e2e: CCTV alert -> action (same fakes as camflows) -> opt-in (camflows.yml only=start,cctv)
   if (only.split(',').contains('cctv')) registerCctvAlertFlows();
+  // guardbox-play: phone camera + camera FGS (emulated camera + sidecar) -> opt-in (guardbox-fgs.yml)
+  if (only.split(',').contains('pcfgs')) registerPhonecamFgsFlows();
   // sjproof: Safe Journey V2 proof needs settings_e2eproof's sj-sim + fakes -> opt-in (e2e.yml start+sjproof)
   if (only.split(',').contains('sjproof')) registerSjProofFlows();
   // train-e2e: Train Tracker E2E needs settings_e2eproof's train-sim + Redis -> opt-in (train-e2e.yml)

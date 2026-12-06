@@ -297,6 +297,10 @@ jobs:
               '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>'
               '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>'
               '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>'
+              # guardbox-play: "this phone is a camera" keeps watching with the
+              # screen off (PhoneCamService, type camera, user-started, Stop
+              # button; declared in Play: owner_actions/PLAY_DECL_GUARDBOX_BN.md)
+              '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>'
               '\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
               '\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>'
               # #70 Health Connect reads — healthfit (least privilege): ONLY the four
@@ -957,6 +961,17 @@ jobs:
                             ' android:foregroundServiceType="location"'
                             ' android:exported="false"/>\n    </application>', 1)
           # ---- /fcbrain ----
+          # ---- guardbox-play ---- the phone camera's screen-off watch.
+          # Started ONLY from the open Phone-camera screen after the user
+          # pressed Start (camera already granted); type camera; a permanent
+          # notification with a Stop button; no receiver, no boot start, not
+          # sticky, stops itself when the app's screen stops reading frames.
+          if 'shopbox.PhoneCamService' not in s:
+              s = s.replace('</application>',
+                            '\n        <service android:name="com.assisto.assisto.shopbox.PhoneCamService"'
+                            ' android:foregroundServiceType="camera"'
+                            ' android:exported="false"/>\n    </application>', 1)
+          # ---- /guardbox-play ----
           open(p, "w").write(s)
           print("manifest patched: label, permissions, queries, UCropActivity, native components, androidx.startup removed, FCM push, chat bubbles, PiP, b6 anti-theft engine")
           PY
@@ -1806,6 +1821,26 @@ jobs:
           else:
               print("Play manifest: ScreenShareService kept (media-projection FGS declared)")
           # ---- /circle-screenshare ----
+          # ---- guardbox-play ---- the phone camera's screen-off watch
+          # (PhoneCamService, camera FGS) ships in Play ONLY once the owner
+          # filed its form = play-decl key `guardbox_camera` in PLAY_DECLARED
+          # (exports PLAY_CAMERA_FGS=true; owner_actions/PLAY_DECL_GUARDBOX_BN.md).
+          # Until then: permission + service out of the Play manifest (the
+          # play-decl patch does the same; this keeps it safe on its own), and
+          # the app (PLAY_CAMERA_FGS=false) keeps the screen-on watch with an
+          # honest "keep the screen on" line. The website APK always has it.
+          import os, re
+          s = open(p).read()
+          if os.environ.get("PLAY_CAMERA_FGS") != "true":
+              s = s.replace('<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>',
+                            '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" tools:node="remove"/>')
+              s = re.sub(r'\s*<service android:name="com\.assisto\.assisto\.shopbox\.PhoneCamService"[^>]*/>', '', s)
+              assert 'shopbox.PhoneCamService' not in s
+              print("Play manifest: PhoneCamService + FOREGROUND_SERVICE_CAMERA left out (guardbox_camera not declared)")
+          else:
+              print("Play manifest: PhoneCamService kept (guardbox_camera declared)")
+          open(p, "w").write(s)
+          # ---- /guardbox-play ----
           PY
           # 2) Build the bundle (all ABIs; Play serves each phone its own split).
           #    versionCode = 10000 + run number: always above every website APK
