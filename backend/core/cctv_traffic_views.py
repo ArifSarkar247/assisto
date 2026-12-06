@@ -12,6 +12,7 @@
 Behind the CCTV switch (watchman _OwnerBase). Nothing here sees video.
 """
 import logging
+import time as _time
 
 from django.utils import timezone
 from rest_framework.response import Response
@@ -237,19 +238,27 @@ class VendorLiveStartView(_OwnerBase):
                                 for x in ("bn", "en")],
                         status=402, code="relay_cap", pct=dec["pct"])
         hd = request.data.get("hd") is True
+        from .logic import cctv_realtest as RT     # imou-rt: owner's own test log
+        t0 = _time.monotonic()
         try:
             url, ref = _vendor_url(cam, hd)
         except LookupError as e:
             code = str(e.args[0]) if e.args else "not_configured"
+            RT.record(cam.site, "live", False, code, vendor=cam.vendor, camera_id=cam.id, hd=hd)
             return _err(lang, "এই ক্যামেরার ক্লাউড লাইভ এখনো চালু করা যায়নি (ক্যামেরা কোম্পানির অ্যাকাউন্ট সংযোগ বাকি)।",
                         "Cloud live is not set up for this camera yet (camera maker "
                         "account not linked).", status=409, code=code)
         except Exception as e:  # vendor error codes -> honest message
             log.info("vendor live failed: %s", getattr(e, "code", e))
+            RT.record(cam.site, "live", False, str(getattr(e, "code", "") or "vendor_error"),
+                      vendor=cam.vendor, camera_id=cam.id, hd=hd,
+                      ms=int((_time.monotonic() - t0) * 1000))
             return _err(lang, "ক্যামেরা কোম্পানির ক্লাউড এখন লাইভ দিচ্ছে না — ক্যামেরা অনলাইনে আছে কিনা দেখুন, একটু পরে আবার চেষ্টা করুন।",
                         "The camera maker's cloud did not give a live view — check the "
                         "camera is online and try again shortly.", status=502,
                         code="vendor_error", vendor_code=str(getattr(e, "code", ""))[:24])
+        RT.record(cam.site, "live", True, vendor=cam.vendor, camera_id=cam.id, hd=hd,
+                  proto="hls", host=RT.host_of(url), ms=int((_time.monotonic() - t0) * 1000))
         vid = CT.vendor_open(cam, request.user, hd, ref, now)
         return Response({"id": vid, "url": url, "hd": hd, "vendor": cam.vendor,
                          "idle_seconds": T.VENDOR_IDLE_S, "max_seconds": T.VENDOR_MAX_S,
@@ -280,6 +289,14 @@ class VendorLiveEndView(_OwnerBase):
         if cam is None or CT.vendor_get(cam, vid) is None:
             return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
         secs, ref = CT.vendor_end(cam, vid, (request.data or {}).get("seconds"))
+        try:
+            from .logic import cctv_realtest as RT
+            kb = T.VENDOR_KBPS.get("sd", 0) if isinstance(T.VENDOR_KBPS, dict) else 0
+            RT.record(cam.site, "live_end", True, vendor=cam.vendor, camera_id=cam.id,
+                      seconds=int(secs or 0),
+                      mb=round(float(secs or 0) * float(kb or 0) / 8.0 / 1024.0, 2))
+        except Exception:  # noqa: BLE001
+            pass
         now = timezone.now().timestamp()
         others = [v for v in (CT.month_doc(cam.site.owner_id).get("vsess") or {}).values()
                   if v.get("open") and int(v.get("cam") or 0) == cam.pk
