@@ -502,3 +502,14 @@ class HalalAdzLinkThenNotifyTests(TestCase):
                                  content_type="application/json",
                                  HTTP_X_HZ_TIMESTAMP=ts, HTTP_X_HZ_SIGNATURE=sig2)
         self.assertEqual(r.status_code, 404)
+        # HalalAdz's "unlinked" notice is delivered and removes our link too
+        body3 = dict(body, event_id="evt-187-3", type="unlinked")
+        raw3 = json.dumps(body3, separators=(",", ":"), ensure_ascii=False).encode()
+        sig3 = hmac.new(key.encode(), ts.encode() + b"." + raw3, hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET=key), mock.patch("core.halaladz.deliver") as dl:
+            r = self.client.post("/api/integrations/halaladz/notify", data=raw3,
+                                 content_type="application/json",
+                                 HTTP_X_HZ_TIMESTAMP=ts, HTTP_X_HZ_SIGNATURE=sig3)
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertTrue(dl.called)
+        self.assertFalse(HalalAdzLink.objects.filter(user=u).exists())
