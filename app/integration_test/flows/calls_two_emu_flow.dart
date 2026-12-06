@@ -705,8 +705,14 @@ void registerCallsQualityFlows() {
             // max(3 x average, average + 150 ms): every freeze is > 150 ms, so
             // the LONGEST one is at most total - (count - 1) x 150 ms
             final fz = (w['freeze_ms'] as num?)?.toInt() ?? 0, fc = (w['freezes'] as num?)?.toInt() ?? 0;
-            final longest = fc <= 1 ? fz : fz - (fc - 1) * 150;
-            f.note('q_lossy_3g $side: libwebrtc freezes $fc, total $fz ms, longest <= $longest ms');
+            final libBound = fc <= 1 ? fz : fz - (fc - 1) * 150;
+            // second upper bound: the sampled gap + one sampling step (valid
+            // while that side's sampler itself ran steadily, <= 1 s steps)
+            final step = (w['max_sample_ms'] as num?)?.toInt() ?? 99999;
+            final sampled = step <= 1000 ? (w['video_max_gap_ms'] as num).toInt() + step : 1 << 30;
+            final longest = libBound < sampled ? libBound : sampled;
+            f.note('q_lossy_3g $side: libwebrtc freezes $fc / $fz ms (longest <= $libBound ms), '
+                'sampled gap ${w['video_max_gap_ms']} ms + step $step ms -> longest freeze <= $longest ms');
             if (longest > 2000) {
               throw TestFailure('$side video froze up to $longest ms on 3G (libwebrtc $fc freezes / $fz ms) (${qualityLine(w)})');
             }
