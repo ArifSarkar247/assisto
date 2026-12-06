@@ -55600,5 +55600,13 @@
   "vehCmdStNeverStopped": "not sent: the vehicle did not stop in time",
   "@vehCmdStNeverStopped": {
     "description": "vehicle-e2e: command row state when a held cut expired because the vehicle never stopped"
+  },
+  "atnineLockNeedsAdmin": "Instant lock needs Assisto as device admin on this phone. It is off now, so the phone will not lock by itself and your family cannot lock it from far away.",
+  "@atnineLockNeedsAdmin": {
+    "description": "antitheft-nine: shown under the Instant lock switch when it is ON but device admin is off"
+  },
+  "atnineTurnOnAdmin": "Turn on device admin",
+  "@atnineTurnOnAdmin": {
+    "description": "antitheft-nine: button under the Instant lock switch; first explains why, then opens Android's device admin screen"
   }
 }
