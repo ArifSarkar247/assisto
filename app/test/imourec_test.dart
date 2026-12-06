@@ -86,9 +86,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('irc-error')), findsOneWidget);
     src.failList = false;
-    await tester.tap(find
-        .descendant(of: find.byKey(const ValueKey('irc-error')), matching: find.byType(ButtonStyleButton))
-        .first);
+    await tester.tap(find.descendant(
+        of: find.byKey(const ValueKey('irc-error')),
+        matching: find.byKey(const ValueKey('cv-empty-primary'))));
     await tester.pumpAndSettle();
     expect(find.text('10:00 – 10:45'), findsOneWidget);
   });
