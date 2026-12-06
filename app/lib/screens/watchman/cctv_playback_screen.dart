@@ -103,7 +103,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
   }
 
   Future<void> _loadDay() async {
-    final src = _src;
+    final Object src = _src;
     if (src is! CctvRecordingsListSource) return;
     final back = _daysBack;
     Map<String, dynamic> r;
