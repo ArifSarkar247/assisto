@@ -53428,5 +53428,150 @@
   "hzCommunityShare": "Share link and QR",
   "@hzCommunityShare": {
     "description": "Tooltip: share the channel / community invite link + QR."
+  },
+  "ircTitle": "Camera recordings",
+  "@ircTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircIntro": "Recordings saved on the camera's SD card. Pick a day, tap a time to watch. Each one shows its size before it plays.",
+  "@ircIntro": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircRange": "{from} – {to}",
+  "@ircRange": {
+    "description": "imou-rt: SD recordings in Past clips",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "ircSegSub": "{minutes} min · about {mb} MB if you watch it all",
+  "@ircSegSub": {
+    "description": "imou-rt: SD recordings in Past clips",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "ircMore": "Showing the latest 100 recordings of this day.",
+  "@ircMore": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircOfflineTitle": "The camera is offline",
+  "@ircOfflineTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircOfflineBody": "Recordings come from the camera's SD card, so the camera must be on and online. Check its power and Wi-Fi, then try again.",
+  "@ircOfflineBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircRelinkTitle": "The camera link needs renewing",
+  "@ircRelinkTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircRelinkBody": "Assisto can no longer reach this camera's account. Link it again — nothing on the camera is lost.",
+  "@ircRelinkBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircRelinkStep1": "Watchman → your place → Connect your DVR brand app",
+  "@ircRelinkStep1": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircRelinkStep2": "Choose the brand and enter the serial number and label code again",
+  "@ircRelinkStep2": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircUnsupportedTitle": "This camera brand has no recording playback yet",
+  "@ircUnsupportedTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircUnsupportedBody": "Alerts and live view still work. Past alert clips are on the Past clips page.",
+  "@ircUnsupportedBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircNoneTitle": "No recordings on this day",
+  "@ircNoneTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircNoneBody": "The camera saved nothing on its SD card for this day.",
+  "@ircNoneBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircNoneStep1": "Check that a micro SD card is in the camera",
+  "@ircNoneStep1": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircNoneStep2": "Pick another day above",
+  "@ircNoneStep2": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircErrorTitle": "Could not load the recordings",
+  "@ircErrorTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircLoading": "Getting the recording",
+  "@ircLoading": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircSdkOnlyTitle": "This recording cannot play in Assisto yet",
+  "@ircSdkOnlyTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircSdkOnlyBody": "The camera maker's cloud gave no playable link for it. Try another time, or another day.",
+  "@ircSdkOnlyBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircPlayErrorTitle": "The recording did not play",
+  "@ircPlayErrorTitle": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircPlayErrorBody": "The network may be slow or the link expired. Try again — Assisto fetches a fresh link.",
+  "@ircPlayErrorBody": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircTryAgain": "Try again",
+  "@ircTryAgain": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircVideoLabel": "Camera recording video",
+  "@ircVideoLabel": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircPause": "Pause",
+  "@ircPause": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircPlay": "Play",
+  "@ircPlay": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircLowData": "Low-data quality to save mobile data.",
+  "@ircLowData": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircSlow": "The network is slow — the video may take a while to start. You can wait or try later on Wi-Fi.",
+  "@ircSlow": {
+    "description": "imou-rt: SD recordings in Past clips"
+  },
+  "ircEntryTitle": "{name}: recordings on the camera",
+  "@ircEntryTitle": {
+    "description": "imou-rt: SD recordings in Past clips",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ircEntrySub": "Watch what the camera saved on its SD card",
+  "@ircEntrySub": {
+    "description": "imou-rt: SD recordings in Past clips"
   }
 }
