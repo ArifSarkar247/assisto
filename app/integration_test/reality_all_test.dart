@@ -120,6 +120,7 @@ void main() {
   // calls-2emu: needs the SECOND emulator running the call peer + the control
   // channel (calls2emu.yml / tools/calls2emu/run.sh) -> opt-in only
   if (only.split(',').contains('calls2emu')) registerCallsTwoEmuFlows();
+  if (only.split(',').contains('calls2emu')) registerCallsQualityFlows(); // calls-quality
   // gap-carecall: Care Call main path (needs settings_e2eproof's tick + outbox) -> opt-in (e2e.yml start+carecall)
   if (only.split(',').contains('carecall')) registerCareCallProofFlows();
   // gap-recovery: lost phone -> email code -> keys back; needs settings_e2eproof

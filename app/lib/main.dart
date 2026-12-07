@@ -802,6 +802,7 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     RingCheckGate.schedule(
         context, () => const RingChecklistScreen(firstRun: true),
         then: maybeAskBubblesOnInstallDay);
+    RingCheckGate.armed = true; // calls-quality: offer again after the first call
     // Only resolve the home swap once we're past login + onboarding, so the
     // normal startup flow is never disturbed.
     _resolveElderly();

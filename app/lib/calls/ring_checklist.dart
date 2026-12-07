@@ -345,4 +345,57 @@ class RingCheckGate {
       }
     }));
   }
+
+  // ---------------------------------------------------------------------
+  // calls-quality (lead 18 Nov / owner 6 Dec, ring delivery per brand): the
+  // install-day offer comes 4 s after the first login, when nobody thinks
+  // about calls yet, and is marked seen even when skipped. The RIGHT moment
+  // is right after the person's FIRST call: if this phone still misses a
+  // ring setting (notifications, the Calls channel, Android 14 full-screen,
+  // or the realme / OPPO / vivo / Xiaomi / Samsung / Transsion autostart +
+  // battery steps), the same checklist opens once more — after the call
+  // screen closed, never during a call.
+  static const afterCallKey = 'ring_check_after_call_v1';
+  static bool _afterCallBusy = false;
+
+  /// Set by the app's start-up (main.dart); stays false in tests / the E2E
+  /// harness unless a test arms it on purpose.
+  static bool armed = false;
+
+  /// Pure decision (unit tested): offer after this call?
+  static Future<bool> shouldOfferAfterCall({RingCheckNative? using}) async {
+    try {
+      if (!RingChecklist.isAndroid()) return false;
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(afterCallKey) ?? false) return false;
+      final rows = await RingChecklist.refresh(using: using);
+      if (rows.isEmpty) return false; // couldn't read the phone: next call
+      await prefs.setBool(afterCallKey, true); // once, asked or not
+      return ringNeedsAttention(rows);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Called when a call screen closed. Never throws, never blocks.
+  /// [skipNow] true = another one-time prompt owns this moment (the Android
+  /// 14 full-screen dialog after an incoming call): offer after a later call.
+  static void afterCall(NavigatorState? nav, Widget Function() screen,
+      {Future<bool> Function()? skipNow}) {
+    if (!armed || nav == null || _afterCallBusy) return;
+    _afterCallBusy = true;
+    unawaited(Future<void>.delayed(const Duration(milliseconds: 800), () async {
+      try {
+        if (skipNow != null && await skipNow()) return;
+        if (!await shouldOfferAfterCall()) return;
+        if (!nav.mounted) return;
+        await nav.push(MaterialPageRoute(
+            settings: const RouteSettings(name: 'ring_check_after_call'),
+            builder: (_) => screen()));
+      } catch (_) {
+      } finally {
+        _afterCallBusy = false;
+      }
+    }));
+  }
 }
