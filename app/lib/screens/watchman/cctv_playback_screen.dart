@@ -61,7 +61,7 @@ class ApiCctvPlaybackSource
 enum PbHour { unknown, recorded, empty }
 
 /// The plain-language reason a playback could not start.
-enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network, offline }
+enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network, offline, cap }
 
 PbProblem pbProblemOf(Object e) {
   if (e is ApiException) {
@@ -69,6 +69,7 @@ PbProblem pbProblemOf(Object e) {
     if (r == 'vendor_no_stream') return PbProblem.noRecording;
     if (r == 'vendor_not_configured') return PbProblem.notConfigured;
     if (r == 'vendor_revoked') return PbProblem.revoked;
+    if (r == 'relay_cap') return PbProblem.cap; // imou-rt: monthly data limit
   }
   return PbProblem.network;
 }
@@ -171,6 +172,8 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
     super.dispose();
   }
 
+  String _capText = '';
+
   // imou-rt: the metered playback session (id from the server, start time)
   String? _meterId;
   DateTime? _meterSince;
@@ -236,6 +239,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
       setState(() {
         _busy = false;
         _problem = p;
+        _capText = p == PbProblem.cap && e is ApiException ? e.message : '';
         if (p == PbProblem.noRecording) _hours[key] = PbHour.empty;
       });
       return;
@@ -294,6 +298,8 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
         PbProblem.revoked => t.gcvPbRevoked,
         PbProblem.network => t.gcvPbNetwork,
         PbProblem.offline => t.gcvPbOffline,
+        // the server's own words (bn / en) about the monthly data limit
+        PbProblem.cap => _capText.isEmpty ? t.gcvPbNetwork : _capText,
         PbProblem.none => '',
       };
 

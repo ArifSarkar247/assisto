@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:assisto/api.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/messaging/media/video_ctl.dart';
 import 'package:assisto/screens/watchman/cctv_playback_screen.dart';
@@ -155,5 +156,17 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('gcv-pb-day-1'))); // closes the player
     await tester.pumpAndSettle();
     expect(src.meter, ['end:vs1:90']);
+  });
+
+  testWidgets('the monthly data limit is said in the server's words', (tester) async {
+    _phone(tester);
+    final src = GapFakePlayback(
+        fail: ApiException("This month's camera data is used up.", 402, null, 'relay_cap'));
+    await tester.pumpWidget(_app(CctvPlaybackScreen(cameraId: 7, source: src, clock: gapNow)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('gcv-pb-hour-10')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('gcv-pb-problem-cap')), findsOneWidget);
+    expect(find.text("This month's camera data is used up."), findsOneWidget);
   });
 }
