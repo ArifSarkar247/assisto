@@ -55662,5 +55662,13 @@
   "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
   "@hiddenAdminUseOfficial": {
     "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  },
+  "gcvPbOffline": "The camera is offline right now — recordings come from its SD card, so check its power and Wi-Fi, then try again.",
+  "@gcvPbOffline": {
+    "description": "imou-rt: playback day list says camera offline"
+  },
+  "gcvPbDayNone": "No recordings on this day. Check that a micro SD card is in the camera, or pick another day.",
+  "@gcvPbDayNone": {
+    "description": "imou-rt: day list empty"
   }
 }
