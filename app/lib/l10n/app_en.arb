@@ -55662,5 +55662,13 @@
   "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
   "@hiddenAdminUseOfficial": {
     "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  },
+  "atnineLockNeedsAdmin": "Instant lock needs Assisto as device admin on this phone. It is off now, so the phone will not lock by itself and your family cannot lock it from far away.",
+  "@atnineLockNeedsAdmin": {
+    "description": "antitheft-nine: shown under the Instant lock switch when it is ON but device admin is off"
+  },
+  "atnineTurnOnAdmin": "Turn on device admin",
+  "@atnineTurnOnAdmin": {
+    "description": "antitheft-nine: button under the Instant lock switch; first explains why, then opens Android's device admin screen"
   }
 }
