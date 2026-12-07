@@ -49,6 +49,7 @@ import 'flows/train_proof_flow.dart'; // train-e2e
 import 'flows/pay_proof_flow.dart'; // plans-credits
 import 'flows/sweep_flow.dart';
 import 'flows/vehicle_st906_flow.dart'; // vehicle-e2e
+import 'flows/vehicle_gt06_flow.dart'; // vehicle-e2e2
 import 'flows/save_sweep_flow.dart'; // savesweep
 import 'flows/lp_flow.dart'; // gap-lp
 import 'flows/ai_reply_flow.dart'; // ai-reply-core
@@ -130,6 +131,7 @@ void main() {
   if (only.split(',').contains('payproof')) registerPayProofFlows();
   // vehicle-e2e: simulated ST-906 over TCP (tracker :5023) -> opt-in (reality.yml only=vehicle)
   if (only.split(',').contains('vehicle')) registerVehicleSt906Flows();
+  if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)
   // proof-ledger: offline khata / cashbox / mess across a REAL app kill +
