@@ -234,7 +234,8 @@ void main() {
       expect(ringNeedsAttention(rows), isTrue);
       rows = ringCheckRows(const RingFacts(
           notifications: true, callChannel: true, oem: xiaomi,
-          confirmed: {'oem_autostart', 'oem_oemBattery', 'oem_lockRecent'}));
+          // calls-ring: + the MIUI lock-screen / background pop-ups step
+          confirmed: {'oem_autostart', 'oem_lockPopups', 'oem_oemBattery', 'oem_lockRecent'}));
       expect(ringNeedsAttention(rows), isFalse);
     });
 
@@ -286,7 +287,7 @@ void main() {
       // by-hand-only (lock in recents): no Fix button, only "I've done it"
       expect(find.byKey(const Key('ring-fix-oem_lockRecent'), skipOffstage: false),
           findsNothing);
-      for (final k in ['oem_autostart', 'oem_oemBattery', 'oem_lockRecent']) {
+      for (final k in ['oem_autostart', 'oem_lockPopups', 'oem_oemBattery', 'oem_lockRecent']) { // calls-ring
         await _tapKey(tester, find.byKey(Key('ring-confirm-$k')));
       }
       // battery optimisation is checkable: still Missing until Android says so
