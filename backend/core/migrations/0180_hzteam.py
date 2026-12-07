@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("core", "0179_merge_halaladz"),
+        ("core", "0174_halaladz"),
     ]
 
     operations = [
@@ -38,6 +38,8 @@ class Migration(migrations.Migration):
                                            serialize=False, verbose_name="ID")),
                 ("state", models.CharField(default="", max_length=10)),
                 ("confidence", models.FloatField(blank=True, null=True)),
+                ("hz_question_id", models.BigIntegerField(blank=True, null=True)),
+                ("polled_at", models.DateTimeField(blank=True, null=True)),
                 ("created_at", models.DateTimeField(auto_now_add=True)),
                 ("message", models.OneToOneField(
                     on_delete=django.db.models.deletion.CASCADE, related_name="+",

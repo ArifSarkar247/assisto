@@ -9356,7 +9356,7 @@ class HalalAdzOfficial(models.Model):
 
 class HalalAdzBotQuestion(models.Model):
     """hzteam: one row per group message the bot looked at — max ONE reply
-    per question (unique message). state answered|private|handoff|skipped.
+    per question (unique message). state answered|refused|escalated|private|handoff|skipped|team|closed.
     No plaintext is kept here."""
     message = models.OneToOneField("CircleMessage", on_delete=models.CASCADE,
                                    related_name="+")
@@ -9364,6 +9364,10 @@ class HalalAdzBotQuestion(models.Model):
     confidence = models.FloatField(null=True, blank=True)
     reply = models.ForeignKey("CircleMessage", null=True, blank=True,
                               on_delete=models.SET_NULL, related_name="+")
+    # HalalAdz's question_id when they escalated it to their team; the
+    # team's later answer is fetched with GET (poll_escalated).
+    hz_question_id = models.BigIntegerField(null=True, blank=True)
+    polled_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
 

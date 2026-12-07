@@ -17,12 +17,14 @@ Flow (OFF until HALALADZ_SUPPORT_SECRET is set):
   about ONE person's account / money / password / OTP -> fixed "message us
   privately" reply (never sent to HalalAdz);
   else POST {HALALADZ_API_BASE}/v1/integrations/assisto/support-answer
-  {question_id, question, lang} (NO user id / phone / name), signed with
-  X-HZ-Timestamp + X-HZ-Signature = hex HMAC-SHA256(SUPPORT secret, "<ts>.<body>")
-  -> {answer, confidence 0..1, handoff}
-  confidence >= 0.7 and not handoff -> the answer (as a reply to the question);
-  else / error / timeout -> "the team will answer soon" + the question goes to
-  the HalalAdz support inbox (SupportTicket topic=halaladz, Owner Admin).
+  (docs/halaladz-support-api.md: question, lang auto, community_id,
+  message_id, opaque asker_ref — NO name / phone / e-mail), signed with
+  X-HZ-Timestamp + X-HZ-Signature = "sha256=" + hex HMAC-SHA256(SUPPORT
+  secret, "<ts>.<body>") -> {status, answer, question_id}:
+  answered / refused / escalated -> post `answer` as a reply to the question
+  (escalated: poll_escalated later posts the HalalAdz team's answer);
+  ignored -> nothing; error / timeout / 429 / 503 -> "the team will answer
+  soon" + the question goes to the HalalAdz support inbox (Owner Admin).
   Max ONE bot reply per question (HalalAdzBotQuestion unique message).
 """
 from __future__ import annotations
@@ -45,9 +47,8 @@ log = logging.getLogger("core.halaladz")
 
 SCHEME = "x25519-xchacha-fallback-v1"
 ANSWER_PATH = "/v1/integrations/assisto/support-answer"
-MIN_CONFIDENCE = 0.7
 ANSWER_TIMEOUT_S = 10
-QUESTION_MAX = 2000
+QUESTION_MAX = 1000
 ANSWER_MAX = 1800
 BOT_NAME = "HalalAdz Help"
 BOT_EMAIL = "help-bot@halaladz.invalid"
@@ -269,29 +270,80 @@ def notice_for_community_group(group_id):
 
 
 # ------------------------------------------------------------ the HTTP call
-def ask(question_id, question, lang):
-    """(answer, confidence, handoff) or None on any error / timeout."""
-    raw = json.dumps({"question_id": question_id, "question": question[:QUESTION_MAX],
-                      "lang": lang}, separators=(",", ":"), ensure_ascii=False
-                     ).encode("utf-8")
-    ts = int(time.time())
+# Spec: docs/halaladz-support-api.md (from HalalAdz, 7 Dec). Every request is
+# signed: X-HZ-Timestamp + X-HZ-Signature = "sha256=" + hex HMAC-SHA256(
+# SUPPORT secret, "<ts>.<raw body>"); a GET signs an empty body.
+def _signed(raw: bytes):
+    ts = str(int(time.time()))
     sig = hmac.new(support_secret().encode("utf-8"),
-                   str(ts).encode("ascii") + b"." + raw, hashlib.sha256).hexdigest()
-    headers = {"Content-Type": "application/json", "User-Agent": "Assisto-HalalAdz/1",
-               "X-HZ-Timestamp": str(ts), "X-HZ-Signature": sig}
+                   ts.encode("ascii") + b"." + raw, hashlib.sha256).hexdigest()
+    return {"User-Agent": "Assisto-HalalAdz/1", "X-HZ-Timestamp": ts,
+            "X-HZ-Signature": "sha256=" + sig}
+
+
+def _asker_ref(user_id):
+    """Opaque per-member ref for HalalAdz's rate limit — never a phone/e-mail."""
+    return "u_" + hmac.new(support_secret().encode("utf-8"),
+                           b"asker:%d" % int(user_id), hashlib.sha256).hexdigest()[:12]
+
+
+def _with_sources(ans, js):
+    out = ans.strip()
+    src = js.get("sources") if isinstance(js.get("sources"), list) else []
+    links = [str(x.get("url")) for x in src[:3]
+             if isinstance(x, dict) and str(x.get("url") or "").startswith("https://")]
+    if links:
+        out += "\n\n" + "\n".join(links)
+    return out[:ANSWER_MAX]
+
+
+def ask(message_id, question, community_id=None, asker_id=None):
+    """{status, answer, question_id, layer} from HalalAdz, or None on any error,
+    timeout, rate limit or switched-off API (the caller hands off)."""
+    payload = {"question": question[:QUESTION_MAX], "lang": "auto",
+               "community_id": "assisto-%s" % community_id if community_id else None,
+               "message_id": str(message_id), "addressed": True,
+               "asker_ref": _asker_ref(asker_id) if asker_id else None}
+    raw = json.dumps({k: v for k, v in payload.items() if v is not None},
+                     separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    headers = dict(_signed(raw), **{"Content-Type": "application/json"})
     status_, js = HZ._post(HZ.api_base() + ANSWER_PATH, raw, headers,
                            timeout=ANSWER_TIMEOUT_S)
     if status_ != 200 or not isinstance(js, dict):
+        if status_:
+            log.warning("hz bot: support-answer HTTP %s %s", status_,
+                        str(js.get("error") or "")[:40] if isinstance(js, dict) else "")
+        return None
+    st = str(js.get("status") or "")
+    if st not in ("answered", "escalated", "refused", "ignored"):
         return None
     ans = js.get("answer")
-    try:
-        conf = float(js.get("confidence"))
-    except (TypeError, ValueError):
-        conf = 0.0
-    handoff = js.get("handoff") is True
-    if not isinstance(ans, str) or not ans.strip():
+    if st != "ignored" and (not isinstance(ans, str) or not ans.strip()):
         return None
-    return ans.strip()[:ANSWER_MAX], max(0.0, min(conf, 1.0)), handoff
+    qid = js.get("question_id")
+    return {"status": st, "answer": _with_sources(ans, js) if st != "ignored" else None,
+            "question_id": qid if isinstance(qid, int) else None,
+            "layer": js.get("layer")}
+
+
+def question_state(question_id):
+    """GET the state of an escalated question: (http status, json)."""
+    import urllib.error
+    import urllib.request
+    url = "%s%s/%d" % (HZ.api_base(), ANSWER_PATH, int(question_id))
+    req = urllib.request.Request(url, headers=_signed(b""), method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=ANSWER_TIMEOUT_S) as r:  # noqa: S310
+            code, body = r.status, r.read(65536)
+    except urllib.error.HTTPError as e:
+        code, body = e.code, b""
+    except Exception:  # noqa: BLE001
+        return 0, {}
+    try:
+        js = json.loads(body.decode("utf-8") or "{}")
+    except Exception:  # noqa: BLE001
+        js = {}
+    return code, js if isinstance(js, dict) else {}
 
 
 # ------------------------------------------------------------- processing
@@ -356,19 +408,58 @@ def process(mid):
         return _done(q, "private", reply=_reply(o, g, x, pick(lang, PRIVATE)))
     if not is_question(text):
         return _done(q, "skipped")
-    got = ask("asq_%d" % x.id, text, lang)
-    if got is not None:
-        ans, conf, handoff = got
-        if conf >= MIN_CONFIDENCE and not handoff and not _ASKS_SECRET.search(ans):
-            return _done(q, "answered", conf, _reply(o, g, x, ans))
+    got = ask("asq_%d" % x.id, text, community_id=o.community_id,
+              asker_id=x.sender_id)
+    if got is not None and got["status"] == "ignored":
+        return _done(q, "skipped")
+    if got is not None and not _ASKS_SECRET.search(got["answer"]):
+        q.hz_question_id = got["question_id"] if got["status"] == "escalated" else None
+        st = {"answered": "answered", "refused": "refused"}.get(got["status"], "escalated")
+        return _done(q, st, reply=_reply(o, g, x, got["answer"]))
     _forward(x.sender, text, g)
-    return _done(q, "handoff", got[1] if got else None,
-                 _reply(o, g, x, pick(lang, HANDOFF)))
+    return _done(q, "handoff", reply=_reply(o, g, x, pick(lang, HANDOFF)))
+
+
+def poll_escalated(now=None):
+    """Post HalalAdz's team answer for escalated questions (cron, every 10 min;
+    at most once per question per 10 min, for 2 days). Returns posted count."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from .models import CircleMessage, HalalAdzBotQuestion
+    if not enabled():
+        return 0
+    o, g = help_circle_group()
+    if g is None:
+        return 0
+    now = now or timezone.now()
+    rows = HalalAdzBotQuestion.objects.filter(
+        state="escalated", hz_question_id__isnull=False,
+        created_at__gte=now - timedelta(days=2)).exclude(
+        polled_at__gt=now - timedelta(minutes=10))
+    posted = 0
+    for q in rows[:50]:
+        q.polled_at = now
+        code, js = question_state(q.hz_question_id)
+        st = js.get("status") if code == 200 else None
+        ans = js.get("answer")
+        if st == "answered" and isinstance(ans, str) and ans.strip() \
+                and not _ASKS_SECRET.search(ans):
+            msg = CircleMessage.objects.filter(pk=q.message_id).first()
+            if msg is not None:
+                q.reply = _reply(o, g, msg, ans.strip()[:ANSWER_MAX]) or q.reply
+                posted += 1
+            q.state = "team"
+        elif st == "closed" or code == 404:
+            q.state = "closed"
+        q.save(update_fields=["state", "polled_at", "reply"])
+    return posted
 
 
 def _done(q, state, conf=None, reply=None):
     q.state, q.confidence, q.reply = state, conf, reply
-    q.save(update_fields=["state", "confidence", "reply"])
+    q.save(update_fields=["state", "confidence", "reply", "hz_question_id"])
     return q
 
 

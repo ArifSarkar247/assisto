@@ -1,6 +1,8 @@
 """hzteam (owner order 6 Dec): managed official profile (account switch),
 HalalAdz publisher instant join, "HalalAdz Help" bot (one group only),
 bin/set-secret. The HalalAdz HTTP call is ALWAYS mocked. Sample data only."""
+import hashlib
+import hmac
 import base64
 import json
 import os
@@ -309,30 +311,68 @@ class HelpBotTests(TestCase):
         gd = cl(self.asker).get("%s/circle/groups/%d" % (V, self.g.id)).json()
         self.assertEqual(gd["bot_notice"]["en"], B.NOTICE[1])
 
-    def test_answer_once_in_question_language_without_user_data(self):
+    def test_answer_once_signed_per_spec_without_user_data(self):
         seen = {}
 
         def fake(url, raw, headers, timeout=8):
-            seen.update(url=url, body=json.loads(raw), headers=headers)
-            return 200, {"answer": "Settings > Payout থেকে বিকাশ যোগ করুন।",
-                         "confidence": 0.92, "handoff": False}
+            seen.update(url=url, raw=raw, body=json.loads(raw), headers=headers)
+            return 200, {"status": "answered", "layer": "library", "lang": "bn",
+                         "answer": "সম্মানিত পাবলিশার,\nSettings > Payout থেকে বিকাশ যোগ করুন।",
+                         "entry_id": "payouts.method", "question_id": 41}
 
         with mock.patch.object(HZ, "_post", side_effect=fake):
             q = self._post("পেআউট মেথড কিভাবে যোগ করব?")
             B.process(q.id)          # a second run never replies twice
         self.assertTrue(seen["url"].endswith("/v1/integrations/assisto/support-answer"))
-        self.assertEqual(set(seen["body"]), {"question_id", "question", "lang"})
-        self.assertEqual(seen["body"]["lang"], "bn")
-        self.assertNotIn(str(self.asker.id), json.dumps(seen["body"]).replace(
-            seen["body"]["question_id"], ""))
-        self.assertIn("X-HZ-Signature", seen["headers"])
+        self.assertEqual(set(seen["body"]), {"question", "lang", "community_id",
+                                             "message_id", "addressed", "asker_ref"})
+        self.assertEqual(seen["body"]["lang"], "auto")
+        self.assertTrue(seen["body"]["addressed"])
+        ref = seen["body"]["asker_ref"]
+        self.assertEqual(ref, B._asker_ref(self.asker.id))     # opaque hash, not the id
+        self.assertRegex(ref, r"^u_[0-9a-f]{12}$")
+        self.assertNotIn("01710000302", json.dumps(seen["body"]))
+        ts, sig = seen["headers"]["X-HZ-Timestamp"], seen["headers"]["X-HZ-Signature"]
+        want = hmac.new(B.support_secret().encode(), ts.encode() + b"." + seen["raw"],
+                        hashlib.sha256).hexdigest()
+        self.assertEqual(sig, "sha256=" + want)
         self.assertEqual(CircleMessage.objects.filter(sender=self.bot).count(), 1)
         self.assertIn("বিকাশ", self._bot_reply_text(q))
         self.assertEqual(HalalAdzBotQuestion.objects.get(message=q).state, "answered")
 
-    def test_low_confidence_or_error_hands_off_to_inbox(self):
+    def test_escalated_note_then_team_answer_by_poll(self):
+        with mock.patch.object(HZ, "_post", return_value=(200, {
+                "status": "escalated", "layer": None, "lang": "en",
+                "answer": "Dear publisher,\nOur team has your question.",
+                "question_id": 4182})):
+            q = self._post("Can you raise the CPM rate for my niche?")
+        row = HalalAdzBotQuestion.objects.get(message=q)
+        self.assertEqual((row.state, row.hz_question_id), ("escalated", 4182))
+        self.assertIn("Our team has your question", self._bot_reply_text(q))
+        with mock.patch.object(B, "question_state", return_value=(200, {
+                "question_id": 4182, "status": "answered", "layer": "owner",
+                "answer": "Dear publisher,\nRates follow the advertiser auction."})) as gs:
+            self.assertEqual(B.poll_escalated(), 1)
+            self.assertEqual(B.poll_escalated(), 0)     # done: never twice
+            gs.assert_called_once_with(4182)
+        self.assertEqual(HalalAdzBotQuestion.objects.get(message=q).state, "team")
+        self.assertEqual(CircleMessage.objects.filter(sender=self.bot).count(), 2)
+
+    def test_refused_posted_ignored_silent(self):
+        with mock.patch.object(HZ, "_post", return_value=(200, {
+                "status": "refused", "layer": None, "lang": "en",
+                "answer": "Dear publisher,\nWe do not give religious rulings here.",
+                "question_id": 7})):
+            q = self._post("Is this ad category halal?")
+        self.assertIn("religious rulings", self._bot_reply_text(q))
+        with mock.patch.object(HZ, "_post", return_value=(200, {
+                "status": "ignored", "answer": None, "question_id": None})):
+            q2 = self._post("Anyone here from Sylhet?")
+        self.assertEqual(HalalAdzBotQuestion.objects.get(message=q2).state, "skipped")
+
+    def test_error_rate_limit_or_off_hands_off_to_inbox(self):
         with mock.patch.object(HZ, "_post", return_value=(
-                200, {"answer": "maybe", "confidence": 0.4, "handoff": False})):
+                503, {"error": "support_api_off", "message": "off"})):
             q = self._post("How do I add a new ad unit?")
         self.assertEqual(self._bot_reply_text(q), B.HANDOFF[1])
         self.assertTrue(SupportMessage.objects.filter(
