@@ -434,3 +434,89 @@ class SetSecretScriptTests(TestCase):
             self.assertEqual(self._run("HALALADZ_SUPPORT_SECRET", "short\nshort\n",
                                        p).returncode, 1)
             self.assertEqual(self._run("DATABASE_URL", "%s\n%s\n" % (v, v), p).returncode, 2)
+
+
+class HiddenManagerTests(TestCase):
+    """hidden-admin (owner 7 Dec): a manager of the official profile stays an
+    admin with their personal account but is never visible to anyone else."""
+
+    def setUp(self):
+        cache.clear()
+        self.team = mk("01710000501", "Sample Team")
+        self.c, self.ann, self.help, self.tips = official_community(self.team)
+        self.boss = mk("01710000502", "Sample Boss")
+        self.other = mk("01710000503", "Sample Member")
+        from core.models import ManagedProfileManager
+        ManagedProfileManager.objects.create(profile=self.team, manager=self.boss)
+        for g in (self.ann, self.help, self.tips):
+            HZ.join_now(g, self.boss)
+            CommunityMember.objects.filter(group=g, member=self.boss).update(role="admin")
+            CS.mirror_member(g, self.boss.id, "admin")
+        for g in (self.ann, self.help):
+            HZ.join_now(g, self.other)
+        from core import e2_keys
+        for u in (self.boss, self.other, self.team):
+            e2_keys.publish(u, base64.b64encode(os.urandom(32)).decode(), "k%d" % u.id,
+                            B.SCHEME)
+
+    def _all_text(self, u):
+        out = []
+        for path in ("communities", "community/%d/members" % self.c.id,
+                     "community/%d/groups" % self.c.id,
+                     "circle/groups/%d" % self.help.circle_group_id,
+                     "circle/groups/%d/members" % self.help.circle_group_id):
+            r = cl(u).get("%s/%s" % (V, path))
+            self.assertEqual(r.status_code, 200, (path, r.content))
+            out.append(r.content.decode())
+        return "\n".join(out)
+
+    def test_member_sees_only_the_profile(self):
+        txt = self._all_text(self.other)
+        self.assertIn("Sample Team", txt)
+        self.assertNotIn("Sample Boss", txt)
+        self.assertNotIn("01710000502", txt)
+        self.assertNotIn('"user_id": %d' % self.boss.id, txt.replace(":%d" % self.boss.id, ': %d' % self.boss.id))
+        roster = cl(self.other).get("%s/circle/groups/%d/members" % (
+            V, self.help.circle_group_id)).json()
+        rows = roster if isinstance(roster, list) else roster.get("results", roster.get("members", []))
+        self.assertNotIn(self.boss.id, [r["user_id"] for r in rows])
+        gl = cl(self.other).get("%s/community/%d/groups" % (V, self.c.id)).json()
+        self.assertEqual(gl["community"]["member_count"], 2)    # team + member
+        r = self.client.get("/cm/%s" % self.c.invite_code)
+        self.assertNotIn("Sample Boss", r.content.decode())
+
+    def test_boss_sees_and_manages_but_never_posts_as_himself(self):
+        txt = self._all_text(self.boss)
+        self.assertIn("Sample Publisher Community", txt)
+        gl = cl(self.boss).get("%s/community/%d/groups" % (V, self.c.id)).json()
+        self.assertEqual(gl["viewer_role"], "admin")
+        late = mk("01710000504", "Sample Late")
+        r = cl(late).post("%s/communities/join" % V, {"code": self.c.invite_code},
+                          format="json")
+        jr = CommunityJoinRequest.objects.filter(requester=late).first()
+        if jr is None:
+            jr = CommunityJoinRequest.objects.create(group=self.tips, requester=late)
+        r = cl(self.boss).post("%s/community/join-request/%d/approve" % (V, jr.id))
+        self.assertEqual(r.status_code, 200, r.content)
+        from rest_framework.authtoken.models import Token
+        real = tok(Token.objects.get_or_create(user=self.boss)[0].key)
+        for path in ("messages", "seen", "polls", "call"):
+            r = real.post("%s/circle/groups/%d/%s" % (
+                V, self.help.circle_group_id, path), {}, format="json")
+            self.assertEqual(r.status_code, 403, (path, r.content))
+        r = cl(self.boss).post("%s/community/group/%d/join" % (V, self.ann.id))
+        self.assertEqual(r.status_code, 403, r.content)
+        # an ordinary member still posts
+        other = tok(Token.objects.get_or_create(user=self.other)[0].key)
+        r = other.post("%s/circle/groups/%d/seen" % (
+            V, self.help.circle_group_id), {}, format="json")
+        self.assertNotEqual(r.status_code, 403, r.content)
+
+    def test_other_communities_untouched(self):
+        own = Community.objects.create(creator=self.boss, name="Boss family")
+        g = CommunityGroup.objects.create(community=own, creator=self.boss, name="g")
+        CommunityMember.objects.create(community=own, group=g, member=self.boss,
+                                       role="admin")
+        CS.ensure_circle_group(g)
+        r = cl(self.boss).get("%s/community/%d/members" % (V, own.id))
+        self.assertIn("Sample Boss", r.content.decode())

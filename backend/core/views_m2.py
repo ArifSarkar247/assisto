@@ -63,8 +63,10 @@ def _admin_count(group):
 
 
 def _active_count(group):
+    from .hidden_admins import hidden_ids_for_circle_group
     return CircleGroupMember.objects.filter(
-        group=group, status=G.MEMBERSHIP_ACTIVE).count()
+        group=group, status=G.MEMBERSHIP_ACTIVE).exclude(
+        member_id__in=hidden_ids_for_circle_group(group.id)).count()
 
 
 def _c1_variants(phone):
@@ -253,7 +255,11 @@ class CircleGroupMembersView(APIView):
             bot_id = halaladz_bot.bot_user_id()
         except Exception:
             bot_id = None
+        from .hidden_admins import hidden_ids_for_circle_group
+        hide = hidden_ids_for_circle_group(g.id) - {me.id}
         for r in rows:
+            if r.member_id in hide:   # hidden-admin: never listed, no key
+                continue
             is_self = (r.member_id == me.id)
             hist = []
             if is_self:

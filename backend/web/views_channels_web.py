@@ -85,7 +85,9 @@ def community_link(request, code):
                      "The link is wrong or old — ask for a new one.",
                      "/cm/", found=False)
     from core.models import CommunityMember
+    from core.hidden_admins import hidden_ids
     n = (CommunityMember.objects.filter(community=c, status="active")
+         .exclude(member_id__in=hidden_ids(c))
          .values("member_id").distinct().count())
     return _page(
         "%s — Assisto কমিউনিটি" % c.name, "%s — an Assisto community" % c.name,

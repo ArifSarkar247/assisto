@@ -632,8 +632,10 @@ class CommunityGroupsListView(APIView):
         if my_role is None and not community.is_public:
             return _notfound()   # private: members only (join via link)
         groups = list(community.groups.all())
+        from .hidden_admins import hidden_ids
         counts = dict(CommunityMember.objects.filter(
-            community=community, status="active").values("group_id")
+            community=community, status="active").exclude(
+            member_id__in=hidden_ids(community)).values("group_id")
             .annotate(n=dj_models.Count("id")).values_list("group_id", "n"))
         all_rows = [{"id": g.id, "name": g.name, "kind": g.kind,
                      "join_mode": g.join_mode, "size_limit": g.size_limit,
@@ -689,6 +691,11 @@ class CommunityGroupJoinView(APIView):
         group = CommunityGroup.objects.filter(pk=pk).first()
         if group is None:
             return _notfound()
+        # hidden-admin: a manager of the official profile joins ONLY as the
+        # profile (account switch) — never with a request under their name.
+        from .hidden_admins import is_hidden_manager
+        if is_hidden_manager(group.community, request.user.id):
+            return _forbidden("use_official_profile")
         # channels: topic groups are for community members; outsiders first
         # join the community (link / invite -> admin approval).
         in_community = CS.community_role(group.community, request.user) is not None
@@ -830,10 +837,12 @@ class CommunityMembersView(APIView):
                 community=community, member=request.user, status="active").exists():
             return _forbidden("not_a_member")
         seen = {}
+        from .hidden_admins import hidden_ids
+        hide = hidden_ids(community) - {request.user.id}
         for m in (CommunityMember.objects.filter(
                 community=community, status="active").select_related("member")):
             u = m.member
-            if u.id in seen:
+            if u.id in seen or u.id in hide:
                 continue
             seen[u.id] = mcom.member_card({
                 "member_id": u.id, "name": (u.name or "").strip() or u.username,
