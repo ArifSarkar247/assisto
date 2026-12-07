@@ -742,6 +742,10 @@ def _decoy_verify(canon, addr, purpose, now, lim):
     raise OtpError("invalid_code", 400, attempts_left=left)
 
 
+# gap-recovery: a code typed with Bangla digits verifies like ASCII digits
+_BN_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
 def verify(phone, purpose, code, email=None):
     """Check `code` for phone+purpose (or, with phone=None, the email-only
     identity `email`). Returns the RAW otp_proof token (give it to the client
@@ -772,7 +776,9 @@ def verify(phone, purpose, code, email=None):
         ch.save(update_fields=["consumed_at"])
         raise OtpError("expired", 400)
 
-    supplied = re.sub(r"\D", "", str(code or ""))[:CODE_LENGTH]
+    # gap-recovery: a code typed on a Bangla keyboard (৪৮২৯১৩) used to keep
+    # the Bangla digits (\d matches them) and never matched.
+    supplied = re.sub(r"[^0-9]", "", str(code or "").translate(_BN_ASCII))[:CODE_LENGTH]
     good = (len(supplied) == CODE_LENGTH and
             hmac.compare_digest(_hash(ch.salt, _key(canon, addr), purpose, supplied),
                                 ch.code_hash))

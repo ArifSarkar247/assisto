@@ -236,7 +236,7 @@ def privacy_disclosure(lang="bn"):
     }
 
 
-def hashing_contract(base_url="https://assisto.asalify.com"):
+def hashing_contract(base_url="https://lifeassisto.com"):
     """Machine-readable statement of the client hashing contract (also rendered
     into the integration doc).  The client reads this at build time to stay in
     lockstep with the server matcher."""

@@ -90,14 +90,31 @@ class CommunityJoinByCodeView(APIView):
         if c is None:
             return _nf()
         st = _state(c, request.user)
+        ann = CommunityGroup.objects.filter(community=c, kind="announcements").first()
+        from . import halaladz as HZ
+        if (st == "requested" and ann is not None
+                and HZ.publisher_instant_join(request.user, c)):
+            # hzteam: linked as a publisher after asking -> in at once
+            HZ.join_now(ann, request.user)
+            CommunityJoinRequest.objects.filter(
+                group__community=c, requester=request.user,
+                state="pending").update(state="approved")
+            return Response({"state": "member", "id": c.id, "name": c.name,
+                             "instant": "publisher"})
         if st != "none":
             return Response({"state": st, "id": c.id, "name": c.name})
-        ann = CommunityGroup.objects.filter(community=c, kind="announcements").first()
         if ann is None:
             return _nf()
         if not CS.rate_ok(request.user, "cmjoin", CS.JOINS_PER_HOUR, 3600):
             return Response({"detail": "rate_limited"},
                             status=status.HTTP_429_TOO_MANY_REQUESTS)
+        # hzteam: a linked HalalAdz PUBLISHER joins the official community
+        # at once; everyone else asks the team (below).
+        if HZ.publisher_instant_join(request.user, c):
+            HZ.join_now(ann, request.user)
+            return Response({"state": "member", "id": c.id, "name": c.name,
+                             "instant": "publisher"},
+                            status=status.HTTP_201_CREATED)
         CommunityJoinRequest.objects.create(group=ann, requester=request.user,
                                             state="pending")
         CS.notify_join_request(ann, request.user)
