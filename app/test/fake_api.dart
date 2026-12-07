@@ -705,7 +705,7 @@ class FakeApi extends ApiClient {
         'badges': _bn
             ? ['৳25,000 আয়', 'সবচেয়ে বেশি খরচ: খাবার', '১২ দিন টানা ওষুধ নিয়েছেন']
             : ['Earned ৳25,000', 'Top spend: Food', '12-day medicine streak'],
-        'card_url': 'https://assisto.asalify.com/w/sample',
+        'card_url': 'https://lifeassisto.com/w/sample',
       };
 
   @override

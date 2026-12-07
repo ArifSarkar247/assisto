@@ -20,7 +20,7 @@ MediaStats sample(String profile) => switch (profile) {
       'edge' => const MediaStats(
           rttMs: 650, lossPct: 6, jitterMs: 90, availableKbps: 70),
       '2g-bad' => const MediaStats(
-          rttMs: 900, lossPct: 14, jitterMs: 150, availableKbps: 30),
+          rttMs: 900, lossPct: 14, jitterMs: 150, availableKbps: 15),
       'lossy4g' => const MediaStats(
           rttMs: 120, lossPct: 18, jitterMs: 40, availableKbps: 600),
       _ => const MediaStats(),
@@ -97,7 +97,7 @@ void main() {
       expect(p.plan.audioMaxBps, greaterThan(0));
     });
 
-    test('extreme (bad 2G, 30 kbit/s): paused after 3 samples (~6 s), voice goes on', () {
+    test('extreme (dead 2G, 15 kbit/s): paused after 3 samples (~6 s), voice goes on', () {
       final p = CallNetPolicy();
       final steps = run(p, ['2g-bad', '2g-bad', '2g-bad']);
       expect(steps[0].paused || steps[1].paused, isFalse);

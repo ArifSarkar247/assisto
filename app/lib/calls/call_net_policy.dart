@@ -118,7 +118,7 @@ class PolicyStep {
 class CallNetPolicy {
   CallNetPolicy({
     this.lowData = false,
-    this.pauseBelowKbps = 40,
+    this.pauseBelowKbps = 20,
     this.pauseLossPct = 15,
     this.resumeAboveKbps = 120,
     this.pauseAfter = 3,
@@ -148,7 +148,7 @@ class CallNetPolicy {
   /// calls-quality (lead 18 Nov, world-class weak networks): below 320p the
   /// picture keeps going small and slow — 240p 10 fps at 150 kbit/s, 180p
   /// 8 fps at 80 kbit/s — instead of the old audio-only pause at < 120
-  /// kbit/s; video pauses only under [pauseBelowKbps] (40 kbit/s) or > 15 %
+  /// kbit/s; video pauses only under [pauseBelowKbps] (20 kbit/s) or > 15 %
   /// loss. The call screen says "Poor connection" meanwhile (CallQuality).
   static const ladder = [
     VideoRung(720, 1500000, 24),
@@ -318,8 +318,10 @@ class CallNetPolicy {
     // calls-quality (calls2emu 44261908414 + lead 18 Nov): on a 3G-like path
     // libwebrtc's estimate under-reads (~60 kbit/s) and video was paused for
     // 20 s although the link had room. Now the picture steps down to 180p
-    // 8 fps first; it pauses only under [pauseBelowKbps] (40 kbit/s — not
-    // even a 180p picture fits) or above [pauseLossPct] loss.
+    // 8 fps first; it pauses only under [pauseBelowKbps] (20 kbit/s — the
+    // voice alone needs 12-16; calls2emu 47621014839: a 3 %-random-loss path
+    // read 31 kbit/s and a 1-3 fps picture still beats none) or above
+    // [pauseLossPct] loss.
     final bad = (b != null && b < pauseBelowKbps) || l > pauseLossPct;
     final good = (b == null || b >= resumeAboveKbps) && l < 5;
     if (!videoPaused) {

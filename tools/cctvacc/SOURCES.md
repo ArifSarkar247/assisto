@@ -47,6 +47,12 @@ Split: odd clip ids = development (thresholds are tuned there), even ids
 | c32 | animal | trail camera, day (wolf) | no | none | 10s | Public domain | USFWS Mountain-Prairie | [Wolf on Trail Camera.webm](https://commons.wikimedia.org/wiki/File:Wolf_on_Trail_Camera.webm) |
 | c36 | headlights | fixed night view of a freeway (headlights all the time) | yes | none | 160s | CC BY 3.0 | https://www.youtube.com/user/Editor | [Cars driving at night.webm](https://commons.wikimedia.org/wiki/File:Cars_driving_at_night.webm) |
 | c34 | rain_lens | fixed: rain running down a window in front of the lens | no | none | 128s | CC BY-SA 3.0 | Frank Vincentz | [Radevormwald - Raindrops on a window 08 (1) ies.webm](https://commons.wikimedia.org/wiki/File:Radevormwald_-_Raindrops_on_a_window_08_(1)_ies.webm) |
+| c37 | rain_lens | fixed: rain on a window in front of the lens (grey sky) | no | none | 120s | CC BY-SA 3.0 | Frank Vincentz | [Radevormwald - Raindrops on a window 07 (1) ies.webm](https://commons.wikimedia.org/wiki/File:Radevormwald_-_Raindrops_on_a_window_07_(1)_ies.webm) |
+| c38 | rain_lens | fixed: heavy rain running down a window | no | none | 123s | CC BY-SA 3.0 | Frank Vincentz | [Radevormwald - Raindrops on a window 09 (1) ies.webm](https://commons.wikimedia.org/wiki/File:Radevormwald_-_Raindrops_on_a_window_09_(1)_ies.webm) |
+| c39 | rain_lens | fixed: rain on a window, blurred garden | no | none | 127s | CC BY-SA 3.0 | Frank Vincentz | [Radevormwald - Raindrops on a window 10 (1) ies.webm](https://commons.wikimedia.org/wiki/File:Radevormwald_-_Raindrops_on_a_window_10_(1)_ies.webm) |
+| c40 | rain_lens | fixed: rain on a window, blurred field | no | none | 122s | CC BY-SA 3.0 | Frank Vincentz | [Radevormwald - Raindrops on a window 11 (1) ies.webm](https://commons.wikimedia.org/wiki/File:Radevormwald_-_Raindrops_on_a_window_11_(1)_ies.webm) |
+| c41 | animal | fixed close garden camera at a bird feeder (squirrel moving through leaves) | no | none | 130s | CC BY-SA 3.0 | Alexis Markwick | [Grey squirrel eating from bird feeder.webm](https://commons.wikimedia.org/wiki/File:Grey_squirrel_eating_from_bird_feeder.webm) |
+| c42 | snow | hand-held snow close-ups (montage with title cards) | no | none | 146s | CC0 | Cbaile19 | [Snowstorm, Pittsburgh, December 16, 2020.webm](https://commons.wikimedia.org/wiki/File:Snowstorm,_Pittsburgh,_December_16,_2020.webm) |
 
 ## Looked at and NOT used (and why)
 
@@ -58,4 +64,4 @@ Split: odd clip ids = development (thresholds are tuned there), even ids
 - c33 — [Aguacero sobre Valencia, España (13 de junio de 2015).webm](https://commons.wikimedia.org/wiki/File:Aguacero_sobre_Valencia,_Espa%C3%B1a_(13_de_junio_de_2015).webm) (CC BY-SA 4.0): hand-held from a window; tiny people with umbrellas far below, not labelable
 - c35 — [Night Traffic at Loughborough station, January 2017..webm](https://commons.wikimedia.org/wiki/File:Night_Traffic_at_Loughborough_station,_January_2017..webm) (CC BY 3.0): edited station montage with many people in some shots; labelling 7 sheets by hand left for later
 
-Totals: 29 clips used, 21.7 minutes, 9 with people, 20 without.
+Totals: 35 clips used, 34.5 minutes, 9 with people, 26 without.

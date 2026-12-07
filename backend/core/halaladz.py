@@ -199,7 +199,54 @@ def parse_link_reply(js):
     return acc[:64], name[:120]
 
 
-def _key_shape(v, depth=0):
+def parse_publisher(js):
+    """hzteam: True when HalalAdz says this account is a PUBLISHER —
+    account_type / role / type / account_role == "publisher" (any case) or
+    is_publisher true, flat or in one nested object. Anything else (or no
+    field at all) -> False, i.e. the user asks to join like everyone else."""
+    if not isinstance(js, dict):
+        return False
+    objs = [js] + [js[k] for k in ("account", "publisher", "user", "data", "linked_account")
+                   if isinstance(js.get(k), dict)]
+    for d in objs:
+        if d.get("is_publisher") is True or str(d.get("is_publisher")).lower() == "true":
+            return True
+        for k in ("account_type", "role", "type", "account_role"):
+            v = d.get(k)
+            if isinstance(v, str) and v.strip().lower() == "publisher":
+                return True
+            if isinstance(v, list) and any(str(x).strip().lower() == "publisher" for x in v):
+                return True
+    return False
+
+
+def publisher_instant_join(user, community):
+    """hzteam: a linked HalalAdz PUBLISHER joins any group of the OFFICIAL
+    HalalAdz community at once (no admin approval)."""
+    if user is None or community is None or not getattr(user, "is_authenticated", False):
+        return False
+    o = official()
+    if o is None or o.community_id != getattr(community, "id", None):
+        return False
+    from .models import HalalAdzLink
+    return HalalAdzLink.objects.filter(user=user, is_publisher=True).exists()
+
+
+def join_now(group, user):
+    """hzteam: add `user` to the community group at once (+ its E2E group)."""
+    from . import channels_service as CS
+    from .models import CommunityMember
+    m, _ = CommunityMember.objects.get_or_create(
+        community=group.community, group=group, member=user,
+        defaults={"role": "member", "status": "active"})
+    if m.status != "active":
+        m.status = "active"
+        m.save(update_fields=["status"])
+    CS.mirror_member(group, user.id, m.role)
+    return m
+
+
+
     """Key names only (never values) — for logs."""
     if isinstance(v, dict) and depth < 3:
         return {k: _key_shape(x, depth + 1) for k, x in list(v.items())[:20]}
@@ -237,7 +284,8 @@ def request_link(user, code):
         logging.getLogger("core.halaladz").warning(
             "halaladz link: 200 without an account id; reply keys=%s", _key_shape(js))
         raise LinkError("unreachable", 502)
-    return {"hz_account_id": acc, "display_name": name}
+    return {"hz_account_id": acc, "display_name": name,
+            "is_publisher": parse_publisher(js)}
 
 
 MSG = {

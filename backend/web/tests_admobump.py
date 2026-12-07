@@ -49,7 +49,8 @@ class AppAdsViewTests(TestCase):
         self.assertEqual(r["Content-Type"], "text/plain; charset=utf-8")
         self.assertEqual(r["Cache-Control"], "public, max-age=600")
         rows = [l for l in r.content.decode().splitlines() if l and not l.startswith("#")]
-        self.assertEqual(rows, [LINE.format("pub-4545454545454545")])
+        self.assertEqual(rows, [LINE.format("pub-4545454545454545"),
+                                "halaladz.com, pub-6, DIRECT"])   # owner 7 Dec: HalalAdz row
 
     def test_publisher_id_wins_over_app_id(self):
         r = self.get({"publisher_id": "pub-4545454545454545",

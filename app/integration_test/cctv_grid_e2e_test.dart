@@ -12,7 +12,7 @@
 // Phases (about 12.5 minutes in one app process, no restart):
 //   grid4   4 cameras, 2 x 2, 5 min   -> every tile on SUB, ~6 fps
 //   grid9   9 cameras, 3 x 3, 5 min   -> every tile on SUB, ~3 fps
-//   scroll  9 cameras, 2 columns: the rows below the screen must be OFF
+//   scroll  9 cameras, 1 column: the rows below the screen must be OFF
 //           and their data must not grow; scrolled down, they come back
 //   big     camera 1 opened big       -> MAIN stream, grid tiles OFF
 import 'dart:convert';
@@ -75,10 +75,11 @@ void main() {
       _summary[name] = [for (var i = 0; i < n; i++) key.currentState!.debugQuality(i).name];
     }
 
-    // scroll: 9 cameras in 2 columns -> the last rows start below the screen
+    // scroll: 9 cameras in ONE column -> rows 4-9 start below the screen
+    // (2 columns of 9 all fit a 360 x 800 dp phone: run 47622107086)
     _phase = 'scroll';
     final key = GlobalKey<LanGridScreenState>();
-    await tester.pumpWidget(_app(LanGridScreen(key: key, cams: _cams(9), cols: 2, onStats: _line)));
+    await tester.pumpWidget(_app(LanGridScreen(key: key, cams: _cams(9), cols: 1, onStats: _line)));
     await _run(tester, const Duration(seconds: 40));
     final st = key.currentState!;
     final q1 = [for (var i = 0; i < 9; i++) st.debugQuality(i).name];
@@ -104,6 +105,7 @@ void main() {
       'kb_min': big.feed.meter.kbPerMin(DateTime.now()).round(),
       'fps': double.parse(big.feed.meter.fps(DateTime.now()).toStringAsFixed(1)),
       'grid_while_big': [for (var i = 0; i < 9; i++) st.debugQuality(i).name],
+      ...big.feed.pipeStats(),
     };
     _summary['minutes'] = (DateTime.now().difference(t0).inSeconds / 60).toStringAsFixed(1);
     // ignore: avoid_print

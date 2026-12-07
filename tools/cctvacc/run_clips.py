@@ -79,11 +79,14 @@ class Setting:
     min_box_h: float = 0.0           # smallest person box (share of frame height)
     model: bool = True               # False = motion-only fallback
     spread_max: float = 10.0         # night.NIGHT_SPREAD_MAX: "grey picture = IR night"
+    max_box_frac: float = 1.0        # a "person" box covering more of the frame = lens blocked
+    owner_feedback: bool = False     # the owner marks the first false alert "not a person"
 
     def short(self) -> str:
-        return ("day %.2f night %.2f confirm %d minH %.2f recheck %s greyIR<%g" %
+        return ("day %.2f night %.2f confirm %d minH %.2f recheck %s greyIR<%g maxBox %.2f feedback %s" %
                 (self.day_thr, self.night_thr, self.day_confirm, self.min_box_h,
-                 "on" if self.ipcam_night_recheck else "off", self.spread_max))
+                 "on" if self.ipcam_night_recheck else "off", self.spread_max,
+                 self.max_box_frac, "on" if self.owner_feedback else "off"))
 
 
 def ship_day_confirm() -> int:
@@ -180,11 +183,36 @@ def is_night_for(fr: Frame, s: Setting) -> bool:
     return fr.spread < s.spread_max or fr.luma < NIGHT_LUMA_MAX
 
 
+# owner feedback ("not a person") per simulated camera: id(frames) -> [(after_t, box)]
+QUIET: Dict[int, List[Tuple[float, tuple]]] = {}
+_CUR_CLIP: Dict[str, int] = {"id": 0}
+
+
+def iou(a, b) -> float:
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    ua = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / ua if ua > 0 else 0.0
+
+
+def box_ok(b, s: Setting, t: float = 0.0) -> bool:
+    if (b[3] - b[1]) < s.min_box_h:
+        return False
+    if (b[2] - b[0]) * (b[3] - b[1]) > s.max_box_frac:
+        return False
+    if s.owner_feedback:
+        for after, q in QUIET.get(_CUR_CLIP["id"], ()):
+            if t > after and iou(b, q) > 0.5:
+                return False
+    return True
+
+
 def people_at(fr: Frame, s: Setting) -> list:
     night = is_night_for(fr, s)
     thr = s.night_thr if night else s.day_thr
     src = fr.people_enh if night else fr.people
-    return [b for b in src if b[4] >= thr and (b[3] - b[1]) >= s.min_box_h]
+    return [b for b in src if b[4] >= thr and box_ok(b, s, fr.t)]
 
 
 # ----------------------------------------------------------------- paths
@@ -267,7 +295,7 @@ class CachedDetector:
         # the analyzer passes the plain frame (day) or the night input
         src = fr.people if img is fr.img or img.shape == fr.img.shape else fr.people_enh
         return [Detection(*b[:4], b[4]) for b in src
-                if b[4] >= thr and (b[3] - b[1]) >= self.s.min_box_h]
+                if b[4] >= thr and box_ok(b, self.s, fr.t)]
 
 
 def sim_shopbox(frames: List[Frame], s: Setting) -> List[Tuple[float, str]]:
@@ -319,6 +347,23 @@ def simulate(frames, s: Setting, path: str):
 # ----------------------------------------------------------------- scoring
 def _inside(t, iv, pre=1.0, post=2.0):
     return any(a - pre <= t <= b + post for a, b in iv)
+
+
+def fp_boxes(clip, frames, alerts, s: Setting) -> list:
+    """What each false alert saw: the strongest box (score, width, height,
+    share of the frame) — to find what drives the false alerts."""
+    iv = [tuple(x) for x in clip["labels"].get("person") or []]
+    out = []
+    for t, _ in alerts:
+        if _inside(t, iv):
+            continue
+        f = min(frames, key=lambda x: abs(x.t - t))
+        src = f.people_enh if is_night_for(f, s) else f.people
+        if src:
+            b = max(src, key=lambda x: x[4])
+            out.append({"t": round(t, 1), "score": round(b[4], 2), "w": round(b[2] - b[0], 2),
+                        "h": round(b[3] - b[1], 2), "area": round((b[2] - b[0]) * (b[3] - b[1]), 2)})
+    return out
 
 
 def score_clip(clip: dict, alerts, dur: float, cool_s: float) -> dict:
@@ -403,10 +448,25 @@ def evaluate(clips, frames_by, setting: Setting, path: str, ids=None):
         fr = frames_by.get(c["id"])
         if not fr:
             continue
+        _CUR_CLIP["id"] = id(fr)
+        QUIET.pop(id(fr), None)
         al = simulate(fr, setting, path)
         dur = fr[-1].t + 1.0 / FPS
         cool = setting.person_cool_s if setting.model else setting.motion_cool_s
+        if setting.owner_feedback:
+            # the owner taps "not a person" on the FIRST false alert; the
+            # camera then ignores that same box (IoU > 0.5) from then on.
+            iv = [tuple(x) for x in c["labels"].get("person") or []]
+            fp = [t for t, _ in al if not _inside(t, iv)]
+            if fp:
+                f0 = min(fr, key=lambda f: abs(f.t - fp[0]))
+                bx = people_at(f0, replace(setting, owner_feedback=False))
+                if bx:
+                    best = max(bx, key=lambda b: b[4])
+                    QUIET[id(fr)] = [(fp[0], tuple(best[:4]))]
+                    al = simulate(fr, setting, path)
         per[c["id"]] = score_clip(c, al, dur, cool)
+        per[c["id"]]["fp_boxes"] = fp_boxes(c, fr, al, setting)
     return per
 
 
@@ -506,6 +566,9 @@ def main(argv=None) -> int:
     variants = {
         "best_on_dev": best_dev,
         "after_without_day_confirm": replace(after, day_confirm=1),
+        "after+maxbox0.60": replace(after, max_box_frac=0.60),
+        "after+maxbox0.75": replace(after, max_box_frac=0.75),
+        "after+owner_feedback": replace(after, owner_feedback=True),
         "after+day0.50": replace(after, day_thr=0.50),
         "after+day0.50+confirm2": replace(after, day_thr=0.50, day_confirm=2),
     }
@@ -575,9 +638,19 @@ def main(argv=None) -> int:
     for vn, v in report["variants"].items():
         print("variant %-24s %s" % (vn, v["setting"]))
         for p in ("shopbox", "ipcam", "phone"):
-            g = v[p]["all"]
-            print("    %-7s all: alerts %d precision %s recall %s (%d/%d) false %d" % (
-                p, g["alerts"], g["precision"], g["recall"], g["found"], g["visits"], g["fp"]))
+            for part in ("all", "held_out"):
+                g = v[p][part]
+                print("    %-7s %-8s alerts %d precision %s recall %s (%d/%d) false %d  false/cam-day %s (95%% up %s)" % (
+                    p, part, g["alerts"], g["precision"], g["recall"], g["found"], g["visits"], g["fp"],
+                    g["fp_per_cam_day"], g["fp_per_cam_day_u95"]))
+    for path in ("shopbox", "ipcam", "phone"):
+        held_scene = by_scene([c for c in clips if c["id"] in held],
+                              {k: v for k, v in report["paths"][path]["after"]["per_clip"].items() if k in held})
+        print("HELD-OUT per scene, %s (after): %s" % (path, json.dumps(
+            {k: [v["fp"], "%d/%d" % (v["found"], v["visits"]), round(v["seconds"] / 60, 1)]
+             for k, v in held_scene.items()})))
+        fpb = {k: v["fp_boxes"] for k, v in report["paths"][path]["after"]["per_clip"].items() if v.get("fp_boxes")}
+        print("false alerts (after), %s: %s" % (path, json.dumps(fpb)))
     print("motion-only fallback:", json.dumps(report["motion_only"]))
     print("detector per second before:", report["detector_before"],
           "after:", report["detector_after"], "vehicles:", report["vehicle_frames"])

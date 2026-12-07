@@ -33,8 +33,9 @@ def main():
     qrows = [r for r in rows if isinstance(r.get("a"), dict)]
     crows = [r for r in rows if "cam_to_picture_ms" in r]
     rrows = [r for r in rows if "res_a" in r]
+    frows = [r for r in rows if isinstance(r.get("first_frame"), dict)]
     rows = [r for r in rows if not isinstance(r.get("a"), dict) and "cam_to_picture_ms" not in r
-            and "res_a" not in r]
+            and "res_a" not in r and "first_frame" not in r]
     for r in rows:
         out.append("| %s | %s | %s | %s | %s |" % (
             r.get("case"), cell(r.get("a_to_b"), r.get("need_a_to_b", True)),
@@ -42,6 +43,15 @@ def main():
             "yes" if r.get("audio") else "**NO**", str(r.get("line", "")).replace("|", "/")[:220]))
     if not rows:
         out.append("| - | no samples (no case reached the media proof) | | | |")
+    if frows:
+        out += ["", "### Time to first video frame (from connected / switch; cap 12 s — over = FAIL)", "",
+                "| case | A decoded | B decoded | A camera 1st encoded | B camera 1st encoded |", "|---|---|---|---|---|"]
+        def ms(v):
+            return "%s ms" % v if isinstance(v, int) else "**NONE**"
+        for r in frows:
+            ff = r["first_frame"]
+            out.append("| %s | %s | %s | %s | %s |" % (r.get("case"), ms(ff.get("a_dec_ms")), ms(ff.get("b_dec_ms")),
+                                                     ms(ff.get("a_enc_ms")), ms(ff.get("b_enc_ms"))))
     if rrows:
         out += ["", "### Video resolution (camera -> sent, ladder target)", ""]
         out += ["- %s" % str(r.get("line", "")).replace("|", "/")[:400] for r in rrows]
