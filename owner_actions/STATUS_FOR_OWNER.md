@@ -1,4 +1,15 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+
+**৭ ডিসেম্বর — নতুন সংস্করণ 10385 (HalalAdz টিম ফিচার) তৈরি, পরীক্ষা ও আপলোড শেষ:**
+- সার্ভার আপডেট হয়েছে (আগে ব্যাকআপ নেওয়া হয়েছে), সার্ভার ঠিক আছে। শুধু internal আর closed testing-এ আপলোড হয়েছে; production আপনার সিদ্ধান্ত।
+- আপডেটের পরে আবার যাচাই করা হয়েছে: আপনার অ্যাকাউন্ট থেকে কমিউনিটি দেখা যায়, আপনি এডমিন, ৭টি গ্রুপ। সাধারণ সদস্যের চোখে শুধু HalalAdz Team, HalalAdz Help দেখা যায়; আপনার নাম, ফোন বা আইডি কোথাও নেই।
+- **ফোনে পরীক্ষার ধাপ:**
+  ১. Play Store → Assisto → Update। ভার্সন 10385 কিনা দেখুন।
+  ২. Community ট্যাবে HalalAdz Publisher Community দেখা যাচ্ছে কিনা দেখুন।
+  ৩. মেনু (☰) → "HalalAdz Team হিসেবে চালান" → নিশ্চিত করুন। উপরে লেখা আসবে "আপনি HalalAdz Team হিসেবে আছেন · ফিরে যান"।
+  ৪. যেকোনো গ্রুপে একটি বার্তা লিখুন। নাম দেখাবে HalalAdz Team।
+  ৫. "ফিরে যান" চাপুন। নিজের অ্যাকাউন্টে গ্রুপে লিখতে চাইলে নোট আসবে "HalalAdz Team হিসেবে চালান"। এটা ইচ্ছাকৃত, যাতে আপনার নাম কখনো না দেখা যায়।
+  ৬. অন্য একটি ফোনে (Assisto ছাড়া) আমন্ত্রণ লিংক খুলুন: https://lifeassisto.com/cm/5fkw5fr4qy। Assisto ইনস্টল করার পরে কমিউনিটি নিজে খুলবে। সদস্য সংখ্যা ঠিক দেখাচ্ছে কিনা দেখুন।
 > ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10385** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10385 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **৭ ডিসেম্বর — HalalAdz সাপোর্ট API-তে পরীক্ষার প্রশ্ন:**
