@@ -39,7 +39,7 @@ def uid_of(pkg):
     try:
         out = subprocess.run(["adb", "shell", "dumpsys", "package", pkg],
                              capture_output=True, text=True, timeout=30).stdout
-        m = re.search(r"userId=(\d+)", out)
+        m = re.search(r"(?:userId|appId)=(\d+)", out)
         return m.group(1) if m else None
     except Exception:
         return None
@@ -91,7 +91,10 @@ def main():
     out, pkg, secs = Path(sys.argv[1]), sys.argv[2], max(1, int(sys.argv[3]))
     ck = (out / "batterystats_checkin.txt")
     text = ck.read_text(errors="replace") if ck.exists() else ""
-    uid = uid_of(pkg)
+    # the checkin names every uid (`9,0,i,uid,<uid>,<package>`); `dumpsys
+    # package` prints appId= (not userId=) on Android 14, so it is the fallback
+    m = re.search(r"^\d+,0,i,uid,(\d+),%s\s*$" % re.escape(pkg), text, re.M)
+    uid = m.group(1) if m else uid_of(pkg)
     r = parse(text, uid) if uid else {"rows": 0}
     hours = secs / 3600.0
     res = {"uid": uid, "seconds": secs, "measured": r, "limit_pct_per_h": LIMIT_PCT_H,
