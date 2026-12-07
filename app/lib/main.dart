@@ -1,4 +1,5 @@
 import 'family_v3/family_entry.dart'; // fcscreen
+import 'halaladz/managed_ui.dart' show ManagedBannerHost; // hzteam
 import 'diag/app_version.dart'; // min-build
 import 'messaging/bubble_card.dart' show maybeAskBubblesOnInstallDay; // bubbles2
 import 'audio/audio_route_service.dart' show AudioRouteService;
@@ -336,8 +337,11 @@ class AssistoApp extends StatelessWidget {
                 // b1-calls: "tap to return to the call" bar while a call is
                 // minimized (nothing extra is drawn otherwise).
                 // offline1st: the small "Offline" strip (nothing while online)
-                child: CallMiniBarHost(
-                    child: OfflineStrip(child: child ?? const SizedBox.shrink())),
+                // hzteam: "acting as HalalAdz Team" strip (nothing otherwise)
+                child: ManagedBannerHost(
+                    child: CallMiniBarHost(
+                        child: OfflineStrip(
+                            child: child ?? const SizedBox.shrink()))),
               ),
             );
           },
@@ -802,6 +806,7 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     RingCheckGate.schedule(
         context, () => const RingChecklistScreen(firstRun: true),
         then: maybeAskBubblesOnInstallDay);
+    RingCheckGate.armed = true; // calls-quality: offer again after the first call
     // Only resolve the home swap once we're past login + onboarding, so the
     // normal startup flow is never disturbed.
     _resolveElderly();

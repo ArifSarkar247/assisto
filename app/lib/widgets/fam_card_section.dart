@@ -9,6 +9,7 @@ import 'circle_relation.dart' show CircleRelation;
 import 'fam_empty.dart';
 import 'fam_sharing_strings.dart';
 import 'wrapped_share.dart';
+import 'count_text.dart'; // cm-invite-count
 
 /// #73 FAMILY CARD — famcare rebuild (owner decision 3, 28 Oct).
 ///
@@ -223,7 +224,7 @@ class _FamCardSectionState extends State<FamCardSection> {
                       color: Colors.white, fontWeight: FontWeight.w700, fontSize: 18)),
             ),
             if (members.isNotEmpty)
-              Text(t.famCardMembers(famNum(context, members.length)),
+              Text(memberCountText(context, members.length),
                   style: const TextStyle(color: Colors.white, fontSize: 13)),
           ]),
         ),

@@ -135,9 +135,12 @@ class LinkTests(TestCase):
         body = json.loads(seen["raw"])
         self.assertEqual(body, {"code": "AB12CD34", "assisto_user_id": str(self.u.id)})
         ts = seen["headers"]["X-Assisto-Timestamp"]
-        self.assertEqual(seen["headers"]["X-Assisto-Signature"],
-                         hmac.new(SECRET.encode(), ts.encode() + b"." + seen["raw"],
-                                  hashlib.sha256).hexdigest())
+        want = hmac.new(SECRET.encode(), ts.encode() + b"." + seen["raw"],
+                        hashlib.sha256).hexdigest()
+        self.assertEqual(seen["headers"]["X-Assisto-Signature"], want)
+        # 6 Dec: HalalAdz reads X-HZ-* in both directions
+        self.assertEqual(seen["headers"]["X-HZ-Signature"], want)
+        self.assertEqual(seen["headers"]["X-HZ-Timestamp"], ts)
         st = self.c.get("%s/halaladz/status" % V).json()
         self.assertTrue(st["enabled"] and st["linked"])
         self.assertEqual(st["account"]["hz_account_id"], "hz-901")
@@ -401,3 +404,112 @@ class CommunityCommandTests(TestCase):
         from django.core.management.base import CommandError
         with self.assertRaises(CommandError):
             call_command("halaladz_community", "--owner", "424242", stdout=StringIO())
+
+
+class HalalAdzHeaderTimestampSigningTests(TestCase):
+    """owner 6 Dec: HalalAdz signs "<X-HZ-Timestamp>." + raw body."""
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from core.models import HalalAdzLink
+        self.u = get_user_model().objects.create_user(phone="01711000555", password="x-pass-123")
+        HalalAdzLink.objects.create(user=self.u, hz_account_id="hz-7", display_name="Test")
+
+    def _post(self, body, ts, sig=None, prefix=""):
+        import hashlib, hmac, json
+        raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode()
+        if sig is None:
+            sig = hmac.new(b"unit-test-secret-1234", str(ts).encode() + b"." + raw,
+                           hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET="unit-test-secret-1234"), \
+                mock.patch("core.halaladz.deliver"):
+            return self.client.post("/api/integrations/halaladz/notify", data=raw,
+                                    content_type="application/json",
+                                    HTTP_X_HZ_TIMESTAMP=str(ts),
+                                    HTTP_X_HZ_SIGNATURE=prefix + sig)
+
+    def _body(self, eid):
+        return {"event_id": eid, "assisto_user_id": str(self.u.id),
+                "title_bn": "পরীক্ষা", "title_en": "Test", "url": "https://halaladz.com/x"}
+
+    def test_header_scheme_ok_without_body_timestamp(self):
+        import time
+        r = self._post(self._body("e-h1"), int(time.time()))
+        self.assertEqual(r.status_code, 200, r.content)
+
+    def test_sha256_prefix_ok(self):
+        import time
+        ts = int(time.time())
+        import hashlib, hmac, json
+        raw = json.dumps(self._body("e-h2"), separators=(",", ":"), ensure_ascii=False).encode()
+        sig = hmac.new(b"unit-test-secret-1234", str(ts).encode() + b"." + raw, hashlib.sha256).hexdigest()
+        self.assertEqual(self._post(self._body("e-h2"), ts, sig=sig, prefix="sha256=").status_code, 200)
+
+    def test_old_header_timestamp_rejected(self):
+        import time
+        r = self._post(self._body("e-h3"), int(time.time()) - 301)
+        self.assertEqual(r.status_code, 401)
+
+    def test_wrong_signature_rejected(self):
+        import time
+        self.assertEqual(self._post(self._body("e-h4"), int(time.time()), sig="0" * 64).status_code, 401)
+
+
+class HalalAdzLinkReplyShapeTests(TestCase):
+    """6 Dec: HalalAdz's 200 reply may nest the account."""
+    def test_shapes(self):
+        from core.halaladz import parse_link_reply as P
+        self.assertEqual(P({"hz_account_id": "a1", "display_name": "X"}), ("a1", "X"))
+        self.assertEqual(P({"ok": True, "publisher": {"id": 42, "name": "Demo"}}), ("42", "Demo"))
+        self.assertEqual(P({"account": {"account_id": "z9", "display_name": "D"}}), ("z9", "D"))
+        self.assertEqual(P({"linked": True, "id": "not-an-account"}), ("", ""))
+        self.assertEqual(P({}), ("", ""))
+        self.assertEqual(P({"halaladz_user_id": "187"}), ("187", ""))
+
+
+class HalalAdzLinkThenNotifyTests(TestCase):
+    """6 Dec (HalalAdz demo): link reply carries halaladz_user_id "187";
+    the following notify for that user must be 200, not 404."""
+    def test_link_then_notify(self):
+        import hashlib, hmac, json, time
+        from django.contrib.auth import get_user_model
+        from rest_framework.test import APIClient
+        from core.models import HalalAdzLink
+        key = "unit-test-secret-1234"
+        u = get_user_model().objects.create_user(phone="01711000666", password="x-pass-123")
+        c = APIClient(); c.force_authenticate(u)
+        with self.settings(HALALADZ_SHARED_SECRET=key), \
+                mock.patch("core.halaladz._post", return_value=(200, {"ok": True, "halaladz_user_id": "187", "display_name": "Demo Publisher"})):
+            r = c.post("/api/v1/halaladz/link", {"code": "DNAAGB6G"}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        link = HalalAdzLink.objects.get(user=u)
+        self.assertEqual(link.hz_account_id, "187")
+        body = {"event_id": "evt-187-1", "assisto_user_id": str(u.id), "halaladz_user_id": "187",
+                "title_bn": "পরীক্ষা", "title_en": "Test"}
+        raw = json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode()
+        ts = str(int(time.time()))
+        sig = hmac.new(key.encode(), ts.encode() + b"." + raw, hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET=key), mock.patch("core.halaladz.deliver"):
+            r = self.client.post("/api/integrations/halaladz/notify", data=raw,
+                                 content_type="application/json",
+                                 HTTP_X_HZ_TIMESTAMP=ts, HTTP_X_HZ_SIGNATURE=sig)
+        self.assertEqual(r.status_code, 200, r.content)
+        # a different HalalAdz user id for the same Assisto user is refused
+        body2 = dict(body, event_id="evt-187-2", halaladz_user_id="999")
+        raw2 = json.dumps(body2, separators=(",", ":"), ensure_ascii=False).encode()
+        sig2 = hmac.new(key.encode(), ts.encode() + b"." + raw2, hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET=key), mock.patch("core.halaladz.deliver"):
+            r = self.client.post("/api/integrations/halaladz/notify", data=raw2,
+                                 content_type="application/json",
+                                 HTTP_X_HZ_TIMESTAMP=ts, HTTP_X_HZ_SIGNATURE=sig2)
+        self.assertEqual(r.status_code, 404)
+        # HalalAdz's "unlinked" notice is delivered and removes our link too
+        body3 = dict(body, event_id="evt-187-3", type="unlinked")
+        raw3 = json.dumps(body3, separators=(",", ":"), ensure_ascii=False).encode()
+        sig3 = hmac.new(key.encode(), ts.encode() + b"." + raw3, hashlib.sha256).hexdigest()
+        with self.settings(HALALADZ_SHARED_SECRET=key), mock.patch("core.halaladz.deliver") as dl:
+            r = self.client.post("/api/integrations/halaladz/notify", data=raw3,
+                                 content_type="application/json",
+                                 HTTP_X_HZ_TIMESTAMP=ts, HTTP_X_HZ_SIGNATURE=sig3)
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertTrue(dl.called)
+        self.assertFalse(HalalAdzLink.objects.filter(user=u).exists())

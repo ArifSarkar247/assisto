@@ -139,7 +139,7 @@ def channel_hint(channel, lang="bn"):
 
 
 def build_parent_link(inviter_id, inviter_name, parent_phone, *, relation_code="parent",
-                      secret="", lang="bn", base_url="https://assisto.asalify.com",
+                      secret="", lang="bn", base_url="https://lifeassisto.com",
                       ivr_enabled=False, own_number=None, ttl_minutes=1440):
     """Compose the full "link a parent" result for the onboarding step.
 

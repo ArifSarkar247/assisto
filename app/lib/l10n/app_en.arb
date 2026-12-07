@@ -985,7 +985,7 @@
   "onbInviteCopied": "Invite copied",
   "onbInviteCopy": "Copy link",
   "onbInviteIvr": "Invite by call for feature phones (IVR)",
-  "onbInviteMessage": "I'd like to add you on Assisto so we can look after our family together. Get the app: https://assisto.asalify.com",
+  "onbInviteMessage": "I'd like to add you on Assisto so we can look after our family together. Get the app: https://lifeassisto.com",
   "onbInviteQr": "QR invite",
   "onbInviteSms": "SMS",
   "onbLinkParentSub": "Enter their phone number, then send an invite.",
@@ -55600,5 +55600,67 @@
   "vehCmdStNeverStopped": "not sent: the vehicle did not stop in time",
   "@vehCmdStNeverStopped": {
     "description": "vehicle-e2e: command row state when a held cut expired because the vehicle never stopped"
+  },
+  "memberCountPl": "{count, plural, =1{{n} member} other{{n} members}}",
+  "@memberCountPl": {
+    "description": "cm-invite-count: member count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "followerCountPl": "{count, plural, =1{{n} follower} other{{n} followers}}",
+  "@followerCountPl": {
+    "description": "cm-invite-count: follower count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchTo": "Switch to {name}",
+  "@mgdSwitchTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchSub": "Official profile · members never see your personal profile",
+  "mgdBanner": "You are acting as {name}",
+  "@mgdBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchBack": "Switch back",
+  "mgdSwitching": "Switching…",
+  "mgdSwitchFailed": "Couldn't switch. Check the internet and try again.",
+  "mgdConfirmTitle": "Act as {name}?",
+  "@mgdConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdConfirmBody": "Members will see only the official profile, never yours. You return to your personal profile by yourself after 4 hours, or with one tap. Meanwhile your personal chats and calls wait, and their notifications may show without details.",
+  "mgdContinue": "Continue",
+  "cmxHzInstantJoin": "You are a HalalAdz publisher, so you can join every group at once.",
+  "cmxHzBotNotice": "Messages in this group are read by the HalalAdz Help bot so it can answer questions. Never post your own account, money, password or OTP here.",
+  "cmxHzBotLabel": "bot",
+  "cmxHzBotRole": "Answers questions · HalalAdz",
+  "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
+  "@hiddenAdminUseOfficial": {
+    "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
   }
 }

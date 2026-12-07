@@ -1,6 +1,6 @@
 # HalalAdz ইন্টিগ্রেশন (Assisto) — মালিকের জন্য সংক্ষেপে
 
-শাখা: `ci/halaladz` · মাইগ্রেশন: `core/migrations/0179_halaladz.py` (লাইভ DB-তে এখনো চালানো হয়নি)
+শাখা: `ci/halaladz` · মাইগ্রেশন: `core/migrations/0174_halaladz.py` (লাইভ DB-তে এখনো চালানো হয়নি)
 
 ## ১. কী তৈরি হলো
 1. **অফিসিয়াল HalalAdz কমিউনিটি** — নতুন কোনো আলাদা সিস্টেম নয়; Assisto-র আগের চ্যানেল + কমিউনিটি ব্যবস্থাই ব্যবহার হয়েছে।
@@ -19,7 +19,7 @@
 2. সিক্রেট ফাইলে একটি লাইন যোগ করুন (মান = HalalAdz সার্ভারের `HZ_ASSISTO_SECRET`-এর হুবহু একই মান):
    `nano /home/ubuntu/.assisto_secrets.env` → নতুন লাইন: `HALALADZ_SHARED_SECRET=<একই মান>` → সেভ।
 3. `chmod 600 /home/ubuntu/.assisto_secrets.env`
-4. Claude-কে শুধু বলুন: "HalalAdz secret দিয়েছি, মাইগ্রেশন চালিয়ে রিস্টার্ট করো।" (মাইগ্রেশন `0179_halaladz` + সার্ভিস রিস্টার্ট Claude করবে।)
+4. Claude-কে শুধু বলুন: "HalalAdz secret দিয়েছি, মাইগ্রেশন চালিয়ে রিস্টার্ট করো।" (মাইগ্রেশন `0174_halaladz` + সার্ভিস রিস্টার্ট Claude করবে।)
 
 ## ৩. কমিউনিটি কমান্ড (মাইগ্রেশনের পরে, একবার; আবার চালালেও কিছু ডুপ্লিকেট হয় না)
 `cd /home/ubuntu/assisto/backend && ../.venv/bin/python manage.py halaladz_community --owner <আপনার ইউজার আইডি বা ফোন নম্বর>`
@@ -69,7 +69,9 @@ signature: 0589adca3670a07e551121156f8819e1caa639d752570175dc528eac04702d0e
 Headers:
 ```
 Content-Type: application/json
-X-HZ-Signature: hex(HMAC_SHA256(secret, <raw body>))      ("sha256=<hex>" is also accepted)
+X-HZ-Timestamp: <unix seconds>
+X-HZ-Signature: hex(HMAC_SHA256(secret, "<X-HZ-Timestamp>" + "." + <raw body>))   (lowercase hex; "sha256=<hex>" also accepted; ±300 s)
+(6 Dec: this is how HalalAdz signs and is the preferred scheme. Without X-HZ-Timestamp the older form — HMAC over the raw body with "timestamp" inside the body — is still accepted.)
 ```
 Body (max 16 KB):
 
@@ -97,3 +99,30 @@ X-HZ-Signature: a431261d29400de21225bd429ae5f736e2b8705e9797470a3f179ae01c6057c0
 
 ### 5.3 Unlink
 Unlink is done in Assisto (Settings). After it, notify calls for that user answer `404 not_found`. No call is made to HalalAdz on unlink.
+
+### 5.4 Link reply: publisher flag (new, 6 Dec)
+Add ONE of these to the `200` link reply (flat, or inside `account` / `data`): `"account_type": "publisher"` (or `"role"` / `"type"` = `"publisher"`), or `"is_publisher": true`. Linked **publishers** join every group of the official HalalAdz community in Assisto at once; everyone else (or a reply without the field) sends a join request that the HalalAdz team approves.
+
+### 5.5 Assisto → HalalAdz: support answer (the "HalalAdz Help" bot)
+`POST https://api.halaladz.com/v1/integrations/assisto/support-answer`
+
+Signed **exactly like 5.1** (`X-HZ-Timestamp` + `X-HZ-Signature` = hex HMAC-SHA256 over `"<ts>." + <raw body>`, ±300 s), but with a **separate secret `HALALADZ_SUPPORT_SECRET`** (not the link secret).
+
+Body (compact JSON): `{"question_id":"asq_<id>","question":"<text, max 2000 chars>","lang":"bn"|"en"}` — **never** a user id, phone, e-mail or name. `question_id` is unique per question (safe to use for idempotency / logs).
+
+Reply within **10 s**: `200 {"answer":"<text, max 1800 chars, in the question's language>","confidence":<0..1>,"handoff":<bool>}`.
+- Assisto posts `answer` in the group only if `confidence >= 0.7` and `handoff` is false. Otherwise — or on any non-200 / timeout — the bot replies "The HalalAdz team will answer soon" and the question goes to the HalalAdz support inbox in Assisto.
+- Never ask for a password, OTP or PIN in an answer (Assisto drops such answers). Never discuss one person's account or money: Assisto does not even send those questions — it tells the person to message support privately or e-mail support@halaladz.com.
+- At most ONE bot reply per question. The bot answers only in the group "Help and questions"; its member list and rules say openly that the bot reads that group.
+
+Example (dummy secret `test-support-secret-456`, timestamp `1764000000`):
+```
+raw body : {"question_id":"asq_5501","question":"How do I add a payout method?","lang":"en"}
+signature: f7259b2e9875a4b937f7c8650c7d8f5d6e1c089dd27fccbf4bbbc9c4495d8e47
+```
+
+## ৬. বট ও অ্যাকাউন্ট সুইচ চালু করা (মালিক, একবার)
+1. সার্ভারে: `bin/set-secret HALALADZ_SUPPORT_SECRET` (স্ক্রিপ্ট: repo-র `deploy/ops/set-secret`, লিড `bin/`-এ কপি করবে) (দুবার লুকানো ইনপুট; HalalAdz-কে একই সিক্রেট আলাদা ও নিরাপদ পথে দিন)।
+2. `python manage.py halaladz_bot --group 3` — "HalalAdz Help · বট" শুধু "Help and questions" গ্রুপে যুক্ত হয়, গ্রুপের নিয়মে সৎ লাইন যোগ হয়।
+3. Owner Admin → Managed profiles: "HalalAdz Team" প্রোফাইলে আপনার ব্যক্তিগত অ্যাকাউন্টকে ম্যানেজার করুন। তারপর অ্যাপে ড্রয়ার → অ্যাকাউন্ট → "HalalAdz Team হিসেবে চালান"। উপরে ব্যানার দেখাবে; এক ট্যাপে ফিরে আসবেন। সুইচ ৪ ঘণ্টা পর নিজে থেকে শেষ হয়।
+4. দুই ফোনে পরীক্ষা: ফোন-১ (মালিক) সুইচ করে "Help and questions"-এ ঘোষণা দিন; ফোন-২ (সদস্য) দেখবে লেখক "HalalAdz Team" — আপনার নাম কোথাও নয়। ফোন-২ একটি প্রশ্ন করুক ("পেআউট কিভাবে যোগ করব?") → বট একবার উত্তর দেবে বা "টিম শিগগিরই উত্তর দেবে" বলবে, প্রশ্নটি HalalAdz সাপোর্ট ইনবক্সে আসবে।

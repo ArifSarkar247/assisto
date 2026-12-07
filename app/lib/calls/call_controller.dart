@@ -7,6 +7,7 @@ import '../audio/audio_route_service.dart' show AudioRoute, isHeadset;
 import '../services/error_kind.dart';
 import 'call_log.dart';
 import 'call_net_policy.dart';
+import 'call_video_profile.dart'; // calls-quality
 
 export '../audio/audio_route_service.dart' show AudioRoute;
 export 'call_net_policy.dart' show MediaPlan, CallNetPolicy, NetTier;
@@ -379,7 +380,11 @@ class CallController extends ChangeNotifier {
   })  : clientCallId = clientCallId ?? newClientCallId(),
         videoOn = video,
         lowData = lowData,
-        netPolicy = netPolicy ?? CallNetPolicy(lowData: lowData);
+        netPolicy = netPolicy ??
+            CallNetPolicy(
+                lowData: lowData,
+                // calls-quality: the same capture decision the camera opens with
+                hd: CallVideoProfile.capture == VideoCapture.hd720);
 
   /// calls-presence (owner 24 Oct "Call server busy — try again"): every
   /// call-setup step (rtc config, placing, accepting) is retried SILENTLY on
@@ -551,6 +556,15 @@ class CallController extends ChangeNotifier {
   bool _started = false;
   bool _peerReady = false;
   int _preConnectRestarts = 0;
+
+  /// calls-quality (calls2emu 44261908414, Wi-Fi -> mobile data): two ICE
+  /// restarts in quick succession; the answer to the OLD offer was applied
+  /// to the new one (wrong ICE credentials -> 8 s frozen video until the
+  /// next restart) and the real answer then failed ("wrong state: stable").
+  /// Every restart offer carries a number the callee echoes; an answer for
+  /// an older offer is dropped. Callees without the echo (older apps) still
+  /// work: an answer with no number is applied as before.
+  int restartSeq = 0;
   final List<Map<String, dynamic>> _early = [];
   bool _remoteSet = false;
   bool _offerHandled = false;
@@ -987,14 +1001,26 @@ class CallController extends ChangeNotifier {
           final ans = await media.acceptOffer(data);
           _remoteSet = true;
           await _flushCandidates();
+          final rseq = data['rseq'];
           await signaling.signal(
-              callId!, kind == 'offer' ? 'answer' : 'restart_answer', ans);
+              callId!,
+              kind == 'offer' ? 'answer' : 'restart_answer',
+              rseq == null ? ans : {...ans, 'rseq': rseq});
+          if (kind == 'restart_offer') unawaited(_checkAlive());
           log.add('${kind == 'offer' ? 'answer' : 'restart_answer'}-sent');
           break;
         case 'answer':
         case 'restart_answer':
           if (!outgoing) return;
+          if (kind == 'restart_answer') {
+            final rseq = data['rseq'];
+            if (rseq is num && rseq.toInt() != restartSeq) {
+              log.add('restart_answer-stale:$rseq');
+              return;
+            }
+          }
           await media.setAnswer(data);
+          if (kind == 'restart_answer') unawaited(_checkAlive());
           _remoteSet = true;
           await _flushCandidates();
           break;
@@ -1130,8 +1156,49 @@ class CallController extends ChangeNotifier {
     }
   }
 
+  /// calls-quality: the last ICE link state the media reported.
+  MediaLinkState? _lastLink;
+
+  /// calls-quality (calls2emu 44287325219, mobile data -> Wi-Fi back): the
+  /// network event put the call in "Reconnecting" and restarted ICE, but
+  /// the old path never broke — ICE stayed connected, so no "connected"
+  /// event ever came and the healthy call was hung up as "lost" after the
+  /// give-up timer. While reconnecting, a link that is still up AND media
+  /// bytes still arriving means the call is fine: back to connected.
+  @visibleForTesting
+  Duration aliveProbe = const Duration(milliseconds: 1500);
+
+  Timer? _aliveTimer;
+
+  Future<void> _checkAlive() async {
+    if (phase != CallPhase.reconnecting || isEnded) return;
+    if (_lastLink != MediaLinkState.connected || _aliveTimer != null) return;
+    try {
+      final a = await media.stats();
+      if (isEnded || _disposed) return;
+      _aliveTimer = Timer(aliveProbe, () async {
+        _aliveTimer = null;
+        try {
+          if (phase != CallPhase.reconnecting || isEnded || _disposed) return;
+          if (_lastLink != MediaLinkState.connected) return;
+          final b = await media.stats();
+          final got = (b.bytesReceived ?? 0) - (a.bytesReceived ?? 0);
+          if (got > 0 && phase == CallPhase.reconnecting && !isEnded) {
+            log.add('reconnect:media-flowing');
+            _onLink(MediaLinkState.connected);
+          }
+        } catch (e) {
+          callLog('call_controller#40', e);
+        }
+      });
+    } catch (e) {
+      callLog('call_controller#40', e);
+    }
+  }
+
   void _onLink(MediaLinkState s) {
     if (isEnded) return;
+    _lastLink = s;
     log.add('link:${s.name}');
     switch (s) {
       case MediaLinkState.connected:
@@ -1220,6 +1287,7 @@ class CallController extends ChangeNotifier {
     _restartTimer?.cancel();
     _restartTimer = Timer.periodic(restartEvery, (_) {
       if (phase == CallPhase.reconnecting) {
+        unawaited(_checkAlive());
         _kickRestart();
       } else {
         _restartTimer?.cancel();
@@ -1261,7 +1329,8 @@ class CallController extends ChangeNotifier {
     if (!outgoing || isEnded || callId == null) return;
     try {
       final offer = await media.createOffer(iceRestart: true);
-      await signaling.signal(callId!, 'restart_offer', offer);
+      final seq = ++restartSeq;
+      await signaling.signal(callId!, 'restart_offer', {...offer, 'rseq': seq});
       log.add('restart_offer-sent');
     } catch (e) {
       log.add('restart-failed:$e');
@@ -1974,6 +2043,9 @@ class CallController extends ChangeNotifier {
     phase = CallPhase.ended;
     endedAt = now();
     log.add('ended:${reason.name}');
+    // calls-quality: the next call opens its camera at 480p after a weak uplink
+    final up = netPolicy.uplinkKbps;
+    if (up != null && videoOn) CallVideoProfile.lastUplinkKbps = up;
     _stopTimers();
     _hintSteady(false);
     signaling.setFast(false);
@@ -2022,6 +2094,8 @@ class CallController extends ChangeNotifier {
     _statsTimer?.cancel();
     _reconnectTimer?.cancel();
     _giveUpTimer?.cancel();
+    _aliveTimer?.cancel(); // calls-quality
+    _aliveTimer = null;
     _evSub?.cancel();
     _evSub = null;
     _netSub?.cancel();
