@@ -27,9 +27,14 @@
 Welcome to the HalalAdz Publisher Community! Publishers and creators ask questions, share experience and get official news from the HalalAdz team here. Rules: be respectful; no spam or self-promotion links; never share passwords, OTPs or payment details (HalalAdz never asks for them); no fatwa debates; ask about your own account privately, not in the group.
 
 ## ২. ওয়েবসাইট, অ্যাপ, YouTube বা Facebook পেজ যোগ করা (সাহায্য ও প্রশ্ন)
-HalalAdz-এ প্রকাশক হিসেবে যোগ দিতে কোনো টাকা লাগে না। ওয়েবসাইট, অ্যাপ, YouTube চ্যানেল বা Facebook পেজ যোগ করতে: **[নিশ্চিত করুন — HalalAdz ড্যাশবোর্ডে কোন মেনু থেকে, কী কী লাগে, অনুমোদনে কত দিন]**। কোনো সমস্যা হলে এই গ্রুপে প্রশ্ন করুন — HalalAdz Help উত্তর দেবে।
+HalalAdz-এ প্রকাশক হিসেবে যোগ দিতে কোনো টাকা লাগে না। ওয়েবসাইট যোগ করতে (✅ HalalAdz লাইব্রেরি, ৭ ডিসেম্বর):
+১. app.halaladz.com-এ ঢুকুন → My apps and sites → Add site।
+২. সাইটটি আপনার, তা প্রমাণ করুন: স্ক্রিনে দেখানো ads.txt লাইনটি যোগ করুন। Blogger বা ফ্রি হোস্টে ads.txt না গেলে HalalAdz meta tag বা বিজ্ঞাপন কোড দিন, তারপর Verify চাপুন।
+৩. একটি placement বানিয়ে বিজ্ঞাপন কোড সাইটে বসান।
+৪. HalalAdz টিম সাইটটি দেখবে: নিজের কনটেন্ট থাকতে হবে, জুয়া, মদ, সুদ, অশ্লীল বা পাইরেসি চলবে না। অনুমোদন হলে ই-মেইল পাবেন।
+**[নিশ্চিত করুন — অ্যাপ, YouTube ও Facebook পেজ যোগ করার নিয়ম, আর অনুমোদনে কত দিন]**। সাহায্য: support@halaladz.com, বা এই গ্রুপে প্রশ্ন করুন — HalalAdz Help উত্তর দেবে।
 
-Joining HalalAdz as a publisher is free. To add a website, app, YouTube channel or Facebook page: **[confirm — which dashboard menu, what is needed, how long approval takes]**. Questions? Ask in this group — HalalAdz Help will answer.
+Joining HalalAdz as a publisher is free. To add a website: 1) sign in at app.halaladz.com → My apps and sites → Add site; 2) prove it is yours with the ads.txt line shown (on Blogger or free hosts use the HalalAdz meta tag or ad code), then press Verify; 3) create a placement and paste the ad code on your site; 4) our team reviews it (own content, nothing from the never list: gambling, alcohol, interest, adult, piracy); you get an e-mail when approved. **[confirm — apps, YouTube and Facebook pages, and how long approval takes]**. Help: support@halaladz.com, or ask in this group — HalalAdz Help will answer.
 
 ## ৩. পেমেন্ট কখন ও কীভাবে (ঘোষণা)
 আয় পরের মাসের ১০ তারিখের মধ্যে পাঠানো হয় — বিকাশ, নগদ বা ব্যাংকে। কোনো ফি নেই। ন্যূনতম ৳৫০০ হলে তুলতে পারবেন। HalalAdz কখনো আপনার কাছে টাকা বা OTP চায় না — কেউ চাইলে সেটা প্রতারণা, ব্লক করে রিপোর্ট করুন।
