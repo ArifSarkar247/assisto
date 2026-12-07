@@ -23,6 +23,7 @@ import 'community_settings_screen.dart';
 import '../../widgets/count_text.dart'; // cm-invite-count
 import '../../ads/sponsor_widgets.dart' show SponsoredPostSlot; // p2-money
 import '../../feature_gates.dart' show kCommunityAlertsBuilt; // f6
+import '../../halaladz/hidden_admin.dart'; // hidden-admin
 
 /// Assisto Messenger — COMMUNITY detail (Step 3, item 2).
 ///
@@ -432,7 +433,11 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
           : t.communityRequestSent);
       await _load();
     } on ApiException catch (e) {
-      _toast(e.status == 429 ? t.chxRateLimited : t.communityActionFailed);
+      _toast(isUseOfficialProfile(e) // hidden-admin
+          ? t.hiddenAdminUseOfficial
+          : e.status == 429
+              ? t.chxRateLimited
+              : t.communityActionFailed);
     } catch (_) {
       _toast(t.communityActionFailed);
     } finally {

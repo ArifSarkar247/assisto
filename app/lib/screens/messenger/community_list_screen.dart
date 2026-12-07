@@ -12,6 +12,7 @@ import '../../theme.dart';
 import '../../widgets/msgr_community_card.dart';
 import 'community_detail_screen.dart';
 import '../../widgets/count_text.dart'; // cm-invite-count
+import '../../halaladz/hidden_admin.dart'; // hidden-admin
 
 /// Assisto Messenger — COMMUNITIES list (Step 3, item 1).
 ///
@@ -98,10 +99,12 @@ class _CommunityListScreenState extends State<CommunityListScreen> {
               : _t.communityRequestSent),
         ));
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_t.communityActionFailed)));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(isUseOfficialProfile(e) // hidden-admin
+                ? _t.hiddenAdminUseOfficial
+                : _t.communityActionFailed)));
       }
     }
     await _load();

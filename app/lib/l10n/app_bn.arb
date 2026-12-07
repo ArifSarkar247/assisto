@@ -26665,5 +26665,6 @@
   "cmxHzInstantJoin": "আপনি HalalAdz পাবলিশার, তাই সব গ্রুপে সাথে সাথে যোগ দিতে পারবেন।",
   "cmxHzBotNotice": "এই গ্রুপের বার্তা HalalAdz Help বট পড়ে, যাতে প্রশ্নের উত্তর দিতে পারে। ব্যক্তিগত অ্যাকাউন্ট, টাকা, পাসওয়ার্ড বা OTP এখানে লিখবেন না।",
   "cmxHzBotLabel": "বট",
-  "cmxHzBotRole": "প্রশ্নের উত্তর দেয় · HalalAdz"
+  "cmxHzBotRole": "প্রশ্নের উত্তর দেয় · HalalAdz",
+  "hiddenAdminUseOfficial": "আপনি গোপন অ্যাডমিন। পোস্ট করতে মেনু থেকে 'HalalAdz Team হিসেবে চালান' চাপুন।"
 }

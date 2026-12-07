@@ -55658,5 +55658,9 @@
   "cmxHzInstantJoin": "You are a HalalAdz publisher, so you can join every group at once.",
   "cmxHzBotNotice": "Messages in this group are read by the HalalAdz Help bot so it can answer questions. Never post your own account, money, password or OTP here.",
   "cmxHzBotLabel": "bot",
-  "cmxHzBotRole": "Answers questions · HalalAdz"
+  "cmxHzBotRole": "Answers questions · HalalAdz",
+  "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
+  "@hiddenAdminUseOfficial": {
+    "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  }
 }
