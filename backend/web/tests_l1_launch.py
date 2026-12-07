@@ -113,7 +113,7 @@ class LegalPagesTests(TestCase):
 
     def test_owner_approved_facts_then_env_override(self):
         html = self.c.get("/privacy?lang=en").content.decode()
-        self.assertIn("AXON Dynamic", html)
+        self.assertIn("Axon Dynamics", html)
         self.assertIn("assistoaiagent@gmail.com", html)
         self.assertIn("Mumbai", html)
         self.assertNotIn("Singapore", html)
@@ -123,13 +123,17 @@ class LegalPagesTests(TestCase):
         self.assertEqual(LC.missing_facts(), [])
         dl = self.c.get("/delete-account?lang=en").content.decode()
         self.assertIn("Uttar Badda", dl)
-        self.assertIn("AXON Dynamic", dl)
+        self.assertIn("Axon Dynamics", dl)
         self.assertNotIn("AXON ERP", dl)
+        # Owner 17 Nov (trade licence): the licensed name / address are fixed
+        # in code and an env value can NOT replace them; other facts (e.g.
+        # the contact email) still take an env override, escaped.
         with mock.patch.dict("os.environ", {"LEGAL_ENTITY_NAME": "Example <Ltd>",
-                                            "LEGAL_CONTACT_EMAIL": "privacy@example.com"}):
+                                            "LEGAL_CONTACT_EMAIL": "privacy@<example>.com"}):
             html = self.c.get("/privacy?lang=en").content.decode()
-            self.assertIn("Example &lt;Ltd&gt;", html)   # escaped
-            self.assertIn("privacy@example.com", html)
+            self.assertNotIn("Example", html)
+            self.assertIn("Axon Dynamics", html)
+            self.assertIn("privacy@&lt;example&gt;.com", html)   # escaped
             self.assertNotIn("LEGAL_ENTITY_NAME", LC.missing_facts())
 
     def test_footer_links_on_existing_pages(self):
@@ -168,7 +172,8 @@ class AppAdsTxtTests(TestCase):
         self.assertTrue(r["Content-Type"].startswith("text/plain"))
         lines = [l for l in r.content.decode().splitlines()
                  if l.strip() and not l.startswith("#")]
-        self.assertEqual(lines, ["google.com, pub-1212121212121212, DIRECT, f08c47fec0942fa0"])
+        self.assertEqual(lines, ["google.com, pub-1212121212121212, DIRECT, f08c47fec0942fa0",
+                                 "halaladz.com, pub-6, DIRECT"])   # owner 7 Dec: HalalAdz row
 
     @override_settings(ADMOB_PUBLISHER_ID="pub-1234567890123456")
     def test_set_by_setting(self):

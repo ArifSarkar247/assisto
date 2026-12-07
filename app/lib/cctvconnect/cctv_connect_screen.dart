@@ -16,6 +16,8 @@ import '../widgets/cv_empty.dart';
 import '../widgets/local_counter.dart';
 import 'cctv_connect_source.dart';
 import 'link_devices_screen.dart';
+import '../phonecam/phonecam_pair_sheet.dart' show GuardBoxLinuxSteps; // gap-cctv
+import 'remove_first_sheet.dart';
 
 /// cctvconnect (CCTV Guard V3 A1) — "Connect your DVR / camera brand":
 /// the brand clouds the owner switched on (EZVIZ, Imou, Hik-Connect,
@@ -28,6 +30,11 @@ class CctvConnectScreen extends StatefulWidget {
 
   /// The same-Wi-Fi discovery flow (the add-camera screen). Null hides it.
   final VoidCallback? onFindOnWifi;
+
+  /// gap-cctv: false when this place's gateway is an old phone — it cannot
+  /// scan the Wi-Fi for DVRs / IP cameras, so the screen says so and shows
+  /// the Guard Box (Raspberry Pi / Linux / PC) way instead of a dead end.
+  final bool lanGateway;
   /// Opens the vendor's own consent page (tests inject a fake).
   final Future<bool> Function(Uri url)? openUrl;
 
@@ -42,6 +49,7 @@ class CctvConnectScreen extends StatefulWidget {
       this.siteName = '',
       this.source,
       this.onFindOnWifi,
+      this.lanGateway = true,
       this.openUrl});
 
   @override
@@ -119,6 +127,9 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
   }
 
   Future<void> _connect(Map<String, dynamic> p) async {
+    // imou-real: remove it from the vendor's own app FIRST (one account per camera)
+    if (!await showRemoveFirstSheet(context, (p['before'] ?? '').toString())) return;
+    if (!mounted) return;
     final res = await showAppSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
@@ -258,7 +269,12 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
                   minVerticalPadding: Gap.md,
                   leading: const Icon(Icons.videocam_rounded),
                   title: Text((p['name'] ?? '').toString()),
-                  subtitle: Text(t.ccnBrandSub),
+                  // imou-real: an approved no-delete path leads; others say "remove first"
+                  subtitle: Text(p['lead'] == true
+                      ? t.crfLeadChip
+                      : kRemoveFirstGuides.contains(p['before'])
+                          ? t.crfBrandSubRemove
+                          : t.ccnBrandSub),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => _connect(p),
                 ),
@@ -282,10 +298,18 @@ class _CctvConnectScreenState extends State<CctvConnectScreen> with WidgetsBindi
             title: t.ccnNoCloudTitle,
             benefit: t.ccnNoCloudBenefit,
             primaryIcon: Icons.wifi_find_rounded,
-            primaryLabel: widget.onFindOnWifi == null ? null : t.ccnFindOnWifi,
-            onPrimary: widget.onFindOnWifi,
-            steps: [t.ccnStep1, t.ccnStep2, t.ccnStep3],
+            // gap-cctv: a phone gateway cannot scan — no Wi-Fi promise here,
+            // the honest note + Guard Box way follow below
+            primaryLabel: widget.onFindOnWifi == null || !widget.lanGateway ? null : t.ccnFindOnWifi,
+            onPrimary: widget.lanGateway ? widget.onFindOnWifi : null,
+            steps: widget.lanGateway ? [t.ccnStep1, t.ccnStep2, t.ccnStep3] : const [],
           ),
+        if (!widget.lanGateway) ...[
+          const SizedBox(height: Gap.md),
+          Text(t.gcvPhoneGwNoScan, key: const Key('ccnPhoneGwNote'), style: th.bodyMedium),
+          const SizedBox(height: Gap.sm),
+          const GuardBoxLinuxSteps(codeAbove: false),
+        ],
         const SizedBox(height: Gap.lg),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.lock_rounded, size: 20),

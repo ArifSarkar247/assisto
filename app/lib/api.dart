@@ -60,7 +60,8 @@ class ApiClient {
         // play-nomed: tells the server this is the Play build (no medicine
         // schedules from chat, no medicine suggestions). The website APK
         // sends nothing extra.
-        if (AppConfig.playStore) 'X-Assisto-Flavour': 'play',
+        // staging: the test app shows the Play feature set (AppConfig.playLike)
+        if (AppConfig.playLike) 'X-Assisto-Flavour': 'play',
         // credout: this build understands 402 out_of_credits (keeps the text,
         // opens the buy-credits sheet). Older builds get the free answer.
         'X-Assisto-Credout': '1',
@@ -1634,8 +1635,12 @@ class ApiClient {
   /// Pass [edit] to resend an edited version of the last user message.
   Future<Map<String, dynamic>> chatRegenerate(String sessionId,
           {String? edit}) async =>
-      flattenChatReply(await postJson('/chat/sessions/$sessionId/regenerate',
-          {if (edit != null && edit.isNotEmpty) 'edit': edit}));
+      flattenChatReply(await postJson('/chat/sessions/$sessionId/regenerate', {
+        // gap-aichat: the picked level (and photo context) go with a
+        // regenerate too — before, Better silently came back as Normal
+        ...chatExtra,
+        if (edit != null && edit.isNotEmpty) 'edit': edit
+      }));
 
   /// aivoice: the server answers send / regenerate as
   /// `{message: {id, text, meta}, cards, ai_used}`, but the chat screen reads a

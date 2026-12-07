@@ -41,6 +41,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .public_url import public_base_url  # publicurl
 from .i18n import req_lang, pick
 from . import shop_views as SV
 from .logic import watchman as WM
@@ -94,8 +95,16 @@ def _plan(user):
 
 
 def _can_shop(user):
-    # existing gating: shop protection is a Business feature; a home is not
-    return _plan(user) in ("business",)
+    # existing gating: shop protection is a Business feature; a home is not.
+    # gap-cctv: the CCTV plan (500 Tk = 2 cameras, trial included) is the
+    # product a shop buys for its cameras — it unlocks a shop place too.
+    if _plan(user) in ("business",):
+        return True
+    try:
+        from . import cctv_plan_service as CPS
+        return CPS.plan_cameras(user) > 0
+    except Exception:
+        return False
 
 
 def _limits(user):
@@ -576,10 +585,13 @@ IMOU_ERRORS = {
 
 
 def imou_callback_url(app_id):
-    from .logic import imou as IM
-    tok = IM.callback_token(app_id, settings.SECRET_KEY)
+    """publicurl: the PUBLIC https link with the rotatable token
+    (core/callback_links.py)."""
+    from . import callback_links as CL
+    if not app_id:
+        return ""
     return "%s/api/v1/shop/imou/callback/%s" % (
-        getattr(settings, "ASSISTO_BASE_URL", "").rstrip("/"), tok)
+        public_base_url(), CL.token("imou", app_id, CL.salt("imou")))
 
 
 # ShopCamera.compat keys the SERVER owns (never replaced by a gateway check)
@@ -604,16 +616,20 @@ class ImouCallbackView(APIView):
         from .logic import imou as IM
         from .models import ShopCamera
         from . import integrations as I
+        from . import callback_links as CL
         cfg = I.get("imou") if imou_cloud_on() else {}
-        app_id = cfg.get("app_id") or ""
-        expect = IM.callback_token(app_id, settings.SECRET_KEY) if app_id else ""
-        if not expect or not hmac.compare_digest(expect, str(token)):
+        if not CL.token_ok("imou", cfg, token):
             return Response({"ok": False}, status=404)
         try:
             body = json.loads(request.body[:256 * 1024] or b"{}")
         except ValueError:
             return Response({"ok": True, "ignored": "bad_json"})
         msgs = body if isinstance(body, list) else [body]
+        # publicurl: the owner's self-test proves the public link, never an alert
+        if msgs and all(CL.is_selftest(m) for m in msgs[:20]):
+            return Response({"ok": True, "events": [CL.selftest_answer("imou", m)
+                                                    for m in msgs[:20]]})
+        msgs = [m for m in msgs if not CL.is_selftest(m)]
         out = []
         now = timezone.now()
         from . import cctv_alerts as CA
@@ -640,6 +656,12 @@ class ImouCallbackView(APIView):
                     continue
             except Exception:
                 pass
+            # imou-real: Imou documents no signature on pushes, so besides the
+            # unguessable URL a message naming ANOTHER appId is refused
+            if isinstance(m, dict) and m.get("appId") and \
+                    str(m.get("appId")) != str((cfg or {}).get("app_id") or ""):
+                out.append({"ignored": "other_app"})
+                continue
             a = IM.parse_alarm(m)
             if a is None:
                 out.append({"ignored": "not_alarm"})
@@ -662,6 +684,12 @@ class ImouCallbackView(APIView):
                 continue
             if aid:
                 compat["imou_seen_ids"] = (seen + [aid])[-30:]
+            # imou-real: camera saw it -> our server got it, in seconds (the
+            # "within seconds" proof for the real-camera test); last 20 kept
+            lat = IM.push_latency(a.get("at"), now.timestamp())
+            if lat is not None:
+                compat["imou_latency_s"] = (list(compat.get("imou_latency_s") or []) + [lat])[-20:]
+                log.info("imou push latency_s=%.1f camera=%s human=%s", lat, cam.pk, a["human"])
             # honest diagnostics: a picture on a host outside our SSRF
             # allow-list is NOT downloaded — remember the host (never the
             # signed query) so the real-camera test shows it at once.
@@ -684,7 +712,7 @@ class ImouCallbackView(APIView):
                 cam.site, cam, {"type": etype, "at": now.timestamp(),
                                 "signals": sig}, now, snap)
             out.append({"raised": ev is not None,
-                        "grouped": bool(decision.get("grouped"))})
+                        "grouped": bool(decision.get("grouped")), "latency_s": lat})
         return Response({"ok": True, "events": out})
 
 
@@ -1015,3 +1043,70 @@ class ImouOAuthCallbackView(APIView):
         resp = HttpResponse(html, status=200 if ok else 400)
         resp["Cache-Control"] = "no-store"
         return resp
+
+
+# ---------------------------------------------------------------- gap-cctv D4
+CLIP_DEFAULT_HOURS = 24          # cash_guard.CLIP_TTL_S
+CLIP_PREMIUM_DAYS = 30           # owner 17 Nov: 30 days with Premium AI
+
+
+def _keep_days(cam):
+    """Days this camera's clips stay on the server: the paid add-on's 7 / 30,
+    else 1 (the 24-hour default). Never raises."""
+    try:
+        from . import cctv_plan_service as CPS
+        return int(CPS.video_addon_days(cam) or 0) or 1
+    except Exception:
+        return 1
+
+
+class WatchmanClipsView(_OwnerBase):
+    """GET shop/watchman/clips?site=<id>[&camera=<id>][&day=YYYY-MM-DD] —
+    gap-cctv D4: the PAST CLIPS still kept on the server (newest first), by
+    camera and day, with each camera's honest keep time. Read-only: unlike the
+    alert list it does not mark anything as seen. A guard / limited viewer
+    sees only their cameras. `day` is the shop's LOCAL date (TIME_ZONE,
+    Asia/Dhaka), the same day the app shows."""
+
+    def get(self, request):
+        from .models import ShopEvent
+        lang = req_lang(request)
+        sid = request.query_params.get("site")
+        s, role = SV._viewable_site(request, sid) if sid else (None, None)
+        if s is None:
+            return SV._err(lang, "সাইট পাওয়া যায়নি।", "Site not found.", status=404)
+        now = timezone.now()
+        cams = list(s.cameras.all().order_by("id"))
+        if role != "owner":
+            from . import cctv_team_views as CTV
+            _r, scope = CTV.scope_for(s, request.user)
+            if scope is not None:
+                cams = [c for c in cams if c.id in set(scope)]
+            CTV.log_access(s, "alerts", user=request.user)
+        ids = [c.id for c in cams]
+        qs = (ShopEvent.objects.filter(site=s, pending=False, camera_id__in=ids,
+                                       clip__status="ready", clip__expires_at__gt=now)
+              .select_related("camera", "clip", "site").order_by("-created"))
+        cam_f = request.query_params.get("camera")
+        if cam_f and str(cam_f).isdigit():
+            qs = qs.filter(camera_id=int(cam_f))
+        day = str(request.query_params.get("day") or "")
+        if len(day) == 10:
+            try:
+                from datetime import datetime as _dt
+                d = _dt.strptime(day, "%Y-%m-%d").date()
+                qs = qs.filter(created__date=d)
+            except ValueError:
+                pass
+        rows = [SV._event_row(e, request) for e in qs[:300]]
+        keep = {c.id: _keep_days(c) for c in cams}
+        short = [c for c in cams if keep[c.id] < CLIP_PREMIUM_DAYS]
+        return Response({
+            "site": s.id, "role": role, "clips": rows,
+            "cameras": [{"id": c.id, "name": c.name or "", "keep_days": keep[c.id]}
+                        for c in cams],
+            "default_hours": CLIP_DEFAULT_HOURS, "premium_days": CLIP_PREMIUM_DAYS,
+            # an upsell line only for the owner, only when some camera keeps
+            # clips for less than 30 days (never to family / staff)
+            "upsell": role == "owner" and bool(short),
+        })

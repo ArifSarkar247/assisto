@@ -96,6 +96,11 @@ def dashboard(request):
         ctx.update(stats_ctx(request))
     except Exception:
         ctx["as_tiles"] = None
+    try:   # livemon: read-only Live health card
+        from .views_livemon import live_ctx
+        ctx.update(live_ctx(request.owner_lang))
+    except Exception:
+        ctx["live"] = None
     return page(request, "owner/dashboard.html", ctx, nav="home")
 
 
@@ -655,14 +660,15 @@ def ads(request):
     try:
         from core import admob_service
         stats = admob_service.placement_stats(stat_days)
+        source = admob_service.stats_source(stat_days)
     except Exception:
-        stats = []
+        stats, source = [], {"source": "app_events", "api_connected": False}
     # OWNER ADS FINAL: Ad impact — every exit placement on its own row
     from core.logic.ads import ad_impact
     impact = ad_impact(stats)
     ctx.update({
         "stats": [s for s in stats if s.get("format") != "exit"],
-        "impact": impact, "stat_days": stat_days,
+        "impact": impact, "stat_days": stat_days, "source": source,
         "ar": [(k, cfg["ad_rewards"].get(k),
                 "bool" if isinstance(cfg["ad_rewards"].get(k), bool)
                 else ("str" if isinstance(cfg["ad_rewards"].get(k), str) else "num"),
@@ -722,6 +728,24 @@ def integrations(request):
             S.audit(request, request.owner, "integration.test", "integration:%s" % slug,
                     after={"status": st}, ok=(st == "working"))
             return done("/owner/integrations#i-%s" % slug, "tested")
+        if action == "rotate_cb":
+            # publicurl: a new callback link; the old one stops at once, then
+            # Assisto tells the vendor the new one where it can
+            from core import callback_links as CL
+            if slug not in CL.CALLBACK_SLUGS:
+                raise Http404
+            if request.POST.get("rotate_ok") != "1":
+                return done("/owner/integrations#i-%s" % slug, "rotate_confirm")
+            try:
+                if not CL.rotate(slug):
+                    return done("/owner/integrations#i-%s" % slug, "nothing")
+            except RuntimeError:
+                return done("/owner/integrations", "no_fernet")
+            reg = CL.reregister(slug)
+            S.audit(request, request.owner, "integration.rotate_callback",
+                    "integration:%s" % slug, after={"registered": reg})
+            return done("/owner/integrations#i-%s" % slug,
+                        "rotated" if reg == "registered" else "rotated_manual")
         raise Http404
     try:
         rows = I.list_all(lang)

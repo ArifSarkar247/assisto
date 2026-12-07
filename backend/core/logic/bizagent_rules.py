@@ -46,9 +46,10 @@ R_DELIVERY_TIME = "delivery_time"  # "koto dine pabo?" — never an invented dat
 R_LOCATION = "location"            # "dokan kothay?" — seller FAQ / booking-page address
 R_SIZE_GUIDE = "size_guide"        # size chart from the product's own description
 R_THANKS = "thanks"
+R_OFF_TOPIC = "off_topic"          # bizagent-guard: homework / politics / news … politely declined
 RULES = (R_GREETING, R_FAQ, R_DELIVERY, R_HOURS, R_ORDER_STATUS, R_PAYMENT, R_RETURNS,
          R_PRODUCT, R_SIZES, R_HUMAN_Q, R_CATALOG, R_PRIVACY, R_PIN, R_DELIVERY_TIME,
-         R_LOCATION, R_SIZE_GUIDE, R_THANKS)
+         R_LOCATION, R_SIZE_GUIDE, R_THANKS, R_OFF_TOPIC)
 # rules that only INFORM (they never start / change an order): the order flow
 # may answer one of these mid-order and then repeat what it still needs
 INFO_RULES = (R_DELIVERY, R_HOURS, R_PAYMENT, R_RETURNS, R_PRIVACY, R_PIN, R_FAQ,
@@ -404,18 +405,32 @@ def _money(v):
     return BZ._fmt_money(v)
 
 
-def delivery_line(lang, delivery):
-    dl = delivery or {}
-    inside, outside = BZ._dec(dl.get("inside_dhaka")), BZ._dec(dl.get("outside_dhaka"))
-    if not inside and not outside:
+def _dl_amount(lang, v):
+    """bizagent-guard: a set charge as ৳N; unset (0 / blank) = the shop confirms."""
+    return f"৳{_money(v)}" if v is not None else pick(lang, "দোকান নিশ্চিত করে জানাবে",
+                                                       "the shop will confirm")
+
+
+def _free_line(lang, dl):
+    free = BZ.delivery_set(dl, "free_over")
+    if not free:
         return ""
-    free = BZ._dec(dl.get("free_over"))
-    s = pick(lang, f"ডেলিভারি চার্জ: ঢাকার ভিতরে ৳{_money(inside)}, ঢাকার বাইরে ৳{_money(outside)}।",
-             f"Delivery charge: inside Dhaka ৳{_money(inside)}, outside Dhaka ৳{_money(outside)}.")
-    if free:
-        s += pick(lang, f" ৳{_money(free)} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।",
-                  f" Free delivery on orders of ৳{_money(free)} or more.")
-    return s
+    return pick(lang, f" ৳{_money(free)} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।",
+                f" Free delivery on orders of ৳{_money(free)} or more.")
+
+
+def delivery_line(lang, delivery):
+    """Every number from the seller's delivery settings. An unset charge
+    (0 / blank) is never shown as ৳0 or "free": the shop confirms it."""
+    dl = delivery or {}
+    inside, outside = BZ.delivery_set(dl, "inside_dhaka"), BZ.delivery_set(dl, "outside_dhaka")
+    if inside is None and outside is None:
+        return BZ.delivery_confirm_line(lang) + _free_line(lang, dl)
+    s = pick(lang, f"ডেলিভারি চার্জ: ঢাকার ভিতরে {_dl_amount(lang, inside)}, ঢাকার বাইরে "
+                   f"{_dl_amount(lang, outside)}।",
+             f"Delivery charge: inside Dhaka {_dl_amount(lang, inside)}, outside Dhaka "
+             f"{_dl_amount(lang, outside)}.")
+    return s + _free_line(lang, dl)
 
 
 def _area_label(lang, word):
@@ -426,27 +441,26 @@ def _area_label(lang, word):
 
 def area_delivery_line(lang, delivery, area, word=None):
     """'Mirpur is inside Dhaka — delivery ৳60 (outside Dhaka ৳120).' Every
-    number from the seller's delivery settings."""
+    number from the seller's delivery settings; unset = the shop confirms."""
     dl = delivery or {}
-    inside, outside = BZ._dec(dl.get("inside_dhaka")), BZ._dec(dl.get("outside_dhaka"))
-    if not inside and not outside or area not in ("inside", "outside"):
+    inside, outside = BZ.delivery_set(dl, "inside_dhaka"), BZ.delivery_set(dl, "outside_dhaka")
+    if area not in ("inside", "outside"):
         return ""
+    if inside is None and outside is None:
+        return BZ.delivery_confirm_line(lang) + _free_line(lang, dl)
     nm = _area_label(lang, word)
+    i_t, o_t = _dl_amount(lang, inside), _dl_amount(lang, outside)
     if area == "inside":
         s = pick(lang, (f"{nm} ঢাকার ভিতরে — " if nm else "ঢাকার ভিতরে ") +
-                 f"ডেলিভারি চার্জ ৳{_money(inside)}। (ঢাকার বাইরে ৳{_money(outside)})",
+                 f"ডেলিভারি চার্জ {i_t}। (ঢাকার বাইরে {o_t})",
                  (f"{nm} is inside Dhaka — " if nm else "Inside Dhaka ") +
-                 f"delivery charge ৳{_money(inside)}. (Outside Dhaka ৳{_money(outside)})")
+                 f"delivery charge {i_t}. (Outside Dhaka {o_t})")
     else:
         s = pick(lang, (f"{nm} ঢাকার বাইরে — " if nm else "ঢাকার বাইরে ") +
-                 f"ডেলিভারি চার্জ ৳{_money(outside)}। (ঢাকার ভিতরে ৳{_money(inside)})",
+                 f"ডেলিভারি চার্জ {o_t}। (ঢাকার ভিতরে {i_t})",
                  (f"{nm} is outside Dhaka — " if nm else "Outside Dhaka ") +
-                 f"delivery charge ৳{_money(outside)}. (Inside Dhaka ৳{_money(inside)})")
-    free = BZ._dec(dl.get("free_over"))
-    if free:
-        s += pick(lang, f" ৳{_money(free)} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।",
-                  f" Free delivery on orders of ৳{_money(free)} or more.")
-    return s
+                 f"delivery charge {o_t}. (Inside Dhaka {i_t})")
+    return s + _free_line(lang, dl)
 
 
 def delivery_time_line(lang, delivery):
@@ -479,6 +493,38 @@ def wallet_line(lang, wallets, provider):
         f"2) enter {num}{who}; 3) enter the amount and confirm in your own app; "
         "4) send the TrxID or a screenshot here — the owner verifies it before it counts as paid. "
         "Never share your PIN or OTP with anyone.")
+
+
+_OFF_TOPIC = (
+    "homework", "assignment", "essay", "paragraph likh", "রচনা", "অনুচ্ছেদ", "হোমওয়ার্ক",
+    "politics", "political", "রাজনীতি", "election", "নির্বাচন", "prime minister",
+    "প্রধানমন্ত্রী", "president", "রাষ্ট্রপতি", "latest news", "আজকের খবর",
+    "write a poem", "poem likh", "কবিতা লিখ", "write code", "python code", "code likh",
+    "solve this", "math problem", "অংক কর", "অঙ্ক কর", "weather", "আবহাওয়া",
+    "tell me a joke", "joke bolo", "কৌতুক", "cricket score", "খেলার স্কোর",
+    "translate this", "অনুবাদ কর", "capital of", "রাজধানী কী",
+)
+
+
+def is_off_topic(text, catalog=None):
+    """bizagent-guard: a message clearly about something other than this
+    shop. Never fires when the word is in the shop's own catalog (a book
+    shop selling an essay book, a shop selling a recipe book)."""
+    low = _norm(text)
+    hits = [w for w in _OFF_TOPIC if w in low]
+    if not hits:
+        return False
+    corpus = " ".join(" ".join(str(p.get(k) or "") for k in ("name", "description", "category"))
+                      for p in catalog or []).lower()
+    return not any(w in corpus for w in hits)
+
+
+def off_topic_line(lang, shop=""):
+    shop = shop or pick(lang, "আমাদের দোকান", "our shop")
+    return pick(lang, f"দুঃখিত, আমি শুধু {shop}-এর পণ্য, দাম, অর্ডার আর ডেলিভারি নিয়ে সাহায্য করতে "
+                      "পারি। কোনো পণ্য দেখতে বা অর্ডার করতে চাইলে লিখুন।",
+                f"Sorry, I can only help with {shop}'s products, prices, orders and delivery. "
+                "Tell me if you'd like to see a product or place an order.")
 
 
 def privacy_line(lang):
@@ -837,6 +883,9 @@ def answer(text, ctx):
                 return {"text": card, "rule": R_PRODUCT, "product_id": p.get("id")}
     if pay and named is None:
         return pay
+    # bizagent-guard: clearly not about this shop → a polite, fixed decline
+    if named is None and p is None and is_off_topic(text, catalog):
+        return {"text": off_topic_line(lang, ctx.get("shop_name")), "rule": R_OFF_TOPIC}
     return None
 
 

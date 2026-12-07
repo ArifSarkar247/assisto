@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../ds/ds.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -63,6 +64,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
   final _phone = TextEditingController();
   String? _error;
   bool _busy = false;
+  String? _leaveTo; // signup-otp: 'register' | 'password' from the code step
 
   @override
   void dispose() {
@@ -93,10 +95,13 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
         phone: isEmail ? null : phone,
         email: isEmail ? raw : null,
         emailFirst: widget.emailMode,
-        title: widget.emailMode ? t.fbOtpEmailTitle : t.otpLoginTitle);
+        title: widget.emailMode ? t.fbOtpEmailTitle : t.otpLoginTitle,
+        onLeave: (why) => _leaveTo = why);
     if (!mounted) return;
     if (proof == null) {
       setState(() => _busy = false);
+      // signup-otp: back to the sign-in screen (in sign-up mode for 'register')
+      if (_leaveTo != null) nav.pop(_leaveTo);
       return;
     }
     ({String token, AppUser user})? res;
@@ -190,6 +195,21 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           : t.otpSendCode),
                     ),
                   ),
+                  // signup-otp (owner-found 17 Nov): new people tapped this
+                  // screen to "sign up" and waited for a code that never
+                  // came. Sign-up needs no code — one tap to it.
+                  const SizedBox(height: Gap.lg),
+                  Text(t.signupOtpNewHere,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium),
+                  TextButton.icon(
+                    key: const Key('otp-login-create-account'),
+                    onPressed:
+                        _busy ? null : () => Navigator.of(context).pop('register'),
+                    icon: const Icon(Icons.person_add_alt_1_rounded),
+                    label: Text(t.signupOtpCreateAccount,
+                        textAlign: TextAlign.center),
+                  ),
                 ],
               ),
             ),
@@ -278,19 +298,16 @@ class _OtpResetScreenState extends State<OtpResetScreen> {
           padding: const EdgeInsets.all(Gap.xl),
           children: [
             if (_done != null) ...[
-              Card(
-                color: scheme.ds.primarySoft,
-                child: Padding(
-                  padding: const EdgeInsets.all(Gap.lg),
-                  child: Row(children: [
+              DsSurface(color: scheme.ds.primarySoft,
+                padding: const EdgeInsets.all(Gap.lg),
+                child: Row(children: [
                     Icon(Icons.check_circle_outline_rounded,
                         color: scheme.ds.primaryInk),
                     const SizedBox(width: 10),
                     Expanded(
                         child: Text(_done!,
-                            style: TextStyle(color: scheme.ds.primaryInk))),
+                            style: AType.bodyMedium.copyWith(color: scheme.ds.primaryInk))),
                   ]),
-                ),
               ),
               const SizedBox(height: Gap.lg),
               FilledButton(

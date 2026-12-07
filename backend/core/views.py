@@ -12,6 +12,7 @@ from rest_framework.views import APIView
 
 from datetime import timedelta
 
+from .public_url import public_base_url  # publicurl
 from .models import (User, MemoryItem, AuditLog, PendingAction, Reminder, Note,
                      Todo, SourcePermission, SupportTicket, Document, EmergencyCard,
                      Account, Transaction, Budget, Loan, SavingsGoal, Subscription,
@@ -106,7 +107,7 @@ def version(request):
         "app": "Assisto",
         "api": API_VERSION,
         "part": BUILD_PART,
-        "base_url": settings.ASSISTO_BASE_URL,
+        "base_url": public_base_url(),
         "features": {
             "sms_otp": _sms_otp_on(),
             "ai": settings.AI_ENABLED,
@@ -1542,7 +1543,7 @@ def wrapped(request):
         "title": pick(lang, f"{today.strftime('%B')} — আমার Assisto",
                       f"{today.strftime('%B')} — My Assisto"),
         "badges": badges,
-        "card_url": f"{settings.ASSISTO_BASE_URL}/wrapped/card.png?{q}",
+        "card_url": f"{public_base_url()}/wrapped/card.png?{q}",
         "note": pick(lang, "শেয়ার কার্ডে টাকার অঙ্ক থাকে না — শুধু ব্যাজ/শতাংশ।",
                      "The share card never shows amounts — only badges and percentages."),
     })
@@ -1770,8 +1771,11 @@ class AgentView(APIView):
                     _hs = None
                 fk, ffree = VC.follow_kind(request, text, _hs)
                 try:
+                    # gap-aichat: the home session goes in too (an ad-paid
+                    # answer's free Continue stays at Normal; "Continue is
+                    # free" is known before the tap)
                     reply, rmeta, rcards = VC._produce_reply(
-                        u, None, text, lang, hist,
+                        u, _hs, text, lang, hist,
                         credout=credits_out.supported(request),
                         mode=VC._chat_mode(request),
                         photo=VC._photo_context(request), level=VC._chat_level(request),
@@ -1784,7 +1788,7 @@ class AgentView(APIView):
                     ai_meta = {k: rmeta[k] for k in (
                         "credits", "balance", "money_grounding", "free_quota", "level",
                         "refunded", "hint_better", "actions", "ai_generated", "pro_topic",
-                        "safe_mode", "text_cut", "cut", "follow",
+                        "safe_mode", "text_cut", "cut", "follow", "continue_free", "ad",
                         "spend_ref") if k in rmeta}   # aileft: spend_ref stays server-side
                     ai_meta["credits"] = int(rmeta.get("credits") or 0)
                 else:
@@ -1843,7 +1847,7 @@ class AgentView(APIView):
         for k in ("balance", "money_grounding", "ai_unavailable", "text_cut", "free_quota",
                   # aifinal round 2: level / refund / hint / actions / label
                   "level", "refunded", "hint_better", "actions", "ai_generated",
-                  "pro_topic", "safe_mode", "cut", "follow"):
+                  "pro_topic", "safe_mode", "cut", "follow", "continue_free"):
             if k in ai_meta:
                 out[k] = ai_meta[k]
         session_id, message_id = _persist_home_turn(
@@ -1871,6 +1875,10 @@ class AgentStreamView(APIView):
     {message_id, text, cards, meta, + the /agent fields}). Errors (402 out
     of credits, 429 too fast) stay plain JSON, exactly like the AI chat
     stream. Stop = POST /chat/stop (core/chat_stop.py)."""
+    # gap-aichat2: accept `Accept: text/event-stream` (was 406 -> no streaming)
+    from .views_chat import STREAM_RENDERERS as _SR
+    renderer_classes = _SR
+
     def post(self, request):
         resp = AgentView().post(request)
         if getattr(resp, "status_code", 200) != 200:

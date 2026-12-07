@@ -32,9 +32,9 @@ FEATURES = {
     "blood-donor": ("/features/blood-donor", "রক্তদাতা", "Blood donor"),
 }
 
-ORG = {"@type": "Organization", "name": "AXON Dynamic", "url": "https://lifeassisto.com/",
+ORG = {"@type": "Organization", "name": "Axon Dynamics", "url": "https://lifeassisto.com/",
        "email": "assistoaiagent@gmail.com",
-       "address": {"@type": "PostalAddress", "streetAddress": "Cha-63 Uttar Badda",
+       "address": {"@type": "PostalAddress", "streetAddress": "Cha-63/3, Uttar Badda, Badda",
                    "addressLocality": "Dhaka", "postalCode": "1212", "addressCountry": "BD"}}
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -177,6 +177,24 @@ def sitemap_paths():
     return ["/blog"] + ["/blog/%s" % p.slug for p in posts]
 
 
+def sitemap_lastmod():
+    """seolive: {path: date} for the sitemap — an article's last-reviewed date
+    (or its last edit), /blog = the newest of them."""
+    try:
+        posts = published()
+    except Exception:  # noqa: BLE001 — the sitemap must never break
+        return {}
+    out = {}
+    for p in posts:
+        d = p.last_reviewed or (p.updated_at or p.published_at or timezone.now()).date()
+        if p.updated_at and p.updated_at.date() > d:
+            d = p.updated_at.date()
+        out["/blog/%s" % p.slug] = d
+    if out:
+        out["/blog"] = max(out.values())
+    return out
+
+
 def feature_link(key, lang):
     """The CTA link to a feature landing page. Once seogrow's
     web.site_landing is merged, its url_for() decides (None while that app
@@ -226,7 +244,7 @@ def jsonld_article(p, lang, site, url, image):
          "description": text(p, "summary", lang), "inLanguage": "en" if lang == "en" else "bn",
          "datePublished": when.date().isoformat(), "dateModified": mod,
          "image": [image], "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-         "author": {"@type": "Organization", "name": "AXON Dynamic", "url": site + "/about"},
+         "author": {"@type": "Organization", "name": "Axon Dynamics", "url": site + "/about"},
          "publisher": dict(ORG, logo={"@type": "ImageObject", "url": site + "/apple-touch-icon.png"})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},

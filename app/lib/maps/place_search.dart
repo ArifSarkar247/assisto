@@ -13,7 +13,7 @@ import '../state.dart' show Settings;
 import '../theme.dart';
 import '../widgets/app_sheet.dart';
 import '../widgets/journey_api.dart';
-import '../widgets/journey_ride.dart' show jDistanceM;
+import '../widgets/journey_ride.dart' show jDistanceM, jPlaceKind;
 import '../widgets/notif_models.dart' show notifLocalizeDigits;
 import '../widgets/permission_reason.dart';
 import 'address_resolver.dart';
@@ -78,6 +78,16 @@ class PlaceRecents {
     } catch (_) {
       return [];
     }
+  }
+
+  /// gap-safejourney: every recent place with how well it fits now (for
+  /// ordering the saved-place chips the same way).
+  static Future<List<({double lat, double lng, double rank})>> ranked({DateTime? now}) async {
+    final at = now ?? DateTime.now();
+    return [
+      for (final m in await _raw())
+        (lat: (m['lat'] as num).toDouble(), lng: (m['lng'] as num).toDouble(), rank: rank(m, at))
+    ];
   }
 
   static PlacePick _pick(Map<String, dynamic> m) => (
@@ -186,6 +196,10 @@ class PlaceSearchBox extends StatefulWidget {
   /// arrival radius: a district is reached anywhere inside it).
   final ValueChanged<Map<String, dynamic>>? onRow;
 
+  /// gap-city: start with this text already searched (City Service voice ask
+  /// hands over a place name our own data did not know).
+  final String initialQuery;
+
   const PlaceSearchBox({
     super.key,
     required this.api,
@@ -204,6 +218,7 @@ class PlaceSearchBox extends StatefulWidget {
     this.onTyped,
     this.suffixIcon,
     this.onRow,
+    this.initialQuery = '',
   });
 
   @override
@@ -235,6 +250,15 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
     unawaited(PlaceRecents.load().then((r) {
       if (mounted) setState(() => _recent = r);
     }));
+    final q = widget.initialQuery.trim();
+    if (q.isNotEmpty) { // gap-city
+      _ctl.text = q;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _changed(q);
+        if (_legacy) unawaited(_legacySearch());
+      });
+    }
   }
 
   @override
@@ -689,7 +713,8 @@ Future<PlacePick?> showPlaceSearchSheet(BuildContext context, ApiClient api,
     List<PlacePick> saved = const [],
     bool currentLocation = true,
     Future<({double lat, double lng})?> Function()? onMap,
-    Key fieldKey = const ValueKey('j2_search_field')}) async {
+    Key fieldKey = const ValueKey('j2_search_field'),
+    String initialQuery = ''}) async {
   final m = mode ?? await placeSearchMode(api);
   final sdk = await MapsSdk.available();
   if (!context.mounted) return null;
@@ -705,7 +730,8 @@ Future<PlacePick?> showPlaceSearchSheet(BuildContext context, ApiClient api,
         saved: saved,
         currentLocation: currentLocation,
         onMap: onMap,
-        fieldKey: fieldKey),
+        fieldKey: fieldKey,
+        initialQuery: initialQuery),
   );
 }
 
@@ -717,6 +743,7 @@ class _PlaceSheet extends StatefulWidget {
   final List<PlacePick> saved;
   final Future<({double lat, double lng})?> Function()? onMap;
   final Key fieldKey;
+  final String initialQuery; // gap-city
   const _PlaceSheet(
       {required this.api,
       required this.mode,
@@ -726,7 +753,8 @@ class _PlaceSheet extends StatefulWidget {
       required this.fieldKey,
       this.lat,
       this.lng,
-      this.onMap});
+      this.onMap,
+      this.initialQuery = ''});
   @override
   State<_PlaceSheet> createState() => _PlaceSheetState();
 }
@@ -758,8 +786,42 @@ class _PlaceSheetState extends State<_PlaceSheet> {
                 saved: widget.saved,
                 onCurrent: widget.currentLocation ? () => placeHereNow(context) : null,
                 onMap: widget.onMap,
+                initialQuery: widget.initialQuery,
                 onPicked: (pick) => setState(() => _picked = pick)),
       ),
     );
   }
+}
+
+
+/// gap-safejourney (owner V2 START 3): saved-place chips — Home, Office and
+/// School stay first (pinned), the other places follow by how often you go
+/// there and this time of day (from the phone's recent places within
+/// 150 m). Stable: equal places keep the server's order. Pure (tests).
+List<Map<String, dynamic>> sjgOrderPlaces(List<Map<String, dynamic>> places,
+    List<({double lat, double lng, double rank})> recent) {
+  const pinned = ['home', 'office', 'school'];
+  double score(Map<String, dynamic> p) {
+    final lat = (p['lat'] as num?)?.toDouble(), lng = (p['lng'] as num?)?.toDouble();
+    if (lat == null || lng == null) return 0;
+    var best = 0.0;
+    for (final r in recent) {
+      if (jDistanceM(lat, lng, r.lat, r.lng) <= 150 && r.rank > best) best = r.rank;
+    }
+    return best;
+  }
+
+  final rows = [for (final (i, p) in places.indexed) (i: i, p: p, s: score(p))];
+  int pin(Map<String, dynamic> p) {
+    final k = pinned.indexOf(jPlaceKind(p));
+    return k < 0 ? pinned.length : k;
+  }
+
+  rows.sort((a, b) {
+    final c = pin(a.p).compareTo(pin(b.p));
+    if (c != 0) return c;
+    final d = b.s.compareTo(a.s);
+    return d != 0 ? d : a.i.compareTo(b.i);
+  });
+  return [for (final r in rows) r.p];
 }

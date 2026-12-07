@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save); empty = all"
+        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess); empty = all"
         required: false
         default: ""
       impeller:
@@ -54,12 +54,13 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
-          allg = ["start", "home", "personal", "family", "circle", "business", "docs", "sweep", "save"]
+          allg = ["start", "home", "personal", "family", "circle", "business", "docs", "sweep", "save", "lp", "flagproof"]  # gap-lp + flagproof
           want = [g.strip() for g in (os.environ.get("ONLY") or "").split(",") if g.strip()]
-          # gap-quranblood: groups that run ONLY when asked by name (never
-          # in the nightly "all"); an unknown name no longer falls back to all
-          extra = ["quranblood"]
-          sel = [g for g in allg + extra if g in want] if want else allg
+          # opt-in single-feature groups (never part of "all"): gap-money
+          # "mess", gap-quranblood "quranblood"; an unknown name runs only
+          # "start" (it used to fall back to every group)
+          optin = ["mess", "quranblood"]
+          sel = [g for g in allg + optin if g in want] if want else allg
           sel = sel or ["start"]
           print("groups=" + json.dumps(sel))
           gpus = [g.strip() for g in (os.environ.get("GPUS") or "").split(",") if g.strip()]
@@ -145,6 +146,7 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
           channel: stable
           cache: true
       - name: Add integration_test + flutter_driver (CI-only dev deps)

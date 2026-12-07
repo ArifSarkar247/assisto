@@ -657,6 +657,12 @@ class SupportTicket(models.Model):
     resolved = models.BooleanField(default=False)
     reply = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    # halaladz: a support THREAD (SupportMessage rows) for a topic ("" = the
+    # classic one-shot ticket; "halaladz" = the HalalAdz support chat).
+    topic = models.CharField(max_length=16, blank=True, default="", db_index=True)
+    unread_owner = models.IntegerField(default=0)
+    unread_user = models.IntegerField(default=0)
+    last_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -3030,9 +3036,12 @@ class AdPlacementStat(models.Model):
     paid_events = models.PositiveIntegerField(default=0)
     precise_events = models.PositiveIntegerField(default=0)
     revenue_micros = models.BigIntegerField(default=0)
+    # ads-guard (owner 17 Nov): a Google TEST ad (real ids off, or an owner /
+    # staff / tester / Play-reviewer account) — never counted as revenue
+    test = models.BooleanField(default=False)
 
     class Meta:
-        unique_together = [("date", "placement", "fmt", "currency")]
+        unique_together = [("date", "placement", "fmt", "currency", "test")]
         indexes = [models.Index(fields=["date", "placement"])]
 
 
@@ -4001,9 +4010,49 @@ class FamExpense(models.Model):
     shared = models.BooleanField(default=True)
     ai_captured = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+    # gap-familycare: a SHARED family ledger (Family Care v3 family). Null =
+    # the owner's own household ledger (members 'self' + FamilyMember ids);
+    # set = every active member of that family sees and adds rows, members
+    # are 'u<user id>'. created_by = who wrote the row (delete rights, audit).
+    family = models.ForeignKey("FcFamily", null=True, blank=True,
+                               on_delete=models.CASCADE, related_name="fam_expenses")
+    created_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
 
     class Meta:
         ordering = ["-date", "-id"]
+
+
+class FamGoal(models.Model):
+    """gap-familycare: a NAMED family savings goal ("Eid fund", "Hajj",
+    "school fees") of a Family Care v3 family. INTEGER POISHA. Money is never
+    held or moved by Assisto — gifts are records of what each person put in."""
+    family = models.ForeignKey("FcFamily", on_delete=models.CASCADE,
+                               related_name="fam_goals")
+    name = models.CharField(max_length=60)
+    target_poisha = models.BigIntegerField()
+    created_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["closed_at", "-id"]
+
+
+class FamGoalGift(models.Model):
+    """One recorded contribution to a FamGoal: `member` gave `amount_poisha`
+    (recorded by `added_by`)."""
+    goal = models.ForeignKey(FamGoal, on_delete=models.CASCADE, related_name="gifts")
+    member = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                               related_name="+")
+    amount_poisha = models.BigIntegerField()
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                 related_name="+")
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
 
 
 class FamPool(models.Model):
@@ -5070,6 +5119,9 @@ class AntiTheftEngine(models.Model):
     # SIM change, protection turn-off) also go to the owner's nominee(s)
     # who have an Assisto account. Off by default; the owner's switch.
     alert_nominee = models.BooleanField(default=False)
+    # flag-antitheft: the owner's grab sensitivity: low (never while in the
+    # hand) / normal / high. Sent to the engine; re-checked on the server.
+    snatch_sensitivity = models.CharField(max_length=8, default="normal")
     updated_at = models.DateTimeField(auto_now=True)
 
 
@@ -8117,6 +8169,34 @@ class CctvInstallerLink(models.Model):
         indexes = [models.Index(fields=["site", "status"], name="cctv_inst_site_idx")]
 
 
+class CctvCommissionEntry(models.Model):
+    """cctvprice (owner-decided 17 Nov 12:35): the installer-commission LEDGER.
+    ONE row per paid Premium AI Play order (order_id unique -> a renewal or a
+    replayed RTDN can never pay twice): 10 % of the NET Premium AI part only,
+    never the base plan (core/logic/plan_book.CCTV_DECIDED). Starts "owed";
+    a person marks it "paid" (or "void") in Owner Admin — never automatic."""
+    STATUSES = [("owed", "owed"), ("paid", "paid"), ("void", "void")]
+    partner = models.ForeignKey(CctvPartner, on_delete=models.CASCADE,
+                                related_name="commissions")
+    site = models.ForeignKey(ShopSite, null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
+    order_id = models.CharField(max_length=64, unique=True)
+    month = models.CharField(max_length=7, default="")        # "2026-12"
+    cameras = models.PositiveSmallIntegerField(default=0)
+    premium_ai_net_bdt = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    pct = models.PositiveSmallIntegerField(default=10)
+    amount_bdt = models.PositiveIntegerField(default=0)
+    paid_month_no = models.PositiveSmallIntegerField(default=1)
+    status = models.CharField(max_length=5, choices=STATUSES, default="owed")
+    created = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+    paid_ref = models.CharField(max_length=80, blank=True, default="")
+
+    class Meta:
+        ordering = ["-created"]
+        indexes = [models.Index(fields=["partner", "status"], name="cctv_comm_partner_idx")]
+
+
 class CctvWatchPost(models.Model):
     """Private neighbourhood watch: ONE still a user chose to share with a
     PRIVATE My Circle community group they belong to. Never public, never
@@ -9224,3 +9304,120 @@ class BlogPost(models.Model):
     class Meta:
         ordering = ["order", "-published_at", "id"]
 # ---- /seoblog ----
+
+
+# ---- halaladz ---- HalalAdz partner integration (core/halaladz.py). Off when
+# settings.HALALADZ_SHARED_SECRET is empty. The support chat REUSES
+# SupportTicket (topic="halaladz"): one ticket per user is the thread; each
+# message is a SupportMessage (attachments use the signed-media storage).
+class HalalAdzLink(models.Model):
+    """An Assisto account linked to ONE HalalAdz account (and vice versa)."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE,
+                                related_name="halaladz_link")
+    hz_account_id = models.CharField(max_length=64, unique=True)
+    display_name = models.CharField(max_length=120, blank=True, default="")
+    linked_at = models.DateTimeField(auto_now_add=True)
+    # hzteam (6 Dec): the HalalAdz link reply said this account is a PUBLISHER
+    # (account_type/role/type == "publisher" or is_publisher true). Publishers
+    # join the official community's groups at once; everyone else asks first.
+    is_publisher = models.BooleanField(default=False)
+
+
+class HalalAdzEvent(models.Model):
+    """A notify event from HalalAdz, kept once per event_id (idempotency)."""
+    event_id = models.CharField(max_length=80, unique=True)
+    user = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                             related_name="halaladz_events")
+    kind = models.CharField(max_length=40, blank=True, default="")
+    url = models.CharField(max_length=500, blank=True, default="")
+    received_at = models.DateTimeField(auto_now_add=True)
+
+
+class HalalAdzOfficial(models.Model):
+    """Singleton (pk=1) written by `manage.py halaladz_community`: the official
+    HalalAdz channel + community (existing Channel / Community engines)."""
+    owner = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                              related_name="+")
+    channel = models.ForeignKey("Channel", null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    community = models.ForeignKey("Community", null=True, blank=True,
+                                  on_delete=models.SET_NULL, related_name="+")
+    group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name="+")
+    # hzteam (6 Dec): the "HalalAdz Help" bot — a real, visible member of ONE
+    # group only (help_group, "Help and questions"); its E2E key is derived on
+    # the server from HALALADZ_SUPPORT_SECRET (core/halaladz_bot.py).
+    help_group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    bot_user = models.ForeignKey(User, null=True, blank=True,
+                                 on_delete=models.SET_NULL, related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class HalalAdzBotQuestion(models.Model):
+    """hzteam: one row per group message the bot looked at — max ONE reply
+    per question (unique message). state answered|refused|escalated|private|handoff|skipped|team|closed.
+    No plaintext is kept here."""
+    message = models.OneToOneField("CircleMessage", on_delete=models.CASCADE,
+                                   related_name="+")
+    state = models.CharField(max_length=10, default="")
+    confidence = models.FloatField(null=True, blank=True)
+    reply = models.ForeignKey("CircleMessage", null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name="+")
+    # HalalAdz's question_id when they escalated it to their team; the
+    # team's later answer is fetched with GET (poll_escalated).
+    hz_question_id = models.BigIntegerField(null=True, blank=True)
+    polled_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ManagedProfileManager(models.Model):
+    """hzteam (6 Dec): `manager` (a personal account) may act as the official
+    profile `profile` (e.g. "HalalAdz Team") from their own phone. Added and
+    removed in Owner Admin only."""
+    profile = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="managed_by")
+    manager = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="manages_profiles")
+    added_by = models.ForeignKey(User, null=True, blank=True,
+                                 on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("profile", "manager")]
+
+
+class ManagedSwitchLog(models.Model):
+    """hzteam: audit log — every switch in/out, expiry and refused try."""
+    profile = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    manager = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    session = models.ForeignKey("DeviceSession", null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    action = models.CharField(max_length=12)   # switch|back|denied|add|remove
+    ip = models.CharField(max_length=45, blank=True, default="")
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-at"]
+
+
+class SupportMessage(models.Model):
+    """One message in a support thread (SupportTicket). sender user|owner."""
+    SENDERS = [("user", "user"), ("owner", "owner")]
+    KINDS = [("", "text"), ("photo", "photo"), ("voice", "voice")]
+    ticket = models.ForeignKey(SupportTicket, on_delete=models.CASCADE,
+                               related_name="messages")
+    sender = models.CharField(max_length=8, choices=SENDERS, default="user")
+    author = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                               related_name="+")
+    text = models.TextField(blank=True, default="")
+    attachment = models.FileField(upload_to="support/msg/%Y/%m/", null=True, blank=True)
+    attachment_kind = models.CharField(max_length=8, choices=KINDS, blank=True, default="")
+    duration_ms = models.IntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+# ---- /halaladz ----

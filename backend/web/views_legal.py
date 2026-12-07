@@ -153,12 +153,28 @@ def app_ads_extra_lines():
     return out[:20]
 
 
+# owner 24 Nov: HalalAdz on the public website. lifeassisto.com/ads.txt had no
+# other lines (404 before), so this is the whole file.
+ADS_TXT_LINES = ("halaladz.com, pub-12, DIRECT",)
+
+
+def ads_txt(request):
+    resp = HttpResponse("\n".join(ADS_TXT_LINES) + "\n", content_type="text/plain; charset=utf-8")
+    resp["Cache-Control"] = "public, max-age=600"
+    return resp
+
+
+# owner 7 Dec: HalalAdz in-app ads — always listed, on its own row.
+APP_ADS_FIXED_LINES = ("halaladz.com, pub-6, DIRECT",)
+
+
 def app_ads_txt(request):
     """lifeassisto.com/app-ads.txt (nginx proxies every path to Django).
-    text/plain, short cache. No publisher id stored -> 404 (not an empty
-    file), so AdMob reports "not found" instead of a silently empty list."""
+    text/plain, short cache. The AdMob line (publisher id from Owner Admin),
+    the owner's mediation lines, then the fixed partner lines (HalalAdz).
+    No AdMob id stored -> 404, as before."""
     pub = admob_publisher_id()
-    if not pub:
+    if not pub:   # admobump: no id stored -> 404 (AdMob reports "not found")
         resp = HttpResponseNotFound("app-ads.txt: AdMob publisher ID not configured\n",
                                     content_type="text/plain; charset=utf-8")
         resp["Cache-Control"] = "no-store"
@@ -170,6 +186,7 @@ def app_ads_txt(request):
     extra = app_ads_extra_lines()
     if extra:
         body += "# mediation partners (AdMob bidding)\n" + "\n".join(extra) + "\n"
+    body += "\n".join(APP_ADS_FIXED_LINES) + "\n"
     resp = HttpResponse(body, content_type="text/plain; charset=utf-8")
     # short: a publisher id changed in Owner Admin shows within 10 minutes
     resp["Cache-Control"] = "public, max-age=600"
@@ -188,16 +205,20 @@ def sitemap_xml(request):
     rows = []
     from .views_site3 import sitemap_extra   # sitev3: only once v3 is live
     from .blog import sitemap_paths as blog_paths   # seoblog: published posts only
+    from .blog import sitemap_lastmod
+    from .seo import SITE_LASTMOD
+    mods = sitemap_lastmod()   # seolive: every URL carries <lastmod>
     for p in SITEMAP_PATHS + sitemap_extra() + blog_paths():
         bn = site + p
         en = site + p + "?lang=en"
+        mod = mods[p].isoformat() if p in mods else SITE_LASTMOD
         for loc in (bn, en):
             rows.append(
-                "  <url><loc>%s</loc>"
+                "  <url><loc>%s</loc><lastmod>%s</lastmod>"
                 "<xhtml:link rel=\"alternate\" hreflang=\"bn\" href=\"%s\"/>"
                 "<xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"%s\"/>"
                 "<xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\"/></url>"
-                % (loc.replace("&", "&amp;"), bn, en.replace("&", "&amp;"), bn))
+                % (loc.replace("&", "&amp;"), mod, bn, en.replace("&", "&amp;"), bn))
     body = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

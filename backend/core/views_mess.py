@@ -200,7 +200,8 @@ def compute_month(mess, start, end, until=None):
                 "members": (e.data or {}).get("members") or []}
                for e in ent if e.kind == "charge"]
     deposits = [{"member": e.member_id, "amount": e.amount} for e in ent if e.kind == "deposit"]
-    s = M.settle(members, meals, bazar, charges, deposits, _carry_in(mess, start))
+    s = M.settle(members, meals, bazar, charges, deposits, _carry_in(mess, start),
+                 period=(start, end))
     s["counted_until"] = last.isoformat() if last >= start else None
     for r in s["members"]:
         for k in ("meal_cost", "service", "deposits", "carry_in"):
@@ -653,12 +654,34 @@ class MessMealsOffView(APIView):
         return _set_meal_days(request, mess, mm, who, list(M.days(a, b)), data, lang)
 
 
+def _saved_at(request):
+    """The phone's saved-at time of an OFFLINE-queued write (aware ->
+    Dhaka local), or None. Only sent by the outbox (with a client_id)."""
+    d = request.data or {}
+    if not d.get("client_id") or not d.get("saved_at"):
+        return None
+    from django.utils.dateparse import parse_datetime
+    try:
+        t = parse_datetime(str(d.get("saved_at"))[:40])
+    except (TypeError, ValueError):
+        return None
+    if t is None or timezone.is_naive(t):
+        return None
+    return timezone.localtime(t)
+
+
 def _set_meal_days(request, mess, mm, who, day_list, data, lang):
     staff = _is_staff(mm)
     now = _now_local()
+    saved = _saved_at(request)
+    late_ok = False
     for day in day_list:
         if _closed_key(mess, day) is not None:
             return _locked(lang)
+        if not staff and not M.can_member_edit_day(day, now, mess.cutoff_hour) \
+                and M.offline_saved_ok(day, saved, now, mess.cutoff_hour):
+            late_ok = True      # saved offline before the cut-off (gap-money)
+            continue
         if not staff and not M.can_member_edit_day(day, now, mess.cutoff_hour):
             return _err(lang, "cutoff",
                         "সময় শেষ — এই দিনের মিল আগের দিন %s:০০-এর মধ্যে বদলাতে হয়। ম্যানেজারকে বলুন।"
@@ -683,10 +706,14 @@ def _set_meal_days(request, mess, mm, who, day_list, data, lang):
                 row.updated_by = request.user
                 row.save(update_fields=["data", "updated_by", "updated_at"])
             changed += 1
-            if who.id != mm.id or before:
+            if who.id != mm.id or before or late_ok:
+                after = {"date": day.isoformat(), "member_id": who.id, **data}
+                if late_ok:
+                    # trust: everyone sees it arrived after the cut-off
+                    after["offline_saved_at"] = saved.isoformat()
                 _log(mess, request.user, "meal.set", entry_id=row.id,
                      before={"date": day.isoformat(), "member_id": who.id, **before},
-                     after={"date": day.isoformat(), "member_id": who.id, **data})
+                     after=after)
     return Response({"ok": True, "changed": changed, "days": len(day_list)})
 
 
@@ -916,6 +943,7 @@ class MessRemindView(APIView):
                         "Close a month first, then you can send due reminders.", 409)
         target = (request.data or {}).get("member_id")
         by_id = {m.id: m for m in _member_rows(mess)}
+        paid = paid_since_close(mess, mon)
         sent = 0
         for r in mon.summary.get("members", []):
             if r.get("state") != "will_pay" or (target and r["id"] != target):
@@ -923,14 +951,29 @@ class MessRemindView(APIView):
             m = by_id.get(r["id"])
             if m is None or m.user is None:
                 continue
+            # gap-money: money given to the manager AFTER the close first
+            # clears the old due — never remind someone who already paid.
+            left = int(r.get("due") or 0) - paid.get(r["id"], 0)
+            if left <= 0:
+                continue
+            shown = fmt_poisha(left)
             _push(m.user, "%s: বকেয়া মনে করিয়ে দেওয়া" % mess.name, "%s: due reminder" % mess.name,
                   "%s মাসের বকেয়া %s। ম্যানেজারকে দিন।" % (M.to_bn_digits(mon.key),
-                                                          M.to_bn_digits(r.get("due_display", ""))),
-                  "Your %s due is %s. Please pay the manager." % (mon.key, r.get("due_display", "")),
+                                                          M.to_bn_digits(shown)),
+                  "Your %s due is %s. Please pay the manager." % (mon.key, shown),
                   mess)
             sent += 1
         _log(mess, request.user, "due.remind", after={"month": mon.key, "sent": sent})
         return Response({"ok": True, "sent": sent})
+
+
+def paid_since_close(mess, mon):
+    """{member_id: poisha} deposited after the closed month `mon` ended."""
+    out = {}
+    for mid, amt in MessEntry.objects.filter(mess=mess, kind="deposit", deleted=False,
+                                             date__gt=mon.end).values_list("member_id", "amount"):
+        out[mid] = out.get(mid, 0) + int(amt or 0)
+    return out
 
 
 class MessHistoryView(APIView):
@@ -977,48 +1020,84 @@ class MessReportView(APIView):
         # NB: not `?format=` — DRF reserves it for renderer negotiation (404)
         if request.query_params.get("pdf") != "1":
             return Response({"month": key, "text": text})
-        pdf = _pdf(mess, key, s, lang)
+        pdf = _pdf(mess, key, s, lang, closed=mon is not None)
         resp = HttpResponse(pdf, content_type="application/pdf")
         resp["Content-Disposition"] = 'attachment; filename="mess-%s.pdf"' % key
         return resp
 
 
-def _pdf(mess, key, s, lang):
-    from reportlab.lib.pagesizes import A4
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.pdfgen import canvas
-    font = "Helvetica"
-    try:
-        from .views import _NOTO_BN_TTF
-        if "NotoBn" not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont("NotoBn", _NOTO_BN_TTF))
-        font = "NotoBn"
-    except Exception:  # noqa: BLE001 — Latin fallback, never a 500
-        font = "Helvetica"
-    if font == "Helvetica":
-        lang = "en"
-    lines = M.report_text(mess.name, key, s, lang).split("\n")
-    buf = io.BytesIO()
-    c = canvas.Canvas(buf, pagesize=A4)
-    c.setTitle("%s %s" % (mess.name, key))
-    c.setAuthor("Assisto")
-    w, h = A4
-    y = h - 60
-    c.setFont(font, 16)
-    c.drawString(48, y, lines[0][:90])
-    c.setFont(font, 11)
-    y -= 28
-    for ln in lines[1:]:
-        if y < 60:
-            c.showPage()
-            c.setFont(font, 11)
-            y = h - 60
-        c.drawString(48, y, ln[:110])
-        y -= 18
-    c.showPage()
-    c.save()
-    return buf.getvalue()
+def _pdf(mess, key, s, lang, closed=False):
+    """gap-money: the month report PDF through pdf_bn (HarfBuzz-shaped Bangla,
+    lakh grouping, Bangla digits) as a real table — the old raw reportlab
+    drawString broke every Bangla conjunct and vowel sign (মি, ক্ষ, ে)."""
+    from decimal import Decimal
+
+    from . import pdf_bn as P
+    bn = lang != "en"
+    lg = "bn" if bn else "en"
+
+    def tk(p):
+        return P.taka(Decimal(int(round(p or 0))) / Decimal(100), lg)
+
+    def L(b, e):
+        return b if bn else e
+
+    d = P.Doc("%s %s" % (mess.name, key), lg)
+    d.title(L("%s — %s মাসের হিসাব", "%s — %s month report") % (mess.name, P.digits(key, lg)))
+    if mess.address:
+        d.meta(mess.address)
+    if closed:
+        d.meta(L("মাস বন্ধ — এই হিসাব আর বদলাবে না।", "Month closed — these numbers are final."))
+    elif s.get("counted_until"):
+        d.meta(L("চলতি মাস — %s পর্যন্ত গোনা", "Open month — counted until %s")
+               % P.digits(s["counted_until"], lg))
+    d.heading(L("মোট হিসাব", "Totals"))
+    d.row(L("মোট বাজার", "Total bazar"), tk(s.get("bazar_total")))
+    d.row(L("মোট মিল", "Total meals"), P.digits(M.fmt_meals(s.get("meals_total_milli") or 0), lg))
+    d.row(L("মিল রেট (বাজার ÷ মিল)", "Meal rate (bazar ÷ meals)"), tk(s.get("meal_rate") or 0))
+    d.row(L("সার্ভিস চার্জ (মিল রেটের বাইরে)", "Service charges (not in the meal rate)"),
+          tk(s.get("charges_total")))
+    d.row(L("মোট জমা", "Total deposits"), tk(s.get("deposits_total")))
+    rows = s.get("members") or []
+    carry = any(int(r.get("carry_in") or 0) for r in rows)
+    head = [L("সদস্য", "Member"), L("মিল", "Meals"), L("মিলের খরচ", "Meal cost"),
+            L("সার্ভিস", "Service"), L("জমা", "Deposits")]
+    widths = [0.22, 0.10, 0.15, 0.14, 0.14]
+    if carry:
+        head.append(L("আগের মাস", "Last month"))
+        widths.append(0.12)
+    head.append(L("ফল", "Result"))
+    widths.append(1.0 - sum(widths))
+    body = []
+    for r in rows:
+        due = int(r.get("due") or 0)
+        if due > 0:
+            res = L("দেবেন %s", "Will pay %s") % tk(due)
+        elif due < 0:
+            res = L("ফেরত পাবেন %s", "Gets back %s") % tk(-due)
+        else:
+            res = L("হিসাব সমান", "All clear")
+        line = [r.get("name") or "", P.digits(M.fmt_meals(r.get("meals_milli") or 0), lg),
+                tk(r.get("meal_cost")), tk(r.get("service")), tk(r.get("deposits"))]
+        if carry:
+            # carry_in + = credit from last month, − = still owed
+            line.append(tk(r.get("carry_in")))
+        line.append(res)
+        body.append(line)
+    d.heading(L("প্রত্যেকের হিসাব", "Each member"))
+    d.table(head, body, widths, align=["left"] + ["right"] * (len(head) - 1))
+    d.meta(L("হিসাব: মিল × মিল রেট + সার্ভিস চার্জ − জমা − আগের মাসের জমা = দেবেন / ফেরত পাবেন।",
+             "Formula: meals × meal rate + service charges − deposits − last month's credit "
+             "= will pay / gets back."))
+    d.meta(L("সার্ভিস বিল (Wi-Fi, খালা, ভাড়া…) ভাগ হয় মেসে থাকা দিনের হিসাবে: মাসের মাঝে এলে বা "
+             "চলে গেলে শুধু থাকা দিনগুলোর ভাগ; ভাড়া সিটের ভাগ × দিন।",
+             "Service bills (Wi-Fi, khala, rent…) are shared by days in the mess: joining or leaving "
+             "mid-month pays only for the days present; rent by seat share × days."))
+    if s.get("reconciles"):
+        d.meta(L("মিলের খরচ মিলিয়ে ঠিক মোট বাজার, সার্ভিসের ভাগ মিলিয়ে ঠিক মোট বিল — এক পয়সাও এদিক-ওদিক নেই।",
+                 "Meal costs add up exactly to the bazar and service shares exactly to the bills — "
+                 "not one poisha off."))
+    return d.pdf()
 
 
 class MessCloseMessView(APIView):

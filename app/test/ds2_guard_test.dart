@@ -191,7 +191,7 @@ void main() {
     // SHRINKING baseline (lead 10 Nov): the allow-list may only get smaller.
     // A new file or a higher total needs these ceilings raised in review —
     // lower them whenever a file is migrated (owner_actions/design/ds2_mark.py).
-    const maxFiles = 649, maxTextStyle = 2678, maxColor = 215;
+    const maxFiles = 429, maxTextStyle = 1691, maxColor = 212; // design3-b06
     final files = {...ts.keys, ...cs.keys}.length;
     final sumT = ts.values.fold<int>(0, (a, b) => a + b);
     final sumC = cs.values.fold<int>(0, (a, b) => a + b);
@@ -213,7 +213,6 @@ void main() {
       'lib/messaging/media/media_bubble.dart', // view-once preview blur (static)
       'lib/messaging/media/album_viewer.dart',
       'lib/messaging/media/photo_album_view.dart',
-      'lib/screens/voice_assistant_screen.dart',
       'lib/voice/va_onboarding_step.dart',
     };
     final rx = RegExp(r'\bBackdropFilter\(|ImageFilter\.blur\(|\bShaderMask\(|\.saveLayer\(');

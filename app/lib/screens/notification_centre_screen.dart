@@ -1,6 +1,9 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state.dart';
@@ -15,6 +18,8 @@ import '../widgets/notif_models.dart';
 import '../widgets/notif_reminder_card.dart';
 import '../widgets/notif_feed_card.dart';
 import '../push/push_payload.dart' show PushRouting;
+import '../halaladz/halaladz_api.dart' show hzSafeUri; // halaladz
+import '../halaladz/halaladz_support_screen.dart'; // halaladz
 
 /// NOTIFICATION CENTRE — the bell screen (per owner).
 ///
@@ -134,6 +139,8 @@ class _NotificationCentreScreenState extends State<NotificationCentreScreen>
         title: Text(t.notifCentreTitle),
         bottom: TabBar(
           controller: _tabs,
+          isScrollable: true, // design3: full labels at 2.0x, never cut
+          tabAlignment: TabAlignment.start,
           tabs: [
             Tab(child: _TabLabel(t.notifTabReminders, _badges[0])),
             Tab(child: _TabLabel(t.notifTabNotifications, _badges[1])),
@@ -171,12 +178,8 @@ class _TabLabel extends StatelessWidget {
       builder: (_, n, __) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Flexible(
-            child: Text(text,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.ellipsis),
-          ),
+          // design3 (2.0x): the tab bar scrolls, so the full name shows
+          Text(text, softWrap: false),
           if (n > 0) ...[
             const SizedBox(width: Gap.xs),
             Badge(
@@ -571,6 +574,24 @@ class _FeedTabState extends State<_FeedTab>
           await _api.notifSeen(e.id);
         } catch (_) {/* best-effort: keep optimistic state */}
       }
+    }
+    // halaladz: a HalalAdz notice opens its safe https page; a support
+    // reply opens the HalalAdz support chat.
+    if (e.route == 'halaladz_url') {
+      final u = hzSafeUri(e.url);
+      if (u != null) {
+        // best-effort: no browser on the phone -> nothing to open
+        unawaited(launchUrl(u, mode: LaunchMode.externalApplication)
+            .then((_) {}, onError: (_) {})); // best-effort: see above
+      }
+      return;
+    }
+    if (e.route == 'halaladz_support') {
+      if (mounted) {
+        Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const HalalAdzSupportScreen()));
+      }
+      return;
     }
     // dl1: backend routes (e.g. account/delete) map to ChatNav keys.
     if (mounted) {

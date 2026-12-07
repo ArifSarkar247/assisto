@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../widgets/skeleton.dart' show SkeletonList;
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -29,6 +30,7 @@ import 'battery_guidance_screen.dart';
 import '../train/journey_transit.dart';
 import '../widgets/journey_mode_section.dart';
 import 'train/journey_train_pick_screen.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
 import '../maps/address_resolver.dart'; // mapscost
 import '../maps/maps_sdk.dart'; // mapscost
 import '../maps/maps_api.dart'; // jsearch
@@ -90,7 +92,8 @@ class JourneyStartScreen extends StatefulWidget {
   State<JourneyStartScreen> createState() => _JourneyStartScreenState();
 }
 
-class _JourneyStartScreenState extends State<JourneyStartScreen> {
+class _JourneyStartScreenState extends State<JourneyStartScreen>
+    with AdBlockedState<JourneyStartScreen> {
   List<Map<String, dynamic>> _places = [];
   List<Map<String, dynamic>> _watchers = [];
   final Set<int> _selectedWatchers = {};
@@ -112,6 +115,12 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
   final _plate = TextEditingController();
   Uint8List? _platePhoto; // sjstart2: optional, sent to watchers after start
   bool _suggestOn = true; // sjstart2: "Going to Office?" suggestions
+  // gap-safejourney: usual trips for right now, offered on this screen too
+  List<JourneySuggestion> _usual = const [];
+  bool _usualClosed = false;
+  // gap-safejourney: "pick at least one" turns red only after Start was
+  // pressed without anyone — not before the user has done anything
+  bool _askedWatcher = false;
   final _driverName = TextEditingController();
   final _driverPhone = TextEditingController();
   int _graceMin = 10;
@@ -209,20 +218,44 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
     } catch (_) {
       // best-effort: offline — the start form still loads below
     }
+    // speedproof: the form's reads go out TOGETHER — they used to wait for
+    // each other (places -> members -> habits -> maps/status -> map config:
+    // ~0.7 s of chained round trips in CI, several seconds on 3G).
+    final placesF = api
+        .savedPlaces()
+        .then<List<Map<String, dynamic>>?>((v) => v, onError: (Object _) => null);
+    final membersF = api.getJson('/circle/members')
+        .then<Map<String, dynamic>?>((v) => v, onError: (Object _) => null);
+    final memoryF = JourneyWatcherMemory.load().catchError((Object _) => <int>{});
+    final suggestF = JourneyHabits.enabled(); // sjstart2
+    final psModeF = placeSearchMode(api); // jsearch: never throws
+    final mapF = VehMapConfig.load(api); // never throws; empty = no map
+    final gmapsF = MapsSdk.available(); // mapscost: never throws
+    final places = await placesF; // best-effort: no saved places offline, form still works
+    if (places != null) {
+      _places = places;
+      try {
+        _places = sjgOrderPlaces(_places, await PlaceRecents.ranked()); // gap-safejourney
+      } catch (_) {} // best-effort: recents only reorder
+    }
     try {
-      _places = await api.savedPlaces();
-    } catch (_) {} // best-effort: no saved places offline, form still works
-    try {
-      final r = await api.getJson('/circle/members');
-      _watchers = journeyWatcherRows(r);
-      // sjstart2: the last watchers again (still in the circle only)
-      final again = JourneyWatcherMemory.stillThere(await JourneyWatcherMemory.load(), _watchers);
-      if (_selectedWatchers.isEmpty) _selectedWatchers.addAll(again);
+      final r = await membersF;
+      if (r != null) {
+        _watchers = journeyWatcherRows(r);
+        // sjstart2: the last watchers again (still in the circle only)
+        final again = JourneyWatcherMemory.stillThere(await memoryF, _watchers);
+        if (_selectedWatchers.isEmpty) _selectedWatchers.addAll(again);
+      }
     } catch (_) {} // best-effort: offline -> empty list shows the add-family step
-    _suggestOn = await JourneyHabits.enabled(); // sjstart2
-    _psMode = await placeSearchMode(api); // jsearch: never throws
-    _map = await VehMapConfig.load(api); // never throws; empty = no map
-    _gmaps = await MapsSdk.available(); // mapscost: never throws
+    _suggestOn = await suggestF;
+    if (_suggestOn && widget.suggest == null) {
+      try {
+        _usual = sj2UsualTrips(await JourneyHabits.trips(), DateTime.now());
+      } catch (_) {} // best-effort: a habit is only a hint
+    }
+    _psMode = await psModeF;
+    _map = await mapF;
+    _gmaps = await gmapsF;
     if (mounted) setState(() => _loading = false);
     _lastKnown();
     _applySuggestion();
@@ -230,13 +263,13 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
 
   /// sjstart2: the suggested usual trip -> destination + mode filled in;
   /// its "Start" button starts at once once the road time is known.
-  Future<void> _applySuggestion() async {
-    final s = widget.suggest;
+  Future<void> _applySuggestion([JourneySuggestion? own]) async {
+    final s = own ?? widget.suggest;
     if (s == null || !mounted) return;
     _pendingKind = s.kind;
     if (s.mode != null) setState(() => _mode = s.mode);
     _setDest(s.name, s.dLat, s.dLng);
-    if (!widget.autoStart) return;
+    if (own == null && !widget.autoStart) return;
     // the ONE road-time answer usually lands within a second or two; without
     // it _start asks for the arrival time (never a dead end)
     for (var i = 0; i < 20 && mounted && _eta == null; i++) {
@@ -355,16 +388,6 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
             )
       ];
 
-  Future<void> _search() async {
-    final got = await showPlaceSearchSheet(context, context.read<AppState>().api,
-        lat: _here?.lat,
-        lng: _here?.lng,
-        mode: _psMode,
-        saved: _savedPicks(AppLocalizations.of(context)),
-        onMap: (_map.hasTiles || _gmaps) ? _mapPoint : null);
-    if (got != null && mounted) _setDest(got.name, got.lat, got.lng, address: got.address);
-  }
-
   Future<({double lat, double lng})?> _mapPoint() =>
       Navigator.of(context).push<({double lat, double lng})>(MaterialPageRoute(
           builder: (_) => JourneyMapPickScreen(
@@ -434,7 +457,7 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
         'lng': lng,
         'theft_safe': pick.theftSafe,
       });
-      final rows = await api.savedPlaces();
+      final rows = sjgOrderPlaces(await api.savedPlaces(), await PlaceRecents.ranked());
       if (!mounted) return;
       setState(() => _places = rows);
       _snack(t.j2SavePlaceDone);
@@ -575,6 +598,7 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
       return;
     }
     if (_selectedWatchers.isEmpty) {
+      setState(() => _askedWatcher = true);
       messenger.showSnackBar(SnackBar(content: Text(t.journeyNeedWatcher)));
       return;
     }
@@ -851,6 +875,63 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
     if (got != null && mounted) _setFrom(got);
   }
 
+  /// gap-safejourney: "Going to Office?" right on the form — only before a
+  /// destination is chosen, never when the notification already filled it.
+  JourneySuggestion? _screenSuggestion() {
+    if (_usualClosed || widget.suggest != null || _dest != null) return null;
+    if (_destName.text.trim().isNotEmpty) return null;
+    return sjgScreenSuggestion(_usual, _origin);
+  }
+
+  Widget _usualCard(AppLocalizations t, ColorScheme cs, JourneySuggestion s) {
+    return Container(
+      key: const ValueKey('gsj_usual_card'),
+      padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.xs, Gap.md),
+      decoration: BoxDecoration(
+          color: cs.secondaryContainer, borderRadius: BorderRadius.circular(Radii.md)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.sm),
+            child: Icon(Icons.auto_awesome_rounded, color: cs.onSecondaryContainer),
+          ),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: Gap.sm),
+              child: Text(t.sj2SuggestTitle(s.name),
+                  style: AType.titleSmall
+                      .copyWith(fontWeight: FontWeight.w700, color: cs.onSecondaryContainer)),
+            ),
+          ),
+          IconButton(
+              key: const ValueKey('gsj_usual_close'),
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              icon: Icon(Icons.close_rounded, color: cs.onSecondaryContainer),
+              onPressed: () => setState(() => _usualClosed = true)),
+        ]),
+        Padding(
+          padding: const EdgeInsets.only(right: Gap.sm),
+          child: Text(t.sj2SuggestBody,
+              style: AType.bodyMedium.copyWith(color: cs.onSecondaryContainer)),
+        ),
+        const SizedBox(height: Gap.sm),
+        FilledButton.icon(
+          key: const ValueKey('gsj_usual_go'),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(t.sj2SuggestGo),
+          onPressed: _starting
+              ? null
+              : () {
+                  setState(() => _usualClosed = true);
+                  unawaited(_applySuggestion(s));
+                },
+        ),
+      ]),
+    );
+  }
+
   Widget _fromRow(AppLocalizations t, ColorScheme cs) {
     final p = _fromPick;
     final here = p == null;
@@ -869,7 +950,7 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
         subtitle: Text(line,
             key: const ValueKey('sj2_from_text'),
             style: AType.bodyLarge.copyWith(fontWeight: FontWeight.w600, color: cs.onSurface)),
-        trailing: Text(t.sj2FromChange, style: TextStyle(color: cs.primary)),
+        trailing: Text(t.sj2FromChange, style: AType.bodyMedium.copyWith(color: cs.primary)),
         onTap: _pickFrom,
       ),
     );
@@ -965,7 +1046,7 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
     if (_loading) {
       return Scaffold(
           appBar: AppBar(title: Text(t.journeyStartTitle)),
-          body: const Center(child: CircularProgressIndicator()));
+          body: const SkeletonList());
     }
     final d = _distM;
     final rough = d == null ? null : jRoughMinutes(d, _mode);
@@ -1015,6 +1096,10 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
                       style: AType.bodyMedium.copyWith(color: cs.onSecondaryContainer))),
             ]),
           ),
+        ],
+        if (_screenSuggestion() case final s?) ...[
+          const SizedBox(height: Gap.sm),
+          _usualCard(t, cs, s),
         ],
         const SizedBox(height: Gap.md),
         _fromRow(t, cs), // sjstart2 (owner V2 START 1)
@@ -1104,12 +1189,8 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
               icon: const Icon(Icons.link_rounded),
               label: Text(t.j2PasteLink),
               onPressed: _pasteLink),
-          if (_psMode != PlaceSearchMode.off)
-            OutlinedButton.icon(
-                key: const ValueKey('j2_search'),
-                icon: const Icon(Icons.search_rounded),
-                label: Text(t.j2Search),
-                onPressed: _search),
+          // design3 (lead 17 Nov): no separate "Find a place" button — the
+          // field above IS the place search (it did the same thing twice).
           if (_map.hasTiles || _gmaps)
             OutlinedButton.icon(
                 key: const ValueKey('j2_pick_map'),
@@ -1192,7 +1273,7 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
         // truth: no watcher = nobody can be alerted. Not a dead end: one tap
         // to add a family member, then the list reloads on return.
         if (_watchers.isEmpty) ...[
-          Text(t.journeyNoWatchers, style: TextStyle(color: DsTokens.of(context).muted)),
+          Text(t.journeyNoWatchers, style: AType.bodyMedium.copyWith(color: DsTokens.of(context).muted)),
           const SizedBox(height: Gap.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -1227,7 +1308,9 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
                   : t.sj2WatchCount(jDigits(context, _selectedWatchers.length)),
               key: const ValueKey('sj2_w_count'),
               style: AType.bodySmall.copyWith(
-                  color: _selectedWatchers.isEmpty ? cs.error : cs.onSurfaceVariant)),
+                  color: _selectedWatchers.isEmpty && _askedWatcher
+                      ? cs.error
+                      : cs.onSurfaceVariant)),
         ],
         Text(t.j2NoAppPeople,
             style: AType.bodySmall.copyWith(color: DsTokens.of(context).muted)),
@@ -1376,19 +1459,13 @@ class _JourneyStartScreenState extends State<JourneyStartScreen> {
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,
-          child: FilledButton.icon(
-            key: const ValueKey('j100_start'),
-            style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: Gap.lg)),
-            onPressed: _starting ? null : _start,
-            icon: _starting
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.navigation_rounded),
-            label: Text(t.journeyStartButton,
-                style: AType.titleLarge),
+          // design3: Start = the one glowing DS button (key on the inner button)
+          child: DsButton(
+            buttonKey: const ValueKey('j100_start'),
+            onPressed: _start,
+            busy: _starting,
+            icon: Icons.navigation_rounded,
+            label: t.journeyStartButton,
           ),
         ),
       ]),

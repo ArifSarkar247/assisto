@@ -17,10 +17,13 @@ import '../widgets/app_sheet.dart' show withNavBarInset;
 import '../widgets/notif_models.dart' show notifLocalizeDigits;
 import '../widgets/permission_reason.dart';
 import '../widgets/sos_ladder_card.dart';
+import '../widgets/sos_a11y.dart';
 import 'sos_api.dart';
 import 'sos_recorder.dart';
+import 'sos_retry.dart'; // gap-sos
 import 'sos_sms.dart';
 import 'sos_widgets.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
 
 /// fcsos — Family Care v3 SCREEN 2: the SOS SENDER.
 ///
@@ -53,7 +56,15 @@ class SosSenderScreen extends StatefulWidget {
     this.debugPhase,
     this.debugRecipients = 0,
     this.debugRecState,
+    this.startSent = false,
+    this.startRecipients = 0,
   });
+
+  /// gap-sos: the SOS already went out from another surface (the Emergency
+  /// hub's hold button) — open straight on the SENT page (who is going, live
+  /// location, 30 s sound, "Sent by mistake"); nothing is sent again.
+  final bool startSent;
+  final int startRecipients;
 
   final String source;
   final int? familyId;
@@ -92,10 +103,13 @@ class SosSenderScreen extends StatefulWidget {
 
 enum SosPhase { countdown, sending, sent, offline }
 
-class _SosSenderScreenState extends State<SosSenderScreen> {
+class _SosSenderScreenState extends State<SosSenderScreen>
+    with AdBlockedState<SosSenderScreen> {
   SosPhase _phase = SosPhase.countdown;
-  late int _left = widget.countdownSeconds;
-  Timer? _tick, _retry, _poll, _live, _recTick;
+  // a11ysweep: TalkBack users get at least 10 s to reach Cancel
+  late final bool _sr = sosScreenReaderOn();
+  late int _left = sosCountdownSeconds(widget.countdownSeconds, screenReader: _sr);
+  Timer? _tick, _poll, _live, _recTick;
   final String _clientId = newSosClientId();
   (double, double)? _pos;
   Future<(double, double)?>? _posF;
@@ -135,10 +149,19 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
     }));
     unawaited(_loadSms());
     unawaited(_loadCountry());
-    if (_left <= 0) {
+    if (widget.startSent) {
+      _recipients = widget.startRecipients;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _afterSent());
+    } else if (_left <= 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _send());
     } else {
       HapticFeedback.heavyImpact();
+      if (_sr) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || _phase != SosPhase.countdown) return;
+          sosAnnounce(context, AppLocalizations.of(context).a11ySosTalkBackIntro(_d('$_left')));
+        });
+      }
       _tick = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         setState(() => _left--);
@@ -162,12 +185,18 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
     if (mounted) setState(() => _cc = pickEmergencyCountry(network: p.network, sim: p.sim));
   }
 
-  Future<(double, double)?> _locate() async {
+  /// [ask]: may show the Android location prompt (the first read only —
+  /// gap-sos: the 15 s live updates never re-ask a person who said no).
+  Future<(double, double)?> _locate({bool ask = true}) async {
     if (widget.locate != null) return widget.locate!();
     try {
       if (!await Geolocator.isLocationServiceEnabled()) return null;
       var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      if (perm == LocationPermission.denied && ask) {
+        // bounded: an unanswered prompt never holds the SOS
+        perm = await Geolocator.requestPermission()
+            .timeout(const Duration(seconds: 10), onTimeout: () => LocationPermission.denied);
+      }
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
         return null;
       }
@@ -208,13 +237,22 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
     if (!mounted) return;
     if (!ok) {
       setState(() => _phase = SosPhase.offline);
-      _retry?.cancel();
-      _retry = Timer.periodic(widget.retryEvery, (_) async {
-        if (await _trySend() && mounted) {
-          _retry?.cancel();
+      // gap-sos (P1): the app-wide retry owns the unsent press, so Back or
+      // leaving this screen never silently drops the SOS; only "Stop trying"
+      // does. Same press id -> the family is rung once.
+      final api = _api;
+      final source = widget.source;
+      final id = _clientId;
+      SosRetry.start(
+        clientId: id,
+        every: widget.retryEvery,
+        send: () => api.send(lat: _pos?.$1, lng: _pos?.$2, source: source, clientId: id),
+        onSent: (r) {
+          if (!mounted) return;
+          _recipients = (r['recipients'] as num?)?.toInt() ?? 0;
           _afterSent();
-        }
-      });
+        },
+      );
       return;
     }
     _afterSent();
@@ -266,7 +304,7 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
 
   Future<void> _pushLocation() async {
     if (_state != 'active') return;
-    final p = (_pos != null && _live == null) ? _pos : await _locate();
+    final p = (_pos != null && _live == null) ? _pos : await _locate(ask: false);
     if (p == null) return;
     _pos = p;
     try {
@@ -397,7 +435,7 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
   @override
   void dispose() {
     _tick?.cancel();
-    _retry?.cancel();
+    // gap-sos: an unsent SOS keeps trying after this screen closes (SosRetry)
     _poll?.cancel();
     _live?.cancel();
     _recTick?.cancel();
@@ -458,53 +496,59 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
                             height: 72,
                             child: CircularProgressIndicator(color: Colors.white, strokeWidth: 6)))
                   else
-                    Text(_d('$_left'),
-                        key: const ValueKey('fcs-countdown-number'),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                            color: Colors.white, fontSize: 96, fontWeight: FontWeight.w900, letterSpacing: -2)),
+                    SosCountdownSemantics(
+                      label: t.a11ySosSecondsLeft(_d('$_left')),
+                      child: Text(_d('$_left'),
+                          key: const ValueKey('fcs-countdown-number'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                              color: Colors.white, fontSize: 96, fontWeight: FontWeight.w900, letterSpacing: -2)),
+                    ),
                   const SizedBox(height: Gap.sm),
                   Text(t.fcsCountdownBody,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: Colors.white, fontSize: 16, height: 1.35)),
                   const SizedBox(height: Gap.xl),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 64),
-                    child: FilledButton.icon(
-                      key: const ValueKey('fcs-send-now'),
-                      style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: kSosRed,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(DsRadius.button))),
-                      onPressed: sending ? null : _send,
-                      icon: const Icon(Icons.send_rounded),
-                      // style on the Text (merges with the theme font);
-                      // ButtonStyle.textStyle would drop the app font
-                      label: Text(t.fcsSendNow,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontSize: 20, fontWeight: FontWeight.w800, color: kSosRed)),
+                  // a11ysweep: with TalkBack, Cancel comes FIRST (reading
+                  // order and on screen) so a mis-tap is undone in one swipe
+                  ..._sosButtons(_sr, [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 64),
+                      child: FilledButton.icon(
+                        key: const ValueKey('fcs-send-now'),
+                        style: FilledButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: kSosRed,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(DsRadius.button))),
+                        onPressed: sending ? null : _send,
+                        icon: const Icon(Icons.send_rounded),
+                        // style on the Text (merges with the theme font);
+                        // ButtonStyle.textStyle would drop the app font
+                        label: Text(t.fcsSendNow,
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                fontSize: 20, fontWeight: FontWeight.w800, color: kSosRed)),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: Gap.md),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 64),
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('fcs-cancel'),
-                      style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: const BorderSide(color: Colors.white, width: 2),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(DsRadius.button))),
-                      onPressed: sending ? null : _cancelCountdown,
-                      icon: const Icon(Icons.close_rounded),
-                      label: Text(t.fcsCancelMistake,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 64),
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('fcs-cancel'),
+                        style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white, width: 2),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(DsRadius.button))),
+                        onPressed: sending ? null : _cancelCountdown,
+                        icon: const Icon(Icons.close_rounded),
+                        label: Text(t.fcsCancelMistake,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                      ),
                     ),
-                  ),
+                  ]),
                 ],
               ),
             ),
@@ -512,6 +556,13 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
         ),
       ),
     );
+  }
+
+  /// [send, cancel] in the order the user should meet them.
+  static List<Widget> _sosButtons(bool screenReader, List<Widget> sendCancel) {
+    final first = screenReader ? sendCancel[1] : sendCancel[0];
+    final second = screenReader ? sendCancel[0] : sendCancel[1];
+    return [first, const SizedBox(height: Gap.md), second];
   }
 
   Widget _sent(BuildContext context) {
@@ -707,7 +758,7 @@ class _SosSenderScreenState extends State<SosSenderScreen> {
           TextButton(
             key: const ValueKey('fcs-offline-cancel'),
             onPressed: () {
-              _retry?.cancel();
+              SosRetry.stop();
               Navigator.of(context).maybePop();
             },
             child: Text(t.fcsStopTrying),

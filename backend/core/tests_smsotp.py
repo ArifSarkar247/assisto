@@ -593,7 +593,7 @@ class EmailOtpTests(APITestCase):
         self.assertIn("assistoaiagent@gmail.com", msg["From"])
         body = mail_text(msg)
         self.assertIn(CODE, body)
-        self.assertIn("AXON Dynamic", body)
+        self.assertIn("Axon Dynamics", body)
         self.assertNotIn("Rahim", body)                      # no personal names
         self.assertNotIn("<img", body)
         self.assertNotIn("http", body)                       # no links / tracking
@@ -663,7 +663,11 @@ class EmailOtpTests(APITestCase):
             self.assertEqual(r.status_code, known.status_code)
             self.assertEqual(r.data["message"], known.data["message"])
             self.assertEqual(set(r.data), set(known.data))
-        self.assertEqual(len(FakeSMTP.sent), 1)               # only the real one
+        # only the real one gets a code; signup-otp: the typed unknown
+        # address gets the "no account yet" note (no code)
+        self.assertEqual(len([m for m in FakeSMTP.sent
+                              if m["To"] != "nobody@example.com"]), 1)
+        self.assertLessEqual(len(FakeSMTP.sent), 2)
         self.assertTrue(nomail_user.pk)
 
     def test_signup_by_email_refused(self, _g):
@@ -808,7 +812,7 @@ class EmailOtpTests(APITestCase):
         for b in (b_bn, b_en):
             self.assertIn("Your Assisto verification code", b)
             self.assertIn("যাচাই কোড", b)
-            self.assertIn("AXON Dynamic", b)
+            self.assertIn("Axon Dynamics", b)
 
 
 # ======================================================================= secrets

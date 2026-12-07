@@ -33,6 +33,7 @@ import 'safe_journey/sj_during_panel.dart'; // sjduring
 import 'safe_journey/sj_danger_audio.dart' show sjRecordDangerClip; // sjproof
 import 'journey_sos_screen.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
 
 /// journey100 — the LIVE journey screen.
 ///
@@ -58,7 +59,7 @@ class JourneyLiveScreen extends StatefulWidget {
 }
 
 class _JourneyLiveScreenState extends State<JourneyLiveScreen>
-    with WidgetsBindingObserver {
+    with AdBlockedState<JourneyLiveScreen>, WidgetsBindingObserver {
   late final JourneyTracker _tr = widget.tracker ?? JourneyTracker.I;
   Map<String, dynamic> _journey = {};
   bool _asked = false; // "Are you OK?" showing
@@ -770,6 +771,11 @@ class _JourneyLiveScreenState extends State<JourneyLiveScreen>
             const SizedBox(height: Gap.xs),
             Text(t.journeyToward(dest), style: AType.bodyMedium),
           ],
+          // gap-safejourney: WHO is watching this trip (the names from My
+          // Circle) — reassurance the family really sees it
+          if (sjWatcherNames(_journey) case final names?)
+            Text(t.cgaSeenBy(names),
+                key: const ValueKey('gsj_seen_by'), style: AType.bodyMedium),
           if (eta != null)
             Text(
                 _share
@@ -840,6 +846,7 @@ class _JourneyLiveScreenState extends State<JourneyLiveScreen>
           SjDuringPanel(
             journeyId: widget.journeyId,
             poll: !_underTestPoll,
+            showDistance: _toGo(s) == null, // gap-safejourney: one km number
             onDanger: _openSos,
             onArrived: (keep) async {
               // danger PIN: the same Arrived here; the location service goes
@@ -865,7 +872,7 @@ class _JourneyLiveScreenState extends State<JourneyLiveScreen>
           _bgCard(t),
         ],
         const SizedBox(height: Gap.lg),
-        SosButton(label: t.emergencySosButton, onPressed: _openSos),
+        SosButton(label: t.sosgapSosButtonLine, onPressed: _openSos),
         const SizedBox(height: Gap.lg),
         // sjlive: a "share for a while" has no destination to arrive at
         if (!_share)
@@ -902,7 +909,8 @@ class _JourneyLiveScreenState extends State<JourneyLiveScreen>
           first: OutlinedButton.icon(
               key: const ValueKey('j100_sms_any'),
               icon: const Icon(Icons.sms_rounded),
-              label: Text(t.j100SendSms),
+              // design3: short label so the pair stays one line at 1.0–1.3
+              label: Text(t.d3SendSmsShort),
               onPressed: _sms),
           second: OutlinedButton.icon(
               key: const ValueKey('j100_stop'),
@@ -919,4 +927,15 @@ class _JourneyLiveScreenState extends State<JourneyLiveScreen>
       ]),
     );
   }
+}
+
+
+/// gap-safejourney: "Mother, Dad" from the server's watcher_names (null when
+/// none — an older server, or nobody chosen).
+String? sjWatcherNames(Map<String, dynamic> j) {
+  final l = [
+    for (final n in (j['watcher_names'] as List? ?? const []))
+      if ('$n'.trim().isNotEmpty) '$n'.trim()
+  ];
+  return l.isEmpty ? null : l.join(', ');
 }

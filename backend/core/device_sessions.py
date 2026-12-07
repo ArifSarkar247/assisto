@@ -116,6 +116,12 @@ def lookup(key):
     if s is None:
         return None
     now = timezone.now()
+    # hzteam: a managed (account-switch) session lives TTL only.
+    if s.platform == "managed":
+        from . import managed_profiles as MP
+        if MP.expired(s, now):
+            revoke(s, reason="managed_expired")
+            return None
     if now - s.last_seen_at > TOUCH_EVERY:
         DeviceSession.objects.filter(pk=s.pk).update(last_seen_at=now)
         s.last_seen_at = now
