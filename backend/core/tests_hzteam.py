@@ -325,7 +325,9 @@ class HelpBotTests(TestCase):
             B.process(q.id)          # a second run never replies twice
         self.assertTrue(seen["url"].endswith("/v1/integrations/assisto/support-answer"))
         self.assertEqual(set(seen["body"]), {"question", "lang", "community_id",
-                                             "message_id", "addressed", "asker_ref"})
+                                             "message_id", "addressed", "asker_ref",
+                                             "test"})
+        self.assertIs(seen["body"]["test"], False)          # a real member
         self.assertEqual(seen["body"]["lang"], "auto")
         self.assertTrue(seen["body"]["addressed"])
         ref = seen["body"]["asker_ref"]
@@ -346,22 +348,38 @@ class HelpBotTests(TestCase):
         def fake(url, raw, headers, timeout=8):
             seen.update(body=json.loads(raw))
             return 200, {"status": "answered", "answer": "Dear publisher,\nYes.",
-                         "question_id": 9}
+                         "question_id": 9, "test": seen["body"]["test"]}
 
         with mock.patch.object(HZ, "_post", side_effect=fake):
             B.ask("prep-1", "Is joining free?", community_id=2, asker_id=5, test=True)
-        self.assertEqual(seen["body"]["message_id"], "test-prep-1")
-        self.assertEqual(seen["body"]["community_id"], "assisto-2-test")
+        self.assertIs(seen["body"]["test"], True)        # HalalAdz's own flag
+        self.assertEqual(seen["body"]["message_id"], "prep-1")
+        self.assertEqual(seen["body"]["community_id"], "assisto-2")
         self.assertNotIn("asker_ref", seen["body"])
-        self.assertNotIn("test", seen["body"])          # field unknown yet: not sent
-        with override_settings(HALALADZ_TEST_FIELD="is_test"), \
-                mock.patch.object(HZ, "_post", side_effect=fake):
-            B.ask("prep-2", "Is joining free?", community_id=2, test=True)
-        self.assertIs(seen["body"]["is_test"], True)
-        with mock.patch.object(HZ, "_post", side_effect=fake):   # members: unmarked
+        with mock.patch.object(HZ, "_post", side_effect=fake):   # members: false
             B.ask("asq_7", "Is joining free?", community_id=2, asker_id=5)
-        self.assertEqual(seen["body"]["message_id"], "asq_7")
-        self.assertNotIn("is_test", seen["body"])
+        self.assertIs(seen["body"]["test"], False)
+        self.assertIn("asker_ref", seen["body"])
+
+    def test_owner_and_team_questions_in_the_group_are_tests(self):
+        seen = []
+
+        def fake(url, raw, headers, timeout=8):
+            seen.append(json.loads(raw)["test"])
+            return 200, {"status": "answered", "answer": "Dear publisher,\nYes.",
+                         "question_id": 9, "test": seen[-1]}
+
+        o = HZ.official()
+        self.assertFalse(B.is_team(o, self.asker))
+        with mock.patch.object(HZ, "_post", side_effect=fake):
+            self._post("Is joining HalalAdz free?")
+        self.assertEqual(seen, [False])                  # a real member
+        self.asker.is_staff = True
+        self.asker.save(update_fields=["is_staff"])
+        self.assertTrue(B.is_team(o, self.asker))
+        with mock.patch.object(HZ, "_post", side_effect=fake):
+            self._post("When do payments come?")
+        self.assertEqual(seen, [False, True])
 
     def test_escalated_note_then_team_answer_by_poll(self):
         with mock.patch.object(HZ, "_post", return_value=(200, {

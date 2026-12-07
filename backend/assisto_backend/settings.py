@@ -128,10 +128,6 @@ HALALADZ_API_BASE = os.getenv("HALALADZ_API_BASE", "https://api.halaladz.com")
 # hzteam: SEPARATE secret for the support-answer API (HalalAdz Help bot);
 # the bot stays OFF while it is empty. Set with bin/set-secret.
 HALALADZ_SUPPORT_SECRET = os.getenv("HALALADZ_SUPPORT_SECRET", "")
-# The support-answer API's field that marks a TEST / preparation question (not
-# from a real member). Empty until HalalAdz names it; test questions are then
-# marked only by the "test-" message_id and the "-test" community_id.
-HALALADZ_TEST_FIELD = os.getenv("HALALADZ_TEST_FIELD", "")
 # ---- /halaladz ----
 
 # Relay bandwidth budget the bandwidth alert compares against (bytes/s;
