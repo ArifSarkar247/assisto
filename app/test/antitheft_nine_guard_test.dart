@@ -123,4 +123,11 @@ void main() {
     expect(b, contains('ses0 = configure(false)'));
     expect(c, contains('lastStep = "config_failed"'));
   });
+
+  test('front camera = package feature OR the camera service has one', () {
+    final c = _read('IntruderCamera.kt');
+    final b = _after(c, 'fun hasFrontCamera(ctx: Context): Boolean {', 600);
+    expect(b, contains('FEATURE_CAMERA_FRONT) ||'));
+    expect(b, contains('frontId(it) != null'));
+  });
 }

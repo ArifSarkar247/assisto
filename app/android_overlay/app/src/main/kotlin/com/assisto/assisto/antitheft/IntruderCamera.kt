@@ -47,10 +47,24 @@ object IntruderCamera {
      *  "ok" or why it stopped; never personal data. */
     @Volatile var lastStep = ""
 
-    fun hasFrontCamera(ctx: Context): Boolean = try {
-        ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
-    } catch (_: Throwable) {
-        false
+    @Volatile private var frontCached: Boolean? = null
+
+    /** antitheft-nine (found on the Android 8 emulator): the package manager's
+     *  FEATURE_CAMERA_FRONT flag can be false although the camera service has
+     *  a front camera (old / budget ROMs too). Then the thief photo was never
+     *  even tried AND the settings screen said "no front camera". Ask the
+     *  camera service as well (once, cached). */
+    fun hasFrontCamera(ctx: Context): Boolean {
+        frontCached?.let { return it }
+        val r = try {
+            ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT) ||
+                ((ctx.getSystemService(Context.CAMERA_SERVICE) as? CameraManager)
+                    ?.let { frontId(it) != null } ?: false)
+        } catch (_: Throwable) {
+            false
+        }
+        if (r) frontCached = true // a "no" is asked again next time (service may be late)
+        return r
     }
 
     fun hasPermission(ctx: Context): Boolean = try {
