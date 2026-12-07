@@ -125,6 +125,9 @@ MAP_TILE_MAX_ZOOM = int(os.getenv("MAP_TILE_MAX_ZOOM", "19"))
 # = the whole HalalAdz link + notify + support feature is OFF (503/disabled).
 HALALADZ_SHARED_SECRET = os.getenv("HALALADZ_SHARED_SECRET", "")
 HALALADZ_API_BASE = os.getenv("HALALADZ_API_BASE", "https://api.halaladz.com")
+# hzteam: SEPARATE secret for the support-answer API (HalalAdz Help bot);
+# the bot stays OFF while it is empty. Set with bin/set-secret.
+HALALADZ_SUPPORT_SECRET = os.getenv("HALALADZ_SUPPORT_SECRET", "")
 # ---- /halaladz ----
 
 # Relay bandwidth budget the bandwidth alert compares against (bytes/s;
@@ -314,3 +317,7 @@ PLAY_PACKAGE_NAME = os.getenv("PLAY_PACKAGE_NAME", "com.assisto.assisto")
 # train-engine (Train Tracker V2): live state `train:live:<no>` in the box's
 # existing Redis (redis-py). Empty = use the Django cache (tests / no Redis).
 TRAIN_LIVE_REDIS_URL = os.getenv("TRAIN_LIVE_REDIS_URL", "redis://127.0.0.1:6379/0")
+
+# 6 Dec: https base for shared links (/i/, /g/, QR). The old assisto.asalify.com
+# domain is retired (it now points at the old server and fails TLS).
+APP_DEEP_LINK_BASE_HTTPS = os.environ.get("APP_DEEP_LINK_BASE_HTTPS", "https://lifeassisto.com")

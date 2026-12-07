@@ -18,7 +18,7 @@ from django.utils import timezone
 from . import ai
 from .i18n import pick
 
-_UA = "AssistoWatcher/1.0 (+https://assisto.asalify.com; polite)"
+_UA = "AssistoWatcher/1.0 (+https://lifeassisto.com; polite)"
 MAX_WATCHERS = {"free": 2, "premium": 20, "family": 20, "probashi": 20,
                 "business": 50, "annual": 20, "founder": 50}
 
