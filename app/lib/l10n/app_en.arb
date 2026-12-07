@@ -55662,5 +55662,17 @@
   "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
   "@hiddenAdminUseOfficial": {
     "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  },
+  "oemStepPopupsTitle": "Let calls show on the lock screen",
+  "@oemStepPopupsTitle": {
+    "description": "calls-ring: ring checklist / battery guide step title (Xiaomi, vivo): allow lock screen + background pop-ups so a call opens full screen when Assisto is closed."
+  },
+  "oemStepPopupsXiaomi": "Open \"Other permissions\" and allow \"Show on Lock screen\" and \"Display pop-up windows while running in the background\". Without them a call only peeks at the top when Assisto is closed.",
+  "@oemStepPopupsXiaomi": {
+    "description": "calls-ring: MIUI / HyperOS step body (names as MIUI shows them)."
+  },
+  "oemStepPopupsVivo": "Open Assisto's permissions and allow \"Display on lock screen\" and \"Background pop-ups\". Without them a call only peeks at the top when Assisto is closed.",
+  "@oemStepPopupsVivo": {
+    "description": "calls-ring: vivo / iQOO step body (names as Funtouch / OriginOS show them)."
   }
 }
