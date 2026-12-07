@@ -300,19 +300,14 @@ def _with_sources(ans, js):
 def ask(message_id, question, community_id=None, asker_id=None, test=False):
     """{status, answer, question_id, layer} from HalalAdz, or None on any error,
     timeout, rate limit or switched-off API (the caller hands off).
-    test=True: a test / preparation question from the Assisto team, never a
-    real member's — marked so HalalAdz never counts it (owner 7 Dec)."""
+    test=True: asked by the owner, the HalalAdz team or our own checks, never a
+    real member — sent as "test": true, HalalAdz's own flag (spec "Test
+    questions"): answered the same, never counted, separate rate limits."""
     payload = {"question": question[:QUESTION_MAX], "lang": "auto",
                "community_id": "assisto-%s" % community_id if community_id else None,
                "message_id": str(message_id), "addressed": True,
-               "asker_ref": _asker_ref(asker_id) if asker_id else None}
-    if test:
-        payload["message_id"] = "test-" + payload["message_id"]
-        payload["community_id"] = (payload["community_id"] or "assisto") + "-test"
-        payload["asker_ref"] = None
-        field = str(getattr(settings, "HALALADZ_TEST_FIELD", "") or "")
-        if field:
-            payload[field] = True
+               "asker_ref": _asker_ref(asker_id) if asker_id and not test else None,
+               "test": bool(test)}
     raw = json.dumps({k: v for k, v in payload.items() if v is not None},
                      separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     headers = dict(_signed(raw), **{"Content-Type": "application/json"})
@@ -326,6 +321,8 @@ def ask(message_id, question, community_id=None, asker_id=None, test=False):
     st = str(js.get("status") or "")
     if st not in ("answered", "escalated", "refused", "ignored"):
         return None
+    if js.get("test") is not bool(test):
+        log.warning("hz bot: test flag echoed %r for test=%s", js.get("test"), bool(test))
     ans = js.get("answer")
     if st != "ignored" and (not isinstance(ans, str) or not ans.strip()):
         return None
@@ -385,6 +382,25 @@ def _safe_process(mid):
         connection.close()
 
 
+def is_team(o, user):
+    """True for the owner and the HalalAdz team: the official profile, its
+    (hidden) managers, community admins and Assisto staff. Their questions
+    are tests, never counted as a member's (owner 7 Dec)."""
+    from . import hidden_admins
+    from .models import Community, CommunityMember
+    if user is None:
+        return False
+    if user.is_staff or user.is_superuser:
+        return True
+    c = Community.objects.filter(pk=o.community_id).first() if o.community_id else None
+    if c is None:
+        return False
+    if user.id == c.creator_id or hidden_admins.is_hidden_manager(c, user.id):
+        return True
+    return CommunityMember.objects.filter(community=c, member=user, role="admin",
+                                          status="active").exists()
+
+
 def process(mid):
     from . import e2_keys
     from .models import CircleGroupMember, CircleMessage, HalalAdzBotQuestion
@@ -418,7 +434,7 @@ def process(mid):
     if not is_question(text):
         return _done(q, "skipped")
     got = ask("asq_%d" % x.id, text, community_id=o.community_id,
-              asker_id=x.sender_id)
+              asker_id=x.sender_id, test=is_team(o, x.sender))
     if got is not None and got["status"] == "ignored":
         return _done(q, "skipped")
     if got is not None and not _ASKS_SECRET.search(got["answer"]):
