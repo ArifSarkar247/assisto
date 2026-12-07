@@ -729,6 +729,20 @@ class CameraStreamView(WMV._OwnerBase):
         from .logic import cctv_realtest as RT
         t0 = time.monotonic()
         step = "playback" if kind in ("playback", "clip") else ("live" if kind == "live" else None)
+        metered = kind == "playback" and cam.vendor in ("imou", "ezviz")
+        if metered:
+            # imou-rt (7 Dec): recording playback is cloud video like live —
+            # the same monthly data cap applies (live: VendorLiveStartView)
+            from . import cctv_traffic as CTR
+            from .logic import cctv_traffic as TRF
+            dec = CTR.relay_decision(request.user, cam.site.owner_id, timezone.now(), lang,
+                                     site=cam.site)
+            if not dec["allow"]:
+                RT.record(cam.site, "playback", False, "relay_cap", vendor=cam.vendor,
+                          camera_id=cam.id)
+                return _err(lang, *[TRF.messages("paused_vendor", dec["pct"], x)
+                                    for x in ("bn", "en")],
+                            status=402, code="relay_cap", pct=dec["pct"])
         try:
             out = stream_for(cam, kind, SV._coerce_bool(request.data.get("hd")),
                              request.data.get("start"), request.data.get("end"),
@@ -755,7 +769,17 @@ class CameraStreamView(WMV._OwnerBase):
             # sub-stream (~512 kbit/s) ~ 19 MB; HD counts 4x
             from .logic.cctv_connect import quota as Q
             Q.bump("imou", mb=19.0 * (4 if SV._coerce_bool(request.data.get("hd")) else 1))
-        return Response(dict(out, camera_id=cam.id, kind=kind))
+        extra = {}
+        if metered and out.get("proto") == "hls" and out.get("url"):
+            # the watched seconds land in the owner's monthly meter: the app
+            # touches .../vendor_live/<id>/touch while playing and sends
+            # .../end with the seconds when it stops (the same path as live)
+            from . import cctv_traffic as CTR
+            from .logic import cctv_traffic as TRF
+            extra = {"id": CTR.vendor_open(cam, request.user, False, "", timezone.now()),
+                     "idle_seconds": TRF.VENDOR_IDLE_S, "max_seconds": TRF.VENDOR_MAX_S,
+                     "kbps": TRF.VENDOR_KBPS["sd"], "estimate": True}
+        return Response(dict(out, camera_id=cam.id, kind=kind, **extra))
 
 
 # ------------------------------------------------- recordings (imou-rt)

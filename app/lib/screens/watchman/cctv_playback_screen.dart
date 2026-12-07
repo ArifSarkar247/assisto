@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -25,9 +27,27 @@ abstract class CctvRecordingsListSource {
   Future<Map<String, dynamic>> recordings(int cameraId, String day);
 }
 
-class ApiCctvPlaybackSource implements CctvPlaybackSource, CctvRecordingsListSource {
+/// imou-rt (7 Dec): a playback answer with an `id` is metered like cloud
+/// live — touch while it plays, end with the seconds when it stops (the
+/// owner's monthly data meter + cap). Optional; best effort, never blocks.
+abstract class CctvPlaybackMeterSource {
+  Future<void> meterTouch(int cameraId, String id);
+  Future<void> meterEnd(int cameraId, String id, int seconds);
+}
+
+class ApiCctvPlaybackSource
+    implements CctvPlaybackSource, CctvRecordingsListSource, CctvPlaybackMeterSource {
   final ApiClient api;
   ApiCctvPlaybackSource(this.api);
+  @override
+  Future<void> meterTouch(int cameraId, String id) async {
+    await api.postJson('/watchman/cameras/$cameraId/vendor_live/$id/touch', const {});
+  }
+
+  @override
+  Future<void> meterEnd(int cameraId, String id, int seconds) async {
+    await api.postJson('/watchman/cameras/$cameraId/vendor_live/$id/end', {'seconds': seconds});
+  }
   @override
   Future<Map<String, dynamic>> recordings(int cameraId, String day) =>
       api.getJson('/cctv/connect/cameras/$cameraId/recordings?day=$day');
@@ -151,12 +171,45 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
     super.dispose();
   }
 
+  // imou-rt: the metered playback session (id from the server, start time)
+  String? _meterId;
+  DateTime? _meterSince;
+  Timer? _meterTick;
+
   void _closePlayer() {
     final c = _ctl;
     _ctl = null;
     if (c != null) {
       c.dispose().then((_) {}, onError: (Object _) {});
     }
+    _meterStop();
+  }
+
+  void _meterStart(Object? id) {
+    _meterStop();
+    final Object src = _src;
+    final mid = (id ?? '').toString();
+    if (mid.isEmpty || src is! CctvPlaybackMeterSource) return;
+    _meterId = mid;
+    _meterSince = _now;
+    _meterTick = Timer.periodic(const Duration(seconds: 60), (_) {
+      if (_ctl?.state.value.playing == true) {
+        src.meterTouch(widget.cameraId, mid).then((_) {}, onError: (Object _) {});
+      }
+    });
+  }
+
+  void _meterStop() {
+    _meterTick?.cancel();
+    _meterTick = null;
+    final Object src = _src;
+    final mid = _meterId;
+    final since = _meterSince;
+    _meterId = null;
+    _meterSince = null;
+    if (mid == null || since == null || src is! CctvPlaybackMeterSource) return;
+    final secs = _now.difference(since).inSeconds;
+    src.meterEnd(widget.cameraId, mid, secs < 0 ? 0 : secs).then((_) {}, onError: (Object _) {});
   }
 
   Future<void> _open(int hour) async {
@@ -214,6 +267,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
       await ctl.setMuted(true);
       await ctl.play();
       if (ctl.state.value.error.isNotEmpty) throw StateError(ctl.state.value.error);
+      _meterStart(r['id']);
     } catch (_) {
       _closePlayer();
       if (mounted) setState(() => _playErr = true);

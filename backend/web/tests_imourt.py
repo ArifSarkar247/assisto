@@ -305,3 +305,60 @@ class RecordingsTests(_Base):
         ShopSiteViewer.objects.create(site=self.cam.site, user=stranger, live_ok=False)
         self.assertEqual(api.get("/api/v1/cctv/connect/cameras/%d/recordings"
                                  % self.cam.id).status_code, 404)
+
+
+class PlaybackMeterTests(_Base):
+    """imou-rt (7 Dec): recording playback is cloud video like live — the
+    owner's monthly cap applies, and the watched seconds reach his meter
+    through the same session as live (touch / end)."""
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.link().status_code, 302)
+        self.cam = ShopCamera.objects.get(site__owner=self.owner)
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def get(self):
+        return self.api.get("/api/v1/cctv/connect/cameras/%d/recordings" % self.cam.id)
+
+    def play(self):
+        from core.logic import imou as IM
+        seg = self.get().data["segments"][0]
+        with mock.patch.object(IM.ImouClient, "record_hls",
+                               return_value="https://cmgw.easy4ip.com/r/x.m3u8?sig=ABC"):
+            return self.api.post("/api/v1/cctv/connect/cameras/%d/stream" % self.cam.id,
+                                 {"kind": "playback", "start": seg["start"],
+                                  "end": min(seg["end"], seg["start"] + 600)}, format="json")
+
+    def test_playback_opens_a_metered_session_and_end_counts_it(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        from core import cctv_traffic as CTR
+        r = self.play()
+        self.assertEqual(r.status_code, 200, r.data)
+        vid = r.data["id"]
+        self.assertTrue(r.data["estimate"])
+        self.assertEqual(r.data["kbps"], 512)
+        t = self.api.post("/api/v1/watchman/cameras/%d/vendor_live/%s/touch" % (self.cam.id, vid),
+                          {}, format="json")
+        self.assertEqual(t.status_code, 200, t.data)
+        secs, _ref = CTR.vendor_end(self.cam, vid, 120,
+                                    now=timezone.now() + timedelta(seconds=150))
+        self.assertEqual(secs, 120)
+        doc = CTR.month_doc(self.cam.site.owner_id)
+        self.assertEqual(doc["vsess"][vid]["secs"], 120)
+
+    def test_monthly_cap_blocks_playback_honestly(self):
+        with mock.patch("core.cctv_traffic.relay_decision",
+                        return_value={"allow": False, "pct": 100, "level": "paused"}):
+            r = self.play()
+        self.assertEqual((r.status_code, r.data.get("code")), (402, "relay_cap"))
+        e = [x for x in self.owner_events() if x["step"] == "playback"][-1]
+        self.assertEqual((e["ok"], e["code"]), (False, "relay_cap"))
+
+    def test_live_kind_is_not_metered_here(self):
+        r = self.api.post("/api/v1/cctv/connect/cameras/%d/stream" % self.cam.id,
+                          {"kind": "live"}, format="json")
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertNotIn("id", r.data)

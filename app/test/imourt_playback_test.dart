@@ -7,9 +7,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/messaging/media/video_ctl.dart';
 import 'package:assisto/screens/watchman/cctv_playback_screen.dart';
 import 'package:assisto/theme.dart';
 
+import 'cctvguard_fakes.dart' show FakeNetCtl;
 import 'gap_cctv_shots.dart' show GapFakePlayback, gapNow;
 
 class _ListFake extends GapFakePlayback implements CctvRecordingsListSource {
@@ -32,6 +34,23 @@ class _ListFake extends GapFakePlayback implements CctvRecordingsListSource {
           : [],
     };
   }
+}
+
+/// imou-rt (7 Dec): a metered playback source — the server's session id
+/// comes back with the link; the screen ends it with the watched seconds.
+class _MeterFake extends GapFakePlayback implements CctvPlaybackMeterSource {
+  final List<String> meter = [];
+
+  @override
+  Future<Map<String, dynamic>> playback(int cameraId, int startEpoch, int endEpoch) async =>
+      {...await super.playback(cameraId, startEpoch, endEpoch), 'id': 'vs1'};
+
+  @override
+  Future<void> meterTouch(int cameraId, String id) async => meter.add('touch:$id');
+
+  @override
+  Future<void> meterEnd(int cameraId, String id, int seconds) async =>
+      meter.add('end:$id:$seconds');
 }
 
 Widget _app(Widget home, {String lang = 'en', double scale = 1.0, bool dark = false}) => MaterialApp(
@@ -117,5 +136,24 @@ void main() {
         lang: 'bn', scale: 2.0, dark: true));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a played recording is metered: the seconds are sent when it stops',
+      (tester) async {
+    _phone(tester);
+    final old = VideoCtls.networkFactory;
+    VideoCtls.networkFactory = (_) async => FakeNetCtl();
+    addTearDown(() => VideoCtls.networkFactory = old);
+    var now = gapNow();
+    final src = _MeterFake();
+    await tester.pumpWidget(_app(CctvPlaybackScreen(cameraId: 7, source: src, clock: () => now)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('gcv-pb-hour-10')));
+    await tester.pumpAndSettle();
+    expect(src.meter, isEmpty);
+    now = now.add(const Duration(seconds: 90));
+    await tester.tap(find.byKey(const ValueKey('gcv-pb-day-1'))); // closes the player
+    await tester.pumpAndSettle();
+    expect(src.meter, ['end:vs1:90']);
   });
 }
