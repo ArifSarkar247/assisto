@@ -12,12 +12,12 @@ import '../../messenger_channel_api.dart';
 import '../../messenger_community_api.dart';
 import '../../state.dart';
 import '../../theme.dart';
-import '../../widgets/notif_models.dart' show notifLocalizeDigits; // launchsweep
 import '../../widgets/msgr_channel_common.dart';
 import '../../widgets/msgr_community_card.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import 'channel_detail_screen.dart';
 import 'community_detail_screen.dart';
+import '../../widgets/count_text.dart'; // cm-invite-count
 
 /// channels (2 Nov) — My Circle → Communities tab.
 ///
@@ -190,7 +190,7 @@ class CommunitiesHomeScreenState extends State<CommunitiesHomeScreen> {
           MsgrCommunityCard(
             name: '${c['name'] ?? ''}',
             description: '${c['description'] ?? ''}',
-            countLabel: t.communityMemberCount(notifLocalizeDigits(context, '${c['member_count'] ?? 0}')),
+            countLabel: memberCountText(context, c['member_count']),
             badge: c['viewer_role'] == 'admin'
                 ? Text(t.chxYouAreAdmin,
                     style: AType.labelMedium.copyWith(
@@ -552,7 +552,7 @@ class _SpaceLinkScreenState extends State<SpaceLinkScreen> {
                   style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
             ],
             const SizedBox(height: Gap.sm),
-            Text(t.communityMemberCount(notifLocalizeDigits(context, '${_c['member_count'] ?? 0}')),
+            Text(memberCountText(context, _c['member_count']),
                 textAlign: TextAlign.center,
                 style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
           ]),

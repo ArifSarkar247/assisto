@@ -7,6 +7,7 @@ import '../audio/audio_route_service.dart' show AudioRoute, isHeadset;
 import '../services/error_kind.dart';
 import 'call_log.dart';
 import 'call_net_policy.dart';
+import 'call_video_profile.dart'; // calls-quality
 
 export '../audio/audio_route_service.dart' show AudioRoute;
 export 'call_net_policy.dart' show MediaPlan, CallNetPolicy, NetTier;
@@ -272,6 +273,12 @@ abstract class CallMedia {
   /// Throws [MediaOpenException] when the camera can't start.
   Future<void> startVideo();
 
+  /// calls-camfast: after [startVideo] — true when the camera went onto a
+  /// video m-line that was already negotiated as send-capable (a camera-less
+  /// VIDEO call keeps one), so the other phone gets the picture without a
+  /// renegotiation; false = renegotiate as before.
+  bool get videoSendReady;
+
   /// b1-calls video -> voice: stop the camera; no renegotiation needed (the
   /// sender just stops sending). Remote video views are cleared too.
   Future<void> stopVideo();
@@ -373,7 +380,11 @@ class CallController extends ChangeNotifier {
   })  : clientCallId = clientCallId ?? newClientCallId(),
         videoOn = video,
         lowData = lowData,
-        netPolicy = netPolicy ?? CallNetPolicy(lowData: lowData);
+        netPolicy = netPolicy ??
+            CallNetPolicy(
+                lowData: lowData,
+                // calls-quality: the same capture decision the camera opens with
+                hd: CallVideoProfile.capture == VideoCapture.hd720);
 
   /// calls-presence (owner 24 Oct "Call server busy — try again"): every
   /// call-setup step (rtc config, placing, accepting) is retried SILENTLY on
@@ -493,6 +504,11 @@ class CallController extends ChangeNotifier {
   /// call goes on) — the screen says so instead of a plain "camera off".
   bool remoteAway = false;
 
+  /// circle-screenshare: the other person is sharing their screen (their
+  /// video is drawn uncropped) / I am sharing mine.
+  bool remoteScreen = false;
+  bool screenSharing = false;
+
   /// TURN-only (relay) ICE was forced after repeated failures.
   bool relayForced = false;
 
@@ -540,6 +556,15 @@ class CallController extends ChangeNotifier {
   bool _started = false;
   bool _peerReady = false;
   int _preConnectRestarts = 0;
+
+  /// calls-quality (calls2emu 44261908414, Wi-Fi -> mobile data): two ICE
+  /// restarts in quick succession; the answer to the OLD offer was applied
+  /// to the new one (wrong ICE credentials -> 8 s frozen video until the
+  /// next restart) and the real answer then failed ("wrong state: stable").
+  /// Every restart offer carries a number the callee echoes; an answer for
+  /// an older offer is dropped. Callees without the echo (older apps) still
+  /// work: an answer with no number is applied as before.
+  int restartSeq = 0;
   final List<Map<String, dynamic>> _early = [];
   bool _remoteSet = false;
   bool _offerHandled = false;
@@ -799,6 +824,13 @@ class CallController extends ChangeNotifier {
         await _retrying<Map<String, dynamic>>(
             'accept', () => signaling.accept(id));
     if (isEnded) return;
+    // group-calls: a ring INTO a group call (the screen moves to the group
+    // call screen, which adopts this call as one leg)
+    final rid = (r['room_id'] as num?)?.toInt();
+    if (rid != null && rid != roomId) {
+      roomId = rid;
+      if (!_disposed) notifyListeners();
+    }
     final p = phaseFromServer('${r['phase'] ?? ''}');
     if (p == CallPhase.ended ||
         p == CallPhase.calling ||
@@ -969,14 +1001,26 @@ class CallController extends ChangeNotifier {
           final ans = await media.acceptOffer(data);
           _remoteSet = true;
           await _flushCandidates();
+          final rseq = data['rseq'];
           await signaling.signal(
-              callId!, kind == 'offer' ? 'answer' : 'restart_answer', ans);
+              callId!,
+              kind == 'offer' ? 'answer' : 'restart_answer',
+              rseq == null ? ans : {...ans, 'rseq': rseq});
+          if (kind == 'restart_offer') unawaited(_checkAlive());
           log.add('${kind == 'offer' ? 'answer' : 'restart_answer'}-sent');
           break;
         case 'answer':
         case 'restart_answer':
           if (!outgoing) return;
+          if (kind == 'restart_answer') {
+            final rseq = data['rseq'];
+            if (rseq is num && rseq.toInt() != restartSeq) {
+              log.add('restart_answer-stale:$rseq');
+              return;
+            }
+          }
           await media.setAnswer(data);
+          if (kind == 'restart_answer') unawaited(_checkAlive());
           _remoteSet = true;
           await _flushCandidates();
           break;
@@ -992,6 +1036,7 @@ class CallController extends ChangeNotifier {
           remoteMicOn = data['mic'] != false;
           remoteVideoPausedNet = data['net_paused'] == true;
           remoteAway = data['away'] == true; // callpip
+          remoteScreen = data['screen'] == true; // circle-screenshare
           final rl = data['low_data'] == true;
           if (rl != remoteLowData) {
             final before = effectiveLowData;
@@ -1076,6 +1121,14 @@ class CallController extends ChangeNotifier {
   }
 
   void _onServerState(Map<String, dynamic> s) {
+    // group-calls: this call became (or is) part of a group call — the
+    // screen hands it over to the group call screen ([handover]).
+    final rid = (s['room_id'] as num?)?.toInt();
+    if (rid != null && rid != roomId) {
+      roomId = rid;
+      log.add('room:$rid');
+      if (!_disposed) notifyListeners();
+    }
     final p = phaseFromServer('${s['phase'] ?? ''}');
     if (p == CallPhase.ended) {
       var reason = endReasonFromServer('${s['end_reason'] ?? ''}');
@@ -1103,8 +1156,49 @@ class CallController extends ChangeNotifier {
     }
   }
 
+  /// calls-quality: the last ICE link state the media reported.
+  MediaLinkState? _lastLink;
+
+  /// calls-quality (calls2emu 44287325219, mobile data -> Wi-Fi back): the
+  /// network event put the call in "Reconnecting" and restarted ICE, but
+  /// the old path never broke — ICE stayed connected, so no "connected"
+  /// event ever came and the healthy call was hung up as "lost" after the
+  /// give-up timer. While reconnecting, a link that is still up AND media
+  /// bytes still arriving means the call is fine: back to connected.
+  @visibleForTesting
+  Duration aliveProbe = const Duration(milliseconds: 1500);
+
+  Timer? _aliveTimer;
+
+  Future<void> _checkAlive() async {
+    if (phase != CallPhase.reconnecting || isEnded) return;
+    if (_lastLink != MediaLinkState.connected || _aliveTimer != null) return;
+    try {
+      final a = await media.stats();
+      if (isEnded || _disposed) return;
+      _aliveTimer = Timer(aliveProbe, () async {
+        _aliveTimer = null;
+        try {
+          if (phase != CallPhase.reconnecting || isEnded || _disposed) return;
+          if (_lastLink != MediaLinkState.connected) return;
+          final b = await media.stats();
+          final got = (b.bytesReceived ?? 0) - (a.bytesReceived ?? 0);
+          if (got > 0 && phase == CallPhase.reconnecting && !isEnded) {
+            log.add('reconnect:media-flowing');
+            _onLink(MediaLinkState.connected);
+          }
+        } catch (e) {
+          callLog('call_controller#40', e);
+        }
+      });
+    } catch (e) {
+      callLog('call_controller#40', e);
+    }
+  }
+
   void _onLink(MediaLinkState s) {
     if (isEnded) return;
+    _lastLink = s;
     log.add('link:${s.name}');
     switch (s) {
       case MediaLinkState.connected:
@@ -1193,6 +1287,7 @@ class CallController extends ChangeNotifier {
     _restartTimer?.cancel();
     _restartTimer = Timer.periodic(restartEvery, (_) {
       if (phase == CallPhase.reconnecting) {
+        unawaited(_checkAlive());
         _kickRestart();
       } else {
         _restartTimer?.cancel();
@@ -1234,7 +1329,8 @@ class CallController extends ChangeNotifier {
     if (!outgoing || isEnded || callId == null) return;
     try {
       final offer = await media.createOffer(iceRestart: true);
-      await signaling.signal(callId!, 'restart_offer', offer);
+      final seq = ++restartSeq;
+      await signaling.signal(callId!, 'restart_offer', {...offer, 'rseq': seq});
       log.add('restart_offer-sent');
     } catch (e) {
       log.add('restart-failed:$e');
@@ -1486,7 +1582,13 @@ class CallController extends ChangeNotifier {
       if (!await _openCamera()) return;
       cameraOn = true;
       notifyListeners();
-      await _renegotiateOrAsk();
+      // calls-camfast: the m-line already sends -> no reneg round trips (the
+      // media-state signal below tells the other screen to show the picture)
+      if (media.videoSendReady) {
+        log.add('camera-on:replace-track');
+      } else {
+        await _renegotiateOrAsk();
+      }
       unawaited(_sendMediaState());
       return;
     }
@@ -1512,6 +1614,10 @@ class CallController extends ChangeNotifier {
   Future<void> setBackgroundCameraPause(bool pause) async {
     if (_disposed || isEnded) return;
     if (pause == cameraPausedBg) return;
+    // circle-screenshare: leaving Assisto is the point of sharing — the
+    // screen must keep going (stopVideo would not blank it, but the camera
+    // pause would also tell the other phone "camera off")
+    if (pause && screenSharing) return;
     if (pause && (!videoOn || !cameraOn || media.cameraUnavailable)) return;
     cameraPausedBg = pause;
     log.add(pause ? 'camera-bg-pause' : 'camera-bg-resume');
@@ -1589,7 +1695,8 @@ class CallController extends ChangeNotifier {
       await signaling.signal(id, 'media', {
         // callpip: a camera paused because I left Assisto is OFF for the
         // other phone (it shows my avatar, never a frozen frame)
-        'camera': videoOn && cameraOn && !cameraPausedBg,
+        // circle-screenshare: a shared screen is video on the wire too
+        'camera': (videoOn && cameraOn && !cameraPausedBg) || screenSharing,
         'mic': !muted,
         'video': videoOn,
         // callsbar: low-data for both directions + "my video is paused for
@@ -1600,6 +1707,8 @@ class CallController extends ChangeNotifier {
         // callpip: I left Assisto (camera paused, back by itself). Sent
         // only while true (old builds / exact-state readers unchanged).
         if (cameraPausedBg) 'away': true,
+        // circle-screenshare: sent only while sharing (old builds ignore it)
+        if (screenSharing) 'screen': true,
       });
     } catch (e) {
       callLog('call_controller#18', e);
@@ -1773,6 +1882,41 @@ class CallController extends ChangeNotifier {
     unawaited(_sendMediaState());
   }
 
+  // --------------------------------------------- circle-screenshare (1:1)
+  /// The screen-share controller started / stopped sharing. [renegotiate] =
+  /// a video sender was ADDED (no camera before): the caller re-offers (the
+  /// callee asks it). Stopping puts a FRESH camera back when the camera is on
+  /// (Android may have taken it while Assisto was in the background).
+  Future<void> setScreenSharing(bool on, {bool renegotiate = false}) async {
+    if (_disposed || isEnded) return;
+    if (screenSharing == on && !renegotiate) return;
+    screenSharing = on;
+    log.add(on ? 'screen-share:on' : 'screen-share:off');
+    notifyListeners();
+    if (on && renegotiate) {
+      await _renegotiateOrAsk();
+      // the new sender's encodings exist only after the answer: caps again
+      _screenCapTimer?.cancel();
+      _screenCapTimer = Timer(const Duration(seconds: 3), _reapplyPlan);
+    }
+    if (!on && videoOn && cameraOn && !media.cameraUnavailable && !isEnded) {
+      if (!await _openCamera()) cameraOn = false;
+      if (!_disposed) notifyListeners();
+    }
+    await _sendMediaState();
+  }
+
+  Timer? _screenCapTimer;
+
+  void _reapplyPlan() {
+    _screenCapTimer = null;
+    final m = media, p = appliedPlan;
+    if (m is! AdaptiveCallMedia || p == null || isEnded) return;
+    unawaited((m as AdaptiveCallMedia).applyPlan(p).catchError((Object e) {
+      callLog('call_controller#ss1', e);
+    }));
+  }
+
   /// The CALLER renegotiates (it is the only offerer — no glare). The callee
   /// asks the caller with `reneg_request`.
   Future<void> _renegotiateOrAsk() async {
@@ -1863,6 +2007,18 @@ class CallController extends ChangeNotifier {
     if (was) _notify(CallNotice.remoteSwitchedToVoice);
   }
 
+  /// group-calls: the group call this call belongs to (server `room_id`).
+  int? roomId;
+
+  /// group-calls: stop THIS phone's 1:1 media WITHOUT ending the call on the
+  /// server — the same call goes on as one leg of the group call engine
+  /// (GroupCallController adopts it). No tone, no hang-up event.
+  Future<void> handover() async {
+    if (isEnded) return;
+    log.add('handover');
+    await _finish(CallEndReason.hangup, tone: false);
+  }
+
   /// The red button. Before connect: caller cancels; callee hangs up.
   Future<void> hangup() => _hangupWith(
       isLive || !outgoing ? 'hangup' : 'cancel', CallEndReason.hangup);
@@ -1887,6 +2043,9 @@ class CallController extends ChangeNotifier {
     phase = CallPhase.ended;
     endedAt = now();
     log.add('ended:${reason.name}');
+    // calls-quality: the next call opens its camera at 480p after a weak uplink
+    final up = netPolicy.uplinkKbps;
+    if (up != null && videoOn) CallVideoProfile.lastUplinkKbps = up;
     _stopTimers();
     _hintSteady(false);
     signaling.setFast(false);
@@ -1927,6 +2086,7 @@ class CallController extends ChangeNotifier {
 
   void _stopTimers() {
     _upgradeTimer?.cancel();
+    _screenCapTimer?.cancel(); // circle-screenshare
     _renegTimer?.cancel();
     _restartTimer?.cancel();
     _connectTimer?.cancel();
@@ -1934,6 +2094,8 @@ class CallController extends ChangeNotifier {
     _statsTimer?.cancel();
     _reconnectTimer?.cancel();
     _giveUpTimer?.cancel();
+    _aliveTimer?.cancel(); // calls-quality
+    _aliveTimer = null;
     _evSub?.cancel();
     _evSub = null;
     _netSub?.cancel();
