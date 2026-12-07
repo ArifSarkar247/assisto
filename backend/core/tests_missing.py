@@ -428,9 +428,21 @@ class SafeTests(Base):
         fam = self.api(self.mum).get("/api/v1/missing-alerts/%d" % a.id).json()["alert"]
         self.assertTrue(fam["safe_said"])
         self.assertEqual(fam["state"], "safe")
-        blob = str(fam)
-        self.assertNotIn("23.7", blob)
-        self.assertNotIn("90.4,", blob)
+        # the sent position must not leak anywhere in the reply (values, not a
+        # substring of the whole dict — timestamps like "14:23:23.7" matched)
+        def _vals(x):
+            if isinstance(x, dict):
+                for v in x.values():
+                    yield from _vals(v)
+            elif isinstance(x, (list, tuple)):
+                for v in x:
+                    yield from _vals(v)
+            else:
+                yield x
+        vals = list(_vals(fam))
+        self.assertNotIn(23.7, vals)
+        self.assertNotIn(90.4, vals)
+        self.assertFalse(any(isinstance(v, str) and ("23.7," in v or "90.4" in v) for v in vals))
         told = self.spy.to(self.mum, "said_safe")
         self.assertEqual(len(told), 1)
         self.assertNotIn("23.7", told[0]["ben"])

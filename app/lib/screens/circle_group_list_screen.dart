@@ -7,9 +7,9 @@ import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../ds/ds.dart';
-import '../widgets/notif_models.dart' show notifLocalizeDigits;
 import '../widgets/circle_group_create_sheet.dart';
 import 'circle_group_chat_screen.dart';
+import '../widgets/count_text.dart'; // cm-invite-count
 
 /// Connected Circle — GROUPS hub (M2 item 7). Lists the groups the user belongs
 /// to and launches the create flow. Groups are CIRCLE-ONLY: every member is a
@@ -148,7 +148,7 @@ class _CircleGroupListScreenState extends State<CircleGroupListScreen> {
     return DsListRow(
       leading: DsAvatar(name: name),
       title: name,
-      subtitle: _t.circleGroupMemberCount(notifLocalizeDigits(context, '$count')),
+      subtitle: memberCountText(context, count),
       trailing: announcementsOnly
           ? Tooltip(
               message: _t.circleGroupAnnouncementsOnly,

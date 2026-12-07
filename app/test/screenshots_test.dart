@@ -38,6 +38,7 @@ import 'package:assisto/screens/lp2/lp_vocab.dart'; // lpapp
 import 'fake_account_security.dart'; // recovery
 import 'package:assisto/screens/account_security_screen.dart'; // recovery
 import 'package:assisto/screens/account_recovery_screens.dart'; // recovery
+import 'package:assisto/screens/lost_phone_check_screen.dart'; // gap-recovery
 import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson; // sjalarm, train-app
 import 'p2_shots.dart'; // p2-money
 import 'p5_shots.dart'; // p5-growth
@@ -51,6 +52,7 @@ import 'bubbles2_shots.dart'; // bubbles2
 import 'at100_shots.dart'; // at100
 import 'city_shots.dart'; // cityapp
 import 'city_map_shots.dart'; // mapapp
+import 'gap_nearby_shots.dart'; // gap-nearby
 import 'aivoice_shots.dart'; // aivoice
 import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
@@ -127,6 +129,9 @@ import 'package:assisto/screens/messenger/channel_list_screen.dart' show Channel
 import 'package:assisto/screens/messenger/channel_detail_screen.dart' show ChannelDetailScreen; // channels
 import 'package:assisto/screens/messenger/discover_screen.dart' show DiscoverScreen; // channels
 import 'package:assisto/screens/messenger/community_detail_screen.dart' show CommunityDetailScreen; // channels
+import 'package:assisto/halaladz/managed_switch.dart' show ManagedActive; // hzteam
+import 'package:assisto/halaladz/managed_ui.dart' show ManagedBannerHost, ManagedSwitchTile; // hzteam
+import 'package:assisto/widgets/circle_group_member_tile.dart' show CircleGroupMemberTile; // hzteam
 import 'package:assisto/screens/messenger/communities_home_screen.dart'; // channels
 import 'package:assisto/invite/space_link.dart'; // channels
 import 'package:assisto/widgets/space_invite_sheet.dart'; // channels
@@ -410,6 +415,7 @@ import 'mktengine_shots.dart'; // mktengine Marketing Engine
 import 'bizai_shots.dart'; // bizai
 import 'bizai2_shots.dart'; // bizai2
 import 'p4_world_shots.dart'; // p4-world
+import 'homefeed_shots.dart'; // homefeed
 import 'p3farm_shots.dart'; // p3farm
 import 'c2_calls_shots.dart'; // c2-calls
 import 'b1_calls_shots.dart'; // b1-calls
@@ -654,6 +660,27 @@ Map<String, GallerySpec> gallerySpecs() {
     'chx_communities_empty': (build: (_) => CommunitiesHomeScreen(identity: _identity), mode: FakeMode.empty, full: true),
     'chx_community': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 31, 'name': l == 'bn' ? 'মিরপুর ১০ প্রতিবেশী' : 'Mirpur 10 neighbours', 'viewer_role': 'admin', 'description': l == 'bn' ? 'ব্লক সি — বাজার, নিরাপত্তা, পানি-বিদ্যুৎ' : 'Block C — market, security, utilities'}, identity: _identity), mode: FakeMode.data, full: true),
     'chx_join_link': (build: (_) => SpaceLinkScreen(link: SpaceLink.parse('https://lifeassisto.com/cm/k7m2p9q4rt')!), mode: FakeMode.data, full: true),
+    // cm-invite-count: the 6-group HalalAdz community — rules under
+    // Announcements / Help, "1 member" / "2 members" / bn digits.
+    'cmx_halaladz': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
+    'cmx_halaladz_bottom': (build: (l) => CommunityDetailScreen(community: <String, dynamic>{'id': 35, 'name': 'HalalAdz', 'viewer_role': 'member', 'description': l == 'bn' ? 'HalalAdz-এর অফিসিয়াল কমিউনিটি' : 'The official HalalAdz community'}, identity: _identity), mode: FakeMode.data, full: true),
+    // hzteam: official community (7 groups) — publisher joins at once vs
+    // everyone else asks; owner acting as HalalAdz Team; the bot member.
+    'hzteam_publisher': (build: (_) => CommunityDetailScreen(community: const <String, dynamic>{'id': 36, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'member'}, identity: _identity), mode: FakeMode.data, full: true),
+    'hzteam_request': (build: (_) => CommunityDetailScreen(community: const <String, dynamic>{'id': 37, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'member'}, identity: _identity), mode: FakeMode.data, full: true),
+    'hzteam_switched': (build: (_) => ManagedBannerHost(debugActive: const ManagedActive(profileId: 61, name: 'HalalAdz Team'), child: CommunityDetailScreen(community: const <String, dynamic>{'id': 38, 'name': 'HalalAdz Publisher Community', 'viewer_role': 'admin'}, identity: _identity)), mode: FakeMode.data, full: true),
+    'hzteam_bot_members': (build: (_) => Scaffold(appBar: AppBar(title: const Text('Help and questions')), body: ListView(children: [
+          for (final m in const [
+            {'name': 'HalalAdz Team', 'role': 'admin', 'is_self': false},
+            {'name': 'HalalAdz Help', 'role': 'member', 'is_bot': true, 'is_self': false},
+            {'name': 'Rubina Yasmin', 'role': 'member', 'is_self': false},
+            {'name': 'Tanvir Hasan', 'role': 'member', 'is_self': true},
+          ])
+            CircleGroupMemberTile(member: m, viewerIsAdmin: false, adminCount: 1, onPromote: () {}, onDemote: () {}, onRemove: () {}),
+        ])), mode: FakeMode.data, full: true),
+    'hzteam_drawer_switch': (build: (_) => Scaffold(appBar: AppBar(title: const Text('Assisto')), body: ListView(children: const [
+          ManagedSwitchTile(debugProfiles: [{'id': 61, 'name': 'HalalAdz Team'}]),
+        ])), mode: FakeMode.data, full: true),
     // m3-circle: My Circle like WhatsApp — Add flow states, New chat, Requests.
     'm3_add_circle': (build: (_) => const M3AddToCircleScreen(), mode: FakeMode.data, full: true),
     'm3_add_found': (build: (_) => const M3AddToCircleScreen(initialNumber: '+880 1711-000777'), mode: FakeMode.data, full: true),
@@ -920,6 +947,8 @@ Map<String, GallerySpec> gallerySpecs() {
     'recov_support_form': (build: (_) => SupportRecoveryScreen(backend: FakeAccountSecurity(), otpBackend: FakeOtpBackend(), store: MemoryRefStore()), mode: FakeMode.data, full: true),
     'recov_support_status': (build: (_) => SupportRecoveryScreen(backend: FakeAccountSecurity(), otpBackend: FakeOtpBackend(), store: MemoryRefStore({'ref': 'AB12CD34', 'secret': 's', 'contact': '01611000004'})), mode: FakeMode.data, full: true),
     // ---- /recovery ----
+    // gap-recovery: "Is your old phone lost?" right after a code sign-in
+    'recov_lost_check': (build: (_) => LostPhoneCheckScreen(backend: FakeAccountSecurity(), others: FakeAccountSecurity.sample().devices.where((d) => !d.current).toList()), mode: FakeMode.data, full: true),
     // emailrel: saved sign-in email bounces -> "please check your email address"
     'emailrel_bouncing': (build: (_) => EmailVerifyScreen(backend: FakeOtpBackend(emailEnabled: true, verifiedEmail: 'rahim@example.com', emailBouncing: true)), mode: FakeMode.data, full: true),
     // framebar: SMS off at launch -> honest email-code sign-in
@@ -1411,6 +1440,7 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in p1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     for (final e in g1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // g1-bizagent
     for (final e in p4WorldShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // p4-world
+    for (final e in homefeedShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // homefeed
     for (final e in p3farmShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // p3farm
     // ---- a1 Premium QA: screens that had no gallery shot ----
     'ai_chat': (build: (_) => const AiChatScreen(), mode: FakeMode.data, full: true),
@@ -1626,6 +1656,7 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in at100Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // cityapp: City Service (route options, steps, metro guide, around me, live, women, offices)
     for (final e in cityShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    for (final e in gapNearbyShots.entries) e.key: (build: e.value, mode: FakeMode.fail, full: true), // gap-nearby
     for (final e in cityEmptyShots.entries) e.key: (build: e.value, mode: FakeMode.empty, full: true),
     // mapapp: City map (Badda, Motijheel, Mirpur routes, airport, Google view, trip card)
     for (final e in cityMapShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),

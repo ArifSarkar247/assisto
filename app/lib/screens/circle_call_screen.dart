@@ -17,7 +17,7 @@ import '../ads/after_call_ad.dart' show AfterCallReviewAd; // adwire
 import '../calls/call_keepalive.dart';
 import '../calls/call_launch.dart'; // calls-a
 import '../calls/call_mini_bar.dart' show CallPipLayout; // callpip
-import '../calls/call_pip.dart' show showPipOffHint; // callpip
+import '../calls/call_pip.dart' show showPipOffHint, looksLikePip; // callpip
 import '../calls/fullscreen_call_prompt.dart'; // play-fsi
 import '../calls/group_add_people_sheet.dart'; // group-calls
 import '../calls/group_call_api.dart'; // group-calls
@@ -33,6 +33,8 @@ import '../messaging/chat_decor/decor_store.dart';
 import '../api.dart' show ApiClient; // bubbles2
 import '../messaging/in_call_bubbles.dart'; // bubbles2
 import '../push/push_service.dart' show appNavigatorKey; // bubbles2
+import '../calls/ring_checklist.dart' show RingCheckGate; // calls-quality
+import 'ring_checklist_screen.dart'; // calls-quality
 import '../calls/webrtc_media.dart' deferred as rtc;
 import '../l10n/app_localizations.dart';
 import '../push/lock_screen_guard.dart';
@@ -512,6 +514,16 @@ class _CircleCallScreenState extends State<CircleCallScreen>
 
   @override
   void dispose() {
+    // calls-quality (ring delivery per brand): after the FIRST call, a phone
+    // that still misses a ring setting gets the checklist once
+    if (_c?.isEnded ?? false) {
+      final incoming = !widget.outgoing;
+      RingCheckGate.afterCall(appNavigatorKey.currentState,
+          () => const RingChecklistScreen(firstRun: true),
+          // one prompt at a time: after an incoming call the Android 14
+          // full-screen dialog (play-fsi) may own this moment
+          skipNow: () async => incoming && !(await CallNative.canFullScreen()));
+    }
     final ar = AudioRouteService.instance;
     if (ar.askBluetooth == _askBluetooth) ar.askBluetooth = null;
     CallNative.inPip.removeListener(_onPip);
@@ -646,7 +658,11 @@ class _CircleCallScreenState extends State<CircleCallScreen>
         !c.remoteVideoPausedNet &&
         surface != null &&
         surface.hasRemoteVideo.value;
-    if (_pip && c != null) {
+    final pipNow = _pip ||
+        looksLikePip(
+            shortestSide: MediaQuery.sizeOf(context).shortestSide,
+            state: WidgetsBinding.instance.lifecycleState);
+    if (pipNow && c != null) {
       // callpip: the same PiP layout as a minimized call — their video
       // large, my camera small in the corner, avatar when paused
       return Scaffold(

@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/samity_rent_common.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import '../widgets/count_text.dart'; // cm-invite-count
 import '../services/error_kind.dart' show honestFailText; // qa2
 
 /// SAMITY / COMMITTEE tracker (Samity, feature #184, SPEC v2.1 section 20, built
@@ -229,7 +230,7 @@ class _SamityCard extends StatelessWidget {
               _chip(context, Icons.payments_rounded,
                   t.samityPerMemberChip(taka(context, per))),
               _chip(context, Icons.people_outline_rounded,
-                  t.samityMembersChip(fmtInt(context, active.length))),
+                  memberCountText(context, active.length)),
               _chip(context, Icons.event_repeat_rounded, _periodLabel(t, group['period'])),
             ]),
           ]),

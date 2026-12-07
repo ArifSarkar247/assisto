@@ -22,9 +22,13 @@ import 'package:flutter/material.dart';
 import 'package:assisto/api.dart';
 import 'package:assisto/calls/api_call_signaling.dart';
 import 'package:assisto/calls/call_controller.dart';
+import 'package:assisto/calls/call_video_profile.dart'; // calls-quality
 import 'package:assisto/calls/webrtc_media.dart';
 import 'package:assisto/config.dart';
+import 'package:assisto/perf/low_ram.dart'; // calls-quality
 import 'package:assisto/realtime/realtime_transport.dart';
+
+import 'support/call_quality_watch.dart'; // calls-quality
 
 const _ctl = String.fromEnvironment('CALLS2EMU_CTL', defaultValue: 'http://10.0.2.2:8710');
 const _phoneB = String.fromEnvironment('REALITY_PHONE_B', defaultValue: '01700000002');
@@ -158,6 +162,10 @@ class Peer extends ChangeNotifier {
         final inc = await _until('A\'s call ringing on B', () => incoming.length > seen ? incoming.last : null,
             (a['timeout'] as num?)?.toInt() ?? 30);
         final id = (inc['call_id'] as num).toInt();
+        // calls-quality: relay-only ICE when A asks for the TURN proof
+        WebRtcCallMedia.debugIcePolicy = a['relayOnly'] == true ? 'relay' : null;
+        // calls-quality: a fresh app session (no weak uplink remembered)
+        if (a['freshProfile'] == true) CallVideoProfile.lastUplinkKbps = null;
         _set('answering call $id (video=${inc['video']}, camera ${blocked ? 'UNAVAILABLE' : 'ok'})');
         await api.postJson('/circle/calls/$id/event', {'event': 'ringing'});
         final m = media = WebRtcCallMedia(cameraBlocked: blocked);
@@ -180,6 +188,7 @@ class Peer extends ChangeNotifier {
         final members = await api.getJson('/circle/members');
         final edge = (((members['results'] ?? members['members']) as List).cast<Map>())
             .firstWhere((m) => '${m['name']}'.contains('Rahim'));
+        WebRtcCallMedia.debugIcePolicy = a['relayOnly'] == true ? 'relay' : null; // calls-quality
         final m = media = WebRtcCallMedia(cameraBlocked: blocked);
         final c = call = CallController(
           media: m,
@@ -212,14 +221,20 @@ class Peer extends ChangeNotifier {
         // A times the TRANSPORT (and the warm-up is a number of its own).
         final sw = Stopwatch()..start();
         var enc = 0;
+        int? firstAt; // calls-quality: B's own clock at its camera's first encoded frame
         while (sw.elapsed < const Duration(seconds: 12)) {
           enc = (await c.media.stats()).videoFramesEncoded ?? 0;
-          if (enc > 0) break;
-          await Future<void>.delayed(const Duration(milliseconds: 250));
+          if (enc > 0) {
+            firstAt = DateTime.now().millisecondsSinceEpoch;
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 50));
         }
+        _log('CALLQ camera_first_frame device_ms=$firstAt');
         _set('camera ON (first encoded frame after ${sw.elapsedMilliseconds} ms)');
         return {'cameraOn': c.cameraOn, 'cameraUnavailable': media?.cameraUnavailable,
             'framesEncoded': enc, 'firstFrameMs': enc > 0 ? sw.elapsedMilliseconds : null,
+            'firstFrameAt': firstAt, // calls-quality
             // calls-camfast: the camera went out on the pre-negotiated slot
             // (no reneg_request / reneg_offer round trips)
             'replaceTrack': c.log.contains('camera-on:replace-track'),
@@ -255,6 +270,10 @@ class Peer extends ChangeNotifier {
           'video': c.videoOn,
           'cameraOn': c.cameraOn,
           'remoteCameraOn': c.remoteCameraOn,
+          // calls-2emu: the weak-network policy pauses MY video below 40 kbps (calls-quality; was 120)
+          // (gate 44256598783: emulator overload -> estimate 118 kbps)
+          'pausedForNet': c.videoPausedForNet,
+          'availableKbps': s.availableKbps,
         };
       }
       case 'waitEnded': {
@@ -281,6 +300,27 @@ class Peer extends ChangeNotifier {
       }
       case 'incomingCount': {
         return {'count': incoming.length};
+      }
+      // calls-quality: one quality snapshot / a measured window on B
+      case 'quality': {
+        final c = _need();
+        return {...await (c.media as WebRtcCallMedia).debugQuality(), 'phase': '${c.phase}',
+            'rung': c.netPolicy.rung, 'targetHeight': c.netPolicy.targetHeight,
+            'uplinkKbps': c.netPolicy.uplinkKbps, 'ramMb': LowRamTuning.ramMb};
+      }
+      case 'clock': { // device clock - host clock (ms), NTP-style midpoint
+        final t0 = DateTime.now().millisecondsSinceEpoch;
+        final h = await _req('GET', '/clock');
+        final t1 = DateTime.now().millisecondsSinceEpoch;
+        return {'offset_ms': (t0 + t1) ~/ 2 - (h['host_ms'] as num).toInt(), 'rtt_ms': t1 - t0};
+      }
+      case 'watch': {
+        final c = _need();
+        final m = c.media as WebRtcCallMedia;
+        final secs = (a['seconds'] as num?)?.toInt() ?? 10;
+        final w = await watchQuality(m.debugQuality, Duration(seconds: secs));
+        _set('watch ${a['label'] ?? ''}: ${qualityLine(w)}');
+        return {...w, 'phase': '${c.phase}', 'log': c.log.skip(c.log.length > 80 ? c.log.length - 80 : 0).toList()};
       }
     }
     throw ArgumentError('unknown command $cmd');
@@ -343,6 +383,10 @@ Future<void> _loop(Peer p) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // calls-quality: read this emulator's RAM (the 720p / 480p camera decision)
+  try {
+    await LowRamTuning.apply();
+  } catch (_) {}
   final p = Peer();
   runApp(_PeerApp(p));
   unawaited(_loop(p));
@@ -368,20 +412,24 @@ class _PeerApp extends StatelessWidget {
                     child: Text('PEER B — ${p.status}',
                         style: const TextStyle(color: Colors.white, fontSize: 16)),
                   ),
-                  Expanded(
-                    flex: 3,
-                    child: Container(
-                      color: const Color(0xFF202020),
-                      child: m == null ? const SizedBox.shrink() : m.remoteView(),
+                  // calls-quality: ONE small video view (A's picture) — the
+                  // peer's own preview cost a second swiftshader texture on a
+                  // shared 4-vCPU host (b330 gate: A's estimate fell to 118
+                  // kbit/s); B's camera state is in the status line
+                  Center(
+                    child: SizedBox(
+                      width: 240,
+                      height: 320,
+                      child: Container(
+                        color: const Color(0xFF202020),
+                        child: m == null ? const SizedBox.shrink() : m.remoteView(),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    flex: 2,
-                    child: Container(
-                      color: const Color(0xFF303030),
-                      child: m == null ? const SizedBox.shrink() : m.localView(),
-                    ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text('camera ${p.call?.cameraOn == true ? 'ON' : 'off'}',
+                        style: const TextStyle(color: Colors.white70)),
                   ),
                 ]);
               },

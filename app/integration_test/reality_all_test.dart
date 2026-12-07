@@ -38,6 +38,7 @@ import 'flows/onboarding_flow.dart';
 import 'flows/personal_flow.dart';
 import 'flows/quranblood_flow.dart'; // gap-quranblood
 import 'flows/remmeter_flow.dart';
+import 'flows/recovery_flow.dart'; // gap-recovery
 import 'flows/safe_journey_flow.dart';
 import 'flows/sos_journey_flow.dart'; // qjourney
 import 'flows/journey_v2_flow.dart'; // qjourney
@@ -46,11 +47,15 @@ import 'flows/itag_flow.dart'; // itag-proof
 import 'flows/sj_proof_flow.dart'; // sjproof
 import 'flows/antitheft_e2e_flow.dart'; // antitheft-e2e
 import 'flows/train_proof_flow.dart'; // train-e2e
+import 'flows/pay_proof_flow.dart'; // plans-credits
 import 'flows/sweep_flow.dart';
+import 'flows/vehicle_st906_flow.dart'; // vehicle-e2e
 import 'flows/save_sweep_flow.dart'; // savesweep
 import 'flows/lp_flow.dart'; // gap-lp
 import 'flows/ai_reply_flow.dart'; // ai-reply-core
 import 'flows/ledger_proof_flow.dart'; // proof-ledger
+import 'flows/nearby_city_flow.dart'; // gap-nearby
+import 'flows/homefeed_flow.dart'; // homefeed
 import 'support/harness.dart';
 
 void main() {
@@ -64,6 +69,7 @@ void main() {
   if (on('personal') || on('city')) registerCityFlows(); // gap-city (City Service, CI sample data)
   if (on('personal')) registerBudgetRemittanceFlows(); // budrem (flag allow-listed for A by the seed)
   if (on('personal') || on('billing')) registerBillingFlows(); // billapp
+  if (on('family')) registerSosNumbersFlows(); // sos-numbers: first after sign-in
   if (on('family')) registerFamilyCircleFlows();
   if (on('family')) registerSafeJourneyFlows(); // journey100
   if (on('family')) registerFamilyAlertsFlows(); // family100
@@ -90,7 +96,11 @@ void main() {
   // flagproof: hidden features' two-account proofs (group 'flagproof')
   if (on('flagproof')) registerFlagproofFlows();
   if (on('quranblood')) registerQuranBloodFlows(); // gap-quranblood
+  // gap-nearby: Nearby + City proof (real GPS moves, airplane mode) -> opt-in group 'nearbycity'
+  if (only.split(',').contains('nearbycity')) registerNearbyCityFlows();
   if (on('sweep')) registerSweepFlow();
+  // homefeed: Today facts (dated, outage honest, offline copy < 1 s) — opt-in group 'homefeed'
+  if (only.split(',').contains('homefeed')) registerHomefeedFlows();
   // e2eproof: the 8 proof flows need settings_e2eproof's fakes -> opt-in only (e2e.yml)
   if (only.split(',').contains('e2e')) registerE2eProofFlows();
   // camflows: CCTV brand clouds need settings_e2eproof + the vendor sim -> opt-in (camflows.yml)
@@ -111,8 +121,16 @@ void main() {
   // calls-2emu: needs the SECOND emulator running the call peer + the control
   // channel (calls2emu.yml / tools/calls2emu/run.sh) -> opt-in only
   if (only.split(',').contains('calls2emu')) registerCallsTwoEmuFlows();
+  if (only.split(',').contains('calls2emu')) registerCallsQualityFlows(); // calls-quality
   // gap-carecall: Care Call main path (needs settings_e2eproof's tick + outbox) -> opt-in (e2e.yml start+carecall)
   if (only.split(',').contains('carecall')) registerCareCallProofFlows();
+  // gap-recovery: lost phone -> email code -> keys back; needs settings_e2eproof
+  // + E2E_FAKE_EMAIL=1 (captured mail) -> opt-in only (e2e.yml group=start+recovery)
+  if (only.split(',').contains('recovery')) registerRecoveryFlows();
+  // plans-credits: plans & credits proof needs settings_e2eproof's fake gateway -> opt-in (e2e.yml start+payproof)
+  if (only.split(',').contains('payproof')) registerPayProofFlows();
+  // vehicle-e2e: simulated ST-906 over TCP (tracker :5023) -> opt-in (reality.yml only=vehicle)
+  if (only.split(',').contains('vehicle')) registerVehicleSt906Flows();
   // itag-proof: Bluetooth iTag with a fake tag behind the platform channel -> opt-in (reality.yml only=itag)
   if (only.split(',').contains('itag')) registerItagFlows();
   // offline1st: the offline proof (real airplane mode) — nightly with the

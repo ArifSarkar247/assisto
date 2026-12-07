@@ -187,6 +187,28 @@ void registerE2eProofFlows() {
       f.expectHttp('POST', '/auth/otp/login');
       await f.shot('logged-in-a');
     });
+    await f.step('code sign-in: "Is your old phone lost?" -> "No, my other phones are fine"', () async {
+      // gap-recovery: a code sign-in offers to sign out the account's OTHER
+      // signed-in phones. A is also signed in elsewhere in this run (the
+      // seed's and the other legs' sessions), so the check must appear; the
+      // user here keeps them (signing them out would end those sessions).
+      // The check loads the device list first (<= 8 s), so wait for it or
+      // for home; with no other session it rightly never shows.
+      final check = find.byKey(const Key('lost-check'));
+      final until = DateTime.now().add(const Duration(seconds: 15));
+      while (DateTime.now().isBefore(until) && check.evaluate().isEmpty) {
+        await f.pumpFor(const Duration(seconds: 1));
+      }
+      if (check.evaluate().isEmpty) {
+        f.note('no other A session was signed in (lost-phone check not shown)');
+        return;
+      }
+      await f.shot('lost-phone-check');
+      await f.tap(find.byKey(const Key('lost-keep')), settleSeconds: 3);
+      if (find.byKey(const Key('lost-check')).evaluate().isNotEmpty) {
+        throw TestFailure('"No, my other phones are fine" did not close the check');
+      }
+    });
     await f.step('onboarding (if shown) -> home', () async {
       for (var i = 0; i < 4; i++) {
         final skip = find.text(f.t.skip).hitTestable();

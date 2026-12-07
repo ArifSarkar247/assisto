@@ -80,6 +80,7 @@ import '../widgets/paywall_sheet.dart'; // p2-money
 import '../calls/group_call_api.dart'; // group-calls
 import '../calls/group_call_controller.dart' show GroupCallError; // group-calls
 import '../calls/group_call_join_bar.dart'; // group-calls
+import '../halaladz/hidden_admin.dart'; // hidden-admin
 import 'group_call_screen.dart'; // group-calls
 import '../messaging/chat_decor/chat_control.dart'; // cde-chat
 import '../messaging/chat_decor/chat_themes.dart';
@@ -571,6 +572,17 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
   StreamSubscription<String>? _newSub;
   bool _seenPending = false;
 
+  /// hidden-admin: the server answered 403 use_official_profile for this
+  /// group — this personal account is a hidden admin here. Stop "seen"
+  /// (no error loop) and show the how-to-post note instead of the composer.
+  bool _hiddenAdmin = false;
+
+  void _enterHiddenAdmin() {
+    _seenPending = false;
+    if (_hiddenAdmin || !mounted) return;
+    setState(() => _hiddenAdmin = true);
+  }
+
   void _onReceipt(ReceiptUpdate u) {
     if (!mounted || u.chat != _chatKey) return;
     var changed = false;
@@ -628,6 +640,7 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
   }
 
   Future<void> _markSeen() async {
+    if (_hiddenAdmin) return; // hidden-admin: the server refuses it; never retry
     // e-gaps: never "seen" behind the chat lock
     if (ChatLockStore.instance.isLockedSync(_chatKey) &&
         !ChatLockSession.isChatOpen(_chatKey)) {
@@ -642,8 +655,11 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     try {
       await _api.c3ChatSeen('group', _gid);
       BadgesBus.instance.poke(); // b2-badges: home badge re-fetch
-    } catch (_) {
-      // Retried on the next poll tick / reopen; the local badge is already 0.
+    } catch (e) {
+      // hidden-admin: a refusal for this account is final for this chat.
+      if (isUseOfficialProfile(e)) _enterHiddenAdmin();
+      // Otherwise retried on the next poll tick / reopen; the local badge is
+      // already 0.
     }
   }
 
@@ -698,7 +714,8 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
 
   /// In announcements-only mode only admins may post (mirrors
   /// core/logic/circle_groups.can_post).
-  bool get _canPost => !_announcementsOnly || _myRole == 'admin';
+  bool get _canPost =>
+      !_hiddenAdmin && (!_announcementsOnly || _myRole == 'admin');
 
   /// Keep the older pages already loaded (scroll-up) when the newest page
   /// is re-read.
@@ -989,6 +1006,7 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
       }
     } catch (e) {
       ok = false;
+      if (isUseOfficialProfile(e)) _enterHiddenAdmin(); // hidden-admin
       // offline2: NO ANSWER (offline, Wi-Fi <-> data, 5xx) is not the user's
       // problem — like the 1:1 chat the message waits with its clock in the
       // encrypted outbox and goes by itself. Only a REFUSAL (4xx) stays red.
@@ -1032,7 +1050,8 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     } else {
       // §21 honest failed-send: keep the text so the user can resend, and
       // surface a failure banner (rendered above the composer).
-      _failedText = text;
+      // hidden-admin: the note replaces the composer; the text stays typed.
+      if (!_hiddenAdmin) _failedText = text;
     }
     if (mounted) setState(() => _sending = false);
     if (ok) await _load();
@@ -1117,10 +1136,14 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
               title: '${widget.group['name'] ?? ''}')));
       unawaited(_joinBar.currentState?.refresh());
     } on GroupCallError catch (e) {
+      // hidden-admin: the refusal says how to call as the official profile.
+      final hidden = e.status == 403 && e.message == kUseOfficialProfile;
+      if (hidden) _enterHiddenAdmin();
       if (mounted) {
         messenger.showSnackBar(SnackBar(
             key: const Key('gcall-start-error'),
-            content: Text(groupErrorLine(t, e))));
+            content: Text(
+                hidden ? t.hiddenAdminUseOfficial : groupErrorLine(t, e))));
       }
     } finally {
       _startingCall = false;
@@ -1368,10 +1391,17 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
 
   /// Honest failure: the server's own reason when it gave one, else a
   /// generic "couldn't do that". Never a fake "pending".
-  void _fail(Object e) =>
-      _toast(e is ApiException && e.message.isNotEmpty
-          ? e.message
-          : _t.grpActionFailed);
+  void _fail(Object e) {
+    // hidden-admin: never show the raw code; say how to post instead.
+    if (isUseOfficialProfile(e)) {
+      _enterHiddenAdmin();
+      _toast(_t.hiddenAdminUseOfficial);
+      return;
+    }
+    _toast(e is ApiException && e.message.isNotEmpty
+        ? e.message
+        : _t.grpActionFailed);
+  }
 
   Future<void> _chooseMute() async {
     final v = await showGroupOptionPicker(
@@ -3246,7 +3276,33 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     );
   }
 
+  /// hidden-admin: shown instead of the composer — how to post as the
+  /// official profile. Never an error banner, never a dead end.
+  Widget _hiddenAdminNote() {
+    return SafeArea(
+      child: Container(
+        key: const Key('hiddenAdminNote'),
+        width: double.infinity,
+        padding: const EdgeInsets.all(Gap.lg),
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.visibility_off_rounded, size: 18),
+            const SizedBox(width: Gap.sm),
+            Flexible(
+              child: Text(_t.hiddenAdminUseOfficial,
+                  style: AType.bodyMedium.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _composer() {
+    if (_hiddenAdmin) return _hiddenAdminNote();
     if (!_canPost) {
       return SafeArea(
         child: Container(

@@ -120,6 +120,20 @@ MAP_TILE_ATTRIBUTION = os.getenv("MAP_TILE_ATTRIBUTION",
                                  "© MapTiler © OpenStreetMap contributors")
 MAP_TILE_MAX_ZOOM = int(os.getenv("MAP_TILE_MAX_ZOOM", "19"))
 
+# ---- halaladz ---- HalalAdz partner integration (core/halaladz.py). The shared
+# HMAC secret lives ONLY in the server's secrets env file (never in git). Empty
+# = the whole HalalAdz link + notify + support feature is OFF (503/disabled).
+HALALADZ_SHARED_SECRET = os.getenv("HALALADZ_SHARED_SECRET", "")
+HALALADZ_API_BASE = os.getenv("HALALADZ_API_BASE", "https://api.halaladz.com")
+# hzteam: SEPARATE secret for the support-answer API (HalalAdz Help bot);
+# the bot stays OFF while it is empty. Set with bin/set-secret.
+HALALADZ_SUPPORT_SECRET = os.getenv("HALALADZ_SUPPORT_SECRET", "")
+# The support-answer API's field that marks a TEST / preparation question (not
+# from a real member). Empty until HalalAdz names it; test questions are then
+# marked only by the "test-" message_id and the "-test" community_id.
+HALALADZ_TEST_FIELD = os.getenv("HALALADZ_TEST_FIELD", "")
+# ---- /halaladz ----
+
 # Relay bandwidth budget the bandwidth alert compares against (bytes/s;
 # 31250000 = 250 Mbit/s = half the t3.large 512 Mbit/s network baseline).
 TURN_RELAY_BUDGET_BYTES_S = int(os.getenv("TURN_RELAY_BUDGET_BYTES_S", "31250000"))
@@ -307,3 +321,7 @@ PLAY_PACKAGE_NAME = os.getenv("PLAY_PACKAGE_NAME", "com.assisto.assisto")
 # train-engine (Train Tracker V2): live state `train:live:<no>` in the box's
 # existing Redis (redis-py). Empty = use the Django cache (tests / no Redis).
 TRAIN_LIVE_REDIS_URL = os.getenv("TRAIN_LIVE_REDIS_URL", "redis://127.0.0.1:6379/0")
+
+# 6 Dec: https base for shared links (/i/, /g/, QR). The old assisto.asalify.com
+# domain is retired (it now points at the old server and fails TLS).
+APP_DEEP_LINK_BASE_HTTPS = os.environ.get("APP_DEEP_LINK_BASE_HTTPS", "https://lifeassisto.com")

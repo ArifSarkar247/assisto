@@ -1,4 +1,5 @@
 import 'family_v3/family_entry.dart'; // fcscreen
+import 'halaladz/managed_ui.dart' show ManagedBannerHost; // hzteam
 import 'diag/app_version.dart'; // min-build
 import 'messaging/bubble_card.dart' show maybeAskBubblesOnInstallDay; // bubbles2
 import 'audio/audio_route_service.dart' show AudioRouteService;
@@ -76,6 +77,8 @@ import 'perf/low_data.dart' show LowDataMode; // faststart
 import 'perf/circle_warm.dart'; // faststart
 import 'invite/invite_link.dart'; // invite-join
 import 'invite/space_link.dart'; // channels: /ch/ + /cm/ links
+import 'halaladz/halaladz_link.dart'; // halaladz
+import 'halaladz/halaladz_screen.dart'; // halaladz
 import 'screens/messenger/communities_home_screen.dart' show SpaceLinkScreen; // channels
 import 'invite/invite_router.dart'; // invite-join
 import 'services/missing_nearby_sync.dart'; // missing
@@ -334,8 +337,11 @@ class AssistoApp extends StatelessWidget {
                 // b1-calls: "tap to return to the call" bar while a call is
                 // minimized (nothing extra is drawn otherwise).
                 // offline1st: the small "Offline" strip (nothing while online)
-                child: CallMiniBarHost(
-                    child: OfflineStrip(child: child ?? const SizedBox.shrink())),
+                // hzteam: "acting as HalalAdz Team" strip (nothing otherwise)
+                child: ManagedBannerHost(
+                    child: CallMiniBarHost(
+                        child: OfflineStrip(
+                            child: child ?? const SizedBox.shrink()))),
               ),
             );
           },
@@ -356,6 +362,8 @@ class AssistoApp extends StatelessWidget {
               SpaceLink.route(s, (l) => SpaceLinkScreen(link: l)) ??
               PhoneCamLink.route(s) ?? // cctvphone: /pc/<code> pairing link
               ShopChatLink.route(s) ?? // bizai: /shop/<code> shop chat
+              HalalAdzDeepLink.route( // halaladz: assisto://link-halaladz?code=
+                  s, (code) => HalalAdzScreen(initialCode: code)) ??
               WebPhotoLink.route(
                   s, (token) => WebPhotoLinkScreen(token: token)),
         );
@@ -422,6 +430,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
           context,
           PlatformDispatcher.instance.defaultRouteName,
           (l) => SpaceLinkScreen(link: l));
+      // halaladz: cold-start assisto://link-halaladz?code=CODE
+      HalalAdzDeepLink.maybeOpenColdStart(
+          context,
+          PlatformDispatcher.instance.defaultRouteName,
+          (code) => HalalAdzScreen(initialCode: code),
+          loggedIn: context.read<AppState>().loggedIn);
     });
   }
 
@@ -769,6 +783,18 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
         } catch (_) {}
       });
     }
+    // halaladz: a HalalAdz link code that arrived signed out.
+    final hzCode = HalalAdzDeepLink.pending;
+    if (hzCode != null) {
+      HalalAdzDeepLink.pending = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => HalalAdzScreen(initialCode: hzCode)));
+        } catch (_) {}
+      });
+    }
     // tl1: OEM background guide, shown ONCE after login as a pushed route
     // (never part of the home screen). Android only; runs seconds after the
     // first frame, one prefs read + one native lookup, all crash-guarded.
@@ -780,6 +806,7 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     RingCheckGate.schedule(
         context, () => const RingChecklistScreen(firstRun: true),
         then: maybeAskBubblesOnInstallDay);
+    RingCheckGate.armed = true; // calls-quality: offer again after the first call
     // Only resolve the home swap once we're past login + onboarding, so the
     // normal startup flow is never disturbed.
     _resolveElderly();

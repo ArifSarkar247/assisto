@@ -985,7 +985,7 @@
   "onbInviteCopied": "Invite copied",
   "onbInviteCopy": "Copy link",
   "onbInviteIvr": "Invite by call for feature phones (IVR)",
-  "onbInviteMessage": "I'd like to add you on Assisto so we can look after our family together. Get the app: https://assisto.asalify.com",
+  "onbInviteMessage": "I'd like to add you on Assisto so we can look after our family together. Get the app: https://lifeassisto.com",
   "onbInviteQr": "QR invite",
   "onbInviteSms": "SMS",
   "onbLinkParentSub": "Enter their phone number, then send an invite.",
@@ -53298,9 +53298,15 @@
   "@tr2PasteHint": {
     "description": "train-app (Train Tracker V2)"
   },
-  "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳4). Open the reply, tap Share, then Assisto — or copy it and paste here.",
+  "tr2PasteHow": "From your SMS app send TR and the train number to 16318 (costs ৳{cost}). Open the reply, tap Share, then Assisto — or copy it and paste here.",
   "@tr2PasteHow": {
-    "description": "train-app (Train Tracker V2)"
+    "description": "train-app (Train Tracker V2)",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "description": "the railway SMS fee in the UI digits (train_paste_screen.dart kRailSmsFeeTaka)"
+      }
+    }
   },
   "tr2PasteHowTitle": "How to get the 16318 reply",
   "@tr2PasteHowTitle": {
@@ -55104,5 +55110,557 @@
   "ccErrPastTime": "That time has already passed on that day. Pick a later time, or change the date.",
   "@ccErrPastTime": {
     "description": "gap-carecall: Care Call New screen error when a one-time call's date + time is already in the past on the receiver's clock"
+  },
+  "recovOtpInvalid": "That code didn't match. {left} tries left.",
+  "@recovOtpInvalid": {
+    "description": "Wrong OTP code; left is already in UI digits (Bangla digits in bn).",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "recovOtpLocked": "Too many wrong codes. Please try again in {minutes} min.",
+  "@recovOtpLocked": {
+    "description": "OTP lockout; minutes already in UI digits.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "recovResendInMin": "You can ask for a new code in {minutes} min",
+  "@recovResendInMin": {
+    "description": "Resend button while locked for longer than 90 s; minutes in UI digits.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "recovLostTitle": "Is your old phone lost?",
+  "@recovLostTitle": {
+    "description": "Title of the screen shown after signing in with a one-time code while other phones are still signed in."
+  },
+  "recovLostBody": "You signed in with a one-time code. Your account is still signed in on the phones below. If a phone is lost, stolen or not yours, sign it out now — whoever holds it can no longer open your chats, money or family.",
+  "@recovLostBody": {
+    "description": "Body of the lost-phone check screen."
+  },
+  "recovLostSignOutAll": "Sign out all other phones",
+  "@recovLostSignOutAll": {
+    "description": "Primary button: revoke every other session."
+  },
+  "recovLostKeep": "No, my other phones are fine",
+  "@recovLostKeep": {
+    "description": "Secondary button: keep the other phones signed in."
+  },
+  "recovLostDone": "Done. Phones signed out: {count}.",
+  "@recovLostDone": {
+    "description": "Snackbar after signing out the other phones; count in UI digits.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "recovLostFailed": "Could not sign them out right now. Try again from Settings → Account & security.",
+  "@recovLostFailed": {
+    "description": "Error when sign-out of the other phones failed."
+  },
+  "recovLostNext": "Next: change your password in Settings → Account & security, so a lost phone can't sign in again.",
+  "@recovLostNext": {
+    "description": "Next-step hint under the buttons."
+  },
+  "nearbyRefreshedNow": "List updated just now.",
+  "@nearbyRefreshedNow": {
+    "description": "gap-nearby"
+  },
+  "nearbyRefreshFailedSaved": "Couldn't update — showing the list saved on this phone.",
+  "@nearbyRefreshFailedSaved": {
+    "description": "gap-nearby"
+  },
+  "nearbyOfflineSavedOn": "Offline — showing the list saved on {when}.",
+  "@nearbyOfflineSavedOn": {
+    "description": "gap-nearby",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyUnnamedPlace": "{kind} (no name on the map)",
+  "@nearbyUnnamedPlace": {
+    "description": "gap-nearby",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyPhoneSrcOsm": "Number source: OpenStreetMap",
+  "@nearbyPhoneSrcOsm": {
+    "description": "gap-nearby"
+  },
+  "nearbyPhoneSrcAdmin": "Number checked by Assisto",
+  "@nearbyPhoneSrcAdmin": {
+    "description": "gap-nearby"
+  },
+  "nearbyNoPhoneListed": "No phone number is listed for this place. In an emergency, call the official numbers at the top.",
+  "@nearbyNoPhoneListed": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairTitle": "Fare between two stations",
+  "@cityMetroPairTitle": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairFrom": "From station",
+  "@cityMetroPairFrom": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairTo": "To station",
+  "@cityMetroPairTo": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairSame": "Pick two different stations.",
+  "@cityMetroPairSame": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairUnknown": "The fare for these two stations is not in our data yet.",
+  "@cityMetroPairUnknown": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairFromChart": "From the official station fare chart.",
+  "@cityMetroPairFromChart": {
+    "description": "gap-nearby"
+  },
+  "cityMetroPairFromRate": "Official rate for {km} km along the line.",
+  "@cityMetroPairFromRate": {
+    "description": "gap-nearby",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "bspCodCardTitle": "Cash on delivery — order #{id}",
+  "@bspCodCardTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "bspCodSend": "Ask the customer to confirm",
+  "bspCodSentDone": "Confirmation sent with Yes / No buttons",
+  "bspCodStageNone": "Not confirmed yet. The customer gets the order details with Yes / No buttons; one reminder after 6 hours, then the order is cancelled if there is no reply.",
+  "bspCodStageAsked": "Waiting for the customer's Yes / No",
+  "bspCodStageReminded": "Reminder sent. The order is cancelled if there is no reply",
+  "bspCodStageConfirmed": "The customer confirmed. You can pack and ship it",
+  "bspCodStageDeclined": "The customer cancelled. Stock was added back",
+  "bspCodStageNoReply": "No reply, so the order was cancelled. Stock was added back",
+  "uwAgoJustNow": "just now",
+  "@uwAgoJustNow": {
+    "description": "homefeed: Today facts freshness"
+  },
+  "uwAgoMin": "{n} min ago",
+  "@uwAgoMin": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "uwAgoHours": "{n} h ago",
+  "@uwAgoHours": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "uwAgoDays": "{n} days ago",
+  "@uwAgoDays": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "uwOfflineCopyAgo": "You're offline — showing the copy saved {ago}.",
+  "@uwOfflineCopyAgo": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "uwSavedCopyRefreshing": "Copy saved {ago} — getting the latest…",
+  "@uwSavedCopyRefreshing": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "uwSourceStaleAgo": "The source isn't responding — last updated {ago}.",
+  "@uwSourceStaleAgo": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "uwPriceMayHaveChanged": "Entered {ago} — the price may have changed. Tap the source for today's.",
+  "@uwPriceMayHaveChanged": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "uwPrayerForDate": "Times for {date}",
+  "@uwPrayerForDate": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "uwSourceDownSince": "the source is not responding — last good data {ago}",
+  "@uwSourceDownSince": {
+    "description": "homefeed: Today facts freshness",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "uwSavedCopyTooOld": "the saved copy is too old — turn on the internet to update",
+  "@uwSavedCopyTooOld": {
+    "description": "homefeed: Today facts freshness"
+  },
+  "pcCctvFromLine": "From {price} a month for {cameras} cameras · {days} days free",
+  "@pcCctvFromLine": {
+    "description": "plans-credits: CCTV plan line on the Plans page; every number comes from the server's CCTV plan",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "cameras": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "pcCctvFromLineNoTrial": "From {price} a month for {cameras} cameras",
+  "@pcCctvFromLineNoTrial": {
+    "description": "plans-credits: CCTV plan line when no free trial is offered",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "cameras": {
+        "type": "String"
+      }
+    }
+  },
+  "pcCctvSeePrices": "Monthly plans for your shop cameras — open to see the prices.",
+  "@pcCctvSeePrices": {
+    "description": "plans-credits: CCTV plan line while the server's prices are not loaded (offline)"
+  },
+  "pcCctvNoStorePlain": "The CCTV plan is bought through Google Play. Open the CCTV plans to see the prices and how to buy.",
+  "@pcCctvNoStorePlain": {
+    "description": "plans-credits: CCTV locked sheet when the server's price is unknown"
+  },
+  "hzTile": "Link HalalAdz account",
+  "@hzTile": {
+    "description": "Settings tile: open the HalalAdz link / support / community screen (shown only when the server has HalalAdz on)."
+  },
+  "hzTileSub": "Link your account, support chat, official community",
+  "@hzTileSub": {
+    "description": "Settings tile subtitle when no HalalAdz account is linked."
+  },
+  "hzScreenTitle": "HalalAdz account",
+  "@hzScreenTitle": {
+    "description": "App bar title of the HalalAdz screen."
+  },
+  "hzLinkIntro": "Get the 8-character link code from your HalalAdz account and type it here. You get your HalalAdz notifications in Assisto.",
+  "@hzLinkIntro": {
+    "description": "HalalAdz screen: how linking works."
+  },
+  "hzOptionalNote": "Linking is optional. HalalAdz works on its own, and you can unlink any time.",
+  "@hzOptionalNote": {
+    "description": "HalalAdz screen: small note under the Link button."
+  },
+  "hzDeepLinkNote": "The code from the HalalAdz link is filled in. Tap Link account to confirm.",
+  "@hzDeepLinkNote": {
+    "description": "HalalAdz screen opened from assisto://link-halaladz?code=...: the code is prefilled, the person confirms."
+  },
+  "hzCodeLabel": "8-character code",
+  "@hzCodeLabel": {
+    "description": "Label of the link code field."
+  },
+  "hzLinkButton": "Link account",
+  "@hzLinkButton": {
+    "description": "Button: link the HalalAdz account with the typed code."
+  },
+  "hzLinking": "Linking…",
+  "@hzLinking": {
+    "description": "Link button while the request runs."
+  },
+  "hzLinkedAs": "Linked: {name}",
+  "@hzLinkedAs": {
+    "description": "The linked HalalAdz account's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hzLinkedNoName": "HalalAdz account linked",
+  "@hzLinkedNoName": {
+    "description": "Linked state when HalalAdz sent no display name; also the success toast."
+  },
+  "hzLinkedBenefit": "You get your HalalAdz notifications in Assisto too.",
+  "@hzLinkedBenefit": {
+    "description": "Linked card: what linking gives."
+  },
+  "hzUnlink": "Unlink",
+  "@hzUnlink": {
+    "description": "Button: remove the HalalAdz link."
+  },
+  "hzUnlinkConfirmTitle": "Unlink HalalAdz?",
+  "@hzUnlinkConfirmTitle": {
+    "description": "Unlink confirm dialog title."
+  },
+  "hzUnlinkConfirmBody": "HalalAdz notifications will stop coming to Assisto. Your HalalAdz account does not change.",
+  "@hzUnlinkConfirmBody": {
+    "description": "Unlink confirm dialog text."
+  },
+  "hzUnlinked": "HalalAdz unlinked",
+  "@hzUnlinked": {
+    "description": "Toast after unlinking."
+  },
+  "hzCancel": "Cancel",
+  "@hzCancel": {
+    "description": "Dialog cancel button on the HalalAdz screen."
+  },
+  "hzBack": "Go back",
+  "@hzBack": {
+    "description": "Button on the HalalAdz 'not available' state."
+  },
+  "hzRetry": "Try again",
+  "@hzRetry": {
+    "description": "Retry button on the HalalAdz screens."
+  },
+  "hzCodeBad": "The code must be 8 letters or numbers.",
+  "@hzCodeBad": {
+    "description": "Link code field error (checked on the phone before sending)."
+  },
+  "hzErrNetwork": "Couldn't reach Assisto. Check your internet and try again.",
+  "@hzErrNetwork": {
+    "description": "HalalAdz screens: network failure."
+  },
+  "hzErrGeneric": "Something went wrong. Please try again.",
+  "@hzErrGeneric": {
+    "description": "HalalAdz screens: unexpected failure."
+  },
+  "hzOff": "HalalAdz linking is not available right now.",
+  "@hzOff": {
+    "description": "HalalAdz screen when the server has the feature off."
+  },
+  "hzSupportTitle": "HalalAdz support",
+  "@hzSupportTitle": {
+    "description": "HalalAdz support chat title / tile."
+  },
+  "hzSupportTileSub": "Write to the HalalAdz team — text, photo or voice",
+  "@hzSupportTileSub": {
+    "description": "HalalAdz support tile subtitle."
+  },
+  "hzSupportEmpty": "Ask anything about HalalAdz. The team answers right here and you get a notification.",
+  "@hzSupportEmpty": {
+    "description": "HalalAdz support chat empty state."
+  },
+  "hzSupportHint": "Write a message",
+  "@hzSupportHint": {
+    "description": "HalalAdz support message field hint."
+  },
+  "hzSupportSend": "Send",
+  "@hzSupportSend": {
+    "description": "HalalAdz support send button tooltip."
+  },
+  "hzSupportPhoto": "Send a photo",
+  "@hzSupportPhoto": {
+    "description": "HalalAdz support photo button tooltip."
+  },
+  "hzSupportVoice": "Record a voice message",
+  "@hzSupportVoice": {
+    "description": "HalalAdz support voice button tooltip."
+  },
+  "hzSupportVoiceSent": "Voice message · {sec} s",
+  "@hzSupportVoiceSent": {
+    "description": "A voice message bubble with its length in seconds (digits already localized).",
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "hzSupportPhotoMsg": "Photo",
+  "@hzSupportPhotoMsg": {
+    "description": "A photo bubble label / fallback."
+  },
+  "hzSupportTeam": "HalalAdz team",
+  "@hzSupportTeam": {
+    "description": "Sender label of the team's replies."
+  },
+  "hzSupportYou": "You",
+  "@hzSupportYou": {
+    "description": "Sender label of the person's own messages."
+  },
+  "hzSupportResolved": "Marked as solved. Write again any time.",
+  "@hzSupportResolved": {
+    "description": "HalalAdz support chat: the team marked the thread solved."
+  },
+  "hzSupportFailed": "Not sent. Please try again.",
+  "@hzSupportFailed": {
+    "description": "HalalAdz support: a message could not be sent."
+  },
+  "hzCommunityTitle": "Official HalalAdz community",
+  "@hzCommunityTitle": {
+    "description": "HalalAdz screen: section with the official channel + community."
+  },
+  "hzCommunityChannel": "Announcements channel",
+  "@hzCommunityChannel": {
+    "description": "Official HalalAdz announcements channel (opens it)."
+  },
+  "hzCommunityGroup": "Discussion community",
+  "@hzCommunityGroup": {
+    "description": "Official HalalAdz community with the discussion group (opens it)."
+  },
+  "hzCommunityShare": "Share link and QR",
+  "@hzCommunityShare": {
+    "description": "Tooltip: share the channel / community invite link + QR."
+  },
+  "sosNumbersUnavailable": "Your family's saved emergency numbers could not be loaded — no internet. Call 999 below still works; your SOS reaches the family when the internet is back.",
+  "@sosNumbersUnavailable": {
+    "description": "Emergency page: no saved numbers on this phone and the server could not be reached."
+  },
+  "sosNumbersRetry": "Try again",
+  "@sosNumbersRetry": {},
+  "vehHoldTitle": "Not sent: the vehicle is moving",
+  "@vehHoldTitle": {
+    "description": "vehicle-e2e: dialog title when an engine cut is refused because the vehicle is moving"
+  },
+  "vehHoldBody": "Assisto can wait and send the engine cut only after the vehicle has stopped. If it does not stop within {min} minutes, nothing is sent and you are told.",
+  "@vehHoldBody": {
+    "description": "vehicle-e2e: hold offer; min = minutes, already in UI digits",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "vehHoldCta": "Cut once it stops",
+  "@vehHoldCta": {
+    "description": "vehicle-e2e: button, hold the engine cut until the vehicle stops"
+  },
+  "vehHoldNo": "Not now",
+  "@vehHoldNo": {
+    "description": "vehicle-e2e: button, do not hold the engine cut"
+  },
+  "vehHoldQueued": "Waiting for the vehicle to stop. The engine cut is sent only then (up to {min} minutes).",
+  "@vehHoldQueued": {
+    "description": "vehicle-e2e: snack after a held cut was confirmed; min in UI digits",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "vehCmdStHeld": "waiting for the vehicle to stop (up to {min} min)",
+  "@vehCmdStHeld": {
+    "description": "vehicle-e2e: command row state of a held engine cut; min in UI digits",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "vehCmdStNeverStopped": "not sent: the vehicle did not stop in time",
+  "@vehCmdStNeverStopped": {
+    "description": "vehicle-e2e: command row state when a held cut expired because the vehicle never stopped"
+  },
+  "memberCountPl": "{count, plural, =1{{n} member} other{{n} members}}",
+  "@memberCountPl": {
+    "description": "cm-invite-count: member count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "followerCountPl": "{count, plural, =1{{n} follower} other{{n} followers}}",
+  "@followerCountPl": {
+    "description": "cm-invite-count: follower count (count = the number, n = it in the UI's digits)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchTo": "Switch to {name}",
+  "@mgdSwitchTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchSub": "Official profile · members never see your personal profile",
+  "mgdBanner": "You are acting as {name}",
+  "@mgdBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdSwitchBack": "Switch back",
+  "mgdSwitching": "Switching…",
+  "mgdSwitchFailed": "Couldn't switch. Check the internet and try again.",
+  "mgdConfirmTitle": "Act as {name}?",
+  "@mgdConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mgdConfirmBody": "Members will see only the official profile, never yours. You return to your personal profile by yourself after 4 hours, or with one tap. Meanwhile your personal chats and calls wait, and their notifications may show without details.",
+  "mgdContinue": "Continue",
+  "cmxHzInstantJoin": "You are a HalalAdz publisher, so you can join every group at once.",
+  "cmxHzBotNotice": "Messages in this group are read by the HalalAdz Help bot so it can answer questions. Never post your own account, money, password or OTP here.",
+  "cmxHzBotLabel": "bot",
+  "cmxHzBotRole": "Answers questions · HalalAdz",
+  "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
+  "@hiddenAdminUseOfficial": {
+    "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
   }
 }
