@@ -1,4 +1,5 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+> ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10385** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10385 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **৭ ডিসেম্বর — HalalAdz সাপোর্ট API-তে পরীক্ষার প্রশ্ন:**
 - প্রশ্ন #১–৬ আমাদের পরীক্ষা বা প্রস্তুতির প্রশ্ন ছিল, আসল সদস্যের নয়। এর মধ্যে #২, #৩, #৬ গেছে HalalAdz টিমের তালিকায়।
