@@ -12,7 +12,6 @@ import '../../messenger_community_api.dart';
 import '../../messenger_group_api.dart';
 import '../../state.dart';
 import '../../theme.dart';
-import '../../widgets/notif_models.dart' show notifLocalizeDigits; // launchsweep
 import '../../widgets/msgr_community_card.dart';
 import '../../widgets/msgr_mod_report_sheet.dart';
 import '../../widgets/space_invite_sheet.dart'; // channels
@@ -21,6 +20,7 @@ import 'package:assisto/widgets/app_sheet.dart';
 import 'community_members_screen.dart';
 import 'community_message_requests_screen.dart';
 import 'community_settings_screen.dart';
+import '../../widgets/count_text.dart'; // cm-invite-count
 import '../../ads/sponsor_widgets.dart' show SponsoredPostSlot; // p2-money
 import '../../feature_gates.dart' show kCommunityAlertsBuilt; // f6
 
@@ -73,6 +73,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
   String? _role;
   bool get _isAdmin => (_role ?? widget.community['viewer_role']) == 'admin';
   final _busy = <String>{};
+  bool _instantJoin = false; // hzteam
 
   Future<void> _load() async {
     if (mounted) setState(() => _loading = true);
@@ -95,6 +96,9 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
         g['_state'] = 'requested';
       }
       if (r['viewer_role'] != null) _role = '${r['viewer_role']}';
+      // hzteam: a linked HalalAdz publisher joins the official groups at once
+      final cv = r['community'];
+      _instantJoin = cv is Map && cv['instant_join'] == true;
       final all = [...joined, ...requested, ...joinable];
       _announcements = all.firstWhere(
         (g) => '${g['kind'] ?? ''}' == 'announcements',
@@ -552,6 +556,23 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
                     ),
                   ),
                   if (!_backendReady) _pending(scheme),
+                  // hzteam: why the buttons say "Join" (not "Ask to join")
+                  if (_instantJoin && !_isAdmin)
+                    Padding(
+                      key: const Key('cm-hz-instant'),
+                      padding: const EdgeInsets.fromLTRB(
+                          Gap.lg, 0, Gap.lg, Gap.sm),
+                      child: Row(children: [
+                        Icon(Icons.verified_rounded,
+                            size: 18, color: scheme.ds.primaryInk),
+                        const SizedBox(width: Gap.sm),
+                        Expanded(
+                          child: Text(_t.cmxHzInstantJoin,
+                              style: AType.bodySmall
+                                  .copyWith(color: scheme.ds.primaryInk)),
+                        ),
+                      ]),
+                    ),
                   // join requests waiting for the admin come first
                   if (_isAdmin && _joinRequests.isNotEmpty) ...[
                     _header(_t.communityPendingRequests, scheme),
@@ -616,15 +637,104 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
     );
   }
 
+  /// cm-invite-count (owner 6 Dec): a group's rules are visible right under
+  /// its card (tap = the rules dialog, with Edit for admins), so a newcomer
+  /// reads them before joining — not hidden behind the overflow menu.
   Widget _groupCard(Map<String, dynamic> g, {bool announcements = false}) {
+    final card0 = _groupCardBody(g, announcements: announcements);
+    // hzteam: the honest "the HalalAdz Help bot reads this group" line
+    final card = g['bot_notice'] is Map ? _withBotNotice(card0, g) : card0;
+    final rules = '${g['rules'] ?? ''}'.trim();
+    if (rules.isEmpty) return card;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        card,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.sm),
+          child: Semantics(
+            button: true,
+            label: _t.communityViewRules,
+            child: InkWell(
+              key: ValueKey('cm-rules-${g['id']}'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _viewRules(g),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: Gap.md, vertical: Gap.sm),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.rule_rounded,
+                          size: 18, color: scheme.ds.primaryInk),
+                      const SizedBox(width: Gap.sm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(_t.communityRulesTitle,
+                                style: AType.labelMedium.copyWith(
+                                    color: scheme.ds.primaryInk,
+                                    fontWeight: FontWeight.w700)),
+                            Text(rules,
+                                style: AType.bodySmall
+                                    .copyWith(color: scheme.ds.muted)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// hzteam: visible + honest — the bot is a member of this group only and
+  /// reads its messages to answer questions.
+  Widget _withBotNotice(Widget card, Map<String, dynamic> g) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        card,
+        Padding(
+          key: ValueKey('cm-bot-${g['id']}'),
+          padding: const EdgeInsets.fromLTRB(Gap.lg + Gap.md, 0, Gap.lg, Gap.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.smart_toy_outlined, size: 18, color: scheme.ds.muted),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(_t.cmxHzBotNotice,
+                    style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _groupCardBody(Map<String, dynamic> g, {bool announcements = false}) {
     final state = '${g['_state'] ?? 'joined'}';
     if (state != 'joined') {
-      final openJoin = '${g['join_mode'] ?? 'request'}' == 'open';
+      final openJoin =
+          _instantJoin || '${g['join_mode'] ?? 'request'}' == 'open';
       return MsgrCommunityCard(
         name: '${g['name'] ?? ''}',
         description: '${g['description'] ?? ''}',
         photoRef: g['photo_ref']?.toString(),
-        countLabel: _t.communityMemberCount(notifLocalizeDigits(context, '${g['member_count'] ?? 0}')),
+        countLabel: memberCountText(context, g['member_count']),
         trailing: state == 'requested'
             ? MsgrActionChip(
                 label: _t.communityRequested,
@@ -647,7 +757,7 @@ class _CommunityDetailScreenState extends State<CommunityDetailScreen> {
       name: '${g['name'] ?? ''}',
       description: '${g['description'] ?? ''}',
       photoRef: g['photo_ref']?.toString(),
-      countLabel: _t.communityMemberCount(notifLocalizeDigits(context, '$count')),
+      countLabel: memberCountText(context, count),
       badge: announcementsOnly
           ? Row(
               mainAxisSize: MainAxisSize.min,

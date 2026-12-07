@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
 import '../ds/ds.dart';
+import 'count_text.dart'; // cm-invite-count
 
 /// Assisto Messenger — CHANNELS shared UI pieces (Step 3).
 ///
@@ -134,14 +135,12 @@ class MsgrChannelTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final bn = msgrIsBn(context);
     final name = '${channel['name'] ?? ''}';
     final handle = '${channel['handle'] ?? ''}';
     final verified = channel['is_verified'] == true;
     final count = (channel['follower_count'] as num?)?.toInt() ?? 0;
     final followers =
-        msgrLocalizeDigits(t.channelFollowerCount(count.toString()), bn);
+        followerCountText(context, count);
     final sub = handle.isEmpty ? followers : '@$handle · $followers';
     final ds = DsTokens.of(context);
     // designv2: the name wraps (never "…"); at a big font the actions move

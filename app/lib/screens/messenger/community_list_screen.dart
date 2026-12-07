@@ -9,9 +9,9 @@ import '../../l10n/app_localizations.dart';
 import '../../messenger_community_api.dart';
 import '../../state.dart';
 import '../../theme.dart';
-import '../../widgets/notif_models.dart' show notifLocalizeDigits; // launchsweep
 import '../../widgets/msgr_community_card.dart';
 import 'community_detail_screen.dart';
+import '../../widgets/count_text.dart'; // cm-invite-count
 
 /// Assisto Messenger — COMMUNITIES list (Step 3, item 1).
 ///
@@ -191,7 +191,7 @@ class _CommunityListScreenState extends State<CommunityListScreen> {
       name: '${g['name'] ?? ''}',
       description: '${g['description'] ?? ''}',
       photoRef: g['photo_ref']?.toString(),
-      countLabel: _t.communityMemberCount(notifLocalizeDigits(context, '$count')),
+      countLabel: memberCountText(context, count),
       badge: isAnnouncements
           ? _badge(_t.communityAnnouncementsGroup, Icons.campaign_rounded)
           : null,
