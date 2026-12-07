@@ -55662,5 +55662,13 @@
   "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
   "@hiddenAdminUseOfficial": {
     "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  },
+  "itgBtOffWatching": "Bluetooth is off, so your bag is NOT being watched. Turn it on to keep watching.",
+  "@itgBtOffWatching": {
+    "description": "itag-proof: tag screen card when Bluetooth was turned off while 'watch my bag' is on"
+  },
+  "itgTurnOnLocation": "Turn on location",
+  "@itgTurnOnLocation": {
+    "description": "itag-proof: button that opens Location settings (Android 8-11 need Location on for a Bluetooth search)"
   }
 }

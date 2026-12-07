@@ -26666,5 +26666,7 @@
   "cmxHzBotNotice": "এই গ্রুপের বার্তা HalalAdz Help বট পড়ে, যাতে প্রশ্নের উত্তর দিতে পারে। ব্যক্তিগত অ্যাকাউন্ট, টাকা, পাসওয়ার্ড বা OTP এখানে লিখবেন না।",
   "cmxHzBotLabel": "বট",
   "cmxHzBotRole": "প্রশ্নের উত্তর দেয় · HalalAdz",
-  "hiddenAdminUseOfficial": "আপনি গোপন অ্যাডমিন। পোস্ট করতে মেনু থেকে 'HalalAdz Team হিসেবে চালান' চাপুন।"
+  "hiddenAdminUseOfficial": "আপনি গোপন অ্যাডমিন। পোস্ট করতে মেনু থেকে 'HalalAdz Team হিসেবে চালান' চাপুন।",
+  "itgBtOffWatching": "ব্লুটুথ বন্ধ, তাই আপনার ব্যাগ এখন পাহারা হচ্ছে না। পাহারা চালু রাখতে ব্লুটুথ চালু করুন।",
+  "itgTurnOnLocation": "লোকেশন চালু করুন"
 }
