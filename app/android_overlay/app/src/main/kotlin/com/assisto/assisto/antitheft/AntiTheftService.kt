@@ -184,6 +184,8 @@ class AntiTheftService : Service(), SensorEventListener {
                 "photoTries" to (s?.photoTries ?: 0),
                 "photoOk" to (s?.photoOk ?: 0),
                 "photoErr" to (s?.photoErr ?: ""),
+                "snapAsk" to (s?.snapAsk ?: "no_engine"),
+                "camStep" to IntruderCamera.lastStep,
                 "lastCmd" to lastCmd,
                 "locEnabled" to LastLocation.locationEnabled(ctx),
                 "locPermission" to LastLocation.hasPermission(ctx),
@@ -590,6 +592,7 @@ class AntiTheftService : Service(), SensorEventListener {
     @Volatile internal var photoTries = 0
     @Volatile internal var photoOk = 0
     @Volatile internal var photoErr = ""
+    @Volatile internal var snapAsk = ""
     // antitheft2: grab rules from the server config + live facts
     private var nightGuard = false
     private var homeWifi: Set<String> = emptySet()
@@ -1012,8 +1015,15 @@ class AntiTheftService : Service(), SensorEventListener {
 
     /** at100: open-app intruder photo (see inAppIntruder). */
     internal fun postInAppIntruder(): Boolean {
-        if (!this::bg.isInitialized) return false
-        if (!intruderPhoto || !IntruderCamera.canAttempt(this)) return false
+        // antitheft-nine: say WHY no photo (debugState "snapAsk")
+        snapAsk = when {
+            !this::bg.isInitialized -> "no_worker"
+            !intruderPhoto -> "option_off"
+            !IntruderCamera.hasFrontCamera(this) -> "no_front_camera"
+            !IntruderCamera.hasPermission(this) -> "no_camera_permission"
+            else -> "posted"
+        }
+        if (snapAsk != "posted") return false
         bg.post {
             try { snapInApp() } catch (_: Throwable) {}
             try { doHeartbeat() } catch (_: Throwable) {}
@@ -1023,13 +1033,13 @@ class AntiTheftService : Service(), SensorEventListener {
 
     private fun snapInApp() {
         val now = System.currentTimeMillis()
-        if (now - lastPhotoAt < 60_000L) return
+        if (now - lastPhotoAt < 60_000L) { photoErr = "rate_limited"; return }
         lastPhotoAt = now
         // never covert: the system shutter sound (and Android's camera dot)
         try { android.media.MediaActionSound().play(android.media.MediaActionSound.SHUTTER_CLICK) } catch (_: Throwable) {}
         photoTries++
         val jpeg = IntruderCamera.captureJpeg(applicationContext)
-        if (jpeg == null) { photoErr = "no_frame"; return }
+        if (jpeg == null) { photoErr = "no_frame:" + IntruderCamera.lastStep; return }
         val cid = "intr-" + UUID.randomUUID().toString().take(12)
         val path = IntruderVault.seal(applicationContext, cid, jpeg)
         if (path == null) { photoErr = "seal"; return }

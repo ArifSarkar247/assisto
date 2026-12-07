@@ -116,4 +116,11 @@ void main() {
     expect(b, contains('out.compareAndSet(null, loc)'));
     expect(b, contains('cancels.forEach'));
   });
+
+  test('a LEGACY camera that refuses JPEG+YUV retries with JPEG alone', () {
+    final c = _read('IntruderCamera.kt');
+    final b = _after(c, 'var ses0 = configure(warmReader != null)', 400);
+    expect(b, contains('ses0 = configure(false)'));
+    expect(c, contains('lastStep = "config_failed"'));
+  });
 }

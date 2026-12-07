@@ -68,10 +68,16 @@ void registerAntiTheftNineFlows() {
       if (snaps.last != true) throw TestFailure('3rd wrong PIN did not ask for a photo: $snaps');
     });
     await f.step('the engine took ONE photo (emulated front camera)', () async {
-      await f.eventually('photo taken', () async {
-        final s = await atCh.invokeMethod<Map>('debugState');
-        return ((s?['photoOk'] as num?) ?? 0) >= 1;
-      }, seconds: 40);
+      try {
+        await f.eventually('photo taken', () async {
+          final s = await atCh.invokeMethod<Map>('debugState');
+          return ((s?['photoOk'] as num?) ?? 0) >= 1;
+        }, seconds: 40);
+      } catch (e) {
+        final s = await AtKit.state(f);
+        throw TestFailure('$e; snapAsk=${s['snapAsk']} tries=${s['photoTries']} '
+            'err=${s['photoErr']} camStep=${s['camStep']}');
+      }
       final s = await AtKit.state(f);
       f.note('photo tries=${s['photoTries']} ok=${s['photoOk']} err=${s['photoErr']}');
     });
