@@ -1142,7 +1142,12 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
       List<List<double>>? boxes;
       if (detect != null && jpeg != null) {
         boxes = await detect(jpeg);
-        if (boxes != null && boxes.isEmpty && guardNightPending) {
+        // cctv-accuracy: a DAY person must be on a second photo too
+        if (boxes != null && boxes.isNotEmpty && !guardLastNight && kPhoneDayConfirm > 1) {
+          final j2 = await grab();
+          final b2 = j2 == null ? null : await detect(j2);
+          if (b2 == null || b2.isEmpty) boxes = <List<double>>[];
+        } else if (boxes != null && boxes.isEmpty && guardNightPending) {
           final j2 = await grab();
           if (j2 != null) {
             final b2 = await detect(j2);
