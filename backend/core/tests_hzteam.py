@@ -340,6 +340,29 @@ class HelpBotTests(TestCase):
         self.assertIn("বিকাশ", self._bot_reply_text(q))
         self.assertEqual(HalalAdzBotQuestion.objects.get(message=q).state, "answered")
 
+    def test_test_questions_are_marked(self):
+        seen = {}
+
+        def fake(url, raw, headers, timeout=8):
+            seen.update(body=json.loads(raw))
+            return 200, {"status": "answered", "answer": "Dear publisher,\nYes.",
+                         "question_id": 9}
+
+        with mock.patch.object(HZ, "_post", side_effect=fake):
+            B.ask("prep-1", "Is joining free?", community_id=2, asker_id=5, test=True)
+        self.assertEqual(seen["body"]["message_id"], "test-prep-1")
+        self.assertEqual(seen["body"]["community_id"], "assisto-2-test")
+        self.assertNotIn("asker_ref", seen["body"])
+        self.assertNotIn("test", seen["body"])          # field unknown yet: not sent
+        with override_settings(HALALADZ_TEST_FIELD="is_test"), \
+                mock.patch.object(HZ, "_post", side_effect=fake):
+            B.ask("prep-2", "Is joining free?", community_id=2, test=True)
+        self.assertIs(seen["body"]["is_test"], True)
+        with mock.patch.object(HZ, "_post", side_effect=fake):   # members: unmarked
+            B.ask("asq_7", "Is joining free?", community_id=2, asker_id=5)
+        self.assertEqual(seen["body"]["message_id"], "asq_7")
+        self.assertNotIn("is_test", seen["body"])
+
     def test_escalated_note_then_team_answer_by_poll(self):
         with mock.patch.object(HZ, "_post", return_value=(200, {
                 "status": "escalated", "layer": None, "lang": "en",
