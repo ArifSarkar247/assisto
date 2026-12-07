@@ -110,7 +110,7 @@ object LastLocation {
             } else {
                 val listener = object : LocationListener {
                     override fun onLocationChanged(location: Location) {
-                        out.set(location)
+                        out.compareAndSet(null, location)
                         done.countDown()
                     }
                     // must be overridden: abstract before Android 10, and a
@@ -120,8 +120,13 @@ object LastLocation {
                     override fun onProviderEnabled(p: String) {}
                     override fun onProviderDisabled(p: String) {}
                 }
-                @Suppress("MissingPermission", "DEPRECATION")
-                lm.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+                // antitheft-nine: every enabled provider (as on Android 11+)
+                for (p in enabledProviders(lm).ifEmpty { listOf(provider) }) {
+                    try {
+                        @Suppress("MissingPermission", "DEPRECATION")
+                        lm.requestSingleUpdate(p, listener, Looper.getMainLooper())
+                    } catch (_: Throwable) {}
+                }
                 done.await(timeoutMs, TimeUnit.MILLISECONDS)
                 try { lm.removeUpdates(listener) } catch (_: Throwable) {}
             }

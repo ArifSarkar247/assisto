@@ -196,7 +196,11 @@ net_mode() {  # $1 = off|on
     | grep --line-buffered -oE 'REALITY_GEO -?[0-9.]+ -?[0-9.]+ [A-Za-z0-9_.-]+' \
     | while read -r _ lat lng f; do
         timeout 10 adb shell cmd location set-location-enabled true >/dev/null 2>&1 || true
-        timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true
+        # antitheft-nine: Android 8 (API 26) has no `cmd location`; switch GPS
+        # on the old way, and repeat the fix (the old image keeps its default
+        # location until a fix arrives while a provider is listening)
+        timeout 10 adb shell settings put secure location_providers_allowed +gps >/dev/null 2>&1 || true
+        for _ in 1 2 3; do timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true; sleep 1; done
         timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
         echo "$(date +%T) geo $lat $lng $f" >> "$OUT/geo.log"
       done ) &
@@ -245,7 +249,9 @@ at_unlock() {
   timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true; sleep 1
   timeout 10 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true; sleep 1
   timeout 10 adb shell input keyevent 82 >/dev/null 2>&1 || true; sleep 1
-  if timeout 10 adb shell locksettings verify --old "$AT_PIN" 2>/dev/null | grep -qi 'verified\|success'; then
+  # antitheft-nine: Android 8's `locksettings verify` does not say
+  # "verified" -> also trust our own marker (set by pin_on / lockshot)
+  if [ -f "$OUT/.at_pin" ] || timeout 10 adb shell locksettings verify --old "$AT_PIN" 2>/dev/null | grep -qi 'verified\|success'; then
     timeout 10 adb shell input text "$AT_PIN" >/dev/null 2>&1 || true
     timeout 10 adb shell input keyevent KEYCODE_ENTER >/dev/null 2>&1 || true
   fi
@@ -258,8 +264,8 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
       for t in test/fixtures/sensor_traces/fa_*.csv; do
         timeout 30 adb push "$t" "$DEV/traces/" >/dev/null 2>&1 && echo "pushed $(basename "$t")"
       done ;;
-    pin_on) timeout 20 adb shell locksettings set-pin "$AT_PIN" 2>&1 ;;
-    pin_off) timeout 20 adb shell locksettings clear --old "$AT_PIN" 2>&1 ;;
+    pin_on) timeout 20 adb shell locksettings set-pin "$AT_PIN" 2>&1; touch "$OUT/.at_pin" ;;
+    pin_off) timeout 20 adb shell locksettings clear --old "$AT_PIN" 2>&1; rm -f "$OUT/.at_pin" ;;
     lock_unlock)
       timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
       at_unlock
@@ -271,13 +277,15 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
     battery_reset) timeout 10 adb shell dumpsys battery reset 2>&1; echo reset ;;
     lockshot)
       timeout 20 adb shell locksettings set-pin "$AT_PIN" >/dev/null 2>&1 || true
+      touch "$OUT/.at_pin"
       timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
       timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true; sleep 2
       timeout 20 adb exec-out screencap -p > "$OUT/shots/$2.png" 2>/dev/null || true
       [ -s "$OUT/shots/$2.png" ] && echo "shot $2.png" || echo "shot MISSING"
       timeout 10 adb shell dumpsys notification --noredact 2>/dev/null | grep -c 'assisto_lost_message' | sed 's/^/lost_notif_records=/'
       at_unlock
-      timeout 20 adb shell locksettings clear --old "$AT_PIN" >/dev/null 2>&1 || true ;;
+      timeout 20 adb shell locksettings clear --old "$AT_PIN" >/dev/null 2>&1 || true
+      rm -f "$OUT/.at_pin" ;;
     # antitheft-nine verbs:
     #   admin_on   make Assisto the device admin (the owner's "lock" switch)
     #   doze_on    unplug + screen off + force Doze (deep idle)
