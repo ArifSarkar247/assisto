@@ -7,6 +7,7 @@ import '../../api.dart';
 import '../../ds/ds.dart';
 import '../../l10n/app_localizations.dart';
 import '../../messaging/media/video_ctl.dart';
+import '../../plans_v2/buy_inside.dart';
 import '../../state.dart';
 import '../../widgets/app_sheet.dart' show withNavBarInset;
 import 'watchman_source.dart';
@@ -65,7 +66,9 @@ enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network, of
 
 PbProblem pbProblemOf(Object e) {
   if (e is ApiException) {
-    final r = e.reason ?? '';
+    // imou-rt: the stream endpoint names its reason in "error" (core
+    // shop_views._err), not "reason"/"code" — read both
+    final r = e.reason ?? (e.body?['error'] ?? '').toString();
     if (r == 'vendor_no_stream') return PbProblem.noRecording;
     if (r == 'vendor_not_configured') return PbProblem.notConfigured;
     if (r == 'vendor_revoked') return PbProblem.revoked;
@@ -173,6 +176,13 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
   }
 
   String _capText = '';
+
+  /// imou-rt: the monthly data limit -> the in-place buy (same entry as
+  /// cloud live: plans_v2 'cctv_relay'), then the same hour again.
+  Future<void> _buyMore() async {
+    final ok = await BuyInside.open(context, 'cctv_relay');
+    if (ok && mounted && _hour != null) await _open(_hour!);
+  }
 
   // imou-rt: the metered playback session (id from the server, start time)
   String? _meterId;
@@ -440,8 +450,16 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
             _ProblemCard(
                 key: ValueKey('gcv-pb-problem-${_problem.name}'),
                 text: _problemText(t),
-                retry: _problem == PbProblem.network ? t.wmRetry : null,
-                onRetry: _problem == PbProblem.network && _hour != null ? () => _open(_hour!) : null),
+                retry: _problem == PbProblem.network
+                    ? t.wmRetry
+                    : _problem == PbProblem.cap
+                        ? t.biGetCctvPlan
+                        : null,
+                onRetry: _problem == PbProblem.network && _hour != null
+                    ? () => _open(_hour!)
+                    : _problem == PbProblem.cap
+                        ? _buyMore
+                        : null),
           if (_records.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(t.gcvPbRecordsTitle, style: Theme.of(context).textTheme.titleSmall),

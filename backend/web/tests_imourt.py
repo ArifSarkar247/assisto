@@ -353,7 +353,7 @@ class PlaybackMeterTests(_Base):
         with mock.patch("core.cctv_traffic.relay_decision",
                         return_value={"allow": False, "pct": 100, "level": "paused"}):
             r = self.play()
-        self.assertEqual((r.status_code, r.data.get("code")), (402, "relay_cap"))
+        self.assertEqual((r.status_code, r.data.get("error")), (402, "relay_cap"))
         e = [x for x in self.owner_events() if x["step"] == "playback"][-1]
         self.assertEqual((e["ok"], e["code"]), (False, "relay_cap"))
 

@@ -158,15 +158,22 @@ void main() {
     expect(src.meter, ['end:vs1:90']);
   });
 
-  testWidgets('the monthly data limit is said in the server's words', (tester) async {
+  testWidgets("the monthly data limit is said in the server's words, with the plan button",
+      (tester) async {
     _phone(tester);
     final src = GapFakePlayback(
-        fail: ApiException("This month's camera data is used up.", 402, null, 'relay_cap'));
+        // the real server's shape: the reason is in "error" (no "reason" key)
+        fail: ApiException("This month's camera data is used up.", 402, null, null,
+            {'error': 'relay_cap', 'detail': "This month's camera data is used up."}));
     await tester.pumpWidget(_app(CctvPlaybackScreen(cameraId: 7, source: src, clock: gapNow)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('gcv-pb-hour-10')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('gcv-pb-problem-cap')), findsOneWidget);
     expect(find.text("This month's camera data is used up."), findsOneWidget);
+    expect(
+        find.descendant(
+            of: find.byKey(const ValueKey('gcv-pb-problem-cap')), matching: find.byType(FilledButton)),
+        findsOneWidget);
   });
 }

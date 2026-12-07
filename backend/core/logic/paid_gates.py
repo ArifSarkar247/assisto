@@ -43,7 +43,10 @@ PAID_GATES = {
     "cctv": {"unlock": "cctv", "files": ["core/cctv_plan_views.py"]},
     "cctv_camera_cap": {"unlock": "cctv", "files": ["core/shop_views.py", "core/shop_ops_views.py"]},
     "cctv_phonecam": {"unlock": "cctv", "files": ["core/phonecam_views.py", "core/phonecam_clips_views.py"]},
-    "cctv_relay": {"unlock": "cctv", "files": ["core/cctv_traffic_views.py"]},
+    # imou-rt: recording playback (cctv_connect_views CameraStreamView) obeys
+    # the same monthly data cap as cloud live
+    "cctv_relay": {"unlock": "cctv", "files": ["core/cctv_traffic_views.py",
+                                               "core/cctv_connect_views.py"]},
     # ---- Probashi / Safe Family
     "probashi": {"unlock": "probashi", "files": ["core/views_probashi.py"]},
     "carecall_extra": {"unlock": "safe", "files": ["core/views_carecall.py"]},
