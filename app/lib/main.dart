@@ -1,7 +1,11 @@
 import 'family_v3/family_entry.dart'; // fcscreen
+import 'halaladz/managed_ui.dart' show ManagedBannerHost; // hzteam
+import 'diag/app_version.dart'; // min-build
 import 'messaging/bubble_card.dart' show maybeAskBubblesOnInstallDay; // bubbles2
 import 'audio/audio_route_service.dart' show AudioRouteService;
 import 'feature_flags.dart' show FeatureFlags; // feature-flags
+import 'screens/train/train_paste_screen.dart' show TrainPasteScreen; // train-app
+import 'train/train_v2_native.dart' show TrainNative; // train-app
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -73,6 +77,8 @@ import 'perf/low_data.dart' show LowDataMode; // faststart
 import 'perf/circle_warm.dart'; // faststart
 import 'invite/invite_link.dart'; // invite-join
 import 'invite/space_link.dart'; // channels: /ch/ + /cm/ links
+import 'halaladz/halaladz_link.dart'; // halaladz
+import 'halaladz/halaladz_screen.dart'; // halaladz
 import 'screens/messenger/communities_home_screen.dart' show SpaceLinkScreen; // channels
 import 'invite/invite_router.dart'; // invite-join
 import 'services/missing_nearby_sync.dart'; // missing
@@ -84,6 +90,7 @@ import 'phonecam/phonecam_link.dart'; // cctvphone
 import 'carecall/carecall_screen.dart' show careCallResume; // carecall
 import 'carecall/carecall_ring_screen.dart'; // carecall
 import 'notiflisten/notif_listen_service.dart'; // callmoney
+import 'notiflisten/ai_reply_notif.dart' show AiReplyNotifService; // ai-reply-notif
 import 'bizai/my_shops_screen.dart' show ShopChatLink; // bizai
 
 /// bubbles (owner 2 Nov): the floating chat bubble's own LIGHT entrypoint
@@ -176,6 +183,9 @@ void main() {
       // own-device: load the hashed install id for the X-Device-Id header
       // (SharedPreferences only, never throws, not awaited).
       unawaited(DeviceId.get());
+      // min-build: full app version for the X-App-Version header (one
+      // guarded package-info read, never throws, not awaited)
+      unawaited(AppVersion.resolve());
       // perf2gb: cap the decoded-image cache on 2-3 GB phones (one guarded,
       // time-boxed device_info read, after the first frame; never throws).
       unawaited(LowRamTuning.apply());
@@ -327,8 +337,11 @@ class AssistoApp extends StatelessWidget {
                 // b1-calls: "tap to return to the call" bar while a call is
                 // minimized (nothing extra is drawn otherwise).
                 // offline1st: the small "Offline" strip (nothing while online)
-                child: CallMiniBarHost(
-                    child: OfflineStrip(child: child ?? const SizedBox.shrink())),
+                // hzteam: "acting as HalalAdz Team" strip (nothing otherwise)
+                child: ManagedBannerHost(
+                    child: CallMiniBarHost(
+                        child: OfflineStrip(
+                            child: child ?? const SizedBox.shrink()))),
               ),
             );
           },
@@ -349,6 +362,8 @@ class AssistoApp extends StatelessWidget {
               SpaceLink.route(s, (l) => SpaceLinkScreen(link: l)) ??
               PhoneCamLink.route(s) ?? // cctvphone: /pc/<code> pairing link
               ShopChatLink.route(s) ?? // bizai: /shop/<code> shop chat
+              HalalAdzDeepLink.route( // halaladz: assisto://link-halaladz?code=
+                  s, (code) => HalalAdzScreen(initialCode: code)) ??
               WebPhotoLink.route(
                   s, (token) => WebPhotoLinkScreen(token: token)),
         );
@@ -415,6 +430,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
           context,
           PlatformDispatcher.instance.defaultRouteName,
           (l) => SpaceLinkScreen(link: l));
+      // halaladz: cold-start assisto://link-halaladz?code=CODE
+      HalalAdzDeepLink.maybeOpenColdStart(
+          context,
+          PlatformDispatcher.instance.defaultRouteName,
+          (code) => HalalAdzScreen(initialCode: code),
+          loggedIn: context.read<AppState>().loggedIn);
     });
   }
 
@@ -432,6 +453,8 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   /// allow-listed screen (the anti-theft "Turn off" button opens the
   /// protection screen, where the owner switches it off inside the app).
   Future<void> _maybeNotifOpen() async {
+    // train-app: the share target exists only while Train Tracker is on
+    unawaited(TrainNative.I.syncShareTarget(FeatureFlags.instance.isOn('train_tracker')));
     try {
       const ch = MethodChannel('com.assisto/device_admin');
       final v = await ch.invokeMethod<String>('notifOpen');
@@ -449,6 +472,16 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       if (v == 'family') {
         appNavigatorKey.currentState?.push(
             MaterialPageRoute<void>(builder: (_) => const FamilyEntry()));
+        return;
+      }
+      // train-app: Android "Share -> Assisto" (the 16318 reply or a group
+      // post the user chose to share) opens "Share a train update".
+      if (v == 'train_paste') {
+        final text = await TrainNative.I.takeSharedText();
+        if (text != null && mounted && FeatureFlags.instance.isOn('train_tracker')) {
+          appNavigatorKey.currentState?.push(MaterialPageRoute<void>(
+              builder: (_) => TrainPasteScreen(initialText: text)));
+        }
         return;
       }
       if (v != 'antitheft_off') return;
@@ -543,6 +576,9 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       } catch (_) {}
     }
     if (state == AppLifecycleState.paused) {
+      try {
+        context.read<AppState>().reminderFresh.foreground = false; // proof-notif
+      } catch (_) {}
       PlayUpdate.onBackground(); // ota1: install a downloaded Play update
       JourneyHabits.onBackground(); // sjstart2: suggestions only while open
     }
@@ -556,7 +592,12 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       // remmeter: exact-alarm access may have changed in Settings; measure
       // how late the delivered reminders really were (local only).
       try {
-        context.read<AppState>().syncReminderAlarms();
+        final app = context.read<AppState>();
+        app.syncReminderAlarms();
+        // proof-notif: back in front -> fetch reminders made elsewhere
+        // meanwhile (throttled), so their phone alarms are set
+        app.reminderFresh.foreground = true;
+        app.refreshReminders();
         unawaited(ReminderAlarms.measure());
       } catch (_) {}
       _maybeNotifOpen(); // play-fgs
@@ -565,6 +606,11 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       // Part 3: assist gesture / wake word while Assisto was in background.
       VaLaunch.maybeOpen(context);
       unawaited(NotifListenService.maybeOpen(context)); // callmoney
+      // ai-reply-notif: mirror the flag + refresh the scoped token (only if turned on)
+      try {
+        unawaited(AiReplyNotifService.onResume(
+            context.read<AppState>().api, AppLocalizations.of(context)));
+      } catch (_) {} // best-effort: no localizations above this context yet
       VaWake.maybeRestart(context);
     }
   }
@@ -737,6 +783,18 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
         } catch (_) {}
       });
     }
+    // halaladz: a HalalAdz link code that arrived signed out.
+    final hzCode = HalalAdzDeepLink.pending;
+    if (hzCode != null) {
+      HalalAdzDeepLink.pending = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        try {
+          Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => HalalAdzScreen(initialCode: hzCode)));
+        } catch (_) {}
+      });
+    }
     // tl1: OEM background guide, shown ONCE after login as a pushed route
     // (never part of the home screen). Android only; runs seconds after the
     // first frame, one prefs read + one native lookup, all crash-guarded.
@@ -748,6 +806,7 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     RingCheckGate.schedule(
         context, () => const RingChecklistScreen(firstRun: true),
         then: maybeAskBubblesOnInstallDay);
+    RingCheckGate.armed = true; // calls-quality: offer again after the first call
     // Only resolve the home swap once we're past login + onboarding, so the
     // normal startup flow is never disturbed.
     _resolveElderly();

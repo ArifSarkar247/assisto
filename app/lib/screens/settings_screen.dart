@@ -1,4 +1,5 @@
 import '../ads/ad_banner_slot.dart' show AdBannerSlot;
+import '../notiflisten/ai_reply_notif_screens.dart' show openAiReplyNotifSettings; // ai-reply-notif
 import '../feature_flags.dart' show FeatureFlags; // feature-flags
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ import '../widgets/offline_strings.dart';
 // Section-21 support surfaces: in-app update check (#180) + support center (#181).
 import 'app_update_screen.dart';
 import 'support_center_screen.dart';
+import '../halaladz/halaladz_tile.dart'; // halaladz
 // Section-20 advanced: accessibility mode (#200) + digital security check-up (#198).
 import 'accessibility_mode_screen.dart';
 import 'trust_page_screen.dart';
@@ -280,6 +282,15 @@ class SettingsScreen extends StatelessWidget {
               onTap: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const CallMoneySettingsScreen())),
             ),
+            // ai-reply-notif: suggested replies in chat notifications (consent first)
+            if (FeatureFlags.instance.isOn('ai_reply_notif'))
+            ListTile(
+              key: const ValueKey('arn_settings_tile'),
+              leading: const Icon(Icons.quickreply_rounded),
+              title: Text(t.arnTitle),
+              subtitle: Text(t.arnTileSub),
+              onTap: () => openAiReplyNotifSettings(context),
+            ),
           ]),
           DsGroup(children: [
             const _SafetySection(),
@@ -487,6 +498,8 @@ class SettingsScreen extends StatelessWidget {
               subtitle: Text(t.fbTileSub),
               onTap: () => FeedbackSheet.open(context, route: 'settings'),
             ),
+            // halaladz: Link HalalAdz account (drawn only when the server has it on)
+            const HalalAdzSettingsTile(),
             ListTile(
               leading: const Icon(Icons.support_agent_rounded),
               title: Text(AppLocalizations.of(context).supportReportTile),

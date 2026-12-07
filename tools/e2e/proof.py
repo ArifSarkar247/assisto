@@ -38,6 +38,17 @@ BOARD = {
     "sjp05_impossible_early_arrival": [4], "sjp06_danger_pin_silent_red": [4],
     "sjp07_two_journeys": [4], "sjp08_child_unknown_place": [4],
     "sjp09_train_three_passengers": [4], "sjp10_offline_destination_alarm": [4],
+    # antitheft-e2e: anti-theft proof (e2e.yml group=start+atproof)
+    "at01_engine_live_sim_baseline": [11], "at02_rickshaw_walk_no_alert": [11],
+    "at03_snatch_are_you_ok_family_alerted": [11],
+    "at04_secure_unlock_cancels": [11], "at05_sensitivity_levels": [11],
+    "at06_sim_change_alert": [11], "at07_lost_mode_screen": [11],
+    "cc1_once_rings_on_time": [21],   # gap-carecall (e2e.yml group=start+carecall)
+    # gap-recovery: lost phone -> email code -> keys + My Circle (group=start+recovery)
+    "rec1_lost_phone_email_code": [52, 58, 2],
+    # plans-credits: plans & credits proof (e2e.yml group=start+payproof)
+    "pay01_buy_plan": [7], "pay02_buy_credits": [7], "pay03_failed_charge": [7],
+    "pay04_zero_credits_sheet_buy": [7], "pay05_safety_at_zero": [7, 3],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -52,6 +63,22 @@ def expected():
         # sjproof: the Safe Journey V2 proof run (e2e.yml input group=start+sjproof)
         files = ["app/integration_test/flows/sj_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(sjp\d\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "atproof" in os.environ.get("REALITY_ONLY", ""):
+        # antitheft-e2e: the anti-theft proof run (e2e.yml group=start+atproof)
+        files = ["app/integration_test/flows/antitheft_e2e_flow.dart"]
+        pat = r"realityFlow\(\s*'(at\d\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "carecall" in os.environ.get("REALITY_ONLY", ""):
+        # gap-carecall: the Care Call main path (e2e.yml input group=start+carecall)
+        files = ["app/integration_test/flows/carecall_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(cc\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "recovery" in os.environ.get("REALITY_ONLY", ""):
+        # gap-recovery: the account-recovery proof run (e2e.yml group=start+recovery)
+        files = ["app/integration_test/flows/recovery_flow.dart"]
+        pat = r"realityFlow\(\s*'(rec\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "payproof" in os.environ.get("REALITY_ONLY", ""):
+        # plans-credits: the plans & credits proof (e2e.yml group=start+payproof)
+        files = ["app/integration_test/flows/pay_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(pay\d\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     out = []
     for f in files:
         p = ROOT / f

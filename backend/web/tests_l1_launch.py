@@ -172,7 +172,8 @@ class AppAdsTxtTests(TestCase):
         self.assertTrue(r["Content-Type"].startswith("text/plain"))
         lines = [l for l in r.content.decode().splitlines()
                  if l.strip() and not l.startswith("#")]
-        self.assertEqual(lines, ["google.com, pub-1212121212121212, DIRECT, f08c47fec0942fa0"])
+        self.assertEqual(lines, ["google.com, pub-1212121212121212, DIRECT, f08c47fec0942fa0",
+                                 "halaladz.com, pub-6, DIRECT"])   # owner 7 Dec: HalalAdz row
 
     @override_settings(ADMOB_PUBLISHER_ID="pub-1234567890123456")
     def test_set_by_setting(self):

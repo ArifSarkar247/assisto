@@ -75,6 +75,7 @@ owner_actions/photo_bench/.media_tmp/
 !tools/play_pack/
 !tools/places/
 !tools/relgate/
+!tools/calls2emu/
 !tools/playvideos/
 !tools/owner_shots/
 !tools/notifproof/
@@ -96,3 +97,4 @@ reality_out/
 tools/wakeword/real_clips/
 *.wakeword-clips.zip
 backend/agent_eval_reports/
+maptiles/

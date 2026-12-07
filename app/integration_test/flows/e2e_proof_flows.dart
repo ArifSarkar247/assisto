@@ -187,6 +187,28 @@ void registerE2eProofFlows() {
       f.expectHttp('POST', '/auth/otp/login');
       await f.shot('logged-in-a');
     });
+    await f.step('code sign-in: "Is your old phone lost?" -> "No, my other phones are fine"', () async {
+      // gap-recovery: a code sign-in offers to sign out the account's OTHER
+      // signed-in phones. A is also signed in elsewhere in this run (the
+      // seed's and the other legs' sessions), so the check must appear; the
+      // user here keeps them (signing them out would end those sessions).
+      // The check loads the device list first (<= 8 s), so wait for it or
+      // for home; with no other session it rightly never shows.
+      final check = find.byKey(const Key('lost-check'));
+      final until = DateTime.now().add(const Duration(seconds: 15));
+      while (DateTime.now().isBefore(until) && check.evaluate().isEmpty) {
+        await f.pumpFor(const Duration(seconds: 1));
+      }
+      if (check.evaluate().isEmpty) {
+        f.note('no other A session was signed in (lost-phone check not shown)');
+        return;
+      }
+      await f.shot('lost-phone-check');
+      await f.tap(find.byKey(const Key('lost-keep')), settleSeconds: 3);
+      if (find.byKey(const Key('lost-check')).evaluate().isNotEmpty) {
+        throw TestFailure('"No, my other phones are fine" did not close the check');
+      }
+    });
     await f.step('onboarding (if shown) -> home', () async {
       for (var i = 0; i < 4; i++) {
         final skip = find.text(f.t.skip).hitTestable();
@@ -670,9 +692,6 @@ void registerE2eProofFlows() {
       // (that put it 6 h away: nightly 43783087111 'carecall_tick made 0').
       await f.net(() => api.postJson('/family/brain/ping',
           {'tz_offset_min': DateTime.now().timeZoneOffset.inMinutes}));
-      final q = DateTime.now().add(const Duration(hours: 12));
-      await f.net(() => api.postJson('/carecall/quiet',
-          {'start': _hhmm(q), 'end': _hhmm(q.add(const Duration(minutes: 1)))}));
       final at = DateTime.now().add(const Duration(minutes: 2));
       final r = await f.net(() => apiB.postJson('/carecall', {
             'receiver_id': aId,
@@ -681,6 +700,12 @@ void registerE2eProofFlows() {
             'repeat': 'once',
             'date': _ymd(at),
           }));
+      // gap-carecall: quiet hours AFTER the call made the B -> A link (a new
+      // link starts with A's default 22:00-07:00; on a UTC emulator between
+      // 22:00 and 07:00 the ring was held to 07:00 and this flow went red)
+      final q = DateTime.now().add(const Duration(hours: 12));
+      await f.net(() => api.postJson('/carecall/quiet',
+          {'start': _hhmm(q), 'end': _hhmm(q.add(const Duration(minutes: 1)))}));
       ccId = ((r['care_call'] as Map)['id'] as num).toInt();
       // the server must agree: the slot is ~2 min ahead (not hours)
       final next = DateTime.tryParse('${(r['care_call'] as Map)['next_at'] ?? ''}');
