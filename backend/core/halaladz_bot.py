@@ -297,13 +297,22 @@ def _with_sources(ans, js):
     return out[:ANSWER_MAX]
 
 
-def ask(message_id, question, community_id=None, asker_id=None):
+def ask(message_id, question, community_id=None, asker_id=None, test=False):
     """{status, answer, question_id, layer} from HalalAdz, or None on any error,
-    timeout, rate limit or switched-off API (the caller hands off)."""
+    timeout, rate limit or switched-off API (the caller hands off).
+    test=True: a test / preparation question from the Assisto team, never a
+    real member's — marked so HalalAdz never counts it (owner 7 Dec)."""
     payload = {"question": question[:QUESTION_MAX], "lang": "auto",
                "community_id": "assisto-%s" % community_id if community_id else None,
                "message_id": str(message_id), "addressed": True,
                "asker_ref": _asker_ref(asker_id) if asker_id else None}
+    if test:
+        payload["message_id"] = "test-" + payload["message_id"]
+        payload["community_id"] = (payload["community_id"] or "assisto") + "-test"
+        payload["asker_ref"] = None
+        field = str(getattr(settings, "HALALADZ_TEST_FIELD", "") or "")
+        if field:
+            payload[field] = True
     raw = json.dumps({k: v for k, v in payload.items() if v is not None},
                      separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     headers = dict(_signed(raw), **{"Content-Type": "application/json"})
