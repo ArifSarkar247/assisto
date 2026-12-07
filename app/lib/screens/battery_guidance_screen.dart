@@ -159,8 +159,10 @@ class _BatteryGuidanceScreenState extends State<BatteryGuidanceScreen>
                 index: i + 1,
                 title: oemStepTitle(t, steps[i], _family),
                 body: oemStepBody(t, steps[i], _family),
-                done: info != null && oemStepDone(steps[i], info),
-                checkable: steps[i].checkable && info != null,
+                done: info != null &&
+                    (oemStepDone(steps[i], info) || oemStepKnown(steps[i], info) == true),
+                checkable: info != null &&
+                    (steps[i].checkable || oemStepKnown(steps[i], info) != null),
                 byHandOnly: steps[i].nativeStep == null,
                 open: steps[i].nativeStep == null
                     ? OemOpen.none
@@ -330,6 +332,7 @@ String oemStepTitle(AppLocalizations t, OemStepId s, OemFamily f) => switch (s) 
       OemStepId.bgRestricted => t.oemStepBgRestrictedTitle,
       OemStepId.samsungUnrestricted => t.oemStepUnrestrictedTitle,
       OemStepId.autostart => t.oemStepAutostartTitle,
+      OemStepId.lockPopups => t.oemStepPopupsTitle, // calls-ring
       OemStepId.oemBattery =>
         f == OemFamily.samsung ? t.oemStepSleepingTitle : t.oemStepOemBatteryTitle,
       OemStepId.lockRecent => t.oemStepLockTitle,
@@ -345,6 +348,8 @@ String oemStepBody(AppLocalizations t, OemStepId s, OemFamily f) {
       return t.oemStepUnrestrictedBody;
     case OemStepId.lockRecent:
       return t.oemStepLockBody;
+    case OemStepId.lockPopups: // calls-ring
+      return f == OemFamily.vivo ? t.oemStepPopupsVivo : t.oemStepPopupsXiaomi;
     case OemStepId.autostart:
       return switch (f) {
         OemFamily.xiaomi => t.oemStepAutostartXiaomi,

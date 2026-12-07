@@ -1,0 +1,21 @@
+{
+  "en": {
+    "oemStepPopupsTitle": "Let calls show on the lock screen",
+    "@oemStepPopupsTitle": {
+      "description": "calls-ring: ring checklist / battery guide step title (Xiaomi, vivo): allow lock screen + background pop-ups so a call opens full screen when Assisto is closed."
+    },
+    "oemStepPopupsXiaomi": "Open \"Other permissions\" and allow \"Show on Lock screen\" and \"Display pop-up windows while running in the background\". Without them a call only peeks at the top when Assisto is closed.",
+    "@oemStepPopupsXiaomi": {
+      "description": "calls-ring: MIUI / HyperOS step body (names as MIUI shows them)."
+    },
+    "oemStepPopupsVivo": "Open Assisto's permissions and allow \"Display on lock screen\" and \"Background pop-ups\". Without them a call only peeks at the top when Assisto is closed.",
+    "@oemStepPopupsVivo": {
+      "description": "calls-ring: vivo / iQOO step body (names as Funtouch / OriginOS show them)."
+    }
+  },
+  "bn": {
+    "oemStepPopupsTitle": "লক স্ক্রিনে কল দেখাতে দিন",
+    "oemStepPopupsXiaomi": "\"Other permissions\" খুলে \"Show on Lock screen\" আর \"Display pop-up windows while running in the background\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।",
+    "oemStepPopupsVivo": "Assisto-র অনুমতি খুলে \"Display on lock screen\" আর \"Background pop-ups\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।"
+  }
+}

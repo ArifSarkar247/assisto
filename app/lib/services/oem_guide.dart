@@ -46,6 +46,10 @@ class OemInfo {
   final String rom;
   final bool? batteryOptIgnored;
   final bool? bgRestricted;
+
+  /// calls-ring: Xiaomi only — MIUI app-ops "show on lock screen" AND
+  /// "start in background" both allowed (null = can't tell / not MIUI).
+  final bool? lockPopups;
   const OemInfo({
     this.manufacturer = '',
     this.brand = '',
@@ -55,6 +59,7 @@ class OemInfo {
     this.rom = '',
     this.batteryOptIgnored,
     this.bgRestricted,
+    this.lockPopups,
   });
 
   factory OemInfo.fromMap(Map m) => OemInfo(
@@ -66,6 +71,7 @@ class OemInfo {
         rom: '${m['rom'] ?? ''}',
         batteryOptIgnored: m['batteryOptIgnored'] is bool ? m['batteryOptIgnored'] as bool : null,
         bgRestricted: m['bgRestricted'] is bool ? m['bgRestricted'] as bool : null,
+        lockPopups: m['lockPopups'] is bool ? m['lockPopups'] as bool : null,
       );
 
   OemFamily get family => detectOemFamily(manufacturer, brand);
@@ -134,7 +140,19 @@ class ChannelOemGuideNative implements OemGuideNative {
 
 /// Step ids. [nativeStep] is the channel step the "Open" button fires; null
 /// for by-hand-only steps (no settings screen exists, so no button at all).
-enum OemStepId { batteryOpt, bgRestricted, samsungUnrestricted, autostart, oemBattery, lockRecent }
+enum OemStepId {
+  batteryOpt,
+  bgRestricted,
+  samsungUnrestricted,
+  autostart,
+  // calls-ring (owner 7 Dec, ring per brand): MIUI / HyperOS and vivo block
+  // the full-screen incoming-call screen of a closed app unless "Show on
+  // lock screen" + "Display pop-up windows while running in the background"
+  // are allowed (Assisto's call then only peeks as a notification).
+  lockPopups,
+  oemBattery,
+  lockRecent,
+}
 
 extension OemStepNative on OemStepId {
   String? get nativeStep => switch (this) {
@@ -142,6 +160,7 @@ extension OemStepNative on OemStepId {
         OemStepId.bgRestricted => 'app_details',
         OemStepId.samsungUnrestricted => 'app_details',
         OemStepId.autostart => 'autostart',
+        OemStepId.lockPopups => 'lock_popups',
         OemStepId.oemBattery => 'oem_battery',
         OemStepId.lockRecent => null,
       };
@@ -162,10 +181,11 @@ List<OemStepId> oemSteps(OemFamily family, {bool? bgRestricted}) {
   ];
   switch (family) {
     case OemFamily.xiaomi:
+    case OemFamily.vivo:
+      s.addAll([OemStepId.autostart, OemStepId.lockPopups, OemStepId.oemBattery, OemStepId.batteryOpt, OemStepId.lockRecent]);
     case OemFamily.oppo:
     case OemFamily.realme:
     case OemFamily.oneplus:
-    case OemFamily.vivo:
     case OemFamily.transsion:
       s.addAll([OemStepId.autostart, OemStepId.oemBattery, OemStepId.batteryOpt, OemStepId.lockRecent]);
     case OemFamily.samsung:
@@ -175,6 +195,12 @@ List<OemStepId> oemSteps(OemFamily family, {bool? bgRestricted}) {
   }
   return s;
 }
+
+/// calls-ring: what the phone itself reports for a step that is checkable
+/// only on SOME phones (lockPopups: MIUI app-ops). null = Android can't tell
+/// (the person confirms after opening the screen).
+bool? oemStepKnown(OemStepId step, OemInfo info) =>
+    step == OemStepId.lockPopups ? info.lockPopups : null;
 
 /// Is [step] already satisfied on this phone? Only checkable steps can be.
 bool oemStepDone(OemStepId step, OemInfo info) => switch (step) {
