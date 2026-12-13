@@ -1,0 +1,53 @@
+name: PureAdz launch check (Assisto Test, one-off)
+
+# pureadz (owner order 13 Dec): installs the Assisto Test APK from a given
+# run, cold-starts it on API 33 and checks no crash + the PureAdz log lines
+# (SDK 0.4.0, test mode ON). Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "staging.yml run id"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: assisto-staging-apk-emu
+          path: stg
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install + cold start (API 33)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          disable-animations: true
+          emulator-boot-timeout: 480
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install -r "$(ls stg/*.apk | head -1)"
+            adb logcat -c
+            adb shell monkey -p com.assisto.assisto.staging -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb logcat -d > logcat.txt || true
+            echo "---- PureAdz lines ----"; grep -i "PureAdz" logcat.txt | head -20 || true
+            echo "---- crashes ----"; grep -E "FATAL EXCEPTION|ANR in com.assisto" logcat.txt | head -5 || true
+            adb shell pidof com.assisto.assisto.staging && echo "APP RUNNING"
+            ! grep -qE "FATAL EXCEPTION|ANR in com.assisto" logcat.txt
+            grep -q "test mode=true" logcat.txt
