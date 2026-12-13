@@ -304,7 +304,11 @@ void main() {
       for (final f in libFiles()) {
         final p = rel(f);
         if (p == 'lib/ads/ads_service.dart' || p.startsWith('lib/ads/admob_') ||
-            p == 'lib/ads/ads_bridge.dart' || p == 'lib/ads/ads_binding.dart') {
+            p == 'lib/ads/ads_bridge.dart' || p == 'lib/ads/ads_binding.dart' ||
+            // pureadz (owner order 13 Dec): the PureAdz TEST screen, Assisto
+            // Test app only (ASSISTO_STAGING), demo keys + forced test mode;
+            // one interstitial when leaving that screen, never during a call.
+            p == 'lib/ads/pureadz_test.dart') {
           continue;
         }
         if (RegExp(r'maybeInterstitial\(|showInterstitial\(|InterstitialAd\.')
