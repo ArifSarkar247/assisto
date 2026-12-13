@@ -1,4 +1,5 @@
 import '../ads/ad_banner_slot.dart' show AdBannerSlot;
+import '../ads/pureadz_test.dart' show PureAdzTestTile; // pureadz (Assisto Test only)
 import '../notiflisten/ai_reply_notif_screens.dart' show openAiReplyNotifSettings; // ai-reply-notif
 import '../feature_flags.dart' show FeatureFlags; // feature-flags
 import 'dart:io';
@@ -166,6 +167,7 @@ class SettingsScreen extends StatelessWidget {
           // deletion is scheduled, surface a "this wasn't me" entry point at the
           // very TOP so the owner can cancel during the grace period.
           _DeletePendingBanner(),
+          const PureAdzTestTile(), // pureadz: Assisto Test app only (empty elsewhere)
           // Prominent profile card at the very TOP (OWNER UI FIX v2 §4) — the
           // profile card was removed from the sidebar; it lives here and in the
           // Messenger hub-settings. It now opens the ADVANCED profile editor

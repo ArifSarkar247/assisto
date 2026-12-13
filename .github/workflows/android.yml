@@ -1462,6 +1462,66 @@ jobs:
           print("staging flavor applied:", g)
           PY
       # ---- /staging ----
+      # ---- pureadz ---- (owner order 13 Dec; ASSISTO_ANDROID_STEPS.md) PureAdz
+      # SDK 0.4.0 in the "Assisto Test" app ONLY (never the Play / website
+      # build): forced test mode in every build, demo keys, one banner + one
+      # interstitial on a Settings test screen. No mediation adapters, no
+      # app-open ad; AdMob untouched.
+      - name: PureAdz SDK (test ads, Assisto Test only)
+        if: inputs.flavor == 'staging'
+        working-directory: app
+        run: |
+          cp -rv android_overlay_pureadz/. android/
+          python3 - <<'PY'
+          import glob, re
+          url = "https://downloads.pureadz.com/maven"
+          done = False
+          for f in ("android/settings.gradle.kts", "android/settings.gradle", "android/build.gradle.kts", "android/build.gradle"):
+              try:
+                  s = open(f).read()
+              except FileNotFoundError:
+                  continue
+              if url in s:
+                  done = True; break
+              kts = f.endswith(".kts")
+              line = ('        maven { url = uri("%s") }\n' if kts else '        maven { url "%s" }\n') % url
+              s2, n = re.subn(r'((?:dependencyResolutionManagement|allprojects)\s*\{[^}]*?repositories\s*\{\n)',
+                              lambda m: m.group(1) + line, s, count=1)
+              if n:
+                  open(f, "w").write(s2); print("PureAdz repo added in", f); done = True; break
+          if not done:
+              raise SystemExit("PureAdz: no repositories block found")
+          g = [x for x in glob.glob("android/app/build.gradle*")][0]
+          s = open(g).read()
+          if "com.pureadz:pureadz-sdk" not in s:
+              s += ('\n\ndependencies {\n    implementation("com.pureadz:pureadz-sdk:0.4.0")\n}\n' if g.endswith(".kts")
+                    else "\n\ndependencies {\n    implementation 'com.pureadz:pureadz-sdk:0.4.0'\n}\n")
+              open(g, "w").write(s)
+          for bad in ("pureadz-admob", "pureadz-applovin", "pureadz-levelplay"):
+              assert bad not in s, bad
+          m = "android/app/src/main/AndroidManifest.xml"
+          x = open(m).read()
+          app = "com.assisto.assisto.pureadz.AssistoPureAdzApp"
+          if app not in x:
+              x, n = re.subn(r'(<application\b[^>]*?)android:name="\$\{applicationName\}"', r'\1android:name="%s"' % app, x, count=1)
+              if not n:
+                  head = re.search(r'<application\b[^>]*>', x, re.S).group(0)
+                  assert 'android:name=' not in head, "another Application class: " + head
+                  x = x.replace('<application', '<application android:name="%s"' % app, 1)
+              open(m, "w").write(x)
+          k = "android/app/src/main/kotlin/com/assisto/assisto/MainActivity.kt"
+          t = open(k).read()
+          hook = "super.configureFlutterEngine(flutterEngine)\n"
+          assert t.count(hook) == 1, "MainActivity hook"
+          if "PureAdzChannel" not in t:
+              t = t.replace(hook, hook + "        com.assisto.assisto.pureadz.PureAdzChannel.register(flutterEngine, this) // pureadz\n", 1)
+              open(k, "w").write(t)
+          src = open("android/app/src/main/kotlin/com/assisto/assisto/pureadz/AssistoPureAdzApp.kt").read()
+          assert ".setForceTestMode(true)" in src and "BuildConfig.DEBUG" not in src
+          assert "pk_live_" not in open("android/app/src/main/kotlin/com/assisto/assisto/pureadz/AdKeys.kt").read()
+          print("PureAdz SDK 0.4.0 wired (test mode forced, demo keys):", g)
+          PY
+      # ---- /pureadz ----
 
       - name: Build release APK (arm64 only)
         working-directory: app
