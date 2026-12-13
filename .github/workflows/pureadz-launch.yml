@@ -2,13 +2,11 @@ name: PureAdz launch check (Assisto Test, one-off)
 
 # pureadz (owner order 13 Dec): installs the Assisto Test APK from a given
 # run, cold-starts it on API 33 and checks no crash + the PureAdz log lines
-# (SDK 0.4.0, test mode ON). Manual only.
+# (SDK 0.4.0, test mode ON). Runs on pushes of this file to ci/pureadz-test only.
 on:
-  workflow_dispatch:
-    inputs:
-      run_id:
-        description: "staging.yml run id"
-        required: true
+  push:
+    branches: [ ci/pureadz-test ]
+    paths: [ '.github/workflows/pureadz-launch.yml' ]
 
 permissions:
   contents: read
@@ -23,7 +21,7 @@ jobs:
         with:
           name: assisto-staging-apk-emu
           path: stg
-          run-id: ${{ inputs.run_id }}
+          run-id: 49068305129
           github-token: ${{ github.token }}
       - name: Enable KVM
         run: |
