@@ -515,8 +515,13 @@ class _CircleCallScreenState extends State<CircleCallScreen>
   @override
   void dispose() {
     // calls-quality (ring delivery per brand): after the FIRST call, a phone
-    // that still misses a ring setting gets the checklist once
-    if (_c?.isEnded ?? false) {
+    // that still misses a ring setting gets the checklist once.
+    // group-calls (2-emulator run 49263034277): NOT when this call was handed
+    // over to a group call — it did not end, and the checklist covered the
+    // live group call screen.
+    if ((_c?.isEnded ?? false) &&
+        !_groupHandover &&
+        CallRuntime.instance.activeGroupRoomId == null) {
       final incoming = !widget.outgoing;
       RingCheckGate.afterCall(appNavigatorKey.currentState,
           () => const RingChecklistScreen(firstRun: true),
