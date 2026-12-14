@@ -65,6 +65,11 @@ fi
 echo "[3/5] secrets + app meta + keystore ..."
 cp "$SECRETS" "$STAGE/secrets.env"
 [ -f "$ASSISTO/app_latest.json" ] && cp "$ASSISTO/app_latest.json" "$STAGE/app_latest.json" || true
+# handover (14 Dec): the server-only scripts (bin/ is gitignored; the Play
+# upload scripts live in ~/release_ready) exist nowhere else — keep a copy
+# in every encrypted bundle so a lost server does not lose them.
+tar -C /home/ubuntu -czf "$STAGE/server_scripts.tar.gz" --ignore-failed-read \
+  assisto/bin $(cd /home/ubuntu && ls release_ready/*.sh release_ready/*.py 2>/dev/null) 2>/dev/null || true
 # Android upload keystore (losing it = can never update the Play listing).
 for ks in "$ASSISTO"/app/android/app/*.jks "$ASSISTO"/app/android/*.jks "$ASSISTO"/*.jks; do
   [ -f "$ks" ] && cp "$ks" "$STAGE/upload-keystore.jks" && break

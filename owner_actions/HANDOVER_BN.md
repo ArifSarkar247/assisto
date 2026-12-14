@@ -154,7 +154,7 @@ set -a; source ~/.assisto_offsite.env; set +a      # মান দেখায�
 rclone lsf "$OFFSITE_PATH/" | tail -4               # প্রতি রাতের ফাইল তালিকা
 rclone copy "$OFFSITE_PATH/<ফাইলের_নাম>" /tmp/r2test/
 ```
-⚠️ **`migration/restore.sh` লাইভ সার্ভারে চালাবেন না।** `--into-db` না দিলে এটা লাইভ `assisto` DB **DROP** করে, আর media সরাসরি `backend/media`-তে খোলে। এটা শুধু নতুন সার্ভার বানানোর জন্য: `migration/README.md` → `provision.sh` → `restore.sh <bundle>` → `smoke_test.sh`।
+⚠️ **`migration/restore.sh` লাইভ সার্ভারে চালাবেন না।** ১৪ ডিসেম্বর থেকে এটা নিজেই থামে: লাইভ ডেটাবেসের নামে restore করতে চাইলে `--live` দিতে হয়, আর media খুলতে `--with-media` লাগে। এটা শুধু নতুন সার্ভার বানানোর জন্য: `migration/README.md` → `provision.sh` → `restore.sh <bundle> --live --with-media` → `smoke_test.sh`। মহড়ার জন্য: `restore.sh <bundle> --into-db assisto_restore_check`, কাজ শেষে ওই DB মুছে দিন। প্রতিটি রাতের ব্যাকআপে এখন সার্ভার-স্ক্রিপ্টও (`bin/`, `~/release_ready`) থাকে: `server_scripts.tar.gz`।
 পাসফ্রেজ ছাড়া ব্যাকআপ খোলা যায় না: এটা আছে `~/.assisto_backup_pass`-এ — **সার্ভারের বাইরে কাগজে/পাসওয়ার্ড-ম্যানেজারে আলাদা কপি রাখুন।**
 
 ### রানবুক ৪ — সার্ভার বন্ধ / সাইট খুলছে না

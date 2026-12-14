@@ -8,6 +8,10 @@
 #                      db_name from the bundle MANIFEST, usually "assisto").
 #                      Use a TEMP db name to rehearse without touching live data.
 #   --dry-run          unpack + show the manifest, do NOT write DB/media/secrets.
+#   --live             REQUIRED to restore into the live database name (it is
+#                      DROPPED first). Without it the restore refuses.
+#   --with-media       also unpack media into backend/media (off by default —
+#                      it overwrites live files). A drill never needs it.
 #
 # BACKUP_PASSPHRASE=... for non-interactive. Refuses below the 8 GB disk floor.
 # Never touches Asalify.
@@ -19,11 +23,13 @@ SECRETS=/home/ubuntu/.assisto_secrets.env
 FLOOR_GB=8
 BUNDLE="${1:?usage: restore.sh BUNDLE.enc [--into-db NAME] [--dry-run]}"
 shift || true
-INTO_DB=""; DRY=0
+INTO_DB=""; DRY=0; LIVE=0; MEDIA=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --into-db) INTO_DB="${2:?}"; shift 2;;
     --dry-run) DRY=1; shift;;
+    --live) LIVE=1; shift;;
+    --with-media) MEDIA=1; shift;;
     *) echo "unknown arg: $1" >&2; exit 2;;
   esac
 done
@@ -52,6 +58,12 @@ echo "---- MANIFEST ----"; cat "$STAGE/MANIFEST.txt"; echo "------------------"
 SRC_DB="$(grep -E '^db_name=' "$STAGE/MANIFEST.txt" | cut -d= -f2)"
 TARGET_DB="${INTO_DB:-$SRC_DB}"
 
+# handover (14 Dec): never DROP the live database by accident.
+if [ "$DRY" != "1" ] && [ "$TARGET_DB" = "$SRC_DB" ] && [ "$LIVE" != "1" ]; then
+  echo "REFUSED: this would DROP and replace the live database '$TARGET_DB'." >&2
+  echo "  Drill: add --into-db assisto_restore_check.  Real disaster recovery: add --live." >&2
+  exit 2
+fi
 if [ "$DRY" = "1" ]; then
   echo "DRY-RUN: unpacked OK. Would restore DB -> '$TARGET_DB', media, secrets. Nothing written."
   exit 0
@@ -79,7 +91,9 @@ fi
 gunzip -c "$STAGE/db.sql.gz" | PGPASSWORD="${DB_PASSWORD:-}" psql -h "$DB_HOST" -U "$DB_USER" -d "$TARGET_DB" -q
 
 echo "[4/5] restore media ..."
-if [ -f "$STAGE/media.tar.gz" ]; then
+if [ "$MEDIA" != "1" ]; then
+  echo "  skipped (add --with-media to overwrite backend/media)"
+elif [ -f "$STAGE/media.tar.gz" ]; then
   mkdir -p "$ASSISTO/backend"
   tar -C "$ASSISTO/backend" -xzf "$STAGE/media.tar.gz"
 fi

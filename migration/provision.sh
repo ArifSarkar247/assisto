@@ -214,4 +214,4 @@ dpkg-reconfigure -f noninteractive unattended-upgrades || true
 
 echo
 echo "DONE provisioning. App domains: $APP_DOMAINS ; TURN: $TURN_DOMAIN"
-echo "NEXT: restore.sh <bundle.enc> (DB+media+old secrets) → then it migrates + collectstatic + starts assisto → smoke_test.sh https://$PRIMARY"
+echo "NEXT: restore.sh <bundle.enc> --live --with-media (DB+media+old secrets) → then it migrates + collectstatic + starts assisto → smoke_test.sh https://$PRIMARY"
