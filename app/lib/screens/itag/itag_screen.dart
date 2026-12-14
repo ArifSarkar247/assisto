@@ -187,7 +187,7 @@ class _ItagScreenState extends State<ItagScreen> with WidgetsBindingObserver {
       ok = await launchUrl(
           Uri.parse('https://www.google.com/maps/search/?api=1&query=${seen.lat},${seen.lng}'),
           mode: LaunchMode.externalApplication);
-    } catch (_) {}
+    } catch (_) {} // best-effort: ok stays false, so the toast below tells the user
     if (!ok && mounted) {
       showDsToast(context, t.itgMapFailed, tone: DsToastTone.danger);
     }
