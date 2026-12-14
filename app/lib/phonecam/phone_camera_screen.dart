@@ -1070,6 +1070,8 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
       if (wasDark != _dark.dark) unawaited(_heartbeat());
       // cctvacc2: + the pixel-level check (same place, 3 frames in a row)
       final plane = _motion.pixelPlane(luma, width, height, bytesPerRow);
+      // cctvprivacy: nothing that moves in a privacy zone makes an alert
+      _motion.countCells = _zones.motionCells(_motion.gridW, _motion.gridH, rot);
       final r = _motion.feedGrid(grid, plane: plane);
       // cctvdet: tamper + "gate left open" from the same grid (cheap)
       final zd = _zones.onGrid(grid, _motion.gridW, _motion.gridH, rot: rot);
@@ -1141,16 +1143,16 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
       final detect = _detect;
       List<List<double>>? boxes;
       if (detect != null && jpeg != null) {
-        boxes = await detect(jpeg);
+        boxes = _zones.dropPrivate(await detect(jpeg)); // cctvprivacy
         // cctv-accuracy: a DAY person must be on a second photo too
         if (boxes != null && boxes.isNotEmpty && !guardLastNight && kPhoneDayConfirm > 1) {
           final j2 = await grab();
-          final b2 = j2 == null ? null : await detect(j2);
+          final b2 = j2 == null ? null : _zones.dropPrivate(await detect(j2));
           if (b2 == null || b2.isEmpty) boxes = <List<double>>[];
         } else if (boxes != null && boxes.isEmpty && guardNightPending) {
           final j2 = await grab();
           if (j2 != null) {
-            final b2 = await detect(j2);
+            final b2 = _zones.dropPrivate(await detect(j2));
             if (b2 != null && b2.isNotEmpty) {
               boxes = b2;
               jpeg = j2;
@@ -1216,7 +1218,7 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
     });
     final detect = _detect;
     List<List<double>>? boxes;
-    if (detect != null && jpeg != null) boxes = await detect(jpeg);
+    if (detect != null && jpeg != null) boxes = _zones.dropPrivate(await detect(jpeg));
     final alert = phoneAlert(modelAvailable: detect != null, boxes: boxes);
     if (alert == null) return;
     _lastAlert = DateTime.now();

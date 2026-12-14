@@ -55,11 +55,22 @@ class PhoneZoneWatch {
 
   bool get active => rules.zones.isNotEmpty;
 
+  /// cctvprivacy: the owner's PRIVACY zones (0..1 on the alert photo).
+  /// Movement and people inside them never make an alert on this phone; the
+  /// server blacks them out of every stored photo (core/logic/cctv_privacy.py).
+  List<List<List<double>>> privacy = const [];
+  final Map<String, Uint8List> _maskCache = {};
+  final Map<String, List<bool>> _boolCache = {};
+
   /// shop/config body -> the zones of this phone's camera.
   void applyConfig(Map? body) {
     for (final c in (body?['cameras'] as List? ?? const [])) {
       if (c is! Map) continue;
-      rules.configureFromJson((c['zones'] as Map?) ?? (c['zone_config'] as Map?));
+      final zc = (c['zones'] as Map?) ?? (c['zone_config'] as Map?);
+      privacy = privacyPolys(zc);
+      _maskCache.clear();
+      _boolCache.clear();
+      rules.configureFromJson(zc);
       final cd = (c['tuning'] as Map?)?['cooldown_s'];
       if (cd is num) cooldownS = cd.toDouble();
       return;
@@ -115,6 +126,40 @@ class PhoneZoneWatch {
     return out.where(_allow).toList();
   }
 
+  /// cctvprivacy: 1 = the raw-orientation cell (w x h, the sensor's frame
+  /// before the photo's turn by [rot]) lies in a privacy zone. Cached.
+  Uint8List privacyCells(int w, int h, int rot) {
+    final key = '$w/$h/$rot';
+    final hit = _maskCache[key];
+    if (hit != null) return hit;
+    final out = privacyCellMask(privacy, w, h, rot);
+    _maskCache[key] = out;
+    return out;
+  }
+
+  /// cctvprivacy: the motion grid cells that COUNT (false = in a privacy
+  /// zone), for MotionDetector.countCells; null = no privacy zone.
+  List<bool>? motionCells(int w, int h, int rot) {
+    if (privacy.isEmpty) return null;
+    final key = 'b$w/$h/$rot';
+    final hit = _boolCache[key];
+    if (hit != null) return hit;
+    final m = privacyCells(w, h, rot);
+    return _boolCache[key] = [for (final v in m) v == 0];
+  }
+
+  /// cctvprivacy: person boxes [x1, y1, x2, y2, ...] (0..1 on the photo)
+  /// whose centre is in a privacy zone are dropped — never an alert.
+  List<List<double>>? dropPrivate(List<List<double>>? boxes) {
+    if (boxes == null || privacy.isEmpty) return boxes;
+    return [
+      for (final b in boxes)
+        if (b.length < 4 ||
+            !privacy.any((p) => detPointInPolygon((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, p)))
+          b
+    ];
+  }
+
   bool needsCheck() {
     if (!active) return false;
     final d = now();
@@ -143,4 +188,46 @@ class PhoneZoneWatch {
   Map<String, dynamic> signals(Map<String, Object?> det, {required bool model}) =>
       detectionSignals(det, detector: model ? 'yolox_nano_phone' : 'android_frame_diff',
           source: 'phone_camera');
+}
+
+/// cctvprivacy: the privacy polygons of a v2 zone config (>= 3 points each).
+List<List<List<double>>> privacyPolys(Map? zoneConfig) {
+  final out = <List<List<double>>>[];
+  for (final z in (zoneConfig?['zones'] as List? ?? const [])) {
+    if (z is! Map || z['type'] != 'privacy') continue;
+    final pts = [
+      for (final p in (z['points'] as List? ?? const []))
+        if (p is List && p.length >= 2 && p[0] is num && p[1] is num)
+          [(p[0] as num).toDouble().clamp(0.0, 1.0), (p[1] as num).toDouble().clamp(0.0, 1.0)]
+    ];
+    if (pts.length >= 3) out.add(pts);
+  }
+  return out;
+}
+
+/// cctvprivacy: which cells of a raw (sensor-orientation) w x h grid fall in
+/// a privacy polygon drawn on the photo, which is the raw frame turned
+/// clockwise by [rot] (the same turn as [rotateGrid]).
+Uint8List privacyCellMask(List<List<List<double>>> polys, int w, int h, int rot) {
+  final out = Uint8List(w * h);
+  if (polys.isEmpty) return out;
+  final r = ((rot % 360) + 360) % 360;
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      // the cell's centre on the turned photo, 0..1
+      final (double px, double py) = switch (r) {
+        90 => ((h - 1 - y + 0.5) / h, (x + 0.5) / w),
+        180 => ((w - 1 - x + 0.5) / w, (h - 1 - y + 0.5) / h),
+        270 => ((y + 0.5) / h, (w - 1 - x + 0.5) / w),
+        _ => ((x + 0.5) / w, (y + 0.5) / h),
+      };
+      for (final p in polys) {
+        if (detPointInPolygon(px, py, p)) {
+          out[y * w + x] = 1;
+          break;
+        }
+      }
+    }
+  }
+  return out;
 }

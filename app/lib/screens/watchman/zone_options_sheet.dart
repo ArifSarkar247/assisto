@@ -63,6 +63,7 @@ Widget? zoneSummary(BuildContext context, String type, Map<String, dynamic> opts
   if (type == 'parking') {
     parts.add(t.cdetSumOverstay(_min(context, (opts['overstay_min'] as num?)?.toInt() ?? 60)));
   }
+  if (type == 'privacy') parts.add(t.cprivSum); // cctvprivacy
   if (type == 'no_parking') {
     parts.add(t.cdetSumWrong(_min(context, (((opts['wrong_s'] as num?) ?? 120) / 60).round())));
   }

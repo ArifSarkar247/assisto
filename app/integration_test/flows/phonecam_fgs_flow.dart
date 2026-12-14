@@ -20,7 +20,9 @@
 //      permission reason popped up after every live view)
 //   -> SCREEN OFF (power key): the service holds the camera, frames flow,
 //      a second motion alert with a photo reaches B
-//   -> screen on -> Stop in the NOTIFICATION -> the run ends on screen, the
+//   -> screen on -> cctvprivacy: the owner draws a PRIVACY area (left half)
+//      -> the next alert's photo reaches B with that half BLACK
+//   -> Stop in the NOTIFICATION -> the run ends on screen, the
 //      service is gone (dumpsys) -> Start again + the on-screen Stop works.
 import 'dart:convert';
 import 'dart:io';
@@ -29,6 +31,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
 import 'package:assisto/api.dart';
@@ -139,6 +142,13 @@ Future<Uint8List> _photo(String url, String token) async {
   } finally {
     hc.close(force: true);
   }
+}
+
+// ignore: avoid_print
+void _metric(RFlow f, String line) {
+  f.note(line);
+  // ignore: avoid_print
+  print('PCFGS_METRIC $line');
 }
 
 Future<void> _save(String name, List<int> bytes) async {
@@ -336,6 +346,74 @@ Future<void> _flow(RFlow f) async {
     await f.shot('screen-on-again');
   });
 
+  // cctvprivacy (row 9, 14 Dec): a privacy area is blacked out of the photo
+  // the family gets, and alerts keep coming from the rest of the picture
+  await f.step('privacy area (left half) -> the next alert photo reaches B with that half black', () async {
+    final z = await f.net(() => a.postJson('/shop/cameras/$camId/zones', {
+          'zone_config': {
+            'zones': [
+              {
+                'type': 'privacy',
+                'label': 'Neighbour',
+                'points': [
+                  [0, 0],
+                  [0.5, 0],
+                  [0.5, 1],
+                  [0, 1]
+                ]
+              }
+            ],
+            'schedule': null,
+            'sensitivity': 'medium',
+            'quiet_hours': null,
+          }
+        }));
+    final saved = _list((z['zone_config'] as Map?)?['zones']);
+    if (saved.isEmpty || saved.first['type'] != 'privacy') throw TestFailure('privacy zone not saved: $z');
+    for (final e in await f.net(() => _snapEvents(a, site, camId))) {
+      if ('${e['status'] ?? 'open'}' == 'open') {
+        await f.net(() => a.postJson('/shop/events/${e['id']}/mark', {'status': 'correct'}));
+      }
+    }
+    final seen = (await f.net(() => _snapEvents(b, site, camId))).map((e) => e['id']).toSet();
+    Map<String, dynamic>? fresh;
+    await _waitNet(f, 'a NEW alert with a photo after the privacy area was drawn', () async {
+      for (final e in await _snapEvents(b, site, camId)) {
+        if (seen.contains(e['id'])) continue;
+        seen.add(e['id']);
+        if ('${e['type']}' == 'motion' || '${e['type']}' == 'person_detected') {
+          fresh = e;
+          return true;
+        }
+      }
+      return false;
+    }, seconds: 300);
+    final jpg = await f.net(() => _photo('${fresh!['snapshot_url']}', b.token ?? ''));
+    await f.net(() => _save('pcfgs_alert3_privacy.jpg', jpg));
+    final im = img.decodeJpg(jpg);
+    if (im == null) throw TestFailure('the privacy alert photo is not a JPEG');
+    double mean(double x1, double x2) {
+      var s = 0.0, n = 0;
+      for (var y = (im.height * 0.05).floor(); y < (im.height * 0.95).floor(); y += 3) {
+        for (var x = (im.width * x1).floor(); x < (im.width * x2).floor(); x += 3) {
+          s += img.getLuminance(im.getPixel(x, y)).toDouble();
+          n++;
+        }
+      }
+      return n == 0 ? 0 : s / n;
+    }
+
+    final left = mean(0.03, 0.45), right = mean(0.55, 0.97);
+    _metric(f, 'privacy_left_mean=${left.toStringAsFixed(1)} privacy_right_mean=${right.toStringAsFixed(1)} '
+        'photo=${im.width}x${im.height}');
+    if (left > 12) throw TestFailure('the privacy half is not black (mean $left)');
+    if (right < 30) throw TestFailure('the rest of the photo is not kept (mean $right)');
+    // back to no zones for the steps below
+    await f.net(() => a.postJson('/shop/cameras/$camId/zones', {
+          'zone_config': {'zones': [], 'schedule': null, 'sensitivity': 'medium', 'quiet_hours': null}
+        }));
+  });
+
   await f.step('Stop IN THE NOTIFICATION ends the run; the camera service is gone', () async {
     final r = await _sidecar(f, 'NOTIFSTOP', seconds: 90);
     f.note('notification stop: $r');
@@ -371,7 +449,8 @@ void registerPhonecamFgsFlows() {
   realityFlow('pcfgs1_phone_camera_fgs', 'CCTV phone camera',
       'Old phone = camera: pair -> Start -> camera foreground service + notification -> motion alert '
       'with photo to the second account -> live view (real video) -> screen OFF keeps watching '
-      '(2nd alert with photo) -> Stop in the notification -> service gone -> on-screen Stop',
+      '(2nd alert with photo) -> privacy area blacked out of the next photo -> Stop in the '
+      'notification -> service gone -> on-screen Stop',
       _flow,
-      timeout: const Duration(minutes: 18));
+      timeout: const Duration(minutes: 25));
 }

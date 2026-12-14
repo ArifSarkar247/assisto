@@ -42,7 +42,8 @@ SCHEMA_V = 2
 # own "schedule" and "opts" (dwell_s, absent_min, open_min, watch_open,
 # closed_at) — see core/logic/cctv_detect.py
 ZONE_TYPES = ("restricted", "cash", "entry_line", "gate", "post",
-              "parking", "no_parking")      # cctvdet stage 2: + parking zones
+              "parking", "no_parking",      # cctvdet stage 2: + parking zones
+              "privacy")                    # cctvprivacy: blacked out, never alerts
 SENSITIVITY = ("low", "medium", "high")
 MAX_ZONES = 8
 MAX_POINTS = 16
@@ -162,6 +163,10 @@ def normalize_zone_config(raw, legacy=None):
         label = str(z.get("label") or "")[:40]
         zz = {"id": zid, "type": ztype, "points": pts,
               **({"label": label} if label else {})}
+        if ztype == "privacy":
+            # cctvprivacy: always on — no schedule, no options
+            zones.append(zz)
+            continue
         # cctvdet: the zone's own schedule + options
         zsched = _schedule(z.get("schedule"), allow_all_day=True)
         if ztype == "post" and zsched is None:

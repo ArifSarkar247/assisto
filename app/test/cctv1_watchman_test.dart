@@ -189,6 +189,49 @@ void main() {
     expect(z['quiet_hours'], {'start': '23:00', 'end': '07:00'});
   });
 
+  testWidgets('cctvprivacy: draw a privacy area — no options, honest help, saved as type privacy',
+      (tester) async {
+    _phone(tester, height: 2000);
+    final src = FakeWatchman();
+    await tester.pumpWidget(_app(WatchmanZonesScreen(source: src, camera: FakeWatchman.cameraRow())));
+    await _settle(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, en.cprivZone));
+    await tester.pump();
+    // the honest help (blacked out in photos; live + clips still show it)
+    expect(find.text(en.cprivHelp), findsOneWidget);
+    final canvas = find.bySemanticsLabel(en.wmZonesCanvasLabel);
+    final box = tester.getRect(canvas);
+    for (final p in [const Offset(0.05, 0.1), const Offset(0.4, 0.1), const Offset(0.4, 0.9), const Offset(0.05, 0.9)]) {
+      await tester.tapAt(box.topLeft + Offset(box.width * p.dx, box.height * p.dy));
+      await tester.pump();
+    }
+    await tester.tap(find.text(en.wmFinishZone));
+    await tester.pump();
+    expect(find.text(en.cprivSum), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(en.wmSave), 300);
+    await tester.ensureVisible(find.text(en.wmSave));
+    await tester.tap(find.text(en.wmSave));
+    await _settle(tester);
+    final added = (src.savedZones!['zones'] as List).last as Map;
+    expect(added['type'], 'privacy');
+    expect((added['points'] as List).length, 4);
+    expect(added.containsKey('schedule'), isFalse);
+    expect(added.containsKey('opts'), isFalse);
+  });
+
+  testWidgets('cctvprivacy: Bangla chip + help fit at 200% text', (tester) async {
+    _phone(tester, height: 2000);
+    final bn = await AppLocalizations.delegate.load(const Locale('bn'));
+    await tester.pumpWidget(
+        _app(WatchmanZonesScreen(source: FakeWatchman(), camera: FakeWatchman.cameraRow()), lang: 'bn', scale: 2.0));
+    await _settle(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, bn.cprivZone));
+    await tester.pump();
+    await tester.scrollUntilVisible(find.text(bn.cprivHelp), 300);
+    expect(find.text(bn.cprivHelp), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('alerts: "Suspicious — please check", grouped count, owner marks Wrong', (tester) async {
     _phone(tester, height: 2000);
     final src = FakeWatchman();

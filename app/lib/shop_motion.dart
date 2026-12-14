@@ -382,6 +382,11 @@ class MotionDetector {
     this.zone,
   }) : _gate = MotionGate(confirmFrames: confirmFrames);
 
+  /// cctvprivacy: the grid cells that count (false = a privacy zone: what
+  /// moves there is never motion — the pixel check must touch a counted
+  /// cell too). null = every cell counts.
+  set countCells(List<bool>? m) => _gate.mask = m;
+
   void reset() {
     _gate.reset();
     _pix.reset();

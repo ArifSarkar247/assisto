@@ -203,10 +203,12 @@ class _WatchmanZonesScreenState extends State<WatchmanZonesScreen> {
         'post' => t.cdetZonePost,
         'parking' => t.cdetZoneParking,
         'no_parking' => t.cdetZoneNoParking,
+        'privacy' => t.cprivZone,
         _ => t.wmZoneRestricted,
       };
 
   Future<void> _options(int i) async {
+    if (_zones[i].type == 'privacy') return; // cctvprivacy: always on, no options
     final z = _zones[i];
     final r = await showZoneOptions(context,
         type: z.type, name: _zoneName(AppLocalizations.of(context), z.type),
@@ -235,7 +237,7 @@ class _WatchmanZonesScreenState extends State<WatchmanZonesScreen> {
               Text(t.wmZonesHowTo),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 4, children: [
-                for (final z in const ['restricted', 'gate', 'post', 'parking', 'no_parking', 'cash', 'entry_line'])
+                for (final z in const ['restricted', 'gate', 'post', 'parking', 'no_parking', 'cash', 'entry_line', 'privacy'])
                   ChoiceChip(
                     label: Text(_zoneName(t, z)),
                     selected: _tool == z,
@@ -303,7 +305,7 @@ class _WatchmanZonesScreenState extends State<WatchmanZonesScreen> {
                   // cctvdet: what this zone will alert about, in one line
                   subtitle: zoneSummary(context, _zones[i].type, _zones[i].opts, _zones[i].schedule),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    if (_zones[i].type != 'cash')
+                    if (_zones[i].type != 'cash' && _zones[i].type != 'privacy')
                       IconButton(
                         tooltip: t.cdetOptionsTooltip,
                         icon: const Icon(Icons.tune_rounded),
@@ -320,6 +322,13 @@ class _WatchmanZonesScreenState extends State<WatchmanZonesScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(t.cdetZoneHelp, style: Theme.of(context).textTheme.bodySmall),
+                ),
+              // cctvprivacy: what a privacy area does — and, honestly, what not
+              if (_tool == 'privacy' || _zones.any((z) => z.type == 'privacy'))
+                Padding(
+                  key: const ValueKey('cpriv-help'),
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(t.cprivHelp, style: Theme.of(context).textTheme.bodySmall),
                 ),
               const Divider(height: 28),
               Text(t.wmScheduleTitle, style: Theme.of(context).textTheme.titleMedium),
@@ -475,6 +484,7 @@ class _ZonePainter extends CustomPainter {
         'post' => Brand.info,
         'parking' => Brand.success,
         'no_parking' => Brand.warning,
+        'privacy' => const Color(0xFF424242),
         _ => Brand.danger,
       };
 
@@ -492,7 +502,8 @@ class _ZonePainter extends CustomPainter {
       }
     } else {
       final path = Path()..addPolygon(px, true);
-      c.drawPath(path, Paint()..color = col.withValues(alpha: 0.28));
+      // cctvprivacy: shown nearly black, as the alert photo will be
+      c.drawPath(path, Paint()..color = col.withValues(alpha: type == 'privacy' ? 0.85 : 0.28));
       c.drawPath(path, line);
     }
     for (final p in px) {

@@ -55772,5 +55772,17 @@
   "gcallWeak": "Weak connection",
   "@gcallWeak": {
     "description": "group-calls: a person's connection to me is weak right now (tile label)"
+  },
+  "cprivZone": "Privacy area",
+  "@cprivZone": {
+    "description": "cctvprivacy: zone type chip \u2014 a privacy mask area"
+  },
+  "cprivSum": "Blacked out in alert photos · no alerts from here",
+  "@cprivSum": {
+    "description": "cctvprivacy: one-line summary under a privacy zone"
+  },
+  "cprivHelp": "Privacy area: draw it over a neighbour's window, a bathroom door or the road. It is blacked out in every alert photo before the photo is saved, so your family's phones and the evidence pack never show it. The phone camera also ignores movement and people there. Live video and recorded clips still show it — for those, also switch on the camera's own privacy mask.",
+  "@cprivHelp": {
+    "description": "cctvprivacy: help under the zone list when a privacy zone exists"
   }
 }

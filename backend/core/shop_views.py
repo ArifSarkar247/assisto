@@ -571,6 +571,12 @@ def _ingest_event(site, cam, cam_event, now, snapshot=None, pos_rows=None,
         if CD.report_only(v2, cam_event.get("type"), signals):
             quiet = True
     cam_event = dict(cam_event, signals=signals)
+    # cctvprivacy: the owner's privacy zones are blacked out BEFORE the photo
+    # is stored (push, card, family, evidence pack never see them); after
+    # the dark / covered checks above, which need the whole picture
+    if snapshot is not None and cam is not None:
+        from .logic import cctv_privacy as PRIV
+        snapshot = PRIV.mask_snapshot(cam, snapshot)
     # cctvx: movement at the site -> "shop opened" (first movement after the
     # opening time, once a day). Cheap: reads the already-loaded site.
     if cam_event.get("type") in CXV_MOVEMENT:
