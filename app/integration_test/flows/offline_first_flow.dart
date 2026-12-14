@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/api.dart';
+import 'package:assisto/family_sos/sos_numbers_sync.dart'; // sos-numbers
 import 'package:assisto/config.dart';
 import 'package:assisto/crypto/e2e.dart';
 import 'package:assisto/crypto/key_wiring.dart';
@@ -32,6 +33,7 @@ import 'package:assisto/screens/circle_group_chat_screen.dart';
 import 'package:assisto/state.dart' show Settings;
 
 import '../support/harness.dart';
+import 'sos_journey_flow.dart' show holdSos, releaseSosFinger; // sos-numbers
 
 final _tag = DateTime.now().millisecondsSinceEpoch % 100000;
 
@@ -317,4 +319,68 @@ void registerOfflineFirstFlows() {
       await f.shot('online-delivered');
     });
   }, timeout: const Duration(minutes: 9));
+
+  // sos-numbers: the OFFLINE SOS, real airplane mode. With no internet the SOS
+  // page still offers the family's saved numbers (fetched at sign-in) for
+  // call + SMS, keeps trying the SOS, and when the network is back it reaches
+  // the family exactly ONCE (same press id on every retry).
+  realityFlow('e2e9b_offline_sos_retry', 'E2E proof',
+      'Offline SOS: airplane mode -> hold SOS -> call/SMS steps have the saved family numbers + "still trying" -> online -> B gets ONE SOS',
+      (f) async {
+    if (const String.fromEnvironment('REALITY_SHOT_MODE') == 'inapp') {
+      f.skip('real phones (Test Lab): no host adb to switch airplane mode');
+    }
+    await f.home();
+    if (!f.app.loggedIn) throw TestFailure('not signed in (e2e9 signs in first)');
+    final api = await f.h.backend();
+    final apiB = await f.h.backend(userB: true);
+    int activeFromA(Map<String, dynamic> b) => (b['received'] as List)
+        .cast<Map>()
+        .where((x) => x['kind'] == 'sos' && x['active'] == true)
+        .length;
+    await f.step('online: no SOS active; the saved numbers are on the phone', () async {
+      try {
+        await f.net(() => api.postJson('/family/sos/resolve'));
+      } catch (_) {} // nothing to resolve
+      await f.eventually('the phone has the family numbers',
+          () async => (await SosNumbersSync.cachedContacts()).isNotEmpty);
+      final b = await f.net(() => apiB.getJson('/family/alerts'));
+      if (activeFromA(b) != 0) throw TestFailure('an SOS is still active before the test');
+    });
+    await f.step('airplane mode ON -> hold SOS -> family numbers offered + still trying', () async {
+      await _airplane(f, true);
+      await f.openRoute('emergency');
+      await holdSos(f);
+      await f.waitFor(find.byKey(const ValueKey('sosat-ladder')),
+          seconds: 40, what: 'SOS steps after the offline send');
+      await releaseSosFinger(f);
+      await f.waitFor(find.byKey(const ValueKey('sos-still-trying')),
+          seconds: 20, what: '"still trying" line');
+      final sms = find.byKey(const ValueKey('sosat-sms'));
+      await f.scrollTo(sms);
+      f.expectVisible(sms, 'SMS from my SIM to the saved family numbers');
+      if (find.byKey(const ValueKey('sosat-add-numbers')).evaluate().isNotEmpty) {
+        throw TestFailure('offline SOS had no family numbers');
+      }
+      await f.shot('offline_sos_steps');
+    });
+    await f.step('airplane mode OFF -> the retry reaches B ONCE', () async {
+      await _airplane(f, false);
+      await f.eventually('B has A\'s SOS', () async {
+        final b = await apiB.getJson('/family/alerts');
+        return activeFromA(b) >= 1;
+      }, seconds: 90);
+      // a few more retry ticks must not ring the family again
+      await f.pumpFor(const Duration(seconds: 20));
+      final b = await f.net(() => apiB.getJson('/family/alerts'));
+      final n = activeFromA(b);
+      f.note('active SOS alerts at B: $n');
+      if (n != 1) throw TestFailure('B got $n active SOS alerts, expected exactly 1');
+      if (find.byKey(const ValueKey('sos-still-trying')).evaluate().isNotEmpty) {
+        throw TestFailure('"still trying" still shown after the SOS went through');
+      }
+      await f.shot('offline_sos_delivered');
+      await f.net(() => api.postJson('/family/sos/resolve'));
+    });
+  }, timeout: const Duration(minutes: 6));
 }
