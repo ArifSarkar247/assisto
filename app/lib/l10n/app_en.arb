@@ -55662,5 +55662,9 @@
   "hiddenAdminUseOfficial": "You are a hidden admin. To post, tap 'Switch to HalalAdz Team' in the menu.",
   "@hiddenAdminUseOfficial": {
     "description": "hidden-admin (b385): shown in an official community's group chat instead of the composer when the server says this personal account is a hidden admin (403 use_official_profile). The menu item is mgdSwitchTo with the profile name."
+  },
+  "gcallWeak": "Weak connection",
+  "@gcallWeak": {
+    "description": "group-calls: a person's connection to me is weak right now (tile label)"
   }
 }
