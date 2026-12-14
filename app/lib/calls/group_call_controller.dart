@@ -26,8 +26,15 @@ class LegStats {
     this.audioLevel,
     this.bytesSent,
     this.bytesReceived,
+    this.audioPacketsLost,
+    this.rttMs,
   });
   final int? audioPacketsIn;
+
+  /// Inbound audio packets lost so far (cumulative) and the round trip of
+  /// the pair in use — the weak-connection signal per person.
+  final int? audioPacketsLost;
+  final double? rttMs;
   final int? audioBytesIn;
   final int? videoFramesDecoded;
 
@@ -161,6 +168,11 @@ class GroupTile {
   bool host;
   bool speaking = false;
 
+  /// world-class 14 Dec: this person's connection to me is weak right now
+  /// (lost audio > 8 % over the last seconds, or round trip > 600 ms) — the
+  /// tile says so instead of a silent freeze.
+  bool weak = false;
+
   /// my leg with this person (null for me / not connected yet)
   int? legId;
   bool connected = false;
@@ -185,6 +197,10 @@ class _Leg {
   bool closed = false;
   int restarts = 0;
   Timer? offerWait;
+
+  /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
+  /// at once instead of waiting ~30 s for "failed".
+  Timer? recover;
   final List<Map<String, dynamic>> pending = [];
   final List<(DateTime, LegStats)> samples = [];
 }
@@ -226,6 +242,22 @@ bool mediaFlowProven(List<(DateTime, LegStats)> samples,
   return true;
 }
 
+/// world-class 14 Dec: is this leg's connection weak right now? Over the
+/// last ~3 samples: more than 8 % of the audio packets lost, or the round
+/// trip above 600 ms (the 1:1 call's "poor" bar).
+@visibleForTesting
+bool legIsWeak(List<(DateTime, LegStats)> samples) {
+  if (samples.length < 2) return false;
+  final last = samples.last.$2;
+  final r = last.rttMs;
+  if (r != null && r > 600) return true;
+  final base = samples[samples.length >= 4 ? samples.length - 4 : 0].$2;
+  final dl = (last.audioPacketsLost ?? 0) - (base.audioPacketsLost ?? 0);
+  final dr = (last.audioPacketsIn ?? 0) - (base.audioPacketsIn ?? 0);
+  if (dl + dr <= 0) return false;
+  return dl * 100 / (dl + dr) > 8;
+}
+
 /// The grid shape for [n] tiles: (columns, rows). 1 -> 1x1, 2 -> 1x2,
 /// 3-4 -> 2x2, 5-6 -> 2x3, 7-8 -> 2x4.
 (int, int) gridShape(int n) {
@@ -252,6 +284,7 @@ class GroupCallController extends ChangeNotifier {
     this.statsEvery = const Duration(seconds: 1),
     this.offerWait = const Duration(seconds: 4),
     this.repairAfter = const Duration(seconds: 10),
+    this.recoverAfter = const Duration(seconds: 4),
     this.maxRestarts = 3,
   }) : now = now ?? DateTime.now;
 
@@ -282,6 +315,10 @@ class GroupCallController extends ChangeNotifier {
   final Duration statsEvery;
   final Duration offerWait;
   final Duration repairAfter;
+
+  /// A leg stuck in "disconnected" this long is re-negotiated (ICE restart
+  /// with a fresh peer) — poor network / Wi-Fi <-> data, not a dead call.
+  final Duration recoverAfter;
   final int maxRestarts;
 
   GroupCallPhase phase = GroupCallPhase.joining;
@@ -662,6 +699,7 @@ class GroupCallController extends ChangeNotifier {
     if (leg == null) return;
     leg.closed = true;
     leg.offerWait?.cancel();
+    leg.recover?.cancel();
     log.add('leg-$id');
     try {
       await media.closePeer(id);
@@ -817,6 +855,8 @@ class GroupCallController extends ChangeNotifier {
     log.add('link ${l.legId} ${l.state.name}');
     switch (l.state) {
       case MediaLinkState.connected:
+        leg.recover?.cancel();
+        leg.recover = null;
         leg.connected = true;
         leg.restarts = 0;
         connectedAt ??= now();
@@ -827,6 +867,8 @@ class GroupCallController extends ChangeNotifier {
         }
         break;
       case MediaLinkState.failed:
+        leg.recover?.cancel();
+        leg.recover = null;
         leg.connected = false;
         if (leg.restarts >= maxRestarts) {
           // give this pair up; the server ends the leg and the repair path
@@ -836,14 +878,16 @@ class GroupCallController extends ChangeNotifier {
           break;
         }
         leg.restarts++;
-        if (leg.offerer) {
-          unawaited(_sendOffer(leg));
-        } else {
-          _askOffer(leg);
-        }
+        _renegotiate(leg);
         break;
       case MediaLinkState.disconnected:
         leg.connected = false;
+        leg.recover ??= Timer(recoverAfter, () {
+          leg.recover = null;
+          if (leg.closed || leg.connected || isEnded) return;
+          log.add('recover ${leg.callId}');
+          _renegotiate(leg);
+        });
         break;
       default:
         break;
@@ -853,15 +897,40 @@ class GroupCallController extends ChangeNotifier {
     _notify();
   }
 
+  /// One side re-negotiates a leg: the offerer sends a fresh offer (new
+  /// peer, ICE restart), the answerer asks for one.
+  void _renegotiate(_Leg leg) {
+    if (leg.closed || isEnded) return;
+    if (leg.offerer) {
+      unawaited(_sendOffer(leg));
+    } else {
+      _askOffer(leg);
+    }
+  }
+
+  String? _netKind;
+
   void _onNetwork(String kind) {
+    if (kind == 'lost') return;
+    final changed = _netKind != null && _netKind != kind;
+    _netKind = kind;
     final mobile = kind == 'cellular';
-    if (kind == 'lost' || mobile == onMobileData) return;
-    onMobileData = mobile;
+    if (mobile != onMobileData) {
+      onMobileData = mobile;
+      if (isVideo) {
+        unawaited(media
+            .setVideoKbps(mobile && videoKbps > 150 ? 150 : videoKbps)
+            .catchError((_) {}));
+      }
+    }
     log.add('net $kind');
-    if (isVideo) {
-      unawaited(media
-          .setVideoKbps(mobile && videoKbps > 150 ? 150 : videoKbps)
-          .catchError((_) {}));
+    // world-class 14 Dec: Wi-Fi <-> mobile data — every leg's old network
+    // path is gone; re-negotiate them all NOW (the 1:1 call does the same)
+    // instead of a 10-30 s silent freeze until ICE gives up.
+    if (changed && isLive) {
+      for (final leg in _legs.values.toList()) {
+        _renegotiate(leg);
+      }
     }
     _notify();
   }
@@ -875,6 +944,7 @@ class GroupCallController extends ChangeNotifier {
     if (!isLive) return;
     final at = now();
     int? loudest;
+    var changedWeak = false;
     var loudLevel = 0.04; // below this nobody is "speaking"
     for (final leg in _legs.values.toList()) {
       if (!leg.connected) continue;
@@ -884,6 +954,13 @@ class GroupCallController extends ChangeNotifier {
         if (leg.samples.length > 30) leg.samples.removeAt(0);
         final lv = s.audioLevel ?? 0;
         final tile = _tiles[leg.peerId];
+        if (tile != null) {
+          final w = legIsWeak(leg.samples);
+          if (w != tile.weak) {
+            tile.weak = w;
+            changedWeak = true;
+          }
+        }
         if (lv > loudLevel && tile != null && !tile.muted) {
           loudLevel = lv;
           loudest = leg.peerId;
@@ -892,7 +969,7 @@ class GroupCallController extends ChangeNotifier {
         callLog('group_call#16', e);
       }
     }
-    var changed = false;
+    var changed = changedWeak;
     for (final t in _tiles.values) {
       final sp = t.userId == loudest;
       if (t.speaking != sp) {

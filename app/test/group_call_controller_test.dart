@@ -3,6 +3,8 @@
 // Every pair of people must end up with ONE connected leg and media flowing
 // both ways (the strict proof of the 1:1 release gate), through joins, late
 // joins, leaves, a failed leg, and a handed-over 1:1 call.
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/calls/call_controller.dart' show MediaLinkState;
@@ -52,6 +54,20 @@ void main() {
           (t0.add(Duration(seconds: i)), st(i * 50, v: i * 15))
       ];
       expect(mediaFlowProven(c, expectVideo: true), isTrue);
+    });
+
+    test('weak-leg rule: > 8 % audio lost or > 600 ms round trip', () {
+      LegStats w(int inn, int lost, {double rtt = 50}) => LegStats(
+          audioPacketsIn: inn, audioPacketsLost: lost, rttMs: rtt);
+      List<(DateTime, LegStats)> s(List<LegStats> xs) => [
+            for (var i = 0; i < xs.length; i++)
+              (t0.add(Duration(seconds: i)), xs[i])
+          ];
+      expect(legIsWeak(s([w(0, 0), w(50, 0), w(100, 0), w(150, 0)])), isFalse);
+      expect(legIsWeak(s([w(0, 0), w(50, 10), w(100, 20), w(150, 30)])), isTrue);
+      expect(legIsWeak(s([w(0, 0), w(50, 2), w(100, 4), w(150, 6)])), isFalse);
+      expect(legIsWeak(s([w(0, 0), w(50, 0, rtt: 750)])), isTrue);
+      expect(legIsWeak(s([w(0, 0)])), isFalse);
     });
 
     test('grid shape for 1..8 people', () {
@@ -251,6 +267,73 @@ void main() {
       expect(res.firstWhere((r) => r['user_id'] == 6)['code'], 'unavailable');
       expect(a.tiles.firstWhere((t) => t.userId == 5).ringing, isTrue);
       expect(a.seatedUserIds, containsAll([1, 2, 3, 5]));
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
+    // ---- world-class 14 Dec: poor network ---------------------------------
+    test('Wi-Fi <-> mobile data: every leg re-negotiates at once and comes '
+        'back', () async {
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi'); // the network the call started on
+      await settle();
+      expect(a.log.where((l) => l.startsWith('offer ') && l.endsWith('g=2')),
+          isEmpty);
+      net.add('cellular'); // switched mid-call
+      await settle();
+      // A is the offerer of both legs here (it rang B and C)
+      for (final l in a.legIds) {
+        expect(a.log, contains('offer $l g=2'), reason: a.log.join('\n'));
+        expect(a.legConnected(l), isTrue);
+      }
+      expect(a.onMobileData, isTrue);
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue);
+        p.dispose();
+      }
+      await net.close();
+    });
+
+    test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
+        '"failed")', () async {
+      final (hub, a, b, c) = await threeInCall();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      hub.medias[2]!.link(ab, MediaLinkState.disconnected);
+      await settle();
+      expect(b.log, contains('recover $ab'));
+      expect(a.log, contains('offer $ab g=2'));
+      expect(b.legConnected(ab), isTrue);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
+    test('weak connection: 16 % audio loss from one person -> that tile '
+        'says so; the others stay fine', () async {
+      final (hub, a, b, c) = await threeInCall();
+      hub.lossyFrom.add(2);
+      for (var i = 0; i < 4; i++) {
+        hub.clock.tick();
+        await a.sampleStatsNow();
+      }
+      expect(a.tiles.firstWhere((t) => t.userId == 2).weak, isTrue);
+      expect(a.tiles.firstWhere((t) => t.userId == 3).weak, isFalse);
+      hub.lossyFrom.clear();
+      for (var i = 0; i < 4; i++) {
+        hub.clock.tick();
+        await a.sampleStatsNow();
+      }
+      expect(a.tiles.firstWhere((t) => t.userId == 2).weak, isFalse);
       for (final p in [a, b, c]) {
         p.dispose();
       }
