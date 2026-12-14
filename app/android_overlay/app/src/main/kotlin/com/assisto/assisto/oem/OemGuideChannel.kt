@@ -2,6 +2,7 @@ package com.assisto.assisto.oem
 
 import android.app.Activity
 import android.app.ActivityManager
+import android.app.AppOpsManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -162,7 +163,33 @@ object OemGuideChannel {
             "rom" to rom(),
             "batteryOptIgnored" to ignored,
             "bgRestricted" to restricted,
+            "lockPopups" to miuiLockPopups(ctx),
         )
+    }
+
+    /**
+     * calls-ring (owner 7 Dec, ring per brand): MIUI / HyperOS keep two
+     * permissions of their own that the full-screen incoming-call screen of a
+     * CLOSED app needs — "Show on lock screen" (op 10020) and "Display pop-up
+     * windows while running in the background" (op 10021). Read through the
+     * hidden AppOpsManager.checkOpNoThrow(int, int, String); true only when
+     * both are allowed. null = not Xiaomi, or this ROM has no such ops
+     * (Android One) — never a guess. Crash-guarded, no permission needed.
+     */
+    private fun miuiLockPopups(ctx: Context): Boolean? {
+        if (family() != "xiaomi") return null
+        return try {
+            val ops = ctx.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return null
+            val m = AppOpsManager::class.java.getMethod(
+                "checkOpNoThrow", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
+                String::class.java)
+            val uid = ctx.applicationInfo.uid
+            val lock = m.invoke(ops, 10020, uid, ctx.packageName) as? Int ?: return null
+            val bg = m.invoke(ops, 10021, uid, ctx.packageName) as? Int ?: return null
+            lock == AppOpsManager.MODE_ALLOWED && bg == AppOpsManager.MODE_ALLOWED
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     // ---- candidates ----------------------------------------------------------
@@ -227,6 +254,30 @@ object OemGuideChannel {
                         "com.cyin.himgr.autostart.AutoStartActivity"),
                 )
                 else -> emptyList()
+            }
+            // calls-ring: MIUI "Other permissions" (lock screen + background
+            // pop-ups) / vivo's per-app permission page; open() falls back to
+            // App info (reported as "details") when none resolves
+            "lock_popups" -> when (f) {
+                "xiaomi" -> listOf(
+                    Intent("miui.intent.action.APP_PERM_EDITOR")
+                        .setClassName("com.miui.securitycenter",
+                            "com.miui.permcenter.permissions.PermissionsEditorActivity")
+                        .putExtra("extra_pkgname", pkg),
+                    Intent("miui.intent.action.APP_PERM_EDITOR")
+                        .setClassName("com.miui.securitycenter",
+                            "com.miui.permcenter.permissions.AppPermissionsEditorActivity")
+                        .putExtra("extra_pkgname", pkg),
+                )
+                "vivo" -> listOf(
+                    comp("com.vivo.permissionmanager",
+                        "com.vivo.permissionmanager.activity.SoftPermissionDetailActivity")
+                        .putExtra("packagename", pkg),
+                    comp("com.iqoo.secure",
+                        "com.iqoo.secure.safecenter.ui.SoftPermissionDetailActivity")
+                        .putExtra("packagename", pkg),
+                )
+                else -> emptyList() // open() falls back to App info
             }
             "oem_battery" -> when (f) {
                 "xiaomi" -> listOf(

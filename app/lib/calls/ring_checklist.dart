@@ -87,7 +87,10 @@ List<RingCheckRow> ringCheckRows(RingFacts f, {OemFamily? family}) {
     for (final s in oemSteps(fam, bgRestricted: info.bgRestricted)) {
       final key = 'oem_${s.name}';
       final RingCheckState st;
-      if (s.checkable) {
+      final known = oemStepKnown(s, info); // calls-ring: MIUI lock / pop-ups
+      if (known != null) {
+        st = known ? RingCheckState.ok : RingCheckState.missing;
+      } else if (s.checkable) {
         st = oemStepDone(s, info) ? RingCheckState.ok : RingCheckState.missing;
       } else {
         st = f.confirmed.contains(key) ? RingCheckState.ok : RingCheckState.check;
