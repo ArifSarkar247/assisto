@@ -1240,6 +1240,8 @@ Map<String, GallerySpec> gallerySpecs() {
     // svcclean (owner 10 Nov): All Services after the cleanup + the merged tiles
     'svc_all_services': (build: (_) => const AllServicesScreen(), mode: FakeMode.data, full: true),
     'svc_lost_phone': (build: (_) => const LostPhoneTileScreen(), mode: FakeMode.data, full: true),
+    // design-1214: the same tile with Always-on protection OFF (one button)
+    'svc_lost_phone_off': (build: (_) => const _AtEngineOff(child: LostPhoneTileScreen()), mode: FakeMode.data, full: true),
     'svc_phone_safety': (build: (_) => const PhoneSafetyTileScreen(), mode: FakeMode.data, full: true),
     'reminders': (build: (_) => const RemindersScreen(), mode: FakeMode.data, full: true),
     // remmeter: delivery check + recharge paths (sheets shown as pages)
@@ -1694,7 +1696,7 @@ Future<void> gallerySetUpAll() async {
         return {'sdk': 33, 'brand': 'realme', 'canCamera': true,
                 'canReadSimNumber': false};
       case 'isRunning':
-        return true;
+        return galleryAntitheftRunning; // design-1214: the "off" shot
       default:
         return null;
     }
@@ -2241,4 +2243,32 @@ Widget _itagShot(String l,
     ..watching = tags
     ..radioOff = radioOff;
   return ItagScreen(controller: c, locationAllowed: () async => true);
+}
+
+
+/// design-1214: the anti-theft engine answers "not running" for one shot.
+bool galleryAntitheftRunning = true;
+
+class _AtEngineOff extends StatefulWidget {
+  final Widget child;
+  const _AtEngineOff({required this.child});
+  @override
+  State<_AtEngineOff> createState() => _AtEngineOffState();
+}
+
+class _AtEngineOffState extends State<_AtEngineOff> {
+  @override
+  void initState() {
+    super.initState();
+    galleryAntitheftRunning = false;
+  }
+
+  @override
+  void dispose() {
+    galleryAntitheftRunning = true;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

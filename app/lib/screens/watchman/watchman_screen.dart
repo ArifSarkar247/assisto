@@ -185,7 +185,14 @@ class _WatchmanScreenState extends State<WatchmanScreen> {
     final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.wmTitle),
+        // design-1214: the full title always shows (it was cut to
+        // the middle by four action icons); it shrinks a little to fit
+        // instead of being clipped, even at 200% text.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(t.wmTitle, key: const ValueKey('wm-title'), maxLines: 1),
+        ),
         actions: [
           // cctvteam: every place + camera on one screen (still photos)
           if (!_loading && !_featureOff && wmList(_data['sites']).isNotEmpty)
@@ -196,26 +203,54 @@ class _WatchmanScreenState extends State<WatchmanScreen> {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => CctvGridScreen(source: _team, onSetup: () => Navigator.of(context).pop()))),
             ),
-          // cctvroles (V3 J): CCTV technicians — installer partner
-          if (!_loading && !_featureOff)
-            IconButton(
-              key: const ValueKey('wm-partner'),
-              tooltip: t.ctrPartTitle,
-              icon: const Icon(Icons.handyman_outlined),
-              onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => CctvPartnerScreen(source: _team))),
-            ),
-          // cctvx: alerts other owners passed to me / clips shared with me
-          IconButton(
-            tooltip: t.cxInboxTitle,
-            icon: const Icon(Icons.forward_to_inbox_rounded),
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const GuardInboxScreen())),
-          ),
-          IconButton(
-            tooltip: t.wmHowItWorks,
-            icon: const Icon(Icons.help_outline_rounded),
-            onPressed: () => setState(() => _showGuide = !_showGuide),
+          // design-1214: the less-used tools live in ONE labelled menu (icons
+          // alone were guesswork and crowded out the title). Nothing removed:
+          // installer partners (cctvroles V3 J), alerts passed to me (cctvx),
+          // how it works.
+          PopupMenuButton<String>(
+            key: const ValueKey('wm-more'),
+            tooltip: t.wmMoreMenu,
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: (v) {
+              switch (v) {
+                case 'partner':
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => CctvPartnerScreen(source: _team)));
+                case 'inbox':
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => const GuardInboxScreen()));
+                case 'help':
+                  setState(() => _showGuide = !_showGuide);
+              }
+            },
+            itemBuilder: (ctx) => [
+              PopupMenuItem(
+                value: 'inbox',
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.forward_to_inbox_rounded),
+                  title: Text(t.cxInboxTitle),
+                ),
+              ),
+              if (!_loading && !_featureOff)
+                PopupMenuItem(
+                  key: const ValueKey('wm-partner'),
+                  value: 'partner',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.handyman_outlined),
+                    title: Text(t.ctrPartTitle),
+                  ),
+                ),
+              PopupMenuItem(
+                value: 'help',
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.help_outline_rounded),
+                  title: Text(t.wmHowItWorks),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -648,11 +683,10 @@ class _SiteCard extends StatelessWidget {
           // then the owner's CAMERAS & SETUP tools under a small header.
           SizedBox(
             width: double.infinity,
-            child:
-            FilledButton.tonalIcon(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              icon: const Icon(Icons.notifications_rounded),
-              label: Text(open > 0 ? t.wmAlertsOpen(wmDigits(lang, open)) : t.wmAlerts),
+            child: _AlertsButton(
+              key: ValueKey('wm-alerts-$siteId'),
+              open: open,
+              label: open > 0 ? t.wmAlertsOpen(wmDigits(lang, open)) : t.wmAlerts,
               onPressed: () async {
                 await Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => WatchmanAlertsScreen(
@@ -1153,3 +1187,37 @@ class PhoneCamHealthPill extends StatelessWidget {
 
 /// cctvphone: phone-as-camera sits behind the CCTV switch `cctv_watchman`.
 bool pcOn() => FeatureFlags.instance.isOn('cctv_watchman');
+
+/// design-1214: the place card's ONE primary action. New alerts make it the
+/// filled (primary) button with a count badge — the first thing the eye
+/// lands on, like the event bar of the best camera apps; with nothing new it
+/// stays the calm tonal button.
+class _AlertsButton extends StatelessWidget {
+  final int open;
+  final String label;
+  final VoidCallback onPressed;
+  const _AlertsButton({super.key, required this.open, required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = FilledButton.styleFrom(
+      minimumSize: const Size(48, 52),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm),
+    );
+    final text = Text(label, textAlign: TextAlign.center);
+    if (open > 0) {
+      return FilledButton.icon(
+        style: style,
+        icon: const Icon(Icons.notifications_active_rounded),
+        label: text,
+        onPressed: onPressed,
+      );
+    }
+    return FilledButton.tonalIcon(
+      style: style,
+      icon: const Icon(Icons.notifications_none_rounded),
+      label: text,
+      onPressed: onPressed,
+    );
+  }
+}

@@ -497,4 +497,45 @@ void main() {
       });
     }
   });
+
+  // design-1214: Lost phone tile — the act-now card first (error colours),
+  // then the honest protection status with ONE action.
+  group('design-1214 lost phone hub', () {
+    const ch = MethodChannel('com.assisto/antitheft');
+    tearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(ch, null));
+
+    testWidgets('off: act-now card first, then status + Turn on (bn, 200%)', (t) async {
+      t.view.physicalSize = const Size(1080, 2400);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ch, (c) async => c.method == 'isRunning' ? false : null);
+      final bn = await _l('bn');
+      await t.pumpWidget(_app(const LostPhoneTileScreen(), lang: 'bn', scale: 2));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 60));
+      }
+      final urgent = t.getTopLeft(find.byKey(const ValueKey('svc-card-my_lost_phone'))).dy;
+      final status = t.getTopLeft(find.byKey(const ValueKey('svc-lost-status-off'))).dy;
+      expect(urgent, lessThan(status));
+      expect(find.text(bn.svcLostStatusOff), findsOneWidget);
+      expect(find.byKey(const ValueKey('svc-lost-status-turn-on')), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await _drain(t);
+    });
+
+    testWidgets('on: green status with Manage', (t) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ch, (c) async => c.method == 'isRunning' ? true : null);
+      final en = await _l('en');
+      await t.pumpWidget(_app(const LostPhoneTileScreen()));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 60));
+      }
+      expect(find.text(en.svcLostStatusOn), findsOneWidget);
+      expect(find.byKey(const ValueKey('svc-lost-status-manage')), findsOneWidget);
+      await _drain(t);
+    });
+  });
 }

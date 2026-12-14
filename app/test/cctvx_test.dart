@@ -279,4 +279,35 @@ void main() {
       }
     }
   });
+
+  // design-1214: an alert that fails to load is never a dead end, and an
+  // action the camera cannot do sinks below the real ones.
+  group('design-1214 alert actions', () {
+    testWidgets('load error: message, retry and 999 (bn, 200% text)', (tester) async {
+      _phone(tester);
+      final src = FakeCctvx('fail');
+      await tester.pumpWidget(_app(
+          Scaffold(body: AlertActionsSheet(source: src, eventId: 201, cash: FakeCashGuard())),
+          lang: 'bn', scale: 2.0));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('cx-actions-error')), findsOneWidget);
+      expect(find.byKey(const ValueKey('cx-actions-retry')), findsOneWidget);
+      expect(find.text(bn.cx999), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('cx-actions-retry')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('cx-actions-error')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('unsupported siren is listed after 999', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(Scaffold(
+          body: AlertActionsSheet(
+              source: FakeCctvx(), eventId: 201, cash: FakeCashGuard(), preview: kFakeEventActions))));
+      await _settle(tester);
+      final siren = tester.getTopLeft(find.text(en.cxSiren)).dy;
+      final police = tester.getTopLeft(find.text(en.cx999)).dy;
+      expect(siren, greaterThan(police));
+    });
+  });
 }

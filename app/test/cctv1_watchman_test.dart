@@ -404,4 +404,25 @@ void main() {
     expect(find.text(en.gcvShopBoxPlanNote), findsOneWidget);
     expect(find.byKey(const Key('sb-cctv-plan')), findsOneWidget);
   });
+
+  // design-1214: the full title fits (no ellipsis) and the less-used tools
+  // are in ONE labelled menu — nothing removed.
+  testWidgets('design-1214: title fits, more menu keeps inbox/partner/help', (tester) async {
+    _phone(tester, height: 2000);
+    final bn = await AppLocalizations.delegate.load(const Locale('bn'));
+    await tester.pumpWidget(_app(WatchmanScreen(source: FakeWatchman(), guide: false), lang: 'bn'));
+    await _settle(tester);
+    final title = tester.widget<Text>(find.byKey(const ValueKey('wm-title')));
+    expect(title.overflow, isNot(TextOverflow.ellipsis));
+    expect(find.ancestor(of: find.byKey(const ValueKey('wm-title')), matching: find.byType(FittedBox)),
+        findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('wm-more')));
+    await _settle(tester);
+    expect(find.text(bn.cxInboxTitle), findsOneWidget);
+    expect(find.text(bn.ctrPartTitle), findsOneWidget);
+    expect(find.text(bn.wmHowItWorks), findsOneWidget);
+    await tester.tap(find.text(bn.wmHowItWorks));
+    await _settle(tester);
+    expect(find.text(bn.wmGuideTitle), findsOneWidget);
+  });
 }

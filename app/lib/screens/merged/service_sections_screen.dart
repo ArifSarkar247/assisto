@@ -21,12 +21,18 @@ class ServiceSection {
   final String title;
   final String subtitle;
   final WidgetBuilder builder;
+
+  /// design-1214: the "act now" section of an emergency tile (e.g. "Phone
+  /// lost: act now") — drawn in the error container colours so a panicked
+  /// user finds it first.
+  final bool urgent;
   const ServiceSection({
     required this.id,
     required this.icon,
     required this.title,
     required this.subtitle,
     required this.builder,
+    this.urgent = false,
   });
 }
 
@@ -38,6 +44,10 @@ class ServiceSectionsScreen extends StatefulWidget {
 
   /// Optional accent for the section icons (Emergency-style red etc.).
   final Color? accent;
+
+  /// design-1214: an optional live status line above the sections (e.g.
+  /// "Protection is on" on the Lost phone tile).
+  final Widget? header;
   const ServiceSectionsScreen({
     super.key,
     required this.title,
@@ -45,6 +55,7 @@ class ServiceSectionsScreen extends StatefulWidget {
     required this.sections,
     this.open,
     this.accent,
+    this.header,
   });
 
   @override
@@ -69,8 +80,44 @@ class _ServiceSectionsScreenState extends State<ServiceSectionsScreen> {
     }
   }
 
-  Future<void> _go(ServiceSection s) => Navigator.of(context).push(
-      MaterialPageRoute(builder: s.builder, settings: RouteSettings(name: s.id)));
+  Future<void> _go(ServiceSection s) =>
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: s.builder, settings: RouteSettings(name: s.id)));
+
+  Widget _card(ServiceSection s) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      key: ValueKey('svc-card-${s.id}'),
+      margin: const EdgeInsets.only(bottom: Gap.sm),
+      clipBehavior: Clip.antiAlias,
+      color: s.urgent ? scheme.errorContainer : null,
+      child: ListTile(
+        key: ValueKey('svc-${s.id}'),
+        minTileHeight: s.urgent ? 88 : 64,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.xs),
+        leading: CircleAvatar(
+          backgroundColor: s.urgent
+              ? scheme.error
+              : widget.accent?.withValues(alpha: 0.14) ??
+                  scheme.secondaryContainer,
+          foregroundColor: s.urgent
+              ? scheme.onError
+              : widget.accent ?? scheme.onSecondaryContainer,
+          child: Icon(s.icon),
+        ),
+        title: Text(s.title,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: s.urgent ? scheme.onErrorContainer : null)),
+        subtitle: Text(s.subtitle,
+            style: s.urgent ? TextStyle(color: scheme.onErrorContainer) : null),
+        trailing: Icon(Icons.chevron_right_rounded,
+            color: s.urgent ? scheme.onErrorContainer : null),
+        onTap: () => _go(s),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -85,29 +132,15 @@ class _ServiceSectionsScreenState extends State<ServiceSectionsScreen> {
               key: const ValueKey('svc-intro'),
               style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
           const SizedBox(height: Gap.md),
-          for (final s in widget.sections)
-            Card(
-              margin: const EdgeInsets.only(bottom: Gap.sm),
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                key: ValueKey('svc-${s.id}'),
-                minTileHeight: 64,
-                contentPadding: const EdgeInsets.symmetric(
-                    horizontal: Gap.lg, vertical: Gap.xs),
-                leading: CircleAvatar(
-                  backgroundColor: widget.accent?.withValues(alpha: 0.14) ??
-                      scheme.secondaryContainer,
-                  foregroundColor:
-                      widget.accent ?? scheme.onSecondaryContainer,
-                  child: Icon(s.icon),
-                ),
-                title: Text(s.title,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700)),
-                subtitle: Text(s.subtitle),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => _go(s),
-              ),
-            ),
+          // design-1214: the "act now" section first, then the live status,
+          // then the rest (a panicked user must not scroll past a status).
+          for (final s in widget.sections.where((x) => x.urgent)) _card(s),
+          if (widget.header != null) ...[
+            const SizedBox(height: Gap.xs),
+            widget.header!,
+            const SizedBox(height: Gap.md),
+          ],
+          for (final s in widget.sections.where((x) => !x.urgent)) _card(s),
         ],
       ),
     );

@@ -157,10 +157,34 @@ class _AlertActionsSheetState extends State<AlertActionsSheet> {
     final d = _d;
     Widget body;
     if (_error != null) {
-      body = Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(_error!.isEmpty ? t.wmLoadErrorBody : _error!, textAlign: TextAlign.center),
-      );
+      // design-1214: never a dead end on an alert — say what happened, ONE
+      // retry, and 999 stays one tap away even when the alert did not load.
+      body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const SizedBox(height: 8),
+        Icon(Icons.cloud_off_rounded, size: 40, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        const SizedBox(height: 8),
+        Text(_error!.isEmpty ? t.wmLoadErrorBody : _error!,
+            key: const ValueKey('cx-actions-error'), textAlign: TextAlign.center),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('cx-actions-retry'),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          icon: const Icon(Icons.refresh_rounded),
+          label: Text(t.wmRetry),
+          onPressed: () {
+            setState(() => _error = null);
+            _load();
+          },
+        ),
+        const SizedBox(height: 16),
+        _action(
+          icon: Icons.local_police_rounded,
+          label: t.cx999,
+          sub: t.cx999Sub,
+          danger: true,
+          onTap: _call999,
+        ),
+      ]);
     } else if (d == null) {
       body = const Padding(
           padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator()));
@@ -176,7 +200,9 @@ class _AlertActionsSheetState extends State<AlertActionsSheet> {
         const SizedBox(height: 4),
         Text(t.cgDecideHint, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 12),
-        if (siren['allowed'] == true)
+        // design-1214: an action this camera cannot do sinks to the bottom
+        // (it used to be the first, greyed-out tile).
+        if (siren['allowed'] == true && siren['supported'] == true)
           _action(
             icon: Icons.campaign_rounded,
             label: t.cxSiren,
@@ -233,6 +259,13 @@ class _AlertActionsSheetState extends State<AlertActionsSheet> {
               ? _call999
               : () => _police(wmMap(a['police'])),
         ),
+        if (siren['allowed'] == true && siren['supported'] != true)
+          _action(
+            icon: Icons.campaign_rounded,
+            label: t.cxSiren,
+            sub: why ?? t.cxSirenNotSupported,
+            onTap: null,
+          ),
       ]);
     }
     return SafeArea(

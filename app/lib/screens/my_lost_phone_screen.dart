@@ -158,6 +158,42 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
       children: [
         Text(t.mlpSubtitle, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: Gap.md),
+        _statusCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        // design-1214: the ONE primary action sits right under the status
+        // (it was below seven cards, off the first screen) — like the act-now
+        // buttons at the top of the best find-my-phone apps.
+        SizedBox(
+          width: double.infinity,
+          child: !lostMode
+              ? FilledButton.icon(
+                  key: const ValueKey('mlp-lost-on'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+                  icon: const Icon(Icons.travel_explore_rounded),
+                  onPressed: _turnOnLost,
+                  label: Text(t.mlpTurnOnLost, textAlign: TextAlign.center),
+                )
+              : OutlinedButton.icon(
+                  key: const ValueKey('mlp-lost-off'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
+                  icon: const Icon(Icons.lock_open_rounded),
+                  onPressed: _turnOffLost,
+                  label: Text(t.mlpTurnOffLost, textAlign: TextAlign.center),
+                ),
+        ),
+        const SizedBox(height: Gap.md),
+        _locationCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        _trailCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        _photosCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        _simCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        _imeiCard(t, scheme),
+        const SizedBox(height: Gap.md),
+        _eventsCard(t, scheme),
+        const SizedBox(height: Gap.md),
         // at100: a trusted contact reaches the phones they help protect
         // from here too (an alert tap opens that list directly).
         if (_watching > 0) ...[
@@ -175,33 +211,6 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
             )),
           const SizedBox(height: Gap.md),
         ],
-        _statusCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _locationCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _trailCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _photosCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _simCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _imeiCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        _eventsCard(t, scheme),
-        const SizedBox(height: Gap.md),
-        // Primary actions.
-        if (!lostMode)
-          FilledButton.icon(
-            icon: const Icon(Icons.travel_explore_rounded),
-            onPressed: _turnOnLost,
-            label: Text(t.mlpTurnOnLost),
-          )
-        else
-          OutlinedButton.icon(
-            icon: const Icon(Icons.lock_open_rounded),
-            onPressed: _turnOffLost,
-            label: Text(t.mlpTurnOffLost),
-          ),
         const SizedBox(height: Gap.sm),
         DsCard(padding: EdgeInsets.zero, child: ListTile(
             leading: const Icon(Icons.gavel_rounded),
@@ -452,8 +461,12 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
                 Icon(Icons.sim_card_rounded,
                     color: has ? Brand.warning : scheme.ds.muted),
                 const SizedBox(width: Gap.xs),
-                Text(t.mlpSimTitle,
-                    style: Theme.of(context).textTheme.titleMedium),
+                // design-1214: "SIM change detected" only when one was; a
+                // calm "SIM card" title otherwise (it contradicted the body).
+                Expanded(
+                  child: Text(has ? t.mlpSimTitle : t.mlpSimCalmTitle,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
               ],
             ),
             const SizedBox(height: Gap.xs),
