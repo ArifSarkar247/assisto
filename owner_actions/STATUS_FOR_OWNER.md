@@ -1,4 +1,5 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+> ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10386** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10386 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **১৪ ডিসেম্বর — অফ-সাইট ব্যাকআপ চালু ও যাচাই করা হয়েছে:**
 - আজকের এনক্রিপ্ট করা ব্যাকআপ (২১ MB) R2-এর assisto-backups বাকেটে পৌঁছেছে। সেখান থেকে নামিয়ে আলাদা একটি পরীক্ষার ডেটাবেসে পুনরুদ্ধার করা হয়েছে। সব গণনা লাইভ ডেটাবেসের সাথে হুবহু মিলেছে (৫১ জন ব্যবহারকারী, ৫৪১টি বার্তা)। লাইভ ডেটাবেসে কিছু ছোঁয়া হয়নি, আর পরীক্ষার ডেটাবেস পরে মুছে ফেলা হয়েছে।
