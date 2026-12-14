@@ -61,6 +61,11 @@ void registerAiReplyFlows() {
 
     await f.step('A: chat ⋮ → AI reply → Suggest', () async {
       await f.openRoute('circle');
+      // first open of My Circle offers chat bubbles over the list (as in 19_circle_ticks)
+      if (await f.appears(find.byKey(const Key('bbl2-later')), seconds: 4)) {
+        await f.tap(find.byKey(const Key('bbl2-later')), settleSeconds: 2);
+      }
+      await f.dismissNudges();
       await f.waitFor(find.text(Seed.nameB), what: 'B in the chat list');
       await f.tap(find.text(Seed.nameB), settleSeconds: 3);
       await f.waitFor(find.byType(CircleChatScreen), what: 'chat');
