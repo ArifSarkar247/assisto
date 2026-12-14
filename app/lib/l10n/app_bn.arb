@@ -26714,5 +26714,20 @@
   "oemStepPopupsTitle": "লক স্ক্রিনে কল দেখাতে দিন",
   "oemStepPopupsXiaomi": "\"Other permissions\" খুলে \"Show on Lock screen\" আর \"Display pop-up windows while running in the background\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।",
   "oemStepPopupsVivo": "Assisto-র অনুমতি খুলে \"Display on lock screen\" আর \"Background pop-ups\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।",
-  "gcallWeak": "দুর্বল সংযোগ"
+  "gcallWeak": "দুর্বল সংযোগ",
+  "itgFind": "কাছে খুঁজুন",
+  "itgFinderTitle": "{name} খোঁজা হচ্ছে",
+  "itgFinderTip": "ধীরে ধীরে হাঁটুন আর দাগগুলো দেখুন। কয়েক সেকেন্ড পরপর বদলায়।",
+  "itgFinderNotFound": "এখনো পাওয়া যায়নি। ট্যাগটি ব্লুটুথের নাগালে (প্রায় ১০–৩০ মিটার) নেই। শেষবার যেখানে সাথে ছিল, সেদিকে হাঁটুন।",
+  "itgFinderFar": "সংকেত দুর্বল — আশেপাশেই কোথাও আছে",
+  "itgFinderNear": "কাছেই আছে — খুঁজতে থাকুন",
+  "itgFinderClose": "কাছে — কয়েক মিটারের মধ্যে",
+  "itgFinderVeryClose": "একদম কাছে — প্রায় ১–২ মিটারের মধ্যে। এখন বাজান।",
+  "itgFinderCloser": "কাছে যাচ্ছেন",
+  "itgFinderFarther": "দূরে সরে যাচ্ছেন",
+  "itgFinderSteady": "প্রায় একই রকম",
+  "itgFinderRing": "যুক্ত করে বাজান",
+  "itgFinderPaused": "ব্যাটারি বাঁচাতে ৩ মিনিট পর খোঁজা থেমেছে।",
+  "itgFinderHonest": "দেয়াল, ব্যাগ বা মানুষের শরীরে সংকেত কমে যায় — তাই দাগগুলোকে \"কাছে-দূরে\" ইঙ্গিত হিসেবে দেখুন, সঠিক দূরত্ব হিসেবে নয়।",
+  "itgMapFailed": "এই ফোনে কোনো ম্যাপ অ্যাপ খোলা গেল না।"
 }

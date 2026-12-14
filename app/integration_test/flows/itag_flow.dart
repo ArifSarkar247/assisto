@@ -37,6 +37,7 @@ class _FakeTagNative {
   final rings = <int>[];
   final linkLoss = <int>[];
   int connects = 0;
+  final finderRssi = <int?>[]; // theft-tag: per-scan signal for "Find nearby" (null = unseen)
 
   void install() {
     tester.binding.defaultBinaryMessenger
@@ -47,6 +48,10 @@ class _FakeTagNative {
         case 'state':
           return {'state': radio, 'sdk': 33};
         case 'scan':
+          if (finderRssi.isNotEmpty) {
+            final r = finderRssi.removeAt(0);
+            return [if (r != null) {'address': _tag, 'name': 'iTAG', 'rssi': r, 'likely': true}];
+          }
           return [
             {'address': _tag, 'name': 'iTAG', 'rssi': -52, 'likely': true},
             {'address': '11:22:33:44:55:66', 'name': 'Band', 'rssi': -70, 'likely': false},
@@ -130,7 +135,7 @@ class _CountedSound implements DestAlarmSound {
 
 void registerItagFlows() {
   realityFlow('41i_itag_tag', 'Daily life',
-      'Bluetooth iTag (fake tag behind the platform channel): pair -> ring -> tag button rings the phone -> watch my bag -> left behind after ~10 s -> back in range stops the alarm -> Bluetooth off = no false alarm -> on = reconnect -> permission denied = no dead end -> bn/dark -> unpair',
+      'Bluetooth iTag (fake tag behind the platform channel): pair -> ring -> tag button rings the phone -> watch my bag -> left behind after ~10 s -> back in range stops the alarm -> Bluetooth off = no false alarm -> on = reconnect -> out of reach: Find nearby (warmer/colder) -> Connect and ring -> permission denied = no dead end -> bn/dark -> unpair',
       (f) async {
     await f.home();
     final n = _FakeTagNative(f.tester)..install();
@@ -254,6 +259,42 @@ void registerItagFlows() {
         if (n.connects <= before) throw TestFailure('no reconnect after Bluetooth on');
         await f.scrollTo(find.byKey(const Key('itag-watch')));
         await f.tap(find.byKey(const Key('itag-watch'))); // watch off
+      });
+
+      await f.step('theft-tag: out of reach -> Find nearby -> bars get warmer -> Connect and ring', () async {
+        n.inRange = false; // left somewhere in the room, watch off = no alarm
+        final starts = sound.starts;
+        await n.send('disconnected');
+        final find0 = find.byKey(const Key('itag-find-$_tag'));
+        await f.waitFor(find0, what: '"Find nearby" on the out-of-reach card');
+        await f.shot('itag_out_of_reach_find');
+        n.finderRssi.addAll([null, -90, -74, -52]); // walking towards it
+        final t0 = DateTime.now();
+        await f.scrollTo(find0);
+        await f.tap(find0, settleSeconds: 0.5);
+        await f.waitFor(find.byKey(const Key('itag-finder')), what: 'finder sheet');
+        await f.eventually('bars say "very close"', () async {
+          final l = find.byKey(const Key('itag-finder-level'));
+          return l.evaluate().isNotEmpty &&
+              f.tester.widget<Text>(l).data == t.itgFinderVeryClose;
+        }, seconds: 25);
+        f.note('finder: not seen -> far -> near -> very close in '
+            '${DateTime.now().difference(t0).inMilliseconds}ms (4 scans)');
+        await f.shot('itag_finder_very_close');
+        if (sound.starts != starts) throw TestFailure('an alarm rang with watch off');
+        n.inRange = true;
+        final rings = n.rings.length;
+        await f.tap(find.byKey(const Key('itag-finder-ring')), settleSeconds: 3);
+        if (find.byKey(const Key('itag-finder')).evaluate().isNotEmpty) {
+          throw TestFailure('finder still open after Connect and ring');
+        }
+        if (n.rings.length <= rings || n.rings.last != kItagAlertHigh) {
+          throw TestFailure('Connect and ring did not ring the tag: ${n.rings}');
+        }
+        if (!c.connected.contains(_tag)) throw TestFailure('not linked after Connect and ring');
+        await f.scrollTo(find.byKey(const Key('itag-ring-$_tag')));
+        await f.tap(find.byKey(const Key('itag-ring-$_tag'))); // stop
+        if (n.rings.last != kItagAlertOff) throw TestFailure('stop wrote ${n.rings}');
       });
 
       await f.step('bn + dark: tag screen and the left-behind alert', () async {

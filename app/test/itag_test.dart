@@ -13,10 +13,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:assisto/feature_registry.dart';
 import 'package:assisto/itag/itag_controller.dart';
+import 'package:assisto/itag/itag_finder.dart';
 import 'package:assisto/itag/itag_platform.dart';
 import 'package:assisto/itag/itag_store.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/itag/itag_alert.dart';
+import 'package:assisto/screens/itag/itag_finder_sheet.dart';
 import 'package:assisto/screens/itag/itag_permission.dart';
 import 'package:assisto/screens/itag/itag_screen.dart';
 import 'package:assisto/train/dest_alarm_sound.dart';
@@ -43,8 +45,16 @@ class FakeItag implements ItagPlatform {
 
   @override
   Future<ItagRadioState> state() async => st;
+  /// theft-tag: per-scan answers for the finder (null = tag not seen)
+  final List<int?> finderRssi = [];
+  int scans = 0;
   @override
-  Future<List<ItagFound>> scan({Duration duration = const Duration(seconds: 8)}) async => found;
+  Future<List<ItagFound>> scan({Duration duration = const Duration(seconds: 8)}) async {
+    scans++;
+    if (finderRssi.isEmpty) return found;
+    final r = finderRssi.removeAt(0);
+    return [if (r != null) ItagFound(_a, 'iTAG', r, true)];
+  }
   @override
   Future<bool> connect(String address) async {
     connects++;
@@ -387,6 +397,112 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('itag-reason')), findsNothing);
       expect(got, ItagReady.ready);
+    });
+  });
+
+  // theft-tag (14 Dec): "Find nearby" warmer/colder meter
+  group('finder (theft-tag)', () {
+    test('RSSI -> level thresholds', () {
+      expect(itagNearFromRssi(null), ItagNear.notFound);
+      expect(itagNearFromRssi(-95), ItagNear.far);
+      expect(itagNearFromRssi(-80), ItagNear.near);
+      expect(itagNearFromRssi(-65), ItagNear.close);
+      expect(itagNearFromRssi(-50), ItagNear.veryClose);
+    });
+
+    test('smoothing, trend, one miss keeps the level, two misses = not found', () {
+      final s = ItagFinderState();
+      expect(s.near, ItagNear.notFound);
+      s.add(-88);
+      expect(s.near, ItagNear.far);
+      expect(s.trend, ItagTrend.none);
+      s.add(-80); // small step: averaged (-83.2), closer by ~4.8 dB
+      expect(s.near, ItagNear.near);
+      expect(s.trend, ItagTrend.closer);
+      s.add(-81);
+      expect(s.trend, ItagTrend.steady);
+      s.add(-55); // big jump believed at once
+      expect(s.near, ItagNear.veryClose);
+      expect(s.bars, 4);
+      s.add(-70); // walked away a bit
+      expect(s.trend, ItagTrend.farther);
+      s.add(null); // one missed window: level kept
+      expect(s.near, isNot(ItagNear.notFound));
+      s.add(null);
+      expect(s.near, ItagNear.notFound);
+      expect(s.trend, ItagTrend.none);
+    });
+
+    for (final loc in const [Locale('en'), Locale('bn')]) {
+      testWidgets('out of reach -> Find nearby -> closer bars -> Connect and ring '
+          '(${loc.languageCode})', (tester) async {
+        _tall(tester);
+        final p = FakeItag();
+        final c = _ctl(p, FakeSound());
+        await c.load();
+        await c.pair(_found, 'Keys');
+        await tester.pumpWidget(_app(
+            ItagScreen(controller: c, locationAllowed: () async => true),
+            locale: loc));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('itag-find-$_a')), findsNothing); // connected
+        p.connectOk = false;
+        p.emit(ItagEventType.disconnected);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('itag-find-$_a')), findsOneWidget);
+        p.finderRssi.addAll([null, -90, -74, -52]);
+        await tester.tap(find.byKey(const Key('itag-find-$_a')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        final t = await AppLocalizations.delegate.load(loc);
+        expect(find.byKey(const Key('itag-finder')), findsOneWidget);
+        expect(find.text(t.itgFinderTitle('Keys')), findsOneWidget);
+        expect(find.byKey(const Key('itag-finder-ring')), findsNothing); // not seen yet
+        for (var i = 0; i < 3; i++) {
+          await tester.pump(const Duration(milliseconds: 2600));
+        }
+        final level = tester.widget<Text>(find.byKey(const Key('itag-finder-level')));
+        expect(level.data, t.itgFinderVeryClose);
+        expect(tester.widget<Text>(find.byKey(const Key('itag-finder-trend'))).data,
+            t.itgFinderCloser);
+        expect(p.scans, greaterThanOrEqualTo(4));
+        p.connectOk = true; // in reach now
+        await tester.tap(find.byKey(const Key('itag-finder-ring')));
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 3)); // the finder's last rest
+        expect(find.byKey(const Key('itag-finder')), findsNothing);
+        expect(p.rings.last, kItagAlertHigh);
+        expect(c.connected.contains(_a), isTrue);
+        await c.stopTag(_a);
+        expect(tester.takeException(), isNull);
+        c.dispose();
+        await tester.pump(const Duration(seconds: 30));
+      });
+    }
+
+    testWidgets('never found -> stops by itself (battery), Search again restarts',
+        (tester) async {
+      _tall(tester);
+      final p = FakeItag()..finderRssi.addAll(List.filled(40, null));
+      final c = _ctl(p, FakeSound());
+      final tag = ItagTag(_a, 'Bag', 0);
+      await tester.pumpWidget(_app(Scaffold(
+          body: ItagFinderSheet(
+              controller: c, tag: tag, maxFor: const Duration(seconds: 10)))));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 2600));
+      }
+      expect(find.byKey(const Key('itag-finder-paused')), findsOneWidget);
+      expect(find.byKey(const Key('itag-finder-ring')), findsNothing);
+      final n = p.scans;
+      await tester.pump(const Duration(seconds: 20));
+      expect(p.scans, n); // really stopped
+      await tester.tap(find.byKey(const Key('itag-finder-again')));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(p.scans, n + 1);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+      c.dispose();
     });
   });
 
