@@ -162,6 +162,17 @@ def confirm(user, pid, yes, now=None):
                  "message": pick(lang, "সেভ করেছি।", "Saved.")}
 
 
+def _txn_date(p):
+    """The proposal's date (a past day from the user's words), never later
+    than today; today when absent or broken."""
+    try:
+        d = datetime.fromisoformat(str(p.get("date"))).date() if p.get("date") else None
+    except ValueError:
+        d = None
+    today = timezone.localdate()
+    return d if d is not None and d <= today else today
+
+
 def _execute(user, p, lang, now):
     from .models import Account, MemoryItem, Reminder, Transaction
     t = p["type"]
@@ -170,7 +181,7 @@ def _execute(user, p, lang, now):
                                                               acc_type="cash")
         tx = Transaction.objects.create(user=user, account=acc, kind=t,
                                         amount=Decimal(p["amount"]), category=p.get("category", ""),
-                                        date=timezone.localdate(), source="ai")
+                                        date=_txn_date(p), source="ai")
         return {"type": t, "title": "৳%s %s" % (p["amount"], p.get("category", "")),
                 "model": "txn", "id": tx.id, "undo": True}
     if t == "reminder":
@@ -306,6 +317,21 @@ def _category(text, span):
     return ""
 
 
+def money_log_reply(p, lang):
+    """aichat-nine: the short answer above a deterministic money card."""
+    amt = str(p.get("amount") or "")
+    if amt.endswith(".00"):
+        amt = amt[:-3]
+    cat = (p.get("category") or "").strip()
+    kind_bn, kind_en = ("খরচ", "Expense") if p["type"] == "expense" else ("আয়", "Income")
+    from .views_chat import bangla_digits
+    bn = "%s ৳%s%s — নিচে \"হ্যাঁ\" চাপলে খাতায় লিখে রাখব; না চাইলে \"না\" চাপুন।" % (
+        kind_bn, amt, (" (%s)" % cat) if cat else "")
+    en = "%s ৳%s%s — tap Yes below to save it in your money book, or No to skip." % (
+        kind_en, amt, (" (%s)" % cat) if cat else "")
+    return bangla_digits(bn) if lang == "bn" else en
+
+
 def money_safety_net(text):
     """A validated expense/income proposal for an unambiguous "log X taka
     spent / earned" message, else None. Unambiguous = exactly one amount with
@@ -326,14 +352,27 @@ def money_safety_net(text):
     if m.group(2):
         n = n * 1000
     spend, earn = bool(_SPEND.search(t)), bool(_EARN.search(t))
+    cat = _category(t, m.span())
+    if not spend and not earn and cat and (len(t.split()) <= 4 or _SAVE.search(t)):
+        # aichat-nine (live P0 e2e7): "চা ৫০ টাকা", "tea 50 tk", "add 50 taka
+        # for tea" — a thing + an amount and no earn word is an expense note
+        spend = True
     if spend == earn:
         return None
     short = len(t.split()) <= 6
     if not (_SAVE.search(t) or short):
         return None
     raw = {"type": "expense" if spend else "income", "amount": str(n),
-           "category": _category(t, m.span())}
+           "category": cat}
     p = validate(raw)
     if p is not None:
         p["safety_net"] = True
+        try:
+            # aichat-nine: "কাল ৫০০ টাকা খরচ করেছি" is YESTERDAY's spend
+            from .logic.nlp_datetime import expense_date
+            d = expense_date(t, now=timezone.localtime().replace(tzinfo=None))
+            if d != timezone.localdate():
+                p["date"] = d.isoformat()
+        except Exception:  # noqa: BLE001 — today is the safe default
+            pass
     return p

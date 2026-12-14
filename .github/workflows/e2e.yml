@@ -26,9 +26,9 @@ on:
         type: boolean
         default: false
       group:
-        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held)"
+        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held); start+aichat = the AI chat proof flows (aichat-nine)"
         type: choice
-        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply]
+        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply, start+aichat]
         default: e2e
       api_level:
         description: "antitheft-nine: emulator Android API level (26 = Android 8, 33, 34 = Android 14). atnine/atbattery use the google_apis image (adb root for the FCM wake-up)"

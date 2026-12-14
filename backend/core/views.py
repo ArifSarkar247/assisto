@@ -1745,12 +1745,26 @@ class AgentView(APIView):
             # the user's data context. Brain is the no-key fallback (and the
             # honest L4 message is itself returned by Brain when AI is off).
             unavailable = ""
+            if not request.data.get("follow"):
+                # aichat-nine (live P0, e2e7): an unambiguous "log X taka"
+                # message gets its confirm card at once — free, no model, and
+                # also when AI is busy / paused / out of credits (same rule
+                # as views_chat._produce_reply; nothing is written before Yes)
+                from . import ai_prompt as _AP0
+                from . import ai_tools as _AT0
+                _sn = _AT0.money_safety_net(text)
+                if _sn is not None:
+                    _ml = _AP0.reply_lang(text, lang)
+                    cards = [_AT0.propose(u, _sn, _ml)]
+                    reply = _AT0.money_log_reply(_sn, _ml)
+                    ai_answered = True
+                    ai_meta = {"credits": 0}
             # aifinal round 4 (00:50) REAL CAUSE of "two brains": only
             # intent == "question" reached the AI; "ambiguous" free text (a
             # statement, an insult) went to the offline Brain and got its
             # "needs the AI assistant (owner hasn't added the key)" line + a
             # Save-as-note card. Now every chat message goes to the AI.
-            if intent in ("question", "ambiguous") and ai.available():
+            if not ai_answered and intent in ("question", "ambiguous") and ai.available():
                 # aifinal round 2: the home question runs the SAME chat engine
                 # as Assisto AI (views_chat._produce_reply): answer level,
                 # photo memory, reply language, refund when the AI could not

@@ -25,6 +25,8 @@ BOARD = {
     "e2e1_signup_login_otp": [52, 55],
     "e2e2_ai_chat_bn": [1],
     "e2e2c_ai_continue": [1],   # gap-aichat
+    "e2e2r_ai_romanized": [1],  # aichat-nine: romanized Bangla + streamed first words
+    "e2e2m_money_card_langs": [1, 8],  # aichat-nine: chat -> money card -> Yes (bn/en/romanized)
     "e2e3_circle_media": [2, 48],
     "e2e4_safe_journey_chandra": [4, 49],
     "e2e5_sos_guardian": [10, 6],
@@ -94,6 +96,11 @@ def expected():
         # ai-replies: My Circle AI reply (e2e.yml group=start+aireply)
         files = ["app/integration_test/flows/ai_reply_flow.dart"]
         pat = r"realityFlow\(\s*'(30_ai_reply)',\s*'[^']*',\s*'([^']*)'"
+    if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
+            "REALITY_ONLY", "").split("+"):
+        # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)
+        pat = r"realityFlow\(\s*'(e2e2[^']*)',\s*'[^']*',\s*'([^']*)'"
+        files = files[:1]
     out = []
     for f in files:
         p = ROOT / f
