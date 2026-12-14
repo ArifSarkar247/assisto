@@ -1,0 +1,11 @@
+{
+ "en": {
+  "gcallWeak": "Weak connection",
+  "@gcallWeak": {
+   "description": "group-calls: a person's connection to me is weak right now (tile label)"
+  }
+ },
+ "bn": {
+  "gcallWeak": "দুর্বল সংযোগ"
+ }
+}

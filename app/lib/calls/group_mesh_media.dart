@@ -9,7 +9,7 @@ import 'call_controller.dart' show MediaLinkState, MediaOpenException;
 import 'call_log.dart';
 import 'call_net_policy.dart' show CallNetPolicy, tuneOpusSdp;
 import 'group_call_controller.dart';
-import 'webrtc_media.dart' show offerNeedsRecvOnlyVideo; // gatefix rule
+import 'webrtc_media.dart' show WebRtcCallMedia, offerNeedsRecvOnlyVideo; // gatefix rule
 
 /// group-calls: [GroupMedia] on flutter_webrtc — ONE microphone (+ camera)
 /// stream sent on one peer connection per person (mesh). Loaded with
@@ -31,6 +31,13 @@ class _Peer {
 }
 
 class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
+  /// [facing] 'user' (front) | 'environment' (back): the two-emulator proof
+  /// runs a second participant on the same emulator with the back camera.
+  /// [cameraBlocked]: tests take the camera-unavailable path.
+  GroupMeshMedia({this.facing = 'user', this.cameraBlocked = false});
+
+  final String facing;
+  bool cameraBlocked;
   final Map<int, _Peer> _peers = {};
   final _cands = StreamController<LegCandidate>.broadcast();
   final _links = StreamController<LegLink>.broadcast();
@@ -58,12 +65,12 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
   };
 
   // 320x240 @ 15 fps: the mesh sends one copy per person
-  static const Map<String, dynamic> _videoConstraints = {
-    'facingMode': 'user',
-    'width': {'ideal': 320},
-    'height': {'ideal': 240},
-    'frameRate': {'ideal': 15},
-  };
+  Map<String, dynamic> get _videoConstraints => {
+        'facingMode': facing,
+        'width': {'ideal': 320},
+        'height': {'ideal': 240},
+        'frameRate': {'ideal': 15},
+      };
 
   @override
   Future<void> open({required bool video}) async {
@@ -76,6 +83,7 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
       callLog('group_mesh#1', e);
     }
     try {
+      if (video && cameraBlocked) throw StateError('camera blocked');
       _local = await navigator.mediaDevices.getUserMedia({
         'audio': _audioConstraints,
         'video': video ? _videoConstraints : false,
@@ -120,6 +128,9 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
       'sdpSemantics': 'unified-plan',
       'bundlePolicy': 'max-bundle',
       'iceCandidatePoolSize': 0,
+      // calls-quality proof: TURN relay only (the shaped 3G link)
+      if (WebRtcCallMedia.debugIcePolicy != null)
+        'iceTransportPolicy': WebRtcCallMedia.debugIcePolicy,
     });
     final p = _Peer(pc);
     _peers[legId] = p;
@@ -269,8 +280,13 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
   @override
   Future<LegStats> stats(int legId) async {
     final reports = await _peer(legId).pc.getStats();
-    int? pkts, bytes, frames, sent, got;
-    double? level;
+    int? pkts, bytes, frames, sent, got, lost;
+    double? level, rtt;
+    final selected = <String>{
+      for (final r in reports)
+        if (r.type == 'transport' && r.values['selectedCandidatePairId'] != null)
+          '${r.values['selectedCandidatePairId']}'
+    };
     for (final r in reports) {
       final v = r.values;
       if (r.type == 'inbound-rtp') {
@@ -281,6 +297,8 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
           if (br is num) bytes = (bytes ?? 0) + br.toInt();
           final al = v['audioLevel'];
           if (al is num) level = al.toDouble();
+          final pl = v['packetsLost'];
+          if (pl is num) lost = (lost ?? 0) + pl.toInt();
         } else if (kind == 'video') {
           final fd = v['framesDecoded'];
           if (fd is num) frames = (frames ?? 0) + fd.toInt();
@@ -289,9 +307,17 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
         final bs = v['bytesSent'], br = v['bytesReceived'];
         if (bs is num) sent = bs.toInt();
         if (br is num) got = br.toInt();
+      } else if (r.type == 'candidate-pair' &&
+          (selected.isEmpty
+              ? (v['nominated'] == true && v['state'] == 'succeeded')
+              : selected.contains(r.id))) {
+        final cr = v['currentRoundTripTime'];
+        if (cr is num) rtt = cr * 1000.0;
       }
     }
     return LegStats(
+        audioPacketsLost: lost,
+        rttMs: rtt,
         audioPacketsIn: pkts,
         audioBytesIn: bytes,
         videoFramesDecoded: frames,

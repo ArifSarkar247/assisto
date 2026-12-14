@@ -435,6 +435,8 @@ class _GroupCallScreenState extends State<GroupCallScreen> {
       state = t.gcallRinging;
     } else if (!tile.isMe && !tile.connected) {
       state = t.gcallConnecting;
+    } else if (!tile.isMe && tile.weak) {
+      state = t.gcallWeak; // world-class 14 Dec: honest, never a silent freeze
     }
     final label = [
       name,

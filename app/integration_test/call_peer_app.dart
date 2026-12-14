@@ -23,6 +23,9 @@ import 'package:assisto/api.dart';
 import 'package:assisto/calls/api_call_signaling.dart';
 import 'package:assisto/calls/call_controller.dart';
 import 'package:assisto/calls/call_video_profile.dart'; // calls-quality
+import 'package:assisto/calls/group_call_api.dart'; // group-calls
+import 'package:assisto/calls/group_call_controller.dart'; // group-calls
+import 'package:assisto/calls/group_mesh_media.dart'; // group-calls
 import 'package:assisto/calls/webrtc_media.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/perf/low_ram.dart'; // calls-quality
@@ -91,6 +94,9 @@ class Peer extends ChangeNotifier {
   final incoming = <Map<String, dynamic>>[];
   CallController? call;
   WebRtcCallMedia? media;
+
+  /// group-calls: B in a group call (its 1:1 handed over, or a group ring)
+  GroupCallController? group;
   String status = 'starting';
 
   void _set(String s) {
@@ -134,6 +140,16 @@ class Peer extends ChangeNotifier {
   }
 
   Future<void> _reset() async {
+    final g = group;
+    group = null;
+    if (g != null) {
+      if (!g.isEnded) {
+        try {
+          await g.leave();
+        } catch (_) {}
+      }
+      g.dispose();
+    }
     final c = call;
     call = null;
     if (c != null) {
@@ -300,6 +316,75 @@ class Peer extends ChangeNotifier {
       }
       case 'incomingCount': {
         return {'count': incoming.length};
+      }
+      // ---- group-calls (world-class 14 Dec): B in a 3-way group call ----
+      case 'groupAdopt': { // A added someone: B's 1:1 becomes a group call
+        final c = _need();
+        final room = await _until('B learned its call is a group call',
+            () => c.roomId, (a['timeout'] as num?)?.toInt() ?? 30);
+        final adopt = c.callId;
+        final since = rt.seq;
+        final video = c.videoOn;
+        await c.handover();
+        WebRtcCallMedia.debugIcePolicy = a['relayOnly'] == true ? 'relay' : null;
+        final g = group = GroupCallController(
+          media: GroupMeshMedia(cameraBlocked: blocked),
+          signaling: ApiGroupSignaling(GroupCallApi(api), rt),
+          roomId: room,
+          myId: 0,
+          video: video,
+          adoptCallId: adopt,
+          sinceSeq: since,
+        );
+        g.addListener(notifyListeners);
+        unawaited(g.start());
+        _set('group call $room (adopted call $adopt, video=$video)');
+        return {'room': room};
+      }
+      case 'groupState': {
+        final g = group;
+        if (g == null) throw StateError('B is in no group call');
+        if (a['refresh'] == true) await g.refresh();
+        return {
+          'ended': g.isEnded,
+          'endReason': '${g.endReason}',
+          'legs': [
+            for (final l in g.legIds)
+              {'leg': l, 'peer': g.legPeer(l), 'connected': g.legConnected(l)}
+          ],
+          'members': [
+            for (final t in g.tiles)
+              {'user_id': t.userId, 'state': t.state, 'muted': t.muted,
+                'camera': t.camera, 'is_me': t.isMe, 'weak': t.weak}
+          ],
+        };
+      }
+      case 'groupStats': { // per leg: what B RECEIVES from each person + evidence
+        final g = group;
+        if (g == null || g.isEnded) throw StateError('B is in no live group call');
+        final out = <Map<String, dynamic>>[];
+        for (final l in g.legIds) {
+          final s = await g.media.stats(l);
+          out.add({'leg': l, 'peer': g.legPeer(l), 'connected': g.legConnected(l),
+              'audioPacketsIn': s.audioPacketsIn, 'audioBytesIn': s.audioBytesIn,
+              'videoFramesDecoded': s.videoFramesDecoded, 'audioPacketsLost': s.audioPacketsLost,
+              'rttMs': s.rttMs});
+          final ev = await g.media.debugEvidence(l);
+          await _req('POST', '/evidence', {'case': a['case'], 'side': 'B', 't': '${a['t']}_leg$l', 'data': ev});
+        }
+        return {'legs': out};
+      }
+      case 'groupLeave': {
+        final g = group;
+        if (g != null && !g.isEnded) await g.leave();
+        return {'ended': true};
+      }
+      case 'groupWaitEnded': {
+        final g = group;
+        if (g == null) throw StateError('B is in no group call');
+        await _until('B\'s group call ended', () => g.isEnded ? true : null,
+            (a['timeout'] as num?)?.toInt() ?? 20);
+        return {'endReason': '${g.endReason}'};
       }
       // calls-quality: one quality snapshot / a measured window on B
       case 'quality': {

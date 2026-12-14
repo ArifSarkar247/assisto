@@ -34,6 +34,7 @@ class Hub {
   final List<String> serverEvents = [];
   final Set<int> blocked = {};
   final Set<int> frozenVideo = {}; // camera 'on' but no new frames
+  final Set<int> lossyFrom = {}; // audio FROM these people loses 16 %
   String? joinError;
 
   StreamController<Map<String, dynamic>> streamOf(int uid) =>
@@ -277,6 +278,8 @@ class FakeGroupMedia implements GroupMedia {
       audioLevel: otherMuted ? 0 : (levels[other] ?? 0),
       bytesSent: s * 5000,
       bytesReceived: s * 5000,
+      audioPacketsLost: hub.lossyFrom.contains(other) ? s * 10 : 0,
+      rttMs: 80,
     );
   }
 
@@ -386,7 +389,8 @@ GroupCallController phoneFor(Hub hub, int uid,
     int since = 0,
     bool video = false,
     bool denyMic = false,
-    bool mobile = false}) {
+    bool mobile = false,
+    Stream<String>? net}) {
   return GroupCallController(
     media: FakeGroupMedia(hub, uid, denyMic: denyMic),
     signaling: FakeGroupSignaling(hub, uid),
@@ -397,10 +401,12 @@ GroupCallController phoneFor(Hub hub, int uid,
     adoptCallId: adopt,
     sinceSeq: since,
     onMobileData: mobile,
+    networkEvents: net,
     now: hub.clock.now,
     pollEvery: const Duration(hours: 1),
     statsEvery: const Duration(hours: 1),
     offerWait: const Duration(milliseconds: 20),
     repairAfter: const Duration(hours: 1),
+    recoverAfter: const Duration(milliseconds: 20),
   );
 }
