@@ -834,9 +834,14 @@ void registerAichatProofFlows() {
       f.note('AICHAT9-UI first words ${firstMs}ms, full answer ${fullMs}ms (CI fake, 5 sentences x 400 ms)');
     });
     await f.step('server: Bangla task for the romanized question, streamed request', () async {
-      final ai = await f.net(() => _outbox(api, kind: 'ai', since: since));
+      // the last sentence is on screen while the (fake) model still finishes
+      // its turn — the outbox row is written when the model call returns
+      var ai = <Map<String, dynamic>>[];
+      await f.eventually('the romanized question reached the model', () async {
+        ai = await _outbox(api, kind: 'ai', since: since);
+        return ai.any((r) => '${r['q']}'.contains('bkash e taka'));
+      });
       final row = ai.where((r) => '${r['q']}'.contains('bkash e taka')).toList();
-      if (row.isEmpty) throw TestFailure('the question never reached the model: $ai');
       if (row.last['roman'] != true) throw TestFailure('no Bangla task for romanized Bangla: ${row.last}');
       if (row.last['bn_a'] != true) throw TestFailure('answer not in Bengali script: ${row.last}');
       if (row.last['stream'] != true) throw TestFailure('the chat did not stream: ${row.last}');
