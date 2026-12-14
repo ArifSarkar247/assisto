@@ -1074,6 +1074,23 @@ class _Third {
 }
 
 extension _Group on _TwoEmu {
+  /// [RFlow.eventually] runs its probe inside runAsync, so a probe that
+  /// itself talks to B (b() / f.net) fails silently there (run 49275838236:
+  /// "B sees A muted" never asked B). This polls OUTSIDE runAsync.
+  Future<void> until(String what, Future<bool> Function() probe, {int seconds = 20}) async {
+    final end = DateTime.now().add(Duration(seconds: seconds));
+    Object? last;
+    while (DateTime.now().isBefore(end)) {
+      try {
+        if (await probe()) return;
+      } catch (e) {
+        last = e;
+      }
+      await f.tester.pump(const Duration(milliseconds: 700));
+    }
+    throw TestFailure('never reached: $what${last != null ? ' (last error: $last)' : ''}');
+  }
+
   GroupCallController get aGroup {
     final c = GroupCallScreen.live;
     if (c == null || c.isEnded) throw TestFailure('A is in no live group call');
@@ -1262,11 +1279,11 @@ void registerGroupCallsTwoEmuFlows() {
         final aId = e.aGroup.myId;
         await f.step('A mutes -> B and E see A muted; A\'s mic track is off; unmute', () async {
           await f.tap(find.byKey(const Key('gcall-mute')), settleSeconds: 1);
-          await f.eventually('B sees A muted', () async {
+          await e.until('B sees A muted', () async {
             final st = await e.b('groupState', const {'refresh': true}, 20);
             return (st['members'] as List).cast<Map>().any((m) => m['user_id'] == aId && m['muted'] == true);
           }, seconds: 20);
-          await f.eventually('E sees A muted', () async {
+          await e.until('E sees A muted', () async {
             await f.net(() => third.g!.refresh());
             return third.g!.tiles.any((x) => x.userId == aId && x.muted);
           }, seconds: 20);
@@ -1281,14 +1298,14 @@ void registerGroupCallsTwoEmuFlows() {
           }
           await f.shot('g-core-muted');
           await f.tap(find.byKey(const Key('gcall-mute')), settleSeconds: 1);
-          await f.eventually('B sees A unmuted', () async {
+          await e.until('B sees A unmuted', () async {
             final st = await e.b('groupState', const {'refresh': true}, 20);
             return (st['members'] as List).cast<Map>().any((m) => m['user_id'] == aId && m['muted'] == false);
           }, seconds: 20);
         });
         await f.step('A turns its camera off -> others stop getting A\'s frames; on again -> back', () async {
           await f.tap(find.byKey(const Key('gcall-camera')), settleSeconds: 1);
-          await f.eventually('B sees A camera off', () async {
+          await e.until('B sees A camera off', () async {
             final st = await e.b('groupState', const {'refresh': true}, 20);
             return (st['members'] as List).cast<Map>().any((m) => m['user_id'] == aId && m['camera'] == false);
           }, seconds: 20);
