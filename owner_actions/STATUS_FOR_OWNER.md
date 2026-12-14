@@ -1,4 +1,5 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+> ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10388** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10388 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **১৪ ডিসেম্বর — AI চ্যাট (সারি ১) প্রস্তুত, পরের বিল্ড 10387 শুরু হলো:**
 - চ্যাটে খরচ লিখলে ("চা ৪০ টাকা", "tea 30 tk") এখন সাথে সাথে নিশ্চিত-কার্ড আসে, বিনা খরচে, AI ব্যস্ত থাকলেও। এমুলেটরে প্রমাণিত।
