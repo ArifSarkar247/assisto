@@ -170,6 +170,10 @@ void registerVehicleGt06Flows() {
       'Vehicle tracking (Concox GT06N binary): pair by IMEI -> login ACK -> live -> SOS alarm -> engine cut refused while moving -> stopped -> RELAY,1# at the device -> confirmed -> restore',
       timeout: const Duration(minutes: 10), (f) async {
     await f.home();
+    // English like every train flow's start: a Bangla step in the flow before
+    // (12v's bn-200% check) came back at this boot (run 49411616999)
+    await f.app.setLocale(const Locale('en'), syncServer: false);
+    await f.pumpFor(const Duration(seconds: 1));
     final api = await f.h.backend();
     final run = DateTime.now().millisecondsSinceEpoch % 100000000;
     final imei = _luhnImei('868120${run.toString().padLeft(8, '0')}');
