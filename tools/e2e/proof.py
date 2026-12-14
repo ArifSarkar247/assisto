@@ -56,6 +56,8 @@ BOARD = {
     "pay04_zero_credits_sheet_buy": [7], "pay05_safety_at_zero": [7, 3],
     # ai-replies: My Circle AI reply proof (e2e.yml group=start+aireply)
     "30_ai_reply": [2],
+    # theft-tag: Bluetooth tag proof (e2e.yml group=start+itag)
+    "41i_itag_tag": [35],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -96,6 +98,10 @@ def expected():
         # ai-replies: My Circle AI reply (e2e.yml group=start+aireply)
         files = ["app/integration_test/flows/ai_reply_flow.dart"]
         pat = r"realityFlow\(\s*'(30_ai_reply)',\s*'[^']*',\s*'([^']*)'"
+    if "itag" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # theft-tag: the Bluetooth tag proof (e2e.yml group=start+itag)
+        files = ["app/integration_test/flows/itag_flow.dart"]
+        pat = r"realityFlow\(\s*'(41i_itag_tag)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

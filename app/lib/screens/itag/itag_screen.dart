@@ -16,6 +16,7 @@ import '../../widgets/app_sheet.dart' show withNavBarInset;
 import '../../widgets/local_digits.dart';
 import '../../widgets/permission_reason.dart';
 import 'itag_alert.dart';
+import 'itag_finder_sheet.dart';
 import 'itag_permission.dart';
 
 class ItagScreen extends StatefulWidget {
@@ -164,6 +165,31 @@ class _ItagScreenState extends State<ItagScreen> with WidgetsBindingObserver {
     final ok = await c.ringTag(tag.address);
     if (!ok && mounted) {
       showDsToast(context, t.itgOutOfReachToast, tone: DsToastTone.danger);
+    }
+  }
+
+  /// theft-tag: out of reach -> warmer/colder meter; "Connect and ring" from it.
+  Future<void> _find(ItagTag tag) async {
+    if (!await _ready() || !mounted) return;
+    final ring = await showAppSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ItagFinderSheet(controller: c, tag: tag),
+    );
+    if (ring == true && mounted) await _ring(tag);
+  }
+
+  /// theft-tag: no maps app / browser -> say so (never a silent dead tap).
+  Future<void> _openMap(ItagPlace seen) async {
+    final t = AppLocalizations.of(context);
+    var ok = false;
+    try {
+      ok = await launchUrl(
+          Uri.parse('https://www.google.com/maps/search/?api=1&query=${seen.lat},${seen.lng}'),
+          mode: LaunchMode.externalApplication);
+    } catch (_) {} // best-effort: ok stays false, so the toast below tells the user
+    if (!ok && mounted) {
+      showDsToast(context, t.itgMapFailed, tone: DsToastTone.danger);
     }
   }
 
@@ -382,6 +408,13 @@ class _ItagScreenState extends State<ItagScreen> with WidgetsBindingObserver {
             icon: ringing ? Icons.volume_off_rounded : Icons.volume_up_rounded,
             onPressed: () => _ring(tag),
           ),
+          if (!on && !busy)
+            DsButton.secondary(
+              buttonKey: Key('itag-find-${tag.address}'),
+              label: t.itgFind,
+              icon: Icons.radar_rounded,
+              onPressed: () => _find(tag),
+            ),
           if (on)
             DsButton.secondary(
               buttonKey: Key('itag-batt-${tag.address}'),
@@ -394,10 +427,7 @@ class _ItagScreenState extends State<ItagScreen> with WidgetsBindingObserver {
               buttonKey: Key('itag-map-${tag.address}'),
               label: t.itgOpenMap,
               icon: Icons.map_rounded,
-              onPressed: () => launchUrl(
-                  Uri.parse('https://www.google.com/maps/search/?api=1&query='
-                      '${seen.lat},${seen.lng}'),
-                  mode: LaunchMode.externalApplication),
+              onPressed: () => _openMap(seen),
             ),
         ]),
       ]),
