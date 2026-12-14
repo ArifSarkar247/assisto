@@ -29,9 +29,10 @@ KEY = "_realtest"
 MAX_EVENTS = 80
 FAST_ALERT_S = 10.0          # owner's bar: an alert reaches Assisto "within seconds"
 
-STEPS = ("link", "online", "live", "live_end", "playback", "alert", "push_unlinked")
+STEPS = ("link", "online", "live", "live_end", "recordings", "playback", "alert",
+         "push_unlinked")
 # one checklist row per thing the owner must see on the phone
-CHECKS = ("link", "online", "live", "playback_hls", "alert", "alert_person",
+CHECKS = ("link", "online", "live", "recordings", "playback_hls", "alert", "alert_person",
           "alert_photo", "alert_fast")
 
 _META_KEYS = {"latency_s": float, "human": bool, "photo": bool, "proto": str,
@@ -146,6 +147,9 @@ def checklist(evs, vendor=None):
             mark("online", ok, e)
         elif s == "live":
             mark("live", ok, e)
+        elif s == "recordings":
+            # the list loaded AND it had something to play
+            mark("recordings", ok and int(e.get("records") or 0) > 0, e)
         elif s == "playback":
             mark("playback_hls", ok and e.get("proto") == "hls", e)
         elif s == "alert":
@@ -161,11 +165,13 @@ def checklist(evs, vendor=None):
 
 LABELS = {
     "bn": {"link": "ক্যামেরা যুক্ত হলো", "online": "ক্যামেরা অনলাইন", "live": "লাইভ খুলল",
+           "recordings": "'আগের ক্লিপ'-এ SD রেকর্ডিংয়ের তালিকা এল",
            "playback_hls": "আগের ভিডিও (প্লেব্যাক) চলল", "alert": "সতর্কতা Assisto-তে এল",
            "alert_person": "সতর্কতায় 'মানুষ' চেনা গেল", "alert_photo": "সতর্কতায় ছবি এল",
            "alert_fast": "সতর্কতা ১০ সেকেন্ডের মধ্যে",
            "pass": "পাস", "fail": "ফেল", "todo": "এখনো চেষ্টা হয়নি"},
     "en": {"link": "Camera linked", "online": "Camera online", "live": "Live opened",
+           "recordings": "Past clips listed the SD recordings",
            "playback_hls": "Playback video played", "alert": "Alert reached Assisto",
            "alert_person": "Alert recognised a person", "alert_photo": "Alert had a photo",
            "alert_fast": "Alert within 10 seconds",

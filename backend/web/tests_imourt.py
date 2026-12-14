@@ -226,3 +226,139 @@ class RealTestLogicTests(TestCase):
         for i in range(RT.MAX_EVENTS + 5):                 # ring buffer
             RT.record(site, "online", True)
         self.assertEqual(len(RT.events(ShopSite.objects.get(pk=site.pk))), RT.MAX_EVENTS)
+
+
+class RecordingsTests(_Base):
+    """imou-rt (6 Dec): "Past clips" lists the camera's SD recordings from the
+    (simulated) Imou cloud by time; the phone only ever gets our short-lived
+    HLS link, never an Imou token; honest states; the owner's checklist."""
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.link().status_code, 302)
+        self.cam = ShopCamera.objects.get(site__owner=self.owner)
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def get(self, day=""):
+        return self.api.get("/api/v1/cctv/connect/cameras/%d/recordings%s"
+                            % (self.cam.id, "?day=" + day if day else ""))
+
+    def test_list_then_play_and_checklist(self):
+        r = self.get()
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertEqual(r.data["state"], "ok")
+        seg = r.data["segments"][0]
+        self.assertGreater(seg["end"], seg["start"])
+        self.assertGreaterEqual(seg["minutes"], 1)
+        self.assertNotIn("token", json.dumps(r.data).lower())          # never an Imou token
+        from core.logic import imou as IM
+        with mock.patch.object(IM.ImouClient, "record_hls",
+                               return_value="https://cmgw.easy4ip.com/r/x.m3u8?sig=ABC"):
+            p = self.api.post("/api/v1/cctv/connect/cameras/%d/stream" % self.cam.id,
+                              {"kind": "playback", "start": seg["start"],
+                               "end": min(seg["end"], seg["start"] + 600)}, format="json")
+        self.assertEqual((p.status_code, p.data["proto"]), (200, "hls"))
+        self.assertEqual(p.data["expires_s"], 600)
+        chk = RT.checklist(self.owner_events())
+        self.assertTrue(chk["recordings"]["ok"])
+        self.assertTrue(chk["playback_hls"]["ok"])
+        html = self.c.get("/owner/imou-devices").content.decode()
+        self.assertIn('data-check="recordings" data-state="pass"', html)
+
+    def test_newest_first_and_100_cap(self):
+        from core.logic import imou as IM
+        rows = [{"beginTime": "2026-12-01 %02d:00:00" % h, "endTime": "2026-12-01 %02d:30:00" % h}
+                for h in range(8, 11)]
+        with mock.patch.object(IM.ImouClient, "local_records", return_value=rows) as m:
+            r = self.get("2026-12-01")
+        self.assertEqual(m.call_args[0][-1], "1-100")
+        starts = [s["start"] for s in r.data["segments"]]
+        self.assertEqual(starts, sorted(starts, reverse=True))
+        # 10:00 Dhaka = 04:00 UTC
+        from datetime import datetime, timezone as tz
+        self.assertEqual(datetime.fromtimestamp(starts[0], tz.utc).hour, 4)
+        self.assertEqual(r.data["segments"][0]["minutes"], 30)
+        self.assertFalse(r.data["more"])
+
+    def test_honest_states(self):
+        from core.logic import imou as IM
+        with mock.patch.object(IM.ImouClient, "local_records", return_value=[]):
+            self.assertEqual(self.get().data["state"], "none")
+        with mock.patch.object(IM.ImouClient, "local_records",
+                               side_effect=IM.ImouError("DV1007", "offline")):
+            r = self.get()
+        self.assertEqual(r.data["state"], "offline")
+        evs = [e for e in self.owner_events() if e["step"] == "recordings"]
+        self.assertFalse(evs[-1]["ok"])
+        CctvCloudLink.objects.update(status="revoked")
+        self.assertEqual(self.get().data["state"], "relink")
+
+    def test_other_people_and_viewers_without_live(self):
+        U = get_user_model()
+        stranger = U.objects.create_user(name="Other", phone="01710009333", password="pw")
+        api = APIClient()
+        api.force_authenticate(stranger)
+        r = api.get("/api/v1/cctv/connect/cameras/%d/recordings" % self.cam.id)
+        self.assertEqual(r.status_code, 404)
+        from core.models import ShopSiteViewer
+        ShopSiteViewer.objects.create(site=self.cam.site, user=stranger, live_ok=False)
+        self.assertEqual(api.get("/api/v1/cctv/connect/cameras/%d/recordings"
+                                 % self.cam.id).status_code, 404)
+
+
+class PlaybackMeterTests(_Base):
+    """imou-rt (7 Dec): recording playback is cloud video like live — the
+    owner's monthly cap applies, and the watched seconds reach his meter
+    through the same session as live (touch / end)."""
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.link().status_code, 302)
+        self.cam = ShopCamera.objects.get(site__owner=self.owner)
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def get(self):
+        return self.api.get("/api/v1/cctv/connect/cameras/%d/recordings" % self.cam.id)
+
+    def play(self):
+        from core.logic import imou as IM
+        seg = self.get().data["segments"][0]
+        with mock.patch.object(IM.ImouClient, "record_hls",
+                               return_value="https://cmgw.easy4ip.com/r/x.m3u8?sig=ABC"):
+            return self.api.post("/api/v1/cctv/connect/cameras/%d/stream" % self.cam.id,
+                                 {"kind": "playback", "start": seg["start"],
+                                  "end": min(seg["end"], seg["start"] + 600)}, format="json")
+
+    def test_playback_opens_a_metered_session_and_end_counts_it(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        from core import cctv_traffic as CTR
+        r = self.play()
+        self.assertEqual(r.status_code, 200, r.data)
+        vid = r.data["id"]
+        self.assertTrue(r.data["estimate"])
+        self.assertEqual(r.data["kbps"], 512)
+        t = self.api.post("/api/v1/watchman/cameras/%d/vendor_live/%s/touch" % (self.cam.id, vid),
+                          {}, format="json")
+        self.assertEqual(t.status_code, 200, t.data)
+        secs, _ref = CTR.vendor_end(self.cam, vid, 120,
+                                    now=timezone.now() + timedelta(seconds=150))
+        self.assertEqual(secs, 120)
+        doc = CTR.month_doc(self.cam.site.owner_id)
+        self.assertEqual(doc["vsess"][vid]["secs"], 120)
+
+    def test_monthly_cap_blocks_playback_honestly(self):
+        with mock.patch("core.cctv_traffic.relay_decision",
+                        return_value={"allow": False, "pct": 100, "level": "paused"}):
+            r = self.play()
+        self.assertEqual((r.status_code, r.data.get("error")), (402, "relay_cap"))
+        e = [x for x in self.owner_events() if x["step"] == "playback"][-1]
+        self.assertEqual((e["ok"], e["code"]), (False, "relay_cap"))
+
+    def test_live_kind_is_not_metered_here(self):
+        r = self.api.post("/api/v1/cctv/connect/cameras/%d/stream" % self.cam.id,
+                          {"kind": "live"}, format="json")
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertNotIn("id", r.data)

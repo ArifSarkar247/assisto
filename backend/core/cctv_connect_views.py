@@ -729,6 +729,20 @@ class CameraStreamView(WMV._OwnerBase):
         from .logic import cctv_realtest as RT
         t0 = time.monotonic()
         step = "playback" if kind in ("playback", "clip") else ("live" if kind == "live" else None)
+        metered = kind == "playback" and cam.vendor in ("imou", "ezviz")
+        if metered:
+            # imou-rt (7 Dec): recording playback is cloud video like live —
+            # the same monthly data cap applies (live: VendorLiveStartView)
+            from . import cctv_traffic as CTR
+            from .logic import cctv_traffic as TRF
+            dec = CTR.relay_decision(request.user, cam.site.owner_id, timezone.now(), lang,
+                                     site=cam.site)
+            if not dec["allow"]:
+                RT.record(cam.site, "playback", False, "relay_cap", vendor=cam.vendor,
+                          camera_id=cam.id)
+                return _err(lang, *[TRF.messages("paused_vendor", dec["pct"], x)
+                                    for x in ("bn", "en")],
+                            status=402, code="relay_cap", pct=dec["pct"])
         try:
             out = stream_for(cam, kind, SV._coerce_bool(request.data.get("hd")),
                              request.data.get("start"), request.data.get("end"),
@@ -755,7 +769,85 @@ class CameraStreamView(WMV._OwnerBase):
             # sub-stream (~512 kbit/s) ~ 19 MB; HD counts 4x
             from .logic.cctv_connect import quota as Q
             Q.bump("imou", mb=19.0 * (4 if SV._coerce_bool(request.data.get("hd")) else 1))
-        return Response(dict(out, camera_id=cam.id, kind=kind))
+        extra = {}
+        if metered and out.get("proto") == "hls" and out.get("url"):
+            # the watched seconds land in the owner's monthly meter: the app
+            # touches .../vendor_live/<id>/touch while playing and sends
+            # .../end with the seconds when it stops (the same path as live)
+            from . import cctv_traffic as CTR
+            from .logic import cctv_traffic as TRF
+            extra = {"id": CTR.vendor_open(cam, request.user, False, "", timezone.now()),
+                     "idle_seconds": TRF.VENDOR_IDLE_S, "max_seconds": TRF.VENDOR_MAX_S,
+                     "kbps": TRF.VENDOR_KBPS["sd"], "estimate": True}
+        return Response(dict(out, camera_id=cam.id, kind=kind, **extra))
+
+
+# ------------------------------------------------- recordings (imou-rt)
+# what the phone shows for each outcome; the app has the words (ARB)
+REC_STATE = {"offline": "offline", "reauth": "relink", "revoked": "relink",
+             "not_configured": "relink", "token_expired": "relink"}
+
+
+def recordings_for(cam, day=None, now=None):
+    """The camera's SD-card recordings of one Dhaka day (default today):
+    {"state": ok|none|offline|relink|unsupported|error, "segments": [...],
+     "day", "more", "code"}. Only an HLS playback link ever reaches the
+    phone later (POST .../stream kind=playback) — never an Imou token."""
+    from datetime import datetime as _dt, timedelta as _td
+    now = float(now if now is not None else time.time())
+    bd = _td(hours=6)
+    today = (_dt.utcfromtimestamp(now) + bd).date()
+    try:
+        d = _dt.strptime(str(day), "%Y-%m-%d").date() if day else today
+    except ValueError:
+        d = today
+    d = min(d, today)
+    if (today - d).days > 30:
+        d = today - _td(days=30)
+    start = (_dt(d.year, d.month, d.day) - bd - _dt(1970, 1, 1)).total_seconds()
+    end = min(start + 86400 - 1, now)
+    out = {"day": d.isoformat(), "segments": [], "more": False, "state": "none", "code": ""}
+    link, serial, ch = link_of_camera(cam)
+    if link is None or not CC.enabled(link.provider):
+        out["state"] = "relink"
+        return out
+    a = CC.adapter(link.provider)
+    if not hasattr(a, "recordings"):
+        out["state"] = "unsupported"
+        return out
+    try:
+        g = _fresh(link, a)
+        if not a.owns(g, serial):
+            raise CC.ConnectError("revoked")
+        res = a.recordings(g, serial, ch, start, end)
+    except CC.ConnectError as e:
+        out["state"] = REC_STATE.get(e.hint, REC_STATE.get(e.code, "error"))
+        out["code"] = e.code
+        return out
+    segs = [dict(x, minutes=max(1, int(round((x["end"] - x["start"]) / 60.0))))
+            for x in res.get("segments") or []]
+    out.update(segments=segs, more=bool(res.get("more")), state="ok" if segs else "none")
+    return out
+
+
+class CameraRecordingsView(WMV._OwnerBase):
+    """GET cctv/connect/cameras/<id>/recordings?day=YYYY-MM-DD — the SD-card
+    recordings list for "Past clips" (owner, or a viewer allowed live)."""
+
+    def get(self, request, pk):
+        from . import cctv_team_views as CTV
+        from .logic import cctv_realtest as RT
+        lang = req_lang(request)
+        cam, role, viewer = CTV.camera_access(request, pk)
+        if cam is None or (role != "owner" and not CTV.viewer_live_ok(cam, viewer)):
+            return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+        out = recordings_for(cam, request.query_params.get("day"))
+        RT.record(cam.site, "recordings", out["state"] in ("ok", "none"),
+                  out["code"] or ("" if out["state"] in ("ok", "none") else out["state"]),
+                  vendor=cam.vendor, camera_id=cam.id, records=len(out["segments"]),
+                  decision=out["state"])
+        return Response(dict(out, camera_id=cam.id, name=cam.name or "",
+                             kbps=512, expires_s=600))
 
 
 # ---------------------------------------------------------------- events

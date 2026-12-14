@@ -1,0 +1,16 @@
+{
+ "en": {
+  "gcvPbOffline": "The camera is offline right now — recordings come from its SD card, so check its power and Wi-Fi, then try again.",
+  "@gcvPbOffline": {
+   "description": "imou-rt: playback day list says camera offline"
+  },
+  "gcvPbDayNone": "No recordings on this day. Check that a micro SD card is in the camera, or pick another day.",
+  "@gcvPbDayNone": {
+   "description": "imou-rt: day list empty"
+  }
+ },
+ "bn": {
+  "gcvPbOffline": "ক্যামেরা এখন অনলাইনে নেই — রেকর্ডিং আসে ক্যামেরার SD কার্ড থেকে, তাই বিদ্যুৎ ও ওয়াই-ফাই দেখে আবার চেষ্টা করুন।",
+  "gcvPbDayNone": "এই দিনে কোনো রেকর্ডিং নেই। ক্যামেরায় মাইক্রো SD কার্ড আছে কিনা দেখুন, অথবা অন্য দিন বেছে নিন।"
+ }
+}

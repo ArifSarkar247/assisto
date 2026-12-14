@@ -345,6 +345,37 @@ class ImouAdapter(B.Provider):
             raise B.ConnectError("no_stream")
         return {"url": "", "proto": "sdk_only", "expires_s": 0, "token": "", "records": rows}
 
+    def recordings(self, grant, serial, channel, start_epoch, end_epoch):
+        """imou-rt (owner 6 Dec, "Past clips" plays Imou recordings): the SD
+        card recordings in a window of ONE device day, newest first, as
+        {"start", "end"} epochs (device time = Dhaka). Imou returns at most
+        100 per call (queryLocalRecords queryRange 1-100) -> "more" when
+        full. Raises ConnectError (offline / reauth / ...)."""
+        c = self._client(grant)
+        fmt = "%Y-%m-%d %H:%M:%S"
+        bdt = datetime.utcfromtimestamp(start_epoch) + BD
+        edt = datetime.utcfromtimestamp(end_epoch) + BD
+        if bdt.date() != edt.date():
+            bdt = datetime(edt.year, edt.month, edt.day)
+        recs = self._call(c.local_records, serial, str(channel or 0), bdt.strftime(fmt),
+                          edt.strftime(fmt), "1-100") or []
+        out = []
+        for r in recs:
+            if not isinstance(r, dict):
+                continue
+            try:
+                b = (datetime.strptime(str(r.get("beginTime")), fmt) - BD)
+                e = (datetime.strptime(str(r.get("endTime")), fmt) - BD)
+            except (TypeError, ValueError):
+                continue
+            epoch = datetime(1970, 1, 1)
+            sb, se = (b - epoch).total_seconds(), (e - epoch).total_seconds()
+            if se <= sb:
+                continue
+            out.append({"start": sb, "end": se, "type": str(r.get("type") or "")[:16]})
+        out.sort(key=lambda x: -x["start"])
+        return {"segments": out, "more": len(recs) >= 100}
+
     def events(self, grant, serial, since_epoch, channels=None):
         from .. import cctv_rules as CR
         c = self._client(grant)

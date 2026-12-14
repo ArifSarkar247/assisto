@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,6 +7,7 @@ import '../../api.dart';
 import '../../ds/ds.dart';
 import '../../l10n/app_localizations.dart';
 import '../../messaging/media/video_ctl.dart';
+import '../../plans_v2/buy_inside.dart';
 import '../../state.dart';
 import '../../widgets/app_sheet.dart' show withNavBarInset;
 import 'watchman_source.dart';
@@ -17,9 +20,38 @@ abstract class CctvPlaybackSource {
   Future<Map<String, dynamic>> playback(int cameraId, int startEpoch, int endEpoch);
 }
 
-class ApiCctvPlaybackSource implements CctvPlaybackSource {
+/// imou-rt: the day's recording list (GET cctv/connect/cameras/<id>/
+/// recordings?day=YYYY-MM-DD) — marks which hours hold a recording BEFORE
+/// any video link is made, and says when the camera is offline / its link
+/// must be renewed. Optional: a source without it keeps the tap-an-hour flow.
+abstract class CctvRecordingsListSource {
+  Future<Map<String, dynamic>> recordings(int cameraId, String day);
+}
+
+/// imou-rt (7 Dec): a playback answer with an `id` is metered like cloud
+/// live — touch while it plays, end with the seconds when it stops (the
+/// owner's monthly data meter + cap). Optional; best effort, never blocks.
+abstract class CctvPlaybackMeterSource {
+  Future<void> meterTouch(int cameraId, String id);
+  Future<void> meterEnd(int cameraId, String id, int seconds);
+}
+
+class ApiCctvPlaybackSource
+    implements CctvPlaybackSource, CctvRecordingsListSource, CctvPlaybackMeterSource {
   final ApiClient api;
   ApiCctvPlaybackSource(this.api);
+  @override
+  Future<void> meterTouch(int cameraId, String id) async {
+    await api.postJson('/watchman/cameras/$cameraId/vendor_live/$id/touch', const {});
+  }
+
+  @override
+  Future<void> meterEnd(int cameraId, String id, int seconds) async {
+    await api.postJson('/watchman/cameras/$cameraId/vendor_live/$id/end', {'seconds': seconds});
+  }
+  @override
+  Future<Map<String, dynamic>> recordings(int cameraId, String day) =>
+      api.getJson('/cctv/connect/cameras/$cameraId/recordings?day=$day');
   @override
   Future<Map<String, dynamic>> playback(int cameraId, int startEpoch, int endEpoch) =>
       api.postJson('/cctv/connect/cameras/$cameraId/stream',
@@ -30,14 +62,17 @@ class ApiCctvPlaybackSource implements CctvPlaybackSource {
 enum PbHour { unknown, recorded, empty }
 
 /// The plain-language reason a playback could not start.
-enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network }
+enum PbProblem { none, noRecording, sdkOnly, notConfigured, revoked, network, offline, cap }
 
 PbProblem pbProblemOf(Object e) {
   if (e is ApiException) {
-    final r = e.reason ?? '';
+    // imou-rt: the stream endpoint names its reason in "error" (core
+    // shop_views._err), not "reason"/"code" — read both
+    final r = e.reason ?? (e.body?['error'] ?? '').toString();
     if (r == 'vendor_no_stream') return PbProblem.noRecording;
     if (r == 'vendor_not_configured') return PbProblem.notConfigured;
     if (r == 'vendor_revoked') return PbProblem.revoked;
+    if (r == 'relay_cap') return PbProblem.cap; // imou-rt: monthly data limit
   }
   return PbProblem.network;
 }
@@ -75,6 +110,60 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
 
   DateTime get _now => (widget.clock ?? DateTime.now)();
 
+  /// imou-rt: the day list's verdict for the camera (offline / relink), shown
+  /// above the timeline; PbProblem.none when fine or unknown.
+  PbProblem _dayProblem = PbProblem.none;
+  int _dayCount = -1; // recordings found that day (-1 = not asked)
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadDay());
+  }
+
+  String _dayKey(int back) {
+    final d = _dayStart(back);
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _loadDay() async {
+    final Object src = _src;
+    if (src is! CctvRecordingsListSource) return;
+    final back = _daysBack;
+    Map<String, dynamic> r;
+    try {
+      r = await src.recordings(widget.cameraId, _dayKey(back));
+    } catch (_) {
+      return; // the hour taps still work
+    }
+    if (!mounted || back != _daysBack) return;
+    final state = (r['state'] ?? '').toString();
+    setState(() {
+      _dayProblem = state == 'offline'
+          ? PbProblem.offline
+          : state == 'relink'
+              ? PbProblem.revoked
+              : PbProblem.none;
+      if (state != 'ok' && state != 'none') return;
+      final segs = wmList(r['segments']);
+      _dayCount = segs.length;
+      final day0 = _dayStart(back);
+      final rec = <int>{};
+      for (final sg in segs) {
+        final a = DateTime.fromMillisecondsSinceEpoch(((sg['start'] as num) * 1000).round());
+        final b = DateTime.fromMillisecondsSinceEpoch(((sg['end'] as num) * 1000).round());
+        for (var h = 0; h < 24; h++) {
+          final hs = day0.add(Duration(hours: h));
+          if (a.isBefore(hs.add(const Duration(hours: 1))) && b.isAfter(hs)) rec.add(h);
+        }
+      }
+      for (var h = 0; h < 24; h++) {
+        if (day0.add(Duration(hours: h)).isAfter(_now)) continue;
+        _hours['$back:$h'] = rec.contains(h) ? PbHour.recorded : PbHour.empty;
+      }
+    });
+  }
+
   DateTime _dayStart(int back) {
     final n = _now;
     return DateTime(n.year, n.month, n.day - back);
@@ -86,12 +175,54 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
     super.dispose();
   }
 
+  String _capText = '';
+
+  /// imou-rt: the monthly data limit -> the in-place buy (same entry as
+  /// cloud live: plans_v2 'cctv_relay'), then the same hour again.
+  Future<void> _buyMore() async {
+    final ok = await BuyInside.open(context, 'cctv_relay');
+    if (ok && mounted && _hour != null) await _open(_hour!);
+  }
+
+  // imou-rt: the metered playback session (id from the server, start time)
+  String? _meterId;
+  DateTime? _meterSince;
+  Timer? _meterTick;
+
   void _closePlayer() {
     final c = _ctl;
     _ctl = null;
     if (c != null) {
       c.dispose().then((_) {}, onError: (Object _) {});
     }
+    _meterStop();
+  }
+
+  void _meterStart(Object? id) {
+    _meterStop();
+    final Object src = _src;
+    final mid = (id ?? '').toString();
+    if (mid.isEmpty || src is! CctvPlaybackMeterSource) return;
+    _meterId = mid;
+    _meterSince = _now;
+    _meterTick = Timer.periodic(const Duration(seconds: 60), (_) {
+      if (_ctl?.state.value.playing == true) {
+        src.meterTouch(widget.cameraId, mid).then((_) {}, onError: (Object _) {});
+      }
+    });
+  }
+
+  void _meterStop() {
+    _meterTick?.cancel();
+    _meterTick = null;
+    final Object src = _src;
+    final mid = _meterId;
+    final since = _meterSince;
+    _meterId = null;
+    _meterSince = null;
+    if (mid == null || since == null || src is! CctvPlaybackMeterSource) return;
+    final secs = _now.difference(since).inSeconds;
+    src.meterEnd(widget.cameraId, mid, secs < 0 ? 0 : secs).then((_) {}, onError: (Object _) {});
   }
 
   Future<void> _open(int hour) async {
@@ -118,6 +249,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
       setState(() {
         _busy = false;
         _problem = p;
+        _capText = p == PbProblem.cap && e is ApiException ? e.message : '';
         if (p == PbProblem.noRecording) _hours[key] = PbHour.empty;
       });
       return;
@@ -149,6 +281,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
       await ctl.setMuted(true);
       await ctl.play();
       if (ctl.state.value.error.isNotEmpty) throw StateError(ctl.state.value.error);
+      _meterStart(r['id']);
     } catch (_) {
       _closePlayer();
       if (mounted) setState(() => _playErr = true);
@@ -174,6 +307,9 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
         PbProblem.notConfigured => t.gcvPbNotConfigured,
         PbProblem.revoked => t.gcvPbRevoked,
         PbProblem.network => t.gcvPbNetwork,
+        PbProblem.offline => t.gcvPbOffline,
+        // the server's own words (bn / en) about the monthly data limit
+        PbProblem.cap => _capText.isEmpty ? t.gcvPbNetwork : _capText,
         PbProblem.none => '',
       };
 
@@ -215,13 +351,27 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
                         _hour = null;
                         _problem = PbProblem.none;
                         _records = const [];
+                        _dayProblem = PbProblem.none;
+                        _dayCount = -1;
                       });
+                      _loadDay();
                     },
                   ),
                 ),
             ]),
           ),
           const SizedBox(height: 12),
+          if (_dayProblem != PbProblem.none)
+            _ProblemCard(
+                key: ValueKey('gcv-pb-day-${_dayProblem.name}'),
+                text: _dayProblem == PbProblem.offline ? t.gcvPbOffline : t.gcvPbRevoked,
+                retry: t.wmRetry,
+                onRetry: _loadDay),
+          if (_dayCount == 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(t.gcvPbDayNone, key: const ValueKey('gcv-pb-day-none')),
+            ),
           Text(t.gcvPbPickHour, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
           // the day timeline: 24 hour cells, 6 per row; the future is off
@@ -300,8 +450,16 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
             _ProblemCard(
                 key: ValueKey('gcv-pb-problem-${_problem.name}'),
                 text: _problemText(t),
-                retry: _problem == PbProblem.network ? t.wmRetry : null,
-                onRetry: _problem == PbProblem.network && _hour != null ? () => _open(_hour!) : null),
+                retry: _problem == PbProblem.network
+                    ? t.wmRetry
+                    : _problem == PbProblem.cap
+                        ? t.biGetCctvPlan
+                        : null,
+                onRetry: _problem == PbProblem.network && _hour != null
+                    ? () => _open(_hour!)
+                    : _problem == PbProblem.cap
+                        ? _buyMore
+                        : null),
           if (_records.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(t.gcvPbRecordsTitle, style: Theme.of(context).textTheme.titleSmall),
