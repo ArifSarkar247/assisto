@@ -252,7 +252,10 @@ class Command(BaseCommand):
         # 44243785970: 41_mess_v2 added "Reality Dipu" instead of B).
         drive = (os.environ.get("REALITY_DRIVE") or os.environ.get("REALITY_ONLY") or "")
         groups = set(drive.replace(",", "+").split("+"))
-        if groups & {"circle", "calls"}:
+        # group-calls (14 Dec): the two-emulator group flows (18wg_* /
+        # 18q_group_*) need E too
+        c2e = os.environ.get("C2E_IDS") or ""
+        if groups & {"circle", "calls"} or "18wg_" in c2e or "18q_group" in c2e:
             for x, y in (("a", "e"), ("e", "a"), ("b", "e"), ("e", "b")):
                 CircleMember.objects.update_or_create(
                     user=users[x], peer_user=users[y],
