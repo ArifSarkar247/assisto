@@ -19,6 +19,7 @@ import 'flows/cctv_alert_flow.dart'; // flag-cctv-e2e
 import 'flows/phonecam_fgs_flow.dart'; // guardbox-play
 import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/crm100_flow.dart'; // crm100
+import 'flows/circle_chat_flow.dart'; // circle-chat
 import 'flows/circle_real_call_flow.dart';
 import 'flows/circle_screenshare_flow.dart'; // circle-screenshare
 import 'flows/group_call_flow.dart'; // group-calls
@@ -90,6 +91,9 @@ void main() {
   if (on('circle') || on('calls')) registerCircleRealCallFlows(); // c2-calls
   if (on('circle') || on('calls') || on('screenshare')) registerCircleScreenShareFlows(); // circle-screenshare
   if (on('circle') || on('calls')) registerGroupCallFlows(); // group-calls: 3-way proof
+  // circle-chat: My Circle chat end-to-end proof (4 accounts, airplane-mode
+  // cuts, 20 MB media) -> opt-in group 'chat' only (reality.yml only=chat)
+  if (only.split(',').contains('chat')) registerCircleChatFlows();
   if (on('business')) registerBusinessFlows();
   if (on('business')) registerCrm100Flows(); // crm100
   if (on('business')) registerBizQualityFlows(); // qbiz
