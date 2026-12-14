@@ -20,6 +20,9 @@ import 'watched_phones_screen.dart'; // at100
 import '../antitheft_api.dart'; // at100
 import '../services/action_feedback.dart'; // db1
 import '../services/error_kind.dart' show honestFailText; // qa2
+import '../vehicle/route_canvas.dart' show GeoPt; // design2-1215
+import '../widgets/last_seen_map.dart'; // design2-1215
+import 'always_on_protection_screen.dart' show AlwaysOnProtectionScreen; // design2-1215
 
 /// Anti-theft Batch 5 — "My lost phone".
 ///
@@ -361,6 +364,18 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
                 Text(t.mlpLastSeen(_fmtWhen(loc['at'])),
                     style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: Gap.sm),
+              // design2-1215: a small map of where it was last seen (+ the
+              // recent trail); tap opens the full map
+              LastSeenMap(
+                key: const ValueKey('mlp-map'),
+                lat: (loc['lat'] as num).toDouble(),
+                lng: (loc['lng'] as num).toDouble(),
+                trail: _trailPts(),
+                title: t.mlpLocationTitle,
+                whenText: loc['at'] == null ? '' : t.mlpLastSeen(_fmtWhen(loc['at'])),
+                onOpenMaps: () => _openMaps(loc['lat'] as num, loc['lng'] as num),
+              ),
+              const SizedBox(height: Gap.sm),
               Align(
                 alignment: Alignment.centerLeft,
                 child: OutlinedButton.icon(
@@ -373,6 +388,17 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
             ],
           ],
         ));
+  }
+
+  /// design2-1215: the trail as map points (oldest first), real fixes only.
+  List<GeoPt> _trailPts() {
+    final trail = (_data['trail'] as List?) ?? const [];
+    final out = <GeoPt>[];
+    for (final p in trail.whereType<Map>()) {
+      final lat = p['lat'], lng = p['lng'];
+      if (lat is num && lng is num) out.add(GeoPt(lat.toDouble(), lng.toDouble()));
+    }
+    return out.reversed.toList();
   }
 
   Widget _trailCard(AppLocalizations t, ColorScheme scheme) {
@@ -427,8 +453,7 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
             Text(t.mlpPhotosBody, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: Gap.sm),
             if (photoEvents.isEmpty)
-              Text(t.mlpNoPhotos,
-                  style: Theme.of(context).textTheme.bodyMedium)
+              _noPhotos(t)
             else
               GridView.count(
                 crossAxisCount: 3,
@@ -446,6 +471,56 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
               ),
           ],
         ));
+  }
+
+  /// design2-1215: a real empty state (it was one grey line): what this
+  /// card will show, when a photo is taken, and ONE step to the setting.
+  Widget _noPhotos(AppLocalizations t) {
+    final tk = DsTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    return Container(
+      key: const ValueKey('mlp-photos-empty'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(Gap.md),
+      decoration: BoxDecoration(
+        color: tk.cardHighest,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ExcludeSemantics(
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: tk.successBg, shape: BoxShape.circle),
+              child: Icon(Icons.verified_user_rounded, color: tk.successInk),
+            ),
+          ),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.mlpNoPhotos,
+                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: Gap.xxs),
+              Text(t.mlpNoPhotosBody, style: text.bodyMedium),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: Gap.sm),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            key: const ValueKey('mlp-photos-setting'),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            icon: const Icon(Icons.photo_camera_front_rounded),
+            label: Text(t.mlpNoPhotosAction),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const AlwaysOnProtectionScreen(),
+                settings: const RouteSettings(name: 'always_on_protection'))),
+          ),
+        ),
+      ]),
+    );
   }
 
   // ---- SIM change --------------------------------------------------------

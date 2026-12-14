@@ -699,7 +699,7 @@ void main() {
     });
   });
 
-  testWidgets('R1 alert card: Live and Call 999 on the card, the rest in More actions',
+  testWidgets('R1 alert card: Live on the card, ONE pinned Call 999, the rest in More actions',
       (tester) async {
     _phone(tester, height: 2600);
     final old = police999Launch;
@@ -716,8 +716,10 @@ void main() {
     expect(find.byKey(const ValueKey('wm-alert-live-102')), findsNothing,
         reason: 'no live route -> no dead Live button');
     expect(find.byKey(const ValueKey('wm-alert-more-101')), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('wm-alert-999-101')));
-    await tester.tap(find.byKey(const ValueKey('wm-alert-999-101')));
+    // design2-1215: 999 is not repeated on every card — one pinned button
+    expect(find.byKey(const ValueKey('wm-alert-999-101')), findsNothing);
+    expect(find.byKey(const ValueKey('wm-alerts-999')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('wm-alerts-999')));
     await _settle(tester);
     expect(dialed, isNull, reason: 'asks first');
     await tester.tap(find.byKey(const ValueKey('wm-alert-999-yes')));

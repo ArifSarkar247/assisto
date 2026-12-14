@@ -55822,5 +55822,15 @@
   "svcLostStatusOffBody": "Turn it on now, so a snatch, a SIM change or a switched-off phone reaches your family at once.",
   "svcLostStatusTurnOn": "Turn on protection",
   "svcLostStatusManage": "Manage",
-  "mlpSimCalmTitle": "SIM card"
+  "mlpSimCalmTitle": "SIM card",
+  "wmAlertNew": "New",
+  "wmAlertsSummary": "New: {newN} · Checked: {seenN}",
+  "@wmAlertsSummary": {"placeholders": {"newN": {"type": "String"}, "seenN": {"type": "String"}}},
+  "wmPhotoOpen": "Open the alert photo",
+  "lsmMapLabel": "Map of the phone's last known location",
+  "lsmTapHint": "Tap to open the map",
+  "lsmTrailNote": "The line shows where the phone went before this point.",
+  "lsmOpenMapsApp": "Directions in the Maps app",
+  "mlpNoPhotosBody": "When \"Take an intruder photo\" is on, Assisto takes a front-camera photo after repeated wrong PINs and shows it only to you, here.",
+  "mlpNoPhotosAction": "Check the intruder photo setting"
 }

@@ -29,9 +29,18 @@ class AlertSnapshot extends StatefulWidget {
   final ImageProvider? debugImage;
   final ImageProvider? debugPreview;
 
+  /// design2-1215: a small card thumbnail — icon-only loading / retry /
+  /// gone states (no sentence squeezed into ~100 px; the label is in
+  /// Semantics + tooltip). The full photo opens from the card.
+  final bool compact;
+
   /// cctv-preview: the emulator flow times the phases ('preview', 'full',
   /// 'failed') to the millisecond. Never set in the shipped app.
   static void Function(String phase)? debugOnPhase;
+
+  /// design2-1215: gallery seam — a fake photo for a fake URL (null = the
+  /// real network). Never set in the shipped app.
+  static ImageProvider? Function(String url)? debugImageFor;
 
   /// Automatic retries after a network error (seconds after each failure).
   static List<int> retryAfterS = const [5, 15, 30];
@@ -40,7 +49,12 @@ class AlertSnapshot extends StatefulWidget {
   static Duration slowAfter = const Duration(seconds: 3);
 
   const AlertSnapshot(
-      {super.key, required this.url, this.previewUrl, this.debugImage, this.debugPreview});
+      {super.key,
+      required this.url,
+      this.previewUrl,
+      this.debugImage,
+      this.debugPreview,
+      this.compact = false});
 
   @override
   State<AlertSnapshot> createState() => _AlertSnapshotState();
@@ -103,7 +117,8 @@ class _AlertSnapshotState extends State<AlertSnapshot> {
     _armSlow();
   }
 
-  ImageProvider _provider() => widget.debugImage ?? NetworkImage(widget.url);
+  ImageProvider _provider() =>
+      widget.debugImage ?? AlertSnapshot.debugImageFor?.call(widget.url) ?? NetworkImage(widget.url);
 
   void _onError(Object error) {
     final code = error is NetworkImageLoadException ? error.statusCode : 0;
@@ -200,7 +215,15 @@ class _AlertSnapshotState extends State<AlertSnapshot> {
         errorBuilder: (context, error, _) => const SizedBox.expand(),
       );
 
-  Widget _loading(AppLocalizations t, ColorScheme cs, double? value) => _previewShown
+  Widget _loading(AppLocalizations t, ColorScheme cs, double? value) => widget.compact && !_previewShown
+      ? Container(
+          key: const ValueKey('wm-snap-loading'),
+          color: cs.surfaceContainerHighest,
+          alignment: Alignment.center,
+          child: SizedBox(
+              width: 22, height: 22, child: CircularProgressIndicator(value: value, strokeWidth: 2.5)),
+        )
+      : _previewShown
       // the preview is readable: only a thin bar says the full photo comes
       ? Align(
           key: const ValueKey('wm-snap-loading-full'),
@@ -224,7 +247,20 @@ class _AlertSnapshotState extends State<AlertSnapshot> {
         ]),
       );
 
-  Widget _failed(AppLocalizations t, ColorScheme cs) => _previewShown
+  Widget _failed(AppLocalizations t, ColorScheme cs) => widget.compact
+      ? Container(
+          key: const ValueKey('wm-snap-error'),
+          color: _previewShown ? null : cs.surfaceContainerHighest,
+          alignment: _previewShown ? Alignment.bottomRight : Alignment.center,
+          child: IconButton.filledTonal(
+            key: const ValueKey('wm-snap-retry'),
+            tooltip: '${t.caeSnapFailed} ${t.wmRetry}',
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: () => _retry(auto: false),
+          ),
+        )
+      : _previewShown
       // keep the preview; a small retry for the sharp photo
       ? Align(
           key: const ValueKey('wm-snap-error'),
@@ -262,7 +298,19 @@ class _AlertSnapshotState extends State<AlertSnapshot> {
         ),
       );
 
-  Widget _gone(AppLocalizations t, ColorScheme cs) => Container(
+  Widget _gone(AppLocalizations t, ColorScheme cs) => widget.compact
+      ? Container(
+          key: const ValueKey('wm-snap-gone'),
+          color: cs.surfaceContainerHighest,
+          alignment: Alignment.center,
+          child: Tooltip(
+            message: t.wmSnapshotGone,
+            child: Semantics(
+                label: t.wmSnapshotGone,
+                child: Icon(Icons.image_not_supported_outlined, color: cs.onSurfaceVariant)),
+          ),
+        )
+      : Container(
         key: const ValueKey('wm-snap-gone'),
         color: cs.surfaceContainerHighest,
         alignment: Alignment.center,

@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../ds/ds.dart';
 import '../widgets/skeleton.dart' show SkeletonList;
 import '../widgets/remote_switches_card.dart';
+import '../widgets/last_seen_map.dart'; // design2-1215
 import 'always_on_protection_screen.dart' show AntiTheftTimelineScreen;
 
 typedef WatchingLoad = Future<Map<String, dynamic>> Function();
@@ -164,6 +165,18 @@ String watchStatusLine(
   return parts.join(' · ');
 }
 
+Future<void> _openWatchMap(BuildContext context, Map<String, dynamic> loc) async {
+  final u = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=${loc['lat']},${loc['lng']}');
+  try {
+    await launchUrl(u, mode: LaunchMode.externalApplication);
+  } catch (e) {
+    if (context.mounted) {
+      showActionFailed(context, 'at100.watch_map', e);
+    }
+  }
+}
+
 /// One watched phone: status, last location, alert history, switches.
 class WatchedPhoneScreen extends StatelessWidget {
   final Map<String, dynamic> phone;
@@ -202,6 +215,17 @@ class WatchedPhoneScreen extends StatelessWidget {
                               tr.at100Accuracy((loc['acc'] as num).round()),
                           ].join(' · '),
                           style: text.bodySmall),
+                      const SizedBox(height: Gap.sm),
+                      // design2-1215: a small map of the last location; tap
+                      // opens it full screen
+                      LastSeenMap(
+                        key: const Key('at100-watch-mini-map'),
+                        lat: (loc['lat'] as num).toDouble(),
+                        lng: (loc['lng'] as num).toDouble(),
+                        title: tr.at100WatchLastLoc,
+                        whenText: loc['fix_at'] == null ? '' : _fmtWhen(context, loc['fix_at']),
+                        onOpenMaps: () => _openWatchMap(context, loc),
+                      ),
                       const SizedBox(height: Gap.xs),
                       OutlinedButton.icon(
                         key: const Key('at100-watch-map'),
@@ -209,17 +233,7 @@ class WatchedPhoneScreen extends StatelessWidget {
                             minimumSize: const Size(48, 48)),
                         icon: const Icon(Icons.map_outlined),
                         label: Text(tr.at100WatchOpenMap),
-                        onPressed: () async {
-                          final u = Uri.parse(
-                              'https://www.google.com/maps/search/?api=1&query=${loc['lat']},${loc['lng']}');
-                          try {
-                            await launchUrl(u, mode: LaunchMode.externalApplication);
-                          } catch (e) {
-                            if (context.mounted) {
-                              showActionFailed(context, 'at100.watch_map', e);
-                            }
-                          }
-                        },
+                        onPressed: () => _openWatchMap(context, loc),
                       ),
                     ],
                   ],

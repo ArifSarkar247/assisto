@@ -255,11 +255,116 @@ class _WatchmanAlertsScreenState extends State<WatchmanAlertsScreen> {
               onPrimary: widget.owner ? widget.onSetup : null,
               steps: widget.owner ? [t.cvvAlertsStep1, t.cvvAlertsStep2, t.cvvAlertsStep3] : const [],
             ),
+          // design2-1215: how many are new vs already checked, at a glance
+          if (_events.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                  t.wmAlertsSummary(wmDigits(lang, _events.where(_isNew).length),
+                      wmDigits(lang, _events.where((e) => !_isNew(e)).length)),
+                  key: const ValueKey('wm-alerts-summary'),
+                  style: Theme.of(context).textTheme.titleSmall),
+            ),
           for (final e in _events) _alertCard(t, lang, e),
         ]),
       );
     }
-    return Scaffold(appBar: AppBar(title: Text(t.wmAlerts)), body: body);
+    // design2-1215: 999 is ONE clear emergency action pinned under the
+    // list (every state — loading, error, empty, alerts) instead of the same
+    // red button repeated on every card. Still one tap + a confirm.
+    return Scaffold(
+      appBar: AppBar(title: Text(t.wmAlerts)),
+      body: body,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.sm),
+          child: DsButton.danger(
+            key: const ValueKey('wm-alerts-999'),
+            expand: true,
+            icon: Icons.local_police_rounded,
+            label: t.cx999,
+            onPressed: _call999,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// design2-1215: a new alert = still open and not answered yet.
+  static bool _isNew(Map<String, dynamic> e) =>
+      (e['status'] ?? 'open') == 'open' && e['verdict'] == null;
+
+  /// design2-1215: tap the thumbnail -> the full photo (pinch to zoom).
+  void _openPhoto(Map<String, dynamic> e) {
+    final t = AppLocalizations.of(context);
+    final snap = (e['snapshot_url'] ?? '').toString();
+    if (snap.isEmpty) return;
+    Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => Scaffold(
+              key: const ValueKey('wm-photo-full'),
+              appBar: AppBar(title: Text(t.wmSnapshotLabel)),
+              body: Center(
+                child: InteractiveViewer(
+                  maxScale: 5,
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: AlertSnapshot(
+                        url: snap, previewUrl: (e['snapshot_preview_url'] ?? '').toString()),
+                  ),
+                ),
+              ),
+            )));
+  }
+
+  Widget _thumb(AppLocalizations t, Map<String, dynamic> e, {required bool wide}) {
+    final id = (e['id'] as num).toInt();
+    final snap = (e['snapshot_url'] ?? '').toString();
+    final tk = DsTokens.of(context);
+    final Widget inner = snap.isEmpty
+        ? Container(
+            key: ValueKey('wm-thumb-none-$id'),
+            color: tk.cardHighest,
+            alignment: Alignment.center,
+            child: Icon(Icons.no_photography_outlined, color: tk.muted),
+          )
+        : Stack(fit: StackFit.expand, children: [
+            AlertSnapshot(
+                key: ValueKey('wm-snap-$id'),
+                url: snap,
+                compact: !wide,
+                // cctv-preview: the <= 20 KB photo first on a slow network
+                previewUrl: (e['snapshot_preview_url'] ?? '').toString()),
+            Positioned(
+              right: 4,
+              bottom: 4,
+              child: ExcludeSemantics(
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                      color: tk.card.withValues(alpha: 0.85),
+                      borderRadius: BorderRadius.circular(4.0)),
+                  child: Icon(Icons.zoom_out_map_rounded, size: 16, color: tk.text),
+                ),
+              ),
+            ),
+          ]);
+    final box = ClipRRect(
+      borderRadius: BorderRadius.circular(wide ? 0 : DsRadius.small),
+      child: wide
+          ? AspectRatio(aspectRatio: 16 / 9, child: inner)
+          : SizedBox(width: 112, height: 84, child: inner),
+    );
+    if (snap.isEmpty) return box;
+    return Semantics(
+      button: true,
+      label: t.wmPhotoOpen,
+      child: InkWell(
+        key: ValueKey('wm-thumb-$id'),
+        onTap: () => _openPhoto(e),
+        child: box,
+      ),
+    );
   }
 
   String _aiText(Map<String, dynamic> e) => (wmMap(e['ai_check'])['text'] ?? '').toString();
@@ -322,46 +427,69 @@ class _WatchmanAlertsScreenState extends State<WatchmanAlertsScreen> {
     final cash = e['cash'] == true;
     final clip = wmMap(e['clip']);
     final clipSt = (clip['status'] ?? '').toString();
+    final isNew = _isNew(e);
+    final tk = DsTokens.of(context);
+    // design2-1215: at very large text the photo goes on top (full width)
+    // so the title keeps the whole card width; otherwise a thumbnail beside
+    // the title keeps the card light.
+    final wide = MediaQuery.textScalerOf(context).scale(10) >= 16;
+    final head = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        if (isNew)
+          WmPill(
+              key: ValueKey('wm-alert-new-$id'),
+              label: t.wmAlertNew,
+              icon: Icons.fiber_new_rounded,
+              color: tk.primary),
+        WmPill(
+            label: e['nosale'] == true
+                ? t.cxNoSalePill
+                : (cash ? t.cgPossibleCashRemoval : t.wmSuspiciousLabel),
+            icon: cash ? Icons.point_of_sale_rounded : Icons.visibility_rounded,
+            color: wmWarn()),
+        if (e['away'] == true)
+          WmPill(label: t.cgAwayPill, icon: Icons.directions_walk_rounded, color: wmBad()),
+      ]),
+      const SizedBox(height: 6),
+      Text(wmEventWhatOf(t, e),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: isNew ? FontWeight.w700 : FontWeight.w500)),
+      const SizedBox(height: 2),
+      Text(
+          [
+            if ((e['camera_name'] ?? '').toString().isNotEmpty) e['camera_name'].toString(),
+            when,
+          ].join(' · '),
+          style: Theme.of(context).textTheme.bodySmall),
+    ]);
     return Card(
+      key: ValueKey('wm-alert-card-$id'),
       margin: const EdgeInsets.only(top: 12),
       clipBehavior: Clip.antiAlias,
+      // design2-1215: a new alert has a coloured edge; a checked one is plain
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          side: isNew
+              ? BorderSide(color: tk.primary, width: 2)
+              : BorderSide(color: tk.border)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (snap.isNotEmpty)
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            // flag-cctv-e2e: loading / slow 2G / retry / really-gone states
-            child: AlertSnapshot(
-                key: ValueKey('wm-snap-$id'),
-                url: snap,
-                // cctv-preview: the <= 20 KB photo first on a slow network
-                previewUrl: (e['snapshot_preview_url'] ?? '').toString()),
-          ),
+        if (wide) _thumb(t, e, wide: true),
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              WmPill(
-                  label: e['nosale'] == true
-                      ? t.cxNoSalePill
-                      : (cash ? t.cgPossibleCashRemoval : t.wmSuspiciousLabel),
-                  icon: cash ? Icons.point_of_sale_rounded : Icons.visibility_rounded,
-                  color: wmWarn()),
-              if (e['away'] == true)
-                WmPill(label: t.cgAwayPill, icon: Icons.directions_walk_rounded, color: wmBad()),
-            ]),
-            const SizedBox(height: 8),
-            Text(wmEventWhatOf(t, e),
-                style: Theme.of(context).textTheme.titleMedium),
+            if (wide)
+              head
+            else
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _thumb(t, e, wide: false),
+                const SizedBox(width: 12),
+                Expanded(child: head),
+              ]),
             if (cash)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: 6),
                 child: Text(t.cgDecideHint, style: Theme.of(context).textTheme.bodySmall),
               ),
-            const SizedBox(height: 2),
-            Text([
-              if ((e['camera_name'] ?? '').toString().isNotEmpty) e['camera_name'].toString(),
-              when,
-            ].join(' · ')),
             const SizedBox(height: 2),
             // cctvdet: zone name / minutes, the photo described in words
             // (Claude's, or the plain template — labelled) and the accuracy
@@ -413,9 +541,10 @@ class _WatchmanAlertsScreenState extends State<WatchmanAlertsScreen> {
               ),
             if (widget.owner) ...[
               const SizedBox(height: 8),
-              // gap-cctv R1: the first moves on the card itself — Live and
-              // Call 999 — the rest (siren, own-voice warning, thana,
-              // evidence, wrong alert) one tap away in "More actions"
+              // gap-cctv R1: the first move on the card itself — Live — the
+              // rest (siren, own-voice warning, thana, evidence, wrong alert)
+              // one tap away in "More actions"; 999 is the one pinned button
+              // under the list (design2-1215)
               Wrap(spacing: 8, runSpacing: 8, children: [
                 if (e['live_path'] == 'webrtc' || e['live_path'] == 'vendor')
                   FilledButton.icon(
@@ -425,15 +554,6 @@ class _WatchmanAlertsScreenState extends State<WatchmanAlertsScreen> {
                     label: Text(t.cv3Live),
                     onPressed: () => _openLive(e),
                   ),
-                OutlinedButton.icon(
-                  key: ValueKey('wm-alert-999-$id'),
-                  style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(48, 48),
-                      foregroundColor: Theme.of(context).colorScheme.error),
-                  icon: const Icon(Icons.local_police_rounded),
-                  label: Text(t.cx999),
-                  onPressed: _call999,
-                ),
                 OutlinedButton.icon(
                   key: ValueKey('wm-alert-more-$id'),
                   style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),

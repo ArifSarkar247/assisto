@@ -381,6 +381,7 @@ import 'admobump_shots.dart'; // admobump
 import 'p1_bizagent_shots.dart'; // p1-bizagent
 import 'tl1_shots.dart'; // tl1 OEM background guide
 import 'cctv1_shots.dart'; // cctv1 Home & shop watchman
+import 'design2_shots.dart'; // design2-1215 alert thumbnails + lost-phone map
 import 'cctvdet_shots.dart'; // cctvdet CCTV zone detections
 import 'cctvalerts_shots.dart'; // cctvalerts W3 alert types
 import 'cctvaicheck_shots.dart'; // cctvaicheck W4 AI check of the alert photo
@@ -633,6 +634,7 @@ void galleryPrime(String name) {
     if (name.startsWith('md1_')) md1Prime(); // md1 E2E media gallery stubs
     if (fakeC3On) C3Fake.seedRealtime();
     admobumpPrime(name); // admobump: UMP state per shot
+    design2Prime(name); // design2-1215: fake alert photo + map tiles
     FcFake.scene = name.endsWith('_ok') ? 'ok' : name.endsWith('_sos') ? 'sos'
         : name.endsWith('_abroad') ? 'abroad' : 'mixed'; // fcscreen
 }
@@ -1403,6 +1405,7 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in admobumpShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     for (final e in tl1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // tl1
     for (final e in cctv1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // cctv1
+    for (final e in design2Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // design2-1215
     for (final e in cctvdetShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // cctvdet
     for (final e in cctvalertsShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // cctvalerts
     for (final e in cctvaicheckShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // cctvaicheck
@@ -1766,7 +1769,7 @@ Future<void> galleryPump(WidgetTester tester, String name, String lang,
   for (var i = 0; i < 4; i++) {
     await tester.pump(const Duration(milliseconds: 60));
   }
-  if (name.startsWith('ps_')) {
+  if (name.startsWith('ps_') || name.startsWith('d2p_')) {
     // order5: media bubbles add their Image.file after the first frames —
     // decode those too so the store shot shows the real photo.
     for (var pass = 0; pass < 6; pass++) {
