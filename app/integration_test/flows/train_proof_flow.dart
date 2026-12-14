@@ -53,6 +53,7 @@ String _date = '';
 Map<String, dynamic> _g = const {};
 final List<String> _tokens = [];
 Map<String, dynamic>? _offStation; // tp6: the station reported while offline
+String? _offDate; // tp6: the service date of that offline page
 
 // ---------------------------------------------------------------- helpers
 ApiClient _api(RFlow f) {
@@ -528,6 +529,9 @@ void registerTrainProofFlows() {
             ? st[ni]
             : st.firstWhere((s) => nameOf(s).evaluate().isNotEmpty, orElse: () => const <String, dynamic>{});
         if (pick.isEmpty) throw TestFailure('no station on the offline page');
+        // the service date THIS page reports for (the list's day chip; it can
+        // differ from the CI clock's _date — run 49411622877)
+        _offDate = f.tester.widget<TrainLiveScreen>(find.byType(TrainLiveScreen).first).date;
         _offStation = pick;
         await f.scrollTo(nameOf(pick));
         await f.tap(nameOf(pick).first, settleSeconds: 2);
@@ -537,7 +541,7 @@ void registerTrainProofFlows() {
         await f.waitFor(_k('tr2_outbox'), seconds: 10, what: 'the waiting count on the page');
         if (TrainOutbox.I.value < 1) throw TestFailure('outbox empty after an offline report');
         await _shots(f, 'offline_report_queued');
-        f.note('offline report kept: station ${pick['id']} (${pick['en']}), outbox ${TrainOutbox.I.value}');
+        f.note('offline report kept: station ${pick['id']} (${pick['en']}), date $_offDate (clock $_date), outbox ${TrainOutbox.I.value}');
       });
     } finally {
       await _airplane(f, false);
@@ -566,7 +570,7 @@ void registerTrainProofFlows() {
       // report (sent on reconnect) is on the server
       final r3 = await _rider(f, 2);
       final a = await f.net(() => r3.postJson('/train/$_no/checkin',
-          {'date': _date, 'station_id': s['id'], 'kind': 'left'}));
+          {'date': _offDate ?? _date, 'station_id': s['id'], 'kind': 'left'}));
       expect(a['status'], 'accepted', reason: 'the offline report never reached the server: $a');
       f.note('network back -> online page + outbox sent in ${secs}s (no tap); 2nd report -> ${a['status']}');
     });
