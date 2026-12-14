@@ -111,7 +111,9 @@ class _ServiceSectionsScreenState extends State<ServiceSectionsScreen> {
                 fontWeight: FontWeight.w700,
                 color: s.urgent ? scheme.onErrorContainer : null)),
         subtitle: Text(s.subtitle,
-            style: s.urgent ? TextStyle(color: scheme.onErrorContainer) : null),
+            style: s.urgent
+                ? Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onErrorContainer)
+                : null),
         trailing: Icon(Icons.chevron_right_rounded,
             color: s.urgent ? scheme.onErrorContainer : null),
         onTap: () => _go(s),
