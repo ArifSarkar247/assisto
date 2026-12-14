@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'space_link.dart'; // cm-invite-count: community / channel referrer
+
 /// invite-join — where an invite code comes from, and the one place that
 /// remembers it until the person has joined.
 ///
@@ -183,6 +185,12 @@ class PendingInvite {
       }
       if (parts.referral != null && referral == null) {
         await setReferral(parts.referral!);
+      }
+      // cm-invite-count: "cm=<code>" / "ch=<handle>&k=<code>" (a community /
+      // channel link opened without the app) -> opened after sign-in.
+      final space = SpaceLink.fromReferrer(raw);
+      if (space != null && SpaceLink.pending == null) {
+        SpaceLink.pending = space;
       }
       return parts.circle;
     } catch (_) {

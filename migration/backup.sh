@@ -73,7 +73,7 @@ done
 {
   echo "created=$TS"
   echo "db_name=$DB_NAME"
-  echo "migration_head=$(ls "$ASSISTO"/backend/core/migrations/ | grep -E '^00' | tail -1)"
+  echo "migration_head=$(ls "$ASSISTO"/backend/core/migrations/ | grep -E '^[0-9]{4}_' | sort | tail -1)"
   echo "git_head=$(git -C "$ASSISTO" rev-parse --short HEAD 2>/dev/null || echo n/a)"
 } > "$STAGE/MANIFEST.txt"
 
@@ -110,5 +110,10 @@ if [ -r "$OFFSITE_ENV" ] && command -v rclone >/dev/null; then
   fi
 else
   echo "OFFSITE: not configured — this backup exists ONLY on this server (see owner_actions/OWNER_UNLOCK_LIST.md)"
+  # offsite (owner 14 Dec): off-site copies are required now. Missing keys
+  # (or rclone) is a FAILURE (exit 3) so ops_watch alerts the owner; the
+  # local bundle above is still kept.
+  echo "Keep this file AND the passphrase safe. restore.sh needs both."
+  exit 3
 fi
 echo "Keep this file AND the passphrase safe. restore.sh needs both."

@@ -13,6 +13,7 @@ import android.media.RingtoneManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
 import org.json.JSONObject
@@ -159,6 +160,13 @@ object RemoteCommands {
         }
     }
 
+    /** antitheft-e2e: is the "This phone is lost" notification up? (API 23+) */
+    fun lostMessageShowing(ctx: Context): Boolean = try {
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+            nm?.activeNotifications?.any { it.id == LOST_NOTIF_ID } == true
+    } catch (_: Throwable) { false }
+
     fun clearLostMessage(ctx: Context) {
         try {
             (ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)
@@ -204,6 +212,9 @@ object RemoteAlarm {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build())
                 mp.setDataSource(c, uri)
+                // antitheft-nine: keep ringing on a sleeping, screen-off phone
+                // (the player holds its own wake lock while it plays)
+                try { mp.setWakeMode(c, PowerManager.PARTIAL_WAKE_LOCK) } catch (_: Throwable) {}
                 mp.isLooping = true
                 mp.prepare()
                 mp.start()

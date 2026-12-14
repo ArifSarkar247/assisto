@@ -8,7 +8,9 @@ import '../audio/webrtc_audio_fallback.dart';
 import 'call_controller.dart';
 import 'call_log.dart';
 import 'call_net_policy.dart';
+import 'call_video_profile.dart'; // calls-quality
 import 'call_video.dart';
+import 'media_ext.dart'; // circle-screenshare
 
 /// gatefix: the SDP rule for an offer. A VIDEO call's offer must carry a
 /// video m-line even when this phone has no camera track (busy / failed /
@@ -40,7 +42,10 @@ class WebRtcCallMedia
         CallMedia,
         CallVideoSurface,
         AdaptiveCallMedia,
-        VideoSizeSource {
+        VideoSizeSource,
+        // circle-screenshare
+        ScreenShareMedia,
+        ScreenShareSurface {
   WebRtcCallMedia({this.cameraBlocked = false, this.facing = 'user'});
 
   /// gatefix: behave as if the camera cannot open (busy / failed HAL) —
@@ -56,13 +61,28 @@ class WebRtcCallMedia
   /// with two emulated cameras can run a video call with both cameras on).
   final String facing;
 
-  Map<String, dynamic> get _videoConstraints =>
-      {..._videoConstraintsBase, 'facingMode': facing};
+  Map<String, dynamic> get _videoConstraints => {
+        ..._videoConstraintsBase,
+        // calls-quality: 720p on a capable phone, else 480p (decided once)
+        ...CallVideoProfile.constraintsFor(capture),
+        'facingMode': facing,
+      };
+
+  /// calls-quality: this call's camera size (the first decision sticks for
+  /// the whole call — the controller's resolution ladder uses the same one).
+  VideoCapture get capture => _capture ??= CallVideoProfile.capture;
+  VideoCapture? _capture;
 
   RTCPeerConnection? _pc;
   RTCRtpSender? _audioSender;
   MediaPlan? _plan;
   List<Map<String, dynamic>> _iceServers = const [];
+
+  /// calls-quality (two-emulator TURN proof): 'relay' makes every NEW peer
+  /// gather TURN relay candidates only, so the call must go through the TURN
+  /// server. Tests only; null (the app) = normal ICE (host, srflx, relay).
+  @visibleForTesting
+  static String? debugIcePolicy;
   MediaStream? _local;
   final RTCVideoRenderer localRenderer = RTCVideoRenderer();
   final RTCVideoRenderer remoteRenderer = RTCVideoRenderer();
@@ -163,11 +183,16 @@ class WebRtcCallMedia
     'autoGainControl': true,
   };
 
+  // calls-camfast: PLAIN numbers. flutter_webrtc 1.6 on Android reads an
+  // {'ideal': n} map from the wrong level (GetUserMediaImpl.getConstrainInt
+  // checks "ideal" on the OUTER map), so every call opened the camera at its
+  // 1280x720@30 default (calls2emu run 44216427178: "Target: 1280x720@30")
+  // — a slow first keyframe and needless CPU on a low-end phone.
   static const Map<String, dynamic> _videoConstraintsBase = {
     'facingMode': 'user',
-    'width': {'ideal': 640},
-    'height': {'ideal': 480},
-    'frameRate': {'ideal': 24},
+    'width': 640,
+    'height': 480,
+    'frameRate': 24,
   };
 
   static MediaOpenException _openError(Object e) {
@@ -192,6 +217,16 @@ class WebRtcCallMedia
   bool _videoCall = false;
   bool _recvVideoAdded = false;
 
+  /// calls-camfast: [_videoSender] sits on a video m-line that is ALREADY
+  /// negotiated as send-capable (a camera-less VIDEO call keeps a sendrecv
+  /// m-line with no track). Turning the camera on is then a replaceTrack —
+  /// no renegotiation round trips (calls2emu run 44216427178: those took
+  /// ~4.3 s of the 6-9.6 s before the other phone saw the picture).
+  bool _sendSlot = false;
+
+  @override
+  bool videoSendReady = false;
+
   @override
   Future<void> startVideo() async {
     final pc = _peer;
@@ -214,7 +249,16 @@ class WebRtcCallMedia
     final track = tracks.first;
     _videoTrack = track;
     final sender = _videoSender;
-    if (sender != null) {
+    videoSendReady = sender != null && _sendSlot;
+    if (_screenTrack != null && sender != null) {
+      // circle-screenshare: the screen stays on the sender; the camera is
+      // put back by stopScreenShare
+    } else if (sender != null) {
+      // calls-quality: the size / bitrate caps BEFORE the first frame — a
+      // 720p first keyframe at full size on a low estimate took 3.4 s to the
+      // other phone (calls2emu 44261908414 18w_b b_on)
+      final plan = _plan;
+      if (plan != null) await _capVideo(plan);
       // used before (video -> voice -> video): same m-line, same stream id
       await sender.replaceTrack(track);
     } else {
@@ -225,6 +269,7 @@ class WebRtcCallMedia
       _videoSender = local != null
           ? await pc.addTrack(track, local)
           : await pc.addTrack(track, cam);
+      videoSendReady = false; // a NEW sender: the caller must re-offer
     }
     cameraUnavailable = false;
     if (_renderersReady) localRenderer.srcObject = cam;
@@ -235,7 +280,8 @@ class WebRtcCallMedia
   @override
   Future<void> stopVideo() async {
     try {
-      await _videoSender?.replaceTrack(null);
+      // circle-screenshare: never blank a shared screen from here
+      if (_screenTrack == null) await _videoSender?.replaceTrack(null);
     } catch (e) {
       callLog('webrtc_media#8', e);
     }
@@ -277,8 +323,16 @@ class WebRtcCallMedia
   @override
   Future<void> setAudioRoute(AudioRoute r) => _audio.select(r);
 
+  /// calls-quality: starts with the route in use NOW — the controller
+  /// listens only after open(), when the first route was already chosen
+  /// (calls2emu 44261908414: the screen said "earpiece", Android played on
+  /// the speaker).
   @override
-  Stream<AudioRoute> get routeChanges => _audio.routeChanges;
+  Stream<AudioRoute> get routeChanges async* {
+    final now = _audio.active;
+    if (now != null) yield now;
+    yield* _audio.routeChanges;
+  }
 
   @override
   Future<void> setVideoMode(bool on) => _audio.setVideo(on);
@@ -295,6 +349,7 @@ class WebRtcCallMedia
       // setLocalDescription, which is early enough (the offer is pre-sent
       // while it rings).
       'iceCandidatePoolSize': 0,
+      if (debugIcePolicy != null) 'iceTransportPolicy': debugIcePolicy, // calls-quality
     });
     _pc = pc;
     final local = _local;
@@ -368,24 +423,46 @@ class WebRtcCallMedia
     // m-line — only MID 0 (audio) was negotiated and the other person's
     // camera never reached the caller. A receive-only video transceiver
     // gives the answerer's camera its m-line (startVideo's addTrack reuses it).
+    // calls-camfast: the m-line is SEND-capable (sendrecv, no track yet,
+    // tagged with the audio stream id): a camera turned on later goes out
+    // with replaceTrack, no renegotiation. Nothing is sent until then.
     if (offerNeedsRecvOnlyVideo(
         videoCall: _videoCall,
         hasLocalVideo: _videoSender != null,
         alreadyAdded: _recvVideoAdded)) {
       try {
-        await _peer.addTransceiver(
+        final local = _local;
+        final t = await _peer.addTransceiver(
           kind: RTCRtpMediaType.RTCRtpMediaTypeVideo,
-          init: RTCRtpTransceiverInit(direction: TransceiverDirection.RecvOnly),
+          init: RTCRtpTransceiverInit(
+              direction: TransceiverDirection.SendRecv,
+              streams: local != null ? [local] : null),
         );
         _recvVideoAdded = true;
+        _videoSender = t.sender;
+        _sendSlot = true;
       } catch (e) {
         callLog('webrtc_media#16', e);
+      }
+    }
+    // calls-quality (calls2emu 44272508208, Wi-Fi -> mobile data): the
+    // top-level 'iceRestart' was IGNORED by flutter_webrtc on Android (it
+    // parses only mandatory / optional) — every "ICE restart" re-sent the old
+    // ICE credentials (ufrag unchanged), no new candidates were gathered, and
+    // the relay fallback then cut the only working path: call lost. Now the
+    // standard restartIce() + the legacy mandatory IceRestart constraint.
+    if (iceRestart) {
+      try {
+        await _peer.restartIce();
+      } catch (e) {
+        callLog('webrtc_media#17', e);
       }
     }
     final offer = await _peer.createOffer({
       'offerToReceiveAudio': true,
       'offerToReceiveVideo': true,
       if (iceRestart) 'iceRestart': true,
+      if (iceRestart) 'mandatory': {'IceRestart': 'true'},
     });
     final tuned = _tuned(offer);
     await _peer.setLocalDescription(tuned);
@@ -430,6 +507,9 @@ class WebRtcCallMedia
 
   Future<void> _capVideo(MediaPlan plan) async {
     final v = _videoSender;
+    if (v != null && _screenTrack != null) {
+      return _capScreen(v, plan); // circle-screenshare
+    }
     if (v == null || _videoTrack == null) return;
     try {
       await v.setParameters(RTCRtpParameters(
@@ -471,9 +551,31 @@ class WebRtcCallMedia
   Future<Map<String, dynamic>> acceptOffer(Map<String, dynamic> offer) async {
     await _peer.setRemoteDescription(RTCSessionDescription(
         offer['sdp'] as String?, offer['type'] as String?));
+    if (_videoCall && _videoSender == null) await _keepVideoSendSlot();
     final ans = _tuned(await _peer.createAnswer({}));
     await _peer.setLocalDescription(ans);
     return {'type': ans.type, 'sdp': ans.sdp};
+  }
+
+  /// calls-camfast: a VIDEO call answered WITHOUT a camera (busy / refused /
+  /// unavailable) answers its video m-line sendrecv (no track yet, the audio
+  /// stream id) instead of recvonly, so the camera turned on later is a
+  /// replaceTrack — no reneg_request -> offer -> answer (3 signalling hops).
+  Future<void> _keepVideoSendSlot() async {
+    try {
+      for (final t in await _peer.getTransceivers()) {
+        if (t.receiver.track?.kind != 'video') continue;
+        if (t.sender.track != null) return;
+        await t.setDirection(TransceiverDirection.SendRecv);
+        final local = _local;
+        if (local != null) await t.sender.setStreams([local]);
+        _videoSender = t.sender;
+        _sendSlot = true;
+        return;
+      }
+    } catch (e) {
+      callLog('webrtc_media#30', e); // fall back to the renegotiation path
+    }
   }
 
   @override
@@ -681,10 +783,112 @@ class WebRtcCallMedia
     return out;
   }
 
+  /// calls-quality: ONE read-only snapshot of what a viewer sees and hears —
+  /// the ICE pair in use (relay or direct, Wi-Fi or cellular, RTT, available
+  /// bitrate), inbound video (frames decoded, libwebrtc freeze counters,
+  /// size, fps, loss), inbound audio (packets, loss, concealment), outbound
+  /// video (frames, size, fps, why the quality is limited). Never changes
+  /// any state (stats() keeps its own loss counters). Never called by the app.
+  @visibleForTesting
+  Future<Map<String, dynamic>> debugQuality() async {
+    final pc = _pc;
+    if (pc == null) return {'pc': null};
+    final reports = await pc.getStats();
+    final byId = <String, Map<dynamic, dynamic>>{for (final r in reports) r.id: r.values};
+    String? sel;
+    for (final r in reports) {
+      if (r.type == 'transport' && r.values['selectedCandidatePairId'] != null) {
+        sel = '${r.values['selectedCandidatePairId']}';
+      }
+    }
+    num n(Object? v) => v is num ? v : 0;
+    Map<String, dynamic> cand(Object? id) {
+      final c = byId['$id'];
+      if (c == null) return const {};
+      return {
+        'type': c['candidateType'],
+        'protocol': c['protocol'],
+        'relayProtocol': c['relayProtocol'],
+        'networkType': c['networkType'],
+        'address': c['address'] ?? c['ip'],
+        'port': c['port'],
+      };
+    }
+    final out = <String, dynamic>{
+      't_ms': DateTime.now().millisecondsSinceEpoch,
+      'capture': capture.name,
+      if (_plan != null) 'plan': '$_plan',
+    };
+    var vinFrames = 0, vinFreezes = 0, vinLost = 0, vinRecv = 0;
+    var vinFreezeS = 0.0;
+    var ainPk = 0, ainLost = 0, aoutPk = 0, voutFrames = 0;
+    var ainConcealed = 0, ainSamples = 0;
+    for (final r in reports) {
+      final v = r.values;
+      final kind = v['kind'] ?? v['mediaType'];
+      if (r.type == 'candidate-pair') {
+        final isSel = sel != null
+            ? r.id == sel
+            : (v['nominated'] == true && v['state'] == 'succeeded');
+        if (!isSel) continue;
+        final rtt = v['currentRoundTripTime'];
+        final ab = v['availableOutgoingBitrate'];
+        out['pair'] = {
+          'state': v['state'],
+          'rtt_ms': rtt is num ? (rtt * 1000).round() : null,
+          'avail_kbps': ab is num ? (ab / 1000).round() : null,
+          'local': cand(v['localCandidateId']),
+          'remote': cand(v['remoteCandidateId']),
+        };
+      } else if (r.type == 'inbound-rtp' && kind == 'video') {
+        vinFrames += n(v['framesDecoded']).toInt();
+        vinFreezes += n(v['freezeCount']).toInt();
+        vinFreezeS += n(v['totalFreezesDuration']).toDouble();
+        vinLost += n(v['packetsLost']).toInt();
+        vinRecv += n(v['packetsReceived']).toInt();
+        if (v['frameWidth'] != null) out['vin_w'] = v['frameWidth'];
+        if (v['frameHeight'] != null) out['vin_h'] = v['frameHeight'];
+        if (v['framesPerSecond'] != null) out['vin_fps'] = v['framesPerSecond'];
+      } else if (r.type == 'inbound-rtp' && kind == 'audio') {
+        ainPk += n(v['packetsReceived']).toInt();
+        ainLost += n(v['packetsLost']).toInt();
+        ainConcealed += n(v['concealedSamples']).toInt();
+        ainSamples += n(v['totalSamplesReceived']).toInt();
+        if (v['jitter'] is num) out['a_jitter_ms'] = ((v['jitter'] as num) * 1000).round();
+      } else if (r.type == 'outbound-rtp' && kind == 'video') {
+        voutFrames += n(v['framesEncoded']).toInt();
+        if (v['frameWidth'] != null) out['vout_w'] = v['frameWidth'];
+        if (v['frameHeight'] != null) out['vout_h'] = v['frameHeight'];
+        if (v['framesPerSecond'] != null) out['vout_fps'] = v['framesPerSecond'];
+        if (v['qualityLimitationReason'] != null) out['vout_limit'] = v['qualityLimitationReason'];
+        if (v['targetBitrate'] is num) out['vout_target_kbps'] = ((v['targetBitrate'] as num) / 1000).round();
+      } else if (r.type == 'outbound-rtp' && kind == 'audio') {
+        aoutPk += n(v['packetsSent']).toInt();
+      } else if (r.type == 'media-source' && kind == 'video') {
+        // what the CAMERA delivers (before any encoder scaling)
+        if (v['width'] != null) out['src_w'] = v['width'];
+        if (v['height'] != null) out['src_h'] = v['height'];
+        if (v['framesPerSecond'] != null) out['src_fps'] = v['framesPerSecond'];
+      }
+    }
+    out.addAll({
+      'vin_frames': vinFrames, 'vin_freezes': vinFreezes,
+      'vin_freeze_ms': (vinFreezeS * 1000).round(),
+      'vin_lost': vinLost, 'vin_recv': vinRecv,
+      'ain_packets': ainPk, 'ain_lost': ainLost,
+      'ain_concealed': ainConcealed, 'ain_samples': ainSamples,
+      'aout_packets': aoutPk, 'vout_frames': voutFrames,
+    });
+    return out;
+  }
+
   @override
   Future<void> dispose() async {
+    await _releaseScreen(); // circle-screenshare
     await _releaseCamera();
     _videoSender = null;
+    _sendSlot = false;
+    videoSendReady = false;
     _audioSender = null;
     _recvVideoAdded = false;
     try {
@@ -721,6 +925,149 @@ class WebRtcCallMedia
       callLog('webrtc_media#6', e);
     }
   }
+
+  // ------------------------------------------- circle-screenshare (1:1)
+  // Contract agreed with gatefix (17 Nov): a video sender exists ->
+  // replaceTrack (no renegotiation); no sender (camera never opened) ->
+  // addTrack exactly like startVideo (reuses the recv-only video
+  // transceiver) and the controller renegotiates. createOffer / acceptOffer
+  // / createPeer / onTrack are not touched here.
+  MediaStream? _screen;
+  MediaStreamTrack? _screenTrack;
+
+  @override
+  bool get screenSharing => _screenTrack != null;
+
+  @override
+  Future<bool> startScreenShare(
+      {required Future<bool> Function() beforeCapture}) async {
+    if (_screenTrack != null) return false;
+    final pc = _peer;
+    bool consent;
+    try {
+      // the SYSTEM MediaProjection dialog, every time (Android 14 tokens are
+      // single-use; flutter_webrtc keeps the result for getDisplayMedia)
+      // (no activity / a refused fragment never answers: give up after 2
+      // minutes instead of a "Starting…" that never ends)
+      consent = await Helper.requestCapturePermission()
+          .timeout(const Duration(minutes: 2));
+    } on TimeoutException {
+      throw const ScreenShareFailed('consent:timeout');
+    } catch (e) {
+      final m = '$e'.toLowerCase();
+      if (m.contains('permission') || m.contains('denied')) {
+        throw const ScreenShareDenied();
+      }
+      throw ScreenShareFailed('consent:$e');
+    }
+    if (!consent) throw const ScreenShareDenied();
+    // Android 14+: the mediaProjection foreground service must run NOW —
+    // after consent, before getMediaProjection (inside getDisplayMedia).
+    if (!await beforeCapture()) throw const ScreenShareFailed('service');
+    MediaStream s;
+    try {
+      s = await navigator.mediaDevices
+          .getDisplayMedia({'video': true, 'audio': false});
+    } catch (e) {
+      final m = '$e'.toLowerCase();
+      if (m.contains('permission') || m.contains('revoked')) {
+        throw const ScreenShareDenied();
+      }
+      throw ScreenShareFailed('capture:$e');
+    }
+    final tracks = s.getVideoTracks();
+    if (tracks.isEmpty) {
+      await s.dispose();
+      throw const ScreenShareFailed('no screen track');
+    }
+    final track = tracks.first;
+    _screen = s;
+    _screenTrack = track;
+    var added = false;
+    try {
+      final sender = _videoSender;
+      if (sender != null) {
+        await sender.replaceTrack(track);
+      } else {
+        // the audio stream id: the other phone's onTrack joins it to the
+        // same remote stream (its renderer shows it)
+        final local = _local;
+        _videoSender = local != null
+            ? await pc.addTrack(track, local)
+            : await pc.addTrack(track, s);
+        added = true;
+      }
+    } catch (e) {
+      await _releaseScreen();
+      throw ScreenShareFailed('send:$e');
+    }
+    final plan = _plan;
+    if (plan != null && !added) await _capScreen(_videoSender!, plan);
+    return added;
+  }
+
+  @override
+  Future<void> stopScreenShare() async {
+    if (_screenTrack == null) return;
+    final sender = _videoSender;
+    final cam = _videoTrack;
+    _screenTrack = null; // startVideo / stopVideo / _capVideo: camera again
+    try {
+      await sender?.replaceTrack(cam);
+    } catch (e) {
+      callLog('webrtc_media#ss1', e);
+    }
+    final plan = _plan;
+    if (plan != null) await _capVideo(plan);
+    await _releaseScreen();
+  }
+
+  Future<void> _releaseScreen() async {
+    final s = _screen;
+    final t = _screenTrack;
+    _screen = null;
+    _screenTrack = null;
+    try {
+      await t?.stop();
+      for (final x in s?.getTracks() ?? const <MediaStreamTrack>[]) {
+        if (!identical(x, t)) await x.stop();
+      }
+      await s?.dispose();
+    } catch (e) {
+      callLog('webrtc_media#ss2', e);
+    }
+  }
+
+  /// Screen caps on the video sender (half resolution, 10 fps, 1 Mbit/s;
+  /// low-data: a third, 5 fps, 450 kbit/s; never above the network plan).
+  /// Applied again after every renegotiation by applyPlan.
+  Future<void> _capScreen(RTCRtpSender v, MediaPlan plan) async {
+    final caps = ScreenShareCaps.forPlan(
+        lowData: plan.opusPtimeMs != null,
+        planMaxBps: plan.videoMaxBps,
+        planMaxFps: plan.videoMaxFps,
+        planScale: plan.videoScaleDown);
+    try {
+      await v.setParameters(RTCRtpParameters(
+          // text stays sharp: lower the frame rate first, not the resolution
+          degradationPreference: RTCDegradationPreference.MAINTAIN_RESOLUTION,
+          encodings: [
+            RTCRtpEncoding(
+                active: plan.videoActive,
+                maxBitrate: caps.maxBitrate,
+                maxFramerate: caps.maxFramerate,
+                scaleResolutionDownBy: caps.scaleDown)
+          ]));
+    } catch (e) {
+      callLog('webrtc_media#ss3', e);
+    }
+  }
+
+  @override
+  Widget remoteScreenView() => _renderersReady
+      ? RTCVideoView(remoteRenderer,
+          objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitContain)
+      : const SizedBox.shrink();
 }
 
 /// Factory used through the deferred import.

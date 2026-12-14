@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// channels (2 Nov) — shared CHANNEL / COMMUNITY links.
 ///
@@ -74,8 +77,79 @@ class SpaceLink {
       (name.contains('/ch/') || name.contains('/cm/')) &&
       parse(name) != null;
 
-  /// A link that arrived signed out (opened after sign-in by the root).
-  static SpaceLink? pending;
+  /// The link as an app path: "/cm/<code>" or "/ch/<handle>[?k=<code>]".
+  String get path => isChannel
+      ? '/ch/$handle${code.isEmpty ? '' : '?k=$code'}'
+      : '/cm/$code';
+
+  /// cm-invite-count: a Play install-referrer string -> [SpaceLink].
+  /// The web pages /cm/<code> and /ch/<handle>?k= send people to Google Play
+  /// with `referrer=cm=<code>` / `referrer=ch=<handle>&k=<code>`, so a FRESH
+  /// install still opens the community / channel after sign-in.
+  static SpaceLink? fromReferrer(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    Map<String, String> q;
+    try {
+      q = Uri.splitQueryString(raw);
+    } catch (_) {
+      return null;
+    }
+    final cm = q['cm'];
+    if (cm != null && cm.isNotEmpty) return parse('/cm/$cm');
+    final ch = q['ch'];
+    if (ch != null && ch.isNotEmpty) {
+      final k = q['k'] ?? '';
+      return parse(k.isEmpty ? '/ch/$ch' : '/ch/$ch?k=$k');
+    }
+    return null;
+  }
+
+  static const _kPending = 'sl_pending_path';
+  static const _kPendingAt = 'sl_pending_at';
+  static const pendingTtl = Duration(days: 7);
+
+  static SpaceLink? _pending;
+
+  /// A link that arrived signed out (opened after sign-in / onboarding by the
+  /// root). Persisted (7 days) so closing the app between install / link and
+  /// sign-in doesn't lose it; setting null forgets it.
+  static SpaceLink? get pending => _pending;
+  static set pending(SpaceLink? l) {
+    _pending = l;
+    unawaited(_save(l));
+  }
+
+  static Future<void> _save(SpaceLink? l) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (l == null) {
+        await p.remove(_kPending);
+        await p.remove(_kPendingAt);
+      } else {
+        await p.setString(_kPending, l.path);
+        await p.setInt(_kPendingAt, DateTime.now().millisecondsSinceEpoch);
+      }
+    } catch (_) {} // best-effort: prefs only; memory copy still works
+  }
+
+  /// Startup: bring back a link saved by an earlier launch (fast prefs read).
+  static Future<void> restore() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final raw = p.getString(_kPending);
+      if (raw == null) return;
+      final at = p.getInt(_kPendingAt) ?? 0;
+      final age =
+          DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(at));
+      final l = parse(raw);
+      if (l != null && age < pendingTtl) {
+        _pending ??= l;
+      } else {
+        await p.remove(_kPending);
+        await p.remove(_kPendingAt);
+      }
+    } catch (_) {} // best-effort: prefs only; memory copy still works
+  }
 
   static bool _coldDone = false;
 
@@ -106,4 +180,7 @@ class SpaceLink {
 
   @visibleForTesting
   static void resetColdStart() => _coldDone = false;
+
+  @visibleForTesting
+  static void resetPendingForTest() => _pending = null;
 }

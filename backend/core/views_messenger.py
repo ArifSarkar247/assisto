@@ -161,7 +161,7 @@ class ContactHashingContractView(APIView):
     def get(self, request):
         from .phone import HASH_HEX_LEN, SALT_VERSION, allow_unverified_matching
         base = getattr(settings, "APP_DEEP_LINK_BASE_HTTPS",
-                       "https://assisto.asalify.com")
+                       "https://lifeassisto.com")
         c = mc.hashing_contract(base)
         c.update({
             "salt": _match_salt(),
@@ -632,15 +632,18 @@ class CommunityGroupsListView(APIView):
         if my_role is None and not community.is_public:
             return _notfound()   # private: members only (join via link)
         groups = list(community.groups.all())
+        from .hidden_admins import hidden_ids
         counts = dict(CommunityMember.objects.filter(
-            community=community, status="active").values("group_id")
+            community=community, status="active").exclude(
+            member_id__in=hidden_ids(community)).values("group_id")
             .annotate(n=dj_models.Count("id")).values_list("group_id", "n"))
         all_rows = [{"id": g.id, "name": g.name, "kind": g.kind,
                      "join_mode": g.join_mode, "size_limit": g.size_limit,
                      "description": g.description, "rules": g.rules,
                      "announcements_only": g.announcements_only,
                      "member_count": counts.get(g.id, 0),
-                     "circle_group_id": g.circle_group_id}
+                     "circle_group_id": g.circle_group_id,
+                     "bot_notice": _hz_notice(g.id)}
                     for g in groups]
         active = list(CommunityMember.objects.filter(
             community=community, member=request.user, status="active"
@@ -688,11 +691,20 @@ class CommunityGroupJoinView(APIView):
         group = CommunityGroup.objects.filter(pk=pk).first()
         if group is None:
             return _notfound()
+        # hidden-admin: a manager of the official profile joins ONLY as the
+        # profile (account switch) — never with a request under their name.
+        from .hidden_admins import is_hidden_manager
+        if is_hidden_manager(group.community, request.user.id):
+            return _forbidden("use_official_profile")
         # channels: topic groups are for community members; outsiders first
         # join the community (link / invite -> admin approval).
         in_community = CS.community_role(group.community, request.user) is not None
+        # hzteam: linked HalalAdz publishers join any official-community
+        # group at once (even before the community itself).
+        from . import halaladz as HZ
+        hz_now = HZ.publisher_instant_join(request.user, group.community)
         if not in_community and (group.kind != "announcements"
-                                 and not group.community.is_public):
+                                 and not group.community.is_public) and not hz_now:
             return _forbidden("join_community_first")
         size = CommunityMember.objects.filter(group=group, status="active").count()
         already = CommunityMember.objects.filter(
@@ -704,7 +716,8 @@ class CommunityGroupJoinView(APIView):
         has_pending = CommunityJoinRequest.objects.filter(
             group=group, requester=request.user, state="pending").exists()
         decision = mcom.request_to_join(
-            {"join_mode": group.join_mode, "size_limit": group.size_limit},
+            {"join_mode": "open" if hz_now else group.join_mode,
+             "size_limit": group.size_limit},
             size, already_member=already, has_pending=has_pending)
         if not decision["allowed"]:
             return _badreq(decision["reason"])
@@ -716,6 +729,11 @@ class CommunityGroupJoinView(APIView):
                 m.status = "active"
                 m.save(update_fields=["status"])
             CS.mirror_member(group, request.user.id, m.role)
+            if hz_now and not in_community:   # hzteam: + the announcements
+                ann = CommunityGroup.objects.filter(
+                    community=group.community, kind="announcements").first()
+                if ann is not None and ann.pk != group.pk:
+                    HZ.join_now(ann, request.user)
             return Response({"action": "joined", "group_id": group.id,
                              "circle_group_id": group.circle_group_id})
         jr = CommunityJoinRequest.objects.create(
@@ -819,10 +837,12 @@ class CommunityMembersView(APIView):
                 community=community, member=request.user, status="active").exists():
             return _forbidden("not_a_member")
         seen = {}
+        from .hidden_admins import hidden_ids
+        hide = hidden_ids(community) - {request.user.id}
         for m in (CommunityMember.objects.filter(
                 community=community, status="active").select_related("member")):
             u = m.member
-            if u.id in seen:
+            if u.id in seen or u.id in hide:
                 continue
             seen[u.id] = mcom.member_card({
                 "member_id": u.id, "name": (u.name or "").strip() or u.username,
@@ -2011,7 +2031,7 @@ class AdminUserActionView(APIView):
 
 def _app_base(request):
     return getattr(settings, "APP_DEEP_LINK_BASE_HTTPS",
-                   "https://assisto.asalify.com")
+                   "https://lifeassisto.com")
 
 
 # ---- STARRED messages ----
@@ -2459,3 +2479,12 @@ class BroadcastSendView(APIView):
         for p in plan:
             p["member_id"] = peer_by_user.get(p["recipient_id"])
         return Response({"ok": True, "fanout": plan, "count": len(plan)})
+
+
+def _hz_notice(gid):
+    """hzteam: {bn, en} 'the HalalAdz Help bot reads this group' or None."""
+    try:
+        from . import halaladz_bot
+        return halaladz_bot.notice_for_community_group(gid)
+    except Exception:  # noqa: BLE001
+        return None

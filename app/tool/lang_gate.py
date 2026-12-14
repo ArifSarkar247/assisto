@@ -3,7 +3,9 @@
 STRICT LANGUAGE gate. Fails (exit 1) if:
   (a) Bangla characters (U+0980–U+09FF) appear in any Dart file outside lib/l10n/,
   (b) any ARB key is present in one of app_bn.arb / app_en.arb but missing in the other,
-  (c) any Dart string literal joins both scripts (Bangla + Latin) with '/'.
+  (c) any Dart string literal joins both scripts (Bangla + Latin) with '/',
+  (d) the retired domain assisto.asalify.com appears in any ARB value or Dart
+      file under lib/ (owner 7 Dec: lifeassisto.com is the only Assisto address).
 Run from the app/ dir (or pass it). Prints every violation with file:line.
 """
 import glob
@@ -54,6 +56,15 @@ try:
         viol.append(("app_en.arb", 0, "KEY-MISSING-EN", k))
 except FileNotFoundError as e:
     viol.append((str(e), 0, "ARB-MISSING", ""))
+
+# (d): retired domain (owner 7 Dec). asalify.com / asalifymart.com are other
+# sites and stay allowed; only the old Assisto host is banned.
+RETIRED = "assisto.asalify.com"
+for f in glob.glob(os.path.join(LIB, "**", "*.dart"), recursive=True) + \
+        glob.glob(os.path.join(L10N, "*.arb")):
+    for i, line in enumerate(open(f, encoding="utf-8"), 1):
+        if RETIRED in line.lower():
+            viol.append((f, i, "RETIRED-DOMAIN", line.strip()[:90]))
 
 by_kind = {}
 for f, i, kind, txt in viol:

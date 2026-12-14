@@ -16,6 +16,7 @@ import '../../widgets/msgr_mod_report_sheet.dart';
 import '../../widgets/space_invite_sheet.dart'; // channels
 import 'channel_admin_screen.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import '../../widgets/count_text.dart'; // cm-invite-count
 import '../../ads/sponsor_widgets.dart' show SponsoredPostSlot; // p2-money
 import '../../services/error_kind.dart' show honestFailText; // f6
 
@@ -473,7 +474,6 @@ class _ChannelDetailScreenState extends State<ChannelDetailScreen> {
   }
 
   Widget _header(AppLocalizations t) {
-    final bn = msgrIsBn(context);
     final name = '${_channel['name'] ?? ''}';
     final handle = '${_channel['handle'] ?? ''}';
     final desc = '${_channel['description'] ?? ''}';
@@ -512,8 +512,7 @@ class _ChannelDetailScreenState extends State<ChannelDetailScreen> {
                       Text('@$handle',
                           style: Theme.of(context).textTheme.bodyMedium),
                     Text(
-                      msgrLocalizeDigits(
-                          t.channelFollowerCount(count.toString()), bn),
+                      followerCountText(context, count),
                       style: AType.bodyMedium.copyWith(
                           color: Theme.of(context).colorScheme.ds.muted),
                     ),

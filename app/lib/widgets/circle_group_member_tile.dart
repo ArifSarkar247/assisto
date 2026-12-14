@@ -54,10 +54,17 @@ class CircleGroupMemberTile extends StatelessWidget {
       }
     }
 
+    // hzteam: the HalalAdz Help bot is always labelled as a bot
+    final isBot = member['is_bot'] == true;
     return ListTile(
-      leading: CircleAvatar(child: Text(_initial(name))),
-      title: Text(name),
-      subtitle: Text(_isAdmin ? t.circleGroupRoleAdmin : t.circleGroupRoleMember),
+      leading: CircleAvatar(
+          child: isBot
+              ? const Icon(Icons.smart_toy_outlined)
+              : Text(_initial(name))),
+      title: Text(isBot ? '$name · ${t.cmxHzBotLabel}' : name),
+      subtitle: Text(isBot
+          ? t.cmxHzBotRole
+          : (_isAdmin ? t.circleGroupRoleAdmin : t.circleGroupRoleMember)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

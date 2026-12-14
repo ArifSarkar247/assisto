@@ -8,8 +8,6 @@ flag gating."""
 import base64
 import io
 import os
-import shutil
-import tempfile
 from datetime import timedelta
 from unittest import mock
 
@@ -19,10 +17,10 @@ from rest_framework.test import APIClient
 
 from core import blood_panel as BP
 from core.logic import blood_rules as BR
+from core.testing_tmp import TempDirMixin  # a temp dir per class, never at import
 from core.models import (BloodDonor, BloodEvent, BloodRecipient, BloodReport, BloodRequest,
                          BloodThread, BloodVerification, User)
 
-_TMP = tempfile.mkdtemp(prefix="blood-media-")
 # Mirpur 10, Dhaka; ~3 km away (Agargaon); ~20 km away (Savar)
 MIRPUR = (23.81, 90.37)
 NEAR = (23.78, 90.38)
@@ -51,14 +49,10 @@ class Spy:
                 and (event is None or c["data"].get("event") == event)]
 
 
-@override_settings(MEDIA_ROOT=_TMP, PUSH_SYNC=True)
-class Base(TestCase):
+@override_settings(PUSH_SYNC=True)
+class Base(TempDirMixin, TestCase):
+    """MEDIA_ROOT = this class's own temp dir (core.testing_tmp)."""
     n = 0
-
-    @classmethod
-    def tearDownClass(cls):
-        super().tearDownClass()
-        shutil.rmtree(_TMP, ignore_errors=True)
 
     def mk(self, name, days_old=30):
         Base.n += 1

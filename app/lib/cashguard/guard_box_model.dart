@@ -72,6 +72,11 @@ const kGuardNightArgs = <String, Object>{
 };
 
 bool _nightPending = false;
+bool _lastNight = false;
+
+/// cctv-accuracy: the last person check ran on a night (grey / IR / dark)
+/// picture — the day 2-picture rule ([kPhoneDayConfirm]) does not apply.
+bool get guardLastNight => _lastNight;
 
 /// cctvacc2: true right after a check whose NIGHT person still waits for its
 /// second frame ([kNightConfirm]); the caller checks one more frame soon
@@ -99,7 +104,8 @@ Future<PersonDetect?> guardPersonDetector({double threshold = kPersonScoreDay}) 
           if (b is List && b.length >= 5) [for (final v in b) (v as num).toDouble()]
       ];
       final now = DateTime.now().millisecondsSinceEpoch / 1000.0;
-      final ok = confirm.check(boxes.isNotEmpty, night: r['night'] == true, now: now);
+      _lastNight = r['night'] == true;
+      final ok = confirm.check(boxes.isNotEmpty, night: _lastNight, now: now);
       _nightPending = confirm.pending;
       return ok ? boxes : <List<double>>[];
     } catch (_) {

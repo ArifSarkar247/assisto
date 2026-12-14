@@ -94,6 +94,7 @@ void main() {
     expect(kPersonScoreDay, spec['person_score_day']);
     expect(kPersonScoreNight, spec['person_score_night']);
     expect(kNightSpreadMax, spec['night_spread_max']);
+    expect(kPhoneDayConfirm, spec['phone_day_confirm']); // cctv-accuracy
     expect(kNightLumaMax, spec['night_luma_max']);
     expect(kGuardNightArgs['thrNight'], kPersonScoreNight);
     expect(kGuardNightArgs['nightSpread'], kNightSpreadMax);

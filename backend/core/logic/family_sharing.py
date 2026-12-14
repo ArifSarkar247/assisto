@@ -257,7 +257,8 @@ def family_card_caption(card, lang="bn"):
     name = (card or {}).get("owner_name") or pick(lang, "আমার", "my")
     n = (card or {}).get("member_count", 0)
     if lang == "en":
-        return f"{name} — family card ({n} members)"
+        from core.count_text import member_count_text
+        return f"{name} — family card ({member_count_text(n, 'en')})"
     return f"{name} — পরিবার কার্ড"
 
 

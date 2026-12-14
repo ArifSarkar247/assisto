@@ -13,6 +13,7 @@ import '../widgets/circle_group_member_tile.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../services/error_kind.dart' show honestFailText; // qa2
 import '../widgets/local_counter.dart';
+import '../widgets/count_text.dart'; // cm-invite-count
 import '../widgets/num_input.dart'; // savesweep
 
 /// Group info / settings (M2 item 7). Shows group name/photo/description, the
@@ -486,7 +487,7 @@ class _CircleGroupInfoScreenState extends State<CircleGroupInfoScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          _t.circleGroupMemberCount(notifLocalizeDigits(context, '${_members.length}')),
+                          memberCountText(context, _members.length),
                           style: Theme.of(context)
                               .textTheme
                               .titleMedium
@@ -554,6 +555,24 @@ class _CircleGroupInfoScreenState extends State<CircleGroupInfoScreen> {
               Text('${_group['description']}',
                   textAlign: TextAlign.center,
                   style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
+            ],
+            // hzteam: honest line — the HalalAdz Help bot reads this group
+            if (_group['bot_notice'] is Map) ...[
+              const SizedBox(height: Gap.md),
+              Row(
+                key: const Key('group-bot-notice'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.smart_toy_outlined,
+                      size: 18, color: scheme.onSurfaceVariant),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(
+                    child: Text(AppLocalizations.of(context).cmxHzBotNotice,
+                        style: AType.bodySmall
+                            .copyWith(color: scheme.onSurfaceVariant)),
+                  ),
+                ],
+              ),
             ],
           ],
         ),

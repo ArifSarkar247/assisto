@@ -308,7 +308,7 @@ def test_invite_token_malformed():
 
 def test_qr_payload():
     tok = C.make_invite_token(1, "friend", secret="S")
-    assert C.qr_payload(tok).startswith("https://assisto.asalify.com/i/")
+    assert C.qr_payload(tok).startswith("https://lifeassisto.com/i/")
 
 
 # ---- delivery / read ----

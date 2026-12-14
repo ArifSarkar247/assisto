@@ -15,7 +15,19 @@
 {% if rows %}
 <div class="card tbl"><table id="imou-devices"><thead><tr><th>{{ L.serial }}</th><th>{{ L.cams }}</th><th>{{ L.state }}</th><th>{{ L.lat }}</th><th></th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.serial }}{% if r.test %} · <b>owner test</b>{% endif %}</td><td>{{ r.cameras }}</td><td>{{ r.status }}</td><td class="lat">{{ r.latency }}</td>
-<td><form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="unlink"><input type="hidden" name="link" value="{{ r.link }}"><button class="btn ghost">{{ L.unlink }}</button></form></td></tr>{% endfor %}
+<td>{% if r.cam_id %}<form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="test_playback"><input type="hidden" name="camera" value="{{ r.cam_id }}"><button class="btn ghost" data-rt-play="{{ r.cam_id }}">{{ L.rt_play }}</button></form>{% endif %}<form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="unlink"><input type="hidden" name="link" value="{{ r.link }}"><button class="btn ghost">{{ L.unlink }}</button></form></td></tr>{% endfor %}
 </tbody></table></div>
 {% else %}<p class="empty">{{ L.none }}</p>{% endif %}
+<h2 id="rt">{{ L.rt_title }}</h2>
+{% if not rt.any %}<p class="empty" id="rt-none">{{ L.rt_none }}</p>{% else %}
+<div class="card tbl"><table id="rt-checks"><tbody>
+{% for c in rt.checks %}<tr data-check="{{ c.key }}" data-state="{{ c.state }}"><td>{{ c.label }}</td><td class="{% if c.state == 'pass' %}pos{% elif c.state == 'fail' %}neg{% else %}mut{% endif %}"><b>{{ c.state_label }}</b></td></tr>{% endfor %}
+</tbody></table></div>
+<h3>{{ L.rt_log }}</h3>
+<div class="card tbl"><table id="rt-log"><thead><tr><th>{{ L.rt_time }}</th><th>{{ L.rt_step }}</th><th>{{ L.rt_result }}</th><th>{{ L.rt_detail }}</th></tr></thead><tbody>
+{% for r in rt.rows %}<tr><td>{{ r.time }}</td><td>{{ r.vendor }} · {{ r.step }}</td><td class="{% if r.ok %}pos{% else %}neg{% endif %}">{% if r.ok %}OK{% else %}FAIL {{ r.code }}{% endif %}</td><td>{{ r.detail }}</td></tr>{% endfor %}
+</tbody></table></div>
+<label class="small">{{ L.rt_report }}<textarea id="rt-report" rows="10" readonly>{{ rt.report }}</textarea></label>
+<form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="clear_rt"><button class="btn ghost">{{ L.rt_clear }}</button></form>
+{% endif %}
 {% endblock %}

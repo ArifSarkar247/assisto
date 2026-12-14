@@ -21,6 +21,14 @@ class AppConfig {
   static const String apiPrefix = '/api/v1';
   static const String appVersionLabel = '1.0';
 
+  /// min-build: "1.0.N+10N" once diag/app_version.dart resolved it (after the
+  /// first frame); empty until then.
+  static String appBuildVersion = '';
+
+  /// X-App-Version on every request: the full version + build when known.
+  static String get appVersionHeader =>
+      appBuildVersion.isNotEmpty ? appBuildVersion : appVersionLabel;
+
   /// l1-launch: true ONLY in the Google Play build (CI AAB step passes
   /// --dart-define=PLAY_STORE=true). Play forbids self-updating outside the
   /// store, so this build never checks /app/latest, never downloads an APK and
@@ -40,6 +48,12 @@ class AppConfig {
   /// The feature set Google Play users get: the Play build itself, and the
   /// owner's test app (so the owner tests what Play users will see).
   static const bool playLike = playStore || staging;
+
+  /// play-decl: true ONLY when the Play AAB is built with the `medical` key in
+  /// PLAY_DECLARED (android.yml) — i.e. after the owner moved the listing to
+  /// an organization account and filed the Health apps declaration
+  /// (owner_actions/PLAY_DECLARATIONS_BN.md). Default false = today.
+  static const bool playMedical = bool.fromEnvironment('PLAY_MEDICAL');
 
   /// UTC build timestamp, injected by CI (--dart-define=BUILD_TIME=...). Empty
   /// on local/dev builds. Shown only in Settings → About.

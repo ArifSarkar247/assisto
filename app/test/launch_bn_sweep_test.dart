@@ -43,6 +43,7 @@ const _launchPrefixes = <String>[
   'blood_', // blood donor list / profile / request / share
   'missing_', // missing alert
   'train_', 'dest_alarm', // train tracker + chat + destination alarm
+  'tr2_', // train-app: Train Tracker V2
   'journey_', // journey modes
   'chip_', // tracker chip
   'kid_audio', // child emergency audio
@@ -96,6 +97,11 @@ const _launchPrefixes = <String>[
   'circle_search', 'farmer',
   'cc_', // carecall: Care Call SCREEN 1/2/3 (4 Nov)
   'cmn_', // callmoney (4 Nov): after-call note + money from notifications
+  // gap-cctv (18 Nov): every CCTV / Shop Box screen — watchman, brand clouds,
+  // detections, roles, Guard Box, gap-cctv, IP-camera guard, phone-camera
+  // preview / recording, AI check, cost cap, Shop Box
+  'wm_', 'ccn_', 'cdet_', 'ctr_', 'gb_', 'gcv_', 'icg_', 'pcp_', 'pcr_', 'caic_', 'cap_',
+  'shop_',
 ];
 
 /// Reviewed exceptions. Keep it tiny and say why.
@@ -104,6 +110,7 @@ const Map<String, String> _allow = {
   // bKash / Nagad / the bank sent them, so the user can match them.
   'cmn_review|digit|TrxID': 'wallet transaction id / original wallet message, shown verbatim',
   'cmn_review|digit|TxnID': 'Nagad transaction id inside the original wallet message, shown verbatim',
+  'cmn_review_gaps|digit|TrxID': 'wallet transaction id inside the original wallet message, shown verbatim', // gap-callmoney
   // p3faith: CC BY 3.0 requires the Tanzil notice VERBATIM (years, version).
   'quran_about|digit|Tanzil': 'Tanzil copyright notice must be reproduced verbatim (CC BY 3.0 terms)',
   'quran_about|digit|Copyright': 'Tanzil copyright notice must be reproduced verbatim (CC BY 3.0 terms)',
@@ -119,6 +126,8 @@ const Map<String, String> _allow = {
   'qv_*|digit|CC BY 3.0': 'Tanzil licence name in the source line (CC BY 3.0 attribution)',
   'qv_*|digit|Allāh,[2]': 'Saheeh International English meaning, verbatim (QuranEnc terms)',
   'qv_*|digit|[2] Allāh is a proper name': 'Saheeh International English note, verbatim (QuranEnc terms)',
+  // gap-quranblood: the reader now shows the same verbatim English meaning inline
+  'quran_reader*|digit|Allāh,[2]': 'Saheeh International English meaning, verbatim (QuranEnc terms)',
   // quranshikhi: owner exception (9 Nov 21:55) - Quran Shikhi shows Bangla and
   // English together; the line toggle chip names each language in its own script.
   'quran_learn*|english|"English"': 'line toggle বাংলা / English, each in its own script (owner bilingual exception)',
@@ -160,6 +169,12 @@ const Map<String, String> _allow = {
   'cx_cash_guard_extras|digit|Cash drawer:': 'fake data: core/logic/cctv_extras.py sends bn lines',
   'cx_cash_guard_extras|digit|Camera/internet silent': 'fake data: core/logic/cctv_extras.py sends bn lines',
   'cx_cash_guard_extras|digit|The shop opened at': 'fake data: core/logic/cctv_extras.py sends bn lines',
+  // gap-cctv: a camera's LAN address is typed and shown exactly as on the
+  // router / camera label (Latin digits, dots) — never translated
+  'wm_add_form*|digit|"192.168.': 'camera IP address the user types (router format)',
+  'icg_*|digit|"192.168.': 'camera IP address the user types (router format)',
+  'ccn_devices|digit|DS-7604': 'DVR model name as printed on the device (Hikvision DS-7604)',
+  'shop_live*|digit|(P2P)': 'P2P is a technical name, the same in Bangla (the price uses Bangla digits)',
   'cev_recording*|english|"SD card OK"': 'fake data: core/cctv_evidence.py sends the bn SD label',
   'carm_sos_live|english|"Home"': 'the place name the owner typed (user data)',
   'bbl2_circle_row|english|"Karim"': 'a contact name (user data)',

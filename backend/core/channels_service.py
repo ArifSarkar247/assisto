@@ -318,13 +318,22 @@ def community_role(community, user):
 def community_view(c, user, role_=None):
     from .models import CommunityMember
     role_ = role_ if role_ is not None else community_role(c, user)
+    from .hidden_admins import hidden_ids
     members = (CommunityMember.objects.filter(community=c, status="active")
+               .exclude(member_id__in=hidden_ids(c))
                .values("member_id").distinct().count())
     d = {"id": c.id, "name": c.name, "description": c.description,
          "photo_ref": c.photo_ref, "is_public": c.is_public,
          "viewer_role": role_, "member_count": members,
          "group_count": c.groups.count(),
          "created_at": c.created_at.isoformat() if c.created_at else None}
+    # hzteam: a linked HalalAdz publisher joins the official community's
+    # groups at once ("Join" instead of "Ask to join" in the app).
+    try:
+        from . import halaladz as HZ
+        d["instant_join"] = bool(HZ.publisher_instant_join(user, c))
+    except Exception:  # noqa: BLE001
+        d["instant_join"] = False
     if role_ == "admin":
         if not c.invite_code:
             c.invite_code = new_code(type(c))

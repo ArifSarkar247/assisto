@@ -705,7 +705,7 @@ class FakeApi extends ApiClient {
         'badges': _bn
             ? ['৳25,000 আয়', 'সবচেয়ে বেশি খরচ: খাবার', '১২ দিন টানা ওষুধ নিয়েছেন']
             : ['Earned ৳25,000', 'Top spend: Food', '12-day medicine streak'],
-        'card_url': 'https://assisto.asalify.com/w/sample',
+        'card_url': 'https://lifeassisto.com/w/sample',
       };
 
   @override
@@ -2247,6 +2247,8 @@ class FakeApi extends ApiClient {
 
   @override
   Future<Map<String, dynamic>> postJson(String path, [Map<String, dynamic> body = const {}]) async {
+    final trP = fakeTrainPost(path, body); // train-app
+    if (trP != null) return trP;
     final fc3P = fakeFcPost(path, body); // fcscreen
     if (fc3P != null) return fc3P;
     final mapP = fakeCityMapPost(path, body); // mapapp

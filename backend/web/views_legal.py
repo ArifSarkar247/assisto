@@ -164,12 +164,17 @@ def ads_txt(request):
     return resp
 
 
+# owner 7 Dec: HalalAdz in-app ads — always listed, on its own row.
+APP_ADS_FIXED_LINES = ("halaladz.com, pub-6, DIRECT",)
+
+
 def app_ads_txt(request):
     """lifeassisto.com/app-ads.txt (nginx proxies every path to Django).
-    text/plain, short cache. No publisher id stored -> 404 (not an empty
-    file), so AdMob reports "not found" instead of a silently empty list."""
+    text/plain, short cache. The AdMob line (publisher id from Owner Admin),
+    the owner's mediation lines, then the fixed partner lines (HalalAdz).
+    No AdMob id stored -> 404, as before."""
     pub = admob_publisher_id()
-    if not pub:
+    if not pub:   # admobump: no id stored -> 404 (AdMob reports "not found")
         resp = HttpResponseNotFound("app-ads.txt: AdMob publisher ID not configured\n",
                                     content_type="text/plain; charset=utf-8")
         resp["Cache-Control"] = "no-store"
@@ -181,6 +186,7 @@ def app_ads_txt(request):
     extra = app_ads_extra_lines()
     if extra:
         body += "# mediation partners (AdMob bidding)\n" + "\n".join(extra) + "\n"
+    body += "\n".join(APP_ADS_FIXED_LINES) + "\n"
     resp = HttpResponse(body, content_type="text/plain; charset=utf-8")
     # short: a publisher id changed in Owner Admin shows within 10 minutes
     resp["Cache-Control"] = "public, max-age=600"

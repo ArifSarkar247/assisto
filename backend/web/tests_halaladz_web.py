@@ -27,3 +27,14 @@ class HalalAdzWebTests(TestCase):
     def test_no_tag_on_payment_account_pages(self):
         for path in ("/premium", "/pay/return", "/delete-account", "/photo"):
             self.assertNotIn("cdn.halaladz.com", self._html(path), path)
+
+
+class HalalAdzAppAdsTests(TestCase):
+    def test_app_ads_keeps_admob_and_adds_halaladz_row(self):
+        from unittest import mock
+        with mock.patch("web.views_legal.admob_publisher_id", return_value="pub-1234567890123456"):
+            r = self.client.get("/app-ads.txt")
+        self.assertEqual(r.status_code, 200)
+        lines = r.content.decode().splitlines()
+        self.assertIn("google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0", lines)
+        self.assertIn("halaladz.com, pub-6, DIRECT", lines)

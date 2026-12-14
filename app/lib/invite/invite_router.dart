@@ -8,6 +8,7 @@ import '../push/push_service.dart' show appNavigatorKey;
 import '../state.dart';
 import 'invite_join_screen.dart';
 import 'invite_link.dart';
+import 'space_link.dart'; // cm-invite-count
 
 /// invite-join — the glue between where a code arrives and what the root
 /// shows. ONE path decides the screen (no double pushes):
@@ -49,6 +50,8 @@ class InviteRouter {
     _started = true;
     if (!defaultRouteName.startsWith('/')) PendingInvite.takeLink(defaultRouteName);
     unawaited(PendingInvite.load());
+    // cm-invite-count: a community / channel link saved before sign-in.
+    unawaited(SpaceLink.restore());
     // Shortly after the first frame (never on the cold-start path); Play
     // usually answers in well under a second, so a fresh install switches
     // from the language screen to "Join X's circle" almost at once.

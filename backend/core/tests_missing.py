@@ -6,9 +6,6 @@ auto-hide -> Owner Admin, private tips, posting limits, flag gating."""
 import base64
 import io
 import os
-import atexit
-import shutil
-import tempfile
 from datetime import timedelta
 from unittest import mock
 
@@ -21,8 +18,8 @@ from core.logic import missing_rules as MR
 from core.models import (CircleMember, FamilyMember, MissingAlert, MissingEvent,
                          MissingRecipient, MissingReport, MissingTipThread,
                          NearbyAlertPref, NotifEvent, User)
+from core.testing_tmp import TempDirMixin  # a temp dir per class, never at import
 
-_TMP = tempfile.mkdtemp(prefix="missing-media-")
 
 
 def _jpeg_b64():
@@ -56,13 +53,10 @@ def link(a, b, rel_ab, rel_ba):
     CircleMember.objects.create(user=b, peer_user=a, name=a.name, relation=rel_ba, state="accepted")
 
 
-# removed once at exit, not per class: parallel workers share _TMP (a
-# per-class rmtree deleted it under another worker -> FileNotFoundError)
-atexit.register(shutil.rmtree, _TMP, True)
 
 
-@override_settings(MEDIA_ROOT=_TMP, PUSH_SYNC=True)
-class Base(TestCase):
+@override_settings(PUSH_SYNC=True)
+class Base(TempDirMixin, TestCase):
     n = 0
 
     def mk(self, name, days_old=30):
@@ -434,9 +428,21 @@ class SafeTests(Base):
         fam = self.api(self.mum).get("/api/v1/missing-alerts/%d" % a.id).json()["alert"]
         self.assertTrue(fam["safe_said"])
         self.assertEqual(fam["state"], "safe")
-        blob = str(fam)
-        self.assertNotIn("23.7", blob)
-        self.assertNotIn("90.4,", blob)
+        # the sent position must not leak anywhere in the reply (values, not a
+        # substring of the whole dict — timestamps like "14:23:23.7" matched)
+        def _vals(x):
+            if isinstance(x, dict):
+                for v in x.values():
+                    yield from _vals(v)
+            elif isinstance(x, (list, tuple)):
+                for v in x:
+                    yield from _vals(v)
+            else:
+                yield x
+        vals = list(_vals(fam))
+        self.assertNotIn(23.7, vals)
+        self.assertNotIn(90.4, vals)
+        self.assertFalse(any(isinstance(v, str) and ("23.7," in v or "90.4" in v) for v in vals))
         told = self.spy.to(self.mum, "said_safe")
         self.assertEqual(len(told), 1)
         self.assertNotIn("23.7", told[0]["ben"])

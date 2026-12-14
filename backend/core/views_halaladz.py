@@ -54,6 +54,7 @@ def _account(link):
     if link is None:
         return None
     return {"hz_account_id": link.hz_account_id, "display_name": link.display_name,
+            "is_publisher": bool(link.is_publisher),
             "linked_at": link.linked_at.isoformat() if link.linked_at else None}
 
 
@@ -91,7 +92,8 @@ class HalalAdzLinkView(APIView):
         link, _ = HalalAdzLink.objects.update_or_create(
             user=request.user,
             defaults={"hz_account_id": acc["hz_account_id"],
-                      "display_name": acc["display_name"]})
+                      "display_name": acc["display_name"],
+                      "is_publisher": bool(acc.get("is_publisher"))})
         return Response({"linked": True, "account": _account(link)})
 
 
@@ -303,7 +305,8 @@ class HalalAdzNotifyView(APIView):
         if uid.isdigit():
             link = (HalalAdzLink.objects.filter(user_id=int(uid), user__is_active=True)
                     .select_related("user").first())
-        hz_acc = str(d.get("hz_account_id") or "").strip()
+        # HalalAdz sends its own id as halaladz_user_id (string); hz_account_id = first spec
+        hz_acc = str(d.get("halaladz_user_id") or d.get("hz_account_id") or "").strip()
         if link is not None and hz_acc and hz_acc != link.hz_account_id:
             link = None
         if link is None:
@@ -316,5 +319,9 @@ class HalalAdzNotifyView(APIView):
         except IntegrityError:
             return Response({"status": "duplicate", "event_id": eid})
         HZ.deliver(link.user, title_bn, title_en, body_bn, body_en, url, eid)
+        # HalalAdz unlinked on its side: drop our link too so both sides agree
+        if str(d.get("type") or "").strip().lower() in ("unlinked", "unlink", "account_unlinked"):
+            HalalAdzLink.objects.filter(pk=link.pk).delete()
+            return Response({"status": "delivered", "event_id": eid, "linked": False})
         return Response({"status": "delivered", "event_id": eid})
 

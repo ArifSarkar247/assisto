@@ -116,7 +116,8 @@ jobs:
   publish:
     name: Publish AssistoShopBox (GitHub release asset)
     needs: build-windows
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    # lead 6 Dec: publish ONLY from main (a dispatch on a lane branch once published unmerged code)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write

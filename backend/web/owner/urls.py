@@ -187,6 +187,7 @@ urlpatterns = [
     path("halaladz-support", HZS.hz_inbox),                        # halaladz
     path("halaladz-support/<int:pk>", HZS.hz_thread),              # halaladz
     path("halaladz-support/<int:pk>/act", HZS.hz_thread_act),      # halaladz
+    path("managed-profiles", HZS.managed_profiles),                 # hzteam
     path("blood", BLD.blood),                                      # blood
     path("blood/<int:pk>/act", BLD.blood_action),                  # blood
     path("blood/slip/<int:pk>", BLD.blood_slip),                   # blood

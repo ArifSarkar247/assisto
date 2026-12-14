@@ -1,0 +1,36 @@
+{
+  "_comment": "hzteam (owner 6 Dec): account switch to a managed official profile (HalalAdz Team), publisher instant join, HalalAdz Help bot label/notice. All keys NEW. Integrator: bin/arb_apply.py --app app .phaseB/up_hzteam_arb.json",
+  "en": {
+    "mgdSwitchTo": "Switch to {name}",
+    "@mgdSwitchTo": {"placeholders": {"name": {"type": "String"}}},
+    "mgdSwitchSub": "Official profile · members never see your personal profile",
+    "mgdBanner": "You are acting as {name}",
+    "@mgdBanner": {"placeholders": {"name": {"type": "String"}}},
+    "mgdSwitchBack": "Switch back",
+    "mgdSwitching": "Switching…",
+    "mgdSwitchFailed": "Couldn't switch. Check the internet and try again.",
+    "mgdConfirmTitle": "Act as {name}?",
+    "@mgdConfirmTitle": {"placeholders": {"name": {"type": "String"}}},
+    "mgdConfirmBody": "Members will see only the official profile, never yours. You return to your personal profile by yourself after 4 hours, or with one tap. Meanwhile your personal chats and calls wait, and their notifications may show without details.",
+    "mgdContinue": "Continue",
+    "cmxHzInstantJoin": "You are a HalalAdz publisher, so you can join every group at once.",
+    "cmxHzBotNotice": "Messages in this group are read by the HalalAdz Help bot so it can answer questions. Never post your own account, money, password or OTP here.",
+    "cmxHzBotLabel": "bot",
+    "cmxHzBotRole": "Answers questions · HalalAdz"
+  },
+  "bn": {
+    "mgdSwitchTo": "{name} হিসেবে চালান",
+    "mgdSwitchSub": "অফিসিয়াল প্রোফাইল · সদস্যরা আপনার ব্যক্তিগত প্রোফাইল কখনো দেখবে না",
+    "mgdBanner": "আপনি {name} হিসেবে আছেন",
+    "mgdSwitchBack": "ফিরে যান",
+    "mgdSwitching": "বদলানো হচ্ছে…",
+    "mgdSwitchFailed": "বদলানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+    "mgdConfirmTitle": "{name} হিসেবে চালাবেন?",
+    "mgdConfirmBody": "সদস্যরা শুধু অফিসিয়াল প্রোফাইল দেখবে, আপনারটা কখনো নয়। ৪ ঘণ্টা পর নিজে থেকেই, বা এক ট্যাপে, আপনার ব্যক্তিগত প্রোফাইলে ফিরবেন। এই সময়ে ব্যক্তিগত চ্যাট ও কল অপেক্ষায় থাকবে, তাদের নোটিফিকেশন বিস্তারিত ছাড়া আসতে পারে।",
+    "mgdContinue": "চালিয়ে যান",
+    "cmxHzInstantJoin": "আপনি HalalAdz পাবলিশার, তাই সব গ্রুপে সাথে সাথে যোগ দিতে পারবেন।",
+    "cmxHzBotNotice": "এই গ্রুপের বার্তা HalalAdz Help বট পড়ে, যাতে প্রশ্নের উত্তর দিতে পারে। ব্যক্তিগত অ্যাকাউন্ট, টাকা, পাসওয়ার্ড বা OTP এখানে লিখবেন না।",
+    "cmxHzBotLabel": "বট",
+    "cmxHzBotRole": "প্রশ্নের উত্তর দেয় · HalalAdz"
+  }
+}

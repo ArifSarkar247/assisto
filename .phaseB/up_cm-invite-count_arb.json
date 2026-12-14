@@ -1,0 +1,33 @@
+{
+  "_comment": "cm-invite-count (6 Dec owner order): plural-correct member / follower counts app-wide (lib/widgets/count_text.dart). All keys NEW. Integrator: bin/arb_apply.py --app app .phaseB/up_cm-invite-count_arb.json",
+  "en": {
+    "memberCountPl": "{count, plural, =1{{n} member} other{{n} members}}",
+    "@memberCountPl": {
+      "description": "cm-invite-count: member count (count = the number, n = it in the UI's digits)",
+      "placeholders": {
+        "count": {
+          "type": "int"
+        },
+        "n": {
+          "type": "String"
+        }
+      }
+    },
+    "followerCountPl": "{count, plural, =1{{n} follower} other{{n} followers}}",
+    "@followerCountPl": {
+      "description": "cm-invite-count: follower count (count = the number, n = it in the UI's digits)",
+      "placeholders": {
+        "count": {
+          "type": "int"
+        },
+        "n": {
+          "type": "String"
+        }
+      }
+    }
+  },
+  "bn": {
+    "memberCountPl": "{count, plural, other{{n} জন সদস্য}}",
+    "followerCountPl": "{count, plural, other{{n} জন ফলোয়ার}}"
+  }
+}

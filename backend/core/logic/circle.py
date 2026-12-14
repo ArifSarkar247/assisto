@@ -536,7 +536,7 @@ def parse_invite_token(token, secret, now=None):
     }
 
 
-def qr_payload(token, base_url="https://assisto.asalify.com"):
+def qr_payload(token, base_url="https://lifeassisto.com"):
     """The string encoded into the QR image (a deep link the app intercepts)."""
     return f"{base_url}/i/{token}"
 

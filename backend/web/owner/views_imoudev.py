@@ -19,7 +19,11 @@ L = {
                     "কোডটি একবারই ব্যবহার হয়, কোথাও রাখা হয় না। ক্যামেরাটি আপনার নিজের CCTV জায়গায় \"মালিকের পরীক্ষার ডিভাইস\" হিসেবে আসবে — "
                     "লাইভ, সতর্কতা ও ছবি অ্যাপে দেখুন। গ্রাহকের ক্যামেরা তাঁর উপস্থিতি ও সম্মতি ছাড়া কখনো এভাবে যুক্ত করবেন না।",
            "off": "Imou চাবি এখনো সবুজ নয় — Integrations → Imou → Test আগে চাপুন।",
-           "state": "অবস্থা", "cams": "ক্যামেরা", "lat": "সতর্কতা পৌঁছাতে", "ok": "যুক্ত হয়েছে", "removed": "সরানো হয়েছে"},
+           "state": "অবস্থা", "cams": "ক্যামেরা", "lat": "সতর্কতা পৌঁছাতে",
+           "rt_title": "আসল পরীক্ষা — ধাপে ধাপে ফল", "rt_none": "এখনো কোনো ধাপ চালানো হয়নি — ফোনে ক্যামেরা যুক্ত করে লাইভ খুলুন, ক্যামেরার সামনে হাঁটুন।",
+           "rt_log": "লগ (নতুন আগে)", "rt_report": "সমস্যা হলে এই লেখাটি কপি করে পাঠান (কোনো গোপন তথ্য নেই)",
+           "rt_clear": "নতুন করে পরীক্ষা শুরু (লগ মুছুন)", "rt_cleared": "লগ মোছা হয়েছে",
+           "rt_play": "প্লেব্যাক পরীক্ষা (শেষ ১০ মিনিট)", "rt_time": "সময়", "rt_step": "ধাপ", "rt_result": "ফল", "rt_detail": "বিস্তারিত", "ok": "যুক্ত হয়েছে", "removed": "সরানো হয়েছে"},
     "en": {"title": "Imou test cameras", "serial": "Serial number (SN)",
            "code": "Safety Code (on the sticker)", "name": "Name (optional)", "add": "Link",
            "unlink": "Unlink (unbind)", "none": "No test camera yet.",
@@ -28,7 +32,11 @@ L = {
                     "\"owner test device\" — watch live, alerts and snapshots in the app. Never link a "
                     "customer's camera this way without them present and agreeing.",
            "off": "The Imou keys are not green yet — press Integrations → Imou → Test first.",
-           "state": "State", "cams": "Cameras", "lat": "Alert delay", "ok": "Linked", "removed": "Unlinked"},
+           "state": "State", "cams": "Cameras", "lat": "Alert delay",
+           "rt_title": "Real test — result of each step", "rt_none": "No step run yet — link the camera on the phone, open live, walk in front of the camera.",
+           "rt_log": "Log (newest first)", "rt_report": "If something fails, copy this text and send it (no secrets in it)",
+           "rt_clear": "Start a fresh test (clear the log)", "rt_cleared": "Log cleared",
+           "rt_play": "Test playback (last 10 min)", "rt_time": "Time", "rt_step": "Step", "rt_result": "Result", "rt_detail": "Detail", "ok": "Linked", "removed": "Unlinked"},
 }
 
 
@@ -53,7 +61,7 @@ def rows_for(user, lang="en"):
                           ((c.compat or {}).get("imou_latency_s") or []) if isinstance(x, (int, float)))
             last = [x for c in qs.only("compat") for x in ((c.compat or {}).get("imou_latency_s") or [])[-1:]]
             out.append({"link": l.id, "serial": s, "site": l.site.name, "status": l.status,
-                        "cameras": cams,
+                        "cameras": cams, "cam_id": qs.values_list("id", flat=True).first(),
                         "latency": _lat_text(last[-1], lats, lang) if lats and last else "—",
                         "test": s in ((l.state or {}).get("owner_test") or [])})
     return out
@@ -83,6 +91,19 @@ def imou_devices(request):
                 msg = lab["ok"]
             except V.BindRefused as e:
                 err = e.bn if lang == "bn" else e.en
+        elif act == "test_playback":
+            # imou-rt: ask Imou for a playback address of the last 10 minutes
+            # of the owner's OWN camera; only the result is shown (no video
+            # on this page) and it lands in the real-test log
+            msg = playback_probe(request.owner, request.POST.get("camera"), lang)
+        elif act == "clear_rt":
+            # imou-rt: start a fresh real test (only the owner's own places)
+            from core.models import ShopSite
+            from core.cctv_act_views import guard_update
+            from core.logic import cctv_realtest as RT
+            for site in ShopSite.objects.filter(owner=request.owner):
+                guard_update(site, RT.KEY, lambda v: v.update(ev=[]))
+            msg = lab["rt_cleared"]
         elif act == "unlink":
             from core.models import CctvCloudLink
             link = CctvCloudLink.objects.filter(pk=request.POST.get("link"), site__owner=request.owner,
@@ -95,7 +116,63 @@ def imou_devices(request):
     return page(request, "owner/imou_devices.html",
                 {"L": lab, "rows": rows_for(request.owner, lang), "on": CC.enabled("imou"),
                  "consent": V.CONSENT_TEXT[0] if lang == "bn" else V.CONSENT_TEXT[1],
-                 "err": err, "usage": _usage(lang)}, nav="imou_devices")
+                 "err": err, "usage": _usage(lang), "rt": realtest_view(request.owner, lang)},
+                nav="imou_devices")
+
+
+def playback_probe(user, camera_id, lang):
+    import time as _t
+    from core import cctv_connect_views as V
+    from core.logic import cctv_connect as CC
+    from core.logic import cctv_realtest as RT
+    from core.models import ShopCamera
+    cid = str(camera_id or "").strip()
+    cam = (ShopCamera.objects.filter(pk=int(cid), site__owner=user, vendor="imou")
+           .select_related("site").first() if cid.isdigit() else None)
+    if cam is None:
+        return "—"
+    t0 = _t.monotonic()
+    now = _t.time()
+    try:
+        out = V.stream_for(cam, "playback", start=now - 600, end=now - 30)
+    except CC.ConnectError as e:
+        RT.record(cam.site, "playback", False, e.code, vendor="imou", camera_id=cam.id,
+                  decision="admin_probe", ms=int((_t.monotonic() - t0) * 1000))
+        return RT.hint(e.code, lang) or e.code
+    ok = out.get("proto") == "hls" and bool(out.get("url"))
+    RT.record(cam.site, "playback", ok, "" if ok else str(out.get("proto") or "no_stream"),
+              vendor="imou", camera_id=cam.id, proto=out.get("proto"),
+              host=RT.host_of(out.get("url")), records=len(out.get("records") or []),
+              source=out.get("source"), decision="admin_probe",
+              ms=int((_t.monotonic() - t0) * 1000))
+    return "OK HLS" if ok else (RT.hint(out.get("proto"), lang) or str(out.get("proto")))
+
+
+def realtest_view(user, lang):
+    """imou-rt: the owner's own real-test checklist + log + copyable report.
+    Only this owner's places; secrets never stored (see cctv_realtest)."""
+    from datetime import datetime, timedelta
+    from core.models import ShopSite
+    from core.logic import cctv_realtest as RT
+    evs = []
+    for site in ShopSite.objects.filter(owner=user).only("id", "guard", "owner"):
+        evs.extend(RT.events(site))
+    evs.sort(key=lambda e: float(e.get("t") or 0))
+    lab = RT.LABELS["bn" if lang == "bn" else "en"]
+    bd = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    checks = []
+    for c, row in RT.checklist(evs).items():
+        state = "todo" if row["ok"] is None else ("pass" if row["ok"] else "fail")
+        checks.append({"key": c, "label": lab[c], "state": state, "state_label": lab[state]})
+    rows = []
+    for e in reversed(evs[-40:]):
+        ts = (datetime.utcfromtimestamp(float(e.get("t") or 0)) + timedelta(hours=6)).strftime(
+            "%d/%m %H:%M:%S")
+        rows.append({"time": ts.translate(bd) if lang == "bn" else ts, "vendor": e.get("vendor", ""),
+                     "step": e.get("step", ""), "ok": bool(e.get("ok")), "code": e.get("code", ""),
+                     "detail": RT.describe(e, lang)})
+    return {"checks": checks, "rows": rows, "report": RT.report_text(evs, lang) if evs else "",
+            "any": bool(evs)}
 
 
 def _lat_text(last, lats, lang):

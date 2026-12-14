@@ -20,6 +20,8 @@ set -u
 OUT="${REALITY_OUT:-$PWD/reality_out}"
 PKG=com.assisto.assisto
 DEV=/sdcard/Android/data/$PKG/files/reality
+# antitheft-nine: background watchers live this long (the battery hour needs more)
+LIVE_S="${REALITY_LIVE_SECONDS:-3000}"
 EMU_OPTS="${REALITY_EMU_OPTS:--no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim}"
 # rt2: the matrix job builds ONE debug test APK (start + its group baked in via
 # --dart-define=REALITY_ONLY) BEFORE the emulator boots; `flutter drive
@@ -33,6 +35,22 @@ A() { timeout "${T:-60}" adb "$@"; }
 alive() { [ "$(T=10 A shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; }
 
 prep_device() {
+  # antitheft-nine: the FCM wake-up proof hands the push to the phone the way
+  # Play services does (c2dm RECEIVE broadcast) -> needs adbd as root, BEFORE
+  # the logcat reader starts (adb root restarts adbd). google_apis image.
+  case ",${REALITY_ONLY:-}," in *atnine*|*atbattery*)
+    timeout 30 adb root >/dev/null 2>&1 || true; sleep 3
+    timeout 60 adb wait-for-device >/dev/null 2>&1 || true ;;
+  esac
+  # antitheft-nine: the emulator reports "on the charger" and the server
+  # (rightly) ignores a grab of a CHARGING phone -> every anti-theft run
+  # starts unplugged, like a phone in a pocket / on a shop counter.
+  case ",${REALITY_ONLY:-}," in *atproof*|*atnine*|*atbattery*)
+    timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true
+    # antitheft-nine: location ON (the google_apis image can start with it off;
+    # then no event carries a location)
+    timeout 10 adb shell cmd location set-location-enabled true >/dev/null 2>&1 || true ;;
+  esac
   # rf1: NO soft keyboard. Run 40205920547: 4 of 6 emulator deaths came seconds
   # after "showSoftInput ... show(ime())" (the IME window + the app's viewport
   # resize -> 6-18 s frames -> host emulator Segmentation fault under
@@ -51,7 +69,7 @@ prep_device() {
   A shell settings put global animator_duration_scale 0 || true
   # live logcat (APPENDS across emulator restarts; the shot watcher and
   # summarize.py read it)
-  ( timeout 3000 adb logcat -v time >> "$OUT/live_logcat.txt" 2>&1 ) &
+  ( timeout $LIVE_S adb logcat -v time >> "$OUT/live_logcat.txt" 2>&1 ) &
   # pre-grant runtime permissions once the app is installed
   ( for _ in $(seq 1 120); do
       if timeout 10 adb shell pm list packages 2>/dev/null | grep -q "$PKG"; then
@@ -96,7 +114,7 @@ prep_device
 # Host-side screenshots: the app prints `REALITY_SHOT <file>`; grab the real
 # screen and touch an ack in the app's external dir so the flow continues at
 # once (the app gives up after 6 s if the ack never lands).
-( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
     | grep --line-buffered -oE 'REALITY_SHOT [A-Za-z0-9_.-]+\.png' \
     | while read -r _ f; do
         timeout 20 adb exec-out screencap -p > "$OUT/shots/$f" 2>/dev/null || true
@@ -117,9 +135,12 @@ net_mode() {  # $1 = off|on
     timeout 20 adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
     timeout 10 adb shell svc wifi enable >/dev/null 2>&1 || true
     timeout 10 adb shell svc data enable >/dev/null 2>&1 || true
+    timeout 10 adb emu network speed full >/dev/null 2>&1 || true  # flag-cctv-e2e
+    sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >/dev/null 2>&1 || true  # flag-cctv-e2e
+    sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true  # cctv-preview: never leave 2G on
   fi
 }
-( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
     | grep --line-buffered -oE 'REALITY_NET (off|on) [A-Za-z0-9_.-]+' \
     | while read -r _ mode f; do
         net_mode "$mode"
@@ -127,16 +148,207 @@ net_mode() {  # $1 = off|on
         echo "$(date +%T) net $mode $f" >> "$OUT/net.log"
       done ) &
 
+# flag-cctv-e2e: the CCTV alert flow asks for a slow network and for the
+# notification shade. `REALITY_NETSPEED <gprs|edge|full> <file>` sets the
+# emulator's modem speed + latency (adb emu; adb itself is not throttled);
+# `REALITY_SHADE <open|close> <file>` pulls the shade down / up so the next
+# REALITY_SHOT shows the real notification. Both ack like a screenshot.
+( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+    | grep --line-buffered -oE 'REALITY_(NETSPEED|SHADE) [a-z]+ [A-Za-z0-9_.-]+' \
+    | while read -r cmd arg f; do
+        case "$cmd:$arg" in
+          REALITY_NETSPEED:full) timeout 10 adb emu network speed full >/dev/null 2>&1 || true
+                                 timeout 10 adb emu network delay none >/dev/null 2>&1 || true
+                                 sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true ;;
+          # block = the phone cannot reach the test backend at all. Done on
+          # the RUNNER (the emulator's 10.0.2.2:8700 is the host's loopback
+          # :8700): airplane mode and an in-device iptables (no su on this
+          # image) both left it reachable (runs 44181292975, 44219548996).
+          # Real TCP resets; unblock removes the rule.
+          REALITY_NETSPEED:block)   sudo -n iptables -I INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >> "$OUT/net.log" 2>&1 || echo "block failed" >> "$OUT/net.log" ;;
+          REALITY_NETSPEED:unblock) for _ in 1 2 3; do sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >/dev/null 2>&1 || break; done ;;
+          # cctv-preview: `adb emu network speed` did NOT slow the app's
+          # traffic to 10.0.2.2 (run 44247913973: /shop/events in 78 ms on
+          # "gprs"). The real limit is on the runner: everything the backend
+          # (:8700) sends to the phone goes through netem (rate + delay);
+          # adb, the emulator console and the shot watcher are untouched.
+          # 2g = 64 kbit/s down, 300 ms each way (a busy 2G / weak EDGE cell).
+          REALITY_NETSPEED:*)    timeout 10 adb emu network speed "$arg" >/dev/null 2>&1 || true
+                                 timeout 10 adb emu network delay gprs >/dev/null 2>&1 || true
+                                 case "$arg" in edge) rate=200kbit ;; *) rate=64kbit ;; esac
+                                 sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true
+                                 { sudo -n tc qdisc add dev lo root handle 1: prio bands 3 &&
+                                   sudo -n tc qdisc add dev lo parent 1:3 handle 30: netem delay 300ms rate "$rate" &&
+                                   sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip sport 8700 0xffff flowid 1:3 &&
+                                   sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip dport 8700 0xffff flowid 1:3 ; } >> "$OUT/net.log" 2>&1 \
+                                   || echo "tc netem failed" >> "$OUT/net.log" ;;
+          REALITY_SHADE:open)    timeout 10 adb shell cmd statusbar expand-notifications >/dev/null 2>&1 || true ;;
+          REALITY_SHADE:close)   timeout 10 adb shell cmd statusbar collapse >/dev/null 2>&1 || true ;;
+        esac
+        timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
+        echo "$(date +%T) $cmd $arg $f" >> "$OUT/net.log"
+      done ) &
+
 # sjproof: FAKE GPS for the Safe Journey proof. The app prints
 # `REALITY_GEO <lat> <lng> <file>`; the host moves the emulator's GPS
 # (`adb emu geo fix` takes longitude first; works in airplane mode too) and acks.
-( timeout 3000 tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
     | grep --line-buffered -oE 'REALITY_GEO -?[0-9.]+ -?[0-9.]+ [A-Za-z0-9_.-]+' \
     | while read -r _ lat lng f; do
         timeout 10 adb shell cmd location set-location-enabled true >/dev/null 2>&1 || true
-        timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true
+        # antitheft-nine: Android 8 (API 26) has no `cmd location`; switch GPS
+        # on the old way, and repeat the fix (the old image keeps its default
+        # location until a fix arrives while a provider is listening)
+        timeout 10 adb shell settings put secure location_providers_allowed +gps >/dev/null 2>&1 || true
+        for _ in 1 2 3; do timeout 10 adb emu geo fix "$lng" "$lat" >/dev/null 2>&1 || true; sleep 1; done
         timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
         echo "$(date +%T) geo $lat $lng $f" >> "$OUT/geo.log"
+      done ) &
+
+# circle-screenshare: Android's screen-capture consent for the screen-share
+# proof. The app prints `REALITY_PROJECTION <file>` just before it asks; the
+# host pre-allows PROJECT_MEDIA (API <= 33 then skips the dialog) and taps
+# the SystemUI "Start now" if the dialog still shows (tools/reality/
+# projection_tap.py), then acks. The flow itself waits for frames, not acks.
+( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+    | grep --line-buffered -oE 'REALITY_PROJECTION [A-Za-z0-9_.-]+' \
+    | while read -r _ f; do
+        timeout 10 adb shell appops set $PKG PROJECT_MEDIA allow >/dev/null 2>&1 || true
+        tapped=none
+        for _i in $(seq 1 15); do
+          timeout 15 adb shell uiautomator dump /sdcard/ss_ui.xml >/dev/null 2>&1 || true
+          timeout 10 adb pull /sdcard/ss_ui.xml "$OUT/ss_ui.xml" >/dev/null 2>&1 || true
+          t=$(python3 tools/reality/projection_tap.py "$OUT/ss_ui.xml" 2>/dev/null || true)
+          if [ -n "$t" ]; then
+            set -- $t
+            timeout 10 adb shell input tap "$1" "$2" >/dev/null 2>&1 || true
+            tapped="$t"
+            break
+          fi
+          sleep 1
+        done
+        timeout 10 adb shell "mkdir -p $DEV/acks && touch $DEV/acks/$f" >/dev/null 2>&1 || true
+        echo "$(date +%T) projection $f tapped=$tapped" >> "$OUT/projection.log"
+      done ) &
+
+# antitheft-e2e: generic host actions for the anti-theft E2E. The app prints
+# `REALITY_HOST <verb> <file>`; the host does it with adb and pushes the
+# command output as the ack file (the app reads it). Verbs:
+#   traces      push the labelled sensor traces (test/fixtures) to <out>/traces
+#   pin_on      set the emulator's SECURE screen lock (PIN 1379)
+#   lock_unlock screen off -> on -> unlock WITH the PIN (real USER_PRESENT)
+#   lockshot    a PIN lock for the moment (else an emulator with no lock goes
+#               straight back to the app), screen off -> on, screenshot the
+#               LOCK SCREEN to shots/<file>.png, unlock with the PIN, PIN off
+#   unplug      the emulator stops "charging" (a grab on the charger is ignored
+#               by design, and the emulator always reports AC power)
+#   battery_reset  the real (emulated) battery state again
+#   pin_off     remove the PIN again (always run by the flow's cleanup)
+AT_PIN=1379
+at_unlock() {
+  timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true; sleep 1
+  timeout 10 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true; sleep 1
+  timeout 10 adb shell input keyevent 82 >/dev/null 2>&1 || true; sleep 1
+  # antitheft-nine: Android 8's `locksettings verify` does not say
+  # "verified" -> also trust our own marker (set by pin_on / lockshot)
+  if [ -f "$OUT/.at_pin" ] || timeout 10 adb shell locksettings verify --old "$AT_PIN" 2>/dev/null | grep -qi 'verified\|success'; then
+    timeout 10 adb shell input text "$AT_PIN" >/dev/null 2>&1 || true
+    timeout 10 adb shell input keyevent KEYCODE_ENTER >/dev/null 2>&1 || true
+  fi
+  sleep 2
+}
+host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
+  case "$1" in
+    traces)
+      timeout 30 adb shell "mkdir -p $DEV/traces" 2>&1
+      for t in test/fixtures/sensor_traces/fa_*.csv; do
+        timeout 30 adb push "$t" "$DEV/traces/" >/dev/null 2>&1 && echo "pushed $(basename "$t")"
+      done ;;
+    pin_on) timeout 20 adb shell locksettings set-pin "$AT_PIN" 2>&1; touch "$OUT/.at_pin" ;;
+    pin_off) timeout 20 adb shell locksettings clear --old "$AT_PIN" 2>&1; rm -f "$OUT/.at_pin" ;;
+    lock_unlock)
+      timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
+      at_unlock
+      timeout 10 adb shell dumpsys window 2>/dev/null | grep -E 'mDreamingLockscreen|isKeyguardShowing|mShowingLockscreen' | head -3 ;;
+    unplug)
+      timeout 10 adb shell dumpsys battery unplug 2>&1
+      timeout 10 adb shell dumpsys battery set status 3 2>&1   # DISCHARGING
+      echo unplugged ;;
+    battery_reset) timeout 10 adb shell dumpsys battery reset 2>&1; echo reset ;;
+    lockshot)
+      timeout 20 adb shell locksettings set-pin "$AT_PIN" >/dev/null 2>&1 || true
+      touch "$OUT/.at_pin"
+      timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
+      timeout 10 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true; sleep 2
+      timeout 20 adb exec-out screencap -p > "$OUT/shots/$2.png" 2>/dev/null || true
+      [ -s "$OUT/shots/$2.png" ] && echo "shot $2.png" || echo "shot MISSING"
+      timeout 10 adb shell dumpsys notification --noredact 2>/dev/null | grep -c 'assisto_lost_message' | sed 's/^/lost_notif_records=/'
+      at_unlock
+      timeout 20 adb shell locksettings clear --old "$AT_PIN" >/dev/null 2>&1 || true
+      rm -f "$OUT/.at_pin" ;;
+    # antitheft-nine verbs:
+    #   admin_on   make Assisto the device admin (the owner's "lock" switch)
+    #   doze_on    unplug + screen off + force Doze (deep idle)
+    #   doze_off   undo, screen on, unlock
+    #   fcm_wake   deliver the server's silent "at_command" push as Google
+    #              Play services does (c2dm RECEIVE, high priority, root)
+    #   alarm_state  is an ALARM-usage player active? (dumpsys audio)
+    #   cam_info   the emulated cameras + Assisto's camera permission
+    #   batt_start / batt_end   the battery hour (dumpsys batterystats)
+    admin_on)
+      timeout 20 adb shell dpm set-active-admin --user 0 "$PKG/com.assisto.assisto.AssistoDeviceAdminReceiver" 2>&1 | tail -2 ;;
+    doze_on)
+      timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true
+      timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 3
+      timeout 20 adb shell dumpsys deviceidle force-idle 2>&1 | tail -1
+      timeout 10 adb shell dumpsys deviceidle get deep 2>&1 | sed 's/^/deep=/'
+      timeout 10 adb shell dumpsys power 2>/dev/null | grep -m1 -E 'mWakefulness=' ;;
+    doze_off)
+      timeout 20 adb shell dumpsys deviceidle unforce >/dev/null 2>&1 || true
+      timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true   # stay off the charger
+      at_unlock
+      timeout 10 adb shell dumpsys deviceidle get deep 2>&1 | sed 's/^/deep=/' ;;
+    fcm_wake)
+      MS=$(( $(date +%s) * 1000 ))
+      timeout 30 adb shell am broadcast -p "$PKG" -a com.google.android.c2dm.intent.RECEIVE \
+        --es kind at_command --es silent 1 \
+        --es google.delivered_priority high --es google.original_priority high --es google.priority high \
+        --es google.message_id "0:${MS}%atnine" --es google.sent_time "$MS" --es from atnine 2>&1 | tail -2
+      timeout 10 adb shell dumpsys power 2>/dev/null | grep -m1 -E 'mWakefulness=' ;;
+    alarm_state)
+      timeout 15 adb shell dumpsys audio 2>/dev/null | grep -iE 'usage=USAGE_ALARM|AudioPlaybackConfiguration' | grep -ci 'USAGE_ALARM' | sed 's/^/alarm_players=/'
+      timeout 10 adb shell dumpsys audio 2>/dev/null | grep -iE 'usage=USAGE_ALARM' | grep -m2 -oiE 'state:[a-z]+' | tr '\n' ' '; echo
+      timeout 10 adb shell dumpsys power 2>/dev/null | grep -m1 -E 'mWakefulness=' ;;
+    cam_info)
+      timeout 15 adb shell dumpsys media.camera 2>/dev/null | grep -m4 -E 'Number of camera devices|Facing' | tr -s ' '
+      timeout 10 adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 'android.permission.CAMERA: granted' || echo 'CAMERA not granted'
+      timeout 10 adb shell cmd appops get "$PKG" CAMERA 2>&1 | head -2 | tr '\n' ' '; echo
+      timeout 10 adb shell dumpsys sensor_privacy 2>/dev/null | grep -iE 'enabled|camera' | head -3 | tr -s ' ' | tr '\n' ' '; echo
+      timeout 10 adb shell dumpsys activity processes 2>/dev/null | grep -A2 "$PKG" | grep -m1 -oE 'procState=[A-Z_0-9]+|curProcState=[0-9]+|mCurCapability=[0-9a-zA-Z]+' | head -2 | tr '\n' ' '; echo ;;
+    batt_start)
+      timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true
+      timeout 20 adb shell dumpsys batterystats --reset 2>&1 | tail -1
+      timeout 10 adb shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true
+      date +%s > "$OUT/.batt_t0"
+      echo "uid=$(timeout 10 adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 -oE 'userId=[0-9]+')" ;;
+    batt_end)
+      T0=$(cat "$OUT/.batt_t0" 2>/dev/null || date +%s)
+      timeout 60 adb shell dumpsys batterystats "$PKG" > "$OUT/batterystats_app.txt" 2>&1 || true
+      timeout 90 adb shell dumpsys batterystats --checkin > "$OUT/batterystats_checkin.txt" 2>&1 || true
+      timeout 20 adb shell dumpsys alarm > "$OUT/alarm_dump.txt" 2>&1 || true
+      timeout 10 adb shell dumpsys battery reset >/dev/null 2>&1 || true
+      at_unlock
+      python3 "$GITHUB_WORKSPACE/tools/e2e/at_battery.py" "$OUT" "$PKG" "$(( $(date +%s) - T0 ))" 2>&1 | tail -6 ;;
+    *) echo "unknown verb $1" ;;
+  esac
+}
+( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
+    | grep --line-buffered -oE 'REALITY_HOST [a-z_]+ [A-Za-z0-9_.-]+' \
+    | while read -r _ verb f; do
+        host_verb "$verb" "$f" > "$OUT/.host_$f.txt" 2>&1
+        timeout 10 adb shell "mkdir -p $DEV/acks" >/dev/null 2>&1 || true
+        timeout 20 adb push "$OUT/.host_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
+        echo "$(date +%T) host $verb $f: $(tr '\n' ' ' < "$OUT/.host_$f.txt" | head -c 300)" >> "$OUT/host.log"
       done ) &
 
 echo "== settle 60 s after boot"; sleep 60
@@ -151,7 +363,9 @@ run_group() {  # $1 = group, $2 = attempt label
   left=$(( DEADLINE - $(date +%s) ))
   [ "$left" -gt 120 ] || { echo "== out of time before group $g" | tee -a "$OUT/drive.log"; return 2; }
   if ! alive; then restart_emulator || return 2; fi
-  net_mode on  # offline1st: a flow that died offline never leaves the network off
+  # offline1st: a flow that died offline never leaves the network off
+  # (proof-ledger: except drive 2 of "ledger", which must START offline)
+  [ -n "${LEDGER_KEEP_NET:-}" ] || net_mode on
   local bin=() att="$OUT/.attempt.log"
   [ -n "$APK" ] && [ -f "$APK" ] && [ "${3:-}" != "build" ] && bin=(--use-application-binary "$APK")
   echo "== flutter drive group=$g$2 ($(date +%T), ${left}s left) ${bin[*]:-(builds)}" | tee -a "$OUT/drive.log"
@@ -215,6 +429,30 @@ push_skips() {  # keep the skip list on the device while the drive installs
     done ) &
 }
 
+# proof-ledger: group "ledger" = TWO drives with a REAL app kill between them.
+# Drive 1 logs in and types khata / cashbox / mess rows in airplane mode
+# (ldg1, ends with the network still OFF); then `am force-stop` kills the app
+# process; drive 2 is a NEW process that starts offline (ldg2: rows still on
+# the phone -> online -> synced once; ldg3 mess month close; ldg4 invoices).
+if [ "$GROUPS_RUN" = "start+ledger" ]; then
+  # drive 1: NO skip push before the app's first run — adb would create the
+  # evidence dir as the shell user and the app could not write results.json
+  # (run 44244818882: "Permission denied"). The app registers only ldg1
+  # until the host's marker file exists.
+  : > "$SKIP_LOCAL"
+  run_group "start+ledger" " (ledger drive 1)"
+  echo "== ledger: killing the app for real (am force-stop $PKG); airplane mode stays as drive 1 left it" | tee -a "$OUT/drive.log"
+  T=20 A shell am force-stop "$PKG" >/dev/null 2>&1 || true
+  sleep 3
+  echo "pidof after force-stop: '$(T=10 A shell pidof "$PKG" 2>/dev/null | tr -d '\r')'" | tee -a "$OUT/drive.log"
+  T=10 A shell "echo after-kill > $DEV/ledger_phase2" >/dev/null 2>&1 || true
+  printf '%s\n' 01_language 02_login 03_onboarding > "$SKIP_LOCAL"
+  push_skips
+  LEDGER_KEEP_NET=1 run_group "start+ledger" " (ledger drive 2, after the kill)"
+  net_mode on
+  GROUPS_RUN=""
+fi
+
 for g in $GROUPS_RUN; do
   n=1
   while :; do
@@ -257,7 +495,7 @@ grep -c "REALITY_RESULT" "$OUT/live_logcat.txt" 2>/dev/null || true
 pkill -f "tail -n +1 -F $OUT/live_logcat.txt" 2>/dev/null || true
 pkill -f "adb logcat -v time" 2>/dev/null || true
 jobs -p | xargs -r kill 2>/dev/null || true
-pkill -f "timeout 3000" 2>/dev/null || true
+pkill -f "timeout $LIVE_S" 2>/dev/null || true
 # rt2: run 39895738392 — the flows ended at 03:48 but the step hung until it
 # was cancelled: after the action's own `adb emu kill` the emulator never
 # exited (netsim "GOAWAY"), and run 39884806316 idled 26 min the same way.

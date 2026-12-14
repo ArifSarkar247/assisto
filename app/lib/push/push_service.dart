@@ -1,3 +1,4 @@
+import '../screens/group_call_screen.dart' show GroupCallScreen, groupRoomOf; // group-calls
 import '../services/journey_habits.dart'; // sjstart2
 import '../screens/journey_start_screen.dart' show JourneyStartScreen; // sjstart2
 import '../audio/msg_open_tick.dart'; // circlebub
@@ -10,6 +11,7 @@ import '../screens/train/dest_alarm_screen.dart' show DestAlarmScreen; // sjtrai
 import '../train/dest_alarm_fullscreen.dart' show DestAlarmFullScreen; // sjtrain
 import '../train/dest_alarm_service.dart' show DestAlarmController; // sjtrain
 import '../reminders/reminder_actions.dart' show ReminderActions; // remnotes
+import '../reminders/reminder_freshness.dart' show ReminderFreshness; // proof-notif
 import '../screens/business/khata_chat_screen.dart' show ChatSide, KhataChatScreen; // tagada2
 import '../crypto/key_wiring.dart';
 import 'dart:async';
@@ -60,6 +62,9 @@ import '../family_alerts_api.dart'; // family100
 import '../family_sos/sos_alarm_screen.dart'; // fcsos
 import 'family_alert_receipt.dart'; // family100
 import '../screens/agent_core/agent_core_push.dart'; // agent-core WP-APP
+import '../messaging/ai_reply/ai_reply.dart' show AiReplyHttp; // ai-reply-core
+import '../screens/watchman/watchman_alerts.dart'; // flag-cctv-e2e
+import '../screens/watchman/watchman_source.dart'; // flag-cctv-e2e
 
 /// App-wide navigator, so a tapped push can open a screen from anywhere.
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
@@ -495,6 +500,13 @@ class PushService {
     } catch (_) {}
   }
 
+  /// flag-cctv-e2e: the emulator flow hands a server push (the CI outbox
+  /// row = what FCM would deliver) to the SAME foreground path, and taps it.
+  @visibleForTesting
+  void debugDeliverForeground(Map<String, dynamic> data) => _onForeground(data);
+  @visibleForTesting
+  void debugTap(Map<String, dynamic> data) => _open(PushPayload.fromData(data), null);
+
   void _onForeground(Map<String, dynamic> data) {
     // x2-ticks: delivered ✓✓ at once (by message id) — even for the chat
     // that is open on screen; a silent msg_sync ping draws nothing.
@@ -508,6 +520,12 @@ class PushService {
     }
     // family100: receipt for an SOS / family alert (delivery-time bar)
     unawaited(ackFamilyAlertReceipt(data));
+    // proof-notif: a reminder / family task arrived while Assisto is open ->
+    // fetch the list now so its phone alarm is set (it used to wait for the
+    // next cold start). The notification below is still drawn as before.
+    if (ReminderFreshness.isReminderChange(data)) {
+      _app?.refreshReminders(force: true);
+    }
     final p = PushPayload.fromData(data);
     // x1-calls: call-signal nudge -> poll the call queue now (no UI)
     if (p.isCallNudge) {
@@ -567,7 +585,8 @@ class PushService {
       final h = MsgPushHandler(
           backend: HttpMsgBackend(tok, lang: p.lang),
           identity: loadStoredIdentity,
-          sink: FlnMsgSink());
+          sink: FlnMsgSink(),
+          ai: AiReplyHttp(tok, lang: p.lang)); // ai-reply-core
       unawaited(h.onPush(p).then((ok) {
         if (ok) {
           unawaited(MsgPushDone.mark(data));
@@ -758,6 +777,20 @@ class PushService {
       _openChat(chat.kind, chat.id);
       return;
     }
+    // flag-cctv-e2e: a CCTV alert tap opens THAT place's alerts (photo,
+    // Live, 999 on the card) — not the general CCTV / Shop Box page.
+    if (p.kind == 'shop_alert' && action == null) {
+      final site = int.tryParse(p.data['site_id'] ?? '');
+      final n = _nav?.currentState;
+      if (site != null && site > 0 && n != null) {
+        n.push(MaterialPageRoute(
+            builder: (_) => WatchmanAlertsScreen(
+                source: ApiWatchmanSource(app.api),
+                siteId: site,
+                owner: (p.data['viewer'] ?? '').toLowerCase() != 'true')));
+        return;
+      }
+    }
     // agent-core WP-APP: an approval push opens THAT card (flag-gated).
     if (p.isAgentApproval) {
       final n = _nav?.currentState;
@@ -806,12 +839,19 @@ class PushService {
         };
         final kind = p.isVideo ? 'video' : 'voice';
         if (action == PushNotifier.actionAccept) {
+          final room = groupRoomOf(p.data); // group-calls
           nav.push(MaterialPageRoute(
-              builder: (_) => CircleCallScreen(
-                  member: member,
-                  kind: kind,
-                  outgoing: false,
-                  callId: int.tryParse(p.callId))));
+              builder: (_) => room != null
+                  ? GroupCallScreen(
+                      roomId: room,
+                      answerCallId: int.tryParse(p.callId),
+                      video: p.isVideo,
+                      title: p.callerName)
+                  : CircleCallScreen(
+                      member: member,
+                      kind: kind,
+                      outgoing: false,
+                      callId: int.tryParse(p.callId))));
         } else {
           // plain tap / full-screen launch: ring first, user decides.
           nav.push(MaterialPageRoute(

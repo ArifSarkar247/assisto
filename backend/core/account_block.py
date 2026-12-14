@@ -51,6 +51,16 @@ class BlockAwareTokenAuthentication(TokenAuthentication):
     def authenticate(self, request):
         res = super().authenticate(request)
         if res is not None:
+            # hzteam: a managed (account-switch) session may never touch the
+            # account's security, money, push or manager list.
+            from . import managed_profiles as MP
+            if MP.is_managed_session(res[1]) and MP.denied_path(
+                    getattr(request, "path", "")):
+                raise exceptions.PermissionDenied("managed_profile_denied")
+            # hidden-admin: a manager's personal account never posts in
+            # the official community's groups (core/hidden_admins.py).
+            from .hidden_admins import check_request as _hidden_check
+            _hidden_check(request, res[0])
             # own-device: a request FROM the user's protected phone (same
             # X-Device-Id as its engine) resolves a went-dark latch. Cheap
             # (no header -> nothing), never raises.

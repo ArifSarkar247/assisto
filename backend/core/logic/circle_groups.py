@@ -740,7 +740,7 @@ def can_redeem_invite(joiner_rel_state, current_size, size_limit=SIZE_LIMIT_DEFA
     return {"allowed": True, "reason": "ok"}
 
 
-def group_invite_url(token, base_url="https://assisto.asalify.com"):
+def group_invite_url(token, base_url="https://lifeassisto.com"):
     """The deep-link string encoded into the shareable group invite / QR."""
     return "%s/g/%s" % (base_url, token)
 

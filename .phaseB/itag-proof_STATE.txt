@@ -1,0 +1,3 @@
+itag-proof PAUSED (6 Dec): agent/itag-proof head = this commit (b331-based; origin/main NOT merged: b331 x main conflicts are the integrator's b333 job). Last pushed: ci/itag-proof7-arb (d77bd41e = 6e41729d + ARB), checks 47624439155 was in progress at pause.
+Proven: JVM 22 tests + ItagChannel compile (47607036785), checks green on proof6 (47614456704), reality flow 41i grade A (47620566694, left-behind 10.1 s, 14 shots reviewed). Last fix (proof7): no green watch banner while Bluetooth is off.
+On RESUME: check 47624439155; if green send GREEN (ci/itag-proof7-arb, d77bd41e, ARB .phaseB/up_itag-proof_arb.json) to integrator aa4b20e8703c2cd9d; row 35 stays ~3/10 until the owner's real-iTag test (ITAG_FIRST_TEST_BN.md).

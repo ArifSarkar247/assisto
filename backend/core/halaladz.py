@@ -177,6 +177,82 @@ def _post(url, raw_body, headers, timeout=HTTP_TIMEOUT_S):
     return code, js if isinstance(js, dict) else {}
 
 
+_ID_KEYS = ("halaladz_user_id", "hz_account_id", "halaladz_account_id", "account_id", "publisher_id", "advertiser_id", "user_id", "id")
+_NAME_KEYS = ("display_name", "halaladz_name", "halaladz_display_name", "name", "publisher_name", "account_name", "business_name")
+
+
+def parse_link_reply(js):
+    """(account id, display name) from HalalAdz's 200 reply: flat keys or one
+    nested object (account / publisher / user / data / linked_account)."""
+    def pick(d, keys):
+        for k in keys:
+            v = d.get(k)
+            if isinstance(v, (str, int)) and str(v).strip():
+                return str(v).strip()
+        return ""
+    objs = [js] + [js[k] for k in ("account", "publisher", "user", "data", "linked_account")
+                   if isinstance(js.get(k), dict)]
+    acc = name = ""
+    for d in objs:
+        acc = acc or pick(d, _ID_KEYS if d is not js else _ID_KEYS[:-1])
+        name = name or pick(d, _NAME_KEYS)
+    return acc[:64], name[:120]
+
+
+def parse_publisher(js):
+    """hzteam: True when HalalAdz says this account is a PUBLISHER —
+    account_type / role / type / account_role == "publisher" (any case) or
+    is_publisher true, flat or in one nested object. Anything else (or no
+    field at all) -> False, i.e. the user asks to join like everyone else."""
+    if not isinstance(js, dict):
+        return False
+    objs = [js] + [js[k] for k in ("account", "publisher", "user", "data", "linked_account")
+                   if isinstance(js.get(k), dict)]
+    for d in objs:
+        if d.get("is_publisher") is True or str(d.get("is_publisher")).lower() == "true":
+            return True
+        for k in ("account_type", "role", "type", "account_role"):
+            v = d.get(k)
+            if isinstance(v, str) and v.strip().lower() == "publisher":
+                return True
+            if isinstance(v, list) and any(str(x).strip().lower() == "publisher" for x in v):
+                return True
+    return False
+
+
+def publisher_instant_join(user, community):
+    """hzteam: a linked HalalAdz PUBLISHER joins any group of the OFFICIAL
+    HalalAdz community at once (no admin approval)."""
+    if user is None or community is None or not getattr(user, "is_authenticated", False):
+        return False
+    o = official()
+    if o is None or o.community_id != getattr(community, "id", None):
+        return False
+    from .models import HalalAdzLink
+    return HalalAdzLink.objects.filter(user=user, is_publisher=True).exists()
+
+
+def join_now(group, user):
+    """hzteam: add `user` to the community group at once (+ its E2E group)."""
+    from . import channels_service as CS
+    from .models import CommunityMember
+    m, _ = CommunityMember.objects.get_or_create(
+        community=group.community, group=group, member=user,
+        defaults={"role": "member", "status": "active"})
+    if m.status != "active":
+        m.status = "active"
+        m.save(update_fields=["status"])
+    CS.mirror_member(group, user.id, m.role)
+    return m
+
+
+
+    """Key names only (never values) — for logs."""
+    if isinstance(v, dict) and depth < 3:
+        return {k: _key_shape(x, depth + 1) for k, x in list(v.items())[:20]}
+    return type(v).__name__
+
+
 def request_link(user, code):
     """Ask HalalAdz to confirm `code` for this user. Returns
     {"hz_account_id", "display_name"} or raises LinkError(reason, status)."""
@@ -185,6 +261,10 @@ def request_link(user, code):
     ts = int(time.time())
     headers = {"Content-Type": "application/json",
                "User-Agent": "Assisto-HalalAdz/1",
+               # 6 Dec: HalalAdz reads the same header names in both directions
+               # (X-HZ-*); the X-Assisto-* copies stay for the first spec.
+               "X-HZ-Timestamp": str(ts),
+               "X-HZ-Signature": outbound_signature(ts, raw),
                "X-Assisto-Timestamp": str(ts),
                "X-Assisto-Signature": outbound_signature(ts, raw)}
     status, js = _post(api_base() + LINK_PATH, raw, headers)
@@ -198,11 +278,14 @@ def request_link(user, code):
         raise LinkError("rate_limited", 429)
     if status != 200:
         raise LinkError("unreachable", 502)
-    acc = str(js.get("hz_account_id") or js.get("account_id") or "").strip()[:64]
-    name = str(js.get("display_name") or js.get("name") or "").strip()[:120]
+    acc, name = parse_link_reply(js)
     if not acc:
+        import logging
+        logging.getLogger("core.halaladz").warning(
+            "halaladz link: 200 without an account id; reply keys=%s", _key_shape(js))
         raise LinkError("unreachable", 502)
-    return {"hz_account_id": acc, "display_name": name}
+    return {"hz_account_id": acc, "display_name": name,
+            "is_publisher": parse_publisher(js)}
 
 
 MSG = {

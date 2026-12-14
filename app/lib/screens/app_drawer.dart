@@ -14,6 +14,7 @@ import 'assisto_chats_screen.dart';
 import '../widgets/robo_id.dart';
 import '../widgets/circle_badges.dart';
 import '../growth/invite_screen.dart';
+import '../halaladz/managed_ui.dart' show ManagedSwitchTile; // hzteam
 
 /// Left sidebar — the app's navigation hub (modern AI-chat style). The main
 /// screen is only the chat; everything else lives here.
@@ -291,6 +292,9 @@ class _AppDrawerState extends State<AppDrawer> {
                   title: Text(t.settingsTitle),
                   onTap: () => _push((_) => const SettingsScreen()),
                 ),
+                // hzteam: act as a managed official profile (HalalAdz Team) /
+                // switch back — drawn only for its managers
+                const ManagedSwitchTile(),
                 ListTile(
                   leading: Icon(Icons.workspace_premium_rounded,
                       color: scheme.onSurfaceVariant),

@@ -63,8 +63,10 @@ def _admin_count(group):
 
 
 def _active_count(group):
+    from .hidden_admins import hidden_ids_for_circle_group
     return CircleGroupMember.objects.filter(
-        group=group, status=G.MEMBERSHIP_ACTIVE).count()
+        group=group, status=G.MEMBERSHIP_ACTIVE).exclude(
+        member_id__in=hidden_ids_for_circle_group(group.id)).count()
 
 
 def _c1_variants(phone):
@@ -108,10 +110,20 @@ def _group_dict(group, me):
         "my_role": (mine.role if mine else None),
         "my_member_id": (mine.id if mine else None),
         "created_at": group.created_at.isoformat(),
+        # hzteam: honest line when the HalalAdz Help bot reads this group
+        "bot_notice": _bot_notice(group.id),
         # m1-messenger: the viewer's ⋮ state (mute / disappearing / theme /
         # favourite) so a reload shows what the server actually holds.
         **_m1_group_prefs(group, me),
     }
+
+
+def _bot_notice(gid):
+    try:
+        from . import halaladz_bot
+        return halaladz_bot.notice_for_circle_group(gid)
+    except Exception:
+        return None
 
 
 def _m1_group_prefs(group, me):
@@ -238,7 +250,16 @@ class CircleGroupMembersView(APIView):
         out = []
         rows = list(rows)
         edges = _my_call_edges(me, [r.member for r in rows])  # callsbar
+        try:   # hzteam: the HalalAdz Help bot is labelled as a bot
+            from . import halaladz_bot
+            bot_id = halaladz_bot.bot_user_id()
+        except Exception:
+            bot_id = None
+        from .hidden_admins import hidden_ids_for_circle_group
+        hide = hidden_ids_for_circle_group(g.id) - {me.id}
         for r in rows:
+            if r.member_id in hide:   # hidden-admin: never listed, no key
+                continue
             is_self = (r.member_id == me.id)
             hist = []
             if is_self:
@@ -261,6 +282,7 @@ class CircleGroupMembersView(APIView):
                 "key_id": kid,
                 "key_history": hist,
                 "is_self": is_self,
+                "is_bot": bool(bot_id and r.member_id == bot_id),
                 # callsbar: my circle edge for a one-tap 1:1 call (or None)
                 "circle_member_id": edges.get(r.member_id),
                 "my_member_id": (mine.id if mine else None),
@@ -445,6 +467,27 @@ class CircleGroupMessagesView(APIView):
         # not-plaintext fields WITHOUT ever accepting plaintext: the per_recipient
         # map is itself still validated for forbidden keys below.
         pr = env.get("per_recipient")
+        # circle-chat (E2E membership change): a phone with a STALE roster
+        # (offline queue, a failed roster refresh) may still seal a copy for
+        # a member who was REMOVED. Membership rows are reused on re-add, so
+        # that copy would open for them later (and feed the history
+        # re-share). Drop every copy / recipient id that is not an ACTIVE
+        # member right now — before the first copy is lifted to the top.
+        stale = []
+        if isinstance(pr, dict) and pr:
+            active = {str(i) for i in CircleGroupMember.objects.filter(
+                group=g, status=G.MEMBERSHIP_ACTIVE).values_list("id", flat=True)}
+            stale = [k for k in pr if str(k) not in active]
+            if stale:
+                pr = {k: v for k, v in pr.items() if str(k) in active}
+                env["per_recipient"] = pr
+                rids0 = env.get("recipient_ids")
+                if isinstance(rids0, list):
+                    env["recipient_ids"] = [r for r in rids0 if str(r) in active]
+                if not pr:
+                    return Response(
+                        {"detail": "members_changed", "reason": "members_changed"},
+                        status=status.HTTP_409_CONFLICT)
         if isinstance(pr, dict) and pr and not env.get("ciphertext"):
             first = None
             rids = env.get("recipient_ids") or []
@@ -520,8 +563,12 @@ class CircleGroupMessagesView(APIView):
                 group=g, status=G.MEMBERSHIP_ACTIVE).exclude(
                 member=request.user).values_list("member_id", flat=True))
         push.hook_group_message(request.user, g, x)   # key-gated, never raises
-        return Response({"id": x.id, "ok": True, "mentions": mentions},
-                        status=status.HTTP_201_CREATED)
+        from . import halaladz_bot   # hzteam: help-group bot (cheap gate)
+        halaladz_bot.on_group_message(g, x)
+        out = {"id": x.id, "ok": True, "mentions": mentions}
+        if stale:   # circle-chat: the phone refreshes its roster
+            out["dropped_recipients"] = len(stale)
+        return Response(out, status=status.HTTP_201_CREATED)
 
 
 class CircleGroupMessageActionView(APIView):

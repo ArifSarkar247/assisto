@@ -83,21 +83,34 @@ object LastLocation {
             val out = AtomicReference<Location?>(null)
             val done = CountDownLatch(1)
             if (Build.VERSION.SDK_INT >= 30) {
-                val cancel = android.os.CancellationSignal()
-                @Suppress("MissingPermission")
-                lm.getCurrentLocation(provider, cancel,
-                    java.util.concurrent.Executor { r -> r.run() },
-                    java.util.function.Consumer<Location?> { loc ->
-                        out.set(loc)
-                        done.countDown()
-                    })
-                if (!done.await(timeoutMs, TimeUnit.MILLISECONDS)) {
-                    try { cancel.cancel() } catch (_: Throwable) {}
+                // antitheft-nine (found on the API 34 emulator): asking ONLY
+                // "fused" got no answer within the timeout although GPS had a
+                // fix (fused can wait for Google's location service / network
+                // consent; phones without Google services have no fused at
+                // all). Ask every enabled provider at once; the first real fix
+                // wins, and we stop early only when all answered empty.
+                val provs = enabledProviders(lm).ifEmpty { listOf(provider) }
+                val left = java.util.concurrent.atomic.AtomicInteger(provs.size)
+                val cancels = provs.map { android.os.CancellationSignal() }
+                provs.forEachIndexed { i, p ->
+                    try {
+                        @Suppress("MissingPermission")
+                        lm.getCurrentLocation(p, cancels[i],
+                            java.util.concurrent.Executor { r -> r.run() },
+                            java.util.function.Consumer<Location?> { loc ->
+                                if (loc != null && out.compareAndSet(null, loc)) done.countDown()
+                                else if (left.decrementAndGet() == 0) done.countDown()
+                            })
+                    } catch (_: Throwable) {
+                        if (left.decrementAndGet() == 0) done.countDown()
+                    }
                 }
+                done.await(timeoutMs, TimeUnit.MILLISECONDS)
+                cancels.forEach { c -> try { c.cancel() } catch (_: Throwable) {} }
             } else {
                 val listener = object : LocationListener {
                     override fun onLocationChanged(location: Location) {
-                        out.set(location)
+                        out.compareAndSet(null, location)
                         done.countDown()
                     }
                     // must be overridden: abstract before Android 10, and a
@@ -107,8 +120,13 @@ object LastLocation {
                     override fun onProviderEnabled(p: String) {}
                     override fun onProviderDisabled(p: String) {}
                 }
-                @Suppress("MissingPermission", "DEPRECATION")
-                lm.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+                // antitheft-nine: every enabled provider (as on Android 11+)
+                for (p in enabledProviders(lm).ifEmpty { listOf(provider) }) {
+                    try {
+                        @Suppress("MissingPermission", "DEPRECATION")
+                        lm.requestSingleUpdate(p, listener, Looper.getMainLooper())
+                    } catch (_: Throwable) {}
+                }
                 done.await(timeoutMs, TimeUnit.MILLISECONDS)
                 try { lm.removeUpdates(listener) } catch (_: Throwable) {}
             }
@@ -137,6 +155,13 @@ object LastLocation {
             } else true
         } catch (_: Throwable) {}
         return m
+    }
+
+    /** antitheft-nine: fused / GPS / network that are switched on. */
+    private fun enabledProviders(lm: LocationManager): List<String> {
+        val enabled = try { lm.getProviders(true) } catch (_: Throwable) { emptyList<String>() }
+        return listOf("fused", LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+            .filter { enabled.contains(it) }
     }
 
     private fun pickProvider(lm: LocationManager): String? {
