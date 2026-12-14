@@ -1,4 +1,14 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+
+**১৪ ডিসেম্বর — কাজ ২ শেষ: নতুন ভার্সন 10386, internal আর closed testing-এ আপলোড হয়েছে (production-এ নয়):**
+- রিলিজ-গেটের সব পরীক্ষা সফল। সার্ভারও আপডেট হয়েছে (আগে ব্যাকআপ নেওয়া হয়েছে, আর ব্যাকআপ R2-এ পৌঁছেছে)। আপনার HalalAdz এডমিন অবস্থা আবার যাচাই করা হয়েছে, ঠিক আছে।
+- এতে যা আছে: CCTV-র ভুল সতর্কতা কমানো, Guard Box, iTag, গাড়ির ট্র্যাকার, Imou ক্যামেরার রেকর্ডিং দেখা, চুরি-রোধ (Android ৮-এ ছবিসহ), SOS নম্বর অফলাইনেও থাকা, Xiaomi/vivo ফোনে কলের রিং ঠিক করার ধাপ, আর My Circle চ্যাটের সমাধান।
+- **ফোনে পরীক্ষা:**
+  ১. Play Store → Assisto → Update। ভার্সন 10386 এসেছে কিনা দেখুন।
+  ২. অন্য একটি ফোন থেকে My Circle-এ আপনাকে কল করুন, আপনার ফোন লক রেখে। রিং না এলে কলের সেটিংসে আপনার ব্র্যান্ডের জন্য "লক স্ক্রিনে দেখাও / ব্যাকগ্রাউন্ডে খোলো" ধাপ আছে কিনা দেখুন।
+  ৩. CCTV → আপনার Imou ক্যামেরা → আগের ক্লিপ। রেকর্ডিং থাকা ঘণ্টাগুলো রঙিন দেখাবে। একটিতে চাপলে ভিডিও চলবে কিনা দেখুন।
+  ৪. iTag যোগ করুন, তারপর চাবি রেখে দূরে যান। "ফেলে এসেছেন" সতর্কতা আসে কিনা দেখুন।
+- নতুন নিয়ম: রেকর্ডিং দেখলেও এখন মাসিক ডেটার সীমা থেকে কাটা যাবে।
 > ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10386** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10386 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **১৪ ডিসেম্বর — অফ-সাইট ব্যাকআপ চালু ও যাচাই করা হয়েছে:**
