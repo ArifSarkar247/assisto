@@ -66,6 +66,8 @@ Future<ChatMenuAction?> showChatMenu(
   final t = AppLocalizations.of(context);
   final rows = <_Row>[
     _Row(ChatMenuAction.contactInfo, Icons.person_outline_rounded, (t) => t.msgrChatContactInfo),
+    if (aiReply) // ai-reply-core
+      _Row(ChatMenuAction.aiReply, Icons.quickreply_rounded, (t) => t.aiReplyMenu),
     _Row(ChatMenuAction.search, Icons.search_rounded, (t) => t.msgrChatSearch),
     _Row(ChatMenuAction.selectMessages, Icons.checklist_rtl_rounded, (t) => t.msgrChatSelectMessages),
     _Row(ChatMenuAction.mute, Icons.notifications_off_rounded, (t) => t.msgrChatMute, submenu: true),
@@ -87,8 +89,6 @@ Future<ChatMenuAction?> showChatMenu(
     // (it silently placed a 1:1 voice call) removed — dead / misleading.
     _Row(ChatMenuAction.scheduleCall, Icons.schedule_rounded, (t) => t.msgrChatScheduleCall),
     const _Row.divider(),
-    if (aiReply) // ai-reply-core
-      _Row(ChatMenuAction.aiReply, Icons.quickreply_rounded, (t) => t.aiReplyMenu),
     _Row(ChatMenuAction.summarise, Icons.auto_awesome_rounded, (t) => t.msgrChatSummarise),
     _Row(ChatMenuAction.makeReminder, Icons.alarm_add_rounded, (t) => t.msgrChatMakeReminder),
     _Row(ChatMenuAction.translate, Icons.translate_rounded, (t) => t.msgrChatTranslate),

@@ -60,6 +60,8 @@ Future<GroupMenuAction?> showGroupMenuSheet(
           children: [
             _item(ctx, Icons.info_outline_rounded, t.grpMenuGroupInfo,
                 GroupMenuAction.groupInfo),
+            if (aiReply) // ai-reply-core
+              _item(ctx, Icons.quickreply_rounded, t.aiReplyMenu, GroupMenuAction.aiReply),
             _item(ctx, Icons.perm_media_rounded, t.grpMenuGroupMedia,
                 GroupMenuAction.groupMedia),
             _item(ctx, Icons.search_rounded, t.grpMenuSearch,
@@ -100,8 +102,6 @@ Future<GroupMenuAction?> showGroupMenuSheet(
                 GroupMenuAction.newGroupCall),
             const Divider(height: 1),
             // Assisto extras — AI runs only on already-decrypted messages.
-            if (aiReply) // ai-reply-core
-              _item(ctx, Icons.quickreply_rounded, t.aiReplyMenu, GroupMenuAction.aiReply),
             _item(ctx, Icons.auto_awesome_rounded, t.grpMenuSummarise,
                 GroupMenuAction.summarise),
             _item(ctx, Icons.alarm_add_rounded, t.grpMenuMakeReminder,
