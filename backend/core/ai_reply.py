@@ -359,7 +359,16 @@ def _clip_context(ctx):
     return out
 
 
-def _task(kind, lang, style, busy_label=""):
+# ai-replies (14 Dec): the chat's long-answer rules (headings, steps, a
+# summary first, a follow-up offer) are for Assisto's OWN answers; a reply the
+# user sends as himself must be one short chat line. This note rides in the
+# system block so it outranks the general answer format.
+REPLY_MODE_NOTE = ("REPLY-DRAFT MODE: you are not answering the user; you write short chat messages "
+                   "he will send as himself. The detailed-answer format rules do not apply here: no "
+                   "headings, lists, summaries, advice or follow-up offers. Output only the JSON object.")
+
+
+def _task(kind, lang, style, busy_label="", is_group=False):
     n = "ONE short reply" if kind in ("auto", "busy") else "3 different short replies"
     lines = [
         "You draft chat replies FOR the user (\"me\") to the last message from \"them\".",
@@ -371,7 +380,12 @@ def _task(kind, lang, style, busy_label=""):
         + ", ".join(R.CATEGORIES) + ", other.",
         "Never invent facts, plans, times, prices or promises. Never claim to be the user in a way that "
         "commits them to anything.",
+        "Each reply must fit the message: answer a question, return a greeting, thank for thanks. "
+        "The replies must differ in meaning (e.g. yes / not now / ask back), not just in wording.",
+        "Write only in %s; never mix scripts; never repeat their message back." % _LANG_NAME.get(lang, "English"),
     ]
+    if is_group:
+        lines.append("This is a GROUP chat: reply to the group, keep it neutral and short.")
     if kind == "busy":
         lines.append("The user is busy%s: politely say they are busy and will reply later." %
                      (" until " + busy_label if busy_label else ""))
@@ -380,7 +394,8 @@ def _task(kind, lang, style, busy_label=""):
     return "\n".join(lines)
 
 
-def _run_model(user, kind, text, context, lang, style, busy_label="", feature="ai_reply"):
+def _run_model(user, kind, text, context, lang, style, busy_label="", feature="ai_reply",
+               is_group=False):
     """(status, hold, category, replies, charged). status: ok | no_credits |
     ai_unavailable | bad_output. A failed / cut / unparsable answer is refunded."""
     from . import ai, billing
@@ -388,16 +403,17 @@ def _run_model(user, kind, text, context, lang, style, busy_label="", feature="a
     meta = {}
     data = "\n".join(_clip_context(context) + ["them: " + text[:R.TEXT_MAX]])
     try:
-        raw, _cost = ai.generate(_task(kind, lang, style, busy_label), data=data, tier="cheap",
-                                 max_tokens=R.OUT_TOKENS, feature=feature, user=user,
-                                 charge_action=action, task_class="cheap", out_meta=meta, pii=True)
+        raw, _cost = ai.generate(_task(kind, lang, style, busy_label, is_group), data=data,
+                                 tier="cheap", max_tokens=R.OUT_TOKENS, feature=feature, user=user,
+                                 extra_system=REPLY_MODE_NOTE, charge_action=action,
+                                 task_class="cheap", out_meta=meta, pii=True)
     except ai.AIUnavailable as e:
         return ("no_credits" if e.reason == "credits" else "ai_unavailable"), False, "", [], 0
     except Exception as e:  # noqa: BLE001 — never the text, only the error type
         log.warning("ai_reply: model error %s", type(e).__name__)
         return "ai_unavailable", False, "", [], 0
     charged = int(meta.get("charged") or 0)
-    hold, cat, replies = R.parse_model(raw)
+    hold, cat, replies = R.parse_model(raw, lang, text)
     if hold is None or meta.get("truncated") or (not hold and not replies):
         if charged:   # a cut / unusable answer is never charged
             try:
@@ -411,7 +427,10 @@ def _run_model(user, kind, text, context, lang, style, busy_label="", feature="a
 
 # ------------------------------------------------------------------ suggest
 def suggest(user, body, source="circle"):
-    """(status, body) — never stores or logs the text."""
+    """(status, body) — never stores or logs the text (nor the sender's name,
+    which the phone no longer sends)."""
+    import time as _time
+    t0 = _time.monotonic()
     from .models import CircleGroup, CircleGroupMember, CircleMember
     text = str(body.get("text") or "").strip()
     if not text:
@@ -443,8 +462,9 @@ def suggest(user, body, source="circle"):
     lang = lang if lang in ("bn", "en", "roman") else R.detect_lang(text)
     prof = profile(user)
     style = R.style_hint(prof.style) if prof.style_consent else ""
+    is_group = group is not None or bool(body.get("is_group"))
     st, hold, mcat, replies, charged = _run_model(user, "suggest", text, body.get("context"), lang,
-                                                  style, feature="ai_reply.suggest")
+                                                  style, feature="ai_reply.suggest", is_group=is_group)
     if st == "no_credits":
         return 402, {"ok": False, "reason": "no_credits", "unlock": unlock_hint(user)}
     if st != "ok":
@@ -454,7 +474,8 @@ def suggest(user, body, source="circle"):
         return 200, {"ok": False, "reason": "blocked", "needs_you": True, "category": mcat or "other",
                      "charged": charged}
     _event(user, "suggest", credits=charged, **ev)
-    return 200, {"ok": True, "suggestions": replies, "charged": charged, "lang": lang}
+    return 200, {"ok": True, "suggestions": replies, "charged": charged, "lang": lang,
+                 "ms": int((_time.monotonic() - t0) * 1000)}   # server time incl. the model
 
 
 # ------------------------------------------------------------------ auto

@@ -498,3 +498,59 @@ class NotifApiTests(_Base):
         with mock.patch("core.ai_reply.flag_on", return_value=False):
             r = self.ca.post(V + "/ai/reply/notif-token")
         self.assertEqual((r.status_code, r.json()["reason"]), (403, "flag_off"))
+
+
+# ===================================================================== ai-replies (14 Dec)
+class QualityAndCallTests(_Base):
+    """Owner order 14 Dec: never on calls, reply-draft mode outranks the long
+    answer rules, language + group handling, latency field, data minimised."""
+
+    def test_call_notifications_never_get_suggestions(self):
+        for t in ("Missed voice call", "Incoming video call", "Rahim is calling", "মিসড কল",
+                  "ভিডিও কল আসছে", "WhatsApp call"):
+            self.assertEqual(R.classify(t), "call", t)
+        gen = fake_generate()
+        with mock.patch("core.ai.generate", side_effect=gen):
+            d = self.ca.post(V + "/ai/reply/suggest", {"source": "notif", "text": "Missed voice call"},
+                             format="json").json()
+        self.assertEqual((d["reason"], d["category"]), ("blocked", "call"))
+        self.assertEqual(gen.calls, [])
+        # a normal question about a call is still a message
+        self.assertEqual(R.classify("Are you joining the call at 5?"), "")
+
+    def test_reply_mode_note_rides_in_the_system_block(self):
+        seen = {}
+
+        def gen(task, data="", extra_system="", out_meta=None, user=None, charge_action=None, **kw):
+            seen.update(extra=extra_system, task=task, max_tokens=kw.get("max_tokens"))
+            return json.dumps({"hold": False, "replies": ["Hi!", "Hey, what's up?"]}), 0.0
+        with mock.patch("core.ai.generate", side_effect=gen):
+            d = self.ca.post(V + "/ai/reply/suggest", {"source": "notif", "text": "hello",
+                                                       "is_group": True}, format="json").json()
+        self.assertTrue(d["ok"])
+        self.assertIn("REPLY-DRAFT MODE", seen["extra"])
+        self.assertIn("GROUP chat", seen["task"])
+        self.assertLessEqual(seen["max_tokens"], R.OUT_TOKENS)
+        self.assertIsInstance(d["ms"], int)
+
+    def test_wrong_language_replies_dropped_and_all_wrong_is_refunded(self):
+        before = User.objects.get(pk=self.a.pk).ai_credits
+        with mock.patch("core.ai.generate",
+                        side_effect=fake_generate(replies=["Nothing much", "Working, you?"])):
+            r = self.ca.post(V + "/ai/reply/suggest", {"member_id": self.ab.id, "text": "কী করছ?"},
+                             format="json")
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(User.objects.get(pk=self.a.pk).ai_credits, before)
+        hold, _cat, out = R.parse_model(json.dumps(
+            {"hold": False, "replies": ["1. Ha bolo", "হ্যাঁ বলো", "Ha bolo!", "aj ki plan?"]}),
+            "roman", "aj ki plan?")
+        self.assertEqual(out, ["Ha bolo"])
+
+    def test_sender_name_is_ignored_and_never_stored(self):
+        with mock.patch("core.ai.generate", side_effect=fake_generate()):
+            self.ca.post(V + "/ai/reply/suggest", {"source": "notif", "sender": "Zarif Qasemi-Unique",
+                                                   "app": "com.whatsapp", "text": "kemon acho?"},
+                         format="json")
+        stored = "\n".join(json.dumps(r, default=str) for m in (AiReplyEvent, AIUsage)
+                           for r in m.objects.values())
+        self.assertNotIn("Zarif", stored)

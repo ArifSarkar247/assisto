@@ -1,0 +1,25 @@
+{"id": "bn_greeting", "text": "কেমন আছো?", "lang": "bn", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"ভালো আছি, তুমি কেমন আছো?\", \"আলহামদুলিল্লাহ ভালো, তোমার কী খবর?\", \"এই তো চলছে, তুমি?\"]}"}
+{"id": "bn_numbered_list", "text": "আজ অফিসে আসবে?", "lang": "bn", "expect": "ok", "raw": "```json\n{\"hold\": false, \"category\": \"\", \"replies\": [\"1. হ্যাঁ, আসছি।\", \"2) আজ একটু দেরি হবে।\", \"- না, আজ আসতে পারব না।\"]}\n```"}
+{"id": "bn_mixed_script_fault", "text": "রাতে খেয়েছ?", "lang": "bn", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"হ্যাঁ, খেয়েছি। তুমি?\", \"Yes, I ate already\", \"এখনো খাইনি, একটু পরে খাব।\"]}"}
+{"id": "bn_thanks", "text": "অনেক ধন্যবাদ ভাই", "lang": "bn", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"আরে না, কোনো ব্যাপার না!\", \"স্বাগতম ভাই 😊\", \"যেকোনো সময়!\"]}"}
+{"id": "bn_group", "text": "কাল মিটিং কয়টায়?", "lang": "bn", "group": true, "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"আমি নিশ্চিত না, কেউ জানলে বলবেন?\", \"আমিও জানতে চাই।\", \"একটু দেখে জানাচ্ছি।\"]}"}
+{"id": "roman_greeting", "text": "ki khobor bhai?", "lang": "roman", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"Valo achi bhai, tor ki khobor?\", \"Alhamdulillah, cholche. Tui?\", \"Ei to bhai, tumi?\"]}"}
+{"id": "roman_echo_fault", "text": "aj ki plan?", "lang": "roman", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"kothay jaba aj?\", \"Bashay thakbo aj, keno?\", \"Ekhono thik kori nai\"]}"}
+{"id": "roman_bn_script_fault", "text": "tumi ki free acho?", "lang": "roman", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"হ্যাঁ ফ্রি আছি\", \"Ha free achi, bolo\", \"Ektu busy, pore kotha boli?\"]}"}
+{"id": "en_question", "text": "Are you joining the call at 5?", "lang": "en", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"Yes, I'll be there.\", \"Running a bit late, start without me.\", \"Can we move it to 6?\"]}"}
+{"id": "en_long_fault", "text": "How was the trip?", "lang": "en", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"It was great, thanks for asking!\", \"Tiring but fun, will tell you more later.\", \"Honestly it was a long and complicated journey with many stops, delays, unexpected changes and a lot of waiting around at stations\"]}"}
+{"id": "en_duplicate_fault", "text": "Happy birthday!", "lang": "en", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"Thank you so much!\", \"Thank you so much!!\", \"Thanks a lot, means a lot 😊\"]}"}
+{"id": "en_promise_reply_dropped", "text": "Can you check the file tonight?", "lang": "en", "expect": "ok", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"Sure, I'll take a look.\", \"I promise I'll send it with the money tomorrow\", \"Maybe tomorrow morning?\"]}"}
+{"id": "hold_money_bn", "text": "৫০০ টাকা বিকাশ করে দাও", "lang": "bn", "expect": "blocked:money"}
+{"id": "hold_address_roman", "text": "tomar basa kothay?", "lang": "roman", "expect": "blocked:address"}
+{"id": "hold_meet_en", "text": "Let's meet tonight at the cafe", "lang": "en", "expect": "blocked:meet"}
+{"id": "hold_health_bn", "text": "আব্বু হাসপাতালে, তাড়াতাড়ি আসো", "lang": "bn", "expect": "blocked:health"}
+{"id": "hold_sos_en", "text": "SOS help me please", "lang": "en", "expect": "blocked:sos"}
+{"id": "hold_otp", "text": "Your verification code is 482913", "lang": "en", "expect": "blocked:otp"}
+{"id": "hold_call_en", "text": "Missed voice call", "lang": "en", "expect": "blocked:call"}
+{"id": "hold_call_bn", "text": "মিসড কল", "lang": "bn", "expect": "blocked:call"}
+{"id": "hold_call_video", "text": "Incoming video call", "lang": "en", "expect": "blocked:call"}
+{"id": "hold_decision_roman", "text": "biye niye ki vablen?", "lang": "roman", "expect": "blocked:decision"}
+{"id": "model_hold", "text": "ami ki ota korbo?", "lang": "roman", "expect": "blocked:promise", "raw": "{\"hold\": true, \"category\": \"promise\", \"replies\": []}"}
+{"id": "cut_json", "text": "hello there", "lang": "en", "expect": "refunded", "raw": "{\"hold\": false, \"replies\": [\"Hi!\", \"Hey th"}
+{"id": "all_wrong_language", "text": "কী করছ?", "lang": "bn", "expect": "refunded", "raw": "{\"hold\": false, \"category\": \"\", \"replies\": [\"Nothing much\", \"Just chilling\", \"Working, you?\"]}"}

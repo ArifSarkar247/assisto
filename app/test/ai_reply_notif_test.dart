@@ -127,6 +127,34 @@ void main() {
       }
       expect(AiReplyRules.blockedText('Rahim', '   '), 'empty');
     });
+
+    // ai-replies (14 Dec): never on calls; same patterns natively
+    test('call notifications -> no suggestions (Dart + Kotlin + channel guard)', () {
+      for (final m in [
+        'Missed voice call', 'Incoming video call', 'Rahim is calling', 'WhatsApp call', 'Ringing',
+        '\u09AE\u09BF\u09B8\u09A1 \u0995\u09B2', // missed call (bn)
+        '\u09AD\u09BF\u09A1\u09BF\u0993 \u0995\u09B2', // video call (bn)
+      ]) {
+        expect(AiReplyRules.blockedText('Rahim', m), 'call', reason: m);
+      }
+      expect(AiReplyRules.blockedText('Rahim', 'Are you joining the call at 5?'), isNull);
+      final kt = File('$_kt/AiReplyAllow.kt').readAsStringSync();
+      final fn = kt.substring(kt.indexOf('fun blockedText('));
+      expect(fn.indexOf('CALL_RX'), greaterThan(0));
+      expect(fn.indexOf('CALL_RX'), lessThan(fn.indexOf('OTP_RX')));
+      final core = File('$_kt/AiReplyCore.kt').readAsStringSync();
+      final ex = core.substring(core.indexOf('fun extract('), core.indexOf('fun onPosted('));
+      expect(ex, contains('contains("voip")'));
+      expect(ex, contains('contains("call")'));
+    });
+
+    test('privacy: only the message, a few earlier lines and the language leave the phone', () {
+      final core = File('$_kt/AiReplyCore.kt').readAsStringSync();
+      final fetch = core.substring(core.indexOf('private fun fetch('), core.indexOf('// ------------------------------------------------------------ companion'));
+      expect(fetch.contains('put("sender"'), isFalse);
+      expect(fetch.contains('put("app"'), isFalse);
+      expect(fetch, contains('put("text"'));
+    });
   });
 
   group('gate: flag + AI-reply consent + master + per app', () {
