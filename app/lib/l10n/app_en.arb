@@ -55756,5 +55756,17 @@
   "atnineTurnOnAdmin": "Turn on device admin",
   "@atnineTurnOnAdmin": {
     "description": "antitheft-nine: button under the Instant lock switch; first explains why, then opens Android's device admin screen"
+  },
+  "oemStepPopupsTitle": "Let calls show on the lock screen",
+  "@oemStepPopupsTitle": {
+    "description": "calls-ring: ring checklist / battery guide step title (Xiaomi, vivo): allow lock screen + background pop-ups so a call opens full screen when Assisto is closed."
+  },
+  "oemStepPopupsXiaomi": "Open \"Other permissions\" and allow \"Show on Lock screen\" and \"Display pop-up windows while running in the background\". Without them a call only peeks at the top when Assisto is closed.",
+  "@oemStepPopupsXiaomi": {
+    "description": "calls-ring: MIUI / HyperOS step body (names as MIUI shows them)."
+  },
+  "oemStepPopupsVivo": "Open Assisto's permissions and allow \"Display on lock screen\" and \"Background pop-ups\". Without them a call only peeks at the top when Assisto is closed.",
+  "@oemStepPopupsVivo": {
+    "description": "calls-ring: vivo / iQOO step body (names as Funtouch / OriginOS show them)."
   }
 }
