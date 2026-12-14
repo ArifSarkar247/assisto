@@ -40,6 +40,7 @@ class Command(BaseCommand):
         p.add_argument("--quality-now", action="store_true", dest="quality_now")
         p.add_argument("--confirm", action="store_true")
         p.add_argument("--limit", type=int)
+        p.add_argument("--estimate", action="store_true")
 
     @track_job("ai_exam")
     def handle(self, *a, **o):
@@ -50,6 +51,11 @@ class Command(BaseCommand):
             self.stdout.write(("PASS" if ok else "FAIL") + " ai exam gate: " + why)
             if not ok:
                 sys.exit(1)
+            return
+        if o["estimate"]:
+            # aichat-nine: what one night of the live exam + quality eval costs
+            from core import ai_answer_quality as AQ
+            self.stdout.write(json.dumps(AQ.estimate(), indent=1))
             return
         if o["quality_status"] or o["quality_now"]:
             return self._quality(o)

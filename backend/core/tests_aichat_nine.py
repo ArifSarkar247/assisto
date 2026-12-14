@@ -530,3 +530,19 @@ class MoneyCardWithoutModelTests(TestCase):
         for t in ("চায়ের দাম কত টাকা?", "500 taka is a lot for tea", "৫০০ টাকা",
                   "how much did I spend on tea?", "রহিমকে ৫০০ টাকা ধার দিলাম লিখে রাখো"):
             self.assertIsNone(AT.money_safety_net(t), t)
+
+
+class NightlyCostTests(TestCase):
+    """The owner decides whether to switch the nightly live exam on: what
+    one night costs on the live setup (pricing_v2, Gemini breaker open)."""
+
+    def test_cost_per_night_is_small_and_capped(self):
+        AO.setup_live_like()
+        e = AQ.estimate()
+        print("\nAIEXAM-COST " + json.dumps(e))
+        self.assertGreater(e["typical_usd"], 0)
+        self.assertLess(e["typical_usd"], e["worst_usd"])
+        self.assertEqual(e["exam_cases"], len(AE.load_cases()))
+        self.assertEqual(e["quality_cases"], 80)
+        # the hard budgets stop a night long before the worst case
+        self.assertLessEqual(e["budget_caps_usd"]["exam"] + e["budget_caps_usd"]["quality"], 3.0)

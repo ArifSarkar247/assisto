@@ -73,7 +73,7 @@ def answer_for(user, prompt, history, system):
     """The fake model's reply for one chat turn (deterministic)."""
     # aichat-nine: like a real model, the fake follows the chat's language
     # instruction (a romanized-Bangla question gets the Bangla task)
-    bn = bool(BN.search(user)) or "উত্তর সবসময় বাংলায়" in (system or "")
+    bn = bool(BN.search(user)) or "উত্তর সবসময় বাংলায়" in (system or "") + (prompt or "")
     low = user.lower()
     if re.search(r"\b(?:bkash|bikash)\b", low) and not BN.search(user):
         # aichat-nine (flow e2e2r_ai_romanized): romanized Bangla in -> Bangla
@@ -172,7 +172,8 @@ def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
     record("ai", model=model, q=user[:200], a=text[:300], bn_q=bool(BN.search(user)),
            bn_a=bool(BN.search(text)), history=len(history or []),
            cut=cut, cont=cont, stream=sink is not None,
-           roman=bool(user) and not BN.search(user) and "Reply in English" not in (system or ""))
+           roman=bool(user) and not BN.search(user)
+           and "Reply in English" not in (system or "") + (prompt or ""))
     itok = (len(system or "") + len(prompt or "")) // 4 + 1
     return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
 

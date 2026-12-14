@@ -407,3 +407,47 @@ def line(card):
     return ("AIQUALITY-OFFLINE cases=%d pass=%.3f contract=%.3f credits=%.3f rubric=%.3f fails=%s"
             % (card["cases"], card["pass_rate"], card["contract_rate"], card["credits_rate"],
                card["rubric_rate"], json.dumps(card.get("rubric_fails", {}), ensure_ascii=False)))
+
+
+# ------------------------------------------------------------------ cost per night
+TYPICAL_IN = 3000          # system + chat instruction + date line + question (tokens)
+TYPICAL_OUT_SHARE = 0.75   # an answer uses ~3/4 of its level's output cap
+CONTINUE_SHARE = 0.15      # cut answers continued once (free for users, paid by the exam)
+JUDGE_IN, JUDGE_OUT = 2500, 150
+
+
+def estimate(prices=None):
+    """The nightly cost (USD) of the live AI exam + this eval, from the
+    CURRENT level setup and price list: {"typical": .., "worst": .., parts}.
+    Worst = every case at its level's input + output caps (the budget check
+    uses this per case before it runs)."""
+    from . import ai_exam as AE
+    from . import ai_levels_service as ALS
+    from . import ai_router as R
+    from .logic import ai_levels as AL
+    prices = prices or R.cfg()["prices"]
+
+    def cost(model, i, o):
+        p = AL.price_of(model, prices)
+        return (i * float(p.get("in", 0)) + o * float(p.get("out", 0))) / 1e6
+
+    def answer(level):
+        sp = ALS.spec(level) or {}
+        model = sp.get("model") or "claude-haiku-5-5"
+        out = int(sp.get("out_cap") or 700)
+        return cost(model, TYPICAL_IN, out * TYPICAL_OUT_SHARE) * (1 + CONTINUE_SHARE)
+
+    exam_cases, quality_cases = AE.load_cases(), load_cases()
+    exam = sum(answer(AE.level_of(c)) for c in exam_cases)
+    best = ALS.spec("best") or {}
+    ref = AE.JUDGE_PER_NIGHT * (cost(best.get("model") or "claude-sonnet-5-5", TYPICAL_IN,
+                                     int(best.get("out_cap") or 1500) * TYPICAL_OUT_SHARE)
+                                + cost("claude-haiku-5-5", 7000, 40))
+    quality = sum(answer(AE.level_of(c)) for c in quality_cases) + len(quality_cases) * cost(
+        "claude-sonnet-5-5", JUDGE_IN, JUDGE_OUT)
+    worst = (sum(AE.worst_usd(c, AE.judged(i, len(exam_cases), "")) for i, c in enumerate(exam_cases))
+             + sum(worst_usd(c) for c in quality_cases))
+    return {"exam_usd": round(exam + ref, 3), "quality_usd": round(quality, 3),
+            "typical_usd": round(exam + ref + quality, 3), "worst_usd": round(worst, 3),
+            "exam_cases": len(exam_cases), "quality_cases": len(quality_cases),
+            "budget_caps_usd": {"exam": AE.cfg()["budget_usd"], "quality": _budget()}}
