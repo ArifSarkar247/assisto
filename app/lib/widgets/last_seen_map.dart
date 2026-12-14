@@ -102,7 +102,9 @@ class _LastSeenMapState extends State<LastSeenMap> {
           borderRadius: BorderRadius.circular(Radii.md),
           onTap: _open,
           child: SizedBox(
-            height: widget.height,
+            // large text: a taller box so the hint chip never hides the map
+            height: widget.height *
+                (MediaQuery.textScalerOf(context).scale(10) / 10).clamp(1.0, 1.6),
             child: Stack(fit: StackFit.expand, children: [
               // the preview never pans or zooms: the whole box is one tap
               IgnorePointer(
