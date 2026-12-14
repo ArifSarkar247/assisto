@@ -484,7 +484,7 @@ class _ZonePainter extends CustomPainter {
         'post' => Brand.info,
         'parking' => Brand.success,
         'no_parking' => Brand.warning,
-        'privacy' => const Color(0xFF424242),
+        'privacy' => Brand.elderSlate,
         _ => Brand.danger,
       };
 
