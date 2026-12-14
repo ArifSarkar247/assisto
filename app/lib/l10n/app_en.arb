@@ -55814,5 +55814,13 @@
   "itgFinderHonest": "Walls, bags and people weaken the signal, so use the bars as warmer/colder, not an exact distance.",
   "@itgFinderHonest": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
   "itgMapFailed": "Could not open a map app on this phone.",
-  "@itgMapFailed": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"}
+  "@itgMapFailed": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "wmMoreMenu": "More tools",
+  "svcLostStatusOn": "Always-on protection is on",
+  "svcLostStatusOnBody": "This phone is watched for snatching, SIM change and going offline.",
+  "svcLostStatusOff": "Always-on protection is off",
+  "svcLostStatusOffBody": "Turn it on now, so a snatch, a SIM change or a switched-off phone reaches your family at once.",
+  "svcLostStatusTurnOn": "Turn on protection",
+  "svcLostStatusManage": "Manage",
+  "mlpSimCalmTitle": "SIM card"
 }

@@ -44,6 +44,9 @@ final Map<String, Widget Function(String)> cctvevidenceShots = {
   'cev_alert_sd_ready': (_) => Scaffold(
       body: AlertActionsSheet(
           source: FakeCctvx(), eventId: 201, cash: FakeCashGuard(), preview: _actionsWithSd('ready'))),
+  // design-1214: the alert did not load — retry + 999 still one tap away
+  'cev_alert_load_error': (_) => Scaffold(
+      body: AlertActionsSheet(source: FakeCctvx('fail'), eventId: 201, cash: FakeCashGuard())),
   'cev_alert_sd_pending': (_) => Scaffold(
       body: AlertActionsSheet(
           source: FakeCctvx(), eventId: 201, cash: FakeCashGuard(),
