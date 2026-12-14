@@ -635,6 +635,7 @@ void main() {
       expect(find.byKey(const Key('itag-radio')), findsOneWidget);
       final t = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text(t.itgBtOffWatching), findsOneWidget);
+      expect(find.byKey(const Key('itag-watch-banner')), findsNothing); // not "watching" + "not watched"
       await tester.tap(find.byKey(const Key('itag-radio-action')));
       await tester.pumpAndSettle();
       expect(p.settings, 1);
