@@ -47,6 +47,8 @@ import 'flows/kidswatch_flow.dart'; // gap-kidswatch
 import 'flows/itag_flow.dart'; // itag-proof
 import 'flows/sj_proof_flow.dart'; // sjproof
 import 'flows/antitheft_e2e_flow.dart'; // antitheft-e2e
+import 'flows/antitheft_nine_flow.dart'; // antitheft-nine
+import 'flows/antitheft_battery_flow.dart'; // antitheft-nine
 import 'flows/train_proof_flow.dart'; // train-e2e
 import 'flows/pay_proof_flow.dart'; // plans-credits
 import 'flows/sweep_flow.dart';
@@ -120,6 +122,10 @@ void main() {
   // antitheft-e2e: native engine + sensor traces + secure lock + SIM hook
   // (debug build only) -> opt-in (e2e.yml start+atproof)
   if (only.split(',').contains('atproof')) registerAntiTheftE2eFlows();
+  // antitheft-nine: thief photo, remote alarm/lock in Doze, alert p95 (e2e.yml
+  // start+atnine, google_apis + emulated front camera) and the battery hour
+  if (only.split(',').contains('atnine')) registerAntiTheftNineFlows();
+  if (only.split(',').contains('atbattery')) registerAntiTheftBatteryFlow();
   // gap-kidswatch: kids watch + a simulated watch over TCP (tracker :5023) -> opt-in (reality.yml only=kidswatch)
   if (only.split(',').contains('kidswatch')) registerKidsWatchFlows();
   // calls-2emu: needs the SECOND emulator running the call peer + the control

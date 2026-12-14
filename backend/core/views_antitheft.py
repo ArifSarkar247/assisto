@@ -1042,9 +1042,16 @@ def _alert_new_events(phone, eng, new_events, now):
             newest[ev.kind] = ev
     for kind, ev in newest.items():
         cutoff = now - timedelta(minutes=at.ALERT_COOLDOWN_MIN)
-        recently = (AntiTheftEvent.objects.filter(
-            phone=phone, kind=kind, alerted=True, received_at__gte=cutoff)
-            .exclude(pk=ev.pk).exclude(data__has_key="suppressed").exists())
+        # antitheft-nine (bug): an alert the owner then cleared with "It was
+        # me" (data.false_alarm) no longer blocks the next one — before, a
+        # REAL theft within 10 min of a false alarm reached nobody.
+        # (checked in Python: a JSON-key exclude would also drop rows
+        # without the key on some databases)
+        recently = any(
+            not (e.data or {}).get("false_alarm")
+            for e in AntiTheftEvent.objects.filter(
+                phone=phone, kind=kind, alerted=True, received_at__gte=cutoff)
+            .exclude(pk=ev.pk).exclude(data__has_key="suppressed").only("data")[:50])
         if recently and kind != "test":
             continue
         loc = best_location(phone, eng, ev)
@@ -1057,6 +1064,16 @@ def _alert_new_events(phone, eng, new_events, now):
                       photo_event_id=(ev.id if kind == "intruder_photo"
                                       and ev.photo else None))
         upd = {"alerted": True, "alerted_at": timezone.now(), "recipients": sent}
+        # antitheft-nine: a grab is now sent AT ONCE with the phone's cached
+        # fix (no 8 s wait); when it had none, the fresh fix arrives seconds
+        # later in a check-in. The SENT alert keeps the location it was sent
+        # with, so the family's timeline / map shows where the phone was.
+        if ev.lat is None and loc.get("lat") is not None and loc.get("lng") is not None:
+            upd.update(lat=loc["lat"], lng=loc["lng"])
+            if loc.get("acc") is not None:
+                upd["accuracy_m"] = loc["acc"]
+            if loc.get("fix_at") is not None:
+                upd["fix_at"] = loc["fix_at"]
         if not sent and kind not in at.OWNER_ONLY_KINDS:
             d = dict(ev.data or {})
             d["no_recipients"] = True

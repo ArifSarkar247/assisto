@@ -43,10 +43,28 @@ import java.util.concurrent.atomic.AtomicReference
  */
 object IntruderCamera {
 
-    fun hasFrontCamera(ctx: Context): Boolean = try {
-        ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
-    } catch (_: Throwable) {
-        false
+    /** antitheft-nine: the last step a capture reached (debugState only) —
+     *  "ok" or why it stopped; never personal data. */
+    @Volatile var lastStep = ""
+
+    @Volatile private var frontCached: Boolean? = null
+
+    /** antitheft-nine (found on the Android 8 emulator): the package manager's
+     *  FEATURE_CAMERA_FRONT flag can be false although the camera service has
+     *  a front camera (old / budget ROMs too). Then the thief photo was never
+     *  even tried AND the settings screen said "no front camera". Ask the
+     *  camera service as well (once, cached). */
+    fun hasFrontCamera(ctx: Context): Boolean {
+        frontCached?.let { return it }
+        val r = try {
+            ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT) ||
+                ((ctx.getSystemService(Context.CAMERA_SERVICE) as? CameraManager)
+                    ?.let { frontId(it) != null } ?: false)
+        } catch (_: Throwable) {
+            false
+        }
+        if (r) frontCached = true // a "no" is asked again next time (service may be late)
+        return r
     }
 
     fun hasPermission(ctx: Context): Boolean = try {
@@ -91,8 +109,9 @@ object IntruderCamera {
      */
     @Suppress("DEPRECATION")
     fun captureJpeg(ctx: Context, timeoutMs: Long = 6000): ByteArray? {
-        if (!canAttempt(ctx)) return null
-        if (Looper.myLooper() == Looper.getMainLooper()) return null
+        lastStep = "start"
+        if (!canAttempt(ctx)) { lastStep = "cannot_attempt"; return null }
+        if (Looper.myLooper() == Looper.getMainLooper()) { lastStep = "main_thread"; return null }
         val ht = HandlerThread("assisto-intruder-cam")
         var device: CameraDevice? = null
         var session: CameraCaptureSession? = null
@@ -103,11 +122,13 @@ object IntruderCamera {
             val h = Handler(ht.looper)
             val cm = ctx.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
                 ?: return null
-            val id = frontId(cm) ?: return null
+            lastStep = "list"
+            val id = frontId(cm) ?: run { lastStep = "no_front_id"; return null }
             val chars = cm.getCameraCharacteristics(id)
             val map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
-                ?: return null
-            val jSize = pickJpeg(map.getOutputSizes(ImageFormat.JPEG)) ?: return null
+                ?: run { lastStep = "no_stream_map"; return null }
+            val jSize = pickJpeg(map.getOutputSizes(ImageFormat.JPEG))
+                ?: run { lastStep = "no_jpeg_size"; return null }
             val wSize = pickWarm(map.getOutputSizes(ImageFormat.YUV_420_888))
 
             val out = AtomicReference<ByteArray?>(null)
@@ -155,24 +176,41 @@ object IntruderCamera {
                     gotJpeg.countDown()
                 }
             }, h)
-            if (!opened.await(timeoutMs, TimeUnit.MILLISECONDS)) return null
-            val dev = device ?: return null
+            lastStep = "opening"
+            if (!opened.await(timeoutMs, TimeUnit.MILLISECONDS)) { lastStep = "open_timeout"; return null }
+            val dev = device ?: run { lastStep = "open_failed"; return null }
 
-            val surfaces = ArrayList<android.view.Surface>()
-            surfaces.add(jpegReader.surface)
-            warmReader?.let { surfaces.add(it.surface) }
-            val configured = CountDownLatch(1)
-            dev.createCaptureSession(surfaces, object : CameraCaptureSession.StateCallback() {
-                override fun onConfigured(s: CameraCaptureSession) {
-                    session = s
-                    configured.countDown()
-                }
-                override fun onConfigureFailed(s: CameraCaptureSession) {
-                    configured.countDown()
-                }
-            }, h)
-            if (!configured.await(timeoutMs, TimeUnit.MILLISECONDS)) return null
-            val ses = session ?: return null
+            // antitheft-nine: a LEGACY camera (Android 8-era HAL / some
+            // budget phones) can refuse JPEG + YUV together -> retry with the
+            // JPEG stream alone (no exposure warm-up, still a photo).
+            fun configure(withWarm: Boolean): CameraCaptureSession? {
+                val surfaces = ArrayList<android.view.Surface>()
+                surfaces.add(jpegReader!!.surface)
+                if (withWarm) warmReader?.let { surfaces.add(it.surface) }
+                val configured = CountDownLatch(1)
+                var got: CameraCaptureSession? = null
+                dev.createCaptureSession(surfaces, object : CameraCaptureSession.StateCallback() {
+                    override fun onConfigured(s: CameraCaptureSession) {
+                        got = s
+                        configured.countDown()
+                    }
+                    override fun onConfigureFailed(s: CameraCaptureSession) {
+                        configured.countDown()
+                    }
+                }, h)
+                configured.await(timeoutMs, TimeUnit.MILLISECONDS)
+                return got
+            }
+            lastStep = "configuring"
+            var ses0 = configure(warmReader != null)
+            if (ses0 == null && warmReader != null) {
+                lastStep = "configuring_jpeg_only"
+                try { warmReader?.close() } catch (_: Throwable) {}
+                warmReader = null
+                ses0 = configure(false)
+            }
+            session = ses0
+            val ses = ses0 ?: run { lastStep = "config_failed"; return null }
 
             // ~0.9 s of preview frames so auto-exposure / white balance settle
             // (otherwise the first frame is often black or green).
@@ -197,11 +235,15 @@ object IntruderCamera {
                 still.set(CaptureRequest.JPEG_ORIENTATION, sensor)
             } catch (_: Throwable) {
             }
+            lastStep = "capturing"
             ses.capture(still.build(), null, h)
-            if (!gotJpeg.await(timeoutMs, TimeUnit.MILLISECONDS)) return null
+            if (!gotJpeg.await(timeoutMs, TimeUnit.MILLISECONDS)) { lastStep = "capture_timeout"; return null }
             val b = out.get()
-            if (b != null && b.size > 4 && b[0] == 0xFF.toByte() && b[1] == 0xD8.toByte()) b else null
-        } catch (_: Throwable) {
+            if (b != null && b.size > 4 && b[0] == 0xFF.toByte() && b[1] == 0xD8.toByte()) {
+                lastStep = "ok"; b
+            } else { lastStep = "bad_jpeg"; null }
+        } catch (t: Throwable) {
+            lastStep = "error:" + t.javaClass.simpleName
             null
         } finally {
             try { session?.close() } catch (_: Throwable) {}

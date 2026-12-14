@@ -252,6 +252,13 @@ def install():
     else:
         push.is_available = lambda: True
         push.push_to_user = fake_push_to_user
+    # antitheft-nine: the alert-SPEED flow measures many grabs in a row; the
+    # 10-min "one alert per kind" cooldown (a product rule) would hide all but
+    # the first. Only when e2e.yml sets it (group atnine); never otherwise.
+    cd = os.environ.get("E2E_AT_COOLDOWN_MIN", "")
+    if cd.strip().isdigit():
+        from core.logic import antitheft as at_logic
+        at_logic.ALERT_COOLDOWN_MIN = int(cd)
     # gap-recovery: captured company email (the recovery proof only — the
     # other proof flows keep "email not configured", as they were written for)
     if os.environ.get("E2E_FAKE_EMAIL") == "1":
