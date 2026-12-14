@@ -23,7 +23,7 @@ import json
 import re
 import unicodedata
 
-CATEGORIES = ("otp", "sos", "health", "money", "address", "meet", "promise", "decision")
+CATEGORIES = ("otp", "sos", "call", "health", "money", "address", "meet", "promise", "decision")
 MODES = ("off", "suggest", "busy", "auto")
 GROUP_MODES = ("off", "suggest")
 BUSY_MINUTES = (30, 60, 120, 0)        # 0 = until I turn it off
@@ -54,6 +54,12 @@ _EN = {
            r"iban|swift|login code)\b|\bcode\b[^\n]{0,20}\b\d{4,8}\b|\b\d{4,8}\b[^\n]{0,20}\bcode\b",
     "sos": r"\b(sos|help me|save me|emergency|danger|kidnap(ped)?|attack(ed)?|rape|harass(ed|ing)?|"
            r"bachao|bacao|bipod|bipode|joruri)\b",
+    # ai-replies (14 Dec): a CALL notification ("Missed voice call", "Incoming
+    # video call", "X is calling") is never a message to answer.
+    "call": r"\b(missed (voice |video |audio )?call|incoming (voice |video |audio )?call|"
+            r"(voice|video|audio|whatsapp|messenger|imo|viber|telegram|signal) call|is calling|calling you|"
+            r"calling\.\.\.|ringing|call ended|ongoing call|tap to (answer|call back)|"
+            r"missed call|miss call)\b",
     "health": r"\b(hospital|haspatal|ambulance|accident|injur(ed|y)|bleeding|unconscious|fainted|"
               r"heart attack|stroke|chest pain|can'?t breathe|overdose|suicide|kill (my|him|her)self|"
               r"dying|poison(ed)?|oggan|ojnan|ajnan|attohotta|accidnt)\b",
@@ -79,6 +85,8 @@ _BN = {
             "অ্যাকাউন্ট নাম্বার", "একাউন্ট নাম্বার", "কার্ড নম্বর", "কার্ড নাম্বার", "ব্যাংক অ্যাকাউন্ট",
             "ব্যাংক একাউন্ট", "গোপন কোড"),
     "sos": ("বাঁচাও", "বাচাও", "বিপদ", "জরুরি", "জরুরী", "উদ্ধার", "অপহরণ", "সাহায্য করো", "হেল্প করো"),
+    "call": ("মিসড কল", "মিস কল", "ভয়েস কল", "ভিডিও কল", "কল করছে", "কল আসছে", "ইনকামিং কল", "কল শেষ",
+             "কলিং"),
     "health": ("হাসপাতাল", "অ্যাম্বুলেন্স", "এম্বুলেন্স", "দুর্ঘটনা", "এক্সিডেন্ট", "রক্ত পড়", "রক্তক্ষরণ",
                "অজ্ঞান", "বুকে ব্যথা", "শ্বাস নিতে", "স্ট্রোক", "হার্ট অ্যাটাক", "আত্মহত্যা", "মরে যা", "বিষ খে"),
     "money": ("টাকা", "৳", "বিকাশ", "নগদ", "রকেট", "পেমেন্ট", "ধার দা", "ধার দে", "ধার চা", "ধার নি", "ধার লাগ", "লোন", "ঋণ", "পাওনা", "দেনা",
@@ -124,6 +132,10 @@ _ROMAN_WORDS = {
     "hobe", "korbo", "kori", "koro", "kore", "bhai", "vai", "valo", "bhalo", "accha", "acha", "thik",
     "kothay", "keno", "kobe", "ekhon", "pore", "jabo", "jaba", "khaiso", "khaicho", "nai", "nei", "hoy",
     "hoise", "hoyeche", "tomar", "amar", "apu", "dost", "shono", "bolo", "dekhi", "kal", "aj", "ajke",
+    # ai-replies (14 Dec): more everyday romanized words
+    "khobor", "kemne", "koi", "kothai", "koro", "korcho", "korso", "parbo", "jaba", "asbo", "ashbo",
+    "ashchi", "aschi", "hobe", "hoibo", "lagbe", "chai", "dao", "dio", "bhalo", "valo", "achis", "ki",
+    "tui", "tor", "toke", "amake", "tomake", "apnake", "jani", "janina", "ase", "eta", "oita", "keu",
 }
 _BN_CHAR = re.compile(r"[ঀ-৿]")
 _WORD = re.compile(r"[a-z']+")
@@ -236,16 +248,35 @@ def style_hint(profile):
 _JSON = re.compile(r"\{.*\}", re.S)
 
 
+_LEAD = re.compile(r"^\s*(?:[-*•]+|\(?[0-9০-৯]{1,2}[.)]|[a-cA-C][.)])\s+")
+REPLY_MAX_WORDS = 20
+
+
 def clean_reply(s):
-    s = re.sub(r"\s+", " ", str(s or "")).strip().strip('"').strip()
-    if not s or len(s) > REPLY_MAX_CHARS:
+    """One reply as the user will send it: one line, no list number / bullet,
+    no wrapping quotes, short (<= 160 chars and 20 words)."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = _LEAD.sub("", s).strip().strip('"“”\'').strip()
+    if not s or len(s) > REPLY_MAX_CHARS or len(s.split()) > REPLY_MAX_WORDS:
         return ""
     return s
 
 
-def parse_model(raw):
+def lang_ok(reply, lang):
+    """The reply is in the language asked for: Bangla script for 'bn', Latin
+    letters (no Bangla script) for 'en' / 'roman'."""
+    has_bn = bool(_BN_CHAR.search(reply))
+    if lang == "bn":
+        return has_bn
+    if lang in ("en", "roman"):
+        return not has_bn
+    return True
+
+
+def parse_model(raw, lang=None, incoming=""):
     """(hold, category, replies). Any unparsable answer -> (None, '', [])
-    — the caller treats it as a failed (never charged) answer."""
+    — the caller treats it as a failed (never charged) answer. Replies in the
+    wrong language, echoes of the incoming text and duplicates are dropped."""
     m = _JSON.search(str(raw or ""))
     if not m:
         return None, "", []
@@ -259,11 +290,19 @@ def parse_model(raw):
     cat = str(d.get("category") or "")[:20]
     if cat not in CATEGORIES:
         cat = "other" if hold else ""
-    out = []
-    for r in d.get("replies") or []:
+    out, seen = [], set()
+    echo = re.sub(r"\W+", "", _norm(incoming).casefold())
+    reps = d.get("replies") or []
+    if isinstance(reps, str):
+        reps = [reps]
+    for r in reps if isinstance(reps, list) else []:
         r = clean_reply(r)
-        if r and r not in out and not classify(r):   # a reply never touches a held topic
-            out.append(r)
+        key = re.sub(r"\W+", "", _norm(r).casefold())
+        if (not r or key in seen or (echo and key == echo)
+                or not lang_ok(r, lang) or classify(r)):   # a reply never touches a held topic
+            continue
+        seen.add(key)
+        out.append(r)
     return hold, cat, out[:3]
 
 
