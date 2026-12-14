@@ -55768,5 +55768,9 @@
   "oemStepPopupsVivo": "Open Assisto's permissions and allow \"Display on lock screen\" and \"Background pop-ups\". Without them a call only peeks at the top when Assisto is closed.",
   "@oemStepPopupsVivo": {
     "description": "calls-ring: vivo / iQOO step body (names as Funtouch / OriginOS show them)."
+  },
+  "gcallWeak": "Weak connection",
+  "@gcallWeak": {
+    "description": "group-calls: a person's connection to me is weak right now (tile label)"
   }
 }

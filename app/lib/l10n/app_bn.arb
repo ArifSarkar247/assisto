@@ -26713,5 +26713,6 @@
   "atnineTurnOnAdmin": "ডিভাইস অ্যাডমিন চালু করুন",
   "oemStepPopupsTitle": "লক স্ক্রিনে কল দেখাতে দিন",
   "oemStepPopupsXiaomi": "\"Other permissions\" খুলে \"Show on Lock screen\" আর \"Display pop-up windows while running in the background\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।",
-  "oemStepPopupsVivo": "Assisto-র অনুমতি খুলে \"Display on lock screen\" আর \"Background pop-ups\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।"
+  "oemStepPopupsVivo": "Assisto-র অনুমতি খুলে \"Display on lock screen\" আর \"Background pop-ups\" চালু করুন। এগুলো ছাড়া Assisto বন্ধ থাকলে কল শুধু উপরে একটু দেখা দেয়, পুরো স্ক্রিনে বাজে না।",
+  "gcallWeak": "দুর্বল সংযোগ"
 }
