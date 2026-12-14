@@ -52,6 +52,8 @@ BOARD = {
     # plans-credits: plans & credits proof (e2e.yml group=start+payproof)
     "pay01_buy_plan": [7], "pay02_buy_credits": [7], "pay03_failed_charge": [7],
     "pay04_zero_credits_sheet_buy": [7], "pay05_safety_at_zero": [7, 3],
+    # ai-replies: My Circle AI reply proof (e2e.yml group=start+aireply)
+    "30_ai_reply": [2],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -88,6 +90,10 @@ def expected():
         # plans-credits: the plans & credits proof (e2e.yml group=start+payproof)
         files = ["app/integration_test/flows/pay_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(pay\d\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "aireply" in os.environ.get("REALITY_ONLY", ""):
+        # ai-replies: My Circle AI reply (e2e.yml group=start+aireply)
+        files = ["app/integration_test/flows/ai_reply_flow.dart"]
+        pat = r"realityFlow\(\s*'(30_ai_reply)',\s*'[^']*',\s*'([^']*)'"
     out = []
     for f in files:
         p = ROOT / f

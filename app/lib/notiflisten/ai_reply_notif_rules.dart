@@ -87,12 +87,23 @@ class AiReplyRules {
       '\\bsos\\b|emergency|help me|save me|accident|hospital|ambulance|police|kidnap|\u099C\u09B0\u09C1\u09B0\u09BF|\u09AC\u09BE\u0981\u099A\u09BE\u0993|\u09AC\u09BE\u099A\u09BE\u0993|\u09B8\u09BE\u09B9\u09BE\u09AF\u09CD\u09AF \u0995\u09B0|\u09A6\u09C1\u09B0\u09CD\u0998\u099F\u09A8\u09BE|\u09B9\u09BE\u09B8\u09AA\u09BE\u09A4\u09BE\u09B2|\u0985\u09CD\u09AF\u09BE\u09AE\u09CD\u09AC\u09C1\u09B2\u09C7\u09A8\u09CD\u09B8|\u09AA\u09C1\u09B2\u09BF\u09B6|\u09AC\u09BF\u09AA\u09A6',
       caseSensitive: false);
 
-  /// 'otp' | 'money' | 'sos' | 'empty' when blocked, else null.
+  // ai-replies (14 Dec): CALL notifications — same patterns as AiReplyAllow.kt CALL_RX.
+  static final _call = RegExp(
+      'missed (voice |video |audio )?call|incoming (voice |video |audio )?call|'
+      '\\b(voice|video|audio|whatsapp|messenger|imo|viber|telegram|signal) call\\b|is calling|calling you|'
+      '\\bringing\\b|call ended|ongoing call|tap to (answer|call back)|\\bmiss call\\b|'
+      '\u09AE\u09BF\u09B8\u09A1 \u0995\u09B2|\u09AE\u09BF\u09B8 \u0995\u09B2|\u09AD\u09AF\u09BC\u09C7\u09B8 \u0995\u09B2|\u09AD\u09DF\u09C7\u09B8 \u0995\u09B2|'
+      '\u09AD\u09BF\u09A1\u09BF\u0993 \u0995\u09B2|\u0995\u09B2 \u0995\u09B0\u099B\u09C7|\u0995\u09B2 \u0986\u09B8\u099B\u09C7|'
+      '\u0987\u09A8\u0995\u09BE\u09AE\u09BF\u0982 \u0995\u09B2|\u0995\u09B2 \u09B6\u09C7\u09B7|\u0995\u09B2\u09BF\u0982',
+      caseSensitive: false);
+
+  /// 'otp' | 'money' | 'sos' | 'call' | 'empty' when blocked, else null.
   static String? blockedText(String? sender, String? text) {
     final t = (text ?? '').trim();
     if (t.isEmpty) return 'empty';
     final all = '${sender ?? ''}\n$t';
     if (_sos.hasMatch(all)) return 'sos';
+    if (_call.hasMatch(t)) return 'call';
     if (_otp.hasMatch(all)) return 'otp';
     if (_codeDigits.hasMatch(t) && t.length < 200) return 'otp';
     if (_money.hasMatch(all)) return 'money';

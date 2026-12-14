@@ -131,6 +131,10 @@ object AiReplyCore {
         if ((n.flags and Notification.FLAG_ONGOING_EVENT) != 0) return null
         val cat = n.category
         if (cat != null && cat != Notification.CATEGORY_MESSAGE) return null // calls, alarms, system, promo
+        // ai-replies: some chat apps post calls with NO category — their call
+        // channels ("voip", "calls", "missed_call"...) are never read
+        val ch = (n.channelId ?: "").lowercase()
+        if (ch.contains("call") || ch.contains("voip") || ch.contains("ring")) return null
         val reply = replyAction(n) ?: return null
         val ex = n.extras ?: return null
         val all = lines(ex)
@@ -200,7 +204,9 @@ object AiReplyCore {
         val url = (if (base.endsWith("/")) base else "$base/") + "ai/reply/suggest"
         val ctxArr = JSONArray()
         for (l in m.context) ctxArr.put(JSONObject().put("from", if (l.fromMe) "me" else "them").put("text", l.text))
-        val body = JSONObject().put("source", "notif").put("app", pkg).put("sender", m.sender)
+        // ai-replies (14 Dec): data minimised — no sender name, no app package
+        // leaves the phone (the server needs neither to write a reply)
+        val body = JSONObject().put("source", "notif")
             .put("text", m.text).put("context", ctxArr).put("lang", "auto") // reply in the language of the message
             .put("is_group", m.isGroup).toString().toByteArray(Charsets.UTF_8)
         var c: HttpURLConnection? = null

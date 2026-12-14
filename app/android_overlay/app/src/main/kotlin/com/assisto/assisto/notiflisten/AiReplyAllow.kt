@@ -83,12 +83,23 @@ object AiReplyAllow {
             "জরুরি|বাঁচাও|বাচাও|সাহায্য কর|দুর্ঘটনা|হাসপাতাল|অ্যাম্বুলেন্স|পুলিশ|বিপদ",
         RegexOption.IGNORE_CASE)
 
-    /** "otp" | "money" | "sos" when the message must NOT get suggestions, else null. */
+    // ai-replies (14 Dec): CALL notifications (a missed / incoming / ongoing
+    // call, "X is calling") are never a message to answer. Mirror:
+    // lib/notiflisten/ai_reply_notif_rules.dart; server: core ai_reply_rules "call".
+    private val CALL_RX = Regex(
+        "missed (voice |video |audio )?call|incoming (voice |video |audio )?call|" +
+            "\\b(voice|video|audio|whatsapp|messenger|imo|viber|telegram|signal) call\\b|is calling|calling you|" +
+            "\\bringing\\b|call ended|ongoing call|tap to (answer|call back)|\\bmiss call\\b|" +
+            "মিসড কল|মিস কল|ভয়েস কল|ভয়েস কল|ভিডিও কল|কল করছে|কল আসছে|ইনকামিং কল|কল শেষ|কলিং",
+        RegexOption.IGNORE_CASE)
+
+    /** "otp" | "money" | "sos" | "call" when the message must NOT get suggestions, else null. */
     fun blockedText(sender: String?, text: String?): String? {
         val t = (text ?: "").trim()
         if (t.isEmpty()) return "empty"
         val all = "${sender ?: ""}\n$t"
         if (SOS_RX.containsMatchIn(all)) return "sos"
+        if (CALL_RX.containsMatchIn(t)) return "call"
         if (OTP_RX.containsMatchIn(all)) return "otp"
         if (CODE_DIGITS_RX.containsMatchIn(t) && t.length < 200) return "otp"
         if (MONEY_RX.containsMatchIn(all)) return "money"

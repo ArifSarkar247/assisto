@@ -13,6 +13,8 @@ import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/messaging/ai_reply/ai_reply.dart';
 import 'package:assisto/messaging/ai_reply/ai_reply_widgets.dart';
 import 'package:assisto/theme.dart';
+import 'package:assisto/widgets/chat_menu_sheet.dart';
+import 'package:assisto/widgets/group_menu_sheet.dart';
 
 Map<String, dynamic> _state({
   String mode = 'off',
@@ -235,6 +237,38 @@ void main() {
       final until = t.widget<Text>(find.byKey(const Key('aireply-busy-until'))).data!;
       expect(RegExp(r'[0-9]').hasMatch(until), isFalse);
       expect(t.takeException(), isNull);
+    });
+  });
+
+  // ai-replies (14 Dec, e2e run 49259622479): the row sat below the fold of
+  // the chat menu — a user had to scroll to find it. Now 2nd row, visible.
+  group('menu entry is visible without scrolling', () {
+    testWidgets('1:1 chat menu', (t) async {
+      await t.pumpWidget(_app(Builder(
+          builder: (c) => TextButton(
+              onPressed: () => showChatMenu(c, isFavourite: false, aiReply: true),
+              child: const Text('open')))));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      expect(find.text('AI reply').hitTestable(), findsOneWidget);
+    });
+    testWidgets('group chat menu', (t) async {
+      await t.pumpWidget(_app(Builder(
+          builder: (c) => TextButton(
+              onPressed: () => showGroupMenuSheet(c, isFavourite: false, aiReply: true),
+              child: const Text('open')))));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      expect(find.text('AI reply').hitTestable(), findsOneWidget);
+    });
+    testWidgets('flag off: no row', (t) async {
+      await t.pumpWidget(_app(Builder(
+          builder: (c) => TextButton(
+              onPressed: () => showChatMenu(c, isFavourite: false),
+              child: const Text('open')))));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      expect(find.text('AI reply'), findsNothing);
     });
   });
 

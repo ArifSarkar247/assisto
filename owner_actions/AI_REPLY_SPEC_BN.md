@@ -43,7 +43,7 @@
 
 1. `POST ai/reply/notif-token` (ব্যবহারকারী লগইন) → `{ok, token, expires_at}` অথবা 403 `{ok:false, reason:"flag_off"|"child"}`। টোকেন শুধু (2)-এর জন্য, ~৭ দিন; ফিচার বন্ধ করলে (`DELETE ai/reply/notif-token`) বাতিল।
 2. `POST ai/reply/suggest` — লগইন টোকেন **অথবা** হেডার `X-Assisto-AiReply: <token>`। বডি:
-   `{source:"notif"|"circle", app, sender, text, context:[{from:"me"|"them", text}] (≤৫), lang:"auto"|"bn"|"en", is_group, member_id?, group_id?}`
+   `{source:"notif"|"circle", text, context:[{from:"me"|"them", text}] (≤৫), lang:"auto"|"bn"|"en", is_group, member_id?, group_id?}` — ১৪ ডিসেম্বর থেকে ফোন প্রেরকের নাম ও অ্যাপের নাম আর পাঠায় না (সার্ভারের দরকার নেই; পুরনো অ্যাপ পাঠালেও সার্ভার উপেক্ষা করে, কোথাও রাখে না)। উত্তরে `ms` = সার্ভারে লাগা সময়।
    - সফল: `{ok:true, suggestions:[২–৩টি], charged, lang}`
    - প্রত্যাখ্যান: `{ok:false, reason:"blocked"|"no_credits"|"rate_limited"|"flag_off"|"child"|"ai_unavailable", needs_you?:true, category?, unlock?:"ad"|"premium"}`
    - 401 = টোকেন অচল; নেটিভ অংশ চুপ থাকে।
@@ -53,6 +53,12 @@
 6. `GET/POST ai/reply/style` `{consent}`; `POST ai/reply/style/learn` `{samples:[নিজের পাঠানো লেখা ≤২০০]}` → শুধু প্রোফাইল থাকে।
 7. `GET ai/reply/held` → `{results:[{id, member_id, name, category, at}]}`; `POST ai/reply/held/<id>/seen`।
 - মেসেজ লিস্টে প্রতিটি সারিতে `ai_reply` (bool) ও `ai_label` (bool)।
+
+## মান-প্রমাণ (১৪ ডিসেম্বর)
+- **কল কখনো নয়:** "Missed voice call", "Incoming video call", "X is calling", "মিসড কল", "ভিডিও কল" — ফোনে (Kotlin + Dart) ও সার্ভারে আটকানো; কল-চ্যানেল (call/voip/ring) ফোন পড়েই না।
+- **উত্তরের মান:** উত্তর বার্তার ভাষাতেই (বাংলা হরফ / রোমান বাংলা / ইংরেজি) — ভুল ভাষার উত্তর বাদ; তালিকা-নম্বর/উদ্ধৃতি মুছে; একই উত্তর দুবার নয়; বার্তার পুনরাবৃত্তি নয়; ২০ শব্দের বেশি নয়; গ্রুপে নিরপেক্ষ উত্তর; Assisto-র লম্বা-উত্তরের নিয়ম এখানে খাটে না (REPLY-DRAFT MODE)।
+- **AI উত্তর পরীক্ষা (exam):** `core/ai_evals/ai_reply_exam.jsonl` — ২৫টি কেস (বাংলা, রোমান, ইংরেজি, গ্রুপ, ৯ ধরনের আটকানো বিষয়, মডেলের ভুল), CI-তে প্রতিবার চলে; লাইভ: `manage.py ai_reply_exam --live --yes` (~$০.০৫)।
+- **এমুলেটর:** `e2e.yml` group `start+aireply` (ফ্লো `30_ai_reply`)।
 
 ## Play Data safety ফর্ম — মালিকের তালিকা (মালিক নিজে বদলাবেন; এজেন্ট Play-তে হাত দেয় না)
 1. Messages → "Other in-app messages": **Collected = হ্যাঁ, Processed ephemerally = হ্যাঁ** (শুধু উত্তর বানাতে, সংরক্ষণ নয়)। উদ্দেশ্য: App functionality। Shared = না। Optional = হ্যাঁ (ব্যবহারকারী চালু করলে)।
