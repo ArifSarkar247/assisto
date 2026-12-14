@@ -20,7 +20,11 @@
 //     restore the same way;
 // (g) the tracker goes silent -> "Offline · last seen ..." + a "not
 //     responding" alert (CI shortens the online window to its 60 s minimum);
-// (h) today's trips / distance / top speed on the tracker screen.
+// (h) today's trips / distance / top speed on the tracker screen;
+// (bn) track-1215: the same alerts, the tracker screen and its settings in
+//     BANGLA at 200% text (no overflow / clipping errors), then the owner
+//     deletes the route history from the settings (privacy): trips gone, the
+//     tracker and its last position stay.
 // Latency (packet -> server -> app screen) is measured and written to the
 // flow note + printed as VEH_E2E_LATENCY {json}.
 import 'dart:async';
@@ -29,6 +33,8 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:assisto/api.dart';
+import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/vehicle_tracker_settings_screen.dart';
 import 'package:assisto/screens/vehicle_tracker_screen.dart';
 import 'package:assisto/vehicle/route_canvas.dart';
 import 'package:assisto/vehicle/veh_format.dart';
@@ -637,6 +643,99 @@ void registerVehicleSt906Flows() {
         await f.scrollTo(row);
         await f.waitFor(row, seconds: 15, what: 'alert "${titles[k]}"');
         if (n++ % 2 == 0) await f.shot('vehicle_alert_$k');
+      }
+    });
+
+    // ------------------------------------------------------------ (bn) + privacy
+    await f.step('(bn 200%) alerts, tracker screen, settings in Bangla at 200% text; delete route history', () async {
+      final bn = lookupAppLocalizations(const Locale('bn'));
+      String head(String s) => s.split('§').first.trim();
+      final bnApi = ApiClient.detached(api.token ?? '')..lang = 'bn';
+      final feed = await f.net(() => bnApi.getJson('/notif/feed'));
+      final bnTitles = <String>{
+        for (final it in ((feed['items'] as List?) ?? const []))
+          if (it is Map && '${it['id']}'.startsWith('notif:') && it['title'] is Map &&
+              '${(it['title'] as Map)['bn'] ?? ''}'.startsWith(_name))
+            '${(it['title'] as Map)['bn']}'
+      }.toList();
+      // the Bangla title of every drive alert must exist (server-side bn text)
+      if (bnTitles.length < 4 || bnTitles.any((x) => !RegExp(r'[ঀ-৿]').hasMatch(x))) {
+        throw TestFailure('Bangla alert titles: $bnTitles');
+      }
+      f.note('bn alert titles: $bnTitles');
+      void noFlutterError(String where) {
+        final e = f.tester.takeException();
+        if (e != null) throw TestFailure('Flutter error at 200% bn ($where): ${'$e'.split('\n').first}');
+      }
+
+      await f.app.setLocale(const Locale('bn'), syncServer: false);
+      f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      try {
+        await f.pumpFor(const Duration(seconds: 2));
+        await f.openRoute('notifications');
+        await f.tap(find.byType(Tab).at(1), settleSeconds: 3);
+        var n = 0;
+        for (final title in bnTitles.take(6)) {
+          final row = find.textContaining(title);
+          await f.scrollTo(row);
+          await f.waitFor(row, seconds: 15, what: 'Bangla alert "$title"');
+          if (n++ % 3 == 0) await f.shot('vehicle_bn200_alert_$n');
+        }
+        noFlutterError('notification centre');
+
+        await f.openRoute('vehicle_tracking');
+        final card = find.text(_name);
+        await f.waitFor(card, seconds: 20, what: 'tracker card (bn)');
+        await f.shot('vehicle_bn200_list');
+        await f.tap(card.first, settleSeconds: 3);
+        await f.waitFor(find.byType(VehicleTrackerScreen), what: 'tracker screen (bn)');
+        final off = find.textContaining(head(bn.vehOfflineSince('§')));
+        await listTo(off);
+        await f.waitFor(off, seconds: 20, what: 'Bangla "offline · last seen"');
+        await f.shot('vehicle_bn200_tracker_top');
+        final relay = find.text(bn.vehRelayNormal);
+        await listTo(relay);
+        await f.waitFor(relay, seconds: 15, what: 'Bangla relay state');
+        await f.shot('vehicle_bn200_tracker_relay');
+        noFlutterError('tracker screen');
+
+        // privacy: how long history is kept + delete it now (owner only)
+        await f.tapTooltip(bn.vehSettingsTitle, settleSeconds: 3);
+        await f.waitFor(find.byType(VehicleTrackerSettingsScreen), what: 'settings (bn)');
+        final kept = find.byKey(const ValueKey('veh-history-kept'));
+        await f.scrollToBuilt(kept, seconds: 20, what: 'history kept line');
+        await f.tester.ensureVisible(kept);
+        await f.pumpFor(const Duration(milliseconds: 500));
+        final keptTxt = f.tester.widget<Text>(kept).data ?? '';
+        if (!keptTxt.startsWith(head(bn.vehHistoryKept('§'))) || !keptTxt.contains('৩০')) {
+          throw TestFailure('history line: $keptTxt');
+        }
+        await f.shot('vehicle_bn200_privacy');
+        final before = await f.net(() => api.getJson('/vehicle/trackers/$tid/route?hours=24'));
+        if (((before['trips'] as List?) ?? const []).isEmpty) throw TestFailure('no trips before delete: $before');
+        final del = find.byKey(const ValueKey('veh-history-delete'));
+        await f.tester.ensureVisible(del);
+        await f.tap(del, settleSeconds: 1);
+        await f.waitFor(find.text(bn.vehHistoryDeleteBody), what: 'delete-history confirm (bn)');
+        await f.shot('vehicle_bn200_history_confirm');
+        noFlutterError('settings + dialog');
+        final mark = f.httpMark;
+        await f.tap(find.byKey(const ValueKey('veh-history-confirm')), settleSeconds: 2);
+        f.expectHttp('DELETE', '/vehicle/trackers/$tid/history', since: mark);
+        await f.waitFor(find.text(bn.vehHistoryDeleted), seconds: 10, what: 'Bangla "history deleted"');
+        await f.shot('vehicle_bn200_history_deleted');
+        final after = await f.net(() => api.getJson('/vehicle/trackers/$tid/route?hours=24'));
+        if (((after['trips'] as List?) ?? const []).isNotEmpty || (vehNum(after['total_km']) ?? 0) > 0) {
+          throw TestFailure('history still there: trips ${(after['trips'] as List?)?.length}, km ${after['total_km']}');
+        }
+        final x = await f.net(tracker);
+        if (x['state'] != 'paired' || x['live'] == null) throw TestFailure('tracker lost after history delete: $x');
+        f.note('privacy: history kept "$keptTxt"; delete -> trips ${(before['trips'] as List).length} -> 0, tracker + last position kept');
+        noFlutterError('after delete');
+      } finally {
+        f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+        await f.app.setLocale(const Locale('en'), syncServer: false);
+        await f.pumpFor(const Duration(seconds: 1));
       }
     });
 

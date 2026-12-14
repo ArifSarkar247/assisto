@@ -21,7 +21,10 @@
 //        accepted, a phone 55 km away -> not counted
 //   tp6  no network (real airplane mode) -> the list from the phone's pack ->
 //        the train page labelled "Offline: mobile tower + timetable" /
-//        "Offline: timetable estimate"
+//        "Offline: timetable estimate"; a station report made offline is
+//        kept on the phone ("waiting to send"); network back -> the page
+//        returns to the server BY ITSELF (no tap) and the saved report
+//        reaches the server (a 2nd person agreeing -> accepted)
 // Every step: screenshots in English AND Bangla. All riders/texts are
 // made-up sample data. The `train_tracker` switch stays OFF (A is a preview
 // tester only).
@@ -36,6 +39,7 @@ import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/train/train_line_view.dart';
 import 'package:assisto/screens/train/train_paste_screen.dart';
 import 'package:assisto/screens/train/train_tracker_screen.dart';
+import 'package:assisto/train/train_offline.dart' show TrainOutbox;
 
 import '../support/harness.dart';
 
@@ -48,6 +52,7 @@ final _tag = (DateTime.now().millisecondsSinceEpoch % 100000).toString();
 String _date = '';
 Map<String, dynamic> _g = const {};
 final List<String> _tokens = [];
+Map<String, dynamic>? _offStation; // tp6: the station reported while offline
 
 // ---------------------------------------------------------------- helpers
 ApiClient _api(RFlow f) {
@@ -511,8 +516,59 @@ void registerTrainProofFlows() {
           await f.waitFor(label, what: 'offline label (tower / timetable)');
         });
       });
+      await f.step('offline: report "train left" at a station -> kept on the phone', () async {
+        final lv = f.tester.widget<TrainLineView>(find.byType(TrainLineView).first);
+        final st = [for (final x in (lv.line['stations'] as List? ?? const [])) _m(x)];
+        final ni = (lv.line['next_index'] as num?)?.toInt() ?? -1;
+        Finder nameOf(Map<String, dynamic> s) =>
+            find.descendant(of: find.byType(TrainLineView), matching: find.text('${s['en']}'));
+        // the offline estimate runs on the phone's real clock (771 may not be
+        // running now): its next station, else the first one on screen
+        final pick = (ni >= 0 && ni < st.length && nameOf(st[ni]).evaluate().isNotEmpty)
+            ? st[ni]
+            : st.firstWhere((s) => nameOf(s).evaluate().isNotEmpty, orElse: () => const <String, dynamic>{});
+        if (pick.isEmpty) throw TestFailure('no station on the offline page');
+        _offStation = pick;
+        await f.scrollTo(nameOf(pick));
+        await f.tap(nameOf(pick).first, settleSeconds: 2);
+        await f.waitFor(_k('tr2_station_sheet'), what: 'station sheet (offline)');
+        await f.tap(_k('tr2_ci_left'), settleSeconds: 0.5);
+        await f.waitFor(find.text(f.t.tr2Queued), seconds: 15, what: '"saved, sent later" (offline)');
+        await f.waitFor(_k('tr2_outbox'), seconds: 10, what: 'the waiting count on the page');
+        if (TrainOutbox.I.value < 1) throw TestFailure('outbox empty after an offline report');
+        await _shots(f, 'offline_report_queued');
+        f.note('offline report kept: station ${pick['id']} (${pick['en']}), outbox ${TrainOutbox.I.value}');
+      });
     } finally {
       await _airplane(f, false);
     }
-  }, timeout: const Duration(minutes: 7));
+    await f.step('network back: the page returns BY ITSELF, the saved report reaches the server', () async {
+      final t0 = DateTime.now();
+      var back = false;
+      while (DateTime.now().difference(t0).inSeconds < 75) {
+        await f.tester.pump(const Duration(milliseconds: 500));
+        if (_k('tr2_offline_body').evaluate().isEmpty &&
+            _k('tr2_fresh').evaluate().isNotEmpty &&
+            TrainOutbox.I.value == 0) {
+          back = true;
+          break;
+        }
+      }
+      final secs = DateTime.now().difference(t0).inSeconds;
+      if (!back) {
+        throw TestFailure('after ${secs}s: offline page ${_k('tr2_offline_body').evaluate().isNotEmpty}, '
+            'outbox ${TrainOutbox.I.value}');
+      }
+      await _shots(f, 'back_online');
+      final s = _offStation;
+      if (s == null) throw TestFailure('no offline report was made (previous step failed)');
+      // a second person reports the same: accepted ONLY if the phone's saved
+      // report (sent on reconnect) is on the server
+      final r3 = await _rider(f, 2);
+      final a = await f.net(() => r3.postJson('/train/$_no/checkin',
+          {'date': _date, 'station_id': s['id'], 'kind': 'left'}));
+      expect(a['status'], 'accepted', reason: 'the offline report never reached the server: $a');
+      f.note('network back -> online page + outbox sent in ${secs}s (no tap); 2nd report -> ${a['status']}');
+    });
+  }, timeout: const Duration(minutes: 9));
 }

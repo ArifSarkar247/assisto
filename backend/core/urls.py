@@ -1074,6 +1074,7 @@ urlpatterns += [
     path("vehicle/trackers/<int:pk>/trips", veh.TrackerTripsView.as_view()),
     path("vehicle/trackers/<int:pk>/commands", veh.TrackerCommandView.as_view()),
     path("vehicle/trackers/<int:pk>/audit", veh.TrackerAuditView.as_view()),
+    path("vehicle/trackers/<int:pk>/history", veh.TrackerHistoryView.as_view()),
     path("vehicle/trackers/<int:pk>/grants", veh.TrackerGrantsView.as_view()),
     path("vehicle/trackers/<int:pk>/grants/<int:gid>", veh.TrackerGrantDeleteView.as_view()),
     path("vehicle/trackers/<int:pk>/obd", veh.TrackerObdView.as_view()),
