@@ -122,7 +122,11 @@ void registerQuranProofFlows() {
     await f.step('backend unreachable: Al-Ikhlas still reads; honest meaning line + Try again', () async {
       await _net(f, 'block');
       try {
-        await _openSura(f, 112);
+        // jump by reference (scrolling 112 suras took >15 s, run 49452962541)
+        await f.tester.enterText(find.byKey(const Key('quran-search')), '112:1');
+        await f.pumpFor(const Duration(milliseconds: 600));
+        await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
+        await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader of sura 112');
         await f.waitFor(find.byKey(const Key('quran-bm-4')), what: 'verse 112:4 (bundled Arabic)');
         await f.waitFor(find.byKey(const Key('quran-meaning-retry')), seconds: 40,
             what: 'honest "meaning could not load" line with Try again');
