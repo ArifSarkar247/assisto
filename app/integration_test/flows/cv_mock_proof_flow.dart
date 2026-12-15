@@ -252,6 +252,20 @@ Future<void> _submit(RFlow f) async {
   await f.tap(b, settleSeconds: 3);
 }
 
+/// The export screen's summary box (first text field), scrolled back into
+/// view like a finger (the lazy list drops it once the page is scrolled down).
+Future<Finder> _summaryField(RFlow f) async {
+  final all = find.descendant(of: find.byType(CvExportScreen), matching: find.byType(TextField));
+  for (var i = 0; i < 20 && all.evaluate().isEmpty; i++) {
+    await f.tester.drag(find.byType(ListView).last, const Offset(0, 400), warnIfMissed: false);
+    await f.tester.pump(const Duration(milliseconds: 350));
+  }
+  await f.waitFor(all, seconds: 2, what: 'summary');
+  await f.tester.ensureVisible(all.first);
+  await f.pumpFor(const Duration(milliseconds: 400));
+  return all.first;
+}
+
 /// "AI দিয়ে ঘষামাজা" is both the section title and its button (the last).
 Future<void> _tapPolish(RFlow f) async {
   await f.scrollToBuilt(find.text(_bn.crrAiPolishHelp), what: 'AI polish section');
@@ -414,8 +428,7 @@ void registerCvMockProofFlows() {
       });
       await f.step('the AI adds an MBA -> refused, named, nothing changed, no credit used', () async {
         final before = await _balance(f, api);
-        final sum = find.descendant(of: find.byType(CvExportScreen), matching: find.byType(TextField)).first;
-        await f.scrollToBuilt(sum, what: 'summary');
+        final sum = await _summaryField(f);
         await f.tester.enterText(sum, 'দুই বছর হিসাবের কাজ করেছি। TRAP-CI');
         await f.pumpFor(const Duration(milliseconds: 400));
         await _tapPolish(f);
@@ -430,8 +443,7 @@ void registerCvMockProofFlows() {
       });
       await f.step('clean polish -> result sheet -> Use -> facts kept, exactly 1 credit', () async {
         final before = await _balance(f, api);
-        final sum = find.descendant(of: find.byType(CvExportScreen), matching: find.byType(TextField)).first;
-        await f.scrollToBuilt(sum, what: 'summary');
+        final sum = await _summaryField(f);
         await f.tester.enterText(sum, 'দুই বছর হিসাবের কাজ করেছি, ট্যালি জানি।');
         await f.pumpFor(const Duration(milliseconds: 400));
         await _tapPolish(f);
