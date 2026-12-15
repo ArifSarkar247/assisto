@@ -386,6 +386,55 @@ class Peer extends ChangeNotifier {
             (a['timeout'] as num?)?.toInt() ?? 20);
         return {'endReason': '${g.endReason}'};
       }
+      // ---- gcall3: mute, late (re)join, call log on B ----
+      case 'groupMute': {
+        final g = group;
+        if (g == null || g.isEnded) throw StateError('B is in no live group call');
+        final want = a['muted'] == true;
+        if (g.muted != want) await g.toggleMute();
+        final senders = <Map>[];
+        for (final l in g.legIds) {
+          final ev = await g.media.debugEvidence(l);
+          senders.addAll(((ev['transceivers'] as List?) ?? const [])
+              .cast<Map>()
+              .where((x) => (x['sender_track'] as Map?)?['kind'] == 'audio'));
+        }
+        return {
+          'muted': g.muted,
+          'mic_enabled': [for (final x in senders) (x['sender_track'] as Map)['enabled']],
+        };
+      }
+      case 'groupJoin': { // join a live room late (the Join path), e.g. after leaving it
+        final old = group;
+        group = null;
+        if (old != null) {
+          if (!old.isEnded) await old.leave();
+          old.dispose();
+        }
+        final room = (a['room'] as num).toInt();
+        final g = group = GroupCallController(
+          media: GroupMeshMedia(cameraBlocked: blocked),
+          signaling: ApiGroupSignaling(GroupCallApi(api), rt),
+          roomId: room,
+          myId: 0,
+          video: a['video'] == true,
+        );
+        g.addListener(notifyListeners);
+        unawaited(g.start());
+        _set('group call $room (late join)');
+        return {'room': room};
+      }
+      case 'callLog': {
+        final r = await api.getJson('/circle/calls');
+        return {
+          'calls': ((r['calls'] as List?) ?? const []).cast<Map>()
+              .map((m) => m.cast<String, dynamic>())
+              .toList(),
+          'groups': ((r['groups'] as List?) ?? const []).cast<Map>()
+              .map((m) => m.cast<String, dynamic>())
+              .toList(),
+        };
+      }
       // calls-quality: one quality snapshot / a measured window on B
       case 'quality': {
         final c = _need();

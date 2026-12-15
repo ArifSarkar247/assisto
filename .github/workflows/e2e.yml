@@ -26,9 +26,9 @@ on:
         type: boolean
         default: false
       group:
-        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held); start+aichat = the AI chat proof flows (aichat-nine); start+itag = Bluetooth tag proof (fake tag behind the platform channel, flow 41i); start+safeplans = safety plans + two guardians (row 49); start+quranproof = Quran / Noorani / Ramadan (row 31); start+agentvoice = Agent Core goals/approvals/offline (row 16) + voice & text actions (row 20); start+photofood = Photo Studio (row 22: on-device models + photo worker + fake image provider) + food photo -> calories (row 37); start+ridefood = ride & food hand-off + food-order diary money/offline (row 43); start+wedfarm = wedding & events + guest RSVP web page (row 42) + farmer mode incl. crop photo (row 44); start+jobtravel = Job Hunter: legal sources (fake job boards), tracker, apply by email (row 27) + Unseen World travel discovery (row 34)"
+        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held); start+aichat = the AI chat proof flows (aichat-nine); start+itag = Bluetooth tag proof (fake tag behind the platform channel, flow 41i); start+safeplans = safety plans + two guardians (row 49); start+quranproof = Quran / Noorani / Ramadan (row 31); start+agentvoice = Agent Core goals/approvals/offline (row 16) + voice & text actions (row 20); start+photofood = Photo Studio (row 22: on-device models + photo worker + fake image provider) + food photo -> calories (row 37); start+ridefood = ride & food hand-off + food-order diary money/offline (row 43); start+wedfarm = wedding & events + guest RSVP web page (row 42) + farmer mode incl. crop photo (row 44); start+jobtravel = Job Hunter: legal sources (fake job boards), tracker, apply by email (row 27) + Unseen World travel discovery (row 34); start+gcall3 = My Circle 3-person group call on TWO emulators + 1 in-process peer (row 3: all join, audio every pair, mute, leave, late join, call log; + 18wg_core video)"
         type: choice
-        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply, start+aichat, start+itag, start+safeplans, start+quranproof, start+agentvoice, start+photofood, start+ridefood, start+wedfarm, start+jobtravel]
+        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply, start+aichat, start+itag, start+safeplans, start+quranproof, start+agentvoice, start+photofood, start+ridefood, start+wedfarm, start+jobtravel, start+gcall3]
         default: e2e
       api_level:
         description: "antitheft-nine: emulator Android API level (26 = Android 8, 33, 34 = Android 14, 35 = Android 15). atnine/atbattery use the google_apis image (adb root for the FCM wake-up)"
@@ -48,6 +48,8 @@ permissions:
 
 jobs:
   emulator:
+    # gcall3: the group-call proof needs two emulators -> job "gcall3" below
+    if: ${{ !contains(inputs.group || '', 'gcall3') }}
     runs-on: ubuntu-latest
     # antitheft-nine: the battery hour (start+atbattery) needs ~60 min of screen-off time
     timeout-minutes: ${{ contains(inputs.group || '', 'atbattery') && 125 || 75 }}
@@ -223,6 +225,16 @@ jobs:
             !reality_out/.attempt.log
           retention-days: 2
           if-no-files-found: warn
+
+  gcall3:
+    # gcall3 (15 Dec): My Circle 3-person group call (board row 3) — A runs
+    # the flows on emulator 1, B the call-peer app on emulator 2, E in-process
+    # on emulator 1: the calls2emu rig, plus e2e_proof.json for these flows.
+    if: ${{ contains(inputs.group || '', 'gcall3') }}
+    uses: ./.github/workflows/calls2emu.yml
+    with:
+      ids: 01_language,02_login,03_onboarding,gc3_three_way,18wg_core
+      proof: start+gcall3
 
   testlab:
     # real phones: manual (input testlab) or nightly; never on the agent push

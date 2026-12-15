@@ -255,7 +255,9 @@ class Command(BaseCommand):
         # group-calls (14 Dec): the two-emulator group flows (18wg_* /
         # 18q_group_*) need E too
         c2e = os.environ.get("C2E_IDS") or ""
-        if groups & {"circle", "calls"} or "18wg_" in c2e or "18q_group" in c2e:
+        # gcall3 (15 Dec): gc3_* (e2e.yml group=start+gcall3) too
+        if groups & {"circle", "calls"} or "18wg_" in c2e or "18q_group" in c2e \
+                or "gc3_" in c2e:
             for x, y in (("a", "e"), ("e", "a"), ("b", "e"), ("e", "b")):
                 CircleMember.objects.update_or_create(
                     user=users[x], peer_user=users[y],

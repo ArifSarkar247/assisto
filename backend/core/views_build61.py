@@ -878,12 +878,17 @@ class CircleCallsView(APIView):
                              "events": A1.call_events(request.user, edge)})
         rows = CallRecord.objects.filter(
             caller=request.user) | CallRecord.objects.filter(callee=request.user)
-        # group-calls: the extra mesh legs of a group call are plumbing,
-        # not calls the person placed — the history shows the ring only.
-        rows = rows.exclude(session__client_call_id__startswith="gleg:")
         from .views_gap_circle import visible_calls   # gap-circle
         rows = visible_calls(request.user, rows)
-        out = []
+        # gcall3: a group call I took part in is ONE log row (all its
+        # records, mesh legs included); otherwise the extra mesh legs of a
+        # group call are plumbing — the history shows the ring only.
+        from django.db.models import Q
+        from . import call_log_groups as CLG
+        rooms = CLG.joined_rooms(request.user, rows)
+        rows = rows.exclude(Q(session__client_call_id__startswith="gleg:")
+                            | Q(room_id__in=list(rooms)))
+        out = list(CLG.room_rows(request, rooms, lang))
         for r in rows.distinct().select_related("caller", "callee", "circle",
                                                "session")[:100]:
             outgoing = r.caller_id == request.user.id
@@ -924,6 +929,8 @@ class CircleCallsView(APIView):
                 "photo_url": C2.photo_of(other, request)[0],
                 "photo_v": C2.photo_of(other, request)[1],
             })
+        out.sort(key=lambda x: x["started_at"], reverse=True)   # gcall3
+        out = out[:100]
         return Response({"calls": out, "groups": C2.history_groups(
             out, request.user)})
 
