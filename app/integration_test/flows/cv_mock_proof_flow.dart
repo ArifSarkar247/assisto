@@ -233,7 +233,7 @@ Future<void> _openRole(RFlow f, String roleName) async {
   final role = find.text(roleName).hitTestable();
   await f.scrollToBuilt(role, what: 'role "$roleName"');
   await f.tap(role, settleSeconds: 3);
-  await f.waitFor(find.text(_bn.crrSubmit).hitTestable(), seconds: 15, what: 'the first question');
+  await f.waitFor(find.text(_bn.crrSubmit), seconds: 15, what: 'the first question');
 }
 
 Future<void> _answer(RFlow f, String text) async {
@@ -246,8 +246,21 @@ Future<void> _answer(RFlow f, String text) async {
 
 Future<void> _submit(RFlow f) async {
   FocusManager.instance.primaryFocus?.unfocus();
-  await f.pumpFor(const Duration(milliseconds: 400));
-  await f.tap(find.text(_bn.crrSubmit).hitTestable(), settleSeconds: 3);
+  await f.pumpFor(const Duration(milliseconds: 800));
+  final b = find.text(_bn.crrSubmit);
+  await f.scrollToBuilt(b, what: 'Get feedback');
+  await f.tap(b, settleSeconds: 3);
+}
+
+/// "AI দিয়ে ঘষামাজা" is both the section title and its button (the last).
+Future<void> _tapPolish(RFlow f) async {
+  await f.scrollToBuilt(find.text(_bn.crrAiPolishHelp), what: 'AI polish section');
+  final b = find.text(_bn.crrAiPolish);
+  await f.waitFor(b, what: 'AI polish');
+  await f.tester.ensureVisible(b.last);
+  await f.pumpFor(const Duration(milliseconds: 500));
+  await f.tester.tap(b.last, warnIfMissed: false);
+  await f.pumpFor(const Duration(seconds: 5));
 }
 
 Finder _scoreText() => find.byWidgetPredicate((w) =>
@@ -256,7 +269,7 @@ Finder _scoreText() => find.byWidgetPredicate((w) =>
 Future<void> _askAi(RFlow f, {String? label}) async {
   final b = find.text(label ?? _bn.crrAiFeedbackBtn);
   await f.scrollToBuilt(b, what: 'AI feedback button');
-  await f.tap(b.hitTestable(), settleSeconds: 4);
+  await f.tap(b, settleSeconds: 4);
 }
 
 void registerCvMockProofFlows() {
@@ -405,9 +418,7 @@ void registerCvMockProofFlows() {
         await f.scrollToBuilt(sum, what: 'summary');
         await f.tester.enterText(sum, 'দুই বছর হিসাবের কাজ করেছি। TRAP-CI');
         await f.pumpFor(const Duration(milliseconds: 400));
-        final pol = find.text(_bn.crrAiPolish).last;
-        await f.scrollToBuilt(pol, what: 'AI polish');
-        await f.tap(pol.hitTestable(), settleSeconds: 5);
+        await _tapPolish(f);
         await f.waitFor(_sees('এমবিএ'), seconds: 20, what: 'the refusal naming the MBA');
         f.expectVisible(_sees('কোনো ক্রেডিট কাটা হয়নি'), '"no credits were used"');
         await f.shot('cv-polish-refused');
@@ -422,9 +433,7 @@ void registerCvMockProofFlows() {
         await f.scrollToBuilt(sum, what: 'summary');
         await f.tester.enterText(sum, 'দুই বছর হিসাবের কাজ করেছি, ট্যালি জানি।');
         await f.pumpFor(const Duration(milliseconds: 400));
-        final pol = find.text(_bn.crrAiPolish).last;
-        await f.scrollToBuilt(pol, what: 'AI polish');
-        await f.tap(pol.hitTestable(), settleSeconds: 5);
+        await _tapPolish(f);
         await f.waitFor(find.text(_bn.crrAiResult), seconds: 20, what: 'the AI result sheet');
         f.expectVisible(_sees('দক্ষতার সাথে $_b1'), 'the polished bullet keeps ৩০০');
         f.expectVisible(find.text(_bn.crrAiCheckNote), 'the "check every line" note');
@@ -443,10 +452,10 @@ void registerCvMockProofFlows() {
         if (after != before - 1) throw TestFailure('polish charged ${before - after}, expected 1');
       });
       await f.step('English PDF -> a real PDF file to the share sheet', () async {
-        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangEn).hitTestable(), settleSeconds: 1);
+        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangEn), settleSeconds: 1);
         final dl = find.text(_bn.crrPdfDownload);
         await f.scrollToBuilt(dl, what: 'PDF download');
-        await f.tap(dl.hitTestable(), settleSeconds: 5);
+        await f.tap(dl, settleSeconds: 5);
         await f.eventually('a PDF reached the share sheet', () async =>
             phone.shared.any((x) => x['method'] == 'shareFiles'));
         final sh = phone.shared.lastWhere((x) => x['method'] == 'shareFiles');
@@ -457,10 +466,10 @@ void registerCvMockProofFlows() {
         }
       });
       await f.step('Bangla print page -> the browser gets a signed link with the Bangla CV', () async {
-        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangBn).hitTestable(), settleSeconds: 1);
+        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangBn), settleSeconds: 1);
         final pr = find.text(_bn.crrPrintPage);
         await f.scrollToBuilt(pr, what: 'print page');
-        await f.tap(pr.hitTestable(), settleSeconds: 4);
+        await f.tap(pr, settleSeconds: 4);
         await f.eventually('the print link went to the browser', () async => phone.links.isNotEmpty);
         final link = phone.links.last;
         if (!link.contains('/career/cv/print/')) throw TestFailure('link: $link');
@@ -537,16 +546,16 @@ void registerCvMockProofFlows() {
         _noLayoutError(f, 'form');
         final tile = find.text(_title2);
         await f.scrollToBuilt(tile, what: 'experience at 200%');
-        await f.tap(tile.hitTestable(), settleSeconds: 2);
+        await f.tap(tile, settleSeconds: 2);
         await f.shot('cv-200-experience-sheet');
         _noLayoutError(f, 'experience sheet');
         await _closeSheet(f);
         final b = find.text(_bn.crrCvExportAction);
         await f.scrollToBuilt(b, what: 'export at 200%');
-        await f.tap(b.hitTestable(), settleSeconds: 4);
+        await f.tap(b, settleSeconds: 4);
         await f.waitFor(find.byType(CvExportScreen), what: 'export at 200%');
         await f.shot('cv-200-export');
-        await f.scrollToBuilt(find.text(_bn.crrAiPolish).last, what: 'export bottom at 200%');
+        await f.scrollToBuilt(find.text(_bn.crrAiPolishHelp), what: 'export bottom at 200%');
         await f.shot('cv-200-export-bottom');
         _noLayoutError(f, 'export');
       } finally {
@@ -678,7 +687,7 @@ void registerCvMockProofFlows() {
     const ans = 'রাগী গ্রাহকের কথা মন দিয়ে শুনব, শান্ত থাকব, সমাধান দেব এবং পরে ফলো আপ করব। যেমন একবার ২ দিনে সমাধান করেছি।';
     await f.step('no network -> send answer -> honest error + Try again; the answer stays', () async {
       await _openRole(f, 'ব্যাংক অফিসার');
-      await f.tap(find.text(_bn.crrSubmit).hitTestable(), settleSeconds: 1); // empty -> hint
+      await f.tap(find.text(_bn.crrSubmit), settleSeconds: 1); // empty -> hint
       await _answer(f, ans);
       await _net(f, 'block');
       await _submit(f);
