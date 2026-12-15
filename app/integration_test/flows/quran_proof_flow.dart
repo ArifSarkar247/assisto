@@ -127,7 +127,7 @@ void registerQuranProofFlows() {
         await f.pumpFor(const Duration(milliseconds: 600));
         await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
         await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader of sura 112');
-        await f.waitFor(find.byKey(const Key('quran-bm-4')), what: 'verse 112:4 (bundled Arabic)');
+        await f.waitFor(find.byKey(const Key('quran-bm-1')), what: 'verse 112:1 with the bundled Arabic');
         await f.waitFor(find.byKey(const Key('quran-meaning-retry')), seconds: 40,
             what: 'honest "meaning could not load" line with Try again');
         await f.shot('ikhlas-offline');
