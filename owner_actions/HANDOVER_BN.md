@@ -37,7 +37,7 @@
 | অন্য সার্ভিস | `assisto-tracker` (গাড়ির GPS, TCP 5023), `assisto-photo-worker`, `coturn` (কল রিলে, 3478/5349), `postgresql@16-main` (DB `assisto`), `redis-server` | |
 | অ্যাপ | Flutter, `app/` · package `com.assisto.assisto` | "Assisto Test" staging = `com.assisto.assisto.staging` (এখন বন্ধ, শুধু হাতে চালানো যায়) |
 | Build | শুধু GitHub Actions (GitHub-hosted runner) | `.github/workflows/` — নিচে §৫ |
-| Play | Production **10378** · Internal + Closed (Alpha) **10386** (১৪ Dec) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
+| Play | Production **10378** (এতে কুরআন খোলে না) · Internal + Closed (Alpha) **10395** (১৫ Dec, কুরআন ঠিক) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
 | ব্যাকআপ | `~/assisto_migration_backups/` (শেষ ৭টি) + Cloudflare R2 | প্রতি রাতে 02:15 UTC (08:15 ঢাকা) |
 | সার্ভার-শুধু স্ক্রিপ্ট | `~/assisto/bin/` (**git-এ নেই**, `.gitignore`-এ) · `~/release_ready/` | Play upload, website APK, disk guard, arb_apply ইত্যাদি |
 | মালিকের ফাইল | `owner_actions/STATUS_FOR_OWNER.md`, `REMAINING_WORK_BN.md`, `QUALITY_BOARD_BN.md` | মান-নিয়ম: repo-র `CLAUDE.md` |
@@ -312,11 +312,18 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 ## ৬. বাকি কাজ
 
 পুরো তালিকা: `owner_actions/REMAINING_WORK_BN.md` (P0/P1/P2 + মালিকের ১৬টি কাজ)। মান-বোর্ড: `owner_actions/QUALITY_BOARD_BN.md` (৬১ সারি, এখনো কোনোটি ৯ নয়)। শীর্ষ ৫:
-1. **10386 production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)।
+1. **10395 production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)। production-এর 10378-এ Android-এ কুরআন খোলে না (assets `.txt.gz` নামে খোঁজে, build-এ থাকে `.txt`); 10395-এ ঠিক (`app/lib/quran/quran_asset.dart`)।
 2. **SMS gateway যুক্ত করা** — তারপর `auth_password_only_signup` বন্ধ করে OTP চালু (নিরাপত্তা)।
 3. **`GCP_TESTLAB_SA` secret** — আসল-ফোন প্রমাণ (Test Lab) ছাড়া বোর্ডের কোনো সারি ৮-এর ওপরে ওঠে না।
 4. **আসল AdMob বিজ্ঞাপন — প্রথম ৭২ ঘণ্টা পাহারা** (১৪ Dec থেকে): crash হার, AdMob নীতি-সতর্কতা, নিষিদ্ধ স্ক্রিনে বিজ্ঞাপন নেই।
 5. **আসল-ফোন পরীক্ষা:** চুরি-রোধ (দুই ফোন), নেট-ছাড়া SOS, Xiaomi/vivo লক-স্ক্রিনে কল রিং, CCTV রাতের ক্লিপ।
+
+**সার্ভারের সুইচ — এখন বন্ধ, মালিকের সিদ্ধান্ত (১৫ Dec):**
+- `MAP_TILE_URL` (env) সেট নেই → হারানো ফোন, গাড়ি ট্র্যাকিং, Safe Journey-র মানচিত্রে রাস্তা নেই, শুধু গ্রিড। টাইল সেবার key set-secret দিয়ে দিন।
+- ফিচার-ফ্ল্যাগ `food_calories` বন্ধ (খাবারের ছবি→ক্যালরি)। Owner Admin → Feature flags থেকে চালু করা যায়।
+- Pricing `photo_studio.realesrgan_allowed` বন্ধ (মডেলের লাইসেন্স অস্পষ্ট) → ফটো স্টুডিওর Upscale ও সাদা ব্যাকগ্রাউন্ড লুকানো।
+- `AI_LIVE_STREAM` (env, ডিফল্ট চালু): AI চ্যাটে শব্দে শব্দে উত্তর। আটকে গেলে `AI_LIVE_STREAM=0` দিয়ে `sudo systemctl restart assisto` — আগের মতো হবে।
+- ফটো কোড বদলালে `assisto-photo-worker`-ও restart করতে হয় (শুধু `assisto` নয়)।
 
 ---
 
