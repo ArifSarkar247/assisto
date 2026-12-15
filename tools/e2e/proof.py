@@ -58,6 +58,12 @@ BOARD = {
     "30_ai_reply": [2],
     # theft-tag: Bluetooth tag proof (e2e.yml group=start+itag)
     "41i_itag_tag": [35],
+    # e2e-49-31: safety plans + two guardians (e2e.yml group=start+safeplans)
+    "sp1_safety_plan_page": [49], "sp2_requests_out_sos_free": [49, 3],
+    "sp3_two_guardians": [49],
+    # e2e-49-31: Quran / Noorani / Ramadan (e2e.yml group=start+quranproof)
+    "qr1_quran_read_bookmark_offline": [31], "qr2_noorani_lesson_progress": [31],
+    "qr3_ramadan_tracker_offline": [31],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -102,6 +108,14 @@ def expected():
         # theft-tag: the Bluetooth tag proof (e2e.yml group=start+itag)
         files = ["app/integration_test/flows/itag_flow.dart"]
         pat = r"realityFlow\(\s*'(41i_itag_tag)',\s*'[^']*',\s*'([^']*)'"
+    if "safeplans" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-49-31: safety plans + two guardians (e2e.yml group=start+safeplans)
+        files = ["app/integration_test/flows/safe_plans_flow.dart"]
+        pat = r"realityFlow\(\s*'(sp\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "quranproof" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-49-31: Quran / Noorani / Ramadan (e2e.yml group=start+quranproof)
+        files = ["app/integration_test/flows/quran_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(qr\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

@@ -61,6 +61,8 @@ import 'flows/ai_reply_flow.dart'; // ai-reply-core
 import 'flows/ledger_proof_flow.dart'; // proof-ledger
 import 'flows/nearby_city_flow.dart'; // gap-nearby
 import 'flows/homefeed_flow.dart'; // homefeed
+import 'flows/safe_plans_flow.dart'; // e2e-49-31 (row 49)
+import 'flows/quran_proof_flow.dart'; // e2e-49-31 (row 31)
 import 'support/harness.dart';
 
 void main() {
@@ -152,6 +154,10 @@ void main() {
   if (only.split(',').contains('vehicle')) registerVehicleSt906Flows();
   // itag-proof: Bluetooth iTag with a fake tag behind the platform channel -> opt-in (reality.yml only=itag)
   if (only.split(',').contains('itag')) registerItagFlows();
+  // e2e-49-31: safety plans + two guardians (row 49) and Quran / Noorani /
+  // Ramadan (row 31) -> opt-in (e2e.yml start+safeplans / start+quranproof)
+  if (only.split(',').contains('safeplans')) registerSafePlansFlows();
+  if (only.split(',').contains('quranproof')) registerQuranProofFlows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)
