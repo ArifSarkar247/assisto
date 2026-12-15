@@ -15,7 +15,7 @@ import 'dart:io' show gzip;
 import 'dart:isolate' show Isolate;
 import 'dart:typed_data' show Uint8List;
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -258,6 +258,12 @@ class QuranStore {
       return await Isolate.run(parse, debugName: 'quran-parse');
     } on UnsupportedError {
       return parse(); // no isolates here (never on Android / iOS)
+    } catch (e) {
+      // e2e-49-31: the background isolate itself failed on the emulator
+      // (run 49440529701: "Could not open the Quran text" every time). The
+      // bundled text is fine — parse it here instead (slower, but it opens).
+      debugPrint('quran: background parse failed ($e); parsing on the main isolate');
+      return parse();
     }
   }
 

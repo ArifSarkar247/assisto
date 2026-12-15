@@ -68,6 +68,7 @@ class _QuranScreenState extends State<QuranScreen>
         _bookmarks = bm;
       });
     } catch (e) {
+      debugPrint('quran: load failed: $e'); // e2e-49-31: the cause in crash logs
       if (mounted) setState(() => _error = e);
     }
   }

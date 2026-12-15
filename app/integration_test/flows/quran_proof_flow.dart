@@ -219,6 +219,9 @@ void registerQuranProofFlows() {
       await f.tap(plus, settleSeconds: 0.6);
       await f.tap(plus, settleSeconds: 1);
       await f.waitFor(_sees(f.t.rmd2QuranPages('2')), what: '2 pages today');
+      // the tracker is further down a lazy list: build it first, then its day 1
+      await f.scrollToBuilt(find.byType(RamadanFastingTracker), what: 'fasting tracker');
+      await f.scrollToBuilt(find.text(f.t.ramadanFastingTitle), what: 'fasting tracker title');
       final fast = find.descendant(
           of: find.byType(RamadanFastingTracker), matching: find.byType(InkWell)).first;
       await f.scrollToBuilt(fast, what: 'fast day 1');
@@ -235,6 +238,7 @@ void registerQuranProofFlows() {
       await f.scrollToBuilt(fajr, seconds: 25, what: 'Fajr chip');
       if (!f.tester.widget<FilterChip>(fajr).selected) throw TestFailure('Fajr tick lost');
       f.expectVisible(_sees(f.t.rmd2QuranPages('2')), '2 pages kept');
+      await f.scrollToBuilt(find.byType(RamadanFastingTracker), what: 'fasting tracker');
       await f.scrollToBuilt(find.descendant(
           of: find.byType(RamadanFastingTracker), matching: find.byIcon(Icons.check_rounded)),
           what: 'fast day 1 kept');
