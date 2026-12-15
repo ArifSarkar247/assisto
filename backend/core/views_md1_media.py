@@ -241,11 +241,25 @@ class MediaBlobDownloadView(APIView):
         p = CB.path_for(ref)
         if b is None or not os.path.isfile(p):
             raise Http404
-        try:
-            CB.mark_downloaded(b, int(q.get("u")))
-        except (TypeError, ValueError):
-            pass
         size = os.path.getsize(p)
+        try:
+            uid = int(q.get("u"))
+        except (TypeError, ValueError):
+            uid = None
+        # e2e-48-50 (privacy): a VIEW-ONCE file goes to each recipient ONCE.
+        # The signed link lives 10 minutes; before, it could be fetched again
+        # and again in that time. Now, once the LAST byte was served to this
+        # person, the same (or any fresh) link is refused. A resume after a
+        # network cut (Range from the middle) still finishes the one copy.
+        from . import e_gaps
+        vo = e_gaps.message_for_blob(ref) is not None
+        if vo and uid is not None and uid in (b.downloaded_by or []):
+            raise Http404
+        rng_peek = parse_range(request.META.get("HTTP_RANGE", ""), size)
+        reaches_end = rng_peek is None or (
+            rng_peek != "bad" and rng_peek[1] >= size - 1)
+        if uid is not None and (not vo or reaches_end):
+            CB.mark_downloaded(b, uid)
         if getattr(settings, "CIRCLE_BLOB_X_ACCEL", False):
             # the front proxy serves the file and honours Range itself
             resp = HttpResponse(content_type="application/octet-stream")

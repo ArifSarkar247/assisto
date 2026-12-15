@@ -1085,6 +1085,18 @@ def _ch_payload(ch, user, **extra):
     return out
 
 
+def _can_see_channel(pk, request):
+    """e2e-48-50 (privacy): the SAME can_view() gate as the channel page for
+    every side path (followers, reactions, views, polls) — a private
+    channel's posts / follower list / polls never answer someone who has no
+    access (404: never reveals that it exists)."""
+    ch = Channel.objects.filter(pk=pk).first()
+    if ch is None or not _cs().can_view(ch, request.user,
+                                        request.query_params.get("k", "")):
+        return False
+    return True
+
+
 class ChannelsView(APIView):
     """GET /channels -> {owned, following, suggested} (client shape: id,
     is_owner, is_admin, my_following, ...). POST /channels -> new channel.
@@ -1403,7 +1415,7 @@ class ChannelFollowersView(APIView):
 
     def get(self, request, pk):
         ch = Channel.objects.filter(pk=pk).first()
-        if ch is None:
+        if ch is None or not _can_see_channel(pk, request):
             return _notfound()
         try:
             limit = int(request.query_params.get("limit")) if \
@@ -1503,7 +1515,7 @@ class ChannelPostReactView(APIView):
 
     def post(self, request, pk, pid):
         p = ChannelPost.objects.filter(pk=pid, channel_id=pk).first()
-        if p is None:
+        if p is None or not _can_see_channel(pk, request):
             return _notfound()
         data = request.data or {}
         env = {"reactions": p.reactions or {}}
@@ -1521,7 +1533,7 @@ class ChannelPostViewView(APIView):
 
     def post(self, request, pk, pid):
         p = ChannelPost.objects.filter(pk=pid, channel_id=pk).first()
-        if p is None:
+        if p is None or not _can_see_channel(pk, request):
             return _notfound()
         env = mch.record_view({"views": p.views})
         p.views = env["views"]
@@ -1580,7 +1592,7 @@ class ChannelPollActView(APIView):
 
     def post(self, request, pk, poll_id, action):
         poll = ChannelPoll.objects.filter(pk=poll_id, channel_id=pk).first()
-        if poll is None:
+        if poll is None or not _can_see_channel(pk, request):
             return _notfound()
         pd = {"option_count": poll.option_count, "multi": poll.multi,
               "closed": poll.closed}
@@ -1613,7 +1625,7 @@ class ChannelPollTallyView(APIView):
 
     def get(self, request, pk, poll_id):
         poll = ChannelPoll.objects.filter(pk=poll_id, channel_id=pk).first()
-        if poll is None:
+        if poll is None or not _can_see_channel(pk, request):
             return _notfound()
         pd = {"option_count": poll.option_count, "multi": poll.multi,
               "closed": poll.closed}
