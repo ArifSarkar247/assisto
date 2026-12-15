@@ -46,11 +46,13 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
   ApiClient get _api => context.read<AppState>().api;
   AppLocalizations get _t => AppLocalizations.of(context);
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _failed = false;
-    });
+  Future<void> _load({bool silent = false}) async {
+    if (!silent) {
+      setState(() {
+        _loading = true;
+        _failed = false;
+      });
+    }
     try {
       _devices = (await _api.hubLinkedDevices())
           .where((d) => d['revoked'] != true)
@@ -76,7 +78,16 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
     );
     if (!mounted) return;
     if (linked != null) _snack(_t.dlkLinkedOk(linked));
-    _load();
+    final before = _devices.length;
+    await _load();
+    // e2e-48-50: the server registers the new phone when IT picks up the
+    // keys (a few seconds after "Link this phone"). Before, the list said
+    // "No linked devices" right after a successful link. Re-check briefly.
+    for (var i = 0; linked != null && i < 10 && mounted && _devices.length <= before; i++) {
+      await Future<void>.delayed(const Duration(seconds: 2));
+      if (!mounted) return;
+      await _load(silent: true);
+    }
   }
 
   Future<void> _logout(Map<String, dynamic> d) async {

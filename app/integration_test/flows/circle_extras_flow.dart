@@ -378,9 +378,13 @@ void registerCircleExtrasFlows() {
       await _menu(f, _bn.channelReport);
       final spam = find.text(_bn.msgrModReasonSpam);
       await f.scrollToBuilt(spam, what: 'spam reason');
+      await f.tester.ensureVisible(spam);
+      await f.pumpFor(const Duration(milliseconds: 600));
       await f.tap(spam.hitTestable(), settleSeconds: 1);
       final send = find.text(_bn.msgrModReportSubmit);
       await f.scrollToBuilt(send, what: 'send report');
+      await f.tester.ensureVisible(send);
+      await f.pumpFor(const Duration(milliseconds: 600));
       await f.shot('report-sheet');
       await f.tap(send.hitTestable(), settleSeconds: 3);
       await f.waitFor(find.text(_bn.msgrModReportDoneReview), seconds: 15,
@@ -712,6 +716,21 @@ void registerCircleExtrasFlows() {
           throw BackupHttpError(st, j);
         };
         final meta = await f.net(() => svc.meta());
+        // diagnostics: the main phone's cached backup secret vs. a fresh
+        // derivation from the PIN on the server's salt (same auth = same PIN)
+        final diag = await f.net(() async {
+          final cached = BackupSecret.fromStore(
+              await SecretStore.instance.read(KeyBackupService.secretSlot));
+          final s0 = ((meta?['slots'] as List?) ?? const [])
+              .whereType<Map>()
+              .firstWhere((x) => x['slot'] == 0, orElse: () => {});
+          final kdf = KdfParams.fromJson(s0['kdf']);
+          if (cached == null || kdf == null) return 'cached=${cached != null} kdf=${s0['kdf']}';
+          final d = await svc.secretFor(pin, base64Decode('${s0['salt']}'), kdf);
+          return 'salt_same=${base64Encode(cached.salt) == s0['salt']} '
+              'auth_same=${base64Encode(cached.auth) == base64Encode(d.auth)} kdf=${s0['kdf']}';
+        });
+        f.note('backup check: $diag');
         await f.pushScreen(E2RestoreScreen(service: svc, meta: meta), settleSeconds: 3);
         await f.shot('restore-screen');
       });

@@ -443,6 +443,16 @@ void main() {
           ['hello Shanto', 'hi Arif', 'see you', 'after reinstall', 'me too']);
     });
 
+    test('e2e-48-50: a wrong PIN first, then the right PIN restores', () async {
+      final before = await setupChat();
+      a.reinstall();
+      final r1 = await a.kb.restore('000000');
+      expect(r1.outcome, RestoreOutcome.wrongPin);
+      final r2 = await a.kb.restore('482915');
+      expect(r2.outcome, RestoreOutcome.restored);
+      expect((await a.vault.peek())?.keyId, before.keyId);
+    });
+
     test('wrong PIN is counted; 5 wrong -> locked (even the right PIN)',
         () async {
       await setupChat();
