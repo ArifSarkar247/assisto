@@ -383,6 +383,66 @@ def end_at_sentence(text):
     return "\n".join(lines).rstrip()
 
 
+# ai-row1 (owner rule: "Continue" goes on from the cut point, never repeats
+# the answer): models often start a continuation by re-writing the last
+# lines the user already saw. Leading lines / sentences that are already in
+# the cut answer (or an earlier continuation of it) are removed.
+_REPEAT_MIN = 12
+_MD_NOISE = re.compile(r"[*_`#>]+")
+_SENT_SPLIT = re.compile(r"(?<=[.!?।])\s+")
+
+
+def _norm_line(s):
+    s = _MD_NOISE.sub("", str(s or "").translate(_BN_TO_ASCII))
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+_BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+def trim_repeat(prev_texts, cont, keep_all=True):
+    """`cont` without its leading lines / sentences that `prev_texts`
+    already showed; never returns an empty answer (keep_all=False: "" when
+    everything was a repeat — the live preview check)."""
+    seen = _norm_line("\n".join(str(p or "") for p in (prev_texts or [])))
+    if not seen or not (cont or "").strip():
+        return cont
+    lines = (cont or "").split("\n")
+    while lines:
+        n = _norm_line(lines[0])
+        if not n:
+            lines.pop(0)
+            continue
+        if len(n) >= _REPEAT_MIN and n in seen:
+            lines.pop(0)
+            continue
+        parts = _SENT_SPLIT.split(lines[0].strip())
+        k = 0
+        while k < len(parts) - 1 and len(_norm_line(parts[k])) >= _REPEAT_MIN \
+                and _norm_line(parts[k]) in seen:
+            k += 1
+        if k:
+            lines[0] = " ".join(parts[k:])
+        break
+    out = "\n".join(lines).strip()
+    return out if (out or not keep_all) else cont
+
+
+def continued_texts(session):
+    """The cut answer and its earlier continuations (newest first) — what the
+    user already saw before this Continue."""
+    if session is None:
+        return []
+    out = []
+    for m in session.messages.filter(role="assistant").order_by("-created_at", "-id")[:MAX_FREE_CONTINUES + 2]:
+        if _fallback_turn(m):
+            continue
+        out.append(m.text or "")
+        if (m.meta or {}).get("follow") != "continue":
+            break
+    return out
+
+
 _TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 _TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
 
@@ -747,9 +807,11 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
             from .agentcore import trust as _T
             vault = _T.Vault()
             history = vault.mask_request(history=history)[2]
+            prev_seen = continued_texts(session) if follow == "continue" else []
             if live is not None:
                 live.configure(lang=lang, vault=vault, text=text, data_reply=ctx["reply"],
-                               history=history, strict=ctx.get("level") == "L1")
+                               history=history, strict=ctx.get("level") == "L1",
+                               seen=prev_seen)
             if level:
                 reply, cost = ai.generate(
                     task="", extra_system=task_text,
@@ -786,6 +848,8 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
             reply, proposal, cut, n_money = finish_reply(
                 reply, text, lang, truncated=bool(meta_out.get("truncated")),
                 data_reply=ctx["reply"], history=history, strict=ctx.get("level") == "L1")
+            if prev_seen:
+                reply = trim_repeat(prev_seen, reply)     # ai-row1: never repeat on Continue
             confirm_cards = []
             if proposal is not None and user is not None:
                 confirm_cards.append(AT.propose(user, proposal, lang))

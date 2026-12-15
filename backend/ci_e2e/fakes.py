@@ -73,8 +73,15 @@ def answer_for(user, prompt, history, system):
     """The fake model's reply for one chat turn (deterministic)."""
     # aichat-nine: like a real model, the fake follows the chat's language
     # instruction (a romanized-Bangla question gets the Bangla task)
-    bn = bool(BN.search(user)) or "উত্তর সবসময় বাংলায়" in (system or "") + (prompt or "")
+    sp = (system or "") + (prompt or "")
+    # ai-row1: the fake follows the chat's language instruction first (an
+    # English question quoting a Bangla word gets the English task)
+    bn = ("উত্তর সবসময় বাংলায়" in sp) or (
+        "Reply in English" not in sp and bool(BN.search(user)))
     low = user.lower()
+    if "ভালোবাসা" in user:
+        return ("ভালোবাসা মানে প্রেম বা গভীর মমতা। (CI)" if bn
+                else "ভালোবাসা (bhalobasha) means love or deep affection. (CI)")
     if re.search(r"\b(?:bkash|bikash)\b", low) and not BN.search(user):
         # aichat-nine (flow e2e2r_ai_romanized): romanized Bangla in -> Bangla
         # in Bengali script out, streamed sentence by sentence
@@ -98,8 +105,12 @@ def answer_for(user, prompt, history, system):
     if CONT.search((system or "") + " " + (prompt or "")):
         # the Bangla Continue note = a Bangla chat (the tap may say "Continue")
         bn = bn or "ঠিক সেখান থেকে চালিয়ে যাও" in (system or "") + (prompt or "")
-        return ("২. সরঞ্জাম কিনুন: চুলা, কেটলি ও কাপ। পরের ধাপ: আজই তিনটি জায়গা দেখে আসুন।"
+        # ai-row1: like a real model often does, the fake first RE-WRITES the
+        # last line the user already saw — the server must drop it
+        return ("১. জায়গা বাছাই: অফিস বা স্কুলের কাছে ভাড়া নিন।\n"
+                "২. সরঞ্জাম কিনুন: চুলা, কেটলি ও কাপ। পরের ধাপ: আজই তিনটি জায়গা দেখে আসুন।"
                 if bn else
+                "1. Pick the spot: rent near an office or a school.\n"
                 "2. Buy the kit: stove, kettle and cups. Next step: visit three spots today.") + tag
     if LONG_PLAN.search(user):
         return ("ছোট চায়ের দোকান শুরু করতে প্রথম মাসে মোটামুটি ৩০,০০০ টাকা লাগে।\n"
@@ -220,6 +231,11 @@ def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
         itok = (len(system or "") + len(prompt or "")) // 4 + 1
         return text, itok, len(text) // 4 + 1, {"model": model, "truncated": False}
     m = _USER.search(prompt or "")
+    if m and "CI-DOWN" in m.group(1):
+        # ai-row1: every provider fails this turn (the e2e proves it is free)
+        record("ai", model=model, q=m.group(1).strip()[:200], a="", failed=True)
+        from core import ai as _ai          # not a circuit-breaker failure
+        raise _ai.ProviderError("refusal", "CI: provider could not answer")
     if m:
         user = m.group(1).strip()
         text = answer_for(user, prompt, history, system)
@@ -325,6 +341,11 @@ def fake_vision(cfg, *, image_bytes, mime, system, question, opts=None):
     if CROP_MARK in (system or ""):
         return fake_crop_vision(image_bytes, system, question)
     bn = bool(BN.search(question or ""))
+    if photo_colour(image_bytes) == "blue":
+        # ai-row1: a BLUE photo = the vision provider is down (refund proof)
+        from core import vision_providers as VP
+        record("vision", bytes=len(image_bytes or b""), q=(question or "")[:200], failed=True, bn_q=bn)
+        raise VP.VisionError("http_503")
     text = ("ছবিতে একটি লাল বৃত্ত দেখা যাচ্ছে, পেছনটা সাদা। (CI)" if bn
             else "The photo shows a red circle on a white background. (CI)")
     record("vision", bytes=len(image_bytes or b""), q=(question or "")[:200], a=text, bn_q=bn)
