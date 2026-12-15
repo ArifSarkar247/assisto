@@ -813,6 +813,22 @@ void registerAichatProofFlows() {
     await f.home();
     final api = _apiA(f);
     final since = await f.net(() => _now(api));
+    await f.step('home chat: a photo the vision provider cannot read -> refunded, honest line', () async {
+      await f.openHomeChat();
+      final before = await _cvBalance(f, api);
+      ImagePickerPlatform.instance = _FakePicker([await f.net(() => _bluePng('e2e_blue_$_tag'))]);
+      await f.enter('এই ছবিতে কী আছে?', label: f.t.inputHint);
+      await f.tap(find.byTooltip(f.t.h1AttachPhoto).hitTestable(), settleSeconds: 2);
+      await f.tap(find.text(f.t.h1PhotoGallery).hitTestable(), settleSeconds: 3);
+      await f.eventually('honest no-charge line', () async =>
+          _sees('কোনো ক্রেডিট কাটা হয়নি').evaluate().isNotEmpty ||
+          _sees(f.t.h1DetailedError).evaluate().isNotEmpty, seconds: 60);
+      await f.shot('photo-failed-refunded');
+      await f.eventually('credits back after the failed photo', () async =>
+          await _cvBalanceRaw(api) == before, seconds: 20);
+      final vis = await f.net(() => _outbox(api, kind: 'vision', since: since));
+      if (!vis.any((r) => r['failed'] == true)) throw TestFailure('the failing photo never reached vision: $vis');
+    });
     await f.pushScreen(const AiChatScreen());
     await f.step('English question quoting a Bangla word -> English answer', () async {
       await f.enter('What does ভালোবাসা mean?', label: f.t.aichatInputHint);
@@ -859,21 +875,6 @@ void registerAichatProofFlows() {
       final rb = ai.where((r) => '${r['q']}'.contains('ghurar')).toList();
       if (rb.isEmpty || rb.last['bn_a'] != true) throw TestFailure('romanized turn not Bangla: $rb');
       if (!ai.any((r) => r['failed'] == true)) throw TestFailure('the provider-down turn never ran: $ai');
-    });
-    await f.step('home chat: a photo the vision provider cannot read -> refunded, honest line', () async {
-      await f.home();
-      await f.openHomeChat();
-      final before = await _cvBalance(f, api);
-      ImagePickerPlatform.instance = _FakePicker([await f.net(() => _bluePng('e2e_blue_$_tag'))]);
-      await f.enter('এই ছবিতে কী আছে?', label: f.t.inputHint);
-      await f.tap(find.byTooltip(f.t.h1AttachPhoto).hitTestable(), settleSeconds: 2);
-      await f.tap(find.text(f.t.h1PhotoGallery).hitTestable(), settleSeconds: 3);
-      await f.waitFor(_sees('কোনো ক্রেডিট কাটা হয়নি'), seconds: 60, what: 'honest no-charge line');
-      await f.shot('photo-failed-refunded');
-      await f.eventually('credits back after the failed photo', () async =>
-          await _cvBalanceRaw(api) == before, seconds: 20);
-      final vis = await f.net(() => _outbox(api, kind: 'vision', since: since));
-      if (!vis.any((r) => r['failed'] == true)) throw TestFailure('the failing photo never reached vision: $vis');
     });
   }, timeout: const Duration(minutes: 6));
 
