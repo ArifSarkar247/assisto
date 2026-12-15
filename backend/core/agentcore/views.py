@@ -136,15 +136,28 @@ def _partial(kind, value):
     return "••••"
 
 
-def _ap_details(a, vault):
+def _ap_details(a, vault, lang="en", tool=None):
     """What exactly the step will do: its arguments as [{key, value}], with
-    phone / NID / account / e-mail tokens shown partly hidden."""
+    phone / NID / account / e-mail tokens shown partly hidden. An "id"
+    argument is shown as the item's own name (the note's title), never as a
+    raw "id: 2" (ag2 e2e finding)."""
     try:
         args = T.unseal(a.step.args_sealed).get("a") or {}
     except Exception:
         return []
     out = []
+    named = None
+    if tool is not None and tool.approval_item and "id" in args:
+        try:
+            from django.utils import timezone
+            named = tool.approval_item(RN.Ctx(user=a.run.user, now=timezone.now(), lang=lang),
+                                       args, lang)
+        except Exception:
+            named = None
     for k, v in list(args.items())[:12]:
+        if k == "id" and named:
+            out.append({"key": str(named[0])[:40], "value": str(named[1])[:300]})
+            continue
         if not isinstance(v, str):
             import json as _json
             v = _json.dumps(v, ensure_ascii=False)
@@ -163,7 +176,7 @@ def _ap_out(a, lang):
             "tool": a.step.tool if a.step_id else "",
             "tool_label": pick(lang, tool.label_bn, tool.label_en) if tool else "",
             "credits": int(tool.credits) if tool else 0,
-            "details": _ap_details(a, vault),
+            "details": _ap_details(a, vault, lang, tool),
             "goal": vault.unmask(a.run.goal.text_masked) if a.run.goal_id else ""}
 
 

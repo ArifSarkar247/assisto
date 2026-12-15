@@ -186,6 +186,14 @@ void registerAgentCoreFlows() {
       f.expectVisible(find.byKey(ValueKey('ac_approve_$id')), 'Approve button');
       f.expectVisible(find.byKey(ValueKey('ac_reject_$id')), 'Reject button');
       if (!await exists()) throw TestFailure('the note was deleted before any approval');
+      // fix-1215: "Exactly what happens" names the note, never a raw "id: 2"
+      final card = find.byKey(ValueKey('ac_approval_$id'));
+      final raw = find.descendant(of: card, matching: find.textContaining(RegExp(r'^id: ')));
+      if (raw.evaluate().isNotEmpty) throw TestFailure('the approval card shows a raw id');
+      final named = find.descendant(of: card, matching: find.textContaining('“$noteTitle”'));
+      if (named.evaluate().length < 2) {
+        throw TestFailure('the details box does not name the note "$noteTitle"');
+      }
       await f.shot('ag2-approval-card');
     });
     await f.step('Reject -> the note is kept, nothing pending', () async {

@@ -152,3 +152,46 @@ class RtPruneTests(TestCase):
         call_command("calls_sweep", stdout=out)
         self.assertFalse(RtEvent.objects.filter(pk=e.pk).exists())
         self.assertIn("pruned 1", out.getvalue())
+
+
+class RtOrderLockTests(TestCase):
+    """fix-1215: on PostgreSQL every RtEvent insert takes a per-recipient
+    advisory lock inside its own transaction, so a phone's poll can never see
+    seq N+1 before N commits (flaky 18g: the answer was skipped)."""
+
+    def test_postgres_locks_each_recipient_once_in_order(self):
+        from unittest import mock
+        calls = []
+
+        class _Cur:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def execute(self, sql, params):
+                calls.append((sql, tuple(params)))
+
+        with mock.patch.object(connection, "vendor", "postgresql"), \
+                mock.patch.object(connection, "atomic_blocks", [object()]), \
+                mock.patch.object(connection, "cursor", lambda: _Cur()):
+            C2.rt_order_lock(7, 3, 7, None)
+        self.assertEqual(calls, [
+            ("SELECT pg_advisory_xact_lock(%s, %s)", (C2.RT_ORDER_LOCK, 3)),
+            ("SELECT pg_advisory_xact_lock(%s, %s)", (C2.RT_ORDER_LOCK, 7)),
+        ])
+
+    def test_noop_on_sqlite_and_inside_an_outer_transaction(self):
+        from unittest import mock
+        with mock.patch.object(connection, "cursor") as cur:
+            C2.rt_order_lock(1)                       # sqlite (tests)
+            with mock.patch.object(connection, "vendor", "postgresql"), \
+                    mock.patch.object(connection, "atomic_blocks", [object(), object()]):
+                C2.rt_order_lock(1)                   # nested: never held a request long
+        cur.assert_not_called()
+
+    def test_publish_still_writes_the_event(self):
+        u = User.objects.create_user(phone="01799999123", password="x-pass-123")
+        seq = C2.rt_publish(u, "call.signal", {"call_id": 1})
+        self.assertTrue(RtEvent.objects.filter(pk=seq, user=u).exists())

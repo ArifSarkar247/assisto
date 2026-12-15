@@ -207,6 +207,11 @@ void main() {
       await declined.start(ctx, TextEditingController());
       expect(eng.listens, 0);
       expect(declined.listening, isFalse);
+      // fix-1215: "Not now" says where to allow it later (no nagging)
+      await tester.pump();
+      expect(find.text(AppLocalizations.of(ctx).voiceMicLater), findsOneWidget);
+      ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
+      await tester.pump();
       final v = VoiceDictation(mode: 'en', engine: eng,
           askReason: (_) async => true, micDenied: () async => true);
       await v.start(ctx, TextEditingController());
@@ -218,6 +223,49 @@ void main() {
       final t = AppLocalizations.of(ctx);
       expect(find.text(t.voiceNoPermission), findsOneWidget);
       declined.dispose();
+      v.dispose();
+    });
+
+    testWidgets('fix-1215: an automatic listen never shows the mic reason',
+        (tester) async {
+      final ctx = await _ctx(tester);
+      final eng = FakeSpeech();
+      var asked = 0;
+      final v = VoiceDictation(mode: 'en', engine: eng,
+          askReason: (_) async {
+            asked++;
+            return true;
+          },
+          micDenied: () async => true);
+      // the confirm card's spoken yes / no: no dialog over the card, no listen
+      await v.start(ctx, TextEditingController(), explain: false);
+      expect(asked, 0);
+      expect(eng.listens, 0);
+      expect(v.lastStartListened, isFalse);
+      // the user's own mic tap explains first, then listens
+      await v.start(ctx, TextEditingController());
+      expect(asked, 1);
+      expect(eng.listens, 1);
+      await v.stop();
+      v.dispose();
+    });
+
+    testWidgets('fix-1215: microphone already allowed -> no reason dialog',
+        (tester) async {
+      final ctx = await _ctx(tester);
+      final eng = FakeSpeech();
+      var asked = 0;
+      final v = VoiceDictation(mode: 'en', engine: eng,
+          askReason: (_) async {
+            asked++;
+            return true;
+          },
+          micDenied: () async => false);
+      await v.start(ctx, TextEditingController(), explain: false);
+      expect(asked, 0);
+      expect(eng.listens, 1);
+      expect(v.lastStartListened, isTrue);
+      await v.stop();
       v.dispose();
     });
 

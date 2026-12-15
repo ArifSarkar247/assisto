@@ -188,6 +188,14 @@ def _notes_delete_title(ctx, a, lang):
     return _pick(lang, "নোট মুছবেন: “%s”?" % t, "Delete note: “%s”?" % t)
 
 
+def _notes_delete_item(ctx, a, lang):
+    from ..models import Note
+    n = Note.objects.filter(user=ctx.user, pk=a.get("id")).first()
+    t = (n.title or (n.body or "")[:40]).strip() if n else ""
+    return (_pick(lang, "নোট", "Note"),
+            "“%s”" % t if t else _pick(lang, "নোটটি আর পাওয়া যাচ্ছে না", "This note is no longer there"))
+
+
 # ------------------------------------------------------------------ money
 def _money_month(ctx, a):
     from ..models import Transaction
@@ -464,7 +472,8 @@ TOOLS = (
          obj({"id": {"type": "integer", "minimum": 1}}, ("id",)),
          obj({"id": _INT, "deleted": _BOOL, "title": _STR}, ("id", "deleted", "title")),
          _notes_delete, _notes_delete_sum, rate_per_hour=10, feature="notes",
-         topics=("documents", "learning"), approval_title=_notes_delete_title),
+         topics=("documents", "learning"), approval_title=_notes_delete_title,
+         approval_item=_notes_delete_item),
     Tool("money.month_summary", 1, "মাসের আয়-খরচ", "Month income/expense summary",
          "Income, expenses, net and top expense categories for a month (YYYY-MM, default this month).",
          "read", obj({"month": _MONTH}),
@@ -574,7 +583,7 @@ TOOLS = TOOLS + (
          "delete", obj({"id": {"type": "integer", "minimum": 1}}, ("id",)),
          obj({"id": _INT, "deleted": _BOOL, "label": _STR}, ("id", "deleted", "label")),
          _MEM.tool_forget, _MEM.tool_forget_sum, rate_per_hour=20, topics=_MEM_TOPICS,
-         approval_title=_MEM.tool_forget_title),
+         approval_title=_MEM.tool_forget_title, approval_item=_MEM.tool_forget_item),
 )
 
 REGISTRY = {t.name: t for t in TOOLS}

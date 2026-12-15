@@ -147,9 +147,13 @@ def publish(user_ids, reason="chat"):
         ids = sorted(set(int(u) for u in user_ids if u))
         if not ids:
             return 0
-        RtEvent.objects.bulk_create([
-            RtEvent(user_id=u, topic=TOPIC, payload={"reason": reason})
-            for u in ids])
+        from django.db import transaction
+        from .views_c2_calls import rt_order_lock
+        with transaction.atomic():
+            rt_order_lock(*ids)   # fix-1215: commit order == seq order
+            RtEvent.objects.bulk_create([
+                RtEvent(user_id=u, topic=TOPIC, payload={"reason": reason})
+                for u in ids])
         return len(ids)
     except Exception:
         return 0

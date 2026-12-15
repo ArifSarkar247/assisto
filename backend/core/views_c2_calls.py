@@ -502,12 +502,35 @@ RT_MAX_BATCH = 200
 RT_MAX_PAYLOAD = 16 * 1024
 
 
+RT_ORDER_LOCK = 0x52544556   # 'RTEV': advisory-lock class for rt_order_lock
+
+
+def rt_order_lock(*user_ids):
+    """fix-1215 (flaky 18g "B connected"): a phone moves its cursor to the
+    highest seq it has read (GET rt/events?after=<seq>). On PostgreSQL an
+    id is taken at INSERT but seen only at COMMIT, so two events for one
+    person written at the same moment (an answer + its ICE candidates) could
+    become visible out of order: a poll saw 325 before 324 had committed and
+    324 — the ANSWER — was never delivered (the call never connected).
+    Call inside the transaction.atomic() that inserts RtEvent rows: inserts
+    for the same recipient are serialised, so commit order == id order for
+    that recipient. No-op on SQLite (one writer at a time) and inside an
+    outer transaction (never holds a lock across a whole request)."""
+    from django.db import connection
+    if connection.vendor != "postgresql" or len(connection.atomic_blocks) != 1:
+        return
+    with connection.cursor() as cur:
+        for uid in sorted({int(u) for u in user_ids if u}):
+            cur.execute("SELECT pg_advisory_xact_lock(%s, %s)", [RT_ORDER_LOCK, uid])
+
+
 def rt_publish(user, topic, payload):
     """Queue one event for `user`. Never raises; returns the seq or 0."""
     if user is None:
         return 0
     try:
         with transaction.atomic():
+            rt_order_lock(user.pk)
             return RtEvent.objects.create(user=user, topic=str(topic)[:40],
                                           payload=payload or {}).id
     except Exception:
@@ -522,6 +545,7 @@ def publish_state(rec):
         try:
             row = status_row(rec, side)
             with transaction.atomic():
+                rt_order_lock(user_id)
                 RtEvent.objects.create(user_id=user_id, topic="call.state",
                                        payload=row)
         except Exception:

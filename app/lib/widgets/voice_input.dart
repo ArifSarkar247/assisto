@@ -252,8 +252,25 @@ class VoiceDictation extends ChangeNotifier {
     _speech.errorListener = _onError;
   }
 
+  /// fix-1215: the microphone reason is needed only while Android has not
+  /// granted the microphone yet (and it was not already explained in this
+  /// run). Unknown -> explain (never skip the disclosure by mistake).
+  Future<bool> _needsReason() async {
+    if (_reasonShown) return false;
+    try {
+      return await _micDenied().timeout(const Duration(seconds: 3));
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// fix-1215: [explain] false = an AUTOMATIC listen (the confirm card's
+  /// spoken yes / no): it never opens the microphone reason dialog — that
+  /// dialog used to pop up over the confirm card. When the reason is still
+  /// needed nothing starts (the card's buttons work as always); the reason
+  /// shows the next time the user taps a mic themselves.
   Future<void> start(BuildContext context, TextEditingController input,
-      {Duration? pauseFor, bool quietNoMatch = false}) async {
+      {Duration? pauseFor, bool quietNoMatch = false, bool explain = true}) async {
     if (listening || _starting) return;
     _quietNoMatch = quietNoMatch;
     lastStartListened = false;
@@ -264,9 +281,16 @@ class VoiceDictation extends ChangeNotifier {
     HapticFeedback.selectionClick();
     try {
       if (!_speech.isAvailable) {
-        if (!_reasonShown) {
+        if (await _needsReason()) {
+          if (!explain || !context.mounted) return;
           final ok = await _askReason(context);
-          if (!ok || !context.mounted) return;
+          if (!context.mounted) return;
+          if (!ok) {
+            // "Not now": nothing is asked again until the user taps a mic
+            // themselves; the hint says where to allow it later.
+            _showMessage(context, t.voiceMicLater, settings: true);
+            return;
+          }
           _reasonShown = true;
           // The dialog took the finger off the mic: the release that ended a
           // hold is not a "stop" — carry on in tap-toggle mode.
@@ -316,7 +340,7 @@ class VoiceDictation extends ChangeNotifier {
       if (_base.isNotEmpty && !_base.endsWith(' ')) _base = '$_base ';
       activeLang = plan.lang;
       if (plan.localeId == serverLocale) {
-        await _startServer(context);
+        await _startServer(context, explain: explain);
         return;
       }
       listening = true;
@@ -414,7 +438,7 @@ class VoiceDictation extends ChangeNotifier {
     _serverOffAt = msg == null ? null : DateTime.now();
   }
 
-  Future<void> _startServer(BuildContext context) async {
+  Future<void> _startServer(BuildContext context, {bool explain = true}) async {
     if (serverOff) {
       _showMessage(context, serverOffMessage!, settings: false, help: true);
       return;
@@ -424,8 +448,14 @@ class VoiceDictation extends ChangeNotifier {
       // Android's own prompt
       if (!(await Permission.microphone.status).isGranted) {
         if (!_reasonShown) {
+          if (!explain) return; // fix-1215: never over a confirm card
           final ok = await _askReason(context); // = showPermissionReason(c, PermKind.mic)
-          if (!ok || !context.mounted) return;
+          if (!context.mounted) return;
+          if (!ok) {
+            _showMessage(context, AppLocalizations.of(context).voiceMicLater,
+                settings: true);
+            return;
+          }
           _reasonShown = true;
         }
       }

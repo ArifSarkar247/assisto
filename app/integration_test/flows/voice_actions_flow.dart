@@ -163,20 +163,18 @@ Future<bool> _reachable() async {
 
 final _yes = find.byKey(const ValueKey('va_confirm_yes'));
 
-/// The confirm card also listens for a spoken "yes / no". On the first listen
-/// of the session the app explains the microphone first (a dialog over the
-/// card, run 49486413360: the Cancel tap closed that dialog instead). Answer
-/// it like a user ("Continue"), then use the card.
+/// The confirm card also listens for a spoken "yes / no". fix-1215: that
+/// listen NEVER opens the microphone reason dialog over the card (run
+/// 49486413360: it did, and the Cancel tap closed the dialog instead) — the
+/// card is used straight away, like a user would.
 Future<void> _card(RFlow f) async {
   await f.waitFor(_yes, seconds: 15, what: 'confirm card');
   final reason = find.byKey(const Key('perm-reason-mic'));
-  if (await f.appears(reason, seconds: 5)) {
+  if (await f.appears(reason, seconds: 4)) {
     await f.shot('mic-reason-over-card');
-    await f.tap(find.byKey(const Key('perm-reason-yes')), settleSeconds: 2);
-    f.note('the microphone reason showed over the confirm card once');
+    throw TestFailure('the microphone reason dialog opened over the confirm card');
   }
-  await f.pumpFor(const Duration(seconds: 2));
-  await f.waitFor(_yes, what: 'confirm card after the mic step');
+  f.expectVisible(_yes, 'confirm card (nothing on top of it)');
 }
 final _cancel = find.byKey(const ValueKey('va_confirm_cancel'));
 

@@ -218,7 +218,9 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
     _yesNoMode = true;
     bool? answer;
     try {
-      await v.start(sheetContext, c);
+      // fix-1215: never the microphone reason dialog over the confirm card
+      await v.start(sheetContext, c, explain: false);
+      if (!v.lastStartListened) return null; // the buttons answer instead
       final started = DateTime.now();
       final until = started.add(const Duration(seconds: 6));
       while (DateTime.now().isBefore(until)) {

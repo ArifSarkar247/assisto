@@ -14056,6 +14056,7 @@
   "voiceNoMatch": "Didn't catch that. Hold the mic and speak clearly.",
   "voiceNeedsNet": "Voice typing needs internet here. Turn on data, or download the offline language in the Google app.",
   "voiceNoPermission": "Microphone permission is off. Turn it on in Settings.",
+  "voiceMicLater": "No problem. Tap the mic whenever you want to talk, or allow the microphone in Settings.",
   "voiceBusy": "The voice engine is busy. Try again in a second.",
   "voiceLangToggle": "Switch voice language (Bangla / English)",
   "voiceHoldToTalk": "Hold to talk, release to stop",

@@ -718,6 +718,13 @@ def tool_forget_title(ctx, a, lang):
     return _pick(lang, "মেমরি থেকে মুছবেন: “%s”?" % lab, "Delete from memory: “%s”?" % lab)
 
 
+def tool_forget_item(ctx, a, lang):
+    row = _qs(ctx.user).filter(pk=a.get("id")).first()
+    lab = ((unseal_node(row).get("label") or "") if row else "").strip()
+    return (_pick(lang, "মেমরি", "Memory"),
+            "“%s”" % lab if lab else _pick(lang, "এটি আর পাওয়া যাচ্ছে না", "This is no longer there"))
+
+
 # ------------------------------------------------------------------ retention
 def _months(n):
     return timedelta(days=30 * int(n))

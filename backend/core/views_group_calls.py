@@ -142,6 +142,7 @@ def _publish(room, topic, payload, user_ids=None):
     for uid in dict.fromkeys(ids):
         try:
             with transaction.atomic():
+                C2.rt_order_lock(uid)
                 RtEvent.objects.create(user_id=uid, topic=topic,
                                        payload=dict(payload, room_id=room.id))
         except Exception:

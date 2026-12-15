@@ -118,8 +118,17 @@ class ApprovalCardApiTests(_FlagOn):
         self.assertTrue(ap["tool_label"])
         self.assertEqual(ap["credits"], 0)
         self.assertEqual(ap["goal"], "delete groceries note")
-        self.assertEqual(ap["details"], [{"key": "id", "value": str(n.pk)}])
+        # ag2 e2e: the item's own title, never a raw "id: 2"
+        self.assertEqual(ap["details"], [{"key": "নোট", "value": "“groceries”"}])
         self.assertIn("groceries", ap["title"])
+        en = self.c.get("/api/v1/agent-core/approvals",
+                        HTTP_ACCEPT_LANGUAGE="en").json()["approvals"][0]
+        self.assertEqual(en["details"], [{"key": "Note", "value": "“groceries”"}])
+        # the note is gone meanwhile -> a plain sentence, still no raw id
+        n.delete()
+        en = self.c.get("/api/v1/agent-core/approvals",
+                        HTTP_ACCEPT_LANGUAGE="en").json()["approvals"][0]
+        self.assertEqual(en["details"], [{"key": "Note", "value": "This note is no longer there"}])
 
     def test_partial_masking_helpers(self):
         self.assertEqual(V._partial("PHONE", "+8801712345678"), "880•••••678")

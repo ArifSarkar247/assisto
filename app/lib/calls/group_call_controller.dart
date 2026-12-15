@@ -201,6 +201,13 @@ class _Leg {
   /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
   /// at once instead of waiting ~30 s for "failed".
   Timer? recover;
+
+  /// fix-1215: every negotiation step of this leg (offer, answer, ICE,
+  /// rebuild) runs ONE AT A TIME. A restart_request / recover / network
+  /// re-offer used to run next to the first offer: the peer was rebuilt
+  /// under it ("max-bundle ... no BUNDLE group") and the old answer was set
+  /// on the fresh peer ("wrong state: stable") — the 18g flake.
+  Future<void> ops = Future<void>.value();
   final List<Map<String, dynamic>> pending = [];
   final List<(DateTime, LegStats)> samples = [];
 }
@@ -645,7 +652,9 @@ class GroupCallController extends ChangeNotifier {
     }
     if (leg.closed) return;
     if (offerer) {
-      if (leg.gen == 0) await _sendOffer(leg);
+      await _serial(leg, () async {
+        if (leg.gen == 0) await _sendOfferNow(leg);
+      });
     } else if (!leg.remoteSet) {
       // the offerer sends its offer when it sees the leg; if none comes
       // (it went to a handed-over 1:1 screen, or was lost) ask for one.
@@ -664,7 +673,18 @@ class GroupCallController extends ChangeNotifier {
         .catchError((_) {}));
   }
 
-  Future<void> _sendOffer(_Leg leg) async {
+  /// Run [fn] after every earlier negotiation step of [leg] (never two at
+  /// once). Errors are logged, never break the queue.
+  Future<void> _serial(_Leg leg, Future<void> Function() fn) {
+    final next = leg.ops.then((_) => fn()).catchError((Object e) {
+      callLog('group_call#19', e);
+    });
+    leg.ops = next;
+    return next;
+  }
+
+  /// Only from inside [_serial] for this leg.
+  Future<void> _sendOfferNow(_Leg leg) async {
     if (leg.closed || isEnded) return;
     if (leg.gen > 0) {
       // a fresh peer for every re-offer: no half-renegotiated state
@@ -766,8 +786,12 @@ class GroupCallController extends ChangeNotifier {
     await _onSignal(leg, kind, data);
   }
 
-  Future<void> _onSignal(
+  Future<void> _onSignal(_Leg leg, String kind, Map<String, dynamic> data) =>
+      _serial(leg, () => _onSignalNow(leg, kind, data));
+
+  Future<void> _onSignalNow(
       _Leg leg, String kind, Map<String, dynamic> data) async {
+    if (leg.closed || isEnded) return;
     final g = (data['g'] as num?)?.toInt() ?? 0;
     switch (kind) {
       case 'offer':
@@ -811,7 +835,7 @@ class GroupCallController extends ChangeNotifier {
         }
         return;
       case 'restart_request':
-        if (leg.offerer) await _sendOffer(leg);
+        if (leg.offerer) await _sendOfferNow(leg);
         return;
       default:
         return;
@@ -902,7 +926,7 @@ class GroupCallController extends ChangeNotifier {
   void _renegotiate(_Leg leg) {
     if (leg.closed || isEnded) return;
     if (leg.offerer) {
-      unawaited(_sendOffer(leg));
+      unawaited(_serial(leg, () => _sendOfferNow(leg)));
     } else {
       _askOffer(leg);
     }
