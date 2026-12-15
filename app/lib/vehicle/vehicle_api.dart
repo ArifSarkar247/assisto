@@ -27,6 +27,10 @@ extension VehicleApi on ApiClient {
   Future<Map<String, dynamic>> vehRemove(int id) =>
       deleteJson('/vehicle/trackers/$id');
 
+  /// track-1215 (privacy): the owner erases the stored route history now.
+  Future<Map<String, dynamic>> vehDeleteHistory(int id) =>
+      deleteJson('/vehicle/trackers/$id/history');
+
   Future<Map<String, dynamic>> vehRoute(int id, {int hours = 24}) =>
       getJson('/vehicle/trackers/$id/route?hours=$hours');
 

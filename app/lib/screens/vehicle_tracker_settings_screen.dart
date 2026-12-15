@@ -335,6 +335,37 @@ class _VehicleTrackerSettingsScreenState extends State<VehicleTrackerSettingsScr
     }
   }
 
+  /// track-1215 (privacy): erase the stored route history now (the tracker
+  /// and its live location stay). Owner-only on the server too.
+  Future<void> _deleteHistory() async {
+    final tr = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true, // insets: 200% text / keyboard
+        title: Text(tr.vehHistoryDelete),
+        content: Text(tr.vehHistoryDeleteBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr.cancel)),
+          FilledButton(
+              key: const ValueKey('veh-history-confirm'),
+              style: FilledButton.styleFrom(
+                  backgroundColor: Theme.of(ctx).colorScheme.error,
+                  foregroundColor: Theme.of(ctx).colorScheme.onError),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(tr.delete)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await context.read<AppState>().api.vehDeleteHistory(_id);
+      if (mounted) _snack(tr.vehHistoryDeleted);
+    } catch (e) {
+      if (mounted) _snack(vehReasonText(tr, e));
+    }
+  }
+
   String _fenceSub(AppLocalizations tr, Map<String, dynamic> f) {
     final pts = f['points'];
     final shape = pts is List
@@ -607,6 +638,22 @@ class _VehicleTrackerSettingsScreenState extends State<VehicleTrackerSettingsScr
               onPressed: _addGrant,
               icon: const Icon(Icons.person_add_alt_rounded),
               label: Text(tr.vehShareCta),
+            ),
+          ),
+          const Divider(height: Gap.lg),
+          Text(
+            tr.vehHistoryKept(vehNumStr(context, vehInt(vehMap(widget.tracker['settings'])['history_days']) ?? 30)),
+            key: const ValueKey('veh-history-kept'),
+            style: AType.bodyMedium.copyWith(color: scheme.ds.muted),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('veh-history-delete'),
+              style: TextButton.styleFrom(foregroundColor: scheme.ds.dangerInk),
+              onPressed: _deleteHistory,
+              icon: const Icon(Icons.delete_sweep_rounded),
+              label: Text(tr.vehHistoryDelete),
             ),
           ),
           ]),

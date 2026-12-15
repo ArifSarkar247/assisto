@@ -121,6 +121,8 @@ def _tracker_json(t, acc, now, cfg):
             "approver_member_id": t.approver_id,
             "alert_prefs": VS.alert_prefs(t),
             "odometer_base_km": t.odometer_base_km,
+            # privacy (track-1215): how long the route history is kept
+            "history_days": cfg["retention_days"],
         }
     return out
 
@@ -772,6 +774,25 @@ class CommandCancelView(APIView):
         c.save(update_fields=["state", "done_at"])
         VS.audit(t, "command_" + c.state, actor=request.user, command_id=c.id)
         return R({"ok": True, "command": _cmd_json(c)})
+
+
+class TrackerHistoryView(APIView):
+    """DELETE vehicle/trackers/<id>/history — privacy (track-1215): the OWNER
+    erases the stored route history (every GPS fix and the daily trip
+    summaries) now, without removing the tracker. The current position stays
+    (live tracking keeps working); the next fix starts a new history. Shared
+    viewers / drivers can never do this (manage only). Audited."""
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk):
+        from .models import VehicleDailyStat, VehiclePosition
+        t, acc, err = _load(request, pk, "manage")
+        if err:
+            return err
+        n, _ = VehiclePosition.objects.filter(tracker=t).delete()
+        d, _ = VehicleDailyStat.objects.filter(tracker=t).delete()
+        VS.audit(t, "history_deleted", actor=request.user, positions=n, days=d)
+        return R({"ok": True, "deleted": n, "days": d})
 
 
 class TrackerAuditView(APIView):
