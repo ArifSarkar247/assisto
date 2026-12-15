@@ -268,6 +268,10 @@ Future<Finder> _summaryField(RFlow f) async {
 
 /// "AI দিয়ে ঘষামাজা" is both the section title and its button (the last).
 Future<void> _tapPolish(RFlow f) async {
+  // the last refusal's message sits over the bottom button for 10 s; a user
+  // swipes it away — so does the test
+  ScaffoldMessenger.of(f.tester.element(find.byType(CvExportScreen))).removeCurrentSnackBar();
+  await f.pumpFor(const Duration(milliseconds: 600));
   await f.scrollToBuilt(find.text(_bn.crrAiPolishHelp), what: 'AI polish section');
   final b = find.text(_bn.crrAiPolish);
   await f.waitFor(b, what: 'AI polish');
