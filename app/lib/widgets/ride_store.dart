@@ -81,7 +81,7 @@ class RideStore {
   /// Upsert. home/work replace the existing fixed slot; others de-dup by label.
   Future<List<SavedPlace>> savePlace(SavedPlace place) async {
     if (place.address.trim().isEmpty) return places();
-    final list = await places();
+    final list = [...await places()]; // e2e-17-43: places() can be const []
     if (place.isFixed) {
       list.removeWhere((p) => p.kind == place.kind);
     } else {
@@ -95,7 +95,7 @@ class RideStore {
   }
 
   Future<List<SavedPlace>> removePlace(SavedPlace place) async {
-    final list = await places();
+    final list = [...await places()]; // e2e-17-43: places() can be const []
     list.removeWhere((p) =>
         p.kind == place.kind &&
         p.label == place.label &&
@@ -118,7 +118,7 @@ class RideStore {
   Future<List<String>> pushTrip(String dest) async {
     dest = dest.trim();
     if (dest.isEmpty) return recentTrips();
-    final list = await recentTrips();
+    final list = [...await recentTrips()];
     list.removeWhere((e) => e.toLowerCase() == dest.toLowerCase());
     list.insert(0, dest);
     if (list.length > _maxTrips) list.removeRange(_maxTrips, list.length);
@@ -148,7 +148,7 @@ class RideStore {
   Future<List<SavedCraving>> saveCraving(String query) async {
     query = query.trim();
     if (query.isEmpty) return cravings();
-    final list = await cravings();
+    final list = [...await cravings()];
     list.removeWhere((c) => c.query.toLowerCase() == query.toLowerCase());
     list.insert(0, SavedCraving(query));
     if (list.length > _maxCravings) list.removeRange(_maxCravings, list.length);
@@ -157,7 +157,7 @@ class RideStore {
   }
 
   Future<List<SavedCraving>> removeCraving(SavedCraving c) async {
-    final list = await cravings();
+    final list = [...await cravings()];
     list.removeWhere((x) => x.query.toLowerCase() == c.query.toLowerCase());
     await _store(_kCravings, list.map((x) => x.toJson()).toList());
     return list;

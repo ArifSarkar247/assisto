@@ -200,6 +200,8 @@ void registerRideFoodProofFlows() {
       await _clearLocal(f);
       await f.step('open Ride & food (Bangla) -> Pathao "detected", Uber "not detected"', () async {
         await _openRide(f);
+        // the provider tiles sit below the fold (lazy list): scroll like a finger
+        await f.scrollToBuilt(find.byKey(const ValueKey('ride-provider-pathao')), what: 'Pathao tile');
         await f.waitFor(find.descendant(
                 of: find.byKey(const ValueKey('ride-provider-pathao')),
                 matching: find.text(_bn.rideFoodInstalled)),
@@ -211,6 +213,7 @@ void registerRideFoodProofFlows() {
             'Uber: not detected -> website');
         f.expectVisible(find.text(_bn.rideFoodNoTrips), 'no recent trips yet');
         await f.shot('ride-open-bn');
+        await _top(f);
       });
       const dest = 'গুলশান ২';
       await f.step('type "$dest" -> Pathao: pathao.com opens, the place is copied + kept in recent trips', () async {
