@@ -167,6 +167,7 @@ porikkha porikha chakri chakrir beton bochor bachor sokal bikel shondha
 ghum khabar daktar oshudh osudh betha bethha kashi kasi shishu bou jamai
 amma abbu ammu abba nana nani dada dadi chachi khala fufu bhaiya vaiya
 amk amke tmk tumake tomake kno kivhabe kibhave
+ghurar ghurte ghurbo ghure jaiga jayga jaga cholo cholen khobor khabor
 koiro koren korben korbe korlo korsi korsilam dorkari jinish jinis kinbo kinte
 bechbo bechte becha kena bikash nagod takar
 """.split())
@@ -190,11 +191,33 @@ def _roman_score(words):
     return vocab, suffix, sum(1 for w in words if w in _EN_FUNC)
 
 
+# ai-row1: a quoted Bangla word / sentence inside an English question
+# ("What does ভালোবাসা mean?", "Translate 'আমি ভাত খাই' to English") is the
+# subject, not the language: the reply is English.
+_QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"|“[^”]*”|‘[^’]*’")
+_BN_WORD = re.compile(r"[\u0980-\u09FF]+")
+
+
+def _english_around_bangla(t):
+    rest = _QUOTED.sub(" ", t)
+    if rest.strip() != t.strip() and rest.strip():
+        if not _BN_SCRIPT.search(rest):
+            return reply_lang(rest, "en") == "en" and bool(_LATIN_WORD.search(rest))
+    else:
+        rest = t
+    words = [w.lower().strip("'") for w in _LATIN_WORD.findall(rest)]
+    bn_words = len(_BN_WORD.findall(rest))
+    if len(words) < 3 or len(words) < 2 * bn_words:
+        return False
+    vocab, _suffix, en = _roman_score(words)
+    return vocab == 0 and en >= 2
+
+
 def reply_lang(text, app_lang="bn"):
     """'bn' or 'en' for the reply, from the user's latest message."""
     t = str(text or "")
     if _BN_SCRIPT.search(t):
-        return "bn"
+        return "en" if _english_around_bangla(t) else "bn"
     words = [w.lower().strip("'") for w in _LATIN_WORD.findall(t)]
     words = [w for w in words if w]
     if not words:

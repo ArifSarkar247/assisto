@@ -92,6 +92,33 @@ Future<String> _png(String name) async {
   return f.path;
 }
 
+// ai-row1: a BLUE plate = "the vision provider is down" in the CI fake
+Future<String> _bluePng(String name) async {
+  final im = img.Image(width: 160, height: 160);
+  img.fill(im, color: img.ColorRgb8(20, 40, 220));
+  final dir = await getTemporaryDirectory();
+  final f = File('${dir.path}/$name.png');
+  await f.writeAsBytes(img.encodePng(im));
+  return f.path;
+}
+
+Future<int> _cvBalanceRaw(ApiClient api) async =>
+    ((await api.getJson('/chat-vision/config'))['balance'] as num).toInt();
+
+Future<int> _cvBalance(RFlow f, ApiClient api) async => f.net(() => _cvBalanceRaw(api));
+
+/// The messages of the most recently updated chat session.
+Future<List<Map<String, dynamic>>> _lastChatMessages(ApiClient api) async {
+  final ss = [
+    for (final x in ((await api.getJson('/chat/sessions'))['sessions'] as List? ?? const []))
+      (x as Map).cast<String, dynamic>()
+  ];
+  if (ss.isEmpty) return const [];
+  ss.sort((a, b) => '${b['updated']}'.compareTo('${a['updated']}'));
+  final r = await api.getJson('/chat/sessions/${ss.first['id']}/messages');
+  return [for (final m in (r['messages'] as List? ?? const [])) (m as Map).cast<String, dynamic>()];
+}
+
 /// The system photo picker cannot be driven from a test; this stands in for
 /// it at the platform-interface level (everything after the pick is real).
 class _FakePicker extends ImagePickerPlatform {
@@ -757,7 +784,99 @@ void registerAichatProofFlows() {
       if (!ai.any((r) => r['cont'] == true)) throw TestFailure('no Continue turn: $ai');
       f.note('model turns ${ai.length} (CI fake providers)');
     });
+    await f.step('server: the continuation does not repeat the cut answer; cut paid once, Continue free', () async {
+      // ai-row1: the CI model re-writes the last seen line first (like real
+      // models do) — the saved continuation must start at step ২
+      final msgs = await f.net(() => _lastChatMessages(api));
+      final asst = msgs.where((m) => m['role'] == 'assistant').toList();
+      if (asst.length < 2) throw TestFailure('expected cut + continuation, got $asst');
+      final cut = asst[asst.length - 2];
+      final cont = asst.last;
+      final cm = (cut['meta'] as Map?) ?? const {};
+      final km = (cont['meta'] as Map?) ?? const {};
+      if (cm['cut'] != true) throw TestFailure('first answer not marked cut: $cm');
+      final ct = '${cont['text']}';
+      if (ct.contains('ভাড়া নিন')) throw TestFailure('the continuation repeats the cut answer: $ct');
+      if (!ct.trimLeft().startsWith('২.')) throw TestFailure('the continuation does not start at step ২: $ct');
+      if (((km['credits'] as num?) ?? 0) != 0) throw TestFailure('the Continue was charged: $km');
+      f.note('AIROW1 cut credits=${cm['credits']} continue credits=${km['credits']}; no repeat');
+    });
   }, timeout: const Duration(minutes: 5));
+
+  // ai-row1 (owner AI answer rule): reply language from the LATEST message
+  // (an English question quoting a Bangla word -> English; romanized Bangla
+  // -> Bangla), and a failed turn costs nothing (text: every provider down;
+  // photo: the vision provider down -> refund + honest line).
+  realityFlow('e2e2l_ai_lang_free', 'E2E proof',
+      'Assisto AI: English question quoting Bangla -> English; "sylhet e ghurar jaiga" -> Bangla; provider down -> honest line, 0 credits; failed photo -> refunded',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final since = await f.net(() => _now(api));
+    await f.step('home chat: a photo the vision provider cannot read -> refunded, honest line', () async {
+      await f.openHomeChat();
+      final before = await _cvBalance(f, api);
+      ImagePickerPlatform.instance = _FakePicker([await f.net(() => _bluePng('e2e_blue_$_tag'))]);
+      await f.enter('এই ছবিতে কী আছে?', label: f.t.inputHint);
+      await f.tap(find.byTooltip(f.t.h1AttachPhoto).hitTestable(), settleSeconds: 2);
+      await f.tap(find.text(f.t.h1PhotoGallery).hitTestable(), settleSeconds: 3);
+      await f.eventually('honest no-charge line', () async =>
+          _sees('কোনো ক্রেডিট কাটা হয়নি').evaluate().isNotEmpty ||
+          _sees(f.t.h1DetailedError).evaluate().isNotEmpty, seconds: 60);
+      await f.shot('photo-failed-refunded');
+      await f.eventually('credits back after the failed photo', () async =>
+          await _cvBalanceRaw(api) == before, seconds: 20);
+      final vis = await f.net(() => _outbox(api, kind: 'vision', since: since));
+      if (!vis.any((r) => r['failed'] == true)) throw TestFailure('the failing photo never reached vision: $vis');
+    });
+    await f.pushScreen(const AiChatScreen());
+    await f.step('English question quoting a Bangla word -> English answer', () async {
+      await f.enter('What does ভালোবাসা mean?', label: f.t.aichatInputHint);
+      await f.tapTooltip(f.t.aichatSend, settleSeconds: 6);
+      await f.waitFor(_sees('means love'), seconds: 40, what: 'English answer');
+      if (_sees('মানে প্রেম').evaluate().isNotEmpty) {
+        throw TestFailure('English question answered in Bangla');
+      }
+      await f.shot('en-quoting-bn');
+    });
+    await f.step('romanized "sylhet e ghurar jaiga" -> Bangla answer', () async {
+      await f.enter('sylhet e ghurar jaiga', label: f.t.aichatInputHint);
+      await f.tapTooltip(f.t.aichatSend, settleSeconds: 6);
+      await f.waitFor(_sees('আপনার প্রশ্নটা পেয়েছি'), seconds: 40, what: 'Bangla answer');
+      await f.shot('romanized-bn');
+    });
+    await f.step('every provider down -> honest answer, nothing charged', () async {
+      final before = await _cvBalance(f, api);
+      await f.enter('CI-DOWN budget plan dao', label: f.t.aichatInputHint);
+      await f.tapTooltip(f.t.aichatSend, settleSeconds: 6);
+      var last = <String, dynamic>{};
+      await f.eventually('an answer to the failed turn', () async {
+        final msgs = await _lastChatMessages(api);
+        if (msgs.isEmpty || msgs.last['role'] != 'assistant') return false;
+        final q = msgs.length > 1 ? '${msgs[msgs.length - 2]['text']}' : '';
+        last = msgs.last;
+        return q.contains('CI-DOWN');
+      }, seconds: 40);
+      await f.shot('provider-down');
+      final m = (last['meta'] as Map?) ?? const {};
+      if (((m['credits'] as num?) ?? 0) != 0) throw TestFailure('failed turn charged: $m');
+      if ('${last['text']}'.trim().isEmpty) throw TestFailure('empty answer for the failed turn');
+      final after = await _cvBalance(f, api);
+      if (after != before) throw TestFailure('balance $before -> $after after a failed turn');
+      f.note('AIROW1 provider-down: 0 credits, balance $before == $after');
+    });
+    await f.step('server: languages as asked', () async {
+      final ai = await f.net(() => _outbox(api, kind: 'ai', since: since));
+      final en = ai.where((r) => '${r['q']}'.contains('ভালোবাসা')).toList();
+      // the English answer names the Bangla word itself, so check its words
+      if (en.isEmpty || !'${en.last['a']}'.contains('means love')) {
+        throw TestFailure('quoted-Bangla English turn: $en');
+      }
+      final rb = ai.where((r) => '${r['q']}'.contains('ghurar')).toList();
+      if (rb.isEmpty || rb.last['bn_a'] != true) throw TestFailure('romanized turn not Bangla: $rb');
+      if (!ai.any((r) => r['failed'] == true)) throw TestFailure('the provider-down turn never ran: $ai');
+    });
+  }, timeout: const Duration(minutes: 6));
 
 
   // aichat-nine (live P0, e2e7): writing an expense in the chat brings the

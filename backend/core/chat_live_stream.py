@@ -74,10 +74,13 @@ class LiveSink:
         self.data_reply = ""
         self.history = []
         self.strict = False
+        self.seen = []
 
     # -- set up by the producer (views_chat._produce_reply)
-    def configure(self, *, lang, vault=None, text="", data_reply="", history=None, strict=False):
+    def configure(self, *, lang, vault=None, text="", data_reply="", history=None, strict=False,
+                  seen=None):
         self.lang, self.vault, self.text = lang, vault, text or ""
+        self.seen = list(seen or [])     # ai-row1: a Continue never previews a repeat
         self.data_reply = data_reply or ""
         self.history = [h.get("content", "") for h in (history or [])]
         self.strict = bool(strict)
@@ -137,6 +140,8 @@ class LiveSink:
             return None                    # an amount would be cut out of shown text
         if self.lang == "bn":
             t = VC.bangla_digits(t)
+        if self.seen and VC.trim_repeat(self.seen, t, keep_all=False) != t:
+            return None                    # the final answer drops a repeated start
         return t
 
     def _release(self):

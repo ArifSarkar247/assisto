@@ -209,7 +209,10 @@ class E2EFakeTests(TestCase):
                          "১. জায়গা বাছাই: অফিস বা স্কুলের কাছে ভাড়া নিন।")
         task = VC.chat_task_text("bn", None, minor=False, tools=False, follow="continue")
         nxt = fakes.answer_for("চালিয়ে যাও", "", [], task)
-        self.assertTrue(nxt.startswith("২. সরঞ্জাম কিনুন"))
+        # ai-row1: the fake re-writes the last seen line first (like real
+        # models); the server's trim_repeat removes it
+        self.assertTrue(nxt.startswith("১. জায়গা বাছাই"))
+        self.assertTrue(VC.trim_repeat([VC.end_at_sentence(first)], nxt).startswith("২. সরঞ্জাম কিনুন"))
 
 
 class HomeContinueTests(TestCase):
@@ -287,4 +290,5 @@ class FollowLanguageTests(TestCase):
     def test_e2e_fake_continues_in_bangla_on_an_english_tap(self):
         from ci_e2e import fakes
         task = VC.chat_task_text("bn", None, minor=False, tools=False, follow="continue")
-        self.assertTrue(fakes.answer_for("Continue", "", [], task).startswith("২."))
+        nxt = fakes.answer_for("Continue", "", [], task)
+        self.assertTrue(nxt.split("\n")[1].startswith("২."))     # Bangla after the re-written line
