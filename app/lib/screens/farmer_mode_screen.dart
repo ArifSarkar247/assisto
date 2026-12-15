@@ -82,10 +82,17 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
     _load();
   }
 
+  bool _loaded = false; // e2e-42-44: a refresh keeps the screen + its tab
+
   Future<void> _load() async {
+    // e2e-42-44: only the FIRST load shows the skeleton. A refresh after a
+    // save used to swap the whole screen for the skeleton, which rebuilt the
+    // tabs and threw the farmer back to Help after every crop / animal save;
+    // a failed refresh keeps what is on screen and says so.
     setState(() {
-      _loading = true;
-      _error = false;
+      // after a failed first load the tabs are already up (Help works
+      // offline): Try again keeps them and the tab the farmer is on
+      _loading = !_loaded && !_error;
     });
     final api = context.read<AppState>().api;
     try {
@@ -93,9 +100,15 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
       final l = await api.listItems(_livestockPath);
       _records = r;
       _livestock = l;
+      _loaded = true;
+      _error = false;
     } catch (e) {
-      _error = true;
       _failCause = e;
+      if (_loaded) {
+        if (mounted) _toast(honestFailText(_t, e, otherwise: _t.farmerLoadError));
+      } else {
+        _error = true;
+      }
     }
     if (mounted) setState(() => _loading = false);
   }

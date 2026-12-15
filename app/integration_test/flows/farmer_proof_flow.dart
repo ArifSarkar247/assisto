@@ -238,8 +238,10 @@ void registerFarmerProofFlows() {
     await _bangla(f);
     await f.step('open কৃষক মোড (drawer) -> Help tiles -> "my farm khata"', () async {
       await _openFarmer(f);
-      await f.waitFor(find.byKey(const ValueKey('farm_tile_khata')), what: 'khata tile');
+      await f.waitFor(find.byKey(const ValueKey('farm_tile_disease')), what: 'help tiles');
       await f.shot('farm-help');
+      // the tile list is lazy: the khata tile (6th) is built once scrolled to
+      await f.scrollToBuilt(find.byKey(const ValueKey('farm_tile_khata')), what: 'khata tile');
       await f.tap(find.byKey(const ValueKey('farm_tile_khata')), settleSeconds: 2);
     });
     await f.step('add Boro rice: cost ১২,০০০, sale ১৮,৫০০ (Bangla digits) -> saved', () async {

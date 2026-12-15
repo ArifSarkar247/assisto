@@ -70,9 +70,15 @@ class _WeddingEventsScreenState extends State<WeddingEventsScreen> {
     _load();
   }
 
+  bool _loaded = false; // e2e-42-44: a refresh keeps the screen + its tab
+
   Future<void> _load() async {
+    // e2e-42-44: only the FIRST load shows the skeleton. A refresh after a
+    // save used to swap the whole screen for the skeleton, which rebuilt the
+    // tabs and threw the host back to Overview after every guest / budget /
+    // task save; a failed refresh keeps what is on screen and says so.
     setState(() {
-      _loading = true;
+      _loading = !_loaded;
       _error = false;
     });
     final api = context.read<AppState>().api;
@@ -87,9 +93,17 @@ class _WeddingEventsScreenState extends State<WeddingEventsScreen> {
       _guests = res[1];
       _budget = res[2];
       _tasks = res[3];
+      _loaded = true;
     } catch (e) {
-      _error = true;
       _failCause = e;
+      if (_loaded) {
+        if (mounted) {
+          final tr = AppLocalizations.of(context);
+          _toast(context, honestFailText(tr, e, otherwise: tr.weddingLoadError));
+        }
+      } else {
+        _error = true;
+      }
     }
     if (mounted) setState(() => _loading = false);
   }
