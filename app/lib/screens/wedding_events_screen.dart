@@ -768,12 +768,24 @@ class _GuestEditorState extends State<_GuestEditor> {
       return;
     }
     setState(() => _saving = true);
-    final body = {
+    final body = <String, dynamic>{
       'name': name,
-      'rsvp': _rsvp,
-      'plus_ones': parseIntInput(_plus.text.trim()) ?? 0,
       'phone': _phone.text.trim(), // p3life
     };
+    // e2e-42-44: the guest may have answered by the RSVP link while this
+    // sheet was open (or the list was loaded) — a host edit of the name or
+    // phone must never overwrite that answer with the stale one. The answer
+    // is only sent when the host changed it here, and is then the host's.
+    final ex = widget.existing;
+    final plus = parseIntInput(_plus.text.trim()) ?? 0;
+    final r0 = (ex?['rsvp'] ?? 'invited').toString();
+    final oldRsvp = WeddingEngine.rsvpStates.contains(r0) ? r0 : 'invited';
+    final oldPlus = int.tryParse('${ex?['plus_ones'] ?? 0}') ?? 0;
+    if (ex == null || _rsvp != oldRsvp || plus != oldPlus) {
+      body['rsvp'] = _rsvp;
+      body['plus_ones'] = plus;
+      if (ex != null) body['rsvp_via'] = 'host';
+    }
     try {
       final id = widget.existing?['id'];
       if (id is int) {
@@ -914,7 +926,7 @@ class _BudgetTab extends StatelessWidget {
     final changed = await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _BudgetEditor(existing: existing),
+      builder: (_) => SingleChildScrollView(child: _BudgetEditor(existing: existing)), // e2e-42-44: 200% font
     );
     if (changed == true) await onChanged();
   }
@@ -1034,12 +1046,26 @@ class _BudgetEditorState extends State<_BudgetEditor> {
   Future<void> _save() async {
     final tr = AppLocalizations.of(context);
     final api = context.read<AppState>().api;
+    // e2e-42-44: read the amount like every other money field (Bangla
+    // digits "৫০,০০০", "৳", "/-"): WeddingEngine.toPoisha only knew Latin
+    // digits and saved a Bangla-keyboard amount as ৳0 without a word.
+    int? amount(TextEditingController c, String label) {
+      final raw = c.text.trim();
+      if (raw.isEmpty) return 0;
+      final p = takaToPoishaInput(raw);
+      if (p == null || p < 0) _toast(context, tr.p3lBadAmount(label));
+      return (p == null || p < 0) ? null : p;
+    }
+    final est = amount(_estimated, tr.weddingEstimatedLabel);
+    if (est == null) return;
+    final act = amount(_actual, tr.weddingActualLabel);
+    if (act == null) return;
     setState(() => _saving = true);
     // store INTEGER POISHA so the backend/engine read it back exactly
     final body = {
       'category': _category,
-      'estimated': WeddingEngine.toPoisha(_estimated.text.trim()),
-      'actual': WeddingEngine.toPoisha(_actual.text.trim()),
+      'estimated': est,
+      'actual': act,
     };
     try {
       final id = widget.existing?['id'];
@@ -1142,7 +1168,7 @@ class _TasksTab extends StatelessWidget {
     final changed = await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _TaskEditor(existing: existing),
+      builder: (_) => SingleChildScrollView(child: _TaskEditor(existing: existing)), // e2e-42-44: 200% font
     );
     if (changed == true) await onChanged();
   }

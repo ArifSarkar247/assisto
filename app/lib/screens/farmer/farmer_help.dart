@@ -409,6 +409,7 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
       widget.worldApi ?? ApiWorldApi(context.read<AppState>().api);
   late final ReplySpeaker _speaker = widget.speaker ?? ReplySpeaker();
   bool? _photoReady; // null = still checking (offline -> false)
+  bool _offline = false; // e2e-42-44: no network is not "not switched on"
   String? _group;
   String? _problem;
 
@@ -437,13 +438,20 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
 
   Future<void> _check() async {
     bool ready = false;
+    bool offline = false;
     try {
       final d = await _api.hub('farmers');
       ready = d['photo_ready'] == true;
     } catch (_) {
       ready = false; // offline / server down: the picker still works
+      offline = true;
     }
-    if (mounted) setState(() => _photoReady = ready);
+    if (mounted) {
+      setState(() {
+        _photoReady = ready;
+        _offline = offline;
+      });
+    }
   }
 
   String _groupLabel(AppLocalizations t, String g) => switch (g) {
@@ -515,6 +523,10 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
                 ),
               ),
             )
+          else if (_photoReady == false && _offline)
+            Text(t.farmDzPhotoOffline,
+                key: const ValueKey('farm_dz_photo_offline'),
+                style: AType.bodyLarge.copyWith(color: scheme.onSurfaceVariant))
           else if (_photoReady == false)
             Text(t.farmDzPhotoOff,
                 key: const ValueKey('farm_dz_photo_off'),

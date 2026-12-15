@@ -459,7 +459,7 @@ def answer(user, job, data, lang="bn"):
         from .views_chat import end_at_sentence
         parsed["answer"] = end_at_sentence(parsed["answer"])
     out = CV.postprocess(parsed, question=question,
-                         device_text=device_text, lang=lang)
+                         device_text=device_text, lang=lang, purpose=purpose)
     if lang == "bn":
         from .views_chat import bangla_digits
         out["answer"] = bangla_digits(out["answer"])      # aichat-nine: ৳৮০, not 80

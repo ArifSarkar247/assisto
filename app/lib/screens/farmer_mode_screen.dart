@@ -132,27 +132,24 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
         body: const SkeletonList(count: 5),
       );
     }
-    if (_error) {
-      return Scaffold(
-        appBar: AppBar(
-            toolbarHeight: 68,
-            title: Text(t.farmerTitle,
-                style: _title.copyWith(fontWeight: FontWeight.bold))),
-        body: StateMessage(
-          icon: Icons.cloud_off_rounded,
-          tint: Brand.danger,
-          title: t.loadFailed,
-          message: honestFailText(t, _failCause, otherwise: t.farmerLoadError),
-          action: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: FilledButton.icon(
-                onPressed: _load,
-                icon: const Icon(Icons.refresh_rounded, size: 24),
-                label: Text(t.retry, style: _body)),
-          ),
-        ),
-      );
-    }
+    // e2e-42-44: a failed load (no network in the field) no longer blocks
+    // the whole mode — Help (symptom picker, care steps, 16123) and the crop
+    // calendar work offline; only the khata / livestock tabs say they could
+    // not load, with Try again.
+    final loadError = StateMessage(
+      key: const ValueKey('farm-load-error'),
+      icon: Icons.cloud_off_rounded,
+      tint: Brand.danger,
+      title: t.loadFailed,
+      message: honestFailText(t, _failCause, otherwise: t.farmerLoadError),
+      action: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: FilledButton.icon(
+            onPressed: _load,
+            icon: const Icon(Icons.refresh_rounded, size: 24),
+            label: Text(t.retry, style: _body)),
+      ),
+    );
     // p3farm: icon+text tabs are a fixed 72dp by default and clipped the
     // label at 200% font — grow with the text scale instead.
     final tabH = math.max(72.0, 46 + MediaQuery.textScalerOf(context).scale(16) * 1.5);
@@ -188,7 +185,7 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
               onOpenTab: (i) => DefaultTabController.of(tabCtx).animateTo(i),
             ),
           ),
-          _LedgerTab(
+          if (_error) loadError else _LedgerTab(
             records: _records,
             money: _money,
             digits: _digits,
@@ -197,7 +194,7 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
             onRefresh: _load,
           ),
           _CalendarTab(digits: _digits),
-          _LivestockTab(
+          if (_error) loadError else _LivestockTab(
             livestock: _livestock,
             digits: _digits,
             onAdd: () => _editLivestock(),
@@ -212,8 +209,6 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
   // ---- record CRUD --------------------------------------------------------
 
   Future<void> _editRecord([Map<String, dynamic>? existing]) async {
-    final t = _t;
-    final api = context.read<AppState>().api;
     final result = await showAppSheet<Map<String, dynamic>>(
       context: context,
       isScrollControlled: true,
@@ -225,17 +220,39 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
       await _deleteRecord(existing);
       return;
     }
+    await _saveRow(_recordsPath, existing, result);
+  }
+
+  /// e2e-42-44: save one row; when it fails (no network, server down) the
+  /// farmer's typed row is KEPT and the message offers "Try again" — before,
+  /// the sheet had closed and everything typed offline was lost.
+  Future<void> _saveRow(String path, Map<String, dynamic>? existing,
+      Map<String, dynamic> row) async {
+    final t = _t;
+    final api = context.read<AppState>().api;
     try {
       if (existing != null && existing['id'] is int) {
-        await api.updateItem(_recordsPath, existing['id'] as int, result);
+        await api.updateItem(path, existing['id'] as int, row);
       } else {
-        await api.createItem(_recordsPath, result);
+        await api.createItem(path, row);
       }
-      await _load();
-      if (mounted) _toast(t.farmerSaved);
-    } catch (_) {
-      if (mounted) _toast(t.saveFailed);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(
+          key: const ValueKey('farm-save-failed'),
+          duration: const Duration(minutes: 2),
+          content: Text(honestFailText(t, e, otherwise: t.saveFailed), style: _body),
+          action: SnackBarAction(
+              key: const ValueKey('farm-save-retry'),
+              label: t.retry,
+              onPressed: () => _saveRow(path, existing, row)),
+        ));
+      return;
     }
+    await _load();
+    if (mounted) _toast(t.farmerSaved);
   }
 
   Future<void> _deleteRecord(Map<String, dynamic>? existing) async {
@@ -279,17 +296,7 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
       }
       return;
     }
-    try {
-      if (existing != null && existing['id'] is int) {
-        await api.updateItem(_livestockPath, existing['id'] as int, result);
-      } else {
-        await api.createItem(_livestockPath, result);
-      }
-      await _load();
-      if (mounted) _toast(t.farmerSaved);
-    } catch (_) {
-      if (mounted) _toast(t.saveFailed);
-    }
+    await _saveRow(_livestockPath, existing, result);
   }
 
   Future<bool?> _confirmDelete(String title, String body) => showDialog<bool>(

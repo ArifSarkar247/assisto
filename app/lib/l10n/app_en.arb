@@ -38768,6 +38768,7 @@
   "farmDzPhotoHint": "Take a clear photo of the sick leaf, stem or fruit. This uses your credits.",
   "farmDzPhotoOpen": "Open photo check",
   "farmDzPhotoOff": "Photo check is not switched on yet. Pick what you see below — it works without internet too.",
+  "farmDzPhotoOffline": "The photo check needs internet — you are offline now. Pick what you see below — it works without internet.",
   "farmDzPickCrop": "1. Which crop?",
   "farmDzPickSign": "2. What do you see?",
   "farmDzGroupRice": "Rice",

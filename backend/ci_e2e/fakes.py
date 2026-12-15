@@ -294,12 +294,36 @@ def fake_food_vision(image_bytes, system, question):
                       ensure_ascii=False)
 
 
+# e2e-42-44: Farmers hub crop photo. GREEN leaf = "leaf blast"; the answer
+# carries a spray DOSE on purpose (like a real model can) so the flow proves
+# the server never shows it; BLUE = the provider is down (refund proof).
+CROP_MARK = "Purpose: the user is a farmer"
+
+
+def fake_crop_vision(image_bytes, system, question):
+    from core import vision_providers as VP
+    bn = bool(BN.search(question or ""))
+    col = photo_colour(image_bytes)
+    record("vision", bytes=len(image_bytes or b""), q=(question or "")[:200], purpose="crop",
+           colour=col, bn_q=bn, failed=col == "blue")
+    if col == "blue":
+        raise VP.VisionError("http_503")      # CI: the provider is down
+    ans = ("পাতায় চোখের মতো বাদামি দাগ — সম্ভবত ধানের ব্লাস্ট রোগ (CI)। আক্রান্ত পাতা তুলে পুড়িয়ে ফেলুন। "
+           "ট্রাইসাইক্লাজোল ০.৬ গ্রাম প্রতি লিটার পানিতে মিশিয়ে স্প্রে করুন। জমিতে পানি ধরে রাখুন।"
+           if bn else
+           "Brown eye-shaped spots — most likely rice blast (CI). Remove and burn the affected leaves. "
+           "Spray tricyclazole at 0.6 g per litre of water. Keep water standing in the field.")
+    return json.dumps({"kind": "plant", "label_text": "", "answer": ans}, ensure_ascii=False)
+
+
 def fake_vision(cfg, *, image_bytes, mime, system, question, opts=None):
     u = (opts or {}).get("usage")
     if isinstance(u, dict):
         u.update(input_tokens=500, output_tokens=40)
     if FOOD_MARK in (system or ""):
         return fake_food_vision(image_bytes, system, question)
+    if CROP_MARK in (system or ""):
+        return fake_crop_vision(image_bytes, system, question)
     bn = bool(BN.search(question or ""))
     text = ("ছবিতে একটি লাল বৃত্ত দেখা যাচ্ছে, পেছনটা সাদা। (CI)" if bn
             else "The photo shows a red circle on a white background. (CI)")
