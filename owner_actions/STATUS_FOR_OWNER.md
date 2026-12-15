@@ -1,4 +1,6 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+
+**১৫ ডিসেম্বর দুপুর: কুরআন ঠিক করা বিল্ড 10395 internal ও closed টেস্টিং-এ (সব রিলিজ-গেট সবুজ)।** ফোনে: Play থেকে 10395-এ আপডেট → কুরআন খুলুন → সূরা ও আয়াত আসে কিনা; দুই অভিভাবক: দ্বিতীয় অভিভাবক যোগ → অন্য ফোনে অনুমোদন → সরান, কোনো ভুল বার্তা ছাড়া হয় কিনা। কুরআন ঠিক থাকলে production-এ (এখন 10378, কুরআন খোলে না) পাঠাবেন কিনা আপনার সিদ্ধান্ত।
 > ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10395** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10395 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **জরুরি — আপনার সিদ্ধান্ত লাগবে (Play production):** Play-তে থাকা বিল্ডের ভেতরে দেখে নিশ্চিত হয়েছি: Android-এ কুরআন পাতা খোলে না ("কুরআনের লেখা খোলা গেল না")। 10393-এ প্রমাণিত; production-এর 10378-ও একইভাবে বানানো, তাই প্রায় নিশ্চিত একই সমস্যা। ঠিক করা বিল্ড এখন internal/closed-এ যাচ্ছে। আপনি ফোনে কুরআন খুলে দেখে নিন; তারপর production-এ পাঠাবেন কিনা আপনার সিদ্ধান্ত — আমি production ছুঁই না।
