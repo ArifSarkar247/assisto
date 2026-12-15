@@ -63,6 +63,8 @@ import 'flows/nearby_city_flow.dart'; // gap-nearby
 import 'flows/homefeed_flow.dart'; // homefeed
 import 'flows/safe_plans_flow.dart'; // e2e-49-31 (row 49)
 import 'flows/quran_proof_flow.dart'; // e2e-49-31 (row 31)
+import 'flows/agent_core_flow.dart'; // e2e-16-20 (row 16)
+import 'flows/voice_actions_flow.dart'; // e2e-16-20 (row 20)
 import 'support/harness.dart';
 
 void main() {
@@ -158,6 +160,12 @@ void main() {
   // Ramadan (row 31) -> opt-in (e2e.yml start+safeplans / start+quranproof)
   if (only.split(',').contains('safeplans')) registerSafePlansFlows();
   if (only.split(',').contains('quranproof')) registerQuranProofFlows();
+  // e2e-16-20: Agent Core (row 16) + voice & text actions (row 20) -> opt-in
+  // (e2e.yml start+agentvoice)
+  if (only.split(',').contains('agentvoice')) {
+    registerAgentCoreFlows();
+    registerVoiceActionFlows();
+  }
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

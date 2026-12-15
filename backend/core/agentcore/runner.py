@@ -64,11 +64,27 @@ class Ctx:
 
 
 def limits_for(user):
+    """Per-plan agent limits by the account's TIER (free | premium | business).
+    e2e-16-20: keyed by effective_plan() before, so the paid plans that are
+    not literally "premium"/"business" (annual, founder, probashi,
+    premium_pro, a plans-v2 Business trial) silently got the FREE limits."""
+    order = ("free", "premium", "business")
+    best = "free"
     try:
         from .. import plans
-        return LIMITS.get(plans.effective_plan(user), LIMITS["free"])
+        p = plans.effective_plan(user)          # a staging test plan stays as it was
+        if p in LIMITS:
+            best = p
     except Exception:
-        return LIMITS["free"]
+        pass
+    try:
+        from .. import entitlements_service as ES
+        t = ES.tier(user)
+        if t in LIMITS and order.index(t) > order.index(best):
+            best = t
+    except Exception:
+        pass
+    return LIMITS[best]
 
 
 def flag_on(user, play=False):
