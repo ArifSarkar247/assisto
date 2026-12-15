@@ -44,6 +44,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
   static const _savedKey = 'unseen_wishlist';
   static const _cacheKey = 'unseen_saved_cache'; // offline cache of saved
   final _searchCtrl = TextEditingController();
+  static const _allDivisions = '_all';
 
   TravelCat? _cat;
   Division? _division;
@@ -267,18 +268,26 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
       appBar: AppBar(
         title: Text(t.unseenTitle),
         actions: [
-          PopupMenuButton<Division?>(
-            icon: const Icon(Icons.filter_alt_rounded),
+          // e2e-27-34: "All divisions" had the value null, and a popup menu
+          // treats a null pick as "cancelled" -> once a division was picked
+          // the user could never go back to all of them. String keys now;
+          // the icon shows when a division filter is on.
+          PopupMenuButton<String>(
+            icon: Badge(
+                isLabelVisible: _division != null,
+                smallSize: 8,
+                child: const Icon(Icons.filter_alt_rounded)),
             tooltip: t.unseenDivision,
-            onSelected: (d) => setState(() => _division = d),
+            onSelected: (k) => setState(() =>
+                _division = k == _allDivisions ? null : Division.values.firstWhere((d) => d.name == k)),
             itemBuilder: (_) => [
               CheckedPopupMenuItem(
-                  value: null,
+                  value: _allDivisions,
                   checked: _division == null,
                   child: Text(t.unseenAllDivisions)),
               for (final d in Division.values)
                 CheckedPopupMenuItem(
-                    value: d,
+                    value: d.name,
                     checked: _division == d,
                     child: Text(_divLabel(t, d))),
             ],

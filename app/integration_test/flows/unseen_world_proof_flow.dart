@@ -191,7 +191,7 @@ void registerUnseenWorldProofFlows() {
         if (find.text(jaflong).evaluate().isNotEmpty) throw TestFailure('Jaflong (nature) under hills');
         await _chip(f, _bn.unseenAll);
         await f.tap(find.byTooltip(_bn.unseenDivision), settleSeconds: 1.5);
-        await f.tap(find.widgetWithText(CheckedPopupMenuItem<Division?>, _bn.unseenDivSylhet), settleSeconds: 2);
+        await f.tap(find.widgetWithText(CheckedPopupMenuItem<String>, _bn.unseenDivSylhet), settleSeconds: 2);
         await f.scrollToBuilt(_card(jaflong), what: 'Jaflong under Sylhet');
         final other = [
           for (final e in find.byType(UnseenCard).evaluate())
@@ -200,7 +200,9 @@ void registerUnseenWorldProofFlows() {
         if (other.isNotEmpty) throw TestFailure('Sylhet filter shows places from other divisions: $other');
         await f.shot('uw-sylhet');
         await f.tap(find.byTooltip(_bn.unseenDivision), settleSeconds: 1.5);
-        await f.tap(find.widgetWithText(CheckedPopupMenuItem<Division?>, _bn.unseenAllDivisions), settleSeconds: 2);
+        await f.tap(find.widgetWithText(CheckedPopupMenuItem<String>, _bn.unseenAllDivisions), settleSeconds: 2);
+        // "All divisions" really clears the filter (it used to do nothing)
+        await f.scrollToBuilt(_card(sajek), what: 'Sajek back after "all divisions"');
       });
       await f.step('wishlist shows only Sajek, and still after reopening the screen', () async {
         await _chip(f, _bn.unseenWishlist);
