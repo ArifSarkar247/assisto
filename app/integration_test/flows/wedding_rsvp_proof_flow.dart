@@ -281,6 +281,14 @@ Future<void> _pull(RFlow f) async {
   await f.pumpFor(const Duration(seconds: 3));
 }
 
+/// A layout error (e.g. RenderFlex overflow) on [where], with its widget.
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e == null) return;
+  final lines = '$e'.split('\n').where((l) => l.trim().isNotEmpty).take(14).join(' | ');
+  throw TestFailure('layout error at 200% Bangla on $where: $lines');
+}
+
 String? _rahimLink; // we1 -> we2 (same app run, flows run in order)
 String? _selinaLink;
 
@@ -525,22 +533,27 @@ void registerWeddingRsvpProofFlows() {
         await _openWedding(f);
         await f.waitFor(_sees(_event), seconds: 20, what: 'overview at 200%');
         await f.shot('wed-200-overview');
+        _noLayoutError(f, 'overview');
         await _tab(f, _bn.weddingTabGuests);
         await f.waitFor(_guestTile(_rahim), what: 'guests at 200%');
         await f.shot('wed-200-guests');
+        _noLayoutError(f, 'guests');
         await f.tap(find.text(_rahim).hitTestable(), settleSeconds: 2);
         await f.shot('wed-200-guest-editor');
+        _noLayoutError(f, 'guest editor');
         await _closeSheet(f);
         await _sendRsvp(f, phone, _selina, '01711000099');
         await f.shot('wed-200-rsvp-sheet');
+        _noLayoutError(f, 'RSVP sheet');
         await _closeSheet(f);
         await _tab(f, _bn.weddingTabBudget);
         await f.shot('wed-200-budget');
+        _noLayoutError(f, 'budget');
         await f.tap(find.text(_bn.weddingCatVenue).hitTestable(), settleSeconds: 2);
         await f.shot('wed-200-budget-editor');
+        _noLayoutError(f, 'budget editor');
         await _closeSheet(f);
-        final e = f.tester.takeException();
-        if (e != null) throw TestFailure('layout error at 200% Bangla: ${'$e'.split('\n').first}');
+        _noLayoutError(f, 'end');
       });
     } finally {
       phone.remove();

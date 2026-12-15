@@ -425,7 +425,7 @@ void registerFarmerProofFlows() {
         await _tab(f, _bn.farmerTabLedger);
         await f.scrollToBuilt(_sees(_field), what: 'khata at 200% (lazy list)');
         await f.shot('farm-200-khata');
-        await f.tap(find.text(_field).hitTestable(), settleSeconds: 2);
+        await f.tap(find.text(_field), settleSeconds: 2);
         await f.shot('farm-200-form');
         await f.tester.binding.handlePopRoute();
         await f.pumpFor(const Duration(seconds: 1));

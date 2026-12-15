@@ -741,6 +741,7 @@ class _GuestEditorState extends State<_GuestEditor> {
         const SizedBox(height: Gap.md),
         DropdownButtonFormField<String>(
           initialValue: _rsvp,
+          isExpanded: true, // e2e-42-44: long Bangla labels at 200% text
           decoration: InputDecoration(labelText: tr.weddingRsvpLabel),
           items: [
             for (final r in WeddingEngine.rsvpStates)
@@ -851,19 +852,21 @@ class _BudgetTab extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(tr.weddingEstimated),
-                              Text(ld(context, WeddingEngine.fmtPoisha(s.totalEstimated)),
+                              Flexible(child: Text(tr.weddingEstimated)), // e2e-42-44: 200%
+                              Flexible(child: Text(ld(context, WeddingEngine.fmtPoisha(s.totalEstimated)),
+                                  textAlign: TextAlign.end,
                                   style: AType.bodyMedium.copyWith(
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w700))),
                             ],
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(tr.weddingActual),
-                              Text(ld(context, WeddingEngine.fmtPoisha(s.totalActual)),
+                              Flexible(child: Text(tr.weddingActual)),
+                              Flexible(child: Text(ld(context, WeddingEngine.fmtPoisha(s.totalActual)),
+                                  textAlign: TextAlign.end,
                                   style: AType.bodyMedium.copyWith(
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w700))),
                             ],
                           ),
                           const Divider(),
@@ -1027,6 +1030,7 @@ class _BudgetEditorState extends State<_BudgetEditor> {
         const SizedBox(height: Gap.lg),
         DropdownButtonFormField<String>(
           initialValue: _category,
+          isExpanded: true, // e2e-42-44: long Bangla labels at 200% text
           decoration: InputDecoration(labelText: tr.weddingCategoryLabel),
           items: [
             for (final k in WeddingEngine.categoryKeys)
