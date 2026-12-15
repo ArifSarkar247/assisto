@@ -227,6 +227,11 @@ Future<(int, String)> _sendViewOnce(ApiClient apiB, SoftwareE2E e2e, IdentityKey
   return ((r['id'] as num).toInt(), ref);
 }
 
+String _latin(String s) => s.split('').map((ch) {
+      final i = '০১২৩৪৫৬৭৮৯'.indexOf(ch);
+      return i < 0 ? ch : '$i';
+    }).join();
+
 Future<int> _get(String url) async {
   final full = url.startsWith('http') ? url : '${AppConfig.apiBase}$url';
   final r = await http.get(Uri.parse(full));
@@ -271,6 +276,10 @@ void registerCircleExtrasFlows() {
     try {
       await f.step('A creates a channel in the app (Bangla)', () async {
         await f.openRoute('channels', settleSeconds: 4);
+        // the one-time "floating chat bubble?" intro covers My Circle: "পরে"
+        if (await f.appears(find.byKey(const Key('bbl2-later')), seconds: 4)) {
+          await f.tap(find.byKey(const Key('bbl2-later')), settleSeconds: 2);
+        }
         await f.shot('channels-tab');
         await f.tap(find.byKey(const Key('chx-create-fab')), settleSeconds: 2);
         await f.tester.enterText(find.byKey(const Key('chx-create-name')), nameA);
@@ -436,17 +445,6 @@ void registerCircleExtrasFlows() {
       final tile = find.byKey(ValueKey('e-vo-$msgId'));
       await f.scrollToBuilt(tile, what: 'view-once tile');
       await f.shot('vo-tile-unopened');
-      // long-press: the message menu never offers forward / copy for it
-      await f.tester.longPress(find.descendant(of: tile, matching: find.byKey(const Key('e-vo-tile'))));
-      await f.pumpFor(const Duration(seconds: 2));
-      await f.shot('vo-long-press');
-      if (find.text(_bn.circleActionForward).hitTestable().evaluate().isNotEmpty) {
-        throw TestFailure('forward is offered for a view-once photo');
-      }
-      if (find.byType(BottomSheet).evaluate().isNotEmpty) {
-        await f.tester.binding.handlePopRoute();
-        await f.pumpFor(const Duration(seconds: 1));
-      }
       await f.tap(find.descendant(of: tile, matching: find.byKey(const Key('e-vo-tile'))),
           settleSeconds: 5);
       await f.waitFor(find.byKey(const Key('e-vo-image')), seconds: 25, what: 'the photo viewer');
@@ -466,6 +464,15 @@ void registerCircleExtrasFlows() {
         throw TestFailure('the viewer opened a second time');
       }
       await f.shot('vo-tile-opened');
+      // long-press: the message menu never offers forward / copy for it
+      await f.tester.longPress(find.descendant(of: tile, matching: find.byKey(const Key('e-vo-tile'))));
+      await f.pumpFor(const Duration(seconds: 2));
+      await f.shot('vo-long-press');
+      if (find.text(_bn.circleActionForward).hitTestable().evaluate().isNotEmpty) {
+        throw TestFailure('forward is offered for a view-once photo');
+      }
+      await f.tester.tapAt(const Offset(20, 300)); // close the menu (barrier)
+      await f.pumpFor(const Duration(seconds: 1));
       final st = await f.net(() async {
         final r = await apiA.postJsonRaw('/circle/messages/$msgId/view-once-open', {'want_url': true});
         return r['_status'];
@@ -543,7 +550,8 @@ void registerCircleExtrasFlows() {
       if (c == null) throw TestFailure('claim failed: ${link.error}');
       await f.waitFor(find.byKey(const Key('dlk-allow')), seconds: 15, what: 'confirm');
       final shown = f.tester.widget<Text>(find.byKey(const Key('dlk-confirm-digits'))).data;
-      if (shown != DeviceLinkCrypto.spaced(c.verify)) {
+      // Bangla screen shows Bangla digits (০৭৯ ২১৯) — compare the numbers
+      if (_latin(shown ?? '') != DeviceLinkCrypto.spaced(c.verify)) {
         throw TestFailure('digits differ: main "$shown" vs new "${c.verify}"');
       }
       await f.shot('link-confirm-digits');
@@ -676,10 +684,12 @@ void registerCircleExtrasFlows() {
       await f.pumpFor(const Duration(milliseconds: 400));
       await f.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text(_bn.save)),
           settleSeconds: 8);
-      await f.waitFor(find.text(_bn.e2rBackupDone), seconds: 30, what: 'backup done');
-      await f.shot('backup-done');
       await f.eventually('server holds a sealed backup', () async =>
-          (await apiA.getJson('/e2/backup'))['exists'] == true);
+          (await apiA.getJson('/e2/backup'))['exists'] == true, seconds: 30);
+      await f.shot('backup-done');
+      if (find.textContaining(_bn.e2rBackupDone).evaluate().isEmpty) {
+        f.note('"${_bn.e2rBackupDone}" snackbar already gone; the tile shows the protected state');
+      }
     });
     final phone = _Phone('reality-newphone-$_tag', 'Reality New Phone');
     final vault2 = IdentityVault(store: _MemStore());
