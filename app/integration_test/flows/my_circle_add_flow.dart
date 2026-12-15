@@ -31,6 +31,7 @@ import 'package:assisto/calls/webrtc_media.dart';
 import 'package:assisto/realtime/realtime_transport.dart';
 import 'package:assisto/crypto/e2e.dart';
 import 'package:assisto/screens/circle_call_screen.dart';
+import 'package:assisto/screens/ring_checklist_screen.dart';
 import 'package:assisto/screens/messenger/m3_add_to_circle_screen.dart';
 import 'package:assisto/screens/messenger/messenger_home_screen.dart';
 
@@ -298,6 +299,21 @@ void registerMyCircleAddFlows() {
         if (close.evaluate().isNotEmpty) await f.tap(close, settleSeconds: 2);
         await f.eventually('back in the chat', () async =>
             find.byType(CircleCallScreen).evaluate().isEmpty, seconds: 20);
+        // calls-quality (3f5108f26, 6 Dec): right after the FIRST call on a
+        // phone that still misses a ring setting (the emulator: battery
+        // optimisation), the ring-setup checklist opens ONCE over the chat —
+        // by design (proven on its own by 18q_ringsetup). A real person taps
+        // Done and is back in the chat; so does the flow. Nightly runs
+        // 49088985487 / 49249948185 failed here: the video call button was
+        // under this screen.
+        await f.pumpFor(const Duration(milliseconds: 1500));
+        if (find.byType(RingChecklistScreen).evaluate().isNotEmpty) {
+          f.note('$kind: one-time ring-setup checklist after the first call -> Done');
+          await f.shot('$kind-ring-checklist');
+          await f.tap(find.byKey(const Key('ring-check-done')), settleSeconds: 2);
+        }
+        await f.waitFor(find.byTooltip(f.t.circleVideo),
+            seconds: 10, what: 'the chat with C (call buttons) is on top again');
       });
     }
     await subC?.cancel();

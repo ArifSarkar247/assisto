@@ -72,6 +72,9 @@ BOARD = {
     "ps1_enhance_save_credits": [22], "ps2_ai_edit_gift_credits_refund": [22],
     "ps3_tools_models_offline": [22], "fc1_food_photo_to_log": [37],
     "fc2_food_photo_fail_refund_offline": [37], "fc3_food_list_goal_delete": [37],
+    # e2e-17-43: ride & food (e2e.yml group=start+ridefood)
+    "rf1_ride_food_handoff_bn": [43], "rf2_ride_open_fails_retry": [43],
+    "rf3_food_diary_money_offline_bn": [43],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -134,6 +137,10 @@ def expected():
         files = ["app/integration_test/flows/photo_studio_proof_flow.dart",
                  "app/integration_test/flows/food_calories_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:ps|fc)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "ridefood" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-17-43: ride & food (e2e.yml group=start+ridefood)
+        files = ["app/integration_test/flows/ride_food_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(rf\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)
