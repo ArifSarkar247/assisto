@@ -148,16 +148,18 @@ class _FoodLogScreenState extends State<FoodLogScreen> {
         padding: const EdgeInsets.all(Gap.md),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(t.p3lFoodThisMonth, style: TextStyle(color: s.onSurfaceVariant)),
-          Text(ld(context, fmtTaka(m.spent)), style: Theme.of(context).textTheme.headlineSmall),
+          Text(ld(context, fmtTaka(m.spent)), key: const ValueKey('food-month-spent'), style: Theme.of(context).textTheme.headlineSmall),
           Text(ld(context, t.p3lFoodOrders(m.orders))),
           const SizedBox(height: Gap.xs),
           if (m.left == null)
-            Text(t.p3lFoodNoBudget)
+            Text(t.p3lFoodNoBudget, key: const ValueKey('food-month-nobudget'))
           else if (over)
             Text(ld(context, t.p3lFoodOver(fmtTaka(-m.left!))),
+                key: const ValueKey('food-month-over'),
                 style: TextStyle(color: s.error, fontWeight: FontWeight.w700))
           else
-            Text(ld(context, t.p3lFoodLeft(fmtTaka(m.left!), fmtTaka(_budget!)))),
+            Text(ld(context, t.p3lFoodLeft(fmtTaka(m.left!), fmtTaka(_budget!))),
+                key: const ValueKey('food-month-left')),
           for (final e in m.byProvider)
             Text(ld(context, '${foodProviderLabel(t, e.key)}: ${fmtTaka(e.value)}'),
                 style: TextStyle(color: s.onSurfaceVariant)),
@@ -191,12 +193,13 @@ class _FoodLogScreenState extends State<FoodLogScreen> {
         addLabel: t.p3lFoodAdd,
         formTitle: t.p3lFoodEdit,
         deleteBody: t.p3lFoodDelete,
+        headerWhenEmpty: true, // set the month's budget before the first order
         header: (context, rows) => Padding(
           padding: const EdgeInsets.only(bottom: Gap.sm),
           child: _summary(context, rows),
         ),
         fields: [
-          LifeField('date', t.p3lLegDate, kind: LifeFieldKind.date, required: true),
+          LifeField('date', t.p3lLegDate, kind: LifeFieldKind.date, required: true, todayDefault: true),
           LifeField('provider', t.p3lFoodFrom, kind: LifeFieldKind.choice, options: [
             for (final k in kFoodProviders) (k, foodProviderLabel(t, k)),
           ]),

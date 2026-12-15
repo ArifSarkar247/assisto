@@ -1419,8 +1419,8 @@
   },
   "rideFoodTitle": "Ride & food",
   "rideFoodDeepLinkNote": "We open the provider's own app — we never show fake prices or info.",
-  "rideFoodDestLabel": "Destination or food",
-  "rideFoodDestHelper": "Enter a destination for a ride, or a restaurant/food to order.",
+  "rideFoodDestLabel": "Where to? (destination)",
+  "rideFoodDestHelper": "Type where you are going — it is copied, so you can paste it in the ride app.",
   "rideFoodRideSection": "Ride",
   "rideFoodFoodSection": "Food",
   "rideFoodOpen": "Open",
@@ -41354,6 +41354,7 @@
   },
   "p3lOfflineCopy": "No internet — showing the copy saved on this phone. Changes need internet.",
   "p3lOfflineNoSave": "No internet — this change was not saved. Try again when you are online.",
+  "p3lUnsentKept": "Nothing you typed is lost — tap Retry when you are online.",
   "p3lPickFromCircle": "Pick from My Circle",
   "p3lRequired": "Please fill in: {field}",
   "@p3lRequired": {

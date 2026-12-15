@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart' show LaunchMode;
 
 import '../../l10n/app_localizations.dart';
 import '../../services/action_feedback.dart' show openForUser;
-import '../../services/error_kind.dart' show honestFailText;
+import '../../services/error_kind.dart' show FailKind, failKindOf, honestFailText;
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
@@ -104,12 +104,16 @@ class LifeField {
   final bool required;
   final List<(String, String)> options; // (value, label) for choice
   final bool circlePick; // show "Pick from My Circle" (fills this + 'phone')
+  /// date fields: a NEW row starts on today (a diary entry is almost always
+  /// today — no date picker needed for the common case)
+  final bool todayDefault;
   const LifeField(this.key, this.label,
       {this.kind = LifeFieldKind.text,
       this.maxLength = 80,
       this.required = false,
       this.options = const [],
-      this.circlePick = false});
+      this.circlePick = false,
+      this.todayDefault = false});
 }
 
 /// Generic form sheet. Returns the row body (money as poisha, dates ISO,
@@ -153,7 +157,12 @@ class _LifeFormState extends State<_LifeForm> {
         case LifeFieldKind.date:
         case LifeFieldKind.time:
         case LifeFieldKind.choice:
-          _v[f.key] = e[f.key] ?? (f.kind == LifeFieldKind.choice && f.options.isNotEmpty ? f.options.first.$1 : null);
+          _v[f.key] = e[f.key] ??
+              (f.kind == LifeFieldKind.choice && f.options.isNotEmpty
+                  ? f.options.first.$1
+                  : (f.kind == LifeFieldKind.date && f.todayDefault && widget.existing == null
+                      ? isoDate(DateTime.now())
+                      : null));
         case LifeFieldKind.toggle:
           _v[f.key] = e[f.key] == true;
         default:
@@ -382,6 +391,9 @@ class LifeCollectionView extends StatefulWidget {
   final LifeItemBuilder item;
   final Widget Function(BuildContext, List<Map<String, dynamic>>)? header;
   final List<Map<String, dynamic>> Function(List<Map<String, dynamic>>)? sort;
+  /// show [header] above the empty state too (e.g. the food diary's budget:
+  /// a person sets the month's budget before the first order)
+  final bool headerWhenEmpty;
   const LifeCollectionView({
     super.key,
     required this.path,
@@ -398,6 +410,7 @@ class LifeCollectionView extends StatefulWidget {
     required this.item,
     this.header,
     this.sort,
+    this.headerWhenEmpty = false,
   });
   @override
   State<LifeCollectionView> createState() => _LifeCollectionViewState();
@@ -407,6 +420,8 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
   List<Map<String, dynamic>> _rows = [];
   bool _loading = true, _offline = false;
   Object? _error;
+  ({Map<String, dynamic> body, Object? id, String why})? _unsent;
+  bool _sending = false;
 
   @override
   void initState() {
@@ -434,15 +449,24 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _edit([Map<String, dynamic>? existing]) async {
-    final t = AppLocalizations.of(context);
     final body = await showLifeForm(context,
         title: existing == null ? widget.addLabel : widget.formTitle,
         fields: widget.fields,
         existing: existing);
     if (body == null || !mounted) return;
+    await _send(body, existing?['id']);
+  }
+
+  /// e2e-17-43: one save attempt. A failure says WHY (no internet / our
+  /// server / refused) — it said a bare "Couldn't save" whenever the list had
+  /// loaded online and the net dropped after — and offers Retry with the SAME
+  /// values, so nothing typed is lost.
+  Future<void> _send(Map<String, dynamic> body, Object? id) async {
+    if (_sending) return; // a double tap on Retry never saves twice
+    _sending = true;
+    final t = AppLocalizations.of(context);
     final api = context.read<AppState>().api;
     try {
-      final id = existing?['id'];
       if (id is int) {
         await api.updateItem(widget.path, id, body);
       } else {
@@ -450,10 +474,57 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
       }
       await _load();
       if (mounted) _toast(t.p3lSaved);
-    } catch (_) {
-      if (mounted) _toast(_offline ? t.p3lOfflineNoSave : t.saveFailed);
+      if (mounted) setState(() => _unsent = null);
+    } catch (e) {
+      if (!mounted) return;
+      final why = _failText(t, e);
+      setState(() => _unsent = (body: body, id: id, why: why));
+      _toast(why);
+    } finally {
+      _sending = false;
     }
   }
+
+  /// The entry that could not be saved stays on screen until it is sent or
+  /// the person drops it.
+  Widget _unsentCard(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final s = Theme.of(context).colorScheme;
+    final u = _unsent!;
+    return Card(
+      key: const ValueKey('life-unsent'),
+      color: s.errorContainer,
+      margin: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, 0),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.sm, Gap.xs),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(u.why, style: AType.titleSmall.copyWith(color: s.onErrorContainer, fontWeight: FontWeight.w600)),
+          const SizedBox(height: Gap.xs),
+          Text(t.p3lUnsentKept, style: AType.bodyMedium.copyWith(color: s.onErrorContainer)),
+          Wrap(alignment: WrapAlignment.end, spacing: Gap.xs, children: [
+            TextButton(
+              key: const ValueKey('life-unsent-drop'),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: s.onErrorContainer),
+              onPressed: () => setState(() => _unsent = null),
+              child: Text(t.cancel),
+            ),
+            FilledButton.tonal(
+              key: const ValueKey('life-save-retry'),
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => _send(u.body, u.id),
+              child: Text(t.retry),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+
+  String _failText(AppLocalizations t, Object e) => switch (failKindOf(e)) {
+        FailKind.network => t.p3lOfflineNoSave,
+        FailKind.server => t.m3ErrServer,
+        FailKind.refused => _offline ? t.p3lOfflineNoSave : t.saveFailed,
+      };
 
   Future<void> _delete(Map<String, dynamic> row) async {
     final t = AppLocalizations.of(context);
@@ -479,8 +550,8 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
       final id = row['id'];
       if (id is int) await context.read<AppState>().api.deleteItem(widget.path, id);
       await _load();
-    } catch (_) {
-      if (mounted) _toast(_offline ? t.p3lOfflineNoSave : t.saveFailed);
+    } catch (e) {
+      if (mounted) _toast(_failText(t, e));
     }
   }
 
@@ -507,10 +578,13 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
     if (_rows.isEmpty) {
       return Column(children: [
         if (_offline) const LifeOfflineBanner(),
+        if (_unsent != null) _unsentCard(context),
         Expanded(
           child: ListView(
             padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
             children: [
+              if (widget.headerWhenEmpty && widget.header != null)
+                widget.header!(context, _rows),
               const SizedBox(height: Gap.lg),
               Icon(widget.emptyIcon, size: 56, color: s.primary),
               const SizedBox(height: Gap.md),
@@ -538,6 +612,7 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
     }
     return Column(children: [
       if (_offline) const LifeOfflineBanner(),
+      if (_unsent != null) _unsentCard(context),
       Expanded(
         child: RefreshIndicator(
           onRefresh: _load,

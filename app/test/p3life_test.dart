@@ -23,6 +23,8 @@ class _Api extends ApiClient {
   final Map<String, List<Map<String, dynamic>>> rows = {};
   final created = <String, Map<String, dynamic>>{};
   final posts = <String>[];
+  int failCreates = 0; // e2e-17-43: the next N creates fail like a dropped net
+  int createCalls = 0;
 
   @override
   Future<List<Map<String, dynamic>>> listItems(String path) async =>
@@ -30,6 +32,11 @@ class _Api extends ApiClient {
 
   @override
   Future<Map<String, dynamic>> createItem(String path, Map<String, dynamic> body) async {
+    createCalls++;
+    if (failCreates > 0) {
+      failCreates--;
+      throw ApiException('network down');
+    }
     created[path] = body;
     final r = {...body, 'id': 100 + (rows[path]?.length ?? 0)};
     rows.putIfAbsent(path, () => []).add(r);
@@ -257,6 +264,45 @@ void main() {
       await tester.pumpAndSettle();
       final t = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text(t.p3lFoodLeft('৳2,550', '৳3,000')), findsOneWidget);
+    });
+
+    testWidgets('food diary (e2e-17-43): budget before the first order; a new order starts today',
+        (tester) async {
+      final api = _Api();
+      await tester.pumpWidget(_app(api, const FoodLogScreen()));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('food-budget')), findsOneWidget);
+      expect(find.byKey(const ValueKey('food-month-nobudget')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('life-empty-add')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('life-field-amount')), '250');
+      await tester.tap(find.byKey(const ValueKey('life-form-save')));
+      await tester.pumpAndSettle();
+      expect(api.created['food/orders']?['date'], isoDate(DateTime.now()));
+      expect(api.created['food/orders']?['amount'], 25000);
+    });
+
+    testWidgets('save fails (no internet): reason + the entry kept; Retry saves it once',
+        (tester) async {
+      final api = _Api()..failCreates = 1;
+      await tester.pumpWidget(_app(api, const FoodLogScreen()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('life-empty-add')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('life-field-amount')), '99');
+      await tester.tap(find.byKey(const ValueKey('life-form-save')));
+      await tester.pumpAndSettle();
+      final t = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.byKey(const ValueKey('life-unsent')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('life-unsent')),
+          matching: find.text(t.p3lOfflineNoSave)), findsOneWidget);
+      expect(api.rows['food/orders'], isNull);
+      await tester.tap(find.byKey(const ValueKey('life-save-retry')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('life-unsent')), findsNothing);
+      expect(api.rows['food/orders']!.length, 1);
+      expect(api.rows['food/orders']!.single['amount'], 9900);
+      expect(api.createCalls, 2);
     });
 
     testWidgets('invitation card renders every design at 200% text', (tester) async {

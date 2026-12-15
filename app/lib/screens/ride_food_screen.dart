@@ -39,6 +39,9 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
 
   bool _loading = true;
   String? _error; // shown in RideError when a launch could not be handed off
+  // e2e-17-43: the open that failed — "Retry" runs it again (it only hid the
+  // error line before, so the button promised a retry that never happened)
+  Future<void> Function()? _lastOpen;
 
   List<SavedPlace> _places = const [];
   List<String> _trips = const [];
@@ -90,6 +93,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
 
   // ---- actions -----------------------------------------------------------
   Future<void> _openRide(RideProvider p) async {
+    _lastOpen = () => _openRide(p);
     final drop = _dest.text.trim();
     // lifebar: Pathao's link cannot carry a destination and Uber only gets a
     // name, so the typed place is copied — paste it in their app.
@@ -115,6 +119,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
   }
 
   Future<void> _openFood(RideProvider p) async {
+    _lastOpen = () => _openFood(p);
     final q = _food.text.trim();
     final ok = await RideDeepLink.open(RideDeepLink.urlFor(p, drop: q));
     if (!mounted) return;
@@ -175,13 +180,21 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           const RideShareMyRideCard(),
           if (_error != null) ...[
             const SizedBox(height: Gap.sm),
-            RideError(message: _error!, onRetry: () => setState(() => _error = null)),
+            RideError(
+                key: const ValueKey('ride-error'),
+                message: _error!,
+                onRetry: () {
+                  final again = _lastOpen;
+                  setState(() => _error = null);
+                  if (again != null) again();
+                }),
           ],
           const SizedBox(height: Gap.md),
 
           // ======================= RIDE =======================
           RideSectionHeader(icon: Icons.local_taxi_rounded, label: t.rideFoodRideSection),
           TextField(
+            key: const ValueKey('ride-dest'),
             controller: _dest,
             textInputAction: TextInputAction.done,
             decoration: InputDecoration(
@@ -195,6 +208,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           // save current destination as home/work/custom
           Wrap(spacing: Gap.xs, children: [
             ActionChip(
+              key: const ValueKey('ride-save-home'),
               avatar: const Icon(Icons.home_rounded, size: 18),
               label: Text(t.rideFoodSaveAsHome),
               onPressed: () => _saveDest(SavedPlace.home),
@@ -261,6 +275,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           else
             for (final p in RideDeepLink.rideProviders)
               RideProviderTile(
+                key: ValueKey('ride-provider-${p.id}'),
                 provider: p,
                 install: _install[p.id] ?? InstallState.unknown,
                 onOpen: () => _openRide(p),
@@ -273,6 +288,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           const FoodLogCard(), // p3life: the user's own order diary + budget
           const SizedBox(height: Gap.sm),
           TextField(
+            key: const ValueKey('ride-food-q'),
             controller: _food,
             textInputAction: TextInputAction.done,
             decoration: InputDecoration(
@@ -286,6 +302,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           Align(
             alignment: Alignment.centerLeft,
             child: ActionChip(
+              key: const ValueKey('ride-save-craving'),
               avatar: const Icon(Icons.favorite_border_rounded, size: 18),
               label: Text(t.rideFoodSaveCraving),
               onPressed: _saveCraving,
@@ -320,6 +337,7 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
           else
             for (final p in RideDeepLink.foodProviders)
               RideProviderTile(
+                key: ValueKey('ride-provider-${p.id}'),
                 provider: p,
                 install: _install[p.id] ?? InstallState.unknown,
                 onOpen: () => _openFood(p),
