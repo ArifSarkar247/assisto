@@ -311,8 +311,13 @@ class PsJob {
     this.flags = const {},
     this.queuePosition = 0,
     this.faceLock,
+    this.message = '',
   });
   final int id;
+
+  /// e2e-22-37: the server's honest line for a job that did not finish
+  /// (failed -> "no credits were used"; funded again -> "try again free").
+  final String message;
   final String feature;
   final String status;
   final String funding;
@@ -349,6 +354,7 @@ class PsJob {
         flags: ((j['flags'] as Map?) ?? const {}).cast<String, dynamic>(),
         queuePosition: _i(j['queue_position']),
         faceLock: FaceLockInfo.fromJson(j['face_lock']),
+        message: _s(j['message']),
       );
 }
 

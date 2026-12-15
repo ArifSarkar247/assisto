@@ -30,6 +30,12 @@ if d["failed_critical"]:
 print("extra seed OK")
 PY2
 fi
+# e2e-22-37: the Photo Studio worker process, like production (assisto-photo-worker)
+if [ "${PHOTO_WORKER:-}" = "1" ]; then
+  nohup python manage.py photo_worker $S --idle 0.5 > "$REALITY_OUT/photo_worker.log" 2>&1 &
+  echo $! > "$REALITY_OUT/photo_worker.pid"
+  echo "photo worker started"
+fi
 nohup python manage.py runserver 0.0.0.0:8700 --noreload $S > "$REALITY_OUT/django.log" 2>&1 &
 echo $! > "$REALITY_OUT/django.pid"
 for i in $(seq 1 60); do

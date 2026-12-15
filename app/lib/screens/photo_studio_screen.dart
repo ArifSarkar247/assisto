@@ -220,6 +220,7 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
         PsNotice.editFailed => t.psbEditFailed,
         PsNotice.savedGallery => t.psbSavedGallery,
         PsNotice.idTooBig => t.psbIdTooBig,
+        PsNotice.offline => t.psOffline,
         PsNotice.refused || PsNotice.none => '',
       };
 

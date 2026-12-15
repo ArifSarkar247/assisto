@@ -15504,6 +15504,7 @@
   "psShared": "Shared.",
   "psOpened": "Opened in another app.",
   "psFailed": "Something went wrong — please try again.",
+  "psOffline": "No internet connection — check it and try again.",
   "psInsufficient": "Not enough credits.",
   "psNeedPhoto": "Choose a photo and make an edit first.",
   "psNeedPrompt": "Type or say what to change, or tick an option.",

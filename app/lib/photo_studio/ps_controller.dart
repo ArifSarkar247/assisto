@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:io' show SocketException;
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http show ClientException;
 import 'package:image_picker/image_picker.dart';
 
 import '../ads/ad_placements.dart' show AdExit, AdExitPlacement;
+import '../api.dart' show ApiException;
 import '../perf/low_ram.dart' show LowRamTuning;
 import 'ps_ads.dart';
 import 'ps_backend.dart';
@@ -162,6 +165,15 @@ class PsDeps {
 
 enum PsPhase { loading, entryAd, open, error }
 
+/// e2e-22-37: the request got NO answer (no internet / server unreachable)
+/// — only then the studio says "no internet"; every other error keeps the
+/// honest "something went wrong".
+bool psIsOffline(Object e) =>
+    e is SocketException ||
+    e is TimeoutException ||
+    e is http.ClientException ||
+    (e is ApiException && (e.status ?? 0) == 0);
+
 /// Honest notices the screen renders (localised there).
 enum PsNotice {
   none,
@@ -235,11 +247,22 @@ enum PsNotice {
   /// photobar: the ID photo cannot be made small enough for the portal's
   /// KB limit (never a file the portal will reject).
   idTooBig,
+
+  /// e2e-22-37: the server could not be reached (no internet) — said
+  /// honestly instead of "something went wrong".
+  offline,
 }
 
 class PhotoStudioController extends ChangeNotifier {
-  PhotoStudioController(this.deps);
+  PhotoStudioController(this.deps) {
+    if (kDebugMode) debugLast = this;
+  }
   final PsDeps deps;
+
+  /// e2e-22-37: the emulator E2E flows read the open studio's state (busy,
+  /// versions, notice) — debug/test builds only, never in a release build.
+  @visibleForTesting
+  static PhotoStudioController? debugLast;
 
   PsPhase phase = PsPhase.loading;
   PsConfig config = const PsConfig();
@@ -1177,7 +1200,8 @@ class PhotoStudioController extends ChangeNotifier {
         if (waited != null && waited.waitingForBudget) return _say(PsNotice.queuedBudget);
         if (waited == null) return _say(PsNotice.stillWorking);
         job = waited;
-        if (job.status != 'done') return _say(PsNotice.failed, job.status);
+        // e2e-22-37: the server's honest line (it showed the raw word "failed")
+        if (job.status != 'done') return _say(PsNotice.failed, job.message);
       }
       final prev = job.previewUrl.isEmpty ? null : await deps.backend.download(job.previewUrl);
       if (prev == null) return _say(PsNotice.failed);
@@ -1215,7 +1239,8 @@ class PhotoStudioController extends ChangeNotifier {
       } catch (_) {}
     } catch (e) {
       _report(feature.isRestore ? 'server' : 'prompt', e);
-      _say(PsNotice.failed);
+      // e2e-22-37: no answer at all = the connection, said honestly
+      _say(psIsOffline(e) ? PsNotice.offline : PsNotice.failed);
     } finally {
       busy = false;
       progress = null;
@@ -1366,7 +1391,7 @@ class PhotoStudioController extends ChangeNotifier {
       _say(PsNotice.cancelled);
     } catch (e) {
       _report('export', e);
-      _say(PsNotice.failed);
+      _say(psIsOffline(e) ? PsNotice.offline : PsNotice.failed);
     } finally {
       busy = false;
       progress = null;
