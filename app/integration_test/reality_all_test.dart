@@ -72,6 +72,7 @@ import 'flows/wedding_rsvp_proof_flow.dart'; // e2e-42-44 (row 42)
 import 'flows/farmer_proof_flow.dart'; // e2e-42-44 (row 44)
 import 'flows/job_hunter_proof_flow.dart'; // e2e-27-34 (row 27)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
+import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'support/harness.dart';
 
 void main() {
@@ -120,6 +121,11 @@ void main() {
   if (on('sweep')) registerSweepFlow();
   // homefeed: Today facts (dated, outage honest, offline copy < 1 s) — opt-in group 'homefeed'
   if (only.split(',').contains('homefeed')) registerHomefeedFlows();
+  // circle-extras / e2e-48-50: channels, view-once, linked phones, key restore
+  // (rows 48 + 50) -> opt-in (reality.yml 'cx' / e2e.yml start+chanlink)
+  if (only.split(',').contains('cx') || only.split(',').contains('chanlink')) {
+    registerCircleExtrasFlows();
+  }
   // e2eproof: the 8 proof flows need settings_e2eproof's fakes -> opt-in only (e2e.yml)
   if (only.split(',').contains('e2e')) registerE2eProofFlows();
   // aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)
