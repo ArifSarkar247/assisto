@@ -7,6 +7,7 @@ import '../state.dart';
 import '../theme.dart';
 import 'jobs_store.dart';
 import 'jobs_card.dart';
+import 'jobs_apply_email.dart'; // e2e-27-34
 import 'package:assisto/widgets/app_sheet.dart';
 
 /// Full job detail — the advanced hub for one application: pipeline tracker
@@ -96,8 +97,15 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
       if (to == kStageApplied) {
         body['applied_at'] = DateTime.now().toUtc().toIso8601String();
       }
+      // e2e-27-34: the note typed here was never sent (lost); the server
+      // keeps it in the job's stage history
+      if (note.isNotEmpty) body['note'] = note;
       await context.read<AppState>().api.updateItem('jobs', id, body);
       _job['status'] = to;
+      _job['history'] = [
+        ..._history,
+        {'stage': to, 'date': DateTime.now().toIso8601String().substring(0, 10), if (note.isNotEmpty) 'note': note},
+      ];
       await widget.onChanged();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -107,6 +115,55 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(tr.jobsCouldNotUpdate)));
+      }
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  List<Map<String, dynamic>> get _history => [
+        for (final h in (_job['history'] as List? ?? const []))
+          if (h is Map) h.cast<String, dynamic>(),
+      ];
+
+  // --- e2e-27-34: apply by email (the user's own email app) ----------------
+  Future<void> _applyByEmail(AppLocalizations tr) async {
+    final id = (_job['id'] ?? 0) as int;
+    if (id <= 0) return;
+    final to = await JobsApplyEmail.show(context,
+        title: '${_job['title'] ?? ''}',
+        company: '${_job['company'] ?? ''}',
+        jd: '${_job['apply_email'] ?? ''} ${_job['jd'] ?? ''}',
+        coverLetter: '${_job['cover_letter'] ?? ''}');
+    if (to == null || !mounted) return;
+    final status = (_job['status'] ?? kStageMatched).toString();
+    final move = nextStages(status).contains(kStageApplied);
+    final note = tr.jh27ApplyNote(to);
+    setState(() => _busy = true);
+    try {
+      await context.read<AppState>().api.updateItem('jobs', id, {
+        'apply_email': to,
+        if (move) ...{
+          'status': kStageApplied,
+          'applied_at': DateTime.now().toUtc().toIso8601String(),
+          'note': note,
+        },
+      });
+      _job['apply_email'] = to;
+      if (move) {
+        _job['status'] = kStageApplied;
+        _job['history'] = [
+          ..._history,
+          {'stage': kStageApplied, 'date': DateTime.now().toIso8601String().substring(0, 10), 'note': note},
+        ];
+      }
+      await widget.onChanged();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(move ? tr.jh27ApplyMarked : tr.jh27ApplySaved)));
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.jobsCouldNotUpdate)));
       }
     }
     if (mounted) setState(() => _busy = false);
@@ -301,6 +358,34 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
               Text(tr.jobsNoFurtherStage, style: TextStyle(color: scheme.onSurfaceVariant)),
           ]),
         ],
+        if (widget.isServerJob) ...[
+          const SizedBox(height: Gap.md),
+          OutlinedButton.icon(
+            key: const ValueKey('jh-apply-email'),
+            onPressed: _busy ? null : () => _applyByEmail(tr),
+            icon: const Icon(Icons.forward_to_inbox_rounded),
+            label: Text(tr.jh27ApplyEmail),
+          ),
+          if (_history.isNotEmpty) ...[
+            const SizedBox(height: Gap.md),
+            Text(tr.jh27History, style: _h(scheme)),
+            for (final h in _history.reversed)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xs),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Icon(_stageIcon('${h['stage']}'), size: 18, color: scheme.primary),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(
+                    child: Text(
+                        [_stageLabel(tr, '${h['stage']}'), _localDate('${h['date'] ?? ''}'), '${h['note'] ?? ''}']
+                            .where((x) => x.isNotEmpty)
+                            .join(' · '),
+                        style: AType.bodySmall.copyWith(color: scheme.onSurface)),
+                  ),
+                ]),
+              ),
+          ],
+        ],
         const SizedBox(height: Gap.lg),
 
         // reminder
@@ -382,7 +467,19 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
   Map<String, dynamic>? _computeReminder(String status) {
     const afterDays = {kStageSaved: 3, kStageApplied: 7, kStageInterview: 2};
     if (!afterDays.containsKey(status)) return null;
-    final anchorStr = (_job['applied_at'] ?? _job['created_at'])?.toString();
+    // e2e-27-34: the date this stage was reached (stage history), not the
+    // day the job was added
+    String? stageDate;
+    for (final h in _history.reversed) {
+      if (h['stage'] == status) {
+        stageDate = '${h['date'] ?? ''}';
+        break;
+      }
+    }
+    final anchorStr = (stageDate != null && stageDate.isNotEmpty)
+        ? stageDate
+        : (status == kStageApplied ? _job['applied_at'] : null)?.toString() ??
+            _job['created_at']?.toString();
     final anchor = anchorStr != null ? DateTime.tryParse(anchorStr) : null;
     if (anchor == null) return null;
     final due = DateUtils.dateOnly(anchor).add(Duration(days: afterDays[status]!));
@@ -395,7 +492,7 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
     }[status]!;
     return {
       'overdue': !due.isAfter(today),
-      'due': '${due.year}-${due.month.toString().padLeft(2, '0')}-${due.day.toString().padLeft(2, '0')}',
+      'due': MaterialLocalizations.of(context).formatMediumDate(due), // e2e-27-34: locale digits
       'text': text,
     };
   }
@@ -433,6 +530,12 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
           Text(text, style: _h(scheme)),
         ]),
       );
+
+  /// e2e-27-34: "2026-12-15" -> a date in the phone's language and digits.
+  String _localDate(String iso) {
+    final d = DateTime.tryParse(iso);
+    return d == null ? iso : MaterialLocalizations.of(context).formatMediumDate(d);
+  }
 
   TextStyle _h(ColorScheme scheme) =>
       TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: scheme.onSurface);

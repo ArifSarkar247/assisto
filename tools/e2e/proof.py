@@ -80,6 +80,10 @@ BOARD = {
     "we3_budget_bangla_digits": [42], "we4_offline_and_bangla_200": [42],
     "fm1_ledger_livestock_bn": [44], "fm2_crop_photo_credits_no_dose": [44],
     "fm3_offline_help_retry_bn200": [44],
+    # e2e-27-34: Job Hunter + Unseen World (e2e.yml group=start+jobtravel)
+    "jh1_add_filter_tracker_bn": [27], "jh2_sources_search_track_deadline": [27],
+    "jh3_apply_email_offline_bn200": [27],
+    "uw1_find_save_share_bn": [34], "uw2_offline_directions_bn200": [34],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -151,6 +155,11 @@ def expected():
         files = ["app/integration_test/flows/wedding_rsvp_proof_flow.dart",
                  "app/integration_test/flows/farmer_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:we|fm)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "jobtravel" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-27-34: Job Hunter + Unseen World (e2e.yml group=start+jobtravel)
+        files = ["app/integration_test/flows/job_hunter_proof_flow.dart",
+                 "app/integration_test/flows/unseen_world_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:jh|uw)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

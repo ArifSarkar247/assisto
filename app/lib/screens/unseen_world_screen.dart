@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../ads/ad_placements.dart' show AdExit, AdExitPlacement;
 import '../state.dart';
 import '../theme.dart';
@@ -74,11 +75,20 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
     super.dispose();
   }
 
+  /// e2e-27-34: the curated list is bundled, so it shows as soon as the
+  /// wishlist is read. Before, the screen waited for the server AND a GPS fix
+  /// (no network / no GPS fix = a long skeleton) and asked for the location
+  /// permission on every open. Now the source line and "near me" fill in
+  /// afterwards, and the permission is asked only from the banner's Enable.
   Future<void> _init() async {
     await _loadSaved();
-    await _loadAttribution();
-    await _locate();
     if (mounted) setState(() => _loading = false);
+    _loadAttribution().then((_) {
+      if (mounted) setState(() {});
+    });
+    _locate(ask: false).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   Future<void> _loadSaved() async {
@@ -98,11 +108,11 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
     }
   }
 
-  Future<void> _locate() async {
+  Future<void> _locate({bool ask = true}) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) throw 'off';
       var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) {
+      if (perm == LocationPermission.denied && ask) {
         if (mounted && !await showPermissionReason(context, PermKind.location)) {
           throw 'perm';
         }
@@ -112,7 +122,9 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
           perm == LocationPermission.deniedForever) {
         throw 'perm';
       }
-      _pos = await Geolocator.getCurrentPosition();
+      // a recent fix first (instant), then a fresh one with a time limit
+      _pos = await Geolocator.getLastKnownPosition() ??
+          await Geolocator.getCurrentPosition().timeout(const Duration(seconds: 15));
       _permNeeded = false;
     } catch (_) {
       _permNeeded = true; // honest: curated list still works without location
@@ -212,7 +224,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
       tx.name,
       '${t.unseenBestSeason}: ${tx.best}',
       '${t.unseenHowToGet}: ${tx.how}',
-      '${t.unseenApproxCost}: ${t.unseenCostRange(toLocalDigits('${d.approxCostLow}', bn), toLocalDigits('${d.approxCostHigh}', bn))}',
+      '${t.unseenApproxCost}: ${t.unseenCostRange(uwMoney(d.approxCostLow, bn), uwMoney(d.approxCostHigh, bn))}',
       '${t.unseenSource}: ${d.source.label}',
       d.mapsUrl,
       '— Assisto',
@@ -229,11 +241,22 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
     }
   }
 
+  /// e2e-27-34: "Directions" opens the map app at the place (before, it only
+  /// copied a link and said "Copied"). No map app -> the link is copied and
+  /// the user is told so.
   Future<void> _openDirections(Destination d) async {
+    final t = AppLocalizations.of(context);
+    var ok = false;
+    try {
+      ok = await launchUrl(Uri.parse(d.directionsUrl), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      ok = false; // reported below: the link is copied and the user is told
+    }
+    if (ok) return;
     await Clipboard.setData(ClipboardData(text: d.directionsUrl));
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).copied)));
+          .showSnackBar(SnackBar(content: Text(t.uw34DirectionsCopied)));
     }
   }
 
@@ -436,7 +459,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
             overflow: TextOverflow.ellipsis,
             style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
         subtitle: Text(
-            '${t.unseenTripDays(toLocalDigits('${trip.days}', bnUi))}  •  ${t.unseenApproxCost}: ${t.unseenCostRange(toLocalDigits('$lo', bnUi), toLocalDigits('$hi', bnUi))}',
+            '${t.unseenTripDays(toLocalDigits('${trip.days}', bnUi))}  •  ${t.unseenApproxCost}: ${t.unseenCostRange(uwMoney(lo, bnUi), uwMoney(hi, bnUi))}',
             style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
         childrenPadding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.md, Gap.sm),
         children: [

@@ -1,5 +1,6 @@
 import '../l10n/app_localizations.dart';
 import 'unseen_data.dart';
+import 'local_digits.dart';
 
 /// lifebar: the curated destinations' prose in the app language. The data
 /// file keeps romanized English (DATA); a Bangla UI used to show that English
@@ -50,3 +51,15 @@ UwText? _bn(AppLocalizations t, String id) {
 
 /// Every curated id has a Bangla text (checked by test/lifebar_daily_test).
 const kUwTranslatedIds = ['nijhum-dwip', 'jaflong', 'ratargul', 'nafakhum', 'sajek', 'kuakata', 'paharpur', 'mahasthangarh', 'srimangal', 'sundarbans', 'mainamati', 'bisnakandi'];
+
+/// e2e-27-34: a taka amount with thousands separators in the app's digits
+/// (4,000 / the Bangla-digit form) — the cards showed "4000".
+String uwMoney(int v, bool bn) {
+  final s = v.abs().toString();
+  final b = StringBuffer(v < 0 ? '-' : '');
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
+    b.write(s[i]);
+  }
+  return toLocalDigits(b.toString(), bn);
+}

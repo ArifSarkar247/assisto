@@ -46,8 +46,7 @@ class UnseenCard extends StatelessWidget {
     final meta = catMeta(dest.cat);
     final bn = Localizations.localeOf(context).languageCode == 'bn';
     final tx = uwText(t, dest, bn); // lifebar: Bangla prose in a Bangla UI
-    final cost = t.unseenCostRange(toLocalDigits(_bdt(dest.approxCostLow), bn),
-        toLocalDigits(_bdt(dest.approxCostHigh), bn));
+    final cost = t.unseenCostRange(uwMoney(dest.approxCostLow, bn), uwMoney(dest.approxCostHigh, bn));
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -176,6 +175,5 @@ class UnseenCard extends StatelessWidget {
 
   // Bangla/Latin digits are locale-rendered by the framework via String; here
   // we only format numbers (no Bangla literals).
-  static String _bdt(int v) => v.toString();
   static String _km(double m) => (m / 1000).toStringAsFixed(1);
 }

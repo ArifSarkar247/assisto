@@ -429,6 +429,38 @@ class _FakeMailSender:
         return True, "ok", "250", "250 2.0.0 OK (CI capture)"
 
 
+# e2e-27-34: Job Hunter company job boards (Greenhouse / Lever public job
+# board APIs). The real server code (source validation, parsing, per-source
+# honest report, matching, caching) runs; only the HTTP hop to the board is
+# faked. Board "acme-ci" has 3 openings; board "down-ci" is down (503); any
+# other board is "not found" (404). No real job board is ever called in CI.
+_GH_ACME = {"jobs": [
+    {"title": "Junior Accountant (CI)", "absolute_url": "https://boards.greenhouse.io/acme-ci/jobs/101",
+     "location": {"name": "Dhaka"}, "updated_at": "2026-12-01T09:00:00Z"},
+    {"title": "Senior Accountant (CI)", "absolute_url": "https://boards.greenhouse.io/acme-ci/jobs/102",
+     "location": {"name": "Chattogram"}, "updated_at": "2026-12-02T09:00:00Z"},
+    {"title": "Delivery Driver (CI)", "absolute_url": "https://boards.greenhouse.io/acme-ci/jobs/103",
+     "location": {"name": "Dhaka"}, "updated_at": "2026-12-03T09:00:00Z"},
+]}
+_BOARD_HOSTS = ("boards-api.greenhouse.io", "api.lever.co")
+
+
+def _wrap_safe_fetch(real):
+    def fake_safe_fetch(url, *a, **kw):
+        from urllib.parse import urlparse
+        u = urlparse(url)
+        if u.hostname not in _BOARD_HOSTS:
+            return real(url, *a, **kw)
+        board = "acme-ci" if "/acme-ci" in u.path else ("down-ci" if "/down-ci" in u.path else "")
+        status = 200 if board == "acme-ci" and u.hostname.startswith("boards-api") else (
+            503 if board == "down-ci" else 404)
+        record("jobboard", host=u.hostname, board=board or u.path[-40:], status=status)
+        body = json.dumps(_GH_ACME).encode() if status == 200 else b"{}"
+        return {"final_url": url, "status": status, "ctype": "application/json",
+                "body": body, "hops": []}
+    return fake_safe_fetch
+
+
 # ------------------------------------------------------------------ install
 def install():
     from core import ai, maps_cost, otp, push, sms_gateway, sms_service, vision_providers
@@ -473,6 +505,8 @@ def install():
         # "Sign in with an email code" (with SMS on it offers SMS instead)
         otp.sms_available = lambda: False
     # plans-credits: the fake payment gateway (OFF until a flow turns it on)
+    from core import link_preview
+    link_preview.safe_fetch = _wrap_safe_fetch(link_preview.safe_fetch)   # e2e-27-34
     from . import fake_gateway
     fake_gateway.install()
     # camflows: the fake vendor clouds (CCTV brand-cloud E2E only)

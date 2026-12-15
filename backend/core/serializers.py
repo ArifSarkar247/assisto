@@ -647,14 +647,126 @@ class NomineeSerializer(serializers.ModelSerializer):
         return nlogic.grace_remaining_seconds(_nominee_row(obj))
 
 
+# e2e-27-34: the Job Hunter tracker stages (core.logic.job_hunter) — the
+# model's old `choices` (matched/drafted/applied/followup/replied/closed) made
+# every move except "applied" a 400, so the app's tracker could not move a job
+# to saved / interview / offer / rejected / withdrawn. The column is a plain
+# varchar(12): the serializer validates instead (no migration).
+JOB_STAGES = ["matched", "saved", "applied", "interview", "offer", "rejected", "withdrawn"]
+JOB_LEGACY_STAGES = ["drafted", "followup", "replied", "closed"]
+# e2e-27-34: the add-job form's filter fields + the stage history (with the
+# user's note) were silently dropped (no model fields). They live in one
+# generic row per job (PaCollectionItem "jobs/meta"), no migration.
+JOB_META_COLLECTION = "jobs/meta"
+JOB_EXTRA_TEXT = {"category": 24, "job_type": 24, "experience": 16, "location": 80,
+                  "apply_email": 120, "apply_note": 300}
+
+
+def job_meta_map(user):
+    from .models import PaCollectionItem
+    out = {}
+    for it in PaCollectionItem.objects.filter(user=user, collection=JOB_META_COLLECTION):
+        d = it.data or {}
+        if isinstance(d.get("job_id"), int):
+            out[d["job_id"]] = (it, d)
+    return out
+
+
 class JobApplicationSerializer(serializers.ModelSerializer):
+    status = serializers.ChoiceField(choices=JOB_STAGES + JOB_LEGACY_STAGES, required=False)
+    category = serializers.CharField(required=False, allow_blank=True, max_length=24, write_only=True)
+    job_type = serializers.CharField(required=False, allow_blank=True, max_length=24, write_only=True)
+    experience = serializers.CharField(required=False, allow_blank=True, max_length=16, write_only=True)
+    location = serializers.CharField(required=False, allow_blank=True, max_length=80, write_only=True)
+    salary = serializers.IntegerField(required=False, allow_null=True, min_value=0,
+                                      max_value=100_000_000, write_only=True)
+    apply_email = serializers.EmailField(required=False, allow_blank=True, max_length=120,
+                                         write_only=True)
+    note = serializers.CharField(required=False, allow_blank=True, max_length=300, write_only=True)
+
     class Meta:
         from .models import JobApplication
         model = JobApplication
         fields = ["id", "title", "company", "source", "jd", "match_score",
                   "match_reason", "cv_text", "cover_letter", "status",
-                  "applied_at", "followup_at", "created_at"]
+                  "applied_at", "followup_at", "created_at",
+                  "category", "job_type", "experience", "location", "salary",
+                  "apply_email", "note"]
         read_only_fields = ["id", "match_score", "match_reason", "created_at"]
+
+    _META_KEYS = ("category", "job_type", "experience", "location", "salary", "apply_email")
+
+    def validate(self, attrs):
+        from .logic import job_hunter as JH
+        to = attrs.get("status")
+        if self.instance is not None and to and to != self.instance.status:
+            frm = self.instance.status
+            frm = "matched" if frm in JOB_LEGACY_STAGES else frm
+            if frm != to and not JH.can_transition(frm, to):
+                lang = req_lang(self.context["request"]) if self.context.get("request") else "bn"
+                raise serializers.ValidationError({"status": pick(
+                    lang, "এই ধাপে সরাসরি যাওয়া যায় না।", "This stage cannot be reached from here.")})
+        return attrs
+
+    def _pop_meta(self, validated):
+        meta = {k: validated.pop(k) for k in self._META_KEYS if k in validated}
+        return meta, validated.pop("note", None)
+
+    def _save_meta(self, obj, meta, note, stage_changed):
+        from django.utils import timezone
+        from .models import PaCollectionItem
+        if not meta and not stage_changed:
+            return
+        row = (self.context.get("_job_meta") or {}).get(obj.id) or job_meta_map(obj.user).get(obj.id)
+        it, data = row if row else (None, {"job_id": obj.id})
+        data = dict(data)
+        for k, v in meta.items():
+            if v in (None, ""):
+                data.pop(k, None)
+            else:
+                data[k] = v
+        if stage_changed:
+            hist = list(data.get("history") or [])[-29:]
+            e = {"stage": obj.status, "date": timezone.localdate().isoformat()}
+            if (note or "").strip():
+                e["note"] = note.strip()[:300]
+            hist.append(e)
+            data["history"] = hist
+        if it is None:
+            PaCollectionItem.objects.create(user=obj.user, collection=JOB_META_COLLECTION, data=data)
+        else:
+            it.data = data
+            it.save(update_fields=["data", "updated_at"])
+
+    def create(self, validated):
+        meta, note = self._pop_meta(validated)
+        obj = super().create(validated)
+        self._save_meta(obj, meta, note, False)
+        return obj
+
+    def update(self, instance, validated):
+        meta, note = self._pop_meta(validated)
+        before = instance.status
+        if validated.get("status") == "applied" and before != "applied" and not validated.get("applied_at"):
+            from django.utils import timezone
+            validated["applied_at"] = timezone.now()
+        obj = super().update(instance, validated)
+        self._save_meta(obj, meta, note, obj.status != before)
+        return obj
+
+    def to_representation(self, obj):
+        out = super().to_representation(obj)
+        if out.get("status") in JOB_LEGACY_STAGES:
+            out["status"] = "matched"     # old rows (e.g. "drafted") stay on the tracker
+        cache = self.context.setdefault("_job_meta", None)
+        if cache is None and getattr(obj, "user_id", None):
+            cache = self.context["_job_meta"] = job_meta_map(obj.user)
+        _, data = (cache or {}).get(obj.id, (None, {}))
+        for k in self._META_KEYS:
+            if data.get(k) not in (None, ""):
+                out[k] = data[k]
+        out["history"] = list(data.get("history") or [])
+        return out
 
 
 # ---------------- family (feature 12/15) ----------------
