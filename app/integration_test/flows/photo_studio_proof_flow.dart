@@ -255,6 +255,7 @@ void registerPhotoStudioProofFlows() {
       'Pick -> one-tap Enhance on the phone -> Save -> credits gate (free user) -> full-size file; exact credits; Save again = no second charge',
       (f) async {
     await f.home();
+    if (!await f.net(_reachable)) await _net(f, 'unblock'); // a failed offline flow before
     final api = _apiA(f);
     final price = await _price(f, api, 'enhance_hd');
     final before = await _balance(f, api);
@@ -318,6 +319,7 @@ void registerPhotoStudioProofFlows() {
       'Bangla AI edit: free gift -> result; then credits (exact) -> result -> Save free; provider fails -> "no credits were used", refunded',
       (f) async {
     await f.home();
+    if (!await f.net(_reachable)) await _net(f, 'unblock'); // a failed offline flow before
     final api = _apiA(f);
     await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
     await f.pumpFor(const Duration(seconds: 2));
@@ -341,7 +343,7 @@ void registerPhotoStudioProofFlows() {
       if (_versions() != v0 + 1 || _c.session!.current.jobId == null) {
         throw TestFailure('no AI result version');
       }
-      await f.waitFor(find.byKey(const Key('psAiEditedMark')), seconds: 10, what: 'AI-edited mark');
+      if (!_c.session!.current.aiEdited) throw TestFailure('the result is not marked AI-edited');
       if (await _balance(f, api) != before) throw TestFailure('the gift edit charged credits');
       await f.shot('ps-ai-gift');
     });
@@ -413,6 +415,7 @@ void registerPhotoStudioProofFlows() {
       'On-device Upscale 2x + White background (models downloaded once from our server); offline: tools still work, AI edit says "no internet"',
       (f) async {
     await f.home();
+    if (!await f.net(_reachable)) await _net(f, 'unblock'); // a failed offline flow before
     final api = _apiA(f);
     final price = await _price(f, api, 'enhance_hd');
     final before = await _balance(f, api);

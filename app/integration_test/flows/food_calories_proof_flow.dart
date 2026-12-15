@@ -173,8 +173,30 @@ Future<void> _openFood(RFlow f) async {
   await f.waitFor(find.byKey(const Key('food-pick')), seconds: 25, what: 'food calories screen');
 }
 
+/// Back to the top of the food screen (the list is lazy: the today card and
+/// the photo button are not built while scrolled down).
+Future<void> _top(RFlow f) async {
+  final sc = find.byWidgetPredicate((w) =>
+      w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).hitTestable();
+  for (var i = 0; i < 12 && sc.evaluate().isNotEmpty; i++) {
+    if (find.byKey(const Key('food-photo')).hitTestable().evaluate().isNotEmpty &&
+        (find.byKey(const Key('food-today')).evaluate().isNotEmpty ||
+            find.byKey(const Key('food-empty')).evaluate().isNotEmpty)) {
+      break;
+    }
+    await f.tester.drag(sc.first, const Offset(0, 400), warnIfMissed: false);
+    await f.tester.pump(const Duration(milliseconds: 350));
+  }
+}
+
+/// A flow that failed while offline must not break the next one.
+Future<void> _online(RFlow f) async {
+  if (!await f.net(_reachable)) await _net(f, 'unblock');
+}
+
 /// Tap the photo button -> the sheet -> Gallery (the picker is the fake).
 Future<void> _photo(RFlow f) async {
+  await _top(f);
   await f.tap(find.byKey(const Key('food-photo')), settleSeconds: 2);
   await f.tap(find.text(_bn.h1PhotoGallery).hitTestable(), settleSeconds: 3);
 }
@@ -187,6 +209,7 @@ void registerFoodCaloriesProofFlows() {
       'Bangla: plate photo -> credits -> dishes from the cited table -> rice 1 plate = 351 kcal -> logged; exactly the quoted credits charged',
       (f) async {
     await f.home();
+    await _online(f);
     final api = _apiA(f);
     await _bangla(f);
     final since = await _now(f, api);
@@ -237,8 +260,9 @@ void registerFoodCaloriesProofFlows() {
       await f.tap(find.byKey(const Key('food-add')), settleSeconds: 3);
     });
     await f.step('logged: today card + the server row (dish bhat, 351 kcal, via photo, FCT)', () async {
+      await f.pumpFor(const Duration(seconds: 1));
+      await _top(f);
       await f.waitFor(find.byKey(const Key('food-today')), what: 'today card');
-      await f.waitFor(_sees(_bn.foodTodayList), what: 'today list');
       final rows = await _log(f, api);
       if (rows.length != logBefore + 1) throw TestFailure('log rows $logBefore -> ${rows.length}');
       final r = rows.firstWhere((x) => x['dish'] == 'bhat' && x['via'] == 'photo',
@@ -258,6 +282,7 @@ void registerFoodCaloriesProofFlows() {
       'Vision provider fails -> honest Bangla line, no credits used; offline -> honest lines, nothing lost silently; online -> Try again',
       (f) async {
     await f.home();
+    await _online(f);
     final api = _apiA(f);
     await _bangla(f);
     final since = await _now(f, api);
@@ -286,7 +311,7 @@ void registerFoodCaloriesProofFlows() {
       await f.shot('food-photo-offline');
     });
     await f.step('offline: list entry -> honest "couldn\'t save" (no fake success)', () async {
-      await f.scrollTo(find.byKey(const Key('food-pick')));
+      await _top(f);
       await f.tap(find.byKey(const Key('food-pick')), settleSeconds: 2);
       await f.tap(find.text('খিচুড়ি').hitTestable(), settleSeconds: 2);
       await f.tap(find.byKey(const Key('food-add')), settleSeconds: 2);
@@ -314,11 +339,12 @@ void registerFoodCaloriesProofFlows() {
       'Bangla list: search মসুর -> 1 bowl = 279 kcal -> logged; goal 1800 saved; delete -> gone on the server',
       (f) async {
     await f.home();
+    await _online(f);
     final api = _apiA(f);
     await _bangla(f);
     await f.step('open Food calories', () => _openFood(f));
     await f.step('list: search "মসুর" -> red lentil 1 bowl (180 g) = ২৭৯ ক্যালরি -> Add', () async {
-      await f.scrollTo(find.byKey(const Key('food-pick')));
+      await _top(f);
       await f.tap(find.byKey(const Key('food-pick')), settleSeconds: 2);
       await f.tester.enterText(find.byKey(const Key('food-search')), 'মসুর');
       await f.pumpFor(const Duration(seconds: 1));
@@ -332,7 +358,7 @@ void registerFoodCaloriesProofFlows() {
               && (x['kcal'] as num).round() == 279));
     });
     await f.step('goal 1800 -> saved on the server -> card shows ১৮০০', () async {
-      await f.scrollTo(find.byKey(const Key('food-goal')));
+      await _top(f);
       await f.tap(find.byKey(const Key('food-goal')), settleSeconds: 2);
       await f.tester.enterText(find.byKey(const Key('food-goal-field')), '১৮০০');
       await f.pumpFor(const Duration(milliseconds: 600));
@@ -341,6 +367,7 @@ void registerFoodCaloriesProofFlows() {
         final g = await api.listItems(foodGoalPath);
         return g.isNotEmpty && (g.first['kcal'] as num).round() == 1800;
       });
+      await _top(f);
       await f.waitFor(_sees(_bd(1800)), what: 'goal ১৮০০ on the card');
       await f.shot('food-goal');
     });

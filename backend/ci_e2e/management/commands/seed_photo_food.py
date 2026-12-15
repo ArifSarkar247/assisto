@@ -55,6 +55,11 @@ class Command(BaseCommand):
         data = dict(cfg.data or {})
         ps = dict(data.get("photo_studio") or {})
         ps["free_gen_lifetime"] = 1
+        # the owner's licence switch for the on-device models (default OFF:
+        # with it off NO phone model is served — upscale AND background are
+        # hidden). ON here so ps3 proves the tools; production follows the
+        # owner's own setting.
+        ps["realesrgan_allowed"] = os.environ.get("E2E_PHOTO_MODELS") == "1"
         data["photo_studio"] = ps
         cfg.data = data
         cfg.save(update_fields=["data", "updated_at"])
@@ -72,6 +77,7 @@ class Command(BaseCommand):
         q_edit = S.quote(a, "prompt_edit")
         q_hd = S.quote(a, "enhance_hd")
         man = PM.load_manifest()
+        served = PM.client_manifest(None)
         roles = sorted({f.get("role") for f in (man or {}).get("files", [])}) if man else []
         want_models = os.environ.get("E2E_PHOTO_MODELS") == "1"
         checks = [
@@ -87,7 +93,7 @@ class Command(BaseCommand):
         ]
         if want_models:
             checks.append(("phone models served (upscale + segment)",
-                           "upscale" in roles and "segment" in roles))
+                           served.get("available") and "upscale" in roles and "segment" in roles))
         failed = [n for n, ok in checks if not ok]
         out = {"checks": [{"name": n, "ok": bool(ok)} for n, ok in checks],
                "failed_critical": failed, "credits_a": a.ai_credits,
