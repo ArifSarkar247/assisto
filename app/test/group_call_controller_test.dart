@@ -243,6 +243,34 @@ void main() {
       b.dispose();
     });
 
+    test('gcall3: a room event while the mic is still opening never makes '
+        'a leg without the mic (CI 49631759857: B answered recvonly)',
+        () async {
+      final hub = Hub();
+      hub.state[1] = 'joined';
+      hub.state[2] = 'joined';
+      hub.legs[900] = (1, 2);
+      hub.seq = 60;
+      final b = phoneFor(hub, 2, adopt: 900, since: 60);
+      final m = hub.medias[2]!;
+      final gate = Completer<void>();
+      m.openGate = gate;
+      final started = b.start();
+      await settle();
+      hub.emit(2, 'group.state', {'room_id': 1}); // e.g. A added someone
+      await settle();
+      gate.complete();
+      await started;
+      final a = phoneFor(hub, 1, adopt: 900, since: 60);
+      await a.start(initial: hub.snap(1));
+      await settle();
+      expect(m.peersBeforeOpen, isEmpty, reason: b.log.join('\n'));
+      expect(b.legConnected(900), isTrue, reason: b.log.join('\n'));
+      expect(a.legConnected(900), isTrue);
+      a.dispose();
+      b.dispose();
+    });
+
     test('full call -> clear end reason; mic refused -> honest reason',
         () async {
       final hub = Hub();
