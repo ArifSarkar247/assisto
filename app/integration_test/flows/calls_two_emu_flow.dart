@@ -1136,7 +1136,7 @@ extension _Group on _TwoEmu {
     return (e.incoming.lastWhere((r) => r['room_id'] != null)['room_id'] as num).toInt();
   }
 
-  Future<void> allConnected(_Third e, int legsEach) async {
+  Future<void> allConnected(_Third e, int legsEach, {bool withB = true}) async {
     await f.eventually('A connected to $legsEach', () async {
       final c = GroupCallScreen.live;
       return c != null && c.legIds.length == legsEach && c.legIds.every(c.legConnected);
@@ -1146,6 +1146,7 @@ extension _Group on _TwoEmu {
       await f.eventually('E connected to $legsEach',
           () async => ge.legIds.length == legsEach && ge.legIds.every(ge.legConnected), seconds: 75);
     }
+    if (!withB) return; // gcall3: B has left the call
     final end = DateTime.now().add(const Duration(seconds: 75));
     Map<String, dynamic> st = const {};
     while (DateTime.now().isBefore(end)) {
@@ -1157,7 +1158,8 @@ extension _Group on _TwoEmu {
     throw TestFailure('B never connected to $legsEach (state $st)');
   }
 
-  Future<Map<String, Map<String, dynamic>>> _groupSample(String kase, String t, _Third e) async {
+  Future<Map<String, Map<String, dynamic>>> _groupSample(String kase, String t, _Third e,
+      {bool withB = true}) async {
     final out = <String, Map<String, dynamic>>{};
     Future<void> local(String who, GroupCallController c) async {
       for (final l in c.legIds) {
@@ -1173,6 +1175,7 @@ extension _Group on _TwoEmu {
     await local('A', aGroup);
     final ge = e.g;
     if (ge != null && !ge.isEnded) await local('E', ge);
+    if (!withB) return out; // gcall3: B has left the call
     final bs = await b('groupStats', {'case': kase, 't': t}, 40);
     for (final l in (bs['legs'] as List).cast<Map>()) {
       out['B<-${l['peer']}'] = l.cast<String, dynamic>();
@@ -1183,11 +1186,11 @@ extension _Group on _TwoEmu {
   /// Every receiving side of every pair: audio packets + bytes grow, and
   /// decoded video frames grow from everyone whose camera is on.
   Future<void> proveGroup(String kase, _Third e,
-      {required int pairs, Set<int> cameraOff = const {}, bool video = true}) async {
+      {required int pairs, Set<int> cameraOff = const {}, bool video = true, bool withB = true}) async {
     await f.pumpFor(const Duration(seconds: 3));
-    final s0 = await _groupSample(kase, 't3', e);
+    final s0 = await _groupSample(kase, 't3', e, withB: withB);
     await f.pumpFor(const Duration(seconds: 8));
-    final s1 = await _groupSample(kase, 't11', e);
+    final s1 = await _groupSample(kase, 't11', e, withB: withB);
     final lines = <String>[];
     final bad = <String>[];
     for (final k in s1.keys) {
@@ -1329,6 +1332,159 @@ void registerGroupCallsTwoEmuFlows() {
       }
     });
   }, timeout: t);
+
+  // ---- gcall3 (15 Dec): the 3-person VOICE group call proof --------------
+  // e2e.yml group=start+gcall3 (tools/e2e/proof.py -> board row 3). A on
+  // emulator 1 (UI), B = the peer app on emulator 2, E in-process on
+  // emulator 1. All three join (E ANSWERS the ring), audio both ways on all
+  // 3 pairs (inbound packets + bytes grow on every leg of every phone), mute
+  // shows on the other phones AND on A's tile (mic-off icon) with the mic
+  // track really off, B (a real second device) leaves -> A and E go on,
+  // B joins LATE again -> connected to both, the call ends cleanly for
+  // everyone, and each of A, B, E has ONE "Group call" row in the call log.
+  realityFlow('gc3_three_way', 'My Circle',
+      'Group voice call, 3 people on 2 emulators + 1 in-process: all join, audio on every pair, mute shown, one leaves -> two go on, late joiner -> both, clean end + call log for all',
+      (f) async {
+    await f.home();
+    final e = _TwoEmu(f);
+    await e.reset();
+    late _Third third;
+    await e.kase('gc3', () async {
+      await f.step('E (third person, in-process on emulator 1) signs in', () async {
+        third = await e.signInE();
+      });
+      late int room;
+      late int bId;
+      try {
+        await f.step('A voice-calls B; B answers on emulator 2', () async {
+          await e.aCallsB(video: false);
+        });
+        await f.step('A: Add person -> E -> Ring; B moves to the group call; E ANSWERS the ring', () async {
+          final adopt = await e.send('groupAdopt', {'timeout': 60});
+          room = await e.aAddsE(third);
+          final ring = third.incoming.lastWhere((r) => r['room_id'] != null);
+          await f.net(() async {
+            final g = third.g = GroupCallController(
+              media: GroupMeshMedia(),
+              signaling: ApiGroupSignaling(GroupCallApi(third.api), third.rt),
+              roomId: room,
+              myId: third.id,
+              answerCallId: (ring['call_id'] as num).toInt(),
+            );
+            unawaited(g.start());
+          });
+          await e.result(adopt, 'B adopts the group call', seconds: 90);
+        });
+        await f.step('all three joined: every phone has a connected leg with both others', () async {
+          await e.allConnected(third, 2);
+          final st = await e.b('groupState', const {'refresh': true}, 20);
+          final members = (st['members'] as List).cast<Map>();
+          bId = (members.firstWhere((m) => m['is_me'] == true)['user_id'] as num).toInt();
+          final joined = members.where((m) => m['state'] == 'joined').length;
+          if (joined != 3) throw TestFailure('B sees $joined joined, wanted 3: $members');
+          if (e.aGroup.inCallCount != 3) throw TestFailure('A shows ${e.aGroup.inCallCount} in the call, wanted 3');
+          await f.shot('gc3-3way');
+        });
+        await f.step('3 pairs x 2 directions: audio packets + bytes grow on every leg', () async {
+          await e.proveGroup('gc3_3way', third, pairs: 3, video: false);
+        });
+        final aId = e.aGroup.myId;
+        Finder micOffOn(int uid) => find.descendant(
+            of: find.byKey(Key('gcall-tile-$uid')), matching: find.byKey(const Key('gcall-mic-off')));
+        await f.step('B mutes on emulator 2 -> A\'s tile for B shows the mic-off icon, E sees it; B\'s mic is really off', () async {
+          final r = await e.b('groupMute', const {'muted': true}, 20);
+          final mic = (r['mic_enabled'] as List?) ?? const [];
+          if (r['muted'] != true || mic.isEmpty || mic.any((x) => x != false)) {
+            throw TestFailure('B muted but its mic tracks are $mic');
+          }
+          await e.until('A shows B muted (mic-off on B\'s tile)', () async {
+            await f.net(() => e.aGroup.refresh());
+            await f.tester.pump(const Duration(milliseconds: 300));
+            return micOffOn(bId).evaluate().isNotEmpty;
+          }, seconds: 20);
+          await e.until('E sees B muted', () async {
+            await f.net(() => third.g!.refresh());
+            return third.g!.tiles.any((x) => x.userId == bId && x.muted);
+          }, seconds: 20);
+          await f.shot('gc3-b-muted');
+          await e.b('groupMute', const {'muted': false}, 20);
+          await e.until('A shows B unmuted', () async {
+            await f.net(() => e.aGroup.refresh());
+            await f.tester.pump(const Duration(milliseconds: 300));
+            return micOffOn(bId).evaluate().isEmpty;
+          }, seconds: 20);
+        });
+        await f.step('A mutes in the app -> B and E see A muted; A\'s own tile shows it; unmute', () async {
+          await f.tap(find.byKey(const Key('gcall-mute')), settleSeconds: 1);
+          if (micOffOn(aId).evaluate().isEmpty) throw TestFailure('A muted but its own tile shows no mic-off');
+          await e.until('B sees A muted', () async {
+            final st = await e.b('groupState', const {'refresh': true}, 20);
+            return (st['members'] as List).cast<Map>().any((m) => m['user_id'] == aId && m['muted'] == true);
+          }, seconds: 20);
+          await e.until('E sees A muted', () async {
+            await f.net(() => third.g!.refresh());
+            return third.g!.tiles.any((x) => x.userId == aId && x.muted);
+          }, seconds: 20);
+          await f.tap(find.byKey(const Key('gcall-mute')), settleSeconds: 1);
+          await e.until('B sees A unmuted', () async {
+            final st = await e.b('groupState', const {'refresh': true}, 20);
+            return (st['members'] as List).cast<Map>().any((m) => m['user_id'] == aId && m['muted'] == false);
+          }, seconds: 20);
+          // audio flows again on every pair after the mute round trips
+          await e.proveGroup('gc3_after_mute', third, pairs: 3, video: false);
+        });
+        await f.step('B (emulator 2) leaves -> A and E stay connected, audio both ways', () async {
+          await e.b('groupLeave', const {}, 30);
+          await e.allConnected(third, 1, withB: false);
+          await e.proveGroup('gc3_b_left', third, pairs: 1, video: false, withB: false);
+          await f.eventually('A shows 2 people in the call', () async => e.aGroup.inCallCount == 2, seconds: 20);
+          await f.shot('gc3-b-left');
+        });
+        await f.step('B joins LATE (the Join path) -> connected to both A and E, audio on every pair', () async {
+          await e.b('groupJoin', {'room': room}, 30);
+          await e.allConnected(third, 2);
+          await e.proveGroup('gc3_late_join', third, pairs: 3, video: false);
+          await f.eventually('A shows 3 people again', () async => e.aGroup.inCallCount == 3, seconds: 20);
+          await f.shot('gc3-late-join');
+        });
+        await f.step('the call ends cleanly: E leaves, A leaves -> B\'s call ends; nothing left live', () async {
+          await f.net(() => third.g!.leave());
+          await e.allConnected(third, 1);
+          final ga = e.aGroup;
+          await f.tap(find.byKey(const Key('gcall-leave')), settleSeconds: 3);
+          if (await f.appears(find.byKey(const Key('gcall-leave-confirm')), seconds: 2)) {
+            await f.tap(find.byKey(const Key('gcall-leave-confirm')), settleSeconds: 3);
+          }
+          await e.b('groupWaitEnded', const {'timeout': 20}, 30);
+          await f.eventually('A\'s group call ended', () async => ga.isEnded, seconds: 20);
+          final snap = await f.net(() => third.api.getJson('/circle/group-calls/$room'));
+          if (snap['state'] != 'ended') throw TestFailure('room still ${snap['state']} after everyone left');
+        });
+        await f.step('call log: A, B and E each have ONE "Group call" row (3 people, talk time)', () async {
+          final apiA = await f.net(() => f.h.backend());
+          final logs = <String, List<Map>>{
+            'A': ((await f.net(() => apiA.getJson('/circle/calls')))['calls'] as List).cast<Map>(),
+            'E': ((await f.net(() => third.api.getJson('/circle/calls')))['calls'] as List).cast<Map>(),
+            'B': ((await e.b('callLog', const {}, 30))['calls'] as List).cast<Map>(),
+          };
+          final lines = <String>[];
+          for (final w in logs.entries) {
+            final rows = w.value.where((r) => r['room_id'] == room).toList();
+            lines.add('${w.key}: ${rows.map((r) => '${r['name']} | ${r['outcome']} | ${r['duration']}').join(' ; ')}');
+            if (rows.length != 1) throw TestFailure('${w.key} has ${rows.length} log rows for the group call: $rows');
+            final r = rows.single;
+            if (r['group'] != true || r['people'] != 3 || !'${r['outcome']}'.contains('Group call') ||
+                ((r['duration_sec'] as num?) ?? 0) <= 0) {
+              throw TestFailure('${w.key}: bad group-call log row $r');
+            }
+          }
+          f.note('gc3 call log: ${lines.join(' || ')}');
+        });
+      } finally {
+        await e.closeE(third);
+      }
+    });
+  }, timeout: const Duration(minutes: 10));
 
   realityFlow('18q_group_lossy', 'My Circle',
       'Group call on a 3G-like lossy link (TURN relay only, ~150 ms RTT, 1.5 % loss): every pair keeps audio + video, legs stay up',

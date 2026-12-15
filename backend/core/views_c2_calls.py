@@ -1163,7 +1163,9 @@ def history_groups(rows, viewer):
         except Exception:
             day = str(r.get("started_at", ""))[:10]
         keyed.append({
-            "id": r["id"], "peer_key": r.get("peer_id") or r.get("name"),
+            # gcall3: a group-call row never merges with a 1:1 row
+            "id": r["id"], "peer_key": ("room:%s" % r["room_id"]) if r.get(
+                "group") else (r.get("peer_id") or r.get("name")),
             "outgoing": bool(r.get("outgoing")),
             "category": CS.history_category(r.get("state", ""),
                                             r.get("end_reason", ""),
@@ -1174,6 +1176,10 @@ def history_groups(rows, viewer):
         row = dict(g["first"]["row"])
         row["count"] = g["count"]
         row["ids"] = g["ids"]
+        # gcall3: a group-call row stands for all its records
+        extra = row.pop("room_call_ids", None)
+        if extra:
+            row["ids"] = sorted(set(g["ids"]) | set(extra))
         out.append(row)
     return out
 

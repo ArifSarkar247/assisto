@@ -84,6 +84,9 @@ BOARD = {
     "jh1_add_filter_tracker_bn": [27], "jh2_sources_search_track_deadline": [27],
     "jh3_apply_email_offline_bn200": [27],
     "uw1_find_save_share_bn": [34], "uw2_offline_directions_bn200": [34],
+    # gcall3: My Circle 3-person group call on two emulators (e2e.yml
+    # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
+    "gc3_three_way": [3, 2], "18wg_core": [3, 2],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -160,6 +163,10 @@ def expected():
         files = ["app/integration_test/flows/job_hunter_proof_flow.dart",
                  "app/integration_test/flows/unseen_world_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:jh|uw)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
+        files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:gc3_|18wg_)[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

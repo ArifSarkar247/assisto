@@ -205,15 +205,25 @@ class FakeGroupMedia implements GroupMedia {
   @override
   bool cameraUnavailable = false;
 
+  /// gcall3: hold open() (the mic permission / getUserMedia is slow)
+  Completer<void>? openGate;
+
+  /// gcall3: legs whose peer was made before the mic was open (no mic
+  /// track on that peer -> the answer is recvonly -> nobody hears me)
+  final List<int> peersBeforeOpen = [];
+
   @override
   Future<void> open({required bool video}) async {
     if (denyMic) throw MediaOpenException(true, 'denied');
+    final g = openGate;
+    if (g != null) await g.future;
     opened = true;
   }
 
   @override
   Future<void> addPeer(int legId, List<Map<String, dynamic>> iceServers,
       {required bool video}) async {
+    if (!opened) peersBeforeOpen.add(legId);
     peers[legId] = FakePeer();
   }
 

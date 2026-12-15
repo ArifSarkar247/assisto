@@ -11,6 +11,7 @@ Push HTTP is faked (no network); TURN is off. Sample people are made up.
 """
 from datetime import timedelta
 
+from django.db.models import Q
 from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -292,6 +293,96 @@ class GroupCallTests(_Crowd, TestCase):
         r = self.join(2, room)
         self.assertEqual(r.status_code, 200, r.content)
         self.assertEqual(len(r.json()["legs"]), 2)
+
+    # ---- gcall3: the call log after a group call ------------------------------
+    def _hist(self, i):
+        r = self.c[i].get(f"{V}/circle/calls")
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.json()
+
+    def test_call_log_one_group_row_for_everyone_who_joined(self):
+        """gcall3: A calls B, adds C; C first declines, then joins late;
+        everyone leaves. Each of the three gets ONE call-log row for the
+        group call that says "Group call", counts 3 people and carries the
+        talk time — never "Declined" for someone who talked, never two
+        rows for one call, and the mesh legs stay hidden."""
+        cid = self.call(0, 1)
+        self.online(2)
+        room = self.c[0].post(f"{V}/circle/group-calls",
+                              {"from_call_id": cid,
+                               "user_ids": [self.u[2].pk]},
+                              format="json").json()["room_id"]
+        ring = GroupCallMember.objects.get(room_id=room, user=self.u[2])
+        self.ev(2, ring.ring_call_id, "decline")
+        self.assertEqual(self.join(2, room).status_code, 200)
+        self.online(0, 1, 2)
+        # 70 s of talking, then everyone leaves
+        later = timezone.now() - timedelta(seconds=70)
+        CallRecord.objects.filter(room_id=room).update(answered_at=later)
+        for i in (2, 1, 0):
+            self.c[i].post(f"{V}/circle/group-calls/{room}/leave")
+        self.assertEqual(GroupCall.objects.get(pk=room).state, "ended")
+        for i in (0, 1, 2):
+            body = self._hist(i)
+            rows = [c for c in body["calls"] if c.get("room_id") == room]
+            self.assertEqual(len(rows), 1, (NAMES[i], body["calls"]))
+            row = rows[0]
+            self.assertTrue(row["group"], row)
+            self.assertEqual(row["people"], 3, row)
+            self.assertIn("Group call", row["outcome"], row)
+            self.assertNotIn("Declined", row["outcome"], row)
+            self.assertNotEqual(row["state"], "declined", row)
+            self.assertGreaterEqual(row["duration_sec"], 60, row)
+            self.assertTrue(row["duration"], row)
+            others = {n for k, n in enumerate(NAMES[:3]) if k != i}
+            for n in others:
+                self.assertIn(n, row["name"], row)
+            # the grouped list has it once too, with every record id, so
+            # "remove from log" removes the whole group call
+            g = [x for x in body["groups"] if x.get("room_id") == room]
+            self.assertEqual(len(g), 1, body["groups"])
+            ids = set(CallRecord.objects.filter(room_id=room).filter(
+                Q(caller=self.u[i]) | Q(callee=self.u[i]))
+                .values_list("id", flat=True))
+            self.assertEqual(set(g[0]["ids"]), ids)
+        # Bangla
+        self.u[2].language = "bn"
+        self.u[2].save(update_fields=["language"])
+        r = self.c[2].get(f"{V}/circle/calls", HTTP_ACCEPT_LANGUAGE="bn")
+        row = [c for c in r.json()["calls"] if c.get("room_id") == room][0]
+        self.assertIn("গ্রুপ কল", row["outcome"], row)
+        # remove from log -> the whole group call is gone for C only
+        g = [x for x in self._hist(2)["groups"] if x.get("room_id") == room][0]
+        r = self.c[2].post(f"{V}/circle/calls/hide", {"ids": g["ids"]},
+                           format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertFalse([c for c in self._hist(2)["calls"]
+                          if c.get("room_id") == room])
+        self.assertTrue([c for c in self._hist(0)["calls"]
+                         if c.get("room_id") == room])
+
+    def test_call_log_group_ring_never_joined_stays_missed(self):
+        """gcall3: someone rung into a group call who never joined keeps a
+        plain missed-call row (not a "Group call" row)."""
+        cid = self.call(0, 1)
+        self.online(2)
+        room = self.c[0].post(f"{V}/circle/group-calls",
+                              {"from_call_id": cid,
+                               "user_ids": [self.u[2].pk]},
+                              format="json").json()["room_id"]
+        ring = GroupCallMember.objects.get(room_id=room, user=self.u[2])
+        self.ev(2, ring.ring_call_id, "decline")
+        for i in (1, 0):
+            self.c[i].post(f"{V}/circle/group-calls/{room}/leave")
+        rows = [c for c in self._hist(2)["calls"] if c["id"] == ring.ring_call_id]
+        self.assertEqual(len(rows), 1)
+        self.assertFalse(rows[0].get("group"), rows[0])
+        self.assertIn("Declined", rows[0]["outcome"])
+        # A and B talked: one group row each (2 people)
+        for i in (0, 1):
+            rows = [c for c in self._hist(i)["calls"] if c.get("room_id") == room]
+            self.assertEqual(len(rows), 1, rows)
+            self.assertEqual(rows[0]["people"], 2, rows)
 
     # ---- busy: a group call is "another call" ------------------------------
     def test_in_a_group_call_means_busy_for_a_1to1_call(self):

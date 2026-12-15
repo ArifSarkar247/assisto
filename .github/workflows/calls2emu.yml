@@ -48,6 +48,12 @@ on:
         type: string
         required: false
         default: ""
+      proof:
+        # gcall3: e2e.yml group (e.g. start+gcall3) -> also write e2e_proof.json
+        # (tools/e2e/proof.py, quality-board rows) for these flows
+        type: string
+        required: false
+        default: ""
   push:
     branches: ['ci/calls-2emu-run**', 'ci/calls-quality-run**']   # the emulator run on purpose; ci/calls-2emu-arb = checks only
 
@@ -213,6 +219,11 @@ jobs:
             echo "::error::emulators never booted (3 attempts) - infrastructure, no case ran"
           fi
           python3 tools/relgate/verdict.py "$REALITY_OUT" calls-2emu "$C2E_IDS"
+      - name: E2E proof (e2e.yml group via workflow_call; board rows)
+        if: always() && inputs.proof != ''
+        env:
+          REALITY_ONLY: ${{ inputs.proof }}
+        run: python3 tools/e2e/proof.py "$REALITY_OUT" "$E2E_OUTBOX" "two emulators API 33 (A flows + B call peer, x86_64) + 1 in-process peer"
       - name: Upload evidence
         continue-on-error: true
         if: always()

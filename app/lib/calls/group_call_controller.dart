@@ -501,6 +501,12 @@ class GroupCallController extends ChangeNotifier {
   /// Re-read the room (poll, group.state, an unknown leg's event).
   Future<void> refresh() async {
     if (isEnded || _disposed) return;
+    // gcall3: not before start() has the mic open and has joined — a room
+    // event while getUserMedia is still running used to open a leg on a
+    // peer with NO mic track (answer recvonly: the others never hear me;
+    // CI 49631759857, a voice 1:1 handed over to a group call). start()
+    // applies the fresh snapshot itself once the mic is open.
+    if (phase == GroupCallPhase.joining) return;
     if (_refreshing) {
       _refreshAgain = true;
       return;
