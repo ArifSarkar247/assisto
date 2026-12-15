@@ -216,7 +216,15 @@ class _CvExportScreenState extends State<CvExportScreen> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (r['ai_used'] != true) {
-      _toast('${r['message'] ?? t.crrAiNotReady}');
+      // e2e-28-29: the reason (e.g. "AI added an MBA you never wrote — no
+      // credit used") is long Bangla: 4 s was too short to read it
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(
+          key: const ValueKey('cv-polish-msg'),
+          duration: const Duration(seconds: 10),
+          content: Text('${r['message'] ?? t.crrAiNotReady}'),
+        ));
       return;
     }
     final summary = '${r['summary'] ?? ''}';

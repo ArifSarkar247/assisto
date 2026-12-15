@@ -740,7 +740,7 @@ class _HistorySection extends StatelessWidget {
     ]);
   }
 
-  /// e2e-28-29: a role practice row names its role (e.g. "ব্যাংক অফিসার").
+  /// e2e-28-29: a role practice row names its role (e.g. "Bank officer").
   String _histTitle(AppLocalizations tr, Map<String, dynamic> s) {
     final rn = '${s['role_name'] ?? ''}'.trim();
     if (s['category'] == 'role' && rn.isNotEmpty) return rn;

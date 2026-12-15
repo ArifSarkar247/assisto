@@ -176,7 +176,7 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
         _keptId = (saved['id'] as num?)?.toInt();
         _keptQid = '${q['id']}';
       }
-    } catch (_) {}
+    } catch (_) {} // best-effort: history only; the practice and its score are already on screen
   }
 
   void _next() {

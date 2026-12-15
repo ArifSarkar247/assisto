@@ -260,7 +260,7 @@ Future<void> _tapPolish(RFlow f) async {
   await f.tester.ensureVisible(b.last);
   await f.pumpFor(const Duration(milliseconds: 500));
   await f.tester.tap(b.last, warnIfMissed: false);
-  await f.pumpFor(const Duration(seconds: 5));
+  await f.pumpFor(const Duration(seconds: 1));
 }
 
 Finder _scoreText() => find.byWidgetPredicate((w) =>
@@ -352,8 +352,8 @@ void registerCvMockProofFlows() {
         await _sheetDone(f);
         final chip = find.widgetWithText(InputChip, 'টাইপিং');
         await f.scrollToBuilt(chip, what: 'skill chip');
-        await f.tap(find.descendant(of: chip, matching: find.byWidgetPredicate((w) =>
-                w is Icon && (w.icon == Icons.cancel || w.icon == Icons.clear))).hitTestable(),
+        final ml = MaterialLocalizations.of(f.tester.element(chip));
+        await f.tap(find.descendant(of: chip, matching: find.byTooltip(ml.deleteButtonTooltip)).hitTestable(),
             settleSeconds: 1.5);
         await f.tap(find.widgetWithText(FilledButton, _bn.delete).hitTestable(), settleSeconds: 1.5);
         await _saveFab(f);
@@ -419,7 +419,8 @@ void registerCvMockProofFlows() {
         await f.tester.enterText(sum, 'দুই বছর হিসাবের কাজ করেছি। TRAP-CI');
         await f.pumpFor(const Duration(milliseconds: 400));
         await _tapPolish(f);
-        await f.waitFor(_sees('এমবিএ'), seconds: 20, what: 'the refusal naming the MBA');
+        await f.waitFor(find.byKey(const ValueKey('cv-polish-msg')), seconds: 20, what: 'the refusal message');
+        f.expectVisible(_sees('এমবিএ'), 'the refusal names the MBA');
         f.expectVisible(_sees('কোনো ক্রেডিট কাটা হয়নি'), '"no credits were used"');
         await f.shot('cv-polish-refused');
         if (find.text(_bn.crrAiUse).evaluate().isNotEmpty) throw TestFailure('the invented polish was offered');
@@ -550,6 +551,9 @@ void registerCvMockProofFlows() {
         await f.shot('cv-200-experience-sheet');
         _noLayoutError(f, 'experience sheet');
         await _closeSheet(f);
+        // the export button is at the top of the form: open it fresh
+        await f.backToHome();
+        await _openCv(f);
         final b = find.text(_bn.crrCvExportAction);
         await f.scrollToBuilt(b, what: 'export at 200%');
         await f.tap(b, settleSeconds: 4);
