@@ -533,6 +533,12 @@ void registerTrainProofFlows() {
         // differ from the CI clock's _date — run 49411622877)
         _offDate = f.tester.widget<TrainLiveScreen>(find.byType(TrainLiveScreen).first).date;
         _offStation = pick;
+        // the phone ~5 km from that station (not "near", not "far"): the app
+        // attaches its GPS fix; run 49418715049 reported Kamalapur from the
+        // tp5 position far away -> rightly "far_from_station"
+        if (pick['lat'] is num && pick['lng'] is num) {
+          await _geo(f, (pick['lat'] as num).toDouble() + 0.045, (pick['lng'] as num).toDouble());
+        }
         await f.scrollTo(nameOf(pick));
         await f.tap(nameOf(pick).first, settleSeconds: 2);
         await f.waitFor(_k('tr2_station_sheet'), what: 'station sheet (offline)');
