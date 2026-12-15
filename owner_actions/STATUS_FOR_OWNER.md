@@ -1,4 +1,5 @@
 # Assisto — মালিকের জন্য স্ট্যাটাস (নতুন আপডেট উপরে)
+> ✅ **Closed testing-এ আপলোড হয়েছে — versionCode 10393** (রিলিজ-গেট পুরো সবুজ; internal + Closed testing "Alpha"; production-এ কিছু নয়)। Google-এর পর্যালোচনা শেষ হলে ফোনে: https://play.google.com/apps/testing/com.assisto.assisto → Become a tester → Play Store → Assisto → Update। আপনার Gmail টেস্টার-তালিকায় না থাকলে: Play Console → Assisto → Test and release → Testing → Closed testing → Alpha → Testers → যোগ → Save। ফলাফল: `PLAY_UPLOAD=ok tracks=internal+alpha versionCode=10393 status=completed review=auto mapping=uploaded native_symbols=uploaded`
 
 **১৫ ডিসেম্বর: গাড়ি ট্র্যাকিং ৬→৭ ও ট্রেন ট্র্যাকার ৫→৬ (সার্ভার লাইভ, অ্যাপ পরের বিল্ডে)।** গাড়ি: সেটিংসে "রুটের ইতিহাস এখনই মুছুন" (শুধু মালিক পারবেন, লাইভ ট্র্যাকিং চলতেই থাকে), ইতিহাস কত দিন থাকে তা লেখা; বাংলায় ২০০% লেখায় সব পাতা ঠিক (reality 49418710098)। ট্রেন: নেট ছাড়া দেওয়া "ট্রেন ছেড়েছে" খবর ফোনে জমা থাকে, নেট এলে নিজে থেকে পাঠায় (train-e2e 49425443794)। ৯ পেতে লাগবে: আসল ST-906 দিয়ে ১০ ধাপ, আর দুই ফোনে একটি আসল ট্রেন যাত্রা। বোর্ড: ০/৬১ সারি ৯+।
 
