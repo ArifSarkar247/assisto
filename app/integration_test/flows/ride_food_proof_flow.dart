@@ -231,10 +231,12 @@ void registerRideFoodProofFlows() {
       });
       await f.step('Uber: the link carries the drop-off name; the same trip is not listed twice', () async {
         await _openTile(f, 'uber');
-        final u = phone.opened.last;
+        // the launcher hands the link on as a Uri, which may percent-encode
+        // the brackets of dropoff[nickname] -> compare the decoded link
+        final u = Uri.decodeFull(phone.opened.last);
         if (!u.startsWith('https://m.uber.com/ul/?action=setPickup&pickup=my_location') ||
-            !u.contains('dropoff[nickname]=${Uri.encodeComponent(dest)}')) {
-          throw TestFailure('Uber opened "$u"');
+            !u.contains('dropoff[nickname]=$dest')) {
+          throw TestFailure('Uber opened: ${Uri.encodeComponent(phone.opened.last)}');
         }
         await _top(f);
         await f.pumpFor(const Duration(milliseconds: 500));
