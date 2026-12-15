@@ -423,7 +423,7 @@ void registerFarmerProofFlows() {
         await f.waitFor(find.byKey(const ValueKey('farm_tile_disease')), what: 'help at 200%');
         await f.shot('farm-200-help');
         await _tab(f, _bn.farmerTabLedger);
-        await f.waitFor(_sees(_field), what: 'khata at 200%');
+        await f.scrollToBuilt(_sees(_field), what: 'khata at 200% (lazy list)');
         await f.shot('farm-200-khata');
         await f.tap(find.text(_field).hitTestable(), settleSeconds: 2);
         await f.shot('farm-200-form');

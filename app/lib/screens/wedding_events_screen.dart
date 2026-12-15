@@ -877,13 +877,14 @@ class _BudgetTab extends StatelessWidget {
                                     : scheme.primary),
                             const SizedBox(width: Gap.sm),
                             Expanded(
-                              child: Text(
+                              // e2e-42-44: Bangla digits like the rest of the card
+                              child: Text(ld(context,
                                 s.overBudget
                                     ? tr.weddingOverBy(WeddingEngine.fmtPoisha(
                                         s.overAmount))
                                     : tr.weddingRemainingAmt(
                                         WeddingEngine.fmtPoisha(
-                                            -s.totalVariance)),
+                                            -s.totalVariance))),
                                 style: AType.bodyMedium.copyWith(
                                     fontWeight: FontWeight.w700,
                                     color: s.overBudget

@@ -136,8 +136,12 @@ Future<_Web> _answer(String url, String answer, int plus) async {
     req.headers.contentType = ContentType('application', 'x-www-form-urlencoded', charset: 'utf-8');
     if (page.cookie.isNotEmpty) req.headers.set('Cookie', 'csrftoken=${page.cookie}');
     req.headers.set('Referer', url);
-    req.write('csrfmiddlewaretoken=${Uri.encodeQueryComponent(tok?.group(1) ?? '')}'
+    // a browser sends a sized form body (Django's dev server cannot read a
+    // chunked one: run 49560420452 got 403 "Bad request syntax")
+    final body = utf8.encode('csrfmiddlewaretoken=${Uri.encodeQueryComponent(tok?.group(1) ?? '')}'
         '&answer=$answer&plus_ones=$plus');
+    req.contentLength = body.length;
+    req.add(body);
     final res = await req.close();
     return _Web(res.statusCode, await res.transform(utf8.decoder).join(), '');
   } finally {
@@ -429,7 +433,8 @@ void registerWeddingRsvpProofFlows() {
           throw TestFailure('the revoked link answered ${p.status}');
         }
         final r = await f.net(() => _answer(_rahimLink!, 'no', 0));
-        if (r.status != 410) throw TestFailure('a POST to the revoked link answered ${r.status}');
+        // the dead page carries no form (no CSRF token): refused either way
+        if (r.status == 200) throw TestFailure('a POST to the revoked link was accepted');
         final g = await _guestRow(f, api, _rahim);
         if (g['rsvp'] != 'yes' || g['plus_ones'] != 2) throw TestFailure('the revoked link changed Rahim: $g');
       });
@@ -470,8 +475,11 @@ void registerWeddingRsvpProofFlows() {
             '(expected 5000000 / 6250000)');
       }
     });
-    await f.step('screen: over budget by ৳১২,৫০০.০০', () async {
-      await f.waitFor(_sees(_bd(_bn.weddingOverBy('৳12,500.00'))), seconds: 15, what: 'over-budget line');
+    await f.step('screen: venue ৳৬২,৫০০.০০ of ৳৫০,০০০.০০ in Bangla digits', () async {
+      final tile = find.ancestor(of: find.text(_bn.weddingCatVenue), matching: find.byType(ListTile));
+      await f.scrollToBuilt(tile, what: 'venue row');
+      f.expectVisible(find.descendant(of: tile.first, matching: _sees(_bd('৳62,500.00'))), 'actual ৳৬২,৫০০.০০');
+      f.expectVisible(find.descendant(of: tile.first, matching: _sees(_bd('৳50,000.00'))), 'estimate ৳৫০,০০০.০০');
       await f.shot('wed-budget-over');
     });
     await f.step('back to English', () => _english(f));
