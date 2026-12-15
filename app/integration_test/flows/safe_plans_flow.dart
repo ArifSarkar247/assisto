@@ -144,8 +144,11 @@ void registerSafePlansFlows() {
     final apiB = await f.h.backend(userB: true);
     // a clean pair: no pending request A -> B left by another flow
     final before = await f.net(() => api.journeyRequests());
+    // only A's requests to B (never the standing school mode with child E
+    // that sp3 needs: run 49443337309 cancelled it here)
     for (final r in (before['outgoing'] as List? ?? const [])) {
-      await f.net(() => api.postJson('/journey/requests/${(r as Map)['id']}/cancel'));
+      if ((r as Map)['standing'] == true || r['name'] != Seed.nameB) continue;
+      await f.net(() => api.postJson('/journey/requests/${r['id']}/cancel'));
     }
     final people = [
       for (final p in ((await f.net(() => api.journeyRequests()))['people'] as List? ?? const []))
@@ -187,7 +190,8 @@ void registerSafePlansFlows() {
       // the first request is cancelled so only the balance can refuse the next
       final out = await f.net(() => api.journeyRequests());
       for (final r in (out['outgoing'] as List? ?? const [])) {
-        await f.net(() => api.postJson('/journey/requests/${(r as Map)['id']}/cancel'));
+        if ((r as Map)['standing'] == true || r['other_user_id'] != b['peer_user_id']) continue;
+        await f.net(() => api.postJson('/journey/requests/${r['id']}/cancel'));
       }
       final leftNow = await _left(f, api);
       if (leftNow >= cost) {
