@@ -47,7 +47,8 @@ def room_rows(request, rooms, lang):
     mine = visible_calls(me, CallRecord.objects.filter(
         Q(caller=me) | Q(callee=me), room_id__in=list(rooms)))
     now = timezone.now()
-    for room_id in rooms:
+    # one log row costs a few queries: the newest 100 rooms (the list cap)
+    for room_id in sorted(rooms)[-100:]:
         recs = list(mine.filter(room_id=room_id).select_related(
             "caller", "callee", "room").order_by("started_at", "id"))
         if not recs:
