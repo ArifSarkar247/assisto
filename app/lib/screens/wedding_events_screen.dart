@@ -1061,7 +1061,7 @@ class _BudgetEditorState extends State<_BudgetEditor> {
     final tr = AppLocalizations.of(context);
     final api = context.read<AppState>().api;
     // e2e-42-44: read the amount like every other money field (Bangla
-    // digits "৫০,০০০", "৳", "/-"): WeddingEngine.toPoisha only knew Latin
+    // digits, the taka sign, "/-"): WeddingEngine.toPoisha only knew Latin
     // digits and saved a Bangla-keyboard amount as ৳0 without a word.
     int? amount(TextEditingController c, String label) {
       final raw = c.text.trim();
