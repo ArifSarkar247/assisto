@@ -11,7 +11,8 @@ photo -> calories), e2e.yml group start+photofood, AFTER seed_e2e. CI DB only.
 3. A stays a FREE user (the main user) with free test credits, so the flows
    prove the free path: lifetime gift, then credits charged / refunded;
    `free_gen_lifetime` = 1 in THIS throw-away DB only, so the second AI edit
-   is a paid one (production keeps its own value);
+   is a paid one (production keeps its own value); A's seed trial is ended
+   so A really is on the Free plan;
 4. self-check: flag, photo_ready, provider ready + priced, quotes, models.
 """
 import json
@@ -60,7 +61,8 @@ class Command(BaseCommand):
 
         a.plan = "free"
         a.plan_until = None
-        a.save(update_fields=["plan", "plan_until"])
+        a.trial_until = None          # seed_reality gives everyone a 30-day trial
+        a.save(update_fields=["plan", "plan_until", "trial_until"])
         PhotoStudioJob.objects.filter(user=a).delete()        # re-runnable
         if (a.ai_credits or 0) < 60:
             CR.grant(a, CR.FREE, 80, note="e2e-22-37 seed (CI DB only)")
