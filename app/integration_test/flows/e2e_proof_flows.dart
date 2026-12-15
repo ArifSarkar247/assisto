@@ -852,7 +852,10 @@ void registerAichatProofFlows() {
     await f.step('server: languages as asked', () async {
       final ai = await f.net(() => _outbox(api, kind: 'ai', since: since));
       final en = ai.where((r) => '${r['q']}'.contains('ভালোবাসা')).toList();
-      if (en.isEmpty || en.last['bn_a'] == true) throw TestFailure('quoted-Bangla English turn: $en');
+      // the English answer names the Bangla word itself, so check its words
+      if (en.isEmpty || !'${en.last['a']}'.contains('means love')) {
+        throw TestFailure('quoted-Bangla English turn: $en');
+      }
       final rb = ai.where((r) => '${r['q']}'.contains('ghurar')).toList();
       if (rb.isEmpty || rb.last['bn_a'] != true) throw TestFailure('romanized turn not Bangla: $rb');
       if (!ai.any((r) => r['failed'] == true)) throw TestFailure('the provider-down turn never ran: $ai');
