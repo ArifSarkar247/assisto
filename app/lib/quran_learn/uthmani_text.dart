@@ -6,11 +6,10 @@
 // Attribution ("Tanzil Project" + tanzil.net link) is on the lessons' source
 // page (QuranLearnAboutScreen).
 import 'dart:convert';
-import 'dart:io' show gzip;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart' show rootBundle;
 
+import '../quran/quran_asset.dart';
 import 'qaida_model.dart';
 
 class UthmaniText {
@@ -32,9 +31,8 @@ class UthmaniText {
       });
 
   static Future<UthmaniText> _load() async {
-    final bd = await rootBundle.load(asset);
-    final bytes = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
-    final raw = utf8.decode(gzip.decode(bytes));
+    // e2e-49-31: the Android build may hold this file unpacked (quran_asset.dart)
+    final raw = gzAssetText(await loadGzAsset(asset));
     return compute(parse, raw);
   }
 

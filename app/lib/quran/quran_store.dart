@@ -11,15 +11,14 @@
 //   * Sura names / aya counts / juz starts — Tanzil metadata (cc-by).
 // No audio (no clearly licensed recitation verified).
 import 'dart:convert';
-import 'dart:io' show gzip;
 import 'dart:isolate' show Isolate;
-import 'dart:typed_data' show Uint8List;
 
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/quran_sura_names_bn.dart';
+import 'quran_asset.dart'; // e2e-49-31
 
 class QuranSura {
   final int index; // 1..114
@@ -236,24 +235,17 @@ class QuranStore {
         throw e;
       });
 
-  static Future<Uint8List> _bytes(String asset) async {
-    final bd = await rootBundle.load(asset);
-    return bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
-  }
-
-  static String _gunzip(Uint8List b) => utf8.decode(gzip.decode(b));
-
   /// speedproof: the three gzip texts (~3.5 MB unpacked, 18,708 lines) were
   /// unpacked and parsed ON THE UI THREAD — the Quran page did not show its
   /// sura list within 20 s on the 2 GB CI emulator (run 44049733148). The
   /// bytes are read here; unpacking + parsing run in a background isolate.
   static Future<QuranData> _load() async {
     final meta = await rootBundle.loadString(metaAsset);
-    final ar = await _bytes(arabicAsset);
-    final en = await _bytes(englishAsset);
-    final uth = await _bytes(uthmaniAsset);
+    final ar = await loadGzAsset(arabicAsset);
+    final en = await loadGzAsset(englishAsset);
+    final uth = await loadGzAsset(uthmaniAsset);
     QuranData parse() =>
-        fromRaw(meta, _gunzip(ar), _gunzip(en), uthmaniRaw: _gunzip(uth));
+        fromRaw(meta, gzAssetText(ar), gzAssetText(en), uthmaniRaw: gzAssetText(uth));
     try {
       return await Isolate.run(parse, debugName: 'quran-parse');
     } on UnsupportedError {
