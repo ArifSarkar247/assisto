@@ -183,9 +183,17 @@ Future<void> _pick(RFlow f, String path) async {
   } else {
     // a photo is open: "Change photo" next to the preview
     final label = f.app.locale?.languageCode == 'bn' ? _bn.psChangePhoto : f.t.psChangePhoto;
-    final change = find.widgetWithText(TextButton, label);
-    await f.scrollTo(change);
-    await f.tap(change, settleSeconds: 3);
+    // TextButton.icon is a TextButton subclass: match by `is`, not by type
+    final change = find.ancestor(
+        of: find.text(label), matching: find.byWidgetPredicate((w) => w is TextButton)).hitTestable();
+    // it sits under the preview, near the top: scroll UP to it
+    final sc = find.byWidgetPredicate((w) =>
+        w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).hitTestable();
+    for (var i = 0; i < 15 && change.evaluate().isEmpty && sc.evaluate().isNotEmpty; i++) {
+      await f.tester.drag(sc.first, const Offset(0, 300), warnIfMissed: false);
+      await f.tester.pump(const Duration(milliseconds: 350));
+    }
+    await f.tap(change.first, settleSeconds: 3);
   }
   await f.eventually('the new photo opened', () async {
     final s = PhotoStudioController.debugLast?.session;

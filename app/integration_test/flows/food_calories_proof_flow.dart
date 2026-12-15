@@ -321,7 +321,8 @@ void registerFoodCaloriesProofFlows() {
     await f.step('back online -> Try again on the photo -> the offer returns', () async {
       await _net(f, 'unblock');
       final retry = find.text(_bn.h1TryAgain).hitTestable();
-      await f.scrollTo(find.text(_bn.h1TryAgain));
+      await _top(f);
+      await f.scrollTo(retry);
       await f.tap(retry.first, settleSeconds: 3);
       await f.waitFor(_useCredits(price), seconds: 40, what: 'credits offer after Try again');
       final rows = await _log(f, api);
