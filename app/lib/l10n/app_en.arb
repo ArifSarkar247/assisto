@@ -22847,7 +22847,7 @@
   "acSending": "Sending…",
   "acHistory": "Past tasks",
   "acApprovals": "Approvals",
-  "acApprovalsWaiting": "{count} approvals waiting",
+  "acApprovalsWaiting": "Approvals waiting: {count}",
   "@acApprovalsWaiting": {
     "placeholders": {
       "count": {

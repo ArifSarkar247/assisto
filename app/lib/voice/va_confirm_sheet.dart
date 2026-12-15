@@ -254,6 +254,7 @@ class _VaConfirmSheetState extends State<VaConfirmSheet> {
             Row(children: [
               Expanded(
                 child: OutlinedButton(
+                  key: const ValueKey('va_confirm_cancel'),
                   style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(52)),
                   onPressed: _cancel,
@@ -263,6 +264,7 @@ class _VaConfirmSheetState extends State<VaConfirmSheet> {
               const SizedBox(width: Gap.md),
               Expanded(
                 child: FilledButton(
+                  key: const ValueKey('va_confirm_yes'),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                     backgroundColor: widget.danger ? const Color(0xFFC62828) : null,

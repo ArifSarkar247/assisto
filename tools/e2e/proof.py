@@ -64,6 +64,10 @@ BOARD = {
     # e2e-49-31: Quran / Noorani / Ramadan (e2e.yml group=start+quranproof)
     "qr1_quran_read_bookmark_offline": [31], "qr2_noorani_lesson_progress": [31],
     "qr3_ramadan_tracker_offline": [31],
+    # e2e-16-20: Agent Core + voice & text actions (e2e.yml group=start+agentvoice)
+    "ag1_goal_to_tasks": [16], "ag2_approval_never_alone": [16],
+    "ag3_offline_queued_once": [16], "va1_call_confirm": [20],
+    "va2_whatsapp_prefill": [20], "va3_circle_message": [20, 2],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -116,6 +120,11 @@ def expected():
         # e2e-49-31: Quran / Noorani / Ramadan (e2e.yml group=start+quranproof)
         files = ["app/integration_test/flows/quran_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(qr\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "agentvoice" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-16-20: Agent Core + voice & text actions (e2e.yml group=start+agentvoice)
+        files = ["app/integration_test/flows/agent_core_flow.dart",
+                 "app/integration_test/flows/voice_actions_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:ag|va)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

@@ -1,0 +1,254 @@
+// e2e-16-20 (board row 16: Agent Core & personal agent, morning brief) —
+// emulator E2E proof. Run by e2e.yml with group=start+agentvoice
+// (settings_e2eproof + the seed_agent_voice seed: `agent_core` allow-listed
+// for demo user A, A on a CI-only Premium row so 5 goals fit the day). The
+// REAL app against the REAL server runner; only the model's words are the CI
+// fake planner (backend/ci_e2e/fakes.py fake_agent_plan, marked "(CI)").
+//
+//   ag1  Goal -> tasks: type a goal -> "check the cost" card (before any
+//        credit is spent) -> Run -> the agent sets the reminder AND writes
+//        the note (server rows) -> the answer names them -> the reminder
+//        shows in the Daily brief (morning/night)
+//   ag2  Never without the user's OK: "delete my note" stops at an approval
+//        card, the note is still there; Reject -> still there; a new run ->
+//        Approve -> deleted (server)
+//   ag3  Offline: backend unreachable -> the goal is NOT started, an honest
+//        "queued" card; back online -> sent once (one reminder, not two)
+import 'dart:io';
+
+import 'package:assisto/api.dart';
+import 'package:assisto/config.dart';
+import 'package:assisto/screens/daily_brief_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/harness.dart';
+
+final _tag = 'K${DateTime.now().millisecondsSinceEpoch % 100000}';
+
+ApiClient _apiA(RFlow f) {
+  final c = ApiClient.detached(f.app.api.token ?? '');
+  c.lang = 'en';
+  return c;
+}
+
+Finder _sees(String s) => find.byWidgetPredicate((w) =>
+    (w is Text && (w.data ?? w.textSpan?.toPlainText() ?? '').contains(s)) ||
+    (w is RichText && w.text.toPlainText().contains(s)) ||
+    (w is SelectableText && (w.data ?? w.textSpan?.toPlainText() ?? '').contains(s)));
+
+/// Ask the CI host (tools/reality/run_flows.sh) to block / unblock the test
+/// backend for the phone (real TCP resets on the runner) and wait for its ack.
+Future<void> _net(RFlow f, String arg) async {
+  final file = 'ag_netspeed_${arg}_$_tag';
+  final d = await f.tester.runAsync(() => f.h.outDir());
+  final ack = File('${d!.path}/acks/$file');
+  // ignore: avoid_print
+  print('REALITY_NETSPEED $arg $file');
+  final end = DateTime.now().add(const Duration(seconds: 40));
+  while (DateTime.now().isBefore(end)) {
+    await f.tester.pump(const Duration(milliseconds: 250));
+    if (await f.tester.runAsync(() => ack.exists()) == true) break;
+  }
+  final off = arg == 'block';
+  await f.eventually(off ? 'the backend is UNREACHABLE' : 'the backend answers again',
+      () async => (await _reachable()) != off,
+      seconds: off ? 30 : 60);
+}
+
+Future<bool> _reachable() async {
+  final hc = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+  try {
+    final req = await hc.getUrl(Uri.parse('${AppConfig.apiBase}/api/v1/features?fv=2'))
+        .timeout(const Duration(seconds: 4));
+    final res = await req.close().timeout(const Duration(seconds: 4));
+    await res.drain<void>().timeout(const Duration(seconds: 4));
+    return true;
+  } catch (_) {
+    return false;
+  } finally {
+    hc.close(force: true);
+  }
+}
+
+Future<List<Map<String, dynamic>>> _list(RFlow f, ApiClient api, String path) async =>
+    [for (final r in await f.net(() => api.listItems(path))) r.cast<String, dynamic>()];
+
+Future<int> _runs(RFlow f, ApiClient api) async =>
+    ((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List).length;
+
+/// Open the agent, type [goal], check the cost (estimate card), Run.
+Future<void> _goal(RFlow f, String goal, String shot, {bool open = true}) async {
+  if (open) {
+    await f.openRoute('agent_core', settleSeconds: 4);
+  } else {
+    final nt = find.byKey(const ValueKey('ac_new_task'));
+    if (nt.evaluate().isNotEmpty) {
+      await f.scrollToBuilt(nt, what: 'New task');
+      await f.tap(nt, settleSeconds: 2);
+    }
+  }
+  final input = await f.waitFor(find.byKey(const ValueKey('ac_goal_input')),
+      seconds: 20, what: 'goal box');
+  await f.tester.tap(input, warnIfMissed: false);
+  await f.tester.enterText(input, goal);
+  await f.pumpFor(const Duration(milliseconds: 500));
+  final cost = find.byKey(const ValueKey('ac_check_cost'));
+  await f.scrollToBuilt(cost, what: 'Check the cost');
+  await f.tap(cost, settleSeconds: 2);
+  await f.waitFor(find.byKey(const ValueKey('ac_estimate')), seconds: 20,
+      what: 'cost estimate card (before anything runs)');
+  await f.shot('$shot-estimate');
+  final run = find.byKey(const ValueKey('ac_run'));
+  await f.scrollToBuilt(run, what: 'Run button');
+  await f.tap(run, settleSeconds: 4);
+}
+
+String _answer(RFlow f) {
+  final box = find.byKey(const ValueKey('ac_answer'));
+  final st = find.descendant(of: box, matching: find.byType(SelectableText));
+  if (st.evaluate().isEmpty) return '';
+  final w = f.tester.widget<SelectableText>(st.first);
+  return w.data ?? w.textSpan?.toPlainText() ?? '';
+}
+
+void registerAgentCoreFlows() {
+  final remTitle = 'Pay the gas bill $_tag';
+  final noteTitle = 'Gas card number $_tag';
+
+  realityFlow('ag1_goal_to_tasks', 'Agent Core proof',
+      'Goal -> cost card -> Run -> reminder + note made (server) -> answer names them -> reminder in the Daily brief',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final mark = f.httpMark;
+    final runs0 = await _runs(f, api);
+    await f.step('type a goal, see the cost BEFORE it runs, Run', () async {
+      await _goal(f, 'Remind me to "$remTitle" and write a note "$noteTitle"', 'ag1');
+      f.expectHttp('POST', '/agent-core/goals', since: mark);
+      await f.waitFor(find.byKey(const ValueKey('ac_answer')), seconds: 40, what: 'the answer');
+      await f.shot('ag1-answer');
+    });
+    await f.step('server: the reminder AND the note exist; the answer names them', () async {
+      final rem = (await _list(f, api, 'reminders')).where((r) => r['title'] == remTitle).toList();
+      if (rem.length != 1) throw TestFailure('reminders titled "$remTitle": ${rem.length}');
+      final due = DateTime.parse('${rem.first['due_at']}');
+      if (!due.isAfter(DateTime.now())) throw TestFailure('reminder due in the past: $due');
+      final notes = (await _list(f, api, 'notes')).where((n) => n['title'] == noteTitle);
+      if (notes.length != 1) throw TestFailure('notes titled "$noteTitle": ${notes.length}');
+      final a = _answer(f);
+      if (!a.contains(remTitle) || !a.contains(noteTitle)) {
+        throw TestFailure('the answer does not name both tasks: "$a"');
+      }
+      if (await _runs(f, api) != runs0 + 1) throw TestFailure('not exactly one new run');
+      f.expectNoServerErrors(since: mark);
+    });
+    await f.step('the reminder is in the Daily brief', () async {
+      await f.pushScreen(const DailyBriefScreen(), settleSeconds: 4);
+      if (!await f.appears(_sees(remTitle), seconds: 15)) {
+        // late at night the +15 min reminder can fall on tomorrow -> Night tab
+        await f.tap(find.text(f.t.dbTabNight).first, settleSeconds: 2);
+        await f.waitFor(_sees(remTitle), seconds: 15, what: 'the reminder in the brief');
+        f.note('the reminder showed on the Night tab (due after midnight)');
+      }
+      await f.shot('ag1-daily-brief');
+      await f.back();
+    });
+  }, timeout: const Duration(minutes: 5));
+
+  realityFlow('ag2_approval_never_alone', 'Agent Core proof',
+      '"Delete my note" stops at an approval card (note still there); Reject -> kept; new run -> Approve -> deleted',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    // self-contained: the note ag1 wrote, or a fresh one
+    var note = (await _list(f, api, 'notes')).where((n) => n['title'] == noteTitle).toList();
+    if (note.isEmpty) {
+      await f.net(() => api.createItem('notes', {'title': noteTitle, 'body': 'e2e'}));
+      note = (await _list(f, api, 'notes')).where((n) => n['title'] == noteTitle).toList();
+    }
+    final noteId = note.first['id'];
+    Future<bool> exists() async =>
+        (await _list(f, api, 'notes')).any((n) => n['id'] == noteId);
+    Future<int> pendingId() async {
+      final ap = ((await f.net(() => api.getJson('/agent-core/approvals')))['approvals'] as List)
+          .cast<Map>();
+      if (ap.length != 1) throw TestFailure('expected 1 pending approval, got ${ap.length}');
+      return (ap.first['id'] as num).toInt();
+    }
+
+    final goal = 'Delete my note "$noteTitle"';
+    await f.step('the agent STOPS at an approval card; the note is still there', () async {
+      await _goal(f, goal, 'ag2');
+      final id = await pendingId();
+      await f.scrollToBuilt(find.byKey(ValueKey('ac_approval_$id')), seconds: 30,
+          what: 'approval card');
+      f.expectVisible(find.byKey(ValueKey('ac_approve_$id')), 'Approve button');
+      f.expectVisible(find.byKey(ValueKey('ac_reject_$id')), 'Reject button');
+      if (!await exists()) throw TestFailure('the note was deleted before any approval');
+      await f.shot('ag2-approval-card');
+    });
+    await f.step('Reject -> the note is kept, nothing pending', () async {
+      final id = await pendingId();
+      await f.tap(find.byKey(ValueKey('ac_reject_$id')), settleSeconds: 4);
+      await f.eventually('server: approval rejected', () async =>
+          ((await api.getJson('/agent-core/approvals'))['approvals'] as List).isEmpty);
+      if (!await exists()) throw TestFailure('Reject still deleted the note');
+      await f.pumpFor(const Duration(seconds: 3));
+      await f.shot('ag2-rejected');
+    });
+    await f.step('ask again -> Approve -> the note is deleted', () async {
+      await _goal(f, goal, 'ag2b', open: false);
+      final id = await pendingId();
+      final ok = find.byKey(ValueKey('ac_approve_$id'));
+      await f.scrollToBuilt(ok, seconds: 30, what: 'Approve button');
+      if (!await exists()) throw TestFailure('deleted before Approve');
+      await f.tap(ok, settleSeconds: 4);
+      // the probe runs inside eventually (already off the fake clock): no
+      // f.net here (run 49486413360: the nested runAsync never answered)
+      await f.eventually('server: the note is gone', () async =>
+          !(await api.listItems('notes')).any((n) => n['id'] == noteId));
+      await f.pumpFor(const Duration(seconds: 3));
+      await f.shot('ag2-approved');
+    });
+  }, timeout: const Duration(minutes: 5));
+
+  realityFlow('ag3_offline_queued_once', 'Agent Core proof',
+      'Backend unreachable -> goal NOT started, honest queued card; back online -> sent once (one reminder)',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final title = 'Call the electrician $_tag';
+    final runs0 = await _runs(f, api);
+    await f.openRoute('agent_core', settleSeconds: 4);
+    await f.waitFor(find.byKey(const ValueKey('ac_goal_input')), seconds: 20, what: 'goal box');
+    await f.pumpFor(const Duration(seconds: 2)); // the cost estimate is loaded
+    await f.step('backend down: Run -> honest "queued" card, nothing started', () async {
+      await _net(f, 'block');
+      try {
+        await _goal(f, 'Remind me to "$title"', 'ag3', open: false);
+        await f.waitFor(find.byKey(const ValueKey('ac_offline_queued')), seconds: 40,
+            what: 'queued-offline card');
+        await f.shot('ag3-queued');
+      } finally {
+        await _net(f, 'unblock');
+      }
+      if (await _runs(f, api) != runs0) throw TestFailure('a run started while offline');
+    });
+    await f.step('back online -> sent once: one run, one reminder', () async {
+      final now = find.byKey(const ValueKey('ac_send_now'));
+      if (await f.appears(now, seconds: 8)) {
+        await f.tap(now, settleSeconds: 4);
+      } else {
+        f.note('the app sent the queued goal by itself when it saw the network again');
+      }
+      await f.waitFor(find.byKey(const ValueKey('ac_answer')), seconds: 40, what: 'the answer');
+      // a second tap on "Send now" (if any is still on screen) must not double it
+      if (now.evaluate().isNotEmpty) await f.tap(now, settleSeconds: 3);
+      final rem = (await _list(f, api, 'reminders')).where((r) => r['title'] == title).length;
+      if (rem != 1) throw TestFailure('reminders "$title": $rem (expected exactly 1)');
+      if (await _runs(f, api) != runs0 + 1) throw TestFailure('not exactly one run');
+      await f.shot('ag3-sent-once');
+    });
+  }, timeout: const Duration(minutes: 5));
+}

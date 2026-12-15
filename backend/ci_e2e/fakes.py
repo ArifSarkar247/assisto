@@ -137,6 +137,74 @@ def answer_for(user, prompt, history, system):
             else "Got your question; this is a test (CI) answer.")
 
 
+# e2e-16-20: the Agent Core planner (core.agentcore.planner.RouterPlanner).
+# The real planner prompt goes through core.ai.generate (credits charged, the
+# real runner validates the JSON against the allow-list, approvals, guards);
+# only the model's words are this deterministic plan.
+_PLANNER = "You are the planner of Assisto's agent"
+_QUOTED = re.compile(r"[\"\u201c]([^\"\u201d]{1,120})[\"\u201d]")
+
+
+def fake_agent_plan(prompt):
+    """goal -> one strict-JSON plan, from the goal's quoted words:
+    * "remind ... "<title>" (and note "<title>")" -> reminders.create (+15 min)
+      (+ notes.create), done
+    * "delete my note "<title>"" -> notes.search, then notes.delete (the
+      runner turns that into an approval card: risk "delete")
+    * observations present -> a short answer from them; else an honest line."""
+    from datetime import datetime
+    m = re.search(r"<data>\n(.*)\n</data>", prompt or "", re.S)
+    try:
+        data = json.loads(m.group(1)) if m else {}
+    except ValueError:
+        data = {}
+    tm = re.search(r"^Tools: (\[.*\])$", prompt or "", re.M)
+    try:
+        offered = {t.get("name") for t in json.loads(tm.group(1))} if tm else set()
+    except ValueError:
+        offered = set()
+    bn = "User language: Bangla" in (prompt or "")
+    nm = re.search(r"^Now \(Asia/Dhaka\): (\S+)", prompt or "", re.M)
+    try:
+        now = datetime.fromisoformat(nm.group(1)) if nm else None
+    except ValueError:
+        now = None
+    goal = str(data.get("goal") or "")
+    obs = data.get("observations") or []
+    quoted = _QUOTED.findall(goal)
+    low = goal.lower()
+
+    def plan(steps=(), done=True, answer=None):
+        steps = [s for s in steps if s["tool"] in offered]
+        if not steps and not answer:
+            answer = ("এই কাজটা আমি এখানে করতে পারি না। (CI)" if bn
+                      else "I can't do that here. (CI)")
+        return json.dumps({"v": 1, "steps": list(steps), "done": done, "answer": answer},
+                          ensure_ascii=False)
+
+    if obs:
+        last = obs[-1] if isinstance(obs[-1], dict) else {}
+        if last.get("tool") == "notes.search" and last.get("ok"):
+            items = ((last.get("result") or {}).get("items") or [])
+            if items and quoted:
+                return plan([{"tool": "notes.delete", "args": {"id": int(items[0]["id"])}}])
+            return plan(answer=("এই নামে কোনো নোট পাইনি। (CI)" if bn
+                                else "I found no note with that title. (CI)"))
+        return plan(answer=("হয়ে গেছে। (CI)" if bn else "Done. (CI)"))
+    if quoted and re.search(r"delete|মুছ", low) and re.search(r"note|নোট", low):
+        return plan([{"tool": "notes.search", "args": {"query": quoted[0], "limit": 5}}],
+                    done=False)
+    if quoted and re.search(r"remind|মনে করিয়ে|রিমাইন্ডার", low):
+        due = (now or datetime.now()) + timedelta(minutes=15)
+        steps = [{"tool": "reminders.create",
+                  "args": {"title": quoted[0], "due_at": due.strftime("%Y-%m-%dT%H:%M")}}]
+        if len(quoted) > 1 and re.search(r"note|নোট", low):
+            steps.append({"tool": "notes.create", "args": {"title": quoted[1]}})
+        return plan(steps)
+    return plan(answer=("আপনার লক্ষ্যটা পেয়েছি; এটা পরীক্ষার (CI) উত্তর।" if bn
+                        else "Got your goal; this is a test (CI) answer."))
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
     if "You draft chat replies FOR the user" in (prompt or ""):
         # ai-reply-core: JSON replies marked (CI); the chat text is NOT recorded
@@ -146,6 +214,11 @@ def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
         text = json.dumps({"hold": False, "category": "", "replies": replies}, ensure_ascii=False)
         record("ai_reply", model=model, n=len(replies))
         return text, 900, 60, {"model": model, "truncated": False}
+    if _PLANNER in (prompt or "") + (system or ""):
+        text = fake_agent_plan(prompt or "")
+        record("agent_plan", model=model, plan=text[:400])
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": False}
     m = _USER.search(prompt or "")
     if m:
         user = m.group(1).strip()
