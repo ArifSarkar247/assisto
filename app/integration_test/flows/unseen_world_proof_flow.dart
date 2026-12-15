@@ -20,6 +20,7 @@ import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/unseen_world_screen.dart';
 import 'package:assisto/widgets/unseen_card.dart';
+import 'package:assisto/widgets/unseen_data.dart' show Division;
 import 'package:assisto/widgets/unseen_filters.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -190,12 +191,16 @@ void registerUnseenWorldProofFlows() {
         if (find.text(jaflong).evaluate().isNotEmpty) throw TestFailure('Jaflong (nature) under hills');
         await _chip(f, _bn.unseenAll);
         await f.tap(find.byTooltip(_bn.unseenDivision), settleSeconds: 1.5);
-        await f.tap(find.text(_bn.unseenDivSylhet).hitTestable().last, settleSeconds: 2);
+        await f.tap(find.widgetWithText(CheckedPopupMenuItem<Division?>, _bn.unseenDivSylhet), settleSeconds: 2);
         await f.scrollToBuilt(_card(jaflong), what: 'Jaflong under Sylhet');
-        if (_card(sajek).evaluate().isNotEmpty) throw TestFailure('Sajek (Chattogram) under Sylhet');
+        final other = [
+          for (final e in find.byType(UnseenCard).evaluate())
+            if ((e.widget as UnseenCard).dest.division != Division.sylhet) (e.widget as UnseenCard).dest.id,
+        ];
+        if (other.isNotEmpty) throw TestFailure('Sylhet filter shows places from other divisions: $other');
         await f.shot('uw-sylhet');
         await f.tap(find.byTooltip(_bn.unseenDivision), settleSeconds: 1.5);
-        await f.tap(find.text(_bn.unseenAllDivisions).hitTestable().last, settleSeconds: 2);
+        await f.tap(find.widgetWithText(CheckedPopupMenuItem<Division?>, _bn.unseenAllDivisions), settleSeconds: 2);
       });
       await f.step('wishlist shows only Sajek, and still after reopening the screen', () async {
         await _chip(f, _bn.unseenWishlist);
@@ -254,8 +259,7 @@ void registerUnseenWorldProofFlows() {
         await f.tap(_inCard(jaflong, find.byTooltip(_bn.unseenAddWishlist)), settleSeconds: 1.5);
         await f.tap(_inCard(jaflong, find.text(_bn.unseenDirections)), settleSeconds: 2);
         if (!phone.links.any((l) => l.contains('/maps/dir/'))) throw TestFailure('no map hand-off offline: ${phone.links}');
-        await f.enter('', label: _bn.unseenSearchHint);
-        await f.pumpFor(const Duration(milliseconds: 600));
+        await f.tap(find.byTooltip(_bn.f2ClearSearch).hitTestable().first, settleSeconds: 1);
         await _chip(f, _bn.unseenWishlist);
         await f.waitFor(_card(jaflong), what: 'Jaflong in the wishlist offline');
         await _net(f, 'unblock');

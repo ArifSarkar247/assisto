@@ -395,7 +395,9 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
           })]);
     }
 
-    final showExtras = !_showWishlist && _query.isEmpty && _cat == null;
+    // e2e-27-34: with a division picked, "in season now" listed places from
+    // OTHER divisions above the filtered list -> extras only when unfiltered
+    final showExtras = !_showWishlist && _query.isEmpty && _cat == null && _division == null;
     return ListView(
       padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.md, 0, Gap.md, Gap.lg)),
       children: [
