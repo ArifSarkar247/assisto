@@ -55864,5 +55864,8 @@
   "@jh27ApplyNote": {"placeholders": {"email": {"type": "String"}}},
   "jh27ApplySaved": "Saved the employer's email.",
   "jh27History": "History",
-  "uw34DirectionsCopied": "No map app opened. The directions link is copied."
+  "uw34DirectionsCopied": "No map app opened. The directions link is copied.",
+  "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
+  "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
+  "cm29AiAgain": "Try AI feedback again"
 }

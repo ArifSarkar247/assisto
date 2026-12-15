@@ -205,7 +205,58 @@ def fake_agent_plan(prompt):
                         else "Got your goal; this is a test (CI) answer."))
 
 
+# e2e-28-29: CV polish + mock-interview coach. The real career_service code
+# (router, credits, refunds, the never-invent guard) runs; only these words
+# are fake. A summary with "TRAP-CI" makes the fake ADD a degree (the guard
+# must refuse + refund); an answer with "CUT-CI" is cut mid-word.
+_POLISH = "You polish a job seeker's CV"
+_COACH = "interview coach in Bangladesh"
+
+
+def fake_career(prompt):
+    m = re.search(r"<data>\n(.*)\n</data>", prompt or "", re.S)
+    raw = m.group(1) if m else ""
+    bn = "in Bangla" in (prompt or "")
+    if _POLISH in (prompt or ""):
+        try:
+            d = json.loads(raw)
+        except ValueError:
+            d = {}
+        exp = d.get("experience") or []
+        head = d.get("headline") or ""
+        roles = ", ".join(x.get("title", "") for x in exp if x.get("title"))
+        summary = ("%s; %s হিসেবে কাজের অভিজ্ঞতা আছে। (CI)" % (head, roles) if bn
+                   else "%s with hands-on work as %s. (CI)" % (head, roles))
+        if "TRAP-CI" in (d.get("summary") or ""):
+            summary = ("এমবিএ ডিগ্রিধারী " if bn else "MBA holder, ") + summary
+        out = {"summary": summary,
+               "experience": [{"bullets": [("দক্ষতার সাথে " if bn else "Successfully ") + b
+                                           for b in (x.get("bullets") or [])]} for x in exp]}
+        record("ai_career", what="polish", trap="TRAP-CI" in (d.get("summary") or ""))
+        return json.dumps(out, ensure_ascii=False), False
+    cut = "CUT-CI" in raw
+    if bn:
+        text = ("- ভালো দিক: উত্তরটা গোছানো, শুরুতেই মূল কথা বলেছেন। (CI)\n"
+                "- ভালো দিক: নিজের একটা বাস্তব উদাহরণ দিয়েছেন। (CI)\n"
+                "- উন্নতি: ফলাফলটা সংখ্যায় বলুন — কত দিনে, কত শতাংশ। (CI)\n"
+                "- উন্নতি: শেষে এই পদের সাথে মিলিয়ে একটি বাক্য বলুন। (CI)\n"
+                "- নমুনা শুরু: \"আমাদের দল তিন দিনে কাজটা শেষ করেছিল, আমি সময়সূচি সামলেছিলাম।\" (CI)")
+    else:
+        text = ("- Strength: clear and to the point. (CI)\n- Strength: a real example. (CI)\n"
+                "- Improve: give the result as a number. (CI)\n- Improve: link it to this role. (CI)\n"
+                "- Sample opening: \"Our team finished in three days; I ran the schedule.\" (CI)")
+    if cut:
+        text = text.split("\n")
+        text = "\n".join(text[:2]) + "\n" + text[2][:18]
+    record("ai_career", what="interview", cut=cut, bn=bn)
+    return text, cut
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
+    if _POLISH in (prompt or "") or _COACH in (prompt or ""):
+        text, cut = fake_career(prompt or "")
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
     if "You draft chat replies FOR the user" in (prompt or ""):
         # ai-reply-core: JSON replies marked (CI); the chat text is NOT recorded
         bn = "Bengali script" in (prompt or "")

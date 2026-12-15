@@ -52,7 +52,11 @@ def flag_on(user, play=False):
 # ======================================================================= CV
 def cv_row(user):
     from .models import PaCollectionItem
-    it = PaCollectionItem.objects.filter(user=user, collection="cv").order_by("id").first()
+    # e2e-28-29: the SAME row the app edits (it lists newest-first and uses
+    # rows.first) — was order_by("id"): with two rows the PDF / print page /
+    # ATS / AI polish read a stale CV the user no longer saw
+    it = PaCollectionItem.objects.filter(user=user, collection="cv").order_by(
+        "-created_at", "-id").first()
     return dict(it.data or {}) if it else None
 
 
@@ -231,22 +235,102 @@ def _ai_unavailable(lang, reason):
         "budget": ("AI আজ ব্যস্ত — একটু পরে চেষ্টা করুন।", "AI is busy today — please try later."),
         "queued": ("AI এখন সাড়া দিচ্ছে না — একটু পরে চেষ্টা করুন।", "AI is not responding right now — please try later."),
         "cap": ("এই কাজে আজকের AI সীমা শেষ — কাল আবার।", "Today's AI limit for this tool is used — try tomorrow."),
+        "bad_reply": ("AI-র উত্তর ঠিকমতো আসেনি — কোনো ক্রেডিট কাটা হয়নি। আবার চেষ্টা করুন।",
+                      "The AI reply did not come through properly — no credits were used. Please try again."),
+        "cut": ("AI-র উত্তর মাঝপথে কেটে গেছে — কোনো ক্রেডিট কাটা হয়নি। আবার চেষ্টা করুন।",
+                "The AI reply was cut short — no credits were used. Please try again."),
     }
     bn, en = msgs.get(reason, msgs["queued"])
     return {"ai_used": False, "reason": reason, "message": pick(lang, bn, en)}
 
 
+def _refund(user, meta, why):
+    """Give back what ai.generate charged for a reply we cannot use (cut,
+    unreadable, or refused) — same lots as the charge (billing rule N)."""
+    charged = int((meta or {}).get("charged") or 0)
+    if user is not None and charged > 0:
+        from . import billing
+        billing.credit(user, "adjust", charged, note="ai_refund:" + why,
+                       spend_ref=(meta or {}).get("spend_ref") or None)
+    return charged
+
+
+# e2e-28-29: facts the AI must never add. Degrees are matched across the two
+# scripts (BBA == বিবিএ), numbers across digit sets and number words.
+_DEGREES = {
+    "mba": ("mba", "এমবিএ"), "bba": ("bba", "বিবিএ"), "bsc": ("bsc", "b.sc", "বিএসসি"),
+    "msc": ("msc", "m.sc", "এমএসসি"), "phd": ("phd", "ph.d", "পিএইচডি", "ডক্টরেট"),
+    "ba": ("b.a.", "বিএ পাস"), "ma": ("m.a.", "এমএ"), "masters": ("masters", "master's",
+                                                              "মাস্টার্স", "স্নাতকোত্তর"),
+    "diploma": ("diploma", "ডিপ্লোমা"), "hsc": ("hsc", "এইচএসসি"), "ssc": ("ssc", "এসএসসি"),
+    "llb": ("llb", "এলএলবি"), "mbbs": ("mbbs", "এমবিবিএস"), "cse": ("cse", "সিএসই"),
+    "ca": ("chartered accountant", "চার্টার্ড অ্যাকাউন্ট্যান্ট"), "acca": ("acca",),
+}
+_DEGREE_SHOW = {"mba": "MBA", "bba": "BBA", "bsc": "BSc", "msc": "MSc", "phd": "PhD",
+                "ba": "BA", "ma": "MA", "masters": "Masters", "diploma": "Diploma",
+                "hsc": "HSC", "ssc": "SSC", "llb": "LLB", "mbbs": "MBBS", "cse": "CSE",
+                "ca": "CA", "acca": "ACCA"}
+_NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+              "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "এক": 1, "দুই": 2, "তিন": 3,
+              "চার": 4, "পাঁচ": 5, "ছয়": 6, "সাত": 7, "আট": 8, "নয়": 9, "দশ": 10, "বারো": 12}
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_BN_LETTER = r"\u0980-\u09FF"
+_EN2BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def _degree_ids(text):
+    low = (text or "").lower()
+    out = set()
+    for k, forms in _DEGREES.items():
+        for f in forms:
+            if re.search(r"(?<![a-z%s])%s(?![a-z%s])" % (_BN_LETTER, re.escape(f), _BN_LETTER), low):
+                out.add(k)
+                break
+    return out
+
+
+def _numbers(text, words=False):
+    t = (text or "").translate(CC._BN2EN)
+    out = {n.replace(",", "") for n in _NUM.findall(t)}
+    if words:
+        low = t.lower()
+        for w, n in _NUM_WORDS.items():
+            if re.search(r"(?<![a-z%s])%s(?![a-z%s])" % (_BN_LETTER, re.escape(w), _BN_LETTER), low):
+                out.add(str(n))
+    return out
+
+
+def _bn_form(k):
+    return next((f for f in _DEGREES[k] if re.search("[\u0980-\u09FF]", f)), _DEGREE_SHOW[k])
+
+
+def invented_facts(source, summary, bullets, lang="en"):
+    """Degrees / numbers in the AI's text that the user's own CV data does
+    not have. -> list of what to show ("MBA", "50"); [] when clean."""
+    src = json.dumps(source, ensure_ascii=False)
+    out_text = " ".join([summary or ""] + [b for bl in (bullets or []) for b in (bl or [])])
+    bad = [(_bn_form(k) if lang == "bn" else _DEGREE_SHOW[k]) for k in sorted(_degree_ids(out_text) - _degree_ids(src),
+                                            key=list(_DEGREES).index)]
+    have = _numbers(src, words=True)
+    nums = sorted(n for n in _numbers(out_text) if n not in have)
+    bad += [n.translate(_EN2BN) for n in nums] if lang == "bn" else nums
+    return bad
+
+
 def polish_cv(user, row, lang="bn"):
-    """AI polish of the summary + experience bullets. NEVER invents facts.
-    -> {ai_used, summary, experience:[{bullets}]} or the honest state."""
+    """AI polish of the summary + experience bullets. NEVER invents facts:
+    a reply that adds a degree or a number the user never wrote is refused.
+    A reply we cannot use (cut, unreadable, refused) is refunded.
+    -> {ai_used, summary, experience:[{bullets}], charged} or the honest state."""
     from . import ai
+    from .i18n import pick
     feature = "career.cv_polish"
     if _ai_calls_today(user, feature) >= AI_POLISH_DAILY_CAP:
         return _ai_unavailable(lang, "cap")
     cv = CC.normalize_cv(row)
     payload = {"summary": cv["summary"], "headline": cv["headline"],
-               "experience": [{"title": x["title"], "org": x["org"], "bullets": x["bullets"]}
-                              for x in cv["experience"]],
+               "experience": [{"title": x["title"], "org": x["org"], "dates": x["dates"],
+                               "bullets": x["bullets"]} for x in cv["experience"]],
                "skills": cv["skills"], "education": cv["education"]}
     target = "Bangla" if lang == "bn" else "English"
     task = ("You polish a job seeker's CV for Bangladeshi employers and ATS software. "
@@ -255,12 +339,17 @@ def polish_cv(user, row, lang="bn"):
             "jobs, degrees, numbers, employers or skills that are not there. Keep the "
             "same number of experiences in the same order. Reply with JSON only: "
             '{"summary": "...", "experience": [{"bullets": ["..."]}]}' % target)
+    meta = {}
     try:
+        # e2e-28-29: 900 tokens cut most Bangla CVs mid-JSON (charged, unusable)
         out, _cost = ai.generate(task=task, data=json.dumps(payload, ensure_ascii=False),
-                                 tier="cheap", feature=feature, max_tokens=900,
-                                 user=user, pii=True)
+                                 tier="cheap", feature=feature, max_tokens=1800,
+                                 user=user, pii=True, out_meta=meta)
     except ai.AIUnavailable as e:
         return _ai_unavailable(lang, e.reason)
+    if meta.get("truncated"):
+        _refund(user, meta, "cv_polish_cut")
+        return _ai_unavailable(lang, "cut")
     m = re.search(r"\{.*\}", out or "", re.S)
     try:
         d = json.loads(m.group(0)) if m else {}
@@ -268,10 +357,22 @@ def polish_cv(user, row, lang="bn"):
         d = {}
     exp = d.get("experience") if isinstance(d.get("experience"), list) else []
     if not isinstance(d.get("summary"), str) or len(exp) != len(cv["experience"]):
-        return _ai_unavailable(lang, "queued")
-    return {"ai_used": True, "summary": CC._s(d["summary"], 900),
-            "experience": [{"bullets": CC._bullets((x or {}).get("bullets") if isinstance(x, dict) else [])}
-                           for x in exp]}
+        _refund(user, meta, "cv_polish_bad")
+        return _ai_unavailable(lang, "bad_reply")
+    summary = CC._s(d["summary"], 900)
+    bullets = [CC._bullets((x or {}).get("bullets") if isinstance(x, dict) else []) for x in exp]
+    bad = invented_facts(payload, summary, bullets, lang)
+    if bad:
+        _refund(user, meta, "cv_polish_invented")
+        shown = ", ".join(bad[:4])
+        return {"ai_used": False, "reason": "invented", "invented": bad[:8], "message": pick(
+            lang,
+            "AI এমন তথ্য যোগ করেছিল যা আপনার সিভিতে নেই (%s) — তাই কিছুই বদলানো হয়নি, "
+            "কোনো ক্রেডিট কাটা হয়নি। আবার চেষ্টা করুন।" % shown,
+            "The AI added facts that are not in your CV (%s) — nothing was changed and no "
+            "credits were used. Please try again." % shown)}
+    return {"ai_used": True, "summary": summary, "charged": int(meta.get("charged") or 0),
+            "experience": [{"bullets": b} for b in bullets]}
 
 
 # ===================================================================== JOBS
@@ -513,10 +614,28 @@ def interview_feedback(user, qid, answer, lang="bn", want_ai=False):
             "improvements, and one improved sample opening sentence. Plain text, short "
             "lines starting with '- '. Do not invent facts about the candidate." % target)
     data = "Question: %s\n\nAnswer: %s" % (q["en"] if lang != "bn" else q["bn"], CC._s(answer, 4000))
+    meta = {}
     try:
+        # e2e-28-29: 450 tokens cut most Bangla feedback mid-word (and charged it)
         txt, _cost = ai.generate(task=task, data=data, tier="cheap", feature=feature,
-                                 max_tokens=450, user=user, pii=True)
-        out["ai"] = {"ai_used": True, "text": (txt or "").strip()[:3000]}
+                                 max_tokens=900, user=user, pii=True, out_meta=meta)
     except ai.AIUnavailable as e:
         out["ai"] = _ai_unavailable(lang, e.reason)
+        return out
+    txt = (txt or "").strip()[:3000]
+    if meta.get("truncated"):
+        # owner rule: a cut answer is never charged and never ends mid-word —
+        # keep only the whole lines, refund, say so
+        _refund(user, meta, "interview_cut")
+        whole = "\n".join(txt.split("\n")[:-1]).strip()
+        if not whole:
+            out["ai"] = _ai_unavailable(lang, "cut")
+            return out
+        from .i18n import pick
+        out["ai"] = {"ai_used": True, "text": whole, "cut": True, "charged": 0, "message": pick(
+            lang, "উত্তর মাঝপথে কেটে গিয়েছিল — যতটুকু পুরো এসেছে দেখানো হলো। কোনো ক্রেডিট কাটা হয়নি।",
+            "The reply was cut short — the complete part is shown. No credits were used.")}
+        return out
+    out["ai"] = {"ai_used": True, "text": txt, "cut": False,
+                 "charged": int(meta.get("charged") or 0)}
     return out

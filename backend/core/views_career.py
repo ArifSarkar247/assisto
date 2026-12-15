@@ -47,6 +47,8 @@ class CareerStatusView(APIView):
             "roles": CC.roles_public(lang),
             "portals": pub["portals"], "safety": pub["safety"], "feeds_note": pub["feeds_note"],
             "ai_caps": {"interview": S.AI_INTERVIEW_DAILY_CAP, "polish": S.AI_POLISH_DAILY_CAP},
+            # e2e-28-29: the AI buttons say what a try costs against this
+            "credits_balance": int(getattr(request.user, "ai_credits", 0) or 0),
         })
 
 

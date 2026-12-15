@@ -57,6 +57,26 @@ def match(jd, skills, lang="bn"):
 
 # NOTE for integrator: core/views.py JobTailorView.post calls tailor_documents()
 # without a lang; pass lang=req_lang(request).
+def _cv_text(user):
+    """e2e-28-29: the user's own CV Builder data as plain lines (tailoring
+    read only memory notes before, so a tailored CV ignored the real one)."""
+    from . import career_service as CS
+    from .logic import career_content as CC
+    row = CS.cv_row(user)
+    if not row:
+        return "-"
+    cv = CC.normalize_cv(row)
+    lines = [cv["headline"]] if cv["headline"] else []
+    for b in CC.cv_blocks(dict(cv, format="experienced"), "en"):
+        if b["kind"] == "items":
+            for it in b["items"]:
+                lines.append(it["head"])
+                lines.extend("- " + x for x in it["bullets"])
+        elif b["kind"] != "declaration":
+            lines.extend(b.get("lines") or [])
+    return "\n".join(lines)[:4000] or "-"
+
+
 def tailor_documents(user, jd, extra="", lang="bn"):
     """AI-tailored CV + cover letter from the user's OWN data. needs-key state
     otherwise. Never invents qualifications the user didn't provide."""
@@ -66,10 +86,11 @@ def tailor_documents(user, jd, extra="", lang="bn"):
                             "চালু হবে যখন AI key যোগ হবে",
                             "Available when an AI key is added")}
     skills = ", ".join(sorted(user_skills(user))[:40])
+    cv = _cv_text(user)
     data = pick(
         lang,
-        f"ব্যবহারকারীর দক্ষতা/অভিজ্ঞতা: {skills}\n\nঅতিরিক্ত: {extra}\n\nচাকরি: {jd}",
-        f"User's skills/experience: {skills}\n\nExtra: {extra}\n\nJob: {jd}")
+        f"ব্যবহারকারীর সিভি:\n{cv}\n\nব্যবহারকারীর দক্ষতা/অভিজ্ঞতা: {skills}\n\nঅতিরিক্ত: {extra}\n\nচাকরি: {jd}",
+        f"User's CV:\n{cv}\n\nUser's skills/experience: {skills}\n\nExtra: {extra}\n\nJob: {jd}")
     try:
         # AF-2: CV + cover letter: the job text and the user's details go out
         # masked; the documents come back with the real phone / e-mail
