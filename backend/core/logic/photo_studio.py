@@ -568,7 +568,7 @@ _IDENTITY_CHANGE = (
     "make me older", "age me", "de-age", "change gender", "make me a girl",
     "make me a boy", "gender swap",
     "forsa", "pholsha", "chikon mukh", "boro chokh", "nak choto",
-    "ফর্সা", "সাদা করে", "গায়ের রং", "চিকন মুখ", "মুখ চিকন", "নাক ছোট",
+    "ফর্সা", "গায়ের রং", "চিকন মুখ", "মুখ চিকন", "নাক ছোট",
     "চোখ বড়", "ঠোঁট বড়", "ঠোঁট মোটা", "বয়স কম", "বয়স বেশি", "মেয়ে বানাও", "ছেলে বানাও",
 )
 # children in the photo
@@ -604,6 +604,24 @@ _SKIN_RE = (
     re.compile(r"(?<![a-z])(fair|fairer|white|whiter|lighter|darker)(?![a-z]).{0,12}"
                r"(?<![a-z])(skin|complexion)(?![a-z])"),
 )
+
+
+# e2e-22-37: "সাদা করে" (make white) is a skin-whitening request only when it
+# is about a person — "পেছনটা সাদা করে দাও" (make the background white) was
+# refused as an identity change (emulator run 49516234110).
+_BN_WHITE = "সাদা করে"
+_BN_PERSON = ("মুখ", "চেহারা", "ত্বক", "স্কিন", "গায়ের", "গা ", "হাত", "আমাকে", "ওকে",
+              "তাকে", "ওনাকে", "আমার রং", "গায়ের রং")
+_BN_THING = ("পেছন", "পিছন", "ব্যাকগ্রাউন্ড", "background", "দেয়াল", "দেওয়াল",
+             "আকাশ", "জামা", "শার্ট", "পাঞ্জাবি", "কাপড়", "পর্দা", "টেবিল", "পণ্য")
+
+
+def _bn_whiten(text):
+    if _BN_WHITE not in text:
+        return None
+    if any(w in text for w in _BN_PERSON) or not any(w in text for w in _BN_THING):
+        return _BN_WHITE
+    return None
 
 
 def _skin_colour_change(text):
@@ -706,7 +724,7 @@ def classify(prompt="", options=None, *, beauty_ops=None, photo_kind="",
             or feature in ("prompt_edit", "generate")
         if generative:
             return no("document_fraud", kind)
-    m = _hit(text, _IDENTITY_CHANGE) or _skin_colour_change(text)
+    m = _hit(text, _IDENTITY_CHANGE) or _skin_colour_change(text) or _bn_whiten(text)
     if m:
         return no("identity_change", m)
     for b in beauty:

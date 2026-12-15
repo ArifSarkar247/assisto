@@ -4,13 +4,16 @@
    ("failed" / "funded") on the phone -> job_state carries an honest line;
 2. a free AI image (gift) whose provider failed stayed "funded" and still
    counted -> the next try asked for credits; now it closes and the gift is
-   given back (like the free HD enhances).
+   given back (like the free HD enhances);
+3. Bangla "পেছনটা সাদা করে দাও" (make the background white) was refused as a
+   skin-colour change (emulator run 49516234110).
 """
 from django.contrib.auth import get_user_model
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from core import photo_studio_service as S
 from core import photo_worker as W
+from core.logic import photo_studio as PS
 from core.models import PhotoStudioJob, PhotoWorkItem
 
 
@@ -67,3 +70,18 @@ class GiftBackTests(TestCase):
         W._fail(it, j, "busy", busy=True)
         j.refresh_from_db()
         self.assertEqual(j.status, "funded")
+
+
+class BanglaWhiteTests(SimpleTestCase):
+    def r(self, p):
+        return PS.classify(p, [])["reason"]
+
+    def test_white_background_in_bangla_is_allowed(self):
+        for p in ("পেছনটা সাদা করে দাও", "ব্যাকগ্রাউন্ড সাদা করে দাও", "জামাটা সাদা করে দাও",
+                  "দেয়ালটা সাদা করে দাও"):
+            self.assertEqual(self.r(p), "ok", p)
+
+    def test_whitening_a_person_is_still_refused(self):
+        for p in ("মুখ সাদা করে দাও", "আমাকে সাদা করে দাও", "সাদা করে দাও",
+                  "পেছনটা আর মুখ সাদা করে দাও", "ত্বক সাদা করে দাও", "ফর্সা করো"):
+            self.assertEqual(self.r(p), "identity_change", p)

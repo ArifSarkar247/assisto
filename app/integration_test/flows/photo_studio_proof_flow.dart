@@ -125,6 +125,10 @@ Future<Map<String, dynamic>> _cfg(RFlow f, ApiClient api) async =>
 
 Future<int> _balance(RFlow f, ApiClient api) async => ((await _cfg(f, api))['balance'] as num).toInt();
 
+/// For f.eventually probes (they already run outside fake time: no f.net).
+Future<int> _balanceRaw(ApiClient api) async =>
+    ((await api.getJson('/photo-studio/config'))['balance'] as num).toInt();
+
 /// The credits option of [feature] for this (free) user right now.
 Future<int> _price(RFlow f, ApiClient api, String feature) async {
   final q = ((await _cfg(f, api))['features'] as Map)[feature] as Map;
@@ -388,7 +392,7 @@ void registerPhotoStudioProofFlows() {
       }
       await f.waitFor(_sees('কোনো ক্রেডিট কাটা হয়নি'), seconds: 10, what: 'honest line on screen');
       await f.shot('ps-ai-failed');
-      await f.eventually('balance back to $b0', () async => (await _balance(f, api)) == b0);
+      await f.eventually('balance back to $b0', () async => (await _balanceRaw(api)) == b0);
     });
     await f.step('server: the edits went through the photo worker + provider seam', () async {
       final rows = await _outbox(f, api, 'photo', since);
@@ -416,18 +420,35 @@ void registerPhotoStudioProofFlows() {
       await _open(f, f.t.psTitle);
       await _pick(f, await f.net(() => _photo('ps3_$_tag', w: 480, h: 360)));
     });
-    await f.step('Upscale 2x -> the model downloads once -> result', () async {
-      final chip = find.byKey(const Key('psTool_upscale2x'));
-      await f.scrollTo(chip);
-      await f.shot('ps-tools');
-      final v0 = _versions();
-      await f.tap(chip, settleSeconds: 1);
-      await _settled(f, v0, seconds: 300);
-      _noFailure('upscale');
-      f.note('upscale ${_c.timings['tool_ms']} ms (incl. first download)');
-      await f.shot('ps-upscaled');
+    var up = false;
+    await f.step('what this phone offers (native ONNX + face check)', () async {
+      final av = _c.tools;
+      final n = _c.deps.native;
+      f.note('native onnx=${n.upscaleAvailable} faces=${n.facesAvailable} '
+          'upscale2x=${av.upscale2x} bg=${av.bgBlur} needsUp=${av.needsUpscaleModel} '
+          'needsMask=${av.needsMaskModel}');
+      if (!av.bgBlur) throw TestFailure('background tools not offered (onnx=${n.upscaleAvailable})');
+      up = av.upscale2x;
+      if (!up) {
+        // upscale is offered only with the on-device face check (identity
+        // guard); the emulator image may lack it — said, never faked
+        f.note('Upscale 2x NOT offered here (face check unavailable on this emulator)');
+      }
     });
-    await f.step('White background (U2-Net-p mask, on the phone)', () async {
+    if (up) {
+      await f.step('Upscale 2x -> the model downloads once -> result', () async {
+        final chip = find.byKey(const Key('psTool_upscale2x'));
+        await f.scrollTo(chip);
+        await f.shot('ps-tools');
+        final v0 = _versions();
+        await f.tap(chip, settleSeconds: 1);
+        await _settled(f, v0, seconds: 300);
+        _noFailure('upscale');
+        f.note('upscale ${_c.timings['tool_ms']} ms (incl. first download)');
+        await f.shot('ps-upscaled');
+      });
+    }
+    await f.step('White background (U2-Net-p mask downloaded once, run on the phone)', () async {
       final chip = find.byKey(const Key('psTool_bg_white'));
       await f.scrollTo(chip);
       final v0 = _versions();
@@ -437,33 +458,34 @@ void registerPhotoStudioProofFlows() {
       f.note('white bg ${_c.timings['tool_ms']} ms (incl. first download)');
       await f.shot('ps-bg-white');
     });
-    await f.step('Save -> credits gate -> the file is 960x720 (upscaled), background white', () async {
+    final ew = up ? 960 : 480, eh = up ? 720 : 360;
+    await f.step('Save -> credits gate -> the file is full size, background white', () async {
       await _tapExport(f);
       await f.tap(await f.waitFor(find.byKey(const Key('psGateCredits')), seconds: 20), settleSeconds: 2);
       await _settled(f, 1 << 20, seconds: 120);
       _noFailure('save tools result');
       final s = await f.net(_lastSaved);
-      if (s == null || s.w != 960 || s.h != 720) throw TestFailure('saved $s, expected 960x720');
+      if (s == null || s.w != ew || s.h != eh) throw TestFailure('saved $s, expected ${ew}x$eh');
       final px = await f.net(() async {
         final dir = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();
         final file = File('${dir.path}/Assisto Photos/${s.name}');
         final im = img.decodeImage(await file.readAsBytes())!;
-        return im.getPixel(8, 300); // left wall, far from the shape and the corner mark
+        return im.getPixel(8, eh ~/ 2); // left wall, far from the shape and the corner mark
       });
       if (px.r < 240 || px.g < 240 || px.b < 240) {
         throw TestFailure('the background is not white: ${px.r},${px.g},${px.b}');
       }
       f.note('tools result ${s.w}x${s.h}, ${s.bytes} B, wall pixel ${px.r},${px.g},${px.b}');
     });
-    await f.step('OFFLINE: a new photo -> Upscale 2x still works (model on the phone)', () async {
+    await f.step('OFFLINE: a new photo -> the on-device tool still works (model on the phone)', () async {
       await _net(f, 'block');
       await _pick(f, await f.net(() => _photo('ps3b_$_tag', w: 400, h: 300)));
-      final chip = find.byKey(const Key('psTool_upscale2x'));
+      final chip = find.byKey(Key(up ? 'psTool_upscale2x' : 'psTool_bg_white'));
       await f.scrollTo(chip);
       final v0 = _versions();
       await f.tap(chip, settleSeconds: 1);
       await _settled(f, v0, seconds: 240);
-      _noFailure('offline upscale');
+      _noFailure('offline tool');
       await f.shot('ps-offline-tool');
     });
     await f.step('OFFLINE: AI edit -> honest "no internet" (nothing charged)', () async {

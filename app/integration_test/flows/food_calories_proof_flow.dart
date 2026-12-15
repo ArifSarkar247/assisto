@@ -133,6 +133,13 @@ Future<int> _photoPrice(RFlow f, ApiClient api) async {
 Future<List<Map<String, dynamic>>> _log(RFlow f, ApiClient api) async =>
     [for (final r in await f.net(() => api.listItems(foodLogPath))) r.cast<String, dynamic>()];
 
+// f.eventually probes already run outside fake time: never f.net inside them
+// (a nested runAsync throws and the probe never confirms)
+Future<List<Map<String, dynamic>>> _logRaw(ApiClient api) async => await api.listItems(foodLogPath);
+
+Future<int> _balanceRaw(ApiClient api) async =>
+    ((await api.getJson('/chat-vision/config'))['balance'] as num).toInt();
+
 Future<List<Map<String, dynamic>>> _outbox(RFlow f, ApiClient api, String kind, double since) async {
   final r = await f.net(() => api.getJson('/ci-e2e/outbox?since=$since&kind=$kind'));
   return [for (final x in (r['rows'] as List? ?? const [])) (x as Map).cast<String, dynamic>()];
@@ -266,7 +273,7 @@ void registerFoodCaloriesProofFlows() {
       await f.shot('food-provider-failed');
     });
     await f.step('server: refunded (balance unchanged), the failure reached the provider once', () async {
-      await f.eventually('balance back to $before', () async => (await _balance(f, api)) == before);
+      await f.eventually('balance back to $before', () async => (await _balanceRaw(api)) == before);
       final vis = (await _outbox(f, api, 'vision', since)).where((r) => r['failed'] == true).toList();
       if (vis.isEmpty) throw TestFailure('the failing call never reached the (fake) provider');
       f.note('failed photo: charged $price then refunded -> balance $before');
@@ -321,7 +328,7 @@ void registerFoodCaloriesProofFlows() {
       await f.shot('food-list-portion');
       await f.tap(find.byKey(const Key('food-add')), settleSeconds: 3);
       await f.eventually('the lentil row is on the server',
-          () async => (await _log(f, api)).any((x) => x['dish'] == 'dal_mosur' && x['via'] == 'list'
+          () async => (await _logRaw(api)).any((x) => x['dish'] == 'dal_mosur' && x['via'] == 'list'
               && (x['kcal'] as num).round() == 279));
     });
     await f.step('goal 1800 -> saved on the server -> card shows ১৮০০', () async {
@@ -344,7 +351,7 @@ void registerFoodCaloriesProofFlows() {
       await f.tap(find.descendant(of: tile.first, matching: find.byTooltip(_bn.delete)), settleSeconds: 2);
       await f.tap(find.widgetWithText(FilledButton, _bn.delete).hitTestable(), settleSeconds: 3);
       await f.eventually('the lentil row is deleted',
-          () async => !(await _log(f, api)).any((x) => x['dish'] == 'dal_mosur'));
+          () async => !(await _logRaw(api)).any((x) => x['dish'] == 'dal_mosur'));
       await f.shot('food-deleted');
     });
     await f.step('back to English', () => _english(f));

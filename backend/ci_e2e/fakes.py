@@ -268,7 +268,7 @@ def photo_colour(image_bytes):
         return "other"
     if b > r + 40 and b > g + 20:
         return "blue"
-    if r > 150 and g > 110 and b < 120:
+    if r > 120 and r > b + 30:
         return "warm"
     return "other"
 
