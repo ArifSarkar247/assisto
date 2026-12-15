@@ -251,15 +251,93 @@ def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
     return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
 
 
+# e2e-22-37: the test photos are GENERATED colour plates (never a real face):
+# orange/yellow = a plate of rice + dal, BLUE = "the provider failed" (so a
+# flow proves the refund + honest message), anything else = the red circle.
+def photo_colour(image_bytes):
+    """'blue' | 'warm' | 'other' from the mean colour (survives re-encoding)."""
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((16, 16))
+        px = list(im.getdata())
+        r = sum(p[0] for p in px) / len(px)
+        g = sum(p[1] for p in px) / len(px)
+        b = sum(p[2] for p in px) / len(px)
+    except Exception:  # noqa: BLE001
+        return "other"
+    if b > r + 40 and b > g + 20:
+        return "blue"
+    if r > 120 and r > b + 30:
+        return "warm"
+    return "other"
+
+
+FOOD_MARK = "Purpose: the photo shows a meal"
+
+
+def fake_food_vision(image_bytes, system, question):
+    from core import vision_providers as VP
+    bn = bool(BN.search(question or ""))
+    col = photo_colour(image_bytes)
+    record("vision", bytes=len(image_bytes or b""), q=(question or "")[:200], purpose="food",
+           colour=col, bn_q=bn, failed=col == "blue")
+    if col == "blue":
+        raise VP.VisionError("http_503")      # CI: the provider is down
+    ans = ("থালায় ভাত আর ডাল দেখা যাচ্ছে — নামগুলো মিলিয়ে নিন। (CI)" if bn
+           else "I can see rice and dal on the plate — please check the names. (CI)")
+    # like a real model: a number it might add is ignored (ids only)
+    return json.dumps({"kind": "food", "label_text": "", "answer": ans,
+                       "dishes": [{"id": "bhat", "confidence": "high", "kcal": 999},
+                                  {"id": "dal", "confidence": "medium"},
+                                  {"id": "not_a_dish", "confidence": "high"}]},
+                      ensure_ascii=False)
+
+
 def fake_vision(cfg, *, image_bytes, mime, system, question, opts=None):
+    u = (opts or {}).get("usage")
+    if isinstance(u, dict):
+        u.update(input_tokens=500, output_tokens=40)
+    if FOOD_MARK in (system or ""):
+        return fake_food_vision(image_bytes, system, question)
     bn = bool(BN.search(question or ""))
     text = ("ছবিতে একটি লাল বৃত্ত দেখা যাচ্ছে, পেছনটা সাদা। (CI)" if bn
             else "The photo shows a red circle on a white background. (CI)")
     record("vision", bytes=len(image_bytes or b""), q=(question or "")[:200], a=text, bn_q=bn)
-    u = (opts or {}).get("usage")
-    if isinstance(u, dict):
-        u.update(input_tokens=500, output_tokens=40)
     return text
+
+
+# ------------------------------------------------------------------ Photo Studio
+def fake_photo_run(slug, cfg, *, feature, image_bytes=None, prompt="", mime="image/jpeg"):
+    """e2e-22-37: the cloud image provider (photo_providers.run). Returns a
+    REAL edited PNG (the input with its background turned pure white — what
+    the 'white background' templates ask for — plus a 1-px cyan frame so the
+    result is provably not the input). A BLUE photo = the provider fails."""
+    import io
+    from PIL import Image, ImageOps
+    from core import photo_providers as PP
+    col = photo_colour(image_bytes or b"")
+    record("photo", feature=feature, bytes=len(image_bytes or b""), colour=col,
+           prompt=(prompt or "")[-160:], failed=col == "blue")
+    if feature != "generate" and not image_bytes:
+        raise PP.ProviderError("no_image")
+    if col == "blue":
+        raise PP.ProviderError("http_503")
+    if image_bytes:
+        im = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    else:
+        im = Image.new("RGB", (320, 320), (240, 240, 240))
+    px = im.load()
+    w, h = im.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b = px[x, y]
+            if r > 200 and g > 200 and b > 200:
+                px[x, y] = (255, 255, 255)
+    im = ImageOps.expand(im.crop((1, 1, w - 1, h - 1)), border=1, fill=(0, 200, 230))
+    out = io.BytesIO()
+    im.save(out, "PNG")
+    return out.getvalue()
 
 
 # ------------------------------------------------------------------ Places
@@ -332,6 +410,8 @@ def install():
     from core import ai, maps_cost, otp, push, sms_gateway, sms_service, vision_providers
     ai._call_anthropic = fake_call_anthropic
     vision_providers._claude = fake_vision
+    from core import photo_providers
+    photo_providers.run = fake_photo_run      # e2e-22-37 (Photo Studio cloud edits)
     maps_cost.HTTP = fake_maps_http
     code = str(settings.E2E_TEST_OTP)
     otp._gen_code = lambda: code

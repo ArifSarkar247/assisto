@@ -160,10 +160,13 @@ def usage_of(user):
     from .models import PhotoStudioJob
     now = timezone.now()
     live = PhotoStudioJob.objects.filter(user=user).exclude(status__in=("refused", "expired"))
+    # e2e-22-37: a free AI image the provider could not make (job "failed")
+    # gives the gift back — like the free HD enhances (photo_final._gift_q)
     return {
         "enhance_today": live.filter(feature="enhance_server",
                                      created_at__date=timezone.localdate()).count(),
-        "gen_lifetime": live.filter(feature__in=PS.TRIAL_FEATURES, funding="gift").count(),
+        "gen_lifetime": live.filter(feature__in=PS.TRIAL_FEATURES, funding="gift")
+        .exclude(status="failed").count(),
         "gen_week": live.filter(feature__in=PS.TRIAL_FEATURES, funding="ads",
                                 created_at__gte=now - timedelta(days=7)).count(),
     }
@@ -257,7 +260,7 @@ def _device_gen_gifts(device_key):
     from .models import PhotoStudioJob
     return (PhotoStudioJob.objects.filter(device_key=device_key, feature__in=PS.TRIAL_FEATURES,
                                           funding="gift")
-            .exclude(status__in=("refused", "expired")).count())
+            .exclude(status__in=("refused", "expired", "failed")).count())
 
 
 # ------------------------------------------------------------------ messages
@@ -504,6 +507,20 @@ def job_state(job, lang="bn"):
     }
     if job.preview_name:
         out["preview"] = _signed(job.preview_name)
+    # e2e-22-37: a queued edit the worker could not finish -> the phone shows
+    # THIS honest line (it showed the raw status word "failed" / "funded")
+    if job.status == "failed" and job.error:
+        refunded = job.funding in ("credits", "pool") and bool(job.credits_charged)
+        out["message"] = pick(
+            lang,
+            "এডিটটি এই মুহূর্তে করা গেল না — কোনো ক্রেডিট কাটা হয়নি। আবার চেষ্টা করুন।" if refunded
+            else "এডিটটি এই মুহূর্তে করা গেল না। একটু পরে আবার চেষ্টা করুন।",
+            "The edit couldn't be done right now — no credits were used. Please try again."
+            if refunded else "The edit couldn't be done right now. Please try again a little later.")
+    elif job.status == "funded" and job.error:
+        out["message"] = pick(
+            lang, "এডিট সার্ভার এখন সাড়া দেয়নি — আবার চেষ্টা করুন (আর বিজ্ঞাপন/ক্রেডিট লাগবে না)।",
+            "The edit server didn't respond — try again (no extra ads or credits).")
     if job.status == "queued":
         from . import photo_worker
         out["queue_position"] = photo_worker.queue_position(job)
@@ -897,7 +914,9 @@ def run_cloud(user, job, image_b64, lang="bn", face_boxes=None):
         job.error = str(e)[:200]
         log.warning("photo: provider %s failed for job %s: %s", slug, job.pk, job.error)
         # aifinal PART 1c: credits back at once (ad-funded keeps the free retry)
-        if job.runs >= 3 or (job.funding in ("credits", "pool") and job.credits_charged):
+        # e2e-22-37: a failed gift closes too (the gift is given back)
+        if (job.runs >= 3 or job.funding == "gift"
+                or (job.funding in ("credits", "pool") and job.credits_charged)):
             job.status = "failed"
             if job.funding in ("credits", "pool") and job.credits_charged:
                 _refund(user, job.credits_charged, "photo:refund:%d" % job.pk)

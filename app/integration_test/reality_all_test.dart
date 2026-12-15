@@ -65,6 +65,8 @@ import 'flows/safe_plans_flow.dart'; // e2e-49-31 (row 49)
 import 'flows/quran_proof_flow.dart'; // e2e-49-31 (row 31)
 import 'flows/agent_core_flow.dart'; // e2e-16-20 (row 16)
 import 'flows/voice_actions_flow.dart'; // e2e-16-20 (row 20)
+import 'flows/photo_studio_proof_flow.dart'; // e2e-22-37 (row 22)
+import 'flows/food_calories_proof_flow.dart'; // e2e-22-37 (row 37)
 import 'support/harness.dart';
 
 void main() {
@@ -165,6 +167,12 @@ void main() {
   if (only.split(',').contains('agentvoice')) {
     registerAgentCoreFlows();
     registerVoiceActionFlows();
+  }
+  // e2e-22-37: Photo Studio (row 22) + food photo -> calories (row 37) ->
+  // opt-in (e2e.yml start+photofood)
+  if (only.split(',').contains('photofood')) {
+    registerPhotoStudioProofFlows();
+    registerFoodCaloriesProofFlows();
   }
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the

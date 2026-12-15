@@ -314,7 +314,11 @@ def _fail(item, job, code, busy=False, final=False):
     # AI could not do — a credit/pool-funded job is refunded at once (busy
     # included). Ad-funded jobs keep the free retry (the ads were watched).
     paid = job.funding in ("credits", "pool") and job.credits_charged
-    if paid or final or (not busy and job.runs >= MAX_RUNS):
+    # e2e-22-37: a free AI image (gift) that failed is closed at once, so the
+    # gift is given back (usage_of skips failed gifts) — before, the job stayed
+    # "funded", still counted, and the next try asked for credits
+    gift = job.funding == "gift" and not busy
+    if paid or final or gift or (not busy and job.runs >= MAX_RUNS):
         job.status = "failed"
         if paid:
             S._refund(job.user, job.credits_charged, "photo:refund:%d" % job.pk)
