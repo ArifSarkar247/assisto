@@ -252,18 +252,6 @@ class VoiceDictation extends ChangeNotifier {
     _speech.errorListener = _onError;
   }
 
-  /// fix-1215: the microphone reason is needed only while Android has not
-  /// granted the microphone yet (and it was not already explained in this
-  /// run). Unknown -> explain (never skip the disclosure by mistake).
-  Future<bool> _needsReason() async {
-    if (_reasonShown) return false;
-    try {
-      return await _micDenied().timeout(const Duration(seconds: 3));
-    } catch (_) {
-      return true;
-    }
-  }
-
   /// fix-1215: [explain] false = an AUTOMATIC listen (the confirm card's
   /// spoken yes / no): it never opens the microphone reason dialog — that
   /// dialog used to pop up over the confirm card. When the reason is still
@@ -281,7 +269,7 @@ class VoiceDictation extends ChangeNotifier {
     HapticFeedback.selectionClick();
     try {
       if (!_speech.isAvailable) {
-        if (await _needsReason()) {
+        if (!_reasonShown) {
           if (!explain || !context.mounted) return;
           final ok = await _askReason(context);
           if (!context.mounted) return;

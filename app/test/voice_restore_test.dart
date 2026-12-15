@@ -235,8 +235,7 @@ void main() {
           askReason: (_) async {
             asked++;
             return true;
-          },
-          micDenied: () async => true);
+          });
       // the confirm card's spoken yes / no: no dialog over the card, no listen
       await v.start(ctx, TextEditingController(), explain: false);
       expect(asked, 0);
@@ -250,7 +249,7 @@ void main() {
       v.dispose();
     });
 
-    testWidgets('fix-1215: microphone already allowed -> no reason dialog',
+    testWidgets('fix-1215: once explained, the card listen needs no dialog',
         (tester) async {
       final ctx = await _ctx(tester);
       final eng = FakeSpeech();
@@ -259,11 +258,13 @@ void main() {
           askReason: (_) async {
             asked++;
             return true;
-          },
-          micDenied: () async => false);
+          });
+      await v.start(ctx, TextEditingController()); // the user's own mic tap
+      await v.stop();
+      expect(asked, 1);
       await v.start(ctx, TextEditingController(), explain: false);
-      expect(asked, 0);
-      expect(eng.listens, 1);
+      expect(asked, 1);
+      expect(eng.listens, 2);
       expect(v.lastStartListened, isTrue);
       await v.stop();
       v.dispose();
