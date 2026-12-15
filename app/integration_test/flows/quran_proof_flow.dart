@@ -231,7 +231,8 @@ void registerQuranProofFlows() {
       await f.scrollToBuilt(fast, what: 'fast day 1');
       await f.tap(fast, settleSeconds: 1.5);
       await f.waitFor(find.descendant(
-          of: find.byType(RamadanFastingTracker), matching: find.byIcon(Icons.check_rounded)),
+          // the tracker's own count "1/30" (signature is (total, kept))
+          of: find.byType(RamadanFastingTracker), matching: find.text(f.t.ramadanFastingCount('30', '1'))),
           what: 'day 1 ticked');
       await f.shot('tracker-ticked');
       await f.back();
@@ -244,7 +245,8 @@ void registerQuranProofFlows() {
       f.expectVisible(_sees(f.t.rmd2QuranPages('2')), '2 pages kept');
       await f.scrollToBuilt(find.byType(RamadanFastingTracker), what: 'fasting tracker');
       await f.scrollToBuilt(find.descendant(
-          of: find.byType(RamadanFastingTracker), matching: find.byIcon(Icons.check_rounded)),
+          // the tracker's own count "1/30" (signature is (total, kept))
+          of: find.byType(RamadanFastingTracker), matching: find.text(f.t.ramadanFastingCount('30', '1'))),
           what: 'fast day 1 kept');
       await f.shot('tracker-kept');
       await f.back();
