@@ -70,6 +70,8 @@ import 'flows/food_calories_proof_flow.dart'; // e2e-22-37 (row 37)
 import 'flows/ride_food_proof_flow.dart'; // e2e-17-43 (row 43)
 import 'flows/wedding_rsvp_proof_flow.dart'; // e2e-42-44 (row 42)
 import 'flows/farmer_proof_flow.dart'; // e2e-42-44 (row 44)
+import 'flows/job_hunter_proof_flow.dart'; // e2e-27-34 (row 27)
+import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'support/harness.dart';
 
 void main() {
@@ -184,6 +186,12 @@ void main() {
   if (only.split(',').contains('wedfarm')) {
     registerWeddingRsvpProofFlows();
     registerFarmerProofFlows();
+  }
+  // e2e-27-34: Job Hunter (row 27) + Unseen World travel discovery (row 34)
+  // -> opt-in (e2e.yml start+jobtravel)
+  if (only.split(',').contains('jobtravel')) {
+    registerJobHunterProofFlows();
+    registerUnseenWorldProofFlows();
   }
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the

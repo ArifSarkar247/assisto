@@ -3010,6 +3010,13 @@ class JobViewSet(OwnedViewSet):
                               match_reason=reason)
         log(self.request.user, "job.match", id=obj.id, score=score)
 
+    def perform_destroy(self, instance):
+        from .models import PaCollectionItem
+        from .serializers import JOB_META_COLLECTION
+        PaCollectionItem.objects.filter(user=self.request.user, collection=JOB_META_COLLECTION,
+                                        data__job_id=instance.id).delete()
+        super().perform_destroy(instance)
+
 
 class JobTailorView(APIView):
     """Generate a tailored CV + cover letter for a job (AI; needs-key state).
@@ -3024,10 +3031,12 @@ class JobTailorView(APIView):
         res = jobs.tailor_documents(request.user, j.jd,
                                     extra=request.data.get("extra", ""), lang=req_lang(request))
         if res.get("cv_text"):
+            # e2e-27-34: the drafts are attached; the tracker stage is the
+            # user's (was set to "drafted", which no tracker tab shows -> the
+            # job vanished from the tracker and could not be moved on)
             j.cv_text = res["cv_text"]
             j.cover_letter = res.get("cover_letter", "")
-            j.status = "drafted"
-            j.save(update_fields=["cv_text", "cover_letter", "status"])
+            j.save(update_fields=["cv_text", "cover_letter"])
         res["can_send"] = integrations.is_enabled("google_oauth")
         res["send_note"] = (pick(lang,
                                  "নিজের Gmail থেকে পাঠাতে Gmail যোগ করুন; অটো-অ্যাপ্লাই কখনো নয়।",

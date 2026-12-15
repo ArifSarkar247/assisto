@@ -46,8 +46,7 @@ class UnseenCard extends StatelessWidget {
     final meta = catMeta(dest.cat);
     final bn = Localizations.localeOf(context).languageCode == 'bn';
     final tx = uwText(t, dest, bn); // lifebar: Bangla prose in a Bangla UI
-    final cost = t.unseenCostRange(toLocalDigits(_bdt(dest.approxCostLow), bn),
-        toLocalDigits(_bdt(dest.approxCostHigh), bn));
+    final cost = t.unseenCostRange(uwMoney(dest.approxCostLow, bn), uwMoney(dest.approxCostHigh, bn));
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -102,7 +101,7 @@ class UnseenCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (distanceMeters != null)
               _chipRow(scheme, Icons.near_me_rounded,
-                  t.unseenKmAway(toLocalDigits(_km(distanceMeters!), bn))),
+                  t.unseenKmAway(_km(distanceMeters!, bn))),
             _fact(scheme, Icons.event_available_rounded, t.unseenBestSeason,
                 '${tx.best}  ($seasonLabel)'),
             _fact(scheme, Icons.directions_bus_rounded, t.unseenHowToGet,
@@ -176,6 +175,10 @@ class UnseenCard extends StatelessWidget {
 
   // Bangla/Latin digits are locale-rendered by the framework via String; here
   // we only format numbers (no Bangla literals).
-  static String _bdt(int v) => v.toString();
-  static String _km(double m) => (m / 1000).toStringAsFixed(1);
+  /// e2e-27-34: far places read "12,333 km" (grouped, no decimal); near
+  /// ones keep one decimal ("8.4 km").
+  static String _km(double m, bool bn) {
+    final km = m / 1000;
+    return km >= 100 ? uwMoney(km.round(), bn) : toLocalDigits(km.toStringAsFixed(1), bn);
+  }
 }

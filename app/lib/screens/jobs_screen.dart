@@ -155,23 +155,39 @@ class _JobsScreenState extends State<JobsScreen> {
       }),
     );
     if (ok != true || !mounted) return;
-    final sal = parseIntInput(salary.text.replaceAll(RegExp(r'[^0-9]'), ''));
+    // e2e-27-34: a salary typed on a Bangla keyboard was stripped to nothing by a
+    // Latin-only filter -> the salary was silently lost
+    final sal = parseIntInput(salary.text.replaceAll(RegExp('[^0-9\u09E6-\u09EF]'), ''));
+    await _post({
+      'title': title.text.trim(),
+      'company': company.text.trim(),
+      'jd': jd.text.trim(),
+      if (cat.isNotEmpty) 'category': cat,
+      if (type.isNotEmpty) 'job_type': type,
+      if (exp.isNotEmpty) 'experience': exp,
+      if (location.text.trim().isNotEmpty) 'location': location.text.trim(),
+      if (sal != null && sal > 0) 'salary': sal,
+    }, tr);
+  }
+
+  /// e2e-27-34: a job added with no network was lost with the dialog; the
+  /// failure now keeps the typed job and offers Try again (saved once).
+  Future<void> _post(Map<String, dynamic> body, AppLocalizations tr) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await context.read<AppState>().api.createItem('jobs', {
-        'title': title.text.trim(),
-        'company': company.text.trim(),
-        'jd': jd.text.trim(),
-        if (cat.isNotEmpty) 'category': cat,
-        if (type.isNotEmpty) 'job_type': type,
-        if (exp.isNotEmpty) 'experience': exp,
-        if (location.text.trim().isNotEmpty) 'location': location.text.trim(),
-        if (sal != null && sal > 0) 'salary': sal,
-      });
-      messenger.showSnackBar(SnackBar(content: Text(tr.lbWJobsAdded)));
+      await context.read<AppState>().api.createItem('jobs', body);
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(tr.lbWJobsAdded)));
       await _load();
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(tr.lbWJobsAddFailed)));
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(
+            key: const ValueKey('jh-add-failed'),
+            duration: const Duration(seconds: 30),
+            content: Text(tr.lbWJobsAddFailed),
+            action: SnackBarAction(label: tr.retry, onPressed: () => _post(body, tr))));
     }
   }
 
