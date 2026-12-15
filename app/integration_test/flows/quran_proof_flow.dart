@@ -1,0 +1,273 @@
+// e2e-49-31 (board row 31: Quran reading, Noorani, Ramadan tracker) —
+// emulator E2E proof. Run by e2e.yml with group=start+quranproof
+// (settings_e2eproof + seed_safe_faith: `quran` + `quran_learn` allow-listed
+// for demo user A). The REAL app; Quran text is the bundled Tanzil text and
+// is only READ here (never changed). No ads on these screens (fenced).
+//
+//   qr1  Quran: the sura list opens (time measured) -> read Al-Fatiha ->
+//        bookmark 1:2 -> back: "Continue reading" + the Bookmarks tab show it
+//        -> tap it reopens the reader -> para 30 -> backend unreachable:
+//        Al-Ikhlas still opens with the Arabic + an honest meaning line and
+//        Try again (no dead end) -> online again -> Try again
+//   qr2  Noorani (learn to read): start -> first lesson -> select a letter ->
+//        "I learned this" -> back: today's goal counts it -> leave + reopen:
+//        progress kept (on the phone)
+//   qr3  Ramadan: times for the saved district -> change district (search)
+//        -> tracker: tick Fajr + 2 Quran pages + fast day 1 -> leave and
+//        reopen: all kept -> backend unreachable: the saved times are shown
+//        with their date (not an error) -> online again
+import 'dart:io';
+
+import 'package:assisto/config.dart';
+import 'package:assisto/l10n/quran_learn_content.dart' show kQlStages;
+import 'package:assisto/widgets/ramadan_district.dart' show RamadanCache;
+import 'package:assisto/widgets/ramadan_fasting_tracker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/harness.dart';
+
+final _tag = (DateTime.now().millisecondsSinceEpoch % 100000).toString().padLeft(5, '0');
+
+Finder _sees(String s) => find.byWidgetPredicate((w) =>
+    (w is Text && (w.data ?? w.textSpan?.toPlainText() ?? '').contains(s)) ||
+    (w is RichText && w.text.toPlainText().contains(s)));
+
+/// Block / unblock the test backend for the phone (tools/reality/run_flows.sh
+/// REALITY_NETSPEED: real TCP resets on the runner) and wait until it is so.
+Future<void> _net(RFlow f, String arg) async {
+  final file = 'qr_netspeed_${arg}_$_tag';
+  final d = await f.tester.runAsync(() => f.h.outDir());
+  final ack = File('${d!.path}/acks/$file');
+  // ignore: avoid_print
+  print('REALITY_NETSPEED $arg $file');
+  final end = DateTime.now().add(const Duration(seconds: 40));
+  while (DateTime.now().isBefore(end)) {
+    await f.tester.pump(const Duration(milliseconds: 250));
+    if (await f.tester.runAsync(() => ack.exists()) == true) break;
+  }
+  final off = arg == 'block';
+  await f.eventually(off ? 'the backend is UNREACHABLE' : 'the backend answers again',
+      () async => (await _reachable()) != off,
+      seconds: off ? 30 : 60);
+}
+
+Future<bool> _reachable() async {
+  final hc = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+  try {
+    final req = await hc.getUrl(Uri.parse('${AppConfig.apiBase}/api/v1/features?fv=2'))
+        .timeout(const Duration(seconds: 4));
+    final res = await req.close().timeout(const Duration(seconds: 4));
+    await res.drain<void>().timeout(const Duration(seconds: 4));
+    return true;
+  } catch (_) {
+    return false;
+  } finally {
+    hc.close(force: true);
+  }
+}
+
+Future<void> _openSura(RFlow f, int n) async {
+  final tile = find.byKey(Key('quran-sura-$n'));
+  await f.scrollToBuilt(tile, what: 'sura $n in the list');
+  await f.tap(tile, settleSeconds: 3);
+  await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader of sura $n');
+}
+
+void registerQuranProofFlows() {
+  realityFlow('qr1_quran_read_bookmark_offline', 'Quran proof',
+      'Quran: sura list (timed) -> read -> bookmark -> Continue reading + Bookmarks -> para 30 -> backend down: Arabic still there + honest meaning line + Try again',
+      (f) async {
+    await f.home();
+    await f.step('open Quran: the sura list appears (time measured)', () async {
+      final sw = Stopwatch()..start();
+      await f.openRoute('quran', settleSeconds: 0.5);
+      await f.waitFor(find.byKey(const Key('quran-sura-1')), seconds: 30, what: 'sura list');
+      f.note('sura list on screen after ${sw.elapsedMilliseconds} ms (route push -> first sura tile)');
+      await f.shot('suras');
+    });
+    await f.step('read Al-Fatiha and bookmark verse 2', () async {
+      await _openSura(f, 1);
+      final bm = find.byKey(const Key('quran-bm-2'));
+      await f.scrollToBuilt(bm, what: 'bookmark button of 1:2');
+      await f.tap(bm, settleSeconds: 1.5);
+      if (f.tester.widget<IconButton>(bm).color == null) {
+        throw TestFailure('1:2 did not turn bookmarked');
+      }
+      await f.shot('fatiha-bookmarked');
+      await f.back();
+    });
+    await f.step('back on the list: "Continue reading" + Bookmarks tab show it', () async {
+      await f.waitFor(find.byKey(const Key('quran-continue')), what: 'Continue reading card');
+      await f.tap(find.text(f.t.qrnTabBookmarks), settleSeconds: 2);
+      await f.waitFor(find.byKey(const Key('quran-bookmarks')), what: 'bookmarks list');
+      await f.shot('bookmarks');
+      await f.tap(find.descendant(
+          of: find.byKey(const Key('quran-bookmarks')), matching: find.byType(InkWell)).first,
+          settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('quran-reader')), what: 'reader from the bookmark');
+      await f.waitFor(find.byKey(const Key('quran-bm-2')), what: 'verse 1:2 in the reader');
+      await f.back();
+    });
+    await f.step('paras tab: para 30 opens', () async {
+      await f.tap(find.byKey(const Key('quran-tab-juz')), settleSeconds: 2);
+      final p30 = find.byKey(const Key('quran-juz-30'));
+      await f.scrollToBuilt(p30, what: 'para 30');
+      await f.tap(p30, settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('quran-reader')), what: 'para 30 reader');
+      await f.shot('para30');
+      await f.back();
+      await f.tap(find.text(f.t.qrnTabSuras), settleSeconds: 2);
+    });
+    await f.step('backend unreachable: Al-Ikhlas still reads; honest meaning line + Try again', () async {
+      await _net(f, 'block');
+      try {
+        // jump by reference (scrolling 112 suras took >15 s, run 49452962541)
+        await f.tester.enterText(find.byKey(const Key('quran-search')), '112:1');
+        await f.pumpFor(const Duration(milliseconds: 600));
+        await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
+        await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader of sura 112');
+        await f.waitFor(find.byKey(const Key('quran-bm-1')), what: 'verse 112:1 with the bundled Arabic');
+        await f.waitFor(find.byKey(const Key('quran-meaning-retry')), seconds: 40,
+            what: 'honest "meaning could not load" line with Try again');
+        await f.shot('ikhlas-offline');
+      } finally {
+        await _net(f, 'unblock');
+      }
+      final retry = find.descendant(
+          of: find.byKey(const Key('quran-meaning-retry')), matching: find.byType(TextButton));
+      await f.tap(retry, settleSeconds: 6);
+      final back = await f.appears(find.byKey(const Key('quran-src-bn')), seconds: 15);
+      f.note(back
+          ? 'online again: Try again brought the Bangla meaning (QuranEnc via the server)'
+          : 'online again: the CI server could not reach QuranEnc; the honest line stays (no crash, no dead end)');
+      await f.shot('ikhlas-online');
+      await f.back();
+    });
+  }, timeout: const Duration(minutes: 5));
+
+  realityFlow('qr2_noorani_lesson_progress', 'Quran proof',
+      'Noorani: start -> first lesson -> letter -> "I learned this" -> today counts it -> reopen: progress kept',
+      (f) async {
+    await f.home();
+    final first = kQlStages.first.lessons.first;
+    final item = first.items.first;
+    await f.step('open Learn to read Quran', () async {
+      await f.openRoute('quran_learn', settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('ql-home')), seconds: 20, what: 'Noorani home');
+      await f.waitFor(find.byKey(const Key('ql-today')), what: 'today card');
+      await f.shot('ql-home');
+    });
+    await f.step('first lesson: mark the first letter learned', () async {
+      // a new learner: the big "Start" button opens the first lesson
+      await f.tap(find.byKey(const Key('ql-continue')), settleSeconds: 3);
+      await f.waitFor(find.byKey(Key('ql-lesson-body-${first.id}')), seconds: 20, what: 'lesson body');
+      final tile = find.byKey(Key('ql-tile-${item.id}'));
+      if (tile.evaluate().isNotEmpty) await f.tap(tile, settleSeconds: 1);
+      final learned = find.byKey(Key('ql-learned-${item.id}'));
+      await f.scrollToBuilt(learned, what: '"I learned this" button');
+      await f.tap(learned, settleSeconds: 2);
+      await f.waitFor(_sees(f.t.qlLearned), what: 'button now says learned');
+      await f.shot('letter-learned');
+      await f.back();
+    });
+    await f.step('home: today counts it; leave + reopen: still there', () async {
+      await f.waitFor(find.byKey(const Key('ql-today')), what: 'today card');
+      await f.waitFor(_sees(f.t.qlToday('1', '#').split('#').first.trim()), what: 'today: 1 learned');
+      await f.back();
+      await f.openRoute('quran_learn', settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('ql-home')), seconds: 20, what: 'Noorani home again');
+      // "Continue" now names the lesson in progress
+      await f.waitFor(_sees(f.t.qlContinue('#').split('#').first.trim()), what: 'Continue <lesson>');
+      await f.tap(find.byKey(const Key('ql-continue')), settleSeconds: 3);
+      await f.waitFor(find.byKey(Key('ql-lesson-body-${first.id}')), seconds: 20, what: 'lesson body');
+      final tile = find.byKey(Key('ql-tile-${item.id}'));
+      if (tile.evaluate().isNotEmpty) await f.tap(tile, settleSeconds: 1);
+      final learned = find.byKey(Key('ql-learned-${item.id}'));
+      await f.scrollToBuilt(learned, what: '"I learned this" button');
+      final label = find.descendant(of: learned, matching: find.text(f.t.qlLearned));
+      if (label.evaluate().isEmpty) throw TestFailure('progress was lost after reopening');
+      await f.shot('progress-kept');
+      await f.back();
+    });
+  }, timeout: const Duration(minutes: 4));
+
+  realityFlow('qr3_ramadan_tracker_offline', 'Quran proof',
+      'Ramadan: district times -> change district -> tick prayer + pages + fast day -> reopen: kept -> backend down: saved times with date',
+      (f) async {
+    await f.home();
+    // a returning user with a saved district (the first-time GPS / district
+    // prompt is covered by widget tests; the emulator would show the OS
+    // location dialog here)
+    await f.tester.runAsync(() => RamadanCache.setDistrict('dhaka'));
+    await f.step('open Ramadan: times for Dhaka', () async {
+      await f.openRoute('ramadan', settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('ramadan-district-chip')), seconds: 25, what: 'district chip');
+      f.expectVisible(_sees('Dhaka'), 'Dhaka times');
+      await f.shot('ramadan-dhaka');
+    });
+    await f.step('change district: search "Gazi" -> Gazipur', () async {
+      await f.tap(find.byKey(const Key('ramadan-change-district')), settleSeconds: 3);
+      await f.tester.enterText(find.byKey(const Key('ramadan-district-search')), 'Gazi');
+      await f.pumpFor(const Duration(milliseconds: 800));
+      await f.tap(find.byKey(const Key('ramadan-district-gazipur')), settleSeconds: 4);
+      await f.waitFor(_sees('Gazipur'), seconds: 20, what: 'Gazipur times');
+      await f.shot('ramadan-gazipur');
+    });
+    await f.step('tracker: Fajr + 2 Quran pages + fast day 1', () async {
+      final fajr = find.byKey(const Key('faith-prayer-0'));
+      await f.scrollToBuilt(fajr, what: 'Fajr chip');
+      if (f.tester.widget<FilterChip>(fajr).selected) await f.tap(fajr);
+      await f.tap(fajr, settleSeconds: 1);
+      final plus = find.byKey(const Key('faith-pages-plus'));
+      await f.tap(plus, settleSeconds: 0.6);
+      await f.tap(plus, settleSeconds: 1);
+      await f.waitFor(_sees(f.t.rmd2QuranPages('2')), what: '2 pages today');
+      // the tracker is further down a lazy list: build it first, then its day 1
+      await f.scrollToBuilt(find.byType(RamadanFastingTracker), what: 'fasting tracker');
+      await f.scrollToBuilt(find.text(f.t.ramadanFastingTitle), what: 'fasting tracker title');
+      final fast = find.descendant(
+          of: find.byType(RamadanFastingTracker), matching: find.byType(InkWell)).first;
+      await f.scrollToBuilt(fast, what: 'fast day 1');
+      await f.tap(fast, settleSeconds: 1.5);
+      await f.waitFor(find.descendant(
+          // the tracker's own count "1/30" (signature is (total, kept))
+          of: find.byType(RamadanFastingTracker), matching: find.text(f.t.ramadanFastingCount('30', '1'))),
+          what: 'day 1 ticked');
+      await f.shot('tracker-ticked');
+      await f.back();
+    });
+    await f.step('reopen: prayer, pages and the fast are kept', () async {
+      await f.openRoute('ramadan', settleSeconds: 4);
+      final fajr = find.byKey(const Key('faith-prayer-0'));
+      await f.scrollToBuilt(fajr, seconds: 25, what: 'Fajr chip');
+      if (!f.tester.widget<FilterChip>(fajr).selected) throw TestFailure('Fajr tick lost');
+      f.expectVisible(_sees(f.t.rmd2QuranPages('2')), '2 pages kept');
+      await f.scrollToBuilt(find.byType(RamadanFastingTracker), what: 'fasting tracker');
+      await f.scrollToBuilt(find.descendant(
+          // the tracker's own count "1/30" (signature is (total, kept))
+          of: find.byType(RamadanFastingTracker), matching: find.text(f.t.ramadanFastingCount('30', '1'))),
+          what: 'fast day 1 kept');
+      await f.shot('tracker-kept');
+      await f.back();
+    });
+    await f.step('backend unreachable: saved times shown with their date', () async {
+      await _net(f, 'block');
+      try {
+        await f.openRoute('ramadan', settleSeconds: 4);
+        await f.waitFor(_sees(f.t.rmd2Offline('#').split('#').first.trim()), seconds: 40,
+            what: 'the "no internet — saved times" line');
+        f.expectVisible(_sees('Gazipur'), 'saved Gazipur times');
+        if (_sees(f.t.ramadanFetchFailed).evaluate().isNotEmpty) {
+          throw TestFailure('an error box instead of the saved times');
+        }
+        await f.shot('ramadan-offline');
+        await f.back();
+      } finally {
+        await _net(f, 'unblock');
+      }
+      // tidy: the next run starts from Dhaka again
+      await f.tester.runAsync(() => RamadanCache.setDistrict('dhaka'));
+    });
+  }, timeout: const Duration(minutes: 5));
+}

@@ -279,3 +279,18 @@ class FanOut(Base):
         FA.sos(self.rina, lat=23.7, lng=90.4, client_id="s3")
         self.assertFalse(FamilyAlertDelivery.objects.filter(recipient=self.dad,
                                                             kind="sos").exists())
+
+
+class GuardianLinkLockTests(TestCase):
+    """e2e-49-31: approve / remove were HTTP 500 on PostgreSQL (emulator run
+    49450369979: "FOR UPDATE cannot be applied to the nullable side of an
+    outer join" — `guardian` is a nullable FK pulled in by select_related).
+    The lock must be on the link row only."""
+
+    def test_locks_only_the_link_row(self):
+        import inspect
+
+        from core import guardian_links as GL
+        for fn in (GL.decide, GL.remove):
+            src = inspect.getsource(fn)
+            self.assertIn('select_for_update(of=("self",))', src, fn.__name__)

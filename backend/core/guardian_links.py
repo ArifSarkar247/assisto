@@ -302,7 +302,7 @@ def decide(user, link_id, approve, now=None):
     from .models import GuardianLink
     now = now or timezone.now()
     with transaction.atomic():
-        link = (GuardianLink.objects.select_for_update().select_related("child", "guardian")
+        link = (GuardianLink.objects.select_for_update(of=("self",)).select_related("child", "guardian")
                 .filter(pk=link_id).first())
         if link is None or not _approver_ok(user, link):
             raise LinkError("not_found", 404)
@@ -355,7 +355,7 @@ def remove(user, link_id, now=None):
     from .models import GuardianLink
     now = now or timezone.now()
     with transaction.atomic():
-        link = (GuardianLink.objects.select_for_update().select_related("child", "guardian")
+        link = (GuardianLink.objects.select_for_update(of=("self",)).select_related("child", "guardian")
                 .filter(pk=link_id).first())
         if link is None or link.state not in ("approved",) + LIVE:
             raise LinkError("not_found", 404)
