@@ -383,7 +383,41 @@ def parse_reply(raw):
     return {"kind": "other", "label_text": "", "answer": t}
 
 
-def postprocess(parsed, *, question="", device_text="", lang="bn", face_in_photo=False):
+# e2e-42-44: the crop prompt says "never give a dose, mix ratio or spray
+# amount", but nothing enforced it — a model reply "Mancozeb 2 g per litre of
+# water" reached the farmer as written. A farm-chemical amount (g / ml / kg /
+# litre, Latin or Bangla digits) is now dropped sentence by sentence,
+# with an honest note to follow the product label.
+_FARM_DOSE_RE = re.compile(
+    r"([0-9০-৯]+(?:[.,][0-9০-৯]+)?\s*(?:-|–|থেকে|to)?\s*[0-9০-৯]*\s*"
+    r"(?:mg|g|gm|grams?|kg|ml|cc|l|litres?|liters?|tablespoons?|tbsp|teaspoons?|tsp|"
+    r"মি\.?\s*লি|মিলি|সিসি|গ্রাম|গ্রা|কেজি|লিটার|চামচ)(?![a-zA-Z])"
+    r"|(?:প্রতি|per)\s+(?:লিটার|litre|liter|শতক|বিঘা|একর|acre|hectare|হেক্টর))",
+    re.IGNORECASE)
+FARM_DOSE_REMOVED = {
+    "en": "(A spray amount was removed — use only the amount printed on the product label.)",
+    "bn": "(স্প্রের মাত্রা সরিয়ে দেওয়া হয়েছে — শুধু প্যাকেটের লেবেলে লেখা মাত্রা মানুন।)",
+}
+
+
+def strip_farm_doses(answer, lang="bn"):
+    """-> (answer without any farm-chemical amount, sentences removed)."""
+    kept, removed = [], 0
+    for line in re.split(r"(?<=[.!?।\n])\s*", answer or ""):
+        if not line.strip():
+            continue
+        if _FARM_DOSE_RE.search(line):
+            removed += 1
+            continue
+        kept.append(line.strip())
+    out = " ".join(kept).strip()
+    if removed:
+        out = (out + " " + FARM_DOSE_REMOVED["bn" if lang == "bn" else "en"]).strip()
+    return out, removed
+
+
+def postprocess(parsed, *, question="", device_text="", lang="bn", face_in_photo=False,
+                purpose=""):
     """Safety post-processing of a provider reply. Returns
     {answer, kind, medicine, doses_removed, face_refused}."""
     lang = "bn" if lang == "bn" else "en"
@@ -423,6 +457,9 @@ def postprocess(parsed, *, question="", device_text="", lang="bn", face_in_photo
         out["doses_removed"] = removed
         if DOCTOR_NOTE[lang] not in answer:
             answer = (answer + "\n\n" + DOCTOR_NOTE[lang]).strip()
+    if purpose_of(purpose) == "crop":          # e2e-42-44: never a spray dose
+        answer, n = strip_farm_doses(answer, lang)
+        out["doses_removed"] += n
     out["answer"] = answer
     return out
 

@@ -75,6 +75,11 @@ BOARD = {
     # e2e-17-43: ride & food (e2e.yml group=start+ridefood)
     "rf1_ride_food_handoff_bn": [43], "rf2_ride_open_fails_retry": [43],
     "rf3_food_diary_money_offline_bn": [43],
+    # e2e-42-44: wedding RSVP + farmer mode (e2e.yml group=start+wedfarm)
+    "we1_event_guest_rsvp_link": [42], "we2_family_link_stale_edit_revoke": [42],
+    "we3_budget_bangla_digits": [42], "we4_offline_and_bangla_200": [42],
+    "fm1_ledger_livestock_bn": [44], "fm2_crop_photo_credits_no_dose": [44],
+    "fm3_offline_help_retry_bn200": [44],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -141,6 +146,11 @@ def expected():
         # e2e-17-43: ride & food (e2e.yml group=start+ridefood)
         files = ["app/integration_test/flows/ride_food_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(rf\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "wedfarm" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-42-44: wedding RSVP + farmer mode (e2e.yml group=start+wedfarm)
+        files = ["app/integration_test/flows/wedding_rsvp_proof_flow.dart",
+                 "app/integration_test/flows/farmer_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:we|fm)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

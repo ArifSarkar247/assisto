@@ -70,9 +70,15 @@ class _WeddingEventsScreenState extends State<WeddingEventsScreen> {
     _load();
   }
 
+  bool _loaded = false; // e2e-42-44: a refresh keeps the screen + its tab
+
   Future<void> _load() async {
+    // e2e-42-44: only the FIRST load shows the skeleton. A refresh after a
+    // save used to swap the whole screen for the skeleton, which rebuilt the
+    // tabs and threw the host back to Overview after every guest / budget /
+    // task save; a failed refresh keeps what is on screen and says so.
     setState(() {
-      _loading = true;
+      _loading = !_loaded;
       _error = false;
     });
     final api = context.read<AppState>().api;
@@ -87,9 +93,17 @@ class _WeddingEventsScreenState extends State<WeddingEventsScreen> {
       _guests = res[1];
       _budget = res[2];
       _tasks = res[3];
+      _loaded = true;
     } catch (e) {
-      _error = true;
       _failCause = e;
+      if (_loaded) {
+        if (mounted) {
+          final tr = AppLocalizations.of(context);
+          _toast(context, honestFailText(tr, e, otherwise: tr.weddingLoadError));
+        }
+      } else {
+        _error = true;
+      }
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -727,6 +741,7 @@ class _GuestEditorState extends State<_GuestEditor> {
         const SizedBox(height: Gap.md),
         DropdownButtonFormField<String>(
           initialValue: _rsvp,
+          isExpanded: true, // e2e-42-44: long Bangla labels at 200% text
           decoration: InputDecoration(labelText: tr.weddingRsvpLabel),
           items: [
             for (final r in WeddingEngine.rsvpStates)
@@ -768,12 +783,24 @@ class _GuestEditorState extends State<_GuestEditor> {
       return;
     }
     setState(() => _saving = true);
-    final body = {
+    final body = <String, dynamic>{
       'name': name,
-      'rsvp': _rsvp,
-      'plus_ones': parseIntInput(_plus.text.trim()) ?? 0,
       'phone': _phone.text.trim(), // p3life
     };
+    // e2e-42-44: the guest may have answered by the RSVP link while this
+    // sheet was open (or the list was loaded) — a host edit of the name or
+    // phone must never overwrite that answer with the stale one. The answer
+    // is only sent when the host changed it here, and is then the host's.
+    final ex = widget.existing;
+    final plus = parseIntInput(_plus.text.trim()) ?? 0;
+    final r0 = (ex?['rsvp'] ?? 'invited').toString();
+    final oldRsvp = WeddingEngine.rsvpStates.contains(r0) ? r0 : 'invited';
+    final oldPlus = int.tryParse('${ex?['plus_ones'] ?? 0}') ?? 0;
+    if (ex == null || _rsvp != oldRsvp || plus != oldPlus) {
+      body['rsvp'] = _rsvp;
+      body['plus_ones'] = plus;
+      if (ex != null) body['rsvp_via'] = 'host';
+    }
     try {
       final id = widget.existing?['id'];
       if (id is int) {
@@ -825,19 +852,21 @@ class _BudgetTab extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(tr.weddingEstimated),
-                              Text(ld(context, WeddingEngine.fmtPoisha(s.totalEstimated)),
+                              Flexible(child: Text(tr.weddingEstimated)), // e2e-42-44: 200%
+                              Flexible(child: Text(ld(context, WeddingEngine.fmtPoisha(s.totalEstimated)),
+                                  textAlign: TextAlign.end,
                                   style: AType.bodyMedium.copyWith(
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w700))),
                             ],
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(tr.weddingActual),
-                              Text(ld(context, WeddingEngine.fmtPoisha(s.totalActual)),
+                              Flexible(child: Text(tr.weddingActual)),
+                              Flexible(child: Text(ld(context, WeddingEngine.fmtPoisha(s.totalActual)),
+                                  textAlign: TextAlign.end,
                                   style: AType.bodyMedium.copyWith(
-                                      fontWeight: FontWeight.w700)),
+                                      fontWeight: FontWeight.w700))),
                             ],
                           ),
                           const Divider(),
@@ -851,13 +880,14 @@ class _BudgetTab extends StatelessWidget {
                                     : scheme.primary),
                             const SizedBox(width: Gap.sm),
                             Expanded(
-                              child: Text(
+                              // e2e-42-44: Bangla digits like the rest of the card
+                              child: Text(ld(context,
                                 s.overBudget
                                     ? tr.weddingOverBy(WeddingEngine.fmtPoisha(
                                         s.overAmount))
                                     : tr.weddingRemainingAmt(
                                         WeddingEngine.fmtPoisha(
-                                            -s.totalVariance)),
+                                            -s.totalVariance))),
                                 style: AType.bodyMedium.copyWith(
                                     fontWeight: FontWeight.w700,
                                     color: s.overBudget
@@ -914,7 +944,7 @@ class _BudgetTab extends StatelessWidget {
     final changed = await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _BudgetEditor(existing: existing),
+      builder: (_) => SingleChildScrollView(child: _BudgetEditor(existing: existing)), // e2e-42-44: 200% font
     );
     if (changed == true) await onChanged();
   }
@@ -1000,6 +1030,7 @@ class _BudgetEditorState extends State<_BudgetEditor> {
         const SizedBox(height: Gap.lg),
         DropdownButtonFormField<String>(
           initialValue: _category,
+          isExpanded: true, // e2e-42-44: long Bangla labels at 200% text
           decoration: InputDecoration(labelText: tr.weddingCategoryLabel),
           items: [
             for (final k in WeddingEngine.categoryKeys)
@@ -1034,12 +1065,26 @@ class _BudgetEditorState extends State<_BudgetEditor> {
   Future<void> _save() async {
     final tr = AppLocalizations.of(context);
     final api = context.read<AppState>().api;
+    // e2e-42-44: read the amount like every other money field (Bangla
+    // digits, the taka sign, "/-"): WeddingEngine.toPoisha only knew Latin
+    // digits and saved a Bangla-keyboard amount as ৳0 without a word.
+    int? amount(TextEditingController c, String label) {
+      final raw = c.text.trim();
+      if (raw.isEmpty) return 0;
+      final p = takaToPoishaInput(raw);
+      if (p == null || p < 0) _toast(context, tr.p3lBadAmount(label));
+      return (p == null || p < 0) ? null : p;
+    }
+    final est = amount(_estimated, tr.weddingEstimatedLabel);
+    if (est == null) return;
+    final act = amount(_actual, tr.weddingActualLabel);
+    if (act == null) return;
     setState(() => _saving = true);
     // store INTEGER POISHA so the backend/engine read it back exactly
     final body = {
       'category': _category,
-      'estimated': WeddingEngine.toPoisha(_estimated.text.trim()),
-      'actual': WeddingEngine.toPoisha(_actual.text.trim()),
+      'estimated': est,
+      'actual': act,
     };
     try {
       final id = widget.existing?['id'];
@@ -1142,7 +1187,7 @@ class _TasksTab extends StatelessWidget {
     final changed = await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _TaskEditor(existing: existing),
+      builder: (_) => SingleChildScrollView(child: _TaskEditor(existing: existing)), // e2e-42-44: 200% font
     );
     if (changed == true) await onChanged();
   }
