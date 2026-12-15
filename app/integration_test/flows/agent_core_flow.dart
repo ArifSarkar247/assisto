@@ -204,7 +204,10 @@ void registerAgentCoreFlows() {
       await f.scrollToBuilt(ok, seconds: 30, what: 'Approve button');
       if (!await exists()) throw TestFailure('deleted before Approve');
       await f.tap(ok, settleSeconds: 4);
-      await f.eventually('server: the note is gone', () async => !(await exists()));
+      // the probe runs inside eventually (already off the fake clock): no
+      // f.net here (run 49486413360: the nested runAsync never answered)
+      await f.eventually('server: the note is gone', () async =>
+          !(await api.listItems('notes')).any((n) => n['id'] == noteId));
       await f.pumpFor(const Duration(seconds: 3));
       await f.shot('ag2-approved');
     });

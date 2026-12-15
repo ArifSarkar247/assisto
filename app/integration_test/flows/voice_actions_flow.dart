@@ -162,6 +162,22 @@ Future<bool> _reachable() async {
 }
 
 final _yes = find.byKey(const ValueKey('va_confirm_yes'));
+
+/// The confirm card also listens for a spoken "yes / no". On the first listen
+/// of the session the app explains the microphone first (a dialog over the
+/// card, run 49486413360: the Cancel tap closed that dialog instead). Answer
+/// it like a user ("Continue"), then use the card.
+Future<void> _card(RFlow f) async {
+  await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+  final reason = find.byKey(const Key('perm-reason-mic'));
+  if (await f.appears(reason, seconds: 5)) {
+    await f.shot('mic-reason-over-card');
+    await f.tap(find.byKey(const Key('perm-reason-yes')), settleSeconds: 2);
+    f.note('the microphone reason showed over the confirm card once');
+  }
+  await f.pumpFor(const Duration(seconds: 2));
+  await f.waitFor(_yes, what: 'confirm card after the mic step');
+}
 final _cancel = find.byKey(const ValueKey('va_confirm_cancel'));
 
 void registerVoiceActionFlows() {
@@ -174,7 +190,7 @@ void registerVoiceActionFlows() {
       await _openVoice(f);
       await f.step('"call karim" -> confirm card with the match; Cancel -> nothing', () async {
         await _say(f, 'call karim');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         f.expectVisible(_sees(_en.vaConfirmCallTitle('Reality Karim')), 'card title "Call Reality Karim?"');
         f.expectVisible(_sees(_karimPhone), 'the number on the card');
         await f.shot('va1-call-card');
@@ -185,7 +201,7 @@ void registerVoiceActionFlows() {
       });
       await f.step('again -> Call now -> exactly that number, once', () async {
         await _say(f, 'call karim');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         await f.tap(_yes, settleSeconds: 3);
         await f.waitFor(_sees(_en.vaCalling('Reality Karim')), what: '"Calling Reality Karim…"');
         if (phone.dialled.length != 1 || phone.dialled.first != _karimPhone) {
@@ -215,16 +231,17 @@ void registerVoiceActionFlows() {
       await _openVoice(f);
       await f.step('confirm card shows who + the words; Cancel -> nothing opened', () async {
         await _say(f, 'whatsapp karim $words');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         f.expectVisible(_sees(_en.vaConfirmWaTitle('Reality Karim')), '"WhatsApp Reality Karim?"');
         f.expectVisible(_sees(words), 'the message on the card');
         await f.shot('va2-wa-card');
         await f.tap(_cancel, settleSeconds: 2);
+        await f.waitFor(_sees(_en.vaCancelled), what: '"cancelled" reply');
         if (phone.links.isNotEmpty) throw TestFailure('opened after Cancel: ${phone.links}');
       });
       await f.step('yes -> WhatsApp opens with the number + the words prefilled', () async {
         await _say(f, 'whatsapp karim $words');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         await f.tap(_yes, settleSeconds: 3);
         await f.eventually('a link was opened', () async => phone.links.isNotEmpty);
         final want = 'https://wa.me/8801700000002?text=${Uri.encodeComponent(words)}';
@@ -277,7 +294,7 @@ void registerVoiceActionFlows() {
       await f.step('confirm card (who + words); Cancel -> B gets nothing', () async {
         final mark = f.httpMark;
         await _say(f, 'message karim on my circle $words');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         f.expectVisible(_sees(_en.vaConfirmCircleTitle(Seed.nameB)), '"Write to Reality Karim in My Circle?"');
         f.expectVisible(_sees(words), 'the words on the card');
         await f.shot('va3-circle-card');
@@ -292,7 +309,7 @@ void registerVoiceActionFlows() {
       });
       await f.step('yes -> sent end-to-end encrypted; B decrypts exactly the words', () async {
         await _say(f, 'message karim on my circle $words');
-        await f.waitFor(_yes, seconds: 15, what: 'confirm card');
+        await _card(f);
         await f.tap(_yes, settleSeconds: 4);
         await f.eventually('B decrypts "$words"', () async => (await bReads()).contains(words),
             seconds: 30);
