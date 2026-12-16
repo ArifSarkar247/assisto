@@ -358,13 +358,16 @@ void registerLearnCertProofFlows() {
       await f.step('forged token / changed id / a fail token are refused; still ONE row', () async {
         final r = await f.net(() => api.postJsonRaw('/learn/certs/claim', {'token': 'forged.$_tag', 'name': _name}));
         if (r['_status'] != 400 || r['reason'] != 'bad_token') throw TestFailure('forged token: $r');
-        var refused = false;
-        try {
-          await f.net(() => api.getJson('/learn/certs/${(cert['id'] as num).toInt() + 100000}'));
-        } on ApiException catch (e) {
-          refused = e.status == 404;
-        }
-        if (!refused) throw TestFailure('a changed certificate id was not refused');
+        // (runAsync swallows a throw — catch inside the closure)
+        final st = await f.net(() async {
+          try {
+            await api.getJson('/learn/certs/${(cert['id'] as num).toInt() + 100000}');
+            return 200;
+          } on ApiException catch (e) {
+            return e.status ?? -1;
+          }
+        });
+        if (st != 404) throw TestFailure('a changed certificate id was not refused (HTTP $st)');
         await _one(f, api);
       });
     } finally {
