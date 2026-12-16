@@ -254,6 +254,12 @@ Play upload-এর পর কয়েক মিনিট লাগে; `PLAY_AP
 
 ---
 
+### রানবুক ১৩ — Assisto Share (১৬ Dec)
+- Webhook: `https://api.lifeassisto.com/api/integrations/share/{vip|public|admin}` — HMAC-SHA256 ("timestamp.body"), ৩০০ সেকেন্ড, ডুপ্লিকেট DB-তে আটকায়, চ্যানেল কখনো মেশে না। কোড: `backend/core/share.py`, `views_share.py`; চুক্তি: `docs/share_contract.md`।
+- Key: `~/.assisto_share.env` (chmod 600) — শুধু `bash ~/assisto/migration/set_share_keys.sh` দিয়ে; রাতের ব্যাকআপে এনক্রিপ্ট হয়ে থাকে। Key বদলালে `sudo systemctl restart assisto`।
+- গ্রুপ/বট: `manage.py share_setup --owner 3` (বারবার চালানো নিরাপদ)। কাজের লুপ `share_tick` চলে `minute_jobs`-এর ভিতরে (VIP মেয়াদ, মনে করানো, সিদ্ধান্ত পাঠানো)।
+- সুইচ: Owner Admin → Assisto Share (বন্ধ থাকলে যাচাই + লগ হয়, পোস্ট হয় না)।
+
 ## ৪. অ্যাকাউন্ট ও ভেন্ডর (key কোথায় — মান নয়)
 
 | সেবা | কাজ | key/অ্যাক্সেস কোথায় |
