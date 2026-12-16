@@ -132,7 +132,7 @@ extension VaAssistoActions on VaExecutor {
           .map((m) => m.cast<String, dynamic>())
           .toList();
     } catch (_) {
-      return VaOutcome(t.vaErrOffline, icon: Icons.cloud_off_rounded, ok: false);
+      return VaOutcome(t.vaErrOffline, icon: Icons.cloud_off_rounded, ok: false, retry: true);
     }
     final found = VaCircle.match(who, members);
     if (found.isEmpty) {

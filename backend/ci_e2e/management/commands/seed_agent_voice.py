@@ -42,9 +42,10 @@ class Command(BaseCommand):
         a.plan_until = timezone.now() + timedelta(days=30)
         a.save(update_fields=["plan", "plan_until"])
         AgentRun.objects.filter(user=a).delete()      # re-runnable
-        if (a.ai_credits or 0) < 40:
+        if (a.ai_credits or 0) < 150:
+            # rows-16-20: ag4/ag5 add ~5 planner calls (the cut ones refunded)
             from core import credits as CR
-            CR.grant(a, CR.FREE, 60, note="e2e-16-20 seed (CI DB only)")
+            CR.grant(a, CR.FREE, 200, note="e2e-16-20 seed (CI DB only)")
         a.refresh_from_db()
 
         checks = [

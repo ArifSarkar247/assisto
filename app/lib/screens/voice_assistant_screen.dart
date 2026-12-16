@@ -293,6 +293,11 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
     }
   }
 
+  void _retry(String said) {
+    if (_phase != _Phase.idle) return; // one command at a time
+    _handle(said);
+  }
+
   void _onUnlocked() {
     _locked = false;
     VaNative.leaveLockScreen();
@@ -506,7 +511,10 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
           ]),
         )
       else
-        _ResultCard(outcome: turn.outcome!),
+        _ResultCard(
+            outcome: turn.outcome!,
+            // rows-16-20: offline -> "Try again" sends the same words again
+            onRetry: turn.outcome!.retry ? () => _retry(turn.said) : null),
     ];
   }
 
@@ -699,13 +707,38 @@ class _Wave extends StatelessWidget {
 /// A result: what Assisto did (or could not do), with follow-up buttons.
 class _ResultCard extends StatefulWidget {
   final VaOutcome outcome;
-  const _ResultCard({required this.outcome});
+  final VoidCallback? onRetry;
+  const _ResultCard({required this.outcome, this.onRetry});
   @override
   State<_ResultCard> createState() => _ResultCardState();
 }
 
 class _ResultCardState extends State<_ResultCard> {
   final Set<int> _used = {};
+  bool? _undone; // rows-16-20: null = not tried, true = undone, false = failed
+  bool _retried = false;
+
+  static bool _isUndo(VaButton b) => b.undo || b.icon == Icons.undo_rounded;
+
+  Future<void> _tap(int i) async {
+    final b = widget.outcome.buttons[i];
+    if (!_isUndo(b)) {
+      await b.onTap();
+      return;
+    }
+    setState(() => _used.add(i));
+    try {
+      await b.onTap();
+      if (mounted) setState(() => _undone = true);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _undone = false;
+          _used.remove(i); // honest: it did not work, Undo stays available
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -772,21 +805,41 @@ class _ResultCardState extends State<_ResultCard> {
                 child: Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
                 for (var i = 0; i < o.buttons.length; i++)
                   TextButton.icon(
-                    onPressed: _used.contains(i)
+                    key: _isUndo(o.buttons[i]) ? const ValueKey('va_undo') : null,
+                    onPressed: _used.contains(i) || (_isUndo(o.buttons[i]) && _undone == true)
                         ? null
-                        : () async {
-                            final b = o.buttons[i];
-                            if (b.icon == Icons.undo_rounded) {
-                              setState(() => _used.add(i));
-                            }
-                            await b.onTap();
-                          },
+                        : () => _tap(i),
                     icon: Icon(o.buttons[i].icon, size: 18),
                     label: Text(o.buttons[i].label),
                   ),
               ]),
               ),
             ],
+            if (_undone != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 52, top: Gap.xs),
+                child: Text(
+                    _undone! ? AppLocalizations.of(context).vaUndone
+                        : AppLocalizations.of(context).vaUndoFailed,
+                    key: ValueKey(_undone! ? 'va_undone' : 'va_undo_failed'),
+                    style: AType.bodyMedium.copyWith(
+                        color: _undone! ? scheme.ds.muted : scheme.error)),
+              ),
+            if (widget.onRetry != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 40, top: Gap.xs),
+                child: TextButton.icon(
+                  key: const ValueKey('va_retry'),
+                  onPressed: _retried
+                      ? null
+                      : () {
+                          setState(() => _retried = true);
+                          widget.onRetry!();
+                        },
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: Text(AppLocalizations.of(context).vaRetry),
+                ),
+              ),
           ],
         ),
       ),

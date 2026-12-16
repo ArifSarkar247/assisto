@@ -69,6 +69,8 @@ BOARD = {
     "ag1_goal_to_tasks": [16], "ag2_approval_never_alone": [16],
     "ag3_offline_queued_once": [16], "va1_call_confirm": [20],
     "va2_whatsapp_prefill": [20], "va3_circle_message": [20, 2],
+    "ag4_bangla_200_cut_not_charged": [16], "ag5_approval_cannot_be_bypassed": [16],
+    "va4_bangla_200_permission_asks": [20], "va5_undo_offline_retry": [20],
     # e2e-22-37: Photo Studio + food photo -> calories (e2e.yml group=start+photofood)
     "ps1_enhance_save_credits": [22], "ps2_ai_edit_gift_credits_refund": [22],
     "ps3_tools_models_offline": [22], "fc1_food_photo_to_log": [37],

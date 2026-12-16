@@ -14,10 +14,19 @@
 //        Approve -> deleted (server)
 //   ag3  Offline: backend unreachable -> the goal is NOT started, an honest
 //        "queued" card; back online -> sent once (one reminder, not two)
+//   ag4  rows-16-20: Bangla UI at 200% text (cost card, Run, Bangla answer,
+//        no layout error); the model's plan is CUT at its output limit
+//        (fake "CI-CUT") -> the task fails honestly, "nothing was charged",
+//        the credit balance is unchanged (server), Try again -> the goal is
+//        back on the cost card
+//   ag5  rows-16-20: an approval cannot be bypassed: the other account
+//        cannot approve it (403/404, note kept); Cancel the waiting task ->
+//        a late "approve" through the API does nothing (expired, note kept)
 import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
+import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/daily_brief_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +34,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/harness.dart';
 
 final _tag = 'K${DateTime.now().millisecondsSinceEpoch % 100000}';
+final AppLocalizations _bn = lookupAppLocalizations(const Locale('bn'));
 
 ApiClient _apiA(RFlow f) {
   final c = ApiClient.detached(f.app.api.token ?? '');
@@ -78,7 +88,8 @@ Future<int> _runs(RFlow f, ApiClient api) async =>
     ((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List).length;
 
 /// Open the agent, type [goal], check the cost (estimate card), Run.
-Future<void> _goal(RFlow f, String goal, String shot, {bool open = true}) async {
+Future<void> _goal(RFlow f, String goal, String shot,
+    {bool open = true, void Function()? onEstimate}) async {
   if (open) {
     await f.openRoute('agent_core', settleSeconds: 4);
   } else {
@@ -99,6 +110,7 @@ Future<void> _goal(RFlow f, String goal, String shot, {bool open = true}) async 
   await f.waitFor(find.byKey(const ValueKey('ac_estimate')), seconds: 20,
       what: 'cost estimate card (before anything runs)');
   await f.shot('$shot-estimate');
+  onEstimate?.call();
   final run = find.byKey(const ValueKey('ac_run'));
   await f.scrollToBuilt(run, what: 'Run button');
   await f.tap(run, settleSeconds: 4);
@@ -259,4 +271,138 @@ void registerAgentCoreFlows() {
       await f.shot('ag3-sent-once');
     });
   }, timeout: const Duration(minutes: 5));
+
+  realityFlow('ag4_bangla_200_cut_not_charged', 'Agent Core proof',
+      'Bangla UI at 200% text: cost card, Run, Bangla answer; a CUT AI plan -> honest failure, nothing charged (server balance), Try again',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final title = 'গ্যাস বিল $_tag';
+    try {
+      await f.step('Bangla at 200% text: cost card -> Run -> Bangla answer, reminder made', () async {
+        await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
+        f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        await f.pumpFor(const Duration(seconds: 2));
+        await f.openRoute('agent_core', settleSeconds: 4);
+        await f.waitFor(find.text(_bn.acTitle), seconds: 20, what: 'Bangla title');
+        _noLayoutError(f, 'agent compose');
+        await _goal(f, 'মনে করিয়ে দাও "$title"', 'ag4', open: false, onEstimate: () {
+          f.expectVisible(find.text(_bn.acEstimateTitle), 'Bangla cost card title (before Run)');
+          _noLayoutError(f, 'cost card');
+        });
+        await f.waitFor(find.byKey(const ValueKey('ac_answer')), seconds: 40, what: 'the answer');
+        _noLayoutError(f, 'agent answer');
+        final a = _answer(f);
+        if (!RegExp('[ঀ-৿]').hasMatch(a.replaceAll(title, ''))) {
+          throw TestFailure('the answer is not in Bangla: "$a"');
+        }
+        await f.shot('ag4-bangla-200-answer');
+        final rem = (await _list(f, api, 'reminders')).where((r) => r['title'] == title);
+        if (rem.length != 1) throw TestFailure('reminders "$title": ${rem.length}');
+      });
+      await f.step('the model\'s plan is cut -> honest failure, NOTHING charged, Try again', () async {
+        final bal0 = await _balance(f, api);
+        final runs0 = await _runs(f, api);
+        final nt = find.byKey(const ValueKey('ac_new_task'));
+        await f.scrollToBuilt(nt, what: 'New task');
+        await f.tap(nt, settleSeconds: 2);
+        await _goal(f, 'CI-CUT মনে করিয়ে দাও "$title ২"', 'ag4-cut', open: false);
+        await f.scrollToBuilt(find.byKey(const ValueKey('ac_error_text')), seconds: 40,
+            what: 'honest failure line');
+        f.expectVisible(find.text(_bn.acNotCharged), '"nothing was charged" line');
+        _noLayoutError(f, 'agent failure');
+        await f.shot('ag4-cut-not-charged');
+        final runs = ((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List)
+            .cast<Map>();
+        if (runs.length != runs0 + 1) throw TestFailure('not exactly one new run');
+        final r = runs.first;
+        if (r['state'] != 'failed' || r['credits'] != 0) {
+          throw TestFailure('cut run: state ${r['state']} credits ${r['credits']}');
+        }
+        final bal1 = await _balance(f, api);
+        if (bal1 != bal0) throw TestFailure('balance $bal0 -> $bal1 for a cut AI plan');
+        final rem = (await _list(f, api, 'reminders')).where((x) => '${x['title']}'.contains('$title ২'));
+        if (rem.isNotEmpty) throw TestFailure('a cut plan still made a reminder');
+        final retry = find.byKey(const ValueKey('ac_retry'));
+        await f.scrollToBuilt(retry, what: 'Try again');
+        await f.tap(retry, settleSeconds: 3);
+        await f.waitFor(find.byKey(const ValueKey('ac_estimate')), seconds: 20,
+            what: 'the goal back on the cost card');
+        f.expectVisible(_sees('CI-CUT'), 'the same goal kept');
+        await f.shot('ag4-try-again');
+      });
+    } finally {
+      f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      await f.backToHome();
+      await _english(f);
+    }
+  }, timeout: const Duration(minutes: 5));
+
+  realityFlow('ag5_approval_cannot_be_bypassed', 'Agent Core proof',
+      'The other account cannot approve A\'s card; Cancel the waiting task -> a late approve does nothing (note kept)',
+      (f) async {
+    await f.home();
+    await _english(f);
+    final api = _apiA(f);
+    final title = 'Locker code $_tag';
+    await f.net(() => api.createItem('notes', {'title': title, 'body': 'e2e'}));
+    final noteId = (await _list(f, api, 'notes')).firstWhere((n) => n['title'] == title)['id'];
+    Future<bool> exists() async => (await _list(f, api, 'notes')).any((n) => n['id'] == noteId);
+    late int apId;
+    await f.step('the agent stops at an approval card', () async {
+      await _goal(f, 'Delete my note "$title"', 'ag5');
+      final ap = ((await f.net(() => api.getJson('/agent-core/approvals')))['approvals'] as List)
+          .cast<Map>();
+      if (ap.length != 1) throw TestFailure('expected 1 pending approval, got ${ap.length}');
+      apId = (ap.first['id'] as num).toInt();
+      await f.scrollToBuilt(find.byKey(ValueKey('ac_approval_$apId')), seconds: 30,
+          what: 'approval card');
+    });
+    await f.step('the OTHER account approves it through the API -> refused, note kept', () async {
+      final apiB = await f.h.backend(userB: true);
+      // the error is caught INSIDE the runAsync (it swallows a throw -> null)
+      final status = await f.net(() async {
+        try {
+          await apiB.postJson('/agent-core/approvals/$apId', {'decision': 'approve'});
+          return 200;
+        } on ApiException catch (e) {
+          return e.status ?? -1;
+        }
+      });
+      if (status != 403 && status != 404) throw TestFailure('B approving A\'s card: $status');
+      if (!await exists()) throw TestFailure('the note was deleted by the other account');
+      f.note('the other account got HTTP $status');
+    });
+    await f.step('Cancel the waiting task -> a late approve does nothing', () async {
+      final cancel = find.byKey(const ValueKey('ac_cancel'));
+      await f.scrollToBuilt(cancel, what: 'Cancel');
+      await f.tap(cancel, settleSeconds: 4);
+      await f.eventually('server: no pending approval', () async =>
+          ((await api.getJson('/agent-core/approvals'))['approvals'] as List).isEmpty);
+      final r = await f.net(() =>
+          api.postJson('/agent-core/approvals/$apId', {'decision': 'approve'}));
+      final st = (r['approval'] as Map)['status'];
+      if (st == 'approved') throw TestFailure('a cancelled task\'s card was approved');
+      await f.pumpFor(const Duration(seconds: 3));
+      if (!await exists()) throw TestFailure('the note was deleted after Cancel');
+      f.note('late approve -> approval status "$st", note kept');
+      await f.shot('ag5-cancelled-kept');
+    });
+  }, timeout: const Duration(minutes: 5));
+}
+
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
+}
+
+Future<int> _balance(RFlow f, ApiClient api) async =>
+    ((await f.net(() => api.getJson('/credits/state')))['balance'] as num).toInt();
+
+/// English again, on the phone AND the server profile (a later /me refresh
+/// must not bring Bangla back — va5 run 49741012024 opened in Bangla).
+Future<void> _english(RFlow f) async {
+  f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+  await f.net(() => f.app.setLocale(const Locale('en')));
+  await f.pumpFor(const Duration(seconds: 2));
 }

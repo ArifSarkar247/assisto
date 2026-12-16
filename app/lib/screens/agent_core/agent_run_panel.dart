@@ -299,12 +299,34 @@ class AcRunPanelState extends State<AcRunPanel> with WidgetsBindingObserver {
             body: r.errorText,
             action: t.acBuyCredits,
             onAction: _buyCredits)
-      else if (finished && r.state != 'done' && r.errorText.isNotEmpty)
+      else if (finished && r.state != 'done' && r.errorText.isNotEmpty) ...[
         Padding(
           padding: const EdgeInsets.only(top: Gap.md),
           child: Text(r.errorText,
               key: const ValueKey('ac_error_text'), style: AType.bodyMedium.copyWith(color: s.error)),
         ),
+        // rows-16-20: a failed task says honestly that nothing was charged
+        // (a cut / unusable AI plan is refunded) and offers one-tap retry
+        if (r.credits == 0)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Text(t.acNotCharged,
+                key: const ValueKey('ac_not_charged'),
+                style: AType.bodyMedium.copyWith(color: s.onSurfaceVariant)),
+          ),
+        if (widget.onRetryGoal != null && r.state != 'cancelled')
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.only(top: Gap.sm),
+              child: DsButton.secondary(
+                  buttonKey: const ValueKey('ac_retry'),
+                  onPressed: () => widget.onRetryGoal?.call(r.goal),
+                  icon: Icons.refresh_rounded,
+                  label: t.acRetry),
+            ),
+          ),
+      ],
       // ---- approvals waiting inside this run
       for (final ap in r.approvals)
         AcApprovalCard(

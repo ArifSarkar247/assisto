@@ -87,6 +87,19 @@ def limits_for(user):
     return LIMITS[best]
 
 
+def runs_today(user, now=None):
+    """Agent tasks that count against today's cap (rows-16-20): every open
+    task and every finished one that used the AI. A finished task that never
+    reached a model (all providers down, out of credits, a crisis answer,
+    "undo that", a no-AI business answer) cost nothing and does not use up
+    the free 3-a-day."""
+    from ..models import AgentRun
+    day0 = timezone.localtime(now or timezone.now()).replace(hour=0, minute=0, second=0,
+                                                             microsecond=0)
+    return (AgentRun.objects.filter(user=user, created_at__gte=day0)
+            .filter(Q(state__in=AgentRun.OPEN_STATES) | Q(llm_calls__gt=0)).count())
+
+
 def flag_on(user, play=False):
     try:
         from .. import feature_flags as FF
@@ -137,8 +150,7 @@ def start(user, text, topic="", channel="chat", client_id="", lang="bn", play=Fa
         if UN.is_undo(text):            # deterministic, 0 credits, before any cap
             return UN.undo_run(user, text, prev, channel, client_id, lang, lim, now)
     if channel != "eval":
-        day0 = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
-        if AgentRun.objects.filter(user=user, created_at__gte=day0).count() >= lim["runs_per_day"]:
+        if runs_today(user, now) >= lim["runs_per_day"]:
             raise AgentError("daily_cap", 429)
     if topic in TP.TOPICS:
         pair = [topic] + ([topic2] if topic2 in TP.TOPICS and topic2 != topic else [])
@@ -503,12 +515,17 @@ def _plan(run, steps, ctx):
         if used + len(plan["steps"]) > run.max_steps:
             raise PL.PlanError("too_many_steps")
     except PL.PlanError as e:
+        # rows-16-20 (MONEY): a plan cut at the output limit or not usable is
+        # a failed AI step — its credits go back (same lots), never booked
+        refunded = _refund_plan(run, res, pstep.credits)
+        pstep.credits = 0
         pstep.state, pstep.error_code = "failed", e.code
         pstep.summary = vault.mask(e.detail)[:400]
         pstep.finished_at = timezone.now()
         pstep.save()
         T.audit(run, "plan.invalid", step=pstep, credits=pstep.credits, error=e.code,
-                detail=pstep.summary)
+                detail=pstep.summary, refunded=refunded,
+                truncated=bool(getattr(res, "truncated", False)))
         if e.code == "too_many_steps":
             _finish(run, "budget", "steps")
             return "stop"
@@ -537,6 +554,22 @@ def _plan(run, steps, ctx):
                                  args_sealed=T.seal({"a": s["args"]}),
                                  summary=vault.mask(t.label_en)[:400])
     return "continue"
+
+
+def _refund_plan(run, res, credits):
+    """Give back what a failed planner call charged; un-book it from the run
+    and its plan step (the caller saves the step). -> credits refunded."""
+    from .. import billing
+    n = int(credits or 0)
+    if n <= 0:
+        return 0
+    charged = getattr(res, "charged", None)
+    if charged:
+        billing.credit(run.user, "adjust", int(charged), note="ai_refund agent_plan invalid",
+                       spend_ref=getattr(res, "spend_ref", "") or None)
+    run.credits_spent = max(0, run.credits_spent - n)
+    run.save(update_fields=["credits_spent", "updated_at"])
+    return int(charged or 0)
 
 
 # ------------------------------------------------------------------ AF-1 checked answers

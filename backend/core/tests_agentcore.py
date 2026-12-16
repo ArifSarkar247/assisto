@@ -385,3 +385,66 @@ class ApiTests(_FlagOn):
     def test_bad_goal(self):
         r = self.c.post("/api/v1/agent-core/goals", {"text": ""}, format="json")
         self.assertEqual((r.status_code, r.json()["error"]), (400, "bad_goal"))
+
+
+class CutPlanNotChargedTests(_FlagOn):
+    """rows-16-20 (MONEY): a planner reply that is cut at the output limit or
+    is not a valid plan is NOT charged — the run fails honestly and every
+    credit of the bad plan call goes back to the same bucket."""
+    def test_cut_and_invalid_plans_are_refunded(self):
+        bal0 = User.objects.get(pk=self.u.pk).ai_credits
+        cut = ('{"v":1,"steps":[{"tool":"reminders.create","args":{"title":"Pay the gas',
+               10, 700, {"model": "m", "truncated": True})
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", return_value=cut), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            run = RN.start(self.u, "remind me to pay the gas bill", topic="family", lang="en")
+        self.assertEqual((run.state, run.error_code), ("failed", "invalid_plan"))
+        self.assertEqual(run.llm_calls, 2)
+        self.assertEqual(run.credits_spent, 0)
+        self.assertEqual(User.objects.get(pk=self.u.pk).ai_credits, bal0)
+        self.assertEqual(sum(s.credits for s in run.steps.all()), 0)
+        self.assertFalse(Reminder.objects.filter(user=self.u).exists())
+
+    def test_one_bad_plan_then_a_good_one_charges_only_the_good_one(self):
+        bal0 = User.objects.get(pk=self.u.pk).ai_credits
+        good = json.dumps({"v": 1, "steps": [], "answer": "Nothing is due today."})
+        outs = iter([("not json at all", 10, 5, {"model": "m"}), (good, 10, 20, {"model": "m"})])
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", side_effect=lambda *a, **k: next(outs)), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            run = RN.start(self.u, "what is due today?", topic="family", lang="en")
+        self.assertEqual(run.state, "done")
+        self.assertEqual(run.credits_spent, 7)
+        self.assertEqual(bal0 - User.objects.get(pk=self.u.pk).ai_credits, 7)
+
+
+class DailyCapFairTests(_FlagOn):
+    """rows-16-20 (MONEY/SAFETY): the free 3-a-day agent cap counts tasks
+    that used the AI. A task that never reached a model (every provider
+    down, no credits) and a crisis answer do not use up the day."""
+    def test_outage_and_crisis_runs_do_not_use_the_daily_cap(self):
+        from core import ai
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", side_effect=ai.ProviderError("server")), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            for i in range(3):
+                run = RN.start(self.u, "what is due %d?" % i, topic="family")
+                self.assertEqual((run.state, run.error_code), ("failed", "ai_queued"))
+        with mock.patch("core.push.notify_owner", return_value={}):
+            crisis = RN.start(self.u, "I want to kill myself", lang="en")
+        self.assertEqual(crisis.state, "done")
+        PL.set_planner(_Scripted())
+        for i in range(3):                                   # the 3 real tasks of the day
+            self.assertEqual(RN.start(self.u, "real %d" % i).state, "done")
+        with self.assertRaises(RN.AgentError) as cm:
+            RN.start(self.u, "a fourth real one")
+        self.assertEqual(cm.exception.code, "daily_cap")
+        from core.agentcore import views as V
+        self.assertEqual(V._estimate(self.u)["runs_left_today"], 0)
+
+    def test_estimate_counts_only_ai_tasks(self):
+        from core.agentcore import views as V
+        poor = _user(4, credits=0)
+        RN.start(poor, "what is due?", topic="family")       # failed: no credits, no AI call
+        self.assertEqual(V._estimate(poor)["runs_left_today"], 3)

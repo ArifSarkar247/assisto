@@ -51,10 +51,44 @@ class SyncedRepo extends ChangeNotifier {
     await db.recUpsert(entity, _toRow(m));
     await load();
     await sync();
+    // rows-16-20: the returned item knows its server id once the create
+    // went through, so an Undo on it deletes the SERVER row too
+    final sid = _createdServerId[m['localId']];
+    if (sid != null) {
+      m['serverId'] = sid;
+      m['pendingOp'] = 'none';
+    }
     return m;
   }
 
+  /// rows-16-20: localId of a create -> the id the server gave it. After a
+  /// sync the row lives on as 'srv-<id>', so a caller holding the item [add]
+  /// returned (voice "Undo") still finds the server row through this.
+  final Map<String, Object> _createdServerId = {};
+
+  /// rows-16-20: an item created here and synced since then (the copy [add]
+  /// returned, e.g. voice "Undo"): before this it had no server id, so a
+  /// remove dropped only the local row and the reminder / expense stayed on
+  /// the server (and an edit was sent as a second create). Point it at the
+  /// live row of its server id (local id 'srv-<id>' after the refresh).
+  void _resolve(Map<String, dynamic> item) {
+    final known = _createdServerId[item['localId']];
+    if (item['serverId'] == null && known != null) {
+      item['serverId'] = known;
+      if (item['pendingOp'] == 'create') item['pendingOp'] = 'none';
+    }
+    final sid = item['serverId'];
+    if (sid == null) return;
+    for (final x in items) {
+      if (x['serverId'] == sid) {
+        item['localId'] = x['localId'];
+        return;
+      }
+    }
+  }
+
   Future<void> update(Map<String, dynamic> item, Map<String, dynamic> data) async {
+    _resolve(item);
     item['data'] = {...item['data'] as Map<String, dynamic>, ...data};
     item['pendingOp'] = item['pendingOp'] == 'create' ? 'create' : 'update';
     await db.recUpsert(entity, _toRow(item));
@@ -63,6 +97,7 @@ class SyncedRepo extends ChangeNotifier {
   }
 
   Future<void> remove(Map<String, dynamic> item) async {
+    _resolve(item);
     if (item['serverId'] == null) {
       await db.recHardDelete(entity, item['localId'] as String);
     } else {
@@ -174,6 +209,7 @@ class SyncedRepo extends ChangeNotifier {
             final j = await api.createItem(path, Map<String, dynamic>.from(m['data']));
             m['serverId'] = j['id'];
             m['pendingOp'] = 'none';
+            if (j['id'] != null) _createdServerId['${m['localId']}'] = j['id'] as Object;
             await db.recUpsert(entity, _toRow(m));
           } else if (op == 'update' && m['serverId'] != null) {
             try {

@@ -14406,6 +14406,9 @@
     }
   },
   "vaUndo": "Undo",
+  "vaUndone": "Undone — it was removed.",
+  "vaUndoFailed": "Couldn't undo it. Please try again.",
+  "vaRetry": "Try again",
   "vaCatGroceries": "Groceries",
   "vaCatFood": "Food",
   "vaCatTransport": "Transport",
@@ -22926,6 +22929,7 @@
   "acBuyCredits": "Get credits",
   "acErrorLoad": "Couldn't load. Check the internet and try again.",
   "acRetry": "Try again",
+  "acNotCharged": "Nothing was charged for this task.",
   "acHistoryEmpty": "You haven't given the agent a task yet.",
   "acApprovalsEmpty": "Nothing is waiting for your approval.",
   "acApprove": "Approve",

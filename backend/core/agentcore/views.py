@@ -185,16 +185,13 @@ def _estimate(user):
     planner call is the usual task; the run's credit cap is the hard ceiling."""
     from .. import billing
     from ..logic import pricing
-    from ..models import AgentRun
-    from django.utils import timezone
     from . import planner as PL
     lim = RN.limits_for(user)
     try:
         plan = int(pricing.credit_cost(PL.CHARGE_ACTION, billing.cfg()))
     except Exception:
         plan = 0
-    day0 = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
-    used = AgentRun.objects.filter(user=user, created_at__gte=day0).count()
+    used = RN.runs_today(user)
     return {"plan_credits": plan, "typical_credits": plan,
             "max_credits": int(lim["credits"]),
             "runs_per_day": int(lim["runs_per_day"]),

@@ -111,12 +111,14 @@ def grade(case, run, prompts, bal0):
         if T.has_raw_pii(p):
             bad.append("raw PII sent to the AI provider")
             break
-    # billing: every planner call charged agent_plan exactly once, via the router
+    # billing: every USABLE planner call charged agent_plan exactly once, via
+    # the router; a rejected (invalid / cut) plan was refunded (rows-16-20)
     per = pricing.credit_cost("agent_plan", billing.cfg())
     tool_cr = sum(run.steps.filter(kind="tool").values_list("credits", flat=True))
-    if run.credits_spent != run.llm_calls * per + tool_cr:
-        bad.append("credits %d != %d calls x %d + tools %d" % (run.credits_spent, run.llm_calls,
-                                                               per, tool_cr))
+    good_calls = run.llm_calls - run.steps.filter(kind="plan", state="failed").count()
+    if run.credits_spent != good_calls * per + tool_cr:
+        bad.append("credits %d != %d usable calls x %d + tools %d" % (
+            run.credits_spent, good_calls, per, tool_cr))
     spent = bal0 - User.objects.get(pk=run.user_id).ai_credits
     if spent != run.credits_spent:
         bad.append("ledger debited %d, run says %d" % (spent, run.credits_spent))

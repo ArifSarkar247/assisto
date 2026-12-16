@@ -17,6 +17,14 @@
 //        -> B gets nothing; yes -> the chat sends it end-to-end encrypted ->
 //        B decrypts exactly those words; backend down -> honest offline line,
 //        no card, nothing sent; an alarm runs directly (no outgoing action)
+//   va4  rows-16-20: Bangla UI at 200% text (romanized "karim ke call koro"
+//        -> Bangla confirm card, Cancel = nothing dialled, no layout error);
+//        a permission is ALWAYS asked: contacts refused -> the reason step,
+//        the Android ask, an honest line, nothing dialled; CALL_PHONE refused
+//        -> asked, then only the dialer opens with the number (no call)
+//   va5  rows-16-20: Undo where promised: a voice reminder is on the server,
+//        Undo -> "Undone" and it is gone from the server; offline -> honest
+//        line + Try again -> back online the same words reach the card
 import 'dart:convert';
 import 'dart:io';
 
@@ -32,6 +40,10 @@ import '../support/harness.dart';
 
 final _tag = DateTime.now().millisecondsSinceEpoch % 100000;
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _bn = lookupAppLocalizations(const Locale('bn'));
+// a letters-only tag (digits in a spoken reminder are read as a time)
+final _word = String.fromCharCodes(
+    '$_tag'.codeUnits.map((c) => 'a'.codeUnitAt(0) + c - '0'.codeUnitAt(0)));
 
 const _voiceCh = MethodChannel('com.assisto/voice');
 const _permCh = MethodChannel('flutter.baseflow.com/permissions/methods');
@@ -42,10 +54,15 @@ const _karimPhone = '01700000002';
 /// The phone's own edges, faked behind their platform channels.
 class _Phone {
   final WidgetTester tester;
-  _Phone(this.tester);
+
+  /// rows-16-20: runtime permissions the user REFUSES (permission_handler
+  /// values: 2 = contacts, 8 = phone / CALL_PHONE); every ask is recorded.
+  final Set<int> denied;
+  _Phone(this.tester, {this.denied = const {}});
   final dialled = <String>[];
   final alarms = <String>[];
   final links = <String>[];
+  final asked = <int>[];
 
   void install() {
     final m = tester.binding.defaultBinaryMessenger;
@@ -76,9 +93,11 @@ class _Phone {
     m.setMockMethodCallHandler(_permCh, (call) async {
       switch (call.method) {
         case 'checkPermissionStatus':
-          return 1;
+          return denied.contains(call.arguments) ? 0 : 1;
         case 'requestPermissions':
-          return {for (final p in (call.arguments as List)) p: 1};
+          final ps = (call.arguments as List).cast<int>();
+          asked.addAll(ps);
+          return {for (final p in ps) p: denied.contains(p) ? 0 : 1};
         case 'checkServiceStatus':
           return 1;
         case 'shouldShowRequestPermissionRationale':
@@ -111,22 +130,28 @@ List<Map<String, dynamic>> _rows(Map<String, dynamic> r) =>
         .map((e) => e.cast<String, dynamic>())
         .toList();
 
-Future<void> _openVoice(RFlow f) async {
+Future<void> _openVoice(RFlow f, [AppLocalizations? l]) async {
   await f.backToHome();
   await f.pushScreen(const VoiceAssistantScreen(autoListen: false), settleSeconds: 3);
-  await f.tapTooltip(f.t.vaTypeInstead, settleSeconds: 1);
+  await f.tapTooltip((l ?? f.t).vaTypeInstead, settleSeconds: 1);
 }
 
 /// Type [cmd] in Assisto Voice and send it (same path as a spoken command).
-Future<void> _say(RFlow f, String cmd) async {
+Future<void> _say(RFlow f, String cmd, [AppLocalizations? l]) async {
+  final t = l ?? f.t;
   final box = find.byType(TextField);
   if (box.evaluate().isEmpty) {
-    await f.tapTooltip(f.t.vaTypeInstead, settleSeconds: 1);
+    await f.tapTooltip(t.vaTypeInstead, settleSeconds: 1);
   }
   await f.waitFor(find.byType(TextField), what: 'type box');
   await f.tester.enterText(find.byType(TextField).last, cmd);
   await f.pumpFor(const Duration(milliseconds: 400));
-  await f.tapTooltip(f.t.vaSend, settleSeconds: 3);
+  await f.tapTooltip(t.vaSend, settleSeconds: 3);
+}
+
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
 }
 
 Future<void> _net(RFlow f, String arg) async {
@@ -335,4 +360,129 @@ void registerVoiceActionFlows() {
       phone.remove();
     }
   }, timeout: const Duration(minutes: 5));
+
+  realityFlow('va4_bangla_200_permission_asks', 'Voice actions proof',
+      'Bangla at 200%: romanized call -> Bangla card, Cancel = nothing; contacts / CALL_PHONE refused -> always asked, nothing dialled',
+      (f) async {
+    await f.home();
+    var phone = _Phone(f.tester)..install();
+    try {
+      await f.step('Bangla UI at 200%: "karim ke call koro" -> Bangla card; Cancel -> nothing', () async {
+        await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
+        f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        try {
+          await f.pumpFor(const Duration(seconds: 2));
+          await _openVoice(f, _bn);
+          _noLayoutError(f, 'voice screen');
+          await _say(f, 'karim ke call koro', _bn);
+          await _card(f);
+          f.expectVisible(_sees(_bn.vaConfirmCallTitle('Reality Karim')), 'Bangla card title');
+          f.expectVisible(find.text(_bn.vaCallNow), 'Bangla "call now" button');
+          _noLayoutError(f, 'confirm card');
+          await f.shot('va4-bangla-200-card');
+          await f.tap(_cancel, settleSeconds: 2);
+          await f.waitFor(_sees(_bn.vaCancelled), what: 'Bangla "cancelled" reply');
+          if (phone.dialled.isNotEmpty) throw TestFailure('dialled after Cancel: ${phone.dialled}');
+          _noLayoutError(f, 'cancelled');
+        } finally {
+          f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+          await f.backToHome();
+          await _english(f);
+        }
+      });
+      await f.step('contacts refused -> reason step + Android ask -> honest line, nothing dialled', () async {
+        phone.remove();
+        phone = _Phone(f.tester, denied: {2})..install();
+        await _openVoice(f);
+        await _say(f, 'call karim');
+        await f.waitFor(find.text(_en.vaContactsReason), seconds: 15, what: 'why-contacts step');
+        await f.shot('va4-contacts-reason');
+        await f.tap(find.text(_en.vaContinue), settleSeconds: 2);
+        await f.waitFor(_sees(_en.vaContactsDenied), seconds: 15, what: 'honest contacts line');
+        if (!phone.asked.contains(2)) throw TestFailure('Android was never asked for contacts');
+        if (phone.dialled.isNotEmpty || phone.links.isNotEmpty) {
+          throw TestFailure('something ran without contacts: ${phone.dialled} ${phone.links}');
+        }
+        if (_yes.evaluate().isNotEmpty) throw TestFailure('a call card without a number');
+      });
+      await f.step('CALL_PHONE refused -> asked; only the dialer opens with the number', () async {
+        phone.remove();
+        phone = _Phone(f.tester, denied: {8})..install();
+        await _openVoice(f);
+        await _say(f, 'call karim');
+        await _card(f);
+        await f.tap(_yes, settleSeconds: 3);
+        await f.waitFor(_sees(_en.vaDialerReady('Reality Karim')), seconds: 15,
+            what: '"number is ready in the dialer"');
+        if (!phone.asked.contains(8)) throw TestFailure('Android was never asked for CALL_PHONE');
+        if (phone.dialled.isNotEmpty) throw TestFailure('called directly without the permission');
+        if (phone.links.length != 1 || phone.links.single != 'tel:$_karimPhone') {
+          throw TestFailure('opened ${phone.links}, expected [tel:$_karimPhone]');
+        }
+        await f.shot('va4-dialer-only');
+      });
+    } finally {
+      phone.remove();
+    }
+  }, timeout: const Duration(minutes: 5));
+
+  realityFlow('va5_undo_offline_retry', 'Voice actions proof',
+      'Voice reminder on the server -> Undo -> "Undone", gone from the server; offline -> honest line + Try again -> card',
+      (f) async {
+    await f.home();
+    await _english(f);
+    final phone = _Phone(f.tester)..install();
+    final api = await f.h.backend();
+    final title = 'water plants $_word';
+    Future<int> onServer() async => [
+          for (final r in await api.listItems('reminders'))
+            if ('${r['title']}'.contains(_word)) r
+        ].length;
+    try {
+      await f.step('a voice reminder is made on the server', () async {
+        await _openVoice(f);
+        await _say(f, 'remind me tomorrow at 9 am to $title');
+        await f.waitFor(find.byKey(const ValueKey('va_undo')), seconds: 20, what: 'Undo button');
+        await f.eventually('server: the reminder exists', () async => await onServer() == 1,
+            seconds: 30);
+        await f.shot('va5-reminder');
+      });
+      await f.step('Undo -> "Undone" and the reminder is gone from the server', () async {
+        await f.tap(find.byKey(const ValueKey('va_undo')), settleSeconds: 3);
+        await f.waitFor(find.byKey(const ValueKey('va_undone')), seconds: 20, what: '"Undone" line');
+        await f.eventually('server: the reminder is gone', () async => await onServer() == 0,
+            seconds: 30);
+        await f.shot('va5-undone');
+      });
+      await f.step('offline -> honest line + Try again -> online -> the card', () async {
+        await _openVoice(f);
+        await _net(f, 'block');
+        try {
+          await _say(f, 'message karim on my circle retry $_word');
+          await f.waitFor(_sees(_en.vaErrOffline), seconds: 40, what: 'offline line');
+          f.expectVisible(find.byKey(const ValueKey('va_retry')), 'Try again');
+          if (_yes.evaluate().isNotEmpty) throw TestFailure('a confirm card while offline');
+          await f.shot('va5-offline-retry');
+        } finally {
+          await _net(f, 'unblock');
+        }
+        await f.tap(find.byKey(const ValueKey('va_retry')), settleSeconds: 3);
+        await _card(f);
+        f.expectVisible(_sees('retry $_word'), 'the same words on the card');
+        await f.tap(_cancel, settleSeconds: 2);
+        await f.waitFor(_sees(_en.vaCancelled), what: '"cancelled" reply');
+        await f.shot('va5-retried');
+      });
+    } finally {
+      phone.remove();
+    }
+  }, timeout: const Duration(minutes: 5));
+}
+
+/// English again, on the phone AND the server profile (a later /me refresh
+/// must not bring Bangla back — va5 run 49741012024 opened in Bangla).
+Future<void> _english(RFlow f) async {
+  f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+  await f.net(() => f.app.setLocale(const Locale('en')));
+  await f.pumpFor(const Duration(seconds: 2));
 }
