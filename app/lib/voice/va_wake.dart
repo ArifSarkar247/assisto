@@ -241,6 +241,21 @@ class VaWake {
     await setWanted(false);
   }
 
+  /// e2e-19-54 (PRIVACY): sign-out / account deletion turns "Hey Assisto"
+  /// OFF — the microphone service stops at once and the next person who
+  /// signs in on this phone gets the disclosure again (their own yes, never
+  /// the last account's). Called from AppState's local sign-out. Never throws.
+  static Future<void> signOut() async {
+    try {
+      await VaNative.wakeStop();
+    } catch (_) {}
+    try {
+      await setWanted(false);
+      await Settings.setBool(disclosureKey, false);
+      await setLockedOk(false);
+    } catch (_) {}
+  }
+
   // ---- survival: restart when the app opens ---------------------------------
 
   static bool _busy = false;

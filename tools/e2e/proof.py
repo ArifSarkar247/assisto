@@ -107,6 +107,11 @@ BOARD = {
     # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
     "lc1_fail_pass_claim_pdf_verify": [32], "lc2_offline_bn200": [32],
     "lc3_revoke_verify_revoked": [32],
+    # e2e-19-54: Hey Assisto wake word + ads/consent (e2e.yml group=start+wakeads)
+    "wk1_off_default_disclosure_mic_denied": [19], "wk2_on_fgs_saver_pause_off_detect": [19],
+    "ad1_eea_form_first_no_means_npa": [54], "ad2_change_consent_from_settings": [54],
+    "ad3_bd_no_form_testers_failure_safe": [54], "ad4_never_on_forbidden_screens": [54],
+    "ad5_paid_plan_zero_ads": [54],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -199,6 +204,10 @@ def expected():
         # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
         files = ["app/integration_test/flows/learn_cert_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(lc\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "wakeads" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-19-54: wake word + ads/consent (e2e.yml group=start+wakeads)
+        files = ["app/integration_test/flows/wake_ads_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:wk|ad)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
