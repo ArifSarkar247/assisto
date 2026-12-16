@@ -105,7 +105,7 @@ def bubble_nodes(root):
         if n.get("package") != "com.android.systemui":
             continue
         rid = n.get("resource-id") or ""
-        if ("bubble" in rid or "Assisto" in (n.get("content-desc") or "")) and n.get("bounds"):
+        if ("bubble" in rid or " from Assisto" in (n.get("content-desc") or "")) and n.get("bounds"):
             out.append(n)
     return out
 
@@ -116,8 +116,9 @@ def bubble_icon(root):
     for n in nodes:
         if (n.get("resource-id") or "").endswith(":id/bubble_view"):
             return n
-    for n in nodes:   # a bubble's description names the app ("<chat> from Assisto")
-        if "Assisto" in (n.get("content-desc") or ""):
+    for n in nodes:   # a bubble's description: "<chat> from Assisto" (never the
+        # status-bar icon "Assisto notification: ...")
+        if " from Assisto" in (n.get("content-desc") or ""):
             return n
     for n in nodes:
         rid = n.get("resource-id") or ""
@@ -236,6 +237,8 @@ def case_floats(B, edge_b):
     c.check("Settings stays in front (the bubble floats, it does not take over)",
             "settings" in front.lower(), front)
     case_floats.node = node
+    if node is not None:
+        c.r["bubble_desc"] = node.get("content-desc")
     return c.done()
 
 
@@ -251,6 +254,11 @@ def case_tap(B, edge_b):
     time.sleep(6)
     ok, texts = shows_all_windows([getattr(case_floats, "text", "ভাসমান বাবল")], timeout=40)
     NP.shot("b3_bubble_expanded")
+    r3 = ui_dump_all()
+    if r3 is not None:
+        NP.save("b3_ui.xml", NP.ET.tostring(r3, encoding="unicode"))
+    c.check("the bubble's Flutter engine started (no entrypoint error)",
+            "Could not resolve main entrypoint" not in NP.adb("logcat", "-d", "-s", "flutter:E", timeout=60), "")
     acts = NP.sh("dumpsys activity activities | grep -E 'BubbleActivity' | head -3")
     c.r["bubble_activity"] = acts.strip()[:300]
     c.check("the expanded bubble runs Assisto's BubbleActivity", "BubbleActivity" in acts, acts[:300])
