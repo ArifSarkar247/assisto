@@ -9780,3 +9780,135 @@ class SupportMessage(models.Model):
     class Meta:
         ordering = ["created_at", "id"]
 # ---- /halaladz ----
+
+
+# ---- share ---- Assisto Share (owner emergency order 16 Dec): DSE signals,
+# daily briefs and admin reviews from Assisto Share land as server-driven
+# cards in three My Circle groups (core/share.py, docs/share_contract.md).
+class ShareConfig(models.Model):
+    """Singleton (pk=1). `enabled` is the Owner Admin switch: OFF = the
+    webhook still verifies, logs and dedupes, but nothing is posted."""
+    enabled = models.BooleanField(default=False)
+    vip_price_credits = models.PositiveIntegerField(default=0)   # 0 = not set
+    vip_days = models.PositiveSmallIntegerField(default=30)
+    # pluggable decision handler (admin review taps -> Assisto Share)
+    decision_url = models.CharField(max_length=300, blank=True, default="")
+    decision_auth = models.CharField(max_length=16, blank=True, default="both")
+    decision_template = models.TextField(blank=True, default="")
+    team_user = models.ForeignKey(User, null=True, blank=True,
+                                  on_delete=models.SET_NULL, related_name="+")
+    bot_user = models.ForeignKey(User, null=True, blank=True,
+                                 on_delete=models.SET_NULL, related_name="+")
+    community = models.ForeignKey("Community", null=True, blank=True,
+                                  on_delete=models.SET_NULL, related_name="+")
+    admin_community = models.ForeignKey("Community", null=True, blank=True,
+                                        on_delete=models.SET_NULL, related_name="+")
+    public_group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                                     on_delete=models.SET_NULL, related_name="+")
+    vip_group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                                  on_delete=models.SET_NULL, related_name="+")
+    admin_group = models.ForeignKey("CommunityGroup", null=True, blank=True,
+                                    on_delete=models.SET_NULL, related_name="+")
+    offer_card = models.ForeignKey("ShareCard", null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class ShareEvent(models.Model):
+    """One verified webhook delivery. UNIQUE (event, ref, channel) is the
+    idempotency key (guide §4). state queued|done|off|test|ignored|failed.
+    The image (decoded PNG) is kept apart from the JSON payload."""
+    event = models.CharField(max_length=32)
+    ref = models.CharField(max_length=190)
+    channel = models.CharField(max_length=8)
+    state = models.CharField(max_length=8, default="queued", db_index=True)
+    payload = models.JSONField(default=dict, blank=True)
+    image = models.BinaryField(null=True, blank=True)
+    error = models.CharField(max_length=200, blank=True, default="")
+    attempts = models.PositiveSmallIntegerField(default=0)
+    test_seen = models.BooleanField(default=False)
+    received_at = models.DateTimeField(auto_now_add=True)
+    processed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-received_at"]
+        constraints = [models.UniqueConstraint(
+            fields=["event", "ref", "channel"], name="share_event_uniq")]
+
+
+class ShareCard(models.Model):
+    """A server-driven card posted by the bot (the E2E message carries a
+    snapshot; GET /share/cards/<id> gives the fresh state). `data` holds the
+    facts (levels, code, reason, points ...); texts are built per viewer."""
+    kind = models.CharField(max_length=16)
+    channel = models.CharField(max_length=8, blank=True, default="")
+    group = models.ForeignKey("CircleGroup", null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name="+")
+    event = models.ForeignKey(ShareEvent, null=True, blank=True,
+                              on_delete=models.SET_NULL, related_name="cards")
+    message = models.ForeignKey("CircleMessage", null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    data = models.JSONField(default=dict, blank=True)
+    image = models.BinaryField(null=True, blank=True)
+    decision = models.CharField(max_length=14, blank=True, default="")
+    decided_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    decided_by_name = models.CharField(max_length=100, blank=True, default="")
+    decided_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ShareDecision(models.Model):
+    """Every admin tap that changes a review card (approve / reject / save /
+    save_approve), delivered by OUR server to Assisto Share through the
+    pluggable handler. delivery pending|delivered|failed (retried by
+    share_tick until a handler URL exists)."""
+    card = models.ForeignKey(ShareCard, on_delete=models.CASCADE,
+                             related_name="decisions")
+    action = models.CharField(max_length=14)
+    values = models.JSONField(default=dict, blank=True)
+    by = models.ForeignKey(User, null=True, blank=True,
+                           on_delete=models.SET_NULL, related_name="+")
+    by_name = models.CharField(max_length=100, blank=True, default="")
+    delivery = models.CharField(max_length=10, default="pending", db_index=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    next_at = models.DateTimeField(null=True, blank=True)
+    last_status = models.IntegerField(default=0)
+    last_error = models.CharField(max_length=200, blank=True, default="")
+    delivered_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+
+class ShareVip(models.Model):
+    """A user's VIP entitlement. The reminder fields hold the expiry each
+    reminder was sent for (so each is sent once per expiry date)."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="+")
+    expires_at = models.DateTimeField(db_index=True)
+    reminded_3d_for = models.DateTimeField(null=True, blank=True)
+    reminded_1d_for = models.DateTimeField(null=True, blank=True)
+    removed_for = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class ShareVipPurchase(models.Model):
+    """One VIP purchase (credits) or owner grant. UNIQUE (user, idem) makes
+    a double tap charge once."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    idem = models.CharField(max_length=64)
+    source = models.CharField(max_length=8, default="buy")   # buy|owner
+    days = models.PositiveSmallIntegerField(default=0)
+    credits = models.PositiveIntegerField(default=0)
+    spend_ref = models.CharField(max_length=64, blank=True, default="")
+    ok = models.BooleanField(default=False)
+    granted_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    expires_after = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "idem"],
+                                               name="share_vip_purchase_uniq")]
+# ---- /share ----

@@ -64,6 +64,8 @@ fi
 
 echo "[3/5] secrets + app meta + keystore ..."
 cp "$SECRETS" "$STAGE/secrets.env"
+# share: the Assisto Share keys file (bot key seed!) rides in the encrypted bundle
+[ -f /home/ubuntu/.assisto_share.env ] && cp /home/ubuntu/.assisto_share.env "$STAGE/share.env" || true
 [ -f "$ASSISTO/app_latest.json" ] && cp "$ASSISTO/app_latest.json" "$STAGE/app_latest.json" || true
 # handover (14 Dec): the server-only scripts (bin/ is gitignored; the Play
 # upload scripts live in ~/release_ready) exist nowhere else — keep a copy

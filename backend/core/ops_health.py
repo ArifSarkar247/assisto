@@ -210,6 +210,9 @@ JOBS = (
     Job("family_brain_tick", MIN, "* * * * *", via="minute_jobs"),  # fcbrain
     Job("ai_usage_purge", MIN, "* * * * *", via="minute_jobs"),   # aifinal
     Job("train_engine_tick", MIN, "* * * * *", via="minute_jobs"),   # train-engine
+    # share: Assisto Share backstop (stuck events, decision delivery retry,
+    # VIP reminders / expiry, re-seal for new members); idle = a few reads
+    Job("share_tick", MIN, "* * * * *", via="minute_jobs"),
     # geminioff: idle = one indexed read; ONE Gemini request a day while off
     Job("gemini_probe", MIN, "* * * * *", via="minute_jobs"),
     # aimoney: ads per AI answer recomputed once a local day (idle = one read)
@@ -282,6 +285,8 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                # train-engine: 24 h purge of rider points + live refresh;
                # idle = two indexed reads
                ("train_engine_tick", {"quiet": True}),
+               # share: Assisto Share backstop; idle = a few indexed reads
+               ("share_tick", {"quiet": True}),
                # flagprep: LAST, 20 s budget — never delays the safety jobs above
                ("agent_core_run", {"seconds": 20.0}))
 

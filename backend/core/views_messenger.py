@@ -632,6 +632,10 @@ class CommunityGroupsListView(APIView):
         if my_role is None and not community.is_public:
             return _notfound()   # private: members only (join via link)
         groups = list(community.groups.all())
+        from . import share as _share   # share: OFF -> Share groups left out
+        _hide = _share.hidden_community_group_ids(request.user)
+        if _hide:
+            groups = [g for g in groups if g.id not in _hide]
         from .hidden_admins import hidden_ids
         counts = dict(CommunityMember.objects.filter(
             community=community, status="active").exclude(
@@ -696,6 +700,12 @@ class CommunityGroupJoinView(APIView):
         from .hidden_admins import is_hidden_manager
         if is_hidden_manager(group.community, request.user.id):
             return _forbidden("use_official_profile")
+        # share: the Assisto Share VIP group is joined only by buying VIP
+        # (server adds / removes); the admin group only via Owner Admin.
+        from . import share as _share
+        _why = _share.join_block(group, request.user)
+        if _why:
+            return _forbidden(_why)
         # channels: topic groups are for community members; outsiders first
         # join the community (link / invite -> admin approval).
         in_community = CS.community_role(group.community, request.user) is not None
@@ -755,6 +765,10 @@ class CommunityJoinRequestActView(APIView):
         role = _group_role(group.id, request.user.id)
         size = CommunityMember.objects.filter(group=group, status="active").count()
         if action == "approve":
+            from . import share as _share   # share: VIP / admin group
+            _why = _share.join_block(group, jr.requester)
+            if _why:
+                return _forbidden(_why)
             gate = mcom.can_approve_join(role, size, group.size_limit, jr.state)
             if not gate["allowed"]:
                 return _forbidden(gate["reason"])

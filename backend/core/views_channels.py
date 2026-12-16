@@ -47,8 +47,10 @@ class CommunitiesView(APIView):
                           .values_list("community_id", "role")):
             if roles.get(cid) != "admin":
                 roles[cid] = role
+        from . import share as _share   # share: OFF -> Share communities left out
+        _hide = _share.hidden_community_ids(me)
         rows = [CS.community_view(c, me, roles[c.id])
-                for c in Community.objects.filter(pk__in=list(roles))]
+                for c in Community.objects.filter(pk__in=list(roles)).exclude(pk__in=_hide)]
         rows.sort(key=lambda r: (r["viewer_role"] != "admin", r["name"].lower()))
         pend = (CommunityJoinRequest.objects.filter(
             requester=me, state="pending", group__kind="announcements")

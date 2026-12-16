@@ -145,6 +145,10 @@ class CircleGroupsView(APIView):
         gids = CircleGroupMember.objects.filter(
             member=me, status=G.MEMBERSHIP_ACTIVE).values_list("group_id", flat=True)
         groups = CircleGroup.objects.filter(id__in=list(gids))
+        from . import share as _share   # share: OFF -> Share groups left out
+        hide = _share.hidden_circle_group_ids(me)
+        if hide:
+            groups = groups.exclude(id__in=hide)
         return Response({"results": [_group_dict(g, me) for g in groups]})
 
     def post(self, request):
