@@ -351,7 +351,8 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 6. সিভি/ইন্টারভিউ AI-র টোকেন সীমা বেড়েছে (৯০০→১৮০০, ৪৫০→৯০০) — প্রতি কলে খরচ একটু বেশি।
 7. চাকরি: Careerjet key; Bdjobs/Teletalk লিখিত অনুমতি। অদেখা দুনিয়া: ৬৪ জেলার জায়গা-তালিকা অনুমোদন।
 8. রিমোট সাপোর্ট ও কর্পোরেট মিটিং (সারি ৬০) কখনো তৈরি হয়নি, সুইচ বন্ধ — বানাবেন নাকি বন্ধ রাখবেন; ডিজিটাল উত্তরাধিকারে নমিনির নিজের পাতা ও স্বয়ংক্রিয় ট্রিগার নেই। খেলার কার্ডের লাইসেন্সড ডেটা key (না দিলে লুকানো)।
-9. আগের: `MAP_TILE_URL`, `food_calories`, `realesrgan_allowed`, SMS gateway, `GCP_TESTLAB_SA`, `KEY_BACKUP_PASSPHRASE`, `OPS_DEADMAN_URL`।
+9. শিশু অনুমোদিত দ্বিতীয় অভিভাবককে সরাতে পারে না (১৬ Dec থেকে; শুধু অভিভাবক পারেন) — নিয়মটি নিশ্চিত করুন।
+10. আগের: `MAP_TILE_URL`, `food_calories`, `realesrgan_allowed`, SMS gateway, `GCP_TESTLAB_SA`, `KEY_BACKUP_PASSPHRASE`, `OPS_DEADMAN_URL`।
 
 ---
 
