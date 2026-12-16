@@ -182,6 +182,10 @@ def fake_agent_plan(prompt):
         now = None
     goal = str(data.get("goal") or "")
     obs = data.get("observations") or []
+    if "CI-CUT" in goal:
+        # rows-16-20: the model's plan is cut at the output limit (not valid
+        # JSON) on every try -> the run fails honestly and is NOT charged
+        return '{"v": 1, "steps": [{"tool": "reminders.create", "args": {"title": "'
     quoted = _QUOTED.findall(goal)
     low = goal.lower()
 
@@ -306,9 +310,10 @@ def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
         return text, 900, 60, {"model": model, "truncated": False}
     if _PLANNER in (prompt or "") + (system or ""):
         text = fake_agent_plan(prompt or "")
-        record("agent_plan", model=model, plan=text[:400])
+        cut = not text.rstrip().endswith("}")
+        record("agent_plan", model=model, plan=text[:400], cut=cut)
         itok = (len(system or "") + len(prompt or "")) // 4 + 1
-        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": False}
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
     m = _USER.search(prompt or "")
     if m and "CI-DOWN" in m.group(1):
         # ai-row1: every provider fails this turn (the e2e proves it is free)

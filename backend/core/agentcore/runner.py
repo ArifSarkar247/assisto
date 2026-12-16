@@ -503,12 +503,17 @@ def _plan(run, steps, ctx):
         if used + len(plan["steps"]) > run.max_steps:
             raise PL.PlanError("too_many_steps")
     except PL.PlanError as e:
+        # rows-16-20 (MONEY): a plan cut at the output limit or not usable is
+        # a failed AI step — its credits go back (same lots), never booked
+        refunded = _refund_plan(run, res, pstep.credits)
+        pstep.credits = 0
         pstep.state, pstep.error_code = "failed", e.code
         pstep.summary = vault.mask(e.detail)[:400]
         pstep.finished_at = timezone.now()
         pstep.save()
         T.audit(run, "plan.invalid", step=pstep, credits=pstep.credits, error=e.code,
-                detail=pstep.summary)
+                detail=pstep.summary, refunded=refunded,
+                truncated=bool(getattr(res, "truncated", False)))
         if e.code == "too_many_steps":
             _finish(run, "budget", "steps")
             return "stop"
@@ -537,6 +542,22 @@ def _plan(run, steps, ctx):
                                  args_sealed=T.seal({"a": s["args"]}),
                                  summary=vault.mask(t.label_en)[:400])
     return "continue"
+
+
+def _refund_plan(run, res, credits):
+    """Give back what a failed planner call charged; un-book it from the run
+    and its plan step (the caller saves the step). -> credits refunded."""
+    from .. import billing
+    n = int(credits or 0)
+    if n <= 0:
+        return 0
+    charged = getattr(res, "charged", None)
+    if charged:
+        billing.credit(run.user, "adjust", int(charged), note="ai_refund agent_plan invalid",
+                       spend_ref=getattr(res, "spend_ref", "") or None)
+    run.credits_spent = max(0, run.credits_spent - n)
+    run.save(update_fields=["credits_spent", "updated_at"])
+    return int(charged or 0)
 
 
 # ------------------------------------------------------------------ AF-1 checked answers

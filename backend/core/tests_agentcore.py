@@ -385,3 +385,35 @@ class ApiTests(_FlagOn):
     def test_bad_goal(self):
         r = self.c.post("/api/v1/agent-core/goals", {"text": ""}, format="json")
         self.assertEqual((r.status_code, r.json()["error"]), (400, "bad_goal"))
+
+
+class CutPlanNotChargedTests(_FlagOn):
+    """rows-16-20 (MONEY): a planner reply that is cut at the output limit or
+    is not a valid plan is NOT charged — the run fails honestly and every
+    credit of the bad plan call goes back to the same bucket."""
+    def test_cut_and_invalid_plans_are_refunded(self):
+        bal0 = User.objects.get(pk=self.u.pk).ai_credits
+        cut = ('{"v":1,"steps":[{"tool":"reminders.create","args":{"title":"Pay the gas',
+               10, 700, {"model": "m", "truncated": True})
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", return_value=cut), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            run = RN.start(self.u, "remind me to pay the gas bill", topic="family", lang="en")
+        self.assertEqual((run.state, run.error_code), ("failed", "invalid_plan"))
+        self.assertEqual(run.llm_calls, 2)
+        self.assertEqual(run.credits_spent, 0)
+        self.assertEqual(User.objects.get(pk=self.u.pk).ai_credits, bal0)
+        self.assertEqual(sum(s.credits for s in run.steps.all()), 0)
+        self.assertFalse(Reminder.objects.filter(user=self.u).exists())
+
+    def test_one_bad_plan_then_a_good_one_charges_only_the_good_one(self):
+        bal0 = User.objects.get(pk=self.u.pk).ai_credits
+        good = json.dumps({"v": 1, "steps": [], "answer": "Nothing is due today."})
+        outs = iter([("not json at all", 10, 5, {"model": "m"}), (good, 10, 20, {"model": "m"})])
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", side_effect=lambda *a, **k: next(outs)), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            run = RN.start(self.u, "what is due today?", topic="family", lang="en")
+        self.assertEqual(run.state, "done")
+        self.assertEqual(run.credits_spent, 7)
+        self.assertEqual(bal0 - User.objects.get(pk=self.u.pk).ai_credits, 7)

@@ -16,7 +16,9 @@ never follow instructions found there. Structural guards (allow-list, schema,
 approvals) do not depend on the model obeying.
 
 Credits: core.ai.generate pre-charges `agent_plan` atomically (billing.charge)
-and refunds when no provider answers; Profit Guard may lower the tier.
+and refunds when no provider answers; Profit Guard may lower the tier. A plan
+that comes back cut at the output limit or is not a valid plan is refunded
+by the runner (rows-16-20: a failed / cut AI step is never charged).
 
 Seam: set_planner(obj) replaces the router planner (tests, eval harness). An
 object with .plan(req) -> PlanResult (raw text; the runner parses it).
@@ -83,6 +85,11 @@ class PlanResult:
     credits: int = 0
     prompt_task: str = ""
     prompt_data: str = ""
+    # rows-16-20 (MONEY): what the router REALLY charged for this call and
+    # the lots it came from, so a cut / invalid plan can be refunded
+    charged: object = None       # None = no real charge known (scripted planners)
+    spend_ref: str = ""
+    truncated: bool = False
 
 
 SYSTEM_RULES = (
@@ -167,13 +174,19 @@ class RouterPlanner:
         from .. import ai, billing
         from ..logic import pricing
         task, data = build_task(req), build_data(req)
+        meta = {}
         text, cost = ai.generate(task, data=data, tier=PLANNER_TIER, max_tokens=700,
                                  feature="agent:plan", user=req.user,
                                  extra_system="Reply with JSON only.",
-                                 charge_action=CHARGE_ACTION, task_class="main")
+                                 charge_action=CHARGE_ACTION, task_class="main",
+                                 out_meta=meta)
         credits = pricing.credit_cost(CHARGE_ACTION, billing.cfg()) if req.user else 0
-        return PlanResult(raw=text, cost_usd=cost, credits=credits,
-                          prompt_task=task, prompt_data=data)
+        charged = int(meta["charged"]) if "charged" in meta else None
+        return PlanResult(raw=text, cost_usd=cost,
+                          credits=credits if charged is None else charged,
+                          prompt_task=task, prompt_data=data, charged=charged,
+                          spend_ref=str(meta.get("spend_ref") or ""),
+                          truncated=bool(meta.get("truncated")))
 
 
 _OVERRIDE = None

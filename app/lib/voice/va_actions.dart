@@ -20,7 +20,10 @@ class VaButton {
   final String label;
   final IconData icon;
   final Future<void> Function() onTap;
-  const VaButton(this.label, this.icon, this.onTap);
+
+  /// An Undo: used once; the card confirms "Undone" (or says it failed).
+  final bool undo;
+  const VaButton(this.label, this.icon, this.onTap, {this.undo = false});
 }
 
 /// What happened, ready to show as a result card and to speak.
@@ -33,6 +36,10 @@ class VaOutcome {
   final bool danger;
   final List<VaButton> buttons;
   final List<Map<String, dynamic>> cards; // server agent cards (ChatCard)
+
+  /// rows-16-20: Assisto could not be reached — the card offers "Try again"
+  /// (the same words once more), nothing was done.
+  final bool retry;
   const VaOutcome(
     this.reply, {
     this.icon = Icons.auto_awesome_rounded,
@@ -42,6 +49,7 @@ class VaOutcome {
     this.danger = false,
     this.buttons = const [],
     this.cards = const [],
+    this.retry = false,
   });
 }
 
@@ -657,15 +665,15 @@ class VaExecutor {
 
   VaButton _undoButton(Map<String, dynamic> created, {required bool reminder}) {
     return VaButton(t.vaUndo, Icons.undo_rounded, () async {
+      // rows-16-20: a failed undo is NOT swallowed — the card says so and
+      // offers Undo again (it used to look done while nothing changed)
       final app = context.read<AppState>();
-      try {
-        if (reminder) {
-          await app.reminders.remove(created);
-        } else {
-          await app.txns.remove(created);
-        }
-      } catch (_) {}
-    });
+      if (reminder) {
+        await app.reminders.remove(created);
+      } else {
+        await app.txns.remove(created);
+      }
+    }, undo: true);
   }
 
   // ---- server agent fallback ------------------------------------------------
@@ -709,7 +717,7 @@ class VaExecutor {
         ],
       );
     } catch (_) {
-      return VaOutcome(t.vaErrOffline, icon: Icons.cloud_off_rounded, ok: false);
+      return VaOutcome(t.vaErrOffline, icon: Icons.cloud_off_rounded, ok: false, retry: true);
     }
   }
 }
