@@ -52,7 +52,6 @@ import 'package:assisto/screens/market/market_screen.dart';
 import 'package:assisto/screens/market/market_source.dart';
 import 'package:assisto/screens/mktengine/mkt_engine_screen.dart';
 import 'package:assisto/screens/mktengine/mkt_questionnaire.dart';
-import 'package:assisto/ds/ds.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -213,13 +212,17 @@ Future<Map<String, dynamic>> _item(RFlow f, ApiClient api, String id) async {
   return ((plan['items'] as List).cast<Map>().firstWhere((i) => i['id'] == id)).cast<String, dynamic>();
 }
 
-/// The card that shows [body] (the item's own text).
-Finder _card(String body) => find.ancestor(of: _sees(body), matching: find.byType(DsCard)).first;
+/// The card of plan item [id] (mkt_engine_screen keys every item card).
+Finder _card(String id) => find.byKey(ValueKey('mkt-item-$id'));
 
-Future<void> _tapIn(RFlow f, String body, Finder what, String label, {double settle = 3}) async {
-  final card = _card(body);
-  await f.scrollToBuilt(card, what: 'the card with "$label"');
+Future<void> _tapIn(RFlow f, String id, Finder what, String label, {double settle = 3}) async {
+  final card = _card(id);
+  await f.scrollToBuilt(card, what: 'the card $id ("$label")');
   final b = find.descendant(of: card, matching: what);
+  if (b.evaluate().isEmpty) {
+    await f.tester.ensureVisible(card);
+    await f.scrollToBuilt(b, what: '"$label" in card $id');
+  }
   await f.tester.ensureVisible(b.first);
   await f.pumpFor(const Duration(milliseconds: 400));
   await f.tap(b.first, settleSeconds: settle);
@@ -243,9 +246,17 @@ Future<void> _setBody(RFlow f, ApiClient api, String id, String body) async {
   await f.net(() => api.patchJson('/mkt/items/$id', {'body': body}));
 }
 
-Future<void> _polishUi(RFlow f, String body) async {
+Future<void> _polishUi(RFlow f, String id) async {
   await _snackGone(f);
-  await _tapIn(f, body, find.byTooltip(_bn.mktPolish), 'AI polish', settle: 4);
+  await _tapIn(f, id, find.byTooltip(_bn.mktPolish), 'AI polish', settle: 4);
+}
+
+/// Raw server reads for f.eventually probes (they already run off the
+/// fake-async zone — no f.net inside a probe).
+Future<Map<String, dynamic>> _itemRaw(ApiClient api, String id) async {
+  final plan = (await api.getJson('/mkt'))['plan'] as Map?;
+  final items = ((plan?['items'] as List?) ?? const []).cast<Map>();
+  return items.firstWhere((i) => i['id'] == id, orElse: () => const {}).cast<String, dynamic>();
 }
 
 void registerMktMarketProofFlows() {
@@ -312,7 +323,7 @@ void registerMktMarketProofFlows() {
       await next();
       await typeText('১০ বছরের পুরোনো দোকান');
       await next(last: true);
-      await f.eventually('the plan on the server', () async => (await _mkt(f, api))['plan'] != null,
+      await f.eventually('the plan on the server', () async => (await api.getJson('/mkt'))['plan'] != null,
           seconds: 30);
     });
     await f.step('server: answers kept exactly; the post uses the REAL catalog price; no invented offer', () async {
@@ -367,8 +378,8 @@ void registerMktMarketProofFlows() {
     await f.step('edit post 1 in the app: the owner\'s own Bangla words with the price', () async {
       await _setBody(f, api, 'post1', own);
       await _openMkt(f);
-      await f.scrollToBuilt(_sees(own), what: 'post 1');
-      await _tapIn(f, own, find.byTooltip(_bn.mktEdit), 'edit');
+      await f.scrollToBuilt(_card('post1'), what: 'post 1');
+      await _tapIn(f, 'post1', find.byTooltip(_bn.mktEdit), 'edit');
       final tf = find.byType(TextField);
       await f.waitFor(tf, what: 'edit sheet');
       await f.tester.enterText(tf.last, '$own TRAP-CI');
@@ -378,7 +389,7 @@ void registerMktMarketProofFlows() {
     });
     await f.step('the fake ADDS "২০% ছাড়" -> refused in Bangla, no credit, text unchanged', () async {
       final before = await _balance(f, api);
-      await _polishUi(f, '$own TRAP-CI');
+      await _polishUi(f, 'post1');
       await f.waitFor(_sees('ক্রেডিট কাটা হয়নি'), seconds: 20, what: 'refusal "no credits were used"');
       f.expectVisible(_sees('দাম বা সংখ্যা'), 'names the changed number');
       await f.shot('mk-polish-number-refused');
@@ -389,7 +400,7 @@ void registerMktMarketProofFlows() {
       await _setBody(f, api, 'post1', '$own TRAP2-CI');
       await _openMkt(f);
       final before = await _balance(f, api);
-      await _polishUi(f, '$own TRAP2-CI');
+      await _polishUi(f, 'post1');
       await f.waitFor(_sees('অফার যোগ করছিল'), seconds: 20, what: 'refusal "added an offer"');
       await f.shot('mk-polish-offer-refused');
       if (await _balance(f, api) != before) throw TestFailure('an invented-offer polish was charged');
@@ -398,7 +409,7 @@ void registerMktMarketProofFlows() {
       await _setBody(f, api, 'post1', '$own CUT-CI');
       await _openMkt(f);
       final before = await _balance(f, api);
-      await _polishUi(f, '$own CUT-CI');
+      await _polishUi(f, 'post1');
       await f.waitFor(_sees('কেটে গেছে'), seconds: 20, what: 'cut reply message');
       if (await _balance(f, api) != before) throw TestFailure('a cut polish was charged');
       if ((await _item(f, api, 'post1'))['body'] != '$own CUT-CI') throw TestFailure('cut text was used');
@@ -407,7 +418,7 @@ void registerMktMarketProofFlows() {
       await _setBody(f, api, 'post1', own);
       await _openMkt(f);
       final before = await _balance(f, api);
-      await _polishUi(f, own);
+      await _polishUi(f, 'post1');
       await f.waitFor(find.text(_bn.mktPolished), seconds: 20, what: '"rewritten" message');
       final it = await _item(f, api, 'post1');
       final body = '${it['body']}';
@@ -418,11 +429,11 @@ void registerMktMarketProofFlows() {
       if (after != before - 1) throw TestFailure('polish charged ${before - after}, expected 1');
       await f.pumpFor(const Duration(seconds: 1));
       await _snackGone(f);
-      await f.scrollToBuilt(_sees(body), what: 'the polished post');
+      await f.scrollToBuilt(_card('post1'), what: 'the polished post');
       await f.shot('mk-polished');
-      await _tapIn(f, body, find.text(_bn.mktApprove), 'approve');
+      await _tapIn(f, 'post1', find.text(_bn.mktApprove), 'approve');
       await f.eventually('approved on the server',
-          () async => (await _item(f, api, 'post1'))['status'] == 'approved');
+          () async => (await _itemRaw(api, 'post1'))['status'] == 'approved');
     });
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 7));
@@ -437,11 +448,10 @@ void registerMktMarketProofFlows() {
     await _bangla(f);
     await _ensurePlan(f, api);
     final phone = _Phone(f.tester)..install();
-    final body = '${(await _item(f, api, 'post1'))['body']}';
     try {
       await f.step('share post 1 -> the target app gets the text + its tracked code', () async {
         await _openMkt(f);
-        await _tapIn(f, body, find.byTooltip(_bn.mktShare), 'share');
+        await _tapIn(f, 'post1', find.byTooltip(_bn.mktShare), 'share');
         await f.eventually('the share sheet got the post', () async => phone.shared.isNotEmpty, seconds: 15);
         final text = '${phone.shared.last['text']}';
         if (!text.contains(_price) || !RegExp(r'কোড P[A-Z0-9]{4}').hasMatch(text)) {
@@ -453,7 +463,7 @@ void registerMktMarketProofFlows() {
       });
       await f.step('schedule: "remind me at the best time" -> a reminder on the server, Bangla time', () async {
         await _snackGone(f);
-        await _tapIn(f, body, find.byKey(const ValueKey('gbz-remind-post1')), 'remind');
+        await _tapIn(f, 'post1', find.byKey(const ValueKey('gbz-remind-post1')), 'remind');
         await f.waitFor(_sees('মনে করিয়ে দেব'), seconds: 15, what: 'reminder confirmation');
         f.expectVisible(_sees('রাত ৮টা'), 'the best hour in Bangla (default evening: too few chats)');
         await f.shot('mk-reminder');
@@ -492,14 +502,13 @@ void registerMktMarketProofFlows() {
     final bId = await _uid(f, b);
     final eId = await _uid(f, await _person(f, _phoneE));
     final fu = await _item(f, api, 'fu_thanks_review');
-    final body = '${fu['body']}'.split('\n').first;
     await f.step('ফলো-আপ ও বিক্রি -> thank-you follow-up -> approve -> switch on', () async {
       await _openMkt(f);
       final chip = find.text(_bn.mktSecConversion);
       await f.scrollToBuilt(chip, what: 'conversion chip');
       await f.tap(chip.first, settleSeconds: 2);
-      if (fu['status'] != 'approved') await _tapIn(f, body, find.text(_bn.mktApprove), 'approve');
-      await _tapIn(f, body, find.text(_bn.mktFollowActivate), 'switch on', settle: 4);
+      if (fu['status'] != 'approved') await _tapIn(f, 'fu_thanks_review', find.text(_bn.mktApprove), 'approve');
+      await _tapIn(f, 'fu_thanks_review', find.text(_bn.mktFollowActivate), 'switch on', settle: 4);
       await f.waitFor(_sees(_bn.mktFollowOn.substring(0, 10)), seconds: 15, what: '"on" note');
       await f.shot('mk-followup-on');
     });
@@ -516,8 +525,7 @@ void registerMktMarketProofFlows() {
       f.note('tick: ${r['fake_now']} ${r['output']}');
       var rows = <Map>[];
       await f.eventually('the follow-up push to B (outbox)', () async {
-        rows = ((await f.net(() => api.getJson('/ci-e2e/outbox?kind=push&since=$since')))['rows'] as List)
-            .cast<Map>();
+        rows = ((await api.getJson('/ci-e2e/outbox?kind=push&since=$since'))['rows'] as List).cast<Map>();
         return rows.any((x) => x['user_id'] == bId);
       }, seconds: 20);
       await f.pumpFor(const Duration(seconds: 3));
@@ -554,13 +562,12 @@ void registerMktMarketProofFlows() {
     final api = _apiA(f);
     await _bangla(f);
     await _ensurePlan(f, api);
-    final body = '${(await _item(f, api, 'post2'))['body']}';
     await f.step('no network -> AI polish -> honest Bangla message, no credit', () async {
       await _openMkt(f);
-      await f.scrollToBuilt(_sees(body.split('\n').first), what: 'post 2');
+      await f.scrollToBuilt(_card('post2'), what: 'post 2');
       final before = await _balance(f, api);
       await _net(f, 'block');
-      await _polishUi(f, body.split('\n').first);
+      await _polishUi(f, 'post2');
       await f.waitFor(find.text(_bn.mktOffline), seconds: 40, what: 'offline message');
       await f.shot('mk-polish-offline');
       await _net(f, 'unblock');
@@ -875,7 +882,7 @@ void registerMktMarketProofFlows() {
       final send = find.byKey(const Key('amk-b-send'));
       await f.tester.ensureVisible(send);
       await f.tap(send, settleSeconds: 4);
-      await f.waitFor(find.text(_bn.amkOfferSent), seconds: 10, what: 'offer sent');
+      await f.waitFor(find.text(_bn.amkUpdateOffer), seconds: 15, what: 'offer sent (button now "update")');
       final sell = ((await f.net(() => api.getJson('/market/sell')))['needs'] as List).cast<Map>();
       final n = sell.firstWhere((x) => x['title'] == oil);
       nid = (n['id'] as num).toInt();
@@ -931,9 +938,10 @@ void registerMktMarketProofFlows() {
       await f.tester.ensureVisible(find.byKey(const Key('amk-f-area')));
       await f.tap(find.byKey(const Key('amk-f-area')), settleSeconds: 1.5);
       await f.tap(find.text('বাড্ডা').last, settleSeconds: 1.5);
-      await _net(f, 'block');
       final send = find.byKey(const Key('amk-f-submit'));
+      await f.scrollToBuilt(send, what: 'post button');
       await f.tester.ensureVisible(send);
+      await _net(f, 'block');
       await f.tap(send, settleSeconds: 4);
       await f.waitFor(find.byKey(const Key('amk-f-error')), seconds: 40, what: 'form error');
       f.expectVisible(find.text(_bn.amkOffline), 'honest "no internet"');
@@ -952,7 +960,7 @@ void registerMktMarketProofFlows() {
           await f.shot('mm-200-tab$tab');
           _noLayoutError(f, 'tab $tab');
         }
-        await f.tap(find.byIcon(Icons.help_outline_rounded).first, settleSeconds: 2);
+        await f.tap(find.byKey(const Key('amk-guide-btn')).first, settleSeconds: 2);
         await f.shot('mm-200-guide');
         _noLayoutError(f, 'guide');
       } finally {

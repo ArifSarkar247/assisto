@@ -548,6 +548,7 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
       }
     }
     return Padding(
+      key: ValueKey('mkt-item-${it['id']}'), // e2e-23-24: one card per plan item
       padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, 0),
       child: DsCard(
         padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.sm, Gap.sm),
