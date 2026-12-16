@@ -94,6 +94,10 @@ def cert_offer(user, lang, graded):
     certificate" only when this is present AND the learning_certificate
     flag is on; the certificate itself is still issued by /learn/certs/claim."""
     from . import learn_cert
+    if graded.get("passed") is not True:
+        # e2e-47-32: no certificate without a pass (a failed placement used
+        # to be offered its first level; an empty mock its floor band)
+        return None
     return learn_cert.offer_for_result(user, lang, graded.get("level"), graded.get("score_pct"))
 
 

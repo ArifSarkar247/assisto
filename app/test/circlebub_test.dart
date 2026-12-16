@@ -489,4 +489,17 @@ void main() {
       expect(k, isNot(contains('setStreamVolume')));
     });
   });
+
+  // cxbubble (run 49694495086): a collapsed / dismissed bubble left the
+  // "open in bubble" mark for up to 45 s -> that chat's next message made
+  // no notification. The platform side clears it on pause / destroy.
+  test('BubbleActivity clears the open-in-bubble mark on pause + destroy', () {
+    final k = File('android_overlay/app/src/main/kotlin/com/assisto/assisto/messaging/BubbleActivity.kt')
+        .readAsStringSync();
+    expect(k, contains('"flutter.${BubbleOpenMark.kKey}"'));
+    expect(RegExp(r'override fun onPause\(\)[^}]*clearOpenMark\(\)').hasMatch(k), isTrue);
+    expect(RegExp(r'override fun onDestroy\(\)[^}]*clearOpenMark\(\)').hasMatch(k), isTrue);
+    final d = File('lib/messaging/bubble_main.dart').readAsStringSync();
+    expect(d, contains('life != AppLifecycleState.resumed'));
+  });
 }

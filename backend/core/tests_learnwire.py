@@ -27,6 +27,10 @@ def _user(n):
                                     password="pw12345!")
 
 
+def _wrong(q):
+    return (q["answer"] + 1) % len(q["options"])
+
+
 def _client(u):
     c = APIClient()
     c.force_authenticate(u)
@@ -176,8 +180,20 @@ class LanguageCertOfferTests(TestCase):
         self.assertEqual(j["cert"]["level"], "H6")
         self.assertEqual(LC.read_token(self.u, j["cert"]["token"]), ("lang_zh", "H6", j["score_pct"]))
 
+    def _place_first_level_only(self, lang):
+        """Every question of the FIRST level right, the rest wrong: a pass
+        at the first level only."""
+        p = LP.load(lang)
+        first = p["levels"][0]["id"]
+        qs = p["placement"]["questions"]
+        ans = {q["id"]: (q["answer"] if q["level"] == first else _wrong(q))
+               for q in qs}
+        return self.c.post(V + "/learn/%s/placement" % lang, {"answers": ans}, format="json").json()
+
     def test_arabic_offer_is_work_arabic(self, _f):
-        j = self._place("ar", all_right=False)
+        j = self._place_first_level_only("ar")
+        self.assertEqual(j["level"], "W1")
+        self.assertTrue(j["passed"])
         self.assertEqual(j["cert"]["level"], "W1")
         with mock.patch("core.views_learncert.flag_on", return_value=True):
             r = self.c.post(V + "/learn/certs/claim", {"token": j["cert"]["token"]}, format="json")
@@ -206,6 +222,35 @@ class LanguageCertOfferTests(TestCase):
         self.assertEqual((ja["cert"]["course"], ja["cert"]["level"]), ("lang_ja", "N1"))
         self.assertIsNone(self._place("ja", all_right=False)["cert"])
         self.assertIn("JLPT-style practice", LC.level_text("lang_ja", "N1", "en"))
+
+    def test_no_certificate_without_passing_placement(self, _f):
+        # e2e-47-32: one right answer (or none) is not a pass — the first
+        # level is only the starting estimate, never a certificate
+        for lang in ("en", "ar", "de", "zh"):
+            j = self._place(lang, all_right=False)
+            self.assertFalse(j["passed"], lang)
+            self.assertIsNone(j["cert"], lang)
+        qs = LP.load("en")["placement"]["questions"]
+        wrong = {q["id"]: _wrong(q) for q in qs}
+        j = self.c.post(V + "/learn/en/placement", {"answers": wrong}, format="json").json()
+        self.assertEqual(j["score_pct"], 0)
+        self.assertIsNone(j["cert"])
+
+    def test_no_certificate_for_a_failed_mock(self, _f):
+        # the English mock's floor band is A2 at 0% — an empty / all-wrong
+        # mock must not hand out an "A2" certificate
+        en = LP.load("en")
+        m = en["mock"][0]
+        qs = [q for s in m["sections"] for q in s.get("questions") or []]
+        wrong = {q["id"]: _wrong(q) for q in qs}
+        j = self.c.post(V + "/learn/en/mock", {"mock_id": m["id"], "answers": wrong}, format="json").json()
+        self.assertLess(j["score_pct"], LP.MOCK_PASS_PCT)
+        self.assertFalse(j["passed"])
+        self.assertIsNone(j["cert"])
+        right = {q["id"]: q["answer"] for q in qs}
+        j = self.c.post(V + "/learn/en/mock", {"mock_id": m["id"], "answers": right}, format="json").json()
+        self.assertTrue(j["passed"])
+        self.assertEqual(j["cert"]["level"], j["level"])
 
     def test_token_is_bound_to_the_learner(self, _f):
         j = self._place("zh")

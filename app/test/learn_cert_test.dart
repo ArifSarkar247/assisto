@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:assisto/api.dart';
 import 'package:assisto/feature_flags.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/language_pack_screen.dart' show CertOfferButton, LanguageCatalogSection;
 import 'package:assisto/screens/learn_cert_screen.dart';
 import 'package:assisto/state.dart';
 import 'package:assisto/theme.dart';
@@ -173,6 +174,41 @@ void main() {
     await t.pumpWidget(_app(const LearnCertScreen(), FakeApi(lang: 'en', mode: FakeMode.fail)));
     await t.pumpAndSettle();
     expect(find.text(tr.retry), findsOneWidget);
+  });
+
+  // e2e-47-32: "Start learning" used to open the Language Partner home,
+  // whose practice PDF never lands in My certificates. It now lists the
+  // courses that issue this certificate.
+  testWidgets('empty -> Start learning -> the courses that issue a certificate', (t) async {
+    _tall(t);
+    FeatureFlags.instance.debugOverride = {'language_packs': true, 'quran_learn': true};
+    addTearDown(() => FeatureFlags.instance.debugOverride = null);
+    await t.pumpWidget(_app(const LearnCertScreen(), FakeApi(lang: 'en', mode: FakeMode.empty)));
+    await t.pumpAndSettle();
+    final tr = AppLocalizations.of(t.element(find.byType(LearnCertScreen)));
+    await t.tap(find.byKey(const Key('lc-empty-start')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(LearnCertCoursesScreen), findsOneWidget);
+    expect(find.text(tr.lc32PickSub), findsOneWidget);
+    expect(find.text(tr.lc32QuranSub), findsOneWidget);
+    expect(find.byType(LanguageCatalogSection), findsOneWidget);
+  });
+
+  testWidgets('a failed result: the honest "needs a pass" line, no button', (t) async {
+    _tall(t);
+    FeatureFlags.instance.debugOverride = {kLearnCertFlag: true};
+    addTearDown(() => FeatureFlags.instance.debugOverride = null);
+    await t.pumpWidget(_app(const Scaffold(body: CertOfferButton(offer: null, passed: false)),
+        FakeApi(lang: 'bn'), lang: 'bn'));
+    await t.pumpAndSettle();
+    final tr = AppLocalizations.of(t.element(find.byType(CertOfferButton)));
+    expect(find.text(tr.lc32NeedPass), findsOneWidget);
+    expect(find.byKey(const Key('lw-cert-offer')), findsNothing);
+    // no result yet / an old server without `passed`: nothing at all
+    await t.pumpWidget(_app(const Scaffold(body: CertOfferButton(offer: null)), FakeApi(lang: 'bn'), lang: 'bn'));
+    await t.pumpAndSettle();
+    expect(find.text(tr.lc32NeedPass), findsNothing);
   });
 
   testWidgets('revoke asks first, then shows the revoked banner', (t) async {

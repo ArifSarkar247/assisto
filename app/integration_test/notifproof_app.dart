@@ -19,6 +19,13 @@ import 'package:assisto/state.dart';
 const _phoneA = String.fromEnvironment('REALITY_PHONE_A', defaultValue: '01700000001');
 const _password = String.fromEnvironment('REALITY_PASSWORD', defaultValue: 'Reality#2026');
 
+/// cxbubble: the expanded bubble (messaging/BubbleActivity.kt) asks the
+/// engine for `bubbleMain` in the ROOT library — this file in the proof
+/// build, lib/main.dart in the shipped app. Forward to the app's own one
+/// (run 49691686884: "Could not resolve main entrypoint function").
+@pragma('vm:entry-point')
+void bubbleMain() => app.bubbleMain();
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {

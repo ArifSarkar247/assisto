@@ -1,0 +1,359 @@
+"""circle-extras — FLOATING CHAT BUBBLE proof on the CI emulator (board row 47).
+
+Same rig as the closed-app notification proof (tools/notifproof/np_driver.py,
+whose helpers this imports): throw-away Django with the REAL push code ->
+mock FCM -> the exact FCM message handed to the phone as the Play-services
+broadcast; the real app (app/integration_test/notifproof_app.dart = lib/main.dart
++ a one-time sign-in of CI account A). The second CI account (B) sends an
+end-to-end encrypted My Circle message while A is using ANOTHER app (Settings).
+
+Assisto uses the Play-compliant Android Bubbles API (Android 11+), never
+SYSTEM_ALERT_WINDOW: the user's "grant" is the phone's bubble setting for
+Assisto ("All conversations can bubble"), which this driver sets with
+`cmd notification set_bubbles` exactly like the user's switch.
+
+Cases
+  b1_blocked   phone-wide bubbles OFF (what ColorOS / some brands do) and
+               Assisto not allowed -> a NORMAL message notification, no bubble
+               flag, the app does not crash
+  b2_floats    the user allows bubbles -> the notification carries FLAG_BUBBLE
+               and a round bubble floats over Settings (Settings stays in front)
+  b3_tap_opens tap the bubble -> the chat opens inside the bubble and shows
+               the decrypted message
+  b4_dismiss   drag the bubble to the dismiss target -> it is gone, no crash
+
+Writes $NP_OUT/bubbleproof.json + .md (+ step summary) and screenshots.
+Exit 1 unless every case passed. Never fakes a pass.
+"""
+import base64
+import json
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "tools", "notifproof"))
+import np_driver as NP  # noqa: E402
+
+PKG = NP.PKG
+NP.RESULT["not_proven"] = [
+    "real OEM skins: ColorOS / MIUI may hide the bubble setting entirely — "
+    "simulated here by the phone-wide switch OFF (case b1); the owner's "
+    "Realme test covers the real skin",
+    "Android 10 and below have no bubbles (normal notifications; unit-tested "
+    "BubblePolicy.minSdk)",
+    "Google's FCM servers (local mock FCM; same message as Play services)",
+]
+TAG = int(time.time()) % 100000
+FLAG_BUBBLE = 0x1000
+
+
+def log(*a):
+    print("[bubbleproof]", *a, flush=True)
+
+
+def ui_dump_all():
+    """Every window, not only the focused one: the bubble lives in WM
+    Shell's own "Bubbles!" overlay window, which a plain `uiautomator dump`
+    (active window only) never contains — run 49689025928 had the bubble on
+    the screenshot yet found no node."""
+    for _ in range(3):
+        out = NP.sh("rm -f /sdcard/bb_ui.xml; uiautomator dump --windows /sdcard/bb_ui.xml >/dev/null 2>&1; "
+                    "cat /sdcard/bb_ui.xml 2>/dev/null",
+                    timeout=60)
+        i = out.find("<?xml")
+        if i >= 0:
+            try:
+                return NP.ET.fromstring(out[i:].strip())
+            except NP.ET.ParseError:
+                pass
+        time.sleep(2)
+    return NP.ui_dump()
+
+
+def shows_all_windows(needles, timeout=40):
+    """Like NP.app_shows, over every window (the expanded bubble is an
+    embedded task inside WM Shell's overlay)."""
+    end = time.time() + timeout
+    texts = []
+    while time.time() < end:
+        time.sleep(3)
+        texts = NP.ui_texts(ui_dump_all(), pkg=PKG)
+        blob = "\n".join(texts)
+        if texts and all(n in blob for n in needles):
+            return True, texts
+    return False, texts
+
+
+def bubbles_window():
+    """WM-level evidence: the "Bubbles!" overlay window and its visibility."""
+    out = NP.sh("dumpsys window windows", timeout=60)
+    keep = []
+    blocks = re.split(r"\n(?=  Window #)", out)
+    for b in blocks:
+        if "Bubbles!" in b.split("\n", 1)[0]:
+            keep.append(b.split("\n", 1)[0].strip())
+            keep += [ln.strip() for ln in b.split("\n") if "mViewVisibility" in ln or "isVisible" in ln][:3]
+    return "\n".join(keep)
+
+
+def bubble_nodes(root):
+    out = []
+    for n in NP.ui_nodes(root):
+        if n.get("package") != "com.android.systemui":
+            continue
+        rid = n.get("resource-id") or ""
+        if ("bubble" in rid or " from Assisto" in (n.get("content-desc") or "")) and n.get("bounds"):
+            out.append(n)
+    return out
+
+
+def bubble_icon(root):
+    """The collapsed bubble itself (not the expanded container)."""
+    nodes = bubble_nodes(root)
+    for n in nodes:
+        if (n.get("resource-id") or "").endswith(":id/bubble_view"):
+            return n
+    for n in nodes:   # a bubble's description: "<chat> from Assisto" (never the
+        # status-bar icon "Assisto notification: ...")
+        if " from Assisto" in (n.get("content-desc") or ""):
+            return n
+    for n in nodes:
+        rid = n.get("resource-id") or ""
+        if "bubble" in rid and "expanded" not in rid and "manage" not in rid:
+            return n
+    return None
+
+
+def fatal_in_logcat():
+    lc = NP.adb("logcat", "-d", "-b", "crash", timeout=60)
+    return [ln for ln in lc.splitlines() if PKG in ln][-5:]
+
+
+def other_app_in_front():
+    NP.sh("input keyevent KEYCODE_HOME")
+    time.sleep(1)
+    NP.sh("am start -W -a android.settings.SETTINGS", timeout=60)
+    time.sleep(2)
+
+
+def send(B, edge_b, text):
+    """B -> A encrypted text; returns the FCM message the backend built."""
+    import ticks_proof as TP
+    st, kj = B.req("GET", "/circle/keys/peer/%d" % edge_b)
+    a_pub = base64.b64decode(kj.get("public_key") or "") if st == 200 else b""
+    if len(a_pub) != 32:
+        raise RuntimeError("A has no published key: %s" % kj)
+    if not getattr(send, "kb", None):
+        send.kb = TP.Identity()
+        B.req("POST", "/circle/keys", {"public_key": base64.b64encode(send.kb.pub).decode(),
+                                       "key_id": send.kb.kid, "scheme": TP.SCHEME})
+    env = TP.encrypt(send.kb, a_pub, text)
+    env.update(content_type="text", client_msg_id="bb-%d" % int(time.time() * 1000))
+    n0 = len(NP.fcm_calls())
+    st, j = B.req("POST", "/circle/%d/messages" % edge_b, env)
+    if st != 201:
+        raise RuntimeError("send HTTP %s %s" % (st, j))
+    return NP.wait_fcm(NP.a_tokens_cache, "message", n0)
+
+
+def chat_records():
+    return [r for r in NP.notif_records()[0] if r["channel"] in ("chat_msg_v2", "messages")]
+
+
+def case_blocked(B, edge_b):
+    c = NP.Case("b1_blocked", [47], "phone blocks bubbles (ColorOS-like) -> normal notification, no crash; also the first message right after the user dismissed the bubble (run 49694495086: it was silent)")
+    NP.sh("settings put secure notification_bubbles 0")
+    NP.sh("cmd notification set_bubbles %s 0" % PKG)
+    other_app_in_front()
+    text = "বাবল বন্ধ ফোন %d" % TAG
+    m = send(B, edge_b, text)
+    c.check("backend sent the message push", m is not None, "")
+    if m is None:
+        return c.done()
+    NP.deliver(m)
+    rec, _ = NP.wait_notif(lambda r: r["channel"] in ("chat_msg_v2", "messages"), timeout=60)
+    c.check("a normal message notification is posted", rec is not None, [r["channel"] for r in NP.notif_records()[0]])
+    time.sleep(8)  # BubbleHelper retries for a few seconds
+    recs = chat_records()
+    c.check("no bubble flag while the phone blocks bubbles",
+            recs and all(not (r["flags"] & FLAG_BUBBLE) for r in recs), [hex(r["flags"]) for r in recs])
+    root = ui_dump_all()
+    c.check("no bubble on screen", bubble_icon(root) is None, [n.get("resource-id") for n in bubble_nodes(root)])
+    NP.shot("b1_blocked_settings_front")
+    node, root = NP.shade_find(text, timeout=20)
+    NP.shot("b1_blocked_shade")
+    c.check("the shade shows the decrypted text (normal notification)", node is not None,
+            NP.ui_texts(root, pkg="com.android.systemui")[:20])
+    NP.sh("cmd statusbar collapse")
+    c.check("no crash (crash buffer has no Assisto entry)", not fatal_in_logcat(), fatal_in_logcat())
+    c.check("app process still alive", bool(NP.pid()), "")
+    return c.done()
+
+
+def case_floats(B, edge_b):
+    c = NP.Case("b2_floats", [47], "user allows bubbles -> a bubble floats over another app")
+    NP.sh("settings put secure notification_bubbles 1")
+    NP.sh("cmd notification set_bubbles %s 1" % PKG)
+    c.r["pref"] = NP.sh("cmd notification get_bubbles %s 2>/dev/null" % PKG).strip()[:80]
+    other_app_in_front()
+    text = "ভাসমান বাবল %d" % TAG
+    case_floats.text = text
+    m = send(B, edge_b, text)
+    c.check("backend sent the message push", m is not None, "")
+    if m is None:
+        return c.done()
+    NP.deliver(m)
+    rec = None
+    end = time.time() + 60
+    while time.time() < end:
+        recs = chat_records()
+        rec = next((r for r in recs if r["flags"] & FLAG_BUBBLE), None)
+        if rec:
+            break
+        time.sleep(2)
+    c.check("the message notification carries FLAG_BUBBLE (Android bubble)", rec is not None,
+            [hex(r["flags"]) for r in chat_records()])
+    root = None
+    node = None
+    for _ in range(8):
+        root = ui_dump_all()
+        node = bubble_icon(root)
+        if node is not None:
+            break
+        time.sleep(2)
+    NP.shot("b2_bubble_over_settings")
+    if root is not None:
+        NP.save("b2_ui.xml", NP.ET.tostring(root, encoding="unicode"))
+    win = bubbles_window()
+    c.r["bubbles_window"] = win[:400]
+    c.check("WM shows the \"Bubbles!\" overlay window", "Bubbles!" in win, win[:300])
+    c.check("a bubble is on screen (systemui bubble view)", node is not None,
+            [(n.get("resource-id"), n.get("content-desc")) for n in bubble_nodes(root)][:10])
+    front = NP.resumed_activity()
+    c.r["front"] = front
+    c.check("Settings stays in front (the bubble floats, it does not take over)",
+            "settings" in front.lower(), front)
+    case_floats.node = node
+    if node is not None:
+        c.r["bubble_desc"] = node.get("content-desc")
+    return c.done()
+
+
+def case_tap(B, edge_b):
+    c = NP.Case("b3_tap_opens", [47], "tap the bubble -> the chat opens in the bubble")
+    node = getattr(case_floats, "node", None)
+    if node is None:
+        root = ui_dump_all()
+        node = bubble_icon(root)
+    if not c.check("a bubble to tap", node is not None, ""):
+        return c.done()
+    NP.tap_node(node)
+    time.sleep(6)
+    ok, texts = shows_all_windows([getattr(case_floats, "text", "ভাসমান বাবল")], timeout=40)
+    NP.shot("b3_bubble_expanded")
+    r3 = ui_dump_all()
+    if r3 is not None:
+        NP.save("b3_ui.xml", NP.ET.tostring(r3, encoding="unicode"))
+    c.check("the bubble's Flutter engine started (no entrypoint error)",
+            "Could not resolve main entrypoint" not in NP.adb("logcat", "-d", "-s", "flutter:E", timeout=60), "")
+    acts = NP.sh("dumpsys activity activities | grep -E 'BubbleActivity' | head -3")
+    c.r["bubble_activity"] = acts.strip()[:300]
+    c.check("the expanded bubble runs Assisto's BubbleActivity", "BubbleActivity" in acts, acts[:300])
+    c.check("the decrypted message is shown inside the bubble", ok, texts[:30])
+    c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
+    return c.done()
+
+
+def case_dismiss(B, edge_b):
+    c = NP.Case("b4_dismiss", [47], "drag the bubble to the dismiss target -> gone")
+    NP.sh("input keyevent KEYCODE_BACK")  # collapse the expanded bubble
+    time.sleep(2)
+    root = ui_dump_all()
+    node = bubble_icon(root)
+    if not c.check("collapsed bubble present before dismiss", node is not None,
+                   [n.get("resource-id") for n in bubble_nodes(root)][:10]):
+        return c.done()
+    m = re.findall(r"\d+", node.get("bounds") or "")
+    x1, y1, x2, y2 = map(int, m)
+    size = NP.sh("wm size").strip()
+    wh = re.findall(r"(\d+)x(\d+)", size)
+    w, h = (int(wh[-1][0]), int(wh[-1][1])) if wh else (1080, 2340)
+    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+    # a slow drag (long swipe) to the bottom-centre dismiss target
+    NP.sh("input swipe %d %d %d %d 1800" % (cx, cy, w // 2, h - 160))
+    time.sleep(3)
+    gone = False
+    for _ in range(4):
+        root = ui_dump_all()
+        if bubble_icon(root) is None:
+            gone = True
+            break
+        time.sleep(2)
+    NP.shot("b4_after_dismiss")
+    c.check("the bubble is gone after the drag-to-dismiss", gone,
+            [n.get("resource-id") for n in bubble_nodes(root)][:10])
+    c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
+    c.check("app process still alive (dismiss never kills the app)", bool(NP.pid()), "")
+    return c.done()
+
+
+def report():
+    cases = NP.RESULT["cases"]
+    ok = bool(cases) and all(c["status"] == "pass" for c in cases)
+    NP.RESULT["status"] = "pass" if ok else "fail"
+    NP.RESULT["run_url"] = "%s/%s/actions/runs/%s" % (os.environ.get("GITHUB_SERVER_URL", ""),
+                                                      os.environ.get("GITHUB_REPOSITORY", ""),
+                                                      os.environ.get("GITHUB_RUN_ID", ""))
+    with open(os.path.join(NP.OUT, "bubbleproof.json"), "w", encoding="utf-8") as f:
+        json.dump(NP.RESULT, f, ensure_ascii=False, indent=1)
+    L = ["### Floating chat bubble proof (row 47) — %s" % ("PASS" if ok else "FAIL"), "",
+         "Emulator API 33 Google APIs; B's encrypted message arrives while Settings is in front; "
+         "real push code -> mock FCM -> Play-services broadcast. FCM token: %s." %
+         NP.RESULT["setup"].get("fcm_token", "?"), "",
+         "| case | result | failed checks |", "|---|---|---|"]
+    for c in cases:
+        bad = "; ".join(x["check"] for x in c["checks"] if not x["ok"]) or "—"
+        L.append("| %s | %s | %s |" % (c["id"], c["status"].upper(), bad))
+    L += ["", "**Not proven here:** " + " · ".join(NP.RESULT["not_proven"])]
+    md = "\n".join(L) + "\n"
+    NP.save("bubbleproof.md", md)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(md)
+    print(md)
+    return ok
+
+
+def main():
+    try:
+        A, Bu, tokens, edge_b = NP.setup()
+        if not tokens:
+            raise RuntimeError("A has no push token row")
+        NP.a_tokens_cache = tokens
+        B = NP.Client("B", "bubbleproof-host-b")
+        B.login(NP.PHONE_B)
+        NP.adb("logcat", "-b", "crash", "-c")
+        # floats/tap/dismiss first on a fresh conversation, then the blocked
+        # (ColorOS-like) phone with bubbles switched off
+        for fn in (case_floats, case_tap, case_dismiss, case_blocked):
+            try:
+                fn(B, edge_b)
+            except Exception as e:
+                NP.RESULT["cases"].append({"id": fn.__name__, "board_rows": [47], "status": "fail",
+                                           "checks": [{"check": "case crashed", "ok": False,
+                                                       "detail": repr(e)[:400]}]})
+                log("case", fn.__name__, "crashed:", repr(e))
+    except Exception as e:
+        NP.RESULT["setup"]["error"] = repr(e)[:400]
+        log("setup failed:", repr(e))
+    finally:
+        NP.save("logcat.txt", NP.adb("logcat", "-d", "-v", "time", timeout=120))
+        NP.save("notif_dump.txt", NP.notif_records()[2][:200000])
+    sys.exit(0 if report() else 1)
+
+
+if __name__ == "__main__":
+    main()

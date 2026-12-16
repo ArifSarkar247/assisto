@@ -16,6 +16,8 @@ import '../widgets/app_sheet.dart' show showAppSheet, withNavBarInset;
 import '../widgets/local_counter.dart';
 import '../widgets/skeleton.dart';
 import 'language_partner_screen.dart';
+import 'language_pack_screen.dart' show LanguageCatalogSection;
+import '../quran_learn/quran_learn_screen.dart' show QuranLearnScreen;
 import '../ds/ds.dart';
 
 /// learncert — ASSISTO LEARNING CERTIFICATE (owner order 3 Nov, part C;
@@ -359,8 +361,9 @@ class _LearnCertDetailScreenState extends State<LearnCertDetailScreen> {
       await f.writeAsBytes(bytes, flush: true);
       final r = await Share.shareXFiles([XFile(f.path, mimeType: 'application/pdf')]);
       if (r.status == ShareResultStatus.success && mounted) _snack(t.lcPdfReady);
-    } catch (_) {
-      if (mounted) _snack(t.lcPdfFailed);
+    } catch (e) {
+      // e2e-47-32: offline says "check the internet"; a server 5xx says so
+      if (mounted) _snack(honestFailText(t, e, otherwise: t.lcPdfFailed));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -555,8 +558,12 @@ class _LearnCertScreenState extends State<LearnCertScreen> {
           const SizedBox(height: Gap.lg),
           FilledButton.icon(
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-            onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const LanguagePartnerScreen())),
+            key: const Key('lc-empty-start'),
+            onPressed: () async {
+              await Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const LearnCertCoursesScreen()));
+              if (mounted) _load();
+            },
             icon: const Icon(Icons.translate_rounded),
             label: Text(t.lcEmptyAction),
           ),
@@ -586,5 +593,64 @@ class _LearnCertScreenState extends State<LearnCertScreen> {
                 color: valid ? AssistoTokens.of(context).success : scheme.error)),
         onTap: () => _open(c),
       )));
+  }
+}
+
+/// e2e-47-32: "Start learning" from the empty list. It used to open the
+/// Language Partner home, whose practice certificate is a different PDF that
+/// never lands in this list — a learner following the screen's own advice
+/// could never earn one. Now it lists the courses that DO issue an Assisto
+/// learning certificate: the language level tests (server-graded; a pass is
+/// needed) and Learn to read Quran (every Qaida / Nazera stage).
+class LearnCertCoursesScreen extends StatelessWidget {
+  const LearnCertCoursesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final ff = FeatureFlags.instance;
+    final langs = ff.isOn('language_packs');
+    final quran = ff.isOn('quran_learn');
+    void open(Widget w) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
+    return Scaffold(
+      appBar: AppBar(title: Text(t.lc32PickTitle)),
+      body: ListView(
+        padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
+        children: [
+          Text(t.lc32PickSub, style: AType.bodyLarge),
+          const SizedBox(height: Gap.md),
+          if (quran)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Gap.md),
+              child: DsCard(
+                padding: EdgeInsets.zero,
+                child: ListTile(
+                  key: const Key('lc-pick-quran'),
+                  minVerticalPadding: Gap.md,
+                  leading: Icon(Icons.menu_book_rounded, color: scheme.primary),
+                  title: Text(t.qlTitle,
+                      style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
+                  subtitle: Text(t.lc32QuranSub),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => open(const QuranLearnScreen()),
+                ),
+              ),
+            ),
+          if (langs)
+            const LanguageCatalogSection()
+          else if (!quran)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+              onPressed: () => open(const LanguagePartnerScreen()),
+              icon: const Icon(Icons.translate_rounded),
+              label: Text(t.lcEmptyAction),
+            ),
+          const SizedBox(height: Gap.lg),
+          _Disclaimer(text: t.lcDisclaimer),
+        ],
+      ),
+    );
   }
 }

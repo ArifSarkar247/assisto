@@ -78,8 +78,40 @@ class BubbleActivity : FlutterActivity() {
         super.onActivityResult(requestCode, resultCode, data)
     }
 
+    /**
+     * cxbubble (run 49694495086): the "this chat is open in its bubble" mark
+     * (Dart BubbleOpenMark, prefs key c3_bubble_open_chat) makes the main app
+     * skip that chat's notification. Dart clears it on hide / dispose — but
+     * a collapsed bubble is only paused, and a dismissed bubble's engine is
+     * destroyed without disposing widgets — so for up to 45 s after the user
+     * closed the bubble a new message from that person made NO notification
+     * at all (only a silent in-app tick). The platform tells us reliably:
+     * clear it here when the window is no longer in front. Dart marks again
+     * on resume. Never throws.
+     */
+    override fun onPause() {
+        super.onPause()
+        clearOpenMark()
+    }
+
+    private fun clearOpenMark() {
+        try {
+            val key = intent?.getStringExtra(BubbleHelper.EXTRA_CHAT) ?: return
+            val p = getSharedPreferences("FlutterSharedPreferences", MODE_PRIVATE)
+            val raw = p.getString(OPEN_MARK_PREF, null) ?: return
+            if (raw.startsWith("$key|")) p.edit().remove(OPEN_MARK_PREF).apply()
+        } catch (t: Throwable) {
+        }
+    }
+
     override fun onDestroy() {
+        clearOpenMark()
         bubbleChannel = null
         super.onDestroy()
+    }
+
+    companion object {
+        /** Dart BubbleOpenMark.kKey as stored by shared_preferences. */
+        const val OPEN_MARK_PREF = "flutter.c3_bubble_open_chat"
     }
 }

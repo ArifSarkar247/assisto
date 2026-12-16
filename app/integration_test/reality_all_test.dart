@@ -73,6 +73,7 @@ import 'flows/farmer_proof_flow.dart'; // e2e-42-44 (row 44)
 import 'flows/job_hunter_proof_flow.dart'; // e2e-27-34 (row 27)
 import 'flows/cv_mock_proof_flow.dart'; // e2e-28-29 (rows 28, 29)
 import 'flows/mkt_market_proof_flow.dart'; // e2e-23-24 (rows 23, 24)
+import 'flows/learn_cert_proof_flow.dart'; // e2e-47-32 (row 32)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'support/harness.dart';
@@ -207,6 +208,8 @@ void main() {
   // e2e-23-24: marketing engine (row 23) + Assisto Market (row 24) -> opt-in
   // (e2e.yml start+mktmarket)
   if (only.split(',').contains('mktmarket')) registerMktMarketProofFlows();
+  // e2e-47-32: learning certificate (row 32) -> opt-in (e2e.yml start+learncert)
+  if (only.split(',').contains('learncert')) registerLearnCertProofFlows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

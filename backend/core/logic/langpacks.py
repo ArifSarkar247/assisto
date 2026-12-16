@@ -234,6 +234,12 @@ def _by_skill(rows):
     return {k: round(100 * c / n) for k, (c, n) in agg.items()}
 
 
+# e2e-47-32: a mock's lowest band starts at 0% (e.g. English "A2" for an
+# empty paper) — an estimate to show, never a certificate. A certificate
+# needs at least this objective score.
+MOCK_PASS_PCT = 50
+
+
 def grade_placement(pack, answers):
     """Placed level = the highest level L such that every level up to L has
     >= pass_pct correct (the first level is always reached). Weak areas = skills
@@ -243,12 +249,14 @@ def grade_placement(pack, answers):
     rows = _grade(qs, answers)
     order = [l["id"] for l in pack["levels"]]
     placed = order[0]
+    passed = False   # e2e-47-32: the first level is a starting estimate, not a pass
     for lvl in order:
         lr = [r for r in rows if r["level"] == lvl]
         if not lr:
             continue
         if 100 * sum(r["correct"] for r in lr) / len(lr) >= pass_pct:
             placed = lvl
+            passed = True
         else:
             break
     skills = _by_skill(rows)
@@ -256,7 +264,7 @@ def grade_placement(pack, answers):
     return {"level": placed, "correct": correct, "total": len(rows),
             "score_pct": round(100 * correct / len(rows)) if rows else 0,
             "skills": skills, "weak": sorted(k for k, v in skills.items() if v < WEAK_PCT),
-            "rows": rows, "estimate": True}
+            "rows": rows, "estimate": True, "passed": passed}
 
 
 def count_unit(lang):
@@ -324,7 +332,8 @@ def grade_mock(pack, mock_id, answers, texts=None, seconds=None):
     timed_out = bool(seconds) and int(seconds) > m["minutes"] * 60
     return {"mock_id": mock_id, "level": level, "score_pct": pct, "correct": correct,
             "total": len(rows), "sections": sections, "open": open_rows, "weak": weak,
-            "rows": rows, "timed_out": timed_out, "minutes": m["minutes"], "estimate": True}
+            "rows": rows, "timed_out": timed_out, "minutes": m["minutes"], "estimate": True,
+            "passed": pct >= MOCK_PASS_PCT}
 
 
 def course_result(lang, level, score, date):
