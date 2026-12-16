@@ -121,6 +121,11 @@ class _BubbleChatHostState extends State<BubbleChatHost> {
   void _mark() {
     final k = _key;
     if (k == null || !_visible || _stage != BubbleStage.ready) return;
+    // cxbubble: only while the expanded bubble is in front — a collapsed
+    // bubble is paused (BubbleActivity.onPause clears the mark natively); the
+    // 20 s timer must not put it back, or that chat's notifications stay off
+    final life = WidgetsBinding.instance.lifecycleState;
+    if (life != null && life != AppLifecycleState.resumed) return;
     unawaited(BubbleOpenMark.mark(k));
   }
 
@@ -137,6 +142,14 @@ class _BubbleChatHostState extends State<BubbleChatHost> {
       onShow: () {
         _visible = true;
         _mark();
+      },
+      onResume: () {
+        _visible = true; // cxbubble: expanded again -> mark again
+        _mark();
+      },
+      onInactive: () {
+        _visible = false; // cxbubble: collapsing -> notifications come back
+        _unmark();
       },
       onHide: () {
         _visible = false; // collapsed: notifications for it come back

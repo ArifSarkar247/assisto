@@ -164,7 +164,7 @@ def chat_records():
 
 
 def case_blocked(B, edge_b):
-    c = NP.Case("b1_blocked", [47], "phone blocks bubbles (ColorOS-like) -> normal notification, no crash")
+    c = NP.Case("b1_blocked", [47], "phone blocks bubbles (ColorOS-like) -> normal notification, no crash; also the first message right after the user dismissed the bubble (run 49694495086: it was silent)")
     NP.sh("settings put secure notification_bubbles 0")
     NP.sh("cmd notification set_bubbles %s 0" % PKG)
     other_app_in_front()
