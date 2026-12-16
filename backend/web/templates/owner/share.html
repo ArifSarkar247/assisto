@@ -1,0 +1,55 @@
+{% extends "owner/base.html" %}
+{% block heading %}{{ L.title }}{% endblock %}
+{% block content %}
+{% for t in tests %}<div class="card"><b>✓ {{ L.test }}</b> — {{ t.channel }} · {{ t.received_at|date:"Y-m-d H:i:s" }} · <span class="small mut">{{ t.ref }}</span></div>{% endfor %}
+
+<div class="card"><h3>{{ L.switch }}: {% if c.enabled %}<b>{{ L.on }}</b>{% else %}<b>{{ L.off }}</b>{% endif %}</h3>
+<p class="small mut">{{ L.off_note }}</p>
+<form method="post" action="/owner/share">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="{% if c.enabled %}off{% else %}on{% endif %}"><button class="btn {% if c.enabled %}ghost{% else %}primary{% endif %}">{% if c.enabled %}{{ L.turn_off }}{% else %}{{ L.turn_on }}{% endif %}</button></form></div>
+
+<h3>{{ L.groups }}</h3>
+{% if groups %}<div class="card tbl"><table><tbody>{% for k, g in groups %}<tr><td>{{ k }}</td><td>{{ g.name }}</td><td class="small mut">community group #{{ g.id }} · chat #{{ g.circle_group_id }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">{{ L.not_setup }}</p>{% endif %}
+
+<form method="post" action="/owner/share" class="inline card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="price">
+<b>{{ L.price }}</b>
+<label>{{ L.credits }}<input name="credits" type="number" min="0" value="{{ c.vip_price_credits }}"></label>
+<label>{{ L.days }}<input name="days" type="number" min="1" max="366" value="{{ c.vip_days }}"></label>
+<button class="btn primary">{{ L.save }}</button></form>
+
+<h3>{{ L.hooks }}</h3>
+<div class="card tbl"><table><tbody>{% for ch, u in hooks %}<tr><td>{{ ch }}</td><td><code>{{ u }}</code></td></tr>{% endfor %}</tbody></table></div>
+
+<h3>{{ L.keys }}</h3>
+<div class="card small">API key: {% if keys.api_key %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · vip: {% if keys.secret_vip %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · public: {% if keys.secret_public %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · admin: {% if keys.secret_admin %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · bot: {% if keys.bot %}{{ L.yes }}{% else %}{{ L.no }}{% endif %}<br><span class="mut">{{ L.keys_how }}</span></div>
+
+<form method="post" action="/owner/share" class="card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="handler">
+<b>{{ L.handler }}</b>{% if env_url %} <span class="small mut">(SHARE_DECISION_URL)</span>{% endif %}
+<label>{{ L.url }}<input name="url" maxlength="300" value="{{ c.decision_url }}"></label>
+<label>{{ L.auth }}<select name="auth">{% for m in auth_modes %}<option value="{{ m }}"{% if m == c.decision_auth %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+<label>{{ L.tpl }}<textarea name="template" rows="6">{{ c.decision_template }}</textarea></label>
+<button class="btn primary">{{ L.save }}</button></form>
+
+<h3>{{ L.pending }}</h3>
+{% if pending %}<div class="card tbl"><table><tbody>{% for d in pending %}<tr><td class="small">{{ d.created_at|date:"Y-m-d H:i" }}</td><td>{{ d.action }}</td><td>{{ d.by_name }}</td><td>{{ d.delivery }} ({{ d.attempts }})</td><td class="small mut">{{ d.last_error }}</td></tr>{% endfor %}</tbody></table></div>
+<form method="post" action="/owner/share">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="retry"><button class="btn ghost">{{ L.retry }}</button></form>
+{% else %}<p class="empty">{{ L.none }}</p>{% endif %}
+
+<form method="post" action="/owner/share" class="inline card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="grant">
+<b>{{ L.grant }}</b>
+<label>{{ L.user }}<input name="user" required maxlength="190"></label>
+<label>{{ L.days }}<input name="days" type="number" min="1" max="3650" value="30"></label>
+<button class="btn primary">{{ L.give }}</button></form>
+
+<h3>{{ L.vips }}</h3>
+{% if vips %}<div class="card tbl"><table><tbody>{% for v in vips %}<tr><td>{{ v.user.name|default:"—" }} <span class="small mut">#{{ v.user_id }}</span></td><td>{{ v.expires_at|date:"Y-m-d H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">{{ L.none }}</p>{% endif %}
+
+<h3>{{ L.admins }}</h3>
+{% if admins %}<div class="card tbl"><table><tbody>{% for m in admins %}<tr><td>{{ m.member.name|default:"—" }} <span class="small mut">#{{ m.member_id }}</span></td><td><form method="post" action="/owner/share">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="admin_remove"><input type="hidden" name="user" value="{{ m.member_id }}"><button class="btn ghost">{{ L.remove }}</button></form></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<form method="post" action="/owner/share" class="inline card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="admin_add">
+<label>{{ L.user }}<input name="user" required maxlength="190"></label>
+<button class="btn primary">{{ L.add }}</button></form>
+
+<h3>{{ L.events }}</h3>
+{% if events %}<div class="card tbl"><table><tbody>{% for e in events %}<tr><td class="small">{{ e.received_at|date:"Y-m-d H:i:s" }}</td><td>{{ e.channel }}</td><td>{{ e.event }}</td><td class="small mut">{{ e.ref }}</td><td>{{ e.state }}</td><td class="small mut">{{ e.error }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">{{ L.none }}</p>{% endif %}
+{% endblock %}

@@ -2192,3 +2192,17 @@ urlpatterns[:0] = [
     path("e2/link/poll", dlv.LinkPollView.as_view()),
 ]
 # ---- /circle-extras ----
+
+# ---- share ---- Assisto Share cards + VIP (core/views_share.py,
+# docs/share_contract.md). The webhook is /api/integrations/share/<channel>.
+from . import views_share as shv  # noqa: E402
+urlpatterns += [
+    path("share/home", shv.ShareHomeView.as_view()),
+    path("share/join", shv.ShareJoinView.as_view()),
+    path("share/vip", shv.ShareVipView.as_view()),
+    path("share/vip/buy", shv.ShareVipBuyView.as_view()),
+    path("share/cards/<int:pk>", shv.ShareCardView.as_view()),
+    path("share/cards/<int:pk>/act", shv.ShareCardActView.as_view()),
+    path("share/cards/<int:pk>/image", shv.ShareCardImageView.as_view()),
+]
+# ---- /share ----

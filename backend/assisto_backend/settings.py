@@ -16,6 +16,12 @@ load_dotenv(BASE_DIR / ".env")
 _secrets = "/home/ubuntu/.assisto_secrets.env"
 if os.access(_secrets, os.R_OK):
     load_dotenv(_secrets, override=False)
+# share: Assisto Share keys (API key + vip/public/admin signing secrets +
+# bot key secret) live in their OWN chmod-600 file, written only by the
+# owner with migration/set_share_keys.sh. Read the same way; never in git.
+_share_env = os.getenv("ASSISTO_SHARE_ENV", "/home/ubuntu/.assisto_share.env")
+if os.access(_share_env, os.R_OK):
+    load_dotenv(_share_env, override=False)
 
 
 def env_bool(key, default=False):
@@ -128,6 +134,14 @@ HALALADZ_API_BASE = os.getenv("HALALADZ_API_BASE", "https://api.halaladz.com")
 # hzteam: SEPARATE secret for the support-answer API (HalalAdz Help bot);
 # the bot stays OFF while it is empty. Set with bin/set-secret.
 HALALADZ_SUPPORT_SECRET = os.getenv("HALALADZ_SUPPORT_SECRET", "")
+# share: Assisto Share (core/share.py). Empty = that part is off.
+SHARE_API_KEY = os.getenv("SHARE_API_KEY", "")
+SHARE_SECRET_VIP = os.getenv("SHARE_SECRET_VIP", "")
+SHARE_SECRET_PUBLIC = os.getenv("SHARE_SECRET_PUBLIC", "")
+SHARE_SECRET_ADMIN = os.getenv("SHARE_SECRET_ADMIN", "")
+SHARE_BOT_SECRET = os.getenv("SHARE_BOT_SECRET", "")
+SHARE_DECISION_URL = os.getenv("SHARE_DECISION_URL", "")
+SHARE_SYNC = env_bool("SHARE_SYNC", False)
 # ---- /halaladz ----
 
 # Relay bandwidth budget the bandwidth alert compares against (bytes/s;
