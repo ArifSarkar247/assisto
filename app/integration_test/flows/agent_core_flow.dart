@@ -370,7 +370,7 @@ void registerAgentCoreFlows() {
         }
       });
       if (status != 403 && status != 404) throw TestFailure('B approving A\'s card: $status');
-      if (!await f.net(exists)) throw TestFailure('the note was deleted by the other account');
+      if (!await exists()) throw TestFailure('the note was deleted by the other account');
       f.note('the other account got HTTP $status');
     });
     await f.step('Cancel the waiting task -> a late approve does nothing', () async {
@@ -384,7 +384,7 @@ void registerAgentCoreFlows() {
       final st = (r['approval'] as Map)['status'];
       if (st == 'approved') throw TestFailure('a cancelled task\'s card was approved');
       await f.pumpFor(const Duration(seconds: 3));
-      if (!await f.net(exists)) throw TestFailure('the note was deleted after Cancel');
+      if (!await exists()) throw TestFailure('the note was deleted after Cancel');
       f.note('late approve -> approval status "$st", note kept');
       await f.shot('ag5-cancelled-kept');
     });
