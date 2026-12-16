@@ -10,6 +10,7 @@ import '../ds/ds.dart';
 import '../widgets/circle_group_create_sheet.dart';
 import 'circle_group_chat_screen.dart';
 import '../widgets/count_text.dart'; // cm-invite-count
+import '../assisto_share/share_join_banner.dart'; // share
 
 /// Connected Circle — GROUPS hub (M2 item 7). Lists the groups the user belongs
 /// to and launches the create flow. Groups are CIRCLE-ONLY: every member is a
@@ -99,6 +100,19 @@ class _CircleGroupListScreenState extends State<CircleGroupListScreen> {
     ));
   }
 
+  /// share: a Share group was just joined -> refresh the list and open it.
+  Future<void> _openJoined(int id) async {
+    await _load();
+    if (!mounted) return;
+    for (final g in _groups) {
+      if ('${g['id']}' == '$id') return _open(g);
+    }
+    try {
+      final g = await _api.getJson('/circle/groups/$id');
+      if (mounted) _open(g);
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -119,6 +133,8 @@ class _CircleGroupListScreenState extends State<CircleGroupListScreen> {
               child: ListView(
                 padding: const EdgeInsets.only(bottom: 96),
                 children: [
+                  // share: one-tap join for the Assisto Share groups (server-driven)
+                  ShareJoinBanner(onJoined: _openJoined),
                   if (_groups.isEmpty) _emptyState(scheme),
                   // designv2: groups in one grouped card
                   if (_groups.isNotEmpty)

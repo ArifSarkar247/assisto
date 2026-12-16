@@ -272,7 +272,7 @@ MsgNotifModel buildMsgNotifModel(
             : (title.isEmpty ? 'Assisto' : title));
     if ('${m['deleted'] ?? ''}' == 'everyone') {
       text = t.circleDeletedPlaceholder;
-    } else if (ct != 'text') {
+    } else if (ct != 'text' && ct != 'card') { // share: a card notifies as its fallback text
       final pt = decrypt(m);
       // cde-chat: a photo theme notifies as "X changed the theme to …"
       final cc = (ct == 'photo' && pt != null) ? controlInDescriptor(pt) : null;

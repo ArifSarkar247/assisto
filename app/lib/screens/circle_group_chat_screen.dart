@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat; // circlemedia
 import '../p3/assisto_card.dart'; // p3
+import '../assisto_share/share_card.dart'; // share
+import '../assisto_share/share_card_view.dart'; // share
 import '../p3/assisto_card_view.dart';
 import '../p3/assisto_intent.dart';
 import '../p3/assisto_sheet.dart';
@@ -242,6 +244,7 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) wireLiveLocation(_api);
     });
+    ShareCardView.refreshAll(); // share: every card asks for its current state again
     _load().then((_) {
       _markSeen();
       unawaited(_aiLoad()); // ai-reply-core
@@ -316,7 +319,9 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     if (msg['view_once'] == true) return; // viewonce: never forwarded
     final media = _mediaOf(msg);
     final ct0 = '${msg['content_type'] ?? 'text'}';
-    final dec0 = media != null ? media.encode() : _decryptForMe(msg);
+    final dec1 = media != null ? media.encode() : _decryptForMe(msg);
+    // share: a Share card forwards as its readable text, never the card JSON
+    final dec0 = (dec1 != null && _shareCard(msg) != null) ? cardFallback(dec1) : dec1;
     final plain = dec0 == null || media != null ? dec0 : mc2ForwardText(ct0, dec0); // mc-media2
     if (plain == null || plain.isEmpty) return;
     List<ForwardTarget> targets;
@@ -1925,7 +1930,7 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
   void _copySelected() {
     final text = _messages
         .where((m) => _selected.contains('${m['id']}'))
-        .map((m) => _decryptForMe(m) ?? '')
+        .map((m) => cardFallback(_decryptForMe(m) ?? '')) // share / p3
         .where((s) => s.isNotEmpty)
         .join('\n');
     Clipboard.setData(ClipboardData(text: text));
@@ -2094,6 +2099,15 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
                                     unawaited(_joinCall(room, kind))),
                           if (pinned.isNotEmpty && !_searching && !_selecting)
                             _pinnedBar(pinned),
+                          // share: a pinned Share card (the VIP offer) stays in view
+                          if (!_searching && !_selecting && _sharePinOpen)
+                            for (final m in pinned.reversed.take(1))
+                              if (_shareCard(m) case final c?)
+                                ShareCardView(
+                                  key: ValueKey('share-pin-${m['id']}'),
+                                  card: c,
+                                  onLongPress: () => _showActions(m),
+                                ),
                         ]),
                       ),
                     ),
@@ -2191,9 +2205,12 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     );
   }
 
+  bool _sharePinOpen = true; // share: the pinned Share card is shown
+
   Widget _pinnedBar(List<Map<String, dynamic>> pinned) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
+    final hasShare = pinned.any((m) => _shareCard(m) != null); // share
+    final bar = Container(
       width: double.infinity,
       color: scheme.secondaryContainer,
       padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm),
@@ -2208,8 +2225,17 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (hasShare)
+            Icon(_sharePinOpen ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                size: 20),
         ],
       ),
+    );
+    if (!hasShare) return bar;
+    return InkWell(
+      key: const ValueKey('share-pin-toggle'),
+      onTap: () => setState(() => _sharePinOpen = !_sharePinOpen),
+      child: bar,
     );
   }
 
@@ -2422,6 +2448,7 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
       return null;
     }
     if (_controlOf(msg) != null || _p3Card(msg) != null) return null;
+    if (_shareCard(msg) != null) return null; // share
     if (msg['announcement'] == true) return null;
     if (msg['mine'] == true) return 'me';
     final sid = '${msg['sender_id'] ?? ''}';
@@ -2619,6 +2646,15 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
     }
     final dec = _decryptForMe(msg);
     final text = dec ?? '';
+    // share: an Assisto Share bot card (server-driven layout, E2E like any message)
+    final shc = _shareCard(msg);
+    if (shc != null) {
+      return ShareCardView(
+        key: ValueKey('share-msg-${msg['id']}'),
+        card: shc,
+        onLongPress: _selecting ? null : () => _showActions(msg),
+      );
+    }
     // p3: an Assisto card (E2E like any message)
     final p3c = _p3Card(msg);
     if (p3c != null) {
@@ -2922,8 +2958,8 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
               leading: const Icon(Icons.copy_rounded),
               title: Text(_t.copy),
               onTap: () {
-                Clipboard.setData(
-                    ClipboardData(text: shareFallback(_decryptForMe(msg) ?? '')));
+                Clipboard.setData(ClipboardData(
+                    text: cardFallback(shareFallback(_decryptForMe(msg) ?? ''))));
                 Navigator.pop(ctx);
               },
             ),
@@ -2954,7 +2990,8 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
                 },
               ),
             if (groupCanEdit(msg,
-                isSpecial: _controlOf(msg) != null || _p3Card(msg) != null))
+                isSpecial: _controlOf(msg) != null || _p3Card(msg) != null ||
+                    _shareCard(msg) != null)) // share
               ListTile(
                 key: const Key('gapc-group-edit'),
                 leading: const Icon(Icons.edit_rounded),
@@ -3490,6 +3527,22 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
   }
 
   bool _p3Hidden(Map<String, dynamic> msg) => _p3Card(msg)?.hidden ?? false;
+
+  // share: Assisto Share cards (docs/share_contract.md section 2)
+  final Map<String, ShareCard?> _shareCards = {};
+
+  ShareCard? _shareCard(Map<String, dynamic> msg) {
+    if ('${msg['deleted'] ?? ''}' == 'everyone') return null;
+    final id = '${msg['id']}';
+    if (_shareCards.containsKey(id)) return _shareCards[id];
+    final ct = '${msg['content_type'] ?? 'text'}';
+    if (ct != 'card' && ct != 'text') return null;
+    final dec = _decryptRaw(msg);
+    if (dec == null) return null; // not decryptable yet: decide again later
+    final c = decodeShareCard(dec, contentType: ct);
+    // a "card" message this build cannot read -> honest plain card
+    return _shareCards[id] = c ?? (ct == 'card' ? const ShareCard(kind: '') : null);
+  }
 
   DateTime _p3At(Map<String, dynamic> m) =>
       DateTime.tryParse('${m['created_at'] ?? m['at'] ?? ''}') ?? DateTime.now();
