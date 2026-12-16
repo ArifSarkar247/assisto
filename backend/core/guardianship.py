@@ -31,7 +31,11 @@ gets the alert).  Rules:
     the plan; stopping a plan was already one tap), guardian journeys (the
     traveller consents to every request).  A kids watch is set up by the
     parent who owns it — the child cannot remove that; the answer says so
-    and names who can.  Nothing here touches billing (safety is never paid).
+    and names who can.  An approved second guardian (guardian2: invite ->
+    an existing guardian approves) is the same: kept, and the answer names
+    who approved (rows-31-49-43 — the child could silently cut them off
+    School Mode alerts before).  Nothing here touches billing (safety is
+    never paid).
 
 Public API (agent/missing builds on it):
     guardians_of(child)                 -> [ {id, name, sources:[...]} ]
@@ -245,6 +249,13 @@ def guardians_of(child):
                                "set_up_by": _name(child, owner) if owner else ""})
     out = list(rows.values())
     for r in out:
+        # rows-31-49-43 (SAFETY): an approved second guardian was added by a
+        # guardian (like a kids watch, a parent's decision) — the child
+        # cannot drop them from School Mode alerts one feature at a time
+        if any(s["kind"] == SRC_LINK for s in r["sources"]):
+            for s in r["sources"]:
+                if s["kind"] == SRC_SCHOOL and s.get("role") == "guardian":
+                    s["removable"] = False
         r["removable"] = any(s["removable"] for s in r["sources"])
         # guardian2: "since when" = the earliest source (ISO strings sort)
         r["since"] = min((s.get("since") for s in r["sources"] if s.get("since")),
@@ -416,7 +427,11 @@ def remove_guardian(child, guardian_id, now=None):
                          "%s turned School Mode off." % (p.child_name or gname),
                          {"plan_id": p.id, "event": "stopped_by_child"},
                          family_alert=False)
-        elif gid in _ids(p.watcher_ids):
+        elif gid in _ids(p.watcher_ids) and not _co_guardian(child.id, gid):
+            # rows-31-49-43 (SAFETY): an approved second guardian stays on
+            # the plan (reported in "kept" below) — before, the child
+            # silently cut them off arrive / leave alerts while they stayed
+            # listed as a guardian and still got SOS
             p.watcher_ids = [u for u in _ids(p.watcher_ids) if u != gid]
             p.save(update_fields=["watcher_ids", "updated_at"])
             removed.append({"kind": SRC_SCHOOL, "ref": p.id})
@@ -440,8 +455,9 @@ def remove_guardian(child, guardian_id, now=None):
                   "%s withdrew consent" % tn, "এই যাত্রা আর শেয়ার হবে না।",
                   "Trips will not be shared any more.")
     for uid, src in _links_for_child(child):
-        if uid == gid and src["kind"] in (SRC_WATCH, SRC_CHIP):
-            # a watch / chip belongs to the parent who set it up
+        if uid == gid and src["kind"] in (SRC_WATCH, SRC_CHIP, SRC_LINK):
+            # a watch / chip belongs to the parent who set it up; an approved
+            # second guardian to the guardian who approved them
             owner = User.objects.filter(pk=src["owner_id"]).first()
             kept.append({"kind": src["kind"], "ref": src["ref"],
                          "set_up_by": _name(child, owner) if owner else ""})

@@ -294,3 +294,39 @@ class GuardianLinkLockTests(TestCase):
         for fn in (GL.decide, GL.remove):
             src = inspect.getsource(fn)
             self.assertIn('select_for_update(of=("self",))', src, fn.__name__)
+
+
+class ChildCannotSilenceTests(Base):
+    """rows-31-49-43 (SAFETY): a second guardian approved by an existing
+    guardian is a parent's decision (like a kids watch). Before the fix the
+    child's "Remove" on the Who-can-see-me page stripped Dad from the School
+    Mode watchers only: Dad silently stopped getting arrive / leave alerts
+    and the plan location, while he stayed listed as a guardian and still
+    got SOS (the child was told "Dad was removed" — not true either)."""
+
+    def test_child_cannot_remove_approved_co_guardian(self):
+        self.approved_dad()
+        mine = cl(self.rina).get(V + "/guardians/mine").json()["guardians"]
+        dad = next(g for g in mine if g["id"] == self.dad.id)
+        self.assertFalse(dad["removable"], dad)
+        r = cl(self.rina).post(V + "/guardians/mine/%d/remove" % self.dad.id)
+        self.assertEqual(r.status_code, 200, r.content)
+        d = r.json()
+        self.assertEqual(d["removed"], [])
+        co = [k for k in d["kept"] if k["kind"] == "co_guardian"]
+        self.assertEqual([k["set_up_by"] for k in co], ["Mom"], d)
+        # Dad still gets School Mode alerts + sees the plan
+        plan = SchoolPlan.objects.get(pk=self.plan.pk)
+        self.assertIn(self.dad.id, plan.watcher_ids)
+        self.assertEqual(self.dad_sees(), (True, True))
+        self.spy.clear()
+        KW.deliver_event(plan, {"kind": "left_school", "notify": "push"})
+        self.assertEqual(self.spy.users(), {self.mom.id, self.dad.id})
+
+    def test_child_blocking_mom_does_not_silence_sos(self):
+        self.approved_dad()
+        CircleMember.objects.filter(user=self.rina, peer_user=self.mom).update(blocked=True)
+        st = FA.sos(self.rina, lat=23.7, lng=90.4, client_id="s9")
+        got = set(FamilyAlertDelivery.objects.filter(kind="sos").values_list(
+            "recipient_id", flat=True))
+        self.assertEqual(got, {self.mom.id, self.dad.id}, st)

@@ -135,7 +135,9 @@ class _CircleGuardiansScreenState extends State<CircleGuardiansScreen> {
           ? await guardianRemoveOverride!(uid)
           : await _api.postJson('/guardians/mine/$uid/remove');
       if (!mounted) return;
-      final kept = _rows(r, 'kept');
+      // rows-31-49-43: an approved second guardian staying is the news
+      final kept = [..._rows(r, 'kept')]
+        ..sort((a, b) => (b['kind'] == 'co_guardian' ? 1 : 0) - (a['kind'] == 'co_guardian' ? 1 : 0));
       setState(() {
         _mine = _rows(r, 'guardians');
         _busy = null;
@@ -145,7 +147,10 @@ class _CircleGuardiansScreenState extends State<CircleGuardiansScreen> {
               ? t.cgaRemoved(name)
               : (kept.first['kind'] == 'chip'
                   ? t.cgaRemovedButChip(name, '${kept.first['set_up_by'] ?? ''}')
-                  : t.cgaRemovedButWatch(name, '${kept.first['set_up_by'] ?? ''}')))));
+                  // rows-31-49-43: an approved second guardian stays
+                  : kept.first['kind'] == 'co_guardian'
+                      ? t.g2RemovedButGuardian(name, '${kept.first['set_up_by'] ?? ''}')
+                      : t.cgaRemovedButWatch(name, '${kept.first['set_up_by'] ?? ''}')))));
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = null);
@@ -296,6 +301,11 @@ class _CircleGuardiansScreenState extends State<CircleGuardiansScreen> {
         if (s is Map && s['kind'] == 'chip' && s['removable'] != true)
           '${s['set_up_by'] ?? ''}'
     }..removeWhere((x) => x.isEmpty);
+    // rows-31-49-43: an approved second guardian — only a guardian removes
+    final coOwners = {
+      for (final s in sources)
+        if (s is Map && s['kind'] == 'co_guardian') '${s['set_up_by'] ?? ''}'
+    }..removeWhere((x) => x.isEmpty);
     final uid = (g['id'] as num?)?.toInt();
     return Padding(key: ValueKey('cga-guardian-$uid'), padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(
         padding: const EdgeInsets.all(Gap.md),
@@ -323,6 +333,12 @@ class _CircleGuardiansScreenState extends State<CircleGuardiansScreen> {
           if (chipOwners.isNotEmpty) ...[
             const SizedBox(height: Gap.xs),
             Text(t.cgaChipOnlyOwner(chipOwners.join(', ')),
+                style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+          ],
+          if (coOwners.isNotEmpty) ...[
+            const SizedBox(height: Gap.xs),
+            Text(t.g2CoGuardianOnlyGuardian(coOwners.join(', ')),
+                key: ValueKey('cga-co-only-$uid'),
                 style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
           ],
           if (g['removable'] == true) ...[

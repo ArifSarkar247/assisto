@@ -489,6 +489,23 @@ def close_family_users(j):
     return out
 
 
+def school_co_guardians(j):
+    """rows-31-49-43: approved second guardians (guardian2 invite -> approve)
+    of the child on a School Mode trip — only when a STANDING guardian
+    request (child mode) rides on this journey; a one-off request or the
+    child's own Safe Journey stays with its chosen watchers. Removed links
+    stop at once. Never raises (an alert must never fail on this)."""
+    try:
+        if not j.guardian_requests.filter(standing=True).exists():
+            return []
+        from . import guardian_links
+        return [u for u in guardian_links.sos_extra_recipients(j.traveller)
+                if u.pk != j.traveller_id]
+    except Exception:  # noqa: BLE001
+        log.warning("journey_watch: school co-guardians failed")
+        return []
+
+
 def is_watcher(j, user):
     return any(u.pk == user.pk for u in watcher_users(j))
 
@@ -552,6 +569,10 @@ def deliver(ev):
             urgent = False   # sjduring: low battery is information, never an alarm
     n = 0
     people = watcher_users(j)
+    # rows-31-49-43 (SAFETY): a child's School Mode trip (a standing
+    # guardian request) also reaches the approved SECOND guardian — they
+    # were promised arrive / leave alerts but got SOS only
+    people = people + [u for u in school_co_guardians(j) if u.pk not in {x.pk for x in people}]
     if p.get("circle"):
         people = people + [u for u in close_family_users(j) if u.pk not in {x.pk for x in people}]
     for u in people:

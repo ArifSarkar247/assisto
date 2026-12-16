@@ -23238,6 +23238,8 @@
   "g2ShareText": "Assisto-তে {child}-এর অভিভাবক হোন। কোড: {code} — {link} (অনুমতির পর কাজ করবে)",
   "g2SidebarLabel": "অভিভাবক — কে আমাকে দেখেন",
   "g2Since": "{date} থেকে",
+  "g2RemovedButGuardian": "{name}-এর যাত্রা শেয়ার বন্ধ হয়েছে। {name} তোমার অভিভাবক থাকছেন — {owner} অনুমতি দিয়েছেন, বদলাতে পারেন শুধু অভিভাবক।",
+  "g2CoGuardianOnlyGuardian": "{name}-এর অনুমতিতে অভিভাবক হয়েছেন — সরাতে পারেন শুধু অভিভাবক।",
   "g2SrcCoGuardian": "অনুমতি-পাওয়া অভিভাবক",
   "g2ToApprove": "আপনার অনুমতি দরকার",
   "g2WaitingFor": "{child}-কে দেখার অনুমতির অপেক্ষায়",
