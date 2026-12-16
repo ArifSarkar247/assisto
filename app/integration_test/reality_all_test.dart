@@ -71,6 +71,7 @@ import 'flows/ride_food_proof_flow.dart'; // e2e-17-43 (row 43)
 import 'flows/wedding_rsvp_proof_flow.dart'; // e2e-42-44 (row 42)
 import 'flows/farmer_proof_flow.dart'; // e2e-42-44 (row 44)
 import 'flows/job_hunter_proof_flow.dart'; // e2e-27-34 (row 27)
+import 'flows/cv_mock_proof_flow.dart'; // e2e-28-29 (rows 28, 29)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'support/harness.dart';
@@ -199,6 +200,9 @@ void main() {
     registerJobHunterProofFlows();
     registerUnseenWorldProofFlows();
   }
+  // e2e-28-29: CV builder (row 28) + mock interview (row 29) -> opt-in
+  // (e2e.yml start+cvmock)
+  if (only.split(',').contains('cvmock')) registerCvMockProofFlows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

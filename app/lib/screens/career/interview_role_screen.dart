@@ -3,6 +3,8 @@ import '../../theme.dart';
 import '../../ds/ds.dart';
 import 'package:provider/provider.dart';
 
+import '../../api.dart' show ApiClient;
+
 import '../../l10n/app_localizations.dart';
 import '../../services/error_kind.dart' show honestFailText;
 import '../../state.dart';
@@ -84,13 +86,20 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(honestFailText(t, e))));
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            content: Text(honestFailText(t, e)),
+            action: SnackBarAction(label: t.retry, onPressed: () => _pickRole(id)),
+          ));
       }
     }
     if (mounted) setState(() => _busy = false);
   }
 
   void _resetAnswer() {
+    _keptId = null;
+    _keptQid = null;
     _answer.clear();
     _rubric = null;
     _ai = null;
@@ -107,22 +116,67 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
       return;
     }
     setState(() => _busy = true);
+    final api = context.read<AppState>().api;
     try {
       final q = _questions[_index];
-      final r = await context.read<AppState>().api.postJson('/career/interview/feedback',
+      final r = await api.postJson('/career/interview/feedback',
           {'qid': q['id'], 'answer': text, 'lang': _lang, 'ai': ai});
+      if (!mounted) return;
+      final first = _rubric == null;
       setState(() {
-        final first = _rubric == null;
         _rubric = (r['rubric'] as Map?)?.cast<String, dynamic>();
         if (r['ai'] is Map) _ai = (r['ai'] as Map).cast<String, dynamic>();
         if (first && _rubric != null) _scores.add((_rubric!['score'] as num?)?.toInt() ?? 0);
       });
+      await _keep(api, q, text);
     } catch (e) {
+      // e2e-28-29: honest reason + Try again; the typed answer stays
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(honestFailText(t, e))));
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            key: const ValueKey('mi-send-failed'),
+            content: Text(honestFailText(t, e, otherwise: t.cm29InterviewFailed)),
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(label: t.retry, onPressed: () => _submit(ai: ai)),
+          ));
       }
     }
     if (mounted) setState(() => _busy = false);
+  }
+
+  /// e2e-28-29: practice history — role answers were never kept (only the
+  /// category practice saved a row). One row per answered question in the
+  /// same `interview/sessions` collection the Mock interview home lists;
+  /// a later AI feedback updates that row. A failed save never blocks the
+  /// practice (the next answer tries again).
+  int? _keptId;
+  String? _keptQid;
+  Future<void> _keep(ApiClient api, Map<String, dynamic> q, String text) async {
+    final r = _rubric;
+    if (r == null) return;
+    final ai = _ai;
+    final row = <String, dynamic>{
+      'category': 'role',
+      'role': '${_role?['id'] ?? ''}',
+      'role_name': '${_role?['name'] ?? ''}',
+      'question_id': '${q['id']}',
+      'question': '${q['text'] ?? ''}',
+      'answer': text,
+      'score': (r['score'] as num?)?.toInt() ?? 0,
+      'words': (r['words'] as num?)?.toInt() ?? 0,
+      if (ai != null && ai['ai_used'] == true) 'ai_feedback': '${ai['text'] ?? ''}',
+      'date': DateTime.now().toIso8601String().substring(0, 10),
+    };
+    try {
+      if (_keptId != null && _keptQid == '${q['id']}') {
+        await api.updateItem('interview/sessions', _keptId!, row);
+      } else {
+        final saved = await api.createItem('interview/sessions', row);
+        _keptId = (saved['id'] as num?)?.toInt();
+        _keptQid = '${q['id']}';
+      }
+    } catch (_) {} // best-effort: history only; the practice and its score are already on screen
   }
 
   void _next() {
@@ -271,11 +325,30 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
                     alignment: AlignmentDirectional.centerStart,
                     child: DsButton.secondary(onPressed: _busy ? null : () => _submit(ai: true), icon: Icons.auto_awesome_rounded, label: t.crrAiFeedbackBtn),
                   )
-                else if (_ai!['ai_used'] == true)
-                  Text('${_ai!['text'] ?? ''}')
-                else
+                else if (_ai!['ai_used'] == true) ...[
+                  Text('${_ai!['text'] ?? ''}', key: const ValueKey('mi-ai-text')),
+                  // e2e-28-29: a cut reply shows only its whole lines and says
+                  // it was not charged
+                  if (_ai!['cut'] == true) ...[
+                    const SizedBox(height: 8),
+                    Text('${_ai!['message'] ?? ''}',
+                        key: const ValueKey('mi-ai-cut'),
+                        style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: DsButton.secondary(onPressed: _busy ? null : () => _submit(ai: true), icon: Icons.refresh_rounded, label: t.cm29AiAgain),
+                    ),
+                  ],
+                ] else ...[
                   Text('${_ai!['message'] ?? t.crrAiNotReady}',
+                      key: const ValueKey('mi-ai-msg'),
                       style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+                  if (_ai!['reason'] != 'no_key' && _ai!['reason'] != 'cap')
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: DsButton.secondary(onPressed: _busy ? null : () => _submit(ai: true), icon: Icons.refresh_rounded, label: t.cm29AiAgain),
+                    ),
+                ],
               ]),
           ),
         ],

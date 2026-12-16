@@ -409,7 +409,10 @@ def _count_fillers(low):
         if re.fullmatch(r"[a-z ]+", f):
             n += len(re.findall(r"\b" + re.escape(f) + r"\b", low))
         else:
-            n += low.count(f)
+            # e2e-28-29: whole words only — "তো" was counted inside "মতো",
+            # "যেতো", "তোমার" and "আর কি" inside "আর কিছু", so ordinary
+            # Bangla answers got a false "fewer fillers" tip and lost points
+            n += len(re.findall(r"(?<![\u0980-\u09FF])" + re.escape(f) + r"(?![\u0980-\u09FF])", low))
     return n
 
 

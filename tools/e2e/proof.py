@@ -85,6 +85,11 @@ BOARD = {
     "jh1_add_filter_tracker_bn": [27], "jh2_sources_search_track_deadline": [27],
     "jh3_apply_email_offline_bn200": [27],
     "uw1_find_save_share_bn": [34], "uw2_offline_directions_bn200": [34],
+    # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
+    "cv1_build_bangla_digits_reopen": [28], "cv2_polish_guard_pdf_print": [28],
+    "cv3_offline_save_bn200": [28],
+    "mi1_role_answers_ai_feedback_bn": [29], "mi2_cut_not_charged_history": [29],
+    "mi3_offline_retry_bn200": [29],
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
     "gc3_three_way": [3, 2], "18wg_core": [3, 2],
@@ -172,6 +177,10 @@ def expected():
         # e2e-48-50: channels/view-once + linked phones/backup (e2e.yml group=start+chanlink)
         files = ["app/integration_test/flows/circle_extras_flow.dart"]
         pat = r"realityFlow\(\s*'(cx\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "cvmock" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
+        files = ["app/integration_test/flows/cv_mock_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:cv|mi)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

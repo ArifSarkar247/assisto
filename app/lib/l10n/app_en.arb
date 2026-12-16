@@ -55905,5 +55905,8 @@
   "dlkUnlinkBody": "This phone is signed out at once and can no longer read or send your messages.",
   "dlkEmptyBody": "No other phone is linked. Link one to read and send your My Circle messages on both — they stay end-to-end encrypted.",
   "dlkThisPhone": "This phone",
-  "dlkUnnamedPhone": "Phone"
+  "dlkUnnamedPhone": "Phone",
+  "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
+  "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
+  "cm29AiAgain": "Try AI feedback again"
 }

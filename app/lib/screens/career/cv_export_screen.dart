@@ -111,8 +111,8 @@ class _CvExportScreenState extends State<CvExportScreen> {
       await api.updateItem('cv', widget.recordId, body);
       _ats = await api.getJson('/career/cv/ats');
       return true;
-    } catch (_) {
-      if (mounted) _toast(t.saveFailed);
+    } catch (e) {
+      if (mounted) _toast(honestFailText(t, e, otherwise: t.cm29CvSaveFailed));
       return false;
     }
   }
@@ -159,7 +159,9 @@ class _CvExportScreenState extends State<CvExportScreen> {
   Future<void> _downloadPdf() async {
     setState(() => _busy = true);
     try {
-      await _saveDetailsQuiet();
+      // e2e-28-29: never export / polish a stale CV when the save failed
+      if (!await _saveDetailsQuiet()) return _idle();
+      if (!mounted) return;
       final api = context.read<AppState>().api;
       final bytes = await api.getBytes('/career/cv/pdf?lang=en');
       final dir = await getTemporaryDirectory();
@@ -172,7 +174,11 @@ class _CvExportScreenState extends State<CvExportScreen> {
     if (mounted) setState(() => _busy = false);
   }
 
-  Future<void> _saveDetailsQuiet() => _patch({
+  void _idle() {
+    if (mounted) setState(() => _busy = false);
+  }
+
+  Future<bool> _saveDetailsQuiet() => _patch({
         'format': _format,
         'cv_lang': _cvLang,
         'summary': _summary.text.trim(),
@@ -182,7 +188,7 @@ class _CvExportScreenState extends State<CvExportScreen> {
   Future<void> _openPrint() async {
     setState(() => _busy = true);
     try {
-      await _saveDetailsQuiet();
+      if (!await _saveDetailsQuiet()) return _idle();
       if (!mounted) return;
       final r = await context.read<AppState>().api.postJson('/career/cv/print-link', {'lang': _cvLang});
       final ok = await launchUrl(Uri.parse('${r['url']}'), mode: LaunchMode.externalApplication);
@@ -197,7 +203,7 @@ class _CvExportScreenState extends State<CvExportScreen> {
     setState(() => _busy = true);
     Map<String, dynamic> r;
     try {
-      await _saveDetailsQuiet();
+      if (!await _saveDetailsQuiet()) return _idle();
       if (!mounted) return;
       r = await context.read<AppState>().api.postJson('/career/cv/polish', {'lang': _cvLang});
     } catch (e) {
@@ -210,7 +216,15 @@ class _CvExportScreenState extends State<CvExportScreen> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (r['ai_used'] != true) {
-      _toast('${r['message'] ?? t.crrAiNotReady}');
+      // e2e-28-29: the reason (e.g. "AI added an MBA you never wrote — no
+      // credit used") is long Bangla: 4 s was too short to read it
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(
+          key: const ValueKey('cv-polish-msg'),
+          duration: const Duration(seconds: 10),
+          content: Text('${r['message'] ?? t.crrAiNotReady}'),
+        ));
       return;
     }
     final summary = '${r['summary'] ?? ''}';

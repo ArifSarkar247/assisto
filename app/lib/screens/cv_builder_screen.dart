@@ -255,6 +255,13 @@ class _CvBuilderScreenState extends State<CvBuilderScreen> {
     final body = _toBody();
     try {
       final api = context.read<AppState>().api;
+      if (_recordId == null) {
+        // e2e-28-29: a first save whose answer was lost (weak network) has
+        // already made the row on the server — Try again must update it, not
+        // make a second CV (the server then printed the other one)
+        final rows = await api.listItems(_cvPath);
+        if (rows.isNotEmpty) _recordId = (rows.first['id'] as num?)?.toInt();
+      }
       if (_recordId != null) {
         await api.updateItem(_cvPath, _recordId!, body);
       } else {
@@ -263,8 +270,19 @@ class _CvBuilderScreenState extends State<CvBuilderScreen> {
       }
       _dirty = false;
       if (mounted) _toast(t.cvSaved);
-    } catch (_) {
-      if (mounted) _toast(t.saveFailed);
+    } catch (e) {
+      // e2e-28-29: honest reason (no internet / our server) + Try again;
+      // the typed CV stays on screen and unsaved (the Save button stays)
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            key: const ValueKey('cv-save-failed'),
+            content: Text(honestFailText(t, e, otherwise: t.cm29CvSaveFailed)),
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(label: t.retry, onPressed: _save),
+          ));
+      }
     }
     if (mounted) setState(() => _saving = false);
   }

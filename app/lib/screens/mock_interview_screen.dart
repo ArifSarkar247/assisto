@@ -225,6 +225,7 @@ class _MockInterviewScreenState extends State<MockInterviewScreen> {
         body: _CategoryPicker(
           onPick: _pickCategory,
           sessions: _sessions,
+          onReload: _load,
         ),
       );
     }
@@ -295,7 +296,8 @@ class _MockInterviewScreenState extends State<MockInterviewScreen> {
 class _CategoryPicker extends StatelessWidget {
   final void Function(String) onPick;
   final List<Map<String, dynamic>> sessions;
-  const _CategoryPicker({required this.onPick, required this.sessions});
+  final VoidCallback onReload;
+  const _CategoryPicker({required this.onPick, required this.sessions, required this.onReload});
 
   @override
   Widget build(BuildContext context) {
@@ -329,8 +331,13 @@ class _CategoryPicker extends StatelessWidget {
                   style: AType.bodyMedium.copyWith(color: scheme.ds.primaryInk, fontWeight: FontWeight.w700)),
               subtitle: Text(tr.crrRoleEntrySub, style: AType.bodyMedium.copyWith(color: scheme.ds.primaryInk)),
               trailing: Icon(Icons.chevron_right_rounded, color: scheme.ds.primaryInk),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => const InterviewRoleScreen())),
+              // e2e-28-29: back from a role practice -> its answers are in
+              // the history below
+              onTap: () async {
+                await Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const InterviewRoleScreen()));
+                onReload();
+              },
             ))),
         ],
         Text(tr.miPickCategory,
@@ -346,6 +353,12 @@ class _CategoryPicker extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => onPick(c),
             ))),
+        // e2e-28-29: the practice history on the first screen (it was only
+        // inside a category, so a role practice looked lost)
+        if (sessions.isNotEmpty) ...[
+          const SizedBox(height: Gap.lg),
+          _HistorySection(sessions: sessions, onDeleted: onReload),
+        ],
       ],
     );
   }
@@ -692,9 +705,10 @@ class _HistorySection extends StatelessWidget {
         Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(padding: EdgeInsets.zero, child: ListTile(
             dense: true,
             leading: Icon(Icons.history_rounded, color: scheme.primary),
-            title: Text(_catLabel(tr, s['category'] as String?)),
+            title: Text(_histTitle(tr, s), maxLines: 2, overflow: TextOverflow.ellipsis),
             subtitle: Text([
               ld(context, (s['date'] ?? '').toString()),
+              if (s['score'] is num) tr.crrScore(ld(context, (s['score'] as num).toInt())),
               if (s['self_score'] != null) ld(context, '★ ${s['self_score']}/5'),
               if (s['level'] != null)
                 _levelShort(tr, s['level'] as String?),
@@ -705,8 +719,7 @@ class _HistorySection extends StatelessWidget {
               onPressed: () async {
                 final id = miSafeId(s['id']);
                 if (id == null) return;
-                if (!await confirmDelete(context,
-                    what: _catLabel(tr, s['category'] as String?))) {
+                if (!await confirmDelete(context, what: _histTitle(tr, s))) {
                   return;
                 }
                 if (!context.mounted) return;
@@ -725,6 +738,13 @@ class _HistorySection extends StatelessWidget {
             ),
           ))),
     ]);
+  }
+
+  /// e2e-28-29: a role practice row names its role (e.g. "Bank officer").
+  String _histTitle(AppLocalizations tr, Map<String, dynamic> s) {
+    final rn = '${s['role_name'] ?? ''}'.trim();
+    if (s['category'] == 'role' && rn.isNotEmpty) return rn;
+    return _catLabel(tr, s['category'] as String?);
   }
 
   String _levelShort(AppLocalizations tr, String? level) {
