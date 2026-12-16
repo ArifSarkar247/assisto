@@ -227,6 +227,16 @@ Future<(int, String)> _sendViewOnce(ApiClient apiB, SoftwareE2E e2e, IdentityKey
   return ((r['id'] as num).toInt(), ref);
 }
 
+/// Put [pin] into the restore screen's PIN field (sets the field's own
+/// controller: a second tester.enterText into it did not replace the text).
+Future<void> _typePin(RFlow f, String pin) async {
+  final ed = find.descendant(of: find.byKey(const Key('e2r-pin')), matching: find.byType(EditableText));
+  final c = f.tester.widget<EditableText>(ed).controller;
+  c.value = TextEditingValue(text: pin, selection: TextSelection.collapsed(offset: pin.length));
+  await f.pumpFor(const Duration(milliseconds: 400));
+  if (c.text != pin) throw TestFailure('PIN field holds "${c.text.length}" chars, not the PIN');
+}
+
 String _latin(String s) => s.split('').map((ch) {
       final i = '০১২৩৪৫৬৭৮৯'.indexOf(ch);
       return i < 0 ? ch : '$i';
@@ -395,18 +405,24 @@ void registerCircleExtrasFlows() {
     await f.step('Bangla at 200% text: channel page + menu without layout errors', () async {
       await f.back();
       f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
-      await f.pumpFor(const Duration(seconds: 1));
-      await f.pushScreen(ChannelDetailScreen(channelId: chB), settleSeconds: 4);
-      await f.waitFor(find.text(postB), seconds: 15, what: 'posts at 200%');
-      await f.shot('channel-200');
-      await f.tap(find.byTooltip(_bn.grpMenuMore).hitTestable(), settleSeconds: 1.5);
-      await f.shot('channel-menu-200');
-      await f.tester.binding.handlePopRoute();
-      await f.pumpFor(const Duration(seconds: 1));
-      final e = f.tester.takeException();
-      f.tester.platformDispatcher.clearTextScaleFactorTestValue();
-      await f.pumpFor(const Duration(seconds: 1));
-      if (e != null) throw TestFailure('layout error at 200% Bangla: ${'$e'.split('\n').first}');
+      try {
+        await f.pumpFor(const Duration(seconds: 1));
+        await f.pushScreen(ChannelDetailScreen(channelId: chB), settleSeconds: 4);
+        await f.shot('channel-200');
+        await f.scrollToBuilt(find.text(postB), seconds: 15, what: 'posts at 200%');
+        await f.tester.ensureVisible(find.text(postB));
+        await f.pumpFor(const Duration(milliseconds: 800));
+        await f.shot('channel-200-posts');
+        await f.tap(find.byTooltip(_bn.grpMenuMore).hitTestable(), settleSeconds: 1.5);
+        await f.shot('channel-menu-200');
+        await f.tester.binding.handlePopRoute();
+        await f.pumpFor(const Duration(seconds: 1));
+        final e = f.tester.takeException();
+        if (e != null) throw TestFailure('layout error at 200% Bangla: ${'$e'.split('\n').first}');
+      } finally {
+        f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+        await f.pumpFor(const Duration(seconds: 1));
+      }
     });
     await f.step('leave: unfollow → confirm → the server agrees', () async {
       await _menu(f, _bn.channelUnfollow);
@@ -735,8 +751,7 @@ void registerCircleExtrasFlows() {
         await f.shot('restore-screen');
       });
       await f.step('wrong PIN → honest "wrong PIN, tries left" and NO key on the phone', () async {
-        await f.tester.enterText(find.byKey(const Key('e2r-pin')), '000000');
-        await f.pumpFor(const Duration(milliseconds: 300));
+        await _typePin(f, '000000');
         await f.tap(find.byKey(const Key('e2r-restore')), settleSeconds: 8);
         await f.waitFor(find.byKey(const Key('e2r-error')), seconds: 40, what: 'wrong-PIN line');
         final msg = f.tester.widget<Text>(find.byKey(const Key('e2r-error'))).data ?? '';
@@ -749,8 +764,7 @@ void registerCircleExtrasFlows() {
       });
       await f.step('no internet → honest "check the internet" and NO key', () async {
         await _net(f, 'block');
-        await f.tester.enterText(find.byKey(const Key('e2r-pin')), pin);
-        await f.pumpFor(const Duration(milliseconds: 300));
+        await _typePin(f, pin);
         await f.tap(find.byKey(const Key('e2r-restore')), settleSeconds: 8);
         await f.waitFor(find.text(_bn.e2rFailed), seconds: 45, what: 'offline line');
         if (await f.net(() => vault2.peek()) != null) throw TestFailure('a key appeared offline');
@@ -758,8 +772,7 @@ void registerCircleExtrasFlows() {
         await _net(f, 'unblock');
       });
       await f.step('right PIN → same key → the OLD message opens on the new phone', () async {
-        await f.tester.enterText(find.byKey(const Key('e2r-pin')), pin);
-        await f.pumpFor(const Duration(milliseconds: 300));
+        await _typePin(f, pin);
         await f.tap(find.byKey(const Key('e2r-restore')), settleSeconds: 8);
         await f.eventually('restored key = A\'s key', () async {
           final cur = await vault2.peek();
