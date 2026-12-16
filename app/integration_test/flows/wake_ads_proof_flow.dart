@@ -451,6 +451,7 @@ void registerWakeAdsProofFlows() {
         }
         if (_n(kv, 'notif7310') < 1) throw TestFailure('no foreground notification while the service runs: $kv');
         f.note('paused notification: ${kv['notif_android.title']}');
+        if (_n(kv, 'rec_lines_uid') != 0) throw TestFailure('mic still recording while paused by Battery Saver: $kv');
         await openSettings();
         f.expectVisible(_sees(_bn.vaWkStatusPausedSaver), 'Bangla "paused: Battery Saver"');
         await f.shot('wk-paused-saver');
@@ -463,11 +464,16 @@ void registerWakeAdsProofFlows() {
         final title = kv['notif_android.title'] ?? '';
         if (title.isNotEmpty && !title.contains('অ্যাসিস্টো')) throw TestFailure('notification not in Bangla: $title');
         f.note('listening: recordings by Assisto=${kv['rec_lines_uid']}');
+        // proves the recording probe itself works (so the 0s below mean "mic off")
+        if (_n(kv, 'rec_lines_uid') < 1) throw TestFailure('Android shows no recording by Assisto while listening: $kv');
       });
       await f.step('Pause 1 h -> paused (user), mic released; Resume -> listening', () async {
         await openSettings();
         await f.tap(find.text(_bn.vaWkPause1h), settleSeconds: 2);
         await untilState('paused', reason: 'user', seconds: 10);
+        final kv = await _host(f, 'wake_dump');
+        if (_n(kv, 'rec_lines_uid') != 0) throw TestFailure('mic still recording during "Pause 1 h": $kv');
+        if (_n(kv, 'notif7310') < 1) throw TestFailure('the notification must stay while paused: $kv');
         await f.shot('wk-paused-user');
         await f.tap(find.text(_bn.vaWkResume), settleSeconds: 1);
         await untilState('listening', seconds: 10);
@@ -483,7 +489,7 @@ void registerWakeAdsProofFlows() {
         final kv = await _host(f, 'wake_dump');
         if (_n(kv, 'svc_records') > 0) throw TestFailure('the microphone service survived OFF: $kv');
         if (_n(kv, 'notif7310') > 0) throw TestFailure('the notification survived OFF: $kv');
-        if (_n(kv, 'rec_lines_uid') > 0) f.note('recording lines after OFF (history?): ${kv['rec_lines_uid']}');
+        if (_n(kv, 'rec_lines_uid') != 0) throw TestFailure('the microphone is still recording after OFF: $kv');
         f.expectVisible(_sees(_bn.vaWkStatusOff), 'status "বন্ধ"');
         await f.shot('wk-off');
       });
@@ -491,6 +497,13 @@ void registerWakeAdsProofFlows() {
         await f.backToHome();
         await _host(f, 'assist');
         await f.waitFor(find.byType(VoiceAssistantScreen), seconds: 20, what: 'Assisto Voice');
+        // hands-free: the mic is already granted -> no "why the microphone"
+        // dialog between the wake word and listening (bug fixed 16 Dec)
+        await f.pumpFor(const Duration(seconds: 3));
+        if (find.byKey(const Key('perm-reason-mic')).evaluate().isNotEmpty) {
+          await f.shot('wk-detect-reason-dialog');
+          throw TestFailure('a microphone reason dialog interrupts the hands-free wake word (mic already granted)');
+        }
         await f.shot('wk-detect-voice');
         await f.backToHome();
       });
