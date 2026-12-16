@@ -48,16 +48,24 @@ Future<CircleMsgAction?> showCircleMessageActions(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
+                // e2e-48-50: at 200% text the 6 emoji + "more" overflowed
+                // the sheet by 117 px (Bangla, emulator) — each emoji now
+                // shrinks to fit its share of the row instead.
                 for (final e in reactions ?? kQuickReactions)
-                  InkResponse(
-                    onTap: () {
-                      onReact(e);
-                      Navigator.pop(ctx);
-                    },
-                    radius: 28,
-                    child: Padding(
-                      padding: const EdgeInsets.all(Gap.xs),
-                      child: Text(e, style: const TextStyle(fontSize: 26)),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: InkResponse(
+                        onTap: () {
+                          onReact(e);
+                          Navigator.pop(ctx);
+                        },
+                        radius: 28,
+                        child: Padding(
+                          padding: const EdgeInsets.all(Gap.xs),
+                          child: Text(e, style: const TextStyle(fontSize: 26)),
+                        ),
+                      ),
                     ),
                   ),
                 IconButton(

@@ -88,6 +88,10 @@ BOARD = {
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
     "gc3_three_way": [3, 2], "18wg_core": [3, 2],
+    # e2e-48-50: channels + view-once (row 48), linked phones + key backup
+    # restore (row 50) (e2e.yml group=start+chanlink)
+    "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],
+    "cx4_backup_restore": [50],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -164,6 +168,10 @@ def expected():
         files = ["app/integration_test/flows/job_hunter_proof_flow.dart",
                  "app/integration_test/flows/unseen_world_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:jh|uw)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "chanlink" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-48-50: channels/view-once + linked phones/backup (e2e.yml group=start+chanlink)
+        files = ["app/integration_test/flows/circle_extras_flow.dart"]
+        pat = r"realityFlow\(\s*'(cx\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
