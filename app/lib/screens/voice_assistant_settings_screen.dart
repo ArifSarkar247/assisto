@@ -163,7 +163,9 @@ class _VoiceAssistantSettingsScreenState
     try {
       final mic = await Permission.microphone.request();
       if (!mic.isGranted) {
-        _snack(t.voiceNoPermission);
+        // e2e-19-54: "Don't ask again" made this a dead end (Android shows
+        // no prompt any more) — the honest reason + one tap to app settings
+        _micDenied();
         return;
       }
       try {
@@ -220,6 +222,23 @@ class _VoiceAssistantSettingsScreenState
     }
     await Future.delayed(const Duration(milliseconds: 400));
     await _load();
+  }
+
+  void _micDenied() {
+    if (!mounted) return;
+    final m = ScaffoldMessenger.maybeOf(context);
+    if (m == null) return;
+    m.clearSnackBars();
+    m.showSnackBar(SnackBar(
+      key: const Key('va-wake-mic-denied'),
+      content: Text(t.voiceNoPermission),
+      duration: const Duration(seconds: 6),
+      action: SnackBarAction(
+          label: t.open,
+          onPressed: () {
+            openAppSettings().catchError((_) => false);
+          }),
+    ));
   }
 
   void _snack(String msg) {

@@ -339,6 +339,35 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
       timeout 10 adb shell dumpsys battery reset >/dev/null 2>&1 || true
       at_unlock
       python3 "$GITHUB_WORKSPACE/tools/e2e/at_battery.py" "$OUT" "$PKG" "$(( $(date +%s) - T0 ))" 2>&1 | tail -6 ;;
+    # e2e-19-54 ("Hey Assisto" wake word): what Android itself says about the
+    # microphone service — the foreground service + its notification
+    # (id 7310) + who records right now; Battery Saver on/off; and the
+    # assist entry the service starts on a detection (AssistEntryActivity).
+    wake_dump|wake_saver)
+      echo "svc_records=$(timeout 15 adb shell dumpsys activity services "$PKG/com.assisto.assisto.voice.WakeWordService" 2>/dev/null | grep -c 'ServiceRecord{')"
+      timeout 15 adb shell dumpsys activity services "$PKG/com.assisto.assisto.voice.WakeWordService" 2>/dev/null \
+        | grep -m3 -oE 'isForeground=[a-z]+|foregroundServiceType=0x[0-9a-f]+|types=[A-Za-z_|]+' | sed 's/^/svc_/'
+      timeout 20 adb shell dumpsys notification --noredact > "$OUT/.wake_notif.txt" 2>/dev/null || true
+      echo "notif7310=$(grep -c "|$PKG|7310|" "$OUT/.wake_notif.txt")"
+      grep -A60 "|$PKG|7310|" "$OUT/.wake_notif.txt" | grep -m1 -oE 'android.title=[^)]*\)' | sed 's/^/notif_/'
+      grep -A60 "|$PKG|7310|" "$OUT/.wake_notif.txt" | grep -m1 -oE 'flags=0x[0-9a-fA-F]+' | sed 's/^/notif_/'
+      UID_=$(timeout 10 adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 -oE 'userId=[0-9]+' | cut -d= -f2)
+      timeout 15 adb shell dumpsys audio 2>/dev/null | sed -n '/RecordActivityMonitor/,/^$/p' > "$OUT/.wake_rec.txt" || true
+      echo "rec_lines_uid=$(grep -cE "uid:? ?$UID_\b" "$OUT/.wake_rec.txt")"
+      head -8 "$OUT/.wake_rec.txt" | tr -s ' ' | sed 's/^/rec: /'
+      if [ "$1" = wake_saver ]; then
+        timeout 10 adb shell dumpsys battery unplug >/dev/null 2>&1 || true
+        timeout 10 adb shell settings put global low_power 1 >/dev/null 2>&1 || true
+        timeout 10 adb shell cmd power set-mode 1 >/dev/null 2>&1 || true
+        echo "low_power=$(timeout 10 adb shell settings get global low_power 2>/dev/null | tr -d '\r')"
+      fi ;;
+    saver_off)
+      timeout 10 adb shell cmd power set-mode 0 >/dev/null 2>&1 || true
+      timeout 10 adb shell settings put global low_power 0 >/dev/null 2>&1 || true
+      timeout 10 adb shell dumpsys battery reset >/dev/null 2>&1 || true
+      echo "low_power=$(timeout 10 adb shell settings get global low_power 2>/dev/null | tr -d '\r')" ;;
+    assist)
+      timeout 20 adb shell am start -a android.intent.action.ASSIST -n "$PKG/com.assisto.assisto.voice.AssistEntryActivity" 2>&1 | tail -2 ;;
     *) echo "unknown verb $1" ;;
   esac
 }
