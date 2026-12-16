@@ -24,7 +24,11 @@ def _assert_honest(tc, *texts):
 class _Base(APITestCase):
     def setUp(self):
         from unittest import mock as _m
+        from django.core.cache import cache
         from core.models import ShopSite, ShopCamera
+        # the CCTV plan's camera count is cached 60 s per user id; another
+        # test's plan for the same id must not leak in (flaky 402 cctv_plan_full)
+        cache.clear()
         # billing-v2: an owner-edited Business plan (no payment) gets its
         # month of allowance on the first spend; these tests count the
         # purchased balance only, so the base month is switched off here.
