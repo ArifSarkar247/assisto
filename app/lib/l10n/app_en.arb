@@ -37226,7 +37226,7 @@
   "amkBiddingClosed": "Offers are closed for this need.",
   "amkJoinTitle": "Buy together",
   "amkJoinedTitle": "You joined",
-  "amkJoinNote": "The person who posted chooses the offer. You then get your own cash-on-delivery deal and a chat with the seller. You can leave until an offer is taken.",
+  "amkJoinNote": "The person who posted chooses the offer. You then get your own cash-on-delivery deal and a chat with the seller. Your phone number is not given to the seller — share it in the chat only if you want. You can leave until an offer is taken.",
   "amkJoin": "Join",
   "amkUpdateQty": "Update my quantity",
   "amkJoined": "Saved.",
@@ -37315,7 +37315,7 @@
       }
     }
   },
-  "amkAcceptBody": "Total {total}, cash on delivery. No fee. A chat with the seller opens so you can share the address. Other offers will end.",
+  "amkAcceptBody": "Total {total}, cash on delivery. No fee. The seller will see your name and phone number for the delivery, and a chat opens so you can share the address. Other offers will end.",
   "@amkAcceptBody": {
     "placeholders": {
       "total": {
@@ -55908,5 +55908,12 @@
   "dlkUnnamedPhone": "Phone",
   "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
   "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
-  "cm29AiAgain": "Try AI feedback again"
+  "cm29AiAgain": "Try AI feedback again",
+  "mktOffline": "No internet — nothing was sent and no credits were used. Check the connection and try again.",
+  "amkBulkPrice": "Price per unit for a big order (optional)",
+  "amkBulkMin": "From how many units",
+  "amkBulkOn": "Group price on: {price} per unit (instead of {single})",
+  "@amkBulkOn": {"placeholders": {"price": {"type": "Object"}, "single": {"type": "Object"}}},
+  "amkBulkNeeded": "{n} more units unlock {price} per unit",
+  "@amkBulkNeeded": {"placeholders": {"n": {"type": "Object"}, "price": {"type": "Object"}}}
 }

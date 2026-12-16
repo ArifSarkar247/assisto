@@ -36,6 +36,10 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
   final _price = TextEditingController();
   final _hours = TextEditingController(text: '24');
   final _notes = TextEditingController();
+  // e2e-23-24: the optional bulk tier (the group-buy's target) — the server
+  // always supported it; the app had no field for it
+  final _bulkPrice = TextEditingController();
+  final _bulkMin = TextEditingController();
   final _joinQty = TextEditingController(text: '1');
 
   @override
@@ -46,7 +50,7 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
 
   @override
   void dispose() {
-    for (final c in [_price, _hours, _notes, _joinQty]) {
+    for (final c in [_price, _hours, _notes, _bulkPrice, _bulkMin, _joinQty]) {
       c.dispose();
     }
     super.dispose();
@@ -61,6 +65,10 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
         _price.text = '${((mine['unit_price'] as num?) ?? 0) ~/ 100}';
         _hours.text = '${mine['delivery_hours'] ?? 24}';
         _notes.text = '${mine['notes'] ?? ''}';
+        if (mine['bulk_price'] != null) {
+          _bulkPrice.text = '${((mine['bulk_price'] as num?) ?? 0) ~/ 100}';
+          _bulkMin.text = '${mine['bulk_min_qty'] ?? ''}';
+        }
       }
       if (n['joined_qty'] != null) _joinQty.text = '${n['joined_qty']}';
       if (mounted) setState(() => _n = n);
@@ -270,6 +278,22 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
                 MkBadge(t.amkScore(mkNum(context, b['score'])), color: cs.ds.cardHighest, onColor: cs.ds.text),
               ]),
               const SizedBox(height: Gap.xs),
+              // e2e-23-24: the group-buy target — the bulk price the deal
+              // really uses once the pool reaches it (server: unit_for)
+              if (b['bulk_price'] != null && b['bulk_unlocked'] == true)
+                Padding(
+                  key: Key('amk-bulk-on-${b['id']}'),
+                  padding: const EdgeInsets.only(bottom: Gap.xs),
+                  child: Text(t.amkBulkOn(mkTaka(context, b['bulk_price']), mkTaka(context, b['single_price'])),
+                      style: AType.bodyMedium.copyWith(color: cs.ds.successInk, fontWeight: FontWeight.w600)),
+                )
+              else if (b['bulk_price'] != null && ((b['bulk_needed'] as num?) ?? 0) > 0)
+                Padding(
+                  key: Key('amk-bulk-need-${b['id']}'),
+                  padding: const EdgeInsets.only(bottom: Gap.xs),
+                  child: Text(t.amkBulkNeeded(mkNum(context, b['bulk_needed']), mkTaka(context, b['bulk_price'])),
+                      style: AType.bodyMedium.copyWith(color: cs.ds.primaryInk)),
+                ),
               for (final r in (b['reasons'] as List? ?? const [])) Text('• $r'),
               if ('${b['notes'] ?? ''}'.isNotEmpty) ...[
                 const SizedBox(height: Gap.xs),
@@ -341,6 +365,28 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
             maxLength: 300, buildCounter: localCounter,
             decoration: InputDecoration(labelText: t.amkNotes, hintText: t.amkNotesHint, border: const OutlineInputBorder()),
           ),
+          // e2e-23-24: optional bulk tier for a group-buy
+          if (n['group_open'] == true) ...[
+            TextField(
+              key: const Key('amk-b-bulk-price'),
+              controller: _bulkPrice,
+              enabled: canBid,
+              keyboardType: TextInputType.number,
+              inputFormatters: digits,
+              decoration: InputDecoration(
+                  labelText: t.amkBulkPrice, prefixText: '৳ ', border: const OutlineInputBorder()),
+            ),
+            const SizedBox(height: Gap.md),
+            TextField(
+              key: const Key('amk-b-bulk-min'),
+              controller: _bulkMin,
+              enabled: canBid,
+              keyboardType: TextInputType.number,
+              inputFormatters: [const LatinDigitsFormatter(), FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+              decoration: InputDecoration(labelText: t.amkBulkMin, border: const OutlineInputBorder()),
+            ),
+            const SizedBox(height: Gap.sm),
+          ],
           if (_price.text.isNotEmpty && parseIntInput(_price.text) != null)
             Text(t.amkBidTotal(mkTaka(context, parseIntInput(_price.text)! * 100 * ((n['total_quantity'] as num?) ?? 1)))),
           const SizedBox(height: Gap.sm),
@@ -353,6 +399,10 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
                       'unit_price': parseIntInput(_price.text.trim()),
                       'delivery_hours': parseIntInput(_hours.text.trim()),
                       'notes': _notes.text.trim(),
+                      if (parseIntInput(_bulkPrice.text.trim()) != null && parseIntInput(_bulkMin.text.trim()) != null) ...{
+                        'bulk_unit_price': parseIntInput(_bulkPrice.text.trim()),
+                        'bulk_min_qty': parseIntInput(_bulkMin.text.trim()),
+                      },
                     }, t.amkOfferSent),
             child: Text(mine == null ? t.amkSendOffer : t.amkUpdateOffer),
           ),

@@ -234,25 +234,47 @@ def polish(user, business, item_id, lang="bn"):
         ", ".join(M.label("customers", c, "en") for c in answers.get("customers") or []))
     task = POLISH_TASK.format(tone=M.label("tone", answers.get("tone"), "en").lower(), ctx=ctx,
                               lang_name="English" if lang == "en" else "Bangla (Bengali script, Bangla digits)")
+    meta = {}
     try:
         text, _cost = ai.generate(task, data=it["body"], tier="cheap", max_tokens=700,
-                                  feature=AI_FEATURE, user=user, pii=True)
+                                  feature=AI_FEATURE, user=user, pii=True, out_meta=meta)
     except ai.AIUnavailable as e:
         return None, "ai_" + str(getattr(e, "reason", "") or "no_key")
     except Exception:  # noqa: BLE001
         log.exception("mktengine polish")
         return None, "ai_failed"
+    # e2e-23-24 (MONEY): a reply we cannot use is never paid for — cut, empty,
+    # a changed number or an invented offer gives the credits back.
+    if meta.get("truncated"):
+        _refund(user, meta, "mkt_polish_cut")
+        return None, "ai_cut"
     text = (text or "").strip()[:M.MAX_BODY]
     if not text:
+        _refund(user, meta, "mkt_polish_empty")
         return None, "ai_failed"
     if not M.numbers_ok(it["body"], text):
+        _refund(user, meta, "mkt_polish_numbers")
         return None, "ai_changed_numbers"
+    if M.offers_added(it["body"], text):
+        _refund(user, meta, "mkt_polish_offer")
+        return None, "ai_added_offer"
     it["original_body"] = it.get("original_body") or it["body"]
     it["body"] = text
     it["polished"] = True
     it["status"] = "draft"          # the owner approves the new wording again
     _store_plan(user, business, plan)
     return it, None
+
+
+def _refund(user, meta, why):
+    """Give back what ai.generate charged for a reply we did not use (same
+    lots as the charge, billing rule N)."""
+    charged = int((meta or {}).get("charged") or 0)
+    if user is not None and charged > 0:
+        from . import billing
+        billing.credit(user, "adjust", charged, note="ai_refund:" + why,
+                       spend_ref=(meta or {}).get("spend_ref") or None)
+    return charged
 
 
 # ------------------------------------------------------------------ follow-ups -> retention

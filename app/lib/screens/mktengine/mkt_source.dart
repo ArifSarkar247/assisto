@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
+
 import '../../api.dart';
 
 /// mktengine — Marketing Engine v1: every server call behind one seam so the
@@ -50,3 +54,7 @@ List<Map<String, dynamic>> mktList(Object? v) =>
     v is List ? [for (final x in v) if (x is Map) Map<String, dynamic>.from(x)] : const [];
 
 Map<String, dynamic> mktMap(Object? v) => v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+
+/// e2e-23-24: the request never reached the server (no internet) — the app
+/// says so honestly instead of a generic "did not work".
+bool mktOffline(Object e) => e is SocketException || e is http.ClientException;

@@ -297,7 +297,9 @@ class MarketApiTests(TestCase):
 
     def test_report_auto_hides_after_three(self):
         self.approve(self.s1)
-        nid = self.post_need()
+        # e2e-23-24: reporters must be able to SEE the need — a group-buy is
+        # open to everyone (a stranger can't report a private need by id)
+        nid = self.post_need(group_open=True)
         r = api(self.buyer).post("/api/v1/market/report", {"kind": "need", "id": nid,
                                                           "category": "spam"}, format="json")
         self.assertEqual(r.json()["reason"], "own_item")

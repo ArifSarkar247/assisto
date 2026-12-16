@@ -50,8 +50,15 @@ _MSG = {
     "ai_credits": ("ক্রেডিট যথেষ্ট নেই।", "Not enough credits."),
     "ai_queued": ("AI এখন ব্যস্ত, একটু পরে চেষ্টা করুন।", "AI is busy, try again shortly."),
     "ai_failed": ("AI উত্তর দেয়নি, আবার চেষ্টা করুন।", "AI did not answer, please try again."),
-    "ai_changed_numbers": ("AI দাম বা সংখ্যা বদলে ফেলছিল, তাই নেওয়া হয়নি। আগের লেখাই আছে।",
-                           "The AI changed a price or number, so it was rejected. The original text stays."),
+    "ai_cut": ("AI-র লেখা মাঝপথে কেটে গেছে — কোনো ক্রেডিট কাটা হয়নি। আগের লেখাই আছে।",
+               "The AI text was cut short — no credits were used. The original text stays."),
+    "ai_added_offer": ("AI এমন অফার যোগ করছিল যা আপনি দেননি (ছাড়, ফ্রি, উপহার…) — তাই নেওয়া হয়নি, "
+                       "কোনো ক্রেডিট কাটা হয়নি। আগের লেখাই আছে।",
+                       "The AI added an offer you never gave (discount, free, gift…) — so it was "
+                       "rejected and no credits were used. The original text stays."),
+    "ai_changed_numbers": ("AI দাম বা সংখ্যা বদলে ফেলছিল, তাই নেওয়া হয়নি — কোনো ক্রেডিট কাটা হয়নি। আগের লেখাই আছে।",
+                           "The AI changed a price or number, so it was rejected — no credits were used. "
+                           "The original text stays."),
 }
 
 
@@ -164,7 +171,8 @@ class PolishView(_Owner):
         it, problem = S.polish(request.user, self.biz, item_id, _lang(request))
         if problem:
             status = {"not_found": 404, "ai_credits": 402}.get(problem, 400)
-            if problem.startswith("ai_") and problem not in ("ai_credits", "ai_changed_numbers"):
+            if problem.startswith("ai_") and problem not in ("ai_credits", "ai_changed_numbers",
+                                                             "ai_added_offer"):
                 status = 503
             return _err(request, problem, status=status)
         return Response({"item": it})

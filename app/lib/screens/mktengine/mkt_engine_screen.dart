@@ -105,7 +105,7 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
       if (mounted) _snack(t.mktRebuilt);
       await _load();
     } catch (e) {
-      if (mounted) _snack(mktError(e) ?? t.mktGenericError);
+      if (mounted) _snack(mktError(e) ?? (mktOffline(e) ? t.mktOffline : t.mktGenericError));
     } finally {
       if (mounted) setState(() => _busyId = null);
     }
@@ -118,7 +118,7 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
       await fn();
       await _load();
     } catch (e) {
-      if (mounted) _snack(mktError(e) ?? t.mktGenericError);
+      if (mounted) _snack(mktError(e) ?? (mktOffline(e) ? t.mktOffline : t.mktGenericError));
     } finally {
       if (mounted) setState(() => _busyId = null);
     }
@@ -208,7 +208,7 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
       final r = await f('${it['id']}');
       if (mounted) _snack('${r['detail'] ?? t.gbzRemindDone}');
     } catch (e) {
-      if (mounted) _snack(mktError(e) ?? t.gbzRemindFailed);
+      if (mounted) _snack(mktError(e) ?? (mktOffline(e) ? t.mktOffline : t.gbzRemindFailed));
     }
   }
 
@@ -548,6 +548,7 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
       }
     }
     return Padding(
+      key: ValueKey('mkt-item-${it['id']}'), // e2e-23-24: one card per plan item
       padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, 0),
       child: DsCard(
         padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.sm, Gap.sm),

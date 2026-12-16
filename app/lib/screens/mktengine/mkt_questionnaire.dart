@@ -88,7 +88,7 @@ class _MktQuestionnaireScreenState extends State<MktQuestionnaireScreen> {
         _syncText();
       });
     } catch (e) {
-      if (mounted) setState(() => _err = mktError(e) ?? t.mktGenericError);
+      if (mounted) setState(() => _err = mktError(e) ?? (mktOffline(e) ? t.mktOffline : t.mktGenericError));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
