@@ -68,3 +68,22 @@ class AdminApisRefuseNormalUsers(TestCase):
                     if r.status_code < 400 or r.status_code >= 500:
                         bad.append("%s %s %s -> %s" % (who, m.upper(), p, r.status_code))
         self.assertEqual(bad, [], "\n".join(bad))
+
+
+class OwnerPnlWithCostButNoRevenue(TestCase):
+    """Found by af5 (run 49726671090): the owner's P&L screen said "could not
+    load" — /admin/pnl 500'd (profit guard ratio = inf is not JSON) on any
+    day with AI cost and no revenue in the last 7 days (the launch weeks)."""
+
+    def test_pnl_answers_with_a_json_safe_ratio(self):
+        from core import billing
+        owner = User.objects.create_superuser(name="Owner", phone="01710009912", password=PW)
+        billing.record_cost("ai", 12.5)
+        c = APIClient()
+        c.credentials(HTTP_AUTHORIZATION="Token " + Token.objects.get_or_create(user=owner)[0].key)
+        r = c.get("/api/v1/admin/pnl?days=30")
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        g = r.json()["guard"]
+        self.assertIsNone(g["ratio"])          # "no revenue yet", not infinity
+        self.assertGreater(g["cost7d"], 0)
+        self.assertEqual(g["state"], "ok")

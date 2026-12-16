@@ -356,7 +356,20 @@ Future<void> _pullToRefresh(RFlow f) async {
 
 Finder _card(String id) => find.byKey(ValueKey('uw_card_$id'));
 
+/// Back to the top of Today (scrollToBuilt only scrolls DOWN: a card above
+/// the current position was never found — run 49726671090).
+Future<void> _top(RFlow f) async {
+  final list = find.descendant(of: find.byType(WorldTodayScreen), matching: find.byType(Scrollable));
+  if (list.evaluate().isEmpty) return;
+  for (var i = 0; i < 8; i++) {
+    await f.tester.drag(list.first, const Offset(0, 800), warnIfMissed: false);
+    await f.tester.pump(const Duration(milliseconds: 200));
+  }
+  await f.pumpFor(const Duration(milliseconds: 800)); // let a pull-to-refresh finish
+}
+
 Future<void> _seeInCard(RFlow f, String id, String text, {double seconds = 20}) async {
+  if (_card(id).evaluate().isEmpty) await _top(f);
   await f.scrollToBuilt(_card(id), seconds: seconds, what: 'card $id');
   final inCard = find.descendant(of: _card(id), matching: _sees(text));
   await f.scrollToBuilt(inCard, seconds: 10, what: '"$text" in card $id');
@@ -746,6 +759,7 @@ void registerAdminFeedProofFlows() {
       await _seeInCard(f, 'cricket', 'CricketData.org');
       await _seeInCard(f, 'football', 'Abahani');
       await _seeInCard(f, 'football', '২-১');
+      await _top(f);
       await f.scrollToBuilt(find.byKey(const ValueKey('uw_stale_football')), what: 'football stale line');
       final line = f.tester.widget<Text>(find.descendant(
           of: find.byKey(const ValueKey('uw_stale_football')), matching: find.byType(Text)));
@@ -769,7 +783,8 @@ void registerAdminFeedProofFlows() {
         if (r['fx'] != false || r['cricket'] != false) throw TestFailure('the fake sources did not fail: $r');
         await _openToday(f);
         await _pullToRefresh(f);
-        for (final id in ['currency', 'gold', 'cricket', 'weather', 'football']) {
+        await _top(f);
+        for (final id in ['weather', 'currency', 'gold', 'cricket', 'football']) { // screen order
           await f.scrollToBuilt(_card(id), what: 'card $id still there');
         }
         await _seeInCard(f, 'currency', '৳১২৩.৭১');
@@ -779,6 +794,7 @@ void registerAdminFeedProofFlows() {
       await f.step('currency last good 40 h ago -> "not responding — 40 h ago" on the card', () async {
         await _sim(f, {'op': 'age', 'slug': 'fx_usd', 'minutes': 40 * 60});
         await _pullToRefresh(f);
+        await _top(f);
         await f.scrollToBuilt(find.byKey(const ValueKey('uw_stale_currency')), what: 'currency stale line');
         final line = f.tester.widget<Text>(find.descendant(
             of: find.byKey(const ValueKey('uw_stale_currency')), matching: find.byType(Text)));
@@ -789,6 +805,7 @@ void registerAdminFeedProofFlows() {
       await f.step('cricket last good 7 h ago -> not shown as live; "not connected" says since when', () async {
         await _sim(f, {'op': 'age', 'slug': 'sports_cricket', 'minutes': 7 * 60});
         await _pullToRefresh(f);
+        await _top(f);
         expect(_card('cricket'), findsNothing);
         await f.scrollToBuilt(
             _sees('${_bn.uwCardCricket} — ${_bn.uwSourceDownSince(_bn.uwAgoHours('৭'))}'),
@@ -803,6 +820,7 @@ void registerAdminFeedProofFlows() {
       final r = await _sim(f, {'op': 'refresh'});
       if (r['fx'] != true || r['cricket'] != true) throw TestFailure('refresh after up: $r');
       await _pullToRefresh(f);
+      await _top(f);
       await f.scrollToBuilt(_card('cricket'), what: 'cricket back');
       expect(find.byKey(const ValueKey('uw_stale_currency')), findsNothing);
       await f.shot('af7-back');
@@ -829,6 +847,7 @@ void registerAdminFeedProofFlows() {
         await f.waitFor(find.byKey(const ValueKey('uw_offline_copy')), seconds: 40, what: 'offline note');
         await _seeInCard(f, 'gold', '৳১,৫২,৫০০');
         await _seeInCard(f, 'currency', '৳১২৩.৭১');
+        await _top(f);
         await f.scrollToBuilt(_card('cricket'), what: 'cricket kept');
         _noLayoutError(f, 'offline');
         await f.shot('af8-offline-copy');
@@ -850,6 +869,7 @@ void registerAdminFeedProofFlows() {
     await f.step('Bangla 200 %: every card, no layout error', () async {
       f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
       await f.pumpFor(const Duration(seconds: 2));
+      await _top(f);
       for (final id in ['prayer', 'weather', 'currency', 'gold', 'fuel', 'cricket', 'football']) {
         await f.scrollToBuilt(_card(id), what: 'card $id at 200 %');
         _noLayoutError(f, id);
