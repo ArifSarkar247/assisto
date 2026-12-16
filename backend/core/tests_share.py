@@ -408,7 +408,7 @@ class VipTests(ShareBase):
         now = timezone.now()
         SH.extend(self.member, 30, now=now)
         sent = []
-        with mock.patch.object(SH, "_push", side_effect=lambda u, k, *a: sent.append(k)):
+        with mock.patch.object(SH, "_push", side_effect=lambda u, k, *a, **kw: sent.append(k)):
             day = lambda d: now + timedelta(days=d)  # noqa: E731
             SH.vip_sweep(day(26))                      # 4 days left: nothing
             self.assertEqual(sent, [])
