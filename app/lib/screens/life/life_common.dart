@@ -180,7 +180,7 @@ class _LifeFormState extends State<_LifeForm> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // rows-31-49-43: an amount being EDITED showed ASCII digits ("1250.50")
-    // in the Bangla app; it now shows ১২৫০.৫০ like every other amount (the
+    // in the Bangla app; it now shows Bangla digits like every other amount (the
     // save path reads both, so the value is unchanged)
     if (_digitsDone) return;
     _digitsDone = true;
