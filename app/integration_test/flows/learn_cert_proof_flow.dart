@@ -259,9 +259,11 @@ void registerLearnCertProofFlows() {
         }
         await _pick(f, 0, (key[0] + 1) % 4);
         await _submit(f);
-        await f.waitFor(find.text(_bn.ieltsTryAgain), seconds: 20, what: 'the graded test');
-        await _upTo(f, find.byKey(const Key('lw-cert-need-pass')),
-            'the honest "a certificate needs a pass" line');
+        // the page itself scrolls the result into view (no finger needed)
+        await f.waitFor(find.byKey(const Key('lw-cert-need-pass')), seconds: 25,
+            what: 'the honest "a certificate needs a pass" line (scrolled into view)');
+        await f.tester.ensureVisible(find.byKey(const Key('lw-cert-need-pass')));
+        await f.pumpFor(const Duration(milliseconds: 400));
         if (find.byKey(const Key('lw-cert-offer')).evaluate().isNotEmpty) {
           throw TestFailure('"Get my certificate" shown for a failed test');
         }
@@ -272,14 +274,15 @@ void registerLearnCertProofFlows() {
         final again = find.text(_bn.ieltsTryAgain);
         await f.scrollToBuilt(again, what: 'Try again');
         await f.tap(again.first, settleSeconds: 2);
-        await _upTo(f, _question(0), 'question 1 again');
+        await _upTo(f, _question(0), 'question 1 again (the page scrolls back up)');
         for (var i = 0; i < key.length; i++) {
           await _pick(f, i, key[i]);
         }
         await _submit(f);
         final offer = find.byKey(const Key('lw-cert-offer'));
-        await f.waitFor(find.text(_bn.ieltsTryAgain), seconds: 20, what: 'the graded test');
-        await _upTo(f, offer, 'Get my certificate');
+        await f.waitFor(offer, seconds: 25, what: 'Get my certificate (scrolled into view)');
+        await f.tester.ensureVisible(offer);
+        await f.pumpFor(const Duration(milliseconds: 400));
         await f.shot('lc-pass-offer');
       });
       late Map<String, dynamic> cert;

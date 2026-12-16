@@ -76,14 +76,27 @@ void _toast(BuildContext context, String msg) => ScaffoldMessenger.of(context)
   ..clearSnackBars()
   ..showSnackBar(SnackBar(content: Text(msg)));
 
-Widget _page(BuildContext context, String title, List<Widget> children, {List<Widget>? actions}) =>
+Widget _page(BuildContext context, String title, List<Widget> children,
+        {List<Widget>? actions, ScrollController? controller}) =>
     Scaffold(
       appBar: AppBar(title: Text(title), actions: actions),
       body: ListView(
+        controller: controller,
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xxl)),
         children: children,
       ),
     );
+
+/// e2e-47-32: after Submit the learner sat at the bottom of a long test
+/// while the result card (level, score, "Get my certificate") appeared at the
+/// TOP, out of sight. Bring it into view.
+void _showTop(ScrollController c) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (c.hasClients) {
+      c.animateTo(0, duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+    }
+  });
+}
 
 Widget _muted(BuildContext context, String t) => Padding(
       padding: const EdgeInsets.only(bottom: Gap.sm),
@@ -516,6 +529,13 @@ class _PlacementPageState extends State<_PlacementPage> {
   final Map<String, int> _answers = {};
   Map<String, dynamic>? _result;
   bool _busy = false;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   Future<void> _submit() async {
     final tr = AppLocalizations.of(context);
@@ -528,7 +548,10 @@ class _PlacementPageState extends State<_PlacementPage> {
       // adcontrol (owner 10 Nov): one interstitial after Submit, before the
       // result (Free only, all caps) — never while the test is running
       AdExit.transition(AdExitPlacement.examAfterSubmit);
-      if (mounted) setState(() => _result = r);
+      if (mounted) {
+        setState(() => _result = r);
+        _showTop(_scroll);
+      }
     } catch (e) {
       if (mounted) _toast(context, honestFailText(tr, e, otherwise: tr.learnCatalogFail));
     }
@@ -540,7 +563,7 @@ class _PlacementPageState extends State<_PlacementPage> {
     final tr = AppLocalizations.of(context);
     final qs = _list((widget.pack.data['placement'] as Map?)?['questions']);
     final graded = {for (final r in _list(_result?['rows'])) '${r['id']}': r};
-    return _page(context, tr.learnPlacement, [
+    return _page(context, tr.learnPlacement, controller: _scroll, [
       _muted(context, tr.learnPlacementHow),
       if (_result != null) ...[
         LearnResultCard(
@@ -568,10 +591,13 @@ class _PlacementPageState extends State<_PlacementPage> {
       else
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          onPressed: () => setState(() {
-            _result = null;
-            _answers.clear();
-          }),
+          onPressed: () {
+            setState(() {
+              _result = null;
+              _answers.clear();
+            });
+            _showTop(_scroll); // back to question 1
+          },
           icon: const Icon(Icons.replay_rounded),
           label: Text(tr.ieltsTryAgain),
         ),
@@ -982,6 +1008,7 @@ class _MockTestPageState extends State<MockTestPage> {
   Timer? _tick;
   late Map<String, dynamic>? _result = widget.debugResult;
   bool _busy = false;
+  final _scroll = ScrollController(); // e2e-47-32: result into view
 
   _Pack? get _p => widget.pack is _Pack ? widget.pack as _Pack : null;
   String get _lang => _p?.lang ?? widget.lang ?? '';
@@ -1033,6 +1060,7 @@ class _MockTestPageState extends State<MockTestPage> {
   @override
   void dispose() {
     _tick?.cancel();
+    _scroll.dispose();
     for (final c in _texts.values) {
       c.dispose();
     }
@@ -1063,7 +1091,10 @@ class _MockTestPageState extends State<MockTestPage> {
       _clock.stop();
       // adcontrol: one interstitial after Submit, before the result
       AdExit.transition(AdExitPlacement.examAfterSubmit);
-      if (mounted) setState(() => _result = r);
+      if (mounted) {
+        setState(() => _result = r);
+        _showTop(_scroll);
+      }
     } catch (e) {
       if (mounted) _toast(context, honestFailText(tr, e, otherwise: tr.learnCatalogFail));
     }
@@ -1087,7 +1118,7 @@ class _MockTestPageState extends State<MockTestPage> {
       acc += _list(s['questions']).length;
     }
     final lastSec = !noBack || _sec >= secs.length - 1;
-    return _page(context, _loc(context, m, 'title_bn', 'title_en'), actions: [
+    return _page(context, _loc(context, m, 'title_bn', 'title_en'), controller: _scroll, actions: [
       if (_result == null)
         Center(
           child: Padding(
