@@ -14,8 +14,8 @@ CI database only (a throw-away Postgres per run).
    units only). B is a normal Free user (real ids in /ads/config — the app's
    debug build still maps them to TEST units; nothing is ever requested from
    Google: the E2E fakes the Mobile Ads platform channel);
-3. A is Free with the Premium trial unused (the last flow starts it: a paid
-   plan = zero ads);
+3. A and B on the Free plan (seed_reality gave them a 30-day trial), A's
+   trial unused (the last flow starts it: a paid plan = zero ads);
 4. self-check: the wake-word model is served, A gets test units + the
    test-only mark, B gets non-test units, paid/free as expected.
 """
@@ -43,6 +43,13 @@ class Command(BaseCommand):
 
         a = find_user("01700000001")
         b = find_user("01700000002")
+        # seed_reality gives both demo users a 30-day trial (premium-gated
+        # screens): ads are a FREE-plan thing, so this group starts them on
+        # the Free plan with the trial unused (ad5 starts A's trial itself)
+        for u in (a, b):
+            u.trial_until = None
+            u.plan, u.plan_until = "free", None
+            u.save(update_fields=["trial_until", "plan", "plan_until"])
         FF.ensure_seeded()
         for key in FLAGS:
             row = FeatureFlag.objects.filter(key=key).first()
@@ -74,6 +81,7 @@ class Command(BaseCommand):
             ("B is not a test-ads account", test_ads_account(b, adm) is False),
             ("B gets real (non-test) units", real_b and not any(A.is_test_id(u) for u in units_b.values())),
             ("A is on the Free plan", plans.effective_plan(a) == "free"),
+            ("B is on the Free plan", plans.effective_plan(b) == "free"),
             ("A may start the trial", plans.trial_available(a)),
             ("owner allows personalised ads", caps.get("admob_personalized") is True),
         ]
