@@ -248,7 +248,8 @@ Future<void> _setBody(RFlow f, ApiClient api, String id, String body) async {
 
 Future<void> _polishUi(RFlow f, String id) async {
   await _snackGone(f);
-  await _tapIn(f, id, find.byTooltip(_bn.mktPolish), 'AI polish', settle: 4);
+  // the answer arrives as a 4-second message: look right away
+  await _tapIn(f, id, find.byTooltip(_bn.mktPolish), 'AI polish', settle: 0.3);
 }
 
 /// Raw server reads for f.eventually probes (they already run off the
@@ -509,7 +510,10 @@ void registerMktMarketProofFlows() {
       await f.tap(chip.first, settleSeconds: 2);
       if (fu['status'] != 'approved') await _tapIn(f, 'fu_thanks_review', find.text(_bn.mktApprove), 'approve');
       await _tapIn(f, 'fu_thanks_review', find.text(_bn.mktFollowActivate), 'switch on', settle: 4);
-      await f.waitFor(_sees(_bn.mktFollowOn.substring(0, 10)), seconds: 15, what: '"on" note');
+      // the screen reloads from the top: scroll back to the follow-up card
+      await f.scrollToBuilt(
+          find.descendant(of: _card('fu_thanks_review'), matching: _sees(_bn.mktFollowOn.substring(0, 10))),
+          seconds: 20, what: '"on" note');
       await f.shot('mk-followup-on');
     });
     final before = await _balance(f, api);
@@ -945,7 +949,12 @@ void registerMktMarketProofFlows() {
       await f.tap(send, settleSeconds: 4);
       await f.waitFor(find.byKey(const Key('amk-f-error')), seconds: 40, what: 'form error');
       f.expectVisible(find.text(_bn.amkOffline), 'honest "no internet"');
-      f.expectVisible(_sees('ডিম ৩০টি $_tag'), 'the typed text stays');
+      final typed = _sees('ডিম ৩০টি $_tag');
+      for (var i = 0; i < 12 && typed.evaluate().isEmpty; i++) {
+        await f.tester.drag(find.byKey(const Key('amk-form')), const Offset(0, 400), warnIfMissed: false);
+        await f.tester.pump(const Duration(milliseconds: 350));
+      }
+      f.expectVisible(typed, 'the typed text stays');
       await f.shot('mm-form-offline');
       await _net(f, 'unblock');
     });
