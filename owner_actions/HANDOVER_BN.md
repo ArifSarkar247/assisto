@@ -37,7 +37,7 @@
 | অন্য সার্ভিস | `assisto-tracker` (গাড়ির GPS, TCP 5023), `assisto-photo-worker`, `coturn` (কল রিলে, 3478/5349), `postgresql@16-main` (DB `assisto`), `redis-server` | |
 | অ্যাপ | Flutter, `app/` · package `com.assisto.assisto` | "Assisto Test" staging = `com.assisto.assisto.staging` (এখন বন্ধ, শুধু হাতে চালানো যায়) |
 | Build | শুধু GitHub Actions (GitHub-hosted runner) | `.github/workflows/` — নিচে §৫ |
-| Play | Production **10378** (এতে কুরআন খোলে না) · Internal + Closed (Alpha) **10400** (১৫ Dec, কুরআন ঠিক; শেষ বিল্ড ১৭ Dec আসবে — §৬ক) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
+| Play | Production **10378** (এতে কুরআন খোলে না) · Internal + Closed (Alpha) **10406** (১৬ Dec, কুরআন ঠিক; শেষ বিল্ড ১৭ Dec আসবে — §৬ক) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
 | ব্যাকআপ | `~/assisto_migration_backups/` (শেষ ৭টি) + Cloudflare R2 | প্রতি রাতে 02:15 UTC (08:15 ঢাকা) |
 | সার্ভার-শুধু স্ক্রিপ্ট | `~/assisto/bin/` (**git-এ নেই**, `.gitignore`-এ) · `~/release_ready/` | Play upload, website APK, disk guard, arb_apply ইত্যাদি |
 | মালিকের ফাইল | `owner_actions/STATUS_FOR_OWNER.md`, `REMAINING_WORK_BN.md`, `QUALITY_BOARD_BN.md` | মান-নিয়ম: repo-র `CLAUDE.md` |
@@ -312,7 +312,7 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 ## ৬. বাকি কাজ
 
 পুরো তালিকা: `owner_actions/REMAINING_WORK_BN.md` (P0/P1/P2 + মালিকের ১৬টি কাজ)। মান-বোর্ড: `owner_actions/QUALITY_BOARD_BN.md` (৬১ সারি, এখনো কোনোটি ৯ নয়)। শীর্ষ ৫:
-1. **closed testing-এর সর্বশেষ বিল্ড (এখন 10400) production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)। production-এর 10378-এ Android-এ কুরআন খোলে না (assets `.txt.gz` নামে খোঁজে, build-এ থাকে `.txt`); 10395-এ ঠিক (`app/lib/quran/quran_asset.dart`)।
+1. **closed testing-এর সর্বশেষ বিল্ড (এখন 10406) production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)। production-এর 10378-এ Android-এ কুরআন খোলে না (assets `.txt.gz` নামে খোঁজে, build-এ থাকে `.txt`); 10395-এ ঠিক (`app/lib/quran/quran_asset.dart`)।
 2. **SMS gateway যুক্ত করা** — তারপর `auth_password_only_signup` বন্ধ করে OTP চালু (নিরাপত্তা)।
 3. **`GCP_TESTLAB_SA` secret** — আসল-ফোন প্রমাণ (Test Lab) ছাড়া বোর্ডের কোনো সারি ৮-এর ওপরে ওঠে না।
 4. **আসল AdMob বিজ্ঞাপন — প্রথম ৭২ ঘণ্টা পাহারা** (১৪ Dec থেকে): crash হার, AdMob নীতি-সতর্কতা, নিষিদ্ধ স্ক্রিনে বিজ্ঞাপন নেই।
