@@ -28,6 +28,12 @@ from django.core.management.base import BaseCommand
 PUBLIC_URL = "https://api.lifeassisto.com/api/v1/health"
 LOCAL_URL = "http://127.0.0.1:8700/api/v1/health"
 CERT_HOST = "api.lifeassisto.com"
+# opslife (16 Dec): every certificate users touch. lifeassisto.com covers the
+# site + api + www + track (one certbot lineage); TURN has its own lineage and
+# coturn serves its OWN copy (certbot deploy hook coturn-tls.sh) — checking it
+# on 5349 proves the hook really copied the renewed cert.
+CERT_TARGETS = (("api.lifeassisto.com", 443), ("lifeassisto.com", 443),
+                ("turn.lifeassisto.com", 5349))
 CERT_WARN_DAYS = 14
 DISK_WARN_GB = 5
 FAILS_BEFORE_ALERT = 2
@@ -42,9 +48,9 @@ def _http_ok(url, host=None):
         return False, type(e).__name__
 
 
-def _cert_days(host):
+def _cert_days(host, port=443):
     ctx = ssl.create_default_context()
-    with socket.create_connection((host, 443), timeout=10) as sock:
+    with socket.create_connection((host, port), timeout=10) as sock:
         with ctx.wrap_socket(sock, server_hostname=host) as s:
             end = ssl.cert_time_to_seconds(s.getpeercert()["notAfter"])
     return int((end - time.time()) // 86400)
@@ -63,12 +69,14 @@ class Command(BaseCommand):
         ok, why = _http_ok(LOCAL_URL, host=CERT_HOST)
         if not ok:
             problems.append(f"app server :8700 failed ({why})")
-        try:
-            days = _cert_days(CERT_HOST)
-            if days < CERT_WARN_DAYS:
-                problems.append(f"TLS cert expires in {days} days")
-        except Exception as e:  # noqa: BLE001
-            problems.append(f"TLS check failed ({type(e).__name__})")
+        for host, port in CERT_TARGETS:
+            try:
+                days = _cert_days(host, port)
+                if days < CERT_WARN_DAYS:
+                    problems.append(f"TLS cert {host}:{port} expires in {days} days "
+                                    f"(certbot.timer should renew at 30 days)")
+            except Exception as e:  # noqa: BLE001
+                problems.append(f"TLS check {host}:{port} failed ({type(e).__name__})")
         free_gb = shutil.disk_usage("/").free / 1e9
         if free_gb < DISK_WARN_GB:
             problems.append(f"disk free {free_gb:.1f} GB")

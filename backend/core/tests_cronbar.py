@@ -69,7 +69,7 @@ LIVE_2NOV = """
 # jobs added to JOBS on 2 Nov that are NOT installed live (honest not_scheduled)
 NOT_INSTALLED_2NOV = {"agent_nudges", "agent_memory_learn", "probashi_daily",
                       "calls_delivery_snapshot", "ai_usage_monthly",
-                      "tcb_prices_fetch"}
+                      "tcb_prices_fetch", "offsite_check"}
 # ezviz_poll_alarms rides the minute_jobs line since 2 Nov (owner order), so
 # the live minute_jobs line already schedules it
 # commands that land from a sibling branch (agent/moneybar) at merge time; on

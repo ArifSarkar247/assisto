@@ -178,6 +178,9 @@ JOBS = (
     # monthly backup-restore drill (owner order: "tested backup and restore")
     Job("restore_test", 31 * DAY, "30 2 1 * *", kind="restore_test", grace=3 * DAY,
         max_s=2 * HOUR),
+    # opslife (16 Dec, "life after Claude"): hourly read-only listing of the
+    # off-site store — the newest backup must be there and < 26 h old
+    Job("offsite_check", HOUR, "50 * * * *", "nice -n15 ionice -c3", max_s=10 * MIN),
     # cronbar (2 Nov): jobs that were scheduled (or meant to be) but had no
     # heartbeat / no ops_watch row. Not installed live -> "not_scheduled" with
     # the exact line, which is the honest state.
@@ -303,8 +306,10 @@ def minute_jobs_cron_line():
     return ("* * * * * ubuntu cd %s/backend && nice -n10 %s manage.py minute_jobs "
             "--log-dir %s >> %s/minute_jobs.log 2>&1" % (APP, PY, CRON_LOGS, CRON_LOGS))
 
+# opslife (16 Dec): "postgresql" is only the umbrella unit (active/exited even
+# when the cluster is down) — watch the real cluster unit and redis too.
 SERVICES = ("assisto", "assisto-tracker", "assisto-photo-worker", "coturn", "postgresql",
-            "nginx", "caddy")
+            "postgresql@16-main", "redis-server", "nginx", "caddy")
 
 
 # ------------------------------------------------------------ heartbeats
@@ -778,6 +783,7 @@ def snapshot(now=None, cron_text=None, service_runner=None):
     services = [service_status(u, service_runner) for u in SERVICES]
     return {"now": now, "jobs": jobs, "services": services, "disk": disk_state(),
             "backups": backups, "offsite": offsite_state(), "restore": restore,
+            "offsite_check": offsite_check_result(),
             "cron_known": cron_known,
             "unknown_cron": unknown_scheduled(cron_text) if cron_known else [],
             "missing": [(j["name"], j["cron_line"]) for j in jobs if not j["scheduled"]]}
@@ -802,7 +808,44 @@ def checks_from(snap):
             continue
         out.append(("svc:" + s["unit"], s["status"] == "down",
                     "service %s is %s (%s)" % (s["unit"], s["active"] or "?", s["sub"] or "?"), 2))
+    out.extend(offsite_checks(snap.get("offsite"), snap.get("offsite_check")))
     return out
+
+
+def offsite_check_result(path=None):
+    """The last offsite_check JSON (manage.py offsite_check), or None."""
+    import json
+    p = path or os.path.join(LOGS, "offsite_check.json")
+    try:
+        return json.loads(Path(p).read_text())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def offsite_checks(offsite_log_state, result):
+    """opslife (16 Dec): the off-site copy is the only backup that survives a
+    lost server. -> [(key, bad, detail, need)].
+      * "offsite": the last backup.sh run's OFFSITE: line says FAILED / not
+        configured, or the hourly listing (offsite_check) found the newest
+        off-site copy stale (> 26 h), empty, without its .sha256, of the wrong
+        size, or could not list the store at all.
+    Before offsite_check ever ran (result None) only the backup log counts;
+    the job's own "not_scheduled"/"late" row covers a check that never runs."""
+    problems = []
+    if offsite_log_state == "failed":
+        problems.append("last nightly upload to the off-site store FAILED")
+    elif offsite_log_state == "not_configured":
+        problems.append("off-site store not configured — backups exist only on this server")
+    if result and not result.get("ok"):
+        problems.append(str(result.get("reason") or "off-site check failed"))
+    if problems:
+        detail = "off-site backup: " + "; ".join(problems)
+    elif result:
+        detail = "off-site backup: %s (%s copies)" % (result.get("reason", "ok"),
+                                                     result.get("copies"))
+    else:
+        detail = "off-site backup: last upload %s" % (offsite_log_state or "unknown")
+    return [("offsite", bool(problems), detail[:300], 1)]
 
 
 REMIND_EVERY = timedelta(hours=24)
