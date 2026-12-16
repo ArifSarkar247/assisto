@@ -1,6 +1,6 @@
 # Assisto হ্যান্ডওভার — Claude ছাড়া চালানোর বই
 
-হালনাগাদ: ১৪ ডিসেম্বর ২০২৬ · Repo: GitHub `ArifSarkar247/assisto` (PUBLIC — কখনো কোনো গোপন মান commit করবেন না)
+হালনাগাদ: ১৬ ডিসেম্বর ২০২৬ · Repo: GitHub `ArifSarkar247/assisto` (PUBLIC — কখনো কোনো গোপন মান commit করবেন না)
 
 এই একটি ফাইল + repo দিয়ে মালিক বা যেকোনো ডেভেলপার Assisto চালাতে, ঠিক করতে, deploy আর release করতে পারবেন।
 নিয়ম: গোপন মান (key, password) এখানে কখনো লেখা হয় না — শুধু **কোথায় আছে** তা লেখা।
@@ -37,7 +37,7 @@
 | অন্য সার্ভিস | `assisto-tracker` (গাড়ির GPS, TCP 5023), `assisto-photo-worker`, `coturn` (কল রিলে, 3478/5349), `postgresql@16-main` (DB `assisto`), `redis-server` | |
 | অ্যাপ | Flutter, `app/` · package `com.assisto.assisto` | "Assisto Test" staging = `com.assisto.assisto.staging` (এখন বন্ধ, শুধু হাতে চালানো যায়) |
 | Build | শুধু GitHub Actions (GitHub-hosted runner) | `.github/workflows/` — নিচে §৫ |
-| Play | Production **10378** (এতে কুরআন খোলে না) · Internal + Closed (Alpha) **10395** (১৫ Dec, কুরআন ঠিক) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
+| Play | Production **10378** (এতে কুরআন খোলে না) · Internal + Closed (Alpha) **10400** (১৫ Dec, কুরআন ঠিক; শেষ বিল্ড ১৭ Dec আসবে — §৬ক) | যাচাই: `cd ~/assisto && .venv/bin/python bin/play_status.py` (শুধু পড়ে) |
 | ব্যাকআপ | `~/assisto_migration_backups/` (শেষ ৭টি) + Cloudflare R2 | প্রতি রাতে 02:15 UTC (08:15 ঢাকা) |
 | সার্ভার-শুধু স্ক্রিপ্ট | `~/assisto/bin/` (**git-এ নেই**, `.gitignore`-এ) · `~/release_ready/` | Play upload, website APK, disk guard, arb_apply ইত্যাদি |
 | মালিকের ফাইল | `owner_actions/STATUS_FOR_OWNER.md`, `REMAINING_WORK_BN.md`, `QUALITY_BOARD_BN.md` | মান-নিয়ম: repo-র `CLAUDE.md` |
@@ -312,7 +312,7 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 ## ৬. বাকি কাজ
 
 পুরো তালিকা: `owner_actions/REMAINING_WORK_BN.md` (P0/P1/P2 + মালিকের ১৬টি কাজ)। মান-বোর্ড: `owner_actions/QUALITY_BOARD_BN.md` (৬১ সারি, এখনো কোনোটি ৯ নয়)। শীর্ষ ৫:
-1. **10395 production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)। production-এর 10378-এ Android-এ কুরআন খোলে না (assets `.txt.gz` নামে খোঁজে, build-এ থাকে `.txt`); 10395-এ ঠিক (`app/lib/quran/quran_asset.dart`)।
+1. **closed testing-এর সর্বশেষ বিল্ড (এখন 10400) production-এ তোলা** — মালিকের সিদ্ধান্ত (রানবুক ৮)। production-এর 10378-এ Android-এ কুরআন খোলে না (assets `.txt.gz` নামে খোঁজে, build-এ থাকে `.txt`); 10395-এ ঠিক (`app/lib/quran/quran_asset.dart`)।
 2. **SMS gateway যুক্ত করা** — তারপর `auth_password_only_signup` বন্ধ করে OTP চালু (নিরাপত্তা)।
 3. **`GCP_TESTLAB_SA` secret** — আসল-ফোন প্রমাণ (Test Lab) ছাড়া বোর্ডের কোনো সারি ৮-এর ওপরে ওঠে না।
 4. **আসল AdMob বিজ্ঞাপন — প্রথম ৭২ ঘণ্টা পাহারা** (১৪ Dec থেকে): crash হার, AdMob নীতি-সতর্কতা, নিষিদ্ধ স্ক্রিনে বিজ্ঞাপন নেই।
@@ -324,6 +324,33 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 - Pricing `photo_studio.realesrgan_allowed` বন্ধ (মডেলের লাইসেন্স অস্পষ্ট) → ফটো স্টুডিওর Upscale ও সাদা ব্যাকগ্রাউন্ড লুকানো।
 - `AI_LIVE_STREAM` (env, ডিফল্ট চালু): AI চ্যাটে শব্দে শব্দে উত্তর। আটকে গেলে `AI_LIVE_STREAM=0` দিয়ে `sudo systemctl restart assisto` — আগের মতো হবে।
 - ফটো কোড বদলালে `assisto-photo-worker`-ও restart করতে হয় (শুধু `assisto` নয়)।
+
+---
+
+## ৬ক. ১৫–১৬ ডিসেম্বর: কী লাইভ হলো, কী আপনার সিদ্ধান্ত
+
+**সার্ভারে লাইভ (প্রতিবার আগে DB ব্যাকআপ + R2 কপি; পরে health ও লুকানো-অ্যাডমিন যাচাই):**
+| এলাকা (বোর্ড সারি) | কী ঠিক হলো | প্রমাণ (CI রান) |
+|---|---|---|
+| AI চ্যাট (১) | ইংরেজি প্রশ্নে বাংলা শব্দ → ইংরেজি উত্তর; রোমান বাংলা → বাংলা; Continue আগের লাইন আর পুনরাবৃত্তি করে না | e2e start+aichat 49639989188 |
+| গ্রুপ কল (৩) | কল লগে একটি গ্রুপ কল = একটি সারি “গ্রুপ কল · N জন”; মাইক-আগে-সংযোগ বাগ (অ্যাপ) | calls2emu gcall3 49637809348 |
+| চাকরি (২৭), অদেখা দুনিয়া (৩৪) | ট্র্যাকারের সব ধাপ, ফর্মের তথ্য হারায় না, ইমেইলে আবেদন; “সব বিভাগ”, নেট ছাড়া তালিকা | 49614011667 |
+| সিভি (২৮), মক ইন্টারভিউ (২৯) | কাটা/বানানো AI উত্তরে ক্রেডিট ফেরত; নতুন সিভি থেকেই PDF | 49680768191 |
+| চ্যানেল (৪৮), লিংকড ফোন (৫০) | ভিউ-ওয়ান্স একবারই; প্রাইভেট চ্যানেলের তথ্য আইডি আন্দাজে বন্ধ; লিংকড ফোন (১৮ Nov-এর কাজ, এতদিন মূল কোডে ছিল না) | 49679327487 |
+| প্রচার (২৩), Market (২৪) | বাতিল AI লেখায় ক্রেডিট ফেরত, AI নিজে অফার যোগ করলে বাতিল; গ্রুপ-বাই আসল দাম; যোগদাতার ফোন নম্বর আর বিক্রেতার কাছে যায় না | 49706092614 |
+| সার্টিফিকেট (৩২), চ্যাট বাবল (৪৭) | শুধু পাস করলে সার্টিফিকেট; বাবল বন্ধের পর নোটিফিকেশন (অ্যাপ) | 49706924614, 49697935035 |
+
+এই সারিগুলো ২–৩ থেকে **৫**-এ উঠেছে — শুধু এমুলেটরে প্রমাণ, তাই “আসল ফোনে কাজ করে” ৫-এ আটকে। **বোর্ড: ০/৬১ সারি ৯+।** ৯ পেতে প্রতিটির আসল ফোন / Test Lab প্রমাণ লাগবে (`GCP_TESTLAB_SA`)।
+
+**আপনার সিদ্ধান্ত (খোলা):**
+1. Production-এ কোন বিল্ড (শেষ বিল্ড ১৭ Dec) — 10378-এ কুরআন খোলে না।
+2. রাতের লাইভ AI পরীক্ষা (পেইড AI) চালু করবেন কি না — AI চ্যাট ৯ পেতে লাগবে।
+3. লিংকড ফোন খুলে দিলেও এনক্রিপশন কী বদলায় না — “কী বদলান” বোতাম চাই কি না।
+4. Market: অর্ডারে পোস্টকারীর ফোন নম্বর বিক্রেতা দেখবে (এখন) নাকি শুধু চ্যাট।
+5. মক টেস্টে সার্টিফিকেটের পাস নম্বর ৫০% (`MOCK_PASS_PCT`); কোরআন সার্টিফিকেট সার্ভারে যাচাই চাই কি না; বাংলায় “C১” না “C1”।
+6. সিভি/ইন্টারভিউ AI-র টোকেন সীমা বেড়েছে (৯০০→১৮০০, ৪৫০→৯০০) — প্রতি কলে খরচ একটু বেশি।
+7. চাকরি: Careerjet key; Bdjobs/Teletalk লিখিত অনুমতি। অদেখা দুনিয়া: ৬৪ জেলার জায়গা-তালিকা অনুমোদন।
+8. আগের: `MAP_TILE_URL`, `food_calories`, `realesrgan_allowed`, SMS gateway, `GCP_TESTLAB_SA`, `KEY_BACKUP_PASSPHRASE`, `OPS_DEADMAN_URL`।
 
 ---
 
