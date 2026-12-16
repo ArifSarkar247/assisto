@@ -378,6 +378,7 @@ import 't1_ticks_shots.dart'; // t1-ticks
 import 'mr1_shots.dart'; // mr1
 import 'a1_shots.dart'; // a1-circle
 import 'p3_shots.dart'; // p3-circle
+import 'share_shots.dart'; // assisto-share
 import 'md1_shots.dart'; // md1
 import 'pay1_shots.dart'; // pay1
 import 'admobump_shots.dart'; // admobump
@@ -1645,6 +1646,8 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in a1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // p3: @Assisto sheet + cards, scam warning, safety cards, stories + notes
     for (final e in p3Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // assisto-share: server-driven Share cards + the admin edit sheet
+    for (final e in shareShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // md1: E2E media (attach sheet, bubbles, chat, viewer, preview, recorder)
     for (final e in md1Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // circlemedia: edge-to-edge photo bubble, album layouts 1..6, album sending, preview, viewer

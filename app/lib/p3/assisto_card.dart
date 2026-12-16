@@ -15,6 +15,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../assisto_share/share_card.dart' show shareFallbackOf;
+
 const String kCardMarker = '\u2063AC1:';
 
 /// Every card type this build understands.
@@ -97,6 +99,8 @@ AssistoCard? decodeCard(String plaintext) {
 /// The readable part of a message (the card marker and payload removed) —
 /// what previews, notifications, search and copy should use.
 String cardFallback(String plaintext) {
+  // Assisto Share: a bot card is a JSON envelope -> its fallback_text
+  if (plaintext.trimLeft().startsWith('{')) return shareFallbackOf(plaintext);
   var i = plaintext.indexOf(kCardMarker);
   // cde-chat: theme / nickname control messages carry the same shape
   // (lib/messaging/chat_decor/chat_control.dart kControlMarker)

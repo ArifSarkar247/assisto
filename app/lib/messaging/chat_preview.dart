@@ -132,7 +132,7 @@ class ChatPreview {
 
     final deleted = '${last['deleted'] ?? ''}';
     if (deleted == 'everyone') return of(PreviewKind.deleted);
-    final isMedia = ct != 'text';
+    final isMedia = ct != 'text' && ct != 'card'; // share: a card previews as its fallback text
     // viewonce: only "Photo, view once" — never its caption / descriptor
     ChatPreview voOf() => ChatPreview(
         kind: PreviewKind.media,
