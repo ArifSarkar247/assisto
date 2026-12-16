@@ -43,7 +43,7 @@ already has.
   "vip": { ...same object as GET share/vip... }
 }
 ```
-`enabled` is the Owner Admin switch `assisto_share` (see §7). `POST share/join
+`enabled` is the Owner Admin switch (see §7). `POST share/join
 {"group": "public"}` → `{"ok": true, "circle_group_id": 77}` joins the public
 group in one tap (VIP is joined only by buying; admin only by Owner Admin).
 
@@ -248,12 +248,18 @@ Pushes: `share_vip_reminder` (3 days and 1 day before expiry) and
 ---------------------------------------------------------------------------
 ## 7. Owner switch
 
-Feature flag key **`assisto_share`** (Owner Admin → Feature flags), OFF by
-default. While OFF: the webhook still verifies, logs and dedupes; nothing is
-posted to groups; `share/home.enabled` and `share/vip.enabled` are false;
-the vip_offer card is `hidden: true`; `share/vip/buy` → 503 `off`;
+One global switch in **Owner Admin → Assisto Share** (`ShareConfig.enabled`,
+server-side; NOT a per-user feature flag, so the owner's own phone sees the
+same as everyone). OFF by default. While OFF: the webhook still verifies,
+logs and dedupes; nothing is posted to groups; `share/home.enabled` and
+`share/vip.enabled` are false; the vip_offer card is `hidden: true`;
+`share/vip/buy` → 503 `off`; `share/join` → 503 `off`;
 `share/cards/<id>/act` still works for admin cards (decisions are stored and
 held "pending delivery").
+
+A snapshot inside an E2E message may itself say `hidden: true` (posted while
+OFF): when `state_url` is set the app renders nothing until the fresh state
+says `hidden: false`.
 
 ---------------------------------------------------------------------------
 ## 8. Error texts (all `detail_bn` / `detail_en`)
@@ -277,7 +283,16 @@ Field errors (edit sheet): `required` "এটি দিতে হবে" / "This
 entry < stop loss".
 
 ---------------------------------------------------------------------------
-## 9. Forward compatibility (must)
+## 9. Webhooks (Assisto Share → us; not used by the app)
+
+`POST https://api.lifeassisto.com/api/integrations/share/vip`,
+`.../share/public`, `.../share/admin` — one URL and one signing secret per
+channel; headers per the Assisto Share guide §2.2. 200 `{ok, duplicate}`;
+401 bad_signature / stale; 400 bad_json / channel_mismatch; 413 too_large;
+503 not_configured (that channel's secret not set).
+
+---------------------------------------------------------------------------
+## 10. Forward compatibility (must)
 
 - Unknown `kind` → generic card; unknown action `type` → button not shown;
   unknown field `type` → text field; unknown top-level keys → ignored;
