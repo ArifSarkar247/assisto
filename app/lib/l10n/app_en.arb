@@ -2857,7 +2857,7 @@
   "nomineeStatusPending": "Pending (grace window)",
   "nomineeStatusPendingDesc": "A release was requested. You can cancel it before the grace window ends.",
   "nomineeStatusOpen": "Access open",
-  "nomineeStatusOpenDesc": "This person can now see the chosen categories. You can revoke it right now.",
+  "nomineeStatusOpenDesc": "Marked open for the chosen categories. Assisto does not yet have a nominee view — nothing is sent to them automatically; share what they need yourself. You can close it right now.",
   "nomineeHowReleaseWorks": "How release works",
   "nomineeGraceWindowNote": "After a release is requested, access does not open at once — a grace window runs, and a single tap cancels it.",
   "nomineeArmedNote": "To open access you must request a release below, then confirm a second time.",
@@ -2870,7 +2870,7 @@
   "nomineeCancelRelease": "Cancel release",
   "nomineeOpenNowAfterWindow": "Open now (after window)",
   "nomineeOpenNowTitle": "Open access now?",
-  "nomineeOpenNowBody": "If you confirm, this trusted person will be able to see the chosen categories. You can revoke it later at any time.",
+  "nomineeOpenNowBody": "If you confirm, access is marked open for the chosen categories only. A nominee view inside Assisto is not ready yet, so nothing is sent to them automatically. You can close it at any time.",
   "nomineeOpenNowConfirm": "Open access",
   "nomineeRevokeAccess": "Revoke access",
   "nomineeRemoveTitle": "Remove nominee?",
@@ -55919,5 +55919,8 @@
   "lc32PickTitle": "Get a certificate",
   "lc32PickSub": "Pick a course and pass its level test. Then tap Get my certificate.",
   "lc32QuranSub": "Finish every Qaida or Nazera stage to get a certificate.",
-  "lc32NeedPass": "No certificate for this result: a certificate needs a pass. Practise the weak areas and take the test again."
+  "lc32NeedPass": "No certificate for this result: a certificate needs a pass. Practise the weak areas and take the test again.",
+  "nomineeGraceLeft": "Grace window: {hours} h {minutes} min left. Access cannot open before it ends.",
+  "@nomineeGraceLeft": {"placeholders": {"hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "nomineeTriggerNotReady": "Not ready yet — for now choose “I grant it myself”."
 }

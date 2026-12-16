@@ -11,7 +11,8 @@ import '../widgets/nominee_consent_banner.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../ds/ds.dart';
 import '../services/action_feedback.dart'; // db1
-import '../services/error_kind.dart' show honestFailText; // qa2
+import '../services/error_kind.dart'; // qa2
+import '../api.dart' show ApiException;
 
 /// Nominee / family access (feature 36) — ADVANCED.
 ///
@@ -98,11 +99,17 @@ class _NomineeScreenState extends State<NomineeScreen> {
                     style: Theme.of(ctx).textTheme.titleLarge),
                 const SizedBox(height: Gap.lg),
                 TextField(
+                    key: const Key('nominee-name'),
                     controller: name,
                     textCapitalization: TextCapitalization.words,
+                    // e2e-60: rebuild the sheet so Save turns on as soon as
+                    // a name is typed (before: it stayed grey until some
+                    // other control was touched)
+                    onChanged: (_) => setD(() {}),
                     decoration: InputDecoration(labelText: tr.name)),
                 const SizedBox(height: Gap.md),
                 TextField(
+                    key: const Key('nominee-contact'),
                     controller: phone,
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(labelText: tr.phoneEmail)),
@@ -158,17 +165,23 @@ class _NomineeScreenState extends State<NomineeScreen> {
                   contentPadding: EdgeInsets.zero,
                   value: 'inactivity',
                   groupValue: trigger,
-                  onChanged: (v) => setD(() => trigger = v!),
+                  // e2e-60: no server job starts this trigger yet (and no
+                  // confirmer picker) — offered honestly as "not ready",
+                  // never as a promise that cannot fire
+                  onChanged: trigger == 'inactivity' ? (v) => setD(() => trigger = v!) : null,
                   title: Text(tr.nomineeTriggerInactivity),
-                  subtitle: Text(tr.nomineeTriggerInactivityDesc),
+                  subtitle: Text('${tr.nomineeTriggerInactivityDesc}\n${tr.nomineeTriggerNotReady}'),
                 ),
                 RadioListTile<String>(
                   contentPadding: EdgeInsets.zero,
                   value: 'multi_verify',
                   groupValue: trigger,
-                  onChanged: (v) => setD(() => trigger = v!),
+                  // e2e-60: no server job starts this trigger yet (and no
+                  // confirmer picker) — offered honestly as "not ready",
+                  // never as a promise that cannot fire
+                  onChanged: trigger == 'multi_verify' ? (v) => setD(() => trigger = v!) : null,
                   title: Text(tr.nomineeTriggerMultiVerify),
-                  subtitle: Text(tr.nomineeTriggerMultiVerifyDesc),
+                  subtitle: Text('${tr.nomineeTriggerMultiVerifyDesc}\n${tr.nomineeTriggerNotReady}'),
                 ),
                 if (trigger == 'inactivity') ...[
                   const SizedBox(height: Gap.sm),
@@ -207,6 +220,7 @@ class _NomineeScreenState extends State<NomineeScreen> {
                   const SizedBox(width: Gap.md),
                   Expanded(
                     child: FilledButton(
+                        key: const Key('nominee-save'),
                         onPressed: scopes.isEmpty || name.text.trim().isEmpty
                             ? null
                             : () => Navigator.pop(ctx, true),
@@ -242,10 +256,19 @@ class _NomineeScreenState extends State<NomineeScreen> {
         } else {
           await context.read<AppState>().api.createItem('nominees', payload);
         }
-      } catch (_) {
+      } catch (e) {
+        // e2e-60: honest line — no answer = internet, 5xx = our server,
+        // a refusal = the server's own sentence
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(tr.nomineeSaveFailed)));
+          final msg = switch (failKindOf(e)) {
+            FailKind.network => tr.checkInternetRetry,
+            FailKind.server => tr.m3ErrServer,
+            FailKind.refused => e is ApiException && e.message.isNotEmpty
+                ? e.message
+                : tr.nomineeSaveFailed,
+          };
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(msg)));
         }
       }
       if (mounted) setState(() => _saving = false);

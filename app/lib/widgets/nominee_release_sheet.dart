@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../api.dart' show ApiException;
+import '../services/error_kind.dart';
 
 /// The release-management sheet — the ONLY place nominee access can be opened
 /// or closed, deliberately wrapped in safeguards.
@@ -40,13 +42,59 @@ class NomineeReleaseSheet extends StatefulWidget {
 class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
   bool _busy = false;
   bool _changed = false;
-  late bool _activated = widget.nominee['activated'] == true;
-  late bool _pending = widget.nominee['release_pending'] == true;
+  late bool _activated = widget.nominee['activated'] == true ||
+      widget.nominee['release_state'] == 'open';
+  late bool _pending = !_activated &&
+      (widget.nominee['release_state'] == 'pending' ||
+          widget.nominee['release_pending'] == true);
+  late int _graceLeft =
+      (widget.nominee['grace_remaining_seconds'] as num?)?.toInt() ?? 0;
 
   int get _id => widget.nominee['id'] as int;
 
-  /// Owner requests a release → enter the cancellable pending grace window.
-  /// We persist the intent via updateItem (additive fields). No access opens.
+  /// e2e-60: every transition goes through the server's own release
+  /// endpoints (core.views nominee_*). Before this the sheet PATCHed
+  /// `{release_pending: …}` on the plan itself: the server rebuilt the plan
+  /// from that body (no name) -> 400, so "Request release" AND the owner's
+  /// "Cancel release" always failed with "Couldn't save".
+  Future<bool> _post(AppLocalizations tr, String step,
+      [Map<String, dynamic> body = const {}]) async {
+    setState(() => _busy = true);
+    try {
+      final j = await context
+          .read<AppState>()
+          .api
+          .postJson('/nominees/$_id/$step', body);
+      _applyServer(j);
+      _changed = true;
+      return true;
+    } catch (e) {
+      _snack(_failText(tr, e));
+      return false;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _applyServer(Map<String, dynamic> j) {
+    final state = '${j['release_state'] ?? ''}';
+    _activated = state == 'open' || j['activated'] == true;
+    _pending = state == 'pending';
+    _graceLeft = (j['grace_remaining_seconds'] as num?)?.toInt() ?? 0;
+  }
+
+  /// Honest line: the server's own sentence for a refusal (e.g. "the grace
+  /// window has not elapsed yet"), the server line for a 5xx, the internet
+  /// line only when there was no answer at all.
+  String _failText(AppLocalizations tr, Object e) => switch (failKindOf(e)) {
+        FailKind.refused =>
+          e is ApiException && e.message.isNotEmpty ? e.message : tr.nomineeSaveFailed,
+        FailKind.server => tr.m3ErrServer,
+        FailKind.network => tr.checkInternetRetry,
+      };
+
+  /// Owner requests a release → the cancellable pending grace window.
+  /// The second confirmation is the dialog; nothing opens.
   Future<void> _requestRelease(AppLocalizations tr) async {
     final confirm = await _confirm(
       tr,
@@ -56,37 +104,16 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
       danger: false,
     );
     if (confirm != true) return;
-    setState(() => _busy = true);
-    try {
-      await context.read<AppState>().api.updateItem('nominees', _id, {
-        'release_pending': true,
-      });
-      _pending = true;
-      _changed = true;
-    } catch (_) {
-      _snack(tr.nomineeSaveFailed);
-    }
-    if (mounted) setState(() => _busy = false);
+    await _post(tr, 'request-release', {'owner_confirmed': true});
   }
 
   /// Owner cancels the pending release during the grace window — instant,
   /// no confirmation needed (cancelling is always safe).
-  Future<void> _cancelRelease(AppLocalizations tr) async {
-    setState(() => _busy = true);
-    try {
-      await context.read<AppState>().api.updateItem('nominees', _id, {
-        'release_pending': false,
-      });
-      _pending = false;
-      _changed = true;
-    } catch (_) {
-      _snack(tr.nomineeSaveFailed);
-    }
-    if (mounted) setState(() => _busy = false);
-  }
+  Future<void> _cancelRelease(AppLocalizations tr) =>
+      _post(tr, 'cancel-release');
 
-  /// Open access now (only reachable after the pending window, and always with
-  /// an explicit second confirmation). Uses the existing activate endpoint.
+  /// Open access (the server refuses until the grace window has fully
+  /// elapsed) with an explicit final confirmation.
   Future<void> _openAccess(AppLocalizations tr) async {
     final confirm = await _confirm(
       tr,
@@ -96,33 +123,11 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
       danger: true,
     );
     if (confirm != true) return;
-    setState(() => _busy = true);
-    try {
-      await context.read<AppState>().api.nomineeActivate(_id, true);
-      await context.read<AppState>().api.updateItem('nominees', _id, {
-        'release_pending': false,
-      });
-      _activated = true;
-      _pending = false;
-      _changed = true;
-    } catch (_) {
-      _snack(tr.nomineeSaveFailed);
-    }
-    if (mounted) setState(() => _busy = false);
+    await _post(tr, 'confirm-open', {'owner_confirmed': true});
   }
 
   /// Revoke / close access — always available, always safe.
-  Future<void> _revoke(AppLocalizations tr) async {
-    setState(() => _busy = true);
-    try {
-      await context.read<AppState>().api.nomineeActivate(_id, false);
-      _activated = false;
-      _changed = true;
-    } catch (_) {
-      _snack(tr.nomineeSaveFailed);
-    }
-    if (mounted) setState(() => _busy = false);
-  }
+  Future<void> _revoke(AppLocalizations tr) => _post(tr, 'cancel-release');
 
   Future<bool?> _confirm(AppLocalizations tr,
       {required String title,
@@ -151,6 +156,14 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
         ],
       ),
     );
+  }
+
+  /// Locale digits for the grace countdown (Bangla digits in bn).
+  static String _bnAware(BuildContext context, int n) {
+    final latin = '$n';
+    if (!Localizations.localeOf(context).languageCode.startsWith('bn')) return latin;
+    return String.fromCharCodes(latin.runes
+        .map((c) => c >= 0x30 && c <= 0x39 ? 0x09E6 + (c - 0x30) : c));
   }
 
   void _snack(String msg) {
@@ -186,7 +199,14 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
               const SizedBox(height: Gap.lg),
 
               // Current status card.
-              _StatusCard(activated: _activated, pending: _pending),
+              _StatusCard(
+                  key: Key(_activated
+                      ? 'nominee-state-open'
+                      : _pending
+                          ? 'nominee-state-pending'
+                          : 'nominee-state-armed'),
+                  activated: _activated,
+                  pending: _pending),
               const SizedBox(height: Gap.lg),
 
               // The safeguard explanation — always visible.
@@ -205,6 +225,7 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
                         color: scheme.onSurfaceVariant)),
                 const SizedBox(height: Gap.md),
                 FilledButton.tonalIcon(
+                  key: const Key('nominee-revoke'),
                   onPressed: _busy ? null : () => _revoke(tr),
                   icon: const Icon(Icons.lock_outline_rounded),
                   label: Text(tr.nomineeRevokeAccess),
@@ -219,13 +240,27 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
                       backgroundColor: scheme.error),
+                  key: const Key('nominee-cancel-release'),
                   onPressed: _busy ? null : () => _cancelRelease(tr),
                   icon: const Icon(Icons.cancel_rounded),
                   label: Text(tr.nomineeCancelRelease),
                 ),
                 const SizedBox(height: Gap.sm),
+                if (_graceLeft > 0) ...[
+                  Text(
+                      tr.nomineeGraceLeft(_bnAware(context, _graceLeft ~/ 3600),
+                          _bnAware(context, (_graceLeft % 3600) ~/ 60)),
+                      key: const Key('nominee-grace-left'),
+                      style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.4,
+                          fontWeight: FontWeight.w600,
+                          color: scheme.onSurface)),
+                  const SizedBox(height: Gap.sm),
+                ],
                 OutlinedButton.icon(
-                  onPressed: _busy ? null : () => _openAccess(tr),
+                  key: const Key('nominee-open-now'),
+                  onPressed: _busy || _graceLeft > 0 ? null : () => _openAccess(tr),
                   icon: const Icon(Icons.lock_open_rounded),
                   label: Text(tr.nomineeOpenNowAfterWindow),
                 ),
@@ -237,6 +272,7 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
                         color: scheme.onSurfaceVariant)),
                 const SizedBox(height: Gap.md),
                 FilledButton.icon(
+                  key: const Key('nominee-request-release'),
                   onPressed: _busy ? null : () => _requestRelease(tr),
                   icon: const Icon(Icons.schedule_send_rounded),
                   label: Text(tr.nomineeRequestRelease),
@@ -252,7 +288,7 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
 
 class _StatusCard extends StatelessWidget {
   final bool activated, pending;
-  const _StatusCard({required this.activated, required this.pending});
+  const _StatusCard({super.key, required this.activated, required this.pending});
   @override
   Widget build(BuildContext context) {
     final tr = AppLocalizations.of(context);

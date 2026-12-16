@@ -644,7 +644,8 @@ class NomineeSerializer(serializers.ModelSerializer):
 
     def get_grace_remaining_seconds(self, obj):
         from .logic import nominee as nlogic
-        return nlogic.grace_remaining_seconds(_nominee_row(obj))
+        from django.utils import timezone as _tz
+        return nlogic.grace_remaining_seconds(_nominee_row(obj), now=_tz.now())
 
 
 # e2e-27-34: the Job Hunter tracker stages (core.logic.job_hunter) — the
