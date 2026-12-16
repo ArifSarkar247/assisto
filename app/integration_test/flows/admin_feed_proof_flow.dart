@@ -101,9 +101,13 @@ class _Web {
       if (form != null) {
         rq.headers.contentType =
             ContentType('application', 'x-www-form-urlencoded', charset: 'utf-8');
-        rq.write(form
+        // a fixed length, never chunked: Django's runserver drops a chunked
+        // body (the CSRF token never arrived -> 403 on run 49723499720)
+        final bytes = utf8.encode(form
             .map((e) => '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}')
             .join('&'));
+        rq.contentLength = bytes.length;
+        rq.add(bytes);
       }
       final rs = await rq.close().timeout(const Duration(seconds: 30));
       for (final sc in rs.headers['set-cookie'] ?? const <String>[]) {
@@ -161,33 +165,31 @@ Future<_Web> _owner(RFlow f) async {
     if (st == 200) return cached;
   }
   final w = _Web();
-  await f.net(() async {
+  // runAsync swallows throws: the login returns its error text instead
+  final String? err = await f.net(() async {
     var (st, page, loc) = await w.go('GET', '/owner/login?lang=bn');
-    if (st != 200) throw TestFailure('owner login page: HTTP $st');
+    if (st != 200) return 'owner login page: HTTP $st';
     (st, page, loc) = await w.post('/owner/login', page, [
       const MapEntry('lang', 'bn'),
       const MapEntry('phone', _ownerPhone),
       const MapEntry('password', Seed.password),
     ]);
-    if (st != 302 || loc != '/owner/2fa') throw TestFailure('password step: HTTP $st -> $loc');
+    if (st != 302 || loc != '/owner/2fa') return 'password step: HTTP $st -> $loc';
     var last = -1;
     for (var attempt = 0; attempt < 3; attempt++) {
       final (s2, mfa, _) = await w.go('GET', '/owner/2fa?lang=bn');
-      if (s2 != 200) throw TestFailure('2FA page: HTTP $s2');
+      if (s2 != 200) return '2FA page: HTTP $s2';
       final now = (w.serverNow ?? DateTime.now()).millisecondsSinceEpoch ~/ 1000;
       var counter = now ~/ 30;
       if (counter <= last) counter = last + 1;
-      if (counter > now ~/ 30 + 1) {
-        await Future<void>.delayed(const Duration(seconds: 31));
-        continue;
-      }
       last = counter;
       final (s3, _, l3) = await w.post('/owner/2fa', mfa, [MapEntry('code', _totp(counter))]);
-      if (s3 == 302 && l3 == '/owner/') return;
+      if (s3 == 302 && l3 == '/owner/') return null;
       await Future<void>.delayed(const Duration(seconds: 31));
     }
-    throw TestFailure('the owner 2FA code was refused 3 times');
+    return 'the owner 2FA code was refused 3 times';
   });
+  if (err != null) throw TestFailure(err);
   _ownerWeb = w;
   return w;
 }
@@ -199,16 +201,22 @@ Future<String> _page(RFlow f, _Web w, String path) async {
 }
 
 // ------------------------------------------------------------- the app side
-Future<String> _loginToken(RFlow f, String phone) => f.net(() async {
-      final c = ApiClient();
-      final keep = AppConfig.deviceId;
-      AppConfig.deviceId = 'af-harness-$phone';
-      try {
-        return (await c.login(identifier: phone, password: Seed.password)).token;
-      } finally {
-        AppConfig.deviceId = keep;
-      }
-    });
+Future<String> _loginToken(RFlow f, String phone) async {
+  final String tok = await f.net(() async {
+    final c = ApiClient();
+    final keep = AppConfig.deviceId;
+    AppConfig.deviceId = 'af-harness-$phone';
+    try {
+      return (await c.login(identifier: phone, password: Seed.password)).token;
+    } catch (_) {
+      return '';
+    } finally {
+      AppConfig.deviceId = keep;
+    }
+  });
+  if (tok.isEmpty) throw TestFailure('sign-in as $phone failed');
+  return tok;
+}
 
 /// (status, json) of a raw API call — never throws on 4xx.
 Future<(int, Map<String, dynamic>)> _raw(RFlow f, String method, String path,
@@ -221,7 +229,9 @@ Future<(int, Map<String, dynamic>)> _raw(RFlow f, String method, String path,
       rq.headers.set('Accept-Language', 'bn');
       if (body != null) {
         rq.headers.contentType = ContentType.json;
-        rq.write(jsonEncode(body));
+        final bytes = utf8.encode(jsonEncode(body));
+        rq.contentLength = bytes.length; // never chunked (runserver)
+        rq.add(bytes);
       }
       final rs = await rq.close().timeout(const Duration(seconds: 30));
       final txt = await rs.transform(utf8.decoder).join();
