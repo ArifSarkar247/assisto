@@ -254,13 +254,25 @@ Future<void> _submit(RFlow f) async {
 
 /// The export screen's summary box (first text field), scrolled back into
 /// view like a finger (the lazy list drops it once the page is scrolled down).
-Future<Finder> _summaryField(RFlow f) async {
-  final all = find.descendant(of: find.byType(CvExportScreen), matching: find.byType(TextField));
+Future<void> _upTo(RFlow f, Finder all, String what) async {
   for (var i = 0; i < 20 && all.evaluate().isEmpty; i++) {
     await f.tester.drag(find.byType(ListView).last, const Offset(0, 400), warnIfMissed: false);
     await f.tester.pump(const Duration(milliseconds: 350));
   }
-  await f.waitFor(all, seconds: 2, what: 'summary');
+  await f.waitFor(all, seconds: 2, what: what);
+  await f.tester.ensureVisible(all.first);
+  await f.pumpFor(const Duration(milliseconds: 400));
+}
+
+Future<void> _langChip(RFlow f, String label) async {
+  final c = find.widgetWithText(ChoiceChip, label);
+  await _upTo(f, c, 'language chip $label');
+  await f.tap(c, settleSeconds: 1);
+}
+
+Future<Finder> _summaryField(RFlow f) async {
+  final all = find.descendant(of: find.byType(CvExportScreen), matching: find.byType(TextField));
+  await _upTo(f, all, 'summary');
   await f.tester.ensureVisible(all.first);
   await f.pumpFor(const Duration(milliseconds: 400));
   return all.first;
@@ -469,7 +481,7 @@ void registerCvMockProofFlows() {
         if (after != before - 1) throw TestFailure('polish charged ${before - after}, expected 1');
       });
       await f.step('English PDF -> a real PDF file to the share sheet', () async {
-        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangEn), settleSeconds: 1);
+        await _langChip(f, _bn.crrLangEn);
         final dl = find.text(_bn.crrPdfDownload);
         await f.scrollToBuilt(dl, what: 'PDF download');
         await f.tap(dl, settleSeconds: 5);
@@ -483,7 +495,7 @@ void registerCvMockProofFlows() {
         }
       });
       await f.step('Bangla print page -> the browser gets a signed link with the Bangla CV', () async {
-        await f.tap(find.widgetWithText(ChoiceChip, _bn.crrLangBn), settleSeconds: 1);
+        await _langChip(f, _bn.crrLangBn);
         final pr = find.text(_bn.crrPrintPage);
         await f.scrollToBuilt(pr, what: 'print page');
         await f.tap(pr, settleSeconds: 4);
