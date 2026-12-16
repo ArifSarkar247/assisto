@@ -718,9 +718,11 @@ class _ResultCardState extends State<_ResultCard> {
   bool? _undone; // rows-16-20: null = not tried, true = undone, false = failed
   bool _retried = false;
 
+  static bool _isUndo(VaButton b) => b.undo || b.icon == Icons.undo_rounded;
+
   Future<void> _tap(int i) async {
     final b = widget.outcome.buttons[i];
-    if (!b.undo) {
+    if (!_isUndo(b)) {
       await b.onTap();
       return;
     }
@@ -803,8 +805,8 @@ class _ResultCardState extends State<_ResultCard> {
                 child: Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
                 for (var i = 0; i < o.buttons.length; i++)
                   TextButton.icon(
-                    key: o.buttons[i].undo ? const ValueKey('va_undo') : null,
-                    onPressed: _used.contains(i) || (o.buttons[i].undo && _undone == true)
+                    key: _isUndo(o.buttons[i]) ? const ValueKey('va_undo') : null,
+                    onPressed: _used.contains(i) || (_isUndo(o.buttons[i]) && _undone == true)
                         ? null
                         : () => _tap(i),
                     icon: Icon(o.buttons[i].icon, size: 18),

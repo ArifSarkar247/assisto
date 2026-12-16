@@ -88,7 +88,8 @@ Future<int> _runs(RFlow f, ApiClient api) async =>
     ((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List).length;
 
 /// Open the agent, type [goal], check the cost (estimate card), Run.
-Future<void> _goal(RFlow f, String goal, String shot, {bool open = true}) async {
+Future<void> _goal(RFlow f, String goal, String shot,
+    {bool open = true, void Function()? onEstimate}) async {
   if (open) {
     await f.openRoute('agent_core', settleSeconds: 4);
   } else {
@@ -109,6 +110,7 @@ Future<void> _goal(RFlow f, String goal, String shot, {bool open = true}) async 
   await f.waitFor(find.byKey(const ValueKey('ac_estimate')), seconds: 20,
       what: 'cost estimate card (before anything runs)');
   await f.shot('$shot-estimate');
+  onEstimate?.call();
   final run = find.byKey(const ValueKey('ac_run'));
   await f.scrollToBuilt(run, what: 'Run button');
   await f.tap(run, settleSeconds: 4);
@@ -284,8 +286,10 @@ void registerAgentCoreFlows() {
         await f.openRoute('agent_core', settleSeconds: 4);
         await f.waitFor(find.text(_bn.acTitle), seconds: 20, what: 'Bangla title');
         _noLayoutError(f, 'agent compose');
-        await _goal(f, 'মনে করিয়ে দাও "$title"', 'ag4', open: false);
-        f.expectVisible(find.text(_bn.acEstimateTitle), 'Bangla cost card title (seen before Run)');
+        await _goal(f, 'মনে করিয়ে দাও "$title"', 'ag4', open: false, onEstimate: () {
+          f.expectVisible(find.text(_bn.acEstimateTitle), 'Bangla cost card title (before Run)');
+          _noLayoutError(f, 'cost card');
+        });
         await f.waitFor(find.byKey(const ValueKey('ac_answer')), seconds: 40, what: 'the answer');
         _noLayoutError(f, 'agent answer');
         final a = _answer(f);
@@ -330,8 +334,7 @@ void registerAgentCoreFlows() {
     } finally {
       f.tester.platformDispatcher.clearTextScaleFactorTestValue();
       await f.backToHome();
-      await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
-      await f.pumpFor(const Duration(seconds: 2));
+      await _english(f);
     }
   }, timeout: const Duration(minutes: 5));
 
@@ -339,6 +342,7 @@ void registerAgentCoreFlows() {
       'The other account cannot approve A\'s card; Cancel the waiting task -> a late approve does nothing (note kept)',
       (f) async {
     await f.home();
+    await _english(f);
     final api = _apiA(f);
     final title = 'Locker code $_tag';
     await f.net(() => api.createItem('notes', {'title': title, 'body': 'e2e'}));
@@ -356,12 +360,15 @@ void registerAgentCoreFlows() {
     });
     await f.step('the OTHER account approves it through the API -> refused, note kept', () async {
       final apiB = await f.h.backend(userB: true);
-      int? status;
-      try {
-        await f.net(() => apiB.postJson('/agent-core/approvals/$apId', {'decision': 'approve'}));
-      } on ApiException catch (e) {
-        status = e.status;
-      }
+      // the error is caught INSIDE the runAsync (it swallows a throw -> null)
+      final status = await f.net(() async {
+        try {
+          await apiB.postJson('/agent-core/approvals/$apId', {'decision': 'approve'});
+          return 200;
+        } on ApiException catch (e) {
+          return e.status ?? -1;
+        }
+      });
       if (status != 403 && status != 404) throw TestFailure('B approving A\'s card: $status');
       if (!await f.net(exists)) throw TestFailure('the note was deleted by the other account');
       f.note('the other account got HTTP $status');
@@ -391,3 +398,11 @@ void _noLayoutError(RFlow f, String where) {
 
 Future<int> _balance(RFlow f, ApiClient api) async =>
     ((await f.net(() => api.getJson('/credits/state')))['balance'] as num).toInt();
+
+/// English again, on the phone AND the server profile (a later /me refresh
+/// must not bring Bangla back — va5 run 49741012024 opened in Bangla).
+Future<void> _english(RFlow f) async {
+  f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+  await f.net(() => f.app.setLocale(const Locale('en')));
+  await f.pumpFor(const Duration(seconds: 2));
+}

@@ -387,8 +387,7 @@ void registerVoiceActionFlows() {
         } finally {
           f.tester.platformDispatcher.clearTextScaleFactorTestValue();
           await f.backToHome();
-          await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
-          await f.pumpFor(const Duration(seconds: 2));
+          await _english(f);
         }
       });
       await f.step('contacts refused -> reason step + Android ask -> honest line, nothing dialled', () async {
@@ -431,6 +430,7 @@ void registerVoiceActionFlows() {
       'Voice reminder on the server -> Undo -> "Undone", gone from the server; offline -> honest line + Try again -> card',
       (f) async {
     await f.home();
+    await _english(f);
     final phone = _Phone(f.tester)..install();
     final api = await f.h.backend();
     final title = 'water plants $_word';
@@ -477,4 +477,12 @@ void registerVoiceActionFlows() {
       phone.remove();
     }
   }, timeout: const Duration(minutes: 5));
+}
+
+/// English again, on the phone AND the server profile (a later /me refresh
+/// must not bring Bangla back — va5 run 49741012024 opened in Bangla).
+Future<void> _english(RFlow f) async {
+  f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+  await f.net(() => f.app.setLocale(const Locale('en')));
+  await f.pumpFor(const Duration(seconds: 2));
 }
