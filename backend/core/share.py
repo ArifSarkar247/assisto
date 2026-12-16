@@ -581,6 +581,7 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
            "disclaimer": _disclaimer(d, lang), "actions": [], "form": None,
            "decided": None, "status_text": None, "hidden": False,
            "fallback_text": "", "state_url": None,
+           "act_url": _api("cards/%d/act" % card.id) if card.id else None,
            "created_at": card.created_at.isoformat() if card.created_at else None}
     lv = d.get("levels") or {}
     if card.image:
@@ -827,7 +828,7 @@ def post_card(card, c=None, pin=False):
     msg = CircleMessage.objects.create(
         member=None, sender=bot, group=g, recipient_ids=ids, content_type="card",
         ciphertext=first["ciphertext"], nonce=first["nonce"], sender_key_id=kid,
-        scheme=SCHEME, per_recipient=per, client_msg_id="share-%d" % card.id)
+        scheme=SCHEME, per_recipient=per, client_msg_id=("share-%d-%d" % (card.id, int(time.time() * 1000)))[:64])
     card.message = msg
     card.save(update_fields=["message"])
     if pin:
@@ -1257,9 +1258,15 @@ def buy(user, product, idem, lang="bn"):
                  "balance": int(res.get("balance") or 0)}
 
 
-def _push(user, kind, tb, te, bb, be):
+def _push(user, kind, tb, te, bb, be, group=None):
+    """route share_vip opens My Circle; group_id / chat_id name the chat to
+    open (the VIP group for reminders, the Market Analysis group — where
+    the VIP card is — once VIP ended)."""
     from . import push
-    return push.safe_push(user, kind, tb, te, bb, be, data={"route": "share_vip"})
+    data = {"route": "share_vip"}
+    if group is not None:
+        data.update({"chat_kind": "group", "chat_id": group.id, "group_id": group.id})
+    return push.safe_push(user, kind, tb, te, bb, be, data=data)
 
 
 def vip_sweep(now=None, c=None):
@@ -1276,7 +1283,7 @@ def vip_sweep(now=None, c=None):
             if r.reminded_1d_for != r.expires_at:
                 _push(r.user, "share_vip_reminder", "VIP কাল শেষ হবে", "VIP ends tomorrow",
                       "Assisto Share VIP চালু রাখতে আজই বাড়ান।",
-                      "Extend today to keep Assisto Share VIP.")
+                      "Extend today to keep Assisto Share VIP.", group=group_for("vip", c))
                 r.reminded_1d_for = r.expires_at
                 if r.reminded_3d_for != r.expires_at:
                     r.reminded_3d_for = r.expires_at
@@ -1285,7 +1292,8 @@ def vip_sweep(now=None, c=None):
         elif r.reminded_3d_for != r.expires_at:
             _push(r.user, "share_vip_reminder", "VIP ৩ দিনে শেষ হবে", "VIP ends in 3 days",
                   "Assisto Share VIP বাড়াতে Market Analysis গ্রুপের VIP কার্ডে চাপুন।",
-                  "Tap the VIP card in the Market Analysis group to extend.")
+                  "Tap the VIP card in the Market Analysis group to extend.",
+                  group=group_for("vip", c))
             r.reminded_3d_for = r.expires_at
             r.save(update_fields=["reminded_3d_for"])
             out["r3"] += 1
@@ -1296,7 +1304,8 @@ def vip_sweep(now=None, c=None):
             leave_group(c.vip_group, r.user_id)
         _push(r.user, "share_vip_ended", "VIP শেষ হয়েছে", "VIP ended",
               "আপনাকে VIP গ্রুপ থেকে সরানো হয়েছে। আবার কিনলে সাথে সাথে ফিরে আসবেন।",
-              "You were removed from the VIP group. Buy again to come back at once.")
+              "You were removed from the VIP group. Buy again to come back at once.",
+              group=group_for("public", c))
         r.removed_for = r.expires_at
         r.save(update_fields=["removed_for"])
         out["removed"] += 1
@@ -1325,11 +1334,99 @@ def tick(now=None):
     c = cfg()
     out.update(vip_sweep(now, c))
     try:
+        out["offer"] = 1 if refresh_offer(c, now) is not None else 0
+    except Exception as e:  # noqa: BLE001
+        log.warning("share: offer refresh failed %s", type(e).__name__)
+        out["offer"] = 0
+    try:
         out["resealed"] = reseal_new_members(c, now)
     except Exception as e:  # noqa: BLE001
         log.warning("share: reseal failed %s", type(e).__name__)
         out["resealed"] = 0
     return out
+
+
+# ------------------------------------------------------------- hiding
+def hidden_circle_group_ids(user, c=None):
+    """While the switch is OFF the Share groups are left out of the group
+    lists — except for that group's own admins (owner, team, admins he
+    added), so the owner can still prepare and test. Never raises."""
+    try:
+        c = c or cfg()
+        if c.enabled:
+            return set()
+        out = set()
+        for ch in CHANNELS:
+            g = group_for(ch, c)
+            if g is not None and not is_group_admin(g, user):
+                out.add(g.id)
+        return out
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def hidden_community_group_ids(user, c=None):
+    try:
+        c = c or cfg()
+        if c.enabled:
+            return set()
+        hid = hidden_circle_group_ids(user, c)
+        return {cg.id for cg in (c.public_group, c.vip_group, c.admin_group)
+                if cg is not None and cg.circle_group_id in hid}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def hidden_community_ids(user, c=None):
+    """Share communities whose every group is hidden for this user."""
+    try:
+        c = c or cfg()
+        if c.enabled:
+            return set()
+        hid = hidden_community_group_ids(user, c)
+        out = set()
+        for com in (c.community, c.admin_community):
+            if com is None:
+                continue
+            ids = set(com.groups.values_list("id", flat=True))
+            if ids and ids <= hid:
+                out.add(com.id)
+        return out
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+OFFER_KEEP_WITHIN = 15        # messages: the pinned card stays on the first page
+OFFER_MIN_GAP = timedelta(hours=6)
+
+
+def refresh_offer(c=None, now=None, force=False):
+    """Keep the pinned VIP card inside the first page of the Market Analysis
+    chat: when more than OFFER_KEEP_WITHIN newer messages pushed it down
+    (and its copy is older than OFFER_MIN_GAP), the bot posts the SAME card
+    (same id, same state_url) again, pins the new copy and deletes the old
+    copy. Returns the new message or None."""
+    from .models import CircleGroup, CircleMessage
+    c = c or cfg()
+    oc = c.offer_card
+    if not c.enabled or oc is None or oc.message_id is None or not bot_secret():
+        return None
+    now = now or timezone.now()
+    old = oc.message
+    if not force:
+        if now - old.created_at < OFFER_MIN_GAP:
+            return None
+        newer = CircleMessage.objects.filter(group_id=old.group_id, id__gt=old.id).count()
+        if newer <= OFFER_KEEP_WITHIN:
+            return None
+    msg = post_card(oc, c, pin=True)
+    if msg is None:
+        return None
+    g = CircleGroup.objects.get(pk=old.group_id)
+    g.pinned_ids = [p for p in (g.pinned_ids or []) if p != old.id]
+    g.save(update_fields=["pinned_ids"])
+    CircleMessage.objects.filter(pk=old.pk).delete()
+    return msg
 
 
 # ------------------------------------------------------------------ home

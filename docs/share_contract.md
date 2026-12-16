@@ -108,6 +108,8 @@ Rules for the app:
   "hidden": false,
   "fallback_text": "GP Buy setup · entry 312.5 · stop 300 · target 340\nNot investment advice.",
   "state_url": "/api/v1/share/cards/123",   // null = static card, never refetch
+  "act_url": "/api/v1/share/cards/123/act", // on EVERY card; POST actions here
+                                            // (older builds derive <state_url>/act, same URL)
   "created_at": "2026-12-16T09:30:00+00:00"
 }
 ```
@@ -224,6 +226,15 @@ The pinned card in the Public group is `kind: "vip_offer"` with one action:
          "confirm_bn": "৫০০ ক্রেডিট দিয়ে ৩০ দিনের VIP কিনবেন?",
          "confirm_en": "Buy 30 days of VIP for 500 credits?"}}
 ```
+**Keeping it visible (server-side, no app change):** the vip_offer card is a
+pinned message, and the app only shows what is in the loaded message page.
+So the server keeps it on the first page: when more than 15 newer messages
+have pushed it down (and its copy is at least 6 hours old), the bot posts
+the SAME card again (same `card_id`, same `state_url` / `act_url`), pins
+the new copy and deletes the old copy (`manage.py share_tick`, each minute).
+A member who joins later gets the current copy re-sealed to their key at
+once. The group's `pinned_ids` always holds the current copy.
+
 Its fresh state (GET card) is per viewer: an active VIP sees "VIP until …" and
 the button becomes "Extend" (`label_*` changes; same action). Switch OFF →
 `hidden: true`.
@@ -243,7 +254,10 @@ The same `idem` sent twice charges once (returns the first result).
 
 Pushes: `share_vip_reminder` (3 days and 1 day before expiry) and
 `share_vip_ended` (removed from the VIP group) with `data: {"route":
-"share_vip"}` → open the VIP screen / the public group's pinned card.
+"share_vip", "chat_kind": "group", "chat_id": <circle_group_id>,
+"group_id": <circle_group_id>}` — the VIP group for reminders, the Market
+Analysis group (where the VIP card is) once VIP ended. The app opens My
+Circle (and that group chat when it can).
 
 ---------------------------------------------------------------------------
 ## 7. Owner switch
@@ -255,7 +269,11 @@ logs and dedupes; nothing is posted to groups; `share/home.enabled` and
 `share/vip.enabled` are false; the vip_offer card is `hidden: true`;
 `share/vip/buy` → 503 `off`; `share/join` → 503 `off`;
 `share/cards/<id>/act` still works for admin cards (decisions are stored and
-held "pending delivery").
+held "pending delivery"). The bot posts NOTHING while OFF. The Share
+groups are also left out of `GET circle/groups`, `GET communities` and
+`GET community/<id>/groups` while OFF — except for each group's own admins
+(the owner, the team profile, admins he added), so the owner can still open
+them to prepare and test.
 
 A snapshot inside an E2E message may itself say `hidden: true` (posted while
 OFF): when `state_url` is set the app renders nothing until the fresh state

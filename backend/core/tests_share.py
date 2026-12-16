@@ -127,7 +127,7 @@ class ReceiverTests(ShareBase):
         self.assertEqual((ev.event, ev.ref, ev.channel, ev.state),
                          ("new_signal", "GP:2026-12-16", "vip", "done"))
         msgs = CircleMessage.objects.filter(content_type="card").exclude(
-            client_msg_id="share-%d" % self.c.offer_card_id)
+            client_msg_id__startswith="share-%d-" % self.c.offer_card_id)
         self.assertEqual([m.group_id for m in msgs], [self.vip_g.id])
         body = self.open_card(msgs[0], vip)
         self.assertEqual(body["type"], "card")
@@ -466,3 +466,57 @@ class SetupTests(ShareBase):
             self.assertTrue(g.announcements_only)
         self.assertEqual(self.c.bot_user.name, SH.BOT_NAME)
         self.assertFalse(self.c.bot_user.has_usable_password())
+
+
+class AppAskTests(ShareBase):
+    """Lead 16 Dec (app helper's asks): lists hide Share groups while OFF,
+    the pinned VIP card stays on the first page, act_url, push group id."""
+
+    def test_lists_hide_share_groups_while_off_except_admins(self):
+        ids = lambda u: {g["id"] for g in self.api(u).get("/api/v1/circle/groups")  # noqa: E731
+                         .json()["results"]}
+        self.assertIn(self.pub_g.id, ids(self.member))
+        self.c.enabled = False
+        self.c.save()
+        self.assertNotIn(self.pub_g.id, ids(self.member))
+        self.assertTrue({self.pub_g.id, self.vip_g.id, self.adm_g.id} <= ids(self.owner))
+        coms = {c["id"] for c in self.api(self.member).get("/api/v1/communities")
+                .json()["results"]}
+        self.assertNotIn(self.c.community_id, coms)
+        r = self.api(self.member).get("/api/v1/community/%d/groups" % self.c.community_id)
+        if r.status_code == 200:
+            flat = json.dumps(r.json())
+            self.assertNotIn("Assisto Share Market Analysis", flat)
+
+    def test_offer_card_kept_on_first_page(self):
+        SH.reseal_new_members(self.c)
+        self.c.refresh_from_db()
+        old = self.c.offer_card.message
+        for i in range(SH.OFFER_KEEP_WITHIN + 1):
+            self.hook("public", _signal("public", code="C%d" % i))
+        later = timezone.now() + timedelta(hours=7)
+        msg = SH.refresh_offer(self.c, now=later)
+        self.assertIsNotNone(msg)
+        self.assertFalse(CircleMessage.objects.filter(pk=old.pk).exists())
+        self.pub_g.refresh_from_db()
+        self.assertIn(msg.id, self.pub_g.pinned_ids)
+        self.assertNotIn(old.id, self.pub_g.pinned_ids)
+        self.assertEqual(self.open_card(msg, self.member)["card_id"], self.c.offer_card_id)
+        self.assertIsNone(SH.refresh_offer(self.c, now=later))   # not again at once
+
+    def test_act_url_on_every_card(self):
+        self.hook("public", _signal("public"))
+        card = ShareCard.objects.get(kind="signal")
+        d = SH.card_dict(card, self.member, "en")
+        self.assertEqual(d["act_url"], "/api/v1/share/cards/%d/act" % card.id)
+
+    def test_vip_pushes_carry_group(self):
+        SH.extend(self.member, 2)
+        got = []
+        with mock.patch("core.push.safe_push",
+                        side_effect=lambda *a, **k: got.append(k["data"])):
+            SH.vip_sweep()
+            SH.vip_sweep(timezone.now() + timedelta(days=3))
+        self.assertEqual(got[0], {"route": "share_vip", "chat_kind": "group",
+                                  "chat_id": self.vip_g.id, "group_id": self.vip_g.id})
+        self.assertEqual(got[-1]["group_id"], self.pub_g.id)

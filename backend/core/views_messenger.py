@@ -632,6 +632,10 @@ class CommunityGroupsListView(APIView):
         if my_role is None and not community.is_public:
             return _notfound()   # private: members only (join via link)
         groups = list(community.groups.all())
+        from . import share as _share   # share: OFF -> Share groups left out
+        _hide = _share.hidden_community_group_ids(request.user)
+        if _hide:
+            groups = [g for g in groups if g.id not in _hide]
         from .hidden_admins import hidden_ids
         counts = dict(CommunityMember.objects.filter(
             community=community, status="active").exclude(
