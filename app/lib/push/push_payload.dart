@@ -209,6 +209,9 @@ class PushRouting {
     'circle/chat': 'messages',
     'circle/group': 'messages',
     'circle/requests': 'messages', // mr1
+    // assisto-share: VIP reminder / ended pushes open My Circle (the Share
+    // groups + the pinned VIP card live there)
+    'share_vip': 'messages',
     'circle/call': 'circle_calls',
     'circle/calls': 'circle_calls',
     'reminders': 'reminders',

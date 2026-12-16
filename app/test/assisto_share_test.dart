@@ -13,6 +13,7 @@ import 'package:assisto/assisto_share/share_card_view.dart';
 import 'package:assisto/assisto_share/share_join_banner.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/p3/assisto_card.dart' show cardFallback;
+import 'package:assisto/push/push_payload.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -144,6 +145,11 @@ void main() {
       expect(checkLevels('buy_levels', null, 300, 340), LevelProblem.missing);
     });
 
+    test('VIP reminder / ended pushes open My Circle', () {
+      expect(PushRouting.targetFor(PushPayload({'kind': 'share_vip_reminder', 'route': 'share_vip'}))
+          ?.chatNavRoute, 'messages');
+    });
+
     test('state url -> api path', () {
       expect(shareApiPath('https://api.lifeassisto.com/api/v1/share/cards/1'), '/share/cards/1');
       expect(shareApiPath('/api/v1/share/vip/buy'), '/share/vip/buy');
@@ -220,6 +226,20 @@ void main() {
     testWidgets('missing disclaimer -> the app default is shown', (tester) async {
       await tester.pumpWidget(app(ShareCardView(card: card({'kind': 'notice', 'title': 'T'}), api: FakeShareApi())));
       expect(find.textContaining('Not investment advice'), findsOneWidget);
+    });
+
+    testWidgets('hidden snapshot shows once the fresh state says hidden: false', (tester) async {
+      final api = FakeShareApi();
+      api.states['/share/cards/3'] = const ShareResult(200, {
+        'ok': true,
+        'card': {'kind': 'vip_offer', 'title': 'Now on', 'hidden': false}
+      });
+      await tester.pumpWidget(app(ShareCardView(
+          card: card({'kind': 'vip_offer', 'title': 'Now on', 'hidden': true, 'state_url': '/api/v1/share/cards/3'}),
+          api: api)));
+      expect(find.text('Now on'), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.text('Now on'), findsOneWidget);
     });
 
     testWidgets('hidden card draws nothing', (tester) async {
