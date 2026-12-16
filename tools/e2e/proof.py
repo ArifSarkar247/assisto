@@ -90,6 +90,13 @@ BOARD = {
     "cv3_offline_save_bn200": [28],
     "mi1_role_answers_ai_feedback_bn": [29], "mi2_cut_not_charged_history": [29],
     "mi3_offline_retry_bn200": [29],
+    # e2e-23-24: marketing engine + Assisto Market (e2e.yml group=start+mktmarket)
+    "mk1_questionnaire_plan_real_prices_bn": [23], "mk2_polish_guard_refund_once": [23],
+    "mk3_share_schedule_stats_bn": [23], "mk4_followup_optout_charged_once": [23],
+    "mk5_offline_bn200": [23],
+    "mm1_need_bn_digits_seller_blind": [24], "mm2_group_target_bulk_accept_cod": [24],
+    "mm3_cod_status_rate_cancel_report": [24], "mm4_seller_bid_bn_digits_delivered": [24],
+    "mm5_offline_bn200": [24],
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
     "gc3_three_way": [3, 2], "18wg_core": [3, 2],
@@ -181,6 +188,10 @@ def expected():
         # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
         files = ["app/integration_test/flows/cv_mock_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:cv|mi)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "mktmarket" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-23-24: marketing engine + Assisto Market (e2e.yml group=start+mktmarket)
+        files = ["app/integration_test/flows/mkt_market_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:mk|mm)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

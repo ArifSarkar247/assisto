@@ -231,6 +231,32 @@ def numbers_ok(original, rewritten):
     return numbers_in(rewritten) <= numbers_in(original)
 
 
+# e2e-23-24: offers the AI may never ADD (a discount, free delivery, a gift, a
+# combo, cashback, "buy 1 get 1") — even without a number. Each group is one
+# offer kind in both scripts; it is allowed only when the owner's own text
+# already had that kind.
+OFFER_WORDS = (
+    ("discount", re.compile("ছা\u09dc|ছা\u09a1\u09bc|ডিসকাউন্ট|discount|%|শতাংশ|percent|"
+                            r"\boff\s+(?:on|all)\b", re.I)),
+    ("free", re.compile(r"ফ্রি|ফ্রী|বিনামূল্যে|বিনা\s*মূল্যে|\bfree\s+(?:delivery|shipping|gift|sample|home)"
+                        r"|\bfor\s+free\b", re.I)),
+    ("gift", re.compile(r"উপহার|গিফট|gift", re.I)),
+    ("combo", re.compile(r"কম্বো|combo|bundle|১টা কিনলে|একটা কিনলে|buy\s*1|bogo", re.I)),
+    ("cashback", re.compile(r"ক্যাশব্যাক|cash\s*back", re.I)),
+)
+
+
+def offers_in(text):
+    t = text or ""
+    return {k for k, rx in OFFER_WORDS if rx.search(t)}
+
+
+def offers_added(original, rewritten):
+    """AI polish guard: offer kinds the rewrite ADDS that the owner's text
+    never had (sorted list; empty = fine)."""
+    return sorted(offers_in(rewritten) - offers_in(original))
+
+
 # ----------------------------------------------------------------- calendar
 # Fixed civic / commercial dates (exact every year).
 FIXED_DATES = (

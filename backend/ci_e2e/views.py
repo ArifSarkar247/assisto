@@ -29,7 +29,8 @@ from rest_framework.views import APIView
 from . import fakes
 
 JOBS = ("push_due_reminders", "carecall_tick", "journey_sweep",
-        "ezviz_poll_alarms", "cctv_connect_tick")  # camflows: the two CCTV cloud jobs
+        "ezviz_poll_alarms", "cctv_connect_tick",  # camflows: the two CCTV cloud jobs
+        "retention_run")  # e2e-23-24: marketing follow-ups (STOP / opt-out honoured)
 _TICK_LOCK = threading.Lock()
 
 

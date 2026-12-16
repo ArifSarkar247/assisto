@@ -263,7 +263,35 @@ def fake_career(prompt):
     return text, cut
 
 
+# e2e-23-24: the marketing engine's AI polish (core.mktengine_service). The
+# real service runs (router, credits, the number + offer guards, refunds);
+# only these words are fake. "TRAP-CI" in the post makes the fake add a 20 %
+# discount (a new number), "TRAP2-CI" adds free delivery (an offer with no
+# number), "CUT-CI" is cut mid-word — all three must be refused + refunded.
+_MKT = "You are a marketing copy editor for a small shop in Bangladesh"
+
+
+def fake_mkt_polish(prompt):
+    m = re.search(r"<data>\n(.*)\n</data>", prompt or "", re.S)
+    raw = (m.group(1) if m else "").strip()
+    bn = "Bangla" in (prompt or "")
+    head = "চেনা দোকানের খবর (CI): " if bn else "From your local shop (CI): "
+    text, cut, trap = head + raw, False, ""
+    if "TRAP-CI" in raw:
+        text, trap = text + (" আজই ২০% ছাড়!" if bn else " 20% off today!"), "number"
+    elif "TRAP2-CI" in raw:
+        text, trap = text + (" সাথে ফ্রি ডেলিভারি!" if bn else " Free delivery too!"), "offer"
+    elif "CUT-CI" in raw:
+        text, cut = text[: max(12, len(text) // 2)], True
+    record("ai_mkt", what="polish", trap=trap, cut=cut, bn=bn)
+    return text, cut
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
+    if _MKT in (prompt or ""):
+        text, cut = fake_mkt_polish(prompt or "")
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
     if _POLISH in (prompt or "") or _COACH in (prompt or ""):
         text, cut = fake_career(prompt or "")
         itok = (len(system or "") + len(prompt or "")) // 4 + 1

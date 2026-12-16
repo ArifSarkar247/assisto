@@ -793,14 +793,22 @@ def ranked_for(need, lang):
     sellers = {s.user_id: s for s in m.MarketSeller.objects.filter(
         user_id__in=[b.seller_id for b in rows]).select_related("business")}
     data = []
+    pool = total_qty(need)
     for b in rows:
         s = sellers.get(b.seller_id)
         if s is None or (s.status != "approved" and b.status != "accepted"):
             continue
         name = (s.business.shop_name if s.business_id and s.business else "") or \
             (b.seller.name or "")
+        # e2e-23-24 (MONEY): rank + show the unit price the deal will REALLY
+        # use for this pool (the bulk tier once the group reaches it), and
+        # how many more units unlock it — accept_bid charges unit_for().
+        ps = pool_state(need, b)
         data.append({
-            "id": b.pk, "unit_price": b.unit_price, "delivery_hours": b.delivery_hours,
+            "id": b.pk, "unit_price": unit_for(b, pool), "single_price": b.unit_price,
+            "bulk_price": b.bulk_price, "bulk_min_qty": b.bulk_min_qty or 0,
+            "bulk_unlocked": ps["unlocked"], "bulk_needed": ps["needed"],
+            "delivery_hours": b.delivery_hours,
             "notes": b.notes, "status": b.status, "seller_name": name.strip()[:80],
             "seller_area": area_label(s.area, lang),
             "rating_avg": (s.rating_sum / s.rating_count) if s.rating_count else None,
@@ -1038,10 +1046,15 @@ def accept_bid(user, need_id, bid_id, now=None):
         group = len(parties) > 1
         for buyer, q in parties:
             total = unit * int(q)
+            # e2e-23-24 (PRIVACY): only the poster ACCEPTED (the sheet says the
+            # seller then sees their name and number). A group-buy joiner never
+            # did — their number is not copied to the seller; the deal chat is
+            # how they share it, if they choose.
+            phone = (buyer.phone or "")[:40] if buyer.pk == user.pk else ""
             order = m.Order.objects.create(
                 user=bid.seller, business=s.business,
                 customer_name=(buyer.name or "")[:120],
-                customer_phone=(buyer.phone or "")[:40],
+                customer_phone=phone,
                 items=[{"name": need.title[:120], "qty": int(q),
                         "price": float(Decimal(unit) / 100)}],
                 total=Decimal(total) / 100, status="new", payment="cod",
@@ -1111,6 +1124,10 @@ def deal_act(user, deal_id, action, rating=None):
                 return None, "not_open"
             d.status, d.delivered_at = "delivered", timezone.now()
             d.save(update_fields=["status", "delivered_at"])
+            # e2e-23-24: the seller's Business order follows the COD deal
+            if d.order_id:
+                m.Order.objects.filter(pk=d.order_id).exclude(
+                    status__in=("cancelled", "returned")).update(status="delivered")
         elif action == "cancel":
             if d.status != "confirmed":
                 return None, "not_open"
@@ -1118,7 +1135,9 @@ def deal_act(user, deal_id, action, rating=None):
             d.cancelled_by = "buyer" if user.pk == d.buyer_id else "seller"
             d.save(update_fields=["status", "cancelled_by"])
             if d.order_id:
-                m.Order.objects.filter(pk=d.order_id, status="new").update(status="cancelled")
+                # e2e-23-24: also when the seller already confirmed / packed it
+                m.Order.objects.filter(pk=d.order_id, status__in=("new", "confirmed", "packed")
+                                       ).update(status="cancelled")
         elif action == "rate":
             r = _int(rating)
             if user.pk != d.buyer_id or d.status != "delivered" or d.rating is not None:
@@ -1161,7 +1180,17 @@ def _report_target(user, kind, tid):
         return None, None
     if kind == "need":
         n = m.MarketNeed.objects.filter(pk=tid).first()
-        return (n, n.buyer_id) if n else (None, None)
+        if n is None:
+            return None, None
+        # e2e-23-24: only a need this person can SEE (3 reporters hide it —
+        # a stranger guessing ids must not be able to hide any need)
+        if n.buyer_id == user.pk or n.joins.filter(user=user).exists():
+            return n, n.buyer_id
+        s = seller_row(user)
+        if (s is not None and s.status == "approved" and n.category in (s.categories or [])) or \
+                (n.group_open and n.status == "open"):
+            return n, n.buyer_id
+        return None, None
     if kind == "bid":
         b = m.MarketBid.objects.select_related("need").filter(pk=tid).first()
         if b is None:
