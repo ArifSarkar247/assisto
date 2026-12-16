@@ -323,6 +323,8 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 3. **`GCP_TESTLAB_SA` secret** — আসল-ফোন প্রমাণ (Test Lab) ছাড়া বোর্ডের কোনো সারি ৮-এর ওপরে ওঠে না।
 4. **আসল AdMob বিজ্ঞাপন — প্রথম ৭২ ঘণ্টা পাহারা** (১৪ Dec থেকে): crash হার, AdMob নীতি-সতর্কতা, নিষিদ্ধ স্ক্রিনে বিজ্ঞাপন নেই।
 5. **আসল-ফোন পরীক্ষা:** চুরি-রোধ (দুই ফোন), নেট-ছাড়া SOS, Xiaomi/vivo লক-স্ক্রিনে কল রিং, CCTV রাতের ক্লিপ।
+6. **Assisto Share চালু করা** — রানবুক ১৩ ও STATUS-এর ৭টি ধাপ (key স্ক্রিপ্ট → `share_setup` আবার → VIP দাম → test event → সুইচ চালু)। সুইচ এখন বন্ধ।
+7. **সতর্কবার্তা আপনার কাছে পৌঁছানো** — `OWNER_ALERT_EMAIL` (আসল ইমেইল) ও `OPS_DEADMAN_URL` (healthchecks.io); §৭ দেখুন। এখন শুধু পুশ পৌঁছায়, আর পুরো সার্ভার বন্ধ হলে বাইরে থেকে কেউ জানায় না।
 
 **সার্ভারের সুইচ — এখন বন্ধ, মালিকের সিদ্ধান্ত (১৫ Dec):**
 - `MAP_TILE_URL` (env) সেট নেই → হারানো ফোন, গাড়ি ট্র্যাকিং, Safe Journey-র মানচিত্রে রাস্তা নেই, শুধু গ্রিড। টাইল সেবার key set-secret দিয়ে দিন।
@@ -418,3 +420,5 @@ cd ../app && flutter pub get && flutter gen-l10n && flutter analyze && flutter t
 6. ওয়েবসাইট APK সবসময় production-এর versionCode-এ থাকবে, নাকি closed testing-এর?
 7. `OPS_DEADMAN_URL` (Healthchecks.io) বসানো আছে কি? না থাকলে ops_watch নিজে বন্ধ হলে কেউ জানবে না (GitHub uptime শুধু API দেখে)।
 8. Claude ছাড়া integration/deploy কে করবেন — কোনো ডেভেলপার ঠিক করা আছে কি?
+9. Assisto Share: নতুন PDF (admin_review ইভেন্ট ও সিদ্ধান্ত পাঠানোর ঠিকানা) কবে আসবে? অনুমোদিত দুটি মকআপ ছবি `docs/`-এ রাখবেন কি?
+10. ব্র্যান্ডের রং: নীল→বেগুনি নাকি নতুন লোগোর নীল→সবুজ (কোডে এখন নীল→সবুজ)?
