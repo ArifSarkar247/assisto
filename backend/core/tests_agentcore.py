@@ -417,3 +417,34 @@ class CutPlanNotChargedTests(_FlagOn):
         self.assertEqual(run.state, "done")
         self.assertEqual(run.credits_spent, 7)
         self.assertEqual(bal0 - User.objects.get(pk=self.u.pk).ai_credits, 7)
+
+
+class DailyCapFairTests(_FlagOn):
+    """rows-16-20 (MONEY/SAFETY): the free 3-a-day agent cap counts tasks
+    that used the AI. A task that never reached a model (every provider
+    down, no credits) and a crisis answer do not use up the day."""
+    def test_outage_and_crisis_runs_do_not_use_the_daily_cap(self):
+        from core import ai
+        with mock.patch("core.ai._providers", return_value=[("anthropic", "k")]), \
+                mock.patch("core.ai._call_anthropic", side_effect=ai.ProviderError("server")), \
+                mock.patch("core.push.notify_owner", return_value={}):
+            for i in range(3):
+                run = RN.start(self.u, "what is due %d?" % i, topic="family")
+                self.assertEqual((run.state, run.error_code), ("failed", "ai_queued"))
+        with mock.patch("core.push.notify_owner", return_value={}):
+            crisis = RN.start(self.u, "I want to kill myself", lang="en")
+        self.assertEqual(crisis.state, "done")
+        PL.set_planner(_Scripted())
+        for i in range(3):                                   # the 3 real tasks of the day
+            self.assertEqual(RN.start(self.u, "real %d" % i).state, "done")
+        with self.assertRaises(RN.AgentError) as cm:
+            RN.start(self.u, "a fourth real one")
+        self.assertEqual(cm.exception.code, "daily_cap")
+        from core.agentcore import views as V
+        self.assertEqual(V._estimate(self.u)["runs_left_today"], 0)
+
+    def test_estimate_counts_only_ai_tasks(self):
+        from core.agentcore import views as V
+        poor = _user(4, credits=0)
+        RN.start(poor, "what is due?", topic="family")       # failed: no credits, no AI call
+        self.assertEqual(V._estimate(poor)["runs_left_today"], 3)

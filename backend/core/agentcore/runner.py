@@ -87,6 +87,19 @@ def limits_for(user):
     return LIMITS[best]
 
 
+def runs_today(user, now=None):
+    """Agent tasks that count against today's cap (rows-16-20): every open
+    task and every finished one that used the AI. A finished task that never
+    reached a model (all providers down, out of credits, a crisis answer,
+    "undo that", a no-AI business answer) cost nothing and does not use up
+    the free 3-a-day."""
+    from ..models import AgentRun
+    day0 = timezone.localtime(now or timezone.now()).replace(hour=0, minute=0, second=0,
+                                                             microsecond=0)
+    return (AgentRun.objects.filter(user=user, created_at__gte=day0)
+            .filter(Q(state__in=AgentRun.OPEN_STATES) | Q(llm_calls__gt=0)).count())
+
+
 def flag_on(user, play=False):
     try:
         from .. import feature_flags as FF
@@ -137,8 +150,7 @@ def start(user, text, topic="", channel="chat", client_id="", lang="bn", play=Fa
         if UN.is_undo(text):            # deterministic, 0 credits, before any cap
             return UN.undo_run(user, text, prev, channel, client_id, lang, lim, now)
     if channel != "eval":
-        day0 = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
-        if AgentRun.objects.filter(user=user, created_at__gte=day0).count() >= lim["runs_per_day"]:
+        if runs_today(user, now) >= lim["runs_per_day"]:
             raise AgentError("daily_cap", 429)
     if topic in TP.TOPICS:
         pair = [topic] + ([topic2] if topic2 in TP.TOPICS and topic2 != topic else [])
