@@ -175,10 +175,31 @@ Future<void> _openCerts(RFlow f) async {
   await f.waitFor(find.byType(LearnCertScreen), seconds: 20, what: 'My certificates');
 }
 
+/// Scroll the page back UP until [f] is built (the result card and the first
+/// questions sit above the Submit / Try again buttons of a lazy list).
+Future<void> _upTo(RFlow f, Finder target, String what, {double seconds = 20}) async {
+  final end = DateTime.now().add(Duration(milliseconds: (seconds * 1000).round()));
+  while (target.evaluate().isEmpty && DateTime.now().isBefore(end)) {
+    final sc = find.byWidgetPredicate((w) =>
+        w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).hitTestable();
+    if (sc.evaluate().isNotEmpty) {
+      await f.tester.drag(sc.first, const Offset(0, 400), warnIfMissed: false);
+    }
+    await f.tester.pump(const Duration(milliseconds: 350));
+  }
+  await f.waitFor(target, seconds: 1, what: what);
+  await f.tester.ensureVisible(target.first);
+  await f.pumpFor(const Duration(milliseconds: 400));
+}
+
+Finder _question(int i) {
+  final head = '${_bnDigits(i + 1)}. ';
+  return find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith(head));
+}
+
 /// Tap option [k] of placement question [i] (0-based) like a finger.
 Future<void> _pick(RFlow f, int i, int k) async {
-  final head = '${_bnDigits(i + 1)}. ';
-  final q = find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith(head));
+  final q = _question(i);
   await f.scrollToBuilt(q, what: 'question ${i + 1}');
   final col = find.ancestor(of: q.first, matching: find.byType(Column)).first;
   final opt = find.descendant(of: col, matching: find.byType(ListTile)).at(k);
@@ -220,7 +241,10 @@ void registerLearnCertProofFlows() {
         await f.waitFor(find.byType(LanguagePackScreen), what: 'English pack');
         await f.waitFor(find.text(_bn.learnPlacement), seconds: 20, what: 'level test tile');
         await f.tap(find.text(_bn.learnPlacement), settleSeconds: 3);
-        await f.waitFor(find.text(_bn.ieltsSubmitAnswers), what: 'the level test');
+        // the Submit button sits under 13 questions (lazy list): wait for
+        // the how-to line + the first question instead
+        await f.waitFor(find.text(_bn.learnPlacementHow), seconds: 20, what: 'the level test');
+        await f.waitFor(_question(0), what: 'question 1');
       });
       // the answer key: a learner sees it under every graded question; the
       // test reads the same graded rows from the server
@@ -235,12 +259,12 @@ void registerLearnCertProofFlows() {
         }
         await _pick(f, 0, (key[0] + 1) % 4);
         await _submit(f);
-        await f.waitFor(find.byKey(const Key('lw-cert-need-pass')), seconds: 20,
-            what: 'the honest "a certificate needs a pass" line');
+        await f.waitFor(find.text(_bn.ieltsTryAgain), seconds: 20, what: 'the graded test');
+        await _upTo(f, find.byKey(const Key('lw-cert-need-pass')),
+            'the honest "a certificate needs a pass" line');
         if (find.byKey(const Key('lw-cert-offer')).evaluate().isNotEmpty) {
           throw TestFailure('"Get my certificate" shown for a failed test');
         }
-        await f.scrollToBuilt(find.byKey(const Key('lw-cert-need-pass')));
         await f.shot('lc-fail-no-cert');
         if ((await _certs(f, api)).isNotEmpty) throw TestFailure('a certificate exists after a fail');
       });
@@ -248,13 +272,14 @@ void registerLearnCertProofFlows() {
         final again = find.text(_bn.ieltsTryAgain);
         await f.scrollToBuilt(again, what: 'Try again');
         await f.tap(again.first, settleSeconds: 2);
+        await _upTo(f, _question(0), 'question 1 again');
         for (var i = 0; i < key.length; i++) {
           await _pick(f, i, key[i]);
         }
         await _submit(f);
         final offer = find.byKey(const Key('lw-cert-offer'));
-        await f.waitFor(offer, seconds: 20, what: 'Get my certificate');
-        await f.scrollToBuilt(offer);
+        await f.waitFor(find.text(_bn.ieltsTryAgain), seconds: 20, what: 'the graded test');
+        await _upTo(f, offer, 'Get my certificate');
         await f.shot('lc-pass-offer');
       });
       late Map<String, dynamic> cert;
