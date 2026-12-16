@@ -139,9 +139,11 @@ class Command(BaseCommand):
             c.save()
         posted = "kept"
         if bot is not None and (c.offer_card_id is None or opts["repost_offer"]
-                                or (c.offer_card and c.offer_card.message_id is None)):
-            card = ShareCard.objects.create(kind="vip_offer", channel="public",
-                                            group=pub.circle_group, data={})
+                                or c.offer_card.message_id is None):
+            card = c.offer_card
+            if card is None or opts["repost_offer"]:
+                card = ShareCard.objects.create(kind="vip_offer", channel="public",
+                                                group=pub.circle_group, data={})
             msg = SH.post_card(card, c, pin=True)
             c.offer_card = card
             c.save(update_fields=["offer_card"])
