@@ -2,6 +2,8 @@
 // package: one CustomPainter). Optional entry / stop / target guide lines.
 import 'package:flutter/material.dart';
 
+import '../theme.dart';
+
 class ShareSparkline extends StatelessWidget {
   final List<double> points;
   final double? entry;
@@ -37,7 +39,7 @@ class ShareSparkline extends StatelessWidget {
             stop: stop,
             target: target,
             stopColor: scheme.error,
-            targetColor: const Color(0xFF1E9E63),
+            targetColor: Brand.success,
           ),
         ),
       ),
@@ -56,7 +58,7 @@ class ShareSparkPainter extends CustomPainter {
   final Color targetColor;
   final Color entryColor;
   ShareSparkPainter({
-    this.entryColor = const Color(0xFF3B6EF6),
+    this.entryColor = Brand.blue,
     required this.points,
     required this.line,
     required this.grid,

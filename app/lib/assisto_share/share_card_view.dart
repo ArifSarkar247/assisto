@@ -421,11 +421,11 @@ class _ShareCardViewState extends State<ShareCardView> {
                       const SizedBox(height: Gap.sm),
                       Text(card.title,
                           key: const ValueKey('share-card-title'),
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                          style: _ts(context, fontWeight: FontWeight.w700, fontSize: 16)),
                     ],
                     if (card.subtitle.isNotEmpty)
                       Text(card.subtitle,
-                          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12.5)),
+                          style: _ts(context, color: scheme.onSurfaceVariant, fontSize: 12.5)),
                     if (card.image != null) ...[
                       const SizedBox(height: Gap.sm),
                       _ShareNetImage(image: card.image!, failed: t.shareImageFailed),
@@ -454,7 +454,7 @@ class _ShareCardViewState extends State<ShareCardView> {
                     if (card.statusText.isNotEmpty) ...[
                       const SizedBox(height: Gap.xs),
                       Text(card.statusText,
-                          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12.5)),
+                          style: _ts(context, color: scheme.onSurfaceVariant, fontSize: 12.5)),
                     ],
                     if (_note.isNotEmpty) ...[
                       const SizedBox(height: Gap.sm),
@@ -471,7 +471,7 @@ class _ShareCardViewState extends State<ShareCardView> {
                     if (newer) ...[
                       const SizedBox(height: Gap.sm),
                       Text(t.shareUpdateHint,
-                          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+                          style: _ts(context, color: scheme.onSurfaceVariant, fontSize: 12)),
                     ],
                     const SizedBox(height: Gap.md),
                     _disclaimer(context, t, card),
@@ -520,7 +520,7 @@ class _ShareCardViewState extends State<ShareCardView> {
 
   /// Success green readable on both the light and the dark card.
   Color _good(BuildContext context) => Theme.of(context).brightness == Brightness.dark
-      ? const Color(0xFF5BD69A)
+      ? Color.lerp(Brand.success, Colors.white, 0.35)!
       : Brand.successFill;
 
   Color? _toneOf(String tone) => switch (tone) {
@@ -547,7 +547,7 @@ class _ShareCardViewState extends State<ShareCardView> {
       const SizedBox(width: Gap.sm),
       Expanded(
         child: Text(t.shareBotName,
-            style: TextStyle(
+            style: _ts(context, 
                 fontWeight: FontWeight.w700, fontSize: 13, color: scheme.onSurface)),
       ),
       if (card.badge.isNotEmpty)
@@ -564,7 +564,7 @@ class _ShareCardViewState extends State<ShareCardView> {
             child: Text(card.badge,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: _ts(context, 
                     fontSize: 11.5, fontWeight: FontWeight.w700, color: scheme.onSurface)),
           ),
         ),
@@ -589,9 +589,9 @@ class _ShareCardViewState extends State<ShareCardView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(label, style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
+              Text(label, style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant)),
               Text(v == null ? '-' : _num(v, l.currency),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                  style: _ts(context, fontWeight: FontWeight.w700, fontSize: 15)),
             ],
           ),
         );
@@ -603,7 +603,7 @@ class _ShareCardViewState extends State<ShareCardView> {
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.xs),
             child: Text(l.side == 'sell' ? t.shareSideSell : t.shareSideBuy,
-                style: TextStyle(
+                style: _ts(context, 
                     fontWeight: FontWeight.w700,
                     color: l.side == 'sell' ? scheme.error : _good(context))),
           ),
@@ -642,7 +642,7 @@ class _ShareCardViewState extends State<ShareCardView> {
       'bold' => (null, FontWeight.w700),
       _ => (null, null),
     };
-    return Text(l.text, style: TextStyle(color: color, fontWeight: weight));
+    return Text(l.text, style: _ts(context, color: color, fontWeight: weight));
   }
 
   Widget _vipStatus(BuildContext context, AppLocalizations t) {
@@ -683,21 +683,21 @@ class _ShareCardViewState extends State<ShareCardView> {
             Expanded(
                 child: Text(text,
                     key: const ValueKey('share-vip-status'),
-                    style: const TextStyle(fontWeight: FontWeight.w600))),
+                    style: _ts(context, fontWeight: FontWeight.w600))),
           ]),
           if (_priceNotSet)
             Padding(
               padding: const EdgeInsets.only(top: Gap.xs),
               child: Text(t.shareVipPriceNotSet,
                   key: const ValueKey('share-vip-price-not-set'),
-                  style: TextStyle(color: scheme.onSurfaceVariant)),
+                  style: _ts(context, color: scheme.onSurfaceVariant)),
             )
           else if (price.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: Gap.xs),
               child: Text(price,
                   key: const ValueKey('share-vip-price'),
-                  style: TextStyle(color: scheme.onSurfaceVariant)),
+                  style: _ts(context, color: scheme.onSurfaceVariant)),
             ),
         ],
       ),
@@ -730,7 +730,7 @@ class _ShareCardViewState extends State<ShareCardView> {
         Icon(rejected ? Icons.cancel_rounded : Icons.check_circle_rounded,
             size: 18, color: tone),
         const SizedBox(width: Gap.xs),
-        Expanded(child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600))),
+        Expanded(child: Text(text, style: _ts(context, fontWeight: FontWeight.w600))),
       ]),
     );
   }
@@ -747,7 +747,7 @@ class _ShareCardViewState extends State<ShareCardView> {
           Expanded(
               child: Text(_note,
                   key: const ValueKey('share-card-note'),
-                  style: TextStyle(color: scheme.error))),
+                  style: _ts(context, color: scheme.error))),
         ]),
         if (_retry != null)
           TextButton.icon(
@@ -807,7 +807,7 @@ class _ShareCardViewState extends State<ShareCardView> {
         child: Text(
           card.disclaimer.isNotEmpty ? card.disclaimer : t.shareDisclaimerDefault,
           key: const ValueKey('share-card-disclaimer'),
-          style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),
+          style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant),
         ),
       ),
     ]);
@@ -843,7 +843,7 @@ class _ShareNetImage extends StatelessWidget {
             Icon(Icons.broken_image_outlined, color: scheme.onSurfaceVariant),
             const SizedBox(width: Gap.xs),
             Flexible(
-                child: Text(failed, style: TextStyle(color: scheme.onSurfaceVariant))),
+                child: Text(failed, style: _ts(context, color: scheme.onSurfaceVariant))),
           ]),
         );
     return ClipRRect(
@@ -866,3 +866,9 @@ class _ShareNetImage extends StatelessWidget {
     );
   }
 }
+
+/// Text style from the theme's body text (design-system rule: no raw text
+/// styles), with only the given overrides.
+TextStyle _ts(BuildContext context, {double? fontSize, FontWeight? fontWeight, Color? color}) =>
+    Theme.of(context).textTheme.bodyMedium!
+        .copyWith(fontSize: fontSize, fontWeight: fontWeight, color: color);

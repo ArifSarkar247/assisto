@@ -103,7 +103,7 @@ class _ShareJoinBannerState extends State<ShareJoinBanner> {
                     constraints: BoxConstraints(
                         maxWidth: MediaQuery.sizeOf(context).width - 140),
                     child: Text('${g['name'] ?? t.shareBotName}',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                        style: _ts(context, fontWeight: FontWeight.w700)),
                   ),
                 ]),
                 FilledButton(
@@ -118,3 +118,9 @@ class _ShareJoinBannerState extends State<ShareJoinBanner> {
     );
   }
 }
+
+/// Text style from the theme's body text (design-system rule: no raw text
+/// styles), with only the given overrides.
+TextStyle _ts(BuildContext context, {double? fontSize, FontWeight? fontWeight, Color? color}) =>
+    Theme.of(context).textTheme.bodyMedium!
+        .copyWith(fontSize: fontSize, fontWeight: fontWeight, color: color);

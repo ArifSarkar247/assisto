@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
 import '../widgets/app_sheet.dart';
+import '../widgets/local_counter.dart';
 import '../widgets/notif_models.dart' show notifLocalizeDigits;
 import 'share_api.dart';
 import 'share_card.dart';
@@ -199,7 +200,7 @@ class _ShareEditSheetState extends State<ShareEditSheet> {
             if (widget.form.rule == 'buy_levels' || widget.form.rule == 'sell_levels') ...[
               const SizedBox(height: Gap.xs),
               Text(widget.form.rule == 'sell_levels' ? t.shareRuleSell : t.shareRuleBuy,
-                  style: TextStyle(color: scheme.onSurfaceVariant)),
+                  style: _ts(context, color: scheme.onSurfaceVariant)),
             ],
             const SizedBox(height: Gap.md),
             for (final f in widget.form.fields)
@@ -215,6 +216,7 @@ class _ShareEditSheetState extends State<ShareEditSheet> {
                   maxLines: f.isNumber ? 1 : 3,
                   minLines: 1,
                   maxLength: f.maxLength,
+                  buildCounter: localCounter, // Bangla digits in the counter
                   onChanged: (_) => setState(() => _serverErrors.remove(f.key)),
                   decoration: InputDecoration(
                     labelText: f.label(bn),
@@ -233,7 +235,7 @@ class _ShareEditSheetState extends State<ShareEditSheet> {
                   Expanded(
                     child: Text(msg,
                         key: ValueKey(msg == rule ? 'share-edit-hint' : 'share-edit-error'),
-                        style: TextStyle(color: scheme.error)),
+                        style: _ts(context, color: scheme.error)),
                   ),
                 ]),
               ),
@@ -291,3 +293,9 @@ class _SubmitButton extends StatelessWidget {
         : OutlinedButton(onPressed: enabled ? onPressed : null, child: child);
   }
 }
+
+/// Text style from the theme's body text (design-system rule: no raw text
+/// styles), with only the given overrides.
+TextStyle _ts(BuildContext context, {double? fontSize, FontWeight? fontWeight, Color? color}) =>
+    Theme.of(context).textTheme.bodyMedium!
+        .copyWith(fontSize: fontSize, fontWeight: fontWeight, color: color);
