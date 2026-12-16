@@ -107,6 +107,12 @@ BOARD = {
     # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
     "lc1_fail_pass_claim_pdf_verify": [32], "lc2_offline_bn200": [32],
     "lc3_revoke_verify_revoked": [32],
+    # e2e-51-38: Owner Admin (row 51) + home Today feed (row 38) (e2e.yml group=start+adminfeed)
+    "af1_normal_user_locked_out": [51], "af2_owner_every_page_bn": [51],
+    "af3_flag_toggle_persist_audit": [51], "af4_suspend_needs_confirm_audited": [51],
+    "af5_owner_app_screens_bn200": [51],
+    "af6_today_server_values_bn": [38], "af7_failing_source_keeps_others": [38],
+    "af8_offline_last_values_bn200": [38],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -195,6 +201,10 @@ def expected():
         # e2e-23-24: marketing engine + Assisto Market (e2e.yml group=start+mktmarket)
         files = ["app/integration_test/flows/mkt_market_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:mk|mm)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "adminfeed" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-51-38: Owner Admin + home Today feed (e2e.yml group=start+adminfeed)
+        files = ["app/integration_test/flows/admin_feed_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(af\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "learncert" in os.environ.get("REALITY_ONLY", "").split("+"):
         # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
         files = ["app/integration_test/flows/learn_cert_proof_flow.dart"]

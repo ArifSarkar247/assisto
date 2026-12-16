@@ -166,6 +166,9 @@ def audit_view(request, u):
             after={"role": getattr(request, "owner_role", "owner")})
 
 
+CONFIRM_KINDS = ("suspend", "ban", "remove_content")   # e2e-51-38
+
+
 @require_http_methods(["POST"])
 @owner_view(perm="users")
 def user_act(request, pk):
@@ -186,6 +189,14 @@ def user_act(request, pk):
     # staff never act on another staff account; only the owner may
     if request.owner_role != "owner" and S.panel_role(u) is not None:
         return page(request, "owner/forbidden.html", {"need": "owner"}, status=403)
+    # e2e-51-38: the actions that lock a person out or delete their content
+    # need an explicit "I am sure" tick, checked HERE (not only in the
+    # browser) — a stray Enter in the reason box must never suspend / ban
+    if kind in CONFIRM_KINDS and request.POST.get("confirm") != "1":
+        S.audit(request, request.owner, "user.%s" % kind, "user:%s" % u.pk,
+                after={"error": "as_err_confirm"}, ok=False)
+        from .views_sections import user_detail_render
+        return user_detail_render(request, u, error=T["as_err_confirm"], status=400)
     reason = request.POST.get("reason", "")
     before = {"status": u.account_status,
               "restrictions": sorted(r.kind for r in AS.active_restrictions(u))}

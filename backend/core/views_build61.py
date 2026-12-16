@@ -540,9 +540,23 @@ class AdminPnlView(APIView):
             days = 30
         days = max(1, min(180, days))
         from . import billing
-        payload = billing.pnl_dashboard(days=days)
+        payload = _json_safe(billing.pnl_dashboard(days=days))
         payload["can_manage"] = True
         return Response(payload)
+
+
+def _json_safe(v):
+    """e2e-51-38: inf / nan -> None. The profit guard reports ratio = inf on
+    a day with cost but no revenue (the launch weeks): JSON can't carry it
+    and /admin/pnl answered 500 — the owner's P&L screen "could not load"."""
+    import math
+    if isinstance(v, float) and not math.isfinite(v):
+        return None
+    if isinstance(v, dict):
+        return {k: _json_safe(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_json_safe(x) for x in v]
+    return v
 
 
 def _mem_available_mb():

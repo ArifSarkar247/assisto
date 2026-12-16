@@ -614,3 +614,7 @@ def install():
     if os.environ.get("E2E_VENDOR_SIM") == "1":
         from . import vendor_sim
         vendor_sim.install()
+    # e2e-51-38: fake Today-feed sources (currency / weather / sports / news)
+    if os.environ.get("E2E_WORLD_SIM") == "1":
+        from . import world_sim
+        world_sim.install()
