@@ -44,6 +44,20 @@ class Command(BaseCommand):
         a.plan = "business"
         a.plan_until = timezone.now() + timedelta(days=365)
         a.save(update_fields=["plan", "plan_until"])
+        # e2e-60: seed_reality (17 Nov) puts A on a CCTV-plan FREE TRIAL for the
+        # Shop Box flow, and EZVIZ is not allowed in the trial (owner 17 Nov
+        # 12:35) -> cf3 imported 0 cameras ("trial_no_ezviz", runs 49727550488,
+        # 49733640929). The brand-cloud proof runs on a PAID plan: the test
+        # purchase row leaves its trial days (still a CI-only test row).
+        from django.core.cache import cache
+        from core.models import PlayPurchase
+        for pp in PlayPurchase.objects.filter(user=a, is_test=True, kind="sub"):
+            raw = dict(pp.raw or {})
+            if raw.get("in_trial"):
+                raw["in_trial"] = False
+                pp.raw = raw
+                pp.save(update_fields=["raw"])
+        cache.delete("cctvplan:intrial:%s" % a.pk)
 
         sims = VendorSims()
         for slug in ("imou", "ezviz", "dolynk"):
@@ -83,6 +97,8 @@ class Command(BaseCommand):
             for pid, modes in WANT.items():
                 check("provider_" + pid, modes <= prov.get(pid, set()),
                       {"status": r.status_code, "modes": sorted(prov.get(pid, set()))})
+        from core import cctv_plan_service as CPS
+        check("a_not_in_cctv_trial (EZVIZ importable)", not CPS.in_trial_owner(a.pk), {})
         out = {"site": sid, "checks": checks,
                "failed_critical": [x["check"] for x in checks if not x["ok"]]}
         with open(opts["out"], "w", encoding="utf-8") as fh:

@@ -113,6 +113,9 @@ BOARD = {
     "af5_owner_app_screens_bn200": [51],
     "af6_today_server_values_bn": [38], "af7_failing_source_keeps_others": [38],
     "af8_offline_last_values_bn200": [38],
+    # e2e-60: digital inheritance / nominee access (e2e.yml group=start+row60)
+    "nr1_save_request_grace_cancel": [60], "nr2_release_after_grace_revoke": [60],
+    "nr3_nominee_sees_nothing_offline_bn200": [60],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -209,6 +212,10 @@ def expected():
         # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
         files = ["app/integration_test/flows/learn_cert_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(lc\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "row60" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-60: digital inheritance / nominee access (e2e.yml group=start+row60)
+        files = ["app/integration_test/flows/nominee_row60_flow.dart"]
+        pat = r"realityFlow\(\s*'(nr\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

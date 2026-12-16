@@ -277,7 +277,11 @@ def grace_remaining_seconds(nominee, now=None):
     req = parse_dt(nominee.get("release_requested_at"))
     if req is None:
         return 0
-    now = now or datetime.now()
+    # e2e-60: the stored request time is AWARE (USE_TZ); a naive "now" made
+    # every read of a pending nominee a TypeError (500) — compare like with like
+    now = now or datetime.now(req.tzinfo)
+    if (now.tzinfo is None) != (req.tzinfo is None):
+        now = now.replace(tzinfo=req.tzinfo) if now.tzinfo is None else now.replace(tzinfo=None)
     grace = _clamp(nominee.get("grace_hours"), GRACE_HOURS_MIN,
                    GRACE_HOURS_MAX, GRACE_HOURS_DEFAULT)
     elapsed = (now - req).total_seconds()

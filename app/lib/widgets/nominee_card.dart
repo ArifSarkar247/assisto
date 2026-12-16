@@ -60,8 +60,12 @@ class NomineeCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final locale = Localizations.localeOf(context).toString();
 
-    final activated = nominee['activated'] == true;
-    final pending = nominee['release_pending'] == true;
+    // e2e-60: the server's release_state is the truth (the mirrors follow it)
+    final activated =
+        nominee['activated'] == true || nominee['release_state'] == 'open';
+    final pending = !activated &&
+        (nominee['release_state'] == 'pending' ||
+            nominee['release_pending'] == true);
     final trigger = (nominee['trigger'] ?? 'owner_grant') as String;
     final priority = (nominee['priority'] ?? 0) as int;
     final scopes = <String>{
@@ -178,6 +182,7 @@ class NomineeCard extends StatelessWidget {
               ]),
             ),
             TextButton.icon(
+              key: Key('nominee-manage-${nominee['id']}'),
               onPressed: onManageRelease,
               icon: const Icon(Icons.tune_rounded, size: 18),
               label: Text(tr.nomineeManageAccess),

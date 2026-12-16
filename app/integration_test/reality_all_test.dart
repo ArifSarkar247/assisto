@@ -75,6 +75,7 @@ import 'flows/cv_mock_proof_flow.dart'; // e2e-28-29 (rows 28, 29)
 import 'flows/mkt_market_proof_flow.dart'; // e2e-23-24 (rows 23, 24)
 import 'flows/learn_cert_proof_flow.dart'; // e2e-47-32 (row 32)
 import 'flows/admin_feed_proof_flow.dart'; // e2e-51-38 (rows 51 + 38)
+import 'flows/nominee_row60_flow.dart'; // e2e-60 (row 60)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'support/harness.dart';
@@ -214,6 +215,8 @@ void main() {
   // e2e-51-38: Owner Admin all pages (row 51) + home Today feed (row 38) -> opt-in
   // (e2e.yml start+adminfeed)
   if (only.split(',').contains('adminfeed')) registerAdminFeedProofFlows();
+  // e2e-60: digital inheritance / nominee access (row 60) -> opt-in (e2e.yml start+row60)
+  if (only.split(',').contains('row60')) registerNomineeRow60Flows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)
