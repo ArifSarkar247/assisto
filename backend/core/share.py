@@ -878,20 +878,23 @@ def reseal_new_members(c=None, now=None):
         if c.offer_card_id and c.offer_card.group_id == g.id and c.offer_card.message_id \
                 and all(x.id != c.offer_card_id for x in cards):
             cards.append(c.offer_card)
+        pubs = {}     # member id -> key ('' = no key): one lookup per run
+
+        def pub_of(m):
+            if m.id not in pubs:
+                pubs[m.id] = e2_keys.key_of(m.member_id)[0] or ""
+            return pubs[m.id]
         for card in cards:
             msg = card.message
             per = dict(msg.per_recipient or {})
-            missing = [m for m in members if str(m.id) not in per]
+            missing = [m for m in members if str(m.id) not in per and pub_of(m)]
             if not missing:
                 continue
             rids = list(msg.recipient_ids or [])
             for m in missing:
-                pub, _k, _s = e2_keys.key_of(m.member_id)
-                if not pub:
-                    continue
                 kp = kp or _keypair()
                 per[str(m.id)] = seal(_payload(card, m.member, _lang(m.member), m.role, c),
-                                      pub, kp)
+                                      pub_of(m), kp)
                 if m.id not in rids:
                     rids.append(m.id)
                 added += 1
