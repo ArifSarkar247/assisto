@@ -94,6 +94,35 @@ void _noLayoutError(RFlow f, String where) {
   if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
 }
 
+/// HTTP status of [fn] — caught INSIDE the async closure (tester.runAsync
+/// swallows a throw and hands back null).
+Future<int> _status(RFlow f, Future<Object?> Function() fn) async {
+  final st = await f.net<int?>(() async {
+    try {
+      await fn();
+      return 200;
+    } on ApiException catch (e) {
+      return e.status ?? 0;
+    } catch (_) {
+      return -1;
+    }
+  });
+  return st ?? -2;
+}
+
+Future<String> _refusal(RFlow f, Future<Object?> Function() fn) async =>
+    await f.net<String?>(() async {
+      try {
+        await fn();
+        return '';
+      } on ApiException catch (e) {
+        return e.message;
+      } catch (e) {
+        return '$e';
+      }
+    }) ??
+    '';
+
 Future<List<Map<String, dynamic>>> _rows(RFlow f, ApiClient api) async {
   final l = await f.net(() => api.listItems('nominees'));
   return [for (final x in l) x.cast<String, dynamic>()];
@@ -219,13 +248,12 @@ void registerNomineeRow60Flows() {
         throw TestFailure('server not pending with ~48 h grace: $r');
       }
       // the server refuses too (a client cannot skip the grace window)
-      try {
-        await f.net(() => api.postJson('/nominees/$id/confirm-open', {'owner_confirmed': true}));
-        throw TestFailure('confirm-open inside the grace window was ACCEPTED');
-      } on ApiException catch (e) {
-        if (e.status != 409) throw TestFailure('confirm-open answered ${e.status}');
-        if (!e.message.contains('গ্রেস')) throw TestFailure('refusal not in Bangla: ${e.message}');
-      }
+      Future<Object?> early() =>
+          api.postJson('/nominees/$id/confirm-open', {'owner_confirmed': true});
+      final st = await _status(f, early);
+      if (st != 409) throw TestFailure('confirm-open inside the grace window answered $st (want 409)');
+      final why = await _refusal(f, early);
+      if (!why.contains('গ্রেস')) throw TestFailure('refusal not in Bangla: $why');
       if ((await _row(f, api, _rahima))['activated'] == true) throw TestFailure('opened!');
     });
     await f.step('owner cancels at once -> armed (server too)', () async {
@@ -279,21 +307,23 @@ void registerNomineeRow60Flows() {
     });
     await f.step('the nominee\'s phone (B) reads none of A\'s rows', () async {
       final b = await f.h.backend(userB: true);
-      final mine = await f.net(() => b.listItems('nominees'));
+      final mine = await f.net<List<Map<String, dynamic>>?>(() async {
+        try {
+          return await b.listItems('nominees');
+        } catch (_) {
+          return null;
+        }
+      });
+      if (mine == null) throw TestFailure('B could not list nominees (want an empty list)');
       if (mine.any((x) => x['name'] == _karim || x['name'] == _rahima)) {
         throw TestFailure('B sees A\'s nominee rows');
       }
-      try {
-        await f.net(() => b.getJson('/nominees/$id/'));
-        throw TestFailure('B read A\'s nominee');
-      } on ApiException catch (e) {
-        if (e.status != 404) throw TestFailure('B read answered ${e.status}');
-      }
-      try {
-        await f.net(() => b.postJson('/nominees/$id/cancel-release'));
-        throw TestFailure('B changed A\'s nominee');
-      } on ApiException catch (e) {
-        if (e.status != 404) throw TestFailure('B cancel answered ${e.status}');
+      final read = await _status(f, () => b.getJson('/nominees/$id/'));
+      if (read != 404) throw TestFailure('B reading A\'s nominee answered $read (want 404)');
+      final cancel = await _status(f, () => b.postJson('/nominees/$id/cancel-release'));
+      if (cancel != 404) throw TestFailure('B cancelling A\'s nominee answered $cancel (want 404)');
+      if ((await _row(f, api, _karim))['release_state'] != 'open') {
+        throw TestFailure('B\'s attempt changed A\'s nominee');
       }
     });
     await f.step('Revoke -> armed, closed (server too)', () async {
@@ -319,6 +349,8 @@ void registerNomineeRow60Flows() {
     await _bangla(f);
     final api = _apiA(f);
     final id = (await _row(f, api, _rahima))['id'] as int;
+    // independent of nr1's outcome: start from a dormant plan
+    await _status(f, () => api.postJson('/nominees/$id/cancel-release'));
     try {
       await f.step('offline open -> honest error -> Try again online', () async {
         await f.backToHome();

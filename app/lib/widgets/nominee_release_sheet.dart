@@ -251,8 +251,7 @@ class _NomineeReleaseSheetState extends State<NomineeReleaseSheet> {
                       tr.nomineeGraceLeft(_bnAware(context, _graceLeft ~/ 3600),
                           _bnAware(context, (_graceLeft % 3600) ~/ 60)),
                       key: const Key('nominee-grace-left'),
-                      style: TextStyle(
-                          fontSize: 12.5,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           height: 1.4,
                           fontWeight: FontWeight.w600,
                           color: scheme.onSurface)),
