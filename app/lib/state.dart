@@ -33,6 +33,7 @@ import 'dart:io' show Platform; // offline1st
 import 'services/khata_offline.dart' show KhataOffline; // proof-ledger
 import 'services/cashbox_offline.dart' show CashboxOffline; // proof-ledger
 import 'screens/mess/mess_store.dart' show MessOutbox; // proof-ledger
+import 'voice/va_wake.dart' show VaWake; // e2e-19-54: sign-out stops Hey Assisto
 
 class AppState extends ChangeNotifier {
   ApiClient api = ApiClient(); // non-final so tests/previews can inject a fake
@@ -671,6 +672,8 @@ class AppState extends ChangeNotifier {
     await _step('logout.offline', OfflineStore.instance.clearAccount(oldUid));
     await _step('logout.background', Background.stop());
     await _step('logout.aireply', AiReplyNotifService.signOut()); // ai-reply-notif
+    // e2e-19-54 (privacy): "Hey Assisto" never keeps the mic on after sign-out
+    await _step('logout.wake', VaWake.signOut());
     await _step('logout.db', db.clearAll());
     for (final r in _repos) {
       await _step('logout.repo', r.clear());

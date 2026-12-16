@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../../ds/ds.dart';
 import 'package:provider/provider.dart';
 
@@ -30,6 +31,8 @@ class WorldTodayScreen extends StatefulWidget {
   @override
   State<WorldTodayScreen> createState() => _WorldTodayScreenState();
 }
+
+final _lakh = NumberFormat('#,##,###', 'en');
 
 const _order = [
   'prayer',
@@ -672,7 +675,9 @@ class _WorldTodayScreenState extends State<WorldTodayScreen> {
       case 'fuel':
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final r in worldList(c['rows']))
-            _row('${r['label']}', '৳${dg((r['bdt'] as num?)?.round() ?? '')}'),
+            // e2e-51-38: Bangladeshi lakh grouping (1,52,500), never 152500
+            _row('${r['label']}',
+                '৳${dg(r['bdt'] is num ? _lakh.format((r['bdt'] as num).round()) : '')}'),
           const SizedBox(height: Gap.xs),
           Text(
               t.uwEnteredByAssisto(
@@ -750,7 +755,9 @@ class _WorldTodayScreenState extends State<WorldTodayScreen> {
               child: id == 'cricket'
                   ? Text('${x['name']}\n${dg(x['score'] ?? '')}  ${x['status']}')
                   : Text(
-                      '${x['home']} ${dg(x['score'] ?? '')} ${x['away']}  (${x['league']})'),
+                      // e2e-51-38: the match minute too (a live score without
+                      // it does not say how live it is)
+                      '${x['home']} ${dg(x['score'] ?? '')} ${x['away']}${x['minute'] != null ? "  ${dg(x['minute'])}'" : ''}  (${x['league']})'),
             ),
           UwSourceLine(
               source: '${c['source']}', updated: '${c['updated'] ?? ''}'),

@@ -727,6 +727,41 @@ void main() {
     input.dispose();
   });
 
+  // e2e-19-54: mic ALREADY granted -> no reason dialog (it used to pop up on
+  // the first listen of every session, also right after "Hey Assisto"
+  // opened Assisto Voice — not hands-free); not granted -> reason first.
+  testWidgets('mic already granted -> no reason dialog; not granted -> reason first',
+      (tester) async {
+    await _phone(tester);
+    var asked = 0;
+    late BuildContext ctx;
+    await tester.pumpWidget(_app(_stub(_ChatApi(), 'en'),
+        Scaffold(body: Builder(builder: (c) {
+      ctx = c;
+      return const SizedBox.expand();
+    }))));
+    await _settle(tester, 2);
+    for (final granted in [true, false]) {
+      VoiceDictation.debugReset();
+      VoiceDictation.debugMicGranted = () async => granted;
+      asked = 0;
+      final v = VoiceDictation(
+          engine: _FakeSpeech(initOk: false),
+          askReason: (_) async {
+            asked++;
+            return true;
+          },
+          micDenied: () async => false);
+      final input = TextEditingController();
+      await v.start(ctx, input);
+      await _settle(tester, 3);
+      expect(asked, granted ? 0 : 1, reason: 'granted=$granted');
+      v.dispose();
+      input.dispose();
+    }
+    VoiceDictation.debugReset();
+  });
+
   testWidgets('Settings > Voice: keep-listening switch saves, help opens',
       (tester) async {
     await _phone(tester);

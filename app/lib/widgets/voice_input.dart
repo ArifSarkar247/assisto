@@ -104,6 +104,37 @@ class VoiceDictation extends ChangeNotifier {
   @visibleForTesting
   static void debugReset() {
     _reasonShown = false;
+    debugMicGranted = null;
+  }
+
+  /// e2e-19-54: Android ALREADY granted the microphone -> no reason dialog.
+  /// It used to pop up on the first listen of every app session even with
+  /// the permission granted — also right after "Hey Assisto" opened Assisto
+  /// Voice, so the hands-free wake word needed a tap ("Continue"). The
+  /// reason still shows before Android would really ask. Test seam:
+  /// [debugMicGranted].
+  @visibleForTesting
+  static Future<bool> Function()? debugMicGranted;
+  static final bool _hostTest = () {
+    try {
+      return Platform.environment.containsKey('FLUTTER_TEST');
+    } catch (_) {
+      return false;
+    }
+  }();
+
+  static Future<bool> _micGranted() async {
+    try {
+      final f = debugMicGranted;
+      if (f != null) return await f();
+      // host unit tests have no permission plugin (the call would never
+      // answer inside fake time): keep the old behaviour there
+      if (_hostTest) return false;
+      return (await Permission.microphone.status)
+          .isGranted;
+    } catch (_) {
+      return false; // unknown -> explain first, as before
+    }
   }
 
   /// Reads the saved Settings -> Voice mode (missing/invalid -> 'auto').
@@ -269,7 +300,7 @@ class VoiceDictation extends ChangeNotifier {
     HapticFeedback.selectionClick();
     try {
       if (!_speech.isAvailable) {
-        if (!_reasonShown) {
+        if (!_reasonShown && !await _micGranted()) {
           if (!explain || !context.mounted) return;
           final ok = await _askReason(context);
           if (!context.mounted) return;

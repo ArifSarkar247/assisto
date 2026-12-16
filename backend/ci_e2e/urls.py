@@ -16,4 +16,5 @@ urlpatterns = [
     path("api/v1/ci-e2e/sj-sim", views.SjSimView.as_view()),   # sjproof
     path("api/v1/ci-e2e/train-sim", views.TrainSimView.as_view()),   # train-e2e
     path("api/v1/ci-e2e/pay", views.FakePayView.as_view()),    # plans-credits
+    path("api/v1/ci-e2e/world-sim", views.WorldSimView.as_view()),   # e2e-51-38
 ] + list(_base)

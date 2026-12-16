@@ -9,6 +9,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:intl/intl.dart';
 
 import '../state.dart';
+import '../admin_flags_api.dart';
 import '../config.dart';
 import '../models.dart';
 import '../services/home_widget_service.dart';
@@ -356,11 +357,17 @@ class SettingsScreen extends StatelessWidget {
               onTap: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const OfflineStatusScreen())),
             ),
-            ListTile(
-              leading: const Icon(Icons.insights_rounded),
-              title: Text(AppLocalizations.of(context).analyticsTitle),
-              onTap: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const OwnerAnalyticsScreen())),
+            // e2e-51-38: owner analytics is the OWNER's dashboard — the entry
+            // is shown only when the server says this account is the owner
+            // (fail-closed probe); everyone else never sees it
+            _OwnerOnly(
+              child: ListTile(
+                key: const ValueKey('settings_owner_analytics'),
+                leading: const Icon(Icons.insights_rounded),
+                title: Text(AppLocalizations.of(context).analyticsTitle),
+                onTap: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const OwnerAnalyticsScreen())),
+              ),
             ),
             ListTile(
               leading: const Icon(Icons.badge_rounded),
@@ -631,6 +638,32 @@ class _DeletePendingBannerState extends State<_DeletePendingBanner> {
 /// are gated behind [ApiClientModerationApi.moderationWhoAmI] so only
 /// (from the MessengerAdminApi extension) operators/owners ever see the queue
 /// + user-management links.
+/// e2e-51-38: renders [child] only for the owner (GET /admin/flags?probe=1,
+/// fail-closed: 403 / offline / any error = hidden).
+class _OwnerOnly extends StatefulWidget {
+  const _OwnerOnly({required this.child});
+  final Widget child;
+
+  @override
+  State<_OwnerOnly> createState() => _OwnerOnlyState();
+}
+
+class _OwnerOnlyState extends State<_OwnerOnly> {
+  bool _owner = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AppState>().api.adminFlagsCanManage().then((ok) {
+      if (mounted && ok) setState(() => _owner = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _owner ? widget.child : const SizedBox.shrink();
+}
+
 class _MsgrSettingsSection extends StatefulWidget {
   @override
   State<_MsgrSettingsSection> createState() => _MsgrSettingsSectionState();

@@ -228,7 +228,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('uw_stale_gold')), findsOneWidget);
     expect(find.textContaining('the price may have changed'), findsOneWidget);
-    expect(find.text('৳152000'), findsOneWidget);
+    expect(find.text('৳1,52,000'), findsOneWidget); // e2e-51-38: lakh grouping
   });
 
   testWidgets('Bangla: ages and banner in Bangla digits', (tester) async {

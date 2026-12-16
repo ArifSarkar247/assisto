@@ -413,7 +413,13 @@ class _CostFlagsScreenState extends State<CostFlagsScreen> {
                 Text(_flagLabel(t, id),
                     style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
                 const SizedBox(height: Gap.xs),
-                Row(children: [
+                // e2e-51-38: Wrap, not Row — the state pill + "cost" tag
+                // overflowed by 27 px at 200 % text (Bangla)
+                Wrap(
+                    spacing: Gap.sm,
+                    runSpacing: Gap.xxs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: Gap.sm, vertical: Gap.xxs),
@@ -425,11 +431,9 @@ class _CostFlagsScreenState extends State<CostFlagsScreen> {
                         style: AType.labelSmall.copyWith(fontWeight: FontWeight.w600,
                             color: pillColor)),
                   ),
-                  if (isCost) ...[
-                    const SizedBox(width: Gap.sm),
+                  if (isCost)
                     Text(t.flagCostTag,
                         style: AType.labelSmall.copyWith(color: scheme.ds.muted)),
-                  ],
                 ]),
               ],
             ),

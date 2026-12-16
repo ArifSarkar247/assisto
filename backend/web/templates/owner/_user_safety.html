@@ -53,11 +53,13 @@
   <h2>{{ T.as_suspend }}</h2><p class="mut small">{{ T.as_suspend_note }}</p>
   <label>{{ T.as_days }}<input name="days" type="number" min="1" max="365" value="7" required></label>
   <label>{{ T.as_reason_user }}<input name="reason" required maxlength="300"></label>
+  <label class="check"><input type="checkbox" name="confirm" value="1" required> {{ T.as_confirm_user }}</label>
   <button class="btn danger">{{ T.as_suspend }}</button>
 </form>
 <form method="post" action="/owner/users/{{ u.id }}/act" class="card danger">{% include "owner/_csrf.html" %}<input type="hidden" name="kind" value="ban">
   <h2>{{ T.as_ban }}</h2><p class="mut small">{{ T.as_ban_note }}</p>
   <label>{{ T.as_reason_user }}<input name="reason" required maxlength="300"></label>
+  <label class="check"><input type="checkbox" name="confirm" value="1" required> {{ T.as_confirm_user }}</label>
   <button class="btn danger">{{ T.as_ban }}</button>
 </form>
 {% else %}
@@ -70,6 +72,7 @@
 <form method="post" action="/owner/users/{{ u.id }}/act" class="card">{% include "owner/_csrf.html" %}<input type="hidden" name="kind" value="remove_content">
   <h2>{{ T.as_remove_content }}</h2><p class="mut small">{{ T.as_remove_content_note }}</p>
   <label>{{ T.as_reason_user }}<input name="reason" required maxlength="300"></label>
+  <label class="check"><input type="checkbox" name="confirm" value="1" required> {{ T.as_confirm_user }}</label>
   <button class="btn danger">{{ T.as_remove_content }}</button>
 </form>
 {% endif %}

@@ -22,6 +22,73 @@ import '../../widgets/ladder_common.dart' show fmtInt, taka;
 /// via [taka]. The entry point is pre-gated behind the same owner probe the
 /// admin console uses; the backend also returns 403, surfaced as the owner-only
 /// state. HONEST empty state when there's no data yet. All copy via ARB.
+/// e2e-51-38: GET /admin/pnl as the server really sends it (core/billing.py
+/// pnl_dashboard: money in TAKA floats; series = day_pnl {date, revenue{total},
+/// variable{total}, fixed, profit}; totals {revenue, variable, fixed, profit};
+/// segments = users per plan {free, premium, ...}; margin_per_feature =
+/// [{action, charge_bdt, provider_cost_bdt, margin(ratio)}]; break_even
+/// {users_needed, ad_revenue_needed, covered}) -> the shape this screen draws
+/// (integer POISHA). Before, the screen crashed on the segments map (a type
+/// error on every owner open) and would have shown taka as poisha.
+/// An already-converted / legacy payload (lists, 'cost' keys) passes through.
+@visibleForTesting
+Map<String, dynamic> pnlFromServer(Map<String, dynamic> r) {
+  int poisha(dynamic v) => v is num && v.isFinite ? (v * 100).round() : 0;
+  num taka(dynamic v) => v is num && v.isFinite ? v : 0;
+  final out = Map<String, dynamic>.from(r);
+  final series = r['series'];
+  if (series is List) {
+    out['series'] = [
+      for (final d in series.whereType<Map>())
+        if (d['revenue'] is Map || d['variable'] is Map)
+          {
+            'day': d['date'] ?? d['day'],
+            'revenue': poisha((d['revenue'] as Map?)?['total']),
+            'cost': poisha(taka((d['variable'] as Map?)?['total']) + taka(d['fixed'])),
+            'profit': poisha(d['profit']),
+          }
+        else
+          d.cast<String, dynamic>(),
+    ];
+  }
+  final totals = r['totals'];
+  if (totals is Map && totals.containsKey('variable')) {
+    out['totals'] = {
+      'revenue': poisha(totals['revenue']),
+      'cost': poisha(taka(totals['variable']) + taka(totals['fixed'])),
+      'profit': poisha(totals['profit']),
+    };
+  }
+  final seg = r['segments'];
+  if (seg is Map) {
+    out['plan_users'] = seg.cast<String, dynamic>();
+    out['segments'] = const <Map<String, dynamic>>[];
+  }
+  final margins = r['margin_per_feature'];
+  if (margins is List) {
+    out['margin_per_feature'] = [
+      for (final m in margins.whereType<Map>())
+        if (m.containsKey('charge_bdt'))
+          {
+            'feature': '${m['action'] ?? ''}',
+            'revenue': poisha(m['charge_bdt']),
+            'cost': poisha(m['provider_cost_bdt']),
+          }
+        else
+          m.cast<String, dynamic>(),
+    ];
+  }
+  final be = r['break_even'];
+  if (be is Map && be.containsKey('ad_revenue_needed')) {
+    out['break_even'] = {
+      'users_needed': be['users_needed'],
+      'ad_rev_per_day': poisha(be['ad_revenue_needed']),
+      'at_break_even': be['covered'] == true,
+    };
+  }
+  return out;
+}
+
 class OwnerPnlScreen extends StatefulWidget {
   const OwnerPnlScreen({super.key});
   @override
@@ -49,7 +116,7 @@ class _OwnerPnlScreenState extends State<OwnerPnlScreen> {
       final r = await context.read<AppState>().api.adminPnl(days: _days);
       if (!mounted) return;
       setState(() {
-        _data = r;
+        _data = pnlFromServer(r);
         _status = _Status.ok;
       });
     } on ApiException catch (e) {
@@ -109,6 +176,8 @@ class _OwnerPnlScreenState extends State<OwnerPnlScreen> {
             .map((e) => e.cast<String, dynamic>())
             .toList() ??
         const <Map<String, dynamic>>[];
+    // e2e-51-38: the server sends users per plan as a map of counts
+    final planUsers = (_data['plan_users'] as Map?)?.cast<String, dynamic>() ?? const {};
     final margins = (_data['margin_per_feature'] as List?)
             ?.whereType<Map>()
             .map((e) => e.cast<String, dynamic>())
@@ -151,11 +220,27 @@ class _OwnerPnlScreenState extends State<OwnerPnlScreen> {
               const SizedBox(height: Gap.lg),
             ],
             _breakEvenCard(t, scheme, breakEven),
-            if (segments.isNotEmpty) ...[
+            if (segments.isNotEmpty || planUsers.isNotEmpty) ...[
               const SizedBox(height: Gap.lg),
               _sectionTitle(t.pnlSegmentsTitle, Icons.pie_chart_outline_rounded, scheme),
               const SizedBox(height: Gap.sm),
               for (final s in segments) _marginRow(t, scheme, s, isSegment: true),
+              for (final e in [
+                ('free', t.discoverMgrSegFree),
+                ('premium', t.discoverMgrSegPremium),
+                ('business', t.discoverMgrSegBusiness),
+              ])
+                if (planUsers[e.$1] is num)
+                  Padding(
+                    key: ValueKey('pnl_plan_${e.$1}'),
+                    padding: const EdgeInsets.only(bottom: Gap.xs),
+                    child: Row(children: [
+                      Expanded(child: Text(e.$2, style: AType.bodyMedium)),
+                      Text(fmtInt(context, _int(planUsers[e.$1])),
+                          style: AType.bodyMedium.copyWith(
+                              fontWeight: FontWeight.w700, fontFeatures: AFonts.tabular)),
+                    ]),
+                  ),
             ],
             if (margins.isNotEmpty) ...[
               const SizedBox(height: Gap.lg),

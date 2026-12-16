@@ -44,7 +44,7 @@ class Base(OwnerBase):
                                           email="rahim@example.com")
 
     def act(self, kind, uid=None, **data):
-        d = {"kind": kind, **data}
+        d = {"kind": kind, "confirm": "1", **data}
         return self.post("/owner/users/%d/act" % (uid or self.u.pk), d)
 
 
@@ -368,7 +368,7 @@ class StaffTests(Base):
     def test_moderator_suspends_and_reviews_reports(self):
         s, c = self.staff_client("moderator", "01710002003")
         self.assertEqual(self.spost(c, "/owner/users/%d/act" % self.u.pk,
-                                    {"kind": "suspend", "days": "2",
+                                    {"kind": "suspend", "days": "2", "confirm": "1",
                                      "reason": "abuse"}).status_code, 302)
         self.assertEqual(c.get("/owner/channel-reports").status_code, 200)
         self.assertEqual(c.get("/owner/payments").status_code, 403)
