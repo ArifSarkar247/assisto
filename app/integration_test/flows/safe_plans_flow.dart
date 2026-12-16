@@ -18,10 +18,17 @@
 //        guardian (server) and "Also looking after" shows B; a third
 //        guardian is refused with the honest limit line (free = 2);
 //        A removes B again (everyone told)
+//   sp4  rows-31-49-43, in Bangla: B approved as E's second guardian -> E
+//        (the child's own phone, its own session) presses SOS -> BOTH
+//        guardians get it with E's name (server), then the all-clear; E's
+//        "Remove" cannot silence B (server keeps B, E's page shows no
+//        remove button for B); Guardians + Safety plans pages in Bangla at
+//        200% text without layout errors; tidy: A removes B
 import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
+import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/guardian_request_screen.dart';
 import 'package:assisto/widgets/emergency_sos_panel.dart';
 import 'package:assisto/widgets/journey_api.dart';
@@ -75,6 +82,36 @@ Future<bool> _reachable() async {
   } finally {
     hc.close(force: true);
   }
+}
+
+final AppLocalizations _bn = lookupAppLocalizations(const Locale('bn'));
+const _phoneE = '01700000006'; // seed_safe_faith: E = A's child (school mode)
+
+/// The child's own phone: E signed in on its own harness device (the app's
+/// session is never touched).
+Future<ApiClient> _child(RFlow f) async {
+  final tok = await f.net(() async {
+    final keep = AppConfig.authToken;
+    final dev = AppConfig.deviceId;
+    AppConfig.deviceId = 'safeplans-child-e';
+    try {
+      return (await ApiClient().login(identifier: _phoneE, password: Seed.password)).token;
+    } finally {
+      AppConfig.deviceId = dev;
+      AppConfig.authToken = keep;
+    }
+  });
+  return ApiClient.detached(tok)..lang = 'bn';
+}
+
+Future<int> _uid(RFlow f, ApiClient api) async {
+  final me = await f.net(() => api.getJson('/me'));
+  return ((me['id'] ?? (me['user'] as Map?)?['id']) as num).toInt();
+}
+
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
 }
 
 Future<int> _left(RFlow f, ApiClient api) async {
@@ -332,4 +369,119 @@ void registerSafePlansFlows() {
       await f.shot('removed');
     });
   }, timeout: const Duration(minutes: 5));
+
+  realityFlow('sp4_both_guardians_bn200', 'Safety plans proof',
+      'Bangla: E\'s SOS reaches BOTH guardians (A + approved B) + all-clear; E cannot silence B; Guardians + Safety plans in Bangla at 200%',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final apiB = await f.h.backend(userB: true);
+    final apiE = await _child(f);
+    final eId = await _uid(f, apiE);
+    final bId = await _uid(f, apiB);
+    final kids = ((await f.net(() => api.getJson('/guardians/children')))['children'] as List)
+        .cast<Map>();
+    final e = kids.firstWhere((k) => k['child_user_id'] == eId,
+        orElse: () => throw TestFailure('E is not A\'s child here (seed_safe_faith?): $kids'));
+    final key = '${e['key']}';
+    if (f.app.locale?.languageCode != 'bn') {
+      await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
+      await f.pumpFor(const Duration(seconds: 2));
+    }
+    int? linkId;
+    try {
+      await f.step('B becomes E\'s second guardian (code -> join -> A approves)', () async {
+        // a clean pair: any old link of B for E goes first (re-runs)
+        final old = await f.net(() => api.getJson('/guardians/links'));
+        for (final l in [...(old['co_guardians'] as List), ...(old['to_approve'] as List)]
+            .cast<Map>()) {
+          if (l['child_id'] == eId) {
+            await f.net(() => api.postJson('/guardians/links/${l['id']}/remove'));
+          }
+        }
+        final inv = await f.net(() => api.postJson('/guardians/invites', {'child_id': eId}));
+        final j = await f.net(() => apiB.postJson('/guardians/join', {'code': inv['code']}));
+        linkId = (j['id'] as num).toInt();
+        await f.net(() => api.postJson('/guardians/links/$linkId/approve'));
+        await f.eventually('server: B guards E', () async {
+          final kb = ((await apiB.getJson('/guardians/children'))['children'] as List).cast<Map>();
+          return kb.any((k) => k['child_user_id'] == eId);
+        });
+      });
+      await f.step('E presses SOS on the child\'s phone -> BOTH A and B get it (server)', () async {
+        final cid = 'sp4-$_tag';
+        final r = await f.net(() => apiE.postJson('/family/sos',
+            {'lat': 23.7806, 'lng': 90.4071, 'client_id': cid, 'source': 'e2e'}));
+        f.note('SOS answer: $r');
+        for (final (who, c) in [('A', api), ('B', apiB)]) {
+          await f.eventually('$who received E\'s SOS', () async {
+            final rows = ((await c.getJson('/family/alerts'))['received'] as List).cast<Map>();
+            return rows.any((x) => x['kind'] == 'sos' && x['from_user_id'] == eId && x['active'] != false);
+          });
+        }
+        // A's own screen: the SOS card names E
+        await f.openRoute('family_alerts', settleSeconds: 4);
+        await f.waitFor(_sees('Dipu'), seconds: 20, what: 'E\'s SOS on A\'s alerts screen');
+        await f.shot('sos-both-guardians-bn');
+        await f.back();
+      });
+      await f.step('E: "I am safe" -> both guardians get the all-clear', () async {
+        await f.net(() => apiE.postJson('/family/sos/resolve'));
+        for (final (who, c) in [('A', api), ('B', apiB)]) {
+          await f.eventually('$who got the all-clear', () async {
+            final rows = ((await c.getJson('/family/alerts'))['received'] as List).cast<Map>();
+            return rows.any((x) => x['kind'] == 'sos_resolved' && x['from_user_id'] == eId);
+          });
+        }
+      });
+      await f.step('E cannot silence B: no remove button, and the server keeps B', () async {
+        final mine = ((await f.net(() => apiE.getJson('/guardians/mine')))['guardians'] as List)
+            .cast<Map>();
+        final b = mine.firstWhere((g) => g['id'] == bId,
+            orElse: () => throw TestFailure('E does not see B as a guardian: $mine'));
+        f.note('E sees B: removable=${b['removable']} sources=${b['sources']}');
+        if (b['removable'] == true) throw TestFailure('E is offered "Remove" for B: $b');
+        final r = await f.net(() => apiE.postJson('/guardians/mine/$bId/remove'));
+        final kept = (r['kept'] as List? ?? const []).cast<Map>();
+        if (!kept.any((k) => k['kind'] == 'co_guardian')) {
+          throw TestFailure('the answer does not say B stays: $r');
+        }
+        final kb = ((await f.net(() => apiB.getJson('/guardians/children')))['children'] as List)
+            .cast<Map>();
+        if (!kb.any((k) => k['child_user_id'] == eId)) throw TestFailure('B lost E after E\'s remove');
+      });
+      await f.step('Bangla at 200%: Guardians page (E\'s card names B) + Safety plans', () async {
+        await f.backToHome();
+        f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        try {
+          await f.pumpFor(const Duration(seconds: 1));
+          await f.openRoute('guardians', settleSeconds: 4);
+          final co = await f.scrollToBuilt(find.byKey(ValueKey('cga-co-$key')), seconds: 20,
+              what: '"Also looking after" on E\'s card at 200%');
+          final coText = f.tester.widget<Text>(co).data ?? '';
+          if (!coText.contains(Seed.nameB)) throw TestFailure('E\'s card says "$coText", not B');
+          await f.shot('guardians-bn-200');
+          _noLayoutError(f, 'guardians');
+          await f.back();
+          await f.openRoute('safe_plans', settleSeconds: 4);
+          await f.waitFor(_sees(_bn.spCurrentPlan), seconds: 20, what: 'Safety plans in Bangla');
+          await f.scrollToBuilt(_sees(_bn.spAlwaysFreeTitle), what: '"safety is always free" at 200%');
+          await f.shot('safe-plans-bn-200');
+          _noLayoutError(f, 'safe plans');
+          await f.back();
+        } finally {
+          f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+        }
+      });
+    } finally {
+      if (linkId != null) {
+        try {
+          await f.net(() => api.postJson('/guardians/links/$linkId/remove'));
+        } catch (_) {}
+      }
+      await f.backToHome();
+      await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
+      await f.pumpFor(const Duration(seconds: 2));
+    }
+  }, timeout: const Duration(minutes: 6));
 }

@@ -20,6 +20,12 @@
 //        a bad amount is refused; offline -> honest line, the entry is KEPT and
 //        Retry saves it exactly once when back online; offline reopen -> the
 //        saved copy with the offline banner; delete -> gone on the server
+//   rf4  rows-31-49-43, Bangla money: last month's order never counts in
+//        this month; ১,২৩,৪৫৬.৭৮ (lakh commas) -> server 12345678 poisha,
+//        month ৳১,২৩,৪৫৬.৭৮ + "১টি অর্ডার"; Edit shows the amount in Bangla
+//        digits and saving it unchanged keeps the exact poisha (one row);
+//        Ride & food + the diary + the add form at 200% text without
+//        layout errors
 import 'dart:io';
 
 import 'package:assisto/api.dart';
@@ -175,6 +181,11 @@ Future<bool> _reachable() async {
   } finally {
     hc.close(force: true);
   }
+}
+
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
 }
 
 Future<void> _online(RFlow f) async {
@@ -482,4 +493,104 @@ void registerRideFoodProofFlows() {
     }
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 8));
+
+  // ------------------------------------------------------------ rf4
+  realityFlow('rf4_bangla_200_month_money', 'Ride & food',
+      'Bangla money: last month never counts; ১,২৩,৪৫৬.৭৮ -> 12345678 poisha + month total; Edit in Bangla digits keeps the poisha; ride + diary + form at 200%',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    await _clearLocal(f);
+    await f.net(() async {
+      for (final r in await _ordersRaw(api)) {
+        await api.deleteItem(_orders, (r['id'] as num).toInt());
+      }
+    });
+    final now = DateTime.now();
+    final prev = DateTime(now.year, now.month - 1, 1);
+    String iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}';
+    try {
+      await f.step('last month\'s ৳৫০০ order (server) + open the diary', () async {
+        await f.net(() => api.createItem(_orders,
+            {'date': iso(prev), 'provider': 'foodpanda', 'what': 'পুরোনো $_tag', 'amount': 50000}));
+        await _openRide(f);
+        final card = find.byKey(const ValueKey('ride-food-log'));
+        await f.scrollToBuilt(card, what: 'food-order diary card');
+        await f.tap(card, settleSeconds: 3);
+        await f.waitFor(find.byType(FoodLogScreen), what: 'diary');
+        await f.waitFor(find.byKey(const ValueKey('food-month-spent')), seconds: 20, what: 'month total');
+        f.expectVisible(find.text('৳০'), 'this month ৳০ (last month not counted)');
+        await f.shot('diary-last-month-only');
+      });
+      await f.step('order ১,২৩,৪৫৬.৭৮ -> server 12345678 poisha, month ৳১,২৩,৪৫৬.৭৮, ১টি অর্ডার', () async {
+        final empty = find.byKey(const ValueKey('life-empty-add'));
+        await f.tap(empty.evaluate().isNotEmpty ? empty : find.byKey(const ValueKey('life-add')),
+            settleSeconds: 2);
+        await f.tap(find.byKey(const ValueKey('life-choice-provider-foodpanda')), settleSeconds: 1);
+        await f.tester.enterText(find.byKey(const ValueKey('life-field-what')), 'দাওয়াত $_tag');
+        await f.tester.enterText(find.byKey(const ValueKey('life-field-amount')), '১,২৩,৪৫৬.৭৮');
+        await f.pumpFor(const Duration(milliseconds: 400));
+        await f.tap(find.byKey(const ValueKey('life-form-save')), settleSeconds: 3);
+        await f.eventually('server row 12345678 poisha today', () async {
+          final rows = await _ordersRaw(api);
+          return rows.any((r) => r['amount'] == 12345678 && r['date'] == iso(now));
+        });
+        await f.waitFor(find.text('৳১,২৩,৪৫৬.৭৮'), what: 'month total with lakh commas');
+        f.expectVisible(find.text(_bd(_bn.p3lFoodOrders(1))), '১টি অর্ডার (last month not counted)');
+        await f.shot('diary-lakh-total');
+      });
+      await f.step('Edit: the amount shows in Bangla digits; saving unchanged keeps 12345678 (one row)', () async {
+        final row = find.ancestor(of: _sees('দাওয়াত $_tag'), matching: find.byType(ListTile));
+        await f.scrollToBuilt(row, what: 'the order row');
+        await f.tap(row.first, settleSeconds: 2);
+        final fld = find.byKey(const ValueKey('life-field-amount'));
+        await f.waitFor(fld, what: 'edit form');
+        final shown = f.tester.widget<TextField>(fld).controller?.text ?? '';
+        if (shown != '১২৩৪৫৬.৭৮') throw TestFailure('edit shows "$shown", expected ১২৩৪৫৬.৭৮');
+        await f.shot('diary-edit-bn-digits');
+        await f.tap(find.byKey(const ValueKey('life-form-save')), settleSeconds: 3);
+        await f.eventually('still one row of 12345678 this month', () async {
+          final rows = (await _ordersRaw(api)).where((r) => r['date'] == iso(now)).toList();
+          return rows.length == 1 && rows.single['amount'] == 12345678;
+        });
+        await f.waitFor(find.text('৳১,২৩,৪৫৬.৭৮'), what: 'same month total after edit');
+      });
+      await f.step('200% text: diary, add form, Ride & food without layout errors', () async {
+        await f.backToHome();
+        f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        try {
+          await f.pumpFor(const Duration(seconds: 1));
+          await _openRide(f);
+          await f.shot('ride-200');
+          await f.scrollToBuilt(find.byKey(const ValueKey('ride-provider-pathao')), what: 'Pathao tile at 200%');
+          await f.shot('ride-200-providers');
+          final card = find.byKey(const ValueKey('ride-food-log'));
+          await f.scrollToBuilt(card, what: 'diary card at 200%');
+          await f.tap(card, settleSeconds: 3);
+          await f.waitFor(find.byKey(const ValueKey('food-month-spent')), seconds: 20, what: 'diary at 200%');
+          await f.shot('diary-200');
+          _noLayoutError(f, 'diary');
+          await f.tap(find.byKey(const ValueKey('life-add')), settleSeconds: 2);
+          await f.waitFor(find.byKey(const ValueKey('life-field-amount')), what: 'add form at 200%');
+          await f.shot('diary-form-200');
+          _noLayoutError(f, 'add form');
+          await f.tester.binding.handlePopRoute();
+          await f.pumpFor(const Duration(seconds: 1));
+        } finally {
+          f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+        }
+      });
+    } finally {
+      f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      await f.net(() async {
+        for (final r in await _ordersRaw(api)) {
+          await api.deleteItem(_orders, (r['id'] as num).toInt());
+        }
+      });
+    }
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 6));
 }

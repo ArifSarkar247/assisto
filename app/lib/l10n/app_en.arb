@@ -42352,6 +42352,16 @@
       }
     }
   },
+  "g2RemovedButGuardian": "{name}'s trip sharing stopped. {name} stays your guardian — {owner} approved it, and only a guardian can change that.",
+  "@g2RemovedButGuardian": {
+    "description": "rows-31-49-43: child removed a co-guardian's trip; the approved guardian link stays",
+    "placeholders": {"name": {"type": "String"}, "owner": {"type": "String"}}
+  },
+  "g2CoGuardianOnlyGuardian": "Added as a guardian with {name}'s approval — only a guardian can remove them.",
+  "@g2CoGuardianOnlyGuardian": {
+    "description": "rows-31-49-43: child's Who-can-see-me card for an approved second guardian",
+    "placeholders": {"name": {"type": "String"}}
+  },
   "g2SrcCoGuardian": "Approved guardian",
   "@g2SrcCoGuardian": {
     "description": "guardian2 (PART 6 two guardians): g2SrcCoGuardian"

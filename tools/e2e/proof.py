@@ -61,10 +61,10 @@ BOARD = {
     "41i_itag_tag": [35],
     # e2e-49-31: safety plans + two guardians (e2e.yml group=start+safeplans)
     "sp1_safety_plan_page": [49], "sp2_requests_out_sos_free": [49, 3],
-    "sp3_two_guardians": [49],
+    "sp3_two_guardians": [49], "sp4_both_guardians_bn200": [49],
     # e2e-49-31: Quran / Noorani / Ramadan (e2e.yml group=start+quranproof)
     "qr1_quran_read_bookmark_offline": [31], "qr2_noorani_lesson_progress": [31],
-    "qr3_ramadan_tracker_offline": [31],
+    "qr3_ramadan_tracker_offline": [31], "qr4_bangla_verbatim_position_200": [31],
     # e2e-16-20: Agent Core + voice & text actions (e2e.yml group=start+agentvoice)
     "ag1_goal_to_tasks": [16], "ag2_approval_never_alone": [16],
     "ag3_offline_queued_once": [16], "va1_call_confirm": [20],
@@ -75,7 +75,7 @@ BOARD = {
     "fc2_food_photo_fail_refund_offline": [37], "fc3_food_list_goal_delete": [37],
     # e2e-17-43: ride & food (e2e.yml group=start+ridefood)
     "rf1_ride_food_handoff_bn": [43], "rf2_ride_open_fails_retry": [43],
-    "rf3_food_diary_money_offline_bn": [43],
+    "rf3_food_diary_money_offline_bn": [43], "rf4_bangla_200_month_money": [43],
     # e2e-42-44: wedding RSVP + farmer mode (e2e.yml group=start+wedfarm)
     "we1_event_guest_rsvp_link": [42], "we2_family_link_stale_edit_revoke": [42],
     "we3_budget_bangla_digits": [42], "we4_offline_and_bangla_200": [42],

@@ -16,9 +16,24 @@
 //        -> tracker: tick Fajr + 2 Quran pages + fast day 1 -> leave and
 //        reopen: all kept -> backend unreachable: the saved times are shown
 //        with their date (not an error) -> online again
+//   qr4  rows-31-49-43, in Bangla: the Quran text ON THE PHONE is the
+//        licensed Tanzil Uthmani file byte for byte (sha256 = SOURCES.txt,
+//        works for the packed .gz and the build-unpacked .txt) and every
+//        verse of Al-Ikhlas on screen equals its line exactly; Bangla sura
+//        names + Bangla-digit jump; reading position: scroll Al-Baqara ->
+//        the saved verse is the first one really on screen -> leave the
+//        Quran -> Continue reading names it (Bangla digits) and opens there;
+//        200% text: list + reader without layout errors; backend down ->
+//        the Arabic still there + the honest Bangla line
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:assisto/config.dart';
+import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/l10n/quran_sura_names_bn.dart' show suraNameBn;
+import 'package:assisto/quran/quran_asset.dart';
+import 'package:assisto/quran/quran_store.dart';
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:assisto/l10n/quran_learn_content.dart' show kQlStages;
 import 'package:assisto/widgets/ramadan_district.dart' show RamadanCache;
 import 'package:assisto/widgets/ramadan_fasting_tracker.dart';
@@ -72,6 +87,32 @@ Future<void> _openSura(RFlow f, int n) async {
   await f.scrollToBuilt(tile, what: 'sura $n in the list');
   await f.tap(tile, settleSeconds: 3);
   await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader of sura $n');
+}
+
+final AppLocalizations _bn = lookupAppLocalizations(const Locale('bn'));
+// assets/quran/SOURCES.txt: sha256 of the uncompressed Tanzil Uthmani 1.1
+const _uthmaniSha = '7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326';
+
+String _bd(Object v) {
+  const d = '০১২৩৪৫৬৭৮৯';
+  return '$v'.replaceAllMapped(RegExp(r'[0-9]'), (m) => d[int.parse(m[0]!)]);
+}
+
+/// One verse's row in the reader (the Container carrying its GlobalKey).
+Finder _tile(int aya) => find.ancestor(
+    of: find.byKey(Key('quran-bm-$aya')),
+    matching: find.byWidgetPredicate((w) => w is Container && w.key is GlobalKey));
+
+void _noLayoutError(RFlow f, String where) {
+  final e = f.tester.takeException();
+  if (e != null) throw TestFailure('layout error at 200% ($where): ${'$e'.split('\n').first}');
+}
+
+Future<void> _jump(RFlow f, String ref) async {
+  await f.tester.enterText(find.byKey(const Key('quran-search')), ref);
+  await f.pumpFor(const Duration(milliseconds: 600));
+  await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
+  await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader for $ref');
 }
 
 void registerQuranProofFlows() {
@@ -270,4 +311,134 @@ void registerQuranProofFlows() {
       await f.tester.runAsync(() => RamadanCache.setDistrict('dhaka'));
     });
   }, timeout: const Duration(minutes: 5));
+
+  realityFlow('qr4_bangla_verbatim_position_200', 'Quran proof',
+      'Bangla: phone text = licensed Tanzil (sha256) + Al-Ikhlas verbatim on screen; reading position = first verse on screen, kept after leaving; 200% list + reader; offline honest Bangla line',
+      (f) async {
+    await f.home();
+    if (f.app.locale?.languageCode != 'bn') {
+      await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
+      await f.pumpFor(const Duration(seconds: 2));
+    }
+    try {
+      late List<String> lines; // the licensed file's verse lines, global order
+      await f.step('the Quran text on this phone is the licensed Tanzil file, byte for byte', () async {
+        final raw = await f.net(() async => gzAssetText(await loadGzAsset(QuranStore.uthmaniAsset)));
+        final sum = sha256.convert(utf8.encode(raw)).toString();
+        if (sum != _uthmaniSha) throw TestFailure('Uthmani text on the phone changed: sha256 $sum');
+        lines = parseTanzil(raw, QuranStore.totalAyas).lines;
+        f.note('phone Uthmani sha256 = SOURCES.txt pin; ${lines.length} verses');
+      });
+      await f.step('Bangla: the sura list in Bangla; jump "১১২:১" (Bangla digits)', () async {
+        await f.openRoute('quran', settleSeconds: 1);
+        await f.waitFor(find.byKey(const Key('quran-sura-1')), seconds: 30, what: 'sura list');
+        f.expectVisible(find.descendant(
+            of: find.byKey(const Key('quran-sura-1')), matching: _sees(suraNameBn(1))),
+            'Al-Fatiha by its Bangla name');
+        await f.shot('quran-list-bn');
+        await _jump(f, '১১২:১');
+      });
+      await f.step('Al-Ikhlas: every verse on screen = the licensed line, exactly', () async {
+        final d = await f.net(() => QuranStore.load());
+        final s112 = d.suras[111];
+        for (var a = 1; a <= s112.ayas; a++) {
+          final want = lines[s112.start + a - 1];
+          await f.scrollToBuilt(find.byKey(Key('quran-bm-$a')), what: 'verse 112:$a');
+          final shown = find.descendant(of: _tile(a), matching: find.text(want));
+          if (shown.evaluate().isEmpty) {
+            throw TestFailure('112:$a on screen is not the licensed text');
+          }
+          // the verse badge in Bangla digits
+          f.expectVisible(find.descendant(of: _tile(a), matching: find.text(_bd('112:$a'))),
+              'badge ${_bd('112:$a')}');
+        }
+        await f.shot('ikhlas-verbatim-bn');
+        await f.back();
+      });
+      int saved = 0;
+      await f.step('reading position: scroll Al-Baqara -> the saved verse is the first one on screen', () async {
+        await _jump(f, '২:১');
+        final list = find.byKey(const Key('quran-reader'));
+        for (var i = 0; i < 4; i++) {
+          await f.tester.drag(list, const Offset(0, -420));
+          await f.pumpFor(const Duration(milliseconds: 900));
+        }
+        await f.pumpFor(const Duration(seconds: 1));
+        final last = await f.net(() => QuranPrefs.lastRead());
+        if (last == null || last.sura != 2 || last.aya < 2) {
+          throw TestFailure('last read after scrolling = ${last?.key}');
+        }
+        saved = last.aya;
+        final top = f.tester.getTopLeft(list).dy;
+        final t = _tile(saved);
+        if (t.evaluate().isEmpty || f.tester.getRect(t).bottom <= top) {
+          throw TestFailure('saved 2:$saved is not on screen (list top $top)');
+        }
+        final prev = _tile(saved - 1);
+        if (prev.evaluate().isNotEmpty && f.tester.getRect(prev).bottom > top + 1) {
+          throw TestFailure('2:${saved - 1} is still on screen but 2:$saved was saved');
+        }
+        f.note('saved 2:$saved = the first verse below the app bar');
+        await f.shot('baqara-position');
+        await f.backToHome();
+      });
+      await f.step('leave + reopen the Quran: Continue reading names 2:$saved and opens there', () async {
+        await f.openRoute('quran', settleSeconds: 2);
+        final c = await f.waitFor(find.byKey(const Key('quran-continue')), seconds: 30,
+            what: 'Continue reading');
+        f.expectVisible(find.descendant(of: c, matching: _sees(_bn.qrnVerseN(_bd(saved)))),
+            'Continue names verse ${_bd(saved)}');
+        await f.shot('continue-bn');
+        await f.tap(c, settleSeconds: 3);
+        await f.waitFor(find.byKey(Key('quran-bm-$saved')), seconds: 20, what: 'reader at 2:$saved');
+        f.expectVisible(find.byKey(const Key('quran-show-earlier')), '"show earlier" (opened mid-sura)');
+        if (find.byKey(Key('quran-bm-${saved - 1}')).evaluate().isNotEmpty) {
+          throw TestFailure('the reader did not open at 2:$saved');
+        }
+        await f.back();
+      });
+      await f.step('200% text: list + reader without layout errors', () async {
+        await f.backToHome();
+        f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        try {
+          await f.pumpFor(const Duration(seconds: 1));
+          await f.openRoute('quran', settleSeconds: 2);
+          await f.waitFor(find.byKey(const Key('quran-sura-1')), seconds: 30, what: 'list at 200%');
+          await f.shot('quran-list-200');
+          _noLayoutError(f, 'list');
+          await f.tap(find.byKey(const Key('quran-sura-1')), settleSeconds: 3);
+          await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader at 200%');
+          await f.scrollToBuilt(find.byKey(const Key('quran-bm-7')), what: '1:7 at 200%');
+          await f.shot('fatiha-200');
+          _noLayoutError(f, 'reader');
+          await f.back();
+        } finally {
+          f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+        }
+        await f.backToHome();
+      });
+      await f.step('backend down in Bangla: Arabic there + the honest Bangla line', () async {
+        await _net(f, 'block');
+        try {
+          await f.openRoute('quran', settleSeconds: 1);
+          await f.waitFor(find.byKey(const Key('quran-sura-1')), seconds: 30, what: 'sura list offline');
+          await _jump(f, '১০৩:১');
+          await f.waitFor(find.byKey(const Key('quran-meaning-retry')), seconds: 40,
+              what: 'honest line + Try again');
+          f.expectVisible(_sees(_bn.qrnMeaningOffline), 'the Bangla offline line');
+          final d = await f.net(() => QuranStore.load());
+          f.expectVisible(find.text(d.ar(const AyaRef(103, 1))), 'the Arabic of 103:1');
+          await f.shot('asr-offline-bn');
+        } finally {
+          await _net(f, 'unblock');
+        }
+        await f.backToHome();
+      });
+    } finally {
+      f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      await f.backToHome();
+      await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
+      await f.pumpFor(const Duration(seconds: 2));
+    }
+  }, timeout: const Duration(minutes: 6));
 }

@@ -521,9 +521,25 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
   /// Remember the first verse on screen as "last read" when scrolling stops.
   bool _onScroll(ScrollNotification n) {
     if (n is! ScrollEndNotification) return false;
-    final listBox = context.findRenderObject() as RenderBox?;
-    if (listBox == null) return false;
-    final top = listBox.localToGlobal(Offset.zero).dy + kToolbarHeight;
+    // rows-31-49-43: measured AFTER the next layout — at ScrollEnd the rows
+    // still sit where the previous frame put them (the last move was not
+    // laid out yet), so the saved verse lagged one move behind.
+    final ctx = n.context;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _saveFirstVisible(ctx));
+    WidgetsBinding.instance.scheduleFrame();
+    return false;
+  }
+
+  void _saveFirstVisible(BuildContext? listCtx) {
+    if (!mounted) return;
+    // rows-31-49-43: the list's OWN top edge. It was the whole screen's top
+    // + a toolbar height, which ignores the status bar: a verse hidden under
+    // the app bar counted as "on screen", so Continue reading reopened one
+    // verse (or more, at 200% text) too early.
+    final ro = (listCtx != null && listCtx.mounted ? listCtx.findRenderObject() : null) ??
+        context.findRenderObject();
+    if (ro is! RenderBox || !ro.attached) return;
+    final top = ro.localToGlobal(Offset.zero).dy;
     int? first;
     _keys.forEach((aya, k) {
       final b = k.currentContext?.findRenderObject() as RenderBox?;
@@ -534,7 +550,6 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
       }
     });
     if (first != null) QuranPrefs.setLastRead(AyaRef(widget.sura, first!));
-    return false;
   }
 
   Future<void> _settings() async {
@@ -693,8 +708,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
             ]));
       }
       if (bn == null && (_on(QvLine.bn) || _on(QvLine.en))) {
-        lines.add(Row(key: const Key('quran-meaning-retry'), children: [
-          Expanded(child: Text(t.qrnMeaningOffline, style: AType.bodySmall)),
+        // rows-31-49-43: a Wrap — at 200% text the Row overflowed (the
+        // "Try again" button pushed off screen)
+        lines.add(Wrap(
+            key: const Key('quran-meaning-retry'),
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+          Text(t.qrnMeaningOffline, style: AType.bodySmall),
           TextButton(
             style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
             onPressed: _loadMeaning,
