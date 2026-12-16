@@ -195,7 +195,8 @@ class BoundedRuntimeTests(TestCase):
         self.assertIn("70s", st["detail"])
         self.assertIn("slow", H.BAD_JOB)
         snap = {"jobs": [dict(st, name=job.name, cron_line=job.cron_line())], "services": []}
-        (key, bad, _detail, need), = H.checks_from(snap)
+        # opslife: checks_from also returns the off-site row — test the job row
+        (key, bad, _detail, need), = [c for c in H.checks_from(snap) if c[0] != "offsite"]
         self.assertTrue(bad)
         self.assertEqual(need, 2)
 
