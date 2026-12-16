@@ -547,7 +547,7 @@ class _PlacementPageState extends State<_PlacementPage> {
             result: _result!,
             levelName: widget.pack.levelName(context, '${_result!['level']}'),
             estimate: widget.pack.estimate(context)),
-        CertOfferButton(offer: _result!['cert']),
+        CertOfferButton(offer: _result!['cert'], passed: _result!['passed']),
         const SizedBox(height: Gap.md),
       ],
       for (var i = 0; i < qs.length; i++)
@@ -1108,7 +1108,7 @@ class _MockTestPageState extends State<MockTestPage> {
             result: _result!,
             levelName: _p?.levelName(context, '${_result!['level']}') ?? '${_result!['level']}',
             estimate: _p?.estimate(context) ?? ''),
-        CertOfferButton(offer: _result!['cert']),
+        CertOfferButton(offer: _result!['cert'], passed: _result!['passed']),
         const SizedBox(height: Gap.md),
       ],
       if (noBack) ...[
@@ -1376,13 +1376,30 @@ class _SpeakPromptPageState extends State<SpeakPromptPage> {
 /// certificate itself is issued by the server (/learn/certs/claim).
 class CertOfferButton extends StatelessWidget {
   final Object? offer;
-  const CertOfferButton({super.key, required this.offer});
+  /// e2e-47-32: the server's `passed` for this result. `false` = the honest
+  /// "a certificate needs a pass" line instead of silence.
+  final Object? passed;
+  const CertOfferButton({super.key, required this.offer, this.passed});
   @override
   Widget build(BuildContext context) {
     final o = offer;
-    if (o is! Map || '${o['token'] ?? ''}'.isEmpty) return const SizedBox.shrink();
     if (!FeatureFlags.instance.isOn(lc.kLearnCertFlag)) return const SizedBox.shrink();
     final tr = AppLocalizations.of(context);
+    if (o is! Map || '${o['token'] ?? ''}'.isEmpty) {
+      if (passed != false) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: Gap.sm),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.workspace_premium_outlined,
+              color: Theme.of(context).colorScheme.ds.muted),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Text(tr.lc32NeedPass,
+                key: const Key('lw-cert-need-pass'), style: AType.bodyMedium),
+          ),
+        ]),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: Gap.sm),
       child: FilledButton.tonalIcon(

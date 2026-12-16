@@ -97,6 +97,9 @@ BOARD = {
     # restore (row 50) (e2e.yml group=start+chanlink)
     "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],
     "cx4_backup_restore": [50],
+    # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
+    "lc1_fail_pass_claim_pdf_verify": [32], "lc2_offline_bn200": [32],
+    "lc3_revoke_verify_revoked": [32],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -181,6 +184,10 @@ def expected():
         # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
         files = ["app/integration_test/flows/cv_mock_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:cv|mi)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "learncert" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
+        files = ["app/integration_test/flows/learn_cert_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(lc\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

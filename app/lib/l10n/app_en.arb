@@ -40908,7 +40908,7 @@
   "@lcEmptyAction": {
     "description": "learncert: Assisto learning certificate"
   },
-  "lcEmptyHow": "How: open Language Partner, take the level test, then tap Get my certificate.",
+  "lcEmptyHow": "How: pick a course, pass its level test, then tap Get my certificate.",
   "@lcEmptyHow": {
     "description": "learncert: Assisto learning certificate"
   },
@@ -41004,7 +41004,7 @@
   "@lcPdfReady": {
     "description": "learncert: Assisto learning certificate"
   },
-  "lcPdfFailed": "Could not download the PDF. Please try again.",
+  "lcPdfFailed": "Could not get the PDF — check the internet and try again.",
   "@lcPdfFailed": {
     "description": "learncert: Assisto learning certificate"
   },
@@ -55908,5 +55908,9 @@
   "dlkUnnamedPhone": "Phone",
   "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
   "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
-  "cm29AiAgain": "Try AI feedback again"
+  "cm29AiAgain": "Try AI feedback again",
+  "lc32PickTitle": "Get a certificate",
+  "lc32PickSub": "Pick a course and pass its level test. Then tap Get my certificate.",
+  "lc32QuranSub": "Finish every Qaida or Nazera stage to get a certificate.",
+  "lc32NeedPass": "No certificate for this result: a certificate needs a pass. Practise the weak areas and take the test again."
 }
