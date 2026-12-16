@@ -65,3 +65,9 @@ if os.getenv("C2E_TURN_SECRET"):
 # train-e2e: the Train Tracker E2E (train-e2e.yml) runs a real Redis service
 # for the live state (`train:live:<no>`); every other e2e keeps the cache.
 TRAIN_LIVE_REDIS_URL = os.getenv("TRAIN_LIVE_REDIS_URL", "")
+
+# e2e-51-38: the web Owner Admin is HTTPS-only; the emulator reaches this
+# throw-away server over plain http (10.0.2.2:8700), so the adminfeed group
+# (and only it: e2e.yml sets E2E_OWNER_HTTP) lets the panel answer http.
+if os.getenv("E2E_OWNER_HTTP") == "1":
+    OWNER_ADMIN_REQUIRE_HTTPS = False

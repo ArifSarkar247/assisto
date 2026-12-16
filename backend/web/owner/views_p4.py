@@ -4,6 +4,7 @@ owner-entered gold/fuel prices (every edit audited)."""
 from datetime import date
 
 from django.http import Http404
+from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
@@ -49,14 +50,23 @@ def world(request):
                     val = n
             eff = None
             d = request.POST.get("effective_date", "").strip()
+            # e2e-51-38: "today" is Bangladesh's today (the server clock is
+            # UTC: a price typed at 01:00 Dhaka was dated YESTERDAY), and a
+            # price can't take effect in the future (a typo would show a
+            # future date on every phone and never turn "may have changed")
+            today = timezone.localdate()
             if d and status == 200:
                 try:
                     eff = date.fromisoformat(d)
                 except ValueError:
                     ctx["problems"] = [T["p_invalid_number"]]
                     status = 400
+                else:
+                    if eff > today:
+                        ctx["problems"] = [T["p_future_date"]]
+                        status = 400
             if status == 200:
-                before, after = W.set_admin_value(request.owner, key, val, eff or (date.today() if val else None))
+                before, after = W.set_admin_value(request.owner, key, val, eff or (today if val else None))
                 S.audit(request, request.owner, "world.value", "world:value:%s" % key,
                         before=before, after=after)
                 return done("/owner/world")

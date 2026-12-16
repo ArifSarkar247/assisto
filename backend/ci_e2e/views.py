@@ -407,3 +407,25 @@ class FakePayView(APIView):
             return Response({"ok": False, "reason": "tx_or_result"}, status=400)
         FG.set_result(tx, res)
         return Response({"ok": True, "tx": tx, "result": res})
+
+
+# ---------------------------------------------------------------- e2e-51-38
+class WorldSimView(APIView):
+    """e2e-51-38: the fake Today-feed sources (ci_e2e/world_sim.py): make a
+    source fail / work again, force one refresh, age a feed's last good copy."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        from . import world_sim as WSIM
+        d = request.data or {}
+        op = str(d.get("op") or "")
+        fn = WSIM.OPS.get(op)
+        if fn is None:
+            return Response({"ok": False, "reason": "unknown_op", "ops": sorted(WSIM.OPS)}, status=400)
+        try:
+            with _TICK_LOCK:
+                out = fn(d)
+        except (ValueError, KeyError) as e:
+            return Response({"ok": False, "reason": str(e)[:200]}, status=400)
+        fakes.record("world_sim", op=op)
+        return Response(dict(out, ok=True))
