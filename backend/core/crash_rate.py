@@ -157,8 +157,10 @@ def alert_checks(end=None):
     if not s["enough"]:
         note = "too few users (%d user-days < %d)" % (s["user_days"], s["min_user_days"])
         return [("crash_rate", False, "crash rate: " + note, 1),
-                ("anr_rate", False, "ANR rate: " + note, 1)]
+                ("anr_rate", False, "ANR rate: " + note, 1),
+                new_crash_check()]
     return [
+        new_crash_check(),
         ("crash_rate", s["crash_over"],
          "crash rate %.2f%% over the last 7 days (bar 0.3%%; %d of %d user-days)"
          % (pct(s["crash_rate"]), s["crash_user_days"], s["user_days"]), 1),
@@ -166,3 +168,42 @@ def alert_checks(end=None):
          "ANR rate %.2f%% over the last 7 days (bar 0.2%%; %d of %d user-days)"
          % (pct(s["anr_rate"]), s["anr_user_days"], s["user_days"]), 1),
     ]
+
+
+NEW_CRASH_WINDOW = timedelta(hours=24)
+
+
+def new_crash_check(now=None):
+    """opslife (16 Dec): the rate bars above stay silent below 500 user-days,
+    so with today's few users a brand-new app crash would never reach the
+    owner. This check is bad while a FATAL crash signature (fingerprint) that
+    was never seen before first appeared in the last 24 h — one alert when it
+    turns bad (ops_watch dedupe), a daily reminder while new ones keep coming,
+    "recovered" 24 h after the last new one. ANRs are left to the ANR bar.
+    -> (key, bad, detail, need)."""
+    from .models import ClientErrorReport
+    now = now or timezone.now()
+    since = now - NEW_CRASH_WINDOW
+    try:
+        recent = (ClientErrorReport.objects.filter(_crash_q(), first_at__gte=since,
+                                                     first_at__lte=now)
+                  .values_list("fingerprint", flat=True).distinct())
+        old = set(ClientErrorReport.objects.filter(
+            fingerprint__in=list(recent), first_at__lt=since)
+            .values_list("fingerprint", flat=True))
+        new_fps = [f for f in recent if f not in old]
+    except Exception as e:  # noqa: BLE001 — never break the watch
+        return ("crash_new", False, "new crash check skipped (%s)" % type(e).__name__, 1)
+    if not new_fps:
+        return ("crash_new", False, "no new crash signature in the last 24 h", 1)
+    rows = (ClientErrorReport.objects.filter(fingerprint__in=new_fps, first_at__gte=since,
+                                             first_at__lte=now)
+            .order_by("-last_at"))
+    users = rows.values("user_id").distinct().count()
+    head = rows.first()
+    detail = ("%d NEW app crash signature%s in the last 24 h (%d user%s) — newest: %s in %s, "
+              "build %s, %s %s. Owner Admin -> Reports -> App errors" % (
+                  len(new_fps), "" if len(new_fps) == 1 else "s", users,
+                  "" if users == 1 else "s", head.error_type or "?", head.where or "?",
+                  head.build or "?", head.brand or "?", head.model or ""))
+    return ("crash_new", True, detail[:300], 1)

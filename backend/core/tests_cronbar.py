@@ -69,7 +69,7 @@ LIVE_2NOV = """
 # jobs added to JOBS on 2 Nov that are NOT installed live (honest not_scheduled)
 NOT_INSTALLED_2NOV = {"agent_nudges", "agent_memory_learn", "probashi_daily",
                       "calls_delivery_snapshot", "ai_usage_monthly",
-                      "tcb_prices_fetch"}
+                      "tcb_prices_fetch", "offsite_check"}
 # ezviz_poll_alarms rides the minute_jobs line since 2 Nov (owner order), so
 # the live minute_jobs line already schedules it
 # commands that land from a sibling branch (agent/moneybar) at merge time; on
@@ -195,7 +195,8 @@ class BoundedRuntimeTests(TestCase):
         self.assertIn("70s", st["detail"])
         self.assertIn("slow", H.BAD_JOB)
         snap = {"jobs": [dict(st, name=job.name, cron_line=job.cron_line())], "services": []}
-        (key, bad, _detail, need), = H.checks_from(snap)
+        # opslife: checks_from also returns the off-site row — test the job row
+        (key, bad, _detail, need), = [c for c in H.checks_from(snap) if c[0] != "offsite"]
         self.assertTrue(bad)
         self.assertEqual(need, 2)
 
