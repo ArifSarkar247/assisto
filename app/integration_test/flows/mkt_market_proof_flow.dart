@@ -23,7 +23,8 @@
 //        "best post"
 //   mk4  follow-up (thank-you) approved -> switched on -> the real retention
 //        job runs (fake clock 11:30 Dhaka): B gets it, E (opted out) gets
-//        NOTHING; charged once; a second run sends nothing more
+//        NOTHING; in-app is free (0 credits, as priced); a second run sends
+//        nothing more
 //   mk5  offline: polish with no network -> honest Bangla message, no credit;
 //        opened offline -> error + Try again; Bangla 200% plan + questions
 //   mm1  Market need via the form in Bangla digits (৪ কেজি, budget ৳১০০০,
@@ -492,7 +493,7 @@ void registerMktMarketProofFlows() {
 
   // ------------------------------------------------------------ mk4
   realityFlow('mk4_followup_optout_charged_once', 'Marketing engine',
-      'Thank-you follow-up approved + switched on -> the real retention job (11:30 Dhaka): B gets it, E (said STOP) gets nothing; charged once; second run sends nothing',
+      'Thank-you follow-up approved + switched on -> the real retention job (11:30 Dhaka): B gets it, E (said STOP) gets nothing; in-app send takes 0 credits as priced; second run sends nothing',
       (f) async {
     await f.home();
     await _online(f);
@@ -540,9 +541,11 @@ void registerMktMarketProofFlows() {
       if (toB.length != 1 || '${toB.single['title_bn']}'.isEmpty) throw TestFailure('to B: $toB (all: $rows)');
       if (toE.isNotEmpty) throw TestFailure('PRIVACY: E said STOP but got $toE');
     });
-    await f.step('charged once; a second run sends nothing more', () async {
+    await f.step('free in-app send (0 credits, as priced); a second run sends nothing more', () async {
+      // in-app follow-ups are FREE (pricing row retention_in_app = 0 credits):
+      // nothing may be taken for the send, nor for the second run
       final mid = await _balance(f, api);
-      if (mid >= before) throw TestFailure('the sent follow-up was not charged ($before -> $mid)');
+      if (mid != before) throw TestFailure('an in-app follow-up took credits ($before -> $mid)');
       await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'retention_run', 'advance_min': 0}));
       final now = DateTime.now().toUtc().add(const Duration(hours: 6));
       var target = DateTime.utc(now.year, now.month, now.day, 12, 0);
