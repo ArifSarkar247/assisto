@@ -54,24 +54,75 @@ def log(*a):
     print("[bubbleproof]", *a, flush=True)
 
 
+def ui_dump_all():
+    """Every window, not only the focused one: the bubble lives in WM
+    Shell's own "Bubbles!" overlay window, which a plain `uiautomator dump`
+    (active window only) never contains — run 49689025928 had the bubble on
+    the screenshot yet found no node."""
+    for _ in range(3):
+        out = NP.sh("rm -f /sdcard/bb_ui.xml; uiautomator dump --windows /sdcard/bb_ui.xml >/dev/null 2>&1; "
+                    "cat /sdcard/bb_ui.xml 2>/dev/null",
+                    timeout=60)
+        i = out.find("<?xml")
+        if i >= 0:
+            try:
+                return NP.ET.fromstring(out[i:].strip())
+            except NP.ET.ParseError:
+                pass
+        time.sleep(2)
+    return NP.ui_dump()
+
+
+def shows_all_windows(needles, timeout=40):
+    """Like NP.app_shows, over every window (the expanded bubble is an
+    embedded task inside WM Shell's overlay)."""
+    end = time.time() + timeout
+    texts = []
+    while time.time() < end:
+        time.sleep(3)
+        texts = NP.ui_texts(ui_dump_all(), pkg=PKG)
+        blob = "\n".join(texts)
+        if texts and all(n in blob for n in needles):
+            return True, texts
+    return False, texts
+
+
+def bubbles_window():
+    """WM-level evidence: the "Bubbles!" overlay window and its visibility."""
+    out = NP.sh("dumpsys window windows", timeout=60)
+    keep = []
+    blocks = re.split(r"\n(?=  Window #)", out)
+    for b in blocks:
+        if "Bubbles!" in b.split("\n", 1)[0]:
+            keep.append(b.split("\n", 1)[0].strip())
+            keep += [ln.strip() for ln in b.split("\n") if "mViewVisibility" in ln or "isVisible" in ln][:3]
+    return "\n".join(keep)
+
+
 def bubble_nodes(root):
     out = []
     for n in NP.ui_nodes(root):
         if n.get("package") != "com.android.systemui":
             continue
         rid = n.get("resource-id") or ""
-        if "bubble" in rid and n.get("bounds"):
+        if ("bubble" in rid or "Assisto" in (n.get("content-desc") or "")) and n.get("bounds"):
             out.append(n)
     return out
 
 
 def bubble_icon(root):
     """The collapsed bubble itself (not the expanded container)."""
-    for want in ("bubble_view", "bubble"):
-        for n in bubble_nodes(root):
-            rid = n.get("resource-id") or ""
-            if rid.endswith(":id/" + want) or (want == "bubble" and "bubble" in rid):
-                return n
+    nodes = bubble_nodes(root)
+    for n in nodes:
+        if (n.get("resource-id") or "").endswith(":id/bubble_view"):
+            return n
+    for n in nodes:   # a bubble's description names the app ("<chat> from Assisto")
+        if "Assisto" in (n.get("content-desc") or ""):
+            return n
+    for n in nodes:
+        rid = n.get("resource-id") or ""
+        if "bubble" in rid and "expanded" not in rid and "manage" not in rid:
+            return n
     return None
 
 
@@ -116,7 +167,7 @@ def case_blocked(B, edge_b):
     NP.sh("settings put secure notification_bubbles 0")
     NP.sh("cmd notification set_bubbles %s 0" % PKG)
     other_app_in_front()
-    text = "bubble off %d" % TAG
+    text = "বাবল বন্ধ ফোন %d" % TAG
     m = send(B, edge_b, text)
     c.check("backend sent the message push", m is not None, "")
     if m is None:
@@ -128,7 +179,7 @@ def case_blocked(B, edge_b):
     recs = chat_records()
     c.check("no bubble flag while the phone blocks bubbles",
             recs and all(not (r["flags"] & FLAG_BUBBLE) for r in recs), [hex(r["flags"]) for r in recs])
-    root = NP.ui_dump()
+    root = ui_dump_all()
     c.check("no bubble on screen", bubble_icon(root) is None, [n.get("resource-id") for n in bubble_nodes(root)])
     NP.shot("b1_blocked_settings_front")
     node, root = NP.shade_find(text, timeout=20)
@@ -147,7 +198,7 @@ def case_floats(B, edge_b):
     NP.sh("cmd notification set_bubbles %s 1" % PKG)
     c.r["pref"] = NP.sh("cmd notification get_bubbles %s 2>/dev/null" % PKG).strip()[:80]
     other_app_in_front()
-    text = "bubble on %d" % TAG
+    text = "ভাসমান বাবল %d" % TAG
     case_floats.text = text
     m = send(B, edge_b, text)
     c.check("backend sent the message push", m is not None, "")
@@ -167,14 +218,19 @@ def case_floats(B, edge_b):
     root = None
     node = None
     for _ in range(8):
-        root = NP.ui_dump()
+        root = ui_dump_all()
         node = bubble_icon(root)
         if node is not None:
             break
         time.sleep(2)
     NP.shot("b2_bubble_over_settings")
+    if root is not None:
+        NP.save("b2_ui.xml", NP.ET.tostring(root, encoding="unicode"))
+    win = bubbles_window()
+    c.r["bubbles_window"] = win[:400]
+    c.check("WM shows the \"Bubbles!\" overlay window", "Bubbles!" in win, win[:300])
     c.check("a bubble is on screen (systemui bubble view)", node is not None,
-            [n.get("resource-id") for n in bubble_nodes(root)][:10])
+            [(n.get("resource-id"), n.get("content-desc")) for n in bubble_nodes(root)][:10])
     front = NP.resumed_activity()
     c.r["front"] = front
     c.check("Settings stays in front (the bubble floats, it does not take over)",
@@ -187,13 +243,13 @@ def case_tap(B, edge_b):
     c = NP.Case("b3_tap_opens", [47], "tap the bubble -> the chat opens in the bubble")
     node = getattr(case_floats, "node", None)
     if node is None:
-        root = NP.ui_dump()
+        root = ui_dump_all()
         node = bubble_icon(root)
     if not c.check("a bubble to tap", node is not None, ""):
         return c.done()
     NP.tap_node(node)
     time.sleep(6)
-    ok, texts = NP.app_shows([getattr(case_floats, "text", "bubble on")], timeout=40)
+    ok, texts = shows_all_windows([getattr(case_floats, "text", "ভাসমান বাবল")], timeout=40)
     NP.shot("b3_bubble_expanded")
     acts = NP.sh("dumpsys activity activities | grep -E 'BubbleActivity' | head -3")
     c.r["bubble_activity"] = acts.strip()[:300]
@@ -207,7 +263,7 @@ def case_dismiss(B, edge_b):
     c = NP.Case("b4_dismiss", [47], "drag the bubble to the dismiss target -> gone")
     NP.sh("input keyevent KEYCODE_BACK")  # collapse the expanded bubble
     time.sleep(2)
-    root = NP.ui_dump()
+    root = ui_dump_all()
     node = bubble_icon(root)
     if not c.check("collapsed bubble present before dismiss", node is not None,
                    [n.get("resource-id") for n in bubble_nodes(root)][:10]):
@@ -223,7 +279,7 @@ def case_dismiss(B, edge_b):
     time.sleep(3)
     gone = False
     for _ in range(4):
-        root = NP.ui_dump()
+        root = ui_dump_all()
         if bubble_icon(root) is None:
             gone = True
             break
