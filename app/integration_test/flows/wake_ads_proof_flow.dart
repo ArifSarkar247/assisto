@@ -148,15 +148,18 @@ int _n(Map<String, String> kv, String k) => int.tryParse(kv[k] ?? '') ?? -1;
 
 // ------------------------------------------------------------ ads phone
 class _Hit {
-  _Hit(this.i, this.method, this.unit, this.npa, this.holders, this.screen);
+  _Hit(this.i, this.method, this.unit, this.npa, this.holders, this.screen, {this.extra = ''});
   final int i;
+  /// a load: 'clean' when the request carries no keywords / URLs / extras
+  /// (nothing about the user goes to Google); the SDK config: the rating.
+  final String extra;
   final String method;
   final String unit;
   final bool? npa;
   final Set<String> holders;
   final String screen;
   @override
-  String toString() => '$method unit=$unit npa=$npa held=$holders on=$screen';
+  String toString() => '$method unit=$unit npa=$npa held=$holders on=$screen $extra';
 }
 
 const _umpName = 'plugins.flutter.io/google_mobile_ads/ump';
@@ -191,8 +194,8 @@ class _AdsPhone {
   /// 'fail' = every load answers "no fill"; 'hang' = never answers.
   String loadMode = 'fail';
 
-  void _rec(String m, {String unit = '', bool? npa}) {
-    log.add(_Hit(_i++, m, unit, npa, AdBlockContext.holders, screen));
+  void _rec(String m, {String unit = '', bool? npa, String extra = ''}) {
+    log.add(_Hit(_i++, m, unit, npa, AdBlockContext.holders, screen, extra: extra));
   }
 
   List<_Hit> since(int mark) => log.where((h) => h.i >= mark).toList();
@@ -208,11 +211,19 @@ class _AdsPhone {
       final m = call.method;
       if (m.startsWith('load')) {
         final req = a['request'];
-        _rec(m, unit: '${a['adUnitId'] ?? ''}', npa: req is AdRequest ? req.nonPersonalizedAds : null);
+        final clean = req is AdRequest &&
+            (req.keywords ?? const []).isEmpty &&
+            req.contentUrl == null &&
+            (req.neighboringContentUrls ?? const []).isEmpty &&
+            (req.extras ?? const {}).isEmpty;
+        _rec(m,
+            unit: '${a['adUnitId'] ?? ''}',
+            npa: req is AdRequest ? req.nonPersonalizedAds : null,
+            extra: clean ? 'clean' : 'DIRTY $req');
         if (loadMode == 'hang') return Completer<Object?>().future;
         throw PlatformException(code: '3', message: 'no fill (e2e fake)');
       }
-      _rec(m);
+      _rec(m, extra: m == 'MobileAds#updateRequestConfiguration' ? 'rating=${a['maxAdContentRating']}' : '');
       if (m == 'MobileAds#initialize') return InitializationStatus(<String, AdapterStatus>{});
       return null;
     });
@@ -307,6 +318,12 @@ Future<List<_Hit>> _bannerPage(RFlow f, _AdsPhone p, Widget page, String key,
 void _allTestUnits(_AdsPhone p) {
   final bad = p.log.where((h) => h.method.startsWith('load') && !AdIds.isTestId(h.unit)).toList();
   if (bad.isNotEmpty) throw TestFailure('a non-TEST ad unit was requested: $bad');
+  // nothing about the user rides along (no keywords / URLs / extras; the
+  // request API has no location at all) and the family-app rating holds
+  final dirty = p.log.where((h) => h.method.startsWith('load') && h.extra != 'clean').toList();
+  if (dirty.isNotEmpty) throw TestFailure('an ad request carried extra data: $dirty');
+  final rating = p.log.where((h) => h.method == 'MobileAds#updateRequestConfiguration').toList();
+  if (rating.any((h) => h.extra != 'rating=T')) throw TestFailure('max ad content rating is not T: $rating');
 }
 
 void registerWakeAdsProofFlows() {

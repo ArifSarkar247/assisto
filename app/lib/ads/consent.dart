@@ -150,6 +150,13 @@ class AdConsent {
   bool _updatedThisSession = false;
   Future<bool>? _inFlight;
 
+  /// e2e-19-54: the Settings status probe runs WITHOUT the form. It used to
+  /// share [_inFlight], so an ad request made while it ran (the Settings page
+  /// has a banner AND the "Ads privacy" row) took its no-form answer: an EEA
+  /// user was never shown Google's form there. Now separate: [allowsAds]
+  /// waits for a running probe, then gathers with the form.
+  Future<bool>? _statusInFlight;
+
   /// The consent flow can exist at all in this APK.
   bool get active => isRealAppId(appId);
 
@@ -172,6 +179,12 @@ class AdConsent {
   Future<bool> allowsAds() async {
     if (!active) return _canServe = true;
     if (!bridge.linked) return _canServe = false;
+    final probe = _statusInFlight;
+    if (probe != null) {
+      try {
+        await probe;
+      } catch (_) {}
+    }
     final ok = await (_inFlight ??= _gather(showForm: true)
         .whenComplete(() => _inFlight = null));
     _canServe = ok;
@@ -183,8 +196,14 @@ class AdConsent {
   Future<void> refreshPrivacyStatus() async {
     if (!active || !bridge.linked) return;
     try {
-      await (_inFlight ??= _gather(showForm: false)
-          .whenComplete(() => _inFlight = null));
+      // a gather WITH the form is running: it reads the status too
+      final full = _inFlight;
+      if (full != null) {
+        await full;
+        return;
+      }
+      await (_statusInFlight ??= _gather(showForm: false)
+          .whenComplete(() => _statusInFlight = null));
     } catch (e) {
       if (kDebugMode) debugPrint('consent status skipped: $e');
     }
@@ -274,5 +293,6 @@ class AdConsent {
     _canServe = false;
     _updatedThisSession = false;
     _inFlight = null;
+    _statusInFlight = null;
   }
 }
