@@ -327,7 +327,7 @@ void registerLearnCertProofFlows() {
           throw TestFailure('not a PDF (${bytes.length} bytes)');
         }
         if ('${(sh['mimeTypes'] as List).single}' != 'application/pdf') throw TestFailure('mime: $sh');
-        f.expectHttp('GET', '/api/v1/learn/certs/${cert['id']}/pdf');
+        f.expectHttp('GET', '/learn/certs/${cert['id']}/pdf');
       });
       await f.step('Share link -> the public check link', () async {
         final b = find.text(_bn.lcShareLink);
