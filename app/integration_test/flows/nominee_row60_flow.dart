@@ -260,8 +260,9 @@ void registerNomineeRow60Flows() {
       await f.tap(find.byKey(const Key('nominee-cancel-release')), settleSeconds: 3);
       await f.waitFor(find.byKey(const Key('nominee-state-armed')), seconds: 15, what: 'armed again');
       await f.shot('nr-cancelled');
+      // (eventually() already runs the probe in runAsync: call the API directly)
       await f.eventually('server back to armed', () async {
-        final r = await _row(f, api, _rahima);
+        final r = (await api.listItems('nominees')).firstWhere((x) => x['name'] == _rahima);
         return r['release_state'] == 'armed' && r['release_requested_at'] == null;
       });
       await _closeSheet(f);
@@ -385,7 +386,8 @@ void registerNomineeRow60Flows() {
       try {
         await f.backToHome();
         await f.pushScreen(const NomineeScreen());
-        await f.waitFor(_sees(_rahima), seconds: 20, what: 'list at 200%');
+        await f.waitFor(_sees(_karim), seconds: 20, what: 'list at 200%');
+        await f.scrollToBuilt(find.byKey(Key('nominee-manage-$id')), what: 'রহিমা at 200%');
         _noLayoutError(f, 'list');
         await f.shot('nr-200-list');
         await _manage(f, id);
