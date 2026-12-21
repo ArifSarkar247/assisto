@@ -50,7 +50,7 @@ def _int(v, fb):
         if isinstance(v, bool):
             return fb
         return int(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # inf (owner-admin-checks)
         return fb
 
 

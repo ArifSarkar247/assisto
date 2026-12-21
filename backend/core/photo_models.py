@@ -53,7 +53,7 @@ def model_dir():
 def _int(v, default, lo, hi):
     try:
         return min(hi, max(lo, int(v)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # inf (owner-admin-checks)
         return default
 
 

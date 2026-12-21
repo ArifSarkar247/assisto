@@ -433,8 +433,11 @@ def approve(req, actor, amount=None, note="", now=None):
         r = RefundRequest.objects.select_for_update().get(pk=req.pk)
         if r.status != "pending":
             raise RefundError("already_decided", 409)
-        o = PaidOrder.objects.select_for_update().get(pk=r.order_id)
-        if o.status != "paid":
+        # owner-admin-checks: the order FK is SET_NULL — a request whose order
+        # is gone was a 500 on /owner/payments/refunds; now a clear refusal
+        o = PaidOrder.objects.select_for_update().filter(pk=r.order_id).first() \
+            if r.order_id else None
+        if o is None or o.status != "paid":
             raise RefundError("not_refundable", 409)
         sug, _u = O.suggested_refund(o, now)
         amt = Decimal(str(sug if amount is None else amount)).quantize(Decimal("0.01"))

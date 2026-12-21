@@ -61,7 +61,7 @@ def validate(data):
             continue
         try:
             v = type(DEFAULTS[k])(float(str(raw).strip()))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):   # "inf" (owner-admin-checks)
             probs.append(k)
             continue
         if not lo <= v <= hi:

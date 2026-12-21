@@ -32,7 +32,7 @@ class MissingOwnerTests(OwnerBase):
         self.assertEqual(r.status_code, 302)
         self.a.refresh_from_db()
         self.assertEqual(self.a.state, "active")
-        self.post("/owner/missing/%d/act" % self.a.pk, {"action": "remove_ban"})
+        self.post("/owner/missing/%d/act" % self.a.pk, {"action": "remove_ban", "confirm": "1"})
         self.a.refresh_from_db()
         self.assertEqual(self.a.state, "removed")
         self.assertTrue(MissingEvent.objects.filter(kind="poster_banned", actor=self.poster).exists())

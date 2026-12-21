@@ -18,6 +18,7 @@ from django.http import FileResponse, Http404
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
+from . import security as SEC
 from .base import done, owner_view, page, to_int
 
 
@@ -39,7 +40,11 @@ def photo(request):
                                                      defaults={"choice": choice, "left_was": left})
             return done("/owner/photo#ab", "voted")
         if act == "close_report":
-            PhotoAIReport.objects.filter(pk=to_int(request.POST.get("rid"))).update(status="closed")
+            rid = to_int(request.POST.get("rid"))
+            n = PhotoAIReport.objects.filter(pk=rid).update(status="closed")
+            if n:   # owner-admin-checks: a closed user report is a decision -> audit
+                SEC.audit(request, request.owner, "photo_report.close", "photo_report:%s" % rid,
+                        after={"status": "closed"})
             return done("/owner/photo#reports")
     voted = set(PhotoABVote.objects.filter(voter=request.owner).values_list("pair_id", flat=True))
     pending = PhotoABPair.objects.exclude(pk__in=voted).order_by("name").first()

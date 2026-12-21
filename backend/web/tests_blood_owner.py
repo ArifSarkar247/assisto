@@ -53,7 +53,7 @@ class BloodOwnerTests(TempDirMixin, OwnerBase):
         self.assertEqual(r.status_code, 302)
         self.r.refresh_from_db()
         self.assertEqual(self.r.state, "active")
-        self.post("/owner/blood/%d/act" % self.r.pk, {"action": "remove_ban"})
+        self.post("/owner/blood/%d/act" % self.r.pk, {"action": "remove_ban", "confirm": "1"})
         self.r.refresh_from_db()
         self.assertEqual(self.r.state, "removed")
         self.assertTrue(BloodEvent.objects.filter(kind="poster_banned", actor=self.req_user).exists())

@@ -797,9 +797,12 @@ def _num(v, fallback):
     try:
         if isinstance(v, bool):      # bool is an int subclass — reject it as a number
             return fallback
-        return float(v)
-    except (TypeError, ValueError):
+        f = float(v)
+    except (TypeError, ValueError, OverflowError):
         return fallback
+    # owner-admin-checks: NaN / inf ("nan", "1e999") are not prices — they
+    # crashed int() (500 on /owner/pricing) and Postgres JSONB rejects NaN
+    return f if math.isfinite(f) else fallback
 
 
 def _int(v, fallback):

@@ -208,7 +208,7 @@ def _bool(v, d):
 def _int(v, d, lo, hi):
     try:
         n = int(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # inf (owner-admin-checks)
         n = d
     return max(lo, min(hi, n))
 
@@ -216,7 +216,9 @@ def _int(v, d, lo, hi):
 def _num(v, d, lo, hi):
     try:
         n = float(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        n = d
+    if n != n:          # NaN clamped silently to the max (owner-admin-checks)
         n = d
     return max(lo, min(hi, n))
 

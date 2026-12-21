@@ -198,6 +198,20 @@ def _purchasable(flavour):
         return False
 
 
+def plan_brief(agent, cfg=None, now=None):
+    """The plan numbers alone (no trial / purchase lookups) — what a list of
+    many sellers needs (owner-admin-checks: Owner Admin -> Sellers)."""
+    now = now or timezone.now()
+    cfg = cfg if cfg is not None else sa_cfg()
+    q = _quota(agent, cfg)
+    st = BZ.plan_state(agent.plan, agent.period_end.timestamp() if agent.period_end else None,
+                       agent.replies_used, q, now.timestamp())
+    return {"plan": agent.plan if st["active"] else "none", "active": st["active"],
+            "quota": q if st["active"] else 0, "used": agent.replies_used if st["active"] else 0,
+            "left": st["left"],
+            "credits": int(getattr(agent.business.user, "ai_credits", 0) or 0)}
+
+
 def plan_status(agent, now=None, flavour="apk"):
     now = now or timezone.now()
     cfg = sa_cfg()

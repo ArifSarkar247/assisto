@@ -78,7 +78,7 @@ def _T(request):
 def _dec(v):
     try:
         d = Decimal(str(v).strip())
-        return d if d > 0 else None
+        return d if (d.is_finite() and d > 0) else None
     except (InvalidOperation, ValueError):
         return None
 

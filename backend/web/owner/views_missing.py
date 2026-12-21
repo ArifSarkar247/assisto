@@ -67,6 +67,12 @@ def missing_action(request, pk):
     back = "/owner/missing?status=%s" % (request.POST.get("status") or "review")
     if action not in ACTIONS:
         return done(back, "invalid")
+    if action in ("remove", "remove_ban") and request.POST.get("confirm") != "1":
+        # owner-admin-checks: remove ends the alert for good (+ ban bars the
+        # poster 90 days) — needs the "I am sure" tick, checked on the server
+        S.audit(request, request.owner, "missing_alert." + action, "missing_alert:%s" % pk,
+                after={"error": "confirm_needed"}, ok=False)
+        return done(back, "confirm_needed")
     before = {"state": a.state}
     err = MS.admin_action(a, action, request.owner)
     S.audit(request, request.owner, "missing_alert." + action, "missing_alert:%s" % a.pk,

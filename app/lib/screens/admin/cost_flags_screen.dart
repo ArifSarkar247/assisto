@@ -235,28 +235,33 @@ class _CostFlagsScreenState extends State<CostFlagsScreen> {
               const SizedBox(width: Gap.sm),
               Expanded(child: Text(title)),
             ]),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(body, style: AType.bodyMedium.copyWith(height: 1.4)),
-                const SizedBox(height: Gap.md),
-                TextField(
-                  controller: ctrl,
-                  autofocus: true,
-                  minLines: 2,
-                  maxLines: 4,
-                  onChanged: (_) => setD(() {}),
-                  decoration: InputDecoration(
-                    labelText: t.flagReasonLabel,
-                    hintText: t.flagReasonHint,
-                    alignLabelWithHint: true,
+            // owner-admin-checks: the Bangla text overflowed on a 360 dp phone
+            // (far more with the keyboard up / large text) — it scrolls now and
+            // looks the same whenever it fits.
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(body, style: AType.bodyMedium.copyWith(height: 1.4)),
+                  const SizedBox(height: Gap.md),
+                  TextField(
+                    controller: ctrl,
+                    autofocus: true,
+                    minLines: 2,
+                    maxLines: 4,
+                    onChanged: (_) => setD(() {}),
+                    decoration: InputDecoration(
+                      labelText: t.flagReasonLabel,
+                      hintText: t.flagReasonHint,
+                      alignLabelWithHint: true,
+                    ),
                   ),
-                ),
-                const SizedBox(height: Gap.sm),
-                Text(t.flagAuditedNote,
-                    style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
-              ],
+                  const SizedBox(height: Gap.sm),
+                  Text(t.flagAuditedNote,
+                      style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+                ],
+              ),
             ),
             actions: [
               TextButton(

@@ -42,7 +42,9 @@ def _local_input(dt):
 
 def _dec(v):
     try:
-        return Decimal(str(v or "0").strip() or "0").quantize(Decimal("0.01"))
+        d = Decimal(str(v or "0").strip() or "0")
+        # owner-admin-checks: "NaN" / "Infinity" are not money
+        return d.quantize(Decimal("0.01")) if d.is_finite() else None
     except (InvalidOperation, ValueError):
         return None
 

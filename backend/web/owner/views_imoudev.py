@@ -9,7 +9,8 @@ shown on this page (admin never sees video) — serials and states only."""
 from django.http import HttpResponseRedirect
 from django.views.decorators.http import require_http_methods
 
-from .base import owner_view, page
+from . import security as S
+from .base import owner_view, page, to_int
 
 L = {
     "bn": {"title": "Imou পরীক্ষার ক্যামেরা", "serial": "সিরিয়াল নম্বর (SN)",
@@ -106,10 +107,11 @@ def imou_devices(request):
             msg = lab["rt_cleared"]
         elif act == "unlink":
             from core.models import CctvCloudLink
-            link = CctvCloudLink.objects.filter(pk=request.POST.get("link"), site__owner=request.owner,
+            link = CctvCloudLink.objects.filter(pk=to_int(request.POST.get("link"), 0), site__owner=request.owner,
                                                 provider="imou").first()
             if link is not None:
                 V.revoke_link(link)
+                S.audit(request, request.owner, "imou.unlink", "cctv_link:%s" % link.pk)
                 msg = lab["removed"]
         if not err:
             return HttpResponseRedirect("/owner/imou-devices?m=" + msg)

@@ -2,6 +2,7 @@
 rendering with bn/en strings, and small form helpers."""
 import hmac
 import json
+import math
 from functools import wraps
 
 from django.http import (HttpResponse, HttpResponseForbidden,
@@ -138,9 +139,18 @@ def to_num(v):
         return int(s)
     except ValueError:
         try:
-            return float(s)
+            f = float(s)
         except ValueError:
             return None
+        # owner-admin-checks: "nan" / "inf" / "1e999" parse as floats; they
+        # 500ed int() casts and Postgres JSONB rejects NaN — not a number here
+        return f if math.isfinite(f) else None
+
+
+def to_float(v):
+    """A finite float from a form value, else None (never NaN / inf)."""
+    n = to_num(v)
+    return None if n is None else float(n)
 
 
 def flatten(d, prefix=""):

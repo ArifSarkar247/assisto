@@ -109,7 +109,8 @@ def save_config(api, values=None, bdt_per_usd=None):
                 raise ValueError("unknown field")
             lo, hi = FIELD_LIMITS[k]
             n = float(v) if k == "usd_per_1000" else int(v)
-            if n < lo or n > hi:
+            # owner-admin-checks: NaN passed both range checks and was stored
+            if not math.isfinite(n) or n < lo or n > hi:
                 raise ValueError("out of range")
             cur[k] = n
         apis = dict(data.get("apis") or {})
@@ -117,7 +118,7 @@ def save_config(api, values=None, bdt_per_usd=None):
         data["apis"] = apis
     if bdt_per_usd is not None:
         n = float(bdt_per_usd)
-        if n <= 0 or n > 10000:
+        if not math.isfinite(n) or n <= 0 or n > 10000:
             raise ValueError("out of range")
         data["bdt_per_usd"] = n
     row.data = data
