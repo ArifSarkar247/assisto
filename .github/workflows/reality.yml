@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, nearbycity, homefeed, vehicle, itag, chat, cx); empty = all"
+        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, nearbycity, homefeed, vehicle, itag, chat, cx, quranblood); empty = all; nightly = exactly what tonight's scheduled run selects"
         required: false
         default: ""
       impeller:
@@ -47,17 +47,36 @@ jobs:
       groups: ${{ steps.p.outputs.groups }}
       gpus: ${{ steps.p.outputs.gpus }}
     steps:
+      # nightly-honest (21 Dec): the nightly run failed every night because
+      # its verdict judged groups it never ran, and the opt-in groups never got
+      # nightly evidence at all. Now:
+      #  * the scheduled run (or only=nightly) runs "all" PLUS two opt-in
+      #    groups picked by day number, so every opt-in group below gets a
+      #    real run every few nights (no group is skipped for good);
+      #  * merge_groups.py grades a flow of a group NOT selected for this run
+      #    as class N "not run in this run" — never a pass, listed in its own
+      #    table on the run page; the verdict ignores N but still fails on any
+      #    C/D of a group that WAS selected (its flow failed or its job died).
+      #  Groups that need other backends/fakes (e2e, sjproof, cctv, calls2emu,
+      #  ...) are proven by their own workflows (e2e.yml nightly etc.) and show
+      #  here as N.
       - id: p
         env:
           ONLY: ${{ github.event.inputs.only }}
           GPUS: ${{ github.event.inputs.emu_gpu }}
+          EVENT: ${{ github.event_name }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
+          import datetime, json, os
           allg = ["start", "home", "personal", "family", "circle", "business", "docs", "sweep", "save", "lp", "flagproof"]  # gap-lp + flagproof
           want = [g.strip() for g in (os.environ.get("ONLY") or "").split(",") if g.strip()]
           # gap-money: opt-in single-feature groups (never part of "all")
-          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
+          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
+          # nightly rotation ("mess" is left out: its flows are the family group's)
+          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood"]
+          if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
+              d = datetime.datetime.now(datetime.timezone.utc).toordinal()
+              want = allg + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
           sel = ([g for g in allg if not want or g in want]
                  + [g for g in optin if g in want]) or allg
           print("groups=" + json.dumps(sel))
@@ -333,6 +352,7 @@ jobs:
       - name: Merge per-group results (one A/B/C/D table per gpu mode)
         env:
           GPUS: ${{ needs.plan.outputs.gpus }}
+          SELECTED_GROUPS: ${{ needs.plan.outputs.groups }}
         run: |
           # reality-evidence-<group>--<gpu>  ->  by_gpu/<gpu>/<group>
           for d in groups/reality-evidence-*; do
@@ -370,19 +390,14 @@ jobs:
           except Exception as e:
               print("::error::no reality summary (%s)" % e); sys.exit(1)
           rows = d.get("rows") or []
-          # e2e-17-43: a run limited with "only" (e.g. circle) listed every
-          # flow of the groups NOBODY asked for as D "not selected", so a
-          # one-group run could never be green (run 49527303512: 151 such D).
-          # A D row of a selected group (its job died / never ran) still fails.
-          try:
-              sel = set(json.loads(os.environ.get("GROUPS") or "[]"))
-          except Exception:
-              sel = set()
-          skipped = [r for r in rows if sel and r.get("class") == "D" and r.get("job") not in sel]
+          # e2e-17-43 / nightly-honest: flows of groups NOT selected for this
+          # run are class N (merge_groups.py) — no evidence, never a pass, not
+          # judged. A D row of a selected group (its job died) still fails.
+          skipped = [r for r in rows if r.get("class") == "N"]
           if skipped:
-              print("not selected in this run (not judged): %d flows of groups %s"
-                    % (len(skipped), sorted({r.get("job") for r in skipped})))
-          rows = [r for r in rows if r not in skipped]
+              print("::notice::NOT RUN in this run (no evidence, not a pass): %d flows of groups %s"
+                    % (len(skipped), ", ".join(sorted({r.get("job") for r in skipped}))))
+          rows = [r for r in rows if r.get("class") != "N"]
           bad = [r for r in rows if str(r.get("class", "")).startswith(("C", "D"))]
           print("flows:", len(rows), "counts:", d.get("counts"))
           if not [r for r in rows if r.get("class") != "D"]:

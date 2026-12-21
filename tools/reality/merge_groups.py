@@ -9,6 +9,12 @@ the job that owns it (start flows from the "start" job, circle flows from the
 "circle" job, ...), never the best of several copies. Flows nobody reported
 are class D. Writes <dir>/reality_summary.{json,md}, appends the markdown to
 $GITHUB_STEP_SUMMARY, always exits 0 (the Verdict step decides).
+
+nightly-honest (21 Dec): SELECTED_GROUPS (JSON list, reality.yml plan output)
+names the groups this run was ASKED to run. A flow of a group outside that
+list gets class "N" = "not run in this run": no evidence, never a pass, and
+listed in its own table under the A/B/C/D table so it stays visible. A flow
+of a SELECTED group with no result is still class D (its job died).
 """
 import json
 import os
@@ -48,11 +54,19 @@ def register_groups():
     import re
     out = {}
     src = (summarize.ROOT / "app" / "integration_test" / "reality_all_test.dart").read_text()
+    block = None   # nightly-honest: `if (...contains('cx')...) {` + register lines + `}`
     for line in src.splitlines():
         fn = re.search(r"\b(register\w+)\(\)", line)
         g = re.search(r"(?:on|contains)\('([a-z0-9_]+)'\)", line)
-        if fn and g and fn.group(1) not in out:
-            out[fn.group(1)] = g.group(1)
+        if g and not fn and line.rstrip().endswith("{"):
+            block = g.group(1)
+            continue
+        if block and line.strip() == "}":
+            block = None
+            continue
+        grp = g.group(1) if g else block
+        if fn and grp and fn.group(1) not in out:
+            out[fn.group(1)] = grp
     return out
 
 
@@ -97,8 +111,17 @@ def main():
                 f.setdefault("_job", g)
                 picked[f["id"]] = f
     flows = list(picked.values())
+    try:
+        selected = set(json.loads(os.environ.get("SELECTED_GROUPS") or "[]"))
+    except ValueError:
+        selected = set()
     for fid, (g, sec, feat) in own.items():
         if fid not in picked:
+            if selected and g not in selected:
+                flows.append({"id": fid, "section": sec, "feature": feat, "status": "notselected",
+                              "steps": [], "error": f"not run in this run (group {g} not selected) — no evidence, not a pass",
+                              "_job": g})
+                continue
             why = "never ran (device/driver died first)" if g in ran else f"group {g} not selected / its job produced no evidence"
             flows.append({"id": fid, "section": sec, "feature": feat, "status": "notrun",
                           "steps": [], "error": why, "_job": g})
@@ -108,25 +131,42 @@ def main():
         bad = next((s for s in f.get("steps", []) if not s.get("ok")), None)
         rows.append({
             "id": f["id"], "job": f.get("_job", ""), "section": f.get("section", ""),
-            "feature": f.get("feature", ""), "status": f["status"], "class": summarize.klass(f),
+            "feature": f.get("feature", ""), "status": f["status"],
+            "class": "N" if f["status"] == "notselected" else summarize.klass(f),
             "failed_step": bad["name"] if bad else "",
             "detail": (bad or {}).get("detail") or (f.get("error") or ""),
             "http_errors": [f"{h['m']} {h['p']} {h['s']}" for h in f.get("http_errors", [])],
             "shots": [s for st in f.get("steps", []) for s in st.get("shots", [])],
             "needs_key": f.get("needs_key", []), "note": f.get("note", ""),
         })
-    counts = {k: sum(1 for r in rows if r["class"] == k) for k in "ABCD"}
+    counts = {k: sum(1 for r in rows if r["class"] == k) for k in "ABCDN"}
     (root / "reality_summary.json").write_text(json.dumps(
-        {"source": srcs, "jobs": ran, "counts": counts, "rows": rows}, indent=1))
-    md = [f"## Reality audit (per-group jobs) — {len(rows)} flows: "
-          f"A={counts['A']} B={counts['B']} C={counts['C']} D={counts['D']}",
+        {"source": srcs, "jobs": ran, "selected": sorted(selected), "counts": counts, "rows": rows},
+        indent=1))
+    judged = [r for r in rows if r["class"] != "N"]
+    md = [f"## Reality audit (per-group jobs) — {len(judged)} flows run: "
+          f"A={counts['A']} B={counts['B']} C={counts['C']} D={counts['D']}"
+          + (f" · NOT RUN in this run: {counts['N']} (see the last table)" if counts["N"] else ""),
           "", "jobs: " + ", ".join(ran), "",
           "| id | job | feature | class | failed step / detail | http errors | shots |",
           "|---|---|---|---|---|---|---|"]
-    for r in rows:
+    for r in judged:
         det = (r["failed_step"] + ": " + r["detail"]).strip(": ")[:160].replace("|", "/")
         md.append(f"| {r['id']} | {r['job']} | {r['feature'][:60]} | **{r['class']}** | {det} | "
                   f"{', '.join(r['http_errors'])[:120]} | {len(r['shots'])} |")
+    if counts["N"]:
+        by_group = {}
+        for r in rows:
+            if r["class"] == "N":
+                by_group.setdefault(r["job"], []).append(r["id"])
+        md += ["", f"### Not run in this run — {counts['N']} flows, NO evidence (not a pass)", "",
+               "These groups were not selected tonight (opt-in groups rotate through the "
+               "nightly run, or run in their own workflow). Their last real result is in "
+               "the run that selected them.", "",
+               "| group | flows not run |", "|---|---|"]
+        for g in sorted(by_group):
+            ids = by_group[g]
+            md.append(f"| {g} | {len(ids)}: {', '.join(ids)[:200]} |")
     text = "\n".join(md) + "\n"
     (root / "reality_summary.md").write_text(text)
     gs = os.environ.get("GITHUB_STEP_SUMMARY")
