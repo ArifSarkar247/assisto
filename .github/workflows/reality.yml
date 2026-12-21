@@ -77,7 +77,10 @@ jobs:
           # (delete for everyone from the long-press menu) are fixed — run
           # 50843822598 graded them C; until then it shows as N here and must
           # be run by hand (only=chat). Put it back when only=chat is green.
-          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "cx", "quranblood"]
+          # "cx" is OUT too: cx1 asserts a real push fan-out, and settings_ci has
+          # no (fake) FCM, so it can never pass here (run 50856922096); its
+          # proof runs in e2e.yml (group start+chanlink, settings_e2eproof).
+          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood"]
           if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
               d = datetime.datetime.now(datetime.timezone.utc).toordinal()
               want = allg + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
