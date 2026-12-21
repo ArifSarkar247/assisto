@@ -581,7 +581,7 @@ class _B {
     await f.tester.enterText(find.byType(TextField).first, name);
     await f.tester.testTextInput.receiveAction(TextInputAction.search);
     await f.pumpFor(const Duration(seconds: 3));
-    final hit = find.descendant(of: find.byType(ListTile), matching: find.text(name));
+    final hit = find.descendant(of: find.byType(Scrollable), matching: find.text(name));
     await f.waitFor(hit, seconds: 20, what: 'the channel in the directory');
     await f.shot('b-directory');
     await f.tap(hit.first, settleSeconds: 4);
@@ -651,7 +651,7 @@ class _B {
     await f.tester.testTextInput.receiveAction(TextInputAction.search);
     await f.pumpFor(const Duration(seconds: 4));
     final inDir = find
-        .descendant(of: find.byType(ListTile), matching: find.text(name))
+        .descendant(of: find.byType(Scrollable), matching: find.text(name))
         .evaluate()
         .isNotEmpty;
     await f.shot('b-private-not-in-directory');
