@@ -82,9 +82,17 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     return memberId.toString();
   }
 
+  // reality SV_famacct_pool_save: every reload swapped the whole section for
+  // a skeleton, which rebuilt the tab bar at its first tab — after "Set
+  // target" / "Contribute" / a settle the user was thrown back to Expenses
+  // and never saw the change. Only the FIRST load shows the skeleton; later
+  // reloads refresh in place (same tab, same scroll).
+  bool _loadedOnce = false;
+
   Future<void> _load() async {
+    final first = !_loadedOnce;
     setState(() {
-      loading = true;
+      if (first) loading = true;
       errored = false;
     });
     try {
@@ -100,10 +108,16 @@ class _FamAcctSectionState extends State<FamAcctSection> {
             if (g is Map) g.cast<String, dynamic>()
         ];
         loading = false;
+        _loadedOnce = true;
       });
-    } catch (_) {
+    } catch (e) {
       // Honest error + retry. The server is the ledger; no local guesswork.
       if (!mounted) return;
+      if (!first) {
+        // the shown figures stay (last server copy); say the refresh failed
+        _failSnack(e);
+        return;
+      }
       setState(() {
         errored = true;
         loading = false;
