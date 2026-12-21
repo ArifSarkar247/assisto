@@ -880,3 +880,48 @@ class WatchTcpEndToEndTests(TempDirMixin, APITransactionTestCase):
         self.assertEqual(KW.read_audio(note), AMR)
         self.assertEqual(w.interval_s, 1800)
 
+
+
+class LocateNowChargeTests(_Base):
+    """small-features 21 Dec: tapping "locate now" again while the watch is
+    offline (the first locate still waiting) must not charge again for a
+    single delivery; a queue failure gives the credit back."""
+
+    def test_second_tap_while_queued_is_not_charged(self):
+        from core import safe_plans as SPS
+        w = self.pair_watch()
+        KidsWatch.objects.filter(pk=w.pk).update(state="paired")   # the watch connected
+        p = mock.patch("core.safe_plans.feature_on", return_value=True)
+        p.start()
+        self.addCleanup(p.stop)
+        url = V + "/kids-watch/watches/%d/command" % w.id
+        r1 = self.c.post(url, {"kind": "locate_now"}, format="json")
+        self.assertEqual(r1.status_code, 201, r1.data)
+        used1 = SPS.get_state(self.owner).get("used")
+        self.assertEqual(used1, 1)
+        for _ in range(3):
+            r = self.c.post(url, {"kind": "locate_now"}, format="json")
+            self.assertEqual(r.status_code, 201, r.data)
+            self.assertTrue(r.data["already_queued"])
+            self.assertEqual(r.data["command"]["id"], r1.data["command"]["id"])
+        self.assertEqual(SPS.get_state(self.owner).get("used"), 1)
+        # delivered -> the next tap is a new (charged) request
+        from core.models import KidsWatchCommand
+        KidsWatchCommand.objects.filter(pk=r1.data["command"]["id"]).update(state="acked")
+        r = self.c.post(url, {"kind": "locate_now"}, format="json")
+        self.assertEqual(r.status_code, 201, r.data)
+        self.assertNotIn("already_queued", r.data)
+        self.assertEqual(SPS.get_state(self.owner).get("used"), 2)
+
+    def test_queue_failure_refunds(self):
+        from core import safe_plans as SPS
+        w = self.pair_watch()
+        KidsWatch.objects.filter(pk=w.pk).update(state="paired")   # the watch connected
+        p = mock.patch("core.safe_plans.feature_on", return_value=True)
+        p.start()
+        self.addCleanup(p.stop)
+        with mock.patch("core.kidswatch_service.queue", side_effect=RuntimeError("db")):
+            with self.assertRaises(RuntimeError):
+                self.c.post(V + "/kids-watch/watches/%d/command" % w.id,
+                            {"kind": "locate_now"}, format="json")
+        self.assertEqual(SPS.get_state(self.owner).get("used") or 0, 0)

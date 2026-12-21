@@ -169,6 +169,13 @@ def current_plan(user, now=None, c=None):
     return "free", "", None
 
 
+def _quota_plan(plan, src):
+    """Which monthly allowance a plan spends from. The rewarded-ad day pass
+    gives the Child Plan FEATURES for a day plus its own day-pass request(s)
+    (day_pass_requests) — never the paid Child Plan's 15 monthly requests."""
+    return "free" if src == "ads" else plan
+
+
 def _school_active(c, code, now):
     sc = c["schools"].get(code)
     if not sc or not sc["active"] or sc["students"] < c["school_min_students"]:
@@ -273,7 +280,7 @@ def charge(user, action, child=None, now=None, play=False):
     now = _now(now)
     c = cfg()
     cost = SP.action_cost(c, action)
-    plan, _, _ = current_plan(user, now, c)
+    plan, src, _ = current_plan(user, now, c)
     child_id = getattr(child, "pk", child)
     if plan == "child" and child_id:
         # Child Plan covers ONE child (the first one asked about this plan)
@@ -287,7 +294,8 @@ def charge(user, action, child=None, now=None, play=False):
         if plan == "child" and child_id and not s.get("child_id"):
             s["child_id"] = int(child_id)
         sl = _school_left(c, child_id, now)
-        ok, s2, took = SP.spend(c, s, plan, cost, _ts(now), school_left=sl)
+        ok, s2, took = SP.spend(c, s, _quota_plan(plan, src), cost, _ts(now),
+                                school_left=sl)
         if not ok:
             _save(row, s)
             return {"ok": False, "charged": 0, "took": {}, "reason": "safe_credits_out",
@@ -385,7 +393,7 @@ def status(user, now=None, play=False):
             schools.append({"child_id": cid, "code": code,
                             "name": c["schools"][code]["name"],
                             "left": _school_left(c, cid, now)})
-    bal = SP.balance(c, s, plan, nts)
+    bal = SP.balance(c, s, _quota_plan(plan, src), nts)
     a = SP.ad_progress(s, SP.day_key(_local(now)))
     ok_ads, why = ads_eligible(user)
     nxt = _local(now).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -393,7 +401,7 @@ def status(user, now=None, play=False):
     return {
         "enabled": feature_on(user, play), "on_sale": c["on_sale"],
         "plan": plan, "source": src, "expires_at": exp.isoformat() if exp else None,
-        "allowance": SP.allowance(c, plan), "used": int(s.get("used") or 0),
+        "allowance": SP.allowance(c, _quota_plan(plan, src)), "used": int(s.get("used") or 0),
         "balance": bal, "resets_at": nxt.isoformat(),
         "packs": [{"left": p["left"], "n": p["n"],
                    "expires_at": datetime.fromtimestamp(p["exp"], tz=dt_tz.utc).isoformat()}

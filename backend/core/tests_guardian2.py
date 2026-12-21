@@ -330,3 +330,60 @@ class ChildCannotSilenceTests(Base):
         got = set(FamilyAlertDelivery.objects.filter(kind="sos").values_list(
             "recipient_id", flat=True))
         self.assertEqual(got, {self.mom.id, self.dad.id}, st)
+
+
+class OneOffTripGivesNoAuthority(Base):
+    """small-features 21 Dec: an adult who once accepted a friend's one-off
+    trip request must not let that friend invite/approve permanent
+    'guardians' (who would then get the adult's SOS alerts and could never
+    be removed by them)."""
+
+    def setUp(self):
+        super().setUp()
+        from core.models import JourneyRequest
+        self.alice = mk("01711400005", "Alice")
+        self.bob = mk("01711400006", "Bob")
+        pair(self.bob, self.alice)
+        now = timezone.now()
+        self.req = JourneyRequest.objects.create(
+            requester=self.bob, traveller=self.alice,
+            window_start=now - timedelta(minutes=5),
+            window_end=now + timedelta(hours=1), status="active")
+
+    def test_trip_requester_cannot_create_invite(self):
+        # Bob still sees the live trip (feature behaviour unchanged) ...
+        self.assertIn(self.bob.id, GL.guardian_ids(self.alice))
+        # ... but cannot act as Alice's guardian
+        self.assertFalse(GL.is_guardian(self.bob, self.alice))
+        r = cl(self.bob).post(V + "/guardians/invites", {"child_id": self.alice.id},
+                              format="json")
+        # the view never reveals who is whose child: not_guardian -> 404
+        self.assertEqual(r.status_code, 404, r.content)
+        self.assertFalse(GuardianLink.objects.filter(child=self.alice).exists())
+
+    def test_trip_requester_cannot_approve(self):
+        link = GuardianLink.objects.create(child=self.alice, invited_by=self.bob,
+                                           guardian=self.x, state="pending",
+                                           code="ZZZZ9999",
+                                           expires_at=timezone.now() + timedelta(hours=1))
+        r = self.act(self.bob, link.id, "approve")
+        self.assertNotEqual(r.status_code, 200, r.content)
+        self.assertEqual(GuardianLink.objects.get(pk=link.pk).state, "pending")
+        self.assertNotIn(self.x.id, GL.guardian_ids(self.alice))
+
+    def test_school_mode_standing_request_still_counts(self):
+        self.req.standing = True
+        self.req.save(update_fields=["standing"])
+        self.assertTrue(GL.is_guardian(self.bob, self.alice))
+
+    def test_real_guardian_unchanged(self):
+        self.assertTrue(GL.is_guardian(self.mom, self.rina))
+
+    def test_children_list_says_who_may_invite(self):
+        kids = cl(self.bob).get(V + "/guardians/children").json()["children"]
+        alice = [k for k in kids if k.get("child_user_id") == self.alice.id]
+        self.assertEqual(len(alice), 1, kids)          # the live trip is still listed
+        self.assertIs(alice[0]["can_invite"], False)
+        kids = cl(self.mom).get(V + "/guardians/children").json()["children"]
+        rina = [k for k in kids if k.get("child_user_id") == self.rina.id]
+        self.assertIs(rina[0]["can_invite"], True)

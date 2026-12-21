@@ -675,6 +675,7 @@ class AppState extends ChangeNotifier {
     // e2e-19-54 (privacy): "Hey Assisto" never keeps the mic on after sign-out
     await _step('logout.wake', VaWake.signOut());
     await _step('logout.db', db.clearAll());
+    await _step('logout.local', Settings.removePrefixed(kAccountLocalPrefixes));
     for (final r in _repos) {
       await _step('logout.repo', r.clear());
     }
@@ -746,6 +747,7 @@ class AppState extends ChangeNotifier {
     await _step('swap.background', Background.stop());
     await _step('swap.aireply', AiReplyNotifService.signOut());
     await _step('swap.db', db.clearAll());
+    await _step('swap.local', Settings.removePrefixed(kAccountLocalPrefixes));
     for (final r in _repos) {
       await _step('swap.repo', r.clear());
     }
@@ -1002,4 +1004,35 @@ class Settings {
       lastError ??= '$e';
     }
   }
+
+  /// Remove every key that starts with one of [prefixes] (memory + store).
+  static Future<void> removePrefixed(List<String> prefixes) async {
+    bool hit(String k) => prefixes.any(k.startsWith);
+    _memory.removeWhere((k, _) => hit(k));
+    final p = await _prefs();
+    if (p == null) return;
+    try {
+      for (final k in p.getKeys().where(hit).toList()) {
+        await p.remove(k).timeout(_timeout);
+      }
+    } catch (e) {
+      lastError ??= '$e';
+    }
+  }
 }
+
+/// small-features (privacy): this account's own copies kept on the phone by
+/// Ride & food, the Life diaries (food orders, wedding, travel) and Unseen
+/// World. They used global keys and survived sign-out, so the NEXT account on
+/// the same phone saw the previous person's saved Home/Work addresses, recent
+/// trips and (offline) food orders / guest lists. Wiped on sign-out and on an
+/// account swap.
+const List<String> kAccountLocalPrefixes = [
+  'life_cache_v1:',
+  'food_budget_poisha_v1',
+  'ride_places_v1',
+  'ride_recent_trips_v1',
+  'ride_cravings_v1',
+  'unseen_wishlist',
+  'unseen_saved_cache',
+];

@@ -14,6 +14,7 @@ import '../widgets/skeleton.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../services/error_kind.dart' show honestFailText; // qa2
 import '../widgets/num_input.dart'; // savesweep
+import 'life/life_logic.dart' show fmtTaka; // small-features
 
 /// FARMER / VILLAGE MODE — ADVANCED (#199, SPEC v2.1 §20).
 ///
@@ -131,7 +132,8 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
     return b.toString();
   }
 
-  String _money(num v) => '৳${_digits(v)}';
+  // small-features: lakh grouping (৳১,২৫,০০০) and "-৳৫০০", not "৳-500"
+  String _money(num v) => _digits(fmtTaka((v * 100).round()));
 
   @override
   Widget build(BuildContext context) {
@@ -1162,6 +1164,14 @@ class _RecordFormState extends State<_RecordForm> {
 
   void _save() {
     final t = AppLocalizations.of(context);
+    // small-features: an amount the parser cannot read ("১.৫ লাখ",
+    // "5000 approx") was saved as ৳0 without a word — say so instead
+    for (final c in [_cost, _income]) {
+      if (c.text.trim().isNotEmpty && parseNumInput(c.text.trim()) == null) {
+        setState(() => _error = t.farmerErrInvalid);
+        return;
+      }
+    }
     final row = <String, dynamic>{
       'name': _name.text.trim(),
       'crop': _crop ?? '',
@@ -1339,6 +1349,10 @@ class _LivestockFormState extends State<_LivestockForm> {
 
   void _save() {
     final t = AppLocalizations.of(context);
+    if (_count.text.trim().isNotEmpty && parseIntInput(_count.text.trim()) == null) {
+      setState(() => _error = t.farmerErrInvalid); // small-features: not a silent 0
+      return;
+    }
     final row = <String, dynamic>{
       'animal': _animal ?? '',
       'count': parseIntInput(_count.text.trim()) ?? 0,

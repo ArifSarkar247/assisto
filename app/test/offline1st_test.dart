@@ -158,6 +158,37 @@ void main() {
       expect(await CachedSession.readUser(), isNull);
       expect(await OfflineStore.instance.read(7, OfflineStore.chatList), isNull);
     });
+
+    // small-features (privacy): Ride & food / Life diaries / Unseen World
+    // kept their copies under global keys — the next account on this phone
+    // saw the previous person's Home/Work addresses and offline food orders.
+    test('logout wipes ride places, life diary copies and the wishlist', () async {
+      await CachedSession.writeUser(_u().toJson());
+      final app = AppState()..api = _Api(() async => _u());
+      await app.init();
+      await _flush();
+      const keep = 'locale';
+      await Settings.setString(keep, 'bn');
+      for (final k in [
+        'life_cache_v1:food/orders',
+        'life_cache_v1:wedding/guests',
+        'food_budget_poisha_v1',
+        'ride_places_v1',
+        'ride_recent_trips_v1',
+        'ride_cravings_v1',
+        'unseen_wishlist',
+      ]) {
+        await Settings.setString(k, '[{"name":"A-only"}]');
+      }
+      await app.logout();
+      final p = await SharedPreferences.getInstance();
+      for (final k in p.getKeys()) {
+        expect(kAccountLocalPrefixes.any(k.startsWith), isFalse, reason: k);
+      }
+      expect(await Settings.getString('life_cache_v1:food/orders'), isNull);
+      expect(await Settings.getString('ride_places_v1'), isNull);
+      expect(await Settings.getString(keep), 'bn'); // app settings stay
+    });
   });
 
   group('NetStatus', () {

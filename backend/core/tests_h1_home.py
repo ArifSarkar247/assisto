@@ -447,6 +447,52 @@ class VisionJobApiTests(_VBase):
         self.prem.refresh_from_db()
         self.assertEqual(self.prem.ai_credits, 90)
 
+    # small-features 21 Dec ------------------------------------------------
+    def test_job_already_running_is_not_run_twice(self):
+        """A double tap / the app's retry while the first call is still with
+        the provider must not call it again (nor refund twice on failure)."""
+        self.vision()
+        self.as_(self.prem)
+        job = self.create().json()["job"]
+        PhotoStudioJob.objects.filter(pk=job["id"]).update(status="running")
+        with mock.patch.object(VP, "ask") as ask:
+            r = self.answer(job["id"])
+            ask.assert_not_called()
+        self.assertEqual(r.status_code, 402)
+        self.prem.refresh_from_db()
+        self.assertEqual(self.prem.ai_credits, 90 - job["credits_charged"])
+
+    def test_claim_lost_race_never_calls_provider(self):
+        from core import chat_vision_service as CVS
+        self.vision()
+        self.as_(self.prem)
+        job = self.create().json()["job"]
+        row = PhotoStudioJob.objects.get(pk=job["id"])          # still "funded" here
+        PhotoStudioJob.objects.filter(pk=row.pk).update(status="running")  # other call won
+        with mock.patch.object(VP, "ask") as ask:
+            code, body = CVS.answer(self.prem, row, {
+                "image_b64": base64.b64encode(_png()).decode(), "question": "what"}, "en")
+            ask.assert_not_called()
+        self.assertEqual((code, body["reason"]), (409, "busy"))
+        self.assertEqual(PhotoStudioJob.objects.get(pk=row.pk).runs, 0)
+
+    def test_stale_running_job_refunded_once(self):
+        """A worker killed mid-call left the job 'running' with the credits
+        kept forever: after STALE_RUNNING_MIN they come back, once."""
+        from core import chat_vision_service as CVS
+        self.vision()
+        self.as_(self.prem)
+        job = self.create().json()["job"]
+        old = timezone.now() - timedelta(minutes=CVS.STALE_RUNNING_MIN + 1)
+        PhotoStudioJob.objects.filter(pk=job["id"]).update(status="running", funded_at=old)
+        for _ in range(2):
+            with mock.patch.object(VP, "ask") as ask:
+                self.assertEqual(self.answer(job["id"]).status_code, 402)
+                ask.assert_not_called()
+        self.assertEqual(PhotoStudioJob.objects.get(pk=job["id"]).status, "failed")
+        self.prem.refresh_from_db()
+        self.assertEqual(self.prem.ai_credits, 90)
+
     def test_bad_and_oversized_images(self):
         self.vision()
         self.as_(self.prem)

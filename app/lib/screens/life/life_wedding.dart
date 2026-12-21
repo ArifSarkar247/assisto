@@ -399,7 +399,7 @@ class _InvitationCardScreenState extends State<InvitationCardScreen> {
               final d = await showDatePicker(
                   context: context,
                   initialDate: parseIsoDate(_date) ?? now,
-                  firstDate: DateTime(now.year - 1),
+                  firstDate: earliestPickDate(parseIsoDate(_date), now),
                   lastDate: DateTime(now.year + 5));
               if (d != null && mounted) setState(() => _date = isoDate(d));
             },

@@ -37,6 +37,38 @@ class CropDoseTests(SimpleTestCase):
         self.assertEqual(out["answer"], a)
         self.assertEqual(out["doses_removed"], 0)
 
+    # small-features 21 Dec ------------------------------------------------
+    def test_layout_kept_when_a_dose_is_removed(self):
+        """The old filter joined every line with spaces: headings and numbered
+        steps of EVERY crop answer collapsed into one giant heading."""
+        a = ("## সম্ভাব্য সমস্যা\nপাতায় দাগ — সম্ভবত ব্লাস্ট।\n\n## যা করবেন\n"
+             "1. আক্রান্ত পাতা তুলে ফেলুন।\n"
+             "2. ট্রাইসাইক্লাজোল ০.৬ গ্রাম প্রতি লিটারে মিশিয়ে স্প্রে করুন।\n"
+             "3. জমিতে পানি ধরে রাখুন।")
+        out = self._pp(a)["answer"]
+        self.assertTrue(out.startswith("## সম্ভাব্য সমস্যা\nপাতায় দাগ"), out)
+        self.assertIn("\n\n## যা করবেন\n1. আক্রান্ত পাতা তুলে ফেলুন।\n3. জমিতে", out)
+        self.assertNotIn("ট্রাইসাইক্লাজোল", out)
+        self.assertNotIn("\n2.", out)          # no orphan list number left
+
+    def test_multiline_answer_without_dose_is_unchanged(self):
+        a = "## কী হয়েছে\nনাইট্রোজেনের ঘাটতি।\n\n## যা করবেন\n1. জৈব সার দিন।\n2. ৭ দিন পর দেখুন।"
+        out = self._pp(a)
+        self.assertEqual(out["answer"], a)
+        self.assertEqual(out["doses_removed"], 0)
+
+    def test_decimal_dose_leaves_no_half_amount(self):
+        """'2.5 g/L' was cut at the decimal point: 'Spray mancozeb at 2.' stayed."""
+        out = self._pp("Likely leaf blight. Spray mancozeb at 2.5 g/L every 7 days. "
+                       "Remove infected leaves.", lang="en")["answer"]
+        self.assertNotIn("mancozeb", out)
+        self.assertNotIn("2.", out)
+        self.assertIn("Likely leaf blight.", out)
+        self.assertIn("Remove infected leaves.", out)
+        out = self._pp("ব্লাস্ট রোগ। ট্রাইসাইক্লাজোল ০.৬ গ্রাম মিশিয়ে স্প্রে করুন। পানি রাখুন।")["answer"]
+        self.assertNotIn("ট্রাইসাইক্লাজোল", out)
+        self.assertNotIn("০.", out)
+
     def test_other_purposes_unchanged(self):
         a = "Rice and dal, about 2 g of salt."
         self.assertEqual(self._pp(a, lang="en", purpose="food")["answer"], a)

@@ -230,7 +230,7 @@ Future<void> _photoCheck(RFlow f, String photoPath) async {
 void registerFarmerProofFlows() {
   // ------------------------------------------------------------ fm1
   realityFlow('fm1_ledger_livestock_bn', 'Farmer mode',
-      'Bangla khata: Boro rice ১২,০০০ / ১৮,৫০০ -> ৳৬৫০০ profit (server row); edit -> ৳৮০০০; 2 cows vaccinated 7 months ago -> due; delete',
+      'Bangla khata: Boro rice ১২,০০০ / ১৮,৫০০ -> ৳৬,৫০০ profit (server row); unreadable amount refused; edit -> ৳৮,০০০; 2 cows vaccinated 7 months ago -> due; delete',
       (f) async {
     await f.home();
     await _online(f);
@@ -255,15 +255,25 @@ void registerFarmerProofFlows() {
         throw TestFailure('crop row: $r');
       }
     });
-    await f.step('summary: net profit ৳৬৫০০', () async {
-      await f.waitFor(find.text('৳${_bd(6500)}'), seconds: 10, what: 'net profit ৳৬৫০০');
+    await f.step('summary: net profit ৳৬,৫০০ (lakh-style comma)', () async {
+      await f.waitFor(find.text('৳${_bd('6,500')}'), seconds: 10, what: 'net profit ৳৬,৫০০');
       await f.shot('farm-ledger');
     });
-    await f.step('edit the sale to ২০,০০০ -> ৳৮০০০ (server too)', () async {
+    await f.step('small-features: an unreadable sale ("২০ হাজার প্রায়") is refused, not saved as ৳0', () async {
       await f.tap(find.text(_field).hitTestable(), settleSeconds: 2);
+      await f.enter('২০ হাজার প্রায়', label: _bn.farmerFieldIncome);
+      await f.tap(find.widgetWithText(FilledButton, _bn.save).hitTestable().last, settleSeconds: 2);
+      await f.waitFor(_sees(_bn.farmerErrInvalid), seconds: 8, what: 'honest "check the amount" line');
+      final rows = await f.net(() => _rows(api, 'farmer/records'));
+      if (rows.length != 1 || (rows.first['income'] as num) != 18500) {
+        throw TestFailure('an unreadable amount changed the row: $rows');
+      }
+      await f.shot('farm-bad-amount');
+    });
+    await f.step('edit the sale to ২০,০০০ -> ৳৮,০০০ (server too)', () async {
       await f.enter('২০,০০০', label: _bn.farmerFieldIncome);
       await f.tap(find.widgetWithText(FilledButton, _bn.save).hitTestable().last, settleSeconds: 3);
-      await f.waitFor(find.text('৳${_bd(8000)}'), seconds: 15, what: 'net profit ৳৮০০০');
+      await f.waitFor(find.text('৳${_bd('8,000')}'), seconds: 15, what: 'net profit ৳৮,০০০');
       final rows = await f.net(() => _rows(api, 'farmer/records'));
       if (rows.length != 1 || (rows.first['income'] as num) != 20000) {
         throw TestFailure('after the edit: $rows');
@@ -340,6 +350,29 @@ void registerFarmerProofFlows() {
         throw TestFailure('the crop answer shows a spray dose ("০.৬ গ্রাম প্রতি লিটার")');
       }
       f.expectVisible(_sees('স্প্রের মাত্রা সরিয়ে দেওয়া হয়েছে'), 'the honest "dose removed" line');
+      // small-features: the dose filter joined every line of EVERY crop
+      // answer into one paragraph — the diagnosis and each step stay on
+      // their own lines, and no orphan "২." is left where the dose was
+      final shown = <String>[
+        for (final e in find.byWidgetPredicate((w) => w is Text || w is RichText || w is SelectableText).evaluate())
+          switch (e.widget) {
+            Text(:final data, :final textSpan) => data ?? textSpan?.toPlainText() ?? '',
+            RichText(:final text) => text.toPlainText(),
+            SelectableText(:final data, :final textSpan) => data ?? textSpan?.toPlainText() ?? '',
+            _ => '',
+          },
+      ];
+      for (final txt in shown) {
+        for (final line in txt.split('\n')) {
+          if (line.contains('ব্লাস্ট') && line.contains('জমিতে পানি')) {
+            await f.shot('farm-photo-one-paragraph');
+            throw TestFailure('the crop answer lost its lines: "$line"');
+          }
+          if (RegExp(r'(^|\s)২\.\s*$').hasMatch(line) || line.contains('২. ৩.')) {
+            throw TestFailure('an orphan step number is left where the dose was: "$line"');
+          }
+        }
+      }
     });
     await f.step('server: exactly $price credits; the photo reached vision as a crop photo', () async {
       final after = await _balance(f, api);

@@ -420,11 +420,19 @@ def fake_crop_vision(image_bytes, system, question):
            colour=col, bn_q=bn, failed=col == "blue")
     if col == "blue":
         raise VP.VisionError("http_503")      # CI: the provider is down
-    ans = ("পাতায় চোখের মতো বাদামি দাগ — সম্ভবত ধানের ব্লাস্ট রোগ (CI)। আক্রান্ত পাতা তুলে পুড়িয়ে ফেলুন। "
-           "ট্রাইসাইক্লাজোল ০.৬ গ্রাম প্রতি লিটার পানিতে মিশিয়ে স্প্রে করুন। জমিতে পানি ধরে রাখুন।"
+    # small-features: several lines + numbered steps, like a real model
+    # reply — the dose filter used to join every line into one paragraph
+    ans = ("পাতায় চোখের মতো বাদামি দাগ — সম্ভবত ধানের ব্লাস্ট রোগ (CI)।\n\n"
+           "যা করবেন:\n"
+           "১. আক্রান্ত পাতা তুলে পুড়িয়ে ফেলুন।\n"
+           "২. ট্রাইসাইক্লাজোল ০.৬ গ্রাম প্রতি লিটার পানিতে মিশিয়ে স্প্রে করুন।\n"
+           "৩. জমিতে পানি ধরে রাখুন।"
            if bn else
-           "Brown eye-shaped spots — most likely rice blast (CI). Remove and burn the affected leaves. "
-           "Spray tricyclazole at 0.6 g per litre of water. Keep water standing in the field.")
+           "Brown eye-shaped spots — most likely rice blast (CI).\n\n"
+           "What to do:\n"
+           "1. Remove and burn the affected leaves.\n"
+           "2. Spray tricyclazole at 0.6 g per litre of water.\n"
+           "3. Keep water standing in the field.")
     return json.dumps({"kind": "plant", "label_text": "", "answer": ans}, ensure_ascii=False)
 
 

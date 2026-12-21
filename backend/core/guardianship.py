@@ -335,6 +335,14 @@ def children_of(guardian):
             others = [g for g in guardians_of(cu) if g["id"] != me]
             k["co_guardians"] = [{"id": g["id"], "name": _co_name(guardian, g)}
                                  for g in others]
+            # small-features: a friend who only shared a one-off trip is
+            # listed here while the trip lasts, but nobody may add a
+            # permanent guardian for them through that trip
+            try:
+                from . import guardian_links
+                k["can_invite"] = me in guardian_links.authority_ids(cu)
+            except Exception:  # noqa: BLE001
+                k["can_invite"] = False
         else:
             k["co_guardians"] = _co_from_sources(guardian, k["sources"])
     out = sorted(kids.values(), key=lambda k: (k["name"] or "").lower())

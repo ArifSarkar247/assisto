@@ -73,7 +73,7 @@ _SEED = [
         "how_bn": "ঢাকা থেকে বাস/ট্রেনে সিলেট, এরপর সিএনজি/গাড়িতে জাফলং।",
         "how_en": "Dhaka to Sylhet by bus/train, then local CNG/car to Jaflong.",
         "cost_low": 2500, "cost_high": 5000,
-        "nearby_bn": ["লালাখাল", "শ্রীমঙ্গল চা-বাগান"], "nearby_en": ["Lalakhal", "Sremangal tea gardens"],
+        "nearby_bn": ["লালাখাল", "শ্রীমঙ্গল চা-বাগান"], "nearby_en": ["Lalakhal", "Srimangal tea gardens"],
         "tip_bn": "বর্ষার পরে পাথুরে নদী ও মেঘালয়ের পাহাড় সবচেয়ে সুন্দর।",
         "tip_en": "After the monsoon the stone river and Meghalaya hills look best.",
         "source": SOURCE_SITE,
@@ -253,13 +253,39 @@ def _localise_dest(d, lang):
     }
 
 
+# small-features 21 Dec: common other spellings people type
+ALIASES = {
+    "srimangal": "sreemangal sreemongol srimongol",
+    "bisnakandi": "bichanakandi bichnakandi",
+    "sundarbans": "sundarban sundorbon",
+    "nafakhum": "nafakum",
+}
+
+
+def norm_q(text):
+    """Lower-case + the precomposed Bangla letters য় ড় ঢ় (U+09DF/DC/DD,
+    some keyboards / pasted text) as the decomposed form the data uses."""
+    return (str(text or "").lower().replace("\u09df", "\u09af\u09bc")
+            .replace("\u09dc", "\u09a1\u09bc").replace("\u09dd", "\u09a2\u09bc"))
+
+
+def _hay(d):
+    div = next(((b, e) for (i, b, e) in DIVISIONS if i == d["division"]), ("", ""))
+    cat = next(((b, e) for (i, b, e) in CATEGORIES if i == d["type"]), ("", ""))
+    return norm_q(" ".join([
+        d["name_bn"], d["name_en"], d["how_bn"], d["how_en"],
+        " ".join(d["nearby_bn"]), " ".join(d["nearby_en"]),
+        div[0], div[1], cat[0], cat[1], ALIASES.get(d["slug"], ""),
+    ]))
+
+
 def destinations(lang="bn", division=None, dtype=None, query=None, region=None):
     """Filtered, localized destination list. division/type/query optional.
     `division`/`dtype` match on the stable id (division id or category id).
     `region` (back-compat) matches the division id OR its localized name in
     either language. `query` matches localized name + how-to-get + nearby."""
     out = []
-    q = (query or "").strip().lower()
+    q = norm_q((query or "").strip())
     div = (division or region or "")
 
     def _div_match(d):
@@ -279,11 +305,7 @@ def destinations(lang="bn", division=None, dtype=None, query=None, region=None):
         if dtype and dtype.strip().lower() != d["type"]:
             continue
         if q:
-            hay = " ".join([
-                d["name_bn"], d["name_en"], d["how_bn"], d["how_en"],
-                " ".join(d["nearby_bn"]), " ".join(d["nearby_en"]),
-            ]).lower()
-            if q not in hay:
+            if q not in _hay(d):
                 continue
         out.append(_localise_dest(d, lang))
     return out

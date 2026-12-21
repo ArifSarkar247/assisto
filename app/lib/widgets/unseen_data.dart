@@ -156,7 +156,7 @@ const List<Destination> kDestinations = [
     howToGet: 'Dhaka to Sylhet by bus/train, then local CNG/car to Jaflong.',
     approxCostLow: 2500,
     approxCostHigh: 5000,
-    nearby: ['Lalakhal', 'Sremangal tea gardens'],
+    nearby: ['Lalakhal', 'Srimangal tea gardens'],
     tip: 'After the monsoon the stone river and Meghalaya hills look best.',
     source: kOwnerSource,
   ),
@@ -340,6 +340,23 @@ double haversineMeters(double la1, double lo1, double la2, double lo2) {
   return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
 }
 
+/// small-features: common other spellings people type (mirrors
+/// backend/core/unseen.py ALIASES).
+const Map<String, String> kDestAliases = {
+  'srimangal': 'sreemangal sreemongol srimongol',
+  'bisnakandi': 'bichanakandi bichnakandi',
+  'sundarbans': 'sundarban sundorbon',
+  'nafakhum': 'nafakum',
+};
+
+/// Lower-case + the precomposed Bangla letters য় ড় ঢ় (U+09DF/DC/DD — some
+/// keyboards, pasted text) as the decomposed form the bundled text uses.
+String uwNorm(String s) => s
+    .toLowerCase()
+    .replaceAll('\u09DF', '\u09AF\u09BC')
+    .replaceAll('\u09DC', '\u09A1\u09BC')
+    .replaceAll('\u09DD', '\u09A2\u09BC');
+
 /// Filter + search the curated list. All args optional.
 List<Destination> searchDestinations({
   Division? division,
@@ -348,13 +365,14 @@ List<Destination> searchDestinations({
   bool Function(String id)? savedOnly,
   String Function(Destination d)? extraHay, // lifebar: Bangla text to search
 }) {
-  final q = query.trim().toLowerCase();
+  final q = uwNorm(query.trim());
   return kDestinations.where((d) {
     if (savedOnly != null && !savedOnly(d.id)) return false;
     if (division != null && d.division != division) return false;
     if (cat != null && d.cat != cat) return false;
     if (q.isNotEmpty) {
-      final hay = '${d.name} ${d.howToGet} ${d.nearby.join(' ')} ${extraHay?.call(d) ?? ''}'.toLowerCase();
+      final hay = uwNorm('${d.name} ${d.howToGet} ${d.nearby.join(' ')} '
+          '${kDestAliases[d.id] ?? ''} ${extraHay?.call(d) ?? ''}');
       if (!hay.contains(q)) return false;
     }
     return true;
