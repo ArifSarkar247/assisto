@@ -985,6 +985,17 @@ class CallController extends ChangeNotifier {
         ? (e['payload'] as Map).cast<String, dynamic>()
         : const <String, dynamic>{};
     if (topic == 'call.state') return _onServerState(p);
+    if (topic == 'group.upgrade') {
+      // gcall-net: my call became a group call — hand over NOW (the screen
+      // listens for roomId), not at the next status poll
+      final rid = (p['room_id'] as num?)?.toInt();
+      if (rid != null && rid != roomId && !isEnded) {
+        roomId = rid;
+        log.add('room:$rid');
+        if (!_disposed) notifyListeners();
+      }
+      return;
+    }
     if (topic != 'call.signal') return;
     final kind = '${p['kind'] ?? ''}';
     final data = (p['data'] is Map)

@@ -103,6 +103,28 @@ void main() {
       c.dispose();
     });
 
+    test('group.upgrade: the other person added someone -> roomId at once '
+        '(no wait for the status poll)', () async {
+      final m = FakeCallMedia(), s = FakeSignaling(), snd = FakeSounds();
+      final c = mk(m, s, snd);
+      await c.start();
+      s.state('accepted');
+      await settle();
+      m.link.add(MediaLinkState.connected);
+      await settle();
+      expect(c.roomId, isNull);
+      var told = 0;
+      c.addListener(() => told++);
+      s.groupUpgrade(77);
+      await settle();
+      expect(c.roomId, 77);
+      expect(c.log, contains('room:77'));
+      expect(told, greaterThan(0));
+      expect(c.phase, CallPhase.connected, reason: 'the call itself goes on');
+      await c.hangup();
+      c.dispose();
+    });
+
     test('busy at placement: busy tone, media never opened', () async {
       final m = FakeCallMedia(), snd = FakeSounds();
       final s = FakeSignaling(placeBody: {

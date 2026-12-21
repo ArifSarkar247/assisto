@@ -227,6 +227,9 @@ class FakeGroupMedia implements GroupMedia {
   /// track on that peer -> the answer is recvonly -> nobody hears me)
   final List<int> peersBeforeOpen = [];
 
+  /// gcall-net: hold addPeer() (a slow createPeerConnection)
+  Completer<void>? addGate;
+
   @override
   Future<void> open({required bool video}) async {
     if (denyMic) throw MediaOpenException(true, 'denied');
@@ -239,6 +242,8 @@ class FakeGroupMedia implements GroupMedia {
   Future<void> addPeer(int legId, List<Map<String, dynamic>> iceServers,
       {required bool video}) async {
     if (!opened) peersBeforeOpen.add(legId);
+    final g = addGate; // gcall-net: createPeerConnection is slow
+    if (g != null) await g.future;
     peers[legId] = FakePeer();
   }
 

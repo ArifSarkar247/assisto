@@ -721,7 +721,14 @@ class GroupCallController extends ChangeNotifier {
     leg.connected = false;
     try {
       await media.closePeer(leg.callId);
+      if (leg.closed || isEnded) return;
       await media.addPeer(leg.callId, _ice, video: isVideo);
+      if (leg.closed || isEnded) {
+        // gcall-net: the leg was closed while its peer was being rebuilt —
+        // never leave a live peer (mic / camera tracks) behind for it
+        await media.closePeer(leg.callId);
+        return;
+      }
       leg.peerReady = true;
     } catch (e) {
       callLog('group_call#9', e);

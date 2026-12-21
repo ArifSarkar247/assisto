@@ -383,6 +383,40 @@ void main() {
       await net.close();
     });
 
+    test('a leg closed while its peer is being rebuilt leaves no live peer '
+        'behind (no mic / camera for a gone leg)', () async {
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      final gate = hub.medias[1]!.addGate = Completer<void>();
+      net.add('cellular'); // every leg re-negotiates: a fresh peer each
+      await settle();
+      // the server ends A-B meanwhile (B's phone gave the leg up)
+      hub.ended.add(ab);
+      hub.emit(1, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      await settle();
+      expect(a.legIds, isNot(contains(ab)));
+      hub.medias[1]!.addGate = null;
+      gate.complete();
+      await settle();
+      expect(hub.medias[1]!.peers.containsKey(ab), isFalse,
+          reason: 'a live peer was left behind for the closed leg $ab');
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
     test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
         '"failed")', () async {
       final (hub, a, b, c) = await threeInCall();
