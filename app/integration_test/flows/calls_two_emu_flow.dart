@@ -94,6 +94,11 @@ class _TwoEmu {
   _TwoEmu(this.f);
   final RFlow f;
 
+  /// gcall-net: call setup as the user feels it — from the call button tap
+  /// to A's call connected (aCallsB), and the moment Ring was tapped (aAddsE).
+  int? lastSetupMs;
+  Stopwatch? ringTapped;
+
   /// Post a command to B; returns its id (B runs it while A keeps going).
   Future<int> send(String cmd, [Map<String, dynamic> args = const {}]) async {
     final r = await f.net(() => _req('POST', '/cmd', {'cmd': cmd, 'args': args}));
@@ -161,10 +166,12 @@ class _TwoEmu {
     await openChatWithB();
     final seen = ((await b('incomingCount'))['count'] as num).toInt();
     final ans = await send('answer', {'seen': seen, 'cameraBlocked': bCameraUnavailable, 'timeout': 40});
+    final sw = Stopwatch()..start();
     await f.tap(find.byTooltip(video ? f.t.circleVideo : f.t.circleVoiceCall), settleSeconds: 2);
     await f.waitFor(find.byType(CircleCallScreen), what: 'call screen on A');
     final r = await result(ans, 'answer A\'s ${video ? 'video' : 'voice'} call', seconds: 75);
     await connectedOnA();
+    lastSetupMs = sw.elapsedMilliseconds;
     return r;
   }
 
@@ -1129,6 +1136,7 @@ extension _Group on _TwoEmu {
     final row = find.byKey(Key('gcall-pick-${e.id}'));
     await f.waitFor(row, seconds: 15, what: 'E in the My Circle picker');
     await f.tap(row, settleSeconds: 1);
+    ringTapped = Stopwatch()..start();
     await f.tap(find.byKey(const Key('gcall-pick-ring')), settleSeconds: 3);
     await f.waitFor(find.byType(GroupCallScreen), seconds: 25, what: 'A on the group call screen');
     await f.eventually('E got a ring into the group call',
@@ -1507,11 +1515,9 @@ void registerGroupCallsTwoEmuFlows() {
       late int bId;
       try {
         await f.step('setup: A video-calls B (B answers at once), A adds E, E answers -> all pairs connected', () async {
-          final sw = Stopwatch()..start();
           await e.aCallsB(video: true);
-          final oneToOne = sw.elapsedMilliseconds;
+          final oneToOne = e.lastSetupMs!;
           final adopt = await e.send('groupAdopt', {'timeout': 60});
-          final sw2 = Stopwatch()..start();
           final room = await e.aAddsE(third);
           final ring = third.incoming.lastWhere((r) => r['room_id'] != null);
           await f.net(() async {
@@ -1527,9 +1533,9 @@ void registerGroupCallsTwoEmuFlows() {
           });
           await e.result(adopt, 'B adopts the group call', seconds: 90);
           await e.allConnected(third, 2);
-          final group = sw2.elapsedMilliseconds;
-          final line = 'setup: 1:1 video call tap -> connected (B answers at once) $oneToOne ms; '
-              'Add person -> Ring -> E answers -> all 3 pairs connected $group ms';
+          final group = e.ringTapped!.elapsedMilliseconds;
+          final line = 'setup: 1:1 video call button tap -> connected (B answers at once) $oneToOne ms; '
+              'Ring tapped -> E answers -> all 3 pairs connected (6 legs) $group ms';
           f.note(line);
           try {
             await f.net(() => _req('POST', '/sample', {'case': 'gnet_setup', 'line': line}));
