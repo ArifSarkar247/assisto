@@ -286,11 +286,15 @@ class ApiTests(TestCase):
         row = LC.issue_certificate(self.u, "lang_en", "B2", 66)
         code = row.data["code"]
         self.assertEqual(self.c.post("/api/v1/learn/certs/revoke-code", {"code": code}, format="json").status_code, 403)
+        # owner-admin-leftovers: a bare is_staff flag is not the owner any more
         staff = User.objects.create_user(name="Staff", phone="01710007029", password="pw-123456")
         staff.is_staff = True
         staff.save()
         s = APIClient()
         s.force_authenticate(staff)
+        self.assertEqual(s.post("/api/v1/learn/certs/revoke-code", {"code": code}, format="json").status_code, 403)
+        owner = User.objects.create_superuser(name="Owner", phone="01710007030", password="pw-123456")
+        s.force_authenticate(owner)
         r = s.post("/api/v1/learn/certs/revoke-code", {"code": code.lower()}, format="json")
         self.assertEqual(r.status_code, 200)
         row.refresh_from_db()

@@ -60,6 +60,12 @@ def recovery_action(request, pk):
     action = request.POST.get("action") or ""
     back = "/owner/recovery?status=%s" % (request.POST.get("status") or "pending")
     before = {"state": r.state, "family": r.family_state}
+    if action == "approve" and request.POST.get("confirm") != "1":
+        # owner-admin-leftovers: approve hands the account to a new phone
+        # (after the hold) — needs the "I am sure" tick, checked on the server
+        S.audit(request, request.owner, "recovery.approve", "recovery:%s" % r.pk,
+                before=before, after={"error": "confirm_needed"}, ok=False)
+        return done(back, "confirm_act")
     err = AR.admin_decide(r, action, request.owner, request.POST.get("note") or "")
     r.refresh_from_db()
     S.audit(request, request.owner, "recovery." + action[:20], "recovery:%s" % r.pk,

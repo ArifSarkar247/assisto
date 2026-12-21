@@ -156,25 +156,105 @@ def _grant_backing(u, now):
     return ""
 
 
+def _backing_maps(now):
+    """owner-admin-leftovers: everything _grant_backing() reads, for EVERY
+    user, in four queries (was several queries per user)."""
+    from django.db.models import Max
+    from ..models import EntitlementGrant, FounderGrant, PlanPeriod
+    paid = set(PlanPeriod.objects.filter(status="active", starts_at__lte=now, ends_at__gt=now)
+               .values_list("user_id", flat=True))
+    grant_max = dict(EntitlementGrant.objects.filter(starts_at__lte=now, user__isnull=False)
+                     .exclude(plan="free").exclude(ends_at__isnull=True).order_by()
+                     .values("user_id").annotate(m=Max("ends_at")).values_list("user_id", "m"))
+    founder = set(FounderGrant.objects.filter(revoked_at__isnull=True)
+                  .values_list("user_id", flat=True))
+    return paid, grant_max, founder
+
+
+def _backing_from_maps(u, now, maps):
+    """Same answer as _grant_backing(u, now), from _backing_maps()."""
+    from .. import plans
+    paid, grant_max, founder = maps
+    if u.pk in paid:
+        return "payment"
+    if plans.lifetime_founder(u):
+        return "lifetime_founder"
+    m = grant_max.get(u.pk)
+    if m is not None and m >= (u.plan_until or now) - timedelta(minutes=5):
+        return "grant"
+    if u.is_founder and u.pk in founder:
+        return "founder_grant"
+    return ""
+
+
 def entitlements_audit(fix=False, dry_run=True, now=None):
     """List users whose plan / credits aren't backed by a verified payment or
     a recorded grant. --fix (without --dry-run) records the missing grant
     when the source is KNOWN (the Play reviewer by PLAY_REVIEWER_PHONE, a
-    founder), and otherwise only PROPOSES removal (owner approval)."""
-    from ..models import CreditLot, EntitlementGrant, User
+    founder), and otherwise only PROPOSES removal (owner approval).
+
+    owner-admin-leftovers: constant queries however many users. SQL keeps
+    only the users who CAN have a finding (a plan that may be active, an
+    active legacy / base-plan lot, or balance != ledger sum); backing, lot
+    sums and the ledger sum come from grouped queries. The per-user rules
+    below are unchanged (web/tests_owner_admin_leftovers.py proves the output
+    equals the old per-user scan)."""
+    from django.db.models import F, IntegerField, OuterRef, Q, Subquery, Value
+    from django.db.models.functions import Coalesce
+    from ..models import CreditLedger, CreditLot, EntitlementGrant, User
     from .. import credits as CR, otp, plans
     from ..phone import canonical_phone
     now = now or timezone.now()
     rows = []
     reviewer = otp.reviewer_canon()
-    for u in User.objects.all().iterator():
+    live = CreditLot.objects.filter(status="active", remaining__gt=0).order_by()
+    legacy_sum = dict(live.filter(bucket=CR.LEGACY).values("user_id")
+                      .annotate(s=Sum("remaining")).values_list("user_id", "s"))
+    base_sum = dict(live.filter(bucket=CR.PLAN, source_type="base").values("user_id")
+                    .annotate(s=Sum("remaining")).values_list("user_id", "s"))
+    maps = _backing_maps(now)
+    from django.conf import settings
+    raw = str(getattr(settings, "ASSISTO_TEST_PLAN_USERS", "") or "")
+    test_ids = [int(p.partition(":")[0]) for p in raw.replace(" ", "").split(",")
+                if p.partition(":")[0].isdigit()]          # plans.test_plan()
+    led = (CreditLedger.objects.filter(user=OuterRef("pk")).order_by()
+           .values("user").annotate(s=Sum("delta")).values("s"))
+    cands = (User.objects.annotate(
+                 led_sum=Coalesce(Subquery(led, output_field=IntegerField()), Value(0)),
+                 bal=Coalesce(F("ai_credits"), Value(0)))
+             .filter(Q(is_founder=True, founder_since__isnull=True)       # lifetime founder
+                     | Q(plan_until__gt=min(now, timezone.now()))         # plan may be active
+                     | Q(pk__in=test_ids)                                 # test plan
+                     | Q(pk__in=live.filter(bucket__in=(CR.LEGACY, CR.PLAN)).values("user_id"))
+                     | ~Q(bal=F("led_sum")))
+             .order_by("pk"))
+    # probashi family seats: only a member with an ACTIVE seat can be Premium
+    # through one, so everyone else skips the seat lookup (one query here)
+    seat_members = set()
+    try:
+        from .. import probashi_plan as PB
+        if PB._flag_rows_on():
+            from ..models import ProbashiSeat
+            seat_members = set(ProbashiSeat.objects.filter(status="active")
+                               .values_list("member_id", flat=True))
+    except Exception:
+        seat_members = None              # unknown: ask per user, as before
+    for u in cands.iterator():
         items = []
-        try:
-            eff = plans.effective_plan(u)
-        except Exception:
-            eff = "free"
-        if eff != "free" and plans.plan_active(u):
-            back = _grant_backing(u, now)
+        back = None
+
+        def eff_plan():
+            try:
+                if seat_members is not None and u.pk not in seat_members:
+                    return plans.effective_plan(u, member_premium=False)
+                return plans.effective_plan(u)
+            except Exception:
+                return "free"
+        eff = None
+        if plans.plan_active(u):
+            eff = eff_plan()
+        if eff not in (None, "free"):
+            back = _backing_from_maps(u, now, maps)
             if not back:
                 src = ""
                 if reviewer and canonical_phone(u.phone or "") == reviewer:
@@ -189,20 +269,24 @@ def entitlements_audit(fix=False, dry_run=True, now=None):
                         user=u, source=src, plan=u.plan, starts_at=now, ends_at=u.plan_until,
                         reason="entitlements_audit --fix: backfill seed_play_reviewer")
                     items[-1]["fixed"] = True
-        legacy = CreditLot.objects.filter(user=u, status="active", bucket=CR.LEGACY,
-                                          remaining__gt=0).aggregate(s=Sum("remaining"))["s"] or 0
+                    back = _grant_backing(u, now)      # the new grant counts (as before)
+        legacy = legacy_sum.get(u.pk) or 0
         if legacy:
             items.append({"what": "credits", "bucket": "legacy", "credits": int(legacy),
                           "fix": "run credits_rebuild_buckets (splits them into real buckets)"})
-        base = CreditLot.objects.filter(user=u, status="active", bucket=CR.PLAN,
-                                        source_type="base", remaining__gt=0)
-        if base.exists() and eff != "free" and not _grant_backing(u, now):
-            n = int(base.aggregate(s=Sum("remaining"))["s"] or 0)
-            items.append({"what": "credits", "bucket": "plan", "credits": n,
-                          "fix": "plan allowance from an unrecorded plan: record the grant, or expire via ledger"})
-        v = CR.verify(u)
-        if not v["ledger_ok"]:
-            items.append({"what": "ledger", "balance": v["balance"], "ledger_sum": v["ledger_sum"],
+        n = int(base_sum.get(u.pk) or 0)
+        if n:
+            if back is None:
+                back = _backing_from_maps(u, now, maps)
+            if not back:
+                if eff is None:
+                    eff = eff_plan()       # only here can it cost a query (family seat)
+                if eff != "free":
+                    items.append({"what": "credits", "bucket": "plan", "credits": n,
+                                  "fix": "plan allowance from an unrecorded plan: record the grant, or expire via ledger"})
+        bal, led_sum = int(u.bal or 0), int(u.led_sum or 0)
+        if bal != led_sum:
+            items.append({"what": "ledger", "balance": bal, "ledger_sum": led_sum,
                           "fix": "run credits_rebuild_buckets --dry-run and review"})
         if items:
             rows.append({"user": u.pk, "items": items})

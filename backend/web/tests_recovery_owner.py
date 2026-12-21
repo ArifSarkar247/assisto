@@ -33,7 +33,7 @@ class RecoveryOwnerTests(OwnerBase):
         self.assertContains(r, "অ্যাকাউন্ট রিকভারি")
 
     def test_approve_keeps_hold_and_is_audited(self):
-        r = self.post("/owner/recovery/%d/act" % self.r.pk, {"action": "approve"})
+        r = self.post("/owner/recovery/%d/act" % self.r.pk, {"action": "approve", "confirm": "1"})
         self.assertEqual(r.status_code, 302)
         self.r.refresh_from_db()
         self.assertEqual(self.r.state, "approved")
@@ -41,12 +41,12 @@ class RecoveryOwnerTests(OwnerBase):
         self.assertTrue(OwnerAudit.objects.filter(action="recovery.approve").exists())
         r = self.post("/owner/recovery/%d/act" % self.r.pk, {"action": "reject"})
         self.assertIn("m=invalid", r["Location"])
-        self.assertEqual(self.post("/owner/recovery/99999/act", {"action": "approve"})
+        self.assertEqual(self.post("/owner/recovery/99999/act", {"action": "approve", "confirm": "1"})
                          .status_code, 404)
 
     def test_family_no_cannot_be_approved(self):
         RecoveryRequest.objects.filter(pk=self.r.pk).update(family_state="denied")
-        r = self.post("/owner/recovery/%d/act" % self.r.pk, {"action": "approve"})
+        r = self.post("/owner/recovery/%d/act" % self.r.pk, {"action": "approve", "confirm": "1"})
         self.assertIn("m=invalid", r["Location"])
         self.r.refresh_from_db()
         self.assertEqual(self.r.state, "pending")

@@ -5,11 +5,11 @@ from datetime import timedelta
 
 from django.db.models import Sum
 from django.utils import timezone
-from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .i18n import pick, req_lang
+from .push import IsOwnerAdmin
 from .logic import plan_book as BOOK
 
 
@@ -72,7 +72,7 @@ class PlanRecommendView(APIView):
 
 class BuyOriginsView(APIView):
     """Owner Admin: where purchases started (last 30 days), no personal data."""
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsOwnerAdmin]   # owner-admin-leftovers (was IsAdminUser)
 
     def get(self, request):
         from . import buy_origin

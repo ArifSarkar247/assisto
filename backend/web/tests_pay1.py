@@ -84,6 +84,10 @@ class PaymentsPanelTests(OwnerBase):
         self.assertEqual(r.status_code, 400)              # reason required
         r = self.post("/owner/payments", {"action": "refund", "order": o.pk,
                                           "reason": "customer asked"})
+        self.assertEqual(r.status_code, 400)              # "I am sure" tick required
+        self.assertEqual(PaymentOrder.objects.get(pk=o.pk).status, "paid")
+        r = self.post("/owner/payments", {"action": "refund", "order": o.pk,
+                                          "reason": "customer asked", "confirm": "1"})
         self.assertEqual(r.status_code, 302)
         self.assertEqual(PaymentOrder.objects.get(pk=o.pk).status, "refunded")
         self.u.refresh_from_db()

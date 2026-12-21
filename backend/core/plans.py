@@ -222,8 +222,10 @@ def plan_active(user):
     return bool(user.plan_until and user.plan_until > timezone.now())
 
 
-def effective_plan(user):
-    """What the user is actually entitled to right now."""
+def effective_plan(user, member_premium=None):
+    """What the user is actually entitled to right now. `member_premium`
+    (bool) = the probashi family-seat answer when the caller already knows it
+    (a bulk scan); None = look it up."""
     if lifetime_founder(user):
         return "founder"
     tp = test_plan(user)
@@ -237,12 +239,16 @@ def effective_plan(user):
         if user.plan in PLANS:
             return user.plan
     # probashi-plan: a live family seat (payer's Probashi plan) = Premium
-    try:
-        from . import probashi_plan as PB
-        if PB.member_premium(user):
+    if member_premium is not None:
+        if member_premium:
             return "premium"
-    except Exception:
-        pass
+    else:
+        try:
+            from . import probashi_plan as PB
+            if PB.member_premium(user):
+                return "premium"
+        except Exception:
+            pass
     if trial_active(user):
         return "premium"          # full trial
     return "free"
