@@ -40,7 +40,7 @@ on:
   # (no push trigger: runners are shared — lead 9 Nov; dispatch by hand or nightly)
 
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: e2e-${{ github.ref }}-${{ inputs.group || github.event_name }}   # linkchan: two groups by hand no longer cancel each other
   cancel-in-progress: true
 
 permissions:
