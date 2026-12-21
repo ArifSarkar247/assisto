@@ -342,6 +342,63 @@ void registerAgentCoreFlows() {
     }
   }, timeout: const Duration(minutes: 5));
 
+
+  realityFlow('ag6_card_names_the_order', 'Agent Core proof',
+      'Bangla: a COD-confirm card names the order (customer + total), never "order_id: N"; Reject -> order unchanged',
+      (f) async {
+    await f.home();
+    final api = _apiA(f);
+    // runs BEFORE ag5, whose opening _english() resets the UI language for
+    // the voice flows (run 50880188229: va1 started in Bangla after ag6)
+    try {
+      await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
+      await f.pumpFor(const Duration(seconds: 2));
+      late int apId;
+      await f.step('the agent stops at the COD card; the card names the order', () async {
+        await _goal(f, 'অর্ডার নিশ্চিত করো "CI Rina"', 'ag6');
+        await f.eventually('server: one pending approval', () async =>
+            ((await api.getJson('/agent-core/approvals'))['approvals'] as List).length == 1);
+        final ap = ((await f.net(() => api.getJson('/agent-core/approvals')))['approvals'] as List)
+            .cast<Map>();
+        if (ap.first['tool'] != 'orders.cod_confirm') {
+          throw TestFailure('pending card is ${ap.first['tool']}, not orders.cod_confirm');
+        }
+        apId = (ap.first['id'] as num).toInt();
+        final card = find.byKey(ValueKey('ac_approval_$apId'));
+        await f.scrollToBuilt(card, seconds: 30, what: 'COD approval card');
+        f.expectVisible(find.text(_bn.acApDetails), 'Bangla "what exactly happens" box');
+        final raw = find.descendant(
+            of: card, matching: find.textContaining(RegExp(r'(order_id|thread_id|^id): ')));
+        if (raw.evaluate().isNotEmpty) throw TestFailure('the card shows a raw id');
+        final named = find.descendant(
+            of: card,
+            matching: find.byWidgetPredicate((w) =>
+                w is Text &&
+                (w.data ?? '').startsWith('অর্ডার: #') &&
+                (w.data ?? '').contains('CI Rina') &&
+                (w.data ?? '').contains('মোট ৳১,৫০০')));
+        if (named.evaluate().isEmpty) {
+          throw TestFailure('the details box does not read "অর্ডার: #N — CI Rina, মোট ৳১,৫০০"');
+        }
+        await f.shot('ag6-cod-card-bn');
+      });
+      await f.step('Reject -> nothing pending, the run ends without sending', () async {
+        await f.tap(find.byKey(ValueKey('ac_reject_$apId')), settleSeconds: 4);
+        await f.eventually('server: approval rejected', () async =>
+            ((await api.getJson('/agent-core/approvals'))['approvals'] as List).isEmpty);
+        final r = (((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List)
+                .cast<Map>())
+            .first;
+        if (r['state'] != 'done') throw TestFailure('rejected run state ${r['state']}');
+        await f.pumpFor(const Duration(seconds: 2));
+        await f.shot('ag6-rejected');
+      });
+    } finally {
+      await f.backToHome();
+      await _english(f);
+    }
+  }, timeout: const Duration(minutes: 5));
+
   realityFlow('ag5_approval_cannot_be_bypassed', 'Agent Core proof',
       'The other account cannot approve A\'s card; Cancel the waiting task -> a late approve does nothing (note kept)',
       (f) async {
@@ -394,59 +451,6 @@ void registerAgentCoreFlows() {
     });
   }, timeout: const Duration(minutes: 5));
 
-  realityFlow('ag6_card_names_the_order', 'Agent Core proof',
-      'Bangla: a COD-confirm card names the order (customer + total), never "order_id: N"; Reject -> order unchanged',
-      (f) async {
-    await f.home();
-    final api = _apiA(f);
-    try {
-      await f.net(() => f.app.setLocale(const Locale('bn'), syncServer: false));
-      await f.pumpFor(const Duration(seconds: 2));
-      late int apId;
-      await f.step('the agent stops at the COD card; the card names the order', () async {
-        await _goal(f, 'অর্ডার নিশ্চিত করো "CI Rina"', 'ag6');
-        await f.eventually('server: one pending approval', () async =>
-            ((await api.getJson('/agent-core/approvals'))['approvals'] as List).length == 1);
-        final ap = ((await f.net(() => api.getJson('/agent-core/approvals')))['approvals'] as List)
-            .cast<Map>();
-        if (ap.first['tool'] != 'orders.cod_confirm') {
-          throw TestFailure('pending card is ${ap.first['tool']}, not orders.cod_confirm');
-        }
-        apId = (ap.first['id'] as num).toInt();
-        final card = find.byKey(ValueKey('ac_approval_$apId'));
-        await f.scrollToBuilt(card, seconds: 30, what: 'COD approval card');
-        f.expectVisible(find.text(_bn.acApDetails), 'Bangla "what exactly happens" box');
-        final raw = find.descendant(
-            of: card, matching: find.textContaining(RegExp(r'(order_id|thread_id|^id): ')));
-        if (raw.evaluate().isNotEmpty) throw TestFailure('the card shows a raw id');
-        final named = find.descendant(
-            of: card,
-            matching: find.byWidgetPredicate((w) =>
-                w is Text &&
-                (w.data ?? '').startsWith('অর্ডার: #') &&
-                (w.data ?? '').contains('CI Rina') &&
-                (w.data ?? '').contains('মোট ৳১,৫০০')));
-        if (named.evaluate().isEmpty) {
-          throw TestFailure('the details box does not read "অর্ডার: #N — CI Rina, মোট ৳১,৫০০"');
-        }
-        await f.shot('ag6-cod-card-bn');
-      });
-      await f.step('Reject -> nothing pending, the run ends without sending', () async {
-        await f.tap(find.byKey(ValueKey('ac_reject_$apId')), settleSeconds: 4);
-        await f.eventually('server: approval rejected', () async =>
-            ((await api.getJson('/agent-core/approvals'))['approvals'] as List).isEmpty);
-        final r = (((await f.net(() => api.getJson('/agent-core/runs')))['runs'] as List)
-                .cast<Map>())
-            .first;
-        if (r['state'] != 'done') throw TestFailure('rejected run state ${r['state']}');
-        await f.pumpFor(const Duration(seconds: 2));
-        await f.shot('ag6-rejected');
-      });
-    } finally {
-      await f.backToHome();
-      await _english(f);
-    }
-  }, timeout: const Duration(minutes: 5));
 }
 
 void _noLayoutError(RFlow f, String where) {
