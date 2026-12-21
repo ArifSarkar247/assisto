@@ -1,7 +1,7 @@
 // home-slownet (REMAINING_WORK P1 #10, quality board row 5): Home on a REAL
 // slow / dead / missing network, on the emulator, against the throw-away
 // backend. The host shapes the network (tools/reality/run_flows.sh):
-//   REALITY_NETSPEED 2g       64 kbit/s + 300 ms each way (netem on :8700)
+//   REALITY_NETSPEED gprs     64 kbit/s + 300 ms each way (netem on :8700)
 //   REALITY_NETSPEED flaky    200 kbit/s, 300±100 ms, 10 % packets lost
 //   REALITY_NETSPEED blackhole packets to :8700 silently DROPPED: the
 //                              emulator's NAT still accepts the connection,
@@ -192,7 +192,7 @@ void registerHomeSlownetFlows() {
     });
 
     await f.step('2G (64 kbit/s, 300 ms): cold start -> Home from the phone, no spinner', () async {
-      await _host(f, 'NETSPEED', '2g');
+      await _host(f, 'NETSPEED', 'gprs');
       final ms = await _coldStart(f);
       f.note('2G cold start -> Home: $ms ms');
       await f.pumpFor(const Duration(seconds: 10));
