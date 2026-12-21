@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/push/push_service.dart' show appNavigatorKey;
 import 'package:assisto/quran/ayah_view_screen.dart' show kQvArabicFont;
+import 'package:assisto/quran/quran_glyph_warmup.dart';
 import 'package:assisto/quran/quran_store.dart';
 import 'package:assisto/screens/quran_screen.dart' show QuranReaderScreen, QuranScreen;
 
@@ -42,6 +43,32 @@ Future<Map<String, double>> _textCost(WidgetTester tester, InlineSpan span, doub
   return {'layout_ms': r1(layout), 'raster_ms': r1(raster), 'h': height};
 }
 
+/// One plain page (no transition) showing 2:282 in Amiri Quran at [size];
+/// every frame of it on screen.
+Future<void> _arabicPage(PerfFlowCtx p, String label, QuranData d, double size) async {
+  final nav = appNavigatorKey.currentState!;
+  final key = Key('ab-$label');
+  await p.openTimed(label, () {
+    nav.push(PageRouteBuilder<void>(
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (_, __, ___) => Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(d.ar(const AyaRef(2, 282)),
+                key: key,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(fontFamily: kQvArabicFont, fontSize: size, height: 1.9)),
+          ),
+        ),
+      ),
+    ));
+  }, ready: find.byKey(key), detail: true);
+  nav.pop();
+  await p.f.pumpFor(const Duration(milliseconds: 600));
+}
+
 void registerQuranDiagFlow() {
   if (perfOnly == null) return; // diagnostics: only when named (only=q15)
   perfFlow('q15_quran_diag', '১৩. কুরআন', 'Quran diagnostics: text cost, every frame, reader scroll',
@@ -63,6 +90,16 @@ void registerQuranDiagFlow() {
       text['sura_names_$k'] = await _textCost(f.tester, names, 200);
     }
     p.out['text_cost'] = text;
+
+    // on-screen A/B of the glyph warm-up (sizes no screen uses): 33 never
+    // drawn before, 33 again, then 35 after QuranGlyphWarmup.warm(35)
+    await f.backToHome();
+    await _arabicPage(p, 'ab_s33_cold', d, 33);
+    await _arabicPage(p, 'ab_s33_again', d, 33);
+    final sw = Stopwatch()..start();
+    await f.tester.runAsync(() => QuranGlyphWarmup.warm(d, 35));
+    p.out['warm_s35_ms'] = sw.elapsedMilliseconds;
+    await _arabicPage(p, 'ab_s35_warmed', d, 35);
 
     await f.backToHome();
     await p.pushTimed('dq_list', const QuranScreen(),

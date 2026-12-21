@@ -86,26 +86,32 @@ class QuranGlyphWarmup {
   static Future<void> _run(QuranData d, double readerSize) async {
     // after the list's own first frames / page transition
     await Future<void>.delayed(const Duration(milliseconds: 600));
-    final texts = pieces(d);
     // reader verses, then the sura header (_SuraHeader: 30)
     for (final size in {readerSize, 30.0}) {
-      // the reader's font, size and line height (glyph images depend on
-      // font + size; spacing only moves them)
-      final style = AType.bodyLarge.copyWith(fontFamily: kQvArabicFont, fontSize: size, height: 1.9);
-      for (final s in texts) {
-        // between frames only: a piece never delays a frame the user sees
-        await SchedulerBinding.instance.scheduleTask(() {}, Priority.idle);
-        final tp = TextPainter(
-            text: TextSpan(text: s, style: style), textDirection: TextDirection.rtl)
-          ..layout(maxWidth: 360);
-        final rec = ui.PictureRecorder();
-        tp.paint(Canvas(rec), Offset.zero);
-        final pic = rec.endRecording();
-        final img = await pic.toImage(360, tp.height.ceil().clamp(1, 2000));
-        img.dispose();
-        pic.dispose();
-        tp.dispose();
-      }
+      await warm(d, size);
+    }
+  }
+
+  /// Warm one size (perf2gb q15 measures it on screen: unwarmed vs warmed).
+  @visibleForTesting
+  static Future<void> warm(QuranData d, double size) async {
+    final texts = pieces(d);
+    // the reader's font, size and line height (glyph images depend on
+    // font + size; spacing only moves them)
+    final style = AType.bodyLarge.copyWith(fontFamily: kQvArabicFont, fontSize: size, height: 1.9);
+    for (final s in texts) {
+      // between frames only: a piece never delays a frame the user sees
+      await SchedulerBinding.instance.scheduleTask(() {}, Priority.idle);
+      final tp = TextPainter(
+          text: TextSpan(text: s, style: style), textDirection: TextDirection.rtl)
+        ..layout(maxWidth: 360);
+      final rec = ui.PictureRecorder();
+      tp.paint(Canvas(rec), Offset.zero);
+      final pic = rec.endRecording();
+      final img = await pic.toImage(360, tp.height.ceil().clamp(1, 2000));
+      img.dispose();
+      pic.dispose();
+      tp.dispose();
     }
   }
 }
