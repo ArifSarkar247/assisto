@@ -337,6 +337,84 @@ class ApprovalEnforcementTests(_Base):
                 body.assert_not_called()
         self.assertEqual(self._outbox(), (0, 0))
 
+    def test_every_external_card_names_the_item_never_a_raw_id(self):
+        """Row 16 (ag2 e2e "id: 2"): the approval card the owner reads before
+        anything reaches a customer names the ORDER (customer + total) and the
+        CUSTOMER CHAT, never "order_id: 17" / "thread_id: 5"; the row labels
+        and fixed choices are in the user's language, not argument names."""
+        from rest_framework.test import APIClient
+        c = APIClient()
+        c.force_authenticate(self.u)
+        t = ChatThread.objects.get(user=self.u, customer_name=FT.CHAT_CUSTOMER)
+        o = Order.objects.get(user=self.u, customer_name="Rina")
+        cases = (("orders.cod_confirm", {"order_id": o.pk}),
+                 ("bizagent.reply", {"thread_id": t.pk, "text": "Tel 1L costs 180 taka"}),
+                 ("khata.tagada", {"customer": "Karim", "channel": "sms", "preset": "polite"}))
+        raw_keys = {"id", "order_id", "thread_id", "customer", "channel", "preset", "text"}
+        for tool, args in cases:
+            self._plan(tool, args)
+            run = RN.start(self.u, "do it", topic="business", lang="en")
+            self.assertEqual(run.state, "waiting_approval", tool)
+            cards = {}
+            for lang in ("en", "bn"):
+                aps = c.get("/api/v1/agent-core/approvals",
+                            HTTP_ACCEPT_LANGUAGE=lang).json()["approvals"]
+                ap = [a for a in aps if a["run"] == run.pk][0]
+                cards[lang] = {d["key"]: d["value"] for d in ap["details"]}
+                self.assertFalse(raw_keys & set(cards[lang]), (tool, lang, cards[lang]))
+                for v in cards[lang].values():
+                    self.assertFalse(v.strip().lstrip("#").isdigit(), (tool, lang, v))
+            if tool == "orders.cod_confirm":
+                self.assertEqual(cards["en"]["Order"], "#%d — Rina, total %s" % (
+                    o.pk, TB._tk(float(o.total), "en")))
+                self.assertIn("Rina", cards["bn"]["অর্ডার"])
+                self.assertIn("মোট", cards["bn"]["অর্ডার"])
+            elif tool == "bizagent.reply":
+                self.assertEqual(cards["en"]["Customer"], "%s (website)" % FT.CHAT_CUSTOMER)
+                self.assertEqual(cards["bn"]["গ্রাহক"], "%s (ওয়েবসাইট)" % FT.CHAT_CUSTOMER)
+                self.assertEqual(cards["en"]["Reply"], "Tel 1L costs 180 taka")
+                self.assertEqual(cards["bn"]["উত্তর"], "Tel 1L costs 180 taka")
+            else:
+                self.assertEqual(cards["en"], {"Customer": "Karim", "Sent by": "SMS",
+                                               "Message tone": "Polite"})
+                self.assertEqual(cards["bn"], {"গ্রাহক": "Karim", "কীভাবে পাঠানো হবে": "SMS",
+                                               "মেসেজের সুর": "নরম"})
+            RN.cancel(self.u, run.pk)
+        self.assertEqual(self._outbox(), (0, 0))
+
+    def test_card_when_the_order_is_gone_is_a_plain_sentence(self):
+        from rest_framework.test import APIClient
+        c = APIClient()
+        c.force_authenticate(self.u)
+        o = Order.objects.get(user=self.u, customer_name="Rina")
+        # the item is gone meanwhile -> a plain sentence, still no raw id
+        self._plan("orders.cod_confirm", {"order_id": o.pk})
+        run = RN.start(self.u, "confirm Rina", topic="business", lang="en")
+        o.delete()
+        aps = c.get("/api/v1/agent-core/approvals", HTTP_ACCEPT_LANGUAGE="en").json()["approvals"]
+        ap = [a for a in aps if a["run"] == run.pk][0]
+        self.assertEqual(ap["details"], [{"key": "Order", "value": "This order is no longer there"}])
+        self.assertEqual(self._outbox(), (0, 0))
+
+    def test_reorder_card_lists_products_not_json(self):
+        from core.agentcore import trust as T
+        from core.agentcore import views as V
+        ap = mock.Mock()
+        ap.step.args_sealed = T.seal({"a": {"supplier": "Rahman Traders",
+                                            "items": [{"product": "Rice 5kg", "qty": 4},
+                                                      {"product": "Tel 1L", "qty": 12}]}})
+        tool = TL.get("supplier.reorder")
+        self.assertEqual(V._ap_details(ap, T.Vault(), "en", tool),
+                         [{"key": "Supplier", "value": "Rahman Traders"},
+                          {"key": "Products", "value": "Rice 5kg × 4, Tel 1L × 12"}])
+        self.assertEqual(V._ap_details(ap, T.Vault(), "bn", tool),
+                         [{"key": "সাপ্লায়ার", "value": "Rahman Traders"},
+                          {"key": "পণ্য", "value": "Rice 5kg × ৪, Tel 1L × ১২"}])
+        ap.step.args_sealed = T.seal({"a": {"supplier": "Rahman Traders", "items": []}})
+        out = V._ap_details(ap, T.Vault(), "en", tool)
+        self.assertEqual(out[1], {"key": "Products",
+                                  "value": "the running-out list (suggested quantities)"})
+
     def test_tagada_reject_sends_nothing_approve_sends_once_and_books_credits(self):
         self._plan("khata.tagada", {"customer": "Karim", "channel": "sms"})
         run = RN.start(self.u, "SMS Karim his due", topic="business", lang="en")

@@ -136,18 +136,61 @@ def _partial(kind, value):
     return "••••"
 
 
+# Arguments an approval card names by the item itself (the tool's
+# approval_item), never as a raw number (ag2 e2e finding "id: 2").
+_ID_KEYS = ("id", "order_id", "thread_id")
+
+# The card's row labels in the user's language — never a raw argument name
+# like "preset" or "channel" on a Bangla card. Unknown keys keep their name.
+_KEY_LABELS = {
+    "customer": ("গ্রাহক", "Customer"),
+    "channel": ("কীভাবে পাঠানো হবে", "Sent by"),
+    "preset": ("মেসেজের সুর", "Message tone"),
+    "text": ("উত্তর", "Reply"),
+    "supplier": ("সাপ্লায়ার", "Supplier"),
+    "items": ("পণ্য", "Products"),
+}
+_VALUE_LABELS = {
+    ("channel", "sms"): ("SMS", "SMS"),
+    ("channel", "whatsapp"): ("WhatsApp", "WhatsApp"),
+    ("preset", "polite"): ("নরম", "Polite"),
+    ("preset", "reminder"): ("মনে করিয়ে দেওয়া", "Reminder"),
+    ("preset", "firm"): ("দৃঢ়", "Firm"),
+}
+
+
+def _ap_items(v, lang):
+    """supplier.reorder items [{product, qty}] -> "Rice × 5, Oil × 2"."""
+    if not isinstance(v, list) or not all(isinstance(i, dict) for i in v):
+        return None
+    if not v:
+        return pick(lang, "যেগুলো শেষ হয়ে আসছে (প্রস্তাবিত পরিমাণে)",
+                    "the running-out list (suggested quantities)")
+    from .tools import _cnt
+    parts = []
+    for i in v[:15]:
+        name = str(i.get("product") or i.get("name") or "").strip()
+        qty = i.get("qty")
+        if not name:
+            continue
+        parts.append("%s × %s" % (name, _cnt(qty, lang)) if isinstance(qty, int) else name)
+    return ", ".join(parts) or None
+
+
 def _ap_details(a, vault, lang="en", tool=None):
     """What exactly the step will do: its arguments as [{key, value}], with
-    phone / NID / account / e-mail tokens shown partly hidden. An "id"
-    argument is shown as the item's own name (the note's title), never as a
-    raw "id: 2" (ag2 e2e finding)."""
+    phone / NID / account / e-mail tokens shown partly hidden. An id argument
+    ("id", "order_id", "thread_id") is shown as the item's own name (the
+    note's title, the order's customer + total, the customer chat), never as
+    a raw "id: 2" (ag2 e2e finding); row labels and fixed choices are in the
+    user's language."""
     try:
         args = T.unseal(a.step.args_sealed).get("a") or {}
     except Exception:
         return []
     out = []
-    named = None
-    if tool is not None and tool.approval_item and "id" in args:
+    named, id_key = None, next((k for k in _ID_KEYS if k in args), None)
+    if tool is not None and tool.approval_item and id_key:
         try:
             from django.utils import timezone
             named = tool.approval_item(RN.Ctx(user=a.run.user, now=timezone.now(), lang=lang),
@@ -155,14 +198,20 @@ def _ap_details(a, vault, lang="en", tool=None):
         except Exception:
             named = None
     for k, v in list(args.items())[:12]:
-        if k == "id" and named:
+        if k == id_key and named:
             out.append({"key": str(named[0])[:40], "value": str(named[1])[:300]})
             continue
-        if not isinstance(v, str):
+        label = _KEY_LABELS.get(k)
+        key = pick(lang, *label) if label else str(k)
+        if k == "items" and _ap_items(v, lang) is not None:
+            v = _ap_items(v, lang)
+        elif isinstance(v, str) and (k, v) in _VALUE_LABELS:
+            v = pick(lang, *_VALUE_LABELS[(k, v)])
+        elif not isinstance(v, str):
             import json as _json
             v = _json.dumps(v, ensure_ascii=False)
         v = T.TOKEN_RX.sub(lambda m: _partial(m.group(1), vault.t2v.get(m.group(0), "")), v)
-        out.append({"key": str(k)[:40], "value": v[:300]})
+        out.append({"key": key[:40], "value": v[:300]})
     return out
 
 

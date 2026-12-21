@@ -90,6 +90,33 @@ class FakePlannerTests(TestCase):
         RN.decide(self.u, ap2.pk, "approve", lang="en")
         self.assertFalse(Note.objects.filter(pk=n.pk).exists())
 
+    def test_cod_card_in_bangla_names_the_order_and_reject_sends_nothing(self):
+        """ag6 (emulator): the CI fake + the REAL runner + the REAL approvals
+        API: a Bangla "confirm Rina's order" goal stops at an external card
+        that names the order (customer + total), never "order_id: N"."""
+        from decimal import Decimal
+        from rest_framework.test import APIClient
+        from core.models import BusinessProfile, Message, Order, SmsLog
+        biz = BusinessProfile.objects.create(user=self.u, shop_name="CI Test Shop")
+        o = Order.objects.create(user=self.u, business=biz, customer_name="CI Rina",
+                                 total=Decimal("1500"), status="new", payment="cod")
+        run = RN.start(self.u, 'অর্ডার নিশ্চিত করো "CI Rina"', lang="bn")
+        self.assertEqual(run.state, "waiting_approval", run.error_code)
+        ap = AgentApproval.objects.get(run=run, status="pending")
+        self.assertEqual(ap.risk, "external")
+        c = APIClient()
+        c.force_authenticate(self.u)
+        card = c.get("/api/v1/agent-core/approvals", HTTP_ACCEPT_LANGUAGE="bn").json()["approvals"][0]
+        self.assertEqual(card["tool"], "orders.cod_confirm")
+        self.assertEqual(card["details"], [{"key": "অর্ডার",
+                                            "value": "#%s — CI Rina, মোট ৳১,৫০০" % (
+                                                str(o.pk).translate(str.maketrans(
+                                                    "0123456789", "০১২৩৪৫৬৭৮৯")))}])
+        RN.decide(self.u, ap.pk, "reject", lang="bn")
+        self.assertEqual(Order.objects.get(pk=o.pk).status, "new")
+        self.assertFalse(Message.objects.filter(thread__user=self.u, direction="out").exists())
+        self.assertFalse(SmsLog.objects.filter(user=self.u).exists())
+
     def test_plan_is_strict_json(self):
         raw = fakes.fake_agent_plan("x\nTools: []\n\n<data>\n" + json.dumps({"goal": "hi"})
                                     + "\n</data>")
