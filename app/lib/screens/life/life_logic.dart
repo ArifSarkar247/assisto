@@ -120,11 +120,12 @@ String asciiDigits(String raw) {
   return s;
 }
 
-/// "1,500.50" / Bangla digits / "৳ 200" / "Tk. 500" / "৫০০ টাকা" / "500/-"
+/// "1,500.50", Bangla digits, the taka sign, "Tk. 500", "500 taka" in Bangla, "500/-"
 /// -> poisha; null when not a plain amount. small-features: "Tk. 500" used to
 /// lose its "Tk" but keep the dot (".500" = ৳0.50, saved silently), "TK 500"
 /// and "500/-" were refused, and "NaN" / "1e9" slipped through double.parse.
-final RegExp _currencyWords = RegExp(r'tk\.?|taka|টাকা|৳|/-');
+final RegExp _currencyWords =
+    RegExp('tk\\.?|taka|\u099F\u09BE\u0995\u09BE|\u09F3|/-');
 final RegExp _plainAmount = RegExp(r'^(\d+(\.\d*)?|\.\d+)$');
 
 int? parsePoisha(String raw) {

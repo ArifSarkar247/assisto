@@ -215,7 +215,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
         savedOnly: _showWishlist ? _saved.contains : null,
         // small-features: search both languages whatever the app language
         // (Bangla typed in the English app found nothing), plus the
-        // division + category names ("Rajshahi", "সৈকত" found nothing)
+        // division + category names ("Rajshahi", "beach" found nothing)
         extraHay: (d) => [
           for (final t in _searchLocales) ...[
             () {

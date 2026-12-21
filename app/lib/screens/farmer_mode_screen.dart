@@ -132,7 +132,7 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
     return b.toString();
   }
 
-  // small-features: lakh grouping (৳১,২৫,০০০) and "-৳৫০০", not "৳-500"
+  // small-features: lakh grouping (1,25,000) and a leading minus sign
   String _money(num v) => _digits(fmtTaka((v * 100).round()));
 
   @override
@@ -1164,7 +1164,7 @@ class _RecordFormState extends State<_RecordForm> {
 
   void _save() {
     final t = AppLocalizations.of(context);
-    // small-features: an amount the parser cannot read ("১.৫ লাখ",
+    // small-features: an amount the parser cannot read ("1.5 lakh" in Bangla,
     // "5000 approx") was saved as ৳0 without a word — say so instead
     for (final c in [_cost, _income]) {
       if (c.text.trim().isNotEmpty && parseNumInput(c.text.trim()) == null) {

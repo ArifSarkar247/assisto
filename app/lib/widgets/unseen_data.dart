@@ -349,7 +349,7 @@ const Map<String, String> kDestAliases = {
   'nafakhum': 'nafakum',
 };
 
-/// Lower-case + the precomposed Bangla letters য় ড় ঢ় (U+09DF/DC/DD — some
+/// Lower-case + the precomposed Bangla letters U+09DF, U+09DC, U+09DD (some
 /// keyboards, pasted text) as the decomposed form the bundled text uses.
 String uwNorm(String s) => s
     .toLowerCase()
