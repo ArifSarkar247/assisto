@@ -34,23 +34,41 @@ def _rows(cfg, days=30):
     per = BZ.reply_cost_bdt(cfg)
     credit_bdt = float(cfg.get("credit_bdt") or 1.0)
     gw_fee = float(cfg["payments"].get("gateway_fee", 0.02))
+    # owner-admin-checks: was 4 queries + 1 channel query PER seller (up to
+    # 300 sellers -> 1500 queries); now one grouped query each for the page
+    from django.db.models import Count, Prefetch
+    from core.models import SellerChannel
+    agents = list(SellerAgent.objects.select_related("business", "business__user")
+                  .prefetch_related(Prefetch("business__seller_channels",
+                                             queryset=SellerChannel.objects.order_by("kind", "id"),
+                                             to_attr="_owner_channels"))
+                  .order_by("-updated_at")[:300])
+    biz_ids = [a.business_id for a in agents]
+    user_ids = [a.business.user_id for a in agents]
+    ai_by = dict(Message.objects.filter(
+        thread__business_id__in=biz_ids, is_ai=True, direction="out",
+        status__in=("sent", "delivered", "read"), created_at__gte=since).exclude(
+        reply_source__in=("rule", "system", "fallback"))
+        .order_by().values_list("thread__business_id").annotate(n=Count("id")))
+    rules_by = dict(Message.objects.filter(
+        thread__business_id__in=biz_ids, direction="out", reply_source="rule",
+        created_at__gte=since).order_by().values_list("thread__business_id").annotate(n=Count("id")))
+    paid_by = dict(PaymentOrder.objects.filter(
+        user_id__in=user_ids, kind="seller", status="paid", paid_at__gte=since)
+        .order_by().values_list("user_id").annotate(s=Sum("amount_bdt")))
+    spent_by = dict(CreditLedger.objects.filter(
+        user_id__in=user_ids, reason="consume", note="bizagent.reply", created_at__gte=since)
+        .order_by().values_list("user_id").annotate(s=Sum("delta")))
     out = []
-    for a in SellerAgent.objects.select_related("business", "business__user").order_by("-updated_at")[:300]:
+    for a in agents:
         u = a.business.user
-        ai = Message.objects.filter(thread__business=a.business, is_ai=True, direction="out",
-                                    status__in=("sent", "delivered", "read"),
-                                    created_at__gte=since).exclude(
-            reply_source__in=("rule", "system", "fallback")).count()
-        rules = Message.objects.filter(thread__business=a.business, direction="out",
-                                       reply_source="rule", created_at__gte=since).count()
-        paid = PaymentOrder.objects.filter(user=u, kind="seller", status="paid",
-                                           paid_at__gte=since).aggregate(s=Sum("amount_bdt"))["s"] or 0
-        spent = -(CreditLedger.objects.filter(user=u, reason="consume", note="bizagent.reply",
-                                              created_at__gte=since)
-                  .aggregate(s=Sum("delta"))["s"] or 0)
+        ai = ai_by.get(a.business_id, 0)
+        rules = rules_by.get(a.business_id, 0)
+        paid = paid_by.get(u.id) or 0
+        spent = -(spent_by.get(u.id) or 0)
         revenue = float(paid) * (1 - gw_fee) + spent * credit_bdt
         cost = ai * per
-        st = BS.plan_status(a)
+        st = BS.plan_brief(a, cfg=cfg["seller_agent"])
         out.append({"id": a.business_id, "shop": a.business.shop_name or "—",
                     "user_id": u.id, "user_name": u.name or "—", "plan": st["plan"],
                     "period_end": a.period_end, "used": st["used"], "quota": st["quota"],
@@ -60,7 +78,7 @@ def _rows(cfg, days=30):
                     "ai_mode": a.ai_mode,
                     "cost": round(cost, 2), "revenue": round(revenue, 2),
                     "margin": (round(100 * (revenue - cost) / revenue, 1) if revenue > 0 else None),
-                    "channels": list(a.business.seller_channels.order_by("kind", "id"))})
+                    "channels": list(a.business._owner_channels)})
     return out
 
 

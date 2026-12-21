@@ -7,7 +7,7 @@ goes through pricing_apply (PricingConfig audit) AND OwnerAudit."""
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
-from .base import done, owner_view, page
+from .base import done, owner_view, page, to_float
 
 INT_KEYS = ("in_cap", "out_cap", "max_chars", "history_turns", "credits", "per_day")
 TOP_INT = ("welcome_credits", "ad_answers_per_ad")   # PART 4
@@ -70,10 +70,11 @@ def ai_levels(request):
                "exam_on": request.POST.get("exam_on") == "on"}
         for k in ("exam_budget_usd", "exam_min_pass", "exam_min_win"):
             raw = request.POST.get(k, "").strip()
-            try:
-                new[k] = float(raw) if raw else cur[k]
-            except ValueError:
+            v = to_float(raw) if raw else cur[k]
+            if v is None:
                 bad.append(k)
+            else:
+                new[k] = v
         for k in TOP_INT:
             raw = request.POST.get(k, "").strip()
             try:

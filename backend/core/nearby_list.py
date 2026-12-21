@@ -289,7 +289,10 @@ def admin_add(data, by):
     cat = data.get("category") or ""
     biz = None
     if data.get("business_user"):
-        biz = BusinessProfile.objects.filter(user_id=data.get("business_user")).first()
+        # owner-admin-checks: a non-number here was a 500 (ValueError on the id)
+        uid = str(data.get("business_user")).strip()
+        biz = (BusinessProfile.objects.filter(user_id=int(uid)).first()
+               if uid.isdigit() and len(uid) <= 12 else None)
         if biz is None or cat not in GENERAL:
             return None, "bad_business"
     elif cat not in EMERGENCY:

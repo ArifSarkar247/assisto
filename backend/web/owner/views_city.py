@@ -15,7 +15,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
-from .base import done, owner_view, page, to_int
+from .base import done, owner_view, page, to_float, to_int
 
 TABS = ("fixes", "live", "data", "coverage", "fares", "learned", "stops")
 _PAGE = 50
@@ -194,10 +194,10 @@ def city_change(request):
         vals = {}
         for k, v in request.POST.items():
             if k.startswith("v_") and v.strip():
-                try:
-                    vals[k[2:]] = float(v)
-                except ValueError:
+                f = to_float(v)
+                if f is None:
                     return done(back, "invalid")
+                vals[k[2:]] = f
         p["values"] = vals
         p["checked"] = request.POST.get("checked") or ""
     err = CS.apply_patch(city, p)

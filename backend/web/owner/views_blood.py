@@ -74,6 +74,12 @@ def blood_action(request, pk):
     back = "/owner/blood?status=%s" % (request.POST.get("status") or "review")
     if action not in ACTIONS:
         return done(back, "invalid")
+    if action in ("remove", "remove_ban") and request.POST.get("confirm") != "1":
+        # owner-admin-checks: remove ends the alert for good (+ ban bars the
+        # poster 90 days) — needs the "I am sure" tick, checked on the server
+        S.audit(request, request.owner, "blood_request." + action, "blood_request:%s" % pk,
+                after={"error": "confirm_needed"}, ok=False)
+        return done(back, "confirm_needed")
     before = {"state": r.state}
     err = BP.admin_action(r, action, request.owner)
     S.audit(request, request.owner, "blood_request." + action, "blood_request:%s" % r.pk,

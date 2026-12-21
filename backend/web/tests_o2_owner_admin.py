@@ -772,7 +772,7 @@ class UserAdminTests(OwnerBase):
         api.credentials(HTTP_AUTHORIZATION="Token " + token.key)
         self.assertEqual(api.get("/api/v1/me").status_code, 200)
         url = "/owner/users/%d" % self.u.pk
-        r = self.post(url, {"action": "block", "reason": "abuse report"})
+        r = self.post(url, {"action": "block", "reason": "abuse report", "confirm": "1"})
         self.assertEqual(r.status_code, 302)
         self.u.refresh_from_db()
         self.assertEqual(self.u.account_status, "suspended")

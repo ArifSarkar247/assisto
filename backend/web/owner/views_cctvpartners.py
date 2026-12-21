@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
-from .base import owner_view, page
+from .base import owner_view, page, to_int
 
 L = {
     "bn": {"title": "সিসিটিভি ইনস্টলার পার্টনার",
@@ -119,10 +119,10 @@ def cctv_partners(request):
     if request.method == "POST":
         act = request.POST.get("action", "")
         reason = request.POST.get("reason", "").strip()[:200]
-        p = CctvPartner.objects.filter(pk=request.POST.get("partner") or 0).first()
+        p = CctvPartner.objects.filter(pk=to_int(request.POST.get("partner"), 0)).first()
         if act in ("mark_paid", "mark_void") and reason:
             from core.models import CctvCommissionEntry
-            e = CctvCommissionEntry.objects.filter(pk=request.POST.get("entry") or 0,
+            e = CctvCommissionEntry.objects.filter(pk=to_int(request.POST.get("entry"), 0),
                                                    status="owed").first()
             ref = request.POST.get("paid_ref", "").strip()[:80]
             if e is not None and (act == "mark_void" or ref):

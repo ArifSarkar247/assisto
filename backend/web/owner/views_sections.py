@@ -863,6 +863,12 @@ def user_detail(request, pk):
                 from core.payments import entitlement as _E
                 _E.owner_grant(u, plan=plan, until=timezone.now() + timedelta(days=days),
                                source="owner_grant", actor=request.owner, reason=reason)
+        elif action == "block" and request.POST.get("confirm") != "1":
+            # owner-admin-checks: the old "block" (= suspend + sign out
+            # everywhere) is no longer on the page but still answered a bare
+            # POST with no "I am sure" tick; it needs the same server-side
+            # confirm as /owner/users/<id>/act suspend / ban (e2e-51-38)
+            err = T["as_err_confirm"]
         elif action in ("block", "unblock"):
             if u.pk == request.owner.pk or u.is_superuser:
                 err = T["err_block_owner"]

@@ -138,7 +138,7 @@ def day_start(now):
 def _int(v, fb):
     try:
         return int(v)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # inf (owner-admin-checks)
         return fb
 
 

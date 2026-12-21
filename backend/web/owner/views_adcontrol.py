@@ -15,7 +15,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
-from .base import diff, done, owner_view, page, to_int
+from .base import diff, done, owner_view, page, to_float, to_int
 
 _PATH = "/owner/ad-control"
 
@@ -80,11 +80,10 @@ def ad_control(request):
                 if v is not None:
                     new["caps"][k] = max(lo, min(hi, v))
             for t in AC.TYPES:
-                try:
-                    v = float(request.POST.get("ecpm_" + t, ""))
+                # owner-admin-checks: "nan" used to clamp silently to the max
+                v = to_float(request.POST.get("ecpm_" + t, ""))
+                if v is not None:
                     new["ecpm_estimate"][t] = max(AC.ECPM_BOUNDS[0], min(AC.ECPM_BOUNDS[1], v))
-                except ValueError:
-                    pass
             new = AC.normalize(new)
             b, a = diff(eff, new)
             _save(new)

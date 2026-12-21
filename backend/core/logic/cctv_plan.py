@@ -256,7 +256,7 @@ def _int(v, d):
         if isinstance(v, bool):
             raise TypeError
         return int(float(v))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):   # inf (owner-admin-checks)
         return d
 
 

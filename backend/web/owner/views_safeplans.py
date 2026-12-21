@@ -6,7 +6,7 @@ Every save goes through pricing_apply (PricingConfig audit) AND OwnerAudit."""
 from django.views.decorators.http import require_http_methods
 
 from . import security as S
-from .base import done, owner_view, page
+from .base import done, owner_view, page, to_float
 
 INT_FIELDS = ("child_price_bdt", "child_requests", "child_guardians", "family_price_bdt",
               "family_credits", "family_members", "family_history_days",
@@ -80,9 +80,13 @@ def safe_plans(request):
                 if raw == "":
                     continue
                 try:
-                    new[k] = float(raw) if k in NUM_FIELDS else int(raw)
+                    v = to_float(raw) if k in NUM_FIELDS else int(raw)
                 except ValueError:
+                    v = None
+                if v is None:
                     bad.append(k)
+                else:
+                    new[k] = v
         elif action == "school":
             code = SP.norm_code(request.POST.get("code"))
             try:
