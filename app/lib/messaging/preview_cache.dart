@@ -119,6 +119,20 @@ class PreviewCache {
     await _persist(m);
   }
 
+  /// linkchan (row 50): this phone's sign-in was ended by the server (the
+  /// main phone logged this linked phone out) — no decrypted preview text
+  /// may stay behind.
+  Future<void> clearAll() async {
+    _mem = <String, Map<String, String>>{};
+    try {
+      if (encrypted) await SecretStore.instance.delete(_slot);
+    } catch (_) {}
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.remove(_k);
+    } catch (_) {}
+  }
+
   /// Tests only.
   void resetForTest() => _mem = null;
 }

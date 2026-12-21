@@ -42,8 +42,8 @@ NP.RESULT["not_proven"] = [
     "real OEM skins: ColorOS / MIUI may hide the bubble setting entirely — "
     "simulated here by the phone-wide switch OFF (case b1); the owner's "
     "Realme test covers the real skin",
-    "Android 10 and below have no bubbles (normal notifications; unit-tested "
-    "BubblePolicy.minSdk)",
+    "Android 10 and below: no bubbles exist; case b0 shows the normal "
+    "notification on the API 29 leg of the matrix",
     "Google's FCM servers (local mock FCM; same message as Play services)",
 ]
 TAG = int(time.time()) % 100000
@@ -193,6 +193,40 @@ def case_blocked(B, edge_b):
     return c.done()
 
 
+def case_old_android(B, edge_b):
+    """Android 8-10: no Bubbles API. The app must never ask for bubbles there,
+    and a message is a normal notification that opens the chat."""
+    c = NP.Case("b0_old_android", [47], "Android 8-10: no bubbles -> a normal message notification, "
+                "tap opens the chat, no crash")
+    other_app_in_front()
+    text = "পুরনো অ্যান্ড্রয়েড %d" % TAG
+    m = send(B, edge_b, text)
+    c.check("backend sent the message push", m is not None, "")
+    if m is None:
+        return c.done()
+    NP.deliver(m)
+    rec, _ = NP.wait_notif(lambda r: r["channel"] in ("chat_msg_v2", "messages"), timeout=60)
+    c.check("a normal message notification is posted", rec is not None,
+            [r["channel"] for r in NP.notif_records()[0]])
+    time.sleep(6)
+    recs = chat_records()
+    c.check("no bubble flag (the phone has no bubbles)",
+            recs and all(not (r["flags"] & FLAG_BUBBLE) for r in recs), [hex(r["flags"]) for r in recs])
+    node, root = NP.shade_find(text, timeout=25)
+    NP.shot("b0_old_android_shade")
+    c.check("the shade shows the decrypted text", node is not None,
+            NP.ui_texts(root, pkg="com.android.systemui")[:20])
+    if node is not None:
+        NP.tap_node(node)
+        ok, texts = NP.app_shows([text], timeout=60)
+        NP.shot("b0_old_android_opened")
+        c.check("a tap opens the chat with the message", ok, texts[:30])
+    NP.sh("cmd statusbar collapse")
+    c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
+    c.check("app process alive", bool(NP.pid()), "")
+    return c.done()
+
+
 def case_floats(B, edge_b):
     c = NP.Case("b2_floats", [47], "user allows bubbles -> a bubble floats over another app")
     NP.sh("settings put secure notification_bubbles 1")
@@ -300,6 +334,60 @@ def case_dismiss(B, edge_b):
     return c.done()
 
 
+def case_channel_push(B, edge_b):
+    """linkchan (row 48): a channel post pushed to a FOLLOWER's phone — the
+    real push code -> mock FCM -> the phone; reality.yml's cx1 could never
+    show this (its backend has no push at all)."""
+    c = NP.Case("ch1_channel_push", [48], "a new channel post reaches the follower's phone as a "
+                "notification (channel name + text), a tap opens the channel; muted = no push")
+    A = NP.Client("A", "bubbleproof-host-a")
+    A.login(NP.PHONE_A)
+    name = "LK চ্যানেল %d" % TAG
+    st, ch = B.req("POST", "/channels", {"name": name, "description": "bazar"})
+    if not c.check("B creates a channel", st == 201, (st, ch)):
+        return c.done()
+    cid = ch["id"]
+    st, _ = A.req("POST", "/channels/%d/follow" % cid, {})
+    c.check("A follows it", st == 200, st)
+    other_app_in_front()
+    text = "আজ চাল ৭২ টাকা %d" % TAG
+    n0 = len(NP.fcm_calls())
+    st, post = B.req("POST", "/channels/%d/posts" % cid, {"kind": "text", "text": text})
+    c.check("B posts (201, pushed to 1 follower)", st == 201 and post.get("notified") == 1, (st, post))
+    m = NP.wait_fcm(NP.a_tokens_cache, "channel_post", n0)
+    c.check("the backend sent a channel_post push to A's phone", m is not None, "")
+    if m is None:
+        return c.done()
+    d = m.get("data") or {}
+    c.check("the push names the channel + post", d.get("channel_id") == str(cid), d)
+    NP.deliver(m)
+    rec, _ = NP.wait_notif(lambda r: text in r["raw"] or name in r["raw"], timeout=40)
+    c.check("a notification for the channel is posted", rec is not None,
+            [(r["channel"], r["key"][-40:]) for r in NP.notif_records()[0]])
+    node, root = NP.shade_find(text, timeout=30)
+    NP.shot("ch1_channel_shade")
+    c.check("the shade shows the post text (Bangla)", node is not None,
+            NP.ui_texts(root, pkg="com.android.systemui")[:20])
+    c.check("the shade shows the channel name", root is not None and NP.ui_find(root, name, pkg="com.android.systemui") is not None,
+            NP.ui_texts(root, pkg="com.android.systemui")[:20])
+    if node is not None:
+        NP.tap_node(node)
+        ok, texts = NP.app_shows([text], timeout=60)
+        NP.shot("ch1_channel_opened")
+        c.check("a tap opens the channel with the post", ok, texts[:30])
+    NP.sh("cmd statusbar collapse")
+    st, _ = A.req("POST", "/channels/%d/mute" % cid, {"muted": True})
+    st2, chd = A.req("GET", "/channels/%d" % cid)
+    c.check("A mutes the channel (server keeps it)", st == 200 and (chd.get("channel") or chd).get("my_muted") is True,
+            (st, st2, (chd.get("channel") or chd).get("my_muted")))
+    n1 = len(NP.fcm_calls())
+    st, post = B.req("POST", "/channels/%d/posts" % cid, {"kind": "text", "text": "মিউটের পরে %d" % TAG})
+    m2 = NP.wait_fcm(NP.a_tokens_cache, "channel_post", n1, timeout=12)
+    c.check("muted: no push to A's phone", st == 201 and m2 is None and post.get("notified") == 0, (st, post))
+    c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
+    return c.done()
+
+
 def report():
     cases = NP.RESULT["cases"]
     ok = bool(cases) and all(c["status"] == "pass" for c in cases)
@@ -309,10 +397,10 @@ def report():
                                                       os.environ.get("GITHUB_RUN_ID", ""))
     with open(os.path.join(NP.OUT, "bubbleproof.json"), "w", encoding="utf-8") as f:
         json.dump(NP.RESULT, f, ensure_ascii=False, indent=1)
-    L = ["### Floating chat bubble proof (row 47) — %s" % ("PASS" if ok else "FAIL"), "",
-         "Emulator API 33 Google APIs; B's encrypted message arrives while Settings is in front; "
+    L = ["### Floating chat bubble (row 47) + channel push (row 48) — %s" % ("PASS" if ok else "FAIL"), "",
+         "Emulator API %s Google APIs; B's encrypted message arrives while Settings is in front; "
          "real push code -> mock FCM -> Play-services broadcast. FCM token: %s." %
-         NP.RESULT["setup"].get("fcm_token", "?"), "",
+         (NP.RESULT["setup"].get("sdk", "?"), NP.RESULT["setup"].get("fcm_token", "?")), "",
          "| case | result | failed checks |", "|---|---|---|"]
     for c in cases:
         bad = "; ".join(x["check"] for x in c["checks"] if not x["ok"]) or "—"
@@ -338,7 +426,14 @@ def main():
         NP.adb("logcat", "-b", "crash", "-c")
         # floats/tap/dismiss first on a fresh conversation, then the blocked
         # (ColorOS-like) phone with bubbles switched off
-        for fn in (case_floats, case_tap, case_dismiss, case_blocked):
+        # linkchan: Android 8-10 have no bubbles at all -> only the honest
+        # fallback (normal notification, no bubble flag, no crash) + the
+        # channel push; 11+ get every bubble case.
+        sdk = int((NP.sh("getprop ro.build.version.sdk").strip() or "0"))
+        NP.RESULT["setup"]["sdk"] = sdk
+        cases = ((case_floats, case_tap, case_dismiss, case_blocked) if sdk >= 30
+                 else (case_old_android,)) + (case_channel_push,)
+        for fn in cases:
             try:
                 fn(B, edge_b)
             except Exception as e:

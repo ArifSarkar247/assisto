@@ -79,6 +79,7 @@ import 'flows/nominee_row60_flow.dart'; // e2e-60 (row 60)
 import 'flows/wake_ads_proof_flow.dart'; // e2e-19-54 (rows 19, 54)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
+import 'flows/linkchan_two_emu_flow.dart'; // linkchan (rows 50, 48 on two emulators)
 import 'support/harness.dart';
 
 void main() {
@@ -132,6 +133,13 @@ void main() {
   if (only.split(',').contains('cx') || only.split(',').contains('chanlink')) {
     registerCircleExtrasFlows();
   }
+  // linkchan: rows 50 + 48 on TWO emulators (linkchan2emu.yml): A = 'lk2'
+  // (the commander), B = 'lk2peer' (a fresh install driven by A's commands)
+  if (only.split(',').contains('lk2')) {
+    registerLinkChanTwoEmuFlows();
+    registerLinkChanQuitFlow();
+  }
+  if (only.split(',').contains('lk2peer')) registerLinkChanPeerFlow();
   // e2eproof: the 8 proof flows need settings_e2eproof's fakes -> opt-in only (e2e.yml)
   if (only.split(',').contains('e2e')) registerE2eProofFlows();
   // aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)

@@ -68,6 +68,22 @@ class NetStatus {
     }
   }
 
+  /// linkchan (row 50): the server refused a request's sign-in (HTTP 401) —
+  /// e.g. the main phone just logged THIS linked phone out. The listener
+  /// (AppState) re-checks the session with /me and signs out at once when
+  /// the server says it is gone, instead of only at the next app start.
+  /// [authorization] = the request's own Authorization header, so a 401 for
+  /// an older / other client's token never touches the current session.
+  void Function(String authorization)? onAuthRejected;
+
+  void reportAuthRejected(String authorization) {
+    final cb = onAuthRejected;
+    if (cb == null) return;
+    try {
+      cb(authorization);
+    } catch (_) {}
+  }
+
   /// A request failed before any answer. Only real network errors count.
   void reportFailure(Object e) {
     if (!isNetworkError(e)) return;
@@ -127,6 +143,7 @@ class NetStatus {
     _paused = false;
     _back.clear();
     probe = null;
+    onAuthRejected = null;
     online.value = true;
   }
 }
@@ -144,6 +161,10 @@ class NetWatchClient extends http.BaseClient {
     try {
       final r = await _inner.send(request);
       _status.reportAnswer();
+      final auth = request.headers['Authorization'];
+      if (r.statusCode == 401 && auth != null && auth.isNotEmpty) {
+        _status.reportAuthRejected(auth);
+      }
       return r;
     } catch (e) {
       _status.reportFailure(e);

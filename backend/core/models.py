@@ -2666,7 +2666,8 @@ class ChannelFollower(models.Model):
 class ChannelPost(models.Model):
     """A channel post. PLAINTEXT, moderatable, NOT E2E — e2e is forced False with
     a DB CHECK so a post can NEVER be routed through the ciphertext relay.
-    reactions is an AGGREGATE {emoji:count} only (never per-reactor rows)."""
+    reactions is an AGGREGATE {emoji:count}; the one-per-person check lives in
+    ChannelPostSeen (never returned by any API)."""
     KINDS = [("text", "text"), ("photo", "photo"), ("video", "video"),
              ("link", "link"), ("poll", "poll")]
     channel = models.ForeignKey(Channel, on_delete=models.CASCADE,
@@ -2694,6 +2695,25 @@ class ChannelPost(models.Model):
             models.CheckConstraint(check=models.Q(e2e=False),
                                    name="channel_post_not_e2e"),
         ]
+
+
+class ChannelPostSeen(models.Model):
+    """linkchan (row 48): ONE row per (post, person) so a post's view count is
+    the number of PEOPLE who saw it (before: every reopen of the channel added
+    one more view) and a person has at most ONE reaction (before: every tap
+    added one more, and "un-react" added one too). Never returned by any API:
+    the app only ever sees the aggregate counts + its own `my_reaction`."""
+    post = models.ForeignKey(ChannelPost, on_delete=models.CASCADE,
+                             related_name="seen")
+    user = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name="channel_posts_seen")
+    emoji = models.CharField(max_length=16, blank=True, default="")
+    viewed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["post", "user"],
+                                               name="channel_post_seen_once")]
 
 
 class ChannelPoll(models.Model):

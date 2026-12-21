@@ -218,13 +218,72 @@ def channel_view(ch, user, follower=None, admins=None, blocked=None,
     return d
 
 
-def post_dict(p, me=None):
+def post_dict(p, me=None, mine=None):
+    """`mine` = {post_id: emoji} of the requester (my_reactions); the app
+    highlights that chip and sends on=false when it is tapped again."""
     return {"id": p.id, "channel_id": p.channel_id, "author_id": p.author_id,
             "kind": p.kind, "e2e": p.e2e, "content_scheme": p.content_scheme,
             "text": p.text, "media_refs": p.media_refs,
             "link_url": p.link_url or None, "reactions": p.reactions or {},
             "views": p.views, "pinned": p.pinned,
+            "my_reaction": (mine or {}).get(p.id) or None,
             "created_at": p.created_at.isoformat()}
+
+
+# --------------------------------------------- linkchan: views + reactions
+def my_reactions(posts, user):
+    """{post_id: emoji} for the requester's own reactions on [posts]."""
+    from .models import ChannelPostSeen
+    ids = [p.id for p in posts]
+    if not ids or user is None or not getattr(user, "is_authenticated", False):
+        return {}
+    return dict(ChannelPostSeen.objects.filter(post_id__in=ids, user=user)
+                .exclude(emoji="").values_list("post_id", "emoji"))
+
+
+def record_view(post, user):
+    """A person saw [post]: counted ONCE per person (reopening the channel,
+    a second phone of the same account or a retry never adds another view)
+    and never for the post's own author. Returns the post's view count."""
+    from django.db import transaction
+    from django.db.models import F
+    from .models import ChannelPost, ChannelPostSeen
+    if user.id == post.author_id:
+        return post.views
+    with transaction.atomic():
+        row, created = ChannelPostSeen.objects.get_or_create(post=post, user=user)
+        if not row.viewed:
+            ChannelPostSeen.objects.filter(pk=row.pk).update(viewed=True)
+            ChannelPost.objects.filter(pk=post.pk).update(views=F("views") + 1)
+    post.refresh_from_db(fields=["views"])
+    return post.views
+
+
+def set_reaction(post, user, emoji, on):
+    """ONE reaction per person (WhatsApp channels): a new emoji replaces the
+    old one, on=False takes it away, the same tap twice never counts twice.
+    The post keeps only the aggregate {emoji: count}. Returns
+    (reactions, my_reaction or None)."""
+    from django.db import transaction
+    from .logic import msg_channel as mch
+    from .models import ChannelPost, ChannelPostSeen
+    e = mch._clip(emoji, mch.MAX_REACTION_LEN) if emoji else ""
+    with transaction.atomic():
+        p = ChannelPost.objects.select_for_update().get(pk=post.pk)
+        row, _ = ChannelPostSeen.objects.get_or_create(post=p, user=user)
+        old = row.emoji
+        new = e if on else ("" if (not e or e == old) else old)
+        if new != old:
+            env = {"reactions": p.reactions or {}}
+            if old:
+                env = mch.remove_reaction(env, old)
+            if new:
+                env = mch.add_reaction(env, new)
+            p.reactions = env["reactions"]
+            p.save(update_fields=["reactions"])
+            row.emoji = new
+            row.save(update_fields=["emoji"])
+    return p.reactions or {}, (new or None)
 
 
 def post_push_texts(ch, post):
