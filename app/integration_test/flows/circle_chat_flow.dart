@@ -27,6 +27,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart' show HitTestResult;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -53,6 +54,7 @@ import 'package:assisto/screens/circle_group_chat_screen.dart';
 import 'package:assisto/screens/e2_restore_screen.dart';
 import 'package:assisto/security/secret_store.dart';
 import 'package:assisto/state.dart' show Settings;
+import 'package:assisto/widgets/circle_bubble.dart' show CircleBubble;
 
 import '../support/harness.dart';
 
@@ -960,7 +962,22 @@ void registerCircleChatFlows() {
         final rects = [
           for (var k = 0; k < all.evaluate().length; k++) '${f.tester.getRect(all.at(k))}'
         ];
-        f.note('long-press $i on "$text" opened no menu (matches: $rects)');
+        // what the press really hit + the bubble's own state
+        final c = f.tester.getCenter(onScreen.first);
+        final hr = HitTestResult();
+        WidgetsBinding.instance.hitTestInView(hr, c, f.tester.view.viewId);
+        final path = hr.path.take(14).map((e) => e.target.runtimeType).join('>');
+        final bub = find.ancestor(of: onScreen.first, matching: find.byType(CircleBubble));
+        var st = 'no bubble';
+        if (bub.evaluate().isNotEmpty) {
+          final w = f.tester.widget<CircleBubble>(bub.first);
+          final m = w.msg;
+          st = 'id=${m.id} mine=${m.mine} status=${m.status} deleted=${m.deleted} '
+              'pending=${m.pending} job=${m.mediaJob != null} lp=${w.onLongPress != null}';
+        }
+        f.note('long-press $i on "$text" opened no menu (matches: $rects; bubble: $st; '
+            'sheets: ${find.byType(BottomSheet).evaluate().length}; '
+            'err: ${'${f.tester.takeException() ?? ''}'.split('\n').first}; hit: $path)');
       }
       throw TestFailure('long-press on "$text" never opened the message menu');
     }
