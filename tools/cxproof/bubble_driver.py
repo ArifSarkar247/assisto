@@ -99,10 +99,22 @@ def bubbles_window():
     return "\n".join(keep)
 
 
+def _area(n):
+    m = re.findall(r"\d+", n.get("bounds") or "")
+    if len(m) != 4:
+        return 0
+    x1, y1, x2, y2 = map(int, m)
+    return max(0, x2 - x1) * max(0, y2 - y1)
+
+
 def bubble_nodes(root):
     out = []
     for n in NP.ui_nodes(root):
         if n.get("package") != "com.android.systemui":
+            continue
+        # linkchan: Android 11 keeps a collapsed / dismissed bubble's views in
+        # the dump with an empty box (run 50914422669) — not on screen
+        if _area(n) == 0:
             continue
         rid = n.get("resource-id") or ""
         if ("bubble" in rid or " from Assisto" in (n.get("content-desc") or "")) and n.get("bounds"):
@@ -315,9 +327,21 @@ def case_tap(B, edge_b):
 
 def case_dismiss(B, edge_b):
     c = NP.Case("b4_dismiss", [47], "drag the bubble to the dismiss target -> gone")
+    # Android 11 shows a second one-time card ("Control bubbles anytime" /
+    # "Got it") that takes the next key press (run 50914422669) — read it
+    # like a person: "Got it"
+    r0 = ui_dump_all()
+    got = NP.ui_find(r0, "Got it") if r0 is not None else None
+    if got is not None:
+        c.r["system_manage_intro"] = True
+        NP.shot("b4_system_manage_intro")
+        NP.tap_node(got)
+        time.sleep(2)
     NP.sh("input keyevent KEYCODE_BACK")  # collapse the expanded bubble
     time.sleep(2)
     root = ui_dump_all()
+    if root is not None:
+        NP.save("b4_ui_after_back.xml", NP.ET.tostring(root, encoding="unicode"))
     c.r["collapse_by"] = "back"
 
     def expanded(r):
