@@ -12,6 +12,7 @@ import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/mess/mess_detail_screen.dart' show MessHistoryList;
 import 'package:assisto/screens/business/acct/acct_common.dart' show parseTakaToPoisha;
 import 'package:assisto/screens/business/business_common.dart' show takaToPoisha;
+import 'package:assisto/screens/business/selling_common.dart' show parseTaka;
 import 'package:assisto/screens/business/invoice/new_invoice_screen.dart' show typedPoisha;
 import 'package:assisto/screens/mess/mess_store.dart';
 import 'package:assisto/widgets/num_input.dart';
@@ -126,6 +127,15 @@ void main() {
       expect(parseTakaToPoisha('500/-'), 50000);
       expect(parseTakaToPoisha('12abc'), isNull); // was silently ৳12
       expect(parseTakaToPoisha('0'), isNull);
+    });
+
+    test('selling price: Bangla digits and commas are a valid price', () {
+      expect(parseTaka(bn('120')), 120);
+      expect(parseTaka(' ' + bn('1,250.5') + ' '), 1250.5);
+      expect(parseTaka('1,200'), 1200);
+      expect(parseTaka(''), isNull);
+      expect(parseTaka('abc'), isNull);
+      expect(parseTaka('-5'), isNull);
     });
 
     test('khata / cashbox: "Tk. 500" is ৳500 and a minus is refused', () {

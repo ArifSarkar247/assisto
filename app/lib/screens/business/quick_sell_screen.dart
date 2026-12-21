@@ -161,10 +161,21 @@ class _QuickSellScreenState extends State<QuickSellScreen> {
             .map((d) => t.bbLowAfterSaleItem('${d['product_name'] ?? ''}',
                 localDigits('${d['new_stock'] ?? 0}', lang)))
             .join(', ');
+        // reality 17_pos_sale_void: the sheet used to post its own "sale
+        // done · More" snackbar and this toast then hid it at once, so the
+        // receipt / invoice / VOID actions were unreachable after a sale.
+        // ONE toast now carries the "More" action (8 s, like before).
+        final id = res['id'] ?? res['sale_id'];
+        final host = context;
         showDsToast(
             context,
             low.isEmpty ? t.biz_sale_done : '${t.biz_sale_done} · ${t.bbLowAfterSale(lowText)}',
-            tone: DsToastTone.success);
+            tone: DsToastTone.success,
+            duration: const Duration(seconds: 8),
+            actionLabel: id is num ? t.shopSaleOptions : null,
+            onAction: id is num
+                ? () => showSaleOptions(host, res, id.toInt(), businessId: widget.businessId)
+                : null);
       }
     }
   }
@@ -575,6 +586,71 @@ class _PriceDialogState extends State<_PriceDialog> {
   }
 }
 
+// ============================================================ after a sale
+
+/// Sale options after checkout: invoice, share the receipt, or VOID the sale
+/// (reason required; server-gated). [host] is the quick-sell screen's context.
+void showSaleOptions(BuildContext host, Map<String, dynamic> sale, int id, {int? businessId}) {
+  if (!host.mounted) return;
+  final t = AppLocalizations.of(host);
+  showAppSheet<void>(
+    context: host,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        // invoices: the real paper — 58 / 80 mm thermal or A4, bn/en, VAT, QR
+        ListTile(
+          key: const ValueKey('sale-invoice'),
+          leading: const Icon(Icons.receipt_long_rounded),
+          title: Text(t.invMakeFromSale),
+          onTap: () {
+            Navigator.pop(ctx);
+            openSaleInvoice(host, id, businessId: businessId);
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.share_rounded),
+          title: Text(t.biz_receipt_share),
+          onTap: () {
+            Navigator.pop(ctx);
+            _shareReceiptText(host, sale);
+          },
+        ),
+        ListTile(
+          leading: Icon(Icons.block_rounded, color: Theme.of(ctx).colorScheme.error),
+          title: Text(t.shopVoidTitle),
+          onTap: () {
+            Navigator.pop(ctx);
+            showSaleVoidDialog(host, id);
+          },
+        ),
+      ]),
+    ),
+  );
+}
+
+Future<void> _shareReceiptText(BuildContext host, Map<String, dynamic> sale) async {
+  if (!host.mounted) return;
+  final t = AppLocalizations.of(host);
+  final buf = StringBuffer();
+  buf.writeln(t.biz_receipt);
+  for (final l in ((sale['lines'] ?? []) as List)) {
+    final m = l as Map;
+    final qty = (m['qty'] ?? 1);
+    final unit = poishaOf(m['unit_price']);
+    buf.writeln(
+        '${m['product_name'] ?? ''} x$qty  ${(unit * (qty as num).toInt()).takaIn(host)}');
+  }
+  buf.writeln('${t.biz_total}: ${poishaOf(sale['total']).takaIn(host)}');
+  if (poishaOf(sale['change']) > 0) {
+    buf.writeln('${t.biz_change}: ${poishaOf(sale['change']).takaIn(host)}');
+  }
+  if (poishaOf(sale['due']) > 0) {
+    buf.writeln('${t.biz_due}: ${poishaOf(sale['due']).takaIn(host)}');
+  }
+  await Share.share(buf.toString());
+}
+
 // ============================================================ checkout sheet
 
 /// Payment method, paid amount, change/due, confirm → sale. On success offers
@@ -678,10 +754,8 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
         customerPhone: _method == 'due' ? _custPhone.text.trim() : null,
       );
       if (!mounted) return;
-      // the host (navigator) context outlives this sheet, for the void dialog
-      final host = Navigator.of(context).context;
+      // the quick-sell screen shows "sale done" with the More action
       Navigator.pop(context, sale);
-      _offerReceipt(sale, host);
     } on BelowMinException {
       if (mounted) showBelowMin(context);
     } catch (e) {
@@ -689,85 +763,6 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
     }
     if (mounted) setState(() => _busy = false);
   }
-
-  void _offerReceipt(Map<String, dynamic> sale, BuildContext host) {
-    final t = AppLocalizations.of(context);
-    // checkout answers `sale_id` (older code read `id`, so the action never showed)
-    final id = sale['id'] ?? sale['sale_id'];
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.showSnackBar(SnackBar(
-      duration: const Duration(seconds: 8),
-      content: Text(t.biz_sale_done),
-      action: id == null
-          ? null
-          : SnackBarAction(
-              label: t.shopSaleOptions,
-              onPressed: () => _saleOptions(host, sale, (id as num).toInt())),
-    ));
-  }
-
-  /// Share the receipt, or VOID the sale (reason required; server-gated).
-  void _saleOptions(BuildContext host, Map<String, dynamic> sale, int id) {
-    if (!host.mounted) return;
-    final t = AppLocalizations.of(host);
-    showAppSheet<void>(
-      context: host,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          // invoices: the real paper — 58 / 80 mm thermal or A4, bn/en, VAT, QR
-          ListTile(
-            key: const ValueKey('sale-invoice'),
-            leading: const Icon(Icons.receipt_long_rounded),
-            title: Text(t.invMakeFromSale),
-            onTap: () {
-              Navigator.pop(ctx);
-              openSaleInvoice(host, id, businessId: widget.businessId);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.share_rounded),
-            title: Text(t.biz_receipt_share),
-            onTap: () {
-              Navigator.pop(ctx);
-              _shareReceiptText(host, sale);
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.block_rounded, color: Theme.of(ctx).colorScheme.error),
-            title: Text(t.shopVoidTitle),
-            onTap: () {
-              Navigator.pop(ctx);
-              showSaleVoidDialog(host, id);
-            },
-          ),
-        ]),
-      ),
-    );
-  }
-
-  Future<void> _shareReceiptText(BuildContext host, Map<String, dynamic> sale) async {
-    if (!host.mounted) return;
-    final t = AppLocalizations.of(host);
-    final buf = StringBuffer();
-    buf.writeln(t.biz_receipt);
-    for (final l in ((sale['lines'] ?? []) as List)) {
-      final m = l as Map;
-      final qty = (m['qty'] ?? 1);
-      final unit = poishaOf(m['unit_price']);
-      buf.writeln(
-          '${m['product_name'] ?? ''} x$qty  ${(unit * (qty as num).toInt()).takaIn(context)}');
-    }
-    buf.writeln('${t.biz_total}: ${poishaOf(sale['total']).takaIn(context)}');
-    if (poishaOf(sale['change']) > 0) {
-      buf.writeln('${t.biz_change}: ${poishaOf(sale['change']).takaIn(context)}');
-    }
-    if (poishaOf(sale['due']) > 0) {
-      buf.writeln('${t.biz_due}: ${poishaOf(sale['due']).takaIn(context)}');
-    }
-    await Share.share(buf.toString());
-  }
-
 
   @override
   Widget build(BuildContext context) {

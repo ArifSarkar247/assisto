@@ -154,7 +154,10 @@ void registerFlagproofFlows() {
     int? bid;
     await f.step('open My bookings -> Book new -> paste the salon link', () async {
       await f.openFeature(f.t.bkgSidebarMine, 'my_bookings');
-      await f.tap(find.widgetWithText(FloatingActionButton, f.t.bkgBookNew), settleSeconds: 2);
+      // The empty list has no FAB (design: the empty state's own big
+      // "Book with a business" button is the one action); with bookings the
+      // FAB carries the same label. Tap whichever the user sees.
+      await f.tap(find.text(f.t.bkgBookNew), settleSeconds: 2);
       await f.enter('lifeassisto.com/b/flagproof-salon', label: f.t.bkgLinkLabel);
       await f.tap(find.widgetWithText(FilledButton, f.t.bkgOpenLink), settleSeconds: 3);
       await f.waitFor(find.text('Haircut'), what: 'the salon\'s service');

@@ -6,6 +6,7 @@ import '../../ds/ds.dart';
 import '../../theme.dart';
 import '../../business_selling_api.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/finance_common.dart' show normalizeDigits;
 
 /// Shared scaffolding for the Business v2 SELLING screens (§3). Keeps role
 /// redaction, money formatting and the common chrome in one place so every
@@ -144,8 +145,11 @@ class MoneyField extends StatelessWidget {
 }
 
 /// Parse a user-typed taka string to a non-negative taka num, or null if blank.
+/// Bangla digits (a Bangla keyboard types ১২০) and thousands commas are
+/// accepted: reality SV_biz_product_save showed "৳ ১২০" refused as
+/// "Selling price is invalid", so a product could not be saved at all.
 num? parseTaka(String s) {
-  final t = s.trim();
+  final t = normalizeDigits(s).replaceAll(RegExp(r'[,\s]'), '');
   if (t.isEmpty) return null;
   final v = num.tryParse(t);
   if (v == null || v < 0) return null;
