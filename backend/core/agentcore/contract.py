@@ -45,7 +45,8 @@ class Tool:
     pii_out: tuple = ()            # output keys that may carry phone/account numbers
     approval_title: object = None  # fn(args, lang) -> title for an approval card
     approval_item: object = None   # fn(ctx, args, lang) -> (label, value): the card names the
-                                   # item an "id" argument points to (never a raw "id: 2")
+                                   # item its id argument ("id" / "order_id" / "thread_id")
+                                   # points to (never a raw "id: 2")
     precheck: object = None        # AF-5: fn(ctx, args) raising ToolError BEFORE a card (own recipient)
     tests: tuple = field(default=("schema", "ownership", "empty", "flag_off"))
 

@@ -162,6 +162,9 @@ def fake_agent_plan(prompt):
       (+ notes.create), done
     * "delete my note "<title>"" -> notes.search, then notes.delete (the
       runner turns that into an approval card: risk "delete")
+    * "confirm the order of "<customer>"" -> orders.unpaid, then
+      orders.cod_confirm for that customer's order (an approval card: risk
+      "external"; row 16 ag6)
     * observations present -> a short answer from them; else an honest line."""
     from datetime import datetime
     m = re.search(r"<data>\n(.*)\n</data>", prompt or "", re.S)
@@ -205,10 +208,19 @@ def fake_agent_plan(prompt):
                 return plan([{"tool": "notes.delete", "args": {"id": int(items[0]["id"])}}])
             return plan(answer=("এই নামে কোনো নোট পাইনি। (CI)" if bn
                                 else "I found no note with that title. (CI)"))
+        if last.get("tool") == "orders.unpaid" and last.get("ok"):
+            items = ((last.get("result") or {}).get("items") or [])
+            mine = [i for i in items if quoted and i.get("customer") == quoted[0]]
+            if mine:
+                return plan([{"tool": "orders.cod_confirm", "args": {"order_id": int(mine[0]["id"])}}])
+            return plan(answer=("এই নামে কোনো অর্ডার পাইনি। (CI)" if bn
+                                else "I found no order for that customer. (CI)"))
         return plan(answer=("হয়ে গেছে। (CI)" if bn else "Done. (CI)"))
     if quoted and re.search(r"delete|মুছ", low) and re.search(r"note|নোট", low):
         return plan([{"tool": "notes.search", "args": {"query": quoted[0], "limit": 5}}],
                     done=False)
+    if quoted and re.search(r"order|অর্ডার", low) and re.search(r"confirm|নিশ্চিত", low):
+        return plan([{"tool": "orders.unpaid", "args": {"limit": 20}}], done=False)
     if quoted and re.search(r"remind|মনে করিয়ে|রিমাইন্ডার", low):
         due = (now or datetime.now()) + timedelta(minutes=15)
         steps = [{"tool": "reminders.create",
