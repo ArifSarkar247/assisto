@@ -1,5 +1,11 @@
-// reality cc5 (run 50843822598): after reply + edit, the long-press menu of
-// my edited message must still offer Delete for everyone.
+// reality cc5 (runs 50843822598 / 50883381516): after reply + edit, the
+// long-press menu of my edited message must still offer Delete for everyone.
+// Runs under the LIVE binding the reality flows use (integration_test). The
+// menu route is pushed while the finger is down, so the Navigator cancels that
+// pointer with a framework-made PointerCancelEvent; the live binding drops
+// such "device" events unless shouldPropagateDevicePointerEvents is on, which
+// leaves the bubble's long-press recognizer stuck (a second press on the same
+// bubble then does nothing — only in tests; a phone delivers the cancel).
 import 'package:assisto/api.dart';
 import 'package:assisto/crypto/e2e.dart';
 import 'package:assisto/l10n/app_localizations.dart';
@@ -44,6 +50,7 @@ class _Api extends ApiClient {
 }
 
 void main() {
+  LiveTestWidgetsFlutterBinding.ensureInitialized().shouldPropagateDevicePointerEvents = true;
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     Outbox.instance.stop();

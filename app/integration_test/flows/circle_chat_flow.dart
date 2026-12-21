@@ -942,65 +942,48 @@ void registerCircleChatFlows() {
     final b = _ctx.b!;
     final q = 'Question from B $_tag';
     late int qid;
-    // run 50843822598: the long-press on the edited bubble opened NO menu
-    // ("Bad state: No element" looking for "Delete for everyone"). The old
-    // target was `.last` of every matching text in the tree — in the
-    // REVERSED chat list that is the OLDEST match, which can be a row built
-    // in the list's cache area above the screen. Now: the bubble text that is
-    // really on screen (hit-testable), and the menu must actually open
-    // (its "more reactions" button) before a menu item is looked up; a
-    // missed press is retried and written into the flow note.
+    // run 50843822598 / 50877434097 / 50883381516: the SECOND long-press on
+    // the same bubble (the edited answer) opened NO menu, while the bubble's
+    // own handler opens it when called directly. Root cause (test binding,
+    // not the app): the menu is a route pushed while the finger is still
+    // down, so the Navigator cancels that pointer (GestureBinding
+    // .cancelPointer -> a framework-made PointerCancelEvent). The live
+    // integration-test binding treats that event as a "device" event and
+    // DROPS it, so the bubble's long-press recognizer never resets and
+    // ignores every later press on that bubble. A real phone delivers the
+    // cancel (repro: test/circle_edit_delete_menu_test.dart, live binding).
+    // Each press here therefore lets framework/device pointer events through,
+    // as on a phone, and must really open the menu (one press, no
+    // retry; on a miss the note says what was hit).
     final sheet = find.byKey(const Key('c3-react-more'));
     Future<void> longPress(String text) async {
       final all = _sees(text);
       final onScreen = all.hitTestable();
       await f.waitFor(onScreen, seconds: 30, what: '"$text" on screen');
-      for (var i = 1; i <= 3; i++) {
-        if (i == 2) {
-          // a longer, hand-held press (1.5 s) instead of the 0.6 s one
-          final g = await f.tester.startGesture(f.tester.getCenter(onScreen.first));
-          await f.pumpFor(const Duration(milliseconds: 1500));
-          await g.up();
-        } else {
-          await f.tester.longPress(onScreen.first, warnIfMissed: false);
-        }
+      final bind = f.h.binding;
+      final was = bind.shouldPropagateDevicePointerEvents;
+      bind.shouldPropagateDevicePointerEvents = true; // see above
+      try {
+        await f.tester.longPress(onScreen.first, warnIfMissed: false);
         await f.pumpFor(const Duration(milliseconds: 1500));
-        if (sheet.evaluate().isNotEmpty) {
-          if (i > 1) f.note('long-press on "$text": menu opened on try $i');
-          return;
-        }
-        final rects = [
-          for (var k = 0; k < all.evaluate().length; k++) '${f.tester.getRect(all.at(k))}'
-        ];
-        // what the press really hit + the bubble's own state
-        final c = f.tester.getCenter(onScreen.first);
-        final hr = HitTestResult();
-        WidgetsBinding.instance.hitTestInView(hr, c, f.tester.view.viewId);
-        final path = hr.path.take(14).map((e) => e.target.runtimeType).join('>');
-        final bub = find.ancestor(of: onScreen.first, matching: find.byType(CircleBubble));
-        var st = 'no bubble';
-        if (bub.evaluate().isNotEmpty) {
-          final w = f.tester.widget<CircleBubble>(bub.first);
-          final m = w.msg;
-          st = 'id=${m.id} mine=${m.mine} status=${m.status} deleted=${m.deleted} '
-              'pending=${m.pending} job=${m.mediaJob != null} lp=${w.onLongPress != null}';
-        }
-        f.note('long-press $i on "$text" opened no menu (matches: $rects; bubble: $st; '
-            'sheets: ${find.byType(BottomSheet).evaluate().length}; '
-            'err: ${'${f.tester.takeException() ?? ''}'.split('\n').first}; hit: $path)');
+      } finally {
+        bind.shouldPropagateDevicePointerEvents = was;
       }
-      // diagnostic only (the flow still fails): does the bubble's OWN
-      // long-press handler open the menu when called directly?
+      if (sheet.evaluate().isNotEmpty) return;
+      // what the press really hit + the bubble's own state
+      final hr = HitTestResult();
+      WidgetsBinding.instance
+          .hitTestInView(hr, f.tester.getCenter(onScreen.first), f.tester.view.viewId);
+      final path = hr.path.take(14).map((e) => e.target.runtimeType).join('>');
       final bub = find.ancestor(of: onScreen.first, matching: find.byType(CircleBubble));
-      var direct = 'n/a';
+      var st = 'no bubble';
       if (bub.evaluate().isNotEmpty) {
-        f.tester.widget<CircleBubble>(bub.first).onLongPress?.call();
-        await f.pumpFor(const Duration(milliseconds: 1500));
-        direct = sheet.evaluate().isNotEmpty ? 'OPENS the menu' : 'opens NOTHING';
-        if (sheet.evaluate().isNotEmpty) await f.shot('direct-handler-menu');
+        final w = f.tester.widget<CircleBubble>(bub.first);
+        final m = w.msg;
+        st = 'id=${m.id} mine=${m.mine} status=${m.status} deleted=${m.deleted} '
+            'pending=${m.pending} job=${m.mediaJob != null} lp=${w.onLongPress != null}';
       }
-      throw TestFailure('long-press on "$text" never opened the message menu '
-          '(handler called directly: $direct)');
+      throw TestFailure('long-press on "$text" opened no message menu (bubble: $st; hit: $path)');
     }
 
     Future<void> menu(String label) async {
