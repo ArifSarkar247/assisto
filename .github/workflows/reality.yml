@@ -254,10 +254,24 @@ jobs:
           # rt2: REALITY_ONLY is a compile-time define, so this job's groups
           # are baked in; run_flows.sh then uses --use-application-binary and
           # no Gradle runs while the emulator is up.
-          timeout 1800 flutter build apk --debug --target-platform=android-x64 \
-            --target=integration_test/reality_all_test.dart \
-            --dart-define=REALITY_API_BASE=http://10.0.2.2:8700 \
-            --dart-define=REALITY_ONLY="${REALITY_DRIVE//+/,}"
+          # nightly-honest: run 50836400141 lost 2 groups to Maven Central
+          # "429 Too Many Requests" while Gradle resolved plugins (an infra
+          # error, no flow ran). Retry ONLY that kind of download failure.
+          for attempt in 1 2 3; do
+            set +e
+            timeout 1800 flutter build apk --debug --target-platform=android-x64 \
+              --target=integration_test/reality_all_test.dart \
+              --dart-define=REALITY_API_BASE=http://10.0.2.2:8700 \
+              --dart-define=REALITY_ONLY="${REALITY_DRIVE//+/,}" 2>&1 | tee build_apk.log
+            rc=${PIPESTATUS[0]}
+            set -e
+            [ "$rc" = 0 ] && break
+            if [ "$attempt" = 3 ] || ! grep -qE "Too Many Requests|Could not GET|Could not resolve all|error while downloading artifacts" build_apk.log; then
+              exit "$rc"
+            fi
+            echo "::warning::Gradle download failure (attempt $attempt); retrying in $((attempt * 90)) s"
+            sleep $((attempt * 90))
+          done
           ls -la build/app/outputs/flutter-apk/
           echo "REALITY_APK=$PWD/build/app/outputs/flutter-apk/app-debug.apk" >> "$GITHUB_ENV"
 
