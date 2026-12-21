@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 
 import 'package:assisto/ds/ds.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/quran/quran_glyph_warmup.dart';
 import 'package:assisto/screens/quran_screen.dart';
 import 'package:assisto/state.dart';
 import 'package:assisto/theme.dart';
@@ -106,6 +107,15 @@ void main() {
       }
     }
   }
+
+  test('glyph warm-up covers every Arabic letter and mark of the Uthmani text', () {
+    final d = realQuranData();
+    final warm = QuranGlyphWarmup.pieces(d).join().runes.toSet();
+    final used = d.uthmani.join().runes.where((r) => r >= 0x0600 && r <= 0x06FF).toSet();
+    expect(used.difference(warm), isEmpty);
+    // short pieces: each one is a small raster job
+    expect(QuranGlyphWarmup.pieces(d).every((p) => p.length < 400), isTrue);
+  });
 
   testWidgets('sura list: only the rows on screen are built; the last sura still reachable',
       (tester) async {

@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../quran/ayah_view_screen.dart'; // quranview
 import '../quran/quran_bilingual_api.dart'; // gap-quranblood Q1
+import '../quran/quran_glyph_warmup.dart'; // quranjank
 import '../state.dart';
 import '../quran/quran_store.dart';
 import '../ds/ds.dart';
@@ -67,6 +68,8 @@ class _QuranScreenState extends State<QuranScreen>
         _last = last;
         _bookmarks = bm;
       });
+      // quranjank: the Arabic glyphs warmed off screen while the list shows
+      QuranGlyphWarmup.start(d, await QuranPrefs.arabicSize());
     } catch (e) {
       debugPrint('quran: load failed: $e'); // e2e-49-31: the cause in crash logs
       if (mounted) setState(() => _error = e);
