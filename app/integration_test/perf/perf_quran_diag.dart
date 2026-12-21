@@ -19,7 +19,6 @@ import 'package:assisto/quran/ayah_view_screen.dart' show kQvArabicFont;
 import 'package:assisto/quran/quran_store.dart';
 import 'package:assisto/screens/quran_screen.dart' show QuranReaderScreen, QuranScreen;
 
-import '../support/harness.dart';
 import 'perf_probe.dart';
 
 /// Layout ms (UI isolate) + raster ms (picture -> image) of one paragraph.
