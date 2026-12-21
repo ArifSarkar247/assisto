@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, nearbycity, homefeed, vehicle, itag, chat, cx, quranblood); empty = all; nightly = exactly what tonight's scheduled run selects"
+        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, famledger, nearbycity, homefeed, vehicle, itag, chat, cx, quranblood); empty = all; nightly = exactly what tonight's scheduled run selects"
         required: false
         default: ""
       impeller:
@@ -71,7 +71,7 @@ jobs:
           allg = ["start", "home", "personal", "family", "circle", "business", "docs", "sweep", "save", "lp", "flagproof"]  # gap-lp + flagproof
           want = [g.strip() for g in (os.environ.get("ONLY") or "").split(",") if g.strip()]
           # gap-money: opt-in single-feature groups (never part of "all")
-          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
+          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood", "famledger"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
           # nightly rotation ("mess" is left out: its flows are the family group's).
           # "chat" (85 min) is OUT until cc2 (20 MB download resume) and cc5
           # (delete for everyone from the long-press menu) are fixed — run

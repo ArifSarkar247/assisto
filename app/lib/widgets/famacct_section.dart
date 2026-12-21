@@ -79,6 +79,10 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     if (memberId == 'self' || memberId == null) {
       return AppLocalizations.of(context).medForSelf;
     }
+    // famledger: someone who left / deleted their account — never a raw 'u12'
+    if (_shared && RegExp(r'^u\d+$').hasMatch('$memberId')) {
+      return AppLocalizations.of(context).faFormerMember;
+    }
     return memberId.toString();
   }
 
@@ -245,7 +249,11 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final shares = (e['shares'] as List? ?? []).cast<Map<String, dynamic>>();
     final aiCaptured = e['ai_captured'] == true;
     final note = (e['note'] ?? '').toString();
-    final payerName = (e['payer_name'] ?? _name(e['payer'])).toString();
+    final pn = '${e['payer_name'] ?? ''}';
+    final payerName = pn.isNotEmpty ? pn : _name(e['payer']);
+    // famledger: who WROTE it, when that is not the payer (shared ledger)
+    final addedBy = '${e['added_by_name'] ?? ''}';
+    final showAddedBy = _shared && addedBy.isNotEmpty && e['added_by'] != e['payer'];
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.md),
       child: Card(
@@ -263,6 +271,10 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                           style: Theme.of(context).textTheme.titleMedium),
                       Text(AppLocalizations.of(context).faPaidBy.replaceFirst('%s', payerName),
                           style: TextStyle(color: scheme.onSurfaceVariant)),
+                      if (showAddedBy)
+                        Text(AppLocalizations.of(context).fcShopAddedBy(addedBy),
+                            key: ValueKey('fa-added-by-${e['id']}'),
+                            style: TextStyle(color: scheme.onSurfaceVariant)),
                     ]),
               ),
               Text(FamAcctLocal.fmtPoisha(totalP),
@@ -285,7 +297,10 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                   child: Row(children: [
                     const Icon(Icons.circle_rounded, size: 6),
                     const SizedBox(width: Gap.sm),
-                    Expanded(child: Text(_name(s['member']))),
+                    Expanded(
+                        child: Text(s['member'] != 'self' && '${s['name'] ?? ''}'.isNotEmpty
+                            ? '${s['name']}'
+                            : _name(s['member']))),
                     Text(FamAcctLocal.fmtPoisha(
                         (s['share_poisha'] as num?)?.toInt() ?? 0)),
                   ]),
@@ -318,7 +333,8 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final body = await showAddExpenseSheet(context, widget.members);
     if (body == null) return;
     try {
-      await _api.famAcctAddExpense(body, family: _fam);
+      final ref = famClientRef(); // famledger: a resend is the same spend
+      await famSendOnce(() => _api.famAcctAddExpense(body, family: _fam, ref: ref));
       await _load();
     } catch (e) {
       if (mounted) _failSnack(e);
@@ -409,7 +425,8 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     try {
       // 'self' (the account owner) or a family-member id; the server checks
       // the amount against what is actually outstanding.
-      await _api.famAcctSettle(from, to, amt, family: _fam);
+      final ref = famClientRef();
+      await famSendOnce(() => _api.famAcctSettle(from, to, amt, family: _fam, ref: ref));
       await _load();
       messenger.showSnackBar(SnackBar(content: Text(done)));
     } catch (e) {
@@ -632,7 +649,8 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final p = await showAmountSheet(context, AppLocalizations.of(context).fcgGoalAdd);
     if (p == null) return;
     try {
-      await _api.famGoalContribute(id, member, p);
+      final ref = famClientRef();
+      await famSendOnce(() => _api.famGoalContribute(id, member, p, ref: ref));
       await _load();
     } catch (e) {
       if (mounted) _failSnack(e);

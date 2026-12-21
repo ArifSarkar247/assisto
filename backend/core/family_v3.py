@@ -13,7 +13,7 @@ Trust rules (server-enforced here):
 import logging
 from datetime import timedelta
 
-from django.db import transaction
+from django.db import models, transaction
 from django.utils import timezone
 
 from .logic import family_status as FS
@@ -339,6 +339,38 @@ def leave(user, family_id):
         return True
     except Exception:  # noqa: BLE001
         return False
+
+
+def before_purge(user):
+    """famledger: called by account_purge.purge_user BEFORE the user row is
+    deleted. Without it a deleted account CASCADEd away (a) every family it
+    created — all members, tasks, goals and the shared ledger of people who
+    are still there — and (b) every shared-ledger row it wrote (FamExpense
+    .owner), silently changing what the others owe. Now: the person leaves
+    each family (admin handed on), a family they created passes to the next
+    admin, and their shared-ledger rows stay with the family. A family with
+    nobody else left goes with the account, as before. Never raises."""
+    try:
+        from .models import FamExpense
+        F, M, _ = _models()
+        for fid in list(family_ids_of(user)):
+            leave(user, fid)
+        for fam in F.objects.filter(created_by=user):
+            heir = (M.objects.filter(family=fam, state="active").exclude(user=user)
+                    .order_by(models.Case(models.When(role="admin", then=0), default=1),
+                              "joined_at", "id").first())
+            if heir is None:
+                continue
+            fam.created_by_id = heir.user_id
+            fam.save(update_fields=["created_by"])
+        for fid in (FamExpense.objects.filter(owner=user, family__isnull=False)
+                    .values_list("family_id", flat=True).distinct()):
+            fam = F.objects.filter(pk=fid).exclude(created_by=user).first()
+            if fam is not None:
+                FamExpense.objects.filter(owner=user, family_id=fid).update(
+                    owner_id=fam.created_by_id)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def remove_member(admin, family_id, user_id):

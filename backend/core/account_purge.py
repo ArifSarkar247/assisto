@@ -100,5 +100,10 @@ def purge_user(user):
         tombstone(user)
     except Exception:
         pass
+    try:   # famledger: families + shared-ledger rows outlive one member's account
+        from .family_v3 import before_purge
+        before_purge(user)
+    except Exception:
+        pass
     user.delete()  # cascades all data + the deletion_request row
     return files
