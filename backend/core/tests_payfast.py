@@ -22,7 +22,7 @@ from decimal import Decimal
 from pathlib import Path
 from unittest import mock
 
-from django.db import connection
+from django.db import connection, connections
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
 
@@ -38,8 +38,8 @@ WRITE = os.environ.get("PAYFAST_WRITE_GOLDEN") == "1"
 T0 = datetime(2026, 12, 21, 6, 0, 0, tzinfo=dt_tz.utc)
 
 # steady-state (second GET) SQL counts per endpoint, per scenario
-# (before payfast: the unchanged code)
-QUERIES = {
+# before payfast (the unchanged code, commit 82c5d51b8)
+QUERIES_BEFORE = {
     "adwallet_direct_write": {"config_apk_bn": 42, "config_play_en": 43, "state": 37},
     "business_play": {"config_apk_bn": 43, "config_play_en": 44, "state": 38},
     "debt_blocked": {"config_apk_bn": 42, "config_play_en": 43, "state": 37},
@@ -57,8 +57,27 @@ QUERIES = {
     "revoked_converted": {"config_apk_bn": 42, "config_play_en": 43, "state": 37},
     "trial": {"config_apk_bn": 42, "config_play_en": 43, "state": 37},
 }
-# True once a GET that has nothing to change no longer writes (payfast step 2)
-STEADY_NO_WRITES = False
+# after payfast
+QUERIES = {
+    "adwallet_direct_write": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "business_play": {"config_apk_bn": 15, "config_play_en": 16, "state": 13},
+    "debt_blocked": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "expired_premium": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "free_new": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "free_rewarded": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "lifetime_founder": {"config_apk_bn": 16, "config_play_en": 17, "state": 14},
+    "owner_grant_base_due": {"config_apk_bn": 16, "config_play_en": 17, "state": 14},
+    "packs_expiring": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+    "play_grace": {"config_apk_bn": 15, "config_play_en": 16, "state": 13},
+    "premium_gateway_staged": {"config_apk_bn": 14, "config_play_en": 15, "state": 12},
+    "premium_gateway_unlock_due": {"config_apk_bn": 14, "config_play_en": 15, "state": 12},
+    "pricing_v2_profit_guard": {"config_apk_bn": 14, "config_play_en": 15, "state": 12},
+    "queued_downgrade_yearly": {"config_apk_bn": 14, "config_play_en": 15, "state": 12},
+    "revoked_converted": {"config_apk_bn": 14, "config_play_en": 15, "state": 12},
+    "trial": {"config_apk_bn": 13, "config_play_en": 14, "state": 11},
+}
+# a GET that has nothing to change writes nothing (payfast step 2)
+STEADY_NO_WRITES = True
 
 _RESULTS = {}
 
@@ -164,9 +183,9 @@ class PayFastSnapshotTests(TestCase):
         out["after_second"] = self.side_effects(u)
         out["before"] = before
         queries = out.pop("queries")
+        print("\nPAYFAST-QUERIES %s %s" % (name, json.dumps(queries)))
         if WRITE:
             _RESULTS[name] = out
-            print("\nPAYFAST-QUERIES %s %s" % (name, json.dumps(queries)))
             return
         gold = json.loads(GOLDEN.read_text())[name]
         for part in ("before", "after_first", "after_second"):
@@ -355,3 +374,36 @@ class PayFastSnapshotTests(TestCase):
         self.lot(u, CR.PLAN, 90, staged=True, source_type="gateway", source_id="gw:pv",
                  expires_at=T0 + timedelta(days=29))
         self.snap("pricing_v2_profit_guard", u)
+
+
+class PayFastWriteOnlyOnChangeTests(TestCase):
+    """step 2: why there was an UPDATE on every GET — recompute() re-saved
+    the PaymentAccount even when nothing changed. Now it writes only a change."""
+
+    def test_recompute_noop_writes_nothing(self):
+        u = User.objects.create_user(name="Q", phone="01719009999", password="x")
+        E.recompute(u)                                  # first: creates the account
+        with CaptureQueriesContext(connection) as q:
+            E.recompute(u)
+        self.assertFalse([x for x in q.captured_queries
+                          if x["sql"].startswith(("UPDATE", "INSERT", "DELETE"))])
+
+    def test_recompute_still_moves_a_non_payment_change_into_the_base(self):
+        u = User.objects.create_user(name="R", phone="01719009998", password="x")
+        E.recompute(u)
+        User.objects.filter(pk=u.pk).update(plan="premium", plan_until=T0 + timedelta(days=400))
+        u.refresh_from_db()
+        self.assertIsNone(E.quiet_state(u, T0))        # a write is due -> locked path
+        E.recompute(u, T0)
+        a = PaymentAccount.objects.get(user=u)
+        self.assertEqual((a.base_plan, a.written_plan), ("premium", "premium"))
+        self.assertIsNotNone(E.quiet_state(u, T0))
+
+    def test_sql_min_null_placement(self):
+        a, b = T0, T0 + timedelta(hours=1)
+        self.assertIsNone(CR._sql_min([]))
+        self.assertEqual(CR._sql_min([b, a]), a)
+        with mock.patch.object(connections["default"], "vendor", "postgresql"):
+            self.assertEqual(CR._sql_min([None, b, a]), a)      # NULLS LAST
+        with mock.patch.object(connections["default"], "vendor", "sqlite"):
+            self.assertIsNone(CR._sql_min([None, b, a]))        # NULLS FIRST
