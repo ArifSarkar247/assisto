@@ -96,7 +96,11 @@ class _QuranScreenState extends State<QuranScreen>
     final d = _data;
     if (d == null) return;
     FocusScope.of(context).unfocus();
-    setState(() => _hits = d.search(_q.text));
+    // speed (row 31): the first search builds its index off the UI isolate
+    final q = _q.text;
+    d.searchAsync(q).then((hits) {
+      if (mounted && _q.text == q) setState(() => _hits = hits);
+    });
   }
 
   @override
@@ -446,6 +450,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
   final _scroll = ScrollController();
   late final QuranBilingualApi _qv;
   Map<String, dynamic>? _meaning, _pron;
+  // speed (row 31): verse -> item, built once per answer (see qvIndex)
+  Map<int, Map<String, dynamic>> _bnIdx = const {}, _enIdx = const {}, _pronIdx = const {};
   bool _meaningLoading = true;
 
   QuranSura get _s => widget.data.suras[widget.sura - 1];
@@ -494,6 +500,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
     setState(() {
       _meaning = mm;
       _pron = pp;
+      _bnIdx = qvIndex(_bookOf(mm, 'bn'));
+      _enIdx = qvIndex(_bookOf(mm, 'en'));
+      _pronIdx = qvIndex(pp);
       _meaningLoading = false;
     });
   }
@@ -501,8 +510,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
   bool _on(QvLine l) => !_off.contains(l);
 
   /// The QuranEnc book for [lang] when it carries this sura's verses.
-  Map<String, dynamic>? _book(String lang) {
-    final b = _meaning?[lang];
+  Map<String, dynamic>? _book(String lang) => _bookOf(_meaning, lang);
+
+  static Map<String, dynamic>? _bookOf(Map<String, dynamic>? meaning, String lang) {
+    final b = meaning?[lang];
     if (b is! Map<String, dynamic>) return null;
     final items = b['items'];
     return items is List && items.isNotEmpty ? b : null;
@@ -754,15 +765,15 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
     final ref = AyaRef(widget.sura, aya);
     final marked = _marked.contains(aya);
     final scheme = Theme.of(context).colorScheme;
-    final bnBook = _book('bn'), enBook = _book('en');
-    final pron = qvItem(_pron, aya);
+    final enBook = _book('en');
+    final pron = _pronIdx[aya];
     final pronText = pron == null || pron['review'] == 'rejected'
         ? ''
         : '${pron['bn'] ?? ''}';
-    final bnText = '${qvItem(bnBook, aya)?['text'] ?? ''}';
+    final bnText = '${_bnIdx[aya]?['text'] ?? ''}';
     // English: QuranEnc (Saheeh) when live, else the bundled Pickthall
     final enText = enBook != null
-        ? '${qvItem(enBook, aya)?['text'] ?? ''}'
+        ? '${_enIdx[aya]?['text'] ?? ''}'
         : widget.data.en(ref);
     return Container(
       key: _keys.putIfAbsent(aya, () => GlobalKey()),

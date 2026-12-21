@@ -18,6 +18,7 @@ import '../../widgets/permission_reason.dart';
 import 'ma_common.dart';
 import 'missing_thread_screen.dart';
 import '../../widgets/local_counter.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// missing (owner 2 Nov) — one alert. What each side sees:
 ///  * a nearby user: photo, name, age, last seen + AREA, description, the GD
@@ -39,7 +40,8 @@ class MissingDetailScreen extends StatefulWidget {
   State<MissingDetailScreen> createState() => _MissingDetailScreenState();
 }
 
-class _MissingDetailScreenState extends State<MissingDetailScreen> {
+class _MissingDetailScreenState extends State<MissingDetailScreen>
+    with AdBlockedState<MissingDetailScreen> {
   ApiClient get _api => context.read<AppState>().api;
   bool _loading = true;
   bool _failed = false;

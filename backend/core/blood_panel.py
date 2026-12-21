@@ -26,6 +26,7 @@ import base64
 import binascii
 import io
 import logging
+import math
 import secrets
 import threading
 from datetime import timedelta
@@ -333,6 +334,7 @@ def search_full(user, params, lang="bn", at=None):
     # listed with their status (only donors who left / switched off are not)
     qs = (BloodDonor.objects.filter(enabled=True, user__is_active=True,
                                     blood_group__in=groups)
+          .filter(_near_q(viewer, radius))                    # speed (row 46)
           .exclude(user=user)
           .exclude(user_id__in=blocked_me_donor_ids(user))   # gap B1
           .select_related("user"))
@@ -352,11 +354,33 @@ def search_full(user, params, lang="bn", at=None):
     log_event("search", None, user, group=group, radius=radius, n=len(cards))
     shown = cards[:BR.MAX_LIST]
     # gap B7: "helped N people" on the cards actually shown (bounded list)
-    users = {d.id: d.user for d, _km in rows}
+    # speed (row 46): ONE query for every card (was one query per card)
+    users = {d.id: d.user_id for d, _km in rows}
+    helped = helped_counts([users[c["id"]] for c in shown if c["id"] in users])
     for c in shown:
-        u = users.get(c["id"])
-        c["helped"] = helped_count(u) if u is not None else 0
+        c["helped"] = helped.get(users.get(c["id"]), 0)
     return shown, list_counts(cards), None
+
+
+def _near_q(viewer, radius_km):
+    """speed (board row 46): a SQL pre-filter that is a SUPERSET of the exact
+    rule below (BR.within), so the database hands over only donors who can
+    possibly be in range instead of the whole country (and the 5,000-row cap
+    can no longer cut nearby donors). A donor with a point must lie inside
+    the box of radius + the viewer's fuzz (+1 km margin; degrees measured
+    generously). A donor with only a district is kept when that district's
+    centre is within reach (its own 20 km fuzz included). The exact
+    haversine rule still decides every row."""
+    la, ln, fz = viewer
+    reach = float(radius_km) + float(fz) + 1.0
+    dlat = reach / 110.0            # 1 degree of latitude >= 110.5 km
+    cos = math.cos(math.radians(min(89.0, abs(la) + dlat)))
+    dlng = reach / (108.0 * max(cos, 0.01))
+    codes = [c for c, _en, _bn, dla, dln in MR.DISTRICTS
+             if BR.within(viewer, (dla, dln, BR.DISTRICT_FUZZ_KM), radius_km)[0]]
+    no_point = Q(lat__isnull=True) | Q(lng__isnull=True)
+    return (Q(lat__gte=la - dlat, lat__lte=la + dlat, lng__gte=ln - dlng, lng__lte=ln + dlng)
+            | (no_point & Q(district__in=codes)))
 
 
 def blocked_me_donor_ids(seeker):
@@ -647,6 +671,20 @@ def end_request(req, state, by, at=None):
 # (the family + at least one donor who answered "I can" / donated). The card
 # never carries a disease or a hospital (blood group + a thank-you only).
 SHARE_DONOR_ANSWERS = ("can", "donated")
+
+
+def helped_counts(user_ids):
+    """{user_id: helped count} for many donors in ONE query (same rule as
+    helped_count)."""
+    from django.db.models import Count
+    from .models import BloodRecipient
+    ids = [i for i in set(user_ids) if i is not None]
+    if not ids:
+        return {}
+    rows = (BloodRecipient.objects.filter(user_id__in=ids)
+            .filter(Q(response="donated") | Q(response="can", request__state="fulfilled"))
+            .values("user_id").annotate(n=Count("request_id", distinct=True)))
+    return {r["user_id"]: r["n"] for r in rows}
 
 
 def helped_count(user):

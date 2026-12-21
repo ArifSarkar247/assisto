@@ -75,6 +75,15 @@ class QuranData {
   final List<String> english; // 6236, global order
   final String arabicNotice; // Tanzil copyright notice (Uthmani), verbatim
   List<String>? _arNorm;
+  List<String>? _enLower; // speed: English lower-cased once (search)
+  List<_SuraKey>? _suraKeys; // speed: per-sura match keys, built once
+
+  /// speed (row 31) test seams: the last search's own UI-isolate time and
+  /// whether its index was built in a background isolate.
+  @visibleForTesting
+  double debugLastSearchUiMs = 0;
+  @visibleForTesting
+  bool debugIndexBuiltInBackground = false;
 
   QuranData(this.suras, this.juzStarts, this.arabic, this.english,
       this.arabicNotice, {List<String>? uthmani})
@@ -109,23 +118,35 @@ class QuranData {
     if (n != null) {
       return [if (n >= 1 && n <= 114) suras[n - 1]];
     }
-    final latin = s.replaceAll(RegExp(r"[^a-z]"), '');
+    final latin = s.replaceAll(_nonLatin, '');
     final arQ = normalizeArabic(s);
-    final bnQ = bnNameKey(s).replaceAll(RegExp('[^\u0980-\u09FF]'), '');
-    return suras.where((x) {
-      final t = x.tname.toLowerCase().replaceAll(RegExp(r"[^a-z]"), '');
-      return (latin.isNotEmpty &&
-              (t.contains(latin) || x.ename.toLowerCase().contains(s))) ||
-          (arQ.isNotEmpty && normalizeArabic(x.nameAr).contains(arQ)) ||
-          (bnQ.isNotEmpty && bnNameKey(suraNameBn(x.index)).contains(bnQ));
-    }).toList();
+    final bnQ = bnNameKey(s).replaceAll(_nonBangla, '');
+    // speed (row 31): the 114 suras' keys are built ONCE, not on every
+    // keystroke (that was 3 RegExps + 2 normalisations per sura per key)
+    final keys = _suraKeys ??= [
+      for (final x in suras)
+        _SuraKey(x.tname.toLowerCase().replaceAll(_nonLatin, ''), x.ename.toLowerCase(),
+            normalizeArabic(x.nameAr), bnNameKey(suraNameBn(x.index))),
+    ];
+    return [
+      for (var i = 0; i < suras.length; i++)
+        if ((latin.isNotEmpty &&
+                (keys[i].latin.contains(latin) || keys[i].ename.contains(s))) ||
+            (arQ.isNotEmpty && keys[i].ar.contains(arQ)) ||
+            (bnQ.isNotEmpty && keys[i].bn.contains(bnQ)))
+          suras[i],
+    ];
   }
+
+  static final _nonLatin = RegExp(r"[^a-z]");
+  static final _nonBangla = RegExp('[^\u0980-\u09FF]');
+  static final _arabicChar = RegExp(r'[؀-ۿ]');
+  static final _jumpRe = RegExp('^\\s*(\\d{1,3})\\s*[:.\u0964/ ]\\s*(\\d{1,3})\\s*\$');
 
   /// gap-quranblood Q3: "2:255" (Bangla digits too), "2 255", "2.255" -> that verse
   /// (null when not a real sura:verse).
   AyaRef? parseJump(String q) {
-    final m = RegExp('^\\s*(\\d{1,3})\\s*[:.\u0964/ ]\\s*(\\d{1,3})\\s*\$')
-        .firstMatch(asciiDigits(q));
+    final m = _jumpRe.firstMatch(asciiDigits(q));
     if (m == null) return null;
     final a = int.parse(m.group(1)!), b = int.parse(m.group(2)!);
     if (a < 1 || a > suras.length || b < 1 || b > suras[a - 1].ayas) return null;
@@ -138,7 +159,7 @@ class QuranData {
     final s = q.trim();
     if (s.length < 2) return const [];
     final hits = <QuranHit>[];
-    final isAr = RegExp(r'[؀-ۿ]').hasMatch(s);
+    final isAr = _arabicChar.hasMatch(s);
     if (isAr) {
       final nq = normalizeArabic(s);
       if (nq.isEmpty) return const [];
@@ -148,13 +169,52 @@ class QuranData {
       }
     } else {
       final lq = s.toLowerCase();
+      final low = _enLower;
       for (var i = 0; i < english.length && hits.length < limit; i++) {
-        if (english[i].toLowerCase().contains(lq)) {
+        if ((low != null ? low[i] : english[i].toLowerCase()).contains(lq)) {
           hits.add(QuranHit(refAt(i), english[i], false));
         }
       }
     }
     return hits;
+  }
+
+  /// speed (row 31): [search] for the screen. The one-time search index (the
+  /// 6,236 verses without diacritics, or lower-cased English) is built in a
+  /// background isolate — on a 2 GB phone that froze the screen on the first
+  /// search. The matching itself (6,236 `contains`) stays here. Same hits,
+  /// same order as [search].
+  Future<List<QuranHit>> searchAsync(String q, {int limit = 200}) async {
+    final s = q.trim();
+    if (s.length < 2) return const [];
+    final isAr = _arabicChar.hasMatch(s);
+    if (isAr ? _arNorm == null : _enLower == null) {
+      final src = isAr ? arabic : english;
+      final (built, bg) = await _buildIndex(src, isAr);
+      if (isAr) {
+        _arNorm ??= built;
+      } else {
+        _enLower ??= built;
+      }
+      debugIndexBuiltInBackground = bg;
+    }
+    final w = Stopwatch()..start();
+    final hits = search(s, limit: limit);
+    debugLastSearchUiMs = w.elapsedMicroseconds / 1000.0;
+    return hits;
+  }
+
+  /// (index, built in a background isolate?). Static: the isolate closure
+  /// must capture ONLY the list (never this QuranData).
+  static Future<(List<String>, bool)> _buildIndex(List<String> src, bool arabic) async {
+    List<String> build() =>
+        arabic ? [for (final l in src) normalizeArabic(l)] : [for (final l in src) l.toLowerCase()];
+    try {
+      return (await Isolate.run(build, debugName: 'quran-search-index'), true);
+    } catch (e) {
+      debugPrint('quran: search index in the background failed ($e); building it here');
+      return (build(), false);
+    }
   }
 
   AyaRef refAt(int global) {
@@ -170,6 +230,13 @@ class QuranData {
     return AyaRef(lo + 1, global - suras[lo].start + 1);
   }
 }
+
+class _SuraKey {
+  const _SuraKey(this.latin, this.ename, this.ar, this.bn);
+  final String latin, ename, ar, bn;
+}
+
+final _spaces = RegExp(r'\s+');
 
 /// Arabic search key: drop harakat / Quranic marks / tatweel, unify alef,
 /// ya and ta-marbuta forms. Used ONLY to match; the shown text is verbatim.
@@ -192,7 +259,7 @@ String normalizeArabic(String s) {
       b.writeCharCode(c);
     }
   }
-  return b.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+  return b.toString().replaceAll(_spaces, ' ').trim();
 }
 
 /// Parse a Tanzil "sura|aya|text" file into global order. Comment lines

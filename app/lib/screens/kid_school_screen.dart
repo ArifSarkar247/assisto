@@ -348,7 +348,8 @@ class _ChildDetailScreen extends StatefulWidget {
   State<_ChildDetailScreen> createState() => _ChildDetailScreenState();
 }
 
-class _ChildDetailScreenState extends State<_ChildDetailScreen> {
+class _ChildDetailScreenState extends State<_ChildDetailScreen>
+    with AdBlockedState<_ChildDetailScreen> {
   late List<Map<String, dynamic>> _notices;
   bool _busy = false;
 

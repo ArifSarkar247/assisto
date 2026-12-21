@@ -15,6 +15,7 @@ import 'messenger/messenger_home_screen.dart';
 import '../widgets/local_counter.dart';
 import '../widgets/journey_ride.dart' show jDigits;
 import '../safe_plans/safe_plans_screen.dart' show showSafeCreditsOutSheet; // safeplans
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// Owner idea 1 — ask to follow someone's trip: pick the person from My
 /// Circle (one tap), where (name or a pasted Maps link), the day and the time
@@ -38,7 +39,8 @@ class GuardianRequestScreen extends StatefulWidget {
   State<GuardianRequestScreen> createState() => _GuardianRequestScreenState();
 }
 
-class _GuardianRequestScreenState extends State<GuardianRequestScreen> {
+class _GuardianRequestScreenState extends State<GuardianRequestScreen>
+    with AdBlockedState<GuardianRequestScreen> {
   int? _member;
   final _dest = TextEditingController();
   final _note = TextEditingController();

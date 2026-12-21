@@ -10,6 +10,7 @@ import '../widgets/skeleton.dart' show SkeletonList, StateMessage;
 import '../widgets/app_sheet.dart';
 import 'guardian2_panel.dart'; // guardian2: two guardians
 import 'guardian_journey_screen.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// circlea — many-to-many guardianship in one place (Google Family Link
 /// benchmark: several parents per child, one parent many children, and the
@@ -34,7 +35,8 @@ class CircleGuardiansScreen extends StatefulWidget {
   State<CircleGuardiansScreen> createState() => _CircleGuardiansScreenState();
 }
 
-class _CircleGuardiansScreenState extends State<CircleGuardiansScreen> {
+class _CircleGuardiansScreenState extends State<CircleGuardiansScreen>
+    with AdBlockedState<CircleGuardiansScreen> {
   List<Map<String, dynamic>> _mine = const [];
   List<Map<String, dynamic>> _kids = const [];
   // guardian2: people who asked to see me — NOT approved, see nothing yet

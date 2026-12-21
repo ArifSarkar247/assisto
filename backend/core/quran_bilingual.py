@@ -148,9 +148,17 @@ def book_meta(key, version):
 
 
 def meaning(surah, http=None):
-    """Bangla + English meaning for a whole surah (both, always)."""
-    bn = qe_sura("bengali_zakaria", surah, http=http)
-    en = qe_sura("english_saheeh", surah, http=http)
+    """Bangla + English meaning for a whole surah (both, always).
+
+    speed (board row 31): the two books are fetched AT THE SAME TIME — on a
+    cache miss each one is two QuranEnc round trips (version + surah), so the
+    reader's first open of a surah waited for four in a row (1.36 s for
+    Al-Baqarah on the CI 2 GB run 50696818645); now it waits for two."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="quranenc") as ex:
+        f_bn = ex.submit(qe_sura, "bengali_zakaria", surah, http)
+        f_en = ex.submit(qe_sura, "english_saheeh", surah, http)
+        bn, en = f_bn.result(), f_en.result()
     return {"ok": True, "surah": surah,
             "bn": {**book_meta("bengali_zakaria", bn["version"]), "items": bn["items"]},
             "en": {**book_meta("english_saheeh", en["version"]), "items": en["items"]}}

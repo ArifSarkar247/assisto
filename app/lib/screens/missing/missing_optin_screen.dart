@@ -15,6 +15,7 @@ import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
 import '../../widgets/permission_reason.dart';
 import 'ma_common.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// missing (owner 2 Nov) — "Nearby safety alerts" opt-in (also reachable
 /// from Settings). Honest: Assisto has NO background location. We keep only
@@ -29,7 +30,8 @@ class MissingOptinScreen extends StatefulWidget {
   State<MissingOptinScreen> createState() => _MissingOptinScreenState();
 }
 
-class _MissingOptinScreenState extends State<MissingOptinScreen> {
+class _MissingOptinScreenState extends State<MissingOptinScreen>
+    with AdBlockedState<MissingOptinScreen> {
   ApiClient get _api => context.read<AppState>().api;
   bool _loading = true;
   bool _failed = false;

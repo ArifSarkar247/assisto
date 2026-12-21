@@ -11,6 +11,7 @@ import '../theme.dart';
 import '../widgets/app_sheet.dart';
 import '../widgets/chatnav.dart';
 import 'elder_common.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// fcelder — ELDER SETUP BY A CHILD, the CHILD's phone.
 ///
@@ -33,7 +34,8 @@ class ElderSetupScreen extends StatefulWidget {
   State<ElderSetupScreen> createState() => _ElderSetupScreenState();
 }
 
-class _ElderSetupScreenState extends State<ElderSetupScreen> {
+class _ElderSetupScreenState extends State<ElderSetupScreen>
+    with AdBlockedState<ElderSetupScreen> {
   List<Map<String, dynamic>>? _people;
   String? _error;
   int? _elderId;
