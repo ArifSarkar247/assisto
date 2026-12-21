@@ -45,7 +45,10 @@ void registerQuranBloodFlows() {
       await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
       await f.scrollTo(find.byKey(const Key('quran-next-sura')));
       await f.tap(find.byKey(const Key('quran-next-sura')), settleSeconds: 3);
-      await f.waitFor(find.byKey(const Key('quran-ayah-5')), what: 'Al-Falaq verse 5');
+      // run 50843822598: Al-Falaq opened at 113:1, but with the inline
+      // Bangla meaning (now reachable) verse 5 sits below the fold of the
+      // lazy list and is not built — scroll to it, as a reader would.
+      await f.scrollToBuilt(find.byKey(const Key('quran-ayah-5')), what: 'Al-Falaq verse 5');
       await f.shot('next-sura');
     });
   });
