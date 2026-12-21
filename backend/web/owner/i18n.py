@@ -2619,3 +2619,12 @@ BN.update({
     "ads_src_step4": "এগুলো ডেভেলপারকে দিন; তারপর AdMob অ্যাকাউন্ট দিয়ে একবার সাইন-ইন (scope admob.readonly)। AdMob API-তে service account চলে না।",
 })
 # ---- /ads-guard ----
+
+# ---- owner-admin-leftovers ---- approve actions need the "I am sure" tick
+EN.update({
+    "m_confirm_act": "Not done: tick 'Yes, I am sure' first, then press the button again.",
+})
+BN.update({
+    "m_confirm_act": "হয়নি: আগে 'হ্যাঁ, আমি নিশ্চিত' টিক দিন, তারপর আবার বোতাম চাপুন।",
+})
+# ---- /owner-admin-leftovers ----

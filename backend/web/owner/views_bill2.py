@@ -96,28 +96,40 @@ def refunds(request):
             raise Http404
         action = request.POST.get("action", "")
         note = request.POST.get("note", "").strip()[:300]
-        try:
-            if action == "approve":
-                R.approve(r, request.owner, None, note)
-            elif action == "approve_custom":
-                amt = _dec(request.POST.get("amount"))
-                if amt is None:
-                    raise R.RefundError("bad_amount")
-                R.approve(r, request.owner, amt, note)
-            elif action == "reject":
-                if not note:
-                    raise R.RefundError("note_required")
-                R.reject(r, request.owner, note)
-            else:
-                raise Http404
-            r.refresh_from_db()
+        if action in ("approve", "approve_custom") and (
+                request.POST.get("confirm") != "1" or not note):
+            # owner-admin-leftovers: an approve sends real money back — needs
+            # the "I am sure" tick and a reason, checked here on the server
+            why = "confirm_needed" if request.POST.get("confirm") != "1" else "note_required"
             S.audit(request, request.owner, "refund." + action, "refund:%s" % r.pk,
-                    after={"status": r.status, "amount": str(r.approved_amount), "_reason": note})
-            return done("/owner/payments/refunds")
-        except R.RefundError as e:
-            ctx["error"] = T.get("b2_err_" + e.reason, e.reason)
+                    after={"error": why}, ok=False)
+            ctx["error"] = T["m_confirm_act"] if why == "confirm_needed" \
+                else T.get("b2_err_note_required", why)
             status = 400
-    rows = [R.review_row(r) for r in RefundRequest.objects.select_related("order", "user")[:100]]
+        else:
+            try:
+                if action == "approve":
+                    R.approve(r, request.owner, None, note)
+                elif action == "approve_custom":
+                    amt = _dec(request.POST.get("amount"))
+                    if amt is None:
+                        raise R.RefundError("bad_amount")
+                    R.approve(r, request.owner, amt, note)
+                elif action == "reject":
+                    if not note:
+                        raise R.RefundError("note_required")
+                    R.reject(r, request.owner, note)
+                else:
+                    raise Http404
+                r.refresh_from_db()
+                S.audit(request, request.owner, "refund." + action, "refund:%s" % r.pk,
+                        after={"status": r.status, "amount": str(r.approved_amount),
+                               "_reason": note})
+                return done("/owner/payments/refunds")
+            except R.RefundError as e:
+                ctx["error"] = T.get("b2_err_" + e.reason, e.reason)
+                status = 400
+    rows = R.review_rows(RefundRequest.objects.select_related("order", "user")[:100])
     ctx.update({"rows": rows, "window": R.window_hours()})
     return page(request, "owner/bill2_refunds.html", ctx, status=status, nav="payments")
 

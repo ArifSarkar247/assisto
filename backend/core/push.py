@@ -793,6 +793,16 @@ def is_owner_admin(user):
                 and getattr(user, "is_superuser", False))
 
 
+class IsOwnerAdmin:
+    """DRF permission: the owner check every owner API uses (an active
+    superuser). Not DRF IsAdminUser, which lets any is_staff account in."""
+    def has_permission(self, request, view):
+        return is_owner_admin(getattr(request, "user", None))
+
+    def has_object_permission(self, request, view, obj):
+        return self.has_permission(request, view)
+
+
 def owner_admin_users(limit=5):
     """Every account that may receive owner-only alerts."""
     from django.contrib.auth import get_user_model

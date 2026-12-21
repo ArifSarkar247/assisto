@@ -432,11 +432,10 @@ class NoNPlusOne(PanelBase):
     SLACK = 6
     # Still per-row by design (reported as open work, not hidden): each is
     # bounded and none is a list page that grows with all users' content.
-    KNOWN_PER_ROW = {
-        "payments/unverified": "read-only full entitlement audit: a few queries per user",
-        "payments/refunds": "per-request usage for the suggested amount (max 100 rows)",
-        "impact": "per direct-sponsor campaign daily stats (a handful of campaigns)",
-    }
+    # owner-admin-leftovers: payments/unverified, payments/refunds and impact
+    # are constant-query now (web/tests_owner_admin_leftovers.py) — nothing
+    # is excused; add a page here only with a written reason.
+    KNOWN_PER_ROW = {}
 
     def _counts(self, c):
         out = {}

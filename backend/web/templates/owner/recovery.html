@@ -20,7 +20,8 @@
 <td>{% if r.state == 'pending' %}
 <form method="post" action="/owner/recovery/{{ r.id }}/act">{% include "owner/_csrf.html" %}<input type="hidden" name="status" value="{{ st }}">
 <input name="note" maxlength="300" placeholder="{{ T.rec_note }}">
-{% if r.family_state != 'denied' %}<button class="btn primary" name="action" value="approve">{{ T.rec_approve }}</button>{% endif %}
+{% if r.family_state != 'denied' %}<label class="check small"><input type="checkbox" name="confirm" value="1"> {{ T.as_confirm_user }}</label>
+<button class="btn primary" name="action" value="approve">{{ T.rec_approve }}</button>{% endif %}
 <button class="btn danger" name="action" value="reject">{{ T.rec_reject }}</button>
 </form>{% else %}<span class="small mut">{{ r.review_note }}</span>{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>

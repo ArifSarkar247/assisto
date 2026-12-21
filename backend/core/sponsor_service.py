@@ -656,16 +656,27 @@ def premium_offer(user, reason="generic", lang="bn"):
 def stats_for(c):
     """{date: {impressions, clicks, hides}} for a campaign — its own counters
     plus, for a discover campaign, its linked Discover card's counters."""
+    return stats_for_many([c])[c.id]
+
+
+def stats_for_many(campaigns):
+    """stats_for() for many campaigns in two queries in total
+    (owner-admin-leftovers: /owner/impact was queries per campaign)."""
     from .models import DiscoverDailyStat, SponsorDailyStat
-    out = {}
-    for r in SponsorDailyStat.objects.filter(campaign=c):
-        out[r.date] = {"impressions": r.impressions, "clicks": r.clicks,
-                       "hides": r.hides}
-    if c.discover_card_id:
-        for r in DiscoverDailyStat.objects.filter(card_id=c.discover_card_id):
-            v = out.setdefault(r.date, {"impressions": 0, "clicks": 0, "hides": 0})
-            v["impressions"] += int(r.impressions or 0)
-            v["clicks"] += int(r.clicks or 0)
+    out = {c.id: {} for c in campaigns}
+    for r in SponsorDailyStat.objects.filter(campaign_id__in=list(out)):
+        out[r.campaign_id][r.date] = {"impressions": r.impressions, "clicks": r.clicks,
+                                      "hides": r.hides}
+    by_card = {}
+    for c in campaigns:
+        if c.discover_card_id:
+            by_card.setdefault(c.discover_card_id, []).append(c.id)
+    if by_card:
+        for r in DiscoverDailyStat.objects.filter(card_id__in=list(by_card)):
+            for cid in by_card[r.card_id]:
+                v = out[cid].setdefault(r.date, {"impressions": 0, "clicks": 0, "hides": 0})
+                v["impressions"] += int(r.impressions or 0)
+                v["clicks"] += int(r.clicks or 0)
     return out
 
 
@@ -715,8 +726,11 @@ def placement_pnl(days=30, today=None):
     today = today or timezone.localdate()
     d_from = today - timedelta(days=days - 1)
     direct = {}
-    for c in SponsorCampaign.objects.exclude(status__in=("draft", "rejected")):
-        imps = {d: v["impressions"] for d, v in stats_for(c).items()}
+    camps = list(SponsorCampaign.objects.exclude(status__in=("draft", "rejected"))
+                 .select_related("sponsor"))
+    stats = stats_for_many(camps)
+    for c in camps:
+        imps = {d: v["impressions"] for d, v in stats[c.id].items()}
         for d, v in SP.revenue_by_day(campaign_dict(c), imps, timezone.localdate).items():
             if d_from <= d <= today:
                 k = (c.placement, d)

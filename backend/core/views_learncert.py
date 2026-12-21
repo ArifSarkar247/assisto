@@ -13,11 +13,11 @@ Partner / Quran reading server code — the app can never mint a certificate
 on its own. The public check page is web.views_learncert (/verify/<code>).
 """
 from django.http import HttpResponse
-from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import learn_cert as LC
+from .push import IsOwnerAdmin
 from .i18n import req_lang
 
 R = Response
@@ -103,7 +103,9 @@ class CertRevokeView(APIView):
 
 
 class CertRevokeCodeView(APIView):
-    permission_classes = [IsAdminUser]
+    # owner-admin-leftovers: the owner check of the other owner APIs (active
+    # superuser), not DRF IsAdminUser (any is_staff flag)
+    permission_classes = [IsOwnerAdmin]
 
     def post(self, request):
         row = LC.find(request.data.get("code"))
