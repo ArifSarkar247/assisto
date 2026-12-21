@@ -8,6 +8,7 @@ import '../state.dart';
 import '../theme.dart';
 import '../widgets/app_sheet.dart' show withNavBarInset;
 import 'account_security_screen.dart' show recDigits, recWhen;
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// gap-recovery (board row 52) — "Is your old phone lost?"
 ///
@@ -41,7 +42,8 @@ class LostPhoneCheckScreen extends StatefulWidget {
   State<LostPhoneCheckScreen> createState() => _LostPhoneCheckScreenState();
 }
 
-class _LostPhoneCheckScreenState extends State<LostPhoneCheckScreen> {
+class _LostPhoneCheckScreenState extends State<LostPhoneCheckScreen>
+    with AdBlockedState<LostPhoneCheckScreen> {
   bool _busy = false;
   String? _error;
 

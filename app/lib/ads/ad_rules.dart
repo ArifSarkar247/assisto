@@ -161,7 +161,10 @@ class AdConfig {
     final ads = j['ads_enabled'] != false && !paid;
     bool on(String k) => ads && place[k] == true;
     return AdConfig(
-      configured: j['real_ids'] == true || j['configured'] == true,
+      // ads-nine: an owner / tester account (server `test_ads_only`) never
+      // loads a REAL unit, even if a server bug also said real_ids
+      configured: (j['real_ids'] == true || j['configured'] == true) &&
+          j['test_ads_only'] != true,
       appId: s(j['app_id']),
       appOpenUnit: s(units['app_open']),
       rewardedUnit: s(units['rewarded']),
@@ -290,6 +293,10 @@ class AdRules {
     // cctvroles (CCTV Guard V3 L): NO ad on any CCTV screen, whatever its key
     'watchman', 'shop_box', 'shop_camera', 'shop_eod', 'installer', 'camera',
     'phonecam',
+    // ads-nine (REMAINING_WORK P2 #4): Family Care / elder, Care Call, Quran
+    // ayah + Shikhi and subscription keys that carried none of the tokens above
+    // (mirrored in backend core/logic/ads.py BLOCKED_TOKENS)
+    'famcare', 'elder', 'carecall', 'ayah', 'shikhi', 'subscri', 'fall_', 'are_you_ok',
   ];
 
   /// Allowlists (default-deny: anything else is blocked).

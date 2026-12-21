@@ -100,8 +100,12 @@ class _BloodHubScreenState extends State<BloodHubScreen>
       _failed = false;
     });
     try {
-      final c = await _api.bpConfig();
-      final r = await _api.bpRequests();
+      // speed (row 46): both at once — one round trip before the donor
+      // search starts, not two in a row
+      final cf = _api.bpConfig(), rf = _api.bpRequests();
+      unawaited(rf.catchError((Object _) => <String, dynamic>{})); // no stray error if cf fails
+      final c = await cf;
+      final r = await rf;
       if (!mounted) return;
       setState(() {
         _cfg = c;
@@ -139,8 +143,10 @@ class _BloodHubScreenState extends State<BloodHubScreen>
 
   Future<void> _reloadRequests() async {
     try {
-      final r = await _api.bpRequests();
-      final c = await _api.bpConfig();
+      final rf = _api.bpRequests(), cf = _api.bpConfig(); // speed: together
+      unawaited(cf.catchError((Object _) => <String, dynamic>{}));
+      final r = await rf;
+      final c = await cf;
       if (mounted) {
         setState(() {
           _reqs = r;

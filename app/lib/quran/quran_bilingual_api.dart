@@ -81,6 +81,21 @@ Map<String, dynamic>? qvItem(Map<String, dynamic>? block, int ayah) {
   return null;
 }
 
+/// speed (row 31): {verse: item} of a surah-level list, built ONCE per
+/// answer. The reader looked every verse up with [qvItem] — a scan of the
+/// whole sura (and a copy) for each of 3 lines on every row it built.
+Map<int, Map<String, dynamic>> qvIndex(Map<String, dynamic>? block) {
+  final items = block?['items'];
+  if (items is! List) return const {};
+  final out = <int, Map<String, dynamic>>{};
+  for (final x in items) {
+    if (x is! Map) continue;
+    final a = x['ayah'];
+    if (a is int) out.putIfAbsent(a, () => x is Map<String, dynamic> ? x : Map<String, dynamic>.from(x));
+  }
+  return out;
+}
+
 /// Publisher footnotes may carry <b>…</b>; returns (text, bold) runs with
 /// every other tag dropped. The words themselves are never changed.
 List<(String, bool)> qvRuns(String s) {

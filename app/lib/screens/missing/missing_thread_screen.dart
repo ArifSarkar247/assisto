@@ -11,6 +11,7 @@ import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
 import 'ma_common.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// missing (owner 2 Nov) — one PRIVATE tip thread between a tipster and the
 /// family. The family sees "Anonymous tipster #NNN" unless the tipster chose
@@ -24,7 +25,8 @@ class MissingThreadScreen extends StatefulWidget {
   State<MissingThreadScreen> createState() => _MissingThreadScreenState();
 }
 
-class _MissingThreadScreenState extends State<MissingThreadScreen> {
+class _MissingThreadScreenState extends State<MissingThreadScreen>
+    with AdBlockedState<MissingThreadScreen> {
   ApiClient get _api => context.read<AppState>().api;
   final _text = TextEditingController();
   bool _loading = true;

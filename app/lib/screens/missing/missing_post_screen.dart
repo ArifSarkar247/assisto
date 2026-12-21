@@ -20,6 +20,7 @@ import '../../widgets/permission_reason.dart';
 import 'ma_common.dart';
 import '../../widgets/local_counter.dart';
 import '../../widgets/num_input.dart'; // savesweep
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// missing (owner 2 Nov) — post a missing person alert. One screen, top to
 /// bottom: who (My Circle family / a Family entry / someone else in the
@@ -39,7 +40,8 @@ class MissingPostScreen extends StatefulWidget {
   State<MissingPostScreen> createState() => _MissingPostScreenState();
 }
 
-class _MissingPostScreenState extends State<MissingPostScreen> {
+class _MissingPostScreenState extends State<MissingPostScreen>
+    with AdBlockedState<MissingPostScreen> {
   ApiClient get _api => context.read<AppState>().api;
   bool _loading = true;
   bool _failed = false;

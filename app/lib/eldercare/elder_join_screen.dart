@@ -13,6 +13,7 @@ import '../widgets/elderly_mode.dart';
 import '../widgets/local_counter.dart';
 import 'elder_common.dart';
 import 'silent_watch_client.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// fcelder — ELDER SETUP BY A CHILD, the ELDER's phone.
 ///
@@ -104,7 +105,8 @@ class ElderJoinScreen extends StatefulWidget {
 
 enum _Step { code, consent, battery, done }
 
-class _ElderJoinScreenState extends State<ElderJoinScreen> {
+class _ElderJoinScreenState extends State<ElderJoinScreen>
+    with AdBlockedState<ElderJoinScreen> {
   final _codeCtl = TextEditingController();
   _Step _step = _Step.code;
   Map<String, dynamic>? _preview;

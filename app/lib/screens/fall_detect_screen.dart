@@ -293,7 +293,8 @@ class FallCheckScreen extends StatefulWidget {
   State<FallCheckScreen> createState() => _FallCheckScreenState();
 }
 
-class _FallCheckScreenState extends State<FallCheckScreen> {
+class _FallCheckScreenState extends State<FallCheckScreen>
+    with AdBlockedState<FallCheckScreen> {
   late int _left = widget.practiceSeconds ?? widget.seconds;
   Timer? _tick;
   bool _busy = false;

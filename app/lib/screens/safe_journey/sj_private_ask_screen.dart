@@ -11,6 +11,7 @@ import '../../ds/ds.dart';
 import '../../widgets/app_sheet.dart' show withNavBarInset;
 import '../../widgets/journey_ride.dart' show jDigits;
 import 'sj_during_api.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// sjduring — ROUTE CHANGE AND STOPS (privacy). Shown ONLY on the
 /// traveller's phone when the route changed or a stop is long. Nobody in
@@ -32,7 +33,8 @@ class SjPrivateAskScreen extends StatefulWidget {
   State<SjPrivateAskScreen> createState() => _SjPrivateAskScreenState();
 }
 
-class _SjPrivateAskScreenState extends State<SjPrivateAskScreen> {
+class _SjPrivateAskScreenState extends State<SjPrivateAskScreen>
+    with AdBlockedState<SjPrivateAskScreen> {
   static const _choices = [20, 40, 60, 90];
   int _minutes = 40;
   bool _busy = false;

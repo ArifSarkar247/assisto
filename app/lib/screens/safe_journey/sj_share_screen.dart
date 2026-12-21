@@ -22,6 +22,7 @@ import '../journey_start_screen.dart'
     show journeyWatcherRows, journeyNeedsBgSetup, kJourneyBgGuidedKey;
 import '../messenger/messenger_home_screen.dart';
 import 'sj_live_api.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// Share-for-a-while presets (minutes). Custom = "until" a time you pick.
 const List<int> kSjSharePresets = [60, 180];
@@ -111,7 +112,8 @@ class SjShareScreen extends StatefulWidget {
   State<SjShareScreen> createState() => _SjShareScreenState();
 }
 
-class _SjShareScreenState extends State<SjShareScreen> {
+class _SjShareScreenState extends State<SjShareScreen>
+    with AdBlockedState<SjShareScreen> {
   List<Map<String, dynamic>> _people = [];
   final Set<int> _picked = {};
   bool _loading = true;

@@ -8,6 +8,7 @@ import '../theme.dart';
 import '../widgets/app_sheet.dart';
 import 'elder_common.dart';
 import 'silent_watch_client.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// fcelder — "Are you OK?" full screen on the ELDER's phone (opened by the
 /// Silent Watch ring / the server's ask after a missed Care Call). One huge
@@ -35,7 +36,8 @@ class AreYouOkScreen extends StatefulWidget {
   State<AreYouOkScreen> createState() => _AreYouOkScreenState();
 }
 
-class _AreYouOkScreenState extends State<AreYouOkScreen> {
+class _AreYouOkScreenState extends State<AreYouOkScreen>
+    with AdBlockedState<AreYouOkScreen> {
   bool _done = false;
 
   @override

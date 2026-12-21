@@ -9,6 +9,7 @@ import '../widgets/ladder_common.dart' show fmtInt;
 import '../widgets/loading_gate.dart';
 import 'messenger/messenger_home_screen.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// Phone Safety Check-up — premium, HONEST anti-theft phone-hardening guidance.
 ///
@@ -46,7 +47,8 @@ class _Step {
       {this.link, this.linkLabel, this.availability});
 }
 
-class _PhoneSafetyScreenState extends State<PhoneSafetyScreen> {
+class _PhoneSafetyScreenState extends State<PhoneSafetyScreen>
+    with AdBlockedState<PhoneSafetyScreen> {
   static const _brandKey = 'phonesafe_brand';
 
   final List<_Brand> _brands = [

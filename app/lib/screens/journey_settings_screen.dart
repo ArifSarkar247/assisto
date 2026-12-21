@@ -11,6 +11,7 @@ import '../widgets/journey_ride.dart' show jDigits; // qjourney
 import '../widgets/subs_common.dart' show fmtInt;
 import '../services/action_feedback.dart';
 import 'package:assisto/widgets/app_sheet.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// Safe Journey settings (items 7, 8, 14, 16, 18). Hosts:
 ///   - SOS countdown + siren default
@@ -25,7 +26,8 @@ class JourneySettingsScreen extends StatefulWidget {
   State<JourneySettingsScreen> createState() => _JourneySettingsScreenState();
 }
 
-class _JourneySettingsScreenState extends State<JourneySettingsScreen> {
+class _JourneySettingsScreenState extends State<JourneySettingsScreen>
+    with AdBlockedState<JourneySettingsScreen> {
   int _sosCountdown = 5;
   bool _sirenDefault = false;
   bool _hasDuress = false;

@@ -8,6 +8,7 @@ import '../theme.dart';
 import '../ds/ds.dart';
 import '../vehicle/veh_map.dart' show VehMap, VehMapConfig;
 import '../widgets/journey_ride.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// journey2 — pick a destination on the map. Only opened when the owner
 /// configured map tiles (VehMapConfig.hasTiles — the same MAP_TILE_URL as
@@ -30,7 +31,8 @@ class JourneyMapPickScreen extends StatefulWidget {
   State<JourneyMapPickScreen> createState() => _JourneyMapPickScreenState();
 }
 
-class _JourneyMapPickScreenState extends State<JourneyMapPickScreen> {
+class _JourneyMapPickScreenState extends State<JourneyMapPickScreen>
+    with AdBlockedState<JourneyMapPickScreen> {
   // Dhaka (Zero Point) when nothing better is known
   late LatLng _center = LatLng(widget.lat ?? 23.7286, widget.lng ?? 90.4106);
 

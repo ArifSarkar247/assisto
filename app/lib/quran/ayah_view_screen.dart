@@ -22,6 +22,7 @@ import 'quran_ayah_audio.dart';
 import 'quran_bilingual_api.dart';
 import 'quran_store.dart';
 import 'quran_tafsir_sheet.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 const String kQvArabicFont = 'AmiriQuran';
 
@@ -93,7 +94,8 @@ class AyahViewScreen extends StatefulWidget {
   State<AyahViewScreen> createState() => _AyahViewScreenState();
 }
 
-class _AyahViewScreenState extends State<AyahViewScreen> {
+class _AyahViewScreenState extends State<AyahViewScreen>
+    with AdBlockedState<AyahViewScreen> {
   late QuranBilingualApi _api;
   late int _aya;
   Set<QvLine> _off = {};

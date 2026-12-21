@@ -4,6 +4,7 @@ import '../../ds/ds.dart';
 import '../../l10n/app_localizations.dart';
 import 'probashi_source.dart';
 import 'probashi_widgets.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// probashi-plan: the payer's family dashboard. Per member ONLY what that
 /// member agreed to share (the server leaves the rest out): location sharing
@@ -18,7 +19,8 @@ class ProbashiFamilyScreen extends StatefulWidget {
   State<ProbashiFamilyScreen> createState() => _ProbashiFamilyScreenState();
 }
 
-class _ProbashiFamilyScreenState extends State<ProbashiFamilyScreen> {
+class _ProbashiFamilyScreenState extends State<ProbashiFamilyScreen>
+    with AdBlockedState<ProbashiFamilyScreen> {
   bool _loading = true;
   Object? _err;
   Map<String, dynamic> _d = const {};

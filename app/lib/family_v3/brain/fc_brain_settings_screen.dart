@@ -11,6 +11,7 @@ import 'fc_ask_parser.dart' show fcBn;
 import 'fc_brain_api.dart';
 import 'fc_night_news_card.dart' show fcClockLabel;
 import 'fc_watch.dart';
+import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState; // ads-nine
 
 /// fcbrain — "Family privacy & alerts": the member's OWN controls for
 /// Family Care v3 BRAIN 2-7, on their own phone.
@@ -37,7 +38,8 @@ class FcBrainSettingsScreen extends StatefulWidget {
   State<FcBrainSettingsScreen> createState() => _FcBrainSettingsScreenState();
 }
 
-class _FcBrainSettingsScreenState extends State<FcBrainSettingsScreen> {
+class _FcBrainSettingsScreenState extends State<FcBrainSettingsScreen>
+    with AdBlockedState<FcBrainSettingsScreen> {
   Map<String, dynamic>? _me;
   Map<String, dynamic>? _vis;
   Map<String, dynamic> _counters = const {};

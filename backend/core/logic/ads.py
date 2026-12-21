@@ -112,6 +112,9 @@ BLOCKED_TOKENS = (
     # cctvroles (CCTV Guard V3 L): NO ad on any CCTV screen, whatever its key
     "watchman", "shop_box", "shop_camera", "shop_eod", "installer", "camera",
     "phonecam",
+    # ads-nine (REMAINING_WORK P2 #4): Family Care / elder, Care Call, Quran
+    # ayah + Shikhi and subscription keys that carried none of the tokens above
+    "famcare", "elder", "carecall", "ayah", "shikhi", "subscri", "fall_", "are_you_ok",
 )
 BANNER_MIN_REFRESH_SEC = 60
 
