@@ -2,7 +2,7 @@
 """speedproof guard — fail when a measured screen got > 20% slower.
 
     python3 tools/speedproof/guard.py perf_out/perf2gb.json [tools/speedproof/baseline.json]
-    python3 tools/speedproof/guard.py perf_out/perf2gb.json --write-baseline out.json
+    python3 tools/speedproof/guard.py a/perf2gb.json --write-baseline out.json [b/perf2gb.json ...]
 
 Input: perf2gb.json from tools/perf2gb/collect.py (perf2gb.yml, 2 GB
 emulator profile). Every timed screen open of every perf flow is a "screen"
@@ -18,6 +18,7 @@ owner_actions/SPEED_PROOF_BN.md); a "provisional" baseline only reports.
 """
 import json
 import math
+import statistics
 import sys
 
 
@@ -49,24 +50,57 @@ def compare(base, got):
     return bad
 
 
-def baseline_from(got, run_id=""):
-    """A new baseline from one run: each screen rounded UP to 10 ms."""
-    return {"slack_pct": 20, "floor_ms": 50, "run_id": run_id, "provisional": False,
-            "screens": {k: int(math.ceil(v / 10.0) * 10) for k, v in sorted(got.items())
-                        if isinstance(v, (int, float)) and v > 0}}
+def samples_of(perf):
+    """{screen label: [every measured ms]} — all repeat passes (`samples`)
+    of one perf2gb.json, timeouts left out."""
+    out = {}
+    for f in perf.get("flows") or []:
+        for label, o in (f.get("opens") or {}).items():
+            if not isinstance(o, dict):
+                continue
+            xs = o.get("samples") or [None if o.get("timed_out") else o.get("ready_ms")]
+            # like measured(): a later flow's open of the same label wins
+            # (p02b, 500 messages, over p02)
+            out[label] = [x for x in xs if isinstance(x, (int, float)) and x > 0]
+    for route, v in ((perf.get("route_cold") or {}).get("summary") or {}).items():
+        x = v.get("frame_ms_median")
+        if isinstance(x, (int, float)) and x > 0:
+            out.setdefault("proc_" + route, []).append(x)
+    return out
+
+
+def baseline_from(perfs, run_ids=()):
+    """A new baseline from one or more runs (same code): each screen = the
+    MEDIAN of every sample of every run, rounded UP to 10 ms. One run alone
+    gave a lucky-or-unlucky single sample per screen (baseline of run
+    44049733148: credits_warm 380 ms against a 500 ms typical open)."""
+    if isinstance(perfs, dict):
+        perfs = [perfs]
+    allx = {}
+    for perf in perfs:
+        for k, xs in samples_of(perf).items():
+            allx.setdefault(k, []).extend(xs)
+    return {"slack_pct": 20, "floor_ms": 50, "run_id": ",".join(str(r) for r in run_ids),
+            "provisional": False,
+            "samples_per_screen": {k: len(v) for k, v in sorted(allx.items()) if v},
+            "screens": {k: int(math.ceil(statistics.median(v) / 10.0) * 10)
+                        for k, v in sorted(allx.items()) if v}}
 
 
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    if "--write-baseline" in argv:
+        i = argv.index("--write-baseline")
+        out = argv[i + 1]
+        perfs = [json.load(open(p)) for p in argv[1:i] + argv[i + 2:]]
+        b = baseline_from(perfs, [p.get("run_id", "") for p in perfs])
+        json.dump(b, open(out, "w"), indent=1)
+        print("baseline written: %s (%d screens, %d runs)" % (out, len(b["screens"]), len(perfs)))
+        return 0
     perf = json.load(open(argv[1]))
     got = measured(perf)
-    if "--write-baseline" in argv:
-        out = argv[argv.index("--write-baseline") + 1]
-        json.dump(baseline_from(got, str(perf.get("run_id", ""))), open(out, "w"), indent=1)
-        print("baseline written: %s (%d screens)" % (out, len(got)))
-        return 0
     bpath = argv[2] if len(argv) > 2 and not argv[2].startswith("--") else "tools/speedproof/baseline.json"
     base = json.load(open(bpath))
     bad = compare(base, got)

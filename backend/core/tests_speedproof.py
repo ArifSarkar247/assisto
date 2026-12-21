@@ -149,6 +149,22 @@ class SpeedGuardTests(SimpleTestCase):
         self.assertEqual(got["circle_list_cold"], 420)
         self.assertIsNone(got["chat_open_cold"])
 
+    def test_baseline_is_the_median_of_every_run_and_pass(self):
+        g = _guard()
+        run1 = {"flows": [{"id": "s08_plans", "opens": {
+            "credits_warm": {"ready_ms": 517, "timed_out": False, "samples": [534, 336, 517]},
+            "plans_cold": {"ready_ms": None, "timed_out": True}}}],
+            "route_cold": {"summary": {"plans": {"frame_ms_median": 16}}}}
+        run2 = {"flows": [{"id": "s08_plans", "opens": {
+            "credits_warm": {"ready_ms": 380, "timed_out": False},
+            "plans_cold": {"ready_ms": 341, "timed_out": False}}}]}
+        b = g.baseline_from([run1, run2], ["1", "2"])
+        self.assertEqual(b["screens"]["credits_warm"], 450)   # median(336,380,517,534)=448.5 -> 450
+        self.assertEqual(b["screens"]["plans_cold"], 350)     # the timeout is not a sample
+        self.assertEqual(b["screens"]["proc_plans"], 20)
+        self.assertEqual(b["samples_per_screen"]["credits_warm"], 4)
+        self.assertEqual(b["run_id"], "1,2")
+
     def test_committed_baseline_is_valid(self):
         b = json.loads((ROOT / "tools/speedproof/baseline.json").read_text())
         self.assertEqual(b["slack_pct"], 20)
