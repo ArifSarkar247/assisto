@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, nearbycity, homefeed, vehicle, itag, chat, cx); empty = all"
+        description: "Comma list of flow groups (start,home,personal,family,circle,business,docs,sweep,save,lp,flagproof; opt-in: mess, kidswatch, ledger, nearbycity, homefeed, vehicle, itag, chat, cx, quranblood); empty = all; nightly = exactly what tonight's scheduled run selects"
         required: false
         default: ""
       impeller:
@@ -47,17 +47,43 @@ jobs:
       groups: ${{ steps.p.outputs.groups }}
       gpus: ${{ steps.p.outputs.gpus }}
     steps:
+      # nightly-honest (21 Dec): the nightly run failed every night because
+      # its verdict judged groups it never ran, and the opt-in groups never got
+      # nightly evidence at all. Now:
+      #  * the scheduled run (or only=nightly) runs "all" PLUS two opt-in
+      #    groups picked by day number, so every opt-in group below gets a
+      #    real run every few nights (no group is skipped for good);
+      #  * merge_groups.py grades a flow of a group NOT selected for this run
+      #    as class N "not run in this run" — never a pass, listed in its own
+      #    table on the run page; the verdict ignores N but still fails on any
+      #    C/D of a group that WAS selected (its flow failed or its job died).
+      #  Groups that need other backends/fakes (e2e, sjproof, cctv, calls2emu,
+      #  ...) are proven by their own workflows (e2e.yml nightly etc.) and show
+      #  here as N.
       - id: p
         env:
           ONLY: ${{ github.event.inputs.only }}
           GPUS: ${{ github.event.inputs.emu_gpu }}
+          EVENT: ${{ github.event_name }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
+          import datetime, json, os
           allg = ["start", "home", "personal", "family", "circle", "business", "docs", "sweep", "save", "lp", "flagproof"]  # gap-lp + flagproof
           want = [g.strip() for g in (os.environ.get("ONLY") or "").split(",") if g.strip()]
           # gap-money: opt-in single-feature groups (never part of "all")
-          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
+          optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
+          # nightly rotation ("mess" is left out: its flows are the family group's).
+          # "chat" (85 min) is OUT until cc2 (20 MB download resume) and cc5
+          # (delete for everyone from the long-press menu) are fixed — run
+          # 50843822598 graded them C; until then it shows as N here and must
+          # be run by hand (only=chat). Put it back when only=chat is green.
+          # "cx" is OUT too: cx1 asserts a real push fan-out, and settings_ci has
+          # no (fake) FCM, so it can never pass here (run 50856922096); its
+          # proof runs in e2e.yml (group start+chanlink, settings_e2eproof).
+          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood"]
+          if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
+              d = datetime.datetime.now(datetime.timezone.utc).toordinal()
+              want = allg + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
           sel = ([g for g in allg if not want or g in want]
                  + [g for g in optin if g in want]) or allg
           print("groups=" + json.dumps(sel))
@@ -235,10 +261,24 @@ jobs:
           # rt2: REALITY_ONLY is a compile-time define, so this job's groups
           # are baked in; run_flows.sh then uses --use-application-binary and
           # no Gradle runs while the emulator is up.
-          timeout 1800 flutter build apk --debug --target-platform=android-x64 \
-            --target=integration_test/reality_all_test.dart \
-            --dart-define=REALITY_API_BASE=http://10.0.2.2:8700 \
-            --dart-define=REALITY_ONLY="${REALITY_DRIVE//+/,}"
+          # nightly-honest: run 50836400141 lost 2 groups to Maven Central
+          # "429 Too Many Requests" while Gradle resolved plugins (an infra
+          # error, no flow ran). Retry ONLY that kind of download failure.
+          for attempt in 1 2 3; do
+            set +e
+            timeout 1800 flutter build apk --debug --target-platform=android-x64 \
+              --target=integration_test/reality_all_test.dart \
+              --dart-define=REALITY_API_BASE=http://10.0.2.2:8700 \
+              --dart-define=REALITY_ONLY="${REALITY_DRIVE//+/,}" 2>&1 | tee build_apk.log
+            rc=${PIPESTATUS[0]}
+            set -e
+            [ "$rc" = 0 ] && break
+            if [ "$attempt" = 3 ] || ! grep -qE "Too Many Requests|Could not GET|Could not resolve all|error while downloading artifacts" build_apk.log; then
+              exit "$rc"
+            fi
+            echo "::warning::Gradle download failure (attempt $attempt); retrying in $((attempt * 90)) s"
+            sleep $((attempt * 90))
+          done
           ls -la build/app/outputs/flutter-apk/
           echo "REALITY_APK=$PWD/build/app/outputs/flutter-apk/app-debug.apk" >> "$GITHUB_ENV"
 
@@ -333,6 +373,7 @@ jobs:
       - name: Merge per-group results (one A/B/C/D table per gpu mode)
         env:
           GPUS: ${{ needs.plan.outputs.gpus }}
+          SELECTED_GROUPS: ${{ needs.plan.outputs.groups }}
         run: |
           # reality-evidence-<group>--<gpu>  ->  by_gpu/<gpu>/<group>
           for d in groups/reality-evidence-*; do
@@ -370,19 +411,14 @@ jobs:
           except Exception as e:
               print("::error::no reality summary (%s)" % e); sys.exit(1)
           rows = d.get("rows") or []
-          # e2e-17-43: a run limited with "only" (e.g. circle) listed every
-          # flow of the groups NOBODY asked for as D "not selected", so a
-          # one-group run could never be green (run 49527303512: 151 such D).
-          # A D row of a selected group (its job died / never ran) still fails.
-          try:
-              sel = set(json.loads(os.environ.get("GROUPS") or "[]"))
-          except Exception:
-              sel = set()
-          skipped = [r for r in rows if sel and r.get("class") == "D" and r.get("job") not in sel]
+          # e2e-17-43 / nightly-honest: flows of groups NOT selected for this
+          # run are class N (merge_groups.py) — no evidence, never a pass, not
+          # judged. A D row of a selected group (its job died) still fails.
+          skipped = [r for r in rows if r.get("class") == "N"]
           if skipped:
-              print("not selected in this run (not judged): %d flows of groups %s"
-                    % (len(skipped), sorted({r.get("job") for r in skipped})))
-          rows = [r for r in rows if r not in skipped]
+              print("::notice::NOT RUN in this run (no evidence, not a pass): %d flows of groups %s"
+                    % (len(skipped), ", ".join(sorted({r.get("job") for r in skipped}))))
+          rows = [r for r in rows if r.get("class") != "N"]
           bad = [r for r in rows if str(r.get("class", "")).startswith(("C", "D"))]
           print("flows:", len(rows), "counts:", d.get("counts"))
           if not [r for r in rows if r.get("class") != "D"]:

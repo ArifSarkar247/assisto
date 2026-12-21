@@ -521,7 +521,15 @@ void registerCircleChatFlows() {
       if (bubbles.evaluate().length != 1) {
         throw TestFailure('A shows ${bubbles.evaluate().length} bubbles for one message');
       }
-      await f.waitFor(find.byKey(const ValueKey('tick-sent')), seconds: 25, what: '✓ sent');
+      // run 50843822598: B's fetch just above already marks it delivered,
+      // so A's bubble can be past ✓ (shows ✓✓) by now — both mean "left the
+      // phone". Blue ✓✓ (read) is NOT accepted here; the next step proves
+      // ✓✓ delivered and blue ✓✓ read in order.
+      await f.waitFor(
+          find.byWidgetPredicate((w) =>
+              w.key == const ValueKey('tick-sent') || w.key == const ValueKey('tick-delivered')),
+          seconds: 25,
+          what: '✓ sent (or ✓✓ delivered)');
       await f.shot('online-sent');
     });
     await f.step('B\'s phone syncs -> ✓✓; B opens -> blue ✓✓', () async {

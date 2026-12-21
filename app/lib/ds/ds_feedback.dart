@@ -225,7 +225,10 @@ enum DsToastTone { info, success, danger }
 
 /// Toast: floating snack bar in the V2 style.
 void showDsToast(BuildContext context, String message,
-    {DsToastTone tone = DsToastTone.info, String? actionLabel, VoidCallback? onAction}) {
+    {DsToastTone tone = DsToastTone.info,
+    String? actionLabel,
+    VoidCallback? onAction,
+    Duration duration = const Duration(milliseconds: 4000)}) {
   final t = DsTokens.of(context);
   final (Color bg, Color fg, IconData icon) = switch (tone) {
     DsToastTone.success => (t.successBg, t.successInk, Icons.check_circle_rounded),
@@ -235,6 +238,7 @@ void showDsToast(BuildContext context, String message,
   ScaffoldMessenger.maybeOf(context)
     ?..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
+      duration: duration,
       behavior: SnackBarBehavior.floating,
       backgroundColor: bg,
       shape: RoundedRectangleBorder(

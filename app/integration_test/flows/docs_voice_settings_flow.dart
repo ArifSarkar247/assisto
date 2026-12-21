@@ -143,8 +143,14 @@ void registerDocsVoiceSettingsFlows() {
       // Settings sits at the bottom of the drawer (not in the search index)
       await f.openDrawer();
       final tile = find.descendant(of: find.byType(Drawer), matching: find.text(f.t.settingsTitle));
+      // The drawer's FIRST Scrollable is the search box's own (horizontal,
+      // inside its EditableText): scrolling it never revealed Settings and
+      // the step died "Bad state: No element". Scroll the vertical list.
       await f.tester.scrollUntilVisible(tile, 300,
-          scrollable: find.descendant(of: find.byType(Drawer), matching: find.byType(Scrollable)).first);
+          scrollable: find.descendant(
+              of: find.byType(Drawer),
+              matching: find.byWidgetPredicate(
+                  (w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical)).first);
       await f.tap(tile, settleSeconds: 3);
       if (find.text(f.t.settingsTitle).evaluate().isEmpty) {
         throw TestFailure('Settings did not open');

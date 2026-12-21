@@ -50,7 +50,7 @@ class _Form {
   final String? post; // path prefix the save must POST
 }
 
-Future<void> _openFamAcct(RFlow f, String inner) async {
+Future<void> _openFamAcct(RFlow f, String inner, {bool mine = false}) async {
   await f.openFeature(f.t.moduleFamily, 'family');
   // gatefix: Family v3 (switch family_v3, default ON) has no tab bar — family
   // accounting is the "More" row fc3-more-ledger (same FamAcctSection). The
@@ -65,6 +65,14 @@ Future<void> _openFamAcct(RFlow f, String inner) async {
     await f.tap(row, settleSeconds: 3);
   } else {
     await f.tap(oldTab, settleSeconds: 3);
+  }
+  // gap-familycare (17 Nov): a user IN a family sees a "Family (shared) /
+  // Only mine" switch; the shared ledger has Goals instead of the personal
+  // "Family pool" tab, which lives under "Only mine" (as a user finds it).
+  final scope = find.byKey(const ValueKey('fcg-ledger-scope'));
+  if (mine && scope.evaluate().isNotEmpty) {
+    await f.tap(find.descendant(of: scope, matching: find.text(f.t.fcgLedgerMine)),
+        settleSeconds: 3);
   }
   await f.tap(_tab(f, inner), settleSeconds: 2);
 }
@@ -122,7 +130,7 @@ Future<int> _bizId(RFlow f) async {
 
 final List<_Form> _forms = [
   _Form('famacct_pool', 'Family', 'Family accounting: fund goal 15000 (Bangla digits)',
-      open: (f) => _openFamAcct(f, f.t.faTabPool),
+      open: (f) => _openFamAcct(f, f.t.faTabPool, mine: true),
       fill: (f) async {
         await f.tap(find.text(f.t.faPoolSetTarget));
         await f.tester.enterText(

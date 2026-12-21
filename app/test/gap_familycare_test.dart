@@ -405,6 +405,23 @@ void main() {
       expect(api.bodies.last, {'member': 'u3', 'amount_poisha': 50000});
     });
 
+    testWidgets('after an action the ledger reloads IN PLACE (stays on the same tab)', (t) async {
+      // reality SV_famacct_pool_save: a reload used to rebuild the tab bar at
+      // Expenses, hiding what the user had just saved.
+      final api = _Api();
+      await openGoals(t, api);
+      await t.tap(find.byKey(const ValueKey('fcg-goal-add-5')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Rafi').last);
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('fa-amount-field')), '500');
+      await t.tap(find.byKey(const ValueKey('fa-amount-save')));
+      await t.pumpAndSettle();
+      expect(api.posts, contains('/family/accounting/goals/5/contribute'));
+      expect(find.byKey(const ValueKey('fcg-goal-progress-5')), findsOneWidget,
+          reason: 'still on the Goals tab after the reload');
+    });
+
     testWidgets('close asks first', (t) async {
       final api = _Api();
       await openGoals(t, api);
