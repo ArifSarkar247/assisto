@@ -250,9 +250,10 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final aiCaptured = e['ai_captured'] == true;
     final note = (e['note'] ?? '').toString();
     final pn = '${e['payer_name'] ?? ''}';
-    final payerName = pn.isNotEmpty ? pn : _name(e['payer']);
+    // famledger: 'self' reads as "Myself" like the split rows below it
+    final payerName = pn.isNotEmpty && e['payer'] != 'self' ? pn : _name(e['payer']);
     // famledger: who WROTE it, when that is not the payer (shared ledger)
-    final addedBy = '${e['added_by_name'] ?? ''}';
+    final addedBy = e['added_by'] == 'self' ? _name('self') : '${e['added_by_name'] ?? ''}';
     final showAddedBy = _shared && addedBy.isNotEmpty && e['added_by'] != e['payer'];
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.md),

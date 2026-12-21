@@ -115,14 +115,18 @@ void registerFamLedgerFlows() {
     });
     await f.step('D (in nobody\'s family) cannot read or add', () async {
       final apiD = await f.net(() => f.h.backendAs(_phoneD, 'reality-harness-d'));
-      Future<int?> code(Future<Object?> Function() call) async {
-        try {
-          await f.net(call);
-          return 200;
-        } on ApiException catch (e) {
-          return e.status;
-        }
-      }
+      // run 50902006776: an error thrown INSIDE f.net (tester.runAsync) did
+      // not reach a try/catch around it (the server said 404, the flow read
+      // "200") — so the status is caught inside the async call itself.
+      Future<int?> code(Future<Object?> Function() call) async =>
+          f.net<int?>(() async {
+            try {
+              await call();
+              return 200;
+            } on ApiException catch (e) {
+              return e.status;
+            }
+          });
       final read = await code(() => apiD.getJson('/family/accounting/summary?family=$fid'));
       final rows = await code(() => apiD.getJson('/family/accounting/expenses?family=$fid'));
       final hist = await code(() => apiD.getJson('/family/accounting/history?family=$fid'));
