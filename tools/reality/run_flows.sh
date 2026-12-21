@@ -137,6 +137,7 @@ net_mode() {  # $1 = off|on
     timeout 10 adb shell svc data enable >/dev/null 2>&1 || true
     timeout 10 adb emu network speed full >/dev/null 2>&1 || true  # flag-cctv-e2e
     sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j REJECT --reject-with tcp-reset >/dev/null 2>&1 || true  # flag-cctv-e2e
+    sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j DROP >/dev/null 2>&1 || true  # home-slownet
     sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true  # cctv-preview: never leave 2G on
   fi
 }
@@ -159,7 +160,13 @@ net_mode() {  # $1 = off|on
         case "$cmd:$arg" in
           REALITY_NETSPEED:full) timeout 10 adb emu network speed full >/dev/null 2>&1 || true
                                  timeout 10 adb emu network delay none >/dev/null 2>&1 || true
+                                 for _ in 1 2 3; do sudo -n iptables -D INPUT -i lo -p tcp --dport 8700 -j DROP >/dev/null 2>&1 || break; done  # home-slownet
                                  sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true ;;
+          # home-slownet: a BLACK-HOLED network (weak cell, captive Wi-Fi):
+          # packets to the backend are silently dropped — no reset, so the
+          # emulator's NAT keeps the phone's connection open and no byte
+          # ever comes back. "full" removes it.
+          REALITY_NETSPEED:blackhole) sudo -n iptables -I INPUT -i lo -p tcp --dport 8700 -j DROP >> "$OUT/net.log" 2>&1 || echo "blackhole failed" >> "$OUT/net.log" ;;
           # block = the phone cannot reach the test backend at all. Done on
           # the RUNNER (the emulator's 10.0.2.2:8700 is the host's loopback
           # :8700): airplane mode and an in-device iptables (no su on this
@@ -175,10 +182,12 @@ net_mode() {  # $1 = off|on
           # 2g = 64 kbit/s down, 300 ms each way (a busy 2G / weak EDGE cell).
           REALITY_NETSPEED:*)    timeout 10 adb emu network speed "$arg" >/dev/null 2>&1 || true
                                  timeout 10 adb emu network delay gprs >/dev/null 2>&1 || true
-                                 case "$arg" in edge) rate=200kbit ;; *) rate=64kbit ;; esac
+                                 case "$arg" in edge) rate=200kbit ;; flaky) rate=200kbit ;; *) rate=64kbit ;; esac
+                                 # home-slownet: flaky = a weak cell (jitter + 10 % packets lost)
+                                 case "$arg" in flaky) extra="delay 300ms 100ms loss 10%" ;; *) extra="delay 300ms" ;; esac
                                  sudo -n tc qdisc del dev lo root >/dev/null 2>&1 || true
                                  { sudo -n tc qdisc add dev lo root handle 1: prio bands 3 &&
-                                   sudo -n tc qdisc add dev lo parent 1:3 handle 30: netem delay 300ms rate "$rate" &&
+                                   sudo -n tc qdisc add dev lo parent 1:3 handle 30: netem $extra rate "$rate" &&
                                    sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip sport 8700 0xffff flowid 1:3 &&
                                    sudo -n tc filter add dev lo protocol ip parent 1:0 prio 1 u32 match ip dport 8700 0xffff flowid 1:3 ; } >> "$OUT/net.log" 2>&1 \
                                    || echo "tc netem failed" >> "$OUT/net.log" ;;

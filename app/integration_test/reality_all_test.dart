@@ -61,6 +61,7 @@ import 'flows/ai_reply_flow.dart'; // ai-reply-core
 import 'flows/ledger_proof_flow.dart'; // proof-ledger
 import 'flows/nearby_city_flow.dart'; // gap-nearby
 import 'flows/homefeed_flow.dart'; // homefeed
+import 'flows/home_slownet_flow.dart'; // home-slownet
 import 'flows/safe_plans_flow.dart'; // e2e-49-31 (row 49)
 import 'flows/quran_proof_flow.dart'; // e2e-49-31 (row 31)
 import 'flows/agent_core_flow.dart'; // e2e-16-20 (row 16)
@@ -127,6 +128,9 @@ void main() {
   if (on('sweep')) registerSweepFlow();
   // homefeed: Today facts (dated, outage honest, offline copy < 1 s) — opt-in group 'homefeed'
   if (only.split(',').contains('homefeed')) registerHomefeedFlows();
+  // home-slownet: Home on 2G / packet loss / black-holed / no network (row 5)
+  // -> opt-in (e2e.yml start+homenet: the host shapes the network)
+  if (only.split(',').contains('homenet')) registerHomeSlownetFlows();
   // circle-extras / e2e-48-50: channels, view-once, linked phones, key restore
   // (rows 48 + 50) -> opt-in (reality.yml 'cx' / e2e.yml start+chanlink)
   if (only.split(',').contains('cx') || only.split(',').contains('chanlink')) {
