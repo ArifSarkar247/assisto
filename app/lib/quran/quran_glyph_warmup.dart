@@ -22,6 +22,7 @@ import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, visibleForTest
 import 'package:flutter/painting.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../theme.dart' show AType;
 import 'ayah_view_screen.dart' show kQvArabicFont;
 import 'quran_store.dart';
 
@@ -88,7 +89,9 @@ class QuranGlyphWarmup {
     final texts = pieces(d);
     // reader verses, then the sura header (_SuraHeader: 30)
     for (final size in {readerSize, 30.0}) {
-      final style = TextStyle(fontFamily: kQvArabicFont, fontSize: size, height: 1.9);
+      // the reader's font, size and line height (glyph images depend on
+      // font + size; spacing only moves them)
+      final style = AType.bodyLarge.copyWith(fontFamily: kQvArabicFont, fontSize: size, height: 1.9);
       for (final s in texts) {
         // between frames only: a piece never delays a frame the user sees
         await SchedulerBinding.instance.scheduleTask(() {}, Priority.idle);
