@@ -117,6 +117,14 @@ abstract class GroupSignaling {
   void setFast(bool on);
 }
 
+/// OPTIONAL hint a [GroupSignaling] may take (the app's [ApiGroupSignaling]
+/// does; test fakes need not): the phone's network is back / changed — poll
+/// the real-time queue NOW instead of waiting out an error backoff (8-15 s
+/// after an outage), so the re-negotiation offers/answers are not late.
+abstract class GroupNetworkHints {
+  void networkChanged(String kind);
+}
+
 /// A refusal from the server: [code] full | unavailable | not_found |
 /// call_ended | upgrade_required | no_people | network; [message] is the
 /// server's own words in the user's language (may be empty).
@@ -940,10 +948,31 @@ class GroupCallController extends ChangeNotifier {
 
   String? _netKind;
 
+  /// The phone lost its network mid-call (no Wi-Fi, no data).
+  bool _netLost = false;
+
   void _onNetwork(String kind) {
-    if (kind == 'lost') return;
-    final changed = _netKind != null && _netKind != kind;
+    if (kind == 'lost') {
+      // gcall-net (21 Dec): remember the outage. Offers / 'fail' events sent
+      // while offline are lost, so the legs must be re-negotiated when ANY
+      // network comes back — also the SAME kind (Wi-Fi off -> Wi-Fi on), which
+      // before this was "no change" and left the legs dead.
+      _netLost = true;
+      log.add('net lost');
+      return;
+    }
+    final back = _netLost;
+    _netLost = false;
+    final changed = back || (_netKind != null && _netKind != kind);
     _netKind = kind;
+    final Object s = signaling;
+    if (s is GroupNetworkHints) {
+      try {
+        s.networkChanged(kind);
+      } catch (e) {
+        callLog('group_call#20', e);
+      }
+    }
     final mobile = kind == 'cellular';
     if (mobile != onMobileData) {
       onMobileData = mobile;
@@ -959,6 +988,9 @@ class GroupCallController extends ChangeNotifier {
     // instead of a 10-30 s silent freeze until ICE gives up.
     if (changed && isLive) {
       for (final leg in _legs.values.toList()) {
+        // a fresh network = a fresh budget: restarts spent while offline
+        // (every attempt failed to even leave the phone) do not count
+        if (back) leg.restarts = 0;
         _renegotiate(leg);
       }
     }

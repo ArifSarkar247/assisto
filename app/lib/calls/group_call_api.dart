@@ -82,7 +82,7 @@ class GroupCallApi {
   }
 }
 
-class ApiGroupSignaling implements GroupSignaling {
+class ApiGroupSignaling implements GroupSignaling, GroupNetworkHints {
   ApiGroupSignaling(this.calls, this.transport);
   final GroupCallApi calls;
   final PollRealtimeTransport transport;
@@ -134,6 +134,11 @@ class ApiGroupSignaling implements GroupSignaling {
     } catch (_) {
       return const [];
     }
+  }
+
+  @override
+  void networkChanged(String kind) {
+    unawaited(transport.networkChanged());
   }
 
   bool _fast = false;

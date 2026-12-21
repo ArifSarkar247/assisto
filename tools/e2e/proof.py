@@ -102,7 +102,7 @@ BOARD = {
     "mm5_offline_bn200": [24],
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
-    "gc3_three_way": [3, 2], "18wg_core": [3, 2],
+    "gc3_three_way": [3, 2], "18wg_core": [3, 2], "gc3_netdrop": [3, 2],
     # e2e-48-50: channels + view-once (row 48), linked phones + key backup
     # restore (row 50) (e2e.yml group=start+chanlink)
     "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],

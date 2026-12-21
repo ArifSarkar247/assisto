@@ -35,6 +35,17 @@ class Hub {
   final Set<int> blocked = {};
   final Set<int> frozenVideo = {}; // camera 'on' but no new frames
   final Set<int> lossyFrom = {}; // audio FROM these people loses 16 %
+  /// gcall-net: phones with NO network — what they send fails, what is sent
+  /// to them waits in the server queue until [goOnline].
+  final Set<int> offline = {};
+  final Map<int, List<Map<String, dynamic>>> held = {};
+
+  void goOnline(int uid) {
+    offline.remove(uid);
+    for (final e in held.remove(uid) ?? const <Map<String, dynamic>>[]) {
+      streams[uid]?.add(e);
+    }
+  }
   String? joinError;
 
   StreamController<Map<String, dynamic>> streamOf(int uid) =>
@@ -43,6 +54,10 @@ class Hub {
   void emit(int uid, String topic, Map<String, dynamic> payload) {
     final e = {'seq': ++seq, 'topic': topic, 'payload': payload};
     (sent[uid] ??= []).add(e);
+    if (offline.contains(uid)) {
+      (held[uid] ??= []).add(e);
+      return;
+    }
     streams[uid]?.add(e);
   }
 
@@ -315,11 +330,19 @@ class FakeGroupMedia implements GroupMedia {
   }
 }
 
-class FakeGroupSignaling implements GroupSignaling {
+class FakeGroupSignaling implements GroupSignaling, GroupNetworkHints {
   FakeGroupSignaling(this.hub, this.uid);
   final Hub hub;
   final int uid;
   final List<String> events_ = [];
+  final List<String> netHints = [];
+
+  void _online() {
+    if (hub.offline.contains(uid)) throw StateError('offline');
+  }
+
+  @override
+  void networkChanged(String kind) => netHints.add(kind);
 
   @override
   Future<Map<String, dynamic>> snapshot(int roomId) async => hub.snap(uid);
@@ -356,11 +379,14 @@ class FakeGroupSignaling implements GroupSignaling {
   }
 
   @override
-  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async =>
-      hub.signal(uid, legId, kind, data);
+  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
+    _online();
+    hub.signal(uid, legId, kind, data);
+  }
 
   @override
   Future<void> event(int legId, String event, {bool? relayed}) async {
+    _online();
     events_.add('$legId:$event');
     hub.serverEvents.add('$uid:$legId:$event');
     if (event == 'fail') {

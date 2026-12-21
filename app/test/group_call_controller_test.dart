@@ -332,6 +332,57 @@ void main() {
       await net.close();
     });
 
+    test('network DROP (no Wi-Fi, no data) then back on the SAME Wi-Fi: '
+        'every leg re-negotiates, the real-time poll is nudged', () async {
+      // gcall-net 21 Dec: the outage spent every restart (nothing could
+      // leave the phone) and Wi-Fi -> Wi-Fi was "no change" -> dead legs.
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      expect(a.legIds.every(a.legConnected), isTrue);
+      hub.offline.add(1);
+      net.add('lost');
+      await settle();
+      expect(a.log, contains('net lost'));
+      for (final l in a.legIds) {
+        for (var i = 0; i < 4; i++) {
+          hub.medias[1]!.link(l, MediaLinkState.failed);
+          await settle();
+        }
+        expect(a.legConnected(l), isFalse);
+      }
+      final gens = {
+        for (final l in a.legIds)
+          l: a.log.where((x) => x.startsWith('offer $l ')).length
+      };
+      hub.goOnline(1);
+      net.add('wifi'); // the same Wi-Fi comes back
+      await settle();
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue,
+            reason: '${p.myId}: ${p.log.join('\n')}');
+      }
+      for (final l in a.legIds) {
+        expect(a.log.where((x) => x.startsWith('offer $l ')).length,
+            greaterThan(gens[l]!), reason: a.log.join('\n'));
+      }
+      expect((a.signaling as FakeGroupSignaling).netHints, contains('wifi'));
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
     test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
         '"failed")', () async {
       final (hub, a, b, c) = await threeInCall();

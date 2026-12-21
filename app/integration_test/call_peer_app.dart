@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:assisto/api.dart';
 import 'package:assisto/calls/api_call_signaling.dart';
 import 'package:assisto/calls/call_controller.dart';
+import 'package:assisto/calls/call_native.dart'; // gcall-net: network events like the app
 import 'package:assisto/calls/call_video_profile.dart'; // calls-quality
 import 'package:assisto/calls/group_call_api.dart'; // group-calls
 import 'package:assisto/calls/group_call_controller.dart'; // group-calls
@@ -330,6 +331,8 @@ class Peer extends ChangeNotifier {
         final g = group = GroupCallController(
           media: GroupMeshMedia(cameraBlocked: blocked),
           signaling: ApiGroupSignaling(GroupCallApi(api), rt),
+          // gcall-net: the phone's network events, exactly as GroupCallScreen
+          networkEvents: CallNative.networkChanges(),
           roomId: room,
           myId: 0,
           video: video,
@@ -357,6 +360,8 @@ class Peer extends ChangeNotifier {
               {'user_id': t.userId, 'state': t.state, 'muted': t.muted,
                 'camera': t.camera, 'is_me': t.isMe, 'weak': t.weak}
           ],
+          // gcall-net: B's own controller log (net lost / re-offers) as evidence
+          'log': g.log.length > 40 ? g.log.sublist(g.log.length - 40) : g.log,
         };
       }
       case 'groupStats': { // per leg: what B RECEIVES from each person + evidence
@@ -415,6 +420,8 @@ class Peer extends ChangeNotifier {
         final g = group = GroupCallController(
           media: GroupMeshMedia(cameraBlocked: blocked),
           signaling: ApiGroupSignaling(GroupCallApi(api), rt),
+          // gcall-net: the phone's network events, exactly as GroupCallScreen
+          networkEvents: CallNative.networkChanges(),
           roomId: room,
           myId: 0,
           video: a['video'] == true,
