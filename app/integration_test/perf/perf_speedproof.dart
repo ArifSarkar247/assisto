@@ -60,6 +60,27 @@ Future<void> _twice(PerfFlowCtx p, String label, Future<void> Function(String l)
   }
 }
 
+/// Waits (max 3 s) until [target] can be tapped and has kept the same
+/// on-screen rect for 3 polls in a row (late-loading content above it
+/// can shift it); scrolls it back into view if it was pushed away.
+Future<void> _settledOnScreen(RFlow f, Finder target) async {
+  Rect? last;
+  var same = 0;
+  for (var i = 0; i < 30 && same < 3; i++) {
+    await f.tester.pump(const Duration(milliseconds: 100));
+    final hit = target.hitTestable();
+    if (hit.evaluate().isEmpty) {
+      same = 0;
+      last = null;
+      if (target.evaluate().isNotEmpty) await f.tester.ensureVisible(target);
+      continue;
+    }
+    final r = f.tester.getRect(hit.first);
+    same = r == last ? same + 1 : 0;
+    last = r;
+  }
+}
+
 /// A route the home / drawer opens (ChatNav), cold + warm.
 Future<void> _route(PerfFlowCtx p, String label, String route, {Finder? ready}) =>
     _twice(p, label, (l) => p.openRoute(l, route, ready: ready));
@@ -140,8 +161,13 @@ void registerSpeedproofFlows() {
       final ask = find.byKey(const ValueKey('hv2_ask'));
       await f.tester.ensureVisible(ask);
       await f.pumpFor(const Duration(milliseconds: 400));
+      // run 50696818645: the home's suggestion cards landed (2x
+      // /discover/track) right after ensureVisible and moved the Ask card —
+      // the tap hit nothing and the open "timed out". A person taps what is
+      // on screen, so the timer starts once the card stopped moving.
+      await _settledOnScreen(f, ask);
       await p.openTimed(l, () async {
-        await f.tester.tap(ask, warnIfMissed: false);
+        await f.tester.tap(ask.hitTestable().first, warnIfMissed: false);
       }, ready: find.text(f.t.inputHint));
     });
     // still on the chat (warm open): two questions = first answer cold / warm

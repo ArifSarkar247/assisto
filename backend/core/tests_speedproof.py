@@ -149,11 +149,70 @@ class SpeedGuardTests(SimpleTestCase):
         self.assertEqual(got["circle_list_cold"], 420)
         self.assertIsNone(got["chat_open_cold"])
 
+    def test_baseline_is_the_median_of_every_run_and_pass(self):
+        g = _guard()
+        run1 = {"flows": [{"id": "s08_plans", "opens": {
+            "credits_warm": {"ready_ms": 517, "timed_out": False, "samples": [534, 336, 517]},
+            "plans_cold": {"ready_ms": None, "timed_out": True}}}],
+            "route_cold": {"summary": {"plans": {"frame_ms_median": 16}}}}
+        run2 = {"flows": [{"id": "s08_plans", "opens": {
+            "credits_warm": {"ready_ms": 380, "timed_out": False},
+            "plans_cold": {"ready_ms": 341, "timed_out": False}}}]}
+        b = g.baseline_from([run1, run2], ["1", "2"])
+        self.assertEqual(b["screens"]["credits_warm"], 450)   # median(336,380,517,534)=448.5 -> 450
+        self.assertEqual(b["screens"]["plans_cold"], 350)     # the timeout is not a sample
+        self.assertEqual(b["screens"]["proc_plans"], 20)
+        self.assertEqual(b["samples_per_screen"]["credits_warm"], 4)
+        self.assertEqual(b["run_id"], "1,2")
+
     def test_committed_baseline_is_valid(self):
         b = json.loads((ROOT / "tools/speedproof/baseline.json").read_text())
         self.assertEqual(b["slack_pct"], 20)
         self.assertTrue(b["screens"])
         self.assertTrue(all(isinstance(v, int) and v > 0 for v in b["screens"].values()))
+
+
+def _collect():
+    spec = importlib.util.spec_from_file_location("p2_collect", ROOT / "tools/perf2gb/collect.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class RepeatPassMedianTests(SimpleTestCase):
+    """run_perf.sh PERF_REPEATS: every timed screen is the MEDIAN of its
+    passes (one emulator hiccup is not a regression; a screen that hangs in
+    most passes still fails the guard)."""
+
+    def _write(self, d, name, vals):
+        opens = {k: ({"ready_ms": v, "timed_out": False} if v is not None
+                     else {"ready_ms": None, "timed_out": True}) for k, v in vals.items()}
+        (d / "device" / name).write_text(json.dumps({"flows": [{"id": "s11_cctv", "opens": opens}]}))
+
+    def test_median_and_timeouts(self):
+        c = _collect()
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "device").mkdir()
+            self._write(d, "perf.json", {"a": 510, "b": None, "c": 300, "d": 400})
+            self._write(d, "perf_pass2.json", {"a": 336, "b": None, "c": None})
+            self._write(d, "perf_pass3.json", {"a": 340, "b": 335, "c": 320})
+            f = {x["id"]: x for x in c.parse_flows(d)}["s11_cctv"]["opens"]
+        self.assertEqual((f["a"]["ready_ms"], f["a"]["samples"]), (340, [510, 336, 340]))
+        self.assertTrue(f["b"]["timed_out"])          # 2 of 3 passes timed out
+        self.assertIsNone(f["b"]["ready_ms"])
+        self.assertEqual(f["c"]["ready_ms"], 320)     # 1 timeout = the slowest sample
+        self.assertEqual(f["d"]["ready_ms"], 400)     # not repeated: as measured
+        self.assertNotIn("samples", f["d"])
+
+    def test_no_repeat_files_leave_the_single_pass_alone(self):
+        c = _collect()
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "device").mkdir()
+            self._write(d, "perf.json", {"a": 510})
+            f = c.parse_flows(d)[0]["opens"]["a"]
+        self.assertEqual(f, {"ready_ms": 510, "timed_out": False})
 
 
 # ---------------------------------------------------------------- chat seen

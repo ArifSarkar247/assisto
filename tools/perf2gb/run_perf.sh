@@ -172,6 +172,40 @@ while :; do
 done
 T=120 A pull "$DEV/perf.json" "$OUT/device/perf.json" >/dev/null 2>&1 || true
 T=60 A pull "$DEV/results.json" "$OUT/device/results.json" >/dev/null 2>&1 || true
+# speedproof: ONE open per screen per night was emulator jitter, not speed
+# (11 nights to 21 Dec: the same screen swung 330 -> 510 -> 335 ms with no
+# code change; a different screen "regressed" each night). The flows run
+# PERF_REPEATS times in all (same app data, app restarted each pass) and
+# collect.py takes each screen's MEDIAN; a timeout counts as the slowest
+# sample, so a screen that hangs in most passes still fails the guard.
+REPEATS="${PERF_REPEATS:-1}"
+pass=2
+while [ "$pass" -le "$REPEATS" ] && grep -q "PERF_ALL_DONE" "$LOG"; do
+  [ "$(date +%s)" -ge "$deadline" ] && { say "repeat passes: out of time before pass $pass"; break; }
+  say "perf flows: repeat pass $pass/$REPEATS"
+  # p02 = the same two screens p02b measures (p02b's numbers are the ones used)
+  echo "${PERF_REPEAT_SKIP:-p02_circle_chat}" | tr ' ,' '\n\n' > "$OUT/skip_ids.txt"
+  T=10 A shell "mkdir -p $DEV && rm -f $DEV/perf.json" >/dev/null 2>&1 || true
+  T=10 A push "$OUT/skip_ids.txt" "$DEV/skip_ids.txt" >/dev/null 2>&1 || true
+  n0=$(grep -c "PERF_ALL_DONE" "$LOG")
+  T=20 A shell am force-stop "$PKG" >/dev/null 2>&1 || true
+  T=20 A shell am start -n "$(launcher)" >/dev/null 2>&1 || true
+  missing=0
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    [ "$(grep -c "PERF_ALL_DONE" "$LOG")" -gt "$n0" ] && break
+    if [ -z "$(app_pid)" ]; then missing=$((missing + 1)); else missing=0; fi
+    [ "$missing" -ge 4 ] && break
+    sleep 5
+  done
+  T=120 A pull "$DEV/perf.json" "$OUT/device/perf_pass$pass.json" >/dev/null 2>&1 || true
+  if [ "$(grep -c "PERF_ALL_DONE" "$LOG")" -le "$n0" ]; then
+    say "repeat pass $pass did not finish (app gone or out of time)"
+    echo "REPEAT_PASS_INCOMPLETE pass=$pass at=$(date +%s%3N)" >> "$OUT/deaths.txt"
+    break
+  fi
+  pass=$((pass + 1))
+done
+T=10 A shell "rm -f $DEV/skip_ids.txt" >/dev/null 2>&1 || true
 kill "$SAMPLER" 2>/dev/null || true
 T=30 A shell dumpsys activity exit-info "$PKG" > "$OUT/exit_info_after_flows.txt" 2>&1 || true
 
@@ -205,7 +239,10 @@ T=30 A shell dumpsys activity exit-info "$PKG" > "$OUT/exit_info.txt" 2>&1 || tr
 T=60 A logcat -d -b events -t 20000 > "$OUT/events_logcat.txt" 2>/dev/null || true
 grep -E "FATAL|AndroidRuntime|has died|ANR in|lowmemorykiller|lmkd" "$LOG" | tail -60 > "$OUT/problems.txt" || true
 say "done"
-pkill -f "tail -n +1 -F $LOG" 2>/dev/null || true
+# "[+]": a bare "+" is a regex quantifier for pkill, so "tail -n +1" never
+# matched and the tail|grep|while watchers held the step's stdout open until
+# their own timeout (~29 idle minutes per run before 21 Dec)
+pkill -f "tail -n [+]1 -F $LOG" 2>/dev/null || true
 pkill -f "adb logcat -v epoch" 2>/dev/null || true
 jobs -p | xargs -r kill 2>/dev/null || true
 timeout 20 adb emu kill >/dev/null 2>&1 || true

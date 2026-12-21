@@ -185,10 +185,15 @@ jobs:
           # plugins pinned below SDK 36 (in_app_review, geocoding_android)
           python3 "$GITHUB_WORKSPACE/tools/ci/raise_plugin_compile_sdk.py" 36
           D="--dart-define=REALITY_API_BASE=http://10.0.2.2:8700 --dart-define=ASSISTO_PERF=true"
-          timeout 2400 flutter build apk --profile --target-platform=android-x64 \
-            --target=integration_test/perf_all_test.dart $D --dart-define=PERF_ONLY="$PERF_ONLY"
+          # one retry: run 50413567857 (18 Dec) lost the whole night to a
+          # transient "Could not find org.jetbrains.kotlin:kotlin-stdlib" from
+          # the Gradle plugin portal; a real compile error fails twice
+          build() { timeout "$1" flutter build apk --profile --target-platform=android-x64 "${@:2}" \
+            || { echo "::warning::profile build failed once — retrying (network/repo flake?)"; sleep 30; \
+                 timeout "$1" flutter build apk --profile --target-platform=android-x64 "${@:2}"; }; }
+          build 2400 --target=integration_test/perf_all_test.dart $D --dart-define=PERF_ONLY="$PERF_ONLY"
           mv build/app/outputs/flutter-apk/app-profile.apk "$RUNNER_TEMP/perf_test.apk"
-          timeout 1800 flutter build apk --profile --target-platform=android-x64 $D
+          build 1800 $D
           mv build/app/outputs/flutter-apk/app-profile.apk "$RUNNER_TEMP/perf_app.apk"
           # speedproof: the two APKs came out with DIFFERENT signatures (run
           # 44002942576: INSTALL_FAILED_UPDATE_INCOMPATIBLE -> clean install ->
@@ -251,7 +256,9 @@ jobs:
         env:
           PERF_TOTAL_SECONDS: "3000"
           # speedproof: process-cold opens of each top feature's screen
-          PERF_COLD_ROUTES: ${{ (contains(github.ref, 'ci/speedproof') || github.event_name == 'schedule') && 'circle journey emergency family notifications plans khata watchman shop_box quran city ai_chat daily_today' || '' }}
+          PERF_COLD_ROUTES: ${{ (contains(github.ref, 'ci/speedproof') || github.event_name == 'schedule' || github.event.inputs.only == 'p02,s') && 'circle journey emergency family notifications plans khata watchman shop_box quran city ai_chat daily_today' || '' }}
+          # speedproof: the timed screens 3x (median per screen; tools/perf2gb/run_perf.sh)
+          PERF_REPEATS: ${{ (matrix.profile == '2gb' && (contains(github.ref, 'ci/speedproof') || github.event_name == 'schedule' || github.event.inputs.only == 'p02,s')) && '3' || '1' }}
         with:
           api-level: 33
           arch: x86_64
@@ -287,7 +294,7 @@ jobs:
           echo "PERF2GB_JSON_BEGIN ${{ matrix.profile }}"
           gzip -9c "$PERF_OUT/perf2gb.json" | base64 -w 2000 || true
           echo "PERF2GB_JSON_END ${{ matrix.profile }}"
-      - name: Speed guard (any screen > 20% slower than tools/speedproof/baseline.json fails)
+      - name: Speed guard (any screen's median > 20% slower than tools/speedproof/baseline.json fails)
         if: always() && matrix.profile == '2gb' && (contains(github.ref, 'ci/speedproof') || github.event_name == 'schedule' || github.event.inputs.only == 'p02,s')
         run: python3 tools/speedproof/guard.py "$PERF_OUT/perf2gb.json" tools/speedproof/baseline.json
       - name: Stop Django
