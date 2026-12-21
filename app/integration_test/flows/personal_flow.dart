@@ -125,7 +125,11 @@ void registerPersonalFlows() {
     });
     await f.step('add a 3000 taka transport budget', () async {
       await f.tap(find.byType(FloatingActionButton).hitTestable());
-      await f.enter(cat, label: f.t.budgetFieldCategory);
+      // The sheet labels this field "Category" only while the user has no
+      // expense categories yet; with some it shows them as chips and the
+      // field becomes "Or type another category" (budget_sheets.dart), so
+      // the label depends on earlier flows. Type into the field itself.
+      await f.enter(cat, field: find.byKey(const ValueKey('rhb_cat_custom')));
       await f.enter('3000', label: f.t.budgetFieldLimit);
       await f.shot('budget-form');
       await f.tapSave();

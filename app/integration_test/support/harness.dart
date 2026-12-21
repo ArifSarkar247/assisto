@@ -535,15 +535,17 @@ class RFlow {
 
   /// Type into the TextField whose label/hint is [label] (or the [index]th
   /// TextField when label is null).
-  Future<void> enter(String text, {String? label, int index = 0}) async {
+  Future<void> enter(String text, {String? label, int index = 0, Finder? field}) async {
     Finder f;
-    if (label != null) {
+    if (field != null) {
+      f = field;
+    } else if (label != null) {
       f = find.ancestor(of: find.text(label), matching: find.byType(TextField));
       if (f.evaluate().isEmpty) f = find.widgetWithText(TextField, label);
     } else {
       f = find.byType(TextField).at(index);
     }
-    await waitFor(f, what: 'text field "${label ?? '#$index'}"');
+    await waitFor(f, what: 'text field "${label ?? (field != null ? field.toString() : '#$index')}"');
     await tester.ensureVisible(f.first);
     await tester.tap(f.first, warnIfMissed: false);
     await tester.pump();
