@@ -1,0 +1,1457 @@
+// mockups (owner rule: a new screen needs a mockup image + the owner's "yes"
+// BEFORE it is built). These are DESIGN MOCKUPS of not-yet-built screens,
+// drawn with the app's real theme (AssistoTheme, DsTokens, DS V2 widgets,
+// bundled Inter + Noto Sans Bengali). Nothing here is wired to app code and
+// nothing is added under lib/.
+//
+// In CI this file only renders every mockup (a layout overflow fails the
+// test, so a mockup can never show clipped text). PNGs are written only when
+// ASSISTO_MOCKUP_DIR is set:
+//   ASSISTO_MOCKUP_DIR=../owner_actions/mockups flutter test test/mockups/mockups_test.dart
+// Files: <nn>_<feature>_<state>_<bn|en>[_dark].png at 360x800 (2x pixels).
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:assisto/ds/ds.dart';
+import 'package:assisto/theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../app_fonts.dart';
+
+final _outDir = Platform.environment['ASSISTO_MOCKUP_DIR'];
+
+/// One mockup: [id] like `01_train_points`, built for bn / en.
+class Mock {
+  const Mock(this.id, this.build);
+  final String id;
+  final Widget Function(BuildContext c, bool bn) build;
+}
+
+// ---------------------------------------------------------------- helpers
+
+String s(bool bn, String b, String e) => bn ? b : e;
+
+Widget _page(BuildContext c, bool bn,
+    {required String title,
+    required List<Widget> children,
+    Widget? bottom,
+    List<Widget>? actions}) {
+  final t = DsTokens.of(c);
+  return Scaffold(
+    backgroundColor: t.bg,
+    appBar: AppBar(
+      backgroundColor: t.bg,
+      leading: BackButton(onPressed: () {}),
+      title: Text(title),
+      actions: actions,
+    ),
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.xs, Gap.lg, Gap.xl),
+      children: children,
+    ),
+    bottomNavigationBar: bottom == null
+        ? null
+        : Container(
+            color: t.bg,
+            padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.md),
+            child: bottom,
+          ),
+  );
+}
+
+Widget _gap([double h = Gap.md]) => SizedBox(height: h);
+
+/// A soft notice box (info / success / warning / danger).
+Widget _note(BuildContext c, IconData icon, String text,
+    {String tone = 'info'}) {
+  final t = DsTokens.of(c);
+  final tk = Theme.of(c).extension<AssistoTokens>();
+  final (Color bg, Color ink) = switch (tone) {
+    'ok' => (t.successBg, t.successInk),
+    'warn' => (
+        tk?.warningContainer ?? t.cardAlt,
+        tk?.onWarningContainer ?? t.text
+      ),
+    'danger' => (t.dangerBg, t.dangerInk),
+    _ => (t.primarySoft, t.text),
+  };
+  return Container(
+    padding: const EdgeInsets.all(Gap.md),
+    decoration: BoxDecoration(
+        color: bg, borderRadius: BorderRadius.circular(DsRadius.card)),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(icon, size: 20, color: ink),
+      const SizedBox(width: Gap.sm),
+      Expanded(
+          child: Text(text,
+              style: Theme.of(c).textTheme.bodyMedium?.copyWith(color: ink))),
+    ]),
+  );
+}
+
+Widget _title(BuildContext c, String text) => Text(text,
+    style: Theme.of(c)
+        .textTheme
+        .titleMedium
+        ?.copyWith(color: DsTokens.of(c).text, fontWeight: FontWeight.w700));
+
+Widget _body(BuildContext c, String text, {bool muted = false, bool small = false}) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  return Text(text,
+      style: (small ? tx.bodySmall : tx.bodyMedium)
+          ?.copyWith(color: muted ? t.muted : t.text));
+}
+
+Widget _pill(BuildContext c, String text, {String tone = 'info', IconData? icon}) {
+  final t = DsTokens.of(c);
+  final (Color bg, Color ink) = switch (tone) {
+    'ok' => (t.successBg, t.successInk),
+    'danger' => (t.dangerBg, t.dangerInk),
+    'muted' => (t.cardAlt, t.muted),
+    'warn' => (
+        Theme.of(c).extension<AssistoTokens>()?.warningContainer ?? t.cardAlt,
+        Brand.warnInk(c)
+      ),
+    _ => (t.primarySoft, t.primaryInk),
+  };
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: Gap.sm + 2, vertical: 3),
+    decoration: BoxDecoration(
+        color: bg, borderRadius: BorderRadius.circular(DsRadius.chip)),
+    child: Row(mainAxisSize: MainAxisSize.min, children: [
+      if (icon != null) ...[Icon(icon, size: 14, color: ink), const SizedBox(width: 4)],
+      Text(text,
+          style: Theme.of(c)
+              .textTheme
+              .labelMedium
+              ?.copyWith(color: ink, fontWeight: FontWeight.w600)),
+    ]),
+  );
+}
+
+/// Icon bubble used as a row leading.
+Widget _bubble(BuildContext c, IconData icon, {Color? color, double size = 40}) {
+  final t = DsTokens.of(c);
+  final col = color ?? t.primary;
+  return Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+        color: col.withValues(alpha: t.isDark ? 0.22 : 0.12),
+        borderRadius: BorderRadius.circular(DsRadius.small + 2)),
+    child: Icon(icon, size: size * 0.55, color: t.isDark ? Color.lerp(col, Colors.white, 0.35) : col),
+  );
+}
+
+/// A card holding rows separated by thin dividers.
+Widget _group(BuildContext c, List<Widget> rows) {
+  final t = DsTokens.of(c);
+  return DsCard(
+    padding: const EdgeInsets.symmetric(vertical: Gap.xs),
+    child: Column(children: [
+      for (var i = 0; i < rows.length; i++) ...[
+        if (i > 0) Divider(height: 1, indent: Gap.lg, endIndent: Gap.lg, color: t.border),
+        rows[i],
+      ]
+    ]),
+  );
+}
+
+Widget _row(BuildContext c, String title,
+        {String? sub, Widget? leading, Widget? trailing}) =>
+    DsListRow(title: title, subtitle: sub, leading: leading, trailing: trailing);
+
+Widget _toggleRow(BuildContext c, String title, String sub, bool on) => DsListRow(
+    title: title,
+    subtitle: sub,
+    trailing: Switch(value: on, onChanged: (_) {}));
+
+Widget _field(BuildContext c, String label, String value, {bool obscure = false, IconData? icon}) =>
+    Padding(
+      padding: const EdgeInsets.only(bottom: Gap.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label,
+            style: Theme.of(c).textTheme.labelLarge?.copyWith(
+                color: DsTokens.of(c).text, fontWeight: FontWeight.w600)),
+        const SizedBox(height: Gap.xs),
+        TextField(
+          controller: TextEditingController(text: value),
+          obscureText: obscure,
+          readOnly: true,
+          minLines: 1,
+          maxLines: obscure ? 1 : 3,
+          decoration: InputDecoration(prefixIcon: icon == null ? null : Icon(icon)),
+        ),
+      ]),
+    );
+
+/// A stat block: big number + label.
+Widget _stat(BuildContext c, String n, String label, {Color? color}) {
+  final t = DsTokens.of(c);
+  return Expanded(
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(n,
+          style: Theme.of(c).textTheme.titleLarge?.copyWith(
+              color: color ?? t.text, fontWeight: FontWeight.w700)),
+      Text(label, style: Theme.of(c).textTheme.bodySmall?.copyWith(color: t.muted)),
+    ]),
+  );
+}
+
+// ---------------------------------------------------------------- 01 train
+
+Widget trainPoints(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  return _page(c, bn,
+      title: s(bn, 'আমার যাত্রী-পয়েন্ট', 'My rider points'),
+      children: [
+        DsHeroCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              _bubble(c, Icons.stars_rounded, color: Brand.warning, size: 44),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(s(bn, '১৮৫ পয়েন্ট', '185 points'),
+                      style: tx.headlineSmall?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+                  Text(s(bn, 'এই মাসে ৬০ পয়েন্ট বেড়েছে', '+60 this month'),
+                      style: tx.bodyMedium?.copyWith(color: t.muted)),
+                ]),
+              ),
+            ]),
+            _gap(),
+            _body(c, s(bn, 'আপনার দেওয়া সত্যি খবরে অন্য যাত্রীরা ট্রেন কোথায় দেখতে পান। ধন্যবাদ!',
+                'Your true updates help other riders see where the train is. Thank you!')),
+            _gap(),
+            _body(c, s(bn, '১০০ পয়েন্ট = ১০ AI ক্রেডিট', '100 points = 10 AI credits'), muted: true),
+            _gap(Gap.sm),
+            DsButton(
+                label: s(bn, 'ক্রেডিটে বদলান', 'Redeem for credits'),
+                icon: Icons.redeem_rounded,
+                expand: true,
+                onPressed: () {}),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'কীভাবে পেলেন', 'How you earned them')),
+        _group(c, [
+          _row(c, s(bn, 'রংপুর এক্সপ্রেস ৭৭১ — লাইভ শেয়ার', 'Rangpur Express 771 — live share'),
+              sub: s(bn, '১৯ ডিসেম্বর · ৩ ঘণ্টা ১০ মিনিট', '19 Dec · 3 h 10 min'),
+              leading: _bubble(c, Icons.train_rounded),
+              trailing: _pill(c, s(bn, '+৪০', '+40'), tone: 'ok')),
+          _row(c, s(bn, 'স্টেশনে চেক-ইন (আরেকজন মিলেছেন)', 'Station check-in (confirmed)'),
+              sub: s(bn, 'বগুড়া · ১৯ ডিসেম্বর', 'Bogura · 19 Dec'),
+              leading: _bubble(c, Icons.where_to_vote_rounded, color: Brand.success),
+              trailing: _pill(c, s(bn, '+১০', '+10'), tone: 'ok')),
+          _row(c, s(bn, '১৬৩১৮-এর খবর শেয়ার', '16318 reply shared'),
+              sub: s(bn, 'একতা এক্সপ্রেস · ১৭ ডিসেম্বর', 'Ekota Express · 17 Dec'),
+              leading: _bubble(c, Icons.sms_rounded, color: Brand.info),
+              trailing: _pill(c, s(bn, '+৫', '+5'), tone: 'ok')),
+          _row(c, s(bn, 'চেক-ইন গোনা হয়নি', 'Check-in not counted'),
+              sub: s(bn, 'স্টেশন থেকে দূরে ছিলেন, কেউ মেলেননি', 'Too far from the station, nobody confirmed'),
+              leading: _bubble(c, Icons.do_not_disturb_on_rounded, color: t.muted),
+              trailing: _pill(c, s(bn, '০', '0'), tone: 'muted')),
+        ]),
+        _gap(),
+        _note(c, Icons.verified_user_rounded,
+            s(bn, 'পয়েন্ট শুধু মিলে যাওয়া সত্যি তথ্যে। ভুয়া লোকেশনে পয়েন্ট নেই। আপনার নাম অন্য যাত্রীরা কখনো দেখেন না।',
+                'Points only for confirmed, true updates. No points for fake locations. Other riders never see your name.'),
+            tone: 'ok'),
+      ]);
+}
+
+Widget travelShared(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  return _page(c, bn,
+      title: s(bn, 'কক্সবাজার ভ্রমণ', "Cox's Bazar trip"),
+      actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.person_add_alt_1_rounded))],
+      children: [
+        DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              for (final n in bn ? ['আমি', 'রিনা', 'সাকিব'] : ['Me', 'Rina', 'Sakib'])
+                Padding(
+                    padding: const EdgeInsets.only(right: Gap.xs),
+                    child: DsAvatar(name: n, size: 34)),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: _body(c, s(bn, '৩ জন একসাথে এডিট করছেন', '3 people editing together'))),
+            ]),
+            _gap(Gap.sm),
+            _body(c, s(bn, '২৬–২৮ ডিসেম্বর · ৩ দিন · বাস + হোটেল', '26–28 Dec · 3 days · bus + hotel'), muted: true),
+          ]),
+        ),
+        _gap(),
+        Container(
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+              color: t.primarySoft, borderRadius: BorderRadius.circular(DsRadius.card)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              DsAvatar(name: s(bn, 'সাকিব', 'Sakib'), size: 28),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                  child: _body(c, s(bn, 'সাকিব বদলেছেন: হোটেল চেক-আউট ১১টা → দুপুর ১২টা',
+                      'Sakib changed: hotel check-out 11:00 → 12:00'))),
+            ]),
+            _gap(Gap.sm),
+            Row(children: [
+              Expanded(child: DsButton.secondary(label: s(bn, 'ফিরিয়ে দিন', 'Undo'), onPressed: () {}, expand: true)),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: DsButton(label: s(bn, 'ঠিক আছে', 'OK'), onPressed: () {}, expand: true)),
+            ]),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'দিন ১ · ২৬ ডিসেম্বর', 'Day 1 · 26 Dec')),
+        _group(c, [
+          _row(c, s(bn, 'সকাল ৭:৩০ — ঢাকা থেকে বাস', '7:30 — bus from Dhaka'),
+              sub: s(bn, 'আমি যোগ করেছি', 'Added by me'), leading: _bubble(c, Icons.directions_bus_rounded)),
+          _row(c, s(bn, 'বিকেল ৪:০০ — হোটেলে চেক-ইন', '16:00 — hotel check-in'),
+              sub: s(bn, 'রিনা যোগ করেছেন', 'Added by Rina'), leading: _bubble(c, Icons.hotel_rounded, color: Brand.purple)),
+          _row(c, s(bn, 'সন্ধ্যা ৬:০০ — লাবণী সৈকত', '18:00 — Laboni beach'),
+              sub: s(bn, 'সাকিব যোগ করেছেন', 'Added by Sakib'), leading: _bubble(c, Icons.beach_access_rounded, color: Brand.success)),
+        ]),
+        DsSectionHeader(s(bn, 'খরচ ভাগ', 'Cost split')),
+        DsCard(
+          child: Row(children: [
+            _stat(c, s(bn, '৳১৮,৬০০', '৳18,600'), s(bn, 'মোট খরচ', 'Total')),
+            _stat(c, s(bn, '৳৬,২০০', '৳6,200'), s(bn, 'প্রতি জন', 'Each')),
+            _stat(c, s(bn, '৳১,৪০০', '৳1,400'), s(bn, 'রিনা পাবেন', 'Rina gets'), color: t.successInk),
+          ]),
+        ),
+        _gap(),
+        _note(c, Icons.lock_outline_rounded,
+            s(bn, 'শুধু যাঁদের আপনি যোগ করেছেন তাঁরাই দেখেন ও বদলাতে পারেন। প্রতিটি বদল কে করেছেন লেখা থাকে।',
+                'Only the people you add can see and change this. Every change shows who made it.')),
+      ]);
+}
+
+// ---------------------------------------------------------------- 02 wake
+
+Widget wakeTest(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  final res = [1, 1, 0, 1, 1, 1, 3, 2, 2, 2]; // 1 heard, 0 missed, 3 now, 2 to go
+  return _page(c, bn,
+      title: s(bn, 'ওয়েক ওয়ার্ড পরীক্ষা', 'Test the wake word'),
+      children: [
+        _gap(Gap.sm),
+        Center(
+          child: Container(
+            width: 148,
+            height: 148,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: Brand.gradient,
+              boxShadow: t.primaryGlow,
+            ),
+            child: const Icon(Icons.mic_rounded, size: 64, color: Colors.white),
+          ),
+        ),
+        _gap(Gap.lg),
+        Center(
+          child: Text(s(bn, 'এখন বলুন: “হেই অ্যাসিস্টো”', 'Now say: “Hey Assisto”'),
+              textAlign: TextAlign.center,
+              style: tx.titleLarge?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+        ),
+        _gap(Gap.xs),
+        Center(child: _body(c, s(bn, '১০ বারের ৭ নম্বর', 'Try 7 of 10'), muted: true)),
+        _gap(Gap.lg),
+        Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 6, children: [
+          for (final r in res)
+            Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: r == 1 ? t.successBg : r == 0 ? t.dangerBg : t.cardAlt,
+                border: Border.all(
+                    color: r == 3 ? t.primary : r == 2 ? t.border : Colors.transparent,
+                    width: r == 3 ? 2.5 : 1),
+              ),
+              child: r >= 2
+                  ? null
+                  : Icon(r == 1 ? Icons.check_rounded : Icons.close_rounded,
+                      size: 16, color: r == 1 ? t.successInk : t.dangerInk),
+            ),
+        ]),
+        _gap(Gap.lg),
+        DsCard(
+          child: Row(children: [
+            _stat(c, s(bn, '৫', '5'), s(bn, 'শুনেছে', 'Heard'), color: t.successInk),
+            _stat(c, s(bn, '১', '1'), s(bn, 'মিস করেছে', 'Missed'), color: t.dangerInk),
+            _stat(c, s(bn, '১ মিটার', '1 m'), s(bn, 'দূরত্ব', 'Distance')),
+          ]),
+        ),
+        _gap(),
+        _note(c, Icons.tips_and_updates_rounded,
+            s(bn, 'এরপর ফোন টেবিলে রেখে ২ মিটার দূর থেকে, ফ্যান বা টিভি চালু রেখে বলুন। মিস বেশি হলে সেটিংসে "সংবেদনশীলতা" বাড়ান।',
+                'Next, put the phone on a table and say it from 2 m away with the fan or TV on. Many misses? Raise "sensitivity" in settings.')),
+        _gap(),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'পরীক্ষার শব্দ ফোনের ভেতরেই থাকে, কোথাও পাঠানো হয় না।',
+                'Test audio stays on this phone and is never sent anywhere.'),
+            tone: 'ok'),
+      ],
+      bottom: DsButton.secondary(
+          label: s(bn, 'পরীক্ষা থামান', 'Stop test'), expand: true, onPressed: () {}));
+}
+
+Widget wakeHistory(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget item(String time, String what, {bool unsure = false}) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm + 2),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            _bubble(c, unsure ? Icons.help_outline_rounded : Icons.record_voice_over_rounded,
+                color: unsure ? Brand.warning : t.primary, size: 36),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(time, style: Theme.of(c).textTheme.bodyLarge?.copyWith(color: t.text, fontWeight: FontWeight.w600)),
+                _body(c, what, muted: true),
+              ]),
+            ),
+          ]),
+          if (unsure) ...[
+            _gap(Gap.sm),
+            Row(children: [
+              const SizedBox(width: 48),
+              Expanded(child: DsButton.secondary(label: s(bn, 'আমি বলিনি', "I didn't say it"), onPressed: () {}, expand: true)),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: DsButton.secondary(label: s(bn, 'হ্যাঁ, আমি', 'Yes, me'), onPressed: () {}, expand: true)),
+            ]),
+          ],
+        ]),
+      );
+  return _page(c, bn,
+      title: s(bn, 'কখন জেগেছিল', 'Wake history'),
+      children: [
+        DsCard(
+          child: Row(children: [
+            _stat(c, s(bn, '৪ বার', '4×'), s(bn, 'আজ জেগেছে', 'Woke today')),
+            _stat(c, s(bn, '১ বার', '1×'), s(bn, 'সম্ভবত ভুল', 'Maybe wrong'), color: Brand.warnInk(c)),
+            _stat(c, s(bn, '≈২%', '≈2%'), s(bn, 'ব্যাটারি (আনুমানিক)', 'Battery (est.)')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'আজ', 'Today')),
+        _group(c, [
+          item(s(bn, 'রাত ৯:১২', '9:12 PM'), s(bn, 'আপনি বললেন → "কাল সকাল ৮টায় ওষুধের রিমাইন্ডার"', 'You said → "medicine reminder 8 am tomorrow"')),
+          item(s(bn, 'বিকেল ৪:০৫', '4:05 PM'), s(bn, 'জেগে কিছু শোনেনি — টিভির শব্দ হতে পারে', 'Woke but heard nothing — maybe the TV'), unsure: true),
+          item(s(bn, 'দুপুর ১:৪০', '1:40 PM'), s(bn, 'আপনি বললেন → "আম্মুকে কল করো" (কল করেছেন)', 'You said → "call Ammu" (you called)')),
+          item(s(bn, 'সকাল ৮:০২', '8:02 AM'), s(bn, 'আপনি বললেন → "আজকের আবহাওয়া"', 'You said → "today\'s weather"')),
+        ]),
+        _gap(),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'এখানে শুধু সময় আর আপনার বলা কাজটা থাকে — কোনো রেকর্ডিং নয়। ৭ দিন পর নিজে মুছে যায়। "আমি বলিনি" চাপলে ফোন ওই ধরনের শব্দে কম জাগবে।',
+                'Only the time and your request are kept — never a recording. Deleted after 7 days. "I didn\'t say it" teaches the phone to wake less for that sound.'),
+            tone: 'ok'),
+      ],
+      bottom: DsButton.danger(
+          label: s(bn, 'ইতিহাস মুছুন', 'Clear history'), icon: Icons.delete_outline_rounded, expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- 03 cctv
+
+Widget hikScan(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  return _page(c, bn,
+      title: s(bn, 'DVR / NVR যোগ করুন', 'Add a DVR / NVR'),
+      children: [
+        Row(children: [
+          const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.4, value: 0.7)),
+          const SizedBox(width: Gap.md),
+          Expanded(child: _body(c, s(bn, 'বাড়ির ওয়াই-ফাইয়ে খুঁজছি… (ওয়াই-ফাই: Rahman_Home)', 'Searching your Wi-Fi… (Wi-Fi: Rahman_Home)'))),
+        ]),
+        DsSectionHeader(s(bn, 'পাওয়া গেছে ৩টি', 'Found 3')),
+        _group(c, [
+          _row(c, 'Hikvision DVR',
+              sub: s(bn, 'DS-7208HQHI-K1 · ১৯২.১৬৮.০.৬৪ · ৮টি চ্যানেল', 'DS-7208HQHI-K1 · 192.168.0.64 · 8 channels'),
+              leading: _bubble(c, Icons.dns_rounded),
+              trailing: const Icon(Icons.chevron_right_rounded)),
+          _row(c, 'Dahua NVR',
+              sub: s(bn, 'NVR4108HS · ১৯২.১৬৮.০.১০৮ · ৮টি চ্যানেল', 'NVR4108HS · 192.168.0.108 · 8 channels'),
+              leading: _bubble(c, Icons.dns_rounded),
+              trailing: const Icon(Icons.chevron_right_rounded)),
+          _row(c, s(bn, 'অচেনা ক্যামেরা (ONVIF)', 'Unknown camera (ONVIF)'),
+              sub: s(bn, '১৯২.১৬৮.০.২৩ · ব্র্যান্ড বোঝা যায়নি', '192.168.0.23 · brand not detected'),
+              leading: _bubble(c, Icons.videocam_rounded, color: t.muted),
+              trailing: const Icon(Icons.chevron_right_rounded)),
+        ]),
+        _gap(),
+        _note(c, Icons.cloud_off_rounded,
+            s(bn, 'Hik-Connect বা DMSS অ্যাকাউন্ট লাগবে না। এই ফোন সরাসরি আপনার DVR-এর সাথে কথা বলে।',
+                'No Hik-Connect or DMSS account needed. This phone talks to your DVR directly.')),
+        _gap(),
+        _note(c, Icons.info_outline_rounded,
+            s(bn, 'ফোনকে DVR-এর একই ওয়াই-ফাইয়ে থাকতে হবে। বাইরে থেকে দেখতে বাড়িতে একটি পুরনো ফোন চার্জারে রেখে "গেটওয়ে" বানাতে হয়।',
+                'The phone must be on the same Wi-Fi as the DVR. To watch from outside, keep an old phone on a charger at home as the "gateway".'),
+            tone: 'warn'),
+      ],
+      bottom: DsButton.secondary(
+          label: s(bn, 'খুঁজে পাচ্ছি না? IP নিজে লিখুন', "Can't find it? Type the IP"),
+          icon: Icons.edit_rounded, expand: true, onPressed: () {}));
+}
+
+Widget _camThumb(BuildContext c, String label, {bool on = true, bool picked = true}) {
+  final t = DsTokens.of(c);
+  return Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(DsRadius.card),
+      border: Border.all(color: picked ? t.primary : t.border, width: picked ? 2 : 1),
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(DsRadius.card - 1),
+      child: Stack(children: [
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: on
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF34404F), Color(0xFF1B232E)])
+                  : const LinearGradient(colors: [Color(0xFF2A2A2E), Color(0xFF2A2A2E)]),
+            ),
+            child: Icon(on ? Icons.videocam_rounded : Icons.videocam_off_rounded,
+                color: Colors.white54, size: 28),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            color: CallInk.scrimBottom,
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            child: Text(label,
+                style: Theme.of(c).textTheme.labelMedium?.copyWith(color: Colors.white)),
+          ),
+        ),
+        Positioned(
+          right: 4,
+          top: 4,
+          child: Icon(picked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+              color: picked ? Brand.cyan : Colors.white70, size: 22),
+        ),
+      ]),
+    ),
+  );
+}
+
+Widget hikChannels(BuildContext c, bool bn) {
+  return _page(c, bn,
+      title: 'Hikvision DVR',
+      children: [
+        _field(c, s(bn, 'ইউজারনেম', 'Username'), 'admin', icon: Icons.person_outline_rounded),
+        _field(c, s(bn, 'DVR-এর পাসওয়ার্ড', 'DVR password'), 'password1', obscure: true, icon: Icons.key_rounded),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'পাসওয়ার্ড শুধু এই ফোনে তালাবদ্ধ থাকে। Assisto-র সার্ভারে যায় না।',
+                'The password stays locked on this phone. It never goes to Assisto servers.'),
+            tone: 'ok'),
+        DsSectionHeader(s(bn, 'কোন ক্যামেরাগুলো দেখবেন? (৪টি বাছা)', 'Which cameras? (4 picked)')),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: Gap.sm,
+          crossAxisSpacing: Gap.sm,
+          childAspectRatio: 16 / 10,
+          children: [
+            _camThumb(c, s(bn, 'চ্যানেল ১ · গেট', 'Ch 1 · Gate')),
+            _camThumb(c, s(bn, 'চ্যানেল ২ · দোকান', 'Ch 2 · Shop')),
+            _camThumb(c, s(bn, 'চ্যানেল ৩ · ক্যাশ', 'Ch 3 · Cash')),
+            _camThumb(c, s(bn, 'চ্যানেল ৪ · সিঁড়ি', 'Ch 4 · Stairs')),
+            _camThumb(c, s(bn, 'চ্যানেল ৫ · ছাদ', 'Ch 5 · Roof'), picked: false),
+            _camThumb(c, s(bn, 'চ্যানেল ৬ · সিগন্যাল নেই', 'Ch 6 · No signal'), on: false, picked: false),
+          ],
+        ),
+        _gap(),
+        _body(c, s(bn, 'আপনার প্ল্যানে ৪টি ক্যামেরা আছে। বাড়তি প্রতিটিতে প্রতি ৩০ দিনে ৩০ ক্রেডিট।',
+            'Your plan includes 4 cameras. Each extra one costs 30 credits per 30 days.'), muted: true, small: true),
+      ],
+      bottom: DsButton(
+          label: s(bn, '৪টি ক্যামেরা যোগ করুন', 'Add 4 cameras'), icon: Icons.add_rounded, expand: true, onPressed: () {}));
+}
+
+Widget hikResult(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget ok(String a, String b) => _row(c, a,
+      sub: b, leading: Icon(Icons.check_circle_rounded, color: t.successInk));
+  return _page(c, bn,
+      title: s(bn, 'পরীক্ষার ফল', 'Check result'),
+      children: [
+        DsHeroCard(
+          child: Row(children: [
+            _bubble(c, Icons.verified_rounded, color: Brand.success, size: 48),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _title(c, s(bn, '৪টি ক্যামেরা চালু', '4 cameras are live')),
+                _body(c, s(bn, 'Hikvision DVR · ১৯২.১৬৮.০.৬৪', 'Hikvision DVR · 192.168.0.64'), muted: true),
+              ]),
+            ),
+          ]),
+        ),
+        _gap(),
+        _group(c, [
+          ok(s(bn, 'ভিডিও খোলে', 'Video opens'), s(bn, 'মূল স্ট্রিম ১০৮০p, H.264', 'Main stream 1080p, H.264')),
+          ok(s(bn, 'গ্রিডের হালকা স্ট্রিম', 'Light stream for the grid'), s(bn, '৩৬০p — কম ডেটায় ৪টি একসাথে', '360p — 4 at once on little data')),
+          ok(s(bn, 'DVR-এর নড়াচড়া-সতর্কতা', 'DVR motion alerts'), s(bn, 'চালু — Assisto-র AI মানুষ/গাড়ি বাছাই করবে', 'On — Assisto AI checks person/vehicle')),
+          ok(s(bn, 'রেকর্ডিং দেখা', 'Playback'), s(bn, 'DVR-এর হার্ডডিস্ক থেকে, ১৪ দিন', "From the DVR's hard disk, 14 days")),
+          _row(c, s(bn, 'বাইরে থেকে দেখা', 'Watching from outside'),
+              sub: s(bn, 'বাড়িতে একটি গেটওয়ে ফোন লাগবে — এখনো সেট হয়নি', 'Needs a gateway phone at home — not set up yet'),
+              leading: Icon(Icons.error_outline_rounded, color: Brand.warnInk(c)),
+              trailing: const Icon(Icons.chevron_right_rounded)),
+        ]),
+      ],
+      bottom: DsButton(label: s(bn, 'ক্যামেরা দেখুন', 'Open cameras'), expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- 04 remote
+
+Widget remoteAsk(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget can(bool yes, String text) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(yes ? Icons.check_circle_rounded : Icons.cancel_rounded,
+              size: 22, color: yes ? t.successInk : t.dangerInk),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: _body(c, text)),
+        ]),
+      );
+  return _page(c, bn,
+      title: s(bn, 'ফোনে সাহায্য নিন', 'Get help on your phone'),
+      children: [
+        DsHeroCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              DsAvatar(name: s(bn, 'সাকিব', 'Sakib'), size: 48),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  _title(c, s(bn, 'সাকিব (ছেলে) সাহায্য করতে চান', 'Sakib (son) wants to help')),
+                  _body(c, s(bn, 'আমার সার্কেল থেকে', 'From your Circle'), muted: true),
+                ]),
+              ),
+            ]),
+            _gap(),
+            Text(s(bn, 'সাকিবকে আপনার ফোনের স্ক্রিন দেখাবেন?', 'Show Sakib your phone screen?'),
+                style: Theme.of(c).textTheme.titleLarge?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+            _gap(Gap.sm),
+            can(true, s(bn, 'আপনার স্ক্রিন দেখতে পারবেন', 'Can see your screen')),
+            can(true, s(bn, 'স্ক্রিনে তীর এঁকে দেখাতে পারবেন কোথায় চাপবেন', 'Can draw arrows to show where to tap')),
+            can(true, s(bn, 'কথা বলতে পারবেন', 'Can talk to you')),
+            can(false, s(bn, 'আপনার হয়ে কিছু চাপতে পারবেন না', 'Cannot tap anything for you')),
+          ]),
+        ),
+        _gap(),
+        _note(c, Icons.shield_rounded,
+            s(bn, 'bKash, Nagad, ব্যাংক বা পাসওয়ার্ডের পাতা খুললে স্ক্রিন নিজে ঢেকে যায়। উপরের লাল পট্টি চাপলেই সাথে সাথে বন্ধ।',
+                'bKash, Nagad, bank or password screens are covered automatically. Tap the red bar on top to stop at once.'),
+            tone: 'ok'),
+        _gap(),
+        _body(c, s(bn, 'অথবা ফোনে এই কোডটি সাকিবকে বলুন:', 'Or read this code to Sakib on the phone:'), muted: true),
+        _gap(Gap.xs),
+        Text(s(bn, '৪৮২ ৯১৭', '482 917'),
+            style: Theme.of(c).textTheme.headlineMedium?.copyWith(
+                color: t.text, fontWeight: FontWeight.w700, letterSpacing: 2)),
+      ],
+      bottom: Row(children: [
+        Expanded(child: DsButton.secondary(label: s(bn, 'না', 'No'), onPressed: () {}, expand: true)),
+        const SizedBox(width: Gap.sm),
+        Expanded(flex: 2, child: DsButton(label: s(bn, 'হ্যাঁ, দেখাই', 'Yes, show'), icon: Icons.screen_share_rounded, onPressed: () {}, expand: true)),
+      ]));
+}
+
+Widget remoteHelper(BuildContext c, bool bn) {
+  final tx = Theme.of(c).textTheme;
+  Widget fakeRow(IconData i, String a) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        child: Row(children: [
+          Icon(i, size: 18, color: const Color(0xFF3B4A5E)),
+          const SizedBox(width: 10),
+          Expanded(child: Text(a, style: tx.bodySmall?.copyWith(color: const Color(0xFF1B1B1F)))),
+        ]),
+      );
+  Widget ctl(IconData i, String label, {bool red = false}) => Column(children: [
+        Container(
+          width: 52,
+          height: 52,
+          decoration: BoxDecoration(
+              shape: BoxShape.circle, color: red ? Brand.dangerFill : CallInk.glassHigh),
+          child: Icon(i, color: Colors.white),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: tx.labelMedium?.copyWith(color: CallInk.textSoft)),
+      ]);
+  return Scaffold(
+    backgroundColor: Brand.ink,
+    body: SafeArea(
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.sm),
+          child: Row(children: [
+            const Icon(Icons.fiber_manual_record, color: CallInk.poor, size: 14),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(s(bn, 'মায়ের স্ক্রিন দেখছেন · ০৪:১২', "Viewing Mum's screen · 04:12"),
+                  style: tx.titleSmall?.copyWith(color: CallInk.text, fontWeight: FontWeight.w600)),
+            ),
+            const Icon(Icons.signal_cellular_alt_rounded, color: CallInk.good, size: 18),
+          ]),
+        ),
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 9 / 17,
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: Gap.xl),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: const Color(0xFF5A6270), width: 3),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Stack(children: [
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        color: const Color(0xFFC62839),
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        child: Text(s(bn, 'সাকিব দেখছেন · বন্ধ করতে চাপুন', 'Sakib is viewing · tap to stop'),
+                            style: tx.labelSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
+                      ),
+                      Container(
+                        color: const Color(0xFFE8EEF9),
+                        padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+                        width: double.infinity,
+                        child: Text(s(bn, 'সেটিংস', 'Settings'),
+                            style: tx.titleSmall?.copyWith(color: const Color(0xFF1B1B1F), fontWeight: FontWeight.w700)),
+                      ),
+                      fakeRow(Icons.wifi_rounded, s(bn, 'ওয়াই-ফাই', 'Wi-Fi')),
+                      fakeRow(Icons.bluetooth_rounded, 'Bluetooth'),
+                      fakeRow(Icons.volume_up_rounded, s(bn, 'শব্দ ও রিংটোন', 'Sound & ringtone')),
+                      fakeRow(Icons.text_fields_rounded, s(bn, 'লেখার আকার', 'Font size')),
+                      fakeRow(Icons.battery_std_rounded, s(bn, 'ব্যাটারি', 'Battery')),
+                      fakeRow(Icons.apps_rounded, s(bn, 'অ্যাপ', 'Apps')),
+                      fakeRow(Icons.brightness_6_rounded, s(bn, 'স্ক্রিনের আলো', 'Display')),
+                      fakeRow(Icons.location_on_rounded, s(bn, 'লোকেশন', 'Location')),
+                      fakeRow(Icons.lock_rounded, s(bn, 'নিরাপত্তা', 'Security')),
+                      fakeRow(Icons.notifications_rounded, s(bn, 'নোটিফিকেশন', 'Notifications')),
+                      fakeRow(Icons.info_outline_rounded, s(bn, 'ফোন সম্পর্কে', 'About phone')),
+                    ]),
+                    // the helper's drawn arrow + ring (pointing at "Sound")
+                    Positioned(
+                      left: 6,
+                      top: 142,
+                      child: Container(
+                        width: 150,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(17),
+                          border: Border.all(color: const Color(0xFFE0485A), width: 3),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      right: 10,
+                      top: 174,
+                      child: Transform.rotate(
+                        angle: -2.4,
+                        child: const Icon(Icons.arrow_right_alt_rounded, size: 64, color: Color(0xFFE0485A)),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+          child: Container(
+            padding: const EdgeInsets.all(Gap.sm + 2),
+            decoration: BoxDecoration(color: CallInk.glass, borderRadius: BorderRadius.circular(DsRadius.card)),
+            child: Row(children: [
+              const Icon(Icons.info_outline_rounded, color: CallInk.textSoft, size: 18),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(
+                    s(bn, 'শুধু দেখা ও আঁকা যায়। মা যেকোনো সময় বন্ধ করতে পারেন।',
+                        'View and draw only. Mum can stop it any time.'),
+                    style: tx.bodySmall?.copyWith(color: CallInk.textSoft)),
+              ),
+            ]),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.lg),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            ctl(Icons.draw_rounded, s(bn, 'আঁকুন', 'Draw')),
+            ctl(Icons.mic_rounded, s(bn, 'কথা', 'Talk')),
+            ctl(Icons.cleaning_services_rounded, s(bn, 'মুছুন', 'Clear')),
+            ctl(Icons.call_end_rounded, s(bn, 'শেষ', 'End'), red: true),
+          ]),
+        ),
+      ]),
+    ),
+  );
+}
+
+// ---------------------------------------------------------------- 05 meeting
+
+Widget meetLobby(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  return _page(c, bn,
+      title: s(bn, 'অফিস মিটিং', 'Team meetings'),
+      children: [
+        Row(children: [
+          Expanded(child: DsButton(label: s(bn, 'নতুন মিটিং', 'New meeting'), icon: Icons.video_call_rounded, onPressed: () {}, expand: true)),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: DsButton.secondary(label: s(bn, 'কোডে যোগ দিন', 'Join with code'), icon: Icons.keyboard_rounded, onPressed: () {}, expand: true)),
+        ]),
+        DsSectionHeader(s(bn, 'আজ', 'Today')),
+        DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              _pill(c, s(bn, '১০ মিনিট পরে', 'In 10 min'), tone: 'warn', icon: Icons.schedule_rounded),
+              const Spacer(),
+              _pill(c, s(bn, '৮ জন', '8 people'), tone: 'muted', icon: Icons.group_rounded),
+            ]),
+            _gap(Gap.sm),
+            _title(c, s(bn, 'সাপ্তাহিক সেলস মিটিং', 'Weekly sales meeting')),
+            _body(c, s(bn, 'বিকেল ৪:০০ – ৪:৪৫ · হোস্ট: আপনি', '4:00 – 4:45 PM · Host: you'), muted: true),
+            _gap(Gap.sm),
+            Row(children: [
+              Icon(Icons.link_rounded, size: 18, color: t.muted),
+              const SizedBox(width: 6),
+              Expanded(child: _body(c, 'lifeassisto.com/m/KDR-4821', muted: true)),
+            ]),
+            _gap(),
+            Row(children: [
+              Expanded(child: DsButton.secondary(label: s(bn, 'লিংক শেয়ার', 'Share link'), icon: Icons.share_rounded, onPressed: () {}, expand: true)),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: DsButton(label: s(bn, 'ঢুকুন', 'Join'), onPressed: () {}, expand: true)),
+            ]),
+          ]),
+        ),
+        _gap(),
+        _group(c, [
+          _row(c, s(bn, 'বৃহস্পতিবার · ক্লায়েন্ট রিভিউ', 'Thu · Client review'),
+              sub: s(bn, 'সকাল ১১:০০ · ৪ জন', '11:00 AM · 4 people'), leading: _bubble(c, Icons.event_rounded)),
+        ]),
+        DsSectionHeader(s(bn, 'মিটিংয়ের নিয়ম', 'Meeting settings')),
+        _group(c, [
+          _toggleRow(c, s(bn, 'অপেক্ষার ঘর', 'Waiting room'), s(bn, 'হোস্ট অনুমতি দিলে তবেই ঢোকা যায়', 'People join only when the host lets them in'), true),
+          _toggleRow(c, s(bn, 'AI নোট (বাংলা সারাংশ)', 'AI notes (Bangla summary)'), s(bn, 'চালু হলে সবাই স্ক্রিনে দেখবেন', 'Everyone sees a notice when it is on'), true),
+        ]),
+        _gap(),
+        _body(c, s(bn, 'Business প্ল্যান: ২৫ জন পর্যন্ত, একটানা ৯০ মিনিট।', 'Business plan: up to 25 people, 90 minutes per meeting.'), muted: true, small: true),
+      ]);
+}
+
+Widget meetCall(BuildContext c, bool bn) {
+  final tx = Theme.of(c).textTheme;
+  final names = bn
+      ? ['রাহেলা', 'তানভীর', 'আপনি', 'মিতু', 'জামিল', 'সুমি']
+      : ['Rahela', 'Tanvir', 'You', 'Mitu', 'Jamil', 'Sumi'];
+  final colors = [
+    const Color(0xFF2B3A67), const Color(0xFF1F4E5F), const Color(0xFF3A2D5C),
+    const Color(0xFF4A3B2A), const Color(0xFF2F4A35), const Color(0xFF51303A)
+  ];
+  Widget tile(int i) => Container(
+        decoration: BoxDecoration(
+          color: colors[i],
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: i == 0 ? Border.all(color: CallInk.good, width: 2.5) : null,
+        ),
+        child: Stack(children: [
+          Center(
+            child: CircleAvatar(
+              radius: 26,
+              backgroundColor: CallInk.glassHigh,
+              child: Text(names[i].characters.first,
+                  style: tx.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          Positioned(
+            left: 8,
+            bottom: 8,
+            right: 8,
+            child: Row(children: [
+              Icon(i == 1 ? Icons.mic_off_rounded : Icons.mic_rounded,
+                  size: 16, color: i == 1 ? CallInk.poor : Colors.white),
+              const SizedBox(width: 4),
+              Expanded(child: Text(names[i], style: tx.labelLarge?.copyWith(color: Colors.white))),
+            ]),
+          ),
+        ]),
+      );
+  Widget ctl(IconData i, String label, {bool red = false, bool on = false}) => Column(children: [
+        Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: red ? Brand.dangerFill : on ? Colors.white : CallInk.glassHigh),
+          child: Icon(i, color: on ? Brand.ink : Colors.white, size: 22),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: tx.labelSmall?.copyWith(color: CallInk.textSoft)),
+      ]);
+  return Scaffold(
+    backgroundColor: Brand.ink,
+    body: SafeArea(
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.sm),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s(bn, 'সাপ্তাহিক সেলস মিটিং', 'Weekly sales meeting'),
+                style: tx.titleMedium?.copyWith(color: CallInk.text, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Row(children: [
+              Text(s(bn, '১২:৪০ · ৮ জন', '12:40 · 8 people'), style: tx.bodySmall?.copyWith(color: CallInk.textSoft)),
+              const SizedBox(width: Gap.sm),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(color: CallInk.chip, borderRadius: BorderRadius.circular(99)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.fiber_manual_record, size: 10, color: CallInk.poor),
+                  const SizedBox(width: 4),
+                  Text(s(bn, 'AI নোট চলছে', 'AI notes on'), style: tx.labelSmall?.copyWith(color: CallInk.text)),
+                ]),
+              ),
+            ]),
+          ]),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.sm),
+            child: LayoutBuilder(
+              builder: (_, box) => GridView.count(
+                crossAxisCount: 2,
+                mainAxisSpacing: Gap.sm,
+                crossAxisSpacing: Gap.sm,
+                childAspectRatio:
+                    ((box.maxWidth - Gap.sm) / 2) / ((box.maxHeight - 2 * Gap.sm) / 3),
+                physics: const NeverScrollableScrollPhysics(),
+                children: [for (var i = 0; i < 6; i++) tile(i)],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xs),
+          child: Text(s(bn, '+২ জন আরও', '+2 more'), style: tx.bodySmall?.copyWith(color: CallInk.textSoft)),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.sm, Gap.sm, Gap.sm, Gap.lg),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            ctl(Icons.mic_rounded, s(bn, 'মাইক', 'Mic'), on: true),
+            ctl(Icons.videocam_rounded, s(bn, 'ক্যামেরা', 'Camera'), on: true),
+            ctl(Icons.present_to_all_rounded, s(bn, 'স্ক্রিন', 'Screen')),
+            ctl(Icons.back_hand_rounded, s(bn, 'হাত', 'Hand')),
+            ctl(Icons.call_end_rounded, s(bn, 'বের হন', 'Leave'), red: true),
+          ]),
+        ),
+      ]),
+    ),
+  );
+}
+
+Widget meetMinutes(BuildContext c, bool bn) {
+  Widget task(String who, String what, String when) => _row(c, what,
+      sub: '$who · $when',
+      leading: DsAvatar(name: who, size: 36),
+      trailing: IconButton(onPressed: () {}, icon: const Icon(Icons.alarm_add_rounded)));
+  return _page(c, bn,
+      title: s(bn, 'মিটিংয়ের সারাংশ', 'Meeting summary'),
+      children: [
+        _body(c, s(bn, 'সাপ্তাহিক সেলস মিটিং · ২১ ডিসেম্বর · ৪২ মিনিট · ৮ জন', 'Weekly sales meeting · 21 Dec · 42 min · 8 people'), muted: true),
+        _gap(),
+        DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _title(c, s(bn, 'সংক্ষেপে', 'In short')),
+            _gap(Gap.xs),
+            _body(c, s(bn, 'ডিসেম্বরে বিক্রি লক্ষ্যের ৮৬%। চট্টগ্রামের ডেলিভারি দেরিই মূল সমস্যা। শীতের অফার ২৪ ডিসেম্বর থেকে।',
+                'December sales are at 86% of target. Late Chattogram deliveries are the main problem. Winter offer starts 24 Dec.')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'সিদ্ধান্ত', 'Decisions')),
+        DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _body(c, s(bn, '১. চট্টগ্রামে দ্বিতীয় কুরিয়ার চালু হবে।', '1. Add a second courier for Chattogram.')),
+            _gap(Gap.xs),
+            _body(c, s(bn, '২. শীতের অফার: ১০% ছাড়, শুধু নতুন গ্রাহক।', '2. Winter offer: 10% off, new customers only.')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'কাজ — কে, কবে', 'Tasks — who, by when')),
+        _group(c, [
+          task(s(bn, 'তানভীর', 'Tanvir'), s(bn, 'কুরিয়ারের দাম তুলনা', 'Compare courier prices'), s(bn, 'মঙ্গলবার', 'Tue')),
+          task(s(bn, 'মিতু', 'Mitu'), s(bn, 'অফারের পোস্টার', 'Offer poster'), s(bn, '২৩ ডিসেম্বর', '23 Dec')),
+        ]),
+        _gap(),
+        _note(c, Icons.auto_awesome_rounded,
+            s(bn, 'এটি AI-র লেখা। পাঠানোর আগে দেখে নিন — ভুল থাকলে এখানেই বদলান।',
+                'Written by AI. Check before sending — fix any mistake right here.'),
+            tone: 'warn'),
+      ],
+      bottom: DsButton(label: s(bn, 'সবাইকে পাঠান', 'Send to everyone'), icon: Icons.send_rounded, expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- 06 legacy
+
+Widget legacyNomineeView(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget open(IconData i, String a, String b) => _row(c, a,
+      sub: b, leading: _bubble(c, i), trailing: const Icon(Icons.chevron_right_rounded));
+  Widget closed(IconData i, String a) => _row(c, a,
+      sub: s(bn, 'শেয়ার করা হয়নি', 'Not shared'),
+      leading: _bubble(c, i, color: t.muted),
+      trailing: Icon(Icons.lock_rounded, color: t.muted));
+  return _page(c, bn,
+      title: s(bn, 'বাবার রেখে যাওয়া তথ্য', "Father's shared info"),
+      children: [
+        DsHeroCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              DsAvatar(name: s(bn, 'আবদুল করিম', 'Abdul Karim'), size: 48),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  _title(c, s(bn, 'আবদুল করিম', 'Abdul Karim')),
+                  _body(c, s(bn, 'আপনাকে নমিনি করেছিলেন', 'Named you as nominee'), muted: true),
+                ]),
+              ),
+            ]),
+            _gap(),
+            _body(c, s(bn, '১৮ ডিসেম্বর খোলা হয়েছে — ৭ দিনের অপেক্ষা ও ২ জনের নিশ্চিত করার পর।',
+                'Opened on 18 Dec — after the 7-day wait and confirmation by 2 people.')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'যা আপনার জন্য খোলা', 'Opened for you')),
+        _group(c, [
+          open(Icons.emergency_rounded, s(bn, 'জরুরি তথ্য কার্ড', 'Emergency info card'), s(bn, 'রক্তের গ্রুপ, ওষুধ, ডাক্তার', 'Blood group, medicines, doctor')),
+          open(Icons.account_balance_rounded, s(bn, 'ব্যাংক ও বিমার তালিকা', 'Bank & insurance list'), s(bn, '৩টি হিসাব — শুধু নাম ও শাখা', '3 accounts — names and branches only')),
+          open(Icons.mail_rounded, s(bn, 'শেষ বার্তা', 'Last message'), s(bn, 'আপনার জন্য লেখা একটি চিঠি', 'A letter written for you')),
+        ]),
+        DsSectionHeader(s(bn, 'যা খোলা হয়নি', 'Not opened')),
+        _group(c, [
+          closed(Icons.key_rounded, s(bn, 'পাসওয়ার্ড', 'Passwords')),
+          closed(Icons.chat_rounded, s(bn, 'চ্যাট ও ছবি', 'Chats & photos')),
+        ]),
+        _gap(),
+        _note(c, Icons.visibility_rounded,
+            s(bn, 'শুধু দেখা যায়, বদলানো যায় না। আপনি কখন কী খুলেছেন তা হিসাবে লেখা থাকে।',
+                'View only — nothing can be changed. Every opening is recorded.')),
+      ],
+      bottom: DsButton.secondary(label: s(bn, 'সব PDF হিসেবে সেভ করুন', 'Save all as PDF'), icon: Icons.picture_as_pdf_rounded, expand: true, onPressed: () {}));
+}
+
+Widget legacyInactivity(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget step(String day, String text, {bool last = false}) => IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SizedBox(
+            width: 24,
+            child: Column(children: [
+              Container(
+                width: 14,
+                height: 14,
+                margin: const EdgeInsets.only(top: 4),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: last ? Brand.warning : t.primary),
+              ),
+              if (!last) Expanded(child: Container(width: 2, color: t.border)),
+            ]),
+          ),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: Gap.md),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(day, style: Theme.of(c).textTheme.labelLarge?.copyWith(color: t.primaryInk, fontWeight: FontWeight.w700)),
+                _body(c, text),
+              ]),
+            ),
+          ),
+        ]),
+      );
+  return _page(c, bn,
+      title: s(bn, 'সাড়া না দিলে', 'If I stop responding'),
+      children: [
+        _body(c, s(bn, 'কতদিন Assisto-তে কোনো সাড়া না দিলে নমিনি অনুরোধ করতে পারবেন?',
+            'After how long without any activity in Assisto can your nominee ask for access?')),
+        _gap(Gap.sm),
+        Wrap(spacing: Gap.sm, children: [
+          DsChip(label: s(bn, '৩০ দিন', '30 days'), selected: false, onSelected: (_) {}),
+          DsChip(label: s(bn, '৬০ দিন', '60 days'), selected: true, onSelected: (_) {}),
+          DsChip(label: s(bn, '৯০ দিন', '90 days'), selected: false, onSelected: (_) {}),
+        ]),
+        DsSectionHeader(s(bn, 'তার আগে আমরা যা করব', 'What happens first')),
+        DsCard(
+          child: Column(children: [
+            step(s(bn, 'দিন ৬০', 'Day 60'), s(bn, 'আপনার ফোনে নোটিফিকেশন: "আপনি ভালো আছেন?"', 'A notification on your phone: "Are you OK?"')),
+            step(s(bn, 'দিন ৬৩', 'Day 63'), s(bn, 'SMS ও একটি কল', 'An SMS and a call')),
+            step(s(bn, 'দিন ৬৭', 'Day 67'), s(bn, 'আপনার ২ জন বিশ্বস্ত মানুষকে জিজ্ঞেস', 'We ask your 2 trusted people')),
+            step(s(bn, 'দিন ৭০', 'Day 70'), s(bn, 'নমিনি অনুরোধ করতে পারবেন → তারপরও ৭ দিনের অপেক্ষা, এর মধ্যে আপনি একবার খুললেই বাতিল',
+                'Nominee may ask → then a 7-day wait; opening the app once cancels it'), last: true),
+          ]),
+        ),
+        _gap(),
+        _group(c, [
+          _toggleRow(c, s(bn, '২ জনের সম্মতি লাগবে', 'Needs 2 people to agree'), s(bn, 'রিনা ও মামা — দুজনেই "হ্যাঁ" বললে', 'Rina and Uncle — both must say yes'), true),
+        ]),
+        _gap(),
+        _note(c, Icons.shield_rounded,
+            s(bn, 'কখনো নিজে নিজে বা চুপিচুপি খোলে না। প্রতিটি ধাপে আপনাকে জানানো হয়।',
+                'Never opens on its own or silently. You are told at every step.'),
+            tone: 'ok'),
+      ],
+      bottom: DsButton(label: s(bn, 'সংরক্ষণ করুন', 'Save'), expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- 07 career
+
+Widget jobAlerts(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  return _page(c, bn,
+      title: s(bn, 'চাকরির সতর্কতা', 'Job alerts'),
+      children: [
+        // the notification preview
+        Container(
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: t.cardHigh,
+            borderRadius: BorderRadius.circular(DsRadius.card + 4),
+            border: Border.all(color: t.border),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(gradient: Brand.gradient, borderRadius: BorderRadius.circular(8)),
+              child: const Icon(Icons.work_rounded, color: Colors.white, size: 18),
+            ),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(s(bn, 'Assisto · সকাল ৯:০০', 'Assisto · 9:00 AM'), style: tx.labelMedium?.copyWith(color: t.muted)),
+                Text(s(bn, '৩টি নতুন অ্যাকাউন্ট্যান্ট চাকরি, ঢাকা', '3 new accountant jobs in Dhaka'),
+                    style: tx.bodyMedium?.copyWith(color: t.text, fontWeight: FontWeight.w600)),
+                Text(s(bn, 'একটির শেষ তারিখ ২৪ ডিসেম্বর', 'One closes on 24 Dec'), style: tx.bodySmall?.copyWith(color: t.muted)),
+              ]),
+            ),
+          ]),
+        ),
+        _gap(Gap.xs),
+        _body(c, s(bn, 'নোটিফিকেশন দেখতে এমন হবে', 'This is how the notification looks'), muted: true, small: true),
+        DsSectionHeader(s(bn, 'আমার খোঁজ', 'My searches'), action: s(bn, '+ নতুন', '+ New'), onAction: () {}),
+        _group(c, [
+          _row(c, s(bn, 'অ্যাকাউন্ট্যান্ট · ঢাকা', 'Accountant · Dhaka'),
+              sub: s(bn, 'প্রতিদিন সকাল ৯টায় · আজ নতুন ৩টি', 'Daily at 9 AM · 3 new today'),
+              leading: _bubble(c, Icons.search_rounded),
+              trailing: Switch(value: true, onChanged: (_) {})),
+          _row(c, s(bn, 'ব্যাংক অফিসার · যেকোনো জায়গা', 'Bank officer · anywhere'),
+              sub: s(bn, 'সপ্তাহে একবার, শুক্রবার', 'Weekly, Friday'),
+              leading: _bubble(c, Icons.search_rounded),
+              trailing: Switch(value: true, onChanged: (_) {})),
+          _row(c, s(bn, 'ডেটা এন্ট্রি · চট্টগ্রাম', 'Data entry · Chattogram'),
+              sub: s(bn, 'বন্ধ', 'Off'),
+              leading: _bubble(c, Icons.search_rounded, color: t.muted),
+              trailing: Switch(value: false, onChanged: (_) {})),
+        ]),
+        _gap(),
+        _group(c, [
+          _toggleRow(c, s(bn, 'শেষ তারিখের আগে মনে করান', 'Remind before deadline'), s(bn, '৩ দিন আগে ও শেষ দিনে', '3 days before and on the day'), true),
+          _toggleRow(c, s(bn, 'চুপ থাকার সময়', 'Quiet hours'), s(bn, 'রাত ১০টা – সকাল ৮টা কোনো নোটিফিকেশন নয়', 'No notifications 10 PM – 8 AM'), true),
+        ]),
+        _gap(),
+        _note(c, Icons.verified_rounded,
+            s(bn, 'শুধু অনুমোদিত উৎস থেকে: কোম্পানির নিজের জব-বোর্ড ও RSS। প্রতিটি চাকরিতে উৎসের নাম থাকে।',
+                'Approved sources only: company job boards and RSS feeds. Every job shows its source.')),
+      ]);
+}
+
+Widget jobApplyCv(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  return _page(c, bn,
+      title: s(bn, 'ইমেইলে আবেদন', 'Apply by email'),
+      children: [
+        _body(c, s(bn, 'জুনিয়র অ্যাকাউন্ট্যান্ট · Acme Foods Ltd · শেষ তারিখ ২৪ ডিসেম্বর', 'Junior Accountant · Acme Foods Ltd · closes 24 Dec'), muted: true),
+        _gap(),
+        _field(c, s(bn, 'প্রাপক', 'To'), 'hr@acmefoods.com.bd', icon: Icons.alternate_email_rounded),
+        _field(c, s(bn, 'বিষয়', 'Subject'), s(bn, 'জুনিয়র অ্যাকাউন্ট্যান্ট পদের জন্য আবেদন', 'Application for Junior Accountant'), icon: Icons.subject_rounded),
+        DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              _title(c, s(bn, 'চিঠি', 'Cover letter')),
+              const Spacer(),
+              _pill(c, s(bn, 'AI ঘষামাজা করা', 'AI polished'), icon: Icons.auto_awesome_rounded),
+            ]),
+            _gap(Gap.sm),
+            _body(c, s(bn, 'জনাব,\nআমি রহিম উদ্দিন, বিকম (হিসাববিজ্ঞান)। ট্যালি ও এক্সেলে ২ বছরের অভিজ্ঞতা নিয়ে আপনার প্রতিষ্ঠানের জুনিয়র অ্যাকাউন্ট্যান্ট পদে আবেদন করছি…',
+                'Dear Sir/Madam,\nI am Rahim Uddin, BCom (Accounting), with 2 years of Tally and Excel experience, applying for the Junior Accountant role…')),
+          ]),
+        ),
+        _gap(),
+        DsCard(
+          padding: const EdgeInsets.all(Gap.md),
+          child: Row(children: [
+            _bubble(c, Icons.picture_as_pdf_rounded, color: Brand.danger),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(s(bn, 'Rahim_Uddin_CV.pdf', 'Rahim_Uddin_CV.pdf'),
+                    style: Theme.of(c).textTheme.bodyLarge?.copyWith(color: t.text, fontWeight: FontWeight.w600)),
+                _body(c, s(bn, 'আপনার সিভি · ১৮৪ KB · সংযুক্ত হবে', 'Your CV · 184 KB · will be attached'), muted: true),
+              ]),
+            ),
+            Icon(Icons.check_circle_rounded, color: t.successInk),
+          ]),
+        ),
+        _gap(),
+        _note(c, Icons.info_outline_rounded,
+            s(bn, 'Assisto নিজে কিছু পাঠায় না। আপনার Gmail খুলবে সব ভরা অবস্থায় — "পাঠান" চাপবেন আপনি।',
+                'Assisto never sends anything itself. Your Gmail opens with everything filled in — you press "Send".')),
+      ],
+      bottom: DsButton(label: s(bn, 'Gmail-এ খুলুন', 'Open in Gmail'), icon: Icons.mail_rounded, expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- 08 marketing + market
+
+Widget procharOffer(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  return _page(c, bn,
+      title: s(bn, 'অফার কোড', 'Offer codes'),
+      children: [
+        DsHeroCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs),
+                decoration: BoxDecoration(
+                  border: Border.all(color: t.primary, width: 1.5),
+                  borderRadius: BorderRadius.circular(DsRadius.small),
+                ),
+                child: Text('SHEET50', style: tx.titleLarge?.copyWith(color: t.primaryInk, fontWeight: FontWeight.w700, letterSpacing: 1.5)),
+              ),
+              const Spacer(),
+              _pill(c, s(bn, 'চালু', 'Live'), tone: 'ok'),
+            ]),
+            _gap(Gap.sm),
+            _body(c, s(bn, '৳৫০ ছাড় · ৳৫০০-র বেশি কেনায় · ৩১ ডিসেম্বর পর্যন্ত · একজন একবার', '৳50 off · orders over ৳500 · until 31 Dec · once per customer')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'ফল (আপনার খাতা থেকে)', 'Results (from your ledger)')),
+        DsCard(
+          child: Row(children: [
+            _stat(c, s(bn, '১২টি', '12'), s(bn, 'অর্ডার', 'Orders')),
+            _stat(c, s(bn, '৳৮,৪০০', '৳8,400'), s(bn, 'বিক্রি', 'Sales')),
+            _stat(c, s(bn, '৳৬০০', '৳600'), s(bn, 'মোট ছাড়', 'Discount given')),
+          ]),
+        ),
+        DsSectionHeader(s(bn, 'কোন পোস্ট থেকে এল', 'Which post brought them')),
+        _group(c, [
+          _row(c, s(bn, 'ফেসবুক পোস্ট · ১৪ ডিসেম্বর', 'Facebook post · 14 Dec'),
+              sub: s(bn, '"শীতের চাদর — নতুন স্টক"', '"Winter shawls — new stock"'),
+              leading: _bubble(c, Icons.campaign_rounded),
+              trailing: _pill(c, s(bn, '৯টি', '9'), tone: 'ok')),
+          _row(c, s(bn, 'WhatsApp স্ট্যাটাস · ১৬ ডিসেম্বর', 'WhatsApp status · 16 Dec'),
+              sub: s(bn, 'কোড SHEET50-WA', 'Code SHEET50-WA'),
+              leading: _bubble(c, Icons.chat_rounded, color: Brand.success),
+              trailing: _pill(c, s(bn, '৩টি', '3'), tone: 'ok')),
+        ]),
+        _gap(),
+        _note(c, Icons.info_outline_rounded,
+            s(bn, 'শুধু যে অর্ডারে কোড লেখা হয়েছে সেগুলোই গোনা হয়। অনুমানের সংখ্যা দেখাই না।',
+                'Only orders where the code was entered are counted. No guessed numbers.')),
+      ],
+      bottom: DsButton(label: s(bn, 'নতুন অফার কোড', 'New offer code'), icon: Icons.add_rounded, expand: true, onPressed: () {}));
+}
+
+Widget marketVerify(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget step(int n, String a, String b, String state) => _row(c, a,
+      sub: b,
+      leading: Container(
+        width: 32,
+        height: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: state == 'done' ? t.successBg : state == 'wait' ? t.primarySoft : t.cardAlt),
+        child: state == 'done'
+            ? Icon(Icons.check_rounded, size: 18, color: t.successInk)
+            : Text(bn ? '০১২৩৪৫'[n] : '$n',
+                style: Theme.of(c).textTheme.labelLarge?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+      ),
+      trailing: state == 'done'
+          ? _pill(c, s(bn, 'হয়েছে', 'Done'), tone: 'ok')
+          : state == 'wait'
+              ? _pill(c, s(bn, 'দেখা হচ্ছে', 'In review'), tone: 'warn')
+              : const Icon(Icons.chevron_right_rounded));
+  return _page(c, bn,
+      title: s(bn, 'বিক্রেতা যাচাই', 'Seller verification'),
+      children: [
+        DsCard(
+          child: Row(children: [
+            _bubble(c, Icons.storefront_rounded, size: 48),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _title(c, s(bn, 'রহমান স্টোর', 'Rahman Store')),
+                _body(c, s(bn, 'মিরপুর ১০, ঢাকা · মুদি', 'Mirpur 10, Dhaka · Grocery'), muted: true),
+              ]),
+            ),
+          ]),
+        ),
+        DsSectionHeader(s(bn, '৪টি ধাপ', '4 steps')),
+        _group(c, [
+          step(1, s(bn, 'জাতীয় পরিচয়পত্র', 'National ID'), s(bn, 'দুই পাশের ছবি', 'Photo of both sides'), 'done'),
+          step(2, s(bn, 'ট্রেড লাইসেন্স', 'Trade licence'), s(bn, 'ছবি বা PDF', 'Photo or PDF'), 'wait'),
+          step(3, s(bn, 'দোকানের লাইভ ছবি', 'Live shop photo'), s(bn, 'এখনই তোলা, সাইনবোর্ডসহ', 'Taken now, with the signboard'), 'todo'),
+          step(4, s(bn, 'bKash / Nagad নম্বর মেলানো', 'Match bKash / Nagad number'), s(bn, 'নিজের নামের নম্বর', 'A number in your own name'), 'todo'),
+        ]),
+        _gap(),
+        Wrap(spacing: Gap.sm, runSpacing: Gap.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          _body(c, s(bn, 'যাচাই হলে ক্রেতারা দেখবেন:', 'Once verified, buyers see:'), muted: true),
+          _pill(c, s(bn, 'যাচাই করা বিক্রেতা', 'Verified seller'), tone: 'ok', icon: Icons.verified_rounded),
+        ]),
+        _gap(),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'কাগজ শুধু যাচাইয়ের জন্য। ক্রেতারা কখনো দেখেন না। যাচাই শেষে ৯০ দিন পর মুছে যায়। সাধারণত ২ কাজের দিনে উত্তর।',
+                'Documents are used only to verify you. Buyers never see them. Deleted 90 days after review. Answer usually within 2 working days.'),
+            tone: 'ok'),
+      ],
+      bottom: DsButton(label: s(bn, 'পরের ধাপ: দোকানের ছবি', 'Next: shop photo'), icon: Icons.photo_camera_rounded, expand: true, onPressed: () {}));
+}
+
+// ---------------------------------------------------------------- registry
+
+final mocks = <Mock>[
+  const Mock('01_train_points', trainPoints),
+  const Mock('01_travel_shared', travelShared),
+  const Mock('02_wake_test', wakeTest),
+  const Mock('02_wake_history', wakeHistory),
+  const Mock('03_cctv_direct_scan', hikScan),
+  const Mock('03_cctv_direct_channels', hikChannels),
+  const Mock('03_cctv_direct_result', hikResult),
+  const Mock('04_remote_ask', remoteAsk),
+  const Mock('04_remote_helper', remoteHelper),
+  const Mock('05_meeting_lobby', meetLobby),
+  const Mock('05_meeting_call', meetCall),
+  const Mock('05_meeting_minutes', meetMinutes),
+  const Mock('06_legacy_nominee_view', legacyNomineeView),
+  const Mock('06_legacy_inactivity', legacyInactivity),
+  const Mock('07_job_alerts', jobAlerts),
+  const Mock('07_job_apply_cv', jobApplyCv),
+  const Mock('08_prochar_offer_code', procharOffer),
+  const Mock('08_market_seller_verify', marketVerify),
+];
+
+/// A phone-like status strip carrying the "mockup" tag, so nobody mistakes
+/// a mockup for a shipped screen (and the tag never covers the design).
+Widget _statusStrip(BuildContext c, bool bn) {
+  final dark = Theme.of(c).brightness == Brightness.dark;
+  final ink = dark ? Colors.white : const Color(0xFF1B1B1F);
+  final st = Theme.of(c).textTheme.labelSmall;
+  return Container(
+    height: 24,
+    color: dark ? Colors.black : const Color(0xFFC9D8F7),
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Row(children: [
+      Text(bn ? '৯:৪১' : '9:41', style: st?.copyWith(color: ink, fontWeight: FontWeight.w600)),
+      const Spacer(),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+        decoration: BoxDecoration(color: const Color(0xFF5F5E66), borderRadius: BorderRadius.circular(99)),
+        child: Text(bn ? 'নকশা — এখনো তৈরি হয়নি' : 'MOCKUP — not built yet',
+            style: st?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
+      ),
+      const Spacer(),
+      Icon(Icons.signal_cellular_alt_rounded, size: 14, color: ink),
+      const SizedBox(width: 4),
+      Icon(Icons.battery_full_rounded, size: 14, color: ink),
+    ]),
+  );
+}
+
+void main() {
+  setUpAll(() async {
+    await loadAppFonts();
+    // Material icons (the gallery loads them the same way).
+    final root = Platform.environment['FLUTTER_ROOT'] ??
+        '${Platform.environment['HOME']}/assisto/tools/flutter';
+    final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (icons.existsSync()) {
+      final l = FontLoader('MaterialIcons')
+        ..addFont(icons.readAsBytes().then((b) => ByteData.view(b.buffer)));
+      await l.load();
+    }
+    if (_outDir != null) Directory(_outDir!).createSync(recursive: true);
+  });
+
+  const variants = [('bn', Brightness.light), ('en', Brightness.light), ('bn', Brightness.dark)];
+  for (final m in mocks) {
+    for (final (lang, br) in variants) {
+      final name = '${m.id}_$lang${br == Brightness.dark ? '_dark' : ''}';
+      testWidgets('mockup $name', (tester) async {
+        debugDisableShadows = false;
+        DsPerf.debugLite = false;
+        try {
+        await tester.binding.setSurfaceSize(const Size(360, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final key = GlobalKey();
+        final bn = lang == 'bn';
+        await tester.pumpWidget(RepaintBoundary(
+          key: key,
+          child: MediaQuery(
+            data: const MediaQueryData(size: Size(360, 800)),
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              locale: Locale(lang),
+              supportedLocales: const [Locale('bn'), Locale('en')],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              theme: AssistoTheme.light,
+              darkTheme: AssistoTheme.dark,
+              themeMode: br == Brightness.light ? ThemeMode.light : ThemeMode.dark,
+              home: Builder(
+                  builder: (c) => Column(children: [
+                        _statusStrip(c, bn),
+                        Expanded(child: m.build(c, bn)),
+                      ])),
+            ),
+          ),
+        ));
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+        expect(tester.takeException(), isNull);
+        if (_outDir != null) {
+          final boundary = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+          final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 2.0)) as ui.Image;
+          final bytes = await tester.runAsync(() => image.toByteData(format: ui.ImageByteFormat.png));
+          File('$_outDir/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+          image.dispose();
+        }
+        } finally {
+          debugDisableShadows = true;
+          DsPerf.debugLite = null;
+        }
+      });
+    }
+  }
+}
