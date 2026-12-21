@@ -145,8 +145,8 @@ class MoneyField extends StatelessWidget {
 }
 
 /// Parse a user-typed taka string to a non-negative taka num, or null if blank.
-/// Bangla digits (a Bangla keyboard types ১২০) and thousands commas are
-/// accepted: reality SV_biz_product_save showed "৳ ১২০" refused as
+/// Bangla digits (what a Bangla keyboard types) and thousands commas are
+/// accepted: reality SV_biz_product_save showed a Bangla-digit 120 refused as
 /// "Selling price is invalid", so a product could not be saved at all.
 num? parseTaka(String s) {
   final t = normalizeDigits(s).replaceAll(RegExp(r'[,\s]'), '');
