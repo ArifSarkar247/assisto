@@ -1565,11 +1565,66 @@ class InviteView(APIView):
 
 # ---------- agent thread (conversation-first, rule-based; AI-optional) ----------
 
+_HOME_INFLIGHT = "homeinflight"   # home-slownet: PaCollectionItem collection
+_HOME_INFLIGHT_S = 90             # > gunicorn's 60 s worker limit
+
+
+def _home_claim(user, cid):
+    """home-slownet: mark this home-chat client_id as being answered. False
+    when another request (any worker) is answering the SAME message right
+    now — the stream dropped on a flaky network and the app's fallback /
+    "Send again" arrived while the first turn was still running. Without
+    this the second request ran the whole turn again: a second AI call, a
+    second charge, a second saved turn. A stale mark (a worker killed
+    mid-turn) expires after _HOME_INFLIGHT_S. Never blocks on its own error."""
+    from .models import PaCollectionItem
+    try:
+        with transaction.atomic():
+            # one claim at a time per user, across gunicorn workers
+            User.objects.select_for_update().filter(pk=user.pk).first()
+            qs = PaCollectionItem.objects.filter(user=user, collection=_HOME_INFLIGHT)
+            qs.filter(created_at__lt=timezone.now()
+                      - timedelta(seconds=_HOME_INFLIGHT_S)).delete()
+            if qs.filter(data__cid=cid).exists():
+                return False
+            PaCollectionItem.objects.create(user=user, collection=_HOME_INFLIGHT,
+                                            data={"cid": cid})
+            return True
+    except Exception:  # noqa: BLE001 — bookkeeping never blocks a user
+        return True
+
+
+def _home_release(user, cid):
+    from .models import PaCollectionItem
+    try:
+        PaCollectionItem.objects.filter(user=user, collection=_HOME_INFLIGHT,
+                                        data__cid=cid).delete()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 class AgentView(APIView):
     """Turns a Bangla/English message into an action + a thread card.
     Only creates the user's OWN data; nothing external without a future
     approval card. Works with no AI key."""
     def post(self, request):
+        # home-slownet: one running turn per client_id. An already answered
+        # id is replayed inside _post; one still being answered gets 409
+        # in_progress (the app waits for it, like the Assisto AI chat).
+        from . import ai_chat_guard as G
+        cid = G.client_id(request)
+        if not cid or not (request.data.get("text") or "").strip():
+            return self._post(request)
+        u = request.user
+        if _home_replay(u, cid) is None and not _home_claim(u, cid):
+            from .views_chat import _in_progress
+            return _in_progress(req_lang(request))
+        try:
+            return self._post(request)
+        finally:
+            _home_release(u, cid)
+
+    def _post(self, request):
         from . import agent as agent_brain
         from decimal import Decimal
         lang = req_lang(request)

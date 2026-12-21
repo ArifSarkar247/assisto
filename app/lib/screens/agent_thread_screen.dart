@@ -19,6 +19,8 @@ import '../widgets/chat_cards.dart';
 import '../widgets/voice_input.dart';
 import '../widgets/ai_report.dart';
 import '../widgets/ai_turn_meta.dart'; // aibar
+import '../offline/net_status.dart' show NetTimeoutException; // home-slownet
+import '../offline/offline_store.dart'; // home-slownet
 
 /// own-device (owner 24 Oct): an /alerts row about the signed-in user's OWN
 /// protected phone (anti-theft, owner_id == me). The home urgent card never
@@ -121,6 +123,11 @@ class AgentThreadScreen extends StatefulWidget {
   /// SharedPreferences key of the home thread that survives restarts.
   static const sessionKey = 'home_session_id';
 
+  /// home-slownet: text typed but not sent (or a message that did not go
+  /// out) when the user left the chat — put back in the box next time.
+  /// OfflineStore: encrypted, per account, wiped on sign-out.
+  static const draftSlot = 'home_chat_draft';
+
   /// Whether a failed restore means the saved thread is GONE (deleted, or
   /// not this user's) and must be forgotten. Offline / timeout / 5xx keep it:
   /// the thread is still on the server and comes back on the next start.
@@ -189,8 +196,45 @@ class _AgentThreadScreenState extends State<AgentThreadScreen>
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _voice.loadMode();
+      _restoreDraft();
       _restoreThread();
     });
+  }
+
+  // home-slownet: the account the draft belongs to (read once; dispose()
+  // may not look up providers).
+  Object? _draftUid;
+  bool _draftOn = false;
+
+  Future<void> _restoreDraft() async {
+    if (!mounted) return;
+    _draftUid = context.read<AppState>().user?.id;
+    _draftOn = true;
+    if (widget.initialSend != null) return;
+    final v = await OfflineStore.instance.read(_draftUid, AgentThreadScreen.draftSlot);
+    if (!mounted || v is! String || v.trim().isEmpty) return;
+    if (_input.text.trim().isEmpty) {
+      _input.text = v;
+      _input.selection = TextSelection.collapsed(offset: v.length);
+      _rebuild();
+    }
+    unawaited(OfflineStore.instance.remove(_draftUid, AgentThreadScreen.draftSlot));
+  }
+
+  void _saveDraft() {
+    if (!_draftOn) return;
+    var d = _input.text.trim().isEmpty ? '' : _input.text;
+    if (d.isEmpty) {
+      for (final m in _msgs.reversed) {
+        if (m.user && m.failed) {
+          d = m.text;
+          break;
+        }
+      }
+    }
+    unawaited(d.isEmpty
+        ? OfflineStore.instance.remove(_draftUid, AgentThreadScreen.draftSlot)
+        : OfflineStore.instance.write(_draftUid, AgentThreadScreen.draftSlot, d));
   }
 
   void _rebuild() {
@@ -268,6 +312,7 @@ class _AgentThreadScreenState extends State<AgentThreadScreen>
 
   @override
   void dispose() {
+    _saveDraft(); // home-slownet: never lose what was typed
     _streamSub?.cancel();
     _typeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
@@ -379,8 +424,7 @@ class _AgentThreadScreenState extends State<AgentThreadScreen>
       final Map<String, dynamic>? streamed = await _streamTurn(app.api, mine);
       if (!mounted) return;
       if (streamed != null && streamed['_stopped'] == true) return;
-      final r = streamed ??
-          await app.api.agent(text, sessionId: _sessionId, clientId: mine.clientId);
+      final r = streamed ?? await _agentTurn(app.api, mine);
       final sid = r['session_id']?.toString();
       if (sid != null && sid.isNotEmpty && sid != _sessionId) {
         _sessionId = sid;
@@ -449,6 +493,23 @@ class _AgentThreadScreenState extends State<AgentThreadScreen>
     }
   }
 
+  /// POST /agent for [mine]. home-slownet: 409 in_progress = the server is
+  /// still answering an earlier try of this SAME message (e.g. the stream's
+  /// connection dropped while the answer was being made) — wait for that
+  /// answer (replayed, charged once) instead of saying "not sent".
+  Future<Map<String, dynamic>> _agentTurn(ApiClient api, _Msg mine) async {
+    var tries = 0;
+    while (true) {
+      try {
+        return await api.agent(mine.text,
+            sessionId: _sessionId, clientId: mine.clientId);
+      } catch (e) {
+        if (!isTurnInProgress(e) || ++tries > 30 || !mounted) rethrow;
+        await Future<void>.delayed(const Duration(seconds: 2));
+      }
+    }
+  }
+
   // ---------------- aileft: streaming + Stop ----------------
 
   /// One home turn over POST /agent/stream. Returns the full /agent body when
@@ -512,11 +573,15 @@ class _AgentThreadScreenState extends State<AgentThreadScreen>
       });
     }
     final e = err;
-    if (body == null && e is ApiException &&
+    if (body == null && e is ApiException && !isTurnInProgress(e) &&
         (e.status == 402 || e.status == 429 || e.status == 409 ||
             isOutOfCredits(e))) {
       throw e;
     }
+    // home-slownet: no answer in time = the network is not carrying bytes;
+    // a second wait on POST /agent would only double the spinner. "Not
+    // sent" + Send again (same client id: the server answers it once).
+    if (body == null && e is NetTimeoutException) throw e;
     return body;
   }
 
