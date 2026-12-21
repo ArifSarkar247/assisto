@@ -4,8 +4,8 @@
 //   2 A adds a spend on A's phone (the real sheet) -> B's account reads the
 //     SAME row from the server, with who paid and who wrote it
 //   3 B records a spend A paid, sending it TWICE with one client_ref (a retry
-//     after a lost reply) -> ONE row; A's open ledger shows it with
-//     "Added by <B>" after a refresh
+//     after a lost reply) -> ONE row; A's open ledger shows it after a
+//     refresh, and the server names B as the one who wrote it
 //   4 both read the family history (who added what)
 //   5 D — signed in, but in nobody's family — gets 404 on read and on add
 import 'package:flutter/material.dart';
@@ -83,7 +83,7 @@ void registerFamLedgerFlows() {
       await f.shot('a_added');
     });
     final noteB = 'ledger B gas $tag';
-    await f.step('B records a spend A paid, sent twice -> one row, "Added by B" on A\'s phone', () async {
+    await f.step('B records a spend A paid, sent twice -> one row, on A\'s phone; server says B wrote it', () async {
       final body = {
         'family': fid, 'payer': 'u$aId', 'total_poisha': 50001,
         'members': ['self', 'u$aId'], 'note': noteB, 'client_ref': 'e2e-b-$tag',
@@ -97,9 +97,12 @@ void registerFamLedgerFlows() {
       if (n != 1) throw TestFailure('A sees $n copies of B\'s spend (want 1)');
       await f.tap(find.byTooltip(f.t.refresh).first, settleSeconds: 3);
       await f.scrollToBuilt(find.text(noteB), seconds: 20, what: 'B\'s spend on A\'s ledger');
-      await f.scrollToBuilt(find.byKey(ValueKey('fa-added-by-$eid')), seconds: 10,
-          what: '"Added by B" line');
-      await f.shot('b_added_by');
+      // who wrote it is proven on the server (the card line awaits the owner's yes)
+      final mineRow = (all['expenses'] as List).cast<Map>().firstWhere((e) => e['id'] == eid);
+      if (mineRow['added_by'] != 'u$bId' || '${mineRow['added_by_name']}'.isEmpty) {
+        throw TestFailure('A does not see that B wrote it: $mineRow');
+      }
+      await f.shot('b_row_on_a');
     });
     await f.step('both read the family history (who added what)', () async {
       for (final c in [api, apiB]) {

@@ -252,9 +252,8 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final pn = '${e['payer_name'] ?? ''}';
     // famledger: 'self' reads as "Myself" like the split rows below it
     final payerName = pn.isNotEmpty && e['payer'] != 'self' ? pn : _name(e['payer']);
-    // famledger: who WROTE it, when that is not the payer (shared ledger)
-    final addedBy = e['added_by'] == 'self' ? _name('self') : '${e['added_by_name'] ?? ''}';
-    final showAddedBy = _shared && addedBy.isNotEmpty && e['added_by'] != e['payer'];
+    // famledger: the server also sends added_by / added_by_name; the card
+    // line for it waits for the owner's yes (mockup 19_family_ledger_card_added_by).
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.md),
       child: Card(
@@ -272,10 +271,6 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                           style: Theme.of(context).textTheme.titleMedium),
                       Text(AppLocalizations.of(context).faPaidBy.replaceFirst('%s', payerName),
                           style: TextStyle(color: scheme.onSurfaceVariant)),
-                      if (showAddedBy)
-                        Text(AppLocalizations.of(context).fcShopAddedBy(addedBy),
-                            key: ValueKey('fa-added-by-${e['id']}'),
-                            style: TextStyle(color: scheme.onSurfaceVariant)),
                     ]),
               ),
               Text(FamAcctLocal.fmtPoisha(totalP),
