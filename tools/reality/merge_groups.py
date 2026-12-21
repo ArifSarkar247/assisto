@@ -42,7 +42,7 @@ FILE_GROUP = {
 }
 
 
-OPTIN_GROUPS = {"mess"}   # keep in sync with reality.yml `optin`
+OPTIN_GROUPS = {"mess", "famledger"}   # keep in sync with reality.yml `optin` (famledger: flow 13d is the family group's, run alone)
 
 
 def register_groups():
