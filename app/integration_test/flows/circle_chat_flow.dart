@@ -956,9 +956,19 @@ void registerCircleChatFlows() {
       final onScreen = all.hitTestable();
       await f.waitFor(onScreen, seconds: 30, what: '"$text" on screen');
       for (var i = 1; i <= 3; i++) {
-        await f.tester.longPress(onScreen.first, warnIfMissed: false);
+        if (i == 2) {
+          // a longer, hand-held press (1.5 s) instead of the 0.6 s one
+          final g = await f.tester.startGesture(f.tester.getCenter(onScreen.first));
+          await f.pumpFor(const Duration(milliseconds: 1500));
+          await g.up();
+        } else {
+          await f.tester.longPress(onScreen.first, warnIfMissed: false);
+        }
         await f.pumpFor(const Duration(milliseconds: 1500));
-        if (sheet.evaluate().isNotEmpty) return;
+        if (sheet.evaluate().isNotEmpty) {
+          if (i > 1) f.note('long-press on "$text": menu opened on try $i');
+          return;
+        }
         final rects = [
           for (var k = 0; k < all.evaluate().length; k++) '${f.tester.getRect(all.at(k))}'
         ];
@@ -979,7 +989,18 @@ void registerCircleChatFlows() {
             'sheets: ${find.byType(BottomSheet).evaluate().length}; '
             'err: ${'${f.tester.takeException() ?? ''}'.split('\n').first}; hit: $path)');
       }
-      throw TestFailure('long-press on "$text" never opened the message menu');
+      // diagnostic only (the flow still fails): does the bubble's OWN
+      // long-press handler open the menu when called directly?
+      final bub = find.ancestor(of: onScreen.first, matching: find.byType(CircleBubble));
+      var direct = 'n/a';
+      if (bub.evaluate().isNotEmpty) {
+        f.tester.widget<CircleBubble>(bub.first).onLongPress?.call();
+        await f.pumpFor(const Duration(milliseconds: 1500));
+        direct = sheet.evaluate().isNotEmpty ? 'OPENS the menu' : 'opens NOTHING';
+        if (sheet.evaluate().isNotEmpty) await f.shot('direct-handler-menu');
+      }
+      throw TestFailure('long-press on "$text" never opened the message menu '
+          '(handler called directly: $direct)');
     }
 
     Future<void> menu(String label) async {

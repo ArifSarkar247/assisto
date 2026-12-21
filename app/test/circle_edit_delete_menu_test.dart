@@ -115,6 +115,8 @@ void main() {
     }
     await lp('Question');
     await menu(en.circleActionReply);
+    await tester.tap(find.byType(TextField).last, warnIfMissed: false);
+    await tester.pump();
     await tester.enterText(find.byType(TextField).last, 'Answer');
     await tester.pump();
     await tester.tap(find.byIcon(Icons.send_rounded));
@@ -122,6 +124,8 @@ void main() {
     await tester.pump(const Duration(seconds: 8));
     await lp('Answer');
     await menu(en.circleActionEdit);
+    await tester.tap(find.byType(TextField).last, warnIfMissed: false);
+    await tester.pump();
     await tester.enterText(find.byType(TextField).last, 'Answer edited');
     await tester.pump();
     await tester.tap(find.byTooltip(en.save).hitTestable());
