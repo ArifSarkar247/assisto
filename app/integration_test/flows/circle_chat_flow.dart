@@ -27,6 +27,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart' show HitTestResult;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -53,6 +54,7 @@ import 'package:assisto/screens/circle_group_chat_screen.dart';
 import 'package:assisto/screens/e2_restore_screen.dart';
 import 'package:assisto/security/secret_store.dart';
 import 'package:assisto/state.dart' show Settings;
+import 'package:assisto/widgets/circle_bubble.dart' show CircleBubble;
 
 import '../support/harness.dart';
 
@@ -549,10 +551,14 @@ void registerCircleChatFlows() {
     await _setup(f);
     final b = _ctx.b!;
     final slow = _Slow(1500 * 1024);
+    // downloads at a slower phone-like rate: the 20 MB video then needs ~30 s,
+    // so the airplane cut (shot + adb round trip after 30 %) always lands
+    // mid-download (at 1.5 MB/s the rest could finish before the cut)
+    final slowDl = _Slow(700 * 1024);
     final upBefore = MediaOutbox.instance.transport;
     final dlBefore = MediaCache.instance.transport;
     MediaOutbox.instance.transport = HttpMediaTransport(client: slow);
-    MediaCache.instance.transport = HttpMediaTransport(client: slow);
+    MediaCache.instance.transport = HttpMediaTransport(client: slowDl);
     try {
       late int edgeAB;
       final photoName = 'cc_photo_$_tag.png';
@@ -674,10 +680,25 @@ void registerCircleChatFlows() {
         await f.back();
         final ref = await _peerSendMedia(f, b, outB, 'video', path,
             name: name, mime: 'video/mp4', w: 1280, h: 720, ms: 20000, thumb: thumb);
-        slow.ranges.clear();
+        slowDl.ranges.clear();
         await _openChatWith(f, Seed.nameB);
+        // run 50843822598: on the emulator's Wi-Fi the bubble downloads BY
+        // ITSELF (WhatsApp-like auto-download) — the old wait for a Download
+        // button let the whole 20 MB finish unseen (progress "-1" =
+        // decrypting). Tap the button only when the app shows one (mobile
+        // data / auto-download off); otherwise follow the automatic download.
         final dl = find.byKey(Key('cm-dl-$ref'));
-        if (await f.appears(dl, seconds: 25)) await f.tap(dl, settleSeconds: 1);
+        for (var i = 0; i < 100; i++) {
+          if (MediaCache.instance.states.value[ref] != null) break;
+          if (dl.evaluate().isNotEmpty) {
+            await f.tap(dl, settleSeconds: 1);
+            break;
+          }
+          await f.pumpFor(const Duration(milliseconds: 250));
+        }
+        if (File('${MediaDirs.rootSync}/files/$ref.mp4').existsSync()) {
+          throw TestFailure('the video was already downloaded before the cut');
+        }
         var p = 0.0;
         for (var i = 0; i < 240 && p < 0.3; i++) {
           p = MediaCache.instance.states.value[ref]?.progress ?? p;
@@ -699,9 +720,9 @@ void registerCircleChatFlows() {
           return File('$root/files/${ref}.mp4').existsSync() &&
               MediaCache.instance.states.value[ref] == null;
         }, seconds: 240);
-        final resumed = slow.ranges.where((r) => r.$1 > 0 && r.$2 == 206).toList();
-        f.note('download calls (from, status): ${slow.ranges}');
-        if (resumed.isEmpty) throw TestFailure('no resumed (Range, 206) download: ${slow.ranges}');
+        final resumed = slowDl.ranges.where((r) => r.$1 > 0 && r.$2 == 206).toList();
+        f.note('download calls (from, status): ${slowDl.ranges}');
+        if (resumed.isEmpty) throw TestFailure('no resumed (Range, 206) download: ${slowDl.ranges}');
         final size = File('${MediaDirs.rootSync}/files/${ref}.mp4').lengthSync();
         if (size != bv.length) throw TestFailure('A\'s video is $size bytes, want ${bv.length}');
         await f.shot('bvideo-done');
@@ -921,18 +942,63 @@ void registerCircleChatFlows() {
     final b = _ctx.b!;
     final q = 'Question from B $_tag';
     late int qid;
+    // run 50843822598 / 50877434097 / 50883381516: the SECOND long-press on
+    // the same bubble (the edited answer) opened NO menu, while the bubble's
+    // own handler opens it when called directly. Root cause (test binding,
+    // not the app): the menu is a route pushed while the finger is still
+    // down, so the Navigator cancels that pointer (GestureBinding
+    // .cancelPointer -> a framework-made PointerCancelEvent). The live
+    // integration-test binding treats that event as a "device" event and
+    // DROPS it, so the bubble's long-press recognizer never resets and
+    // ignores every later press on that bubble. A real phone delivers the
+    // cancel (repro: test/circle_edit_delete_menu_test.dart, live binding).
+    // Each press here therefore lets framework/device pointer events through,
+    // as on a phone, and must really open the menu (one press, no
+    // retry; on a miss the note says what was hit).
+    final sheet = find.byKey(const Key('c3-react-more'));
     Future<void> longPress(String text) async {
-      final t = _sees(text).last;
-      await f.waitFor(t, seconds: 30, what: '"$text"');
-      await f.tester.longPress(t, warnIfMissed: false);
-      await f.pumpFor(const Duration(milliseconds: 1500));
+      final all = _sees(text);
+      final onScreen = all.hitTestable();
+      await f.waitFor(onScreen, seconds: 30, what: '"$text" on screen');
+      final bind = f.h.binding;
+      final was = bind.shouldPropagateDevicePointerEvents;
+      bind.shouldPropagateDevicePointerEvents = true; // see above
+      try {
+        await f.tester.longPress(onScreen.first, warnIfMissed: false);
+        await f.pumpFor(const Duration(milliseconds: 1500));
+      } finally {
+        bind.shouldPropagateDevicePointerEvents = was;
+      }
+      if (sheet.evaluate().isNotEmpty) return;
+      // what the press really hit + the bubble's own state
+      final hr = HitTestResult();
+      WidgetsBinding.instance
+          .hitTestInView(hr, f.tester.getCenter(onScreen.first), f.tester.view.viewId);
+      final path = hr.path.take(14).map((e) => e.target.runtimeType).join('>');
+      final bub = find.ancestor(of: onScreen.first, matching: find.byType(CircleBubble));
+      var st = 'no bubble';
+      if (bub.evaluate().isNotEmpty) {
+        final w = f.tester.widget<CircleBubble>(bub.first);
+        final m = w.msg;
+        st = 'id=${m.id} mine=${m.mine} status=${m.status} deleted=${m.deleted} '
+            'pending=${m.pending} job=${m.mediaJob != null} lp=${w.onLongPress != null}';
+      }
+      throw TestFailure('long-press on "$text" opened no message menu (bubble: $st; hit: $path)');
     }
 
     Future<void> menu(String label) async {
-      final m = find.text(label).last;
-      await f.tester.ensureVisible(m);
+      final m = find.descendant(of: find.byType(BottomSheet), matching: find.text(label));
+      if (m.evaluate().isEmpty) {
+        final items = [
+          for (final w in f.tester.widgetList<ListTile>(
+              find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile))))
+            (w.title is Text) ? (w.title as Text).data : '?'
+        ];
+        throw TestFailure('the message menu has no "$label": $items');
+      }
+      await f.tester.ensureVisible(m.first);
       await f.pumpFor(const Duration(milliseconds: 400));
-      await f.tap(m, settleSeconds: 1.5);
+      await f.tap(m.first, settleSeconds: 1.5);
     }
 
     await f.step('B asks; A replies from the long-press menu (quote kept)', () async {

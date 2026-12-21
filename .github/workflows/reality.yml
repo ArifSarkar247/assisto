@@ -73,14 +73,16 @@ jobs:
           # gap-money: opt-in single-feature groups (never part of "all")
           optin = ["mess", "kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "chat", "cx", "quranblood"]  # + vehicle-e2e (12v) + itag-proof + circle-chat + circle-extras (cx)
           # nightly rotation ("mess" is left out: its flows are the family group's).
-          # "chat" (85 min) is OUT until cc2 (20 MB download resume) and cc5
-          # (delete for everyone from the long-press menu) are fixed — run
-          # 50843822598 graded them C; until then it shows as N here and must
-          # be run by hand (only=chat). Put it back when only=chat is green.
+          # "chat" is back IN the rotation (21 Dec): cc2 (the bubble's Wi-Fi
+          # auto-download vs a Download-button wait; real Range 206 resume)
+          # and cc5 (the live test binding dropped the menu route's pointer
+          # cancel) are fixed and only=chat is green (run 50890848978). Not in
+          # the core set: its own runner needs ~85 min (job timeout 85) and two
+          # 20 MB transfers every night buy nothing over every 4th night.
           # "cx" is OUT too: cx1 asserts a real push fan-out, and settings_ci has
           # no (fake) FCM, so it can never pass here (run 50856922096); its
           # proof runs in e2e.yml (group start+chanlink, settings_e2eproof).
-          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood"]
+          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood", "chat"]
           if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
               d = datetime.datetime.now(datetime.timezone.utc).toordinal()
               want = allg + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
