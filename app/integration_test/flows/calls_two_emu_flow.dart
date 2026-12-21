@@ -1560,7 +1560,16 @@ void registerGroupCallsTwoEmuFlows() {
             final ga = e.aGroup;
             final leg = ga.legIds.where((l) => ga.legPeer(l) == bId).toList();
             if (leg.isEmpty) return (-1, -1);
-            final s = await f.net(() => ga.media.stats(leg.single));
+            // the leg's peer may be mid-rebuild (A re-negotiates a dead leg):
+            // no peer = nothing received (run 50911451592 threw here)
+            final s = await f.net(() async {
+              try {
+                return await ga.media.stats(leg.single);
+              } catch (_) {
+                return null;
+              }
+            });
+            if (s == null) return (-1, -1);
             return (leg.single, s.audioPacketsIn ?? 0);
           }
           final (l0, p0) = await fromB();
