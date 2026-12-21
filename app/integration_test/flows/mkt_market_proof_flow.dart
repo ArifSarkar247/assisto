@@ -38,7 +38,8 @@
 //        deal refused; A reports a need (server row)
 //   mm4  seller side: A sees D's need (no D name / phone), bids ৯৫০ typed in
 //        Bangla digits -> ৳950 on the server; D accepts -> A marks delivered
-//        -> A's Business order delivered
+//        -> A's Business order delivered; careermkt: a note asking for an
+//        advance or carrying a phone number is refused in Bangla, nothing stored
 //   mm5  offline: Market opened offline -> honest Bangla error + Try again;
 //        need form offline -> error, text kept; Bangla 200% tabs/need/form
 import 'dart:io';
@@ -881,9 +882,34 @@ void registerMktMarketProofFlows() {
       await f.waitFor(find.byType(MarketNeedScreen), what: 'need (seller view)');
     });
     late int nid;
-    await f.step('bid ৯৫০ per litre, ২৪ hours typed in Bangla digits -> ৳950 on the server', () async {
+    // careermkt (COD only / sealed offers): a note asking for an advance, or
+    // carrying a phone number, is refused by the server with a Bangla reason
+    // and NO offer is stored; "অগ্রিম লাগবে না" is allowed
+    for (final bad in const [
+      ['অগ্রিম ২০০ টাকা বিকাশে দিন', 'advance'],
+      ['ফোন দিন ০১৭১১ ২২৩৩৪৪', 'phone'],
+    ]) {
+      await f.step('note "${bad[0]}" -> refused in Bangla (${bad[1]}), no offer on the server', () async {
+        await f.tester.enterText(find.byKey(const Key('amk-b-price')), '৯৫০');
+        await f.tester.enterText(find.byKey(const Key('amk-b-hours')), '২৪');
+        await f.tester.enterText(find.byKey(const Key('amk-b-notes')), bad[0]);
+        await f.pumpFor(const Duration(milliseconds: 500));
+        final send = find.byKey(const Key('amk-b-send'));
+        await f.tester.ensureVisible(send);
+        await f.tap(send, settleSeconds: 3);
+        final why = bad[1] == 'advance' ? 'শুধু ক্যাশ অন ডেলিভারি' : 'নোটে ফোন নম্বর দেবেন না';
+        await f.waitFor(_sees(why), seconds: 15, what: 'the Bangla refusal ($why)');
+        await f.shot('mm-bid-refused-${bad[1]}');
+        final sell = ((await f.net(() => api.getJson('/market/sell')))['needs'] as List).cast<Map>();
+        final n = sell.firstWhere((x) => x['title'] == oil);
+        if (n['my_bid'] != null) throw TestFailure('an offer was stored despite the refusal: ${n['my_bid']}');
+        await f.pumpFor(const Duration(seconds: 4));      // let the snack bar go
+      });
+    }
+    await f.step('bid ৯৫০ per litre, ২৪ hours typed in Bangla digits, note "অগ্রিম লাগবে না" -> ৳950 on the server', () async {
       await f.tester.enterText(find.byKey(const Key('amk-b-price')), '৯৫০');
       await f.tester.enterText(find.byKey(const Key('amk-b-hours')), '২৪');
+      await f.tester.enterText(find.byKey(const Key('amk-b-notes')), 'অগ্রিম লাগবে না');
       await f.pumpFor(const Duration(milliseconds: 500));
       await f.shot('mm-bid-form');
       final send = find.byKey(const Key('amk-b-send'));
@@ -894,7 +920,9 @@ void registerMktMarketProofFlows() {
       final n = sell.firstWhere((x) => x['title'] == oil);
       nid = (n['id'] as num).toInt();
       final mb = (n['my_bid'] as Map?) ?? const {};
-      if (mb['unit_price'] != 95000 || mb['delivery_hours'] != 24) throw TestFailure('A\'s bid: $mb');
+      if (mb['unit_price'] != 95000 || mb['delivery_hours'] != 24 || mb['notes'] != 'অগ্রিম লাগবে না') {
+        throw TestFailure('A\'s bid: $mb');
+      }
     });
     await f.step('D accepts -> A (seller) sees the COD deal -> marks delivered -> Business order delivered', () async {
       final d = await _person(f, _phoneD);
@@ -973,6 +1001,10 @@ void registerMktMarketProofFlows() {
           _noLayoutError(f, 'tab $tab');
         }
         await f.tap(find.byKey(const Key('amk-guide-btn')).first, settleSeconds: 2);
+        // careermkt: the safety / responsibility line (check before paying,
+        // never an advance, seller is responsible, hotline ১৬১২১)
+        final g6 = find.text(_bn.amkGuide6);
+        await f.scrollToBuilt(g6, what: 'guide safety line');
         await f.shot('mm-200-guide');
         _noLayoutError(f, 'guide');
       } finally {

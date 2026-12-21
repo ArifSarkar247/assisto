@@ -86,7 +86,7 @@ BOARD = {
     "fm3_offline_help_retry_bn200": [44],
     # e2e-27-34: Job Hunter + Unseen World (e2e.yml group=start+jobtravel)
     "jh1_add_filter_tracker_bn": [27], "jh2_sources_search_track_deadline": [27],
-    "jh3_apply_email_offline_bn200": [27],
+    "jh3_apply_email_offline_bn200": [27], "jh4_reliefweb_ngo_jobs_deadline": [27],
     "uw1_find_save_share_bn": [34], "uw2_offline_directions_bn200": [34],
     # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
     "cv1_build_bangla_digits_reopen": [28], "cv2_polish_guard_pdf_print": [28],

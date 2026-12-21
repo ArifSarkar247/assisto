@@ -673,13 +673,17 @@ def mcq_submit(user, topic, answers, lang):
 CAREERJET_URL = "https://search.api.careerjet.net/v4/query"
 
 
-def _careerjet_query(api_key, keywords, now=None):
-    """One query per job type per day, cached in WorldFeed 'jobs_<type>'."""
+def _careerjet_query(api_key, keywords, now=None, user_ip="", user_agent="", page_size=10):
+    """One query per job type per day, cached in WorldFeed 'jobs_<type>'.
+    careermkt: Careerjet's API terms say user_ip / user_agent are "the IP
+    address of the user whose action triggered the API call" — a user's own
+    search passes the real ones; only the daily alert cron (no user request)
+    falls back to the server's own identity."""
     import base64
     from urllib.parse import urlencode
     params = {"locale_code": "en_BD", "keywords": keywords, "location": "Bangladesh",
-              "sort": "date", "page_size": 10, "user_ip": "127.0.0.1",
-              "user_agent": WF.USER_AGENT}
+              "sort": "date", "page_size": page_size, "user_ip": user_ip or "127.0.0.1",
+              "user_agent": (user_agent or WF.USER_AGENT)[:300]}
     auth = base64.b64encode(("%s:" % api_key).encode()).decode()
     st, raw = _fetch("GET", CAREERJET_URL + "?" + urlencode(params),
                      {"Authorization": "Basic " + auth, "Accept": "application/json"})
@@ -698,8 +702,10 @@ def parse_careerjet(doc):
         title = WF.clean_text(j.get("title") or "")[:160]
         if not title or not url.startswith("https://"):
             continue
+        locs = j.get("locations")
         out.append({"id": url[-64:], "title": title,
-                    "company": WF.clean_text(j.get("company") or "")[:80], "url": url})
+                    "company": WF.clean_text(j.get("company") or "")[:80], "url": url,
+                    "location": WF.clean_text(locs if isinstance(locs, str) else "")[:80]})
     return out
 
 

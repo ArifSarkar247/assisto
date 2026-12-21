@@ -578,6 +578,54 @@ def _wrap_safe_fetch(real):
     return fake_safe_fetch
 
 
+# careermkt: CI-only fake ReliefWeb jobs API (api.reliefweb.int/v2/jobs). Only
+# the HTTP hop (world_service._fetch) is replaced for THAT host; the real
+# adapter (appname check, Bangladesh filter, parsing, link-only, per-source
+# report, cache) runs. appname "assisto-ci" is "approved"; any other gets 403
+# like the real API. A query containing "officer" has 2 openings; anything
+# else has none. Closing dates are always 20 days ahead (so the deadline
+# reminders are in the future).
+RELIEFWEB_APPNAME = "assisto-ci"
+
+
+def reliefweb_doc(query, now=None):
+    from datetime import timedelta
+    from django.utils import timezone
+    now = now or timezone.now()
+    close = (now + timedelta(days=20)).date().isoformat() + "T00:00:00+00:00"
+    made = now.date().isoformat() + "T00:00:00+00:00"
+    if "officer" not in (query or "").lower():
+        return {"count": 0, "data": []}
+    return {"count": 2, "data": [
+        {"id": 9001, "fields": {"title": "Protection Officer (CI)",
+                                "url": "https://reliefweb.int/node/9001",
+                                "url_alias": "https://reliefweb.int/job/9001/protection-officer-ci",
+                                "source": [{"name": "UNHCR (CI)"}], "city": [{"name": "Cox's Bazar"}],
+                                "country": [{"name": "Bangladesh"}],
+                                "date": {"created": made, "closing": close}}},
+        {"id": 9002, "fields": {"title": "Field Officer (CI)",
+                                "url": "https://reliefweb.int/job/9002/field-officer-ci",
+                                "source": [{"name": "BRAC (CI)"}], "city": [{"name": "Dhaka"}],
+                                "country": [{"name": "Bangladesh"}],
+                                "date": {"created": made, "closing": close}}}]}
+
+
+def _wrap_ws_fetch(real):
+    def fake_fetch(method, url, headers=None, body=None, *a, **kw):
+        from urllib.parse import parse_qs, urlparse
+        u = urlparse(url)
+        if u.hostname != "api.reliefweb.int":
+            return real(method, url, headers, body, *a, **kw)
+        q = parse_qs(u.query)
+        ok = (q.get("appname") or [""])[0] == RELIEFWEB_APPNAME and \
+            (q.get("filter[value]") or [""])[0] == "BGD"
+        record("jobboard", host=u.hostname, board="reliefweb", status=200 if ok else 403)
+        if not ok:
+            return 403, b'{"error":{"message":"appname not approved"}}'
+        return 200, json.dumps(reliefweb_doc((q.get("query[value]") or [""])[0])).encode()
+    return fake_fetch
+
+
 # ------------------------------------------------------------------ install
 def install():
     from core import ai, maps_cost, otp, push, sms_gateway, sms_service, vision_providers
@@ -624,6 +672,8 @@ def install():
     # plans-credits: the fake payment gateway (OFF until a flow turns it on)
     from core import link_preview
     link_preview.safe_fetch = _wrap_safe_fetch(link_preview.safe_fetch)   # e2e-27-34
+    from core import world_service
+    world_service._fetch = _wrap_ws_fetch(world_service._fetch)         # careermkt (ReliefWeb)
     from . import fake_gateway
     fake_gateway.install()
     # camflows: the fake vendor clouds (CCTV brand-cloud E2E only)

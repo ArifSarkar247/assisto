@@ -1053,6 +1053,16 @@ REGISTRY = {
         "guide_en": ["careerjet.com → Partners/Publishers → create an account", "Copy the publisher API key → paste → Save → Test"],
         "fields": [_f("api_key", "Publisher API key", "Publisher API key")],
         "test": "test_jobs_careerjet"},
+    "jobs_reliefweb": {
+        "name": "NGO / UN jobs in Bangladesh (ReliefWeb API, UN OCHA)", "category": "Media",
+        "unlocks_bn": "জব হান্টার: বাংলাদেশের এনজিও ও জাতিসংঘের চাকরি (শিরোনাম, সংস্থা, শহর, শেষ তারিখ + ReliefWeb-এর লিংক)। বিনা খরচে; শুধু অনুমোদিত appname লাগে।",
+        "unlocks_en": "Job Hunter: NGO and UN jobs in Bangladesh (title, organisation, city, closing date + ReliefWeb link). Free; needs only an approved appname.",
+        "guide_bn": ["apidoc.reliefweb.int → \"request an appname\" ফর্ম পূরণ করুন (অ্যাপ: Assisto, ব্যবহার: বাংলাদেশের চাকরির তালিকা লিংকসহ দেখানো)",
+                     "ReliefWeb ইমেইলে অনুমোদন দিলে সেই appname এখানে পেস্ট করুন → Save → Test"],
+        "guide_en": ["apidoc.reliefweb.int → fill the \"request an appname\" form (app: Assisto; use: show Bangladesh job listings with a link back)",
+                     "When ReliefWeb approves it by email, paste that appname here → Save → Test"],
+        "fields": [_f("appname", "Approved appname", "Approved appname", secret=False)],
+        "test": "test_jobs_reliefweb"},
     # ---- /p4-world ----
     # ---- t9-turnscale ---- managed-TURN overflow (OFF by default)
     "turn_overflow": {
@@ -1649,6 +1659,11 @@ def test_sports_cricket(cfg):
 def test_jobs_careerjet(cfg):
     from . import world_service
     return world_service.test_careerjet(cfg)
+
+
+def test_jobs_reliefweb(cfg):
+    from . import career_service
+    return career_service.test_reliefweb(cfg)
 # ---- /p4-world ----
 
 

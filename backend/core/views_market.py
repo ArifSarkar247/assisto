@@ -46,6 +46,12 @@ _MSG = {
     # bizai (owner 4 Nov): verified sellers, bulk tiers, negotiation
     "need_business_plan": ("Market-এ বিক্রেতা হতে Business প্ল্যান লাগে (যাচাই করা বিক্রেতা)।",
                            "Selling on Market needs the Business plan (verified sellers)."),
+    "advance_in_notes": ("Assisto Market-এ শুধু ক্যাশ অন ডেলিভারি — নোটে অগ্রিম টাকা চাওয়া যাবে না। \"অগ্রিম লাগবে না\" লিখতে পারেন।",
+                         "Assisto Market is cash on delivery only — the note can't ask for an advance. You may write \"no advance needed\"."),
+    "contact_in_need": ("চাহিদায় ফোন নম্বর লিখবেন না — অফার নেওয়ার আগে বিক্রেতারা আপনার নম্বর দেখেন না, নিলে চ্যাট খোলে।",
+                        "Don't write a phone number in the need — sellers don't see your number before you accept; then a chat opens."),
+    "contact_in_notes": ("নোটে ফোন নম্বর দেবেন না — ক্রেতা অফার নিলে চ্যাট খোলে, তখন কথা বলুন।",
+                         "Don't put a phone number in the note — a chat opens when the buyer takes your offer."),
     "bad_bulk": ("বাল্ক দাম একক দামের চেয়ে কম আর কমপক্ষে ২টি পরিমাণ দিন।",
                  "The bulk price must be lower than the single price, from at least 2 pieces."),
     "need_budget": ("দাম কমাতে বলার আগে চাহিদায় সর্বোচ্চ বাজেট দিন।",

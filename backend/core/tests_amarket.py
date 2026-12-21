@@ -116,6 +116,28 @@ class CleanTests(TestCase):
         self.assertEqual(MK.clean_need({**NEED, "title": "need a pistol"})[1], "banned_item")
         self.assertIsNone(MK.clean_need({**NEED, "title": "begun 5 kg"})[1])   # eggplant
 
+    def test_cod_only_no_advance_no_contact_before_accept(self):
+        # careermkt: an offer note may not ask for an advance (COD only;
+        # Digital Commerce Guidelines 2021) nor carry a phone number (sealed
+        # until the buyer accepts); honest "no advance" wording stays allowed
+        bid = {"unit_price": 80, "delivery_hours": 24}
+        for note in ("50% advance bKash e pathan", "অগ্রিম ২০০ টাকা বিকাশে দিন",
+                     "এডভান্স লাগবে", "booking money 500 first", "আগে টাকা পাঠান তারপর ডেলিভারি",
+                     "pay first please"):
+            self.assertEqual(MK.clean_bid({**bid, "notes": note})[1], "advance_in_notes", note)
+        for note in ("call 01711-223344", "ফোন ০১৭১১ ২২৩৩৪৪", "+8801911223344 whatsapp"):
+            self.assertEqual(MK.clean_bid({**bid, "notes": note})[1], "contact_in_notes", note)
+        for note in ("No advance needed, cash on delivery", "অগ্রিম লাগবে না, ক্যাশ অন ডেলিভারি",
+                     "অগ্রিম ছাড়াই ডেলিভারি", "advanced model, 2 year warranty",
+                     "৫০০ কেজি পর্যন্ত, ২৪ ঘণ্টায়", "fresh stock 2026"):
+            self.assertIsNone(MK.clean_bid({**bid, "notes": note})[1], note)
+        import unicodedata
+        for form in ("NFC", "NFD"):      # keyboards send ড়/য় either way
+            note = unicodedata.normalize(form, "অগ্রিম ছাড়াই, ক্যাশ অন ডেলিভারি")
+            self.assertIsNone(MK.clean_bid({**bid, "notes": note})[1], form)
+        self.assertEqual(MK.clean_need({**NEED, "description": "ফোন দিন ০১৭১১২২৩৩৪৪"})[1], "contact_in_need")
+        self.assertIsNone(MK.clean_need({**NEED, "description": "৫০ কেজি, ২০২৬ সালের নতুন চাল"})[1])
+
     def test_bid_rules(self):
         c, err = MK.clean_bid({"unit_price": 80, "delivery_hours": 24, "notes": "fresh"})
         self.assertEqual((c["unit_price"], err), (8000, None))

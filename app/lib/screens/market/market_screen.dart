@@ -84,7 +84,7 @@ class _MarketScreenState extends State<MarketScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(t.amkGuideTitle, style: Theme.of(ctx).textTheme.titleMedium),
           const SizedBox(height: Gap.md),
-          for (final line in [t.amkGuide1, t.amkGuide2, t.amkGuide3, t.amkGuide4, t.amkGuide5])
+          for (final line in [t.amkGuide1, t.amkGuide2, t.amkGuide3, t.amkGuide4, t.amkGuide5, t.amkGuide6])
             Padding(
               padding: const EdgeInsets.only(bottom: Gap.sm),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

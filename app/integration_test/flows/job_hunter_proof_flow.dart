@@ -23,6 +23,11 @@
 //        Applied with the address in the history; a job added offline is
 //        kept + Try again saves it once; opened offline -> honest error +
 //        Try again; Bangla 200% text without layout errors
+//   jh4  careermkt: ReliefWeb (UN OCHA public jobs API; the owner's approved
+//        appname; CI fake answers for appname "assisto-ci" only): "officer"
+//        -> NGO / UN jobs with organisation + "ReliefWeb" source; area filter;
+//        Track -> date picker opens ON the published closing date -> 2
+//        reminders on the server, the last one on that day
 import 'dart:io';
 
 import 'package:assisto/api.dart';
@@ -445,4 +450,72 @@ void registerJobHunterProofFlows() {
     }
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 8));
+  // ------------------------------------------------------------ jh4
+  realityFlow('jh4_reliefweb_ngo_jobs_deadline', 'Job Hunter',
+      'ReliefWeb (UN OCHA public API, owner appname): "officer" -> NGO/UN jobs with organisation + source; area filter; Track -> the date picker opens ON the published closing date -> 2 reminders on the server',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    // the server's own answer (the same endpoint the screen calls)
+    final srv = await f.net(() => api.getJson('/career/jobs/search?q=officer'));
+    final rw = (srv['jobs'] as List).cast<Map>().where((j) => j['source'] == 'ReliefWeb').toList();
+    if (rw.length != 2) throw TestFailure('ReliefWeb jobs from the server: $srv');
+    final closing = '${rw.firstWhere((j) => j['title'] == 'Protection Officer (CI)')['deadline']}';
+    if (DateTime.tryParse(closing) == null) throw TestFailure('no closing date: $rw');
+    await f.step('Job Hunter -> find jobs -> "officer": both NGO / UN jobs, each with organisation + "ReliefWeb"', () async {
+      await _openJobs(f);
+      final entry = find.text(_bn.crrJobsFindEntry).hitTestable();
+      await f.waitFor(entry, seconds: 15, what: 'the legal-sources card');
+      await f.tap(entry, settleSeconds: 3);
+      await f.waitFor(find.byType(JobFindScreen), what: 'find jobs screen');
+      await f.scrollToBuilt(find.text(_bn.crrJobsQuery), what: 'query field');
+      await f.enter('officer', label: _bn.crrJobsQuery);
+      await f.enter('', label: _bn.crrJobsLocation);
+      await f.tap(find.text(_bn.crrJobsSearch).hitTestable().first, settleSeconds: 4);
+      await f.waitFor(find.text('Protection Officer (CI)'), seconds: 30, what: 'the ReliefWeb result');
+      f.expectVisible(_sees('ReliefWeb: ${_bn.crrSrcOk('২')}'), 'ReliefWeb: ২টি চাকরি');
+      f.expectVisible(_sees('UNHCR (CI)'), 'the hiring organisation');
+      f.expectVisible(find.text(_bn.crrJobsSourceLabel('ReliefWeb')).first, 'the result names its source');
+      await f.scrollToBuilt(find.text('Field Officer (CI)'), what: 'the second ReliefWeb job');
+      await f.shot('jobs-reliefweb');
+    });
+    await f.step('area "Cox" -> only the Cox\'s Bazar job', () async {
+      await f.scrollToBuilt(find.text(_bn.crrJobsQuery), what: 'query field');
+      await f.enter('Cox', label: _bn.crrJobsLocation);
+      await f.tap(find.text(_bn.crrJobsSearch).hitTestable().first, settleSeconds: 4);
+      await f.waitFor(_sees('ReliefWeb: ${_bn.crrSrcOk('১')}'), seconds: 30, what: 'ReliefWeb: ১টি চাকরি');
+      await f.waitFor(find.text('Protection Officer (CI)'), seconds: 10, what: 'the Cox\'s Bazar job');
+      if (find.text('Field Officer (CI)').evaluate().isNotEmpty) {
+        throw TestFailure('the area filter (Cox) let the Dhaka job through');
+      }
+    });
+    await f.step('Track -> the date picker opens on the closing date $closing -> 2 reminders, the last on that day', () async {
+      final track = find.text(_bn.crrJobsTrack).hitTestable();
+      await f.scrollToBuilt(track, what: 'Track');
+      await f.tap(track.first, settleSeconds: 3);
+      await f.waitFor(find.text(_bn.crrJobsDeadlinePick).hitTestable(), seconds: 15, what: 'deadline sheet');
+      await f.tap(find.text(_bn.crrJobsDeadlinePick).hitTestable(), settleSeconds: 2);
+      final dlg = await f.waitFor(find.byType(DatePickerDialog), what: 'date picker');
+      final ml = MaterialLocalizations.of(f.tester.element(dlg));
+      await f.shot('jobs-reliefweb-deadline');
+      await f.tap(find.text(ml.okButtonLabel).hitTestable(), settleSeconds: 3);
+      final j = await _job(f, api, 'Protection Officer (CI)');
+      if (j['source'] != 'ReliefWeb' || j['company'] != 'UNHCR (CI)' ||
+          !'${j['jd']}'.startsWith('https://reliefweb.int/job/9001')) {
+        throw TestFailure('tracked job: $j');
+      }
+      await f.eventually('two reminders; the "last day" one on $closing', () async {
+        final r = (await _rows(api, 'reminders'))
+            .where((x) => '${x['title']}'.contains('Protection Officer (CI)'))
+            .toList();
+        final days = r.map((x) => DateTime.parse('${x['due_at']}').toUtc().add(const Duration(hours: 6)))
+            .map((d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}')
+            .toSet();
+        return r.length == 2 && days.contains(closing.substring(0, 10));
+      });
+    });
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 6));
 }

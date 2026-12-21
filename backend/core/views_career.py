@@ -135,8 +135,11 @@ class JobSearchView(APIView):
         off = _off(request)
         if off:
             return off
+        from .otp import client_ip
         return Response(S.search(request.user, request.query_params.get("q", "")[:120],
-                                 request.query_params.get("loc", "")[:60]))
+                                 request.query_params.get("loc", "")[:60],
+                                 user_ip=client_ip(request),
+                                 user_agent=request.META.get("HTTP_USER_AGENT", "")))
 
 
 class JobSourceTestView(APIView):
