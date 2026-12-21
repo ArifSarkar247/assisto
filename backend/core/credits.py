@@ -33,7 +33,7 @@ ledger mismatch, so nothing is hidden.
 import uuid
 from datetime import timedelta
 
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, connection, transaction
 from django.db.models import F, Sum
 from django.utils import timezone
 
@@ -312,21 +312,19 @@ def _paid_coverage(u, now):
                                      ends_at__gt=now).exists()
 
 
-def _base_allowance(u, now):
-    """Plan time that is NOT a payment (owner grant / reviewer / founder):
-    one month of allowance at a time, anchored on the previous base month,
-    expiring after a month or at plan_until. Never while a paid period runs
-    (that one carries its own allowance — no doubling)."""
+def _base_due(u, now):
+    """The base (non-payment) plan month _base_allowance() would grant now, as
+    (plan, amount, start, end, key), or None. Read-only (see _base_allowance)."""
     from . import plans
     from .models import CreditLot
     if _paid_coverage(u, now):
-        return 0
+        return None
     p = plans.effective_plan(u)
     if p in ("free",):
-        return 0
+        return None
     amount = plan_credits(p)
     if amount <= 0:
-        return 0
+        return None
     from .models import CreditLedger
     last = CreditLot.objects.filter(user=u, bucket=PLAN, source_type__in=("base", "migration")
                                     ).order_by("-starts_at", "-id").first()
@@ -342,15 +340,27 @@ def _base_allowance(u, now):
     if last_start is not None:
         nxt = add_months(last_start, 1)
         if now < nxt:
-            return 0
+            return None
         if now - nxt < timedelta(days=28):
             start = nxt
     end = add_months(start, 1)
     if u.plan_until and not plans.lifetime_founder(u):
         end = min(end, u.plan_until)
     if end <= now:
-        return 0
+        return None
     key = "base:%d:%s" % (u.pk, start.strftime("%Y%m%d%H%M%S"))
+    return p, amount, start, end, key
+
+
+def _base_allowance(u, now):
+    """Plan time that is NOT a payment (owner grant / reviewer / founder):
+    one month of allowance at a time, anchored on the previous base month,
+    expiring after a month or at plan_until. Never while a paid period runs
+    (that one carries its own allowance — no doubling)."""
+    due = _base_due(u, now)
+    if due is None:
+        return 0
+    p, amount, start, end, key = due
     lot = grant(None, PLAN, amount, reason="grant", note="plan month (%s, no payment)" % p,
                 source_type="base", source_id="base:%s" % p, key=key, expires_at=end,
                 starts_at=start, now=now, _u=u)
@@ -416,6 +426,67 @@ def _reconcile_cache(u, now):
         d = _debt_lot(u, now)
         d.remaining -= need
         d.save(update_fields=["remaining"])
+
+
+def _settle_idle(u, lots, wallet, now):
+    """payfast: True when _settle(u, now) would change NOTHING — the same
+    conditions it acts on, checked read-only over the user's active +
+    scheduled lots (one query) and the ad wallet. Any doubt -> False (the
+    caller then runs the real, locked settle)."""
+    active = [l for l in lots if l.status == "active"]
+    sched = [l for l in lots if l.status == "scheduled"]
+    if sum(int(l.remaining) for l in active) != int(u.ai_credits or 0):
+        return False                                   # _reconcile_cache
+    if wallet is not None and wallet.balance_paisa >= 100:
+        return False                                   # ad wallet -> rewarded
+    plan_on = _plan_on(u, now)
+    if not plan_on:
+        trial = bool(u.trial_until and u.trial_until > now)
+        if any(l.bucket == PLAN and not (trial and l.source_type == "trial") for l in active):
+            return False                               # plan ended -> expire
+        if any(l.bucket == PLAN for l in sched):
+            return False
+    if any(l.starts_at <= now for l in sched):
+        return False                                   # annual month started
+    if plan_on and _base_due(u, now) is not None:
+        return False                                   # base month due
+    k = bcfg()
+    drip_off = int(k["unlock_pct"]) >= 100 or int(k["unlock_hours"]) <= 0
+    if any(l.locked > 0 and (drip_off or (l.unlocks_at is not None and l.unlocks_at <= now))
+           for l in active):
+        return False                                   # staged unlock
+    if any(l.bucket in (PLAN, PACK) and l.expires_at is not None and l.expires_at <= now
+           for l in active):
+        return False                                   # period end / pack expiry
+    return True
+
+
+def _settled_lots(user, now):
+    """payfast: settle(user, now) for a read, then the user's ACTIVE lots
+    (id order). When nothing is due, no lock is taken and nothing is written."""
+    from .models import AdWallet, CreditLot, User
+    fresh = User.objects.get(pk=user.pk)
+    lots = list(CreditLot.objects.filter(user_id=user.pk, status__in=("active", "scheduled")))
+    wallet = AdWallet.objects.filter(user_id=user.pk).first()
+    if _settle_idle(fresh, lots, wallet, now):
+        user.ai_credits, user.plan, user.plan_until = (fresh.ai_credits, fresh.plan,
+                                                       fresh.plan_until)
+        return [l for l in lots if l.status == "active"]
+    settle(user, now)
+    user.refresh_from_db(fields=["ai_credits", "plan", "plan_until"])
+    return list(CreditLot.objects.filter(user=user, status="active"))
+
+
+def _sql_min(values):
+    """min() with the database's ORDER BY ... ASC NULL placement (PostgreSQL:
+    NULLs last; SQLite/MySQL: NULLs first), for an in-memory .first()."""
+    values = list(values)
+    if not values:
+        return None
+    if None in values and connection.vendor != "postgresql":
+        return None
+    vals = [v for v in values if v is not None]
+    return min(vals) if vals else None
 
 
 # ----------------------------------------------------------------- spend
@@ -672,11 +743,19 @@ def owner_adjust(user, delta, note, actor=None, now=None):
 
 
 # ----------------------------------------------------------------- read model
-def buckets(user, now=None):
-    """{bucket: remaining} for the active lots (debt negative)."""
+def buckets(user, now=None, lots=None):
+    """{bucket: remaining} for the active lots (debt negative). `lots` (payfast):
+    the user's active lots already read — same result without a query."""
     from .models import CreditLot
     out = {b: 0 for b in BUCKETS}
     out[DEBT] = 0
+    if lots is not None:
+        sums = {}
+        for l in lots:
+            sums[l.bucket] = sums.get(l.bucket, 0) + int(l.remaining)
+        for b in sorted(sums, key=lambda x: (x not in out, x)):
+            out[b] = int(sums[b] or 0)
+        return out
     for r in (CreditLot.objects.filter(user=user, status="active").values("bucket")
               .annotate(s=Sum("remaining"))):
         out[r["bucket"]] = int(r["s"] or 0)
@@ -685,42 +764,43 @@ def buckets(user, now=None):
 
 def state(user, now=None):
     """GET /credits/state — what the app's Plan & credits screen shows:
-    {balance, now_usable, locked, unlocks_at, ...} (rule I contract)."""
-    from .models import CreditAccount, CreditLot
+    {balance, now_usable, locked, unlocks_at, ...} (rule I contract).
+    payfast: the active lots are read ONCE (after settle) and every figure
+    below is derived from that one list."""
+    from .models import CreditAccount
     now = now or timezone.now()
-    settle(user, now)
-    user.refresh_from_db(fields=["ai_credits", "plan", "plan_until"])
+    lots = _settled_lots(user, now)
     bal = int(user.ai_credits or 0)
-    locked_lots = CreditLot.objects.filter(user=user, status="active", locked__gt=0)
-    locked = int(locked_lots.aggregate(s=Sum("locked"))["s"] or 0)
-    nxt = locked_lots.order_by("unlocks_at").first()
-    plan_lot = CreditLot.objects.filter(user=user, status="active", bucket=PLAN).order_by(
-        "expires_at").first()
+    locked_lots = [l for l in lots if l.locked > 0]
+    locked = int(sum(l.locked for l in locked_lots))
+    unlocks_at = _sql_min(l.unlocks_at for l in locked_lots)
+    plan_exp = _sql_min(l.expires_at for l in lots if l.bucket == PLAN)
     acct = CreditAccount.objects.filter(user=user).first()
     k = bcfg()
+    bk = buckets(user, now, lots=lots)
     return {
         "balance": bal,
         "now_usable": max(0, bal),
         "locked": locked,
-        "unlocks_at": nxt.unlocks_at.isoformat() if nxt and nxt.unlocks_at else None,
+        "unlocks_at": unlocks_at.isoformat() if unlocks_at else None,
         "negative": bal < 0,
         "blocked": bal < 0,
         "purchase_blocked": bool(acct and acct.purchase_blocked),
-        "buckets": buckets(user, now),
-        "plan_expires_at": plan_lot.expires_at.isoformat() if plan_lot and plan_lot.expires_at else None,
+        "buckets": bk,
+        "plan_expires_at": plan_exp.isoformat() if plan_exp else None,
         "unlock_pct": int(k["unlock_pct"]), "unlock_hours": int(k["unlock_hours"]),
         "refund_window_hours": int(k["refund_window_hours"]),
         "server_time": now.isoformat(),
         # billapp (27 Oct): what the app's Credits screen lists per bucket,
         # the debt as a positive number, what each action costs (credits
         # only, never our provider cost) and the never-cash rule.
-        "bucket_detail": bucket_detail(user, now),
-        "debt": max(0, -int(buckets(user, now).get(DEBT) or 0)),
+        "bucket_detail": bucket_detail(user, now, lots=lots),
+        "debt": max(0, -int(bk.get(DEBT) or 0)),
         "action_costs": action_costs(),
         "withdrawable": False,
         # plansprep (owner 9 Nov items 6 + low credit): the soonest bought-pack
         # expiry, the 7-day warning, and the low-credit warning
-        **pack_expiry(user, now),
+        **pack_expiry(user, now, lots=lots),
         "low_credit": low_credit(user, bal),
         "pricing_v2": _v2_on(),
     }
@@ -734,24 +814,35 @@ def _v2_on():
         return False
 
 
-def pack_expiry(user, now=None):
+def pack_expiry(user, now=None, lots=None):
     """{pack_expires_at, pack_expiring, pack_expiring_credits}: the soonest
     expiry of a bought pack that still holds credits, and whether it falls in
     the next PACK_EXPIRY_WARN_DAYS days (the wallet's warning)."""
     from .models import CreditLot
     from .logic import plan_book as BOOK
     now = now or timezone.now()
+    warn = now + timedelta(days=BOOK.PACK_EXPIRY_WARN_DAYS)
+    if lots is not None:      # payfast: the active lots already read
+        packs = [l for l in lots if l.status == "active" and l.bucket == PACK
+                 and l.remaining > 0 and l.expires_at is not None]
+        first = min((l.expires_at for l in packs), default=None)
+        if first is None or first.year >= 9999:
+            return {"pack_expires_at": None, "pack_expiring": False, "pack_expiring_credits": 0}
+        soon = first <= warn
+        n = int(sum(l.remaining for l in packs if l.expires_at <= warn)) if soon else 0
+        return {"pack_expires_at": first.isoformat(), "pack_expiring": soon,
+                "pack_expiring_credits": n}
     lot = (CreditLot.objects.filter(user=user, status="active", bucket=PACK,
                                     remaining__gt=0, expires_at__isnull=False)
            .order_by("expires_at").first())
     if lot is None or lot.expires_at.year >= 9999:
         return {"pack_expires_at": None, "pack_expiring": False, "pack_expiring_credits": 0}
-    soon = lot.expires_at <= now + timedelta(days=BOOK.PACK_EXPIRY_WARN_DAYS)
+    soon = lot.expires_at <= warn
     n = 0
     if soon:
         n = int(CreditLot.objects.filter(
             user=user, status="active", bucket=PACK, remaining__gt=0,
-            expires_at__lte=now + timedelta(days=BOOK.PACK_EXPIRY_WARN_DAYS))
+            expires_at__lte=warn)
             .aggregate(s=Sum("remaining"))["s"] or 0)
     return {"pack_expires_at": lot.expires_at.isoformat(), "pack_expiring": soon,
             "pack_expiring_credits": n}
@@ -775,7 +866,7 @@ def low_credit(user, balance):
     return out
 
 
-def bucket_detail(user, now=None):
+def bucket_detail(user, now=None, lots=None):
     """[{bucket, remaining, locked, expires_at, unlocks_at}] for every bucket
     that holds something. expires_at = the soonest real expiry of that
     bucket's active lots (None = never expires, e.g. packs); unlocks_at = the
@@ -784,7 +875,11 @@ def bucket_detail(user, now=None):
     now = now or timezone.now()
     far = _far().year
     rows = {}
-    for lot in CreditLot.objects.filter(user=user, status="active").order_by("id"):
+    if lots is None:
+        lots = CreditLot.objects.filter(user=user, status="active").order_by("id")
+    else:                     # payfast: the active lots already read
+        lots = sorted((l for l in lots if l.status == "active"), key=lambda l: l.id)
+    for lot in lots:
         r = rows.setdefault(lot.bucket, {"bucket": lot.bucket, "remaining": 0, "locked": 0,
                                          "expires_at": None, "unlocks_at": None})
         r["remaining"] += int(lot.remaining or 0)

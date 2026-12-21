@@ -43,13 +43,17 @@ def _order_json(o):
 
 class PaymentsConfigView(APIView):
     def get(self, request):
-        return Response(S.config_for(request.user, _flavour(request.query_params.get("flavour")),
-                                     req_lang(request)))
+        from . import billing
+        with billing.config_scope():      # payfast: one pricing-config read per call
+            return Response(S.config_for(request.user, _flavour(request.query_params.get("flavour")),
+                                         req_lang(request)))
 
 
 class PaymentsStateView(APIView):
     def get(self, request):
-        return Response(E.summary(request.user))
+        from . import billing
+        with billing.config_scope():      # payfast: one pricing-config read per call
+            return Response(E.summary(request.user))
 
 
 class PaymentsCheckoutView(APIView):

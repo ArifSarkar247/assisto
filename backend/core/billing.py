@@ -22,6 +22,7 @@ What lives here:
 
 Prices are SERVER-AUTHORITATIVE: the client never decides what it costs.
 """
+import contextvars
 from datetime import timedelta
 
 from django.db import transaction
@@ -70,15 +71,38 @@ def is_exempt(action):
 
 # --------------------------------------------------------------- config accessor
 
+_ROW_MEMO = contextvars.ContextVar("assisto_pricing_row_memo", default=None)
+
+
+class config_scope:
+    """payfast: inside `with config_scope():` (one READ-ONLY request, e.g. GET
+    payments/config) the PricingConfig row is read from the DB once instead of
+    once per helper (8+ identical SELECTs per call). cfg() still normalizes a
+    fresh dict every call, so no caller can see another caller's changes.
+    Never use it around code that edits the pricing config."""
+    def __enter__(self):
+        self._tok = _ROW_MEMO.set({})
+        return self
+
+    def __exit__(self, *exc):
+        _ROW_MEMO.reset(self._tok)
+        return False
+
+
 def get_config():
     """Return the single PricingConfig row, creating it seeded with the shipped
     defaults on first access (idempotent). The returned row's `.data` is the raw
     stored dict — use cfg() when you want the normalized view."""
     from .models import PricingConfig
+    memo = _ROW_MEMO.get()
+    if memo is not None and "row" in memo:
+        return memo["row"]
     row, created = PricingConfig.objects.get_or_create(key="global")
     if created or not row.data:
         row.data = pricing.DEFAULTS()
         row.save(update_fields=["data", "updated_at"])
+    if memo is not None:
+        memo["row"] = row
     return row
 
 

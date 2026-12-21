@@ -116,41 +116,77 @@ def paid_state(user, now=None):
     return None, None
 
 
+def _derive(acct, rows, now):
+    """(plan, until) from the paid rows + the account's base. Pure."""
+    base_ok = bool(acct.base_until and acct.base_until > now
+                   and tier(acct.base_plan) > 0)
+    rows = list(rows)
+    if base_ok:
+        rows.append(_Base(acct.base_plan, now - timedelta(seconds=1), acct.base_until))
+    final = None
+    for t_ in sorted({tier(r.plan) for r in rows}, reverse=True):
+        same = [r for r in rows if tier(r.plan) == t_]
+        end = _coverage_end(same, now)
+        if end:
+            paid = [r for r in same if not isinstance(r, _Base)]
+            name = (paid[0].plan if paid else acct.base_plan)
+            final = (name, end)
+            break
+    if final is None:
+        final = (acct.base_plan or "free", acct.base_until)
+    return final
+
+
+def _acct_fields(acct):
+    return (acct.base_plan, acct.base_until, acct.written_plan, acct.written_until,
+            acct.has_written)
+
+
+def quiet_state(user, now):
+    """payfast: READ-ONLY check (no lock) used by the payments GETs. Returns
+    (final, active_rows) when recompute() would change nothing at all — not
+    the user's plan, not the account's base, not what it last wrote — else
+    None (the caller then runs the locked recompute()). The rows come with
+    their order (select_related) in the model's order (starts_at, id)."""
+    from ..models import PaymentAccount, PlanPeriod
+    acct = PaymentAccount.objects.select_related("user").filter(user_id=user.pk).first()
+    if acct is None or not acct.has_written:
+        return None
+    u = acct.user
+    cur = (u.plan or "free", u.plan_until)
+    if cur != (acct.written_plan or "free", acct.written_until):
+        return None                    # a non-payment change -> new base (a write)
+    rows = list(PlanPeriod.objects.filter(user_id=user.pk, status="active", ends_at__gt=now)
+                .select_related("order"))
+    final = _derive(acct, rows, now)
+    if final != cur or (acct.written_plan, acct.written_until) != final:
+        return None
+    return final, rows
+
+
 def recompute(user, now=None, reason="recompute"):
     """Derive User.plan / plan_until from paid periods + the base. Idempotent.
-    Returns (plan, plan_until)."""
+    Returns (plan, plan_until). Writes only what actually changed (payfast:
+    it used to re-save the PaymentAccount on every call, i.e. on every GET)."""
     from ..models import PaymentAccount, User
     now = now or timezone.now()
     with transaction.atomic():
         u = User.objects.select_for_update().get(pk=user.pk)
         acct, _ = PaymentAccount.objects.select_for_update().get_or_create(
             user=u, defaults={"base_plan": u.plan or "free", "base_until": u.plan_until})
+        before = _acct_fields(acct)
         cur = (u.plan or "free", u.plan_until)
         if not acct.has_written or cur != (acct.written_plan or "free", acct.written_until):
             # something other than a payment set the plan (founder grant,
             # referral redeem, owner edit, legacy data) -> that is the base.
             acct.base_plan, acct.base_until = cur
-        base_ok = bool(acct.base_until and acct.base_until > now
-                       and tier(acct.base_plan) > 0)
-        rows = _active_rows(u, now)
-        if base_ok:
-            rows.append(_Base(acct.base_plan, now - timedelta(seconds=1), acct.base_until))
-        final = None
-        for t_ in sorted({tier(r.plan) for r in rows}, reverse=True):
-            same = [r for r in rows if tier(r.plan) == t_]
-            end = _coverage_end(same, now)
-            if end:
-                paid = [r for r in same if not isinstance(r, _Base)]
-                name = (paid[0].plan if paid else acct.base_plan)
-                final = (name, end)
-                break
-        if final is None:
-            final = (acct.base_plan or "free", acct.base_until)
+        final = _derive(acct, _active_rows(u, now), now)
         changed = cur != final
         if changed:
             User.objects.filter(pk=u.pk).update(plan=final[0], plan_until=final[1])
         acct.written_plan, acct.written_until, acct.has_written = final[0], final[1], True
-        acct.save()
+        if _acct_fields(acct) != before:
+            acct.save()
     user.plan, user.plan_until = final
     if changed:
         try:   # probashi-plan: tell the family when the payer's plan turns on/off
@@ -415,18 +451,29 @@ def summary(user, now=None):
     from ..models import PlanPeriod
     from .. import plans
     now = now or timezone.now()
-    recompute(user, now)
+    # payfast: nothing to change (the usual GET) -> no lock, no write, and the
+    # same active rows serve the periods list below
+    quiet = quiet_state(user, now)
+    if quiet is None:
+        recompute(user, now)
+        rows = None
+    else:
+        (user.plan, user.plan_until), rows = quiet
     cstate = _credits_state(user, now)
-    try:
-        user.refresh_from_db(fields=["ai_credits", "plan", "plan_until"])
-    except Exception:
-        pass
-    rows = PlanPeriod.objects.filter(user=user, status="active",
-                                     ends_at__gt=now).order_by("starts_at")
+    if cstate is None:
+        # credits.state() already refreshed these after its settle; only
+        # when it failed are they re-read here (as before)
+        try:
+            user.refresh_from_db(fields=["ai_credits", "plan", "plan_until"])
+        except Exception:
+            pass
+    if rows is None:
+        rows = PlanPeriod.objects.filter(user=user, status="active",
+                                         ends_at__gt=now).select_related("order")
     periods = [{"source": r.source, "plan": r.plan, "starts_at": r.starts_at.isoformat(),
                 "ends_at": r.ends_at.isoformat(), "auto_renew": r.auto_renew,
                 "queued": r.starts_at > now,
-                "sku": (r.order.sku if r.order_id else "")} for r in rows.select_related("order")]
+                "sku": (r.order.sku if r.order_id else "")} for r in rows]
     gw = [p for p in periods if p["source"] == "gateway" and not p["queued"]]
     play = [p for p in periods if p["source"] == "play"]
     renew = None
