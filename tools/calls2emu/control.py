@@ -177,9 +177,9 @@ def _host(b):
         for st in steps:
             rc, o = _sh(side, *st)
             out.append([" ".join(st), rc, o.strip()[:160]])
-        rc, o = _sh(side, "dumpsys", "connectivity", t=40)
-        return {"offline": off, "steps": out,
-                "lines": _grep(o, r"Active default network|NetworkAgentInfo\{", 6)}
+        # (no dumpsys here: on a loaded runner it pushed the reply past the
+        # driver's 20 s request timeout, run 50923749207; op "net" has it)
+        return {"offline": off, "steps": out}
     if op == "key":
         key = {"HOME": "KEYCODE_HOME", "BACK": "KEYCODE_BACK", "APP_SWITCH": "KEYCODE_APP_SWITCH"}.get(
             str(b.get("key", "HOME")), "KEYCODE_HOME")

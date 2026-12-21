@@ -1616,7 +1616,7 @@ void registerGroupCallsTwoEmuFlows() {
           netTap = _LogTap({'A': () => GroupCallScreen.live?.log, 'E': () => third.g?.log})..start();
           dropped = true;
           final h = await e.host('offline', {'side': 'B', 'on': true});
-          f.note('gnet drop: ${h['steps']} default ${h['lines']}');
+          f.note('gnet drop: ${h['steps']}');
           await f.pumpFor(const Duration(seconds: 4));
           // A's inbound audio from B on the CURRENT leg (a rebuilt peer starts at 0)
           Future<(int, int)> fromB() async {
@@ -1655,7 +1655,7 @@ void registerGroupCallsTwoEmuFlows() {
           final ms = sw.elapsedMilliseconds;
           final st = await e.b('groupState', const {}, 20);
           final line = 'reconnect after a 10 s total drop on B: all 3 pairs connected again in $ms ms '
-              '(B default network ${h['lines']}); B log tail ${st['log']}';
+              '(${h['steps']}); B log tail ${st['log']}';
           f.note(line);
           try {
             await f.net(() => _req('POST', '/sample', {'case': 'gnet_reconnect', 'line': line}));
