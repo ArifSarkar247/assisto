@@ -497,7 +497,10 @@ class _B {
   }
 
   Future<void> _toLogin() async {
-    if (find.text('English').evaluate().isNotEmpty && find.text('Continue').evaluate().isNotEmpty) {
+    // a fresh install opens on the language picker (Bangla preselected, its
+    // button says "চালিয়ে যান"; after tapping English it says "Continue")
+    if (find.text('English').evaluate().isNotEmpty &&
+        find.byKey(const Key('login-link-phone')).evaluate().isEmpty) {
       await f.tapText('English');
       await f.tapText('Continue', settleSeconds: 3);
     }

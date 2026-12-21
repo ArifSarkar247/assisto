@@ -318,6 +318,24 @@ def case_dismiss(B, edge_b):
     NP.sh("input keyevent KEYCODE_BACK")  # collapse the expanded bubble
     time.sleep(2)
     root = ui_dump_all()
+    c.r["collapse_by"] = "back"
+
+    def expanded(r):
+        return any("bubble_expanded_view" in (n.get("resource-id") or "") for n in bubble_nodes(r))
+
+    if root is not None and expanded(root):
+        # linkchan: on Android 11 (API 30) an adb BACK did not reach the
+        # expanded bubble (run 50909960208: still open); tapping the bubble
+        # itself is Android's other collapse gesture. Recorded, not hidden.
+        NP.shot("b4_still_expanded_after_back")
+        ic = bubble_icon(root)
+        if ic is not None:
+            NP.tap_node(ic)
+            time.sleep(3)
+            root = ui_dump_all()
+            c.r["collapse_by"] = "tap on the bubble (BACK left it open)"
+    c.check("the bubble collapses", root is not None and not expanded(root),
+            [n.get("resource-id") for n in bubble_nodes(root)][:10])
     node = bubble_icon(root)
     if not c.check("collapsed bubble present before dismiss", node is not None,
                    [n.get("resource-id") for n in bubble_nodes(root)][:10]):
