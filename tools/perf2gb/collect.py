@@ -258,7 +258,51 @@ def parse_flows(out):
             flows[fid] = json.loads("".join(ch[i][1] for i in range(1, n + 1)))
         except ValueError:
             pass
+    merge_repeats(flows, out)
     return [flows[k] for k in sorted(flows)]
+
+
+def _median_open(samples):
+    """Median ready ms of one screen over the passes; a timed-out sample
+    (None) counts as the slowest, so the median is None (= timed out) when
+    at least half of the passes timed out."""
+    xs = sorted(samples, key=lambda v: float("inf") if v is None else v)
+    n = len(xs)
+    if n % 2:
+        return xs[n // 2]
+    a, b = xs[n // 2 - 1], xs[n // 2]
+    return None if (a is None or b is None) else int(round((a + b) / 2.0))
+
+
+def merge_repeats(flows, out):
+    """speedproof: run_perf.sh PERF_REPEATS — the same flows again in later
+    passes (device/perf_pass<N>.json). Each timed screen keeps every pass's
+    value in `samples` and reports their median as `ready_ms`."""
+    passes = []
+    for p in sorted((out / "device").glob("perf_pass*.json")):
+        try:
+            passes.append({f["id"]: f for f in json.loads(_read(p) or "{}").get("flows", [])})
+        except ValueError:
+            continue
+    if not passes:
+        return
+    for fid, f in flows.items():
+        opens = f.get("opens") or {}
+        for label, o in opens.items():
+            if not isinstance(o, dict):
+                continue
+            samples = [None if o.get("timed_out") else o.get("ready_ms")]
+            for ps in passes:
+                po = ((ps.get(fid) or {}).get("opens") or {}).get(label)
+                if isinstance(po, dict):
+                    samples.append(None if po.get("timed_out") else po.get("ready_ms"))
+            if len(samples) < 2:
+                continue
+            m = _median_open(samples)
+            o["samples"] = samples
+            o["first_pass_ready_ms"] = o.get("ready_ms")
+            o["ready_ms"] = m
+            o["timed_out"] = m is None
 
 
 def parse_reality_errors(out):
@@ -392,11 +436,13 @@ def render_md(r):
     for f in r["flows"]:
         if f.get("notes"):
             L.append(f"| {f['id']} notes | | {'; '.join(f['notes']).replace('|', '/')[:220]} |")
-    L += ["", "### Every screen open", "", "| flow | screen | first frame | ready |", "|---|---|---|---|"]
+    L += ["", "### Every screen open (ready = median of the passes when repeated)", "",
+          "| flow | screen | first frame | ready | every pass |", "|---|---|---|---|---|"]
     for f in r["flows"]:
         for k, o in (f.get("opens") or {}).items():
+            ps = " / ".join("timeout" if x is None else str(x) for x in o.get("samples") or [])
             L.append(f"| {f['id']} | {k} | {_fmt(o.get('first_frame_ms'), ' ms')} | "
-                     f"{_fmt(o.get('ready_ms'), ' ms')}{' TIMEOUT' if o.get('timed_out') else ''} |")
+                     f"{_fmt(o.get('ready_ms'), ' ms')}{' TIMEOUT' if o.get('timed_out') else ''} | {ps} |")
     rc = (r.get("route_cold") or {}).get("summary") or {}
     if rc:
         L += ["", "### Process-cold route opens (app killed -> home -> screen, median)", "",
