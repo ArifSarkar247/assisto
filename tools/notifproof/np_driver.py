@@ -210,6 +210,30 @@ def tap_node(n):
 
 
 # --------------------------------------------------------------- notifications
+# linkchan: Android 16 prints notification flags by NAME ("AUTO_CANCEL|BUBBLE"),
+# older releases as hex ("0x1018") — run 50903124140 read 0x0 on API 36.
+_FLAG_BITS = {"SHOW_LIGHTS": 0x1, "ONGOING_EVENT": 0x2, "INSISTENT": 0x4, "ONLY_ALERT_ONCE": 0x8,
+              "AUTO_CANCEL": 0x10, "NO_CLEAR": 0x20, "FOREGROUND_SERVICE": 0x40,
+              "HIGH_PRIORITY": 0x80, "LOCAL_ONLY": 0x100, "GROUP_SUMMARY": 0x200,
+              "AUTOGROUP_SUMMARY": 0x400, "CAN_COLORIZE": 0x800, "BUBBLE": 0x1000,
+              "NO_DISMISS": 0x2000, "FSI_REQUESTED_BUT_DENIED": 0x4000,
+              "USER_INITIATED_JOB": 0x8000, "LIFETIME_EXTENDED_BY_DIRECT_REPLY": 0x10000,
+              "SILENT": 0x20000}
+
+
+def _flags(v):
+    v = v.strip().rstrip(",")
+    if v.lower().startswith("0x"):
+        try:
+            return int(v, 16)
+        except ValueError:
+            return 0
+    n = 0
+    for name in v.split("|"):
+        n |= _FLAG_BITS.get(name.strip(), 0)
+    return n
+
+
 def notif_records():
     out = sh("dumpsys notification --noredact", timeout=90)
     head = out.split("mArchive", 1)[0]
@@ -220,11 +244,11 @@ def notif_records():
             continue
         key = re.search(r"key=(.*?): Notification\(", first)
         ch = re.search(r"Notification\(channel=(\S+)", first)
-        fl = re.search(r"\n\s*flags=(0x[0-9a-fA-F]+)", part)
+        fl = re.search(r"\n\s*flags=(\S+)", part)
         icp = re.search(r"mIntercept=(true|false)", part)
         fsi = re.search(r"fullscreenIntent=(\S+)", part)
         recs.append({"key": key.group(1) if key else "", "channel": ch.group(1) if ch else "",
-                     "flags": int(fl.group(1), 16) if fl else 0,
+                     "flags": _flags(fl.group(1)) if fl else 0,
                      "intercept": icp.group(1) if icp else "?",
                      "fsi": bool(fsi and fsi.group(1) != "null"),
                      # proof-notif: local reminder alarms are matched by title

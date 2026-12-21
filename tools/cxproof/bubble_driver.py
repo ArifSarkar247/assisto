@@ -286,6 +286,18 @@ def case_tap(B, edge_b):
         return c.done()
     NP.tap_node(node)
     time.sleep(6)
+    # linkchan: Android 11 and 16 show their one-time "Chat using bubbles"
+    # card on the first tap (run 50903124140, API 30 + 36) instead of opening
+    # the bubble; a person reads it and taps the bubble again — so do we.
+    for _ in range(2):
+        r0 = ui_dump_all()
+        if r0 is None or NP.ui_find(r0, "Chat using bubbles") is None:
+            break
+        c.r["system_bubble_intro"] = True
+        NP.shot("b3_system_bubble_intro")
+        again = bubble_icon(r0) or node
+        NP.tap_node(again)
+        time.sleep(6)
     ok, texts = shows_all_windows([getattr(case_floats, "text", "ভাসমান বাবল")], timeout=40)
     NP.shot("b3_bubble_expanded")
     r3 = ui_dump_all()
