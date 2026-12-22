@@ -496,7 +496,7 @@ void registerRideFoodProofFlows() {
 
   // ------------------------------------------------------------ rf4
   realityFlow('rf4_bangla_200_month_money', 'Ride & food',
-      'Bangla money: last month never counts; ১,২৩,৪৫৬.৭৮ -> 12345678 poisha + month total; Edit in Bangla digits keeps the poisha; ride + diary + form at 200%',
+      'Bangla money: last month never counts; ১,২৩,৪৫৬.৭৮ -> 12345678 poisha + month total; Edit in Bangla digits keeps the poisha; "Tk. 500" = 50000 poisha; ride + diary + form at 200%',
       (f) async {
     await f.home();
     await _online(f);
@@ -557,6 +557,21 @@ void registerRideFoodProofFlows() {
           return rows.length == 1 && rows.single['amount'] == 12345678;
         });
         await f.waitFor(find.text('৳১,২৩,৪৫৬.৭৮'), what: 'same month total after edit');
+      });
+      await f.step('small-features: "Tk. 500" is ৳৫০০ (was saved as ৳০.৫০) -> month ৳১,২৩,৯৫৬.৭৮', () async {
+        await f.tap(find.byKey(const ValueKey('life-add')), settleSeconds: 2);
+        await f.tap(find.byKey(const ValueKey('life-choice-provider-pathao_food')), settleSeconds: 1);
+        await f.tester.enterText(find.byKey(const ValueKey('life-field-what')), 'চা $_tag');
+        await f.tester.enterText(find.byKey(const ValueKey('life-field-amount')), 'Tk. 500');
+        await f.pumpFor(const Duration(milliseconds: 400));
+        await f.tap(find.byKey(const ValueKey('life-form-save')), settleSeconds: 3);
+        await f.eventually('server row 50000 poisha for "Tk. 500"', () async {
+          final rows = await _ordersRaw(api);
+          return rows.any((r) => '${r['what']}' == 'চা $_tag' && r['amount'] == 50000 && r['date'] == iso(now));
+        });
+        await f.waitFor(find.text('৳১,২৩,৯৫৬.৭৮'), what: 'month total with ৳৫০০ added');
+        f.expectVisible(find.text(_bd(_bn.p3lFoodOrders(2))), '২টি অর্ডার');
+        await f.shot('diary-tk-amount');
       });
       await f.step('200% text: diary, add form, Ride & food without layout errors', () async {
         await f.backToHome();

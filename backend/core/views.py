@@ -3466,11 +3466,16 @@ def _collect_reminders(user, now, lang="bn"):
     items = []
 
     # 1) reminders / alarms / calendar
+    # remreliab: a repeating reminder shows its latest ring (not the day it
+    # was first set, which read "missed 10 days ago" for ever) or its pending
+    # snoozed ring; one query for all of the user's snoozes.
+    from . import remreliab as _rr
+    snoozes = _rr.snoozes_of(user)
     for r in user.reminders.filter(done=False):
         items.append({
             "id": f"reminder:{r.id}", "source_module": "reminder",
             "title": {"bn": r.title, "en": r.title},
-            "when": _dt(r.due_at), "done": r.done,
+            "when": _dt(_rr.display_when(r, now, snoozes)), "done": r.done,
             "meta": {"recurrence": r.recurrence},
         })
 
@@ -3665,6 +3670,16 @@ def notif_reminder_snooze(request, item_id):
     custom = request.data.get("custom") or request.data.get("until")
     if not option and custom:
         option = "custom"
+    # remreliab: the app sends `until` as a UTC instant ("...Z"); the engine
+    # cut the offset off and read it as Dhaka time (6 h early). Turn an
+    # instant with an offset into Dhaka wall-clock time first.
+    if isinstance(custom, str) and custom.strip():
+        try:
+            cdt = datetime.fromisoformat(custom.strip().replace("Z", "+00:00"))
+            if timezone.is_aware(cdt):
+                custom = timezone.localtime(cdt).replace(tzinfo=None)
+        except ValueError:
+            pass
     new_dt = _nc.snooze_until(option, now, custom=custom)
     if new_dt is None:
         return Response({"ok": False, "error": "bad_option"},
@@ -3675,9 +3690,12 @@ def notif_reminder_snooze(request, item_id):
             pk = int(str(item_id).split(":", 1)[1])
             r = request.user.reminders.filter(pk=pk).first()
             if r:
-                r.due_at = timezone.make_aware(new_dt) if timezone.is_naive(new_dt) else new_dt
-                r.done = False
-                r.save(update_fields=["due_at", "done", "updated_at"])
+                # remreliab: a recurring series keeps its schedule (one
+                # snoozed ring is stored); a one-off rings AT the snooze
+                # time (its "N min before" lead no longer applies).
+                from . import remreliab
+                remreliab.snooze(r, timezone.make_aware(new_dt)
+                                 if timezone.is_naive(new_dt) else new_dt)
                 persisted = True
         except (ValueError, IndexError):
             pass

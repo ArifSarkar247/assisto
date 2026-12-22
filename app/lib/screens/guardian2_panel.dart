@@ -59,6 +59,8 @@ String _errText(AppLocalizations t, BuildContext context, Object e) {
         return t.g2ErrUsed;
       case 'already_guardian':
         return t.g2ErrAlready;
+      case 'not_guardian': // small-features: not "check the internet"
+        return t.g2ErrNotGuardian;
       case 'self':
         return t.g2ErrSelf;
     }
@@ -77,7 +79,10 @@ Future<bool> showGuardianInvite(BuildContext context, int childId, String childN
   try {
     inv = await _call(context, 'POST', '/guardians/invites', {'child_id': childId});
   } catch (e) {
-    if (context.mounted) _snack(context, _errText(t, context, e));
+    // small-features: the server answers not_found (it never reveals who is
+    // whose child) when this person may not invite — not "check the internet"
+    final nf = e is ApiException && '${e.body?['detail'] ?? ''}' == 'not_found';
+    if (context.mounted) _snack(context, nf ? t.g2ErrNotGuardian : _errText(t, context, e));
     return false;
   }
   if (!context.mounted) return false;

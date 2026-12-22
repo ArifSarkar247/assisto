@@ -375,10 +375,20 @@ def issue_certificate(user, course, level, score=None, name=None):
     """Issue (or return the existing) certificate. Same course + level that is
     still valid -> the existing one (score raised if the new one is higher).
     Returns the row as `as_dict(row, lang)`-ready PaCollectionItem."""
-    from .models import PaCollectionItem
+    from django.db import transaction
     lv = _check_course_level(course, level)
     sc = _check_score(score)
     nm = clean_name(name if name else (getattr(user, "name", "") or ""))
+    with transaction.atomic():
+        # small-features: two parallel claims (double tap) made TWO
+        # certificates with different codes — serialise per user
+        from .models import User
+        User.objects.select_for_update().filter(pk=user.pk).first()
+        return _issue_locked(user, course, lv, sc, nm, name)
+
+
+def _issue_locked(user, course, lv, sc, nm, name):
+    from .models import PaCollectionItem
     for row in _rows(user):
         d = row.data or {}
         if d.get("course") == course and d.get("level") == lv and not d.get("revoked_at"):

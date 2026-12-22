@@ -41,6 +41,7 @@ import '../../test/c2_calls_fakes.dart' show FakeSurface, previewController;
 import '../support/harness.dart';
 import 'perf_png.dart';
 import 'perf_probe.dart';
+import 'perf_quran_diag.dart'; // quranjank
 import 'perf_speedproof.dart';
 
 List<Map<String, dynamic>> _rows(Map<String, dynamic> r) =>
@@ -396,6 +397,7 @@ void registerPerfFlows({List<String>? only}) {
 
   // speedproof: every top feature's main screen, cold + warm (flows s..)
   registerSpeedproofFlows();
+  registerQuranDiagFlow(); // quranjank: only when asked (only=q15)
 
   // ------------------------------------------------------------- end marker
   testWidgets('pzz_done', (tester) async {

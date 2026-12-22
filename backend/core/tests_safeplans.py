@@ -275,6 +275,51 @@ class ChargeTests(TestCase):
         self.assertEqual(S.get_state(self.mom)["used"], 3)     # no negative balance
 
 
+    # small-features 21 Dec ------------------------------------------------
+    def test_use_refuses_someone_elses_child(self):
+        """/safe-plans/use with another family's child must not spend that
+        child's School Safe requests nor bind the Child Plan to them."""
+        p = on()
+        self.addCleanup(p.stop)
+        stranger = mk("01712200009", "Stranger")
+        r = cl(stranger).post(V + "/safe-plans/use", {"action": "location_request",
+                                                     "child_id": self.kid.pk}, format="json")
+        self.assertEqual(r.status_code, 400, r.content)
+        self.assertEqual(r.json()["error"], "not_your_child")
+        r = cl(stranger).post(V + "/safe-plans/use", {"action": "location_request",
+                                                     "child_id": "abc"}, format="json")
+        self.assertEqual(r.status_code, 400, r.content)
+        self.assertEqual(S.get_state(stranger).get("used") or 0, 0)
+        self.assertIsNone(S.get_state(stranger).get("child_id"))
+        # the real parent still can
+        r = cl(self.mom).post(V + "/safe-plans/use", {"action": "location_request",
+                                                     "child_id": self.kid.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+
+    def test_child_plan_child_cannot_be_moved_after_use(self):
+        p = on()
+        self.addCleanup(p.stop)
+        api = cl(self.mom)
+        r = api.post(V + "/safe-plans/child", {"child_id": self.kid.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        # no request yet: still free to pick the other child
+        r = api.post(V + "/safe-plans/child", {"child_id": self.kid2.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertTrue(S.charge(self.mom, "location_request", child=self.kid2)["ok"])
+        r = api.post(V + "/safe-plans/child", {"child_id": self.kid.pk}, format="json")
+        self.assertEqual(r.status_code, 409, r.content)
+        self.assertEqual(r.json()["error"], "child_locked")
+        self.assertEqual(int(S.get_state(self.mom)["child_id"]), self.kid2.pk)
+        # same child again is fine
+        r = api.post(V + "/safe-plans/child", {"child_id": self.kid2.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        # next month the parent may choose again
+        nxt = timezone.now() + timedelta(days=40)
+        with mock.patch("core.safe_plans._now", return_value=nxt):
+            r = api.post(V + "/safe-plans/child", {"child_id": self.kid.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+
+
 class SchoolTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -443,6 +488,21 @@ class AdUnlockTests(TestCase):
         self.assertEqual((plan, src), ("child", "ads"))
         r = cl(self.mom).post(V + "/safe-plans/ad/ticket", {"goal": "day"}, format="json").json()
         self.assertEqual(r["reason"], "capped")         # 1 day pass per day
+
+    def test_ad_day_pass_is_not_the_paid_monthly_allowance(self):
+        """small-features 21 Dec: 3 ads = Child Plan features for a day + 1
+        day-pass request — NOT the paid plan's 15 monthly requests."""
+        for i in range(3):
+            self._watch(self.mom, "day", "e%d" % i)
+        c = S.cfg()
+        st = S.status(self.mom)
+        self.assertEqual((st["plan"], st["source"]), ("child", "ads"))
+        self.assertEqual(st["allowance"], c["free_requests"])
+        expect = c["free_requests"] + c["day_pass_requests"]
+        self.assertEqual(st["balance"]["total"], expect)
+        for _ in range(expect):
+            self.assertTrue(S.charge(self.mom, "location_request", child=self.kid)["ok"])
+        self.assertFalse(S.charge(self.mom, "location_request", child=self.kid)["ok"])
 
 
 # ------------------------------------------------------------------ PART 5 / 7 guards

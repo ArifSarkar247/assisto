@@ -159,64 +159,74 @@ class _QuranScreenState extends State<QuranScreen>
     final q = _q.text.trim();
     final suras = d.findSuras(q);
     final hits = _hits;
-    return ListView(
+    // quranjank (row 31): a LAZY list — only the sura rows on screen are
+    // built (it was one Column of all 114 rows: a 120 ms first frame on the
+    // 2 GB emulator). Same card, same rows, same padding (DsSliverGroup).
+    return CustomScrollView(
       key: const Key('quran-suras'),
-      padding: withNavBarInset(context, const EdgeInsets.all(Gap.md)),
-      children: [
-        TextField(
-          key: const Key('quran-search'),
-          controller: _q,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: t.qrnSearchHint,
-            prefixIcon: const Icon(Icons.search_rounded),
-            suffixIcon: q.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: t.qrnClear,
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => setState(() {
-                      _q.clear();
-                      _hits = null;
-                    }),
+      slivers: [
+        SliverPadding(
+          padding: withNavBarInset(context, const EdgeInsets.all(Gap.md)),
+          sliver: SliverMainAxisGroup(slivers: [
+            SliverList.list(children: [
+              TextField(
+                key: const Key('quran-search'),
+                controller: _q,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: t.qrnSearchHint,
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: q.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: t.qrnClear,
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: () => setState(() {
+                            _q.clear();
+                            _hits = null;
+                          }),
+                        ),
+                ),
+                onChanged: (_) => setState(() => _hits = null),
+                onSubmitted: (_) => _searchVerses(),
+              ),
+              const SizedBox(height: Gap.xs),
+              Text(t.qrnSearchNote,
+                  style: AType.bodySmall.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant)),
+              const SizedBox(height: Gap.sm),
+              if (q.isEmpty && _last != null) _continueCard(t, d, _last!),
+              // gap-quranblood Q3: "2:255" / Bangla digits -> straight to the verse
+              if (d.parseJump(q) case final j?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Gap.sm),
+                  child: FilledButton.tonalIcon(
+                    key: const Key('quran-jump'),
+                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    icon: const Icon(Icons.subdirectory_arrow_right_rounded),
+                    label: Text(t.qrnGoTo(quranSuraTitle(_isBn(context), d.suras[j.sura - 1]),
+                        ld(context, '${j.sura}:${j.aya}'))),
+                    onPressed: () => _open(j.sura, j.aya),
                   ),
-          ),
-          onChanged: (_) => setState(() => _hits = null),
-          onSubmitted: (_) => _searchVerses(),
+                ),
+              if (q.length >= 2 && hits == null)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    key: const Key('quran-search-verses'),
+                    icon: const Icon(Icons.manage_search_rounded),
+                    label: Text(t.qrnSearchVerses(q)),
+                    onPressed: _searchVerses,
+                  ),
+                ),
+              if (hits != null) ..._hitList(t, d, hits),
+            ]),
+            // designv2 (calm): the suras in one quiet card — no glow, no motion
+            if (suras.isNotEmpty)
+              DsSliverGroup(
+                  itemCount: suras.length, itemBuilder: (_, i) => _suraTile(t, suras[i])),
+          ]),
         ),
-        const SizedBox(height: Gap.xs),
-        Text(t.qrnSearchNote,
-            style: AType.bodySmall.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        const SizedBox(height: Gap.sm),
-        if (q.isEmpty && _last != null) _continueCard(t, d, _last!),
-        // gap-quranblood Q3: "2:255" / Bangla digits -> straight to the verse
-        if (d.parseJump(q) case final j?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Gap.sm),
-            child: FilledButton.tonalIcon(
-              key: const Key('quran-jump'),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              icon: const Icon(Icons.subdirectory_arrow_right_rounded),
-              label: Text(t.qrnGoTo(quranSuraTitle(_isBn(context), d.suras[j.sura - 1]),
-                  ld(context, '${j.sura}:${j.aya}'))),
-              onPressed: () => _open(j.sura, j.aya),
-            ),
-          ),
-        if (q.length >= 2 && hits == null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              key: const Key('quran-search-verses'),
-              icon: const Icon(Icons.manage_search_rounded),
-              label: Text(t.qrnSearchVerses(q)),
-              onPressed: _searchVerses,
-            ),
-          ),
-        if (hits != null) ..._hitList(t, d, hits),
-        // designv2 (calm): the suras in one quiet card — no glow, no motion
-        if (suras.isNotEmpty)
-          DsGroup(margin: EdgeInsets.zero, children: [for (final s in suras) _suraTile(t, s)]),
       ],
     );
   }

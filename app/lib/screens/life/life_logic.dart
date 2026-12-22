@@ -103,6 +103,14 @@ String docStatus(Map<String, dynamic> doc,
   return 'ok';
 }
 
+/// First day a date picker may show: 1 Jan last year, or earlier when the
+/// stored date is older (showDatePicker needs initialDate >= firstDate).
+DateTime earliestPickDate(DateTime? stored, DateTime now) {
+  final d = DateTime(now.year - 1);
+  if (stored == null || !stored.isBefore(d)) return d;
+  return DateTime(stored.year, stored.month, stored.day);
+}
+
 /// Bangla keyboard digits (U+09E6..U+09EF) -> ASCII digits.
 String asciiDigits(String raw) {
   var s = raw;
@@ -112,13 +120,20 @@ String asciiDigits(String raw) {
   return s;
 }
 
-/// "1,500.50" / Bangla digits / "৳ 200" -> poisha; null when not a number.
+/// "1,500.50", Bangla digits, the taka sign, "Tk. 500", "500 taka" in Bangla, "500/-"
+/// -> poisha; null when not a plain amount. small-features: "Tk. 500" used to
+/// lose its "Tk" but keep the dot (".500" = ৳0.50, saved silently), "TK 500"
+/// and "500/-" were refused, and "NaN" / "1e9" slipped through double.parse.
+final RegExp _currencyWords =
+    RegExp('tk\\.?|taka|\u099F\u09BE\u0995\u09BE|\u09F3|/-');
+final RegExp _plainAmount = RegExp(r'^(\d+(\.\d*)?|\.\d+)$');
+
 int? parsePoisha(String raw) {
-  var s = asciiDigits(raw.trim());
-  s = s.replaceAll(RegExp(r'[৳,\s]'), '').replaceAll('Tk', '').replaceAll('tk', '');
-  if (s.isEmpty) return null;
+  var s = asciiDigits(raw.trim()).toLowerCase();
+  s = s.replaceAll(_currencyWords, '').replaceAll(RegExp(r'[,\s]'), '');
+  if (!_plainAmount.hasMatch(s)) return null;
   final v = double.tryParse(s);
-  if (v == null || v < 0 || v > 1e11) return null;
+  if (v == null || !v.isFinite || v < 0 || v > 1e11) return null;
   return (v * 100).round();
 }
 

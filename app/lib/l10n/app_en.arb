@@ -6406,6 +6406,7 @@
   "faShared": "Family (shared with members)",
   "faPrivate": "Private (only you)",
   "faPaidBy": "Paid by %s",
+  "faFormerMember": "Former member",
   "faSplitDrift": "Split does not reconcile — shares must sum to the total.",
   "faSettleEmpty": "All settled up",
   "faSettleEmptySub": "Nobody owes anyone right now.",
@@ -30600,7 +30601,7 @@
   "lbUwNameJaflong": "Jaflong",
   "lbUwBestJaflong": "Jul-Oct",
   "lbUwHowJaflong": "Dhaka to Sylhet by bus/train, then local CNG/car to Jaflong.",
-  "lbUwNearJaflong": "Lalakhal, Sremangal tea gardens",
+  "lbUwNearJaflong": "Lalakhal, Srimangal tea gardens",
   "lbUwTipJaflong": "After the monsoon the stone river and Meghalaya hills look best.",
   "lbUwNameRatargul": "Ratargul Swamp Forest",
   "lbUwBestRatargul": "Jun-Sep",
@@ -42085,6 +42086,7 @@
   "@mapscRoadEtaOpen": {
     "description": "mapscost: free fallback"
   },
+  "g2ErrNotGuardian": "Only the child's parent or guardian can invite a second guardian.",
   "g2ActionFailed": "Could not save — check the internet and try again.",
   "@g2ActionFailed": {
     "description": "guardian2 (PART 6 two guardians): g2ActionFailed"

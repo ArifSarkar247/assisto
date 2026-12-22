@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'api.dart';
 import 'widgets/money_digits.dart'; // gap-familycare
 import 'widgets/num_input.dart'; // savesweep
@@ -39,8 +41,15 @@ extension FamAcctApi on ApiClient {
   /// date, mode: equal|shares|exact, members:[id] (equal) | parts:[{member,
   /// weight|amount}]} -> the created expense (with its computed split).
   /// `shared` defaults true; set false for a private personal item.
-  Future<Map<String, dynamic>> famAcctAddExpense(Map<String, dynamic> body, {int? family}) =>
-      postJson('/family/accounting/expenses', {...body, if (family != null) 'family': family});
+  /// famledger: [ref] = this write's own id (see [famClientRef]) — a resend
+  /// after a lost reply returns the SAME row, never a second spend.
+  Future<Map<String, dynamic>> famAcctAddExpense(Map<String, dynamic> body,
+          {int? family, String? ref}) =>
+      postJson('/family/accounting/expenses', {
+        ...body,
+        if (family != null) 'family': family,
+        if (ref != null) 'client_ref': ref,
+      });
 
   /// DELETE is modelled as POST .../delete {id} to avoid touching api.dart's
   /// verb set. -> {ok:true}.
@@ -67,10 +76,11 @@ extension FamAcctApi on ApiClient {
   /// `from` actually owes `to` (400 exceeds_outstanding, max_poisha).
   /// -> {ok:true, remaining:[{from,to,amount_poisha}]}.
   Future<Map<String, dynamic>> famAcctSettle(
-          Object from, Object to, int amountPoisha, {int? family}) =>
+          Object from, Object to, int amountPoisha, {int? family, String? ref}) =>
       postJson('/family/accounting/settle', {
         'from': from, 'to': to, 'amount_poisha': amountPoisha,
         if (family != null) 'family': family,
+        if (ref != null) 'client_ref': ref,
       });
 
   // gap-familycare: named goals of a SHARED family ledger (Family Care v3).
@@ -81,13 +91,38 @@ extension FamAcctApi on ApiClient {
       postJson('/family/accounting/goals',
           {'family': family, 'name': name, 'target_poisha': targetPoisha});
 
-  Future<Map<String, dynamic>> famGoalContribute(int goalId, Object member, int amountPoisha) =>
-      postJson('/family/accounting/goals/$goalId/contribute',
-          {'member': member, 'amount_poisha': amountPoisha});
+  Future<Map<String, dynamic>> famGoalContribute(int goalId, Object member, int amountPoisha,
+          {String? ref}) =>
+      postJson('/family/accounting/goals/$goalId/contribute', {
+        'member': member, 'amount_poisha': amountPoisha,
+        if (ref != null) 'client_ref': ref,
+      });
 
   /// close | reopen (who made it, or a family admin)
   Future<Map<String, dynamic>> famGoalAction(int goalId, String action) =>
       postJson('/family/accounting/goals/$goalId/$action');
+}
+
+final _famRng = math.Random();
+
+/// famledger: a fresh id for ONE money write (add / settle / goal gift).
+String famClientRef() =>
+    'fa-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}-'
+    '${_famRng.nextInt(1 << 30).toRadixString(36)}';
+
+/// famledger: send a money write; if the network dropped (no server answer),
+/// send the SAME write (same client_ref) once more after [wait]. The server
+/// dedupes on client_ref, so a reply lost after the save never doubles money.
+/// A real server answer (4xx/5xx with a status) is never resent.
+Future<T> famSendOnce<T>(Future<T> Function() send,
+    {Duration wait = const Duration(seconds: 2)}) async {
+  try {
+    return await send();
+  } catch (e) {
+    if (e is ApiException && e.status != null) rethrow;
+    await Future<void>.delayed(wait);
+    return send();
+  }
 }
 
 /// ?month=…&family=… (either may be absent).

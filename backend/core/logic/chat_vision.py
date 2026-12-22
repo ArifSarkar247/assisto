@@ -400,19 +400,38 @@ FARM_DOSE_REMOVED = {
 }
 
 
+# small-features 21 Dec: a sentence ends at । ! ? or a "." that is not a
+# decimal point ("2.5 g" stays one sentence, so no half dose "2." is left).
+_SENT_SPLIT_RE = re.compile(r"((?<=[!?।])\s*|(?<=\.)(?![0-9০-৯])\s*)")
+_BARE_MARK_RE = re.compile(r"^\s*(?:#{1,6}|[-*•]|[0-9০-৯]+[.)])?\s*$")
+
+
 def strip_farm_doses(answer, lang="bn"):
-    """-> (answer without any farm-chemical amount, sentences removed)."""
-    kept, removed = [], 0
-    for line in re.split(r"(?<=[.!?।\n])\s*", answer or ""):
-        if not line.strip():
-            continue
-        if _FARM_DOSE_RE.search(line):
-            removed += 1
-            continue
-        kept.append(line.strip())
-    out = " ".join(kept).strip()
+    """-> (answer without any farm-chemical amount, sentences removed).
+    Works line by line, so headings, numbered steps and paragraphs keep
+    their layout; an answer with no dose is returned unchanged."""
+    text = answer or ""
+    if not _FARM_DOSE_RE.search(text):
+        return text.strip(), 0
+    out_lines, removed = [], 0
+    for line in text.split("\n"):
+        pieces = _SENT_SPLIT_RE.split(line)
+        kept, dropped = [], False
+        for i in range(0, len(pieces), 2):
+            sent = pieces[i]
+            sep = pieces[i + 1] if i + 1 < len(pieces) else ""
+            if sent.strip() and _FARM_DOSE_RE.search(sent):
+                removed += 1
+                dropped = True
+                continue
+            kept.append(sent + sep)
+        new = "".join(kept).rstrip()
+        if dropped and _BARE_MARK_RE.match(new):
+            continue            # only a list number / bullet was left
+        out_lines.append(new)
+    out = re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
     if removed:
-        out = (out + " " + FARM_DOSE_REMOVED["bn" if lang == "bn" else "en"]).strip()
+        out = (out + "\n\n" + FARM_DOSE_REMOVED["bn" if lang == "bn" else "en"]).strip()
     return out, removed
 
 

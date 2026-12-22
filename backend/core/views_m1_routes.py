@@ -8,7 +8,7 @@ All money in family accounting is INTEGER POISHA via logic/famacct_engine.
 """
 from datetime import date as _date, timedelta
 
-from django.db import models as dj_models
+from django.db import IntegrityError, models as dj_models, transaction
 from django.utils import timezone
 
 from rest_framework import status
@@ -92,23 +92,42 @@ class _Scope:
             from . import family_v3 as F3
             from .models import User
             ids = F3.member_ids(family_id)
-            labels = {}
+            labels, former = {}, []
             try:
                 from .models import FcMembership
                 for m in FcMembership.objects.filter(family_id=family_id, state="active"):
                     labels[m.user_id] = (m.label or "").strip()
+                # famledger: people who LEFT keep their name on the rows they
+                # are part of (history + what they still owe / are owed), but
+                # can no longer be picked for a new spend.
+                former = list(FcMembership.objects.filter(family_id=family_id, state="left")
+                              .exclude(user_id__in=ids).values_list("user_id", flat=True))
             except Exception:  # noqa: BLE001
                 pass
             self.me = "u%d" % user.id
             self.names = {}
-            for u in User.objects.filter(pk__in=ids):
+            for u in User.objects.filter(pk__in=list(ids) + former):
                 k = "u%d" % u.id
                 self.names[k] = labels.get(u.id) or F3._name(user, u) or (u.name or "")
             self.names[self.me] = (user.name or "").strip() or "self"
+            self.active = {"u%d" % i for i in ids}
 
     @property
     def shared_family(self):
         return self.family_id is not None
+
+    def can_pick(self, k):
+        """May `k` be put on a NEW row (payer / split / goal gift)? Shared
+        family: active members only (someone who left is history)."""
+        if self.family_id is None:
+            return k in self.names
+        return k in self.active
+
+    def name(self, k):
+        return self.names.get(k, "")
+
+    def is_former(self, k):
+        return self.family_id is not None and k not in self.active
 
     def key(self, v):
         if self.family_id is None:
@@ -128,10 +147,10 @@ class _Scope:
     def rows(self):
         if self.family_id is None:
             return FamExpense.objects.filter(owner=self.user, family__isnull=True)
-        return FamExpense.objects.filter(family_id=self.family_id)
+        return FamExpense.objects.filter(family_id=self.family_id, deleted_at__isnull=True)
 
-    def create_kw(self):
-        kw = {"owner": self.user, "created_by": self.user}
+    def create_kw(self, client_ref=""):
+        kw = {"owner": self.user, "created_by": self.user, "client_ref": client_ref}
         if self.family_id is not None:
             kw["family_id"] = self.family_id
         return kw
@@ -160,6 +179,31 @@ def _scope(request, data=None):
     return _Scope(request.user, fid, m.role), None
 
 
+def _client_ref(d):
+    """famledger: the phone's id for a write ('' = none). 8-40 safe chars."""
+    r = str((d or {}).get("client_ref") or "").strip()
+    if 8 <= len(r) <= 40 and all(c.isalnum() or c in "-_.:" for c in r):
+        return r
+    return ""
+
+
+def _replayed(sc, ref, kind="expense"):
+    """The row an earlier attempt of the SAME write already made, or None."""
+    if not ref:
+        return None
+    return FamExpense.objects.filter(created_by=sc.user, client_ref=ref, kind=kind).first()
+
+
+def _family_lock(sc):
+    """Serialise money-moving writes of one ledger (settle-up checks the
+    CURRENT outstanding, so two phones settling at once must queue)."""
+    from .models import FcFamily, User
+    if sc.shared_family:
+        FcFamily.objects.select_for_update().filter(pk=sc.family_id).first()
+    else:
+        User.objects.select_for_update().filter(pk=sc.user.id).first()
+
+
 def _eng(row):
     """FamExpense -> the famacct_engine expense dict."""
     return {"payer": row.payer, "total": int(row.total_poisha),
@@ -185,6 +229,11 @@ def _exp_dict(row, names, sc=None):
     if sc is not None and sc.shared_family:   # gap-familycare
         d["can_delete"] = sc.can_delete(row)
         d["added_by_name"] = names.get("u%d" % row.created_by_id, "") if row.created_by_id else ""
+        # famledger: who wrote it, as a member ref ('self' = me) + when
+        d["added_by"] = sc.out("u%d" % row.created_by_id) if row.created_by_id else None
+        d["created_at"] = row.created_at.isoformat() if row.created_at else None
+        if sc.is_former(row.payer):
+            d["payer_former"] = True
     return d
 
 
@@ -296,16 +345,26 @@ class FamGoalActionView(APIView):
         sc = _Scope(request.user, g.family_id, m.role)
         d = request.data or {}
         if action == "contribute":
-            if g.closed_at is not None:
-                return _bad("goal_closed")
-            k = sc.key(d.get("member", SELF))
-            if k not in sc.names:
-                return _bad("unknown_member")
-            amt = _amount(d.get("amount_poisha"))
-            if amt is None:
-                return _bad("bad_amount")
-            FamGoalGift.objects.create(goal=g, member=User.objects.get(pk=int(k[1:])),
-                                       amount_poisha=amt, added_by=request.user)
+            ref = _client_ref(d)
+            if ref and FamGoalGift.objects.filter(added_by=request.user, client_ref=ref,
+                                                  goal=g).exists():
+                pass   # famledger: a retry of a gift already recorded
+            else:
+                if g.closed_at is not None:
+                    return _bad("goal_closed")
+                k = sc.key(d.get("member", SELF))
+                if not sc.can_pick(k):
+                    return _bad("unknown_member")
+                amt = _amount(d.get("amount_poisha"))
+                if amt is None:
+                    return _bad("bad_amount")
+                try:
+                    with transaction.atomic():
+                        FamGoalGift.objects.create(goal=g, member=User.objects.get(pk=int(k[1:])),
+                                                   amount_poisha=amt, added_by=request.user,
+                                                   client_ref=ref)
+                except IntegrityError:
+                    pass   # the same retry raced in: recorded once
         elif action in ("close", "reopen"):
             if not (g.created_by_id == request.user.id or m.role == "admin"):
                 return Response({"detail": "forbidden"}, status=status.HTTP_403_FORBIDDEN)
@@ -331,17 +390,35 @@ class FamSummaryView(APIView):
         y, mo = month.split("-")
         rows = sc.rows().filter(shared=True, kind="expense", date__year=int(y),
                                 date__month=int(mo))
-        summ = FA.monthly_summary([_eng(r) for r in rows],
-                                  member_ids=list(names.keys()))
+        engs = [_eng(r) for r in rows]
         net, transfers = outstanding(request.user, sc)
+        if sc.shared_family:
+            # famledger: everyone in the family now, plus anyone who left (or
+            # deleted their account) but is on this month's rows or still owes
+            # / is owed — so every figure has a name and the nets sum to 0.
+            keys = [k for k in names if k in sc.active]
+            seen = set(keys)
+            extra = [k for k, v in net.items() if v]
+            for e in engs:
+                extra += [e["payer"]] + [x["member"] for x in e["shares"]]
+            for k in extra:
+                if k not in seen:
+                    seen.add(k)
+                    keys.append(k)
+        else:
+            keys = list(names.keys())
+        summ = FA.monthly_summary(engs, member_ids=keys)
         members = []
         for m in summ["members"]:
-            members.append({"member": sc.out(m["member"]),
-                            "name": names.get(m["member"], ""),
-                            "paid_poisha": m["paid"],
-                            "share_poisha": m["share_total"],
-                            "net_poisha": m["net"],
-                            "outstanding_poisha": int(net.get(m["member"], 0))})
+            row = {"member": sc.out(m["member"]),
+                   "name": names.get(m["member"], ""),
+                   "paid_poisha": m["paid"],
+                   "share_poisha": m["share_total"],
+                   "net_poisha": m["net"],
+                   "outstanding_poisha": int(net.get(m["member"], 0))}
+            if sc.is_former(m["member"]):
+                row["former"] = True
+            members.append(row)
         settlements = [{
             "from": sc.out(t["from"]), "to": sc.out(t["to"]),
             "amount_poisha": t["amount"],
@@ -390,8 +467,14 @@ class FamExpensesView(APIView):
         if err:
             return err
         names = sc.names
+        ref = _client_ref(d)
+        again = _replayed(sc, ref)
+        if again is not None:   # famledger: retry after a lost reply -> same row
+            if again.family_id != sc.family_id:
+                return _bad("client_ref_reused")
+            return Response(_exp_dict(again, names, sc), status=status.HTTP_200_OK)
         payer = sc.key(d.get("payer", SELF))
-        if payer not in names:
+        if not sc.can_pick(payer):
             return _bad("unknown_payer")
         mode = str(d.get("mode", "equal"))
         if mode not in ("equal", "shares", "exact"):
@@ -404,7 +487,7 @@ class FamExpensesView(APIView):
             parts = []
             for p in d.get("parts") or []:
                 k = sc.key(p.get("member"))
-                if k not in names:
+                if not sc.can_pick(k):
                     return _bad("unknown_member")
                 try:
                     amt = int(p.get("amount_poisha", 0))
@@ -421,7 +504,7 @@ class FamExpensesView(APIView):
             parts = []
             for p in d.get("parts") or []:
                 k = sc.key(p.get("member"))
-                if k not in names:
+                if not sc.can_pick(k):
                     return _bad("unknown_member")
                 parts.append({"member": k, "weight": int(p.get("weight", 1) or 0)})
             if not parts:
@@ -431,7 +514,7 @@ class FamExpensesView(APIView):
             ids = []
             for m in d.get("members") or []:
                 k = sc.key(m)
-                if k not in names:
+                if not sc.can_pick(k):
                     return _bad("unknown_member")
                 if k not in ids:
                     ids.append(k)
@@ -448,14 +531,22 @@ class FamExpensesView(APIView):
         cat = str(d.get("category") or "other")
         if cat not in FA.BILL_CATEGORIES:
             cat = "other"
-        row = FamExpense.objects.create(
-            payer=payer, total_poisha=total, category=cat,
-            mode=mode, note=str(d.get("note") or "")[:200], date=day,
-            shares=[{"member": s["member"], "share": int(s["share"])}
-                    for s in shares],
-            # a shared family ledger has no private rows (everyone sees it)
-            shared=True if sc.shared_family else bool(d.get("shared", True)),
-            ai_captured=bool(d.get("ai_captured", False)), **sc.create_kw())
+        try:
+            with transaction.atomic():
+                row = FamExpense.objects.create(
+                    payer=payer, total_poisha=total, category=cat,
+                    mode=mode, note=str(d.get("note") or "")[:200], date=day,
+                    shares=[{"member": s["member"], "share": int(s["share"])}
+                            for s in shares],
+                    # a shared family ledger has no private rows (everyone sees it)
+                    shared=True if sc.shared_family else bool(d.get("shared", True)),
+                    ai_captured=bool(d.get("ai_captured", False)), **sc.create_kw(ref))
+        except IntegrityError:
+            # famledger: two copies of the same retry raced; one row won
+            again = _replayed(sc, ref)
+            if again is None:
+                raise
+            return Response(_exp_dict(again, names, sc), status=status.HTTP_200_OK)
         return Response(_exp_dict(row, names, sc), status=status.HTTP_201_CREATED)
 
 
@@ -472,13 +563,81 @@ class FamExpenseDeleteView(APIView):
         sc, err = _scope(request, d)
         if err:
             return err
-        row = sc.rows().filter(pk=pk, kind="expense").first()
+        if sc.shared_family:
+            row = FamExpense.objects.filter(family_id=sc.family_id, pk=pk,
+                                            kind="expense").first()
+        else:
+            row = sc.rows().filter(pk=pk, kind="expense").first()
         if row is None:
             return _nf()
         if not sc.can_delete(row):
             return Response({"detail": "forbidden"}, status=status.HTTP_403_FORBIDDEN)
-        row.delete()
+        if not sc.shared_family:
+            row.delete()
+        elif row.deleted_at is None:
+            # famledger: kept for the family history (who removed what, when)
+            row.deleted_at, row.deleted_by = timezone.now(), request.user
+            row.save(update_fields=["deleted_at", "deleted_by"])
+        # a retry of a delete that already happened is still {ok}
         return Response({"ok": True})
+
+
+class FamHistoryView(APIView):
+    """famledger — GET /family/accounting/history?family=<id>[&limit=]
+    -> {events:[{kind: added|removed|settled|goal_gift, at, by, by_name,
+    amount_poisha, note, ...}]} newest first. Shared family ledger only: the
+    audit every member can read — who added, removed or settled what, when.
+    Someone who left the family no longer reads it (404 like a stranger)."""
+
+    def get(self, request):
+        from .models import FamGoalGift
+        sc, err = _scope(request)
+        if err:
+            return err
+        if not sc.shared_family:
+            return _bad("family_required")
+        try:
+            limit = max(1, min(200, int(request.query_params.get("limit") or 100)))
+        except (TypeError, ValueError):
+            limit = 100
+
+        def who(uid):
+            if not uid:
+                return None, ""
+            k = "u%d" % uid
+            return sc.out(k), sc.name(k)
+
+        ev = []
+        base = FamExpense.objects.filter(family_id=sc.family_id).order_by("-id")
+        for r in base[:limit]:
+            by, by_name = who(r.created_by_id)
+            if r.kind == "settlement":
+                to = (r.shares or [{}])[0].get("member", "")
+                ev.append({"kind": "settled", "id": r.id, "at": r.created_at.isoformat(),
+                           "by": by, "by_name": by_name, "amount_poisha": int(r.total_poisha),
+                           "from": sc.out(r.payer), "from_name": sc.name(r.payer),
+                           "to": sc.out(to) if to else None, "to_name": sc.name(to)})
+                continue
+            item = {"id": r.id, "amount_poisha": int(r.total_poisha), "note": r.note,
+                    "date": r.date.isoformat(), "payer": sc.out(r.payer),
+                    "payer_name": sc.name(r.payer)}
+            ev.append({"kind": "added", "at": r.created_at.isoformat(),
+                       "by": by, "by_name": by_name, **item})
+            if r.deleted_at is not None:
+                dby, dname = who(r.deleted_by_id)
+                ev.append({"kind": "removed", "at": r.deleted_at.isoformat(),
+                           "by": dby, "by_name": dname, **item})
+        gifts = (FamGoalGift.objects.filter(goal__family_id=sc.family_id)
+                 .select_related("goal").order_by("-id")[:limit])
+        for x in gifts:
+            by, by_name = who(x.added_by_id)
+            mk = "u%d" % x.member_id if x.member_id else ""
+            ev.append({"kind": "goal_gift", "id": x.id, "at": x.at.isoformat(),
+                       "by": by, "by_name": by_name, "amount_poisha": int(x.amount_poisha),
+                       "goal_id": x.goal_id, "goal_name": x.goal.name,
+                       "member": sc.out(mk) if mk else None, "member_name": sc.name(mk)})
+        ev.sort(key=lambda e: e["at"], reverse=True)
+        return Response({"events": ev[:limit]})
 
 
 class FamPoolView(APIView):
@@ -555,18 +714,24 @@ class FamSettleView(APIView):
             return _bad("bad_amount")
         if amt <= 0:
             return _bad("bad_amount")
-        net, _ = outstanding(request.user, sc)
-        owes = -int(net.get(frm, 0))
-        owed = int(net.get(to, 0))
-        if owes <= 0 or owed <= 0:
-            return _bad("nothing_outstanding")
-        if amt > min(owes, owed):
-            return _bad("exceeds_outstanding", max_poisha=min(owes, owed))
-        FamExpense.objects.create(
-            kind="settlement", payer=frm,
-            total_poisha=amt, category="other", mode="exact",
-            note="settle-up", date=timezone.localdate(),
-            shares=[{"member": to, "share": amt}], shared=True, **sc.create_kw())
+        ref = _client_ref(d)
+        with transaction.atomic():
+            _family_lock(sc)
+            # famledger: a retry of a settle-up already recorded is not paid twice
+            if _replayed(sc, ref, kind="settlement") is None:
+                net, _ = outstanding(request.user, sc)
+                owes = -int(net.get(frm, 0))
+                owed = int(net.get(to, 0))
+                if owes <= 0 or owed <= 0:
+                    return _bad("nothing_outstanding")
+                if amt > min(owes, owed):
+                    return _bad("exceeds_outstanding", max_poisha=min(owes, owed))
+                FamExpense.objects.create(
+                    kind="settlement", payer=frm,
+                    total_poisha=amt, category="other", mode="exact",
+                    note="settle-up", date=timezone.localdate(),
+                    shares=[{"member": to, "share": amt}], shared=True,
+                    **sc.create_kw(ref))
         net2, transfers = outstanding(request.user, sc)
         return Response({"ok": True, "remaining": [
             {"from": sc.out(t["from"]), "to": sc.out(t["to"]),
@@ -728,24 +893,13 @@ class NotifReminderDoneView(APIView):
             r = Reminder.objects.filter(user=u, pk=int(rest)).first()
             if r is None:
                 return _nf()
-            if r.recurrence and r.recurrence != "none" and r.due_at:
-                step = {"daily": timedelta(days=1), "weekly": timedelta(days=7)}
-                if r.recurrence in step:
-                    r.due_at = r.due_at + step[r.recurrence]
-                elif r.recurrence == "monthly":
-                    from .logic.subscriptions import advance_due
-                    nd = advance_due(r.due_at.date(), "monthly")
-                    r.due_at = r.due_at.replace(year=nd.year, month=nd.month,
-                                                day=nd.day)
-                elif r.recurrence == "yearly":
-                    try:
-                        r.due_at = r.due_at.replace(year=r.due_at.year + 1)
-                    except ValueError:
-                        r.due_at = r.due_at + timedelta(days=365)
-                r.save(update_fields=["due_at", "updated_at"])
-                return Response({"ok": True, "id": item_id, "next": r.due_at.isoformat()})
-            r.done = True
-            r.save(update_fields=["done", "updated_at"])
+            # remreliab: same rule as the app's Done button — a repeating
+            # reminder (simple enum OR rich rule) moves to its next ring after
+            # now in the phone's clock; only a one-off finishes.
+            from . import remreliab
+            nxt = remreliab.done(r)
+            if nxt is not None:
+                return Response({"ok": True, "id": item_id, "next": nxt.isoformat()})
             return Response({"ok": True, "id": item_id})
         if kind == "todo" and rest.isdigit():
             n = Todo.objects.filter(user=u, pk=int(rest)).update(done=True)

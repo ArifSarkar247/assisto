@@ -36,6 +36,10 @@ Cases
             start applies them; the snoozed one rings again in DOZE.
   reboot    (proof-notif) emulator restart: the boot receiver puts a future
             alarm back and it rings without the app being opened.
+  remsnooze (remreliab, opt-in) a DAILY reminder snoozed 15 min from the
+            notification centre, app killed: the server pushes the snoozed
+            ring once at the snooze time, the shade shows it, the daily
+            series keeps its time (due_at unchanged), no second push.
 
 NOT proven here (stated in the proof file): Google's FCM servers carrying
 the message to a real phone, and OEM battery killers (ColorOS / MIUI) that
@@ -91,7 +95,7 @@ RESULT = {"cases": [], "setup": {}, "not_proven": [
 
 
 # gap-carecall: opt-in cases run only when named in NP_ONLY
-OPT_IN = {"carecall"}
+OPT_IN = {"carecall", "remsnooze"}
 B_ID = [None]
 
 
@@ -509,6 +513,58 @@ def case_reminder(A, Ah, tokens):
     ok, texts = app_shows([title])
     shot("np2_after_tap")
     c.check("tap opens the reminders screen with that reminder", ok, texts[:40])
+    return c.done()
+
+
+def case_remsnooze(A, Ah, tokens):
+    """remreliab: snooze of a RECURRING reminder (notification centre) used
+    to move the whole series; now the series stays and one snoozed ring is
+    pushed at the snooze time (app killed)."""
+    c = Case("np10_recurring_snooze_closed", [13, 6],
+             "a daily reminder snoozed 15 min rings once at the snooze time, series unchanged")
+    from django.utils import timezone
+    from datetime import datetime as _dtm, timedelta
+    title = "remsnooze pill %d" % (int(time.time()) % 100000)
+    due = (timezone.now() - timedelta(days=1) + timedelta(hours=3)).replace(microsecond=0)
+    st, j = Ah.req("POST", "/reminders/", {"title": title, "due_at": due.isoformat(),
+                                           "recurrence": "daily"})
+    rid = (j or {}).get("id")
+    if not c.check("daily reminder saved on the server", st in (200, 201) and rid, (st, j)):
+        return c.done()
+    st, sj = Ah.req("POST", "/notif/reminders/reminder:%s/snooze" % rid, {"preset": "15m"})
+    c.check("snooze 15 min accepted", st == 200 and sj.get("persisted"), (st, sj))
+    st, rj = Ah.req("GET", "/reminders/%s/" % rid)
+    c.check("the daily series keeps its time (due_at unchanged)",
+            st == 200 and rj.get("due_at") and
+            abs((_dtm.fromisoformat(rj["due_at"].replace("Z", "+00:00")) - due)
+                .total_seconds()) < 1, (st, rj.get("due_at") if isinstance(rj, dict) else rj))
+    closed_precheck(c)
+    n0 = len(fcm_calls())
+    st, tj = Ah.req("POST", "/ci-e2e/tick", {"job": "push_due_reminders", "advance_min": 16})
+    c.check("server reminder job ran (fake clock +16 min)", st == 200 and tj.get("ok"), (st, tj))
+    m = wait_fcm(tokens, "reminder", n0, pred=lambda d: d.get("reminder_id") == str(rid))
+    if not c.check("backend pushed the snoozed ring (high priority, fire_at = snooze time)",
+                   m is not None and (m.get("android") or {}).get("priority") == "HIGH"
+                   and (m.get("data") or {}).get("fire_at"), m):
+        return c.done()
+    deliver(m)
+    t_inj = time.time()
+    rec, _ = wait_notif(lambda r: r["channel"] == "reminders", timeout=45)
+    c.check("the snoozed reminder is shown on the 'reminders' channel (app killed)",
+            rec is not None, [r["channel"] for r in notif_records()[0]])
+    if rec is not None:
+        c.r["inject_to_notification_ms"] = int((time.time() - t_inj) * 1000)
+    wake_unlocked()
+    node, root = shade_find(title, timeout=25)
+    shot("np10_shade")
+    c.check("the shade shows the snoozed reminder's title", node is not None,
+            ui_texts(root, pkg="com.android.systemui")[:30])
+    sh("cmd statusbar collapse")
+    n1 = len(fcm_calls())
+    st, tj = Ah.req("POST", "/ci-e2e/tick", {"job": "push_due_reminders", "advance_min": 17})
+    again = wait_fcm(tokens, "reminder", n1, timeout=8,
+                     pred=lambda d: d.get("reminder_id") == str(rid))
+    c.check("no second push for the same snoozed ring", st == 200 and again is None, again)
     return c.done()
 
 
@@ -1286,7 +1342,8 @@ def main():
                          ("reminder", lambda: case_reminder(A, Ah, tokens)),
                          ("sos", lambda: case_sos(A, B, tokens)),
                          ("family", lambda: case_family(A, B, tokens)),
-                         ("carecall", lambda: case_carecall(A, B, Ah, tokens))):  # gap-carecall
+                         ("carecall", lambda: case_carecall(A, B, Ah, tokens)),  # gap-carecall
+                         ("remsnooze", lambda: case_remsnooze(A, Ah, tokens))):  # remreliab
             if only and name not in only:
                 continue
             if not only and name in OPT_IN:

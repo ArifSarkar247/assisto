@@ -330,6 +330,84 @@ class JobsTests(TestCase):
         self.assertEqual(out["jobs"][0]["source"], "Careerjet")
         self.assertTrue(out["sources"][0]["ok"])
 
+    def test_careerjet_honours_location_and_end_user_ip(self):
+        # careermkt: the location box was ignored for Careerjet, and the API
+        # terms want the END user's IP / user agent, not 127.0.0.1
+        from core import world_service as WS
+        cj = {"type": "JOBS", "jobs": [
+            {"title": "Accountant", "company": "A", "url": "https://www.careerjet.com.bd/j/1",
+             "locations": "Dhaka"},
+            {"title": "Accountant", "company": "B", "url": "https://www.careerjet.com.bd/j/2",
+             "locations": "Chattogram"}]}
+        seen = []
+
+        def fake(method, url, headers=None, body=None, timeout=None):
+            seen.append(url)
+            return 200, json.dumps(cj).encode()
+        with mock.patch.object(WS, "careerjet_ready", return_value=True), \
+                mock.patch("core.integrations.get", return_value={"api_key": "k"}), \
+                mock.patch.object(WS, "_fetch", side_effect=fake):
+            r = self.c.get(V + "/career/jobs/search", {"q": "accountant zz-loc", "loc": "dhaka"},
+                           REMOTE_ADDR="203.0.113.9", HTTP_USER_AGENT="AssistoTest/1.0")
+        self.assertEqual(r.status_code, 200)
+        jobs = r.json()["jobs"]
+        self.assertEqual([(j["company"], j["location"]) for j in jobs], [("A", "Dhaka")])
+        self.assertIn("user_ip=203.0.113.9", seen[0])
+        self.assertIn("user_agent=AssistoTest", seen[0])
+
+    def test_reliefweb_off_until_approved_appname(self):
+        with mock.patch("core.integrations.is_enabled", return_value=False):
+            self.assertFalse(S.reliefweb_ready())
+            out = S.search(self.u, "officer zz-rw-off")
+        self.assertNotIn("reliefweb", [r["id"] for r in out["sources"]])   # no noise when off
+        self.assertEqual(S.test_reliefweb({"appname": ""})[0], False)
+
+    def test_reliefweb_source_parse_label_and_link_only(self):
+        from core import world_service as WS
+        doc = {"data": [
+            {"id": 1, "fields": {"title": "Protection Officer", "url": "https://reliefweb.int/node/1",
+                                 "url_alias": "https://reliefweb.int/job/1/protection-officer",
+                                 "source": [{"name": "UNHCR"}], "city": [{"name": "Cox's Bazar"}],
+                                 "date": {"created": "2026-12-01T00:00:00+00:00",
+                                          "closing": "2026-12-30T00:00:00+00:00"},
+                                 "body": "LONG DESCRIPTION NOT COPIED"}},
+            {"id": 2, "fields": {"title": "Field Officer", "url": "https://reliefweb.int/job/2",
+                                 "source": [{"name": "BRAC"}], "country": [{"name": "Bangladesh"}],
+                                 "date": {}}},
+            {"id": 3, "fields": {"title": "Phish", "url": "https://evil.example.com/job"}}]}
+        seen = []
+
+        def fake(method, url, headers=None, body=None, timeout=None):
+            seen.append(url)
+            return 200, json.dumps(doc).encode()
+        with mock.patch("core.integrations.is_enabled", side_effect=lambda s: s == "jobs_reliefweb"), \
+                mock.patch("core.integrations.get", return_value={"appname": "assisto-bd-test"}), \
+                mock.patch.object(WS, "_fetch", side_effect=fake):
+            out = S.search(self.u, "officer zz-rw-1", "cox")
+            again = S.search(self.u, "officer zz-rw-1", "")
+        self.assertEqual(len(seen), 1)                                   # cached
+        self.assertIn("appname=assisto-bd-test", seen[0])
+        self.assertIn("filter%5Bvalue%5D=BGD", seen[0])
+        self.assertEqual([(j["title"], j["company"], j["source"], j["deadline"]) for j in out["jobs"]],
+                         [("Protection Officer", "UNHCR", "ReliefWeb", "2026-12-30")])
+        self.assertEqual(out["jobs"][0]["url"], "https://reliefweb.int/job/1/protection-officer")
+        self.assertNotIn("LONG DESCRIPTION", json.dumps(out))
+        self.assertEqual({j["title"] for j in again["jobs"]}, {"Protection Officer", "Field Officer"})
+        rep = {r["id"]: r for r in again["sources"]}
+        self.assertEqual((rep["reliefweb"]["ok"], rep["reliefweb"]["count"]), (True, 2))
+
+    def test_reliefweb_unapproved_appname_is_honest(self):
+        from core import world_service as WS
+        with mock.patch("core.integrations.is_enabled", side_effect=lambda s: s == "jobs_reliefweb"), \
+                mock.patch("core.integrations.get", return_value={"appname": "assisto-bd-test"}), \
+                mock.patch.object(WS, "_fetch", return_value=(403, b"{}")):
+            out = S.search(self.u, "officer zz-rw-403")
+            ok, msg = S.test_reliefweb({"appname": "assisto-bd-test"})
+        rep = {r["id"]: r for r in out["sources"]}
+        self.assertEqual((rep["reliefweb"]["ok"], rep["reliefweb"]["error"]), (False, "failed"))
+        self.assertFalse(ok)
+        self.assertIn("not approved", msg)
+
     def test_source_test_endpoint_honest_failure(self):
         with mock.patch.object(S, "fetch_source", side_effect=ValueError("HTTP 404")):
             r = self.c.post(V + "/career/jobs/sources/test",

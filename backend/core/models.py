@@ -4038,9 +4038,21 @@ class FamExpense(models.Model):
                                on_delete=models.CASCADE, related_name="fam_expenses")
     created_by = models.ForeignKey(User, null=True, blank=True,
                                    on_delete=models.SET_NULL, related_name="+")
+    # famledger (P1 #13): offline-safe sync + audit. `client_ref` = the phone's
+    # own id for this write — a retry after a lost reply (bad network) returns
+    # the SAME row instead of adding the spend twice. A shared-family row is
+    # never hard-deleted: deleted_at/deleted_by keep "who removed what" for the
+    # family history (the personal ledger still hard-deletes).
+    client_ref = models.CharField(max_length=40, blank=True, default="")
+    deleted_at = models.DateTimeField(null=True, blank=True)
+    deleted_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
 
     class Meta:
         ordering = ["-date", "-id"]
+        constraints = [models.UniqueConstraint(
+            fields=["created_by", "client_ref"], condition=~models.Q(client_ref=""),
+            name="core_famexp_client_ref_uniq")]
 
 
 class FamGoal(models.Model):
@@ -4070,9 +4082,13 @@ class FamGoalGift(models.Model):
     added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL,
                                  related_name="+")
     at = models.DateTimeField(auto_now_add=True)
+    client_ref = models.CharField(max_length=40, blank=True, default="")  # famledger
 
     class Meta:
         ordering = ["id"]
+        constraints = [models.UniqueConstraint(
+            fields=["added_by", "client_ref"], condition=~models.Q(client_ref=""),
+            name="core_famgift_client_ref_uniq")]
 
 
 class FamPool(models.Model):

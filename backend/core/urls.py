@@ -1031,6 +1031,8 @@ urlpatterns[:0] = [
     # gap-familycare: named goals of a shared family ledger
     path("family/accounting/goals", m1r.FamGoalsView.as_view()),
     path("family/accounting/goals/<int:gid>/<str:action>", m1r.FamGoalActionView.as_view()),
+    # famledger: the shared family ledger's audit (who added / removed / settled)
+    path("family/accounting/history", m1r.FamHistoryView.as_view()),
     # notification centre, journey, disaster, medicine-db
     path("notif/reminders/<str:item_id>/done",
          m1r.NotifReminderDoneView.as_view()),

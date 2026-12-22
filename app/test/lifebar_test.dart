@@ -47,6 +47,27 @@ void main() {
     expect(r.map((d) => d.id), contains('sajek'));
   });
 
+  // small-features: precomposed য়/ড় and other spellings found nothing
+  test('Unseen search: precomposed Bangla letters + common spellings', () {
+    final bn = lookupAppLocalizations(const Locale('bn'));
+    String hay(Destination d) {
+      final x = uwText(bn, d, true);
+      return '${x.name} ${x.how} ${x.near}';
+    }
+
+    ids(String q) => searchDestinations(query: q, extraHay: hay).map((d) => d.id).toSet();
+    // কুয়াকাটা / পাহাড়পুর typed with U+09DF / U+09DC
+    expect(ids('\u0995\u09C1\u09DF\u09BE\u0995\u09BE\u099F\u09BE'), {'kuakata'});
+    expect(ids('\u09AA\u09BE\u09B9\u09BE\u09DC\u09AA\u09C1\u09B0'), contains('paharpur'));
+    expect(ids('Sreemangal'), contains('srimangal'));
+    expect(ids('bichanakandi'), contains('bisnakandi'));
+    expect(uwNorm('\u09DF'), '\u09AF\u09BC');
+    expect(ids('zzzz'), isEmpty);
+    // the typo "Sremangal" is gone from the English data
+    final jaf = kDestinations.firstWhere((d) => d.id == 'jaflong');
+    expect(jaf.nearby.join(' '), contains('Srimangal'));
+  });
+
   test('watch-feed and exam pushes open their screens', () {
     expect(PushRouting.routeMap['watch_feed'], 'watch_feed');
     expect(PushRouting.routeMap['exam'], 'exam');

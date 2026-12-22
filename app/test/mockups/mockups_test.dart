@@ -1335,6 +1335,101 @@ Widget marketVerify(BuildContext c, bool bn) {
       bottom: DsButton(label: s(bn, 'পরের ধাপ: দোকানের ছবি', 'Next: shop photo'), icon: Icons.photo_camera_rounded, expand: true, onPressed: () {}));
 }
 
+/// 20 (careermkt): the Market "How it works" sheet with ONE new safety line
+/// (lines 1–5 are the shipped text; line 6 is the proposal).
+Widget marketSafetyLine(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget line(String text, {bool isNew = false}) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.sm),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+              padding: const EdgeInsets.only(top: 2, right: Gap.sm),
+              child: Icon(isNew ? Icons.shield_outlined : Icons.check_circle_outline_rounded,
+                  size: 18, color: isNew ? t.primary : t.text)),
+          Expanded(child: _body(c, text)),
+        ]),
+      );
+  return _page(c, bn, title: 'Assisto Market', children: [
+    DsCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _title(c, s(bn, 'Assisto Market কীভাবে কাজ করে', 'How Assisto Market works')),
+        _gap(),
+        line(s(bn, 'কী লাগবে, কত, ঢাকার কোন এলাকা আর কবের মধ্যে — লিখুন।',
+            'Write what you need, how much, your Dhaka area and by when.')),
+        line(s(bn, 'শুধু Assisto-র অনুমোদিত বিক্রেতারা গোপনে অফার দেন।',
+            'Only sellers the Assisto owner approved can send sealed offers.')),
+        line(s(bn, 'কোন অফার সেরা ও কেন, Assisto বুঝিয়ে বলে। সবচেয়ে কম দাম সবসময় দেখায়।',
+            'Assisto explains which offer is best and why. The lowest price is always shown.')),
+        line(s(bn, 'জিনিস হাতে পেয়ে বিক্রেতাকে নগদে টাকা দেবেন। Assisto কখনো আপনার টাকা নেয় না।',
+            'You pay the seller in cash when the goods arrive. Assisto never takes your money.')),
+        line(s(bn, 'একসাথে কিনুন: পাশের বাসা, অফিস বা মেস যোগ দিয়ে পরিমাণ বাড়াতে পারেন।',
+            'Buy together: neighbours, office or mess can join one need.')),
+        Row(children: [
+          _pill(c, s(bn, 'নতুন লাইন (প্রস্তাব)', 'New line (proposal)'), tone: 'warn'),
+        ]),
+        _gap(Gap.xs),
+        line(
+            s(bn,
+                'নিরাপদ থাকুন: টাকা দেওয়ার আগে জিনিস দেখে নিন, আর কখনো bKash বা Nagad-এ আগে টাকা পাঠাবেন না। জিনিস ও তার মানের দায় বিক্রেতার; Assisto শুধু যোগাযোগ করিয়ে দেয়। কিছু ভুল হলে "রিপোর্ট" চাপুন — ভোক্তা অধিকারের হটলাইন ১৬১২১-এও অভিযোগ করতে পারেন।',
+                'Stay safe: check the goods before you pay, and never send money in advance by bKash or Nagad. The seller is responsible for the goods and their quality; Assisto only connects you. If something is wrong, tap Report — you can also complain to the consumer rights hotline 16121.'),
+            isNew: true),
+      ]),
+    ),
+    _gap(),
+    _note(c, Icons.info_outline_rounded,
+        s(bn, 'সার্ভারে আগেই চালু: অফারের নোটে অগ্রিম টাকা চাওয়া বা ফোন নম্বর দেওয়া যায় না — বাংলায় কারণসহ ফেরত দেয়।',
+            'Already on the server: an offer note cannot ask for an advance or carry a phone number — refused with the reason in Bangla.')),
+  ]);
+}
+
+/// 20 (careermkt): Job Hunter results once the owner connects ReliefWeb —
+/// the shipped result card, with "ReliefWeb" as the source label.
+Widget jobReliefwebCard(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget src(String label, String n, bool ok) => Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Row(children: [
+          Icon(ok ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+              size: 20, color: ok ? t.successInk : t.dangerInk),
+          const SizedBox(width: 8),
+          Expanded(child: _body(c, '$label: $n')),
+        ]),
+      );
+  Widget card(String title, String org, String deadline) => Padding(
+        padding: const EdgeInsets.only(top: Gap.sm),
+        child: DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _title(c, title),
+            _body(c, org),
+            const SizedBox(height: 4),
+            Text(s(bn, 'উৎস: ReliefWeb', 'Source: ReliefWeb'),
+                style: Theme.of(c).textTheme.labelMedium?.copyWith(color: t.primary)),
+            _body(c, deadline, muted: true, small: true),
+            const SizedBox(height: Gap.sm),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              DsButton.secondary(onPressed: () {}, icon: Icons.playlist_add_rounded, label: s(bn, 'ট্র্যাক করুন', 'Track')),
+              DsButton.secondary(onPressed: () {}, icon: Icons.open_in_new_rounded, label: s(bn, 'খুলুন', 'Open')),
+            ]),
+          ]),
+        ),
+      );
+  return _page(c, bn, title: s(bn, 'আসল চাকরি খুঁজুন', 'Find real jobs'), children: [
+    _field(c, s(bn, 'কী কাজ', 'What job'), 'officer', icon: Icons.search_rounded),
+    _field(c, s(bn, 'এলাকা', 'Area'), '', icon: Icons.place_outlined),
+    DsSectionHeader(s(bn, '২টি চাকরি', '2 jobs')),
+    src('Careerjet', s(bn, 'এখনো যুক্ত নয়', 'not connected yet'), false),
+    src('ReliefWeb', s(bn, '২টি চাকরি', '2 jobs'), true),
+    card('Protection Officer', s(bn, 'UNHCR · কক্সবাজার', "UNHCR · Cox's Bazar"),
+        s(bn, 'শেষ তারিখ: ১০ জানুয়ারি — ট্র্যাক করলে এই তারিখেই রিমাইন্ডার', 'Closes 10 January — tracking sets reminders for this date')),
+    card('Field Officer', s(bn, 'BRAC · ঢাকা', 'BRAC · Dhaka'),
+        s(bn, 'শেষ তারিখ: ১৫ জানুয়ারি', 'Closes 15 January')),
+    _gap(),
+    _note(c, Icons.link_rounded,
+        s(bn, 'শুধু শিরোনাম, সংস্থা, শহর ও শেষ তারিখ দেখায়; পুরো বিজ্ঞপ্তি ReliefWeb-এ খোলে। মালিক appname যুক্ত না করা পর্যন্ত এই উৎস দেখা যায় না।',
+            'Shows only title, organisation, city and closing date; the full posting opens on ReliefWeb. Hidden until the owner connects the appname.')),
+  ]);
+}
+
 // ---------------------------------------------------------------- registry
 
 final mocks = <Mock>[
@@ -1356,7 +1451,148 @@ final mocks = <Mock>[
   const Mock('07_job_apply_cv', jobApplyCv),
   const Mock('08_prochar_offer_code', procharOffer),
   const Mock('08_market_seller_verify', marketVerify),
+  const Mock('19_family_ledger_history', famLedgerHistory),
+  const Mock('19_family_ledger_card_added_by', famLedgerCardAddedBy),
+  const Mock('20_market_safety_line', marketSafetyLine),
+  const Mock('20_job_reliefweb_card', jobReliefwebCard),
 ];
+
+// ---------------------------------------------------------- 19 family ledger
+
+/// famledger (P1 #13): the shared family ledger's history — who added,
+/// removed or settled what, when. Opens from a "History" icon on the ledger
+/// header (next to refresh). Server side is built: GET
+/// /family/accounting/history?family=<id>.
+Widget famLedgerHistory(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget item(IconData icon, Color color, String who, String what, String when,
+          {bool struck = false}) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm + 2),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _bubble(c, icon, color: color, size: 36),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(who,
+                  style: Theme.of(c).textTheme.bodyLarge
+                      ?.copyWith(color: t.text, fontWeight: FontWeight.w600)),
+              Text(what,
+                  style: Theme.of(c).textTheme.bodyMedium?.copyWith(
+                      color: t.muted,
+                      decoration: struck ? TextDecoration.lineThrough : null)),
+              _body(c, when, muted: true, small: true),
+            ]),
+          ),
+        ]),
+      );
+  return _page(c, bn,
+      title: s(bn, 'হিসাবের ইতিহাস', 'Ledger history'),
+      children: [
+        _note(c, Icons.groups_rounded,
+            s(bn, 'রহমান পরিবার — সবাই একই তালিকা দেখেন। কেউ কিছু মুছলেও এখানে লেখা থাকে।',
+                'Rahman family — everyone sees this same list. Even a removed entry stays here.')),
+        DsSectionHeader(s(bn, 'আজ', 'Today')),
+        _group(c, [
+          item(Icons.delete_outline_rounded, Brand.warnInk(c), s(bn, 'আম্মু মুছেছেন', 'Ammu removed'),
+              s(bn, 'বাজার ৳৯০০.০০ (লিখেছিলেন রাফি)', 'Bazar ৳900.00 (written by Rafi)'),
+              s(bn, 'রাত ৯:১২', '9:12 PM'), struck: true),
+          item(Icons.handshake_rounded, t.primary, s(bn, 'রাফি', 'Rafi'),
+              s(bn, 'আম্মুকে ফেরত দিলেন ৳৪৫০.০০', 'Paid Ammu back ৳450.00'),
+              s(bn, 'বিকেল ৪:০৫', '4:05 PM')),
+          item(Icons.savings_rounded, t.primary, s(bn, 'রিনা', 'Rina'),
+              s(bn, '"ঈদের তহবিল"-এ দিলেন ৳২,৫০০.০০', 'Gave ৳2,500.00 to "Eid fund"'),
+              s(bn, 'দুপুর ১:৪০', '1:40 PM')),
+        ]),
+        DsSectionHeader(s(bn, 'গতকাল', 'Yesterday')),
+        _group(c, [
+          item(Icons.add_circle_outline_rounded, t.primary, s(bn, 'আপনি যোগ করলেন', 'You added'),
+              s(bn, 'গ্যাস বিল ৳১,২৫০.০০ — দিয়েছেন রিনা', 'Gas bill ৳1,250.00 — paid by Rina'),
+              s(bn, 'সন্ধ্যা ৭:২০', '7:20 PM')),
+          item(Icons.add_circle_outline_rounded, t.primary, s(bn, 'রাফি যোগ করলেন', 'Rafi added'),
+              s(bn, 'বাজার ৳৯০০.০০ — দিয়েছেন রাফি', 'Bazar ৳900.00 — paid by Rafi'),
+              s(bn, 'সকাল ৮:০২', '8:02 AM')),
+        ]),
+        _gap(),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'শুধু এই পরিবারের সদস্যরা দেখেন। কেউ পরিবার ছাড়লে আর দেখতে পান না; তাঁর পুরোনো লেখা নাম-সহ থাকে।',
+                'Only members of this family see it. Someone who leaves loses access at once; their old entries stay, with their name.'),
+            tone: 'ok'),
+      ]);
+}
+
+/// famledger: the shared ledger's expense card with ONE new grey line
+/// "Added by <name>" under "Paid by" — shown only when the writer is not the
+/// payer (Ammu writes down a bill Rina paid). Server field: added_by_name.
+Widget famLedgerCardAddedBy(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  Widget card(String note, String paid, String? added, String total,
+          List<(String, String)> shares) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: Gap.md),
+        child: DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.payments_rounded, color: t.text),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(note, style: tx.titleMedium?.copyWith(color: t.text)),
+                  Text(paid, style: tx.bodyMedium?.copyWith(color: t.muted)),
+                  if (added != null)
+                    Container(
+                      margin: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: Brand.warning, width: 1.5),
+                          borderRadius: BorderRadius.circular(4)),
+                      child: Text(added, style: tx.bodyMedium?.copyWith(color: t.muted)),
+                    ),
+                ]),
+              ),
+              Text(total, style: tx.bodyLarge?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+              const SizedBox(width: Gap.sm),
+              Icon(Icons.delete_outline_rounded, color: t.muted),
+            ]),
+            _gap(Gap.sm),
+            for (final (who, amt) in shares)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Row(children: [
+                  Icon(Icons.circle_rounded, size: 6, color: t.text),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(child: _body(c, who)),
+                  _body(c, amt),
+                ]),
+              ),
+          ]),
+        ),
+      );
+  return _page(c, bn,
+      title: s(bn, 'পরিবারের হিসাব', 'Family ledger'),
+      children: [
+        _note(c, Icons.edit_note_rounded,
+            s(bn, 'নতুন: হলুদ দাগের লাইনটি — কে লিখেছেন, যখন তিনি নিজে টাকা দেননি। বাকি কার্ড আগের মতোই।',
+                'New: only the line in the yellow box — who wrote it, when they are not the payer. The rest of the card is unchanged.'),
+            tone: 'warn'),
+        _gap(),
+        card(s(bn, 'গ্যাস বিল', 'Gas bill'), s(bn, 'দিয়েছেন রিনা', 'Paid by Rina'),
+            s(bn, 'যোগ করেছেন আম্মু', 'Added by Ammu'), s(bn, '৳১,২৫০.০০', '৳1,250.00'), [
+          (s(bn, 'আমি নিজে', 'Myself'), s(bn, '৳৪১৬.৬৭', '৳416.67')),
+          (s(bn, 'রিনা', 'Rina'), s(bn, '৳৪১৬.৬৭', '৳416.67')),
+          (s(bn, 'রাফি', 'Rafi'), s(bn, '৳৪১৬.৬৬', '৳416.66')),
+        ]),
+        card(s(bn, 'বাজার', 'Bazar'), s(bn, 'দিয়েছেন আমি নিজে', 'Paid by Myself'), null,
+            s(bn, '৳৯০০.০০', '৳900.00'), [
+          (s(bn, 'আমি নিজে', 'Myself'), s(bn, '৳৪৫০.০০', '৳450.00')),
+          (s(bn, 'রাফি', 'Rafi'), s(bn, '৳৪৫০.০০', '৳450.00')),
+        ]),
+        _note(c, Icons.info_outline_rounded,
+            s(bn, 'যিনি দিয়েছেন তিনিই লিখলে লাইনটি দেখায় না (দ্বিতীয় কার্ড)।',
+                'When the payer wrote it themselves, the line is not shown (second card).')),
+      ]);
+}
 
 /// A phone-like status strip carrying the "mockup" tag, so nobody mistakes
 /// a mockup for a shipped screen (and the tag never covers the design).

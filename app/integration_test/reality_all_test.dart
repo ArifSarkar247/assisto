@@ -32,6 +32,7 @@ import 'flows/flagproof_flow.dart'; // flagproof
 import 'flows/mess_v2_flow.dart'; // messv2
 import 'flows/family_circle_flow.dart';
 import 'flows/family_v3_flow.dart'; // fcscreen
+import 'flows/family_ledger_flow.dart'; // famledger
 import 'flows/home_flow.dart';
 import 'flows/my_circle_add_flow.dart';
 import 'flows/invite_join_flow.dart'; // invite-join
@@ -99,6 +100,8 @@ void main() {
   if (on('family')) registerSafeJourneyFlows(); // journey100
   if (on('family')) registerFamilyAlertsFlows(); // family100
   if (on('family')) registerFamilyV3Flows(); // fcscreen
+  // famledger: shared family ledger, two accounts + a non-member (also opt-in alone: only=famledger)
+  if (on('family') || only.split(',').contains('famledger')) registerFamLedgerFlows();
   if (on('family') || on('mess')) registerMessV2Flows(); // messv2
   if (on('family')) registerSosJourneyFlows(); // qjourney
   if (on('family')) registerJourneyV2Flows(); // qjourney

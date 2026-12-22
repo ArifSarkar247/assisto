@@ -5,6 +5,7 @@
     conjuncts correctly, so Bangla CVs go through "Save as PDF"), ATS check,
     AI polish through the existing router (ai.generate -> credits, PII masked).
   * Jobs: LEGAL sources only — Careerjet's official partner API (owner key),
+    ReliefWeb's public jobs API (owner's pre-approved appname; NGO/UN jobs),
     company Greenhouse / Lever public job-board APIs and RSS/Atom feeds the
     USER adds. Server reads go through link_preview.safe_fetch (https/http
     only, private IPs blocked, size cap). Plain career PAGES are never read
@@ -495,7 +496,7 @@ def _match(job, words, location):
     return True
 
 
-def careerjet_jobs(query):
+def careerjet_jobs(query, user_ip="", user_agent=""):
     """Careerjet official partner API (owner key) — None when not connected."""
     from django.core.cache import cache
     from . import integrations as I
@@ -510,8 +511,9 @@ def careerjet_jobs(query):
     if hit is not None:
         return hit
     rows = [{"title": r["title"], "company": r.get("company", ""), "url": r["url"],
-             "location": "", "posted": ""}
-            for r in WS._careerjet_query(I.get("jobs_careerjet").get("api_key", ""), query)]
+             "location": r.get("location", ""), "posted": ""}
+            for r in WS._careerjet_query(I.get("jobs_careerjet").get("api_key", ""), query,
+                                         user_ip=user_ip, user_agent=user_agent, page_size=20)]
     try:
         cache.set(ck, rows, 6 * 3600)
     except Exception:  # noqa: BLE001
@@ -519,7 +521,109 @@ def careerjet_jobs(query):
     return rows
 
 
-def search(user, query="", location="", net=None):
+# ------------------------------------------------------------- ReliefWeb (UN OCHA)
+# careermkt: ReliefWeb's public API (api.reliefweb.int/v2/jobs) lists NGO / UN
+# jobs per country — Bangladesh has many (Cox's Bazar response, BRAC partners,
+# UN agencies). Its docs: "Every API URL needs a pre-approved appname";
+# unapproved names get HTTP 403 since 1 Nov 2025; 10,000 calls/day, 1,000
+# rows/call; "Materials may be owned by their original sources" — so we show
+# title + hiring organisation + city + closing date and LINK to the ReliefWeb
+# page (no description text is copied). Off until the owner pastes the
+# approved appname in Owner Admin -> Integrations -> jobs_reliefweb.
+RELIEFWEB_URL = "https://api.reliefweb.int/v2/jobs"
+_APPNAME = re.compile(r"^[A-Za-z0-9_.:-]{3,100}$")
+
+
+def reliefweb_ready():
+    try:
+        from . import integrations as I
+        return I.is_enabled("jobs_reliefweb") and bool(
+            _APPNAME.match(str(I.get("jobs_reliefweb").get("appname") or "")))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _first_name(v):
+    if isinstance(v, list):
+        v = v[0] if v else {}
+    return CC._s(v.get("name") if isinstance(v, dict) else "", 80)
+
+
+def parse_reliefweb(doc):
+    """ReliefWeb v2 jobs JSON -> [{title, company, url, location, posted, deadline}]."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("data"), list):
+        raise ValueError("bad_payload")
+    out = []
+    for it in doc["data"]:
+        f = it.get("fields") if isinstance(it, dict) else None
+        if not isinstance(f, dict):
+            continue
+        url = str(f.get("url_alias") or f.get("url") or "")
+        title = CC._s(f.get("title"), 160)
+        if not title or not url.startswith("https://reliefweb.int/"):
+            continue
+        d = f.get("date") if isinstance(f.get("date"), dict) else {}
+        out.append({"title": title, "company": _first_name(f.get("source")), "url": url,
+                    "location": _first_name(f.get("city")) or _first_name(f.get("country")),
+                    "posted": CC._s(d.get("created"), 40)[:10],
+                    "deadline": CC._s(d.get("closing"), 40)[:10]})
+    return out
+
+
+def _reliefweb_query(appname, query):
+    from urllib.parse import urlencode
+    from . import world_service as WS
+    params = [("appname", appname), ("preset", "latest"), ("limit", "40"),
+              ("filter[field]", "country.iso3"), ("filter[value]", "BGD"),
+              ("fields[include][]", "city.name"), ("fields[include][]", "url_alias")]
+    if query:
+        params.append(("query[value]", query))
+    st, raw = WS._fetch("GET", RELIEFWEB_URL + "?" + urlencode(params), {"Accept": "application/json"})
+    if st != 200:
+        raise ValueError("HTTP %s" % st)
+    return parse_reliefweb(WS._json(raw))
+
+
+def reliefweb_jobs(query):
+    """None when not connected; cached 6 h per query (well under 10k/day)."""
+    from django.core.cache import cache
+    from . import integrations as I
+    if not reliefweb_ready():
+        return None
+    ck = "career:rw:" + hashlib.sha1(query.lower().encode()).hexdigest()
+    try:
+        hit = cache.get(ck)
+    except Exception:  # noqa: BLE001
+        hit = None
+    if hit is not None:
+        return hit
+    rows = _reliefweb_query(str(I.get("jobs_reliefweb").get("appname")), query)
+    try:
+        cache.set(ck, rows, 6 * 3600)
+    except Exception:  # noqa: BLE001
+        pass
+    return rows
+
+
+def test_reliefweb(cfg):
+    name = str((cfg or {}).get("appname") or "")
+    if not _APPNAME.match(name):
+        return (False, "appname missing")
+    try:
+        rows = _reliefweb_query(name, "officer")
+        return (True, "✓ কাজ করছে / working — %d jobs" % len(rows))
+    except Exception as e:  # noqa: BLE001
+        msg = str(e)[:200]
+        if "403" in msg:
+            msg = "appname not approved yet (HTTP 403) — wait for ReliefWeb's email"
+        return (False, msg)
+
+
+def _in_location(job, location):
+    return not location or location in (job.get("location", "") + " " + job.get("title", "")).lower()
+
+
+def search(user, query="", location="", net=None, user_ip="", user_agent=""):
     """-> {jobs:[{title, company, url, location, posted, source, source_kind}],
            sources:[{id, label, kind, ok, count, error}]}  — every job keeps
     an honest source label; failures are reported, never hidden."""
@@ -528,17 +632,30 @@ def search(user, query="", location="", net=None):
     jobs, report = [], []
     if words:
         try:
-            cj = careerjet_jobs(" ".join(words))
+            cj = careerjet_jobs(" ".join(words), user_ip, user_agent)
             if cj is None:
                 report.append({"id": "careerjet", "label": "Careerjet", "kind": "careerjet",
                                "ok": False, "count": 0, "error": "not_connected"})
             else:
+                # careermkt: the location box was ignored for Careerjet (all
+                # of Bangladesh came back for "Dhaka"); now filtered too
+                cj = [j for j in cj if _in_location(j, location)]
                 for j in cj:
                     jobs.append(dict(j, source="Careerjet", source_kind="careerjet"))
                 report.append({"id": "careerjet", "label": "Careerjet", "kind": "careerjet",
                                "ok": True, "count": len(cj), "error": ""})
         except Exception:  # noqa: BLE001
             report.append({"id": "careerjet", "label": "Careerjet", "kind": "careerjet",
+                           "ok": False, "count": 0, "error": "failed"})
+    if words and reliefweb_ready():      # shown only once the owner connects it
+        try:
+            rw = [j for j in reliefweb_jobs(" ".join(words)) or [] if _in_location(j, location)]
+            for j in rw:
+                jobs.append(dict(j, source="ReliefWeb", source_kind="reliefweb"))
+            report.append({"id": "reliefweb", "label": "ReliefWeb", "kind": "reliefweb",
+                           "ok": True, "count": len(rw), "error": ""})
+        except Exception:  # noqa: BLE001
+            report.append({"id": "reliefweb", "label": "ReliefWeb", "kind": "reliefweb",
                            "ok": False, "count": 0, "error": "failed"})
     for src in user_sources(user):
         if src["kind"] == "link":

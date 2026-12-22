@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone as dt_timezone
 from pathlib import Path
 from unittest import mock
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
@@ -612,3 +612,43 @@ class JobAlertTests(_WBase):
         self.assertEqual(SVC.run_job_alerts(now=NOW + timedelta(hours=25), send=lambda *a, **k: sent.append((a, k))), 1)
         self.assertEqual(sent[-1][0][3], "New job: QA Engineer")       # never the same job twice
         self.assertEqual(sum(1 for c in self.net.calls if "careerjet" in c), 2)   # cached 12 h
+
+
+class HubAiCutAnswerTests(TestCase):
+    """small-features 21 Dec: the Farmers (and every) hub AI help asked for
+    700 tokens without learning whether the answer was cut: a Bangla answer
+    stopped mid-word and was charged as complete."""
+
+    def setUp(self):
+        from core.models import User
+        self.u = User.objects.create_user(name="Krishok", phone="01799100221",
+                                          password="pw12345!")
+
+    def _ask(self, truncated):
+        from core import ai, world_service as WSV
+
+        def gen(*a, **kw):
+            kw["out_meta"].update({"truncated": truncated, "charged": 2, "spend_ref": "s1"})
+            return ("ধানের পাতায় দাগ হলে আক্রান্ত পাতা তুলে ফেলুন। জমিতে পানি ধর", 0.0) \
+                if truncated else ("আক্রান্ত পাতা তুলে ফেলুন।", 0.0)
+        with mock.patch.object(ai, "available", return_value=True), \
+                mock.patch.object(ai, "generate", side_effect=gen) as g, \
+                mock.patch("core.billing.credit") as credit:
+            st, body = WSV.hub_ai(self.u, "farmers", "ধানের পাতায় দাগ কেন?", "bn")
+        self.assertEqual(st, 200, body)
+        self.assertGreaterEqual(g.call_args.kwargs["max_tokens"], 1400)
+        return body, credit
+
+    def test_cut_answer_ends_at_sentence_and_is_refunded(self):
+        body, credit = self._ask(True)
+        self.assertTrue(body["cut"])
+        self.assertTrue(body["answer"].endswith("তুলে ফেলুন।"), body["answer"])
+        self.assertNotIn("পানি ধর", body["answer"])
+        credit.assert_called_once()
+        self.assertEqual(credit.call_args.args[2], 2)
+        self.assertEqual(credit.call_args.kwargs["spend_ref"], "s1")
+
+    def test_full_answer_charged_normally(self):
+        body, credit = self._ask(False)
+        self.assertFalse(body["cut"])
+        credit.assert_not_called()

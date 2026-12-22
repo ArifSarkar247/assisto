@@ -635,10 +635,14 @@ def hub_ai(user, hub_id, question, lang):
         return 409, {"ok": False, "reason": "ai_off",
                      "message": _msg(lang, "AI সহায়তা এখনো চালু হয়নি।", "AI help is not switched on yet.")}
     full = task + " Reply in %s, short and practical." % ("Bangla" if lang == "bn" else "English")
+    meta = {}
     try:
-        text, _cost = ai.generate(full, data=q, tier="cheap", max_tokens=700,
+        # small-features 21 Dec: 700 tokens cut many Bangla answers mid-word
+        # (Bangla costs ~3x the tokens) and the cut answer was charged in full
+        text, _cost = ai.generate(full, data=q, tier="cheap", max_tokens=1400,
                                   feature="world_" + hub_id, user=user,
-                                  pii=True)   # AF-2: passport / NID / phone in a question
+                                  pii=True,   # AF-2: passport / NID / phone in a question
+                                  out_meta=meta)
     except ai.AIUnavailable as e:
         return (402 if e.reason == "credits" else 503), {
             "ok": False, "reason": e.reason,
@@ -647,7 +651,19 @@ def hub_ai(user, hub_id, question, lang):
     note = WC.AI_TASK_NOTE[hub_id][0 if lang == "bn" else 1]
     from . import ai_guard     # aieval: no action claims, no cure / dose promises
     text, _flags = ai_guard.clean_assistant_answer(text, lang)
-    return 200, {"ok": True, "answer": text.strip(), "note": note,
+    cut = bool(meta.get("truncated"))
+    if cut:
+        # owner rule: a cut answer ends at a full sentence and is never
+        # charged as complete
+        from .views_chat import end_at_sentence
+        text = end_at_sentence(text)
+        charged = int(meta.get("charged") or 0)
+        if charged:
+            from . import billing
+            billing.credit(user, "adjust", charged, note="ai_refund:cut",
+                           spend_ref=meta.get("spend_ref") or None)
+            user.refresh_from_db(fields=["ai_credits"])
+    return 200, {"ok": True, "answer": text.strip(), "note": note, "cut": cut,
                  "balance": int(user.ai_credits or 0), "ai_generated": True}
 
 
@@ -673,13 +689,17 @@ def mcq_submit(user, topic, answers, lang):
 CAREERJET_URL = "https://search.api.careerjet.net/v4/query"
 
 
-def _careerjet_query(api_key, keywords, now=None):
-    """One query per job type per day, cached in WorldFeed 'jobs_<type>'."""
+def _careerjet_query(api_key, keywords, now=None, user_ip="", user_agent="", page_size=10):
+    """One query per job type per day, cached in WorldFeed 'jobs_<type>'.
+    careermkt: Careerjet's API terms say user_ip / user_agent are "the IP
+    address of the user whose action triggered the API call" — a user's own
+    search passes the real ones; only the daily alert cron (no user request)
+    falls back to the server's own identity."""
     import base64
     from urllib.parse import urlencode
     params = {"locale_code": "en_BD", "keywords": keywords, "location": "Bangladesh",
-              "sort": "date", "page_size": 10, "user_ip": "127.0.0.1",
-              "user_agent": WF.USER_AGENT}
+              "sort": "date", "page_size": page_size, "user_ip": user_ip or "127.0.0.1",
+              "user_agent": (user_agent or WF.USER_AGENT)[:300]}
     auth = base64.b64encode(("%s:" % api_key).encode()).decode()
     st, raw = _fetch("GET", CAREERJET_URL + "?" + urlencode(params),
                      {"Authorization": "Basic " + auth, "Accept": "application/json"})
@@ -698,8 +718,10 @@ def parse_careerjet(doc):
         title = WF.clean_text(j.get("title") or "")[:160]
         if not title or not url.startswith("https://"):
             continue
+        locs = j.get("locations")
         out.append({"id": url[-64:], "title": title,
-                    "company": WF.clean_text(j.get("company") or "")[:80], "url": url})
+                    "company": WF.clean_text(j.get("company") or "")[:80], "url": url,
+                    "location": WF.clean_text(locs if isinstance(locs, str) else "")[:80]})
     return out
 
 

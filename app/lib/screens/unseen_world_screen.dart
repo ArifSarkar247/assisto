@@ -163,6 +163,11 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
     return haversineMeters(_pos!.latitude, _pos!.longitude, d.lat, d.lon);
   }
 
+  static final List<AppLocalizations> _searchLocales = [
+    lookupAppLocalizations(const Locale('bn')),
+    lookupAppLocalizations(const Locale('en')),
+  ];
+
   String _catLabel(AppLocalizations t, TravelCat c) => switch (c) {
         TravelCat.nature => t.unseenCatNature,
         TravelCat.historical => t.unseenCatHistorical,
@@ -208,10 +213,19 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
         cat: _showWishlist ? null : _cat,
         query: _query,
         savedOnly: _showWishlist ? _saved.contains : null,
-        extraHay: (d) {
-          final x = uwText(AppLocalizations.of(context), d, true);
-          return '${x.name} ${x.how} ${x.near}';
-        },
+        // small-features: search both languages whatever the app language
+        // (Bangla typed in the English app found nothing), plus the
+        // division + category names ("Rajshahi", "beach" found nothing)
+        extraHay: (d) => [
+          for (final t in _searchLocales) ...[
+            () {
+              final x = uwText(t, d, true);
+              return '${x.name} ${x.how} ${x.near}';
+            }(),
+            _divLabel(t, d.division),
+            _catLabel(t, d.cat),
+          ],
+        ].join(' '),
       )..sort((a, b) {
           if (_pos == null) return 0;
           return (_distOf(a) ?? 1e12).compareTo(_distOf(b) ?? 1e12);

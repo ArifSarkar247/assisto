@@ -128,6 +128,20 @@ class P3LifeTests(APITestCase):
         self.assertNotIn("GIFTGIVER", body)
 
     # ---- RSVP ----
+    def test_guest_page_survives_odd_plus_ones(self):
+        """small-features 21 Dec: a guest row whose plus_ones is not a whole
+        number (the collections API takes any JSON) made the guest's own
+        RSVP page a 500."""
+        self._mk("wedding/event", {"title": "Akika", "event_date": "2026-12-20"})
+        for i, odd in enumerate(("2.5", "two", None, -3)):
+            gid = self._mk("wedding/guests", {"name": "G%d" % i, "rsvp": "yes",
+                                              "plus_ones": odd})
+            url = self._link("guest", gid).json()["url"]
+            self.client.force_authenticate(None)
+            page = self.client.get(url[url.index("/rsvp/"):])
+            self.assertEqual(page.status_code, 200, odd)
+            self.client.force_authenticate(self.u)
+
     def test_guest_rsvp_link_records_answer(self):
         self._mk("wedding/event", {"title": "Akika", "event_date": "2026-12-20"})
         gid = self._mk("wedding/guests", {"name": "Shila", "rsvp": "invited",

@@ -387,7 +387,17 @@ class WatchCommandView(APIView):
             return R({"ok": False, "reason": "bad_kind"}, status=400)
         if w.state != "paired":
             return R({"ok": False, "reason": "not_paired"}, status=409)
+        fee = None
         if kind == "locate_now":
+            from .models import KidsWatchCommand
+            waiting = KidsWatchCommand.objects.filter(watch=w, kind=kind,
+                                                      state="queued").order_by("-id").first()
+            if waiting is not None:
+                # a locate is already waiting for the (offline) watch: one
+                # delivery = one charge — a second tap is not charged again
+                return R({"ok": True, "already_queued": True,
+                          "command": {"id": waiting.id, "kind": waiting.kind,
+                                      "state": waiting.state}}, status=201)
             # safeplans: one location request (1 credit) while safe_plans is on
             from . import safe_plans as SPS
             fee = SPS.charge(request.user, "location_request", child=w.child_user_id)
@@ -395,7 +405,13 @@ class WatchCommandView(APIView):
                 return R({"ok": False, "reason": "safe_credits_out",
                           "sheet": SPS.out_payload(request.user, "bn",
                                                    fee.get("plan"))}, status=402)
-        c = KW.queue(w, kind, actor=request.user)
+        try:
+            c = KW.queue(w, kind, actor=request.user)
+        except Exception:
+            if fee:
+                from . import safe_plans as SPS
+                SPS.refund_charge(request.user, fee)     # nothing was sent
+            raise
         return R({"ok": True, "command": {"id": c.id, "kind": c.kind, "state": c.state}},
                  status=201)
 

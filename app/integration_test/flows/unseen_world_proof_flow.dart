@@ -157,7 +157,7 @@ void registerUnseenWorldProofFlows() {
 
   // ------------------------------------------------------------ uw1
   realityFlow('uw1_find_save_share_bn', 'Unseen World',
-      'Bangla: no location prompt on open, server source line, search "সাজেক", category + division filters, wishlist kept after reopening, Share (Bangla, digits, source, map link), Directions opens the map',
+      'Bangla: no location prompt on open, server source line, search "সাজেক", search by division / typed য় / Sreemangal, category + division filters, wishlist kept after reopening, Share (Bangla, digits, source, map link), Directions opens the map',
       (f) async {
     await f.home();
     await _online(f);
@@ -183,6 +183,28 @@ void registerUnseenWorldProofFlows() {
       await f.step('save Sajek to the wishlist', () async {
         await f.tap(_inCard(sajek, find.byTooltip(_bn.unseenAddWishlist)), settleSeconds: 1.5);
         await f.waitFor(_inCard(sajek, find.byTooltip(_bn.unseenRemoveWishlist)), what: 'saved state');
+        await f.tap(find.byTooltip(_bn.f2ClearSearch).hitTestable().first, settleSeconds: 1);
+      });
+      await f.step('small-features: search by division "রাজশাহী", typed য় (U+09DF), other spelling', () async {
+        Set<String> shown() => {
+              for (final e in find.byType(UnseenCard).evaluate()) (e.widget as UnseenCard).dest.id,
+            };
+        // a division name used to find nothing ("no place matches")
+        await _search(f, 'রাজশাহী');
+        await f.waitFor(find.text(_bn.lbUwNamePaharpur), what: 'Paharpur under "রাজশাহী"');
+        if (shown().difference({'paharpur', 'mahasthangarh'}).isNotEmpty || shown().length != 2) {
+          throw TestFailure('"রাজশাহী" -> ${shown()}');
+        }
+        await f.shot('uw-search-division');
+        // কুয়াকাটা typed with the precomposed য় (some keyboards)
+        await f.tap(find.byTooltip(_bn.f2ClearSearch).hitTestable().first, settleSeconds: 1);
+        await _search(f, '\u0995\u09C1\u09DF\u09BE\u0995\u09BE\u099F\u09BE');
+        await f.waitFor(find.text(_bn.lbUwNameKuakata), what: 'Kuakata (precomposed য়)');
+        if (shown().length != 1) throw TestFailure('precomposed কুয়াকাটা -> ${shown()}');
+        // the common spelling "Sreemangal"
+        await f.tap(find.byTooltip(_bn.f2ClearSearch).hitTestable().first, settleSeconds: 1);
+        await _search(f, 'Sreemangal');
+        await f.waitFor(find.text(_bn.lbUwNameSrimangal), what: 'Srimangal for "Sreemangal"');
         await f.tap(find.byTooltip(_bn.f2ClearSearch).hitTestable().first, settleSeconds: 1);
       });
       await f.step('category "পাহাড়" -> Sajek; division Sylhet -> Jaflong, not Sajek', () async {

@@ -149,8 +149,29 @@ def guardian_ids(child):
     return ids
 
 
+def authority_ids(child):
+    """Guardians who may ACT for `child` (invite / approve a co-guardian,
+    add the child to a family, change the child's settings).  Same as
+    guardian_ids MINUS anyone whose only link is a one-off shared trip:
+    an adult who once shared a journey with a friend must never turn that
+    friend into a permanent guardian (with SOS alerts the person cannot
+    remove).  Child school mode (`standing`) still counts."""
+    from . import guardianship as G
+    if child is None:
+        return set()
+    ids = set()
+    for uid, src in G._links_for_child(child):
+        if src.get("kind") == G.SRC_JOURNEY and not src.get("standing"):
+            continue
+        ids.add(uid)
+    ids |= _verified_parent_ids(child)
+    ids.discard(child.id)
+    return ids
+
+
 def is_guardian(user, child):
-    return bool(user and child) and user.id in guardian_ids(child)
+    """May `user` act as `child`'s guardian (see authority_ids)."""
+    return bool(user and child) and user.id in authority_ids(child)
 
 
 def _live_links(child):
@@ -253,7 +274,7 @@ def join(user, code, now=None):
             raise LinkError("limit", 409, max=mx)
         link.guardian, link.state, link.requested_at = user, "pending", now
         link.save(update_fields=["guardian", "state", "requested_at"])
-    approvers = [_user(u) for u in sorted(guardian_ids(child))]
+    approvers = [_user(u) for u in sorted(authority_ids(child))]
     for a in approvers:
         if a is None:
             continue

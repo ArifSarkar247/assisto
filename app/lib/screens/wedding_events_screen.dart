@@ -15,6 +15,7 @@ import '../widgets/money_circle_pick.dart' show CirclePickButton; // p3life
 import 'life/life_common.dart' show shareLifeLink; // p3life
 import 'life/life_wedding.dart'; // p3life
 import '../widgets/num_input.dart'; // savesweep
+import 'life/life_logic.dart' show earliestPickDate; // small-features
 
 /// WEDDING & EVENTS — ADVANCED (#189, SPEC v2.1 §20).
 ///
@@ -273,7 +274,9 @@ class _EventEditorState extends State<_EventEditor> {
     final d = await showDatePicker(
       context: context,
       initialDate: _date ?? now,
-      firstDate: DateTime(now.year - 1),
+      // small-features: an item dated before last year (an old overdue
+      // task) broke the picker's initialDate >= firstDate rule
+      firstDate: earliestPickDate(_date, now),
       lastDate: DateTime(now.year + 5),
     );
     if (d != null) setState(() => _date = d);
@@ -796,11 +799,13 @@ class _GuestEditorState extends State<_GuestEditor> {
     final r0 = (ex?['rsvp'] ?? 'invited').toString();
     final oldRsvp = WeddingEngine.rsvpStates.contains(r0) ? r0 : 'invited';
     final oldPlus = int.tryParse('${ex?['plus_ones'] ?? 0}') ?? 0;
-    if (ex == null || _rsvp != oldRsvp || plus != oldPlus) {
+    // small-features: only what the host really changed is sent — changing
+    // just "+ guests" no longer re-sends the stale answer over the guest's own
+    if (ex == null || _rsvp != oldRsvp) {
       body['rsvp'] = _rsvp;
-      body['plus_ones'] = plus;
       if (ex != null) body['rsvp_via'] = 'host';
     }
+    if (ex == null || plus != oldPlus) body['plus_ones'] = plus;
     try {
       final id = widget.existing?['id'];
       if (id is int) {
@@ -1300,7 +1305,9 @@ class _TaskEditorState extends State<_TaskEditor> {
     final d = await showDatePicker(
       context: context,
       initialDate: _due ?? now,
-      firstDate: DateTime(now.year - 1),
+      // small-features: an item dated before last year (an old overdue
+      // task) broke the picker's initialDate >= firstDate rule
+      firstDate: earliestPickDate(_due, now),
       lastDate: DateTime(now.year + 5),
     );
     if (d != null) setState(() => _due = d);
