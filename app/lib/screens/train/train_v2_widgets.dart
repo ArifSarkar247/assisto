@@ -425,3 +425,21 @@ class TrainAlarmShareLink {
     if (sh.sharing && sh.value.by == 'alarm') unawaited(sh.stop());
   }
 }
+
+/// train-real: the times line of a train-list row. When the search named a
+/// station the train passes (the row's `at`, from the server or the offline
+/// pack), the line says when it LEAVES THAT station — "at Bogura · Leaves
+/// 15:41 · arrives 19:00" — instead of the origin's departure, which looked
+/// like the time at the searched station. Existing texts only.
+String trainRowTimes(AppLocalizations t, Map tr, bool bn) {
+  final plain = t.trDepArr('${tr['dep']}', '${tr['arr']}');
+  final at = tr['at'];
+  if (at is! Map) return plain;
+  final dep = '${at['dep'] ?? ''}';
+  // the origin (same departure) or the destination (no departure there):
+  // the plain line already gives that station's time
+  if (dep.isEmpty || dep == '${tr['dep']}') return plain;
+  final b = '${at['bn'] ?? ''}', e = '${at['en'] ?? ''}';
+  final name = bn && b.isNotEmpty ? b : (e.isNotEmpty ? e : b);
+  return '${t.tr2KindAt(name)} · ${t.trDepArr(dep, '${tr['arr']}')}';
+}

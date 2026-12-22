@@ -36,10 +36,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/train/dest_alarm_screen.dart'; // train-real
 import 'package:assisto/screens/train/train_line_view.dart';
 import 'package:assisto/screens/train/train_paste_screen.dart';
 import 'package:assisto/screens/train/train_tracker_screen.dart';
-import 'package:assisto/train/train_offline.dart' show TrainOutbox;
+import 'package:assisto/train/train_offline.dart' show TrainOutbox, trainDhakaToday;
+import 'package:assisto/train/dest_alarm_service.dart'; // train-real
 
 import '../support/harness.dart';
 
@@ -157,9 +159,8 @@ Future<void> _openLive(RFlow f) async {
   }
   await _openList(f);
   await _search(f, _no);
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final day = DateTime.parse(_date).difference(today).inDays;
+  // train-real: the list's "Today" is Dhaka's date (the emulator runs on UTC)
+  final day = DateTime.parse(_date).difference(DateTime.parse(trainDhakaToday())).inDays;
   final chip = day < 0 ? f.t.trYesterday : (day > 0 ? f.t.trTomorrow : f.t.trToday);
   await f.tap(find.text(chip).first, settleSeconds: 2);
   final row = find.textContaining('$_no · ');
@@ -222,6 +223,33 @@ Future<void> _airplane(RFlow f, bool on) async {
       seconds: on ? 30 : 90);
 }
 
+
+// ---------------------------------------------------------------- train-real
+/// Screen OFF, GPS onto the stop, wait for the alarm to wake the phone; the
+/// host's record (power, top activity, full-screen notification, alarm
+/// audio, a screenshot) comes back as the ack. See tools/reality/run_flows.sh.
+Future<Map<String, String>> _alarmScreenOff(RFlow f, double lat, double lng) async {
+  final file = 'tp7_alarm_screen_off_$_tag';
+  final d = await f.tester.runAsync(() => f.h.outDir());
+  final ack = File('${d!.path}/acks/$file');
+  // ignore: avoid_print
+  print('REALITY_ALARMOFF ${lat.toStringAsFixed(6)} ${lng.toStringAsFixed(6)} $file');
+  final end = DateTime.now().add(const Duration(seconds: 260));
+  while (DateTime.now().isBefore(end)) {
+    await f.tester.pump(const Duration(milliseconds: 500));
+    if (await f.tester.runAsync(() => ack.exists()) == true) break;
+  }
+  final String txt =
+      await f.tester.runAsync<String>(() async => await ack.exists() ? await ack.readAsString() : '') ?? '';
+  final out = <String, String>{};
+  for (final line in txt.split('\n')) {
+    final i = line.indexOf('=');
+    if (i > 0) out[line.substring(0, i).trim()] = line.substring(i + 1).trim();
+  }
+  (f.r.steps.isNotEmpty ? f.r.steps.last : null)?.shots.add('$file.png');
+  return out;
+}
+
 // ---------------------------------------------------------------- flows
 void registerTrainProofFlows() {
   realityFlow('tp1_data_771_772', 'Train Tracker', 'Rangpur Express 771/772 in the list: number, English name, Bangla digits, official times (bn + en)',
@@ -260,7 +288,7 @@ void registerTrainProofFlows() {
         'op': 'clock',
         'no': _no,
         'minutes_after_dep': 300,
-        'device_today': trainIsoDate(DateTime.now()),
+        'device_today': trainDhakaToday(),
       });
       _date = '${c['date']}';
       f.note('service date $_date, train clock ${c['now']}');
@@ -477,7 +505,7 @@ void registerTrainProofFlows() {
     });
   }, timeout: const Duration(minutes: 6));
 
-  realityFlow('tp6_offline_pack', 'Train Tracker', 'No network (real airplane mode): the list from the phone pack -> the train page labelled tower / timetable estimate (bn + en)',
+  realityFlow('tp6_offline_pack', 'Train Tracker', 'No network (real airplane mode): the list from the phone pack (station search by the old name Bogra -> time at Bogura) -> the train page labelled tower / timetable estimate, official Dhaka times on a UTC phone (bn + en)',
       (f) async {
     await _lang(f, 'en');
     if (_date.isEmpty) f.skip('tp2 did not set the train clock');
@@ -500,6 +528,14 @@ void registerTrainProofFlows() {
         await f.waitFor(_k('tr2_list_offline'), seconds: 20, what: 'offline strip on the list');
         await f.waitFor(find.textContaining('$_no · '), what: '771 row offline');
         await _shots(f, 'offline_list');
+        // train-real: offline station search = the time AT that station,
+        // also by the old English name (the pack's other names)
+        await _search(f, 'Bogra');
+        await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+            seconds: 30, what: 'offline "Bogra" -> at Bogura 15:41');
+        await f.shot('offline_station_search_en');
+        await _search(f, _no);
+        await f.waitFor(find.textContaining('$_no · '), what: '771 row offline');
       });
       await f.step('the train page: offline estimate, labelled', () async {
         final row = find.textContaining('$_no · ');
@@ -516,6 +552,16 @@ void registerTrainProofFlows() {
                   (w) => w is Text && (w.data == t.tr2FreshOfflineTt || w.data == t.tr2FreshTower)));
           await f.waitFor(label, what: 'offline label (tower / timetable)');
         });
+      });
+      await f.step('offline timeline: the official Dhaka times on a phone set to ${DateTime.now().timeZoneName}', () async {
+        // train-real: the offline estimate used the phone's own zone — on a
+        // UTC phone (this emulator) Bogura's 15:36 showed as 21:36
+        final lv = f.tester.widget<TrainLineView>(find.byType(TrainLineView).first);
+        final st = [for (final x in (lv.line['stations'] as List? ?? const [])) _m(x)];
+        final b = st.firstWhere((x) => x['id'] == 'bogura', orElse: () => const <String, dynamic>{});
+        if (b.isEmpty) throw TestFailure('Bogura not on the offline timeline');
+        f.note('phone zone ${DateTime.now().timeZoneName}; Bogura sched ${b['sched']} -> ${trainHm('${b['sched']}')}');
+        expect(trainHm('${b['sched']}'), '15:36', reason: 'official arrival at Bogura');
       });
       await f.step('offline: report "train left" at a station -> kept on the phone', () async {
         final lv = f.tester.widget<TrainLineView>(find.byType(TrainLineView).first);
@@ -580,5 +626,127 @@ void registerTrainProofFlows() {
       expect(a['status'], 'accepted', reason: 'the offline report never reached the server: $a');
       f.note('network back -> online page + outbox sent in ${secs}s (no tap); 2nd report -> ${a['status']}');
     });
+  }, timeout: const Duration(minutes: 9));
+
+  // train-real (owner 6 Dec): the REAL user path end to end — search the
+  // station I am at -> pick my train -> where is it now, honestly "as of"
+  // + from what -> set the get-off alarm -> fall asleep (screen OFF) -> the
+  // alarm wakes the phone near the stop. Bangla digits on every screen.
+  realityFlow('tp7_user_path_alarm', 'Train Tracker', 'Real user path: search station (also the old name Bogra) -> time AT that station -> pick train -> live position + delay -> get-off alarm rings with the SCREEN OFF (bn + en, Bangla digits)',
+      (f) async {
+    await _lang(f, 'en');
+    late Map<String, dynamic> next, prev;
+    await f.step('train running now with 3 riders (fake clock + real /train/ping)', () async {
+      final c = await _sim(f, {
+        'op': 'clock',
+        'no': _no,
+        'minutes_after_dep': 300,
+        'device_today': trainDhakaToday(),
+      });
+      _date = '${c['date']}';
+      final g = await _sim(f, {'op': 'riders', 'no': _no, 'date': _date, 'minutes': 6, 'delay_min': 10});
+      final riders = (g['riders'] as List).cast<List>();
+      for (var k = 0; k < riders.length; k++) {
+        final api = await _rider(f, k);
+        final tr = await f.net(() => api.postJson('/train/$_no/trip', {'date': _date}));
+        final r = await f.net(() => api.postJson('/train/ping', {'token': tr['token'], 'points': riders[k]}));
+        expect((r['accepted'] as num).toInt(), greaterThanOrEqualTo(riders[k].length - 1));
+      }
+    });
+    await f.step('search the station I am at: Bogura -> trains with the time THERE', () async {
+      await _openList(f);
+      await _search(f, 'Bogura');
+      // existing texts: "at Bogura · Leaves 15:41 · arrives 19:00" (not Dhaka's 09:10)
+      // (771 is several rows down: the list is in clock order at Bogura)
+      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+          seconds: 30, what: '"at Bogura · Leaves 15:41"');
+      // the old English name finds the same station and time
+      await _search(f, 'Bogra');
+      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+          seconds: 30, what: '"Bogra" -> Bogura 15:41');
+      await f.shot('station_search_en');
+      await _lang(f, 'bn');
+      try {
+        await _search(f, '\u09ac\u0997\u09c1\u09a1\u09bc\u09be'); // Bogura as a Bangla keyboard types it (\u09a1+\u09bc)
+        await f.scrollToBuilt(_k('tr2_times_$_no'), seconds: 30, what: 'Bangla station search');
+        await f.waitFor(find.descendant(of: _k('tr2_times_$_no'), matching: _sees('\u09e7\u09eb:\u09ea\u09e7'), matchRoot: true),
+            what: 'Bangla digits for 15:41');
+        await f.shot('station_search_bn');
+      } finally {
+        await _lang(f, 'en');
+      }
+    });
+    await f.step('pick the train -> live + delay', () async {
+      await _search(f, 'Bogura');
+      final day = DateTime.parse(_date).difference(DateTime.parse(trainDhakaToday())).inDays;
+      await f.tap(find.text(day < 0 ? f.t.trYesterday : (day > 0 ? f.t.trTomorrow : f.t.trToday)).first,
+          settleSeconds: 2);
+      await f.scrollToBuilt(_k('tr2_times_$_no'), seconds: 30, what: 'the 771 row');
+      await f.tap(_k('tr2_times_$_no'), settleSeconds: 3);
+      if (!await f.appears(find.byType(TrainLiveScreen), seconds: 10)) {
+        f.note('row tap did not open the train page (ad gate?) — pushed it');
+        await f.pushScreen(TrainLiveScreen(no: _no, date: _date));
+      }
+      final v = await f.net(() => _api(f).getJson('/train/$_no/live?date=$_date'));
+      final line = _m(v['line']);
+      final st = (line['stations'] as List).cast<Map>();
+      next = _m(st[(line['next_index'] as num).toInt()]);
+      prev = _m(st[(line['now_index'] as num).toInt()]);
+      await _shots(f, 'live_delay', check: (bn) async {
+        final t = _t(f, bn);
+        await f.waitFor(_chip(t.tr2FreshLive), seconds: 30, what: 'chip Live');
+        await f.waitFor(_sees(_d(bn, t.sjtLateChip('${v['delay_min']}'))), what: 'the delay');
+      });
+    });
+    await f.step('get-off alarm for the next station (from the timeline)', () async {
+      // the phone at the last station passed: the alarm watches the leg from here
+      await _geo(f, (prev['lat'] as num).toDouble(), (prev['lng'] as num).toDouble());
+      final name = find.descendant(of: find.byType(TrainLineView), matching: find.text('${next['en']}'));
+      await f.scrollTo(name);
+      await f.tap(name.first, settleSeconds: 2);
+      await f.waitFor(_k('tr2_station_sheet'), what: 'station sheet');
+      await f.tap(_k('tr2_ci_alarm'), settleSeconds: 3);
+      await f.waitFor(find.byType(DestAlarmScreen), what: 'get-off alarm screen');
+      await f.scrollTo(_k('da_start'));
+      await f.shot('alarm_setup_en');
+      await f.tap(_k('da_start'), settleSeconds: 3);
+      if (await f.appears(_k('tr2_alarm_ask'), seconds: 5)) {
+        await f.tap(_k('tr2_alarm_no'), settleSeconds: 2); // "help other riders?" — no
+      }
+      await f.eventually('the alarm is watching',
+          () async => DestAlarmController.I.value.phase == DestAlarmPhase.watching, seconds: 20);
+      final tgt = DestAlarmController.I.value.plan!.target;
+      f.note('alarm for "${tgt.name}"; service=${DestAlarmController.I.value.serviceOn}');
+      await f.shot('alarm_watching_en');
+    });
+    try {
+      await f.step('screen OFF, the train reaches the stop -> the alarm wakes the phone', () async {
+        final tgt = DestAlarmController.I.value.plan!.target;
+        final rec = await _alarmScreenOff(f, tgt.lat, tgt.lng);
+        f.note('host: $rec');
+        expect(rec['before'], contains('Asleep'), reason: 'the screen was really off: $rec');
+        expect(int.tryParse(rec['woke_after_s'] ?? '0') ?? 0, greaterThan(0),
+            reason: 'the alarm turned the screen on: $rec');
+        expect(int.tryParse(rec['alarm_notif'] ?? '0') ?? 0, greaterThan(0), reason: 'alarm notification: $rec');
+        if ((int.tryParse(rec['alarm_audio'] ?? '0') ?? 0) == 0) {
+          f.note('no ALARM-stream player seen (emulator runs -noaudio) — sound proven on the real phone');
+        }
+        await f.eventually('the alarm is ringing',
+            () async => DestAlarmController.I.value.phase == DestAlarmPhase.ringing, seconds: 30);
+      });
+      await f.step('the ringing screen (bn + en, Bangla digits) -> "I am awake" stops it', () async {
+        if (find.byType(DestAlarmScreen).evaluate().isEmpty) {
+          await f.pushScreen(const DestAlarmScreen());
+        }
+        await _shots(f, 'alarm_ringing', check: (bn) async {
+          await f.waitFor(find.text(_t(f, bn).trImAwake), seconds: 20, what: '"I am awake"');
+        });
+        await f.tap(find.text(f.t.trImAwake).first, settleSeconds: 2);
+        await f.eventually('"I am awake" stops the alarm',
+            () async => DestAlarmController.I.value.phase == DestAlarmPhase.off, seconds: 15);
+      });
+    } finally {
+      await f.net(() => DestAlarmController.I.stop());
+    }
   }, timeout: const Duration(minutes: 9));
 }

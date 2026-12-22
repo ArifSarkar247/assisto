@@ -197,7 +197,8 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
     }
   }
 
-  String get _date => trainIsoDate(DateTime.now().add(Duration(days: _day)));
+  // train-real: Dhaka's date (a phone abroad asked for the wrong day)
+  String get _date => trainDhakaToday(addDays: _day);
 
   @override
   Widget build(BuildContext context) {
@@ -293,7 +294,17 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
             Text(d('${tr['no']} · ${trainNameOf(tr, bn)}'), style: AType.titleMedium),
             const SizedBox(height: Gap.xxs),
             Text(route, style: AType.bodyMedium),
-            Text(d(t.trDepArr('${tr['dep']}', '${tr['arr']}')), style: AType.bodySmall),
+            // train-real: searched a station -> when THIS train leaves it
+            Text(d(trainRowTimes(t, tr, bn)), key: ValueKey('tr2_times_${tr['no']}'), style: AType.bodySmall),
+            // train-real: the weekly off day on the chosen date (existing text)
+            if (!trainSuspended(tr) && trainOffOn(tr, _date))
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xs),
+                child: Text(t.trOffDay,
+                    key: ValueKey('tr2_offday_${tr['no']}'),
+                    style: AType.labelLarge.copyWith(
+                        color: Theme.of(context).colorScheme.ds.dangerInk, fontWeight: FontWeight.w700)),
+              ),
             // train-app: suspended trains (e.g. cross-border) say so clearly
             if (trainSuspended(tr))
               Padding(

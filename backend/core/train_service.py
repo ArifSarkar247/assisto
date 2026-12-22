@@ -14,12 +14,14 @@ Privacy:
     PURGE_AFTER_H) by the existing per-minute journey sweep (no new cron).
 """
 from datetime import datetime, timedelta
+from functools import lru_cache
 
 from django.db import transaction
 from django.utils import timezone
 
 from .logic import train_chat as TC
 from .logic import train_geo as TG
+from .logic import train_names as TN
 from .models import (CircleMember, TrainChatBlock, TrainChatMember, TrainChatMessage,
                      TrainChatReport, TrainCircleRequest, TrainSeatAnswer, TrainShare)
 
@@ -134,20 +136,71 @@ def _verified():
 _BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
+def _canon(s):
+    """train-real: one form for typed text — NFC (a keyboard types ড + ়
+    where the data has ড় U+09DC), lower case, ASCII digits, no apostrophes."""
+    return TN.canon(s)
+
+
+@lru_cache(maxsize=1)
+def _station_names():
+    """code -> (full names, core names) incl. the other names people type
+    (core.logic.train_names: Bogra, Chittagong, Gazipur, কমলাপুর ...)."""
+    out = {}
+    for code, st in TG.stations().items():
+        full = {_canon(st.get("bn")), _canon(st.get("en"))}
+        core = {TN.core_name(st.get("bn")), TN.core_name(st.get("en"))}
+        al = {_canon(a) for a in TN.STATION_ALIASES.get(code, ())}
+        out[code] = (tuple(n for n in full | al if n), tuple(n for n in core | al if n))
+    return out
+
+
 def search(q):
     # train-e2e: "৭৭১" (Bangla digits) and the English name ("Rangpur
     # Express") found nothing before
-    q = str(q or "").strip().lower().translate(_BN_DIGITS)
+    q = _canon(q)
     out = []
     checked = checked_nos()
+    here = _station_query(q)
+    names_of = _station_names()
     for t in TG.timetable()["trains"]:
-        names = [t["no"].lower(), t["name_bn"].lower(), str(t.get("name_en") or "").lower()]
+        names = [_canon(t["no"]), _canon(t["name_bn"]), _canon(t.get("name_en"))]
         for s in t["stops"]:
-            st = TG.stations().get(s["st"]) or {}
-            names += [st.get("bn", "").lower(), st.get("en", "").lower()]
+            names += list(names_of.get(s["st"], ((), ()))[0])
         if not q or any(q in n for n in names if n):
-            out.append(train_summary(t, checked))
+            row = train_summary(t, checked)
+            # train-real: "I am at Bogura — which train, when?" The row says
+            # when THIS train is at the searched station (official time).
+            stop = next((s for s in t["stops"] if s["st"] in here), None) if here else None
+            if stop is not None:
+                info = TG.stations().get(stop["st"]) or {}
+                row["at"] = {"id": stop["st"], "bn": info.get("bn", ""), "en": info.get("en", ""),
+                             "arr": stop.get("arr"), "dep": stop.get("dep"),
+                             "time": stop.get("dep") or stop.get("arr")}
+            out.append(row)
+    if here:
+        # trains that stop there first, in clock order; the rest after
+        out.sort(key=lambda r: (0, r["at"]["time"] or "99:99") if r.get("at") else (1, ""))
     return out[:60]
+
+
+def _station_query(q):
+    """Station codes the query names: an exact name (the name without its
+    bracket — "Dhaka (Kamalapur)" is "Dhaka" — or another name people use),
+    else a name that starts with it, else (5+ letters) a name containing it.
+    Empty when the query is a train number or name."""
+    q = _canon(q)
+    if len(q) < 3 or q.isdigit():
+        return set()
+    exact, start, inside = set(), set(), set()
+    for code, (full, core) in _station_names().items():
+        if q in full or q in core:
+            exact.add(code)
+        elif any(n.startswith(q) for n in full):
+            start.add(code)
+        elif len(q) >= 5 and any(q in n for n in full):
+            inside.add(code)
+    return exact or start or inside
 
 
 def data_meta():

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api.dart';
 import 'train_api.dart';
 import 'train_share_service.dart' show trainDistM;
+import 'train_sms_parse.dart' show trainAsciiDigits; // train-real
 import 'train_v2_native.dart';
 
 /// train-app (Train Tracker V2, D): OFFLINE like the best offline train apps.
@@ -33,8 +34,23 @@ class OffStop {
   /// minutes after the origin's departure (arrival / departure here)
   final int arrMin, depMin;
   final bool stop;
+
+  /// train-real: other names people type for this station (the pack's
+  /// "al": Bogra, Chittagong, Kamalapur in Bangla ...), for the offline search
+  final List<String> aliases;
+
+  /// train-real: the official times here are arrival-only (the last stop)
+  /// or departure-only (the first stop) — the search row shows the right one
+  final bool hasArr, hasDep;
   const OffStop(this.id, this.bn, this.en, this.km,
-      {this.lat, this.lng, required this.arrMin, required this.depMin, this.stop = true});
+      {this.lat,
+      this.lng,
+      required this.arrMin,
+      required this.depMin,
+      this.stop = true,
+      this.aliases = const [],
+      this.hasArr = true,
+      this.hasDep = true});
 }
 
 class OffTrain {
@@ -111,7 +127,10 @@ OffTrain? parseOffTrain(Map raw, {int offDayBase = 0}) {
         lng: lng,
         arrMin: aa - first,
         depMin: dd - first,
-        stop: s['stop'] != false));
+        stop: s['stop'] != false,
+        aliases: [for (final a in (s['al'] is List ? s['al'] as List : const [])) '$a'],
+        hasArr: _hm(s['arr']) != null,
+        hasDep: _hm(s['dep']) != null));
   }
   if (first == null || stops.length < 2) return null;
   return OffTrain('${raw['no']}', '${raw['name_bn'] ?? ''}', '${raw['name_en'] ?? ''}', first,
@@ -139,6 +158,11 @@ class OffTower {
 /// `tw` = [mcc, mnc, tac, cid, segment, metres, samples, lat*1e5?, lng*1e5?].
 Map<String, dynamic> _fromCompact(Map<String, dynamic> j) {
   final st = [for (final r in (j['st'] as List? ?? const [])) r is List ? r : const []];
+  // train-real: `al` = [[station index, [other names]], ...] (optional)
+  final al = <int, List>{
+    for (final a in (j['al'] as List? ?? const []))
+      if (a is List && a.length >= 2 && a[0] is num && a[1] is List) (a[0] as num).toInt(): a[1] as List
+  };
   double? e5(Object? v) => v is num ? v / 1e5 : null;
   Map<String, dynamic> station(int i) {
     final r = i >= 0 && i < st.length ? st[i] : const [];
@@ -148,6 +172,7 @@ Map<String, dynamic> _fromCompact(Map<String, dynamic> j) {
       'en': r.length > 2 ? '${r[2] ?? ''}' : '',
       'lat': r.length > 3 ? e5(r[3]) : null,
       'lng': r.length > 4 ? e5(r[4]) : null,
+      if (al[i] != null) 'al': al[i],
     };
   }
 
@@ -237,16 +262,45 @@ class OffPosition {
   const OffPosition(this.source, this.state, this.km, this.at);
 }
 
+/// train-real: Bangladesh trains run on Dhaka time (UTC+6, no DST). The
+/// Dhaka wall clock of the instant [at], as a UTC DateTime whose fields are
+/// Dhaka's (so .year/.day/.weekday/.hour are Dhaka's on any phone zone).
+DateTime trainDhakaWall(DateTime at) => at.toUtc().add(const Duration(hours: 6));
+
+/// The instant of a Dhaka wall-clock time made by [trainDhakaWall].
+DateTime _wallToInstant(DateTime wall) =>
+    DateTime.utc(wall.year, wall.month, wall.day, wall.hour, wall.minute, wall.second)
+        .subtract(const Duration(hours: 6));
+
+/// train-real: "today" (+ [addDays]) as Dhaka's date "YYYY-MM-DD" — a phone
+/// abroad (or set to UTC) asked for the wrong day's trains after midnight.
+String trainDhakaToday({DateTime? now, int addDays = 0}) {
+  final w = trainDhakaWall(now ?? DateTime.now());
+  final d = DateTime.utc(w.year, w.month, w.day).add(Duration(days: addDays));
+  return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+/// train-real: true when the train [tr] (a list row: server off_days,
+/// 0 = Monday) has its weekly off day on [isoDate] (its departure date).
+bool trainOffOn(Map tr, String isoDate) {
+  final d = DateTime.tryParse(isoDate);
+  final off = tr['off_days'];
+  if (d == null || off is! List) return false;
+  return off.any((x) => x is num && x.toInt() + 1 == d.weekday);
+}
+
 /// The run of [t] that matters at [now]: the one running now, else today's.
+/// Dhaka wall clock in, Dhaka wall clock out (see [trainDhakaWall]).
 DateTime? _runStart(OffTrain t, DateTime now) {
+  final w = trainDhakaWall(now);
+  final today = DateTime.utc(w.year, w.month, w.day);
   for (final back in [1, 0]) {
-    final day = DateTime(now.year, now.month, now.day).subtract(Duration(days: back));
+    final day = today.subtract(Duration(days: back));
     if (t.offDays.contains(day.weekday)) continue;
     final start = day.add(Duration(minutes: t.depMin));
     final end = start.add(Duration(minutes: t.stops.last.arrMin));
-    if (!now.isBefore(start) && !now.isAfter(end)) return start;
+    if (!w.isBefore(start) && !w.isAfter(end)) return start;
   }
-  final today = DateTime(now.year, now.month, now.day);
   if (t.offDays.contains(today.weekday)) return null;
   return today.add(Duration(minutes: t.depMin));
 }
@@ -257,7 +311,7 @@ OffPosition timetablePosition(OffTrain t, DateTime now) {
   if (t.suspended) return OffPosition('timetable', 'suspended', 0, now);
   final start = _runStart(t, now);
   if (start == null) return OffPosition('timetable', 'off_day', 0, now);
-  final m = now.difference(start).inSeconds / 60.0;
+  final m = trainDhakaWall(now).difference(start).inSeconds / 60.0;
   if (m < 0) return OffPosition('timetable', 'not_started', 0, now);
   if (m >= t.stops.last.arrMin) return OffPosition('timetable', 'arrived', t.km, now);
   for (var i = 0; i < t.stops.length; i++) {
@@ -330,8 +384,8 @@ const double kTowerChordM = 8000;
 /// The offline "line" in the server's line_view shape (+ "source"), so the
 /// same timeline widget draws it. ETAs/times are from the timetable.
 Map<String, dynamic> trainOfflineLine(OffTrain t, OffPosition pos) {
-  final start = _runStart(t, pos.at) ?? DateTime(pos.at.year, pos.at.month, pos.at.day)
-      .add(Duration(minutes: t.depMin));
+  final w = trainDhakaWall(pos.at);
+  final start = _runStart(t, pos.at) ?? DateTime.utc(w.year, w.month, w.day).add(Duration(minutes: t.depMin));
   final out = <Map<String, dynamic>>[];
   int? nowI, nextI;
   final known = pos.state == 'running' || pos.state == 'arrived';
@@ -340,7 +394,8 @@ Map<String, dynamic> trainOfflineLine(OffTrain t, OffPosition pos) {
     final passed = known && s.km * 1000 <= pos.km * 1000 + 150;
     if (passed) nowI = i;
     if (!passed && nextI == null && known) nextI = i;
-    final sched = start.add(Duration(minutes: s.arrMin));
+    // an instant (UTC, "Z"): read back on any phone zone as the official time
+    final sched = _wallToInstant(start.add(Duration(minutes: s.arrMin)));
     out.add({
       'id': s.id, 'bn': s.bn, 'en': s.en, 'km': s.km, 'stop': s.stop,
       'lat': s.lat, 'lng': s.lng,
@@ -554,26 +609,27 @@ class TrainOutbox extends ValueNotifier<int> {
 /// end); now the same rows come from the pack on the phone. [q] matches the
 /// number (Bangla digits too), either name or any stop, like the server.
 List<Map<String, dynamic>> trainOfflineSearch(TrainOfflinePack p, String q, {int limit = 60}) {
-  // Bangla digits U+09E6..U+09EF -> ASCII (code points: no Bangla in Dart source)
-  final norm = String.fromCharCodes(q.trim().toLowerCase().runes.map(
-      (c) => c >= 0x09E6 && c <= 0x09EF ? 0x30 + c - 0x09E6 : c));
+  final norm = trainSearchCanon(q);
   String hm(int m) {
     final x = ((m % 1440) + 1440) % 1440;
     return '${(x ~/ 60).toString().padLeft(2, '0')}:${(x % 60).toString().padLeft(2, '0')}';
   }
 
+  // train-real: the station the query names (as the server does), so each
+  // row can say when THIS train is there
+  final here = _offStationQuery(p, norm);
   final out = <Map<String, dynamic>>[];
   for (final t in p.trains.values) {
     if (t.stops.isEmpty) continue;
     final names = [
-      t.no.toLowerCase(),
-      t.nameBn.toLowerCase(),
-      t.nameEn.toLowerCase(),
-      for (final s in t.stops) ...[s.bn.toLowerCase(), s.en.toLowerCase()],
+      trainSearchCanon(t.no),
+      trainSearchCanon(t.nameBn),
+      trainSearchCanon(t.nameEn),
+      for (final s in t.stops) ..._stopNames(s).$1,
     ];
     if (norm.isNotEmpty && !names.any((n) => n.isNotEmpty && n.contains(norm))) continue;
     final a = t.stops.first, b = t.stops.last;
-    out.add({
+    final row = <String, dynamic>{
       'no': t.no,
       'name_bn': t.nameBn,
       'name_en': t.nameEn,
@@ -586,10 +642,64 @@ List<Map<String, dynamic>> trainOfflineSearch(TrainOfflinePack p, String q, {int
       'suspended': t.suspended,
       'approved': true,
       'offline': true,
-    });
-    if (out.length >= limit) break;
+    };
+    final i = here.isEmpty ? -1 : t.stops.indexWhere((s) => here.contains(s.id));
+    if (i >= 0) {
+      final s = t.stops[i];
+      final arr = i > 0 && s.hasArr ? hm(t.depMin + s.arrMin) : null;
+      final dep = i < t.stops.length - 1 && s.hasDep ? hm(t.depMin + s.depMin) : null;
+      row['at'] = {'id': s.id, 'bn': s.bn, 'en': s.en, 'arr': arr, 'dep': dep, 'time': dep ?? arr};
+    }
+    out.add(row);
   }
-  return out;
+  if (here.isNotEmpty) {
+    // trains that stop there first, in clock order; the rest after
+    String k(Map r) => r['at'] is Map ? '0${(r['at'] as Map)['time'] ?? '99:99'}' : '1';
+    out.sort((x, y) => k(x).compareTo(k(y)));
+  }
+  return out.length > limit ? out.sublist(0, limit) : out;
+}
+
+/// train-real: one form for typed text, like the server's train_names.canon:
+/// lower case, ASCII digits, one form for the nukta letters (a keyboard types
+/// U+09A1 U+09BC where the data has U+09DC), no apostrophes / dots / hyphens.
+String trainSearchCanon(String x) => trainAsciiDigits(x.toLowerCase())
+    .replaceAll(RegExp(r"['’`.]"), '')
+    .replaceAll('-', ' ')
+    .replaceAll(RegExp(r'[‌‍]'), '')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
+
+String _coreName(String x) => trainSearchCanon(x).replaceAll(RegExp(r'\s*\(.*?\)\s*'), ' ').trim();
+
+/// (full names + other names, core names + other names) of a stop.
+(List<String>, List<String>) _stopNames(OffStop s) {
+  final al = [for (final a in s.aliases) trainSearchCanon(a)];
+  return (
+    [trainSearchCanon(s.bn), trainSearchCanon(s.en), ...al].where((n) => n.isNotEmpty).toList(),
+    [_coreName(s.bn), _coreName(s.en), ...al].where((n) => n.isNotEmpty).toList(),
+  );
+}
+
+/// Station ids the (canonical) query names — exact (or core / other name),
+/// else a name starting with it, else (5+ letters) a name containing it.
+/// Empty for a train number or name.
+Set<String> _offStationQuery(TrainOfflinePack p, String q) {
+  if (q.length < 3 || RegExp(r'^\d+$').hasMatch(q)) return const {};
+  final exact = <String>{}, start = <String>{}, inside = <String>{};
+  for (final t in p.trains.values) {
+    for (final s in t.stops) {
+      final (full, core) = _stopNames(s);
+      if (full.contains(q) || core.contains(q)) {
+        exact.add(s.id);
+      } else if (full.any((n) => n.startsWith(q))) {
+        start.add(s.id);
+      } else if (q.length >= 5 && full.any((n) => n.contains(q))) {
+        inside.add(s.id);
+      }
+    }
+  }
+  return exact.isNotEmpty ? exact : (start.isNotEmpty ? start : inside);
 }
 
 /// train-e2e: the train's name in the reader's language (the list and the

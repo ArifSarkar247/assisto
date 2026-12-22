@@ -170,7 +170,11 @@ def offline_bundle():
         tr.append([t["no"], t["name_bn"], t["name_en"], KIND_CODE[t["kind"]], STATUS_CODE[t["status"]], mask,
                    [[sidx[s["station"]], _mins(s.get("arr")), _mins(s.get("dep")),
                      round(s["km"] * 10) if s.get("km") is not None else -1] for s in t["stops"]]])
-    body = {"v": 1, "st": st, "tr": tr, "tw": []}
+    # train-real: the other names people type (Bogra, Chittagong, কমলাপুর ...),
+    # [station index, [names]] — older apps ignore the key
+    from .logic.train_names import STATION_ALIASES
+    al = [[sidx[c], list(names)] for c, names in sorted(STATION_ALIASES.items()) if c in sidx]
+    body = {"v": 1, "st": st, "tr": tr, "tw": [], "al": al}
     raw = json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     version = hashlib.sha256(raw).hexdigest()[:12]
     body["ver"] = version

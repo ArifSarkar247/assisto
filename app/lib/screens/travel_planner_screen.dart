@@ -162,8 +162,9 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
       }
       AdExit.taskDone(AdExitPlacement.planAfterSave);
       await _load();
-    } catch (_) {
-      if (mounted) _toast(AppLocalizations.of(context).saveFailed);
+    } catch (e) {
+      // train-real: say WHY (no internet / our server) — not just "Couldn't save"
+      if (mounted) _toast(lifeSaveFailText(AppLocalizations.of(context), e, offline: _offline));
     }
   }
 
@@ -438,8 +439,9 @@ class _TravelTripDetailScreenState extends State<TravelTripDetailScreen> {
     try {
       await context.read<AppState>().api.createItem(path, {...body, 'trip_id': _tripId});
       await _load();
-    } catch (_) {
-      if (mounted) _toast(AppLocalizations.of(context).saveFailed);
+    } catch (e) {
+      // train-real: say WHY (no internet / our server) — not just "Couldn't save"
+      if (mounted) _toast(lifeSaveFailText(AppLocalizations.of(context), e, offline: _offline));
     }
   }
 
@@ -447,8 +449,9 @@ class _TravelTripDetailScreenState extends State<TravelTripDetailScreen> {
     try {
       await context.read<AppState>().api.updateItem(path, id, {...body, 'trip_id': _tripId});
       await _load();
-    } catch (_) {
-      if (mounted) _toast(AppLocalizations.of(context).saveFailed);
+    } catch (e) {
+      // train-real: say WHY (no internet / our server) — not just "Couldn't save"
+      if (mounted) _toast(lifeSaveFailText(AppLocalizations.of(context), e, offline: _offline));
     }
   }
 
@@ -456,8 +459,9 @@ class _TravelTripDetailScreenState extends State<TravelTripDetailScreen> {
     try {
       await context.read<AppState>().api.deleteItem(path, id);
       await _load();
-    } catch (_) {
-      if (mounted) _toast(AppLocalizations.of(context).saveFailed);
+    } catch (e) {
+      // train-real: say WHY (no internet / our server) — not just "Couldn't save"
+      if (mounted) _toast(lifeSaveFailText(AppLocalizations.of(context), e, offline: _offline));
     }
   }
 
