@@ -28,6 +28,8 @@ import 'crypto/identity_vault.dart';
 import 'halaladz/managed_switch.dart'; // hzteam
 import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
+import 'crypto/plain_cache.dart'; // linkchan
+import 'messaging/preview_cache.dart'; // linkchan
 import 'offline/offline_store.dart'; // offline1st
 import 'dart:io' show Platform; // offline1st
 import 'services/khata_offline.dart' show KhataOffline; // proof-ledger
@@ -437,6 +439,7 @@ class AppState extends ChangeNotifier {
   }
 
   bool _refreshing = false;
+  DateTime? _authCheckAt; // linkchan
   bool _startedOnline = false;
   bool _netWired = false;
   // ignore: unused_field
@@ -467,6 +470,20 @@ class AppState extends ChangeNotifier {
       online = on;
       notifyListeners();
     });
+    // linkchan (row 50): a 401 on ANY call with this session's token (the
+    // My Circle poll runs every few seconds) -> confirm with /me; a server
+    // "revoked" signs this phone out NOW (e.g. the main phone logged this
+    // linked phone out) instead of at the next app start. At most one
+    // check per 10 s; a 401 for an old / other token is ignored.
+    ns.onAuthRejected = (auth) {
+      final tok = api.token;
+      if (tok == null || auth != 'Token $tok') return;
+      final now = DateTime.now();
+      final last = _authCheckAt;
+      if (last != null && now.difference(last) < const Duration(seconds: 10)) return;
+      _authCheckAt = now;
+      unawaited(_refreshSession());
+    };
     ns.onBackOnline(() {
       // back online: confirm the session (a revoked one signs out NOW) and
       // sync what waited.
@@ -694,7 +711,13 @@ class AppState extends ChangeNotifier {
     // hzteam: the managed session ended (4 h expiry / removed) -> back to the
     // personal account on this phone, never a full sign-out.
     if (_managed && await switchBackFromManaged()) return;
+    final oldUid = _user?.id;
     await _signOutLocally();
+    // linkchan (row 50): the SERVER ended this sign-in (e.g. the main phone
+    // logged this linked phone out) -> no decrypted message text stays on
+    // the phone (the chat pages went with _signOutLocally).
+    await _step('revoked.plain', PlainCache.instance.forget(oldUid));
+    await _step('revoked.preview', PreviewCache.instance.clearAll());
   }
 
   // ------------------------------------------------ hzteam: account switch

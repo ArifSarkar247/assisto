@@ -93,4 +93,11 @@ void main() {
       expect(find.text(want), findsOneWidget, reason: lang);
     }
   });
+
+  testWidgets('no maxLength = no counter (no stray "0" under the password)', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(body: TextField(buildCounter: localCounter)),
+    ));
+    expect(find.text('0'), findsNothing);
+  });
 }

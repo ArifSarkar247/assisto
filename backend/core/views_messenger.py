@@ -1217,8 +1217,10 @@ class ChannelDetailView(APIView):
                  .exclude(content_status__in=["hidden", "removed"])
                  .order_by("-pinned", "-created_at")[:50])
         v = CS.channel_view(ch, request.user)
+        posts = list(posts)
+        mine = CS.my_reactions(posts, request.user)
         return Response(_ch_payload(
-            ch, request.user, posts=[CS.post_dict(p) for p in posts],
+            ch, request.user, posts=[CS.post_dict(p, mine=mine) for p in posts],
             can_publish=v["can_publish"]))
 
     def patch(self, request, pk):
@@ -1467,8 +1469,9 @@ class ChannelPostsView(APIView):
         except (TypeError, ValueError):
             offset = 0
         total = posts.count()
-        page = posts[offset:offset + limit]
-        return Response({"results": [self._post_dict(p) for p in page],
+        page = list(posts[offset:offset + limit])
+        mine = _cs().my_reactions(page, request.user)
+        return Response({"results": [self._post_dict(p, mine) for p in page],
                          "count": total, "limit": limit, "offset": offset,
                          "has_more": offset + limit < total})
 
@@ -1514,8 +1517,9 @@ class ChannelPostsView(APIView):
         return Response(out, status=status.HTTP_201_CREATED)
 
     @staticmethod
-    def _post_dict(p):
+    def _post_dict(p, mine=None):
         return {"id": p.id, "channel_id": p.channel_id, "author_id": p.author_id,
+                "my_reaction": (mine or {}).get(p.id) or None,
                 "kind": p.kind, "e2e": p.e2e, "content_scheme": p.content_scheme,
                 "text": p.text, "media_refs": p.media_refs,
                 "link_url": p.link_url or None, "reactions": p.reactions or {},
@@ -1524,35 +1528,34 @@ class ChannelPostsView(APIView):
 
 
 class ChannelPostReactView(APIView):
-    """POST /channels/<id>/posts/<pid>/react {emoji, remove?} -> aggregate
-    reaction count ONLY (never per-reactor rows)."""
+    """POST /channels/<id>/posts/<pid>/react {emoji, on} -> {reactions (the
+    aggregate counts), my_reaction}. One reaction per person; who reacted is
+    never returned to anyone."""
 
     def post(self, request, pk, pid):
         p = ChannelPost.objects.filter(pk=pid, channel_id=pk).first()
         if p is None or not _can_see_channel(pk, request):
             return _notfound()
         data = request.data or {}
-        env = {"reactions": p.reactions or {}}
-        if data.get("remove"):
-            env = mch.remove_reaction(env, str(data.get("emoji", "")))
-        else:
-            env = mch.add_reaction(env, str(data.get("emoji", "")))
-        p.reactions = env["reactions"]
-        p.save(update_fields=["reactions"])
-        return Response({"reactions": p.reactions})
+        # linkchan: the app sends {"emoji", "on": bool}; on=false (or the old
+        # "remove": true) takes the reaction away — before, the server ignored
+        # "on" and every tap (un-react included) added one more.
+        on = data.get("on", True) not in (False, "false", "0", 0) and \
+            not data.get("remove")
+        reactions, mine = _cs().set_reaction(p, request.user,
+                                             str(data.get("emoji", "")), on)
+        return Response({"reactions": reactions, "my_reaction": mine})
 
 
 class ChannelPostViewView(APIView):
-    """POST /channels/<id>/posts/<pid>/view -> record_view (no viewer id stored)."""
+    """POST /channels/<id>/posts/<pid>/view -> counted once per person (only the count is ever returned)."""
 
     def post(self, request, pk, pid):
         p = ChannelPost.objects.filter(pk=pid, channel_id=pk).first()
         if p is None or not _can_see_channel(pk, request):
             return _notfound()
-        env = mch.record_view({"views": p.views})
-        p.views = env["views"]
-        p.save(update_fields=["views"])
-        return Response({"views": p.views})
+        # linkchan: one view per PERSON (before: every reopen added one)
+        return Response({"views": _cs().record_view(p, request.user)})
 
 
 class ChannelPostPinView(APIView):

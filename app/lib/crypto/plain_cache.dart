@@ -108,6 +108,21 @@ class PlainCache {
 
   int get length => _m.length;
 
+  /// linkchan (row 50): the server ended this phone's sign-in (logged out
+  /// from the main phone) — wipe account [owner]'s decrypted copies, in
+  /// memory and on disk.
+  Future<void> forget(Object? owner) async {
+    final o = '${owner ?? ''}';
+    if (o == _owner) {
+      _m.clear();
+      _chars = 0;
+      _dirty = false;
+    }
+    try {
+      await _s.delete('$_slotPrefix$o');
+    } catch (_) {}
+  }
+
   /// TESTS: forget memory (simulates an app restart; disk stays).
   void resetForTests() {
     _dirty = false;

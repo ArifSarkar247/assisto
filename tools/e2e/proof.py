@@ -107,6 +107,9 @@ BOARD = {
     # restore (row 50) (e2e.yml group=start+chanlink)
     "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],
     "cx4_backup_restore": [50],
+    # linkchan: the same rows on TWO emulators, the real app on both
+    # (linkchan2emu.yml; e2e.yml group=start+lk2emu)
+    "lk2_link": [50], "lk2_unlink": [50], "lk2_channels": [48],
     # e2e-47-32: learning certificate (e2e.yml group=start+learncert)
     "lc1_fail_pass_claim_pdf_verify": [32], "lc2_offline_bn200": [32],
     "lc3_revoke_verify_revoked": [32],
@@ -206,6 +209,10 @@ def expected():
         # e2e-48-50: channels/view-once + linked phones/backup (e2e.yml group=start+chanlink)
         files = ["app/integration_test/flows/circle_extras_flow.dart"]
         pat = r"realityFlow\(\s*'(cx\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "lk2emu" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # linkchan: linked phone + channels on two emulators (linkchan2emu.yml)
+        files = ["app/integration_test/flows/linkchan_two_emu_flow.dart"]
+        pat = r"realityFlow\(\s*'(lk2_(?:link|unlink|channels))',\s*'[^']*',\s*'([^']*)'"
     if "cvmock" in os.environ.get("REALITY_ONLY", "").split("+"):
         # e2e-28-29: CV builder + mock interview (e2e.yml group=start+cvmock)
         files = ["app/integration_test/flows/cv_mock_proof_flow.dart"]

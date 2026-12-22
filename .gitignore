@@ -68,6 +68,7 @@ tools/lp/out/
 !tools/photo_train/
 owner_actions/photo_bench/.media_tmp/
 !tools/testlab/
+!tools/linkchan2emu/
 !tools/ringproof/
 !tools/perf2gb/
 !tools/speedproof/

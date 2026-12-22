@@ -81,7 +81,10 @@ jobs:
           # 20 MB transfers every night buy nothing over every 4th night.
           # "cx" is OUT too: cx1 asserts a real push fan-out, and settings_ci has
           # no (fake) FCM, so it can never pass here (run 50856922096); its
-          # proof runs in e2e.yml (group start+chanlink, settings_e2eproof).
+          # proof runs in e2e.yml (group start+chanlink, settings_e2eproof,
+          # NIGHTLY since linkchan), the push to a follower's PHONE in
+          # cx-bubble.yml (case ch1: real push code -> mock FCM -> device) and
+          # the two-phone version in linkchan2emu.yml (e2e.yml start+lk2emu).
           rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood", "chat"]
           if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
               d = datetime.datetime.now(datetime.timezone.utc).toordinal()

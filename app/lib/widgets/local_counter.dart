@@ -11,15 +11,16 @@ import '../messaging/date_separators.dart' show localDigits;
 Widget? localCounter(BuildContext context,
     {required int currentLength, required bool isFocused, required int? maxLength}) {
   final lang = Localizations.localeOf(context).languageCode;
-  final hasMax = maxLength != null && maxLength > 0;
-  final text = hasMax ? '$currentLength/$maxLength' : '$currentLength';
+  // linkchan: no maxLength = no counter, like Flutter's own. The shared
+  // password field passes localCounter always, so every sign-in page showed
+  // a stray "0" under the password (two-phone run 50914416672).
+  if (maxLength == null || maxLength <= 0) return null;
+  final text = '$currentLength/$maxLength';
   final ml = MaterialLocalizations.of(context);
   return Semantics(
     liveRegion: isFocused,
-    label: hasMax
-        ? ml.remainingTextFieldCharacterCount((maxLength - currentLength).clamp(0, maxLength))
-        : null,
-    excludeSemantics: hasMax,
+    label: ml.remainingTextFieldCharacterCount((maxLength - currentLength).clamp(0, maxLength)),
+    excludeSemantics: true,
     child: Text(localDigits(text, lang)),
   );
 }
