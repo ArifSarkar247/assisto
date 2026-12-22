@@ -124,6 +124,8 @@ BOARD = {
     "ad1_eea_form_first_no_means_npa": [54], "ad2_change_consent_from_settings": [54],
     "ad3_bd_no_form_testers_failure_safe": [54], "ad4_never_on_forbidden_screens": [54],
     "ad5_paid_plan_zero_ads": [54],
+    # home-slownet: Home on 2G / loss / black hole / no network (e2e.yml group=start+homenet)
+    "homenet_slow_dead_offline": [5],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -228,6 +230,10 @@ def expected():
         # e2e-19-54: wake word + ads/consent (e2e.yml group=start+wakeads)
         files = ["app/integration_test/flows/wake_ads_proof_flow.dart"]
         pat = r"realityFlow\(\s*'((?:wk|ad)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "homenet" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # home-slownet: Home on a shaped network (e2e.yml group=start+homenet)
+        files = ["app/integration_test/flows/home_slownet_flow.dart"]
+        pat = r"realityFlow\(\s*'(homenet_[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

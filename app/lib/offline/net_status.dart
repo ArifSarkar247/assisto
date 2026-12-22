@@ -131,24 +131,121 @@ class NetStatus {
   }
 }
 
+/// home-slownet: a request that got no answer in time (a black-holed
+/// network: weak 2G cell, captive Wi-Fi, a socket left dead by a network
+/// switch). It IS a network error ([NetStatus.isNetworkError]), so every
+/// screen's existing "offline / not sent" path handles it — never a raw text.
+class NetTimeoutException extends http.ClientException {
+  NetTimeoutException(String what, Uri? url) : super('No answer in time ($what)', url);
+}
+
 /// Wraps the app's HTTP client: every answer / network failure feeds
-/// [NetStatus]. Behaviour of the requests themselves is unchanged.
+/// [NetStatus].
+///
+/// home-slownet: no request waits for ever. Dart's HTTP client has no
+/// timeout of its own, so on a black-holed network a request could hang for
+/// minutes (or for good): a spinner that never stops, a badge refresh that
+/// never runs again (it shares the hung request), a session check that
+/// blocks every later one. Two bounds, both reported as a network failure:
+///   * the answer (status line) must start within [readHeadTimeout] for a
+///     GET / HEAD / DELETE, [writeHeadTimeout] for a small POST / PUT /
+///     PATCH (an AI answer is made before the first byte; the server's own
+///     worker limit is 60 s). Uploads (multipart, streamed, or a body over
+///     [smallBody]) get no such bound — 2G may need minutes to send them;
+///   * once the answer started, it may not stall longer than [idleTimeout]
+///     between two chunks.
 class NetWatchClient extends http.BaseClient {
   NetWatchClient(this._inner, {NetStatus? status})
       : _status = status ?? NetStatus.instance;
   final http.Client _inner;
   final NetStatus _status;
 
+  static const readHeadTimeout = Duration(seconds: 30);
+  static const writeHeadTimeout = Duration(seconds: 75);
+  static const idleTimeout = Duration(seconds: 30);
+  static const smallBody = 64 * 1024;
+
+  /// The bound on the start of the answer, or null (an upload: unbounded).
+  static Duration? headTimeoutFor(http.BaseRequest r) {
+    const reads = {'GET', 'HEAD', 'DELETE', 'OPTIONS'};
+    if (reads.contains(r.method.toUpperCase())) return readHeadTimeout;
+    if (r is! http.Request) return null; // multipart / streamed upload
+    if (r.bodyBytes.length > smallBody) return null;
+    return writeHeadTimeout;
+  }
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    http.StreamedResponse r;
     try {
-      final r = await _inner.send(request);
+      final head = headTimeoutFor(request);
+      final f = _inner.send(request);
+      r = head == null
+          ? await f
+          : await f.timeout(head,
+              onTimeout: () => throw NetTimeoutException('answer', request.url));
       _status.reportAnswer();
-      return r;
     } catch (e) {
       _status.reportFailure(e);
       rethrow;
     }
+    return http.StreamedResponse(_idleBound(r.stream, request.url), r.statusCode,
+        contentLength: r.contentLength,
+        request: r.request,
+        headers: r.headers,
+        isRedirect: r.isRedirect,
+        persistentConnection: r.persistentConnection,
+        reasonPhrase: r.reasonPhrase);
+  }
+
+  /// [src], failing with [NetTimeoutException] when no bytes came for
+  /// [idleTimeout] (the clock stops while the reader pauses).
+  Stream<List<int>> _idleBound(Stream<List<int>> src, Uri url) {
+    late final StreamController<List<int>> out;
+    StreamSubscription<List<int>>? sub;
+    Timer? timer;
+    void arm() {
+      timer?.cancel();
+      timer = Timer(idleTimeout, () {
+        final e = NetTimeoutException('stalled', url);
+        _status.reportFailure(e);
+        out.addError(e);
+        unawaited(sub?.cancel());
+        sub = null;
+        out.close();
+      });
+    }
+
+    out = StreamController<List<int>>(
+      sync: true,
+      onListen: () {
+        arm();
+        sub = src.listen((d) {
+          arm();
+          out.add(d);
+        }, onError: out.addError, onDone: () {
+          timer?.cancel();
+          sub = null;
+          out.close();
+        });
+      },
+      onPause: () {
+        timer?.cancel();
+        sub?.pause();
+      },
+      onResume: () {
+        arm();
+        sub?.resume();
+      },
+      // The source's cancel is not awaited: nothing here needs the socket's
+      // teardown, and the reader's "done" never waits on it.
+      onCancel: () {
+        timer?.cancel();
+        unawaited(sub?.cancel());
+        sub = null;
+      },
+    );
+    return out.stream;
   }
 
   @override
