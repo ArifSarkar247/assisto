@@ -152,6 +152,7 @@ void main() {
   // aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)
   if (only.split(',').contains('aichat') && !only.split(',').contains('e2e')) {
     registerAichatProofFlows();
+    registerKhataExpenseFlow(); // aichat-reliab: e2e7 (chat expense confirm card)
   }
   // camflows: CCTV brand clouds need settings_e2eproof + the vendor sim -> opt-in (camflows.yml)
   if (only.split(',').contains('camflows')) registerCamflowsFlows();

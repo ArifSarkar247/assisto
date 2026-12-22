@@ -396,6 +396,10 @@ def _anthropic_stream(client, body, sink, fallback=False):
         return st.get_final_message()
 
 
+# aichat-reliab: Claude stop reasons that mean the answer is NOT finished
+_UNFINISHED_STOPS = ("max_tokens", "pause_turn", "model_context_window_exceeded")
+
+
 def _call_anthropic(key, model, system, prompt, max_tokens, history=None):
     o = _opts()
     client = _anthropic_client(key, o.get("timeout", 45))
@@ -431,8 +435,10 @@ def _call_anthropic(key, model, system, prompt, max_tokens, history=None):
     extra = {"cache_read": int(getattr(u, "cache_read_input_tokens", 0) or 0),
              "cache_write": int(getattr(u, "cache_creation_input_tokens", 0) or 0),
              "model": getattr(resp, "model", "") or model,
-             # aifinal round 3: the answer hit max_tokens (cut)
-             "truncated": getattr(resp, "stop_reason", "") == "max_tokens"}
+             # aifinal round 3: the answer hit max_tokens (cut). aichat-reliab:
+             # a paused turn (server web tool) or a full context window is an
+             # unfinished answer too -> full-sentence end + free Continue
+             "truncated": getattr(resp, "stop_reason", "") in _UNFINISHED_STOPS}
     stu = getattr(u, "server_tool_use", None)
     extra["web_ran"] = bool(o.get("web") and int(getattr(stu, "web_search_requests", 0) or 0) > 0)
     return text, int(u.input_tokens or 0), int(u.output_tokens or 0), extra

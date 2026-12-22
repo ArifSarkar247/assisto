@@ -513,6 +513,7 @@ class _AiChatScreenState extends State<AiChatScreen>
 
     _api.chatExtra = _turnExtra();
     var gotToken = false;
+    var gotDone = false;
     Object? streamErr;
     final completer = Completer<bool>(); // true = finished via stream
     try {
@@ -524,6 +525,7 @@ class _AiChatScreenState extends State<AiChatScreen>
             setState(() => assistant.text += (ev['chunk'] ?? '').toString());
             _toBottom();
           } else if (ev['kind'] == 'done') {
+            gotDone = true;
             final cards =
                 ((ev['cards'] ?? []) as List).cast<Map<String, dynamic>>();
             final doneText = (ev['text'] ?? '').toString();
@@ -570,6 +572,16 @@ class _AiChatScreenState extends State<AiChatScreen>
         // Stream never produced anything usable — fall back to /send (the
         // same client id: if the stream DID reach the server, /send replays
         // that answer instead of answering + charging twice).
+        await _nonStreamSend(sessionId, text, mine);
+        return;
+      }
+      if (!gotDone && assistant.streaming) {
+        // aichat-reliab: the stream broke after the first sentences (network
+        // drop, server restart) — the preview is NOT the whole answer and
+        // carries no Continue / credits line. Ask /send with the same client
+        // id: it replays the saved answer (charged once), waits for one
+        // still being written, or answers a turn the server dropped.
+        _msgs.remove(assistant);
         await _nonStreamSend(sessionId, text, mine);
         return;
       }
@@ -849,7 +861,13 @@ class _AiChatScreenState extends State<AiChatScreen>
     setState(() => _msgs.add(assistantNew));
     _toBottom();
     try {
-      _api.chatExtra = _turnExtra(); // gap-aichat: keep the picked level
+      _api.chatExtra = {
+        ..._turnExtra(), // gap-aichat: keep the picked level
+        // aichat-reliab: the answer on the screen — when the server already
+        // replaced it (its reply never arrived), a tap again gets that new
+        // answer back instead of paying for another one
+        if (assistant.id != null) 'replaces': assistant.id,
+      };
       final r = await _api.chatRegenerate(_active!.id, edit: edit);
       if (!mounted) return;
       final cards = ((r['cards'] ?? []) as List).cast<Map<String, dynamic>>();

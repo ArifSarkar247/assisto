@@ -580,19 +580,52 @@ def last_answer(session):
     return None
 
 
+_LETTER = re.compile(r"[A-Za-z\u0980-\u09ff]")
+_NEUTRAL_WORDS = {"ok", "okay", "okk", "okey", "k", "kk", "hm", "hmm", "hmmm", "hmmmm",
+                  "oh", "ohh", "ah", "aha", "wow", "lol", "ha", "haha", "hahaha"}
+
+
+def neutral_text(text):
+    """aichat-reliab: a message with no language of its own ("ok", "??",
+    "👍", "hmm", "500") — its reply follows the conversation, not the app."""
+    t = str(text or "").strip()
+    if not t or len(t) > 24:
+        return False
+    if not _LETTER.search(t):
+        return True
+    if re.search(r"[\u0980-\u09ff]", t):
+        return False
+    words = re.findall(r"[A-Za-z]+", t.lower())
+    return bool(words) and all(w in _NEUTRAL_WORDS for w in words)
+
+
 def follow_lang_source(text, history, follow):
     """gap-aichat (e2e run 44056647414): a Continue / More detail tap sends
     the BUTTON label ("Continue" in an English app), so the rest of a Bangla
     answer came back in English. Such a turn answers in the language of the
-    user's last real question in this chat."""
-    if follow not in ("continue", "more"):
+    user's last real question in this chat. aichat-reliab: so does a message
+    with no language of its own ("ok", "??") — before, "ok" after a Bangla
+    chat was answered in English."""
+    neutral = neutral_text(text)
+    if follow not in ("continue", "more") and not neutral:
         return text
     for h in reversed(history or []):
         c = str(h.get("content") or "") if h.get("role") == "user" else ""
-        if c and not c.startswith("[Summary") and not (
+        if c and not c.startswith("[Summary") and not neutral_text(c) and not (
                 len(c) < 80 and _INCOMPLETE.search(c)):
             return c
     return text
+
+
+def reply_lang_for(text, history, follow, app_lang):
+    """'bn' | 'en' for this turn's reply: the user's latest message; a
+    Continue / More tap or a message with no language of its own follows the
+    last real question; nothing at all to go on -> the app's language."""
+    from . import ai_prompt as AP
+    src = follow_lang_source(text, history, follow)
+    if neutral_text(src):
+        return app_lang if app_lang in ("bn", "en") else "bn"
+    return AP.reply_lang(src, app_lang)
 
 
 def free_chain(session):
@@ -706,7 +739,7 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
     from .agentcore import crisis_guard as CG
     from . import ai_prompt as AP
     lang_src = follow_lang_source(text, history, follow)
-    lang = AP.reply_lang(lang_src, lang)   # ailang
+    lang = reply_lang_for(text, history, follow, lang)   # ailang + aichat-reliab
     romanized = AP.is_romanized_bn(lang_src)     # aichat-nine
     crisis = CG.detect(text)
     if crisis["crisis"]:
@@ -733,6 +766,7 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
     ctx = brain.answer(user, text, lang)
 
     unavailable = ""
+    meta_out = {}
     if ai.available():
         try:
             requested_tier = "cheap"
@@ -940,6 +974,13 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
                     else credits_out.need_for_tier(user, requested_tier))
             # kill-switch / budget / user-limit / guard-over / every provider
             # failed -> degrade to the free, honest Brain answer below.
+        except Exception:  # noqa: BLE001
+            # aichat-reliab: a bug AFTER the answer was charged (a guard, the
+            # consult line, the actions) answered 500 and KEPT the credits.
+            # Now: every credit back, then the honest free answer below.
+            log.exception("chat: answer post-processing failed")
+            _refund_turn(user, meta_out, "chat:internal_error")
+            unavailable = "queued"
 
     # ---- no-key (or degraded) Brain answer: real, free, never charged ----
     meta = {
@@ -1006,6 +1047,29 @@ def _gate(request, session, text, lang):
             resp["Retry-After"] = str(wait)
             return resp, cid, None
     return None, cid, None
+
+
+def _server_error(lang):
+    """aichat-reliab: an honest 503 the app names as our server's fault; the
+    user's text stays in its bubble with "Send again"."""
+    return Response({"ok": False, "code": "server_error", "reason": "server_error",
+                     "detail": pick(lang, "Assisto-র সার্ভারে সমস্যা হয়েছে — কোনো ক্রেডিট কাটা হয়নি। "
+                                          "আবার পাঠান।",
+                                    "Assisto's server had a problem — no credits were used. "
+                                    "Please send again.")},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+
+def _drop_turn(user_msg):
+    """aichat-reliab: a turn that got no answer is removed, so a retry with
+    the same client id answers it (before: 409 "still being answered" for
+    ever)."""
+    try:
+        if user_msg is not None and user_msg.pk and not user_msg.session.messages.filter(
+                role="assistant", id__gt=user_msg.id).exists():
+            user_msg.delete()
+    except Exception:  # noqa: BLE001
+        log.exception("chat: could not drop a failed turn")
 
 
 def _send_payload(asst, replayed=False):
@@ -1263,6 +1327,10 @@ class ChatSendView(APIView):
         except credits_out.CreditsOut as e:
             user_msg.delete()        # nothing saved; the title is not saved either
             return credits_out.response(u, lang, e.need)
+        except Exception:  # noqa: BLE001 — aichat-reliab: never a stuck turn
+            log.exception("chat send: producer failed")
+            _drop_turn(user_msg)
+            return _server_error(lang)
         asst = ChatMessage.objects.create(session=s, role="assistant",
                                            text=reply, meta=meta)
         s.save()  # bump updated_at
@@ -1354,6 +1422,10 @@ class ChatStreamView(APIView):
             # credout: a plain 402 JSON (not an SSE stream) — nothing saved.
             user_msg.delete()
             return credits_out.response(u, lang, e.need)
+        except Exception:  # noqa: BLE001 — aichat-reliab: never a stuck turn
+            log.exception("chat stream: producer failed")
+            _drop_turn(user_msg)
+            return _server_error(lang)
         asst = ChatMessage.objects.create(session=s, role="assistant",
                                            text=reply, meta=meta)
         s.save()
@@ -1389,6 +1461,7 @@ class ChatStreamView(APIView):
                 sink.finish(("credout", e))
             except Exception as e:  # noqa: BLE001 — reported on the request thread
                 log.exception("chat live stream: producer failed")
+                _drop_turn(user_msg)         # aichat-reliab: the retry answers it
                 sink.finish(("error", e))
         th = LS.run_worker(produce)
         first = None
@@ -1406,7 +1479,9 @@ class ChatStreamView(APIView):
                 user_msg.delete()            # credout: plain 402 JSON, nothing saved
                 return credits_out.response(u, lang, first[1].need)
             if first[0] == "error":
-                raise first[1]
+                # aichat-reliab: an honest 503 (was a bare 500); a producer
+                # still running keeps its turn (the retry replays it)
+                return _server_error(lang)
             _k, reply, asst, cards, meta = first
             return _sse(reply, asst, cards, meta)
 
@@ -1483,6 +1558,16 @@ class ChatRegenerateView(APIView):
             return Response(
                 {"detail": pick(lang, "আগে একটি বার্তা পাঠান।", "Send a message first.")},
                 status=status.HTTP_400_BAD_REQUEST)
+        # aichat-reliab: `replaces` = the answer the app shows. When the
+        # server already replaced THAT answer (the app never got the new one:
+        # network drop / app closed) a repeated tap gets the new answer back,
+        # not a second paid one.
+        replaces = str(request.data.get("replaces") or "").strip()
+        edit_in = request.data.get("edit")
+        if replaces and (edit_in is None or (edit_in or "").strip() == last_user.text):
+            cur = s.messages.filter(role="assistant", id__gt=last_user.id).order_by("id").first()
+            if cur is not None and str((cur.meta or {}).get("regen_of") or "") == replaces:
+                return Response(_send_payload(cur, replayed=True))
         # aibar: regenerate is an AI call too — the same burst limit (counted
         # on stored turns, so a regenerate loop is bounded by the hour cap of
         # the chat's turns plus this check on recent AI answers).
@@ -1530,6 +1615,14 @@ class ChatRegenerateView(APIView):
                 last_user.text = old_text
                 last_user.save(update_fields=["text"])
             return credits_out.response(u, lang, e.need)
+        except Exception:  # noqa: BLE001 — aichat-reliab: honest, old answer kept
+            log.exception("chat regenerate: producer failed")
+            if last_user.text != old_text:
+                last_user.text = old_text
+                last_user.save(update_fields=["text"])
+            return _server_error(lang)
+        if old_asst is not None:
+            meta = dict(meta, regen_of=old_asst.id)
 
         # drop every message AFTER the last user turn (the old assistant reply,
         # and anything stray) so the transcript stays clean.
