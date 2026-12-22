@@ -241,7 +241,7 @@ def expected():
     if "aichat" in os.environ.get("REALITY_ONLY", "") and "e2e" not in os.environ.get(
             "REALITY_ONLY", "").split("+"):
         # aichat-nine: the AI chat proof flows alone (e2e.yml group=start+aichat)
-        pat = r"realityFlow\(\s*'(e2e2[^']*)',\s*'[^']*',\s*'([^']*)'"
+        pat = r"realityFlow\(\s*'((?:e2e2|e2e7)[^']*)',\s*'[^']*',\s*'([^']*)'"
         files = files[:1]
     out = []
     for f in files:

@@ -580,34 +580,7 @@ void registerE2eProofFlows() {
     });
   }, timeout: const Duration(minutes: 8));
 
-  // ------------------------------------------------------------ 7 khata
-  realityFlow('e2e7_khata_expense_confirm', 'E2E proof',
-      'Money/khata: "চায়ে ৫০ টাকা খরচ লিখে রাখো" -> confirm card -> Yes -> expense on the server', (f) async {
-    await f.home();
-    final api = _apiA(f);
-    final before = (await f.net(() => api.listItems('transactions'))).length;
-    await f.step('ask in chat -> confirm card shows ৳50', () async {
-      await f.openHomeChat();
-      await _askHome(f, 'চায়ে ৫০ টাকা খরচ লিখে রাখো');
-      final yes = find.byKey(const Key('ai-confirm-yes'));
-      await f.waitFor(yes, seconds: 40, what: 'confirm card');
-      await f.shot('confirm-card');
-    });
-    await f.step('nothing is saved before Yes', () async {
-      final n = (await f.net(() => api.listItems('transactions'))).length;
-      if (n != before) throw TestFailure('an entry was written before the user said Yes');
-    });
-    await f.step('Yes -> one ৳50 expense (category চা) on the server', () async {
-      await f.tap(find.byKey(const Key('ai-confirm-yes')).last, settleSeconds: 3);
-      await f.waitFor(find.byKey(const Key('ai-confirm-done')), seconds: 20, what: 'saved line');
-      await f.shot('saved');
-      await f.eventually('expense on the server', () async {
-        final rows = await api.listItems('transactions');
-        return rows.any((r) => '${r['kind']}' == 'expense' &&
-            double.tryParse('${r['amount']}') == 50 && '${r['category']}'.contains('চা'));
-      });
-    });
-  }, timeout: const Duration(minutes: 4));
+  registerKhataExpenseFlow(); // aichat-reliab: also with start+aichat
 
   // ------------------------------------------------------------ 8 Care Call
   realityFlow('e2e8_care_call', 'E2E proof',
@@ -808,7 +781,7 @@ void registerAichatProofFlows() {
   // -> Bangla), and a failed turn costs nothing (text: every provider down;
   // photo: the vision provider down -> refund + honest line).
   realityFlow('e2e2l_ai_lang_free', 'E2E proof',
-      'Assisto AI: English question quoting Bangla -> English; "sylhet e ghurar jaiga" -> Bangla; provider down -> honest line, 0 credits; failed photo -> refunded',
+      'Assisto AI: English question quoting Bangla -> English; "sylhet e ghurar jaiga" -> Bangla; "ok" stays Bangla; provider down -> honest line, 0 credits; failed photo -> refunded',
       (f) async {
     await f.home();
     final api = _apiA(f);
@@ -845,6 +818,17 @@ void registerAichatProofFlows() {
       await f.waitFor(_sees('আপনার প্রশ্নটা পেয়েছি'), seconds: 40, what: 'Bangla answer');
       await f.shot('romanized-bn');
     });
+    // aichat-reliab: a reply with no language of its own ("ok") follows the
+    // conversation (before: "ok" was answered in English even in Bangla)
+    await f.step('"ok" after the Bangla turn -> still a Bangla answer', () async {
+      await f.enter('ok', label: f.t.aichatInputHint);
+      await f.tapTooltip(f.t.aichatSend, settleSeconds: 6);
+      await f.eventually('the "ok" turn answered', () async {
+        final ai = await _outbox(api, kind: 'ai', since: since);
+        return ai.any((r) => '${r['q']}'.trim() == 'ok');
+      }, seconds: 40);
+      await f.shot('ok-stays-bn');
+    });
     await f.step('every provider down -> honest answer, nothing charged', () async {
       final before = await _cvBalance(f, api);
       await f.enter('CI-DOWN budget plan dao', label: f.t.aichatInputHint);
@@ -874,6 +858,8 @@ void registerAichatProofFlows() {
       }
       final rb = ai.where((r) => '${r['q']}'.contains('ghurar')).toList();
       if (rb.isEmpty || rb.last['bn_a'] != true) throw TestFailure('romanized turn not Bangla: $rb');
+      final okRows = ai.where((r) => '${r['q']}'.trim() == 'ok').toList();
+      if (okRows.isEmpty || okRows.last['bn_a'] != true) throw TestFailure('"ok" turn not Bangla: $okRows');
       if (!ai.any((r) => r['failed'] == true)) throw TestFailure('the provider-down turn never ran: $ai');
     });
   }, timeout: const Duration(minutes: 6));
@@ -964,6 +950,40 @@ void registerAichatProofFlows() {
       if (row.last['roman'] != true) throw TestFailure('no Bangla task for romanized Bangla: ${row.last}');
       if (row.last['bn_a'] != true) throw TestFailure('answer not in Bengali script: ${row.last}');
       if (row.last['stream'] != true) throw TestFailure('the chat did not stream: ${row.last}');
+    });
+  }, timeout: const Duration(minutes: 4));
+}
+
+/// aichat-reliab: flow 7 (chat expense -> confirm card -> Yes -> saved) is
+/// an AI chat flow too: it runs inside the e2e group and with the AI chat
+/// proof flows alone (e2e.yml group=start+aichat).
+void registerKhataExpenseFlow() {
+  // ------------------------------------------------------------ 7 khata
+  realityFlow('e2e7_khata_expense_confirm', 'E2E proof',
+      'Money/khata: "চায়ে ৫০ টাকা খরচ লিখে রাখো" -> confirm card -> Yes -> expense on the server', (f) async {
+    await f.home();
+    final api = _apiA(f);
+    final before = (await f.net(() => api.listItems('transactions'))).length;
+    await f.step('ask in chat -> confirm card shows ৳50', () async {
+      await f.openHomeChat();
+      await _askHome(f, 'চায়ে ৫০ টাকা খরচ লিখে রাখো');
+      final yes = find.byKey(const Key('ai-confirm-yes'));
+      await f.waitFor(yes, seconds: 40, what: 'confirm card');
+      await f.shot('confirm-card');
+    });
+    await f.step('nothing is saved before Yes', () async {
+      final n = (await f.net(() => api.listItems('transactions'))).length;
+      if (n != before) throw TestFailure('an entry was written before the user said Yes');
+    });
+    await f.step('Yes -> one ৳50 expense (category চা) on the server', () async {
+      await f.tap(find.byKey(const Key('ai-confirm-yes')).last, settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('ai-confirm-done')), seconds: 20, what: 'saved line');
+      await f.shot('saved');
+      await f.eventually('expense on the server', () async {
+        final rows = await api.listItems('transactions');
+        return rows.any((r) => '${r['kind']}' == 'expense' &&
+            double.tryParse('${r['amount']}') == 50 && '${r['category']}'.contains('চা'));
+      });
     });
   }, timeout: const Duration(minutes: 4));
 }
