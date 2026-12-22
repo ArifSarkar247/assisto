@@ -737,7 +737,9 @@ class DahuaSession implements DirectSession {
     var count = 0;
     if (t.status != 200) {
       final c = await _n.get('/cgi-bin/devVideoInput.cgi?action=getCollect');
-      if (c.status == 200) count = int.tryParse(parseKv(c.text)['result'] ?? '') ?? 0;
+      // a device reply (ASCII key=value), not a typed number field
+      final kv = c.status == 200 ? parseKv(c.text) : const <String, String>{};
+      count = int.tryParse(kv['result'] ?? '') ?? 0;
     }
     final list = parseDahuaChannels(t.status == 200 ? t.text : '', encode: enc, fallbackCount: count);
     if (list.isEmpty) {
