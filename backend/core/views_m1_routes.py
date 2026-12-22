@@ -728,24 +728,13 @@ class NotifReminderDoneView(APIView):
             r = Reminder.objects.filter(user=u, pk=int(rest)).first()
             if r is None:
                 return _nf()
-            if r.recurrence and r.recurrence != "none" and r.due_at:
-                step = {"daily": timedelta(days=1), "weekly": timedelta(days=7)}
-                if r.recurrence in step:
-                    r.due_at = r.due_at + step[r.recurrence]
-                elif r.recurrence == "monthly":
-                    from .logic.subscriptions import advance_due
-                    nd = advance_due(r.due_at.date(), "monthly")
-                    r.due_at = r.due_at.replace(year=nd.year, month=nd.month,
-                                                day=nd.day)
-                elif r.recurrence == "yearly":
-                    try:
-                        r.due_at = r.due_at.replace(year=r.due_at.year + 1)
-                    except ValueError:
-                        r.due_at = r.due_at + timedelta(days=365)
-                r.save(update_fields=["due_at", "updated_at"])
-                return Response({"ok": True, "id": item_id, "next": r.due_at.isoformat()})
-            r.done = True
-            r.save(update_fields=["done", "updated_at"])
+            # remreliab: same rule as the app's Done button — a repeating
+            # reminder (simple enum OR rich rule) moves to its next ring after
+            # now in the phone's clock; only a one-off finishes.
+            from . import remreliab
+            nxt = remreliab.done(r)
+            if nxt is not None:
+                return Response({"ok": True, "id": item_id, "next": nxt.isoformat()})
             return Response({"ok": True, "id": item_id})
         if kind == "todo" and rest.isdigit():
             n = Todo.objects.filter(user=u, pk=int(rest)).update(done=True)

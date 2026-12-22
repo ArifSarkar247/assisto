@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Comma list of cases (message,reminder,sos,family; opt-in: carecall); empty = the four default cases"
+        description: "Comma list of cases (message,reminder,sos,family; opt-in: carecall,remsnooze); empty = the four default cases"
         required: false
         default: ""
   push:

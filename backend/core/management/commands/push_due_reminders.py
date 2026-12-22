@@ -23,7 +23,7 @@ their own devices) + ids. Run every minute from cron, e.g.:
 import fcntl
 import json
 import os
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from zoneinfo import ZoneInfo
 
@@ -38,6 +38,15 @@ from core.models import Reminder
 DEFAULT_STATE_FILE = "/home/ubuntu/.assisto_push_reminders.json"
 KEEP_DAYS = 2
 MAX_LEAD_MIN = 60 * 24 * 7          # remind_before_min is clamped to a week
+# remreliab: a fire whose send failed on every device (FCM 5xx / 429 /
+# circuit open) is retried on the next runs (one per minute, inside the
+# window) at most this many times in all. A user with no device is never
+# retried (nothing to retry).
+MAX_TRIES = 3
+TRIES_KEY = "_tries"
+# remreliab: a snoozed RECURRING reminder keeps its series; the one snoozed
+# ring lives here (PaCollectionItem, no migration): {rid, until (iso)}.
+SNOOZE_COLLECTION = "rem_snooze"
 
 
 def _state_path():
@@ -61,17 +70,47 @@ def _rule(r):
     return None
 
 
-def _fire_at(r, now=None, window_min=5):
+def phone_tz(user):
+    """remreliab: the wall clock the user's PHONE rings by (the phone's own
+    alarms compute repeats in phone-local time). The zone the app reports
+    (family brain ping, every app open), else Asia/Dhaka."""
+    try:
+        from core import family_brain
+        return family_brain.tz_from_state(family_brain.state_of(user))
+    except Exception:  # noqa: BLE001
+        return ZoneInfo(settings.TIME_ZONE or "Asia/Dhaka")
+
+
+def _tz_map(user_ids):
+    """{user_id: tz} for many users in ONE query (cron runs every minute)."""
+    from core import family_brain
+    from core.models import PaCollectionItem
+    out = {}
+    rows = (PaCollectionItem.objects
+            .filter(collection=family_brain.COLLECTION, user_id__in=user_ids)
+            .order_by("id").values_list("user_id", "data"))
+    for uid, data in rows:
+        if uid not in out:
+            try:
+                out[uid] = family_brain.tz_from_state(dict(data or {}))
+            except Exception:  # noqa: BLE001
+                pass
+    return out
+
+
+def _fire_at(r, now=None, window_min=5, tz=None):
     """The fire instant to push for. One-off: due_at - lead. Recurring
     (remmeter): the occurrence whose (occurrence - lead) falls in the
-    window; occurrences are computed in Dhaka wall-clock time like the app.
+    window; occurrences are computed in the PHONE's wall-clock time like
+    the app (remreliab; Dhaka unless the phone reported another zone).
     None when nothing is due."""
     if _rule(r) is None:
         return r.due_at - _lead(r)
     if now is None:
         return None
     from core.logic import reminders_engine
-    tz = ZoneInfo(settings.TIME_ZONE or "Asia/Dhaka")
+    if tz is None:
+        tz = phone_tz(r.user)
     anchor = r.due_at.astimezone(tz).replace(tzinfo=None)
     start = (now - timedelta(minutes=window_min) + _lead(r)).astimezone(tz)
     try:
@@ -97,18 +136,61 @@ def due_reminders(now, window_min=5):
     out = [(r, _fire_at(r)) for r in qs if _rule(r) is None]
     # remmeter: recurring reminders fire every occurrence, not only once at
     # the original due_at (their anchor stays in the past until acknowledged)
-    rec = (Reminder.objects.filter(done=False, date_only=False,
-                                   due_at__isnull=False, due_at__lte=now
-                                   + timedelta(minutes=MAX_LEAD_MIN))
-           .exclude(Q(recurrence="none") & Q(recurrence_rule={}))
-           .select_related("user"))
+    rec = list(Reminder.objects.filter(done=False, date_only=False,
+                                       due_at__isnull=False, due_at__lte=now
+                                       + timedelta(minutes=MAX_LEAD_MIN))
+               .exclude(Q(recurrence="none") & Q(recurrence_rule={}))
+               .select_related("user"))
+    tzs = _tz_map({r.user_id for r in rec}) if rec else {}
+    dhaka = ZoneInfo(settings.TIME_ZONE or "Asia/Dhaka")
     for r in rec:
         if _rule(r) is None:
             continue
-        f = _fire_at(r, now, window_min)
+        f = _fire_at(r, now, window_min, tz=tzs.get(r.user_id, dhaka))
         if f is not None:
             out.append((r, f))
+    out += snoozed_due(now, window_min)
     return [(r, f) for r, f in out if f is not None and start < f <= now]
+
+
+def snoozed_due(now, window_min=5):
+    """remreliab: the one snoozed ring of a recurring reminder (its series
+    is untouched). [(reminder, until)] for snoozes inside the window."""
+    from core.models import PaCollectionItem
+    start = now - timedelta(minutes=window_min)
+    out = []
+    try:
+        rows = list(PaCollectionItem.objects.filter(collection=SNOOZE_COLLECTION)
+                    .values_list("id", "data"))
+    except Exception:  # noqa: BLE001
+        return out
+    want, stale = {}, []
+    for pk, d in rows:
+        d = d or {}
+        try:
+            until = datetime.fromisoformat(str(d.get("until")))
+        except (TypeError, ValueError):
+            stale.append(pk)
+            continue
+        if timezone.is_naive(until):
+            until = timezone.make_aware(until)
+        if until <= now - timedelta(days=KEEP_DAYS):
+            stale.append(pk)
+        elif start < until <= now:
+            want[d.get("rid")] = until
+    if stale:
+        PaCollectionItem.objects.filter(pk__in=stale).delete()
+    if want:
+        for r in (Reminder.objects.filter(pk__in=[k for k in want if k],
+                                          done=False)
+                  .select_related("user")):
+            out.append((r, want[r.pk]))
+    return out
+
+
+def _has_device(user_id):
+    from core.models import Device
+    return Device.objects.filter(user_id=user_id).exclude(push_token="").exists()
 
 
 def marker_key(r, fire_at=None):
@@ -145,10 +227,14 @@ class Command(BaseCommand):
             except ValueError:
                 state = {}
             cutoff = (now - timedelta(days=KEEP_DAYS)).timestamp()
+            tries = state.get(TRIES_KEY)
+            tries = tries if isinstance(tries, dict) else {}
             state = {k: v for k, v in state.items()
                      if isinstance(v, (int, float)) and v >= cutoff}
+            due_keys = set()
             for r, fire in due_reminders(now, opts.get("window") or 5):
                 key = marker_key(r, fire)
+                due_keys.add(key)
                 if key in state:
                     skipped += 1
                     continue
@@ -166,10 +252,20 @@ class Command(BaseCommand):
                     # own (exact) alarm already rang for this fire, ring now
                     # (and cancel the waiting alarm) when the alarm is late.
                     data_only=True)
-                # mark even when 0 devices accepted: no device = nothing to
-                # retry, and a failing send must not re-fire every minute.
-                state[key] = now.timestamp()
+                # remreliab: 0 accepted while the user HAS devices = FCM
+                # failed (5xx / 429 / circuit open): try again next minute,
+                # at most MAX_TRIES times. No device = nothing to retry.
+                t = int(tries.get(key) or 0) + 1
+                if n or t >= MAX_TRIES or not _has_device(r.user_id):
+                    state[key] = now.timestamp()
+                    tries.pop(key, None)
+                else:
+                    tries[key] = t
                 sent += 1 if n else 0
+            # keep retry counts only for fires still inside the window
+            tries = {k: v for k, v in tries.items() if k in due_keys}
+            if tries:
+                state[TRIES_KEY] = tries
             fh.seek(0)
             fh.truncate()
             json.dump(state, fh)
