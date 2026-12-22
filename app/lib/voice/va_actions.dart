@@ -136,7 +136,9 @@ class VaExecutor {
           return await safeJourney(i);
         case VaAction.unknown:
           // wakeword: the AI router first (fixed actions only), then the agent
-          if (context.mounted) {
+          // voice-actions: a negated command / money / "alarm off" never
+          // goes to the router (it can only answer with an action).
+          if (context.mounted && VoiceIntentParser.routerSafe(i.raw)) {
             final routed = await VaRouter.ask(context, i.raw, lang: _lang);
             if (routed != null && routed.action != VaAction.unknown) {
               return await run(routed);

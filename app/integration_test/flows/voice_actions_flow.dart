@@ -25,6 +25,12 @@
 //   va5  rows-16-20: Undo where promised: a voice reminder is on the server,
 //        Undo -> "Undone" and it is gone from the server; offline -> honest
 //        line + Try again -> back online the same words reach the card
+//   va6  voice-actions (22 Dec): wrong-action guards on the real screen —
+//        "don't call karim" / Bangla "don't call" / "karim ke 500 taka dao" /
+//        "my phone is lost" / "turn off the alarm" -> no confirm card, nothing
+//        dialled, no alarm, no expense or reminder saved, the AI router is
+//        never asked (only the agent answers); "cancel reminder" -> the
+//        reminders list, no reminder titled "cancel"
 import 'dart:convert';
 import 'dart:io';
 
@@ -477,6 +483,103 @@ void registerVoiceActionFlows() {
       phone.remove();
     }
   }, timeout: const Duration(minutes: 5));
+}
+
+/// Like [_say], but puts the words straight into the box (run 50980662716:
+/// a Bangla-script phrase typed through the emulator keyboard never reached
+/// the box) and checks they show as the user's turn — exactly what speech-to-
+/// text hands the screen.
+Future<void> _sayExact(RFlow f, String cmd, {bool staysOnScreen = true}) async {
+  final box = find.byType(TextField);
+  if (box.evaluate().isEmpty) {
+    await f.tapTooltip(f.t.vaTypeInstead, settleSeconds: 1);
+  }
+  await f.waitFor(find.byType(TextField), what: 'type box');
+  final field = f.tester.widget<TextField>(find.byType(TextField).last);
+  field.controller!.text = cmd;
+  await f.pumpFor(const Duration(milliseconds: 400));
+  await f.tapTooltip(f.t.vaSend, settleSeconds: 3);
+  if (staysOnScreen) {
+    await f.waitFor(_sees(cmd), seconds: 10, what: 'the words as the user turn');
+  }
+}
+
+/// va6 (voice-actions 22 Dec): what was said must never turn into the wrong
+/// action. Each phrase reaches the Assisto agent only — never a confirm card,
+/// a dial, an alarm, a saved expense / reminder, or the AI action router.
+void registerVoiceGuardFlows() {
+  realityFlow('va6_wrong_action_guards', 'Voice actions proof',
+      'Negated / money / phone-as-thing / alarm-off -> agent only: no card, no dial, no alarm, nothing saved, router never asked',
+      (f) async {
+    await f.home();
+    await _english(f);
+    final phone = _Phone(f.tester)..install();
+    bool saved(HttpHit h) =>
+        h.method == 'POST' &&
+        (h.path.contains('transaction') || h.path.contains('reminder'));
+    try {
+      await _openVoice(f);
+      final phrases = <String, String>{
+        "don't call karim": 'va6-negated-en',
+        '\u0995\u09b0\u09bf\u09ae\u0995\u09c7 \u0995\u09b2 \u09a6\u09bf\u0993 \u09a8\u09be': 'va6-negated-bn',
+        'karim ke call korbo na': 'va6-negated-banglish',
+        'karim ke 500 taka dao': 'va6-money',
+        'bkash e karim ke 500 taka pathao': 'va6-bkash',
+        'my phone is lost': 'va6-phone-thing',
+        'turn off the alarm': 'va6-alarm-off',
+      };
+      for (final e in phrases.entries) {
+        await f.step('"${e.key}" -> the agent answers; no card, nothing done', () async {
+          final mark = f.httpMark;
+          await _sayExact(f, e.key);
+          await f.eventually('the agent was asked', () async =>
+              f.h.recorder.hits.skip(mark).any((h) => h.method == 'POST' && h.path.startsWith('/agent')),
+              seconds: 40);
+          await f.pumpFor(const Duration(seconds: 3));
+          if (_yes.evaluate().isNotEmpty) {
+            await f.shot('${e.value}-CARD');
+            throw TestFailure('a confirm card for "${e.key}"');
+          }
+          final hits = f.h.recorder.hits.skip(mark).toList();
+          // "my phone is lost" may ask the router (it can only say none or a
+          // fixed action, still behind a card); the rest must never reach it
+          if (e.value != 'va6-phone-thing' &&
+              hits.any((h) => h.path.startsWith('/voice/route'))) {
+            throw TestFailure('"${e.key}" was sent to the AI action router');
+          }
+          if (hits.any(saved)) {
+            throw TestFailure('"${e.key}" saved something: ${hits.where(saved).map((h) => h.path).toList()}');
+          }
+          if (phone.dialled.isNotEmpty) throw TestFailure('dialled ${phone.dialled}');
+          if (phone.alarms.isNotEmpty) throw TestFailure('alarm set ${phone.alarms}');
+          await f.shot(e.value);
+        });
+      }
+      await f.step('"cancel reminder" -> no reminder titled "cancel" is created', () async {
+        final mark = f.httpMark;
+        // opens the reminders list straight away (Voice leaves the screen)
+        await _sayExact(f, 'cancel reminder', staysOnScreen: false);
+        await f.pumpFor(const Duration(seconds: 6));
+        final hits = f.h.recorder.hits.skip(mark).toList();
+        if (hits.any(saved)) {
+          throw TestFailure('"cancel reminder" saved something: ${hits.where(saved).map((h) => h.path).toList()}');
+        }
+        if (_yes.evaluate().isNotEmpty) throw TestFailure('a confirm card for "cancel reminder"');
+        await f.shot('va6-cancel-reminder');
+      });
+      await f.step('a plain call still reaches its confirm card (Cancel = nothing)', () async {
+        await f.backToHome();
+        await _openVoice(f);
+        await _say(f, 'call karim');
+        await _card(f);
+        await f.tap(_cancel, settleSeconds: 2);
+        if (phone.dialled.isNotEmpty) throw TestFailure('dialled after Cancel: ${phone.dialled}');
+        await f.shot('va6-plain-call-still-works');
+      });
+    } finally {
+      phone.remove();
+    }
+  }, timeout: const Duration(minutes: 6));
 }
 
 /// English again, on the phone AND the server profile (a later /me refresh
