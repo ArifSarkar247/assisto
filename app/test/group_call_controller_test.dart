@@ -417,6 +417,35 @@ void main() {
       await net.close();
     });
 
+    test('a slow (older) snapshot never closes a leg a newer one opened',
+        () async {
+      // calls2emu 50930311623: "A leg+12 … leg-12 … leg+12" — an older
+      // snapshot applied after the invite reply closed the fresh leg.
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final gate = hub.snapGate[1] = Completer<void>();
+      unawaited(a.refresh()); // served now (no leg with 3 yet), delivered late
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start(); // joins -> leg A-C
+      await settle();
+      await a.invite([5]); // its reply (newer) opens A-C
+      await settle();
+      final ac = a.legIds.firstWhere((l) => a.legPeer(l) == 3);
+      gate.complete();
+      await settle();
+      expect(a.log, isNot(contains('leg-$ac')), reason: a.log.join('\n'));
+      expect(a.log.any((l) => l.startsWith('stale snapshot')), isTrue);
+      expect(a.legConnected(ac), isTrue);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
     test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
         '"failed")', () async {
       final (hub, a, b, c) = await threeInCall();

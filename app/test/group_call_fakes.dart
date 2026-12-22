@@ -39,6 +39,8 @@ class Hub {
   /// to them waits in the server queue until [goOnline].
   final Set<int> offline = {};
   final Map<int, List<Map<String, dynamic>>> held = {};
+  /// gcall-net: hold this phone's NEXT snapshot reply (served, not delivered)
+  final Map<int, Completer<void>> snapGate = {};
 
   void goOnline(int uid) {
     offline.remove(uid);
@@ -350,7 +352,12 @@ class FakeGroupSignaling implements GroupSignaling, GroupNetworkHints {
   void networkChanged(String kind) => netHints.add(kind);
 
   @override
-  Future<Map<String, dynamic>> snapshot(int roomId) async => hub.snap(uid);
+  Future<Map<String, dynamic>> snapshot(int roomId) async {
+    final s = hub.snap(uid); // the server's state when the request is served
+    final g = hub.snapGate.remove(uid); // gcall-net: a slow reply
+    if (g != null) await g.future;
+    return s;
+  }
 
   @override
   Future<Map<String, dynamic>> join(int roomId, {int? callId}) async =>

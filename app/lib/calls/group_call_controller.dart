@@ -364,6 +364,34 @@ class GroupCallController extends ChangeNotifier {
   Future<void> _chain = Future<void>.value();
   bool _refreshing = false;
   bool _refreshAgain = false;
+
+  // gcall-net (calls2emu 50930311623): snapshots come from refresh(), the
+  // invite reply, the repair join and start() — before, a snapshot fetched
+  // EARLIER but applied LATER (its _apply interleaved with another) closed a
+  // leg that a newer snapshot had just opened ("leg+12 … leg-12 … leg+12":
+  // ~15 s more setup, a re-made peer right after "all connected"). Every
+  // snapshot now takes a ticket when it is REQUESTED; applies run one at a
+  // time, and one older than the last applied is dropped.
+  int _snapTicket = 0;
+  int _appliedTicket = 0;
+  Future<void> _applyChain = Future<void>.value();
+
+  int _ticket() => ++_snapTicket;
+
+  Future<void> _applyFresh(int ticket, Map<String, dynamic> s) {
+    final next = _applyChain.then((_) async {
+      if (ticket < _appliedTicket) {
+        log.add('stale snapshot $ticket<$_appliedTicket');
+        return;
+      }
+      _appliedTicket = ticket;
+      await _apply(s);
+    }).catchError((Object e) {
+      callLog('group_call#21', e);
+    });
+    _applyChain = next;
+    return next;
+  }
   DateTime? _lastRepair;
   bool _disposed = false;
 
@@ -438,6 +466,7 @@ class GroupCallController extends ChangeNotifier {
       });
     });
     var snap = initial;
+    var startTicket = _ticket();
     final firstKind = '${initial?['kind'] ?? (video ? 'video' : 'voice')}';
     kind = firstKind;
     video = firstKind == 'video';
@@ -460,6 +489,7 @@ class GroupCallController extends ChangeNotifier {
     _linkSub = media.linkStates.listen(_onLink);
     try {
       if (snap == null || adoptCallId != null || answerCallId != null) {
+        startTicket = _ticket();
         snap = await signaling.join(roomId, callId: answerCallId);
       }
     } catch (e) {
@@ -488,7 +518,7 @@ class GroupCallController extends ChangeNotifier {
       unawaited(signaling.media(roomId, camera: cameraOn).catchError((_) {}));
     }
     phase = GroupCallPhase.live;
-    await _apply(snap);
+    await _applyFresh(startTicket, snap);
     _poll = Timer.periodic(pollEvery, (_) => unawaited(refresh()));
     _statsTimer = Timer.periodic(statsEvery, (_) => unawaited(_sampleStats()));
     _notify();
@@ -521,8 +551,9 @@ class GroupCallController extends ChangeNotifier {
     }
     _refreshing = true;
     try {
+      final t = _ticket();
       final s = await signaling.snapshot(roomId);
-      await _apply(s);
+      await _applyFresh(t, s);
     } catch (e) {
       callLog('group_call#4', e);
       if (_codeOf(e) == 'not_found') {
@@ -637,7 +668,11 @@ class GroupCallController extends ChangeNotifier {
     if (need && (last == null || t.difference(last) >= repairAfter)) {
       _lastRepair = t;
       log.add('repair');
-      unawaited(signaling.join(roomId).then(_apply).catchError((Object e) {
+      final tk = _ticket();
+      unawaited(signaling
+          .join(roomId)
+          .then((s) => _applyFresh(tk, s))
+          .catchError((Object e) {
         callLog('group_call#5', e);
       }));
     }
@@ -1078,8 +1113,9 @@ class GroupCallController extends ChangeNotifier {
   /// Ring more people. Returns the server's per-person results
   /// ({user_id, ok, code}); the room is refreshed from the reply.
   Future<List<Map<String, dynamic>>> invite(List<int> userIds) async {
+    final tk = _ticket();
     final body = await signaling.invite(roomId, userIds);
-    await _apply(body);
+    await _applyFresh(tk, body);
     return ((body['results'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => m.cast<String, dynamic>())
