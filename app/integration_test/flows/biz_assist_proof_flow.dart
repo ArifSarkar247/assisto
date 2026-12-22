@@ -178,17 +178,22 @@ void registerBizAssistProofFlows() {
     });
     await f.step('owner: অনুমোদন shows the held draft with the reason', () async {
       await f.pushScreen(const ApprovalsScreen(), settleSeconds: 4);
-      await f.waitFor(_sees('ছাড়'), seconds: 20, what: 'the held draft with "ছাড়"');
+      // the fake's draft ends "আজ ৫% ছাড় পাবেন!" — match on "%" + "(CI)" (one
+      // Bangla letter can be written two ways in Unicode; "%" cannot)
+      await f.waitFor(find.byWidgetPredicate((w) {
+        final s = w is EditableText ? w.controller.text : (w is Text ? (w.data ?? '') : '');
+        return s.contains('%') && s.contains('CI');
+      }), seconds: 20, what: 'the held draft with the invented "%" offer');
       await f.shot('ba1-approvals-held-offer');
       final ap = await f.net(() => api.getJson('/bizagent/approvals'));
       final row = ((ap['approvals'] as List).cast<Map>())
-          .firstWhere((m) => '${m['text']}'.contains('ছাড়'));
+          .firstWhere((m) => '${m['text']}'.contains('%'));
       final probs = '${row['problems']}';
       if (!probs.contains('offer_claim')) throw TestFailure('no offer_claim problem: $probs');
       await f.tap(find.text(_bn.baReject).first, settleSeconds: 3);
       await f.eventually('rejected on the server', () async {
         final a = await api.getJson('/bizagent/approvals');
-        return !((a['approvals'] as List).cast<Map>()).any((m) => '${m['text']}'.contains('ছাড়'));
+        return !((a['approvals'] as List).cast<Map>()).any((m) => '${m['text']}'.contains('%'));
       });
     });
     await f.step('nothing charged for the held draft', () async {
