@@ -6406,6 +6406,7 @@
   "faShared": "Family (shared with members)",
   "faPrivate": "Private (only you)",
   "faPaidBy": "Paid by %s",
+  "faFormerMember": "Former member",
   "faSplitDrift": "Split does not reconcile — shares must sum to the total.",
   "faSettleEmpty": "All settled up",
   "faSettleEmptySub": "Nobody owes anyone right now.",

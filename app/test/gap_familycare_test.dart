@@ -402,7 +402,11 @@ void main() {
       await t.tap(find.byKey(const ValueKey('fa-amount-save')));
       await t.pumpAndSettle();
       expect(api.posts, contains('/family/accounting/goals/5/contribute'));
-      expect(api.bodies.last, {'member': 'u3', 'amount_poisha': 50000});
+      // famledger: plus the write's own id, so a resend never doubles the gift
+      final gift = Map<String, dynamic>.from(api.bodies.last);
+      expect(gift['client_ref'], isA<String>());
+      gift.remove('client_ref');
+      expect(gift, {'member': 'u3', 'amount_poisha': 50000});
     });
 
     testWidgets('after an action the ledger reloads IN PLACE (stays on the same tab)', (t) async {

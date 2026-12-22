@@ -235,6 +235,21 @@ class Harness {
     return c;
   }
 
+  /// famledger: an API client signed in as ANY seeded phone (e.g. D, who is
+  /// in nobody's family) on its own harness device id.
+  Future<ApiClient> backendAs(String phone, String deviceId) async {
+    final c = ApiClient();
+    final appDevice = AppConfig.deviceId;
+    AppConfig.deviceId = deviceId;
+    try {
+      c.token = (await c.login(identifier: phone, password: Seed.password)).token;
+    } finally {
+      AppConfig.deviceId = appDevice;
+    }
+    c.lang = 'en';
+    return c;
+  }
+
   // ------------------------------------------------------------- app boot
   AppState? app;
 

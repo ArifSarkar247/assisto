@@ -1356,7 +1356,146 @@ final mocks = <Mock>[
   const Mock('07_job_apply_cv', jobApplyCv),
   const Mock('08_prochar_offer_code', procharOffer),
   const Mock('08_market_seller_verify', marketVerify),
+  const Mock('19_family_ledger_history', famLedgerHistory),
+  const Mock('19_family_ledger_card_added_by', famLedgerCardAddedBy),
 ];
+
+// ---------------------------------------------------------- 19 family ledger
+
+/// famledger (P1 #13): the shared family ledger's history — who added,
+/// removed or settled what, when. Opens from a "History" icon on the ledger
+/// header (next to refresh). Server side is built: GET
+/// /family/accounting/history?family=<id>.
+Widget famLedgerHistory(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget item(IconData icon, Color color, String who, String what, String when,
+          {bool struck = false}) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm + 2),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _bubble(c, icon, color: color, size: 36),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(who,
+                  style: Theme.of(c).textTheme.bodyLarge
+                      ?.copyWith(color: t.text, fontWeight: FontWeight.w600)),
+              Text(what,
+                  style: Theme.of(c).textTheme.bodyMedium?.copyWith(
+                      color: t.muted,
+                      decoration: struck ? TextDecoration.lineThrough : null)),
+              _body(c, when, muted: true, small: true),
+            ]),
+          ),
+        ]),
+      );
+  return _page(c, bn,
+      title: s(bn, 'হিসাবের ইতিহাস', 'Ledger history'),
+      children: [
+        _note(c, Icons.groups_rounded,
+            s(bn, 'রহমান পরিবার — সবাই একই তালিকা দেখেন। কেউ কিছু মুছলেও এখানে লেখা থাকে।',
+                'Rahman family — everyone sees this same list. Even a removed entry stays here.')),
+        DsSectionHeader(s(bn, 'আজ', 'Today')),
+        _group(c, [
+          item(Icons.delete_outline_rounded, Brand.warnInk(c), s(bn, 'আম্মু মুছেছেন', 'Ammu removed'),
+              s(bn, 'বাজার ৳৯০০.০০ (লিখেছিলেন রাফি)', 'Bazar ৳900.00 (written by Rafi)'),
+              s(bn, 'রাত ৯:১২', '9:12 PM'), struck: true),
+          item(Icons.handshake_rounded, t.primary, s(bn, 'রাফি', 'Rafi'),
+              s(bn, 'আম্মুকে ফেরত দিলেন ৳৪৫০.০০', 'Paid Ammu back ৳450.00'),
+              s(bn, 'বিকেল ৪:০৫', '4:05 PM')),
+          item(Icons.savings_rounded, t.primary, s(bn, 'রিনা', 'Rina'),
+              s(bn, '"ঈদের তহবিল"-এ দিলেন ৳২,৫০০.০০', 'Gave ৳2,500.00 to "Eid fund"'),
+              s(bn, 'দুপুর ১:৪০', '1:40 PM')),
+        ]),
+        DsSectionHeader(s(bn, 'গতকাল', 'Yesterday')),
+        _group(c, [
+          item(Icons.add_circle_outline_rounded, t.primary, s(bn, 'আপনি যোগ করলেন', 'You added'),
+              s(bn, 'গ্যাস বিল ৳১,২৫০.০০ — দিয়েছেন রিনা', 'Gas bill ৳1,250.00 — paid by Rina'),
+              s(bn, 'সন্ধ্যা ৭:২০', '7:20 PM')),
+          item(Icons.add_circle_outline_rounded, t.primary, s(bn, 'রাফি যোগ করলেন', 'Rafi added'),
+              s(bn, 'বাজার ৳৯০০.০০ — দিয়েছেন রাফি', 'Bazar ৳900.00 — paid by Rafi'),
+              s(bn, 'সকাল ৮:০২', '8:02 AM')),
+        ]),
+        _gap(),
+        _note(c, Icons.lock_rounded,
+            s(bn, 'শুধু এই পরিবারের সদস্যরা দেখেন। কেউ পরিবার ছাড়লে আর দেখতে পান না; তাঁর পুরোনো লেখা নাম-সহ থাকে।',
+                'Only members of this family see it. Someone who leaves loses access at once; their old entries stay, with their name.'),
+            tone: 'ok'),
+      ]);
+}
+
+/// famledger: the shared ledger's expense card with ONE new grey line
+/// "Added by <name>" under "Paid by" — shown only when the writer is not the
+/// payer (Ammu writes down a bill Rina paid). Server field: added_by_name.
+Widget famLedgerCardAddedBy(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  Widget card(String note, String paid, String? added, String total,
+          List<(String, String)> shares) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: Gap.md),
+        child: DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.payments_rounded, color: t.text),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(note, style: tx.titleMedium?.copyWith(color: t.text)),
+                  Text(paid, style: tx.bodyMedium?.copyWith(color: t.muted)),
+                  if (added != null)
+                    Container(
+                      margin: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: Brand.warning, width: 1.5),
+                          borderRadius: BorderRadius.circular(4)),
+                      child: Text(added, style: tx.bodyMedium?.copyWith(color: t.muted)),
+                    ),
+                ]),
+              ),
+              Text(total, style: tx.bodyLarge?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+              const SizedBox(width: Gap.sm),
+              Icon(Icons.delete_outline_rounded, color: t.muted),
+            ]),
+            _gap(Gap.sm),
+            for (final (who, amt) in shares)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Row(children: [
+                  Icon(Icons.circle_rounded, size: 6, color: t.text),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(child: _body(c, who)),
+                  _body(c, amt),
+                ]),
+              ),
+          ]),
+        ),
+      );
+  return _page(c, bn,
+      title: s(bn, 'পরিবারের হিসাব', 'Family ledger'),
+      children: [
+        _note(c, Icons.edit_note_rounded,
+            s(bn, 'নতুন: হলুদ দাগের লাইনটি — কে লিখেছেন, যখন তিনি নিজে টাকা দেননি। বাকি কার্ড আগের মতোই।',
+                'New: only the line in the yellow box — who wrote it, when they are not the payer. The rest of the card is unchanged.'),
+            tone: 'warn'),
+        _gap(),
+        card(s(bn, 'গ্যাস বিল', 'Gas bill'), s(bn, 'দিয়েছেন রিনা', 'Paid by Rina'),
+            s(bn, 'যোগ করেছেন আম্মু', 'Added by Ammu'), s(bn, '৳১,২৫০.০০', '৳1,250.00'), [
+          (s(bn, 'আমি নিজে', 'Myself'), s(bn, '৳৪১৬.৬৭', '৳416.67')),
+          (s(bn, 'রিনা', 'Rina'), s(bn, '৳৪১৬.৬৭', '৳416.67')),
+          (s(bn, 'রাফি', 'Rafi'), s(bn, '৳৪১৬.৬৬', '৳416.66')),
+        ]),
+        card(s(bn, 'বাজার', 'Bazar'), s(bn, 'দিয়েছেন আমি নিজে', 'Paid by Myself'), null,
+            s(bn, '৳৯০০.০০', '৳900.00'), [
+          (s(bn, 'আমি নিজে', 'Myself'), s(bn, '৳৪৫০.০০', '৳450.00')),
+          (s(bn, 'রাফি', 'Rafi'), s(bn, '৳৪৫০.০০', '৳450.00')),
+        ]),
+        _note(c, Icons.info_outline_rounded,
+            s(bn, 'যিনি দিয়েছেন তিনিই লিখলে লাইনটি দেখায় না (দ্বিতীয় কার্ড)।',
+                'When the payer wrote it themselves, the line is not shown (second card).')),
+      ]);
+}
 
 /// A phone-like status strip carrying the "mockup" tag, so nobody mistakes
 /// a mockup for a shipped screen (and the tag never covers the design).
