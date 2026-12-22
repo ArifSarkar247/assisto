@@ -237,17 +237,22 @@ class VersionTests(WebhookBase):
             self.assertEqual(pushes.count(self.member.id), 1)
             msg = self.bot_msgs(self.pub_g).get()
             self.assertIsNone(msg.edited_at)
-            body = sig_env("public", "s-1", version=2, action="edit")
+            body = sig_env("public", "s-1", version=3, action="edit")
             body["signal"]["stop_loss"] = 305
             self.send(body)
-            # v1 delivered late (Share retry after the edit): ignored, logged
-            self.send(dict(sig_env("public", "s-1"), sent_at="2026-12-22T09:31:00Z"))
+            # v2 (never seen) delivered late, after v3: ignored, logged
+            late = sig_env("public", "s-1", version=2, action="edit")
+            late["signal"]["stop_loss"] = 299
+            self.assertFalse(self.send(late)["duplicate"])
+            # v1 re-delivered (Share retry): the stored (event_id, version) -> duplicate
+            self.assertTrue(self.send(dict(sig_env("public", "s-1"),
+                                           sent_at="2026-12-22T09:31:00Z"))["duplicate"])
         self.assertEqual(pushes.count(self.member.id), 1)          # no push for edits
         self.assertEqual(self.bot_msgs(self.pub_g).count(), 1)      # the same message
         msg.refresh_from_db()
         self.assertIsNotNone(msg.edited_at)
         card = self.cards(event_key="s-1").get()
-        self.assertEqual(card.version, 2)
+        self.assertEqual(card.version, 3)
         snap = self.open_card(msg, self.member)["card"]
         self.assertEqual(snap["signal"]["stop_loss"], 305.0)
         self.assertEqual(snap["state_url"], "/api/v1/share/cards/%d" % card.id)
@@ -257,8 +262,10 @@ class VersionTests(WebhookBase):
         self.assertEqual(fresh["signal"]["stop_loss"], 305.0)
         self.assertEqual(fresh["levels"]["entry"], 312.5)            # buy-zone middle
         states = dict(ShareEvent.objects.values_list("version", "error"))
-        self.assertEqual(ShareEvent.objects.filter(state="ignored", error="old_version").count(), 1)
-        self.assertEqual(states[2], "edited")
+        self.assertEqual(list(ShareEvent.objects.filter(state="ignored", error="old_version")
+                              .values_list("version", flat=True)), [2])
+        self.assertEqual(states[3], "edited")
+        self.assertEqual(ShareEvent.objects.filter(event_id="s-1").count(), 3)
 
     def test_edit_arriving_first_posts_once(self):
         self.send(env("public", "e-1", version=3, action="edit"))
@@ -369,7 +376,12 @@ class UpdateTests(WebhookBase):
         psnap = self.open_card(parent.message, vip)["card"]
         self.assertEqual(psnap["signal"]["status"], "tp1_hit")
         self.assertEqual(len(psnap["signal"]["updates"]), 1)
-        self.assertEqual(self.open_card(child.message, vip)["card"]["text"], "Target 1 hit")
+        # the sealed copy is in the reader's language (vip's account is bn);
+        # the fresh card follows the app language (Accept-Language en)
+        self.assertEqual(vip.language, "bn")
+        self.assertEqual(self.open_card(child.message, vip)["card"]["text"], "টার্গেট ১ ছুঁয়েছে")
+        self.assertEqual(self.api(vip).get("/api/v1/share/cards/%d" % child.id)
+                         .json()["card"]["text"], "Target 1 hit")
         # the update is deleted: the reply goes, the parent forgets it
         self.send(self.upd("up-1", "sg-1", version=2, action="delete"))
         parent.refresh_from_db()
