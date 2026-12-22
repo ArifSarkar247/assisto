@@ -36,7 +36,7 @@ class OffStop {
   final bool stop;
 
   /// train-real: other names people type for this station (the pack's
-  /// "al": Bogra, Chittagong, কমলাপুর ...), for the offline search
+  /// "al": Bogra, Chittagong, Kamalapur in Bangla ...), for the offline search
   final List<String> aliases;
 
   /// train-real: the official times here are arrival-only (the last stop)
