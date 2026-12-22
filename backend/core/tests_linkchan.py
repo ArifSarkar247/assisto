@@ -1,5 +1,5 @@
 """linkchan (board row 48) — channel post counts that were wrong. Each test
-targets a behaviour of the code before migration 0183 / channels_service.record_view +
+targets a behaviour of the code before migration 0184 / channels_service.record_view +
 set_reaction):
 
 1. VIEWS counted every reopen: the app records a view each time the channel
