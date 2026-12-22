@@ -122,7 +122,9 @@ class FarmerEngine {
   static FarmProfit recordProfit(Map<String, dynamic> row) {
     final cost = _num(row['cost']);
     final income = _num(row['income']);
-    final profit = income - cost;
+    // small-features: 1200.1 - 300.2 showed as 899.8999999999999 (binary
+    // floating point) — money is rounded to the poisha
+    final profit = ((income - cost) * 100).round() / 100;
     final tidyProfit = (profit == profit.roundToDouble()) ? profit.toInt() : profit;
     num? margin;
     if (income > 0) margin = (profit / income * 1000).round() / 10;

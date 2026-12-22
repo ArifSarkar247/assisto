@@ -55,8 +55,17 @@ class SafePlansUseView(APIView):
         action = str(d.get("action") or "")
         if action not in ACTIONS:
             return Response({"error": "bad_action"}, status=400)
-        res = S.charge(request.user, action, child=d.get("child_id") or None,
-                       play=_play(request))
+        child_id = d.get("child_id") or None
+        if child_id is not None:
+            # only one of YOUR children: never spend (or bind the Child Plan
+            # to) another family's child / their School Safe requests
+            try:
+                child_id = int(child_id)
+            except (TypeError, ValueError):
+                return Response({"error": "pick_child"}, status=400)
+            if child_id not in S._children_ids(request.user):
+                return Response({"error": "not_your_child"}, status=400)
+        res = S.charge(request.user, action, child=child_id, play=_play(request))
         if not res["ok"]:
             return Response({"ok": False, "reason": "safe_credits_out",
                              "sheet": S.out_payload(request.user, lang, res.get("plan"),
@@ -79,7 +88,14 @@ class SafePlansChildView(APIView):
         from django.db import transaction
         with transaction.atomic():
             row = S._row(request.user, lock=True)
-            data = dict(row.data or {})
+            data = S.SP.roll_period(dict(row.data or {}),
+                                    S.SP.period_key(S._local(S._now(None))))
+            bound = data.get("child_id")
+            if bound and int(bound) != cid and int(data.get("used") or 0) > 0:
+                # the Child Plan covers ONE child: it can be moved to another
+                # child only before any request was taken this month
+                return Response({"error": "child_locked",
+                                 "child_id": int(bound)}, status=409)
             data["child_id"] = cid
             S._save(row, data)
         return Response(S.status(request.user))

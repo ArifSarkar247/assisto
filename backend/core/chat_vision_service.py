@@ -342,6 +342,29 @@ def _mime(raw):
     return ""
 
 
+# a job left "running" this long was killed mid-call (worker timeout /
+# restart): the user paid and got nothing -> give the credits back
+STALE_RUNNING_MIN = 10
+
+
+def _stale_running(job, now=None):
+    from datetime import timedelta
+    since = job.funded_at or job.created_at
+    return bool(since) and since < (now or timezone.now()) - timedelta(minutes=STALE_RUNNING_MIN)
+
+
+def _give_back_stale(user, job):
+    """running -> failed exactly once (atomic), credits refunded once."""
+    from .models import PhotoStudioJob
+    if PhotoStudioJob.objects.filter(pk=job.pk, status="running").update(
+            status="failed", error="stale_running"):
+        if job.funding in ("credits", "pool") and job.credits_charged:
+            S._refund(user, job.credits_charged, "vision:refund:%d" % job.pk)
+            log.info("chat_vision: refunded %s credits for stale job %s",
+                     job.credits_charged, job.pk)
+    job.refresh_from_db()
+
+
 def answer(user, job, data, lang="bn"):
     """POST chat-vision/jobs/<pk>/answer — run a FUNDED job on the provider.
     The image is decoded into memory, sent, and dropped. Provider failure keeps
@@ -351,6 +374,8 @@ def answer(user, job, data, lang="bn"):
     lang = "en" if lang == "en" else "bn"
     if job.status == "done":
         return 200, {"ok": True, "job": job_state(job, lang)}
+    if job.status == "running" and _stale_running(job):
+        _give_back_stale(user, job)
     if job.status != "funded":
         return 402, {"ok": False, "reason": "not_funded", "job": job_state(job, lang)}
     question = str(data.get("question") or "")[:500]
@@ -398,10 +423,18 @@ def answer(user, job, data, lang="bn"):
     if vault.t2v:
         from .ai_prompt import PII_TOKEN_NOTE
         q_text += "\n\n" + PII_TOKEN_NOTE
-    job.status = "running"
-    job.runs += 1
-    job.provider = slug
-    job.save(update_fields=["status", "runs", "provider"])
+    # small-features 21 Dec: claim the job ATOMICALLY — a double tap / the
+    # app's retry used to run the provider twice and, when both failed,
+    # refund the credits twice
+    from django.db.models import F
+    from .models import PhotoStudioJob
+    if not PhotoStudioJob.objects.filter(pk=job.pk, status="funded").update(
+            status="running", runs=F("runs") + 1, provider=slug):
+        job.refresh_from_db()
+        if job.status == "done":
+            return 200, {"ok": True, "job": job_state(job, lang)}
+        return 409, {"ok": False, "reason": "busy", "job": job_state(job, lang)}
+    job.status, job.runs, job.provider = "running", job.runs + 1, slug
     import time as _time
     from . import ai_usage_log as UL
     t0 = _time.monotonic()

@@ -99,6 +99,17 @@ void main() {
       expect(parsePoisha('৳ 200.50'), 20050);
       expect(parsePoisha('abc'), isNull);
       expect(parsePoisha('-5'), isNull);
+      // small-features: common Bangladesh ways to write an amount
+      expect(parsePoisha('Tk. 500'), 50000); // was ৳0.50
+      expect(parsePoisha('TK 500'), 50000);
+      expect(parsePoisha('tk500'), 50000);
+      expect(parsePoisha('৳500/-'), 50000);
+      expect(parsePoisha('৫০০ টাকা'), 50000);
+      expect(parsePoisha('1,250.50 Taka'), 125050);
+      expect(parsePoisha('NaN'), isNull); // used to throw on Save
+      expect(parsePoisha('Infinity'), isNull);
+      expect(parsePoisha('1e5'), isNull);
+      expect(parsePoisha('5-'), isNull);
       expect(fmtTaka(15000000), '৳1,50,000');
       expect(fmtTaka(20050), '৳200.50');
       expect(fmtTaka(99900), '৳999');

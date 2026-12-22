@@ -145,7 +145,9 @@ def rsvp_page(request, token):
     cur = str(g.get("rsvp") or "")
     ctx["current"] = cur if cur in LS.RSVP_CHOICES else ""
     ctx["current_txt"] = TXT[lang].get(ctx["current"], "")
-    ctx["plus"] = int(g.get("plus_ones") or 0) if ctx["current"] else 0
+    # tolerant: a hand-edited row ("2.5", "two") must not 500 the guest page
+    from core.logic.wedding_events import _plus
+    ctx["plus"] = min(_plus(g), 20) if ctx["current"] else 0
     ev = LS.event_for(row.user_id)
     ctx["v"] = LS.event_view(ev, lang, with_counts=False) if ev else None
     ctx["token"] = token
