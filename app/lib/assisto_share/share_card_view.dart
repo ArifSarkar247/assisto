@@ -677,14 +677,23 @@ class _ShareCardViewState extends State<ShareCardView> {
     return Semantics(
       label: '${t.shareScore} $text',
       excludeSemantics: true,
-      child: Row(key: const ValueKey('share-card-score'), children: [
-        Flexible(
-            child: Text(t.shareScore,
-                style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant))),
-        const SizedBox(width: Gap.sm),
-        Expanded(
-          flex: 2,
-          child: ClipRRect(
+      child: Column(
+        key: const ValueKey('share-card-score'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(children: [
+            Expanded(
+                child: Text(t.shareScore,
+                    style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant))),
+            const SizedBox(width: Gap.sm),
+            Flexible(
+                child: Text(text,
+                    textAlign: TextAlign.end,
+                    style: _ts(context, fontWeight: FontWeight.w700, fontSize: 13))),
+          ]),
+          const SizedBox(height: Gap.xs),
+          ClipRRect(
             borderRadius: BorderRadius.circular(Radii.pill),
             child: LinearProgressIndicator(
               value: v / 100,
@@ -693,10 +702,8 @@ class _ShareCardViewState extends State<ShareCardView> {
               color: scheme.primary,
             ),
           ),
-        ),
-        const SizedBox(width: Gap.sm),
-        Flexible(child: Text(text, style: _ts(context, fontWeight: FontWeight.w700, fontSize: 13))),
-      ]),
+        ],
+      ),
     );
   }
 

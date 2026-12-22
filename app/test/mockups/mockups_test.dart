@@ -1907,7 +1907,7 @@ Widget shareBrief(BuildContext c, bool bn) {
         color: t.cardAlt,
         padding: const EdgeInsets.all(Gap.md),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(s(bn, 'ডিএসইএক্স ৬,২১৪  ▲ ০.৮%', 'DSEX 6,214  ▲ 0.8%'),
+          Text(s(bn, 'ডিএসইএক্স ৬,২১৪  +০.৮%', 'DSEX 6,214  +0.8%'),
               style: tx.titleMedium?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
           const SizedBox(height: Gap.sm),
           Expanded(child: CustomPaint(painter: _BriefChart(t.successInk, t.border), size: Size.infinite)),
