@@ -907,9 +907,35 @@ def bismillah_bn():
     return transliterate(BISMILLAH)["bn"]
 
 
+@lru_cache(maxsize=1)
+def _engine_fingerprint():
+    """sha256 of THIS file's code + the engine version + the Tanzil text hash:
+    any change to a rule (even without a version bump) gives a new key, so a
+    stored engine output can never outlive the code that made it."""
+    with open(__file__, "rb") as fh:
+        code = fh.read()
+    return hashlib.sha256(code + ENGINE_VERSION.encode() + SOURCE_SHA256.encode()).hexdigest()[:20]
+
+
 @lru_cache(maxsize=120)
 def surah_items(surah):
-    """[(ayah, arabic, result)] for one surah (cached per process)."""
+    """[(ayah, arabic, result)] for one surah (cached per process).
+
+    speed (row 31, perfmem): computing Al-Baqarah's 286 ayat is ~0.3-0.7 s
+    of rules on the server, paid again by every gunicorn worker after every
+    restart. The deterministic output is also kept in the shared disk copy
+    (QURAN_QE_DISK_DIR), keyed on the engine fingerprint above."""
+    from . import quran_bilingual as QB
+    ck = "qp:items:%s:%d" % (_engine_fingerprint(), surah)
+    dc = QB._disk()
+    if dc is not None:
+        try:
+            hit = dc.get(ck)
+            if hit:
+                corpus()   # the Tanzil file is still sha256-checked (refuses a changed text)
+                return hit
+        except Exception:  # noqa: BLE001 — a broken disk copy is just a miss
+            pass
     c = corpus()
     out = []
     a = 1
@@ -917,7 +943,13 @@ def surah_items(surah):
         ar, _ = split_bismillah(surah, a, c[(surah, a)])
         out.append((a, ar, transliterate(ar)))
         a += 1
-    return tuple(out)
+    out = tuple(out)
+    if dc is not None and out:
+        try:
+            dc.set(ck, out, None)
+        except Exception:  # noqa: BLE001 — disk full / read-only: memory still works
+            pass
+    return out
 
 
 def has_bismillah(surah):

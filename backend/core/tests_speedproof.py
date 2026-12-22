@@ -215,6 +215,82 @@ class RepeatPassMedianTests(SimpleTestCase):
         self.assertEqual(f, {"ready_ms": 510, "timed_out": False})
 
 
+class MemAndRasterVerdictTests(SimpleTestCase):
+    """perfmem (22 Dec): s-flows now take a dumpsys sample (PERF_MEM
+    <id>__after), so their PSS bar is measured; on the CI emulator (software
+    rendering) raster is shown but marked, and the UI thread is graded. The
+    bars themselves never change."""
+
+    EMU = {"ro.product.model": "Android SDK built for x86_64", "ro.hardware.egl": "emulation"}
+    PHONE = {"ro.product.model": "RMX3491", "ro.hardware.egl": "mali"}
+
+    def _flow(self, raster_p90=47.5, ui_p90=5.2, ui_jank=4.5):
+        fr = {"frames": 60, "frame_ms_p90": raster_p90, "janky_pct": 54.2,
+              "build_ms_p90": ui_p90, "janky_ui_pct": ui_jank}
+        return {"id": "s15_quran", "ok": True,
+                "opens": {"quran_ayah_cold": {"ready_ms": 525, "timed_out": False, "frames": fr}}}
+
+    def test_bars_unchanged(self):
+        c = _collect()
+        self.assertEqual((c.TARGET["frame_p90_ms"], c.TARGET["janky_pct"], c.TARGET["pss_mb"]),
+                         (16.0, 5.0, 250))
+
+    def test_s_flow_memory_is_measured_from_its_after_sample(self):
+        c = _collect()
+        no = c.verdict_flow(self._flow(), {}, sw_raster=True)
+        self.assertFalse(no["mem_measured"])
+        self.assertFalse(no["ok_mem"])                       # no sample is never a pass
+        mem = {"s15_quran__after": {"pss_mb": 231.4}}
+        v = c.verdict_flow(self._flow(), mem, sw_raster=True)
+        self.assertTrue(v["mem_measured"])
+        self.assertEqual(v["peak_pss_mb"], 231.4)
+        self.assertTrue(v["ok_mem"])
+        self.assertFalse(c.verdict_flow(self._flow(), {"s15_quran__after": {"pss_mb": 251}},
+                                        sw_raster=True)["ok_mem"])
+        with tempfile.TemporaryDirectory() as t:     # the dumpsys file the host writes
+            d = Path(t)
+            (d / "mem").mkdir()
+            (d / "mem" / "s15_quran__after.txt").write_text(
+                "App Summary\n  Java Heap:  20000\n  TOTAL PSS:   236954  TOTAL RSS:  300000\n")
+            self.assertEqual(c.parse_mem(d)["s15_quran__after"]["pss_mb"], 231.4)
+
+    def test_emulator_grades_ui_thread_and_marks_raster(self):
+        c = _collect()
+        self.assertTrue(c.software_raster(self.EMU))
+        self.assertFalse(c.software_raster(self.PHONE))
+        mem = {"s15_quran__after": {"pss_mb": 231.4}}
+        v = c.verdict_flow(self._flow(), mem, sw_raster=True)
+        self.assertFalse(v["ok_jank"])                       # raster still measured + failing
+        self.assertTrue(v["ok_jank_ui"])
+        self.assertTrue(v["pass"])
+        self.assertFalse(v["pass_incl_raster"])
+        self.assertFalse(v["raster_graded"])
+        self.assertIn("not a real-phone number", v["raster_note"])
+        # UI thread over the same bar still fails
+        self.assertFalse(c.verdict_flow(self._flow(ui_p90=20.3, ui_jank=13.0), mem,
+                                        sw_raster=True)["pass"])
+        # a real GPU: raster is graded exactly as before
+        p = c.verdict_flow(self._flow(), mem, sw_raster=False)
+        self.assertFalse(p["pass"])
+        self.assertTrue(p["raster_graded"])
+
+    def test_report_labels_raster_on_the_emulator(self):
+        c = _collect()
+        mem = {"s15_quran__after": {"pss_mb": 231.4}}
+        f = self._flow()
+        f["verdict"] = c.verdict_flow(f, mem, sw_raster=True)
+        r = {"profile": "2gb", "run_id": "1", "device": self.EMU, "software_raster": True,
+             "cold": {"summary": {k: {"runs": 0, "am_total_ms_median": None,
+                                      "first_frame_ms_median": None, "screen_ms_median": None}
+                                  for k in ("fresh", "home")}},
+             "cold_ok": False, "flows": [f], "mem": mem, "rss_peak_mb": None,
+             "lmk": {"lmkd_kills": 0, "exit_info_low_memory": 0, "app_deaths_during_flows": []}}
+        md = c.render_md(r)
+        self.assertIn("emulator software rendering - not a real-phone number", md)
+        self.assertIn("231.4 MB", md)
+        self.assertIn("47.5 ms (SW)", md)
+
+
 # ---------------------------------------------------------------- chat seen
 from core.tests_c3_msg import _Base as _C3Base  # noqa: E402
 
