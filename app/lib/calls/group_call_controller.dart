@@ -382,23 +382,33 @@ class GroupCallController extends ChangeNotifier {
   // time, and one older than the last applied is dropped.
   int _snapTicket = 0;
   int _appliedTicket = 0;
-  Future<void> _applyChain = Future<void>.value();
+  // a plain flag + waiters (no long-lived Future chain: a future made in one
+  // zone and awaited in another hung the widget tests in FakeAsync)
+  bool _applying = false;
+  final List<Completer<void>> _applyWaiters = [];
 
   int _ticket() => ++_snapTicket;
 
-  Future<void> _applyFresh(int ticket, Map<String, dynamic> s) {
-    final next = _applyChain.then((_) async {
+  Future<void> _applyFresh(int ticket, Map<String, dynamic> s) async {
+    while (_applying) {
+      final w = Completer<void>();
+      _applyWaiters.add(w);
+      await w.future;
+    }
+    _applying = true;
+    try {
       if (ticket < _appliedTicket) {
         log.add('stale snapshot $ticket<$_appliedTicket');
         return;
       }
       _appliedTicket = ticket;
       await _apply(s);
-    }).catchError((Object e) {
+    } catch (e) {
       callLog('group_call#21', e);
-    });
-    _applyChain = next;
-    return next;
+    } finally {
+      _applying = false;
+      if (_applyWaiters.isNotEmpty) _applyWaiters.removeAt(0).complete();
+    }
   }
   DateTime? _lastRepair;
   bool _disposed = false;
