@@ -17,6 +17,7 @@ test first.
    (an unfinished answer) were not treated as a cut: no full-sentence end,
    no free Continue, charged as complete.
 No real AI call anywhere."""
+import json
 from types import SimpleNamespace
 from unittest import mock
 
@@ -99,7 +100,8 @@ class FailedTurnNeverStuckTests(_Base):
         with mock.patch.object(VC, "_produce_reply", side_effect=RuntimeError("boom")):
             r = self._stream("মাসের বাজেট কিভাবে করব?", client_id="c-stuck-2")
         self.assertEqual(r.status_code, 503)
-        self.assertEqual(r.json().get("reason"), "server_error")
+        # rendered by the stream renderer (Accept: text/event-stream): JSON text
+        self.assertEqual(json.loads(r.content).get("reason"), "server_error")
         with mock.patch.object(ai, "_call_anthropic", side_effect=_fake()):
             r2 = self._send("মাসের বাজেট কিভাবে করব?", client_id="c-stuck-2")
         self.assertEqual(r2.status_code, 200)
