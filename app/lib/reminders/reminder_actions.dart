@@ -141,11 +141,15 @@ class ReminderActions {
   }
 
   /// "Snooze" tapped at [tapped]: ring again [snoozeMinutes] later.
+  /// remreliab: the snooze time IS the ring time, so the "N min before"
+  /// lead is dropped — kept, it put the new alarm N minutes in the PAST
+  /// (never set; the stand-in was cancelled; the reminder never rang again).
   static Map<String, dynamic> snoozePatch(DateTime tapped) => {
         'due_at': tapped
             .add(const Duration(minutes: snoozeMinutes))
             .toUtc()
             .toIso8601String(),
+        'remind_before_min': 0,
         'done': false,
       };
 

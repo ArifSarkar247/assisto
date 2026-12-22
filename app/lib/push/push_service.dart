@@ -447,6 +447,10 @@ class PushService {
         unawaited(fetchMissedCalls(force: true));
       }
     } catch (e) {
+      // remreliab: a rotated token that failed to register (offline) is
+      // retried on the next foreground, not 6 h later — until then every
+      // push went to the dead old token.
+      _registeredAt = null;
       await _setPushOk(false);
       if (kDebugMode) debugPrint('push register failed: $e');
     }
