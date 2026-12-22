@@ -9989,7 +9989,7 @@ class ShareVipPurchase(models.Model):
 # for the owner's yes). A THIN layer over GroupCall: the meeting keeps the
 # title, host, time, join code, waiting room, admitted list and the AI-notes
 # switch; the live call is an ordinary GroupCall room (views_meetings).
-class Meeting(models.Model):
+class TeamMeeting(models.Model):
     KINDS = [("voice", "voice"), ("video", "video")]
     host = models.ForeignKey(User, on_delete=models.CASCADE,
                              related_name="meetings_hosted")
@@ -10012,11 +10012,11 @@ class Meeting(models.Model):
         indexes = [models.Index(fields=["host", "state"], name="mt_host_state")]
 
 
-class MeetingParticipant(models.Model):
+class TeamMeetingParticipant(models.Model):
     STATES = [("host", "host"), ("waiting", "waiting"),
               ("admitted", "admitted"), ("denied", "denied"),
               ("removed", "removed")]
-    meeting = models.ForeignKey(Meeting, on_delete=models.CASCADE,
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
                                 related_name="people")
     user = models.ForeignKey(User, on_delete=models.CASCADE,
                              related_name="meeting_seats")
@@ -10033,9 +10033,9 @@ class MeetingParticipant(models.Model):
         ordering = ["created_at", "id"]
 
 
-class MeetingNoteLine(models.Model):
+class TeamMeetingNote(models.Model):
     """One sentence a participant's OWN phone transcribed (never audio)."""
-    meeting = models.ForeignKey(Meeting, on_delete=models.CASCADE,
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
                                 related_name="note_lines")
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
     text = models.CharField(max_length=500)
@@ -10045,10 +10045,10 @@ class MeetingNoteLine(models.Model):
         ordering = ["created_at", "id"]
 
 
-class MeetingMinutes(models.Model):
+class TeamMeetingMinutes(models.Model):
     """AI minutes of one meeting in one language (charged once to the host;
     refunded when the answer is cut or unusable)."""
-    meeting = models.ForeignKey(Meeting, on_delete=models.CASCADE,
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
                                 related_name="minutes")
     lang = models.CharField(max_length=2, default="bn")
     status = models.CharField(max_length=8, default="pending")  # pending|ready|failed

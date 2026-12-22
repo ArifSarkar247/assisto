@@ -20,8 +20,8 @@ from rest_framework.test import APIClient
 from core import ai
 from core import views_group_calls as G
 from core.logic import meeting as M
-from core.models import (CallRecord, CircleMember, GroupCallMember, Meeting,
-                         MeetingMinutes, MeetingNoteLine, MeetingParticipant,
+from core.models import (CallRecord, CircleMember, GroupCallMember, TeamMeeting,
+                         TeamMeetingMinutes, TeamMeetingNote, TeamMeetingParticipant,
                          RtEvent, User)
 
 V = "/api/v1"
@@ -149,7 +149,7 @@ class MeetingPrivacyTests(_Base):
         self.assertEqual(m["my_state"], "host")
         self.assertRegex(m["code"], r"^[A-Z]{3}-\d{4}$")
         self.assertEqual(m["link_path"], "/m/" + m["code"])
-        mt = Meeting.objects.get(pk=m["meeting_id"])
+        mt = TeamMeeting.objects.get(pk=m["meeting_id"])
         self.assertFalse(mt.ai_notes)
 
     def test_non_participant_sees_nothing(self):
@@ -269,7 +269,7 @@ class MeetingPrivacyTests(_Base):
             u = User.objects.create_user(name="P%d" % i,
                                          phone="0174300%04d" % i,
                                          password="pw12345!")
-            MeetingParticipant.objects.create(
+            TeamMeetingParticipant.objects.create(
                 meeting_id=m["meeting_id"], user=u, state="admitted")
         r = self.code_join(1, m["code"])
         self.assertEqual(r.status_code, 409)
@@ -282,7 +282,7 @@ class MeetingPrivacyTests(_Base):
                                                  "kind": "video"},
                                format="json")
         self.assertEqual(r.status_code, 402)
-        self.assertFalse(Meeting.objects.exists())
+        self.assertFalse(TeamMeeting.objects.exists())
 
 
 class MeetingCallTests(_Base):
@@ -348,7 +348,7 @@ class MeetingAiNotesTests(_Base):
         r = self.c[0].patch(f"{V}/meetings/{mid}", {"ai_notes": True},
                             format="json")
         self.assertEqual(r.status_code, 409)
-        self.assertFalse(Meeting.objects.get(pk=mid).ai_notes)
+        self.assertFalse(TeamMeeting.objects.get(pk=mid).ai_notes)
 
     def test_notice_must_be_shown_before_entering(self):
         m = self.create(waiting_room=False)
@@ -361,17 +361,17 @@ class MeetingAiNotesTests(_Base):
         self.assertEqual(r.status_code, 409)
         self.assertEqual(r.json()["code"], "ai_notice")
         self.assertTrue(r.json()["notice"])
-        self.assertEqual(Meeting.objects.get(pk=mid).state, "scheduled")
+        self.assertEqual(TeamMeeting.objects.get(pk=mid).state, "scheduled")
         self.assertEqual(self.enter(0, mid, ai_notice_seen=True).status_code,
                          200)
-        self.assertIsNotNone(MeetingParticipant.objects.get(
+        self.assertIsNotNone(TeamMeetingParticipant.objects.get(
             meeting_id=mid, user=self.u[0]).told_ai_at)
 
     def test_only_people_in_the_call_add_their_own_lines(self):
         mid = self.live_with_notes()
         self.assertEqual(self.note(1, mid, "  I will compare courier prices "
                                            "by Tuesday ").status_code, 201)
-        line = MeetingNoteLine.objects.get()
+        line = TeamMeetingNote.objects.get()
         self.assertEqual(line.user, self.u[1])          # always the sender
         self.assertEqual(line.text, "I will compare courier prices by Tuesday")
         self.c[1].post(f"{V}/meetings/{mid}/leave")
@@ -423,7 +423,7 @@ class MeetingMinutesTests(_Base):
         self.assertTrue(kw["pii"])
         self.assertEqual(kw["feature"], "meeting_minutes")
         self.assertIn("Tanvir: I will compare courier prices", kw["data"])
-        self.assertEqual(MeetingMinutes.objects.get().charged, 3)
+        self.assertEqual(TeamMeetingMinutes.objects.get().charged, 3)
 
     def test_cut_answer_is_refunded_and_can_retry(self):
         mid = self.ready()
@@ -438,7 +438,7 @@ class MeetingMinutesTests(_Base):
         credit.assert_called_once()
         self.assertEqual(credit.call_args.args[2], 3)
         self.assertEqual(credit.call_args.kwargs["spend_ref"], "ref-1")
-        self.assertEqual(MeetingMinutes.objects.get().status, "failed")
+        self.assertEqual(TeamMeetingMinutes.objects.get().status, "failed")
         with mock.patch("core.ai.generate", side_effect=fake_ai()):
             self.assertEqual(self.minutes(mid).status_code, 201)
 
@@ -475,7 +475,7 @@ class MeetingMinutesTests(_Base):
             r = self.minutes(mid)                  # English client
         self.assertEqual(r.json()["lang"], "en")
         self.assertIn("in English", g.call_args.args[0])
-        self.assertEqual(sorted(MeetingMinutes.objects.values_list(
+        self.assertEqual(sorted(TeamMeetingMinutes.objects.values_list(
             "lang", flat=True)), ["bn", "en"])
 
     def test_participants_see_minutes_only_after_send_and_host_can_fix(self):

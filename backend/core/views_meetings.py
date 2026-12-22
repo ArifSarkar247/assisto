@@ -63,8 +63,8 @@ from . import views_group_calls as G
 from .i18n import req_lang
 from .logic import group_call as GC
 from .logic import meeting as M
-from .models import (GroupCall, GroupCallMember, Meeting, MeetingMinutes,
-                     MeetingNoteLine, MeetingParticipant, RtEvent)
+from .models import (GroupCall, GroupCallMember, TeamMeeting, TeamMeetingMinutes,
+                     TeamMeetingNote, TeamMeetingParticipant, RtEvent)
 
 log = logging.getLogger("assisto.meetings")
 
@@ -97,7 +97,7 @@ def _inside(meeting, user):
 def _meeting_for(user, pk):
     """(meeting, my row) when I am inside; (None, None) otherwise — a
     non-participant can never tell a meeting exists."""
-    m = Meeting.objects.filter(pk=pk).first()
+    m = TeamMeeting.objects.filter(pk=pk).first()
     if m is None:
         return None, None
     p = _inside(m, user)
@@ -202,7 +202,7 @@ def snapshot(meeting, me, request=None, lang="bn"):
     people = [_person(p, me, request) for p in
               meeting.people.filter(state__in=shown).select_related("user")]
     states = list(meeting.people.values_list("state", flat=True))
-    langs = MeetingMinutes.objects.filter(meeting=meeting, status="ready")
+    langs = TeamMeetingMinutes.objects.filter(meeting=meeting, status="ready")
     if not is_host:
         langs = langs.filter(sent_at__isnull=False)
     return {
@@ -265,9 +265,9 @@ def _parse_when(raw):
 class MeetingsView(APIView):
     def get(self, request):
         me = request.user
-        ids = MeetingParticipant.objects.filter(
+        ids = TeamMeetingParticipant.objects.filter(
             user=me, state__in=M.INSIDE).values_list("meeting_id", flat=True)
-        qs = Meeting.objects.filter(pk__in=list(ids))
+        qs = TeamMeeting.objects.filter(pk__in=list(ids))
         if request.query_params.get("open") in ("1", "true"):
             qs = qs.filter(state__in=M.OPEN_STATES)
         return Response({"meetings": [_row(m, me) for m in qs[:100]]})
@@ -288,7 +288,7 @@ class MeetingsView(APIView):
             gate = G._video_gate(me)
             if not gate.get("allowed"):
                 return G._video_refused(lang)
-        if Meeting.objects.filter(host=me, state__in=M.OPEN_STATES) \
+        if TeamMeeting.objects.filter(host=me, state__in=M.OPEN_STATES) \
                 .count() >= MAX_OPEN_HOSTED:
             return Response({"detail": "too many open meetings",
                              "code": "too_many_open"}, status=429)
@@ -296,14 +296,14 @@ class MeetingsView(APIView):
         for _ in range(12):
             try:
                 with transaction.atomic():
-                    meeting = Meeting.objects.create(
+                    meeting = TeamMeeting.objects.create(
                         host=me, title=title, kind=kind, scheduled_at=when,
                         duration_min=M.clamp_minutes(
                             d.get("duration_min", M.DEFAULT_MINUTES)),
                         code=M.new_code(),
                         waiting_room=_truthy(d.get("waiting_room", True)),
                         ai_notes=_truthy(d.get("ai_notes", False)))
-                    MeetingParticipant.objects.create(
+                    TeamMeetingParticipant.objects.create(
                         meeting=meeting, user=me, state="host",
                         admitted_at=timezone.now())
                 break
@@ -326,14 +326,14 @@ class MeetingJoinCodeView(APIView):
         if tries >= M.CODE_TRIES:
             return _err(lang, "too_many", status=429)
         code = M.norm_code((request.data or {}).get("code"))
-        meeting = Meeting.objects.filter(code=code).first() if code else None
+        meeting = TeamMeeting.objects.filter(code=code).first() if code else None
         if meeting is None:
             cache.set(key, tries + 1, M.CODE_TRIES_WINDOW_S)
             return _err(lang, "bad_code", status=404)
         if meeting.state not in M.OPEN_STATES:
             return _err(lang, "closed", status=410)
         with transaction.atomic():
-            meeting = Meeting.objects.select_for_update().get(pk=meeting.pk)
+            meeting = TeamMeeting.objects.select_for_update().get(pk=meeting.pk)
             p = _seat(meeting, me)
             if p is not None:
                 if p.state in M.INSIDE:
@@ -349,7 +349,7 @@ class MeetingJoinCodeView(APIView):
                 return _err(lang, "full", status=409, max=M.MAX_PEOPLE)
             if state == "waiting" and states.count("waiting") >= MAX_WAITING:
                 return _err(lang, "full", status=409, max=M.MAX_PEOPLE)
-            p = MeetingParticipant.objects.create(
+            p = TeamMeetingParticipant.objects.create(
                 meeting=meeting, user=me, state=state,
                 admitted_at=timezone.now() if state == "admitted" else None)
         _changed(meeting)
@@ -362,7 +362,7 @@ class MeetingDetailView(APIView):
     def get(self, request, pk):
         me = request.user
         lang = req_lang(request)
-        m = Meeting.objects.filter(pk=pk).first()
+        m = TeamMeeting.objects.filter(pk=pk).first()
         p = _seat(m, me) if m is not None else None
         if p is None or p.state not in M.INSIDE + ("waiting",):
             return _err(lang, "not_found", status=404)
@@ -436,7 +436,7 @@ class _HostAction(APIView):
         except (TypeError, ValueError):
             uid = 0
         with transaction.atomic():
-            m = Meeting.objects.select_for_update().get(pk=m.pk)
+            m = TeamMeeting.objects.select_for_update().get(pk=m.pk)
             target = m.people.filter(user_id=uid).exclude(state="host") \
                 .select_related("user").first()
             if target is None:
@@ -491,7 +491,7 @@ class MeetingEnterView(APIView):
         lang = req_lang(request)
         m, p = _meeting_for(me, pk)
         if m is None:
-            mm = Meeting.objects.filter(pk=pk).first()
+            mm = TeamMeeting.objects.filter(pk=pk).first()
             if mm is not None and _seat(mm, me) is not None and \
                     _seat(mm, me).state == "waiting":
                 return _err(lang, "waiting", status=403)
@@ -499,7 +499,7 @@ class MeetingEnterView(APIView):
         seq = G._latest_seq(me)
         now = timezone.now()
         with transaction.atomic():
-            m = Meeting.objects.select_for_update().get(pk=m.pk)
+            m = TeamMeeting.objects.select_for_update().get(pk=m.pk)
             p = _seat(m, me)
             if m.state not in M.OPEN_STATES:
                 return _err(lang, "closed", status=410)
@@ -542,7 +542,7 @@ class MeetingLeaveView(APIView):
         if m is None:
             return _err(lang, "not_found", status=404)
         with transaction.atomic():
-            m = Meeting.objects.select_for_update().get(pk=m.pk)
+            m = TeamMeeting.objects.select_for_update().get(pk=m.pk)
             room = _live_room(m)
             if room is not None:
                 G.leave(G._locked(room), me)
@@ -565,7 +565,7 @@ class MeetingEndView(APIView):
             return _err(lang, "host_only", status=403)
         now = timezone.now()
         with transaction.atomic():
-            m = Meeting.objects.select_for_update().get(pk=m.pk)
+            m = TeamMeeting.objects.select_for_update().get(pk=m.pk)
             if m.state in M.OPEN_STATES:
                 if m.room_id and m.room.state == "live":
                     G.end_room(G._locked(m.room), now, by="host")
@@ -598,7 +598,7 @@ class MeetingNotesView(APIView):
             return Response({"detail": "empty", "code": "empty"}, status=400)
         if m.note_lines.count() >= M.NOTE_LINES_MAX:
             return Response({"ok": False, "code": "notes_full"}, status=409)
-        MeetingNoteLine.objects.create(meeting=m, user=me, text=line)
+        TeamMeetingNote.objects.create(meeting=m, user=me, text=line)
         return Response({"ok": True}, status=201)
 
 
@@ -634,7 +634,7 @@ class MeetingMinutesView(APIView):
         m, p = _meeting_for(me, pk)
         if m is None:
             return _err(lang, "not_found", status=404)
-        qs = MeetingMinutes.objects.filter(meeting=m, status="ready")
+        qs = TeamMeetingMinutes.objects.filter(meeting=m, status="ready")
         if p.state != "host":
             qs = qs.filter(sent_at__isnull=False)
         rows = {mm.lang: mm for mm in qs}
@@ -659,8 +659,8 @@ class MeetingMinutesView(APIView):
             return _err(lang, "no_notes", status=409, charged=0)
         now = timezone.now()
         with transaction.atomic():
-            Meeting.objects.select_for_update().get(pk=m.pk)
-            mm, created = MeetingMinutes.objects.get_or_create(
+            TeamMeeting.objects.select_for_update().get(pk=m.pk)
+            mm, created = TeamMeetingMinutes.objects.get_or_create(
                 meeting=m, lang=lang,
                 defaults={"status": "pending", "created_by": me})
             if not created:
@@ -722,7 +722,7 @@ class MeetingMinutesView(APIView):
         if p.state != "host":
             return _err(lang, "host_only", status=403)
         d = request.data or {}
-        mm = MeetingMinutes.objects.filter(meeting=m, status="ready",
+        mm = TeamMeetingMinutes.objects.filter(meeting=m, status="ready",
                                            lang=d.get("lang") or lang).first()
         if mm is None:
             return _err(lang, "not_found", status=404)
@@ -750,7 +750,7 @@ class MeetingMinutesSendView(APIView):
             return _err(lang, "not_found", status=404)
         if p.state != "host":
             return _err(lang, "host_only", status=403)
-        mm = MeetingMinutes.objects.filter(
+        mm = TeamMeetingMinutes.objects.filter(
             meeting=m, status="ready",
             lang=(request.data or {}).get("lang") or lang).first()
         if mm is None:
