@@ -68,6 +68,16 @@ class LifeCache {
   }
 }
 
+/// The honest line when a change could not be saved: no internet -> "not
+/// saved, try again online"; our server broke -> the server line (never
+/// blame the user's internet); refused -> the plain save line ([offline]:
+/// the screen shows its saved copy, so the change is not kept either).
+String lifeSaveFailText(AppLocalizations t, Object e, {bool offline = false}) => switch (failKindOf(e)) {
+      FailKind.network => t.p3lOfflineNoSave,
+      FailKind.server => t.m3ErrServer,
+      FailKind.refused => offline ? t.p3lOfflineNoSave : t.saveFailed,
+    };
+
 class LifeOfflineBanner extends StatelessWidget {
   const LifeOfflineBanner({super.key});
   @override
@@ -538,11 +548,7 @@ class _LifeCollectionViewState extends State<LifeCollectionView> {
     );
   }
 
-  String _failText(AppLocalizations t, Object e) => switch (failKindOf(e)) {
-        FailKind.network => t.p3lOfflineNoSave,
-        FailKind.server => t.m3ErrServer,
-        FailKind.refused => _offline ? t.p3lOfflineNoSave : t.saveFailed,
-      };
+  String _failText(AppLocalizations t, Object e) => lifeSaveFailText(t, e, offline: _offline);
 
   Future<void> _delete(Map<String, dynamic> row) async {
     final t = AppLocalizations.of(context);
