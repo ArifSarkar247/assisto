@@ -6,6 +6,7 @@ import '../theme.dart';
 import '../home_api.dart';
 import '../l10n/app_localizations.dart';
 import '../messaging/badges_bus.dart';
+import '../offline/net_status.dart'; // home-slownet
 import '../feature_flags.dart' show FeatureFlags; // launch
 import '../widgets/chatnav.dart';
 import '../widgets/circle_badges.dart';
@@ -57,7 +58,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // The Assisto AI chats page (also opened from the home quick shortcut via
     // ChatNav) reopens home chats / starts a new one here.
     HomeChatLink.register(onNew: _newChat, onOpen: _openHomeChat);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadBadges());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showCachedBadges(); // home-slownet: last counts first, no network wait
+      _loadBadges();
+    });
+    // home-slownet: back online -> badges + suggestions refresh by themselves
+    NetStatus.instance.onBackOnline(_onBackOnline);
     // b2-badges: re-fetch when a chat / the notification centre was opened
     // anywhere (drawer, notification tap) or the server pushed badges.update.
     BadgesBus.instance.tick.addListener(_onBadgesTick);
@@ -67,10 +73,28 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (mounted) _loadBadges();
   }
 
+  void _onBackOnline() {
+    if (!mounted) return;
+    _loadBadges();
+    _refreshSuggestions?.call();
+  }
+
+  bool _liveBadges = false; // home-slownet: a server answer already shown
+
+  Future<void> _showCachedBadges() async {
+    final app = context.read<AppState>();
+    if (!app.loggedIn) return;
+    final b = await HomeBadges.readCached(app.user?.id);
+    if (b == null || _liveBadges || !mounted) return;
+    CircleBadges.instance.setUnread(b.myCircleUnread);
+    setState(() => _badges = b);
+  }
+
   @override
   void dispose() {
     HomeChatLink.unregister(_newChat);
     BadgesBus.instance.tick.removeListener(_onBadgesTick);
+    NetStatus.instance.removeBackOnline(_onBackOnline);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -89,9 +113,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!app.loggedIn) return;
     try {
       final b = await app.api.homeBadges();
+      _liveBadges = true;
       // home-circle: the pinned My Circle tile + sidebar show the same count
       CircleBadges.instance.setUnread(b.myCircleUnread);
       if (mounted) setState(() => _badges = b);
+      HomeBadges.writeCached(app.user?.id, b); // home-slownet
     } catch (_) {/* best-effort: offline/server down — keep last counts */}
     // home-circle: missed-call dot (throttled; never throws)
     await CircleBadges.instance.refreshMissed(app.api);

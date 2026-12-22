@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../feature_flags.dart' show FeatureFlags;
 import '../../home_api.dart';
 import '../../messaging/badges_bus.dart';
+import '../../offline/net_status.dart'; // home-slownet
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/chatnav.dart';
@@ -77,9 +80,17 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
     // one: on v2 that means the Assisto AI chat screen.
     HomeChatLink.register(onNew: _newChat, onOpen: _openHomeChat);
     if (widget.debugBadges == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _loadBadges());
+      // home-slownet: the last counts from the phone first (no network
+      // wait), then the server's.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showCachedBadges();
+        _loadBadges();
+      });
     }
     BadgesBus.instance.tick.addListener(_onBadgesTick);
+    // home-slownet: back online after an offline / no-answer spell -> the
+    // badges and Discover refresh by themselves (no app resume needed).
+    NetStatus.instance.onBackOnline(_onBackOnline);
     // launch: a fresh flag answer may hide / show the Photo Studio button.
     FeatureFlags.instance.addListener(_onFlags);
   }
@@ -92,10 +103,28 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
     if (mounted && widget.debugBadges == null) _loadBadges();
   }
 
+  void _onBackOnline() {
+    if (!mounted) return;
+    _onBadgesTick();
+    _refreshDiscover?.call();
+  }
+
+  bool _liveBadges = false; // home-slownet: a server answer already shown
+
+  Future<void> _showCachedBadges() async {
+    final app = context.read<AppState>();
+    if (!app.loggedIn) return;
+    final b = await HomeBadges.readCached(app.user?.id);
+    if (b == null || _liveBadges || !mounted) return;
+    CircleBadges.instance.setUnread(b.myCircleUnread);
+    setState(() => _badges = b);
+  }
+
   @override
   void dispose() {
     HomeChatLink.unregister(_newChat);
     BadgesBus.instance.tick.removeListener(_onBadgesTick);
+    NetStatus.instance.removeBackOnline(_onBackOnline);
     FeatureFlags.instance.removeListener(_onFlags);
     WidgetsBinding.instance.removeObserver(this);
     _scroll.dispose();
@@ -116,8 +145,10 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
     if (!app.loggedIn) return;
     try {
       final b = await app.api.homeBadges();
+      _liveBadges = true;
       CircleBadges.instance.setUnread(b.myCircleUnread);
       if (mounted) setState(() => _badges = b);
+      unawaited(HomeBadges.writeCached(app.user?.id, b)); // home-slownet
     } catch (_) {/* offline: keep the last counts */}
     await CircleBadges.instance.refreshMissed(app.api);
   }

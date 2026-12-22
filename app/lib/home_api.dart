@@ -2,6 +2,7 @@ import 'api.dart';
 import 'config.dart';
 import 'package:flutter/foundation.dart';
 import 'diag/device_facts.dart';
+import 'offline/offline_store.dart'; // home-slownet
 import 'feature_gates.dart' show kMedicalFeaturesAllowed, kMedicalRoutes;
 
 
@@ -106,6 +107,30 @@ class HomeBadges {
   final int notifUnseen;
   const HomeBadges({this.myCircleUnread = 0, this.notifUnseen = 0});
   static const empty = HomeBadges();
+
+  /// home-slownet: the last counts this account saw, kept on the phone
+  /// (OfflineStore: encrypted, per account, wiped on sign-out) so a start
+  /// with no / slow network shows them at once instead of 0.
+  static const cacheSlot = 'home_badges';
+
+  static Future<HomeBadges?> readCached(Object? uid) async {
+    try {
+      final v = await OfflineStore.instance.read(uid, cacheSlot);
+      if (v is! Map) return null;
+      return HomeBadges(
+          myCircleUnread: HomeApi._asInt(v['c']),
+          notifUnseen: HomeApi._asInt(v['n']));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> writeCached(Object? uid, HomeBadges b) async {
+    try {
+      await OfflineStore.instance
+          .write(uid, cacheSlot, {'c': b.myCircleUnread, 'n': b.notifUnseen});
+    } catch (_) {}
+  }
 }
 
 /// One ranked home prompt card from the engine. [text] is the already-localised

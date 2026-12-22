@@ -396,16 +396,36 @@ def create_request(user, order_pk, reason="", now=None):
     return r
 
 
-def review_row(r, now=None):
-    """Everything the Owner Admin refund page shows for one request."""
+def review_row(r, now=None, totals=None, window=None):
+    """Everything the Owner Admin refund page shows for one request.
+    `totals` ({order_id: (granted, used)}) and `window` (hours) let
+    review_rows() build many rows with constant queries."""
     from . import orders as O
     now = now or timezone.now()
     o = r.order
-    sug, u = O.suggested_refund(o, now) if o else (Decimal(0), {})
+    t = None if totals is None or o is None else totals.get(o.pk, (0, 0))
+    sug, u = O.suggested_refund(o, now, t) if o else (Decimal(0), {})
+    if o is None:
+        inw = False
+    elif window is None:
+        inw = in_window(o, now)
+    else:
+        inw = (now - o.purchased_at) <= timedelta(hours=window)
     return {"r": r, "o": o, "suggested": sug, "usage": u,
             "hours_since": round((now - o.purchased_at).total_seconds() / 3600.0, 1) if o else None,
-            "in_window": in_window(o, now) if o else False,
+            "in_window": inw,
             "steps": console_steps(o, sug) if o else []}
+
+
+def review_rows(reqs, now=None):
+    """review_row() for many requests (select_related("order")): one lot
+    query and one config read in total, not per row (owner-admin-leftovers)."""
+    from . import orders as O
+    now = now or timezone.now()
+    reqs = list(reqs)
+    totals = O.lot_totals([r.order_id for r in reqs])
+    window = window_hours()
+    return [review_row(r, now, totals, window) for r in reqs]
 
 
 def console_steps(order, amount):

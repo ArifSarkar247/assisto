@@ -98,6 +98,13 @@ def payments(request):
             if not reason:
                 ctx["error"] = T["err_reason"]
                 status = 400
+            elif request.POST.get("confirm") != "1":
+                # owner-admin-leftovers: reverses the grant + revenue — needs
+                # the "I am sure" tick, checked here on the server
+                S.audit(request, request.owner, "payments.refund", "order:%s" % o.pk,
+                        after={"error": "confirm_needed", "_reason": reason}, ok=False)
+                ctx["error"] = T["m_confirm_act"]
+                status = 400
             else:
                 before = {"status": o.status}
                 o2, changed = service.refund_order(o, actor=request.owner, reason=reason)

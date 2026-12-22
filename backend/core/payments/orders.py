@@ -139,14 +139,33 @@ def current_sub_order(token_hash, channel="play"):
             .order_by("-period_end", "-id").first())
 
 
-def usage(order, now=None):
-    """Numbers for the refund screens: credits granted / used, days used."""
+def lot_totals(order_ids):
+    """{order_id: (granted, used)} for many orders in ONE query — the numbers
+    usage() reads (owner-admin-leftovers: the refunds page was 2 queries/row).
+    granted skips scheduled lots, used counts every lot, like usage()."""
+    from ..models import CreditLot
+    from django.db.models import Q, Sum
+    ids = [i for i in order_ids if i]
+    if not ids:
+        return {}
+    return {r["order_id"]: (int(r["g"] or 0), int(r["u"] or 0))
+            for r in CreditLot.objects.filter(order_id__in=ids).order_by()
+            .values("order_id").annotate(g=Sum("granted", filter=~Q(status="scheduled")),
+                                         u=Sum("spent"))}
+
+
+def usage(order, now=None, totals=None):
+    """Numbers for the refund screens: credits granted / used, days used.
+    `totals` = lot_totals()[order.pk] when already fetched in bulk."""
     from ..models import CreditLot
     from django.db.models import Sum
     now = now or timezone.now()
-    lots = CreditLot.objects.filter(order=order)
-    granted = int(lots.exclude(status="scheduled").aggregate(s=Sum("granted"))["s"] or 0)
-    used = int(lots.aggregate(s=Sum("spent"))["s"] or 0)
+    if totals is not None:
+        granted, used = totals
+    else:
+        lots = CreditLot.objects.filter(order=order)
+        granted = int(lots.exclude(status="scheduled").aggregate(s=Sum("granted"))["s"] or 0)
+        used = int(lots.aggregate(s=Sum("spent"))["s"] or 0)
     planned = int(order.credits_planned or 0) or granted
     if order.kind == "pack":
         planned = planned or int((catalog.describe(order.sku) or {}).get("credits") or 0)
@@ -159,10 +178,10 @@ def usage(order, now=None):
             "days_total": round(days_total, 2), "days_used": round(days_used, 2)}
 
 
-def suggested_refund(order, now=None):
+def suggested_refund(order, now=None, totals=None):
     """price x min(unused credits share, unused days share) — the unused part
     only (rule K). Packs have no days, so only the credits share counts."""
-    u = usage(order, now)
+    u = usage(order, now, totals)
     price = Decimal(order.price or 0) - Decimal(order.refunded_amount or 0)
     if price <= 0:
         return Decimal("0.00"), u

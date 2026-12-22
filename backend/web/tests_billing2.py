@@ -40,10 +40,10 @@ class BillingPanelTests(OwnerBase):
         r = self.c.get("/owner/payments/refunds?lang=bn")
         self.assertContains(r, "প্রস্তাবিত রিফান্ড")
         bad = self.post("/owner/payments/refunds", {"req": req.pk, "action": "approve_custom",
-                                                    "amount": "999", "note": "x"})
+                                                    "amount": "999", "note": "x", "confirm": "1"})
         self.assertEqual(bad.status_code, 400)
         ok = self.post("/owner/payments/refunds", {"req": req.pk, "action": "approve_custom",
-                                                   "amount": "10.00", "note": "half"})
+                                                   "amount": "10.00", "note": "half", "confirm": "1"})
         self.assertEqual(ok.status_code, 302)
         req.refresh_from_db()
         self.assertEqual((req.status, req.approved_amount), ("manual", Decimal("10.00")))
