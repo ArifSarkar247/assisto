@@ -64,11 +64,16 @@ if [ -n "${VAL[SHARE_SECRET_VIP]}" ] && { [ "${VAL[SHARE_SECRET_VIP]}" = "${VAL[
   echo "Warning: two channels have the SAME secret — each channel should have its own."
 fi
 
+# SHARE_WEBHOOK_SECRET (22 Dec, Telegram=Assisto order): the one shared
+# secret of POST /api/v1/share/webhook, loaded from ~/assisto-link — never
+# asked here, but always KEPT when this script rewrites the file.
+VAL[SHARE_WEBHOOK_SECRET]="${OLD[SHARE_WEBHOOK_SECRET]-}"
+
 tmp="$(mktemp "${OUT}.XXXXXX")"
 chmod 600 "$tmp"
 {
   echo "# Written by migration/set_share_keys.sh on $(date -u +%Y-%m-%dT%H:%MZ). Never commit or share."
-  for k in SHARE_API_KEY SHARE_SECRET_VIP SHARE_SECRET_PUBLIC SHARE_SECRET_ADMIN SHARE_BOT_SECRET; do
+  for k in SHARE_API_KEY SHARE_SECRET_VIP SHARE_SECRET_PUBLIC SHARE_SECRET_ADMIN SHARE_BOT_SECRET SHARE_WEBHOOK_SECRET; do
     printf "%s='%s'\n" "$k" "${VAL[$k]-}"
   done
 } > "$tmp"
