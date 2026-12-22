@@ -135,10 +135,24 @@ void registerFamilyV3Flows() {
     await f.step('A keeps Family open; B adds a task -> it appears with no pull', () async {
       FamilyV3Screen.pollEvery = const Duration(seconds: 4);
       await f.pushScreen(const FamilyV3Screen(), settleSeconds: 3);
+      // fam13c (nightly 50952333323): A looks at the Tasks section FIRST,
+      // then B adds. The old wait (scrollToBuilt AFTER B's add) raced the
+      // 4 s poll: its finger drags only go DOWN, reached "Leave this family"
+      // before the poll brought the task in, and the new tile (above, off
+      // screen, never built by the lazy list) could not be found. The app HAD
+      // refreshed (django.log: board 1473 -> 1700 bytes right after the POST,
+      // and on every poll after). Now: Tasks header at the top of the view,
+      // no drag while waiting (so no pull-to-refresh can help), and the tile
+      // must be ON SCREEN (hit-testable) within 20 s = five 4 s polls.
+      final header = find.byKey(const ValueKey('fc3-tasks'));
+      await f.scrollToBuilt(header, seconds: 20, what: 'Tasks section');
+      await f.tester.ensureVisible(header);
+      await f.tester.pump(const Duration(milliseconds: 400));
       final r = await f.net(() => apiB.postJson('/family/v3/families/$fid/tasks',
           {'title': title, 'kind': 'other'}));
       taskId = (((r['task'] ?? r) as Map)['id'] as num).toInt();
-      await f.scrollToBuilt(find.text(title), seconds: 30, what: 'B\'s task on A\'s open screen');
+      await f.waitFor(find.text(title).hitTestable(),
+          seconds: 20, what: 'B\'s task on A\'s open screen (no pull)');
       await f.shot('live_task');
     });
     await f.step('A deletes the task (asks first) -> gone on the server', () async {
