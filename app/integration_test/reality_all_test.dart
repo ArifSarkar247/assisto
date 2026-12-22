@@ -191,6 +191,7 @@ void main() {
   if (only.split(',').contains('agentvoice')) {
     registerAgentCoreFlows();
     registerVoiceActionFlows();
+    registerVoiceGuardFlows(); // voice-actions 22 Dec: va6 wrong-action guards
   }
   // e2e-22-37: Photo Studio (row 22) + food photo -> calories (row 37) ->
   // opt-in (e2e.yml start+photofood)

@@ -591,7 +591,8 @@ class VaYesNo {
   static const _yes = [
     'yes', 'yeah', 'yep', 'yup', 'sure', 'ok', 'okay', 'do it', 'confirm',
     'go ahead', 'call', 'send',
-    'ha', 'haa', 'hae', 'hya', 'hmm', 'ji', 'jee', 'thik ache', 'koro', 'dao',
+    // no 'hmm': an English / Banglish hesitation, never a yes (voice-actions)
+    'ha', 'haa', 'hae', 'hya', 'ji', 'jee', 'thik ache', 'koro', 'dao',
     '\u09b9\u09cd\u09af\u09be\u0981', '\u09b9\u09cd\u09af\u09be', '\u09b9\u09be\u0981', '\u099c\u09bf', '\u099c\u09cd\u09ac\u09bf', '\u09a0\u09bf\u0995 \u0986\u099b\u09c7', '\u0995\u09b0\u09cb', '\u09a6\u09be\u0993', '\u09b9\u09c1\u09ae',
   ];
 
@@ -761,6 +762,141 @@ class VoiceIntentParser {
   /// Parse an utterance. [detectRoute] (optional) maps an English
   /// "open X" phrase to an in-app ChatNav route.
   static VaIntent parse(String raw, {String? Function(String)? detectRoute}) {
+    final r = _parse(raw, detectRoute: detectRoute);
+    // voice-actions (22 Dec): "don't call Karim" / "call koro na" never
+    // becomes the action itself — the Assisto agent answers instead. SOS is
+    // exempt: a panicked "na na, bachao" must still reach the SOS card (which
+    // has its own Cancel and a cancellable countdown).
+    if (r.action != VaAction.sos &&
+        r.action != VaAction.unknown &&
+        negated(stripWake(VaText.norm(raw)))) {
+      return VaIntent(VaAction.unknown, raw);
+    }
+    return r;
+  }
+
+  // ---- voice-actions (22 Dec) safety vocabulary -----------------------------
+
+  static final _negLatin = RegExp(
+      r"(?:^| )(?:don'?t|don t|do not|never|no need to)(?: you)?(?: ever)? "
+      r'(?:call|phone|dial|ring|text|message|sms|send|whatsapp|remind|set|'
+      r'start|share|write|tell|wake|pay|transfer|turn on|open|play)(?![a-z])');
+  // the word right before a final "na": the action verb itself
+  static final _negVerbs = {
+    ...[
+      'dio', 'diyo', 'dao', 'koro', 'korbe', 'korben', 'korbo', 'korio',
+      'koriyo', 'dibe', 'diben', 'diba', 'pathao', 'pathabe', 'pathaben',
+      'lagbe', 'hobe', 'debe', 'deben', 'den', 'lagio', 'lagao', 'kor',
+      'dite', 'korte',
+      '\u09a6\u09bf\u0993', '\u09a6\u09bf\u09af\u09bc\u09cb', '\u09a6\u09be\u0993', '\u0995\u09b0\u09cb', '\u0995\u09b0\u09ac\u09c7', '\u0995\u09b0\u09ac\u09c7\u09a8', '\u0995\u09b0\u09ac\u09cb', '\u0995\u09b0\u09ac', '\u0995\u09b0\u09bf\u0993', '\u09a6\u09bf\u09ac\u09c7', '\u09a6\u09bf\u09ac\u09c7\u09a8', '\u09a6\u09bf\u09ac\u09be', '\u09aa\u09be\u09a0\u09be\u0993', '\u09aa\u09be\u09a0\u09be\u09ac\u09c7', '\u09aa\u09be\u09a0\u09be\u09ac\u09c7\u09a8', '\u09b2\u09be\u0997\u09ac\u09c7', '\u09b9\u09ac\u09c7', '\u09a6\u09c7\u09ac\u09c7', '\u09a6\u09c7\u09ac\u09c7\u09a8', '\u09a6\u09bf\u09a8', '\u09b2\u09be\u0997\u09bf\u0993', '\u09b2\u09be\u0997\u09be\u0993',
+    ].map(VaText.norm)
+  };
+  static final _negWords = {
+    ...['na', 'naa', 'nah', '\u09a8\u09be', '\u09a8\u09be\u09b9'].map(VaText.norm)
+  };
+  static final _negTail = _n([
+    'dorkar nai', 'dorkar nei', 'lagbe na',
+    '\u09a6\u09b0\u0995\u09be\u09b0 \u09a8\u09c7\u0987', '\u09a6\u09b0\u0995\u09be\u09b0 \u09a8\u09be\u0987',
+  ]);
+  // "ektu call koro na" is a soft REQUEST in Bangla, not a "don't"
+  static final _softAsk = _n(['ektu', 'akta', '\u098f\u0995\u099f\u09c1']);
+  static final _tailFillers = {
+    ...['please', 'pls', 'plz', 'ekhon', 'kintu', 'okay', 'ok',
+      '\u098f\u0996\u09a8', '\u09aa\u09cd\u09b2\u09bf\u099c'].map(VaText.norm)
+  };
+
+  /// True when the user said NOT to do the action ("don't call Karim",
+  /// "call koro na", "\u0995\u09b0\u09bf\u09ae\u0995\u09c7 \u0995\u09b2 \u09a6\u09bf\u0993 \u09a8\u09be", "call korar dorkar nai").
+  /// "bhule jeo na" (don't forget) / "don't forget" are not negations of the
+  /// action and stay positive.
+  static bool negated(String text) {
+    final t = text.replaceAll('’', "'");
+    if (_negLatin.hasMatch(t)) return true;
+    final w = t.split(' ').where((x) => x.isNotEmpty).toList();
+    while (w.isNotEmpty && _tailFillers.contains(w.last)) {
+      w.removeLast();
+    }
+    final tail = w.join(' ');
+    if (_negTail.any((k) => tail.endsWith(k))) return true;
+    if (w.length >= 2 &&
+        _negWords.contains(w.last) &&
+        _negVerbs.contains(w[w.length - 2])) {
+      return !VaText.any(text, _softAsk);
+    }
+    return false;
+  }
+
+  // money: Assisto never moves money by voice — and never logs a transfer
+  // as the user's own expense either; the agent answers instead.
+  static final _wallets = _n([
+    'bkash', 'b kash', 'bikash', 'nagad', 'rocket', 'upay',
+    '\u09ac\u09bf\u0995\u09be\u09b6', '\u09b0\u0995\u09c7\u099f',
+  ]);
+  static final _moneyVerbs = _n([
+    'pay', 'transfer', 'send', 'send money', 'give', 'cash out', 'cashout',
+    'pathao', 'pathiye', 'pathan',
+    '\u09aa\u09be\u09a0\u09be\u0993', '\u09aa\u09be\u09a0\u09be\u09a8', '\u09aa\u09be\u09a0\u09be\u09ac\u09c7', '\u09aa\u09be\u09a0\u09bf\u09af\u09bc\u09c7', '\u099f\u09cd\u09b0\u09be\u09a8\u09cd\u09b8\u09ab\u09be\u09b0',
+  ]);
+  static final _giveVerbs = _n([
+    'dao', 'dio', 'diyo', 'den', 'diye dao',
+    '\u09a6\u09be\u0993', '\u09a6\u09bf\u0993', '\u09a6\u09bf\u09af\u09bc\u09cb', '\u09a6\u09bf\u09a8', '\u09a6\u09bf\u09af\u09bc\u09c7 \u09a6\u09be\u0993',
+  ]);
+
+  /// "Karim ke 500 taka dao", "pay 1000 taka to Karim", "bKash e 500 pathao".
+  static bool moneyTransfer(String text) {
+    if (VaText.any(text, _expenseWords)) return false; // "500 taka khoroch likhe dao"
+    final wallet = VaText.any(text, _wallets);
+    if (!wallet && !VaText.any(text, _currency)) return false;
+    if (wallet || VaText.any(text, _moneyVerbs)) return true;
+    if (!VaText.any(text, _giveVerbs)) return false;
+    // give + a person: "karim ke", "karim re", "to karim", "\u0995\u09b0\u09bf\u09ae\u0995\u09c7"
+    return text.split(' ').any((w) =>
+        w == 'ke' ||
+        w == 're' ||
+        w == 'to' ||
+        (VaText.isBangla(w) && w.length > 2 && w.endsWith('\u0995\u09c7')));
+  }
+
+  /// False when the words must never be handed to the AI router (which can
+  /// only answer with a phone ACTION): a negated command, a money transfer,
+  /// or turning an alarm / timer / reminder off. The agent answers instead.
+  static bool routerSafe(String raw) {
+    final t = stripWake(VaText.norm(raw));
+    if (negated(t)) return false;
+    if (VaText.amount(t) != null && moneyTransfer(t)) return false;
+    if (VaText.any(t, _wallets)) return false;
+    final clockThing = VaText.any(t, _timer) ||
+        VaText.any(t, _alarm) ||
+        VaText.any(t, _remind);
+    return !(clockThing &&
+        (VaText.any(t, _off) || VaText.any(t, _cancelWords)));
+  }
+
+  static final _cancelWords = _n([
+    'cancel', 'delete', 'remove', 'clear', 'bad dao', 'baad dao',
+    'muche dao', 'mucho', 'batil',
+    '\u09ac\u09be\u09a4\u09bf\u09b2', '\u09ae\u09c1\u099b\u09c7', '\u09ae\u09c1\u099b\u09cb', '\u09ac\u09be\u09a6 \u09a6\u09be\u0993',
+  ]);
+
+  // "phone" / "call" used as a THING, not as "make a call"
+  static final _callNoun = _n([
+    'battery', 'charge', 'charger', 'charging', 'lost', 'missing', 'stolen',
+    'hariye', 'haray', 'harai', 'haraise', 'haraiche', 'harano', 'churi',
+    'chori', 'kothay', 'where', 'history', 'log', 'logs', 'missed', 'last',
+    'recent', 'recents', 'silent', 'vibrate', 'volume', 'setting',
+    'settings', 'storage', 'hang', 'who', 'whose', 'my phone', 'amar phone',
+    'phone er', 'phoner', 'phone ta', 'phone ti', 'number of', 'number ki',
+    'number koto', "'s number", 'what is',
+    '\u09ac\u09cd\u09af\u09be\u099f\u09be\u09b0\u09bf', '\u099a\u09be\u09b0\u09cd\u099c', '\u09b9\u09be\u09b0\u09bf\u09af\u09bc\u09c7', '\u09b9\u09be\u09b0\u09be\u09a8\u09cb', '\u099a\u09c1\u09b0\u09bf', '\u0995\u09cb\u09a5\u09be\u09af\u09bc', '\u09ae\u09bf\u09b8\u09a1', '\u09b8\u09be\u0987\u09b2\u09c7\u09a8\u09cd\u099f', '\u09ad\u09b2\u09bf\u0989\u09ae', '\u09b8\u09c7\u099f\u09bf\u0982', '\u0986\u09ae\u09be\u09b0 \u09ab\u09cb\u09a8', '\u09ab\u09cb\u09a8\u09c7\u09b0', '\u09ab\u09cb\u09a8\u099f\u09be', '\u09ab\u09cb\u09a8\u099f\u09bf', '\u09a8\u09ae\u09cd\u09ac\u09b0 \u0995\u09a4', '\u09a8\u09ae\u09cd\u09ac\u09b0 \u0995\u09bf', '\u09a8\u09ae\u09cd\u09ac\u09b0 \u0995\u09c0', '\u09b2\u09be\u09b8\u09cd\u099f', '\u09b9\u09bf\u09b8\u09cd\u099f\u09b0\u09bf',
+  ]);
+
+  // a short "emergency …" that is a QUESTION ("emergency number ki")
+  static final _question = _n([
+    'number', 'ki', 'what', 'koto', 'kothay', 'how', 'nombor', 'which',
+    '\u09a8\u09ae\u09cd\u09ac\u09b0', '\u0995\u09a4', '\u0995\u09c0', '\u0995\u09bf', '\u0995\u09cb\u09a5\u09be\u09af\u09bc', '\u0995\u09c7\u09ae\u09a8', '\u09a8\u09be\u09ae\u09cd\u09ac\u09be\u09b0',
+  ]);
+
+  static VaIntent _parse(String raw, {String? Function(String)? detectRoute}) {
     final text = stripWake(VaText.norm(raw));
     if (text.isEmpty) return VaIntent(VaAction.unknown, raw);
     final hasOpen = VaText.any(text, _open);
@@ -770,6 +906,7 @@ class VoiceIntentParser {
         (VaText.any(text, _sos) ||
             (VaText.any(text, _sosShort) &&
                 text.split(' ').length <= 3 &&
+                !VaText.any(text, _question) &&
                 !VaText.any(text, _call)))) {
       return VaIntent(VaAction.sos, raw);
     }
@@ -777,6 +914,23 @@ class VoiceIntentParser {
     // 2. Reminder (before call: "remind me at 5 to call mum").
     if (VaText.any(text, _remind)) {
       final clock = extractClock(text);
+      // "cancel / delete my reminder" -> the reminders list, never a new
+      // reminder titled "cancel".
+      if (VaText.any(text, _cancelWords) || VaText.any(text, _off)) {
+        var rest = VaText.strip(
+            text, [..._remind, ..._cancelWords, ..._off, ..._timeWords]);
+        if (clock != null && clock.span.isNotEmpty) {
+          rest = rest.replaceFirst(clock.span, ' ');
+        }
+        rest = VaText.dropWords(rest.replaceAll(RegExp(r'\b\d+\b'), ' '), {
+          ..._fillers,
+          ...['all', 'at', 'on', 'this', 'that', 'sob', 'shob', 'reminders',
+            'am', 'pm', 'tay', 'ta', 'tar'].map(VaText.norm),
+        });
+        if (rest.isEmpty) {
+          return VaIntent(VaAction.openScreen, raw, route: 'reminders');
+        }
+      }
       var title = VaText.strip(text, [..._remind, ..._timeWords]);
       if (clock != null && clock.span.isNotEmpty) {
         title = title.replaceFirst(clock.span, ' ');
@@ -793,6 +947,15 @@ class VoiceIntentParser {
       }
       return VaIntent(VaAction.reminder, raw,
           clock: clock, message: title.isEmpty ? null : title);
+    }
+
+    // 3./4. "turn off / cancel the alarm / timer" is not "set a new one":
+    // Assisto cannot switch off the Clock app's alarms, so the agent
+    // answers honestly instead.
+    final clockThing = VaText.any(text, _timer) || VaText.any(text, _alarm);
+    if (clockThing &&
+        (VaText.any(text, _off) || VaText.any(text, _cancelWords))) {
+      return VaIntent(VaAction.unknown, raw);
     }
 
     // 3. Timer.
@@ -813,6 +976,9 @@ class VoiceIntentParser {
 
     // 6. Expense: an amount AND (an expense word OR "taka").
     final amt = VaText.amount(text);
+    if (amt != null && moneyTransfer(text)) {
+      return VaIntent(VaAction.unknown, raw);
+    }
     if (amt != null &&
         (VaText.any(text, _expenseWords) || VaText.any(text, _currency)) &&
         !VaText.any(text, _notExpense)) {
@@ -895,7 +1061,10 @@ class VoiceIntentParser {
         return VaIntent(VaAction.navigate, raw, target: _stripLocative(place));
       }
     }
-    // 9. Call.
+    // 9. Call ("my phone is lost", "call history" are not calls).
+    if (VaText.any(text, _call) && VaText.any(text, _callNoun)) {
+      return VaIntent(VaAction.unknown, raw);
+    }
     if (VaText.any(text, _call) && !(hasOpen && _isOnly(text, _call, _open))) {
       var who = VaText.strip(text, _call);
       who = _cleanName(who);

@@ -197,4 +197,24 @@ void main() {
       expect(VaYesNo.classify('wait'), false);
     });
   });
+
+  group('never handed to the AI router (it only answers with an action)', () {
+    for (final s in [
+      "don't call karim",
+      'করিমকে কল দিও না',
+      'karim ke 500 taka dao',
+      'bkash e rahim ke pathao',
+      'turn off the 7 am alarm',
+      'reminder bondho koro',
+    ]) {
+      test(s, () => expect(VoiceIntentParser.routerSafe(s), isFalse));
+    }
+    for (final s in [
+      'ammu re ekta call lagao',
+      'kal sokale amake uthiye dio',
+      'nanu ke protidin khoj nite bolo',
+    ]) {
+      test(s, () => expect(VoiceIntentParser.routerSafe(s), isTrue));
+    }
+  });
 }

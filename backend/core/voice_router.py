@@ -41,7 +41,10 @@ TASK = (
     "- none: anything else (questions, chat, other apps, unclear).\n"
     "Rules: never guess a phone number; keep the user's own words for message (same language); "
     "'sokal' = morning, 'bikal' = afternoon, 'rat' = night (pick a sensible 24 h time); "
-    "'kal' after a time means tomorrow. Empty string for unknown keys."
+    "'kal' after a time means tomorrow. Empty string for unknown keys. "
+    "If the user says NOT to do something (don't, never, 'korbo na', 'dio na'), asks to send / pay / "
+    "transfer money (bKash, Nagad, Rocket, 'taka dao'), or asks to turn OFF / cancel / delete an alarm "
+    "or reminder, the action is none."
 )
 
 _TIME = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
@@ -102,6 +105,86 @@ def validate(d):
     return out
 
 
+# ---- deterministic guards (22 Dec, rows 19/20) -------------------------------
+# Mirrors VoiceIntentParser.negated / moneyTransfer and the alarm-off rule in
+# app/lib/voice/voice_intents.dart. Checked BEFORE the model: a negated
+# command, a money transfer or "turn the alarm off" can never become a phone
+# action, whatever the model would say (and costs nothing).
+_NEG_EN = re.compile(
+    r"(?:^|\s)(?:don'?t|don t|do not|never|no need to)(?:\s+you)?(?:\s+ever)?\s+"
+    r"(?:call|phone|dial|ring|text|message|sms|send|whatsapp|remind|set|start|share|write|"
+    r"tell|wake|pay|transfer|turn on|open|play)(?![a-z])")
+_NEG_VERBS = {
+    "dio", "diyo", "dao", "koro", "korbe", "korben", "korbo", "korio", "koriyo", "dibe",
+    "diben", "diba", "pathao", "pathabe", "pathaben", "lagbe", "hobe", "debe", "deben",
+    "den", "lagio", "lagao", "kor", "dite", "korte",
+    "দিও", "দিয়ো", "দাও", "করো", "করবে", "করবেন", "করবো", "করব", "করিও", "দিবে", "দিবেন", "দিবা",
+    "পাঠাও", "পাঠাবে", "পাঠাবেন", "লাগবে", "হবে", "দেবে", "দেবেন", "দিন", "লাগিও", "লাগাও",
+}
+_NEG_WORDS = {"na", "naa", "nah", "না", "নাহ"}
+_NEG_TAIL = ("dorkar nai", "dorkar nei", "lagbe na", "দরকার নেই", "দরকার নাই")
+_SOFT_ASK = ("ektu", "akta", "একটু")
+_TAIL_FILL = {"please", "pls", "plz", "ekhon", "kintu", "okay", "ok", "এখন", "প্লিজ"}
+_WALLETS = re.compile(r"(?:^|\s)(?:b ?kash|bikash|nagad|rocket|upay)(?![a-z])|বিকাশ|রকেট")
+_CURRENCY = re.compile(r"(?:^|\s|\d)(?:taka|tk|bdt)(?![a-z])|টাকা|৳")
+_MONEY_VERB = re.compile(r"(?:^|\s)(?:pay|transfer|send|give|cash ?out|pathao|pathiye|pathan)(?![a-z])"
+                         r"|পাঠাও|পাঠান|পাঠাবে|পাঠিয়ে|ট্রান্সফার")
+_GIVE = re.compile(r"(?:^|\s)(?:dao|dio|diyo|den)(?![a-z])|দাও|দিও|দিয়ো|দিন")
+_PERSON = re.compile(r"(?:^|\s)(?:ke|re|to)(?:\s|$)|\S{2,}কে(?:\s|$)")
+_EXPENSE = re.compile(r"(?:^|\s)(?:spent|spend|expense|paid|bought|cost|khoroch|khorch|khorcha|kinlam|kinechi)(?![a-z])"
+                      r"|খরচ|কিনলাম|কিনেছি")
+_CLOCK = re.compile(r"(?:^|\s)(?:alarm|timer|remind|reminder)(?![a-z])|অ্যালার্ম|এলার্ম|টাইমার|রিমাইন্ডার")
+_OFF = re.compile(r"(?:^|\s)(?:off|turn off|switch off|disable|stop|cancel|delete|remove|clear|bondho|bondo|"
+                  r"bad dao|baad dao|muche dao|mucho|batil)(?![a-z])|বন্ধ|বাতিল|মুছে|মুছো|বাদ দাও|অফ")
+
+
+def _norm(text):
+    t = (text or "").lower().replace("’", "'").replace("\u09df", "\u09af\u09bc")
+    t = re.sub(r"[,!?;\"“”‘’।]", " ", t)
+    return " ".join(t.split())
+
+
+def negated(text):
+    t = _norm(text)
+    if _NEG_EN.search(t):
+        return True
+    w = t.split()
+    while w and w[-1] in _TAIL_FILL:
+        w.pop()
+    tail = " ".join(w)
+    if any(tail.endswith(k) for k in _NEG_TAIL):
+        return True
+    if len(w) >= 2 and w[-1] in _NEG_WORDS and w[-2] in _NEG_VERBS:
+        return not any(re.search(r"(?:^|\s)" + re.escape(k) + r"(?:\s|$)", t) for k in _SOFT_ASK)
+    return False
+
+
+def money_transfer(text):
+    t = _norm(text)
+    if _EXPENSE.search(t):
+        return False
+    wallet = bool(_WALLETS.search(t))
+    if wallet or (_CURRENCY.search(t) and _MONEY_VERB.search(t)):
+        return True
+    return bool(_CURRENCY.search(t) and _GIVE.search(t) and _PERSON.search(t))
+
+
+def turn_off(text):
+    t = _norm(text)
+    return bool(_CLOCK.search(t) and _OFF.search(t))
+
+
+def guard(text):
+    """'negated' | 'money' | 'turn_off' | None."""
+    if negated(text):
+        return "negated"
+    if money_transfer(text):
+        return "money"
+    if turn_off(text):
+        return "turn_off"
+    return None
+
+
 def _cap_key(user):
     return f"va_route_n:{user.pk}:{timezone.localdate().isoformat()}"
 
@@ -111,6 +194,9 @@ def route(user, text, lang="bn"):
     text = _s(text, MAX_TEXT)
     if not text:
         return {"action": "none", "reason": "empty"}
+    why = guard(text)
+    if why:
+        return {"action": "none", "reason": why}
     k = _cap_key(user)
     used = cache.get(k, 0)
     if used >= DAILY_CAP:
