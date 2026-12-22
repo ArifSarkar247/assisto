@@ -150,10 +150,12 @@ class _JobFindScreenState extends State<JobFindScreen> {
       return;
     }
     if (!mounted || id == null) return;
-    await _askDeadline('${j['title'] ?? ''}', 'job:$id');
+    // careermkt: a source that publishes the closing date (ReliefWeb) opens
+    // the picker ON that date instead of a guessed "in 7 days"
+    await _askDeadline('${j['title'] ?? ''}', 'job:$id', known: DateTime.tryParse('${j['deadline'] ?? ''}'));
   }
 
-  Future<void> _askDeadline(String title, String ref) async {
+  Future<void> _askDeadline(String title, String ref, {DateTime? known}) async {
     final now = DateTime.now();
     final want = await showAppSheet<bool>(
       context: context,
@@ -175,11 +177,15 @@ class _JobFindScreenState extends State<JobFindScreen> {
       ),
     );
     if (want != true || !mounted) return;
+    final last = now.add(const Duration(days: 365));
+    final initial = known != null && known.isAfter(now) && known.isBefore(last)
+        ? known
+        : now.add(const Duration(days: 7));
     final d = await showDatePicker(
         context: context,
         firstDate: now,
-        lastDate: now.add(const Duration(days: 365)),
-        initialDate: now.add(const Duration(days: 7)));
+        lastDate: last,
+        initialDate: initial);
     if (d == null || !mounted) return;
     try {
       final iso = '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

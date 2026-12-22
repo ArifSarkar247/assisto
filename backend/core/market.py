@@ -27,6 +27,7 @@ Money is in POISHA everywhere; the app sends whole taka.
 import logging
 import math
 import re
+import unicodedata
 from datetime import timedelta
 from decimal import Decimal
 
@@ -205,6 +206,39 @@ def banned(text):
     return bool(_BANNED_EN.search(t))
 
 
+def _nfc(t):
+    # ড়/য় may arrive pre-composed or as base + nukta — compare one form
+    return unicodedata.normalize("NFC", t or "")
+
+
+# careermkt (legal / safety): Market is cash on delivery only — the Digital
+# Commerce Guidelines 2021 allow no more than 10 % advance without an escrow
+# gateway, and an advance to a stranger's bKash is the #1 Facebook-Marketplace
+# fraud. Before a deal, a seller's offer note may not ask for an advance or
+# carry a phone number (sealed offers; contact opens only after acceptance,
+# inside the deal chat). "No advance needed" stays allowed.
+_ADVANCE_NEG = re.compile(_nfc(
+    r"(\b(no|without|zero|never)\s+(any\s+)?advance\b|"
+    r"(অগ্রিম|অ্যাডভান্স|এডভান্স|আগাম)\s*(টাকা\s*)?(ছাড়া|ছাড়াই|লাগবে\s*না|লাগে\s*না|নেই|নেব\s*না|নিই\s*না|নেওয়া\s*হয়\s*না))"),
+    re.IGNORECASE)
+_ADVANCE = re.compile(_nfc(
+    r"(\badvance\b|\bpre-?pay(ment)?\b|\bpay\s+(first|before)\b|\bbooking\s+money\b|"
+    r"অগ্রিম|অ্যাডভান্স|এডভান্স|আগাম|বুকিং\s*মানি|আগে\s*টাকা\s*(পাঠান|দিন|দিতে))"),
+    re.IGNORECASE)
+_PHONE = re.compile(r"(?:\+?88)?01[3-9]\d{8}")
+_DIGIT_GAP = re.compile(r"(?<=\d)[\s\-.]+(?=\d)")
+
+
+def asks_advance(text):
+    t = _ADVANCE_NEG.sub(" ", _nfc(text))
+    return bool(_ADVANCE.search(t))
+
+
+def has_phone(text):
+    t = _DIGIT_GAP.sub("", (text or "").translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")))
+    return bool(_PHONE.search(t))
+
+
 def _int(v, default=None):
     try:
         if isinstance(v, bool):
@@ -244,6 +278,8 @@ def clean_need(d, now=None):
     desc = str(d.get("description", "")).strip()[:1000]
     if banned(title) or banned(desc):
         return None, "banned_item"
+    if has_phone(title) or has_phone(desc):
+        return None, "contact_in_need"      # sealed until accept (privacy promise)
     qty = _int(d.get("quantity"))
     if qty is None or qty < 1 or qty > LIMITS["max_qty"]:
         return None, "bad_quantity"
@@ -287,6 +323,10 @@ def clean_bid(d):
     notes = " ".join(str(d.get("notes", "")).split())[:300]
     if banned(notes):
         return None, "banned_item"
+    if asks_advance(notes):
+        return None, "advance_in_notes"
+    if has_phone(notes):
+        return None, "contact_in_notes"
     out = {"unit_price": price * 100, "delivery_hours": hours, "notes": notes,
            "bulk_price": None, "bulk_min_qty": 0}
     # bizai: optional bulk tier ("10,000 single, 7,000 each from 10 pieces")

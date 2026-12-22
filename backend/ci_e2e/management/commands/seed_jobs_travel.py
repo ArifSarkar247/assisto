@@ -48,6 +48,19 @@ class Command(BaseCommand):
             gh = len(S.fetch_source({"kind": "greenhouse", "value": "acme-ci", "label": "Acme"}))
         except Exception as e:  # noqa: BLE001
             gh = "error: %s" % e
+        # careermkt: ReliefWeb (NGO / UN jobs) connected with the CI appname;
+        # the fake API (ci_e2e.fakes) answers for it — CI database only
+        from ci_e2e import fakes
+        from core import integrations as I
+        from core.models import Integration
+        I.save("jobs_reliefweb", {"appname": fakes.RELIEFWEB_APPNAME})
+        Integration.objects.filter(slug="jobs_reliefweb").update(status="working")
+        if not getattr(WS._fetch, "__name__", "") == "fake_fetch":
+            WS._fetch = fakes._wrap_ws_fetch(WS._fetch)
+        try:
+            rw = len(S.reliefweb_jobs("officer") or [])
+        except Exception as e:  # noqa: BLE001
+            rw = "error: %s" % e
         comp = unseen.companion("bn")
         checks = [
             ("jobs on for A", FF.is_on("jobs", a, False)),
@@ -55,11 +68,13 @@ class Command(BaseCommand):
             ("unseen_bangladesh on for A", FF.is_on("unseen_bangladesh", a, False)),
             ("Careerjet not connected (honest line)", not WS.careerjet_ready()),
             ("fake Greenhouse board acme-ci: 3 jobs", gh == 3),
+            ("ReliefWeb connected (CI appname)", S.reliefweb_ready()),
+            ("fake ReliefWeb: 2 officer jobs", rw == 2),
             ("travel companion attribution", "তথ্যসূত্র" in (comp.get("attribution") or "")),
         ]
         failed = [n for n, ok in checks if not ok]
         out = {"checks": [{"name": n, "ok": bool(ok)} for n, ok in checks],
-               "failed_critical": failed, "greenhouse": gh}
+               "failed_critical": failed, "greenhouse": gh, "reliefweb": rw}
         with open(opts["out"], "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=1, default=str, ensure_ascii=False)
         self.stdout.write(json.dumps(out, default=str, ensure_ascii=False))
