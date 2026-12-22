@@ -322,14 +322,14 @@ void registerSpeedproofFlows() {
     await f.backToHome();
     await _twice(p, 'quran_list',
         (l) => p.pushTimed(l, const QuranScreen(), ready: find.byKey(const Key('quran-sura-1')),
-            capSeconds: 40));
+            capSeconds: 40, detail: true)); // quranjank: which frames are slow
     await _twice(p, 'quran_ayah', (l) async {
       final s = find.byKey(const Key('quran-sura-2'));
       await f.tester.ensureVisible(s);
       await f.pumpFor(const Duration(milliseconds: 300));
       await p.openTimed(l, () async {
         await f.tester.tap(s, warnIfMissed: false);
-      }, ready: find.byType(QuranReaderScreen));
+      }, ready: find.byType(QuranReaderScreen), detail: true);
     });
   });
 }

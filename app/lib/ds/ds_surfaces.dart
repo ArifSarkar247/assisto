@@ -407,3 +407,88 @@ class DsGroup extends StatelessWidget {
     );
   }
 }
+
+/// quranjank (row 31): [DsGroup] for a LONG list, as a sliver. The very same
+/// card — fill, 1 px border, shadow, top highlight (full look), inset
+/// dividers, the same insets as [DsSurface] (the full look's container
+/// insets its child by the border width; lite's DecoratedBox does not) — but
+/// the rows are built and laid out LAZILY, only those on screen. DsGroup's
+/// Column built every row: all 114 suras on the Quran list's first frame
+/// (a 120 ms UI frame on the 2 GB emulator, perf2gb run 50846511079).
+/// Each row sits on its own transparent [Material] so ink still draws on the
+/// card, as on DsSurface's Material.
+class DsSliverGroup extends StatelessWidget {
+  const DsSliverGroup({super.key, required this.itemCount, required this.itemBuilder});
+
+  final int itemCount;
+  final IndexedWidgetBuilder itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DsTokens.of(context);
+    final lite = DsPerf.liteOf(context);
+    final border = t.isDark ? t.border : t.border.withValues(alpha: 0.7);
+    final deco = BoxDecoration(
+      color: t.card,
+      borderRadius: BorderRadius.circular(DsRadius.card),
+      border: Border.all(color: border),
+      boxShadow: lite ? t.liteShadows : t.shadows,
+    );
+    Widget rows = SliverPadding(
+      padding: const EdgeInsets.symmetric(vertical: Gap.xs),
+      sliver: SliverList.separated(
+        itemCount: itemCount,
+        itemBuilder: (c, i) =>
+            Material(type: MaterialType.transparency, child: itemBuilder(c, i)),
+        separatorBuilder: (_, __) => Divider(
+            height: 1,
+            indent: Gap.lg,
+            endIndent: Gap.lg,
+            color: t.border.withValues(alpha: 0.6)),
+      ),
+    );
+    if (!lite) {
+      rows = SliverPadding(
+        padding: deco.padding,
+        sliver: DecoratedSliver(
+          position: DecorationPosition.foreground,
+          decoration: _TopHighlightDecoration(t.highlight, DsRadius.card),
+          sliver: rows,
+        ),
+      );
+    }
+    return DecoratedSliver(decoration: deco, sliver: rows);
+  }
+}
+
+/// [_TopHighlight] as a Decoration (a sliver has no CustomPaint).
+class _TopHighlightDecoration extends Decoration {
+  const _TopHighlightDecoration(this.color, this.radius);
+  final Color color;
+  final double radius;
+
+  @override
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _TopHighlightBoxPainter(this);
+
+  @override
+  bool operator ==(Object other) =>
+      other is _TopHighlightDecoration && other.color == color && other.radius == radius;
+
+  @override
+  int get hashCode => Object.hash(color, radius);
+}
+
+class _TopHighlightBoxPainter extends BoxPainter {
+  _TopHighlightBoxPainter(this.d);
+  final _TopHighlightDecoration d;
+
+  @override
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
+    final size = configuration.size;
+    if (size == null) return;
+    canvas.save();
+    canvas.translate(offset.dx, offset.dy);
+    _TopHighlight(d.color, d.radius).paint(canvas, size);
+    canvas.restore();
+  }
+}

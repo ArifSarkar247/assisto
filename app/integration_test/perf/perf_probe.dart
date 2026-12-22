@@ -15,6 +15,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show FramePhase;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -53,6 +54,22 @@ class FrameWindow {
   final List<FrameTiming> _t = [];
   void _cb(List<FrameTiming> t) => _t.addAll(t);
   bool _on = false;
+
+  /// quranjank: every frame as [ms since the window's first vsync, UI build
+  /// ms, raster ms] — which frames are slow, not only the percentiles.
+  List<List<double>> detail() {
+    if (_t.isEmpty) return const [];
+    final t0 = _t.first.timestampInMicroseconds(FramePhase.vsyncStart);
+    double ms(int us) => (us / 100).round() / 10;
+    return [
+      for (final f in _t)
+        [
+          ms(f.timestampInMicroseconds(FramePhase.vsyncStart) - t0),
+          ms(f.buildDuration.inMicroseconds),
+          ms(f.rasterDuration.inMicroseconds),
+        ]
+    ];
+  }
 
   void start() {
     if (_on) return;
@@ -110,7 +127,8 @@ class PerfFlowCtx {
   /// data (e.g. waiting for a GPS fix the emulator never gets) does not hold
   /// "ready" back — [ready] decides.
   Future<Map<String, dynamic>> openTimed(String label, FutureOr<void> Function() trigger,
-      {Finder? ready, bool sameRoute = false, double capSeconds = 10, bool allowBusy = false}) async {
+      {Finder? ready, bool sameRoute = false, double capSeconds = 10, bool allowBusy = false,
+      bool detail = false}) async {
     final before = topRoute();
     final win = FrameWindow()..start();
     final httpFrom = f.h.recorder.hits.length; // speedproof: the screen's API calls
@@ -146,6 +164,7 @@ class PerfFlowCtx {
       'ready_ms': readyMs,
       'timed_out': readyMs == null,
       'frames': frames,
+      if (detail) 'per_frame': win.detail(),
       // speedproof: every request the open made (client-side ms, emulator ->
       // runner Django) — the slow / serial / repeated calls behind a slow screen
       'http': [
@@ -170,12 +189,12 @@ class PerfFlowCtx {
   }
 
   Future<Map<String, dynamic>> pushTimed(String label, Widget screen,
-      {Finder? ready, double capSeconds = 10, bool allowBusy = false}) {
+      {Finder? ready, double capSeconds = 10, bool allowBusy = false, bool detail = false}) {
     final nav = appNavigatorKey.currentState;
     if (nav == null) throw TestFailure('no navigator');
     return openTimed(label, () {
       unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => screen)));
-    }, ready: ready, capSeconds: capSeconds, allowBusy: allowBusy);
+    }, ready: ready, capSeconds: capSeconds, allowBusy: allowBusy, detail: detail);
   }
 
   /// The biggest vertical scrollable on screen.
@@ -203,7 +222,7 @@ class PerfFlowCtx {
   /// with real frames in between; FrameTimings of the whole scroll window.
   /// [older] = the list grows upwards (chat): "down the history" = drag down.
   Future<Map<String, dynamic>> scroll(String label,
-      {int downs = 5, int ups = 2, bool older = false}) async {
+      {int downs = 5, int ups = 2, bool older = false, bool detail = false}) async {
     final list = _mainList();
     if (list == null) {
       notes.add('$label: no scrollable list on screen');
@@ -218,6 +237,7 @@ class PerfFlowCtx {
       await settle(tester, seconds: 1.1);
     }
     final r = await win.stop(tester);
+    if (detail) r['per_frame'] = win.detail();
     jank[label] = r;
     return r;
   }
