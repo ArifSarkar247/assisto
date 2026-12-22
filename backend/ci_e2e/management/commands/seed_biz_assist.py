@@ -10,7 +10,7 @@ Messenger channel here is a TEST-MODE channel: the real webhook view, the
 real signature check (HMAC-SHA256 with the channel's own CI-only test key,
 the same scheme Meta uses), the real agent / COD / booking code — only the
 Graph send is recorded instead of sent, and the AI words come from
-ci_e2e/fakes.py (fake_sales_reply: OFFER-CI = the model invents a 5 %
+ci_e2e/fakes.py (fake_sales_reply: ZETA-CI = the model invents a 5 %
 discount, LOWCONF-CI = an unsure draft).
 
 A's shop ("Rahim Store"):

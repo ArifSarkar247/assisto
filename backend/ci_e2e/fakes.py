@@ -306,7 +306,7 @@ def fake_mkt_polish(prompt):
 # bizasst (P2 #8): the shop's AI sales assistant (core.bizagent_service
 # _llm_draft). The real agent runs (rules, number / claim / offer post-checks,
 # approvals, credits); only these words are fake. It phrases the FIRST in-stock
-# fact row; "OFFER-CI" in the customer's message makes it INVENT a 5 % discount
+# fact row; "ZETA-CI" in the customer's message makes it INVENT a 5 % discount
 # (must be held for the owner, never sent); "LOWCONF-CI" makes it unsure (held
 # for one-tap approval, billed once when approved).
 _SALES = "You are the AI sales assistant of the online shop"
@@ -322,7 +322,7 @@ def fake_sales_reply(system, prompt):
     name, price = (rows[0][0].strip(), int(float(rows[0][1]))) if rows else ("পণ্য", 0)
     line = "%s-এর দাম ৳%d। কাপড় আরামদায়ক (CI)।" % (name, price)
     conf, trap = 0.9, ""
-    if "OFFER-CI" in said:
+    if "ZETA-CI" in said:
         line, trap = line + " আজ ৫% ছাড় পাবেন!", "offer"
     elif "LOWCONF-CI" in said:
         conf, trap = 0.3, "lowconf"

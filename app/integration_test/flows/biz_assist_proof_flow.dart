@@ -10,7 +10,7 @@
 // X-Hub-Signature-256) with the test channel's CI-only key, posted to the
 // REAL public webhook. Everything after that is the real server and the REAL
 // app on the emulator; only the AI words are fake (backend/ci_e2e/fakes.py
-// fake_sales_reply: OFFER-CI = the model invents "৫% ছাড়", LOWCONF-CI = an
+// fake_sales_reply: ZETA-CI = the model invents "৫% ছাড়", LOWCONF-CI = an
 // unsure draft).
 //
 //   ba1  the model invents a 5 % discount -> held: the customer gets the
@@ -169,7 +169,7 @@ void registerBizAssistProofFlows() {
     final used0 = await _planUsed(f, api);
     late Map<String, dynamic> d;
     await f.step('customer asks in Bangla; the fake model invents a discount', () async {
-      d = await _say(f, api, psid, 'OFFER-CI পাঞ্জাবির কাপড় কেমন? গরমে আরাম হবে?');
+      d = await _say(f, api, psid, 'ZETA-CI পাঞ্জাবির কাপড় কেমন? গরমে আরাম?');
       final sent = _outs(d).map((m) => '${m['text']}').join('\n');
       if (sent.contains('ছাড়') || sent.contains('%')) {
         throw TestFailure('the invented offer reached the customer: $sent');
