@@ -115,7 +115,9 @@ class _ShareCardViewState extends State<ShareCardView> {
     final url = widget.card.stateUrl;
     if (url.isEmpty || ShareCardView._fetched.contains(url)) return;
     ShareCardView._fetched.add(url);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) => _refresh())
+      ..scheduleFrame(); // a refetch can come between frames
   }
 
   @override
@@ -618,7 +620,9 @@ class _ShareCardViewState extends State<ShareCardView> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text(label, style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant)),
+                  Flexible(
+                      child: Text(label,
+                          style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant))),
                   if (hit) ...[
                     const SizedBox(width: Gap.xs),
                     Icon(Icons.check_circle_rounded, size: 14, color: _good(context)),
@@ -674,9 +678,12 @@ class _ShareCardViewState extends State<ShareCardView> {
       label: '${t.shareScore} $text',
       excludeSemantics: true,
       child: Row(key: const ValueKey('share-card-score'), children: [
-        Text(t.shareScore, style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant)),
+        Flexible(
+            child: Text(t.shareScore,
+                style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant))),
         const SizedBox(width: Gap.sm),
         Expanded(
+          flex: 2,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(Radii.pill),
             child: LinearProgressIndicator(
@@ -688,7 +695,7 @@ class _ShareCardViewState extends State<ShareCardView> {
           ),
         ),
         const SizedBox(width: Gap.sm),
-        Text(text, style: _ts(context, fontWeight: FontWeight.w700, fontSize: 13)),
+        Flexible(child: Text(text, style: _ts(context, fontWeight: FontWeight.w700, fontSize: 13))),
       ]),
     );
   }
