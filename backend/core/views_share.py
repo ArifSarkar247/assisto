@@ -1,6 +1,7 @@
 """share — Assisto Share HTTP endpoints (contract: docs/share_contract.md).
 
 Webhook (no token, HMAC): POST /api/integrations/share/<vip|public|admin>
+                          and POST /api/v1/share/webhook (one URL, sharehook)
 App (token):  GET share/home · POST share/join · GET share/vip ·
               POST share/vip/buy · GET share/cards/<id> ·
               POST share/cards/<id>/act · GET share/cards/<id>/image
@@ -22,6 +23,21 @@ def share_webhook(request, channel):
     the exact bytes. Returns in milliseconds; posting runs after commit."""
     raw = request.body
     code, body = SH.receive(channel, raw, {
+        "sig": request.META.get("HTTP_X_ASSISTO_SIGNATURE"),
+        "ts": request.META.get("HTTP_X_ASSISTO_TIMESTAMP"),
+        "channel": request.META.get("HTTP_X_ASSISTO_CHANNEL"),
+    })
+    return JsonResponse(body, status=code)
+
+
+@csrf_exempt
+@require_POST
+def share_webhook_single(request):
+    """sharehook (QUESTIONS A1): ONE URL for all three channels,
+    POST /api/v1/share/webhook. The channel is X-Assisto-Channel (must equal
+    the signed body's `channel`); signed with SHARE_WEBHOOK_SECRET (or the
+    channel's own secret). No token, CSRF exempt, raw body."""
+    code, body = SH.receive(None, request.body, {
         "sig": request.META.get("HTTP_X_ASSISTO_SIGNATURE"),
         "ts": request.META.get("HTTP_X_ASSISTO_TIMESTAMP"),
         "channel": request.META.get("HTTP_X_ASSISTO_CHANNEL"),

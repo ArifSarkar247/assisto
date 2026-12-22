@@ -137,10 +137,30 @@ def enabled(c=None):
         return False
 
 
+def shared_secret():
+    """sharehook: the one secret of the single URL /api/v1/share/webhook."""
+    return str(getattr(settings, "SHARE_WEBHOOK_SECRET", "") or "")
+
+
 def secret_for(channel):
+    """The channel's own secret, else the shared one (sharehook)."""
     if channel not in CHANNELS:
         return ""
-    return str(getattr(settings, "SHARE_SECRET_" + channel.upper(), "") or "")
+    own = str(getattr(settings, "SHARE_SECRET_" + channel.upper(), "") or "")
+    return own or shared_secret()
+
+
+def secrets_for(channel):
+    """Every secret a delivery for `channel` may be signed with: its own
+    (per-channel URL, old registration) and the shared one (single URL)."""
+    if channel not in CHANNELS:
+        return []
+    out = []
+    for sec in (str(getattr(settings, "SHARE_SECRET_" + channel.upper(), "") or ""),
+                shared_secret()):
+        if sec and sec not in out:
+            out.append(sec)
+    return out
 
 
 def bot_secret():
@@ -153,6 +173,7 @@ def keys_state():
             "secret_vip": bool(secret_for("vip")),
             "secret_public": bool(secret_for("public")),
             "secret_admin": bool(secret_for("admin")),
+            "secret_shared": bool(shared_secret()),
             "bot": bool(bot_secret())}
 
 
@@ -165,17 +186,20 @@ def webhook_url(channel):
 def verify(channel, raw, sig_header, ts_header, now=None):
     """None when the delivery is authentic and fresh, else a reason:
     not_configured | bad_signature | stale."""
-    sec = secret_for(channel)
-    if not sec:
+    secs = secrets_for(channel)
+    if not secs:
         return "not_configured"
     ts = str(ts_header or "").strip()
     got = str(sig_header or "").strip()
     if not ts or not got.lower().startswith("sha256="):
         return "bad_signature"
-    want = hmac.new(sec.encode("utf-8"), ts.encode("utf-8", "replace") + b"." + raw,
-                    hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(want.encode("ascii"),
-                               got[7:].strip().lower().encode("utf-8", "replace")):
+    got_b = got[7:].strip().lower().encode("utf-8", "replace")
+    ok = False
+    for sec in secs:   # every candidate is compared (constant time each)
+        want = hmac.new(sec.encode("utf-8"), ts.encode("utf-8", "replace") + b"." + raw,
+                        hashlib.sha256).hexdigest()
+        ok = hmac.compare_digest(want.encode("ascii"), got_b) or ok
+    if not ok:
         return "bad_signature"
     try:
         t = int(ts)
@@ -237,8 +261,17 @@ def image_ct(b):
 
 
 def receive(channel, raw, headers, now=None):
-    """(http status, json body). Fast: verify, dedupe-insert, schedule."""
+    """(http status, json body). Fast: verify, refuse replays, dedupe-insert,
+    schedule. `channel` None = the single URL (/api/v1/share/webhook): the
+    channel then comes from X-Assisto-Channel (and must equal the body's)."""
+    from . import share_v2 as V2
     from .models import ShareEvent
+    hdr_ch = str(headers.get("channel") or "").strip().lower()
+    single = channel is None
+    if single:
+        if hdr_ch not in CHANNELS:
+            return 400, {"ok": False, "reason": "unknown_channel"}
+        channel = hdr_ch
     if channel not in CHANNELS:
         return 404, {"ok": False, "reason": "unknown_channel"}
     raw = raw or b""
@@ -248,6 +281,9 @@ def receive(channel, raw, headers, now=None):
     if why:
         log.warning("share hook %s: %s", channel, why)
         return (503 if why == "not_configured" else 401), {"ok": False, "reason": why}
+    if V2.seen_signature(headers.get("sig")):
+        log.warning("share hook %s: replayed signature refused", channel)
+        return 200, {"ok": True, "duplicate": True, "replay": True}
     try:
         evt = json.loads(raw.decode("utf-8"))
     except Exception:  # noqa: BLE001
@@ -255,31 +291,44 @@ def receive(channel, raw, headers, now=None):
     if not isinstance(evt, dict):
         return 400, {"ok": False, "reason": "bad_json"}
     body_ch = str(evt.get("channel") or "").strip().lower()
-    hdr_ch = str(headers.get("channel") or "").strip().lower()
     if body_ch != channel or (hdr_ch and hdr_ch != channel):
         log.warning("share hook %s: channel mismatch body=%s header=%s",
                     channel, body_ch[:8], hdr_ch[:8])
         return 400, {"ok": False, "reason": "channel_mismatch"}
-    ev = norm_event(evt.get("event"))
+    env, bad = V2.envelope(evt, channel, raw)
+    if bad:
+        return 400, {"ok": False, "reason": bad}
+    ev = norm_event(evt.get("event")) or env["kind"]
     if not ev:
         return 400, {"ok": False, "reason": "no_event"}
-    ref = idem_ref(evt, raw)
+    if env["kind"]:
+        ref = ("%s#v%d" % (env["event_id"], env["version"]))[:190]
+    else:
+        ref = idem_ref(evt, raw)
+        env["event_id"] = V2.legacy_event_id(ev, ref, channel)
     img = None
     if isinstance(evt.get("image"), dict):
         img = decode_image(evt["image"])
+        if img is not None and env["kind"] and len(img) > V2.MAX_IMAGE:
+            img = None    # envelope: 2 MB cap (A5)
         evt = dict(evt)
         evt["image"] = {"format": (evt["image"].get("format") or "png"),
                         "present": img is not None}
-    if ev == "test":
-        state = "test"
-    elif ev in POST_EVENTS:
+    is_test = ev == "test" or env["kind"] == "test"
+    if is_test:
+        # tests are posted to the ADMIN group only; elsewhere logged only
+        state = "queued" if channel == "admin" else "test"
+    elif env["kind"] or ev in POST_EVENTS:
         state = "queued"
     else:
         state = "ignored"
     try:
         with transaction.atomic():
-            row = ShareEvent.objects.create(event=ev, ref=ref, channel=channel,
-                                            state=state, payload=evt, image=img)
+            row = ShareEvent.objects.create(
+                event=ev[:32], ref=ref, channel=channel, state=state, payload=evt,
+                image=img, event_id=env["event_id"], version=env["version"],
+                action=env["action"], kind=env["kind"],
+                parent_event_id=env["parent_event_id"], sent_at=env["sent_at"])
     except IntegrityError:
         return 200, {"ok": True, "duplicate": True}
     if state == "queued":
@@ -584,8 +633,13 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
            "act_url": _api("cards/%d/act" % card.id) if card.id else None,
            "created_at": card.created_at.isoformat() if card.created_at else None}
     lv = d.get("levels") or {}
-    if card.image:
+    if card.image and not card.deleted:
         out["image"] = {"url": _abs(_api("cards/%d/image" % card.id)), "w": None, "h": None}
+    if d.get("v2"):        # sharehook: envelope cards (share_v2)
+        from . import share_v2 as V2
+        V2.render(card, out, d, lang)
+        out["fallback_text"] = (out["fallback_text"] + "\n" + out["disclaimer"]).strip()
+        return out
 
     def levels(values):
         return {"side": d.get("side") or "buy", "entry": values.get("entry"),
@@ -917,15 +971,23 @@ def process_event(event_id):
     except Exception as e:  # noqa: BLE001
         st, why = ("queued" if row.attempts < 5 else "failed"), type(e).__name__
         log.warning("share: event %s failed %s", event_id, why)
+    if st == "done" and (row.event == "test" or row.kind == "test"):
+        st = "test"       # Owner Admin shows "test received" (posted to admin)
     row.state, row.error = st, (why or "")[:200]
     row.processed_at = timezone.now()
-    row.save(update_fields=["state", "error", "attempts", "processed_at"])
+    row.save(update_fields=["state", "error", "attempts", "processed_at", "card"])
     return row
 
 
 def _process(row):
+    if row.kind:           # sharehook: A1-A6 envelope (event_id/version/action)
+        from . import share_v2 as V2
+        return V2.process(row)
     c = cfg()
-    if not c.enabled:
+    # sharehook: the ADMIN group (owner + his admins only) is fed even while
+    # the switch is OFF, so a test from Share is seen before anything goes
+    # public; public / VIP stay off until the owner turns the switch on.
+    if not c.enabled and row.channel != "admin":
         return "off", "switch_off"
     if row.event == "admin_review" and row.channel != "admin":
         return "ignored", "review_not_admin_channel"
@@ -936,6 +998,7 @@ def _process(row):
         return "failed", "no_bot"
     card = card_from_event(row, g)
     card.save()
+    row.card = card
     msg = post_card(card, c)
     if msg is None:
         return "done", "no_recipients"
@@ -1330,7 +1393,9 @@ def requeue_stuck(now=None):
 
 def tick(now=None):
     """share_tick (inside minute_jobs). Cheap when nothing to do."""
-    out = {"events": requeue_stuck(now), "deliveries": retry_deliveries(now)}
+    from . import share_v2 as V2
+    out = {"waiting": V2.requeue_waiting()}
+    out.update({"events": requeue_stuck(now), "deliveries": retry_deliveries(now)})
     c = cfg()
     out.update(vip_sweep(now, c))
     try:
