@@ -1842,6 +1842,12 @@ def approve(message, text=None, actor=None):
     body = (text if text is not None else message.text or "").strip()
     if not body:
         return {"ok": False, "reason": "empty"}
+    # bizasst P2: claim the row atomically — a double tap (two requests with
+    # the same pending row) must send and bill the reply ONCE
+    from .models import Message
+    if not Message.objects.filter(pk=message.pk, status="pending_approval") \
+            .update(status="approved"):
+        return {"ok": False, "reason": "not_pending"}
     edited = text is not None and text.strip() != (message.text or "").strip()
     comment_id = (message.meta or {}).get("comment_id", "")
     message.status = "approved"

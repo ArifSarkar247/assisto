@@ -267,12 +267,19 @@ def owner_confirm(order, actor=None, lang="bn"):
         if locked.status != "new":
             return {"ok": False, "reason": "not_draft"}
         for it in items:
+            if it.get("stock_taken"):
+                continue
             if not S._decrement_stock(it, order.business):
                 transaction.set_rollback(True)
                 return {"ok": False, "reason": "out_of_stock", "product": it.get("name", "")}
+        # bizasst P2: the items now hold their stock (a later cancel gives
+        # exactly this back; bizagent_cod.needs_stock)
+        locked.items = [dict(it, stock_taken=True) if it.get("product_id") else it
+                        for it in items]
         locked.status = "confirmed"
-        locked.save(update_fields=["status"])
+        locked.save(update_fields=["status", "items"])
     order.status = "confirmed"
+    order.items = locked.items
     audit(order.business, "draft_confirm", actor=actor, thread=order.thread, order_id=order.id)
     return {"ok": True}
 
