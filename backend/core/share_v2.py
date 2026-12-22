@@ -27,7 +27,8 @@ How it lands (same bot, same three E2E groups, same app card renderer):
     (state "ignored", error "old_version").
   * signal_update -> the parent signal card's status + `updates` change
     (parent re-sealed, no push) and the bot posts a short reply card under
-    it (reply_to = the parent's message; one push). An update that arrives
+    it (one push; NOT a reply_to — app 10422 quotes a card as raw JSON — the
+    link is `parent_card_id` in the reply card). An update that arrives
     before its parent waits (state "waiting") and is applied as soon as
     the parent is posted (or by share_tick).
 Processing is serialized on the ShareConfig row (low volume) so two
@@ -406,6 +407,44 @@ def signal_block(card, d):
             "sent_at": d.get("sent_at"), "updates": d.get("updates") or []}
 
 
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def bn_digits(s):
+    return str(s).translate(BN_DIGITS)
+
+
+def status_tone(st):
+    """§11: open -> info, entry hit -> public, a target hit -> good,
+    stopped -> bad, closed / expired -> no tone."""
+    st = str(st or "").lower()
+    if st == "open":
+        return "info"
+    if st == "entry_hit":
+        return "public"
+    if (st.startswith("tp") and st.endswith("_hit")) or st == "hit":
+        return "good"
+    if st in ("stopped", "sl_hit"):
+        return "bad"
+    return None
+
+
+def targets_hit(d):
+    """How many targets from the start are reached (status tpN_hit and the
+    tp updates; never more than the targets sent)."""
+    n = 0
+    st = str(d.get("status") or "").lower()
+    if st.startswith("tp") and st.endswith("_hit") and st[2:-4].isdigit():
+        n = int(st[2:-4])
+    for u in d.get("updates") or []:
+        if u.get("type") == "tp":
+            try:
+                n = max(n, int(u.get("level") or 1))
+            except (TypeError, ValueError):
+                n = max(n, 1)
+    return min(n, len(d.get("targets") or []))
+
+
 def render(card, out, d, lang):
     """Fill the contract §3 card for a v2 (envelope) card."""
     from .share import _api, fmt, pct, pick
@@ -414,37 +453,51 @@ def render(card, out, d, lang):
     code = str(d.get("code") or "").strip() or "—"
     when = _when(d.get("sent_at"))
     if k == "signal":
+        # contract §11 (v1.1): status = badge, time = subtitle, the facts as
+        # text lines with a `role` (older builds show the lines; a v1.1 build
+        # hides the lines whose part it draws natively) + optional levels.
         out["title"] = code + ((" · " + d["name"]) if d.get("name") else "")
-        out["subtitle"] = " · ".join(x for x in (when, status_text(d.get("status"), lang))
-                                     if x)
-        bz = _price_range(d.get("buy_zone_low"), d.get("buy_zone_high"))
-        if bz != "—":
-            out["lines"].append({"text": pick(lang, "কেনার জোন ", "Buy zone ") + bz,
-                                 "style": "bold"})
-        if d.get("targets"):
-            out["lines"].append({"text": pick(lang, "টার্গেট ", "Targets ")
-                                 + " · ".join(fmt(x) for x in d["targets"]),
-                                 "style": "good"})
-        out["lines"].append({"text": pick(lang, "স্টপ লস ", "Stop loss ")
+        out["subtitle"] = when or None
+        st_txt = status_text(d.get("status"), lang)
+        if st_txt:
+            out["badge"] = {"text": st_txt, "tone": status_tone(d.get("status"))}
+        lo, hi = d.get("buy_zone_low"), d.get("buy_zone_high")
+        if lo is not None or hi is not None:
+            out["lines"].append({"text": pick(lang, "কেনার জোন ৳", "Buy zone ৳")
+                                 + _price_range(lo, hi), "style": "bold", "role": "zone"})
+        tg = d.get("targets") or []
+        hit = targets_hit(d)
+        for i, x in enumerate(tg[:6]):
+            n = str(i + 1)
+            label = pick(lang, "টার্গেট %s: ৳" % bn_digits(n), "Target %s: ৳" % n)
+            out["lines"].append({"text": label + fmt(x) + (" ✓" if i < hit else ""),
+                                 "style": "good", "role": "targets"})
+        out["lines"].append({"text": pick(lang, "স্টপ লস ৳", "Stop loss ৳")
                              + fmt(d.get("stop_loss")), "style": "bad"})
-        if d.get("score") is not None:
-            out["lines"].append({"text": pick(lang, "স্কোর ", "Score ")
-                                 + "%s/100" % fmt(d["score"]), "style": "normal"})
+        sc = d.get("score")
+        if sc is not None and 0 <= sc <= 100:
+            out["score"] = sc
+            out["lines"].append({"text": pick(lang, "স্কোর ", "Score ") + "%s/100" % fmt(sc),
+                                 "style": "normal", "role": "score"})
         r = (d.get("reason") or {}).get(lang) or (d.get("reason") or {}).get(
             "en" if lang == "bn" else "bn")
         if r:
             out["lines"].append({"text": pick(lang, "কারণ: ", "Reason: ") + r,
-                                 "style": "normal"})
+                                 "style": "normal", "role": "reason"})
         for u in (d.get("updates") or [])[-5:]:
             out["lines"].append({"text": u.get("line_" + lang) or u.get("line_en") or "",
                                  "style": "muted"})
-        out["status_text"] = status_text(d.get("status"), lang) or None
-        out["levels"] = {"side": d.get("side") or "buy",
-                         "entry": (d.get("levels") or {}).get("entry"),
-                         "stop_loss": d.get("stop_loss"),
-                         "target": (d.get("levels") or {}).get("target"),
+        out["status_text"] = st_txt or None
+        lv = d.get("levels") or {}
+        out["levels"] = {"side": d.get("side") or "buy", "entry": lv.get("entry"),
+                         "stop_loss": d.get("stop_loss"), "target": lv.get("target"),
                          "currency": "৳"}
-        if d.get("chart_url"):
+        if lo is not None and hi is not None and lo > 0 and hi > 0:
+            out["levels"]["buy_zone_low"], out["levels"]["buy_zone_high"] = lo, hi
+        if tg:
+            out["levels"]["targets"] = tg[:6]
+            out["levels"]["targets_hit"] = min(hit, len(tg[:6]))
+        if (d.get("chart_url") or "").startswith("https://"):
             out["actions"] = [{"id": "chart", "type": "link", "style": "secondary",
                                "label_bn": "চার্ট দেখুন", "label_en": "Open chart",
                                "disabled": False, "confirm_bn": None, "confirm_en": None,
@@ -470,6 +523,7 @@ def render(card, out, d, lang):
         t = (d.get("text") or {})
         out["text"] = (t.get(lang) or t.get("en" if lang == "bn" else "bn") or None)
         out["fallback_text"] = text_of(d, lang)
+        out["parent_card_id"] = d.get("parent_card_id")
     else:
         tt = d.get("title") or {}
         out["title"] = (tt.get(lang) or tt.get("en" if lang == "bn" else "bn")
@@ -635,11 +689,12 @@ def _apply(row, c, group_for, bot_secret):
         card = ShareCard(kind=CARD_KIND.get(row.kind, row.kind), channel=row.channel,
                          group=g, event=row, data=data, image=row.image,
                          event_key=row.event_id, version=row.version)
+        if parent is not None:
+            # NO reply_to on the bot message: app 10422 shows a quoted card's
+            # raw JSON (contract §11). The link lives in the card data.
+            card.data = dict(card.data, parent_card_id=parent.id)
         card.save()
         msg = post_card(card, c)      # the one push for this post
-        if msg is not None and parent is not None and parent.message_id:
-            msg.reply_to_id = parent.message_id
-            msg.save(update_fields=["reply_to"])
         if parent is not None:
             _apply_to_parent(parent, card, c)
         row.card = card
@@ -652,6 +707,8 @@ def _apply(row, c, group_for, bot_secret):
         if not (isinstance(sig, dict) and sig.get("status")) and \
                 (card.data or {}).get("status"):
             data["status"] = card.data["status"]
+    if (card.data or {}).get("parent_card_id"):
+        data["parent_card_id"] = card.data["parent_card_id"]
     card.data, card.version = data, row.version
     if row.image:
         card.image = row.image

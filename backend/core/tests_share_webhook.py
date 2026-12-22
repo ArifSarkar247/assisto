@@ -372,7 +372,10 @@ class UpdateTests(WebhookBase):
         self.assertEqual(parent.data["status"], "tp1_hit")
         self.assertEqual(len(parent.data["updates"]), 1)
         child = self.cards(event_key="up-1").get()
-        self.assertEqual(child.message.reply_to_id, parent.message_id)
+        # never a reply_to (app 10422 would quote the card's raw JSON); the
+        # link is parent_card_id in the reply card
+        self.assertIsNone(child.message.reply_to_id)
+        self.assertEqual(child.data["parent_card_id"], parent.id)
         psnap = self.open_card(parent.message, vip)["card"]
         self.assertEqual(psnap["signal"]["status"], "tp1_hit")
         self.assertEqual(len(psnap["signal"]["updates"]), 1)
@@ -387,6 +390,58 @@ class UpdateTests(WebhookBase):
         parent.refresh_from_db()
         self.assertEqual(parent.data["updates"], [])
 
+    def test_signal_card_v11_fields_and_lines_bn_en(self):
+        """contract §11: levels.buy_zone_*, levels.targets(+_hit), score, line
+        roles, status badge, https chart link — with every fact also sent as
+        a text line in the reader's language."""
+        vip = self.vip_user()
+        self.send(sig_env("vip", "sg-11"))
+        self.send(self.upd("up-11", "sg-11"))
+        parent = self.cards(event_key="sg-11").get()
+        child = self.cards(event_key="up-11").get()
+        en = self.api(vip).get("/api/v1/share/cards/%d" % parent.id).json()["card"]
+        bnc = self.api(vip)
+        bnc.credentials(HTTP_ACCEPT_LANGUAGE="bn")
+        bn = bnc.get("/api/v1/share/cards/%d" % parent.id).json()["card"]
+        for c in (en, bn):
+            lv = c["levels"]
+            self.assertEqual((lv["buy_zone_low"], lv["buy_zone_high"]), (310.0, 315.0))
+            self.assertEqual(lv["targets"], [330.0, 340.0])
+            self.assertEqual(lv["targets_hit"], 1)
+            self.assertEqual(lv["target"], 330.0)
+            self.assertEqual(lv["entry"], 312.5)
+            self.assertEqual(c["score"], 87.0)
+            self.assertEqual(c["badge"]["tone"], "good")
+            self.assertEqual(c["actions"][0]["type"], "link")
+            self.assertTrue(c["actions"][0]["url"].startswith("https://shareassisto.halaladz.com/"))
+            roles = [ln.get("role") for ln in c["lines"]]
+            for r in ("zone", "targets", "score", "reason"):
+                self.assertIn(r, roles)
+            self.assertEqual(roles.count("targets"), 2)
+        en_t = [ln["text"] for ln in en["lines"]]
+        bn_t = [ln["text"] for ln in bn["lines"]]
+        self.assertIn("Buy zone ৳310–315", en_t)
+        self.assertIn("Target 1: ৳330 ✓", en_t)
+        self.assertIn("Target 2: ৳340", en_t)
+        self.assertIn("Score 87/100", en_t)
+        self.assertIn("Reason: Volume up", en_t)
+        self.assertIn("কেনার জোন ৳310–315", bn_t)
+        self.assertIn("টার্গেট ১: ৳330 ✓", bn_t)
+        self.assertIn("টার্গেট ২: ৳340", bn_t)
+        self.assertIn("স্কোর 87/100", bn_t)
+        self.assertIn("কারণ: ভলিউম বেড়েছে", bn_t)
+        self.assertEqual(en["badge"]["text"], "Target 1 hit")
+        # the reply: no reply_to, linked by parent_card_id
+        self.assertIsNone(child.message.reply_to_id)
+        cj = self.api(vip).get("/api/v1/share/cards/%d" % child.id).json()["card"]
+        self.assertEqual(cj["parent_card_id"], parent.id)
+        # a non-https chart url is never sent
+        self.send(dict(sig_env("vip", "sg-12"), signal=dict(
+            sig_env("vip", "x")["signal"], chart_url="http://shareassisto.halaladz.com/c")))
+        c12 = self.cards(event_key="sg-12").get()
+        j = self.api(vip).get("/api/v1/share/cards/%d" % c12.id).json()["card"]
+        self.assertEqual(j["actions"], [])
+
     def test_update_before_parent_waits_then_applies(self):
         self.send(self.upd("up-9", "sg-9"))
         ev = ShareEvent.objects.get(event_id="up-9")
@@ -398,7 +453,10 @@ class UpdateTests(WebhookBase):
         parent = self.cards(event_key="sg-9").get()
         self.assertEqual(parent.data["status"], "tp1_hit")
         child = self.cards(event_key="up-9").get()
-        self.assertEqual(child.message.reply_to_id, parent.message_id)
+        # never a reply_to (app 10422 would quote the card's raw JSON); the
+        # link is parent_card_id in the reply card
+        self.assertIsNone(child.message.reply_to_id)
+        self.assertEqual(child.data["parent_card_id"], parent.id)
         self.assertEqual(self.bot_msgs(self.vip_g).count(), 2)
 
     def test_waiting_update_requeued_by_tick(self):
