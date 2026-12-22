@@ -122,6 +122,10 @@ TrainOfflinePack _pack() => TrainOfflinePack.fromJson(trainOfflinePackJson(), sa
 // a Wednesday (the fake pack has no off days)
 DateTime _at(int h, int m) => DateTime(2026, 11, 18, h, m);
 
+/// train-real: the offline estimate reads Dhaka time from an INSTANT —
+/// [h]:[m] in Dhaka (UTC+6) on 18 Nov 2026, whatever the test machine's zone.
+DateTime _dk(int h, int m) => DateTime.utc(2026, 11, 18, h, m).subtract(const Duration(hours: 6));
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -199,25 +203,25 @@ void main() {
       expect([for (final s in t.stops) s.arrMin], [0, 50, 100]);
       expect(t.depMin, 23 * 60 + 30);
       // half way between b and c at 00:47:30
-      final p = timetablePosition(t, DateTime(2026, 11, 19, 0, 47, 30));
+      final p = timetablePosition(t, DateTime.utc(2026, 11, 19, 0, 47, 30).subtract(const Duration(hours: 6)));
       expect(p.state, 'running');
       expect(p.km, closeTo(70, 0.1));
     });
 
     test('timetable estimate: dwell at a stop, between stops, before, after, off day', () {
       final tr = _pack().trains['701']!;
-      expect(timetablePosition(tr, _at(9, 16)).km, 154.1); // standing at Cumilla
-      final mid = timetablePosition(tr, _at(8, 50)); // Feni -> Cumilla
+      expect(timetablePosition(tr, _dk(9, 16)).km, 154.1); // standing at Cumilla
+      final mid = timetablePosition(tr, _dk(8, 50)); // Feni -> Cumilla
       expect(mid.km, greaterThan(90));
       expect(mid.km, lessThan(154.1));
-      expect(timetablePosition(tr, _at(6, 0)).state, 'not_started');
-      expect(timetablePosition(tr, _at(13, 0)).state, 'arrived');
+      expect(timetablePosition(tr, _dk(6, 0)).state, 'not_started');
+      expect(timetablePosition(tr, _dk(13, 0)).state, 'arrived');
       // compact bundle: off-day bitmask, bit0 = Monday -> bit 2 = Wednesday
       final j = trainOfflinePackJson();
       ((j['tr'] as List)[0] as List)[5] = 4;
       final off = TrainOfflinePack.fromJson(j).trains['701']!;
       expect(off.offDays, {3});
-      expect(timetablePosition(off, _at(9, 0)).state, 'off_day'); // Wednesday off
+      expect(timetablePosition(off, _dk(9, 0)).state, 'off_day'); // Wednesday off
     });
 
     test('compact bundle: suspended train labelled, km from coordinates when missing', () {
@@ -225,7 +229,7 @@ void main() {
       expect(p.version, 'a1b2c3d4e5f6');
       final m = p.trains['3109']!;
       expect(m.suspended, isTrue);
-      expect(timetablePosition(m, _at(12, 0)).state, 'suspended');
+      expect(timetablePosition(m, _dk(12, 0)).state, 'suspended');
       expect(m.stops.last.km, greaterThan(100)); // Dhaka -> Benapole, straight line
       expect(p.trains['701']!.suspended, isFalse);
       expect(p.trains['701']!.stops[2].lat, closeTo(23.4607, 1e-6));
@@ -233,17 +237,17 @@ void main() {
 
     test('tower position: the learned point projected on this train\'s route; "01" == "1"', () {
       final p = _pack(), tr = p.trains['701']!;
-      expect(towerPosition(p, tr, _cumillaCell, _at(9, 0))!.km, closeTo(160.0, 0.5));
-      final st = towerPosition(p, tr, const TrainCell(mcc: '470', mnc: '3', tac: 77, cid: 4242), _at(9, 0))!;
+      expect(towerPosition(p, tr, _cumillaCell, _dk(9, 0))!.km, closeTo(160.0, 0.5));
+      final st = towerPosition(p, tr, const TrainCell(mcc: '470', mnc: '3', tac: 77, cid: 4242), _dk(9, 0))!;
       expect(st.km, closeTo(234.3, 0.5));
       expect(st.source, 'tower');
-      expect(towerPosition(p, tr, const TrainCell(mcc: '470', mnc: '1', tac: 1, cid: 2), _at(9, 0)), isNull);
-      expect(towerPosition(p, tr, null, _at(9, 0)), isNull);
+      expect(towerPosition(p, tr, const TrainCell(mcc: '470', mnc: '1', tac: 1, cid: 2), _dk(9, 0)), isNull);
+      expect(towerPosition(p, tr, null, _dk(9, 0)), isNull);
     });
 
     test('offline line has the server shape + its source', () {
       final p = _pack(), tr = p.trains['701']!;
-      final line = trainOfflineLine(tr, towerPosition(p, tr, _cumillaCell, _at(9, 30))!);
+      final line = trainOfflineLine(tr, towerPosition(p, tr, _cumillaCell, _dk(9, 30))!);
       expect(line['source'], 'tower');
       expect((line['stations'] as List).length, 6);
       expect(line['now_index'], 2); // past Cumilla
@@ -290,13 +294,13 @@ void main() {
       (j['tw'] as List).add([470, 7, 900, 123456, 31, 2200, 9, 2375660, 9112765]);
       final p = TrainOfflinePack.fromJson(j), tr = p.trains['701']!;
       final pos = towerPosition(
-          p, tr, const TrainCell(mcc: '470', mnc: '07', tac: 900, cid: 123456), _at(10, 0))!;
+          p, tr, const TrainCell(mcc: '470', mnc: '07', tac: 900, cid: 123456), _dk(10, 0))!;
       expect(pos.source, 'tower');
       expect(pos.km, inInclusiveRange(175.0, 215.0));
       // the raw bundle has an empty tw: no tower, the timetable is used
       final raw = trainOfflinePackJson()..['tw'] = [];
       final p2 = TrainOfflinePack.fromJson(raw);
-      expect(towerPosition(p2, p2.trains['701']!, _cumillaCell, _at(10, 0)), isNull);
+      expect(towerPosition(p2, p2.trains['701']!, _cumillaCell, _dk(10, 0)), isNull);
       // 8-field rows (no learned point) are ignored, never misplaced
       final short = trainOfflinePackJson()..['tw'] = [[470, 1, 1234, 56789, 12, 640, 14, 2350426]];
       expect(TrainOfflinePack.fromJson(short).towers, isEmpty);
