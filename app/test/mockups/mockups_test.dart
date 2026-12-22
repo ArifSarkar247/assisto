@@ -1382,6 +1382,90 @@ Widget marketSafetyLine(BuildContext c, bool bn) {
   ]);
 }
 
+/// 21 (train-real): the train page header — the shipped freshness chip, plus
+/// ONE new grey line under it: WHEN the place was last confirmed and FROM
+/// WHAT (riders' GPS, towers, station reports, a shared 16318 reply), or
+/// "Estimate · <source>" when it is not live. Never says "live" for a guess.
+Widget trainAsofLine(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget chip(IconData icon, String text, Color bg, Color fg) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 16, color: fg),
+          const SizedBox(width: Gap.xs),
+          Flexible(child: Text(text, style: TextStyle(color: fg, fontWeight: FontWeight.w700))),
+        ]),
+      );
+  Widget header(String chipText, IconData icon, Color bg, Color fg, String line) => DsCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _title(c, s(bn, '৭৭১ · রংপুর এক্সপ্রেস', '771 · Rangpur Express')),
+          _gap(Gap.xs),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            chip(icon, chipText, bg, fg),
+            chip(Icons.schedule_rounded, s(bn, '১০ মিনিট দেরি', '10 min late'), t.dangerBg, t.dangerInk),
+          ]),
+          _gap(Gap.xs),
+          Row(children: [_pill(c, s(bn, 'নতুন লাইন (প্রস্তাব)', 'New line (proposal)'), tone: 'warn')]),
+          const SizedBox(height: 4),
+          _body(c, line, muted: true),
+        ]),
+      );
+  return _page(c, bn, title: s(bn, 'ট্রেন ট্র্যাকার', 'Train Tracker'), children: [
+    header(s(bn, 'লাইভ', 'Live'), Icons.sensors_rounded, t.successBg, t.successInk,
+        s(bn, 'সর্বশেষ ১৪:১০ · ৩ জন যাত্রীর GPS', 'As of 14:10 · GPS from 3 riders')),
+    _gap(),
+    header(s(bn, '১২ মিনিট আগের', '12 min ago'), Icons.history_rounded, t.cardAlt, t.text,
+        s(bn, 'সর্বশেষ ১৩:৫৫ · শেয়ার করা ১৬৩১৮ উত্তর বা পোস্ট', 'As of 13:55 · a shared 16318 reply or post')),
+    _gap(),
+    header(s(bn, 'পূর্বাভাস — লাইভ নয়', 'Predicted — not live'), Icons.insights_rounded, t.primarySoft, t.text,
+        s(bn, 'আনুমানিক · এই দিনের সাধারণ দেরি, লাইভ নয়', 'Estimate · the usual delay on this day, not live')),
+    _gap(),
+    _note(c, Icons.info_outline_rounded,
+        s(bn, 'সময় সবসময় ঢাকার সময়ে, বাংলা অ্যাপে বাংলা অঙ্কে। উৎস: যাত্রীদের GPS, মোবাইল টাওয়ার, স্টেশনের রিপোর্ট, শেয়ার করা ১৬৩১৮ উত্তর, এই দিনের সাধারণ দেরি বা অফিসিয়াল সময়সূচি।',
+            'Times are always Dhaka time, Bangla digits in the Bangla app. Sources: riders\' GPS, mobile towers, station reports, a shared 16318 reply, the usual delay on this day, or the official timetable.')),
+  ]);
+}
+
+/// 21 (train-real): the train list after searching a station — a new bold
+/// line "At Bogura: 15:41" on each row (the shipped fix says it inside the
+/// grey times line with existing texts: "at Bogura · Leaves 15:41 · arrives 19:00").
+Widget trainStationTime(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget row(String no, String name, String route, String times, String at, {bool off = false}) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.sm),
+        child: DsCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _title(c, '$no · $name'),
+            const SizedBox(height: 2),
+            _body(c, route),
+            _body(c, times, muted: true, small: true),
+            const SizedBox(height: 2),
+            Text(at, style: Theme.of(c).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: t.text)),
+            if (off) ...[
+              const SizedBox(height: 4),
+              Text(s(bn, 'এই দিনে ট্রেনটি চলে না (সাপ্তাহিক বন্ধ)।', 'This train does not run on this day (weekly off day).'),
+                  style: Theme.of(c).textTheme.labelLarge?.copyWith(color: t.dangerInk, fontWeight: FontWeight.w700)),
+            ],
+          ]),
+        ),
+      );
+  return _page(c, bn, title: s(bn, 'ট্রেন ট্র্যাকার', 'Train Tracker'), children: [
+    _field(c, s(bn, 'ট্রেন বা স্টেশন', 'Train or station'), s(bn, 'বগুড়া', 'Bogura'), icon: Icons.search_rounded),
+    _gap(Gap.sm),
+    Row(children: [_pill(c, s(bn, 'নতুন লাইন (প্রস্তাব)', 'New line (proposal)'), tone: 'warn')]),
+    _gap(Gap.sm),
+    row(s(bn, '৭১৩', '713'), s(bn, 'করতোয়া এক্সপ্রেস', 'Karatoa Express'), s(bn, 'সান্তাহার → বুড়িমারী', 'Santahar → Burimari'),
+        s(bn, 'ছাড়ে ০৯:২৫ · পৌঁছায় ১৬:০০', 'Leaves 09:25 · arrives 16:00'), s(bn, 'বগুড়া স্টেশনে: ১০:১৯', 'At Bogura: 10:19')),
+    row(s(bn, '৭৭১', '771'), s(bn, 'রংপুর এক্সপ্রেস', 'Rangpur Express'), s(bn, 'ঢাকা → রংপুর', 'Dhaka → Rangpur'),
+        s(bn, 'ছাড়ে ০৯:১০ · পৌঁছায় ১৯:০০', 'Leaves 09:10 · arrives 19:00'), s(bn, 'বগুড়া স্টেশনে: ১৫:৪১', 'At Bogura: 15:41'),
+        off: true),
+    _note(c, Icons.info_outline_rounded,
+        s(bn, 'এখন অ্যাপে (অনুমোদন ছাড়াই, পুরোনো লেখা দিয়ে): ধূসর লাইনেই "বগুড়া স্টেশনে · ছাড়ে ১৫:৪১ · পৌঁছায় ১৯:০০"। হ্যাঁ বললে এই মোটা আলাদা লাইনটি যোগ হবে।',
+            'In the app now (no approval needed, existing texts): the grey line says "at Bogura · Leaves 15:41 · arrives 19:00". On your yes this bold separate line is added.')),
+  ]);
+}
+
 /// 20 (careermkt): Job Hunter results once the owner connects ReliefWeb —
 /// the shipped result card, with "ReliefWeb" as the source label.
 Widget jobReliefwebCard(BuildContext c, bool bn) {
@@ -1455,6 +1539,8 @@ final mocks = <Mock>[
   const Mock('19_family_ledger_card_added_by', famLedgerCardAddedBy),
   const Mock('20_market_safety_line', marketSafetyLine),
   const Mock('20_job_reliefweb_card', jobReliefwebCard),
+  const Mock('21_train_asof_line', trainAsofLine),
+  const Mock('21_train_station_time', trainStationTime),
 ];
 
 // ---------------------------------------------------------- 19 family ledger

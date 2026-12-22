@@ -126,6 +126,10 @@ BOARD = {
     "ad5_paid_plan_zero_ads": [54],
     # home-slownet: Home on 2G / loss / black hole / no network (e2e.yml group=start+homenet)
     "homenet_slow_dead_offline": [5],
+    # train-real: Train Tracker (e2e.yml group=start+trainproof; also train-e2e.yml)
+    "tp1_data_771_772": [41], "tp2_live_three_riders": [41], "tp3_freshness_ladder": [41],
+    "tp4_paste_16318": [41], "tp5_station_checkin": [41], "tp6_offline_pack": [41],
+    "tp7_user_path_alarm": [41],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -234,6 +238,10 @@ def expected():
         # home-slownet: Home on a shaped network (e2e.yml group=start+homenet)
         files = ["app/integration_test/flows/home_slownet_flow.dart"]
         pat = r"realityFlow\(\s*'(homenet_[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "trainproof" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # train-real: Train Tracker flows (e2e.yml group=start+trainproof)
+        files = ["app/integration_test/flows/train_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(tp\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
