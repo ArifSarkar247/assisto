@@ -11,6 +11,7 @@ in Owner Admin (/owner/quran-pron); the app shows "যাচাই চলছে"
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from . import prepared_json as PJ
 from . import quran_pron as QP
 from . import quran_pron_review as RV
 
@@ -37,20 +38,28 @@ class QuranPronView(APIView):
             items = [x for x in items if x[0] == want]
             if not items:
                 return Response({"ok": False, "reason": "unknown_ayah"}, status=404)
-        st = RV.status_map(surah)
-        out = []
-        for a, _, r in items:
-            review = st.get(a, {}).get("status", "under_review")
-            it = {"ayah": a, "bn": r["bn"], "review": review, "spans": r["spans"],
-                  "rules": r["rules"]}
-            if review in ("rejected", "needs_fix"):
-                it["note_bn"] = NOTE_BN
-            out.append(it)
-        body = {"ok": True, "surah": surah, "engine_version": QP.ENGINE_VERSION,
-                "label": "under_review", "source": QP.SOURCE_LABEL,
-                "method": "rule_based_no_ai", "legend_bn": LEGEND_BN, "items": out}
-        if QP.has_bismillah(surah):
-            body["bismillah_bn"] = QP.bismillah_bn()
-        resp = Response(body)
-        resp["Cache-Control"] = "private, max-age=3600"
-        return resp
+        # speed (row 31, perfmem): the review statuses are read fresh on every
+        # request (one light query); the answer for exactly these statuses is
+        # rendered + gzipped once per worker. Same JSON as before.
+        st = RV.review_states(surah)
+        shown = [a for a, _, _ in items]
+        key = ("qpron", surah, want, QP.ENGINE_VERSION,
+               tuple((a, st[a]) for a in shown if a in st))
+
+        def build():
+            out = []
+            for a, _, r in items:
+                review = st.get(a, "under_review")
+                it = {"ayah": a, "bn": r["bn"], "review": review, "spans": r["spans"],
+                      "rules": r["rules"]}
+                if review in ("rejected", "needs_fix"):
+                    it["note_bn"] = NOTE_BN
+                out.append(it)
+            body = {"ok": True, "surah": surah, "engine_version": QP.ENGINE_VERSION,
+                    "label": "under_review", "source": QP.SOURCE_LABEL,
+                    "method": "rule_based_no_ai", "legend_bn": LEGEND_BN, "items": out}
+            if QP.has_bismillah(surah):
+                body["bismillah_bn"] = QP.bismillah_bn()
+            return body
+        return PJ.respond(request, key, build, 3600,
+                          headers={"Cache-Control": "private, max-age=3600"})

@@ -301,6 +301,10 @@ MEDIA_X_ACCEL = env_bool("MEDIA_X_ACCEL", False)
 # aliasing this dir, then CIRCLE_BLOB_X_ACCEL=1 (see .phaseB/proposals/md1.md).
 CIRCLE_BLOB_ROOT = os.getenv("CIRCLE_BLOB_ROOT", str(BASE_DIR / "private" / "circle_blobs"))
 CIRCLE_BLOB_X_ACCEL = env_bool("CIRCLE_BLOB_X_ACCEL", False)
+# speed row 31 (perfmem): QuranEnc books (verbatim, re-checked against the
+# publisher's version every 24 h) also kept on disk, shared by the gunicorn
+# workers and kept across restarts (core/quran_bilingual.py). "" = off.
+QURAN_QE_DISK_DIR = os.getenv("QURAN_QE_DISK_DIR", str(BASE_DIR / "private" / "quran_qe"))
 # chat-actions: "Delete for everyone" window in minutes (WhatsApp ~2 days).
 # Enforced on the SERVER (1:1 + groups); the app reads it from the chat GET.
 CIRCLE_DELETE_EVERYONE_WINDOW_MIN = int(os.getenv("CIRCLE_DELETE_EVERYONE_WINDOW_MIN", "2880"))

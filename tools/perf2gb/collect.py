@@ -328,7 +328,25 @@ def parse_reality_errors(out):
     return res
 
 
-def verdict_flow(f, mem):
+def software_raster(device):
+    """perfmem (22 Dec): True when the device draws frames in SOFTWARE — the
+    GitHub emulator (-gpu swiftshader_indirect: SwiftShader GL on the runner's
+    CPU, Skia). Raster time there is the host CPU pretending to be a GPU, not
+    a phone GPU: 0/18 flows met the 16 ms raster p90 on the nightly, every one
+    with UI-thread p90 ~2-20 ms. The bar is NOT changed; the raster number is
+    still measured and shown, but marked "emulator software rendering - not a
+    real-phone number", and the CI verdict grades the UI thread (our Dart
+    code: build + layout) against the same 16 ms / 5 % bar."""
+    d = device or {}
+    return ("SDK built for" in (d.get("ro.product.model") or "")
+            or (d.get("ro.hardware.egl") or "") in ("emulation", "swiftshader")
+            or "swiftshader" in (d.get("debug.hwui.renderer") or "").lower())
+
+
+RASTER_NOTE = "emulator software rendering - not a real-phone number"
+
+
+def verdict_flow(f, mem, sw_raster=False):
     opens = f.get("opens") or {}
     worst_open = max([o.get("ready_ms") or 10 ** 6 if o.get("timed_out") else (o.get("ready_ms") or 0)
                       for o in opens.values()] or [0])
@@ -353,13 +371,21 @@ def verdict_flow(f, mem):
         ok_mem = delta <= TARGET["delta_pss_mb"]
     else:
         ok_mem = peak_pss is not None and peak_pss <= TARGET["pss_mb"]
+    # software raster (CI emulator): the frame check that decides `pass` is
+    # the UI thread; the raster+UI one stays in ok_jank / pass_incl_raster
+    ok_frames = ok_jank_ui if sw_raster else ok_jank
     return {"worst_open_ms": worst_open if worst_open < 10 ** 6 else None,
             "open_timed_out": any(o.get("timed_out") for o in opens.values()),
             "frame_p90_ms": p90, "janky_pct": jp, "ui_p90_ms": ui90, "janky_ui_pct": jui,
             "peak_pss_mb": peak_pss, "baseline_pss_mb": base, "delta_pss_mb": delta,
             "ok_open": ok_open, "ok_jank": ok_jank,
             "ok_jank_ui": ok_jank_ui, "ok_mem": ok_mem, "ran_ok": bool(f.get("ok")),
-            "pass": ok_open and ok_jank and ok_mem and bool(f.get("ok"))}
+            "mem_measured": peak_pss is not None,
+            "raster_graded": not sw_raster,
+            "raster_note": RASTER_NOTE if sw_raster else "",
+            "frames_graded_on": "ui_thread" if sw_raster else "ui_and_raster",
+            "pass_incl_raster": ok_open and ok_jank and ok_mem and bool(f.get("ok")),
+            "pass": ok_open and ok_frames and ok_mem and bool(f.get("ok"))}
 
 
 def main():
@@ -372,8 +398,10 @@ def main():
         run_id = sys.argv[sys.argv.index("--run-id") + 1]
     mem = parse_mem(out)
     flows = parse_flows(out)
+    device = parse_device(out)
+    sw = software_raster(device)
     for f in flows:
-        f["verdict"] = verdict_flow(f, mem)
+        f["verdict"] = verdict_flow(f, mem, sw_raster=sw)
     cold = parse_cold(out)
     lmk = parse_lmk(out)
     try:
@@ -383,7 +411,8 @@ def main():
     home = cold["summary"]["home"]
     cold_home = home.get("screen_ms_median") or home.get("am_total_ms_median")
     res = {
-        "profile": profile, "run_id": run_id, "device": parse_device(out),
+        "profile": profile, "run_id": run_id, "device": device,
+        "software_raster": sw, "raster_note": RASTER_NOTE if sw else "",
         "targets": TARGET, "cold_bar_ms": COLD_BAR.get(profile),
         "cold": cold, "cold_home_ms": cold_home,
         "cold_ok": cold_home is not None and cold_home <= TARGET["cold_home_ms"],
@@ -421,15 +450,26 @@ def render_md(r):
           f"| signed in → home | {c['home']['runs']} | {_fmt(c['home']['am_total_ms_median'], ' ms')} | "
           f"{_fmt(c['home']['first_frame_ms_median'], ' ms')} | {_fmt(c['home']['screen_ms_median'], ' ms')} | "
           f"≤ {TARGET['cold_home_ms']} ms {'PASS' if r['cold_ok'] else 'FAIL'} |", ""]
-    L += ["## Flows", "",
-          "| flow | ran | worst open (ready) | scroll frame p90 | janky % | UI p90 / janky % | peak PSS | verdict |",
+    sw = r.get("software_raster")
+    L += ["## Flows", ""]
+    if sw:
+        L += ["**Raster (frame p90 / janky %) = %s.** This emulator draws in software "
+              "(SwiftShader on the runner CPU, Skia); a phone draws on its GPU (Impeller). "
+              "The bar (p90 <= 16 ms, < 5 %% janky) is unchanged and still shown, but the "
+              "verdict grades the **UI thread** (our Dart build/layout) against it. "
+              "Peak PSS = dumpsys meminfo at the flow's PERF_MEM sample(s)." % RASTER_NOTE, ""]
+    rh = "scroll frame p90 (raster%s)" % (", emulator SW - not graded" if sw else "")
+    uh = "UI p90 / janky %" + (" (graded)" if sw else "")
+    L += [f"| flow | ran | worst open (ready) | {rh} | janky % | {uh} | peak PSS | verdict |",
           "|---|---|---|---|---|---|---|---|"]
     for f in r["flows"]:
         v = f["verdict"]
         L.append(f"| {f['id']} {f.get('feature', '')} | {'yes' if v['ran_ok'] else 'PARTIAL'} | "
                  f"{_fmt(v['worst_open_ms'], ' ms')}{' (timeout)' if v['open_timed_out'] else ''} | "
-                 f"{v['frame_p90_ms']} ms | {v['janky_pct']} | {v['ui_p90_ms']} ms / {v['janky_ui_pct']} | "
-                 f"{_fmt(v['peak_pss_mb'], ' MB')} | {'PASS' if v['pass'] else 'FAIL'} |")
+                 f"{v['frame_p90_ms']} ms{' (SW)' if sw else ''} | {v['janky_pct']} | "
+                 f"{v['ui_p90_ms']} ms / {v['janky_ui_pct']} | "
+                 f"{_fmt(v['peak_pss_mb'], ' MB') if v['peak_pss_mb'] is not None else 'not sampled'} | "
+                 f"{'PASS' if v['pass'] else 'FAIL'} |")
     L += ["", "### Flow status (harness)", "", "| flow | status | error / note |", "|---|---|---|"]
     for fid, e in sorted((r.get("reality") or {}).items()):
         L.append(f"| {fid} | {e['status']} | {(e['error'] or e['note'] or e['failed_step']).replace('|', '/')[:220]} |")

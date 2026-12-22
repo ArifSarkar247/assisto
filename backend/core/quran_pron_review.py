@@ -10,6 +10,8 @@ text of an ayah, its old approval stops counting and the ayah goes back to
 request is work for the developers, the text shown always comes from the
 deterministic engine.
 """
+from functools import lru_cache
+
 from . import quran_pron as QP
 
 COLL = "quran_pron"
@@ -61,6 +63,27 @@ def status_map(surah):
         if e["row"] is None and row.data.get("h") == current[a]:
             e["row"] = row
             e["status"] = STATUS_OF.get(row.data.get("action"), "under_review")
+    return out
+
+
+@lru_cache(maxsize=120)
+def _current_hashes(surah):
+    # engine output is fixed per process (ENGINE_VERSION is a code constant)
+    return {a: QP.output_hash(r["bn"]) for a, _, r in QP.surah_items(surah)}
+
+
+def review_states(surah):
+    """{ayah: status} — exactly status_map(surah)'s statuses, for the app API:
+    one query on the row data only (no user join, no history kept), and the
+    engine-output hashes computed once per process."""
+    current = _current_hashes(surah)
+    out = {}
+    for data in _rows(surah).values_list("data", flat=True)[:5000]:
+        a = data.get("a")
+        if a not in current or a in out:
+            continue
+        if data.get("h") == current[a]:
+            out[a] = STATUS_OF.get(data.get("action"), "under_review")
     return out
 
 
