@@ -485,6 +485,23 @@ void registerVoiceActionFlows() {
   }, timeout: const Duration(minutes: 5));
 }
 
+/// Like [_say], but puts the words straight into the box (run 50980662716:
+/// a Bangla-script phrase typed through the emulator keyboard never reached
+/// the box) and checks they show as the user's turn — exactly what speech-to-
+/// text hands the screen.
+Future<void> _sayExact(RFlow f, String cmd) async {
+  final box = find.byType(TextField);
+  if (box.evaluate().isEmpty) {
+    await f.tapTooltip(f.t.vaTypeInstead, settleSeconds: 1);
+  }
+  await f.waitFor(find.byType(TextField), what: 'type box');
+  final field = f.tester.widget<TextField>(find.byType(TextField).last);
+  field.controller!.text = cmd;
+  await f.pumpFor(const Duration(milliseconds: 400));
+  await f.tapTooltip(f.t.vaSend, settleSeconds: 3);
+  await f.waitFor(_sees(cmd), seconds: 10, what: 'the words as the user turn');
+}
+
 /// va6 (voice-actions 22 Dec): what was said must never turn into the wrong
 /// action. Each phrase reaches the Assisto agent only — never a confirm card,
 /// a dial, an alarm, a saved expense / reminder, or the AI action router.
@@ -512,7 +529,7 @@ void registerVoiceGuardFlows() {
       for (final e in phrases.entries) {
         await f.step('"${e.key}" -> the agent answers; no card, nothing done', () async {
           final mark = f.httpMark;
-          await _say(f, e.key);
+          await _sayExact(f, e.key);
           await f.eventually('the agent was asked', () async =>
               f.h.recorder.hits.skip(mark).any((h) => h.method == 'POST' && h.path.startsWith('/agent')),
               seconds: 40);
@@ -538,7 +555,7 @@ void registerVoiceGuardFlows() {
       }
       await f.step('"cancel reminder" -> no reminder titled "cancel" is created', () async {
         final mark = f.httpMark;
-        await _say(f, 'cancel reminder');
+        await _sayExact(f, 'cancel reminder');
         await f.pumpFor(const Duration(seconds: 6));
         final hits = f.h.recorder.hits.skip(mark).toList();
         if (hits.any(saved)) {
