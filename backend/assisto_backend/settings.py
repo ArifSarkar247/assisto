@@ -140,6 +140,12 @@ SHARE_SECRET_VIP = os.getenv("SHARE_SECRET_VIP", "")
 SHARE_SECRET_PUBLIC = os.getenv("SHARE_SECRET_PUBLIC", "")
 SHARE_SECRET_ADMIN = os.getenv("SHARE_SECRET_ADMIN", "")
 SHARE_BOT_SECRET = os.getenv("SHARE_BOT_SECRET", "")
+# sharehook (22 Dec): ONE signing secret for the single URL
+# /api/v1/share/webhook (all three channels); also the fallback for a
+# per-channel URL whose own SHARE_SECRET_<CH> is unset. Unset = refused (503).
+SHARE_WEBHOOK_SECRET = os.getenv("SHARE_WEBHOOK_SECRET", "")
+SHARE_IMAGE_HOSTS = [h.strip().lower() for h in os.getenv(
+    "SHARE_IMAGE_HOSTS", "shareassisto.halaladz.com").split(",") if h.strip()]
 SHARE_DECISION_URL = os.getenv("SHARE_DECISION_URL", "")
 SHARE_SYNC = env_bool("SHARE_SYNC", False)
 # ---- /halaladz ----

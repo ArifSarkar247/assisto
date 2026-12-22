@@ -303,11 +303,73 @@ entry < stop loss".
 ---------------------------------------------------------------------------
 ## 9. Webhooks (Assisto Share → us; not used by the app)
 
-`POST https://api.lifeassisto.com/api/integrations/share/vip`,
-`.../share/public`, `.../share/admin` — one URL and one signing secret per
-channel; headers per the Assisto Share guide §2.2. 200 `{ok, duplicate}`;
-401 bad_signature / stale; 400 bad_json / channel_mismatch; 413 too_large;
-503 not_configured (that channel's secret not set).
+**One URL (sharehook, 22 Dec, QUESTIONS A1):** `POST
+https://api.lifeassisto.com/api/v1/share/webhook` for all three channels. The
+channel is `X-Assisto-Channel` and must equal the signed body's `channel`
+(`public | vip | admin`). Signed with `SHARE_WEBHOOK_SECRET` (server env,
+`~/.assisto_share.env`); unset → 503 `not_configured`, nothing accepted.
+
+The old per-channel URLs `POST .../api/integrations/share/vip|public|admin`
+still work; each takes its own `SHARE_SECRET_<CH>` and, when that is unset,
+`SHARE_WEBHOOK_SECRET`.
+
+Checks: `X-Assisto-Signature: sha256=hex(HMAC_SHA256(secret, "{ts}.{raw body}"))`
+(constant time), `|now − X-Assisto-Timestamp| ≤ 300 s`, the same signature
+again within 10 min of its delivery being stored is a replay (`200 {"ok": true, "duplicate": true,
+"replay": true}`, nothing done; a delivery that failed before it was stored is accepted again on retry). Answers: 200 `{ok, duplicate, id}`; 401
+bad_signature / stale; 400 bad_json / channel_mismatch / unknown_channel /
+bad_event_id / bad_version / bad_action / parent_required; 413 too_large;
+503 not_configured.
+
+**Envelope (A2):** `event_id` (≤ 80 chars, stable per logical post),
+`version` (create = 1, +1 per change), `action` (`create | edit | delete`),
+`kind` (`signal | signal_update | brief | news | post | scorecard | test`),
+`parent_event_id` (signal_update), `sent_at`, `text {bn, en}`, `image_url`
+(https on shareassisto.halaladz.com, ≤ 2 MB PNG/JPEG) or base64 `image`
+(≤ 2 MB). DB unique `(channel, event_id, version)`; one card per
+`(channel, event_id)`.
+- the first version seen (create, or an edit that arrived first) posts the
+  card once (one normal group push);
+- a higher version edits the SAME card: the bot's same group message is
+  re-sealed in place (`edited_at` set) to the members who got it — no push;
+- `delete` → the card's fresh state is `hidden: true` and the group message
+  is deleted for everyone (normal "message deleted" bubble); a delete that
+  comes first leaves a tombstone, so the late create never posts;
+- an equal or lower version than the one applied is ignored (logged);
+- `signal_update` → the parent signal's `status` + `updates[]` change (parent
+  re-sealed, no push) and the bot posts a short reply card — WITHOUT
+  `reply_to` (app 10422 would quote the card's raw JSON, §11); the reply card
+  carries `parent_card_id` instead. An update that comes before its parent waits and is
+  applied when the parent arrives.
+- `test` → posted to the **admin** group only (even while the switch is
+  OFF); on public / vip it is only logged.
+
+Old-contract payloads (no `event_id`: `event = new_signal | daily_brief |
+stop_hit | target_hit | signal_closed | admin_review | test`) keep working:
+their event_id is `"{event}:{ref}:{channel}"`, version 1.
+
+**Switch:** while OFF nothing is posted to the public or VIP group; the
+ADMIN group (owner + his admins only) is fed so tests can be seen first.
+
+### Envelope cards (kind `signal`, `signal_update`, `brief`, `news`, `post`, `scorecard`, `notice`)
+Every envelope card has `state_url` (the app fetches the fresh card, so an
+edit shows even where the old snapshot is cached). A `signal` card also has
+the structured block (unknown keys are ignored by builds that do not draw it):
+```json
+"signal": {"type": "signal", "code": "GP", "name": "Grameenphone",
+           "buy_zone_low": 310, "buy_zone_high": 315, "entry": null,
+           "stop_loss": 300, "targets": [330, 340], "score": 87,
+           "reason": {"bn": "…", "en": "…"}, "status": "tp1_hit",
+           "chart_url": "https://shareassisto.halaladz.com/…",
+           "sent_at": "2026-12-22T09:30:00+00:00",
+           "updates": [{"event_id": "…", "type": "tp", "level": 1, "price": 330,
+                        "net_return": 0.06, "at": "…", "line_bn": "…", "line_en": "…"}]}
+```
+plus the generic fields every build already draws: `title` (code · name),
+`subtitle` (time · status), `lines` (buy zone, targets, stop loss, score,
+reason, last updates), `levels`, `status_text`, and a `link` action "Open
+chart" (`url` = chart_url). `signal_update` cards: title "🎯 GP · Target 1
+hit", lines price / net, `text` = Share's wording.
 
 ---------------------------------------------------------------------------
 ## 10. Forward compatibility (must)
@@ -317,3 +379,39 @@ channel; headers per the Assisto Share guide §2.2. 200 `{ok, duplicate}`;
   `v` > 1 → still try the generic layout, else `fallback_text`.
 - Never hard-code Share texts, prices, group ids or button sets in the app —
   everything comes from the card / `share/home` / `share/vip`.
+
+---------------------------------------------------------------------------
+## 11. v1.1 additions (branch `ci/share-card`, waiting for the owner's yes on mockup 22)
+
+All additive: every field is optional, `v` stays 1, older builds ignore them.
+
+- `levels.buy_zone_low`, `levels.buy_zone_high` — both > 0 (the app orders
+  them). Drawn as one "Buy zone ৳312–316" tile instead of the entry tile.
+  Keep sending `levels.entry` for older builds.
+- `levels.targets` — `[330, 345]` or `[{"value": 330, "hit": true}, ...]`
+  (max 6); `levels.targets_hit` — how many from the start are reached.
+  Drawn as "Target 1", "Target 2" ... tiles, a reached one ticked, instead of
+  the single target tile. Keep sending `levels.target` (= targets[0]).
+- `score` — number 0–100 (out of range → ignored). Drawn as a small meter.
+- `lines[].role` — `zone` | `targets` | `score`: a build that draws that part
+  natively hides the line; older builds show it. So send e.g.
+  `{"text": "Score 78/100", "role": "score"}` and every build shows the score
+  exactly once.
+- Status = `badge {text, tone}` (open → `info`, entry hit → `public`, a target
+  hit → `good`, stopped → `bad`, closed / expired → no tone). Time = `subtitle`.
+  Chart button = an action `{"type": "link", "url": "https://shareassisto.halaladz.com/analyze/GP"}`.
+- Updates (TP / SL / exit): change the card behind `state_url` (status badge,
+  `targets_hit`, lines) AND post a short normal text message from the bot.
+  v1.1 builds re-ask every card on screen when a new message, edit or delete
+  arrives in the open chat; older builds show the new state when the chat is
+  opened again. Do NOT set `reply_to` on the short reply for older builds:
+  their quote box shows the card's raw JSON (v1.1 quotes `fallback_text`).
+- Delete: delete the message for everyone, or return `"hidden": true` from
+  `state_url` (a 404 keeps the old snapshot on screen).
+
+Server (ci/share-webhook) sends for envelope `signal` cards: `levels.buy_zone_low/high`
+(when both > 0), `levels.targets` (numbers, max 6) + `levels.targets_hit` (a count),
+`score`, lines with `role` zone / targets (one line per target, "Target 2: ৳345",
+"✓" when reached) / score / reason in the member's language, the status as
+`badge`, the time as `subtitle`, and the https chart `link`. Update replies carry
+`parent_card_id` and never `reply_to`.
