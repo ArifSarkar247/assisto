@@ -453,7 +453,7 @@ def render_md(r):
     sw = r.get("software_raster")
     L += ["## Flows", ""]
     if sw:
-        L += ["**Raster (frame p90 / janky %) = %s.** This emulator draws in software "
+        L += ["**Raster (frame p90 / janky %%) = %s.** This emulator draws in software "
               "(SwiftShader on the runner CPU, Skia); a phone draws on its GPU (Impeller). "
               "The bar (p90 <= 16 ms, < 5 %% janky) is unchanged and still shown, but the "
               "verdict grades the **UI thread** (our Dart build/layout) against it. "

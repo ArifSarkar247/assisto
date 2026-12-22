@@ -150,6 +150,7 @@ class QuranApiSpeedTests(TestCase):
     def test_pron_same_answer_faster_smaller(self):
         path = "/api/v1/quran/pron/%d" % SURAH
         QP.surah_items.cache_clear()
+        RV._current_hashes.cache_clear()
         first, ms1, wire1, q1, r1 = self._get(path)
         ref = json.loads(json.dumps(_old_pron_body(SURAH)))
         self.assertEqual(first, ref)
@@ -168,6 +169,14 @@ class QuranApiSpeedTests(TestCase):
         self.assertLess(wire1 * 4, wire_plain)
         self.assertLess(warm, 15)
         self.assertLessEqual(qs, 1)                         # the review statuses only
+        # a restarted / other worker: the engine output comes from the disk copy
+        QP.surah_items.cache_clear()
+        RV._current_hashes.cache_clear()
+        QB.reset_process_caches()
+        with mock.patch.object(QP, "transliterate", side_effect=AssertionError("recomputed")):
+            again, ms_restart, *_ = self._get(path)
+        self.assertEqual(again, ref)
+        print("SPEED quran_api pron/2 after restart: %.0f ms (no recompute)" % ms_restart)
 
     def test_pron_review_change_is_served_at_once(self):
         path = "/api/v1/quran/pron/112?ayah=1"
