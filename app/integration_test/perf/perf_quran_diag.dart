@@ -16,7 +16,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:assisto/push/push_service.dart' show appNavigatorKey;
 import 'package:assisto/quran/ayah_view_screen.dart' show kQvArabicFont;
-import 'package:assisto/quran/quran_glyph_warmup.dart';
 import 'package:assisto/quran/quran_store.dart';
 import 'package:assisto/screens/quran_screen.dart' show QuranReaderScreen, QuranScreen;
 
@@ -91,15 +90,13 @@ void registerQuranDiagFlow() {
     }
     p.out['text_cost'] = text;
 
-    // on-screen A/B of the glyph warm-up (sizes no screen uses): 33 never
-    // drawn before, 33 again, then 35 after QuranGlyphWarmup.warm(35)
+    // on-screen: 2:282 at a size no screen uses (never drawn) vs again —
+    // run 50926659712: 13.5 vs 23.2 ms max raster, i.e. NO first-time glyph
+    // cost on screen (the 103 ms above is the off-screen toImage path), so a
+    // glyph warm-up would not help the reader
     await f.backToHome();
     await _arabicPage(p, 'ab_s33_cold', d, 33);
     await _arabicPage(p, 'ab_s33_again', d, 33);
-    final sw = Stopwatch()..start();
-    await f.tester.runAsync(() => QuranGlyphWarmup.warm(d, 35));
-    p.out['warm_s35_ms'] = sw.elapsedMilliseconds;
-    await _arabicPage(p, 'ab_s35_warmed', d, 35);
 
     await f.backToHome();
     await p.pushTimed('dq_list', const QuranScreen(),
