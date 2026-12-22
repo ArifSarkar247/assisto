@@ -99,8 +99,13 @@ class ApiCallSignaling implements CallSignaling, RealtimeHints {
     }
   }
 
+  // gcall-net: 'group.upgrade' {room_id, call_id} = the other person added
+  // someone -> this 1:1 call is now a group call (was learned only by the
+  // 4 s status poll: 7-15 s in calls2emu 50916970332).
   bool _mine(RealtimeEvent e, int callId) =>
-      (e.topic == 'call.state' || e.topic == 'call.signal') &&
+      (e.topic == 'call.state' ||
+          e.topic == 'call.signal' ||
+          e.topic == 'group.upgrade') &&
       (e.payload['call_id'] as num?)?.toInt() == callId;
 
   Map<String, dynamic> _env(RealtimeEvent e) =>

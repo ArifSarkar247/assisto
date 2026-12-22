@@ -35,6 +35,19 @@ class Hub {
   final Set<int> blocked = {};
   final Set<int> frozenVideo = {}; // camera 'on' but no new frames
   final Set<int> lossyFrom = {}; // audio FROM these people loses 16 %
+  /// gcall-net: phones with NO network — what they send fails, what is sent
+  /// to them waits in the server queue until [goOnline].
+  final Set<int> offline = {};
+  final Map<int, List<Map<String, dynamic>>> held = {};
+  /// gcall-net: hold this phone's NEXT snapshot reply (served, not delivered)
+  final Map<int, Completer<void>> snapGate = {};
+
+  void goOnline(int uid) {
+    offline.remove(uid);
+    for (final e in held.remove(uid) ?? const <Map<String, dynamic>>[]) {
+      streams[uid]?.add(e);
+    }
+  }
   String? joinError;
 
   StreamController<Map<String, dynamic>> streamOf(int uid) =>
@@ -43,6 +56,10 @@ class Hub {
   void emit(int uid, String topic, Map<String, dynamic> payload) {
     final e = {'seq': ++seq, 'topic': topic, 'payload': payload};
     (sent[uid] ??= []).add(e);
+    if (offline.contains(uid)) {
+      (held[uid] ??= []).add(e);
+      return;
+    }
     streams[uid]?.add(e);
   }
 
@@ -212,6 +229,9 @@ class FakeGroupMedia implements GroupMedia {
   /// track on that peer -> the answer is recvonly -> nobody hears me)
   final List<int> peersBeforeOpen = [];
 
+  /// gcall-net: hold addPeer() (a slow createPeerConnection)
+  Completer<void>? addGate;
+
   @override
   Future<void> open({required bool video}) async {
     if (denyMic) throw MediaOpenException(true, 'denied');
@@ -224,6 +244,8 @@ class FakeGroupMedia implements GroupMedia {
   Future<void> addPeer(int legId, List<Map<String, dynamic>> iceServers,
       {required bool video}) async {
     if (!opened) peersBeforeOpen.add(legId);
+    final g = addGate; // gcall-net: createPeerConnection is slow
+    if (g != null) await g.future;
     peers[legId] = FakePeer();
   }
 
@@ -315,14 +337,27 @@ class FakeGroupMedia implements GroupMedia {
   }
 }
 
-class FakeGroupSignaling implements GroupSignaling {
+class FakeGroupSignaling implements GroupSignaling, GroupNetworkHints {
   FakeGroupSignaling(this.hub, this.uid);
   final Hub hub;
   final int uid;
   final List<String> events_ = [];
+  final List<String> netHints = [];
+
+  void _online() {
+    if (hub.offline.contains(uid)) throw StateError('offline');
+  }
 
   @override
-  Future<Map<String, dynamic>> snapshot(int roomId) async => hub.snap(uid);
+  void networkChanged(String kind) => netHints.add(kind);
+
+  @override
+  Future<Map<String, dynamic>> snapshot(int roomId) async {
+    final s = hub.snap(uid); // the server's state when the request is served
+    final g = hub.snapGate.remove(uid); // gcall-net: a slow reply
+    if (g != null) await g.future;
+    return s;
+  }
 
   @override
   Future<Map<String, dynamic>> join(int roomId, {int? callId}) async =>
@@ -356,11 +391,14 @@ class FakeGroupSignaling implements GroupSignaling {
   }
 
   @override
-  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async =>
-      hub.signal(uid, legId, kind, data);
+  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
+    _online();
+    hub.signal(uid, legId, kind, data);
+  }
 
   @override
   Future<void> event(int legId, String event, {bool? relayed}) async {
+    _online();
     events_.add('$legId:$event');
     hub.serverEvents.add('$uid:$legId:$event');
     if (event == 'fail') {
@@ -418,5 +456,6 @@ GroupCallController phoneFor(Hub hub, int uid,
     offerWait: const Duration(milliseconds: 20),
     repairAfter: const Duration(hours: 1),
     recoverAfter: const Duration(milliseconds: 20),
+    quickRepairAfter: const Duration(milliseconds: 40),
   );
 }

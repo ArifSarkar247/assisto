@@ -82,7 +82,7 @@ class GroupCallApi {
   }
 }
 
-class ApiGroupSignaling implements GroupSignaling {
+class ApiGroupSignaling implements GroupSignaling, GroupNetworkHints {
   ApiGroupSignaling(this.calls, this.transport);
   final GroupCallApi calls;
   final PollRealtimeTransport transport;
@@ -105,15 +105,22 @@ class ApiGroupSignaling implements GroupSignaling {
   Future<void> media(int roomId, {bool? muted, bool? camera}) =>
       calls.media(roomId, muted: muted, camera: camera);
 
+  // gcall-net: async + await, so the returned future IS a Future<void>.
+  // Returning transport.send()'s Future<Map> as a Future<void> made every
+  // `.catchError((_) {})` in the controller throw "the error handler must
+  // return a value of the future's type" when a signal failed (calls2emu
+  // 50923749207: an uncaught ArgumentError during a network drop).
   @override
-  Future<void> signal(int legId, String kind, Map<String, dynamic> data) =>
-      transport.send(
-          'call.signal', {'call_id': legId, 'kind': kind, 'data': data});
+  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
+    await transport.send(
+        'call.signal', {'call_id': legId, 'kind': kind, 'data': data});
+  }
 
   @override
-  Future<void> event(int legId, String event, {bool? relayed}) =>
-      calls.api.postJson('/circle/calls/$legId/event',
-          {'event': event, if (relayed != null) 'relayed': relayed});
+  Future<void> event(int legId, String event, {bool? relayed}) async {
+    await calls.api.postJson('/circle/calls/$legId/event',
+        {'event': event, if (relayed != null) 'relayed': relayed});
+  }
 
   static Map<String, dynamic> _env(RealtimeEvent e) =>
       {'seq': e.seq, 'topic': e.topic, 'payload': e.payload};
@@ -134,6 +141,11 @@ class ApiGroupSignaling implements GroupSignaling {
     } catch (_) {
       return const [];
     }
+  }
+
+  @override
+  void networkChanged(String kind) {
+    unawaited(transport.networkChanged());
   }
 
   bool _fast = false;

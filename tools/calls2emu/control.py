@@ -161,6 +161,25 @@ def _host(b):
         rc, o = _sh(side, "svc", "wifi", "enable" if on else "disable")
         rc2, o2 = _sh(side, "cmd", "wifi", "set-wifi-enabled", "enabled" if on else "disabled")
         return {"wifi": on, "svc": [rc, o.strip()[:200]], "cmd": [rc2, o2.strip()[:200]]}
+    if op == "offline":
+        # gcall-net: a real network DROP on one emulator (lift / basement):
+        # airplane mode + Wi-Fi + mobile data all off; on=False brings back
+        # Wi-Fi and data (the SAME networks as before the drop).
+        off = bool(b.get("on"))
+        if off:
+            steps = [("cmd", "connectivity", "airplane-mode", "enable"),
+                     ("svc", "wifi", "disable"), ("svc", "data", "disable")]
+        else:
+            steps = [("cmd", "connectivity", "airplane-mode", "disable"),
+                     ("svc", "wifi", "enable"), ("svc", "data", "enable"),
+                     ("cmd", "wifi", "set-wifi-enabled", "enabled")]
+        out = []
+        for st in steps:
+            rc, o = _sh(side, *st)
+            out.append([" ".join(st), rc, o.strip()[:160]])
+        # (no dumpsys here: on a loaded runner it pushed the reply past the
+        # driver's 20 s request timeout, run 50923749207; op "net" has it)
+        return {"offline": off, "steps": out}
     if op == "key":
         key = {"HOME": "KEYCODE_HOME", "BACK": "KEYCODE_BACK", "APP_SWITCH": "KEYCODE_APP_SWITCH"}.get(
             str(b.get("key", "HOME")), "KEYCODE_HOME")

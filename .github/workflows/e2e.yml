@@ -237,7 +237,7 @@ jobs:
     if: ${{ contains(inputs.group || '', 'gcall3') }}
     uses: ./.github/workflows/calls2emu.yml
     with:
-      ids: 01_language,02_login,03_onboarding,gc3_three_way,18wg_core
+      ids: 01_language,02_login,03_onboarding,gc3_three_way,gc3_netdrop,18wg_core
       proof: start+gcall3
 
   testlab:

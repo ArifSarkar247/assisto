@@ -117,6 +117,14 @@ abstract class GroupSignaling {
   void setFast(bool on);
 }
 
+/// OPTIONAL hint a [GroupSignaling] may take (the app's [ApiGroupSignaling]
+/// does; test fakes need not): the phone's network is back / changed — poll
+/// the real-time queue NOW instead of waiting out an error backoff (8-15 s
+/// after an outage), so the re-negotiation offers/answers are not late.
+abstract class GroupNetworkHints {
+  void networkChanged(String kind);
+}
+
 /// A refusal from the server: [code] full | unavailable | not_found |
 /// call_ended | upgrade_required | no_people | network; [message] is the
 /// server's own words in the user's language (may be empty).
@@ -291,6 +299,7 @@ class GroupCallController extends ChangeNotifier {
     this.statsEvery = const Duration(seconds: 1),
     this.offerWait = const Duration(seconds: 4),
     this.repairAfter = const Duration(seconds: 10),
+    this.quickRepairAfter = const Duration(seconds: 2),
     this.recoverAfter = const Duration(seconds: 4),
     this.maxRestarts = 3,
   }) : now = now ?? DateTime.now;
@@ -322,6 +331,13 @@ class GroupCallController extends ChangeNotifier {
   final Duration statsEvery;
   final Duration offerWait;
   final Duration repairAfter;
+
+  /// gcall-net: the SERVER ended a leg while both people are still in the
+  /// call (e.g. one phone lost its network for a while) -> ask for a fresh
+  /// leg after this, not after [repairAfter] (calls2emu 50938493506: the
+  /// 10 s wait was half of the 23 s reconnect after a 10 s drop).
+  final Duration quickRepairAfter;
+  Timer? _quickRepair;
 
   /// A leg stuck in "disconnected" this long is re-negotiated (ICE restart
   /// with a fresh peer) — poor network / Wi-Fi <-> data, not a dead call.
@@ -356,6 +372,44 @@ class GroupCallController extends ChangeNotifier {
   Future<void> _chain = Future<void>.value();
   bool _refreshing = false;
   bool _refreshAgain = false;
+
+  // gcall-net (calls2emu 50930311623): snapshots come from refresh(), the
+  // invite reply, the repair join and start() — before, a snapshot fetched
+  // EARLIER but applied LATER (its _apply interleaved with another) closed a
+  // leg that a newer snapshot had just opened ("leg+12 … leg-12 … leg+12":
+  // ~15 s more setup, a re-made peer right after "all connected"). Every
+  // snapshot now takes a ticket when it is REQUESTED; applies run one at a
+  // time, and one older than the last applied is dropped.
+  int _snapTicket = 0;
+  int _appliedTicket = 0;
+  // a plain flag + waiters (no long-lived Future chain: a future made in one
+  // zone and awaited in another hung the widget tests in FakeAsync)
+  bool _applying = false;
+  final List<Completer<void>> _applyWaiters = [];
+
+  int _ticket() => ++_snapTicket;
+
+  Future<void> _applyFresh(int ticket, Map<String, dynamic> s) async {
+    while (_applying) {
+      final w = Completer<void>();
+      _applyWaiters.add(w);
+      await w.future;
+    }
+    _applying = true;
+    try {
+      if (ticket < _appliedTicket) {
+        log.add('stale snapshot $ticket<$_appliedTicket');
+        return;
+      }
+      _appliedTicket = ticket;
+      await _apply(s);
+    } catch (e) {
+      callLog('group_call#21', e);
+    } finally {
+      _applying = false;
+      if (_applyWaiters.isNotEmpty) _applyWaiters.removeAt(0).complete();
+    }
+  }
   DateTime? _lastRepair;
   bool _disposed = false;
 
@@ -430,6 +484,7 @@ class GroupCallController extends ChangeNotifier {
       });
     });
     var snap = initial;
+    var startTicket = _ticket();
     final firstKind = '${initial?['kind'] ?? (video ? 'video' : 'voice')}';
     kind = firstKind;
     video = firstKind == 'video';
@@ -452,6 +507,7 @@ class GroupCallController extends ChangeNotifier {
     _linkSub = media.linkStates.listen(_onLink);
     try {
       if (snap == null || adoptCallId != null || answerCallId != null) {
+        startTicket = _ticket();
         snap = await signaling.join(roomId, callId: answerCallId);
       }
     } catch (e) {
@@ -480,7 +536,7 @@ class GroupCallController extends ChangeNotifier {
       unawaited(signaling.media(roomId, camera: cameraOn).catchError((_) {}));
     }
     phase = GroupCallPhase.live;
-    await _apply(snap);
+    await _applyFresh(startTicket, snap);
     _poll = Timer.periodic(pollEvery, (_) => unawaited(refresh()));
     _statsTimer = Timer.periodic(statsEvery, (_) => unawaited(_sampleStats()));
     _notify();
@@ -513,8 +569,9 @@ class GroupCallController extends ChangeNotifier {
     }
     _refreshing = true;
     try {
+      final t = _ticket();
       final s = await signaling.snapshot(roomId);
-      await _apply(s);
+      await _applyFresh(t, s);
     } catch (e) {
       callLog('group_call#4', e);
       if (_codeOf(e) == 'not_found') {
@@ -629,10 +686,37 @@ class GroupCallController extends ChangeNotifier {
     if (need && (last == null || t.difference(last) >= repairAfter)) {
       _lastRepair = t;
       log.add('repair');
-      unawaited(signaling.join(roomId).then(_apply).catchError((Object e) {
+      final tk = _ticket();
+      unawaited(signaling
+          .join(roomId)
+          .then((s) => _applyFresh(tk, s))
+          .catchError((Object e) {
         callLog('group_call#5', e);
       }));
     }
+  }
+
+  void _scheduleQuickRepair() {
+    if (isEnded || _disposed) return;
+    _quickRepair?.cancel();
+    _quickRepair = Timer(quickRepairAfter, () {
+      _quickRepair = null;
+      if (isEnded || _disposed || !isLive) return;
+      // the refresh after the "ended" event has updated the tiles by now:
+      // only someone STILL in the call without a leg needs one
+      final missing = _tiles.values
+          .any((t) => !t.isMe && t.inCall && t.legId == null);
+      if (!missing) return;
+      _lastRepair = now();
+      log.add('repair quick');
+      final tk = _ticket();
+      unawaited(signaling
+          .join(roomId)
+          .then((s) => _applyFresh(tk, s))
+          .catchError((Object e) {
+        callLog('group_call#22', e);
+      }));
+    });
   }
 
   // ------------------------------------------------------------------ legs
@@ -713,7 +797,14 @@ class GroupCallController extends ChangeNotifier {
     leg.connected = false;
     try {
       await media.closePeer(leg.callId);
+      if (leg.closed || isEnded) return;
       await media.addPeer(leg.callId, _ice, video: isVideo);
+      if (leg.closed || isEnded) {
+        // gcall-net: the leg was closed while its peer was being rebuilt —
+        // never leave a live peer (mic / camera tracks) behind for it
+        await media.closePeer(leg.callId);
+        return;
+      }
       leg.peerReady = true;
     } catch (e) {
       callLog('group_call#9', e);
@@ -768,6 +859,7 @@ class GroupCallController extends ChangeNotifier {
     if (topic == 'call.state') {
       if (leg != null && p['phase'] == 'ended') {
         await _closeLeg(id);
+        _scheduleQuickRepair();
         _notify();
       }
       // a ring I placed was answered / declined, or a leg I don't know
@@ -940,10 +1032,31 @@ class GroupCallController extends ChangeNotifier {
 
   String? _netKind;
 
+  /// The phone lost its network mid-call (no Wi-Fi, no data).
+  bool _netLost = false;
+
   void _onNetwork(String kind) {
-    if (kind == 'lost') return;
-    final changed = _netKind != null && _netKind != kind;
+    if (kind == 'lost') {
+      // gcall-net (21 Dec): remember the outage. Offers / 'fail' events sent
+      // while offline are lost, so the legs must be re-negotiated when ANY
+      // network comes back — also the SAME kind (Wi-Fi off -> Wi-Fi on), which
+      // before this was "no change" and left the legs dead.
+      _netLost = true;
+      log.add('net lost');
+      return;
+    }
+    final back = _netLost;
+    _netLost = false;
+    final changed = back || (_netKind != null && _netKind != kind);
     _netKind = kind;
+    final Object s = signaling;
+    if (s is GroupNetworkHints) {
+      try {
+        s.networkChanged(kind);
+      } catch (e) {
+        callLog('group_call#20', e);
+      }
+    }
     final mobile = kind == 'cellular';
     if (mobile != onMobileData) {
       onMobileData = mobile;
@@ -959,6 +1072,9 @@ class GroupCallController extends ChangeNotifier {
     // instead of a 10-30 s silent freeze until ICE gives up.
     if (changed && isLive) {
       for (final leg in _legs.values.toList()) {
+        // a fresh network = a fresh budget: restarts spent while offline
+        // (every attempt failed to even leave the phone) do not count
+        if (back) leg.restarts = 0;
         _renegotiate(leg);
       }
     }
@@ -1039,8 +1155,9 @@ class GroupCallController extends ChangeNotifier {
   /// Ring more people. Returns the server's per-person results
   /// ({user_id, ok, code}); the room is refreshed from the reply.
   Future<List<Map<String, dynamic>>> invite(List<int> userIds) async {
+    final tk = _ticket();
     final body = await signaling.invite(roomId, userIds);
-    await _apply(body);
+    await _applyFresh(tk, body);
     return ((body['results'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => m.cast<String, dynamic>())
@@ -1055,6 +1172,7 @@ class GroupCallController extends ChangeNotifier {
     phase = GroupCallPhase.ended;
     endReason = reason;
     log.add('end ${reason.name}');
+    _quickRepair?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     await _evSub?.cancel();
@@ -1089,6 +1207,7 @@ class GroupCallController extends ChangeNotifier {
   void dispose() {
     if (!isEnded) unawaited(leave());
     _disposed = true;
+    _quickRepair?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     super.dispose();

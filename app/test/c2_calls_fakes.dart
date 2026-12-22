@@ -167,6 +167,13 @@ class FakeSignaling implements CallSignaling {
         }
       });
 
+  /// gcall-net: the server's 'group.upgrade' rt event for this call.
+  void groupUpgrade(int roomId) => _ev.add({
+        'seq': ++_seq,
+        'topic': 'group.upgrade',
+        'payload': {'call_id': 42, 'room_id': roomId}
+      });
+
   void remoteSignal(String kind, Map<String, dynamic> data,
           {String from = 'callee'}) =>
       _ev.add({

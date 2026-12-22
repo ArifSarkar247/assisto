@@ -332,6 +332,143 @@ void main() {
       await net.close();
     });
 
+    test('network DROP (no Wi-Fi, no data) then back on the SAME Wi-Fi: '
+        'every leg re-negotiates, the real-time poll is nudged', () async {
+      // gcall-net 21 Dec: the outage spent every restart (nothing could
+      // leave the phone) and Wi-Fi -> Wi-Fi was "no change" -> dead legs.
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      expect(a.legIds.every(a.legConnected), isTrue);
+      hub.offline.add(1);
+      net.add('lost');
+      await settle();
+      expect(a.log, contains('net lost'));
+      for (final l in a.legIds) {
+        for (var i = 0; i < 4; i++) {
+          hub.medias[1]!.link(l, MediaLinkState.failed);
+          await settle();
+        }
+        expect(a.legConnected(l), isFalse);
+      }
+      final gens = {
+        for (final l in a.legIds)
+          l: a.log.where((x) => x.startsWith('offer $l ')).length
+      };
+      hub.goOnline(1);
+      net.add('wifi'); // the same Wi-Fi comes back
+      await settle();
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue,
+            reason: '${p.myId}: ${p.log.join('\n')}');
+      }
+      for (final l in a.legIds) {
+        expect(a.log.where((x) => x.startsWith('offer $l ')).length,
+            greaterThan(gens[l]!), reason: a.log.join('\n'));
+      }
+      expect((a.signaling as FakeGroupSignaling).netHints, contains('wifi'));
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
+    test('a leg closed while its peer is being rebuilt leaves no live peer '
+        'behind (no mic / camera for a gone leg)', () async {
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      final gate = hub.medias[1]!.addGate = Completer<void>();
+      net.add('cellular'); // every leg re-negotiates: a fresh peer each
+      await settle();
+      // the server ends A-B meanwhile (B's phone gave the leg up)
+      hub.ended.add(ab);
+      hub.emit(1, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      await settle();
+      expect(a.legIds, isNot(contains(ab)));
+      hub.medias[1]!.addGate = null;
+      gate.complete();
+      await settle();
+      expect(hub.medias[1]!.peers.containsKey(ab), isFalse,
+          reason: 'a live peer was left behind for the closed leg $ab');
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
+    test('a slow (older) snapshot never closes a leg a newer one opened',
+        () async {
+      // calls2emu 50930311623: "A leg+12 … leg-12 … leg+12" — an older
+      // snapshot applied after the invite reply closed the fresh leg.
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final gate = hub.snapGate[1] = Completer<void>();
+      unawaited(a.refresh()); // served now (no leg with 3 yet), delivered late
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start(); // joins -> leg A-C
+      await settle();
+      await a.invite([5]); // its reply (newer) opens A-C
+      await settle();
+      final ac = a.legIds.firstWhere((l) => a.legPeer(l) == 3);
+      gate.complete();
+      await settle();
+      expect(a.log, isNot(contains('leg-$ac')), reason: a.log.join('\n'));
+      expect(a.log.any((l) => l.startsWith('stale snapshot')), isTrue);
+      expect(a.legConnected(ac), isTrue);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
+    test('the server ends a leg while both are still in the call -> a fresh '
+        'leg soon (not after the 10 s repair wait)', () async {
+      final (hub, a, b, c) = await threeInCall();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      hub.ended.add(ab);
+      hub.emit(1, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      hub.emit(2, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      await settle();
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await settle();
+      expect(a.log.contains('repair quick') || b.log.contains('repair quick'),
+          isTrue, reason: '${a.log.join('\n')}\n--\n${b.log.join('\n')}');
+      final nab = a.legIds.where((l) => a.legPeer(l) == 2).toList();
+      expect(nab, hasLength(1));
+      expect(nab.single, isNot(ab));
+      expect(a.legConnected(nab.single), isTrue);
+      expect(b.legConnected(nab.single), isTrue);
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
     test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
         '"failed")', () async {
       final (hub, a, b, c) = await threeInCall();

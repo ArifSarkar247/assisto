@@ -94,6 +94,11 @@ class _TwoEmu {
   _TwoEmu(this.f);
   final RFlow f;
 
+  /// gcall-net: call setup as the user feels it — from the call button tap
+  /// to A's call connected (aCallsB), and the moment Ring was tapped (aAddsE).
+  int? lastSetupMs;
+  Stopwatch? ringTapped;
+
   /// Post a command to B; returns its id (B runs it while A keeps going).
   Future<int> send(String cmd, [Map<String, dynamic> args = const {}]) async {
     final r = await f.net(() => _req('POST', '/cmd', {'cmd': cmd, 'args': args}));
@@ -161,10 +166,12 @@ class _TwoEmu {
     await openChatWithB();
     final seen = ((await b('incomingCount'))['count'] as num).toInt();
     final ans = await send('answer', {'seen': seen, 'cameraBlocked': bCameraUnavailable, 'timeout': 40});
+    final sw = Stopwatch()..start();
     await f.tap(find.byTooltip(video ? f.t.circleVideo : f.t.circleVoiceCall), settleSeconds: 2);
     await f.waitFor(find.byType(CircleCallScreen), what: 'call screen on A');
     final r = await result(ans, 'answer A\'s ${video ? 'video' : 'voice'} call', seconds: 75);
     await connectedOnA();
+    lastSetupMs = sw.elapsedMilliseconds;
     return r;
   }
 
@@ -1065,6 +1072,46 @@ void registerCallsQualityFlows() {
 // grow over 8 s (3 pairs x 2 directions); per-leg debugEvidence for A, B, E.
 const _phoneE = '01700000006'; // seed_reality user "e" (group-call proof)
 
+/// gcall-net: real-time stamps (ms since start) for the group / call
+/// controllers' logs — which step of a setup or a reconnect took the time.
+class _LogTap {
+  _LogTap(this.sources);
+  final Map<String, List<String>? Function()> sources;
+  final _sw = Stopwatch()..start();
+  final _seen = <String, int>{};
+  final _who = <String, Object?>{};
+  final lines = <String>[];
+  Timer? _t;
+
+  void start() => _t = Timer.periodic(const Duration(milliseconds: 150), (_) => take());
+
+  void take() {
+    for (final e in sources.entries) {
+      List<String>? l;
+      try {
+        l = e.value();
+      } catch (_) {
+        l = null;
+      }
+      if (l == null) continue;
+      if (!identical(_who[e.key], l)) {
+        _who[e.key] = l; // a new controller: its log starts again
+        _seen[e.key] = 0;
+      }
+      for (var i = _seen[e.key] ?? 0; i < l.length; i++) {
+        if (lines.length < 400) lines.add('${_sw.elapsedMilliseconds}ms ${e.key} ${l[i]}');
+      }
+      _seen[e.key] = l.length;
+    }
+  }
+
+  String stop() {
+    take();
+    _t?.cancel();
+    return lines.join(' | ');
+  }
+}
+
 class _Third {
   late ApiClient api;
   late PollRealtimeTransport rt;
@@ -1129,6 +1176,7 @@ extension _Group on _TwoEmu {
     final row = find.byKey(Key('gcall-pick-${e.id}'));
     await f.waitFor(row, seconds: 15, what: 'E in the My Circle picker');
     await f.tap(row, settleSeconds: 1);
+    ringTapped = Stopwatch()..start();
     await f.tap(find.byKey(const Key('gcall-pick-ring')), settleSeconds: 3);
     await f.waitFor(find.byType(GroupCallScreen), seconds: 25, what: 'A on the group call screen');
     await f.eventually('E got a ring into the group call',
@@ -1240,6 +1288,39 @@ extension _Group on _TwoEmu {
     }
     await f.net(() => e.rt.close());
   }
+}
+
+/// gc3_netdrop setup: A video-calls B, adds E, E answers; times measured + capped.
+Future<void> _gnetSetup(RFlow f, _TwoEmu e, _Third third) async {
+    await e.aCallsB(video: true);
+    final oneToOne = e.lastSetupMs!;
+    final adopt = await e.send('groupAdopt', {'timeout': 60});
+    final room = await e.aAddsE(third);
+    final ring = third.incoming.lastWhere((r) => r['room_id'] != null);
+    await f.net(() async {
+      final g = third.g = GroupCallController(
+        media: GroupMeshMedia(facing: 'environment'),
+        signaling: ApiGroupSignaling(GroupCallApi(third.api), third.rt),
+        roomId: room,
+        myId: third.id,
+        video: true,
+        answerCallId: (ring['call_id'] as num).toInt(),
+      );
+      unawaited(g.start());
+    });
+    await e.result(adopt, 'B adopts the group call', seconds: 90);
+    await e.allConnected(third, 2);
+    final group = e.ringTapped!.elapsedMilliseconds;
+    final line = 'setup: 1:1 video call button tap -> connected (B answers at once) $oneToOne ms; '
+        'Ring tapped -> E answers -> all 3 pairs connected (6 legs) $group ms';
+    f.note(line);
+    try {
+      await f.net(() => _req('POST', '/sample', {'case': 'gnet_setup', 'line': line}));
+    } catch (_) {}
+    // CI ceilings (two software emulators on one runner); a real phone
+    // pair is expected well under these.
+    if (oneToOne > 20000) throw TestFailure('1:1 call setup too slow: $line');
+    if (group > 30000) throw TestFailure('group call setup too slow: $line');
 }
 
 void registerGroupCallsTwoEmuFlows() {
@@ -1481,6 +1562,122 @@ void registerGroupCallsTwoEmuFlows() {
           f.note('gc3 call log: ${lines.join(' || ')}');
         });
       } finally {
+        await e.closeE(third);
+      }
+    });
+  }, timeout: const Duration(minutes: 10));
+
+  // ---- gcall-net (21 Dec): setup time + a REAL network drop in a group call
+  // A video-calls B (tap -> connected measured), adds E (Ring -> all three
+  // pairs connected measured), then B (emulator 2) loses ALL network for 10 s
+  // (airplane mode + Wi-Fi + data off: a lift / basement). A must stop
+  // hearing B (else the drop was not real), and when B's Wi-Fi + data come
+  // back every leg must reconnect (time measured, capped) with audio + video
+  // both ways on every pair again.
+  realityFlow('gc3_netdrop', 'My Circle',
+      'Group video call, 3 people: setup time measured; B loses ALL network 10 s then comes back -> every leg reconnects (time capped), audio + video both ways on every pair',
+      (f) async {
+    await f.home();
+    final e = _TwoEmu(f);
+    await e.reset();
+    late _Third third;
+    await e.kase('gnet', () async {
+      await f.step('E (third person, in-process on emulator 1) signs in', () async {
+        third = await e.signInE();
+      });
+      late int bId;
+      var dropped = false;
+      try {
+        await f.step('setup: A video-calls B (B answers at once), A adds E, E answers -> all pairs connected', () async {
+          final tap = _LogTap({
+            'A1': () => CallRuntime.instance.currentCall?.log,
+            'A': () => GroupCallScreen.live?.log,
+            'E': () => third.g?.log,
+          })
+            ..start();
+          try {
+            await _gnetSetup(f, e, third);
+          } finally {
+            final t = tap.stop();
+            f.note('gnet setup timeline: $t');
+            try {
+              await f.net(() => _req('POST', '/sample', {'case': 'gnet_setup_timeline', 'line': t}));
+            } catch (_) {}
+          }
+          final st = await e.b('groupState', const {'refresh': true}, 20);
+          bId = ((st['members'] as List).cast<Map>().firstWhere((m) => m['is_me'] == true)['user_id'] as num).toInt();
+          await f.shot('gnet-3way');
+        });
+        await f.step('before the drop: audio + video both ways on every pair', () async {
+          await e.proveGroup('gnet_before', third, pairs: 3);
+        });
+        late _LogTap netTap;
+        await f.step('B loses ALL network for 10 s -> A stops hearing B (the drop is real)', () async {
+          netTap = _LogTap({'A': () => GroupCallScreen.live?.log, 'E': () => third.g?.log})..start();
+          dropped = true;
+          final h = await e.host('offline', {'side': 'B', 'on': true});
+          f.note('gnet drop: ${h['steps']}');
+          await f.pumpFor(const Duration(seconds: 4));
+          // A's inbound audio from B on the CURRENT leg (a rebuilt peer starts at 0)
+          Future<(int, int)> fromB() async {
+            final ga = e.aGroup;
+            final leg = ga.legIds.where((l) => ga.legPeer(l) == bId).toList();
+            if (leg.isEmpty) return (-1, -1);
+            // the leg's peer may be mid-rebuild (A re-negotiates a dead leg):
+            // no peer = nothing received (run 50911451592 threw here)
+            final s = await f.net(() async {
+              try {
+                return await ga.media.stats(leg.single);
+              } catch (_) {
+                return null;
+              }
+            });
+            if (s == null) return (-1, -1);
+            return (leg.single, s.audioPacketsIn ?? 0);
+          }
+          final (l0, p0) = await fromB();
+          await f.pumpFor(const Duration(seconds: 6));
+          final (l1, p1) = await fromB();
+          f.note('gnet drop: A<-B audio packets leg $l0 $p0 -> leg $l1 $p1 during the outage');
+          if (l0 == l1 && l0 != -1 && p1 > p0 + 5) {
+            throw TestFailure('the drop was not real: A kept receiving B\'s audio ($p0 -> $p1 on leg $l0) — ${h['steps']}');
+          }
+        });
+        await f.step('B network back -> every leg reconnects (measured, <= 30 s)', () async {
+          final h = await e.host('offline', {'side': 'B', 'on': false});
+          dropped = false;
+          final sw = Stopwatch()..start();
+          try {
+            await e.allConnected(third, 2);
+          } finally {
+            f.note('gnet reconnect timeline (A, E; B dropped at ~0 s, back at ~10 s): ${netTap.stop()}');
+          }
+          final ms = sw.elapsedMilliseconds;
+          final st = await e.b('groupState', const {}, 20);
+          final line = 'reconnect after a 10 s total drop on B: all 3 pairs connected again in $ms ms '
+              '(${h['steps']}); B log tail ${st['log']}';
+          f.note(line);
+          try {
+            await f.net(() => _req('POST', '/sample', {'case': 'gnet_reconnect', 'line': line}));
+          } catch (_) {}
+          if (ms > 30000) throw TestFailure('reconnect too slow: $line');
+          if (st['ended'] == true) throw TestFailure('B\'s group call ended during the drop: $st');
+          await f.shot('gnet-back');
+        });
+        await f.step('after the drop: audio + video both ways on every pair', () async {
+          await e.proveGroup('gnet_after', third, pairs: 3);
+        });
+        await f.step('everyone leaves cleanly', () async {
+          await f.net(() => third.g!.leave());
+          await e.allConnected(third, 1);
+          await f.tap(find.byKey(const Key('gcall-leave')), settleSeconds: 3);
+          if (await f.appears(find.byKey(const Key('gcall-leave-confirm')), seconds: 2)) {
+            await f.tap(find.byKey(const Key('gcall-leave-confirm')), settleSeconds: 3);
+          }
+          await e.b('groupWaitEnded', const {'timeout': 20}, 30);
+        });
+      } finally {
+        if (dropped) await e.host('offline', {'side': 'B', 'on': false});
         await e.closeE(third);
       }
     });
