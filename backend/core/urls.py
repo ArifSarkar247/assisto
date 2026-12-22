@@ -1247,6 +1247,21 @@ urlpatterns += [
     path("circle/group-calls/group/<int:gid>", gcalls.GroupLiveCallView.as_view()),
 # ---- /group-calls ----
 ]
+# ---- remote-support ---- "help on your phone" engine (row 60; mockup 04, held)
+from . import views_remote_support as rsupport  # noqa: E402
+urlpatterns += [
+    path("remote-support", rsupport.SupportListView.as_view()),
+    path("remote-support/code", rsupport.SupportCodeView.as_view()),
+    path("remote-support/join-code", rsupport.SupportJoinCodeView.as_view()),
+    path("remote-support/history", rsupport.SupportHistoryView.as_view()),
+    path("remote-support/<int:pk>", rsupport.SupportDetailView.as_view()),
+    path("remote-support/<int:pk>/accept", rsupport.SupportAcceptView.as_view()),
+    path("remote-support/<int:pk>/decline", rsupport.SupportDeclineView.as_view()),
+    path("remote-support/<int:pk>/end", rsupport.SupportEndView.as_view()),
+    path("remote-support/<int:pk>/control", rsupport.SupportControlView.as_view()),
+    path("remote-support/<int:pk>/call", rsupport.SupportCallView.as_view()),
+]
+# ---- /remote-support ----
 # ---- /c2-calls ----
 # ---- b2-badges ---- bell / Reminders-tab badge watermark (opening clears
 # the badge; items stay unread until tapped; SOS/family alerts keep counting)
