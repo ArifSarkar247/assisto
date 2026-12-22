@@ -682,8 +682,8 @@ class _ShareCardViewState extends State<ShareCardView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(children: [
-            Expanded(
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Flexible(
                 child: Text(t.shareScore,
                     style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant))),
             const SizedBox(width: Gap.sm),
