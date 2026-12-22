@@ -317,3 +317,32 @@ channel; headers per the Assisto Share guide §2.2. 200 `{ok, duplicate}`;
   `v` > 1 → still try the generic layout, else `fallback_text`.
 - Never hard-code Share texts, prices, group ids or button sets in the app —
   everything comes from the card / `share/home` / `share/vip`.
+
+---------------------------------------------------------------------------
+## 11. v1.1 additions (branch `ci/share-card`, waiting for the owner's yes on mockup 22)
+
+All additive: every field is optional, `v` stays 1, older builds ignore them.
+
+- `levels.buy_zone_low`, `levels.buy_zone_high` — both > 0 (the app orders
+  them). Drawn as one "Buy zone ৳312–316" tile instead of the entry tile.
+  Keep sending `levels.entry` for older builds.
+- `levels.targets` — `[330, 345]` or `[{"value": 330, "hit": true}, ...]`
+  (max 6); `levels.targets_hit` — how many from the start are reached.
+  Drawn as "Target 1", "Target 2" ... tiles, a reached one ticked, instead of
+  the single target tile. Keep sending `levels.target` (= targets[0]).
+- `score` — number 0–100 (out of range → ignored). Drawn as a small meter.
+- `lines[].role` — `zone` | `targets` | `score`: a build that draws that part
+  natively hides the line; older builds show it. So send e.g.
+  `{"text": "Score 78/100", "role": "score"}` and every build shows the score
+  exactly once.
+- Status = `badge {text, tone}` (open → `info`, entry hit → `public`, a target
+  hit → `good`, stopped → `bad`, closed / expired → no tone). Time = `subtitle`.
+  Chart button = an action `{"type": "link", "url": "https://shareassisto.halaladz.com/analyze/GP"}`.
+- Updates (TP / SL / exit): change the card behind `state_url` (status badge,
+  `targets_hit`, lines) AND post a short normal text message from the bot.
+  v1.1 builds re-ask every card on screen when a new message, edit or delete
+  arrives in the open chat; older builds show the new state when the chat is
+  opened again. Do NOT set `reply_to` on the short reply for older builds:
+  their quote box shows the card's raw JSON (v1.1 quotes `fallback_text`).
+- Delete: delete the message for everyone, or return `"hidden": true` from
+  `state_url` (a 404 keeps the old snapshot on screen).

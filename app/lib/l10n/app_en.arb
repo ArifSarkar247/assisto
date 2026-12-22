@@ -55989,5 +55989,12 @@
   "shareFieldNotNumber": "Enter a number",
   "shareFieldPositive": "Must be more than 0",
   "shareUpdateHint": "Update Assisto to see everything in this card.",
+  "shareBuyZone": "Buy zone",
+  "shareTargetN": "Target {n}",
+  "@shareTargetN": {"placeholders": {"n": {"type": "String"}}},
+  "shareTargetHit": "reached",
+  "shareScore": "Score",
+  "shareScoreOf": "{score}/100",
+  "@shareScoreOf": {"placeholders": {"score": {"type": "String"}}},
   "shareJoin": "Join"
 }
