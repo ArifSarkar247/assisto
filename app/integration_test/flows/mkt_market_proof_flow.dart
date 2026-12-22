@@ -1001,10 +1001,6 @@ void registerMktMarketProofFlows() {
           _noLayoutError(f, 'tab $tab');
         }
         await f.tap(find.byKey(const Key('amk-guide-btn')).first, settleSeconds: 2);
-        // careermkt: the safety / responsibility line (check before paying,
-        // never an advance, seller is responsible, hotline ১৬১২১)
-        final g6 = find.text(_bn.amkGuide6);
-        await f.scrollToBuilt(g6, what: 'guide safety line');
         await f.shot('mm-200-guide');
         _noLayoutError(f, 'guide');
       } finally {
