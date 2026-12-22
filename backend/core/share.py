@@ -281,7 +281,7 @@ def receive(channel, raw, headers, now=None):
     if why:
         log.warning("share hook %s: %s", channel, why)
         return (503 if why == "not_configured" else 401), {"ok": False, "reason": why}
-    if V2.seen_signature(headers.get("sig")):
+    if V2.is_replay(headers.get("sig")):
         log.warning("share hook %s: replayed signature refused", channel)
         return 200, {"ok": True, "duplicate": True, "replay": True}
     try:
@@ -330,7 +330,11 @@ def receive(channel, raw, headers, now=None):
                 action=env["action"], kind=env["kind"],
                 parent_event_id=env["parent_event_id"], sent_at=env["sent_at"])
     except IntegrityError:
+        V2.record_signature(headers.get("sig"))   # stored before: now a replay
         return 200, {"ok": True, "duplicate": True}
+    # recorded only AFTER the row is stored, so a delivery that failed
+    # before this point is accepted again on Share's retry (same bytes)
+    V2.record_signature(headers.get("sig"))
     if state == "queued":
         schedule(row.id)
     return 200, {"ok": True, "duplicate": False, "id": row.id}

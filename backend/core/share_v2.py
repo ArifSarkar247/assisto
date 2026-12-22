@@ -44,7 +44,7 @@ from datetime import timedelta
 from datetime import timezone as dt_timezone
 
 from django.conf import settings
-from django.db import IntegrityError, transaction
+from django.db import transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
@@ -84,23 +84,31 @@ KIND_TITLE = {
 
 
 # ------------------------------------------------------------------ receive
-def seen_signature(sig_header):
-    """True when this exact signature was accepted within the last 10 min
-    (a replay). Records it otherwise. Old rows are purged here."""
+def _sig_hash(sig_header):
+    return hashlib.sha256(str(sig_header or "").strip().lower().encode("utf-8")).hexdigest()
+
+
+def is_replay(sig_header):
+    """True when this exact signature was RECORDED within the last 10 min.
+    Read-only: a delivery that failed before it was stored (crash, 5xx,
+    killed worker) is never recorded, so Share's retry with the same signed
+    bytes is still accepted."""
+    from .models import ShareSeenSig
+    return ShareSeenSig.objects.filter(
+        sig=_sig_hash(sig_header), seen_at__gte=timezone.now() - REPLAY_WINDOW).exists()
+
+
+def record_signature(sig_header):
+    """Remember a signature once its delivery is stored (or found to be a
+    duplicate). Purges rows older than 10 min. Never raises."""
     from .models import ShareSeenSig
     now = timezone.now()
-    h = hashlib.sha256(str(sig_header or "").strip().lower().encode("utf-8")).hexdigest()
     try:
         ShareSeenSig.objects.filter(seen_at__lt=now - REPLAY_WINDOW).delete()
-        with transaction.atomic():
-            ShareSeenSig.objects.create(sig=h, seen_at=now)
-        return False
-    except IntegrityError:
-        row = ShareSeenSig.objects.filter(sig=h).first()
-        if row is not None and row.seen_at >= now - REPLAY_WINDOW:
-            return True
-        ShareSeenSig.objects.filter(sig=h).update(seen_at=now)
-        return False
+        ShareSeenSig.objects.update_or_create(sig=_sig_hash(sig_header),
+                                              defaults={"seen_at": now})
+    except Exception as e:  # noqa: BLE001
+        log.warning("share: signature record failed %s", type(e).__name__)
 
 
 def legacy_event_id(ev, ref, channel):

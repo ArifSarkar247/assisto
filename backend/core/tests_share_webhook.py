@@ -132,6 +132,34 @@ class SignatureTests(WebhookBase):
         self.assertEqual(ShareEvent.objects.count(), 1)
         self.assertEqual(ShareSeenSig.objects.count(), 1)
 
+    def test_failed_store_then_same_signed_retry_posts_once(self):
+        """A delivery that crashed before it was stored is NOT a replay: the
+        retry with the same signed bytes is stored and posted exactly once."""
+        body = env("admin", "crash-1", kind="test")
+        raw = _raw(body)
+        hdr = _sign(ONE, raw)
+        real = ShareEvent.objects.create
+        calls = []
+
+        def flaky(**kw):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("db down")
+            return real(**kw)
+        with mock.patch.object(ShareEvent.objects, "create", side_effect=flaky):
+            with self.assertRaises(RuntimeError):
+                self.post1(body, raw=raw, hdr=hdr)
+        self.assertFalse(ShareEvent.objects.exists())
+        self.assertFalse(ShareSeenSig.objects.exists())
+        r, _ = self.post1(body, raw=raw, hdr=hdr)      # Share's retry, same bytes
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertFalse(r.json()["duplicate"])
+        self.assertEqual(ShareEvent.objects.count(), 1)
+        self.assertEqual(self.bot_msgs(self.adm_g).count(), 1)
+        r, _ = self.post1(body, raw=raw, hdr=hdr)      # now it is a replay
+        self.assertTrue(r.json()["replay"])
+        self.assertEqual(self.bot_msgs(self.adm_g).count(), 1)
+
     def test_channel_header_must_match_body(self):
         r, _ = self.post1(env("vip", "c-1"), channel="admin")
         self.assertEqual((r.status_code, r.json()["reason"]), (400, "channel_mismatch"))

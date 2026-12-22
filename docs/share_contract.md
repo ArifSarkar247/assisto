@@ -315,8 +315,8 @@ still work; each takes its own `SHARE_SECRET_<CH>` and, when that is unset,
 
 Checks: `X-Assisto-Signature: sha256=hex(HMAC_SHA256(secret, "{ts}.{raw body}"))`
 (constant time), `|now − X-Assisto-Timestamp| ≤ 300 s`, the same signature
-again within 10 min is a replay (`200 {"ok": true, "duplicate": true,
-"replay": true}`, nothing done). Answers: 200 `{ok, duplicate, id}`; 401
+again within 10 min of its delivery being stored is a replay (`200 {"ok": true, "duplicate": true,
+"replay": true}`, nothing done; a delivery that failed before it was stored is accepted again on retry). Answers: 200 `{ok, duplicate, id}`; 401
 bad_signature / stale; 400 bad_json / channel_mismatch / unknown_channel /
 bad_event_id / bad_version / bad_action / parent_required; 413 too_large;
 503 not_configured.
