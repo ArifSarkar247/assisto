@@ -54,6 +54,14 @@ jobs:
     # antitheft-nine: the battery hour (start+atbattery) needs ~60 min of screen-off time
     timeout-minutes: ${{ contains(inputs.group || '', 'atbattery') && 125 || 75 }}
     services:
+      # train-real: the Train Tracker live state runs on Redis in production;
+      # only start+trainproof points the backend at it (TRAIN_LIVE_REDIS_URL)
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s
+          --health-timeout 5s --health-retries 20
       postgres:
         image: postgres:16
         env:
@@ -77,6 +85,7 @@ jobs:
       E2E_AT_COOLDOWN_MIN: ${{ contains(inputs.group || '', 'atnine') && '0' || '' }}
       # gap-recovery: the recovery proof only — captured company email + its seed
       E2E_FAKE_EMAIL: ${{ contains(inputs.group, 'recovery') && '1' || '' }}
+      TRAIN_LIVE_REDIS_URL: ${{ contains(inputs.group || '', 'trainproof') && 'redis://127.0.0.1:6379/0' || '' }}
       E2E_EXTRA_SEED: ${{ contains(inputs.group, 'recovery') && 'seed_recovery' || ((contains(inputs.group, 'safeplans') || contains(inputs.group, 'quranproof')) && 'seed_safe_faith' || (contains(inputs.group, 'agentvoice') && 'seed_agent_voice' || (contains(inputs.group, 'photofood') && 'seed_photo_food' || (contains(inputs.group, 'wedfarm') && 'seed_wed_farm' || (contains(inputs.group, 'jobtravel') && 'seed_jobs_travel' || (contains(inputs.group, 'cvmock') && 'seed_cv_mock' || (contains(inputs.group, 'mktmarket') && 'seed_mkt_market' || (contains(inputs.group, 'learncert') && 'seed_learn_cert' || (contains(inputs.group, 'adminfeed') && 'seed_admin_feed' || (contains(inputs.group, 'row60') && 'seed_row60' || (contains(inputs.group, 'wakeads') && 'seed_wake_ads' || (contains(inputs.group, 'trainproof') && 'seed_train_e2e' || '')))))))))))) }}
       # e2e-22-37: Photo Studio like production — the photo WORKER process runs
       # the queued edits (assisto-photo-worker), and the phone models

@@ -531,8 +531,8 @@ void registerTrainProofFlows() {
         // train-real: offline station search = the time AT that station,
         // also by the old English name (the pack's other names)
         await _search(f, 'Bogra');
-        await f.waitFor(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-            seconds: 20, what: 'offline "Bogra" -> at Bogura 15:41');
+        await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+            seconds: 30, what: 'offline "Bogra" -> at Bogura 15:41');
         await f.shot('offline_station_search_en');
         await _search(f, _no);
         await f.waitFor(find.textContaining('$_no · '), what: '771 row offline');
@@ -657,17 +657,18 @@ void registerTrainProofFlows() {
       await _openList(f);
       await _search(f, 'Bogura');
       // existing texts: "at Bogura · Leaves 15:41 · arrives 19:00" (not Dhaka's 09:10)
-      await f.waitFor(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-          seconds: 20, what: '"at Bogura · Leaves 15:41"');
+      // (771 is several rows down: the list is in clock order at Bogura)
+      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+          seconds: 30, what: '"at Bogura · Leaves 15:41"');
       // the old English name finds the same station and time
       await _search(f, 'Bogra');
-      await f.waitFor(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-          seconds: 20, what: '"Bogra" -> Bogura 15:41');
+      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
+          seconds: 30, what: '"Bogra" -> Bogura 15:41');
       await f.shot('station_search_en');
       await _lang(f, 'bn');
       try {
         await _search(f, '\u09ac\u0997\u09c1\u09a1\u09bc\u09be'); // Bogura as a Bangla keyboard types it (\u09a1+\u09bc)
-        await f.waitFor(_k('tr2_times_$_no'), seconds: 20, what: 'Bangla station search');
+        await f.scrollToBuilt(_k('tr2_times_$_no'), seconds: 30, what: 'Bangla station search');
         await f.waitFor(find.descendant(of: _k('tr2_times_$_no'), matching: _sees('\u09e7\u09eb:\u09ea\u09e7'), matchRoot: true),
             what: 'Bangla digits for 15:41');
         await f.shot('station_search_bn');
@@ -680,6 +681,7 @@ void registerTrainProofFlows() {
       final day = DateTime.parse(_date).difference(DateTime.parse(trainDhakaToday())).inDays;
       await f.tap(find.text(day < 0 ? f.t.trYesterday : (day > 0 ? f.t.trTomorrow : f.t.trToday)).first,
           settleSeconds: 2);
+      await f.scrollToBuilt(_k('tr2_times_$_no'), seconds: 30, what: 'the 771 row');
       await f.tap(_k('tr2_times_$_no'), settleSeconds: 3);
       if (!await f.appears(find.byType(TrainLiveScreen), seconds: 10)) {
         f.note('row tap did not open the train page (ad gate?) — pushed it');
