@@ -489,7 +489,7 @@ void registerVoiceActionFlows() {
 /// a Bangla-script phrase typed through the emulator keyboard never reached
 /// the box) and checks they show as the user's turn — exactly what speech-to-
 /// text hands the screen.
-Future<void> _sayExact(RFlow f, String cmd) async {
+Future<void> _sayExact(RFlow f, String cmd, {bool staysOnScreen = true}) async {
   final box = find.byType(TextField);
   if (box.evaluate().isEmpty) {
     await f.tapTooltip(f.t.vaTypeInstead, settleSeconds: 1);
@@ -499,7 +499,9 @@ Future<void> _sayExact(RFlow f, String cmd) async {
   field.controller!.text = cmd;
   await f.pumpFor(const Duration(milliseconds: 400));
   await f.tapTooltip(f.t.vaSend, settleSeconds: 3);
-  await f.waitFor(_sees(cmd), seconds: 10, what: 'the words as the user turn');
+  if (staysOnScreen) {
+    await f.waitFor(_sees(cmd), seconds: 10, what: 'the words as the user turn');
+  }
 }
 
 /// va6 (voice-actions 22 Dec): what was said must never turn into the wrong
@@ -555,7 +557,8 @@ void registerVoiceGuardFlows() {
       }
       await f.step('"cancel reminder" -> no reminder titled "cancel" is created', () async {
         final mark = f.httpMark;
-        await _sayExact(f, 'cancel reminder');
+        // opens the reminders list straight away (Voice leaves the screen)
+        await _sayExact(f, 'cancel reminder', staysOnScreen: false);
         await f.pumpFor(const Duration(seconds: 6));
         final hits = f.h.recorder.hits.skip(mark).toList();
         if (hits.any(saved)) {
