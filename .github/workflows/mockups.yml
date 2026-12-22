@@ -7,7 +7,7 @@ name: mockups
 on:
   push:
     branches: ['ci/**']
-    paths: ['app/test/mockups/**', '.github/workflows/mockups.yml']
+    paths: ['app/test/mockups/**', 'app/lib/assisto_share/**', '.github/workflows/mockups.yml']
   workflow_dispatch:
     inputs:
       ref:
