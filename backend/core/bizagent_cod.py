@@ -294,9 +294,46 @@ def _short_answer(text):
     return None
 
 
-def restock(order):
-    """Give the order's stock back — ONLY this shop's own products."""
+def needs_stock(order):
+    """bizasst P2: True while an open order has NOT taken its stock yet — a
+    photo DRAFT (bizagent_guard.image_draft_order: status "new", stock
+    untouched, item source "image"). Every other order took its stock when
+    it was made (chat order, website / quote order) or when it was
+    confirmed. Decide BEFORE changing the status."""
+    if order.status != "new":
+        return False
+    return any(isinstance(it, dict) and it.get("source") == "image" and not it.get("stock_taken")
+               for it in (order.items or []))
+
+
+def take_stock(order):
+    """Reduce the stock for a draft that is being confirmed (atomic, never
+    below 0, only this shop's products). False = out of stock (nothing
+    changed). Marks the items so a later cancel gives exactly this back."""
+    S = _S()
+    items = [dict(it) for it in (order.items or [])]
+    with transaction.atomic():
+        sid = transaction.savepoint()
+        for it in items:
+            if it.get("product_id") and not it.get("stock_taken"):
+                if not S._decrement_stock({"product_id": it["product_id"],
+                                           "qty": int(it.get("qty") or 1),
+                                           "variant": it.get("variant") or ""}, order.business):
+                    transaction.savepoint_rollback(sid)
+                    return False
+                it["stock_taken"] = True
+        transaction.savepoint_commit(sid)
+    order.items = items
+    order.save(update_fields=["items"])
+    return True
+
+
+def restock(order, held=True):
+    """Give the order's stock back — ONLY this shop's own products, and only
+    stock the order really took (`held`; a photo draft took none)."""
     from .models import Product, ProductVariant
+    if not held:
+        return
     uid = order.business.user_id
     for it in order.items or []:
         if it.get("product_id"):
@@ -305,6 +342,13 @@ def restock(order):
             if it.get("variant"):
                 ProductVariant.objects.filter(product_id=it["product_id"], product__user_id=uid,
                                               vkey=it["variant"]).update(stock=F("stock") + q)
+
+
+def no_stock_text(order, lang):
+    return _pick(lang, "ধন্যবাদ! কিন্তু অর্ডার #%s-এর পণ্যটি এই মুহূর্তে স্টকে নেই। দোকানের একজন শিগগিরই আপনাকে জানাবেন।"
+                 % _num(lang, order.id),
+                 "Thank you! But the item in order #%d is out of stock right now. Someone from the "
+                 "shop will get back to you soon." % order.id)
 
 
 def _close(ask_msg, stage, now):
@@ -346,20 +390,38 @@ def on_reply(thread, text, payload, lang):
         if o is None:
             _close(ask_msg, "closed", now)
             return None
+        no_stock = False
         if not is_open_cod(o):
             _close(ask_msg, "closed", now)
             closed = True
         else:
             closed = False
-            o.status = "confirmed" if want == "yes" else "cancelled"
-            o.save(update_fields=["status"])
-            if want == "no":
-                restock(o)
-            _close(ask_msg, "confirmed" if want == "yes" else "declined", now)
+            held = not needs_stock(o)
+            if want == "yes" and not held and not take_stock(o):
+                # bizasst P2: a photo draft whose item sold out meanwhile is
+                # never confirmed without stock — the owner decides
+                no_stock = True
+                _close(ask_msg, "no_stock", now)
+            else:
+                o.status = "confirmed" if want == "yes" else "cancelled"
+                o.save(update_fields=["status"])
+                if want == "no":
+                    restock(o, held=held)
+                _close(ask_msg, "confirmed" if want == "yes" else "declined", now)
     biz = thread.business
     if closed:
         S.send_text(thread, closed_text(o, lang), kind="text", is_ai=False, source="system")
         return "cod_closed"
+    if no_stock:
+        S.send_text(thread, no_stock_text(o, lang), kind="text", is_ai=False, source="system",
+                    meta={"cod_order": o.pk, "cod_answer": want})
+        S.notify_seller(biz, "orders", "COD হ্যাঁ, কিন্তু স্টক নেই — অর্ডার #%s" % BZ._bn_num(o.id),
+                        "COD yes, but out of stock — order #%s" % o.id,
+                        "গ্রাহক নিশ্চিত করেছেন, কিন্তু পণ্যটি স্টকে নেই। অর্ডারটি নিশ্চিত করা হয়নি — স্টক যোগ করে নিশ্চিত করুন বা গ্রাহককে জানান।",
+                        "The customer confirmed, but the item is out of stock. The order was not "
+                        "confirmed — add stock and confirm it, or tell the customer.",
+                        data={"order_id": str(o.id)})
+        return "cod_no_stock"
     S.send_text(thread, yes_text(o, lang) if want == "yes" else no_text(o, lang), kind="text",
                 is_ai=False, source="system", meta={"cod_order": o.pk, "cod_answer": want})
     num = BZ._bn_num(o.id)
@@ -391,7 +453,10 @@ def sweep(now=None, limit=200):
     S = _S()
     now = now or timezone.now()
     n = 0
+    # bizasst P2: only OPEN questions — answered ones must never use up the
+    # batch (a busy shop's open questions were never reached)
     qs = Message.objects.filter(kind=KIND_ASK, direction="out",
+                                meta__cod_stage__in=list(OPEN_STAGES),
                                 created_at__gte=now - MAX_AGE - CANCEL_AFTER) \
         .select_related("thread", "thread__business", "thread__seller_channel").order_by("id")
     for m in qs[:limit]:
@@ -419,9 +484,10 @@ def sweep(now=None, limit=200):
                 if cur is None or not is_open_cod(cur):
                     _close(m, "closed", now)
                     continue
+                held = not needs_stock(cur)
                 cur.status = "cancelled"
                 cur.save(update_fields=["status"])
-                restock(cur)
+                restock(cur, held=held)
                 _close(m, "no_reply", now)
             S.send_text(t, expired_text(cur, lang), kind="text", is_ai=False, source="system",
                         meta={"cod_order": cur.pk, "cod_answer": "none"})

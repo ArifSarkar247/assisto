@@ -303,7 +303,38 @@ def fake_mkt_polish(prompt):
     return text, cut
 
 
+# bizasst (P2 #8): the shop's AI sales assistant (core.bizagent_service
+# _llm_draft). The real agent runs (rules, number / claim / offer post-checks,
+# approvals, credits); only these words are fake. It phrases the FIRST in-stock
+# fact row; "ZETA-CI" in the customer's message makes it INVENT a 5 % discount
+# (must be held for the owner, never sent); "LOWCONF-CI" makes it unsure (held
+# for one-tap approval, billed once when approved).
+_SALES = "You are the AI sales assistant of the online shop"
+_FACT_ROW = re.compile(r"^- ([^:\n]+): (?:দাম|price) ৳([\d.]+), (?:স্টক|stock) (\d+)", re.M)
+
+
+def fake_sales_reply(system, prompt):
+    blob = (system or "") + "\n" + (prompt or "")
+    facts = blob.split("FACTS:", 1)[1] if "FACTS:" in blob else ""
+    rows = [r for r in _FACT_ROW.findall(facts) if int(r[2]) > 0]
+    m = re.search(r"<data>\n(.*?)\n</data>", prompt or "", re.S)
+    said = (m.group(1) if m else "")
+    name, price = (rows[0][0].strip(), int(float(rows[0][1]))) if rows else ("পণ্য", 0)
+    line = "%s-এর দাম ৳%d। কাপড় আরামদায়ক (CI)।" % (name, price)
+    conf, trap = 0.9, ""
+    if "ZETA-CI" in said:
+        line, trap = line + " আজ ৫% ছাড় পাবেন!", "offer"
+    elif "LOWCONF-CI" in said:
+        conf, trap = 0.3, "lowconf"
+    record("ai_sales", trap=trap, bn=bool(BN.search(said)))
+    return json.dumps({"reply": line, "confidence": conf}, ensure_ascii=False)
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
+    if _SALES in (prompt or "") + (system or ""):
+        text = fake_sales_reply(system, prompt)
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": False}
     if _MKT in (prompt or ""):
         text, cut = fake_mkt_polish(prompt or "")
         itok = (len(system or "") + len(prompt or "")) // 4 + 1

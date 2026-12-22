@@ -473,11 +473,31 @@ def check_numbers(reply, context, customer_text="", extra=()):
     avail = ("in stock", "available", "স্টকে আছে", "পাওয়া যাচ্ছে", "ache", "আছে")
     neg = ("out of stock", "স্টক নেই", "নেই", "not available", "unavailable", "sold out")
     if any(a in low for a in avail) and not any(n in low for n in neg):
-        for p in context.get("catalog") or []:
+        cat = context.get("catalog") or []
+        # bizasst P2: people (and the model) name a product by ONE word of its
+        # catalogue name ("the lungi"), not "Lungi লুঙ্গি" — a word that only
+        # an out-of-stock product's name has counts as naming that product
+        in_stock_words = set()
+        for p in cat:
+            if int(p.get("stock") or 0) > 0:
+                in_stock_words |= _name_words(p.get("name"))
+        for p in cat:
             nm = (p.get("name") or "").lower()
-            if nm and nm in low and int(p.get("stock") or 0) <= 0:
+            if not nm or int(p.get("stock") or 0) > 0:
+                continue
+            own = _name_words(nm) - in_stock_words
+            if nm in low or any(_word_in(w, low) for w in own):
                 problems.append({"type": "stock_claim", "value": p.get("name")})
     return problems
+
+
+def _name_words(name):
+    """The distinctive words of a product name (3+ letters, not a number)."""
+    return {w for w in re.findall(r"[a-z\u0980-\u09ff]{3,}", norm_digits(name or "").lower())}
+
+
+def _word_in(w, low):
+    return re.search(r"(?<![a-z\u0980-\u09ff])%s" % re.escape(w), low) is not None
 
 
 # ---- bizagent-guard: NON-numeric claims (colour / size / delivery time /
@@ -600,7 +620,56 @@ def check_claims(reply, context):
     if any(w in low for w in _FREE_DEL) and not free_set and \
             not any(w in corpus for w in ("free delivery", "ফ্রি ডেলিভারি", "ডেলিভারি ফ্রি")):
         problems.append({"type": "free_delivery_claim", "value": "free_delivery"})
+    problems += _offer_claims(low, corpus)
     return problems
+
+
+# ---- bizasst P2: an INVENTED offer (a discount, "5% off", "buy 2 get 1
+# free", a coupon / voucher, cashback, a free gift, a "special offer") is
+# never the AI's to make — only the shop's own words may carry one. A small
+# percentage slipped past the number check (numbers < 10 are not checked).
+# A NEGATED mention ("sorry, no discount", "ছাড় নেই") is the honest answer.
+_BN = "\u0980-\u09ff"
+_OFFER_GROUPS = {
+    "discount": (r"discount", r"\bsale price", r"\boff\b", r"ছা(?:\u09dc|\u09a1\u09bc)(?![%s])" % _BN, r"ডিসকাউন্ট",
+                 r"\bchhar\b", r"কম রাখ", r"কমিয়ে দেব"),
+    "coupon": (r"coupon", r"promo", r"voucher", r"কুপন", r"প্রোমো", r"ভাউচার"),
+    "cashback": (r"cash ?back", r"ক্যাশব্যাক", r"ক্যাশ ব্যাক"),
+    "gift": (r"free gift", r"\bgift", r"গিফট", r"উপহার"),
+    "bogo": (r"\bbuy\b[^.!?।\n]{0,30}\bget\b[^.!?।\n]{0,15}\bfree\b", r"\bbogo\b",
+             r"(?:নিলে|কিনলে|nile|kinle)[^.!?।\n]{0,25}(?:ফ্রি|free)"),
+    "offer": (r"special offer", r"limited offer", r"offer price", r"today'?s offer", r"eid offer",
+              r"অফার", r"\boffer\b(?! you)(?! to)"),
+}
+_PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|percent|পার্সেন্ট|শতাংশ)")
+_OFFER_NEG = (" no ", "not ", "n't", "cannot", "unable", "sorry", "নেই", "নাই", " না", "পারব না",
+              "সম্ভব না", "সম্ভব নয়", "দুঃখিত", " nai", " nei", " na ", "fixed price", "ফিক্সড")
+
+
+def _offer_claims(low, corpus):
+    out = []
+    for sent in re.split(r"[.!?।\n]+", low):
+        s = " %s " % sent.strip()
+        if not sent.strip():
+            continue
+        negated = any(n in s for n in _OFFER_NEG)
+        for m in _PERCENT.finditer(s):
+            pct = m.group(1)
+            if not re.search(r"(?<![\d.])%s\s*(?:%%|percent|পার্সেন্ট|শতাংশ)" % re.escape(pct),
+                             corpus) and not negated:
+                out.append({"type": "offer_claim", "value": pct + "%"})
+        if negated:
+            continue
+        for group, pats in _OFFER_GROUPS.items():
+            if any(re.search(p, s) for p in pats) and \
+                    not any(re.search(p, corpus) for p in pats):
+                out.append({"type": "offer_claim", "value": group})
+    seen, uniq = set(), []
+    for p in out:
+        if p["value"] not in seen:
+            seen.add(p["value"])
+            uniq.append(p)
+    return uniq
 
 
 # ---- bizagent-guard: bargaining-probe guard (pure). The customer cannot

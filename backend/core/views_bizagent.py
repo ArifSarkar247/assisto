@@ -770,24 +770,29 @@ class OrderStatusView(APIView):
         if target == "shipped" or not bai.can_transition(o.status, target):
             return _err(lang, "অবৈধ পরিবর্তন।", "Invalid transition.", status=422,
                         code="illegal_transition")
-        o.status = target
-        o.save(update_fields=["status"])
+        from django.db import transaction
+        from . import bizagent_cod as COD
+        with transaction.atomic():
+            # bizasst P2: one change at a time (a double tap / the COD answer
+            # racing the owner never moves the stock twice)
+            o = Order.objects.select_for_update().get(pk=o.pk)
+            if not bai.can_transition(o.status, target):
+                return _err(lang, "অবৈধ পরিবর্তন।", "Invalid transition.", status=422,
+                            code="illegal_transition")
+            held = not COD.needs_stock(o)
+            if target == "confirmed" and not held and not COD.take_stock(o):
+                # a photo DRAFT takes its stock when it is confirmed
+                return _err(lang, "পণ্যটি স্টকে নেই — আগে স্টক যোগ করুন।",
+                            "The item is out of stock — add stock first.", status=409,
+                            code="out_of_stock")
+            o.status = target
+            o.save(update_fields=["status"])
+            if target == "cancelled":
+                # give the stock back — only what this order really took,
+                # only THIS shop's own products (bizagent-iso)
+                COD.restock(o, held=held)
         if target == "delivered":
             S.record_sale(o)
-        if target == "cancelled":
-            from .models import Product, ProductVariant
-            from django.db.models import F
-            for it in o.items or []:   # give the reserved stock back
-                if it.get("product_id"):
-                    q = int(it.get("qty") or 1)
-                    # bizagent-iso: only THIS shop's own products
-                    Product.objects.filter(pk=it["product_id"], user=prof.user).update(
-                        stock=F("stock") + q)
-                    if it.get("variant"):
-                        ProductVariant.objects.filter(product_id=it["product_id"],
-                                                      product__user=prof.user,
-                                                      vkey=it["variant"]).update(
-                            stock=F("stock") + q)
         return Response({"ok": True, "status": o.status, "sale_id": o.sale_id})
 
 
