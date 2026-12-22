@@ -456,5 +456,6 @@ GroupCallController phoneFor(Hub hub, int uid,
     offerWait: const Duration(milliseconds: 20),
     repairAfter: const Duration(hours: 1),
     recoverAfter: const Duration(milliseconds: 20),
+    quickRepairAfter: const Duration(milliseconds: 40),
   );
 }

@@ -446,6 +446,29 @@ void main() {
       }
     });
 
+    test('the server ends a leg while both are still in the call -> a fresh '
+        'leg soon (not after the 10 s repair wait)', () async {
+      final (hub, a, b, c) = await threeInCall();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      hub.ended.add(ab);
+      hub.emit(1, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      hub.emit(2, 'call.state', {'call_id': ab, 'phase': 'ended'});
+      await settle();
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await settle();
+      expect(a.log.contains('repair quick') || b.log.contains('repair quick'),
+          isTrue, reason: '${a.log.join('\n')}\n--\n${b.log.join('\n')}');
+      final nab = a.legIds.where((l) => a.legPeer(l) == 2).toList();
+      expect(nab, hasLength(1));
+      expect(nab.single, isNot(ab));
+      expect(a.legConnected(nab.single), isTrue);
+      expect(b.legConnected(nab.single), isTrue);
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+    });
+
     test('a leg stuck "disconnected" recovers fast (no 30 s wait for '
         '"failed")', () async {
       final (hub, a, b, c) = await threeInCall();

@@ -299,6 +299,7 @@ class GroupCallController extends ChangeNotifier {
     this.statsEvery = const Duration(seconds: 1),
     this.offerWait = const Duration(seconds: 4),
     this.repairAfter = const Duration(seconds: 10),
+    this.quickRepairAfter = const Duration(seconds: 2),
     this.recoverAfter = const Duration(seconds: 4),
     this.maxRestarts = 3,
   }) : now = now ?? DateTime.now;
@@ -330,6 +331,13 @@ class GroupCallController extends ChangeNotifier {
   final Duration statsEvery;
   final Duration offerWait;
   final Duration repairAfter;
+
+  /// gcall-net: the SERVER ended a leg while both people are still in the
+  /// call (e.g. one phone lost its network for a while) -> ask for a fresh
+  /// leg after this, not after [repairAfter] (calls2emu 50938493506: the
+  /// 10 s wait was half of the 23 s reconnect after a 10 s drop).
+  final Duration quickRepairAfter;
+  Timer? _quickRepair;
 
   /// A leg stuck in "disconnected" this long is re-negotiated (ICE restart
   /// with a fresh peer) — poor network / Wi-Fi <-> data, not a dead call.
@@ -678,6 +686,29 @@ class GroupCallController extends ChangeNotifier {
     }
   }
 
+  void _scheduleQuickRepair() {
+    if (isEnded || _disposed) return;
+    _quickRepair?.cancel();
+    _quickRepair = Timer(quickRepairAfter, () {
+      _quickRepair = null;
+      if (isEnded || _disposed || !isLive) return;
+      // the refresh after the "ended" event has updated the tiles by now:
+      // only someone STILL in the call without a leg needs one
+      final missing = _tiles.values
+          .any((t) => !t.isMe && t.inCall && t.legId == null);
+      if (!missing) return;
+      _lastRepair = now();
+      log.add('repair quick');
+      final tk = _ticket();
+      unawaited(signaling
+          .join(roomId)
+          .then((s) => _applyFresh(tk, s))
+          .catchError((Object e) {
+        callLog('group_call#22', e);
+      }));
+    });
+  }
+
   // ------------------------------------------------------------------ legs
   Future<void> _openLeg(int id, int peer, bool offerer) async {
     final leg = _Leg(id, peer, offerer, id == adoptCallId);
@@ -818,6 +849,7 @@ class GroupCallController extends ChangeNotifier {
     if (topic == 'call.state') {
       if (leg != null && p['phase'] == 'ended') {
         await _closeLeg(id);
+        _scheduleQuickRepair();
         _notify();
       }
       // a ring I placed was answered / declined, or a leg I don't know
@@ -1130,6 +1162,7 @@ class GroupCallController extends ChangeNotifier {
     phase = GroupCallPhase.ended;
     endReason = reason;
     log.add('end ${reason.name}');
+    _quickRepair?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     await _evSub?.cancel();
@@ -1164,6 +1197,7 @@ class GroupCallController extends ChangeNotifier {
   void dispose() {
     if (!isEnded) unawaited(leave());
     _disposed = true;
+    _quickRepair?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     super.dispose();
