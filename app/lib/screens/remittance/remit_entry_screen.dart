@@ -60,6 +60,13 @@ class _RemitEntryScreenState extends State<RemitEntryScreen> {
   // remhbud: the parent's clock, else the Asia/Dhaka wall clock.
   DateTime get _today => widget.now ?? rmDhakaNow();
   bool _takaEdited = false;
+  // rel-33: an edit keeps the saved taka only while amount / rate are
+  // unchanged or the user typed a taka amount THIS edit; otherwise the taka
+  // follows the new amount x rate (it used to stay stale and the server
+  // trusts the taka it is sent).
+  bool _takaTyped = false;
+  String _origAmount = '';
+  String _origRate = '';
   bool _busy = false;
   String? _err;
   List<Map<String, dynamic>> _members = const [];
@@ -82,6 +89,8 @@ class _RemitEntryScreenState extends State<RemitEntryScreen> {
       _memberId = int.tryParse('${e['sender_member_id'] ?? ''}');
       _note.text = '${e['note'] ?? ''}';
       _date = DateTime.tryParse('${e['received_on'] ?? ''}') ?? _today;
+      _origAmount = _amount.text;
+      _origRate = _rate.text;
     }
     _members = widget.members ?? const [];
     _rate.addListener(_recalc);
@@ -135,15 +144,20 @@ class _RemitEntryScreenState extends State<RemitEntryScreen> {
     }
   }
 
+  /// rel-33: editing, amount or rate changed and no taka typed this edit.
+  bool get _takaStale =>
+      _edit && _takaEdited && !_takaTyped && (_amount.text != _origAmount || _rate.text != _origRate);
+
   void _recalc() {
-    if (_takaEdited && _edit) return;
+    final stale = _takaStale;
+    if (_takaEdited && _edit && !stale) return;
     final a = rmNum(_amount.text);
     if (_currency == 'BDT') {
       if (_taka.text != _amount.text) _taka.text = _amount.text;
       return;
     }
     final r = rmNum(_rate.text);
-    if (a > 0 && r > 0 && !_takaEdited) {
+    if (a > 0 && r > 0 && (!_takaEdited || stale)) {
       final v = (a * r * 100).round() / 100;
       _taka.text = rmPlain(v);
     }
@@ -173,7 +187,10 @@ class _RemitEntryScreenState extends State<RemitEntryScreen> {
     'amount': rmAscii(_amount.text),
     'currency': _currency,
     'rate': _currency == 'BDT' ? '' : rmAscii(_rate.text),
-    'taka': _currency == 'BDT' ? rmAscii(_amount.text) : rmAscii(_taka.text),
+    // rel-33: a stale edit sends no taka, so the server computes amount x rate
+    'taka': _currency == 'BDT'
+        ? rmAscii(_amount.text)
+        : (_takaStale && rmNum(_rate.text) > 0 ? '' : rmAscii(_taka.text)),
     'channel': _channel,
     'sender_member_id': _memberId,
     'sender_name': _name.text.trim(),
@@ -334,7 +351,10 @@ class _RemitEntryScreenState extends State<RemitEntryScreen> {
                   key: const ValueKey('rmt_taka'),
                   controller: _taka,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  onChanged: (_) => _takaEdited = true,
+                  onChanged: (_) {
+                    _takaEdited = true;
+                    _takaTyped = true;
+                  },
                   decoration: InputDecoration(
                     labelText: t.rmtFieldTaka,
                     helperText: t.rmtFieldTakaHelp,

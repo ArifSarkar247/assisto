@@ -3237,6 +3237,38 @@ class MoneyWrappedView(APIView):
         return Response(_json_decimals(rec))
 
 
+_BUDGET_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+_BUDGET_MAX_LIMIT = 100000000  # 10 crore taka — anything above is a typo
+_BUDGET_CAT_MAX = 60           # Budget.category max_length
+
+
+def _budget_limit(v):
+    """rel-33: a monthly budget limit -> Decimal (0.01), or None when it is not
+    a real amount. '1,000' and Bangla digits are fine; 'abc', 'NaN', '1e20',
+    negative or above 10 crore are refused (they used to 500 or store junk).
+    Empty / missing = 0, as before."""
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+    if v is None or (isinstance(v, str) and not v.strip()):
+        return Decimal("0.00")
+    if isinstance(v, bool):
+        return None
+    try:
+        d = Decimal(str(v).translate(_BUDGET_BN_DIGITS).replace(",", "").strip())
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    if not d.is_finite() or d < 0 or d > _BUDGET_MAX_LIMIT:
+        return None
+    return d.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _budget_bad_limit(request):
+    return Response(
+        {"detail": pick(req_lang(request), "সঠিক পরিমাণ লিখুন (০ থেকে ১০ কোটি টাকা)।",
+                        "Enter a correct amount (0 to 10 crore taka)."),
+         "field": "monthly_limit"},
+        status=status.HTTP_400_BAD_REQUEST)
+
+
 class MoneyBudgetView(APIView):
     """Advanced Budget module (feature #50, SPEC v2.1 §21). Reads the user's REAL
     transactions read-only through core.logic.budget (integer-poisha, no float
@@ -3333,25 +3365,25 @@ class MoneyBudgetView(APIView):
             request.user.budgets.filter(pk=pk).delete()
             return Response({"ok": True})
         # create
-        cat = (request.data.get("category") or "").strip()
+        cat = str(request.data.get("category") or "").strip()[:_BUDGET_CAT_MAX].strip()
         if not cat:
             return Response(
                 {"detail": pick(req_lang(request), "খাত দিন",
                                 "Category required")},
                 status=status.HTTP_400_BAD_REQUEST)
+        limit = _budget_limit(request.data.get("monthly_limit"))
+        if limit is None:
+            return _budget_bad_limit(request)
         b, _ = Budget.objects.update_or_create(
             user=request.user, category=cat,
-            defaults={"monthly_limit": Decimal(str(
-                request.data.get("monthly_limit") or "0")),
-                "rollover": bool(request.data.get("rollover"))})
+            defaults={"monthly_limit": limit,
+                      "rollover": bool(request.data.get("rollover"))})
         return Response({"id": b.id, "category": b.category,
                          "monthly_limit": str(b.monthly_limit),
                          "rollover": b.rollover},
                         status=status.HTTP_201_CREATED)
 
     def patch(self, request, pk=None, action=""):
-        from .models import Budget
-        from decimal import Decimal
         b = request.user.budgets.filter(pk=pk).first()
         if not b:
             return Response(
@@ -3359,7 +3391,10 @@ class MoneyBudgetView(APIView):
                                 "No such budget")},
                 status=status.HTTP_404_NOT_FOUND)
         if "monthly_limit" in request.data:
-            b.monthly_limit = Decimal(str(request.data.get("monthly_limit") or "0"))
+            limit = _budget_limit(request.data.get("monthly_limit"))
+            if limit is None:
+                return _budget_bad_limit(request)
+            b.monthly_limit = limit
         if "rollover" in request.data:
             b.rollover = bool(request.data.get("rollover"))
         b.save()

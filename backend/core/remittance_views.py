@@ -326,6 +326,19 @@ class BillView(_Gated):
 
 class BillPaidView(BillView):
     def post(self, request, bid):
+        # rel-33: two "Mark paid" taps (or a phone retry racing the first) both
+        # passed the paid_months check and recorded the expense twice. The
+        # whole check -> add_spending -> save now runs under a row lock on the
+        # user's RemittanceProfile, so the second one waits and then sees the
+        # month already paid.
+        from django.db import transaction
+        from .models import RemittanceProfile
+        S.profile(request.user)              # the row exists before it is locked
+        with transaction.atomic():
+            RemittanceProfile.objects.select_for_update().get(user=request.user)
+            return self._paid(request, bid)
+
+    def _paid(self, request, bid):
         p, d, bills, i = self._find(request, bid)
         if i is None:
             return err(req_lang(request), "not_found", 404)

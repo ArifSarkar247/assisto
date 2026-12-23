@@ -266,6 +266,7 @@ Future<void> showTemplateSheet(
                   setD(() {
                     preview = null;
                     failed = false;
+                    busy = false; // rel-33: a cleared field left the bar spinning
                   });
                   return;
                 }
