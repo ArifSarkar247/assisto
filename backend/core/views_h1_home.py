@@ -26,7 +26,8 @@ from .i18n import req_lang
 
 class ChatVisionConfigView(APIView):
     def get(self, request):
-        return Response(CVS.client_config(request.user, req_lang(request)))
+        with S.read_scope():     # speed-16-37: plan / guard / config / keys read once
+            return Response(CVS.client_config(request.user, req_lang(request)))
 
 
 class ChatVisionJobsView(APIView):

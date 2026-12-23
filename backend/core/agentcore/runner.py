@@ -243,8 +243,64 @@ def _prev_turn(user, follow_up, now):
     return prev
 
 
+# speed-16-37: what the API's run card (views._run_out) reads per run, read
+# for a whole list of runs at once by prefetch_out() and kept on the run as
+# `_out_pf` (only a READ-ONLY GET sets it; a run without it reads as before).
+_OUT_EVENTS = ("run.created", "guard.crisis", "memory.used", "guard.grounding")
+
+
+def prefetch_out(runs, user=None):
+    """3 queries for N runs instead of ~7 per run: the first run.created /
+    guard.crisis event, whether memory.used / guard.grounding happened, the
+    DONE tool steps (in step order) and the PENDING approvals (model order,
+    each with its step; .run is the very same run object). `user` (the
+    request's user, the runs' owner) is set as run.user so an approval card
+    naming its item does not read the owner row again."""
+    from ..models import AgentApproval, AgentAuditEvent, AgentStep
+    runs = list(runs)
+    by = {}
+    for r in runs:
+        if user is not None and r.user_id == user.pk:
+            r.user = user
+        r._out_pf = {"run.created": None, "guard.crisis": None, "memory.used": False,
+                     "guard.grounding": False, "tool_steps": [], "pending": []}
+        by[r.pk] = r
+    if not by:
+        return runs
+    for ev in AgentAuditEvent.objects.filter(run_id__in=list(by), event__in=_OUT_EVENTS) \
+            .order_by("id"):
+        pf = by[ev.run_id]._out_pf
+        if ev.event in ("run.created", "guard.crisis"):
+            if pf[ev.event] is None:
+                pf[ev.event] = ev
+        else:
+            pf[ev.event] = True
+    for s in AgentStep.objects.filter(run_id__in=list(by), kind="tool", state="done") \
+            .order_by("run", "no"):
+        by[s.run_id]._out_pf["tool_steps"].append(s)
+    for a in AgentApproval.objects.filter(run_id__in=list(by), status="pending") \
+            .select_related("step"):
+        a.run = by[a.run_id]
+        by[a.run_id]._out_pf["pending"].append(a)
+    return runs
+
+
+def _created_event(run):
+    pf = getattr(run, "_out_pf", None)
+    if pf is not None:
+        return pf["run.created"]
+    return run.audit.filter(event="run.created").order_by("id").first()
+
+
+def pending_approvals(run):
+    pf = getattr(run, "_out_pf", None)
+    if pf is not None:
+        return list(pf["pending"])
+    return run.approvals.filter(status="pending")
+
+
 def follow_up_of(run):
-    ev = run.audit.filter(event="run.created").order_by("id").first()
+    ev = _created_event(run)
     return (ev.detail or {}).get("follow_up") if ev is not None else None
 
 
@@ -274,7 +330,7 @@ def topics_of(run):
     cached = getattr(run, "_topics", None)
     if cached is not None:
         return list(cached)
-    ev = run.audit.filter(event="run.created").order_by("id").first()
+    ev = _created_event(run)
     pair = list((ev.detail or {}).get("topics") or []) if ev is not None else []
     if len(pair) < 2 or pair[0] != run.topic or any(k not in TP.TOPICS for k in pair):
         pair = [run.topic or ""]
@@ -289,7 +345,8 @@ def topic_scopes(run, lang="bn"):
 
 def crisis_of(run):
     """AF-3: {"score", "category"} when this run was a crisis handover."""
-    ev = run.audit.filter(event="guard.crisis").first()
+    pf = getattr(run, "_out_pf", None)
+    ev = pf["guard.crisis"] if pf is not None else run.audit.filter(event="guard.crisis").first()
     return dict(ev.detail or {}) if ev is not None else None
 
 
@@ -635,12 +692,15 @@ def answer_sources(run, lang="bn"):
     label_bn, label_en, step}] from this run's DONE tool steps (+ the saved
     memory when it was used). Shown on the answer card as 'উৎস / Sources'."""
     out = []
-    for s in run.steps.filter(kind="tool", state="done").order_by("no"):
+    pf = getattr(run, "_out_pf", None)
+    steps = pf["tool_steps"] if pf is not None else \
+        run.steps.filter(kind="tool", state="done").order_by("no")
+    for s in steps:
         t = TL.get(s.tool)
         bn_l, en_l = (t.label_bn, t.label_en) if t else (s.tool, s.tool)
         out.append({"tool": s.tool, "label": bn_l if lang == "bn" else en_l,
                     "label_bn": bn_l, "label_en": en_l, "step": s.no})
-    if run.audit.filter(event="memory.used").exists():
+    if (pf["memory.used"] if pf is not None else run.audit.filter(event="memory.used").exists()):
         out.append({"tool": "memory", "label": "আপনার রাখা তথ্য" if lang == "bn" else "Your saved facts",
                     "label_bn": "আপনার রাখা তথ্য", "label_en": "Your saved facts", "step": None})
     return out
@@ -651,7 +711,10 @@ def answer_check(run):
     number was replaced) | '' (no final answer yet)."""
     if run.state != "done":
         return ""
-    return "rewritten" if run.audit.filter(event="guard.grounding").exists() else "checked"
+    pf = getattr(run, "_out_pf", None)
+    hit = pf["guard.grounding"] if pf is not None else \
+        run.audit.filter(event="guard.grounding").exists()
+    return "rewritten" if hit else "checked"
 
 
 def _memory_for(run, vault):

@@ -227,9 +227,16 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
     });
     final api = context.read<AppState>().api;
     try {
-      final t = await api.getJson('/food/table');
-      final rows = await api.listItems(foodLogPath);
-      final goals = await api.listItems(foodGoalPath);
+      // speed-16-37: the three reads go out side by side (were one after
+      // another = 3 round trips before the first paint)
+      final r = await Future.wait<dynamic>([
+        api.getJson('/food/table'),
+        api.listItems(foodLogPath),
+        api.listItems(foodGoalPath),
+      ]);
+      final t = r[0] as Map<String, dynamic>;
+      final rows = r[1] as List<Map<String, dynamic>>;
+      final goals = r[2] as List<Map<String, dynamic>>;
       if (!mounted) return;
       setState(() {
         _table = t;
