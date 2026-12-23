@@ -102,6 +102,7 @@ BOARD = {
     "cr2_winback_own_words_honest_reach_stop_bn": [15],
     "cr3_daily_chase_one_tap_tagada_bn": [15],
     "cr4_stop_link_booking_reminder_skipped_owner_told_bn": [15, 26],
+    "cr5_prochar_best_time_from_chats_one_reminder_bn": [15, 23],
     "sec1_meetings_clash_next_phone_clock_bn": [17],
     "sec2_followup_circle_overdue_remind_done_bn": [17],
     "sec3_reminder_offline_retry_bn200": [17],

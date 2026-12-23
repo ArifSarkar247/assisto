@@ -17,6 +17,8 @@ A's shop ("Rahim Store", Business plan):
     days -> the daily summary's "who to chase" rows;
   * booking page ON: one service "চুল কাটা" 30 min, capacity 3, every day
     08:00-22:00 Dhaka, no notice, SMS reminders off (the flow books by phone);
+  * customer chats: 6 messages at 15:10 Dhaka on 6 days + 2 at 10:00 -> the
+    shop's best posting hour from REAL chats is 3 pm (বিকেল ৩টা);
   * nothing of A's old CRM-automation / booking rows (re-runnable).
 Self-check -> --out; the workflow fails before the emulator when red.
 """
@@ -44,8 +46,8 @@ class Command(BaseCommand):
         from core import feature_flags as FF
         from core import retention_service as RS
         from core.logic import msg_guard as MG
-        from core.models import (BizOptOut, Booking, BookingService, BusinessProfile, Customer,
-                                 FeatureFlag, KhataEntry, KhataParty, Product,
+        from core.models import (BizOptOut, Booking, BookingService, BusinessProfile, ChatThread,
+                                 Customer, FeatureFlag, KhataEntry, KhataParty, Message, Product,
                                  RetentionAutomation, RetentionSend, Sale, SaleLine)
         from core.phone import find_user
 
@@ -139,6 +141,22 @@ class Command(BaseCommand):
         BookingService.objects.filter(pk=svc.pk).update(active=True, duration_min=30,
                                                         buffer_min=0, staff_ids=[])
 
+        # ---- customer chats -> the best posting hour (bizai_prochar.best_hours)
+        from datetime import datetime as _dt, timezone as _tz
+        ChatThread.objects.filter(business=biz, customer_name="CI প্রচার চ্যাট").delete()
+        t = ChatThread.objects.create(user=a, business=biz, customer_phone="01811000309",
+                                      customer_name="CI প্রচার চ্যাট", lang="bn")
+        dhaka = _tz(timedelta(hours=6))
+        today = now.astimezone(dhaka).date()
+        stamps = [(d, 15, 10) for d in range(1, 7)] + [(2, 10, 0), (4, 10, 0)]
+        for d, h, mi in stamps:
+            day = today - timedelta(days=d)
+            at = _dt(day.year, day.month, day.day, h, mi, tzinfo=dhaka)
+            m = Message.objects.create(thread=t, direction="in", text="দাম কত?", status="received")
+            Message.objects.filter(pk=m.pk).update(created_at=at)
+        from core import bizai_prochar as BP
+        best = BP.best_hours(biz)
+
         lad = {s["stage"]: s for s in C.ladder(biz, "bn")["stages"]}
         a.refresh_from_db()
         checks = {
@@ -149,11 +167,13 @@ class Command(BaseCommand):
             "wb30 audience 2 (STOP not counted)": lad["wb30"]["audience"] == 2,
             "wb30 on Assisto 1 of 2": lad["wb30"]["on_assisto"] == 1,
             "booking page on": BKS.page_for(biz, create=False).enabled,
+            "best posting hour 15 from the chats": bool(best) and best[0] == 15,
         }
         failed = [k for k, v in checks.items() if not v]
         out = {"failed_critical": failed, "checks": checks, "business_id": biz.pk,
                "service_id": svc.pk, "selim_party": selim.pk, "karim_party": karim_k.pk,
-               "wb30": {k: lad["wb30"].get(k) for k in ("audience", "on_assisto")}}
+               "wb30": {k: lad["wb30"].get(k) for k in ("audience", "on_assisto")},
+               "best_hours": best}
         with open(opts["out"], "w", encoding="utf-8") as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1, default=str)
         self.stdout.write(json.dumps(out, ensure_ascii=False, default=str))

@@ -28,6 +28,9 @@
 //        hours) skips her reminder and sends the other customer's; the
 //        owner's booking screen says she stopped reminders (bug found here:
 //        it did not — booking_dict read only the booking contact's flag)
+//   cr5  প্রচার "post at the best time": the shop's chats say 3 pm -> ⏰ on a
+//        post -> "বিকেল ৩টা" + a server reminder at 15:00 Dhaka carrying the
+//        post's text; tapping again MOVES that reminder, never a second one
 import 'package:assisto/api.dart';
 import 'package:assisto/bizai/biz_daily_screen.dart';
 import 'package:assisto/bizai/winback_screen.dart';
@@ -38,6 +41,7 @@ import 'package:assisto/screens/business/tagada_send_screen.dart';
 import 'package:assisto/screens/crm/crm_common.dart' show RefCodeChip;
 import 'package:assisto/screens/crm/crm_home_screen.dart';
 import 'package:assisto/screens/crm/customer_list_screen.dart';
+import 'package:assisto/screens/mktengine/mkt_engine_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -455,4 +459,66 @@ void registerCrmAutoProofFlows() {
     });
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 6));
+
+  // ------------------------------------------------------------ cr5
+  realityFlow('cr5_prochar_best_time_from_chats_one_reminder_bn', 'CRM',
+      'Prochar post at the best time: the shop chats say 3 pm -> the post reminder at 15:00 Dhaka with the post text; a second tap moves it, never two',
+      (f) async {
+    await f.home();
+    await _bangla(f);
+    final api = _apiA(f);
+    Future<List<Map<String, dynamic>>> mine() async =>
+        (await api.listItems('reminders')).where((r) => '${r['title']}'.startsWith('পোস্ট দিন:') &&
+            r['done'] != true).toList();
+    await f.step('the marketing plan exists (built from the shop\'s real numbers)', () async {
+      final ov = await f.net(() => api.getJson('/mkt'));
+      if (ov['plan'] == null) {
+        await f.net(() => api.postJson('/mkt/profile', {
+              'answers': {
+                'business_type': 'grocery', 'area': 'মিরপুর ১০, ঢাকা', 'delivery': 'city',
+                'customers': ['families', 'office'], 'price_level': 'mid',
+                'goals': ['more_sales', 'repeat'], 'budget': '0',
+                'channels': ['facebook', 'whatsapp'], 'tone': 'friendly', 'offers': ['none'],
+              },
+            }));
+        await f.net(() => api.postJson('/mkt/generate'));
+      }
+      final plan = (await f.net(() => api.getJson('/mkt')))['plan'] as Map?;
+      if (plan == null || !'${plan['items']}'.contains('post1')) throw TestFailure('no post1 in the plan');
+    });
+    await f.step('⏰ on post 1 -> "বিকেল ৩টা" (from the chats) + ONE server reminder at 15:00 Dhaka', () async {
+      await f.pushScreen(const MktEngineScreen(), settleSeconds: 5);
+      final btn = find.byKey(const ValueKey('gbz-remind-post1'));
+      await f.scrollToBuilt(btn, seconds: 20, what: 'the remind button on post 1');
+      await f.tester.ensureVisible(btn);
+      await f.pumpFor(const Duration(milliseconds: 400));
+      await f.tap(btn, settleSeconds: 0.5);
+      await f.waitFor(_sees('বিকেল ৩টা'), seconds: 15, what: 'the best hour from the chats (বিকেল ৩টা)');
+      await f.shot('cr5-remind-3pm');
+      final rs = await f.net(mine);
+      if (rs.length != 1) throw TestFailure('${rs.length} prochar reminders (want 1): $rs');
+      final due = DateTime.parse('${rs.single['due_at']}').toUtc().add(const Duration(hours: 6));
+      if (due.hour != 15 || due.minute != 0) throw TestFailure('reminder at ${rs.single['due_at']} (want 15:00 Dhaka)');
+      if ('${rs.single['notes']}'.trim().isEmpty) throw TestFailure('the reminder has no post text');
+    });
+    await f.step('a second tap moves the same reminder — never two', () async {
+      final before = await f.net(mine);
+      final s = find.byType(SnackBar);
+      if (s.evaluate().isNotEmpty) {
+        ScaffoldMessenger.of(f.tester.element(s.first)).removeCurrentSnackBar();
+        await f.pumpFor(const Duration(milliseconds: 600));
+      }
+      await f.tap(find.byKey(const ValueKey('gbz-remind-post1')), settleSeconds: 0.5);
+      await f.waitFor(_sees('বিকেল ৩টা'), seconds: 15, what: 'the answer again');
+      final after = await f.net(mine);
+      if (after.length != 1 || after.single['id'] != before.single['id']) {
+        throw TestFailure('second tap: $after (was $before)');
+      }
+      final r = await f.net(() => api.postJson('/bizai/prochar/remind', {'item_id': 'post1'}));
+      if (r['basis'] != 'customers' || r['hour'] != 15 || r['reminder_id'] != before.single['id']) {
+        throw TestFailure('server answer: $r');
+      }
+    });
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 5));
 }
