@@ -112,7 +112,10 @@ class _VaultLockViewState extends State<VaultLockView> {
       // rel-39: the owner proved it is them — the wrong-PIN run ends here
       try {
         await widget.lock.resetFails();
-      } catch (_) {}
+      } catch (_) {
+        // best-effort: the fingerprint already proved the owner; a stale
+        // wrong-PIN count only means one more short wait, never a lock-in
+      }
       // p3docs: the fingerprint also opens the end-to-end document key.
       await _e2e(() => VaultE2E.instance.unlockWithBio());
       if (!mounted) return;

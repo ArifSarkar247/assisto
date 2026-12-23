@@ -134,6 +134,9 @@ class LengthCapTests(SimpleTestCase):
 class Base(TestCase):
     def setUp(self):
         cache.clear()
+        # the flag cache outlives the test's rolled-back rows: never leak this
+        # class's flags into the next test of the same worker
+        self.addCleanup(FF.invalidate)
         flag("task_manager")
         flag("cost_estimator")
         self.a = mk("01711360001", "Rina")

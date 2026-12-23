@@ -1,7 +1,7 @@
 // rel-33: the Probashi corner's money parsing, out of the private _PMath so
 // it is unit-tested. Mirrors backend/core/logic/probashi.py to_minor (integer
 // minor units, half-up on the 3rd decimal). A Bangla keyboard's digits and
-// grouping commas ('১,২৩৪.৫০') are understood — they used to parse as 0, so
+// grouping commas (1,234.50 typed in Bangla digits) are understood — they used to parse as 0, so
 // a Bangla amount was refused as "amount required".
 import '../money_common.dart' show moneyAscii;
 
@@ -33,7 +33,7 @@ int probashiToMinor(dynamic v) {
   return neg ? -minor : minor;
 }
 
-/// An exchange rate the user typed ('৩২.৫' -> 32.5); junk / negative -> 0.
+/// An exchange rate the user typed (32.5 in Bangla or Latin digits); junk / negative -> 0.
 double probashiParseRate(dynamic v) {
   if (v == null || v == '') return 0.0;
   final r = double.tryParse(moneyAscii(v.toString()));

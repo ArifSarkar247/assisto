@@ -122,6 +122,10 @@ Future<String> _host(RFlow f, String verb, {int seconds = 120}) async {
   return out;
 }
 
+/// The document's row in the list (its digits may show in either script).
+Finder _listed(String title) => find.byWidgetPredicate((w) =>
+    w is Text && _latin(w.data ?? w.textSpan?.toPlainText() ?? '') == _latin(title));
+
 final _pinBox = find.byKey(const Key('vault_pin'));
 final _fab = find.byType(FloatingActionButton);
 
@@ -143,7 +147,7 @@ Future<void> _enterPin(RFlow f, String pin) async {
 }
 
 /// Add a details-only document through the real add form.
-Future<void> _addDoc(RFlow f, String title) async {
+Future<void> _addDoc(RFlow f, String title, {double settleSeconds = 4}) async {
   await f.tap(_fab, settleSeconds: 2);
   await f.waitFor(find.text(_bn.vaultAddDocument), what: 'the add form');
   await f.enter(title, label: _bn.vaultNameRequired);
@@ -152,11 +156,23 @@ Future<void> _addDoc(RFlow f, String title) async {
     await f.tap(sw, settleSeconds: 1); // a plain document: the server copy is the proof
   }
   await f.tap(find.descendant(of: find.byType(AlertDialog), matching: find.widgetWithText(FilledButton, _bn.save)),
-      settleSeconds: 4);
+      settleSeconds: settleSeconds);
+}
+
+String _latin(String s) {
+  var o = s;
+  for (var i = 0; i < 10; i++) {
+    o = o.replaceAll(_bnDigits[i], '$i');
+  }
+  return o;
 }
 
 Future<List<Map<String, dynamic>>> _docs(RFlow f, String title) async =>
-    (await f.net(() => _apiA(f).listDocuments())).where((d) => '${d['title']}' == title).toList();
+    // the name field keeps digits in Latin on the server (the app's digit
+    // formatter), so the run tag is compared digit-blind
+    (await f.net(() => _apiA(f).listDocuments()))
+        .where((d) => _latin('${d['title']}') == _latin(title))
+        .toList();
 
 void registerRel39VaultProofFlows() {
   // ------------------------------------------------------------ r39_1
@@ -174,14 +190,14 @@ void registerRel39VaultProofFlows() {
         await f.shot('r39-1-open');
         await _addDoc(f, title);
         await f.eventually('the document on the server', () async => (await _docs(f, title)).length == 1);
-        await f.waitFor(find.text(title), seconds: 15, what: 'the document in the list');
+        await f.waitFor(_listed(title), seconds: 15, what: 'the document in the list');
         await f.shot('r39-1-doc');
       });
       await f.step('a short trip away (Home, back at once) keeps the vault open', () async {
         await _host(f, 'app_bgfg');
         await f.pumpFor(const Duration(seconds: 3));
         if (_pinBox.evaluate().isNotEmpty) throw TestFailure('locked after a few seconds away');
-        await f.waitFor(find.text(title), seconds: 10, what: 'the list still open');
+        await f.waitFor(_listed(title), seconds: 10, what: 'the list still open');
       });
       await f.step('Home, back "a minute" later -> the PIN screen; the document is hidden', () async {
         // the vault's re-lock clock: the moment it goes away reads "now",
@@ -191,12 +207,12 @@ void registerRel39VaultProofFlows() {
         await _host(f, 'app_bgfg');
         await f.pumpFor(const Duration(seconds: 3));
         await f.waitFor(_pinBox, seconds: 15, what: 'the PIN screen after the background');
-        if (find.text(title).evaluate().isNotEmpty) throw TestFailure('the document shows under the lock');
+        if (_listed(title).evaluate().isNotEmpty) throw TestFailure('the document shows under the lock');
         if (_fab.evaluate().isNotEmpty) throw TestFailure('the list is still usable while locked');
         await f.shot('r39-1-relocked');
         VaultScreen.clock = DateTime.now;
         await _enterPin(f, _pin);
-        await f.waitFor(find.text(title), seconds: 20, what: 'the document after the PIN');
+        await f.waitFor(_listed(title), seconds: 20, what: 'the document after the PIN');
         await f.shot('r39-1-reopened');
       });
     } finally {
@@ -267,8 +283,9 @@ void registerRel39VaultProofFlows() {
       await _openVault(f);
       await _net(f, 'block');
       try {
-        await _addDoc(f, title);
-        await f.waitFor(find.text(_bn.vaultNeedInternet), seconds: 20, what: 'the honest "needs internet" line');
+        // the line is a 4-second snack bar: look for it at once, not after a long settle
+        await _addDoc(f, title, settleSeconds: 0.3);
+        await f.waitFor(_sees(_bn.vaultNeedInternet), seconds: 20, what: 'the honest "needs internet" line');
         if (_sees('Exception').evaluate().isNotEmpty) throw TestFailure('a raw exception on screen');
         await f.shot('r39-3-offline-add');
       } finally {
@@ -283,16 +300,16 @@ void registerRel39VaultProofFlows() {
       await f.pumpFor(const Duration(seconds: 2));
       final n = (await _docs(f, title)).length;
       if (n != 1) throw TestFailure('$n copies on the server (want 1)');
-      await f.waitFor(find.text(title), seconds: 15, what: 'the document in the list');
+      await f.waitFor(_listed(title), seconds: 15, what: 'the document in the list');
     });
     await f.step('"available offline" -> no internet -> the vault opens from the phone, labelled', () async {
-      await f.tap(find.text(title).first, settleSeconds: 2);
+      await f.tap(_listed(title).first, settleSeconds: 2);
       final sw = find.byKey(const Key('vault_offline_switch'));
       await f.scrollToBuilt(sw, what: 'the offline switch');
       await f.tap(sw, settleSeconds: 3);
       await f.eventually('the encrypted copy is on this phone', () async {
         final idx = await VaultOffline.instance.index();
-        return idx.values.any((e) => '${e.meta['title']}' == title);
+        return idx.values.any((e) => _latin('${e.meta['title']}') == _latin(title));
       });
       await f.shot('r39-3-offline-on');
       await f.backToHome();
@@ -300,7 +317,7 @@ void registerRel39VaultProofFlows() {
       try {
         await _openVault(f);
         await f.waitFor(find.byKey(const Key('vault_offline_banner')), seconds: 25, what: 'the "from this phone" banner');
-        await f.waitFor(find.text(title), seconds: 10, what: 'the document from the phone copy');
+        await f.waitFor(_listed(title), seconds: 10, what: 'the document from the phone copy');
         await f.shot('r39-3-offline-copy');
       } finally {
         await _net(f, 'unblock');

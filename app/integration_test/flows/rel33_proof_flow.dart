@@ -273,8 +273,19 @@ void registerRel33ProofFlows() {
       }
       final calls = f.h.recorder.hits.skip(mark).where((x) => x.method == 'POST' && x.path.contains('/remit/bills/$billId/paid'));
       if (calls.length != 1) throw TestFailure('${calls.length} "Mark paid" requests (want 1)');
-      await f.waitFor(find.text(_bn.rmtBillPaid), seconds: 15, what: 'the paid chip');
+      // the month reloads after the tap (the list starts at its top again):
+      // scroll down to the bill card
+      await f.scrollToBuilt(find.text(_bn.rmtBillPaid), seconds: 20, what: 'the paid chip');
       await f.shot('r33-2-bill-paid');
+      // back up to the month switcher (the list builds lazily)
+      final sw = find.byKey(const ValueKey('rmt_prev_month'));
+      for (var i = 0; i < 30 && sw.hitTestable().evaluate().isEmpty; i++) {
+        final sc = find.byWidgetPredicate((w) =>
+            w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).hitTestable();
+        if (sc.evaluate().isEmpty) break;
+        await f.tester.drag(sc.first, const Offset(0, 400), warnIfMissed: false);
+        await f.tester.pump(const Duration(milliseconds: 350));
+      }
     });
     await f.step('the previous month: a spending of ৳৭৭৭ lands in THAT month', () async {
       final beforePrev = await f.net(() => _actual(api, prev, 'food'));

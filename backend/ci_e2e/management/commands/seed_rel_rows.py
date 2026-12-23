@@ -55,7 +55,7 @@ class Command(BaseCommand):
 
         a = find_user(PHONE_A)
         gone = 0
-        for doc in Document.objects.filter(user=a, title__regex=r"^(জাতীয় পরিচয়পত্র|পাসপোর্ট) [০-৯]+$"):
+        for doc in Document.objects.filter(user=a, title__regex=r"^(জাতীয় পরিচয়পত্র|পাসপোর্ট) [0-9০-৯]+$"):
             try:
                 if doc.file:
                     doc.file.delete(save=False)
