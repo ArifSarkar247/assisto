@@ -70,8 +70,35 @@ QUERIES_BEFORE = {
     "unseen_en": 0,
 }
 # ceilings after speed-16-37 (the count may only go down)
-QUERIES = {}
-# steady-state GETs that write (none expected)
+QUERIES = {
+    "ac_approvals": 4,
+    "ac_approvals_en": 4,
+    "ac_biz_brief": 27,
+    "ac_brief_evening_en": 20,
+    "ac_brief_morning": 18,
+    "ac_memory": 4,
+    "ac_nudges": 2,
+    "ac_run_detail": 5,
+    "ac_runs": 7,
+    "ac_runs_en": 7,
+    "ac_tools": 2,
+    "cv_config": 7,
+    "food_goal": 1,
+    "food_log": 1,
+    "food_table": 3,
+    "food_table_en": 3,
+    "money_accounts": 1,
+    "money_txns": 1,
+    "money_txns_month": 1,
+    "photo_config_free": 15,
+    "photo_config_premium_en": 9,
+    "photo_job": 3,
+    "ps_today": 5,
+    "ps_today_en_utc": 5,
+    "unseen": 0,
+    "unseen_en": 0,
+}
+# steady-state GETs that write: none of these (a second GET writes nothing)
 STEADY_WRITES = {}
 
 

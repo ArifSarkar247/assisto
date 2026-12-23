@@ -796,9 +796,9 @@ def build_brief(user, kind, now):
     if evening:
         # speed-16-37: both counts in one query (was 2)
         c = Reminder.objects.filter(user=user, due_at__gte=day0).aggregate(
-            done=Count("id", filter=Q(done=True, due_at__lt=day0 + timedelta(days=1))),
-            open=Count("id", filter=Q(done=False, due_at__lt=local)))
-        done_today, open_today = c["done"], c["open"]
+            n_done=Count("id", filter=Q(done=True, due_at__lt=day0 + timedelta(days=1))),
+            n_open=Count("id", filter=Q(done=False, due_at__lt=local)))
+        done_today, open_today = c["n_done"], c["n_open"]
         if done_today or open_today:
             lines.append(_line("আজ শেষ হয়েছে %sটি, বাকি %sটি।" % (_d(done_today, "bn"), _d(open_today, "bn")),
                                "Done today: %d, still open: %d." % (done_today, open_today)))
