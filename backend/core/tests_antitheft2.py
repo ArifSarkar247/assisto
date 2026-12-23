@@ -197,7 +197,7 @@ class EpochMillisTests(_Base):
         self.assertEqual(when, real)
 
     def test_iso_strings_and_junk_unchanged(self):
-        self.assertEqual(at._parse("2026-12-23T09:34:51+00:00"), self._real().replace(microsecond=0))
+        self.assertEqual(at._parse("2026-12-23T07:34:51+00:00"), self._real().replace(microsecond=0))
         self.assertIsNone(at._parse("not a time"))
         self.assertIsNone(at._parse(True))
         self.assertIsNone(at._parse(None))
