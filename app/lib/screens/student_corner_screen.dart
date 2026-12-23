@@ -70,9 +70,14 @@ class _StudentCornerScreenState extends State<StudentCornerScreen> {
     _load();
   }
 
+  bool _loadedOnce = false; // rel-40: a reload keeps the screen (and the open tab)
+
   Future<void> _load() async {
     setState(() {
-      _loading = true;
+      // rel-40: only the FIRST load shows the skeleton. A reload after an
+      // edit / delete used to swap the whole screen out, so the tab the
+      // student was on jumped back to the first one (Routine).
+      _loading = !_loadedOnce;
       _error = false;
     });
     final api = context.read<AppState>().api;
@@ -87,6 +92,7 @@ class _StudentCornerScreenState extends State<StudentCornerScreen> {
       _assignments = res[1];
       _courses = res[2];
       _goals = res[3];
+      _loadedOnce = true;
     } catch (e) {
       _error = true;
       _failCause = e;

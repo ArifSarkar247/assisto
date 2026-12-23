@@ -387,6 +387,10 @@ void main() {
     await t.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)));
     await t.pumpAndSettle();
     expect(api.deleted, [7]);
+    // the reload after the delete keeps the student on the Goals tab (it
+    // used to jump back to Routine)
+    expect(find.text('Read chapter 3'), findsOneWidget);
+    expect(find.text('Add goal'), findsWidgets);
   });
 
   // ================================================================ row 46

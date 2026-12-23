@@ -114,7 +114,10 @@ Future<void> _fillForm(RFlow f, String hospital) async {
   await f.tap(find.byKey(const ValueKey('bp-req-g-A+')), settleSeconds: 1);
   await f.tester.enterText(find.byKey(const ValueKey('bp-req-hospital')), hospital);
   await f.tap(find.byKey(const ValueKey('bp-req-district')), settleSeconds: 2);
-  await f.tap(find.text('ঢাকা').last, settleSeconds: 2);
+  // the district names come in the account's profile language
+  final dhaka = find.byWidgetPredicate((w) => w is Text && (w.data == 'ঢাকা' || w.data == 'Dhaka'));
+  await f.waitFor(dhaka, what: 'Dhaka in the district list');
+  await f.tap(dhaka.last, settleSeconds: 2);
   final area = find.byKey(const ValueKey('bp-req-area'));
   await f.tester.ensureVisible(area);
   await f.tester.enterText(area, 'মিরপুর');
@@ -123,8 +126,9 @@ Future<void> _fillForm(RFlow f, String hospital) async {
   await f.tap(real, settleSeconds: 1);
 }
 
-Future<List<Map>> _mine(RFlow f, ApiClient api, String hospital) async {
-  final r = await f.net(() => api.getJson('/blood-panel/requests'));
+/// Plain call: inside [RFlow.eventually] (already runAsync) or via f.net.
+Future<List<Map>> _mine(ApiClient api, String hospital) async {
+  final r = await api.getJson('/blood-panel/requests');
   return (r['mine'] as List).cast<Map>().where((x) => '${x['hospital']}' == hospital).toList();
 }
 
@@ -191,13 +195,13 @@ void registerRel404655Flows() {
       await f.tester.tap(submit, warnIfMissed: false);
       await f.pumpFor(const Duration(seconds: 4));
       await f.eventually('the request is live on the server', () async {
-        final mine = await _mine(f, api, hospital);
+        final mine = await _mine(api, hospital);
         if (mine.isEmpty) return false;
         rid = mine.first['id'] as int;
         return true;
       });
       await f.pumpFor(const Duration(seconds: 3));
-      final mine = await _mine(f, api, hospital);
+      final mine = await f.net(() => _mine(api, hospital));
       if (mine.length != 1) throw TestFailure('${mine.length} requests for one form (want 1)');
       if (find.byType(BloodRequestFormScreen).evaluate().isNotEmpty) {
         throw TestFailure('the form did not close after the request was sent');
@@ -215,13 +219,13 @@ void registerRel404655Flows() {
       if (again['ok'] != true) throw TestFailure('the resend was refused: $again');
       final same = (again['request'] as Map?)?['id'];
       if (same != rid) throw TestFailure('the resend made request $same (want $rid)');
-      final mine = await _mine(f, api, hospital);
+      final mine = await f.net(() => _mine(api, hospital));
       if (mine.length != 1) throw TestFailure('${mine.length} requests after the resend');
       f.note('resend -> request $rid again (one row)');
     });
     await f.step('donor B (O+, Dhaka) has it once: one notice, listed once', () async {
       await f.eventually('the request is in B\'s nearby list', () async {
-        final r = await f.net(() => b.getJson('/blood-panel/requests'));
+        final r = await b.getJson('/blood-panel/requests');
         return (r['near'] as List).where((x) => (x as Map)['id'] == rid).length == 1;
       });
       await f.pumpFor(const Duration(seconds: 3)); // a late second fan-out would land now
@@ -386,7 +390,7 @@ void registerRel404655Flows() {
       await f.tap(del(), settleSeconds: 2);
       await confirm();
       await f.eventually('the goal is gone from the server', () async {
-        final rows = await f.net(() => api.listItems('student/goals'));
+        final rows = await api.listItems('student/goals');
         return !rows.any((x) => x['id'] == gid);
       });
       await f.pumpFor(const Duration(seconds: 2));
