@@ -41,9 +41,13 @@ def _feature_off(lang):
 
 class SafePlansView(APIView):
     def get(self, request):
-        if _off(request):
-            return _feature_off(req_lang(request))
-        return Response(S.status(request.user, play=_play(request)))
+        # speed4252: one read-only answer — the pricing config, the feature
+        # flags, the children list and nicknames are each read once
+        from . import billing, req_memo
+        with req_memo.scope(), billing.config_scope():
+            if _off(request):
+                return _feature_off(req_lang(request))
+            return Response(S.status(request.user, play=_play(request)))
 
 
 class SafePlansUseView(APIView):

@@ -3169,7 +3169,11 @@ class PaCollectionItem(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        indexes = [models.Index(fields=["user", "collection"])]
+        # speed4252: + collection alone — several reads look across all users
+        # of ONE collection (safe-plans school cover per child, device-link
+        # pairings, reminders' snoozes, meter alerts) and scanned the table
+        indexes = [models.Index(fields=["user", "collection"]),
+                   models.Index(fields=["collection"], name="core_paitem_coll_idx")]
 
 
 # ===========================================================================

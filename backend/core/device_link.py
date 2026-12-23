@@ -318,9 +318,17 @@ def listing(user, current_device_id="", lang="bn"):
     from .models import DeviceSession, LinkedDevice
     from .logic import msg_messenger_ui as mui
     out = []
-    for r in LinkedDevice.objects.filter(user=user, revoked=False):
-        sess = list(DeviceSession.objects.filter(user=user, device_id=r.device_id[:64])
-                    .order_by("-last_seen_at")[:5])
+    rows = list(LinkedDevice.objects.filter(user=user, revoked=False))
+    # speed4252: every phone's sessions in ONE query (was one per phone); per
+    # phone the same 5 newest by last use as before
+    by_dev = {}
+    if rows:
+        for s in (DeviceSession.objects
+                  .filter(user=user, device_id__in={r.device_id[:64] for r in rows})
+                  .order_by("-last_seen_at")):
+            by_dev.setdefault(s.device_id, []).append(s)
+    for r in rows:
+        sess = by_dev.get(r.device_id[:64], [])[:5]
         live = [s for s in sess if s.revoked_at is None]
         if sess and not live:
             LinkedDevice.objects.filter(pk=r.pk).update(revoked=True)

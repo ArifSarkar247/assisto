@@ -161,7 +161,11 @@ def nickname_seen_by(viewer, target, group=None):
             return ""
         if group is not None:
             return nick_of(group_row(group), target.pk)
-        return nick_of(_row("member", pair_key(viewer.pk, target.pk)), target.pk)
+        # speed4252: the pair's decor row once per read-only request (both
+        # directions of a pair share it)
+        from .req_memo import memo
+        key = pair_key(viewer.pk, target.pk)
+        return nick_of(memo(("decor.member", key), lambda: _row("member", key)), target.pk)
     except Exception:
         return ""
 
