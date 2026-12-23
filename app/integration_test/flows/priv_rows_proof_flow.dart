@@ -50,6 +50,10 @@ Finder _sees(String s) => find.byWidgetPredicate((w) =>
 Finder _text2(String en, String bn) =>
     find.byWidgetPredicate((w) => w is Text && (w.data == en || w.data == bn));
 
+/// The role-play Send button, by its tooltip in either app language.
+Finder _sendButton() => find.byWidgetPredicate(
+    (w) => w is IconButton && (w.tooltip == _en.lp2Send || w.tooltip == _bn.lp2Send));
+
 ApiClient _apiA(RFlow f) => ApiClient.detached(f.app.api.token ?? '')..lang = 'en';
 
 List<Map<String, dynamic>> _rows(Map<String, dynamic> r, String key) =>
@@ -483,7 +487,7 @@ void registerPrivRowsFlows() {
       await f.tap(find.byKey(const Key('lp2-type')), settleSeconds: 1);
       final box = await f.waitFor(find.byType(TextField), what: 'the typing box');
       await f.tester.enterText(box.first, 'CUT-CI I want to open a savings account');
-      await f.tap(find.byIcon(Icons.send_rounded), settleSeconds: 2);
+      await f.tap(_sendButton(), settleSeconds: 2);
       await f.waitFor(_sees('Please show me your NID card (CI).'), seconds: 30, what: 'the officer\'s reply');
       if (_sees('Then we can').evaluate().isNotEmpty || _sees('{"reply"').evaluate().isNotEmpty) {
         throw TestFailure('a cut half sentence / raw JSON is on screen');
@@ -495,7 +499,7 @@ void registerPrivRowsFlows() {
     await f.step('a full reply works as before', () async {
       final box = find.byType(TextField);
       await f.tester.enterText(box.first, 'I would like a savings account please');
-      await f.tap(find.byIcon(Icons.send_rounded), settleSeconds: 2);
+      await f.tap(_sendButton(), settleSeconds: 2);
       await f.waitFor(_sees('How can I help you today? (CI)'), seconds: 30, what: 'the full reply');
     });
     await f.step('no network: honest message, the line is not lost silently, nothing charged', () async {
@@ -504,7 +508,7 @@ void registerPrivRowsFlows() {
       try {
         final box = find.byType(TextField);
         await f.tester.enterText(box.first, 'Where do I sign PV$_tag');
-        await f.tap(find.byIcon(Icons.send_rounded), settleSeconds: 2);
+        await f.tap(_sendButton(), settleSeconds: 2);
         final end = DateTime.now().add(const Duration(seconds: 40));
         while (DateTime.now().isBefore(end) && _sees('PV$_tag').evaluate().isNotEmpty) {
           await f.tester.pump(const Duration(milliseconds: 250));
