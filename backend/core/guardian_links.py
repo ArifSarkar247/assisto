@@ -453,9 +453,12 @@ def overview(user):
                                         state__in=("invited", "pending", "approved"))
             .exclude(guardian=user).select_related("child", "guardian", "invited_by"))
     to_approve, invites, co = [], [], []
+    cap = {}   # speed4252: the plan limit once per child (was once per row)
     for r in rows:
         d = link_dict(r, user)
-        d["max"] = max_guardians(r.child)
+        if r.child_id not in cap:
+            cap[r.child_id] = max_guardians(r.child)
+        d["max"] = cap[r.child_id]
         if r.state == "pending":
             to_approve.append(d)
         elif r.state == "invited":

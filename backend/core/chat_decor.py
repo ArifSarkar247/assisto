@@ -161,7 +161,10 @@ def nickname_seen_by(viewer, target, group=None):
             return ""
         if group is not None:
             return nick_of(group_row(group), target.pk)
-        return nick_of(_row("member", pair_key(viewer.pk, target.pk)), target.pk)
+        # speed4252: once per (viewer, target) in a read-only request
+        from .req_memo import memo
+        return memo(("nick", viewer.pk, target.pk), lambda: nick_of(
+            _row("member", pair_key(viewer.pk, target.pk)), target.pk))
     except Exception:
         return ""
 

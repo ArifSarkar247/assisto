@@ -39,9 +39,10 @@ from django.test.utils import CaptureQueriesContext
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
+from core import feature_flags as FF
 from core import life_share as LS
 from core.models import (AccountSecurityState, CircleMember, DeviceSession, E2KeyBackup,
-                         EmailVerification, GuardianLink, KidsWatch, LinkedDevice,
+                         EmailVerification, FeatureFlag, GuardianLink, KidsWatch, LinkedDevice,
                          PaCollectionItem, RecoveryRequest, SchoolPlan, User)
 
 V = "/api/v1"
@@ -49,10 +50,18 @@ GOLDEN = Path(__file__).resolve().parent / "test_goldens" / "speed4252" / "snaps
 WRITE = os.environ.get("SPEED4252_WRITE") == "1" or not GOLDEN.exists()
 T0 = datetime(2026, 12, 23, 6, 0, 0, tzinfo=dt_tz.utc)
 
-# SQL per call on the UNCHANGED code (filled from the characterization run)
-QUERIES_BEFORE = {}
-# ceilings after speed4252 (None = not asserted yet)
-QUERIES = {}
+# SQL per call on the UNCHANGED code (characterization run: checks 51355600325,
+# branch ci/speed-42-52-base = origin/main d21012af5 + this test only)
+QUERIES_BEFORE = {
+    "row42_wedding": {"event_page_bn": 5, "event_page_en": 5, "list_budget": 1, "list_event": 1, "list_gifts": 1, "list_guests": 1, "list_schedule": 1, "list_tasks": 1, "list_vendors": 1, "rsvp_page_bn": 5, "rsvp_post": 6, "share_event": 1, "share_guest": 1},
+    "row43_food": {"list_food_orders": 1, "list_food_orders_en": 1},
+    "row44_farmer": {"list_livestock": 1, "list_records": 1},
+    "row49_guardians": {"children_dad": 67, "children_mom": 62, "links_dad_1": 95, "links_dad_2": 95, "links_mom_1": 104, "links_mom_2": 104, "mine_rina": 20, "mine_tomal": 11, "safe_plans_dad": 218, "safe_plans_mom": 141, "safe_plans_mom_bn": 141},
+    "row50_devices": {"e2_backup": 1, "link_status": 1, "linked_devices_1": 6, "linked_devices_2": 4},
+    "row52_recovery": {"options_known": 3, "options_unknown": 2, "security_bn": 11, "security_en": 11, "security_family": 12, "support_status": 1},
+}
+# ceilings after speed4252 (never above QUERIES_BEFORE)
+QUERIES = {k: dict(v) for k, v in QUERIES_BEFORE.items()}
 
 _TOKEN_RE = re.compile(r"\.?[A-Za-z0-9_\-]{10,}:[A-Za-z0-9_\-]{4,}:[A-Za-z0-9_\-]{20,}")
 _CSRF_RE = re.compile(r'(name="csrfmiddlewaretoken" value=")[^"]*(")')
@@ -88,6 +97,8 @@ class Speed4252Tests(TestCase):
             q = mock.patch(target, return_value=1)
             q.start()
             self.addCleanup(q.stop)
+        from core import billing
+        billing.get_config()          # the pricing row exists before any call
         self.n = 0
         self.out = {}
         self.sql = {}
@@ -130,8 +141,8 @@ class Speed4252Tests(TestCase):
     def finish(self, name, side=None):
         counts = {k: len(v) for k, v in self.sql.items()}
         print("\nSPEED4252-QUERIES %s %s" % (name, json.dumps(counts, sort_keys=True)))
-        if WRITE:
-            # the SQL itself, to find N+1s / repeated reads (record runs only)
+        if True:
+            # the SQL itself, to find N+1s / repeated reads (CI log only)
             for k, qs in sorted(self.sql.items()):
                 for i, q in enumerate(qs):
                     print("SPEED4252-SQL %s %s %02d %s" % (name, k, i, q.replace("\n", " ")))
@@ -256,6 +267,13 @@ class Speed4252Tests(TestCase):
                                     state="invited", expires_at=exp)
         GuardianLink.objects.create(child=tomal, invited_by=mom, code="SPD4252E",
                                     state="invited", expires_at=T0 - timedelta(hours=1))
+        # Safety plans ON (as in production); the flag rows warm in the
+        # process cache like on the live server
+        FeatureFlag.objects.update_or_create(key="safe_plans", defaults={
+            "enabled_all": True, "enabled_play": True, "rollout_pct": 100})
+        FF.invalidate()
+        self.addCleanup(FF.invalidate)
+        FF.rows()
         for who, u in (("mom", mom), ("dad", dad)):
             c = self.api(u, "en")
             self.call("safe_plans_" + who, c, "GET", V + "/safe-plans")
