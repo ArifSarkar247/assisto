@@ -631,6 +631,17 @@ def _cod_state(o):
         return None
 
 
+def _cod_states(orders):
+    """{order.pk: COD state} for a list; {} on any error (then each order
+    falls back to _cod_state, which logs and never breaks the chat)."""
+    from . import bizagent_cod as COD
+    try:
+        return COD.state_many(orders)
+    except Exception:  # noqa: BLE001
+        log.exception("bizsales cod state_many")
+        return {}
+
+
 def _thread(prof, pk):
     return prof.chat_threads.filter(pk=pk).exclude(seller_channel=None).first()
 
@@ -645,12 +656,14 @@ class ThreadDetailView(APIView):
             return _err(req_lang(request), "পাওয়া যায়নি।", "Not found.", status=404)
         GD.mark_read(t)     # biz-v2: the owner opened the chat
         msgs = [_msg_row(m) for m in t.messages.order_by("created_at", "id")]
+        olist = list(t.orders.all())
+        cods = _cod_states(olist)     # speed-23-29: 2 queries for all, not 2 per order
         orders = [{"id": o.id, "status": o.status, "total": str(o.total),
                    "tracking": o.tracking, "courier": o.courier,
                    "courier_live": o.courier_live, "payment_status": o.payment_status,
                    "items": o.items or [], "draft": o.status == "new" and o.via_agent,
-                   "cod": _cod_state(o)}
-                  for o in t.orders.all()]
+                   "cod": cods[o.pk] if o.pk in cods else _cod_state(o)}
+                  for o in olist]
         row = _thread_row(t)
         # biz-v2: when an idle takeover hands the chat back to the agent
         idle = GD.clamp(a.takeover_idle_minutes, 0, GD.IDLE_MAX_MIN, 60)

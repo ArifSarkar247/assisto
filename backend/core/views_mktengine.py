@@ -113,6 +113,12 @@ def _plan_payload(request, biz, plan):
 
 class OverviewView(_Owner):
     def get(self, request):
+        # speed-23-29: READ-ONLY — the pricing row is read once (payfast scope)
+        from . import billing
+        with billing.config_scope():
+            return self._get(request)
+
+    def _get(self, request):
         user, biz, lang = request.user, self.biz, _lang(request)
         answers = S.get_answers(user, biz)
         return Response({

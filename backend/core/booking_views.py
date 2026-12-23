@@ -38,6 +38,19 @@ from .i18n import req_lang, pick, is_play_flavour
 from . import booking_service as S
 from .logic import booking as L
 
+
+def _read_once(fn):
+    """speed-23-29: a READ-ONLY GET reads the pricing row once (booking knobs
+    and the plan check each read it; billing.config_scope, as payfast)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrap(*a, **kw):
+        from . import billing
+        with billing.config_scope():
+            return fn(*a, **kw)
+    return wrap
+
 FLAG = S.FLAG
 
 _ERR = {
@@ -173,24 +186,28 @@ def _sms_available():
 
 # =================================================================== business
 class BizPageView(_Gated):
+    @_read_once
     def get(self, request):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
             return err(lang, "not_found", 404)  # priv-26: not yours = not found
         page = S.page_for(biz)
+        page.business = biz         # speed-23-29: the same row, already read
         d = _page_dict(page, lang)
         d["is_owner"] = bool(owner)
         now = timezone.now()
+        from django.db.models import Count, Q
         from .models import Booking
         day0 = datetime.combine(L.local(now).date(), datetime.min.time(), tzinfo=L.TZ)
         from datetime import timedelta
-        d["counts"] = {
-            "today": Booking.objects.filter(business=biz, start__gte=day0,
-                                            start__lt=day0 + timedelta(days=1)).exclude(status="cancelled").count(),
-            "pending": Booking.objects.filter(business=biz, status="requested", start__gt=now).count(),
-            "upcoming": Booking.objects.filter(business=biz, status__in=L.ACTIVE, start__gt=now).count(),
-        }
+        # speed-23-29: the three counters in ONE query (were three)
+        c = Booking.objects.filter(business=biz).aggregate(
+            today=Count("id", filter=Q(start__gte=day0, start__lt=day0 + timedelta(days=1))
+                        & ~Q(status="cancelled")),
+            pending=Count("id", filter=Q(status="requested", start__gt=now)),
+            upcoming=Count("id", filter=Q(status__in=L.ACTIVE, start__gt=now)))
+        d["counts"] = {"today": c["today"], "pending": c["pending"], "upcoming": c["upcoming"]}
         return Response(d)
 
     def put(self, request):
@@ -370,6 +387,7 @@ class BizStaffView(_Gated):
 
 
 class BizBookingsView(_Gated):
+    @_read_once
     def get(self, request):
         from datetime import timedelta
         from .models import Booking
@@ -379,7 +397,7 @@ class BizBookingsView(_Gated):
             return err(lang, "not_found", 404)  # priv-26: not yours = not found
         now = timezone.now()
         scope = request.query_params.get("scope", "today")
-        qs = Booking.objects.filter(business=biz).select_related("staff", "business")
+        qs = Booking.objects.filter(business=biz).select_related("staff", "business", "thread")
         if scope in ("today", "day"):
             day = _parse_day(request.query_params.get("day"), now) if scope == "day" else L.local(now).date()
             a = datetime.combine(day, datetime.min.time(), tzinfo=L.TZ)
@@ -390,7 +408,9 @@ class BizBookingsView(_Gated):
             qs = qs.filter(start__gte=now, status="requested").order_by("start")
         else:
             qs = qs.filter(start__lt=now).order_by("-start")
-        rows = [S.booking_dict(b, lang, True, now) for b in qs[:200]]
+        rows = list(qs[:200])
+        ctx = S.ListCtx(rows, True)     # speed-23-29: page/contacts/opt-outs once
+        rows = [S.booking_dict(b, lang, True, now, ctx=ctx) for b in rows]
         return Response({"scope": scope, "bookings": rows})
 
     def post(self, request):
@@ -420,6 +440,7 @@ class BizBookingsView(_Gated):
 
 
 class BizBookingView(_Gated):
+    @_read_once
     def get(self, request, pk):
         from .models import Booking
         lang = req_lang(request)
@@ -458,6 +479,7 @@ class BizBookingActionView(_Gated):
 
 
 class BizSlotsView(_Gated):
+    @_read_once
     def get(self, request):
         from .models import Booking, BookingService
         lang = req_lang(request)
@@ -478,6 +500,7 @@ class BizSlotsView(_Gated):
 
 
 class BizBlocksView(_Gated):
+    @_read_once
     def get(self, request):
         from .models import BookingContact
         lang = req_lang(request)
@@ -519,6 +542,7 @@ def _taking(page):
 class PublicPageView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         lang = req_lang(request)
         page, bad = _public_page(request, slug)
@@ -536,6 +560,7 @@ class PublicPageView(APIView):
 class PublicDaysView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         from .models import BookingService
         lang = req_lang(request)
@@ -554,6 +579,7 @@ class PublicDaysView(APIView):
 class PublicSlotsView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         from .models import BookingService
         lang = req_lang(request)
@@ -692,14 +718,16 @@ def _my_bookings(user):
 
 
 class MyBookingsView(_Gated):
+    @_read_once
     def get(self, request):
         lang = req_lang(request)
         now = timezone.now()
         rows = list(_my_bookings(request.user).order_by("-start")[:100])
         up = sorted([b for b in rows if b.start >= now and b.status in L.ACTIVE], key=lambda b: b.start)
         past = [b for b in rows if b not in up]
-        return Response({"upcoming": [S.booking_dict(b, lang, False, now) for b in up],
-                         "past": [S.booking_dict(b, lang, False, now) for b in past[:50]]})
+        ctx = S.ListCtx(up + past[:50], False)   # speed-23-29: pages once
+        return Response({"upcoming": [S.booking_dict(b, lang, False, now, ctx=ctx) for b in up],
+                         "past": [S.booking_dict(b, lang, False, now, ctx=ctx) for b in past[:50]]})
 
 
 class MyBookingActionView(_Gated):
@@ -727,6 +755,7 @@ class MyBookingActionView(_Gated):
 
 class MySlotsView(_Gated):
     """Free times to move one of MY bookings to (same service)."""
+    @_read_once
     def get(self, request, pk):
         lang = req_lang(request)
         b = _my_bookings(request.user).filter(pk=pk).first()
