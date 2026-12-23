@@ -26,5 +26,7 @@ jobs:
         working-directory: backend
         run: |
           export INTEGRATIONS_FERNET_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
-          python manage.py test core crm web --settings=assisto_backend.settings_test --parallel 4 --noinput 2>&1 | tee out.txt
-          grep -n -A60 FLAKYPROBE out.txt | head -400 || true
+          python manage.py test core crm web --settings=assisto_backend.settings_test --parallel 4 --noinput > out.txt 2>&1 || rc=$?
+          tail -5 out.txt
+          grep -n -A80 FLAKYPROBE out.txt | head -600 || true
+          exit ${rc:-0}
