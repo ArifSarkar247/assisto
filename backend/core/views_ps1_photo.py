@@ -28,7 +28,8 @@ from .logic import photo_studio as PS
 
 class PhotoStudioConfigView(APIView):
     def get(self, request):
-        return Response(S.client_config(request.user, req_lang(request), request))
+        with S.read_scope():     # speed-16-37: each answer read once per request
+            return Response(S.client_config(request.user, req_lang(request), request))
 
 
 class PhotoStudioSafetyView(APIView):
