@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import zlib
 from datetime import datetime, timedelta, timezone as dt_tz
 from pathlib import Path
@@ -60,8 +61,16 @@ QUERIES_BEFORE = {
     "row50_devices": {"e2_backup": 1, "link_status": 1, "linked_devices_1": 6, "linked_devices_2": 4},
     "row52_recovery": {"options_known": 3, "options_unknown": 2, "security_bn": 11, "security_en": 11, "security_family": 12, "support_status": 1},
 }
-# ceilings after speed4252 (never above QUERIES_BEFORE)
-QUERIES = {k: dict(v) for k, v in QUERIES_BEFORE.items()}
+# ceilings after speed4252 (measured on the new code, checks 51358661954;
+# a ceiling is never raised — a speed fix only ever lowers it)
+QUERIES = {
+    "row42_wedding": {"event_page_bn": 5, "event_page_en": 5, "list_budget": 1, "list_event": 1, "list_gifts": 1, "list_guests": 1, "list_schedule": 1, "list_tasks": 1, "list_vendors": 1, "rsvp_page_bn": 5, "rsvp_post": 6, "share_event": 1, "share_guest": 1},
+    "row43_food": {"list_food_orders": 1, "list_food_orders_en": 1},
+    "row44_farmer": {"list_livestock": 1, "list_records": 1},
+    "row49_guardians": {"children_dad": 41, "children_mom": 38, "links_dad_1": 58, "links_dad_2": 58, "links_mom_1": 55, "links_mom_2": 55, "mine_rina": 12, "mine_tomal": 9, "safe_plans_dad": 55, "safe_plans_mom": 52, "safe_plans_mom_bn": 52},
+    "row50_devices": {"e2_backup": 1, "link_status": 1, "linked_devices_1": 3, "linked_devices_2": 2},
+    "row52_recovery": {"options_known": 3, "options_unknown": 2, "security_bn": 9, "security_en": 9, "security_family": 9, "support_status": 1},
+}
 
 _TOKEN_RE = re.compile(r"\.?[A-Za-z0-9_\-]{10,}:[A-Za-z0-9_\-]{4,}:[A-Za-z0-9_\-]{20,}")
 _CSRF_RE = re.compile(r'(name="csrfmiddlewaretoken" value=")[^"]*(")')
@@ -102,6 +111,7 @@ class Speed4252Tests(TestCase):
         self.n = 0
         self.out = {}
         self.sql = {}
+        self.ms = {}   # server time per call (in-process, sqlite; log only)
 
     # ------------------------------------------------------------ helpers
     def tick(self, minutes=1):
@@ -126,6 +136,7 @@ class Speed4252Tests(TestCase):
         return PaCollectionItem.objects.create(user=u, collection=collection, data=data)
 
     def call(self, key, client, method, path, data=None, fmt="json"):
+        t0 = time.perf_counter()
         with CaptureQueriesContext(connection) as ctx:
             if method == "GET":
                 r = client.get(path)
@@ -133,20 +144,34 @@ class Speed4252Tests(TestCase):
                 r = client.post(path, data or {})
             else:
                 r = client.post(path, data or {}, format="json")
+        self.ms[key] = round((time.perf_counter() - t0) * 1000, 1)
         body = r.content.decode("utf-8", "replace")
         self.out[key] = {"status": r.status_code, "body": _norm(body)}
         self.sql[key] = [q["sql"][:300] for q in ctx.captured_queries]
         return r
 
+    def bench(self, name, key, client, path, n=7):
+        """Median server time of a steady-state, read-only GET (log only)."""
+        xs = []
+        for _ in range(n):
+            t0 = time.perf_counter()
+            r = client.get(path)
+            xs.append((time.perf_counter() - t0) * 1000)
+            self.assertLess(r.status_code, 500)
+        xs.sort()
+        print("SPEED4252-BENCH %s %s %.1f" % (name, key, xs[n // 2]))
+
     def finish(self, name, side=None):
         counts = {k: len(v) for k, v in self.sql.items()}
         print("\nSPEED4252-QUERIES %s %s" % (name, json.dumps(counts, sort_keys=True)))
+        print("SPEED4252-MS %s %s" % (name, json.dumps(self.ms, sort_keys=True)))
         if True:
             # the SQL itself, to find N+1s / repeated reads (CI log only)
             for k, qs in sorted(self.sql.items()):
                 for i, q in enumerate(qs):
                     print("SPEED4252-SQL %s %s %02d %s" % (name, k, i, q.replace("\n", " ")))
-        snap = {"calls": self.out, "side": side or {}}
+        # side effects compared as JSON (tuples and lists are the same data)
+        snap = {"calls": self.out, "side": json.loads(json.dumps(side or {}))}
         if WRITE:
             raw = base64.b64encode(zlib.compress(json.dumps(
                 snap, sort_keys=True, ensure_ascii=False).encode("utf-8"), 9)).decode()
@@ -200,6 +225,7 @@ class Speed4252Tests(TestCase):
                   {"answer": "yes", "plus_ones": "2"}, fmt="form")
         self.call("event_page_bn", web, "GET", "/p/%s" % etok)
         self.call("event_page_en", web, "GET", "/p/%s?lang=en" % etok)
+        self.bench("row42_wedding", "list_guests", c, V + "/wedding/guests/")
         g3 = PaCollectionItem.objects.get(pk=guests[3].id)
         self.finish("row42_wedding", side={"guest3": g3.data})
 
@@ -212,6 +238,7 @@ class Speed4252Tests(TestCase):
                       what="Biriyani %d" % i, amount=25000 + i * 1000)
         self.call("list_food_orders", self.api(u), "GET", V + "/food/orders/")
         self.call("list_food_orders_en", self.api(u, "en"), "GET", V + "/food/orders/")
+        self.bench("row43_food", "list_food_orders", self.api(u), V + "/food/orders/")
         self.finish("row43_food")
 
     # ------------------------------------------------------- row 44: farmer mode
@@ -226,6 +253,7 @@ class Speed4252Tests(TestCase):
         c = self.api(u)
         self.call("list_records", c, "GET", V + "/farmer/records/")
         self.call("list_livestock", c, "GET", V + "/farmer/livestock/")
+        self.bench("row44_farmer", "list_records", c, V + "/farmer/records/")
         self.finish("row44_farmer")
 
     # ------------------------------------------ row 49: safety plans + guardians
@@ -283,6 +311,12 @@ class Speed4252Tests(TestCase):
         self.call("safe_plans_mom_bn", self.api(mom), "GET", V + "/safe-plans")
         self.call("mine_rina", self.api(rina, "en"), "GET", V + "/guardians/mine")
         self.call("mine_tomal", self.api(tomal), "GET", V + "/guardians/mine")
+        for who, u in (("mom", mom), ("dad", dad)):
+            c = self.api(u, "en")
+            self.bench("row49_guardians", "safe_plans_" + who, c, V + "/safe-plans")
+            self.bench("row49_guardians", "links_" + who, c, V + "/guardians/links")
+            self.bench("row49_guardians", "children_" + who, c, V + "/guardians/children")
+        self.bench("row49_guardians", "mine_rina", self.api(rina, "en"), V + "/guardians/mine")
         side = {"links": list(GuardianLink.objects.order_by("code").values_list("code", "state"))}
         self.finish("row49_guardians", side=side)
 
@@ -323,6 +357,7 @@ class Speed4252Tests(TestCase):
             r.force_authenticate(u)
             r.credentials(HTTP_ACCEPT_LANGUAGE="bn", HTTP_X_DEVICE_ID="phone-main-0001")
             self.call("linked_devices_" + k, r, "GET", V + "/messenger/linked-devices")
+        self.bench("row50_devices", "linked_devices", r, V + "/messenger/linked-devices")
         self.call("link_status", c, "GET", V + "/e2/link/status")
         self.call("e2_backup", c, "GET", V + "/e2/backup")
         side = {"linked": list(LinkedDevice.objects.filter(user=u).order_by("device_id")
@@ -369,4 +404,5 @@ class Speed4252Tests(TestCase):
                   {"phone": "01999999999"})
         self.call("support_status", anon, "POST", V + "/auth/recovery/support/status",
                   {"ref": "SPDREF2", "secret": "s3cret-ref2"})
+        self.bench("row52_recovery", "security_bn", self.api(u, "bn", auth=sessions[0]), V + "/account/security")
         self.finish("row52_recovery")
