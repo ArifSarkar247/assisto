@@ -109,6 +109,13 @@ class _VaultLockViewState extends State<VaultLockView> {
     final ok = await ChatLockAuth.biometric(t.vaultBioReason);
     if (!mounted) return;
     if (ok == true) {
+      // rel-39: the owner proved it is them — the wrong-PIN run ends here
+      try {
+        await widget.lock.resetFails();
+      } catch (_) {
+        // best-effort: the fingerprint already proved the owner; a stale
+        // wrong-PIN count only means one more short wait, never a lock-in
+      }
       // p3docs: the fingerprint also opens the end-to-end document key.
       await _e2e(() => VaultE2E.instance.unlockWithBio());
       if (!mounted) return;
@@ -132,7 +139,13 @@ class _VaultLockViewState extends State<VaultLockView> {
         return;
       }
       setState(() => _busy = true);
-      final ok = await widget.lock.setPin(pin);
+      // rel-39: a failing phone store / isolate never leaves an endless spinner
+      bool ok;
+      try {
+        ok = await widget.lock.setPin(pin);
+      } catch (_) {
+        ok = false;
+      }
       // p3docs: a new PIN re-wraps the document key (when it is open).
       if (ok) await _e2e(() => VaultE2E.instance.rewrapPin(pin));
       if (!mounted) return;
@@ -150,7 +163,19 @@ class _VaultLockViewState extends State<VaultLockView> {
       return;
     }
     setState(() => _busy = true);
-    final r = await widget.lock.check(pin);
+    PinCheck r;
+    try {
+      r = await widget.lock.check(pin);
+    } catch (_) {
+      // rel-39: the store / isolate failed — say so and let them try again
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = t.vaultWrongPin;
+        });
+      }
+      return;
+    }
     if (r == PinCheck.wrong || r == PinCheck.lockedOut) {
       // lostsim: the owner's consented intruder photo (off by default;
       // the notice below says so while it is on). Fire-and-forget.

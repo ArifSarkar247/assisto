@@ -156,6 +156,16 @@ BOARD = {
     "rl3_guide_offline_own_language_copy": [40],
     "rl4_student_offline_delete_honest_then_deleted": [40],
     "rl5_start_stores_hung_keystore_crash_log_device": [55],
+    # rel-33-36-39: reliability of rows 33 / 36 / 39 (e2e.yml group=start+relrows)
+    "r33_1_remit_bn_digits_edit_foreign_dhaka": [33],
+    "r33_2_bill_paid_once_past_month_spend": [33],
+    "r33_3_offline_honest_no_loss": [33],
+    "r36_1_task_edit_done_repeat_spawns_bn": [36],
+    "r36_2_offline_edit_not_lost_or_faked": [36],
+    "r36_3_estimator_bn_digits_save_once_planner": [36],
+    "r39_1_relock_after_background_bn": [39],
+    "r39_2_wrong_pin_lockout_survives_reopen_bn": [39],
+    "r39_3_offline_add_honest_saved_once_offline_copy_bn200": [39],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -293,6 +303,12 @@ def expected():
         # rel-40-46-55: rows 40 / 46 / 55 reliability (e2e.yml group=start+bloodguide)
         files = ["app/integration_test/flows/rel_40_46_55_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(rl\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "relrows" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # rel-33-36-39: reliability of rows 33 / 36 / 39 (e2e.yml group=start+relrows)
+        files = ["app/integration_test/flows/rel33_proof_flow.dart",
+                 "app/integration_test/flows/rel36_proof_flow.dart",
+                 "app/integration_test/flows/rel39_vault_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(r(?:33|36|39)_[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

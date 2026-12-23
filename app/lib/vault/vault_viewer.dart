@@ -2,16 +2,18 @@
 // plaintext temp file for another app to read), pinch-zoom, screenshots
 // blocked (FLAG_SECURE) while open. Non-image files get an honest line and an
 // explicit "open with another app" (which does write a temporary copy).
-import 'dart:io';
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../photo_studio/ps_engines.dart' show ChannelSecureScreen, SecureScreen;
+import '../screens/vault_screen.dart' show VaultScreen;
 import '../theme.dart' show AType, Gap;
+import 'vault_share_sheet.dart' show sniffMime;
+import 'vault_temp.dart';
 
 class VaultViewer extends StatefulWidget {
   final Uint8List bytes;
@@ -36,17 +38,28 @@ class _VaultViewerState extends State<VaultViewer> {
     widget.secure.enable();
   }
 
+  // rel-39: the "open with" copy is deleted when the viewer closes (and any
+  // left-over by the vault's sweep) — never a plaintext file kept around
+  final List<String> _temps = [];
+
   @override
   void dispose() {
     widget.secure.disable();
+    for (final p in _temps) {
+      unawaited(VaultTemp.discard(p));
+    }
     super.dispose();
   }
 
   Future<void> _openExternally() async {
-    final dir = await getTemporaryDirectory();
-    final f = File('${dir.path}/vault_view_${DateTime.now().millisecondsSinceEpoch}');
-    await f.writeAsBytes(widget.bytes, flush: true);
-    await OpenFilex.open(f.path);
+    try {
+      // the real type's extension, so another app can open it
+      final f = await VaultTemp.write('vault_view', widget.bytes, sniffMime(widget.bytes));
+      _temps.add(f.path);
+      await VaultScreen.handoff(() => OpenFilex.open(f.path));
+    } catch (_) {
+      // best-effort: the document stays open in this viewer
+    }
   }
 
   @override
