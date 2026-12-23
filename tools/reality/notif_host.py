@@ -68,7 +68,10 @@ def records(pkg=PKG):
 def sms_default():
     """The default SMS app (API 33 has no `cmd role get-role-holders`)."""
     v = sh("settings get secure sms_default_application").strip()
-    return "" if v in ("", "null") or " " in v else v
+    if v and v != "null" and " " not in v:
+        return v
+    m = re.search(r"android\.app\.role\.SMS.{0,400}?holders=([A-Za-z0-9_.]+)", sh("dumpsys role", timeout=20), re.S)
+    return m.group(1) if m else ""
 
 
 def created_ms(block):

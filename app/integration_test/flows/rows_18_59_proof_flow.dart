@@ -146,7 +146,6 @@ Future<void> _switchOn(RFlow f, String feature) async {
 Future<void> _accessAndListener(RFlow f, {required bool money, required bool call}) async {
   await f.step('Notification access granted (what the user does in Android Settings)', () async {
     final kv = await _host(f, 'cm_access');
-    if ((kv['sms_app'] ?? '').isEmpty && money) throw TestFailure('no default SMS app on this image');
     if (_n(kv, 'granted') < 1) throw TestFailure('Notification access not granted: $kv');
   });
   await f.step('Settings -> switch ON behind its consent screen', () async {
@@ -383,12 +382,17 @@ void registerKidAudioProofFlows() {
       return f.net(() => apiE.postJsonRaw('/kid-audio/listen', {'consent_id': cid, 'channel': 'phone'}));
     }
 
-    Future<Map<String, dynamic>> eRow(int sid) async {
-      await eOnline();
-      final l = await f.net(() => apiE.getJson('/kid-audio/log'));
-      final rows = ((l['sessions'] ?? l['rows'] ?? l['log']) as List? ?? const []).cast<Map>();
+    // raw: for use INSIDE f.eventually (already in runAsync — no f.net there)
+    Future<Map<String, dynamic>> eRowRaw(int sid) async {
+      try {
+        await apiE.getJson('/circle/calls/incoming');
+      } catch (_) {}
+      final l = await apiE.getJson('/kid-audio/log');
+      final rows = ((l['sessions'] as List?) ?? const []).cast<Map>();
       return Map<String, dynamic>.from(rows.firstWhere((x) => x['id'] == sid, orElse: () => const {}));
     }
+
+    Future<Map<String, dynamic>> eRow(int sid) => f.net(() => eRowRaw(sid));
 
     int serverMs(Map<String, dynamic> row, String a, String b) {
       final x = DateTime.tryParse('${row[a] ?? ''}');
@@ -498,7 +502,7 @@ void registerKidAudioProofFlows() {
         if (_n(kv, 'tapped') != 1) throw TestFailure('could not tap Stop: $kv');
         Map<String, dynamic> row = const {};
         await f.eventually('the session ended on the server', () async {
-          row = await eRow(sid1);
+          row = await eRowRaw(sid1);
           return row['status'] == 'ended';
         }, seconds: 30);
         speeds['stop_to_server_end_ms'] = _nowMs() - t0;

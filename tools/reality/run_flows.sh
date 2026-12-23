@@ -395,8 +395,11 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
     cm_access)
       SMSAPP=$(timeout 10 adb shell settings get secure sms_default_application 2>/dev/null | tr -d '\r')
       [ "$SMSAPP" = null ] && SMSAPP=""
-      echo "sms_app=$SMSAPP"
-      [ -n "$SMSAPP" ] && timeout 10 adb shell pm grant "$SMSAPP" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+      # API 33 keeps the SMS role out of that setting: the role dump names it
+      [ -z "$SMSAPP" ] && SMSAPP=$(timeout 20 adb shell dumpsys role 2>/dev/null | tr -d '\r' | grep -A3 'android.app.role.SMS' | grep -m1 -oE 'holders=[A-Za-z0-9_.]+' | cut -d= -f2)
+      for p in "$SMSAPP" com.google.android.apps.messaging com.android.messaging; do
+        [ -n "$p" ] && timeout 10 adb shell pm grant "$p" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+      done
       timeout 10 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
       g=0
       for i in $(seq 1 10); do
@@ -406,6 +409,7 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
         [ "$g" -ge 1 ] && break
         sleep 2
       done
+      echo "sms_app=$SMSAPP"
       echo "dialer=$(timeout 10 adb shell telecom get-default-dialer 2>/dev/null | tr -d '\r')"
       echo "granted=$g" ;;
     cm_live)
