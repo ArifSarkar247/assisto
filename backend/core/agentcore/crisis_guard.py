@@ -564,4 +564,28 @@ def alert_family(user, token, now=None):
         return None
     eid, _cat = got
     from .. import family_alerts as FA
-    return FA.alert(user, "crisis_support", "crisis:" + eid, payload=dict(FAMILY_TEXTS), now=now)
+    key = "crisis:" + eid
+    # priv-16: the alert contacts OTHER people and is never rate limited
+    # (urgent). Each crisis turn mints its own token, so before, repeating a
+    # crisis message + "Yes, tell them" sent the family a new "wants to talk
+    # right now" push every time. Within FAMILY_REPEAT_WINDOW the family has
+    # just been told: the same event again (idempotent -> "duplicate"), the
+    # user still sees "N family members have been told".
+    try:
+        from datetime import timedelta
+        from django.utils import timezone
+        from ..models import FamilyAlertDelivery
+        t = now or timezone.now()
+        prefix = "crisis_support:%s:" % user.pk
+        last = (FamilyAlertDelivery.objects
+                .filter(sender=user, kind="crisis_support",
+                        created_at__gte=t - timedelta(seconds=FAMILY_REPEAT_WINDOW_S))
+                .order_by("-id").first())
+        if last is not None and last.event_key.startswith(prefix):
+            key = last.event_key[len(prefix):]
+    except Exception:  # noqa: BLE001 — never blocks the alert itself
+        pass
+    return FA.alert(user, "crisis_support", key, payload=dict(FAMILY_TEXTS), now=now)
+
+
+FAMILY_REPEAT_WINDOW_S = 30 * 60
