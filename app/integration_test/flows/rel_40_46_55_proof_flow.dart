@@ -360,9 +360,12 @@ void registerRel404655Flows() {
     final title = 'অধ্যায় ৩ পড়া rl$_tag';
     final made = await f.net(() => api.createItem('student/goals', {'title': title, 'done': false}));
     final gid = made['id'] as int;
+    // the row's own delete button, by its tooltip (what a screen reader reads)
     Finder del() => find.descendant(
         of: find.ancestor(of: _sees(title), matching: find.byType(ListTile)).first,
-        matching: find.byIcon(Icons.delete_outline_rounded));
+        matching: find.byTooltip(MaterialLocalizations.of(
+                f.tester.element(find.byType(StudentCornerScreen)))
+            .deleteButtonTooltip));
     Future<void> confirm() async {
       await f.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)),
           settleSeconds: 3);
