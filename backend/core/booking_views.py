@@ -193,18 +193,21 @@ class BizPageView(_Gated):
         if biz is None:
             return err(lang, "not_found", 404)  # priv-26: not yours = not found
         page = S.page_for(biz)
+        page.business = biz         # speed-23-29: the same row, already read
         d = _page_dict(page, lang)
         d["is_owner"] = bool(owner)
         now = timezone.now()
+        from django.db.models import Count, Q
         from .models import Booking
         day0 = datetime.combine(L.local(now).date(), datetime.min.time(), tzinfo=L.TZ)
         from datetime import timedelta
-        d["counts"] = {
-            "today": Booking.objects.filter(business=biz, start__gte=day0,
-                                            start__lt=day0 + timedelta(days=1)).exclude(status="cancelled").count(),
-            "pending": Booking.objects.filter(business=biz, status="requested", start__gt=now).count(),
-            "upcoming": Booking.objects.filter(business=biz, status__in=L.ACTIVE, start__gt=now).count(),
-        }
+        # speed-23-29: the three counters in ONE query (were three)
+        c = Booking.objects.filter(business=biz).aggregate(
+            today=Count("id", filter=Q(start__gte=day0, start__lt=day0 + timedelta(days=1))
+                        & ~Q(status="cancelled")),
+            pending=Count("id", filter=Q(status="requested", start__gt=now)),
+            upcoming=Count("id", filter=Q(status__in=L.ACTIVE, start__gt=now)))
+        d["counts"] = {"today": c["today"], "pending": c["pending"], "upcoming": c["upcoming"]}
         return Response(d)
 
     def put(self, request):

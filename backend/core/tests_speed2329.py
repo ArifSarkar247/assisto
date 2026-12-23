@@ -75,7 +75,41 @@ QUERIES_BEFORE = {
     "prochar_weekly": 23,
 }
 # ceilings after speed-23-29 (the count may only go down)
-QUERIES = {}
+QUERIES = {
+    "booking_biz": 8,
+    "booking_biz_past": 5,
+    "booking_biz_slots": 5,
+    "booking_biz_today_en": 5,
+    "booking_biz_upcoming": 5,
+    "booking_mine": 3,
+    "booking_public": 4,
+    "booking_public_days": 5,
+    "booking_public_days_staff": 5,
+    "booking_public_slots": 5,
+    "career_search_cold": 3,
+    "career_status": 4,
+    "cod_order": 5,
+    "cod_order_new": 5,
+    "cod_thread": 15,
+    "interview_role": 0,
+    "interview_roles": 0,
+    "market_deals_buyer": 2,
+    "market_deals_seller": 2,
+    "market_group": 4,
+    "market_group_joiner": 4,
+    "market_need_buyer": 9,
+    "market_need_joiner": 9,
+    "market_need_seller": 9,
+    "market_overview_buyer": 5,
+    "market_overview_seller_en": 4,
+    "market_sell": 8,
+    "prochar_mkt": 7,
+    "prochar_mkt_en": 7,
+    "prochar_weekly": 18,
+}
+# the only steady-state GET that writes: the owner opening a chat = read mark
+STEADY_WRITES = {"cod_thread": 1}
+
 
 def _gold():
     try:
@@ -165,6 +199,8 @@ class _Snap(TestCase):
         self.assertIn(r2.status_code, (200,), "%s %s" % (name, r2.content[:300]))
         if name in QUERIES:
             self.assertLessEqual(n, QUERIES[name], name)
+        # a steady-state GET writes nothing (opening a chat marks it read)
+        self.assertLessEqual(writes, STEADY_WRITES.get(name, 0), name)
         return r2
 
 
@@ -513,6 +549,8 @@ class CareerSpeedTests(_Snap):
         ms = (time.perf_counter() - t) * 1000
         print("\nSPEED2329-WALL career_search_cold_4src %s" % json.dumps({"ms": round(ms, 1)}))
         self.assertEqual(r.status_code, 200)
+        # one after another = 4 x 250 ms >= 1000 ms (1013 ms before speed-23-29)
+        self.assertLess(ms, 900)
 
     def test_interview_roles(self):
         self.snap("interview_roles", self.client_for(self.u), "/api/v1/career/interview/roles?lang=bn")

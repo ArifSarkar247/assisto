@@ -362,8 +362,10 @@ def unit_for(bid, pool_qty):
     return int(bid.unit_price)
 
 
-def pool_state(need, bid):
-    q = total_qty(need)
+def pool_state(need, bid, pool_qty=None):
+    """`pool_qty` = total_qty(need) when the caller already has it
+    (speed-23-29: the offer ranking read it once per offer)."""
+    q = total_qty(need) if pool_qty is None else pool_qty
     return {"pool_qty": q, "bulk_min_qty": bid.bulk_min_qty or 0,
             "bulk_price": bid.bulk_price, "unlocked": bool(bid.bulk_price and
                                                            q >= (bid.bulk_min_qty or 0)),
@@ -874,7 +876,7 @@ def ranked_for(need, lang):
         # e2e-23-24 (MONEY): rank + show the unit price the deal will REALLY
         # use for this pool (the bulk tier once the group reaches it), and
         # how many more units unlock it — accept_bid charges unit_for().
-        ps = pool_state(need, b)
+        ps = pool_state(need, b, pool)
         data.append({
             "id": b.pk, "unit_price": unit_for(b, pool), "single_price": b.unit_price,
             "bulk_price": b.bulk_price, "bulk_min_qty": b.bulk_min_qty or 0,
@@ -965,11 +967,15 @@ def leave_need(user, need_id):
 
 
 # ---------------------------------------------------------------- seller feed / bids
-def seller_feed(user, lang, now=None):
+_NO_ROW = object()
+
+
+def seller_feed(user, lang, now=None, srow=_NO_ROW):
     """Open needs in the approved seller's categories (nearest first), each
-    with ONLY this seller's own bid (sealed)."""
+    with ONLY this seller's own bid (sealed). `srow` = seller_row(user) when
+    the caller already read it."""
     now = now or timezone.now()
-    s = seller_row(user)
+    s = seller_row(user) if srow is _NO_ROW else srow
     if s is None or s.status != "approved":
         return []
     blocked = _blocked_ids(user)

@@ -197,7 +197,7 @@ class SellView(_Base):
             s = MK.seller_row(request.user)
             return Response({"seller": MK.seller_payload(s, self.lang),
                              "has_business": MK.biz_of(request.user) is not None,
-                             "needs": MK.seller_feed(request.user, self.lang)})
+                             "needs": MK.seller_feed(request.user, self.lang, srow=s)})
         return self.handle(request, go)
 
 
