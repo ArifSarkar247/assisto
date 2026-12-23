@@ -582,6 +582,9 @@ class SupportViewSet(viewsets.ModelViewSet):
 
 # ---------- document vault (feature 6) ----------
 
+VAULT_MAX_FILE_BYTES = 25 * 1024 * 1024  # rel-39: one vault document file
+
+
 class DocumentViewSet(viewsets.ModelViewSet):
     serializer_class = DocumentSerializer
     http_method_names = ["get", "post", "patch", "delete"]
@@ -595,9 +598,28 @@ class DocumentViewSet(viewsets.ModelViewSet):
         # nothing. (Metadata-only PATCHes go through update(), never gated.)
         from . import billing
         up = request.FILES.get("file")
-        if up is not None and billing.storage_state(request.user)["full"]:
-            return storage_full_response(request.user)
+        if up is not None:
+            # rel-39: ONE file can never blow past the plan (the "full" check
+            # alone let a 2 GB upload in while 1 byte was left), and a vault
+            # document has a sane per-file ceiling (photos / scans / PDFs).
+            size = int(getattr(up, "size", 0) or 0)
+            st = billing.storage_state(request.user)
+            if size > VAULT_MAX_FILE_BYTES:
+                return Response({"error": "file_too_large", "max_bytes": VAULT_MAX_FILE_BYTES},
+                                status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+            if st["full"] or (st["quota_bytes"] > 0 and st["used"] + size > st["quota_bytes"]):
+                return storage_full_response(request.user)
         return super().create(request, *args, **kwargs)
+
+    def update(self, request, *args, **kwargs):
+        # rel-39: the file is fixed at creation. A PATCH carrying a file used
+        # to replace it with NO storage gate, no storage accounting and the old
+        # file orphaned on disk — refused; details / expiry / alerts still edit.
+        if request.FILES.get("file") is not None or "file" in request.data:
+            return Response({"error": "file_create_only",
+                             "detail": "Add the document again to change its file."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        return super().update(request, *args, **kwargs)
 
     def perform_create(self, serializer):
         from . import billing

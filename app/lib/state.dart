@@ -25,6 +25,9 @@ import 'family_sos/sos_numbers_sync.dart'; // sos-numbers
 import 'crypto/e2e.dart';
 import 'crypto/key_service.dart';
 import 'crypto/identity_vault.dart';
+import 'vault/vault_e2e.dart' show VaultE2E;
+import 'vault/vault_offline.dart' show VaultOffline;
+import 'vault/vault_temp.dart' show VaultTemp;
 import 'halaladz/managed_switch.dart'; // hzteam
 import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
@@ -691,6 +694,13 @@ class AppState extends ChangeNotifier {
     await _step('logout.aireply', AiReplyNotifService.signOut()); // ai-reply-notif
     // e2e-19-54 (privacy): "Hey Assisto" never keeps the mic on after sign-out
     await _step('logout.wake', VaWake.signOut());
+    // rel-39: the vault's document key leaves memory, this account's offline
+    // copies (titles, numbers, files) never show to the next account on this
+    // phone, and no plaintext share/view copy is left in the cache
+    VaultE2E.instance.lock();
+    await _step('logout.vault', VaultOffline.instance.removeAll());
+    VaultOffline.instance.resetCache();
+    await _step('logout.vault_tmp', VaultTemp.sweep());
     await _step('logout.db', db.clearAll());
     await _step('logout.local', Settings.removePrefixed(kAccountLocalPrefixes));
     for (final r in _repos) {

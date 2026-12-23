@@ -7,8 +7,8 @@ import '../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import '../api.dart' show ApiException;
 import '../state.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/permission_reason.dart';
@@ -28,10 +28,28 @@ import '../vault/vault_lock_view.dart';
 import '../vault/vault_offline.dart';
 import '../vault/vault_recovery_screen.dart';
 import '../vault/vault_security_screen.dart';
+import '../vault/vault_temp.dart';
 import '../vault/vault_viewer.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
 import 'package:assisto/widgets/app_sheet.dart';
 import '../theme.dart' show AType, Brand, Gap, Radii; // qa1
+
+/// rel-39: whole calendar days from [now]'s day to the expiry day (the same
+/// count as the server's expiry push: 23 Dec 15:00 -> 26 Dec = 3, the expiry
+/// day itself = 0, yesterday = -1). A plain `difference().inDays` from "now"
+/// said 2 in the afternoon and "expires in 0 days" a day early.
+int vaultDaysLeft(DateTime expiry, DateTime now) =>
+    DateTime.utc(expiry.year, expiry.month, expiry.day)
+        .difference(DateTime.utc(now.year, now.month, now.day))
+        .inDays;
+
+/// rel-39: why adding a document failed, in the user's words (no internet /
+/// storage full / our server / could not save) — never the raw exception.
+String vaultUploadFailText(AppLocalizations t, Object e) {
+  if (failKindOf(e) == FailKind.network) return t.vaultNeedInternet;
+  if (e is ApiException && e.status == 413) return t.storageFullBody;
+  return honestFailText(t, e, otherwise: t.saveFailed);
+}
 
 class VaultScreen extends StatefulWidget {
   /// Preview/screenshot: skip the PIN gate and load straight to the list.
@@ -51,13 +69,29 @@ class VaultScreen extends StatefulWidget {
       this.backend,
       this.otpBackend,
       this.secure = const ChannelSecureScreen()});
+  static int _handoffs = 0;
+
+  /// rel-39: a camera / gallery / share / open-with hand-off started from the
+  /// vault — the trip to the other app does not re-lock the vault.
+  static Future<T> handoff<T>(Future<T> Function() run) async {
+    _handoffs++;
+    try {
+      return await run();
+    } finally {
+      _handoffs--;
+    }
+  }
+
+  /// rel-39: the re-lock timer's clock (tests move it).
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
   @override
   State<VaultScreen> createState() => _VaultScreenState();
 }
 
 enum _Gate { checking, setPin, enterPin, open }
 
-class _VaultScreenState extends State<VaultScreen> {
+class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
   late final VaultLock _lock = widget.lock ?? VaultLock();
   late final VaultOffline _offline = widget.offline ?? VaultOffline.instance;
   VaultBackend? _backendCache;
@@ -84,10 +118,41 @@ class _VaultScreenState extends State<VaultScreen> {
   bool _hasRecoveryCode = true;
   bool _nudgeDismissed = false;
 
+  // rel-39: the open vault locks again after the app sat in the background
+  // (someone else picks up the phone later) — the same PIN screen as on entry,
+  // and the end-to-end document key leaves memory. A camera / gallery / share
+  // hand-off started from inside the vault does not count as leaving it.
+  static const relockAfter = Duration(seconds: 60);
+  DateTime? _backgroundAt;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (widget.previewUnlocked) return;
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      if (VaultScreen._handoffs == 0) _backgroundAt ??= VaultScreen.clock();
+    } else if (state == AppLifecycleState.resumed) {
+      final at = _backgroundAt;
+      _backgroundAt = null;
+      if (at == null || _gateState != _Gate.open) return;
+      if (VaultScreen.clock().difference(at) < relockAfter) return;
+      VaultE2E.instance.lock();
+      if (!mounted) return;
+      // a document sheet / viewer opened above the list closes with it
+      final me = ModalRoute.of(context);
+      if (me != null) Navigator.of(context).popUntil((r) => r == me);
+      setState(() {
+        _gateState = _Gate.enterPin;
+        _gateNotice = null;
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.secure.enable(); // vault100: no screenshots / recents preview
+    unawaited(VaultTemp.sweep()); // rel-39: no plaintext copy outlives its share
     if (widget.previewUnlocked) {
       _gateState = _Gate.open;
       _load();
@@ -98,6 +163,7 @@ class _VaultScreenState extends State<VaultScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.secure.disable();
     VaultE2E.instance.lock(); // p3docs: the document key leaves memory with the vault
     super.dispose();
@@ -259,7 +325,8 @@ class _VaultScreenState extends State<VaultScreen> {
         return null;
       }
     }
-    final x = await ImagePicker().pickImage(source: src, imageQuality: 70);
+    final x = await VaultScreen.handoff(
+        () => ImagePicker().pickImage(source: src, imageQuality: 70));
     return x?.path;
   }
 
@@ -268,10 +335,8 @@ class _VaultScreenState extends State<VaultScreen> {
     final raw = await context.read<AppState>().api.getBytes('/documents/$id/file');
     final bytes = await _plainBytes(doc, raw); // p3docs: decrypt a sealed one
     if (bytes == null) return null;
-    final dir = await getTemporaryDirectory();
-    final f = File('${dir.path}/vault_$id.jpg');
-    await f.writeAsBytes(bytes);
-    return f;
+    // rel-39: a short-lived copy in the vault's temp folder, deleted after the share
+    return VaultTemp.write('vault_share_$id', bytes, sniffMime(bytes));
   }
 
   void _snack(String text) {
@@ -571,11 +636,11 @@ class _VaultScreenState extends State<VaultScreen> {
               title: title.text.trim(), docType: type,
               expiryDate: expiryStr, details: cleaned, note: noteStr);
         }
+        await VaultTemp.discardPicked(filePath); // rel-39: the picked photo's cache copy goes
         await _load();
       } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
-        }
+        // rel-39: an honest line, never a raw "ApiException: ... (413)"
+        if (mounted) _snack(vaultUploadFailText(AppLocalizations.of(context), e));
       }
     }
   }
@@ -803,11 +868,15 @@ class _VaultScreenState extends State<VaultScreen> {
       if (doc['file_url'] != null) {
         final f = await _downloadFile(doc);
         if (f != null) {
-          await Share.shareXFiles([XFile(f.path)], text: buf.toString());
+          try {
+            await VaultScreen.handoff(() => Share.shareXFiles([XFile(f.path)], text: buf.toString()));
+          } finally {
+            await VaultTemp.discard(f.path); // rel-39: no plaintext left behind
+          }
           return;
         }
       }
-      await Share.share(buf.toString());
+      await VaultScreen.handoff(() => Share.share(buf.toString()));
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(t.vaultShareFailed)));
     }
@@ -877,7 +946,7 @@ class _VaultScreenState extends State<VaultScreen> {
     if (iso == null) return null;
     final d = DateTime.tryParse(iso);
     if (d == null) return null;
-    final days = d.difference(DateTime.now()).inDays;
+    final days = vaultDaysLeft(d, DateTime.now());
     Color c;
     String t;
     final daysStr = fmtInt(context, days);
@@ -931,10 +1000,15 @@ class _VaultScreenState extends State<VaultScreen> {
             Wrap(spacing: Gap.sm, children: [
               FilledButton(
                   onPressed: () async {
-                    final code = await _lock.newRecoveryCode();
-                    if (code == null || !mounted) return;
-                    await syncE2ERecoveryCode(_e2eBackend, code); // p3docs
+                    // rel-39: with the end-to-end key open, only a code the
+                    // server holds a wrap for is shown (else the old one stays)
+                    final unlocked = VaultE2E.instance.unlocked;
+                    final code = await makeVaultRecoveryCode(_lock, _e2eBackend);
                     if (!mounted) return;
+                    if (code == null) {
+                      _snack(unlocked ? t.vaultNeedInternet : t.vaultPinSaveFailed);
+                      return;
+                    }
                     await showVaultRecoveryCode(context, code);
                     _hasRecoveryCode = await _lock.hasRecoveryCode();
                     if (mounted) setState(() {});
