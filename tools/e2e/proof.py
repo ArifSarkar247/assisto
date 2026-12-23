@@ -151,6 +151,12 @@ BOARD = {
     "cm1_money_notif_review_save": [18], "cm2_callnote_sim_call": [18],
     "kau1_child_emergency_audio": [59],
     # rel-33-36-39: reliability of rows 33 / 36 / 39 (e2e.yml group=start+relrows)
+    "r33_1_remit_bn_digits_edit_foreign_dhaka": [33],
+    "r33_2_bill_paid_once_past_month_spend": [33],
+    "r33_3_offline_honest_no_loss": [33],
+    "r36_1_task_edit_done_repeat_spawns_bn": [36],
+    "r36_2_offline_edit_not_lost_or_faked": [36],
+    "r36_3_estimator_bn_digits_save_once_planner": [36],
     "r39_1_relock_after_background_bn": [39],
     "r39_2_wrong_pin_lockout_survives_reopen_bn": [39],
     "r39_3_offline_add_honest_saved_once_offline_copy_bn200": [39],

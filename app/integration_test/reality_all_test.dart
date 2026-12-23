@@ -21,6 +21,9 @@ import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/biz_assist_proof_flow.dart'; // bizasst (P2 #8)
 import 'flows/crm_auto_proof_flow.dart'; // rows-15-17 (row 15)
 import 'flows/ps_secretary_proof_flow.dart'; // rows-15-17 (row 17)
+import 'flows/rel33_proof_flow.dart'; // rel-33-36-39 (row 33)
+import 'flows/rel36_proof_flow.dart'; // rel-33-36-39 (row 36)
+import 'flows/rel39_vault_proof_flow.dart'; // rel-33-36-39 (row 39)
 import 'flows/crm100_flow.dart'; // crm100
 import 'flows/circle_chat_flow.dart'; // circle-chat
 import 'flows/circle_real_call_flow.dart';
@@ -240,6 +243,14 @@ void main() {
   if (only.split(',').contains('crmsec')) {
     registerCrmAutoProofFlows();
     registerPsSecretaryProofFlows();
+  }
+  // rel-33-36-39: reliability of rows 33 (Budget & Remittance / Probashi),
+  // 36 (tasks / estimator / planner), 39 (Document vault) -> opt-in
+  // (e2e.yml start+relrows, seed_rel_rows)
+  if (only.split(',').contains('relrows')) {
+    registerRel33ProofFlows();
+    registerRel36ProofFlows();
+    registerRel39VaultProofFlows();
   }
   // e2e-47-32: learning certificate (row 32) -> opt-in (e2e.yml start+learncert)
   if (only.split(',').contains('learncert')) registerLearnCertProofFlows();
