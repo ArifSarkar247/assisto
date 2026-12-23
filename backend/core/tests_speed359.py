@@ -42,8 +42,15 @@ GOLDEN = Path(__file__).resolve().parent / "test_goldens" / "speed359" / "snapsh
 WRITE = os.environ.get("SPEED359_WRITE") == "1" or not GOLDEN.exists()
 T0 = datetime(2026, 12, 23, 6, 0, 0, tzinfo=dt_tz.utc)
 
-# SQL per call on the UNCHANGED code (filled from the characterization run)
-QUERIES_BEFORE = {}
+# SQL per call on the UNCHANGED code (characterization run: checks 51440709948,
+# branch ci/speed-3-59-base = origin/main aa47e5736 + this test only)
+QUERIES_BEFORE = {
+    "row03_calls": {"calls_log": 3, "calls_log_en": 3, "cancel": 23, "incoming_before": 6, "incoming_callee": 6, "place_video": 6, "place_voice": 31, "place_voice_again": 14, "rtc_turn": 0, "status_callee": 3, "status_caller": 2},
+    "row19_wake": {"voice_config_bn": 0, "voice_config_en": 0},
+    "row29_interview": {"feedback_bn": 0, "feedback_en": 0, "role_bank": 0, "roles_bn": 0, "sessions": 1, "sessions_en": 1},
+    "row47_bubble": {"group": 8, "group_peer": 8, "me": 1, "me_en": 1, "members_1": 24, "members_2": 24},
+    "row59_kids": {"chips_aunt": 3, "chips_mom": 9, "config_aunt": 2, "config_mom": 2, "ka_config_mom": 11, "ka_config_rina": 3, "ka_config_tomal": 3, "ka_log_mom": 13, "ka_log_mom_en": 13, "ka_log_rina": 13, "ka_log_tomal": 1, "plans_aunt": 10, "plans_mom": 8, "voice_aunt": 3, "voice_mom": 2, "voice_mom_w2": 2, "watches_aunt": 5, "watches_mom": 11},
+}
 # ceilings (a ceiling is never raised — a speed fix only ever lowers it)
 QUERIES = {}
 
