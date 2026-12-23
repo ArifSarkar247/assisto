@@ -127,17 +127,25 @@ void registerSpeedproof2Flows() {
     // the backup itself: export -> key derivation -> seal -> result card
     await f.backToHome();
     await p.pushTimed('backup_open', const EncryptedBackupScreen(), ready: find.text(f.t.bkCreateBtn));
+    // run 51352229036: enterText left the fields empty on the device (as
+    // in s02), so the passphrase goes straight into the two controllers and
+    // the button's own onPressed runs (= a tap on it)
     final fields = find.byType(TextField);
-    await f.tester.enterText(fields.at(0), 'perf-pass-4252');
-    await f.tester.enterText(fields.at(1), 'perf-pass-4252');
+    for (final i in const [0, 1]) {
+      f.tester.widget<TextField>(fields.at(i)).controller?.text = 'perf-pass-4252';
+    }
     FocusManager.instance.primaryFocus?.unfocus();
     await f.pumpFor(const Duration(milliseconds: 600));
-    final btn = find.text(f.t.bkCreateBtn);
-    await f.tester.ensureVisible(btn);
+    final btn = find.ancestor(
+        of: find.text(f.t.bkCreateBtn),
+        matching: find.byWidgetPredicate((w) => w is ButtonStyleButton));
+    await f.tester.ensureVisible(btn.first);
     await f.pumpFor(const Duration(milliseconds: 300));
+    final press = f.tester.widget<ButtonStyleButton>(btn.first).onPressed;
+    if (press == null) p.notes.add('backup_create: the button is disabled');
     final httpFrom = f.h.recorder.hits.length;
     final sw = Stopwatch()..start();
-    await f.tester.tap(btn, warnIfMissed: false);
+    press?.call();
     var last = 0;
     var stall = 0;
     int? done;
@@ -162,6 +170,10 @@ void registerSpeedproof2Flows() {
       ],
     };
     p.out['backup_ui_stall_ms'] = stall;
+    if (done == null) {
+      p.notes.add('backup_create: no result in 60 s; '
+          '${find.byType(TextField).evaluate().length} fields on screen');
+    }
     await _pop(f);
   }, timeout: const Duration(minutes: 8));
 

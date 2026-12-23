@@ -61,13 +61,13 @@ QUERIES_BEFORE = {
     "row50_devices": {"e2_backup": 1, "link_status": 1, "linked_devices_1": 6, "linked_devices_2": 4},
     "row52_recovery": {"options_known": 3, "options_unknown": 2, "security_bn": 11, "security_en": 11, "security_family": 12, "support_status": 1},
 }
-# ceilings after speed4252 (measured on the new code, checks 51358661954;
+# ceilings after speed4252 (measured on the new code, checks 51361021122;
 # a ceiling is never raised — a speed fix only ever lowers it)
 QUERIES = {
     "row42_wedding": {"event_page_bn": 5, "event_page_en": 5, "list_budget": 1, "list_event": 1, "list_gifts": 1, "list_guests": 1, "list_schedule": 1, "list_tasks": 1, "list_vendors": 1, "rsvp_page_bn": 5, "rsvp_post": 6, "share_event": 1, "share_guest": 1},
     "row43_food": {"list_food_orders": 1, "list_food_orders_en": 1},
     "row44_farmer": {"list_livestock": 1, "list_records": 1},
-    "row49_guardians": {"children_dad": 41, "children_mom": 38, "links_dad_1": 58, "links_dad_2": 58, "links_mom_1": 55, "links_mom_2": 55, "mine_rina": 12, "mine_tomal": 9, "safe_plans_dad": 55, "safe_plans_mom": 52, "safe_plans_mom_bn": 52},
+    "row49_guardians": {"children_dad": 39, "children_mom": 36, "links_dad_1": 56, "links_dad_2": 56, "links_mom_1": 53, "links_mom_2": 53, "mine_rina": 12, "mine_tomal": 9, "safe_plans_dad": 53, "safe_plans_mom": 50, "safe_plans_mom_bn": 50},
     "row50_devices": {"e2_backup": 1, "link_status": 1, "linked_devices_1": 3, "linked_devices_2": 2},
     "row52_recovery": {"options_known": 3, "options_unknown": 2, "security_bn": 9, "security_en": 9, "security_family": 9, "support_status": 1},
 }
