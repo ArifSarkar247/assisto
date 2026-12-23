@@ -40,8 +40,35 @@ GOLDEN = Path(__file__).resolve().parent / "test_goldens" / "speed1637" / "snaps
 T0 = datetime(2026, 12, 22, 4, 0, 0, tzinfo=dt_tz.utc)      # 10:00 Dhaka
 
 # steady-state (second GET) SQL count per endpoint, before speed-16-37
-# (the unchanged code) — filled from the CI log of commit 1
-QUERIES_BEFORE = {}
+# (the unchanged code; CI run 51370010409)
+QUERIES_BEFORE = {
+    "ac_approvals": 7,
+    "ac_approvals_en": 7,
+    "ac_biz_brief": 31,
+    "ac_brief_evening_en": 26,
+    "ac_brief_morning": 22,
+    "ac_memory": 4,
+    "ac_nudges": 2,
+    "ac_run_detail": 10,
+    "ac_runs": 64,
+    "ac_runs_en": 64,
+    "ac_tools": 3,
+    "cv_config": 21,
+    "food_goal": 1,
+    "food_log": 1,
+    "food_table": 9,
+    "food_table_en": 9,
+    "money_accounts": 1,
+    "money_txns": 1,
+    "money_txns_month": 1,
+    "photo_config_free": 124,
+    "photo_config_premium_en": 55,
+    "photo_job": 3,
+    "ps_today": 5,
+    "ps_today_en_utc": 5,
+    "unseen": 0,
+    "unseen_en": 0,
+}
 # ceilings after speed-16-37 (the count may only go down)
 QUERIES = {}
 # steady-state GETs that write (none expected)
