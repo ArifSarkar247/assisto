@@ -41,8 +41,39 @@ GOLDEN = Path(__file__).resolve().parent / "test_goldens" / "speed2329" / "snaps
 T0 = datetime(2026, 12, 22, 4, 0, 0, tzinfo=dt_tz.utc)      # 10:00 Dhaka
 
 # steady-state (second GET) SQL count per endpoint, before speed-23-29
-# (the unchanged code) — filled from the CI log of commit 1
-QUERIES_BEFORE = {}
+# (the unchanged code; CI run 51351947081)
+QUERIES_BEFORE = {
+    "booking_biz": 15,
+    "booking_biz_past": 39,
+    "booking_biz_slots": 5,
+    "booking_biz_today_en": 12,
+    "booking_biz_upcoming": 62,
+    "booking_mine": 10,
+    "booking_public": 4,
+    "booking_public_days": 31,
+    "booking_public_days_staff": 31,
+    "booking_public_slots": 5,
+    "career_search_cold": 3,
+    "career_status": 4,
+    "cod_order": 5,
+    "cod_order_new": 5,
+    "cod_thread": 22,
+    "interview_role": 0,
+    "interview_roles": 0,
+    "market_deals_buyer": 9,
+    "market_deals_seller": 9,
+    "market_group": 21,
+    "market_group_joiner": 33,
+    "market_need_buyer": 11,
+    "market_need_joiner": 13,
+    "market_need_seller": 11,
+    "market_overview_buyer": 27,
+    "market_overview_seller_en": 4,
+    "market_sell": 50,
+    "prochar_mkt": 7,
+    "prochar_mkt_en": 7,
+    "prochar_weekly": 23,
+}
 # ceilings after speed-23-29 (the count may only go down)
 QUERIES = {}
 
@@ -466,7 +497,7 @@ class CareerSpeedTests(_Snap):
         # every GET starts with an empty cache = the sources are really read
         r = self.snap("career_search_cold", self.client_for(self.u),
                       "/api/v1/career/jobs/search?q=officer&loc=dhaka", before=cache.clear)
-        self.assertEqual(len(r.json()["sources"]), 4)
+        self.assertEqual(len(r.json()["sources"]), 5)   # + Careerjet "not_connected"
 
     def test_job_search_cold_wall_time(self):
         """4 readable sources x 0.25 s each: read one after another this is
