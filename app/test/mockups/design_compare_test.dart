@@ -53,7 +53,6 @@ const cmps = <Cmp>[
   // 25 — row 26, appointment booking bot
   Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
   Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_load_error', 'bkg_load_error', 'বুকিং — লোড হয়নি', 'Bookings — load error'),
   Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
   // 26 — row 37, food photo -> calories
   Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),

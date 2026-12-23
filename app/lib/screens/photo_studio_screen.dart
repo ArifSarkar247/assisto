@@ -804,59 +804,98 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
   Widget _hero(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
     // design2: the DS soft hero (light: white -> #F2F7FF; dark: card -> page)
+    // design-14-37: the title next to the brand mark (was stacked), what
+    // you can make in a soft box, and the buttons in a clear order — one
+    // full-width "choose a photo", then camera / many photos side by side.
+    final outlined = OutlinedButton.styleFrom(
+        // a11y1: primary on the tinted hero was 4.45:1.
+        foregroundColor: scheme.ds.primaryInk,
+        minimumSize: const Size(48, 48));
+    final camera = OutlinedButton.icon(
+      style: outlined,
+      onPressed: () => _c.pick(camera: true),
+      icon: const Icon(Icons.photo_camera_rounded),
+      label: Text(t.psPickCamera, textAlign: TextAlign.center),
+    );
+    final batch = _c.enhance.ready
+        ? OutlinedButton.icon(
+            key: const Key('psPickBatch'),
+            style: outlined,
+            onPressed: _c.busy ? null : _c.pickBatch,
+            icon: const Icon(Icons.burst_mode_rounded),
+            label: Text(t.d1psBatchButton, textAlign: TextAlign.center),
+          )
+        : null;
+    final narrow = MediaQuery.textScalerOf(context).scale(10) > 14;
     return DsHeroCard(
-      padding: const EdgeInsets.all(Gap.xl),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 52,
-          height: 52,
-          decoration: const BoxDecoration(
-              gradient: Brand.gradient, shape: BoxShape.circle),
-          child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 26),
-        ),
-        const SizedBox(height: Gap.md),
-        Text(t.psTagline,
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800, height: 1.25)),
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: const BoxDecoration(
+                gradient: Brand.gradient, shape: BoxShape.circle),
+            child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 24),
+          ),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Text(t.psTagline,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800, height: 1.3)),
+          ),
+        ]),
         const SizedBox(height: Gap.sm),
         Text(_c.config.providerReady ? t.psEmptyBody : t.psEmptyBodyNoPrompt,
             style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
-        const SizedBox(height: Gap.sm),
+        const SizedBox(height: Gap.md),
         // photobar: say what people can make here (they did not know)
-        Text(t.psbHeroCan,
-            key: const Key('psbHeroCan'),
-            style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
-        const SizedBox(height: Gap.lg),
-        Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-          FilledButton.icon(
-            key: const Key('psPickGallery'),
-            onPressed: () => _c.pick(camera: false),
-            icon: const Icon(Icons.photo_library_rounded),
-            label: Text(t.psPickGallery),
+        Container(
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: scheme.ds.primarySoft,
+            borderRadius: BorderRadius.circular(DsRadius.card),
           ),
-          OutlinedButton.icon(
-            // a11y1: primary on the tinted hero was 4.45:1.
-            style: OutlinedButton.styleFrom(foregroundColor: scheme.ds.primaryInk),
-            onPressed: () => _c.pick(camera: true),
-            icon: const Icon(Icons.photo_camera_rounded),
-            label: Text(t.psPickCamera),
-          ),
-          if (_c.enhance.ready)
-            OutlinedButton.icon(
-              key: const Key('psPickBatch'),
-              // a11y: primary on the tinted hero was 4.45:1 (as the camera button)
-              style: OutlinedButton.styleFrom(foregroundColor: scheme.ds.primaryInk),
-              onPressed: _c.busy ? null : _c.pickBatch,
-              icon: const Icon(Icons.burst_mode_rounded),
-              label: Text(t.d1psBatchButton),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.badge_outlined, size: 20, color: scheme.ds.primaryInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(t.psbHeroCan,
+                  key: const Key('psbHeroCan'),
+                  style: AType.bodyMedium.copyWith(color: scheme.ds.text, height: 1.4)),
             ),
-        ]),
+          ]),
+        ),
+        const SizedBox(height: Gap.lg),
+        FilledButton.icon(
+          key: const Key('psPickGallery'),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+          onPressed: () => _c.pick(camera: false),
+          icon: const Icon(Icons.photo_library_rounded),
+          label: Text(t.psPickGallery),
+        ),
+        const SizedBox(height: Gap.sm),
+        if (batch == null)
+          camera
+        else if (narrow) ...[
+          camera,
+          const SizedBox(height: Gap.sm),
+          batch,
+        ] else
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: camera),
+            const SizedBox(width: Gap.sm),
+            Expanded(child: batch),
+          ]),
         if (!_c.free) ...[
           const SizedBox(height: Gap.md),
-          _pill(Icons.workspace_premium_rounded, t.psPremiumClean,
-              AssistoTokens.of(context).success),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _pill(Icons.workspace_premium_rounded, t.psPremiumClean,
+                AssistoTokens.of(context).success),
+          ),
         ],
       ]),
     );
@@ -864,7 +903,7 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
 
   Widget _pill(IconData icon, String text, Color color) => Container(
         padding:
-            const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+            const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs + 2),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(Radii.pill),
@@ -993,12 +1032,11 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
               label: Text(t.psChangePhoto),
             ),
           ]),
-      if (_c.free) ...[
-        const SizedBox(height: Gap.xs),
-        _infoLine(Icons.lock_outline_rounded, t.psPreviewNote),
-        if (_c.secureActive)
-          _infoLine(Icons.no_photography_rounded, t.psSecureOn),
-      ],
+      // design-14-37: the two free-preview notes as one short line, so the
+      // main action (Enhance) moves up into view
+      if (_c.free)
+        _infoLine(Icons.lock_outline_rounded,
+            _c.secureActive ? '${t.psPreviewNote} ${t.psSecureOn}' : t.psPreviewNote),
     ]);
   }
 

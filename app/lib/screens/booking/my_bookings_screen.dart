@@ -324,6 +324,77 @@ class _BookWithBusinessScreenState extends State<BookWithBusinessScreen> {
         ),
       ];
 
+  Widget _bizCard(Map<String, dynamic> p) {
+    final ds = Theme.of(context).colorScheme.ds;
+    final title = (p['title'] ?? '').toString();
+    final about = (p['about'] ?? '').toString();
+    final address = (p['address'] ?? '').toString();
+    return DsCard(
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        DsAvatar(name: title, size: 52),
+        const SizedBox(width: Gap.md),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(color: ds.text, fontWeight: FontWeight.w800)),
+            if (about.isNotEmpty) Text(about, style: AType.bodyMedium.copyWith(color: ds.muted)),
+            if (address.isNotEmpty) ...[
+              const SizedBox(height: Gap.xs),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.place_outlined, size: 16, color: ds.muted),
+                const SizedBox(width: Gap.xs),
+                Expanded(child: Text(address, style: AType.bodySmall.copyWith(color: ds.muted))),
+              ]),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  Widget _serviceCard(AppLocalizations t, String lang, Map<String, dynamic> s) {
+    final ds = Theme.of(context).colorScheme.ds;
+    final sel = _svc == s['id'];
+    final price = s['price_bdt'] ?? 0;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: Semantics(
+        selected: sel,
+        button: true,
+        child: DsSurface(
+          flat: !sel,
+          padding: const EdgeInsets.all(Gap.md),
+          color: sel ? ds.primarySoft : null,
+          borderColor: sel ? ds.primaryInk : ds.border,
+          onTap: () => setState(() {
+            _svc = s['id'] as int;
+            _start = null;
+          }),
+          child: Row(children: [
+            Icon(sel ? Icons.check_circle_rounded : Icons.radio_button_off_rounded,
+                color: sel ? ds.primaryInk : ds.muted),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(s['name'].toString(),
+                    style: AType.bodyLarge.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
+                Text(t.bkgMinutes(bkDigits(lang, s['duration_min'] ?? 0)),
+                    style: AType.bodyMedium.copyWith(color: ds.muted)),
+              ]),
+            ),
+            if (price != 0)
+              Text(t.bkgPriceShort(bkDigits(lang, price)),
+                  style: AType.titleMedium.copyWith(color: ds.text, fontWeight: FontWeight.w800)),
+          ]),
+        ),
+      ),
+    );
+  }
+
   List<Widget> _form(AppLocalizations t) {
     final lang = bkLang(context);
     final p = _page;
@@ -346,29 +417,25 @@ class _BookWithBusinessScreenState extends State<BookWithBusinessScreen> {
           child: Text(t.bkgOpenLink),
         ),
       ] else ...[
-        Text((p['title'] ?? '').toString(), style: Theme.of(context).textTheme.titleLarge),
-        if ((p['about'] ?? '').toString().isNotEmpty) Text(p['about'].toString()),
-        if ((p['address'] ?? '').toString().isNotEmpty)
-          Text(p['address'].toString(), style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: Gap.md),
+        // design-14-37: the business as one card (name, what it is, where),
+        // then the services as big tappable cards with duration and price
+        _bizCard(p),
+        const SizedBox(height: Gap.lg),
         if (p['taking_bookings'] != true)
           Text(t.bkgNotTaking)
         else ...[
-          Text(t.bkgService, style: Theme.of(context).textTheme.titleSmall),
-          for (final s in svcs)
-            ListTile(
-              minVerticalPadding: Gap.md,
-              selected: _svc == s['id'],
-              leading: Icon(_svc == s['id'] ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded),
-              title: Text(s['name'].toString()),
-              subtitle: Text([
-                t.bkgMinutes(bkDigits(lang, s['duration_min'] ?? 0)),
-                if ((s['price_bdt'] ?? 0) != 0) t.bkgPriceShort(bkDigits(lang, s['price_bdt'])),
-              ].join(' · ')),
-              onTap: () => setState(() {
-                _svc = s['id'] as int;
-                _start = null;
-              }),
+          Row(children: [
+            const DsStepNumber(1),
+            const SizedBox(width: Gap.sm),
+            Expanded(child: Text(t.bkgService, style: Theme.of(context).textTheme.titleSmall)),
+          ]),
+          const SizedBox(height: Gap.sm),
+          for (final s in svcs) _serviceCard(t, lang, s),
+          if (_svc == null && svcs.length > 1)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xs),
+              child: Text(t.dzBkPickServiceHint,
+                  style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
             ),
           if (_svc != null) ...[
             const SizedBox(height: Gap.md),

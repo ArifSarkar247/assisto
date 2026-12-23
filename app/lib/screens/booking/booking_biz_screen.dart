@@ -154,8 +154,10 @@ class _BookingBizScreenState extends State<BookingBizScreen> {
     if (_err != null) return bkErrorView(context, _err!, _load);
     if (!setUp) {
       return ListView(padding: const EdgeInsets.only(bottom: Gap.xxl), children: [
-        BookingGuideCard(onClose: null),
+        // design-14-37: what this is + the one button first, the 30-second
+        // guide under it (the button was below three long steps)
         _Welcome(owner: _page['is_owner'] == true, onStart: _setup),
+        BookingGuideCard(onClose: null),
       ]);
     }
     final header = _Header(page: _page, ready: _ready, onSetup: _setup, onReload: _load);
@@ -180,21 +182,40 @@ class _Welcome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final ds = DsTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, 0),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.bkgWelcomeTitle, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: Gap.xs + 2),
-        Text(owner ? t.bkgWelcomeBody : t.bkgWelcomeStaff),
-        const SizedBox(height: Gap.lg),
-        if (owner)
-          FilledButton.icon(
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(t.bkgStartSetup),
-            onPressed: onStart,
-          ),
-      ]),
+      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xs),
+      child: DsHeroCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: const BoxDecoration(gradient: Brand.gradient, shape: BoxShape.circle),
+              child: const Icon(Icons.event_available_rounded, color: Colors.white, size: 26),
+            ),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Text(t.bkgWelcomeTitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(color: ds.text, fontWeight: FontWeight.w800)),
+            ),
+          ]),
+          const SizedBox(height: Gap.sm),
+          Text(owner ? t.bkgWelcomeBody : t.bkgWelcomeStaff,
+              style: AType.bodyMedium.copyWith(color: ds.muted, height: 1.4)),
+          const SizedBox(height: Gap.lg),
+          if (owner)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: Text(t.bkgStartSetup),
+              onPressed: onStart,
+            ),
+        ]),
+      ),
     );
   }
 }
@@ -248,16 +269,39 @@ class _Header extends StatelessWidget {
                 label: Text(t.biGetBusinessHere, textAlign: TextAlign.center),
               ),
             ),
-          const SizedBox(height: Gap.sm),
-          Wrap(spacing: Gap.lg, runSpacing: Gap.xs, children: [
-            Text(t.bkgCountToday(bkDigits(lang, counts['today'] ?? 0))),
-            Text(t.bkgCountPending(bkDigits(lang, counts['pending'] ?? 0))),
-            Text(t.bkgCountUpcoming(bkDigits(lang, counts['upcoming'] ?? 0))),
+          const SizedBox(height: Gap.md),
+          // design-14-37: the three numbers as pills; "waiting for you"
+          // stands out while something needs the owner's yes
+          Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+            _count(context, Icons.today_rounded, t.bkgCountToday(bkDigits(lang, counts['today'] ?? 0))),
+            _count(context, Icons.hourglass_top_rounded,
+                t.bkgCountPending(bkDigits(lang, counts['pending'] ?? 0)),
+                hot: ((counts['pending'] ?? 0) as num) > 0),
+            _count(context, Icons.event_rounded, t.bkgCountUpcoming(bkDigits(lang, counts['upcoming'] ?? 0))),
           ]),
           if (url.isNotEmpty) ...[
+            const SizedBox(height: Gap.md),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.ds.cardAlt,
+                borderRadius: BorderRadius.circular(DsRadius.card),
+              ),
+              child: Row(children: [
+                Icon(Icons.link_rounded, size: 18, color: Theme.of(context).colorScheme.ds.muted),
+                const SizedBox(width: Gap.sm),
+                Expanded(child: SelectableText(url, style: Theme.of(context).textTheme.bodySmall)),
+              ]),
+            ),
             const SizedBox(height: Gap.sm),
-            SelectableText(url, style: Theme.of(context).textTheme.bodySmall),
-            Wrap(spacing: Gap.sm, children: [
+            Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
+              FilledButton.tonalIcon(
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                icon: const Icon(Icons.share_rounded),
+                label: Text(t.bkgShareLink),
+                onPressed: () => Share.share(t.bkgShareText(url)),
+              ),
               TextButton.icon(
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                 icon: const Icon(Icons.copy_rounded),
@@ -269,17 +313,29 @@ class _Header extends StatelessWidget {
                   }
                 },
               ),
-              TextButton.icon(
-                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                icon: const Icon(Icons.share_rounded),
-                label: Text(t.bkgShareLink),
-                onPressed: () => Share.share(t.bkgShareText(url)),
-              ),
             ]),
           ],
         ]),
       ));
   }
+}
+
+Widget _count(BuildContext context, IconData icon, String text, {bool hot = false}) {
+  final ds = Theme.of(context).colorScheme.ds;
+  final tk = AssistoTokens.of(context);
+  final bg = hot ? tk.warningContainer : ds.cardAlt;
+  final ink = hot ? tk.onWarningContainer : ds.text;
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs + 2),
+    decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Radii.pill)),
+    child: Row(mainAxisSize: MainAxisSize.min, children: [
+      Icon(icon, size: 16, color: ink),
+      const SizedBox(width: Gap.xs),
+      Flexible(
+          child: Text(text,
+              style: AType.bodyMedium.copyWith(color: ink, fontWeight: hot ? FontWeight.w700 : FontWeight.w500))),
+    ]),
+  );
 }
 
 class _BookingList extends StatefulWidget {
