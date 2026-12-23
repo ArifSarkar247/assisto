@@ -37,7 +37,10 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final b = await context.read<AppState>().api.getJson('/ps/today');
+      // rows-15-17: the brief is judged on THIS phone's clock (meeting times
+      // are saved as the phone's wall time; a phone abroad is not on Dhaka time)
+      final off = DateTime.now().timeZoneOffset.inMinutes;
+      final b = await context.read<AppState>().api.getJson('/ps/today?tz_offset_min=$off');
       if (!mounted) return;
       setState(() => _brief = b);
     } catch (_) {

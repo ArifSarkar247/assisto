@@ -19,6 +19,8 @@ import 'flows/cctv_alert_flow.dart'; // flag-cctv-e2e
 import 'flows/phonecam_fgs_flow.dart'; // guardbox-play
 import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/biz_assist_proof_flow.dart'; // bizasst (P2 #8)
+import 'flows/crm_auto_proof_flow.dart'; // rows-15-17 (row 15)
+import 'flows/ps_secretary_proof_flow.dart'; // rows-15-17 (row 17)
 import 'flows/crm100_flow.dart'; // crm100
 import 'flows/circle_chat_flow.dart'; // circle-chat
 import 'flows/circle_real_call_flow.dart';
@@ -232,6 +234,12 @@ void main() {
   // bizasst (P2 #8): business assistant — AI sales replies, COD, booking bot
   // (rows 14/15/25/26) -> opt-in (e2e.yml start+bizasst)
   if (only.split(',').contains('bizasst')) registerBizAssistProofFlows();
+  // rows-15-17: CRM + CRM automation (row 15) + Personal secretary (row 17)
+  // -> opt-in (e2e.yml start+crmsec)
+  if (only.split(',').contains('crmsec')) {
+    registerCrmAutoProofFlows();
+    registerPsSecretaryProofFlows();
+  }
   // e2e-47-32: learning certificate (row 32) -> opt-in (e2e.yml start+learncert)
   if (only.split(',').contains('learncert')) registerLearnCertProofFlows();
   // e2e-51-38: Owner Admin all pages (row 51) + home Today feed (row 38) -> opt-in

@@ -96,6 +96,15 @@ BOARD = {
     # bizasst (P2 #8): business assistant (e2e.yml group=start+bizasst)
     "ba1_invented_offer_held_owner_rejects_bn": [14], "ba2_double_approve_sent_and_billed_once": [14],
     "ba3_cod_photo_draft_takes_stock_once_bn": [25, 15], "ba4_booking_race_one_seat_dhaka_bn": [26],
+    # rows-15-17: CRM + CRM automation (row 15) + Personal secretary (row 17)
+    # (e2e.yml group=start+crmsec)
+    "cr1_crm_four_tabs_more_every_tool_bn": [15],
+    "cr2_winback_own_words_honest_reach_stop_bn": [15],
+    "cr3_daily_chase_one_tap_tagada_bn": [15],
+    "cr4_stop_link_booking_reminder_skipped_owner_told_bn": [15, 26],
+    "sec1_meetings_clash_next_phone_clock_bn": [17],
+    "sec2_followup_circle_overdue_remind_done_bn": [17],
+    "sec3_reminder_offline_retry_bn200": [17],
     # e2e-23-24: marketing engine + Assisto Market (e2e.yml group=start+mktmarket)
     "mk1_questionnaire_plan_real_prices_bn": [23], "mk2_polish_guard_refund_once": [23],
     "mk3_share_schedule_stats_bn": [23], "mk4_followup_optout_charged_once": [23],
@@ -228,6 +237,11 @@ def expected():
         # bizasst (P2 #8): business assistant (e2e.yml group=start+bizasst)
         files = ["app/integration_test/flows/biz_assist_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(ba\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "crmsec" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # rows-15-17: CRM automation + Personal secretary (e2e.yml group=start+crmsec)
+        files = ["app/integration_test/flows/crm_auto_proof_flow.dart",
+                 "app/integration_test/flows/ps_secretary_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'((?:cr|sec)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "mktmarket" in os.environ.get("REALITY_ONLY", "").split("+"):
         # e2e-23-24: marketing engine + Assisto Market (e2e.yml group=start+mktmarket)
         files = ["app/integration_test/flows/mkt_market_proof_flow.dart"]
