@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../ads/ad_placements.dart' show AdExit, AdExitPlacement;
 import '../ads/ad_banner_slot.dart' show AdBannerSlot;
 import '../l10n/app_localizations.dart';
@@ -10,6 +9,8 @@ import '../theme.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/app_sheet.dart' show withNavBarInset; // lifebar
 import '../widgets/guide_data.dart';
+import '../widgets/guide_cache.dart'; // rel-40
+import '../widgets/safe_open.dart'; // rel-40
 import '../widgets/guide_service_card.dart';
 import '../widgets/guide_need_sheet.dart';
 import '../ds/ds.dart';
@@ -37,7 +38,6 @@ class GuideScreen extends StatefulWidget {
 }
 
 class _GuideScreenState extends State<GuideScreen> {
-  static const _cacheKey = 'guide_cache_v21';
   static const _bookmarkKey = 'guide_bookmarks';
   static const _docsKey = 'guide_docs_v1'; // p3guides: ticked documents
 
@@ -108,44 +108,29 @@ class _GuideScreenState extends State<GuideScreen> {
       _error = false;
       _needNet = false;
     });
-    try {
-      final json = await context.read<AppState>().api.guides();
-      final data = GuideData.fromJson(json);
-      _data = data;
-      _fromCache = false;
-      // persist for offline use
-      await Settings.setString(_cacheKey, jsonEncode(data.toJson()));
-    } catch (_) {
-      // Offline-first: fall back to the last good cache, then the bundled
-      // sample. Only a true error if neither exists.
-      final cached = await _readCache();
-      if (cached != null && !cached.isEmpty) {
-        _data = cached;
-        _fromCache = true;
-      } else if (mounted &&
-          Localizations.localeOf(context).languageCode == 'bn') {
-        // lifebar: the bundled fallback is English-only — a Bangla user gets
-        // an honest "needs internet once" state instead of English guides.
-        _data = null;
-        _error = true;
-        _needNet = true;
-      } else {
-        _data = kGuideFallback;
-        _fromCache = true;
-        if (kGuideFallback.isEmpty) _error = true;
-      }
+    final app = context.read<AppState>();
+    final api = app.api;
+    // rel-40: fresh when the server answers WITH guides; an empty answer never
+    // replaces the good copy, and the copy is kept per language — the one the
+    // server answers in (the app's Accept-Language)
+    final lang = api.lang ?? app.locale?.languageCode ?? 'bn';
+    final r = await loadGuide(api.guides, lang);
+    if (r.data != null) {
+      _data = r.data;
+      _fromCache = r.fromCache;
+    } else if (mounted &&
+        Localizations.localeOf(context).languageCode == 'bn') {
+      // lifebar: the bundled fallback is English-only — a Bangla user gets
+      // an honest "needs internet once" state instead of English guides.
+      _data = null;
+      _error = true;
+      _needNet = true;
+    } else {
+      _data = kGuideFallback;
+      _fromCache = true;
+      if (kGuideFallback.isEmpty) _error = true;
     }
     if (mounted) setState(() => _loading = false);
-  }
-
-  Future<GuideData?> _readCache() async {
-    final raw = await Settings.getString(_cacheKey);
-    if (raw == null || raw.isEmpty) return null;
-    try {
-      return GuideData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
-      return null;
-    }
   }
 
   Future<void> _toggleBookmark(String key) async {
@@ -160,10 +145,9 @@ class _GuideScreenState extends State<GuideScreen> {
 
   Future<void> _open(String url) async {
     if (url.isEmpty) return;
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else if (mounted) {
+    // rel-40: a bad link or a phone with no browser never throws (it said
+    // nothing before) — the honest "could not open" message instead
+    if (!await openExternalSafely(url) && mounted) {
       final tr = AppLocalizations.of(context);
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(tr.guideCouldNotOpen)));

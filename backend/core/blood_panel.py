@@ -314,8 +314,6 @@ def search_full(user, params, lang="bn", at=None):
     """-> (rows, counts, error)."""
     from .models import BloodDonor
     at = at or now()
-    if _searches_today(user, at) >= BR.MAX_SEARCH_DAY:
-        return None, None, "rate_limited"
     group = BR.normalise_group(params.get("group"))
     radius = BR.clean_radius(params.get("radius"))
     la, ln = MR.coarse(params.get("lat")), MR.coarse(params.get("lng"))
@@ -328,6 +326,16 @@ def search_full(user, params, lang="bn", at=None):
     viewer = BR.area_of(la, ln, code if MR.district(code) else "")
     if viewer is None:
         return None, None, "area_required"
+    # rel-46 (reliability): the daily cap counts DISTINCT searches. The hub
+    # re-runs the same search after every reload (back from a request, "I
+    # gave blood", a toggle), so a donor or a family in an emergency used to
+    # burn the 60/day cap on repeats and then saw "too many searches". The
+    # same search again within SEARCH_REPEAT_MIN is free (no new log row).
+    compat = params.get("compatible") in ("1", "true", True)
+    skey = search_key(group, compat, radius, viewer)
+    repeat = _repeat_search(user, skey, at)
+    if not repeat and _searches_today(user, at) >= BR.MAX_SEARCH_DAY:
+        return None, None, "rate_limited"
     groups = ([group] if params.get("compatible") not in ("1", "true", True) or not group
               else BR.donor_groups_for(group)) if group else list(BR.BLOOD_GROUPS)
     # owner final 2 Nov: NEVER hide a donor — paused + waiting donors are
@@ -351,7 +359,8 @@ def search_full(user, params, lang="bn", at=None):
         out.append((sort_key(card, km), card))
     out.sort(key=lambda r: r[0])
     cards = [r[1] for r in out]
-    log_event("search", None, user, group=group, radius=radius, n=len(cards))
+    if not repeat:
+        log_event("search", None, user, group=group, radius=radius, n=len(cards), key=skey)
     shown = cards[:BR.MAX_LIST]
     # gap B7: "helped N people" on the cards actually shown (bounded list)
     # speed (row 46): ONE query for every card (was one query per card)
@@ -360,6 +369,21 @@ def search_full(user, params, lang="bn", at=None):
     for c in shown:
         c["helped"] = helped.get(users.get(c["id"]), 0)
     return shown, list_counts(cards), None
+
+
+SEARCH_REPEAT_MIN = 10
+
+
+def search_key(group, compatible, radius, viewer):
+    """One search's identity (group, compatible, radius, coarse area)."""
+    la, ln, fz = viewer
+    return "%s|%d|%s|%.2f,%.2f,%s" % (group or "*", 1 if compatible else 0, radius, la, ln, fz)
+
+
+def _repeat_search(user, key, at):
+    from .models import BloodEvent
+    return BloodEvent.objects.filter(actor=user, kind="search", meta__key=key,
+                                     at__gte=at - timedelta(minutes=SEARCH_REPEAT_MIN)).exists()
 
 
 def _near_q(viewer, radius_km):
@@ -470,19 +494,39 @@ def create_request(user, body, at=None):
         return None, "area_required", []
     if la is not None and not code:
         code = MR.nearest_district(la, ln)
-    day = BloodRequest.objects.filter(requester=user, created_at__gte=at - timedelta(hours=24))
-    if day.count() >= BR.MAX_REQ_DAY:
-        return None, "too_many_requests", []
-    if BloodRequest.objects.filter(requester=user, state__in=BloodRequest.LIVE).count() >= BR.MAX_ACTIVE_REQ:
-        return None, "too_many_active", []
-    r = BloodRequest.objects.create(
-        requester=user, blood_group=group, units=units, hospital=hospital, area_text=area,
-        district=code, lat=la, lng=ln, radius_km=BR.clean_radius(body.get("radius_km")),
-        needed_by=nb, note=note, state="active",
-        expires_at=max(nb, at) + timedelta(hours=BR.EXPIRE_AFTER_NEEDED_H))
-    log_event("request", r, user, group=group, units=units)
-    _run_bg(fan_out, r.id)
+    from .models import User
+    with transaction.atomic():
+        # rel-46: one request at a time per person (a double tap / two
+        # parallel retries can no longer both pass the checks below)
+        User.objects.select_for_update().filter(pk=user.pk).first()
+        # rel-46 (no double submit): the phone resends the SAME request when
+        # the answer was lost (slow network, timeout) — same group, bags,
+        # hospital and needed-by to the microsecond. That is the request
+        # already made: hand it back instead of a second request + a second
+        # push to up to MAX_PUSH_PER_REQUEST donors.
+        dup = (BloodRequest.objects.filter(
+            requester=user, state="active", blood_group=group, units=units, hospital=hospital,
+            needed_by=nb, created_at__gte=at - timedelta(minutes=RETRY_SAME_MIN))
+            .order_by("-id").first())
+        if dup is not None:
+            log_event("request_retry", dup, user)
+            return dup, None, []
+        day = BloodRequest.objects.filter(requester=user, created_at__gte=at - timedelta(hours=24))
+        if day.count() >= BR.MAX_REQ_DAY:
+            return None, "too_many_requests", []
+        if BloodRequest.objects.filter(requester=user, state__in=BloodRequest.LIVE).count() >= BR.MAX_ACTIVE_REQ:
+            return None, "too_many_active", []
+        r = BloodRequest.objects.create(
+            requester=user, blood_group=group, units=units, hospital=hospital, area_text=area,
+            district=code, lat=la, lng=ln, radius_km=BR.clean_radius(body.get("radius_km")),
+            needed_by=nb, note=note, state="active",
+            expires_at=max(nb, at) + timedelta(hours=BR.EXPIRE_AFTER_NEEDED_H))
+        log_event("request", r, user, group=group, units=units)
+        _run_bg(fan_out, r.id)
     return r, None, []
+
+
+RETRY_SAME_MIN = 10     # rel-46: an identical resend within this = the same request
 
 
 def candidates(req, at):
@@ -607,7 +651,14 @@ def respond(req, user, answer, at=None):
             return "not_eligible"
     row, _ = BloodRecipient.objects.get_or_create(request=req, user=user,
                                                   defaults={"source": "list"})
-    row.response = "withdrawn" if answer == "withdraw" else answer
+    want = "withdrawn" if answer == "withdraw" else answer
+    if row.response == want:
+        # rel-46 (no double submit): the same answer again (a double tap, a
+        # retry after a lost reply) changes nothing — never a second "I can
+        # donate" message in the chat or a second high-priority push to the
+        # family, never a second clock reset
+        return None
+    row.response = want
     row.responded_at = at
     row.save(update_fields=["response", "responded_at"])
     log_event("respond", req, user, answer=answer)
@@ -652,8 +703,14 @@ def end_request(req, state, by, at=None):
     at = at or now()
     if req.state not in req.LIVE:
         return "not_active"
+    # rel-46 (race): only ONE caller may end a live request. Two taps / two
+    # phones / the hourly sweep racing "blood found" each held a copy that
+    # still read "active" and each told every donor again.
+    n = type(req).objects.filter(pk=req.pk, state__in=req.LIVE).update(state=state, closed_at=at)
+    if n == 0:
+        req.refresh_from_db(fields=["state", "closed_at"])
+        return "not_active"
     req.state, req.closed_at = state, at
-    req.save(update_fields=["state", "closed_at"])
     log_event("end_" + state, req, by if hasattr(by, "pk") else None)
     if state in ("fulfilled", "closed"):
         for row in req.recipients.filter(response="can").select_related("user"):
@@ -961,10 +1018,19 @@ def send(th, user, text, at=None):
     text = BR.clean_text(text, 600)
     if len(text) < 1:
         return "invalid"
-    if th.messages.filter(by_donor=(s == "donor"), at__gte=at - timedelta(days=1)).count() >= BR.MAX_MSGS_DAY:
+    mine = th.messages.filter(by_donor=(s == "donor"))
+    last = mine.order_by("-id").first()
+    if last is not None and last.text == text and last.at >= at - timedelta(seconds=RESEND_SAME_S):
+        # rel-46 (no double submit): the phone resent the same text after a
+        # lost answer — it is already in the chat; no copy, no second push
+        return None
+    if mine.filter(at__gte=at - timedelta(days=1)).count() >= BR.MAX_MSGS_DAY:
         return "rate_limited"
     _post(th, s == "donor", text, at)
     return None
+
+
+RESEND_SAME_S = 60      # rel-46: the same text from the same side within this = one message
 
 
 def thread_json(th, user, lang="bn"):

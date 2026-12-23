@@ -188,7 +188,16 @@ Future<bool> _confirmDelete(
     ),
   );
   if (ok != true) return false;
-  if (id is int) await api.deleteItem(path, id);
+  if (id is int) {
+    try {
+      await api.deleteItem(path, id);
+    } catch (_) {
+      // rel-40: offline / server error -> say so; the row stays (it was
+      // never deleted). Before, the error escaped and nothing was said.
+      if (context.mounted) _toast(context, tr.deleteFailed);
+      return false;
+    }
+  }
   return true;
 }
 

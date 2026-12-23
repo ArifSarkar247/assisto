@@ -150,6 +150,12 @@ BOARD = {
     # and the child's emergency audio on the child's phone (group=start+kidaudio)
     "cm1_money_notif_review_save": [18], "cm2_callnote_sim_call": [18],
     "kau1_child_emergency_audio": [59],
+    # rel-40-46-55: reliability, rows 46 / 40 / 55 (e2e.yml group=start+bloodguide)
+    "rl1_blood_offline_kept_double_tap_resend_one_request_bn": [46],
+    "rl2_blood_i_can_twice_found_twice_search_repeat_once": [46],
+    "rl3_guide_offline_own_language_copy": [40],
+    "rl4_student_offline_delete_honest_then_deleted": [40],
+    "rl5_start_stores_hung_keystore_crash_log_device": [55],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -283,6 +289,10 @@ def expected():
         # rows-18-59: row 59 on the child's phone (e2e.yml group=start+kidaudio)
         files = ["app/integration_test/flows/rows_18_59_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(kau\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "bloodguide" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # rel-40-46-55: rows 40 / 46 / 55 reliability (e2e.yml group=start+bloodguide)
+        files = ["app/integration_test/flows/rel_40_46_55_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(rl\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]

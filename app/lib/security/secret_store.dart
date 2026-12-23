@@ -100,12 +100,55 @@ class SecretStore {
       lastError = 'file:${e.runtimeType}';
     }
     // One-time migration from the old Keystore-backed slot.
-    final old = await _legacy.read(name);
+    // rel-55 (cold start): a secret that is simply NOT there (signed out, a
+    // first run) asked the Keystore again on EVERY start — on a ColorOS /
+    // MIUI phone whose Keystore hangs that was the full legacy timeout (3 s)
+    // on the splash each time. After the Keystore answered "nothing" once
+    // (or hung twice) for a name, it is not asked again for that name.
+    if (await _legacyDone(name)) return null;
+    final probe = _legacy;
+    String? old;
+    if (probe is LegacyProbe) {
+      final r = await probe.probe(name);
+      old = r.value;
+      if (old == null || old.isEmpty) await _noteLegacyMiss(name, answered: r.answered);
+    } else {
+      old = await _legacy.read(name);
+    }
     if (old != null && old.isNotEmpty) {
       await write(name, old);
       return old;
     }
     return null;
+  }
+
+  // rel-55: "<name>.nl" next to the secret = the legacy slot was checked.
+  // Content "a" = the Keystore answered (nothing there); "t1"/"t2" = it
+  // timed out / failed once / twice (twice = this phone's Keystore is stuck;
+  // whatever it holds is unreachable anyway).
+  Future<bool> _legacyDone(String name) async {
+    try {
+      final f = File('${(await _ready()).path}/$name.nl');
+      if (!await f.exists()) return false;
+      final v = (await f.readAsString()).trim();
+      return v == 'a' || v == 't2';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _noteLegacyMiss(String name, {required bool answered}) async {
+    try {
+      final f = File('${(await _ready()).path}/$name.nl');
+      var v = 'a';
+      if (!answered) {
+        final prev = await f.exists() ? (await f.readAsString()).trim() : '';
+        v = prev == 't1' ? 't2' : 't1';
+      }
+      await f.writeAsString(v, flush: true);
+    } catch (e) {
+      lastError = 'file:${e.runtimeType}';
+    }
   }
 
   /// Store [value]. Returns false (never throws) if the sandbox write failed.
@@ -164,19 +207,28 @@ abstract class LegacySecrets {
   Future<void> delete(String name);
 }
 
+/// rel-55: a legacy store that can also say whether it really ANSWERED
+/// (false = timed out / threw: the value, if any, could not be read).
+abstract class LegacyProbe {
+  Future<({String? value, bool answered})> probe(String name);
+}
+
 /// flutter_secure_storage, time-boxed and failure-proof. Old slot names map
 /// 1:1 except the identity, which was 'circle_identity_v1'.
-class KeystoreLegacy implements LegacySecrets {
+class KeystoreLegacy implements LegacySecrets, LegacyProbe {
   const KeystoreLegacy();
   static const _s = FlutterSecureStorage();
   static const _timeout = Duration(seconds: 3);
 
   @override
-  Future<String?> read(String name) async {
+  Future<String?> read(String name) async => (await probe(name)).value;
+
+  @override
+  Future<({String? value, bool answered})> probe(String name) async {
     try {
-      return await _s.read(key: name).timeout(_timeout);
+      return (value: await _s.read(key: name).timeout(_timeout), answered: true);
     } catch (_) {
-      return null;
+      return (value: null, answered: false);
     }
   }
 
