@@ -94,10 +94,10 @@ Future<void> _english(RFlow f) async {
   await f.pumpFor(const Duration(seconds: 2));
 }
 
-/// No error state on screen (CRM error = cloud icon + reference code).
+/// No error state on screen (a CRM error = "লোড করা গেল না" + a reference code).
 void _noErrorUi(RFlow f, String where) {
   if (find.byType(RefCodeChip).evaluate().isNotEmpty ||
-      find.byIcon(Icons.cloud_off_rounded).evaluate().isNotEmpty) {
+      find.text(_bn.loadFailed).evaluate().isNotEmpty) {
     throw TestFailure('$where shows an error state');
   }
 }
