@@ -273,12 +273,13 @@ class AssistoApp extends StatelessWidget {
       _markedHealthy = true;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await StartupGuard.markReachedHome();
-        try {
-          final err = await StartupGuard.takeError();
-          if (err != null && app.loggedIn) {
-            await app.api.reportStartupCrash(err);
-          }
-        } catch (_) {}
+        // rel-55: decide AFTER the saved sign-in is read (it was always
+        // "signed out" at the first frame -> the log was deleted unsent)
+        await StartupGuard.uploadPrevious(
+          ready: () => !app.loading,
+          signedIn: () => app.loggedIn,
+          send: (err) => app.api.reportStartupCrash(err),
+        );
       });
     }
     // A11yScope rebuilds this subtree whenever a preference changes, so the

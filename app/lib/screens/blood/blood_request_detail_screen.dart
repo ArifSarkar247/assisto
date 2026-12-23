@@ -71,6 +71,7 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   Future<bool> _act(String action, [Map<String, dynamic> body = const {}, String? okMsg]) async {
+    if (_busy) return false; // rel-46: a same-frame second tap sends nothing
     final t = AppLocalizations.of(context);
     setState(() => _busy = true);
     var ok = false;

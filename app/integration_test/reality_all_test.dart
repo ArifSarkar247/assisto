@@ -86,6 +86,7 @@ import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'flows/linkchan_two_emu_flow.dart'; // linkchan (rows 50, 48 on two emulators)
 import 'flows/rows_18_59_proof_flow.dart'; // rows-18-59 (row 18 callmoney, row 59 kid audio)
+import 'flows/rel_40_46_55_proof_flow.dart'; // rel-40-46-55 (rows 40, 46, 55 reliability)
 import 'support/harness.dart';
 
 void main() {
@@ -257,6 +258,10 @@ void main() {
   // start+callmoney / start+kidaudio, seed_rows_18_59)
   if (only.split(',').contains('callmoney')) registerCallMoneyProofFlows();
   if (only.split(',').contains('kidaudio')) registerKidAudioProofFlows();
+  // rel-40-46-55: reliability of the Service guide + Student corner (row 40),
+  // Blood donor (row 46) and app start (row 55) -> opt-in (e2e.yml
+  // start+bloodguide, seed_rel_40_46_55)
+  if (only.split(',').contains('bloodguide')) registerRel404655Flows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

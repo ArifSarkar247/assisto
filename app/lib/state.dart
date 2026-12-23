@@ -958,12 +958,40 @@ class Settings {
     degraded = false;
     lastError = null;
     prefsProvider = SharedPreferences.getInstance;
+    _hungCall = null;
+    _hungFor = null;
   }
 
+  // rel-55 (cold start): a store that HANGS used to cost the full timeout on
+  // EVERY call — AppState.init alone reads theme, language, onboarded and the
+  // feature flags one after another, so a hung store held the splash for
+  // 12 s+. Once a call has timed out, later calls do not wait for that same
+  // still-pending call again: they use the in-memory copy at once, and the
+  // store is used again as soon as that call finally answers.
+  static Future<SharedPreferences>? _hungCall;
+  static Future<SharedPreferences> Function()? _hungFor;
+
   static Future<SharedPreferences?> _prefs() async {
+    if (_hungCall != null && identical(_hungFor, prefsProvider)) {
+      degraded = true;
+      return null;
+    }
+    final provider = prefsProvider;
+    final call = provider();
     try {
-      return await prefsProvider().timeout(_timeout);
+      return await call.timeout(_timeout);
     } catch (e) {
+      if (e is TimeoutException) {
+        _hungCall = call;
+        _hungFor = provider;
+        void clear() {
+          if (identical(_hungCall, call)) {
+            _hungCall = null;
+            _hungFor = null;
+          }
+        }
+        unawaited(call.then((_) => clear(), onError: (Object _) => clear()));
+      }
       degraded = true;
       if (lastError == null) {
         // Release builds too: the CI launch smoke fails on this marker, so a
