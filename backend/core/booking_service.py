@@ -595,6 +595,28 @@ def reminder_guard(b, now, max_reminders=None):
     return kind, not stopped
 
 
+def customer_stopped(b, c=None):
+    """rows-15-17: has this booking's customer said STOP to the shop on ANY
+    path? The same three sources reminder_guard() honours — the booking
+    contact flag, the chat opt-out, and the shop-wide msg_guard list (an SMS
+    stop link, an in-app Stop, a retention reply). The owner's booking screen
+    used to read only the contact flag, so a customer who stopped messages
+    by the SMS link looked reachable while their reminders were (rightly)
+    skipped."""
+    if c is None:
+        c = contact(b.business, b.customer_phone)
+    if (c and c.stop) or (b.thread_id and b.thread and b.thread.opted_out):
+        return True
+    try:
+        from .logic import msg_guard as MG
+        from .logic.business_selling import normalize_phone
+        key = normalize_phone(b.customer_phone or "")
+        return bool(key) and MG.is_opted_out(b.business_id, key)
+    except Exception:  # noqa: BLE001 — a display flag never breaks the list
+        log.exception("booking: stopped flag")
+        return False
+
+
 def claim_reminder(b, kind):
     """bizassist B1: compare-and-set the reminder counter so two overlapping
     sweeps (cron overlap, a manual run) never send the same reminder twice —
@@ -668,7 +690,7 @@ def booking_dict(b, lang, for_business=True, now=None):
         d["is_app_user"] = b.customer_user_id is not None
         c = contact(b.business, b.customer_phone)
         d["blocked"] = bool(c and c.blocked)
-        d["stopped"] = bool(c and c.stop)
+        d["stopped"] = customer_stopped(b, c)
         d["can"] = [m for m in ("confirmed", "done", "no_show", "cancelled")
                     if L.can_move(b.status, m, "business")
                     and not (m in ("done", "no_show") and now < b.start)]

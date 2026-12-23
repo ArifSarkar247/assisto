@@ -95,18 +95,20 @@ class _CrmHomeScreenState extends State<CrmHomeScreen> {
     // small shop owner. The four used every day stay as tabs; every other
     // tool is one tap away under "More" in the top bar — always on screen,
     // even on a narrow phone (nothing removed, nothing hidden).
-    final more = <({IconData icon, String label, Widget child})>[
+    // rows-15-17: `ownBar` = the tool brings its own title bar (and tabs);
+    // wrapping it in another one showed two titles and two back arrows.
+    final more = <({IconData icon, String label, Widget child, bool ownBar})>[
       // plans-v2: CRM contacts (Free can add these up to the owner's limit)
       if (FeatureFlags.instance.isOn('plans_v2'))
-        (icon: Icons.contacts_rounded, label: t.pv2TabContacts, child: CrmContactsTab(org: org)),
-      (icon: Icons.domain_rounded, label: t.crmTabCompanies, child: CrmCompaniesScreen(org: org)),
-      (icon: Icons.insights_rounded, label: t.crmTabDashboard, child: CrmDashboardScreen(org: org)),
-      (icon: Icons.bar_chart_rounded, label: t.crmTabReports, child: CrmReportsScreen(org: org)),
-      (icon: Icons.groups_rounded, label: t.crmTabTeam, child: CrmTeamScreen(org: org)),
-      (icon: Icons.add_box_rounded, label: t.crmCapture, child: CrmCaptureScreen(org: org)),
-      (icon: Icons.support_agent_rounded, label: t.crmAfterSale, child: CrmAfterSaleScreen(org: org)),
-      (icon: Icons.leaderboard_rounded, label: t.crmTeamManage, child: CrmTeamAdvancedScreen(org: org)),
-      (icon: Icons.bolt_rounded, label: t.crmAutomation, child: CrmAutomationScreen(org: org)),
+        (icon: Icons.contacts_rounded, label: t.pv2TabContacts, child: CrmContactsTab(org: org), ownBar: false),
+      (icon: Icons.domain_rounded, label: t.crmTabCompanies, child: CrmCompaniesScreen(org: org), ownBar: false),
+      (icon: Icons.insights_rounded, label: t.crmTabDashboard, child: CrmDashboardScreen(org: org), ownBar: false),
+      (icon: Icons.bar_chart_rounded, label: t.crmTabReports, child: CrmReportsScreen(org: org), ownBar: false),
+      (icon: Icons.groups_rounded, label: t.crmTabTeam, child: CrmTeamScreen(org: org), ownBar: false),
+      (icon: Icons.add_box_rounded, label: t.crmCapture, child: CrmCaptureScreen(org: org), ownBar: true),
+      (icon: Icons.support_agent_rounded, label: t.crmAfterSale, child: CrmAfterSaleScreen(org: org), ownBar: true),
+      (icon: Icons.leaderboard_rounded, label: t.crmTeamManage, child: CrmTeamAdvancedScreen(org: org), ownBar: true),
+      (icon: Icons.bolt_rounded, label: t.crmAutomation, child: CrmAutomationScreen(org: org), ownBar: true),
     ];
     final tabs = [
       (icon: Icons.today_rounded, label: t.crmTabToday, child: CrmTodayScreen(org: org)),
@@ -161,7 +163,7 @@ class _CrmHomeScreenState extends State<CrmHomeScreen> {
 /// gap-bizai: the CRM tools that are not used every day, one tap each.
 /// Each opens full screen with its own title and back arrow.
 class CrmMoreTab extends StatelessWidget {
-  final List<({IconData icon, String label, Widget child})> items;
+  final List<({IconData icon, String label, Widget child, bool ownBar})> items;
   const CrmMoreTab({super.key, required this.items});
 
   @override
@@ -183,7 +185,9 @@ class CrmMoreTab extends StatelessWidget {
               leading: DsAvatar(child: Icon(it.icon, size: 22, color: ds.primaryInk)),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => Scaffold(appBar: AppBar(title: Text(it.label)), body: it.child))),
+                  builder: (_) => it.ownBar
+                      ? it.child
+                      : Scaffold(appBar: AppBar(title: Text(it.label)), body: it.child))),
             ),
         ]),
       ],
