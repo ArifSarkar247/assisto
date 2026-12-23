@@ -31,7 +31,8 @@ N_CUSTOMERS = 500
 N_KHATA = 500
 N_LEADS = 500
 N_THREADS = 150
-PERF_FLAGS = ("budget_remittance", "home_watchman")
+# speed359: + child emergency audio + career tools (ON in production; perf flow sx29/sx59)
+PERF_FLAGS = ("budget_remittance", "home_watchman", "child_emergency_audio", "career_plus")
 
 FIRST = ["Rahim", "Karim", "Salma", "Nasrin", "Jamal", "Rupa", "Tanvir", "Mitu",
          "Arif", "Shila", "Habib", "Lima", "Sohel", "Nipa", "Babul", "Ruma"]

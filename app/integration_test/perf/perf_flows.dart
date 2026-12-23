@@ -44,6 +44,7 @@ import 'perf_probe.dart';
 import 'perf_quran_diag.dart'; // quranjank
 import 'perf_speedproof.dart';
 import 'perf_speedproof2.dart'; // speed4252: rows 42-52
+import 'perf_speedproof3.dart'; // speed359: rows 3/19/29/47/59
 
 List<Map<String, dynamic>> _rows(Map<String, dynamic> r) =>
     ((r['results'] ?? r['members'] ?? r['threads'] ?? const []) as List)
@@ -399,6 +400,7 @@ void registerPerfFlows({List<String>? only}) {
   // speedproof: every top feature's main screen, cold + warm (flows s..)
   registerSpeedproofFlows();
   registerSpeedproof2Flows(); // speed4252
+  registerSpeedproof3Flows(); // speed359
   registerQuranDiagFlow(); // quranjank: only when asked (only=q15)
 
   // ------------------------------------------------------------- end marker
