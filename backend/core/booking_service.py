@@ -290,14 +290,21 @@ def _valid_start(page, service, start, now, staff_id=None, exclude=None):
     return False
 
 
-def same_booking(page, service, start, *, user=None, phone="", actor="customer"):
+def same_booking(page, service, start, *, user=None, phone="", actor="customer", thread=None):
     """The customer's OWN active booking for this exact service + start, if
     any. A retry after a lost reply (or a double tap) returns it instead of
     taking a second seat when capacity > 1.
     Signed-in accounts only: a web guest proves each booking with a fresh SMS
     code and gets its manage link only from create()."""
     from .models import Booking
-    if actor == "business" or user is None:
+    if actor == "business":
+        return None
+    if user is None and thread is not None:
+        # priv-26: the chat bot — the customer's "yes" delivered twice (a
+        # webhook retry, two quick messages) is ONE booking, not two seats
+        return Booking.objects.filter(business=page.business, service=service, start=start,
+                                      status__in=L.ACTIVE, thread=thread).first()
+    if user is None:
         return None
     return Booking.objects.filter(business=page.business, service=service, start=start,
                                   status__in=L.ACTIVE, customer_user=user).first()
@@ -316,7 +323,7 @@ def create(page, service, start, *, name="", phone="", user=None, staff_id=None,
     if start.tzinfo is None:
         start = start.replace(tzinfo=L.TZ)
     start = start.astimezone(L.TZ)
-    same = same_booking(page, service, start, user=user, phone=phone, actor=actor)
+    same = same_booking(page, service, start, user=user, phone=phone, actor=actor, thread=thread)
     if same is not None:
         return same, None          # bizassist B2: a retry, not a second seat
     _check_limits(page, phone, ip_hash, now, actor, user=user)
@@ -679,7 +686,11 @@ def booking_dict(b, lang, for_business=True, now=None):
          "start": L.local(b.start).isoformat(), "end": L.local(b.end).isoformat(),
          "status": b.status, "status_label": L.status_label(lang, b.status),
          "when": L.when_text(lang, b.start), "channel": b.channel,
-         "customer_name": b.customer_name, "note": b.note,
+         "customer_name": b.customer_name,
+         # priv-26: a note the BUSINESS wrote on a phone / walk-in booking is
+         # its own (it may say anything about the customer) — never shown to
+         # the customer whose number it is
+         "note": b.note if (for_business or b.channel != "manual") else "",
          "reminders_sent": b.reminders_sent, "reschedules": b.reschedules,
          "business": {"id": b.business_id, "name": _biz_name(b),
                       "slug": page.slug if page else ""}}

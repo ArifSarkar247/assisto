@@ -87,6 +87,7 @@ import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 5
 import 'flows/linkchan_two_emu_flow.dart'; // linkchan (rows 50, 48 on two emulators)
 import 'flows/rows_18_59_proof_flow.dart'; // rows-18-59 (row 18 callmoney, row 59 kid audio)
 import 'flows/rel_40_46_55_proof_flow.dart'; // rel-40-46-55 (rows 40, 46, 55 reliability)
+import 'flows/priv_rows_proof_flow.dart'; // priv-16-21-26-30 (rows 16/21/26 privacy, 26/30 reliability)
 import 'support/harness.dart';
 
 void main() {
@@ -262,6 +263,10 @@ void main() {
   // Blood donor (row 46) and app start (row 55) -> opt-in (e2e.yml
   // start+bloodguide, seed_rel_40_46_55)
   if (only.split(',').contains('bloodguide')) registerRel404655Flows();
+  // priv-16-21-26-30: privacy of Agent Core (16), Care Call (21), booking
+  // bot (26) + reliability of booking (26) and the language companion (30)
+  // -> opt-in (e2e.yml start+privrows, seed_priv_rows)
+  if (only.split(',').contains('privrows')) registerPrivRowsFlows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

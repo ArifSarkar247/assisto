@@ -238,23 +238,41 @@ class LearnRoleplayView(APIView):
             return R({"ok": True, "ai_state": st, "reply": None})
         except Exception:  # noqa: BLE001
             return R({"ok": True, "ai_state": "busy", "reply": None})
-        if free:
-            _use_quota(request.user)
         import json
         import re
-        reply, fix_en, fix_bn = text.strip(), "", ""
+        from .lp_views import role_reply
+        # priv-30: a cut or broken answer never reaches the learner as raw
+        # '{"reply": "...' text or a half word, and is never charged as a
+        # complete one (owner rule): credits back, no free turn used
+        cut = bool(out_meta.get("truncated"))
+        reply, _fix = role_reply(text, cut=cut)
+        fix_en = fix_bn = ""
         m = re.search(r"\{.*\}", text or "", re.S)
-        if m:
+        if m and not cut:
             try:
                 j = json.loads(m.group(0))
-                reply = str(j.get("reply") or "").strip() or reply
-                fix_en = str(j.get("fix_en") or "")[:300]
-                fix_bn = str(j.get("fix_bn") or "")[:300]
+                if isinstance(j, dict):
+                    fix_en = str(j.get("fix_en") or "")[:300]
+                    fix_bn = str(j.get("fix_bn") or "")[:300]
             except ValueError:
                 pass
+        charged = 0 if free else int(out_meta.get("charged") or 0)
+        if not reply or cut:
+            if charged:
+                from . import billing
+                billing.credit(request.user, "adjust", charged,
+                               note="ai_refund learn.roleplay" + (" cut" if cut else ""),
+                               spend_ref=out_meta.get("spend_ref") or None)
+            if not reply:
+                return R({"ok": True, "ai_state": "busy", "reply": None, "refunded": charged})
+            return R({"ok": True, "ai_state": "used", "reply": reply[:800], "fix_en": "",
+                      "fix_bn": "", "free": free, "credits_charged": 0, "refunded": charged,
+                      "cut": True, "ai_left_today": quota_left(request.user)})
+        if free:
+            _use_quota(request.user)
         return R({"ok": True, "ai_state": "used", "reply": reply[:800], "fix_en": fix_en,
                   "fix_bn": fix_bn, "free": free,
-                  "credits_charged": 0 if free else int(out_meta.get("charged") or 0),
+                  "credits_charged": charged,
                   "ai_left_today": quota_left(request.user)})
 
 

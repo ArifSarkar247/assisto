@@ -156,6 +156,11 @@ BOARD = {
     "rl3_guide_offline_own_language_copy": [40],
     "rl4_student_offline_delete_honest_then_deleted": [40],
     "rl5_start_stores_hung_keystore_crash_log_device": [55],
+    # priv-16-21-26-30: privacy rows 16 / 21 / 26, reliability 26 / 30 (group=start+privrows)
+    "pv1_carecall_consent_server_side_stranger_404_block_stops": [21],
+    "pv2_agent_approval_only_owner_cross_account_404": [16],
+    "pv3_booking_retry_one_seat_cross_account_404": [26],
+    "pv4_lp_cut_reply_whole_sentences_not_charged_offline_honest": [30],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -293,6 +298,10 @@ def expected():
         # rel-40-46-55: rows 40 / 46 / 55 reliability (e2e.yml group=start+bloodguide)
         files = ["app/integration_test/flows/rel_40_46_55_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(rl\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "privrows" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # priv-16-21-26-30 (e2e.yml group=start+privrows)
+        files = ["app/integration_test/flows/priv_rows_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(pv\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
