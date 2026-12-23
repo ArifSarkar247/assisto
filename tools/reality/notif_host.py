@@ -65,11 +65,21 @@ def records(pkg=PKG):
     return res
 
 
+def sms_default():
+    """The default SMS app (API 33 has no `cmd role get-role-holders`)."""
+    v = sh("settings get secure sms_default_application").strip()
+    return "" if v in ("", "null") or " " in v else v
+
+
 def created_ms(block):
+    """Android's own post time (wall clock) of a record, or -1. Only values
+    that look like a wall clock (2020..2100) count — some fields are
+    elapsed-realtime and would give nonsense latencies."""
     for k in ("mCreationTimeMs", "creationTimeMs", "postTime", "mUpdateTimeMs"):
-        m = re.search(k + r"=(\d{12,})", block)
-        if m:
-            return int(m.group(1))
+        for m in re.finditer(k + r"=(\d{12,})", block):
+            v = int(m.group(1))
+            if 1577836800000 <= v <= 4102444800000:
+                return v
     return -1
 
 
@@ -101,13 +111,14 @@ def report_wait(prefix, t0, got):
     print(f"{prefix}found=1")
     print(f"{prefix}title={title}")
     # posted (Android's own record time) - start; and when the host first saw it
-    print(f"{prefix}posted_ms={(c - t0) if (c > 0 and t0 > 0) else -1}")
+    ok = c > 0 and t0 > 0 and -2000 <= c - t0 <= 300000
+    print(f"{prefix}posted_ms={(c - t0) if ok else -1}")
     print(f"{prefix}seen_ms={(seen - t0) if (seen > 0 and t0 > 0) else -1}")
 
 
 def cmd_sms(sender, text, title_re, timeout):
     before = snapshot(title_re)
-    sms_app = sh("cmd role get-role-holders android.app.role.SMS").strip()
+    sms_app = sms_default()
     t0 = devnow()
     adb("emu", "sms", "send", sender, text)
     got = wait_title(title_re, t0, float(timeout), before)
@@ -120,9 +131,15 @@ def cmd_sms(sender, text, title_re, timeout):
             c = created_ms(b)
             if c >= t0 - 1000:
                 sms_c = max(sms_c, c)
-    print(f"sms_app_posted_ms={(sms_c - t0) if sms_c > 0 and t0 > 0 else -1}")
+    print(f"sms_app_posted_ms={(sms_c - t0) if sms_c > 0 and t0 > 0 and sms_c - t0 <= 300000 else -1}")
     report_wait("", t0, got)
     print(f"assisto_titles={' | '.join(t for t, _ in records())}")
+
+
+def call_state():
+    """Android's own call state: 0 idle, 1 ringing, 2 off-hook (answered)."""
+    m = re.search(r"mCallState=(\d)", sh("dumpsys telephony.registry", timeout=20))
+    return m.group(1) if m else "?"
 
 
 def cmd_simcall(number, seconds, title_re, timeout):
@@ -130,29 +147,28 @@ def cmd_simcall(number, seconds, title_re, timeout):
     adb("emu", "gsm", "call", number)
     ringing = False
     for _ in range(20):
-        if "ring" in adb("emu", "gsm", "list").lower() or "incoming" in adb("emu", "gsm", "list").lower():
+        if call_state() == "1":
             ringing = True
             break
         time.sleep(0.5)
     time.sleep(1.5)
     sh("input keyevent KEYCODE_CALL")
     active = False
-    for _ in range(16):
-        lst = adb("emu", "gsm", "list").lower()
-        if "active" in lst:
+    for i in range(16):
+        if call_state() == "2":
             active = True
             break
         time.sleep(0.5)
-        if _ == 6:
+        if i == 6:
             sh("input keyevent KEYCODE_HEADSETHOOK")
-    mode = sh("dumpsys audio | grep -m1 -iE 'mode.*(in_call|in_communication|normal)'", timeout=20).strip()
     time.sleep(float(seconds))
+    still = call_state()
     t_end = devnow()
     adb("emu", "gsm", "cancel", number)
     got = wait_title(title_re, t_end, float(timeout), before)
     print(f"ringing={1 if ringing else 0}")
     print(f"answered={1 if active else 0}")
-    print(f"audio_mode_in_call={mode[:120]}")
+    print(f"offhook_before_hangup={1 if still == '2' else 0}")
     print(f"t_end={t_end}")
     report_wait("", t_end, got)
     print(f"assisto_titles={' | '.join(t for t, _ in records())}")

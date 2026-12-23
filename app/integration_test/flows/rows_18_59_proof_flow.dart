@@ -369,9 +369,22 @@ void registerKidAudioProofFlows() {
     late int cid;
     late int aId;
 
-    Future<Map<String, dynamic>> listen() =>
-        f.net(() => apiE.postJsonRaw('/kid-audio/listen', {'consent_id': cid, 'channel': 'phone'}));
+    // E's phone is "open" like a parent waiting for news: its in-app call
+    // poll keeps it reachable, so the child's call RINGS at E (an
+    // unreachable parent ends the call at once as "offline" — run 51240761422).
+    Future<void> eOnline() async {
+      try {
+        await f.net(() => apiE.getJson('/circle/calls/incoming'));
+      } catch (_) {}
+    }
+
+    Future<Map<String, dynamic>> listen() async {
+      await eOnline();
+      return f.net(() => apiE.postJsonRaw('/kid-audio/listen', {'consent_id': cid, 'channel': 'phone'}));
+    }
+
     Future<Map<String, dynamic>> eRow(int sid) async {
+      await eOnline();
       final l = await f.net(() => apiE.getJson('/kid-audio/log'));
       final rows = ((l['sessions'] ?? l['rows'] ?? l['log']) as List? ?? const []).cast<Map>();
       return Map<String, dynamic>.from(rows.firstWhere((x) => x['id'] == sid, orElse: () => const {}));

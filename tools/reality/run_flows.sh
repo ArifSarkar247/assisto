@@ -393,13 +393,21 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
     #   kau_tap_stop   tap Stop on that notice in the shade
     #   app_bgfg       Home, then Assisto again from the launcher (a resume)
     cm_access)
-      SMSAPP=$(timeout 10 adb shell cmd role get-role-holders android.app.role.SMS 2>/dev/null | tr -d '\r')
+      SMSAPP=$(timeout 10 adb shell settings get secure sms_default_application 2>/dev/null | tr -d '\r')
+      [ "$SMSAPP" = null ] && SMSAPP=""
       echo "sms_app=$SMSAPP"
       [ -n "$SMSAPP" ] && timeout 10 adb shell pm grant "$SMSAPP" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
       timeout 10 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-      timeout 15 adb shell cmd notification allow_listener "$PKG/$PKG.notiflisten.AssistoNotifListener" 2>&1 | head -2
-      echo "dialer=$(timeout 10 adb shell cmd role get-role-holders android.app.role.DIALER 2>/dev/null | tr -d '\r')"
-      echo "granted=$(timeout 10 adb shell settings get secure enabled_notification_listeners 2>/dev/null | grep -c AssistoNotifListener)" ;;
+      g=0
+      for i in $(seq 1 10); do
+        timeout 15 adb shell cmd notification allow_listener "$PKG/$PKG.notiflisten.AssistoNotifListener" >/dev/null 2>&1
+        sleep 1
+        g=$(timeout 10 adb shell settings get secure enabled_notification_listeners 2>/dev/null | grep -c AssistoNotifListener)
+        [ "$g" -ge 1 ] && break
+        sleep 2
+      done
+      echo "dialer=$(timeout 10 adb shell telecom get-default-dialer 2>/dev/null | tr -d '\r')"
+      echo "granted=$g" ;;
     cm_live)
       CM_COMP="$PKG/$PKG.notiflisten.AssistoNotifListener"
       live=0
