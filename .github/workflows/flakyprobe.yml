@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.target == 'main' && 'a91a944bc' || github.sha }}
+          ref: ${{ matrix.target == 'main' && 'a91a944bcd9b957fb3f9c2ee871a9ff4f2652ede' || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
