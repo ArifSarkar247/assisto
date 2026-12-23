@@ -106,10 +106,10 @@ class SecretStore {
     // on the splash each time. After the Keystore answered "nothing" once
     // (or hung twice) for a name, it is not asked again for that name.
     if (await _legacyDone(name)) return null;
-    final probe = _legacy;
+    final Object legacy = _legacy;
     String? old;
-    if (probe is LegacyProbe) {
-      final r = await probe.probe(name);
+    if (legacy is LegacyProbe) {
+      final r = await legacy.probe(name);
       old = r.value;
       if (old == null || old.isEmpty) await _noteLegacyMiss(name, answered: r.answered);
     } else {
