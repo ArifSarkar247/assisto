@@ -1,8 +1,9 @@
 // speed4252: the encrypted backup's key derivation + seal / open run in a
 // background isolate (the screen no longer freezes). This pins that the work
-// done there is unchanged: PBKDF2-HMAC-SHA256 at 120 000 iterations, a 32-byte
-// key, ChaCha20-Poly1305 — the bundle opens with the right passphrase only,
-// a tampered bundle never opens, and the manifest still says 120k.
+// done there is unchanged: PBKDF2-HMAC-SHA256 at 120 000 iterations with a
+// 32-byte output and ChaCha20-Poly1305 sealing. The bundle opens with the
+// right passphrase only, a tampered bundle never opens, and the manifest
+// still says 120k.
 import 'dart:convert';
 import 'dart:typed_data';
 
