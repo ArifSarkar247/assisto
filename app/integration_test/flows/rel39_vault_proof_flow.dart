@@ -198,6 +198,25 @@ void registerRel39VaultProofFlows() {
         await f.waitFor(_listed(title), seconds: 15, what: 'the document in the list');
         await f.shot('r39-1-doc');
       });
+      await f.step('a Bangla name round-trips: the server keeps exactly what was typed', () async {
+        final bnTitle = 'পাসপোর্ট ${_bnNum('$_tag')}';
+        await _addDoc(f, bnTitle);
+        final tag = '$_tag';
+        Map<String, dynamic>? got;
+        await f.eventually('the Bangla-named document on the server', () async {
+          final all = await f.net(() => _apiA(f).listDocuments());
+          for (final d in all) {
+            if (_latin('${d['title']}').contains(tag) && !'${d['title']}'.startsWith('NID')) got = d;
+          }
+          return got != null;
+        });
+        final stored = '${got!['title']}';
+        if (_latin(stored) != _latin(bnTitle)) {
+          throw TestFailure('the name changed on the way: typed "$bnTitle" '
+              '(${bnTitle.runes.map((r) => r.toRadixString(16)).join(' ')}), server "$stored" '
+              '(${stored.runes.map((r) => r.toRadixString(16)).join(' ')})');
+        }
+      });
       await f.step('a short trip away (Home, back at once) keeps the vault open', () async {
         await _host(f, 'app_bgfg');
         await f.pumpFor(const Duration(seconds: 3));
