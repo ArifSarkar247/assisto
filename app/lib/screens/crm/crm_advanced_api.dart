@@ -24,8 +24,18 @@ class CrmAdvApi {
 
   /// Monthly targets for the org (each row: member, period, amount,
   /// deals_target, + server-computed progress: pct, won_amount, attained).
-  Future<List<Map<String, dynamic>>> targets(int org, {String? period}) =>
-      _c.listItems('crm/targets?org=$org${period != null ? '&period=$period' : ''}');
+  ///
+  /// rows-15-17: the server answers {"ok": true, "rows": [...]} (each row
+  /// carries its progress), not a bare list — reading it as a list threw, so
+  /// Team management -> Targets always showed "could not reach Assisto".
+  Future<List<Map<String, dynamic>>> targets(int org, {String? period}) async {
+    final r = await _c.getJson(
+        '/crm/targets/?org=$org${period != null ? '&period=$period' : ''}');
+    return [
+      for (final x in (r['rows'] as List? ?? const []))
+        if (x is Map) x.cast<String, dynamic>()
+    ];
+  }
 
   /// OWNER sets/updates a member's target for a period. Amounts are owner
   /// inputs — the CRM never invents a quota.

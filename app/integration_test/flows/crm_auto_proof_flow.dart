@@ -172,6 +172,8 @@ void registerCrmAutoProofFlows() {
         final m = f.httpMark;
         await f.tap(row.first, settleSeconds: 4);
         await f.waitFor(find.widgetWithText(AppBar, l), seconds: 10, what: 'the "$l" page title');
+        final bars = find.byType(AppBar).evaluate().length;
+        if (bars != 1) throw TestFailure('"$l" shows $bars title bars');
         _noErrorUi(f, '"$l"');
         _noServerError(f, m, '"$l"');
         if (opened < 3) await f.shot('cr1-tool-$opened');
@@ -192,7 +194,9 @@ void registerCrmAutoProofFlows() {
     await f.home();
     await _bangla(f);
     final api = _apiA(f);
-    final words = 'ঈদের নতুন থ্রি-পিস এসেছে $_tag';
+    // no digits in the owner's words: the ladder shows digits in Bangla
+    final code = String.fromCharCodes('$_tag'.codeUnits.map((c) => c - 48 + 65));
+    final words = 'ঈদের নতুন থ্রি-পিস এসেছে CI$code';
     late Map<String, dynamic> wb30;
     await f.step('the reach line = the server: in the app ১ of ২ (the STOP customer is not counted)', () async {
       final lad = await f.net(() => api.getJson('/bizai/crm/ladder'));
@@ -362,8 +366,8 @@ void registerCrmAutoProofFlows() {
       final label = _latin(_textOf(find.descendant(of: all, matching: find.byType(Text)).first));
       if (label != _latin(_bn.gbzChaseSendAll('2'))) throw TestFailure('one-button label "$label"');
       await f.tap(all, settleSeconds: 5);
-      await f.waitFor(find.byKey(ValueKey('ldg-row-$karim')), seconds: 20, what: 'করিম\'s reminder');
-      await f.scrollToBuilt(find.byKey(ValueKey('ldg-row-$selim')), what: 'Selim\'s reminder');
+      await f.scrollToBuilt(find.byKey(ValueKey('ldg-row-$selim')), seconds: 20, what: 'Selim\'s reminder');
+      await f.scrollToBuilt(find.byKey(ValueKey('ldg-row-$karim')), seconds: 20, what: 'করিম\'s reminder');
       await f.shot('cr3-tagada-both');
       await f.back();
     });
