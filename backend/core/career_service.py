@@ -623,6 +623,34 @@ def _in_location(job, location):
     return not location or location in (job.get("location", "") + " " + job.get("title", "")).lower()
 
 
+class _Done:
+    """A finished read: .result() returns the rows or re-raises its error."""
+    def __init__(self, fn):
+        try:
+            self.rows, self.err = fn(), None
+        except Exception as e:  # noqa: BLE001 — re-raised by result()
+            self.rows, self.err = None, e
+
+    def result(self):
+        if self.err is not None:
+            raise self.err
+        return self.rows
+
+
+def _fetch_all(srcs, net=None):
+    """speed-23-29: read the user's job sources SIDE BY SIDE (each up to the
+    fetch timeout) instead of one after another — 5 slow boards took 5x the
+    time of one. fetch_source touches no database (cache + HTTP + parsing),
+    so threads are safe. One result per source, in the same order; each
+    re-raises its own error, so the report stays per source."""
+    if len(srcs) <= 1:
+        return [_Done(lambda s=s: fetch_source(s, net=net)) for s in srcs]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=min(len(srcs), MAX_USER_SOURCES)) as pool:
+        futs = [pool.submit(fetch_source, s, net) for s in srcs]
+        return [_Done(f.result) for f in futs]
+
+
 def search(user, query="", location="", net=None, user_ip="", user_agent=""):
     """-> {jobs:[{title, company, url, location, posted, source, source_kind}],
            sources:[{id, label, kind, ok, count, error}]}  — every job keeps
@@ -657,12 +685,12 @@ def search(user, query="", location="", net=None, user_ip="", user_agent=""):
         except Exception:  # noqa: BLE001
             report.append({"id": "reliefweb", "label": "ReliefWeb", "kind": "reliefweb",
                            "ok": False, "count": 0, "error": "failed"})
-    for src in user_sources(user):
-        if src["kind"] == "link":
-            continue
+    srcs = [src for src in user_sources(user) if src["kind"] != "link"]
+    fetched = _fetch_all(srcs, net)
+    for src, fut in zip(srcs, fetched):
         label = CC._s(src.get("label") or src.get("value"), 80)
         try:
-            rows = [j for j in fetch_source(src, net=net) if _match(j, words, location)]
+            rows = [j for j in fut.result() if _match(j, words, location)]
             for j in rows:
                 jobs.append(dict(j, source=label, source_kind=src["kind"]))
             report.append({"id": src["id"], "label": label, "kind": src["kind"],

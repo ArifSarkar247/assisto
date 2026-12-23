@@ -124,7 +124,9 @@ class NeedDetailView(_Base):
             me = request.user
             mine = n.buyer_id == me.pk
             joined = n.joins.filter(user=me).exists()
-            seller_ok = MK.is_approved(me) and n.category in (MK.seller_row(me).categories or [])
+            srow = MK.seller_row(me)      # speed-23-29: read once (was up to 3 times)
+            seller_ok = bool(srow and srow.status == "approved") and \
+                n.category in (srow.categories or [])
             if not (mine or joined):
                 if MK.blocked_between(me.pk, n.buyer_id) or not MK._visible(n):
                     return refuse(request, "not_found")
@@ -135,8 +137,7 @@ class NeedDetailView(_Base):
                 b = MarketBid.objects.filter(need=n, seller=me).first()
                 p["my_bid"] = MK.bid_payload(b) if b else None
                 p["can_bid"] = seller_ok and MK.bidding_open(n)
-                s = MK.seller_row(me)
-                p["km"] = MK.distance_km(s.area, n.area) if s else None
+                p["km"] = MK.distance_km(srow.area, n.area) if srow else None
             return Response({"need": p})
         return self.handle(request, go)
 

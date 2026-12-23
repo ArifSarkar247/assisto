@@ -149,6 +149,10 @@ class _Snap(TestCase):
         n = len(q.captured_queries)
         print("\nSPEED2329-QUERIES %s %s" % (name, json.dumps(
             {"queries": n, "writes": writes, "ms": round(ms, 1), "bytes": len(r2.content)})))
+        # the statements themselves (truncated), for reading the CI log
+        sql = base64.b64encode(zlib.compress("\n".join(
+            x["sql"][:160] for x in q.captured_queries).encode(), 9)).decode()
+        print("\nSPEED2329-SQL %s %s" % (name, sql))
         gold = _gold().get(name)
         if gold is None:
             blob = base64.b64encode(zlib.compress(json.dumps(out, ensure_ascii=False)

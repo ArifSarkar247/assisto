@@ -16,6 +16,8 @@
     link opens the shop chat, where the agent answers from the FAQ and the
     catalog and takes the order.
 """
+import contextvars
+import copy
 import hashlib
 import hmac
 import logging
@@ -31,6 +33,32 @@ from .i18n import pick
 
 log = logging.getLogger(__name__)
 
+# speed-23-29: GET bizai/prochar built the same 7-day attribution twice (the
+# outcome card + the weekly report), the 30-day best hours twice (5000-row
+# scan each) and read the marketing plan once per attribution. Inside
+# read_scope() (one READ request) each is computed once; outside it nothing
+# changes.
+_MEMO = contextvars.ContextVar("bizai_prochar_memo", default=None)
+
+
+class read_scope:
+    def __enter__(self):
+        self._tok = _MEMO.set({})
+        return self
+
+    def __exit__(self, *exc):
+        _MEMO.reset(self._tok)
+        return False
+
+
+def _memo(key, fn):
+    m = _MEMO.get()
+    if m is None:
+        return fn()
+    if key not in m:
+        m[key] = fn()
+    return copy.deepcopy(m[key])
+
 REF_RE = re.compile(r"(?<![A-Za-z0-9])[Pp]-?([A-Za-z0-9]{4})(?![A-Za-z0-9])")
 _ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 COL_WEEKLY = "bizai_weekly"
@@ -45,7 +73,7 @@ def post_ref(business, item_id):
 
 def _plan_items(business):
     from . import mktengine_service as MS
-    plan = MS.get_plan(business.user, business) or {}
+    plan = _memo(("plan", business.pk), lambda: MS.get_plan(business.user, business)) or {}
     return [it for it in plan.get("items") or []
             if it.get("section") == "content" or it.get("kind") in ("post", "reel", "poster", "offer")]
 
@@ -87,8 +115,12 @@ def capture(thread, text="", ref=""):
 
 
 def attribution(business, days=30, now=None):
-    from .models import ChatThread, Order
     now = now or timezone.now()
+    return _memo(("att", business.pk, days, now), lambda: _attribution(business, days, now))
+
+
+def _attribution(business, days, now):
+    from .models import ChatThread, Order
     since = now - timedelta(days=days)
     known = refs_for(business)
     orders = {r["source_ref"]: r for r in Order.objects.filter(
@@ -118,9 +150,13 @@ def suggest(best):
 
 
 def best_hours(business, days=30, now=None, top=2):
+    now = now or timezone.now()
+    return _memo(("hours", business.pk, days, now, top), lambda: _best_hours(business, days, now, top))
+
+
+def _best_hours(business, days, now, top):
     from .logic import msg_guard as MG
     from .models import Message
-    now = now or timezone.now()
     c = Counter()
     for at in Message.objects.filter(thread__business=business, direction="in",
                                      created_at__gte=now - timedelta(days=days)) \

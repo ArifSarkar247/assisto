@@ -192,17 +192,37 @@ def next_slots(page, service, now=None, n=L.BOT_OPTIONS, from_day=None, days=7):
 
 
 def available_days(page, service, now=None, days=None):
-    """[(date iso, n free)] for the booking horizon (max 31 days computed)."""
+    """[(date iso, n free)] for the booking horizon (max 31 days computed).
+    speed-23-29: the staff and the busy bookings are read ONCE for the whole
+    horizon (was 2 queries per day, up to 62); each day then gets exactly
+    the bookings its own window query returned — same counts as slots()."""
     now = now or timezone.now()
     cfg = page_cfg(page)
     days = min(days or cfg["max_days_ahead"] + 1, 31)
     today = L.local(now).date()
-    out = []
+    want = []
     for i in range(days):
         d = today + timedelta(days=i)
         if not L.bookable_day(d, now, cfg):
             break
-        n = len(slots(page, service, d, now=now))
+        want.append(d)
+    if not want:
+        return []
+    res = resources_for(page, service)
+    first0, _ = _day_bounds(want[0])
+    _, last1 = _day_bounds(want[-1])
+    from .models import Booking
+    rows = [(b.staff_id or 0, b.start, b.block_end) for b in Booking.objects.filter(
+        business=page.business, status__in=L.ACTIVE, start__lt=last1, block_end__gt=first0)]
+    svc = {"duration_min": service.duration_min, "buffer_min": service.buffer_min}
+    out = []
+    for d in want:
+        t0, t1 = _day_bounds(d)
+        busy = {}
+        for rid, b0, b1 in rows:
+            if b0 < t1 and b1 > t0:
+                busy.setdefault(rid, []).append((b0, b1))
+        n = len(L.free_slots(d, now, cfg, svc, res, busy, limit=L.MAX_SLOTS_SHOWN))
         out.append((d.isoformat(), n))
     return out
 
@@ -602,7 +622,7 @@ def reminder_guard(b, now, max_reminders=None):
     return kind, not stopped
 
 
-def customer_stopped(b, c=None):
+def customer_stopped(b, c=None, ctx=None):
     """rows-15-17: has this booking's customer said STOP to the shop on ANY
     path? The same three sources reminder_guard() honours — the booking
     contact flag, the chat opt-out, and the shop-wide msg_guard list (an SMS
@@ -610,7 +630,7 @@ def customer_stopped(b, c=None):
     used to read only the contact flag, so a customer who stopped messages
     by the SMS link looked reachable while their reminders were (rightly)
     skipped."""
-    if c is None:
+    if c is None and ctx is None:
         c = contact(b.business, b.customer_phone)
     if (c and c.stop) or (b.thread_id and b.thread and b.thread.opted_out):
         return True
@@ -618,6 +638,8 @@ def customer_stopped(b, c=None):
         from .logic import msg_guard as MG
         from .logic.business_selling import normalize_phone
         key = normalize_phone(b.customer_phone or "")
+        if ctx is not None:
+            return bool(key) and ctx.opted_out(b.business_id, key)
         return bool(key) and MG.is_opted_out(b.business_id, key)
     except Exception:  # noqa: BLE001 — a display flag never breaks the list
         log.exception("booking: stopped flag")
@@ -678,9 +700,58 @@ def send_due_reminders(now=None, limit=500):
 
 
 # ===================================================================== serialise
-def booking_dict(b, lang, for_business=True, now=None):
+class ListCtx:
+    """speed-23-29: what booking_dict() reads per booking (the business's
+    booking page, the customer's contact row, the shop's opt-out list),
+    read once for a whole list instead of 3-5 queries per booking. Every
+    answer equals the per-booking read it replaces."""
+
+    def __init__(self, bookings, for_business):
+        from .models import BookingContact, BookingPage
+        rows = list(bookings)
+        bids = {b.business_id for b in rows}
+        self.pages = {p.business_id: p for p in BookingPage.objects.filter(business_id__in=bids)} \
+            if bids else {}
+        self.contacts = {}
+        self._opt = {}
+        if for_business and rows:
+            phones = {b.customer_phone for b in rows if b.customer_phone}
+            for c in BookingContact.objects.filter(business_id__in=bids, phone__in=phones):
+                self.contacts[(c.business_id, c.phone)] = c
+
+    def page(self, b):
+        return self.pages.get(b.business_id)
+
+    def contact(self, b):
+        if not b.customer_phone:
+            return None
+        return self.contacts.get((b.business_id, b.customer_phone))
+
+    def opted_out(self, business_id, key):
+        """== msg_guard.is_opted_out(business_id, key), the shop's lists read once."""
+        from .logic import msg_guard as MG
+        if not key:
+            return False
+        if key.startswith("psid:"):
+            return MG.is_opted_out(business_id, key)
+        st = self._opt.get(business_id)
+        if st is None:
+            from .logic.business_selling import normalize_phone
+            from .models import BizOptOut, ChatThread
+            keys = set(BizOptOut.objects.filter(business_id=business_id).values_list("key", flat=True))
+            try:
+                phones = {normalize_phone(p) for p in (
+                    ChatThread.objects.filter(business_id=business_id, opted_out=True)
+                    .exclude(customer_phone="").values_list("customer_phone", flat=True)[:2000])}
+            except Exception:  # noqa: BLE001 — as is_opted_out: the chat part never raises
+                phones = set()
+            st = self._opt[business_id] = (keys, phones)
+        return key in st[0] or key in st[1]
+
+
+def booking_dict(b, lang, for_business=True, now=None, ctx=None):
     now = now or timezone.now()
-    page = getattr(b.business, "booking_page", None)
+    page = ctx.page(b) if ctx is not None else getattr(b.business, "booking_page", None)
     d = {"id": b.pk, "service": b.service_name, "service_id": b.service_id,
          "staff": b.staff.name if b.staff_id and b.staff else "", "staff_id": b.staff_id,
          "start": L.local(b.start).isoformat(), "end": L.local(b.end).isoformat(),
@@ -699,9 +770,9 @@ def booking_dict(b, lang, for_business=True, now=None):
         d["customer_phone"] = b.customer_phone
         d["thread_id"] = b.thread_id
         d["is_app_user"] = b.customer_user_id is not None
-        c = contact(b.business, b.customer_phone)
+        c = ctx.contact(b) if ctx is not None else contact(b.business, b.customer_phone)
         d["blocked"] = bool(c and c.blocked)
-        d["stopped"] = customer_stopped(b, c)
+        d["stopped"] = customer_stopped(b, c, ctx=ctx)
         d["can"] = [m for m in ("confirmed", "done", "no_show", "cancelled")
                     if L.can_move(b.status, m, "business")
                     and not (m in ("done", "no_show") and now < b.start)]

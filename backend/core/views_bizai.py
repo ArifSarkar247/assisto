@@ -247,9 +247,15 @@ class ProcharView(APIView):
         except ValueError:
             days = 30
         lang = req_lang(request)
-        return Response({"attribution": BP.attribution(prof, days=days),
-                         "best_hours": BP.best_hours(prof),
-                         "weekly": BP.weekly_report(prof, lang)})
+        # speed-23-29: one clock for the three parts, so the weekly report
+        # reuses the same best hours / attribution instead of re-reading them
+        from django.utils import timezone
+        from . import billing
+        now = timezone.now()
+        with billing.config_scope(), BP.read_scope():
+            return Response({"attribution": BP.attribution(prof, days=days, now=now),
+                             "best_hours": BP.best_hours(prof, now=now),
+                             "weekly": BP.weekly_report(prof, lang, now=now)})
 
 
 class ProcharTrackedView(APIView):

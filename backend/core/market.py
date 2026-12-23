@@ -786,16 +786,46 @@ def notify_sellers_new_need(need_id):
         return 0
 
 
-def need_payload(need, viewer, lang, now=None, with_bids=False):
+def need_stats(needs, viewer):
+    """speed-23-29: what need_payload() reads per need (the group-buy joins
+    and the buyer's live-offer count), for a whole list in TWO queries
+    instead of 3-4 per need. {need_id: {"jsum", "jcount", "mine", "bids"}};
+    the values are exactly what the per-need queries return."""
+    m = _m()
+    ids = [n.pk for n in needs]
+    out = {i: {"jsum": 0, "jcount": 0, "mine": None, "bids": 0} for i in ids}
+    if not ids:
+        return out
+    vid = viewer.pk if viewer is not None else None
+    for nid, uid, qty in m.MarketJoin.objects.filter(need_id__in=ids).order_by().values_list(
+            "need_id", "user_id", "quantity"):
+        st = out[nid]
+        st["jsum"] += qty
+        st["jcount"] += 1
+        if uid == vid:
+            st["mine"] = qty
+    own = [n.pk for n in needs if vid is not None and n.buyer_id == vid]
+    if own:
+        for nid in m.MarketBid.objects.filter(need_id__in=own, status__in=("active", "accepted")) \
+                .order_by().values_list("need_id", flat=True):
+            out[nid]["bids"] += 1
+    return out
+
+
+def need_payload(need, viewer, lang, now=None, with_bids=False, stats=None):
     """What `viewer` may see of a need. The buyer's identity is hidden from
-    sellers; budget only when the buyer chose to show it."""
+    sellers; budget only when the buyer chose to show it. `stats` = this
+    need's row of need_stats() (a list endpoint), else read here."""
     now = now or timezone.now()
     is_buyer = viewer is not None and need.buyer_id == viewer.pk
     joined = None
     if viewer is not None and not is_buyer:
-        j = need.joins.filter(user=viewer).first()
-        joined = j.quantity if j else None
-    tq = total_qty(need)
+        if stats is not None:
+            joined = stats["mine"]
+        else:
+            j = need.joins.filter(user=viewer).first()
+            joined = j.quantity if j else None
+    tq = (int(need.quantity) + int(stats["jsum"] or 0)) if stats is not None else total_qty(need)
     p = {
         "id": need.pk, "category": need.category,
         "category_label": category_label(need.category, lang),
@@ -805,7 +835,7 @@ def need_payload(need, viewer, lang, now=None, with_bids=False):
         "area": need.area, "area_label": area_label(need.area, lang),
         "deadline": need.deadline.isoformat(),
         "group_open": need.group_open,
-        "joiners": need.joins.count(),
+        "joiners": stats["jcount"] if stats is not None else need.joins.count(),
         "status": effective_status(need, now),
         "bidding_open": bidding_open(need, now),
         "hidden": not _visible(need),
@@ -817,7 +847,8 @@ def need_payload(need, viewer, lang, now=None, with_bids=False):
         p["budget_max"] = need.budget_max
         p["show_budget"] = need.show_budget
     if is_buyer:
-        p["bid_count"] = need.bids.filter(status__in=("active", "accepted")).count()
+        p["bid_count"] = (stats["bids"] if stats is not None
+                          else need.bids.filter(status__in=("active", "accepted")).count())
     if with_bids and (is_buyer or joined is not None):
         p["ranking"] = ranked_for(need, lang)
         p["can_accept"] = is_buyer and need.status == "open" and \
@@ -855,12 +886,13 @@ def ranked_for(need, lang):
             "rating_count": s.rating_count,
             "km": distance_km(s.area, need.area),
         })
-    return rank_bids(data, total_qty(need), need.budget_max, lang)
+    return rank_bids(data, pool, need.budget_max, lang)
 
 
 def my_needs(user, lang):
-    rows = _m().MarketNeed.objects.filter(buyer=user).order_by("-created_at")[:50]
-    return [need_payload(n, user, lang) for n in rows]
+    rows = list(_m().MarketNeed.objects.filter(buyer=user).order_by("-created_at")[:50])
+    st = need_stats(rows, user)
+    return [need_payload(n, user, lang, stats=st[n.pk]) for n in rows]
 
 
 def cancel_need(user, need_id):
@@ -886,7 +918,9 @@ def group_feed(user, area, lang, now=None):
                                            content_status__in=("visible", "restored"))
             .exclude(buyer=user).exclude(buyer_id__in=blocked)
             .order_by("-created_at")[:100])
-    out = [need_payload(n, user, lang, now) for n in rows]
+    rows = list(rows)
+    st = need_stats(rows, user)
+    out = [need_payload(n, user, lang, now, stats=st[n.pk]) for n in rows]
     if area in DHAKA_AREAS:
         out.sort(key=lambda p: distance_km(area, p["area"]) or 0.0)
     return out
@@ -947,9 +981,10 @@ def seller_feed(user, lang, now=None):
                 .order_by("-created_at")[:100])
     mine = {b.need_id: b for b in m.MarketBid.objects.filter(
         seller=user, need_id__in=[n.pk for n in rows])}
+    st = need_stats(rows, user)
     out = []
     for n in rows:
-        p = need_payload(n, user, lang, now)
+        p = need_payload(n, user, lang, now, stats=st[n.pk])
         p["km"] = distance_km(s.area, n.area)
         b = mine.get(n.pk)
         p["my_bid"] = bid_payload(b) if b else None
@@ -1127,10 +1162,12 @@ def _after_accept(deal_ids):
             pass
 
 
-def deal_payload(d, viewer, lang):
+def deal_payload(d, viewer, lang, sellers=None):
+    """`sellers` = {user_id: MarketSeller (business joined)} for a list
+    (speed-23-29: one query for every deal instead of two per deal)."""
     me_buyer = d.buyer_id == viewer.pk
     other = d.seller if me_buyer else d.buyer
-    s = seller_row(d.seller)
+    s = sellers.get(d.seller_id) if sellers is not None else seller_row(d.seller)
     shop = (s.business.shop_name if s and s.business_id and s.business else "") if s else ""
     return {
         "id": d.pk, "need_id": d.need_id, "title": d.need.title,
@@ -1150,7 +1187,10 @@ def my_deals(user, lang):
     from django.db.models import Q
     rows = (_m().MarketDeal.objects.filter(Q(buyer=user) | Q(seller=user))
             .select_related("need", "buyer", "seller").order_by("-created_at")[:100])
-    return [deal_payload(d, user, lang) for d in rows]
+    rows = list(rows)
+    sellers = {x.user_id: x for x in _m().MarketSeller.objects.filter(
+        user_id__in={d.seller_id for d in rows}).select_related("business")} if rows else {}
+    return [deal_payload(d, user, lang, sellers=sellers) for d in rows]
 
 
 def deal_act(user, deal_id, action, rating=None):
