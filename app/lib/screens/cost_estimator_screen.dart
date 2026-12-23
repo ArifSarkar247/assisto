@@ -54,12 +54,20 @@ const int _maxComponents = 200;
 // ------------------------------------------------------- engine mirror
 // Integer-poisha math mirroring cost_estimator.py. Blanks → 0, deterministic.
 
+// rel36: every number field parses through widgets/num_input.dart — a
+// Bangla keyboard's digits (U+09E6..), "Tk"/taka sign and "1,200" all read;
+// before, double.tryParse turned Bangla digits into 0 (total ৳0.00).
+@visibleForTesting
+int ceToPoisha(String? taka) => _toPoisha(taka);
+@visibleForTesting
+double ceToQty(String? value) => _toQty(value);
+@visibleForTesting
+int ceToInt(String? value) => _toInt(value);
+
 int _toPoisha(String? taka) {
-  final s = (taka ?? '').replaceAll(',', '').trim();
-  if (s.isEmpty) return 0;
-  final v = double.tryParse(s);
-  if (v == null || v < 0) return 0;
-  return (v * 100).round();
+  final p = takaToPoishaInput(taka);
+  if (p == null || p < 0) return 0;
+  return p;
 }
 
 String _takaStrRaw(int poisha) {
@@ -77,18 +85,14 @@ String _takaStrRaw(int poisha) {
 
 /// lifebar: quantities may be decimal (2.5 kg, 1.5 days) — never truncated.
 double _toQty(String? value) {
-  final s = (value ?? '').replaceAll(',', '').trim();
-  if (s.isEmpty) return 0;
-  final v = double.tryParse(s);
-  if (v == null || v < 0) return 0;
+  final v = parseNumInput(value);
+  if (v == null || v < 0 || v.isNaN || v.isInfinite) return 0;
   return v;
 }
 
 int _toInt(String? value) {
-  final s = (value ?? '').replaceAll(',', '').trim();
-  if (s.isEmpty) return 0;
-  final v = double.tryParse(s);
-  if (v == null || v < 0) return 0;
+  final v = parseNumInput(value);
+  if (v == null || v < 0 || v.isNaN || v.isInfinite) return 0;
   return v.toInt();
 }
 
@@ -214,11 +218,25 @@ class _CostEstimatorScreenState extends State<CostEstimatorScreen>
   bool get _hasAnyData =>
       _rows.any((r) => r.name.text.trim().isNotEmpty || r.qty.text.trim().isNotEmpty);
 
+  // rel36: a second tap while the first Save is on its way used to create a
+  // second row (the new id was not known yet). Busy guard, always released.
+  bool _saving = false;
+
   Future<void> _saveProject() async {
+    if (_saving) return;
     if (!_hasAnyData) {
       _toast(t.ceErrEmpty);
       return;
     }
+    _saving = true;
+    try {
+      await _saveProjectNow();
+    } finally {
+      _saving = false;
+    }
+  }
+
+  Future<void> _saveProjectNow() async {
     final comps = _rows
         .map((r) => {
               'name': r.name.text.trim(),
@@ -507,6 +525,7 @@ class _CostEstimatorScreenState extends State<CostEstimatorScreen>
           const SizedBox(height: Gap.lg),
         ],
         TextField(
+          key: const ValueKey('ce-name'), // rel36: E2E handle
           controller: _name,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
@@ -697,6 +716,7 @@ class _ComponentCard extends StatelessWidget {
             ),
         ]),
         TextField(
+          key: ValueKey('ce-item-$index'), // rel36: E2E handle
           controller: row.name,
           onChanged: (_) => onChanged(),
           textInputAction: TextInputAction.next,
@@ -712,6 +732,7 @@ class _ComponentCard extends StatelessWidget {
         LayoutBuilder(builder: (context, c) {
           final need = 120 * MediaQuery.textScalerOf(context).scale(1);
           final qtyF = TextField(
+            key: ValueKey('ce-qty-$index'), // rel36: E2E handle
             controller: row.qty,
             keyboardType: TextInputType.number,
             onChanged: (_) => onChanged(),
@@ -722,6 +743,7 @@ class _ComponentCard extends StatelessWidget {
             ),
           );
           final unitF = TextField(
+            key: ValueKey('ce-unit-$index'), // rel36: E2E handle
             controller: row.unit,
             keyboardType:
                 const TextInputType.numberWithOptions(decimal: true),
@@ -734,6 +756,7 @@ class _ComponentCard extends StatelessWidget {
             ),
           );
           final minF = TextField(
+            key: ValueKey('ce-min-$index'), // rel36: E2E handle
             controller: row.minutes,
             keyboardType: TextInputType.number,
             onChanged: (_) => onChanged(),
@@ -922,14 +945,18 @@ class _TotalsCard extends StatelessWidget {
         line(t.ceSubtotal, subtotal),
         if (contingencyPct > 0) line(t.ceContingencyLine(fmtInt(context, contingencyPct)), contingency),
         const Divider(height: Gap.lg),
-        line(t.ceTotalCost, totalCost, strong: true),
+        KeyedSubtree(
+            key: const ValueKey('ce-total'), // rel36: E2E handle
+            child: line(t.ceTotalCost, totalCost, strong: true)),
         const SizedBox(height: Gap.xxs),
         line(t.ceTotalTime, totalTime),
         line(t.ceBand, band),
         const SizedBox(height: Gap.md),
         Row(children: [
           Expanded(
-            child: DsButton(onPressed: onSave, icon: Icons.bookmark_outline_rounded, label: t.save),
+            child: DsButton(
+                key: const ValueKey('ce-save'), // rel36: E2E handle
+                onPressed: onSave, icon: Icons.bookmark_outline_rounded, label: t.save),
           ),
           const SizedBox(width: Gap.sm),
           DsButton.secondary(onPressed: onCopy, icon: Icons.copy_rounded, label: t.copy),
