@@ -526,6 +526,12 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// speed359: completes once [initLite] has read the session token from
+  /// secure storage (before GET /me) — the bubble then fetches its chat
+  /// (identity + Circle row) side by side with /me instead of after it.
+  final Completer<void> _liteTokenRead = Completer<void>();
+  Future<void> get liteTokenRead => _liteTokenRead.future;
+
   /// bubbles (owner 2 Nov): the floating chat window's OWN engine needs only
   /// language/theme prefs, the session token and who is signed in. No local
   /// db, no sync, no background poller, never clears the session on a 401
@@ -537,6 +543,8 @@ class AppState extends ChangeNotifier {
     try {
       api.token = await SecretStore.instance.read('token');
     } catch (_) {}
+    // speed359: the bubble starts fetching its chat now, while GET /me runs
+    if (!_liteTokenRead.isCompleted) _liteTokenRead.complete();
     if (api.token != null) {
       try {
         user = await api.me();

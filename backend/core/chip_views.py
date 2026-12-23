@@ -62,11 +62,19 @@ class ChipListView(APIView):
 
     def get(self, request):
         from .models import VehicleTracker
+        from . import billing, req_memo
         if not flag_on(request.user):
             return _off()
+        # speed359: the pricing row and each Circle check once per request,
+        # an owned chip's school plan with the chip (one JOIN). Same bytes.
+        with req_memo.scope(), billing.config_scope():
+            return self._list(request)
+
+    def _list(self, request):
+        from .models import VehicleTracker
         now = timezone.now()
         own = list(VehicleTracker.objects.filter(owner=request.user, kind="chip")
-                   .select_related("owner", "child_user"))
+                   .select_related("owner", "child_user", "school_plan"))
         for t in own:                       # chipbuy2: find mode ends on time
             try:
                 CS.end_find_if_due(t, now)

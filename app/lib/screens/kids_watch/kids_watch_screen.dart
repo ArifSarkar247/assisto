@@ -66,15 +66,15 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
       _loading = true;
       _failed = false;
     });
+    // speed359: the chip list is requested together with the other three
+    // (it used to wait for them); its failure still never hides the watches.
+    final chipsF = _api.chipList().then<Map<String, dynamic>>((v) => v,
+        onError: (Object _) => const <String, dynamic>{});
     try {
       final r = await Future.wait([_api.kwWatches(), _api.smPlans(), _api.kwConfig()]);
       // a chip list failure never hides the watches (shown as empty)
-      Map<String, dynamic> chips = const {};
-      try {
-        chips = await _api.chipList();
-      } catch (_) {
-        // best-effort: chips are optional here; watches + plans still show
-      }
+      // best-effort: chips are optional here; watches + plans still show
+      final Map<String, dynamic> chips = await chipsF;
       if (!mounted) return;
       setState(() {
         _chips = kwRows(chips, 'chips');

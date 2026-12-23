@@ -35,10 +35,14 @@ def _session_for(user, pk):
 def _children(user):
     """My Circle people who are MY child on both sides (one-tap pick)."""
     from .models import CircleMember
+    from . import guardianship
     out = []
-    for m in (CircleMember.objects.filter(user=user, state="accepted", blocked=False,
-                                          relation=KA.CHILD_EDGE)
-              .select_related("peer_user")[:20]):
+    edges = list(CircleMember.objects.filter(user=user, state="accepted", blocked=False,
+                                             relation=KA.CHILD_EDGE)
+                 .select_related("peer_user")[:20])
+    # speed359: both edges of every pair in two queries (were two per child)
+    guardianship.prime_edges(user, [m.peer_user_id for m in edges])
+    for m in edges:
         u = m.peer_user
         if u is not None and KA.is_guardian(user, u):
             out.append({"id": u.pk, "name": KA._name(user, u)})
@@ -51,11 +55,14 @@ class ConfigView(APIView):
     def get(self, request):
         from django.db.models import Q
         from .models import KidAudioConsent, KidsWatch
+        from . import req_memo
         me = request.user
         on = KA.flag_on(me)
-        consents = [KA.consent_row(c, me) for c in KidAudioConsent.objects.filter(
-            Q(guardian=me) | Q(child=me)).select_related("guardian", "child")[:30]]
-        children = _children(me) if on else []
+        # speed359: read-only — names / edges once per request (req_memo)
+        with req_memo.scope():
+            consents = [KA.consent_row(c, me) for c in KidAudioConsent.objects.filter(
+                Q(guardian=me) | Q(child=me)).select_related("guardian", "child")[:30]]
+            children = _children(me) if on else []
         kids = {c["id"] for c in children}
         watches = [{"id": w.pk, "child_name": w.child_name, "child_user_id": w.child_user_id,
                     "sim_phone": w.sim_phone or ""}   # gap-kidswatch: prefill
@@ -195,8 +202,11 @@ class LogView(APIView):
     def get(self, request):
         from django.db.models import Q
         from .models import KidAudioSession
+        from . import req_memo
         me = request.user
         KA.enforce(me)
         rows = (KidAudioSession.objects.filter(Q(guardian=me) | Q(child=me))
                 .select_related("guardian", "child")[:100])
-        return Response({"sessions": [KA.session_row(s, me) for s in rows]})
+        # speed359: each person's name read once per request (was twice per row)
+        with req_memo.scope():
+            return Response({"sessions": [KA.session_row(s, me) for s in rows]})

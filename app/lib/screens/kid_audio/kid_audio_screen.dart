@@ -130,8 +130,11 @@ class _KidAudioScreenState extends State<KidAudioScreen>
       _failed = false;
     });
     try {
-      final c = await _api.kauConfig();
-      final l = await _api.kauLog();
+      // speed359: both requests side by side (the log used to wait for the
+      // config); either failing still shows the same "try again" state
+      final r = await Future.wait([_api.kauConfig(), _api.kauLog()]);
+      final c = r[0];
+      final l = r[1];
       if (!mounted) return;
       setState(() {
         _cfg = c;

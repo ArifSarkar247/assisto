@@ -877,6 +877,14 @@ def notify_owner(subject, body):
 def _reverse_edge(recipient, sender):
     """The recipient's own CircleMember row pointing at `sender` (their chat id
     for this conversation), or None."""
+    # speed359: once per pair per req_memo scope (placing a call read it 3x);
+    # outside a scope this is the plain read, as before
+    from .req_memo import memo
+    return memo(("push.rev_edge", getattr(recipient, "pk", None), getattr(sender, "pk", None)),
+                lambda: _reverse_edge_raw(recipient, sender))
+
+
+def _reverse_edge_raw(recipient, sender):
     from .models import CircleMember
     edge = CircleMember.objects.filter(user=recipient, peer_user=sender).first()
     if edge is None and (getattr(sender, "phone", "") or "").strip():

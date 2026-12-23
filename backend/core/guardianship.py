@@ -91,6 +91,29 @@ def _edge(owner, peer):
                                     blocked=False).first()))
 
 
+def prime_edges(user, peer_ids):
+    """speed359: `user`'s edge to each peer AND each peer's edge back, read in
+    two queries into the request memo (verified_parent / _edge then read
+    none). Same pick as _edge's `.first()` (CircleMember's ordering). Does
+    nothing outside a req_memo scope."""
+    from .models import CircleMember
+    from .req_memo import active, prime
+    ids = [int(i) for i in peer_ids if i]
+    if user is None or not ids or not active():
+        return
+    order = list(CircleMember._meta.ordering or ["pk"])
+    fwd, back = {}, {}
+    for e in CircleMember.objects.filter(user=user, peer_user_id__in=ids, state="accepted",
+                                         blocked=False).order_by(*order):
+        fwd.setdefault(e.peer_user_id, e)
+    for e in CircleMember.objects.filter(user_id__in=ids, peer_user=user, state="accepted",
+                                         blocked=False).order_by(*order):
+        back.setdefault(e.user_id, e)
+    for i in ids:
+        prime(("edge", user.pk, i), fwd.get(i))
+        prime(("edge", i, user.pk), back.get(i))
+
+
 def verified_parent(guardian, child):
     """THE verified-parent rule (one function for every feature): the
     guardian's accepted, unblocked My Circle edge calls the other person
