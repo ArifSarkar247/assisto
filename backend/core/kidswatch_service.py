@@ -215,7 +215,14 @@ def _clock(dt, lang):
     t = dt.astimezone(LOCAL_TZ)
     h = t.hour % 12 or 12
     s = "%d:%02d" % (h, t.minute)
-    return _bn(s) if lang == "bn" else s + (" am" if t.hour < 12 else " pm")
+    if lang != "bn":
+        return s + (" am" if t.hour < 12 else " pm")
+    # bangla-18-59: the Bangla time names the part of the day (the English
+    # one has am/pm) — 'সকাল ৮:০৫', never a bare '৮:০৫'.
+    hr = t.hour
+    part = ("রাত" if hr < 4 else "ভোর" if hr < 6 else "সকাল" if hr < 12 else
+            "দুপুর" if hr < 15 else "বিকাল" if hr < 18 else "সন্ধ্যা" if hr < 20 else "রাত")
+    return "%s %s" % (part, _bn(s))
 
 
 EVENT_TEXT = {
@@ -453,7 +460,7 @@ def quiet_check(now=None):
               "%s-এর ঘড়ি যোগাযোগ করছে না" % n,
               "%s's watch is not connecting" % n,
               ("%s ঘণ্টা ধরে ঘড়ি থেকে কোনো খবর নেই। চার্জ, সিমের ডাটা প্যাক আর ঘড়ি চালু "
-               "আছে কিনা দেখুন। এর মধ্যে SOS ও অবস্থান কাজ করবে না।" % hb),
+               "আছে কিনা দেখুন। ততক্ষণ SOS ও অবস্থান কাজ করবে না।" % hb),
               ("No contact from the watch for %s hours. Check its charge, the SIM's "
                "data pack and that it is switched on. Until then SOS and location "
                "do not work." % he),
