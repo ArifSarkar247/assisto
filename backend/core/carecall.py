@@ -345,7 +345,7 @@ def _status_push(ring, what):
     _tz = rtz(cc.receiver)
     tbn_t, ten_t = time_label(at, "bn", _tz), time_label(at, "en", _tz)
     if what == "missed":
-        tbn = "কেয়ার কল %s — %s দুবার ধরেননি" % (tbn_t, r_name)
+        tbn = "কেয়ার কল %s — %s দুবার কল ধরেননি" % (tbn_t, r_name)
         ten = "Care Call %s — %s did not answer twice" % (ten_t, r_name)
         bbn, ben = "এখনই কল করুন। “%s”" % cc.text, "Call them now. “%s”" % cc.text
     elif what == "late":
