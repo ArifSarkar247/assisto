@@ -377,6 +377,65 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
       echo "low_power=$(timeout 10 adb shell settings get global low_power 2>/dev/null | tr -d '\r')" ;;
     assist)
       timeout 20 adb shell am start -a android.intent.action.ASSIST -n "$PKG/com.assisto.assisto.voice.AssistEntryActivity" 2>&1 | tail -2 ;;
+    # rows 18 + 59 (ci/rows-18-59): money from notifications, the after-call
+    # note and the child's emergency audio with the REAL listener / shade /
+    # modem (tools/reality/notif_host.py; sample SMS texts, no real data).
+    #   cm_access   Notification access for Assisto (what the user grants in
+    #               Settings) + notification permission for the SMS app
+    #   cm_live     wait until Android has BOUND Assisto's listener
+    #   cm_sms_bkash / cm_sms_bkash_again (same TrxID) / cm_sms_otp: an SMS
+    #               at the modem; waits for (or proves the absence of) the
+    #               "save to khata?" prompt and measures it
+    #   cm_tap_money   pull the shade down, tap the ৳500 prompt
+    #   cm_call_tap    a 12 s SIM call (rings, answered, hung up) -> the
+    #                  "Call ended — anything to remember?" prompt -> tap it
+    #   kau_notice     the emergency-audio foreground notice (title + Stop)
+    #   kau_tap_stop   tap Stop on that notice in the shade
+    #   app_bgfg       Home, then Assisto again from the launcher (a resume)
+    cm_access)
+      SMSAPP=$(timeout 10 adb shell cmd role get-role-holders android.app.role.SMS 2>/dev/null | tr -d '\r')
+      echo "sms_app=$SMSAPP"
+      [ -n "$SMSAPP" ] && timeout 10 adb shell pm grant "$SMSAPP" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+      timeout 10 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+      timeout 15 adb shell cmd notification allow_listener "$PKG/$PKG.notiflisten.AssistoNotifListener" 2>&1 | head -2
+      echo "dialer=$(timeout 10 adb shell cmd role get-role-holders android.app.role.DIALER 2>/dev/null | tr -d '\r')"
+      echo "granted=$(timeout 10 adb shell settings get secure enabled_notification_listeners 2>/dev/null | grep -c AssistoNotifListener)" ;;
+    cm_live)
+      CM_COMP="$PKG/$PKG.notiflisten.AssistoNotifListener"
+      live=0
+      for i in $(seq 1 25); do
+        if timeout 40 adb shell dumpsys notification 2>/dev/null | grep -A40 'Live notification listeners' | grep -q AssistoNotifListener; then live=1; break; fi
+        if [ "$i" = 8 ] || [ "$i" = 16 ]; then
+          timeout 15 adb shell cmd notification disallow_listener "$CM_COMP" >/dev/null 2>&1; sleep 2
+          timeout 15 adb shell cmd notification allow_listener "$CM_COMP" >/dev/null 2>&1
+        fi
+        sleep 2
+      done
+      echo "listener_live=$live" ;;
+    cm_sms_bkash|cm_sms_bkash_again)
+      timeout 90 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" sms 16247 \
+        "আপনি ০১৭১২৩৪৫৬৭৮ নম্বর থেকে ৫০০ টাকা পেয়েছেন। ফি ০ টাকা। ব্যালেন্স ১,২৫০ টাকা। TrxID 9JK7AB12CD" \
+        '৳(৫০০|500)' 40 2>&1 ;;
+    cm_sms_otp)
+      timeout 60 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" sms 16247 \
+        "Your bKash verification code is 482913. Never share it with anyone. Balance Tk 500" \
+        '৳(৪৮২|482|৫০০|500)' 15 2>&1 ;;
+    cm_tap_money)
+      timeout 90 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" tap "$OUT/shots/$2.png" \
+        '৳(৫০০|500)' 2>&1 ;;
+    cm_call_tap)
+      timeout 150 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" simcall 01811000555 12 \
+        'কল শেষ|Call ended' 40 2>&1
+      timeout 90 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" tap "$OUT/shots/$2.png" \
+        'কল শেষ|Call ended' 2>&1 | sed 's/^/tap_/' ;;
+    kau_notice)
+      timeout 60 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" notif \
+        'জরুরি অবস্থায় বাবা/মা শুনছেন|Emergency: your parent is listening' 2>&1 ;;
+    kau_tap_stop)
+      timeout 90 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" tap "$OUT/shots/$2.png" \
+        '^(বন্ধ করুন|Stop|STOP)$' 'জরুরি অবস্থায় বাবা/মা শুনছেন|Emergency: your parent is listening' 2>&1 ;;
+    app_bgfg)
+      timeout 60 python3 "$GITHUB_WORKSPACE/tools/reality/notif_host.py" bgfg 2>&1 ;;
     *) echo "unknown verb $1" ;;
   esac
 }

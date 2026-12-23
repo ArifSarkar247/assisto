@@ -136,6 +136,10 @@ BOARD = {
     "tp1_data_771_772": [41], "tp2_live_three_riders": [41], "tp3_freshness_ladder": [41],
     "tp4_paste_16318": [41], "tp5_station_checkin": [41], "tp6_offline_pack": [41],
     "tp7_user_path_alarm": [41],
+    # rows-18-59: money from notifications + after-call note (e2e.yml group=start+callmoney)
+    # and the child's emergency audio on the child's phone (group=start+kidaudio)
+    "cm1_money_notif_review_save": [18], "cm2_callnote_sim_call": [18],
+    "kau1_child_emergency_audio": [59],
 }
 ALLOW_SKIP = set()   # Care Call is on main since build 314: a skip is NOT green
 
@@ -256,6 +260,14 @@ def expected():
         # train-real: Train Tracker flows (e2e.yml group=start+trainproof)
         files = ["app/integration_test/flows/train_proof_flow.dart"]
         pat = r"realityFlow\(\s*'(tp\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "callmoney" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # rows-18-59: row 18 on the real listener (e2e.yml group=start+callmoney)
+        files = ["app/integration_test/flows/rows_18_59_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(cm\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+    if "kidaudio" in os.environ.get("REALITY_ONLY", "").split("+"):
+        # rows-18-59: row 59 on the child's phone (e2e.yml group=start+kidaudio)
+        files = ["app/integration_test/flows/rows_18_59_proof_flow.dart"]
+        pat = r"realityFlow\(\s*'(kau\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "gcall3" in os.environ.get("REALITY_ONLY", "").split("+"):
         # gcall3: group calls on two emulators (e2e.yml group=start+gcall3)
         files = ["app/integration_test/flows/calls_two_emu_flow.dart"]
@@ -317,7 +329,7 @@ def main():
             round(r["seconds"] or 0), (fs["name"] + ": " + (fs["detail"] or ""))[:120] if fs else ""))
     # antitheft-nine: the measured numbers (latency, battery) live in the notes
     md += [""] + ["- %s: %s" % (r["id"], r["note"][:600]) for r in rows
-                  if r["id"].startswith("at") and r["note"]]
+                  if (r["id"].startswith("at") or r["id"].startswith(("cm", "kau"))) and r["note"]]
     md += ["", "server outbox: `%s`" % json.dumps(kinds)]
     (out / "e2e_proof.md").write_text("\n".join(md) + "\n")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
