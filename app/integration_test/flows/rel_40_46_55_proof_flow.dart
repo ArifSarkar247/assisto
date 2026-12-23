@@ -190,9 +190,15 @@ void registerRel404655Flows() {
     int? rid;
     await f.step('back online: two taps in a row -> ONE request on the server', () async {
       final submit = find.byKey(const ValueKey('bp-req-submit'));
+      FocusManager.instance.primaryFocus?.unfocus(); // no keyboard over the button
+      await f.pumpFor(const Duration(seconds: 1));
       await f.scrollTo(submit);
-      await f.tester.tap(submit, warnIfMissed: false);
-      await f.tester.tap(submit, warnIfMissed: false);
+      await f.tester.ensureVisible(submit);
+      await f.pumpFor(const Duration(milliseconds: 600));
+      await f.waitFor(submit.hitTestable(), what: 'the send button on screen');
+      // two taps back to back (no frame between them)
+      await f.tester.tap(submit.hitTestable().first, warnIfMissed: false);
+      await f.tester.tap(submit.hitTestable().first, warnIfMissed: false);
       await f.pumpFor(const Duration(seconds: 4));
       await f.eventually('the request is live on the server', () async {
         final mine = await _mine(api, hospital);
