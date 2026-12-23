@@ -156,11 +156,10 @@ class _SellerInboxScreenState extends State<SellerInboxScreen> {
       );
     }
 
-    // design-14-37: the five filters wrap onto two lines — all visible at
-    // once (three were hidden off the right edge)
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
-      child: Wrap(runSpacing: Gap.xs, children: [
+      child: Row(children: [
         chip(t.bv2FilterAll(_n('all')), '', false),
         chip(t.s2FilterNeedsReply(_n('attention')), 'attention', false),
         chip(t.s2FilterAiHandled(_n('agent')), 'agent', false),
@@ -309,11 +308,15 @@ class _SellerInboxScreenState extends State<SellerInboxScreen> {
                 style: AType.bodyMedium.copyWith(color: unread > 0 ? ds.text : ds.muted)),
             const SizedBox(height: Gap.xs),
             Row(children: [
-              Flexible(
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
                   child: BizStatusChip(
-                      label: bv2StatusLabel(t, status), color: bv2StatusColor(context, status))),
+                      label: bv2StatusLabel(t, status), color: bv2StatusColor(context, status)),
+                ),
+              ),
               if (badge > 0) ...[
-                const Spacer(),
+                const SizedBox(width: Gap.sm),
                 Badge(label: Text(bd(context, badge))),
               ],
             ]),

@@ -884,11 +884,13 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
           const SizedBox(height: Gap.sm),
           batch,
         ] else
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: camera),
-            const SizedBox(width: Gap.sm),
-            Expanded(child: batch),
-          ]),
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: camera),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: batch),
+            ]),
+          ),
         if (!_c.free) ...[
           const SizedBox(height: Gap.md),
           Align(
@@ -1032,11 +1034,11 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
               label: Text(t.psChangePhoto),
             ),
           ]),
-      // design-14-37: the two free-preview notes as one short line, so the
-      // main action (Enhance) moves up into view
-      if (_c.free)
-        _infoLine(Icons.lock_outline_rounded,
-            _c.secureActive ? '${t.psPreviewNote} ${t.psSecureOn}' : t.psPreviewNote),
+      if (_c.free) ...[
+        _infoLine(Icons.lock_outline_rounded, t.psPreviewNote),
+        if (_c.secureActive)
+          _infoLine(Icons.no_photography_rounded, t.psSecureOn),
+      ],
     ]);
   }
 
@@ -1118,9 +1120,8 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
         icon: Icons.auto_fix_high_rounded,
         title: t.psEnhanceTitle,
         children: [
-          Text(t.psEnhanceBody,
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-          const SizedBox(height: Gap.md),
+          // design-14-37: strength + the Enhance button first (they were
+          // below the fold), the explanation right under the button
           Text(t.psStrength,
               style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: Gap.xs),
@@ -1156,7 +1157,9 @@ class _PhotoStudioScreenState extends State<PhotoStudioScreen>
               label: Text(t.psEnhanceButton),
             ),
           ),
-          const SizedBox(height: Gap.xs),
+          const SizedBox(height: Gap.sm),
+          Text(t.psEnhanceBody,
+              style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
           _infoLine(Icons.face_retouching_natural_rounded, t.psEnhanceHow),
           if (_c.lastReport.aiUsed && _c.session?.edited == true) ...[
             const SizedBox(height: Gap.sm),

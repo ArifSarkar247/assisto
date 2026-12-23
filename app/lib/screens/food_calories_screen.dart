@@ -544,9 +544,14 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
-          Text(
-            t.foodGramsValue(_n(grams)),
-            style: AType.bodyLarge.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w700),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              t.foodGramsValue(_n(grams)),
+              maxLines: 1,
+              style: AType.bodyLarge.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),

@@ -57,7 +57,7 @@ const cmps = <Cmp>[
   // 26 — row 37, food photo -> calories
   Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
   Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — নেট নেই', 'Food calories — offline'),
+  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — লোড হয়নি', 'Food calories — load failed'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
