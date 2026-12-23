@@ -75,8 +75,33 @@ class _Base(APITestCase):
     def _ingest(self, items, **extra):
         body = {"items": items, "sent_at": timezone.now().isoformat()}
         body.update(extra)
-        return self.client.post("/api/v1/security/engine/ingest", body,
+        r = self.client.post("/api/v1/security/engine/ingest", body,
                                 format="json", HTTP_X_ASSISTO_ENGINE=self.token)
+        self.__dict__.setdefault("_diag", []).append(
+            (body, r.status_code, {k: (r.data or {}).get(k) for k in
+                                   ("accepted", "duplicate", "rejected", "ok", "reason")}))
+        return r
+
+    def _callTestMethod(self, method):  # TEMP flaky probe
+        try:
+            return super()._callTestMethod(method)
+        except BaseException:
+            import django.utils.timezone as _tzm
+            import sys, threading
+            out = ["FLAKYPROBE %s" % self.id(),
+                   "now=%r tznow=%r mod=%r" % (timezone.now(), _tzm.now, getattr(_tzm.now, "__module__", None)),
+                   "phone=%s eng=%s owner=%s" % (self.phone.pk, self.eng.pk, self.owner.pk),
+                   "threads=%r" % [t.name for t in threading.enumerate()]]
+            for d in self.__dict__.get("_diag", []):
+                out.append("ingest %r" % (d,))
+            for e in AntiTheftEvent.objects.all().order_by("id"):
+                out.append("ev id=%s phone=%s cid=%s kind=%s at=%s alerted=%s esc=%s data=%r" % (
+                    e.pk, e.phone_id, e.client_id, e.kind, e.at, e.alerted, e.escalate_at, e.data))
+            out.append("phones=%r" % list(ProtectedPhone.objects.values_list("id", "owner_id")))
+            out.append("engines=%r" % list(AntiTheftEngine.objects.values_list("id", "phone_id", "enabled")))
+            out.append("users=%r" % list(User.objects.values_list("id", "phone")[:20]))
+            sys.stderr.write("\n".join(out) + "\nFLAKYPROBE-END\n")
+            raise
 
     def _notifs(self, user, kind=None):
         qs = NotifEvent.objects.filter(user=user, meta__has_key="antitheft_kind")
