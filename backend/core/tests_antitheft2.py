@@ -177,6 +177,45 @@ class LocationIngestTests(_Base):
         self.assertFalse(st["location"]["has_fix"])
 
 
+class EpochMillisTests(_Base):
+    """flaky-antitheft (23 Dec): the engine's epoch-millis `at` must never be
+    read as a basic-ISO date. 1798011291032 (23 Dec 2026 07:34:51.032 UTC)
+    went through datetime.fromisoformat as 1798-01-12 10:32 -> "too_old" ->
+    the event was dropped (CI went red ~50 min of every ~2.8 h)."""
+    MS = 1798011291032   # parses as an ISO date in Python 3.11+
+
+    def _real(self):
+        from datetime import datetime, timezone as dt_tz
+        return datetime.fromtimestamp(self.MS / 1000.0, tz=dt_tz.utc)
+
+    def test_millis_that_look_like_an_iso_date_parse_as_millis(self):
+        real = self._real()
+        for raw in (self.MS, str(self.MS), " %d " % self.MS, float(self.MS)):
+            self.assertEqual(at._parse(raw), real, raw)
+        when, ok = at.corrected_at(self.MS, timedelta(0), real + timedelta(hours=2))
+        self.assertTrue(ok)
+        self.assertEqual(when, real)
+
+    def test_iso_strings_and_junk_unchanged(self):
+        self.assertEqual(at._parse("2026-12-23T09:34:51+00:00"), self._real().replace(microsecond=0))
+        self.assertIsNone(at._parse("not a time"))
+        self.assertIsNone(at._parse(True))
+        self.assertIsNone(at._parse(None))
+
+    def test_ingest_in_the_window_keeps_the_event(self):
+        real = self._real()
+        with mock.patch("django.utils.timezone.now", return_value=real + timedelta(seconds=1)):
+            r = self._ingest([
+                {"id": "hb-ms", "kind": "heartbeat", "at": self.MS,
+                 "lat": 23.7, "lng": 90.4, "acc": 25, "fix_at": self.MS},
+                {"id": "lb-ms", "kind": "low_battery", "at": self.MS, "battery": 18}])
+        self.assertEqual(r.status_code, 200, r.data)
+        self.assertEqual(r.data["rejected"], [])
+        self.assertEqual(sorted(r.data["accepted"]), ["hb-ms", "lb-ms"])
+        self.assertEqual(self._ev("lb-ms").at, real)
+        self.assertEqual(self._notifs(self.family, "low_battery").count(), 1)
+
+
 # ---------------------------------------------------------------- 2. routing
 class RoutingTests(_Base):
     def test_alert_goes_to_trusted_contact_only_never_the_phone(self):
