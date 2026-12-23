@@ -168,9 +168,11 @@ String _latin(String s) {
   return o;
 }
 
+/// Real async (call it inside f.eventually, or wrap it in f.net — never both:
+/// a nested runAsync never completes).
 Future<List<Map<String, dynamic>>> _docs(RFlow f, String title) async {
   // compared digit-blind (the run tag may come back in either script)
-  final all = await f.net(() => _apiA(f).listDocuments());
+  final all = await _apiA(f).listDocuments();
   final mine = all.where((d) => _latin('${d['title']}').trim() == _latin(title)).toList();
   if (mine.isEmpty && all.isNotEmpty && !_noted) {
     _noted = true;
@@ -204,7 +206,7 @@ void registerRel39VaultProofFlows() {
         final tag = '$_tag';
         Map<String, dynamic>? got;
         await f.eventually('the Bangla-named document on the server', () async {
-          final all = await f.net(() => _apiA(f).listDocuments());
+          final all = await _apiA(f).listDocuments();
           for (final d in all) {
             if (_latin('${d['title']}').contains(tag) && !'${d['title']}'.startsWith('NID')) got = d;
           }
@@ -315,14 +317,14 @@ void registerRel39VaultProofFlows() {
       } finally {
         await _net(f, 'unblock');
       }
-      if ((await _docs(f, title)).isNotEmpty) throw TestFailure('saved while "offline"?');
+      if ((await f.net(() => _docs(f, title))).isNotEmpty) throw TestFailure('saved while "offline"?');
     });
     await f.step('back online: the same document saves exactly once', () async {
       await f.pumpFor(const Duration(seconds: 3));
       await _addDoc(f, title);
       await f.eventually('the document on the server', () async => (await _docs(f, title)).isNotEmpty);
       await f.pumpFor(const Duration(seconds: 2));
-      final n = (await _docs(f, title)).length;
+      final n = (await f.net(() => _docs(f, title))).length;
       if (n != 1) throw TestFailure('$n copies on the server (want 1)');
       await f.waitFor(_listed(title), seconds: 15, what: 'the document in the list');
     });
