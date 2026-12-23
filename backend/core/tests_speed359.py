@@ -172,6 +172,8 @@ class Speed359Tests(TestCase):
         ac, _ = self.pair(a, c)
         ca = self.api(a)
         self.call("rtc_turn", ca, "GET", V + "/rtc/turn")
+        # the callee's app is open (it polls for calls) -> the call RINGS
+        self.call("incoming_before", self.api(b), "GET", V + "/circle/calls/incoming")
         self.tick()
         r = self.call("place_voice", ca, "POST", V + "/circle/%d/call" % ab.pk,
                       {"kind": "voice", "client_call_id": "spd359-voice-1"})

@@ -176,8 +176,15 @@ void registerSpeedproof3Flows() {
       return;
     }
     final member = {'id': mid, 'name': Seed.nameB};
+    final apiB = await f.h.backend(userB: true);
     for (final k in const ['voice_cold', 'voice_warm', 'video_warm']) {
       await f.backToHome();
+      // B's app is open (it polls for calls) -> A's call really RINGS
+      await f.net(() async {
+        try {
+          await apiB.getJson('/circle/calls/incoming');
+        } catch (_) {}
+      });
       final video = k.startsWith('video');
       final app = f.app;
       final c = CallController(
