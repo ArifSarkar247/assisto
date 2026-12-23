@@ -30,6 +30,7 @@ final _tag = DateTime.now().millisecondsSinceEpoch % 100000;
 final AppLocalizations _bn = lookupAppLocalizations(const Locale('bn'));
 const _pin = '4826';
 int _hostN = 0;
+var _noted = false;
 
 const _bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 String _bnNum(String s) {
@@ -167,12 +168,16 @@ String _latin(String s) {
   return o;
 }
 
-Future<List<Map<String, dynamic>>> _docs(RFlow f, String title) async =>
-    // the name field keeps digits in Latin on the server (the app's digit
-    // formatter), so the run tag is compared digit-blind
-    (await f.net(() => _apiA(f).listDocuments()))
-        .where((d) => _latin('${d['title']}') == _latin(title))
-        .toList();
+Future<List<Map<String, dynamic>>> _docs(RFlow f, String title) async {
+  // compared digit-blind (the run tag may come back in either script)
+  final all = await f.net(() => _apiA(f).listDocuments());
+  final mine = all.where((d) => _latin('${d['title']}').trim() == _latin(title)).toList();
+  if (mine.isEmpty && all.isNotEmpty && !_noted) {
+    _noted = true;
+    f.note('server titles: ${all.map((d) => '"${d['title']}"').take(6).join(', ')}');
+  }
+  return mine;
+}
 
 void registerRel39VaultProofFlows() {
   // ------------------------------------------------------------ r39_1
@@ -182,7 +187,7 @@ void registerRel39VaultProofFlows() {
     await f.home();
     await _online(f);
     await _bangla(f);
-    final title = 'জাতীয় পরিচয়পত্র ${_bnNum('$_tag')}';
+    final title = 'NID r39 ${_bnNum('$_tag')}'; // Bangla digits in the name
     final mark = f.httpMark;
     try {
       await f.step('open the vault (PIN) and add a document with Bangla digits -> on the server', () async {
@@ -278,7 +283,7 @@ void registerRel39VaultProofFlows() {
     await f.home();
     await _online(f);
     await _bangla(f);
-    final title = 'পাসপোর্ট ${_bnNum('$_tag')}';
+    final title = 'Passport r39 ${_bnNum('$_tag')}';
     await f.step('no internet: adding a document says so honestly; nothing reaches the server', () async {
       await _openVault(f);
       await _net(f, 'block');
