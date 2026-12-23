@@ -51,8 +51,15 @@ QUERIES_BEFORE = {
     "row47_bubble": {"group": 8, "group_peer": 8, "me": 1, "me_en": 1, "members_1": 24, "members_2": 24},
     "row59_kids": {"chips_aunt": 3, "chips_mom": 9, "config_aunt": 2, "config_mom": 2, "ka_config_mom": 11, "ka_config_rina": 3, "ka_config_tomal": 3, "ka_log_mom": 13, "ka_log_mom_en": 13, "ka_log_rina": 13, "ka_log_tomal": 1, "plans_aunt": 10, "plans_mom": 8, "voice_aunt": 3, "voice_mom": 2, "voice_mom_w2": 2, "watches_aunt": 5, "watches_mom": 11},
 }
-# ceilings (a ceiling is never raised — a speed fix only ever lowers it)
-QUERIES = {}
+# ceilings after speed359 (measured on the new code, checks 51443662101;
+# a ceiling is never raised — a speed fix only ever lowers it)
+QUERIES = {
+    "row03_calls": {"calls_log": 3, "calls_log_en": 3, "cancel": 23, "incoming_before": 6, "incoming_callee": 6, "place_video": 4, "place_voice": 23, "place_voice_again": 12, "rtc_turn": 0, "status_callee": 3, "status_caller": 2},
+    "row19_wake": {"voice_config_bn": 0, "voice_config_en": 0},
+    "row29_interview": {"feedback_bn": 0, "feedback_en": 0, "role_bank": 0, "roles_bn": 0, "sessions": 1, "sessions_en": 1},
+    "row47_bubble": {"group": 8, "group_peer": 8, "me": 1, "me_en": 1, "members_1": 8, "members_2": 8},
+    "row59_kids": {"chips_aunt": 3, "chips_mom": 6, "config_aunt": 2, "config_mom": 2, "ka_config_mom": 7, "ka_config_rina": 3, "ka_config_tomal": 3, "ka_log_mom": 3, "ka_log_mom_en": 3, "ka_log_rina": 3, "ka_log_tomal": 1, "plans_aunt": 6, "plans_mom": 6, "voice_aunt": 3, "voice_mom": 2, "voice_mom_w2": 2, "watches_aunt": 5, "watches_mom": 8},
+}
 
 
 class _Clock:
