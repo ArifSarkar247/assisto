@@ -899,6 +899,7 @@ void registerTrainProofFlows() {
         await f.waitFor(find.text(t.mtpNotCounted), what: '"Check-in not counted"');
         await f.waitFor(_sees('${bn ? st1['bn'] : st1['en']}'), what: 'the station on my line');
         await f.waitFor(find.text(_d(bn, '+10')), what: '+10');
+        await f.scrollTo(_k('mtp_trust')); // the last card: below the fold
         await f.waitFor(find.text(t.mtpTrust), what: 'the honesty note');
       });
     });

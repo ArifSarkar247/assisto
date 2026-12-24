@@ -198,14 +198,19 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
     super.dispose();
   }
 
+  int _seq = 0; // mock-21: only the NEWEST search may fill the list
+
   Future<void> _load() async {
+    final seq = ++_seq;
     setState(() {
       _loading = true;
       _failed = false;
     });
     try {
       final r = await _api.trainSearch(_q.text);
-      if (!mounted) return;
+      // a slower, older answer (e.g. the first empty-query load arriving
+      // after "771") must never replace the newer one (e2e run 51636191662)
+      if (!mounted || seq != _seq) return;
       setState(() {
         _trains = [for (final t in (r['trains'] as List? ?? const [])) Map<String, dynamic>.from(t as Map)];
         _loading = false;
@@ -215,7 +220,7 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
       // train-e2e: no internet -> the same list from the offline pack
       // (the train page then shows the tower / timetable estimate)
       final p = await TrainOfflineStore.I.load();
-      if (!mounted) return;
+      if (!mounted || seq != _seq) return;
       final rows = p == null ? <Map<String, dynamic>>[] : trainOfflineSearch(p, _q.text);
       setState(() {
         _loading = false;
