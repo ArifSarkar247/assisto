@@ -155,10 +155,10 @@ def reset_process_caches():
 
 
 # ---------------------------------------------------------------- QuranEnc
-def qe_version(key, http=None):
+def qe_version(key, http=None, fresh=False):
     """Publisher's current version of a translation (cached 24 h)."""
     ck = "qv:ver:%s" % key
-    v = _two_tier_get(ck)
+    v = None if fresh else _two_tier_get(ck)
     if v:
         return v
     try:
