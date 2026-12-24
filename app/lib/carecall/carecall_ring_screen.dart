@@ -283,7 +283,12 @@ class _CareCallRingScreenState extends State<CareCallRingScreen>
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
                             const Icon(Icons.snooze_rounded, size: 26),
                             const SizedBox(width: Gap.sm),
-                            Flexible(child: Text(t.ccRingSnooze, textAlign: TextAlign.center)),
+                            // longestLine: a wrapped label is only as wide as
+                            // its longest line, so icon + words stay centred
+                            Flexible(
+                              child: Text(t.ccRingSnooze,
+                                  textAlign: TextAlign.center, textWidthBasis: TextWidthBasis.longestLine),
+                            ),
                           ]),
                         ),
                       ),

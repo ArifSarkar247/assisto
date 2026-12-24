@@ -210,7 +210,9 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
                 // design-1-batch-b: the number and its Call button on one
                 // line, Call as the main (filled) button - it was a pale
                 // half-width button under the number. Large text: wraps.
-                Wrap(
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: Gap.md,
@@ -227,6 +229,7 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
                       label: Text(tr.p3gCall),
                     ),
                   ],
+                  ),
                 ),
               ]),
             ),
