@@ -363,9 +363,13 @@ class _RoutineTab extends StatelessWidget {
   }
 
   String _periodSub(AppLocalizations tr, RoutinePeriod p) {
+    // design-1-batch-c: the start time is in the box on the left, so the
+    // line says until when ("– 09:00") instead of repeating it
     final time = (p.start.isEmpty && p.end.isEmpty)
         ? tr.studentNoTime
-        : '${p.start.isEmpty ? '—' : p.start} – ${p.end.isEmpty ? '—' : p.end}';
+        : (p.start.isNotEmpty
+            ? '– ${p.end.isEmpty ? '—' : p.end}'
+            : '— – ${p.end}');
     if (p.room.isEmpty) return time;
     return '$time · ${p.room}';
   }

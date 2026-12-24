@@ -73,7 +73,7 @@ class _UnseenCardState extends State<UnseenCard> {
         // never a made-up photo.
         Container(
           // min height (not fixed): grows with large fonts instead of clipping
-          constraints: const BoxConstraints(minHeight: 112),
+          constraints: const BoxConstraints(minHeight: 96),
           width: double.infinity,
           decoration: BoxDecoration(
             gradient: LinearGradient(

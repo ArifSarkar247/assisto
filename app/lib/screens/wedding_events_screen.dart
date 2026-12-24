@@ -531,7 +531,7 @@ class _OverviewTab extends StatelessWidget {
           height: 10,
           child: Row(children: [
             for (final (_, n, c) in parts)
-              if (n > 0) Expanded(flex: n, child: ColoredBox(color: c)),
+              if (n > 0) Expanded(flex: n, child: Container(color: c)),
           ]),
         ),
       ),
