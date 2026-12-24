@@ -277,23 +277,17 @@ class AcApprovalCard extends StatelessWidget {
                     style: AType.bodyMedium.copyWith(color: expired ? s.error : null))),
           ]),
           const SizedBox(height: Gap.lg),
-          // design-1-batch-a: the two answers side by side at the same size
-          // (they used to stack at different widths).
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject, expand: true)),
-              const SizedBox(width: Gap.sm),
-              Expanded(
-                  child: DsButton(
-                      buttonKey: ValueKey('ac_approve_${ap.id}'),
-                      onPressed: expired ? null : onApprove,
-                      busy: busy,
-                      icon: Icons.check_rounded,
-                      label: t.acApprove,
-                      expand: true)),
-            ],
-          ),
+          // design-1-batch-a: the two answers as full-width buttons, Approve
+          // first (they used to stack at two different widths, indented).
+          DsButton(
+              buttonKey: ValueKey('ac_approve_${ap.id}'),
+              onPressed: expired ? null : onApprove,
+              busy: busy,
+              icon: Icons.check_rounded,
+              label: t.acApprove,
+              expand: true),
+          const SizedBox(height: Gap.sm),
+          DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject, expand: true),
         ]),
       ),
     );

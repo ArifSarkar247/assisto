@@ -14092,6 +14092,7 @@
   "pushChSos": "SOS emergencies",
   "pushChSosDesc": "When someone in your circle needs help",
   "pushCallAccept": "Accept",
+  "pushCallAcceptVideo": "Accept video",
   "pushCallDecline": "Decline",
   "pushIncomingVoice": "Incoming voice call",
   "pushIncomingVideo": "Incoming video call",

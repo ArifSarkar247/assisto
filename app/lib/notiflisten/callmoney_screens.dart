@@ -702,6 +702,10 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
             ChoiceChip(
               key: ValueKey('cmn_inc_${r.q.id}'),
               showCheckmark: false,
+              selectedColor: ds.primarySoft,
+              side: BorderSide(
+                  color: r.kind == 'income' ? ds.primaryInk : ds.border,
+                  width: r.kind == 'income' ? 2 : 1),
               avatar: Icon(Icons.south_west_rounded, color: tk.success, size: 18),
               label: Text(t.clnIncome),
               selected: r.kind == 'income',
@@ -710,6 +714,10 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
             ChoiceChip(
               key: ValueKey('cmn_exp_${r.q.id}'),
               showCheckmark: false,
+              selectedColor: ds.primarySoft,
+              side: BorderSide(
+                  color: r.kind == 'expense' ? ds.primaryInk : ds.border,
+                  width: r.kind == 'expense' ? 2 : 1),
               avatar: Icon(Icons.north_east_rounded, color: tk.warning, size: 18),
               label: Text(t.clnExpense),
               selected: r.kind == 'expense',

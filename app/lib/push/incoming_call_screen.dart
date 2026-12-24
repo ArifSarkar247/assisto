@@ -273,7 +273,8 @@ class _IncomingCallScreenState extends State<IncomingCallScreen>
                         key: const Key('incoming-accept'),
                         color: Brand.success,
                         icon: p.isVideo ? Icons.videocam_rounded : Icons.call_rounded,
-                        label: t.pushCallAccept,
+                        // design-1-batch-a: a video call says it answers WITH video
+                        label: p.isVideo ? t.pushCallAcceptVideo : t.pushCallAccept,
                         onTap: _accept,
                       ),
                     ],
