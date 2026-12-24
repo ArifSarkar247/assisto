@@ -3,14 +3,20 @@ invisible server engine, tested with FAKE senders and a FAKE clock (every
 tick gets an explicit `now`; the job's heartbeat is simulated so only the
 gaps a test makes on purpose count as outages).
 
-Covers: OFF by default (API 404, cron no-op, hook no-op); the full ladder
+Covers: the kill switch (API 404, cron no-op, hook no-op when switched off;
+ON by default after the owner's yes 24 Dec); the full ladder
 push -> SMS+call -> two trusted -> 7-day final wait -> view-only release of
 ONLY the chosen scopes, every view audited, revoke; owner cancel at every
 step; any activity cancels at once (and revokes a release); idempotent
 (no double sends); daytime-only steps in Dhaka time; outages / clock jumps
 never counted; clock running backwards skips; deletion-pending / suspended
-accounts never release; production senders never send SMS or calls.
+accounts never release; production senders never send SMS or calls unless
+the owner conditions hold (24 Dec): SMS gateway set AND cost covered inside
+the one-time legacy price — otherwise SKIPPED with an honest reason, while
+the free push / email steps still run; default window 60 days.
 """
+from unittest import mock
+
 from datetime import datetime, timedelta
 from io import StringIO
 from zoneinfo import ZoneInfo
@@ -43,6 +49,10 @@ class FakeSenders:
 
     def call(self, user, to, text):
         self.calls.append(("call", user.pk, to))
+        return {"ok": self.ok}
+
+    def email(self, user, subject, text):
+        self.calls.append(("email", user.pk, subject))
         return {"ok": self.ok}
 
     def kinds(self, kind, pk=None):
@@ -354,10 +364,13 @@ class PrivacySafetyTests(Base):
 
     def test_production_senders_never_send_sms_or_calls(self):
         s = L.RealSenders()
-        self.assertEqual(s.sms(self.owner, "01710000601", "x")["reason"], "sms_off")
-        self.assertEqual(s.call(self.owner, "01710000601", "x")["reason"], "call_off")
-        with override_settings(LEGACY_SMS_ENABLED=True, LEGACY_CALL_ENABLED=True):
-            self.assertFalse(s.call(self.owner, "01710000601", "x")["ok"])
+        with mock.patch("core.sms_service.send_safety_sms") as send:
+            r = s.sms(self.owner, "01710000601", "x")
+            self.assertEqual((r["ok"], r.get("skipped"), r["reason"]),
+                             (False, True, "sms_gateway_not_set"))
+            r = s.call(self.owner, "01710000601", "x")
+            self.assertEqual((r["ok"], r.get("skipped")), (False, True))
+            send.assert_not_called()
 
     def test_configure_validation(self):
         bad = [({"window_days": 45}, "bad_window"),
@@ -382,11 +395,102 @@ class PrivacySafetyTests(Base):
         self.assertEqual(self.rule().state, L.ST_WATCH)
 
 
-class OffByDefaultTests(APITestCase):
+class PaidStepsTests(Base):
+    """Owner condition 24 Dec: SMS + call steps run ONLY when the SMS gateway
+    is set AND their cost is covered inside the one-time legacy price."""
+
+    def cfg(self, price):
+        from core.logic import pricing as P
+        return P.normalize({"legacy": {"one_time_price_bdt": price}})
+
+    def test_sms_call_steps_skipped_with_honest_note_when_gateway_not_set(self):
+        real = L.RealSenders()
+        self.f.sms = real.sms            # the production gate, fake push/email
+        self.f.call = real.call
+        with mock.patch("core.sms_service.ready", return_value=False), \
+                mock.patch("core.sms_service.send_safety_sms") as send:
+            self.to_state(L.ST_SMS)
+            send.assert_not_called()
+            for kind in ("sms_owner", "call_owner"):
+                ev = LegacyEvent.objects.get(kind=kind)
+                self.assertEqual(ev.detail["status"], "skipped", kind)
+                self.assertEqual(ev.detail["result"]["reason"], "sms_gateway_not_set")
+            st = L.status(self.owner)
+        self.assertEqual(st["paid_steps"]["sms"], {"on": False, "why": "sms_gateway_not_set"})
+        self.assertEqual(st["paid_steps"]["call"]["on"], False)
+        # the free steps still ran: push + email to the owner
+        self.assertEqual(len(self.f.kinds("push", self.owner.pk)), 1)
+        self.assertEqual(len(self.f.kinds("email", self.owner.pk)), 1)
+        # and the ladder goes on to the trusted people as before
+        self.tick(T0 + 66 * D)
+        self.assertEqual(self.rule().state, L.ST_TRUSTED)
+
+    def test_sms_needs_the_cost_covered_inside_the_one_time_price(self):
+        with mock.patch("core.sms_service.ready", return_value=True):
+            free = L.paid_steps(self.cfg(0))       # default: not sold -> off
+            self.assertEqual(free["sms"], {"on": False, "why": "cost_not_covered"})
+            cheap = L.paid_steps(self.cfg(10))      # 10 tk cannot carry 3 cycles
+            self.assertEqual(cheap["sms"]["why"], "cost_not_covered")
+            ok = L.paid_steps(self.cfg(500))
+            self.assertEqual(ok["sms"], {"on": True, "why": ""})
+            # no voice gateway exists yet: a call is never pretended
+            self.assertEqual(ok["call"], {"on": False, "why": "call_gateway_not_set"})
+        with mock.patch("core.sms_service.ready", return_value=False):
+            self.assertEqual(L.paid_steps(self.cfg(500))["sms"]["why"],
+                             "sms_gateway_not_set")
+
+    def test_profit_guard_margin_never_below_40_percent(self):
+        from core.logic import legacy_price as LP
+        cfg = self.cfg(500)
+        cfg["legacy"]["min_margin"] = 0.1          # an edit below the rule
+        self.assertEqual(LP.normalize_cfg(cfg["legacy"])["min_margin"], 0.40)
+        need = LP.worst_cost_bdt(cfg, "sms") + LP.worst_cost_bdt(cfg, "call")
+        self.assertLessEqual(need, LP.net_price_bdt(cfg) * 0.60)
+        # the exact edge: covered only while cost <= 60 % of the net price
+        lo = self.cfg(need / 0.6 / 0.85 - 0.5)
+        self.assertFalse(LP.covered(lo, "sms"))
+
+    def test_when_allowed_the_sms_really_goes_through_the_gateway(self):
+        s = L.RealSenders()
+        with mock.patch("core.legacy_inactivity.paid_steps",
+                        return_value={"sms": {"on": True, "why": ""},
+                                      "call": {"on": False, "why": "call_gateway_not_set"}}), \
+                mock.patch("core.sms_service.send_safety_sms",
+                           return_value={"ok": True}) as send:
+            self.assertTrue(s.sms(self.owner, "01710000601", "x")["ok"])
+            send.assert_called_once()
+            self.assertTrue(s.call(self.owner, "01710000601", "x")["skipped"])
+
+    def test_default_window_60_and_timeline_from_real_waits(self):
+        fresh = mk("01710000640")
+        st = L.status(fresh)
+        self.assertEqual(st["window_days"], 60)
+        self.assertEqual(st["window_default"], 60)
+        self.assertEqual(st["windows"], [30, 60, 90])
+        self.assertEqual([(x["step"], x["day"]) for x in st["timeline"]],
+                         [("push", 60), ("sms_call", 63), ("trusted", 66), ("final_wait", 66)])
+        self.assertEqual(st["timeline"][-1]["wait_days"], 7)
+        self.assertEqual([x["day"] for x in L.timeline(30)], [30, 33, 36, 36])
+
+    def test_free_email_step_goes_with_the_first_push(self):
+        self.tick(T0 + 60 * D)
+        self.tick(T0 + 60 * D + timedelta(minutes=5))
+        self.assertEqual(len(self.f.kinds("email", self.owner.pk)), 1)
+        ev = LegacyEvent.objects.get(kind="email_owner")
+        self.assertEqual(ev.detail["status"], "sent")
+
+
+class KillSwitchTests(APITestCase):
     def setUp(self):
         self.u = mk("01710000620")
         self.client.force_authenticate(self.u)
 
+    def test_on_by_default_after_the_owner_yes(self):
+        from django.conf import settings
+        self.assertTrue(settings.LEGACY_INACTIVITY_ENABLED)
+        self.assertEqual(self.client.get("/api/v1/legacy/rule").status_code, 200)
+
+    @override_settings(LEGACY_INACTIVITY_ENABLED=False)
     def test_everything_is_off_without_the_switch(self):
         self.assertEqual(L.tick(), {"off": True})
         self.assertFalse(L.on_activity(self.u))
@@ -416,6 +520,12 @@ class ApiTests(APITestCase):
         self.assertEqual(r.json()["state"], "watching")
         r = self.client.put("/api/v1/legacy/rule", {"window_days": 7}, format="json")
         self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["code"], "bad_window")
+        # the app's JSON client saves with POST: same rule, same checks
+        r = self.client.post("/api/v1/legacy/rule", {"window_days": 90}, format="json")
+        self.assertEqual((r.status_code, r.json()["window_days"]), (200, 90))
+        r = self.client.post("/api/v1/legacy/rule", {"trusted_user_ids": [t1.pk]}, format="json")
+        self.assertEqual(r.json()["code"], "two_trusted_required")
         # release directly (the ladder itself is covered above)
         rule = LegacyRule.objects.get(user=owner)
         rule.state, rule.cycle = L.ST_RELEASED, 1

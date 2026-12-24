@@ -71,3 +71,22 @@
 9. বোর্ডের পুরনো ফাঁক ঠিক: "রাখার দিন অ্যাপে দেখানো বাকি" — আসলে শপ বক্সে দেখায় ও বদলানো যায়।
 
 **আসল ক্যামেরায় প্রমাণ এখনো নেই** — তাই কোনো সারি ৭০-এর ওপরে নয়।
+
+## ৬. Hikvision/Dahua সরাসরি (নকশা ০৩, মালিকের হ্যাঁ ২৪ Dec) — সেরা অ্যাপের সাথে তুলনা (শুধু প্রমাণসহ)
+
+শাখা `ci/merge-03-06`। তুলনা: **Hik-Connect** (Hikvision-এর নিজের অ্যাপ), **Imou Life** (Dahua-র ভোক্তা অ্যাপ; DMSS একই ক্লাউডের পথ), **Verkada** (অফিসের ক্লাউড ক্যামেরা; তুলনা শুধু "পুরনো DVR ব্যবহার" প্রশ্নে)।
+
+**যেখানে আমরা এগিয়ে (প্রমাণ = টেস্টের নাম):**
+1. **ক্লাউড অ্যাকাউন্ট লাগে না, পাসওয়ার্ড ফোনেই থাকে।** Hik-Connect / Imou Life-এ DVR-কে তাদের ক্লাউড অ্যাকাউন্টে বাঁধতে হয়; Verkada পুরনো DVR চালায়ই না (নিজের ক্যামেরা লাগে)। আমাদের সার্ভারে যায় শুধু ঠিকানা/চ্যানেল/ইউজারনেম; পাসওয়ার্ড ফোনের নিরাপদ স্টোরে। প্রমাণ: `app/test/m0306_screens_test.dart` → "add: password stays on the phone, server gets host/channel/user only, result is honest" (প্রতিটি সার্ভার-অনুরোধে পাসওয়ার্ড নেই, ভল্টে আছে); `app/test/cctvdirect_test.dart` → "save / load / replace / remove; public shape has no secrets", "the engine files never call our server or print"; সার্ভার নিজেও গোপন কিছু রাখে না (`clean_source`, `backend/core/shop_views.py`)।
+2. **একই ওয়াই-ফাইয়ে নিজে খুঁজে পায় — দুই ব্র্যান্ড এক অ্যাপে।** SADP + ONVIF + (চাইলে) পুরো সাবনেট খোঁজা, Hikvision ও Dahua আলাদা করে চেনে পাসওয়ার্ড ছাড়াই। প্রমাণ: `cctvdirect_test.dart` → "SADP: inquiry is answered by a fake recorder", "HTTP fingerprint tells Hikvision from Dahua without a password", "scanLan merges ONVIF + SADP + sweep by IP"; পাতা: `m0306_screens_test.dart` → "scan: found recorders, no-cloud line and the honest gateway-phone line"।
+3. **ভুলের সৎ ভাষা:** ভুল পাসওয়ার্ডে "আর ৩ বার চেষ্টা", লক হলে কত মিনিট পরে, API বন্ধ থাকলে DVR-এর কোন মেনুতে চালু করতে হবে, অন্য ওয়াই-ফাই বনাম DVR বন্ধ — আলাদা বার্তা। প্রমাণ: `cctvdirect_test.dart` → "wrong password -> wrongPassword with tries left, then accountLocked", "old firmware (no ISAPI) -> unsupportedFirmware; API off -> apiDisabled", "nothing listening: other Wi-Fi -> notOnThisWifi; same Wi-Fi -> deviceOffline"; পাতা: "wrong DVR password: honest text with the tries left"।
+4. **দাম পরিষ্কার ও সার্ভারের আসল দাম:** "প্ল্যানে ৪টি, বাড়তি প্রতিটি ৩০ দিনে ৩০ ক্রেডিট" লেখাটা সার্ভারের হিসাব থেকে আসে, আর সার্ভারই কাটে/আটকায় (৪০২ বার্তা নিজের ভাষায় দেখায়, যা যোগ হয়েছে তা থাকে, দুবার যোগ হয় না)। প্রমাণ: "current prices come from the server limits (plan cameras + extra credits per period)", "the server camera limit (402) is shown in its words; added ones kept, none twice"।
+5. **কম ডেটায় গ্রিড:** ছোট ঘরে ছোট স্ট্রিম, বড় করলে মূল স্ট্রিম, পর্দার বাইরে ডেটা শূন্য — আগের Wi-Fi গ্রিড ইঞ্জিনেই চলে। প্রমাণ: `cctvdirect_test.dart` → "channels feed the existing Wi-Fi live grid (main | sub per line)"; গ্রিডের নিয়ম `app/test/lan_grid_logic_test.dart`।
+6. **DVR-এর নিজের সতর্কতা Assisto-তে (Hikvision):** যোগ করার সময়ই DVR-এর alarm-host আমাদের ক্যামেরা-ওয়েবহুকে বসে, ফলে মানুষ/গাড়ি বাছাই আমাদের AI করে। প্রমাণ: "alarm push points the recorder at our camera webhook", "ISAPI httpHost XML for an HTTP hook with a port"; পাতার পথে `.../shop/hook/hikvision/<token>` (add-টেস্ট)।
+
+**যেখানে আমরা পিছিয়ে (সৎ তালিকা):**
+1. **বাইরে থেকে দেখা নিজে নিজে হয় না।** Hik-Connect / Imou Life তাদের P2P ক্লাউড দিয়ে যেকোনো জায়গা থেকে দেখায়; আমাদের বাড়িতে একটি গেটওয়ে ফোন লাগে — পাতাতেই সৎ লাইন আছে ("বাড়িতে একটি গেটওয়ে ফোন লাগবে — এখনো সেট হয়নি")।
+2. **রেকর্ডিং চালানো (playback) নেই।** Hik-Connect / Imou Life DVR-এর ডিস্ক থেকে টাইমলাইন চালায়; আমাদের ফল-পাতায় সৎভাবে লেখা "এখনো তৈরি হয়নি" (মকআপে "১৪ দিন" দেখানো ছিল — তা বানানো হয়নি, তাই দেখানো হয় না)।
+3. **Dahua-র সতর্কতা সরাসরি নয়:** বেশিরভাগ Dahua XVR/NVR সাধারণ HTTP host নেয় না — ফল-পাতায় "এই DVR থেকে এখনো নয় — গেটওয়ে ফোন ছবি দেখে সতর্ক করবে"।
+4. **দুই-মুখী কথা, PTZ ঘোরানো, ক্লাউড রেকর্ডিং, Verkada-র মতো ভিডিও-সার্চ** — নেই।
+5. **আসল DVR-এ প্রমাণ নেই:** সব টেস্ট নকল রেকর্ডারে (`app/test/cctvdirect_fakes.dart`)। মালিকের আসল Hikvision/Dahua DVR-এ `CCTV_REAL_DEVICE_CHECK_BN.md`-এর ধাপে চালানো বাকি — খোঁজা, পাসওয়ার্ড, ৪টি চ্যানেল যোগ, ছবি, সতর্কতা, গ্রিড; তার আগে এই সারি ৭-এর ওপরে নয়।

@@ -10007,10 +10007,10 @@ class ShareVipPurchase(models.Model):
 
 
 # ---- legacy-inactivity (row 60, digital legacy "if I don't respond") ----
-# The invisible server engine for mockups 06_legacy_inactivity /
-# 06_legacy_nominee_view. OFF until the owner's yes (settings
-# LEGACY_INACTIVITY_ENABLED, default False). Logic: core/legacy_inactivity.py.
-# Additive tables only (migration 0185).
+# The server engine for mockups 06_legacy_inactivity / 06_legacy_nominee_view
+# (owner yes 24 Dec; settings LEGACY_INACTIVITY_ENABLED kill switch, ON by
+# default). Logic: core/legacy_inactivity.py. Additive tables only (migration
+# 0202_legacy_inactivity, after 0195_rel1718_create_idem_key).
 class LegacyRule(models.Model):
     """One per account: "if I don't respond for N days" ladder before the
     chosen nominees may VIEW the chosen parts. Ladder states (server-only):

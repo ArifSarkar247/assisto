@@ -1,9 +1,9 @@
 // cctvdirect (row 60, P2 #14) — "Hikvision / Dahua direct": the INVISIBLE
 // engine that talks to a DVR / NVR / IP camera on the home or shop Wi-Fi
 // with NO cloud account (no Hik-Connect, no DMSS / Imou). Pure Dart
-// (dart:io + package:http + package:crypto); no Flutter widgets, no screen.
-// The screens (mockups 03_cctv_direct_scan / _channels / _result) wait for
-// the owner's yes; this file only gives them data + honest error codes.
+// (dart:io + package:http + package:crypto); no Flutter widgets. The screens
+// (mockups 03_cctv_direct_scan / _channels / _result, owner yes 24 Dec) are
+// direct_screens.dart; this file gives them data + honest error codes.
 //
 // PRIVACY: the DVR password lives only in this phone's secure storage
 // (direct_vault.dart). It is used for HTTP Digest answers (the password

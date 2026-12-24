@@ -1,7 +1,7 @@
-"""legacy-inactivity API (board row 60). Every endpoint answers 404 while
-settings.LEGACY_INACTIVITY_ENABLED is off (default) — nothing reaches users
-before the owner's yes on mockups 06_legacy_inactivity / 06_legacy_nominee_view.
-Logic: core/legacy_inactivity.py."""
+"""legacy-inactivity API (board row 60; owner yes 24 Dec on mockups
+06_legacy_inactivity / 06_legacy_nominee_view). Every endpoint answers 404
+while the settings.LEGACY_INACTIVITY_ENABLED kill switch is off (ON by
+default). Logic: core/legacy_inactivity.py; screens: app/lib/legacy/."""
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
@@ -13,15 +13,16 @@ def _off():
 
 
 def _err(e):
-    return Response({"error": e.code}, status=e.status)
+    return Response({"error": e.code, "code": e.code}, status=e.status)
 
 
-@api_view(["GET", "PUT"])
+@api_view(["GET", "PUT", "POST"])
 def legacy_rule(request):
-    """GET = the owner's rule + ladder state + honest audit; PUT = configure."""
+    """GET = the owner's rule + ladder state + honest audit; PUT (or POST,
+    the app's JSON client) = configure."""
     if not L.enabled():
         return _off()
-    if request.method == "PUT":
+    if request.method in ("PUT", "POST"):
         try:
             L.configure(request.user, request.data or {})
         except L.LegacyError as e:

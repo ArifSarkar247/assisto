@@ -2,10 +2,16 @@
 legacy-inactivity — board row 60, digital legacy: the "if I don't respond"
 rule (mockups 06_legacy_inactivity + 06_legacy_nominee_view).
 
-INVISIBLE SERVER ENGINE ONLY. It is OFF until the owner says yes to the
-mockups: settings.LEGACY_INACTIVITY_ENABLED (default False) — while off the
+The owner said yes to both mockups (24 Dec, owner_inbox/003): ON by default
+(settings.LEGACY_INACTIVITY_ENABLED, env kill switch) — while switched off the
 API answers 404, the cron command does nothing and the activity hook returns
-at once. No screens, no app text, no navigation exist for it yet.
+at once. Screens: app/lib/legacy/ (the rule page and the nominee's page).
+
+OWNER CONDITIONS (24 Dec): default window 60 days (30/60/90). Push, email and
+in-app steps are FREE. SMS and call steps run ONLY when the SMS gateway is set
+up AND their worst-case cost is covered inside the one-time legacy price
+(Profit Guard, core/logic/legacy_price.py); otherwise they are skipped with an
+honest note (paid_steps() -> the app shows why) and the free steps still run.
 
 WHAT IT DOES
     The account holder (owner) picks a window (30/60/90 days), the nominees
@@ -19,8 +25,8 @@ WHAT IT DOES
     ladder starts, one step per job run, each with a waiting period:
 
       watching --window--> push (owner, reminder after 1 day)
-               --3 days--> sms_call (owner; SMS + call only through the
-                           existing gateway switches — off in production)
+               --3 days--> sms_call (owner; SMS + call only when paid_steps()
+                           allows them — else skipped, audited honestly)
                --3 days--> trusted (both trusted people asked "is X
                            unreachable?"; reminder after 3 days; waits for
                            BOTH to confirm — never releases without them)
@@ -90,10 +96,34 @@ def enabled():
 
 
 # ---------------------------------------------------------------- senders
+def paid_steps(cfg=None):
+    """Owner condition (24 Dec): may the SMS / call steps run? Each answer is
+    {"on": bool, "why": ""|"sms_gateway_not_set"|"cost_not_covered"|
+    "call_gateway_not_set"}. The free steps (push, email, in-app) never
+    depend on this."""
+    from .logic import legacy_price as LP
+    if cfg is None:
+        try:
+            from . import billing
+            cfg = billing.cfg()
+        except Exception:  # noqa: BLE001 — unreadable config = not covered
+            cfg = {}
+    from . import sms_service
+    gw = bool(sms_service.ready())
+    paid = LP.covered(cfg, "sms")
+    sms_why = "" if gw and paid else ("sms_gateway_not_set" if not gw else "cost_not_covered")
+    # Assisto has no voice-call gateway yet: a call is never pretended.
+    call_gw = bool(getattr(settings, "LEGACY_CALL_GATEWAY_READY", False))
+    call_why = sms_why or ("" if call_gw else "call_gateway_not_set")
+    return {"sms": {"on": not sms_why, "why": sms_why},
+            "call": {"on": not call_why, "why": call_why}}
+
+
 class RealSenders:
-    """Production senders. SMS and calls only go out when BOTH the engine's
-    own switch (LEGACY_SMS_ENABLED / LEGACY_CALL_ENABLED, default off — the
-    owner decides who pays) and the existing gateway are on."""
+    """Production senders. Push and email are free and always tried. SMS and
+    calls only go out when paid_steps() allows them (gateway set AND cost
+    covered inside the one-time legacy price); otherwise they are SKIPPED and
+    the audit line says why."""
 
     def push(self, user, title_bn, title_en, body_bn, body_en, data=None):
         from . import push
@@ -103,20 +133,28 @@ class RealSenders:
         return {"ok": n > 0, "devices": n,
                 "reason": "" if n > 0 else "no_device_or_push_off"}
 
+    def email(self, user, subject, text):
+        addr = (getattr(user, "email", "") or "").strip()
+        if not addr:
+            return {"ok": False, "reason": "no_email"}
+        from . import email_sender
+        r = email_sender.send_email(addr, subject, text, purpose="notice")
+        return {"ok": bool(r.get("ok")), "reason": r.get("reason", "")}
+
     def sms(self, user, to, text):
-        if not getattr(settings, "LEGACY_SMS_ENABLED", False):
-            return {"ok": False, "reason": "sms_off"}
+        ps = paid_steps()["sms"]
+        if not ps["on"]:
+            return {"ok": False, "skipped": True, "reason": ps["why"]}
         from . import sms_service
-        if not sms_service.ready():
-            return {"ok": False, "reason": "sms_not_configured"}
         r = sms_service.send_safety_sms(user, to, text)
         return {"ok": bool(r.get("ok")), "reason": r.get("reason", "")}
 
     def call(self, user, to, text):
-        # Assisto has no voice-call gateway yet: honest, never pretends.
-        if not getattr(settings, "LEGACY_CALL_ENABLED", False):
-            return {"ok": False, "reason": "call_off"}
-        return {"ok": False, "reason": "call_gateway_not_configured"}
+        ps = paid_steps()["call"]
+        if not ps["on"]:
+            return {"ok": False, "skipped": True, "reason": ps["why"]}
+        # a voice gateway would be called here; none exists yet (never pretend)
+        return {"ok": False, "reason": "call_gateway_not_set"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -293,8 +331,8 @@ def tick(now=None, senders=None):
                 res = fn()
             except Exception as e:  # noqa: BLE001
                 res = {"ok": False, "reason": "error:%s" % type(e).__name__}
-            ev.detail = {**ev.detail, "status": "sent" if res.get("ok") else "not_sent",
-                         "result": res}
+            ev.detail = {**ev.detail, "status": "sent" if res.get("ok") else (
+                "skipped" if res.get("skipped") else "not_sent"), "result": res}
             ev.save(update_fields=["detail"])
             out["sent"] += 1 if res.get("ok") else 0
     return out
@@ -377,6 +415,8 @@ def _process(rule, now, first_tick, sends, senders):
         t = _texts("owner_push", owner)
         _claim(rule, now, sends, "push1", "push_owner",
                lambda: _send_push(senders, owner, t, rule))
+        _claim(rule, now, sends, "email1", "email_owner",
+               lambda: _send_email(senders, owner, t))
         return True
     if rule.state == ST_PUSH:
         if counted(since, now) >= PUSH_WAIT:
@@ -411,6 +451,8 @@ def _process(rule, now, first_tick, sends, senders):
             t = _texts("owner_final", owner)
             _claim(rule, now, sends, "push_final", "push_owner",
                    lambda: _send_push(senders, owner, t, rule), final=True)
+            _claim(rule, now, sends, "email_final", "email_owner",
+                   lambda: _send_email(senders, owner, t), final=True)
             for n in _rule_nominees(rule):
                 u = _nominee_user(n)
                 if u is not None:
@@ -431,6 +473,15 @@ def _process(rule, now, first_tick, sends, senders):
 
 def _send_push(senders, user, t, rule):
     return senders.push(user, *t, data={"type": "legacy", "owner": rule.user_id})
+
+
+def _send_email(senders, user, t):
+    """Free step: the same words as the push, both languages in one mail."""
+    send = getattr(senders, "email", None)
+    if send is None:
+        return {"ok": False, "reason": "no_email_sender"}
+    return send(user, "Assisto: %s / %s" % (t[0], t[1]),
+                "%s\n%s\n\n%s\n%s" % (t[0], t[2], t[1], t[3]))
 
 
 def _ask_trusted(rule, now, sends, senders, trusted, tag):
@@ -629,13 +680,39 @@ def revoke(owner, grant_id, now=None):
     return g
 
 
+def timeline(window_days):
+    """Earliest day (after the last activity) of each step, from the real
+    waits above. The nominee step waits for BOTH trusted people, so its day
+    is the earliest possible."""
+    w = int(window_days or WINDOW_DEFAULT)
+    d_sms = w + PUSH_WAIT.days
+    d_trusted = d_sms + SMS_CALL_WAIT.days
+    return [{"step": ST_PUSH, "day": w},
+            {"step": ST_SMS, "day": d_sms},
+            {"step": ST_TRUSTED, "day": d_trusted},
+            {"step": ST_FINAL, "day": d_trusted, "wait_days": FINAL_WAIT.days}]
+
+
 def status(owner):
+    from .logic import nominee as nlogic
+    from .models import Nominee
     rule = get_rule(owner)
     ev = [{"kind": e.kind, "at": _dhaka(e.at).isoformat(), "detail": e.detail}
           for e in rule.events.all()[:100]]
     return {
         "enabled": rule.enabled, "state": rule.state,
         "window_days": rule.window_days, "windows": list(WINDOWS),
+        "window_default": WINDOW_DEFAULT,
+        # the ladder as days after the last activity (the page's timeline)
+        "timeline": timeline(rule.window_days),
+        # owner condition: SMS / call only when the gateway is set AND the
+        # cost is covered inside the one-time price — else the honest why
+        "paid_steps": paid_steps(),
+        # names for the page (the owner's own nominees + chosen trusted people)
+        "nominees": [{"id": n.pk, "name": n.name,
+                      "scopes": nlogic.normalize_scopes(n.scopes or n.scope)}
+                     for n in Nominee.objects.filter(user=owner).order_by("priority", "name")],
+        "trusted": [{"id": u.pk, "name": _name(u)} for u in _trusted_users(rule)],
         "nominee_ids": rule.nominee_ids, "trusted_user_ids": rule.trusted_user_ids,
         "trusted_confirmed": rule.trusted_confirmed,
         "step_since": _dhaka(rule.step_since).isoformat() if rule.step_since else None,
@@ -658,7 +735,9 @@ def _active_grants(grantee):
 
 def shared_with_me(grantee):
     return [{"id": g.pk, "owner_name": _name(g.rule.user), "scopes": g.scopes,
-             "released_at": _dhaka(g.released_at).isoformat()}
+             "released_at": _dhaka(g.released_at).isoformat(),
+             "wait_days": FINAL_WAIT.days, "confirmed_by": TRUSTED_QUORUM,
+             "view_only": True}
             for g in _active_grants(grantee)]
 
 
