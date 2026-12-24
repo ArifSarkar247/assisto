@@ -28,6 +28,7 @@ import '../screens/support_center_screen.dart';
 import '../screens/vehicle_tracker_screen.dart';
 import '../state.dart';
 import '../theme.dart' show Brand, AFonts;
+import '../widgets/num_input.dart' show LatinDigitsFormatter;
 import '../widgets/qr_scan_view.dart';
 import '../widgets/where_to_buy.dart';
 import 'tracker_wizard_logic.dart';
@@ -258,10 +259,12 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
                 )
               : null,
         ),
-        body: ListView(
+        // a plain scroll column (every row is built: short lists, and tests /
+        // TalkBack can reach "Another model" on the smallest phones)
+        body: SingleChildScrollView(
           key: ValueKey('tw-step-$_step'),
           padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.xl),
-          children: [_progress(tr), ...body],
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_progress(tr), ...body]),
         ),
         bottomNavigationBar: bottom == null
             ? null
@@ -551,7 +554,11 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
         key: const ValueKey('tw-id-field'),
         controller: _id,
         keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(17)],
+        inputFormatters: [
+          const LatinDigitsFormatter(),
+          FilteringTextInputFormatter.digitsOnly,
+          LengthLimitingTextInputFormatter(17),
+        ],
         onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
           labelText: tr.twS3Title,
@@ -629,6 +636,7 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
         controller: _sim,
         keyboardType: TextInputType.phone,
         inputFormatters: [
+          const LatinDigitsFormatter(),
           FilteringTextInputFormatter.allow(RegExp(r'[0-9+\- ]')),
           LengthLimitingTextInputFormatter(16),
         ],
@@ -661,7 +669,7 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
         Text(
           _err!,
           key: const ValueKey('tw-error'),
-          style: TextStyle(color: Theme.of(context).colorScheme.error),
+          style: AType.bodyMedium.copyWith(color: Theme.of(context).colorScheme.error),
         ),
         if (_noCredits) ...[
           const SizedBox(height: Gap.sm),
@@ -695,16 +703,15 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
     var ok = false;
     try {
       ok = await (widget.smsLauncher ?? _launchSms)(uri);
-    } catch (_) {}
+    } catch (_) {} // best-effort: no SMS app -> ok stays false and the copy fallback below tells the user
     if (!mounted) return;
     if (ok) {
       setState(() => _sent.add(i));
     } else {
-      await Clipboard.setData(ClipboardData(text: body));
-      if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(tr.twSmsNoApp)));
+      unawaited(Clipboard.setData(ClipboardData(text: body)));
     }
   }
 
@@ -719,7 +726,11 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
           key: const ValueKey('tw-pw-field'),
           controller: c,
           keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(12)],
+          inputFormatters: [
+            const LatinDigitsFormatter(),
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(12),
+          ],
           decoration: InputDecoration(
             labelText: tr.twPwLabel,
             helperText: _model!.defaultPassword.isEmpty ? tr.twPwNoDefault : tr.twPwDefault(_model!.defaultPassword),
@@ -740,7 +751,13 @@ class _TrackerWizardScreenState extends State<TrackerWizardScreen> {
     });
     try {
       await _loadPlan();
-    } catch (_) {}
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(vehReasonText(tr, e))));
+      }
+    }
   }
 
   List<Widget> _smsStep(AppLocalizations tr) {

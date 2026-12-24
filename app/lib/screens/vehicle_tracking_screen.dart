@@ -491,7 +491,7 @@ class _PairTrackerSheetState extends State<PairTrackerSheet> {
         for (final o in kVehOperators)
           ChoiceChip(
             materialTapTargetSize: MaterialTapTargetSize.padded,
-            label: Text(vehOperatorLabel(o)),
+            label: Text(vehOperatorLabel(tr, o)),
             selected: _operator == o,
             onSelected: (_) => setState(() => _operator = o),
           ),

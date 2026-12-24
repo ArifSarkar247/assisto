@@ -113,7 +113,7 @@ void main() {
         await _tap(tester, 'tw-continue');
         await _settle(tester, 20);
         await _tap(tester, 'tw-sms-open-0'); // the mockup shows message 1 sent
-        await tester.drag(find.byType(ListView).first, const Offset(0, 400));
+        await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, 400));
         await shot('tw5_sms');
         await _tap(tester, 'tw-sms-open-1');
         await _tap(tester, 'tw-sms-open-2');
