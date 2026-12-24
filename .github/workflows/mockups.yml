@@ -41,7 +41,7 @@ jobs:
         working-directory: app
         env:
           ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
-          MOCK_FILTER: 'mockup 22_'
+          MOCK_FILTER: 'mockup 50_'
         run: |
           export FLUTTER_ROOT="$(dirname "$(dirname "$(command -v flutter)")")"
           flutter precache --no-android --no-ios >/dev/null 2>&1 || true
