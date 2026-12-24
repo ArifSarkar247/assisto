@@ -55,6 +55,9 @@ for k in $(seq 1 "$n"); do
   ip netns exec "mesh$k" ip addr add "10.77.0.$((10 + k))/24" dev "mp$k"
   ip netns exec "mesh$k" ip link set "mp$k" up
   ip netns exec "mesh$k" ip link set lo up
+  # a default route: WebRTC picks its host candidate address from it
+  # (without one Chrome only offers 0.0.0.0 and nothing connects)
+  ip netns exec "mesh$k" ip route add default via 10.77.0.1
   # each direction carries half the round-trip delay and the loss
   shape "mesh$k" "mp$k" "$up_kbit" "$half" "$hj" "$loss"     # phone -> network
   shape "" "mv$k" "$down_kbit" "$half" "$hj" "$loss"          # network -> phone
