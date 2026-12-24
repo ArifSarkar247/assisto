@@ -40,6 +40,7 @@ import 'fake_standing.dart'; // adminsafe
 import 'fake_career.dart'; // p2career
 import 'fake_ielts.dart'; // p2lang
 import 'fake_lp2.dart'; // lpapp
+import 'fake_lpteach.dart'; // lpteach
 import 'fake_langkoja.dart'; // langkoja
 import 'fake_messv2.dart'; // messv2
 import 'bizai_fakes.dart' show fakeBizaiGet; // bizai
@@ -1079,6 +1080,11 @@ class FakeApi extends ApiClient {
   @override
   Future<Map<String, dynamic>> getJson(String path) async {
     await _slow();
+    final ltG = fakeLpTeachGet(path, bn: _bn); // lpteach
+    if (ltG != null) {
+      if (mode == FakeMode.fail) _fail();
+      return ltG;
+    }
     final lp2G = fakeLp2Get(path, bn: _bn); // lpapp
     if (lp2G != null) {
       if (mode == FakeMode.fail) _fail();
@@ -2289,6 +2295,8 @@ class FakeApi extends ApiClient {
     if (p2p != null) return p2p;
     final lkP = fakeLangkojaPost(path, body); // langkoja
     if (lkP != null) return lkP;
+    final ltP = fakeLpTeachPost(path, body); // lpteach
+    if (ltP != null) return ltP;
     final lp2P = fakeLp2Post(path, body); // lpapp
     if (lp2P != null) return lp2P;
     final ieltsP = fakeIeltsPost(path, body); // p2lang

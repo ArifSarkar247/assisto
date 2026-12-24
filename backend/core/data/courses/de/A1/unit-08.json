@@ -1,0 +1,1664 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 8,
+ "id": "de-a1-u08",
+ "version": 1,
+ "title": {
+  "bn": "শহর আর যাতায়াত",
+  "en": "Town and transport"
+ },
+ "can_do": {
+  "bn": "শহরের জায়গার নাম বলতে পারবেন, বাস-ট্রেন-মেট্রোতে চলাচলের কথা বলতে পারবেন, টিকেট চাইতে পারবেন, পথ জিজ্ঞেস করতে পারবেন আর অন্যকে ভদ্রভাবে পথ দেখাতে পারবেন।",
+  "en": "Name places in town, talk about travelling by bus, train and underground, ask for a ticket, ask the way and give directions politely."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শহরের জায়গা আর দিক",
+    "en": "Words: places in town and directions"
+   },
+   "intro": {
+    "bn": "জার্মানিতে প্রথম দিনেই এই জায়গাগুলো খুঁজতে হয়: রেলস্টেশন, স্টপ, ব্যাংক, পৌরভবন। সাথে তিনটি জরুরি দিক: links, rechts, geradeaus।",
+    "en": "On your first day in Germany you will look for these places: station, stop, bank, town hall. Plus three key directions: links, rechts, geradeaus."
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bahnhof",
+     "pron_bn": "ডের বানহোফ",
+     "bn": "রেলস্টেশন",
+     "en": "train station",
+     "gender": "m",
+     "plural": "die Bahnhöfe",
+     "example": {
+      "target": "Der Bahnhof ist hier links.",
+      "bn": "রেলস্টেশনটা এখানে বাঁ দিকে।",
+      "en": "The train station is here on the left."
+     }
+    },
+    {
+     "id": "de-a1-u08-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Haltestelle",
+     "pron_bn": "ডি হাল্টেশটেলে",
+     "bn": "স্টপ (বাস/ট্রাম থামার জায়গা)",
+     "en": "stop (bus or tram)",
+     "gender": "f",
+     "plural": "die Haltestellen",
+     "example": {
+      "target": "Die Haltestelle ist neben der Bank.",
+      "bn": "স্টপটা ব্যাংকের পাশে।",
+      "en": "The stop is next to the bank."
+     }
+    },
+    {
+     "id": "de-a1-u08-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bank",
+     "pron_bn": "ডি বাংক",
+     "bn": "ব্যাংক",
+     "en": "bank",
+     "gender": "f",
+     "plural": "die Banken",
+     "example": {
+      "target": "Ich gehe zur Bank.",
+      "bn": "আমি ব্যাংকে যাচ্ছি।",
+      "en": "I am going to the bank."
+     }
+    },
+    {
+     "id": "de-a1-u08-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Rathaus",
+     "pron_bn": "ডাস রাটহাউস",
+     "bn": "পৌরভবন, সিটি অফিস",
+     "en": "town hall",
+     "gender": "n",
+     "plural": "die Rathäuser",
+     "example": {
+      "target": "Das Rathaus ist neben dem Park.",
+      "bn": "পৌরভবনটা পার্কের পাশে।",
+      "en": "The town hall is next to the park."
+     }
+    },
+    {
+     "id": "de-a1-u08-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Moschee",
+     "pron_bn": "ডি মশে",
+     "bn": "মসজিদ",
+     "en": "mosque",
+     "gender": "f",
+     "plural": "die Moscheen",
+     "example": {
+      "target": "Wo ist die Moschee?",
+      "bn": "মসজিদটা কোথায়?",
+      "en": "Where is the mosque?"
+     }
+    },
+    {
+     "id": "de-a1-u08-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Brücke",
+     "pron_bn": "ডি ব্রুকে",
+     "bn": "সেতু, ব্রিজ",
+     "en": "bridge",
+     "gender": "f",
+     "plural": "die Brücken",
+     "example": {
+      "target": "Gehen Sie über die Brücke und dann links.",
+      "bn": "ব্রিজটা পার হয়ে বাঁ দিকে যান।",
+      "en": "Go over the bridge and then left."
+     }
+    },
+    {
+     "id": "de-a1-u08-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ampel",
+     "pron_bn": "ডি আম্পেল",
+     "bn": "ট্রাফিক সিগন্যাল",
+     "en": "traffic lights",
+     "gender": "f",
+     "plural": "die Ampeln",
+     "example": {
+      "target": "Gehen Sie bis zur Ampel.",
+      "bn": "সিগন্যাল পর্যন্ত যান।",
+      "en": "Go as far as the traffic lights."
+     }
+    },
+    {
+     "id": "de-a1-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kreuzung",
+     "pron_bn": "ডি ক্রয়ৎসুং",
+     "bn": "চৌরাস্তা, মোড়",
+     "en": "crossroads, junction",
+     "gender": "f",
+     "plural": "die Kreuzungen",
+     "example": {
+      "target": "An der Kreuzung gehen Sie geradeaus.",
+      "bn": "চৌরাস্তায় সোজা যান।",
+      "en": "At the crossroads, go straight on."
+     }
+    },
+    {
+     "id": "de-a1-u08-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Park",
+     "pron_bn": "ডের পার্ক",
+     "bn": "পার্ক",
+     "en": "park",
+     "gender": "m",
+     "plural": "die Parks",
+     "example": {
+      "target": "Der Park ist neben dem Bahnhof.",
+      "bn": "পার্কটা রেলস্টেশনের পাশে।",
+      "en": "The park is next to the train station."
+     }
+    },
+    {
+     "id": "de-a1-u08-v10",
+     "type": "word",
+     "pos": "adv",
+     "target": "links",
+     "pron_bn": "লিংকস",
+     "bn": "বাঁ দিকে",
+     "en": "left, on the left",
+     "example": {
+      "target": "Gehen Sie an der Ampel links.",
+      "bn": "সিগন্যালে বাঁ দিকে যান।",
+      "en": "Turn left at the traffic lights."
+     }
+    },
+    {
+     "id": "de-a1-u08-v11",
+     "type": "word",
+     "pos": "adv",
+     "target": "rechts",
+     "pron_bn": "রেশটস",
+     "bn": "ডান দিকে",
+     "en": "right, on the right",
+     "example": {
+      "target": "Die Bank ist rechts.",
+      "bn": "ব্যাংকটা ডান দিকে।",
+      "en": "The bank is on the right."
+     }
+    },
+    {
+     "id": "de-a1-u08-v12",
+     "type": "word",
+     "pos": "adv",
+     "target": "geradeaus",
+     "pron_bn": "গেরাডেআউস",
+     "bn": "সোজা (সামনে)",
+     "en": "straight on, straight ahead",
+     "example": {
+      "target": "Gehen Sie immer geradeaus.",
+      "bn": "সবসময় সোজা যেতে থাকুন।",
+      "en": "Keep going straight ahead."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: যানবাহন আর চলাচলের ক্রিয়া",
+    "en": "Words: transport and travel verbs"
+   },
+   "intro": {
+    "bn": "fahren = যানবাহনে যাওয়া, gehen = হেঁটে যাওয়া। এই পার্থক্যটা জার্মানে খুব জরুরি।",
+    "en": "fahren = to go by vehicle, gehen = to go on foot. This difference matters a lot in German."
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bus",
+     "pron_bn": "ডের বুস",
+     "bn": "বাস",
+     "en": "bus",
+     "gender": "m",
+     "plural": "die Busse",
+     "example": {
+      "target": "Der Bus kommt um acht.",
+      "bn": "বাসটা আটটায় আসে।",
+      "en": "The bus comes at eight."
+     }
+    },
+    {
+     "id": "de-a1-u08-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die U-Bahn",
+     "pron_bn": "ডি উ-বান",
+     "bn": "মেট্রো, পাতাল রেল",
+     "en": "underground, subway",
+     "gender": "f",
+     "plural": "die U-Bahnen",
+     "example": {
+      "target": "Ich fahre mit der U-Bahn.",
+      "bn": "আমি মেট্রোতে যাই।",
+      "en": "I go by underground."
+     }
+    },
+    {
+     "id": "de-a1-u08-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zug",
+     "pron_bn": "ডের ৎসুক",
+     "bn": "ট্রেন",
+     "en": "train",
+     "gender": "m",
+     "plural": "die Züge",
+     "example": {
+      "target": "Der Zug fährt nach Hamburg.",
+      "bn": "ট্রেনটা হামবুর্গে যায়।",
+      "en": "The train goes to Hamburg."
+     }
+    },
+    {
+     "id": "de-a1-u08-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Straßenbahn",
+     "pron_bn": "ডি শট্রাসেনবান",
+     "bn": "ট্রাম",
+     "en": "tram",
+     "gender": "f",
+     "plural": "die Straßenbahnen",
+     "example": {
+      "target": "Nehmen Sie die Straßenbahn.",
+      "bn": "ট্রামটা নিন।",
+      "en": "Take the tram."
+     }
+    },
+    {
+     "id": "de-a1-u08-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ticket",
+     "pron_bn": "ডাস টিকেট",
+     "bn": "টিকেট",
+     "en": "ticket",
+     "gender": "n",
+     "plural": "die Tickets",
+     "example": {
+      "target": "Ein Ticket nach Bonn, bitte.",
+      "bn": "বনের একটা টিকেট, দয়া করে।",
+      "en": "A ticket to Bonn, please."
+     }
+    },
+    {
+     "id": "de-a1-u08-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fahrrad",
+     "pron_bn": "ডাস ফাররাট",
+     "bn": "সাইকেল",
+     "en": "bicycle",
+     "gender": "n",
+     "plural": "die Fahrräder",
+     "example": {
+      "target": "Ich fahre mit dem Fahrrad zur Arbeit.",
+      "bn": "আমি সাইকেলে করে কাজে যাই।",
+      "en": "I ride my bike to work."
+     }
+    },
+    {
+     "id": "de-a1-u08-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Auto",
+     "pron_bn": "ডাস আউটো",
+     "bn": "গাড়ি",
+     "en": "car",
+     "gender": "n",
+     "plural": "die Autos",
+     "example": {
+      "target": "Karim fährt mit dem Auto.",
+      "bn": "করিম গাড়িতে করে যায়।",
+      "en": "Karim goes by car."
+     }
+    },
+    {
+     "id": "de-a1-u08-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "fahren",
+     "pron_bn": "ফারেন",
+     "bn": "(যানবাহনে) যাওয়া, চালানো",
+     "en": "to go (by vehicle), to drive",
+     "conj": {
+      "ich": "fahre",
+      "du": "fährst",
+      "er": "fährt",
+      "wir": "fahren",
+      "ihr": "fahrt",
+      "sie_pl": "fahren"
+     },
+     "example": {
+      "target": "Wir fahren mit dem Bus.",
+      "bn": "আমরা বাসে করে যাই।",
+      "en": "We go by bus."
+     }
+    },
+    {
+     "id": "de-a1-u08-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "gehen",
+     "pron_bn": "গেয়েন",
+     "bn": "(হেঁটে) যাওয়া",
+     "en": "to go, to walk",
+     "conj": {
+      "ich": "gehe",
+      "du": "gehst",
+      "er": "geht",
+      "wir": "gehen",
+      "ihr": "geht",
+      "sie_pl": "gehen"
+     },
+     "example": {
+      "target": "Gehen Sie hier rechts.",
+      "bn": "এখানে ডান দিকে যান।",
+      "en": "Go right here."
+     }
+    },
+    {
+     "id": "de-a1-u08-vb03",
+     "type": "word",
+     "pos": "verb",
+     "target": "abbiegen",
+     "pron_bn": "আপবীগেন",
+     "bn": "মোড় নেওয়া, বাঁক নেওয়া",
+     "en": "to turn (left or right)",
+     "conj": {
+      "ich": "biege ab",
+      "du": "biegst ab",
+      "er": "biegt ab",
+      "wir": "biegen ab",
+      "ihr": "biegt ab",
+      "sie_pl": "biegen ab"
+     },
+     "example": {
+      "target": "An der Kreuzung biegen Sie rechts ab.",
+      "bn": "চৌরাস্তায় ডান দিকে মোড় নিন।",
+      "en": "Turn right at the crossroads."
+     }
+    },
+    {
+     "id": "de-a1-u08-vb04",
+     "type": "word",
+     "pos": "verb",
+     "target": "umsteigen",
+     "pron_bn": "উমশটাইগেন",
+     "bn": "(যানবাহন) বদল করা",
+     "en": "to change (trains or buses)",
+     "conj": {
+      "ich": "steige um",
+      "du": "steigst um",
+      "er": "steigt um",
+      "wir": "steigen um",
+      "ihr": "steigt um",
+      "sie_pl": "steigen um"
+     },
+     "example": {
+      "target": "In Köln steigen Sie um.",
+      "bn": "কোলনে আপনি ট্রেন বদল করবেন।",
+      "en": "You change trains in Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u08-vb05",
+     "type": "word",
+     "pos": "verb",
+     "target": "aussteigen",
+     "pron_bn": "আউসশটাইগেন",
+     "bn": "(যানবাহন থেকে) নামা",
+     "en": "to get off",
+     "conj": {
+      "ich": "steige aus",
+      "du": "steigst aus",
+      "er": "steigt aus",
+      "wir": "steigen aus",
+      "ihr": "steigt aus",
+      "sie_pl": "steigen aus"
+     },
+     "example": {
+      "target": "Steigen Sie am Bahnhof aus.",
+      "bn": "রেলস্টেশনে নামুন।",
+      "en": "Get off at the train station."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: পথ আর টিকেট",
+    "en": "Useful phrases: the way and tickets"
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo ist der Bahnhof?",
+     "pron_bn": "ভো ইস্ট ডের বানহোফ",
+     "bn": "রেলস্টেশনটা কোথায়?",
+     "en": "Where is the train station?",
+     "example": {
+      "target": "Entschuldigung, wo ist der Bahnhof?",
+      "bn": "মাফ করবেন, রেলস্টেশনটা কোথায়?",
+      "en": "Excuse me, where is the train station?"
+     }
+    },
+    {
+     "id": "de-a1-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie komme ich zum …?",
+     "pron_bn": "ভি কমে ইশ ৎসুম",
+     "bn": "আমি … (der/das শব্দ)-এ কীভাবে যাব?",
+     "en": "How do I get to the …? (der/das words)",
+     "example": {
+      "target": "Wie komme ich zum Rathaus?",
+      "bn": "পৌরভবনে কীভাবে যাব?",
+      "en": "How do I get to the town hall?"
+     }
+    },
+    {
+     "id": "de-a1-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie komme ich zur …?",
+     "pron_bn": "ভি কমে ইশ ৎসুর",
+     "bn": "আমি … (die শব্দ)-এ কীভাবে যাব?",
+     "en": "How do I get to the …? (die words)",
+     "example": {
+      "target": "Wie komme ich zur Haltestelle?",
+      "bn": "স্টপে কীভাবে যাব?",
+      "en": "How do I get to the stop?"
+     }
+    },
+    {
+     "id": "de-a1-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gehen Sie geradeaus.",
+     "pron_bn": "গেয়েন জি গেরাডেআউস",
+     "bn": "সোজা যান।",
+     "en": "Go straight on.",
+     "example": {
+      "target": "Gehen Sie geradeaus und dann links.",
+      "bn": "সোজা যান, তারপর বাঁ দিকে।",
+      "en": "Go straight on and then left."
+     }
+    },
+    {
+     "id": "de-a1-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Biegen Sie links ab.",
+     "pron_bn": "বীগেন জি লিংকস আপ",
+     "bn": "বাঁ দিকে মোড় নিন।",
+     "en": "Turn left.",
+     "example": {
+      "target": "An der Ampel biegen Sie links ab.",
+      "bn": "সিগন্যালে বাঁ দিকে মোড় নিন।",
+      "en": "Turn left at the traffic lights."
+     }
+    },
+    {
+     "id": "de-a1-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist das weit?",
+     "pron_bn": "ইস্ট ডাস ভাইট",
+     "bn": "এটা কি দূরে?",
+     "en": "Is it far?",
+     "example": {
+      "target": "Ist das weit von hier?",
+      "bn": "এটা কি এখান থেকে দূরে?",
+      "en": "Is it far from here?"
+     }
+    },
+    {
+     "id": "de-a1-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist nicht weit.",
+     "pron_bn": "ডাস ইস্ট নিশট ভাইট",
+     "bn": "এটা দূরে নয়।",
+     "en": "It is not far.",
+     "example": {
+      "target": "Das ist nicht weit, nur fünf Minuten.",
+      "bn": "এটা দূরে নয়, মাত্র পাঁচ মিনিট।",
+      "en": "It is not far, only five minutes."
+     }
+    },
+    {
+     "id": "de-a1-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Einmal nach Hamburg, bitte.",
+     "pron_bn": "আইনমাল নাখ হামবুর্গ বিটে",
+     "bn": "হামবুর্গের একটা টিকেট, দয়া করে।",
+     "en": "One ticket to Hamburg, please.",
+     "example": {
+      "target": "Guten Tag! Einmal nach Hamburg, bitte.",
+      "bn": "শুভ দিন! হামবুর্গের একটা টিকেট, দয়া করে।",
+      "en": "Good day! One ticket to Hamburg, please."
+     }
+    },
+    {
+     "id": "de-a1-u08-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Welcher Bus fährt zum Bahnhof?",
+     "pron_bn": "ভেলশার বুস ফেয়ার্ট ৎসুম বানহোফ",
+     "bn": "কোন বাস রেলস্টেশনে যায়?",
+     "en": "Which bus goes to the train station?",
+     "example": {
+      "target": "Entschuldigung, welcher Bus fährt zum Zentrum?",
+      "bn": "মাফ করবেন, কোন বাস শহরের কেন্দ্রে যায়?",
+      "en": "Excuse me, which bus goes to the city centre?"
+     }
+    },
+    {
+     "id": "de-a1-u08-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo muss ich umsteigen?",
+     "pron_bn": "ভো মুস ইশ উমশটাইগেন",
+     "bn": "আমাকে কোথায় বদল করতে হবে?",
+     "en": "Where do I have to change?",
+     "example": {
+      "target": "Ich fahre nach Bonn. Wo muss ich umsteigen?",
+      "bn": "আমি বন যাচ্ছি। আমাকে কোথায় বদল করতে হবে?",
+      "en": "I am going to Bonn. Where do I have to change?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: শহরে চলাচল",
+    "en": "Full sentences: getting around town"
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich fahre mit dem Bus zur Arbeit.",
+     "pron_bn": "ইশ ফারে মিট ডেম বুস ৎসুর আরবাইট",
+     "bn": "আমি বাসে করে কাজে যাই।",
+     "en": "I go to work by bus.",
+     "example": {
+      "target": "Jeden Tag fahre ich mit dem Bus zur Arbeit.",
+      "bn": "আমি প্রতিদিন বাসে করে কাজে যাই।",
+      "en": "Every day I go to work by bus."
+     }
+    },
+    {
+     "id": "de-a1-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mina fährt mit der U-Bahn zum Sprachkurs.",
+     "pron_bn": "মিনা ফেয়ার্ট মিট ডের উ-বান ৎসুম শপ্রাখকুর্স",
+     "bn": "মিনা মেট্রোতে করে ভাষা কোর্সে যায়।",
+     "en": "Mina takes the underground to the language course.",
+     "example": {
+      "target": "Mina fährt jeden Morgen mit der U-Bahn zum Sprachkurs.",
+      "bn": "মিনা প্রতিদিন সকালে মেট্রোতে করে ভাষা কোর্সে যায়।",
+      "en": "Mina takes the underground to the language course every morning."
+     }
+    },
+    {
+     "id": "de-a1-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Bus kommt in zehn Minuten.",
+     "pron_bn": "ডের বুস কমট ইন ৎসেন মিনুটেন",
+     "bn": "বাসটা দশ মিনিটের মধ্যে আসবে।",
+     "en": "The bus comes in ten minutes.",
+     "example": {
+      "target": "Gehen Sie zur Haltestelle, der Bus kommt in zehn Minuten.",
+      "bn": "স্টপে যান, বাসটা দশ মিনিটের মধ্যে আসবে।",
+      "en": "Go to the stop, the bus comes in ten minutes."
+     }
+    },
+    {
+     "id": "de-a1-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Haltestelle ist gleich um die Ecke.",
+     "pron_bn": "ডি হাল্টেশটেলে ইস্ট গ্লাইশ উম ডি একে",
+     "bn": "স্টপটা ঠিক মোড়ের কাছেই।",
+     "en": "The stop is just around the corner.",
+     "example": {
+      "target": "Gehen Sie links, die Haltestelle ist gleich um die Ecke.",
+      "bn": "বাঁ দিকে যান, স্টপটা ঠিক মোড়ের কাছেই।",
+      "en": "Go left, the stop is just around the corner."
+     }
+    },
+    {
+     "id": "de-a1-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gehen Sie hier rechts und dann geradeaus.",
+     "pron_bn": "গেয়েন জি হীয়ার রেশটস উন্ট ডান গেরাডেআউস",
+     "bn": "এখানে ডান দিকে যান, তারপর সোজা।",
+     "en": "Go right here and then straight on.",
+     "example": {
+      "target": "Zum Park? Gehen Sie hier rechts und dann geradeaus.",
+      "bn": "পার্কে যাবেন? এখানে ডান দিকে যান, তারপর সোজা।",
+      "en": "To the park? Go right here and then straight on."
+     }
+    },
+    {
+     "id": "de-a1-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Zug nach Berlin fährt um neun Uhr.",
+     "pron_bn": "ডের ৎসুক নাখ বেরলিন ফেয়ার্ট উম নয়ন উয়ার",
+     "bn": "বার্লিনের ট্রেন নয়টায় ছাড়ে।",
+     "en": "The train to Berlin leaves at nine o'clock.",
+     "example": {
+      "target": "Der Zug nach Berlin fährt um neun Uhr von hier.",
+      "bn": "বার্লিনের ট্রেন এখান থেকে নয়টায় ছাড়ে।",
+      "en": "The train to Berlin leaves from here at nine o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u08-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In Frankfurt steigen wir um.",
+     "pron_bn": "ইন ফ্রাংকফুর্ট শটাইগেন ভীয়ার উম",
+     "bn": "ফ্রাঙ্কফুর্টে আমরা ট্রেন বদল করি।",
+     "en": "We change trains in Frankfurt.",
+     "example": {
+      "target": "Wir fahren nach München. In Frankfurt steigen wir um.",
+      "bn": "আমরা মিউনিখ যাচ্ছি। ফ্রাঙ্কফুর্টে আমরা ট্রেন বদল করি।",
+      "en": "We are going to Munich. We change trains in Frankfurt."
+     }
+    },
+    {
+     "id": "de-a1-u08-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wo kann ich ein Ticket kaufen?",
+     "pron_bn": "ভো কান ইশ আইন টিকেট কাউফেন",
+     "bn": "আমি কোথায় টিকেট কিনতে পারি?",
+     "en": "Where can I buy a ticket?",
+     "example": {
+      "target": "Entschuldigung, wo kann ich ein Ticket kaufen?",
+      "bn": "মাফ করবেন, আমি কোথায় টিকেট কিনতে পারি?",
+      "en": "Excuse me, where can I buy a ticket?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Sie-আদেশ, mit + dem/der, zum/zur",
+    "en": "Grammar: Sie-imperative, mit + dem/der, zum/zur"
+   },
+   "explain": {
+    "bn": "১) ভদ্রভাবে কাউকে কিছু করতে বলা (Sie-আদেশ): ক্রিয়া একদম প্রথমে, তারপর Sie, তারপর বাকি অংশ — Gehen Sie geradeaus! Nehmen Sie den Bus! ক্রিয়ার রূপ infinitive-এর মতোই (gehen → Gehen Sie)। পথ বলার সময় জার্মানরা সবসময় এভাবে বলে।\n২) কীসে করে যাচ্ছেন বলতে mit ব্যবহার করুন। mit-এর পরে article বদলায় (Dativ): der Bus → mit dem Bus, das Auto → mit dem Auto, die U-Bahn → mit der U-Bahn। মনে রাখুন: der/das → dem, die → der।\n৩) কোথাও যাওয়ার পথ জানতে: Wie komme ich zum …? (der/das শব্দ: zum Bahnhof, zum Rathaus) আর Wie komme ich zur …? (die শব্দ: zur Bank, zur Haltestelle)। zum = zu + dem, zur = zu + der।\n৪) কোনো জায়গা কোথায় জানতে শুধু: Wo ist der Bahnhof? উত্তরে links (বাঁয়ে), rechts (ডানে), geradeaus (সোজা), neben (পাশে) ব্যবহার হয়।\n৫) হেঁটে যাওয়া = zu Fuß gehen (mit dem Fuß নয়!)। আর fahren শুধু যানবাহনে যাওয়ার জন্য: Ich fahre mit dem Zug, কিন্তু Ich gehe zu Fuß।",
+    "en": "1) Asking someone politely to do something (Sie-imperative): the verb comes first, then Sie, then the rest — Gehen Sie geradeaus! Nehmen Sie den Bus! The verb form is the same as the infinitive (gehen → Gehen Sie). Germans always give directions like this.\n2) Use mit to say how you travel. After mit the article changes (dative): der Bus → mit dem Bus, das Auto → mit dem Auto, die U-Bahn → mit der U-Bahn. Remember: der/das → dem, die → der.\n3) To ask the way: Wie komme ich zum …? (der/das words: zum Bahnhof, zum Rathaus) and Wie komme ich zur …? (die words: zur Bank, zur Haltestelle). zum = zu + dem, zur = zu + der.\n4) To ask where a place is, simply say: Wo ist der Bahnhof? Answers use links (left), rechts (right), geradeaus (straight on), neben (next to).\n5) Walking = zu Fuß gehen (not mit dem Fuß!). fahren is only for travelling by vehicle: Ich fahre mit dem Zug, but Ich gehe zu Fuß."
+   },
+   "table": [
+    [
+     "",
+     "mit + Dativ",
+     "zu + Dativ"
+    ],
+    [
+     "der (m)",
+     "mit dem Bus",
+     "zum Bahnhof"
+    ],
+    [
+     "das (n)",
+     "mit dem Auto",
+     "zum Rathaus"
+    ],
+    [
+     "die (f)",
+     "mit der U-Bahn",
+     "zur Bank"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gehen Sie! · Nehmen Sie! · Fahren Sie!",
+     "pron_bn": "গেয়েন জি · নেমেন জি · ফারেন জি",
+     "bn": "Sie-আদেশ: ক্রিয়া প্রথমে, তারপর Sie",
+     "en": "Sie-imperative: verb first, then Sie",
+     "example": {
+      "target": "Nehmen Sie die U-Bahn und fahren Sie bis zum Zentrum.",
+      "bn": "মেট্রো নিন আর শহরের কেন্দ্র পর্যন্ত যান।",
+      "en": "Take the underground and go as far as the city centre."
+     }
+    },
+    {
+     "id": "de-a1-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "mit dem Bus · mit dem Auto",
+     "pron_bn": "মিট ডেম বুস · মিট ডেম আউটো",
+     "bn": "mit-এর পরে der আর das দুটোই dem হয়",
+     "en": "after mit, der and das both become dem",
+     "example": {
+      "target": "Ich fahre mit dem Auto, Rafi fährt mit dem Bus.",
+      "bn": "আমি গাড়িতে যাই, রাফি বাসে যায়।",
+      "en": "I go by car, Rafi goes by bus."
+     }
+    },
+    {
+     "id": "de-a1-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "mit der U-Bahn · mit der Straßenbahn",
+     "pron_bn": "মিট ডের উ-বান · মিট ডের শট্রাসেনবান",
+     "bn": "mit-এর পরে die হয় der",
+     "en": "after mit, die becomes der",
+     "example": {
+      "target": "Wir fahren mit der Straßenbahn zum Park.",
+      "bn": "আমরা ট্রামে করে পার্কে যাই।",
+      "en": "We take the tram to the park."
+     }
+    },
+    {
+     "id": "de-a1-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zum Bahnhof · zur Bank",
+     "pron_bn": "ৎসুম বানহোফ · ৎসুর বাংক",
+     "bn": "zum মানে zu আর dem একসাথে, zur মানে zu আর der একসাথে — পুরুষ ও ক্লীব শব্দে zum, স্ত্রীলিঙ্গ শব্দে zur",
+     "en": "zu + dem = zum (der/das words), zu + der = zur (die words)",
+     "example": {
+      "target": "Ich gehe zur Bank und dann zum Bahnhof.",
+      "bn": "আমি ব্যাংকে যাই, তারপর রেলস্টেশনে।",
+      "en": "I go to the bank and then to the train station."
+     }
+    },
+    {
+     "id": "de-a1-u08-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo ist …? · Wie komme ich zum …?",
+     "pron_bn": "ভো ইস্ট · ভি কমে ইশ ৎসুম",
+     "bn": "… কোথায়? আর … তে কীভাবে যাব?",
+     "en": "Where is …? and How do I get to …?",
+     "example": {
+      "target": "Wo ist der Park? Wie komme ich zum Park?",
+      "bn": "পার্কটা কোথায়? পার্কে কীভাবে যাব?",
+      "en": "Where is the park? How do I get to the park?"
+     }
+    },
+    {
+     "id": "de-a1-u08-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zu Fuß",
+     "pron_bn": "ৎসু ফুস",
+     "bn": "হেঁটে (এখানে mit লাগে না)",
+     "en": "on foot (without mit)",
+     "example": {
+      "target": "Ich gehe zu Fuß zur Arbeit.",
+      "bn": "আমি হেঁটে কাজে যাই।",
+      "en": "I walk to work."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u08-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক article লিখুন।",
+      "en": "Write the correct article."
+     },
+     "explain": {
+      "bn": "die U-Bahn → mit der U-Bahn (mit-এর পরে die হয় der)।",
+      "en": "die U-Bahn → mit der U-Bahn (after mit, die becomes der)."
+     },
+     "target": "Ich fahre mit ___ U-Bahn.",
+     "answer": "der"
+    },
+    {
+     "id": "de-a1-u08-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "একজন অপরিচিত মানুষকে ভদ্রভাবে কীভাবে বলবেন?",
+      "en": "How do you tell a stranger politely?"
+     },
+     "explain": {
+      "bn": "Sie-আদেশে ক্রিয়া প্রথমে, তারপর Sie।",
+      "en": "In the Sie-imperative the verb comes first, then Sie."
+     },
+     "options": [
+      "Gehen Sie geradeaus!",
+      "Sie geradeaus gehen!",
+      "Geradeaus Sie gehen!"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কোনটা বসবে? „Wie komme ich ___ Bank?“",
+      "en": "Which word fits? „Wie komme ich ___ Bank?“"
+     },
+     "explain": {
+      "bn": "die Bank একটি die-শব্দ, তাই zu + der = zur।",
+      "en": "die Bank is a die word, so zu + der = zur."
+     },
+     "options": [
+      "zum",
+      "zur",
+      "mit"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u08-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দগুলো সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "কর্তা + ক্রিয়া + mit + dem + যানবাহন।",
+      "en": "Subject + verb + mit + dem + vehicle."
+     },
+     "answer": [
+      "Ich",
+      "fahre",
+      "mit",
+      "dem",
+      "Zug."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: তানভীরের কোর্সে যাওয়ার পথ",
+    "en": "Reading: Tanvir's way to the course"
+   },
+   "text": {
+    "target": "Tanvir wohnt in Köln. Jeden Morgen fährt er zum Sprachkurs. Er geht zu Fuß zur Haltestelle, das ist nicht weit. Dann nimmt er die Straßenbahn. Am Bahnhof steigt er um und fährt mit der U-Bahn bis zum Zentrum. Das Ticket kostet drei Euro. Die Fahrt dauert zwanzig Minuten. Der Sprachkurs ist neben dem Rathaus. Am Freitag fährt Tanvir mit dem Fahrrad, denn dann hat er mehr Zeit. Er sagt: „Mit dem Fahrrad ist die Stadt schön!“",
+    "bn": "তানভীর কোলনে থাকে। প্রতিদিন সকালে সে ভাষা কোর্সে যায়। সে হেঁটে স্টপে যায়, সেটা দূরে নয়। তারপর সে ট্রাম নেয়। রেলস্টেশনে সে বদল করে আর মেট্রোতে করে শহরের কেন্দ্র পর্যন্ত যায়। টিকেটের দাম তিন ইউরো। যেতে বিশ মিনিট লাগে। ভাষা কোর্সটা পৌরভবনের পাশে। শুক্রবার তানভীর সাইকেলে যায়, কারণ তখন তার হাতে বেশি সময় থাকে। সে বলে: „সাইকেলে চড়লে শহরটা সুন্দর লাগে!“",
+    "en": "Tanvir lives in Cologne. Every morning he goes to the language course. He walks to the stop, which is not far. Then he takes the tram. At the train station he changes and takes the underground to the city centre. The ticket costs three euros. The journey takes twenty minutes. The language course is next to the town hall. On Friday Tanvir goes by bike, because then he has more time. He says: \"By bike the city is beautiful!\""
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zentrum",
+     "pron_bn": "ডাস ৎসেন্ট্রুম",
+     "bn": "শহরের কেন্দ্র",
+     "en": "city centre",
+     "gender": "n",
+     "plural": "die Zentren",
+     "example": {
+      "target": "Der Sprachkurs ist im Zentrum.",
+      "bn": "ভাষা কোর্সটা শহরের কেন্দ্রে।",
+      "en": "The language course is in the city centre."
+     }
+    },
+    {
+     "id": "de-a1-u08-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fahrt",
+     "pron_bn": "ডি ফার্ট",
+     "bn": "যাত্রা, যাওয়া",
+     "en": "journey, ride",
+     "gender": "f",
+     "plural": "die Fahrten",
+     "example": {
+      "target": "Die Fahrt nach Hamburg dauert zwei Stunden.",
+      "bn": "হামবুর্গ যেতে দুই ঘণ্টা লাগে।",
+      "en": "The journey to Hamburg takes two hours."
+     }
+    },
+    {
+     "id": "de-a1-u08-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "dauern",
+     "pron_bn": "ডাউয়ার্ন",
+     "bn": "সময় লাগা",
+     "en": "to take (time), to last",
+     "conj": {
+      "ich": "dauere",
+      "du": "dauerst",
+      "er": "dauert",
+      "wir": "dauern",
+      "ihr": "dauert",
+      "sie_pl": "dauern"
+     },
+     "example": {
+      "target": "Die Fahrt dauert zwanzig Minuten.",
+      "bn": "যেতে বিশ মিনিট লাগে।",
+      "en": "The journey takes twenty minutes."
+     }
+    },
+    {
+     "id": "de-a1-u08-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fahrplan",
+     "pron_bn": "ডের ফারপ্লান",
+     "bn": "সময়সূচি (বাস/ট্রেনের)",
+     "en": "timetable",
+     "gender": "m",
+     "plural": "die Fahrpläne",
+     "example": {
+      "target": "Der Fahrplan ist an der Haltestelle.",
+      "bn": "সময়সূচিটা স্টপে আছে।",
+      "en": "The timetable is at the stop."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর গাড়িতে করে ভাষা কোর্সে যায়।",
+      "en": "Tanvir goes to the language course by car."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: ট্রাম আর মেট্রো (শুক্রবার সাইকেল) — গাড়ির কথা নেই।",
+      "en": "The text says tram and underground (bike on Friday) — no car."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর কোথায় বদল করে?",
+      "en": "Where does Tanvir change?"
+     },
+     "explain": {
+      "bn": "Am Bahnhof steigt er um = রেলস্টেশনে সে বদল করে।",
+      "en": "Am Bahnhof steigt er um = he changes at the train station."
+     },
+     "options": [
+      "Am Rathaus",
+      "Am Bahnhof",
+      "Im Zentrum"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u08-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "যেতে বিশ মিনিট লাগে।",
+      "en": "The journey takes twenty minutes."
+     },
+     "explain": {
+      "bn": "Die Fahrt dauert zwanzig Minuten।",
+      "en": "Die Fahrt dauert zwanzig Minuten."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পৌরভবনের পথ জিজ্ঞেস করা",
+    "en": "Listening: asking the way to the town hall"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Entschuldigung, wie komme ich zum Rathaus?",
+     "bn": "মাফ করবেন, পৌরভবনে কীভাবে যাব?",
+     "en": "Excuse me, how do I get to the town hall?"
+    },
+    {
+     "spk": "B",
+     "text": "Zum Rathaus? Gehen Sie hier geradeaus bis zur Ampel.",
+     "bn": "পৌরভবনে? এখান থেকে সিগন্যাল পর্যন্ত সোজা যান।",
+     "en": "To the town hall? Go straight on from here to the traffic lights."
+    },
+    {
+     "spk": "A",
+     "text": "Bis zur Ampel. Und dann?",
+     "bn": "সিগন্যাল পর্যন্ত। আর তারপর?",
+     "en": "To the traffic lights. And then?"
+    },
+    {
+     "spk": "B",
+     "text": "An der Ampel gehen Sie links. Das Rathaus ist neben der Bank.",
+     "bn": "সিগন্যালে বাঁ দিকে যান। পৌরভবনটা ব্যাংকের পাশে।",
+     "en": "At the traffic lights, go left. The town hall is next to the bank."
+    },
+    {
+     "spk": "A",
+     "text": "Ist das weit?",
+     "bn": "এটা কি দূরে?",
+     "en": "Is it far?"
+    },
+    {
+     "spk": "B",
+     "text": "Nein, nur fünf Minuten zu Fuß.",
+     "bn": "না, হেঁটে মাত্র পাঁচ মিনিট।",
+     "en": "No, only five minutes on foot."
+    },
+    {
+     "spk": "A",
+     "text": "Vielen Dank!",
+     "bn": "অনেক ধন্যবাদ!",
+     "en": "Thank you very much!"
+    },
+    {
+     "spk": "B",
+     "text": "Bitte schön!",
+     "bn": "কোনো ব্যাপার না!",
+     "en": "You're welcome!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u08-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Und dann?",
+     "pron_bn": "উন্ট ডান",
+     "bn": "আর তারপর?",
+     "en": "And then?",
+     "example": {
+      "target": "Gehen Sie geradeaus. — Und dann?",
+      "bn": "সোজা যান। — আর তারপর?",
+      "en": "Go straight on. — And then?"
+     }
+    },
+    {
+     "id": "de-a1-u08-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "bis zur Ampel",
+     "pron_bn": "বিস ৎসুর আম্পেল",
+     "bn": "সিগন্যাল পর্যন্ত",
+     "en": "as far as the traffic lights",
+     "example": {
+      "target": "Fahren Sie bis zur Ampel.",
+      "bn": "সিগন্যাল পর্যন্ত গাড়ি চালিয়ে যান।",
+      "en": "Drive as far as the traffic lights."
+     }
+    },
+    {
+     "id": "de-a1-u08-h03",
+     "type": "word",
+     "pos": "prep",
+     "target": "neben",
+     "pron_bn": "নেবেন",
+     "bn": "পাশে",
+     "en": "next to",
+     "example": {
+      "target": "Das Rathaus ist neben der Bank.",
+      "bn": "পৌরভবনটা ব্যাংকের পাশে।",
+      "en": "The town hall is next to the bank."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মহিলাটি কোথায় যেতে চান?",
+      "en": "Listen: where does the woman want to go?"
+     },
+     "explain": {
+      "bn": "zum Rathaus = পৌরভবনে।",
+      "en": "zum Rathaus = to the town hall."
+     },
+     "tts": "Entschuldigung, wie komme ich zum Rathaus?",
+     "options": [
+      "zum Bahnhof",
+      "zur Bank",
+      "zum Rathaus"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a1-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোথায় বাঁ দিকে যেতে হবে?",
+      "en": "Listen: where do you turn left?"
+     },
+     "explain": {
+      "bn": "An der Ampel gehen Sie links = সিগন্যালে বাঁ দিকে।",
+      "en": "An der Ampel gehen Sie links = left at the traffic lights."
+     },
+     "tts": "An der Ampel gehen Sie links. Das Rathaus ist neben der Bank.",
+     "options": [
+      "an der Ampel",
+      "an der Bank",
+      "am Bahnhof"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পৌরভবন কত দূরে?",
+      "en": "Listen: how far is the town hall?"
+     },
+     "explain": {
+      "bn": "nur fünf Minuten zu Fuß = হেঁটে মাত্র পাঁচ মিনিট।",
+      "en": "nur fünf Minuten zu Fuß = only five minutes on foot."
+     },
+     "tts": "Nein, nur fünf Minuten zu Fuß.",
+     "options": [
+      "fünfzehn Minuten zu Fuß",
+      "fünf Minuten zu Fuß",
+      "fünf Minuten mit dem Bus"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: পথের বর্ণনা লিখুন",
+    "en": "Writing: describe the way"
+   },
+   "task": {
+    "bn": "আপনার শিক্ষক জনাব ভেবার রেলস্টেশন থেকে আপনার ভাষা স্কুলে আসবেন। ৪–৫টি বাক্যে লিখুন কীভাবে আসবেন: কোন যানবাহন, কোথায় নামবেন/বদল করবেন, তারপর কোন দিকে হাঁটবেন।",
+    "en": "Your teacher Mr Weber is coming from the train station to your language school. Write 4–5 sentences on how to get there: which transport, where to get off or change, then which way to walk."
+   },
+   "min_words": 20,
+   "checks": [
+    {
+     "any": [
+      "mit dem bus",
+      "mit der u-bahn",
+      "mit der straßenbahn",
+      "mit der strassenbahn",
+      "mit dem zug",
+      "mit dem fahrrad",
+      "mit dem auto",
+      "zu fuß",
+      "zu fuss"
+     ],
+     "bn": "যানবাহন বলেছেন (mit dem/der …)",
+     "en": "You named the transport (mit dem/der …)"
+    },
+    {
+     "any": [
+      "nehmen sie",
+      "fahren sie",
+      "gehen sie",
+      "steigen sie"
+     ],
+     "bn": "ভদ্র Sie-আদেশ ব্যবহার করেছেন",
+     "en": "You used the polite Sie-imperative"
+    },
+    {
+     "any": [
+      "links",
+      "rechts",
+      "geradeaus"
+     ],
+     "bn": "দিক বলেছেন (links/rechts/geradeaus)",
+     "en": "You gave a direction (links/rechts/geradeaus)"
+    },
+    {
+     "any": [
+      "haltestelle",
+      "bahnhof",
+      "ampel",
+      "kreuzung",
+      "neben",
+      "zentrum"
+     ],
+     "bn": "একটা জায়গা বা চিহ্ন উল্লেখ করেছেন",
+     "en": "You mentioned a place or landmark"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, Herr Weber! Nehmen Sie am Bahnhof die U-Bahn. Fahren Sie bis zum Zentrum und steigen Sie dort aus. Dann gehen Sie zu Fuß geradeaus und an der Ampel rechts. Die Schule ist neben der Bank.",
+    "bn": "শুভ দিন, জনাব ভেবার! রেলস্টেশন থেকে মেট্রো নিন। শহরের কেন্দ্র পর্যন্ত যান আর সেখানে নামুন। তারপর হেঁটে সোজা যান আর সিগন্যালে ডান দিকে যান। স্কুলটা ব্যাংকের পাশে।",
+    "en": "Good day, Mr Weber! Take the underground at the train station. Go as far as the city centre and get off there. Then walk straight on and turn right at the traffic lights. The school is next to the bank."
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nehmen Sie am Bahnhof die U-Bahn.",
+     "pron_bn": "নেমেন জি আম বানহোফ ডি উ-বান",
+     "bn": "রেলস্টেশন থেকে মেট্রো নিন।",
+     "en": "Take the underground at the train station.",
+     "example": {
+      "target": "Bitte nehmen Sie am Bahnhof die U-Bahn.",
+      "bn": "দয়া করে রেলস্টেশন থেকে মেট্রো নিন।",
+      "en": "Please take the underground at the train station."
+     }
+    },
+    {
+     "id": "de-a1-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Fahren Sie bis zum Zentrum.",
+     "pron_bn": "ফারেন জি বিস ৎসুম ৎসেন্ট্রুম",
+     "bn": "শহরের কেন্দ্র পর্যন্ত যান।",
+     "en": "Go as far as the city centre.",
+     "example": {
+      "target": "Fahren Sie mit der U-Bahn bis zum Zentrum.",
+      "bn": "মেট্রোতে করে শহরের কেন্দ্র পর্যন্ত যান।",
+      "en": "Take the underground as far as the city centre."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u08-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: কাউকে পথ দেখান",
+    "en": "Speaking: give someone directions"
+   },
+   "task": {
+    "bn": "স্টপে একজন আপনাকে জিজ্ঞেস করছেন: „Wie komme ich zum Bahnhof?“ মাইক চেপে জোরে পথ বলুন: দিক, একটা চিহ্ন (Ampel/Kreuzung), যানবাহন আর কত দূরে।",
+    "en": "At the stop someone asks you: „Wie komme ich zum Bahnhof?“ Hold the mic and give the way aloud: direction, a landmark (Ampel/Kreuzung), transport and how far."
+   },
+   "checks": [
+    {
+     "any": [
+      "gehen sie",
+      "nehmen sie",
+      "fahren sie",
+      "biegen sie"
+     ],
+     "bn": "Sie-আদেশ ব্যবহার করেছেন",
+     "en": "You used the Sie-imperative"
+    },
+    {
+     "any": [
+      "links",
+      "rechts",
+      "geradeaus"
+     ],
+     "bn": "দিক বলেছেন",
+     "en": "You gave a direction"
+    },
+    {
+     "any": [
+      "ampel",
+      "kreuzung",
+      "haltestelle",
+      "bus",
+      "straßenbahn",
+      "strassenbahn",
+      "u-bahn"
+     ],
+     "bn": "চিহ্ন বা যানবাহন বলেছেন",
+     "en": "You named a landmark or transport"
+    },
+    {
+     "any": [
+      "weit",
+      "minuten"
+     ],
+     "bn": "কত দূরে বলেছেন",
+     "en": "You said how far it is"
+    }
+   ],
+   "model": {
+    "target": "Zum Bahnhof? Gehen Sie hier geradeaus. An der Kreuzung gehen Sie links. Dann nehmen Sie den Bus. Das ist nicht weit, nur zehn Minuten.",
+    "bn": "রেলস্টেশনে? এখান থেকে সোজা যান। চৌরাস্তায় বাঁ দিকে যান। তারপর বাস নিন। এটা দূরে নয়, মাত্র দশ মিনিট।",
+    "en": "To the train station? Go straight on here. At the crossroads, go left. Then take the bus. It is not far, only ten minutes."
+   },
+   "items": [
+    {
+     "id": "de-a1-u08-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gehen Sie hier geradeaus.",
+     "pron_bn": "গেয়েন জি হীয়ার গেরাডেআউস",
+     "bn": "এখান থেকে সোজা যান।",
+     "en": "Go straight on here.",
+     "example": {
+      "target": "Gehen Sie hier geradeaus bis zur Kreuzung.",
+      "bn": "এখান থেকে চৌরাস্তা পর্যন্ত সোজা যান।",
+      "en": "Go straight on here as far as the crossroads."
+     }
+    },
+    {
+     "id": "de-a1-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist nicht weit, nur zehn Minuten.",
+     "pron_bn": "ডাস ইস্ট নিশট ভাইট নুয়ার ৎসেন মিনুটেন",
+     "bn": "এটা দূরে নয়, মাত্র দশ মিনিট।",
+     "en": "It is not far, only ten minutes.",
+     "example": {
+      "target": "Der Bahnhof? Das ist nicht weit, nur zehn Minuten.",
+      "bn": "রেলস্টেশন? এটা দূরে নয়, মাত্র দশ মিনিট।",
+      "en": "The train station? It is not far, only ten minutes."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„die Haltestelle“ মানে কী?",
+     "en": "What does „die Haltestelle“ mean?"
+    },
+    "explain": {
+     "bn": "Haltestelle = বাস বা ট্রাম যেখানে থামে।",
+     "en": "Haltestelle = where a bus or tram stops."
+    },
+    "options": [
+     "রেলস্টেশন / train station",
+     "স্টপ / stop",
+     "ব্যাংক / bank"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„geradeaus“ মানে কী?",
+     "en": "What does „geradeaus“ mean?"
+    },
+    "explain": {
+     "bn": "geradeaus = সোজা সামনে।",
+     "en": "geradeaus = straight ahead."
+    },
+    "options": [
+     "বাঁ দিকে / left",
+     "ডান দিকে / right",
+     "সোজা / straight on"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কোনটা যানবাহন নয়?",
+     "en": "Which one is NOT a means of transport?"
+    },
+    "explain": {
+     "bn": "die Ampel = ট্রাফিক সিগন্যাল, যানবাহন নয়।",
+     "en": "die Ampel = traffic lights, not transport."
+    },
+    "options": [
+     "die Straßenbahn",
+     "die Ampel",
+     "der Zug"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন।",
+     "en": "Fill the gap."
+    },
+    "explain": {
+     "bn": "der Bus → mit dem Bus।",
+     "en": "der Bus → mit dem Bus."
+    },
+    "target": "Wir fahren mit ___ Bus.",
+    "answer": "dem"
+   },
+   {
+    "id": "de-a1-u08-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (zum বা zur)।",
+     "en": "Fill the gap (zum or zur)."
+    },
+    "explain": {
+     "bn": "die Bank একটি die-শব্দ: zu + der = zur।",
+     "en": "die Bank is feminine: zu + der = zur."
+    },
+    "target": "Wie komme ich ___ Bank?",
+    "answer": "zur"
+   },
+   {
+    "id": "de-a1-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "রাস্তায় অপরিচিত কাউকে ভদ্রভাবে বাস নিতে বলুন।",
+     "en": "Politely tell a stranger to take the bus."
+    },
+    "explain": {
+     "bn": "Sie-আদেশ: Nehmen Sie …!",
+     "en": "Sie-imperative: Nehmen Sie …!"
+    },
+    "options": [
+     "Nehmen Sie den Bus!",
+     "Den Bus Sie nehmen!",
+     "Nimmst du den Bus!"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u08-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক? „Ich gehe ___ zur Arbeit.“ (হেঁটে)",
+     "en": "Which is correct? „Ich gehe ___ zur Arbeit.“ (on foot)"
+    },
+    "explain": {
+     "bn": "হেঁটে = zu Fuß।",
+     "en": "On foot = zu Fuß."
+    },
+    "options": [
+     "mit dem Fuß",
+     "zu Fuß",
+     "mit Fuß"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u08-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটি কীসে করে কাজে যান?",
+     "en": "Listen: how does the man get to work?"
+    },
+    "explain": {
+     "bn": "mit der Straßenbahn = ট্রামে।",
+     "en": "mit der Straßenbahn = by tram."
+    },
+    "tts": "Ich fahre jeden Tag mit der Straßenbahn zur Arbeit.",
+    "options": [
+     "mit dem Bus",
+     "mit der U-Bahn",
+     "mit der Straßenbahn"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোথায় ডান দিকে যেতে হবে?",
+     "en": "Listen: where do you turn right?"
+    },
+    "explain": {
+     "bn": "An der Kreuzung … rechts।",
+     "en": "An der Kreuzung … rechts."
+    },
+    "tts": "Gehen Sie an der Kreuzung rechts und dann geradeaus.",
+    "options": [
+     "an der Ampel",
+     "an der Kreuzung",
+     "am Park"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u08-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: হামবুর্গের ট্রেন কখন ছাড়ে?",
+     "en": "Listen: when does the train to Hamburg leave?"
+    },
+    "explain": {
+     "bn": "um zehn Uhr = দশটায়।",
+     "en": "um zehn Uhr = at ten o'clock."
+    },
+    "tts": "Der Zug nach Hamburg fährt um zehn Uhr.",
+    "options": [
+     "um zehn Uhr",
+     "um neun Uhr",
+     "um zwölf Uhr"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u08-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Die Bank ist neben dem Supermarkt. Der Park ist hinter dem Bahnhof.“ — ব্যাংকটা পার্কের পাশে।",
+     "en": "Read: „Die Bank ist neben dem Supermarkt. Der Park ist hinter dem Bahnhof.“ — The bank is next to the park."
+    },
+    "explain": {
+     "bn": "ব্যাংকটা সুপারমার্কেটের পাশে, পার্কের পাশে নয়।",
+     "en": "The bank is next to the supermarket, not the park."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u08-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Karim fährt mit dem Fahrrad zum Bahnhof. Dann nimmt er den Zug nach Bonn.“ — করিম বনে কীসে করে যায়?",
+     "en": "Read: „Karim fährt mit dem Fahrrad zum Bahnhof. Dann nimmt er den Zug nach Bonn.“ — How does Karim get to Bonn?"
+    },
+    "explain": {
+     "bn": "সাইকেলে শুধু রেলস্টেশন পর্যন্ত; বনে ট্রেনে।",
+     "en": "By bike only to the station; to Bonn by train."
+    },
+    "options": [
+     "mit dem Fahrrad",
+     "mit dem Zug",
+     "mit dem Auto"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u08-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'রেলস্টেশনটা কোথায়?'",
+     "en": "Write in German: 'Where is the train station?'"
+    },
+    "explain": {
+     "bn": "Wo ist der Bahnhof?",
+     "en": "Wo ist der Bahnhof?"
+    },
+    "answer": [
+     "Wo ist der Bahnhof?",
+     "Wo ist der Bahnhof"
+    ]
+   },
+   {
+    "id": "de-a1-u08-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + mit der + যানবাহন।",
+     "en": "Subject + verb + mit der + vehicle."
+    },
+    "answer": [
+     "Mina",
+     "fährt",
+     "mit",
+     "der",
+     "U-Bahn."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1688 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 6,
+ "id": "de-a1-u06",
+ "version": 1,
+ "title": {
+  "bn": "সময়, দিন ও অ্যাপয়েন্টমেন্ট",
+  "en": "Time, days and appointments"
+ },
+ "can_do": {
+  "bn": "সময় জিজ্ঞেস করতে ও বলতে (অফিসিয়াল ও কথ্য), সপ্তাহের দিন বলতে, নিজের দৈনন্দিন কাজের কথা বলতে, আর ফোনে অ্যাপয়েন্টমেন্ট নিতে পারবেন।",
+  "en": "Ask and tell the time (official and everyday), name the days of the week, talk about your daily routine, and make an appointment by phone."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সপ্তাহের দিন ও ঘড়ি",
+    "en": "Words: days of the week and the clock"
+   },
+   "intro": {
+    "bn": "সাত দিনের নাম, ঘণ্টা, মিনিট আর 'halb' — জার্মানিতে সময় মেনে চলা খুব জরুরি।",
+    "en": "The seven days, hours, minutes and 'halb' — being on time matters a lot in Germany."
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Montag",
+     "pron_bn": "ডের মোনটাক",
+     "bn": "সোমবার",
+     "en": "Monday",
+     "gender": "m",
+     "plural": "die Montage",
+     "example": {
+      "target": "Am Montag arbeite ich.",
+      "bn": "সোমবার আমি কাজ করি।",
+      "en": "I work on Monday."
+     }
+    },
+    {
+     "id": "de-a1-u06-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Dienstag",
+     "pron_bn": "ডের ডীনস্টাক",
+     "bn": "মঙ্গলবার",
+     "en": "Tuesday",
+     "gender": "m",
+     "plural": "die Dienstage",
+     "example": {
+      "target": "Am Dienstag habe ich Sprachkurs.",
+      "bn": "মঙ্গলবার আমার ভাষা কোর্স আছে।",
+      "en": "On Tuesday I have my language course."
+     }
+    },
+    {
+     "id": "de-a1-u06-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mittwoch",
+     "pron_bn": "ডের মিটভখ",
+     "bn": "বুধবার",
+     "en": "Wednesday",
+     "gender": "m",
+     "plural": "die Mittwoche",
+     "example": {
+      "target": "Am Mittwoch kaufe ich ein.",
+      "bn": "বুধবার আমি বাজার করি।",
+      "en": "On Wednesday I go shopping."
+     }
+    },
+    {
+     "id": "de-a1-u06-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Donnerstag",
+     "pron_bn": "ডের ডনারস্টাক",
+     "bn": "বৃহস্পতিবার",
+     "en": "Thursday",
+     "gender": "m",
+     "plural": "die Donnerstage",
+     "example": {
+      "target": "Der Termin ist am Donnerstag.",
+      "bn": "অ্যাপয়েন্টমেন্টটা বৃহস্পতিবারে।",
+      "en": "The appointment is on Thursday."
+     }
+    },
+    {
+     "id": "de-a1-u06-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Freitag",
+     "pron_bn": "ডের ফ্রাইটাক",
+     "bn": "শুক্রবার",
+     "en": "Friday",
+     "gender": "m",
+     "plural": "die Freitage",
+     "example": {
+      "target": "Am Freitag arbeite ich nur bis zwölf Uhr.",
+      "bn": "শুক্রবার আমি শুধু বারোটা পর্যন্ত কাজ করি।",
+      "en": "On Friday I only work until twelve o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Samstag",
+     "pron_bn": "ডের জামস্টাক",
+     "bn": "শনিবার",
+     "en": "Saturday",
+     "gender": "m",
+     "plural": "die Samstage",
+     "example": {
+      "target": "Am Samstag habe ich Zeit.",
+      "bn": "শনিবার আমার সময় আছে।",
+      "en": "On Saturday I have time."
+     }
+    },
+    {
+     "id": "de-a1-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sonntag",
+     "pron_bn": "ডের জনটাক",
+     "bn": "রবিবার",
+     "en": "Sunday",
+     "gender": "m",
+     "plural": "die Sonntage",
+     "example": {
+      "target": "Am Sonntag rufe ich Mina in Dhaka an.",
+      "bn": "রবিবার আমি ঢাকায় মিনাকে ফোন করি।",
+      "en": "On Sunday I call Mina in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u06-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wochenende",
+     "pron_bn": "দাস ভখেনএন্ডে",
+     "bn": "সপ্তাহান্ত (শনি ও রবিবার)",
+     "en": "weekend",
+     "gender": "n",
+     "plural": "die Wochenenden",
+     "example": {
+      "target": "Am Wochenende arbeite ich nicht.",
+      "bn": "সপ্তাহান্তে আমি কাজ করি না।",
+      "en": "I don't work at the weekend."
+     }
+    },
+    {
+     "id": "de-a1-u06-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Uhr",
+     "pron_bn": "ডি উয়ার",
+     "bn": "ঘড়ি; (সময় বলতে) …টা",
+     "en": "clock, watch; o'clock",
+     "gender": "f",
+     "plural": "die Uhren",
+     "example": {
+      "target": "Der Sprachkurs beginnt um neun Uhr.",
+      "bn": "ভাষা কোর্স নয়টায় শুরু হয়।",
+      "en": "The language course starts at nine o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Stunde",
+     "pron_bn": "ডি শটুন্ডে",
+     "bn": "ঘণ্টা",
+     "en": "hour",
+     "gender": "f",
+     "plural": "die Stunden",
+     "example": {
+      "target": "Ich arbeite acht Stunden.",
+      "bn": "আমি আট ঘণ্টা কাজ করি।",
+      "en": "I work eight hours."
+     }
+    },
+    {
+     "id": "de-a1-u06-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Minute",
+     "pron_bn": "ডি মিনুটে",
+     "bn": "মিনিট",
+     "en": "minute",
+     "gender": "f",
+     "plural": "die Minuten",
+     "example": {
+      "target": "Ich komme in zehn Minuten.",
+      "bn": "আমি দশ মিনিটের মধ্যে আসছি।",
+      "en": "I am coming in ten minutes."
+     }
+    },
+    {
+     "id": "de-a1-u06-v12",
+     "type": "word",
+     "pos": "adv",
+     "target": "halb",
+     "pron_bn": "হাল্প",
+     "bn": "সাড়ে (পরের ঘণ্টার আধা ঘণ্টা আগে)",
+     "en": "half (half past the hour before)",
+     "example": {
+      "target": "Es ist halb acht.",
+      "bn": "এখন সাড়ে সাতটা।",
+      "en": "It is half past seven."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দৈনন্দিন কাজ ও অ্যাপয়েন্টমেন্ট",
+    "en": "Words: daily routine and appointments"
+   },
+   "intro": {
+    "bn": "ঘুম থেকে ওঠা, নাশতা, কাজ, ফোন করা, বাজার করা — প্রতিদিনের ক্রিয়া।",
+    "en": "Getting up, breakfast, work, calling, shopping — everyday verbs."
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Termin",
+     "pron_bn": "ডের টেরমীন",
+     "bn": "অ্যাপয়েন্টমেন্ট, নির্ধারিত সাক্ষাৎ",
+     "en": "appointment",
+     "gender": "m",
+     "plural": "die Termine",
+     "example": {
+      "target": "Ich habe morgen einen Termin.",
+      "bn": "কাল আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "I have an appointment tomorrow."
+     }
+    },
+    {
+     "id": "de-a1-u06-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vormittag",
+     "pron_bn": "ডের ফোরমিটাক",
+     "bn": "সকাল (দুপুরের আগে)",
+     "en": "morning (before noon)",
+     "gender": "m",
+     "plural": "die Vormittage",
+     "example": {
+      "target": "Am Vormittag arbeite ich.",
+      "bn": "সকালে আমি কাজ করি।",
+      "en": "I work in the morning."
+     }
+    },
+    {
+     "id": "de-a1-u06-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Nachmittag",
+     "pron_bn": "ডের নাখমিটাক",
+     "bn": "বিকেল",
+     "en": "afternoon",
+     "gender": "m",
+     "plural": "die Nachmittage",
+     "example": {
+      "target": "Am Nachmittag lerne ich Deutsch.",
+      "bn": "বিকেলে আমি জার্মান শিখি।",
+      "en": "In the afternoon I learn German."
+     }
+    },
+    {
+     "id": "de-a1-u06-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Abend",
+     "pron_bn": "ডের আবেন্ট",
+     "bn": "সন্ধ্যা",
+     "en": "evening",
+     "gender": "m",
+     "plural": "die Abende",
+     "example": {
+      "target": "Am Abend habe ich Zeit.",
+      "bn": "সন্ধ্যায় আমার সময় আছে।",
+      "en": "I have time in the evening."
+     }
+    },
+    {
+     "id": "de-a1-u06-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "früh",
+     "pron_bn": "ফ্রু",
+     "bn": "তাড়াতাড়ি, ভোরে",
+     "en": "early",
+     "example": {
+      "target": "Ich stehe früh auf.",
+      "bn": "আমি ভোরে ঘুম থেকে উঠি।",
+      "en": "I get up early."
+     }
+    },
+    {
+     "id": "de-a1-u06-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "spät",
+     "pron_bn": "শপেট",
+     "bn": "দেরি, দেরিতে",
+     "en": "late",
+     "example": {
+      "target": "Es ist spät, gute Nacht!",
+      "bn": "দেরি হয়ে গেছে, শুভ রাত্রি!",
+      "en": "It is late, good night!"
+     }
+    },
+    {
+     "id": "de-a1-u06-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufstehen",
+     "pron_bn": "আউফশটেয়েন",
+     "bn": "ঘুম থেকে ওঠা",
+     "en": "to get up",
+     "conj": {
+      "ich": "stehe auf",
+      "du": "stehst auf",
+      "er": "steht auf",
+      "wir": "stehen auf",
+      "ihr": "steht auf",
+      "sie_pl": "stehen auf"
+     },
+     "example": {
+      "target": "Wann stehst du auf?",
+      "bn": "তুমি কখন ঘুম থেকে ওঠো?",
+      "en": "When do you get up?"
+     }
+    },
+    {
+     "id": "de-a1-u06-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "frühstücken",
+     "pron_bn": "ফ্রুশটুকেন",
+     "bn": "নাশতা করা",
+     "en": "to have breakfast",
+     "conj": {
+      "ich": "frühstücke",
+      "du": "frühstückst",
+      "er": "frühstückt",
+      "wir": "frühstücken",
+      "ihr": "frühstückt",
+      "sie_pl": "frühstücken"
+     },
+     "example": {
+      "target": "Wir frühstücken um sieben Uhr.",
+      "bn": "আমরা সাতটায় নাশতা করি।",
+      "en": "We have breakfast at seven o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "beginnen",
+     "pron_bn": "বেগিনেন",
+     "bn": "শুরু হওয়া, শুরু করা",
+     "en": "to begin, to start",
+     "conj": {
+      "ich": "beginne",
+      "du": "beginnst",
+      "er": "beginnt",
+      "wir": "beginnen",
+      "ihr": "beginnt",
+      "sie_pl": "beginnen"
+     },
+     "example": {
+      "target": "Der Sprachkurs beginnt am Montag.",
+      "bn": "ভাষা কোর্স সোমবার শুরু হয়।",
+      "en": "The language course starts on Monday."
+     }
+    },
+    {
+     "id": "de-a1-u06-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "anrufen",
+     "pron_bn": "আনরুফেন",
+     "bn": "ফোন করা",
+     "en": "to call (on the phone)",
+     "conj": {
+      "ich": "rufe an",
+      "du": "rufst an",
+      "er": "ruft an",
+      "wir": "rufen an",
+      "ihr": "ruft an",
+      "sie_pl": "rufen an"
+     },
+     "example": {
+      "target": "Ich rufe Karim an.",
+      "bn": "আমি করিমকে ফোন করছি।",
+      "en": "I am calling Karim."
+     }
+    },
+    {
+     "id": "de-a1-u06-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "einkaufen",
+     "pron_bn": "আইনকাউফেন",
+     "bn": "বাজার করা, কেনাকাটা করা",
+     "en": "to go shopping",
+     "conj": {
+      "ich": "kaufe ein",
+      "du": "kaufst ein",
+      "er": "kauft ein",
+      "wir": "kaufen ein",
+      "ihr": "kauft ein",
+      "sie_pl": "kaufen ein"
+     },
+     "example": {
+      "target": "Wir kaufen am Samstag ein.",
+      "bn": "আমরা শনিবার বাজার করি।",
+      "en": "We go shopping on Saturday."
+     }
+    },
+    {
+     "id": "de-a1-u06-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "schlafen",
+     "pron_bn": "শলাফেন",
+     "bn": "ঘুমানো",
+     "en": "to sleep",
+     "conj": {
+      "ich": "schlafe",
+      "du": "schläfst",
+      "er": "schläft",
+      "wir": "schlafen",
+      "ihr": "schlaft",
+      "sie_pl": "schlafen"
+     },
+     "example": {
+      "target": "Er schläft bis acht Uhr.",
+      "bn": "সে আটটা পর্যন্ত ঘুমায়।",
+      "en": "He sleeps until eight o'clock."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: সময় ও অ্যাপয়েন্টমেন্ট",
+    "en": "Useful phrases: time and appointments"
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie spät ist es?",
+     "pron_bn": "ভি শপেট ইস্ট এস",
+     "bn": "কয়টা বাজে?",
+     "en": "What time is it?",
+     "example": {
+      "target": "Entschuldigung, wie spät ist es?",
+      "bn": "মাফ করবেন, কয়টা বাজে?",
+      "en": "Excuse me, what time is it?"
+     }
+    },
+    {
+     "id": "de-a1-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie viel Uhr ist es?",
+     "pron_bn": "ভি ফীল উয়ার ইস্ট এস",
+     "bn": "এখন কয়টা বাজে?",
+     "en": "What time is it now?",
+     "example": {
+      "target": "Wie viel Uhr ist es, bitte?",
+      "bn": "এখন কয়টা বাজে, বলবেন?",
+      "en": "What time is it, please?"
+     }
+    },
+    {
+     "id": "de-a1-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es ist … Uhr.",
+     "pron_bn": "এস ইস্ট … উয়ার",
+     "bn": "এখন …টা বাজে।",
+     "en": "It is … o'clock.",
+     "example": {
+      "target": "Es ist zehn Uhr.",
+      "bn": "এখন দশটা বাজে।",
+      "en": "It is ten o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Um wie viel Uhr?",
+     "pron_bn": "উম ভি ফীল উয়ার",
+     "bn": "কয়টায়?",
+     "en": "At what time?",
+     "example": {
+      "target": "Der Termin ist morgen. — Um wie viel Uhr?",
+      "bn": "অ্যাপয়েন্টমেন্টটা কাল। — কয়টায়?",
+      "en": "The appointment is tomorrow. — At what time?"
+     }
+    },
+    {
+     "id": "de-a1-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann hast du Zeit?",
+     "pron_bn": "ভান হাস্ট ডু ৎসাইট",
+     "bn": "তোমার কখন সময় আছে?",
+     "en": "When are you free?",
+     "example": {
+      "target": "Wann hast du Zeit? Am Samstag?",
+      "bn": "তোমার কখন সময় আছে? শনিবার?",
+      "en": "When are you free? On Saturday?"
+     }
+    },
+    {
+     "id": "de-a1-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe keine Zeit.",
+     "pron_bn": "ইশ হাবে কাইনে ৎসাইট",
+     "bn": "আমার সময় নেই।",
+     "en": "I have no time.",
+     "example": {
+      "target": "Am Montag habe ich keine Zeit.",
+      "bn": "সোমবার আমার সময় নেই।",
+      "en": "I have no time on Monday."
+     }
+    },
+    {
+     "id": "de-a1-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe einen Termin.",
+     "pron_bn": "ইশ হাবে আইনেন টেরমীন",
+     "bn": "আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+     "en": "I have an appointment.",
+     "example": {
+      "target": "Ich habe am Mittwoch einen Termin.",
+      "bn": "বুধবার আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "I have an appointment on Wednesday."
+     }
+    },
+    {
+     "id": "de-a1-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Passt es Ihnen am Dienstag?",
+     "pron_bn": "পাস্ট এস ইনেন আম ডীনস্টাক",
+     "bn": "মঙ্গলবার কি আপনার সুবিধা হবে?",
+     "en": "Does Tuesday suit you?",
+     "example": {
+      "target": "Passt es Ihnen am Dienstag um zehn Uhr?",
+      "bn": "মঙ্গলবার দশটায় কি আপনার সুবিধা হবে?",
+      "en": "Does Tuesday at ten o'clock suit you?"
+     }
+    },
+    {
+     "id": "de-a1-u06-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bis später!",
+     "pron_bn": "বিস শপেটার",
+     "bn": "পরে দেখা হবে!",
+     "en": "See you later!",
+     "example": {
+      "target": "Ich kaufe jetzt ein. Bis später!",
+      "bn": "আমি এখন বাজার করতে যাচ্ছি। পরে দেখা হবে!",
+      "en": "I am going shopping now. See you later!"
+     }
+    },
+    {
+     "id": "de-a1-u06-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Entschuldigung, ich komme zu spät.",
+     "pron_bn": "এন্টশুলডিগুং ইশ কমে ৎসু শপেট",
+     "bn": "দুঃখিত, আমার দেরি হবে।",
+     "en": "Sorry, I am going to be late.",
+     "example": {
+      "target": "Entschuldigung, ich komme zehn Minuten zu spät.",
+      "bn": "দুঃখিত, আমার দশ মিনিট দেরি হবে।",
+      "en": "Sorry, I will be ten minutes late."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আমার সপ্তাহ",
+    "en": "Full sentences: my week"
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich stehe um sechs Uhr auf.",
+     "pron_bn": "ইশ শটেয়ে উম জেক্স উয়ার আউফ",
+     "bn": "আমি ছয়টায় ঘুম থেকে উঠি।",
+     "en": "I get up at six o'clock.",
+     "example": {
+      "target": "Von Montag bis Freitag stehe ich um sechs Uhr auf.",
+      "bn": "সোমবার থেকে শুক্রবার আমি ছয়টায় ঘুম থেকে উঠি।",
+      "en": "From Monday to Friday I get up at six o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Montag arbeite ich von neun bis fünf.",
+     "pron_bn": "আম মোনটাক আরবাইটে ইশ ফন নয়ন বিস ফুনফ",
+     "bn": "সোমবার আমি নয়টা থেকে পাঁচটা পর্যন্ত কাজ করি।",
+     "en": "On Monday I work from nine to five.",
+     "example": {
+      "target": "Am Montag arbeite ich von neun bis fünf Uhr.",
+      "bn": "সোমবার আমি নয়টা থেকে পাঁচটা পর্যন্ত কাজ করি।",
+      "en": "On Monday I work from nine to five o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Sprachkurs beginnt um halb neun.",
+     "pron_bn": "ডের শপ্রাখকুর্স বেগিন্ট উম হাল্প নয়ন",
+     "bn": "ভাষা কোর্স সাড়ে আটটায় শুরু হয়।",
+     "en": "The language course starts at half past eight.",
+     "example": {
+      "target": "Der Sprachkurs beginnt am Montag um halb neun.",
+      "bn": "ভাষা কোর্স সোমবার সাড়ে আটটায় শুরু হয়।",
+      "en": "The language course starts on Monday at half past eight."
+     }
+    },
+    {
+     "id": "de-a1-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Sonntag rufe ich meine Familie in Dhaka an.",
+     "pron_bn": "আম জনটাক রুফে ইশ মাইনে ফামিলিয়ে ইন ঢাকা আন",
+     "bn": "রবিবার আমি ঢাকায় আমার পরিবারকে ফোন করি।",
+     "en": "On Sunday I call my family in Dhaka.",
+     "example": {
+      "target": "Jeden Sonntag rufe ich meine Familie in Dhaka an.",
+      "bn": "প্রতি রবিবার আমি ঢাকায় আমার পরিবারকে ফোন করি।",
+      "en": "Every Sunday I call my family in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Samstag kaufe ich im Supermarkt ein.",
+     "pron_bn": "আম জামস্টাক কাউফে ইশ ইম জুপারমার্ক্ট আইন",
+     "bn": "শনিবার আমি সুপারমার্কেটে বাজার করি।",
+     "en": "On Saturday I do my shopping at the supermarket.",
+     "example": {
+      "target": "Am Samstag kaufe ich mit Mina im Supermarkt ein.",
+      "bn": "শনিবার আমি মিনার সাথে সুপারমার্কেটে বাজার করি।",
+      "en": "On Saturday I do the shopping with Mina at the supermarket."
+     }
+    },
+    {
+     "id": "de-a1-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe am Mittwoch um 10:30 Uhr einen Termin.",
+     "pron_bn": "ইশ হাবে আম মিটভখ উম ৎসেন উয়ার ড্রাইসিশ আইনেন টেরমীন",
+     "bn": "বুধবার ১০:৩০টায় আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+     "en": "I have an appointment on Wednesday at 10:30.",
+     "example": {
+      "target": "Entschuldigung, ich habe am Mittwoch um 10:30 Uhr einen Termin.",
+      "bn": "মাফ করবেন, বুধবার ১০:৩০টায় আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "Excuse me, I have an appointment on Wednesday at 10:30."
+     }
+    },
+    {
+     "id": "de-a1-u06-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Frühstückst du um sieben Uhr?",
+     "pron_bn": "ফ্রুশটুকস্ট ডু উম জীবেন উয়ার",
+     "bn": "তুমি কি সাতটায় নাশতা করো?",
+     "en": "Do you have breakfast at seven o'clock?",
+     "example": {
+      "target": "Frühstückst du am Wochenende um sieben Uhr?",
+      "bn": "তুমি কি সপ্তাহান্তে সাতটায় নাশতা করো?",
+      "en": "Do you have breakfast at seven o'clock at the weekend?"
+     }
+    },
+    {
+     "id": "de-a1-u06-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Wochenende schlafe ich bis neun Uhr.",
+     "pron_bn": "আম ভখেনএন্ডে শলাফে ইশ বিস নয়ন উয়ার",
+     "bn": "সপ্তাহান্তে আমি নয়টা পর্যন্ত ঘুমাই।",
+     "en": "At the weekend I sleep until nine o'clock.",
+     "example": {
+      "target": "Am Wochenende schlafe ich bis neun Uhr, dann frühstücke ich.",
+      "bn": "সপ্তাহান্তে আমি নয়টা পর্যন্ত ঘুমাই, তারপর নাশতা করি।",
+      "en": "At the weekend I sleep until nine o'clock, then I have breakfast."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: um/am/von…bis, আলাদা হওয়া ক্রিয়া, ক্রিয়া দ্বিতীয় স্থানে",
+    "en": "Grammar: um/am/von…bis, separable verbs, verb in position 2"
+   },
+   "explain": {
+    "bn": "১) সময় বলার দুই রকম। অফিসিয়াল (ট্রেন, অফিস, ডাক্তার) — ২৪ ঘণ্টার ঘড়ি: 14:30 = vierzehn Uhr dreißig, 8:15 = acht Uhr fünfzehn। কথ্য (বন্ধু, পরিবার) — ১২ ঘণ্টা: Viertel nach acht (সোয়া আটটা), Viertel vor neun (পৌনে নয়টা), halb neun (সাড়ে আটটা)। সাবধান: halb neun মানে ৮:৩০ — নয়টার দিকে 'আধা পথ', সাড়ে নয়টা নয়!\n২) সময়ের শব্দ: um + ঘড়ির সময় (um acht Uhr = আটটায়); am + দিন বা দিনের অংশ (am Montag, am Vormittag, am Abend, am Wochenende); von … bis = থেকে … পর্যন্ত (von neun bis fünf, von Montag bis Freitag)। প্রশ্ন: Wann? = কখন? Um wie viel Uhr? = কয়টায়?\n৩) আলাদা হওয়া ক্রিয়া: aufstehen, anrufen, einkaufen। বাক্যে ক্রিয়ার মূল অংশ দ্বিতীয় স্থানে বসে, আর ছোট অংশ (auf, an, ein) একদম শেষে যায়: Ich stehe um sechs Uhr auf. Ich rufe Mina an. Wir kaufen am Samstag ein। অভিধানে এরা একসাথে লেখা থাকে।\n৪) জার্মান বাক্যে ক্রিয়া সবসময় দ্বিতীয় স্থানে। সময় দিয়ে বাক্য শুরু করলে কর্তা ক্রিয়ার পরে বসে: Ich arbeite am Montag → Am Montag arbeite ich। 'Am Montag ich arbeite' ভুল!\n৫) দিনের নাম পুংলিঙ্গ (der Montag) আর বড় হাতের অক্ষরে লেখা হয়। জার্মানিতে সপ্তাহ সোমবার থেকে শুরু, আর রবিবারে প্রায় সব দোকান বন্ধ — শনিবারেই বাজার সেরে নিন।",
+    "en": "1) There are two ways to tell the time. Official (trains, offices, doctors) — 24-hour clock: 14:30 = vierzehn Uhr dreißig, 8:15 = acht Uhr fünfzehn. Everyday (friends, family) — 12 hours: Viertel nach acht (quarter past eight), Viertel vor neun (quarter to nine), halb neun (half past eight). Careful: halb neun means 8:30 — 'half way to nine', not 9:30!\n2) Time words: um + clock time (um acht Uhr = at eight o'clock); am + day or part of the day (am Montag, am Vormittag, am Abend, am Wochenende); von … bis = from … to (von neun bis fünf, von Montag bis Freitag). Questions: Wann? = when? Um wie viel Uhr? = at what time?\n3) Separable verbs: aufstehen, anrufen, einkaufen. The main part of the verb sits in position 2 and the small part (auf, an, ein) goes to the very end: Ich stehe um sechs Uhr auf. Ich rufe Mina an. Wir kaufen am Samstag ein. In the dictionary they are written as one word.\n4) In a German sentence the verb is always in position 2. If you start with a time, the subject comes after the verb: Ich arbeite am Montag → Am Montag arbeite ich. 'Am Montag ich arbeite' is wrong!\n5) Days are masculine (der Montag) and written with a capital letter. In Germany the week starts on Monday, and on Sunday almost all shops are closed — do your shopping on Saturday."
+   },
+   "table": [
+    [
+     "Uhrzeit",
+     "offiziell",
+     "im Alltag"
+    ],
+    [
+     "8:00",
+     "acht Uhr",
+     "acht"
+    ],
+    [
+     "8:15",
+     "acht Uhr fünfzehn",
+     "Viertel nach acht"
+    ],
+    [
+     "8:30",
+     "acht Uhr dreißig",
+     "halb neun"
+    ],
+    [
+     "8:45",
+     "acht Uhr fünfundvierzig",
+     "Viertel vor neun"
+    ],
+    [
+     "20:00",
+     "zwanzig Uhr",
+     "acht (am Abend)"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "um acht Uhr",
+     "pron_bn": "উম আখট উয়ার",
+     "bn": "um + ঘড়ির সময়: আটটায়",
+     "en": "um + clock time: at eight o'clock",
+     "example": {
+      "target": "Ich frühstücke um acht Uhr.",
+      "bn": "আমি আটটায় নাশতা করি।",
+      "en": "I have breakfast at eight o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "am Montag · am Abend",
+     "pron_bn": "আম মোনটাক · আম আবেন্ট",
+     "bn": "am + দিন বা দিনের অংশ: সোমবারে · সন্ধ্যায়",
+     "en": "am + day or part of the day: on Monday · in the evening",
+     "example": {
+      "target": "Am Abend lerne ich Deutsch.",
+      "bn": "সন্ধ্যায় আমি জার্মান শিখি।",
+      "en": "In the evening I learn German."
+     }
+    },
+    {
+     "id": "de-a1-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "von neun bis fünf",
+     "pron_bn": "ফন নয়ন বিস ফুনফ",
+     "bn": "von … bis: নয়টা থেকে পাঁচটা পর্যন্ত",
+     "en": "von … bis: from nine to five",
+     "example": {
+      "target": "Ich arbeite von Montag bis Freitag.",
+      "bn": "আমি সোমবার থেকে শুক্রবার পর্যন্ত কাজ করি।",
+      "en": "I work from Monday to Friday."
+     }
+    },
+    {
+     "id": "de-a1-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "halb neun = 8:30",
+     "pron_bn": "হাল্প নয়ন",
+     "bn": "halb neun = সাড়ে আটটা (৮:৩০)",
+     "en": "halb neun = half past eight (8:30)",
+     "example": {
+      "target": "Es ist schon halb neun!",
+      "bn": "সাড়ে আটটা বেজে গেছে!",
+      "en": "It is already half past eight!"
+     }
+    },
+    {
+     "id": "de-a1-u06-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "aufstehen - ich stehe … auf",
+     "pron_bn": "আউফশটেয়েন - ইশ শটেয়ে … আউফ",
+     "bn": "আলাদা হওয়া ক্রিয়া: auf বাক্যের একদম শেষে যায়",
+     "en": "separable verb: auf goes to the very end of the sentence",
+     "example": {
+      "target": "Ich stehe am Montag um sechs Uhr auf.",
+      "bn": "সোমবার আমি ছয়টায় ঘুম থেকে উঠি।",
+      "en": "On Monday I get up at six o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Zeit + Verb + ich: Am Montag arbeite ich.",
+     "pron_bn": "ৎসাইট + ফের্ব + ইশ: আম মোনটাক আরবাইটে ইশ",
+     "bn": "সময় আগে বললে ক্রিয়া দ্বিতীয় স্থানে, তারপর কর্তা: সোমবার আমি কাজ করি।",
+     "en": "time first, then the verb in position 2, then the subject: On Monday I work.",
+     "example": {
+      "target": "Um sieben Uhr frühstücke ich.",
+      "bn": "সাতটায় আমি নাশতা করি।",
+      "en": "At seven o'clock I have breakfast."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u06-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "aufstehen-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of aufstehen."
+     },
+     "explain": {
+      "bn": "ich stehe … auf — auf শেষে চলে যায়।",
+      "en": "ich stehe … auf — auf goes to the end."
+     },
+     "target": "Ich ___ um sechs Uhr auf.",
+     "answer": "stehe"
+    },
+    {
+     "id": "de-a1-u06-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কী বসবে? '___ Montag habe ich einen Termin.'",
+      "en": "What fits the gap? '___ Montag habe ich einen Termin.'"
+     },
+     "explain": {
+      "bn": "দিনের আগে am।",
+      "en": "Use am before a day."
+     },
+     "options": [
+      "Am",
+      "Um",
+      "Im"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'halb neun' কয়টা?",
+      "en": "What time is 'halb neun'?"
+     },
+     "explain": {
+      "bn": "halb neun = নয়টার আধা ঘণ্টা আগে = ৮:৩০।",
+      "en": "halb neun = half an hour before nine = 8:30."
+     },
+     "options": [
+      "8:30",
+      "9:30",
+      "9:00"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u06-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "সময় প্রথমে, ক্রিয়া দ্বিতীয়, কর্তা তৃতীয়, ein শেষে।",
+      "en": "Time first, verb second, subject third, ein at the end."
+     },
+     "answer": [
+      "Am",
+      "Samstag",
+      "kaufe",
+      "ich",
+      "ein."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: তানভীরের সপ্তাহ",
+    "en": "Reading: Tanvir's week"
+   },
+   "text": {
+    "target": "Tanvir kommt aus Chittagong und macht eine Ausbildung in Hamburg. Von Montag bis Freitag steht er um halb sechs auf. Er frühstückt schnell und fährt mit der Bahn zur Arbeit. Die Arbeit beginnt um sieben Uhr und endet um Viertel nach drei. Am Dienstag und am Donnerstag hat er von fünf bis sieben Uhr Deutschkurs. Am Mittwochabend kauft er im Supermarkt ein. Am Samstag schläft er bis zehn Uhr. Am Sonntag ruft er seine Familie in Bangladesch an. Im Winter ist es dort fünf Stunden später.",
+    "bn": "তানভীর চট্টগ্রাম থেকে এসেছে আর হামবুর্গে একটা প্রশিক্ষণ করছে। সোমবার থেকে শুক্রবার সে সাড়ে পাঁচটায় ঘুম থেকে ওঠে। সে তাড়াতাড়ি নাশতা করে আর ট্রেনে কাজে যায়। কাজ সাতটায় শুরু হয় আর সোয়া তিনটায় শেষ হয়। মঙ্গলবার আর বৃহস্পতিবার পাঁচটা থেকে সাতটা পর্যন্ত তার জার্মান কোর্স। বুধবার সন্ধ্যায় সে সুপারমার্কেটে বাজার করে। শনিবার সে দশটা পর্যন্ত ঘুমায়। রবিবার সে বাংলাদেশে তার পরিবারকে ফোন করে। শীতকালে সেখানে সময় পাঁচ ঘণ্টা এগিয়ে।",
+    "en": "Tanvir comes from Chittagong and is doing vocational training in Hamburg. From Monday to Friday he gets up at half past five. He has a quick breakfast and takes the train to work. Work starts at seven o'clock and ends at quarter past three. On Tuesday and Thursday he has a German course from five to seven. On Wednesday evening he does his shopping at the supermarket. On Saturday he sleeps until ten o'clock. On Sunday he calls his family in Bangladesh. In winter it is five hours later there."
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ausbildung",
+     "pron_bn": "ডি আউসবিল্ডুং",
+     "bn": "পেশাগত প্রশিক্ষণ (কাজ আর স্কুল একসাথে)",
+     "en": "vocational training, apprenticeship",
+     "gender": "f",
+     "plural": "die Ausbildungen",
+     "example": {
+      "target": "Die Ausbildung beginnt im Herbst.",
+      "bn": "প্রশিক্ষণ শরৎকালে শুরু হয়।",
+      "en": "The training starts in autumn."
+     }
+    },
+    {
+     "id": "de-a1-u06-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Arbeit",
+     "pron_bn": "ডি আরবাইট",
+     "bn": "কাজ, চাকরি",
+     "en": "work, job",
+     "gender": "f",
+     "plural": "die Arbeiten",
+     "example": {
+      "target": "Die Arbeit beginnt um sieben Uhr.",
+      "bn": "কাজ সাতটায় শুরু হয়।",
+      "en": "Work starts at seven o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u06-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "schnell",
+     "pron_bn": "শনেল",
+     "bn": "দ্রুত, তাড়াতাড়ি",
+     "en": "fast, quickly",
+     "example": {
+      "target": "Ich frühstücke schnell.",
+      "bn": "আমি তাড়াতাড়ি নাশতা করি।",
+      "en": "I have a quick breakfast."
+     }
+    },
+    {
+     "id": "de-a1-u06-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "enden",
+     "pron_bn": "এন্ডেন",
+     "bn": "শেষ হওয়া",
+     "en": "to end",
+     "conj": {
+      "ich": "ende",
+      "du": "endest",
+      "er": "endet",
+      "wir": "enden",
+      "ihr": "endet",
+      "sie_pl": "enden"
+     },
+     "example": {
+      "target": "Die Arbeit endet um drei Uhr.",
+      "bn": "কাজ তিনটায় শেষ হয়।",
+      "en": "Work ends at three o'clock."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কাজের দিনে তানভীর সাড়ে পাঁচটায় ঘুম থেকে ওঠে।",
+      "en": "On work days Tanvir gets up at half past five."
+     },
+     "explain": {
+      "bn": "Von Montag bis Freitag steht er um halb sechs auf — halb sechs = ৫:৩০।",
+      "en": "Von Montag bis Freitag steht er um halb sechs auf — halb sechs = 5:30."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a1-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীরের জার্মান কোর্স কবে?",
+      "en": "When is Tanvir's German course?"
+     },
+     "explain": {
+      "bn": "Am Dienstag und am Donnerstag = মঙ্গলবার আর বৃহস্পতিবার।",
+      "en": "Am Dienstag und am Donnerstag = on Tuesday and Thursday."
+     },
+     "options": [
+      "Montag und Mittwoch",
+      "Dienstag und Donnerstag",
+      "Samstag und Sonntag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u06-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর শনিবার তার পরিবারকে ফোন করে।",
+      "en": "Tanvir calls his family on Saturday."
+     },
+     "explain": {
+      "bn": "Am Sonntag ruft er seine Familie an — রবিবার, শনিবার নয়।",
+      "en": "Am Sonntag ruft er seine Familie an — on Sunday, not Saturday."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারের অ্যাপয়েন্টমেন্ট",
+    "en": "Listening: a doctor's appointment"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Praxis Dr. Becker, guten Tag!",
+     "bn": "ডা. বেকারের চেম্বার, শুভ দিন!",
+     "en": "Dr Becker's practice, good day!"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag, hier ist Mina Rahman. Ich brauche einen Termin, bitte.",
+     "bn": "শুভ দিন, আমি মিনা রহমান বলছি। আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+     "en": "Good day, this is Mina Rahman. I need an appointment, please."
+    },
+    {
+     "spk": "A",
+     "text": "Passt es Ihnen am Donnerstag um neun Uhr?",
+     "bn": "বৃহস্পতিবার নয়টায় কি আপনার সুবিধা হবে?",
+     "en": "Does Thursday at nine o'clock suit you?"
+    },
+    {
+     "spk": "B",
+     "text": "Am Donnerstag arbeite ich leider. Geht es am Freitag?",
+     "bn": "দুঃখের বিষয়, বৃহস্পতিবার আমার কাজ আছে। শুক্রবার কি হবে?",
+     "en": "Unfortunately I work on Thursday. Is Friday possible?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, am Freitag um Viertel nach zehn.",
+     "bn": "হ্যাঁ, শুক্রবার সোয়া দশটায়।",
+     "en": "Yes, on Friday at quarter past ten."
+    },
+    {
+     "spk": "B",
+     "text": "Freitag um Viertel nach zehn. Das passt gut.",
+     "bn": "শুক্রবার সোয়া দশটা। এতে আমার সুবিধা হবে।",
+     "en": "Friday at quarter past ten. That suits me well."
+    },
+    {
+     "spk": "A",
+     "text": "Gut, Frau Rahman. Bis Freitag!",
+     "bn": "ঠিক আছে, মিসেস রহমান। শুক্রবার দেখা হবে!",
+     "en": "Good, Ms Rahman. See you on Friday!"
+    },
+    {
+     "spk": "B",
+     "text": "Danke. Auf Wiederhören!",
+     "bn": "ধন্যবাদ। বিদায়!",
+     "en": "Thank you. Goodbye!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u06-h01",
+     "type": "word",
+     "pos": "adv",
+     "target": "leider",
+     "pron_bn": "লাইডার",
+     "bn": "দুঃখের বিষয়, দুর্ভাগ্যবশত",
+     "en": "unfortunately",
+     "example": {
+      "target": "Am Donnerstag arbeite ich leider.",
+      "bn": "দুঃখের বিষয়, বৃহস্পতিবার আমার কাজ আছে।",
+      "en": "Unfortunately I work on Thursday."
+     }
+    },
+    {
+     "id": "de-a1-u06-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das passt gut.",
+     "pron_bn": "ডাস পাস্ট গুট",
+     "bn": "এতে আমার সুবিধা হবে।",
+     "en": "That suits me well.",
+     "example": {
+      "target": "Freitag um zehn Uhr? Das passt gut.",
+      "bn": "শুক্রবার দশটায়? এতে আমার সুবিধা হবে।",
+      "en": "Friday at ten o'clock? That suits me well."
+     }
+    },
+    {
+     "id": "de-a1-u06-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Auf Wiederhören!",
+     "pron_bn": "আউফ ভীডারহোরেন",
+     "bn": "বিদায়! (ফোনে)",
+     "en": "Goodbye! (on the phone)",
+     "example": {
+      "target": "Danke, Frau Becker. Auf Wiederhören!",
+      "bn": "ধন্যবাদ, মিসেস বেকার। বিদায়!",
+      "en": "Thank you, Ms Becker. Goodbye!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিনা কোন দিনের অ্যাপয়েন্টমেন্ট নেন?",
+      "en": "Listen: which day is Mina's appointment?"
+     },
+     "explain": {
+      "bn": "Ja, am Freitag … Das passt gut — শুক্রবার।",
+      "en": "Ja, am Freitag … Das passt gut — Friday."
+     },
+     "tts": "Ja, am Freitag um Viertel nach zehn. Freitag um Viertel nach zehn. Das passt gut.",
+     "options": [
+      "Donnerstag",
+      "Freitag",
+      "Samstag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কয়টায়?",
+      "en": "Listen: at what time?"
+     },
+     "explain": {
+      "bn": "Viertel nach zehn = সোয়া দশটা = ১০:১৫।",
+      "en": "Viertel nach zehn = quarter past ten = 10:15."
+     },
+     "tts": "Ja, am Freitag um Viertel nach zehn.",
+     "options": [
+      "10:15",
+      "10:45",
+      "9:00"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বৃহস্পতিবার কেন হবে না?",
+      "en": "Listen: why not Thursday?"
+     },
+     "explain": {
+      "bn": "Am Donnerstag arbeite ich leider = বৃহস্পতিবার তার কাজ আছে।",
+      "en": "Am Donnerstag arbeite ich leider = she works on Thursday."
+     },
+     "tts": "Am Donnerstag arbeite ich leider.",
+     "options": [
+      "তার কাজ আছে / she works",
+      "সে অসুস্থ / she is ill",
+      "চেম্বার বন্ধ / the practice is closed"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার দিন",
+    "en": "Writing: my day"
+   },
+   "task": {
+    "bn": "৫টি ছোট বাক্যে আপনার একটা সাধারণ দিনের কথা লিখুন: কখন ঘুম থেকে ওঠেন, কখন নাশতা করেন, কখন কাজ বা পড়াশোনা করেন, সপ্তাহান্তে কী করেন। সময় আর দিন লিখুন।",
+    "en": "Write 5 short sentences about a normal day: when you get up, have breakfast, work or study, and what you do at the weekend. Give times and days."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "ich stehe",
+      "stehe ich"
+     ],
+     "bn": "কখন ঘুম থেকে ওঠেন লিখেছেন",
+     "en": "You said when you get up"
+    },
+    {
+     "any": [
+      "uhr",
+      "halb",
+      "viertel"
+     ],
+     "bn": "ঘড়ির সময় লিখেছেন",
+     "en": "You gave clock times"
+    },
+    {
+     "any": [
+      "am montag",
+      "am dienstag",
+      "am mittwoch",
+      "am donnerstag",
+      "am freitag",
+      "am samstag",
+      "am sonntag",
+      "am wochenende",
+      "von montag",
+      "am abend",
+      "am vormittag",
+      "am nachmittag"
+     ],
+     "bn": "দিন বা দিনের অংশ লিখেছেন",
+     "en": "You named a day or part of the day"
+    },
+    {
+     "any": [
+      "arbeite",
+      "lerne",
+      "frühstücke",
+      "fruehstuecke",
+      "kaufe",
+      "schlafe",
+      "rufe"
+     ],
+     "bn": "কী করেন লিখেছেন",
+     "en": "You said what you do"
+    }
+   ],
+   "model": {
+    "target": "Von Montag bis Freitag stehe ich um sechs Uhr auf. Um halb sieben frühstücke ich. Ich arbeite von acht bis vier Uhr. Am Abend lerne ich Deutsch. Am Samstag kaufe ich ein.",
+    "bn": "সোমবার থেকে শুক্রবার আমি ছয়টায় ঘুম থেকে উঠি। সাড়ে ছয়টায় নাশতা করি। আমি আটটা থেকে চারটা পর্যন্ত কাজ করি। সন্ধ্যায় আমি জার্মান শিখি। শনিবার আমি বাজার করি।",
+    "en": "From Monday to Friday I get up at six o'clock. At half past six I have breakfast. I work from eight to four o'clock. In the evening I learn German. On Saturday I go shopping."
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Um halb sieben frühstücke ich.",
+     "pron_bn": "উম হাল্প জীবেন ফ্রুশটুকে ইশ",
+     "bn": "সাড়ে ছয়টায় আমি নাশতা করি।",
+     "en": "At half past six I have breakfast.",
+     "example": {
+      "target": "Am Montag stehe ich um sechs Uhr auf, und um halb sieben frühstücke ich.",
+      "bn": "সোমবার আমি ছয়টায় উঠি, আর সাড়ে ছয়টায় নাশতা করি।",
+      "en": "On Monday I get up at six o'clock, and at half past six I have breakfast."
+     }
+    },
+    {
+     "id": "de-a1-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Abend lerne ich Deutsch.",
+     "pron_bn": "আম আবেন্ট লেরনে ইশ ডয়চ",
+     "bn": "সন্ধ্যায় আমি জার্মান শিখি।",
+     "en": "In the evening I learn German.",
+     "example": {
+      "target": "Ich arbeite am Vormittag, und am Abend lerne ich Deutsch.",
+      "bn": "আমি সকালে কাজ করি, আর সন্ধ্যায় জার্মান শিখি।",
+      "en": "I work in the morning, and in the evening I learn German."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u06-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ফোনে অ্যাপয়েন্টমেন্ট নিন",
+    "en": "Speaking: make an appointment by phone"
+   },
+   "task": {
+    "bn": "ডাক্তারের চেম্বারে ফোন করছেন। জোরে বলুন: সালাম দিন, নাম বলুন, অ্যাপয়েন্টমেন্ট চান, একটা দিন আর সময় বলুন, তারপর ফোনের বিদায় বলুন।",
+    "en": "You are calling a doctor's practice. Say aloud: greet, say your name, ask for an appointment, suggest a day and time, then say goodbye on the phone."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "hier ist",
+      "ich heiße",
+      "mein name ist"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "termin"
+     ],
+     "bn": "অ্যাপয়েন্টমেন্ট চেয়েছেন",
+     "en": "You asked for an appointment"
+    },
+    {
+     "any": [
+      "am montag",
+      "am dienstag",
+      "am mittwoch",
+      "am donnerstag",
+      "am freitag",
+      "um "
+     ],
+     "bn": "দিন বা সময় বলেছেন",
+     "en": "You gave a day or time"
+    },
+    {
+     "any": [
+      "auf wiederhören",
+      "auf wiedersehen",
+      "tschüss",
+      "bis "
+     ],
+     "bn": "বিদায় বলেছেন",
+     "en": "You said goodbye"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, hier ist Karim Hossain. Ich brauche einen Termin, bitte. Geht es am Dienstag um zehn Uhr? Das passt gut. Danke, auf Wiederhören!",
+    "bn": "শুভ দিন, আমি করিম হোসেন বলছি। আমার একটা অ্যাপয়েন্টমেন্ট দরকার। মঙ্গলবার দশটায় কি হবে? এতে আমার সুবিধা হবে। ধন্যবাদ, বিদায়!",
+    "en": "Good day, this is Karim Hossain. I need an appointment, please. Is Tuesday at ten o'clock possible? That suits me well. Thank you, goodbye!"
+   },
+   "items": [
+    {
+     "id": "de-a1-u06-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich brauche einen Termin, bitte.",
+     "pron_bn": "ইশ ব্রাউখে আইনেন টেরমীন বিটে",
+     "bn": "আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+     "en": "I need an appointment, please.",
+     "example": {
+      "target": "Guten Tag, hier ist Karim Hossain. Ich brauche einen Termin, bitte.",
+      "bn": "শুভ দিন, আমি করিম হোসেন বলছি। আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+      "en": "Good day, this is Karim Hossain. I need an appointment, please."
+     }
+    },
+    {
+     "id": "de-a1-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Geht es am Dienstag um zehn Uhr?",
+     "pron_bn": "গেয়েট এস আম ডীনস্টাক উম ৎসেন উয়ার",
+     "bn": "মঙ্গলবার দশটায় কি হবে?",
+     "en": "Is Tuesday at ten o'clock possible?",
+     "example": {
+      "target": "Am Montag habe ich keine Zeit. Geht es am Dienstag um zehn Uhr?",
+      "bn": "সোমবার আমার সময় নেই। মঙ্গলবার দশটায় কি হবে?",
+      "en": "I have no time on Monday. Is Tuesday at ten o'clock possible?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Mittwoch' কোন দিন?",
+     "en": "Which day is 'der Mittwoch'?"
+    },
+    "explain": {
+     "bn": "Mittwoch = বুধবার।",
+     "en": "Mittwoch = Wednesday."
+    },
+    "options": [
+     "মঙ্গলবার / Tuesday",
+     "বুধবার / Wednesday",
+     "বৃহস্পতিবার / Thursday"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "Freitag-এর পরের দিন কোনটা?",
+     "en": "Which day comes after Freitag?"
+    },
+    "explain": {
+     "bn": "Freitag → Samstag → Sonntag।",
+     "en": "Freitag → Samstag → Sonntag."
+    },
+    "options": [
+     "Donnerstag",
+     "Samstag",
+     "Sonntag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'aufstehen' মানে কী?",
+     "en": "What does 'aufstehen' mean?"
+    },
+    "explain": {
+     "bn": "aufstehen = ঘুম থেকে ওঠা।",
+     "en": "aufstehen = to get up."
+    },
+    "options": [
+     "ঘুমানো / to sleep",
+     "ঘুম থেকে ওঠা / to get up",
+     "ফোন করা / to call"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'halb sieben' কয়টা?",
+     "en": "What time is 'halb sieben'?"
+    },
+    "explain": {
+     "bn": "halb sieben = সাতটার আধা ঘণ্টা আগে = ৬:৩০।",
+     "en": "halb sieben = half an hour before seven = 6:30."
+    },
+    "options": [
+     "6:30",
+     "7:30",
+     "7:00"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "ঘড়ির সময়ের আগে um।",
+     "en": "Use um before a clock time."
+    },
+    "target": "Der Termin ist ___ zehn Uhr.",
+    "answer": "um"
+   },
+   {
+    "id": "de-a1-u06-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন।",
+     "en": "Write the correct word."
+    },
+    "explain": {
+     "bn": "দিনের আগে am।",
+     "en": "Use am before a day."
+    },
+    "target": "___ Samstag kaufe ich ein.",
+    "answer": [
+     "Am",
+     "am"
+    ]
+   },
+   {
+    "id": "de-a1-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "সময় প্রথমে হলে ক্রিয়া দ্বিতীয়, তারপর কর্তা।",
+     "en": "With the time first, the verb is second, then the subject."
+    },
+    "options": [
+     "Am Montag ich arbeite.",
+     "Am Montag arbeite ich.",
+     "Am Montag arbeiten ich."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "anrufen: বাক্যটা শেষ করুন।",
+     "en": "anrufen: complete the sentence."
+    },
+    "explain": {
+     "bn": "anrufen আলাদা হয়: ich rufe … an।",
+     "en": "anrufen separates: ich rufe … an."
+    },
+    "target": "Ich rufe Mina ___.",
+    "answer": "an"
+   },
+   {
+    "id": "de-a1-u06-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোর্স কয়টায় শুরু হয়?",
+     "en": "Listen: when does the course start?"
+    },
+    "explain": {
+     "bn": "Viertel nach neun = ৯:১৫।",
+     "en": "Viertel nach neun = 9:15."
+    },
+    "tts": "Der Deutschkurs beginnt um Viertel nach neun.",
+    "options": [
+     "8:45",
+     "9:15",
+     "9:30"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটির কবে সময় আছে?",
+     "en": "Listen: when does the man have time?"
+    },
+    "explain": {
+     "bn": "Am Mittwoch habe ich Zeit = বুধবার সময় আছে।",
+     "en": "Am Mittwoch habe ich Zeit = he is free on Wednesday."
+    },
+    "tts": "Am Dienstag habe ich keine Zeit. Am Mittwoch habe ich Zeit.",
+    "options": [
+     "Dienstag",
+     "Mittwoch",
+     "Donnerstag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u06-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Bäckerei ist von Montag bis Samstag offen. Am Sonntag ist sie zu.' — বেকারি রবিবার খোলা।",
+     "en": "Read: 'Die Bäckerei ist von Montag bis Samstag offen. Am Sonntag ist sie zu.' — The bakery is open on Sunday."
+    },
+    "explain": {
+     "bn": "Am Sonntag ist sie zu = রবিবার বন্ধ।",
+     "en": "Am Sonntag ist sie zu = it is closed on Sunday."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u06-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Mein Termin ist am Donnerstag um 14:30 Uhr.' — অ্যাপয়েন্টমেন্ট কবে?",
+     "en": "Read: 'Mein Termin ist am Donnerstag um 14:30 Uhr.' — When is the appointment?"
+    },
+    "explain": {
+     "bn": "am Donnerstag um 14:30 Uhr = বৃহস্পতিবার দুপুর ২:৩০।",
+     "en": "am Donnerstag um 14:30 Uhr = Thursday at 2:30 pm."
+    },
+    "options": [
+     "Donnerstag, 14:30",
+     "Dienstag, 14:30",
+     "Donnerstag, 4:30"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি সাতটায় ঘুম থেকে উঠি।'",
+     "en": "Write in German: 'I get up at seven o'clock.'"
+    },
+    "explain": {
+     "bn": "Ich stehe um sieben Uhr auf. — auf শেষে।",
+     "en": "Ich stehe um sieben Uhr auf. — auf at the end."
+    },
+    "answer": [
+     "Ich stehe um sieben Uhr auf.",
+     "Ich stehe um sieben Uhr auf",
+     "Ich stehe um 7 Uhr auf.",
+     "Ich stehe um 7 Uhr auf"
+    ]
+   },
+   {
+    "id": "de-a1-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "সময় + ক্রিয়া + কর্তা + … + an।",
+     "en": "Time + verb + subject + … + an."
+    },
+    "answer": [
+     "Am",
+     "Sonntag",
+     "rufe",
+     "ich",
+     "Mina",
+     "an."
+    ]
+   }
+  ]
+ }
+}
