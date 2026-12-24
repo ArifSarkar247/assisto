@@ -154,28 +154,26 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
       key: const Key('lt-path'),
       padding: Gap.screen,
       children: [
-        if (widget.levels.length > 1) ...[
-          Wrap(
-            spacing: Gap.sm,
-            children: [
-              for (final lv in widget.levels)
-                ChoiceChip(
-                  key: ValueKey('lt-level-$lv'),
-                  label: Text(lv),
-                  selected: lv == _level,
-                  onSelected: (_) {
-                    if (lv == _level) return;
-                    setState(() {
-                      _level = lv;
-                      _p = null;
-                    });
-                    _load();
-                  },
-                ),
-            ],
-          ),
-          const SizedBox(height: Gap.md),
-        ],
+        // owner (inbox 014): the FULL ladder for everyone, never hidden — live
+        // levels open, Premium levels locked for free users, levels not ready
+        // yet shown with that honest state (no date, no promise)
+        _LevelLadder(
+          levels: tList(p['levels']).isNotEmpty
+              ? tList(p['levels'])
+              : [
+                  for (final lv in widget.levels) {'id': lv, 'live': true, 'premium': false, 'locked': false},
+                ],
+          current: _level,
+          onPick: (lv) {
+            if (lv == _level) return;
+            setState(() {
+              _level = lv;
+              _p = null;
+            });
+            _load();
+          },
+        ),
+        const SizedBox(height: Gap.md),
         _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
         const SizedBox(height: Gap.lg),
         for (final u in units) ...[
@@ -196,6 +194,75 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
         const SizedBox(height: Gap.xl),
         Text(tr.ltHonestLine, style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
         const SizedBox(height: Gap.xxl),
+      ],
+    );
+  }
+}
+
+class _LevelLadder extends StatelessWidget {
+  final List<Map<String, dynamic>> levels;
+  final String current;
+  final ValueChanged<String> onPick;
+  const _LevelLadder({required this.levels, required this.current, required this.onPick});
+
+  void _note(BuildContext context, String text) => ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(text, key: const Key('lt-level-note'))));
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = AppLocalizations.of(context);
+    final t = Theme.of(context).colorScheme.ds;
+    if (levels.length <= 1) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr.ltLevels,
+          style: AType.labelLarge.copyWith(color: t.muted, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: Gap.xs),
+        Wrap(
+          spacing: Gap.sm,
+          runSpacing: Gap.sm,
+          children: [
+            for (final lv in levels)
+              Builder(
+                builder: (context) {
+                  final id = '${lv['id']}';
+                  final live = lv['live'] == true;
+                  final locked = lv['locked'] == true;
+                  final icon = !live
+                      ? Icons.hourglass_empty_rounded
+                      : locked
+                      ? Icons.lock_rounded
+                      : (id == current ? Icons.check_rounded : Icons.school_outlined);
+                  final state = !live
+                      ? tr.ltLevelStateNotReady
+                      : locked
+                      ? tr.ltLevelStatePremium
+                      : tr.ltLevelStateOpen;
+                  return Semantics(
+                    label: '$id, $state',
+                    excludeSemantics: true,
+                    child: ChoiceChip(
+                      key: ValueKey('lt-level-$id'),
+                      avatar: Icon(icon, size: 16),
+                      label: Text(id),
+                      selected: id == current,
+                      onSelected: (_) {
+                        if (!live) return _note(context, tr.ltLevelNotReadyNote(id));
+                        if (locked) return _note(context, tr.ltLevelPremiumNote(id));
+                        onPick(id);
+                      },
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: Gap.xs),
+        Text(tr.ltLevelLegend, style: AType.bodySmall.copyWith(color: t.muted)),
       ],
     );
   }

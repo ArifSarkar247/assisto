@@ -609,6 +609,19 @@ class TeachApiTests(TestCase):
                                      "mode": "check", "value": 0}, format="json")
         self.assertEqual(r.status_code, 409)
 
+    def test_free_learner_sees_the_whole_ladder_with_honest_states(self, _f):
+        self.premium.return_value = False
+        p = self.c.get(V + "/path/de/A1").json()
+        self.assertEqual([lv["id"] for lv in p["levels"]], ["A1"])     # the mini course has one level
+        self.assertEqual(p["levels"][0], {"id": "A1", "live": True, "premium": False, "locked": False})
+        b = C.bundle("de")
+        course = dict(b["course"], levels=["A1", "A2", "B1"])
+        ladder = T.level_ladder(self.u, dict(b, course=course))
+        self.assertEqual([(x["id"], x["live"], x["premium"], x["locked"]) for x in ladder],
+                         [("A1", True, False, False), ("A2", False, True, True), ("B1", False, True, True)])
+        cat = self.c.get(V + "/catalog").json()
+        self.assertEqual(cat["courses"][0]["all_levels"][0]["id"], "A1")
+
     def test_level_not_complete_is_not_served(self, _f):
         os.remove(os.path.join(self.tmp, "de", "A1", "exam-a1-1.json"))
         C._cache.clear()

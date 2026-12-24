@@ -113,8 +113,22 @@ def catalog(user):
                            "items": s.get("items", 0)})
         if levels:
             out.append({"lang": lang, "name": c.get("name"), "scale": c.get("scale"), "script": c.get("script"),
-                        "levels": levels})
+                        "levels": levels, "all_levels": level_ladder(user, b)})
     return {"courses": out, "practice_label": C.PRACTICE_LABEL}
+
+
+def level_ladder(user, b):
+    """Owner (inbox 014): free users see the FULL ladder, never hidden — every
+    level of the course with its honest state: live (complete + validated) or
+    not ready yet, and whether it needs Premium for this user."""
+    prem = premium(user)
+    out = []
+    for lvl in b["course"].get("levels", []):
+        lv = b["levels"].get(lvl) or {}
+        need = level_needs_premium(b["course"], lvl)
+        out.append({"id": lvl, "live": bool(lv.get("live")), "premium": need,
+                    "locked": (not lv.get("live")) or (need and not prem)})
+    return out
 
 
 def _lessons_done(user, lang):
@@ -188,6 +202,7 @@ def path(user, lang, level):
             "summary": summary(user, lang),
             "gates": {"premium": premium(user), "free_lessons_left_today": free_lessons_left(user),
                       "level_premium": level_needs_premium(b["course"], level)},
+            "levels": level_ladder(user, b),
             "audio": b["course"].get("audio"), "write": b["course"].get("write"),
             "stt_locale": b["course"].get("stt_locale"), "tts_locale": b["course"].get("tts_locale"),
             "practice_label": C.PRACTICE_LABEL}

@@ -123,6 +123,23 @@ void main() {
     expect(find.textContaining('not an official exam result'), findsOneWidget);
   });
 
+  testWidgets('free learner sees the full level ladder: A1 open, A2 Premium (locked), B1-C2 not ready yet', (t) async {
+    await t.pumpWidget(_app(const TeachPathScreen(), FakeApi(mode: FakeMode.data)));
+    await t.pumpAndSettle();
+    for (final l in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
+      expect(find.byKey(ValueKey('lt-level-$l')), findsOneWidget, reason: l);
+    }
+    await t.tap(find.byKey(const ValueKey('lt-level-A2')));
+    await t.pump();
+    expect(find.textContaining('A2 is part of Premium'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('lt-level-C1')));
+    await t.pump();
+    expect(find.textContaining('C1 is not ready yet'), findsOneWidget);
+    // still on A1: the locked levels did not open
+    expect(find.text('German A1'), findsOneWidget);
+    expect(lpTeachPosts, isEmpty);
+  });
+
   testWidgets('lesson card shows German, Bangla pronunciation, Bangla AND English meaning and an example', (t) async {
     await _openCard(t);
     expect(find.text('Hallo!'), findsOneWidget);
@@ -333,7 +350,7 @@ void main() {
       expect(t.takeException(), isNull);
       var texts = t.widgetList<Text>(find.byType(Text)).map((w) => w.data ?? '').toList();
       expect(
-        texts.where((s) => _ascii.hasMatch(s) && !RegExp(r'A1|A2').hasMatch(s)),
+        texts.where((s) => _ascii.hasMatch(s.replaceAll(RegExp(r'\b[ABC][12]\b'), ''))),
         isEmpty,
         reason: texts.join(' | '),
       );

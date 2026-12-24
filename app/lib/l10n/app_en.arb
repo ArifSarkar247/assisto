@@ -56257,5 +56257,19 @@
   "ltSayWord": "Now say: {word}",
   "@ltSayWord": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"word": {"type": "String"}}},
   "ltLevelPremium": "This level is part of Premium. The first level stays free with a daily lesson.",
-  "@ltLevelPremium": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"}
+  "@ltLevelPremium": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLevels": "Levels",
+  "@ltLevels": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStateOpen": "open",
+  "@ltLevelStateOpen": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStatePremium": "Premium",
+  "@ltLevelStatePremium": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStateNotReady": "not ready yet",
+  "@ltLevelStateNotReady": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelPremiumNote": "{level} is part of Premium: every lesson, unit test and the practice exam of {level} and the higher levels. A1 stays free with a daily lesson.",
+  "@ltLevelPremiumNote": {"description": "lpteach: full level ladder (owner inbox 014)", "placeholders": {"level": {"type": "String"}}},
+  "ltLevelNotReadyNote": "{level} is not ready yet. A level opens only when every lesson, test and its practice exam are complete and checked.",
+  "@ltLevelNotReadyNote": {"description": "lpteach: full level ladder (owner inbox 014)", "placeholders": {"level": {"type": "String"}}},
+  "ltLevelLegend": "🔒 Premium · ⏳ not ready yet (opens only when complete and checked)",
+  "@ltLevelLegend": {"description": "lpteach: full level ladder (owner inbox 014)"}
 }

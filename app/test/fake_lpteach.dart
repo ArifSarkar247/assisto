@@ -194,6 +194,11 @@ Map<String, dynamic> fakeLpTeachPath({bool bn = false}) => {
     },
   ],
   'counts': {'units': 12, 'lessons': 111, 'items': 760},
+  'levels': [
+    {'id': 'A1', 'live': true, 'premium': false, 'locked': false},
+    {'id': 'A2', 'live': true, 'premium': true, 'locked': true},
+    for (final l in ['B1', 'B2', 'C1', 'C2']) {'id': l, 'live': false, 'premium': true, 'locked': true},
+  ],
   'summary': fakeLpTeachSummary(),
   'gates': {'premium': true, 'free_lessons_left_today': null},
   'audio': {
