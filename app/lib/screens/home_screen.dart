@@ -7,6 +7,7 @@ import '../home_api.dart';
 import '../l10n/app_localizations.dart';
 import '../messaging/badges_bus.dart';
 import '../offline/net_status.dart'; // home-slownet
+import '../offline/refresh_gate.dart'; // rel-05
 import '../feature_flags.dart' show FeatureFlags; // launch
 import '../widgets/chatnav.dart';
 import '../widgets/circle_badges.dart';
@@ -50,6 +51,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   HomeBadges _badges = HomeBadges.empty;
   Future<void> Function()? _refreshSuggestions;
+  // rel-05: one badge refresh at a time (see RefreshGate)
+  late final _badgeGate = RefreshGate(_fetchBadges);
 
   @override
   void initState() {
@@ -69,8 +72,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     BadgesBus.instance.tick.addListener(_onBadgesTick);
   }
 
+  // rel-05: the server's counts changed -> one follow-up after any request
+  // already on the way
   void _onBadgesTick() {
-    if (mounted) _loadBadges();
+    if (mounted) _loadBadges(changed: true);
   }
 
   void _onBackOnline() {
@@ -93,6 +98,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     HomeChatLink.unregister(_newChat);
+    _badgeGate.close(); // rel-05
     BadgesBus.instance.tick.removeListener(_onBadgesTick);
     NetStatus.instance.removeBackOnline(_onBackOnline);
     WidgetsBinding.instance.removeObserver(this);
@@ -108,19 +114,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _loadBadges() async {
+  Future<void> _loadBadges({bool changed = false}) =>
+      _badgeGate(changed: changed);
+
+  Future<bool> _fetchBadges(bool Function() isLatest) async {
+    if (!mounted) return true;
     final app = context.read<AppState>();
-    if (!app.loggedIn) return;
+    if (!app.loggedIn) return true;
+    var ok = false;
     try {
       final b = await app.api.homeBadges();
-      _liveBadges = true;
-      // home-circle: the pinned My Circle tile + sidebar show the same count
-      CircleBadges.instance.setUnread(b.myCircleUnread);
-      if (mounted) setState(() => _badges = b);
-      HomeBadges.writeCached(app.user?.id, b); // home-slownet
+      ok = true;
+      // rel-05: an older answer that lands after a newer one is dropped
+      if (isLatest() && mounted) {
+        _liveBadges = true;
+        // home-circle: the pinned My Circle tile + sidebar show the same count
+        CircleBadges.instance.setUnread(b.myCircleUnread);
+        setState(() => _badges = b);
+        HomeBadges.writeCached(app.user?.id, b); // home-slownet
+      }
     } catch (_) {/* best-effort: offline/server down — keep last counts */}
     // home-circle: missed-call dot (throttled; never throws)
     await CircleBadges.instance.refreshMissed(app.api);
+    return ok;
   }
 
   // "New chat": a fresh, empty home thread (the old one stays in the Assisto
@@ -208,7 +224,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 MaterialPageRoute(
                     builder: (_) => const NotificationCentreScreen()),
               );
-              _loadBadges(); // refresh on return
+              _loadBadges(changed: true); // refresh on return
             },
           ),
           HomeBadgeIcon(
@@ -220,7 +236,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 context,
                 MaterialPageRoute(builder: (_) => const MessengerHomeScreen()),
               );
-              _loadBadges(); // refresh on return
+              _loadBadges(changed: true); // refresh on return
             },
           ),
           const SizedBox(width: Gap.xs),

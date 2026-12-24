@@ -23,6 +23,7 @@ import 'chatnav.dart';
 import '../safety/ad_block_context.dart' show AdBlockGate;
 import 'home_quick_buttons.dart' show HomeQuickButtons; // svcclean
 import '../perf/disk_image.dart'; // faststart
+import '../offline/refresh_gate.dart'; // rel-05
 import '../services/action_feedback.dart'; // db1
 import '../screens/home_v2/home_v2_tokens.dart'; // home_v2
 
@@ -410,6 +411,7 @@ class _HomeSuggestionsState extends State<HomeSuggestions> {
   @override
   void dispose() {
     homeTilesShown.removeListener(_onTiles); // svcclean
+    _gate.close(); // rel-05
     _disposeAd(); // discms
     _autoRotate?.cancel(); // never leave a timer firing after unmount
     _page.dispose();
@@ -445,8 +447,21 @@ class _HomeSuggestionsState extends State<HomeSuggestions> {
     return _buildNumber;
   }
 
-  Future<void> _refresh() async {
-    if (!mounted) return;
+  // rel-05 (row 5): resume + "back online" + a pull often fire together:
+  // one /discover/cards request for the burst, and an older (slow) answer
+  // never paints over a newer one.
+  late final _gate = RefreshGate(_refreshOnce);
+
+  Future<void> _refresh() => _gate();
+
+  /// rel-05: a server card is one with an id or a key. An answer whose list
+  /// has entries but not one such card (a broken proxy / half-built reply)
+  /// keeps the cards already shown and the phone's copy — before, it
+  /// blanked Discover and wiped the cache.
+  static bool _isCard(DiscoverItem c) => c.id != null || c.key.isNotEmpty;
+
+  Future<bool> _refreshOnce(bool Function() isLatest) async {
+    if (!mounted) return true;
     // 1) opened-set (best-effort).
     try {
       final raw = await Settings.getString(_openedKey);
@@ -465,20 +480,24 @@ class _HomeSuggestionsState extends State<HomeSuggestions> {
       } catch (_) {
         cached = null;
       }
-      _source = cached ?? kDiscoverFallback;
+      // rel-05: a server answer may already be on screen (a newer round)
+      _source ??= cached ?? kDiscoverFallback;
       _rebuild();
     }
     // 3) server (best-effort; offline keeps what is already shown).
-    if (!mounted) return;
+    if (!mounted) return true;
     try {
       final app = context.read<AppState>();
-      if (!app.loggedIn) return;
+      if (!app.loggedIn) return true;
       final build = await _appBuild();
       final j = await app.api.discoverCards(
           build: build, heroAd: HomeAdGuard.heroShowing.value);
+      // rel-05: an older answer that lands after a newer one is dropped
+      if (!isLatest() || !mounted) return true;
       final raw = j['cards'];
-      if (raw is! List) return;
+      if (raw is! List) return false;
       final items = parseDiscoverItems(raw);
+      if (raw.isNotEmpty && !items.any(_isCard)) return false;
       _source = items;
       try {
         await Settings.setString(HomeSuggestions.cacheKey,
@@ -494,7 +513,9 @@ class _HomeSuggestionsState extends State<HomeSuggestions> {
         _disposeAd();
         _rebuild();
       }
+      return true;
     } catch (_) {/* offline / server down — keep cache or fallback */}
+    return false;
   }
 
   void _disposeAd() {
