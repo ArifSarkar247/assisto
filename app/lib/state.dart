@@ -1074,6 +1074,19 @@ class Settings {
     }
   }
 
+  /// h3-rel row 1: remove exactly one key (memory + store) — e.g. the
+  /// phone's offline copy of a chat the user deleted.
+  static Future<void> remove(String k) async {
+    _memory.remove(k);
+    final p = await _prefs();
+    if (p == null) return;
+    try {
+      await p.remove(k).timeout(_timeout);
+    } catch (e) {
+      lastError ??= '$e';
+    }
+  }
+
   /// Remove every key that starts with one of [prefixes] (memory + store).
   static Future<void> removePrefixed(List<String> prefixes) async {
     bool hit(String k) => prefixes.any(k.startsWith);
@@ -1097,6 +1110,8 @@ class Settings {
 /// trips and (offline) food orders / guest lists. Wiped on sign-out and on an
 /// account swap.
 const List<String> kAccountLocalPrefixes = [
+  // h3-rel row 1: the offline copies of this account's AI chats
+  'aichat_cache_v1_',
   'life_cache_v1:',
   'food_budget_poisha_v1',
   'ride_places_v1',

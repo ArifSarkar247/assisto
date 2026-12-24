@@ -15,6 +15,9 @@
 
 Public (no login): /q/<token> — web/views_quote.py.
 """
+import re
+
+from django.db import transaction
 from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -296,6 +299,47 @@ def _lang(request):
     return v if v in ("bn", "en") else req_lang(request)
 
 
+_CLIENT_KEY = re.compile(r"^[A-Za-z0-9._:\-]{8,64}$")
+
+
+def _client_key(request):
+    """h3-rel row 15: the phone's id of ONE send (Idempotency-Key header, or
+    `client_id` in the body). The same id again = the same send — a second
+    tap, or Try again after an answer lost on a weak network, never sends
+    (and charges) a second SMS / logs a second message. '' = no id."""
+    k = str(request.META.get("HTTP_IDEMPOTENCY_KEY") or "").strip()
+    if not k:
+        try:
+            k = str(request.data.get("client_id") or "").strip()
+        except Exception:  # noqa: BLE001
+            k = ""
+    return k if _CLIENT_KEY.match(k) else ""
+
+
+def _once(request, scope_name, key, replay, do):
+    """Run `do()` -> (Response, CustomerMessage id | None) once per
+    (user, scope_name, key). A repeat whose first attempt logged a message
+    gets `replay(message)` (None = send again, e.g. the first one failed).
+    Two at once: the unique key row makes the second wait for the first."""
+    from core.models import CreateIdemKey
+    from .models import CustomerMessage
+    with transaction.atomic():
+        row, made = CreateIdemKey.objects.get_or_create(user=request.user, scope=scope_name,
+                                                        key=key)
+        if not made:
+            row = CreateIdemKey.objects.select_for_update().get(pk=row.pk)
+            prev = CustomerMessage.objects.filter(pk=row.object_id).first() \
+                if row.object_id else None
+            if prev is not None:
+                out = replay(prev)
+                if out is not None:
+                    return out
+        resp, msg_id = do()
+        if msg_id:
+            CreateIdemKey.objects.filter(pk=row.pk).update(object_id=msg_id)
+        return resp
+
+
 class SendPreviewView(CrmErrorMixin, APIView):
     permission_classes = [IsAuthenticated]
 
@@ -337,18 +381,25 @@ class SendLogView(CrmErrorMixin, APIView):
         if SP.opted_out(scope, p):  # gap-bizai P0: never log a send to a STOP customer
             return _err(request, "এই গ্রাহক STOP বলেছেন — পাঠানো যাবে না।",
                         "This customer said STOP — not sent.", status=409, code="opted_out")
-        row = SP.log(scope, p, ch, "opened", _text(request),
-                     purpose=request.data.get("purpose") or "message",
-                     lead_id=C._int(request.data.get("lead")) or None,
-                     bulk_id=str(request.data.get("bulk_id") or ""))
-        return Response({"ok": True, "id": row.id, "status": "opened"})
+
+        def do():
+            row = SP.log(scope, p, ch, "opened", _text(request),
+                         purpose=request.data.get("purpose") or "message",
+                         lead_id=C._int(request.data.get("lead")) or None,
+                         bulk_id=str(request.data.get("bulk_id") or ""))
+            return Response({"ok": True, "id": row.id, "status": "opened"}), row.id
+        key = _client_key(request)
+        if not key:
+            return do()[0]
+        # h3-rel row 15: a double tap logs ONE "opened" message
+        return _once(request, "crm.send_log", key, lambda prev: Response(
+            {"ok": True, "id": prev.id, "status": prev.status, "replayed": True}), do)
 
 
 class SendSmsView(CrmErrorMixin, APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
-        from core import sms_service
         scope, bad = _scope(request)
         if bad is not None:
             return bad
@@ -364,28 +415,51 @@ class SendSmsView(CrmErrorMixin, APIView):
             return _sms_err(request, "owner_only")
         if not _known(p):
             return _sms_err(request, "not_your_customer")
+        key = _client_key(request)
+        if key:
+            # h3-rel row 15: the same send again (second tap / Try again after
+            # a lost answer) -> the SMS already sent, never a second SMS + charge
+            return _once(request, "crm.send_sms", key,
+                         lambda prev: self._replay(request, prev),
+                         lambda: self._send(request, scope, p, text))
+        return self._send(request, scope, p, text)[0]
+
+    @staticmethod
+    def _replay(request, prev):
+        if prev.status != "sent":
+            return None                    # the first try failed: try again for real
+        request.user.refresh_from_db(fields=["ai_credits"])
+        return Response({"ok": True, "status": "sent", "replayed": True,
+                         "credits": int(prev.credits or 0),
+                         "balance": int(getattr(request.user, "ai_credits", 0) or 0)})
+
+    def _send(self, request, scope, p, text):
+        """-> (Response, logged CustomerMessage id | None)."""
+        from core import sms_service
         if SP.opted_out(scope, p):  # sosfam-crm-proof: STOP first, before price / gateway
-            return _sms_err(request, "opted_out")
+            return _sms_err(request, "opted_out"), None
         lang = _lang(request)
         final = SP.sms_text(scope, text, lang, p.key or p.phone)
         q = SP.sms_quote(final)
         shown = request.data.get("credits")
         if shown is not None and C._int(shown, -1) != q["credits"]:
             return _sms_err(request, "price_changed", credits=q["credits"],
-                            segments=q["segments"])
+                            segments=q["segments"]), None
         r = sms_service.send_sms(p.key or p.phone, final, "crm", user=request.user,
                                  business=scope.business)
         status = "sent" if r["ok"] else ("failed" if r["reason"] == "send_failed" else "blocked")
-        SP.log(scope, p, "assisto_sms", status, text, purpose=request.data.get("purpose")
-               or "message", reason="" if r["ok"] else r["reason"], credits=r.get("credits", 0),
-               lead_id=C._int(request.data.get("lead")) or None,
-               bulk_id=str(request.data.get("bulk_id") or ""))
+        row = SP.log(scope, p, "assisto_sms", status, text, purpose=request.data.get("purpose")
+                     or "message", reason="" if r["ok"] else r["reason"],
+                     credits=r.get("credits", 0),
+                     lead_id=C._int(request.data.get("lead")) or None,
+                     bulk_id=str(request.data.get("bulk_id") or ""))
         request.user.refresh_from_db(fields=["ai_credits"])
         left = int(getattr(request.user, "ai_credits", 0) or 0)
         if r["ok"]:
             return Response({"ok": True, "status": "sent", "segments": r["segments"],
-                             "credits": r["credits"], "balance": left})
-        return _sms_err(request, r["reason"], segments=r.get("segments", 0), balance=left)
+                             "credits": r["credits"], "balance": left}), row.id
+        return _sms_err(request, r["reason"], segments=r.get("segments", 0),
+                        balance=left), row.id
 
 
 class SendBulkView(CrmErrorMixin, APIView):
@@ -426,6 +500,11 @@ class SendBulkView(CrmErrorMixin, APIView):
             card = {"name": p.name, "phone": p.phone, "target": t, "text": body,
                     **SP.links(p, body)}
             card["sms"] = SP.sms_offer(request, scope, p, body, lang)
+            if not _known(p):
+                # h3-rel row 15: a typed number that is not this shop's
+                # customer never gets the paid Assisto SMS offer (the single
+                # send preview already said so; /send/sms refuses it anyway)
+                card["sms"].update(available=False, blocked="not_your_customer")
             cards.append(card)
         return Response({"bulk_id": bulk_id, "cards": cards, "skipped": skipped,
                          "opted_out": sum(1 for x in skipped if x["reason"] == "opted_out"),

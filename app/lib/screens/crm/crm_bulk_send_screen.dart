@@ -34,7 +34,11 @@ class _Card {
   _St st = _St.waiting;
   String detail = '';
   bool busy = false;
-  _Card(this.c);
+
+  /// h3-rel row 15: this card's send id — kept for the card's life, so a
+  /// double tap or Try again after a lost answer is ONE SMS on the server.
+  final String sendId;
+  _Card(this.c, this.sendId);
   CustomerTarget get target {
     final t = (c['target'] as Map?)?.cast<String, dynamic>() ?? const {};
     return CustomerTarget(
@@ -89,9 +93,9 @@ class _CrmBulkSendScreenState extends State<CrmBulkSendScreen> {
       _notFound = ((r['skipped'] ?? const []) as List)
           .where((x) => x is Map && x['reason'] == 'not_found')
           .length;
-      _cards = [
-        for (final c in ((r['cards'] ?? []) as List).cast<Map<String, dynamic>>()) _Card(c)
-      ];
+      final base = Crm100Api.newClientId('bulk');
+      final rows = ((r['cards'] ?? []) as List).cast<Map<String, dynamic>>();
+      _cards = [for (var i = 0; i < rows.length; i++) _Card(rows[i], '$base-$i')];
       _built = true;
     } catch (e) {
       _fail = e;
@@ -113,7 +117,7 @@ class _CrmBulkSendScreenState extends State<CrmBulkSendScreen> {
     if (ok && mounted) {
       try {
         await Crm100Api.of(context).sendLog(k.target, channel, '${k.c['text'] ?? ''}',
-            business: widget.business, bulkId: _bulkId);
+            business: widget.business, bulkId: _bulkId, clientId: '${k.sendId}-$channel');
       } catch (e) {
         reportNonFatal('crm100.bulkLog', e);
       }
@@ -129,9 +133,12 @@ class _CrmBulkSendScreenState extends State<CrmBulkSendScreen> {
   }
 
   Future<void> _assisto(_Card k) async {
+    // h3-rel row 15: a second tap while the confirm is up opens no second one
+    if (k.busy) return;
     final t = AppLocalizations.of(context);
     final credits = (k.sms['credits'] as num?)?.toInt() ?? 1;
     final bal = (k.sms['balance'] as num?)?.toInt() ?? 0;
+    setState(() => k.busy = true);
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -143,13 +150,16 @@ class _CrmBulkSendScreenState extends State<CrmBulkSendScreen> {
         ],
       ),
     );
-    if (go != true || !mounted) return;
-    setState(() => k.busy = true);
+    if (go != true || !mounted) {
+      if (mounted) setState(() => k.busy = false);
+      return;
+    }
     try {
       final r = await Crm100Api.of(context).sendSms(k.target, '${k.c['text'] ?? ''}', credits,
           business: widget.business,
           lang: Localizations.localeOf(context).languageCode,
-          bulkId: _bulkId);
+          bulkId: _bulkId,
+          clientId: '${k.sendId}-sms');
       final left = (r['balance'] as num?)?.toInt();
       if (left != null) {
         for (final c in _cards) {

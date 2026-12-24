@@ -26,7 +26,13 @@ _PATTERNS = (
     # account / card numbers: 11-19 digits, single spaces or dashes between
     ("ACCT", re.compile(r"(?<![0-9০-৯])%s(?:[ -]?%s){10,18}(?![0-9০-৯])" % (D, D))),
 )
-TOKEN_RX = re.compile(r"⟦(EMAIL|PHONE|NID|ACCT)_([0-9০-৯]+)⟧")
+TOKEN_RX = re.compile(r"⟦(EMAIL|PHONE|NID|ACCT|NAME)_([0-9০-৯]+)⟧")
+# h3-rel row 1: the account holder's own name parts are masked too (literal
+# values registered per run with Vault.add_names). Titles are not names.
+_NAME_SKIP = {"md", "mst", "mr", "mrs", "ms", "dr", "engr", "sk", "mohd"}
+_BN = "\u0980-\u09FF"
+# a Bangla case ending may follow a Bangla-script name (রিনার, রিনাকে)
+_BN_SUFFIX = "(?:র|এর|ের|কে|ও|ই|য়ের|দের)"
 _BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
@@ -40,6 +46,30 @@ class Vault:
         self.t2v = dict(data.get("t2v") or {})
         self.n = dict(data.get("n") or {})
         self.v2t = {v: t for t, v in self.t2v.items()}
+        self.names = []          # [(compiled regex, value)] — see add_names
+
+    def add_names(self, full_name):
+        """h3-rel row 1: mask the account holder's own name (the full name
+        and each part of 3+ letters, titles skipped) as ⟦NAME_n⟧ in every
+        later mask() of this run; unmask() puts the real name back. Same
+        value -> same token. Returns self."""
+        full = " ".join(str(full_name or "").split())[:120]
+        if not full:
+            return self
+        vals = [full] + [p for p in full.split(" ")
+                         if len(p) >= 3 and p.lower().strip(".") not in _NAME_SKIP]
+        have = {v for _rx, v in self.names}
+        for v in sorted(set(vals), key=len, reverse=True):
+            if v in have:
+                continue
+            if re.search("[" + _BN + "]", v):
+                after = "(?=$|[^\\w%s]|%s(?![%s]))" % (_BN, _BN_SUFFIX, _BN)
+            else:
+                after = "(?![\\w%s])" % _BN
+            rx = re.compile("(?<![\\w%s])%s%s" % (_BN, re.escape(v), after), re.I)
+            self.names.append((rx, v))
+            have.add(v)
+        return self
 
     def to_json(self):
         return {"t2v": self.t2v, "n": self.n}
@@ -61,6 +91,10 @@ class Vault:
             if self.kinds is not None and kind not in self.kinds:
                 continue
             out = rx.sub(lambda m, k=kind: self._token(k, m.group(0)), out)
+        for rx, value in getattr(self, "names", ()):
+            if self.kinds is not None and "NAME" not in self.kinds:
+                continue
+            out = rx.sub(lambda m, v=value: self._token("NAME", v), out)
         return out
 
     def unmask(self, text):
