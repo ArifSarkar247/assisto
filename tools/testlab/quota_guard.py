@@ -34,6 +34,12 @@ import sys
 import urllib.request
 
 MARK = re.compile(r"\[quota (\d+)P\+(\d+)V\]")
+# Spending steps from before the marker existed (main until this is merged):
+# counted at their worst case so a branch run never under-counts main's nightly.
+LEGACY = {
+    "Run the 8 proof flows on the phones (instrumentation)": (3, 0),
+    "Run Robo on the matrix": (4, 8),
+}
 WORKFLOWS = ("testlab.yml", "e2e.yml")
 
 
@@ -52,7 +58,8 @@ def count(jobs, since, me=(None, None)):
             continue
         for s in j.get("steps") or []:
             m = MARK.search(s.get("name") or "")
-            if not m:
+            legacy = LEGACY.get(s.get("name") or "")
+            if not m and not legacy:
                 continue
             if s.get("status") not in ("in_progress", "completed"):
                 continue
@@ -61,7 +68,7 @@ def count(jobs, since, me=(None, None)):
             t = parse_time(s.get("started_at"))
             if t is None or t < since:
                 continue
-            np_, nv = int(m.group(1)), int(m.group(2))
+            np_, nv = (int(m.group(1)), int(m.group(2))) if m else legacy
             p += np_
             v += nv
             lines.append("%s %s %s: %dP+%dV (%s)" % (

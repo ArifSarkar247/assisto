@@ -288,10 +288,12 @@ class GapG2QuotaTest(unittest.TestCase):
             {"run_id": 6, "run_attempt": 1, "name": "testlab", "steps": [   # not started
                 self.step("Run Robo on the matrix [quota 4P+8V]", status="pending",
                           conclusion=None)]},
+            {"run_id": 7, "run_attempt": 1, "name": "testlab", "steps": [   # main, pre-marker
+                self.step("Run the 8 proof flows on the phones (instrumentation)")]},
         ]
         p, v, lines = quota_guard.count(jobs, since, me=(5, 1))
-        self.assertEqual((p, v), (5, 1))
-        self.assertEqual(len(lines), 2)
+        self.assertEqual((p, v), (8, 1))
+        self.assertEqual(len(lines), 3)
 
     def test_workflows_carry_the_marker_and_share_the_group(self):
         for wf in ("testlab.yml", "e2e.yml"):

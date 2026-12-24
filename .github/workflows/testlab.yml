@@ -267,6 +267,25 @@ jobs:
             grep -E '(logcat|\.xml|\.txt|\.log)$' "inspect/$axis/files.txt" | grep -vE 'robo|crawlscript|actions' | head -40 | while read -r f; do
               gcloud storage cp "$f" "inspect/$axis/$(echo "${f#"$d"}" | tr '/' '_')" 2>/dev/null || true
             done
+            # Robo's own action log, reduced to WHAT was touched (every text /
+            # replacement field dropped, never uploaded raw)
+            if gcloud storage cp "${d%/}/actions.json" "$RUNNER_TEMP/actions_raw.json" 2>/dev/null; then
+              python3 - "$RUNNER_TEMP/actions_raw.json" "inspect/$axis/actions_sanitized.json" <<'PY'
+          import json, sys
+          def clean(o):
+              if isinstance(o, dict):
+                  return {k: clean(v) for k, v in o.items()
+                          if not any(w in k.lower() for w in ("text", "password", "replacement", "input"))}
+              if isinstance(o, list):
+                  return [clean(x) for x in o]
+              return o
+          try:
+              json.dump(clean(json.load(open(sys.argv[1]))), open(sys.argv[2], "w"), indent=1, ensure_ascii=False)
+          except Exception as e:
+              open(sys.argv[2], "w").write("unreadable: %s" % type(e).__name__)
+          PY
+              rm -f "$RUNNER_TEMP/actions_raw.json"
+            fi
           done
           # redact test account A from everything that will be uploaded
           python3 - <<'PY'
