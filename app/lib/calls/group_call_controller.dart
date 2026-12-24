@@ -936,8 +936,19 @@ class GroupCallController extends ChangeNotifier {
         try {
           final ans = await media.acceptOffer(leg.callId, _sdp(data));
           leg.remoteSet = true;
-          await signaling.signal(leg.callId, 'answer', {...ans, 'g': g});
-          log.add('answer ${leg.callId} g=$g');
+          final body = {...ans, 'g': g};
+          try {
+            await signaling.signal(leg.callId, 'answer', body);
+            log.add('answer ${leg.callId} g=$g');
+          } catch (e) {
+            // speed-slow3 (gc3_netdrop): a failed answer send (the network
+            // flapping right after it came back) was dropped silently — the
+            // offerer waited for an answer that never came until a re-offer
+            // (+8 s), and the offer's early ICE was never applied (the flush
+            // below was skipped). Resend it; apply the ICE either way.
+            callLog('group_call#23', e);
+            _resendAnswer(leg, body, g);
+          }
           await _flush(leg);
         } catch (e) {
           callLog('group_call#11', e);
@@ -994,6 +1005,26 @@ class GroupCallController extends ChangeNotifier {
       default:
         return;
     }
+  }
+
+  /// speed-slow3: resend an answer whose send failed (0.7 / 1.4 / 2.1 s),
+  /// outside the leg's queue. A duplicate is harmless: the offerer ignores an
+  /// answer once one of that generation is set. Stops when the leg is gone,
+  /// a newer offer came, or the pair is connected.
+  void _resendAnswer(_Leg leg, Map<String, dynamic> body, int g,
+      [int attempt = 0]) {
+    if (attempt >= 3) return;
+    Timer(Duration(milliseconds: 700 * (attempt + 1)), () {
+      if (leg.closed || isEnded || _disposed || leg.gen != g || leg.connected) {
+        return;
+      }
+      log.add('resend answer ${leg.callId} g=$g');
+      signaling.signal(leg.callId, 'answer', body).then((_) {},
+          onError: (Object e) {
+        callLog('group_call#24', e);
+        _resendAnswer(leg, body, g, attempt + 1);
+      });
+    });
   }
 
   static Map<String, dynamic> _sdp(Map<String, dynamic> d) =>

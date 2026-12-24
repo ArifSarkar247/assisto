@@ -199,6 +199,45 @@ void main() {
       }
     });
 
+    // speed-slow3 (gc3_netdrop): the answer's send failed (network flapping
+    // right after it came back) and was dropped silently
+    test('a failed answer send is resent; the pair connects with no re-offer',
+        () async {
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2]));
+      final sig = _FailFirstAnswer(hub, 2);
+      const long = Duration(hours: 1);
+      final b = GroupCallController(
+        media: FakeGroupMedia(hub, 2),
+        signaling: sig,
+        roomId: 1,
+        myId: 2,
+        answerCallId: 9001,
+        now: hub.clock.now,
+        pollEvery: long,
+        statsEvery: long,
+        offerWait: long,
+        repairAfter: long,
+        recoverAfter: long,
+        quickRepairAfter: long,
+      );
+      await b.start();
+      await settle();
+      expect(sig.failed, 1);
+      final ab = a.legIds.single;
+      expect(a.legConnected(ab), isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await settle();
+      expect(b.log.any((l) => l.startsWith('resend answer $ab')), isTrue,
+          reason: b.log.join('\n'));
+      expect(a.legConnected(ab), isTrue, reason: a.log.join('\n'));
+      expect(b.legConnected(ab), isTrue);
+      expect(a.log.where((l) => l.startsWith('offer $ab ')).length, 1);
+      a.dispose();
+      b.dispose();
+    });
+
     test('a failed leg re-offers (new generation) and reconnects', () async {
       final (hub, a, b, c) = await threeInCall();
       final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
@@ -537,4 +576,19 @@ void main() {
       b.dispose();
     });
   });
+}
+
+/// speed-slow3: the first 'answer' this phone sends fails (network flap).
+class _FailFirstAnswer extends FakeGroupSignaling {
+  _FailFirstAnswer(super.hub, super.uid);
+  int failed = 0;
+
+  @override
+  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
+    if (kind == 'answer' && failed == 0) {
+      failed++;
+      throw StateError('network flap');
+    }
+    return super.signal(legId, kind, data);
+  }
 }
