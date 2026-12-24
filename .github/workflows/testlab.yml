@@ -251,7 +251,7 @@ jobs:
         env:
           GS: ${{ inputs.inspect_gs }}
         run: |
-          set -uo pipefail
+          set +e   # read-only diagnostics: never stop half-way
           case "$GS" in (gs://test-lab-*|gs://assisto-247-*) ;; (*) echo "::error::inspect_gs must be a gs://test-lab-* or gs://assisto-247-* path"; exit 1;; esac
           GS="${GS%/}"; mkdir -p inspect
           for d in $(gcloud storage ls "$GS/" 2>&1); do
@@ -274,9 +274,10 @@ jobs:
               echo '```'
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 0
       - name: Upload inspected logs
         continue-on-error: true
-        if: steps.pre.outputs.run == 'true' && inputs.dry_run && inputs.inspect_gs != ''
+        if: always() && steps.pre.outputs.run == 'true' && inputs.dry_run && inputs.inspect_gs != ''
         uses: actions/upload-artifact@v4
         with:
           name: testlab-inspect
