@@ -266,3 +266,20 @@ class ShareCardFixTests(WebhookBase):
         self.send(sig_env("vip", "q-1", status="pending"))
         self.assertEqual(self.card(vip, "q-1", "en")["badge"]["text"], "Pending")
         self.assertEqual(self.card(vip, "q-1", "bn")["badge"]["text"], "অপেক্ষায়")
+
+
+class DeployCheckCommandTests(WebhookBase):
+    def test_fix25dec_check_passes_and_keeps_nothing(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        from core.models import Community, User
+        self.send(sig_env("vip", "dc-1", disclaimer={"bn": "বাংলা।", "en": "English."}))
+        users, comms = User.objects.count(), Community.objects.count()
+        out = StringIO()
+        call_command("fix25dec_check", stdout=out)
+        txt = out.getvalue()
+        self.assertIn("RESULT: PASS", txt, txt)
+        self.assertNotIn("FAIL", txt, txt)
+        self.assertEqual((User.objects.count(), Community.objects.count()), (users, comms))

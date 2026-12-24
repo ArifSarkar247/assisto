@@ -17,6 +17,7 @@ import re
 from rest_framework import exceptions
 
 _CIRCLE_GROUP_WRITE = re.compile(r"^/api(?:/v1)?/circle/groups/(\d+)(?:/|$)")
+_CIRCLE_GROUP_SEEN = re.compile(r"^/api(?:/v1)?/circle/groups/(\d+)/seen/?$")
 
 
 def _managers_of(profile_id):
@@ -34,6 +35,22 @@ def is_hidden_manager(community, user_id):
 def hidden_ids(community):
     """User ids nobody else may see in `community`."""
     return _managers_of(community.creator_id) if community is not None else set()
+
+
+def hidden_circle_groups(user_id, circle_group_ids):
+    """fix-25dec: the circle group ids among `circle_group_ids` where
+    `user_id` is a HIDDEN manager (manager of the official profile that
+    created the group's community). ONE query (the manager list is a
+    subquery)."""
+    gids = {int(g) for g in (circle_group_ids or ()) if g}
+    if not user_id or not gids:
+        return set()
+    from .models import CommunityGroup, ManagedProfileManager
+    return set(CommunityGroup.objects.filter(
+        circle_group_id__in=sorted(gids),
+        community__creator_id__in=ManagedProfileManager.objects.filter(
+            manager_id=user_id).values("profile_id"),
+    ).values_list("circle_group_id", flat=True))
 
 
 def community_of_circle_group(circle_group_id):
@@ -55,5 +72,17 @@ def check_request(request, user):
     m = _CIRCLE_GROUP_WRITE.match(getattr(request, "path", "") or "")
     if m is None:
         return
-    if user.id in hidden_ids_for_circle_group(int(m.group(1))):
+    gid = int(m.group(1))
+    if user.id in hidden_ids_for_circle_group(gid):
+        # fix-25dec (owner 25 Dec): opening the chat still clears HIS unread
+        # badge — read_by only, never a receipt anyone can see (mark()
+        # skips receipts / delivered_to / realtime for hidden managers).
+        # The 403 stays: the installed app shows the hidden-admin note on it.
+        if request.method == "POST" and _CIRCLE_GROUP_SEEN.match(
+                getattr(request, "path", "") or ""):
+            try:
+                from .views_c3_msg import mark_chat_seen
+                mark_chat_seen(user, "group", gid)
+            except Exception:
+                pass
         raise exceptions.PermissionDenied("use_official_profile")

@@ -141,9 +141,44 @@ def mark(user, msgs, seen=False, now=None, publish=True):
     user's own). Idempotent; legacy read_by/delivered_to stay in step (unread
     counts use read_by). Returns the number of rows that changed.
     x2-ticks: every change is pushed to the SENDER at once as a
-    `receipt.update` realtime event (publish_receipts) — no chat reload."""
-    now = now or _now()
+    `receipt.update` realtime event (publish_receipts) — no chat reload.
+    fix-25dec: in an official community's group where `user` is a HIDDEN
+    manager (core/hidden_admins.py) only his own read_by is written (when
+    seen) — no CircleReceipt, no delivered_to, no realtime event, so nobody
+    can learn he read it; his unread badge still clears."""
     msgs = [x for x in msgs if x.sender_id != user.id]
+    if not msgs:
+        return 0
+    n = 0
+    gids = {x.group_id for x in msgs if x.group_id}
+    if gids:
+        from .hidden_admins import hidden_circle_groups
+        hidden = hidden_circle_groups(user.id, gids)
+        if hidden:
+            if seen:
+                n += _read_by_only(user, [x for x in msgs
+                                          if x.group_id in hidden])
+            msgs = [x for x in msgs if x.group_id not in hidden]
+    return n + _mark_receipts(user, msgs, seen=seen, now=now, publish=publish)
+
+
+def _read_by_only(user, msgs):
+    """fix-25dec: a hidden manager's 'seen' — his id into read_by (what the
+    unread badge counts) and nothing else. One bulk UPDATE."""
+    rows = []
+    for x in msgs:
+        rb = list(x.read_by or [])
+        if user.id not in rb:
+            rb.append(user.id)
+            x.read_by = rb
+            rows.append(x)
+    if rows:
+        CircleMessage.objects.bulk_update(rows, ["read_by"], batch_size=200)
+    return len(rows)
+
+
+def _mark_receipts(user, msgs, seen=False, now=None, publish=True):
+    now = now or _now()
     if not msgs:
         return 0
     # connect-flow (owner 25 Oct): a message REQUEST gets NO receipt at all
@@ -474,6 +509,12 @@ def sync_delivered(user):
         n += mark(user, _attach(list(qs)), now=now)
     gids = list(CircleGroupMember.objects.filter(
         member=user, status="active").values_list("group_id", flat=True))
+    if gids:
+        # fix-25dec: a hidden manager never gets delivered receipts there;
+        # leave those groups out so their rows never fill SYNC_CAP.
+        from .hidden_admins import hidden_circle_groups
+        hidden = hidden_circle_groups(user.id, gids)
+        gids = [g for g in gids if g not in hidden]
     if gids:
         qs = (CircleMessage.objects.filter(group_id__in=gids)
               .exclude(sender=user).exclude(receipts__user=user)
