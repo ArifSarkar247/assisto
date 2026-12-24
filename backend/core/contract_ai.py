@@ -4,7 +4,7 @@ The free, deterministic rule scan (core.logic.contract_analyzer) stays free
 and runs first. The AI read is the paid layer on top:
 
 * INPUT: pasted text, or the TEXT LAYER of a PDF (pypdf; no OCR). A scanned
-  PDF / photo has no text layer -> an honest "photo reading comes later"
+  PDF / photo has no text layer -> an honest "photo reading is not available yet"
   state, nothing charged.
 * PRICE (40 % profit rule, worked out in tests_vision_3_5_8): 5 credits per
   page, at least 10 a document. A "page" of pasted text = 3,000 characters;
@@ -53,8 +53,8 @@ NOTICE = {
     "en": "⚖️ This is not legal advice — it is an AI-made review aid. Talk to a lawyer before you sign.",
 }
 OCR_LATER = {
-    "bn": "ছবি বা স্ক্যান করা PDF থেকে লেখা পড়া (OCR) এখনো চালু হয়নি — শিগগির আসছে। এখন লেখাটি পেস্ট করুন বা লেখা-সহ PDF দিন।",
-    "en": "Reading text from a photo or a scanned PDF (OCR) is not available yet — it is coming. For now, paste the text or use a PDF that has a text layer.",
+    "bn": "ছবি বা স্ক্যান করা PDF থেকে লেখা পড়া (OCR) এখনো চালু হয়নি — লেখাটি পেস্ট করুন বা লেখা-সহ PDF দিন।",
+    "en": "Reading text from a photo or a scanned PDF (OCR) is not available yet — paste the text or use a PDF that has a text layer.",
 }
 
 _STATES = {
@@ -172,7 +172,7 @@ def pdf_text(data):
         raise ContractAIError("pdf_bad")
     text = "\n".join(x.strip() for x in parts if x.strip())[:CA.MAX_TEXT]
     if len(text.strip()) < 40:
-        raise ContractAIError("pdf_no_text")   # a scan: OCR comes later
+        raise ContractAIError("pdf_no_text")   # a scan: no OCR yet
     return text, max(1, pages)
 
 

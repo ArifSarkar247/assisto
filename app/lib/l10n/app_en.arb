@@ -10111,7 +10111,7 @@
   "caCheckData": "Who your data is shared with and why",
   "caCheckPrice": "Price-increase terms and advance notice",
   "caDeeperTitle": "Deeper AI analysis",
-  "caDeeperBody": "Tap for a clause-by-clause AI read in plain words — from pasted text or a PDF that has text. You see the credit price first; a cut answer is never charged. Reading photos or scanned pages (OCR) is coming later. Not legal advice.",
+  "caDeeperBody": "Tap for a clause-by-clause AI read in plain words — from pasted text or a PDF that has text. You see the credit price first; a cut answer is never charged. Photos and scanned pages (OCR) cannot be read yet — paste their text instead. Not legal advice.",
   "caDisclaimer": "This is not legal advice. It only flags common risk clauses; consult a lawyer or professional before deciding.",
   "caUntitled": "Untitled",
   "caSaved": "Analysis saved",
