@@ -396,3 +396,22 @@ class ProfitFortyTests(SimpleTestCase):
         from core.logic.cctv_connect import quota as Q
         for vendor in ("imou", "ezviz", "dahua"):
             self.assertIn(V.QUOTA_PROVIDER[vendor], Q.FREE, vendor)
+
+
+# ====================================================================== 5
+class OneTileServerMirrorTests(SimpleTestCase):
+    """The owner's default home shortcuts (server mirror of the Dart
+    catalog): Shop Box is not a tile of its own any more; a stored default
+    that still names it gets the CCTV tile, never two camera tiles."""
+
+    def test_shop_box_maps_to_cctv(self):
+        from core.logic import home_defaults as HD
+        self.assertNotIn("shop_box", HD.CATALOG)
+        self.assertIn("watchman", HD.CATALOG)
+        out = HD.normalize(["shop_box", "money", "watchman", "notes", "family", "tax"])
+        self.assertEqual(out.count("watchman"), 1)
+        self.assertNotIn("shop_box", out)
+        self.assertEqual(len(out), HD.COUNT)
+        self.assertEqual(HD.validate(["shop_box", "money", "notes", "ai_chat", "family", "tax"]), [])
+        self.assertIn("home_quick_duplicate",
+                      HD.validate(["shop_box", "watchman", "notes", "ai_chat", "family", "tax"]))
