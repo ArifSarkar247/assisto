@@ -200,7 +200,7 @@ class _TeachGoalScreenState extends State<TeachGoalScreen> {
                   key: ValueKey('lt-goal-$g'),
                   label: Text(tr.ltGoalCards(ld(context, g))),
                   selected: g == goal,
-                  onSelected: _busy || g == goal ? null : (_) => _set(g),
+                  onSelected: _busy ? null : (_) => g == goal ? null : _set(g),
                 ),
             ],
           ),
