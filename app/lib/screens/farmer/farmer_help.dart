@@ -585,7 +585,7 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
                 text: t.farmDzPhotoOff),
           const SizedBox(height: Gap.lg),
           // ---- 1. crop ----------------------------------------------------
-          _DzStep(n: 1, text: t.farmDzPickCrop),
+          Text(t.farmDzPickCrop, style: _title.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: Gap.sm),
           Wrap(
             spacing: Gap.sm,
@@ -608,7 +608,7 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
           ),
           if (_group != null) ...[
             const SizedBox(height: Gap.lg),
-            _DzStep(n: 2, text: t.farmDzPickSign),
+            Text(t.farmDzPickSign, style: _title.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: Gap.sm),
             for (final p in problems) ...[
               Card(
@@ -822,33 +822,7 @@ String farmProblemCare(AppLocalizations t, String id) => switch (id) {
     };
 
 
-/// design-1-batch-d: a numbered step title (1 crop, 2 sign) for the
-/// disease check, so the two choices read as steps.
-class _DzStep extends StatelessWidget {
-  const _DzStep({required this.n, required this.text});
-  final int n;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final bn = AppLocalizations.of(context).localeName.startsWith('bn');
-    final digits = bn ? String.fromCharCode(0x09E6 + n) : '$n';
-    final ds = DsTokens.of(context);
-    return Row(children: [
-      Container(
-        width: 36,
-        height: 36,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: ds.primary, shape: BoxShape.circle),
-        child: Text(digits,
-            style: AType.titleMedium.copyWith(color: ds.onPrimary, fontWeight: FontWeight.w800)),
-      ),
-      const SizedBox(width: Gap.sm),
-      Expanded(child: Text(text, style: _title.copyWith(fontWeight: FontWeight.bold))),
-    ]);
-  }
-}
-
+/// design-1-batch-d: a soft note panel for the disease check.
 class _DzNote extends StatelessWidget {
   const _DzNote({super.key, required this.icon, required this.text});
   final IconData icon;

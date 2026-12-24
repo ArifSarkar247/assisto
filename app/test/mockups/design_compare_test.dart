@@ -122,10 +122,14 @@ void main() {
       testWidgets('design compare $name', skip: skip, (tester) async {
         final file = '${m.shot}_${lang}_${dark ? 'dark' : 'light'}.png';
         final after = await _load(tester, '$_after/$file');
+        final before = await _load(tester, '$_before/$file');
         if (after == null) {
+          // a gallery shot that is not "full" renders only en-light and
+          // bn-dark: when neither side has this variant there is nothing to
+          // compare (not an error)
+          if (before == null) return;
           fail('no AFTER shot $file');
         }
-        final before = await _load(tester, '$_before/$file');
         final bn = lang == 'bn';
         const size = Size(760, 912);
         await tester.binding.setSurfaceSize(size);
