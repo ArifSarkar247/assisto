@@ -3,6 +3,9 @@
 // role practice), 47 (the floating chat bubble's chat) and 59 (kids' watch +
 // child emergency audio), COLD and WARM, on the 2 GB CI emulator profile
 // (perf2gb.yml, flows "sx03".."sx59", run with only=sx).
+// rel-17-18: + rows 17 (Personal Secretary), 18 (after-call note + money
+// from notifications) and 34 (Unseen World travel discovery) — flows
+// "sy17".."sy34", run with only=sy (registerSpeedproofSyFlows below).
 //
 // Every timed step records (in perf2gb.json -> flows[].opens[label]):
 //   * first_frame_ms — the new screen's first frame (route on top);
@@ -22,7 +25,12 @@ import 'package:assisto/calls/call_controller.dart';
 import 'package:assisto/calls/call_runtime.dart';
 import 'package:assisto/crypto/key_wiring.dart';
 import 'package:assisto/ds/ds_feedback.dart' show DsSkeleton;
+import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/messaging/bubble_main.dart';
+import 'package:assisto/notiflisten/callmoney_screens.dart';
+import 'package:assisto/notiflisten/money_notif_parser.dart';
+import 'package:assisto/notiflisten/notif_listen_channel.dart' show NotifLaunch;
+import 'package:assisto/notiflisten/notif_listen_service.dart';
 import 'package:assisto/push/push_service.dart' show appNavigatorKey;
 import 'package:assisto/screens/career/interview_role_screen.dart';
 import 'package:assisto/screens/circle_call_screen.dart';
@@ -30,9 +38,13 @@ import 'package:assisto/screens/circle_chat_screen.dart';
 import 'package:assisto/screens/kid_audio/kid_audio_screen.dart';
 import 'package:assisto/screens/kids_watch/kids_watch_screen.dart';
 import 'package:assisto/screens/mock_interview_screen.dart';
+import 'package:assisto/screens/pa/ps_pickup_sheet.dart';
+import 'package:assisto/screens/pa/ps_today_screen.dart';
+import 'package:assisto/screens/unseen_world_screen.dart';
 import 'package:assisto/screens/voice_assistant_settings_screen.dart';
 import 'package:assisto/state.dart' show AppState;
 import 'package:assisto/widgets/skeleton.dart' show Skeleton, SkeletonList;
+import 'package:assisto/widgets/unseen_card.dart';
 
 import '../../test/c2_calls_fakes.dart' show FakeCallMedia, FakeSounds;
 import '../support/harness.dart';
@@ -303,5 +315,224 @@ void registerSpeedproof3Flows() {
   perfFlow('sx59_kids', '৫৯. বাচ্চাদের ঘড়ি', "Kids' watch + child emergency audio", (p) async {
     await _push2(p, 'kids_watch', () => const KidsWatchScreen(), _loaded<KidsWatchScreen>());
     await _push2(p, 'kid_audio', () => const KidAudioScreen(), _loaded<KidAudioScreen>());
+  });
+}
+
+
+/// rel-17-18: a timed step that is not a screen change (a service call) —
+/// recorded in the same shape as [_timed] (ready_ms = the wall time).
+Future<void> _wall(PerfFlowCtx p, String label, Future<void> Function() body) async {
+  final f = p.f;
+  final httpFrom = f.h.recorder.hits.length;
+  final sw = Stopwatch()..start();
+  Object? err;
+  try {
+    await f.net(body);
+  } catch (e) {
+    err = e;
+  }
+  final ms = sw.elapsedMilliseconds;
+  p.opens[label] = {
+    'first_frame_ms': null,
+    'ready_ms': err == null ? ms : null,
+    'timed_out': err != null,
+    'ui_stall_ms': null,
+    if (err != null) 'error': '$err'.split('\n').first,
+    'http': [
+      for (final x in f.h.recorder.hits.skip(httpFrom).where((x) => !x.path.startsWith('/rt/')).take(30))
+        {'m': x.method, 'p': x.path, 's': x.status, 'ms': x.ms}
+    ],
+  };
+}
+
+String _enHm(DateTime d) {
+  final h12 = d.hour % 12 == 0 ? 12 : d.hour % 12;
+  return '$h12:${d.minute.toString().padLeft(2, '0')} ${d.hour < 12 ? 'am' : 'pm'}';
+}
+
+/// The brief is on screen with its sections (a server section title, the
+/// next-meeting card) or its honest empty card — never the spinner or the
+/// "could not load" box. (The grounded foot line is below the fold on a
+/// full day, so it is not built by the lazy list.)
+bool Function() _briefReadyFor(AppLocalizations t) => () {
+      final es = find.byType(PsTodayScreen).evaluate();
+      if (es.isEmpty || _loadingUnder(es.first)) return false;
+      if (find.text(t.psecLoadFailed).evaluate().isNotEmpty) return false;
+      return find.byKey(const ValueKey('ps-today-empty')).evaluate().isNotEmpty ||
+          find.text("Today's meetings").evaluate().isNotEmpty ||
+          find.text('Follow-ups').evaluate().isNotEmpty ||
+          find.text("Today's reminders").evaluate().isNotEmpty;
+    };
+
+/// Put [text] into a TextField the way the keyboard does (controller +
+/// onChanged). The perf harness has no test text input (enterText is a
+/// no-op there), so typing goes straight to the field.
+Future<void> _type(RFlow f, Finder field, String text) async {
+  final tf = f.tester.widget<TextField>(field.first);
+  tf.controller?.text = text;
+  tf.onChanged?.call(text);
+  await f.tester.pump(const Duration(milliseconds: 100));
+}
+
+/// Tap [finder] the way a finger does: scrolled into view first.
+Future<void> _tapSeen(RFlow f, Finder finder) async {
+  await f.tester.ensureVisible(finder.first);
+  await f.tester.pump(const Duration(milliseconds: 300));
+  await f.tester.tap(finder.first, warnIfMissed: false);
+}
+
+void registerSpeedproofSyFlows() {
+  // ------------------------------------------------- row 17: Personal Secretary
+  // seed_perf: today's meetings (two clash) + 30 follow-ups + 500 reminders;
+  // A is allow-listed on ps_secretary.
+  perfFlow('sy17_secretary', '১৭. পার্সোনাল সেক্রেটারি',
+      'Today brief cold/warm + pick a meeting up from a message -> on the brief', (p) async {
+    final f = p.f;
+    final briefReady = _briefReadyFor(f.t);
+    await _push2(p, 'ps_today', () => const PsTodayScreen(), briefReady);
+    await f.backToHome();
+    try {
+      await _push(p, 'ps_today_open', const PsTodayScreen(), briefReady);
+      await _timed(p, 'ps_pickup_open', () => f.tester.tap(find.byKey(const ValueKey('ps-act-pickup'))),
+          () => find.byType(PsPickupSheet).evaluate().isNotEmpty);
+      final now = DateTime.now();
+      var at = now.add(const Duration(hours: 2));
+      at = DateTime(at.year, at.month, at.day, at.hour, (at.minute ~/ 10) * 10);
+      final today = at.day == now.day;
+      final title = 'Perf supplier meeting ${now.millisecondsSinceEpoch % 100000}';
+      await _type(f, find.byKey(const ValueKey('ps-pickup-msg')),
+          'Meeting with the supplier ${today ? 'today' : 'tomorrow'} at ${_enHm(at)}');
+      final findBtn = find.byKey(const ValueKey('ps-pickup-find'));
+      await f.tester.ensureVisible(findBtn);
+      await f.pumpFor(const Duration(milliseconds: 300));
+      await _timed(p, 'ps_pickup_find', () => f.tester.tap(findBtn, warnIfMissed: false),
+          () => find.byKey(const ValueKey('ps-pickup-title')).evaluate().isNotEmpty, sameRoute: true);
+      await _tapSeen(f, find.byKey(const ValueKey('ps-kind-meeting')));
+      await _type(f, find.byKey(const ValueKey('ps-pickup-title')), title);
+      await f.pumpFor(const Duration(milliseconds: 400));
+      final add = find.byKey(const ValueKey('ps-pickup-add'));
+      await f.tester.ensureVisible(add);
+      await f.pumpFor(const Duration(milliseconds: 400));
+      // Add -> saved on the server -> the sheet closes -> the brief reloads
+      // and lists it (tomorrow's meeting: until the sheet is gone)
+      await _timed(p, 'ps_pickup_add_to_brief', () => f.tester.tap(add), () =>
+          find.byType(PsPickupSheet).evaluate().isEmpty &&
+          briefReady() &&
+          (!today || find.textContaining(title).evaluate().isNotEmpty));
+      if (!today) p.notes.add('ps_pickup_add_to_brief: late in the day, the meeting is tomorrow');
+    } catch (e) {
+      p.notes.add('ps pick-up: ${'$e'.split('\n').first}');
+    }
+    await _pop(f);
+    await p.memory('after');
+  });
+
+  // ------------------------------------------------- row 18: call note + money
+  perfFlow('sy18_callmoney', '১৮. কলের পরে নোট ও টাকার হিসাব',
+      'Settings + review cold/warm, after-call note -> drafts -> saved, money entry saved, parser speed',
+      (p) async {
+    final f = p.f;
+    await _push2(p, 'callmoney_settings', () => const CallMoneySettingsScreen(),
+        _loaded<CallMoneySettingsScreen>());
+    await _push2(p, 'money_review', () => const MoneyNotifReviewScreen(), _loaded<MoneyNotifReviewScreen>());
+    // after-call note: the sheet -> the words -> drafts -> Confirm saved
+    await f.backToHome();
+    try {
+      final ctx = appNavigatorKey.currentContext!;
+      await _timed(p, 'callnote_sheet_open', () {
+        unawaited(showCallNoteSheet(ctx, const NotifLaunch(kind: 'callnote', mode: 'type', source: 'sim')));
+      }, () => find.byType(CallNoteSheet).evaluate().isNotEmpty);
+      await _type(f, find.byKey(const ValueKey('cmn_callnote_text')),
+          'Call Rahim tomorrow at 5 pm about the shop rent');
+      await f.pumpFor(const Duration(milliseconds: 300));
+      final go = find.byKey(const ValueKey('cmn_callnote_go'));
+      await f.tester.ensureVisible(go);
+      await f.pumpFor(const Duration(milliseconds: 300));
+      await _timed(p, 'callnote_understand', () => f.tester.tap(go, warnIfMissed: false),
+          () => find.byKey(const ValueKey('cmn_draft_0')).evaluate().isNotEmpty, sameRoute: true);
+      Finder? ok;
+      for (var i = 0; i < 3; i++) {
+        final b = find.byKey(ValueKey('cmn_draft_ok_$i'));
+        if (b.evaluate().isNotEmpty && f.tester.widget<FilledButton>(b).onPressed != null) {
+          ok = b;
+          break;
+        }
+      }
+      if (ok == null) {
+        p.notes.add('callnote_confirm: no draft could be confirmed');
+      } else {
+        await f.tester.ensureVisible(ok);
+        await f.pumpFor(const Duration(milliseconds: 300));
+        final t = f.t;
+        await _timed(p, 'callnote_confirm_saved', () => f.tester.tap(ok!, warnIfMissed: false),
+            () => find.text(t.clnSaved).evaluate().isNotEmpty, sameRoute: true);
+      }
+    } catch (e) {
+      p.notes.add('callnote: ${'$e'.split('\n').first}');
+    }
+    await _pop(f);
+    // money from notifications: a parsed bKash payment -> the khata (the
+    // wallet account + the entry on the server; 300 money entries seeded)
+    final tag = DateTime.now().millisecondsSinceEpoch % 1000000;
+    final text = 'You have received Tk 1,250.00 from 01712345678. Fee Tk 0.00. '
+        'Balance Tk 3,250.50. TrxID PF${tag.toString().padLeft(6, '0')}QX at 24/12/2026 14:22';
+    final parsed = MoneyNotifParser.parse(text, wallet: 'bkash', postedAt: DateTime.now());
+    if (!parsed.ok) p.notes.add('money parse failed: ${parsed.reason}');
+    await _wall(p, 'money_save_to_khata', () async {
+      final ok = await NotifListenService.saveConfirmed(f.app, f.t, parsed, 'income', queueId: -1);
+      if (!ok) throw StateError('not saved (offline / no account)');
+    });
+    // the phone-side parser: 200 notifications (no network)
+    final sw = Stopwatch()..start();
+    for (var i = 0; i < 200; i++) {
+      MoneyNotifParser.parse(i.isEven ? text : 'আপনি ০১৭১২৩৪৫৬৭৮ থেকে ৳৫০০.০০ পেয়েছেন। TrxID 9JK7AB12CD',
+          wallet: 'bkash');
+    }
+    p.opens['money_parse_200'] = {'first_frame_ms': null, 'ready_ms': sw.elapsedMilliseconds, 'timed_out': false};
+    await p.memory('after');
+  });
+
+  // ------------------------------------------------- row 34: Unseen World
+  perfFlow('sy34_unseen', '৩৪. অদেখা দুনিয়া', 'Unseen World cold/warm + search + wishlist', (p) async {
+    final f = p.f;
+    bool listed() {
+      final es = find.byType(UnseenWorldScreen).evaluate();
+      return es.isNotEmpty && !_loadingUnder(es.first) && find.byType(UnseenCard).evaluate().isNotEmpty;
+    }
+
+    await _push2(p, 'unseen_world', () => const UnseenWorldScreen(), listed);
+    await f.backToHome();
+    try {
+      await _push(p, 'unseen_open', const UnseenWorldScreen(), listed);
+      await f.pumpFor(const Duration(seconds: 1));
+      final field = find.descendant(of: find.byType(UnseenWorldScreen), matching: find.byType(TextField));
+      if (field.evaluate().isEmpty) throw StateError('no search field');
+      bool onlySajek() {
+        final cards = find.byType(UnseenCard).evaluate().toList();
+        return cards.isNotEmpty && cards.every((e) => (e.widget as UnseenCard).dest.id == 'sajek');
+      }
+
+      // the field is focused first (a finger tap), then the typing is timed
+      await f.tester.ensureVisible(field.first);
+      await f.tester.tap(field.first, warnIfMissed: false);
+      await f.pumpFor(const Duration(milliseconds: 400));
+      await _timed(p, 'unseen_search', () => _type(f, field, 'Sajek'), onlySajek, sameRoute: true);
+      final heart = find.byTooltip(f.t.unseenAddWishlist);
+      if (heart.evaluate().isNotEmpty) {
+        await f.tester.ensureVisible(heart.first);
+        await f.pumpFor(const Duration(milliseconds: 300));
+        await _timed(p, 'unseen_wishlist_save', () => f.tester.tap(heart.first, warnIfMissed: false),
+            () => find.byTooltip(f.t.unseenRemoveWishlist).evaluate().isNotEmpty, sameRoute: true);
+        final rm = find.byTooltip(f.t.unseenRemoveWishlist);
+        if (rm.evaluate().isNotEmpty) await _tapSeen(f, rm); // leave it as it was
+        await f.pumpFor(const Duration(milliseconds: 600));
+      } else {
+        p.notes.add('unseen_wishlist_save: no wishlist button on the card');
+      }
+    } catch (e) {
+      p.notes.add('unseen: ${'$e'.split('\n').first}');
+    }
+    await _pop(f);
+    await p.memory('after');
   });
 }

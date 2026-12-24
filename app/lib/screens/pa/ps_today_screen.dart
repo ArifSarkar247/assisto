@@ -27,6 +27,8 @@ class PsTodayScreen extends StatefulWidget {
 class _PsTodayScreenState extends State<PsTodayScreen> {
   Map<String, dynamic>? _brief;
   bool _failed = false;
+  int _loadSeq = 0; // rel-17-18: only the newest load may paint
+  final _doneBusy = <int>{}; // rel-17-18: Done in flight
 
   @override
   void initState() {
@@ -35,17 +37,28 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
   }
 
   Future<void> _load() async {
+    final seq = ++_loadSeq;
     setState(() => _failed = false);
     try {
       // rows-15-17: the brief is judged on THIS phone's clock (meeting times
       // are saved as the phone's wall time; a phone abroad is not on Dhaka time)
       final off = DateTime.now().timeZoneOffset.inMinutes;
       final b = await context.read<AppState>().api.getJson('/ps/today?tz_offset_min=$off');
-      if (!mounted) return;
+      // rel-17-18: a slow older load (pull-to-refresh, then Done) must not
+      // paint over a newer one (the done follow-up came back)
+      if (!mounted || seq != _loadSeq) return;
       setState(() => _brief = b);
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || seq != _loadSeq) return;
       setState(() => _failed = true);
+      // rel-17-18: a REFRESH that fails while the last brief is on screen
+      // used to fail silently — the old brief looked current (a follow-up
+      // just marked Done still listed). Say it honestly; the brief stays.
+      if (_brief != null) {
+        final t = AppLocalizations.of(context);
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text(t.psecLoadFailed)));
+      }
     }
   }
 
@@ -66,7 +79,8 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
   Future<void> _markDone(Map line) async {
     final t = AppLocalizations.of(context);
     final id = (line['src'] as Map?)?['id'];
-    if (id is! int) return;
+    if (id is! int || _doneBusy.contains(id)) return; // rel-17-18: double tap = one Done
+    _doneBusy.add(id);
     try {
       await context.read<AppState>().api.updateItem('pa/followups', id, {
         'status': 'done',
@@ -80,6 +94,8 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(t.saveFailed)));
+    } finally {
+      _doneBusy.remove(id);
     }
   }
 

@@ -3153,6 +3153,23 @@ class ChatOrganiseState(models.Model):
         unique_together = ("user", "chat_kind", "chat_id")
 
 
+class CreateIdemKey(models.Model):
+    """rel-17-18: one row per (user, endpoint, Idempotency-Key header) of a
+    create. A phone whose POST timed out AFTER the server saved the row sends
+    the same create again (the offline queue retries, the user taps Add once
+    more); with the same key the server answers with the row it already made
+    instead of a second reminder / meeting / khata entry."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="create_idem_keys")
+    scope = models.CharField(max_length=40)
+    key = models.CharField(max_length=64)
+    object_id = models.BigIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "scope", "key"],
+                                               name="core_create_idem_uniq")]
+
+
 class PaCollectionItem(models.Model):
     """PA Secretary Mode (SPEC v2.1 §14) generic per-user collection row. One
     flexible store backs the PA REST collections (visitors #105, followups #108,

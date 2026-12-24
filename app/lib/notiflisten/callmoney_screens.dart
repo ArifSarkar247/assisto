@@ -461,6 +461,10 @@ class MoneyNotifReviewScreen extends StatefulWidget {
 class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
   List<_Row>? _rows;
   bool _on = true;
+  // rel-17-18: Android "Notification access" was turned off (or never
+  // given) while the switch is on -> nothing can arrive; say THAT, not
+  // "nothing waiting"
+  bool _accessOff = false;
   final _busy = <int>{};
 
   @override
@@ -480,6 +484,11 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
   Future<void> _load() async {
     final app = context.read<AppState>();
     final s = await NotifListenService.load();
+    var accessOff = false;
+    try {
+      final st = await NotifListenService.bridge.status();
+      accessOff = st.available && !st.granted;
+    } catch (_) {} // best-effort: an unknown status keeps the usual text
     final rows = <_Row>[];
     final drop = <int>[];
     for (final q in await NotifListenService.takeQueue(api: app.api)) {
@@ -506,6 +515,7 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
     setState(() {
       _rows = rows;
       _on = s.money;
+      _accessOff = accessOff;
     });
   }
 
@@ -514,6 +524,9 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
     final app = context.read<AppState>();
     final kind = r.kind;
     if (kind == null) return;
+    // rel-17-18: a second tap before the frame that disables the button
+    // (fast double tap) must not write the same payment twice
+    if (_busy.contains(r.q.id)) return;
     setState(() => _busy.add(r.q.id));
     try {
       final ok = await NotifListenService.saveConfirmed(app, t, r.toSave, kind, queueId: r.q.id);
@@ -561,9 +574,11 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
                 if (rows.isEmpty) ...[
                   _InfoCard(
                       icon: Icons.account_balance_wallet_rounded,
-                      text: _on ? t.clnReviewEmpty : t.clnReviewOff),
+                      text: !_on
+                          ? t.clnReviewOff
+                          : (_accessOff ? t.clnAccessOff : t.clnReviewEmpty)),
                   const SizedBox(height: Gap.md),
-                  Text(t.clnReviewHowTo),
+                  Text(_on && _accessOff ? t.clnAccessOffHelp : t.clnReviewHowTo),
                   const SizedBox(height: Gap.lg),
                   FilledButton.icon(
                     key: const ValueKey('cmn_review_settings'),
@@ -712,6 +727,7 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
   List<CallNoteDraft>? _drafts;
   final _saved = <CallNoteDraft>{};
   final _skipped = <CallNoteDraft>{};
+  final _saving = <CallNoteDraft>{}; // rel-17-18: Confirm in flight
   bool _thinking = false;
   String? _aiNote; // honest line when the phone's rules were used
 
@@ -782,6 +798,9 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
   Future<void> _confirm(CallNoteDraft d) async {
     final t = AppLocalizations.of(context);
     final app = context.read<AppState>();
+    // rel-17-18: a double tap on Confirm wrote two reminders / two dues
+    if (_saved.contains(d) || _saving.contains(d)) return;
+    setState(() => _saving.add(d));
     try {
       final w = widget.writer;
       if (w != null) {
@@ -802,6 +821,8 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(t.clnSaved)));
     } catch (e) {
       if (mounted) showActionFailed(context, 'callmoney.callnote', e);
+    } finally {
+      if (mounted) setState(() => _saving.remove(d));
     }
   }
 
@@ -1018,7 +1039,7 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
                 child: FilledButton(
                   key: ValueKey('cmn_draft_ok_$i'),
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  onPressed: d.complete ? () => _confirm(d) : null,
+                  onPressed: d.complete && !_saving.contains(d) ? () => _confirm(d) : null,
                   child: Text(t.clnConfirm),
                 ),
               ),

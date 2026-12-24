@@ -234,12 +234,35 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> createItem(String path, Map<String, dynamic> body) async {
+    // rel-17-18: read before the first await (createItemOnce sets it just
+    // before calling here), so only THIS request carries the key
+    final idem = _idemNext;
+    _idemNext = null;
     final r = await _c.post(AppConfig.api(_withSlash(path)),
-        headers: _headers(), body: jsonEncode(body));
+        headers: {..._headers(), if (idem != null) 'Idempotency-Key': idem},
+        body: jsonEncode(body));
     if (r.statusCode >= 200 && r.statusCode < 300) {
       return jsonDecode(r.body) as Map<String, dynamic>;
     }
     _fail(r);
+  }
+
+  String? _idemNext;
+
+  /// rel-17-18: [createItem] with an Idempotency-Key. A create whose answer
+  /// was lost (a 2G timeout after the server saved it) is sent again with
+  /// the SAME [key] by the offline queue / a second tap, and the server then
+  /// returns the row it already made instead of saving a second one. Fakes
+  /// that override [createItem] keep working (the key rides on a field, not
+  /// on the signature).
+  Future<Map<String, dynamic>> createItemOnce(
+      String path, Map<String, dynamic> body, String key) {
+    _idemNext = key;
+    try {
+      return createItem(path, body);
+    } finally {
+      _idemNext = null; // a fake that never read it must not leak it on
+    }
   }
 
   Future<void> updateItem(String path, int id, Map<String, dynamic> body) async {

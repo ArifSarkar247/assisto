@@ -375,6 +375,34 @@ void registerPsSecretaryProofFlows() {
         f.tester.platformDispatcher.clearTextScaleFactorTestValue();
       }
     });
+    await f.step('rel-17-18: one odd stored row (year 9999, a lone circle id) never hides the day', () async {
+      final odd = await f.net(() => api.createItem('pa_schedule', {
+            'title': 'Typo year $_tag', 'kind': 'meeting', 'start': '9999-12-31T23:30:00',
+            'duration_min': 120, 'circle_ids': 9, 'status': 'confirmed'}));
+      try {
+        final b = await f.net(() => api.getJson(_today())); // was HTTP 500 for the whole day
+        if (sameDay && !'${b['sections']}'.contains(title)) throw TestFailure('the day is gone: $b');
+        await f.backToHome();
+        await _openBrief(f);
+        if (find.text(_bn.psecLoadFailed).evaluate().isNotEmpty) throw TestFailure('the brief failed');
+        if (sameDay) await f.waitFor(_sees(title), seconds: 15, what: 'the reminder next to the odd row');
+      } finally {
+        await f.net(() => api.deleteItem('pa_schedule', odd['id'] as int));
+      }
+    });
+    await f.step('rel-17-18: an Add whose answer was lost, sent again with its key -> ONE meeting', () async {
+      final key = 'e2e-lost-answer-$_tag';
+      final body = {'title': 'Lost answer $_tag', 'kind': 'meeting',
+          'start': DateTime.now().add(const Duration(days: 1)).toIso8601String().substring(0, 16),
+          'duration_min': 30, 'status': 'confirmed'};
+      final a = await f.net(() => api.createItemOnce('pa_schedule', body, key));
+      final b = await f.net(() => api.createItemOnce('pa_schedule', body, key));
+      if (a['id'] != b['id']) throw TestFailure('two rows: ${a['id']} / ${b['id']}');
+      final rows = await f.net(() => api.listItems('pa_schedule'));
+      final n = rows.where((r) => '${r['title']}' == 'Lost answer $_tag').length;
+      if (n != 1) throw TestFailure('$n meetings on the server for one Add');
+      await f.net(() => api.deleteItem('pa_schedule', a['id'] as int));
+    });
     await f.step('back to English', () => _english(f));
-  }, timeout: const Duration(minutes: 6));
+  }, timeout: const Duration(minutes: 7));
 }
