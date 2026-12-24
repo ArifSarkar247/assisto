@@ -1,0 +1,986 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 3,
+ "id": "qur-q2-u03",
+ "version": 1,
+ "title": {
+  "bn": "জযম (সুকুন)",
+  "en": "Sukun"
+ },
+ "can_do": {
+  "bn": "জযমওয়ালা হরফ আগের হরফের সাথে মিলিয়ে পড়তে পারি।",
+  "en": "I can close a syllable with a sukun letter."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u03-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "জযম ( ـْ ) — যবরের পরে",
+    "en": "Sukun after fatha"
+   },
+   "intro": {
+    "bn": "হরফের উপরে ছোট গোল চিহ্ন = জযম। ঐ হরফে স্বর নেই — আগের হরফের সাথে মিলে থেমে যায়: أَبْ = \"আব্\"।",
+    "en": "A small circle above = sukun. The letter has no vowel; it closes the syllable before it: أَبْ = \"ab\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u03-sk-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَبْ",
+     "pron_bn": "আব্",
+     "bn": "আব্ — জযম",
+     "en": "ab — sukun",
+     "say": "أَبْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "কলকলা হরফ: জযম থাকলে আওয়াজ একটু ধাক্কা দিয়ে ছাড়ুন।",
+      "en": "Qalqalah letter: with a sukun, release it with a slight bounce."
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَتْ",
+     "pron_bn": "আত্",
+     "bn": "আত্ — জযম",
+     "en": "at — sukun",
+     "say": "أَتْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَجْ",
+     "pron_bn": "আজ্",
+     "bn": "আজ্ — জযম",
+     "en": "aj — sukun",
+     "say": "أَجْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "কলকলা হরফ: জযম থাকলে আওয়াজ একটু ধাক্কা দিয়ে ছাড়ুন।",
+      "en": "Qalqalah letter: with a sukun, release it with a slight bounce."
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَدْ",
+     "pron_bn": "আদ্",
+     "bn": "আদ্ — জযম",
+     "en": "ad — sukun",
+     "say": "أَدْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "কলকলা হরফ: জযম থাকলে আওয়াজ একটু ধাক্কা দিয়ে ছাড়ুন।",
+      "en": "Qalqalah letter: with a sukun, release it with a slight bounce."
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَرْ",
+     "pron_bn": "আর্",
+     "bn": "আর্ — জযম",
+     "en": "ar — sukun",
+     "say": "أَرْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَسْ",
+     "pron_bn": "আস্",
+     "bn": "আস্ — জযম",
+     "en": "as — sukun",
+     "say": "أَسْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَشْ",
+     "pron_bn": "আশ্",
+     "bn": "আশ্ — জযম",
+     "en": "ash — sukun",
+     "say": "أَشْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَفْ",
+     "pron_bn": "আফ্",
+     "bn": "আফ্ — জযম",
+     "en": "af — sukun",
+     "say": "أَفْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَقْ",
+     "pron_bn": "আক্ব্",
+     "bn": "আক্ব্ — জযম",
+     "en": "aq — sukun",
+     "say": "أَقْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "note": {
+      "bn": "কলকলা হরফ: জযম থাকলে আওয়াজ একটু ধাক্কা দিয়ে ছাড়ুন।",
+      "en": "Qalqalah letter: with a sukun, release it with a slight bounce."
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَكْ",
+     "pron_bn": "আক্",
+     "bn": "আক্ — জযম",
+     "en": "ak — sukun",
+     "say": "أَكْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَلْ",
+     "pron_bn": "আল্",
+     "bn": "আল্ — জযম",
+     "en": "al — sukun",
+     "say": "أَلْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَمْ",
+     "pron_bn": "আম্",
+     "bn": "আম্ — জযম",
+     "en": "am — sukun",
+     "say": "أَمْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَنْ",
+     "pron_bn": "আন্",
+     "bn": "আন্ — জযম",
+     "en": "an — sukun",
+     "say": "أَنْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَهْ",
+     "pron_bn": "আহ্",
+     "bn": "আহ্ — জযম",
+     "en": "ah — sukun",
+     "say": "أَهْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u03-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "জযম — যের ও পেশের পরে",
+    "en": "Sukun after kasra and damma"
+   },
+   "intro": {
+    "bn": "যের বা পেশের পরেও জযম একইভাবে থামায়: إِبْ = \"ইব্\", أُبْ = \"উব্\"।",
+    "en": "After a kasra or damma a sukun closes the syllable the same way: إِبْ = \"ib\", أُبْ = \"ub\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u03-sk2-ba-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِبْ",
+     "pron_bn": "ইব্",
+     "bn": "ইব্ — জযম",
+     "en": "ib — sukun",
+     "say": "إِبْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-ba-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُبْ",
+     "pron_bn": "উব্",
+     "bn": "উব্ — জযম",
+     "en": "ub — sukun",
+     "say": "أُبْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-mim-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِمْ",
+     "pron_bn": "ইম্",
+     "bn": "ইম্ — জযম",
+     "en": "im — sukun",
+     "say": "إِمْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-mim-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُمْ",
+     "pron_bn": "উম্",
+     "bn": "উম্ — জযম",
+     "en": "um — sukun",
+     "say": "أُمْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-nun-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِنْ",
+     "pron_bn": "ইন্",
+     "bn": "ইন্ — জযম",
+     "en": "in — sukun",
+     "say": "إِنْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-nun-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُنْ",
+     "pron_bn": "উন্",
+     "bn": "উন্ — জযম",
+     "en": "un — sukun",
+     "say": "أُنْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-lam-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِلْ",
+     "pron_bn": "ইল্",
+     "bn": "ইল্ — জযম",
+     "en": "il — sukun",
+     "say": "إِلْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sk2-lam-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُلْ",
+     "pron_bn": "উল্",
+     "bn": "উল্ — জযম",
+     "en": "ul — sukun",
+     "say": "أُلْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u03-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "জযম — কুরআনের শব্দে",
+    "en": "Sukun in Quran words"
+   },
+   "explain": {
+    "bn": "জযম মানে থেমে যাওয়া: জযমওয়ালা হরফ আগের হরফের স্বরের সাথে মিলে এক অক্ষর হয়। ق ط ب ج د-এ জযম থাকলে হালকা ধাক্কা (কলকলা)। নিচের শব্দগুলো কুরআনের — আগে হিজ্জে, তারপর একটানা পড়ুন।",
+    "en": "Sukun means a stop: the letter joins the vowel before it into one syllable. On ق ط ب ج د a sukun gives a slight bounce (qalqalah). The words below are from the Quran — spell, then read in one go."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u03-w1",
+     "type": "word",
+     "pos": "q",
+     "target": "نَعْبُدُ",
+     "pron_bn": "না‘বুদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 5,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "نَعْبُدُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w2",
+     "type": "word",
+     "pos": "q",
+     "target": "لَمْ",
+     "pron_bn": "লাম্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 3,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "لَمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w3",
+     "type": "word",
+     "pos": "q",
+     "target": "يَلِدْ",
+     "pron_bn": "ইয়ালিদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 3,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "يَلِدْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَلَمْ",
+     "pron_bn": "ওয়ালাম্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 3,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "وَلَمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w5",
+     "type": "word",
+     "pos": "q",
+     "target": "يُولَدْ",
+     "pron_bn": "ইয়ূ-লাদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 3,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "يُولَدْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w6",
+     "type": "word",
+     "pos": "q",
+     "target": "عَنْهُ",
+     "pron_bn": "‘আন্‌হ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "عَنْهُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w7",
+     "type": "word",
+     "pos": "q",
+     "target": "نَصْرُ",
+     "pron_bn": "নাছ্‌র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 110,
+      "a": 1,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "نَصْرُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u03-w8",
+     "type": "word",
+     "pos": "q",
+     "target": "بِحَمْدِ",
+     "pron_bn": "বিহাম্‌দ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "بِحَمْدِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u03-w-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? نَعْبُدُ",
+      "en": "How is it read? نَعْبُدُ"
+     },
+     "options": [
+      "না‘বুদ্‌",
+      "লাম্‌",
+      "ইয়ালিদ্‌",
+      "ওয়ালাম্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "نَعْبُدُ = না‘বুদ্‌",
+      "en": "نَعْبُدُ = না‘বুদ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u03-w-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? لَمْ",
+      "en": "How is it read? لَمْ"
+     },
+     "options": [
+      "না‘বুদ্‌",
+      "লাম্‌",
+      "ইয়ালিদ্‌",
+      "ওয়ালাম্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "لَمْ = লাম্‌",
+      "en": "لَمْ = লাম্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u03-w-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? يَلِدْ",
+      "en": "How is it read? يَلِدْ"
+     },
+     "options": [
+      "না‘বুদ্‌",
+      "লাম্‌",
+      "ইয়ালিদ্‌",
+      "ওয়ালাম্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "يَلِدْ = ইয়ালিদ্‌",
+      "en": "يَلِدْ = ইয়ালিদ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u03-w-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? وَلَمْ",
+      "en": "How is it read? وَلَمْ"
+     },
+     "options": [
+      "না‘বুদ্‌",
+      "লাম্‌",
+      "ইয়ালিদ্‌",
+      "ওয়ালাম্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "وَلَمْ = ওয়ালাম্‌",
+      "en": "وَلَمْ = ওয়ালাম্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u03-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: জযম",
+    "en": "Speaking: sukun"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই জযমের অনুশীলনগুলো পড়ুন।",
+    "en": "Hold the mic and read these sukun drills."
+   },
+   "checks": [
+    {
+     "any": [
+      "أَلْ"
+     ],
+     "bn": "আল্ বলেছেন",
+     "en": "You said أَلْ"
+    },
+    {
+     "any": [
+      "أَمْ"
+     ],
+     "bn": "আম্ বলেছেন",
+     "en": "You said أَمْ"
+    },
+    {
+     "any": [
+      "أَنْ"
+     ],
+     "bn": "আন্ বলেছেন",
+     "en": "You said أَنْ"
+    }
+   ],
+   "model": {
+    "target": "أَلْ أَمْ أَنْ",
+    "bn": "আল্ - আম্ - আন্",
+    "en": "al - am - an"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u03-sp1",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَلْ",
+     "pron_bn": "আল্",
+     "bn": "আল্ — জযম",
+     "en": "al — sukun",
+     "say": "أَلْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sp2",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَمْ",
+     "pron_bn": "আম্",
+     "bn": "আম্ — জযম",
+     "en": "am — sukun",
+     "say": "أَمْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u03-sp3",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَنْ",
+     "pron_bn": "আন্",
+     "bn": "আন্ — জযম",
+     "en": "an — sukun",
+     "say": "أَنْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u03-t01",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَبْ",
+     "en": "How is it read? أَبْ"
+    },
+    "options": [
+     "আব্",
+     "আত্",
+     "আজ্",
+     "আদ্"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "أَبْ = আব্",
+     "en": "أَبْ = আব্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t02",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَرْ",
+     "en": "How is it read? أَرْ"
+    },
+    "options": [
+     "আক্ব্",
+     "আর্",
+     "আক্",
+     "আল্"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "أَرْ = আর্",
+     "en": "أَرْ = আর্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t03",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَقْ",
+     "en": "How is it read? أَقْ"
+    },
+    "options": [
+     "উব্",
+     "ইম্",
+     "আক্ব্",
+     "উম্"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "أَقْ = আক্ব্",
+     "en": "أَقْ = আক্ব্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t04",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَنْ",
+     "en": "How is it read? أَنْ"
+    },
+    "options": [
+     "আব্",
+     "আত্",
+     "আজ্",
+     "আন্"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "أَنْ = আন্",
+     "en": "أَنْ = আন্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t05",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? إِمْ",
+     "en": "How is it read? إِمْ"
+    },
+    "options": [
+     "ইম্",
+     "আফ্",
+     "আক্ব্",
+     "আক্"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "إِمْ = ইম্",
+     "en": "إِمْ = ইম্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t06",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? إِلْ",
+     "en": "How is it read? إِلْ"
+    },
+    "options": [
+     "ইব্",
+     "ইল্",
+     "উব্",
+     "ইম্"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "إِلْ = ইল্",
+     "en": "إِلْ = ইল্"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? نَعْبُدُ",
+     "en": "How is it read? نَعْبُدُ"
+    },
+    "options": [
+     "লাম্‌",
+     "না‘বুদ্‌",
+     "ইয়ালিদ্‌",
+     "ওয়ালাম্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "نَعْبُدُ = না‘বুদ্‌",
+     "en": "نَعْبُدُ = না‘বুদ্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? لَمْ",
+     "en": "How is it read? لَمْ"
+    },
+    "options": [
+     "না‘বুদ্‌",
+     "ইয়ালিদ্‌",
+     "লাম্‌",
+     "ওয়ালাম্‌"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "لَمْ = লাম্‌",
+     "en": "لَمْ = লাম্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u03-t09",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "জযম দেখতে কেমন?",
+     "en": "What does a sukun look like?"
+    },
+    "options": [
+     "ছোট গোল চিহ্ন / a small circle",
+     "ছোট বাঁকা দাগ / a slanted stroke",
+     "ছোট w / a small w"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "জযম = উপরে ছোট গোল চিহ্ন।",
+     "en": "Sukun = a small circle above."
+    }
+   },
+   {
+    "id": "qur-q2-u03-t10",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন হরফে জযম থাকলে কলকলা হয়?",
+     "en": "Which letter bounces (qalqalah) with a sukun?"
+    },
+    "options": [
+     "م",
+     "د",
+     "س"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ق ط ب ج د — কলকলার হরফ।",
+     "en": "ق ط ب ج د are the qalqalah letters."
+    }
+   },
+   {
+    "id": "qur-q2-u03-t11",
+    "type": "tf",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "জযমওয়ালা হরফে নিজের কোনো স্বর থাকে না।",
+     "en": "A letter with sukun has no vowel of its own."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "ঠিক — আগের হরফের সাথে মিলে থামে।",
+     "en": "Right — it closes the syllable before it."
+    }
+   },
+   {
+    "id": "qur-q2-u03-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "সাজান: আব্, ইব্, উব্",
+     "en": "Order: ab, ib, ub"
+    },
+    "answer": [
+     "أَبْ",
+     "إِبْ",
+     "أُبْ"
+    ],
+    "explain": {
+     "bn": "أَبْ আব্, إِبْ ইব্, أُبْ উব্",
+     "en": "أَبْ ab, إِبْ ib, أُبْ ub"
+    }
+   }
+  ]
+ }
+}

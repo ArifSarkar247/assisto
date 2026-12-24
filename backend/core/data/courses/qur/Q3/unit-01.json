@@ -1,0 +1,1360 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q3",
+ "unit": 1,
+ "id": "qur-q3-u01",
+ "version": 1,
+ "title": {
+  "bn": "নূন সাকিন ও তানবীন",
+  "en": "Nun sakinah and tanween"
+ },
+ "can_do": {
+  "bn": "নূন সাকিন ও তানবীনের চার নিয়ম ঠিকভাবে পড়তে পারি।",
+  "en": "I can apply the four rules of nun sakinah and tanween."
+ },
+ "lessons": [
+  {
+   "id": "qur-q3-u01-l01",
+   "kind": "grammar",
+   "title": {
+    "bn": "ইযহার",
+    "en": "Izhar"
+   },
+   "explain": {
+    "bn": "জযমওয়ালা ن বা তানবীনের পরে গলার ছয় হরফ (ء ه ع ح غ خ) এলে ن পরিষ্কার পড়ুন — গুন্নাহ ছাড়া, আটকে না রেখে। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "When a ن with sukun or a tanween is followed by one of the six throat letters (ء ه ع ح غ خ), read the ن clearly — no ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-izhar1",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّنْ خَوْفٍۭ",
+     "pron_bn": "মিন্‌ খাও-ফ্‌",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 106,
+      "a": 4,
+      "w": [
+       5,
+       6
+      ]
+     },
+     "say": "مِّنْ خَوْفٍۭ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 4
+     },
+     "rule": "izhar"
+    },
+    {
+     "id": "qur-q3-u01-izhar2",
+     "type": "word",
+     "pos": "q",
+     "target": "وَٱنْحَرْ",
+     "pron_bn": "ওয়ান্‌হার্‌",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 108,
+      "a": 2,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "وَٱنْحَرْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 108,
+      "a": 2
+     },
+     "rule": "izhar"
+    },
+    {
+     "id": "qur-q3-u01-izhar3",
+     "type": "word",
+     "pos": "q",
+     "target": "أَغْنَىٰ عَنْهُ",
+     "pron_bn": "আগ্‌না- ‘আন্‌হ্‌",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "أَغْنَىٰ عَنْهُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "izhar"
+    },
+    {
+     "id": "qur-q3-u01-izhar4",
+     "type": "word",
+     "pos": "q",
+     "target": "عَنْهُ مَالُهُۥ",
+     "pron_bn": "‘আন্‌হু মা-লুহ্‌",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "عَنْهُ مَالُهُۥ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "izhar"
+    },
+    {
+     "id": "qur-q3-u01-izhar5",
+     "type": "word",
+     "pos": "q",
+     "target": "كُفُوًا أَحَدٌۢ",
+     "pron_bn": "কুফুওয়ান্‌ আহাদ্‌",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 112,
+      "a": 4,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "كُفُوًا أَحَدٌۢ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 4
+     },
+     "rule": "izhar"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u01-izhar-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مِّنْ خَوْفٍۭ",
+      "en": "Which tajweed rule is here? مِّنْ خَوْفٍۭ"
+     },
+     "options": [
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "مِّنْ خَوْفٍۭ: ইযহার — নূন সাকিন/তানবীন পরিষ্কার।",
+      "en": "مِّنْ خَوْفٍۭ: Izhar — clear nun sakinah/tanween."
+     }
+    },
+    {
+     "id": "qur-q3-u01-izhar-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱنْحَرْ",
+      "en": "Which tajweed rule is here? وَٱنْحَرْ"
+     },
+     "options": [
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "وَٱنْحَرْ: ইযহার — নূন সাকিন/তানবীন পরিষ্কার।",
+      "en": "وَٱنْحَرْ: Izhar — clear nun sakinah/tanween."
+     }
+    },
+    {
+     "id": "qur-q3-u01-izhar-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? أَغْنَىٰ عَنْهُ",
+      "en": "How is it read? أَغْنَىٰ عَنْهُ"
+     },
+     "options": [
+      "আগ্‌না- ‘আন্‌হ্‌",
+      "মিন্‌ খাও-ফ্‌",
+      "ওয়ান্‌হার্‌",
+      "‘আন্‌হু মা-লুহ্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "أَغْنَىٰ عَنْهُ = আগ্‌না- ‘আন্‌হ্‌",
+      "en": "أَغْنَىٰ عَنْهُ = আগ্‌না- ‘আন্‌হ্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u01-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "ইদগাম গুন্নাহসহ",
+    "en": "Idgham with ghunnah"
+   },
+   "explain": {
+    "bn": "পরের শব্দে ي ن م و এলে ن পরের হরফে মিশে যায় আর নাকে দুই মাত্রা গুন্নাহ হয়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Before ي ن م و in the next word the ن merges into that letter with a two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-idghamghunnah1",
+     "type": "word",
+     "pos": "q",
+     "target": "حَبْلٌ مِّن",
+     "pron_bn": "হাব্‌লুঁম্‌ মিন্‌",
+     "bn": "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে",
+     "en": "Idgham with ghunnah — before ي ن م و",
+     "quran": {
+      "s": 111,
+      "a": 5,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "حَبْلٌ مِّن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 5
+     },
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah2",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّن مَّسَدٍۭ",
+     "pron_bn": "মিঁম্‌ মাসাদ্‌",
+     "bn": "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে",
+     "en": "Idgham with ghunnah — before ي ن م و",
+     "quran": {
+      "s": 111,
+      "a": 5,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "مِّن مَّسَدٍۭ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 5
+     },
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah3",
+     "type": "word",
+     "pos": "q",
+     "target": "عَابِدٌ مَّا",
+     "pron_bn": "‘আ-বিদুঁম্‌ মা-",
+     "bn": "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে",
+     "en": "Idgham with ghunnah — before ي ن م و",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "عَابِدٌ مَّا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah4",
+     "type": "word",
+     "pos": "q",
+     "target": "بِحِجَارَةٍ مِّن",
+     "pron_bn": "বিহিজা-রাতিঁম্‌ মিন্‌",
+     "bn": "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে",
+     "en": "Idgham with ghunnah — before ي ن م و",
+     "quran": {
+      "s": 105,
+      "a": 4,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "بِحِجَارَةٍ مِّن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 4
+     },
+     "rule": "idgham_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah5",
+     "type": "word",
+     "pos": "q",
+     "target": "كَعَصْفٍ مَّأْكُولٍۭ",
+     "pron_bn": "কা‘আছ্‌ফিঁম্‌ মা’কূ--ল্‌",
+     "bn": "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে",
+     "en": "Idgham with ghunnah — before ي ن م و",
+     "quran": {
+      "s": 105,
+      "a": 5,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "كَعَصْفٍ مَّأْكُولٍۭ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 5
+     },
+     "rule": "idgham_ghunnah"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u01-idghamghunnah-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? حَبْلٌ مِّن",
+      "en": "Which tajweed rule is here? حَبْلٌ مِّن"
+     },
+     "options": [
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "حَبْلٌ مِّن: ইদগাম গুন্নাহসহ — ي ن م و-এর আগে।",
+      "en": "حَبْلٌ مِّن: Idgham with ghunnah — before ي ن م و."
+     }
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مِّن مَّسَدٍۭ",
+      "en": "Which tajweed rule is here? مِّن مَّسَدٍۭ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "مِّن مَّسَدٍۭ: ইদগাম গুন্নাহসহ — ي ن م و-এর আগে।",
+      "en": "مِّن مَّسَدٍۭ: Idgham with ghunnah — before ي ن م و."
+     }
+    },
+    {
+     "id": "qur-q3-u01-idghamghunnah-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? عَابِدٌ مَّا",
+      "en": "How is it read? عَابِدٌ مَّا"
+     },
+     "options": [
+      "বিহিজা-রাতিঁম্‌ মিন্‌",
+      "‘আ-বিদুঁম্‌ মা-",
+      "কা‘আছ্‌ফিঁম্‌ মা’কূ--ল্‌",
+      "মিন্‌ খাও-ফ্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "عَابِدٌ مَّا = ‘আ-বিদুঁম্‌ মা-",
+      "en": "عَابِدٌ مَّا = ‘আ-বিদুঁম্‌ মা-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u01-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "ইদগাম গুন্নাহ ছাড়া",
+    "en": "Idgham without ghunnah"
+   },
+   "explain": {
+    "bn": "পরের শব্দে ل বা ر এলে ن পুরো মিশে যায়, কোনো গুন্নাহ নেই: لّ / رّ দুবার। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Before ل or ر in the next word the ن merges completely with no ghunnah: the ل / ر is doubled. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-idghamnoghunnah1",
+     "type": "word",
+     "pos": "q",
+     "target": "يَكُن لَّهُۥ",
+     "pron_bn": "ইয়াকুল্‌ লাহ্‌",
+     "bn": "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে",
+     "en": "Idgham without ghunnah — before ل ر",
+     "quran": {
+      "s": 112,
+      "a": 4,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "يَكُن لَّهُۥ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 4
+     },
+     "rule": "idgham_no_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah2",
+     "type": "word",
+     "pos": "q",
+     "target": "أَن لَّن",
+     "pron_bn": "আল্‌ লান্‌",
+     "bn": "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে",
+     "en": "Idgham without ghunnah — before ل ر",
+     "quran": {
+      "s": 84,
+      "a": 14,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "أَن لَّن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 84,
+      "a": 14
+     },
+     "rule": "idgham_no_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah3",
+     "type": "word",
+     "pos": "q",
+     "target": "أَن لَّمْ",
+     "pron_bn": "আল্‌ লাম্‌",
+     "bn": "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে",
+     "en": "Idgham without ghunnah — before ل ر",
+     "quran": {
+      "s": 90,
+      "a": 7,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "أَن لَّمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 90,
+      "a": 7
+     },
+     "rule": "idgham_no_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah4",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّن رَّبِّكَ",
+     "pron_bn": "মির্‌ রব্বিক্‌",
+     "bn": "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে",
+     "en": "Idgham without ghunnah — before ل ر",
+     "quran": {
+      "s": 78,
+      "a": 36,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "مِّن رَّبِّكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 78,
+      "a": 36
+     },
+     "rule": "idgham_no_ghunnah"
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah5",
+     "type": "word",
+     "pos": "q",
+     "target": "خَيْرٌ لَّكَ",
+     "pron_bn": "খাইরুল্‌ লাক্‌",
+     "bn": "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে",
+     "en": "Idgham without ghunnah — before ل ر",
+     "quran": {
+      "s": 93,
+      "a": 4,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "خَيْرٌ لَّكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 93,
+      "a": 4
+     },
+     "rule": "idgham_no_ghunnah"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u01-idghamnoghunnah-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? يَكُن لَّهُۥ",
+      "en": "Which tajweed rule is here? يَكُن لَّهُۥ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "يَكُن لَّهُۥ: ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে।",
+      "en": "يَكُن لَّهُۥ: Idgham without ghunnah — before ل ر."
+     }
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? أَن لَّن",
+      "en": "Which tajweed rule is here? أَن لَّن"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "أَن لَّن: ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে।",
+      "en": "أَن لَّن: Idgham without ghunnah — before ل ر."
+     }
+    },
+    {
+     "id": "qur-q3-u01-idghamnoghunnah-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? أَن لَّمْ",
+      "en": "How is it read? أَن لَّمْ"
+     },
+     "options": [
+      "মিন্‌ খাও-ফ্‌",
+      "ওয়ান্‌হার্‌",
+      "আল্‌ লাম্‌",
+      "আগ্‌না- ‘আন্‌হ্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "أَن لَّمْ = আল্‌ লাম্‌",
+      "en": "أَن لَّمْ = আল্‌ লাম্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u01-l04",
+   "kind": "grammar",
+   "title": {
+    "bn": "ইকলাব",
+    "en": "Iqlab"
+   },
+   "explain": {
+    "bn": "ن সাকিন বা তানবীনের পরে ب এলে ن-কে \"ম\" পড়ুন, ঠোঁট আলতো বন্ধ রেখে দুই মাত্রা গুন্নাহ। কুরআনে ছোট م চিহ্ন দেখা যায়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Before ب the ن is read as \"m\" with lightly closed lips and a two-count ghunnah. The Quran shows a small م sign. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-iqlab1",
+     "type": "word",
+     "pos": "q",
+     "target": "ذَنۢبٍ",
+     "pron_bn": "যাঁম্‌ব্‌",
+     "bn": "ইকলাব — ب-এর আগে নূন হয় মীম",
+     "en": "Iqlab — before ب the nun becomes mim",
+     "quran": {
+      "s": 81,
+      "a": 9,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ذَنۢبٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 81,
+      "a": 9
+     },
+     "rule": "iqlab"
+    },
+    {
+     "id": "qur-q3-u01-iqlab2",
+     "type": "word",
+     "pos": "q",
+     "target": "مِنۢ بَيْنِ",
+     "pron_bn": "মিঁম্‌ বাই-ন্‌",
+     "bn": "ইকলাব — ب-এর আগে নূন হয় মীম",
+     "en": "Iqlab — before ب the nun becomes mim",
+     "quran": {
+      "s": 86,
+      "a": 7,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "مِنۢ بَيْنِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 86,
+      "a": 7
+     },
+     "rule": "iqlab"
+    },
+    {
+     "id": "qur-q3-u01-iqlab3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱنۢبَعَثَ",
+     "pron_bn": "ইঁম্‌বা‘আছ্‌",
+     "bn": "ইকলাব — ب-এর আগে নূন হয় মীম",
+     "en": "Iqlab — before ب the nun becomes mim",
+     "quran": {
+      "s": 91,
+      "a": 12,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱنۢبَعَثَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 91,
+      "a": 12
+     },
+     "rule": "iqlab"
+    },
+    {
+     "id": "qur-q3-u01-iqlab4",
+     "type": "word",
+     "pos": "q",
+     "target": "مَنۢ بَخِلَ",
+     "pron_bn": "মাঁম্‌ বাখিল্‌",
+     "bn": "ইকলাব — ب-এর আগে নূন হয় মীম",
+     "en": "Iqlab — before ب the nun becomes mim",
+     "quran": {
+      "s": 92,
+      "a": 8,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "مَنۢ بَخِلَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 92,
+      "a": 8
+     },
+     "rule": "iqlab"
+    },
+    {
+     "id": "qur-q3-u01-iqlab5",
+     "type": "word",
+     "pos": "q",
+     "target": "مِنۢ بَعْدِ",
+     "pron_bn": "মিঁম্‌ বা‘দ্‌",
+     "bn": "ইকলাব — ب-এর আগে নূন হয় মীম",
+     "en": "Iqlab — before ب the nun becomes mim",
+     "quran": {
+      "s": 98,
+      "a": 4,
+      "w": [
+       6,
+       7
+      ]
+     },
+     "say": "مِنۢ بَعْدِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 98,
+      "a": 4
+     },
+     "rule": "iqlab"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u01-iqlab-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ذَنۢبٍ",
+      "en": "Which tajweed rule is here? ذَنۢبٍ"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ذَنۢبٍ: ইকলাব — ب-এর আগে নূন হয় মীম।",
+      "en": "ذَنۢبٍ: Iqlab — before ب the nun becomes mim."
+     }
+    },
+    {
+     "id": "qur-q3-u01-iqlab-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مِنۢ بَيْنِ",
+      "en": "Which tajweed rule is here? مِنۢ بَيْنِ"
+     },
+     "options": [
+      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "مِنۢ بَيْنِ: ইকলাব — ب-এর আগে নূন হয় মীম।",
+      "en": "مِنۢ بَيْنِ: Iqlab — before ب the nun becomes mim."
+     }
+    },
+    {
+     "id": "qur-q3-u01-iqlab-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱنۢبَعَثَ",
+      "en": "How is it read? ٱنۢبَعَثَ"
+     },
+     "options": [
+      "আগ্‌না- ‘আন্‌হ্‌",
+      "‘আন্‌হু মা-লুহ্‌",
+      "কুফুওয়ান্‌ আহাদ্‌",
+      "ইঁম্‌বা‘আছ্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ٱنۢبَعَثَ = ইঁম্‌বা‘আছ্‌",
+      "en": "ٱنۢبَعَثَ = ইঁম্‌বা‘আছ্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u01-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ইখফা",
+    "en": "Ikhfa"
+   },
+   "explain": {
+    "bn": "বাকি ১৫ হরফের আগে ن নাকে লুকিয়ে পড়ুন — জিহ্বা পরের হরফের জায়গার দিকে, দুই মাত্রা গুন্নাহ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Before the other 15 letters the ن is hidden in the nose — tongue moving to the next letter's place, two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-ikhfa1",
+     "type": "word",
+     "pos": "q",
+     "target": "أَنتُمْ",
+     "pron_bn": "আংতুম্‌",
+     "bn": "ইখফা — নূন নাকে লুকিয়ে",
+     "en": "Ikhfa — the nun hidden in the nose",
+     "quran": {
+      "s": 109,
+      "a": 3,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "أَنتُمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 3
+     },
+     "rule": "ikhfa"
+    },
+    {
+     "id": "qur-q3-u01-ikhfa2",
+     "type": "word",
+     "pos": "q",
+     "target": "مِن شَرِّ",
+     "pron_bn": "মিং শার্‌",
+     "bn": "ইখফা — নূন নাকে লুকিয়ে",
+     "en": "Ikhfa — the nun hidden in the nose",
+     "quran": {
+      "s": 113,
+      "a": 2,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "مِن شَرِّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 2
+     },
+     "rule": "ikhfa"
+    },
+    {
+     "id": "qur-q3-u01-ikhfa3",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّن جُوعٍ",
+     "pron_bn": "মিং জূ--‘",
+     "bn": "ইখফা — নূন নাকে লুকিয়ে",
+     "en": "Ikhfa — the nun hidden in the nose",
+     "quran": {
+      "s": 106,
+      "a": 4,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "مِّن جُوعٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 4
+     },
+     "rule": "ikhfa"
+    },
+    {
+     "id": "qur-q3-u01-ikhfa4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَمِن شَرِّ",
+     "pron_bn": "ওয়ামিং শার্‌",
+     "bn": "ইখফা — নূন নাকে লুকিয়ে",
+     "en": "Ikhfa — the nun hidden in the nose",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "وَمِن شَرِّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "rule": "ikhfa"
+    },
+    {
+     "id": "qur-q3-u01-ikhfa5",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّن سِجِّيلٍ",
+     "pron_bn": "মিং সিজ্জী--ল্‌",
+     "bn": "ইখফা — নূন নাকে লুকিয়ে",
+     "en": "Ikhfa — the nun hidden in the nose",
+     "quran": {
+      "s": 105,
+      "a": 4,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "مِّن سِجِّيلٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 4
+     },
+     "rule": "ikhfa"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u01-ikhfa-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? أَنتُمْ",
+      "en": "Which tajweed rule is here? أَنتُمْ"
+     },
+     "options": [
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "أَنتُمْ: ইখফা — নূন নাকে লুকিয়ে।",
+      "en": "أَنتُمْ: Ikhfa — the nun hidden in the nose."
+     }
+    },
+    {
+     "id": "qur-q3-u01-ikhfa-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مِن شَرِّ",
+      "en": "Which tajweed rule is here? مِن شَرِّ"
+     },
+     "options": [
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+      "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "مِن شَرِّ: ইখফা — নূন নাকে লুকিয়ে।",
+      "en": "مِن شَرِّ: Ikhfa — the nun hidden in the nose."
+     }
+    },
+    {
+     "id": "qur-q3-u01-ikhfa-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? مِّن جُوعٍ",
+      "en": "How is it read? مِّن جُوعٍ"
+     },
+     "options": [
+      "মিং জূ--‘",
+      "কুফুওয়ান্‌ আহাদ্‌",
+      "হাব্‌লুঁম্‌ মিন্‌",
+      "মিঁম্‌ মাসাদ্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "مِّن جُوعٍ = মিং জূ--‘",
+      "en": "مِّن جُوعٍ = মিং জূ--‘"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u01-l06",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নিয়ম মেনে পড়া",
+    "en": "Speaking: read with the rules"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই উদাহরণগুলো নিয়ম মেনে পড়ুন।",
+    "en": "Hold the mic and read these examples applying the rules."
+   },
+   "checks": [
+    {
+     "any": [
+      "مِّنْ خَوْفٍۭ"
+     ],
+     "bn": "মিন্‌ খাও-ফ্‌ পড়েছেন",
+     "en": "You read مِّنْ خَوْفٍۭ"
+    },
+    {
+     "any": [
+      "وَٱنْحَرْ"
+     ],
+     "bn": "ওয়ান্‌হার্‌ পড়েছেন",
+     "en": "You read وَٱنْحَرْ"
+    },
+    {
+     "any": [
+      "أَغْنَىٰ عَنْهُ"
+     ],
+     "bn": "আগ্‌না- ‘আন্‌হ্‌ পড়েছেন",
+     "en": "You read أَغْنَىٰ عَنْهُ"
+    },
+    {
+     "any": [
+      "عَنْهُ مَالُهُۥ"
+     ],
+     "bn": "‘আন্‌হু মা-লুহ্‌ পড়েছেন",
+     "en": "You read عَنْهُ مَالُهُۥ"
+    }
+   ],
+   "model": {
+    "target": "مِّنْ خَوْفٍۭ · وَٱنْحَرْ",
+    "bn": "মিন্‌ খাও-ফ্‌ - ওয়ান্‌হার্‌",
+    "en": "Read with the tajweed rules"
+   },
+   "items": [
+    {
+     "id": "qur-q3-u01-sp1",
+     "type": "word",
+     "pos": "q",
+     "target": "غَاسِقٍ إِذَا",
+     "pron_bn": "গা-সিক্বিন্‌ ইযা-",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "غَاسِقٍ إِذَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "rule": "izhar"
+    },
+    {
+     "id": "qur-q3-u01-sp2",
+     "type": "word",
+     "pos": "q",
+     "target": "حَاسِدٍ إِذَا",
+     "pron_bn": "হা-সিদিন্‌ ইযা-",
+     "bn": "ইযহার — নূন সাকিন/তানবীন পরিষ্কার",
+     "en": "Izhar — clear nun sakinah/tanween",
+     "quran": {
+      "s": 113,
+      "a": 5,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "حَاسِدٍ إِذَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 5
+     },
+     "rule": "izhar"
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q3-u01-t01",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? مِّنْ خَوْفٍۭ",
+     "en": "Which tajweed rule is here? مِّنْ خَوْفٍۭ"
+    },
+    "options": [
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "مِّنْ خَوْفٍۭ: ইযহার — নূন সাকিন/তানবীন পরিষ্কার।",
+     "en": "مِّنْ خَوْفٍۭ: Izhar — clear nun sakinah/tanween."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t02",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? حَبْلٌ مِّن",
+     "en": "Which tajweed rule is here? حَبْلٌ مِّن"
+    },
+    "options": [
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+     "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "حَبْلٌ مِّن: ইদগাম গুন্নাহসহ — ي ن م و-এর আগে।",
+     "en": "حَبْلٌ مِّن: Idgham with ghunnah — before ي ن م و."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t03",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? يَكُن لَّهُۥ",
+     "en": "Which tajweed rule is here? يَكُن لَّهُۥ"
+    },
+    "options": [
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "يَكُن لَّهُۥ: ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে।",
+     "en": "يَكُن لَّهُۥ: Idgham without ghunnah — before ل ر."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ذَنۢبٍ",
+     "en": "Which tajweed rule is here? ذَنۢبٍ"
+    },
+    "options": [
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "ذَنۢبٍ: ইকলাব — ب-এর আগে নূন হয় মীম।",
+     "en": "ذَنۢبٍ: Iqlab — before ب the nun becomes mim."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? أَنتُمْ",
+     "en": "Which tajweed rule is here? أَنتُمْ"
+    },
+    "options": [
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "أَنتُمْ: ইখফা — নূন নাকে লুকিয়ে।",
+     "en": "أَنتُمْ: Ikhfa — the nun hidden in the nose."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱنْحَرْ",
+     "en": "Which tajweed rule is here? وَٱنْحَرْ"
+    },
+    "options": [
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+     "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "وَٱنْحَرْ: ইযহার — নূন সাকিন/তানবীন পরিষ্কার।",
+     "en": "وَٱنْحَرْ: Izhar — clear nun sakinah/tanween."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? مِّن مَّسَدٍۭ",
+     "en": "Which tajweed rule is here? مِّن مَّسَدٍۭ"
+    },
+    "options": [
+     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "مِّن مَّسَدٍۭ: ইদগাম গুন্নাহসহ — ي ن م و-এর আগে।",
+     "en": "مِّن مَّسَدٍۭ: Idgham with ghunnah — before ي ن م و."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? أَن لَّن",
+     "en": "Which tajweed rule is here? أَن لَّن"
+    },
+    "options": [
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+     "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "أَن لَّن: ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে।",
+     "en": "أَن لَّن: Idgham without ghunnah — before ل ر."
+    }
+   },
+   {
+    "id": "qur-q3-u01-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? مِنۢ بَيْنِ",
+     "en": "How is it read? مِنۢ بَيْنِ"
+    },
+    "options": [
+     "মিঁম্‌ বাই-ন্‌",
+     "মিন্‌ খাও-ফ্‌",
+     "ওয়ান্‌হার্‌",
+     "আগ্‌না- ‘আন্‌হ্‌"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "مِنۢ بَيْنِ = মিঁম্‌ বাই-ন্‌",
+     "en": "مِنۢ بَيْنِ = মিঁম্‌ বাই-ন্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u01-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? مِن شَرِّ",
+     "en": "How is it read? مِن شَرِّ"
+    },
+    "options": [
+     "‘আ-বিদুঁম্‌ মা-",
+     "মিং শার্‌",
+     "বিহিজা-রাতিঁম্‌ মিন্‌",
+     "কা‘আছ্‌ফিঁম্‌ মা’কূ--ল্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "مِن شَرِّ = মিং শার্‌",
+     "en": "مِن شَرِّ = মিং শার্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u01-t11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "\"ইযহার\" নিয়মটি এই ইউনিটে শেখা হয়েছে।",
+     "en": "\"Izhar\" was taught in this unit."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "ইযহার: জযমওয়ালা ن বা তানবীনের পরে গলার ছয় হরফ (ء ه ع ح غ خ) এলে ن…",
+     "en": "Izhar: When a ن with sukun or a tanween is followed by one of the s…"
+    }
+   },
+   {
+    "id": "qur-q3-u01-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "আয়াতের শব্দগুলো ক্রমে সাজান",
+     "en": "Put the ayah's words in order"
+    },
+    "answer": [
+     "ٱلَّذِىٓ",
+     "أَطْعَمَهُم",
+     "مِّن",
+     "جُوعٍ"
+    ],
+    "explain": {
+     "bn": "ঠিক ক্রম: ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ",
+     "en": "Right order: ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ"
+    }
+   }
+  ]
+ }
+}

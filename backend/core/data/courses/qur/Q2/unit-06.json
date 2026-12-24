@@ -1,0 +1,1234 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 6,
+ "id": "qur-q2-u06",
+ "version": 1,
+ "title": {
+  "bn": "শব্দ ও আলিফ-লাম",
+  "en": "Words and alif-lam"
+ },
+ "can_do": {
+  "bn": "আলিফ-লাম, আল্লাহ শব্দ ও লম্বা কুরআনি শব্দ পড়তে পারি।",
+  "en": "I can read alif-lam, the word Allah and longer Quran words."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u06-l01",
+   "kind": "grammar",
+   "title": {
+    "bn": "চাঁদের হরফ — ٱلْ পড়া হয়",
+    "en": "Moon letters — the ٱلْ is read"
+   },
+   "explain": {
+    "bn": "ٱلْ (আলিফ-লাম) এর পরে ১৪টি \"চাঁদের হরফ\" (ا ب ج ح خ ع غ ف ق ك م و ه ي) এলে লাম জযমসহ পড়া হয়: \"আল্\"। শুরুর ٱ (হামযাতুল ওয়াসল) শব্দ দিয়ে শুরু করলে \"আ\", আগের শব্দের সাথে মিলিয়ে পড়লে পড়া হয় না।",
+    "en": "After ٱلْ (alif-lam), before the 14 \"moon letters\" (ا ب ج ح خ ع غ ف ق ك م و ه ي) the lam is read with a sukun: \"al\". The opening ٱ (hamzat al-wasl) is read \"a\" when you start with the word and silent when joined."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u06-m1",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْحَمْدُ",
+     "pron_bn": "আল্‌হাম্‌দ্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 1,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "ٱلْحَمْدُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 2
+     },
+     "rule": "lam_qamariyya"
+    },
+    {
+     "id": "qur-q2-u06-m2",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْفِيلِ",
+     "pron_bn": "আল্‌ফী--ল্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 105,
+      "a": 1,
+      "w": [
+       10,
+       10
+      ]
+     },
+     "say": "ٱلْفِيلِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 1
+     },
+     "rule": "lam_qamariyya"
+    },
+    {
+     "id": "qur-q2-u06-m3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْبَيْتِ",
+     "pron_bn": "আল্‌বাই-ত্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 106,
+      "a": 3,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "ٱلْبَيْتِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 3
+     },
+     "rule": "lam_qamariyya"
+    },
+    {
+     "id": "qur-q2-u06-m4",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْحَطَبِ",
+     "pron_bn": "আল্‌হাত্বব্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 111,
+      "a": 4,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلْحَطَبِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 4
+     },
+     "rule": "lam_qamariyya"
+    },
+    {
+     "id": "qur-q2-u06-m5",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْفَلَقِ",
+     "pron_bn": "আল্‌ফালাক্ব্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 113,
+      "a": 1,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "ٱلْفَلَقِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 1
+     },
+     "rule": "lam_qamariyya"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u06-m-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْحَمْدُ",
+      "en": "Which tajweed rule is here? ٱلْحَمْدُ"
+     },
+     "options": [
+      "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "ٱلْحَمْدُ: চাঁদের হরফ — ل পড়া হয়।",
+      "en": "ٱلْحَمْدُ: Moon letter — the ل is read."
+     }
+    },
+    {
+     "id": "qur-q2-u06-m-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْفِيلِ",
+      "en": "Which tajweed rule is here? ٱلْفِيلِ"
+     },
+     "options": [
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ٱلْفِيلِ: চাঁদের হরফ — ل পড়া হয়।",
+      "en": "ٱلْفِيلِ: Moon letter — the ل is read."
+     }
+    },
+    {
+     "id": "qur-q2-u06-m-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْبَيْتِ",
+      "en": "Which tajweed rule is here? ٱلْبَيْتِ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "ٱلْبَيْتِ: চাঁদের হরফ — ل পড়া হয়।",
+      "en": "ٱلْبَيْتِ: Moon letter — the ل is read."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u06-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "সূর্যের হরফ — ل পড়া হয় না",
+    "en": "Sun letters — the ل is silent"
+   },
+   "explain": {
+    "bn": "ٱلْ-এর পরে বাকি ১৪টি \"সূর্যের হরফ\" (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) এলে লাম পড়া হয় না; পরের হরফে তাশদীদ — দুবার পড়ুন: ٱلنَّاسِ = \"আন্নাস\"।",
+    "en": "Before the other 14 \"sun letters\" (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the lam is silent and the next letter has a shadda — read it twice: ٱلنَّاسِ = \"an-naas\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u06-s1",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلدِّينِ",
+     "pron_bn": "আদ্দী--ন্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 1,
+      "a": 4,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلدِّينِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 4
+     },
+     "rule": "lam_shamsiyya"
+    },
+    {
+     "id": "qur-q2-u06-s2",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلصِّرَٰطَ",
+     "pron_bn": "আছ্ছিরা--ত্ব্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 1,
+      "a": 6,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱلصِّرَٰطَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 6
+     },
+     "rule": "lam_shamsiyya"
+    },
+    {
+     "id": "qur-q2-u06-s3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلنَّاسَ",
+     "pron_bn": "আঁন্না--স্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 110,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱلنَّاسَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 2
+     },
+     "rule": "lam_shamsiyya"
+    },
+    {
+     "id": "qur-q2-u06-s4",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلصَّمَدُ",
+     "pron_bn": "আছ্ছামাদ্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 112,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱلصَّمَدُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 2
+     },
+     "rule": "lam_shamsiyya"
+    },
+    {
+     "id": "qur-q2-u06-s5",
+     "type": "word",
+     "pos": "q",
+     "target": "وَٱلصَّيْفِ",
+     "pron_bn": "ওয়াছ্ছাই-ফ্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 106,
+      "a": 2,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "وَٱلصَّيْفِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 2
+     },
+     "rule": "lam_shamsiyya"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u06-s-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلدِّينِ",
+      "en": "Which tajweed rule is here? ٱلدِّينِ"
+     },
+     "options": [
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ٱلدِّينِ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "ٱلدِّينِ: Sun letter — the ل is silent, the next letter doubles."
+     }
+    },
+    {
+     "id": "qur-q2-u06-s-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلصِّرَٰطَ",
+      "en": "Which tajweed rule is here? ٱلصِّرَٰطَ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "ٱلصِّرَٰطَ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "ٱلصِّرَٰطَ: Sun letter — the ل is silent, the next letter doubles."
+     }
+    },
+    {
+     "id": "qur-q2-u06-s-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلنَّاسَ",
+      "en": "Which tajweed rule is here? ٱلنَّاسَ"
+     },
+     "options": [
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ٱلنَّاسَ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "ٱلنَّاسَ: Sun letter — the ل is silent, the next letter doubles."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u06-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "আল্লাহ শব্দের লাম",
+    "en": "The lam of the word Allah"
+   },
+   "explain": {
+    "bn": "\"আল্লাহ\" শব্দের লাম আগে যবর বা পেশ থাকলে (বা শব্দ দিয়ে শুরু করলে) মোটা — মুখ ভরে; আগে যের থাকলে চিকন। উচ্চারণ লাইন একই থাকে, তাই এখানে শোনা ও শিক্ষকের কাছে মিলিয়ে নেওয়া জরুরি।",
+    "en": "The lam of \"Allah\" is heavy (full mouth) after a fatha or damma, or when you start with the word; it is light after a kasra. The Bangla line looks the same, so listening and checking with a teacher matters here."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u06-j1",
+     "type": "word",
+     "pos": "q",
+     "target": "هُوَ ٱللَّهُ",
+     "pron_bn": "হুওয়াল্লা--হ্‌",
+     "bn": "আল্লাহ শব্দের লাম মোটা",
+     "en": "Heavy lam in the word Allah",
+     "quran": {
+      "s": 112,
+      "a": 1,
+      "w": [
+       5,
+       6
+      ]
+     },
+     "say": "هُوَ ٱللَّهُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 1
+     },
+     "rule": "lam_jalala_tafkhim"
+    },
+    {
+     "id": "qur-q2-u06-j2",
+     "type": "word",
+     "pos": "q",
+     "target": "نَصْرُ ٱللَّهِ",
+     "pron_bn": "নাছ্‌রুল্লা--হ্‌",
+     "bn": "আল্লাহ শব্দের লাম মোটা",
+     "en": "Heavy lam in the word Allah",
+     "quran": {
+      "s": 110,
+      "a": 1,
+      "w": [
+       6,
+       7
+      ]
+     },
+     "say": "نَصْرُ ٱللَّهِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 1
+     },
+     "rule": "lam_jalala_tafkhim"
+    },
+    {
+     "id": "qur-q2-u06-j3",
+     "type": "word",
+     "pos": "q",
+     "target": "لِلَّهِ رَبِّ",
+     "pron_bn": "লিল্লা-হি রব্‌",
+     "bn": "আল্লাহ শব্দের লাম চিকন",
+     "en": "Light lam in the word Allah",
+     "quran": {
+      "s": 1,
+      "a": 2,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "لِلَّهِ رَبِّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 2
+     },
+     "rule": "lam_jalala_tarqiq"
+    },
+    {
+     "id": "qur-q2-u06-j4",
+     "type": "word",
+     "pos": "q",
+     "target": "بِسْمِ ٱللَّهِ",
+     "pron_bn": "বিস্‌মিল্লা--হ্‌",
+     "bn": "আল্লাহ শব্দের লাম চিকন",
+     "en": "Light lam in the word Allah",
+     "quran": {
+      "s": 1,
+      "a": 1,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "بِسْمِ ٱللَّهِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 1
+     },
+     "rule": "lam_jalala_tarqiq"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u06-j-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? هُوَ ٱللَّهُ",
+      "en": "Which tajweed rule is here? هُوَ ٱللَّهُ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "هُوَ ٱللَّهُ: আল্লাহ শব্দের লাম মোটা।",
+      "en": "هُوَ ٱللَّهُ: Heavy lam in the word Allah."
+     }
+    },
+    {
+     "id": "qur-q2-u06-j-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? نَصْرُ ٱللَّهِ",
+      "en": "Which tajweed rule is here? نَصْرُ ٱللَّهِ"
+     },
+     "options": [
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "نَصْرُ ٱللَّهِ: আল্লাহ শব্দের লাম মোটা।",
+      "en": "نَصْرُ ٱللَّهِ: Heavy lam in the word Allah."
+     }
+    },
+    {
+     "id": "qur-q2-u06-j-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? لِلَّهِ رَبِّ",
+      "en": "Which tajweed rule is here? لِلَّهِ رَبِّ"
+     },
+     "options": [
+      "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah",
+      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "لِلَّهِ رَبِّ: আল্লাহ শব্দের লাম চিকন।",
+      "en": "لِلَّهِ رَبِّ: Light lam in the word Allah."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u06-l04",
+   "kind": "grammar",
+   "title": {
+    "bn": "লম্বা শব্দ পড়া",
+    "en": "Reading longer words"
+   },
+   "explain": {
+    "bn": "এখন সব চিহ্ন মিলিয়ে লম্বা শব্দ: আগে হরফে হরফে (হিজ্জে), তারপর অক্ষরে অক্ষরে, শেষে একটানা। শব্দের শেষে থামলে শেষ স্বর বাদ দিয়ে জযম করে থামুন — উচ্চারণ লাইনে সেটাই দেখানো।",
+    "en": "Now longer words with every mark: spell letter by letter, then syllable by syllable, then in one go. When you stop on a word, drop its last vowel and end with a sukun — the pronunciation line shows that."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u06-r1",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱللَّهِ",
+     "pron_bn": "আল্লা--হ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 1,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱللَّهِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r2",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلرَّحْمَـٰنِ",
+     "pron_bn": "আর্‌রহ্‌মা--ন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 1,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلرَّحْمَـٰنِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلرَّحِيمِ",
+     "pron_bn": "আর্‌রাহী--ম্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 1,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "ٱلرَّحِيمِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَإِيَّاكَ",
+     "pron_bn": "ওয়া’ইয়্যা--ক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 5,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "وَإِيَّاكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r5",
+     "type": "word",
+     "pos": "q",
+     "target": "نَسْتَعِينُ",
+     "pron_bn": "নাস্‌তা‘ঈ--ন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 5,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "نَسْتَعِينُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r6",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱهْدِنَا",
+     "pron_bn": "ইহ্‌দিনা-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 6,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "ٱهْدِنَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 6
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r7",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلَّذِينَ",
+     "pron_bn": "আল্লাযী--ন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱلَّذِينَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u06-r8",
+     "type": "word",
+     "pos": "q",
+     "target": "أَنْعَمْتَ",
+     "pron_bn": "আন্‌‘আম্‌ত্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "أَنْعَمْتَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u06-r-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱللَّهِ",
+      "en": "How is it read? ٱللَّهِ"
+     },
+     "options": [
+      "আল্লা--হ্‌",
+      "আর্‌রহ্‌মা--ন্‌",
+      "আর্‌রাহী--ম্‌",
+      "ওয়া’ইয়্যা--ক্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "ٱللَّهِ = আল্লা--হ্‌",
+      "en": "ٱللَّهِ = আল্লা--হ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱلرَّحْمَـٰنِ",
+      "en": "How is it read? ٱلرَّحْمَـٰنِ"
+     },
+     "options": [
+      "আল্লা--হ্‌",
+      "আর্‌রহ্‌মা--ন্‌",
+      "আর্‌রাহী--ম্‌",
+      "ওয়া’ইয়্যা--ক্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ٱلرَّحْمَـٰنِ = আর্‌রহ্‌মা--ন্‌",
+      "en": "ٱلرَّحْمَـٰنِ = আর্‌রহ্‌মা--ন্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u06-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱلرَّحِيمِ",
+      "en": "How is it read? ٱلرَّحِيمِ"
+     },
+     "options": [
+      "আল্লা--হ্‌",
+      "আর্‌রহ্‌মা--ন্‌",
+      "আর্‌রাহী--ম্‌",
+      "ওয়া’ইয়্যা--ক্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "ٱلرَّحِيمِ = আর্‌রাহী--ম্‌",
+      "en": "ٱلرَّحِيمِ = আর্‌রাহী--ম্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u06-r-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? وَإِيَّاكَ",
+      "en": "How is it read? وَإِيَّاكَ"
+     },
+     "options": [
+      "আল্লা--হ্‌",
+      "আর্‌রহ্‌মা--ন্‌",
+      "আর্‌রাহী--ম্‌",
+      "ওয়া’ইয়্যা--ক্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "وَإِيَّاكَ = ওয়া’ইয়্যা--ক্‌",
+      "en": "وَإِيَّاكَ = ওয়া’ইয়্যা--ক্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u06-l05",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলিফ-লাম",
+    "en": "Speaking: alif-lam"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই শব্দগুলো পড়ুন।",
+    "en": "Hold the mic and read these words."
+   },
+   "checks": [
+    {
+     "any": [
+      "ٱلْحَمْدُ"
+     ],
+     "bn": "আল্‌হাম্‌দ্‌ পড়েছেন",
+     "en": "You read ٱلْحَمْدُ"
+    },
+    {
+     "any": [
+      "ٱلْفِيلِ"
+     ],
+     "bn": "আল্‌ফী--ল্‌ পড়েছেন",
+     "en": "You read ٱلْفِيلِ"
+    },
+    {
+     "any": [
+      "ٱلدِّينِ"
+     ],
+     "bn": "আদ্দী--ন্‌ পড়েছেন",
+     "en": "You read ٱلدِّينِ"
+    },
+    {
+     "any": [
+      "ٱلصِّرَٰطَ"
+     ],
+     "bn": "আছ্ছিরা--ত্ব্‌ পড়েছেন",
+     "en": "You read ٱلصِّرَٰطَ"
+    }
+   ],
+   "model": {
+    "target": "ٱلْحَمْدُ · ٱلدِّينِ",
+    "bn": "আল্‌হাম্‌দ্‌ - আদ্দী--ন্‌",
+    "en": "Moon and sun letter words"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u06-sp1",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْعُقَدِ",
+     "pron_bn": "আল্‌‘উক্বদ্‌",
+     "bn": "চাঁদের হরফ — ل পড়া হয়",
+     "en": "Moon letter — the ل is read",
+     "quran": {
+      "s": 113,
+      "a": 4,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "ٱلْعُقَدِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 4
+     },
+     "rule": "lam_qamariyya"
+    },
+    {
+     "id": "qur-q2-u06-sp2",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلنَّفَّـٰثَـٰتِ",
+     "pron_bn": "আঁন্নাফ্ফা-ছা--ত্‌",
+     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "quran": {
+      "s": 113,
+      "a": 4,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلنَّفَّـٰثَـٰتِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 4
+     },
+     "rule": "lam_shamsiyya"
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u06-t01",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْحَطَبِ",
+     "en": "Which tajweed rule is here? ٱلْحَطَبِ"
+    },
+    "options": [
+     "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ٱلْحَطَبِ: চাঁদের হরফ — ل পড়া হয়।",
+     "en": "ٱلْحَطَبِ: Moon letter — the ل is read."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t02",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْفَلَقِ",
+     "en": "Which tajweed rule is here? ٱلْفَلَقِ"
+    },
+    "options": [
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+     "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ٱلْفَلَقِ: চাঁদের হরফ — ل পড়া হয়।",
+     "en": "ٱلْفَلَقِ: Moon letter — the ل is read."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t03",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلصَّمَدُ",
+     "en": "Which tajweed rule is here? ٱلصَّمَدُ"
+    },
+    "options": [
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "ٱلصَّمَدُ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+     "en": "ٱلصَّمَدُ: Sun letter — the ل is silent, the next letter doubles."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱلصَّيْفِ",
+     "en": "Which tajweed rule is here? وَٱلصَّيْفِ"
+    },
+    "options": [
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "وَٱلصَّيْفِ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+     "en": "وَٱلصَّيْفِ: Sun letter — the ل is silent, the next letter doubles."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? هُوَ ٱللَّهُ",
+     "en": "Which tajweed rule is here? هُوَ ٱللَّهُ"
+    },
+    "options": [
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "هُوَ ٱللَّهُ: আল্লাহ শব্দের লাম মোটা।",
+     "en": "هُوَ ٱللَّهُ: Heavy lam in the word Allah."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? نَصْرُ ٱللَّهِ",
+     "en": "Which tajweed rule is here? نَصْرُ ٱللَّهِ"
+    },
+    "options": [
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+     "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "نَصْرُ ٱللَّهِ: আল্লাহ শব্দের লাম মোটা।",
+     "en": "نَصْرُ ٱللَّهِ: Heavy lam in the word Allah."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? نَسْتَعِينُ",
+     "en": "How is it read? نَسْتَعِينُ"
+    },
+    "options": [
+     "নাস্‌তা‘ঈ--ন্‌",
+     "আল্লা--হ্‌",
+     "আর্‌রহ্‌মা--ন্‌",
+     "আর্‌রাহী--ম্‌"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "نَسْتَعِينُ = নাস্‌তা‘ঈ--ন্‌",
+     "en": "نَسْتَعِينُ = নাস্‌তা‘ঈ--ন্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u06-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ٱهْدِنَا",
+     "en": "How is it read? ٱهْدِنَا"
+    },
+    "options": [
+     "আল্লা--হ্‌",
+     "ইহ্‌দিনা-",
+     "আর্‌রহ্‌মা--ন্‌",
+     "আর্‌রাহী--ম্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ٱهْدِنَا = ইহ্‌দিনা-",
+     "en": "ٱهْدِنَا = ইহ্‌দিনা-"
+    }
+   },
+   {
+    "id": "qur-q2-u06-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ٱلَّذِينَ",
+     "en": "How is it read? ٱلَّذِينَ"
+    },
+    "options": [
+     "আল্লা--হ্‌",
+     "আর্‌রহ্‌মা--ন্‌",
+     "আল্লাযী--ন্‌",
+     "আর্‌রাহী--ম্‌"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "ٱلَّذِينَ = আল্লাযী--ন্‌",
+     "en": "ٱلَّذِينَ = আল্লাযী--ন্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u06-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَنْعَمْتَ",
+     "en": "How is it read? أَنْعَمْتَ"
+    },
+    "options": [
+     "আল্লা--হ্‌",
+     "আর্‌রহ্‌মা--ন্‌",
+     "আর্‌রাহী--ম্‌",
+     "আন্‌‘আম্‌ত্‌"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "أَنْعَمْتَ = আন্‌‘আম্‌ত্‌",
+     "en": "أَنْعَمْتَ = আন্‌‘আম্‌ত্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u06-t11",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটি চাঁদের হরফ?",
+     "en": "Which is a moon letter?"
+    },
+    "options": [
+     "ن",
+     "ق",
+     "س"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ق চাঁদের হরফ।",
+     "en": "ق is a moon letter."
+    }
+   },
+   {
+    "id": "qur-q2-u06-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "আয়াতের শব্দগুলো ক্রমে সাজান (১:২)",
+     "en": "Put the words of 1:2 in order"
+    },
+    "answer": [
+     "ٱلْحَمْدُ",
+     "لِلَّهِ",
+     "رَبِّ",
+     "ٱلْعَـٰلَمِينَ"
+    ],
+    "explain": {
+     "bn": "ঠিক ক্রম: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+     "en": "Right order: ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"
+    }
+   }
+  ]
+ }
+}

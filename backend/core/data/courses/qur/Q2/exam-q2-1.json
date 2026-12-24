@@ -1,0 +1,676 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "qur-q2-exam-1",
+ "lang": "qur",
+ "level": "Q2",
+ "version": 1,
+ "title": {
+  "bn": "কুরআন শিখি — হরকত অনুশীলন যাচাই",
+  "en": "Quran Shikhi — Harakat practice check"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস যাচাই — Assisto-র নিজের অনুশীলন, কোনো সনদ বা ইজাযাহ নয়; শিক্ষকের বিকল্প নয়",
+  "en": "Practice exam — Assisto's own practice, not a certificate or ijazah; not a replacement for a teacher"
+ },
+ "pass_pct": 70,
+ "modules": [
+  {
+   "id": "pora",
+   "skill": "reading",
+   "minutes": 15,
+   "title": {
+    "bn": "শব্দ পড়া",
+    "en": "Reading words"
+   },
+   "parts": [
+    {
+     "id": "pora-1",
+     "instructions": {
+      "bn": "প্রতিটি প্রশ্নে সঠিক উত্তর বাছুন।",
+      "en": "Choose the right answer for each question."
+     },
+     "questions": [
+      {
+       "id": "qur-q2-exam-p01",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? أَعُوذُ",
+        "en": "How is it read? أَعُوذُ"
+       },
+       "options": [
+        "আ‘ঊ--য্‌",
+        "ওয়ালা-",
+        "মালিক্‌",
+        "মিন্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "أَعُوذُ = আ‘ঊ--য্‌",
+        "en": "أَعُوذُ = আ‘ঊ--য্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p02",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? صُدُورِ",
+        "en": "How is it read? صُدُورِ"
+       },
+       "options": [
+        "গা-সিক্ব্‌",
+        "ছুদূ--র্‌",
+        "হা-সিদ্‌",
+        "আহাদ্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "صُدُورِ = ছুদূ--র্‌",
+        "en": "صُدُورِ = ছুদূ--র্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p03",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? حَاسِدٍ",
+        "en": "How is it read? حَاسِدٍ"
+       },
+       "options": [
+        "না‘বুদ্‌",
+        "লাম্‌",
+        "হা-সিদ্‌",
+        "ইয়ালিদ্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "حَاسِدٍ = হা-সিদ্‌",
+        "en": "حَاسِدٍ = হা-সিদ্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p04",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? لَهَبٍ",
+        "en": "How is it read? لَهَبٍ"
+       },
+       "options": [
+        "বিহাম্‌দ্‌",
+        "লিল্লা--হ্‌",
+        "ইয়্যা--ক্‌",
+        "লাহাব্‌"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "لَهَبٍ = লাহাব্‌",
+        "en": "لَهَبٍ = লাহাব্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p05",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? لَمْ",
+        "en": "How is it read? لَمْ"
+       },
+       "options": [
+        "লাম্‌",
+        "রব্বিক্‌",
+        "আশ্শিতা--’",
+        "ইউরা--’ঊ--ন্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "لَمْ = লাম্‌",
+        "en": "لَمْ = লাম্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p06",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? عَنْهُ",
+        "en": "How is it read? عَنْهُ"
+       },
+       "options": [
+        "আনা-",
+        "‘আন্‌হ্‌",
+        "আল্‌হাম্‌দ্‌",
+        "আল্‌ফী--ল্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "عَنْهُ = ‘আন্‌হ্‌",
+        "en": "عَنْهُ = ‘আন্‌হ্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p07",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? إِيَّاكَ",
+        "en": "How is it read? إِيَّاكَ"
+       },
+       "options": [
+        "আছ্ছিরা--ত্ব্‌",
+        "আঁন্না--স্‌",
+        "ইয়্যা--ক্‌",
+        "আছ্ছামাদ্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "إِيَّاكَ = ইয়্যা--ক্‌",
+        "en": "إِيَّاكَ = ইয়্যা--ক্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p08",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? مِّن",
+        "en": "How is it read? مِّن"
+       },
+       "options": [
+        "বিস্‌মিল্লা--হ্‌",
+        "আল্লা--হ্‌",
+        "আর্‌রহ্‌মা--ন্‌",
+        "মিন্‌"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "مِّن = মিন্‌",
+        "en": "مِّن = মিন্‌"
+       }
+      }
+     ]
+    },
+    {
+     "id": "pora-2",
+     "instructions": {
+      "bn": "বাকি প্রশ্নগুলোর উত্তর দিন।",
+      "en": "Answer the remaining questions."
+     },
+     "questions": [
+      {
+       "id": "qur-q2-exam-p09",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? يُرَآءُونَ",
+        "en": "How is it read? يُرَآءُونَ"
+       },
+       "options": [
+        "ইউরা--’ঊ--ন্‌",
+        "আল্লাযী--ন্‌",
+        "আন্‌‘আম্‌ত্‌",
+        "আল্‌‘উক্বদ্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌",
+        "en": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p10",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? مَـٰلِكِ",
+        "en": "How is it read? مَـٰلِكِ"
+       },
+       "options": [
+        "মিন্‌",
+        "মা-লিক্‌",
+        "ফী-",
+        "ছুদূ--র্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "مَـٰلِكِ = মা-লিক্‌",
+        "en": "مَـٰلِكِ = মা-লিক্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p11",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? ٱلْفِيلِ",
+        "en": "How is it read? ٱلْفِيلِ"
+       },
+       "options": [
+        "আহাদ্‌",
+        "কুফুওয়া-",
+        "আল্‌ফী--ল্‌",
+        "লাহাব্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "ٱلْفِيلِ = আল্‌ফী--ল্‌",
+        "en": "ٱلْفِيلِ = আল্‌ফী--ল্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p12",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? ٱلدِّينِ",
+        "en": "How is it read? ٱلدِّينِ"
+       },
+       "options": [
+        "ইয়ালিদ্‌",
+        "ওয়ালাম্‌",
+        "ইয়ূ-লাদ্‌",
+        "আদ্দী--ন্‌"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "ٱلدِّينِ = আদ্দী--ন্‌",
+        "en": "ٱلدِّينِ = আদ্দী--ন্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p13",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? وَٱلصَّيْفِ",
+        "en": "How is it read? وَٱلصَّيْفِ"
+       },
+       "options": [
+        "ওয়াছ্ছাই-ফ্‌",
+        "ইয়্যা--ক্‌",
+        "বিরব্‌",
+        "তাব্বাত্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "وَٱلصَّيْفِ = ওয়াছ্ছাই-ফ্‌",
+        "en": "وَٱلصَّيْفِ = ওয়াছ্ছাই-ফ্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p14",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? بِسْمِ ٱللَّهِ",
+        "en": "How is it read? بِسْمِ ٱللَّهِ"
+       },
+       "options": [
+        "ইউরা--’ঊ--ন্‌",
+        "বিস্‌মিল্লা--হ্‌",
+        "আদ্দ্বা---ল্লী--ন্‌",
+        "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "بِسْمِ ٱللَّهِ = বিস্‌মিল্লা--হ্‌",
+        "en": "بِسْمِ ٱللَّهِ = বিস্‌মিল্লা--হ্‌"
+       }
+      },
+      {
+       "id": "qur-q2-exam-p15",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? وَإِيَّاكَ",
+        "en": "How is it read? وَإِيَّاكَ"
+       },
+       "options": [
+        "আল্‌ফী--ল্‌",
+        "আল্‌বাই-ত্‌",
+        "ওয়া’ইয়্যা--ক্‌",
+        "আল্‌হাত্বব্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "وَإِيَّاكَ = ওয়া’ইয়্যা--ক্‌",
+        "en": "وَإِيَّاكَ = ওয়া’ইয়্যা--ক্‌"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chinho",
+   "skill": "grammar",
+   "minutes": 10,
+   "title": {
+    "bn": "চিহ্ন চেনা",
+    "en": "Knowing the marks"
+   },
+   "parts": [
+    {
+     "id": "chinho-1",
+     "instructions": {
+      "bn": "প্রতিটি প্রশ্নে সঠিক উত্তর বাছুন।",
+      "en": "Choose the right answer for each question."
+     },
+     "questions": [
+      {
+       "id": "qur-q2-exam-c01",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: যবর?",
+        "en": "Which mark is fatha?"
+       },
+       "options": [
+        "ـَ",
+        "ـِ",
+        "ـُ"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "যবর = ـَ",
+        "en": "fatha = ـَ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c02",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: যের?",
+        "en": "Which mark is kasra?"
+       },
+       "options": [
+        "ـَ",
+        "ـِ",
+        "ـُ"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "যের = ـِ",
+        "en": "kasra = ـِ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c03",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: পেশ?",
+        "en": "Which mark is damma?"
+       },
+       "options": [
+        "ـِ",
+        "ـُ",
+        "ـَ"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "পেশ = ـُ",
+        "en": "damma = ـُ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c04",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: দুই যবর?",
+        "en": "Which mark is fathatan?"
+       },
+       "options": [
+        "ـٌ",
+        "ـٍ",
+        "ـً"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "দুই যবর = ـً",
+        "en": "fathatan = ـً"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c05",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: দুই যের?",
+        "en": "Which mark is kasratan?"
+       },
+       "options": [
+        "ـٍ",
+        "ـً",
+        "ـٌ"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "দুই যের = ـٍ",
+        "en": "kasratan = ـٍ"
+       }
+      }
+     ]
+    },
+    {
+     "id": "chinho-2",
+     "instructions": {
+      "bn": "বাকি প্রশ্নগুলোর উত্তর দিন।",
+      "en": "Answer the remaining questions."
+     },
+     "questions": [
+      {
+       "id": "qur-q2-exam-c06",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: দুই পেশ?",
+        "en": "Which mark is dammatan?"
+       },
+       "options": [
+        "ـً",
+        "ـٌ",
+        "ـٍ"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "দুই পেশ = ـٌ",
+        "en": "dammatan = ـٌ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c07",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: জযম?",
+        "en": "Which mark is sukun?"
+       },
+       "options": [
+        "ـّ",
+        "ـْ",
+        "ـٰ"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "জযম = ـْ",
+        "en": "sukun = ـْ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c08",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: তাশদীদ?",
+        "en": "Which mark is shadda?"
+       },
+       "options": [
+        "ـّ",
+        "ـْ",
+        "ـٓ"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "তাশদীদ = ـّ",
+        "en": "shadda = ـّ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c09",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: খাড়া যবর?",
+        "en": "Which mark is standing fatha?"
+       },
+       "options": [
+        "ـٖ",
+        "ـٰ",
+        "ـٗ"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "খাড়া যবর = ـٰ",
+        "en": "standing fatha = ـٰ"
+       }
+      },
+      {
+       "id": "qur-q2-exam-c10",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "কোন চিহ্ন: মাদ্দ চিহ্ন?",
+        "en": "Which mark is maddah?"
+       },
+       "options": [
+        "ـٓ",
+        "ـّ",
+        "ـْ"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "মাদ্দ চিহ্ন = ـٓ",
+        "en": "maddah = ـٓ"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tilawat",
+   "skill": "speaking",
+   "minutes": 10,
+   "title": {
+    "bn": "বলা ও তিলাওয়াত",
+    "en": "Speaking and recitation"
+   },
+   "parts": [
+    {
+     "id": "p1",
+     "instructions": {
+      "bn": "কুরআনের শব্দ পড়ুন",
+      "en": "Read Quran words"
+     },
+     "task": {
+      "bn": "পর্দার শব্দগুলো একটানা পড়ুন।",
+      "en": "Read the words on the screen in one go."
+     },
+     "checks": [
+      {
+       "any": [
+        "وَلَا"
+       ],
+       "bn": "ওয়ালা- পড়েছেন",
+       "en": "You read وَلَا"
+      },
+      {
+       "any": [
+        "أَعُوذُ"
+       ],
+       "bn": "আ‘ঊ--য্‌ পড়েছেন",
+       "en": "You read أَعُوذُ"
+      },
+      {
+       "any": [
+        "مَلِكِ"
+       ],
+       "bn": "মালিক্‌ পড়েছেন",
+       "en": "You read مَلِكِ"
+      },
+      {
+       "any": [
+        "مِن"
+       ],
+       "bn": "মিন্‌ পড়েছেন",
+       "en": "You read مِن"
+      },
+      {
+       "any": [
+        "فِى"
+       ],
+       "bn": "ফী- পড়েছেন",
+       "en": "You read فِى"
+      }
+     ],
+     "model": {
+      "target": "وَلَا · أَعُوذُ · مَلِكِ",
+      "bn": "কুরআনের শব্দ পড়ুন",
+      "en": "Read Quran words"
+     }
+    },
+    {
+     "id": "p2",
+     "instructions": {
+      "bn": "আলিফ-লাম পড়ুন",
+      "en": "Read alif-lam words"
+     },
+     "task": {
+      "bn": "চাঁদ ও সূর্যের হরফের শব্দ পড়ুন।",
+      "en": "Read the moon and sun letter words."
+     },
+     "checks": [
+      {
+       "any": [
+        "ٱلْحَمْدُ"
+       ],
+       "bn": "আল্‌হাম্‌দ্‌ পড়েছেন",
+       "en": "You read ٱلْحَمْدُ"
+      },
+      {
+       "any": [
+        "ٱلْفِيلِ"
+       ],
+       "bn": "আল্‌ফী--ল্‌ পড়েছেন",
+       "en": "You read ٱلْفِيلِ"
+      },
+      {
+       "any": [
+        "ٱلدِّينِ"
+       ],
+       "bn": "আদ্দী--ন্‌ পড়েছেন",
+       "en": "You read ٱلدِّينِ"
+      },
+      {
+       "any": [
+        "ٱلصِّرَٰطَ"
+       ],
+       "bn": "আছ্ছিরা--ত্ব্‌ পড়েছেন",
+       "en": "You read ٱلصِّرَٰطَ"
+      }
+     ],
+     "model": {
+      "target": "ٱلْحَمْدُ · ٱلدِّينِ",
+      "bn": "আলিফ-লাম পড়ুন",
+      "en": "Read alif-lam words"
+     }
+    }
+   ]
+  }
+ ]
+}

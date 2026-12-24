@@ -1,0 +1,1561 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q3",
+ "unit": 5,
+ "id": "qur-q3-u05",
+ "version": 1,
+ "title": {
+  "bn": "মাদ্দের প্রকার",
+  "en": "Kinds of madd"
+ },
+ "can_do": {
+  "bn": "মাদ্দের প্রকার চিনে ঠিক মাত্রা টানতে পারি।",
+  "en": "I can tell the kinds of madd and stretch them correctly."
+ },
+ "lessons": [
+  {
+   "id": "qur-q3-u05-l01",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দে তাবঈ",
+    "en": "Madd tabii"
+   },
+   "explain": {
+    "bn": "মাদ্দের হরফের (ا و ي) পরে হামযা বা জযম না থাকলে স্বাভাবিক টান — ঠিক ২ মাত্রা। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A madd letter (ا و ي) with no hamza or sukun after it — the natural stretch, exactly 2 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddtabii1",
+     "type": "word",
+     "pos": "q",
+     "target": "يَدَآ",
+     "pron_bn": "ইয়াদা-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "يَدَآ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q3-u05-maddtabii2",
+     "type": "word",
+     "pos": "q",
+     "target": "أَبِى",
+     "pron_bn": "আবী-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "أَبِى",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q3-u05-maddtabii3",
+     "type": "word",
+     "pos": "q",
+     "target": "فَذَٰلِكَ",
+     "pron_bn": "ফাযা-লিক্‌",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 107,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "فَذَٰلِكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 107,
+      "a": 2
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q3-u05-maddtabii4",
+     "type": "word",
+     "pos": "q",
+     "target": "عَابِدٌ",
+     "pron_bn": "‘আ-বিদ্‌",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "عَابِدٌ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q3-u05-maddtabii5",
+     "type": "word",
+     "pos": "q",
+     "target": "إِۦلَـٰفِهِمْ",
+     "pron_bn": "ঈ-লা-ফিহিম্‌",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 106,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "إِۦلَـٰفِهِمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 2
+     },
+     "rule": "madd_tabii"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddtabii-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? يَدَآ",
+      "en": "Which tajweed rule is here? يَدَآ"
+     },
+     "options": [
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "يَدَآ: মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা।",
+      "en": "يَدَآ: Madd tabii — natural stretch, 2 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddtabii-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? أَبِى",
+      "en": "Which tajweed rule is here? أَبِى"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "أَبِى: মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা।",
+      "en": "أَبِى: Madd tabii — natural stretch, 2 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddtabii-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? فَذَٰلِكَ",
+      "en": "How is it read? فَذَٰلِكَ"
+     },
+     "options": [
+      "ফাযা-লিক্‌",
+      "ইয়াদা-",
+      "আবী-",
+      "‘আ-বিদ্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "فَذَٰلِكَ = ফাযা-লিক্‌",
+      "en": "فَذَٰلِكَ = ফাযা-লিক্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দে মুত্তাসিল",
+    "en": "Madd muttasil"
+   },
+   "explain": {
+    "bn": "মাদ্দের হরফের পরে একই শব্দে হামযা — ৪ বা ৫ মাত্রা (বাধ্যতামূলক)। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A hamza after the madd letter in the same word — 4 or 5 counts (required). The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddmuttasil1",
+     "type": "word",
+     "pos": "q",
+     "target": "إِذَا جَآءَ",
+     "pron_bn": "ইযা- জা--’",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 110,
+      "a": 1,
+      "w": [
+       4,
+       5
+      ]
+     },
+     "say": "إِذَا جَآءَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 1
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil2",
+     "type": "word",
+     "pos": "q",
+     "target": "جَآءَ نَصْرُ",
+     "pron_bn": "জা--’আ নাছ্‌র্‌",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 110,
+      "a": 1,
+      "w": [
+       5,
+       6
+      ]
+     },
+     "say": "جَآءَ نَصْرُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 1
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil3",
+     "type": "word",
+     "pos": "q",
+     "target": "قُلْ يَـٰٓأَيُّهَا",
+     "pron_bn": "ক্বুল্‌ ইয়া--’আয়্যুহা-",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 109,
+      "a": 1,
+      "w": [
+       4,
+       5
+      ]
+     },
+     "say": "قُلْ يَـٰٓأَيُّهَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 1
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil4",
+     "type": "word",
+     "pos": "q",
+     "target": "هُمْ يُرَآءُونَ",
+     "pron_bn": "হুম্‌ ইউরা--’ঊ--ন্‌",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 107,
+      "a": 6,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "هُمْ يُرَآءُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 107,
+      "a": 6
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil5",
+     "type": "word",
+     "pos": "q",
+     "target": "مَآءً",
+     "pron_bn": "মা--’আ-",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 78,
+      "a": 14,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "مَآءً",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 78,
+      "a": 14
+     },
+     "rule": "madd_muttasil"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddmuttasil-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? إِذَا جَآءَ",
+      "en": "Which tajweed rule is here? إِذَا جَآءَ"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "إِذَا جَآءَ: মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা।",
+      "en": "إِذَا جَآءَ: Madd muttasil — hamza in the same word, 4-5 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? جَآءَ نَصْرُ",
+      "en": "Which tajweed rule is here? جَآءَ نَصْرُ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "جَآءَ نَصْرُ: মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা।",
+      "en": "جَآءَ نَصْرُ: Madd muttasil — hamza in the same word, 4-5 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddmuttasil-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? قُلْ يَـٰٓأَيُّهَا",
+      "en": "How is it read? قُلْ يَـٰٓأَيُّهَا"
+     },
+     "options": [
+      "হুম্‌ ইউরা--’ঊ--ন্‌",
+      "ক্বুল্‌ ইয়া--’আয়্যুহা-",
+      "মা--’আ-",
+      "ইয়াদা-"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "قُلْ يَـٰٓأَيُّهَا = ক্বুল্‌ ইয়া--’আয়্যুহা-",
+      "en": "قُلْ يَـٰٓأَيُّهَا = ক্বুল্‌ ইয়া--’আয়্যুহা-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দে মুনফাসিল",
+    "en": "Madd munfasil"
+   },
+   "explain": {
+    "bn": "শব্দের শেষে মাদ্দের হরফ, পরের শব্দের শুরুতে হামযা — ৪ বা ৫ মাত্রা (হাফস)। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A madd letter at the end of a word and a hamza at the start of the next — 4 or 5 counts (Hafs). The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddmunfasil1",
+     "type": "word",
+     "pos": "q",
+     "target": "لَآ أَعْبُدُ",
+     "pron_bn": "লা-- আ‘বুদ্‌",
+     "bn": "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd munfasil — hamza in the next word, 4-5 counts",
+     "quran": {
+      "s": 109,
+      "a": 2,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "لَآ أَعْبُدُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 2
+     },
+     "rule": "madd_munfasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil2",
+     "type": "word",
+     "pos": "q",
+     "target": "مَآ أَعْبُدُ",
+     "pron_bn": "মা-- আ‘বুদ্‌",
+     "bn": "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd munfasil — hamza in the next word, 4-5 counts",
+     "quran": {
+      "s": 109,
+      "a": 3,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "مَآ أَعْبُدُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 3
+     },
+     "rule": "madd_munfasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil3",
+     "type": "word",
+     "pos": "q",
+     "target": "يَدَآ أَبِى",
+     "pron_bn": "ইয়াদা-- আবী-",
+     "bn": "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd munfasil — hamza in the next word, 4-5 counts",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       5,
+       6
+      ]
+     },
+     "say": "يَدَآ أَبِى",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "rule": "madd_munfasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil4",
+     "type": "word",
+     "pos": "q",
+     "target": "مَآ أَغْنَىٰ",
+     "pron_bn": "মা-- আগ্‌না-",
+     "bn": "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd munfasil — hamza in the next word, 4-5 counts",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "مَآ أَغْنَىٰ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "madd_munfasil"
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil5",
+     "type": "word",
+     "pos": "q",
+     "target": "إِنَّآ أَعْطَيْنَـٰكَ",
+     "pron_bn": "ইঁন্না-- আ‘ত্বাইনা--ক্‌",
+     "bn": "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd munfasil — hamza in the next word, 4-5 counts",
+     "quran": {
+      "s": 108,
+      "a": 1,
+      "w": [
+       4,
+       5
+      ]
+     },
+     "say": "إِنَّآ أَعْطَيْنَـٰكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 108,
+      "a": 1
+     },
+     "rule": "madd_munfasil"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddmunfasil-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? لَآ أَعْبُدُ",
+      "en": "Which tajweed rule is here? لَآ أَعْبُدُ"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা / Madd munfasil — hamza in the next word, 4-5 counts",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "لَآ أَعْبُدُ: মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা।",
+      "en": "لَآ أَعْبُدُ: Madd munfasil — hamza in the next word, 4-5 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مَآ أَعْبُدُ",
+      "en": "Which tajweed rule is here? مَآ أَعْبُدُ"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা / Madd munfasil — hamza in the next word, 4-5 counts"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "مَآ أَعْبُدُ: মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা।",
+      "en": "مَآ أَعْبُدُ: Madd munfasil — hamza in the next word, 4-5 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddmunfasil-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? يَدَآ أَبِى",
+      "en": "How is it read? يَدَآ أَبِى"
+     },
+     "options": [
+      "ইয়াদা-",
+      "আবী-",
+      "ইয়াদা-- আবী-",
+      "ফাযা-লিক্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "يَدَآ أَبِى = ইয়াদা-- আবী-",
+      "en": "يَدَآ أَبِى = ইয়াদা-- আবী-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l04",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দে লাযিম",
+    "en": "Madd lazim"
+   },
+   "explain": {
+    "bn": "মাদ্দের হরফের পরে তাশদীদ বা স্থায়ী জযম — সবসময় ৬ মাত্রা। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A shadda or fixed sukun after the madd letter — always 6 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddlazim1",
+     "type": "word",
+     "pos": "q",
+     "target": "ضَآلًّا",
+     "pron_bn": "দ্বা---ল্লা-",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 93,
+      "a": 7,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ضَآلًّا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 93,
+      "a": 7
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q3-u05-maddlazim2",
+     "type": "word",
+     "pos": "q",
+     "target": "تَحَـٰٓضُّونَ",
+     "pron_bn": "তাহা---দ্দ্বূ--ন্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 89,
+      "a": 18,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "تَحَـٰٓضُّونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 89,
+      "a": 18
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q3-u05-maddlazim3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلطَّآمَّةُ",
+     "pron_bn": "আত্ত্বাঁ---ম্মাহ্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 79,
+      "a": 34,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلطَّآمَّةُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 79,
+      "a": 34
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q3-u05-maddlazim4",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلصَّآخَّةُ",
+     "pron_bn": "আছ্ছা---খ্খহ্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 80,
+      "a": 33,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلصَّآخَّةُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 80,
+      "a": 33
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q3-u05-maddlazim5",
+     "type": "word",
+     "pos": "q",
+     "target": "لَضَآلُّونَ",
+     "pron_bn": "লাদ্বা---ল্লূ--ন্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 83,
+      "a": 32,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "لَضَآلُّونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 83,
+      "a": 32
+     },
+     "rule": "madd_lazim"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddlazim-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ضَآلًّا",
+      "en": "Which tajweed rule is here? ضَآلًّا"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+      "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ضَآلًّا: মাদ্দে লাযিম — ৬ মাত্রা।",
+      "en": "ضَآلًّا: Madd lazim — 6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddlazim-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? تَحَـٰٓضُّونَ",
+      "en": "Which tajweed rule is here? تَحَـٰٓضُّونَ"
+     },
+     "options": [
+      "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+      "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "تَحَـٰٓضُّونَ: মাদ্দে লাযিম — ৬ মাত্রা।",
+      "en": "تَحَـٰٓضُّونَ: Madd lazim — 6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddlazim-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱلطَّآمَّةُ",
+      "en": "How is it read? ٱلطَّآمَّةُ"
+     },
+     "options": [
+      "ফাযা-লিক্‌",
+      "‘আ-বিদ্‌",
+      "ঈ-লা-ফিহিম্‌",
+      "আত্ত্বাঁ---ম্মাহ্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ٱلطَّآمَّةُ = আত্ত্বাঁ---ম্মাহ্‌",
+      "en": "ٱلطَّآمَّةُ = আত্ত্বাঁ---ম্মাহ্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দে আরিদ",
+    "en": "Madd arid"
+   },
+   "explain": {
+    "bn": "আয়াতের শেষে থামার কারণে মাদ্দের পরে জযম আসে — ২, ৪ বা ৬ মাত্রা (একই তিলাওয়াতে একই রাখুন)। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Stopping at the end of an ayah puts a sukun after the madd letter — 2, 4 or 6 counts (keep it the same in one recitation). The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddarid1",
+     "type": "word",
+     "pos": "q",
+     "target": "دِينِ",
+     "pron_bn": "দী--ন্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 109,
+      "a": 6,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "دِينِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 6
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u05-maddarid2",
+     "type": "word",
+     "pos": "q",
+     "target": "سِجِّيلٍ",
+     "pron_bn": "সিজ্জী--ল্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 105,
+      "a": 4,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "سِجِّيلٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 4
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u05-maddarid3",
+     "type": "word",
+     "pos": "q",
+     "target": "تَضْلِيلٍ",
+     "pron_bn": "তাদ্ব্‌লী--ল্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 105,
+      "a": 2,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "تَضْلِيلٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 2
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u05-maddarid4",
+     "type": "word",
+     "pos": "q",
+     "target": "سَاهُونَ",
+     "pron_bn": "সা-হূ--ন্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 107,
+      "a": 5,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "سَاهُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 107,
+      "a": 5
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u05-maddarid5",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلنَّاسِ",
+     "pron_bn": "আঁন্না--স্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 114,
+      "a": 1,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "ٱلنَّاسِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 1
+     },
+     "rule": "madd_arid"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddarid-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? دِينِ",
+      "en": "Which tajweed rule is here? دِينِ"
+     },
+     "options": [
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "دِينِ: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+      "en": "دِينِ: Madd arid — stopping makes it 2/4/6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddarid-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? سِجِّيلٍ",
+      "en": "Which tajweed rule is here? سِجِّيلٍ"
+     },
+     "options": [
+      "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+      "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "سِجِّيلٍ: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+      "en": "سِجِّيلٍ: Madd arid — stopping makes it 2/4/6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddarid-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? تَضْلِيلٍ",
+      "en": "How is it read? تَضْلِيلٍ"
+     },
+     "options": [
+      "তাদ্ব্‌লী--ল্‌",
+      "ঈ-লা-ফিহিম্‌",
+      "ইযা- জা--’",
+      "জা--’আ নাছ্‌র্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "تَضْلِيلٍ = তাদ্ব্‌লী--ল্‌",
+      "en": "تَضْلِيلٍ = তাদ্ব্‌লী--ল্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ছোট সিলাহ",
+    "en": "Small silah"
+   },
+   "explain": {
+    "bn": "দুই স্বরের মাঝের সর্বনাম هُ/هِ (هُۥ هِۦ) — ২ মাত্রা টানা। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "The pronoun هُ/هِ between two vowels (هُۥ هِۦ) — stretched 2 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-maddsilahsughra1",
+     "type": "word",
+     "pos": "q",
+     "target": "لَّهُۥ كُفُوًا",
+     "pron_bn": "লাহূ- কুফুওয়া-",
+     "bn": "ছোট সিলাহ — হা-এর পরে ২ মাত্রা",
+     "en": "Small silah — 2 counts after the pronoun ha",
+     "quran": {
+      "s": 112,
+      "a": 4,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "لَّهُۥ كُفُوًا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 4
+     },
+     "rule": "madd_silah_sughra"
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra2",
+     "type": "word",
+     "pos": "q",
+     "target": "مَالُهُۥ وَمَا",
+     "pron_bn": "মা-লুহূ- ওয়ামা-",
+     "bn": "ছোট সিলাহ — হা-এর পরে ২ মাত্রা",
+     "en": "Small silah — 2 counts after the pronoun ha",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "مَالُهُۥ وَمَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "madd_silah_sughra"
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra3",
+     "type": "word",
+     "pos": "q",
+     "target": "لَهُۥ مِن",
+     "pron_bn": "লাহূ- মিন্‌",
+     "bn": "ছোট সিলাহ — হা-এর পরে ২ মাত্রা",
+     "en": "Small silah — 2 counts after the pronoun ha",
+     "quran": {
+      "s": 86,
+      "a": 10,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "لَهُۥ مِن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 86,
+      "a": 10
+     },
+     "rule": "madd_silah_sughra"
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra4",
+     "type": "word",
+     "pos": "q",
+     "target": "بِهِۦ حَبًّا",
+     "pron_bn": "বিহী- হাব্বা-",
+     "bn": "ছোট সিলাহ — হা-এর পরে ২ মাত্রা",
+     "en": "Small silah — 2 counts after the pronoun ha",
+     "quran": {
+      "s": 78,
+      "a": 15,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "بِهِۦ حَبًّا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 78,
+      "a": 15
+     },
+     "rule": "madd_silah_sughra"
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra5",
+     "type": "word",
+     "pos": "q",
+     "target": "إِنَّهُۥ ظَنَّ",
+     "pron_bn": "ইঁন্নাহূ- য্বঁন্‌",
+     "bn": "ছোট সিলাহ — হা-এর পরে ২ মাত্রা",
+     "en": "Small silah — 2 counts after the pronoun ha",
+     "quran": {
+      "s": 84,
+      "a": 14,
+      "w": [
+       0,
+       1
+      ]
+     },
+     "say": "إِنَّهُۥ ظَنَّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 84,
+      "a": 14
+     },
+     "rule": "madd_silah_sughra"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u05-maddsilahsughra-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? لَّهُۥ كُفُوًا",
+      "en": "Which tajweed rule is here? لَّهُۥ كُفُوًا"
+     },
+     "options": [
+      "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "لَّهُۥ كُفُوًا: ছোট সিলাহ — হা-এর পরে ২ মাত্রা।",
+      "en": "لَّهُۥ كُفُوًا: Small silah — 2 counts after the pronoun ha."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? مَالُهُۥ وَمَا",
+      "en": "Which tajweed rule is here? مَالُهُۥ وَمَا"
+     },
+     "options": [
+      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "مَالُهُۥ وَمَا: ছোট সিলাহ — হা-এর পরে ২ মাত্রা।",
+      "en": "مَالُهُۥ وَمَا: Small silah — 2 counts after the pronoun ha."
+     }
+    },
+    {
+     "id": "qur-q3-u05-maddsilahsughra-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? لَهُۥ مِن",
+      "en": "How is it read? لَهُۥ مِن"
+     },
+     "options": [
+      "জা--’আ নাছ্‌র্‌",
+      "লাহূ- মিন্‌",
+      "ক্বুল্‌ ইয়া--’আয়্যুহা-",
+      "হুম্‌ ইউরা--’ঊ--ন্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "لَهُۥ مِن = লাহূ- মিন্‌",
+      "en": "لَهُۥ مِن = লাহূ- মিন্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u05-l07",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নিয়ম মেনে পড়া",
+    "en": "Speaking: read with the rules"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই উদাহরণগুলো নিয়ম মেনে পড়ুন।",
+    "en": "Hold the mic and read these examples applying the rules."
+   },
+   "checks": [
+    {
+     "any": [
+      "يَدَآ"
+     ],
+     "bn": "ইয়াদা- পড়েছেন",
+     "en": "You read يَدَآ"
+    },
+    {
+     "any": [
+      "أَبِى"
+     ],
+     "bn": "আবী- পড়েছেন",
+     "en": "You read أَبِى"
+    },
+    {
+     "any": [
+      "فَذَٰلِكَ"
+     ],
+     "bn": "ফাযা-লিক্‌ পড়েছেন",
+     "en": "You read فَذَٰلِكَ"
+    },
+    {
+     "any": [
+      "عَابِدٌ"
+     ],
+     "bn": "‘আ-বিদ্‌ পড়েছেন",
+     "en": "You read عَابِدٌ"
+    }
+   ],
+   "model": {
+    "target": "يَدَآ · أَبِى",
+    "bn": "ইয়াদা- - আবী-",
+    "en": "Read with the tajweed rules"
+   },
+   "items": [
+    {
+     "id": "qur-q3-u05-sp1",
+     "type": "word",
+     "pos": "q",
+     "target": "أَغْنَىٰ",
+     "pron_bn": "আগ্‌না-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "أَغْنَىٰ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q3-u05-sp2",
+     "type": "word",
+     "pos": "q",
+     "target": "مَالُهُۥ",
+     "pron_bn": "মা-লুহ্‌",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "مَالُهُۥ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "madd_tabii"
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q3-u05-t01",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? يَدَآ",
+     "en": "Which tajweed rule is here? يَدَآ"
+    },
+    "options": [
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "يَدَآ: মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা।",
+     "en": "يَدَآ: Madd tabii — natural stretch, 2 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t02",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? إِذَا جَآءَ",
+     "en": "Which tajweed rule is here? إِذَا جَآءَ"
+    },
+    "options": [
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "إِذَا جَآءَ: মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা।",
+     "en": "إِذَا جَآءَ: Madd muttasil — hamza in the same word, 4-5 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t03",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? لَآ أَعْبُدُ",
+     "en": "Which tajweed rule is here? لَآ أَعْبُدُ"
+    },
+    "options": [
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা / Madd munfasil — hamza in the next word, 4-5 counts",
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "لَآ أَعْبُدُ: মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা।",
+     "en": "لَآ أَعْبُدُ: Madd munfasil — hamza in the next word, 4-5 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ضَآلًّا",
+     "en": "Which tajweed rule is here? ضَآلًّا"
+    },
+    "options": [
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "ضَآلًّا: মাদ্দে লাযিম — ৬ মাত্রা।",
+     "en": "ضَآلًّا: Madd lazim — 6 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? دِينِ",
+     "en": "Which tajweed rule is here? دِينِ"
+    },
+    "options": [
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "دِينِ: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+     "en": "دِينِ: Madd arid — stopping makes it 2/4/6 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? لَّهُۥ كُفُوًا",
+     "en": "Which tajweed rule is here? لَّهُۥ كُفُوًا"
+    },
+    "options": [
+     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "لَّهُۥ كُفُوًا: ছোট সিলাহ — হা-এর পরে ২ মাত্রা।",
+     "en": "لَّهُۥ كُفُوًا: Small silah — 2 counts after the pronoun ha."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? أَبِى",
+     "en": "Which tajweed rule is here? أَبِى"
+    },
+    "options": [
+     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "أَبِى: মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা।",
+     "en": "أَبِى: Madd tabii — natural stretch, 2 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? جَآءَ نَصْرُ",
+     "en": "Which tajweed rule is here? جَآءَ نَصْرُ"
+    },
+    "options": [
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+     "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "جَآءَ نَصْرُ: মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা।",
+     "en": "جَآءَ نَصْرُ: Madd muttasil — hamza in the same word, 4-5 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u05-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? مَآ أَعْبُدُ",
+     "en": "How is it read? مَآ أَعْبُدُ"
+    },
+    "options": [
+     "মা-- আ‘বুদ্‌",
+     "ইয়াদা-",
+     "আবী-",
+     "ফাযা-লিক্‌"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "مَآ أَعْبُدُ = মা-- আ‘বুদ্‌",
+     "en": "مَآ أَعْبُدُ = মা-- আ‘বুদ্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u05-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? تَحَـٰٓضُّونَ",
+     "en": "How is it read? تَحَـٰٓضُّونَ"
+    },
+    "options": [
+     "ক্বুল্‌ ইয়া--’আয়্যুহা-",
+     "তাহা---দ্দ্বূ--ন্‌",
+     "হুম্‌ ইউরা--’ঊ--ন্‌",
+     "মা--’আ-"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "تَحَـٰٓضُّونَ = তাহা---দ্দ্বূ--ন্‌",
+     "en": "تَحَـٰٓضُّونَ = তাহা---দ্দ্বূ--ন্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u05-t11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "\"মাদ্দে তাবঈ\" নিয়মটি এই ইউনিটে শেখা হয়েছে।",
+     "en": "\"Madd tabii\" was taught in this unit."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "মাদ্দে তাবঈ: মাদ্দের হরফের (ا و ي) পরে হামযা বা জযম না থাকলে স্বাভাবিক টা…",
+     "en": "Madd tabii: A madd letter (ا و ي) with no hamza or sukun after it — the …"
+    }
+   },
+   {
+    "id": "qur-q3-u05-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "আয়াতের শব্দগুলো ক্রমে সাজান",
+     "en": "Put the ayah's words in order"
+    },
+    "answer": [
+     "تَبَّتْ",
+     "يَدَآ",
+     "أَبِى",
+     "لَهَبٍ"
+    ],
+    "explain": {
+     "bn": "ঠিক ক্রম: تَبَّتْ يَدَآ أَبِى لَهَبٍ",
+     "en": "Right order: تَبَّتْ يَدَآ أَبِى لَهَبٍ"
+    }
+   }
+  ]
+ }
+}

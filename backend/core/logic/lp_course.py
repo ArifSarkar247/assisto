@@ -20,6 +20,7 @@ import unicodedata
 from datetime import date, timedelta
 
 from . import lp_course_check as CK
+from . import lp_course_quran as QS
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "courses")
 # SRS: box -> days until the next review (box 0 = learn again today).
@@ -212,13 +213,38 @@ def pron_tip(weak, tips):
 def task_check(task, text, min_words=None):
     """Writing / speaking task: which checks a text covers + word count.
     -> {hits:[bool], words, min_words, share, passed}"""
-    low = " " + fold(text) + " "
     checks = task.get("checks") or []
+    if any(CK_ARABIC.search(a) for c in checks for a in c.get("any") or []):
+        return _task_check_arabic(task, text, checks, min_words)
+    low = " " + fold(text) + " "
     hits = []
     for c in checks:
         ok = any((" " + fold(a) + " ") in low or fold(a) in low for a in c.get("any") or [])
         hits.append(ok)
     n = len(_wtoks(text))
+    mw = int(min_words if min_words is not None else task.get("min_words") or 0)
+    share = (sum(hits) / len(hits)) if hits else 0.0
+    return {"hits": hits, "words": n, "min_words": mw, "share": round(share, 3),
+            "passed": share >= TASK_PASS and n >= mw}
+
+
+CK_ARABIC = re.compile(r"[\u0621-\u064A\u0671]")
+ARABIC_TASK_COVER = 0.7     # share of a phrase's letters the transcript must contain
+
+
+def _task_check_arabic(task, text, checks, min_words=None):
+    """Arabic (Quran) speaking task: letters-only coverage per check (speech-to-text
+    has no vowel marks). ``all: true`` = every phrase of the check (a whole surah)
+    counts together; otherwise any one phrase is enough."""
+    hits = []
+    for c in checks:
+        phrases = c.get("any") or []
+        if c.get("all"):
+            ok = QS.coverage(" ".join(phrases), text) >= ARABIC_TASK_COVER
+        else:
+            ok = any(QS.coverage(a, text) >= ARABIC_TASK_COVER for a in phrases)
+        hits.append(ok)
+    n = len(QS.skel_words(text))
     mw = int(min_words if min_words is not None else task.get("min_words") or 0)
     share = (sum(hits) / len(hits)) if hits else 0.0
     return {"hits": hits, "words": n, "min_words": mw, "share": round(share, 3),
@@ -240,9 +266,13 @@ def _seed(*parts):
 
 def quick_check(b, item, salt):
     """Meaning check for one card: the right {bn,en} + 3 meanings from the same
-    level, order fixed per (salt, item) so the server can re-derive the key."""
+    level, order fixed per (salt, item) so the server can re-derive the key.
+    ``check: "pron"`` (Quran words/ayat — no written meaning exists): the
+    right Bangla reading + 3 readings of other cards of the same level/type."""
     iid = item.get("id")
     lvl = (b["where"].get(iid) or ("",))[0]
+    if item.get("check") == "pron":
+        return _pron_check(b, item, salt, iid, lvl)
     pool = [it for k, it in b["items"].items()
             if k != iid and b["where"].get(k, ("",))[0] == lvl and it.get("type") == item.get("type")
             and it.get("en") != item.get("en") and it.get("bn") != item.get("bn")]
@@ -256,6 +286,42 @@ def quick_check(b, item, salt):
     return [opts[i] for i in order], order.index(0)
 
 
+def _pron_check(b, item, salt, iid, lvl):
+    right = item.get("pron_bn") or ""
+    pool, seen = [], {right}
+    for k, it in b["items"].items():
+        if k == iid or b["where"].get(k, ("",))[0] != lvl or it.get("type") != item.get("type"):
+            continue
+        p = it.get("pron_bn") or ""
+        if p and p not in seen:
+            seen.add(p)
+            pool.append(p)
+    rnd = random.Random(_seed("qc", salt, iid))
+    picks = rnd.sample(pool, min(3, len(pool)))
+    opts = [{"bn": right, "en": right}] + [{"bn": p, "en": p} for p in picks]
+    order = list(range(len(opts)))
+    rnd.shuffle(order)
+    return [opts[i] for i in order], order.index(0)
+
+
+CHECK_PROMPT = {
+    "meaning": {"bn": "মানে কী?", "en": "What does it mean?"},
+    "pron": {"bn": "কীভাবে পড়বেন? সঠিক বাংলা উচ্চারণ বাছুন।", "en": "How is it read? Pick the right Bangla reading."},
+    "rule": {"bn": "এখানে কোন নিয়ম?", "en": "Which rule is here?"},
+    "letter": {"bn": "এটি কী?", "en": "What is this?"},
+}
+
+
+def check_kind(item):
+    if item.get("check") == "pron":
+        return "pron"
+    if item.get("rule"):
+        return "rule"
+    if item.get("type") in ("letter", "sound") and item.get("write_mode") == "trace":
+        return "letter"
+    return "meaning"
+
+
 def public_item(b, item, salt):
     opts, _ = quick_check(b, item, salt)
     out = {k: item.get(k) for k in ("id", "type", "pos", "target", "pron_bn", "bn", "en", "gender",
@@ -263,10 +329,43 @@ def public_item(b, item, salt):
     out["say"] = say_text(item)
     out["write"] = write_text(item)
     out["check"] = opts
+    if b["course"].get("script") == "arabic":
+        # Quran Shikhi: Arabic card extras (no written Quran meaning — the app
+        # shows QuranEnc's licensed text for ``quran`` refs)
+        for k in ("quran", "forms", "rule", "heavy", "audio", "write_mode"):
+            if item.get(k) is not None:
+                out[k] = item[k]
+        if item.get("example"):
+            out["example"] = item["example"]
+        kind = check_kind(item)
+        out["check_kind"] = kind
+        out["check_prompt"] = CHECK_PROMPT[kind]
+        out["pron_review"] = "human" if item.get("id") in b["reviewed"] else "under_review"
+        if item.get("write_mode") == "tiles":
+            out["tiles"] = QS.shuffled_tiles(item, salt)
     out["review"] = "human" if item.get("id") in b["reviewed"] else "auto"
     rec = b["result"]["items"].get(item.get("id")) or {}
     out["state"] = rec.get("state", "ok")
     return out
+
+
+def write_card(b, item, value):
+    """Write practice: typing (Latin), letter tracing or building a Quran word/ayah from its pieces."""
+    mode = item.get("write_mode") or ((b["course"].get("write") or {}).get("mode"))
+    if mode == "trace":
+        return QS.trace_check(value)
+    if mode == "tiles":
+        return QS.tiles_check(item, value if isinstance(value, list) else str(value or "")[:2000])
+    eq = (b["course"].get("write") or {}).get("equivalents") or {}
+    return write_check(write_text(item), str(value or "")[:200], eq)
+
+
+def speak_card(b, item, heard):
+    """Speak check from the phone's speech-to-text transcript."""
+    if b["course"].get("script") == "arabic":
+        also = [item["target"]] if item.get("say") and item.get("say") != item.get("target") else []
+        return QS.pron_score(say_text(item), heard, also, b["course"].get("pron_tips"))
+    return pron_score(say_text(item), heard, b["course"].get("pron_tips"))
 
 
 # --------------------------------------------------------------- exercises / tests
@@ -390,6 +489,11 @@ def progress_markdown():
           "- **মানুষের রিভিউ** = রিভিউয়ার সই করেছেন (`reviewed.json`)। এখনো কেউ করেননি — তাই ০%। কখনো মিথ্যা দাবি নয়।",
           "- লেভেল **চালু** হয় শুধু তখনই, যখন পরিকল্পিত সব ইউনিট, সব ইউনিট টেস্ট ও প্র্যাকটিস পরীক্ষা আছে এবং একটিও আইটেম ফেল নয়। অর্ধেক লেভেল কখনো চালু হয় না।",
           "- স্কোর ও সার্টিফিকেট শুধু অনুশীলনের — অফিসিয়াল Goethe/telc সার্টিফিকেট নয়।"]
+    if any(r["lang"] == "qur" for r in rows):
+        L += ["- **কুরআন শিখি:** কুরআনের প্রতিটি শব্দ ও আয়াত Tanzil উসমানি লেখার সাথে বাইট-বাই-বাইট হুবহু মিলিয়ে যাচাই "
+              "(না মিললে লেভেল চালু হয় না); কোর্সে কুরআনের কোনো অর্থ লেখা নেই — অ্যাপ QuranEnc-এর লাইসেন্সপ্রাপ্ত অনুবাদ হুবহু দেখায়; "
+              "বাংলা উচ্চারণ নিয়মভিত্তিক ইঞ্জিনের সাথে হুবহু, আর প্রতিটি তাজবীদ উদাহরণে নিয়মটি ইঞ্জিন নিজে খুঁজে পেয়েছে। "
+              "\"মানুষের রিভিউ\" এখানে মানে ক্বারির যাচাই — এখনো হয়নি, তাই অ্যাপে উচ্চারণের পাশে \"যাচাই চলছে\"। কোনো সনদ বা ইজাযাহ নয়।"]
     if planned:
         L += ["", "**পরের ধাপ (কনটেন্ট এখনো নেই, তাই অ্যাপে দেখায় না):** " + ", ".join(planned)]
     return "\n".join(L) + "\n"

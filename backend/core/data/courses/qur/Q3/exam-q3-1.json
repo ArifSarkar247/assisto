@@ -1,0 +1,679 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "qur-q3-exam-1",
+ "lang": "qur",
+ "level": "Q3",
+ "version": 1,
+ "title": {
+  "bn": "কুরআন শিখি — তাজবীদ অনুশীলন যাচাই",
+  "en": "Quran Shikhi — Tajweed practice check"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস যাচাই — Assisto-র নিজের অনুশীলন, কোনো সনদ বা ইজাযাহ নয়; শিক্ষকের বিকল্প নয়",
+  "en": "Practice exam — Assisto's own practice, not a certificate or ijazah; not a replacement for a teacher"
+ },
+ "pass_pct": 70,
+ "modules": [
+  {
+   "id": "niyom",
+   "skill": "grammar",
+   "minutes": 15,
+   "title": {
+    "bn": "নিয়ম চেনা",
+    "en": "Naming the rule"
+   },
+   "parts": [
+    {
+     "id": "niyom-1",
+     "instructions": {
+      "bn": "প্রতিটি প্রশ্নে সঠিক উত্তর বাছুন।",
+      "en": "Choose the right answer for each question."
+     },
+     "questions": [
+      {
+       "id": "qur-q3-exam-n01",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? أَغْنَىٰ عَنْهُ",
+        "en": "Which tajweed rule is here? أَغْنَىٰ عَنْهُ"
+       },
+       "options": [
+        "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+        "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+        "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+        "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "أَغْنَىٰ عَنْهُ: ইযহার — নূন সাকিন/তানবীন পরিষ্কার।",
+        "en": "أَغْنَىٰ عَنْهُ: Izhar — clear nun sakinah/tanween."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n02",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? عَابِدٌ مَّا",
+        "en": "Which tajweed rule is here? عَابِدٌ مَّا"
+       },
+       "options": [
+        "চিকন র (তারকীক) / Light ra (tarqiq)",
+        "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+        "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+        "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "عَابِدٌ مَّا: ইদগাম গুন্নাহসহ — ي ن م و-এর আগে।",
+        "en": "عَابِدٌ مَّا: Idgham with ghunnah — before ي ن م و."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n03",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? أَن لَّمْ",
+        "en": "Which tajweed rule is here? أَن لَّمْ"
+       },
+       "options": [
+        "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+        "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+        "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+        "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "أَن لَّمْ: ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে।",
+        "en": "أَن لَّمْ: Idgham without ghunnah — before ل ر."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n04",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? ٱنۢبَعَثَ",
+        "en": "Which tajweed rule is here? ٱنۢبَعَثَ"
+       },
+       "options": [
+        "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+        "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+        "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+        "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "ٱنۢبَعَثَ: ইকলাব — ب-এর আগে নূন হয় মীম।",
+        "en": "ٱنۢبَعَثَ: Iqlab — before ب the nun becomes mim."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n05",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? مِّن جُوعٍ",
+        "en": "Which tajweed rule is here? مِّن جُوعٍ"
+       },
+       "options": [
+        "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+        "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+        "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+        "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "مِّن جُوعٍ: ইখফা — নূন নাকে লুকিয়ে।",
+        "en": "مِّن جُوعٍ: Ikhfa — the nun hidden in the nose."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n06",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? هُمْ عَن",
+        "en": "Which tajweed rule is here? هُمْ عَن"
+       },
+       "options": [
+        "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+        "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+        "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+        "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "هُمْ عَن: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+        "en": "هُمْ عَن: Izhar shafawi — clear mim sakinah."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n07",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? أَطْعَمَهُم مِّن",
+        "en": "Which tajweed rule is here? أَطْعَمَهُم مِّن"
+       },
+       "options": [
+        "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+        "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+        "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+        "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "أَطْعَمَهُم مِّن: ইদগাম শাফাবি — মীমে মীম মিশে।",
+        "en": "أَطْعَمَهُم مِّن: Idgham shafawi — mim merges into mim."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n08",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? كُنتُم بِهِۦ",
+        "en": "Which tajweed rule is here? كُنتُم بِهِۦ"
+       },
+       "options": [
+        "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+        "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+        "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+        "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "كُنتُم بِهِۦ: ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে।",
+        "en": "كُنتُم بِهِۦ: Ikhfa shafawi — mim hidden at the lips before ب."
+       }
+      }
+     ]
+    },
+    {
+     "id": "niyom-2",
+     "instructions": {
+      "bn": "বাকি প্রশ্নগুলোর উত্তর দিন।",
+      "en": "Answer the remaining questions."
+     },
+     "questions": [
+      {
+       "id": "qur-q3-exam-n09",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? حَمَّالَةَ",
+        "en": "Which tajweed rule is here? حَمَّالَةَ"
+       },
+       "options": [
+        "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+        "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+        "মাদ্দে মুনফাসিল — পরের শব্দে হামযা, ৪–৫ মাত্রা / Madd munfasil — hamza in the next word, 4-5 counts",
+        "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "حَمَّالَةَ: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
+        "en": "حَمَّالَةَ: Ghunnah — doubled nun/mim, 2 counts in the nose."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n10",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? وَلَمْ يُولَدْ",
+        "en": "Which tajweed rule is here? وَلَمْ يُولَدْ"
+       },
+       "options": [
+        "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
+        "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+        "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
+        "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "وَلَمْ يُولَدْ: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+        "en": "وَلَمْ يُولَدْ: Izhar shafawi — clear mim sakinah."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n11",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? يَدْخُلُونَ",
+        "en": "Which tajweed rule is here? يَدْخُلُونَ"
+       },
+       "options": [
+        "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
+        "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+        "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+        "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "يَدْخُلُونَ: কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা।",
+        "en": "يَدْخُلُونَ: Qalqalah — ق ط ب ج د with sukun, a slight bounce."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n12",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? حَسَدَ",
+        "en": "Which tajweed rule is here? حَسَدَ"
+       },
+       "options": [
+        "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+        "চিকন র (তারকীক) / Light ra (tarqiq)",
+        "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+        "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "حَسَدَ: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+        "en": "حَسَدَ: Strong qalqalah — a stronger bounce when stopping."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n13",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْمَغْضُوبِ",
+        "en": "Which tajweed rule is here? ٱلْمَغْضُوبِ"
+       },
+       "options": [
+        "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+        "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts",
+        "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+        "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "ٱلْمَغْضُوبِ: চাঁদের হরফ — ل পড়া হয়।",
+        "en": "ٱلْمَغْضُوبِ: Moon letter — the ل is read."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n14",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلنَّفَّـٰثَـٰتِ فِى",
+        "en": "Which tajweed rule is here? ٱلنَّفَّـٰثَـٰتِ فِى"
+       },
+       "options": [
+        "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+        "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+        "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+        "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "ٱلنَّفَّـٰثَـٰتِ فِى: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
+        "en": "ٱلنَّفَّـٰثَـٰتِ فِى: Sun letter — the ل is silent, the next letter doubles."
+       }
+      },
+      {
+       "id": "qur-q3-exam-n15",
+       "type": "mcq",
+       "skill": "grammar",
+       "prompt": {
+        "bn": "এখানে কোন তাজবীদ নিয়ম? ٱللَّهَ",
+        "en": "Which tajweed rule is here? ٱللَّهَ"
+       },
+       "options": [
+        "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+        "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+        "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+        "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "ٱللَّهَ: আল্লাহ শব্দের লাম মোটা।",
+        "en": "ٱللَّهَ: Heavy lam in the word Allah."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pora",
+   "skill": "reading",
+   "minutes": 10,
+   "title": {
+    "bn": "নিয়ম মেনে পড়া",
+    "en": "Reading with the rules"
+   },
+   "parts": [
+    {
+     "id": "pora-1",
+     "instructions": {
+      "bn": "প্রতিটি প্রশ্নে সঠিক উত্তর বাছুন।",
+      "en": "Choose the right answer for each question."
+     },
+     "questions": [
+      {
+       "id": "qur-q3-exam-p01",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? عَنْهُ مَالُهُۥ",
+        "en": "How is it read? عَنْهُ مَالُهُۥ"
+       },
+       "options": [
+        "‘আন্‌হু মা-লুহ্‌",
+        "মিন্‌ খাও-ফ্‌",
+        "ওয়ান্‌হার্‌",
+        "আগ্‌না- ‘আন্‌হ্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "عَنْهُ مَالُهُۥ = ‘আন্‌হু মা-লুহ্‌",
+        "en": "عَنْهُ مَالُهُۥ = ‘আন্‌হু মা-লুহ্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p02",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? يَكُن لَّهُۥ",
+        "en": "How is it read? يَكُن لَّهُۥ"
+       },
+       "options": [
+        "‘আ-বিদুঁম্‌ মা-",
+        "ইয়াকুল্‌ লাহ্‌",
+        "বিহিজা-রাতিঁম্‌ মিন্‌",
+        "কা‘আছ্‌ফিঁম্‌ মা’কূ--ল্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "يَكُن لَّهُۥ = ইয়াকুল্‌ লাহ্‌",
+        "en": "يَكُن لَّهُۥ = ইয়াকুল্‌ লাহ্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p03",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? ٱنۢبَعَثَ",
+        "en": "How is it read? ٱنۢبَعَثَ"
+       },
+       "options": [
+        "খাইরুল্‌ লাক্‌",
+        "যাঁম্‌ব্‌",
+        "ইঁম্‌বা‘আছ্‌",
+        "মিঁম্‌ বাই-ন্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "ٱنۢبَعَثَ = ইঁম্‌বা‘আছ্‌",
+        "en": "ٱنۢبَعَثَ = ইঁম্‌বা‘আছ্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p04",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? مِّن سِجِّيلٍ",
+        "en": "How is it read? مِّن سِجِّيلٍ"
+       },
+       "options": [
+        "মিং শার্‌",
+        "মিং জূ--‘",
+        "ওয়ামিং শার্‌",
+        "মিং সিজ্জী--ল্‌"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "مِّن سِجِّيلٍ = মিং সিজ্জী--ল্‌",
+        "en": "مِّن سِجِّيلٍ = মিং সিজ্জী--ল্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p05",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? كَيْدَهُمْ فِى",
+        "en": "How is it read? كَيْدَهُمْ فِى"
+       },
+       "options": [
+        "কাইদাহুম্‌ ফী-",
+        "লাম্‌ ইয়ালিদ্‌",
+        "ওয়ালাম্‌ ইয়াকুন্‌",
+        "আলাম্‌ ইয়াজ্‌‘আল্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "كَيْدَهُمْ فِى = কাইদাহুম্‌ ফী-",
+        "en": "كَيْدَهُمْ فِى = কাইদাহুম্‌ ফী-"
+       }
+      }
+     ]
+    },
+    {
+     "id": "pora-2",
+     "instructions": {
+      "bn": "বাকি প্রশ্নগুলোর উত্তর দিন।",
+      "en": "Answer the remaining questions."
+     },
+     "questions": [
+      {
+       "id": "qur-q3-exam-p06",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? تَرْمِيهِم بِحِجَارَةٍ",
+        "en": "How is it read? تَرْمِيهِم بِحِجَارَةٍ"
+       },
+       "options": [
+        "ক্বুলূ-বিহিঁম্‌ মা-",
+        "তার্‌মী-হিঁম্‌ বিহিজা-রহ্‌",
+        "ওয়ারা--’ইহিঁম্‌ মুহী--ত্ব্‌",
+        "কুংতুঁম্‌ বিহ্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "تَرْمِيهِم بِحِجَارَةٍ = তার্‌মী-হিঁম্‌ বিহিজা-রহ্‌",
+        "en": "تَرْمِيهِم بِحِجَارَةٍ = তার্‌মী-হিঁম্‌ বিহিজা-রহ্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p07",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? إِنَّ شَانِئَكَ",
+        "en": "How is it read? إِنَّ شَانِئَكَ"
+       },
+       "options": [
+        "হাঁম্মা-লাহ্‌",
+        "আল্‌জিঁন্নাহ্‌",
+        "ইঁন্না শা-নি’আক্‌",
+        "আল্‌খঁন্না--স্‌"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "إِنَّ شَانِئَكَ = ইঁন্না শা-নি’আক্‌",
+        "en": "إِنَّ شَانِئَكَ = ইঁন্না শা-নি’আক্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p08",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? يَدْخُلُونَ",
+        "en": "How is it read? يَدْخُلُونَ"
+       },
+       "options": [
+        "ইয়াজ্‌‘আল্‌",
+        "আত্ব্‌‘আমাহুম্‌",
+        "আল্‌’আব্‌তার্‌",
+        "ইয়াদ্‌খুলূ--ন্‌"
+       ],
+       "answer": 3,
+       "explain": {
+        "bn": "يَدْخُلُونَ = ইয়াদ্‌খুলূ--ন্‌",
+        "en": "يَدْخُلُونَ = ইয়াদ্‌খুলূ--ন্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p09",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? ٱلْكَوْثَرَ",
+        "en": "How is it read? ٱلْكَوْثَرَ"
+       },
+       "options": [
+        "আল্‌কাওছার্‌",
+        "ওয়াক্বব্‌",
+        "হাসাদ্‌",
+        "আ‘বুদ্‌"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "ٱلْكَوْثَرَ = আল্‌কাওছার্‌",
+        "en": "ٱلْكَوْثَرَ = আল্‌কাওছার্‌"
+       }
+      },
+      {
+       "id": "qur-q3-exam-p10",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কীভাবে পড়বেন? شَرِّ ٱلنَّفَّـٰثَـٰتِ",
+        "en": "How is it read? شَرِّ ٱلنَّفَّـٰثَـٰتِ"
+       },
+       "options": [
+        "লিল্‌মুছল্লী--ন্‌",
+        "শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌",
+        "ওয়াঁন্না--স্‌",
+        "ইয়াওমিদ্‌ দী--ন্‌"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "شَرِّ ٱلنَّفَّـٰثَـٰتِ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌",
+        "en": "شَرِّ ٱلنَّفَّـٰثَـٰتِ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tilawat",
+   "skill": "speaking",
+   "minutes": 10,
+   "title": {
+    "bn": "বলা ও তিলাওয়াত",
+    "en": "Speaking and recitation"
+   },
+   "parts": [
+    {
+     "id": "p1",
+     "instructions": {
+      "bn": "নূন সাকিন ও তানবীন",
+      "en": "Nun sakinah and tanween"
+     },
+     "task": {
+      "bn": "পর্দার উদাহরণগুলো নিয়ম মেনে পড়ুন।",
+      "en": "Read the examples on screen with the rules."
+     },
+     "checks": [
+      {
+       "any": [
+        "مِّنْ خَوْفٍۭ"
+       ],
+       "bn": "মিন্‌ খাও-ফ্‌ পড়েছেন",
+       "en": "You read مِّنْ خَوْفٍۭ"
+      },
+      {
+       "any": [
+        "وَٱنْحَرْ"
+       ],
+       "bn": "ওয়ান্‌হার্‌ পড়েছেন",
+       "en": "You read وَٱنْحَرْ"
+      },
+      {
+       "any": [
+        "أَنتُمْ"
+       ],
+       "bn": "আংতুম্‌ পড়েছেন",
+       "en": "You read أَنتُمْ"
+      },
+      {
+       "any": [
+        "مِن شَرِّ"
+       ],
+       "bn": "মিং শার্‌ পড়েছেন",
+       "en": "You read مِن شَرِّ"
+      }
+     ],
+     "model": {
+      "target": "مِّنْ خَوْفٍۭ",
+      "bn": "নূন সাকিন ও তানবীন",
+      "en": "Nun sakinah and tanween"
+     }
+    },
+    {
+     "id": "p2",
+     "instructions": {
+      "bn": "মাদ্দ ও থামা",
+      "en": "Madd and stopping"
+     },
+     "task": {
+      "bn": "পর্দার উদাহরণগুলো ঠিক মাত্রায় পড়ুন।",
+      "en": "Read the examples on screen with the right length."
+     },
+     "checks": [
+      {
+       "any": [
+        "يَدَآ"
+       ],
+       "bn": "ইয়াদা- পড়েছেন",
+       "en": "You read يَدَآ"
+      },
+      {
+       "any": [
+        "أَبِى"
+       ],
+       "bn": "আবী- পড়েছেন",
+       "en": "You read أَبِى"
+      },
+      {
+       "any": [
+        "ضَآلًّا"
+       ],
+       "bn": "দ্বা---ল্লা- পড়েছেন",
+       "en": "You read ضَآلًّا"
+      },
+      {
+       "any": [
+        "تَحَـٰٓضُّونَ"
+       ],
+       "bn": "তাহা---দ্দ্বূ--ন্‌ পড়েছেন",
+       "en": "You read تَحَـٰٓضُّونَ"
+      }
+     ],
+     "model": {
+      "target": "يَدَآ",
+      "bn": "মাদ্দ ও থামা",
+      "en": "Madd and stopping"
+     }
+    }
+   ]
+  }
+ ]
+}

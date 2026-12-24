@@ -128,13 +128,29 @@ def _best_unit(user, lang, level):
     return best
 
 
-def free_lessons_left(user, now=None):
+def free_courses():
+    """Courses whose core learning is free for everyone (course.json ``free``):
+    Quran Shikhi (owner 3 Nov: "core learning free", no ads)."""
+    out = set()
+    for lang in C.courses():
+        b = C.bundle(lang)
+        if b and b["course"].get("free"):
+            out.add(lang)
+    return out
+
+
+def free_lessons_left(user, now=None, lang=None):
+    """None = no limit. A free course (Quran Shikhi) never counts against —
+    nor uses up — the free plan's daily lessons of the paid courses."""
     if premium(user):
+        return None
+    free = free_courses()
+    if lang and lang in free:
         return None
     from .models import LtLesson
     d = (now or timezone.now()).astimezone(DHAKA).date()
     used = LtLesson.objects.filter(user=user, started_at__gte=_day_start(d),
-                                   started_at__lt=_day_start(d + timedelta(days=1))).count()
+                                   started_at__lt=_day_start(d + timedelta(days=1))).exclude(lang__in=free).count()
     return max(0, FREE_LESSONS_PER_DAY - used)
 
 
@@ -178,7 +194,8 @@ def path(user, lang, level):
             "units": units, "exams": exams,
             "counts": {"units": s.get("units"), "lessons": s.get("lessons"), "items": s.get("items")},
             "summary": summary(user, lang),
-            "gates": {"premium": premium(user), "free_lessons_left_today": free_lessons_left(user)},
+            "gates": {"premium": premium(user), "free_lessons_left_today": free_lessons_left(user, lang=lang),
+                      "free_course": bool(b["course"].get("free"))},
             "audio": b["course"].get("audio"), "write": b["course"].get("write"),
             "stt_locale": b["course"].get("stt_locale"), "tts_locale": b["course"].get("tts_locale"),
             "practice_label": C.PRACTICE_LABEL}
@@ -204,7 +221,7 @@ def lesson(user, lesson_id):
     if row is None:
         if not _lesson_open(user, b, level, lesson_id):
             raise TeachError("locked", 403)
-        left = free_lessons_left(user)
+        left = free_lessons_left(user, lang=lang)
         if left is not None and left <= 0:
             raise TeachError("daily_limit", 402, next_free_at=_day_start(today() + timedelta(days=1)).isoformat())
         try:
@@ -231,6 +248,12 @@ def lesson(user, lesson_id):
     out["stt_locale"] = b["course"].get("stt_locale")
     out["tts_locale"] = b["course"].get("tts_locale")
     out["script_kind"] = b["course"].get("script")
+    if b["course"].get("script") == "arabic":
+        out["rtl"] = True
+        out["pron_review"] = b["course"].get("pron_review")
+        out["speak_note"] = b["course"].get("speak_note")
+        out["sources"] = b["course"].get("sources")
+        out["trace_pass"] = (b["course"].get("write") or {}).get("trace_pass")
     return out
 
 
@@ -343,8 +366,6 @@ def card(user, lesson_id, item_id, mode, value):
         row = LtLesson.objects.filter(user=user, lesson_id=lesson_id).first()
         if row is None:
             raise TeachError("lesson_not_started", 409)
-    rules = b["course"].get("write") or {}
-    eq = rules.get("equivalents") or {}
     if mode == "check":
         _opts, key = C.quick_check(b, item, salt)
         try:
@@ -353,7 +374,9 @@ def card(user, lesson_id, item_id, mode, value):
             ok = False
         res.update(ok=ok, right=key)
     elif mode == "write":
-        r = C.write_check(C.write_text(item), str(value or "")[:200], eq)
+        # typing (Latin) · tracing (new scripts: {trace, strokes} measured on the phone) ·
+        # building a Quran word/ayah from its pieces (exact Tanzil order)
+        r = C.write_card(b, item, value)
         res.update(r)
         ok = r["ok"]
     elif mode == "speak":
@@ -361,7 +384,7 @@ def card(user, lesson_id, item_id, mode, value):
             res.update(ok=False, unavailable=True, pct=None)
             ok = None
         else:
-            r = C.pron_score(C.say_text(item), str(value or "")[:300], b["course"].get("pron_tips"))
+            r = C.speak_card(b, item, str(value or "")[:600])
             ok = r["pct"] >= C.SPEAK_PASS
             res.update(ok=ok, pct=r["pct"], words=r["words"], tip=r["tip"])
     elif mode == "listen":
@@ -644,12 +667,16 @@ def _exam(b, exam_id):
     raise TeachError("not_found", 404)
 
 
-def exam_modules_left(user, now=None):
+def exam_modules_left(user, now=None, lang=None):
     if premium(user):
+        return None
+    free = free_courses()
+    if lang and lang in free:
         return None
     from .models import LtAttempt
     now = now or timezone.now()
-    used = LtAttempt.objects.filter(user=user, kind="exam", started_at__gte=now - timedelta(days=7)).count()
+    used = LtAttempt.objects.filter(user=user, kind="exam", started_at__gte=now - timedelta(days=7)).exclude(
+        lang__in=free).count()
     return max(0, FREE_EXAM_MODULES_PER_WEEK - used)
 
 
@@ -677,7 +704,7 @@ def exam_state(user, exam_id):
     out = {"id": exam_id, "level": level, "title": e.get("title"), "label": e.get("label"),
            "open": open_, "modules": mods, "total_pct": total, "pass_pct": pass_pct,
            "passed": total is not None and total >= pass_pct,
-           "free_modules_left_week": exam_modules_left(user), "premium": premium(user),
+           "free_modules_left_week": exam_modules_left(user, lang=lang), "premium": premium(user),
            "practice_label": C.PRACTICE_LABEL}
     if out["passed"]:
         try:

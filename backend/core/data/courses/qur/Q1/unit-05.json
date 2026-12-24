@@ -1,0 +1,1118 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q1",
+ "unit": 5,
+ "id": "qur-q1-u05",
+ "version": 1,
+ "title": {
+  "bn": "জোড়া, মিল ও মাখরাজ",
+  "en": "Joining, look-alikes and makhraj"
+ },
+ "can_do": {
+  "bn": "জোড়া লাগা হরফ, একই রকম হরফ আলাদা করতে ও পুরো হরফমালা বলতে পারি।",
+  "en": "I can read joined letters, tell look-alike letters apart and say the whole alphabet."
+ },
+ "lessons": [
+  {
+   "id": "qur-q1-u05-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "হরফ জোড়া লাগানো",
+    "en": "Joining letters"
+   },
+   "intro": {
+    "bn": "এক রকম আকারের হরফ একসাথে শিখুন; জোড়া লাগলে শুরু ও মাঝে লেজ ছোট হয়ে যায়। লাম আর আলিফ মিলে বিশেষ রূপ (لا)।",
+    "en": "Learn letters of one shape together; when joined, tails shrink at the start and in the middle. Lam and alif make a special shape (لا)."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u05-j-ba",
+     "type": "letter",
+     "pos": "letter",
+     "target": "بتث",
+     "pron_bn": "বা - তা - ছা",
+     "bn": "জোড়া: বা - তা - ছা",
+     "en": "Joined: Ba - Ta - Tha",
+     "say": "باء تاء ثاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-jim",
+     "type": "letter",
+     "pos": "letter",
+     "target": "جحخ",
+     "pron_bn": "জীম - হা (হা-এ-হুত্তি) - খা",
+     "bn": "জোড়া: জীম - হা (হা-এ-হুত্তি) - খা",
+     "en": "Joined: Jim - Ha (deep) - Kha",
+     "say": "جيم حاء خاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-sin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "سشصض",
+     "pron_bn": "সীন - শীন - সোয়াদ - দোয়াদ",
+     "bn": "জোড়া: সীন - শীন - সোয়াদ - দোয়াদ",
+     "en": "Joined: Sin - Shin - Sad - Dad",
+     "say": "سين شين صاد ضاد",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-tta",
+     "type": "letter",
+     "pos": "letter",
+     "target": "طظعغ",
+     "pron_bn": "তোয়া - যোয়া - আইন - গাইন",
+     "bn": "জোড়া: তোয়া - যোয়া - আইন - গাইন",
+     "en": "Joined: Ta (heavy) - Dha (heavy) - Ain - Ghain",
+     "say": "طاء ظاء عين غين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-fa",
+     "type": "letter",
+     "pos": "letter",
+     "target": "فقكل",
+     "pron_bn": "ফা - ক্বাফ - কাফ - লাম",
+     "bn": "জোড়া: ফা - ক্বাফ - কাফ - লাম",
+     "en": "Joined: Fa - Qaf - Kaf - Lam",
+     "say": "فاء قاف كاف لام",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-mim",
+     "type": "letter",
+     "pos": "letter",
+     "target": "منهي",
+     "pron_bn": "মীম - নূন - হা (হা-এ-হাওয়াজ) - ইয়া",
+     "bn": "জোড়া: মীম - নূন - হা (হা-এ-হাওয়াজ) - ইয়া",
+     "en": "Joined: Mim - Nun - Ha (light) - Ya",
+     "say": "ميم نون هاء ياء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-alif",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ادذرزو",
+     "pron_bn": "আলিফ - দাল - যাল - রা - যা - ওয়াও",
+     "bn": "জোড়া: আলিফ - দাল - যাল - রা - যা - ওয়াও",
+     "en": "Joined: Alif - Dal - Dhal - Ra - Zay - Waw",
+     "say": "ألف دال ذال راء زاي واو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-j-lam-la",
+     "type": "letter",
+     "pos": "letter",
+     "target": "لا",
+     "pron_bn": "লাম-আলিফ (লা)",
+     "bn": "লাম-আলিফ — একসাথে বিশেষ রূপ",
+     "en": "Lam-alif — a special joined shape",
+     "say": "لام ألف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u05-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "একই রকম দেখতে হরফ",
+    "en": "Letters that look alike"
+   },
+   "explain": {
+    "bn": "অনেক হরফের মূল আকার একই — পার্থক্য শুধু নুকতায় (বিন্দু)। পড়ার সময় প্রথমে আকার, তারপর নুকতার সংখ্যা ও জায়গা (উপরে না নিচে) দেখুন। ভুল হরফ পড়লে শব্দের মানে বদলে যায়, তাই এখানে তাড়াহুড়ো নয়।",
+    "en": "Many letters share one basic shape and differ only in their dots. When reading, look at the shape first, then the number and place of the dots (above or below). A wrong letter changes the word."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u05-s-ba",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ب ت ث",
+     "pron_bn": "বা - তা - ছা",
+     "bn": "শুধু নুকতা আলাদা: নিচে ১, উপরে ২, উপরে ৩",
+     "en": "Only the dots differ: 1 below, 2 above, 3 above",
+     "say": "باء تاء ثاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-jim",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ج ح خ",
+     "pron_bn": "জীম - হা (হা-এ-হুত্তি) - খা",
+     "bn": "নুকতা: ج নিচে, ح নেই, خ উপরে",
+     "en": "Dots: ج below, ح none, خ above",
+     "say": "جيم حاء خاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-dal",
+     "type": "letter",
+     "pos": "letter",
+     "target": "د ذ",
+     "pron_bn": "দাল - যাল",
+     "bn": "ذ-এর উপরে একটি নুকতা",
+     "en": "ذ has one dot above",
+     "say": "دال ذال",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-ra",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ر ز",
+     "pron_bn": "রা - যা",
+     "bn": "ز-এর উপরে একটি নুকতা",
+     "en": "ز has one dot above",
+     "say": "راء زاي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-sin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "س ش",
+     "pron_bn": "সীন - শীন",
+     "bn": "ش-এর উপরে তিন নুকতা",
+     "en": "ش has three dots above",
+     "say": "سين شين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-sad",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ص ض",
+     "pron_bn": "সোয়াদ - দোয়াদ",
+     "bn": "ض-এর উপরে একটি নুকতা",
+     "en": "ض has one dot above",
+     "say": "صاد ضاد",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-tta",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ط ظ",
+     "pron_bn": "তোয়া - যোয়া",
+     "bn": "ظ-এর উপরে একটি নুকতা",
+     "en": "ظ has one dot above",
+     "say": "طاء ظاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-ain",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ع غ",
+     "pron_bn": "আইন - গাইন",
+     "bn": "غ-এর উপরে একটি নুকতা",
+     "en": "غ has one dot above",
+     "say": "عين غين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-fa",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ف ق",
+     "pron_bn": "ফা - ক্বাফ",
+     "bn": "ف-এ উপরে ১, ق-এ উপরে ২ নুকতা",
+     "en": "ف has 1 dot above, ق has 2",
+     "say": "فاء قاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q1-u05-s-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন হরফের নিচে একটি নুকতা?",
+      "en": "Which letter has one dot below?"
+     },
+     "options": [
+      "ت",
+      "ب",
+      "ث"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ب-এর নিচে একটি নুকতা।",
+      "en": "ب has one dot below."
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন হরফের উপরে তিন নুকতা?",
+      "en": "Which letter has three dots above?"
+     },
+     "options": [
+      "س",
+      "ش",
+      "ص"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ش-এর উপরে তিন নুকতা।",
+      "en": "ش has three dots above."
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোনটি খ (খা)?",
+      "en": "Which one is Kha?"
+     },
+     "options": [
+      "ح",
+      "ج",
+      "خ"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "خ-এর উপরে একটি নুকতা।",
+      "en": "خ has one dot above."
+     }
+    },
+    {
+     "id": "qur-q1-u05-s-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোনটি কাফ নয়, ক্বাফ?",
+      "en": "Which one is Qaf (not Fa)?"
+     },
+     "options": [
+      "ف",
+      "ق"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ق-এর উপরে দুই নুকতা।",
+      "en": "ق has two dots above."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u05-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাখরাজের ৫টি জায়গা",
+    "en": "The five makhraj areas"
+   },
+   "explain": {
+    "bn": "আরবি হরফের আওয়াজ পাঁচটি জায়গা থেকে আসে: মুখ ও গলার ফাঁকা জায়গা, গলা, জিহ্বা, দুই ঠোঁট আর নাক (গুন্নাহ)। হরফগুলো জায়গা অনুযায়ী: মুখ ও গলার ফাঁকা জায়গা (জাওফ) — ا و ي; গলার একেবারে ভেতরের অংশ (বুকের কাছে) — ء ه; গলার মাঝখান — ع ح; গলার উপরের অংশ (মুখের কাছে) — غ خ; জিহ্বার গোড়া — ق ك; জিহ্বার মাঝখান ও উপরের তালু — ج ش ي; জিহ্বার পাশ ও উপরের মাড়ির দাঁত — ض; জিহ্বার আগা — ت د ط ث ذ ظ ر ز س ص ل ن; দুই ঠোঁট — ب م و ف। নিজের মুখে জায়গাটা অনুভব করে পড়ুন; শিক্ষকের কাছে শুনে মিলিয়ে নিন।",
+    "en": "Arabic sounds come from five areas: the empty space of mouth and throat, the throat, the tongue, the lips and the nose (ghunnah). Letters by place: the empty space of mouth and throat (jawf) — ا و ي; the deepest part of the throat (near the chest) — ء ه; the middle of the throat — ع ح; the top of the throat (near the mouth) — غ خ; the back of the tongue — ق ك; the middle of the tongue and the hard palate — ج ش ي; the side of the tongue and the upper molars — ض; the tip of the tongue — ت د ط ث ذ ظ ر ز س ص ل ن; the lips — ب م و ف. Feel the place in your mouth; check with a teacher."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u05-r-jawf",
+     "type": "word",
+     "pos": "q",
+     "target": "لَا",
+     "pron_bn": "লা-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 96,
+      "a": 19,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "لَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 96,
+      "a": 19
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u05-r-throat_deep",
+     "type": "word",
+     "pos": "q",
+     "target": "رَّءَاهُ",
+     "pron_bn": "রা’আ--হ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 96,
+      "a": 7,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "رَّءَاهُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 96,
+      "a": 7
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u05-r-throat_mid",
+     "type": "word",
+     "pos": "q",
+     "target": "عَنِ",
+     "pron_bn": "‘আন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 102,
+      "a": 8,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "عَنِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 102,
+      "a": 8
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u05-r-throat_top",
+     "type": "word",
+     "pos": "q",
+     "target": "غَيْرُ",
+     "pron_bn": "গাই-র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 95,
+      "a": 6,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "غَيْرُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 95,
+      "a": 6
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u05-r-tongue_back",
+     "type": "word",
+     "pos": "q",
+     "target": "قَلَىٰ",
+     "pron_bn": "ক্বালা-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 93,
+      "a": 3,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "قَلَىٰ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 93,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u05-r-tongue_mid",
+     "type": "word",
+     "pos": "q",
+     "target": "أَجْرٌ",
+     "pron_bn": "আজ্‌র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 95,
+      "a": 6,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "أَجْرٌ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 95,
+      "a": 6
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q1-u05-r-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ع (আইন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ع (Ain) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "গলার মাঝখান / the middle of the throat",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "আইন-এর মাখরাজ: গলার মাঝখান।",
+      "en": "The makhraj of Ain: the middle of the throat."
+     }
+    },
+    {
+     "id": "qur-q1-u05-r-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ق (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ق (Qaf) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার গোড়া / the back of the tongue",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "ক্বাফ-এর মাখরাজ: জিহ্বার গোড়া।",
+      "en": "The makhraj of Qaf: the back of the tongue."
+     }
+    },
+    {
+     "id": "qur-q1-u05-r-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ض (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ض (Dad) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার আগা / the tip of the tongue",
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "দোয়াদ-এর মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত।",
+      "en": "The makhraj of Dad: the side of the tongue and the upper molars."
+     }
+    },
+    {
+     "id": "qur-q1-u05-r-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ف (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ف (Fa) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "জিহ্বার আগা / the tip of the tongue",
+      "দুই ঠোঁট / the lips"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "ফা-এর মাখরাজ: দুই ঠোঁট।",
+      "en": "The makhraj of Fa: the lips."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u05-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: পুরো হরফমালা",
+    "en": "Speaking: the whole alphabet"
+   },
+   "task": {
+    "bn": "মাইক চেপে ا থেকে ي পর্যন্ত সব হরফের নাম ক্রমে বলুন।",
+    "en": "Hold the mic and say all letter names from ا to ي in order."
+   },
+   "checks": [
+    {
+     "any": [
+      "ألف"
+     ],
+     "bn": "আলিফ বলেছেন",
+     "en": "You said Alif"
+    },
+    {
+     "any": [
+      "باء"
+     ],
+     "bn": "বা বলেছেন",
+     "en": "You said Ba"
+    },
+    {
+     "any": [
+      "تاء"
+     ],
+     "bn": "তা বলেছেন",
+     "en": "You said Ta"
+    },
+    {
+     "any": [
+      "ثاء"
+     ],
+     "bn": "ছা বলেছেন",
+     "en": "You said Tha"
+    },
+    {
+     "any": [
+      "جيم"
+     ],
+     "bn": "জীম বলেছেন",
+     "en": "You said Jim"
+    },
+    {
+     "any": [
+      "حاء"
+     ],
+     "bn": "হা (হা-এ-হুত্তি) বলেছেন",
+     "en": "You said Ha (deep)"
+    },
+    {
+     "any": [
+      "خاء"
+     ],
+     "bn": "খা বলেছেন",
+     "en": "You said Kha"
+    },
+    {
+     "any": [
+      "دال"
+     ],
+     "bn": "দাল বলেছেন",
+     "en": "You said Dal"
+    },
+    {
+     "any": [
+      "ذال"
+     ],
+     "bn": "যাল বলেছেন",
+     "en": "You said Dhal"
+    },
+    {
+     "any": [
+      "راء"
+     ],
+     "bn": "রা বলেছেন",
+     "en": "You said Ra"
+    },
+    {
+     "any": [
+      "زاي"
+     ],
+     "bn": "যা বলেছেন",
+     "en": "You said Zay"
+    },
+    {
+     "any": [
+      "سين"
+     ],
+     "bn": "সীন বলেছেন",
+     "en": "You said Sin"
+    },
+    {
+     "any": [
+      "شين"
+     ],
+     "bn": "শীন বলেছেন",
+     "en": "You said Shin"
+    },
+    {
+     "any": [
+      "صاد"
+     ],
+     "bn": "সোয়াদ বলেছেন",
+     "en": "You said Sad"
+    },
+    {
+     "any": [
+      "ضاد"
+     ],
+     "bn": "দোয়াদ বলেছেন",
+     "en": "You said Dad"
+    },
+    {
+     "any": [
+      "طاء"
+     ],
+     "bn": "তোয়া বলেছেন",
+     "en": "You said Ta (heavy)"
+    },
+    {
+     "any": [
+      "ظاء"
+     ],
+     "bn": "যোয়া বলেছেন",
+     "en": "You said Dha (heavy)"
+    },
+    {
+     "any": [
+      "عين"
+     ],
+     "bn": "আইন বলেছেন",
+     "en": "You said Ain"
+    },
+    {
+     "any": [
+      "غين"
+     ],
+     "bn": "গাইন বলেছেন",
+     "en": "You said Ghain"
+    },
+    {
+     "any": [
+      "فاء"
+     ],
+     "bn": "ফা বলেছেন",
+     "en": "You said Fa"
+    },
+    {
+     "any": [
+      "قاف"
+     ],
+     "bn": "ক্বাফ বলেছেন",
+     "en": "You said Qaf"
+    },
+    {
+     "any": [
+      "كاف"
+     ],
+     "bn": "কাফ বলেছেন",
+     "en": "You said Kaf"
+    },
+    {
+     "any": [
+      "لام"
+     ],
+     "bn": "লাম বলেছেন",
+     "en": "You said Lam"
+    },
+    {
+     "any": [
+      "ميم"
+     ],
+     "bn": "মীম বলেছেন",
+     "en": "You said Mim"
+    },
+    {
+     "any": [
+      "نون"
+     ],
+     "bn": "নূন বলেছেন",
+     "en": "You said Nun"
+    },
+    {
+     "any": [
+      "واو"
+     ],
+     "bn": "ওয়াও বলেছেন",
+     "en": "You said Waw"
+    },
+    {
+     "any": [
+      "هاء"
+     ],
+     "bn": "হা (হা-এ-হাওয়াজ) বলেছেন",
+     "en": "You said Ha (light)"
+    },
+    {
+     "any": [
+      "همزة"
+     ],
+     "bn": "হামযা বলেছেন",
+     "en": "You said Hamza"
+    },
+    {
+     "any": [
+      "ياء"
+     ],
+     "bn": "ইয়া বলেছেন",
+     "en": "You said Ya"
+    }
+   ],
+   "model": {
+    "target": "ألف باء تاء ثاء جيم حاء خاء دال ذال راء زاي سين شين صاد ضاد طاء ظاء عين غين فاء قاف كاف لام ميم نون واو هاء همزة ياء",
+    "bn": "আলিফ - বা - তা - ছা - জীম - হা (হা-এ-হুত্তি) - খা - দাল - যাল - রা …",
+    "en": "Alif - Ba - Ta - Tha - Jim - Ha (deep) - Kha - Dal - Dhal - Ra …"
+   },
+   "items": [
+    {
+     "id": "qur-q1-u05-sp-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عَ",
+     "pron_bn": "আ",
+     "bn": "আ — যবর দিয়ে",
+     "en": "‘a — with fatha",
+     "say": "عَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u05-sp-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قَ",
+     "pron_bn": "ক্বা",
+     "bn": "ক্বা — যবর দিয়ে",
+     "en": "qa — with fatha",
+     "say": "قَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q1-u05-sp-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضَ",
+     "pron_bn": "দা",
+     "bn": "দা — যবর দিয়ে",
+     "en": "da — with fatha",
+     "say": "ضَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q1-u05-t01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ث",
+     "en": "What is this letter called? ث"
+    },
+    "options": [
+     "ছা / Tha",
+     "লাম / Lam",
+     "মীম / Mim",
+     "নূন / Nun"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ث = ছা।",
+     "en": "ث = Tha."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ذ",
+     "en": "What is this letter called? ذ"
+    },
+    "options": [
+     "দাল / Dal",
+     "যাল / Dhal",
+     "রা / Ra",
+     "যা / Zay"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ذ = যাল।",
+     "en": "ذ = Dhal."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ظ",
+     "en": "What is this letter called? ظ"
+    },
+    "options": [
+     "দোয়াদ / Dad",
+     "তোয়া / Ta (heavy)",
+     "যোয়া / Dha (heavy)",
+     "আইন / Ain"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "ظ = যোয়া।",
+     "en": "ظ = Dha (heavy)."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t04",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? غ",
+     "en": "What is this letter called? غ"
+    },
+    "options": [
+     "দাল / Dal",
+     "যাল / Dhal",
+     "রা / Ra",
+     "গাইন / Ghain"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "غ = গাইন।",
+     "en": "غ = Ghain."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ح (হা (হা-এ-হুত্তি)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ح (Ha (deep)) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "গলার মাঝখান / the middle of the throat",
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "হা (হা-এ-হুত্তি)-এর মাখরাজ: গলার মাঝখান।",
+     "en": "The makhraj of Ha (deep): the middle of the throat."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ش (শীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ش (Shin) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "দুই ঠোঁট / the lips",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "শীন-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
+     "en": "The makhraj of Shin: the middle of the tongue and the hard palate."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "م (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "م (Mim) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips",
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "মীম-এর মাখরাজ: দুই ঠোঁট।",
+     "en": "The makhraj of Mim: the lips."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ه (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ه (Ha (light)) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips",
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "হা (হা-এ-হাওয়াজ)-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
+     "en": "The makhraj of Ha (light): the deepest part of the throat (near the chest)."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি আইন-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Ain — at the start of a word?"
+    },
+    "options": [
+     "عـ",
+     "غـ",
+     "فـ",
+     "قـ"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "আইন শব্দের শুরুতে: عـ",
+     "en": "Ain at the start of a word: عـ"
+    }
+   },
+   {
+    "id": "qur-q1-u05-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি হা (হা-এ-হাওয়াজ)-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Ha (light) — at the start of a word?"
+    },
+    "options": [
+     "يـ",
+     "هـ",
+     "ـا",
+     "بـ"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: هـ",
+     "en": "Ha (light) at the start of a word: هـ"
+    }
+   },
+   {
+    "id": "qur-q1-u05-t11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোন হরফ পরের হরফের সাথে জোড়া লাগে না?",
+     "en": "Which letter never joins the next one?"
+    },
+    "options": [
+     "ب",
+     "د",
+     "م"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "د (দাল) পরের হরফের সাথে জোড়া লাগে না।",
+     "en": "د (Dal) never joins the next letter."
+    }
+   },
+   {
+    "id": "qur-q1-u05-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ক্রমে সাজান",
+     "en": "Put in alphabet order"
+    },
+    "answer": [
+     "ك",
+     "ل",
+     "م",
+     "ن"
+    ],
+    "explain": {
+     "bn": "ক্রম: ك ل م ن",
+     "en": "Order: ك ل م ن"
+    }
+   }
+  ]
+ }
+}

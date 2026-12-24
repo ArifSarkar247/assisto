@@ -62,11 +62,11 @@ SCRIPTS = {
 }
 
 LESSON_KINDS = ("letters", "vocab", "phrases", "sentences", "grammar",
-                "reading", "listening", "writing", "speaking")
+                "reading", "listening", "writing", "speaking", "ayat")
 # Every unit must teach all of these (letters only where the course needs it).
 REQUIRED_KINDS = ("vocab", "phrases", "sentences", "grammar", "reading",
                   "listening", "writing", "speaking")
-ITEM_TYPES = ("letter", "sound", "word", "phrase", "sentence")
+ITEM_TYPES = ("letter", "sound", "word", "phrase", "sentence", "ayah")
 POS = ("noun", "verb", "adj", "adv", "pron", "prep", "conj", "num", "art",
        "interj", "phrase", "sentence", "letter", "sound", "q")
 EX_TYPES = ("mcq", "tf", "gap", "order", "listen_mcq", "type")
@@ -409,6 +409,21 @@ LANG_RULES = {
         "pron_min": 0.45,
     },
 }
+
+
+def _quran_plugin():
+    """The Quran Shikhi rules (lp_course_quran) — also when this file runs as a script."""
+    try:
+        from . import lp_course_quran as Q
+    except ImportError:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lp_course_quran as Q  # noqa: E402
+    r = Q.rules()
+    r["strings"] = Q.course_strings_problems
+    return r
+
+
+LANG_RULES["qur"] = _quran_plugin()
 
 
 # --------------------------------------------------------------------------
@@ -853,7 +868,7 @@ def check_course(root):
                     if iid in seen_ids:
                         rec["errors"].append("duplicate id")
                     seen_ids.add(iid)
-                    check_item(lang, it, lex, known, rec)
+                    (LANG_RULES.get(lang, {}).get("check_item") or check_item)(lang, it, lex, known, rec)
                     key = (it.get("type"), _txt(it.get("target")).strip().lower())
                     if key in seen_targets and it.get("type") in ("word", "phrase", "sentence"):
                         rec["flags"].append(f"same target already taught in {seen_targets[key]}")
@@ -870,7 +885,7 @@ def check_course(root):
                     if rec["errors"]:
                         rec["state"] = "fail"
                         summ["errors"].append(f"{ex.get('id')}: " + "; ".join(rec["errors"][:2]))
-            missing = [k for k in REQUIRED_KINDS if k not in kinds]
+            missing = [k for k in (plan.get("required_kinds") or REQUIRED_KINDS) if k not in kinds]
             if missing:
                 summ["errors"].append(f"{uid}: missing lesson kinds {missing}")
             test = u.get("test") or {}
@@ -891,6 +906,10 @@ def check_course(root):
                     summ["errors"].append(f"{q.get('id')}: " + "; ".join(rec["errors"][:2]))
             if qs:
                 summ["tests"] += 1
+        strings = LANG_RULES.get(lang, {}).get("strings")
+        if strings:
+            for doc in list(units) + list(exams):
+                summ["errors"].extend(strings(doc, doc.get("_file") or doc.get("id") or "file"))
         for ex in exams:
             check_exam(lang, lvl, ex, res, plan)
             r = res.items.get(ex.get("id") or ex.get("_file"))

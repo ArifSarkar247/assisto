@@ -1,0 +1,1273 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 2,
+ "id": "qur-q2-u02",
+ "version": 1,
+ "title": {
+  "bn": "তানবীন (দুই যবর, দুই যের, দুই পেশ)",
+  "en": "Tanween (double vowels)"
+ },
+ "can_do": {
+  "bn": "তানবীনওয়ালা হরফ ও শব্দ \"ন\"-এর আওয়াজসহ পড়তে পারি।",
+  "en": "I can read letters and words with tanween (the extra n)."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u02-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "দুই যবর ( ـً )",
+    "en": "Fathatan ( ـً )"
+   },
+   "intro": {
+    "bn": "দুই যবর = যবর + \"ন\": بً = \"বান\"। এই \"ন\" লেখা থাকে না, কিন্তু পড়া হয়।",
+    "en": "Two fathas = fatha + \"n\": بً = \"ban\". The n is not written but read."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u02-ft-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بً",
+     "pron_bn": "বান",
+     "bn": "বান — দুই যবর",
+     "en": "ban — fathatan",
+     "say": "بً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تً",
+     "pron_bn": "তান",
+     "bn": "তান — দুই যবর",
+     "en": "tan — fathatan",
+     "say": "تً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جً",
+     "pron_bn": "জান",
+     "bn": "জান — দুই যবর",
+     "en": "jan — fathatan",
+     "say": "جً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دً",
+     "pron_bn": "দান",
+     "bn": "দান — দুই যবর",
+     "en": "dan — fathatan",
+     "say": "دً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رً",
+     "pron_bn": "রান",
+     "bn": "রান — দুই যবর",
+     "en": "ran — fathatan",
+     "say": "رً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سً",
+     "pron_bn": "সান",
+     "bn": "সান — দুই যবর",
+     "en": "san — fathatan",
+     "say": "سً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-sad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "صً",
+     "pron_bn": "সান",
+     "bn": "সান — দুই যবর",
+     "en": "san — fathatan",
+     "say": "صً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-ft-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طً",
+     "pron_bn": "তান",
+     "bn": "তান — দুই যবর",
+     "en": "tan — fathatan",
+     "say": "طً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-ft-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "فً",
+     "pron_bn": "ফান",
+     "bn": "ফান — দুই যবর",
+     "en": "fan — fathatan",
+     "say": "فً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قً",
+     "pron_bn": "ক্বান",
+     "bn": "ক্বান — দুই যবর",
+     "en": "qan — fathatan",
+     "say": "قً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-ft-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كً",
+     "pron_bn": "কান",
+     "bn": "কান — দুই যবর",
+     "en": "kan — fathatan",
+     "say": "كً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لً",
+     "pron_bn": "লান",
+     "bn": "লান — দুই যবর",
+     "en": "lan — fathatan",
+     "say": "لً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مً",
+     "pron_bn": "মান",
+     "bn": "মান — দুই যবর",
+     "en": "man — fathatan",
+     "say": "مً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-ft-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نً",
+     "pron_bn": "নান",
+     "bn": "নান — দুই যবর",
+     "en": "nan — fathatan",
+     "say": "نً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u02-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "দুই যের ( ـٍ )",
+    "en": "Kasratan ( ـٍ )"
+   },
+   "intro": {
+    "bn": "দুই যের = \"ইন\": بٍ = \"বিন\"।",
+    "en": "Two kasras = \"in\": بٍ = \"bin\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u02-kt-tha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ثٍ",
+     "pron_bn": "ছিন",
+     "bn": "ছিন — দুই যের",
+     "en": "thin — kasratan",
+     "say": "ثٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-hha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "حٍ",
+     "pron_bn": "হিন",
+     "bn": "হিন — দুই যের",
+     "en": "hin — kasratan",
+     "say": "حٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خٍ",
+     "pron_bn": "খিন",
+     "bn": "খিন — দুই যের",
+     "en": "khin — kasratan",
+     "say": "خٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-kt-dhal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ذٍ",
+     "pron_bn": "যিন",
+     "bn": "যিন — দুই যের",
+     "en": "dhin — kasratan",
+     "say": "ذٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-zay",
+     "type": "sound",
+     "pos": "sound",
+     "target": "زٍ",
+     "pron_bn": "যিন",
+     "bn": "যিন — দুই যের",
+     "en": "zin — kasratan",
+     "say": "زٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "شٍ",
+     "pron_bn": "শিন",
+     "bn": "শিন — দুই যের",
+     "en": "shin — kasratan",
+     "say": "شٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضٍ",
+     "pron_bn": "দিন",
+     "bn": "দিন — দুই যের",
+     "en": "din — kasratan",
+     "say": "ضٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-kt-zha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ظٍ",
+     "pron_bn": "যিন",
+     "bn": "যিন — দুই যের",
+     "en": "dhin — kasratan",
+     "say": "ظٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-kt-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عٍ",
+     "pron_bn": "ইন",
+     "bn": "ইন — দুই যের",
+     "en": "‘in — kasratan",
+     "say": "عٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-ghain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "غٍ",
+     "pron_bn": "গিন",
+     "bn": "গিন — দুই যের",
+     "en": "ghin — kasratan",
+     "say": "غٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-kt-waw",
+     "type": "sound",
+     "pos": "sound",
+     "target": "وٍ",
+     "pron_bn": "ওয়িন",
+     "bn": "ওয়িন — দুই যের",
+     "en": "win — kasratan",
+     "say": "وٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هٍ",
+     "pron_bn": "হিন",
+     "bn": "হিন — দুই যের",
+     "en": "hin — kasratan",
+     "say": "هٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-ya",
+     "type": "sound",
+     "pos": "sound",
+     "target": "يٍ",
+     "pron_bn": "ইয়িন",
+     "bn": "ইয়িন — দুই যের",
+     "en": "yin — kasratan",
+     "say": "يٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-kt-hamza",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أٍ",
+     "pron_bn": "ইন",
+     "bn": "ইন — দুই যের",
+     "en": "’in — kasratan",
+     "say": "أٍ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u02-l03",
+   "kind": "letters",
+   "title": {
+    "bn": "দুই পেশ ( ـٌ )",
+    "en": "Dammatan ( ـٌ )"
+   },
+   "intro": {
+    "bn": "দুই পেশ = \"উন\": بٌ = \"বুন\"।",
+    "en": "Two dammas = \"un\": بٌ = \"bun\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u02-dt-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بٌ",
+     "pron_bn": "বুন",
+     "bn": "বুন — দুই পেশ",
+     "en": "bun — dammatan",
+     "say": "بٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تٌ",
+     "pron_bn": "তুন",
+     "bn": "তুন — দুই পেশ",
+     "en": "tun — dammatan",
+     "say": "تٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جٌ",
+     "pron_bn": "জুন",
+     "bn": "জুন — দুই পেশ",
+     "en": "jun — dammatan",
+     "say": "جٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دٌ",
+     "pron_bn": "দুন",
+     "bn": "দুন — দুই পেশ",
+     "en": "dun — dammatan",
+     "say": "دٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رٌ",
+     "pron_bn": "রুন",
+     "bn": "রুন — দুই পেশ",
+     "en": "run — dammatan",
+     "say": "رٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سٌ",
+     "pron_bn": "সুন",
+     "bn": "সুন — দুই পেশ",
+     "en": "sun — dammatan",
+     "say": "سٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-sad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "صٌ",
+     "pron_bn": "সুন",
+     "bn": "সুন — দুই পেশ",
+     "en": "sun — dammatan",
+     "say": "صٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-dt-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طٌ",
+     "pron_bn": "তুন",
+     "bn": "তুন — দুই পেশ",
+     "en": "tun — dammatan",
+     "say": "طٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-dt-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "فٌ",
+     "pron_bn": "ফুন",
+     "bn": "ফুন — দুই পেশ",
+     "en": "fun — dammatan",
+     "say": "فٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قٌ",
+     "pron_bn": "ক্বুন",
+     "bn": "ক্বুন — দুই পেশ",
+     "en": "qun — dammatan",
+     "say": "قٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u02-dt-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كٌ",
+     "pron_bn": "কুন",
+     "bn": "কুন — দুই পেশ",
+     "en": "kun — dammatan",
+     "say": "كٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لٌ",
+     "pron_bn": "লুন",
+     "bn": "লুন — দুই পেশ",
+     "en": "lun — dammatan",
+     "say": "لٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مٌ",
+     "pron_bn": "মুন",
+     "bn": "মুন — দুই পেশ",
+     "en": "mun — dammatan",
+     "say": "مٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-dt-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نٌ",
+     "pron_bn": "নুন",
+     "bn": "নুন — দুই পেশ",
+     "en": "nun — dammatan",
+     "say": "نٌ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u02-l04",
+   "kind": "grammar",
+   "title": {
+    "bn": "তানবীন — কুরআনের শব্দে",
+    "en": "Tanween in Quran words"
+   },
+   "explain": {
+    "bn": "শব্দের শেষে দুই যবর/যের/পেশ থাকলে শেষে একটা \"ন\" যোগ হয় (আন/ইন/উন)। আয়াতের শেষে থামলে দুই যবর \"আ\" টেনে, দুই যের/পেশ জযম হয়ে থামে — উচ্চারণ লাইনে সেটাই দেখানো।",
+    "en": "Double vowels at the end of a word add an \"n\" (an/in/un). When you stop at the end, fathatan becomes a long \"a\" and kasratan/dammatan become a sukun — the pronunciation line shows that."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u02-w1",
+     "type": "word",
+     "pos": "q",
+     "target": "غَاسِقٍ",
+     "pron_bn": "গা-সিক্ব্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "غَاسِقٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w2",
+     "type": "word",
+     "pos": "q",
+     "target": "حَاسِدٍ",
+     "pron_bn": "হা-সিদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 113,
+      "a": 5,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "حَاسِدٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w3",
+     "type": "word",
+     "pos": "q",
+     "target": "أَحَدٌ",
+     "pron_bn": "আহাদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 1,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "أَحَدٌ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w4",
+     "type": "word",
+     "pos": "q",
+     "target": "كُفُوًا",
+     "pron_bn": "কুফুওয়া-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 4,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "كُفُوًا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w5",
+     "type": "word",
+     "pos": "q",
+     "target": "أَحَدٌۢ",
+     "pron_bn": "আহাদ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 112,
+      "a": 4,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "أَحَدٌۢ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 112,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w6",
+     "type": "word",
+     "pos": "q",
+     "target": "لَهَبٍ",
+     "pron_bn": "লাহাব্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "لَهَبٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w7",
+     "type": "word",
+     "pos": "q",
+     "target": "نَارًا",
+     "pron_bn": "না-রা-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 3,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "نَارًا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u02-w8",
+     "type": "word",
+     "pos": "q",
+     "target": "حَبْلٌ",
+     "pron_bn": "হাব্‌ল্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 5,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "حَبْلٌ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 5
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u02-w-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? غَاسِقٍ",
+      "en": "How is it read? غَاسِقٍ"
+     },
+     "options": [
+      "গা-সিক্ব্‌",
+      "হা-সিদ্‌",
+      "আহাদ্‌",
+      "কুফুওয়া-"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "غَاسِقٍ = গা-সিক্ব্‌",
+      "en": "غَاسِقٍ = গা-সিক্ব্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u02-w-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? حَاسِدٍ",
+      "en": "How is it read? حَاسِدٍ"
+     },
+     "options": [
+      "আহাদ্‌",
+      "হা-সিদ্‌",
+      "কুফুওয়া-",
+      "লাহাব্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "حَاسِدٍ = হা-সিদ্‌",
+      "en": "حَاسِدٍ = হা-সিদ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u02-w-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? أَحَدٌ",
+      "en": "How is it read? أَحَدٌ"
+     },
+     "options": [
+      "কুফুওয়া-",
+      "লাহাব্‌",
+      "আহাদ্‌",
+      "না-রা-"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "أَحَدٌ = আহাদ্‌",
+      "en": "أَحَدٌ = আহাদ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u02-w-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? كُفُوًا",
+      "en": "How is it read? كُفُوًا"
+     },
+     "options": [
+      "লাহাব্‌",
+      "না-রা-",
+      "হাব্‌ল্‌",
+      "কুফুওয়া-"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "كُفُوًا = কুফুওয়া-",
+      "en": "كُفُوًا = কুফুওয়া-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u02-l05",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: তানবীন",
+    "en": "Speaking: tanween"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই তিনটি তানবীন পড়ুন।",
+    "en": "Hold the mic and read these tanween drills."
+   },
+   "checks": [
+    {
+     "any": [
+      "بً"
+     ],
+     "bn": "বান বলেছেন",
+     "en": "You said بً"
+    },
+    {
+     "any": [
+      "تً"
+     ],
+     "bn": "তান বলেছেন",
+     "en": "You said تً"
+    },
+    {
+     "any": [
+      "جً"
+     ],
+     "bn": "জান বলেছেন",
+     "en": "You said جً"
+    }
+   ],
+   "model": {
+    "target": "بً تً جً",
+    "bn": "বান - তান - জান",
+    "en": "ban - tan - jan"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u02-sp1",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بً",
+     "pron_bn": "বান",
+     "bn": "বান — দুই যবর",
+     "en": "ban — fathatan",
+     "say": "بً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-sp2",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تً",
+     "pron_bn": "তান",
+     "bn": "তান — দুই যবর",
+     "en": "tan — fathatan",
+     "say": "تً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u02-sp3",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جً",
+     "pron_bn": "জান",
+     "bn": "জান — দুই যবর",
+     "en": "jan — fathatan",
+     "say": "جً",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u02-t01",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? بً",
+     "en": "How is it read? بً"
+    },
+    "options": [
+     "বান",
+     "তান",
+     "জান",
+     "দান"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "بً = বান",
+     "en": "بً = বান"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t02",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? طً",
+     "en": "How is it read? طً"
+    },
+    "options": [
+     "কান",
+     "তান",
+     "লান",
+     "মান"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "طً = তান",
+     "en": "طً = তান"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t03",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ثٍ",
+     "en": "How is it read? ثٍ"
+    },
+    "options": [
+     "যিন",
+     "শিন",
+     "ছিন",
+     "দিন"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "ثٍ = ছিন",
+     "en": "ثٍ = ছিন"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t04",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ظٍ",
+     "en": "How is it read? ظٍ"
+    },
+    "options": [
+     "বুন",
+     "তুন",
+     "জুন",
+     "যিন"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "ظٍ = যিন",
+     "en": "ظٍ = যিন"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t05",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? بٌ",
+     "en": "How is it read? بٌ"
+    },
+    "options": [
+     "বুন",
+     "ক্বুন",
+     "কুন",
+     "লুন"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "بٌ = বুন",
+     "en": "بٌ = বুন"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t06",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? طٌ",
+     "en": "How is it read? طٌ"
+    },
+    "options": [
+     "জান",
+     "তুন",
+     "দান",
+     "রান"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "طٌ = তুন",
+     "en": "طٌ = তুন"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? غَاسِقٍ",
+     "en": "How is it read? غَاسِقٍ"
+    },
+    "options": [
+     "আহাদ্‌",
+     "গা-সিক্ব্‌",
+     "কুফুওয়া-",
+     "লাহাব্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "غَاسِقٍ = গা-সিক্ব্‌",
+     "en": "غَاسِقٍ = গা-সিক্ব্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? حَاسِدٍ",
+     "en": "How is it read? حَاسِدٍ"
+    },
+    "options": [
+     "কুফুওয়া-",
+     "লাহাব্‌",
+     "হা-সিদ্‌",
+     "না-রা-"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "حَاسِدٍ = হা-সিদ্‌",
+     "en": "حَاسِدٍ = হা-সিদ্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u02-t09",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "بً কীভাবে পড়বেন?",
+     "en": "How is بً read?"
+    },
+    "options": [
+     "বা",
+     "বান",
+     "বিন"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "দুই যবর = আন: বান।",
+     "en": "Fathatan = an: ban."
+    }
+   },
+   {
+    "id": "qur-q2-u02-t10",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটি দুই পেশ?",
+     "en": "Which is dammatan?"
+    },
+    "options": [
+     "ـٌ",
+     "ـً",
+     "ـٍ"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ـٌ = দুই পেশ।",
+     "en": "ـٌ = dammatan."
+    }
+   },
+   {
+    "id": "qur-q2-u02-t11",
+    "type": "tf",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "তানবীনের \"ন\" আলাদা হরফ হয়ে লেখা থাকে।",
+     "en": "The n of tanween is written as a separate letter."
+    },
+    "answer": false,
+    "explain": {
+     "bn": "না — শুধু চিহ্ন দিয়ে বোঝানো হয়।",
+     "en": "No — only the double mark shows it."
+    }
+   },
+   {
+    "id": "qur-q2-u02-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "সাজান: আন, ইন, উন",
+     "en": "Order: an, in, un"
+    },
+    "answer": [
+     "بً",
+     "بٍ",
+     "بٌ"
+    ],
+    "explain": {
+     "bn": "بً বান, بٍ বিন, بٌ বুন",
+     "en": "بً ban, بٍ bin, بٌ bun"
+    }
+   }
+  ]
+ }
+}

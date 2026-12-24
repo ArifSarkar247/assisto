@@ -1,0 +1,1450 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 5,
+ "id": "qur-q2-u05",
+ "version": 1,
+ "title": {
+  "bn": "মাদ্দ (টেনে পড়া)",
+  "en": "Madd (lengthening)"
+ },
+ "can_do": {
+  "bn": "মাদ্দের হরফ, খাড়া চিহ্ন ও লীন ঠিক মাত্রায় পড়তে পারি।",
+  "en": "I can stretch madd letters and marks to the right length."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u05-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "মাদ্দ — আলিফ দিয়ে",
+    "en": "Madd with alif"
+   },
+   "intro": {
+    "bn": "যবরের পরে খালি আলিফ থাকলে \"আ\" দুই মাত্রা টেনে পড়ুন (এক মাত্রা ≈ একটা আঙুল খোলার সময়): بَا = \"বা-\"।",
+    "en": "An empty alif after a fatha stretches the \"a\" to two counts (one count ≈ opening one finger): بَا = \"baa\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-ma-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بَا",
+     "pron_bn": "বা-",
+     "bn": "বা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "baa — madd alif, 2 counts",
+     "say": "بَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تَا",
+     "pron_bn": "তা-",
+     "bn": "তা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "taa — madd alif, 2 counts",
+     "say": "تَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جَا",
+     "pron_bn": "জা-",
+     "bn": "জা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "jaa — madd alif, 2 counts",
+     "say": "جَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دَا",
+     "pron_bn": "দা-",
+     "bn": "দা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "daa — madd alif, 2 counts",
+     "say": "دَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رَا",
+     "pron_bn": "রা-",
+     "bn": "রা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "raa — madd alif, 2 counts",
+     "say": "رَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سَا",
+     "pron_bn": "সা-",
+     "bn": "সা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "saa — madd alif, 2 counts",
+     "say": "سَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قَا",
+     "pron_bn": "ক্বা-",
+     "bn": "ক্বা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "qaa — madd alif, 2 counts",
+     "say": "قَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u05-ma-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كَا",
+     "pron_bn": "কা-",
+     "bn": "কা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "kaa — madd alif, 2 counts",
+     "say": "كَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لَا",
+     "pron_bn": "লা-",
+     "bn": "লা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "laa — madd alif, 2 counts",
+     "say": "لَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مَا",
+     "pron_bn": "মা-",
+     "bn": "মা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "maa — madd alif, 2 counts",
+     "say": "مَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نَا",
+     "pron_bn": "না-",
+     "bn": "না- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "naa — madd alif, 2 counts",
+     "say": "نَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ma-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هَا",
+     "pron_bn": "হা-",
+     "bn": "হা- — মাদ্দ আলিফ, ২ মাত্রা",
+     "en": "haa — madd alif, 2 counts",
+     "say": "هَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u05-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "মাদ্দ — ي ও و দিয়ে",
+    "en": "Madd with ي and و"
+   },
+   "intro": {
+    "bn": "যেরের পরে জযমহীন ي = \"ঈ\" টানা; পেশের পরে জযমহীন و = \"ঊ\" টানা — দুই মাত্রা।",
+    "en": "An unmarked ي after a kasra = long \"ee\"; an unmarked و after a damma = long \"oo\" — two counts."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-mi-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بِي",
+     "pron_bn": "বী-",
+     "bn": "বী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "bee — madd ya, 2 counts",
+     "say": "بِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بُو",
+     "pron_bn": "বূ-",
+     "bn": "বূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "boo — madd waw, 2 counts",
+     "say": "بُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mi-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تِي",
+     "pron_bn": "তী-",
+     "bn": "তী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "tee — madd ya, 2 counts",
+     "say": "تِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تُو",
+     "pron_bn": "তূ-",
+     "bn": "তূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "too — madd waw, 2 counts",
+     "say": "تُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mi-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جِي",
+     "pron_bn": "জী-",
+     "bn": "জী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "jee — madd ya, 2 counts",
+     "say": "جِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جُو",
+     "pron_bn": "জূ-",
+     "bn": "জূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "joo — madd waw, 2 counts",
+     "say": "جُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mi-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لِي",
+     "pron_bn": "লী-",
+     "bn": "লী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "lee — madd ya, 2 counts",
+     "say": "لِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لُو",
+     "pron_bn": "লূ-",
+     "bn": "লূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "loo — madd waw, 2 counts",
+     "say": "لُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mi-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مِي",
+     "pron_bn": "মী-",
+     "bn": "মী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "mee — madd ya, 2 counts",
+     "say": "مِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مُو",
+     "pron_bn": "মূ-",
+     "bn": "মূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "moo — madd waw, 2 counts",
+     "say": "مُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mi-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نِي",
+     "pron_bn": "নী-",
+     "bn": "নী- — মাদ্দ ইয়া, ২ মাত্রা",
+     "en": "nee — madd ya, 2 counts",
+     "say": "نِي",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-mu-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نُو",
+     "pron_bn": "নূ-",
+     "bn": "নূ- — মাদ্দ ওয়াও, ২ মাত্রা",
+     "en": "noo — madd waw, 2 counts",
+     "say": "نُو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u05-l03",
+   "kind": "letters",
+   "title": {
+    "bn": "খাড়া যবর, খাড়া যের, উল্টা পেশ",
+    "en": "Standing fatha, kasra, inverted damma"
+   },
+   "intro": {
+    "bn": "কুরআনে ছোট খাড়া আলিফ ( ـٰ ), খাড়া যের ( ـٖ ) ও উল্টা পেশ ( ـٗ ) দেখা যায় — এগুলোও দুই মাত্রা টেনে পড়া হয়।",
+    "en": "The Quran uses a small standing alif ( ـٰ ), a standing kasra ( ـٖ ) and an inverted damma ( ـٗ ) — each is stretched to two counts."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-sa-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بٰ",
+     "pron_bn": "বা-",
+     "bn": "বা- — খাড়া যবর",
+     "en": "baa — standing fatha",
+     "say": "بٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بٖ",
+     "pron_bn": "বী-",
+     "bn": "বী- — খাড়া যের",
+     "en": "bee — standing kasra",
+     "say": "بٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بٗ",
+     "pron_bn": "বূ-",
+     "bn": "বূ- — উল্টা পেশ",
+     "en": "boo — inverted damma",
+     "say": "بٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sa-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تٰ",
+     "pron_bn": "তা-",
+     "bn": "তা- — খাড়া যবর",
+     "en": "taa — standing fatha",
+     "say": "تٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تٖ",
+     "pron_bn": "তী-",
+     "bn": "তী- — খাড়া যের",
+     "en": "tee — standing kasra",
+     "say": "تٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تٗ",
+     "pron_bn": "তূ-",
+     "bn": "তূ- — উল্টা পেশ",
+     "en": "too — inverted damma",
+     "say": "تٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sa-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لٰ",
+     "pron_bn": "লা-",
+     "bn": "লা- — খাড়া যবর",
+     "en": "laa — standing fatha",
+     "say": "لٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لٖ",
+     "pron_bn": "লী-",
+     "bn": "লী- — খাড়া যের",
+     "en": "lee — standing kasra",
+     "say": "لٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لٗ",
+     "pron_bn": "লূ-",
+     "bn": "লূ- — উল্টা পেশ",
+     "en": "loo — inverted damma",
+     "say": "لٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sa-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مٰ",
+     "pron_bn": "মা-",
+     "bn": "মা- — খাড়া যবর",
+     "en": "maa — standing fatha",
+     "say": "مٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مٖ",
+     "pron_bn": "মী-",
+     "bn": "মী- — খাড়া যের",
+     "en": "mee — standing kasra",
+     "say": "مٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مٗ",
+     "pron_bn": "মূ-",
+     "bn": "মূ- — উল্টা পেশ",
+     "en": "moo — inverted damma",
+     "say": "مٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sa-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نٰ",
+     "pron_bn": "না-",
+     "bn": "না- — খাড়া যবর",
+     "en": "naa — standing fatha",
+     "say": "نٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نٖ",
+     "pron_bn": "নী-",
+     "bn": "নী- — খাড়া যের",
+     "en": "nee — standing kasra",
+     "say": "نٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نٗ",
+     "pron_bn": "নূ-",
+     "bn": "নূ- — উল্টা পেশ",
+     "en": "noo — inverted damma",
+     "say": "نٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sa-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هٰ",
+     "pron_bn": "হা-",
+     "bn": "হা- — খাড়া যবর",
+     "en": "haa — standing fatha",
+     "say": "هٰ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-si-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هٖ",
+     "pron_bn": "হী-",
+     "bn": "হী- — খাড়া যের",
+     "en": "hee — standing kasra",
+     "say": "هٖ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-su-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هٗ",
+     "pron_bn": "হূ-",
+     "bn": "হূ- — উল্টা পেশ",
+     "en": "hoo — inverted damma",
+     "say": "هٗ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u05-l04",
+   "kind": "letters",
+   "title": {
+    "bn": "লীন — নরম আওয়াজ",
+    "en": "Leen — the soft sound"
+   },
+   "intro": {
+    "bn": "যবরের পরে জযমওয়ালা ي বা و = নরম, দ্রুত \"আই\" / \"আও\"; টানবেন না (থামার সময় ছাড়া)।",
+    "en": "A ي or و with sukun after a fatha = a soft, quick \"ay\" / \"aw\"; do not stretch it (except when stopping)."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-ly-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بَيْ",
+     "pron_bn": "বাই",
+     "bn": "বাই — লীন",
+     "en": "bay — leen",
+     "say": "بَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-lw-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بَوْ",
+     "pron_bn": "বাও",
+     "bn": "বাও — লীন",
+     "en": "baw — leen",
+     "say": "بَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ly-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خَيْ",
+     "pron_bn": "খাই",
+     "bn": "খাই — লীন",
+     "en": "khay — leen",
+     "say": "خَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u05-lw-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خَوْ",
+     "pron_bn": "খাও",
+     "bn": "খাও — লীন",
+     "en": "khaw — leen",
+     "say": "خَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u05-ly-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قَيْ",
+     "pron_bn": "ক্বাই",
+     "bn": "ক্বাই — লীন",
+     "en": "qay — leen",
+     "say": "قَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u05-lw-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قَوْ",
+     "pron_bn": "ক্বাও",
+     "bn": "ক্বাও — লীন",
+     "en": "qaw — leen",
+     "say": "قَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u05-ly-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لَيْ",
+     "pron_bn": "লাই",
+     "bn": "লাই — লীন",
+     "en": "lay — leen",
+     "say": "لَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-lw-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لَوْ",
+     "pron_bn": "লাও",
+     "bn": "লাও — লীন",
+     "en": "law — leen",
+     "say": "لَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ly-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مَيْ",
+     "pron_bn": "মাই",
+     "bn": "মাই — লীন",
+     "en": "may — leen",
+     "say": "مَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-lw-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مَوْ",
+     "pron_bn": "মাও",
+     "bn": "মাও — লীন",
+     "en": "maw — leen",
+     "say": "مَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-ly-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عَيْ",
+     "pron_bn": "আই",
+     "bn": "আই — লীন",
+     "en": "‘ay — leen",
+     "say": "عَيْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-lw-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عَوْ",
+     "pron_bn": "আও",
+     "bn": "আও — লীন",
+     "en": "‘aw — leen",
+     "say": "عَوْ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাদ্দ — কুরআনের শব্দে (২, ৪–৫, ৬ মাত্রা)",
+    "en": "Madd in Quran words (2, 4-5, 6 counts)"
+   },
+   "explain": {
+    "bn": "স্বাভাবিক মাদ্দ ২ মাত্রা। মাদ্দের হরফের পরে একই শব্দে হামযা এলে (মুত্তাসিল) ৪–৫ মাত্রা; মাদ্দের পরে তাশদীদ/জযম এলে (লাযিম) ৬ মাত্রা। উচ্চারণ লাইনে প্রতি ২ মাত্রায় একটি ড্যাশ (-) — যেমন \"--\" = ৪ মাত্রা।",
+    "en": "A natural madd is 2 counts. A hamza after the madd letter in the same word (muttasil) makes it 4-5 counts; a shadda/sukun after it (lazim) makes 6. The pronunciation line shows one dash (-) per 2 counts."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-w1",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلشِّتَآءِ",
+     "pron_bn": "আশ্শিতা--’",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 106,
+      "a": 2,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلشِّتَآءِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 2
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q2-u05-w2",
+     "type": "word",
+     "pos": "q",
+     "target": "يُرَآءُونَ",
+     "pron_bn": "ইউরা--’ঊ--ন্‌",
+     "bn": "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা",
+     "en": "Madd muttasil — hamza in the same word, 4-5 counts",
+     "quran": {
+      "s": 107,
+      "a": 6,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "يُرَآءُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 107,
+      "a": 6
+     },
+     "rule": "madd_muttasil"
+    },
+    {
+     "id": "qur-q2-u05-w3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلضَّآلِّينَ",
+     "pron_bn": "আদ্দ্বা---ল্লী--ন্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       8,
+       8
+      ]
+     },
+     "say": "ٱلضَّآلِّينَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q2-u05-w4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَلَا ٱلضَّآلِّينَ",
+     "pron_bn": "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌",
+     "bn": "মাদ্দে লাযিম — ৬ মাত্রা",
+     "en": "Madd lazim — 6 counts",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       7,
+       8
+      ]
+     },
+     "say": "وَلَا ٱلضَّآلِّينَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "rule": "madd_lazim"
+    },
+    {
+     "id": "qur-q2-u05-w5",
+     "type": "word",
+     "pos": "q",
+     "target": "مَآ",
+     "pron_bn": "মা-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "مَآ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q2-u05-w6",
+     "type": "word",
+     "pos": "q",
+     "target": "مَـٰلِكِ",
+     "pron_bn": "মা-লিক্‌",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 1,
+      "a": 4,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "مَـٰلِكِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 4
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q2-u05-w7",
+     "type": "word",
+     "pos": "q",
+     "target": "وَلَآ",
+     "pron_bn": "ওয়ালা-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "وَلَآ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "madd_tabii"
+    },
+    {
+     "id": "qur-q2-u05-w8",
+     "type": "word",
+     "pos": "q",
+     "target": "أَنَا۠",
+     "pron_bn": "আনা-",
+     "bn": "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা",
+     "en": "Madd tabii — natural stretch, 2 counts",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "أَنَا۠",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "madd_tabii"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u05-w-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱلشِّتَآءِ",
+      "en": "How is it read? ٱلشِّتَآءِ"
+     },
+     "options": [
+      "আশ্শিতা--’",
+      "ইউরা--’ঊ--ন্‌",
+      "আদ্দ্বা---ল্লী--ন্‌",
+      "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "ٱلشِّتَآءِ = আশ্শিতা--’",
+      "en": "ٱلشِّتَآءِ = আশ্শিতা--’"
+     }
+    },
+    {
+     "id": "qur-q2-u05-w-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? يُرَآءُونَ",
+      "en": "How is it read? يُرَآءُونَ"
+     },
+     "options": [
+      "আশ্শিতা--’",
+      "ইউরা--’ঊ--ন্‌",
+      "আদ্দ্বা---ল্লী--ন্‌",
+      "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌",
+      "en": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u05-w-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ٱلضَّآلِّينَ",
+      "en": "How is it read? ٱلضَّآلِّينَ"
+     },
+     "options": [
+      "আশ্শিতা--’",
+      "ইউরা--’ঊ--ন্‌",
+      "আদ্দ্বা---ল্লী--ন্‌",
+      "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "ٱلضَّآلِّينَ = আদ্দ্বা---ল্লী--ন্‌",
+      "en": "ٱلضَّآلِّينَ = আদ্দ্বা---ল্লী--ন্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u05-w-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? وَلَا ٱلضَّآلِّينَ",
+      "en": "How is it read? وَلَا ٱلضَّآلِّينَ"
+     },
+     "options": [
+      "আশ্শিতা--’",
+      "ইউরা--’ঊ--ন্‌",
+      "আদ্দ্বা---ল্লী--ন্‌",
+      "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "وَلَا ٱلضَّآلِّينَ = ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌",
+      "en": "وَلَا ٱلضَّآلِّينَ = ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u05-l06",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: মাদ্দ",
+    "en": "Speaking: madd"
+   },
+   "task": {
+    "bn": "মাইক চেপে টেনে পড়ুন।",
+    "en": "Hold the mic and read with the stretch."
+   },
+   "checks": [
+    {
+     "any": [
+      "بَا"
+     ],
+     "bn": "বা- বলেছেন",
+     "en": "You said بَا"
+    },
+    {
+     "any": [
+      "تَا"
+     ],
+     "bn": "তা- বলেছেন",
+     "en": "You said تَا"
+    },
+    {
+     "any": [
+      "نَا"
+     ],
+     "bn": "না- বলেছেন",
+     "en": "You said نَا"
+    }
+   ],
+   "model": {
+    "target": "بَا تَا نَا",
+    "bn": "বা- - তা- - না-",
+    "en": "baa - taa - naa"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u05-sp1",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بَا",
+     "pron_bn": "বা-",
+     "bn": "বা- — মাদ্দ",
+     "en": "baa — madd",
+     "say": "بَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sp2",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تَا",
+     "pron_bn": "তা-",
+     "bn": "তা- — মাদ্দ",
+     "en": "taa — madd",
+     "say": "تَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u05-sp3",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نَا",
+     "pron_bn": "না-",
+     "bn": "না- — মাদ্দ",
+     "en": "naa — madd",
+     "say": "نَا",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u05-t01",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? بَا",
+     "en": "How is it read? بَا"
+    },
+    "options": [
+     "বা-",
+     "তা-",
+     "জা-",
+     "দা-"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "بَا = বা-",
+     "en": "بَا = বা-"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t02",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? مَا",
+     "en": "How is it read? مَا"
+    },
+    "options": [
+     "কা-",
+     "মা-",
+     "লা-",
+     "না-"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "مَا = মা-",
+     "en": "مَا = মা-"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t03",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? لِي",
+     "en": "How is it read? لِي"
+    },
+    "options": [
+     "তী-",
+     "তূ-",
+     "লী-",
+     "জী-"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "لِي = লী-",
+     "en": "لِي = লী-"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t04",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? تٰ",
+     "en": "How is it read? تٰ"
+    },
+    "options": [
+     "নী-",
+     "নূ-",
+     "হী-",
+     "তা-"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "تٰ = তা-",
+     "en": "تٰ = তা-"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t05",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? نٰ",
+     "en": "How is it read? نٰ"
+    },
+    "options": [
+     "না-",
+     "খাও",
+     "ক্বাই",
+     "ক্বাও"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "نٰ = না-",
+     "en": "نٰ = না-"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t06",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? خَوْ",
+     "en": "How is it read? خَوْ"
+    },
+    "options": [
+     "আই",
+     "খাও",
+     "আও",
+     "বা-"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "خَوْ = খাও",
+     "en": "خَوْ = খাও"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ٱلشِّتَآءِ",
+     "en": "How is it read? ٱلشِّتَآءِ"
+    },
+    "options": [
+     "ইউরা--’ঊ--ন্‌",
+     "আশ্শিতা--’",
+     "আদ্দ্বা---ল্লী--ন্‌",
+     "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ٱلشِّتَآءِ = আশ্শিতা--’",
+     "en": "ٱلشِّتَآءِ = আশ্শিতা--’"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? يُرَآءُونَ",
+     "en": "How is it read? يُرَآءُونَ"
+    },
+    "options": [
+     "আশ্শিতা--’",
+     "আদ্দ্বা---ল্লী--ন্‌",
+     "ইউরা--’ঊ--ন্‌",
+     "ওয়ালাদ্ব্‌ দ্বা---ল্লী--ন্‌"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌",
+     "en": "يُرَآءُونَ = ইউরা--’ঊ--ন্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u05-t09",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "স্বাভাবিক মাদ্দ কত মাত্রা?",
+     "en": "How long is a natural madd?"
+    },
+    "options": [
+     "১",
+     "২",
+     "৬"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "২ মাত্রা।",
+     "en": "2 counts."
+    }
+   },
+   {
+    "id": "qur-q2-u05-t10",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "মাদ্দে লাযিম কত মাত্রা?",
+     "en": "How long is madd lazim?"
+    },
+    "options": [
+     "২",
+     "৪",
+     "৬"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "৬ মাত্রা।",
+     "en": "6 counts."
+    }
+   },
+   {
+    "id": "qur-q2-u05-t11",
+    "type": "tf",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "লীন (بَيْ) অনেক টেনে পড়তে হয়।",
+     "en": "Leen (بَيْ) is stretched long."
+    },
+    "answer": false,
+    "explain": {
+     "bn": "না — নরম ও দ্রুত, শুধু থামার সময় টানা যায়।",
+     "en": "No — soft and quick; only stretched when stopping."
+    }
+   },
+   {
+    "id": "qur-q2-u05-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "সাজান: বা-, বী-, বূ-",
+     "en": "Order: baa, bee, boo"
+    },
+    "answer": [
+     "بَا",
+     "بِي",
+     "بُو"
+    ],
+    "explain": {
+     "bn": "بَا বা-, بِي বী-, بُو বূ-",
+     "en": "بَا baa, بِي bee, بُو boo"
+    }
+   }
+  ]
+ }
+}

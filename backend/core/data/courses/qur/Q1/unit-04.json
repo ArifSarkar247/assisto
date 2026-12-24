@@ -1,0 +1,1253 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q1",
+ "unit": 4,
+ "id": "qur-q1-u04",
+ "version": 1,
+ "title": {
+  "bn": "হরফ ك–ي",
+  "en": "Letters ك–ي"
+ },
+ "can_do": {
+  "bn": "ك থেকে ي পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
+  "en": "I can recognise, name, trace and place (makhraj) the letters ك to ي."
+ },
+ "lessons": [
+  {
+   "id": "qur-q1-u04-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "হরফ ك থেকে ي",
+    "en": "Letters ك to ي"
+   },
+   "intro": {
+    "bn": "প্রতিটি হরফ বড় করে দেখুন, নাম ও মাখরাজ পড়ুন, আঙুল দিয়ে হরফটা আঁকুন আর নাম জোরে বলুন। আরবি ডান থেকে বাঁয়ে লেখা ও পড়া হয়।",
+    "en": "Look at each letter, read its name and makhraj, trace it with your finger and say its name aloud. Arabic is written and read from right to left."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u04-kaf",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ك",
+     "pron_bn": "কাফ",
+     "bn": "হরফ কাফ — মাখরাজ: জিহ্বার গোড়া",
+     "en": "Letter Kaf — makhraj: the back of the tongue",
+     "say": "كاف",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ك",
+      "final": "ـك",
+      "initial": "كـ",
+      "medial": "ـكـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার গোড়া। জিহ্বার গোড়া, ق-এর একটু সামনে — হালকা \"ক\"।",
+      "en": "Makhraj: the back of the tongue. Back of the tongue, a little in front of ق - a light \"k\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "لَّكَ",
+      "pron_bn": "লাক্‌",
+      "quran": {
+       "s": 93,
+       "a": 4,
+       "w": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-lam",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ل",
+     "pron_bn": "লাম",
+     "bn": "হরফ লাম — মাখরাজ: জিহ্বার আগা",
+     "en": "Letter Lam — makhraj: the tip of the tongue",
+     "say": "لام",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ل",
+      "final": "ـل",
+      "initial": "لـ",
+      "medial": "ـلـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার আগা। জিহ্বার আগার দুই পাশ উপরের মাড়িতে — \"ল\"।",
+      "en": "Makhraj: the tip of the tongue. Edges of the tongue tip on the upper gum - \"l\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "لَّكَ",
+      "pron_bn": "লাক্‌",
+      "quran": {
+       "s": 93,
+       "a": 4,
+       "w": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-mim",
+     "type": "letter",
+     "pos": "letter",
+     "target": "م",
+     "pron_bn": "মীম",
+     "bn": "হরফ মীম — মাখরাজ: দুই ঠোঁট",
+     "en": "Letter Mim — makhraj: the lips",
+     "say": "ميم",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "م",
+      "final": "ـم",
+      "initial": "مـ",
+      "medial": "ـمـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: দুই ঠোঁট। দুই ঠোঁটের শুকনো অংশ মিলিয়ে, নাক দিয়েও একটু আওয়াজ — \"ম\"।",
+      "en": "Makhraj: the lips. Dry parts of both lips together, with a little sound through the nose - \"m\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "مَا",
+      "pron_bn": "মা-",
+      "quran": {
+       "s": 93,
+       "a": 3,
+       "w": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-nun",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ن",
+     "pron_bn": "নূন",
+     "bn": "হরফ নূন — মাখরাজ: জিহ্বার আগা",
+     "en": "Letter Nun — makhraj: the tip of the tongue",
+     "say": "نون",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ن",
+      "final": "ـن",
+      "initial": "نـ",
+      "medial": "ـنـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার আগা। জিহ্বার আগা উপরের মাড়িতে, নাক দিয়েও আওয়াজ — \"ন\"।",
+      "en": "Makhraj: the tip of the tongue. Tongue tip on the upper gum, with sound through the nose - \"n\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "مِنَ",
+      "pron_bn": "মিন্‌",
+      "quran": {
+       "s": 93,
+       "a": 4,
+       "w": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-waw",
+     "type": "letter",
+     "pos": "letter",
+     "target": "و",
+     "pron_bn": "ওয়াও",
+     "bn": "হরফ ওয়াও — মাখরাজ: দুই ঠোঁট",
+     "en": "Letter Waw — makhraj: the lips",
+     "say": "واو",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "و",
+      "final": "ـو"
+     },
+     "note": {
+      "bn": "মাখরাজ: দুই ঠোঁট। দুই ঠোঁট গোল করে, পুরো বন্ধ না করে — ইংরেজি \"w\"।",
+      "en": "Makhraj: the lips. Round both lips without closing them - \"w\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "أَوْ",
+      "pron_bn": "আও",
+      "quran": {
+       "s": 96,
+       "a": 12,
+       "w": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-ha",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ه",
+     "pron_bn": "হা (হা-এ-হাওয়াজ)",
+     "bn": "হরফ হা (হা-এ-হাওয়াজ) — মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)",
+     "en": "Letter Ha (light) — makhraj: the deepest part of the throat (near the chest)",
+     "say": "هاء",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ه",
+      "final": "ـه",
+      "initial": "هـ",
+      "medial": "ـهـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)। গলার একেবারে ভেতর থেকে হালকা \"হ\"।",
+      "en": "Makhraj: the deepest part of the throat (near the chest). From the deepest part of the throat - a light \"h\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "هِىَ",
+      "pron_bn": "হিই",
+      "quran": {
+       "s": 97,
+       "a": 5,
+       "w": [
+        1,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-hamza",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ء",
+     "pron_bn": "হামযা",
+     "bn": "হরফ হামযা — মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)",
+     "en": "Letter Hamza — makhraj: the deepest part of the throat (near the chest)",
+     "say": "همزة",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ء"
+     },
+     "note": {
+      "bn": "মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)। গলার একেবারে ভেতরে একটু থেমে ছেড়ে দেওয়া আওয়াজ — \"আ\"-এর শুরুর ধাক্কা।",
+      "en": "Makhraj: the deepest part of the throat (near the chest). A short catch released from the deepest part of the throat."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "جَآءَ",
+      "pron_bn": "জা--’",
+      "quran": {
+       "s": 110,
+       "a": 1,
+       "w": [
+        5,
+        5
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u04-ya",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ي",
+     "pron_bn": "ইয়া",
+     "bn": "হরফ ইয়া — মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু",
+     "en": "Letter Ya — makhraj: the middle of the tongue and the hard palate",
+     "say": "ياء",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ي",
+      "final": "ـي",
+      "initial": "يـ",
+      "medial": "ـيـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু। জিহ্বার মাঝখান তালুর দিকে — ইংরেজি \"y\"।",
+      "en": "Makhraj: the middle of the tongue and the hard palate. Middle of the tongue towards the palate - \"y\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "يَوْمِ",
+      "pron_bn": "ইয়াও-ম্‌",
+      "quran": {
+       "s": 1,
+       "a": 4,
+       "w": [
+        1,
+        1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u04-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "হরফের রূপ — শুরু, মাঝে, শেষে",
+    "en": "Letter shapes — start, middle, end"
+   },
+   "intro": {
+    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (ـ) দেখায় কোন দিকে জোড়া লাগছে। ا د ذ ر ز و পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
+    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (ـ) shows where it joins. ا د ذ ر ز و never join the next letter, so they only have an end shape."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u04-f-kaf-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "كـ",
+     "pron_bn": "কাফ (শব্দের শুরুতে)",
+     "bn": "কাফ — শব্দের শুরুতে",
+     "en": "Kaf — at the start of a word",
+     "say": "كاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-kaf-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـكـ",
+     "pron_bn": "কাফ (শব্দের মাঝে)",
+     "bn": "কাফ — শব্দের মাঝে",
+     "en": "Kaf — in the middle of a word",
+     "say": "كاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-kaf-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـك",
+     "pron_bn": "কাফ (শব্দের শেষে)",
+     "bn": "কাফ — শব্দের শেষে",
+     "en": "Kaf — at the end of a word",
+     "say": "كاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-lam-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "لـ",
+     "pron_bn": "লাম (শব্দের শুরুতে)",
+     "bn": "লাম — শব্দের শুরুতে",
+     "en": "Lam — at the start of a word",
+     "say": "لام",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-lam-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـلـ",
+     "pron_bn": "লাম (শব্দের মাঝে)",
+     "bn": "লাম — শব্দের মাঝে",
+     "en": "Lam — in the middle of a word",
+     "say": "لام",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-lam-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـل",
+     "pron_bn": "লাম (শব্দের শেষে)",
+     "bn": "লাম — শব্দের শেষে",
+     "en": "Lam — at the end of a word",
+     "say": "لام",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-mim-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "مـ",
+     "pron_bn": "মীম (শব্দের শুরুতে)",
+     "bn": "মীম — শব্দের শুরুতে",
+     "en": "Mim — at the start of a word",
+     "say": "ميم",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-mim-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـمـ",
+     "pron_bn": "মীম (শব্দের মাঝে)",
+     "bn": "মীম — শব্দের মাঝে",
+     "en": "Mim — in the middle of a word",
+     "say": "ميم",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-mim-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـم",
+     "pron_bn": "মীম (শব্দের শেষে)",
+     "bn": "মীম — শব্দের শেষে",
+     "en": "Mim — at the end of a word",
+     "say": "ميم",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-nun-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "نـ",
+     "pron_bn": "নূন (শব্দের শুরুতে)",
+     "bn": "নূন — শব্দের শুরুতে",
+     "en": "Nun — at the start of a word",
+     "say": "نون",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-nun-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـنـ",
+     "pron_bn": "নূন (শব্দের মাঝে)",
+     "bn": "নূন — শব্দের মাঝে",
+     "en": "Nun — in the middle of a word",
+     "say": "نون",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-nun-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـن",
+     "pron_bn": "নূন (শব্দের শেষে)",
+     "bn": "নূন — শব্দের শেষে",
+     "en": "Nun — at the end of a word",
+     "say": "نون",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-waw-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـو",
+     "pron_bn": "ওয়াও (শব্দের শেষে)",
+     "bn": "ওয়াও — শব্দের শেষে",
+     "en": "Waw — at the end of a word",
+     "say": "واو",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ha-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "هـ",
+     "pron_bn": "হা (হা-এ-হাওয়াজ) (শব্দের শুরুতে)",
+     "bn": "হা (হা-এ-হাওয়াজ) — শব্দের শুরুতে",
+     "en": "Ha (light) — at the start of a word",
+     "say": "هاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ha-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـهـ",
+     "pron_bn": "হা (হা-এ-হাওয়াজ) (শব্দের মাঝে)",
+     "bn": "হা (হা-এ-হাওয়াজ) — শব্দের মাঝে",
+     "en": "Ha (light) — in the middle of a word",
+     "say": "هاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ha-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـه",
+     "pron_bn": "হা (হা-এ-হাওয়াজ) (শব্দের শেষে)",
+     "bn": "হা (হা-এ-হাওয়াজ) — শব্দের শেষে",
+     "en": "Ha (light) — at the end of a word",
+     "say": "هاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ya-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "يـ",
+     "pron_bn": "ইয়া (শব্দের শুরুতে)",
+     "bn": "ইয়া — শব্দের শুরুতে",
+     "en": "Ya — at the start of a word",
+     "say": "ياء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ya-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـيـ",
+     "pron_bn": "ইয়া (শব্দের মাঝে)",
+     "bn": "ইয়া — শব্দের মাঝে",
+     "en": "Ya — in the middle of a word",
+     "say": "ياء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-f-ya-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـي",
+     "pron_bn": "ইয়া (শব্দের শেষে)",
+     "bn": "ইয়া — শব্দের শেষে",
+     "en": "Ya — at the end of a word",
+     "say": "ياء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u04-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাখরাজ — কোথা থেকে আওয়াজ",
+    "en": "Makhraj — where each sound comes from"
+   },
+   "explain": {
+    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার গোড়া: ك; জিহ্বার আগা: ل ن; দুই ঠোঁট: م و; গলার একেবারে ভেতরের অংশ (বুকের কাছে): ه ء; জিহ্বার মাঝখান ও উপরের তালু: ي। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
+    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the back of the tongue: ك; the tip of the tongue: ل ن; the lips: م و; the deepest part of the throat (near the chest): ه ء; the middle of the tongue and the hard palate: ي. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u04-w-kaf",
+     "type": "word",
+     "pos": "q",
+     "target": "لَّكَ",
+     "pron_bn": "লাক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 93,
+      "a": 4,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "لَّكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 93,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-lam",
+     "type": "word",
+     "pos": "q",
+     "target": "لَكَ",
+     "pron_bn": "লাক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 94,
+      "a": 1,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "لَكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 94,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-mim",
+     "type": "word",
+     "pos": "q",
+     "target": "مِنَ",
+     "pron_bn": "মিন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 93,
+      "a": 4,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "مِنَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 93,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-nun",
+     "type": "word",
+     "pos": "q",
+     "target": "إِنَّ",
+     "pron_bn": "ইঁন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 94,
+      "a": 6,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "إِنَّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 94,
+      "a": 6
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-waw",
+     "type": "word",
+     "pos": "q",
+     "target": "أَوْ",
+     "pron_bn": "আও",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 96,
+      "a": 12,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "أَوْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 96,
+      "a": 12
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-ha",
+     "type": "word",
+     "pos": "q",
+     "target": "هِىَ",
+     "pron_bn": "হিই",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 97,
+      "a": 5,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "هِىَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 97,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-hamza",
+     "type": "word",
+     "pos": "q",
+     "target": "جَآءَ",
+     "pron_bn": "জা--’",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 110,
+      "a": 1,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "جَآءَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u04-w-ya",
+     "type": "word",
+     "pos": "q",
+     "target": "يَوْمِ",
+     "pron_bn": "ইয়াও-ম্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 4,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "يَوْمِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 4
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q1-u04-mk-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ك (কাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ك (Kaf) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার গোড়া / the back of the tongue",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+      "গলার মাঝখান / the middle of the throat"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "কাফ-এর মাখরাজ: জিহ্বার গোড়া।",
+      "en": "The makhraj of Kaf: the back of the tongue."
+     }
+    },
+    {
+     "id": "qur-q1-u04-mk-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ل (লাম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ل (Lam) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার আগা / the tip of the tongue",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "লাম-এর মাখরাজ: জিহ্বার আগা।",
+      "en": "The makhraj of Lam: the tip of the tongue."
+     }
+    },
+    {
+     "id": "qur-q1-u04-mk-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "م (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "م (Mim) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "জিহ্বার আগা / the tip of the tongue",
+      "দুই ঠোঁট / the lips",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "মীম-এর মাখরাজ: দুই ঠোঁট।",
+      "en": "The makhraj of Mim: the lips."
+     }
+    },
+    {
+     "id": "qur-q1-u04-mk-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ن (নূন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "ن (Nun) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার আগা / the tip of the tongue"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "নূন-এর মাখরাজ: জিহ্বার আগা।",
+      "en": "The makhraj of Nun: the tip of the tongue."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u04-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: হরফের নাম ক্রমে",
+    "en": "Speaking: the letter names in order"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: ك ل م ن و ه ء ي",
+    "en": "Hold the mic and say these letter names aloud, in order: ك ل م ن و ه ء ي"
+   },
+   "checks": [
+    {
+     "any": [
+      "كاف"
+     ],
+     "bn": "কাফ বলেছেন",
+     "en": "You said Kaf"
+    },
+    {
+     "any": [
+      "لام"
+     ],
+     "bn": "লাম বলেছেন",
+     "en": "You said Lam"
+    },
+    {
+     "any": [
+      "ميم"
+     ],
+     "bn": "মীম বলেছেন",
+     "en": "You said Mim"
+    },
+    {
+     "any": [
+      "نون"
+     ],
+     "bn": "নূন বলেছেন",
+     "en": "You said Nun"
+    },
+    {
+     "any": [
+      "واو"
+     ],
+     "bn": "ওয়াও বলেছেন",
+     "en": "You said Waw"
+    },
+    {
+     "any": [
+      "هاء"
+     ],
+     "bn": "হা (হা-এ-হাওয়াজ) বলেছেন",
+     "en": "You said Ha (light)"
+    },
+    {
+     "any": [
+      "همزة"
+     ],
+     "bn": "হামযা বলেছেন",
+     "en": "You said Hamza"
+    },
+    {
+     "any": [
+      "ياء"
+     ],
+     "bn": "ইয়া বলেছেন",
+     "en": "You said Ya"
+    }
+   ],
+   "model": {
+    "target": "كاف لام ميم نون واو هاء همزة ياء",
+    "bn": "কাফ - লাম - মীম - নূন - ওয়াও - হা (হা-এ-হাওয়াজ) - হামযা - ইয়া",
+    "en": "Kaf - Lam - Mim - Nun - Waw - Ha (light) - Hamza - Ya"
+   },
+   "items": [
+    {
+     "id": "qur-q1-u04-sp-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كَ",
+     "pron_bn": "কা",
+     "bn": "কা — যবর দিয়ে",
+     "en": "ka — with fatha",
+     "say": "كَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-sp-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لَ",
+     "pron_bn": "লা",
+     "bn": "লা — যবর দিয়ে",
+     "en": "la — with fatha",
+     "say": "لَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u04-sp-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مَ",
+     "pron_bn": "মা",
+     "bn": "মা — যবর দিয়ে",
+     "en": "ma — with fatha",
+     "say": "مَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q1-u04-t01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ك",
+     "en": "What is this letter called? ك"
+    },
+    "options": [
+     "কাফ / Kaf",
+     "দাল / Dal",
+     "যাল / Dhal",
+     "রা / Ra"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ك = কাফ।",
+     "en": "ك = Kaf."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ل",
+     "en": "What is this letter called? ل"
+    },
+    "options": [
+     "কাফ / Kaf",
+     "লাম / Lam",
+     "মীম / Mim",
+     "নূন / Nun"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "ل = লাম।",
+     "en": "ل = Lam."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? م",
+     "en": "What is this letter called? م"
+    },
+    "options": [
+     "দাল / Dal",
+     "যাল / Dhal",
+     "মীম / Mim",
+     "রা / Ra"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "م = মীম।",
+     "en": "م = Mim."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t04",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ن",
+     "en": "What is this letter called? ن"
+    },
+    "options": [
+     "কাফ / Kaf",
+     "লাম / Lam",
+     "মীম / Mim",
+     "নূন / Nun"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "ن = নূন।",
+     "en": "ن = Nun."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t05",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? و",
+     "en": "What is this letter called? و"
+    },
+    "options": [
+     "ওয়াও / Waw",
+     "দাল / Dal",
+     "যাল / Dhal",
+     "রা / Ra"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "و = ওয়াও।",
+     "en": "و = Waw."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ه (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ه (Ha (light)) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips",
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "হা (হা-এ-হাওয়াজ)-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
+     "en": "The makhraj of Ha (light): the deepest part of the throat (near the chest)."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ء (হামযা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ء (Hamza) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips",
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "হামযা-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
+     "en": "The makhraj of Hamza: the deepest part of the throat (near the chest)."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ي (ইয়া) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "ي (Ya) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "জিহ্বার গোড়া / the back of the tongue",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ইয়া-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
+     "en": "The makhraj of Ya: the middle of the tongue and the hard palate."
+    }
+   },
+   {
+    "id": "qur-q1-u04-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি কাফ-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Kaf — at the start of a word?"
+    },
+    "options": [
+     "لـ",
+     "كـ",
+     "مـ",
+     "نـ"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "কাফ শব্দের শুরুতে: كـ",
+     "en": "Kaf at the start of a word: كـ"
+    }
+   },
+   {
+    "id": "qur-q1-u04-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি লাম-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Lam — at the start of a word?"
+    },
+    "options": [
+     "مـ",
+     "نـ",
+     "لـ",
+     "ـو"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "লাম শব্দের শুরুতে: لـ",
+     "en": "Lam at the start of a word: لـ"
+    }
+   },
+   {
+    "id": "qur-q1-u04-t11",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ক্রমে সাজান (ডান থেকে বাঁয়ে প্রথমটি আগে)",
+     "en": "Put in alphabet order (first one first)"
+    },
+    "answer": [
+     "ك",
+     "ل",
+     "م",
+     "ن"
+    ],
+    "explain": {
+     "bn": "ক্রম: ك ل م ن",
+     "en": "Order: ك ل م ن"
+    }
+   },
+   {
+    "id": "qur-q1-u04-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ক্রমে সাজান",
+     "en": "Put in alphabet order"
+    },
+    "answer": [
+     "و",
+     "ه",
+     "ء",
+     "ي"
+    ],
+    "explain": {
+     "bn": "ক্রম: و ه ء ي",
+     "en": "Order: و ه ء ي"
+    }
+   }
+  ]
+ }
+}

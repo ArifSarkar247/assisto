@@ -1,0 +1,1927 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 1,
+ "id": "qur-q2-u01",
+ "version": 1,
+ "title": {
+  "bn": "যবর, যের, পেশ",
+  "en": "Fatha, kasra, damma"
+ },
+ "can_do": {
+  "bn": "ছোট তিন স্বরচিহ্ন দিয়ে সব হরফ পড়তে পারি।",
+  "en": "I can read every letter with the three short vowels."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u01-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "যবর (১)",
+    "en": "Fatha (1)"
+   },
+   "intro": {
+    "bn": "হরফের উপরে ছোট বাঁকা দাগ = যবর। \"আ\"-কার যোগ হয়: بَ = \"বা\"। খাটো করে, এক মাত্রায় পড়ুন।",
+    "en": "A small slanted stroke above = fatha. It adds a short \"a\": بَ = \"ba\". Keep it short (one count)."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-fa-alif",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَ",
+     "pron_bn": "আ",
+     "bn": "আ — যবর",
+     "en": "a — fatha",
+     "say": "أَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بَ",
+     "pron_bn": "বা",
+     "bn": "বা — যবর",
+     "en": "ba — fatha",
+     "say": "بَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تَ",
+     "pron_bn": "তা",
+     "bn": "তা — যবর",
+     "en": "ta — fatha",
+     "say": "تَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-tha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ثَ",
+     "pron_bn": "ছা",
+     "bn": "ছা — যবর",
+     "en": "tha — fatha",
+     "say": "ثَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جَ",
+     "pron_bn": "জা",
+     "bn": "জা — যবর",
+     "en": "ja — fatha",
+     "say": "جَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-hha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "حَ",
+     "pron_bn": "হা",
+     "bn": "হা — যবর",
+     "en": "ha — fatha",
+     "say": "حَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خَ",
+     "pron_bn": "খা",
+     "bn": "খা — যবর",
+     "en": "kha — fatha",
+     "say": "خَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دَ",
+     "pron_bn": "দা",
+     "bn": "দা — যবর",
+     "en": "da — fatha",
+     "say": "دَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-dhal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ذَ",
+     "pron_bn": "যা",
+     "bn": "যা — যবর",
+     "en": "dha — fatha",
+     "say": "ذَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رَ",
+     "pron_bn": "রা",
+     "bn": "রা — যবর",
+     "en": "ra — fatha",
+     "say": "رَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-zay",
+     "type": "sound",
+     "pos": "sound",
+     "target": "زَ",
+     "pron_bn": "যা",
+     "bn": "যা — যবর",
+     "en": "za — fatha",
+     "say": "زَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سَ",
+     "pron_bn": "সা",
+     "bn": "সা — যবর",
+     "en": "sa — fatha",
+     "say": "سَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "شَ",
+     "pron_bn": "শা",
+     "bn": "শা — যবর",
+     "en": "sha — fatha",
+     "say": "شَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-sad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "صَ",
+     "pron_bn": "সা",
+     "bn": "সা — যবর",
+     "en": "sa — fatha",
+     "say": "صَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "যবর (২)",
+    "en": "Fatha (2)"
+   },
+   "intro": {
+    "bn": "হরফের উপরে ছোট বাঁকা দাগ = যবর। \"আ\"-কার যোগ হয়: بَ = \"বা\"। খাটো করে, এক মাত্রায় পড়ুন।",
+    "en": "A small slanted stroke above = fatha. It adds a short \"a\": بَ = \"ba\". Keep it short (one count)."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-fa-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضَ",
+     "pron_bn": "দা",
+     "bn": "দা — যবর",
+     "en": "da — fatha",
+     "say": "ضَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طَ",
+     "pron_bn": "তা",
+     "bn": "তা — যবর",
+     "en": "ta — fatha",
+     "say": "طَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-zha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ظَ",
+     "pron_bn": "যা",
+     "bn": "যা — যবর",
+     "en": "dha — fatha",
+     "say": "ظَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عَ",
+     "pron_bn": "আ",
+     "bn": "আ — যবর",
+     "en": "‘a — fatha",
+     "say": "عَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ghain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "غَ",
+     "pron_bn": "গা",
+     "bn": "গা — যবর",
+     "en": "gha — fatha",
+     "say": "غَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "فَ",
+     "pron_bn": "ফা",
+     "bn": "ফা — যবর",
+     "en": "fa — fatha",
+     "say": "فَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قَ",
+     "pron_bn": "ক্বা",
+     "bn": "ক্বা — যবর",
+     "en": "qa — fatha",
+     "say": "قَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-fa-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كَ",
+     "pron_bn": "কা",
+     "bn": "কা — যবর",
+     "en": "ka — fatha",
+     "say": "كَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لَ",
+     "pron_bn": "লা",
+     "bn": "লা — যবর",
+     "en": "la — fatha",
+     "say": "لَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مَ",
+     "pron_bn": "মা",
+     "bn": "মা — যবর",
+     "en": "ma — fatha",
+     "say": "مَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نَ",
+     "pron_bn": "না",
+     "bn": "না — যবর",
+     "en": "na — fatha",
+     "say": "نَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-waw",
+     "type": "sound",
+     "pos": "sound",
+     "target": "وَ",
+     "pron_bn": "ওয়া",
+     "bn": "ওয়া — যবর",
+     "en": "wa — fatha",
+     "say": "وَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هَ",
+     "pron_bn": "হা",
+     "bn": "হা — যবর",
+     "en": "ha — fatha",
+     "say": "هَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-fa-ya",
+     "type": "sound",
+     "pos": "sound",
+     "target": "يَ",
+     "pron_bn": "ইয়া",
+     "bn": "ইয়া — যবর",
+     "en": "ya — fatha",
+     "say": "يَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l03",
+   "kind": "letters",
+   "title": {
+    "bn": "যের (১)",
+    "en": "Kasra (1)"
+   },
+   "intro": {
+    "bn": "হরফের নিচে ছোট দাগ = যের। \"ই\"-কার যোগ হয়: بِ = \"বি\"।",
+    "en": "A small stroke below = kasra. It adds a short \"i\": بِ = \"bi\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-ka-alif",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أِ",
+     "pron_bn": "ই",
+     "bn": "ই — যের",
+     "en": "i — kasra",
+     "say": "أِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بِ",
+     "pron_bn": "বি",
+     "bn": "বি — যের",
+     "en": "bi — kasra",
+     "say": "بِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تِ",
+     "pron_bn": "তি",
+     "bn": "তি — যের",
+     "en": "ti — kasra",
+     "say": "تِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-tha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ثِ",
+     "pron_bn": "ছি",
+     "bn": "ছি — যের",
+     "en": "thi — kasra",
+     "say": "ثِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جِ",
+     "pron_bn": "জি",
+     "bn": "জি — যের",
+     "en": "ji — kasra",
+     "say": "جِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-hha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "حِ",
+     "pron_bn": "হি",
+     "bn": "হি — যের",
+     "en": "hi — kasra",
+     "say": "حِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خِ",
+     "pron_bn": "খি",
+     "bn": "খি — যের",
+     "en": "khi — kasra",
+     "say": "خِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دِ",
+     "pron_bn": "দি",
+     "bn": "দি — যের",
+     "en": "di — kasra",
+     "say": "دِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-dhal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ذِ",
+     "pron_bn": "যি",
+     "bn": "যি — যের",
+     "en": "dhi — kasra",
+     "say": "ذِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رِ",
+     "pron_bn": "রি",
+     "bn": "রি — যের",
+     "en": "ri — kasra",
+     "say": "رِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-zay",
+     "type": "sound",
+     "pos": "sound",
+     "target": "زِ",
+     "pron_bn": "যি",
+     "bn": "যি — যের",
+     "en": "zi — kasra",
+     "say": "زِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سِ",
+     "pron_bn": "সি",
+     "bn": "সি — যের",
+     "en": "si — kasra",
+     "say": "سِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "شِ",
+     "pron_bn": "শি",
+     "bn": "শি — যের",
+     "en": "shi — kasra",
+     "say": "شِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-sad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "صِ",
+     "pron_bn": "সি",
+     "bn": "সি — যের",
+     "en": "si — kasra",
+     "say": "صِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l04",
+   "kind": "letters",
+   "title": {
+    "bn": "যের (২)",
+    "en": "Kasra (2)"
+   },
+   "intro": {
+    "bn": "হরফের নিচে ছোট দাগ = যের। \"ই\"-কার যোগ হয়: بِ = \"বি\"।",
+    "en": "A small stroke below = kasra. It adds a short \"i\": بِ = \"bi\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-ka-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضِ",
+     "pron_bn": "দি",
+     "bn": "দি — যের",
+     "en": "di — kasra",
+     "say": "ضِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طِ",
+     "pron_bn": "তি",
+     "bn": "তি — যের",
+     "en": "ti — kasra",
+     "say": "طِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-zha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ظِ",
+     "pron_bn": "যি",
+     "bn": "যি — যের",
+     "en": "dhi — kasra",
+     "say": "ظِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عِ",
+     "pron_bn": "ই",
+     "bn": "ই — যের",
+     "en": "‘i — kasra",
+     "say": "عِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ghain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "غِ",
+     "pron_bn": "গি",
+     "bn": "গি — যের",
+     "en": "ghi — kasra",
+     "say": "غِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "فِ",
+     "pron_bn": "ফি",
+     "bn": "ফি — যের",
+     "en": "fi — kasra",
+     "say": "فِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قِ",
+     "pron_bn": "ক্বি",
+     "bn": "ক্বি — যের",
+     "en": "qi — kasra",
+     "say": "قِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-ka-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كِ",
+     "pron_bn": "কি",
+     "bn": "কি — যের",
+     "en": "ki — kasra",
+     "say": "كِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لِ",
+     "pron_bn": "লি",
+     "bn": "লি — যের",
+     "en": "li — kasra",
+     "say": "لِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مِ",
+     "pron_bn": "মি",
+     "bn": "মি — যের",
+     "en": "mi — kasra",
+     "say": "مِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نِ",
+     "pron_bn": "নি",
+     "bn": "নি — যের",
+     "en": "ni — kasra",
+     "say": "نِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-waw",
+     "type": "sound",
+     "pos": "sound",
+     "target": "وِ",
+     "pron_bn": "ওয়ি",
+     "bn": "ওয়ি — যের",
+     "en": "wi — kasra",
+     "say": "وِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هِ",
+     "pron_bn": "হি",
+     "bn": "হি — যের",
+     "en": "hi — kasra",
+     "say": "هِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-ka-ya",
+     "type": "sound",
+     "pos": "sound",
+     "target": "يِ",
+     "pron_bn": "ইয়ি",
+     "bn": "ইয়ি — যের",
+     "en": "yi — kasra",
+     "say": "يِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l05",
+   "kind": "letters",
+   "title": {
+    "bn": "পেশ (১)",
+    "en": "Damma (1)"
+   },
+   "intro": {
+    "bn": "হরফের উপরে ছোট و-এর মতো চিহ্ন = পেশ। \"উ\"-কার: بُ = \"বু\"। ঠোঁট একটু গোল করুন।",
+    "en": "A small و-like mark above = damma. It adds a short \"u\": بُ = \"bu\". Round the lips a little."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-da-alif",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُ",
+     "pron_bn": "উ",
+     "bn": "উ — পেশ",
+     "en": "u — damma",
+     "say": "أُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بُ",
+     "pron_bn": "বু",
+     "bn": "বু — পেশ",
+     "en": "bu — damma",
+     "say": "بُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تُ",
+     "pron_bn": "তু",
+     "bn": "তু — পেশ",
+     "en": "tu — damma",
+     "say": "تُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-tha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ثُ",
+     "pron_bn": "ছু",
+     "bn": "ছু — পেশ",
+     "en": "thu — damma",
+     "say": "ثُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جُ",
+     "pron_bn": "জু",
+     "bn": "জু — পেশ",
+     "en": "ju — damma",
+     "say": "جُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-hha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "حُ",
+     "pron_bn": "হু",
+     "bn": "হু — পেশ",
+     "en": "hu — damma",
+     "say": "حُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-kha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "خُ",
+     "pron_bn": "খু",
+     "bn": "খু — পেশ",
+     "en": "khu — damma",
+     "say": "خُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "دُ",
+     "pron_bn": "দু",
+     "bn": "দু — পেশ",
+     "en": "du — damma",
+     "say": "دُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-dhal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ذُ",
+     "pron_bn": "যু",
+     "bn": "যু — পেশ",
+     "en": "dhu — damma",
+     "say": "ذُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ra",
+     "type": "sound",
+     "pos": "sound",
+     "target": "رُ",
+     "pron_bn": "রু",
+     "bn": "রু — পেশ",
+     "en": "ru — damma",
+     "say": "رُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-zay",
+     "type": "sound",
+     "pos": "sound",
+     "target": "زُ",
+     "pron_bn": "যু",
+     "bn": "যু — পেশ",
+     "en": "zu — damma",
+     "say": "زُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "سُ",
+     "pron_bn": "সু",
+     "bn": "সু — পেশ",
+     "en": "su — damma",
+     "say": "سُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "شُ",
+     "pron_bn": "শু",
+     "bn": "শু — পেশ",
+     "en": "shu — damma",
+     "say": "شُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-sad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "صُ",
+     "pron_bn": "সু",
+     "bn": "সু — পেশ",
+     "en": "su — damma",
+     "say": "صُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l06",
+   "kind": "letters",
+   "title": {
+    "bn": "পেশ (২)",
+    "en": "Damma (2)"
+   },
+   "intro": {
+    "bn": "হরফের উপরে ছোট و-এর মতো চিহ্ন = পেশ। \"উ\"-কার: بُ = \"বু\"। ঠোঁট একটু গোল করুন।",
+    "en": "A small و-like mark above = damma. It adds a short \"u\": بُ = \"bu\". Round the lips a little."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-da-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضُ",
+     "pron_bn": "দু",
+     "bn": "দু — পেশ",
+     "en": "du — damma",
+     "say": "ضُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طُ",
+     "pron_bn": "তু",
+     "bn": "তু — পেশ",
+     "en": "tu — damma",
+     "say": "طُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-zha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ظُ",
+     "pron_bn": "যু",
+     "bn": "যু — পেশ",
+     "en": "dhu — damma",
+     "say": "ظُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-ain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "عُ",
+     "pron_bn": "উ",
+     "bn": "উ — পেশ",
+     "en": "‘u — damma",
+     "say": "عُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ghain",
+     "type": "sound",
+     "pos": "sound",
+     "target": "غُ",
+     "pron_bn": "গু",
+     "bn": "গু — পেশ",
+     "en": "ghu — damma",
+     "say": "غُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "فُ",
+     "pron_bn": "ফু",
+     "bn": "ফু — পেশ",
+     "en": "fu — damma",
+     "say": "فُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "قُ",
+     "pron_bn": "ক্বু",
+     "bn": "ক্বু — পেশ",
+     "en": "qu — damma",
+     "say": "قُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q2-u01-da-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "كُ",
+     "pron_bn": "কু",
+     "bn": "কু — পেশ",
+     "en": "ku — damma",
+     "say": "كُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "لُ",
+     "pron_bn": "লু",
+     "bn": "লু — পেশ",
+     "en": "lu — damma",
+     "say": "لُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "مُ",
+     "pron_bn": "মু",
+     "bn": "মু — পেশ",
+     "en": "mu — damma",
+     "say": "مُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "نُ",
+     "pron_bn": "নু",
+     "bn": "নু — পেশ",
+     "en": "nu — damma",
+     "say": "نُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-waw",
+     "type": "sound",
+     "pos": "sound",
+     "target": "وُ",
+     "pron_bn": "ওয়ু",
+     "bn": "ওয়ু — পেশ",
+     "en": "wu — damma",
+     "say": "وُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "هُ",
+     "pron_bn": "হু",
+     "bn": "হু — পেশ",
+     "en": "hu — damma",
+     "say": "هُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-da-ya",
+     "type": "sound",
+     "pos": "sound",
+     "target": "يُ",
+     "pron_bn": "ইয়ু",
+     "bn": "ইয়ু — পেশ",
+     "en": "yu — damma",
+     "say": "يُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l07",
+   "kind": "grammar",
+   "title": {
+    "bn": "যবর, যের, পেশ — কুরআনের শব্দে",
+    "en": "Fatha, kasra, damma in Quran words"
+   },
+   "explain": {
+    "bn": "তিনটি ছোট স্বরচিহ্ন: যবর (উপরে বাঁকা দাগ) = আ, যের (নিচে দাগ) = ই, পেশ (উপরে ছোট و) = উ। প্রতিটি এক মাত্রা — টেনে পড়বেন না। নিচের শব্দগুলো কুরআনের; আগে হরফে হরফে (হিজ্জে), তারপর একটানা পড়ুন।",
+    "en": "Three short vowel marks: fatha (stroke above) = a, kasra (stroke below) = i, damma (small و above) = u. Each is one count — do not stretch. The words below are from the Quran; spell first, then read in one go."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-w1",
+     "type": "word",
+     "pos": "q",
+     "target": "وَلَا",
+     "pron_bn": "ওয়ালা-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "وَلَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w2",
+     "type": "word",
+     "pos": "q",
+     "target": "أَعُوذُ",
+     "pron_bn": "আ‘ঊ--য্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 1,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "أَعُوذُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w3",
+     "type": "word",
+     "pos": "q",
+     "target": "مَلِكِ",
+     "pron_bn": "মালিক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "مَلِكِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 2
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w4",
+     "type": "word",
+     "pos": "q",
+     "target": "مِن",
+     "pron_bn": "মিন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 4,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "مِن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w5",
+     "type": "word",
+     "pos": "q",
+     "target": "فِى",
+     "pron_bn": "ফী-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 5,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "فِى",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w6",
+     "type": "word",
+     "pos": "q",
+     "target": "صُدُورِ",
+     "pron_bn": "ছুদূ--র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 5,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "صُدُورِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w7",
+     "type": "word",
+     "pos": "q",
+     "target": "خَلَقَ",
+     "pron_bn": "খালাক্ব্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 113,
+      "a": 2,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "خَلَقَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 2
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u01-w8",
+     "type": "word",
+     "pos": "q",
+     "target": "وَمِن",
+     "pron_bn": "ওয়ামিন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "وَمِن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u01-w-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? وَلَا",
+      "en": "How is it read? وَلَا"
+     },
+     "options": [
+      "ওয়ালা-",
+      "আ‘ঊ--য্‌",
+      "মালিক্‌",
+      "মিন্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "وَلَا = ওয়ালা-",
+      "en": "وَلَا = ওয়ালা-"
+     }
+    },
+    {
+     "id": "qur-q2-u01-w-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? أَعُوذُ",
+      "en": "How is it read? أَعُوذُ"
+     },
+     "options": [
+      "ওয়ালা-",
+      "আ‘ঊ--য্‌",
+      "মালিক্‌",
+      "মিন্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "أَعُوذُ = আ‘ঊ--য্‌",
+      "en": "أَعُوذُ = আ‘ঊ--য্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u01-w-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? مَلِكِ",
+      "en": "How is it read? مَلِكِ"
+     },
+     "options": [
+      "ওয়ালা-",
+      "আ‘ঊ--য্‌",
+      "মালিক্‌",
+      "মিন্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "مَلِكِ = মালিক্‌",
+      "en": "مَلِكِ = মালিক্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u01-w-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? مِن",
+      "en": "How is it read? مِن"
+     },
+     "options": [
+      "ওয়ালা-",
+      "আ‘ঊ--য্‌",
+      "মালিক্‌",
+      "মিন্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "مِن = মিন্‌",
+      "en": "مِن = মিন্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u01-l08",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: যবর-যের-পেশ",
+    "en": "Speaking: fatha, kasra, damma"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই হরফগুলো যবর দিয়ে পড়ুন: ا ب ت ث ج ح",
+    "en": "Hold the mic and read these letters with fatha: ا ب ت ث ج ح"
+   },
+   "checks": [
+    {
+     "any": [
+      "بَ"
+     ],
+     "bn": "বা বলেছেন",
+     "en": "You said ba"
+    },
+    {
+     "any": [
+      "تَ"
+     ],
+     "bn": "তা বলেছেন",
+     "en": "You said ta"
+    },
+    {
+     "any": [
+      "ثَ"
+     ],
+     "bn": "ছা বলেছেন",
+     "en": "You said tha"
+    },
+    {
+     "any": [
+      "جَ"
+     ],
+     "bn": "জা বলেছেন",
+     "en": "You said ja"
+    },
+    {
+     "any": [
+      "حَ"
+     ],
+     "bn": "হা বলেছেন",
+     "en": "You said ha"
+    }
+   ],
+   "model": {
+    "target": "بَ تَ ثَ",
+    "bn": "বা - তা - ছা - জা - হা",
+    "en": "ba - ta - tha - ja - ha"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u01-sp-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "بِ",
+     "pron_bn": "বি",
+     "bn": "বি — যের",
+     "en": "bi — kasra",
+     "say": "بِ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-sp-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "تُ",
+     "pron_bn": "তু",
+     "bn": "তু — পেশ",
+     "en": "tu — damma",
+     "say": "تُ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u01-sp-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "جَ",
+     "pron_bn": "জা",
+     "bn": "জা — যবর",
+     "en": "ja — fatha",
+     "say": "جَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u01-t01",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? أَ",
+     "en": "How is it read? أَ"
+    },
+    "options": [
+     "আ",
+     "বা",
+     "তা",
+     "ছা"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "أَ = আ",
+     "en": "أَ = আ"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t02",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? سَ",
+     "en": "How is it read? سَ"
+    },
+    "options": [
+     "দা",
+     "সা",
+     "যা",
+     "রা"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "سَ = সা",
+     "en": "سَ = সা"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t03",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? لَ",
+     "en": "How is it read? لَ"
+    },
+    "options": [
+     "ক্বা",
+     "কা",
+     "লা",
+     "মা"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "لَ = লা",
+     "en": "لَ = লা"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t04",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? حِ",
+     "en": "How is it read? حِ"
+    },
+    "options": [
+     "ই",
+     "বি",
+     "তি",
+     "হি"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "حِ = হি",
+     "en": "حِ = হি"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t05",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ظِ",
+     "en": "How is it read? ظِ"
+    },
+    "options": [
+     "যি",
+     "দি",
+     "রি",
+     "সি"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ظِ = যি",
+     "en": "ظِ = যি"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t06",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? يِ",
+     "en": "How is it read? يِ"
+    },
+    "options": [
+     "ক্বি",
+     "ইয়ি",
+     "কি",
+     "লি"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "يِ = ইয়ি",
+     "en": "يِ = ইয়ি"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? زُ",
+     "en": "How is it read? زُ"
+    },
+    "options": [
+     "উ",
+     "বু",
+     "যু",
+     "তু"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "زُ = যু",
+     "en": "زُ = যু"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? كُ",
+     "en": "How is it read? كُ"
+    },
+    "options": [
+     "দু",
+     "যু",
+     "রু",
+     "কু"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "كُ = কু",
+     "en": "كُ = কু"
+    }
+   },
+   {
+    "id": "qur-q2-u01-t09",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন চিহ্ন \"ই\"-এর আওয়াজ দেয়?",
+     "en": "Which mark gives an \"i\" sound?"
+    },
+    "options": [
+     "ـَ",
+     "ـِ",
+     "ـُ"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "যের ( ـِ ) = ই।",
+     "en": "Kasra ( ـِ ) = i."
+    }
+   },
+   {
+    "id": "qur-q2-u01-t10",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "যবর কোথায় বসে?",
+     "en": "Where is the fatha written?"
+    },
+    "options": [
+     "হরফের উপরে / above the letter",
+     "হরফের নিচে / below the letter"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "যবর হরফের উপরে।",
+     "en": "Fatha is written above the letter."
+    }
+   },
+   {
+    "id": "qur-q2-u01-t11",
+    "type": "tf",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "যবর-যের-পেশ দুই মাত্রা টেনে পড়তে হয়।",
+     "en": "Fatha, kasra and damma are stretched to two counts."
+    },
+    "answer": false,
+    "explain": {
+     "bn": "না — এরা এক মাত্রা, খাটো।",
+     "en": "No — they are one count, short."
+    }
+   },
+   {
+    "id": "qur-q2-u01-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "যবর, যের, পেশ ক্রমে সাজান",
+     "en": "Order: fatha, kasra, damma"
+    },
+    "answer": [
+     "بَ",
+     "بِ",
+     "بُ"
+    ],
+    "explain": {
+     "bn": "بَ বা, بِ বি, بُ বু",
+     "en": "بَ ba, بِ bi, بُ bu"
+    }
+   }
+  ]
+ }
+}
