@@ -250,8 +250,12 @@ jobs:
         if: steps.pre.outputs.run == 'true' && inputs.dry_run && inputs.inspect_gs != ''
         env:
           GS: ${{ inputs.inspect_gs }}
+          A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
+          A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
         run: |
           set +e   # read-only diagnostics: never stop half-way
+          echo "::add-mask::$A_PHONE"
+          echo "::add-mask::$A_PASS"
           case "$GS" in (gs://test-lab-*|gs://assisto-247-*) ;; (*) echo "::error::inspect_gs must be a gs://test-lab-* or gs://assisto-247-* path"; exit 1;; esac
           GS="${GS%/}"; mkdir -p inspect
           for d in $(gcloud storage ls "$GS/" 2>&1); do
@@ -259,10 +263,27 @@ jobs:
             axis=$(basename "$d"); mkdir -p "inspect/$axis"
             gcloud storage ls -r "$d" > "inspect/$axis/files.txt" 2>&1 || true
             # small text evidence only (no videos / screenshots)
-            grep -E '(logcat|\.xml|\.txt|\.json|\.log)$' "inspect/$axis/files.txt" | head -40 | while read -r f; do
+            # never the filled Robo script (actions.json / crawlscript.json / robo.json hold test account A)
+            grep -E '(logcat|\.xml|\.txt|\.log)$' "inspect/$axis/files.txt" | grep -vE 'robo|crawlscript|actions' | head -40 | while read -r f; do
               gcloud storage cp "$f" "inspect/$axis/$(echo "${f#"$d"}" | tr '/' '_')" 2>/dev/null || true
             done
           done
+          # redact test account A from everything that will be uploaded
+          python3 - <<'PY'
+          import os
+          vals = [v for v in (os.environ.get("A_PHONE", ""), os.environ.get("A_PASS", "")) if len(v) >= 4]
+          ph = os.environ.get("A_PHONE", "")
+          digits = "".join(c for c in ph if c.isdigit())
+          if len(digits) >= 8:
+              vals.append(digits[-8:])
+          for root, _, files in os.walk("inspect"):
+              for n in files:
+                  p = os.path.join(root, n)
+                  b = open(p, "rb").read()
+                  for v in vals:
+                      b = b.replace(v.encode(), b"[REDACTED]")
+                  open(p, "wb").write(b)
+          PY
           {
             echo "### Inspect $GS"
             for a in inspect/*/; do
