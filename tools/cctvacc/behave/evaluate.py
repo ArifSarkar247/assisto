@@ -301,14 +301,19 @@ def person_src(fr):
 
 
 def run_fight(doc, cfg: Optional[dict]) -> List[float]:
+    """FightRule over one clip. cfg["fps"]: 3 = the Shop Box as shipped (every
+    other cached frame, energy vs ~0.33 s back), 6 = a 6-fps burst."""
     from shopbox.behave import ENERGY_MIN_SCORE_DEFAULT, FightRule
 
+    cfg = dict(cfg or {})
+    fps = cfg.pop("fps", 3)
+    frames = doc["frames"] if fps >= 6 else doc["frames"][::2]
+    key = "e" if fps >= 6 else "e2"
     rule = FightRule(cfg)
     out = []
-    for fr in doc["frames"]:
+    for fr in frames:
         strong = [b for b in person_src(fr) if b[4] >= ENERGY_MIN_SCORE_DEFAULT]
-        e = fr.get("e") or []
-        hit = rule.step(fr["t"], strong, e)
+        hit = rule.step(fr["t"], strong, fr.get(key) or [])
         if hit:
             out.append(fr["t"])
     return out

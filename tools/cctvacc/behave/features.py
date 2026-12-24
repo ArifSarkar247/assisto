@@ -8,8 +8,10 @@ and a threshold sweep costs nothing:
     p   person boxes of the shipped YOLOX-Nano (score >= 0.10), plain input
     pe  person boxes on the night input (night.model_input), night frames only
     e   per person box (score >= 0.25): motion energy vs the previous sampled
-        frame (mean |diff| of the 640-px grey inside the box, and the share
-        of its pixels that changed by > 25) - the fight rule's input
+        frame (mean |diff| of the 640-px grey inside the box, the share of
+        its pixels that changed by > 25, the upper half's mean)
+    e2  the same vs the frame two samples back (~0.33 s = the Shop Box's
+        3 fps analysis) - the fight rule's input as shipped
     k   RTMPose-t keypoints (17 COCO points, normalised x, y, score) of the
         larger person boxes - the hand-in-pocket rule's input
     m   (MEVA, 3-fps frames) the Shop Box MotionDetector result exactly as
@@ -254,7 +256,7 @@ def process(item, det, pose, out_dir):
         gt = meva_gt(item, item.get("w") or 1920, item.get("h") or 1072)
     motion = MotionDetector(min_area_frac=DetectionConfig().motion_min_area_frac) if meva else None
     rng = np.random.default_rng(7)
-    rows, prev, k = [], None, 0
+    rows, prev, prev2, k = [], None, None, 0
     for t, f in frames_of(item["path"], item):
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         spread, luma = N.frame_stats(f)
@@ -269,6 +271,8 @@ def process(item, det, pose, out_dir):
         strong = [b for b in src if b[4] >= ENERGY_MIN_SCORE]
         if prev is not None:
             row["e"] = [energy(g, prev, b) for b in strong]
+        if prev2 is not None:            # ~0.33 s back = the Shop Box's 3 fps
+            row["e2"] = [energy(g, prev2, b) for b in strong]
         big = sorted([b for b in strong if b[4] >= POSE_MIN_SCORE and b[3] - b[1] >= POSE_MIN_H],
                      key=lambda b: -(b[3] - b[1]))[:POSE_MAX_BOXES]
         if pose is not None and big and (not meva or k % 2 == 0):
@@ -288,7 +292,7 @@ def process(item, det, pose, out_dir):
                                **{pre: boxes_of(det, pre_variant(d, pre)) for pre in DARK_PRES}}
                 row["dk"] = dk
         rows.append(row)
-        prev = g
+        prev2, prev = prev, g
         k += 1
     doc = {"id": item["id"], "set": item["set"], "label": item.get("label", ""),
            "split": item["split"], "frames": rows}
