@@ -1,0 +1,129 @@
+name: CCTV behaviour alerts accuracy (intrusion / crowd / fight / theft / night)
+
+# cctv-b: precision / recall of the CCTV smart alerts on OPENLY LICENSED sets
+# (tools/cctvacc/behave/sets.json + SOURCES_BEHAVE.md: MEVA CCTV, Bus
+# Violence, shoplifting, all CC BY 4.0) through the product's own code
+# (shopbox.analyzer / detect_rules / behave). Media is downloaded on the
+# runner, checked, used and deleted - never committed. Heavy features are
+# cached per code version; the scoring job is light.
+on:
+  push:
+    branches: ["ci/cctv-b", "ci/cctv-b-*"]
+    paths:
+      - "tools/cctvacc/behave/**"
+      - ".github/workflows/cctv-behave.yml"
+      - "edge/shopbox/shopbox/behave.py"
+      - "edge/shopbox/shopbox/analyzer.py"
+      - "edge/shopbox/shopbox/detect_rules.py"
+      - "edge/shopbox/shopbox/night.py"
+      - "edge/shopbox/shopbox/cctv_thresholds.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cctv-behave-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  features:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["meva:0/4", "meva:1/4", "meva:2/4", "meva:3/4", "bus:", "shop:"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache key (feature code + model + set list)
+        id: key
+        run: |
+          P="${{ matrix.part }}"; SET="${P%%:*}"; PART="${P#*:}"
+          echo "set=$SET" >> "$GITHUB_OUTPUT"
+          echo "part=$PART" >> "$GITHUB_OUTPUT"
+          echo "name=$(echo "$P" | tr ':/' '__')" >> "$GITHUB_OUTPUT"
+          H=$(cat tools/cctvacc/behave/features.py tools/cctvacc/behave/fetch_sets.py tools/cctvacc/behave/sets.json \
+                edge/shopbox/shopbox/night.py edge/shopbox/shopbox/person.py edge/shopbox/shopbox/motion.py \
+                edge/shopbox/shopbox/motion_gate.py \
+                edge/shopbox/shopbox/model_fetch.py | sha256sum | cut -c1-16)
+          echo "hash=$H" >> "$GITHUB_OUTPUT"
+      - name: Restore cached features
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: feats
+          key: cctv-behave-feats-${{ steps.key.outputs.name }}-${{ steps.key.outputs.hash }}
+      - name: Install Shop Box runtime deps
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt pyyaml==6.0.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg p7zip-full p7zip-rar unrar >/dev/null || \
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg p7zip-full >/dev/null
+      - name: Models (YOLOX-Nano + RTMPose-t, SHA-256 verified)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          cd edge/shopbox && python -m shopbox.model_fetch models/yolox_nano.onnx && cd ../..
+          U=$(python -c "import json;print(json.load(open('tools/cctvacc/behave/sets.json'))['pose_model']['url'])")
+          curl -sSfL --retry 6 --retry-all-errors --retry-delay 30 -o /tmp/pose.zip "$U"
+          echo "937003a70832d9cc34ea16927f504792f3133e92dda1b9c626236bbbe9e805cb  /tmp/pose.zip" | sha256sum -c -
+          unzip -q -o -j /tmp/pose.zip "*/end2end.onnx" -d /tmp/pose
+          echo "a6c2f6a3896a4d51131d14d7a80a3d08b50f559af5a58a45d5b098aef510a70f  /tmp/pose/end2end.onnx" | sha256sum -c -
+      - name: Fetch the set (checked; never committed)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          df -h / | tail -1
+          python tools/cctvacc/behave/fetch_sets.py --set "${{ steps.key.outputs.set }}" \
+            --part "${{ steps.key.outputs.part }}" --out "$RUNNER_TEMP/media" --list items.json
+          df -h / | tail -1
+      - name: Features (YOLOX boxes, motion, pose, MEVA human tracks)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          python tools/cctvacc/behave/features.py --items items.json --out feats \
+            --model edge/shopbox/models/yolox_nano.onnx --pose /tmp/pose/end2end.onnx | tee feats.log
+          ls feats | wc -l; du -sh feats
+      - name: Delete the media from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/media"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: behave-feats-${{ steps.key.outputs.name }}
+          path: feats
+          retention-days: 5
+
+  score:
+    needs: features
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Shop Box runtime deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: behave-feats-*
+          path: feats
+      - name: Score (before / after, development / held-out)
+        run: |
+          set -o pipefail
+          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json | tee behave.txt
+          { echo '## CCTV behaviour alerts (openly licensed sets)'; echo; sed -n '/^| type/,$p' behave.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: cctv-behave
+          path: |
+            behave.json
+            behave.txt
+          retention-days: 7

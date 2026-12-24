@@ -1,0 +1,5 @@
+{
+ "_doc": "cctv-b: the AFTER settings the bench replays next to 'before' (main). Tuned on the development half only; evaluate.py reports both halves.",
+ "fight": {"after": {}},
+ "pocket": {"after": {}}
+}

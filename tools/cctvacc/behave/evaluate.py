@@ -1,0 +1,534 @@
+"""cctv-b: the LIGHT pass of the behaviour bench — replays the cached
+features (features.py) through the product's own alert code and scores it
+against the datasets' HUMAN labels. Per alert type, BEFORE (what main ships)
+and AFTER (this branch's settings), on the DEVELOPMENT half (tuning) and the
+HELD-OUT half (the number we report):
+
+  intrusion  MEVA real CCTV, one restricted zone per camera (placed where
+             people sometimes walk, from the human tracks only). Truth: a
+             human-annotated person's FEET inside the zone for >= 1 s. The
+             replay is shopbox.analyzer.CameraAnalyzer itself (motion gate,
+             night input, confirm frames, the engine's 60 s cool-down) fed
+             the cached motion results and person boxes.
+  crowd      MEVA, the whole picture; N = what that camera reaches about a
+             fifth of the time. Truth: >= N annotated people for >= crowd_s.
+             Replay: CameraAnalyzer + detect_rules crowd rule.
+  fight      Bus Violence clips (clip level: an alert inside the clip) +
+             false alerts per camera-hour on MEVA (hugs, handshakes, people
+             talking close are in it). Rule: shopbox.behave.FightRule.
+  theft      shoplifting clips (clip level): "possible concealment"
+             (a reach, then a hand to the pocket); hand_to_pocket = any hand
+             to the pocket. Rule: shopbox.behave.PocketRule.
+  night      MEVA frames darkened in three steps (simulated low light):
+             share of annotated people found per night pre-processing.
+
+Honest limits printed with the numbers: MEVA tracks are activity-centric, so
+a person nobody annotated counts as a "false" alert here (precision is a
+LOWER bound); bus / shop clips are staged by actors; clip-level P/R is not
+per-hour false alerts. Never more than measured.
+
+    python tools/cctvacc/behave/evaluate.py --feats feats/ --out behave.json
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import gzip
+import json
+import math
+import os
+import sys
+from typing import Dict, List, Optional, Tuple
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "edge", "shopbox"))
+
+GT_MIN_H = 0.06            # annotated people smaller than this are not "truth"
+CROWD_S = 30.0
+PERSON_COOL_S = 60.0       # engine cool-down for person-type alerts (run_clips)
+BASE = 1_700_000_000.0
+
+
+def load(feats_dir: str) -> List[dict]:
+    out = []
+    for p in sorted(glob.glob(os.path.join(feats_dir, "**", "*.json.gz"), recursive=True)):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            out.append(json.load(f))
+    return out
+
+
+def wilson(k: int, n: int) -> Tuple[float, float]:
+    """95 % Wilson interval of k / n."""
+    if n == 0:
+        return (0.0, 1.0)
+    z = 1.96
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, (c - r) / d), min(1.0, (c + r) / d))
+
+
+def pr(tp: int, fp: int, fn: int) -> dict:
+    p = tp / (tp + fp) if tp + fp else None
+    r = tp / (tp + fn) if tp + fn else None
+    return {"tp": tp, "fp": fp, "fn": fn,
+            "precision": None if p is None else round(p, 3),
+            "recall": None if r is None else round(r, 3),
+            "p_ci": [round(x, 3) for x in wilson(tp, tp + fp)],
+            "r_ci": [round(x, 3) for x in wilson(tp, tp + fn)]}
+
+
+# ------------------------------------------------------------------ geometry
+def pip(x, y, poly) -> bool:
+    from shopbox.zone import point_in_polygon
+
+    return point_in_polygon(x, y, poly)
+
+
+def foot(b):
+    return ((b[0] + b[2]) / 2.0, b[3])
+
+
+def rect(x1, y1, x2, y2):
+    return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
+
+
+def gt_people(fr) -> list:
+    return [g for g in fr.get("g") or [] if g[3] - g[1] >= GT_MIN_H]
+
+
+def pick_zone(doc) -> list:
+    """A restricted zone where people SOMETIMES are: of the 2 x 2 blocks of a
+    4 x 4 grid, the one whose 'someone's feet inside' time share is closest
+    to 25 % (human tracks only — never the model)."""
+    frames = [f for f in doc["frames"] if "m" in f]
+    best, bd = None, 9.0
+    for gy in range(3):
+        for gx in range(3):
+            poly = rect(gx / 4, gy / 4, (gx + 2) / 4, (gy + 2) / 4)
+            occ = sum(1 for f in frames
+                      if any(pip(*foot(g), poly) for g in gt_people(f))) / max(1, len(frames))
+            if occ >= 0.03 and abs(occ - 0.25) < bd:
+                best, bd = poly, abs(occ - 0.25)
+    return best
+
+
+def intervals(ts: List[float], on: List[bool], gap: float, min_len: float) -> List[Tuple[float, float]]:
+    out, start, last = [], None, None
+    for t, v in zip(ts, on):
+        if v:
+            if start is None:
+                start = t
+            elif t - last > gap:
+                if last - start >= min_len:
+                    out.append((start, last))
+                start = t
+            last = t
+    if start is not None and last - start >= min_len:
+        out.append((start, last))
+    return out
+
+
+# ------------------------------------------------------------------ replay
+class _Cached:
+    name = "yolox_nano"
+    available = True
+
+    def __init__(self):
+        self.fr = None
+
+    def detect(self, img, score_thr=None):
+        from shopbox.person import Detection
+
+        thr = 0.10 if score_thr is None else float(score_thr)
+        src = (self.fr.get("pe") if self.fr.get("n") else None) or self.fr.get("p") or []
+        return [Detection(*b[:4], b[4]) for b in src if b[4] >= thr]
+
+
+def replay_analyzer(doc, zones: list, setting: dict) -> List[Tuple[float, str, dict]]:
+    """CameraAnalyzer on the cached 3-fps frames of one MEVA clip."""
+    import numpy as np
+    from shopbox import analyzer as A
+    from shopbox.analyzer import CameraAnalyzer
+    from shopbox.config import AppConfig, CameraConfig, DetectionConfig
+    from shopbox.cooldown import Cooldown
+    from shopbox.motion import MotionResult
+
+    cam = CameraConfig.from_dict({"id": "c", "name": "bench", "rtsp_url": "", "guard": True,
+                                  "zones_v2": {"v": 2, "zones": zones}})
+    app = AppConfig(cameras=[cam])
+    cfg = DetectionConfig()
+    for k, v in (setting.get("cfg") or {}).items():
+        setattr(cfg, k, v)
+    det = _Cached()
+    clock = {"t": BASE}
+    an = CameraAnalyzer(cam, app.hours_for(cam), cfg, det, clock=lambda: clock["t"])
+    an.tamper.due = lambda now: False          # tamper is not under test here
+    cur = {"m": None}
+    an.motion.update = lambda frame, zone=None: cur["m"]
+    keep_mi = A.model_input
+    A.model_input = lambda frame, pre=None: (frame, bool(det.fr.get("n")))
+    cool = Cooldown(180.0, clock=lambda: clock["t"])
+    dummy = np.zeros((360, 640, 3), np.uint8)
+    out = []
+    try:
+        for fr in doc["frames"]:
+            if "m" not in fr:
+                continue
+            m = fr["m"]
+            cur["m"] = MotionResult(motion=bool(m[0]), warming_up=bool(m[1]),
+                                    scene_change=bool(m[2]), changed_frac=float(m[3]))
+            det.fr = fr
+            now = BASE + fr["t"]
+            clock["t"] = now
+            trig = an.process(dummy, now=now)
+            trigs = ([trig] if trig is not None else []) + an.take_extra()
+            for tg in trigs:
+                if cool.allow(("c", tg.type), PERSON_COOL_S):
+                    out.append((fr["t"], tg.type, tg.signals if isinstance(tg.signals, dict) else {}))
+    finally:
+        A.model_input = keep_mi
+    return out
+
+
+def score_events(alerts: List[float], truth: List[Tuple[float, float]], cool: float,
+                 pre: float = 1.0, post: float = 2.0) -> dict:
+    tp = [t for t in alerts if any(a - pre <= t <= b + post for a, b in truth)]
+    fp = [t for t in alerts if t not in tp]
+    found = 0
+    for a, b in truth:
+        if any(a - pre <= t <= b + post for t in tp) or any(a - cool <= t < a for t in tp):
+            found += 1
+    return {"alerts": len(alerts), "tp": len(tp), "fp": len(fp), "events": len(truth),
+            "found": found, "fp_times": [round(t, 1) for t in fp]}
+
+
+# ------------------------------------------------------------------ intrusion
+INTRUSION_SETTINGS = {
+    "before": {},                                  # main: centroid in zone, 3 frames
+}
+
+
+def eval_intrusion(docs, settings: Dict[str, dict]) -> dict:
+    res = {}
+    for name, st in settings.items():
+        agg = {"dev": [0, 0, 0, 0, 0.0], "held": [0, 0, 0, 0, 0.0]}   # tp fp events found sec
+        per = []
+        for d in docs:
+            poly = d.get("_zone") or pick_zone(d)
+            d["_zone"] = poly
+            if not poly:
+                continue
+            frames = [f for f in d["frames"] if "m" in f]
+            ts = [f["t"] for f in frames]
+            on = [any(pip(*foot(g), poly) for g in gt_people(f)) for f in frames]
+            truth = intervals(ts, on, gap=3.0, min_len=1.0)
+            zones = [{"id": "z", "type": "restricted", "points": poly}]
+            al = [t for t, ty, _ in replay_analyzer(d, zones, st) if ty == "zone_intrusion"]
+            s = score_events(al, truth, PERSON_COOL_S)
+            a = agg[d["split"]]
+            a[0] += s["tp"]; a[1] += s["fp"]; a[2] += s["events"]; a[3] += s["found"]
+            a[4] += ts[-1] - ts[0] if ts else 0.0
+            per.append({"id": d["id"], "split": d["split"], "zone": poly, **s})
+        res[name] = {sp: {"alert_precision": pr(a[0], a[1], 0)["precision"],
+                          "alert_p_ci": pr(a[0], a[1], 0)["p_ci"],
+                          "event_recall": round(a[3] / a[2], 3) if a[2] else None,
+                          "r_ci": [round(x, 3) for x in wilson(a[3], a[2])],
+                          "tp": a[0], "fp": a[1], "events": a[2], "found": a[3],
+                          "hours": round(a[4] / 3600.0, 2),
+                          "false_per_hour": round(a[1] / (a[4] / 3600.0), 2) if a[4] else None}
+                     for sp, a in agg.items()}
+        res[name]["clips"] = per
+    return res
+
+
+# ------------------------------------------------------------------ crowd
+def crowd_n_for(doc, poly) -> int:
+    from shopbox.detect_rules import box_in_zone
+
+    counts = sorted(sum(1 for g in gt_people(f) if box_in_zone(g, poly))
+                    for f in doc["frames"] if "m" in f)
+    if not counts:
+        return 0
+    n = counts[int(0.8 * (len(counts) - 1))]
+    return max(3, n)
+
+
+CROWD_SETTINGS = {"before": {}}
+
+
+def eval_crowd(docs, settings: Dict[str, dict]) -> dict:
+    from shopbox.detect_rules import CROWD_KEEP_S, box_in_zone
+
+    poly = rect(0.01, 0.01, 0.99, 0.99)
+    res = {}
+    for name, st in settings.items():
+        agg = {"dev": [0, 0, 0, 0, 0.0], "held": [0, 0, 0, 0, 0.0]}
+        per = []
+        for d in docs:
+            n = crowd_n_for(d, poly)
+            if n <= 0:
+                continue
+            frames = [f for f in d["frames"] if "m" in f]
+            ts = [f["t"] for f in frames]
+            on = [sum(1 for g in gt_people(f) if box_in_zone(g, poly)) >= n for f in frames]
+            truth = [(a, b) for a, b in intervals(ts, on, gap=CROWD_KEEP_S, min_len=0.0)
+                     if b - a >= CROWD_S]
+            zones = [{"id": "crowd", "type": "restricted", "points": poly,
+                      "opts": {"crowd_n": n, "crowd_s": CROWD_S}}]
+            al = [t for t, ty, _ in replay_analyzer(d, zones, st) if ty == "crowd"]
+            s = score_events(al, truth, 0.0, pre=CROWD_S, post=5.0)
+            a = agg[d["split"]]
+            a[0] += s["tp"]; a[1] += s["fp"]; a[2] += s["events"]; a[3] += s["found"]
+            a[4] += ts[-1] - ts[0] if ts else 0.0
+            per.append({"id": d["id"], "split": d["split"], "crowd_n": n, **s})
+        res[name] = {sp: {"alert_precision": pr(a[0], a[1], 0)["precision"],
+                          "alert_p_ci": pr(a[0], a[1], 0)["p_ci"],
+                          "event_recall": round(a[3] / a[2], 3) if a[2] else None,
+                          "r_ci": [round(x, 3) for x in wilson(a[3], a[2])],
+                          "tp": a[0], "fp": a[1], "events": a[2], "found": a[3],
+                          "hours": round(a[4] / 3600.0, 2)}
+                     for sp, a in agg.items()}
+        res[name]["clips"] = per
+    return res
+
+
+# ------------------------------------------------------------------ fight
+def person_src(fr):
+    return (fr.get("pe") if fr.get("n") else None) or fr.get("p") or []
+
+
+def run_fight(doc, cfg: Optional[dict]) -> List[float]:
+    from shopbox.behave import ENERGY_MIN_SCORE_DEFAULT, FightRule
+
+    rule = FightRule(cfg)
+    out = []
+    for fr in doc["frames"]:
+        strong = [b for b in person_src(fr) if b[4] >= ENERGY_MIN_SCORE_DEFAULT]
+        e = fr.get("e") or []
+        hit = rule.step(fr["t"], strong, e)
+        if hit:
+            out.append(fr["t"])
+    return out
+
+
+FIGHT_SETTINGS = {"before": None}       # None = no fight rule on main (nothing sent)
+
+
+def eval_fight(bus, meva, settings) -> dict:
+    res = {}
+    for name, cfg in settings.items():
+        r = {}
+        for sp in ("dev", "held"):
+            tp = fp = fn = tn = 0
+            for d in bus:
+                if d["split"] != sp:
+                    continue
+                fired = bool(run_fight(d, cfg)) if cfg is not None else False
+                pos = d["label"] == "fight"
+                tp += fired and pos; fp += fired and not pos
+                fn += (not fired) and pos; tn += (not fired) and not pos
+            r[sp] = {**pr(tp, fp, fn), "tn": tn}
+        hours, false_m, near = 0.0, 0, []
+        for d in meva:
+            ts = [f["t"] for f in d["frames"]]
+            hours += (ts[-1] - ts[0]) / 3600.0 if ts else 0.0
+            if cfg is None:
+                continue
+            for t in run_fight(d, cfg):
+                false_m += 1
+                acts = [a[0] for a in d.get("acts", []) if a[1] / 30.0 - 2 <= t <= a[2] / 30.0 + 2]
+                near.append({"id": d["id"], "t": round(t, 1), "acts": sorted(set(acts))[:6]})
+        r["meva_false_per_hour"] = round(false_m / hours, 2) if hours else None
+        r["meva_hours"] = round(hours, 2)
+        r["meva_alerts"] = near[:40]
+        res[name] = r
+    return res
+
+
+# ------------------------------------------------------------------ theft / pocket
+def run_pocket(doc, cfg: Optional[dict]) -> List[Tuple[float, str]]:
+    from shopbox.behave import ENERGY_MIN_SCORE_DEFAULT, PocketRule
+
+    rule = PocketRule(cfg)
+    out = []
+    for fr in doc["frames"]:
+        if "k" not in fr:
+            continue
+        strong = [b for b in person_src(fr) if b[4] >= ENERGY_MIN_SCORE_DEFAULT]
+        for h in rule.step(fr["t"], strong, fr["k"]):
+            out.append((fr["t"], h["type"]))
+    return out
+
+
+POCKET_SETTINGS = {"before": None}      # main: hand-to-pocket label OFF (not measured)
+
+
+def eval_pocket(shop, meva, settings) -> dict:
+    from shopbox.behave import CONCEAL, HAND_TO_POCKET
+
+    res = {}
+    for name, cfg in settings.items():
+        r = {}
+        for kind, types in (("theft", (CONCEAL,)), ("hand_to_pocket", (CONCEAL, HAND_TO_POCKET))):
+            for sp in ("dev", "held"):
+                tp = fp = fn = tn = 0
+                for d in shop:
+                    if d["split"] != sp:
+                        continue
+                    fired = cfg is not None and any(ty in types for _, ty in run_pocket(d, cfg))
+                    pos = d["label"] == "theft"
+                    tp += fired and pos; fp += fired and not pos
+                    fn += (not fired) and pos; tn += (not fired) and not pos
+                r["%s_%s" % (kind, sp)] = {**pr(tp, fp, fn), "tn": tn}
+        hours, n_c, n_h = 0.0, 0, 0
+        for d in meva:
+            ts = [f["t"] for f in d["frames"]]
+            hours += (ts[-1] - ts[0]) / 3600.0 if ts else 0.0
+            if cfg is None:
+                continue
+            for _, ty in run_pocket(d, cfg):
+                n_c += ty == CONCEAL
+                n_h += 1
+        r["meva_conceal_per_hour"] = round(n_c / hours, 2) if hours else None
+        r["meva_pocket_per_hour"] = round(n_h / hours, 2) if hours else None
+        res[name] = r
+    return res
+
+
+# ------------------------------------------------------------------ night
+def eval_night(meva, thr: float) -> dict:
+    """Share of annotated people (h >= 0.08) found (IoU >= 0.3, score >= thr)
+    on darkened frames, per darkness level and pre-processing."""
+    from shopbox.behave import iou
+
+    res: Dict[str, Dict[str, dict]] = {}
+    for d in meva:
+        for fr in d["frames"]:
+            dk = fr.get("dk")
+            if not dk:
+                continue
+            gts = [g for g in fr.get("g") or [] if g[3] - g[1] >= 0.08]
+            for lvl, v in dk.items():
+                for pre, boxes in v.items():
+                    if pre == "l":
+                        continue
+                    r = res.setdefault(lvl, {}).setdefault(pre, {"gt": 0, "found": 0, "frames": 0,
+                                                                 "frames_hit": 0, "luma": []})
+                    bs = [b for b in boxes if b[4] >= thr]
+                    hit = sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
+                    r["gt"] += len(gts)
+                    r["found"] += hit
+                    if gts:
+                        r["frames"] += 1
+                        r["frames_hit"] += hit > 0
+                    r["luma"].append(v.get("l", 0))
+    out = {}
+    for lvl, pres in res.items():
+        out[lvl] = {}
+        for pre, r in pres.items():
+            lum = r.pop("luma")
+            out[lvl][pre] = {"person_recall": round(r["found"] / r["gt"], 3) if r["gt"] else None,
+                             "frame_recall": round(r["frames_hit"] / r["frames"], 3) if r["frames"] else None,
+                             "people": r["gt"], "frames": r["frames"],
+                             "mean_luma": round(sum(lum) / len(lum), 1) if lum else None}
+    # day reference: the same frames before darkening
+    ref = {"gt": 0, "found": 0}
+    for d in meva:
+        for fr in d["frames"]:
+            if not fr.get("dk"):
+                continue
+            gts = [g for g in fr.get("g") or [] if g[3] - g[1] >= 0.08]
+            bs = [b for b in fr.get("p") or [] if b[4] >= 0.45]
+            ref["gt"] += len(gts)
+            ref["found"] += sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
+    out["day_reference"] = {"person_recall": round(ref["found"] / ref["gt"], 3) if ref["gt"] else None,
+                            "people": ref["gt"]}
+    return out
+
+
+# ------------------------------------------------------------------ report
+def table(res: dict) -> str:
+    L = ["| type | setting | split | precision | recall | n | notes |", "|---|---|---|---|---|---|---|"]
+    for typ in ("intrusion", "crowd"):
+        for name, r in res.get(typ, {}).items():
+            for sp in ("dev", "held"):
+                x = r[sp]
+                L.append("| %s | %s | %s | %s %s | %s %s | %d events, %d alerts | %s |" % (
+                    typ, name, sp, x["alert_precision"], x["alert_p_ci"], x["event_recall"], x["r_ci"],
+                    x["events"], x["tp"] + x["fp"],
+                    ("false/h %s" % x.get("false_per_hour")) if "false_per_hour" in x else ""))
+    for name, r in res.get("fight", {}).items():
+        for sp in ("dev", "held"):
+            x = r[sp]
+            L.append("| fight | %s | %s | %s %s | %s %s | %d clips | MEVA false/h %s |" % (
+                name, sp, x["precision"], x["p_ci"], x["recall"], x["r_ci"],
+                x["tp"] + x["fp"] + x["fn"] + x["tn"], r.get("meva_false_per_hour")))
+    for name, r in res.get("pocket", {}).items():
+        for kind in ("theft", "hand_to_pocket"):
+            for sp in ("dev", "held"):
+                x = r["%s_%s" % (kind, sp)]
+                L.append("| %s | %s | %s | %s %s | %s %s | %d clips | MEVA /h conceal %s pocket %s |" % (
+                    kind, name, sp, x["precision"], x["p_ci"], x["recall"], x["r_ci"],
+                    x["tp"] + x["fp"] + x["fn"] + x["tn"], r.get("meva_conceal_per_hour"),
+                    r.get("meva_pocket_per_hour")))
+    if res.get("night"):
+        L.append("")
+        L.append("| night level | mean luma | none | ship (CLAHE 2) | gamma | CLAHE 3 | blur+CLAHE |")
+        L.append("|---|---|---|---|---|---|---|")
+        for lvl in ("dim", "dark", "vdark"):
+            v = res["night"].get(lvl)
+            if not v:
+                continue
+            L.append("| %s | %s | %s |" % (lvl, v.get("ship", {}).get("mean_luma"), " | ".join(
+                str(v.get(p, {}).get("person_recall")) for p in ("none", "ship", "gamma", "clahe3", "blur_clahe"))))
+        L.append("| day reference (same frames, not darkened) | | %s |" % res["night"]["day_reference"]["person_recall"])
+    return "\n".join(L)
+
+
+def stats(docs) -> dict:
+    out = {}
+    for d in docs:
+        s = out.setdefault(d["set"], {"items": 0, "frames": 0, "labels": {}})
+        s["items"] += 1
+        s["frames"] += len(d["frames"])
+        s["labels"][d.get("label") or "-"] = s["labels"].get(d.get("label") or "-", 0) + 1
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--feats", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--settings", default=os.path.join(HERE, "settings.json"))
+    a = ap.parse_args(argv)
+    docs = load(a.feats)
+    meva = [d for d in docs if d["set"] == "meva"]
+    bus = [d for d in docs if d["set"] == "bus"]
+    shop = [d for d in docs if d["set"] == "shop"]
+    st = {}
+    if os.path.exists(a.settings):
+        with open(a.settings, encoding="utf-8") as f:
+            st = json.load(f)
+    res = {"data": stats(docs)}
+    from shopbox.night import PERSON_SCORE_NIGHT
+
+    if meva:
+        res["intrusion"] = eval_intrusion(meva, {**INTRUSION_SETTINGS, **st.get("intrusion", {})})
+        res["crowd"] = eval_crowd(meva, {**CROWD_SETTINGS, **st.get("crowd", {})})
+        res["night"] = eval_night(meva, PERSON_SCORE_NIGHT)
+    if bus:
+        res["fight"] = eval_fight(bus, meva, {**FIGHT_SETTINGS, **st.get("fight", {"after": {}})})
+    if shop:
+        res["pocket"] = eval_pocket(shop, meva, {**POCKET_SETTINGS, **st.get("pocket", {"after": {}})})
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=1)
+    print(json.dumps(res["data"], indent=1))
+    print(table(res))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
