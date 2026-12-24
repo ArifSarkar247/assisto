@@ -4112,6 +4112,42 @@ class FamGoalGift(models.Model):
             name="core_famgift_client_ref_uniq")]
 
 
+class FamLedgerEvent(models.Model):
+    """mock19 (board row 10): APPEND-ONLY audit of a SHARED family ledger —
+    one row per add / edit / delete / settle-up, written in the same
+    transaction as the change. `before` / `after` are snapshots of the spend
+    ({note, total, payer, category, date, by}) so the history can show what
+    changed even after the row itself was edited again or removed. Names are
+    NOT stored: each viewer's history resolves them as that viewer sees them
+    (nicknames). A row is never updated or deleted by the app (save/delete
+    refuse); it goes only with the family (CASCADE)."""
+    KINDS = [("added", "added"), ("edited", "edited"), ("removed", "removed"),
+             ("settled", "settled")]
+    family = models.ForeignKey("FcFamily", on_delete=models.CASCADE,
+                               related_name="ledger_events")
+    expense = models.ForeignKey(FamExpense, null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    kind = models.CharField(max_length=10, choices=KINDS)
+    actor = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                              related_name="+")
+    at = models.DateTimeField(default=timezone.now)
+    amount_poisha = models.BigIntegerField(default=0)
+    before = models.JSONField(default=dict, blank=True)
+    after = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        ordering = ["-at", "-id"]
+        indexes = [models.Index(fields=["family", "at"], name="core_famlev_fam_at_idx")]
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None and not self._state.adding:
+            raise ValueError("FamLedgerEvent is append-only")
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("FamLedgerEvent is append-only")
+
+
 class FamPool(models.Model):
     """Monthly family budget pool target (poisha) + contributions."""
     owner = models.ForeignKey(User, on_delete=models.CASCADE,

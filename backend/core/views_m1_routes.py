@@ -108,7 +108,11 @@ class _Scope:
             self.names = {}
             for u in User.objects.filter(pk__in=list(ids) + former):
                 k = "u%d" % u.id
-                self.names[k] = labels.get(u.id) or F3._name(user, u) or (u.name or "")
+                # mock19: a name as THIS viewer sees it — the nickname the
+                # viewer's own My Circle chat gives that person first, then
+                # the family label, then the public name.
+                self.names[k] = (_nick(user, u) or labels.get(u.id)
+                                 or F3._name(user, u) or (u.name or ""))
             self.names[self.me] = (user.name or "").strip() or "self"
             self.active = {"u%d" % i for i in ids}
 
@@ -159,6 +163,37 @@ class _Scope:
         if self.family_id is None:
             return row.owner_id == self.user.id
         return row.created_by_id == self.user.id or self.role == "admin"
+
+
+def _nick(viewer, target):
+    """mock19: the nickname `viewer` sees for `target` ('' = none)."""
+    try:
+        from . import chat_decor
+        return (chat_decor.nickname_seen_by(viewer, target) or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _snap(row):
+    """mock19: what a ledger row says right now (stored in the audit)."""
+    out = {"note": row.note, "total": int(row.total_poisha), "payer": row.payer,
+           "category": row.category, "date": row.date.isoformat(),
+           "by": row.created_by_id}
+    if row.kind == "settlement":
+        out["to"] = (row.shares or [{}])[0].get("member", "")
+    return out
+
+
+def _audit(sc, kind, row, before=None, after=None):
+    """mock19: append ONE history row for a change of the SHARED family
+    ledger (call inside the change's transaction). The personal ledger keeps
+    no audit (only its owner ever sees it)."""
+    if not sc.shared_family:
+        return
+    from .models import FamLedgerEvent
+    FamLedgerEvent.objects.create(
+        family_id=sc.family_id, expense=row, kind=kind, actor=sc.user,
+        amount_poisha=int(row.total_poisha), before=before or {}, after=after or {})
 
 
 def _scope(request, data=None):
@@ -541,6 +576,7 @@ class FamExpensesView(APIView):
                     # a shared family ledger has no private rows (everyone sees it)
                     shared=True if sc.shared_family else bool(d.get("shared", True)),
                     ai_captured=bool(d.get("ai_captured", False)), **sc.create_kw(ref))
+                _audit(sc, "added", row, after=_snap(row))   # mock19
         except IntegrityError:
             # famledger: two copies of the same retry raced; one row won
             again = _replayed(sc, ref)
@@ -576,21 +612,113 @@ class FamExpenseDeleteView(APIView):
             row.delete()
         elif row.deleted_at is None:
             # famledger: kept for the family history (who removed what, when)
-            row.deleted_at, row.deleted_by = timezone.now(), request.user
-            row.save(update_fields=["deleted_at", "deleted_by"])
+            with transaction.atomic():
+                row.deleted_at, row.deleted_by = timezone.now(), request.user
+                row.save(update_fields=["deleted_at", "deleted_by"])
+                _audit(sc, "removed", row, before=_snap(row))   # mock19
         # a retry of a delete that already happened is still {ok}
         return Response({"ok": True})
 
 
+class FamExpenseEditView(APIView):
+    """mock19 — POST /family/accounting/expenses/edit {id, family?, note?,
+    total_poisha?, category?, date?, payer?} -> the expense as it is now.
+    Shared family ledger: who added it or a family admin (like delete), and
+    every change is appended to the family history with before -> after.
+    A new total re-splits the SAME people: equal stays equal, a weighted
+    split keeps its proportions; an exact split must be entered again
+    (400 resplit_required). Shares always sum to the total exactly."""
+
+    def post(self, request):
+        d = request.data or {}
+        try:
+            pk = int(d.get("id"))
+        except (TypeError, ValueError):
+            return _bad("bad_id")
+        sc, err = _scope(request, d)
+        if err:
+            return err
+        with transaction.atomic():
+            row = sc.rows().select_for_update().filter(pk=pk, kind="expense").first()
+            if row is None:
+                return _nf()
+            if not sc.can_delete(row):
+                return Response({"detail": "forbidden"}, status=status.HTTP_403_FORBIDDEN)
+            before = _snap(row)
+            fields = []
+            if "note" in d:
+                note = str(d.get("note") or "").strip()[:200]
+                if note != row.note:
+                    row.note = note
+                    fields.append("note")
+            if "category" in d:
+                cat = str(d.get("category") or "")
+                if cat not in FA.BILL_CATEGORIES:
+                    return _bad("bad_category")
+                if cat != row.category:
+                    row.category = cat
+                    fields.append("category")
+            if "date" in d:
+                try:
+                    day = _date.fromisoformat(str(d.get("date"))[:10])
+                except ValueError:
+                    return _bad("bad_date")
+                if day != row.date:
+                    row.date = day
+                    fields.append("date")
+            if "payer" in d:
+                k = sc.key(d.get("payer"))
+                if not sc.can_pick(k):
+                    return _bad("unknown_payer")
+                if k != row.payer:
+                    row.payer = k
+                    fields.append("payer")
+            if "total_poisha" in d:
+                total = _amount(d.get("total_poisha"))
+                if total is None:
+                    return _bad("bad_total")
+                if total != int(row.total_poisha):
+                    old = [{"member": s["member"], "share": int(s["share"])}
+                           for s in (row.shares or [])]
+                    if not old:
+                        return _bad("no_members")
+                    if row.mode == "equal":
+                        shares = FA.split_equal(total, [s["member"] for s in old])
+                    elif row.mode == "shares":
+                        shares = FA.split_shares(total, [{"member": s["member"],
+                                                          "weight": s["share"]} for s in old])
+                    else:
+                        return _bad("resplit_required")
+                    row.total_poisha = total
+                    row.shares = [{"member": s["member"], "share": int(s["share"])}
+                                  for s in shares]
+                    fields += ["total_poisha", "shares"]
+            if fields:
+                row.save(update_fields=fields)
+                _audit(sc, "edited", row, before=before, after=_snap(row))
+        return Response(_exp_dict(row, sc.names, sc))
+
+
+_ITEM_KEYS = (("total", "amount_poisha"), ("note", "note"), ("date", "date"),
+              ("category", "category"))
+
+
 class FamHistoryView(APIView):
     """famledger — GET /family/accounting/history?family=<id>[&limit=]
-    -> {events:[{kind: added|removed|settled|goal_gift, at, by, by_name,
-    amount_poisha, note, ...}]} newest first. Shared family ledger only: the
-    audit every member can read — who added, removed or settled what, when.
-    Someone who left the family no longer reads it (404 like a stranger)."""
+    -> {events:[{kind: added|edited|removed|settled|goal_gift, at, by,
+    by_name, amount_poisha, note, ...}]} newest first. Shared family ledger
+    only: the audit every member can read — who added, changed, removed or
+    settled what, when. Someone who left the family no longer reads it (404
+    like a stranger).
+
+    mock19: read from the APPEND-ONLY FamLedgerEvent log (an edit keeps its
+    before -> after; a removed spend keeps its amount and who first wrote it,
+    `counted: false`). Rows written before the log existed are still shown,
+    derived from the row itself. Every name is the one THIS viewer sees
+    (their nickname for that person first); 'self' = the viewer."""
 
     def get(self, request):
-        from .models import FamGoalGift
+        from .models import FamGoalGift, FamLedgerEvent
         sc, err = _scope(request)
         if err:
             return err
@@ -607,9 +735,48 @@ class FamHistoryView(APIView):
             k = "u%d" % uid
             return sc.out(k), sc.name(k)
 
+        def ref(k):
+            return (sc.out(k) if k else None), (sc.name(k) if k else "")
+
+        def item(snap):
+            payer, payer_name = ref(snap.get("payer") or "")
+            out = {k_out: snap.get(k_in) for k_in, k_out in _ITEM_KEYS}
+            out["amount_poisha"] = int(out["amount_poisha"] or 0)
+            out["note"] = out["note"] or ""
+            out.update(payer=payer, payer_name=payer_name)
+            return out
+
         ev = []
+        log = FamLedgerEvent.objects.filter(family_id=sc.family_id)
+        for x in log.order_by("-at", "-id")[:limit]:
+            by, by_name = who(x.actor_id)
+            e = {"kind": x.kind, "event_id": x.id, "id": x.expense_id,
+                 "at": x.at.isoformat(), "by": by, "by_name": by_name}
+            snap = x.before if x.kind == "removed" else x.after
+            if x.kind == "settled":
+                frm, frm_name = ref(snap.get("payer") or "")
+                to, to_name = ref(snap.get("to") or "")
+                e.update(amount_poisha=int(snap.get("total") or x.amount_poisha),
+                         **{"from": frm, "from_name": frm_name, "to": to,
+                            "to_name": to_name})
+            else:
+                e.update(item(snap))
+                ab, ab_name = who(snap.get("by"))
+                e.update(added_by=ab, added_by_name=ab_name)
+                if x.kind == "removed":
+                    e["counted"] = False
+                if x.kind == "edited":
+                    e["before"] = item(x.before)
+                    e["changed"] = [k_out for k_in, k_out in
+                                    _ITEM_KEYS + (("payer", "payer"),)
+                                    if x.before.get(k_in) != x.after.get(k_in)]
+            ev.append(e)
+        # rows written before the log existed: derived from the row (as before)
+        logged = set(log.filter(kind__in=("added", "settled"))
+                     .values_list("expense_id", flat=True))
+        gone = set(log.filter(kind="removed").values_list("expense_id", flat=True))
         base = FamExpense.objects.filter(family_id=sc.family_id).order_by("-id")
-        for r in base[:limit]:
+        for r in base.exclude(id__in=[i for i in logged if i])[:limit]:
             by, by_name = who(r.created_by_id)
             if r.kind == "settlement":
                 to = (r.shares or [{}])[0].get("member", "")
@@ -618,15 +785,15 @@ class FamHistoryView(APIView):
                            "from": sc.out(r.payer), "from_name": sc.name(r.payer),
                            "to": sc.out(to) if to else None, "to_name": sc.name(to)})
                 continue
-            item = {"id": r.id, "amount_poisha": int(r.total_poisha), "note": r.note,
-                    "date": r.date.isoformat(), "payer": sc.out(r.payer),
-                    "payer_name": sc.name(r.payer)}
-            ev.append({"kind": "added", "at": r.created_at.isoformat(),
-                       "by": by, "by_name": by_name, **item})
-            if r.deleted_at is not None:
+            snap = _snap(r)
+            ev.append({"kind": "added", "id": r.id, "at": r.created_at.isoformat(),
+                       "by": by, "by_name": by_name, "added_by": by,
+                       "added_by_name": by_name, **item(snap)})
+            if r.deleted_at is not None and r.id not in gone:
                 dby, dname = who(r.deleted_by_id)
-                ev.append({"kind": "removed", "at": r.deleted_at.isoformat(),
-                           "by": dby, "by_name": dname, **item})
+                ev.append({"kind": "removed", "id": r.id, "at": r.deleted_at.isoformat(),
+                           "by": dby, "by_name": dname, "added_by": by,
+                           "added_by_name": by_name, "counted": False, **item(snap)})
         gifts = (FamGoalGift.objects.filter(goal__family_id=sc.family_id)
                  .select_related("goal").order_by("-id")[:limit])
         for x in gifts:
@@ -637,7 +804,11 @@ class FamHistoryView(APIView):
                        "goal_id": x.goal_id, "goal_name": x.goal.name,
                        "member": sc.out(mk) if mk else None, "member_name": sc.name(mk)})
         ev.sort(key=lambda e: e["at"], reverse=True)
-        return Response({"events": ev[:limit]})
+        out = {"events": ev[:limit]}
+        from .models import FcFamily
+        fam = FcFamily.objects.filter(pk=sc.family_id).first()
+        out["family"] = {"id": sc.family_id, "name": fam.name if fam else ""}
+        return Response(out)
 
 
 class FamPoolView(APIView):
@@ -726,12 +897,13 @@ class FamSettleView(APIView):
                     return _bad("nothing_outstanding")
                 if amt > min(owes, owed):
                     return _bad("exceeds_outstanding", max_poisha=min(owes, owed))
-                FamExpense.objects.create(
+                srow = FamExpense.objects.create(
                     kind="settlement", payer=frm,
                     total_poisha=amt, category="other", mode="exact",
                     note="settle-up", date=timezone.localdate(),
                     shares=[{"member": to, "share": amt}], shared=True,
                     **sc.create_kw(ref))
+                _audit(sc, "settled", srow, after=_snap(srow))   # mock19
         net2, transfers = outstanding(request.user, sc)
         return Response({"ok": True, "remaining": [
             {"from": sc.out(t["from"]), "to": sc.out(t["to"]),
