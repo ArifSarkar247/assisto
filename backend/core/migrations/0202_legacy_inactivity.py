@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0184_channel_post_seen'),
+        ('core', '0195_rel1718_create_idem_key'),
     ]
 
     operations = [
