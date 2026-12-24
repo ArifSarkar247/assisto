@@ -261,6 +261,8 @@ class PushRouting {
     'carecall': 'carecall', // carecall: Care Call home (flag-gated route)
     'silentwatch_family': 'elder_watch', // fcelder: "Check on Ammu" -> Silent Watch
     'business/daily': 'biz_daily', // bizai2: the owner's 9 pm shop summary
+    // vision-5: "Ramadan starts tomorrow" (the owner's official date)
+    'ramadan': 'ramadan',
   };
 
   /// kind -> fallback route when `route` is missing/unknown.

@@ -10111,7 +10111,7 @@
   "caCheckData": "Who your data is shared with and why",
   "caCheckPrice": "Price-increase terms and advance notice",
   "caDeeperTitle": "Deeper AI analysis",
-  "caDeeperBody": "A clause-by-clause read of the full contract needs an AI key the owner can add in Integrations. The rule-based analysis above works fully without a key.",
+  "caDeeperBody": "Tap for a clause-by-clause AI read in plain words — from pasted text or a PDF that has text. You see the credit price first; a cut answer is never charged. Reading photos or scanned pages (OCR) is coming later. Not legal advice.",
   "caDisclaimer": "This is not legal advice. It only flags common risk clauses; consult a lawyer or professional before deciding.",
   "caUntitled": "Untitled",
   "caSaved": "Analysis saved",
@@ -40256,6 +40256,92 @@
   "rmd2MoonNote": "Lunar dates — confirm with the National Moon Sighting Committee's announcement.",
   "@rmd2MoonNote": {
     "description": "p3faith (Ramadan tracker / Quran)"
+  },
+  "rmd2InRamadanOfficial": "Ramadan (official dates): {start} – {end}",
+  "@rmd2InRamadanOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "rmd2NextRamadanOfficial": "Next Ramadan (official): {start} – {end}",
+  "@rmd2NextRamadanOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "rmd2OfficialNote": "Official date announced by the National Moon Sighting Committee.",
+  "@rmd2OfficialNote": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)"
+  },
+  "mbOfficialMatchLine": "Govt. price ({source}, {date}): {range} {unit} — {name}",
+  "@mbOfficialMatchLine": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "p2CeRateOfficial": "Official price · {source} · {date}",
+  "@p2CeRateOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "p2CeRateOfficialStale": "Official price · {source} · {date} — may be old",
+  "@p2CeRateOfficialStale": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caAiWorking": "Reading your contract…",
+  "@caAiWorking": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)"
+  },
+  "caAiRun": "Deeper AI read · {credits} credits",
+  "@caAiRun": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
   },
   "rmd2MethodIfb": "Islamic Foundation Bangladesh method: sehri ends 3 minutes before dawn (Subh-e-Sadiq), iftar is 3 minutes after sunset. These are calculated times — if your district's Islamic Foundation timetable differs, follow it.",
   "@rmd2MethodIfb": {

@@ -431,6 +431,7 @@ class _CostEstimatorScreenState extends State<CostEstimatorScreen>
         'travel': Icons.luggage_rounded,
         'business': Icons.storefront_rounded,
         'tutor': Icons.school_rounded,
+        'bazar': Icons.shopping_basket_rounded, // vision-8
       }[id] ??
       Icons.calculate_rounded;
 
@@ -809,6 +810,12 @@ class _ComponentCard extends StatelessWidget {
     if (src['kind'] == 'owner' && row.ownerUnit != null && typed == row.ownerUnit) {
       text = t.p2CeRateOwner('${src['source'] ?? ''}', ld(context, '${src['date'] ?? ''}'));
       icon = Icons.verified_outlined;
+    } else if (src['kind'] == 'official' && row.ownerUnit != null && typed == row.ownerUnit) {
+      // vision-8: an official market price (TCB / DAM) with its source + date
+      final s = '${src['source'] ?? ''}', d = ld(context, '${src['date'] ?? ''}');
+      text = src['stale'] == true ? t.p2CeRateOfficialStale(s, d) : t.p2CeRateOfficial(s, d);
+      icon = Icons.verified_outlined;
+      if (src['stale'] == true) color = Brand.warning;
     } else if (typed.isEmpty) {
       text = t.p2CeRateNone;
       color = Brand.warning;

@@ -43,4 +43,29 @@
       <button class="btn primary">{{ T.save }}</button></form></td><td></td></tr>{% endfor %}
   </tbody></table></div>
 </section>
+<section class="card" id="ramadan"><h2>{{ T.rm_title }}</h2>
+  <p class="small">{{ T.rm_note }}</p>
+  <p class="small">{{ T.rm_now }} <b>{{ ramadan.info.start }} – {{ ramadan.info.end }}</b>
+    {% if ramadan.info.official %}<span class="pill ok">{{ T.rm_official }}</span>{% else %}<span class="pill off">{{ T.rm_approx }}</span>{% endif %}</p>
+  <form method="post" class="cols">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="ramadan">
+    <label>{{ T.rm_start }} <input name="start" type="date" value="{{ ramadan.start }}"></label>
+    <label>{{ T.rm_eid }} <input name="eid" type="date" value="{{ ramadan.eid }}"></label>
+    <label>{{ T.rm_src }} <input name="note" value="{{ ramadan.note }}" maxlength="200"></label>
+    <button class="btn primary">{{ T.save }}</button></form>
+</section>
+
+<section class="card" id="official-prices"><h2>{{ T.op_title }}</h2>
+  <p class="small">{{ T.op_note }}</p>
+  {% if op_saved %}<p class="small">{{ op_saved }} {{ T.op_saved_n }}</p>{% endif %}
+  <form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="prices">
+    <label>{{ T.op_csv }}<br><textarea name="csv" rows="6" cols="80" aria-label="{{ T.op_csv }}">{{ csv }}</textarea></label>
+    <p><button class="btn primary">{{ T.op_save }}</button></p></form>
+  <h3>{{ T.op_list }}</h3>
+  {% if prices %}<div class="tbl"><table><thead><tr><th>{{ T.w_source }}</th><th>{{ T.op_item }}</th><th>{{ T.op_unit }}</th><th>{{ T.op_range }}</th><th>{{ T.op_date }}</th><th>{{ T.op_code }}</th><th></th></tr></thead><tbody>
+  {% for p in prices %}<tr><td>{{ p.source }}</td><td>{{ p.item }}</td><td>{{ p.unit }}</td>
+    <td class="num">{{ p.min }}{% if p.max != p.min %}–{{ p.max }}{% endif %}</td>
+    <td>{{ p.date }}{% if p.stale %} <span class="pill off">{{ T.op_stale }}</span>{% endif %}</td><td>{{ p.code }}</td>
+    <td><form method="post">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="price_del"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn">{{ T.op_delete }}</button></form></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p class="small mut">{{ T.op_none }}</p>{% endif %}
+</section>
 {% endblock %}

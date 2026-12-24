@@ -264,7 +264,8 @@ String _fmtDate(BuildContext c, String iso, {bool withYear = true}) {
   }
 }
 
-/// "Next Ramadan (approximate) ... confirm with the moon-sighting committee".
+/// "Next Ramadan (approximate) ... confirm with the moon-sighting committee",
+/// or (vision-5) "Next Ramadan (official)" once the owner set the date.
 class RamadanApproxCard extends StatelessWidget {
   final Map<String, dynamic> approx;
   const RamadanApproxCard({super.key, required this.approx});
@@ -275,6 +276,10 @@ class RamadanApproxCard extends StatelessWidget {
     final start = _fmtDate(context, '${approx['start'] ?? ''}');
     final end = _fmtDate(context, '${approx['end'] ?? ''}');
     final during = approx['in_ramadan'] == true;
+    // vision-5: the owner's OFFICIAL date (moon-sighting committee) once set;
+    // the estimate stays labelled "approximate" until then. Old servers send
+    // no `official` key -> approximate (the safe reading).
+    final official = approx['official'] == true && approx['approximate'] == false;
     return Container(
       key: const Key('ramadan-approx'),
       padding: const EdgeInsets.all(Gap.md),
@@ -288,12 +293,16 @@ class RamadanApproxCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-                during
-                    ? t.rmd2InRamadan(start, end)
-                    : t.rmd2NextRamadan(start, end),
+                official
+                    ? (during
+                        ? t.rmd2InRamadanOfficial(start, end)
+                        : t.rmd2NextRamadanOfficial(start, end))
+                    : (during
+                        ? t.rmd2InRamadan(start, end)
+                        : t.rmd2NextRamadan(start, end)),
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: Gap.xxs),
-            Text(t.rmd2MoonNote,
+            Text(official ? t.rmd2OfficialNote : t.rmd2MoonNote,
                 style:
                     AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
           ]),

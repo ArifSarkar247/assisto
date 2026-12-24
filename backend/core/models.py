@@ -5991,6 +5991,32 @@ class WorldAdminValue(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 
+class OfficialPrice(models.Model):
+    """vision-8 (24 Dec): an official market price the OWNER typed in Owner
+    Admin (CSV paste) — TCB's daily Dhaka retail list or DAM (Department of
+    Agricultural Marketing). Never scraped: the owner copies the published
+    figure. Read by GET /prices/official (price radar) and the cost
+    estimator's "official price" rate, always with source + date. One row per
+    (source, item, unit, as_of): history is kept, readers take the newest."""
+    SOURCES = [("TCB", "TCB"), ("DAM", "DAM")]
+    source = models.CharField(max_length=8, choices=SOURCES)
+    item = models.CharField(max_length=80)
+    unit = models.CharField(max_length=40, blank=True, default="")
+    code = models.CharField(max_length=32, blank=True, default="")
+    market = models.CharField(max_length=80, blank=True, default="")
+    price_min = models.DecimalField(max_digits=10, decimal_places=2)
+    price_max = models.DecimalField(max_digits=10, decimal_places=2)
+    as_of = models.DateField()
+    updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
+                                   blank=True, related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("source", "item", "unit", "as_of"),
+                                               name="core_official_price_uniq")]
+        indexes = [models.Index(fields=["source", "-as_of"], name="core_offprice_src_asof")]
+
+
 class WorldPrefs(models.Model):
     """Per-user Unseen World settings, synced across the user's phones:
     which Today cards are on, the city for prayer/weather, job-alert types."""

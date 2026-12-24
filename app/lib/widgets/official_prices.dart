@@ -26,8 +26,15 @@ class OfficialItem {
   final String name, unit, group;
   final num min, max;
   final num? weekMin, weekMax, monthMin, monthMax;
+
+  /// vision-8: a price the owner entered in Owner Admin carries its own
+  /// source ("TCB" | "DAM") and date; TCB's daily file items carry neither
+  /// (the list's date applies).
+  final String? source, date;
+  final bool stale;
   const OfficialItem(this.name, this.unit, this.group, this.min, this.max,
-      this.weekMin, this.weekMax, this.monthMin, this.monthMax);
+      this.weekMin, this.weekMax, this.monthMin, this.monthMax,
+      {this.source, this.date, this.stale = false});
 
   static num? _n(Object? v) => v is num ? v : num.tryParse('${v ?? ''}');
 
@@ -36,9 +43,14 @@ class OfficialItem {
     final lo = _n(raw['min']), hi = _n(raw['max']);
     final name = '${raw['name'] ?? ''}'.trim();
     if (lo == null || hi == null || name.isEmpty) return null;
+    final src = '${raw['source'] ?? ''}'.trim();
+    final date = '${raw['date'] ?? ''}'.trim();
     return OfficialItem(name, '${raw['unit'] ?? ''}'.trim(),
         '${raw['group'] ?? ''}'.trim(), lo, hi, _n(raw['week_min']),
-        _n(raw['week_max']), _n(raw['month_min']), _n(raw['month_max']));
+        _n(raw['week_max']), _n(raw['month_min']), _n(raw['month_max']),
+        source: src.isEmpty ? null : src,
+        date: date.isEmpty ? null : date,
+        stale: raw['stale'] == true);
   }
 
   /// Mid-point change vs one week ago in % (null when TCB gave no week price).
@@ -95,9 +107,16 @@ String officialDate(BuildContext context, String? iso) {
 }
 
 /// "TCB (Dhaka, 1 Nov): ৳70–90 / kg" under the user's own item card.
-String mbOfficialLine(BuildContext context, OfficialItem o) =>
-    AppLocalizations.of(context)
-        .mbTcbMatchLine(officialRange(o), o.unit, o.name);
+/// vision-8: an owner-entered price names its own source + date
+/// ("Govt. price (DAM, 20 Dec 2026): ...").
+String mbOfficialLine(BuildContext context, OfficialItem o) {
+  final t = AppLocalizations.of(context);
+  if (o.source != null && o.date != null) {
+    return t.mbOfficialMatchLine(o.source!, officialDate(context, o.date),
+        officialRange(o), o.unit, o.name);
+  }
+  return t.mbTcbMatchLine(officialRange(o), o.unit, o.name);
+}
 
 /// The card on the price radar. [data] null = could not load (offline / old
 /// server) — the card then only offers TCB's page, honestly.

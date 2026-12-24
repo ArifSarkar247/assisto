@@ -169,7 +169,8 @@ class PlannerLogicTests(SimpleTestCase):
 
 class EstimateLogicTests(SimpleTestCase):
     def test_five_bd_templates(self):
-        self.assertEqual(set(ET.ids()), {"home", "event", "travel", "business", "tutor"})
+        # vision-8 added the monthly "bazar" template (official TCB/DAM prices)
+        self.assertEqual(set(ET.ids()), {"home", "event", "travel", "business", "tutor", "bazar"})
         for t in ET.catalog("bn"):
             self.assertTrue(t["questions"])
 
@@ -330,7 +331,7 @@ class EstimateApiTests(Base):
     def test_templates_and_compute_with_owner_rate(self):
         r = self.ca.get(f"{V}/estimate/templates")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(len(r.json()["templates"]), 5)
+        self.assertEqual(len(r.json()["templates"]), 6)   # + vision-8 "bazar"
         WorldAdminValue.objects.create(key=ET.rate_key("home", "paint", "c"), value=28,
                                        note="PWD Schedule of Rates 2022 (rev. Feb 2023)",
                                        effective_date=date(2023, 2, 23))

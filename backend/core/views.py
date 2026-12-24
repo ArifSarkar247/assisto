@@ -3966,7 +3966,13 @@ def _suggestion_context(user, now):
         if "business" not in active_modules:
             active_modules.append("business")
 
-    season = None  # integrator can wire ramadan/eid calendar; None = off for now
+    # vision-5: only the owner's OFFICIAL Ramadan / Eid dates switch the
+    # seasonal prompts on (never the tabular estimate); None otherwise
+    try:
+        from . import ramadan_official
+        season = ramadan_official.season(today)
+    except Exception:  # noqa: BLE001 — a season prompt never breaks the home
+        season = None
 
     return {
         "new_user": new_user,

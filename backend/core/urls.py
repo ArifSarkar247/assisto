@@ -33,6 +33,7 @@ from . import views_famcare as famc  # famcare
 from . import views_family_brain as fcb  # fcbrain
 from . import views_family_v3 as f3  # fcscreen
 from . import views_moneybar  # moneybar
+from . import views_contract_ai  # vision-3
 from . import views_ads as ads_views
 from . import vault_recovery as vaultrec  # vault100
 from . import vault_e2e as vaulte2e  # p3docs
@@ -257,6 +258,7 @@ urlpatterns = [
     path("artist/favourite", views.FavouriteArtistView.as_view()),
     path("finance", views.FinanceView.as_view()),
     path("prices/official", views_moneybar.OfficialPricesView.as_view()),  # moneybar
+    path("contract/ai", views_contract_ai.ContractAIView.as_view()),  # vision-3
     path("guides", views.govt_guide),
     path("me/elderly", views.ElderlyModeView.as_view()),
     path("autopay/stop-all", views.autopay_stop_all),
