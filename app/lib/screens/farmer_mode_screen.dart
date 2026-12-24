@@ -97,8 +97,13 @@ class _FarmerModeScreenState extends State<FarmerModeScreen> {
     });
     final api = context.read<AppState>().api;
     try {
-      final r = await api.listItems(_recordsPath);
-      final l = await api.listItems(_livestockPath);
+      // speed4252: both lists in parallel (one round-trip of wait, not two)
+      final both = await Future.wait([
+        api.listItems(_recordsPath),
+        api.listItems(_livestockPath),
+      ]);
+      final r = both[0];
+      final l = both[1];
       _records = r;
       _livestock = l;
       _loaded = true;

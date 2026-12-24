@@ -8,6 +8,7 @@ Security: owner-only (is_superuser), rate-limited + audit-logged at the view
 layer. Fernet key lives in /home/ubuntu/.assisto_secrets.env (chmod 600), never
 in git/logs.
 """
+import contextvars
 import os
 import json
 import re
@@ -1089,6 +1090,34 @@ REGISTRY = {
 
 
 # ---------------------------------------------------------------- store API
+# speed-16-37: a READ-ONLY request that asks about many integrations (GET
+# photo-studio/config asked ~45 times: the image providers + AdMob, once per
+# feature) reads the Integration table ONCE inside read_scope(); get() still
+# decrypts a fresh dict per call. Outside the scope nothing changes. Never
+# use it around code that saves an integration.
+_ROWS_MEMO = contextvars.ContextVar("assisto_integration_rows_memo", default=None)
+
+
+class read_scope:
+    def __enter__(self):
+        self._tok = _ROWS_MEMO.set({})
+        return self
+
+    def __exit__(self, *exc):
+        _ROWS_MEMO.reset(self._tok)
+        return False
+
+
+def _first(slug):
+    from .models import Integration
+    memo = _ROWS_MEMO.get()
+    if memo is None:
+        return Integration.objects.filter(slug=slug).first()
+    if "rows" not in memo:
+        memo["rows"] = {o.slug: o for o in Integration.objects.all()}   # slug is unique
+    return memo["rows"].get(slug)
+
+
 def _row(slug):
     from .models import Integration
     obj, _ = Integration.objects.get_or_create(slug=slug)
@@ -1099,15 +1128,13 @@ def get(slug: str) -> dict:
     """Decrypted config for a slug (for feature use). Empty dict if unset."""
     if slug not in REGISTRY:
         return {}
-    from .models import Integration
-    obj = Integration.objects.filter(slug=slug).first()
+    obj = _first(slug)
     return _decrypt(obj.enc_blob) if obj else {}
 
 
 def is_enabled(slug: str) -> bool:
     """A feature should use this to decide active vs 'Available when ___'."""
-    from .models import Integration
-    obj = Integration.objects.filter(slug=slug).first()
+    obj = _first(slug)
     return bool(obj and obj.status == "working")
 
 

@@ -12,6 +12,7 @@ import '../widgets/chatnav.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
 import '../widgets/local_counter.dart';
 import 'safe_ad_unlock_screen.dart';
+import '../payments/store_billing.dart' show StoreBilling;
 import 'safe_plans_api.dart';
 
 /// safeplans — "Safety plans" screen (route `safe_plans`, switch default
@@ -45,6 +46,10 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
       _loading = true;
       _failed = false;
     });
+    // speed4252: the Play billing client (a deferred library + its setup) is
+    // started together with the server read instead of after it
+    final billingF = SafePlansBuyer(_api).billing().then<StoreBilling?>((b) => b,
+        onError: (Object _) => null);
     try {
       final st = await _api.load();
       final ids = <String>{
@@ -52,7 +57,7 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
         '${spMap(spMap(st['plans'])['child'])['product_id']}',
         '${spMap(spMap(st['plans'])['family'])['product_id']}',
       };
-      final prices = await SafePlansBuyer(_api).prices(ids);
+      final prices = await SafePlansBuyer(_api, billing: () => billingF).prices(ids);
       if (!mounted) return;
       setState(() {
         _st = st;

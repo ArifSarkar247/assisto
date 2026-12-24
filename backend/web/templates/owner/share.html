@@ -21,7 +21,7 @@
 <div class="card tbl"><table><tbody>{% for ch, u in hooks %}<tr><td>{{ ch }}</td><td><code>{{ u }}</code></td></tr>{% endfor %}</tbody></table></div>
 
 <h3>{{ L.keys }}</h3>
-<div class="card small">API key: {% if keys.api_key %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · vip: {% if keys.secret_vip %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · public: {% if keys.secret_public %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · admin: {% if keys.secret_admin %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · bot: {% if keys.bot %}{{ L.yes }}{% else %}{{ L.no }}{% endif %}<br><span class="mut">{{ L.keys_how }}</span></div>
+<div class="card small">API key: {% if keys.api_key %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · vip: {% if keys.secret_vip %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · public: {% if keys.secret_public %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · admin: {% if keys.secret_admin %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · one URL (/api/v1/share/webhook): {% if keys.secret_shared %}{{ L.yes }}{% else %}{{ L.no }}{% endif %} · bot: {% if keys.bot %}{{ L.yes }}{% else %}{{ L.no }}{% endif %}<br><span class="mut">{{ L.keys_how }}</span></div>
 
 <form method="post" action="/owner/share" class="card">{% include "owner/_csrf.html" %}<input type="hidden" name="action" value="handler">
 <b>{{ L.handler }}</b>{% if env_url %} <span class="small mut">(SHARE_DECISION_URL)</span>{% endif %}

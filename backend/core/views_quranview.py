@@ -12,6 +12,7 @@ No AI anywhere; no ads; texts are never altered.
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from . import prepared_json as PJ
 from . import quran_bilingual as QB
 
 
@@ -25,8 +26,16 @@ class MeaningView(APIView):
     def get(self, request, surah):
         if not QB.valid_ref(surah):
             return _err(QB.SourceError("bad_ref"))
+        # speed (row 31, perfmem): the answer is rendered + gzipped once per
+        # worker for the books' current versions; same JSON as before
         try:
-            return Response(QB.meaning(surah))
+            vers = QB.meaning_versions(surah)
+            if all(vers):
+                return PJ.respond(request, ("qv:meaning", surah) + vers,
+                                  lambda: QB.meaning(surah), QB.QE_TTL)
+            body = QB.meaning(surah)        # (re)fetched: replace the copy
+            key = ("qv:meaning", surah, body["bn"]["version"], body["en"]["version"])
+            return PJ.respond(request, key, lambda: body, QB.QE_TTL, refresh=True)
         except QB.SourceError as e:
             return _err(e)
 

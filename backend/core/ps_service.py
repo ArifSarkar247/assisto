@@ -101,9 +101,24 @@ def _bills_section(user, today):
         return None
 
 
-def today(user, now=None):
+def tz_from_offset(raw):
+    """rows-15-17: the phone's UTC offset in minutes (?tz_offset_min=, sent
+    by the app) -> a fixed-offset tzinfo; None when absent or out of range
+    (UTC-12:00 .. UTC+14:00), and the brief then uses the server's clock."""
+    from datetime import timezone as dt_tz
+    try:
+        off = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+    if not -720 <= off <= 840:
+        return None
+    return dt_tz(timedelta(minutes=off))
+
+
+def today(user, now=None, tz=None):
+    """The Today brief in `tz` (the phone's clock; default: the server's)."""
     now = now or timezone.now()
-    local = timezone.localtime(now)
+    local = now.astimezone(tz) if tz is not None else timezone.localtime(now)
     naive = local.replace(tzinfo=None)
     return PB.build(_rows(user, "schedule"), _rows(user, "followups"),
                     _reminders(user, local), naive, tz=local.tzinfo,

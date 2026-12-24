@@ -16,6 +16,8 @@ import '../feature_flags.dart' show FeatureFlags; // p3guides
 import 'probashi/probashi_help_tab.dart'; // p3guides
 import '../widgets/chatnav.dart' show ChatNav; // p3guides
 import 'lang_work_path.dart' show WorkLanguagePathTiles; // langkoja
+import 'money_common.dart' show moneyAscii; // rel-33
+import 'probashi/probashi_math.dart'; // rel-33
 
 /// PROBASHI CORNER — ADVANCED (#191, SPEC v2.1 §20) for Bangladeshis abroad.
 ///
@@ -765,32 +767,7 @@ class _PMath {
   static const int defaultWarnDays = 90;
 
   // --- money: integer minor units, no float drift (mirror to_minor) ---
-  static int toMinor(dynamic v) {
-    if (v == null || v == '') return 0;
-    if (v is bool) return 0;
-    if (v is int) return v;
-    if (v is double) return (v * 100).round();
-    var s = v.toString().trim().replaceAll(',', '');
-    final neg = s.startsWith('-');
-    if (neg) s = s.substring(1);
-    String whole, frac;
-    if (s.contains('.')) {
-      final parts = s.split('.');
-      whole = parts[0];
-      frac = parts.length > 1 ? parts[1] : '';
-    } else {
-      whole = s;
-      frac = '';
-    }
-    whole = whole.isEmpty ? '0' : whole;
-    frac = (frac + '000').substring(0, 3); // remmeter: was '00' -> RangeError on whole amounts
-    final major = int.tryParse(whole);
-    final milli = int.tryParse(frac);
-    if (major == null || milli == null) return 0;
-    var minor = major * 100 + milli ~/ 10;
-    if (milli % 10 >= 5) minor += 1;
-    return neg ? -minor : minor;
-  }
+  static int toMinor(dynamic v) => probashiToMinor(v); // rel-33: Bangla digits
 
   static String _group(int n) {
     var s = n.toString();
@@ -822,12 +799,7 @@ class _PMath {
     return '${neg ? '-' : ''}${_group(major)}.${sub.toString().padLeft(2, '0')}';
   }
 
-  static double parseRate(dynamic v) {
-    if (v == null || v == '') return 0.0;
-    final r = double.tryParse(v.toString().trim().replaceAll(',', ''));
-    if (r == null) return 0.0;
-    return r >= 0 ? r : 0.0;
-  }
+  static double parseRate(dynamic v) => probashiParseRate(v); // rel-33
 
   // BDT received (poisha), rounded ONCE, sign-aware half-up (mirror bdt_received)
   static int bdtReceived(int amountMinor, dynamic rate) {
@@ -1043,8 +1015,9 @@ Future<Map<String, dynamic>?> _remitSheet(
                       return;
                     }
                     Navigator.pop(ctx, {
-                      'amount': amountC.text.trim(),
-                      'rate': rateC.text.trim(),
+                      // rel-33: Bangla digits are stored as ASCII
+                      'amount': moneyAscii(amountC.text),
+                      'rate': moneyAscii(rateC.text),
                       'date': d(date),
                     });
                   },

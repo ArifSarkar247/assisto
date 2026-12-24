@@ -32,7 +32,7 @@ from .logic import ledger as L
 
 _ERR = {
     "feature_off": ("এই ফিচারটি এখনো চালু হয়নি।", "This feature is not available yet."),
-    "bad_date": ("তারিখ ঠিক নেই (YYYY-MM-DD)।", "That date is not valid (YYYY-MM-DD)."),
+    "bad_date": ("তারিখ ঠিক নেই (বছর-মাস-দিন, যেমন ২০২৬-১২-৩১)।", "That date is not valid (YYYY-MM-DD)."),
     "future_lock": ("আজকের পরের তারিখ পর্যন্ত বই বন্ধ করা যায় না।",
                     "You cannot close the books past today."),
     "locked": ("এই তারিখের হিসাব বন্ধ (লক) করা আছে। পরের তারিখ দিন বা লক সরান।",

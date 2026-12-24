@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api.dart';
 import '../l10n/app_localizations.dart';
+import '../offline/net_status.dart' show NetStatus; // rel-05
 import '../state.dart';
 
 /// home-circle (owner 26 Oct): the My Circle unread count + "missed call" dot
@@ -85,7 +86,13 @@ class CircleBadges {
       final r = await api.getJson('/circle/calls');
       final calls = (r['calls'] ?? r['results'] ?? const []) as List;
       await applyCalls(calls);
-    } catch (_) {/* offline: keep the last dot */}
+    } catch (e) {
+      // offline: keep the last dot. rel-05 (row 5): the request never
+      // reached the server -> no throttle, so the refresh that runs when
+      // the network comes back checks for a missed call at once (before it
+      // waited up to [minGap] after an offline start).
+      if (NetStatus.isNetworkError(e)) _lastFetch = null;
+    }
   }
 
   /// Update the dot from a fetched call list. First run on a device (no

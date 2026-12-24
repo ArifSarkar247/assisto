@@ -28,7 +28,7 @@ def _bad(request, bn, en, status=400):
 
 
 def _need_loc(request):
-    return _bad(request, "লোকেশন (lat/lon) দরকার।", "Location (lat/lon) is required.")
+    return _bad(request, "আপনার লোকেশন দরকার — লোকেশন চালু করে আবার চেষ্টা করুন।", "Location (lat/lon) is required.")
 
 
 def _city(request):
@@ -64,7 +64,7 @@ def city_plan(request):
         ans["detail"] = (pick(lang, "এই শহরের রুটের তথ্য এখনো নেই। Google Maps-এ খুলুন।",
                               "No route data for this city yet. Open in Google Maps.")
                          if ans.get("reason") == "no_data" else
-                         pick(lang, "আমাদের তথ্যে এই যাত্রার বাস/মেট্রো রুট পাওয়া যায়নি।",
+                         pick(lang, "আমাদের তথ্যে এই যাত্রার বাস বা মেট্রো রুট পাওয়া যায়নি।",
                               "We found no bus/metro route for this trip in our data."))
     return Response(ans)
 
@@ -175,12 +175,12 @@ def city_reports(request):
     r, err = CS.live_report(request.user, str(d.get("kind") or ""), ll[0], ll[1],
                             str(d.get("route_id") or ""))
     if err == "kind":
-        return _bad(request, "ভুল ধরন।", "Unknown report type.")
+        return _bad(request, "রিপোর্টের এই ধরন চেনা যায়নি।", "Unknown report type.")
     if err == "limit":
         return _bad(request, "এক ঘণ্টায় অনেক রিপোর্ট হয়েছে। একটু পরে চেষ্টা করুন।",
                     "Too many reports this hour. Please try later.", 429)
     return Response({"ok": True, "id": r.id, "count": r.count,
-                     "detail": pick(req_lang(request), "ধন্যবাদ! সবাই দেখতে পাবে (৬০ মিনিট)।",
+                     "detail": pick(req_lang(request), "ধন্যবাদ! আশেপাশের সবাই ৬০ মিনিট দেখতে পাবেন।",
                                     "Thanks! Everyone nearby will see it (60 minutes).")},
                     status=201)
 
@@ -229,7 +229,7 @@ def city_night_rating(request):
     r, err = CS.night_rating(request.user, str(d.get("city") or "dhaka"),
                              str(d.get("route_id") or ""), d.get("stars"))
     if err:
-        return _bad(request, "১ থেকে ৫ তারা দিন।", "Give 1 to 5 stars.")
+        return _bad(request, "১ থেকে ৫-এর মধ্যে তারা দিন।", "Give 1 to 5 stars.")
     return Response({"ok": True, "stars": r.stars}, status=201)
 
 
@@ -337,12 +337,12 @@ def city_field_stops(request):
                                         "Please be at the stop to confirm it.")}, status=400)
     if err == "rejected":
         return Response({"ok": True, "status": "rejected",
-                         "detail": pick(lang, "এটি আগে যাচাই করে বাদ দেওয়া হয়েছে।",
+                         "detail": pick(lang, "এটি আগেই যাচাই করা হয়েছে, তখন যোগ করা হয়নি।",
                                         "This was checked before and not added.")})
     people = len(obj.anons or [])
     st = "confirmed" if obj.status == "confirmed" else "already" if err == "already" else "reported"
     if st == "confirmed":
-        msg = pick(lang, "নিশ্চিত! স্টপটি এখন সবার রুটে দেখাবে (যাত্রীদের জানানো)।",
+        msg = pick(lang, "নিশ্চিত! স্টপটি এখন সবার রুটে দেখাবে (ব্যবহারকারীদের তথ্য)।",
                    "Confirmed! The stop now shows in everyone's routes (Reported by users).")
     else:
         msg = pick(lang, "ধন্যবাদ! আরও কয়েকজন নিশ্চিত করলে স্টপটি যোগ হবে।",

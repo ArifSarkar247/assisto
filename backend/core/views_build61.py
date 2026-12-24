@@ -952,7 +952,17 @@ class CircleCallsView(APIView):
 class CirclePlaceCallView(APIView):
     """POST /circle/<member>/call + /call/answer -> the video plan gate."""
     def post(self, request, pk, answer=False):
-        m = CircleMember.objects.filter(user=request.user, pk=pk).first()
+        # speed359: the push-integration row, the callee's edge back to me and
+        # their Messenger settings are read once per call set-up (were 3x
+        # each). Nothing here saves an integration, an edge or a setting.
+        from . import integrations, req_memo
+        with integrations.read_scope(), req_memo.scope():
+            return self._post(request, pk, answer)
+
+    def _post(self, request, pk, answer):
+        # speed359: both accounts of the edge come with it (were 2 more reads)
+        m = CircleMember.objects.filter(user=request.user, pk=pk).select_related(
+            "user", "peer_user").first()
         if m is None:
             return Response({"detail": "not found"},
                             status=status.HTTP_404_NOT_FOUND)

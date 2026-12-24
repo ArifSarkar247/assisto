@@ -83,6 +83,9 @@ class _BloodRequestFormScreenState extends State<BloodRequestFormScreen>
   }
 
   Future<void> _submit() async {
+    // rel-46 (no double submit): a second tap before the busy button is
+    // drawn (same frame) used to send the request twice
+    if (_busy) return;
     final t = AppLocalizations.of(context);
     final bad = <String>{
       if (_group.isEmpty) 'blood_group',

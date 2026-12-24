@@ -63,9 +63,16 @@ class _JobFindScreenState extends State<JobFindScreen> {
     });
     try {
       final api = context.read<AppState>().api;
-      _status = await api.getJson('/career/status');
-      _searches = await api.listItems('career/searches');
-      _sources = await api.listItems('career/sources');
+      // speed-23-29: the three reads go out side by side (were one after
+      // another = 3 round trips before the first paint)
+      final r = await Future.wait<dynamic>([
+        api.getJson('/career/status'),
+        api.listItems('career/searches'),
+        api.listItems('career/sources'),
+      ]);
+      _status = r[0] as Map<String, dynamic>;
+      _searches = r[1] as List<Map<String, dynamic>>;
+      _sources = r[2] as List<Map<String, dynamic>>;
     } catch (e) {
       _failed = true;
       _failCause = e;

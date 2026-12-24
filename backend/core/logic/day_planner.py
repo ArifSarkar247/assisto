@@ -100,7 +100,9 @@ def todays_tasks(tasks, now):
         if t["status"] == TM.STATUS_DONE or not t["title"]:
             continue
         due = _naive(t["due"])
-        overdue = due is not None and due < now
+        # rel36: a date-only due (00:00) is due by the END of that day --
+        # same rule as TM.is_overdue and the app's isOverdue
+        overdue = due is not None and TM.due_cutoff(due) < now
         due_today = due is not None and due < end_of_day
         hot = t["priority"] in (TM.PRIORITY_URGENT, TM.PRIORITY_HIGH)
         if not (overdue or due_today or hot or t["status"] == TM.STATUS_DOING):

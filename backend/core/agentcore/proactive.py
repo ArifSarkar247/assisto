@@ -59,7 +59,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 from django.db import IntegrityError, transaction
-from django.db.models import Q, Sum
+from django.db.models import Count, Q, Sum
 from django.utils import timezone
 
 from ..ai_prompt import to_bn_digits
@@ -532,12 +532,15 @@ def order_buckets(user, now):
     from ..models import Order
     qs = Order.objects.filter(user=user, created_at__gte=now - timedelta(days=14)) \
         .exclude(status__in=("cancelled", "returned", "delivered"))
-    verify = list(qs.filter(payment_status="pending_verification",
-                            created_at__lte=now - timedelta(hours=2)).values_list("id", flat=True))
-    new = list(qs.filter(status="new", created_at__lte=now - timedelta(hours=6))
-               .exclude(payment_status="pending_verification").values_list("id", flat=True))
-    cod = list(qs.filter(status="shipped", payment__in=("cod", "cash"),
-                         created_at__lte=now - timedelta(days=4)).values_list("id", flat=True))
+    # speed-16-37: the open orders of the last 14 days read ONCE and split here
+    # (was 3 queries over the same rows); each bucket keeps the model order.
+    rows = list(qs.values_list("id", "status", "payment", "payment_status", "created_at"))
+    verify = [i for i, _st, _pay, pst, at in rows
+              if pst == "pending_verification" and at <= now - timedelta(hours=2)]
+    new = [i for i, st, _pay, pst, at in rows
+           if st == "new" and at <= now - timedelta(hours=6) and pst != "pending_verification"]
+    cod = [i for i, st, pay, _pst, at in rows
+           if st == "shipped" and pay in ("cod", "cash") and at <= now - timedelta(days=4)]
     return {"verify": verify, "new": new, "cod": cod}
 
 
@@ -791,10 +794,11 @@ def build_brief(user, kind, now):
             "%s %d: %s%s" % ("Tomorrow" if evening else "Today", len(rems), titles,
                              (" and %d more" % more) if more > 0 else "")))
     if evening:
-        done_today = Reminder.objects.filter(user=user, done=True, due_at__gte=day0,
-                                             due_at__lt=day0 + timedelta(days=1)).count()
-        open_today = Reminder.objects.filter(user=user, done=False, due_at__gte=day0,
-                                             due_at__lt=local).count()
+        # speed-16-37: both counts in one query (was 2)
+        c = Reminder.objects.filter(user=user, due_at__gte=day0).aggregate(
+            n_done=Count("id", filter=Q(done=True, due_at__lt=day0 + timedelta(days=1))),
+            n_open=Count("id", filter=Q(done=False, due_at__lt=local)))
+        done_today, open_today = c["n_done"], c["n_open"]
         if done_today or open_today:
             lines.append(_line("আজ শেষ হয়েছে %sটি, বাকি %sটি।" % (_d(done_today, "bn"), _d(open_today, "bn")),
                                "Done today: %d, still open: %d." % (done_today, open_today)))
@@ -881,8 +885,8 @@ def build_brief(user, kind, now):
         if evening:
             from ..models import Sale
             agg = Sale.objects.filter(user=user, voided_at__isnull=True, created_at__gte=day0) \
-                .aggregate(s=Sum("total"))
-            cnt = Sale.objects.filter(user=user, voided_at__isnull=True, created_at__gte=day0).count()
+                .aggregate(s=Sum("total"), n=Count("id"))     # speed-16-37: one query (was 2)
+            cnt = agg["n"]
             if cnt:
                 lines.append(_line("আজ বিক্রি %sটি, মোট %s।" % (_d(cnt, "bn"), _money((agg["s"] or 0) / 100, "bn")),
                                    "Sales today: %d, total %s." % (cnt, _money((agg["s"] or 0) / 100, "en"))))

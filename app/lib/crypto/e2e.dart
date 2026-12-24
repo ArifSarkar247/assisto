@@ -487,9 +487,35 @@ class Hkdf {
 }
 
 /// PBKDF2-HMAC-SHA256 (RFC 8018).
+///
+/// speed4252: same output, several times faster. The HMAC key pads are
+/// compressed ONCE; every iteration after the first is then exactly two
+/// SHA-256 compressions of one prepared 64-byte block (inner: U || pad,
+/// outer: inner || pad; both messages are 64 + 32 bytes = 768 bits) with no
+/// allocations — instead of re-padding the key and hashing four growable
+/// lists per iteration. Iteration counts and lengths are the callers' and
+/// are unchanged; test/pbkdf2_fast_test.dart pins the output to Python's
+/// hashlib.pbkdf2_hmac vectors.
 class Pbkdf2 {
   static Uint8List derive(List<int> password, Uint8List salt, int iterations,
       int length) {
+    var k = List<int>.from(password);
+    if (k.length > 64) k = Sha256.hash(k).toList();
+    final ipad = List<int>.filled(16, 0);
+    final opad = List<int>.filled(16, 0);
+    for (var i = 0; i < 64; i++) {
+      final b = i < k.length ? k[i] : 0;
+      final sh = 24 - 8 * (i & 3);
+      ipad[i >> 2] |= ((b ^ 0x36) & 0xff) << sh;
+      opad[i >> 2] |= ((b ^ 0x5c) & 0xff) << sh;
+    }
+    final w = List<int>.filled(64, 0);
+    final iState = _compress(_iv, ipad, w);
+    final oState = _compress(_iv, opad, w);
+    final blk = List<int>.filled(16, 0);
+    blk[8] = 0x80000000;
+    blk[15] = 768; // (64 + 32) bytes * 8
+
     final out = <int>[];
     var block = 1;
     while (out.length < length) {
@@ -499,18 +525,78 @@ class Pbkdf2 {
         (block >> 8) & 0xff,
         block & 0xff,
       ];
-      var u = HmacSha256.mac(password, [...salt, ...blockBytes]);
+      final u1 = HmacSha256.mac(password, [...salt, ...blockBytes]);
+      var u = List<int>.filled(8, 0);
+      for (var j = 0; j < 8; j++) {
+        u[j] = (u1[j * 4] << 24) | (u1[j * 4 + 1] << 16) | (u1[j * 4 + 2] << 8) | u1[j * 4 + 3];
+      }
       final t = List<int>.from(u);
       for (var i = 1; i < iterations; i++) {
-        u = HmacSha256.mac(password, u);
-        for (var j = 0; j < t.length; j++) {
+        for (var j = 0; j < 8; j++) {
+          blk[j] = u[j];
+        }
+        final inner = _compress(iState, blk, w);
+        for (var j = 0; j < 8; j++) {
+          blk[j] = inner[j];
+        }
+        u = _compress(oState, blk, w);
+        for (var j = 0; j < 8; j++) {
           t[j] ^= u[j];
         }
       }
-      out.addAll(t);
+      for (var j = 0; j < 8; j++) {
+        out
+          ..add((t[j] >> 24) & 0xff)
+          ..add((t[j] >> 16) & 0xff)
+          ..add((t[j] >> 8) & 0xff)
+          ..add(t[j] & 0xff);
+      }
       block++;
     }
     return Uint8List.fromList(out.sublist(0, length));
+  }
+
+  static const List<int> _iv = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+  ];
+
+  /// One SHA-256 compression of the 16-word block [m] from [state] (8
+  /// words); [w] is a 64-word scratch schedule. Returns the new state.
+  static List<int> _compress(List<int> state, List<int> m, List<int> w) {
+    for (var i = 0; i < 16; i++) {
+      w[i] = m[i] & 0xffffffff;
+    }
+    for (var i = 16; i < 64; i++) {
+      final x = w[i - 15], y = w[i - 2];
+      final s0 = Sha256._rotr(x, 7) ^ Sha256._rotr(x, 18) ^ (x >> 3);
+      final s1 = Sha256._rotr(y, 17) ^ Sha256._rotr(y, 19) ^ (y >> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) & 0xffffffff;
+    }
+    var a = state[0], b = state[1], c = state[2], d = state[3];
+    var e = state[4], f = state[5], g = state[6], h = state[7];
+    for (var i = 0; i < 64; i++) {
+      final s1 = Sha256._rotr(e, 6) ^ Sha256._rotr(e, 11) ^ Sha256._rotr(e, 25);
+      final ch = (e & f) ^ ((~e & 0xffffffff) & g);
+      final t1 = (h + s1 + ch + Sha256._k[i] + w[i]) & 0xffffffff;
+      final s0 = Sha256._rotr(a, 2) ^ Sha256._rotr(a, 13) ^ Sha256._rotr(a, 22);
+      final maj = (a & b) ^ (a & c) ^ (b & c);
+      final t2 = (s0 + maj) & 0xffffffff;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + t1) & 0xffffffff;
+      d = c;
+      c = b;
+      b = a;
+      a = (t1 + t2) & 0xffffffff;
+    }
+    return [
+      (state[0] + a) & 0xffffffff, (state[1] + b) & 0xffffffff,
+      (state[2] + c) & 0xffffffff, (state[3] + d) & 0xffffffff,
+      (state[4] + e) & 0xffffffff, (state[5] + f) & 0xffffffff,
+      (state[6] + g) & 0xffffffff, (state[7] + h) & 0xffffffff,
+    ];
   }
 }
 

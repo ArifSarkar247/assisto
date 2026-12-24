@@ -3153,6 +3153,23 @@ class ChatOrganiseState(models.Model):
         unique_together = ("user", "chat_kind", "chat_id")
 
 
+class CreateIdemKey(models.Model):
+    """rel-17-18: one row per (user, endpoint, Idempotency-Key header) of a
+    create. A phone whose POST timed out AFTER the server saved the row sends
+    the same create again (the offline queue retries, the user taps Add once
+    more); with the same key the server answers with the row it already made
+    instead of a second reminder / meeting / khata entry."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="create_idem_keys")
+    scope = models.CharField(max_length=40)
+    key = models.CharField(max_length=64)
+    object_id = models.BigIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "scope", "key"],
+                                               name="core_create_idem_uniq")]
+
+
 class PaCollectionItem(models.Model):
     """PA Secretary Mode (SPEC v2.1 §14) generic per-user collection row. One
     flexible store backs the PA REST collections (visitors #105, followups #108,
@@ -3169,7 +3186,11 @@ class PaCollectionItem(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        indexes = [models.Index(fields=["user", "collection"])]
+        # speed4252: + collection alone — several reads look across all users
+        # of ONE collection (safe-plans school cover per child, device-link
+        # pairings, reminders' snoozes, meter alerts) and scanned the table
+        indexes = [models.Index(fields=["user", "collection"]),
+                   models.Index(fields=["collection"], name="core_paitem_coll_idx")]
 
 
 # ===========================================================================
@@ -9865,11 +9886,28 @@ class ShareEvent(models.Model):
     test_seen = models.BooleanField(default=False)
     received_at = models.DateTimeField(auto_now_add=True)
     processed_at = models.DateTimeField(null=True, blank=True)
+    # sharehook (22 Dec, QUESTIONS A1-A6): the logical-post envelope. Old
+    # contract payloads get event_id = "{event}:{ref}:{channel}", version 1,
+    # action create and kind "" (they keep the old posting path).
+    event_id = models.CharField(max_length=120, blank=True, default="", db_index=True)
+    version = models.PositiveIntegerField(default=1)
+    action = models.CharField(max_length=8, blank=True, default="create")
+    kind = models.CharField(max_length=16, blank=True, default="")
+    parent_event_id = models.CharField(max_length=120, blank=True, default="",
+                                       db_index=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    card = models.ForeignKey("ShareCard", null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
 
     class Meta:
         ordering = ["-received_at"]
-        constraints = [models.UniqueConstraint(
-            fields=["event", "ref", "channel"], name="share_event_uniq")]
+        constraints = [
+            models.UniqueConstraint(fields=["event", "ref", "channel"],
+                                    name="share_event_uniq"),
+            models.UniqueConstraint(fields=["channel", "event_id", "version"],
+                                    condition=~models.Q(event_id=""),
+                                    name="share_event_id_version_uniq"),
+        ]
 
 
 class ShareCard(models.Model):
@@ -9892,6 +9930,24 @@ class ShareCard(models.Model):
     decided_by_name = models.CharField(max_length=100, blank=True, default="")
     decided_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    # sharehook: one card per logical post (channel, event_key); `version`
+    # is the highest envelope version applied; a deleted card is a tombstone.
+    event_key = models.CharField(max_length=120, blank=True, default="", db_index=True)
+    version = models.PositiveIntegerField(default=0)
+    deleted = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=["channel", "event_key"], condition=~models.Q(event_key=""),
+            name="share_card_event_key_uniq")]
+
+
+class ShareSeenSig(models.Model):
+    """sharehook: a webhook signature already accepted (sha256 of the header).
+    The same signature again within 10 minutes is a replay. Rows older than
+    10 minutes are purged by the receiver."""
+    sig = models.CharField(max_length=64, unique=True)
+    seen_at = models.DateTimeField(db_index=True)
 
 
 class ShareDecision(models.Model):

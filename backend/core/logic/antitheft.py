@@ -152,23 +152,48 @@ def hash_token(raw):
 
 # --- timestamps -----------------------------------------------------------
 
+def _epoch_ms(raw):
+    """The int epoch millis in [raw] (a JSON number or an all-digit string),
+    else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, int):
+        return raw
+    if isinstance(raw, float):
+        return int(raw) if raw == raw else None
+    if isinstance(raw, str):
+        s = raw.strip()
+        if s.isascii() and s.lstrip("-").isdigit():
+            return int(s)
+    return None
+
+
 def _parse(raw):
     if not raw:
         return None
     if hasattr(raw, "tzinfo"):
         dt = raw
     else:
-        try:
-            dt = parse_datetime(str(raw))
-        except Exception:
-            dt = None
-        if dt is None:
-            # epoch millis (what the Kotlin engine sends)
+        # flaky-antitheft (23 Dec): epoch millis (what the Kotlin engine
+        # sends) are read FIRST. parse_datetime falls back to Python's
+        # datetime.fromisoformat, which reads some digit runs as a basic ISO
+        # date: 1798011291032 (23 Dec 2026 07:34 UTC) became 1798-01-12 10:32
+        # and the item was refused as "too_old" — engine events sent in those
+        # windows were dropped (whenever digits 5-6 of the millis are 01-12: about
+        # 33 h of every 11.6 days, e.g. 23-24 Dec 2026, in ~50 min bursts).
+        ms = _epoch_ms(raw)
+        if ms is not None:
             try:
-                ms = int(raw)
                 from datetime import datetime, timezone as _tz
                 dt = datetime.fromtimestamp(ms / 1000.0, tz=_tz.utc)
             except Exception:
+                return None
+        else:
+            try:
+                dt = parse_datetime(str(raw))
+            except Exception:
+                dt = None
+            if dt is None:
                 return None
     if timezone.is_naive(dt):
         from datetime import timezone as _dtz   # django.utils.timezone.utc is gone in Django 5

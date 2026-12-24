@@ -13,7 +13,7 @@ import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from django.db.models import Q, Sum
+from django.db.models import Count, Q, Sum
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
@@ -201,12 +201,15 @@ def _money_month(ctx, a):
     from ..models import Transaction
     month, start, end = _month_range(ctx, a.get("month"))
     qs = Transaction.objects.filter(user=ctx.user, date__gte=start, date__lt=end)
-    inc = _n(qs.filter(kind="income").aggregate(s=Sum("amount"))["s"])
-    exp = _n(qs.filter(kind="expense").aggregate(s=Sum("amount"))["s"])
+    # speed-16-37: income + expense + row count in ONE pass (was 3 queries)
+    tot = qs.aggregate(inc=Sum("amount", filter=Q(kind="income")),
+                       exp=Sum("amount", filter=Q(kind="expense")), n=Count("id"))
+    inc = _n(tot["inc"])
+    exp = _n(tot["exp"])
     cats = (qs.filter(kind="expense").values("category").annotate(s=Sum("amount"))
             .order_by("-s")[:5])
     return {"month": month, "income": inc, "expense": exp, "net": round(inc - exp, 2),
-            "count": qs.count(),
+            "count": tot["n"],
             "top_categories": [{"category": c["category"] or "other", "amount": _n(c["s"])}
                                for c in cats]}
 

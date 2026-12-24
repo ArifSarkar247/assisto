@@ -304,3 +304,27 @@ String rmPlain(double v) {
   if (v == v.roundToDouble()) return v.toInt().toString();
   return v.toStringAsFixed(4).replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
 }
+
+/// rel-33: the first monthly bill reminder (10:00) after [now] (the Dhaka
+/// clock) on day [day] — a day past the month's end (the 31st in February)
+/// is that month's last day, never a day in the month after.
+DateTime rmBillFirstReminder(DateTime now, int day) {
+  final d = day < 1 ? 1 : (day > 31 ? 31 : day);
+  DateTime at(int y, int m) {
+    final last = DateTime(y, m + 1, 0).day;
+    return DateTime(y, m, d > last ? last : d, 10);
+  }
+
+  final first = at(now.year, now.month);
+  return first.isAfter(now) ? first : at(now.year, now.month + 1);
+}
+
+/// rel-33: the date a spending line gets: today in the current month, the
+/// LAST day of [month] when an earlier month is open (as the server dates a
+/// bill marked paid for a past month).
+String rmSpendDay(String month, DateTime now) {
+  if (month == rmMonthKey(now)) return rmIsoDay(now);
+  final d = DateTime.tryParse('$month-01');
+  if (d == null || DateTime(d.year, d.month).isAfter(DateTime(now.year, now.month))) return rmIsoDay(now);
+  return rmIsoDay(DateTime(d.year, d.month + 1, 0));
+}

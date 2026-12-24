@@ -200,6 +200,18 @@ class Project {
         'description': description,
         'color': color,
       };
+
+  /// rel36: an editable copy (same id, people copied) so an edit that fails
+  /// to save never changes the project the list shows.
+  Project copy() => Project(
+        id: id,
+        name: name,
+        description: description,
+        color: color,
+        people: [for (final p in people) Map<String, dynamic>.from(p)],
+        role: role,
+        ownerName: ownerName,
+      );
 }
 
 /// A task. Backed by the `tasks_items` REST collection; `projectId` ties it to
@@ -219,6 +231,8 @@ class TaskItem {
   String repeat; // '' | daily | weekly | monthly
   int estMin; // 0 = not estimated
   int? assigneeUid; // a person on a SHARED list (server-checked)
+  // rel36: a monthly repeat's anchor day (1..31) so 31 Jan -> 28 Feb -> 31 Mar
+  int? repeatDay;
 
   TaskItem({
     this.id,
@@ -234,6 +248,7 @@ class TaskItem {
     this.repeat = '',
     this.estMin = 0,
     this.assigneeUid,
+    this.repeatDay,
   });
 
   factory TaskItem.fromJson(Map<String, dynamic> j) {
@@ -268,6 +283,7 @@ class TaskItem {
       repeat: kRepeats.contains('${j['repeat'] ?? ''}') ? '${j['repeat']}' : '',
       estMin: (_posInt(j['est_min']) ?? 0).clamp(0, kMaxEstMin),
       assigneeUid: _posInt(j['assignee_uid']),
+      repeatDay: _dayOrNull(j['repeat_day']),
     );
   }
 
@@ -284,6 +300,7 @@ class TaskItem {
         'repeat': repeat,
         'est_min': estMin,
         'assignee_uid': assigneeUid,
+        'repeat_day': repeatDay,
       };
 
   TaskItem copy() => TaskItem(
@@ -300,6 +317,7 @@ class TaskItem {
         repeat: repeat,
         estMin: estMin,
         assigneeUid: assigneeUid,
+        repeatDay: repeatDay,
       );
 }
 
@@ -307,6 +325,15 @@ int? _posInt(Object? v) {
   final n = v is int ? v : int.tryParse('${v ?? ''}');
   return (n != null && n > 0) ? n : null;
 }
+
+int? _dayOrNull(Object? v) {
+  final n = _posInt(v);
+  return (n != null && n <= 31) ? n : null;
+}
+
+/// rel36: length caps (mirror of task_manager.MAX_TITLE / MAX_DESCRIPTION).
+const kMaxTitleLen = 200;
+const kMaxDescLen = 4000;
 
 // ---------------------------------------------------------------------------
 // p2plan: subtasks + recurring (mirror of task_manager.py)
@@ -346,7 +373,9 @@ int _daysIn(int y, int m) => DateTime(y, m + 1, 0).day;
 
 /// Next due of a repeating task ('' when it does not repeat). Monthly keeps
 /// the day, clamped to the month's last day. Mirrors task_manager.next_due.
-String nextDue(String due, String repeat) {
+/// rel36: [anchorDay] (the day a monthly repeat was set on) stops the drift
+/// 31 Jan -> 28 Feb -> 28 Mar: with it, 28 Feb -> 31 Mar.
+String nextDue(String due, String repeat, [int? anchorDay]) {
   final d = tmParseDue(due);
   if (d == null || !['daily', 'weekly', 'monthly'].contains(repeat)) return '';
   DateTime n;
@@ -357,7 +386,8 @@ String nextDue(String due, String repeat) {
   } else {
     final y = d.month == 12 ? d.year + 1 : d.year;
     final m = d.month == 12 ? 1 : d.month + 1;
-    n = DateTime(y, m, d.day > _daysIn(y, m) ? _daysIn(y, m) : d.day, d.hour, d.minute);
+    final want = (anchorDay != null && anchorDay >= 1 && anchorDay <= 31) ? anchorDay : d.day;
+    n = DateTime(y, m, want > _daysIn(y, m) ? _daysIn(y, m) : want, d.hour, d.minute);
   }
   String two(int v) => v.toString().padLeft(2, '0');
   return '${n.year}-${two(n.month)}-${two(n.day)}T${two(n.hour)}:${two(n.minute)}';
@@ -367,12 +397,15 @@ String nextDue(String due, String repeat) {
 /// [now] so it is never born overdue), or null. Subtasks never repeat.
 TaskItem? spawnNext(TaskItem t, DateTime now) {
   if (t.parentId != null || t.repeat.isEmpty) return null;
-  var nxt = nextDue(t.due, t.repeat);
+  int? anchor;
+  if (t.repeat == 'monthly') anchor = t.repeatDay ?? tmParseDue(t.due)?.day;
+  var nxt = nextDue(t.due, t.repeat, anchor);
   var guard = 0;
   while (nxt.isNotEmpty && guard < 400) {
-    final d = tmParseDue(nxt);
+    // rel36: a date-only copy due today is not overdue (same rule as isOverdue)
+    final d = tmDueCutoff(nxt);
     if (d == null || d.isAfter(now)) break;
-    nxt = nextDue(nxt, t.repeat);
+    nxt = nextDue(nxt, t.repeat, anchor);
     guard++;
   }
   if (nxt.isEmpty) return null;
@@ -380,7 +413,8 @@ TaskItem? spawnNext(TaskItem t, DateTime now) {
     ..id = null
     ..status = kStatusTodo
     ..progress = 0
-    ..due = nxt;
+    ..due = nxt
+    ..repeatDay = anchor;
 }
 
 // ---------------------------------------------------------------------------
@@ -396,10 +430,26 @@ DateTime? tmParseDue(String due) {
   return d;
 }
 
-/// Honest overdue: not done, real due date, strictly before [now].
+/// rel36: the moment a due is missed. A date-only due (exactly 00:00:00
+/// local -- what the date picker stores) means "by the end of that day", so
+/// it is not overdue all day long. Mirrors task_manager.due_cutoff.
+DateTime? tmDueCutoff(String due) {
+  final d = tmParseDue(due);
+  if (d == null) return null;
+  final dateOnly = !d.isUtc &&
+      d.hour == 0 &&
+      d.minute == 0 &&
+      d.second == 0 &&
+      d.millisecond == 0 &&
+      d.microsecond == 0;
+  return dateOnly ? DateTime(d.year, d.month, d.day, 23, 59, 59, 999, 999) : d;
+}
+
+/// Honest overdue: not done, real due date, strictly before [now] (a
+/// date-only due counts until the end of its day).
 bool isOverdue(TaskItem t, DateTime now) {
   if (t.status == kStatusDone) return false;
-  final due = tmParseDue(t.due);
+  final due = tmDueCutoff(t.due);
   if (due == null) return false;
   return due.isBefore(now);
 }

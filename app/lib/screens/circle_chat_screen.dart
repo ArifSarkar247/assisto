@@ -782,6 +782,14 @@ class _CircleChatScreenState extends State<CircleChatScreen>
   }
 
   Future<void> _load() async {
+    // speed359: the newest page and the per-chat settings are requested NOW,
+    // side by side, while this phone's own stores load below (they used to
+    // go out one after the other, after those reads). Applied in the same
+    // order as before; a failure is only seen where it was awaited.
+    final pageF = _api.getJson('/circle/$_memberId/messages?limit=$_pageSize');
+    final settingsF = _api.circleChatSettings(_memberId ?? 0);
+    unawaited(pageF.then((_) {}, onError: (Object _) {}));
+    unawaited(settingsF.then((_) {}, onError: (Object _) {}));
     // e2e-recover: key ring + the local plaintext cache load in parallel
     // (never delays the first frame); what they open is re-read after.
     final uid = context.read<AppState>().user?.id; // offline1st
@@ -832,7 +840,7 @@ class _CircleChatScreenState extends State<CircleChatScreen>
     }
     Map<String, dynamic>? pageOk;
     try {
-      final r = await _api.getJson('/circle/$_memberId/messages?limit=$_pageSize');
+      final r = await pageF;
       final raw = ((r['results'] ?? r['messages'] ?? []) as List).cast<Map<String, dynamic>>();
       pageOk = {'raw': raw, 'edge': r['edge'], 'has_more': r['has_more'] == true};
       final fetched = raw.map((e) => _decryptEnvelope(e, peer)).toList();
@@ -864,7 +872,7 @@ class _CircleChatScreenState extends State<CircleChatScreen>
     // are opaque prefs). Failures just leave the honest defaults.
     Object? settingsOk = cachedPage?['settings'];
     try {
-      final s = await _api.circleChatSettings(_memberId ?? 0);
+      final s = await settingsF;
       _applyTimer(s);
       _favourite = s['favourite'] == true;
       settingsOk = s;

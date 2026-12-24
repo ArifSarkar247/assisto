@@ -863,10 +863,12 @@ def verified_email(user):
         return ""
     from .models import EmailVerification
     from .email_sender import normalize_email
-    row = EmailVerification.objects.filter(user=user).first()
-    if not row:
-        return ""
-    return normalize_email(row.email) or ""
+    from .req_memo import memo   # speed4252: once per read-only request
+
+    def read():
+        row = EmailVerification.objects.filter(user=user).first()
+        return (normalize_email(row.email) or "") if row else ""
+    return memo(("otp.verified_email", user.pk), read)
 
 
 def find_user_by_verified_email(addr):

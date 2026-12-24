@@ -33,6 +33,14 @@ class SyncedRepo extends ChangeNotifier {
         'pending_op': m['pendingOp'],
       };
 
+  /// rel-17-18: the Idempotency-Key of a local item's create (stable across
+  /// retries and app restarts: the localId is stored with the row).
+  @visibleForTesting
+  static String idemKey(String entity, String localId) {
+    final k = '$entity-${localId.replaceAll(RegExp(r'[^A-Za-z0-9._:-]'), '')}';
+    return k.length > 64 ? k.substring(0, 64) : k;
+  }
+
   String _newId() =>
       '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(1 << 32)}';
 
@@ -99,6 +107,7 @@ class SyncedRepo extends ChangeNotifier {
   Future<void> remove(Map<String, dynamic> item) async {
     _resolve(item);
     if (item['serverId'] == null) {
+      _refusedCreate.remove('${item['localId']}');
       await db.recHardDelete(entity, item['localId'] as String);
     } else {
       item['pendingOp'] = 'delete';
@@ -112,6 +121,16 @@ class SyncedRepo extends ChangeNotifier {
   /// (an abuse cap, a bad request). Null when the last sync had none. The
   /// screens show it honestly instead of the item silently never syncing.
   String? refusal;
+
+  /// callnote-refusal: localId of a create the server REFUSED in the last
+  /// sync -> the server's words. A caller that just made the item (the
+  /// after-call note's Confirm) asks [createRefusal] so it never says
+  /// "Saved" for something the server turned down.
+  final Map<String, String> _refusedCreate = {};
+
+  /// The server's words when it refused THIS item's create (null: it was
+  /// saved, or is still waiting for the internet).
+  String? createRefusal(Map<String, dynamic> item) => _refusedCreate['${item['localId']}'];
 
   /// A refusal that will not fix itself by retrying right away (4xx other
   /// than auth / timeout). Network errors and 5xx keep aborting the sync.
@@ -206,10 +225,16 @@ class SyncedRepo extends ChangeNotifier {
         final op = m['pendingOp'];
         try {
           if (op == 'create') {
-            final j = await api.createItem(path, Map<String, dynamic>.from(m['data']));
+            // rel-17-18: one key per local item — a create whose answer was
+            // lost (timeout after the server saved it) is retried by the next
+            // sync with the SAME key, and the server returns that row instead
+            // of saving a second reminder / khata entry / due
+            final j = await api.createItemOnce(
+                path, Map<String, dynamic>.from(m['data']), idemKey(entity, '${m['localId']}'));
             m['serverId'] = j['id'];
             m['pendingOp'] = 'none';
             if (j['id'] != null) _createdServerId['${m['localId']}'] = j['id'] as Object;
+            _refusedCreate.remove('${m['localId']}');
             await db.recUpsert(entity, _toRow(m));
           } else if (op == 'update' && m['serverId'] != null) {
             try {
@@ -241,6 +266,7 @@ class SyncedRepo extends ChangeNotifier {
             await db.recHardDelete(entity, m['localId'] as String); // already gone
           } else {
             refused = (e as ApiException).message;
+            if (op == 'create') _refusedCreate['${m['localId']}'] = refused;
           }
         }
       }

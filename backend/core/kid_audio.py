@@ -249,7 +249,7 @@ def set_consent(guardian, child, birth_year, watch=None, watch_phone="", now=Non
         n = _name(child, guardian)
         _notify(child, "%s জরুরি অডিওর অনুমতি চাইছেন" % n,
                 "%s asks for emergency audio permission" % n,
-                "শুধু আপনি বিপদে থাকলে, কয়েক মিনিট, আপনি সবসময় দেখবেন। পড়ে সিদ্ধান্ত নিন।",
+                "শুধু আপনি বিপদে পড়লে, কয়েক মিনিটের জন্য — আর আপনি সবসময় তা দেখতে পাবেন। পড়ে সিদ্ধান্ত নিন।",
                 "Only if you are in danger, a few minutes, always visible to you. Read and decide.",
                 data={"event": "consent_asked", "consent_id": c.pk})
     return c, ""
@@ -323,7 +323,7 @@ def request_listen(guardian, consent, channel="phone", now=None):
             n = _name(child, guardian)
             _notify(child, "%s শোনার চেষ্টা করেছিলেন — অনুমতি দেওয়া হয়নি" % n,
                     "%s tried to listen — it was refused" % n,
-                    "কারণ দেখতে খাতা খুলুন।", "Open the log to see why.",
+                    "কারণ দেখতে তালিকা খুলুন।", "Open the log to see why.",
                     data={"event": "refused", "session_id": s.pk})
         return s, reason
     gname = _name(child, guardian)
@@ -336,7 +336,7 @@ def request_listen(guardian, consent, channel="phone", now=None):
         _mark_live(guardian, child)
         _notify(child, "জরুরি: %s শুনতে চাইছেন" % gname,
                 "Emergency: %s wants to listen" % gname,
-                "আপনার ফোন %s-কে কল দেবে, নোটিফিকেশনে বন্ধ করুন বোতাম থাকবে। সর্বোচ্চ ৩ মিনিট।" % gname,
+                "আপনার ফোন %s-কে কল দেবে; নোটিফিকেশনে “বন্ধ করুন” বোতাম থাকবে। সর্বোচ্চ ৩ মিনিট।" % gname,
                 "Your phone will call %s; Stop is on the notification. 3 minutes at most." % gname,
                 data={"event": "listen", "session_id": s.pk}, high=True)
     return s, ""
@@ -444,7 +444,7 @@ def end_session(session, reason, by="server", now=None, status="ended"):
         n = _name(session.child, session.guardian)
         _notify(session.child, "জরুরি অডিও বন্ধ হয়েছে",
                 "Emergency audio ended",
-                "%s শুনেছেন %s সেকেন্ড। খাতায় সব আছে।" % (n, bn_num(secs)),
+                "%s %s সেকেন্ড শুনেছেন। সব তথ্য তালিকায় আছে।" % (n, bn_num(secs)),
                 "%s listened for %d seconds. It is all in the log." % (n, secs),
                 data={"event": "ended", "session_id": session.pk})
     return session
