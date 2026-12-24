@@ -250,6 +250,16 @@ void registerCallMoneyProofFlows() {
       if (n != 1) throw TestFailure('$n khata rows for one TrxID');
     });
 
+    await f.step('rel-17-18: the same TrxID from another phone / a resend -> still ONE row', () async {
+      final r = (await _txns(f, api)).firstWhere((x) => '${x['ref']}' == _trx);
+      final again = await f.net(() => api.createItem('transactions', {
+            'account': r['account'], 'kind': 'income', 'amount': '500.00', 'category': '',
+            'note': 'resend', 'date': r['date'], 'source': 'notification', 'ref': _trx.toLowerCase()}));
+      if (again['id'] != r['id']) throw TestFailure('a second khata row ${again['id']} for TrxID $_trx');
+      final n = (await _txns(f, api)).where((x) => '${x['ref']}'.toUpperCase() == _trx.toUpperCase()).length;
+      if (n != 1) throw TestFailure('$n khata rows for one TrxID');
+    });
+
     await f.step('a bKash OTP -> no prompt, nothing to review', () async {
       final kv = await _host(f, 'cm_sms_otp');
       if (_n(kv, 'found') != 0) throw TestFailure('an OTP made a money prompt: $kv');
