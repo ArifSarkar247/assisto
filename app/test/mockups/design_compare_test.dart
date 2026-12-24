@@ -1,4 +1,4 @@
-// design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+// design-14-37 / design-1-batch-b (owner rule: a visible UI change needs a mockup + the owner's
 // "yes" before it reaches main). Builds the BEFORE | AFTER owner mockups from
 // two real gallery runs of test/screenshots_test.dart: one on main ("before")
 // and one on the design branch ("after"). Both halves are real screenshots of
@@ -36,29 +36,27 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_load_error', 'bkg_load_error', 'বুকিং — লোড হয়নি', 'Bookings — load error'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — নেট নেই', 'Food calories — offline'),
+  // 36 - row 21, Care Call
+  Cmp('36_carecall_list', 'cc_screen3', 'কেয়ার কল — আপনার কলগুলো', 'Care Call — your calls'),
+  Cmp('36_carecall_new', 'cc_screen1', 'কেয়ার কল — নতুন কল', 'Care Call — new call'),
+  Cmp('36_carecall_empty', 'cc_empty', 'কেয়ার কল — প্রথমবার', 'Care Call — first run'),
+  Cmp('36_carecall_ring', 'cc_screen2', 'কেয়ার কল — যিনি কল পান', 'Care Call — incoming'),
+  // 37 - row 29, mock interview
+  Cmp('37_mock_interview', 'mock_iv', 'মক ইন্টারভিউ — শুরু', 'Mock interview — start'),
+  Cmp('37_mock_interview_roles', 'crr_interview_roles', 'মক ইন্টারভিউ — পদ বাছাই', 'Mock interview — pick a role'),
+  // 38 - row 30, language companion
+  Cmp('38_lang_partner', 'lang_partner', 'ভাষা সঙ্গী — শুরু', 'Language companion — start'),
+  Cmp('38_lang_hub', 'lp2_hub', 'ভাষা সঙ্গী — IELTS', 'Language companion — IELTS'),
+  Cmp('38_lang_companion', 'lp2_companion', 'ভাষা সঙ্গী — কথা বলা', 'Language companion — talk'),
+  // 39 - row 31, Quran, Noorani, Ramadan
+  Cmp('39_quran_list', 'quran_list', 'কুরআন — সূরার তালিকা', 'Quran — sura list'),
+  Cmp('39_quran_reader', 'quran_reader', 'কুরআন — পড়া', 'Quran — reading'),
+  Cmp('39_quran_learn', 'quran_learn', 'নূরানী — শেখা', 'Noorani — learn'),
+  Cmp('39_ramadan', 'ramadan', 'রমজান — সময়সূচি', 'Ramadan — timetable'),
+  // 40 - row 33, Probashi plan + remittance
+  Cmp('40_probashi', 'probashi', 'প্রবাসী — মূল পাতা', 'Probashi — home'),
+  Cmp('40_probashi_help', 'p3g_probashi_help', 'প্রবাসী — সাহায্য', 'Probashi — help'),
+  Cmp('40_probashi_help_offline', 'p3g_probashi_help_offline', 'প্রবাসী — নেট নেই', 'Probashi — offline'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

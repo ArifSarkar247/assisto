@@ -1,4 +1,4 @@
-# design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+# design-14-37 / design-1-batch-b (rows 21, 29, 30, 31, 33) (owner rule: a visible UI change needs a mockup + the owner's
 # "yes" BEFORE it reaches main). Renders the same gallery screens of
 # test/screenshots_test.dart twice — on main ("before") and on this design
 # branch ("after") — then joins each pair into one BEFORE | AFTER owner
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SHOTS: p1_agent_home,p1_agent_first_run,p1_agent_inbox,p1_agent_chat,photo_studio_free_empty,photo_studio_free_enhanced,photo_studio_pb_cards,bkg_first_run,bkg_today,bkg_load_error,bkg_book_pick,food_cal,food_cal_empty,food_cal_fail
+      SHOTS: cc_screen1,cc_screen3,cc_empty,cc_screen2,mock_iv,crr_interview_roles,lang_partner,lp2_hub,lp2_companion,quran_list,quran_reader,quran_learn,ramadan,probashi,p3g_probashi_help,p3g_probashi_help_offline
     steps:
       - uses: actions/checkout@v4
         with:
