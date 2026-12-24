@@ -596,6 +596,15 @@ BRAND_PROTOCOL = {"sinotrack": "h02", "concox": "gt06", "coban": "tk103",
                   "teltonika": "teltonika"}
 
 
+def _is_ip(host):
+    import ipaddress
+    try:
+        ipaddress.ip_address(str(host))
+        return True
+    except ValueError:
+        return False
+
+
 def setup_guide(brand, operator, host, port, ip="16.4.105.173", password=""):
     """SMS commands to send FROM the owner's phone TO the tracker's SIM,
     in order. `password` = the device password if the owner changed it
@@ -624,7 +633,9 @@ def setup_guide(brand, operator, host, port, ip="16.4.105.173", password=""):
     else:
         pre = ("%s," % pw) if pw else ""
         steps = [("APN,%s%s#" % (pre, apn), "apn"),
-                 ("SERVER,%s1,%s,%d,0#" % (pre, host, port), "server"),
+                 # Concox: mode 1 = the host is a domain, 0 = an IP address
+                 ("SERVER,%s%d,%s,%d,0#" % (pre, 0 if _is_ip(host) else 1, host, port),
+                  "server"),
                  ("GPRSON,%s1#" % pre, "gprs_on"),
                  ("TIMER,%s10,180#" % pre, "interval")]
         hint, reply = "imei_15", "OK"

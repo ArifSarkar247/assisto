@@ -2,6 +2,7 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from . import views
+from . import views_tracker_wizard as trackwiz  # tracker-wizard
 from . import media_sign
 from . import views_aileft_catalog as aileft_cat   # aileft
 from . import invoice_views as invv   # invoices
@@ -1096,6 +1097,10 @@ urlpatterns += [
     path("vehicle/drivers/<int:did>/report", veh100.DriverReportView.as_view()),
     path("vehicle/maintenance", veh100.MaintenanceView.as_view()),
     path("vehicle/setup-guide", veh100.SetupGuideView.as_view()),
+    # tracker-wizard (mockup 29): capability table, per-model SMS plan, status
+    path("vehicle/wizard/models", trackwiz.WizardModelsView.as_view()),
+    path("vehicle/wizard/plan", trackwiz.WizardPlanView.as_view()),
+    path("vehicle/wizard/status/<int:pk>", trackwiz.WizardStatusView.as_view()),
 ]
 # ---- /v1-vehicle ----
 

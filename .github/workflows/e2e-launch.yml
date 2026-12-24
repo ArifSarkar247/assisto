@@ -26,6 +26,9 @@ on:
       - "backend/core/vehicle100.py"
       - "backend/core/views_vehicle100.py"
       - "backend/core/tests_veh100.py"
+      - "backend/core/tracker_wizard.py"          # tracker-wizard (mockup 29)
+      - "backend/core/views_tracker_wizard.py"
+      - "backend/core/tests_tracker_wizard.py"
       - "backend/web/views_vehicle_share.py"
       - "backend/core/kidswatch_service.py"
       - "backend/core/kidswatch_views.py"

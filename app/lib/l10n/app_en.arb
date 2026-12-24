@@ -56002,5 +56002,265 @@
   "dzFoodProtein": "Protein",
   "dzFoodFat": "Fat",
   "dzFoodCarb": "Carbs",
-  "dzBkPickServiceHint": "Choose a service to see the free times."
+  "dzBkPickServiceHint": "Choose a service to see the free times.",
+  "twS1Title": "Add a tracker",
+  "twStepOf": "Step {n} of {total}",
+  "@twStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "twContinue": "Continue",
+  "twS1Hero": "Set it up yourself in about 10 minutes",
+  "twS1HeroBody": "Pick your tracker below. Only models we have tested with Assisto are listed.",
+  "twS1Supported": "Supported trackers",
+  "twSpecLine": "GPS · {network} · {form}",
+  "@twSpecLine": {
+    "placeholders": {
+      "network": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "twFormBikeCar": "bike / car",
+  "twFormCar": "car",
+  "twFormPortable": "portable",
+  "twStatusTesting": "Testing",
+  "twStatusEarly": "Early testing",
+  "twStatusComing": "Coming",
+  "twEarlyLine": "Early testing — setup works, not yet tried on a real unit",
+  "twItag": "iTag Bluetooth tag",
+  "twOtherModel": "Another model, or not sure",
+  "twOtherModelSub": "Pair it by its ID; we find the right settings",
+  "twTestingMeans": "\"Testing\" = it works with Assisto in our tests; we are still checking it on more roads and SIMs.",
+  "twS2Title": "Your tracker",
+  "twS2Need": "What you need",
+  "twNeedSim": "A SIM with a data pack",
+  "twNeedSimSub": "GP, Robi, Airtel, Banglalink or Teletalk — put it in the tracker before you start",
+  "twNeedPower": "Tracker connected to power",
+  "twNeedPowerSub": "The light should blink",
+  "twNeedId": "The tracker ID (on the label)",
+  "twNeedId10": "SinoTrack: the 10-digit ID, not the 15-digit IMEI",
+  "twNeedImei": "The 15-digit IMEI on the label or the box",
+  "twS3Title": "Tracker ID",
+  "twScan": "Scan the barcode",
+  "twScanTitle": "Point the camera at the label's barcode",
+  "twScanHint": "Hold the phone steady, about a hand away. Barcode or QR both work.",
+  "twScanNoCamera": "The camera did not open. Type the ID instead.",
+  "twScanNoId": "That code has no tracker ID for this model. Type it instead.",
+  "twOrType": "or type it",
+  "twIdHelper10": "10 digits for SinoTrack — checked as you type",
+  "twIdHelper15": "15 digits — checked as you type",
+  "twIdCount10": "{count} of 10 digits",
+  "@twIdCount10": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twIdCount15": "{count} of 15 digits",
+  "@twIdCount15": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twIdIsImei": "That is the 15-digit IMEI. SinoTrack needs the 10-digit ID next to \"ID\" on the label.",
+  "twIdBadCheck": "One digit looks wrong — the last digit does not match. Check the label again.",
+  "twIdWhere10": "Where is it? On the tracker's label, next to \"ID\". The long 15-digit IMEI is a different number — a common mistake.",
+  "twIdWhere15": "Where is it? On the tracker's label or box, next to \"IMEI\" — 15 digits.",
+  "twS4Title": "The tracker's SIM",
+  "twS4Which": "Which SIM is in the tracker?",
+  "twOpGp": "Grameenphone",
+  "twOpGpShort": "GP",
+  "twOpRobi": "Robi",
+  "twOpAirtel": "Airtel",
+  "twOpBanglalink": "Banglalink",
+  "twOpTeletalk": "Teletalk",
+  "twApnWillUse": "Internet setting (APN) for this SIM: {apn} ({op})",
+  "@twApnWillUse": {
+    "placeholders": {
+      "apn": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSimLabel": "The tracker SIM's phone number",
+  "twSimHelper": "We send the setup SMS to this number",
+  "twSimBad": "Enter an 11-digit mobile number, like 01700000000",
+  "twSimMismatch": "This number looks like a {op} number. If the SIM was moved to another operator, keep your choice.",
+  "@twSimMismatch": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSimNeeds": "This SIM needs: no PIN lock, a data pack (about 12–20 MB a month) and a little balance for the \"OK\" replies.",
+  "twS5Title": "Send the setup SMS",
+  "twSmsIntro": "{count} short messages, in order. Each button opens your SMS app with the message ready — you only tap Send. Wait for the \"{reply}\" reply before the next one.",
+  "@twSmsIntro": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "twSmsApn": "Internet (APN)",
+  "twSmsServer": "Assisto server",
+  "twSmsGprs": "Turn on GPRS",
+  "twSmsInterval": "Update every 10 seconds",
+  "twSmsReset": "Start setup mode",
+  "twSmsSent": "Sent",
+  "twSmsOpen": "Open SMS app",
+  "twSmsNoApp": "No SMS app opened. The message is copied — paste it in a new SMS to the tracker's number.",
+  "twSmsNever": "Assisto never reads or sends SMS by itself.",
+  "twSmsAllSent": "I sent them — next",
+  "twApnUsed": "APN used: {apn} ({op})",
+  "@twApnUsed": {
+    "placeholders": {
+      "apn": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twServerDns": "Server address: {host} (our own name)",
+  "@twServerDns": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "twServerIp": "Server address: {host} (IP)",
+  "@twServerIp": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "twPwChanged": "Changed the tracker's password?",
+  "twPwTitle": "Tracker password",
+  "twPwLabel": "Password",
+  "twPwDefault": "The factory password is {pw}. If you never changed it, leave it.",
+  "@twPwDefault": {
+    "placeholders": {
+      "pw": {
+        "type": "String"
+      }
+    }
+  },
+  "twPwNoDefault": "This model has no password by default. Enter one only if you set it.",
+  "twPwSave": "Use this password",
+  "twS6Title": "Connecting…",
+  "twWaitLine": "Waiting for the first location from your tracker",
+  "twWaitBody": "Usually 1–5 minutes after the last SMS; the first GPS fix outdoors can take up to 5 more. Pairing stays open for 10 minutes.",
+  "twWaitConnectedNoFix": "Tracker connected — waiting for its GPS position",
+  "twWaitConnectedNoFixBody": "It reached our server. Take it outdoors under open sky; the first position usually comes within 5 minutes.",
+  "twWaitExpired": "The 10 minutes are over and the tracker has not connected",
+  "twWaitExpiredBody": "Check the list below, then tap Try again — it opens pairing for 10 more minutes.",
+  "twWaitCheck": "While you wait, check",
+  "twChkSky": "Tracker is outdoors or near a window",
+  "twChkSkySub": "GPS needs open sky the first time",
+  "twChkData": "SIM has balance and a data pack",
+  "twChkOk": "Each SMS got an \"OK\" reply",
+  "twChkOkSub": "Most missed: the last one ({sms})",
+  "@twChkOkSub": {
+    "placeholders": {
+      "sms": {
+        "type": "String"
+      }
+    }
+  },
+  "twChkPower": "Power: red to +, black to ground, yellow to the key line",
+  "twGetHelp": "Not connecting? Get help",
+  "twS7Title": "Tracker connected",
+  "twDoneTitle": "Your vehicle is on the map",
+  "twDoneBody": "First location received · setup took {minutes} min · {model} · {op}",
+  "@twDoneBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSeeLive": "See it live",
+  "twShareFamily": "Share with family",
+  "twNextIfYouWant": "Next, if you want",
+  "twNextGeofence": "Safe area alert (geofence)",
+  "twNextSpeed": "Speed alert",
+  "twHelpTitle": "Tracker help",
+  "twHelpAsk": "Ask Assisto — it knows your tracker",
+  "twHelpAskBody": "Your model, SIM, APN and the tracker's current status are already written in the question, so it walks you through the fix.",
+  "twHelpAskBtn": "Ask in chat",
+  "twHelpCommon": "Common problems",
+  "twProbGeneral": "It is not connecting",
+  "twProbNoOk": "No \"OK\" reply to the SMS",
+  "twProbOffline": "Connected once, then offline",
+  "twProbFar": "Location is far from the vehicle",
+  "twProbPassword": "Forgot the tracker password",
+  "twFixNoOk1": "Check the number: it must be the number of the SIM inside the tracker, not your own.",
+  "twFixNoOk2": "The tracker SIM needs a little balance to send the reply SMS.",
+  "twFixNoOk3": "The tracker must be on (the light blinks). Wait 2 minutes after power-on, then send again.",
+  "twFixNoOk4": "If you changed the tracker password, enter it on the SMS step — the messages carry it.",
+  "twFixOffline1": "Check the data pack on the tracker SIM — it may have expired.",
+  "twFixOffline2": "Turn off the SIM PIN lock (put the SIM in a phone to do it).",
+  "twFixOffline3": "Send the last setup SMS again; check the power wire is tight.",
+  "twFixFar1": "Indoors the tracker may report a rough mobile-tower position. Take it outside for 5 minutes.",
+  "twFixFar2": "Fit it with the label side facing up to the sky, not under metal.",
+  "twFixFar3": "If it stays far for an hour outdoors, ask in chat — the unit may be faulty.",
+  "twFixPw2": "Try the factory password first; most trackers are never changed.",
+  "twFixPw3": "If it was changed and nobody knows it, the seller can reset the tracker — talk to a person below.",
+  "twHelpPerson": "Still stuck? Talk to a person",
+  "twHelpPersonBody": "A person helps with hard cases (a broken unit, wiring). Chat answers most problems at once.",
+  "twUnknown": "not known",
+  "twChatDraft": "Help me set up my GPS tracker. Model: {model}. SIM: {op} (APN {apn}). Server address in the setup SMS: {server}. Status now: {state}. Problem: {problem}. Tell me step by step what to check and fix.",
+  "@twChatDraft": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      },
+      "apn": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  }
 }
