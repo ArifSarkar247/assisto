@@ -56,10 +56,23 @@ class ShareCardView extends StatefulWidget {
     _fetched.clear();
   }
 
+  /// v1.1: something new arrived in the open chat (a TP / SL reply, an edit
+  /// or a delete): every card on screen asks the server once more, so its
+  /// status changes without leaving the chat.
+  static void refetchVisible() {
+    _fetched.clear();
+    _refetch.value++;
+  }
+
+  static final ValueNotifier<int> _refetch = ValueNotifier(0);
+
   /// Tests: replace the "Buy credits" screen and "open group" navigation.
   static Future<void> Function(BuildContext context)? debugOpenCredits;
   static Future<void> Function(BuildContext context, int groupId)? debugOpenGroup;
   static Future<bool> Function(Uri uri)? debugLaunch;
+
+  /// Tests / mockups: draw a card picture without the network.
+  static Widget Function(String url)? debugImage;
 
   @override
   State<ShareCardView> createState() => _ShareCardViewState();
@@ -93,18 +106,26 @@ class _ShareCardViewState extends State<ShareCardView> {
   @override
   void dispose() {
     ShareCardView._bus.removeListener(_onBus);
+    ShareCardView._refetch.removeListener(_fetchOnce);
     super.dispose();
+  }
+
+  /// One GET per state url, however many bubbles show the same card.
+  void _fetchOnce() {
+    final url = widget.card.stateUrl;
+    if (url.isEmpty || ShareCardView._fetched.contains(url)) return;
+    ShareCardView._fetched.add(url);
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) => _refresh())
+      ..scheduleFrame(); // a refetch can come between frames
   }
 
   @override
   void initState() {
     super.initState();
     ShareCardView._bus.addListener(_onBus);
-    final url = widget.card.stateUrl;
-    if (url.isNotEmpty && !ShareCardView._fetched.contains(url)) {
-      ShareCardView._fetched.add(url);
-      WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
-    }
+    ShareCardView._refetch.addListener(_fetchOnce);
+    _fetchOnce();
     if (_wantsVip(widget.card)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _loadVip());
     }
@@ -434,11 +455,16 @@ class _ShareCardViewState extends State<ShareCardView> {
                       const SizedBox(height: Gap.sm),
                       _levels(context, t, card.levels!),
                     ],
+                    if (card.score != null) ...[
+                      const SizedBox(height: Gap.sm),
+                      _score(context, t, card.score!),
+                    ],
                     if (card.chart != null) ...[
                       const SizedBox(height: Gap.sm),
                       _chart(context, t, card),
                     ],
-                    for (final l in card.lines) ...[
+                    for (final l in card.lines)
+                      if (!_drawnNatively(card, l)) ...[
                       const SizedBox(height: Gap.xs),
                       _line(context, l),
                     ],
@@ -576,25 +602,38 @@ class _ShareCardViewState extends State<ShareCardView> {
 
   Widget _levels(BuildContext context, AppLocalizations t, ShareLevels l) {
     final scheme = Theme.of(context).colorScheme;
-    Widget tile(String key, String label, double? v, Color tone) => Container(
-          key: ValueKey(key),
-          constraints: const BoxConstraints(minWidth: 88),
-          padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
-          decoration: BoxDecoration(
-            color: tone.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(Radii.sm),
-            border: Border(left: BorderSide(color: tone, width: 3)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(label, style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant)),
-              Text(v == null ? '-' : _num(v, l.currency),
-                  style: _ts(context, fontWeight: FontWeight.w700, fontSize: 15)),
-            ],
+    Widget tile(String key, String label, String value, Color tone, {bool hit = false}) =>
+        Semantics(
+          label: hit ? '$label, $value, ${t.shareTargetHit}' : null,
+          excludeSemantics: hit,
+          child: Container(
+            key: ValueKey(key),
+            constraints: const BoxConstraints(minWidth: 88),
+            padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+            decoration: BoxDecoration(
+              color: tone.withValues(alpha: hit ? 0.20 : 0.10),
+              borderRadius: BorderRadius.circular(Radii.sm),
+              border: Border(left: BorderSide(color: tone, width: 3)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Flexible(
+                      child: Text(label,
+                          style: _ts(context, fontSize: 11.5, color: scheme.onSurfaceVariant))),
+                  if (hit) ...[
+                    const SizedBox(width: Gap.xs),
+                    Icon(Icons.check_circle_rounded, size: 14, color: _good(context)),
+                  ],
+                ]),
+                Text(value, style: _ts(context, fontWeight: FontWeight.w700, fontSize: 15)),
+              ],
+            ),
           ),
         );
+    String money(double? v) => v == null ? '-' : _num(v, l.currency);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -608,13 +647,73 @@ class _ShareCardViewState extends State<ShareCardView> {
                     color: l.side == 'sell' ? scheme.error : _good(context))),
           ),
         Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-          tile('share-level-entry', t.shareEntry, l.entry, Brand.blue),
-          tile('share-level-stop', t.shareStopLoss, l.stop, Brand.danger),
-          tile('share-level-target', t.shareTarget, l.target, Brand.success),
+          // v1.1: the buy zone replaces the single entry when both ends came
+          if (l.hasZone)
+            tile('share-level-zone', t.shareBuyZone,
+                '${money(l.zoneLow)}\u2013${notifLocalizeDigits(context, shareValueText(l.zoneHigh!))}',
+                Brand.blue)
+          else
+            tile('share-level-entry', t.shareEntry, money(l.entry), Brand.blue),
+          tile('share-level-stop', t.shareStopLoss, money(l.stop), Brand.danger),
+          // v1.1: every target (T1, T2 ...), ticked once reached
+          if (l.targets.isNotEmpty)
+            for (var i = 0; i < l.targets.length; i++)
+              tile('share-level-target-${i + 1}',
+                  t.shareTargetN(notifLocalizeDigits(context, '${i + 1}')),
+                  money(l.targets[i].value), Brand.success,
+                  hit: l.targets[i].hit)
+          else
+            tile('share-level-target', t.shareTarget, money(l.target), Brand.success),
         ]),
       ],
     );
   }
+
+  /// v1.1: the signal score as a small meter (0-100).
+  Widget _score(BuildContext context, AppLocalizations t, double score) {
+    final scheme = Theme.of(context).colorScheme;
+    final v = score.round();
+    final text = notifLocalizeDigits(context, t.shareScoreOf('$v'));
+    return Semantics(
+      label: '${t.shareScore} $text',
+      excludeSemantics: true,
+      child: Column(
+        key: const ValueKey('share-card-score'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Flexible(
+                child: Text(t.shareScore,
+                    style: _ts(context, fontSize: 12.5, color: scheme.onSurfaceVariant))),
+            const SizedBox(width: Gap.sm),
+            Flexible(
+                child: Text(text,
+                    textAlign: TextAlign.end,
+                    style: _ts(context, fontWeight: FontWeight.w700, fontSize: 13))),
+          ]),
+          const SizedBox(height: Gap.xs),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Radii.pill),
+            child: LinearProgressIndicator(
+              value: v / 100,
+              minHeight: 6,
+              backgroundColor: scheme.surfaceContainerHighest,
+              color: scheme.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// v1.1: a line the server marked with a role this build draws natively.
+  bool _drawnNatively(ShareCard card, ShareLine l) => switch (l.role) {
+        'zone' => card.levels?.hasZone ?? false,
+        'targets' => card.levels?.targets.isNotEmpty ?? false,
+        'score' => card.score != null,
+        _ => false,
+      };
 
   Widget _chart(BuildContext context, AppLocalizations t, ShareCard card) {
     final c = card.chart!;
@@ -850,7 +949,9 @@ class _ShareNetImage extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.sm),
       child: AspectRatio(
         aspectRatio: aspect.toDouble(),
-        child: u == null
+        child: ShareCardView.debugImage != null
+            ? ShareCardView.debugImage!(image.url)
+            : u == null
             ? fail()
             : Image.network(
                 u.toString(),
