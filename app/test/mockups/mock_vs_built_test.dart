@@ -119,8 +119,8 @@ void main() {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(
                         bn
-                            ? '${p.id.substring(0, 2)} · ${p.bn} — বানানো পাতা, মালিকের "হ্যাঁ"-র অপেক্ষায়'
-                            : '${p.id.substring(0, 2)} · ${p.en} — built, waiting for the owner\'s yes',
+                            ? '${p.id.substring(0, 2)} · ${p.bn} — মালিক অনুমোদিত, বানানো পাতা'
+                            : '${p.id.substring(0, 2)} · ${p.en} — approved by the owner, built',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(c).textTheme.titleSmall?.copyWith(color: t.text, fontWeight: FontWeight.w700),
