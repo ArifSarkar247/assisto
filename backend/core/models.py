@@ -8311,7 +8311,8 @@ class CctvWatchBlock(models.Model):
 # (target_kind mkt_need / mkt_bid / mkt_seller).
 class MarketSeller(models.Model):
     """Seller verification v1 = an existing BusinessProfile + a MANUAL Owner
-    Admin approve. No documents are collected (owner decision pending)."""
+    Admin approve. mock08-20: optional 4-step documents (MarketSellerDoc) give
+    the public "verified" badge (verify_level 3; licence = extra badge)."""
     STATUSES = ("pending", "approved", "suspended", "rejected")
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="market_seller")
     business = models.ForeignKey("BusinessProfile", null=True, blank=True,
@@ -8326,6 +8327,13 @@ class MarketSeller(models.Model):
     decided_at = models.DateTimeField(null=True, blank=True)
     decided_by = models.ForeignKey(User, null=True, blank=True,
                                    on_delete=models.SET_NULL, related_name="+")
+    # mock08-20: how many of the three REQUIRED verification steps (NID, live
+    # shop photo, wallet number) the owner approved (core.market_verify keeps
+    # it in step); buyers see only "verified" (3).
+    verify_level = models.PositiveSmallIntegerField(default=0)
+    # owner 24 Dec: the trade licence is OPTIONAL; approved -> an extra
+    # "licence verified" badge
+    licence_verified = models.BooleanField(default=False)
 
     class Meta:
         indexes = [models.Index(fields=["status"], name="mkt_seller_status")]
@@ -10004,3 +10012,97 @@ class ShareVipPurchase(models.Model):
         constraints = [models.UniqueConstraint(fields=["user", "idem"],
                                                name="share_vip_purchase_uniq")]
 # ---- /share ----
+
+
+# ---- mock08-20 ---- (owner mockups 08 + 20; board rows 23 / 24)
+# Prochar OFFER CODES: a shop's own code (e.g. SHEET50) with optional
+# per-post variants (SHEET50-WA for a WhatsApp status). Codes are unique per
+# shop (DB constraint). An order counts for a code ONLY when the code was
+# entered on it in the shop's own ledger (a POS sale or an order the owner
+# applied it to) — one OfferRedemption per sale / order (one-to-one, so a
+# sale can never be counted twice), never a guessed number.
+class OfferCode(models.Model):
+    KINDS = ("flat", "percent")
+    CHANNELS = ("facebook", "whatsapp", "instagram", "sms", "poster", "other")
+    business = models.ForeignKey("BusinessProfile", on_delete=models.CASCADE,
+                                 related_name="offer_codes")
+    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE,
+                               related_name="variants")
+    code = models.CharField(max_length=12)            # A-Z 0-9 and '-', upper case
+    kind = models.CharField(max_length=8, default="flat")
+    amount = models.BigIntegerField(default=0)        # flat: poisha; percent: 1..90
+    max_discount = models.BigIntegerField(default=0)  # percent cap, poisha (0 = none)
+    min_order = models.BigIntegerField(default=0)     # poisha
+    expires_at = models.DateTimeField(null=True, blank=True)
+    once_per_customer = models.BooleanField(default=True)
+    max_uses = models.PositiveIntegerField(default=0)  # 0 = no limit
+    channel = models.CharField(max_length=12, blank=True, default="")
+    post_item_id = models.CharField(max_length=64, blank=True, default="")
+    post_title = models.CharField(max_length=120, blank=True, default="")
+    active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["business", "code"],
+                                               name="offer_code_uniq_shop")]
+
+
+class OfferRedemption(models.Model):
+    """One ledger order that used an offer code. `offer` is the exact code
+    typed (a variant = the post that brought it); `root` is the main code.
+    Only a hash of the customer's phone is kept (once-per-customer check)."""
+    offer = models.ForeignKey(OfferCode, on_delete=models.CASCADE, related_name="redemptions")
+    root = models.ForeignKey(OfferCode, on_delete=models.CASCADE, related_name="+")
+    business = models.ForeignKey("BusinessProfile", on_delete=models.CASCADE, related_name="+")
+    sale = models.OneToOneField("Sale", null=True, blank=True, on_delete=models.CASCADE,
+                                related_name="offer_redemption")
+    order = models.OneToOneField("Order", null=True, blank=True, on_delete=models.CASCADE,
+                                 related_name="offer_redemption")
+    customer_key = models.CharField(max_length=64, blank=True, default="")
+    subtotal = models.BigIntegerField(default=0)      # poisha
+    discount = models.BigIntegerField(default=0)      # poisha, what was really given
+    total = models.BigIntegerField(default=0)         # poisha
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["root", "created_at"], name="offer_red_root_at"),
+                   models.Index(fields=["root", "customer_key"], name="offer_red_root_cust")]
+
+
+# Market SELLER VERIFICATION (mockup 08): four steps per seller — national
+# ID (both sides), trade licence, a live shop photo (camera only), the
+# bKash / Nagad number (an SMS code proves the number; without the SMS
+# gateway the step stays honestly "pending_sms"). Files are Fernet-ENCRYPTED
+# at rest (core.market_verify), read only by the Owner Admin review page,
+# never by buyers or other users; deleted 90 days after the review or at
+# once when the seller asks. Buyers only ever see the badge level.
+class MarketSellerDoc(models.Model):
+    STEPS = ("nid", "trade", "shop_photo", "wallet")
+    STATES = ("submitted", "approved", "rejected", "pending_sms")
+    seller = models.ForeignKey("MarketSeller", on_delete=models.CASCADE, related_name="docs")
+    step = models.CharField(max_length=12)
+    state = models.CharField(max_length=12, default="submitted")
+    file1 = models.FileField(upload_to="mktverify/", blank=True, default="")
+    file2 = models.FileField(upload_to="mktverify/", blank=True, default="")
+    mime1 = models.CharField(max_length=40, blank=True, default="")
+    mime2 = models.CharField(max_length=40, blank=True, default="")
+    wallet_provider = models.CharField(max_length=8, blank=True, default="")
+    wallet_number_enc = models.TextField(blank=True, default="")
+    wallet_last4 = models.CharField(max_length=4, blank=True, default="")
+    wallet_proven_at = models.DateTimeField(null=True, blank=True)
+    note = models.CharField(max_length=300, blank=True, default="")
+    submitted_at = models.DateTimeField(default=timezone.now)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    reviewed_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                                    related_name="+")
+    purged_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["seller", "step"],
+                                               name="mkt_seller_doc_step")]
+        indexes = [models.Index(fields=["state", "submitted_at"], name="mkt_doc_state_at")]
+# ---- /mock08-20 ----

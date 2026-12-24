@@ -845,9 +845,26 @@ class CheckoutView(APIView):
                     area=d.get("customer_area", ""))
             cust_dict = {"name": cust_obj.name, "phone": cust_obj.phone}
 
+        # mock08-20: a Prochar OFFER CODE typed at the till. Checked against
+        # the shop's own codes (expiry, minimum, once per customer); its
+        # discount is given first, then any manual discount. The sale is
+        # counted for the code (and its post) exactly once.
+        offer, offer_disc = None, 0
+        offer_phone = (d.get("customer_phone") or "").strip()
+        if str(d.get("offer_code") or "").strip():
+            from . import offer_codes as OCS
+            offer, offer_disc, oerr = OCS.check(prof, d.get("offer_code"),
+                                                selling.cart_subtotal(cart), offer_phone)
+            if oerr:
+                return _err(lang, OCS.refusal_text(oerr, "bn"), OCS.refusal_text(oerr, "en"),
+                            status=422, code="offer_" + oerr[0])
+        disc_arg = d.get("discount", 0)
+        if offer is not None:
+            tot = max(0, selling.taka_to_poisha(disc_arg)) + offer_disc
+            disc_arg = "%d.%02d" % (tot // 100, tot % 100)
         res, reason = selling.checkout(
             cart, payment_method=d.get("payment_method", selling.PAY_CASH),
-            paid=d.get("paid"), discount=d.get("discount", 0),
+            paid=d.get("paid"), discount=disc_arg,
             customer=cust_dict, now=timezone.now(), lang=lang)
         if res is None:
             if reason == selling.R_SHORT:
@@ -934,6 +951,11 @@ class CheckoutView(APIView):
         out = dict(res)
         out["sale_id"] = sale.id
         out["low_stock"] = decs
+        if offer is not None:
+            from . import offer_codes as OCS
+            given = min(offer_disc, res["discount"])   # a min-price clamp cuts it
+            OCS.record_sale(offer, sale, offer_phone, res["subtotal"], given)
+            out["offer"] = {"code": offer.code, "discount": given}
         if khata_entry_id is not None:
             out["khata_entry_id"] = khata_entry_id
         return Response(selling.redact_sale(out, role))   # STAFF ROLE gate

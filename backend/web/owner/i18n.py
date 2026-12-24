@@ -2124,7 +2124,7 @@ BN.update({
 # ---- amarket: Owner Admin -> Market ----
 EN.update({
     "nav_market": "Market",
-    "mkt_intro": "Assisto Market v1 (switch assisto_market). A seller needs a Business account AND your approval here — no documents are collected yet (your decision). Approve only shops you trust. Suspending withdraws their open offers at once. Reports on needs, offers and sellers wait below; 3 different reporters hide a need or offer automatically. Cash on delivery only; Assisto takes no money and no fee.",
+    "mkt_intro": "Assisto Market v1 (switch assisto_market). A seller needs a Business account AND your approval here — verification documents (below) are optional; the \"Verified seller\" badge needs NID + live shop photo + wallet number approved. Approve only shops you trust. Suspending withdraws their open offers at once. Reports on needs, offers and sellers wait below; 3 different reporters hide a need or offer automatically. Cash on delivery only; Assisto takes no money and no fee.",
     "mkt_pending": "Waiting sellers", "mkt_approved": "Approved sellers",
     "mkt_open_needs": "Open needs", "mkt_deals": "Deals / delivered",
     "mkt_sellers": "Seller applications", "mkt_seller": "Seller",
@@ -2135,7 +2135,7 @@ EN.update({
 })
 BN.update({
     "nav_market": "মার্কেট",
-    "mkt_intro": "Assisto Market v1 (সুইচ assisto_market)। বিক্রেতা হতে Business অ্যাকাউন্ট আর এখানে আপনার অনুমোদন লাগে — এখনো কোনো কাগজ নেওয়া হয় না (আপনার সিদ্ধান্ত)। শুধু ভরসার দোকান অনুমোদন দিন। স্থগিত করলে তাঁর খোলা অফার সাথে সাথে বাতিল হয়। চাহিদা, অফার আর বিক্রেতার রিপোর্ট নিচে; ৩ জন আলাদা মানুষ রিপোর্ট করলে চাহিদা বা অফার নিজে থেকেই লুকায়। শুধু ক্যাশ অন ডেলিভারি; Assisto টাকা ধরে না, ফি নেয় না।",
+    "mkt_intro": "Assisto Market v1 (সুইচ assisto_market)। বিক্রেতা হতে Business অ্যাকাউন্ট আর এখানে আপনার অনুমোদন লাগে — যাচাইয়ের কাগজ (নিচে) এখন ঐচ্ছিক; \"যাচাই করা বিক্রেতা\" চিহ্নের জন্য পরিচয়পত্র, দোকানের লাইভ ছবি ও ওয়ালেট নম্বর অনুমোদন লাগে। শুধু ভরসার দোকান অনুমোদন দিন। স্থগিত করলে তাঁর খোলা অফার সাথে সাথে বাতিল হয়। চাহিদা, অফার আর বিক্রেতার রিপোর্ট নিচে; ৩ জন আলাদা মানুষ রিপোর্ট করলে চাহিদা বা অফার নিজে থেকেই লুকায়। শুধু ক্যাশ অন ডেলিভারি; Assisto টাকা ধরে না, ফি নেয় না।",
     "mkt_pending": "অপেক্ষায় বিক্রেতা", "mkt_approved": "অনুমোদিত বিক্রেতা",
     "mkt_open_needs": "খোলা চাহিদা", "mkt_deals": "ডিল / ডেলিভার",
     "mkt_sellers": "বিক্রেতার আবেদন", "mkt_seller": "বিক্রেতা",
@@ -2143,6 +2143,35 @@ BN.update({
     "mkt_approve": "অনুমোদন", "mkt_suspend": "স্থগিত", "mkt_reject": "বাতিল",
     "mkt_no_sellers": "এই তালিকায় কোনো বিক্রেতা নেই।",
     "mkt_reports": "মার্কেট রিপোর্ট", "mkt_no_reports": "কোনো খোলা মার্কেট রিপোর্ট নেই।",
+})
+# ---- mock08-20: Owner Admin -> Market -> seller verification queue ----
+EN.update({
+    "mkt_docs": "Seller verification",
+    "mkt_docs_intro": "Required: national ID (both sides), a live shop photo taken with the camera, and the bKash / Nagad number proven by an SMS code; the trade licence is optional and gives an extra \"licence verified\" badge. Decide within 48 hours (older ones are marked red). Files are encrypted on the server; only you can open them here (every opening is logged). Buyers only ever see the badges. Files are deleted 90 days after your decision, or at once if the seller asks.",
+    "mkt_docs_no_sms": "The SMS gateway is not connected yet, so no wallet number can be proven — the wallet step stays waiting and cannot be approved.",
+    "mkt_doc_step": "Step", "mkt_doc_files": "Document",
+    "mkt_doc_nid": "National ID", "mkt_doc_trade": "Trade licence",
+    "mkt_doc_shop": "Live shop photo", "mkt_doc_wallet": "bKash / Nagad number",
+    "mkt_doc_open": "Open", "mkt_doc_sms_ok": "number proven by SMS code",
+    "mkt_doc_sms_wait": "waiting for the SMS check",
+    "mkt_doc_reason": "Reason (the seller sees it)",
+    "mkt_no_docs": "No documents waiting.",
+    "mkt_doc_wait": "waiting", "mkt_doc_overdue_n": "over 48 h",
+    "mkt_doc_optional": "optional — extra licence badge",
+})
+BN.update({
+    "mkt_docs": "বিক্রেতা যাচাই",
+    "mkt_docs_intro": "বাধ্যতামূলক: জাতীয় পরিচয়পত্র (দুই পাশ), ক্যামেরায় তোলা দোকানের লাইভ ছবি, আর SMS কোডে মেলানো bKash / Nagad নম্বর; ট্রেড লাইসেন্স ঐচ্ছিক — দিলে বাড়তি \"লাইসেন্স যাচাই করা\" চিহ্ন। ৪৮ ঘণ্টার মধ্যে সিদ্ধান্ত দিন (পুরোনোগুলো লাল দাগে)। ফাইলগুলো সার্ভারে এনক্রিপ্ট করা; শুধু আপনি এখানে খুলতে পারেন (প্রতিবার খোলা লেখা থাকে)। ক্রেতারা শুধু চিহ্ন দেখেন। আপনার সিদ্ধান্তের ৯০ দিন পরে, বা বিক্রেতা চাইলে সাথে সাথে, ফাইল মুছে যায়।",
+    "mkt_docs_no_sms": "SMS গেটওয়ে এখনো যুক্ত হয়নি, তাই কোনো ওয়ালেট নম্বর মেলানো যায় না — এই ধাপ অপেক্ষায় থাকে, অনুমোদন দেওয়া যায় না।",
+    "mkt_doc_step": "ধাপ", "mkt_doc_files": "কাগজ",
+    "mkt_doc_nid": "জাতীয় পরিচয়পত্র", "mkt_doc_trade": "ট্রেড লাইসেন্স",
+    "mkt_doc_shop": "দোকানের লাইভ ছবি", "mkt_doc_wallet": "bKash / Nagad নম্বর",
+    "mkt_doc_open": "খুলুন", "mkt_doc_sms_ok": "SMS কোডে নম্বর মিলেছে",
+    "mkt_doc_sms_wait": "SMS যাচাইয়ের অপেক্ষায়",
+    "mkt_doc_reason": "কারণ (বিক্রেতা দেখবেন)",
+    "mkt_no_docs": "কোনো কাগজ অপেক্ষায় নেই।",
+    "mkt_doc_wait": "অপেক্ষা", "mkt_doc_overdue_n": "৪৮ ঘণ্টার বেশি",
+    "mkt_doc_optional": "ঐচ্ছিক — বাড়তি লাইসেন্স চিহ্ন",
 })
 # ---- /amarket ----
 

@@ -113,6 +113,10 @@ BOARD = {
     "mm1_need_bn_digits_seller_blind": [24], "mm2_group_target_bulk_accept_cod": [24],
     "mm3_cod_status_rate_cancel_report": [24], "mm4_seller_bid_bn_digits_delivered": [24],
     "mm5_offline_bn200": [24],
+    # mock08-20: offer codes + post attribution (row 23), seller verification
+    # + Market safety line (row 24)
+    "mk6_offer_code_post_attribution_bn": [23],
+    "mm6_seller_verify_camera_private_safety_bn": [24],
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
     "gc3_three_way": [3, 2], "18wg_core": [3, 2], "gc3_netdrop": [3, 2],

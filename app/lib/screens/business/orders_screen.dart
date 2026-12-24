@@ -384,6 +384,53 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     ]);
   }
 
+  Future<void> _applyOffer() async {
+    final tr = AppLocalizations.of(context);
+    final ctl = TextEditingController();
+    final code = await showAppSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          TextField(
+            key: const ValueKey('ofc-order-code'),
+            controller: ctl,
+            autofocus: true,
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(
+                labelText: tr.ofcTill, prefixIcon: const Icon(Icons.local_offer_outlined)),
+          ),
+          const SizedBox(height: Gap.md),
+          DsButton(
+            key: const ValueKey('ofc-order-go'),
+            label: tr.ofcApply,
+            icon: Icons.check_rounded,
+            expand: true,
+            onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
+          ),
+        ]),
+      ),
+    );
+    // (the controller is left to GC: the sheet may still be animating out)
+    if (code == null || code.isEmpty || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final r = await context.read<AppState>().api.postJson(
+          '/bizai/offers/apply-order', {'order_id': widget.orderId, 'code': code});
+      _dirty = true;
+      _snack(tr.ofcApplied('${r['code']}', ((r['discount'] as num?) ?? 0).toInt().takaIn(context)));
+      await _load();
+    } catch (e) {
+      _snack(e is ApiException && e.body?['detail'] is String
+          ? '${e.body!['detail']}'
+          : honestFailText(tr, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Widget _actions(AppLocalizations tr) {
     final next = _nextStatus;
     final isTerminal = _status == 'delivered' || _status == 'returned' || _status == 'cancelled';
@@ -405,6 +452,17 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             onPressed: _busy ? null : () => _advance('returned'),
             icon: const Icon(Icons.undo_rounded),
             label: Text(tr.bizMarkReturned),
+          ),
+        ],
+        // mock08-20: the customer gave a Prochar offer code -> write it on
+        // the order (server-checked; the order then counts for that post)
+        if (!isTerminal) ...[
+          const SizedBox(height: Gap.sm),
+          OutlinedButton.icon(
+            key: const ValueKey('ofc-order-apply'),
+            onPressed: _busy ? null : _applyOffer,
+            icon: const Icon(Icons.local_offer_outlined),
+            label: Text(tr.ofcTill),
           ),
         ],
         if (isTerminal)
