@@ -126,6 +126,15 @@ class PickerTest(unittest.TestCase):
         for a in range(26, 36):
             self.assertIn(a, apis)
 
+    def test_excluded_model_never_picked(self):
+        cat = load("catalog_sample.json") + [{
+            "id": "a16x", "brand": "samsung", "manufacturer": "Samsung", "form": "PHYSICAL",
+            "supportedVersionIds": ["24", "25", "26", "27", "28", "34"], "supportedAbis": ["arm64-v8a"]}]
+        for dset in ("smoke", "full"):
+            devs, report = pick_devices.pick(cat, dset)
+            self.assertFalse(any("model=a16x," in d for d in devs), devs)
+        self.assertTrue(any("excluded a16x" in r for r in report))
+
     def test_x86_apk_uses_x86_virtual(self):
         devs, _ = pick_devices.pick(self.cat, "smoke", abi="x86_64")
         self.assertTrue(all("MediumPhone," in d for d in devs), devs)

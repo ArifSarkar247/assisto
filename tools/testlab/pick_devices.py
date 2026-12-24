@@ -41,6 +41,17 @@ BRANDS = [  # (label, regex on brand+manufacturer, lower-cased)
 ]
 
 
+# Models whose Test Lab image cannot run our app, with the evidence. Excluded
+# from every pick (the next model of the same brand is used instead).
+EXCLUDE_MODELS = {
+    # Run 51615027869 (24 Dec): the device was still in Samsung's setup wizard
+    # (Digital Turbine com.dti.amx AfterWizardActivity on top, ActivityTaskManager
+    # "Skipping, user setup not complete") -> Robo LaunchFailedException "App
+    # com.assisto.assisto failed to appear after 45124 milliseconds".
+    "a16x": "Galaxy A16 5G image stuck in the setup wizard (run 51615027869)",
+}
+
+
 def brand_of(m):
     s = ("%s %s" % (m.get("brand", ""), m.get("manufacturer", ""))).lower()
     for label, rx in BRANDS:
@@ -88,12 +99,16 @@ def pick(catalog, dset="full", abi="arm64-v8a", lo=26, hi=36,
     (an x86_64 APK must not filter the physical phones)."""
     report = []
     phys = [m for m in catalog
-            if m.get("form") == "PHYSICAL" and not deprecated(m) and runs_abi(m, abi)]
+            if m.get("form") == "PHYSICAL" and not deprecated(m) and runs_abi(m, abi)
+            and m.get("id") not in EXCLUDE_MODELS]
     virt = [m for m in catalog
             if m.get("form") in ("VIRTUAL", "EMULATOR") and not deprecated(m)
             and runs_abi(m, abi)]
     present = sorted({(m.get("brand") or m.get("manufacturer") or "?") for m in catalog})
     report.append("catalog brands: " + ", ".join(present))
+    for mid, why in EXCLUDE_MODELS.items():
+        if any(m.get("id") == mid for m in catalog):
+            report.append("  excluded %s: %s" % (mid, why))
 
     by_brand = {}
     for m in phys:

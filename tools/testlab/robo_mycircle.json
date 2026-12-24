@@ -1,7 +1,7 @@
 [
   {
     "id": 1000,
-    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed).",
+    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed). Day-0 (run 51615027869): the menu is the home_v2 header button, content description 'Open menu' / 'মেনু খুলুন' (hv2MenuA11y), not Flutter's 'Open navigation menu'; the language tap is retried because the first one did not register.",
     "crawlStage": "crawl",
     "priority": 1,
     "maxNumberOfRuns": 1,
@@ -15,6 +15,23 @@
             "resourceId": "tl_lang_en"
           }
         ]
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "resourceId": "tl_lang_en"
+          }
+        ]
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 1000
       },
       {
         "eventType": "VIEW_CLICKED",
@@ -127,11 +144,19 @@
         ]
       },
       {
-        "eventType": "VIEW_CLICKED",
-        "optional": true,
+        "eventType": "WAIT_FOR_ELEMENT",
+        "delayTime": 20000,
         "elementDescriptors": [
           {
-            "contentDescription": "Open navigation menu"
+            "contentDescriptionRegex": "^(Open menu|মেনু খুলুন|Open navigation menu)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Open menu|মেনু খুলুন|Open navigation menu)$"
           }
         ]
       },
