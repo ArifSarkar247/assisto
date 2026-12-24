@@ -5,10 +5,12 @@ Before this, the leg always built REALITY_ONLY=e2e and ignored the `group`
 input, so only the 12 "e2e" board rows could get Test Lab proof.
 
   * workflow_dispatch: the e2e.yml `group` input (one group, e.g.
-    start+bizasst) is honoured.
+    start+bizasst) is honoured; the input `testlab_groups` (same syntax as
+    TESTLAB_BUNDLE below) overrides it for the Test Lab leg only, so a
+    bundle can be tried by hand before it goes nightly.
   * schedule (nightly): the repo variable TESTLAB_BUNDLE decides:
       empty      -> "e2e" (unchanged default)
-      rotate     -> one bundle of ROTATION per night (UTC day-of-year mod 5)
+      rotate     -> one bundle of ROTATION per night (UTC day-of-year mod len)
       otherwise  -> a literal list of e2e.yml group names, e.g.
                     "start+payproof start+bizasst" (space or comma separated)
   * groups that need the emulator host (two emulators, modem SMS, network
@@ -40,17 +42,24 @@ DENY = {
     "sjproof": "needs fake GPS (adb emu geo fix)",
 }
 
-# Nightly rotation (TESTLAB_BUNDLE=rotate). One bundle = 3 physical tests on
-# Spark, leaving 2 for a release smoke. Every group here passed DENY; each
-# must first pass one Test Lab run by hand (TESTLAB_RUN_PLAN.md §3).
+# Nightly rotation (TESTLAB_BUNDLE=rotate), UTC day-of-year mod len. One
+# bundle = 3 physical tests on Spark, leaving 2 for a release smoke. Only
+# groups whose flows need NO host command are here: the other proof groups
+# print REALITY_NET / REALITY_NETSPEED / REALITY_SHADE for the emulator host
+# (airplane mode, slow network, notification shade), which no Test Lab phone
+# answers -> those offline steps would fail (TESTLAB_RUN_PLAN.md gap G10).
+# Each group must first pass one Test Lab run by hand (plan §3).
 ROTATION = [
     ["e2e"],
-    ["start+payproof", "start+bizasst", "start+crmsec", "start+privrows"],
-    ["start+agentvoice", "start+wakeads", "start+photofood", "start+mktmarket"],
-    ["start+jobtravel", "start+cvmock", "start+quranproof", "start+learncert", "start+ridefood"],
-    ["start+relrows", "start+adminfeed", "start+bloodguide", "start+wedfarm", "start+itag",
-     "start+row60", "start+kidaudio"],
+    ["start+payproof", "start+bizasst", "start+wakeads", "start+itag", "start+kidaudio"],
 ]
+# Proof groups that run on a phone but wait for a host command (G10); by hand
+# they run (and their offline steps fail honestly); not rotated until G10.
+NEEDS_G10 = ["start+crmsec", "start+privrows", "start+agentvoice", "start+photofood",
+             "start+mktmarket", "start+jobtravel", "start+cvmock", "start+quranproof",
+             "start+learncert", "start+ridefood", "start+relrows", "start+adminfeed",
+             "start+bloodguide", "start+wedfarm", "start+row60", "start+safeplans",
+             "start+chanlink"]
 
 # Backend env the emulator job sets per group (mirrored; test_testlab.py
 # checks e2e.yml still has each of these expressions).
@@ -93,12 +102,13 @@ def seed_for(group, rules):
 
 def resolve(event, group, bundle, doy, e2e_text):
     """-> dict(ok, reason, groups, only, seeds, flags) ; raises SystemExit on bad config."""
+    spec = (bundle or "").strip()
     if event == "schedule":
-        spec = (bundle or "").strip() or "e2e"
-        groups = ROTATION[doy % len(ROTATION)] if spec == "rotate" else \
-            [g for g in re.split(r"[\s,]+", spec) if g]
-    else:
-        groups = [(group or "e2e").strip()]
+        spec = spec or "e2e"
+    elif not spec:        # by hand: the e2e.yml `group` input, unless testlab_groups is given
+        spec = (group or "e2e").strip()
+    groups = ROTATION[doy % len(ROTATION)] if spec == "rotate" else \
+        [g for g in re.split(r"[\s,]+", spec) if g]
     opts = group_options(e2e_text)
     bad = [g for g in groups if g not in opts]
     if bad:

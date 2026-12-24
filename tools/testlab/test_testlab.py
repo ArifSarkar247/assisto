@@ -221,10 +221,25 @@ class GapG1GroupTest(unittest.TestCase):
     def test_nightly_default_unchanged_and_rotation(self):
         r = tl_group.resolve("schedule", "", "", 123, self.txt)
         self.assertEqual((r["groups"], r["only"], r["seeds"]), (["e2e"], "e2e", ""))
-        for doy in range(5):
+        for doy in range(len(tl_group.ROTATION)):
             r = tl_group.resolve("schedule", "", "rotate", doy, self.txt)
             self.assertTrue(r["ok"], r)          # every rotation bundle passes DENY
             self.assertEqual(r["groups"], tl_group.ROTATION[doy])
+        for g in tl_group.NEEDS_G10:             # still valid group names, by hand OK
+            self.assertTrue(tl_group.resolve("workflow_dispatch", g, "", 0, self.txt)["ok"], g)
+
+    def test_rotation_groups_send_no_host_command(self):
+        import re
+        proof = open(os.path.join(ROOT, "tools", "e2e", "proof.py")).read()
+        for bundle in tl_group.ROTATION[1:]:
+            for g in bundle:
+                tok = g.split("+")[-1]
+                m = re.search(r'if "%s" in os\.environ\.get\("REALITY_ONLY", ""\)'
+                              r'(?:\.split\("\+"\))?:\n(?:\s*#.*\n)?\s*files = \[([^\]]*)\]' % tok, proof)
+                self.assertTrue(m, tok)
+                for f in re.findall(r'"([^"]+)"', m.group(1)):
+                    txt = open(os.path.join(ROOT, f)).read()
+                    self.assertNotRegex(txt, r"REALITY_(NET|NETSPEED|SHADE)\b", f)
 
     def test_emulator_only_groups_refused_not_crashing(self):
         for g in ("start+gcall3", "start+lk2emu", "start+callmoney", "start+homenet",
@@ -232,6 +247,11 @@ class GapG1GroupTest(unittest.TestCase):
             r = tl_group.resolve("workflow_dispatch", g, "", 0, self.txt)
             self.assertFalse(r["ok"], g)
             self.assertTrue(r["reason"])
+
+    def test_dispatch_bundle_override(self):
+        r = tl_group.resolve("workflow_dispatch", "e2e", "start+payproof start+itag", 0, self.txt)
+        self.assertEqual(r["groups"], ["start+payproof", "start+itag"])
+        self.assertEqual(r["only"], "start,payproof,itag")
 
     def test_bad_bundle_is_a_config_error(self):
         with self.assertRaises(SystemExit):

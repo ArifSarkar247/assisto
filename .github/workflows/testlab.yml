@@ -49,6 +49,10 @@ on:
         description: 'Optional gs:// bucket for raw results (empty = repo variable TESTLAB_BUCKET, else Test Lab default bucket; "default" = always the default)'
         default: ''
         required: false
+      dry_run:
+        description: 'Plan only: pick the devices from the live catalog + show the quota decision, start NO matrix (no quota used)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -214,6 +218,7 @@ jobs:
           NP: ${{ steps.devs.outputs.np }}
           NV: ${{ steps.devs.outputs.nv }}
           PLAN: ${{ inputs.plan }}
+          DRY: ${{ inputs.dry_run }}
           CAP_P: ${{ vars.TESTLAB_PHYSICAL_PER_DAY }}
           CAP_V: ${{ vars.TESTLAB_VIRTUAL_PER_DAY }}
         run: |
@@ -225,10 +230,20 @@ jobs:
               echo "The daily Spark quota would be passed; nothing was sent. Re-run after the window, or use plan=blaze."
             } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
             echo "::warning::Test Lab NOT RUN: daily quota guard (see summary)"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          elif [ "$DRY" = "true" ]; then
+            {
+              echo "### Firebase Test Lab — DRY RUN (plan only, no matrix started, no quota used)"
+              echo "Would run on ${NP:-0} physical + ${NV:-0} virtual:"
+              echo '```'; cat phys.txt virt.txt; echo '```'
+            } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Fill the Robo script (secrets masked, never committed)
-        if: steps.quota.outputs.ok == 'true'
+        if: steps.quota.outputs.go == 'true'
         env:
           A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
           A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
@@ -251,7 +266,7 @@ jobs:
 
       # The "[quota nP+mV]" marker in this NAME is what quota_guard.py counts.
       - name: Run Robo on the matrix [quota ${{ steps.devs.outputs.np }}P+${{ steps.devs.outputs.nv }}V]
-        if: steps.quota.outputs.ok == 'true'
+        if: steps.quota.outputs.go == 'true'
         env:
           TIMEOUT: ${{ inputs.robo_timeout }}
           BUCKET_IN: ${{ inputs.results_bucket }}
@@ -290,7 +305,7 @@ jobs:
           run_matrix virtual virt.txt "$VAPK"
 
       - name: Fetch per-device logcats (crash detection)
-        if: always() && steps.quota.outputs.ok == 'true'
+        if: always() && steps.quota.outputs.go == 'true'
         run: |
           set -uo pipefail
           for label in physical virtual; do
@@ -352,7 +367,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Verdict (any device not PASS = red)
-        if: steps.quota.outputs.ok == 'true'
+        if: steps.quota.outputs.go == 'true'
         run: |
           python3 - <<'PY'
           import json, os, sys

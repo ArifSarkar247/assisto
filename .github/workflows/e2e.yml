@@ -39,6 +39,14 @@ on:
         description: "Test Lab only (G3): gs:// results bucket (empty = repo variable TESTLAB_BUCKET, else Test Lab's default bucket; \"default\" = always the default)"
         type: string
         default: ''
+      testlab_dry_run:
+        description: "Test Lab only: plan only — show the flows + the quota decision, build nothing, start NO matrix"
+        type: boolean
+        default: false
+      testlab_groups:
+        description: "Test Lab only (G1): groups for the phones, space separated (e.g. start+payproof start+bizasst) or rotate; empty = the group above"
+        type: string
+        default: ''
   schedule:
     - cron: "0 21 * * *"   # nightly, 03:00 Asia/Dhaka (after reality.yml)
   # (no push trigger: runners are shared — lead 9 Nov; dispatch by hand or nightly)
@@ -319,7 +327,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           GROUP: ${{ inputs.group }}
-          BUNDLE: ${{ vars.TESTLAB_BUNDLE }}
+          BUNDLE: ${{ github.event_name == 'schedule' && vars.TESTLAB_BUNDLE || inputs.testlab_groups }}
         run: |
           python3 tools/testlab/tl_group.py --event "$EVENT" --group "${GROUP:-e2e}" --bundle "$BUNDLE" \
             --doy "$((10#$(date -u +%j)))" --github-output "$GITHUB_OUTPUT" --github-env "$GITHUB_ENV"
@@ -350,6 +358,7 @@ jobs:
           TL_FLOWS: ${{ steps.grp.outputs.groups }}
           QUOTA_OK: ${{ steps.quota.outputs.ok }}
           QUOTA_WHY: ${{ steps.quota.outputs.why }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.testlab_dry_run }}
         run: |
           why=""
           if [ "$HAS_SA" != "true" ]; then
@@ -358,6 +367,8 @@ jobs:
             why="nightly Test Lab leg switched off (repo variable TESTLAB_NIGHTLY=off). By hand: e2e.yml with testlab=true."
           elif [ "$GRP_OK" != "true" ]; then
             why="group cannot run on Test Lab phones — $GRP_WHY. It stays on the emulator job."
+          elif [ "$DRY" = "true" ]; then
+            why="DRY RUN (testlab_dry_run): would build REALITY_ONLY=$TL_ONLY (extra seeds: ${E2E_EXTRA_SEED:-none}) and run it on up to 3 physical phones; quota decision: ${QUOTA_OK:-?} — $QUOTA_WHY."
           elif [ "$QUOTA_OK" != "true" ]; then
             why="daily quota guard — $QUOTA_WHY"
           fi
