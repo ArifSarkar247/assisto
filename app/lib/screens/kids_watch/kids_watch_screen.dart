@@ -493,7 +493,8 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
           ]),
           if (mine) ...[
             const SizedBox(height: Gap.sm),
-            Row(children: [
+            // review fix: both buttons the same height when one label wraps
+            IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Expanded(
                 child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
@@ -511,7 +512,7 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
                     icon: const Icon(Icons.tune_rounded),
                     label: Text(t.kwgSettings, textAlign: TextAlign.center)),
               ),
-            ]),
+            ])),
             if (!paired) ...[
               const SizedBox(height: Gap.sm),
               OutlinedButton.icon(

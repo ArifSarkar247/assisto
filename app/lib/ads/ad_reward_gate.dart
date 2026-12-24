@@ -174,7 +174,8 @@ class _GateSheet extends StatelessWidget {
     };
     return SafeArea(
       top: false,
-      child: Padding(
+      // design-1-batch-e: scrolls when the sheet is short (large text)
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
         child: Column(
           key: const ValueKey('ad-gate-sheet'),
@@ -186,19 +187,19 @@ class _GateSheet extends StatelessWidget {
             // it was small grey print under the body.
             Row(children: [
               DsAvatar(
-                  size: 44,
-                  child: Icon(Icons.play_arrow_rounded, size: 26, color: tk.primaryInk)),
+                  size: 36,
+                  child: Icon(Icons.play_arrow_rounded, size: 22, color: tk.primaryInk)),
               const SizedBox(width: Gap.md),
               Expanded(
                 child: Text(t.adGateTitle,
                     style: tx.titleLarge?.copyWith(color: tk.text, fontWeight: FontWeight.w700)),
               ),
             ]),
-            const SizedBox(height: Gap.md),
-            Text(t.adGateBody(what), style: tx.bodyLarge?.copyWith(color: tk.text)),
-            const SizedBox(height: Gap.md),
+            const SizedBox(height: Gap.sm),
+            Text(t.adGateBody(what), style: tx.bodyMedium?.copyWith(color: tk.text)),
+            const SizedBox(height: Gap.sm),
             Container(
-              padding: const EdgeInsets.all(Gap.md),
+              padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
               decoration: BoxDecoration(
                 color: tk.successBg,
                 borderRadius: BorderRadius.circular(DsRadius.card),
@@ -213,7 +214,7 @@ class _GateSheet extends StatelessWidget {
                 ),
               ]),
             ),
-            const SizedBox(height: Gap.lg),
+            const SizedBox(height: Gap.md),
             FilledButton.icon(
               key: const ValueKey('ad-gate-watch'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
@@ -221,7 +222,7 @@ class _GateSheet extends StatelessWidget {
               icon: const Icon(Icons.play_circle_outline_rounded),
               label: Text(t.adGateWatch),
             ),
-            const SizedBox(height: Gap.sm),
+            const SizedBox(height: Gap.xs),
             TextButton(
               key: const ValueKey('ad-gate-cancel'),
               style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),

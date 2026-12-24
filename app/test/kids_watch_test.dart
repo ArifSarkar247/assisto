@@ -108,8 +108,6 @@ void main() {
     final api = _Fake();
     await t.pumpWidget(_app(const KidsWatchScreen(), api));
     await t.pumpAndSettle();
-    expect(find.text(l.kwNoListening), findsOneWidget);
-    expect(find.text(l.kwHonestPhone), findsOneWidget);
     expect(find.text('Rina'), findsWidgets);
     expect(find.text(l.kwModeSafety), findsOneWidget);
     expect(find.text(l.kwModeFull), findsOneWidget);
@@ -123,6 +121,12 @@ void main() {
     await t.pumpAndSettle();
     expect(api.posts.last.$2['kind'], 'find_watch');
     expect(_listenFree(api), isTrue);
+    // design-1-batch-e: the honest card sits under the children's cards
+    // (always on the page) — scroll to it, then the same checks
+    await t.scrollUntilVisible(find.text(l.kwNoListening), 300,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.text(l.kwNoListening), findsOneWidget);
+    expect(find.text(l.kwHonestPhone), findsOneWidget);
   });
 
   testWidgets('empty: benefit + add watch validates the code, then SMS steps (no listen)',
