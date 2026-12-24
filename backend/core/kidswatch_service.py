@@ -108,6 +108,14 @@ def charge_month(w, now=None):
 # --------------------------------------------------------------- audience
 
 def _peer_ok(owner, user_id):
+    # speed359: once per pair per read-only request (core.req_memo; outside a
+    # scope this is the plain check, as before)
+    from .req_memo import memo
+    return memo(("kw.peer_ok", getattr(owner, "pk", owner), user_id),
+                lambda: _peer_ok_raw(owner, user_id))
+
+
+def _peer_ok_raw(owner, user_id):
     from .models import CircleMember
     if CircleMember.objects.filter(user=owner, peer_user_id=user_id,
                                    state="accepted", blocked=False).exists():
@@ -137,8 +145,11 @@ def guardians(owner, ids):
     """[owner] + still-valid guardians (re-checked on every delivery: someone
     who left the Circle stops getting the child's location at once)."""
     from .models import User
+    from .req_memo import memo
     valid = clean_guardians(owner, ids)
-    return [owner] + list(User.objects.filter(pk__in=valid))
+    # speed359: the same guardian list read once per read-only request
+    return [owner] + memo(("kw.users", tuple(valid)),
+                          lambda: list(User.objects.filter(pk__in=valid)))
 
 
 def can_view_watch(user, w):

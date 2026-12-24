@@ -37,3 +37,11 @@ def memo(key, fn):
     if key not in m:
         m[key] = fn()
     return copy.deepcopy(m[key])
+
+
+def prime(key, value):
+    """speed359: pre-fill one answer (read for many keys in ONE query by the
+    caller) — only inside a scope, and never over an answer already there."""
+    m = _MEMO.get()
+    if m is not None and key not in m:
+        m[key] = value

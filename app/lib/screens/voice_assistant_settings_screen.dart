@@ -81,6 +81,12 @@ class _VoiceAssistantSettingsScreenState
   }
 
   Future<void> _load() async {
+    // speed359: the server config (GET /voice/config) is fetched WHILE the
+    // phone's own answers come in (they used to wait for each other); same
+    // values, same fallbacks (fetchConfig never throws: cached copy). The
+    // gallery / test mode (debugStatic) still makes no request.
+    final cfgF =
+        widget.debugStatic ? null : VaWake.fetchConfig(context.read<AppState>().api);
     final tts = await Settings.getBool(VaWake.ttsKey, true);
     final cont = await Settings.getBool(VaWake.continueKey, false);
     final music = await Settings.getString(VaExecutor.musicPrefKey) ?? 'auto';
@@ -106,10 +112,9 @@ class _VoiceAssistantSettingsScreenState
     }
     final native = await VaNative.available();
     final isDef = native ? await VaNative.isDefaultAssistant() : null;
-    if (!mounted) return;
-    final cfg = await VaWake.fetchConfig(context.read<AppState>().api);
     final st = native ? await VaWake.status() : WakeStatus.unknown;
     final installed = native ? await VaNative.musicApps() : const <String>[];
+    final cfg = await cfgF!;
     if (!mounted) return;
     setState(() {
       _tts = tts;

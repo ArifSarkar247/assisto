@@ -28,14 +28,20 @@ class ChatOpener {
   /// can't be resolved). [bubble] = inside the floating bubble window.
   static Future<Widget> buildScreen(ApiClient api, String kind, int id,
       {bool quickReply = false, bool bubble = false}) async {
+    // speed359: the chat's server row is requested WHILE the on-device
+    // identity is read (one secure-storage read, unchanged) — they used to
+    // run one after the other. Same checks, same order of failures: no
+    // identity still fails first; a failed request is only seen when awaited.
+    final row = api.getJson(kind == 'group' ? '/circle/groups/$id' : '/circle/members');
+    unawaited(row.then((_) {}, onError: (Object _) {}));
     final identity = await loadStoredIdentity()
         .timeout(const Duration(seconds: 6), onTimeout: () => null);
     if (identity == null) throw StateError('no identity');
     if (kind == 'group') {
-      final g = await api.getJson('/circle/groups/$id');
+      final g = await row;
       return CircleGroupChatScreen(group: g, identity: identity, bubble: bubble);
     }
-    final r = await api.getJson('/circle/members');
+    final r = await row;
     final list = ((r['results'] ?? r['members'] ?? const []) as List)
         .whereType<Map>()
         .map((m) => m.cast<String, dynamic>());

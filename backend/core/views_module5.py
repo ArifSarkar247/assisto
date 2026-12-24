@@ -611,21 +611,28 @@ class CircleMembersView(APIView):
     def get(self, request):
         # BUG 3 FIX: a person is in "Your circle" ONLY once accepted. Pending
         # (incoming OR outgoing) must NOT appear here.
-        rows = CircleMember.objects.filter(user=request.user, state="accepted")
+        # speed359: the peer accounts come with the edges (one JOIN), and
+        # every peer's public key + 1:1 decor row is read in ONE query each
+        # (were 3 queries per person). Same rows, same order, same bytes.
+        rows = list(CircleMember.objects.filter(user=request.user, state="accepted")
+                    .select_related("peer_user"))
         org = _organise_map(request.user)
-        from . import circle_family
+        from . import chat_decor, circle_family, e2_keys, req_memo
         gctx = circle_family.link_context(request.user)
         out = []
         from .models import MsgChatPref
         favs = set(MsgChatPref.objects.filter(
             user=request.user, chat_kind="member", favourite=True
         ).values_list("chat_id", flat=True))
-        for m in rows:
-            d = _member_dict(m, gctx)
-            d.update(org.get(str(m.id), {
-                "pinned": False, "pin_at": None, "archived": False, "muted": False}))
-            d["favourite"] = str(m.id) in favs
-            out.append(d)
+        peer_ids = [m.peer_user_id for m in rows if m.peer_user_id]
+        with req_memo.scope(), e2_keys.key_memo(peer_ids):
+            chat_decor.prime_member_rows(request.user.pk, peer_ids)
+            for m in rows:
+                d = _member_dict(m, gctx)
+                d.update(org.get(str(m.id), {
+                    "pinned": False, "pin_at": None, "archived": False, "muted": False}))
+                d["favourite"] = str(m.id) in favs
+                out.append(d)
         return Response({"results": out})
 
 
