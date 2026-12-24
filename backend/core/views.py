@@ -1416,6 +1416,15 @@ class MoneySummaryView(APIView):
 
 # ---------- briefing / proactive alerts (feature 4, 5 — non-AI works now) ----------
 
+def _fa_payload(fa):
+    """rel-05 (row 5): a FamilyAlert's payload as a dict. The column is a
+    free JSONField; an odd stored value (a list / string from an old writer
+    or a hand edit) must never turn the home badges, the alerts poll or the
+    notification feed into a 500."""
+    p = getattr(fa, "payload", None)
+    return p if isinstance(p, dict) else {}
+
+
 def _build_alerts(user, lang="bn"):
     from datetime import timedelta
     from django.db.models import Sum
@@ -1426,19 +1435,19 @@ def _build_alerts(user, lang="bn"):
     for fa in user.family_alerts.filter(dismissed=False)[:10]:
         # owner 24 Oct: legacy anti-theft rows about the user's OWN phone never
         # reach his own urgent card / briefing
-        if fa.kind == "antitheft" and (fa.payload or {}).get("owner_id") == user.id:
+        if fa.kind == "antitheft" and _fa_payload(fa).get("owner_id") == user.id:
             continue
         # owner 27 Oct (C): owner-only alerts never reach a normal account;
         # journey100b (owner 2 Nov): and never sit among FAMILY alerts even for
         # the owner — they live in the notification centre's Admin tab
         from . import push as _push
         if (fa.kind in _push.OWNER_ALERT_FA_KINDS or
-                (fa.payload or {}).get("source") in _push.OWNER_ALERT_SOURCES):
+                _fa_payload(fa).get("source") in _push.OWNER_ALERT_SOURCES):
             continue
         row = {"type": fa.kind, "text": fa.body or fa.title,
                "title": fa.title, "severity": fa.severity or "high"}
         if fa.kind == "antitheft":  # own-device: app urgent-card guard
-            row["owner_id"] = (fa.payload or {}).get("owner_id")
+            row["owner_id"] = _fa_payload(fa).get("owner_id")
         alerts.append(row)
     # at-heartbeat: anti-theft alerts are ONE NotifEvent per person now (no
     # FamilyAlert twin); the foreground poll still surfaces the unseen ones.
@@ -3696,7 +3705,10 @@ def _notif_settings(user):
     """The user's per-type enabled map (empty = all on)."""
     from .models import NotifSettings
     ns = NotifSettings.objects.filter(user=user).first()
-    return (ns.enabled if ns else {}) or {}
+    en = (ns.enabled if ns else {}) or {}
+    # rel-05 (row 5): an odd stored value (not a {type: bool} map) = all on,
+    # never a 500 on the home badges / feed
+    return en if isinstance(en, dict) else {}
 
 
 def _collect_events(user, lang="bn"):
@@ -3730,10 +3742,10 @@ def _collect_events(user, lang="bn"):
     # reuse existing family alerts (missed medicine / safe-journey / scam relays)
     for fa in user.family_alerts.filter(dismissed=False)[:50]:
         fa_owner_only = (fa.kind in _push.OWNER_ALERT_FA_KINDS or
-                         (fa.payload or {}).get("source") in _push.OWNER_ALERT_SOURCES)
+                         _fa_payload(fa).get("source") in _push.OWNER_ALERT_SOURCES)
         if not owner_admin and fa_owner_only:
             continue
-        if fa.kind == "antitheft" and (fa.payload or {}).get("owner_id") == user.id:
+        if fa.kind == "antitheft" and _fa_payload(fa).get("owner_id") == user.id:
             continue
         etype = _nc.TYPE_FAMILY_ALERT
         k = (fa.kind or "")
