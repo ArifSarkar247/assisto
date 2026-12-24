@@ -107,6 +107,7 @@ class SyncedRepo extends ChangeNotifier {
   Future<void> remove(Map<String, dynamic> item) async {
     _resolve(item);
     if (item['serverId'] == null) {
+      _refusedCreate.remove('${item['localId']}');
       await db.recHardDelete(entity, item['localId'] as String);
     } else {
       item['pendingOp'] = 'delete';
@@ -120,6 +121,16 @@ class SyncedRepo extends ChangeNotifier {
   /// (an abuse cap, a bad request). Null when the last sync had none. The
   /// screens show it honestly instead of the item silently never syncing.
   String? refusal;
+
+  /// callnote-refusal: localId of a create the server REFUSED in the last
+  /// sync -> the server's words. A caller that just made the item (the
+  /// after-call note's Confirm) asks [createRefusal] so it never says
+  /// "Saved" for something the server turned down.
+  final Map<String, String> _refusedCreate = {};
+
+  /// The server's words when it refused THIS item's create (null: it was
+  /// saved, or is still waiting for the internet).
+  String? createRefusal(Map<String, dynamic> item) => _refusedCreate['${item['localId']}'];
 
   /// A refusal that will not fix itself by retrying right away (4xx other
   /// than auth / timeout). Network errors and 5xx keep aborting the sync.
@@ -223,6 +234,7 @@ class SyncedRepo extends ChangeNotifier {
             m['serverId'] = j['id'];
             m['pendingOp'] = 'none';
             if (j['id'] != null) _createdServerId['${m['localId']}'] = j['id'] as Object;
+            _refusedCreate.remove('${m['localId']}');
             await db.recUpsert(entity, _toRow(m));
           } else if (op == 'update' && m['serverId'] != null) {
             try {
@@ -254,6 +266,7 @@ class SyncedRepo extends ChangeNotifier {
             await db.recHardDelete(entity, m['localId'] as String); // already gone
           } else {
             refused = (e as ApiException).message;
+            if (op == 'create') _refusedCreate['${m['localId']}'] = refused;
           }
         }
       }
