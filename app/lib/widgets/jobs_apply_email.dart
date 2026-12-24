@@ -266,7 +266,7 @@ class _JobsApplyPageState extends State<JobsApplyPage> {
       setState(() => _opening = true);
       try {
         await _preparing?.timeout(const Duration(seconds: 20));
-      } catch (_) {}
+      } catch (_) {} // best-effort: a slow CV only means the email goes without it (the card says so)
       if (!mounted) return;
       setState(() => _opening = false);
     }
@@ -299,7 +299,7 @@ class _JobsApplyPageState extends State<JobsApplyPage> {
         subject: _subject.text,
         text: _body.text,
       );
-    } catch (_) {}
+    } catch (_) {} // best-effort: the system share sheet reports its own failure
   }
 
   Future<void> _makeCv() async {
@@ -342,27 +342,37 @@ class _JobsApplyPageState extends State<JobsApplyPage> {
           Text(head, style: AType.bodyLarge.copyWith(color: tk.muted)),
           const SizedBox(height: Gap.lg),
           _label(t.mk07ApplyTo),
-          TextField(
-            key: const ValueKey('jh-apply-to'),
-            controller: _to,
-            keyboardType: TextInputType.emailAddress,
-            onChanged: (_) {
-              if (_badTo) setState(() => _badTo = false);
-            },
-            decoration: InputDecoration(
-              hintText: t.jh27ApplyTo,
-              errorText: _badTo ? t.jh27ApplyBadEmail : null,
-              prefixIcon: const Icon(Icons.alternate_email_rounded),
+          MergeSemantics(
+            child: Semantics(
+              label: t.mk07ApplyTo,
+              child: TextField(
+                key: const ValueKey('jh-apply-to'),
+                controller: _to,
+                keyboardType: TextInputType.emailAddress,
+                onChanged: (_) {
+                  if (_badTo) setState(() => _badTo = false);
+                },
+                decoration: InputDecoration(
+                  hintText: t.jh27ApplyTo,
+                  errorText: _badTo ? t.jh27ApplyBadEmail : null,
+                  prefixIcon: const Icon(Icons.alternate_email_rounded),
+                ),
+              ),
             ),
           ),
           const SizedBox(height: Gap.md),
           _label(t.mk07ApplySubject),
-          TextField(
-            key: const ValueKey('jh-apply-subject'),
-            controller: _subject,
-            minLines: 1,
-            maxLines: 3,
-            decoration: const InputDecoration(prefixIcon: Icon(Icons.subject_rounded)),
+          MergeSemantics(
+            child: Semantics(
+              label: t.mk07ApplySubject,
+              child: TextField(
+                key: const ValueKey('jh-apply-subject'),
+                controller: _subject,
+                minLines: 1,
+                maxLines: 3,
+                decoration: const InputDecoration(prefixIcon: Icon(Icons.subject_rounded)),
+              ),
+            ),
           ),
           const SizedBox(height: Gap.lg),
           DsSurface(
@@ -394,19 +404,24 @@ class _JobsApplyPageState extends State<JobsApplyPage> {
                       ),
                   ],
                 ),
-                TextField(
-                  key: const ValueKey('jh-apply-body'),
-                  controller: _body,
-                  minLines: 4,
-                  maxLines: 12,
-                  style: AType.bodyLarge.copyWith(color: tk.text),
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    filled: false,
-                    isDense: true,
-                    contentPadding: EdgeInsets.only(top: Gap.sm),
+                MergeSemantics(
+                  child: Semantics(
+                    label: t.mk07ApplyLetter,
+                    child: TextField(
+                      key: const ValueKey('jh-apply-body'),
+                      controller: _body,
+                      minLines: 4,
+                      maxLines: 12,
+                      style: AType.bodyLarge.copyWith(color: tk.text),
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        isDense: true,
+                        contentPadding: EdgeInsets.only(top: Gap.sm),
+                      ),
+                    ),
                   ),
                 ),
               ],

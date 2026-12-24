@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../api.dart' show ApiException;
 import '../../ds/ds.dart';
+import '../../theme.dart' show Brand;
 import '../../l10n/app_localizations.dart';
 import '../../services/error_kind.dart' show honestFailText;
 import '../../state.dart';
@@ -307,10 +308,15 @@ class _JobAlertsScreenState extends State<JobAlertsScreen> {
               ),
             ),
             const SizedBox(width: Gap.sm),
-            Switch(
-              key: ValueKey('mk07-switch-$id'),
-              value: on,
-              onChanged: _busy.contains(id) ? null : (v) => _toggle(s, v),
+            MergeSemantics(
+              child: Semantics(
+                label: _title(s),
+                child: Switch(
+                  key: ValueKey('mk07-switch-$id'),
+                  value: on,
+                  onChanged: _busy.contains(id) ? null : (v) => _toggle(s, v),
+                ),
+              ),
             ),
           ],
         ),
@@ -344,7 +350,12 @@ class _JobAlertsScreenState extends State<JobAlertsScreen> {
             ),
           ),
           const SizedBox(width: Gap.sm),
-          Switch(key: key, value: value, onChanged: onChanged),
+          MergeSemantics(
+            child: Semantics(
+              label: title,
+              child: Switch(key: key, value: value, onChanged: onChanged),
+            ),
+          ),
         ],
       ),
     );
@@ -378,14 +389,7 @@ class _Preview extends StatelessWidget {
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(DsRadius.small),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF22D3EE), Color(0xFF2563EB), Color(0xFF14B8A6)],
-              ),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(DsRadius.small), gradient: Brand.gradient),
             child: const Icon(Icons.work_rounded, color: Colors.white, size: 24),
           ),
           const SizedBox(width: Gap.md),
