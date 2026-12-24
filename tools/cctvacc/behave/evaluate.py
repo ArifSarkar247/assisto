@@ -53,8 +53,19 @@ BASE = 1_700_000_000.0
 def load(feats_dir: str) -> List[dict]:
     out = []
     for p in sorted(glob.glob(os.path.join(feats_dir, "**", "*.json.gz"), recursive=True)):
+        if p.endswith(".x3d.json.gz"):
+            continue
         with gzip.open(p, "rt", encoding="utf-8") as f:
             out.append(json.load(f))
+    return out
+
+
+def load_x3d(feats_dir: str) -> Dict[str, dict]:
+    out = {}
+    for p in sorted(glob.glob(os.path.join(feats_dir, "**", "*.x3d.json.gz"), recursive=True)):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        out[d["id"]] = d
     return out
 
 
