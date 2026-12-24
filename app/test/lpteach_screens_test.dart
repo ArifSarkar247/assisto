@@ -166,6 +166,19 @@ void main() {
     expect(find.text('8 more cards for today\'s goal'), findsOneWidget);
     expect(find.text('4-day streak'), findsOneWidget);
     expect(find.text('Best: 9 days'), findsOneWidget);
+    // owner (inbox 016): the chosen goal looks SELECTED (filled), never disabled grey
+    final chosen = t.widget<ChoiceChip>(find.byKey(const ValueKey('lt-goal-20')));
+    expect(chosen.selected, isTrue);
+    expect(chosen.onSelected, isNotNull, reason: 'a null onSelected paints the chip disabled');
+    for (final g in [10, 30, 50]) {
+      final c = t.widget<ChoiceChip>(find.byKey(ValueKey('lt-goal-$g')));
+      expect(c.selected, isFalse);
+      expect(c.onSelected, isNotNull);
+    }
+    final posts = lpTeachPosts.length;
+    await t.tap(find.byKey(const ValueKey('lt-goal-20'))); // the chosen one: no change, no post
+    await t.pumpAndSettle();
+    expect(lpTeachPosts.length, posts);
     await t.scrollUntilVisible(
       find.byKey(const ValueKey('lt-goal-30')),
       200,
