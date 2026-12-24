@@ -72,6 +72,11 @@ BACKEND_FILES = [
     "core/ai_prompt.py", "core/email_templates.py", "core/push.py",
     "core/budget_push.py", "core/agentcore/approval_push.py",
     "core/logic/ad_control.py", "core/feature_flags.py", "web/owner/i18n.py",
+    # h3-rel row 15: CRM + CRM automation texts the seller reads
+    "crm/i18n.py", "crm/errors.py", "crm/forecast.py", "crm/reports.py",
+    "crm/webviews.py", "crm/views.py", "crm/views_crm100.py", "crm/send_paths.py",
+    "core/bizai_crm.py", "core/views_bizai.py", "core/retention_service.py",
+    "core/logic/retention.py",
 ]
 BN_LITERAL = re.compile(r"\"([^\"\n]*[" + B + r"][^\"\n]*)\"|'([^'\n]*[" + B + r"][^'\n]*)'")
 
