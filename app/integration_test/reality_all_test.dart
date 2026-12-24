@@ -19,6 +19,11 @@ import 'flows/cctv_alert_flow.dart'; // flag-cctv-e2e
 import 'flows/phonecam_fgs_flow.dart'; // guardbox-play
 import 'flows/bizq_flow.dart'; // qbiz
 import 'flows/biz_assist_proof_flow.dart'; // bizasst (P2 #8)
+import 'flows/crm_auto_proof_flow.dart'; // rows-15-17 (row 15)
+import 'flows/ps_secretary_proof_flow.dart'; // rows-15-17 (row 17)
+import 'flows/rel33_proof_flow.dart'; // rel-33-36-39 (row 33)
+import 'flows/rel36_proof_flow.dart'; // rel-33-36-39 (row 36)
+import 'flows/rel39_vault_proof_flow.dart'; // rel-33-36-39 (row 39)
 import 'flows/crm100_flow.dart'; // crm100
 import 'flows/circle_chat_flow.dart'; // circle-chat
 import 'flows/circle_real_call_flow.dart';
@@ -83,6 +88,9 @@ import 'flows/wake_ads_proof_flow.dart'; // e2e-19-54 (rows 19, 54)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
 import 'flows/linkchan_two_emu_flow.dart'; // linkchan (rows 50, 48 on two emulators)
+import 'flows/rows_18_59_proof_flow.dart'; // rows-18-59 (row 18 callmoney, row 59 kid audio)
+import 'flows/rel_40_46_55_proof_flow.dart'; // rel-40-46-55 (rows 40, 46, 55 reliability)
+import 'flows/priv_rows_proof_flow.dart'; // priv-16-21-26-30 (rows 16/21/26 privacy, 26/30 reliability)
 import 'support/harness.dart';
 
 void main() {
@@ -232,6 +240,20 @@ void main() {
   // bizasst (P2 #8): business assistant — AI sales replies, COD, booking bot
   // (rows 14/15/25/26) -> opt-in (e2e.yml start+bizasst)
   if (only.split(',').contains('bizasst')) registerBizAssistProofFlows();
+  // rows-15-17: CRM + CRM automation (row 15) + Personal secretary (row 17)
+  // -> opt-in (e2e.yml start+crmsec)
+  if (only.split(',').contains('crmsec')) {
+    registerCrmAutoProofFlows();
+    registerPsSecretaryProofFlows();
+  }
+  // rel-33-36-39: reliability of rows 33 (Budget & Remittance / Probashi),
+  // 36 (tasks / estimator / planner), 39 (Document vault) -> opt-in
+  // (e2e.yml start+relrows, seed_rel_rows)
+  if (only.split(',').contains('relrows')) {
+    registerRel33ProofFlows();
+    registerRel36ProofFlows();
+    registerRel39VaultProofFlows();
+  }
   // e2e-47-32: learning certificate (row 32) -> opt-in (e2e.yml start+learncert)
   if (only.split(',').contains('learncert')) registerLearnCertProofFlows();
   // e2e-51-38: Owner Admin all pages (row 51) + home Today feed (row 38) -> opt-in
@@ -242,6 +264,20 @@ void main() {
   // e2e-19-54: Hey Assisto wake word (row 19) + ads/consent (row 54) -> opt-in
   // (e2e.yml start+wakeads)
   if (only.split(',').contains('wakeads')) registerWakeAdsProofFlows();
+  // rows-18-59: money from notifications + after-call note on the REAL listener
+  // (modem SMS, SIM call, shade taps; google_apis for the SMS app) and the
+  // child's emergency audio on the child's phone -> opt-in (e2e.yml
+  // start+callmoney / start+kidaudio, seed_rows_18_59)
+  if (only.split(',').contains('callmoney')) registerCallMoneyProofFlows();
+  if (only.split(',').contains('kidaudio')) registerKidAudioProofFlows();
+  // rel-40-46-55: reliability of the Service guide + Student corner (row 40),
+  // Blood donor (row 46) and app start (row 55) -> opt-in (e2e.yml
+  // start+bloodguide, seed_rel_40_46_55)
+  if (only.split(',').contains('bloodguide')) registerRel404655Flows();
+  // priv-16-21-26-30: privacy of Agent Core (16), Care Call (21), booking
+  // bot (26) + reliability of booking (26) and the language companion (30)
+  // -> opt-in (e2e.yml start+privrows, seed_priv_rows)
+  if (only.split(',').contains('privrows')) registerPrivRowsFlows();
   if (only.split(',').contains('vehicle')) registerVehicleGt06Flows(); // vehicle-e2e2: Concox GT06N binary
   // offline1st: the offline proof (real airplane mode) — nightly with the
   // e2e proof flows, or alone with REALITY_ONLY=offline (e2e.yml input)

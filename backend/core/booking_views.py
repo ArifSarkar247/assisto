@@ -38,6 +38,19 @@ from .i18n import req_lang, pick, is_play_flavour
 from . import booking_service as S
 from .logic import booking as L
 
+
+def _read_once(fn):
+    """speed-23-29: a READ-ONLY GET reads the pricing row once (booking knobs
+    and the plan check each read it; billing.config_scope, as payfast)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrap(*a, **kw):
+        from . import billing
+        with billing.config_scope():
+            return fn(*a, **kw)
+    return wrap
+
 FLAG = S.FLAG
 
 _ERR = {
@@ -106,10 +119,23 @@ class _Gated(APIView):
 def _biz(request):
     """(business, is_owner) or (None, None)."""
     from .business_views import resolve_business, is_owner
-    prof, role = resolve_business(request)
+    try:
+        prof, role = resolve_business(request)
+    except (TypeError, ValueError):     # priv-26: ?business=abc was an HTTP 500
+        return None, None
     if prof is None:
         return None, None
     return prof, is_owner(role)
+
+
+def _id(v):
+    """priv-26: an id from a query / body as a positive int, else 0 — a
+    non-numeric id ("abc") made the ORM raise -> HTTP 500."""
+    try:
+        n = int(str(v).strip())
+    except (TypeError, ValueError):
+        return 0
+    return n if n > 0 else 0
 
 
 def _parse_day(s, now):
@@ -160,31 +186,35 @@ def _sms_available():
 
 # =================================================================== business
 class BizPageView(_Gated):
+    @_read_once
     def get(self, request):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         page = S.page_for(biz)
+        page.business = biz         # speed-23-29: the same row, already read
         d = _page_dict(page, lang)
         d["is_owner"] = bool(owner)
         now = timezone.now()
+        from django.db.models import Count, Q
         from .models import Booking
         day0 = datetime.combine(L.local(now).date(), datetime.min.time(), tzinfo=L.TZ)
         from datetime import timedelta
-        d["counts"] = {
-            "today": Booking.objects.filter(business=biz, start__gte=day0,
-                                            start__lt=day0 + timedelta(days=1)).exclude(status="cancelled").count(),
-            "pending": Booking.objects.filter(business=biz, status="requested", start__gt=now).count(),
-            "upcoming": Booking.objects.filter(business=biz, status__in=L.ACTIVE, start__gt=now).count(),
-        }
+        # speed-23-29: the three counters in ONE query (were three)
+        c = Booking.objects.filter(business=biz).aggregate(
+            today=Count("id", filter=Q(start__gte=day0, start__lt=day0 + timedelta(days=1))
+                        & ~Q(status="cancelled")),
+            pending=Count("id", filter=Q(status="requested", start__gt=now)),
+            upcoming=Count("id", filter=Q(status__in=L.ACTIVE, start__gt=now)))
+        d["counts"] = {"today": c["today"], "pending": c["pending"], "upcoming": c["upcoming"]}
         return Response(d)
 
     def put(self, request):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         if not owner:
             return err(lang, "owner_only", 403)
         page = S.page_for(biz)
@@ -252,7 +282,7 @@ class BizServicesView(_Gated):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         if not owner:
             return err(lang, "owner_only", 403)
         s = None
@@ -287,7 +317,7 @@ class BizServicesView(_Gated):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         if not owner:
             return err(lang, "owner_only", 403)
         s = BookingService.objects.filter(business=biz, pk=pk).first()
@@ -307,7 +337,7 @@ class BizStaffView(_Gated):
         lang = req_lang(request)
         biz, owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         if not owner:
             return err(lang, "owner_only", 403)
         name = str((request.data or {}).get("name") or "").strip()[:80]
@@ -322,7 +352,9 @@ class BizStaffView(_Gated):
         from .models import BookingStaff
         lang = req_lang(request)
         biz, owner = _biz(request)
-        if biz is None or not owner:
+        if biz is None:
+            return err(lang, "not_found", 404)  # priv-26
+        if not owner:
             return err(lang, "owner_only", 403)
         s = BookingStaff.objects.filter(business=biz, pk=pk).first()
         if s is None:
@@ -339,7 +371,9 @@ class BizStaffView(_Gated):
         from .models import BookingStaff
         lang = req_lang(request)
         biz, owner = _biz(request)
-        if biz is None or not owner:
+        if biz is None:
+            return err(lang, "not_found", 404)  # priv-26
+        if not owner:
             return err(lang, "owner_only", 403)
         s = BookingStaff.objects.filter(business=biz, pk=pk).first()
         if s is None:
@@ -353,16 +387,17 @@ class BizStaffView(_Gated):
 
 
 class BizBookingsView(_Gated):
+    @_read_once
     def get(self, request):
         from datetime import timedelta
         from .models import Booking
         lang = req_lang(request)
         biz, _owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         now = timezone.now()
         scope = request.query_params.get("scope", "today")
-        qs = Booking.objects.filter(business=biz).select_related("staff", "business")
+        qs = Booking.objects.filter(business=biz).select_related("staff", "business", "thread")
         if scope in ("today", "day"):
             day = _parse_day(request.query_params.get("day"), now) if scope == "day" else L.local(now).date()
             a = datetime.combine(day, datetime.min.time(), tzinfo=L.TZ)
@@ -373,7 +408,9 @@ class BizBookingsView(_Gated):
             qs = qs.filter(start__gte=now, status="requested").order_by("start")
         else:
             qs = qs.filter(start__lt=now).order_by("-start")
-        rows = [S.booking_dict(b, lang, True, now) for b in qs[:200]]
+        rows = list(qs[:200])
+        ctx = S.ListCtx(rows, True)     # speed-23-29: page/contacts/opt-outs once
+        rows = [S.booking_dict(b, lang, True, now, ctx=ctx) for b in rows]
         return Response({"scope": scope, "bookings": rows})
 
     def post(self, request):
@@ -383,10 +420,10 @@ class BizBookingsView(_Gated):
         lang = req_lang(request)
         biz, _owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         page = S.page_for(biz)
         d = request.data or {}
-        svc = BookingService.objects.filter(business=biz, pk=d.get("service") or 0).first()
+        svc = BookingService.objects.filter(business=biz, pk=_id(d.get("service"))).first()
         start = _parse_start(d.get("start"))
         if svc is None or start is None:
             return err(lang, "bad_input", 400)
@@ -395,7 +432,7 @@ class BizBookingsView(_Gated):
             return err(lang, "bad_phone", 400)
         try:
             b, _raw = S.create(page, svc, start, name=str(d.get("name") or "")[:80], phone=phone,
-                               staff_id=d.get("staff") or None, channel="manual", actor="business",
+                               staff_id=_id(d.get("staff")) or None, channel="manual", actor="business",
                                note=str(d.get("note") or ""))
         except S.BookingError as e:
             return err(lang, e.code, e.status)
@@ -403,6 +440,7 @@ class BizBookingsView(_Gated):
 
 
 class BizBookingView(_Gated):
+    @_read_once
     def get(self, request, pk):
         from .models import Booking
         lang = req_lang(request)
@@ -429,7 +467,7 @@ class BizBookingActionView(_Gated):
                 start = _parse_start(request.data.get("start"))
                 if start is None:
                     return err(lang, "bad_input", 400)
-                S.reschedule(b, start, "business", staff_id=request.data.get("staff") or None)
+                S.reschedule(b, start, "business", staff_id=_id(request.data.get("staff")) or None)
             elif action in ("confirmed", "done", "no_show", "cancelled"):
                 S.transition(b, action, "business")
             else:
@@ -441,32 +479,34 @@ class BizBookingActionView(_Gated):
 
 
 class BizSlotsView(_Gated):
+    @_read_once
     def get(self, request):
         from .models import Booking, BookingService
         lang = req_lang(request)
         biz, _owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         page = S.page_for(biz)
-        svc = BookingService.objects.filter(business=biz, pk=request.query_params.get("service") or 0).first()
+        svc = BookingService.objects.filter(business=biz, pk=_id(request.query_params.get("service"))).first()
         if svc is None:
             return err(lang, "bad_service", 404)
         now = timezone.now()
         ex = None
         if request.query_params.get("exclude"):
-            ex = Booking.objects.filter(business=biz, pk=request.query_params.get("exclude")).first()
+            ex = Booking.objects.filter(business=biz, pk=_id(request.query_params.get("exclude"))).first()
         day = _parse_day(request.query_params.get("day"), now)
         rows = S.slots(page, svc, day, now=now, exclude=ex)
         return Response({"day": day.isoformat(), "slots": [S.slot_dict(s, lang) for s in rows]})
 
 
 class BizBlocksView(_Gated):
+    @_read_once
     def get(self, request):
         from .models import BookingContact
         lang = req_lang(request)
         biz, _owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         rows = BookingContact.objects.filter(business=biz, blocked=True).order_by("-updated_at")[:200]
         return Response({"blocked": [{"phone": c.phone} for c in rows]})
 
@@ -475,7 +515,7 @@ class BizBlocksView(_Gated):
         lang = req_lang(request)
         biz, _owner = _biz(request)
         if biz is None:
-            return err(lang, "forbidden_business", 403)
+            return err(lang, "not_found", 404)  # priv-26: not yours = not found
         phone = otp.normalize_bd_phone((request.data or {}).get("phone"))
         if not phone:
             return err(lang, "bad_phone", 400)
@@ -502,6 +542,7 @@ def _taking(page):
 class PublicPageView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         lang = req_lang(request)
         page, bad = _public_page(request, slug)
@@ -519,6 +560,7 @@ class PublicPageView(APIView):
 class PublicDaysView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         from .models import BookingService
         lang = req_lang(request)
@@ -526,7 +568,7 @@ class PublicDaysView(APIView):
         if bad:
             return bad
         svc = BookingService.objects.filter(business=page.business, active=True,
-                                            pk=request.query_params.get("service") or 0).first()
+                                            pk=_id(request.query_params.get("service"))).first()
         if svc is None:
             return err(lang, "bad_service", 404)
         if not _taking(page):
@@ -537,6 +579,7 @@ class PublicDaysView(APIView):
 class PublicSlotsView(APIView):
     permission_classes = [AllowAny]
 
+    @_read_once
     def get(self, request, slug):
         from .models import BookingService
         lang = req_lang(request)
@@ -544,7 +587,7 @@ class PublicSlotsView(APIView):
         if bad:
             return bad
         svc = BookingService.objects.filter(business=page.business, active=True,
-                                            pk=request.query_params.get("service") or 0).first()
+                                            pk=_id(request.query_params.get("service"))).first()
         if svc is None:
             return err(lang, "bad_service", 404)
         if not _taking(page):
@@ -590,14 +633,32 @@ def book_public(request, page, data, lang):
     if not _taking(page):
         raise S.BookingError("not_taking_bookings", 409)
     svc = BookingService.objects.filter(business=page.business, active=True,
-                                        pk=data.get("service") or 0).first()
+                                        pk=_id(data.get("service"))).first()
     start = _parse_start(data.get("start"))
     if svc is None or start is None:
         raise S.BookingError("bad_service", 400)
     name = str(data.get("name") or "").strip()[:80]
     user = request.user if getattr(request.user, "is_authenticated", False) else None
     if user is not None:
-        phone = otp.user_phone(user) or otp.normalize_bd_phone(data.get("phone")) or ""
+        phone = otp.user_phone(user) or ""
+        typed = otp.normalize_bd_phone(data.get("phone")) if data.get("phone") else ""
+        if not phone and typed:
+            # priv-26: an account with no phone of its own used to book with ANY
+            # typed number, unproven: booking SMS (confirmations, reminders)
+            # went to a stranger's phone and the booking appeared in THAT
+            # person's "My bookings". A typed number now needs its SMS code,
+            # exactly like a web guest; without one the booking is kept on the
+            # account only (no number, so no SMS to anybody).
+            code = str(data.get("code") or "").strip()
+            phone = ""
+            if code:
+                try:
+                    proof = otp.verify(typed, "booking", code)
+                except otp.OtpError:
+                    raise S.BookingError("bad_code", 400)
+                if not otp.consume_proof(proof, "booking", typed):
+                    raise S.BookingError("bad_code", 400)
+                phone = typed
         name = name or (user.name or "")[:80]
         channel = "app"
     else:
@@ -620,7 +681,7 @@ def book_public(request, page, data, lang):
             raise S.BookingError("bad_code", 400)
         channel = "web"
     return S.create(page, svc, start, name=name, phone=phone, user=user,
-                    staff_id=data.get("staff") or None, channel=channel,
+                    staff_id=_id(data.get("staff")) or None, channel=channel,
                     ip_hash=S.hash_ip(otp.client_ip(request)), actor="customer",
                     note=str(data.get("note") or "")[:300])
 
@@ -657,14 +718,16 @@ def _my_bookings(user):
 
 
 class MyBookingsView(_Gated):
+    @_read_once
     def get(self, request):
         lang = req_lang(request)
         now = timezone.now()
         rows = list(_my_bookings(request.user).order_by("-start")[:100])
         up = sorted([b for b in rows if b.start >= now and b.status in L.ACTIVE], key=lambda b: b.start)
         past = [b for b in rows if b not in up]
-        return Response({"upcoming": [S.booking_dict(b, lang, False, now) for b in up],
-                         "past": [S.booking_dict(b, lang, False, now) for b in past[:50]]})
+        ctx = S.ListCtx(up + past[:50], False)   # speed-23-29: pages once
+        return Response({"upcoming": [S.booking_dict(b, lang, False, now, ctx=ctx) for b in up],
+                         "past": [S.booking_dict(b, lang, False, now, ctx=ctx) for b in past[:50]]})
 
 
 class MyBookingActionView(_Gated):
@@ -692,6 +755,7 @@ class MyBookingActionView(_Gated):
 
 class MySlotsView(_Gated):
     """Free times to move one of MY bookings to (same service)."""
+    @_read_once
     def get(self, request, pk):
         lang = req_lang(request)
         b = _my_bookings(request.user).filter(pk=pk).first()

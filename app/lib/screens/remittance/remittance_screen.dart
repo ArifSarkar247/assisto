@@ -72,6 +72,10 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
   late final VoiceDictation _voice = VoiceDictation();
   List<Map<String, dynamic>>? _members;
 
+  /// rel-33: bills whose "Mark paid" is on its way (a double tap recorded
+  /// the expense twice).
+  final Set<int> _paying = {};
+
   @override
   void initState() {
     super.initState();
@@ -270,7 +274,8 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
   Future<void> _addSpend([String category = 'food']) async {
     final r = await showSpendSheet(context, category: category);
     if (r == null || !mounted) return;
-    final body = {...r, 'client_id': rmClientId(), 'date': rmIsoDay(widget.now ?? rmDhakaNow())};
+    // rel-33: spending added while a past month is open belongs to THAT month
+    final body = {...r, 'client_id': rmClientId(), 'date': rmSpendDay(_month, widget.now ?? rmDhakaNow())};
     await _run(() => _src.spend(body), ok: AppLocalizations.of(context).rmtSaved, queueBody: body, kind: 'spend');
   }
 
@@ -311,22 +316,28 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
   }
 
   Future<void> _billPaid(Map<String, dynamic> b) async {
+    final id = int.parse('${b['id']}');
+    if (!_paying.add(id)) return; // rel-33: already on its way
+    setState(() {});
     final body = {'id': b['id'], 'month': _month, 'client_id': rmClientId()};
-    await _run(
-      () => _src.billPaid(int.parse('${b['id']}'), _month, '${body['client_id']}'),
-      ok: AppLocalizations.of(context).rmtBillPaidDone,
-      queueBody: body,
-      kind: 'bill_paid',
-    );
+    try {
+      await _run(
+        () => _src.billPaid(id, _month, '${body['client_id']}'),
+        ok: AppLocalizations.of(context).rmtBillPaidDone,
+        queueBody: body,
+        kind: 'bill_paid',
+      );
+    } finally {
+      _paying.remove(id);
+      if (mounted) setState(() {});
+    }
   }
 
   Future<void> _billRemind(Map<String, dynamic> b) async {
     final t = AppLocalizations.of(context);
     final day = int.tryParse('${b['due_day'] ?? 1}') ?? 1;
-    final now = DateTime.now();
-    var first = DateTime(now.year, now.month, day, 10);
-    if (first.month != now.month) first = DateTime(now.year, now.month + 1, 0, 10); // short month
-    if (!first.isAfter(now)) first = DateTime(now.year, now.month + 1, day, 10);
+    // rel-33: Dhaka clock; the 31st in a short month is its last day
+    final first = rmBillFirstReminder(widget.now ?? rmDhakaNow(), day);
     await _run(() async {
       final lid = await _src.addMonthlyReminder(t.rmtBillReminderTitle('${b['name'] ?? ''}'), first);
       if (lid != null) await _src.updateBill(int.parse('${b['id']}'), {'reminder_local_id': lid});
@@ -373,6 +384,8 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
       await _queue.clear();
       _yearData = null;
     }, ok: t.rmtDeleteAllDone);
+    // rel-33: the Year tab open -> reload it (it waited forever on a skeleton)
+    if (mounted && _tabs.index == 2 && _yearData == null && !_yearLoading) _loadYear();
   }
 
   // ------------------------------------------------------------ build
@@ -524,6 +537,7 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
       child: Row(
         children: [
           IconButton(
+            key: const ValueKey('rmt_prev_month'),
             tooltip: t.rmtPrevMonth,
             icon: const Icon(Icons.chevron_left_rounded),
             onPressed: () => _shiftMonth(-1),
@@ -536,6 +550,7 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
             ),
           ),
           IconButton(
+            key: const ValueKey('rmt_next_month'),
             tooltip: t.rmtNextMonth,
             icon: const Icon(Icons.chevron_right_rounded),
             onPressed: atNow ? null : () => _shiftMonth(1),
@@ -688,6 +703,8 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
       if (cur != 'BDT') t.rmtForeignLine(rmNumText(context, e['amount']), cur, rmNumText(context, e['rate'])),
     ];
     return Padding(
+      // rel-33: E2E finds one entry by its server id / offline client id
+      key: ValueKey(pending ? 'rmt_pending_entry_${e['client_id']}' : 'rmt_entry_${e['id']}'),
       padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.xs),
       child: DsSurface(
         onTap: pending ? null : () => _openEntry(entry: e),
@@ -1008,7 +1025,9 @@ class _RemittanceScreenState extends State<RemittanceScreen> with SingleTickerPr
                       RmChip(t.rmtBillPaid, bg: tokens.successContainer, fg: tokens.onSuccessContainer)
                     else
                       DsButton.secondary(
+                        buttonKey: ValueKey('rmt_bill_paid_${b['id']}'),
                         onPressed: () => _billPaid(b),
+                        busy: _paying.contains(int.tryParse('${b['id']}')),
                         label: t.rmtBillMarkPaid,
                       ),
                     if ('${b['reminder_local_id'] ?? ''}'.isEmpty)

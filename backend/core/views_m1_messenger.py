@@ -90,10 +90,18 @@ def user_settings(user):
     return row
 
 
+def _settings_row(user):
+    """speed359: the user's Messenger settings row, read once per request
+    inside a req_memo scope (placing a call read it 3x); plain read outside."""
+    from .req_memo import memo
+    return memo(("m1.settings", getattr(user, "pk", user)),
+                lambda: MsgUserSettings.objects.filter(user=user).first())
+
+
 def notif_prefs(user):
     """Effective notification prefs (defaults merged). Never raises."""
     try:
-        row = MsgUserSettings.objects.filter(user=user).first()
+        row = _settings_row(user)
         stored = (row.notifications or {}) if row else {}
     except Exception:
         stored = {}
@@ -102,7 +110,7 @@ def notif_prefs(user):
 
 def call_prefs(user):
     try:
-        row = MsgUserSettings.objects.filter(user=user).first()
+        row = _settings_row(user)
         stored = (row.calls or {}) if row else {}
     except Exception:
         stored = {}

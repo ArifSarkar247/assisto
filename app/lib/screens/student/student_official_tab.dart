@@ -7,7 +7,7 @@
 // textbooks link to NCTB's free official site.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../widgets/safe_open.dart'; // rel-40
 
 import '../../l10n/app_localizations.dart';
 import '../../state.dart';
@@ -61,9 +61,8 @@ class _StudentOfficialTabState extends State<StudentOfficialTab>
 
   Future<void> _open(String url) async {
     if (url.isEmpty) return;
-    final uri = Uri.parse(url);
-    final ok = await canLaunchUrl(uri) &&
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+    // rel-40: never throws (bad link / no browser) -> the honest message
+    final ok = await openExternalSafely(url);
     if (!ok && mounted) {
       final tr = AppLocalizations.of(context);
       ScaffoldMessenger.of(context)

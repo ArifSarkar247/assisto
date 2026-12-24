@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:http/http.dart' as http;
 import 'config.dart';
 import 'feature_gates.dart' show kMedicalFeaturesAllowed;
@@ -234,12 +235,35 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> createItem(String path, Map<String, dynamic> body) async {
+    // rel-17-18: read before the first await (createItemOnce sets it just
+    // before calling here), so only THIS request carries the key
+    final idem = _idemNext;
+    _idemNext = null;
     final r = await _c.post(AppConfig.api(_withSlash(path)),
-        headers: _headers(), body: jsonEncode(body));
+        headers: {..._headers(), if (idem != null) 'Idempotency-Key': idem},
+        body: jsonEncode(body));
     if (r.statusCode >= 200 && r.statusCode < 300) {
       return jsonDecode(r.body) as Map<String, dynamic>;
     }
     _fail(r);
+  }
+
+  String? _idemNext;
+
+  /// rel-17-18: [createItem] with an Idempotency-Key. A create whose answer
+  /// was lost (a 2G timeout after the server saved it) is sent again with
+  /// the SAME [key] by the offline queue / a second tap, and the server then
+  /// returns the row it already made instead of saving a second one. Fakes
+  /// that override [createItem] keep working (the key rides on a field, not
+  /// on the signature).
+  Future<Map<String, dynamic>> createItemOnce(
+      String path, Map<String, dynamic> body, String key) {
+    _idemNext = key;
+    try {
+      return createItem(path, body);
+    } finally {
+      _idemNext = null; // a fake that never read it must not leak it on
+    }
   }
 
   Future<void> updateItem(String path, int id, Map<String, dynamic> body) async {
@@ -782,9 +806,19 @@ class ApiClient {
 
   // nearby (owner 3 Nov 18:50): Assisto's own emergency list. The phone
   // caches the area (offline) and sends its version token `v`.
+  // speed-53-61: a full area is ~300 KB of JSON in a big city; it is decoded
+  // on a background isolate so the list screen never freezes (same map).
   Future<Map<String, dynamic>> nearbyArea(double lat, double lon,
-          {String v = ''}) =>
-      getJson('/nearby/area?lat=$lat&lon=$lon&v=${Uri.encodeQueryComponent(v)}');
+      {String v = ''}) async {
+    final r = await _c.get(
+        AppConfig.api('/nearby/area?lat=$lat&lon=$lon&v=${Uri.encodeQueryComponent(v)}'),
+        headers: _headers());
+    if (r.statusCode == 200) {
+      final body = r.body;
+      return body.length > 64 * 1024 ? await compute(_decodeJsonMap, body) : _decodeJsonMap(body);
+    }
+    _fail(r);
+  }
 
   /// "Report wrong number" -> Owner Admin review queue.
   Future<Map<String, dynamic>> nearbyReport(int place,
@@ -1874,3 +1908,6 @@ class ApiClient {
     _fail(r);
   }
 }
+
+/// speed-53-61: top-level so it can run on a background isolate.
+Map<String, dynamic> _decodeJsonMap(String body) => jsonDecode(body) as Map<String, dynamic>;

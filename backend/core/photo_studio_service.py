@@ -14,6 +14,9 @@ Money rules (owner order):
     save / share / wallpaper / copy / open-in.
 """
 import base64
+import contextlib
+import contextvars
+import copy
 import io
 import logging
 import os
@@ -35,6 +38,40 @@ MEDIA_DIR = "photo_studio"
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 
+# ------------------------------------------------------------------ read scope
+# speed-16-37: GET photo-studio/config quoted 10 features and each quote asked
+# the same questions again: the user's plan, today's trials, the usage
+# counters, the profit guard, the AdMob units, the provider list, "is Gemini
+# paused?" (124 SQL for a free user). Inside read_scope() — one READ-ONLY
+# request — each answer is read once (callers get their own copy), and the
+# pricing config + integration rows once. Outside the scope nothing changes.
+_MEMO = contextvars.ContextVar("photo_studio_read_memo", default=None)
+
+
+class read_scope:
+    def __enter__(self):
+        from . import billing, integrations
+        self._stack = contextlib.ExitStack()
+        self._stack.enter_context(billing.config_scope())
+        self._stack.enter_context(integrations.read_scope())
+        self._tok = _MEMO.set({})
+        return self
+
+    def __exit__(self, *exc):
+        _MEMO.reset(self._tok)
+        self._stack.close()
+        return False
+
+
+def _memo(key, fn):
+    m = _MEMO.get()
+    if m is None:
+        return fn()
+    if key not in m:
+        m[key] = fn()
+    return copy.deepcopy(m[key])
+
+
 # ------------------------------------------------------------------ config
 def _cfg():
     from . import billing
@@ -47,6 +84,10 @@ def ps_cfg(c=None):
 
 
 def plan_of(user):
+    return _memo(("plan", getattr(user, "pk", None)), lambda: _plan_of(user))
+
+
+def _plan_of(user):
     from . import plans
     try:
         p = plans.effective_plan(user)
@@ -114,6 +155,10 @@ def _resolve_photo(slug):
 
 def providers_state(lang="bn", c=None):
     """Honest per-provider state: connected? cost set? which one is active."""
+    return _memo(("providers", lang), lambda: _providers_state(lang, c))
+
+
+def _providers_state(lang, c):
     ps = ps_cfg(c)
     rows = []
     for slug in PS.PROVIDERS:
@@ -148,6 +193,10 @@ def _active_provider(c=None):
 
 # ------------------------------------------------------------------ quotes
 def trials_used_today(user):
+    return _memo(("trials", getattr(user, "pk", None)), lambda: _trials_used_today(user))
+
+
+def _trials_used_today(user):
     from .models import PhotoStudioJob
     return PhotoStudioJob.objects.filter(
         user=user, trial=True, funding="ads",
@@ -157,6 +206,10 @@ def trials_used_today(user):
 
 def usage_of(user):
     """d1-photo v2 usage counters for the pricing rules (no side effects)."""
+    return _memo(("usage", getattr(user, "pk", None)), lambda: _usage_of(user))
+
+
+def _usage_of(user):
     from .models import PhotoStudioJob
     now = timezone.now()
     live = PhotoStudioJob.objects.filter(user=user).exclude(status__in=("refused", "expired"))
@@ -173,6 +226,10 @@ def usage_of(user):
 
 
 def _guard_over():
+    return _memo("guard_over", _guard_over_read)
+
+
+def _guard_over_read():
     from . import billing
     try:
         return bool(billing.guard_state()["over"])
@@ -247,6 +304,10 @@ def quote(user, feature, c=None, device_key=""):
 def gemini_coming_soon():
     """True when AI edit / generate is missing ONLY because Gemini is off
     (the breaker is open and no other image provider is ready)."""
+    return _memo("gemini_coming_soon", _gemini_coming_soon)
+
+
+def _gemini_coming_soon():
     try:
         from . import gemini_breaker as GB
         if not GB.is_open():
@@ -576,6 +637,11 @@ def issue_ticket(user, job, lang="bn"):
 
 
 def _ad_units(user=None):
+    return _memo(("ad_units", getattr(user, "pk", None) if user is not None else None),
+                 lambda: _ad_units_read(user))
+
+
+def _ad_units_read(user=None):
     from . import integrations
     from .logic import ads as A
     try:

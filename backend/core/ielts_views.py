@@ -14,6 +14,7 @@ practice estimate, never an official band. Streak and vocab progress live in
 the generic per-user collections ielts/practice and ielts/vocab.
 """
 import json
+import logging
 import re
 
 from rest_framework.permissions import IsAuthenticated
@@ -24,6 +25,7 @@ from .i18n import pick, req_lang
 from .logic import ielts as IE
 
 R = Response
+log = logging.getLogger(__name__)
 FLAG = "language_packs"
 MAX_TEXT = 6000
 
@@ -120,10 +122,22 @@ def _run_ai(user, system, task, data, feature, allowed):
                 else "busy"), None, 0
     except Exception:  # noqa: BLE001 — never a 500 for practice feedback
         return "busy", None, 0
-    block = _parse_ai(text, allowed)
+    charged = int(meta.get("charged") or 0)
+    block = None if meta.get("truncated") else _parse_ai(text, allowed)
     if block is None:
-        return "unreadable", None, int(meta.get("charged") or 0)
-    return "used", block, int(meta.get("charged") or 0)
+        # priv-30: an answer that was cut at the output limit or could not be
+        # read gave the learner nothing — it was still charged. Credits back
+        # (the same refund the router uses), "unreadable", 0 charged.
+        if charged and user is not None:
+            try:
+                from . import billing
+                billing.credit(user, "adjust", charged, note="ai_refund " + feature,
+                               spend_ref=meta.get("spend_ref") or None)
+            except Exception:  # noqa: BLE001
+                log.exception("ielts: refund failed for %s", feature)
+                return "unreadable", None, charged
+        return "unreadable", None, 0
+    return "used", block, charged
 
 
 class IeltsContentView(APIView):

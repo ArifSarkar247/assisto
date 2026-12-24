@@ -25,6 +25,9 @@ import 'family_sos/sos_numbers_sync.dart'; // sos-numbers
 import 'crypto/e2e.dart';
 import 'crypto/key_service.dart';
 import 'crypto/identity_vault.dart';
+import 'vault/vault_e2e.dart' show VaultE2E;
+import 'vault/vault_offline.dart' show VaultOffline;
+import 'vault/vault_temp.dart' show VaultTemp;
 import 'halaladz/managed_switch.dart'; // hzteam
 import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
@@ -523,6 +526,12 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// speed359: completes once [initLite] has read the session token from
+  /// secure storage (before GET /me) — the bubble then fetches its chat
+  /// (identity + Circle row) side by side with /me instead of after it.
+  final Completer<void> _liteTokenRead = Completer<void>();
+  Future<void> get liteTokenRead => _liteTokenRead.future;
+
   /// bubbles (owner 2 Nov): the floating chat window's OWN engine needs only
   /// language/theme prefs, the session token and who is signed in. No local
   /// db, no sync, no background poller, never clears the session on a 401
@@ -534,6 +543,8 @@ class AppState extends ChangeNotifier {
     try {
       api.token = await SecretStore.instance.read('token');
     } catch (_) {}
+    // speed359: the bubble starts fetching its chat now, while GET /me runs
+    if (!_liteTokenRead.isCompleted) _liteTokenRead.complete();
     if (api.token != null) {
       try {
         user = await api.me();
@@ -691,6 +702,13 @@ class AppState extends ChangeNotifier {
     await _step('logout.aireply', AiReplyNotifService.signOut()); // ai-reply-notif
     // e2e-19-54 (privacy): "Hey Assisto" never keeps the mic on after sign-out
     await _step('logout.wake', VaWake.signOut());
+    // rel-39: the vault's document key leaves memory, this account's offline
+    // copies (titles, numbers, files) never show to the next account on this
+    // phone, and no plaintext share/view copy is left in the cache
+    VaultE2E.instance.lock();
+    await _step('logout.vault', VaultOffline.instance.removeAll());
+    VaultOffline.instance.resetCache();
+    await _step('logout.vault_tmp', VaultTemp.sweep());
     await _step('logout.db', db.clearAll());
     await _step('logout.local', Settings.removePrefixed(kAccountLocalPrefixes));
     for (final r in _repos) {
@@ -958,12 +976,40 @@ class Settings {
     degraded = false;
     lastError = null;
     prefsProvider = SharedPreferences.getInstance;
+    _hungCall = null;
+    _hungFor = null;
   }
 
+  // rel-55 (cold start): a store that HANGS used to cost the full timeout on
+  // EVERY call — AppState.init alone reads theme, language, onboarded and the
+  // feature flags one after another, so a hung store held the splash for
+  // 12 s+. Once a call has timed out, later calls do not wait for that same
+  // still-pending call again: they use the in-memory copy at once, and the
+  // store is used again as soon as that call finally answers.
+  static Future<SharedPreferences>? _hungCall;
+  static Future<SharedPreferences> Function()? _hungFor;
+
   static Future<SharedPreferences?> _prefs() async {
+    if (_hungCall != null && identical(_hungFor, prefsProvider)) {
+      degraded = true;
+      return null;
+    }
+    final provider = prefsProvider;
+    final call = provider();
     try {
-      return await prefsProvider().timeout(_timeout);
+      return await call.timeout(_timeout);
     } catch (e) {
+      if (e is TimeoutException) {
+        _hungCall = call;
+        _hungFor = provider;
+        void clear() {
+          if (identical(_hungCall, call)) {
+            _hungCall = null;
+            _hungFor = null;
+          }
+        }
+        unawaited(call.then((_) => clear(), onError: (Object _) => clear()));
+      }
       degraded = true;
       if (lastError == null) {
         // Release builds too: the CI launch smoke fails on this marker, so a

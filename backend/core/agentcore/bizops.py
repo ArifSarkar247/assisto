@@ -236,6 +236,8 @@ def card(user, lang, play=False, now=None):
     from .runner import Ctx
     from . import tools_bizops as BO
     ctx = Ctx(user=user, now=now or timezone.now(), lang=lang, play=play)
+    # speed-16-37: the card only READS — the shop row is read once, not per section
+    ctx._biz_memo = {}
     o = BO.daily_brief(ctx, {})
     lines = [{"key": k, "text": t} for k, t in BO.brief_lines(o, lang)]
     from .tools import _cnt, _pick, _tk

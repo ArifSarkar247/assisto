@@ -53,6 +53,20 @@ class CallKeepAlive {
   /// passes its own hang-up). Cleared on stop.
   static Future<void> Function()? _onHangup;
 
+  /// rows-18-59 (emulator flow kau1, run 51244295402): the task isolate's
+  /// sendDataToMain reaches the app ONLY through the port this registers.
+  /// Nothing on the call path registered it (only Safe Journey / the train
+  /// alarm did), so in a normal session the notification's Hang up — and
+  /// the child's emergency-audio Stop — did nothing at all. Re-registering
+  /// is safe: the data callbacks are kept.
+  static void _port() {
+    try {
+      FlutterForegroundTask.initCommunicationPort();
+    } catch (e) {
+      callLog('keepalive#port', e);
+    }
+  }
+
   static void _onData(Object data) {
     if (data == kCallHangupButton) {
       final h = _onHangup;
@@ -111,6 +125,7 @@ class CallKeepAlive {
         callback: callKeepAliveStartCallback,
       );
       if (r is ServiceRequestSuccess) {
+        _port();
         FlutterForegroundTask.removeTaskDataCallback(_onData);
         FlutterForegroundTask.addTaskDataCallback(_onData);
       }
@@ -169,6 +184,7 @@ class CallKeepAlive {
     _onHangup = onHangup;
     _restoreForeign = restore;
     try {
+      _port();
       FlutterForegroundTask.removeTaskDataCallback(_onData);
       FlutterForegroundTask.addTaskDataCallback(_onData);
     } catch (e) {

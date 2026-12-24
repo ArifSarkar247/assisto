@@ -299,7 +299,7 @@ WOMEN = {
         "text": "One of the six coaches of every MRT Line 6 train is for women only (women may "
                 "also ride any coach). Look for the pink signs on the platform.",
         "text_bn": "এমআরটি লাইন ৬-এর প্রতিটি ট্রেনের ছয়টি কোচের একটি শুধু নারীদের জন্য (নারীরা অন্য "
-                   "যেকোনো কোচেও উঠতে পারেন)। প্ল্যাটফর্মের চিহ্ন দেখে দাঁড়ান।",
+                   "যেকোনো কোচেও উঠতে পারেন)। প্ল্যাটফর্মের গোলাপি চিহ্ন দেখে দাঁড়ান।",
         "status": "verified", "checked": "2026-11-09",
         "source_url": "https://old.thefinancialexpress.com.bd/national/one-coach-to-be-reserved-for-women-on-metro-rail-1672048558",
         "sources": ["https://old.thefinancialexpress.com.bd/national/one-coach-to-be-reserved-for-women-on-metro-rail-1672048558",
@@ -307,8 +307,8 @@ WOMEN = {
     "reserved_seats": {
         "text": "City buses keep the marked front seats for women, children and people with "
                 "disabilities. If someone refuses, the conductor must help.",
-        "text_bn": "শহরের বাসে সামনের চিহ্নিত আসনগুলো নারী, শিশু ও প্রতিবন্ধীদের জন্য সংরক্ষিত। কেউ না "
-                   "ছাড়লে কন্ডাক্টরকে বলুন।",
+        "text_bn": "শহরের বাসে সামনের চিহ্নিত আসনগুলো নারী, শিশু ও প্রতিবন্ধী মানুষদের জন্য সংরক্ষিত। কেউ "
+                   "আসন না ছাড়লে কন্ডাক্টরকে বলুন — তাঁর সাহায্য করার কথা।",
         "status": "reported", "checked": "2026-11-09", "source_url": "", "sources": []},
 }
 
@@ -846,6 +846,10 @@ def aggregate(city, now=None):
 # ------------------------------------------------------------------ trips
 def consent(user, on=None):
     from .models import CityTripConsent
+    if on is None:
+        # speed-53-61: only LOOKING never writes a row (was an INSERT on the
+        # first open of City Service); no row = off, the same answer
+        return bool(CityTripConsent.objects.filter(user=user).values_list("on", flat=True).first())
     c, _ = CityTripConsent.objects.get_or_create(user=user)
     if on is not None and bool(on) != c.on:
         c.on = bool(on)

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter; // rel36
 import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
@@ -51,10 +52,26 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
   bool _loading = true, _error = false, _offline = false;
   Object? _failCause; // qa2: why it failed (5xx = our server, not the internet)
 
+  // rel36: tells an open project board that tasks changed outside its own
+  // calls (a snackbar Retry finishing later) so it never shows a stale title
+  final ValueNotifier<int> _tasksChanged = ValueNotifier<int>(0);
+
   @override
   void initState() {
     super.initState();
     _bootstrap();
+  }
+
+  @override
+  void dispose() {
+    _tasksChanged.dispose();
+    super.dispose();
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    _tasksChanged.value++;
   }
 
   DateTime get _now => DateTime.now();
@@ -263,21 +280,42 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
         await api.updateItem(_taskPath, t.id!, t.toJson());
         _tasks = [for (final x in _tasks) if (x.id == t.id) t else x];
       }
-      _toast(tmStr(context, 'tmTaskSaved'));
-      // p2plan: a repeating task marked done brings its next occurrence
-      final nxt = becameDone ? spawnNext(t, _now) : null;
-      if (nxt != null) {
-        final created = await api.createItem(_taskPath, nxt.toJson());
-        nxt.id = TaskItem.fromJson(created).id;
-        _tasks = [..._tasks, nxt];
-        _toast(tmStr(context, 'tmNextAdded'));
-      }
     } catch (_) {
       // lifebar: honest — the edit/move did NOT happen; Retry keeps the input
+      // (rel36: `t` is the editor's COPY, so the list still shows the saved
+      // task — nothing looks saved that is not)
       _notSaved(() => _saveTask(t));
+      await _writeCache();
+      _changed();
+      return;
+    }
+    if (!mounted) return;
+    _toast(tmStr(context, 'tmTaskSaved'));
+    await _writeCache();
+    _changed();
+    // p2plan: a repeating task marked done brings its next occurrence.
+    // rel36: its own try — the task itself IS saved; a failed copy offers a
+    // Retry that creates only the copy (never "not saved" for the whole edit).
+    final nxt = becameDone ? spawnNext(t, _now) : null;
+    if (nxt != null) await _createNext(nxt);
+  }
+
+  /// rel36: create a repeating task's next occurrence (separate from the
+  /// save of the task itself, so Retry re-creates only this copy, once).
+  Future<void> _createNext(TaskItem nxt) async {
+    if (!mounted) return;
+    final api = context.read<AppState>().api;
+    try {
+      final created = await api.createItem(_taskPath, nxt.toJson());
+      nxt.id = TaskItem.fromJson(created).id;
+      _tasks = [..._tasks, nxt];
+      _toast(tmStr(context, 'tmNextAdded'));
+    } catch (_) {
+      _notSaved(() => _createNext(nxt));
+      return;
     }
     await _writeCache();
-    if (mounted) setState(() {});
+    _changed();
   }
 
   /// p2plan: a shared list writes through the server so the other people get
@@ -308,7 +346,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
       _notSaved(() => _saveShared(p, t));
     }
     if (!member) await _writeCache();
-    if (mounted) setState(() {});
+    _changed();
   }
 
   Future<void> _deleteTask(TaskItem t) async {
@@ -334,7 +372,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
     _tasks = _tasks.where((x) => !gone.contains(x.id)).toList();
     await _writeCache();
     _toast(tmStr(context, 'tmTaskDeleted'));
-    if (mounted) setState(() {});
+    _changed();
   }
 
   Future<void> _moveTask(TaskItem t, String toStatus) async {
@@ -390,6 +428,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
       body: _body(),
       floatingActionButton: (!_loading && !_error && _projects.isNotEmpty)
           ? FloatingActionButton.extended(
+              key: const ValueKey('tm-new-project'), // rel36: E2E handle
               onPressed: _openProjectEditor,
               icon: const Icon(Icons.add_rounded),
               label: Text(tmStr(context, 'tmNewProject')),
@@ -423,6 +462,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
             ),
           for (final p in _projects) ...[
             _ProjectCard(
+              key: ValueKey('tm-project-${p.id}'), // rel36: E2E handle
               project: p,
               summary: ProgressSummary.of(
                   topLevel(_tasks.where((t) => t.projectId == p.id).toList()), _now),
@@ -519,6 +559,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
         // A live getter (not a snapshot): the parent reassigns `_tasks` on every
         // save/move, so the board must always read the CURRENT list.
         tasksOf: () => _allTasks,
+        changes: _tasksChanged,
         onSaveTask: _saveTask,
         onMoveTask: _moveTask,
         onDeleteTask: (t) async {
@@ -676,6 +717,7 @@ class _ProjectCard extends StatelessWidget {
   // me -> leave only.
   final VoidCallback? onEdit, onDelete, onShare, onPeople, onLeave;
   const _ProjectCard({
+    super.key,
     required this.project,
     required this.summary,
     required this.onOpen,
@@ -808,7 +850,9 @@ class _ProjectEditorState extends State<_ProjectEditor> {
       setState(() => _nameError = tmStr(context, 'tmNameRequired'));
       return;
     }
-    final p = widget.existing ?? Project();
+    // rel36: edit a COPY — the list keeps the saved project until the server
+    // accepts the change (an offline edit never looks saved)
+    final p = widget.existing?.copy() ?? Project();
     p.name = _name.text.trim();
     p.description = _desc.text.trim();
     Navigator.pop(context, p);
@@ -830,6 +874,7 @@ class _ProjectEditorState extends State<_ProjectEditor> {
                 ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: Gap.lg),
         TextField(
+          key: const ValueKey('tm-proj-name'), // rel36: E2E handle
           controller: _name,
           autofocus: true,
           textCapitalization: TextCapitalization.sentences,
@@ -856,6 +901,7 @@ class _ProjectEditorState extends State<_ProjectEditor> {
         SizedBox(
           width: double.infinity,
           child: FilledButton(
+              key: const ValueKey('tm-proj-save'), // rel36: E2E handle
               onPressed: _submit, child: Text(tmStr(context, 'tmSave'))),
         ),
       ]),
@@ -872,9 +918,11 @@ class _ProjectBoardScreen extends StatefulWidget {
   final Future<void> Function(TaskItem) onSaveTask;
   final Future<void> Function(TaskItem, String) onMoveTask;
   final Future<bool> Function(TaskItem) onDeleteTask;
+  final Listenable? changes; // rel36
   const _ProjectBoardScreen({
     required this.project,
     required this.tasksOf,
+    this.changes,
     required this.onSaveTask,
     required this.onMoveTask,
     required this.onDeleteTask,
@@ -887,6 +935,18 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
   bool _board = true;
   String? _statusFilter;
   String? _assigneeFilter; // '' sentinel = unassigned
+
+  @override
+  void initState() {
+    super.initState();
+    widget.changes?.addListener(_refresh); // rel36
+  }
+
+  @override
+  void dispose() {
+    widget.changes?.removeListener(_refresh);
+    super.dispose();
+  }
 
   DateTime get _now => DateTime.now();
 
@@ -939,6 +999,7 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
             : (_filtered.isEmpty ? _noMatch() : _content())),
       ]),
       floatingActionButton: FloatingActionButton.extended(
+        key: const ValueKey('tm-new-task'), // rel36: E2E handle
         onPressed: () => _openTaskEditor(),
         icon: const Icon(Icons.add_task_rounded),
         label: Text(tmStr(context, 'tmNewTask')),
@@ -1274,7 +1335,8 @@ class _TaskTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final overdue = isOverdue(task, now);
-    return DsCard(padding: const EdgeInsets.all(Gap.md), onTap: onTap, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    // rel36: invisible E2E handles (tile + its overdue chip)
+    return KeyedSubtree(key: ValueKey('tm-task-${task.id}'), child: DsCard(padding: const EdgeInsets.all(Gap.md), onTap: onTap, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(priorityIcon(task.priority),
                   size: 16, color: priorityColor(context, task.priority)),
@@ -1343,8 +1405,10 @@ class _TaskTile extends StatelessWidget {
                     _dueLabel(context),
                     overdue ? Brand.danger : null),
               if (overdue)
-                _chip(context, Icons.warning_amber_rounded,
-                    tmStr(context, 'tmOverdue'), Brand.danger),
+                KeyedSubtree(
+                    key: ValueKey('tm-overdue-${task.id}'),
+                    child: _chip(context, Icons.warning_amber_rounded,
+                        tmStr(context, 'tmOverdue'), Brand.danger)),
               if (steps.$2 > 0)
                 _chip(context, Icons.checklist_rounded,
                     '${tmNum(context, steps.$1)}/${tmStrNum(context, 'tmStepsCount', steps.$2)}',
@@ -1355,7 +1419,7 @@ class _TaskTile extends StatelessWidget {
                 _chip(context, Icons.timer_outlined,
                     tmStrNum(context, 'tmMinutes', task.estMin), null),
             ]),
-          ]));
+          ])));
   }
 
   String _dueLabel(BuildContext c) {
@@ -1492,7 +1556,12 @@ class _TaskEditorState extends State<_TaskEditor> {
       setState(() => _repeatError = tmStr(context, 'tmRepeatNeedsDue'));
       return;
     }
-    final t = widget.existing ?? TaskItem();
+    // rel36: edit a COPY (same id + every field). Mutating the live task made
+    // an offline / 5xx edit look saved until the next reload, and marking a
+    // repeating task Done here never spawned its next copy (the "before"
+    // state was already Done).
+    final t = widget.existing?.copy() ?? TaskItem();
+    final oldDue = tmParseDue(t.due);
     t.projectId = widget.projectId;
     t.title = _title.text.trim();
     t.description = _desc.text.trim();
@@ -1505,6 +1574,14 @@ class _TaskEditorState extends State<_TaskEditor> {
             .toIso8601String();
     t.progress = _status == kStatusDone ? 100 : _progress;
     t.repeat = _repeat;
+    // rel36: a monthly repeat keeps its anchor day only while the date stays
+    // the same (a new date = a new anchor, taken from it)
+    final sameDay = oldDue != null &&
+        _due != null &&
+        oldDue.year == _due!.year &&
+        oldDue.month == _due!.month &&
+        oldDue.day == _due!.day;
+    if (_repeat != 'monthly' || !sameDay) t.repeatDay = null;
     t.estMin = _estMin;
     t.assigneeUid = widget.people.isEmpty ? null : _assigneeUid;
     Navigator.pop(context, _TaskEditorResult(task: t));
@@ -1539,8 +1616,11 @@ class _TaskEditorState extends State<_TaskEditor> {
           ]),
           const SizedBox(height: Gap.sm),
           TextField(
+            key: const ValueKey('tm-edit-title'), // rel36: E2E handle
             controller: _title,
             autofocus: widget.existing == null,
+            // rel36: same cap as the server (task_manager.MAX_TITLE), no counter
+            inputFormatters: [LengthLimitingTextInputFormatter(kMaxTitleLen)],
             textCapitalization: TextCapitalization.sentences,
             onChanged: (_) {
               if (_titleError != null) setState(() => _titleError = null);
@@ -1556,6 +1636,8 @@ class _TaskEditorState extends State<_TaskEditor> {
             controller: _desc,
             minLines: 2,
             maxLines: 4,
+            // rel36: same cap as the server (task_manager.MAX_DESCRIPTION)
+            inputFormatters: [LengthLimitingTextInputFormatter(kMaxDescLen)],
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
               labelText: tmStr(context, 'tmTaskDesc'),
@@ -1627,6 +1709,7 @@ class _TaskEditorState extends State<_TaskEditor> {
           Wrap(spacing: Gap.sm, children: [
             for (final s in kBoardColumns)
               ChoiceChip(
+                key: ValueKey('tm-status-$s'), // rel36: E2E handle
                 label: Text(statusLabel(context, s)),
                 selected: _status == s,
                 onSelected: (_) => setState(() {
@@ -1654,6 +1737,7 @@ class _TaskEditorState extends State<_TaskEditor> {
           Row(children: [
             Expanded(
               child: OutlinedButton.icon(
+                key: const ValueKey('tm-edit-due'), // rel36: E2E handle
                 onPressed: _pickDate,
                 icon: const Icon(Icons.event_rounded),
                 label: Text(
@@ -1679,6 +1763,7 @@ class _TaskEditorState extends State<_TaskEditor> {
             child: Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
               for (final r in kRepeats)
                 ChoiceChip(
+                  key: ValueKey('tm-repeat-${r.isEmpty ? 'none' : r}'), // rel36: E2E handle
                   label: Text(repeatLabel(context, r)),
                   selected: _repeat == r,
                   onSelected: (_) => setState(() {
@@ -1777,6 +1862,7 @@ class _TaskEditorState extends State<_TaskEditor> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
+                key: const ValueKey('tm-edit-save'), // rel36: E2E handle
                 onPressed: _submit, child: Text(tmStr(context, 'tmSave'))),
           ),
           SizedBox(height: MediaQuery.of(context).padding.bottom),

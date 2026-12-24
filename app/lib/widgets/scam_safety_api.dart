@@ -105,7 +105,8 @@ extension ScamSafetyApi on ApiClient {
     req.fields['details'] = jsonEncode(details);
     if (note.isNotEmpty) req.fields['note'] = note;
     req.files.add(await http.MultipartFile.fromPath('file', filePath));
-    final streamed = await req.send();
+    // rel-39: a stalled upload ends (honest "no internet"), never spins forever
+    final streamed = await req.send().timeout(const Duration(seconds: 120));
     if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
       throw ApiException(
           'Document upload failed (${streamed.statusCode})', streamed.statusCode);

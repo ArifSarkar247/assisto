@@ -32,8 +32,10 @@ class GuardiansMineView(APIView):
     def get(self, request):
         from . import guardianship
         from . import guardian_links   # guardian2: requests waiting for approval
-        return Response({"guardians": guardianship.guardians_of(request.user),
-                         "pending": guardian_links.pending_for_child(request.user)})
+        from . import req_memo   # speed4252: nicknames read once per answer
+        with req_memo.scope():
+            return Response({"guardians": guardianship.guardians_of(request.user),
+                             "pending": guardian_links.pending_for_child(request.user)})
 
 
 class GuardianRemoveView(APIView):
@@ -56,8 +58,9 @@ class GuardianChildrenView(APIView):
     (own setup or shared with me) and the OTHER guardians of each child."""
 
     def get(self, request):
-        from . import guardianship
-        return Response({"children": guardianship.children_of(request.user)})
+        from . import guardianship, req_memo   # speed4252
+        with req_memo.scope():
+            return Response({"children": guardianship.children_of(request.user)})
 
 
 # ------------------------------------------------------------ link previews

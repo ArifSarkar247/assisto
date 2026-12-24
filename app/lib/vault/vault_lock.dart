@@ -125,8 +125,14 @@ class VaultLock {
     if (p.length != 4 || p[0] != 'v1') return false;
     final iters = int.tryParse(p[1]) ?? 0;
     if (iters < 1) return false;
-    final salt = base64Decode(p[2]);
-    final want = base64Decode(p[3]);
+    final Uint8List salt, want;
+    try {
+      salt = base64Decode(p[2]);
+      want = base64Decode(p[3]);
+    } on FormatException {
+      return false; // rel-39: a damaged slot is "wrong", never a crash / endless spinner
+    }
+    if (want.isEmpty) return false;
     final got = await derive(utf8.encode(secret), salt, iters, want.length);
     var diff = 0;
     for (var i = 0; i < want.length; i++) {
@@ -194,6 +200,10 @@ class VaultLock {
     }));
     return until != null ? PinCheck.lockedOut : PinCheck.wrong;
   }
+
+  /// rel-39: a fingerprint unlock proves the owner like a correct PIN, so the
+  /// wrong-PIN run ends (else 5 fumbles + fingerprint + 1 slip = lock-out).
+  Future<void> resetFails() => kv.delete(VaultSlots.fails);
 
   /// lostsim: wrong PINs in a row right now (reset by a correct PIN) — the
   /// intruder photo's counter.

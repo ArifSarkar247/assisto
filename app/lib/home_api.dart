@@ -1,3 +1,5 @@
+import 'package:clock/clock.dart';
+
 import 'api.dart';
 import 'config.dart';
 import 'package:flutter/foundation.dart';
@@ -18,7 +20,10 @@ import 'feature_gates.dart' show kMedicalFeaturesAllowed, kMedicalRoutes;
 /// that `homeSuggestions` passes an explicit `?lang=` so the engine returns
 /// prompts in the ACTIVE language ONLY (strict — never mixed).
 /// speedproof: the one in-flight GET /home/badges per client.
-final Expando<Future<HomeBadges>> _badgesInFlight = Expando('homeBadges');
+/// rel-05: with the time it was sent — a request older than
+/// [HomeApi.badgesJoinWindow] (hung on a black-holed network) is not shared.
+final Expando<({Future<HomeBadges> f, DateTime at})> _badgesInFlight =
+    Expando('homeBadges');
 
 extension HomeApi on ApiClient {
   /// GET /home/badges -> { my_circle_unread: int, notif_unseen: int }.
@@ -29,22 +34,47 @@ extension HomeApi on ApiClient {
   /// speedproof: callers that ask while a fetch is already on the way share
   /// it (CI run 44002942576: opening My Circle fired the same request 3-4
   /// times at once, each ~1 s on the server).
+  ///
+  /// rel-05 (row 5): a request still open after [badgesJoinWindow] (a
+  /// black-holed 2G cell keeps it for up to 30 s) is not shared — the next
+  /// caller gets a fresh request instead of waiting on a dead one.
   Future<HomeBadges> homeBadges() {
     final pending = _badgesInFlight[this];
-    if (pending != null) return pending;
+    if (pending != null &&
+        clock.now().difference(pending.at) < badgesJoinWindow) {
+      return pending.f;
+    }
     final f = _fetchBadges();
-    _badgesInFlight[this] = f;
-    f.then((_) => _badgesInFlight[this] = null,
-        onError: (Object _) => _badgesInFlight[this] = null);
+    final entry = (f: f, at: clock.now());
+    _badgesInFlight[this] = entry;
+    void done() {
+      if (identical(_badgesInFlight[this], entry)) _badgesInFlight[this] = null;
+    }
+
+    f.then((_) => done(), onError: (Object _) => done());
     return f;
   }
 
+  static const badgesJoinWindow = Duration(seconds: 8);
+
+  /// rel-05 (row 5): an answer without either count (an empty `{}` from a
+  /// proxy / captive portal, a half-built reply) is not "0 and 0": it fails,
+  /// so the home keeps the last counts (and the phone's copy) instead of
+  /// wiping the badges. A count below 0 is shown as 0.
   Future<HomeBadges> _fetchBadges() async {
     final j = await getJson('/home/badges');
+    if (!j.containsKey('my_circle_unread') && !j.containsKey('notif_unseen')) {
+      throw const FormatException('home/badges: no counts in the answer');
+    }
     return HomeBadges(
-      myCircleUnread: _asInt(j['my_circle_unread']),
-      notifUnseen: _asInt(j['notif_unseen']),
+      myCircleUnread: _count(j['my_circle_unread']),
+      notifUnseen: _count(j['notif_unseen']),
     );
+  }
+
+  static int _count(Object? v) {
+    final n = _asInt(v);
+    return n < 0 ? 0 : n;
   }
 
   /// GET /home/suggestions?lang=<locale> -> { suggestions: [ {key,text,route?,
@@ -118,8 +148,8 @@ class HomeBadges {
       final v = await OfflineStore.instance.read(uid, cacheSlot);
       if (v is! Map) return null;
       return HomeBadges(
-          myCircleUnread: HomeApi._asInt(v['c']),
-          notifUnseen: HomeApi._asInt(v['n']));
+          myCircleUnread: HomeApi._count(v['c']),
+          notifUnseen: HomeApi._count(v['n']));
     } catch (_) {
       return null;
     }

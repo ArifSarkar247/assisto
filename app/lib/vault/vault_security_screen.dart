@@ -101,18 +101,19 @@ class _VaultSecurityScreenState extends State<VaultSecurityScreen> {
       );
       if (again != true) return;
     }
-    final code = await widget.lock.newRecoveryCode();
+    final b = widget.backend;
+    final unlocked = VaultE2E.instance.unlocked;
+    // rel-39: with the end-to-end key open the code counts only once the
+    // server holds its wrap; a failed store keeps the old code (never shown a
+    // code that would not open the sealed documents on a new phone)
+    final code = await makeVaultRecoveryCode(
+        widget.lock, b is ApiVaultBackend ? ApiVaultE2EBackend(b.api) : null);
     if (!mounted) return;
     if (code == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(t.vaultPinSaveFailed)));
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(unlocked ? t.vaultNeedInternet : t.vaultPinSaveFailed)));
       return;
     }
-    final b = widget.backend;
-    if (b is ApiVaultBackend) {
-      await syncE2ERecoveryCode(ApiVaultE2EBackend(b.api), code); // p3docs
-    }
-    if (!mounted) return;
     await showVaultRecoveryCode(context, code);
     _load();
   }

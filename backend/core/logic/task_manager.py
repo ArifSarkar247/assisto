@@ -60,6 +60,10 @@ REPEATS = (REPEAT_NONE, REPEAT_DAILY, REPEAT_WEEKLY, REPEAT_MONTHLY)
 MAX_EST_MIN = 600
 DEFAULT_EST_MIN = 30
 
+# rel36: length caps (the app's editor enforces the same limits).
+MAX_TITLE = 200
+MAX_DESCRIPTION = 4000
+
 # A far-future sentinel so tasks with no due date sort AFTER dated ones (within
 # the same priority band) rather than jumping to the top.
 _NO_DUE = "9999-12-31T23:59:59"
@@ -117,6 +121,12 @@ def _int_or_none(v):
         return None
 
 
+def _day_or_none(v):
+    """rel36: a monthly repeat's anchor day (1..31) or None."""
+    n = _int_or_none(v)
+    return n if n is not None and 1 <= n <= 31 else None
+
+
 def _clamp_minutes(v):
     """0 = not estimated; else 1..MAX_EST_MIN."""
     try:
@@ -162,7 +172,7 @@ def normalize_task(task):
     priority = t.get("priority")
     if priority not in PRIORITIES:
         priority = PRIORITY_NORMAL
-    title = " ".join(str(t.get("title") or "").split()).strip()
+    title = " ".join(str(t.get("title") or "").split()).strip()[:MAX_TITLE].strip()
     progress = _clamp_percent(t.get("progress"))
     # Keep progress honest against status: done ⇒ 100.
     if status == STATUS_DONE:
@@ -171,7 +181,7 @@ def normalize_task(task):
         "id": t.get("id"),
         "project_id": t.get("project_id"),
         "title": title,
-        "description": str(t.get("description") or ""),
+        "description": str(t.get("description") or "")[:MAX_DESCRIPTION],
         "assignee": " ".join(str(t.get("assignee") or "").split()).strip(),
         "status": status,
         "priority": priority,
@@ -182,6 +192,8 @@ def normalize_task(task):
         "repeat": t.get("repeat") if t.get("repeat") in REPEATS else REPEAT_NONE,
         "est_min": _clamp_minutes(t.get("est_min")),
         "assignee_uid": _int_or_none(t.get("assignee_uid")),
+        # rel36: monthly repeats keep their day (31 Jan -> 28 Feb -> 31 Mar)
+        "repeat_day": _day_or_none(t.get("repeat_day")),
     }
 
 
@@ -213,6 +225,23 @@ def validate_task(task):
 
 # ------------------------------------------------------------------- overdue
 
+def is_date_only(due):
+    """rel36: a due of exactly 00:00:00 (naive / local) carries no time of day
+    -- the app's date picker stores a plain date that way."""
+    return (due is not None and due.tzinfo is None and due.hour == 0
+            and due.minute == 0 and due.second == 0 and due.microsecond == 0)
+
+
+def due_cutoff(due):
+    """rel36: the moment a due date is missed. A date-only due (00:00:00)
+    means "by the end of that day" (23:59:59.999999), so it is not overdue
+    all day long; any other due is its own moment. Mirrors tmDueCutoff in
+    app/lib/widgets/task_manager_model.dart."""
+    if is_date_only(due):
+        return due.replace(hour=23, minute=59, second=59, microsecond=999999)
+    return due
+
+
 def is_overdue(task, now):
     """Honest overdue: True ONLY when the task is NOT done, has a real due date,
     and that due date is strictly before `now`. A done task is never overdue; a
@@ -224,6 +253,7 @@ def is_overdue(task, now):
     due = _parse(t["due"])
     if due is None:
         return False
+    due = due_cutoff(due)
     # Compare robustly: if one side is tz-aware and the other naive, align the
     # due date to `now`'s tzinfo so a trailing 'Z' (stripped to naive) still
     # compares honestly against an aware `now`. Never raises.
@@ -483,10 +513,12 @@ def _days_in_month(y, m):
     return (date(y, m + 1, 1) - date(y, m, 1)).days
 
 
-def next_due(due, repeat):
+def next_due(due, repeat, anchor_day=None):
     """Next occurrence of a recurring task's due (ISO string) or "" when the
     task does not repeat / has no due. Monthly keeps the day, clamped to the
-    month's last day (31 Jan -> 28/29 Feb). Keeps the time of day."""
+    month's last day (31 Jan -> 28/29 Feb). Keeps the time of day.
+    rel36: `anchor_day` (the day the monthly repeat was set on) stops the
+    drift 31 Jan -> 28 Feb -> 28 Mar: with it, 28 Feb -> 31 Mar."""
     from datetime import timedelta
     if repeat not in (REPEAT_DAILY, REPEAT_WEEKLY, REPEAT_MONTHLY):
         return ""
@@ -499,21 +531,24 @@ def next_due(due, repeat):
         n = d + timedelta(days=7)
     else:
         y, m = (d.year + 1, 1) if d.month == 12 else (d.year, d.month + 1)
-        n = d.replace(year=y, month=m, day=min(d.day, _days_in_month(y, m)))
+        want = _day_or_none(anchor_day) or d.day
+        n = d.replace(year=y, month=m, day=min(want, _days_in_month(y, m)))
     return n.replace(tzinfo=None).isoformat(timespec="minutes")
 
 
-def roll_forward(due, repeat, now):
-    """next_due() repeated until the result is after `now` (a task finished
-    late must not spawn an already-overdue copy). Capped at 400 steps."""
-    nxt = next_due(due, repeat)
+def roll_forward(due, repeat, now, anchor_day=None):
+    """next_due() repeated until the result is not overdue at `now` (a task
+    finished late must not spawn an already-overdue copy). rel36: a
+    date-only due counts until the end of its day, like is_overdue. Capped
+    at 400 steps."""
+    nxt = next_due(due, repeat, anchor_day)
     ref = now.replace(tzinfo=None) if hasattr(now, "replace") else now
     steps = 0
     while nxt and steps < 400:
         d = _parse(nxt)
-        if d is None or d.replace(tzinfo=None) > ref:
+        if d is None or due_cutoff(d.replace(tzinfo=None)) > ref:
             break
-        nxt = next_due(nxt, repeat)
+        nxt = next_due(nxt, repeat, anchor_day)
         steps += 1
     return nxt
 
@@ -524,12 +559,16 @@ def spawn_next(task, now):
     t = normalize_task(task)
     if t["parent_id"] or t["repeat"] == REPEAT_NONE:
         return None
-    nxt = roll_forward(t["due"], t["repeat"], now)
+    anchor = None
+    if t["repeat"] == REPEAT_MONTHLY:
+        first = _parse(t["due"])
+        anchor = t["repeat_day"] or (first.day if first else None)
+    nxt = roll_forward(t["due"], t["repeat"], now, anchor)
     if not nxt:
         return None
     out = dict(t)
     out.pop("id", None)
-    out.update({"status": STATUS_TODO, "progress": 0, "due": nxt})
+    out.update({"status": STATUS_TODO, "progress": 0, "due": nxt, "repeat_day": anchor})
     return out
 
 

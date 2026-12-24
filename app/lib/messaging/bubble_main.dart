@@ -195,7 +195,37 @@ class _BubbleChatHostState extends State<BubbleChatHost> {
       if (mounted) setState(() => _stage = BubbleStage.failed);
       return;
     }
-    if (!widget.app.loading) await _load();
+    if (!widget.app.loading) {
+      await _load();
+    } else {
+      unawaited(_startEarly(_chat!));
+    }
+  }
+
+  Future<Widget> _build(({String kind, int id}) c) => (widget.buildChat ??
+      (AppState app, String kind, int id) =>
+          ChatOpener.buildScreen(app.api, kind, id, bubble: true))(widget.app, c.kind, c.id);
+
+  /// speed359: the chat (identity + its Circle row) built while the light
+  /// engine still waits for GET /me — started once the session token is
+  /// read. Used by the first [_load] only when the chat is still the same and
+  /// the person is signed in; otherwise dropped (nothing shown from it).
+  Future<Widget>? _early;
+  ({String kind, int id})? _earlyFor;
+
+  Future<void> _startEarly(({String kind, int id}) c) async {
+    try {
+      await widget.app.liteTokenRead;
+    } catch (_) {
+      return;
+    }
+    if (!mounted || _gen != 0 || _chat != c || !widget.app.loading) return;
+    final tok = widget.app.api.token;
+    if (tok == null || tok.isEmpty) return;
+    final f = _build(c);
+    unawaited(f.then((_) {}, onError: (Object _) {}));
+    _early = f;
+    _earlyFor = c;
   }
 
   Future<void> _load() async {
@@ -203,16 +233,16 @@ class _BubbleChatHostState extends State<BubbleChatHost> {
     if (c == null) return;
     final gen = ++_gen;
     if (widget.app.loading) return; // _onApp resumes
+    final early = _earlyFor == c ? _early : null;
+    _early = null;
+    _earlyFor = null;
     if (!widget.app.loggedIn) {
       if (mounted) setState(() => _stage = BubbleStage.signedOut);
       return;
     }
     if (mounted) setState(() => _stage = BubbleStage.loading);
     try {
-      final build = widget.buildChat ??
-          (AppState app, String kind, int id) =>
-              ChatOpener.buildScreen(app.api, kind, id, bubble: true);
-      final screen = await build(widget.app, c.kind, c.id)
+      final screen = await (early ?? _build(c))
           .timeout(const Duration(seconds: 20));
       if (!mounted || gen != _gen) return;
       setState(() {

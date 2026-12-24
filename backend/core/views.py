@@ -309,6 +309,48 @@ def _rn_refuse(request, reason, code=status.HTTP_429_TOO_MANY_REQUESTS):
                     status=code)
 
 
+import re as _re_idem  # noqa: E402
+
+_IDEM_KEY_RE = _re_idem.compile(r"^[A-Za-z0-9._:\-]{8,64}$")
+
+
+def _idem_key(request):
+    """rel-17-18: the create's Idempotency-Key header ('' when absent / malformed)."""
+    k = str(request.META.get("HTTP_IDEMPOTENCY_KEY") or "").strip()
+    return k if _IDEM_KEY_RE.match(k) else ""
+
+
+def idem_create(view, request, do_create):
+    """rel-17-18: a create retried with the same Idempotency-Key (the phone's
+    offline queue after a timeout whose row DID save on the server; a second
+    tap on Add) answers 200 with the row already made — never a second
+    reminder / meeting / khata entry. No key: `do_create()` unchanged. Two
+    requests with one key at once: the unique (user, scope, key) row makes
+    the second wait for the first and then return its row."""
+    key = _idem_key(request)
+    if not key:
+        return do_create()
+    from .models import CreateIdemKey
+    scope = str(getattr(view, "basename", None) or getattr(view, "kind", "")
+                or type(view).__name__)[:40]
+    with transaction.atomic():
+        row, made = CreateIdemKey.objects.get_or_create(user=request.user, scope=scope, key=key)
+        if made:
+            CreateIdemKey.objects.filter(
+                user=request.user, created_at__lt=timezone.now() - timedelta(days=7)).delete()
+        else:
+            row = CreateIdemKey.objects.select_for_update().get(pk=row.pk)
+            if row.object_id:
+                obj = view.get_queryset().filter(pk=row.object_id).first()
+                if obj is not None:
+                    return Response(view.get_serializer(obj).data, status=status.HTTP_200_OK)
+        resp = do_create()
+        oid = resp.data.get("id") if isinstance(getattr(resp, "data", None), dict) else None
+        if isinstance(oid, int) and 200 <= resp.status_code < 300:
+            CreateIdemKey.objects.filter(pk=row.pk).update(object_id=oid)
+        return resp
+
+
 class SyncedViewSet(viewsets.ModelViewSet):
     """Per-user CRUD with audit logging and recoverable (undoable) deletes."""
     kind = ""   # 'reminder' | 'note' | 'todo'
@@ -319,10 +361,14 @@ class SyncedViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         # remnotes: server-side abuse caps (per day + total), bilingual.
         from . import remnotes as RN
-        why = RN.over_cap(request.user, self.kind)
-        if why:
-            return _rn_refuse(request, why)
-        return super().create(request, *args, **kwargs)
+        def go():
+            why = RN.over_cap(request.user, self.kind)
+            if why:
+                return _rn_refuse(request, why)
+            return super(SyncedViewSet, self).create(request, *args, **kwargs)
+        # rel-17-18: a retry of a create that already saved is not a new item
+        # (and is not counted against the daily cap)
+        return idem_create(self, request, go)
 
     def perform_create(self, serializer):
         obj = serializer.save(user=self.request.user, source=MemoryItem.SOURCE_MANUAL)
@@ -582,6 +628,9 @@ class SupportViewSet(viewsets.ModelViewSet):
 
 # ---------- document vault (feature 6) ----------
 
+VAULT_MAX_FILE_BYTES = 25 * 1024 * 1024  # rel-39: one vault document file
+
+
 class DocumentViewSet(viewsets.ModelViewSet):
     serializer_class = DocumentSerializer
     http_method_names = ["get", "post", "patch", "delete"]
@@ -595,9 +644,28 @@ class DocumentViewSet(viewsets.ModelViewSet):
         # nothing. (Metadata-only PATCHes go through update(), never gated.)
         from . import billing
         up = request.FILES.get("file")
-        if up is not None and billing.storage_state(request.user)["full"]:
-            return storage_full_response(request.user)
+        if up is not None:
+            # rel-39: ONE file can never blow past the plan (the "full" check
+            # alone let a 2 GB upload in while 1 byte was left), and a vault
+            # document has a sane per-file ceiling (photos / scans / PDFs).
+            size = int(getattr(up, "size", 0) or 0)
+            st = billing.storage_state(request.user)
+            if size > VAULT_MAX_FILE_BYTES:
+                return Response({"error": "file_too_large", "max_bytes": VAULT_MAX_FILE_BYTES},
+                                status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+            if st["full"] or (st["quota_bytes"] > 0 and st["used"] + size > st["quota_bytes"]):
+                return storage_full_response(request.user)
         return super().create(request, *args, **kwargs)
+
+    def update(self, request, *args, **kwargs):
+        # rel-39: the file is fixed at creation. A PATCH carrying a file used
+        # to replace it with NO storage gate, no storage accounting and the old
+        # file orphaned on disk — refused; details / expiry / alerts still edit.
+        if request.FILES.get("file") is not None or "file" in request.data:
+            return Response({"error": "file_create_only",
+                             "detail": "Add the document again to change its file."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        return super().update(request, *args, **kwargs)
 
     def perform_create(self, serializer):
         from . import billing
@@ -1213,6 +1281,11 @@ class OwnedViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return self.model.objects.filter(user=self.request.user)
 
+    def create(self, request, *args, **kwargs):
+        # rel-17-18: Idempotency-Key -> a retried create returns the same row
+        return idem_create(self, request, lambda: super(OwnedViewSet, self).create(
+            request, *args, **kwargs))
+
     def perform_create(self, serializer):
         obj = serializer.save(user=self.request.user)
         log(self.request.user, f"{self.kind}.create", id=obj.id)
@@ -1231,6 +1304,29 @@ class AccountViewSet(OwnedViewSet):
 
 class TransactionViewSet(OwnedViewSet):
     model = Transaction; kind = "txn"; serializer_class = TransactionSerializer
+
+    def create(self, request, *args, **kwargs):
+        """rel-17-18 (row 18): ONE khata row per wallet TrxID. The SMS and the
+        wallet-app notification of one payment, the same payment saved on two
+        phones, or a resend after a lost response all carry the same TrxID
+        (`ref`) for the same wallet account: the second create answers 200
+        with the row already saved. One user's creates run one at a time
+        here (row lock) so two at once still make one row."""
+        d = request.data if hasattr(request.data, "get") else {}
+        ref = str(d.get("ref") or "").strip()
+        try:
+            acc = int(d.get("account"))
+        except (TypeError, ValueError):
+            acc = None
+        if d.get("source") != "notification" or not ref or acc is None:
+            return super().create(request, *args, **kwargs)
+        with transaction.atomic():
+            User.objects.select_for_update().filter(pk=request.user.pk).first()
+            have = Transaction.objects.filter(user=request.user, account_id=acc,
+                                              source="notification", ref__iexact=ref).first()
+            if have is not None:
+                return Response(self.get_serializer(have).data, status=status.HTTP_200_OK)
+            return super().create(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = Transaction.objects.filter(user=self.request.user)
@@ -1320,6 +1416,15 @@ class MoneySummaryView(APIView):
 
 # ---------- briefing / proactive alerts (feature 4, 5 — non-AI works now) ----------
 
+def _fa_payload(fa):
+    """rel-05 (row 5): a FamilyAlert's payload as a dict. The column is a
+    free JSONField; an odd stored value (a list / string from an old writer
+    or a hand edit) must never turn the home badges, the alerts poll or the
+    notification feed into a 500."""
+    p = getattr(fa, "payload", None)
+    return p if isinstance(p, dict) else {}
+
+
 def _build_alerts(user, lang="bn"):
     from datetime import timedelta
     from django.db.models import Sum
@@ -1330,19 +1435,19 @@ def _build_alerts(user, lang="bn"):
     for fa in user.family_alerts.filter(dismissed=False)[:10]:
         # owner 24 Oct: legacy anti-theft rows about the user's OWN phone never
         # reach his own urgent card / briefing
-        if fa.kind == "antitheft" and (fa.payload or {}).get("owner_id") == user.id:
+        if fa.kind == "antitheft" and _fa_payload(fa).get("owner_id") == user.id:
             continue
         # owner 27 Oct (C): owner-only alerts never reach a normal account;
         # journey100b (owner 2 Nov): and never sit among FAMILY alerts even for
         # the owner — they live in the notification centre's Admin tab
         from . import push as _push
         if (fa.kind in _push.OWNER_ALERT_FA_KINDS or
-                (fa.payload or {}).get("source") in _push.OWNER_ALERT_SOURCES):
+                _fa_payload(fa).get("source") in _push.OWNER_ALERT_SOURCES):
             continue
         row = {"type": fa.kind, "text": fa.body or fa.title,
                "title": fa.title, "severity": fa.severity or "high"}
         if fa.kind == "antitheft":  # own-device: app urgent-card guard
-            row["owner_id"] = (fa.payload or {}).get("owner_id")
+            row["owner_id"] = _fa_payload(fa).get("owner_id")
         alerts.append(row)
     # at-heartbeat: anti-theft alerts are ONE NotifEvent per person now (no
     # FamilyAlert twin); the foreground poll still surfaces the unseen ones.
@@ -3215,6 +3320,38 @@ class MoneyWrappedView(APIView):
         return Response(_json_decimals(rec))
 
 
+_BUDGET_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+_BUDGET_MAX_LIMIT = 100000000  # 10 crore taka — anything above is a typo
+_BUDGET_CAT_MAX = 60           # Budget.category max_length
+
+
+def _budget_limit(v):
+    """rel-33: a monthly budget limit -> Decimal (0.01), or None when it is not
+    a real amount. '1,000' and Bangla digits are fine; 'abc', 'NaN', '1e20',
+    negative or above 10 crore are refused (they used to 500 or store junk).
+    Empty / missing = 0, as before."""
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+    if v is None or (isinstance(v, str) and not v.strip()):
+        return Decimal("0.00")
+    if isinstance(v, bool):
+        return None
+    try:
+        d = Decimal(str(v).translate(_BUDGET_BN_DIGITS).replace(",", "").strip())
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    if not d.is_finite() or d < 0 or d > _BUDGET_MAX_LIMIT:
+        return None
+    return d.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _budget_bad_limit(request):
+    return Response(
+        {"detail": pick(req_lang(request), "সঠিক পরিমাণ লিখুন (০ থেকে ১০ কোটি টাকা)।",
+                        "Enter a correct amount (0 to 10 crore taka)."),
+         "field": "monthly_limit"},
+        status=status.HTTP_400_BAD_REQUEST)
+
+
 class MoneyBudgetView(APIView):
     """Advanced Budget module (feature #50, SPEC v2.1 §21). Reads the user's REAL
     transactions read-only through core.logic.budget (integer-poisha, no float
@@ -3311,25 +3448,25 @@ class MoneyBudgetView(APIView):
             request.user.budgets.filter(pk=pk).delete()
             return Response({"ok": True})
         # create
-        cat = (request.data.get("category") or "").strip()
+        cat = str(request.data.get("category") or "").strip()[:_BUDGET_CAT_MAX].strip()
         if not cat:
             return Response(
                 {"detail": pick(req_lang(request), "খাত দিন",
                                 "Category required")},
                 status=status.HTTP_400_BAD_REQUEST)
+        limit = _budget_limit(request.data.get("monthly_limit"))
+        if limit is None:
+            return _budget_bad_limit(request)
         b, _ = Budget.objects.update_or_create(
             user=request.user, category=cat,
-            defaults={"monthly_limit": Decimal(str(
-                request.data.get("monthly_limit") or "0")),
-                "rollover": bool(request.data.get("rollover"))})
+            defaults={"monthly_limit": limit,
+                      "rollover": bool(request.data.get("rollover"))})
         return Response({"id": b.id, "category": b.category,
                          "monthly_limit": str(b.monthly_limit),
                          "rollover": b.rollover},
                         status=status.HTTP_201_CREATED)
 
     def patch(self, request, pk=None, action=""):
-        from .models import Budget
-        from decimal import Decimal
         b = request.user.budgets.filter(pk=pk).first()
         if not b:
             return Response(
@@ -3337,7 +3474,10 @@ class MoneyBudgetView(APIView):
                                 "No such budget")},
                 status=status.HTTP_404_NOT_FOUND)
         if "monthly_limit" in request.data:
-            b.monthly_limit = Decimal(str(request.data.get("monthly_limit") or "0"))
+            limit = _budget_limit(request.data.get("monthly_limit"))
+            if limit is None:
+                return _budget_bad_limit(request)
+            b.monthly_limit = limit
         if "rollover" in request.data:
             b.rollover = bool(request.data.get("rollover"))
         b.save()
@@ -3565,7 +3705,10 @@ def _notif_settings(user):
     """The user's per-type enabled map (empty = all on)."""
     from .models import NotifSettings
     ns = NotifSettings.objects.filter(user=user).first()
-    return (ns.enabled if ns else {}) or {}
+    en = (ns.enabled if ns else {}) or {}
+    # rel-05 (row 5): an odd stored value (not a {type: bool} map) = all on,
+    # never a 500 on the home badges / feed
+    return en if isinstance(en, dict) else {}
 
 
 def _collect_events(user, lang="bn"):
@@ -3599,10 +3742,10 @@ def _collect_events(user, lang="bn"):
     # reuse existing family alerts (missed medicine / safe-journey / scam relays)
     for fa in user.family_alerts.filter(dismissed=False)[:50]:
         fa_owner_only = (fa.kind in _push.OWNER_ALERT_FA_KINDS or
-                         (fa.payload or {}).get("source") in _push.OWNER_ALERT_SOURCES)
+                         _fa_payload(fa).get("source") in _push.OWNER_ALERT_SOURCES)
         if not owner_admin and fa_owner_only:
             continue
-        if fa.kind == "antitheft" and (fa.payload or {}).get("owner_id") == user.id:
+        if fa.kind == "antitheft" and _fa_payload(fa).get("owner_id") == user.id:
             continue
         etype = _nc.TYPE_FAMILY_ALERT
         k = (fa.kind or "")

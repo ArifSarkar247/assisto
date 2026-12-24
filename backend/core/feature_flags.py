@@ -523,7 +523,14 @@ def is_preview_user(user):
 
 def resolve(user=None, play=False):
     """(features {key: bool}, preview [keys visible ONLY because the user is
-    the owner / staff / an allow-listed tester])."""
+    the owner / staff / an allow-listed tester]).
+    speed4252: once per read-only request (core.req_memo)."""
+    from .req_memo import memo
+    uid = getattr(user, "pk", None) if getattr(user, "is_authenticated", False) else None
+    return memo(("ff.resolve", uid, bool(play)), lambda: _resolve(user, play))
+
+
+def _resolve(user=None, play=False):
     authed = getattr(user, "is_authenticated", False)
     uid = getattr(user, "pk", None) if authed else None
     priv = is_privileged(user)
