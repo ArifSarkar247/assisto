@@ -429,39 +429,48 @@ def eval_pocket(shop, meva, settings) -> dict:
 # ------------------------------------------------------------------ night
 def eval_night(meva, thr: float) -> dict:
     """Share of annotated people (h >= 0.08) found (IoU >= 0.3, score >= thr)
-    on darkened frames, per darkness level and pre-processing."""
+    on darkened frames, per darkness level and pre-processing; plus, per
+    threshold, the boxes that match NO annotated person (any size) per frame
+    — a LOWER bound of false boxes' upper bound (activity-centric tracks)."""
     from shopbox.behave import iou
 
+    thrs = (0.25, thr, 0.35)
     res: Dict[str, Dict[str, dict]] = {}
     for d in meva:
         for fr in d["frames"]:
             dk = fr.get("dk")
             if not dk:
                 continue
-            gts = [g for g in fr.get("g") or [] if g[3] - g[1] >= 0.08]
+            allg = fr.get("g") or []
+            gts = [g for g in allg if g[3] - g[1] >= 0.08]
             for lvl, v in dk.items():
                 for pre, boxes in v.items():
                     if pre == "l":
                         continue
-                    r = res.setdefault(lvl, {}).setdefault(pre, {"gt": 0, "found": 0, "frames": 0,
-                                                                 "frames_hit": 0, "luma": []})
-                    bs = [b for b in boxes if b[4] >= thr]
-                    hit = sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
+                    r = res.setdefault(lvl, {}).setdefault(pre, {"gt": 0, "frames": 0, "luma": [],
+                                                                 **{"found%.2f" % t: 0 for t in thrs},
+                                                                 **{"hit%.2f" % t: 0 for t in thrs},
+                                                                 **{"extra%.2f" % t: 0 for t in thrs}})
                     r["gt"] += len(gts)
-                    r["found"] += hit
-                    if gts:
-                        r["frames"] += 1
-                        r["frames_hit"] += hit > 0
+                    r["frames"] += 1
                     r["luma"].append(v.get("l", 0))
+                    for t in thrs:
+                        bs = [b for b in boxes if b[4] >= t]
+                        hit = sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
+                        r["found%.2f" % t] += hit
+                        r["hit%.2f" % t] += (hit > 0) if gts else 0
+                        r["extra%.2f" % t] += sum(1 for b in bs if all(iou(g, b) < 0.1 for g in allg))
     out = {}
     for lvl, pres in res.items():
         out[lvl] = {}
         for pre, r in pres.items():
             lum = r.pop("luma")
-            out[lvl][pre] = {"person_recall": round(r["found"] / r["gt"], 3) if r["gt"] else None,
-                             "frame_recall": round(r["frames_hit"] / r["frames"], 3) if r["frames"] else None,
+            out[lvl][pre] = {"person_recall": round(r["found%.2f" % thr] / r["gt"], 3) if r["gt"] else None,
                              "people": r["gt"], "frames": r["frames"],
-                             "mean_luma": round(sum(lum) / len(lum), 1) if lum else None}
+                             "mean_luma": round(sum(lum) / len(lum), 1) if lum else None,
+                             "by_thr": {"%.2f" % t: {"recall": round(r["found%.2f" % t] / r["gt"], 3) if r["gt"] else None,
+                                                     "unmatched_boxes_per_frame": round(r["extra%.2f" % t] / max(1, r["frames"]), 3)}
+                                        for t in thrs}}
     # day reference: the same frames before darkening, at the night and the
     # day threshold
     for key, t in (("day_reference", thr), ("day_reference_day_thr", 0.45)):

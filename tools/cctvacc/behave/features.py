@@ -178,7 +178,6 @@ def darken(img, k, sigma, rng):
 
 
 def pre_variant(img, pre):
-    import cv2
     from shopbox import night as N
 
     fit = N.fit_side(img)
@@ -196,7 +195,7 @@ def pre_variant(img, pre):
         finally:
             N.NIGHT_CLAHE_CLIP = keep
     if pre == "blur_clahe":
-        return N.enhance(cv2.blur(fit, (3, 3)), "clahe")
+        return N.enhance(fit, "blur_clahe")
     raise ValueError(pre)
 
 

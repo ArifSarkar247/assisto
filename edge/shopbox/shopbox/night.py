@@ -150,16 +150,31 @@ def gamma_curve(y: np.ndarray) -> np.ndarray:
     return lut[y]
 
 
+def box_blur3(img: np.ndarray) -> np.ndarray:
+    """cctv-b: 3 x 3 box blur per channel, edges replicated, integer
+    (sum + 4) // 9 — the phone computes the same pixels (GuardBoxChannel.kt
+    boxBlur3). Takes the sensor noise off a dark picture before CLAHE
+    stretches it."""
+    a = img.astype(np.int64)
+    p = np.pad(a, ((1, 1), (1, 1)) + ((0, 0),) * (a.ndim - 2), mode="edge")
+    h, w = a.shape[:2]
+    s = sum(p[dy:dy + h, dx:dx + w] for dy in range(3) for dx in range(3))
+    return ((s + 4) // 9).astype(np.uint8)
+
+
 def enhance(img_bgr, pre: str = None) -> np.ndarray:
     """Night enhancement of an image ALREADY fit to NIGHT_SIDE: the new luma
-    Y' is computed, then each channel c -> min(255, floor(c * (Y'+1) / (Y+1) + 0.5))."""
+    Y' is computed, then each channel c -> min(255, floor(c * (Y'+1) / (Y+1) + 0.5)).
+    pre "blur_clahe" (cctv-b) = box_blur3 first, then "clahe"."""
     pre = NIGHT_PRE if pre is None else pre
     if pre == "none" or img_bgr is None or img_bgr.size == 0:
         return img_bgr
     if img_bgr.ndim == 2:
         img_bgr = np.repeat(img_bgr[..., None], 3, axis=2)
+    if pre == "blur_clahe":
+        img_bgr = box_blur3(img_bgr)
     y = luma_u8(img_bgr)
-    y2 = clahe(y) if pre == "clahe" else gamma_curve(y)
+    y2 = clahe(y) if pre in ("clahe", "blur_clahe") else gamma_curve(y)
     k = (y2 + 1.0) / (y + 1.0)
     out = np.floor(img_bgr.astype(np.float64) * k[..., None] + 0.5)
     return np.minimum(255, out).astype(np.uint8)
