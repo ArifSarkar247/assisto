@@ -26882,5 +26882,10 @@
   "shareFieldNotNumber": "একটি সংখ্যা লিখুন",
   "shareFieldPositive": "০-এর বেশি হতে হবে",
   "shareUpdateHint": "এই কার্ডের সবকিছু দেখতে Assisto আপডেট করুন।",
+  "shareBuyZone": "কেনার জোন",
+  "shareTargetN": "টার্গেট {n}",
+  "shareTargetHit": "ছুঁয়েছে",
+  "shareScore": "স্কোর",
+  "shareScoreOf": "{score}/100",
   "shareJoin": "যোগ দিন"
 }
