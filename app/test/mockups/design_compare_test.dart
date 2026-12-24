@@ -1,4 +1,4 @@
-// design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+// design-14-37 / design-1-batch-d (owner rule: a visible UI change needs a mockup + the owner's
 // "yes" before it reaches main). Builds the BEFORE | AFTER owner mockups from
 // two real gallery runs of test/screenshots_test.dart: one on main ("before")
 // and one on the design branch ("after"). Both halves are real screenshots of
@@ -36,29 +36,29 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_load_error', 'bkg_load_error', 'বুকিং — লোড হয়নি', 'Bookings — load error'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — নেট নেই', 'Food calories — offline'),
+  // 46 — row 43, ride & food
+  Cmp('46_ride_food_top', 'ride_food', 'রাইড ও খাবার — শুরু', 'Ride & food — start'),
+  Cmp('46_ride_food_log', 'p3l_food', 'রাইড ও খাবার — খাবারের খাতা', 'Ride & food — food diary'),
+  // 47 — row 44, farmer mode
+  Cmp('47_farmer_home', 'farmer', 'কৃষক মোড — মূল পাতা', 'Farmer mode — home'),
+  Cmp('47_farmer_help', 'farm_help', 'কৃষক মোড — সাহায্য', 'Farmer mode — help'),
+  Cmp('47_farmer_calendar', 'farm_calendar', 'কৃষক মোড — ফসলের পঞ্জিকা', 'Farmer mode — crop calendar'),
+  Cmp('47_farmer_disease', 'farm_dz_picker', 'কৃষক মোড — রোগ চেনা', 'Farmer mode — disease check'),
+  // 48 — row 46, blood donor
+  Cmp('48_blood_hub', 'blood_hub', 'রক্তদাতা — মূল পাতা', 'Blood donors — home'),
+  Cmp('48_blood_me', 'blood_me', 'রক্তদাতা — আমার পাতা', 'Blood donors — me'),
+  Cmp('48_blood_request', 'blood_request_near', 'রক্তদাতা — কাছের অনুরোধ', 'Blood donors — a nearby request'),
+  Cmp('48_blood_error', 'blood_hub_error', 'রক্তদাতা — লোড হয়নি', 'Blood donors — load error'),
+  // 49 — row 47, floating chat bubble
+  Cmp('49_bubble_turn_on', 'bbl2_install_day', 'ভাসমান বাবল — চালু করুন', 'Chat bubbles — turn on'),
+  Cmp('49_bubble_settings', 'bbl2_settings_turn_on', 'ভাসমান বাবল — সেটিংস', 'Chat bubbles — settings'),
+  Cmp('49_bubble_cant_open', 'bbl_window_cant_open', 'ভাসমান বাবল — চ্যাট খোলেনি', 'Chat bubbles — chat did not open'),
+  Cmp('49_bubble_circle_row', 'bbl2_circle_row', 'ভাসমান বাবল — My Circle-এর সারি', 'Chat bubbles — My Circle row'),
+  // 50 — row 49, safety plans + two guardians
+  Cmp('50_safety_plan_free', 'spl_free_guardian', 'সেফটি প্ল্যান — ফ্রি', 'Safety plans — free'),
+  Cmp('50_safety_plan_family', 'spl_family_active', 'সেফটি প্ল্যান — Safe Family চালু', 'Safety plans — Safe Family on'),
+  Cmp('50_safety_ad_unlock', 'spl_ad_unlock', 'সেফটি প্ল্যান — বিজ্ঞাপনে আনলক', 'Safety plans — unlock with an ad'),
+  Cmp('50_guardians', 'g2_guardians', 'দুই অভিভাবক — কে আমাকে দেখে', 'Two guardians — who sees me'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

@@ -1,4 +1,4 @@
-# design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+# design-14-37 / design-1-batch-d (owner rule: a visible UI change needs a mockup + the owner's
 # "yes" BEFORE it reaches main). Renders the same gallery screens of
 # test/screenshots_test.dart twice — on main ("before") and on this design
 # branch ("after") — then joins each pair into one BEFORE | AFTER owner
@@ -23,7 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SHOTS: p1_agent_home,p1_agent_first_run,p1_agent_inbox,p1_agent_chat,photo_studio_free_empty,photo_studio_free_enhanced,photo_studio_pb_cards,bkg_first_run,bkg_today,bkg_load_error,bkg_book_pick,food_cal,food_cal_empty,food_cal_fail
+      # design-1-batch-d: rows 43 (ride & food), 44 (farmer), 46 (blood donor),
+      # 47 (floating chat bubble), 49 (safety plans + two guardians).
+      SHOTS: ride_food,p3l_food,farmer,farm_help,farm_calendar,farm_dz_picker,blood_hub,blood_me,blood_request_near,blood_hub_error,bbl2_install_day,bbl2_settings_turn_on,bbl_window_cant_open,bbl2_circle_row,spl_free_guardian,spl_family_active,spl_ad_unlock,g2_guardians
     steps:
       - uses: actions/checkout@v4
         with:
