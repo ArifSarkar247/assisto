@@ -253,7 +253,7 @@ class _FamLedgerHistoryPageState extends State<FamLedgerHistoryPage> {
         icon = Icons.handshake_rounded;
       case 'goal_gift':
         title = _person(e['member'], e['member_name']);
-        line = t.faHistGoalGift('${e['goal_name'] ?? ''}', _amt(e));
+        line = t.faHistGoalGift(_amt(e), '${e['goal_name'] ?? ''}');
         icon = Icons.savings_rounded;
       default: // added
         title = t.faHistAdded(by);

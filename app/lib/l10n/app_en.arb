@@ -56014,7 +56014,7 @@
   "faHistSettledToYou": "Paid you back {amount}",
   "@faHistSettledToYou": {"placeholders": {"amount": {"type": "String"}}},
   "faHistGoalGift": "Gave {amount} to \"{goal}\"",
-  "@faHistGoalGift": {"placeholders": {"goal": {"type": "String"}, "amount": {"type": "String"}}},
+  "@faHistGoalGift": {"placeholders": {"amount": {"type": "String"}, "goal": {"type": "String"}}},
   "faHistEmpty": "Nothing here yet",
   "faHistEmptySub": "Every spend, change, delete and pay-back in this family's ledger will be listed here, with who did it and when.",
   "faHistNotCounted": "Deleted — not counted in the totals",
