@@ -22,7 +22,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import (ProtectedPhone, PhoneHeartbeat, CapturedEvent,
-                     CircleMember, HEARTBEAT_RETENTION_HOURS)
+                     CircleMember, NotifEvent, HEARTBEAT_RETENTION_HOURS)
 from .i18n import req_lang, pick
 from .logic import security as sec
 from .views_security import _primary_phone, _notify_owner_and_circle
@@ -350,10 +350,12 @@ class LostModeView(APIView):
             phone.lost_since = now
         phone.save()
 
-        if was_on:
-            # rows-3-11 (privacy / no spam): lost mode was already on — a
-            # second "on" (message edit, a retry) never tells the whole
-            # circle again; the first alert stands.
+        if was_on and NotifEvent.objects.filter(
+                user=request.user, type="security",
+                meta__lost_since=phone.lost_since.isoformat()).exists():
+            # rows-3-11 (privacy / no spam): this lost episode was already
+            # announced — a second "on" (message edit, a retry) never tells
+            # the whole circle again; the first alert stands.
             return Response({"ok": True, "lost_mode": True,
                              "lost_since": phone.lost_since.isoformat()})
         when = now.strftime("%Y-%m-%d %H:%M")

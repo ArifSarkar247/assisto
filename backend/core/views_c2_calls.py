@@ -424,8 +424,11 @@ def sweep_user(user, now=None):
     now = now or timezone.now()
     if user is None:
         return
+    # rows-3-11: both accounts come with the row (the missed-call alert of
+    # a call this sweep ends reads them — 2 reads less)
     for r in CallRecord.objects.filter(
-            Q(caller=user) | Q(callee=user), state__in=CS.LIVE_STATES):
+            Q(caller=user) | Q(callee=user), state__in=CS.LIVE_STATES
+    ).select_related("caller", "callee"):
         sweep(r, now)
 
 

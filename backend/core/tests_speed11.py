@@ -26,8 +26,12 @@ from core.models import (AntiTheftEngine, AntiTheftEvent, CircleMember, Nominee,
                          PhoneHeartbeat, ProtectedPhone, User)
 
 V = "/api/v1"
-# SQL per call after rows-3-11 (CI run in owner_actions/ROWS_3_11_BN.md)
-CEILING = {"watching": 40, "state": 40, "lost_phone": 12, "timeline": 12}
+# SQL per call on the code BEFORE the fix (pre-branch checks 51625376909):
+# watching 28 with 3 other protected phones -> 78 with 29; state 19 with one
+# trusted contact -> 27 with five; lost_phone 5; timeline 4.
+QUERIES_BEFORE = {"watching": 78, "state": 27, "lost_phone": 5, "timeline": 4}
+# ceilings after rows-3-11 (checks 51625390376) — never raised
+CEILING = {"watching": 20, "state": 9, "lost_phone": 5, "timeline": 4}
 
 
 def mk(i, name=None):
