@@ -189,7 +189,7 @@ class _DirectScanScreenState extends State<DirectScanScreen> {
       final ips = await _d.localIps();
       final p = ips.where(isPrivateIpv4).toList();
       if (p.isNotEmpty) _net = '${p.first.substring(0, p.first.lastIndexOf('.'))}.x';
-    } catch (_) {}
+    } catch (_) {} // best-effort: the Wi-Fi range is only a hint in the searching line
     ScanResult r;
     try {
       r = await _d.scan(sweep: sweep);
@@ -204,42 +204,7 @@ class _DirectScanScreenState extends State<DirectScanScreen> {
   }
 
   Future<void> _typeIp() async {
-    final t = AppLocalizations.of(context);
-    final c = TextEditingController();
-    String? err;
-    final host = await showDialog<String>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
-          title: Text(t.cdrTypeIp),
-          content: TextField(
-            key: const ValueKey('cdr-ip'),
-            controller: c,
-            autofocus: true,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: t.cdrIpLabel, hintText: t.cdrIpHint, errorText: err),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(t.cdrCancel)),
-            FilledButton(
-              key: const ValueKey('cdr-ip-next'),
-              onPressed: () {
-                final v = c.text.trim();
-                final ok = RegExp(r'^(\d{1,3}\.){3}\d{1,3}(:\d{1,5})?$').hasMatch(v) &&
-                    isPrivateIpv4(v.split(':').first);
-                if (!ok) {
-                  set(() => err = t.cdrIpBad);
-                  return;
-                }
-                Navigator.of(ctx).pop(v);
-              },
-              child: Text(t.cdrNext),
-            ),
-          ],
-        ),
-      ),
-    );
-    c.dispose();
+    final host = await showDialog<String>(context: context, builder: (_) => const _IpDialog());
     if (host == null || !mounted) return;
     _open(FoundDevice(host));
   }
@@ -344,6 +309,57 @@ class _DirectScanScreenState extends State<DirectScanScreen> {
         const SizedBox(height: Gap.lg),
         DirectNote(Icons.info_outline_rounded, t.cdrGatewayLine, kind: DirectNoteKind.warn),
       ]),
+    );
+  }
+}
+
+/// "Type the IP": owns its text controller, so it is disposed only after
+/// the dialog's closing animation.
+class _IpDialog extends StatefulWidget {
+  const _IpDialog();
+  @override
+  State<_IpDialog> createState() => _IpDialogState();
+}
+
+class _IpDialogState extends State<_IpDialog> {
+  final _c = TextEditingController();
+  String? _err;
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(t.cdrTypeIp),
+      content: TextField(
+        key: const ValueKey('cdr-ip'),
+        controller: _c,
+        autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(labelText: t.cdrIpLabel, hintText: t.cdrIpHint, errorText: _err),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.cdrCancel)),
+        FilledButton(
+          key: const ValueKey('cdr-ip-next'),
+          onPressed: () {
+            final v = _c.text.trim();
+            final ok = RegExp(r'^(\d{1,3}\.){3}\d{1,3}(:\d{1,5})?$').hasMatch(v) &&
+                isPrivateIpv4(v.split(':').first);
+            if (!ok) {
+              setState(() => _err = t.cdrIpBad);
+              return;
+            }
+            Navigator.of(context).pop(v);
+          },
+          child: Text(t.cdrNext),
+        ),
+      ],
     );
   }
 }
@@ -525,7 +541,7 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
       try {
         await s.snapshot(c.no);
         pics++;
-      } catch (_) {}
+      } catch (_) {} // best-effort: the result page counts the cameras that sent a picture
     }
     var alerts = false;
     final token = rows.isEmpty ? '' : (rows.first['camera_token'] ?? '').toString();
@@ -534,7 +550,7 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
         await s.setAlarmPush(
             Uri.parse('${AppConfig.apiBase}${AppConfig.apiPrefix}/shop/hook/${info.brand}/$token'));
         alerts = true;
-      } catch (_) {}
+      } catch (_) {} // best-effort: the result page shows alerts as not set
     }
     final gw = widget.site['gateway_state'];
     final outside = widget.site['gateway'] == 'phone' && gw is Map && gw['online'] == true;
@@ -564,6 +580,7 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
   Widget _tile(DirectChannel c) {
     final t = AppLocalizations.of(context);
     final ds = DsTokens.of(context);
+    final a = AssistoTokens.of(context);
     final on = _picked.contains(c.no);
     final dead = c.online == false;
     final name = dead ? t.cdrNoSignal : c.name;
@@ -587,15 +604,16 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(DsRadius.card),
             border: Border.all(color: on ? ds.primary : ds.border, width: on ? 3 : 1),
+            // a camera tile is dark in both themes (like a video frame)
             gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: dead
-                    ? const [Color(0xFF2A2B2F), Color(0xFF232427)]
-                    : const [Color(0xFF353D4B), Color(0xFF1E232C)]),
+                    ? [a.callSurface, a.callSurface]
+                    : [Color.lerp(a.callSurface, Colors.blueGrey, 0.35)!, a.callSurface]),
           ),
           child: Stack(fit: StackFit.expand, children: [
-            Center(child: Icon(dead ? Icons.videocam_off_rounded : Icons.videocam_rounded, color: const Color(0xFF9AA0AA), size: 34)),
+            Center(child: Icon(dead ? Icons.videocam_off_rounded : Icons.videocam_rounded, color: Colors.white54, size: 34)),
             if (thumb != null)
               FutureBuilder<Uint8List>(
                 future: thumb,
@@ -608,7 +626,7 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
               end: 0,
               bottom: 0,
               child: Container(
-                color: const Color(0xE6090B0F),
+                color: Colors.black.withValues(alpha: 0.85),
                 padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 6),
                 child: Text(label,
                     maxLines: 2,
@@ -624,10 +642,10 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
               end: 6,
               child: on
                   ? Container(
-                      decoration: const BoxDecoration(color: Color(0xFF22D3EE), shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: ds.primary, shape: BoxShape.circle),
                       padding: const EdgeInsets.all(2),
-                      child: const Icon(Icons.check_rounded, size: 20, color: Color(0xFF0B1220)))
-                  : const Icon(Icons.radio_button_unchecked_rounded, size: 26, color: Color(0xFFE5E7EB)),
+                      child: Icon(Icons.check_rounded, size: 20, color: ds.onPrimary))
+                  : const Icon(Icons.radio_button_unchecked_rounded, size: 26, color: Colors.white),
             ),
           ]),
         ),

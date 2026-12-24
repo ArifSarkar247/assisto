@@ -48,6 +48,13 @@ Widget _app(Widget home, {String lang = 'en', bool dark = false, double scale = 
       home: home,
     );
 
+/// Scroll the page's list until [f] is built and on screen (the list is
+/// lazy: rows far below the first screen are not built yet).
+Future<void> _see(WidgetTester tester, Finder f, {double by = 150}) async {
+  await tester.scrollUntilVisible(f, by, scrollable: find.byType(Scrollable).first);
+  await tester.pumpAndSettle();
+}
+
 Future<AppLocalizations> _t(String lang) => AppLocalizations.delegate.load(Locale(lang));
 
 void _phone(WidgetTester tester) {
@@ -77,7 +84,9 @@ void main() {
       expect(find.text('Dahua NVR'), findsOneWidget);
       expect(find.text(t.cdrUnknownCamera), findsOneWidget);
       expect(find.text(t.cdrNoCloud), findsOneWidget);
+      await _see(tester, find.text(t.cdrGatewayLine));
       expect(find.text(t.cdrGatewayLine), findsOneWidget);
+      await _see(tester, find.text('Hikvision DVR'), by: -150);
       await tester.tap(find.text('Hikvision DVR'));
       await tester.pumpAndSettle();
       expect(find.text(t.cdrPassLocal), findsOneWidget);
@@ -102,14 +111,14 @@ void main() {
       expect(find.byKey(const ValueKey('cdr-connect')), findsOneWidget);
     });
 
-    testWidgets('current prices come from the server limits (plan cameras + extra credits per period)',
-        (tester) async {
-      _phone(tester);
-      final t = await _t('en');
-      for (final lim in [
-        watchLimits,
-        {'included_cameras': 2, 'credits_per_extra_camera': 45, 'period_days': 30},
-      ]) {
+    for (final lim in [
+      watchLimits,
+      {'included_cameras': 2, 'credits_per_extra_camera': 45, 'period_days': 30},
+    ]) {
+      testWidgets('current prices come from the server limits (plan cameras + extra credits per period) $lim',
+          (tester) async {
+        _phone(tester);
+        final t = await _t('en');
         await tester.pumpWidget(_app(DirectChannelsScreen(
             source: RecordingWatchman(),
             site: fakeSite(),
@@ -121,16 +130,17 @@ void main() {
             initialChannels: sixChannels('en'))));
         await tester.pumpAndSettle();
         final inc = '${lim['included_cameras']}';
-        expect(find.text(t.cdrCostLine(inc, '${lim['credits_per_extra_camera']}', '${lim['period_days']}')),
-            findsOneWidget);
+        final cost = find.text(t.cdrCostLine(inc, '${lim['credits_per_extra_camera']}', '${lim['period_days']}'));
+        await _see(tester, cost);
+        expect(cost, findsOneWidget);
         // the plan's included cameras are picked first (online ones only)
         expect(find.text(t.cdrWhich(inc)), findsOneWidget);
         expect(find.text(t.cdrAddN(inc)), findsOneWidget);
-      }
-      // the approved numbers: 4 cameras in the plan, 30 credits per 30 days
-      expect(t.cdrCostLine('4', '30', '30'),
-          'Your plan includes 4 cameras. Each extra one costs 30 credits per 30 days.');
-    });
+        // the approved numbers: 4 cameras in the plan, 30 credits per 30 days
+        expect(t.cdrCostLine('4', '30', '30'),
+            'Your plan includes 4 cameras. Each extra one costs 30 credits per 30 days.');
+      });
+    }
 
     testWidgets('add: password stays on the phone, server gets host/channel/user only, result is honest',
         (tester) async {
@@ -174,6 +184,7 @@ void main() {
       expect(find.text(t.cdrChkAlertsOn), findsOneWidget);
       expect(find.text(t.cdrChkPlaybackSub), findsOneWidget);
       expect(find.text(t.cdrChkOutsideNo), findsOneWidget);
+      await _see(tester, find.byKey(const ValueKey('cdr-chk-outside')));
       await tester.tap(find.byKey(const ValueKey('cdr-chk-outside')));
       await tester.pumpAndSettle();
       expect(find.text(t.cdrOutsideHowBody), findsOneWidget);
@@ -205,6 +216,7 @@ void main() {
       expect((await DirectVault(box: box).all()).single.chosen.map((c) => c.no), [1, 2]);
       // the two added channels left the grid; adding again never repeats them
       expect(find.byKey(const ValueKey('cdr-ch-1')), findsNothing);
+      await _see(tester, find.byKey(const ValueKey('cdr-ch-3')));
       expect(find.byKey(const ValueKey('cdr-ch-3')), findsOneWidget);
     });
 
@@ -225,27 +237,27 @@ void main() {
       expect(find.text(t.cdrErrWrongPassLeft('3')), findsOneWidget);
     });
 
-    testWidgets('bn + dark + 200 % text: the three pages never overflow', (tester) async {
-      _phone(tester);
-      for (final lang in ['bn', 'en']) {
-        for (final page in <Widget>[
-          DirectScanScreen(source: RecordingWatchman(), site: fakeSite(), limits: watchLimits, deps: _deps()),
-          DirectChannelsScreen(
-              source: RecordingWatchman(),
-              site: fakeSite(),
-              limits: watchLimits,
-              host: '192.168.0.64',
-              brand: 'hikvision',
-              deps: _deps(),
-              initialSession: FakeDirectSession(),
-              initialChannels: sixChannels(lang)),
-        ]) {
-          await tester.pumpWidget(_app(page, lang: lang, dark: true, scale: 2.0));
+    for (final lang in ['bn', 'en']) {
+      for (final (name, page) in <(String, Widget Function())>[
+        ('scan', () => DirectScanScreen(source: RecordingWatchman(), site: fakeSite(), limits: watchLimits, deps: _deps())),
+        ('channels', () => DirectChannelsScreen(
+            source: RecordingWatchman(),
+            site: fakeSite(),
+            limits: watchLimits,
+            host: '192.168.0.64',
+            brand: 'hikvision',
+            deps: _deps(),
+            initialSession: FakeDirectSession(),
+            initialChannels: sixChannels(lang))),
+      ]) {
+        testWidgets('bn + dark + 200 % text: the three pages never overflow: $name $lang', (tester) async {
+          _phone(tester);
+          await tester.pumpWidget(_app(page(), lang: lang, dark: true, scale: 2.0));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-        }
+        });
       }
-    });
+    }
   });
 
   group('06 digital legacy', () {
@@ -268,26 +280,29 @@ void main() {
       for (final d in ['90', '93', '96']) {
         expect(find.text(t.lgcDay(d)), findsWidgets);
       }
+      await _see(tester, find.text(t.lgcTwoNames('Rina', 'Uncle')));
       expect(find.text(t.lgcTwoNames('Rina', 'Uncle')), findsOneWidget);
+      await _see(tester, find.text(t.lgcNeverSilent));
       expect(find.text(t.lgcNeverSilent), findsOneWidget);
     });
 
-    testWidgets('SMS/call step: honest skipped line unless the gateway is set AND the cost covered',
-        (tester) async {
-      _phone(tester);
-      final t = await _t('en');
-      for (final (why, text) in [
-        ('sms_gateway_not_set', t.lgcStepSmsOffGateway),
-        ('cost_not_covered', t.lgcStepSmsOffCost),
-        ('', t.lgcStepSmsOnly), // SMS on; no voice-call gateway exists yet
-      ]) {
+    for (final why in ['sms_gateway_not_set', 'cost_not_covered', '']) {
+      testWidgets('SMS/call step: honest skipped line unless the gateway is set AND the cost covered ($why)',
+          (tester) async {
+        _phone(tester);
+        final t = await _t('en');
+        final text = switch (why) {
+          'sms_gateway_not_set' => t.lgcStepSmsOffGateway,
+          'cost_not_covered' => t.lgcStepSmsOffCost,
+          _ => t.lgcStepSmsOnly, // SMS on; no voice-call gateway exists yet
+        };
         await tester.pumpWidget(_app(LegacyRuleScreen(source: FakeLegacy(smsWhy: why))));
         await tester.pumpAndSettle();
-        expect(tester.widget<Text>(find.byKey(const ValueKey('lgc-step-1'))).data, text, reason: why);
-      }
-      // the free steps are always listed as they are
-      expect(find.text(t.lgcStepPush), findsOneWidget);
-    });
+        expect(tester.widget<Text>(find.byKey(const ValueKey('lgc-step-1'))).data, text);
+        // the free steps are always listed as they are
+        expect(find.text(t.lgcStepPush), findsOneWidget);
+      });
+    }
 
     testWidgets('save: window + nominees + exactly 2 trusted people; fewer is refused before sending',
         (tester) async {
@@ -300,6 +315,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(t.lgcErrTwo), findsOneWidget);
       expect(f.saves, isEmpty);
+      await _see(tester, find.byKey(const ValueKey('lgc-choose')));
       await tester.tap(find.byKey(const ValueKey('lgc-choose')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('lgc-person-21')));
@@ -308,6 +324,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('lgc-pick-done')));
       await tester.pumpAndSettle();
+      await _see(tester, find.byKey(const ValueKey('lgc-window-30')), by: -150);
       await tester.tap(find.byKey(const ValueKey('lgc-window-30')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('lgc-save')));
@@ -349,9 +366,11 @@ void main() {
       for (final k in ['documents', 'insurance']) {
         expect(find.byKey(ValueKey('lgc-open-$k')), findsNothing);
       }
-      expect(find.text(t.lgcPasswords), findsOneWidget);
-      expect(find.text(t.lgcChats), findsOneWidget);
-      expect(find.text(t.lgcViewOnly), findsOneWidget);
+      for (final x in [t.lgcPasswords, t.lgcChats, t.lgcViewOnly]) {
+        await _see(tester, find.text(x));
+        expect(find.text(x), findsOneWidget);
+      }
+      await _see(tester, find.byKey(const ValueKey('lgc-open-emergency')), by: -150);
       await tester.tap(find.byKey(const ValueKey('lgc-open-emergency')));
       await tester.pumpAndSettle();
       expect(f.views, ['emergency']);
@@ -359,18 +378,18 @@ void main() {
       expect(find.byType(TextField), findsNothing); // nothing can be changed
     });
 
-    testWidgets('bn + dark + 200 % text: both pages never overflow', (tester) async {
-      _phone(tester);
-      for (final lang in ['bn', 'en']) {
-        for (final page in <Widget>[
-          LegacyRuleScreen(source: FakeLegacy(lang: lang, state: 'trusted')),
-          LegacyGrantScreen(source: FakeLegacy(lang: lang), grant: fakeGrant(lang)),
-        ]) {
-          await tester.pumpWidget(_app(page, lang: lang, dark: true, scale: 2.0));
+    for (final lang in ['bn', 'en']) {
+      for (final (name, page) in <(String, Widget Function())>[
+        ('rule', () => LegacyRuleScreen(source: FakeLegacy(lang: lang, state: 'trusted'))),
+        ('grant', () => LegacyGrantScreen(source: FakeLegacy(lang: lang), grant: fakeGrant(lang))),
+      ]) {
+        testWidgets('bn + dark + 200 % text: both pages never overflow: $name $lang', (tester) async {
+          _phone(tester);
+          await tester.pumpWidget(_app(page(), lang: lang, dark: true, scale: 2.0));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-        }
+        });
       }
-    });
+    }
   });
 }
