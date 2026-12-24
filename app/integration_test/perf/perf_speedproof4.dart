@@ -14,6 +14,11 @@
 //
 // Data: seed_perf's made-up Dhaka area (3,500 emergency places) and the
 // small sample Dhaka transit network (Farmgate -> Motijheel).
+//
+// city-blood-best: flow "sz46" (board row 46, Blood donor) — the hub opens
+// cold / warm and lists donors from seed_perf's 3,220 made-up donors (user
+// A is a B+ donor in Dhaka, so the hub searches by itself), another blood
+// group, the urgent request form.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -23,6 +28,9 @@ import 'package:assisto/ds/ds_feedback.dart' show DsSkeleton;
 import 'package:assisto/nearby/area_cache.dart';
 import 'package:assisto/nearby/phone_country.dart';
 import 'package:assisto/push/push_service.dart' show appNavigatorKey;
+import 'package:assisto/ds/ds_surfaces.dart' show DsSurface;
+import 'package:assisto/screens/blood/blood_hub_screen.dart';
+import 'package:assisto/screens/blood/blood_request_form_screen.dart';
 import 'package:assisto/screens/city/city_metro_screen.dart';
 import 'package:assisto/screens/city/city_service_screen.dart';
 import 'package:assisto/screens/nearby_screen.dart';
@@ -204,6 +212,17 @@ bool _metroFare() =>
         .evaluate()
         .isNotEmpty;
 
+/// Blood hub: the donor list + header numbers are on screen, nothing loading.
+bool _bloodList() {
+  final es = find.byType(BloodHubScreen).evaluate();
+  if (es.isEmpty || _loadingUnder(es.first)) return false;
+  return find.byKey(const ValueKey('bp-counts')).evaluate().isNotEmpty &&
+      find
+          .byWidgetPredicate((w) => w.key is ValueKey && RegExp(r'^bp-donor-\d+$').hasMatch('${(w.key as ValueKey).value}'))
+          .evaluate()
+          .isNotEmpty;
+}
+
 void registerSpeedproofSzFlows() {
   // ------------------------------------------------- row 53: Nearby
   perfFlow(
@@ -355,6 +374,57 @@ void registerSpeedproofSzFlows() {
               (_metroFare() || find.byKey(const ValueKey('city_metro_pair_none')).evaluate().isNotEmpty);
         }, sameRoute: true);
       });
+      await _pop(f);
+      await p.memory('after');
+    },
+  );
+  // ------------------------------------------------- row 46: Blood donor
+  perfFlow(
+    'sz46_blood',
+    '৪৬. রক্তদাতা',
+    'Blood donor: hub + donor list cold/warm (3,220 made-up donors), another blood group, '
+        'urgent request form',
+    (p) async {
+      final f = p.f;
+      await f.backToHome();
+      for (final k in const ['cold', 'warm']) {
+        await _guard(p, 'blood_hub_$k', () async {
+          await _push(p, 'blood_hub_$k', const BloodHubScreen(), _bloodList);
+        });
+        if (k == 'cold') {
+          await _pop(f);
+          await f.pumpFor(const Duration(milliseconds: 600));
+        }
+      }
+      await f.pumpFor(const Duration(seconds: 1));
+      // another group (O-): the server searches again -> new list + numbers
+      await _guard(p, 'blood_group_switch', () async {
+        final from = f.h.recorder.hits.length;
+        final cell = f.tester.widget<DsSurface>(find.byKey(const ValueKey('bp-g-O-')));
+        await _timed(
+          p,
+          'blood_group_switch',
+          () => cell.onTap?.call(),
+          () =>
+              f.h.recorder.hits.skip(from).any((x) => x.path.startsWith('/blood-panel/donors')) &&
+              _bloodList(),
+          sameRoute: true,
+        );
+      });
+      await f.pumpFor(const Duration(milliseconds: 600));
+      // the urgent request form ("Need blood urgently")
+      await _guard(p, 'blood_request_form', () async {
+        final btn = f.tester.widget<ButtonStyleButton>(find.byKey(const ValueKey('bp-hero-request')));
+        await _timed(
+          p,
+          'blood_request_form',
+          () => btn.onPressed?.call(),
+          () =>
+              find.byType(BloodRequestFormScreen).evaluate().isNotEmpty &&
+              find.byKey(const ValueKey('bp-req-hospital')).evaluate().isNotEmpty,
+        );
+      });
+      await _pop(f);
       await _pop(f);
       await p.memory('after');
     },

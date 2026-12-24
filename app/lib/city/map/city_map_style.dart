@@ -186,6 +186,16 @@ class CityMapStyle {
   static int packBytes(Map<String, dynamic> m) =>
       (m['files'] as List).fold<int>(0, (a, f) => a + (((f as Map)['bytes'] as num?)?.toInt() ?? 0));
 
+  /// city-blood-best: the size shown BEFORE the download — every file the
+  /// phone fetches (map tiles + Bangla fonts + icons). Newer manifests carry
+  /// `total_bytes`; an older one only lists the tiles (then that sum).
+  static int packBytesShown(Map<String, dynamic> m) {
+    final tiles = packBytes(m);
+    final raw = m['total_bytes'];
+    final total = raw is num ? raw.toInt() : 0;
+    return total > tiles ? total : tiles;
+  }
+
   /// Download every file (resumes with HTTP Range), verify sha256, then mark
   /// the pack ready. [progress] gets 0..1. Returns true when ready.
   Future<bool> downloadPack(ApiClient api, Map<String, dynamic> m, {void Function(double)? progress}) async {
