@@ -640,7 +640,14 @@ class GroupCallController extends ChangeNotifier {
       return;
     }
     // legs
+    // speed-slow3: the new legs are set up AT THE SAME TIME. One after the
+    // other, the second person's peer + offer waited for the first one's
+    // (peer, backlog read, offer, send: ~2-3.5 s each on the CI emulator), so
+    // with 2 new people the last pair started ~6 s after the call screen.
+    // Each leg keeps its own strict order (_serial); _openLeg registers the
+    // leg before its first await, so the loop below still sees it.
     final live = <int>{};
+    final opening = <Future<void>>[];
     for (final l in (s['legs'] as List? ?? const []).whereType<Map>()) {
       final id = (l['call_id'] as num?)?.toInt();
       final peer = (l['peer_id'] as num?)?.toInt();
@@ -651,12 +658,13 @@ class GroupCallController extends ChangeNotifier {
         for (final old in _legs.values.where((x) => x.peerId == peer).toList()) {
           await _closeLeg(old.callId);
         }
-        await _openLeg(id, peer, l['offerer'] == true);
+        opening.add(_openLeg(id, peer, l['offerer'] == true));
       }
     }
     for (final id in _legs.keys.toList()) {
       if (!live.contains(id)) await _closeLeg(id);
     }
+    if (opening.isNotEmpty) await Future.wait(opening);
     for (final t in _tiles.values) {
       final leg = _legs.values.where((l) => l.peerId == t.userId);
       t.legId = leg.isEmpty ? null : leg.first.callId;
@@ -728,13 +736,19 @@ class GroupCallController extends ChangeNotifier {
     log.add('leg+$id peer=$peer ${offerer ? 'offer' : 'answer'}');
     try {
       await media.addPeer(id, _ice, video: isVideo);
+      if (leg.closed || isEnded) {
+        // speed-slow3: the leg was closed while its peer was being made
+        // (legs now open side by side) — never leave a live peer (mic /
+        // camera tracks) behind for it
+        await media.closePeer(id);
+        return;
+      }
       leg.peerReady = true;
       log.add('peer $id'); // speed-slow3: setup timeline
     } catch (e) {
       callLog('group_call#6', e);
       return;
     }
-    if (leg.closed) return;
     // an offer / ICE sent before this phone listened
     try {
       for (final e in await signaling.backlog(id)) {
@@ -745,9 +759,13 @@ class GroupCallController extends ChangeNotifier {
     }
     if (leg.closed) return;
     if (offerer) {
-      await _serial(leg, () async {
+      // speed-slow3: queued on the leg, not awaited — the snapshot that
+      // opened this leg no longer holds every later snapshot (a person who
+      // joined meanwhile) until this offer is made and sent (CI: the next
+      // person's leg waited ~3.7 s for it)
+      unawaited(_serial(leg, () async {
         if (leg.gen == 0) await _sendOfferNow(leg);
-      });
+      }));
     } else if (!leg.remoteSet) {
       // the offerer sends its offer when it sees the leg; if none comes
       // (it went to a handed-over 1:1 screen, or was lost) ask for one.
@@ -884,7 +902,12 @@ class GroupCallController extends ChangeNotifier {
     final data = (p['data'] is Map)
         ? (p['data'] as Map).cast<String, dynamic>()
         : const <String, dynamic>{};
-    await _onSignal(leg, kind, data);
+    // speed-slow3: queued on THIS leg's own strict order (_serial keeps the
+    // arrival order), not awaited here — the one event chain of all legs
+    // used to wait for this leg's slow step (an offer being made, an answer
+    // being set up), so the other person's offer / ICE sat behind it (CI: an
+    // offer answered ~5 s after it arrived).
+    unawaited(_onSignal(leg, kind, data));
   }
 
   Future<void> _onSignal(_Leg leg, String kind, Map<String, dynamic> data) =>

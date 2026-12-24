@@ -266,11 +266,26 @@ def _meta():
     }
 
 
+@lru_cache(maxsize=1)
+def _raw_sources():
+    """{train no: its "source" block} from br_trains.json, read ONCE.
+
+    speed-slow3 (board row 51): _geo_train used to parse the whole 0.47 MB
+    file again for EVERY train (322 parses) to read this one block, so the
+    first train request of a fresh worker (Owner Admin -> Train timetable,
+    train search, Safe Journey's train flow) took ~4.4 s in CI. The first
+    train with a number wins, as before (next() over the file order)."""
+    out = {}
+    for x in _read("br_trains.json")["trains"]:
+        out.setdefault(x["no"], x.get("source") or {})
+    return out
+
+
 def _geo_train(t):
     """The official train in the shape core.logic.train_geo has always used.
     Stop "km" = metres along this train's path / 1000 (positions and stops
     agree); the official distance stays in "km_official"."""
-    raw = next((x for x in _read("br_trains.json")["trains"] if x["no"] == t["no"]), {})
+    source = _raw_sources().get(t["no"]) or {}
     stops = [{"st": s["st"], "km": round((s.get("ch") or 0.0) / 1000.0, 3),
               "km_official": s["km"], "arr": s["arr"], "dep": s["dep"],
               "arr_day": s["arr_day"], "dep_day": s["dep_day"]} for s in t["stops"]]
@@ -279,7 +294,7 @@ def _geo_train(t):
             "arr_day": t.get("arr_day") or 0, "off_days": t["off_days"], "stops": stops,
             "path": t["path"], "km": round(stops[-1]["km"], 1), "approved": False,
             "lowq": t.get("lowq") or [],
-            "status": t["status"], "kind": t["kind"], "source": raw.get("source") or {}}
+            "status": t["status"], "kind": t["kind"], "source": source}
 
 
 @lru_cache(maxsize=1)

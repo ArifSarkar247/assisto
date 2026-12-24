@@ -111,6 +111,12 @@ jobs:
           timeout 600 python manage.py migrate --settings=assisto_backend.settings_ci -v 0
           timeout 300 python manage.py seed_reality --settings=assisto_backend.settings_ci --out "$PERF_OUT/seed.json"
           timeout 300 python manage.py seed_perf --settings=assisto_backend.settings_ci --out "$PERF_OUT/seed_perf.json"
+          # speed-slow3 (row 31): the live server prepares the Quran verse page's
+          # answers ahead (minute job quran_prepare: meaning texts + pronunciation
+          # on the shared disk copy) — this server gets the same state. A
+          # QuranEnc outage only leaves the meaning to the first request.
+          timeout 900 python manage.py quran_prepare --all --settings=assisto_backend.settings_ci \
+            || echo "::warning::quran_prepare did not finish (the first Quran open prepares on demand)"
       - name: Start Django on :8700 (10.0.2.2:8700 from the emulator)
         working-directory: backend
         run: |
