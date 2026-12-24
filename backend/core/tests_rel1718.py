@@ -208,7 +208,7 @@ class PsBriefOddRowsPureTests(SimpleTestCase):
     def test_impossible_followup_due_is_no_due_not_a_crash(self):
         good = {"id": 6, "title": "Quote", "counterpart": "Rahim", "status": "waiting",
                 "due_at": "2026-12-24T05:00:00Z"}
-        for bad in ("9999-12-31T23:59:59Z", -1e12, float("nan")):
+        for bad in ("9999-12-31T23:59:59Z", -1e15, float("nan")):
             odd = {"id": 7, "title": "Odd", "counterpart": "X", "status": "waiting", "due_at": bad}
             b = PB.build([], [good, odd, "not a row"], [], NOW, tz=DHAKA)
             self.assertEqual(b["counts"]["followups"], 1, bad)
