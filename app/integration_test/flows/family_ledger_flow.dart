@@ -99,7 +99,7 @@ void registerFamLedgerFlows() {
       if (n != 1) throw TestFailure('A sees $n copies of B\'s spend (want 1)');
       await f.tap(find.byTooltip(f.t.refresh).first, settleSeconds: 3);
       await f.scrollToBuilt(find.text(noteB), seconds: 20, what: 'B\'s spend on A\'s ledger');
-      // who wrote it is proven on the server (the card line awaits the owner's yes)
+      // who wrote it is proven on the server (the card line: flow 13e)
       final mineRow = (all['expenses'] as List).cast<Map>().firstWhere((e) => e['id'] == eid);
       if (mineRow['added_by'] != 'u$bId' || '${mineRow['added_by_name']}'.isEmpty) {
         throw TestFailure('A does not see that B wrote it: $mineRow');
