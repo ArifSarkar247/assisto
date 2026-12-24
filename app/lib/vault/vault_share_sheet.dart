@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/app_localizations.dart';
+import '../screens/vault_screen.dart' show VaultScreen;
 import '../theme.dart' show AType, Gap;
 import '../widgets/app_sheet.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
@@ -195,7 +196,7 @@ class _VaultShareSheetState extends State<VaultShareSheet> {
             const SizedBox(height: Gap.xs),
             SelectableText(link, key: const Key('share_link'), style: AType.bodySmall),
             Wrap(spacing: Gap.sm, children: [
-              DsButton(buttonKey: const Key('share_send'), onPressed: () => Share.share(t.vaultShareText(link)), icon: Icons.send_rounded, label: t.vaultShareSend),
+              DsButton(buttonKey: const Key('share_send'), onPressed: () => VaultScreen.handoff(() => Share.share(t.vaultShareText(link))), icon: Icons.send_rounded, label: t.vaultShareSend),
               DsButton.secondary(onPressed: () {
                   Clipboard.setData(ClipboardData(text: link));
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.vaultShareCopied)));

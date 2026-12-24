@@ -330,7 +330,30 @@ def fake_sales_reply(system, prompt):
     return json.dumps({"reply": line, "confidence": conf}, ensure_ascii=False)
 
 
+# priv-30: Life English / language-pack role-play (core.lp_views +
+# core.learn_views). The real views run (router, credits, the cut-answer
+# refund, whole sentences only); only these words are fake. A learner line
+# with "CUT-CI" is answered with a reply cut at the output limit, mid-word.
+_ROLEPLAY = ("You are role-playing to help a Bangladeshi learner",
+             "You are a language practice partner inside a phone app")
+
+
+def fake_roleplay(prompt):
+    cut = "CUT-CI" in (prompt or "")
+    if cut:
+        text = '{"reply":"Sure. Please show me your NID card (CI). Then we can op'
+    else:
+        text = json.dumps({"reply": "Thank you. How can I help you today? (CI)", "fix": None,
+                           "fix_en": "", "fix_bn": ""})
+    record("ai_roleplay", cut=cut)
+    return text, cut
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
+    if any(m in (system or "") + (prompt or "") for m in _ROLEPLAY):
+        text, cut = fake_roleplay(prompt or "")
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
     if _SALES in (prompt or "") + (system or ""):
         text = fake_sales_reply(system, prompt)
         itok = (len(system or "") + len(prompt or "")) // 4 + 1

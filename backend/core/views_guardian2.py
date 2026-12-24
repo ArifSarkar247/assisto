@@ -24,7 +24,11 @@ def _err(e):
 
 class GuardianLinksView(APIView):
     def get(self, request):
-        return Response(GL.overview(request.user))
+        # speed4252: the children list, nicknames and the pricing config are
+        # read once for the whole answer (core.req_memo / billing.config_scope)
+        from . import billing, req_memo
+        with req_memo.scope(), billing.config_scope():
+            return Response(GL.overview(request.user))
 
 
 class GuardianInviteView(APIView):

@@ -13,7 +13,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show compute, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 /// One place row of an area (server FIELDS: id, cat, name, name_en, lat,
@@ -155,6 +155,16 @@ class EmergencyArea {
       };
 }
 
+/// speed-53-61: a saved area is ~300 KB of JSON in a big city — decoding or
+/// encoding it on the UI thread froze a 2 GB phone for a moment. Above this
+/// size the work runs on a background isolate (same result, same file).
+const int kAreaOffThreadChars = 64 * 1024;
+
+EmergencyArea? _areaFromRaw(String raw) =>
+    EmergencyArea.fromServer((jsonDecode(raw) as Map).cast<String, dynamic>());
+
+String _encodeShape(Map<String, dynamic> shape) => jsonEncode(shape);
+
 /// Where the areas live. Prod: files under the app support dir.
 abstract class AreaStore {
   Future<String?> read(String name);
@@ -258,19 +268,34 @@ class AreaCache {
     return lat >= d('lat0') && lat < d('lat1') && lon >= d('lon0') && lon < d('lon1');
   }
 
+  List<Map<String, dynamic>> _hits(List<Map<String, dynamic>> idx, double lat, double lon) {
+    final own = '${lat.floor()}:${lon.floor()}';
+    return idx.where((e) => _has(e, lat, lon)).toList()
+      ..sort((a, b) => (a['key'] == own ? 0 : 1).compareTo(b['key'] == own ? 0 : 1));
+  }
+
+  /// speed-53-61: the version token of the area [lookup] tries first, read
+  /// from the small index only ('' = nothing saved here). Lets the screen ask
+  /// the server while the (big) saved area is still being read.
+  Future<String> savedVersion(double lat, double lon) async {
+    try {
+      final hits = _hits(await _readIndex(), lat, lon);
+      return hits.isEmpty ? '' : '${hits.first['version'] ?? ''}';
+    } catch (_) {
+      return '';
+    }
+  }
+
   /// The saved area covering (lat, lon); prefers the one centred on the
   /// point's own tile. Null = nothing saved here (or storage unavailable).
   Future<EmergencyArea?> lookup(double lat, double lon) async {
     final idx = await _readIndex();
-    final own = '${lat.floor()}:${lon.floor()}';
-    final hits = idx.where((e) => _has(e, lat, lon)).toList()
-      ..sort((a, b) => (a['key'] == own ? 0 : 1).compareTo(b['key'] == own ? 0 : 1));
+    final hits = _hits(idx, lat, lon);
     for (final e in hits) {
       try {
         final raw = await store.read('area_${e['key']}');
         if (raw == null) continue;
-        final a = EmergencyArea.fromServer(
-            (jsonDecode(raw) as Map).cast<String, dynamic>());
+        final a = raw.length > kAreaOffThreadChars ? await compute(_areaFromRaw, raw) : _areaFromRaw(raw);
         if (a == null) continue;
         e['used'] = clock().millisecondsSinceEpoch;
         await _writeIndex(idx);
@@ -286,7 +311,9 @@ class AreaCache {
   /// Save an area, then evict least-recently-used ones over the caps (the
   /// area just saved is never evicted).
   Future<void> put(EmergencyArea a) async {
-    final raw = jsonEncode(a.toServerShape());
+    final shape = a.toServerShape();
+    // ~95 characters a place: a big area is encoded off the UI thread
+    final raw = a.places.length * 95 > kAreaOffThreadChars ? await compute(_encodeShape, shape) : jsonEncode(shape);
     await store.write('area_${a.key}', raw);
     final idx = (await _readIndex())..removeWhere((e) => e['key'] == a.key);
     idx.add({

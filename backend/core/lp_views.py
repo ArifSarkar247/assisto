@@ -322,7 +322,21 @@ class LpRoleplayView(_LpView):
             return R({"ai_state": st, "reply": None, "fix": None})
         except Exception:  # noqa: BLE001
             return R({"ai_state": "busy", "reply": None, "fix": None})
-        reply, fix = role_reply(text)
+        cut = bool(meta.get("truncated"))
+        reply, fix = role_reply(text, cut=cut)
+        if reply and cut:
+            # priv-30 (owner rule: a cut answer is never charged as complete):
+            # the model hit its output limit — the learner still gets the
+            # whole sentences, but the turn is free (credits back, no free
+            # turn used) and a correction from a cut answer is not trusted
+            charged = 0 if free else int(meta.get("charged") or 0)
+            if charged:
+                from . import billing
+                billing.credit(request.user, "adjust", charged, note="ai_refund learn.roleplay cut",
+                               spend_ref=meta.get("spend_ref") or None)
+            return R({"ai_state": "used", "reply": reply[:800], "fix": None, "free": free,
+                      "credits_used": 0, "refunded": charged, "cut": True,
+                      "ai_left_today": LV.quota_left(request.user)})
         if not reply:
             # gap-lp: never show raw / cut JSON as the officer's line, and an
             # unusable answer costs nothing (no free turn used, credits back)
@@ -339,10 +353,17 @@ class LpRoleplayView(_LpView):
                   "ai_left_today": LV.quota_left(request.user)})
 
 
-def role_reply(text):
+def _whole_sentences(out):
+    ends = [i for i, ch in enumerate(out) if ch in ".?!"]
+    return out[:ends[-1] + 1].strip() if ends else ""
+
+
+def role_reply(text, cut=False):
     """(reply, fix) from the model's role-play answer. gap-lp: a cut or broken
     JSON answer never reaches the learner as raw '{"reply": ...' text — the
-    reply string is pulled out, or ('', None) when there is none."""
+    reply string is pulled out, or ('', None) when there is none.
+    priv-30: `cut` = the model stopped at its output limit; a plain-text
+    answer is then kept to whole sentences too (never ends mid-word)."""
     import json
     import re
     raw = (text or "").strip()
@@ -367,9 +388,10 @@ def role_reply(text):
         except ValueError:
             out = g.group(1).replace('\\"', '"').strip()
         if not g.group(2):           # cut mid-line: keep whole sentences only
-            ends = [i for i, ch in enumerate(out) if ch in ".?!"]
-            out = out[:ends[-1] + 1] if ends else ""
+            out = _whole_sentences(out)
         return out, None
+    if cut:
+        return _whole_sentences(raw), None
     return raw, None
 
 

@@ -77,7 +77,7 @@ class _BloodThreadScreenState extends State<BloodThreadScreen>
   Future<void> _send() async {
     final t = AppLocalizations.of(context);
     final text = _ctrl.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || _sending) return; // rel-46: never sent twice
     setState(() => _sending = true);
     try {
       final r = await _api.bpSend(widget.threadId, text);

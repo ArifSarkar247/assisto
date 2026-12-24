@@ -130,7 +130,9 @@ void main() {
       final api = _PsApi();
       await tester.pumpWidget(_app(_stub(api, 'en'), const PsTodayScreen()));
       await _settle(tester);
-      expect(api.paths, contains('/ps/today'));
+      // rows-15-17: the brief is asked for on THIS phone's clock
+      expect(api.paths,
+          contains('/ps/today?tz_offset_min=${DateTime.now().timeZoneOffset.inMinutes}'));
       expect(find.text("Today's meetings"), findsOneWidget);
       expect(find.textContaining('Bank loan meeting'), findsWidgets);
       expect(find.byKey(const ValueKey('ps-tell-7')), findsOneWidget);

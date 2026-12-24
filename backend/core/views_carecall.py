@@ -23,7 +23,7 @@ from .i18n import pick, req_lang
 _MSG = {
     "off": ("কেয়ার কল এখন বন্ধ আছে।", "Care Call is switched off right now."),
     "not_found": ("পাওয়া যায়নি।", "Not found."),
-    "not_in_circle": ("এই মানুষটি আপনার My Circle-এর পরিবারে নেই। আগে My Circle-এ যোগ করুন।",
+    "not_in_circle": ("এই মানুষটি “আমার সার্কেল”-এ আপনার পরিবারের তালিকায় নেই। আগে তাঁকে “আমার সার্কেল”-এ যোগ করুন।",
                       "This person is not in your My Circle family. Add them to My Circle first."),
     "receiver_stopped": ("উনি আপনার কেয়ার কল বন্ধ রেখেছেন। উনি আবার চালু করলে পাঠাতে পারবেন।",
                          "They have turned off Care Calls from you. You can send again once they turn it back on."),
@@ -41,9 +41,9 @@ _MSG = {
     "bad_date": ("এক বছরের মধ্যে একটা তারিখ বেছে নিন।", "Pick a date within one year."),
     "bad_days": ("অন্তত একটা দিন বেছে নিন।", "Pick at least one day."),
     "bad_voice": ("রেকর্ডটা পড়া গেল না। আবার রেকর্ড করুন।", "The recording could not be read. Please record again."),
-    "voice_too_long": ("রেকর্ড সর্বোচ্চ {n} সেকেন্ড।", "The recording can be up to {n} seconds."),
+    "voice_too_long": ("রেকর্ড সর্বোচ্চ {n} সেকেন্ডের হতে পারে।", "The recording can be up to {n} seconds."),
     "bad_ack": ("উত্তরটা বোঝা গেল না।", "That answer could not be read."),
-    "snooze_limit": ("আর পরে করা যাবে না — এখন করে 'হয়ে গেছে' চাপুন।",
+    "snooze_limit": ("আর পিছিয়ে দেওয়া যাবে না — এখনই কাজটি করে 'হয়ে গেছে' চাপুন।",
                      "No more snoozes — please do it now and tap Done."),
     "bad_quiet": ("শুরু ও শেষের সময় দুটোই দিন।", "Give both a start and an end time."),
 }

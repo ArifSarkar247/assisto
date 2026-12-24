@@ -59,7 +59,7 @@ Map<String, dynamic> fakePsecBrief() => {
     };
 
 Map<String, dynamic>? fakePsecGet(String path, bool empty) {
-  if (path != '/ps/today') return null;
+  if (path.split('?').first != '/ps/today') return null; // rows-15-17: ?tz_offset_min=
   if (empty) {
     return {'date': '2026-11-02', 'next': null, 'sections': <dynamic>[],
       'counts': <String, dynamic>{}, 'empty': true, 'ai_used': false};

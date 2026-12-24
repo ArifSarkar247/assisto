@@ -85,7 +85,29 @@ def member_row(edge, create=False):
     peer = edge_peer(edge)
     if peer is None:
         return None, None
-    return _row("member", pair_key(edge.user_id, peer.pk), create), peer
+    key = pair_key(edge.user_id, peer.pk)
+    if not create:
+        # speed359: once per read-only request (req_memo scope; outside a
+        # scope this is the plain read, as before)
+        from .req_memo import memo
+        return memo(("decor.member", key), lambda: _row("member", key)), peer
+    return _row("member", key, create), peer
+
+
+def prime_member_rows(uid, peer_ids):
+    """speed359: the 1:1 decor rows of `uid` with every peer in `peer_ids`, in
+    ONE query, into the request memo (a list view then reads none per row).
+    Does nothing outside a req_memo scope."""
+    from .models import ChatDecor
+    from .req_memo import active, prime
+    if not active():
+        return
+    keys = {pair_key(uid, p) for p in peer_ids if p and int(p) != int(uid)}
+    if not keys:
+        return
+    got = {r.key: r for r in ChatDecor.objects.filter(kind="member", key__in=keys)}
+    for k in keys:
+        prime(("decor.member", k), got.get(k))
 
 
 def group_row(group, create=False):
@@ -161,7 +183,11 @@ def nickname_seen_by(viewer, target, group=None):
             return ""
         if group is not None:
             return nick_of(group_row(group), target.pk)
-        return nick_of(_row("member", pair_key(viewer.pk, target.pk)), target.pk)
+        # speed4252: the pair's decor row once per read-only request (both
+        # directions of a pair share it)
+        from .req_memo import memo
+        key = pair_key(viewer.pk, target.pk)
+        return nick_of(memo(("decor.member", key), lambda: _row("member", key)), target.pk)
     except Exception:
         return ""
 

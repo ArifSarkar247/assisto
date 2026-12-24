@@ -14,4 +14,9 @@ class PsTodayView(APIView):
             return Response({"error": "feature_off",
                              "detail": "এই ফিচারটি এখনো চালু হয়নি।" if bn
                              else "This feature is not available yet."}, status=403)
-        return Response(S.today(request.user))
+        # rows-15-17: the brief is built on the PHONE's clock. Meeting times
+        # are saved as the phone's local wall time, so a phone that is not
+        # on Dhaka time (a Probashi user in Riyadh, the CI emulator on UTC)
+        # got "today", "next in …" and overdue judged on the wrong clock.
+        return Response(S.today(request.user,
+                                tz=S.tz_from_offset(request.query_params.get("tz_offset_min"))))

@@ -63,9 +63,13 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final places = await _store.places();
-    final trips = await _store.recentTrips();
-    final cravings = await _store.cravings();
+    // speed4252: the three saved lists are read together
+    final placesF = _store.places();
+    final tripsF = _store.recentTrips();
+    final cravingsF = _store.cravings();
+    final places = await placesF;
+    final trips = await tripsF;
+    final cravings = await cravingsF;
     if (!mounted) return;
     // Show the user's own places/trips right away — the install probes below
     // are best-effort and must never hold the screen on skeletons.

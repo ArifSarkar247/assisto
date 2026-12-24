@@ -31,7 +31,14 @@ N_CUSTOMERS = 500
 N_KHATA = 500
 N_LEADS = 500
 N_THREADS = 150
-PERF_FLAGS = ("budget_remittance", "home_watchman")
+# speed359: + child emergency audio + career tools (ON in production; perf flow sx29/sx59)
+PERF_FLAGS = ("budget_remittance", "home_watchman", "child_emergency_audio", "career_plus",
+              # rel-17-18: Personal Secretary's Today brief (perf flow sy17)
+              "ps_secretary")
+N_PS_MEETINGS = 8
+N_PS_FOLLOWUPS = 30
+# speed-53-61: made-up Nearby emergency places around Dhaka (perf flow sz53)
+N_NEARBY = 3500
 
 FIRST = ["Rahim", "Karim", "Salma", "Nasrin", "Jamal", "Rupa", "Tanvir", "Mitu",
          "Arif", "Shila", "Habib", "Lima", "Sohel", "Nipa", "Babul", "Ruma"]
@@ -109,6 +116,31 @@ class Command(BaseCommand):
                      recurrence=("none", "daily", "weekly", "monthly")[i % 4])
             for i in range(N_REMINDERS)])
         out["reminders"] = Reminder.objects.filter(user=user).count()
+
+        # ---------------------------------------------------- PS secretary
+        # rel-17-18 (perf flow sy17): today's meetings on the emulator's clock
+        # (UTC wall time; two overlap) + follow-ups due -3..+3 days
+        from core.models import PaCollectionItem
+        old = [it.id for it in PaCollectionItem.objects.filter(
+                   user=user, collection__in=["schedule", "followups"])
+               if str((it.data or {}).get("title", "")).startswith(TAG)]
+        PaCollectionItem.objects.filter(id__in=old).delete()
+        day0 = now.replace(hour=8, minute=0, second=0, microsecond=0)
+        PaCollectionItem.objects.bulk_create([
+            PaCollectionItem(user=user, collection="schedule", data={
+                "title": f"{TAG} Meeting {i + 1} with {_name(i)}", "kind": "meeting",
+                "start": (day0 + timedelta(minutes=90 * i - (45 if i == 3 else 0)))
+                .replace(tzinfo=None).isoformat(timespec="minutes"),
+                "duration_min": 60, "place": ("Gulshan", "Motijheel", "")[i % 3],
+                "people": [_name(i)], "status": "confirmed"})
+            for i in range(N_PS_MEETINGS)] + [
+            PaCollectionItem(user=user, collection="followups", data={
+                "title": f"{TAG} Follow-up {i + 1}: quotation", "counterpart": _name(i + 40),
+                "status": "waiting" if i % 3 else "replied", "nudge": "off",
+                "due_at": (now + timedelta(hours=6 * i - 72)).isoformat().replace("+00:00", "Z")})
+            for i in range(N_PS_FOLLOWUPS)])
+        out["ps_items"] = PaCollectionItem.objects.filter(
+            user=user, collection__in=["schedule", "followups"]).count()
 
         # ---------------------------------------------------- money
         acc = Account.objects.filter(user=user).first() or Account.objects.create(
@@ -202,6 +234,40 @@ class Command(BaseCommand):
             out["city_dataset"] = "dhaka (test sample network)"
         except Exception as e:  # recorded, not fatal: the route screen then shows "no data"
             out["city_error"] = repr(e)[:200]
+
+        # ---------------------------------------------------- Nearby (row 53)
+        # speed-53-61: Assisto's own emergency list needs a real-sized area:
+        # MADE-UP places (no real hospital / thana) in the 3 x 3-degree box
+        # around Dhaka the phone downloads (BD lists ~7,700 places in all),
+        # most within ~15 km of the perf user's spot (Farmgate), so flow sz53
+        # opens, sorts and caches a ~300 KB area like a phone in Dhaka.
+        try:
+            import random
+            from core.models import NearbyPlace
+            NearbyPlace.objects.filter(source="osm", src_id__startswith="perf-").delete()
+            rng = random.Random(5361)
+            cats = (("pharmacy", "ফার্মেসি", 40), ("clinic", "ক্লিনিক", 20),
+                    ("hospital", "হাসপাতাল", 15), ("police", "থানা", 12),
+                    ("ambulance", "অ্যাম্বুলেন্স", 8), ("fire", "ফায়ার স্টেশন", 5))
+            pool = [c for c in cats for _ in range(c[2])]
+            rows = []
+            for i in range(N_NEARBY):
+                cat, bn, _w = pool[rng.randrange(len(pool))]
+                if rng.random() < 0.7:
+                    lat = 23.7577 + rng.uniform(-0.14, 0.14)
+                    lon = 90.3897 + rng.uniform(-0.14, 0.14)
+                else:
+                    lat, lon = rng.uniform(22.0, 24.999), rng.uniform(89.0, 91.999)
+                rows.append(NearbyPlace(
+                    country="BD", category=cat, source="osm", src_id=f"perf-{i}",
+                    name=f"{bn} {i + 1}" if i % 3 else "",
+                    name_en=f"Perf {cat.title()} {i + 1:04d}",
+                    lat=round(lat, 6), lon=round(lon, 6),
+                    phone=_phone(i, 1900000000) if i % 4 == 0 else "", refreshed_at=now))
+            NearbyPlace.objects.bulk_create(rows, batch_size=500)
+            out["nearby_places"] = len(rows)
+        except Exception as e:  # recorded, not fatal: the list then shows "none nearby"
+            out["nearby_error"] = repr(e)[:200]
 
         Path(opts["out"]).write_text(json.dumps(out, indent=2))
         self.stdout.write("seed_perf: " + json.dumps(out))

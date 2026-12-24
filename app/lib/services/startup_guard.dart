@@ -78,23 +78,81 @@ class StartupGuard {
     } catch (_) {}
   }
 
+  /// Where the error log lives (swappable in tests: no platform plugin there).
+  @visibleForTesting
+  static Future<Directory> Function() dirProvider = getApplicationDocumentsDirectory;
+
+  /// rel-55: the log is capped. An error that repeats (a timer throwing every
+  /// second) used to grow the file without limit — megabytes read on the next
+  /// cold start and sent in one report. Past the cap the newest errors are
+  /// dropped (the first ones explain the start).
+  static const int maxLogBytes = 32 * 1024;
+  static const int maxEntryChars = 4000;
+
   /// Append an uncaught error to the local log (for upload on the next good run).
   static Future<void> recordError(String message) async {
     try {
-      final dir = await getApplicationDocumentsDirectory();
+      final dir = await dirProvider();
       final f = File('${dir.path}/$_errFile');
+      if (await f.exists() && await f.length() >= maxLogBytes) return;
       final stamp = DateTime.now().toIso8601String();
-      await f.writeAsString('[$stamp] $message\n\n',
+      final m = message.length > maxEntryChars ? message.substring(0, maxEntryChars) : message;
+      await f.writeAsString('[$stamp] $m\n\n',
           mode: FileMode.append, flush: true);
     } catch (e) {
       if (kDebugMode) debugPrint('StartupGuard.recordError failed: $e');
     }
   }
 
+  /// rel-55: send the previous launch's error log once the session is known.
+  /// The app used to decide at the very first frame — before the saved
+  /// sign-in was even read (AppState.init is still running then), so
+  /// "signed in" was always false there and the log was read, DELETED and
+  /// never sent. Now: wait (bounded) until [ready] says start-up finished;
+  /// signed out -> the log stays on the phone for a later start; a failed
+  /// send puts it back. Never throws.
+  static Future<bool> uploadPrevious({
+    required bool Function() ready,
+    required bool Function() signedIn,
+    required Future<void> Function(String log) send,
+    Duration maxWait = const Duration(seconds: 20),
+    Duration poll = const Duration(milliseconds: 250),
+  }) async {
+    try {
+      final end = DateTime.now().add(maxWait);
+      while (!ready() && DateTime.now().isBefore(end)) {
+        await Future<void>.delayed(poll);
+      }
+      if (!ready() || !signedIn()) return false;
+      final err = await takeError();
+      if (err == null) return false;
+      try {
+        await send(err);
+        return true;
+      } catch (_) {
+        await _putBack(err);
+        return false;
+      }
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> _putBack(String log) async {
+    try {
+      final dir = await dirProvider();
+      final f = File('${dir.path}/$_errFile');
+      final now = await f.exists() ? await f.readAsString() : '';
+      var all = log + now;
+      if (all.length > maxLogBytes) all = all.substring(0, maxLogBytes);
+      await f.writeAsString(all, flush: true);
+    } catch (_) {}
+  }
+
   /// Read + clear the stored error log (so the next good launch can upload it).
   static Future<String?> takeError() async {
     try {
-      final dir = await getApplicationDocumentsDirectory();
+      final dir = await dirProvider();
       final f = File('${dir.path}/$_errFile');
       if (!await f.exists()) return null;
       final s = await f.readAsString();

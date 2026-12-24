@@ -40,5 +40,7 @@ class FoodTableView(APIView):
                              "detail": "এই ফিচারটি এখনো চালু হয়নি।" if lang == "bn"
                              else "This feature is not available yet."}, status=403)
         body = FC.table(lang)
-        body["photo_ready"] = photo_ready()
+        from . import photo_studio_service as PSS
+        with PSS.read_scope():   # speed-16-37: provider keys + pricing read once
+            body["photo_ready"] = photo_ready()
         return Response(body)

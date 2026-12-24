@@ -108,6 +108,14 @@ def charge_month(w, now=None):
 # --------------------------------------------------------------- audience
 
 def _peer_ok(owner, user_id):
+    # speed359: once per pair per read-only request (core.req_memo; outside a
+    # scope this is the plain check, as before)
+    from .req_memo import memo
+    return memo(("kw.peer_ok", getattr(owner, "pk", owner), user_id),
+                lambda: _peer_ok_raw(owner, user_id))
+
+
+def _peer_ok_raw(owner, user_id):
     from .models import CircleMember
     if CircleMember.objects.filter(user=owner, peer_user_id=user_id,
                                    state="accepted", blocked=False).exists():
@@ -137,8 +145,11 @@ def guardians(owner, ids):
     """[owner] + still-valid guardians (re-checked on every delivery: someone
     who left the Circle stops getting the child's location at once)."""
     from .models import User
+    from .req_memo import memo
     valid = clean_guardians(owner, ids)
-    return [owner] + list(User.objects.filter(pk__in=valid))
+    # speed359: the same guardian list read once per read-only request
+    return [owner] + memo(("kw.users", tuple(valid)),
+                          lambda: list(User.objects.filter(pk__in=valid)))
 
 
 def can_view_watch(user, w):
@@ -215,7 +226,14 @@ def _clock(dt, lang):
     t = dt.astimezone(LOCAL_TZ)
     h = t.hour % 12 or 12
     s = "%d:%02d" % (h, t.minute)
-    return _bn(s) if lang == "bn" else s + (" am" if t.hour < 12 else " pm")
+    if lang != "bn":
+        return s + (" am" if t.hour < 12 else " pm")
+    # bangla-18-59: the Bangla time names the part of the day (the English
+    # one has am/pm) — 'সকাল ৮:০৫', never a bare '৮:০৫'.
+    hr = t.hour
+    part = ("রাত" if hr < 4 else "ভোর" if hr < 6 else "সকাল" if hr < 12 else
+            "দুপুর" if hr < 15 else "বিকাল" if hr < 18 else "সন্ধ্যা" if hr < 20 else "রাত")
+    return "%s %s" % (part, _bn(s))
 
 
 EVENT_TEXT = {
@@ -453,7 +471,7 @@ def quiet_check(now=None):
               "%s-এর ঘড়ি যোগাযোগ করছে না" % n,
               "%s's watch is not connecting" % n,
               ("%s ঘণ্টা ধরে ঘড়ি থেকে কোনো খবর নেই। চার্জ, সিমের ডাটা প্যাক আর ঘড়ি চালু "
-               "আছে কিনা দেখুন। এর মধ্যে SOS ও অবস্থান কাজ করবে না।" % hb),
+               "আছে কিনা দেখুন। ততক্ষণ SOS ও অবস্থান কাজ করবে না।" % hb),
               ("No contact from the watch for %s hours. Check its charge, the SIM's "
                "data pack and that it is switched on. Until then SOS and location "
                "do not work." % he),

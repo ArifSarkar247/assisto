@@ -219,14 +219,14 @@ def _owes_label(balance, book):
         return (bn_en("গ্রাহক আপনাকে দেবে", "Customer owes you") if balance > 0
                 else bn_en("আপনি গ্রাহককে দেবেন", "You owe the customer"))
     # supplier
-    return (bn_en("আপনি সরবরাহকারীকে দেবেন", "You owe the supplier") if balance > 0
-            else bn_en("সরবরাহকারী আপনাকে দেবে", "Supplier owes you"))
+    return (bn_en("আপনি সাপ্লায়ারকে দেবেন", "You owe the supplier") if balance > 0
+            else bn_en("সাপ্লায়ার আপনাকে দেবে", "Supplier owes you"))
 
 
 def balance_status(balance, book, lang="en"):
     """A short {bn,en} status line for a party balance."""
     if balance == 0:
-        return bn_en("বকেয়া নেই", "No dues")
+        return bn_en("কোনো বাকি নেই", "No dues")
     amt = fmt_amount(abs(balance))
     if book == CUSTOMER and balance > 0:
         return bn_en(f"বাকি {amt['bn']}", f"Due {amt['en']}")
@@ -322,6 +322,9 @@ TAGADA_PRESETS = {
 }
 
 
+_METHOD_BN = {"bkash": "বিকাশ", "nagad": "নগদ", "rocket": "রকেট", "upay": "উপায়"}
+
+
 def _pay_hint_text(pay_hint, lang):
     """Optional 'pay to <owner bKash/Nagad>' suffix. pay_hint:
     {'method':'bKash'|'Nagad','number':'017...'} — the OWNER's own merchant
@@ -331,7 +334,9 @@ def _pay_hint_text(pay_hint, lang):
     method = pay_hint.get("method") or ("bKash")
     num = pay_hint.get("number")
     if lang == "bn":
-        return f" পরিশোধ: {method} {normalize_digits_out(num)}।"
+        # bangla-08: the wallet's Bangla name in a Bangla message (same length,
+        # so the SMS part count does not change)
+        return f" পরিশোধ: {_METHOD_BN.get(str(method).strip().lower(), method)} {normalize_digits_out(num)}।"
     return f" Pay to {method}: {num}."
 
 
@@ -375,7 +380,7 @@ def share_descriptor(channel, to, text, sms_enabled=False):
         if sms_enabled:
             return {"channel": "sms", "to": to, "text": text, "available": True}
         return {"channel": "sms", "to": to, "text": text, "available": False,
-                "reason": bn_en("SMS প্রদানকারী কী যুক্ত করা হয়নি",
+                "reason": bn_en("Assisto SMS এখনো চালু হয়নি।",
                                 "SMS provider key not configured")}
     raise ValueError("channel must be 'whatsapp_share' or 'sms'")
 
@@ -449,7 +454,9 @@ def entry_added_message(party, entry, shop_name="", lang=None):
         return None
     amt = fmt_amount(to_poisha(entry.get("amount")))
     shop = shop_name or ""
-    bn = (f"{party.get('name') or ''}, {shop}-এ আপনার খাতায় {amt['bn']} "
+    # bangla-08: no stray leading comma when the party has no name
+    who = (party.get('name') or '').strip()
+    bn = (f"{who + ', ' if who else ''}{shop}-এ আপনার খাতায় {amt['bn']} "
           f"বাকি যোগ হলো।").strip()
     en = (f"{party.get('name') or ''}, {amt['en']} was added to your due "
           f"at {shop}.").strip()

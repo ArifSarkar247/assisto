@@ -192,6 +192,16 @@ class _TagadaSendScreenState extends State<TagadaSendScreen> {
 
   /// No internet: the same one-per-customer messages from the saved khata
   /// (the parties the list handed us). Assisto SMS needs the server → off.
+  /// bangla-08: the wallet's name in the active language (the Bangla names
+  /// in Bangla) for the chip and the offline message; the server still gets
+  /// the plain method id ('bKash', 'Nagad', 'Rocket').
+  static String _methodLabel(AppLocalizations t, String m) => switch (m) {
+        'bKash' => t.mtrBkash,
+        'Nagad' => t.mtrNagad,
+        'Rocket' => t.tg2Rocket,
+        _ => m,
+      };
+
   void _buildOffline() {
     final t = AppLocalizations.of(context);
     final shop = '${widget.business['name'] ?? ''}';
@@ -209,7 +219,7 @@ class _TagadaSendScreenState extends State<TagadaSendScreen> {
       final amount = pair(context, poishaToTaka(bal));
       var text = t.ldgLocalMsg('${p['name'] ?? ''}', shop, amount);
       if (hint != null) {
-        text += t.ldgLocalPay(hint['method']!, _d(hint['number']!));
+        text += t.ldgLocalPay(_methodLabel(t, hint['method']!), _d(hint['number']!));
       }
       final phone = '${p['phone'] ?? ''}';
       final m = _msisdn(phone);
@@ -641,7 +651,7 @@ class _TagadaSendScreenState extends State<TagadaSendScreen> {
                 children: [
                   for (final m in const ['bKash', 'Nagad', 'Rocket'])
                     DsChip(
-                      label: m,
+                      label: _methodLabel(t, m),
                       selected: _payMethod == m,
                       onSelected: (_) => setState(() => _payMethod = m),
                     ),

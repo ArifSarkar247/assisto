@@ -200,14 +200,37 @@ class _NearbyScreenState extends State<NearbyScreen> {
   /// Saved area first (works offline), then ask the server with its token.
   /// Returns true when the server answered (new list or "still current").
   /// [manual] = pull-to-refresh: the list on screen stays while it asks.
+  ///
+  /// speed-53-61: the server is asked at once with the token from the small
+  /// cache index, WHILE the (big) saved area is read and shown — before, the
+  /// request waited for the whole saved file. Same requests, same answers.
   Future<bool> _loadArea({bool manual = false}) async {
     final pos = _pos;
     if (pos == null) return false;
+    final api = context.read<AppState>().api;
     setState(() {
       _fetching = true;
       _error = null;
     });
     EmergencyArea? saved = manual && _area != null && _area!.contains(pos.lat, pos.lon) ? _area : null;
+    var token = saved?.version ?? '';
+    if (saved == null) {
+      try {
+        token = await _cache.savedVersion(pos.lat, pos.lon);
+      } catch (_) { // best-effort: no token -> the full list below
+        token = '';
+      }
+    }
+    if (!mounted) return false;
+    // the request starts now; its error is caught where it is awaited
+    Future<(Map<String, dynamic>?, Object?)> ask(String v) {
+      NearbyScreen.areaRequests++;
+      return api
+          .nearbyArea(pos.lat, pos.lon, v: v)
+          .then<(Map<String, dynamic>?, Object?)>((r) => (r, null), onError: (Object e) => (null, e));
+    }
+
+    final pending = ask(token);
     if (saved == null) {
       try {
         saved = await _cache.lookup(pos.lat, pos.lon);
@@ -223,13 +246,15 @@ class _NearbyScreenState extends State<NearbyScreen> {
     }
     var ok = false;
     try {
-      NearbyScreen.areaRequests++;
-      final r = await context
-          .read<AppState>()
-          .api
-          .nearbyArea(pos.lat, pos.lon, v: saved?.version ?? '');
+      var (r, err) = await pending;
+      if (err == null && r!['unchanged'] == true && (saved == null || saved.version != token)) {
+        // the saved copy read is another one than the index named (or none
+        // could be read): ask again with ITS token, like before
+        (r, err) = await ask(saved?.version ?? '');
+      }
+      if (err != null) throw err;
       if (!mounted) return false;
-      if (r['unchanged'] == true && saved != null) {
+      if (r!['unchanged'] == true && saved != null) {
         final keep = saved;
         DateTime at;
         try {
@@ -347,12 +372,25 @@ class _NearbyScreenState extends State<NearbyScreen> {
           network: _phone.network, data: _area?.country, sim: _phone.sim) ??
       '';
 
+  // speed-53-61: the nearest-first list of one category is computed once per
+  // (area, position, category) — not again on every rebuild (search typing,
+  // favourites, the "updated" state of the same list).
+  (List<AreaPlace>, ({double lat, double lon}), NearbyCat, List<NearbyPlace>)? _sorted;
+
+  List<NearbyPlace> _nearest(EmergencyArea a, ({double lat, double lon}) pos) {
+    final c = _sorted;
+    if (c != null && identical(c.$1, a.places) && c.$2 == pos && c.$3 == _cat) return c.$4;
+    final rows = nearestFirst(a.places, pos.lat, pos.lon, cats: {_cat.listCat});
+    final list = List<NearbyPlace>.unmodifiable([for (final r in rows) NearbyPlace.fromArea(r.$1, _cat)]);
+    _sorted = (a.places, pos, _cat, list);
+    return list;
+  }
+
   /// The emergency rows of the current category, nearest first (on the phone).
   List<NearbyPlace> _emergencyRows() {
     final a = _area, pos = _pos;
     if (a == null || pos == null) return const [];
-    final rows = nearestFirst(a.places, pos.lat, pos.lon, cats: {_cat.listCat});
-    var list = [for (final r in rows) NearbyPlace.fromArea(r.$1, _cat)];
+    var list = _nearest(a, pos);
     if (_query.isNotEmpty) {
       final q = _query.toLowerCase();
       list = list
@@ -362,7 +400,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
           .toList();
     }
     if (_sort == _Sort.name) {
-      list.sort((a, b) => a.nameEn.compareTo(b.nameEn));
+      list = [...list]..sort((a, b) => a.nameEn.compareTo(b.nameEn));
     }
     return list;
   }

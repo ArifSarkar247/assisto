@@ -64,24 +64,26 @@ def _push_owner(owner, party, bal, s, reason=""):
     amt = khata.fmt_amount(bal)
     why_bn = why_en = ""
     if reason:
-        why_bn = " (Assisto SMS যায়নি: %s)" % _REASON_BN.get(reason, reason)
+        why_bn = " Assisto SMS যায়নি: %s।" % _REASON_BN.get(reason, "কারণ জানা যায়নি")
         why_en = " (Assisto SMS not sent: %s)" % _REASON_EN.get(reason, reason)
     return push.push_to_user(
         owner, "reminder",
         "তাগাদার সময়: %s" % party.name, "Time to remind %s" % party.name,
-        "%s বাকি — এক ট্যাপে পাঠান।%s" % (amt["bn"], why_bn),
+        "%s বাকি — এক ট্যাপে তাগাদা পাঠান।%s" % (amt["bn"], why_bn),
         "%s due — send it with one tap.%s" % (amt["en"], why_en),
         data={"route": "business/khata", "party_id": party.id,
               "schedule_id": s.id})
 
 
-_REASON_BN = {"insufficient_credits": "ক্রেডিট নেই", "sms_not_configured": "SMS গেটওয়ে নেই",
-              "no_balance": "SMS ব্যালান্স নেই", "not_reachable": "গ্রাহককে পাওয়া যাচ্ছে না",
+_REASON_BN = {"insufficient_credits": "ক্রেডিট নেই", "sms_not_configured": "Assisto SMS এখনো চালু হয়নি",
+              "no_balance": "SMS ব্যালেন্স নেই", "not_reachable": "গ্রাহককে পাওয়া যাচ্ছে না",
               "not_assisto_user": "গ্রাহক Assisto-তে নেই",
-              "opted_out": "গ্রাহক STOP করেছেন", "bad_phone": "নম্বর ঠিক নেই",
+              "opted_out": "গ্রাহক মেসেজ বন্ধ করেছেন (STOP)", "bad_phone": "নম্বর ঠিক নেই",
               "phone_daily_cap": "আজকের সীমা শেষ", "business_daily_cap": "আজকের সীমা শেষ",
               "user_daily_cap": "আজকের সীমা শেষ", "global_daily_cap": "আজকের সীমা শেষ",
-              "purpose_off": "SMS বন্ধ", "send_failed": "পাঠানো যায়নি, SMS ব্যালান্স ফেরত"}
+              "purpose_off": "SMS-এ তাগাদা এখন বন্ধ", "quiet_hours": "রাতের নীরব সময়",
+              "daily_limit": "আজ একবার পাঠানো হয়েছে", "customer_daily_cap": "আজকের সীমা শেষ",
+              "guard_over": "SMS সাময়িক বন্ধ", "too_long": "মেসেজ বেশি লম্বা", "send_failed": "পাঠানো যায়নি, SMS ব্যালেন্স ফেরত দেওয়া হয়েছে"}
 _REASON_EN = {"insufficient_credits": "no credits", "sms_not_configured": "no SMS gateway",
               "no_balance": "no SMS balance", "not_reachable": "customer not reachable",
               "not_assisto_user": "customer not on Assisto",

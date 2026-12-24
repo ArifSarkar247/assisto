@@ -56,6 +56,13 @@ def _current_id(auth):
 
 class AccountSecurityView(APIView):
     def get(self, request):
+        # speed4252: read-only answer — the security row and the verified
+        # email are read once (core.req_memo)
+        from . import req_memo
+        with req_memo.scope():
+            return self._get(request)
+
+    def _get(self, request):
         u = request.user
         lang = req_lang(request)
         from .models import PhoneVerification

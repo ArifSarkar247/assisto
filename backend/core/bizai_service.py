@@ -332,6 +332,41 @@ def cod_risk(phone, exclude_order=None):
     return {"level": risk_level(d, r), "delivered": d, "returned": r}
 
 
+def cod_risk_many(orders):
+    """speed-23-29: {order.pk: cod_risk(order.customer_phone, exclude_order=order)}
+    for a list, ONE query per distinct phone instead of one per order. The
+    phone's rows are read once (the same filter and order, one row more than
+    the 2000 cap); each order then drops only itself — exactly what its own
+    exclude() + [:2000] returned. Over the cap -> the per-order read."""
+    from .models import Order
+    from .logic.business_selling import normalize_phone
+    out, by_key = {}, {}
+    for o in orders:
+        key = normalize_phone(o.customer_phone or "")
+        if not key or len(key) < 10:
+            out[o.pk] = {"level": NEW, "delivered": 0, "returned": 0}
+        else:
+            by_key.setdefault(key, []).append(o)
+    for key, group in by_key.items():
+        rows = list(Order.objects.filter(customer_phone__endswith=key[-10:],
+                                         status__in=("delivered", "returned"))
+                    .values_list("pk", "status", "customer_phone")[:2001])
+        for o in group:
+            if len(rows) > 2000:
+                out[o.pk] = cod_risk(o.customer_phone, exclude_order=o)
+                continue
+            d = r = 0
+            for pk, st, ph in [x for x in rows if x[0] != o.pk][:2000]:
+                if normalize_phone(ph) != key:
+                    continue
+                if st == "delivered":
+                    d += 1
+                else:
+                    r += 1
+            out[o.pk] = {"level": risk_level(d, r), "delivered": d, "returned": r}
+    return out
+
+
 def check_order_risk(order, agent):
     """Stamp the order; True = HOLD (do not auto-book the courier). The owner
     is told in plain words; the customer is never accused or told."""
