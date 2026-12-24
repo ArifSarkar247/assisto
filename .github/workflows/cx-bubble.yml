@@ -20,6 +20,15 @@ on:
         description: "Android API levels, comma-separated (26 = Android 8, 30 = 11, 33 = 13, 36 = 16)"
         required: false
         default: "26,30,33,36"
+      lang:
+        description: "App UI language (bn = Bangla UI, checked in the opened chat; en = the CI account's default)"
+        type: choice
+        options: [bn, en]
+        default: bn
+  schedule:
+    # h1-nightly (24 Dec, OWNER_NEEDS_TO_9 H6 row 47): every night on main,
+    # all four Android versions, Bangla UI
+    - cron: "45 1 * * *"   # 07:45 Dhaka
   push:
     branches: ['ci/cxbubble**']
 
@@ -60,6 +69,7 @@ jobs:
       E2E_FCM_TOKEN_URI: http://127.0.0.1:18890/token
       E2E_FCM_SEND_URL: http://127.0.0.1:18890/v1/projects/{project_id}/messages:send
       NP_FCM: http://127.0.0.1:18890
+      CX_LANG: ${{ github.event.inputs.lang || 'bn' }}   # h1-nightly: Bangla UI (nightly + default)
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk (the emulator image needs ~8 GB)
@@ -139,7 +149,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tools/ci/raise_plugin_compile_sdk.py" 36
           timeout 1800 flutter build apk --debug --target-platform=android-x64 \
             --target=integration_test/notifproof_app.dart \
-            --dart-define=REALITY_API_BASE=http://10.0.2.2:8700
+            --dart-define=REALITY_API_BASE=http://10.0.2.2:8700 \
+            --dart-define=NOTIFPROOF_LANG="${CX_LANG}"
           cp build/app/outputs/flutter-apk/app-debug.apk "$RUNNER_TEMP/np-app-debug.apk"
           echo "NP_APK=$RUNNER_TEMP/np-app-debug.apk" >> "$GITHUB_ENV"
           (cd android && timeout 60 ./gradlew --stop) || true

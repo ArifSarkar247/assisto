@@ -19,6 +19,12 @@ import 'package:assisto/state.dart';
 const _phoneA = String.fromEnvironment('REALITY_PHONE_A', defaultValue: '01700000001');
 const _password = String.fromEnvironment('REALITY_PASSWORD', defaultValue: 'Reality#2026');
 
+/// h1-nightly (row 47 "with Bangla UI"): cx-bubble.yml builds with
+/// --dart-define=NOTIFPROOF_LANG=bn so the app (and the bubble's chat) runs in
+/// Bangla, chosen through the app's own AppState.setLocale — exactly what the
+/// language screen does. Empty (notif-closed.yml) = unchanged.
+const _lang = String.fromEnvironment('NOTIFPROOF_LANG');
+
 /// cxbubble: the expanded bubble (messaging/BubbleActivity.kt) asks the
 /// engine for `bubbleMain` in the ROOT library — this file in the proof
 /// build, lib/main.dart in the shipped app. Forward to the app's own one
@@ -40,6 +46,11 @@ Future<void> main() async {
     } else {
       // ignore: avoid_print
       print('NOTIFPROOF_LOGIN reused');
+    }
+    if (_lang.isNotEmpty && s.locale?.languageCode != _lang) {
+      await s.setLocale(Locale(_lang)).timeout(const Duration(seconds: 30));
+      // ignore: avoid_print
+      print('NOTIFPROOF_LANG $_lang');
     }
   } catch (e) {
     // ignore: avoid_print
