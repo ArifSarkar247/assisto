@@ -149,15 +149,16 @@ class NoNameOrPhoneToProviderTests(_Base):
 
 # ------------------------------------------------------------------ 2
 class DeletedChatIsGoneOnTheServerTests(_Base):
+    # a made-up medicine name: the Brain's own help text names real ones
     def _photo_turn(self):
         job = PhotoStudioJob.objects.create(
             user=self.u, feature="chat_vision", status="done", funding="credits",
             credits_charged=2, done_at=timezone.now() - timedelta(minutes=5),
-            options={"answer": "ছবিতে রিনার প্রেসক্রিপশন: নাপা ৫০০", "kind": "document"})
+            options={"answer": "ছবিতে রিনার প্রেসক্রিপশন: জেডক্সিন-৭৭ ক্যাপসুল", "kind": "document"})
         ChatMessage.objects.create(session=self.s, role="user", text="[photo] এটা কী?",
                                    meta={"photo_job": job.pk, "photo": True})
         ChatMessage.objects.create(session=self.s, role="assistant",
-                                   text="ছবিতে রিনার প্রেসক্রিপশন: নাপা ৫০০",
+                                   text="ছবিতে রিনার প্রেসক্রিপশন: জেডক্সিন-৭৭ ক্যাপসুল",
                                    meta={"source": "ai", "photo_job": job.pk})
         return job
 
@@ -181,14 +182,14 @@ class DeletedChatIsGoneOnTheServerTests(_Base):
 
     def test_photo_answer_of_a_deleted_chat_is_forgotten(self):
         job = self._photo_turn()
-        self.assertIn("নাপা", self.c.get("/api/v1/chat-vision/jobs/%d" % job.pk)
+        self.assertIn("জেডক্সিন", self.c.get("/api/v1/chat-vision/jobs/%d" % job.pk)
                       .json()["job"]["answer"])
         self.assertEqual(self.c.delete("/api/v1/chat/sessions/%d" % self.s.id).status_code, 204)
         got = self.c.get("/api/v1/chat-vision/jobs/%d" % job.pk)
         if got.status_code == 200:
             self.assertEqual(got.json()["job"].get("answer") or "", "")
         job.refresh_from_db()
-        self.assertNotIn("নাপা", json.dumps(job.options, ensure_ascii=False))
+        self.assertNotIn("জেডক্সিন", json.dumps(job.options, ensure_ascii=False))
         self.assertEqual(job.credits_charged, 2)           # the ledger keeps the money facts
         # a NEW chat naming the old photo job gets nothing of it
         s2 = ChatSession.objects.create(user=self.u, source="ai")
@@ -197,7 +198,7 @@ class DeletedChatIsGoneOnTheServerTests(_Base):
                            photo_job=job.pk)
         self.assertEqual(r.status_code, 200, getattr(r, "content", b"")[:300])
         for blob in self.seen:
-            self.assertNotIn("নাপা", blob)
+            self.assertNotIn("জেডক্সিন", blob)
 
     def test_another_users_chat_cannot_be_deleted_or_read(self):
         other = User.objects.create_user(name="Other", phone="01811000522", password="x")
