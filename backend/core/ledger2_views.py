@@ -36,7 +36,7 @@ _ERR = {
     "already_closed": ("এই বছর (বা পরের বছর) আগেই বন্ধ করা হয়েছে।",
                        "This year (or a later one) is already closed."),
     "nothing_to_close": ("বন্ধ করার মতো আয়-খরচ নেই।", "There is no income or expense to close."),
-    "later_year_closed": ("আগে পরের বছরটি খুলুন — বছর পেছন থেকে খোলা হয়।",
+    "later_year_closed": ("আগে পরের বছরটি খুলুন — সবশেষ বছর থেকে একে একে পেছনের দিকে খোলা হয়।",
                           "Reopen the later year first — years reopen newest first."),
     "reason_required": ("আবার খোলার কারণ লিখুন (অন্তত ৫ অক্ষর) — অডিটে থাকবে।",
                         "Write why you are reopening (at least 5 letters) — it goes in the audit trail."),
