@@ -38,7 +38,6 @@ class Cmp {
 const cmps = <Cmp>[
   // 36 - row 21, Care Call
   Cmp('36_carecall_list', 'cc_screen3', 'কেয়ার কল — আপনার কলগুলো', 'Care Call — your calls'),
-  Cmp('36_carecall_new', 'cc_screen1', 'কেয়ার কল — নতুন কল', 'Care Call — new call'),
   Cmp('36_carecall_empty', 'cc_empty', 'কেয়ার কল — প্রথমবার', 'Care Call — first run'),
   Cmp('36_carecall_ring', 'cc_screen2', 'কেয়ার কল — যিনি কল পান', 'Care Call — incoming'),
   // 37 - row 29, mock interview
@@ -46,15 +45,12 @@ const cmps = <Cmp>[
   Cmp('37_mock_interview_roles', 'crr_interview_roles', 'মক ইন্টারভিউ — পদ বাছাই', 'Mock interview — pick a role'),
   // 38 - row 30, language companion
   Cmp('38_lang_partner', 'lang_partner', 'ভাষা সঙ্গী — শুরু', 'Language companion — start'),
-  Cmp('38_lang_hub', 'lp2_hub', 'ভাষা সঙ্গী — IELTS', 'Language companion — IELTS'),
-  Cmp('38_lang_companion', 'lp2_companion', 'ভাষা সঙ্গী — কথা বলা', 'Language companion — talk'),
+  Cmp('38_lang_companion', 'lp2_companion', 'ভাষা সঙ্গী — বই সঙ্গীর ফল', 'Language companion — book result'),
   // 39 - row 31, Quran, Noorani, Ramadan
-  Cmp('39_quran_list', 'quran_list', 'কুরআন — সূরার তালিকা', 'Quran — sura list'),
   Cmp('39_quran_reader', 'quran_reader', 'কুরআন — পড়া', 'Quran — reading'),
-  Cmp('39_quran_learn', 'quran_learn', 'নূরানী — শেখা', 'Noorani — learn'),
-  Cmp('39_ramadan', 'ramadan', 'রমজান — সময়সূচি', 'Ramadan — timetable'),
+  Cmp('39_ramadan', 'ramadan', 'রমজান — প্রথমবার খোলা', 'Ramadan — first open'),
   // 40 - row 33, Probashi plan + remittance
-  Cmp('40_probashi', 'probashi', 'প্রবাসী — মূল পাতা', 'Probashi — home'),
+  Cmp('40_probashi', 'probashi', 'প্রবাসী — টাকার খাতা, প্রথমবার', 'Probashi — remittance ledger, first run'),
   Cmp('40_probashi_help', 'p3g_probashi_help', 'প্রবাসী — সাহায্য', 'Probashi — help'),
   Cmp('40_probashi_help_offline', 'p3g_probashi_help_offline', 'প্রবাসী — নেট নেই', 'Probashi — offline'),
 ];

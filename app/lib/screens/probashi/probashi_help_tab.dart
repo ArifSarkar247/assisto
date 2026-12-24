@@ -24,6 +24,7 @@ import '../../widgets/guide_service_card.dart' show p3gDate;
 import '../../widgets/local_digits.dart';
 import '../../widgets/official_info_cache.dart';
 import '../../widgets/skeleton.dart';
+import '../../ds/ds.dart';
 
 /// Result of [p3gRemitCost] (same maths as backend official_info.remit_cost).
 class RemitCost {
@@ -182,10 +183,15 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
       key: const ValueKey('p3g-probashi-help'),
       padding: pad,
       children: [
+        // design-1-batch-b: the offline note as a clear amber strip with a
+        // Try again (it was one small grey line that was easy to miss)
         if (_fromCache)
           Padding(
-            padding: const EdgeInsets.only(bottom: Gap.sm),
-            child: Text(tr.p3gFromCache, style: muted),
+            padding: const EdgeInsets.only(bottom: Gap.md),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Radii.md),
+              child: DsOfflineStrip(label: tr.p3gFromCache, retryLabel: tr.retry, onRetry: _load),
+            ),
           ),
         sos,
         const SizedBox(height: Gap.lg),
@@ -199,16 +205,28 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${h['name'] ?? ''}',
                     style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
-                Text('${h['display'] ?? ''}',
-                    style: AType.headlineSmall.copyWith(
-                        color: scheme.primary, fontWeight: FontWeight.w800)),
                 if ('${h['note'] ?? ''}'.isNotEmpty) Text('${h['note']}', style: muted),
                 const SizedBox(height: Gap.sm),
-                FilledButton.tonalIcon(
-                  key: ValueKey('p3g-call-${h['id']}'),
-                  onPressed: () => _call('${h['dial'] ?? ''}'),
-                  icon: const Icon(Icons.call_rounded),
-                  label: Text(tr.p3gCall),
+                // design-1-batch-b: the number and its Call button on one
+                // line, Call as the main (filled) button - it was a pale
+                // half-width button under the number. Large text: wraps.
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: Gap.md,
+                  runSpacing: Gap.sm,
+                  children: [
+                    Text('${h['display'] ?? ''}',
+                        style: AType.headlineSmall.copyWith(
+                            color: scheme.primary, fontWeight: FontWeight.w800)),
+                    FilledButton.icon(
+                      key: ValueKey('p3g-call-${h['id']}'),
+                      style: FilledButton.styleFrom(minimumSize: const Size(kMinTap * 2, kMinTap)),
+                      onPressed: () => _call('${h['dial'] ?? ''}'),
+                      icon: const Icon(Icons.call_rounded),
+                      label: Text(tr.p3gCall),
+                    ),
+                  ],
                 ),
               ]),
             ),

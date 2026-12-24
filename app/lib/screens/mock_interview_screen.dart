@@ -306,21 +306,39 @@ class _CategoryPicker extends StatelessWidget {
     return ListView(
       padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
       children: [
+        // design-1-batch-b: a compact welcome card (icon beside the title,
+        // one plain sentence, the three steps numbered) instead of a big
+        // centred icon over a long grey paragraph with "AI key" jargon.
         if (sessions.isEmpty) ...[
-          const SizedBox(height: Gap.lg),
-          Icon(Icons.record_voice_over_rounded,
-              size: 56, color: scheme.primary),
-          const SizedBox(height: Gap.md),
-          Text(tr.miWelcomeTitle,
-              textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: Gap.sm),
-          Text(tr.miWelcomeBody,
-              textAlign: TextAlign.center,
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
+          DsCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(color: scheme.ds.primarySoft, borderRadius: BorderRadius.circular(Radii.md)),
+                  child: Icon(Icons.record_voice_over_rounded, color: scheme.ds.primaryInk),
+                ),
+                const SizedBox(width: Gap.md),
+                Expanded(
+                  child: Text(tr.miWelcomeTitle,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                ),
+              ]),
+              const SizedBox(height: Gap.sm),
+              Text(tr.miWelcomeLead, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.ds.text)),
+              const SizedBox(height: Gap.md),
+              for (final (i, step) in [tr.miStep1, tr.miStep2, tr.miStep3].indexed)
+                Padding(
+                  padding: const EdgeInsets.only(top: Gap.sm),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    DsStepNumber(i + 1),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(child: Text(step, style: Theme.of(context).textTheme.bodyMedium)),
+                  ]),
+                ),
+            ]),
+          ),
           const SizedBox(height: Gap.xl),
         ],
         // p2career: role-based practice with voice + feedback (flag career_plus)
@@ -349,7 +367,11 @@ class _CategoryPicker extends StatelessWidget {
                 backgroundColor: scheme.ds.primarySoft,
                 child: Icon(_catIcon(c), color: scheme.ds.primaryInk),
               ),
-              title: Text(_catLabel(tr, c)),
+              title: Text(_catLabel(tr, c), style: Theme.of(context).textTheme.titleMedium),
+              // design-1-batch-b: what the topic covers + how many questions
+              subtitle: Text(
+                  '${_catSub(tr, c)} · ${tr.crrRoleQuestions(ld(context, _MiEngine.sessionProgress(c, const []).total))}',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.ds.muted)),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => onPick(c),
             ))),
@@ -362,6 +384,13 @@ class _CategoryPicker extends StatelessWidget {
       ],
     );
   }
+
+  String _catSub(AppLocalizations tr, String c) => switch (c) {
+        'hr' => tr.miCatHrSub,
+        'technical' => tr.miCatTechnicalSub,
+        'viva' => tr.miCatVivaSub,
+        _ => tr.miCatJobSub,
+      };
 
   IconData _catIcon(String c) {
     switch (c) {

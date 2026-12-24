@@ -267,16 +267,24 @@ class _CareCallRingScreenState extends State<CareCallRingScreen>
                       const SizedBox(height: Gap.md),
                       ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 72),
-                        child: OutlinedButton.icon(
+                        // design-1-batch-b: icon and words centred together
+                        // (the icon sat alone at the far left while the
+                        // words wrapped in the middle); a clear primary-ink
+                        // outline instead of the faint pale border.
+                        child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(36)),
-                            side: BorderSide(color: DsTokens.of(context).border, width: 2),
-                            foregroundColor: DsTokens.of(context).text,
-                            textStyle: tt.titleMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
+                            side: BorderSide(color: DsTokens.of(context).primaryInk, width: 2),
+                            foregroundColor: DsTokens.of(context).primaryInk,
+                            padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm),
+                            textStyle: tt.titleMedium?.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
                           ),
                           onPressed: _busy ? null : () => _answer('snooze'),
-                          icon: const Icon(Icons.snooze_rounded, size: 28),
-                          label: Text(t.ccRingSnooze, textAlign: TextAlign.center),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            const Icon(Icons.snooze_rounded, size: 26),
+                            const SizedBox(width: Gap.sm),
+                            Flexible(child: Text(t.ccRingSnooze, textAlign: TextAlign.center)),
+                          ]),
                         ),
                       ),
                     ],

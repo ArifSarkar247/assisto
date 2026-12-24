@@ -179,6 +179,20 @@ class _LpCompanionScreenState extends State<LpCompanionScreen> {
               ),
             ),
           ]),
+          // design-1-batch-b: say why the book / test boxes are greyed out
+          // (they looked broken - a tap did nothing and nothing said why)
+          if (!(_phase == _Phase.answer && !_started))
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.sm),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.lock_outline_rounded, size: 18, color: scheme.ds.muted),
+                const SizedBox(width: Gap.xs),
+                Expanded(
+                  child: Text(_phase == _Phase.result ? tr.lp2LockedResult : tr.lp2LockedRunning,
+                      style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+                ),
+              ]),
+            ),
           const SizedBox(height: Gap.sm),
           Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
             for (final s in ['listening', 'reading'])

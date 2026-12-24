@@ -229,14 +229,19 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
         Text(t.crrRoleEntrySub, style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
         const SizedBox(height: 12),
         for (final r in _roles)
-          Padding(padding: const EdgeInsets.only(bottom: 8), child: DsSurface(flat: true, borderColor: Theme.of(context).colorScheme.ds.border,
+          // design-1-batch-b: the same raised card as the topic list on the
+          // previous screen, and each role its own icon (all were one
+          // briefcase, so the list read as one item repeated).
+          Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(
               padding: EdgeInsets.zero,
               child: ListTile(
+              minTileHeight: 72,
               leading: CircleAvatar(
                   backgroundColor: scheme.ds.primarySoft,
-                  child: Icon(Icons.work_outline_rounded, color: scheme.ds.primaryInk)),
-              title: Text('${r['name'] ?? ''}'),
-              subtitle: Text(t.crrRoleQuestions(ld(context, r['count'] ?? 0))),
+                  child: Icon(_roleIcon('${r['id']}'), color: scheme.ds.primaryInk)),
+              title: Text('${r['name'] ?? ''}', style: Theme.of(context).textTheme.titleMedium),
+              subtitle: Text(t.crrRoleQuestions(ld(context, r['count'] ?? 0)),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.ds.muted)),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: _busy ? null : () => _pickRole('${r['id']}'),
             ),
@@ -244,6 +249,18 @@ class _InterviewRoleScreenState extends State<InterviewRoleScreen> {
       ],
     );
   }
+
+  static IconData _roleIcon(String id) => switch (id) {
+        'fresher' => Icons.school_rounded,
+        'bank' => Icons.account_balance_rounded,
+        'sales' => Icons.storefront_rounded,
+        'it' => Icons.computer_rounded,
+        'teacher' => Icons.cast_for_education_rounded,
+        'ngo' => Icons.volunteer_activism_rounded,
+        'garments' => Icons.checkroom_rounded,
+        'govt_viva' => Icons.gavel_rounded,
+        _ => Icons.work_outline_rounded,
+      };
 
   Widget _questionView(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;

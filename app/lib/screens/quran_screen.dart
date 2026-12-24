@@ -703,7 +703,8 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
   /// pronunciation's "under review" label, or an honest offline line.
   Widget _sourcesCard(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
-    final muted = AType.labelSmall.copyWith(color: scheme.onSurfaceVariant);
+    // design-1-batch-b: bodySmall (labelSmall was too small to read)
+    final muted = AType.bodySmall.copyWith(color: scheme.onSurfaceVariant);
     final lines = <Widget>[];
     if (_meaningLoading) {
       lines.add(const LinearProgressIndicator());
@@ -755,8 +756,19 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
         borderRadius: BorderRadius.circular(Radii.md),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // design-1-batch-b: a short title so the box reads as "sources",
+        // not as a block of small print
+        Row(children: [
+          Icon(Icons.info_outline_rounded, size: 18, color: scheme.onSurfaceVariant),
+          const SizedBox(width: Gap.xs),
+          Expanded(
+            child: Text(t.qvSourcesTitle,
+                style: AType.labelLarge.copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700)),
+          ),
+        ]),
+        const SizedBox(height: Gap.xs),
         for (final w in lines)
-          Padding(padding: const EdgeInsets.only(bottom: Gap.xxs), child: w),
+          Padding(padding: const EdgeInsets.only(bottom: Gap.xs), child: w),
       ]),
     );
   }
@@ -833,7 +845,9 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
                 style: TextStyle(fontFamily: kQvArabicFont, fontSize: _size, height: 1.9)),
           ),
           if (_on(QvLine.pron) && pronText.isNotEmpty) ...[
-            const SizedBox(height: Gap.xs),
+            // design-1-batch-b: room under the Arabic (its lower marks
+            // touched the pronunciation line)
+            const SizedBox(height: Gap.md),
             // bn keeps its ZWNJ marks as sent — never stripped
             Text(pronText,
                 key: Key('quran-pron-$aya'),
@@ -845,10 +859,14 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
           ],
           if (_on(QvLine.en) && enText.isNotEmpty) ...[
             const SizedBox(height: Gap.sm),
+            // design-1-batch-b: the second meaning a step quieter, so the
+            // app language's meaning reads first
             Text(enText,
                 key: Key('quran-en-$aya'),
                 textDirection: TextDirection.ltr,
-                style: AType.bodyLarge),
+                style: _isBn(context) && _on(QvLine.bn) && bnText.isNotEmpty
+                    ? AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)
+                    : AType.bodyLarge),
           ],
         ],
       ),

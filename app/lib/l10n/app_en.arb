@@ -9002,6 +9002,7 @@
   "probashiTabDocs": "Documents",
   "probashiRemitWelcomeTitle": "Keep a log of money sent home",
   "probashiRemitWelcomeBody": "Each time you send, record the amount, rate and date — the app works out how much reached home. It never sends or holds money.",
+  "probashiPreviewNote": "Write down your first send and these fill in by themselves.",
   "probashiLogSend": "Log a send",
   "probashiEditRemit": "Edit entry",
   "probashiAmountSent": "Amount sent (foreign currency)",
@@ -10424,6 +10425,14 @@
   "miTitle": "Mock interview",
   "miWelcomeTitle": "Practise for your interview",
   "miWelcomeBody": "Pick a topic, get one question at a time, type your answer — you'll get instant rule-based feedback and a model-answer outline. Works fully without any AI key.",
+  "miWelcomeLead": "Practise one question at a time and see straight away what to improve.",
+  "miStep1": "Pick a topic",
+  "miStep2": "Write your answer",
+  "miStep3": "See feedback and a model outline",
+  "miCatJobSub": "About you, strengths, why this job",
+  "miCatHrSub": "Teamwork, pressure, mistakes, salary",
+  "miCatTechnicalSub": "Variables, loops, SQL, APIs, debugging",
+  "miCatVivaSub": "Your project, tools, challenges",
   "miStart": "Start",
   "miPickCategory": "Pick a topic",
   "miCatJob": "Job / general",
@@ -40229,6 +40238,8 @@
   "@rmd2DistrictWhy": {
     "description": "p3faith (Ramadan tracker / Quran)"
   },
+  "rmd2PromptTitle": "Sehri and iftar times for your district",
+  "qvSourcesTitle": "Where the meaning comes from",
   "rmd2InRamadan": "Ramadan (approximate dates): {start} – {end}",
   "@rmd2InRamadan": {
     "description": "p3faith (Ramadan tracker / Quran)",
@@ -43383,6 +43394,11 @@
   "ccRingVoiceOnly": "Tap to hear the voice message",
   "ccEmptyBenefit": "Remind your loved ones in your own voice — their phone rings like a call at the right time.",
   "ccEmptyHow": "1. Pick someone from My Circle  2. Write or record the reminder  3. Pick a time",
+  "ccEmptyHowTitle": "How it works",
+  "ccEmptyStep1": "Pick someone from My Circle",
+  "ccEmptyStep2": "Write the reminder or record it in your voice",
+  "ccEmptyStep3": "Pick a time — their phone rings like a call",
+  "ccOwnVoiceTag": "Your voice",
   "ccNew": "New Care Call",
   "ccInviteTitle": "{name} wants to send you Care Calls. Accept?",
   "@ccInviteTitle": {
@@ -51579,6 +51595,8 @@
   "@lp2NewSheet": {
     "description": "lpapp: Language Partner V2"
   },
+  "lp2LockedRunning": "Book, test and section stay fixed while the timer runs.",
+  "lp2LockedResult": "To change the book or test, start a new answer sheet below.",
   "lp2BookWS": "Writing and Speaking from your book",
   "@lp2BookWS": {
     "description": "lpapp: Language Partner V2"

@@ -183,23 +183,25 @@ class _GoalCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Gap.sm),
-          Text(
-              reached
-                  ? tr.lp2GoalDone
-                  : tr.lp2GoalMin(ld(context, done), ld(context, kLpDailyGoalMin)),
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-          if (s.best > 0)
-            Text(tr.lp2StreakBest(ld(context, s.best)), style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
-          const SizedBox(height: Gap.sm),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilledButton.tonalIcon(
-              key: const Key('lp2-vocab'),
-              style: FilledButton.styleFrom(minimumSize: const Size(kMinTap, kMinTap)),
-              onPressed: onVocab,
-              icon: const Icon(Icons.style_rounded),
-              label: Text(tr.lp2VocabOpen),
-            ),
+          // design-1-batch-b: today's minutes in full-strength text (it was
+          // faint grey), the best streak on the same line instead of a
+          // second tiny line, and "Today's words" a full-width button.
+          Wrap(spacing: Gap.md, runSpacing: Gap.xxs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text(
+                reached
+                    ? tr.lp2GoalDone
+                    : tr.lp2GoalMin(ld(context, done), ld(context, kLpDailyGoalMin)),
+                style: AType.bodyMedium.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w600)),
+            if (s.best > 0)
+              Text(tr.lp2StreakBest(ld(context, s.best)), style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+          ]),
+          const SizedBox(height: Gap.md),
+          FilledButton.tonalIcon(
+            key: const Key('lp2-vocab'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
+            onPressed: onVocab,
+            icon: const Icon(Icons.style_rounded),
+            label: Text(tr.lp2VocabOpen),
           ),
         ]),
     );
@@ -251,19 +253,26 @@ class _BigCard extends StatelessWidget {
               Text(extra!, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700, color: Brand.onTint(context, colour))),
             ],
             const SizedBox(height: Gap.md),
-            Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-              for (final (i, a) in actions.indexed)
-                i == 0
-                    ? FilledButton.icon(
-                        style: FilledButton.styleFrom(minimumSize: const Size(kMinTap, kMinTap)),
-                        onPressed: a.$3,
-                        icon: Icon(a.$2),
-                        label: Text(a.$1))
-                    : OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(minimumSize: const Size(kMinTap, kMinTap)),
-                        onPressed: a.$3,
-                        icon: Icon(a.$2),
-                        label: Text(a.$1)),
+            // design-1-batch-b: the card's buttons share the full width in
+            // equal parts (they were two different sizes, or one small
+            // button alone at the left)
+            Row(children: [
+              for (final (i, a) in actions.indexed) ...[
+                if (i > 0) const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: i == 0
+                      ? FilledButton.icon(
+                          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
+                          onPressed: a.$3,
+                          icon: Icon(a.$2),
+                          label: Text(a.$1, textAlign: TextAlign.center))
+                      : OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
+                          onPressed: a.$3,
+                          icon: Icon(a.$2),
+                          label: Text(a.$1, textAlign: TextAlign.center)),
+                ),
+              ],
             ]),
           ]),
     );

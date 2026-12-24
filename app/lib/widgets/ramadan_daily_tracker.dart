@@ -145,16 +145,26 @@ class _RamadanDailyTrackerState extends State<RamadanDailyTracker> {
         Text(t.rmd2TrackerHint,
             style: AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
         const SizedBox(height: Gap.sm),
-        Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-          for (var i = 0; i < 5; i++)
-            FilterChip(
-              key: Key('faith-prayer-$i'),
-              materialTapTargetSize: MaterialTapTargetSize.padded,
-              label: Text(names[i]),
-              selected: d.prayers[i],
-              onSelected: (on) => _set(d.withPrayer(i, on)),
-            ),
-        ]),
+        // design-1-batch-b: the five prayers as five equal tick boxes in one
+        // row, in prayer order (the chips wrapped 4 + 1, Isha alone on a
+        // second line). Large text: they wrap two or three per line.
+        LayoutBuilder(builder: (context, c) {
+          final scale = MediaQuery.textScalerOf(context).scale(1);
+          final perRow = c.maxWidth / 5 >= 52 * scale ? 5 : (c.maxWidth / 3 >= 72 * scale ? 3 : 2);
+          final w = ((c.maxWidth - Gap.sm * (perRow - 1)) / perRow).floorToDouble();
+          return Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+            for (var i = 0; i < 5; i++)
+              SizedBox(
+                width: w,
+                child: _PrayerTick(
+                  key: Key('faith-prayer-$i'),
+                  label: names[i],
+                  done: d.prayers[i],
+                  onChanged: (on) => _set(d.withPrayer(i, on)),
+                ),
+              ),
+          ]);
+        }),
         const SizedBox(height: Gap.md),
         Row(children: [
           Expanded(
@@ -191,6 +201,55 @@ class _RamadanDailyTrackerState extends State<RamadanDailyTracker> {
           ),
         ],
       ]),
+    );
+  }
+}
+
+/// design-1-batch-b: one prayer as a tick box (checked = done today).
+class _PrayerTick extends StatelessWidget {
+  final String label;
+  final bool done;
+  final ValueChanged<bool> onChanged;
+  const _PrayerTick({super.key, required this.label, required this.done, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DsTokens.of(context);
+    return Semantics(
+      checked: done,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: done ? t.successBg : t.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.md),
+          side: BorderSide(color: done ? t.successInk : t.border, width: done ? 1.5 : 1),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.md),
+          onTap: () => onChanged(!done),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 64),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.xxs, vertical: Gap.sm),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(done ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                    size: 22, color: done ? t.successInk : t.muted),
+                const SizedBox(height: Gap.xxs),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: done ? t.successInk : t.text, fontWeight: FontWeight.w600)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

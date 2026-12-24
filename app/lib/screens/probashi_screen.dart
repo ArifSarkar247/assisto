@@ -360,16 +360,57 @@ class _RemitTab extends StatelessWidget {
               icon: const Icon(Icons.add_rounded),
               label: Text(tr.probashiLogSend),
             ),
+      // design-1-batch-b: the first-run card starts at the top (it floated
+      // in the middle of an empty page), the button is full width, and a
+      // preview of the totals shows what the ledger will tell you.
       body: remits.isEmpty
-          ? StateMessage(
-              icon: Icons.send_rounded,
-              title: tr.probashiRemitWelcomeTitle,
-              message: tr.probashiRemitWelcomeBody,
-              action: FilledButton.icon(
-                onPressed: onAdd,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(tr.probashiLogSend),
-              ),
+          ? ListView(
+              padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
+              children: [
+                DsCard(
+                  padding: const EdgeInsets.all(Gap.lg),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Row(children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                            color: scheme.ds.primarySoft, borderRadius: BorderRadius.circular(Radii.md)),
+                        child: Icon(Icons.send_rounded, color: scheme.ds.primaryInk),
+                      ),
+                      const SizedBox(width: Gap.md),
+                      Expanded(
+                        child: Text(tr.probashiRemitWelcomeTitle,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                      ),
+                    ]),
+                    const SizedBox(height: Gap.sm),
+                    Text(tr.probashiRemitWelcomeBody,
+                        style: AType.bodyMedium.copyWith(color: scheme.ds.text, height: 1.4)),
+                    const SizedBox(height: Gap.lg),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                      onPressed: onAdd,
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(tr.probashiLogSend),
+                    ),
+                  ]),
+                ),
+                const SizedBox(height: Gap.md),
+                DsCard(
+                  padding: const EdgeInsets.all(Gap.lg),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(tr.probashiTotals,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: Gap.sm),
+                    _kv(context, tr.probashiTotalSent, '—'),
+                    _kv(context, tr.probashiTotalReceived, '—'),
+                    _kv(context, tr.probashiEffectiveRate, '—'),
+                    const SizedBox(height: Gap.xs),
+                    Text(tr.probashiPreviewNote, style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+                  ]),
+                ),
+              ],
             )
           : ListView(
               padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, 96)),

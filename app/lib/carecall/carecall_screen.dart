@@ -293,11 +293,29 @@ class _CareCallScreenState extends State<CareCallScreen>
             actionLabel: t.ccNew,
             onAction: () => _openNew(),
           ),
-          const SizedBox(height: Gap.md),
-          // the how-to string carries its own step numbers
-          Text(t.ccEmptyHow,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: DsTokens.of(context).muted)),
+          const SizedBox(height: Gap.lg),
+          // design-1-batch-b: the three steps as numbered rows (they ran
+          // together on one centred grey line); read aloud as one sentence.
+          Semantics(
+            container: true,
+            label: t.ccEmptyHow,
+            excludeSemantics: true,
+            child: DsCard(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(t.ccEmptyHowTitle,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                for (final (i, step) in [t.ccEmptyStep1, t.ccEmptyStep2, t.ccEmptyStep3].indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(top: Gap.md),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      DsStepNumber(i + 1),
+                      const SizedBox(width: Gap.md),
+                      Expanded(child: Text(step, style: Theme.of(context).textTheme.bodyLarge)),
+                    ]),
+                  ),
+              ]),
+            ),
+          ),
         ]),
       );
 
@@ -357,7 +375,9 @@ class _CareCallScreenState extends State<CareCallScreen>
         borderRadius: BorderRadius.circular(16),
         side: missed ? BorderSide(color: amber, width: 2) : BorderSide(color: DsTokens.of(context).border),
       ),
-      color: missed ? Color.alphaBlend(amber.withValues(alpha: 0.08), s.surface) : null,
+      // design-1-batch-b: a warm amber wash over the card colour (over the
+      // grey-blue surface it read as a disabled grey card)
+      color: missed ? Color.alphaBlend(amber.withValues(alpha: 0.12), DsTokens.of(context).card) : null,
       child: Padding(
         padding: const EdgeInsets.all(Gap.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -390,27 +410,34 @@ class _CareCallScreenState extends State<CareCallScreen>
           ]),
           if (missed) ...[
             const SizedBox(height: Gap.md),
-            Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+            // design-1-batch-b: the two actions side by side, the same size
+            // (they were two different widths on two lines)
+            Row(children: [
               if (f['edge_id'] != null)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  child: FilledButton.icon(
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => CircleCallScreen(
-                            member: {'id': f['edge_id'], 'name': name}, kind: 'voice', outgoing: true,
-                            origin: 'care_call'))), // adwire: never an after-call ad
-                    icon: const Icon(Icons.call_rounded),
-                    label: Text(t.ccCallNow),
+                Expanded(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 52),
+                    child: FilledButton.icon(
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => CircleCallScreen(
+                              member: {'id': f['edge_id'], 'name': name}, kind: 'voice', outgoing: true,
+                              origin: 'care_call'))), // adwire: never an after-call ad
+                      icon: const Icon(Icons.call_rounded),
+                      label: Text(t.ccCallNow, textAlign: TextAlign.center),
+                    ),
                   ),
                 ),
+              if (f['edge_id'] != null && f['can_see_location'] == true) const SizedBox(width: Gap.sm),
               if (f['can_see_location'] == true)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => const JourneyWatchScreen())),
-                    icon: const Icon(Icons.location_on_outlined),
-                    label: Text(t.ccSeeLocation),
+                Expanded(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 52),
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (_) => const JourneyWatchScreen())),
+                      icon: const Icon(Icons.location_on_outlined),
+                      label: Text(t.ccSeeLocation, textAlign: TextAlign.center),
+                    ),
                   ),
                 ),
             ]),
@@ -451,12 +478,18 @@ class _CareCallScreenState extends State<CareCallScreen>
               if ('${c['text'] ?? ''}'.isNotEmpty)
                 Text('“${c['text']}”', style: tt.bodySmall?.copyWith(color: DsTokens.of(context).muted)),
               const SizedBox(height: Gap.xs),
-              Row(children: [
-                if (c['has_voice'] == true) ...[
-                  Icon(Icons.mic_rounded, size: 16, color: s.primary),
-                  const SizedBox(width: Gap.xxs),
-                ],
-                Flexible(child: Text(status, style: tt.labelMedium?.copyWith(color: s.primary))),
+              // design-1-batch-b: the state is a coloured pill (green on,
+              // amber waiting, grey off) and the own-voice mark has its own
+              // words — a mic next to "On" read as "the mic is on".
+              Wrap(spacing: Gap.sm, runSpacing: Gap.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                _statusPill(status,
+                    link == 'pending' ? _Tone.wait : (active && link != 'stopped' && link != 'declined') ? _Tone.on : _Tone.off),
+                if (c['has_voice'] == true)
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.mic_rounded, size: 16, color: s.primary),
+                    const SizedBox(width: Gap.xxs),
+                    Text(t.ccOwnVoiceTag, style: tt.labelMedium?.copyWith(color: DsTokens.of(context).primaryInk)),
+                  ]),
               ]),
             ]),
           ),
@@ -487,6 +520,21 @@ class _CareCallScreenState extends State<CareCallScreen>
           ),
         ]),
       ),
+    );
+  }
+
+  Widget _statusPill(String text, _Tone tone) {
+    final d = DsTokens.of(context);
+    final a = AssistoTokens.of(context);
+    final (bg, fg) = switch (tone) {
+      _Tone.on => (d.successBg, d.successInk),
+      _Tone.wait => (a.warningContainer, a.onWarningContainer),
+      _Tone.off => (d.cardAlt, d.muted),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Radii.pill)),
+      child: Text(text, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700)),
     );
   }
 
@@ -602,3 +650,5 @@ List<CcItem> ccReceivedOf(Map<String, dynamic> m) => [
       for (final x in (m['received'] as List? ?? const []))
         CcItem.fromJson(Map<String, dynamic>.from(x as Map))
     ];
+
+enum _Tone { on, wait, off }

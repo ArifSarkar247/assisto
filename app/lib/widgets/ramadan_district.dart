@@ -227,9 +227,13 @@ class RamadanDistrictPrompt extends StatelessWidget {
         const Icon(Icons.nightlight_round_rounded,
             size: 40, color: Brand.purple),
         const SizedBox(height: Gap.sm),
-        Text(t.ramadanLocationNeeded,
+        // design-1-batch-b: a clear title (the old line "location
+        // permission is needed" contradicted the next line "no location
+        // needed")
+        Text(t.rmd2PromptTitle,
             textAlign: TextAlign.center,
-            style: TextStyle(color: scheme.onSurface)),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: scheme.onSurface, fontWeight: FontWeight.w700)),
         const SizedBox(height: Gap.xs),
         Text(t.rmd2DistrictWhy,
             textAlign: TextAlign.center,
