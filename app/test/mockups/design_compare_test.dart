@@ -39,16 +39,18 @@ const cmps = <Cmp>[
   // 41 — row 34, unseen world
   Cmp('41_unseen_home', 'unseen', 'অদেখা দুনিয়া — মূল পাতা', 'Unseen world — home'),
   // 42 — row 36, tasks + quick tools
-  Cmp('42_tasks_list', 'task_mgr', 'টাস্ক ম্যানেজার — তালিকা', 'Task manager — list'),
+  Cmp('42_tasks_lists', 'tm_lists', 'টাস্ক — আমার তালিকাগুলো', 'Tasks — my lists'),
+  Cmp('42_tasks_open_list', 'tm_board', 'টাস্ক — একটি তালিকা খোলা', 'Tasks — one list open'),
   Cmp('42_quick_tools', 'quick_tools', 'কুইক টুলস', 'Quick tools'),
   // 43 — row 39, document vault
-  Cmp('43_vault_home', 'vault', 'ডকুমেন্ট ভল্ট — খোলা', 'Document vault — unlocked'),
+  Cmp('43_vault_list', 'vault', 'ডকুমেন্ট ভল্ট — কাগজের তালিকা', 'Document vault — papers'),
+  Cmp('43_vault_empty', 'vault_empty', 'ডকুমেন্ট ভল্ট — প্রথমবার', 'Document vault — first time'),
   // 44 — row 40, service guide + student corner
   Cmp('44_guide_home', 'guide', 'সেবা-গাইড — মূল পাতা', 'Service guide — home'),
-  Cmp('44_student_home', 'student', 'ছাত্র কর্নার — মূল পাতা', 'Student corner — home'),
+  Cmp('44_student_routine', 'student_week', 'ছাত্র কর্নার — ক্লাস রুটিন', 'Student corner — class routine'),
+  Cmp('44_student_offline', 'student_offline', 'ছাত্র কর্নার — নেট নেই', 'Student corner — no internet'),
   // 45 — row 42, wedding & events
-  Cmp('45_wedding_home', 'wedding', 'বিয়ে ও ইভেন্ট — মূল পাতা', 'Wedding & events — home'),
-  Cmp('45_wedding_schedule', 'p3l_wed_sched', 'বিয়ে ও ইভেন্ট — অনুষ্ঠানসূচি', 'Wedding & events — schedule'),
+  Cmp('45_wedding_overview', 'wedding_plan', 'বিয়ে ও ইভেন্ট — সারসংক্ষেপ', 'Wedding & events — overview'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

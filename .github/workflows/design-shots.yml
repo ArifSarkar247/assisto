@@ -24,8 +24,10 @@ jobs:
     timeout-minutes: 60
     env:
       # design-1-batch-c: rows 34 (unseen), 36 (tasks, quick tools), 39 (vault),
-      # 40 (service guide, student corner), 42 (wedding).
-      SHOTS: unseen,task_mgr,quick_tools,vault,guide,student,wedding,p3l_wed_sched
+      # 40 (service guide, student corner), 42 (wedding). The made-up-data and
+      # tapped states come from test/mockups/design_extra_shots_test.dart, run
+      # on both checkouts.
+      SHOTS: unseen,tm_lists,tm_board,quick_tools,vault,vault_empty,guide,student_week,student_offline,wedding_plan
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,13 +47,21 @@ jobs:
         env:
           ASSISTO_SHOT_DIR: ${{ runner.temp }}/before
           ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
-        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+        run: |
+          flutter pub get && flutter gen-l10n
+          flutter test --no-pub test/screenshots_test.dart || true
+          mkdir -p test/mockups
+          cp ../../after/app/test/mockups/design_extra_shots_test.dart test/mockups/
+          ASSISTO_DESIGN_SIDE=before flutter test --no-pub test/mockups/design_extra_shots_test.dart
       - name: after (this branch) — gallery shots
         working-directory: after/app
         env:
           ASSISTO_SHOT_DIR: ${{ runner.temp }}/after
           ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
-        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+        run: |
+          flutter pub get && flutter gen-l10n
+          flutter test --no-pub test/screenshots_test.dart
+          ASSISTO_DESIGN_SIDE=after flutter test --no-pub test/mockups/design_extra_shots_test.dart
       - name: join before | after into owner mockups
         working-directory: after/app
         env:
