@@ -613,9 +613,13 @@ def poll_ezviz(client=None, now=None, getter=None):
                 dict({"human": a["human"], "vendor": "ezviz",
                       "alarm_type": "human" if a["human"] else "motion"}, **cls), now)
             etype = CA.vendor_type(etype, cls)
-            SV._ingest_event(cam.site, cam, {"type": etype, "signals": sig,
-                                             "at": a["at_ms"] / 1000.0}, now, snap)
+            decision, row = SV._ingest_event(cam.site, cam, {"type": etype, "signals": sig,
+                                                             "at": a["at_ms"] / 1000.0}, now, snap)
             n += 1
+            # cctv-a: one line in the owner's own real-test log (EZVIZ)
+            from .logic import cctv_realtest as RT
+            RT.record_alert(cam.site, "ezviz", decision, row, a["at_ms"] / 1000.0,
+                            now.timestamp(), serial, cam.id, a["human"], snap is not None)
         # merge into the FRESH compat (cctvalerts state may have changed)
         fresh = ShopCamera.objects.filter(pk=cam.pk).values_list(
             "compat", flat=True).first() or {}
