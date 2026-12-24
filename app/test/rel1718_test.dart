@@ -486,6 +486,10 @@ void main() {
       await _settle(tester);
       expect(find.text(_en.saveFailed), findsOneWidget); // honest, sheet stays open
       expect(find.byType(PsPickupSheet), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // the snack bar leaves the button free
+      await _settle(tester);
+      await tester.ensureVisible(add);
+      await tester.pump();
       await tester.tap(add);
       await _settle(tester);
       expect(api.idemKeys.length, 2);
