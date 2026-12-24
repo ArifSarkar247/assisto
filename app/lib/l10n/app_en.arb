@@ -55998,5 +55998,18 @@
   "shareFieldNotNumber": "Enter a number",
   "shareFieldPositive": "Must be more than 0",
   "shareUpdateHint": "Update Assisto to see everything in this card.",
-  "shareJoin": "Join"
+  "shareBuyZone": "Buy zone",
+  "shareTargetN": "Target {n}",
+  "@shareTargetN": {"placeholders": {"n": {"type": "String"}}},
+  "shareTargetHit": "reached",
+  "shareScore": "Score",
+  "shareScoreOf": "{score}/100",
+  "@shareScoreOf": {"placeholders": {"score": {"type": "String"}}},
+  "shareJoin": "Join",
+  "dzAiOffTitle": "AI replies off",
+  "dzFoodKcalUnit": "kcal",
+  "dzFoodProtein": "Protein",
+  "dzFoodFat": "Fat",
+  "dzFoodCarb": "Carbs",
+  "dzBkPickServiceHint": "Choose a service to see the free times."
 }

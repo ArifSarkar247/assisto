@@ -71,7 +71,11 @@ double? parseLocalNumber(String raw) {
 class ShareLine {
   final String text;
   final String style; // normal | muted | good | bad | bold | (unknown = normal)
-  const ShareLine(this.text, this.style);
+  /// v1.1: what the line says (`zone` | `targets` | `score` | ''). A build
+  /// that draws that part natively hides the line; older builds show it, so
+  /// the server can send both and every build shows the information once.
+  final String role;
+  const ShareLine(this.text, this.style, [this.role = '']);
 
   static ShareLine? from(dynamic v) {
     if (v is String || v is num) {
@@ -80,7 +84,26 @@ class ShareLine {
     }
     final m = _m(v);
     final t = _s(m['text'] ?? m['value']);
-    return t.isEmpty ? null : ShareLine(t, _s(m['style']).toLowerCase());
+    return t.isEmpty
+        ? null
+        : ShareLine(t, _s(m['style']).toLowerCase(), _s(m['role']).toLowerCase());
+  }
+}
+
+/// v1.1: one take-profit level; [hit] once the price reached it.
+class ShareTarget {
+  final double value;
+  final bool hit;
+  const ShareTarget(this.value, {this.hit = false});
+
+  static ShareTarget? from(dynamic v, {bool hit = false}) {
+    if (v is Map) {
+      final m = _m(v);
+      final d = shareNum(m['value'] ?? m['price']);
+      return d == null ? null : ShareTarget(d, hit: m['hit'] == true || hit);
+    }
+    final d = shareNum(v);
+    return d == null ? null : ShareTarget(d, hit: hit);
   }
 }
 
@@ -90,20 +113,53 @@ class ShareLevels {
   final double? stop;
   final double? target;
   final String currency;
-  const ShareLevels(
-      {this.side = '', this.entry, this.stop, this.target, this.currency = ''});
 
-  bool get isEmpty => entry == null && stop == null && target == null;
+  /// v1.1: the buy zone (both ends, low <= high), drawn instead of [entry].
+  final double? zoneLow;
+  final double? zoneHigh;
+
+  /// v1.1: every target in order (T1, T2, ...), drawn instead of [target].
+  final List<ShareTarget> targets;
+  const ShareLevels(
+      {this.side = '',
+      this.entry,
+      this.stop,
+      this.target,
+      this.currency = '',
+      this.zoneLow,
+      this.zoneHigh,
+      this.targets = const []});
+
+  bool get hasZone => zoneLow != null && zoneHigh != null;
+
+  bool get isEmpty =>
+      entry == null && stop == null && target == null && !hasZone && targets.isEmpty;
 
   static ShareLevels? from(dynamic v) {
     if (v is! Map) return null;
     final m = _m(v);
+    var lo = shareNum(m['buy_zone_low'] ?? m['zone_low']);
+    var hi = shareNum(m['buy_zone_high'] ?? m['zone_high']);
+    if (lo == null || hi == null || lo <= 0 || hi <= 0) {
+      lo = hi = null; // half a zone is no zone: the entry tile stays
+    } else if (lo > hi) {
+      (lo, hi) = (hi, lo);
+    }
+    final hitCount = shareNum(m['targets_hit'])?.round() ?? 0;
+    final raw = _l(m['targets']);
+    final targets = <ShareTarget>[
+      for (var i = 0; i < raw.length && i < 6; i++)
+        if (ShareTarget.from(raw[i], hit: i < hitCount) case final t?) t,
+    ];
     final l = ShareLevels(
       side: _s(m['side']).toLowerCase(),
       entry: shareNum(m['entry']),
       stop: shareNum(m['stop_loss'] ?? m['stop']),
       target: shareNum(m['target']),
       currency: _s(m['currency']),
+      zoneLow: lo,
+      zoneHigh: hi,
+      targets: targets,
     );
     return l.isEmpty ? null : l;
   }
@@ -283,6 +339,10 @@ class ShareCard {
   final bool hidden;
   final String fallbackText;
   final String stateUrl;
+
+  /// v1.1: signal score 0-100 (null = not sent), drawn as a small meter.
+  final double? score;
+
   final Map<String, dynamic> raw;
 
   const ShareCard({
@@ -307,6 +367,7 @@ class ShareCard {
     this.hidden = false,
     this.fallbackText = '',
     this.stateUrl = '',
+    this.score,
     this.raw = const {},
   });
 
@@ -356,6 +417,10 @@ class ShareCard {
       hidden: j['hidden'] == true,
       fallbackText: _s(j['fallback_text']),
       stateUrl: _s(j['state_url']),
+      score: switch (shareNum(j['score'])) {
+        final d? when d >= 0 && d <= 100 => d,
+        _ => null,
+      },
       raw: j,
     );
   }

@@ -690,7 +690,14 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
               '${(next[i]['copy'] as Map?)?['ciphertext']}' !=
                   '${(_messages[i]['copy'] as Map?)?['ciphertext']}' ||
               // mc-media2: a live location's newest point (in place)
-              '${next[i]['nonce']}' != '${_messages[i]['nonce']}');
+              '${next[i]['nonce']}' != '${_messages[i]['nonce']}' ||
+              // share: an edit or a delete of a message (a Share card too)
+              '${next[i]['edited_at']}' != '${_messages[i]['edited_at']}' ||
+              '${next[i]['deleted']}' != '${_messages[i]['deleted']}');
+      // share: a TP / SL reply, edit or delete -> cards on screen re-ask
+      if (changed && _shareCards.values.any((c) => c != null)) {
+        ShareCardView.refetchVisible();
+      }
       if (changed && mounted) {
         setState(() {
           _messages = next;
@@ -3208,7 +3215,11 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
 
   String? _quoteOf(Map<String, dynamic> msg) => groupMsgDeleted(msg)
       ? null
-      : groupReplyQuote(msg, _messages, _decryptForMe,
+      // share: a reply to a card quotes its readable text, never the JSON
+      : groupReplyQuote(msg, _messages, (m) => switch (_decryptForMe(m)) {
+                final d? => cardFallback(d),
+                _ => null,
+              },
           deletedText: _t.circleDeletedPlaceholder,
           mediaText: _t.msgrSetStorageMedia);
 
@@ -3533,7 +3544,8 @@ class _CircleGroupChatScreenState extends State<CircleGroupChatScreen> {
 
   ShareCard? _shareCard(Map<String, dynamic> msg) {
     if ('${msg['deleted'] ?? ''}' == 'everyone') return null;
-    final id = '${msg['id']}';
+    // share: an edited card message is read again
+    final id = '${msg['id']}|${msg['edited_at'] ?? ''}';
     if (_shareCards.containsKey(id)) return _shareCards[id];
     final ct = '${msg['content_type'] ?? 'text'}';
     if (ct != 'card' && ct != 'text') return null;
