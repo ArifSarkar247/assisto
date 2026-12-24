@@ -66,22 +66,45 @@ void _askHostForProjection(String tag) {
 }
 
 /// [sender]'s outbound video and [receiver]'s decoded frames must BOTH grow
-/// over 6 s (a ticking call timer keeps the shared screen changing).
+/// over a window of at least 6 s (a ticking call timer keeps the shared screen
+/// changing).
+///
+/// flakecall (Release gate 51562047799 attempt 1): right after a renegotiated
+/// screen track starts, a starved CI emulator can need seconds for the
+/// capturer's first frame (startCapture 10:24:47.7 -> first frame 10:24:51.1)
+/// and for the receiver's decoder to come up, so ONE sample 6 s after the
+/// baseline caught "framesEncoded 0->1; framesDecoded null->0" although A
+/// decoded B's frames moments later (receive_statistics_proxy "Frames decoded
+/// 3"). The proof is unchanged: the window is never shorter than 6 s and both
+/// counters must strictly grow from the SAME baseline; only the END of the
+/// window is now the moment both have grown (deadline [maxSeconds]) instead of
+/// a single fixed-time sample.
 Future<String> _framesFlow(RFlow f, String what, CallController sender,
-    CallController receiver) async {
+    CallController receiver, {int maxSeconds = 30}) async {
   final s1 = await f.net(() => sender.media.stats());
   final r1 = await f.net(() => receiver.media.stats());
+  final e1 = s1.videoFramesEncoded ?? 0, d1 = r1.videoFramesDecoded ?? 0;
+  final t0 = DateTime.now();
   await f.pumpFor(const Duration(seconds: 6));
-  final s2 = await f.net(() => sender.media.stats());
-  final r2 = await f.net(() => receiver.media.stats());
-  final line = '$what: out framesEncoded ${s1.videoFramesEncoded}->${s2.videoFramesEncoded}, '
-      'packetsSent ${s1.videoPacketsSent}->${s2.videoPacketsSent}; '
-      'in framesDecoded ${r1.videoFramesDecoded}->${r2.videoFramesDecoded}';
-  final e1 = s1.videoFramesEncoded ?? 0, e2 = s2.videoFramesEncoded ?? 0;
-  final d1 = r1.videoFramesDecoded ?? 0, d2 = r2.videoFramesDecoded ?? 0;
-  if (e2 <= e1) throw TestFailure('$what: nothing encoded over 6 s ($line)');
+  late MediaStats s2, r2;
+  late String line;
+  late int e2, d2;
+  while (true) {
+    s2 = await f.net(() => sender.media.stats());
+    r2 = await f.net(() => receiver.media.stats());
+    final secs = DateTime.now().difference(t0).inMilliseconds / 1000;
+    line = '$what: out framesEncoded ${s1.videoFramesEncoded}->${s2.videoFramesEncoded}, '
+        'packetsSent ${s1.videoPacketsSent}->${s2.videoPacketsSent}; '
+        'in framesDecoded ${r1.videoFramesDecoded}->${r2.videoFramesDecoded} '
+        'over ${secs.toStringAsFixed(1)} s';
+    e2 = s2.videoFramesEncoded ?? 0;
+    d2 = r2.videoFramesDecoded ?? 0;
+    if ((e2 > e1 && d2 > 0 && d2 > d1) || secs >= maxSeconds) break;
+    await f.pumpFor(const Duration(seconds: 1));
+  }
+  if (e2 <= e1) throw TestFailure('$what: nothing encoded ($line)');
   if (d2 <= 0 || d2 <= d1) {
-    throw TestFailure('$what: the other side decoded no frames over 6 s ($line)');
+    throw TestFailure('$what: the other side decoded no frames ($line)');
   }
   return line;
 }
