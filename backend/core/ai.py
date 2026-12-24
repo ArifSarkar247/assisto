@@ -829,8 +829,10 @@ def generate(task, data="", tier="cheap", max_tokens=800, feature="", user=None,
             action = charge_action
         # meetings: a caller that priced the job's WORST case through Profit
         # Guard (and showed that price first) raises the charge to it
+        extra = ({"min_credits": int(charge_min_credits)}
+                 if charge_min_credits else {})
         res = billing.charge(user, action, qty=1, note=feature or action,
-                             min_credits=int(charge_min_credits or 0))
+                             **extra)
         if not res["ok"]:
             raise AIUnavailable("budget" if res.get("reason") == "guard_over"
                                 else "credits")

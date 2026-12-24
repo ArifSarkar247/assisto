@@ -42,6 +42,10 @@ const MANY_PEOPLE = 5, VIDEO_KBPS = 150, VIDEO_KBPS_MANY = 80, AUDIO_KBPS = 32;
 fs.mkdirSync(OUT, { recursive: true });
 const here = path.dirname(new URL(import.meta.url).pathname);
 const CHROME = chromium.executablePath();
+const PEER_HTML = path.resolve(OUT, 'peer.html');
+fs.writeFileSync(PEER_HTML, '<!doctype html><html><body></body></html>');
+fs.chmodSync(OUT, 0o755);
+function log(...a) { console.log(new Date().toISOString(), ...a); }
 
 function sh(...args) { return execFileSync(args[0], args.slice(1), { encoding: 'utf8' }); }
 function cg(k, file) {
@@ -182,6 +186,7 @@ async function runSize(n) {
   const browsers = [], pages = [];
   try {
     for (let k = 1; k <= n; k++) {
+      log(`mesh ${n}: launching phone ${k}`);
       const wrap = path.join(OUT, `chrome${k}.sh`);
       fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/mesh${k}/cgroup.procs\n` +
         `exec ip netns exec mesh${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
@@ -195,7 +200,8 @@ async function runSize(n) {
       browsers.push(b);
       const ctx = await b.newContext();
       const pg = await ctx.newPage();
-      await pg.setContent('<html><body></body></html>');
+      // a file:// page is a secure context (getUserMedia needs one)
+      await pg.goto('file://' + PEER_HTML);
       await pg.addScriptTag({ content: PAGE });
       await pg.evaluate(() => window.ready);
       pages.push(pg);
@@ -208,6 +214,7 @@ async function runSize(n) {
         await pages[i].evaluate(([id, sdp]) => window.accept(id, sdp), [String(j + 1), a]);
       }
     }
+    log(`mesh ${n}: offers/answers done`);
     await waitFor(async () => {
       for (const pg of pages) {
         const st = await pg.evaluate(() => window.states());
@@ -215,6 +222,7 @@ async function runSize(n) {
       }
       return true;
     }, 60000, `mesh ${n} connected`);
+    log(`mesh ${n}: all connected; warm-up`);
     await new Promise(r => setTimeout(r, WARMUP_S * 1000));
     const s0 = await Promise.all(pages.map(p => p.evaluate(() => window.snap())));
     const c0 = pages.map((_, i) => cpuUsec(i + 1));
@@ -286,10 +294,17 @@ async function runSize(n) {
 const results = [];
 for (const n of SIZES) {
   let r;
+  log(`mesh ${n}: start`);
   try {
-    r = await runSize(n);
+    let timer;
+    r = await Promise.race([
+      runSize(n),
+      new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('size timed out after 6 min')), 6 * 60 * 1000); }),
+    ]);
+    clearTimeout(timer);
   } catch (e) {
     r = { people: n, pass: false, fails: [`setup: ${e.message}`], phones: [] };
+    try { sh('bash', path.join(here, 'net.sh'), 'down', String(n)); } catch { /* */ }
   }
   results.push(r);
   console.log(`mesh ${n}: ${r.pass ? 'PASS' : 'FAIL'} ${r.fails.slice(0, 4).join('; ')}`);
@@ -324,3 +339,4 @@ for (const r of results) {
 for (const r of results) if (!r.pass) md.push('', `**${r.people} people failed:** ${r.fails.join('; ')}`);
 fs.writeFileSync(path.join(OUT, 'RESULT.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
+process.exit(0);

@@ -626,7 +626,7 @@ class MeetingPriceTests(_Base):
         """ai.generate passes the price to billing.charge as min_credits."""
         import inspect
         src = inspect.getsource(ai.generate)
-        self.assertIn("min_credits=int(charge_min_credits or 0)", src)
+        self.assertIn('{"min_credits": int(charge_min_credits)}', src)
 
 
 class MeetingHandTests(_Base):
