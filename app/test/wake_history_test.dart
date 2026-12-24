@@ -94,6 +94,49 @@ void main() {
     });
   });
 
+  group('owner conditions (inbox 003): 7 days, never audio', () {
+    const kt = 'android_overlay/app/src/main/kotlin/com/assisto/assisto/voice';
+    String code(String p) => File(p)
+        .readAsStringSync()
+        .split('\n')
+        .where((l) => !l.trimLeft().startsWith('//') && !l.trimLeft().startsWith('*'))
+        .join('\n');
+
+    test('the native log keeps 7 days and prunes on every read and write', () {
+      final log = code('$kt/WakeLog.kt');
+      expect(log, contains('const val KEEP_MS = 7L * 24 * 3600_000L'));
+      expect(WakeHistory.keep, const Duration(days: 7));
+      // detected() and list() both go through pruned()
+      expect(RegExp(r'pruned\(ctx, ').allMatches(log).length, greaterThanOrEqualTo(2));
+      expect(log, contains('now - t < KEEP_MS'));
+    });
+
+    test('no audio is ever written to disk or sent: history code has no file / network / recorder path', () {
+      final log = code('$kt/WakeLog.kt');
+      final feed = code('$kt/WakeDebugFeed.kt');
+      // a detection is logged from (context, test flag) only — no samples
+      expect(log, contains('fun detected(ctx: Context, test: Boolean)'));
+      expect(log.contains('ShortArray'), isFalse);
+      expect(log.contains('ByteArray'), isFalse);
+      // CI clips live in memory only (a queue), never in prefs or files
+      expect(feed.contains('prefs'), isFalse);
+      expect(feed.contains('SharedPreferences'), isFalse);
+      for (final f in [
+        'lib/voice/wake_history.dart',
+        'lib/screens/wake_test_screen.dart',
+        'lib/screens/wake_history_screen.dart',
+      ]) {
+        final d = code(f);
+        for (final bad in [
+          'dart:io', 'package:http', 'path_provider', 'File(', 'package:record', 'Recorder',
+          'api.post', 'api.getJson', 'Uint8List',
+        ]) {
+          expect(d.contains(bad), isFalse, reason: '$f must not use $bad');
+        }
+      }
+    });
+  });
+
   group('WakeBattery (estimate)', () {
     test('labels', () {
       expect(WakeBattery.label(0, 0), '0%');
@@ -260,6 +303,21 @@ void main() {
       expect(await WakeHistory.load(), isEmpty);
       expect(await WakeHistory.lastSelfTest(), isNull);
       expect(bias, 0);
+    });
+
+    test('owner condition: notes older than 7 days are deleted by themselves', () async {
+      final old = DateTime.now().subtract(const Duration(days: 8)).millisecondsSinceEpoch;
+      final fresh = DateTime.now().millisecondsSinceEpoch - 1000;
+      await WakeHistory.saidAfter(old, 'old words');
+      await WakeHistory.saidAfter(fresh, 'new words'); // any write prunes
+      final raw = await Settings.getString(WakeHistory.notesKey);
+      expect(raw, isNot(contains('old words')));
+      expect(raw, contains('new words'));
+      // and the native log of an 8-day-old wake-up never shows
+      log.add({'id': old, 't': old});
+      log.add({'id': fresh, 't': fresh});
+      final ev = await WakeHistory.load();
+      expect(ev.map((e) => e.id), [fresh]);
     });
 
     test('WakeStatus reads the new native fields', () {
