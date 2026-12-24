@@ -92,7 +92,7 @@ def pr(tp: int, fp: int, fn: int) -> dict:
 
 
 # ------------------------------------------------------------------ geometry
-from gtzone import GT_MIN_H, big, foot, pip, rect  # noqa: E402,F401
+from gtzone import big, foot, pip, rect  # noqa: E402
 from gtzone import pick_zone as _pick  # noqa: E402
 
 
@@ -141,13 +141,6 @@ class _Cached:
 
 def replay_analyzer(doc, zones: list, setting: dict) -> List[Tuple[float, str, dict]]:
     """CameraAnalyzer on the cached 3-fps frames of one MEVA clip."""
-    import numpy as np
-    from shopbox import analyzer as A
-    from shopbox.analyzer import CameraAnalyzer
-    from shopbox.config import AppConfig, CameraConfig, DetectionConfig
-    from shopbox.cooldown import Cooldown
-    from shopbox.motion import MotionResult
-
     import importlib
 
     patched = []
