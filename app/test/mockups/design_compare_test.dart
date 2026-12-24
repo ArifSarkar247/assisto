@@ -36,22 +36,22 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 51 — row 50, linked devices + encrypted backup
-  Cmp('51_linked_devices', 'cx_linked_devices', 'লিংকড ডিভাইস — তালিকা', 'Linked devices — list'),
-  Cmp('51_linked_devices_empty', 'cx_linked_devices_empty', 'লিংকড ডিভাইস — কোনো ফোন নেই', 'Linked devices — none yet'),
-  Cmp('51_backup', 'enc_backup', 'এনক্রিপ্টেড ব্যাকআপ', 'Encrypted backup'),
-  // 52 — row 51, Owner Admin (the owner's screens in the app)
-  Cmp('52_owner_analytics', 'owner_analytics', 'মালিক — অ্যানালিটিক্স', 'Owner — analytics'),
-  Cmp('52_owner_users', 'admin_users', 'মালিক — ব্যবহারকারী', 'Owner — users'),
-  // 53 — row 54, ads + consent
-  Cmp('53_ads_gate', 'ad_gate_train', 'বিজ্ঞাপন — দেখে চালু করুন', 'Ads — watch to unlock'),
-  Cmp('53_ads_banner', 'ad_banner_dictionary', 'বিজ্ঞাপন — নিচের ব্যানার', 'Ads — bottom banner'),
-  Cmp('53_ads_privacy', 'admobump_ads_privacy_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার)', 'Ads — privacy (required)'),
-  Cmp('53_ads_privacy_bd', 'admobump_ads_privacy_not_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার নেই)', 'Ads — privacy (not needed)'),
-  // 54 — row 59, kids watch + emergency audio
-  Cmp('54_kids_watch', 'kids_watch', 'বাচ্চাদের ঘড়ি', 'Kids watch'),
-  Cmp('54_kids_watch_sos', 'kids_watch_sos', 'বাচ্চাদের ঘড়ি — SOS এসেছে', 'Kids watch — SOS'),
-  Cmp('54_kid_audio', 'kid_audio', 'জরুরি অডিও', 'Emergency audio'),
+  // 54 — row 50, linked devices + encrypted backup
+  Cmp('54_linked_devices', 'cx_linked_devices', 'লিংকড ডিভাইস — তালিকা', 'Linked devices — list'),
+  Cmp('54_linked_devices_empty', 'cx_linked_devices_empty', 'লিংকড ডিভাইস — কোনো ফোন নেই', 'Linked devices — none yet'),
+  Cmp('54_backup', 'enc_backup', 'এনক্রিপ্টেড ব্যাকআপ', 'Encrypted backup'),
+  // 55 — row 51, Owner Admin (the owner's screens in the app)
+  Cmp('55_owner_analytics', 'owner_analytics', 'মালিক — অ্যানালিটিক্স', 'Owner — analytics'),
+  Cmp('55_owner_users', 'admin_users', 'মালিক — ব্যবহারকারী', 'Owner — users'),
+  // 56 — row 54, ads + consent
+  Cmp('56_ads_gate', 'ad_gate_train', 'বিজ্ঞাপন — দেখে চালু করুন', 'Ads — watch to unlock'),
+  Cmp('56_ads_banner', 'ad_banner_dictionary', 'বিজ্ঞাপন — নিচের ব্যানার', 'Ads — bottom banner'),
+  Cmp('56_ads_privacy', 'admobump_ads_privacy_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার)', 'Ads — privacy (required)'),
+  Cmp('56_ads_privacy_bd', 'admobump_ads_privacy_not_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার নেই)', 'Ads — privacy (not needed)'),
+  // 57 — row 59, kids watch + emergency audio
+  Cmp('57_kids_watch', 'kids_watch', 'বাচ্চাদের ঘড়ি', 'Kids watch'),
+  Cmp('57_kids_watch_sos', 'kids_watch_sos', 'বাচ্চাদের ঘড়ি — SOS এসেছে', 'Kids watch — SOS'),
+  Cmp('57_kid_audio', 'kid_audio', 'জরুরি অডিও', 'Emergency audio'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
