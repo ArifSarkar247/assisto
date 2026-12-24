@@ -249,7 +249,9 @@ void registerFlagproofFlows() {
   });
 
   // -------------------------------------------------------------- 35 blood
-  realityFlow('35_blood_two_accounts', 'Health', 'Blood: A asks -> donor B is told, says "I can", private chat both ways',
+  realityFlow('35_blood_two_accounts', 'Health',
+      'Blood: A asks -> donor B is told, says "I can", private chat both ways; '
+      'B\'s chosen-to-show number reaches A only after B accepts',
       (f) async {
     await f.home();
     final b = await f.h.backend(userB: true);
@@ -292,10 +294,27 @@ void registerFlagproofFlows() {
       final told = '$feed'.contains('blood_panel');
       f.note(told ? 'B has the in-app notification (push goes to FCM on a real phone)'
                   : 'B listed as recipient; in-app row not in feed');
+      // city-blood-best (privacy): B chooses "show my number" — still NOT
+      // visible to A in the donor search before B accepts A's request
+      final pub = await _post(f, b, '/blood-panel/me', {'phone_public': true});
+      if ((pub['_status'] as int) >= 300) throw TestFailure('phone_public failed: $pub');
+      final api = await f.h.backend();
+      final found = await _get(f, api, '/blood-panel/donors?group=O%2B&compatible=1&district=dhaka&radius=25');
+      final cards = (found['donors'] as List? ?? const []).cast<Map>();
+      if (cards.isEmpty) throw TestFailure('A found no O+ donor (B) in Dhaka: $found');
+      if (cards.any((c) => c['phone'] != null)) throw TestFailure('a number shown in the search before accept: $cards');
+      f.note('search before accept: ${cards.length} donor(s), no number');
       final r = await _post(f, b, '/blood-panel/requests/$rid/respond', {'answer': 'can'});
       if ((r['_status'] as int) >= 300) throw TestFailure('respond failed: $r');
+      // ... after B accepted: A's request shows B's number (B chose to show it)
+      final det = await _get(f, api, '/blood-panel/requests/$rid');
+      final resp = (det['responders'] as List? ?? const []).cast<Map>();
+      if (resp.isEmpty || '${resp.first['phone'] ?? ''}'.isEmpty) {
+        throw TestFailure('the accepted donor\'s chosen number did not reach A: $resp');
+      }
+      f.note('after accept: the number reached A (responder card)');
     });
-    await f.step('A sees the donor (no phone) and opens the private chat', () async {
+    await f.step('A sees the donor (number only because B accepted) and opens the private chat', () async {
       // back to the hub, then reopen the request from "Requests"
       for (var i = 0; i < 3 && find.byKey(const ValueKey('bp-tab-requests')).evaluate().isEmpty; i++) {
         await f.tester.pageBack();
@@ -305,6 +324,10 @@ void registerFlagproofFlows() {
       await f.tap(find.byKey(ValueKey('bp-req-$rid')), settleSeconds: 3);
       final msg = _keyPrefix('bp-resp-msg-');
       await _scrollDownTo(f, msg, 'the donor\'s Message button');
+      // the Call button appears on the accepted donor's card (number revealed after accept)
+      if (find.descendant(of: _keyPrefix('bp-resp-'), matching: find.byIcon(Icons.call_rounded)).evaluate().isEmpty) {
+        throw TestFailure('no Call button on the accepted donor\'s card');
+      }
       await f.shot('responder');
       await f.tap(msg.first, settleSeconds: 3);
       await f.tester.enterText(find.byKey(const ValueKey('bp-thread-field')), 'Thank you! Ward 4, by 6 pm. fp$_tag');
@@ -333,6 +356,9 @@ void registerFlagproofFlows() {
       }
       await f.waitFor(find.textContaining('On my way'), seconds: 20, what: 'the donor\'s answer');
       await f.shot('chat-answer');
+    });
+    await f.step('B hides the number again (seed state: private)', () async {
+      await _post(f, b, '/blood-panel/me', {'phone_public': false});
     });
   });
 
