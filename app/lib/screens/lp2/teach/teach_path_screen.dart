@@ -13,6 +13,7 @@ import '../../../state.dart';
 import '../../../theme.dart';
 import '../../../widgets/local_digits.dart';
 import '../lp_track.dart' show LpTrackScreen;
+import 'quran/qs_review_screen.dart';
 import 'teach_api.dart';
 import 'teach_lesson_screen.dart';
 import 'teach_test_screen.dart';
@@ -121,8 +122,11 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
     final tr = AppLocalizations.of(context);
     final p = _p;
     final name = p == null ? '' : tl(context, tMap(p['course'])['name']);
+    final lvName = p == null ? null : tMap(tMap(p['course'])['level_names'])[_level];
     return Scaffold(
-      appBar: AppBar(title: Text(p == null ? tr.ltCourseTitle : tr.ltPathTitle(name, _level))),
+      appBar: AppBar(
+        title: Text(p == null ? tr.ltCourseTitle : tr.ltPathTitle(name, lvName != null ? tl(context, lvName) : _level)),
+      ),
       body: _loading && p == null
           ? const Center(child: CircularProgressIndicator())
           : _err != null && p == null
@@ -143,6 +147,10 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
   Widget _body(BuildContext context, Map<String, dynamic> p) {
     final tr = AppLocalizations.of(context);
     final units = tList(p['units']);
+    // quranshikhi: the Quran course (Arabic script) names its levels, adds
+    // review / mistakes / goal on top and uses Quran wording; no ads.
+    final quran = tMap(p['course'])['script'] == 'arabic';
+    final names = tMap(tMap(p['course'])['level_names']);
     var total = 0, done = 0;
     for (final u in units) {
       for (final l in tList(u['lessons'])) {
@@ -161,7 +169,7 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
               for (final lv in widget.levels)
                 ChoiceChip(
                   key: ValueKey('lt-level-$lv'),
-                  label: Text(lv),
+                  label: Text(names[lv] != null ? tl(context, names[lv]) : lv),
                   selected: lv == _level,
                   onSelected: (_) {
                     if (lv == _level) return;
@@ -177,9 +185,13 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
           const SizedBox(height: Gap.md),
         ],
         _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
+        if (quran) ...[
+          const SizedBox(height: Gap.md),
+          QsPathTools(lang: widget.lang, summary: tMap(p['summary']), onChanged: _load),
+        ],
         const SizedBox(height: Gap.lg),
         for (final u in units) ...[
-          _UnitBlock(unit: u, onLesson: _open, onTest: () => _test(u)),
+          _UnitBlock(unit: u, quran: quran, onLesson: _open, onTest: () => _test(u)),
           const SizedBox(height: Gap.lg),
         ],
         Padding(
@@ -194,7 +206,10 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
           style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
         ),
         const SizedBox(height: Gap.xl),
-        Text(tr.ltHonestLine, style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
+        Text(
+          quran ? tr.qsHonestLine : tr.ltHonestLine,
+          style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
+        ),
         const SizedBox(height: Gap.xxl),
       ],
     );
@@ -296,9 +311,10 @@ class _Stat extends StatelessWidget {
 
 class _UnitBlock extends StatelessWidget {
   final Map<String, dynamic> unit;
+  final bool quran;
   final void Function(Map<String, dynamic>) onLesson;
   final VoidCallback onTest;
-  const _UnitBlock({required this.unit, required this.onLesson, required this.onTest});
+  const _UnitBlock({required this.unit, required this.onLesson, required this.onTest, this.quran = false});
 
   @override
   Widget build(BuildContext context) {
@@ -319,10 +335,10 @@ class _UnitBlock extends StatelessWidget {
         for (var i = 0; i < lessons.length; i++)
           _Node(
             key: ValueKey('lt-lesson-${lessons[i]['id']}'),
-            icon: teachKindIcon('${lessons[i]['kind']}'),
+            icon: quran ? qsKindIcon('${lessons[i]['kind']}') : teachKindIcon('${lessons[i]['kind']}'),
             title: tl(context, lessons[i]['title']),
             subtitle: tr.ltLessonSub(
-              teachKindName(tr, '${lessons[i]['kind']}'),
+              quran ? qsKindName(tr, '${lessons[i]['kind']}') : teachKindName(tr, '${lessons[i]['kind']}'),
               ld(context, tInt(lessons[i]['items'])),
             ),
             state: '${lessons[i]['state']}',

@@ -94,9 +94,12 @@ class _TeachTestScreenState extends State<TeachTestScreen> {
       appBar: AppBar(title: Text(tr.ltUnitTestOf(widget.title), maxLines: 2)),
       body: SafeArea(
         child: _res != null
-            ? LpAdExit(
-                child: _Result(res: _res!, onAgain: _start),
-              )
+            // quranshikhi: no ads on Quran screens (owner 10 Nov default OFF)
+            ? (widget.unitId.startsWith('qur-')
+                  ? _Result(res: _res!, onAgain: _start)
+                  : LpAdExit(
+                      child: _Result(res: _res!, onAgain: _start),
+                    ))
             : !_started
             ? _Intro(err: _err, busy: _busy, onStart: _start)
             : _question(context),

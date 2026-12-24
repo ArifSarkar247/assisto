@@ -34,6 +34,7 @@ import 'uthmani_text.dart';
 import '../quran/quran_ayah_audio.dart'; // gap-quranblood Q6
 import '../quran/quran_bilingual_api.dart';
 import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
+import '../screens/lp2/teach/quran/qs_entry.dart' show QsCourseEntryCard; // quranshikhi 24 Dec
 
 bool _bn(BuildContext c) => Localizations.localeOf(c).languageCode == 'bn';
 
@@ -146,6 +147,9 @@ class _QuranLearnScreenState extends State<QuranLearnScreen>
                 _todayCard(t, p),
                 const SizedBox(height: Gap.md),
                 _continueCard(t, p),
+                // quranshikhi (24 Dec): the step-by-step course on the teaching engine
+                const SizedBox(height: Gap.md),
+                const QsCourseEntryCard(),
                 for (final course in const [kCourseQaida, kCourseNazera]) ...[
                   const SizedBox(height: Gap.lg),
                   _courseHeader(t, p, course),

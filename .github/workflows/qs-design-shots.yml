@@ -1,0 +1,75 @@
+# quranshikhi mockups 70-76 (copy of lt-design-shots; owner rule: a visible UI change needs a
+# mockup + the owner's "yes" BEFORE it reaches main). Renders the same gallery screens of
+# test/screenshots_test.dart twice — on main ("before") and on this branch ("after") — then
+# joins each pair into one BEFORE | AFTER owner mockup (test/mockups/qs_compare_test.dart).
+# Artifact: qs-design-mockups (the PNGs that go to owner_actions/mockups/). Never deploys anything.
+name: qs-design-shots
+
+on:
+  push:
+    branches: ['ci/quran-shikhi']
+  workflow_dispatch:
+
+concurrency:
+  group: qs-design-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # quranshikhi: home entry, path, letter card, tracing, ayah card, build, rule, review, mistakes
+      SHOTS: quran_learn,qs_path,qs_card_letter,qs_card_trace,qs_card_ayah,qs_card_build,qs_rule,qs_review,qs_mistakes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: after
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # before = the app today
+          path: before
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: before (main) — gallery shots
+        continue-on-error: true
+        working-directory: before/app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/before
+          ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
+        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+      - name: after (this branch) — gallery shots
+        working-directory: after/app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/after
+          ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
+        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+      - name: join before | after into owner mockups
+        working-directory: after/app
+        env:
+          ASSISTO_CMP_BEFORE: ${{ runner.temp }}/before
+          ASSISTO_CMP_AFTER: ${{ runner.temp }}/after
+          ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
+        run: flutter test --no-pub test/mockups/qs_compare_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qs-design-mockups
+          path: ${{ runner.temp }}/mockups
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qs-design-shots-raw
+          path: |
+            ${{ runner.temp }}/before
+            ${{ runner.temp }}/after
+          if-no-files-found: ignore
+          retention-days: 7

@@ -325,6 +325,30 @@ void registerSpeedproofFlows() {
     await p.memory('after');
   });
 
+  // quranshikhi: the Quran Shikhi letter card on a 2 GB phone — lesson open
+  // (cold + warm), intro -> first letter card (Amiri Quran font, shapes,
+  // makhraj in bn + en), scrolling the card, then opening the tracing pad.
+  // Account A has language_packs (seed_reality); the course ships with the backend.
+  perfFlow('s14c_qs_card', '১২গ. কুরআন শিখি — হরফের কার্ড', 'Quran Shikhi letter card (teaching engine)', (p) async {
+    await _push(p, 'qs_lesson', () => const TeachLessonScreen(lessonId: 'qur-q1-u01-l01', title: 'Q1'),
+        ready: find.byKey(const Key('lt-intro-start')));
+    try {
+      await p.openTimed('qs_card', () async {
+        await p.f.tester.tap(find.byKey(const Key('lt-intro-start')));
+      }, sameRoute: true, ready: find.byKey(const ValueKey('qs-target-qur-q1-u01-alif')));
+      await p.scroll('qs_card_scroll', downs: 3, ups: 3);
+      await p.openTimed('qs_trace_pad', () async {
+        final w = find.byKey(const ValueKey('lt-write-qur-q1-u01-alif'));
+        await p.f.tester.ensureVisible(w);
+        await p.f.tester.pump();
+        await p.f.tester.tap(w);
+      }, sameRoute: true, ready: find.byKey(const Key('qs-trace-pad')));
+    } catch (e) {
+      p.notes.add('qs_card: ${'$e'.split('\n').first}');
+    }
+    await p.memory('after');
+  });
+
   // ------------------------------------------------------------- Quran
   // ------------------------------------------------------------- Today facts
   // homefeed (row 38): cold = no saved copy yet (server answer), warm = the

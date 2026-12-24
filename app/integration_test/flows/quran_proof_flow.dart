@@ -25,9 +25,14 @@
 //        Quran -> Continue reading names it (Bangla digits) and opens there;
 //        200% text: list + reader without layout errors; backend down ->
 //        the Arabic still there + the honest Bangla line
+//   qr5  quranshikhi (24 Dec): the step-by-step Quran Shikhi course (teaching
+//        engine): entry -> path from the server -> alif card: quick check,
+//        tracing on the real pad, recitation / honest no-Arabic-speech ->
+//        Next only after the server passed the card -> counted for today
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/l10n/quran_sura_names_bn.dart' show suraNameBn;
@@ -440,5 +445,113 @@ void registerQuranProofFlows() {
       await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
       await f.pumpFor(const Duration(seconds: 2));
     }
+  }, timeout: const Duration(minutes: 6));
+
+  // quranshikhi (24 Dec): qr5 — the step-by-step Quran Shikhi course on the
+  // teaching engine, through the UI, against the in-runner Django (seed_safe_faith
+  // allow-lists language_packs for A; the course files ship with the backend).
+  // Quran Shikhi home -> "Step-by-step Quran course" -> course path from the
+  // server (levels by name) -> first lesson -> intro -> the alif card: Arabic,
+  // "under review" pronunciation, the honest "no letter audio" line (no machine
+  // voice), quick check (server decides), TRACING on the real pad (the phone
+  // measures, the server records), recitation (or the honest "phone cannot hear
+  // Arabic" on an emulator without Arabic speech) -> Next only after the SERVER
+  // passed the card -> counted for today's goal.
+  realityFlow('qr5_quranshikhi_course_card', 'Quran proof',
+      'Quran Shikhi course: entry -> path (server) -> alif card: check, trace, recite -> server passes the card -> Next',
+      (f) async {
+    await f.home();
+    await f.step('Quran Shikhi home -> step-by-step course -> path from the server', () async {
+      await f.openRoute('quran_learn', settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('ql-home')), seconds: 20, what: 'Quran Shikhi home');
+      final open = find.byKey(const Key('qs-entry-open'));
+      await f.scrollToBuilt(open, what: 'the course entry');
+      final mark = f.httpMark;
+      await f.tap(open, settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('lt-path')), seconds: 25, what: 'the Quran course path');
+      f.expectHttp('GET', '/lp/teach/catalog', since: mark);
+      f.expectHttp('GET', '/lp/teach/path/qur/Q1', since: mark);
+      expect(find.byKey(const ValueKey('lt-level-Q4')), findsOneWidget);
+      await f.shot('qs-path');
+    });
+    await f.step('first lesson -> intro -> the alif card (Arabic, under review, honest audio line)', () async {
+      await f.tap(find.byKey(const ValueKey('lt-lesson-qur-q1-u01-l01')), settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('lt-intro-start')), seconds: 20, what: 'the lesson intro');
+      await f.tap(find.byKey(const Key('lt-intro-start')));
+      await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-alif')), what: 'the alif card');
+      expect(find.byKey(const Key('qs-under-review')), findsOneWidget);
+      await f.scrollToBuilt(find.byKey(const Key('qs-no-audio')), what: 'the honest no-letter-audio line');
+      await f.shot('qs-card');
+    });
+    await f.step('quick check: the server says wrong / right', () async {
+      for (var i = 0; i < 4; i++) {
+        final opt = find.byKey(ValueKey('lt-check-qur-q1-u01-alif-$i'));
+        await f.scrollToBuilt(opt);
+        final mark = f.httpMark;
+        await f.tap(opt, settleSeconds: 2);
+        f.expectHttp('POST', '/lp/teach/card', since: mark);
+        if (find.text(f.t.qsTryAgain).evaluate().isEmpty) break;
+      }
+      expect(find.text(f.t.qsTryAgain), findsNothing);
+      expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')), findsOneWidget);
+    });
+    await f.step('trace the letter on the real pad (phone measures, server records)', () async {
+      await f.scrollToBuilt(find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')));
+      await f.tap(find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')), settleSeconds: 1);
+      final pad = find.byKey(const Key('qs-trace-pad'));
+      await f.scrollToBuilt(pad, what: 'the tracing pad');
+      await f.tester.ensureVisible(pad);
+      await f.pumpFor(const Duration(milliseconds: 500));
+      final c = f.tester.getCenter(pad);
+      final side = f.tester.getSize(pad).width;
+      for (final dx in const [-5.0, 0.0, 5.0]) {
+        await f.tester.timedDragFrom(Offset(c.dx + dx, c.dy - side * 0.36), Offset(0, side * 0.72),
+            const Duration(milliseconds: 600));
+        await f.pumpFor(const Duration(milliseconds: 200));
+      }
+      final mark = f.httpMark;
+      await f.tap(find.byKey(const Key('qs-trace-check')), settleSeconds: 2);
+      f.expectHttp('POST', '/lp/teach/card', since: mark);
+      await f.waitFor(find.byKey(const Key('qs-trace-result')), what: 'the tracing result');
+      await f.shot('qs-trace');
+    });
+    await f.step('recite (or the honest "phone cannot hear Arabic")', () async {
+      final hold = find.byKey(const Key('lp2-hold'));
+      await f.scrollToBuilt(hold);
+      final bind = f.h.binding;
+      final was = bind.shouldPropagateDevicePointerEvents;
+      bind.shouldPropagateDevicePointerEvents = true; // a real press, as on a phone
+      try {
+        await f.tester.longPress(hold.hitTestable().first, warnIfMissed: false);
+        await f.pumpFor(const Duration(seconds: 3));
+      } finally {
+        bind.shouldPropagateDevicePointerEvents = was;
+      }
+      final no = find.byKey(const Key('perm-reason-no'));
+      if (no.evaluate().isNotEmpty) await f.tap(no, settleSeconds: 2);
+      final none = find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-alif'));
+      if (none.evaluate().isNotEmpty) {
+        await f.tap(none, settleSeconds: 2);
+        await f.waitFor(find.text(f.t.ltSpeakNotChecked), what: 'recitation marked not checked');
+      }
+      await f.shot('qs-card-checked');
+    });
+    await f.step('Next only after the server passed the card; counted for today', () async {
+      final next = find.byKey(const ValueKey('lt-next-qur-q1-u01-alif'));
+      await f.scrollToBuilt(next);
+      await f.waitFor(find.descendant(of: next, matching: find.text(f.t.ltNext)), what: 'Next enabled');
+      await f.tap(next, settleSeconds: 2);
+      await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-ba')), what: 'the ba card');
+      final api = ApiClient.detached(f.app.api.token ?? '');
+      await f.eventually('the card is counted on the server', () async {
+        final s = await api.getJson('/lp/teach/summary/qur');
+        return ((s['today'] as num?) ?? 0) >= 1;
+      });
+      await f.eventually('the lesson progress has one passed card', () async {
+        final l = await api.getJson('/lp/teach/lesson/qur-q1-u01-l01');
+        return (((l['progress'] as Map?)?['cards_passed'] as num?) ?? 0) >= 1;
+      });
+    });
+    await f.backToHome();
   }, timeout: const Duration(minutes: 6));
 }

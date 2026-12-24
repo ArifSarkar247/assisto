@@ -1,0 +1,412 @@
+// quranshikhi (24 Dec): Quran Shikhi on the teaching engine — one test per
+// practice mode. Course path in Quran mode (level names, review / mistakes /
+// goal, Quran wording, no daily limit), letter card (Arabic, pronunciation
+// hidden until the learner tried, "under review", makhraj in Bangla AND
+// English, shapes, an honest "no letter audio" line instead of a machine
+// voice, tracing measured and sent to the server, recitation % + one Bangla
+// tip, quick check, Next only after the server passed the card, no ad at the
+// end), ayah card (QuranEnc meaning in both languages with the source,
+// licensed recitation normal + 0.6x slow, build-the-ayah in the exact order),
+// rule card, review, mistakes notebook, goal, entry, tracing score maths,
+// Bangla + dark + 200 %. Fake server only; the Arabic is the Tanzil text
+// copied from the generated course, and the only meaning text is the existing
+// verbatim QuranEnc fixture (Al-Fatiha 1:1).
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:assisto/ads/ad_banner_slot.dart';
+import 'package:assisto/ads/ad_rules.dart' show AdConfig;
+import 'package:assisto/api.dart';
+import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/quran/quran_bilingual_api.dart' show QuranBilingualApi;
+import 'package:assisto/screens/lp2/lp_ui.dart' show LpAdExit;
+import 'package:assisto/screens/lp2/teach/quran/qs_bits.dart';
+import 'package:assisto/screens/lp2/teach/quran/qs_entry.dart';
+import 'package:assisto/screens/lp2/teach/quran/qs_review_screen.dart';
+import 'package:assisto/screens/lp2/teach/quran/qs_trace.dart';
+import 'package:assisto/screens/lp2/teach/teach_api.dart';
+import 'package:assisto/screens/lp2/teach/teach_lesson_screen.dart';
+import 'package:assisto/screens/lp2/teach/teach_path_screen.dart';
+import 'package:assisto/state.dart';
+import 'package:assisto/theme.dart';
+import 'package:assisto/widgets/voice_input.dart';
+
+import 'fake_api.dart';
+import 'fake_quranshikhi.dart';
+
+Widget _app(Widget child, ApiClient api, {String lang = 'en', bool dark = false, double scale = 1}) {
+  final s = AppState();
+  s.api = api;
+  s.locale = Locale(lang);
+  s.loading = false;
+  return ChangeNotifierProvider<AppState>.value(
+    value: s,
+    child: MaterialApp(
+      locale: Locale(lang),
+      theme: dark ? AssistoTheme.dark : AssistoTheme.light,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      builder: (ctx, w) => MediaQuery(
+        data: MediaQuery.of(ctx).copyWith(textScaler: TextScaler.linear(scale)),
+        child: w!,
+      ),
+      home: child,
+    ),
+  );
+}
+
+class _FakeVoice extends VoiceDictation {
+  String heard;
+  bool works;
+  _FakeVoice(this.heard, {this.works = true}) : super(mode: 'en', learnLocale: 'ar-SA');
+
+  @override
+  Future<void> start(
+    BuildContext context,
+    TextEditingController input, {
+    Duration? pauseFor,
+    bool quietNoMatch = false,
+    bool explain = true,
+  }) async {
+    lastStartListened = works;
+    if (works) input.text = heard;
+  }
+
+  @override
+  Future<void> stop() async {}
+}
+
+_FakeVoice _voice = _FakeVoice('باء');
+final _played = <String>[];
+final _ascii = RegExp(r'[0-9]');
+
+/// A vertical band in the middle of the measuring grid (cols 33-38, rows 10-62).
+Future<List<bool>> _bandMask(String _) async {
+  const n = kQsTraceGrid;
+  return [for (var i = 0; i < n * n; i++) (i % n) >= 33 && (i % n) <= 38 && (i ~/ n) >= 10 && (i ~/ n) <= 62];
+}
+
+/// A straight stroke down the middle of the 280 px pad (= grid column 36).
+List<Offset> get _midStroke => [for (var y = 40.0; y <= 240; y += 2) Offset(140, y)];
+
+Future<void> _show(WidgetTester t, Finder f) async {
+  await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+  await t.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester t, String lesson, {String lang = 'en', bool dark = false, double scale = 1}) async {
+  await t.pumpWidget(
+    _app(
+      TeachLessonScreen(lessonId: lesson, title: 'Lesson'),
+      FakeApi(mode: FakeMode.data),
+      lang: lang,
+      dark: dark,
+      scale: scale,
+    ),
+  );
+  await t.pumpAndSettle();
+  final start = find.byKey(const Key('lt-intro-start'));
+  if (start.evaluate().isNotEmpty) {
+    await t.tap(start);
+    await t.pumpAndSettle();
+  }
+}
+
+List<Map<String, dynamic>> _posts(String mode) => [
+  for (final p in qsPosts)
+    if (p['mode'] == mode) p,
+];
+
+Future<void> _traceLetter(WidgetTester t, String id) async {
+  await _show(t, find.byKey(ValueKey('lt-write-$id')));
+  await t.tap(find.byKey(ValueKey('lt-write-$id')));
+  await t.pumpAndSettle();
+  await _show(t, find.byKey(const Key('qs-trace-pad')));
+  t.state<QsTracePadState>(find.byType(QsTracePad)).debugAddStroke(_midStroke);
+  await t.pump();
+  await _show(t, find.byKey(const Key('qs-trace-check')));
+  await t.tap(find.byKey(const Key('qs-trace-check')));
+  await t.pumpAndSettle();
+}
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    AdBannerSlot.debugLoadConfig = () async => AdConfig.fromJson({'plan': 'free', 'paid': false, 'ads_enabled': true});
+    fakeQsReset();
+    QuranBilingualApi.clearForTest();
+    _played.clear();
+    _voice = _FakeVoice('باء');
+    debugTeachVoice = (_) => _voice;
+    debugQsTraceMask = _bandMask;
+    debugQsPlay = (url, rate) async {
+      _played.add('$rate|$url');
+      return 'ok';
+    };
+  });
+  tearDown(() {
+    debugTeachVoice = null;
+    debugQsTraceMask = null;
+    debugQsPlay = null;
+    debugQsGet = null;
+  });
+
+  testWidgets('Quran path: level names, review / mistakes / goal, Quran wording, no daily limit', (t) async {
+    await t.pumpWidget(
+      _app(
+        const TeachPathScreen(lang: 'qur', level: 'Q1', levels: ['Q1', 'Q2', 'Q3', 'Q4']),
+        FakeApi(mode: FakeMode.data),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Quran Shikhi Qaida — letters, shapes, makhraj'), findsOneWidget);
+    expect(find.text('Tajweed'), findsOneWidget); // level chip by name, not "Q3"
+    expect(find.text('Review (12)'), findsOneWidget);
+    expect(find.text('Mistakes (3)'), findsOneWidget);
+    expect(find.text('Goal: 20 a day'), findsOneWidget);
+    expect(find.textContaining('free lesson'), findsNothing); // free course: no daily-limit chip
+    expect(find.textContaining('Rule ·'), findsOneWidget); // grammar lessons are "Rule" here
+    await _show(t, find.textContaining('compares letters only'));
+    expect(find.textContaining('not a certificate or ijazah'), findsOneWidget);
+  });
+
+  testWidgets(
+    'letter card: Arabic, pronunciation after trying, under review, makhraj both languages, shapes, honest audio line',
+    (t) async {
+      await _open(t, 'qur-q1-u01-l01');
+      expect(find.byKey(const ValueKey('qs-target-qur-q1-u01-ba')), findsOneWidget);
+      // read it yourself first: the Bangla pronunciation is hidden until then
+      expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-ba')), findsNothing);
+      expect(find.byKey(const Key('qs-under-review')), findsOneWidget);
+      expect(find.text('Under review'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('qs-reveal-qur-q1-u01-ba')));
+      await t.pumpAndSettle();
+      expect(find.text('বা'), findsOneWidget);
+      expect(find.text('হরফ বা — মাখরাজ: দুই ঠোঁট'), findsWidgets); // Bangla even in the English app
+      expect(find.text('Letter Ba — makhraj: the lips'), findsWidgets);
+      expect(find.byKey(const ValueKey('qs-forms-qur-q1-u01-ba')), findsOneWidget);
+      expect(find.text('بـ'), findsOneWidget);
+      expect(find.textContaining('Makhraj: the lips. Press'), findsOneWidget);
+      // no licensed letter recording -> an honest line, never a machine voice
+      expect(find.byKey(const Key('qs-no-audio')), findsOneWidget);
+      expect(find.byKey(const Key('qs-listen')), findsNothing);
+      await _show(t, find.byKey(const ValueKey('qs-example-qur-q1-u01-ba')));
+      expect(find.text('رَبِّ'), findsOneWidget);
+      expect(find.text('Surah 1 · Ayah 2'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'quick check (server decides), trace -> server, recite -> % + one Bangla tip; Next waits for the server',
+    (t) async {
+      await _open(t, 'qur-q1-u01-l01');
+      await _show(t, find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-0')));
+      await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-0')));
+      await t.pumpAndSettle();
+      expect(find.text('Not this one — read the Arabic again and try once more.'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-ba')), findsOneWidget); // revealed after the right reading
+      await _traceLetter(t, 'qur-q1-u01-ba');
+      final w = _posts('write').single['value'] as Map;
+      expect(w['trace'], 100);
+      expect(w['strokes'], 1);
+      expect(find.byKey(const Key('qs-trace-result')), findsOneWidget);
+      // recite: a different letter -> % + ONE Bangla tip + the honest note
+      _voice.heard = 'تاء'; // the card made its microphone once; change what it hears
+      await _show(t, find.byKey(const Key('lp2-hold')));
+      await t.longPress(find.byKey(const Key('lp2-hold')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('lt-speak-feedback')), findsOneWidget);
+      expect(find.byKey(const Key('lt-tip')), findsOneWidget);
+      expect(find.byKey(const Key('qs-speak-note')), findsOneWidget);
+      expect(find.textContaining('not a replacement for a teacher'), findsWidgets);
+      await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+      expect(find.text('Read, trace or build, and recite first'), findsOneWidget);
+    },
+  );
+
+  testWidgets('a phone without Arabic speech: recorded as not checked; then Next — and no ad at the end', (t) async {
+    _voice = _FakeVoice('', works: false);
+    debugTeachVoice = (_) => _voice;
+    await _open(t, 'qur-q1-u01-l01');
+    await _show(t, find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
+    await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
+    await t.pumpAndSettle();
+    await _traceLetter(t, 'qur-q1-u01-ba');
+    await _show(t, find.byKey(const Key('lp2-hold')));
+    await t.longPress(find.byKey(const Key('lp2-hold')));
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    await _show(t, find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-ba')));
+    await t.tap(find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-ba')));
+    await t.pumpAndSettle();
+    expect(_posts('speak').single['value'], 'unavailable');
+    await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.tap(find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('lt-done-title')), findsOneWidget);
+    expect(find.byType(LpAdExit), findsNothing); // no ads on Quran screens
+  });
+
+  testWidgets(
+    'ayah card: QuranEnc meaning in both languages with source, licensed recitation normal + slow, build the ayah',
+    (t) async {
+      await _open(t, 'qur-q4-u01-l01');
+      expect(find.text('بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'), findsOneWidget);
+      expect(find.text('Surah 1 · Ayah 1'), findsOneWidget);
+      expect(find.byKey(const Key('qs-meaning-bn')), findsOneWidget);
+      expect(find.byKey(const Key('qs-meaning-en')), findsOneWidget);
+      expect(find.textContaining('QuranEnc.com · version 1.1.1'), findsOneWidget);
+      expect(find.textContaining('QuranEnc.com · version 1.1.2'), findsOneWidget);
+      await _show(t, find.byKey(const Key('qs-listen')));
+      await t.tap(find.byKey(const Key('qs-listen')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('qs-slow')));
+      await t.pumpAndSettle();
+      expect(_played.map((p) => p.split('|').first).toList(), ['1.0', '0.6']);
+      expect(_played.every((p) => p.contains('verses.quran.foundation')), isTrue);
+      expect(_posts('listen'), hasLength(2));
+      // build it: tap the pieces in the exact order, right to left
+      await _show(t, find.byKey(const ValueKey('lt-write-qur-q4-u01-s1a1')));
+      await t.tap(find.byKey(const ValueKey('lt-write-qur-q4-u01-s1a1')));
+      await t.pumpAndSettle();
+      expect(find.text('• • •'), findsOneWidget); // the ayah is hidden while building it
+      for (final i in const [0, 2, 1, 3]) {
+        await _show(t, find.byKey(ValueKey('qs-tile-$i')));
+        await t.tap(find.byKey(ValueKey('qs-tile-$i')));
+        await t.pumpAndSettle();
+      }
+      await _show(t, find.byKey(const Key('qs-tiles-check')));
+      await t.tap(find.byKey(const Key('qs-tiles-check')));
+      await t.pumpAndSettle();
+      expect(_posts('write').single['value'], ['بِسْمِ', 'ٱللَّهِ', 'ٱلرَّحْمَـٰنِ', 'ٱلرَّحِيمِ']);
+      expect(find.text('Right — exactly as in the Quran text.'), findsOneWidget);
+    },
+  );
+
+  testWidgets('no licensed recitation yet -> honest message, nothing played; meaning down -> honest + retry', (
+    t,
+  ) async {
+    debugQsGet = (path) async => path.startsWith('/quran/qf/') ? {'ok': true, 'enabled': false} : {'ok': false};
+    await _open(t, 'qur-q4-u01-l01');
+    await _show(t, find.byKey(const Key('qs-listen')));
+    await t.tap(find.byKey(const Key('qs-listen')));
+    await t.pumpAndSettle();
+    expect(_played, isEmpty);
+    expect(find.textContaining("owner's Quran Foundation key"), findsOneWidget);
+    expect(find.byKey(const Key('qs-meaning-failed')), findsOneWidget);
+  });
+
+  testWidgets('rule card: the rule explained in Bangla and English, quick check by rule name', (t) async {
+    await t.pumpWidget(
+      _app(const TeachLessonScreen(lessonId: 'qur-q3-u01-l04', title: 'Iqlab'), FakeApi(mode: FakeMode.data)),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('qs-rule-explain')), findsOneWidget);
+    expect(find.textContaining('two-count ghunnah'), findsOneWidget);
+    expect(find.textContaining('দুই মাত্রা গুন্নাহ'), findsOneWidget);
+    await t.tap(find.byKey(const Key('lt-intro-start')));
+    await t.pumpAndSettle();
+    expect(find.text('ذَنۢبٍ'), findsOneWidget);
+    await _show(t, find.text('Which rule is here?'));
+    expect(find.text('Which rule is here?'), findsOneWidget);
+  });
+
+  testWidgets('review, mistakes notebook (what went wrong, 3 in a row), goal', (t) async {
+    await t.pumpWidget(_app(const QsReviewScreen(lang: 'qur'), FakeApi(mode: FakeMode.data)));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('qs-review-card-qur-q1-u01-ba')), findsOneWidget);
+    await _show(t, find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
+    await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
+    await t.pumpAndSettle();
+    expect(_posts('check').single['lesson_id'], 'review');
+    await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.tap(find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('qs-review-card-qur-q3-u01-iqlab1')), findsOneWidget);
+
+    await t.pumpWidget(_app(const QsMistakesScreen(lang: 'qur'), FakeApi(mode: FakeMode.data)));
+    await t.pumpAndSettle();
+    expect(find.text('The phone heard: دنب'), findsOneWidget);
+    expect(find.text('The wrong reading was chosen'), findsOneWidget);
+    expect(find.text('Right in a row: 1 of 3'), findsOneWidget);
+
+    await t.pumpWidget(
+      _app(
+        Scaffold(
+          body: Builder(
+            builder: (c) => QsPathTools(lang: 'qur', summary: fakeQsSummary(), onChanged: () {}),
+          ),
+        ),
+        FakeApi(mode: FakeMode.data),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('qs-goal')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('qs-goal-30')));
+    await t.pumpAndSettle();
+    expect(qsPosts.last['path'], 'lp/teach/goal/qur');
+    expect(qsPosts.last['goal'], 30);
+  });
+
+  testWidgets('entry: the course opens from the catalog (live levels only)', (t) async {
+    await t.pumpWidget(_app(const QsEntryScreen(), FakeApi(mode: FakeMode.data)));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('lt-path')), findsOneWidget);
+    expect(find.text('Short surahs and full recitation'), findsOneWidget);
+  });
+
+  testWidgets('entry card on the Quran Shikhi home names the steps', (t) async {
+    await t.pumpWidget(
+      _app(const Scaffold(body: SingleChildScrollView(child: QsCourseEntryCard())), FakeApi(mode: FakeMode.data)),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Step-by-step Quran course'), findsOneWidget);
+    expect(find.textContaining('tajweed'), findsOneWidget);
+    expect(find.textContaining('free, no ads'), findsOneWidget);
+  });
+
+  test('tracing score: covering the letter = full marks, scribbling off it costs, nothing = 0', () async {
+    final mask = await _bandMask('x');
+    final good = qsScoreTrace(mask, [
+      [for (var y = 10.0; y <= 62; y += 1) Offset(36, y)],
+    ]);
+    expect(good.pct, 100);
+    final half = qsScoreTrace(mask, [
+      [for (var y = 10.0; y <= 36; y += 1) Offset(36, y)],
+    ]);
+    expect(half.pct, lessThan(70));
+    final scribble = qsScoreTrace(mask, [
+      [for (var y = 10.0; y <= 62; y += 1) Offset(36, y)],
+      [for (var x = 0.0; x < 72; x += 0.5) Offset(x, 2)],
+      [for (var x = 0.0; x < 72; x += 0.5) Offset(x, 69)],
+    ]);
+    expect(scribble.pct, lessThan(good.pct));
+    expect(qsScoreTrace(mask, const []).pct, 0);
+  });
+
+  testWidgets('Bangla, dark theme, 200 % text: Bangla digits, no layout errors', (t) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await _open(t, 'qur-q4-u01-l01', lang: 'bn', dark: true, scale: 2);
+    expect(t.takeException(), isNull);
+    expect(find.text('সূরা ১ · আয়াত ১'), findsOneWidget);
+    expect(find.text('যাচাই চলছে'), findsOneWidget);
+    for (final w in t.widgetList<Text>(find.byType(Text))) {
+      final s = w.data ?? '';
+      if (RegExp(r'[ঀ-৿]').hasMatch(s) && !s.contains('QuranEnc')) {
+        expect(_ascii.hasMatch(s), isFalse, reason: s);
+      }
+    }
+  });
+}

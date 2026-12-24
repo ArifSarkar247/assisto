@@ -17,8 +17,13 @@ import '../../../theme.dart';
 import '../../../widgets/local_digits.dart';
 import '../../../widgets/voice_input.dart';
 import '../lp_ui.dart' show LpHoldToSpeak, LpPronChip, LpAdExit;
+import 'quran/qs_bits.dart';
+import 'quran/qs_tiles.dart';
+import 'quran/qs_trace.dart';
 import 'teach_api.dart';
 import 'teach_question.dart';
+
+part 'teach_quran.dart';
 
 class TeachLessonScreen extends StatefulWidget {
   final String lessonId;
@@ -130,11 +135,29 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
   Widget _stepView(BuildContext context, Map<String, dynamic> l) {
     final (kind, i) = _steps[_at];
     final locale = '${l['tts_locale'] ?? 'de-DE'}';
+    // quranshikhi: the Quran course (Arabic script) uses its own card, intro,
+    // recitation task and an ad-free done step — never a machine voice.
+    final quran = l['script_kind'] == 'arabic';
     switch (kind) {
       case _Step.intro:
+        if (quran) return _QuranIntro(lesson: l, onStart: _next);
         return _Intro(lesson: l, locale: locale, onStart: _next);
       case _Step.card:
         final it = tList(l['items'])[i];
+        if (quran) {
+          return QuranTeachCard(
+            key: ValueKey('qs-card-${it['id']}'),
+            lessonId: widget.lessonId,
+            item: it,
+            sttLocale: '${l['stt_locale'] ?? 'ar-SA'}',
+            speakNote: tMap(l['speak_note']),
+            tracePass: tInt(l['trace_pass'], 70),
+            index: i,
+            count: tList(l['items']).length,
+            onProgress: _onProgress,
+            onNext: _next,
+          );
+        }
         return TeachCard(
           key: ValueKey('lt-card-${it['id']}'),
           lessonId: widget.lessonId,
@@ -157,8 +180,11 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
           onNext: _next,
         );
       case _Step.task:
+        if (quran) return _QuranTaskStep(lesson: l, onProgress: _onProgress, onNext: _next);
         return _TaskStep(lesson: l, locale: '${l['stt_locale'] ?? locale}', onProgress: _onProgress, onNext: _next);
       case _Step.done:
+        // no ads on Quran screens (owner 10 Nov: Quran and Quran Shikhi default OFF)
+        if (quran) return _Done(progress: _progress, lessonId: widget.lessonId, onRetry: _load);
         return LpAdExit(
           child: _Done(progress: _progress, lessonId: widget.lessonId, onRetry: _load),
         );

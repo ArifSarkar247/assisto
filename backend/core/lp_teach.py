@@ -190,7 +190,8 @@ def path(user, lang, level):
     s = lv["summary"]
     return {"lang": lang, "level": level, "course": {"name": b["course"].get("name"),
                                                      "scale": b["course"].get("scale"),
-                                                     "script": b["course"].get("script")},
+                                                     "script": b["course"].get("script"),
+                                                     "level_names": b["course"].get("level_names") or {}},
             "units": units, "exams": exams,
             "counts": {"units": s.get("units"), "lessons": s.get("lessons"), "items": s.get("items")},
             "summary": summary(user, lang),

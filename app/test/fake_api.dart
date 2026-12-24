@@ -41,6 +41,7 @@ import 'fake_career.dart'; // p2career
 import 'fake_ielts.dart'; // p2lang
 import 'fake_lp2.dart'; // lpapp
 import 'fake_lpteach.dart'; // lpteach
+import 'fake_quranshikhi.dart'; // quranshikhi
 import 'fake_langkoja.dart'; // langkoja
 import 'fake_messv2.dart'; // messv2
 import 'bizai_fakes.dart' show fakeBizaiGet; // bizai
@@ -1080,7 +1081,17 @@ class FakeApi extends ApiClient {
   @override
   Future<Map<String, dynamic>> getJson(String path) async {
     await _slow();
+    final qsG = fakeQsGet(path); // quranshikhi
+    if (qsG != null) {
+      if (mode == FakeMode.fail) _fail();
+      return qsG;
+    }
     final ltG = fakeLpTeachGet(path, bn: _bn); // lpteach
+    if (ltG != null && path.endsWith('lp/teach/catalog')) {
+      if (mode == FakeMode.fail) _fail();
+      // quranshikhi: the catalog lists Quran Shikhi next to German
+      return {...ltG, 'courses': [...(ltG['courses'] as List), ...(fakeQsCatalog()['courses'] as List)]};
+    }
     if (ltG != null) {
       if (mode == FakeMode.fail) _fail();
       return ltG;
@@ -2295,6 +2306,8 @@ class FakeApi extends ApiClient {
     if (p2p != null) return p2p;
     final lkP = fakeLangkojaPost(path, body); // langkoja
     if (lkP != null) return lkP;
+    final qsP = fakeQsPost(path, body); // quranshikhi
+    if (qsP != null) return qsP;
     final ltP = fakeLpTeachPost(path, body); // lpteach
     if (ltP != null) return ltP;
     final lp2P = fakeLp2Post(path, body); // lpapp
