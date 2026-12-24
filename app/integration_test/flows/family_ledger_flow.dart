@@ -201,11 +201,10 @@ void registerFamLedgerFlows() {
     });
     await f.step('A deletes it on the phone -> not counted, kept in the history', () async {
       await f.tap(find.byTooltip(f.t.refresh).first, settleSeconds: 3);
-      final line = await f.scrollToBuilt(find.byKey(ValueKey('fa-added-by-$eid')), seconds: 20,
+      await f.scrollToBuilt(find.byKey(ValueKey('fa-added-by-$eid')), seconds: 20,
           what: 'B\'s spend after the edit');
-      final card = find.ancestor(of: line.first, matching: find.byType(Card));
-      await f.tap(find.descendant(of: card.first, matching: find.byIcon(Icons.delete_outline_rounded)),
-          settleSeconds: 1);
+      await f.scrollToBuilt(find.byKey(ValueKey('fa-delete-$eid')), what: 'delete on B\'s spend');
+      await f.tap(find.byKey(ValueKey('fa-delete-$eid')), settleSeconds: 1);
       await f.tap(find.widgetWithText(FilledButton, f.t.delete).last, settleSeconds: 3);
       f.expectHttp('POST', '/family/accounting/expenses/delete');
       await f.eventually('the spend is gone from the ledger and its totals', () async {

@@ -303,6 +303,7 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               if (!_shared || e['can_delete'] == true) // gap-familycare
                 IconButton(
+                    key: ValueKey('fa-delete-${e['id']}'), // mock19: e2e finds it by key
                     tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
                     icon: const Icon(Icons.delete_outline_rounded),
                     onPressed: () => _deleteExpense(e)),
