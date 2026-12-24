@@ -56,6 +56,20 @@ bool _loadingUnder(Element e) {
   return loading;
 }
 
+/// Wait (max 12 s) until the app made no new request for ~1.5 s: the app's
+/// own start-up sync (My Circle receipts, calls, budgets ...) must not run
+/// inside a timed step — on the first flow after a cold process start it
+/// froze the UI for ~0.5 s and was charged to whichever screen opened first.
+Future<void> _quiet(RFlow f) async {
+  var last = -1, same = 0;
+  for (var i = 0; i < 24 && same < 3; i++) {
+    await f.pumpFor(const Duration(milliseconds: 500));
+    final n = f.h.recorder.hits.length;
+    same = n == last ? same + 1 : 0;
+    last = n;
+  }
+}
+
 Future<void> _pop(RFlow f) async {
   appNavigatorKey.currentState?.maybePop();
   await f.pumpFor(const Duration(milliseconds: 900));
@@ -84,10 +98,14 @@ Future<Map<String, dynamic>> _timed(
   var calmSince = -1;
   var last = sw.elapsedMilliseconds;
   var stall = last; // the trigger itself ran on the UI thread
+  var stallAt = 0;
   while (sw.elapsedMilliseconds < capMs) {
     await f.tester.pump(const Duration(milliseconds: 16));
     final now = sw.elapsedMilliseconds;
-    if (now - last > stall) stall = now - last;
+    if (now - last > stall) {
+      stall = now - last;
+      stallAt = last;
+    }
     last = now;
     final top = PerfFlowCtx.topRoute();
     final changed = sameRoute || (top != null && !identical(top, before));
@@ -120,6 +138,7 @@ Future<Map<String, dynamic>> _timed(
     'ready_ms': readyMs,
     'timed_out': readyMs == null,
     'ui_stall_ms': stall,
+    'ui_stall_at_ms': stallAt,
     'http': [
       for (final x in f.h.recorder.hits.skip(httpFrom).where((x) => !x.path.startsWith('/rt/')).take(30))
         {'m': x.method, 'p': x.path, 's': x.status, 'ms': x.ms},
@@ -150,6 +169,7 @@ Future<Map<String, dynamic>> _push(
 }
 
 Future<void> _guard(PerfFlowCtx p, String label, Future<void> Function() body) async {
+  await _quiet(p.f);
   try {
     await body();
   } catch (e) {
