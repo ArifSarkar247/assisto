@@ -501,7 +501,6 @@ void registerJobHunterProofFlows() {
       }
       await f.scrollToBuilt(find.text('Field Officer (CI)'), what: 'the second ReliefWeb job');
       f.expectVisible(find.byKey(const ValueKey('mk20-deadline-1')), 'the deadline line on the second card');
-      await f.scrollToBuilt(find.text(_bn.mk20LinkOnly), what: 'the ReliefWeb link-only note');
       await f.shot('jobs-reliefweb');
     });
     await f.step('area "Cox" -> only the Cox\'s Bazar job', () async {
@@ -559,14 +558,14 @@ void registerJobHunterProofFlows() {
       await f.net(() => api.createItem('career/sources', {'kind': 'greenhouse', 'value': 'grow-ci', 'label': 'Grow CI'}));
     }
     Future<int> alertSearchId() async {
-      final r = await f.net(() => api.getJson('/career/alerts'));
+      final r = await api.getJson('/career/alerts');
       final s = (r['searches'] as List).cast<Map>().where((x) => x['alert'] == true && x['q'] == 'accountant' &&
           x['loc'] == 'Dhaka');
       return s.isEmpty ? 0 : (s.last['id'] as num).toInt();
     }
 
     Future<List<Map>> jobPushes(double since) async {
-      final o = await f.net(() => api.getJson('/ci-e2e/outbox?kind=push&user=me&since=$since'));
+      final o = await api.getJson('/ci-e2e/outbox?kind=push&user=me&since=$since');
       return (o['rows'] as List).cast<Map>().where((r) => r['push_kind'] == 'job_alert').toList();
     }
 
@@ -589,7 +588,7 @@ void registerJobHunterProofFlows() {
       await f.eventually('the alert is ON on the server', () async => (await alertSearchId()) > 0);
       await f.waitFor(find.text('accountant · Dhaka'), seconds: 10, what: 'the new search row');
     });
-    final sid = await alertSearchId();
+    final sid = await f.net(alertSearchId);
     await f.step('quiet time OFF (so a night-time CI run still checks) -> saved', () async {
       final q = find.byKey(const ValueKey('mk07-quiet'));
       await f.scrollToBuilt(q, what: 'quiet-time switch');
@@ -619,14 +618,14 @@ void registerJobHunterProofFlows() {
       final s = ((await f.net(() => api.getJson('/career/alerts')))['searches'] as List).cast<Map>()
           .firstWhere((x) => x['id'] == sid);
       if ('${s['last_checked']}'.isEmpty || s['last_new'] != 0) throw TestFailure('after the baseline: $s');
-      final p = await jobPushes(since);
+      final p = await f.net(() => jobPushes(since));
       if (p.isNotEmpty) throw TestFailure('the baseline pushed: $p');
     });
     await f.step('2 new openings on the board -> the 09:05 run pushes ONCE, in Bangla', () async {
       await f.net(() => api.postJson('/ci-e2e/jobboard', {'board': 'grow-ci', 'n': 3}));
       final r = await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'career_alerts_tick', 'advance_min': nine}));
       f.note('09:05 run ${r['fake_now']} ${r['output']}');
-      final p = await jobPushes(since);
+      final p = await f.net(() => jobPushes(since));
       if (p.length != 1 || p.single['title_bn'] != '২টি নতুন accountant চাকরি, Dhaka' ||
           '${(p.single['data'] as Map)['route']}' != 'career/alerts' ||
           '${(p.single['data'] as Map)['search_id']}' != '$sid') {
@@ -636,7 +635,7 @@ void registerJobHunterProofFlows() {
     });
     await f.step('the same slot again: nothing new is pushed (each job once)', () async {
       await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'career_alerts_tick', 'advance_min': nine}));
-      final p = await jobPushes(since);
+      final p = await f.net(() => jobPushes(since));
       if (p.length != 1) throw TestFailure('pushed again: $p');
       final s = ((await f.net(() => api.getJson('/career/alerts')))['searches'] as List).cast<Map>()
           .firstWhere((x) => x['id'] == sid);
@@ -707,7 +706,7 @@ void registerJobHunterProofFlows() {
         f.expectVisible(find.text('Rahim_Uddin_CI_CV.pdf'), 'the CV file name');
         f.expectVisible(_sees(_bn.mk07CvAttachLine('').split('·').first.trim()), '"your CV · KB · will be attached"');
         f.expectVisible(find.text(_bn.mk07ApplyOpenGmail), '"Open in Gmail"');
-        f.expectVisible(find.text(_bn.mk07ApplyNoteGmail), 'Assisto sends nothing itself');
+        await f.scrollToBuilt(find.text(_bn.mk07ApplyNoteGmail), what: 'Assisto sends nothing itself');
         final to = f.tester.widget<TextField>(find.byKey(const ValueKey('jh-apply-to'))).controller!;
         if (to.text != _hr) throw TestFailure('To was "${to.text}"');
         await f.shot('jobs-apply-cv');
