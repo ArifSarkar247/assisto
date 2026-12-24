@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
+import '../ds/ds.dart';
 import '../l10n/app_localizations.dart';
 import 'ride_deeplink.dart';
 import 'ride_store.dart';
@@ -13,20 +14,21 @@ class RideHonestNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
+    // design-1-batch-d: DS soft panel + body text (was 12.5 px on a 7 % tint)
     return Container(
       padding: const EdgeInsets.all(Gap.md),
       decoration: BoxDecoration(
-        color: Brand.blue.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(10),
+        color: ds.primarySoft,
+        borderRadius: BorderRadius.circular(DsRadius.card),
       ),
-      child: Row(children: [
-        const Icon(Icons.open_in_new_rounded, size: 18, color: Brand.blue),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(Icons.open_in_new_rounded, size: 18, color: ds.primaryInk),
         const SizedBox(width: Gap.sm),
         Expanded(
           child: Text(
             t.rideFoodDeepLinkNote,
-            style: TextStyle(fontSize: 12.5, color: scheme.onSurface),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.text),
           ),
         ),
       ]),
@@ -41,16 +43,16 @@ class RideFareNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: Gap.xs, bottom: Gap.sm),
-      child: Row(children: [
-        Icon(Icons.info_outline_rounded, size: 15, color: scheme.onSurfaceVariant),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(Icons.info_outline_rounded, size: 16, color: ds.muted),
         const SizedBox(width: Gap.xs),
         Expanded(
           child: Text(
             t.rideFoodFareApprox,
-            style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: ds.muted),
           ),
         ),
       ]),
@@ -67,14 +69,24 @@ class RideSectionHeader extends StatelessWidget {
       {super.key, required this.icon, required this.label, this.trailing});
   @override
   Widget build(BuildContext context) {
+    final ds = DsTokens.of(context);
+    // design-1-batch-d: a round tinted icon + a real title (was a 15 px label)
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.sm),
       child: Row(children: [
-        Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(color: ds.primarySoft, shape: BoxShape.circle),
+          child: Icon(icon, size: 20, color: ds.primaryInk),
+        ),
         const SizedBox(width: Gap.sm),
         Expanded(
           child: Text(label,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700, color: ds.text)),
         ),
         if (trailing != null) trailing!,
       ]),
@@ -98,7 +110,6 @@ class RideProviderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
 
     String sub;
     switch (install) {
@@ -113,33 +124,66 @@ class RideProviderTile extends StatelessWidget {
         break;
     }
 
+    final ds = DsTokens.of(context);
+    final tt = Theme.of(context).textTheme;
+    final installed = install == InstallState.installed;
+    // design-1-batch-d: the install state is a small coloured pill under the
+    // name (green when the app is on the phone) and the Open button keeps
+    // its own line at large text, so the name is never squeezed.
+    final big = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final open = FilledButton.tonalIcon(
+      style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+      icon: const Icon(Icons.open_in_new_rounded, size: 18),
+      label: Text(t.rideFoodOpen),
+      onPressed: onOpen,
+    );
+    final pill = Container(
+      margin: const EdgeInsets.only(top: Gap.xxs),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+      decoration: BoxDecoration(
+        color: installed ? ds.successBg : ds.cardAlt,
+        borderRadius: BorderRadius.circular(DsRadius.chip),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (installed) ...[
+          Icon(Icons.check_circle_rounded, size: 14, color: ds.successInk),
+          const SizedBox(width: Gap.xs),
+        ],
+        Flexible(
+          child: Text(sub,
+              style: tt.labelMedium?.copyWith(color: installed ? ds.successInk : ds.muted)),
+        ),
+      ]),
+    );
+    final head = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      CircleAvatar(
+        backgroundColor: ds.primarySoft,
+        child: Icon(provider.icon, color: ds.primaryInk),
+      ),
+      const SizedBox(width: Gap.md),
+      Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(provider.name, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: ds.text)),
+          pill,
+        ]),
+      ),
+      if (!big) ...[const SizedBox(width: Gap.sm), open],
+    ]);
     return Card(
       margin: const EdgeInsets.only(bottom: Gap.sm),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: Brand.blue.withValues(alpha: 0.12),
-          child: Icon(provider.icon, color: Brand.blue),
-        ),
-        title: Text(provider.name,
-            style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Row(children: [
-          if (install == InstallState.installed)
-            Padding(
-              padding: const EdgeInsets.only(right: Gap.xs),
-              child: Icon(Icons.check_circle_rounded,
-                  size: 14, color: Brand.success),
-            ),
-          Expanded(
-            child: Text(sub,
-                style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12.5)),
-          ),
-        ]),
-        trailing: FilledButton.tonalIcon(
-          icon: const Icon(Icons.open_in_new_rounded, size: 16),
-          label: Text(t.rideFoodOpen),
-          onPressed: onOpen,
-        ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.all(Gap.md),
+          child: big
+              ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  head,
+                  const SizedBox(height: Gap.sm),
+                  open,
+                ])
+              : head,
+        ),
       ),
     );
   }
@@ -205,16 +249,11 @@ class RideLoading extends StatelessWidget {
   const RideLoading({super.key});
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    Widget bar(double w) => Container(
-          height: 56,
-          margin: const EdgeInsets.only(bottom: Gap.sm),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
-          ),
+    Widget bar() => const Padding(
+          padding: EdgeInsets.only(bottom: Gap.sm),
+          child: DsSkeleton(height: 56, radius: DsRadius.card),
         );
-    return Column(children: [bar(1), bar(1)]);
+    return Column(children: [bar(), bar()]);
   }
 }
 
@@ -225,15 +264,22 @@ class RideEmpty extends StatelessWidget {
   const RideEmpty({super.key, required this.icon, required this.message});
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Gap.sm),
+    final ds = DsTokens.of(context);
+    // design-1-batch-d: a dashed-feel soft row instead of loose grey text
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: Gap.xs),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+      decoration: BoxDecoration(
+        color: ds.cardAlt,
+        border: Border.all(color: ds.border),
+        borderRadius: BorderRadius.circular(DsRadius.card),
+      ),
       child: Row(children: [
-        Icon(icon, size: 18, color: scheme.onSurfaceVariant),
+        Icon(icon, size: 18, color: ds.muted),
         const SizedBox(width: Gap.sm),
         Expanded(
           child: Text(message,
-              style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.muted)),
         ),
       ]),
     );
@@ -248,18 +294,22 @@ class RideError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final ds = DsTokens.of(context);
+    // design-1-batch-d: AA danger ink on the DS danger panel (Brand.danger on
+    // an 8 % tint was below 4.5:1)
     return Container(
-      padding: const EdgeInsets.all(Gap.md),
+      padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.xs, Gap.sm),
       decoration: BoxDecoration(
-        color: Brand.danger.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        color: ds.dangerBg,
+        border: Border.all(color: ds.dangerBorder),
+        borderRadius: BorderRadius.circular(DsRadius.card),
       ),
       child: Row(children: [
-        const Icon(Icons.error_outline_rounded, size: 18, color: Brand.danger),
+        Icon(Icons.error_outline_rounded, size: 20, color: ds.dangerInk),
         const SizedBox(width: Gap.sm),
         Expanded(
           child: Text(message,
-              style: const TextStyle(fontSize: 12.5, color: Brand.danger)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.dangerInk)),
         ),
         if (onRetry != null)
           TextButton(onPressed: onRetry, child: Text(t.rideFoodRetry)),

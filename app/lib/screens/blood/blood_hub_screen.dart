@@ -347,7 +347,7 @@ class _BloodHubScreenState extends State<BloodHubScreen>
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _failed
-              ? Center(child: BpError(onRetry: _load))
+              ? Center(child: BpError(onRetry: _load, onRequest: _newRequest))
               : TabBarView(controller: _tabs, children: [
                   RefreshIndicator(onRefresh: _search, child: _findTab(context)),
                   RefreshIndicator(onRefresh: _reloadRequests, child: _requestsTab(context)),
@@ -424,7 +424,20 @@ class _BloodHubScreenState extends State<BloodHubScreen>
                 ),
                 // designv2: isExpanded — a long district name at 200% text
                 // wraps to its own line instead of overflowing the Wrap
-                DropdownButton<String>(
+                // design-1-batch-d: the district picker is a boxed field with
+                // a place icon (it read as plain text before)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.md),
+                  decoration: BoxDecoration(
+                    color: ds.inputFill,
+                    border: Border.all(color: ds.border),
+                    borderRadius: BorderRadius.circular(DsRadius.button),
+                  ),
+                  child: Row(children: [
+                    Icon(Icons.place_outlined, size: 20, color: ds.muted),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(
+                      child: DropdownButton<String>(
                   key: const ValueKey('bp-district'),
                   isExpanded: true,
                   value: districts.any((d) => d['code'] == _district) ? _district : null,
@@ -441,6 +454,9 @@ class _BloodHubScreenState extends State<BloodHubScreen>
                     });
                     unawaited(_search());
                   },
+                ),
+                    ),
+                  ]),
                 ),
               ]),
             ),
@@ -463,20 +479,35 @@ class _BloodHubScreenState extends State<BloodHubScreen>
             ctaKey: const ValueKey('bp-find-cta'),
             onCta: _useHere,
           ),
-        if (!_searching && _searched && _searchErr != null) ...[
-          Text(bpReason(t, _searchErr == 'error' ? null : _searchErr),
-              style: text.bodyMedium?.copyWith(color: ds.dangerInk)),
-          // gap-quranblood B5: never a dead end — one tap to try again
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: DsButton.secondary(
-              key: const ValueKey('bp-search-retry'),
-              onPressed: _search,
-              icon: Icons.refresh_rounded,
-              label: t.bpRetry,
+        // design-1-batch-d: the search error is one DS danger panel (icon,
+        // reason, Try again inside) instead of red loose text + a far button
+        if (!_searching && _searched && _searchErr != null)
+          Container(
+            padding: const EdgeInsets.all(Gap.md),
+            decoration: BoxDecoration(
+              color: ds.dangerBg,
+              border: Border.all(color: ds.dangerBorder),
+              borderRadius: BorderRadius.circular(DsRadius.card),
             ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.error_outline_rounded, color: ds.dangerInk),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(bpReason(t, _searchErr == 'error' ? null : _searchErr),
+                      style: text.bodyMedium?.copyWith(color: ds.dangerInk)),
+                ),
+              ]),
+              const SizedBox(height: Gap.sm),
+              // gap-quranblood B5: never a dead end — one tap to try again
+              DsButton.secondary(
+                key: const ValueKey('bp-search-retry'),
+                onPressed: _search,
+                icon: Icons.refresh_rounded,
+                label: t.bpRetry,
+              ),
+            ]),
           ),
-        ],
         if (!_searching && _searched && _searchErr == null && _donors.isEmpty)
           BpEmpty(
             icon: Icons.bloodtype_outlined,

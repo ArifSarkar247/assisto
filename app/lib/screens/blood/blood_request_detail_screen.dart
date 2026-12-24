@@ -348,8 +348,13 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
           ]),
         ),
         const SizedBox(height: Gap.md),
+        // design-1-batch-d: a donor sees their own answer (I can donate)
+        // first; spreading the request follows it. The requester keeps
+        // Share at the top — spreading is their main job.
+        if (!mine) ..._donorPart(context, live),
         // gap-quranblood B2: spread the request outside the app (no number)
         if (r['state'] == 'active') ...[
+          if (!mine) const SizedBox(height: Gap.md),
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: OutlinedButton.icon(
@@ -364,7 +369,7 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
             child: Text(t.bpShareReqSub, style: text.bodySmall?.copyWith(color: ds.muted)),
           ),
         ],
-        if (mine) ..._requesterPart(context, live) else ..._donorPart(context, live),
+        if (mine) ..._requesterPart(context, live),
         ..._shareBlock(context),
       ],
     );
@@ -489,14 +494,31 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
   List<Widget> _donorPart(BuildContext context, bool live) {
     final t = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    final ds = DsTokens.of(context);
     final said = '${_r['my_response'] ?? ''}';
     final compatible = _r['compatible'];
     final eligible = _r['eligible_by_then'];
+    // design-1-batch-d: why "I can donate" is off is said in an amber note
+    // panel right above the button (was plain body text)
+    Widget note(String s) => Container(
+          margin: const EdgeInsets.only(bottom: Gap.sm),
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: ds.cardAlt,
+            border: Border.all(color: ds.border),
+            borderRadius: BorderRadius.circular(DsRadius.card),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.info_outline_rounded, color: ds.primaryInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(child: Text(s, style: text.bodyMedium?.copyWith(color: ds.text))),
+          ]),
+        );
     return [
-      if (compatible == false) Text(t.bpNotCompatibleNote, style: text.bodyMedium),
-      if (compatible != false && eligible == false) Text(t.bpNotEligibleNote, style: text.bodyMedium),
-      if (compatible == null) Text(t.bpNotDonorNote, style: text.bodyMedium),
-      const SizedBox(height: Gap.sm),
+      if (compatible == false) note(t.bpNotCompatibleNote),
+      if (compatible != false && eligible == false) note(t.bpNotEligibleNote),
+      if (compatible == null) note(t.bpNotDonorNote),
+      const SizedBox(height: Gap.xs),
       if (live && said != 'can' && said != 'donated') ...[
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
@@ -521,12 +543,22 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
           ),
       ],
       if (said == 'can' || said == 'donated') ...[
-        Card(
+        // design-1-batch-d: the answer you gave is a green "done" panel
+        Container(
           margin: const EdgeInsets.only(bottom: Gap.md),
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.md),
-            child: Text(said == 'donated' ? t.bpDonatedThanks : t.bpYouSaidCanLong),
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: ds.successBg,
+            borderRadius: BorderRadius.circular(DsRadius.card),
           ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.check_circle_rounded, color: ds.successInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(said == 'donated' ? t.bpDonatedThanks : t.bpYouSaidCanLong,
+                  style: text.bodyMedium?.copyWith(color: ds.successInk, fontWeight: FontWeight.w600)),
+            ),
+          ]),
         ),
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 52),

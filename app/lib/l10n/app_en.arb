@@ -36024,6 +36024,8 @@
   "bbl2SetSub": "New My Circle messages float over other apps as a round photo. Tap to read and reply; drag it to ✕ to close. On for every chat — turn one chat off from its ⋮ menu.",
   "bbl2SettingsOff": "Off on this phone. Turn on so new messages float as a round photo.",
   "bbl2RowTitle": "Floating chats",
+  "bbl2Point1": "Tap the bubble to open the chat; drag it to the bottom of the screen to close it.",
+  "bbl2Point2": "You can turn bubbles off any time in Assisto's settings.",
   "bbl2FaceA11y": "{name}, {count} new. Open chat",
   "@bbl2FaceA11y": {
     "placeholders": {

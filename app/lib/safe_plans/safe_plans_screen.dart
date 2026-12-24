@@ -161,6 +161,7 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
         title: t.spPlanChild,
         price: _price('${child['product_id']}', '${st['base_plan_id']}'),
         current: plan == 'child' && st['source'] == 'play',
+        currentLabel: plan == 'child' && st['source'] == 'play' ? t.spCurrent : null,
         features: [
           t.spChildF1(n(child['children']), n(child['guardians'])),
           t.spChildF2,
@@ -173,6 +174,7 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
         title: t.spPlanFamily,
         price: _price('${fam['product_id']}', '${st['base_plan_id']}'),
         current: plan == 'family',
+        currentLabel: plan == 'family' ? t.spCurrent : null,
         features: [
           t.spFamF1(n(fam['members'])),
           t.spFamF2(n(fam['credits']), n(spMap(st['costs'])['location_request']),
@@ -212,10 +214,11 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
       const SizedBox(height: Gap.xs),
       Text(t.spPackNote(n(st['pack_valid_days'])), style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: Gap.sm),
-      Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-        for (final p in (st['pack_products'] as List? ?? const []))
-          _packButton(t, onSale, spMap(p), n),
-      ]),
+      for (final p in (st['pack_products'] as List? ?? const []))
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.sm),
+          child: _packButton(t, onSale, spMap(p), n),
+        ),
       if (!onSale)
         Padding(
           padding: const EdgeInsets.only(top: Gap.sm),
@@ -253,7 +256,7 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
   }
 
   Widget _buyAction(AppLocalizations t, bool onSale, String productId, bool sub, bool current) {
-    if (current) return Text(t.spCurrent, style: AType.titleSmall.copyWith(fontWeight: FontWeight.w600));
+    if (current) return const SizedBox.shrink(); // design-1-batch-d: the pill says it
     if (!onSale) return Text(t.spNotOnSale);
     final price = _price(productId, '${_st?['base_plan_id']}');
     if (price.isEmpty) {
@@ -278,17 +281,25 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
 
   Widget _packButton(AppLocalizations t, bool onSale, Map<String, dynamic> p, String Function(dynamic) n) {
     final price = _price('${p['id']}');
-    final label = price.isEmpty
-        ? t.spPackRequests(n(p['requests']))
-        : '${t.spPackRequests(n(p['requests']))} · $price';
+    final tt = Theme.of(context).textTheme;
+    // design-1-batch-d: one full-width row per pack — requests on the left,
+    // Play's price on the right in bold (was "N requests · price" chips)
     return OutlinedButton(
-      style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+      style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm)),
       onPressed: (!onSale || _busy)
           ? null
           : price.isEmpty
               ? _load
               : () => _buy('${p['id']}'),
-      child: Text(label),
+      child: Row(children: [
+        const Icon(Icons.my_location_rounded, size: 20),
+        const SizedBox(width: Gap.sm),
+        Expanded(child: Text(t.spPackRequests(n(p['requests'])))),
+        if (price.isNotEmpty)
+          Text(price, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+      ]),
     );
   }
 }
@@ -359,24 +370,29 @@ class _AlwaysFreeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = Theme.of(context).colorScheme;
-    final green = Brand.onTint(context, Brand.green);
+    // design-1-batch-d: DS success panel (AA green ink) with the shield in a
+    // round badge — was a 10 % brand-green tint with default body text
+    final ds = DsTokens.of(context);
+    final tt = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(Gap.lg),
       decoration: BoxDecoration(
-        color: Brand.green.withValues(alpha: 0.10),
-        border: Border.all(color: Brand.green.withValues(alpha: 0.35)),
+        color: ds.successBg,
         borderRadius: BorderRadius.circular(Radii.lg),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(Icons.verified_user_outlined, color: green),
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(color: ds.card, shape: BoxShape.circle),
+          child: Icon(Icons.verified_user_rounded, color: ds.successInk, size: 22),
+        ),
         const SizedBox(width: Gap.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: DsTokens.of(context).text)),
+            Text(title, style: tt.titleMedium?.copyWith(color: ds.successInk, fontWeight: FontWeight.w700)),
             const SizedBox(height: Gap.xs),
-            Text(body, style: Theme.of(context).textTheme.bodyMedium),
+            Text(body, style: tt.bodyMedium?.copyWith(color: ds.text)),
           ]),
         ),
       ]),
@@ -389,12 +405,14 @@ class _PlanCard extends StatelessWidget {
   final bool current;
   final List<String> features;
   final Widget action;
+  final String? currentLabel;
   const _PlanCard(
       {required this.title,
       required this.price,
       required this.current,
       required this.features,
-      required this.action});
+      required this.action,
+      this.currentLabel});
 
   @override
   Widget build(BuildContext context) {
@@ -408,7 +426,32 @@ class _PlanCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(Gap.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: tt.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          // design-1-batch-d: "Your current plan" is a green pill beside the
+          // title (it was a plain line under the features, after the price)
+          Wrap(
+            spacing: Gap.sm,
+            runSpacing: Gap.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(title, style: tt.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+              if (currentLabel != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+                  decoration: BoxDecoration(
+                    color: DsTokens.of(context).successBg,
+                    borderRadius: BorderRadius.circular(Radii.pill),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.check_circle_rounded, size: 16, color: DsTokens.of(context).successInk),
+                    const SizedBox(width: Gap.xxs),
+                    Flexible(
+                      child: Text(currentLabel!,
+                          style: tt.labelLarge?.copyWith(color: DsTokens.of(context).successInk)),
+                    ),
+                  ]),
+                ),
+            ],
+          ),
           if (price.isNotEmpty)
             Text(price, style: tt.headlineSmall?.copyWith(color: s.primary, fontWeight: FontWeight.w800)),
           const SizedBox(height: Gap.sm),
@@ -421,8 +464,10 @@ class _PlanCard extends StatelessWidget {
                 Expanded(child: Text(f, style: tt.bodyMedium)),
               ]),
             ),
-          const SizedBox(height: Gap.sm),
-          action,
+          if (action is! SizedBox || (action as SizedBox).child != null) ...[
+            const SizedBox(height: Gap.sm),
+            action,
+          ],
         ]),
       ),
     );

@@ -128,11 +128,24 @@ class _SafeAdUnlockScreenState extends State<SafeAdUnlockScreen> {
       appBar: AppBar(title: Text(t.spAdsTitle)),
       body: st == null
           ? Center(
+              // design-1-batch-d: a failed load says what happened above
+              // Try again (it was a lone button)
               child: _failed
-                  ? FilledButton(
-                      style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
-                      onPressed: _load,
-                      child: Text(t.spRetry))
+                  ? Padding(
+                      padding: const EdgeInsets.all(Gap.xl),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.cloud_off_rounded, size: 40, color: DsTokens.of(context).muted),
+                        const SizedBox(height: Gap.md),
+                        Text(t.spLoadFailed,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: Gap.md),
+                        FilledButton(
+                            style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
+                            onPressed: _load,
+                            child: Text(t.spRetry)),
+                      ]),
+                    )
                   : const CircularProgressIndicator())
           : ListView(
               padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
@@ -144,27 +157,64 @@ class _SafeAdUnlockScreenState extends State<SafeAdUnlockScreen> {
   List<Widget> _body(BuildContext context, AppLocalizations t, Map<String, dynamic> st) {
     final ads = spMap(st['ads']);
     String n(dynamic v) => fmtInt(context, spInt(v));
+    final ds = DsTokens.of(context);
+    final tt = Theme.of(context).textTheme;
     if (ads['eligible'] != true) {
+      // design-1-batch-d: why ads are not offered, in a DS info panel (the
+      // grey "block" icon in the border colour was nearly invisible)
       return [
-        Icon(Icons.block, size: 48, color: DsTokens.of(context).border),
-        const SizedBox(height: Gap.md),
-        Text(switch ('${ads['why']}') {
-          'child_account' => t.spAdChild,
-          'not_guardian' => t.spAdNotGuardian,
-          'paid_plan' => t.spAdPaid,
-          _ => t.spAdUnavailable,
-        }, textAlign: TextAlign.center),
+        Container(
+          padding: const EdgeInsets.all(Gap.lg),
+          decoration: BoxDecoration(
+            color: ds.cardAlt,
+            border: Border.all(color: ds.border),
+            borderRadius: BorderRadius.circular(DsRadius.card),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.info_outline_rounded, color: ds.primaryInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(switch ('${ads['why']}') {
+                'child_account' => t.spAdChild,
+                'not_guardian' => t.spAdNotGuardian,
+                'paid_plan' => t.spAdPaid,
+                _ => t.spAdUnavailable,
+              }, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: ds.text)),
+            ),
+          ]),
+        ),
       ];
     }
+    // design-1-batch-d: each goal has its own icon, a thick rounded progress
+    // bar and the count in bold; the result of the last ad is a coloured
+    // panel (green when counted) instead of a loose line at the bottom.
     Widget goal(String key, String title, int done, int total, int left) => Card(
           child: Padding(
             padding: const EdgeInsets.all(Gap.lg),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              Row(children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(color: ds.primarySoft, shape: BoxShape.circle),
+                  child: Icon(key == 'day' ? Icons.calendar_today_rounded : Icons.my_location_rounded,
+                      size: 20, color: ds.primaryInk),
+                ),
+                const SizedBox(width: Gap.sm),
+                Expanded(child: Text(title, style: tt.titleMedium?.copyWith(color: ds.text))),
+              ]),
+              const SizedBox(height: Gap.sm),
+              Text(t.spAdProgress(n(done), n(total)),
+                  style: tt.bodyMedium?.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
               const SizedBox(height: Gap.xs),
-              Text(t.spAdProgress(n(done), n(total))),
-              const SizedBox(height: Gap.xs),
-              LinearProgressIndicator(value: total > 0 ? done / total : 0),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(DsRadius.chip),
+                child: LinearProgressIndicator(
+                    value: total > 0 ? done / total : 0,
+                    minHeight: 8,
+                    backgroundColor: ds.cardHighest,
+                    color: ds.primary),
+              ),
               const SizedBox(height: Gap.sm),
               SizedBox(
                 width: double.infinity,
@@ -187,9 +237,24 @@ class _SafeAdUnlockScreenState extends State<SafeAdUnlockScreen> {
       goal('day', t.spAdsDay(n(ads['for_day'])), spInt(ads['day_n']), spInt(ads['for_day']),
           spInt(ads['day_left'])),
       if (_note != null)
-        Padding(
-          padding: const EdgeInsets.only(top: Gap.md),
-          child: Text(_note!, style: Theme.of(context).textTheme.bodyMedium),
+        Container(
+          margin: const EdgeInsets.only(top: Gap.md),
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: _note == t.spAdCounted ? ds.successBg : ds.cardAlt,
+            border: _note == t.spAdCounted ? null : Border.all(color: ds.border),
+            borderRadius: BorderRadius.circular(DsRadius.card),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(_note == t.spAdCounted ? Icons.check_circle_rounded : Icons.info_outline_rounded,
+                color: _note == t.spAdCounted ? ds.successInk : ds.primaryInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(_note!,
+                  style: tt.bodyMedium?.copyWith(
+                      color: _note == t.spAdCounted ? ds.successInk : ds.text)),
+            ),
+          ]),
         ),
     ];
   }

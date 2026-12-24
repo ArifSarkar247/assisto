@@ -295,21 +295,58 @@ class BpVerifiedChip extends StatelessWidget {
 
 /// A small error state with a retry button.
 class BpError extends StatelessWidget {
-  const BpError({super.key, required this.onRetry});
+  const BpError({super.key, required this.onRetry, this.onRequest});
   final VoidCallback onRetry;
+
+  /// design-1-batch-d: on the donor hub a failed load still offers the
+  /// urgent request (the form keeps what is typed offline) — an emergency
+  /// screen is never a dead end.
+  final VoidCallback? onRequest;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    return Padding(
+    final ds = DsTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    // design-1-batch-d: a soft illustration, a real title and the actions as
+    // full-width DS buttons (was a grey icon, a plain line and a small button)
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(Gap.xl),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Icon(Icons.wifi_off_rounded, size: 40, color: Theme.of(context).colorScheme.onSurfaceVariant),
-        const SizedBox(height: Gap.md),
-        Text(t.bpLoadFailed, textAlign: TextAlign.center),
-        const SizedBox(height: Gap.md),
-        FilledButton(onPressed: onRetry, child: Text(t.bpRetry)),
-      ]),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Center(
+            child: Container(
+              width: 88,
+              height: 88,
+              decoration: BoxDecoration(color: ds.cardHighest, shape: BoxShape.circle),
+              child: Icon(Icons.wifi_off_rounded, size: 40, color: ds.muted),
+            ),
+          ),
+          const SizedBox(height: Gap.lg),
+          Text(t.bpLoadFailed,
+              textAlign: TextAlign.center,
+              style: text.titleMedium?.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
+          const SizedBox(height: Gap.lg),
+          DsButton(
+            key: const ValueKey('bp-load-retry'),
+            onPressed: onRetry,
+            icon: Icons.refresh_rounded,
+            label: t.bpRetry,
+            expand: true,
+          ),
+          if (onRequest != null) ...[
+            const SizedBox(height: Gap.sm),
+            DsButton.danger(
+              key: const ValueKey('bp-error-request'),
+              onPressed: onRequest!,
+              icon: Icons.bloodtype_rounded,
+              label: t.bpRequestCta,
+              expand: true,
+            ),
+          ],
+        ]),
+      ),
     );
   }
 }
