@@ -14,7 +14,10 @@ import '../../../theme.dart';
 import '../../../widgets/local_digits.dart';
 import '../lp_track.dart' show LpTrackScreen;
 import 'teach_api.dart';
+import 'teach_exam_screen.dart';
+import 'teach_goal_screen.dart';
 import 'teach_lesson_screen.dart';
+import 'teach_review_screen.dart';
 import 'teach_test_screen.dart';
 
 /// Entry from the Language Partner chip: opens the teaching-engine course when
@@ -107,6 +110,11 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
     if (mounted) _load();
   }
 
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    if (mounted) _load();
+  }
+
   Future<void> _test(Map<String, dynamic> unit) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
@@ -176,12 +184,68 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
           ),
           const SizedBox(height: Gap.md),
         ],
-        _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
+        InkWell(
+          key: const Key('lt-open-goal'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => _push(TeachGoalScreen(lang: widget.lang)),
+          child: _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
+        ),
+        const SizedBox(height: Gap.md),
+        // lpteach screens 60 / 61: spaced-repetition review + mistakes notebook
+        Row(
+          children: [
+            Expanded(
+              child: DsButton.secondary(
+                key: const Key('lt-open-review'),
+                label: tr.ltReviewDueN(ld(context, tInt(tMap(p['summary'])['due']))),
+                icon: Icons.replay_rounded,
+                onPressed: () => _push(TeachReviewScreen(lang: widget.lang)),
+              ),
+            ),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: DsButton.secondary(
+                key: const Key('lt-open-mistakes'),
+                label: tr.ltMistakesN(ld(context, tInt(tMap(p['summary'])['mistakes']))),
+                icon: Icons.error_outline_rounded,
+                onPressed: () => _push(TeachMistakesScreen(lang: widget.lang)),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: Gap.lg),
         for (final u in units) ...[
           _UnitBlock(unit: u, onLesson: _open, onTest: () => _test(u)),
           const SizedBox(height: Gap.lg),
         ],
+        // lpteach screen 62: the level's practice exam, after every unit test
+        for (final e in tList(p['exams']))
+          DsCard(
+            key: ValueKey('lt-exam-node-${e['id']}'),
+            onTap: () => _push(TeachExamScreen(examId: '${e['id']}')),
+            child: Row(
+              children: [
+                Icon(
+                  e['state'] == 'open' ? Icons.workspace_premium_rounded : Icons.lock_rounded,
+                  color: Theme.of(context).colorScheme.ds.primary,
+                ),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(tl(context, e['title']), style: AType.titleMedium.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                        e['state'] == 'open' ? tr.ltExamOpenSub : tr.ltExamLocked,
+                        style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Gap.sm),
           child: Text(
