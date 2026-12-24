@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -153,8 +154,11 @@ def fetch_shoplift(out: str) -> list:
         for p in videos_under(dst):
             stem = os.path.splitext(os.path.basename(p))[0]
             label = "theft" if f["label"] == "shoplifting" else "normal"
+            # trims of ONE source video ("main100_Trim2", "main100_Trim5") stay
+            # in the same half, so held-out never sees a cut of a dev video
+            src = re.sub(r"[_\- ]*trim\d*$", "", stem, flags=re.I)
             items.append({"set": "shop", "id": "shop/%s/%s" % (f["label"], stem), "path": p,
-                          "label": label, "split": _split_by_name(f["label"] + "/" + stem)})
+                          "label": label, "split": _split_by_name(f["label"] + "/" + src)})
     print("shoplifting: %d clips (%d theft)" % (len(items), sum(1 for i in items if i["label"] == "theft")))
     return items
 

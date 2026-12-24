@@ -18,7 +18,7 @@ keypoints and pixel changes; it never identifies anyone, never uses a face.
 
 - MEVA: by **camera** — 6 development cameras, 6 held-out cameras (no camera in both).
 - Bus Violence: the authors' own train list = development, test list = held-out.
-- Shoplifting: no official split; a hash of the file name puts each clip in development or held-out (50 / 50). The same actors / shop appear in both halves, so its held-out numbers are optimistic — said next to every number.
+- Shoplifting: no official split; a hash of the file name puts each clip in development or held-out (50 / 50). The same actors / shop appear in both halves (cuts of one source video are kept in one half), so its held-out numbers are optimistic — said next to every number.
 
 ## Honest limits (printed with every result)
 
