@@ -350,14 +350,26 @@ String _enHm(DateTime d) {
   return '$h12:${d.minute.toString().padLeft(2, '0')} ${d.hour < 12 ? 'am' : 'pm'}';
 }
 
-/// The brief is on screen with its sections (the grounded foot line) or its
-/// honest empty card — never the spinner or the "could not load" box.
+/// The brief is on screen with its sections (a server section title, the
+/// next-meeting card) or its honest empty card — never the spinner or the
+/// "could not load" box. (The grounded foot line is below the fold on a
+/// full day, so it is not built by the lazy list.)
 bool Function() _briefReadyFor(AppLocalizations t) => () {
       final es = find.byType(PsTodayScreen).evaluate();
       if (es.isEmpty || _loadingUnder(es.first)) return false;
+      if (find.text(t.psecLoadFailed).evaluate().isNotEmpty) return false;
       return find.byKey(const ValueKey('ps-today-empty')).evaluate().isNotEmpty ||
-          find.text(t.psecGroundedNote).evaluate().isNotEmpty;
+          find.text("Today's meetings").evaluate().isNotEmpty ||
+          find.text('Follow-ups').evaluate().isNotEmpty ||
+          find.text("Today's reminders").evaluate().isNotEmpty;
     };
+
+/// Tap [finder] the way a finger does: scrolled into view first.
+Future<void> _tapSeen(RFlow f, Finder finder) async {
+  await f.tester.ensureVisible(finder.first);
+  await f.tester.pump(const Duration(milliseconds: 300));
+  await f.tester.tap(finder.first, warnIfMissed: false);
+}
 
 void registerSpeedproofSyFlows() {
   // ------------------------------------------------- row 17: Personal Secretary
@@ -380,9 +392,12 @@ void registerSpeedproofSyFlows() {
       final title = 'Perf supplier meeting ${now.millisecondsSinceEpoch % 100000}';
       await f.tester.enterText(find.byKey(const ValueKey('ps-pickup-msg')),
           'Meeting with the supplier ${today ? 'today' : 'tomorrow'} at ${_enHm(at)}');
-      await _timed(p, 'ps_pickup_find', () => f.tester.tap(find.byKey(const ValueKey('ps-pickup-find'))),
+      final findBtn = find.byKey(const ValueKey('ps-pickup-find'));
+      await f.tester.ensureVisible(findBtn);
+      await f.pumpFor(const Duration(milliseconds: 300));
+      await _timed(p, 'ps_pickup_find', () => f.tester.tap(findBtn, warnIfMissed: false),
           () => find.byKey(const ValueKey('ps-pickup-title')).evaluate().isNotEmpty, sameRoute: true);
-      await f.tester.tap(find.byKey(const ValueKey('ps-kind-meeting')));
+      await _tapSeen(f, find.byKey(const ValueKey('ps-kind-meeting')));
       await f.tester.enterText(find.byKey(const ValueKey('ps-pickup-title')), title);
       await f.pumpFor(const Duration(milliseconds: 400));
       final add = find.byKey(const ValueKey('ps-pickup-add'));
@@ -420,7 +435,10 @@ void registerSpeedproofSyFlows() {
       await f.tester.enterText(find.byKey(const ValueKey('cmn_callnote_text')),
           'Call Rahim tomorrow at 5 pm about the shop rent');
       await f.pumpFor(const Duration(milliseconds: 300));
-      await _timed(p, 'callnote_understand', () => f.tester.tap(find.byKey(const ValueKey('cmn_callnote_go'))),
+      final go = find.byKey(const ValueKey('cmn_callnote_go'));
+      await f.tester.ensureVisible(go);
+      await f.pumpFor(const Duration(milliseconds: 300));
+      await _timed(p, 'callnote_understand', () => f.tester.tap(go, warnIfMissed: false),
           () => find.byKey(const ValueKey('cmn_draft_0')).evaluate().isNotEmpty, sameRoute: true);
       Finder? ok;
       for (var i = 0; i < 3; i++) {
@@ -436,7 +454,7 @@ void registerSpeedproofSyFlows() {
         await f.tester.ensureVisible(ok);
         await f.pumpFor(const Duration(milliseconds: 300));
         final t = f.t;
-        await _timed(p, 'callnote_confirm_saved', () => f.tester.tap(ok!),
+        await _timed(p, 'callnote_confirm_saved', () => f.tester.tap(ok!, warnIfMissed: false),
             () => find.text(t.clnSaved).evaluate().isNotEmpty, sameRoute: true);
       }
     } catch (e) {
@@ -477,17 +495,22 @@ void registerSpeedproofSyFlows() {
     try {
       await _push(p, 'unseen_open', const UnseenWorldScreen(), listed);
       await f.pumpFor(const Duration(seconds: 1));
-      final all = find.byType(UnseenCard).evaluate().length;
-      final field = find.descendant(of: find.byType(UnseenWorldScreen), matching: find.byType(TextField)).first;
-      await _timed(p, 'unseen_search', () => f.tester.enterText(field, 'Sajek'), () {
-        final n = find.byType(UnseenCard).evaluate().length;
-        return n > 0 && n < all;
-      }, sameRoute: true);
+      final field = find.descendant(of: find.byType(UnseenWorldScreen), matching: find.byType(TextField));
+      if (field.evaluate().isEmpty) throw StateError('no search field');
+      bool onlySajek() {
+        final cards = find.byType(UnseenCard).evaluate().toList();
+        return cards.isNotEmpty && cards.every((e) => (e.widget as UnseenCard).dest.id == 'sajek');
+      }
+
+      await _timed(p, 'unseen_search', () => f.tester.enterText(field.first, 'Sajek'), onlySajek, sameRoute: true);
       final heart = find.byTooltip(f.t.unseenAddWishlist);
       if (heart.evaluate().isNotEmpty) {
-        await _timed(p, 'unseen_wishlist_save', () => f.tester.tap(heart.first),
+        await f.tester.ensureVisible(heart.first);
+        await f.pumpFor(const Duration(milliseconds: 300));
+        await _timed(p, 'unseen_wishlist_save', () => f.tester.tap(heart.first, warnIfMissed: false),
             () => find.byTooltip(f.t.unseenRemoveWishlist).evaluate().isNotEmpty, sameRoute: true);
-        await f.tester.tap(find.byTooltip(f.t.unseenRemoveWishlist).first); // leave it as it was
+        final rm = find.byTooltip(f.t.unseenRemoveWishlist);
+        if (rm.evaluate().isNotEmpty) await _tapSeen(f, rm); // leave it as it was
         await f.pumpFor(const Duration(milliseconds: 600));
       } else {
         p.notes.add('unseen_wishlist_save: no wishlist button on the card');
