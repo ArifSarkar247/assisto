@@ -58,7 +58,7 @@ class _UnseenCardState extends State<UnseenCard> {
     final meta = catMeta(dest.cat);
     final bn = Localizations.localeOf(context).languageCode == 'bn';
     final u = uwText(t, dest, bn); // lifebar: Bangla prose in a Bangla UI
-    final cost = t.unseenCostRange(uwMoney(dest.approxCostLow, bn), uwMoney(dest.approxCostHigh, bn));
+    final cost = uwCostRange(t, dest.approxCostLow, dest.approxCostHigh, bn);
     // design-1-batch-c (WCAG): white text sits on the category colour
     // darkened 45-62 %, so even the light cyan bands pass AA (>= 5.4:1).
     final top = Color.lerp(meta.tint, Colors.black, 0.45)!;

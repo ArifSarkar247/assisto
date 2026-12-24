@@ -239,7 +239,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
       tx.name,
       '${t.unseenBestSeason}: ${tx.best}',
       '${t.unseenHowToGet}: ${tx.how}',
-      '${t.unseenApproxCost}: ${t.unseenCostRange(uwMoney(d.approxCostLow, bn), uwMoney(d.approxCostHigh, bn))}',
+      '${t.unseenApproxCost}: ${uwCostRange(t, d.approxCostLow, d.approxCostHigh, bn)}',
       '${t.unseenSource}: ${d.source.label}',
       d.mapsUrl,
       '— Assisto',
@@ -486,7 +486,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
             overflow: TextOverflow.ellipsis,
             style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
         subtitle: Text(
-            '${t.unseenTripDays(toLocalDigits('${trip.days}', bnUi))}  •  ${t.unseenApproxCost}: ${t.unseenCostRange(uwMoney(lo, bnUi), uwMoney(hi, bnUi))}',
+            '${t.unseenTripDays(toLocalDigits('${trip.days}', bnUi))}  •  ${t.unseenApproxCost}: ${uwCostRange(t, lo, hi, bnUi)}',
             style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
         childrenPadding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.md, Gap.sm),
         children: [

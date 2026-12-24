@@ -43,6 +43,24 @@ int vaultDaysLeft(DateTime expiry, DateTime now) =>
         .difference(DateTime.utc(now.year, now.month, now.day))
         .inDays;
 
+/// design-1-batch-c (owner 43): (expired, ending within 90 days) from the
+/// papers the phone already has — no server call, so the "Needs renewing"
+/// card also shows from the offline copy.
+(int, int) vaultRenewCounts(List<Map<String, dynamic>> docs, DateTime now) {
+  var expired = 0, soon = 0;
+  for (final d in docs) {
+    final e = DateTime.tryParse('${d['expiry_date'] ?? ''}');
+    if (e == null) continue;
+    final left = vaultDaysLeft(e, now);
+    if (left < 0) {
+      expired++;
+    } else if (left <= 90) {
+      soon++;
+    }
+  }
+  return (expired, soon);
+}
+
 /// rel-39: why adding a document failed, in the user's words (no internet /
 /// storage full / our server / could not save) — never the raw exception.
 String vaultUploadFailText(AppLocalizations t, Object e) {
@@ -967,18 +985,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
   /// expired, or ending within 90 days (before, only a small pale badge on
   /// each row said so).
   Widget? _renewCard(AppLocalizations t) {
-    final now = DateTime.now();
-    var expired = 0, soon = 0;
-    for (final d in _docs) {
-      final e = DateTime.tryParse('${d['expiry_date'] ?? ''}');
-      if (e == null) continue;
-      final left = vaultDaysLeft(e, now);
-      if (left < 0) {
-        expired++;
-      } else if (left <= 90) {
-        soon++;
-      }
-    }
+    final (expired, soon) = vaultRenewCounts(_docs, DateTime.now());
     if (expired == 0 && soon == 0) return null;
     final ds = Theme.of(context).colorScheme.ds;
     final danger = expired > 0;
