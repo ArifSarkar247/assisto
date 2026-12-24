@@ -179,9 +179,9 @@ async function waitFor(fn, ms, what) {
 function d(a, b, k) { return (b?.[k] ?? 0) - (a?.[k] ?? 0); }
 
 async function runSize(n) {
-  sh('bash', path.join(here, 'net.sh'), 'up', String(n), String(NET.up_kbit),
+  log(sh('bash', path.join(here, 'net.sh'), 'up', String(n), String(NET.up_kbit),
     String(NET.down_kbit), String(NET.delay_ms), String(NET.jitter_ms),
-    String(NET.loss_pct_per_hop), String(CPU_PCT));
+    String(NET.loss_pct_per_hop), String(CPU_PCT)));
   const kbps = n >= MANY_PEOPLE ? VIDEO_KBPS_MANY : VIDEO_KBPS;
   const browsers = [], pages = [];
   try {
@@ -221,7 +221,26 @@ async function runSize(n) {
         if (Object.values(st).some(s => s !== 'connected')) return false;
       }
       return true;
-    }, 60000, `mesh ${n} connected`);
+    }, 60000, `mesh ${n} connected`).catch(async (e) => {
+      for (const [i, pg] of pages.entries()) {
+        const d = await pg.evaluate(async () => {
+          const out = {};
+          for (const [id, pc] of Object.entries(window.pcs)) {
+            const c = [];
+            (await pc.getStats()).forEach((s) => {
+              if (s.type === 'local-candidate' || s.type === 'remote-candidate') {
+                c.push(`${s.type[0]}:${s.candidateType}:${s.address || s.ip}:${s.protocol}`);
+              }
+            });
+            out[id] = { conn: pc.connectionState, ice: pc.iceConnectionState,
+              gather: pc.iceGatheringState, cands: c };
+          }
+          return out;
+        }).catch(() => ({}));
+        log(`mesh ${n}: phone ${i + 1} ` + JSON.stringify(d));
+      }
+      throw e;
+    });
     log(`mesh ${n}: all connected; warm-up`);
     await new Promise(r => setTimeout(r, WARMUP_S * 1000));
     const s0 = await Promise.all(pages.map(p => p.evaluate(() => window.snap())));

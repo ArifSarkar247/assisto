@@ -61,4 +61,12 @@ for k in $(seq 1 "$n"); do
   mkdir -p "/sys/fs/cgroup/mesh$k"
   echo "$((cpu_pct * 1000)) 100000" > "/sys/fs/cgroup/mesh$k/cpu.max"
 done
+# connectivity proof (phone 1 -> every other phone) before any browser
+for k in $(seq 2 "$n"); do
+  if ip netns exec mesh1 ping -c 1 -W 2 "10.77.0.$((10 + k))" >/dev/null 2>&1; then
+    echo "ping mesh1 -> mesh$k ok"
+  else
+    echo "ping mesh1 -> mesh$k FAILED"; ip -br link; iptables -S FORWARD | head -5 || true
+  fi
+done
 echo "meshload net: $n peers up=${up_kbit}k down=${down_kbit}k rtt~$((delay * 2))ms loss=${loss}%/hop cpu=${cpu_pct}%"
