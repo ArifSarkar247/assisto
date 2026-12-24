@@ -59,6 +59,14 @@ class CctvClipsScreen extends StatefulWidget {
   State<CctvClipsScreen> createState() => _CctvClipsScreenState();
 }
 
+/// cctv-a: the brand whose cloud plays this camera's own recordings — the
+/// server's "recordings_brand", else "imou" for an older server that only
+/// sends the Imou-only "cloud_playback".
+String _recBrand(Map c) {
+  final b = (c['recordings_brand'] ?? '').toString();
+  return b.isNotEmpty ? b : (c['cloud_playback'] == true ? 'imou' : '');
+}
+
 class _CctvClipsScreenState extends State<CctvClipsScreen> {
   late final CctvClipsSource _src =
       widget.source ?? ApiCctvClipsSource(context.read<AppState>().api);
@@ -194,8 +202,11 @@ class _CctvClipsScreenState extends State<CctvClipsScreen> {
                   ),
                 ),
               ),
-            // gap-cctv3: the camera's OWN recordings (SD card / Imou cloud)
-            for (final c in cams.where((c) => c['cloud_playback'] == true))
+            // gap-cctv3: the camera's OWN recordings (SD card / Imou cloud);
+            // cctv-a: every brand cloud that lists them (EZVIZ, Dahua too)
+            for (final c in cams.where((c) =>
+                c['cloud_playback'] == true ||
+                (c['recordings_brand'] ?? '').toString().isNotEmpty))
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: DsCard(
@@ -205,12 +216,15 @@ class _CctvClipsScreenState extends State<CctvClipsScreen> {
                     minVerticalPadding: 12,
                     leading: const Icon(Icons.history_rounded),
                     title: Text(t.gcvPbEntry((c['name'] ?? '').toString())),
-                    subtitle: Text(t.gcvPbEntrySub),
+                    subtitle: Text(pbBrandName(_recBrand(c)).isEmpty
+                        ? t.gcvPbEntrySub
+                        : t.gcvPbEntrySubBrand(pbBrandName(_recBrand(c)))),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => CctvPlaybackScreen(
                             cameraId: (c['id'] as num).toInt(),
                             cameraName: (c['name'] ?? '').toString(),
+                            brand: _recBrand(c),
                             source: widget.playback))),
                   ),
                 ),
