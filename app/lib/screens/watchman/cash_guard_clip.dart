@@ -6,6 +6,7 @@ import '../../theme.dart' show AType;
 
 import '../../cashguard/cashguard_source.dart';
 import '../../cashguard/clip_crypto.dart';
+import '../../cashguard/clip_save.dart';
 import '../../cctvx/cctvx_source.dart';
 import '../../l10n/app_localizations.dart';
 import 'cctvx_actions.dart';
@@ -19,9 +20,11 @@ import '../../phonecam/phonecam_full_video.dart';
 ///
 /// Flow: GET the envelope (only my wrapped key) -> download the ciphertext
 /// from its signed link -> decrypt in a background isolate with this phone's
-/// private key -> play the JPEG frames. Nothing is written to disk; closing
-/// the sheet drops it from memory. The OWNER's first full watch tells the
-/// server, which deletes its copy at once (a family viewer's watch does not).
+/// private key -> play the JPEG frames. Nothing is written to disk unless the
+/// person taps "Save to phone"; closing the sheet drops it from memory.
+/// cctv-a (owner decision 016): a watch is only NOTED — the server keeps the
+/// clip until its keep time ends (24 h, or 30 days with Premium AI) or until
+/// the OWNER deletes it here, so evidence is never lost by one view.
 /// Honest states: still coming / already deleted / not sealed for this phone
 /// / damaged / network.
 class CashClipSheet extends StatefulWidget {
@@ -46,6 +49,12 @@ class CashClipSheet extends StatefulWidget {
   /// [previewStatus] 'none' = no preview for this alert (skip loading it).
   final PhoneCamClipSource? phoneSource;
   final String previewStatus;
+
+  /// cctv-a: "Save to phone" (tests inject a fake; default = GIF -> gallery).
+  final CashClipSaver? saver;
+
+  /// cctv-a: the keep-until time when opened with [preview] (tests / gallery).
+  final DateTime? previewKeptUntil;
   const CashClipSheet(
       {super.key,
       required this.source,
@@ -56,7 +65,9 @@ class CashClipSheet extends StatefulWidget {
       this.extras,
       this.photoUrl = '',
       this.phoneSource,
-      this.previewStatus = ''});
+      this.previewStatus = '',
+      this.saver,
+      this.previewKeptUntil});
 
   static Future<void> show(BuildContext context, CashGuardSource source, int eventId, bool owner,
           {bool reportsView = false,
@@ -101,6 +112,12 @@ class _CashClipSheetState extends State<CashClipSheet> {
   // cctvplay: the phone camera's extras from the envelope (limits + full video)
   Map<String, dynamic>? _pc;
   bool _keptForAll = false;
+  // cctv-a: until when the server keeps it, and whether I may delete it
+  DateTime? _keptUntil;
+  bool _canDelete = false;
+  bool _saving = false;
+  bool _deleting = false;
+  bool _confirmDelete = false;
 
   @override
   void initState() {
@@ -108,6 +125,8 @@ class _CashClipSheetState extends State<CashClipSheet> {
     if (widget.preview != null) {
       _clip = widget.preview;
       _st = _St.ready;
+      _keptUntil = widget.previewKeptUntil;
+      _canDelete = widget.owner && widget.source is CashClipDeleteSource;
     } else if (widget.previewStatus == 'none') {
       _st = _St.none; // a phone-camera alert without a preview: full video only
     } else {
@@ -142,6 +161,8 @@ class _CashClipSheetState extends State<CashClipSheet> {
         if (mounted) setState(() => _st = _St.pending);
         return;
       }
+      _keptUntil = DateTime.tryParse((env['expires_at'] ?? '').toString())?.toLocal();
+      _canDelete = env['can_delete'] == true && widget.source is CashClipDeleteSource;
       final url = (env['url'] ?? '').toString();
       final meta = wmMap(env['meta']);
       final bytes = await widget.source.download(url);
@@ -214,8 +235,57 @@ class _CashClipSheetState extends State<CashClipSheet> {
       final r = await widget.source.clipViewed(widget.eventId);
       if (mounted) setState(() => _deletedOnServer = r['deleted'] == true);
     } catch (_) {
-      // best-effort: the server deletes it after 24 h anyway
+      // best-effort: only a note; the clip stays until its keep time anyway
     }
+  }
+
+  /// cctv-a: "Save to phone" — on this person's tap only.
+  Future<void> _save() async {
+    final c = _clip;
+    if (c == null || _saving) return;
+    final t = AppLocalizations.of(context);
+    setState(() => _saving = true);
+    final r = await (widget.saver ?? saveCashClipToPhone)(c, widget.eventId);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+        content: Text(r == 'ok'
+            ? t.cgClipSavedPhone
+            : r == 'unsupported'
+                ? t.md1SaveOld
+                : t.cgClipSaveFailed)));
+  }
+
+  /// cctv-a: the OWNER deletes the server copy (asked once more inline).
+  Future<void> _delete() async {
+    final src = widget.source;
+    if (src is! CashClipDeleteSource || _deleting) return;
+    setState(() => _deleting = true);
+    try {
+      final r = await src.deleteClip(widget.eventId);
+      if (!mounted) return;
+      setState(() {
+        _deleting = false;
+        _confirmDelete = false;
+        _deletedOnServer = r['deleted'] == true || r['status'] == 'deleted';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _deleting = false;
+        _confirmDelete = false;
+      });
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(
+              content: Text(wmError(e) ?? AppLocalizations.of(context).cgClipFailed)));
+    }
+  }
+
+  String _until(String lang) {
+    final u = _keptUntil;
+    if (u == null) return '';
+    String two(int v) => v.toString().padLeft(2, '0');
+    return wmDigits(lang, '${two(u.day)}/${two(u.month)} ${two(u.hour)}:${two(u.minute)}');
   }
 
   @override
@@ -286,13 +356,73 @@ class _CashClipSheetState extends State<CashClipSheet> {
           ]),
           const SizedBox(height: 6),
           Text(
+            key: const ValueKey('cg-clip-keep-note'),
             _keptForAll
                 ? t.pcpPreviewNote(wmDigits(lang, ((_pc?['preview_keep_h'] as num?) ?? 24).toInt()))
-                : widget.owner || widget.reportsView
-                    ? (_deletedOnServer ? t.cgClipDeletedNow : t.cgClipDeleteOnView)
-                    : t.cgClipViewerNote,
+                : _deletedOnServer
+                    ? t.cgClipDeletedNow
+                    : _keptUntil != null
+                        ? (widget.owner
+                            ? t.cgClipKeptUntilOwner(_until(lang))
+                            : t.cgClipKeptUntilViewer(_until(lang)))
+                        : (widget.owner ? t.cgClipKeptOwner : t.cgClipKeptViewer),
             style: Theme.of(context).textTheme.bodySmall,
           ),
+          // cctv-a (owner decision 016): keep a copy on this phone, and the
+          // owner's own early delete (asked once more, inline)
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            OutlinedButton.icon(
+              key: const ValueKey('cg-clip-save'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+              icon: _saving
+                  ? const SizedBox(
+                      width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.download_rounded),
+              label: Text(t.cgClipSavePhone),
+              onPressed: _saving ? null : _save,
+            ),
+            if (_canDelete && !_deletedOnServer && !_confirmDelete)
+              TextButton.icon(
+                key: const ValueKey('cg-clip-delete'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                icon: const Icon(Icons.delete_outline_rounded),
+                label: Text(t.cgClipDeleteServer),
+                onPressed: () => setState(() => _confirmDelete = true),
+              ),
+          ]),
+          if (_confirmDelete) ...[
+            const SizedBox(height: 8),
+            DecoratedBox(
+              key: const ValueKey('cg-clip-delete-confirm'),
+              decoration: BoxDecoration(
+                  color: scheme.errorContainer, borderRadius: BorderRadius.circular(12)),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text(t.cgClipDeleteAsk,
+                      style: TextStyle(color: scheme.onErrorContainer)),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.end, children: [
+                    TextButton(
+                      style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                      onPressed: _deleting ? null : () => setState(() => _confirmDelete = false),
+                      child: Text(t.cgClipDeleteKeep),
+                    ),
+                    FilledButton(
+                      key: const ValueKey('cg-clip-delete-yes'),
+                      style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                          backgroundColor: scheme.error,
+                          foregroundColor: scheme.onError),
+                      onPressed: _deleting ? null : _delete,
+                      child: Text(t.cgClipDeleteYes),
+                    ),
+                  ]),
+                ]),
+              ),
+            ),
+          ],
           if (widget.owner && widget.extras != null) ...[
             const SizedBox(height: 10),
             Wrap(spacing: 8, runSpacing: 8, children: [

@@ -62,6 +62,76 @@
      "type": "String"
     }
    }
+  },
+  "gcvClipsKeep2": "Alert clips are kept {hours} hours, or {days} days with Premium AI. Watching never deletes them — only the owner can delete one early. Tap a clip and \"Save to phone\" to keep your own copy.",
+  "@gcvClipsKeep2": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+   "placeholders": {
+    "hours": {
+     "type": "String"
+    },
+    "days": {
+     "type": "String"
+    }
+   }
+  },
+  "cgClipKeptUntilOwner": "Kept on our server until {time}. Watching does not delete it. Save it to your phone, or delete it now.",
+  "@cgClipKeptUntilOwner": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  },
+  "cgClipKeptUntilViewer": "Kept until {time}. Only the owner can delete it early.",
+  "@cgClipKeptUntilViewer": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  },
+  "cgClipKeptOwner": "Kept on our server until its keep time ends. Watching does not delete it.",
+  "@cgClipKeptOwner": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipKeptViewer": "Kept until its keep time ends. Only the owner can delete it early.",
+  "@cgClipKeptViewer": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavePhone": "Save to phone",
+  "@cgClipSavePhone": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavedPhone": "Saved to your phone's gallery (Pictures/Assisto).",
+  "@cgClipSavedPhone": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSaveFailed": "Could not save the clip. Please try again.",
+  "@cgClipSaveFailed": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteServer": "Delete from server",
+  "@cgClipDeleteServer": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteAsk": "Delete this clip from our server now? The photo stays. If you may need it as evidence, save it to your phone first.",
+  "@cgClipDeleteAsk": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteKeep": "Keep it",
+  "@cgClipDeleteKeep": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteYes": "Delete",
+  "@cgClipDeleteYes": {
+   "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipOwnerDeleted": "The owner deleted this clip from the server. The photo stays.",
+  "@cgClipOwnerDeleted": {
+   "description": "cctv-a: alert card, clip deleted early by the owner"
   }
  },
  "bn": {
@@ -71,6 +141,19 @@
   "gcvPbNoRecordingBrand": "এই ঘণ্টার কোনো রেকর্ডিং নেই। রেকর্ডিংয়ের জন্য ক্যামেরায় SD কার্ড (বা রেকর্ডারে ডিস্ক) লাগে — {app} অ্যাপে রেকর্ডিং চালু আছে কিনা দেখুন।",
   "gcvPbSdkOnlyBrand": "এই ঘণ্টায় রেকর্ডিং আছে, কিন্তু সেগুলো অন্য অ্যাপে পাঠানো যায় না। {app} অ্যাপে দেখুন।",
   "gcvPbNotConfiguredBrand": "Assisto-তে {brand} রেকর্ডিং এখনো চালু হয়নি।",
-  "gcvPbNetworkBrand": "এখন {brand}-এ পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
+  "gcvPbNetworkBrand": "এখন {brand}-এ পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+  "gcvClipsKeep2": "সতর্কতার ক্লিপ {hours} ঘণ্টা রাখা হয়, প্রিমিয়াম AI থাকলে {days} দিন। দেখলে কখনো মুছে যায় না — শুধু মালিক আগে মুছতে পারেন। নিজের কাছে কপি রাখতে ক্লিপ খুলে \"ফোনে সেভ করুন\" চাপুন।",
+  "cgClipKeptUntilOwner": "আমাদের সার্ভারে {time} পর্যন্ত রাখা থাকবে। দেখলে মুছে যায় না। ফোনে সেভ করুন, অথবা এখনই মুছে দিন।",
+  "cgClipKeptUntilViewer": "{time} পর্যন্ত রাখা থাকবে। শুধু মালিক আগে মুছতে পারেন।",
+  "cgClipKeptOwner": "রাখার সময় শেষ না হওয়া পর্যন্ত আমাদের সার্ভারে থাকবে। দেখলে মুছে যায় না।",
+  "cgClipKeptViewer": "রাখার সময় শেষ না হওয়া পর্যন্ত থাকবে। শুধু মালিক আগে মুছতে পারেন।",
+  "cgClipSavePhone": "ফোনে সেভ করুন",
+  "cgClipSavedPhone": "ফোনের গ্যালারিতে সেভ হয়েছে (Pictures/Assisto)।",
+  "cgClipSaveFailed": "ক্লিপটি সেভ করা গেল না। আবার চেষ্টা করুন।",
+  "cgClipDeleteServer": "সার্ভার থেকে মুছুন",
+  "cgClipDeleteAsk": "এই ক্লিপটি এখনই আমাদের সার্ভার থেকে মুছবেন? ছবিটি থাকবে। প্রমাণ হিসেবে লাগতে পারলে আগে ফোনে সেভ করুন।",
+  "cgClipDeleteKeep": "রেখে দিন",
+  "cgClipDeleteYes": "মুছুন",
+  "cgClipOwnerDeleted": "মালিক ক্লিপটি সার্ভার থেকে মুছে দিয়েছেন। ছবিটি আছে।"
  }
 }
