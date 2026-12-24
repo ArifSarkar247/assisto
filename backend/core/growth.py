@@ -149,6 +149,11 @@ def touch(user, now=None):
             ignore_conflicts=True)
         User.objects.filter(pk=user.pk).update(last_active=now)
         user.last_active = now
+        try:   # legacy-inactivity: activity cancels a running ladder at once
+            from .legacy_inactivity import on_activity
+            on_activity(user, now=now)
+        except Exception:
+            pass
         try:
             evaluate(user, now=now)
         except Exception:
