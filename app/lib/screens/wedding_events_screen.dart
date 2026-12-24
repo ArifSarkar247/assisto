@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat; // design-1-batch-c
 import 'package:provider/provider.dart';
 import '../ads/ad_placements.dart' show AdExit, AdExitPlacement;
 import '../l10n/app_localizations.dart';
@@ -406,6 +407,21 @@ class _OverviewTab extends StatelessWidget {
               Text(ld(context, _countdownSub(tr, cd)),
                   textAlign: TextAlign.center,
                   style: AType.bodyMedium.copyWith(color: scheme.ds.primaryInk)),
+              // design-1-batch-c: the date and the place on the hero (before
+              // they were only inside the edit form)
+              if (_whenWhere(context).isNotEmpty) ...[
+                const SizedBox(height: Gap.sm),
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.event_rounded, size: 16, color: scheme.ds.primaryInk),
+                  const SizedBox(width: Gap.xs),
+                  Flexible(
+                    child: Text(_whenWhere(context),
+                        textAlign: TextAlign.center,
+                        style: AType.bodyMedium.copyWith(
+                            color: scheme.ds.primaryInk, fontWeight: FontWeight.w600)),
+                  ),
+                ]),
+              ],
             ])),
         const SizedBox(height: Gap.md),
         Row(children: [
@@ -430,6 +446,14 @@ class _OverviewTab extends StatelessWidget {
             ),
           ),
         ]),
+        if (!gs.empty) ...[
+          const SizedBox(height: Gap.md),
+          _rsvpCard(context, gs),
+        ],
+        if (tb.all.any((t) => t.state != 'done')) ...[
+          const SizedBox(height: Gap.md),
+          _nextTasksCard(context, tb),
+        ],
         const SizedBox(height: Gap.md),
         // budget snapshot
         DsCard(padding: const EdgeInsets.all(Gap.lg), child: Column(
@@ -438,17 +462,31 @@ class _OverviewTab extends StatelessWidget {
                 Text(tr.weddingBudgetSnapshot,
                     style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: Gap.sm),
+                // design-1-batch-c: spent vs planned as a bar; whole taka
+                // without ".00"
+                if (bs.totalEstimated > 0) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(DsRadius.chip),
+                    child: LinearProgressIndicator(
+                      value: (bs.totalActual / bs.totalEstimated).clamp(0, 1).toDouble(),
+                      minHeight: 8,
+                      backgroundColor: scheme.ds.border,
+                      color: bs.overBudget ? scheme.ds.danger : Brand.success,
+                    ),
+                  ),
+                  const SizedBox(height: Gap.sm),
+                ],
                 _kv(context, tr.weddingEstimated,
-                    WeddingEngine.fmtPoisha(bs.totalEstimated)),
+                    _money(bs.totalEstimated)),
                 _kv(context, tr.weddingActual,
-                    WeddingEngine.fmtPoisha(bs.totalActual)),
+                    _money(bs.totalActual)),
                 const Divider(),
                 if (bs.overBudget)
                   _overBanner(context,
-                      tr.weddingOverBy(WeddingEngine.fmtPoisha(bs.overAmount)))
+                      tr.weddingOverBy(_money(bs.overAmount)))
                 else
                   _kv(context, tr.weddingRemaining,
-                      WeddingEngine.fmtPoisha(-bs.totalVariance),
+                      _money(-bs.totalVariance),
                       good: true),
                 const SizedBox(height: Gap.sm),
                 Text(tr.weddingNoMoneyNote,
@@ -457,6 +495,100 @@ class _OverviewTab extends StatelessWidget {
             )),
       ],
     );
+  }
+
+  static String _money(int poisha) =>
+      WeddingEngine.fmtPoisha(poisha).replaceFirst(RegExp(r'\.00$'), '');
+
+  String _whenWhere(BuildContext context) {
+    final d = WeddingEngine.parseDate(event?['event_date']);
+    final venue = '${event?['venue'] ?? ''}'.trim();
+    final lang = Localizations.localeOf(context).languageCode;
+    return [
+      if (d != null) DateFormat('d MMM yyyy', lang).format(d),
+      if (venue.isNotEmpty) venue,
+    ].join(' · ');
+  }
+
+  /// design-1-batch-c: who answered what, as one bar + counts (before: only
+  /// the confirmed head count).
+  Widget _rsvpCard(BuildContext context, GuestSummary gs) {
+    final tr = AppLocalizations.of(context);
+    final ds = Theme.of(context).colorScheme.ds;
+    final parts = <(String, int, Color)>[
+      (tr.weddingRsvpYes, gs.counts['yes'] ?? 0, Brand.success),
+      (tr.weddingRsvpMaybe, gs.counts['maybe'] ?? 0, Brand.warning),
+      (tr.weddingRsvpInvited, gs.counts['invited'] ?? 0, ds.muted),
+      (tr.weddingRsvpNo, gs.counts['no'] ?? 0, ds.danger),
+    ];
+    return DsCard(padding: const EdgeInsets.all(Gap.lg), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(tr.dbcWedGuestAnswers(ld(context, '${gs.total}')),
+          style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
+      const SizedBox(height: Gap.sm),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(DsRadius.chip),
+        child: SizedBox(
+          height: 10,
+          child: Row(children: [
+            for (final (_, n, c) in parts)
+              if (n > 0) Expanded(flex: n, child: ColoredBox(color: c)),
+          ]),
+        ),
+      ),
+      const SizedBox(height: Gap.sm),
+      Wrap(spacing: Gap.md, runSpacing: Gap.xs, children: [
+        for (final (label, n, c) in parts)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 10, height: 10, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+            const SizedBox(width: Gap.xs),
+            Text('$label ${ld(context, '$n')}', style: AType.bodySmall.copyWith(color: ds.text)),
+          ]),
+      ]),
+    ]));
+  }
+
+  /// design-1-batch-c: the next three open jobs with their dates, overdue in
+  /// red (before: only a count, the jobs were two tabs away).
+  Widget _nextTasksCard(BuildContext context, TaskBoard tb) {
+    final tr = AppLocalizations.of(context);
+    final ds = Theme.of(context).colorScheme.ds;
+    final open = tb.all.where((t) => t.state != 'done').take(3).toList();
+    return DsCard(padding: const EdgeInsets.all(Gap.lg), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(tr.dbcWedNextJobs, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
+      const SizedBox(height: Gap.xs),
+      for (final t in open)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Gap.xs),
+          child: Row(children: [
+            Icon(t.state == 'overdue' ? Icons.error_outline_rounded : Icons.radio_button_unchecked_rounded,
+                size: 18, color: t.state == 'overdue' ? ds.dangerInk : ds.muted),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(t.title,
+                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: AType.bodyMedium.copyWith(color: ds.text)),
+            ),
+            const SizedBox(width: Gap.sm),
+            Text(ld(context, _dueText(tr, t)),
+                style: AType.bodySmall.copyWith(
+                    color: t.state == 'overdue' ? ds.dangerInk : ds.muted,
+                    fontWeight: FontWeight.w700)),
+          ]),
+        ),
+    ]));
+  }
+
+  String _dueText(AppLocalizations tr, TaskStatus t) {
+    switch (t.state) {
+      case 'overdue':
+        return tr.weddingOverdueDays((t.days ?? 0).abs());
+      case 'due_today':
+        return tr.weddingDueToday;
+      case 'upcoming':
+        return tr.weddingDueInDays(t.days ?? 0);
+      default:
+        return tr.weddingNoDue;
+    }
   }
 
   Widget _kv(BuildContext context, String k, String v, {bool good = false}) {

@@ -315,8 +315,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
   Widget _content(AppLocalizations t) {
     final results = _results();
     return Column(children: [
-      _attributionBanner(t),
-      if (_permNeeded) _locationBanner(t),
+      _infoPanel(t),
       Padding(
         padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, Gap.sm),
         child: TextField(
@@ -356,45 +355,48 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
     ]);
   }
 
-  Widget _attributionBanner(AppLocalizations t) {
-    final scheme = Theme.of(context).colorScheme;
+  /// design-1-batch-c: the source line and the "no location" note were two
+  /// full-width coloured bands (about a quarter of the screen before the
+  /// search box); now one small rounded panel, both lines kept.
+  Widget _infoPanel(AppLocalizations t) {
+    final ds = Theme.of(context).colorScheme.ds;
+    final tx = Theme.of(context).textTheme;
     return Container(
       width: double.infinity,
-      color: Brand.blue.withValues(alpha: 0.10),
-      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
-      child: Row(children: [
-        const Icon(Icons.travel_explore_rounded, size: 16, color: Brand.blue),
-        const SizedBox(width: Gap.sm),
-        Expanded(
-          child: Text(
-            _attribution ?? t.unseenAttribution,
-            style: AType.bodySmall.copyWith(color: scheme.ds.text, height: 1.3),
+      margin: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, 0),
+      padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.xs, Gap.sm),
+      decoration: BoxDecoration(
+        color: ds.cardAlt,
+        borderRadius: BorderRadius.circular(DsRadius.card),
+        border: Border.all(color: ds.border),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(Icons.travel_explore_rounded, size: 16, color: ds.primaryInk),
           ),
-        ),
-      ]),
-    );
-  }
-
-  Widget _locationBanner(AppLocalizations t) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      color: Brand.warning.withValues(alpha: 0.12),
-      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
-      child: Row(children: [
-        const Icon(Icons.info_outline_rounded, size: 16, color: Brand.warning),
-        const SizedBox(width: Gap.sm),
-        Expanded(
-          child: Text(t.unseenLocationBanner,
-              style:
-                  AType.bodySmall.copyWith(color: scheme.ds.text, height: 1.3)),
-        ),
-        TextButton(
-            onPressed: () async {
-              await _locate();
-              if (mounted) setState(() {});
-            },
-            child: Text(t.unseenEnable)),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Text(_attribution ?? t.unseenAttribution,
+                style: tx.bodySmall?.copyWith(color: ds.text)),
+          ),
+        ]),
+        if (_permNeeded)
+          Row(children: [
+            Icon(Icons.location_off_rounded, size: 16, color: Brand.warnInk(context)),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(t.unseenLocationBanner,
+                  style: tx.bodySmall?.copyWith(color: ds.text)),
+            ),
+            TextButton(
+                onPressed: () async {
+                  await _locate();
+                  if (mounted) setState(() {});
+                },
+                child: Text(t.unseenEnable)),
+          ]),
       ]),
     );
   }
@@ -502,7 +504,7 @@ class _UnseenWorldScreenState extends State<UnseenWorldScreen> {
           Align(
             alignment: Alignment.centerLeft,
             child: Text(t.unseenApproxNote,
-                style: AType.labelSmall.copyWith(fontStyle: FontStyle.italic, color: scheme.ds.muted)),
+                style: AType.labelSmall.copyWith(color: scheme.ds.muted)),
           ),
         ],
       )));

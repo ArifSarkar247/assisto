@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../ads/ad_placements.dart' show AdExit, AdExitPlacement;
@@ -71,6 +72,37 @@ class _StudentCornerScreenState extends State<StudentCornerScreen> {
   }
 
   bool _loadedOnce = false; // rel-40: a reload keeps the screen (and the open tab)
+  bool _fromCopy = false; // design-1-batch-c: showing the phone's copy
+  static const _copyKey = 'student_corner_cache_v1';
+
+  Future<void> _saveCopy() async {
+    try {
+      await Settings.setString(_copyKey, jsonEncode({
+        'routine': _routine,
+        'assignments': _assignments,
+        'courses': _courses,
+        'goals': _goals,
+      }));
+    } catch (_) {/* best-effort: the copy is a convenience */}
+  }
+
+  Future<bool> _readCopy() async {
+    try {
+      final raw = await Settings.getString(_copyKey);
+      if (raw == null || raw.isEmpty) return false;
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      List<Map<String, dynamic>> rows(String k) =>
+          [for (final r in (m[k] as List? ?? const [])) Map<String, dynamic>.from(r as Map)];
+      _routine = rows('routine');
+      _assignments = rows('assignments');
+      _courses = rows('courses');
+      _goals = rows('goals');
+      _loadedOnce = true;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> _load() async {
     setState(() {
@@ -93,9 +125,19 @@ class _StudentCornerScreenState extends State<StudentCornerScreen> {
       _courses = res[2];
       _goals = res[3];
       _loadedOnce = true;
+      _fromCopy = false;
+      _saveCopy();
     } catch (e) {
-      _error = true;
       _failCause = e;
+      // design-1-batch-c: no internet -> the copy from the last visit (with
+      // an honest strip) instead of a full-screen error
+      if (!_loadedOnce && await _readCopy()) {
+        _fromCopy = true;
+      } else if (!_loadedOnce) {
+        _error = true;
+      } else {
+        _fromCopy = true;
+      }
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -146,13 +188,17 @@ class _StudentCornerScreenState extends State<StudentCornerScreen> {
             if (extras) Tab(text: tr.p3gTabOfficial),
           ]),
         ),
-        body: TabBarView(children: [
+        body: Column(children: [
+          if (_fromCopy)
+            DsOfflineStrip(label: tr.dbcStudentOffline, retryLabel: tr.retry, onRetry: _load),
+          Expanded(child: TabBarView(children: [
           _RoutineTab(periods: _routine, onChanged: _load),
           _TrackerTab(items: _assignments, onChanged: _load),
           _CgpaTab(courses: _courses, onChanged: _load, onAdd: _addCourse),
           _GoalsTab(goals: _goals, onChanged: _load),
           if (extras) const StudyTimerTab(),
           if (extras) StudentOfficialTab(onSaved: _load),
+        ])),
         ]),
       ),
     );
@@ -240,6 +286,20 @@ class _RoutineTab extends StatelessWidget {
                                 .textTheme
                                 .titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w700)),
+                        // design-1-batch-c: today's day is marked
+                        if (d.key == _todayKey()) ...[
+                          const SizedBox(width: Gap.sm),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+                            decoration: BoxDecoration(
+                              color: scheme.ds.primarySoft,
+                              borderRadius: BorderRadius.circular(DsRadius.chip),
+                            ),
+                            child: Text(tr.dbcToday,
+                                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                    color: scheme.ds.primaryInk, fontWeight: FontWeight.w800)),
+                          ),
+                        ],
                         if (d.overlaps) ...[
                           const SizedBox(width: Gap.sm),
                           Icon(Icons.warning_amber_rounded,
@@ -249,11 +309,13 @@ class _RoutineTab extends StatelessWidget {
                     ),
                     for (final p in d.periods)
                       Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(padding: EdgeInsets.zero, child: ListTile(
-                          leading: Icon(Icons.schedule_rounded,
-                              color: p.conflict ? scheme.error : scheme.primary),
+                          // design-1-batch-c: the start time leads the row
+                          // (a clock icon before; the time hid in grey text)
+                          leading: _timeBox(context, p),
                           title: Text(
                               p.subject.isEmpty ? tr.studentUntitled : p.subject,
-                              maxLines: 1, overflow: TextOverflow.ellipsis),
+                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                           subtitle: Text(ld(context, _periodSub(tr, p))),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete_outline_rounded),
@@ -271,6 +333,25 @@ class _RoutineTab extends StatelessWidget {
                 ],
               ),
             ),
+    );
+  }
+
+  static const _weekKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  String _todayKey() => _weekKeys[DateTime.now().weekday - 1];
+
+  Widget _timeBox(BuildContext context, RoutinePeriod p) {
+    final ds = Theme.of(context).colorScheme.ds;
+    final tint = p.conflict ? ds.dangerInk : ds.primaryInk;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 56),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: Gap.xs),
+      decoration: BoxDecoration(
+        color: p.conflict ? ds.dangerBg : ds.primarySoft,
+        borderRadius: BorderRadius.circular(DsRadius.small),
+      ),
+      child: Text(ld(context, p.start.isEmpty ? '—' : p.start),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(color: tint, fontWeight: FontWeight.w800)),
     );
   }
 
