@@ -140,7 +140,8 @@ class NoNameOrPhoneToProviderTests(_Base):
             self.assertNotIn("Rina", line)
             self.assertNotIn(PHONE, line)
         for row in AIUsage.objects.filter(user=self.u):
-            dump = json.dumps({f.name: str(getattr(row, f.name)) for f in row._meta.fields},
+            # stored columns only (a foreign key is its id, not the user's str())
+            dump = json.dumps({f.attname: str(getattr(row, f.attname)) for f in row._meta.fields},
                               ensure_ascii=False)
             self.assertNotIn("Rina", dump)
             self.assertNotIn(PHONE, dump)
