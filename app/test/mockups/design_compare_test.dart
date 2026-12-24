@@ -1,4 +1,4 @@
-// design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+// design-14-37 / design-1-batch-a (owner rule: a visible UI change needs a mockup + the owner's
 // "yes" before it reaches main). Builds the BEFORE | AFTER owner mockups from
 // two real gallery runs of test/screenshots_test.dart: one on main ("before")
 // and one on the design branch ("after"). Both halves are real screenshots of
@@ -36,29 +36,34 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_load_error', 'bkg_load_error', 'বুকিং — লোড হয়নি', 'Bookings — load error'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — নেট নেই', 'Food calories — offline'),
+  // 31 - row 3, voice and video calls
+  Cmp('31_calls_incoming', 'c2_call_incoming_video', 'কল — ভিডিও কল আসছে', 'Calls — incoming video call'),
+  Cmp('31_calls_connected', 'c2_call_connected_voice', 'কল — কথা চলছে', 'Calls — voice call on'),
+  Cmp('31_calls_failed', 'c2_call_failed', 'কল — কল হয়নি', 'Calls — call failed'),
+  Cmp('31_calls_history', 'circle_call_history', 'কল — কলের তালিকা', 'Calls — call history'),
+  Cmp('31_calls_pip', 'callpip_pip_window', 'কল — ছোট জানালা (PiP)', 'Calls — picture-in-picture'),
+  // 32 - row 16, Agent Core
+  Cmp('32_agent_compose', 'ac_compose', 'এজেন্ট — কাজ লিখুন', 'Agent — new task'),
+  Cmp('32_agent_approval', 'ac_run_approval', 'এজেন্ট — অনুমোদন চাই', 'Agent — needs approval'),
+  Cmp('32_agent_done', 'ac_run_done', 'এজেন্ট — কাজ শেষ', 'Agent — task done'),
+  Cmp('32_agent_history', 'ac_history', 'এজেন্ট — আগের কাজ', 'Agent — history'),
+  Cmp('32_agent_offline', 'ac_offline', 'এজেন্ট — নেট নেই', 'Agent — offline'),
+  // 33 - row 17, personal secretary
+  Cmp('33_secretary_brief', 'daily_brief', 'সেক্রেটারি — সকালের ব্রিফ', 'Secretary — daily brief'),
+  Cmp('33_secretary_today', 'psec_today', 'সেক্রেটারি — আজ', 'Secretary — today'),
+  Cmp('33_secretary_empty', 'psec_today_empty', 'সেক্রেটারি — প্রথমবার', 'Secretary — first run'),
+  Cmp('33_secretary_pickup', 'psec_pickup', 'সেক্রেটারি — মেসেজ থেকে কাজ', 'Secretary — task from a message'),
+  // 34 - row 18, after-call notes and money from notifications
+  Cmp('34_callnote_sheet', 'cmn_callnote', 'কলের পরে নোট', 'After-call note'),
+  Cmp('34_money_review', 'cmn_review', 'টাকার হিসাব — যাচাই', 'Money — review'),
+  Cmp('34_money_review_empty', 'cmn_review_empty', 'টাকার হিসাব — খালি', 'Money — nothing yet'),
+  Cmp('34_callnote_settings', 'cmn_settings', 'কলের নোট ও টাকা — সেটিংস', 'Call notes and money — settings'),
+  Cmp('34_money_consent', 'cmn_consent_money', 'টাকার হিসাব — অনুমতি', 'Money — permission'),
+  // 35 - row 20, voice and text actions
+  Cmp('35_voice_home', 'voice_assistant', 'ভয়েস — শুরু', 'Voice — start'),
+  Cmp('35_voice_listening', 'voice_listening', 'ভয়েস — শুনছে', 'Voice — listening'),
+  Cmp('35_voice_results', 'voice_results', 'ভয়েস — ফল', 'Voice — results'),
+  Cmp('35_voice_confirm', 'voice_confirm', 'ভয়েস — নিশ্চিত করুন', 'Voice — confirm'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
