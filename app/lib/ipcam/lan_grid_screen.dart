@@ -68,6 +68,10 @@ class LanTileFeed extends ChangeNotifier {
   ui.Image? image;
   final meter = TileMeter();
   int frames = 0;
+
+  /// cctvgrid-b (measurement): when this tile first asked for a stream and
+  /// when its first picture showed (time to first frame, CI proof).
+  DateTime? startedAt, firstFrameAt;
   int _fps = 3;
   int _grabW = 320;
   int _bytesBase = 0;
@@ -80,7 +84,13 @@ class LanTileFeed extends ChangeNotifier {
   Map<String, Object?> pipeStats() {
     final p = _pipe;
     if (p == null) return const {};
-    return {'in': p.unitsIn, 'fed': p.unitsFed, 'key_only': p.gate.keyOnly, 'drop': p.gate.dropped, 'dfail': p.decodeFails};
+    return {
+      'in': p.unitsIn,
+      'fed': p.unitsFed,
+      'key_only': p.gate.keyOnly,
+      'drop': p.gate.dropped,
+      'dfail': p.decodeFails,
+    };
   }
 
   /// Every byte this camera sent this phone since the grid opened.
@@ -104,6 +114,7 @@ class LanTileFeed extends ChangeNotifier {
       _notify();
       return;
     }
+    startedAt ??= DateTime.now();
     final pipe = IpCamPipeline(cam.url(q), decoderFor(slot), opener: opener);
     _pipe = pipe;
     status = TileStatus.connecting;
@@ -128,6 +139,7 @@ class LanTileFeed extends ChangeNotifier {
           image = img;
           old?.dispose(); // RawImage keeps its own clone until it repaints
           frames++;
+          firstFrameAt ??= DateTime.now();
           meter.frame(DateTime.now());
           status = TileStatus.live;
         }
@@ -268,6 +280,17 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
   @visibleForTesting
   GridQuality debugQuality(int i) => _feeds[i].quality;
 
+  /// Per tile: ms from the grid opening to its first picture (null = none
+  /// yet) and ms from its own connect to that picture (the CI measurement).
+  @visibleForTesting
+  List<(int?, int?)> debugFirstFrames() => [
+    for (final f in _feeds)
+      (
+        f.firstFrameAt?.difference(_openedAt).inMilliseconds,
+        f.firstFrameAt == null || f.startedAt == null ? null : f.firstFrameAt!.difference(f.startedAt!).inMilliseconds,
+      ),
+  ];
+
   /// Bytes each camera has sent so far (tests / the CI measurement).
   @visibleForTesting
   List<int> debugBytes() => [for (final f in _feeds) f.bytesNow];
@@ -277,8 +300,7 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
   void _start(List<LanCam> cams) {
     _stopAll();
     _feeds = [
-      for (var i = 0; i < cams.length; i++)
-        LanTileFeed(cams[i], 'grid$i', decoderFor: _dec, opener: widget.opener)
+      for (var i = 0; i < cams.length; i++) LanTileFeed(cams[i], 'grid$i', decoderFor: _dec, opener: widget.opener),
     ];
     _graces
       ..clear()
@@ -369,9 +391,13 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
   Future<void> _openBig(LanTileFeed f) async {
     _big = true;
     _apply();
-    await Navigator.of(context).push(MaterialPageRoute<void>(
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
         builder: (_) => LanBigView(
-            feed: LanTileFeed(f.cam, 'gridF', decoderFor: _dec, opener: widget.opener))));
+          feed: LanTileFeed(f.cam, 'gridF', decoderFor: _dec, opener: widget.opener),
+        ),
+      ),
+    );
     if (!mounted) return;
     _big = false;
     _apply();
@@ -447,36 +473,48 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : showForm
-              ? _form(t)
-              : _grid(t),
+          ? _form(t)
+          : _grid(t),
     );
   }
 
   Widget _grid(AppLocalizations t) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-        child: Text(t.lvgNote(ld(context, _mbPerMin.toStringAsFixed(1))),
-            key: const ValueKey('lvg-note'), style: Theme.of(context).textTheme.bodySmall),
-      ),
-      Expanded(
-        child: LayoutBuilder(builder: (context, c) {
-          if (c.maxWidth != _viewW || c.maxHeight != _viewH) {
-            _viewW = c.maxWidth;
-            _viewH = c.maxHeight;
-            WidgetsBinding.instance.addPostFrameCallback((_) => _apply());
-          }
-          return GridView.builder(
-            controller: _scroll,
-            padding: withNavBarInset(context, const EdgeInsets.all(_pad)),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: _cols, mainAxisSpacing: _gap, crossAxisSpacing: _gap, childAspectRatio: 16 / 9),
-            itemCount: _feeds.length,
-            itemBuilder: (_, i) => LanTile(feed: _feeds[i], onTap: () => _openBig(_feeds[i])),
-          );
-        }),
-      ),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: Text(
+            t.lvgNote(ld(context, _mbPerMin.toStringAsFixed(1))),
+            key: const ValueKey('lvg-note'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, c) {
+              if (c.maxWidth != _viewW || c.maxHeight != _viewH) {
+                _viewW = c.maxWidth;
+                _viewH = c.maxHeight;
+                WidgetsBinding.instance.addPostFrameCallback((_) => _apply());
+              }
+              return GridView.builder(
+                controller: _scroll,
+                padding: withNavBarInset(context, const EdgeInsets.all(_pad)),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: _cols,
+                  mainAxisSpacing: _gap,
+                  crossAxisSpacing: _gap,
+                  childAspectRatio: 16 / 9,
+                ),
+                itemCount: _feeds.length,
+                itemBuilder: (_, i) => LanTile(feed: _feeds[i], onTap: () => _openBig(_feeds[i])),
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _form(AppLocalizations t) {
@@ -496,9 +534,7 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
           initialValue: _brand,
           isExpanded: true,
           decoration: InputDecoration(labelText: t.icgBrand),
-          items: [
-            for (final b in _kBrands) DropdownMenuItem(value: b, child: Text(_brandName(t, b))),
-          ],
+          items: [for (final b in _kBrands) DropdownMenuItem(value: b, child: Text(_brandName(t, b)))],
           onChanged: (v) => setState(() => _brand = v ?? _brand),
         ),
         const SizedBox(height: 12),
@@ -575,12 +611,12 @@ class LanGridScreenState extends State<LanGridScreen> with WidgetsBindingObserve
   }
 
   static String _brandName(AppLocalizations t, String b) => switch (b) {
-        'hikvision' => 'Hikvision',
-        'dahua' => 'Dahua',
-        'imou' => 'Imou',
-        'ezviz' => 'EZVIZ',
-        _ => t.icgBrandRtsp,
-      };
+    'hikvision' => 'Hikvision',
+    'dahua' => 'Dahua',
+    'imou' => 'Imou',
+    'ezviz' => 'EZVIZ',
+    _ => t.icgBrandRtsp,
+  };
 }
 
 /// One small camera tile: the live picture (or why there is none), the
@@ -591,12 +627,12 @@ class LanTile extends StatelessWidget {
   const LanTile({super.key, required this.feed, required this.onTap});
 
   static String statusText(AppLocalizations t, TileStatus s) => switch (s) {
-        TileStatus.off => t.lvgPaused,
-        TileStatus.connecting => t.lvgConnecting,
-        TileStatus.live => t.lvgLive,
-        TileStatus.lost => t.lvgLost,
-        TileStatus.noDecoder => t.lvgNoDecoder,
-      };
+    TileStatus.off => t.lvgPaused,
+    TileStatus.connecting => t.lvgConnecting,
+    TileStatus.live => t.lvgLive,
+    TileStatus.lost => t.lvgLost,
+    TileStatus.noDecoder => t.lvgNoDecoder,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -619,37 +655,45 @@ class LanTile extends StatelessWidget {
             child: InkWell(
               key: ValueKey('lvg-tile-${feed.slot}'),
               onTap: onTap,
-              child: Stack(fit: StackFit.expand, children: [
-                if (feed.image != null)
-                  Opacity(
-                    opacity: live ? 1 : 0.45,
-                    child: RawImage(image: feed.image, fit: BoxFit.cover),
-                  ),
-                if (!live)
-                  Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(6),
-                      child: Text(state,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (feed.image != null)
+                    Opacity(
+                      opacity: live ? 1 : 0.45,
+                      child: RawImage(image: feed.image, fit: BoxFit.cover),
+                    ),
+                  if (!live)
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(6),
+                        child: Text(
+                          state,
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white)),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                        ),
+                      ),
                     ),
-                  ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    color: Colors.black54,
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    child: Text(live ? '${feed.cam.name} · $q' : feed.cam.name,
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: Container(
+                      color: Colors.black54,
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      child: Text(
+                        live ? '${feed.cam.name} · $q' : feed.cam.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+                      ),
+                    ),
                   ),
-                ),
-              ]),
+                ],
+              ),
             ),
           ),
         );
@@ -674,9 +718,13 @@ class _LanBigViewState extends State<LanBigView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final w = MediaQuery.sizeOf(context).width;
-      unawaited(widget.feed.set(GridQuality.main,
+      unawaited(
+        widget.feed.set(
+          GridQuality.main,
           fps: tileFps(GridQuality.main, 1),
-          grabW: grabWidth(GridQuality.main, w, MediaQuery.devicePixelRatioOf(context))));
+          grabW: grabWidth(GridQuality.main, w, MediaQuery.devicePixelRatioOf(context)),
+        ),
+      );
     });
   }
 
@@ -696,28 +744,34 @@ class _LanBigViewState extends State<LanBigView> {
       body: SafeArea(
         child: ListenableBuilder(
           listenable: f,
-          builder: (context, _) => Column(children: [
-            Expanded(
-              child: Center(
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: f.image != null
-                      ? RawImage(key: const ValueKey('lvg-big'), image: f.image, fit: BoxFit.contain)
-                      : Center(
-                          child: Text(LanTile.statusText(t, f.status),
+          builder: (context, _) => Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: f.image != null
+                        ? RawImage(key: const ValueKey('lvg-big'), image: f.image, fit: BoxFit.contain)
+                        : Center(
+                            child: Text(
+                              LanTile.statusText(t, f.status),
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white)),
-                        ),
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white),
+                            ),
+                          ),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(f.cam.singleStream ? t.lvgOneStream : t.lvgBigNote,
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  f.cam.singleStream ? t.lvgOneStream : t.lvgBigNote,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70)),
-            ),
-          ]),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
