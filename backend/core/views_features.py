@@ -22,6 +22,10 @@ from .i18n import is_play_flavour
 # get their preview.
 MIN_BUILD = {
     "invoice_designs": 10374,   # the money parsing fix ("Tk. 500") is in 10374+
+    # owner inbox 014 (25 Dec): switches turned on reach internal + closed
+    # testing only — builds newer than production 10439 — until the owner
+    # promotes a build to production.
+    "career_plus": 10440,
 }
 
 
