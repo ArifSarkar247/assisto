@@ -1,4 +1,4 @@
-// design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+// design-14-37 / design-1-6-55 (owner rule: a visible UI change needs a mockup + the owner's
 // "yes" before it reaches main). Builds the BEFORE | AFTER owner mockups from
 // two real gallery runs of test/screenshots_test.dart: one on main ("before")
 // and one on the design branch ("after"). Both halves are real screenshots of
@@ -36,29 +36,18 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_load_error', 'bkg_load_error', 'বুকিং — লোড হয়নি', 'Bookings — load error'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — নেট নেই', 'Food calories — offline'),
+  // 27 — row 6, notifications
+  Cmp('27_notif_reminders', 'notification_centre', 'নোটিফিকেশন — রিমাইন্ডার', 'Notifications — reminders'),
+  Cmp('27_notif_feed', 'notif_feed', 'নোটিফিকেশন — সব খবর', 'Notifications — feed'),
+  Cmp('27_notif_settings', 'push_settings', 'নোটিফিকেশন — সেটিংস', 'Notifications — settings'),
+  // 28 — row 55, app start
+  Cmp('28_start_loading', 'app_loading', 'অ্যাপ চালু — খোলার মুহূর্ত', 'App start — opening'),
+  Cmp('28_start_safe', 'app_loading_safe', 'অ্যাপ চালু — গতবার ঠিকমতো খোলেনি', 'App start — after a failed start'),
+  Cmp('28_start_language', 'language_picker', 'অ্যাপ চালু — ভাষা বাছাই', 'App start — language'),
+  Cmp('28_start_login', 'login', 'অ্যাপ চালু — লগইন', 'App start — sign in'),
+  Cmp('28_start_signup', 'login_register', 'অ্যাপ চালু — নতুন অ্যাকাউন্ট', 'App start — create account'),
+  Cmp('28_start_login_error', 'login_error', 'অ্যাপ চালু — লগইন হয়নি', 'App start — sign-in failed'),
+  Cmp('28_start_onboarding', 'onboarding', 'অ্যাপ চালু — প্রথম পরিচয়', 'App start — welcome steps'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
