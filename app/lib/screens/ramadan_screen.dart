@@ -156,7 +156,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
       _syncAlarms(save: false); // f6: follow the day's new times
       if (code.isNotEmpty) _loadMonth(code);
     } catch (_) {
-      final cached = await RamadanCache.offlineTimes(DateTime.now());
+      // h1-nightly: the server dates rows by the Dhaka day, not the phone's zone
+      final cached = await RamadanCache.offlineTimes(ramadanDhakaToday());
       final at = await RamadanCache.savedAt();
       final month = await RamadanCache.month();
       if (mounted) {

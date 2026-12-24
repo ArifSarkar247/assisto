@@ -37,6 +37,15 @@ Future<void> main() async {
   try {
     final s = AppState();
     await s.init().timeout(const Duration(seconds: 30));
+    // h1-nightly: choose the language BEFORE signing in, like a person at the
+    // language gate. Run 51623781986 (API 26) set it AFTER the sign-in: the
+    // sign-in had already copied the account's "en" onto the phone and the
+    // app started in English while the server still said "en" (b0 failed).
+    // Chosen first, the sign-in's reconcileLanguage pushes it to the server
+    // (awaited), so phone and server agree before lib/main.dart starts.
+    if (_lang.isNotEmpty && s.locale?.languageCode != _lang) {
+      await s.setLocale(Locale(_lang), syncServer: false).timeout(const Duration(seconds: 30));
+    }
     if (!s.loggedIn) {
       await s
           .login(identifier: _phoneA, password: _password)
@@ -47,10 +56,13 @@ Future<void> main() async {
       // ignore: avoid_print
       print('NOTIFPROOF_LOGIN reused');
     }
-    if (_lang.isNotEmpty && s.locale?.languageCode != _lang) {
-      await s.setLocale(Locale(_lang)).timeout(const Duration(seconds: 30));
+    if (_lang.isNotEmpty) {
+      if (s.locale?.languageCode != _lang) {
+        await s.setLocale(Locale(_lang)).timeout(const Duration(seconds: 30));
+      }
+      await s.reconcileLanguage().timeout(const Duration(seconds: 30));
       // ignore: avoid_print
-      print('NOTIFPROOF_LANG $_lang');
+      print('NOTIFPROOF_LANG $_lang phone=${s.locale?.languageCode} server=${s.user?.language}');
     }
   } catch (e) {
     // ignore: avoid_print
