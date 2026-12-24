@@ -51,12 +51,14 @@ Widget _app(Widget child, ApiClient api, {String lang = 'en', bool dark = false,
   );
 }
 
-/// A microphone that "hears" [heard] (or nothing, like a phone without a
-/// German speech engine when [works] is false).
+/// A microphone that "hears" [_heard] (or nothing, like a phone without a
+/// German speech engine when [_works] is false). A NEW fake per screen —
+/// every card owns (and disposes) its own microphone, as in the app.
+String _heard = 'hallo';
+bool _works = true;
+
 class _FakeVoice extends VoiceDictation {
-  String heard;
-  bool works;
-  _FakeVoice(this.heard, {this.works = true}) : super(mode: 'en', learnLocale: 'de-DE');
+  _FakeVoice() : super(mode: 'en', learnLocale: 'de-DE');
 
   @override
   Future<void> start(
@@ -66,8 +68,8 @@ class _FakeVoice extends VoiceDictation {
     bool quietNoMatch = false,
     bool explain = true,
   }) async {
-    lastStartListened = works;
-    if (works) input.text = heard;
+    lastStartListened = _works;
+    if (_works) input.text = _heard;
   }
 
   @override
@@ -75,7 +77,6 @@ class _FakeVoice extends VoiceDictation {
 }
 
 final _spoken = <String>[];
-_FakeVoice _voice = _FakeVoice('hallo');
 final _ascii = RegExp(r'[0-9]');
 
 Future<void> _show(WidgetTester t, Finder f) async {
@@ -95,12 +96,13 @@ void main() {
         AdConfig.fromJson({'plan': 'premium', 'paid': true, 'ads_enabled': false});
     _spoken.clear();
     fakeLpTeachReset();
-    _voice = _FakeVoice('hallo');
+    _heard = 'hallo';
+    _works = true;
     debugTeachSpeak = (text, locale, rate) async {
       _spoken.add('$locale|$rate|$text');
       return 'ok';
     };
-    debugTeachVoice = (_) => _voice;
+    debugTeachVoice = (_) => _FakeVoice();
   });
   tearDown(() {
     debugTeachSpeak = null;
@@ -160,7 +162,7 @@ void main() {
   });
 
   testWidgets('Speak: pronunciation % and one Bangla tip; a good try passes the speak step', (t) async {
-    _voice.heard = 'wallo';
+    _heard = 'wallo';
     await _openCard(t);
     await t.longPress(find.byKey(const Key('lp2-hold')));
     await t.pump(const Duration(milliseconds: 400));
@@ -168,7 +170,7 @@ void main() {
     expect(find.byKey(const Key('lt-speak-feedback')), findsOneWidget);
     expect(find.text('Pronunciation 40%'), findsOneWidget);
     expect(find.byKey(const Key('lt-tip')), findsOneWidget);
-    _voice.heard = 'Hallo';
+    _heard = 'Hallo';
     await t.longPress(find.byKey(const Key('lp2-hold')));
     await t.pump(const Duration(milliseconds: 400));
     await t.pumpAndSettle();
@@ -179,7 +181,8 @@ void main() {
   });
 
   testWidgets('a phone that cannot hear German is recorded as "not checked", never as a pass', (t) async {
-    _voice = _FakeVoice('', works: false);
+    _heard = '';
+    _works = false;
     await _openCard(t);
     await t.longPress(find.byKey(const Key('lp2-hold')));
     await t.pump(const Duration(milliseconds: 400));
@@ -208,7 +211,7 @@ void main() {
   });
 
   testWidgets('quick check + Next only after the server passed the card (meaning, write, speak)', (t) async {
-    _voice.heard = 'Hallo';
+    _heard = 'Hallo';
     await _openCard(t);
     final next = find.byKey(const ValueKey('lt-next-de-a1-u01-v01'));
     await _show(t, find.byKey(const ValueKey('lt-check-de-a1-u01-v01-0')));
@@ -259,7 +262,7 @@ void main() {
     // card first; the task comes after it — jump by finishing nothing: the
     // task step is reachable only through the card, so test the task widget
     // through the lesson flow with a passed card
-    _voice.heard = 'die Sprache';
+    _heard = 'die Sprache';
     await _show(t, find.byKey(const ValueKey('lt-check-de-a1-u01-n06-2')));
     await t.tap(find.byKey(const ValueKey('lt-check-de-a1-u01-n06-2')));
     await t.pumpAndSettle();
