@@ -29,6 +29,7 @@ import 'dest_alarm_screen.dart';
 import 'train_chat_screen.dart';
 import 'train_line_view.dart'; // sjtrain
 import 'train_paste_screen.dart'; // train-app
+import 'train_points_screen.dart'; // mock-01
 import 'train_seat_card.dart'; // sjtrain
 import 'train_v2_widgets.dart'; // train-app
 
@@ -75,7 +76,11 @@ bool trainSuspended(Map? tr) =>
 }
 
 class TrainTrackerScreen extends StatelessWidget {
-  const TrainTrackerScreen({super.key});
+  const TrainTrackerScreen({super.key, this.initialQuery = ''});
+
+  /// mock-21: open with a train / station already searched (e.g. a station
+  /// name from a travel leg, the review gallery).
+  final String initialQuery;
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +92,7 @@ class TrainTrackerScreen extends StatelessWidget {
       // follows the central ad rules: child accounts, consent, Serve REAL)
       bottomNavigationBar: const AdBannerSlot(screen: 'train_search'),
       body: TrainSearchPanel(
+        initialQuery: initialQuery,
         leading: [
           if (alarmOn)
             DsSurface(flat: true, borderColor: Theme.of(context).colorScheme.ds.border,
@@ -116,6 +122,23 @@ class TrainTrackerScreen extends StatelessWidget {
             onPressed: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => const TrainPasteScreen())),
           ),
+          // mock-01 (owner mockup 01_train_points): my rider points
+          const SizedBox(height: Gap.sm),
+          DsSurface(
+            flat: true,
+            borderColor: Theme.of(context).colorScheme.ds.border,
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              key: const ValueKey('mtp_open'),
+              minVerticalPadding: Gap.md,
+              leading: const Icon(Icons.stars_rounded, color: Brand.warning),
+              title: Text(t.mtpTitle),
+              subtitle: Text(t.mtpOpenSub),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => const TrainPointsScreen())),
+            ),
+          ),
           const SizedBox(height: Gap.md),
           Text(t.tr2DataNoteOfficial, style: AType.bodySmall), // train-e2e: was 'Wikipedia'
         ],
@@ -140,8 +163,13 @@ class TrainTrackerScreen extends StatelessWidget {
 class TrainSearchPanel extends StatefulWidget {
   final List<Widget> leading, trailing;
   final void Function(Map<String, dynamic> train, String date) onPick;
+  final String initialQuery;
   const TrainSearchPanel(
-      {super.key, required this.onPick, this.leading = const [], this.trailing = const []});
+      {super.key,
+      required this.onPick,
+      this.leading = const [],
+      this.trailing = const [],
+      this.initialQuery = ''});
 
   @override
   State<TrainSearchPanel> createState() => _TrainSearchPanelState();
@@ -159,6 +187,7 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
   @override
   void initState() {
     super.initState();
+    _q.text = widget.initialQuery;
     unawaited(_load());
   }
 
@@ -294,8 +323,20 @@ class _TrainSearchPanelState extends State<TrainSearchPanel> {
             Text(d('${tr['no']} · ${trainNameOf(tr, bn)}'), style: AType.titleMedium),
             const SizedBox(height: Gap.xxs),
             Text(route, style: AType.bodyMedium),
-            // train-real: searched a station -> when THIS train leaves it
-            Text(d(trainRowTimes(t, tr, bn)), key: ValueKey('tr2_times_${tr['no']}'), style: AType.bodySmall),
+            // mock-21 (owner mockup 21_train_station_time): the train's own
+            // times in grey, and — a station was searched — a separate bold
+            // "At Bogura: 15:41" line (before: one grey "at Bogura · Leaves
+            // 15:41" line, train-real)
+            Text(d(t.trDepArr('${tr['dep']}', '${tr['arr']}')),
+                key: ValueKey('tr2_times_${tr['no']}'),
+                style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
+            if (trainAtStationLine(t, tr, bn) case final at?)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xxs),
+                child: Text(d(at),
+                    key: ValueKey('tr2_at_${tr['no']}'),
+                    style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
+              ),
             // train-real: the weekly off day on the chosen date (existing text)
             if (!trainSuspended(tr) && trainOffOn(tr, _date))
               Padding(
@@ -759,6 +800,15 @@ class _TrainLiveScreenState extends State<TrainLiveScreen> {
           TrainFreshChip(
               fresh: trainFreshOf(v, sinceLoadS: DateTime.now().difference(_loadedAt).inSeconds)),
         ]),
+        // mock-21 (owner mockup 21_train_asof_line): when the position was
+        // last confirmed (Dhaka time) and from where — or "Estimate · ..."
+        if (trainAsOfLine(t, v, trainHm) case final asof?)
+          Padding(
+            padding: const EdgeInsets.only(top: Gap.xs),
+            child: Text(_d(asof),
+                key: const ValueKey('mao_line'),
+                style: AType.bodyMedium.copyWith(color: cs.ds.muted)),
+          ),
         const SizedBox(height: Gap.sm),
         Semantics(
           container: true,

@@ -116,3 +116,12 @@ extension TrainV2Api on ApiClient {
   Future<Map<String, dynamic>> trainOfflinePack(String? have) => getJson(
       '/train/offline/pack${have == null ? '' : '?have=${Uri.encodeQueryComponent(have)}'}');
 }
+
+/// mock-01 (owner mockup 01_train_points): "My rider points".
+extension TrainPointsApi on ApiClient {
+  /// -> {points, month, rate: {points, credits}, can_redeem, history: [..]}
+  Future<Map<String, dynamic>> trainPointsMine() => getJson('/train/points/mine');
+
+  /// Whole blocks -> AI credits. -> {spent, credits, points}
+  Future<Map<String, dynamic>> trainPointsRedeem() => postJson('/train/points/redeem');
+}

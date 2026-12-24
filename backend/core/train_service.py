@@ -226,7 +226,18 @@ def stop_share(share, status="ended", now=None):
         share.status = status
         share.stopped_at = now or timezone.now()
         share.save(update_fields=["status", "stopped_at"])
+        _share_points(share, now)
     return share
+
+
+def _share_points(share, now=None):
+    """mock-01: points for the VERIFIED minutes of a share that just ended
+    (core/train_points.py). Best-effort: points never break the ride."""
+    try:
+        from . import train_points as TP
+        TP.award_share(share, now)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _parse_at(v, now):
@@ -301,6 +312,8 @@ def add_fixes(share, points, now=None):
             share.status, share.stopped_at = "arrived", now
             fields += ["status", "stopped_at"]
     share.save(update_fields=fields)
+    if share.status == "arrived":
+        _share_points(share, now)
     return {"accepted": acc, "rejected": rej, "reasons": reasons, "status": share.status}
 
 
@@ -673,6 +686,9 @@ def purge(now, stats):
     n += TrainChatMember.objects.filter(ends_at__lte=now).delete()[0]
     TrainShare.objects.filter(status="active", ends_at__lte=now).update(
         status="ended", stopped_at=now)
+    # mock-01: a share that ran out by time still earns its verified minutes
+    for sh in TrainShare.objects.filter(ends_at__lte=now)[:500]:
+        _share_points(sh, now)
     n += TrainShare.objects.filter(ends_at__lte=now).delete()[0]
     n += TrainChatReport.objects.filter(
         created_at__lte=now - timedelta(days=REPORT_KEEP_DAYS)).delete()[0]

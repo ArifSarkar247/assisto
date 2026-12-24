@@ -9590,6 +9590,13 @@ class TrainPointLedger(models.Model):
     points = models.IntegerField()
     reason = models.CharField(max_length=24, default="checkin_match")
     created_at = models.DateTimeField(auto_now_add=True)
+    # mock-01 (owner mockup 01_train_points): the rider's OWN "how you earned
+    # them" line — {no, name_bn, name_en, st_bn, st_en, min, why}. Only the
+    # owner of the row ever sees it; wiped to {} after DETAIL_KEEP_DAYS
+    # (train_points.purge_details), so no lasting train/station trail.
+    detail = models.JSONField(default=dict, blank=True)
+    # idempotency of one award / redeem (e.g. "share:41") — never a location
+    ref = models.CharField(max_length=40, blank=True, default="")
 
     class Meta:
         indexes = [models.Index(fields=["user", "created_at"], name="core_trainpts_user_idx")]
@@ -10004,3 +10011,87 @@ class ShareVipPurchase(models.Model):
         constraints = [models.UniqueConstraint(fields=["user", "idem"],
                                                name="share_vip_purchase_uniq")]
 # ---- /share ----
+
+
+# ---- mock-01 travel shared (owner mockup 01_travel_shared, row 41) ----
+# A trip plan several people edit together. Members are real users from the
+# creator's My Circle. Every change is one SharedTripChange row (who, what,
+# before / after) so anyone can see who changed what and undo it. Money is
+# INTEGER POISHA. Logic + API: core/travel_shared.py.
+class SharedTrip(models.Model):
+    creator = models.ForeignKey(User, on_delete=models.CASCADE, related_name="shared_trips_created")
+    title = models.CharField(max_length=80)
+    start = models.DateField(null=True, blank=True)
+    end = models.DateField(null=True, blank=True)
+    source_trip_id = models.IntegerField(null=True, blank=True)   # creator's own travel/trips row
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at", "-id"]
+
+
+class SharedTripMember(models.Model):
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="members")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="shared_trip_memberships")
+    name = models.CharField(max_length=120, blank=True, default="")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    status = models.CharField(max_length=8, default="active")     # active | left
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [models.UniqueConstraint(fields=["trip", "user"],
+                                               name="core_sharedtrip_member_once")]
+
+
+class SharedTripItem(models.Model):
+    """One plan line: day + time + what (bus / hotel / beach ...)."""
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="items")
+    day = models.DateField()
+    time = models.CharField(max_length=5, blank=True, default="")  # HH:MM (Dhaka)
+    title = models.CharField(max_length=120)
+    kind = models.CharField(max_length=10, default="other")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    deleted = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["day", "time", "id"]
+
+
+class SharedTripCost(models.Model):
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="costs")
+    label = models.CharField(max_length=80)
+    amount = models.BigIntegerField()                               # poisha
+    paid_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    deleted = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+
+class SharedTripChange(models.Model):
+    """Append-only: who changed what. target = item | cost | member;
+    action = add | edit | delete | undo. `seen_by` = user ids that tapped OK."""
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="changes")
+    actor = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    target = models.CharField(max_length=8)
+    target_id = models.IntegerField(null=True, blank=True)
+    action = models.CharField(max_length=8)
+    before = models.JSONField(default=dict, blank=True)
+    after = models.JSONField(default=dict, blank=True)
+    undo_of = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    undone = models.BooleanField(default=False)
+    seen_by = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-id"]
+        indexes = [models.Index(fields=["trip", "id"], name="core_sharedtrip_chg_idx")]
+# ---- /mock-01 travel shared ----

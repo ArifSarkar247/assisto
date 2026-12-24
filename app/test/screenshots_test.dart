@@ -42,7 +42,7 @@ import 'fake_account_security.dart'; // recovery
 import 'package:assisto/screens/account_security_screen.dart'; // recovery
 import 'package:assisto/screens/account_recovery_screens.dart'; // recovery
 import 'package:assisto/screens/lost_phone_check_screen.dart'; // gap-recovery
-import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson; // sjalarm, train-app
+import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson, trainLiveAsOfCase; // sjalarm, train-app, mock-21
 import 'p2_shots.dart'; // p2-money
 import 'p5_shots.dart'; // p5-growth
 import 'invite_shots.dart'; // invite-join
@@ -90,6 +90,8 @@ import 'package:assisto/screens/train/train_chat_screen.dart'; // train
 import 'package:assisto/screens/train/train_tracker_screen.dart'; // train
 import 'package:assisto/screens/train/train_line_view.dart'; // train-app
 import 'package:assisto/screens/train/train_paste_screen.dart'; // train-app
+import 'package:assisto/screens/train/train_points_screen.dart'; // mock-01
+import 'package:assisto/screens/life/travel_shared_screen.dart'; // mock-01
 import 'package:assisto/screens/train/train_v2_widgets.dart'; // train-app
 import 'package:assisto/train/train_offline.dart'; // train-app
 import 'package:assisto/train/train_fgs.dart'; // train-app
@@ -1063,6 +1065,16 @@ Map<String, GallerySpec> gallerySpecs() {
         initialText: l == 'bn' ? 'ট্রেন ৭০১ সুবর্ণ এক্সপ্রেস কুমিল্লা ছেড়েছে ১০:২৫, ১৮ মিনিট দেরি' : 'TR 701 SUBARNA EXPRESS departed from CUMILLA at 10:25 AM. Late: 0:18')), mode: FakeMode.data, full: true),
     'tr2_share_in': (build: (l) => _tr2(TrainPasteScreen(initialText: l == 'bn' ? 'সুবর্ণ (৭০১) এইমাত্র ভৈরব বাজার পৌঁছাল, প্রায় ১৫ মিনিট দেরি' : 'Subarna (701) just reached Bhairab Bazar, about 15 min late'), offline: true), mode: FakeMode.data, full: true),
     'tr2_list_offline': (build: (_) => const TrainTrackerScreen(), mode: FakeMode.data, full: true),
+    // mock-01-21 (owner mockups 01 + 21, row 41): rider points, the shared
+    // trip plan, the "as of / from where" line (live GPS / a 12-min-old
+    // 16318 reply / predicted), the bold time AT a searched station
+    'mtp_points': (build: (_) => const TrainPointsScreen(), mode: FakeMode.data, full: true),
+    'mtp_points_empty': (build: (_) => const TrainPointsScreen(), mode: FakeMode.empty, full: true),
+    'mts_trip': (build: (_) => const SharedTripScreen(tripId: 5), mode: FakeMode.data, full: true),
+    'mao_live': (build: (_) => _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03')), mode: FakeMode.data, full: true),
+    'mao_text': (build: (_) => _AsOfCase('text', child: _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03'))), mode: FakeMode.data, full: true),
+    'mao_predicted': (build: (_) => _AsOfCase('predicted', child: _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03'))), mode: FakeMode.data, full: true),
+    'mst_station_time': (build: (l) => TrainTrackerScreen(initialQuery: l == 'bn' ? 'বগুড়া' : 'Bogura'), mode: FakeMode.data, full: true),
     // sjlive (owner 3 Nov): Safe Journey three cards (Live Location default),
     // card 1's four buttons, Who is where now, real life; the four screens
     'sjl_hub': (build: (_) => const _SjFlags(child: SafeJourneyHubScreen(oem: _ShotOem())), mode: FakeMode.data, full: true),
@@ -2092,6 +2104,33 @@ Widget _tr2(Widget child,
   }
   TrainShareController.I = c;
   return _SjFlags(child: _Tr2Host(sheet: sheet, child: child));
+}
+
+/// mock-21 gallery: the fake /live answer for one as-of case while the shot
+/// is on screen (set before the child loads, cleared when it goes).
+class _AsOfCase extends StatefulWidget {
+  const _AsOfCase(this.which, {required this.child});
+  final String which;
+  final Widget child;
+  @override
+  State<_AsOfCase> createState() => _AsOfCaseState();
+}
+
+class _AsOfCaseState extends State<_AsOfCase> {
+  @override
+  void initState() {
+    super.initState();
+    trainLiveAsOfCase = widget.which;
+  }
+
+  @override
+  void dispose() {
+    trainLiveAsOfCase = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _Tr2Host extends StatefulWidget {

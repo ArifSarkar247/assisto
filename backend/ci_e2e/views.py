@@ -359,7 +359,8 @@ class TrainSimView(APIView):
 
     def post(self, request):
         from . import train_sim as TSIM
-        d = request.data or {}
+        d = dict(request.data or {})
+        d["_user_id"] = request.user.pk          # mock-01: ops for the caller
         op = str(d.get("op") or "")
         fn = TSIM.OPS.get(op)
         if fn is None:
