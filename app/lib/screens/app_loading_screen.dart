@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/startup_guard.dart';
+import '../theme.dart' show Brand;
 
 /// design-1-6-55 (row 55): what the app shows while the saved sign-in is read
 /// (main.dart `_Root`, `app.loading`). It continues the native splash (the
@@ -23,13 +24,8 @@ class AppLoadingScreen extends StatefulWidget {
   /// null = ask [StartupGuard] (the app); true/false = fixed (gallery/tests).
   final bool? safeMode;
 
-  /// The native splash's blue → green (assets/branding/splash_bg.png), one
-  /// step deeper so the white name passes WCAG AA (≥ 4:1 behind it).
-  static const gradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF0466D6), Color(0xFF0889B0), Color(0xFF0C9E68)],
-  );
+  /// The native splash's blue -> green ([Brand.splash]).
+  static const gradient = Brand.splash;
 
   @override
   State<AppLoadingScreen> createState() => _AppLoadingScreenState();
@@ -56,7 +52,7 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         key: const ValueKey('app_loading'),
-        backgroundColor: const Color(0xFF0889B0),
+        backgroundColor: Brand.splashMid,
         body: DecoratedBox(
           decoration: const BoxDecoration(gradient: AppLoadingScreen.gradient),
           child: SizedBox.expand(
@@ -94,7 +90,7 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
                         child: LinearProgressIndicator(
                           minHeight: 4,
                           color: Colors.white,
-                          backgroundColor: Color(0x40FFFFFF),
+                          backgroundColor: Brand.splashTrack,
                         ),
                       ),
                     ),
@@ -112,9 +108,7 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
                             vertical: 12,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(
-                              0x8C03122E,
-                            ), // navy @ 55 %: white text ≥ 4.5:1
+                            color: Brand.splashScrim,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Row(

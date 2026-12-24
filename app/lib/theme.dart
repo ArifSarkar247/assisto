@@ -96,6 +96,18 @@ class Brand {
     colors: [cyan, blue, green],
   );
 
+  // design-1-6-55: the start-up screen (AppLoadingScreen) continues the
+  // native splash (assets/branding/splash_bg.png, blue -> green), one step
+  // deeper so the white name passes WCAG AA (>= 4:1 behind it).
+  static const splashMid = Color(0xFF0889B0);
+  static const splash = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0466D6), splashMid, Color(0xFF0C9E68)],
+  );
+  static const splashTrack = Color(0x40FFFFFF); // white @ 25 %: the bar's track
+  static const splashScrim = Color(0x8C03122E); // navy @ 55 %: white text >= 4.5:1
+
   // Dark hero backdrop gradient (splash / login behind the logo): the logo's
   // navy field.
   static const heroDark = LinearGradient(

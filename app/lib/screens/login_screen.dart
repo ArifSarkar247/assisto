@@ -357,7 +357,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               }),
                       child: Text(_register ? t.haveAccount : t.noAccount,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                          style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ],

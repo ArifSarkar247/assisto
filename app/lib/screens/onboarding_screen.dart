@@ -349,7 +349,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: Gap.sm),
         Text(t.onbWelcomeSub,
             textAlign: TextAlign.center,
-            style: TextStyle(color: scheme.ds.muted, height: 1.5)),
+            style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.5)),
         const SizedBox(height: Gap.xl),
         Text(t.onbLangStepTitle,
             style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700)),
