@@ -44,11 +44,20 @@ T0 = datetime(2026, 12, 24, 4, 30, 0, tzinfo=dt_tz.utc)   # 10:30 in Dhaka
 FARMGATE = (23.7577, 90.3897)
 MOTIJHEEL = (23.7330, 90.4177)
 
-# SQL per call on the UNCHANGED code (characterization run, branch
-# ci/speed-53-61-base = origin/main + this test only). Filled from its log.
-QUERIES_BEFORE = {}
-# ceilings (a ceiling is never raised — a speed fix only ever lowers it)
-QUERIES = {}
+# SQL per call on the UNCHANGED code (characterization run: checks 51562459238,
+# branch ci/speed-53-61-base = origin/main df3a6ccc8 + perf flows + this test)
+QUERIES_BEFORE = {
+    "row53_nearby": {"area_bad": 0, "area_edge": 5, "area_full": 5, "area_full_en": 5, "area_none": 3, "area_stale": 5, "area_unchanged": 4, "area_warmup": 5, "sponsored_food": 1},
+    "row61_city": {"consent": 5, "metro": 1, "metro_en": 1, "package": 2, "package_unchanged": 1, "plan": 3, "plan_again": 2, "plan_back": 2, "plan_en": 2, "plan_night": 2, "plan_no_data": 0, "reports": 1, "stations": 1, "trips_mine": 1, "where": 1, "where_en": 1, "where_out": 0},
+}
+# ceilings after speed-53-61 (a ceiling is never raised — a speed fix only
+# ever lowers it): Nearby = the owner's switches in one read + no separate
+# DISTINCT on a first download; City = opening City Service no longer
+# INSERTs a consent row just to say "off"
+QUERIES = {
+    "row53_nearby": {"area_bad": 0, "area_edge": 3, "area_full": 3, "area_full_en": 3, "area_none": 2, "area_stale": 4, "area_unchanged": 3, "area_warmup": 3, "sponsored_food": 1},
+    "row61_city": {"consent": 2, "metro": 1, "metro_en": 1, "package": 2, "package_unchanged": 1, "plan": 3, "plan_again": 2, "plan_back": 2, "plan_en": 2, "plan_night": 2, "plan_no_data": 0, "reports": 1, "stations": 1, "trips_mine": 1, "where": 1, "where_en": 1, "where_out": 0},
+}
 
 
 class _Clock:

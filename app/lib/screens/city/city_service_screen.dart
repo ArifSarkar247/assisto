@@ -138,8 +138,11 @@ class _CityServiceScreenState extends State<CityServiceScreen> {
     if (!mounted) return;
     setState(() => _locating = false);
     unawaited(_loadConsent());
-    await _loadWhere();
+    // speed-53-61: the route + fare do not need "which city" or the offline
+    // package — the plan is asked at once, next to them (before, it waited
+    // for both: 2 extra round trips, a whole package download on a first open)
     if (_to != null) unawaited(_planNow());
+    await _loadWhere();
   }
 
   CityLatLon? get _origin => _from != null ? (lat: _from!.lat, lon: _from!.lng) : _here;
@@ -171,10 +174,20 @@ class _CityServiceScreenState extends State<CityServiceScreen> {
   }
 
   Future<void> _loadConsent() async {
+    num? verified;
     try {
-      final on = (await _api.cityTripConsent())['on'] == true;
-      if (mounted) setState(() => _learnOn = on);
+      final r = await _api.cityTripConsent();
+      // citycov: the consent answer carries "You verified N stops" too
+      verified = r['stops_verified'] as num?;
+      final on = r['on'] == true;
+      if (mounted) {
+        setState(() {
+          _learnOn = on;
+          if (verified != null) _verifiedStops = verified.toInt();
+        });
+      }
     } catch (_) {} // best-effort: the switch stays hidden offline
+    if (verified != null) return; // speed-53-61: no second request for the same number
     try {
       final n = ((await _api.cityTripMine())['stops_verified'] as num?)?.toInt() ?? 0;
       if (mounted) setState(() => _verifiedStops = n);
