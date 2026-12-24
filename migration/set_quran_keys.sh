@@ -31,7 +31,9 @@ echo
 trim() { local v="$1"; v="${v#"${v%%[![:space:]]*}"}"; v="${v%"${v##*[![:space:]]}"}"; printf '%s' "$v"; }
 
 read -r -p "Client ID: " CID; CID="$(trim "$CID")"
-read -r -s -p "Client Secret (hidden): " CSEC; echo; CSEC="$(trim "$CSEC")"
+read -r -s -p "Client Secret (hidden): " CSEC
+echo                         # new line after the hidden input (prints nothing secret)
+CSEC="$(trim "$CSEC")"
 read -r -p "Environment [prelive/production] (Enter = keep saved, or prelive if none): " QENV
 QENV="$(trim "$QENV" | tr '[:upper:]' '[:lower:]')"
 case "$QENV" in ""|prelive|production) ;; *) echo "Environment must be prelive or production — nothing saved."; unset CSEC; exit 1 ;; esac
