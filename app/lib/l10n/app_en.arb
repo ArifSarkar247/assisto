@@ -56227,5 +56227,75 @@
         "type": "String"
       }
     }
+  },
+  "gcvClipsKeep2": "Alert clips are kept {hours} hours, or {days} days with Premium AI. Watching never deletes them — only the owner can delete one early. Tap a clip and \"Save to phone\" to keep your own copy.",
+  "@gcvClipsKeep2": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilOwner": "Kept on our server until {time}. Watching does not delete it. Save it to your phone, or delete it now.",
+  "@cgClipKeptUntilOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilViewer": "Kept until {time}. Only the owner can delete it early.",
+  "@cgClipKeptUntilViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptOwner": "Kept on our server until its keep time ends. Watching does not delete it.",
+  "@cgClipKeptOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipKeptViewer": "Kept until its keep time ends. Only the owner can delete it early.",
+  "@cgClipKeptViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavePhone": "Save to phone",
+  "@cgClipSavePhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavedPhone": "Saved to your phone's gallery (Pictures/Assisto).",
+  "@cgClipSavedPhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSaveFailed": "Could not save the clip. Please try again.",
+  "@cgClipSaveFailed": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteServer": "Delete from server",
+  "@cgClipDeleteServer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteAsk": "Delete this clip from our server now? The photo stays. If you may need it as evidence, save it to your phone first.",
+  "@cgClipDeleteAsk": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteKeep": "Keep it",
+  "@cgClipDeleteKeep": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteYes": "Delete",
+  "@cgClipDeleteYes": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipOwnerDeleted": "The owner deleted this clip from the server. The photo stays.",
+  "@cgClipOwnerDeleted": {
+    "description": "cctv-a: alert card, clip deleted early by the owner"
   }
 }
