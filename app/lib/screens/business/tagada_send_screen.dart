@@ -192,9 +192,9 @@ class _TagadaSendScreenState extends State<TagadaSendScreen> {
 
   /// No internet: the same one-per-customer messages from the saved khata
   /// (the parties the list handed us). Assisto SMS needs the server → off.
-  /// bangla-08: the wallet's name in the active language (বিকাশ / নগদ /
-  /// রকেট in Bangla) for the chip and the offline message; the server still
-  /// gets the plain method id ('bKash', 'Nagad', 'Rocket').
+  /// bangla-08: the wallet's name in the active language (the Bangla names
+  /// in Bangla) for the chip and the offline message; the server still gets
+  /// the plain method id ('bKash', 'Nagad', 'Rocket').
   static String _methodLabel(AppLocalizations t, String m) => switch (m) {
         'bKash' => t.mtrBkash,
         'Nagad' => t.mtrNagad,
