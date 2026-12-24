@@ -473,6 +473,8 @@ void registerAdminFeedProofFlows() {
         final (st, body, loc) = await f.net(() => w.go('GET', '$h?lang=bn'));
         sw.stop();
         if (sw.elapsedMilliseconds > 3000) slow.add('$h ${sw.elapsedMilliseconds} ms');
+        // speed-slow3 (row 51): the page that took 4.4 s, always on record
+        if (h == '/owner/train-schedule') f.note('$h opened in ${sw.elapsedMilliseconds} ms');
         if (st != 200) {
           bad.add('$h -> HTTP $st $loc');
           continue;

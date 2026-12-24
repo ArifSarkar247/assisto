@@ -500,6 +500,7 @@ class GroupCallController extends ChangeNotifier {
       return;
     }
     if (_disposed || isEnded) return;
+    log.add('media-open'); // speed-slow3: setup timeline
     cameraOn = video && !media.cameraUnavailable;
     speakerOn = video;
     _netSub = networkEvents?.listen(_onNetwork, onError: (_) {});
@@ -509,6 +510,7 @@ class GroupCallController extends ChangeNotifier {
       if (snap == null || adoptCallId != null || answerCallId != null) {
         startTicket = _ticket();
         snap = await signaling.join(roomId, callId: answerCallId);
+        log.add('joined'); // speed-slow3: setup timeline
       }
     } catch (e) {
       callLog('group_call#3', e);
@@ -727,6 +729,7 @@ class GroupCallController extends ChangeNotifier {
     try {
       await media.addPeer(id, _ice, video: isVideo);
       leg.peerReady = true;
+      log.add('peer $id'); // speed-slow3: setup timeline
     } catch (e) {
       callLog('group_call#6', e);
       return;
@@ -897,6 +900,7 @@ class GroupCallController extends ChangeNotifier {
         if (leg.offerer) return; // roles come from the server: never glare
         if (g != 0 && g < leg.gen) return; // an older offer
         leg.offerWait?.cancel();
+        log.add('offer-in ${leg.callId} g=$g'); // speed-slow3: setup timeline
         if (leg.remoteSet) await _rebuildPeer(leg);
         leg.gen = g;
         try {
@@ -912,6 +916,7 @@ class GroupCallController extends ChangeNotifier {
       case 'answer':
       case 'restart_answer':
         if (!leg.offerer || g != leg.gen || leg.remoteSet) return;
+        log.add('answer-in ${leg.callId} g=$g'); // speed-slow3: setup timeline
         try {
           await media.setAnswer(leg.callId, _sdp(data));
           leg.remoteSet = true;
