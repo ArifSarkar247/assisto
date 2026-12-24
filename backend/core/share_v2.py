@@ -59,6 +59,7 @@ REPLAY_WINDOW = timedelta(minutes=10)
 EVENT_ID_MAX = 80
 CARD_KIND = {"test": "notice"}        # ShareCard.kind for each envelope kind
 STATUS_TXT = {
+    "pending": ("অপেক্ষায়", "Pending"),     # fix-25dec
     "open": ("চালু", "Open"),
     "entry_hit": ("এন্ট্রি হয়েছে", "Entry hit"),
     "stopped": ("স্টপ লস ছুঁয়েছে", "Stop loss hit"),
@@ -253,12 +254,12 @@ def _chart(url):
 def card_data(row):
     """The ShareCard.data of one envelope event (facts only; texts are
     built per viewer in render())."""
-    from .share import _levels_from, _num, side_of
+    from .share import _levels_from, _num, disclaimer_in, side_of
     evt = row.payload or {}
     sig = evt.get("signal") if isinstance(evt.get("signal"), dict) else {}
     d = {"v2": True, "kind": row.kind, "event": row.event, "event_id": row.event_id,
          "tier": evt.get("tier") or row.channel.upper(),
-         "disclaimer": str(evt.get("disclaimer") or "")[:600],
+         "disclaimer": disclaimer_in(evt.get("disclaimer")),
          "text": _txt(evt.get("text")),
          "title": _txt(evt.get("title"), 200),
          "sent_at": row.sent_at.isoformat() if row.sent_at else None}
@@ -397,11 +398,14 @@ def text_of(d, lang):
 
 def signal_block(card, d):
     """The structured signal card (A4) for app builds that draw it; old
-    builds ignore unknown keys and draw title/lines/levels."""
+    builds ignore unknown keys and draw title/lines/levels. Prices: at most
+    2 decimals (fix-25dec)."""
+    from .share import px
     return {"type": "signal", "code": d.get("code"), "name": d.get("name") or None,
-            "buy_zone_low": d.get("buy_zone_low"), "buy_zone_high": d.get("buy_zone_high"),
-            "entry": d.get("entry"), "stop_loss": d.get("stop_loss"),
-            "targets": d.get("targets") or [], "score": d.get("score"),
+            "buy_zone_low": px(d.get("buy_zone_low")),
+            "buy_zone_high": px(d.get("buy_zone_high")),
+            "entry": px(d.get("entry")), "stop_loss": px(d.get("stop_loss")),
+            "targets": [px(x) for x in (d.get("targets") or [])], "score": d.get("score"),
             "reason": d.get("reason") or {"bn": "", "en": ""},
             "status": d.get("status") or "open", "chart_url": d.get("chart_url") or None,
             "sent_at": d.get("sent_at"), "updates": d.get("updates") or []}
@@ -447,7 +451,7 @@ def targets_hit(d):
 
 def render(card, out, d, lang):
     """Fill the contract §3 card for a v2 (envelope) card."""
-    from .share import _api, fmt, pct, pick
+    from .share import _api, fmt, pct, pick, px
     k = d.get("kind")
     out["state_url"] = _api("cards/%d" % card.id) if card.id else None
     code = str(d.get("code") or "").strip() or "—"
@@ -467,13 +471,16 @@ def render(card, out, d, lang):
                                  + _price_range(lo, hi), "style": "bold", "role": "zone"})
         tg = d.get("targets") or []
         hit = targets_hit(d)
+        # fix-25dec: the stop loss is drawn as a tile and the status as the
+        # badge — no stop-loss line, no status_text. Target 1 is the target
+        # tile, so its line only comes once a target is hit (with the ✓).
         for i, x in enumerate(tg[:6]):
+            if i == 0 and hit == 0:
+                continue
             n = str(i + 1)
             label = pick(lang, "টার্গেট %s: ৳" % bn_digits(n), "Target %s: ৳" % n)
             out["lines"].append({"text": label + fmt(x) + (" ✓" if i < hit else ""),
                                  "style": "good", "role": "targets"})
-        out["lines"].append({"text": pick(lang, "স্টপ লস ৳", "Stop loss ৳")
-                             + fmt(d.get("stop_loss")), "style": "bad"})
         sc = d.get("score")
         if sc is not None and 0 <= sc <= 100:
             out["score"] = sc
@@ -487,15 +494,14 @@ def render(card, out, d, lang):
         for u in (d.get("updates") or [])[-5:]:
             out["lines"].append({"text": u.get("line_" + lang) or u.get("line_en") or "",
                                  "style": "muted"})
-        out["status_text"] = st_txt or None
         lv = d.get("levels") or {}
-        out["levels"] = {"side": d.get("side") or "buy", "entry": lv.get("entry"),
-                         "stop_loss": d.get("stop_loss"), "target": lv.get("target"),
+        out["levels"] = {"side": d.get("side") or "buy", "entry": px(lv.get("entry")),
+                         "stop_loss": px(d.get("stop_loss")), "target": px(lv.get("target")),
                          "currency": "৳"}
         if lo is not None and hi is not None and lo > 0 and hi > 0:
-            out["levels"]["buy_zone_low"], out["levels"]["buy_zone_high"] = lo, hi
+            out["levels"]["buy_zone_low"], out["levels"]["buy_zone_high"] = px(lo), px(hi)
         if tg:
-            out["levels"]["targets"] = tg[:6]
+            out["levels"]["targets"] = [px(x) for x in tg[:6]]
             out["levels"]["targets_hit"] = min(hit, len(tg[:6]))
         if (d.get("chart_url") or "").startswith("https://"):
             out["actions"] = [{"id": "chart", "type": "link", "style": "secondary",
