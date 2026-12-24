@@ -466,6 +466,7 @@ class _BloodRequestDetailScreenState extends State<BloodRequestDetailScreen>
               ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 48),
                 child: OutlinedButton.icon(
+                  key: ValueKey('bp-resp-call-${d['id']}'),
                   onPressed: () => bpLaunch(context, 'tel', phone),
                   icon: const Icon(Icons.call_rounded),
                   label: Text(t.bpCall),

@@ -325,7 +325,7 @@ void registerFlagproofFlows() {
       final msg = _keyPrefix('bp-resp-msg-');
       await _scrollDownTo(f, msg, 'the donor\'s Message button');
       // the Call button appears on the accepted donor's card (number revealed after accept)
-      if (find.descendant(of: _keyPrefix('bp-resp-'), matching: find.byIcon(Icons.call_rounded)).evaluate().isEmpty) {
+      if (_keyPrefix('bp-resp-call-').evaluate().isEmpty) {
         throw TestFailure('no Call button on the accepted donor\'s card');
       }
       await f.shot('responder');
