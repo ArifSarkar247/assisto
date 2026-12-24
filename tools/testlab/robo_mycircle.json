@@ -1,7 +1,7 @@
 [
   {
     "id": 1000,
-    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed). Day-0 (run 51615027869): the menu is the home_v2 header button, content description 'Open menu' / 'মেনু খুলুন' (hv2MenuA11y), not Flutter's 'Open navigation menu'; the language tap is retried because the first one did not register. The first-run background guide is a lazy ListView: its Later button (tl_oem_later) is below the fold on Xiaomi (day 0: script ended ELEMENT_NOT_FOUND on that screen), so the script swipes up to it, taps it, then swipes back down (harmless on home if the guide was not shown).",
+    "description": "tl1 My Circle path: language -> login (test account A) -> skip onboarding -> close the one-time background guide -> My Circle -> chat with Call Proof Test B -> type + send -> voice call -> hang up. Each text field is clicked first (Flutter only offers set-text on a focused field). Resource ids are Flutter Semantics identifiers (tl_*) set in app/lib; __TL_*__ placeholders are filled by .github/workflows/testlab.yml from secrets at run time (never committed). Day-0 (run 51615027869): the menu is the home_v2 header button, content description 'Open menu' / 'মেনু খুলুন' (hv2MenuA11y), not Flutter's 'Open navigation menu'; the language tap is retried because the first one did not register. The first-run background guide is a lazy ListView: its Later button (tl_oem_later) is below the fold on Xiaomi (day 0: script ended ELEMENT_NOT_FOUND on that screen), so the script swipes up to it, taps it, then swipes back down (harmless on home if the guide was not shown). Run 51666090491: on the guide Robo saw the Later button as a Button with content description 'Later' but NO resource id (tl_oem_later not exposed there), so it is also matched by its label (oemGuideLater: 'Later' / 'পরে করব').",
     "crawlStage": "crawl",
     "priority": 1,
     "maxNumberOfRuns": 1,
@@ -190,6 +190,25 @@
         "elementDescriptors": [
           {
             "resourceId": "tl_oem_later"
+          }
+        ]
+      },
+      {
+        "eventType": "WAIT_FOR_ELEMENT",
+        "delayTime": 4000,
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে করব)$"
+          }
+        ]
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "optional": true,
+        "elementDescriptors": [
+          {
+            "contentDescriptionRegex": "^(Later|পরে করব)$"
           }
         ]
       },

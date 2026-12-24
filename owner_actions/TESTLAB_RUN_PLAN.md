@@ -202,3 +202,11 @@ Run **51615027869** (testlab.yml smoke, live APK, default bucket) was red, 0/2. 
 | MediumPhone.arm, API 26 (virtual) | — (never started) | `bash -e` + gcloud exit 10 ended the step (G11) | `\|\| rc=$?` |
 
 **Planned re-run (needs the lead's OK first):** not before **25 Dec ~15:35 UTC** (24 h after the day-0 smoke started). The rolling window then still holds the 24 Dec nightly (3P), so 3 + 2 = 5, which is allowed. On Google's Pacific day, the 25 Dec smoke (07:35 PT) and the 25 Dec nightly (~13:00 PT) also make 2 + 3 = 5. **ONE** smoke on branch `ci/testlab-gaps`: `gh workflow run testlab.yml -R ArifSarkar247/assisto --ref ci/testlab-gaps -f apk_source=latest-published -f device_set=smoke -f robo_timeout=300s -f plan=spark` (2P + 1V). Do a `-f dry_run=true` first: it shows the picked devices and the guard's decision. The quota guard refuses it automatically if the window would pass 5.
+
+### Re-run 1 (24 Dec 21:14 UTC, lead approved): run 51666090491, still red 0/3, 2P + 1V
+
+Devices: Galaxy A35 `a35x` (API 34) FAIL, Xiaomi 14 `houji` (API 35) FAIL, MediumPhone.arm (API 26, virtual) FAIL. All say "Test failed to run" with no crash. Console: https://console.firebase.google.com/project/assisto-247/testlab/histories/bh.8021012634d2499d/matrices/4661282954347609414
+- What the fixes changed (from the Robo action log, inspect 51670522459): the exit-10 fix works (the virtual matrix ran). The English retry works ("Continue", "Log in", "Skip" are English now). Login and onboarding are OK on both phones. The a16x setup-wizard problem is gone (`a35x` launched).
+- Still failing: on the background guide the 4 swipes ran, but `WAIT_FOR_ELEMENT tl_oem_later` did not find it. The crawler later tapped the same button, which Robo saw as `Button`, `contentDescription "Later"`, **no resourceName**. So `tl_oem_later` is not exposed as a resource id on that screen (unlike `tl_onb_skip` and `tl_login_*`). The script then stayed on the guide and ended `ELEMENT_NOT_FOUND` at the menu wait.
+- Fix (`robo_mycircle.json`): after the id attempt, wait for and tap `contentDescriptionRegex ^(Later|পরে করব)$`. App-side follow-up (not done here): find out why `RoboId` on the guide buttons loses its identifier.
+- Next: ONE smoke at or after **25 Dec 21:00 UTC**, with the lead's OK. The guard window then holds the 24 Dec nightly (3P), so 3 + 2 = 5.
