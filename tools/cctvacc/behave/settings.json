@@ -1,5 +1,14 @@
 {
- "_doc": "cctv-b: the AFTER settings the bench replays next to 'before' (main). Tuned on the development half only; evaluate.py reports both halves.",
- "fight": {"after": {}},
+ "_doc": "cctv-b: the AFTER settings the bench replays next to 'before' (main). Tuned on the development half only; evaluate.py reports both halves. cfg = DetectionConfig fields, mod = module constants patched for the replay.",
+ "intrusion": {
+  "foot": {"cfg": {"zone_point": "foot"}},
+  "c2": {"cfg": {"confirm_frames": 2}},
+  "foot_c2": {"cfg": {"zone_point": "foot", "confirm_frames": 2}}
+ },
+ "crowd": {
+  "score25": {"mod": {"shopbox.detect_rules.CROWD_SCORE": 0.25}},
+  "score40": {"mod": {"shopbox.detect_rules.CROWD_SCORE": 0.40}}
+ },
+ "fight": {"after": {}, "after6": {"fps": 6}},
  "pocket": {"after": {}}
 }

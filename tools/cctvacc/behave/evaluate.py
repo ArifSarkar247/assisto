@@ -156,6 +156,29 @@ def replay_analyzer(doc, zones: list, setting: dict) -> List[Tuple[float, str, d
     from shopbox.cooldown import Cooldown
     from shopbox.motion import MotionResult
 
+    import importlib
+
+    patched = []
+    for dotted, val in (setting.get("mod") or {}).items():
+        mod, attr = dotted.rsplit(".", 1)
+        m = importlib.import_module(mod)
+        patched.append((m, attr, getattr(m, attr)))
+        setattr(m, attr, val)
+    try:
+        return _replay(doc, zones, setting)
+    finally:
+        for m, attr, old in reversed(patched):
+            setattr(m, attr, old)
+
+
+def _replay(doc, zones: list, setting: dict):
+    import numpy as np
+    from shopbox import analyzer as A
+    from shopbox.analyzer import CameraAnalyzer
+    from shopbox.config import AppConfig, CameraConfig, DetectionConfig
+    from shopbox.cooldown import Cooldown
+    from shopbox.motion import MotionResult
+
     cam = CameraConfig.from_dict({"id": "c", "name": "bench", "rtsp_url": "", "guard": True,
                                   "zones_v2": {"v": 2, "zones": zones}})
     app = AppConfig(cameras=[cam])

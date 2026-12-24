@@ -56,6 +56,10 @@ from .night import NIGHT_SPREAD_MAX, NightConfirm, frame_stats, model_input
 from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
                    normalize_polygon, point_in_polygon, segments_cross, zone_mask)
 
+# cctv-b: which point of a person box must be inside a restricted zone
+# ("centroid" = box centre, as before; "foot" = bottom-centre). Measured on
+# MEVA CCTV by tools/cctvacc/behave (CI) - see cctv_thresholds.json.
+ZONE_POINT = "centroid"
 TRACK_MAX_JUMP = 0.25        # normalised distance a centroid may move per frame
 GATE_PATCH_EVERY_S = 5.0     # cctvdet: "gate left open" is minutes, not frames
 SMALL_W = 160                # cctvdet: the grey picture the zone / tamper checks use
@@ -584,9 +588,15 @@ class CameraAnalyzer:
         else:
             pts = [box_centroid(b) for b in (m.boxes if m.motion else [])]
         out: List[Trigger] = []
+        # cctv-b: a restricted zone is drawn on the FLOOR; "foot" tests where
+        # the person stands (bottom-centre of the box), "centroid" the old
+        # box centre (see ZONE_POINT)
+        zpts = pts
+        if self.has_model and getattr(self.cfg, "zone_point", ZONE_POINT) == "foot":
+            zpts = [((d.x1 + d.x2) / 2.0, d.y2) for d in (dets or [])]
 
         for zid, poly in self.restricted:
-            inside = any(point_in_polygon(x, y, poly) for x, y in pts)
+            inside = any(point_in_polygon(x, y, poly) for x, y in zpts)
             hits = self._restricted_hits.get(zid, 0) + 1 if inside else 0
             self._restricted_hits[zid] = hits
             if inside and hits >= confirm and not out:
