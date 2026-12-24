@@ -1082,7 +1082,10 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
           if (_refused[d] != null && !saved && !skipped)
             Text(t.rnSyncRefused(_refused[d]!),
                 key: ValueKey('cmn_draft_refused_$i'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.error)),
           if (d.kind == CallNoteKind.due && !d.complete && !saved && !skipped)
             Text(t.clnDueNeedsPerson, style: Theme.of(context).textTheme.bodySmall),
         ]),
