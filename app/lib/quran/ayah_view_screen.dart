@@ -9,6 +9,7 @@
 // LANGUAGE RULE: Bangla AND English are both shown in either app language —
 // the owner's only exception to strict language separation.
 // HARD RULES: no AI; no ads; texts never altered; QF kept <= 6 days.
+import 'qv_source_line.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -448,7 +449,7 @@ class _AyahViewScreenState extends State<AyahViewScreen>
     return _Block(
       key: key,
       title: title,
-      source: t.qvSourceQe(pub, ver),
+      source: qvSourceLine(t, pub, ver),
       child: Text('${it['text'] ?? ''}',
           key: Key('qv-meaning-$lang-text'),
           textDirection: TextDirection.ltr,

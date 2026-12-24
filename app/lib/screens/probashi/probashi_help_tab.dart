@@ -61,6 +61,20 @@ double? p3gParse(String s) {
 
 String _fmt(double v, {int digits = 2}) => v.toStringAsFixed(digits);
 
+/// design-1-batch-b (owner 40): what is dialled or copied is always ASCII
+/// digits (and a leading +), whatever digits the screen shows.
+String p3gAsciiDial(String s) {
+  final b = StringBuffer();
+  for (final c in s.codeUnits) {
+    if (c >= 0x09E6 && c <= 0x09EF) {
+      b.writeCharCode(0x30 + c - 0x09E6);
+    } else if ((c >= 0x30 && c <= 0x39) || (c == 0x2B && b.isEmpty)) {
+      b.writeCharCode(c);
+    }
+  }
+  return b.toString();
+}
+
 class ProbashiHelpTab extends StatefulWidget {
   const ProbashiHelpTab({super.key});
   @override
@@ -151,6 +165,92 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
     });
   }
 
+  /// design-1-batch-b (owner 40): one helpline — name, note, the number in
+  /// the app's digits, its official source + the date it was last confirmed
+  /// there, Call and Copy. Dial and copy always use ASCII digits. When the
+  /// last monthly check found the number missing from its source page
+  /// (call_ok false) the Call button is not shown; the source link is.
+  Widget _helplineCard(AppLocalizations tr, Map<String, dynamic> h, TextStyle muted) {
+    final scheme = Theme.of(context).colorScheme;
+    final dial = p3gAsciiDial('${h['dial'] ?? ''}');
+    final src = '${h['source'] ?? ''}';
+    final host = Uri.tryParse(src)?.host ?? '';
+    final checked = '${h['checked'] ?? ''}';
+    final callOk = h['call_ok'] != false && dial.isNotEmpty;
+    return Card(
+      key: ValueKey('p3g-helpline-${h['id']}'),
+      margin: const EdgeInsets.only(bottom: Gap.sm),
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.md),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${h['name'] ?? ''}', style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
+          if ('${h['note'] ?? ''}'.isNotEmpty) Text('${h['note']}', style: muted),
+          const SizedBox(height: Gap.sm),
+          // the number and its Call button on one line (wraps at large text)
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: Gap.md,
+              runSpacing: Gap.sm,
+              children: [
+                Text(ld(context, '${h['display'] ?? ''}'),
+                    style: AType.headlineSmall.copyWith(color: scheme.primary, fontWeight: FontWeight.w800)),
+                if (callOk)
+                  FilledButton.icon(
+                    key: ValueKey('p3g-call-${h['id']}'),
+                    style: FilledButton.styleFrom(minimumSize: const Size(kMinTap * 2, kMinTap)),
+                    onPressed: () => _call(dial),
+                    icon: const Icon(Icons.call_rounded),
+                    label: Text(tr.p3gCall),
+                  ),
+              ],
+            ),
+          ),
+          if (!callOk)
+            Padding(
+              key: ValueKey('p3g-unconfirmed-${h['id']}'),
+              padding: const EdgeInsets.only(top: Gap.sm),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.info_outline_rounded, size: 18, color: AssistoTokens.of(context).onWarningContainer),
+                const SizedBox(width: Gap.xs),
+                Expanded(child: Text(tr.p3gNumberUnconfirmed, style: AType.bodyMedium)),
+              ]),
+            ),
+          const SizedBox(height: Gap.xs),
+          Wrap(spacing: Gap.sm, runSpacing: Gap.xxs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            if (src.isNotEmpty)
+              TextButton.icon(
+                key: ValueKey('p3g-source-${h['id']}'),
+                style: TextButton.styleFrom(minimumSize: const Size(kMinTap, kMinTap)),
+                onPressed: () => _open(src),
+                icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                label: Text('${tr.p3gNumberSource}: $host'),
+              ),
+            if (dial.isNotEmpty)
+              TextButton.icon(
+                key: ValueKey('p3g-copy-${h['id']}'),
+                style: TextButton.styleFrom(minimumSize: const Size(kMinTap, kMinTap)),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: dial));
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..clearSnackBars()
+                    ..showSnackBar(SnackBar(content: Text(tr.p3gNumberCopied)));
+                },
+                icon: const Icon(Icons.copy_rounded, size: 16),
+                label: Text(tr.p3gCopyNumber),
+              ),
+          ]),
+          if (checked.isNotEmpty)
+            Text(tr.p3gNumberChecked(ld(context, p3gDate(checked))),
+                key: ValueKey('p3g-checked-${h['id']}'), style: muted),
+        ]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -198,42 +298,7 @@ class _ProbashiHelpTabState extends State<ProbashiHelpTab>
         // ---- helplines ----
         _Head(icon: Icons.support_agent_rounded, text: tr.p3gHelplines),
         for (final h in (d['helplines'] as List? ?? const []).whereType<Map>())
-          Card(
-            margin: const EdgeInsets.only(bottom: Gap.sm),
-            child: Padding(
-              padding: const EdgeInsets.all(Gap.md),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${h['name'] ?? ''}',
-                    style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700)),
-                if ('${h['note'] ?? ''}'.isNotEmpty) Text('${h['note']}', style: muted),
-                const SizedBox(height: Gap.sm),
-                // design-1-batch-b: the number and its Call button on one
-                // line, Call as the main (filled) button - it was a pale
-                // half-width button under the number. Large text: wraps.
-                SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: Gap.md,
-                  runSpacing: Gap.sm,
-                  children: [
-                    Text('${h['display'] ?? ''}',
-                        style: AType.headlineSmall.copyWith(
-                            color: scheme.primary, fontWeight: FontWeight.w800)),
-                    FilledButton.icon(
-                      key: ValueKey('p3g-call-${h['id']}'),
-                      style: FilledButton.styleFrom(minimumSize: const Size(kMinTap * 2, kMinTap)),
-                      onPressed: () => _call('${h['dial'] ?? ''}'),
-                      icon: const Icon(Icons.call_rounded),
-                      label: Text(tr.p3gCall),
-                    ),
-                  ],
-                  ),
-                ),
-              ]),
-            ),
-          ),
+          _helplineCard(tr, h.cast<String, dynamic>(), muted),
         const SizedBox(height: Gap.lg),
         // ---- remittance real cost ----
         _Head(icon: Icons.currency_exchange_rounded, text: tr.p3gRemitTitle),

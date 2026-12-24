@@ -20,6 +20,8 @@ no route), which is exactly why those fees stay link-only until the owner
 confirms them from a Bangladesh network (FEATURE_CARD_SERVICE_GUIDE_BN.md).
 """
 
+import re
+
 CHECKED = "2026-11-03"
 # flagproof (17 Nov 2026): every Probashi + Student number, amount and link
 # re-checked against its official source (owner_actions/OFFICIAL_CORNERS_SOURCES_BN.md).
@@ -290,14 +292,67 @@ def _loc_links(links, lang):
     return [{"label": _loc(s["label"], lang), "url": s["url"]} for s in links]
 
 
-def probashi_public(lang):
+# ---------------------------------------------------------------- helpline check
+# design-1-batch-b (owner 40): every helpline number carries its official
+# source and the date it was last confirmed there. The monthly job
+# (manage.py helpline_check, core/helpline_checks.py) fetches each source page
+# READ-ONLY (no call is ever placed) and looks for the number. A page that
+# loads but no longer shows the number turns the Call button off in the app
+# (call_ok False; the source link stays). A page that cannot be reached keeps
+# the last result — a network failure never hides a working number.
+_BN_TO_ASCII = {0x09E6 + i: 0x30 + i for i in range(10)}
+_SEP_BETWEEN_DIGITS = re.compile(r"(?<=\d)[\s\-\u2010-\u2015.()/\u00a0]+(?=\d)")
+_TAGS = re.compile(r"<[^>]+>")
+
+
+def _digits_variants(dial):
+    """The forms a number may be printed in: '+8809610102030' ->
+    {'8809610102030', '09610102030'}; '16135' -> {'16135'}."""
+    d = re.sub(r"\D", "", dial or "")
+    out = {d} if d else set()
+    if d.startswith("880") and len(d) > 10:
+        out.add("0" + d[3:])
+    return out
+
+
+def number_on_page(dial, html):
+    """True when the page text shows the number (ASCII or Bangla digits,
+    spaces / dashes between digits allowed). Pure."""
+    text = _TAGS.sub(" ", html or "").translate(_BN_TO_ASCII)
+    text = _SEP_BETWEEN_DIGITS.sub("", text)
+    return any(re.search(r"(?<!\d)%s(?!\d)" % re.escape(v), text) for v in _digits_variants(dial))
+
+
+def apply_check(prev, outcome, today):
+    """Next stored state for one helpline. outcome: 'ok' | 'missing' |
+    'unreachable'. Pure."""
+    prev = dict(prev or {})
+    if outcome == "unreachable":
+        prev["tried"] = today
+        prev.setdefault("state", "unchecked")
+        return prev
+    return {"state": outcome, "checked": today, "tried": today}
+
+
+def helpline_view(h, check):
+    """checked = the date the number was last confirmed (or found missing)
+    on its source; call_ok False only after the source page loaded without
+    the number."""
+    c = check or {}
+    return {"checked": c.get("checked") or CHECKED_CORNERS,
+            "call_ok": c.get("state") != "missing"}
+
+
+def probashi_public(lang, checks=None):
     p = PROBASHI
     r = p["remit"]
+    checks = checks or {}
     return {
         "checked": CHECKED_CORNERS,
         "helplines": [{"id": h["id"], "dial": h["dial"], "name": _loc(h["name"], lang),
                        "display": _loc(h["display"], lang), "note": _loc(h["note"], lang),
-                       "source": h["source"]} for h in p["helplines"]],
+                       "source": h["source"], **helpline_view(h, checks.get(h["id"]))}
+                      for h in p["helplines"]],
         "links": _loc_links(p["links"], lang),
         "welfare": [{"id": w["id"], "title": _loc(w["title"], lang), "amount": _loc(w["amount"], lang),
                      "note": _loc(w["note"], lang)} for w in p["welfare"]],
@@ -321,9 +376,11 @@ def student_public(lang):
 SECTIONS = {"probashi": probashi_public, "student": student_public}
 
 
-def section_public(section, lang):
+def section_public(section, lang, checks=None):
     fn = SECTIONS.get(section)
-    return fn(lang) if fn else None
+    if fn is None:
+        return None
+    return fn(lang, checks) if fn is probashi_public else fn(lang)
 
 
 def all_urls():

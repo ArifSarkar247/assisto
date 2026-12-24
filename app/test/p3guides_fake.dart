@@ -8,6 +8,10 @@ Map<String, dynamic>? fakeP3gGet(String path, bool bn) {
   return null;
 }
 
+/// design-1-batch-b: tests flip this to see a number whose monthly check
+/// failed (no Call button, the source instead).
+bool p3gFakeAbroadCallOk = true;
+
 Map<String, dynamic> p3gFakeProbashi(bool bn) => {
       'checked': '2026-11-03',
       'helplines': [
@@ -15,12 +19,12 @@ Map<String, dynamic> p3gFakeProbashi(bool bn) => {
          'name': bn ? 'প্রবাসবন্ধু কল সেন্টার (দেশ থেকে)' : 'Probash-Bondhu call centre (from Bangladesh)',
          'display': bn ? '১৬১৩৫' : '16135',
          'note': bn ? 'টোল-ফ্রি, ২৪ ঘণ্টা — ওয়েজ আর্নার্স কল্যাণ বোর্ড' : "Toll-free, 24 hours — Wage Earners' Welfare Board",
-         'source': 'https://wewb.gov.bd'},
+         'source': 'https://wewb.gov.bd', 'checked': '2026-12-02', 'call_ok': true},
         {'id': 'probashbondhu_abroad', 'dial': '+8809610102030',
          'name': bn ? 'প্রবাসবন্ধু — বিদেশ থেকে' : 'Probash-Bondhu — from abroad',
          'display': bn ? '+৮৮ ০৯৬১০১০২০৩০' : '+88 09610102030',
          'note': bn ? 'বিদেশ থেকে কল করার নম্বর' : 'Number to call from abroad',
-         'source': 'https://wewb.gov.bd'},
+         'source': 'https://wewb.gov.bd', 'checked': '2026-12-02', 'call_ok': p3gFakeAbroadCallOk},
       ],
       'links': [
         {'label': bn ? 'বিদেশে বাংলাদেশ দূতাবাস/মিশনের তালিকা' : 'Bangladesh missions abroad', 'url': 'https://mofa.gov.bd'},

@@ -433,6 +433,20 @@ void main() {
       expect(sound.calls, contains('stop')); // the voice stops on the answer
     });
 
+    // owner 36 (design-1-batch-b): the only voice is the family member's own
+    // recording; with none, plain text-to-speech reads it and the screen says so.
+    testWidgets('SCREEN 2: no recording -> phone reads aloud, and says so', (tester) async {
+      final sound = FakeSound();
+      await tester.pumpWidget(_app(_host(CareCallRingScreen(
+          data: {...ccRing('en'), 'voice_rev': '0'}, api: FakeCareCallApi(), sound: sound))));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('No recording — your phone is reading the reminder aloud'), findsOneWidget);
+      expect(find.textContaining("voice is playing"), findsNothing);
+      expect(sound.calls.where((c) => c.startsWith('clip:')), isEmpty);
+      expect(sound.calls.where((c) => c.startsWith('speak:')), isNotEmpty);
+    });
+
     testWidgets('SCREEN 2: Remind me in 10 minutes', (tester) async {
       final api = FakeCareCallApi();
       await tester.pumpWidget(_app(_host(CareCallRingScreen(data: ccRing('en'), api: api, sound: FakeSound(), autoPlay: false))));

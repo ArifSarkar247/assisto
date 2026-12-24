@@ -114,7 +114,11 @@ class OfficialInfoView(APIView):
 
     def get(self, request, section):
         from .logic import official_info as OI
-        d = OI.section_public(section, req_lang(request))
+        checks = None
+        if section == "probashi":
+            from . import helpline_checks as HC
+            checks = HC.load()
+        d = OI.section_public(section, req_lang(request), checks)
         if d is None:
             return Response({"ok": False, "reason": "unknown_section"}, status=404)
         return Response(d)

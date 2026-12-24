@@ -6,6 +6,7 @@
 // Shane nuzul = a WHOLE unit of a licensed source that itself states the
 // reason of revelation (server rule keyword_v1), verbatim; otherwise the
 // clear line "this source has no shane nuzul for this ayah". No AI.
+import 'qv_source_line.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
@@ -166,7 +167,7 @@ class _QuranTafsirBodyState extends State<QuranTafsirBody> {
           ]),
         ),
         Text(
-          t.qvSourceQe('${sel['publisher'] ?? ''}', ld(context, '${sel['version'] ?? ''}')),
+          qvSourceLine(t, '${sel['publisher'] ?? ''}', ld(context, '${sel['version'] ?? ''}')),
           key: const Key('qv-tafsir-source'),
           style: AType.labelSmall.copyWith(color: scheme.onSurfaceVariant),
         ),

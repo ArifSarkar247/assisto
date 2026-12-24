@@ -193,6 +193,27 @@ void main() {
       expect(_ascii.hasMatch(res), isFalse);
     });
 
+    // design-1-batch-b (owner 40): source + checked-on per number; dial and
+    // copy in ASCII digits; a number that failed its check has no Call button.
+    testWidgets('each number: source link, checked date, copy in ASCII; failed check hides Call', (tester) async {
+      await tester.pumpWidget(_wrap(const ProbashiHelpTab(), lang: 'bn'));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('p3g-source-probashbondhu'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('p3g-checked-probashbondhu'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('p3g-call-probashbondhu_abroad'), skipOffstage: false), findsOneWidget);
+      expect(p3gAsciiDial('+৮৮ ০৯৬১০১০২০৩০'), '+8809610102030');
+      expect(p3gAsciiDial('16135'), '16135');
+
+      p3gFakeAbroadCallOk = false;
+      addTearDown(() => p3gFakeAbroadCallOk = true);
+      await tester.pumpWidget(_wrap(const ProbashiHelpTab(key: ValueKey('again')), lang: 'en'));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('p3g-call-probashbondhu_abroad'), skipOffstage: false), findsNothing);
+      expect(find.byKey(const ValueKey('p3g-unconfirmed-probashbondhu_abroad'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('p3g-source-probashbondhu_abroad'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('p3g-call-probashbondhu'), skipOffstage: false), findsOneWidget);
+    });
+
     test('offline after one load: served from the phone', () async {
       final api = FakeApi(mode: FakeMode.data, lang: 'en');
       await loadOfficialInfo(api, 'probashi', 'en');

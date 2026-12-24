@@ -4,6 +4,7 @@
 // (public domain). Bangla: honestly "awaiting licence" — never invented.
 // Search, bookmarks, last read; no audio; NO ads (the 'quran' screen key is
 // on the never-ads list, ad_rules.dart).
+import '../quran/qv_source_line.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -711,7 +712,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen>
     } else {
       final bn = _book('bn'), en = _book('en');
       String src(Map<String, dynamic> b) =>
-          t.qvSourceQe('${b['publisher'] ?? ''}', ld(context, '${b['version'] ?? ''}'));
+          qvSourceLine(t, '${b['publisher'] ?? ''}', ld(context, '${b['version'] ?? ''}'));
       if (bn != null && _on(QvLine.bn)) {
         lines.add(Text('${t.qvLineBn}: ${src(bn)}', key: const Key('quran-src-bn'), style: muted));
       }

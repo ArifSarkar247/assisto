@@ -40661,6 +40661,12 @@
       }
     }
   },
+  "p3gNumberChecked": "Number checked on {date}",
+  "@p3gNumberChecked": {"placeholders": {"date": {"type": "String"}}},
+  "p3gNumberSource": "Official source",
+  "p3gNumberUnconfirmed": "At the last check this number was not on the official page. Open the source and check before calling.",
+  "p3gCopyNumber": "Copy number",
+  "p3gNumberCopied": "Number copied",
   "p3gCall": "Call",
   "@p3gCall": {
     "description": "p3guides"
@@ -43378,7 +43384,7 @@
       }
     }
   },
-  "ccRingReadingAloud": "Reading the reminder aloud",
+  "ccRingReadingAloud": "No recording — your phone is reading the reminder aloud",
   "ccRingPlayAgain": "Play again",
   "ccRingDone": "Done",
   "ccRingSnooze": "Remind me in 10 minutes",
@@ -52086,6 +52092,8 @@
       }
     }
   },
+  "qvSourceQeOwn": "Source: {publisher} · version {version} — unchanged",
+  "@qvSourceQeOwn": {"placeholders": {"publisher": {"type": "String"}, "version": {"type": "String"}}},
   "qvSourceQf": "Source: Quran Foundation (quran.foundation)",
   "qvLoadFailed": "Could not load. Check the internet and try again.",
   "qvRetry": "Try again",

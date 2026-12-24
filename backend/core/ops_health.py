@@ -197,6 +197,9 @@ JOBS = (
     Job("calls_delivery_snapshot", DAY, "10 0 * * *"),
     # pricing-40: monthly real AI usage report to the owner (once per month)
     Job("ai_usage_monthly", 31 * DAY, "10 4 1 * *", grace=3 * DAY),
+    # design-1-batch-b (owner 40): monthly read-only re-check of the Probashi
+    # helpline numbers on their official pages (no call is placed)
+    Job("helpline_check", 31 * DAY, "40 4 2 * *", grace=3 * DAY),
     # cashguard: EZVIZ alarm poll (does nothing until EZVIZ keys + a camera)
     Job("ezviz_poll_alarms", MIN, "* * * * *", via="minute_jobs"),   # owner 2 Nov: no own process
     # flagprep: Agent Core worker (queued runs / deadlines; flag agent_core)
