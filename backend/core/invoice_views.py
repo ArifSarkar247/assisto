@@ -240,7 +240,7 @@ class SaleInvoiceView(APIView):
         lang = req_lang(request)
         s = _sale_for(prof, pk)
         if s is None:
-            return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+            return _err(lang, "এই বিক্রিটি পাওয়া যায়নি।", "Not found.", status=404)
         settings, _ = load_settings(prof)
         return Response(sale_invoice(prof, s, settings))
 
@@ -257,12 +257,12 @@ class SaleInvoiceDetailsView(APIView):
         lang = req_lang(request)
         s = _sale_for(prof, pk)
         if s is None:
-            return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+            return _err(lang, "এই বিক্রিটি পাওয়া যায়নি।", "Not found.", status=404)
         d = request.data if isinstance(request.data, dict) else {}
         settings, _ = load_settings(prof)
         template = d.get("template") if d.get("template") in IC.TEMPLATES else ""
         if d.get("template") and not template:
-            return _err(lang, "টেমপ্লেট ঠিক নেই।", "Unknown template.", status=400,
+            return _err(lang, "এই ডিজাইনটি চেনা যায়নি।", "Unknown template.", status=400,
                         code="template")
         n_lines = s.lines.count()
         raw_lines = d.get("lines") if isinstance(d.get("lines"), dict) else {}
@@ -355,7 +355,7 @@ class ManualInvoicesView(APIView):
             return _err(lang, "ক্লায়েন্টের নাম দিন।", "Add the client's name.",
                         status=400, code="buyer")
         if not IC.bin_ok(buyer["bin"]):
-            return _err(lang, "ক্রেতার BIN ঠিক নেই (৯ বা ১৩ অঙ্ক)।",
+            return _err(lang, "ক্লায়েন্টের BIN ঠিক নেই (৯ বা ১৩ অঙ্ক হতে হবে)।",
                         "Buyer BIN is not valid (9 or 13 digits).", status=400,
                         code="buyer_bin")
         no_vat = bool(d.get("no_vat"))
@@ -418,7 +418,7 @@ class ManualInvoiceDetailView(APIView):
         lang = req_lang(request)
         r = _manual_row(prof, pk)
         if r is None:
-            return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+            return _err(lang, "এই ইনভয়েসটি পাওয়া যায়নি।", "Not found.", status=404)
         out = manual_out(r)
         out["verify_url"] = (_site() + IC.verify_path("m", r.id)) \
             if r.data.get("verify_qr", True) else ""
@@ -437,7 +437,7 @@ class ManualInvoiceCancelView(APIView):
                         code="owner_only")
         r = _manual_row(prof, pk)
         if r is None:
-            return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+            return _err(lang, "এই ইনভয়েসটি পাওয়া যায়নি।", "Not found.", status=404)
         reason = IC._clip(request.data.get("reason"), 200)
         if not reason:
             return _err(lang, "বাতিলের কারণ লিখুন।", "Write the reason.",
