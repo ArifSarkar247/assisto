@@ -404,7 +404,7 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
   DirectSession? _s;
   List<DirectChannel> _chs = const [];
   final Set<int> _picked = {};
-  final Map<int, Future<Uint8List>> _thumbs = {};
+  final Map<int, Future<Uint8List?>> _thumbs = {};
 
   int get _included => (widget.limits['included_cameras'] as num?)?.toInt() ?? 0;
   int get _cost => (widget.limits['credits_per_extra_camera'] as num?)?.toInt() ?? 0;
@@ -585,7 +585,11 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
     final dead = c.online == false;
     final name = dead ? t.cdrNoSignal : c.name;
     final label = name.isEmpty ? t.cdrChNoName(ld(context, c.no)) : t.cdrCh(ld(context, c.no), name);
-    final thumb = dead || _s == null ? null : _thumbs.putIfAbsent(c.no, () => _s!.snapshot(c.no, sub: true));
+    // a still that fails (no signal, busy DVR) just keeps the camera icon
+    final thumb = dead || _s == null
+        ? null
+        : _thumbs.putIfAbsent(
+            c.no, () => _s!.snapshot(c.no, sub: true).then<Uint8List?>((b) => b, onError: (Object _) => null));
     return Semantics(
       selected: on,
       button: true,
@@ -615,9 +619,9 @@ class _DirectChannelsScreenState extends State<DirectChannelsScreen> {
           child: Stack(fit: StackFit.expand, children: [
             Center(child: Icon(dead ? Icons.videocam_off_rounded : Icons.videocam_rounded, color: Colors.white54, size: 34)),
             if (thumb != null)
-              FutureBuilder<Uint8List>(
+              FutureBuilder<Uint8List?>(
                 future: thumb,
-                builder: (_, snap) => snap.hasData
+                builder: (_, snap) => snap.data != null
                     ? Image.memory(snap.data!, fit: BoxFit.cover, gaplessPlayback: true)
                     : const SizedBox.shrink(),
               ),
