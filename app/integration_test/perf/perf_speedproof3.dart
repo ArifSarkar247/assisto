@@ -364,6 +364,16 @@ bool Function() _briefReadyFor(AppLocalizations t) => () {
           find.text("Today's reminders").evaluate().isNotEmpty;
     };
 
+/// Put [text] into a TextField the way the keyboard does (controller +
+/// onChanged). The perf harness has no test text input (enterText is a
+/// no-op there), so typing goes straight to the field.
+Future<void> _type(RFlow f, Finder field, String text) async {
+  final tf = f.tester.widget<TextField>(field.first);
+  tf.controller?.text = text;
+  tf.onChanged?.call(text);
+  await f.tester.pump(const Duration(milliseconds: 100));
+}
+
 /// Tap [finder] the way a finger does: scrolled into view first.
 Future<void> _tapSeen(RFlow f, Finder finder) async {
   await f.tester.ensureVisible(finder.first);
@@ -390,7 +400,7 @@ void registerSpeedproofSyFlows() {
       at = DateTime(at.year, at.month, at.day, at.hour, (at.minute ~/ 10) * 10);
       final today = at.day == now.day;
       final title = 'Perf supplier meeting ${now.millisecondsSinceEpoch % 100000}';
-      await f.enter(field: find.byKey(const ValueKey('ps-pickup-msg')),
+      await _type(f, find.byKey(const ValueKey('ps-pickup-msg')),
           'Meeting with the supplier ${today ? 'today' : 'tomorrow'} at ${_enHm(at)}');
       final findBtn = find.byKey(const ValueKey('ps-pickup-find'));
       await f.tester.ensureVisible(findBtn);
@@ -398,7 +408,7 @@ void registerSpeedproofSyFlows() {
       await _timed(p, 'ps_pickup_find', () => f.tester.tap(findBtn, warnIfMissed: false),
           () => find.byKey(const ValueKey('ps-pickup-title')).evaluate().isNotEmpty, sameRoute: true);
       await _tapSeen(f, find.byKey(const ValueKey('ps-kind-meeting')));
-      await f.enter(title, field: find.byKey(const ValueKey('ps-pickup-title')));
+      await _type(f, find.byKey(const ValueKey('ps-pickup-title')), title);
       await f.pumpFor(const Duration(milliseconds: 400));
       final add = find.byKey(const ValueKey('ps-pickup-add'));
       await f.tester.ensureVisible(add);
@@ -432,7 +442,7 @@ void registerSpeedproofSyFlows() {
       await _timed(p, 'callnote_sheet_open', () {
         unawaited(showCallNoteSheet(ctx, const NotifLaunch(kind: 'callnote', mode: 'type', source: 'sim')));
       }, () => find.byType(CallNoteSheet).evaluate().isNotEmpty);
-      await f.enter(field: find.byKey(const ValueKey('cmn_callnote_text')),
+      await _type(f, find.byKey(const ValueKey('cmn_callnote_text')),
           'Call Rahim tomorrow at 5 pm about the shop rent');
       await f.pumpFor(const Duration(milliseconds: 300));
       final go = find.byKey(const ValueKey('cmn_callnote_go'));
@@ -506,7 +516,7 @@ void registerSpeedproofSyFlows() {
       await f.tester.ensureVisible(field.first);
       await f.tester.tap(field.first, warnIfMissed: false);
       await f.pumpFor(const Duration(milliseconds: 400));
-      await _timed(p, 'unseen_search', () => f.tester.enterText(field.first, 'Sajek'), onlySajek, sameRoute: true);
+      await _timed(p, 'unseen_search', () => _type(f, field, 'Sajek'), onlySajek, sameRoute: true);
       final heart = find.byTooltip(f.t.unseenAddWishlist);
       if (heart.evaluate().isNotEmpty) {
         await f.tester.ensureVisible(heart.first);
