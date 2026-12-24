@@ -57,6 +57,7 @@ import 'city_shots.dart'; // cityapp
 import 'city_map_shots.dart'; // mapapp
 import 'gap_nearby_shots.dart'; // gap-nearby
 import 'aivoice_shots.dart'; // aivoice
+import 'mock02_shots.dart'; // mock-02
 import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
 import 'callsbar_shots.dart'; // callsbar
@@ -1678,6 +1679,8 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in cityMapShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // aivoice: no-key banner, voice-conversation bar, Bangla voice help
     for (final e in aivoiceShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // mock-02: Hey Assisto self-test (running / result / off) + wake history
+    for (final e in mock02Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // aibar: credit line under an AI answer + a not-sent turn with Send again
     for (final e in aibarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // gap-aichat: Assisto AI cut answer -> full sentence + hint + Continue
