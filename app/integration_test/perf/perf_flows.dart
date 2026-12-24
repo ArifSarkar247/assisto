@@ -46,6 +46,7 @@ import 'perf_speedproof.dart';
 import 'perf_speedproof2.dart'; // speed4252: rows 42-52
 import 'perf_speedproof3.dart'; // speed359: rows 3/19/29/47/59
 import 'perf_speedproof4.dart'; // speed-53-61: rows 53/61 (only=sz)
+import 'perf_speedproof5.dart'; // rows-3-11: row 11 anti-theft (only=sw)
 
 List<Map<String, dynamic>> _rows(Map<String, dynamic> r) =>
     ((r['results'] ?? r['members'] ?? r['threads'] ?? const []) as List)
@@ -404,6 +405,7 @@ void registerPerfFlows({List<String>? only}) {
   registerSpeedproof3Flows(); // speed359
   registerSpeedproofSyFlows(); // rel-17-18: rows 17 / 18 / 34 (only=sy)
   registerSpeedproofSzFlows(); // speed-53-61: rows 53 / 61 (only=sz)
+  registerSpeedproofSwFlows(); // rows-3-11: row 11 anti-theft (only=sw)
   registerQuranDiagFlow(); // quranjank: only when asked (only=q15)
 
   // ------------------------------------------------------------- end marker
