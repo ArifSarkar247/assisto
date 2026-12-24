@@ -355,10 +355,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 _register = !_register;
                                 _error = null;
                               }),
-                      style: TextButton.styleFrom(
-                          textStyle: tx.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                       child: Text(_register ? t.haveAccount : t.noAccount,
-                          textAlign: TextAlign.center),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ],

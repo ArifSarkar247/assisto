@@ -192,7 +192,9 @@ class _Summary extends StatelessWidget {
         key: const ValueKey('push_set_summary'),
         padding: const EdgeInsets.all(Gap.lg),
         decoration: BoxDecoration(
-          color: ink.withValues(alpha: ds.isDark ? 0.16 : 0.10),
+          color: ok
+              ? ink.withValues(alpha: ds.isDark ? 0.16 : 0.10)
+              : Brand.warning.withValues(alpha: ds.isDark ? 0.14 : 0.16),
           borderRadius: BorderRadius.circular(DsRadius.card),
           border: Border.all(color: ink.withValues(alpha: 0.45)),
         ),

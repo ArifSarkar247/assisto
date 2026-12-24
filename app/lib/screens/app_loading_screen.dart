@@ -59,87 +59,89 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
         backgroundColor: const Color(0xFF0889B0),
         body: DecoratedBox(
           decoration: const BoxDecoration(gradient: AppLoadingScreen.gradient),
-          child: SafeArea(
-            child: Column(
-              children: [
-                const Spacer(flex: 5),
-                Semantics(
-                  label: 'Assisto',
-                  image: true,
-                  child: Image.asset(
-                    'assets/branding/splash_logo.png',
-                    width: 112,
-                    height: 112,
-                    cacheWidth: 336,
-                    excludeFromSemantics: true,
+          child: SizedBox.expand(
+            child: SafeArea(
+              child: Column(
+                children: [
+                  const Spacer(flex: 5),
+                  Semantics(
+                    label: 'Assisto',
+                    image: true,
+                    child: Image.asset(
+                      'assets/branding/splash_logo.png',
+                      width: 112,
+                      height: 112,
+                      cacheWidth: 336,
+                      excludeFromSemantics: true,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  'Assisto',
-                  style: tx.headlineMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.4,
+                  const SizedBox(height: 20),
+                  Text(
+                    'Assisto',
+                    style: tx.headlineMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.4,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 28),
-                Semantics(
-                  label: t.startOpeningLabel,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: const SizedBox(
-                      width: 132,
-                      child: LinearProgressIndicator(
-                        minHeight: 4,
-                        color: Colors.white,
-                        backgroundColor: Color(0x40FFFFFF),
+                  const SizedBox(height: 28),
+                  Semantics(
+                    label: t.startOpeningLabel,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: const SizedBox(
+                        width: 132,
+                        child: LinearProgressIndicator(
+                          minHeight: 4,
+                          color: Colors.white,
+                          backgroundColor: Color(0x40FFFFFF),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const Spacer(flex: 6),
-                if (_safe)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Container(
-                        key: const ValueKey('app_loading_safe_note'),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(
-                            0x8C03122E,
-                          ), // navy @ 55 %: white text ≥ 4.5:1
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.health_and_safety_rounded,
-                              color: Colors.white,
-                              size: 22,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                t.startSafeModeNote,
-                                style: tx.bodyMedium?.copyWith(
-                                  color: Colors.white,
-                                  height: 1.4,
+                  const Spacer(flex: 6),
+                  if (_safe)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Container(
+                          key: const ValueKey('app_loading_safe_note'),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(
+                              0x8C03122E,
+                            ), // navy @ 55 %: white text ≥ 4.5:1
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.health_and_safety_rounded,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  t.startSafeModeNote,
+                                  style: tx.bodyMedium?.copyWith(
+                                    color: Colors.white,
+                                    height: 1.4,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

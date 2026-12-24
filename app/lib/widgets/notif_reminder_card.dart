@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../l10n/app_localizations.dart';
 import '../ds/ds.dart';
 import '../theme.dart';
@@ -29,24 +30,30 @@ class NotifReminderCard extends StatelessWidget {
   /// (medicine, a subscription, a meeting …) instead of one alarm clock for all.
   static IconData moduleIcon(String? module) {
     switch (module) {
-      case 'family':
       case 'medicine':
+      case 'family':
       case 'family_care':
         return Icons.medication_rounded;
+      case 'subscription':
       case 'subscriptions':
         return Icons.autorenew_rounded;
+      case 'meeting':
       case 'meetings':
+      case 'appointment':
       case 'calendar':
         return Icons.event_rounded;
+      case 'loan':
       case 'money':
       case 'bills':
       case 'billing':
-        return Icons.receipt_long_rounded;
+        return Icons.payments_rounded;
+      case 'birthday':
       case 'birthdays':
         return Icons.cake_rounded;
-      case 'business':
-      case 'khata':
-        return Icons.storefront_rounded;
+      case 'document':
+        return Icons.description_rounded;
+      case 'todo':
+        return Icons.task_alt_rounded;
       default:
         return Icons.alarm_rounded;
     }
@@ -72,98 +79,136 @@ class NotifReminderCard extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(DsRadius.card),
           child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(width: 4, color: overdue ? ds.dangerInk : Colors.transparent),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.sm, Gap.xs),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 40,
-                            width: 40,
-                            decoration: BoxDecoration(
-                              color: accent.withValues(alpha: ds.isDark ? 0.22 : 0.12),
-                              borderRadius: BorderRadius.circular(DsRadius.card),
-                            ),
-                            child: Icon(
-                              overdue
-                                  ? Icons.notification_important_rounded
-                                  : moduleIcon(reminder.module),
-                              size: 22,
-                              color: accent,
-                            ),
-                          ),
-                          const SizedBox(width: Gap.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  title.isEmpty ? t.notifReminderFallbackTitle : title,
-                                  style: tx.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.w700, color: ds.text),
-                                ),
-                                if (when.isNotEmpty) ...[
-                                  const SizedBox(height: 2),
-                                  Row(children: [
-                                    Icon(Icons.schedule_rounded,
-                                        size: 14, color: overdue ? ds.dangerInk : ds.muted),
-                                    const SizedBox(width: 4),
-                                    Flexible(
-                                      child: Text(
-                                        when,
-                                        style: tx.bodySmall?.copyWith(
-                                          color: overdue ? ds.dangerInk : ds.muted,
-                                          fontWeight: overdue ? FontWeight.w600 : null,
-                                          height: 1.3,
-                                        ),
-                                      ),
-                                    ),
-                                  ]),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: Gap.xs),
-                      // actions line up under the text, not under the icon
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 40 + Gap.md - Gap.sm),
-                        child: Wrap(
-                          spacing: 0,
-                          runSpacing: 0,
-                          crossAxisAlignment: WrapCrossAlignment.center,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  width: 4,
+                  color: overdue ? ds.dangerInk : Colors.transparent,
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      Gap.md,
+                      Gap.md,
+                      Gap.sm,
+                      Gap.xs,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TextButton.icon(
-                              onPressed: onDone,
-                              icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
-                              label: Text(t.notifDone),
+                            Container(
+                              height: 40,
+                              width: 40,
+                              decoration: BoxDecoration(
+                                color: accent.withValues(
+                                  alpha: ds.isDark ? 0.22 : 0.12,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  DsRadius.card,
+                                ),
+                              ),
+                              child: Icon(
+                                overdue
+                                    ? Icons.notification_important_rounded
+                                    : moduleIcon(
+                                        reminder.source ?? reminder.module,
+                                      ),
+                                size: 22,
+                                color: accent,
+                              ),
                             ),
-                            _SnoozeMenu(onSelected: onSnooze),
+                            const SizedBox(width: Gap.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    title.isEmpty
+                                        ? t.notifReminderFallbackTitle
+                                        : title,
+                                    style: tx.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: ds.text,
+                                    ),
+                                  ),
+                                  if (when.isNotEmpty) ...[
+                                    const SizedBox(height: 2),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.schedule_rounded,
+                                          size: 14,
+                                          color: overdue
+                                              ? ds.dangerInk
+                                              : ds.muted,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Flexible(
+                                          child: Text(
+                                            when,
+                                            style: tx.bodySmall?.copyWith(
+                                              color: overdue
+                                                  ? ds.dangerInk
+                                                  : ds.muted,
+                                              fontWeight: overdue
+                                                  ? FontWeight.w600
+                                                  : null,
+                                              height: 1.3,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                            // "Open" moved up here (the actions fit one line)
                             if (canOpen)
-                              TextButton.icon(
+                              IconButton(
+                                tooltip: t.notifOpen,
                                 onPressed: onOpen,
-                                icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                                label: Text(t.notifOpen),
+                                icon: Icon(
+                                  Icons.chevron_right_rounded,
+                                  color: ds.muted,
+                                ),
                               ),
                           ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: Gap.xs),
+                        // actions line up under the text, not under the icon
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: 40 + Gap.md - Gap.md,
+                          ),
+                          child: Wrap(
+                            spacing: 0,
+                            runSpacing: 0,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              TextButton.icon(
+                                onPressed: onDone,
+                                icon: const Icon(
+                                  Icons.check_circle_outline_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(t.notifDone),
+                              ),
+                              _SnoozeMenu(onSelected: onSnooze),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
         ),
       ),
     );
@@ -182,20 +227,25 @@ class _SnoozeMenu extends StatelessWidget {
       onSelected: onSelected,
       tooltip: t.notifSnooze,
       itemBuilder: (_) => [
-        PopupMenuItem(
-            value: SnoozePreset.m15, child: Text(t.notifSnooze15m)),
+        PopupMenuItem(value: SnoozePreset.m15, child: Text(t.notifSnooze15m)),
         PopupMenuItem(value: SnoozePreset.h1, child: Text(t.notifSnooze1h)),
         PopupMenuItem(
-            value: SnoozePreset.tomorrow, child: Text(t.notifSnoozeTomorrow)),
+          value: SnoozePreset.tomorrow,
+          child: Text(t.notifSnoozeTomorrow),
+        ),
         PopupMenuItem(
-            value: SnoozePreset.custom, child: Text(t.notifSnoozeCustom)),
+          value: SnoozePreset.custom,
+          child: Text(t.notifSnoozeCustom),
+        ),
       ],
       // a11y1: 48 dp tall hit area (no background, so nothing visible moves).
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: kMinTap),
         child: Padding(
           padding: const EdgeInsets.symmetric(
-              horizontal: Gap.md, vertical: Gap.sm),
+            horizontal: Gap.md,
+            vertical: Gap.sm,
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

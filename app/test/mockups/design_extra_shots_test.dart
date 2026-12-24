@@ -20,6 +20,7 @@ import 'dart:ui' as ui;
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/login_screen.dart';
 import 'package:assisto/screens/notification_centre_screen.dart';
+import 'package:assisto/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,9 +62,35 @@ final _extras = <String, _Extra>{
   'notif_feed': _Extra(
     () => const NotificationCentreScreen(),
     act: (tester, t) async {
-      await tester.tap(find.text(t.notifTabNotifications).first);
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(TabBar),
+              matching: find.text(t.notifTabNotifications),
+            )
+            .first,
+      );
       await _settle(tester);
       await tester.pump(const Duration(milliseconds: 400));
+    },
+  ),
+  // First onboarding page, re-shot once its images are decoded (the gallery
+  // shoots it before the page replaces its first spinner, so a logo would
+  // still be blank there).
+  'onboarding': _Extra(
+    () => OnboardingScreen(onDone: () {}),
+    act: (tester, t) async {
+      await _settle(tester);
+      await tester.runAsync(() async {
+        for (final el in find.byType(Image).evaluate()) {
+          final img = el.widget as Image;
+          await precacheImage(
+            img.image,
+            el,
+          ).timeout(const Duration(seconds: 5), onTimeout: () {});
+        }
+      });
+      await _settle(tester);
     },
   ),
   // Sign-in screen switched to "create an account".

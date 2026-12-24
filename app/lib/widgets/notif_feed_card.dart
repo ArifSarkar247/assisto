@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../ds/ds.dart';
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
@@ -56,7 +57,9 @@ class NotifFeedCard extends StatelessWidget {
                         child: Text(
                           notifTypeLabel(t, event.type),
                           style: tx.labelMedium?.copyWith(
-                              color: ds.muted, fontWeight: FontWeight.w600),
+                            color: ds.muted,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       if (time.isNotEmpty) ...[
@@ -64,13 +67,18 @@ class NotifFeedCard extends StatelessWidget {
                         Text(
                           time,
                           style: tx.labelMedium?.copyWith(
-                              color: event.seen ? ds.muted : ds.primaryInk,
-                              fontWeight: event.seen ? null : FontWeight.w700),
+                            color: event.seen ? ds.muted : ds.primaryInk,
+                            fontWeight: event.seen ? null : FontWeight.w700,
+                          ),
                         ),
                       ],
                       if (!event.seen) ...[
                         const SizedBox(width: 6),
-                        DsStatusDot(color: ds.primary, size: 10, pulse: false), // a list: static (cheap)
+                        DsStatusDot(
+                          color: ds.primary,
+                          size: 10,
+                          pulse: false,
+                        ), // a list: static (cheap)
                       ],
                     ],
                   ),
@@ -78,15 +86,20 @@ class NotifFeedCard extends StatelessWidget {
                   Text(
                     title,
                     style: tx.titleSmall?.copyWith(
-                        color: ds.text,
-                        fontWeight: event.seen ? FontWeight.w600 : FontWeight.w800),
+                      color: ds.text,
+                      fontWeight: event.seen
+                          ? FontWeight.w600
+                          : FontWeight.w800,
+                    ),
                   ),
                   if (body.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     Text(
                       body,
                       style: tx.bodyMedium?.copyWith(
-                          color: event.seen ? ds.muted : ds.text, height: 1.35),
+                        color: event.seen ? ds.muted : ds.text,
+                        height: 1.35,
+                      ),
                     ),
                   ],
                 ],
