@@ -12,7 +12,8 @@ Rules this file enforces (tested in core.tests_lpteach):
   practice exam only after every unit test of the level is passed. Tests are
   graded here; an unanswered question is wrong; a test submitted faster than
   2 s per question, or after the time limit, is stored but not counted.
-* Free plan: 2 new lessons per Dhaka day (one ~20-minute daily lesson) and
+* Free plan: the first level of a course (A1, N5 …) with 2 new lessons per
+  Dhaka day (one ~20-minute daily lesson; higher levels are Premium) and
   one practice-exam module per rolling 7 days; review, mistakes and unit
   tests are always free. Premium: everything. All content is static and
   spoken/heard by the phone's own engines, so there is no AI cost (Profit
@@ -55,6 +56,13 @@ def _day_start(d):
 
 def premium(user):
     return LS.is_premium(user)
+
+
+def level_needs_premium(course, level):
+    """Vision doc (I): Free = the daily lesson of the first level; Premium =
+    all levels. The first level of every course stays free (daily limit)."""
+    levels = list(course.get("levels") or [])
+    return level in levels and levels.index(level) > 0
 
 
 # ------------------------------------------------------------------ lookups
@@ -178,7 +186,8 @@ def path(user, lang, level):
             "units": units, "exams": exams,
             "counts": {"units": s.get("units"), "lessons": s.get("lessons"), "items": s.get("items")},
             "summary": summary(user, lang),
-            "gates": {"premium": premium(user), "free_lessons_left_today": free_lessons_left(user)},
+            "gates": {"premium": premium(user), "free_lessons_left_today": free_lessons_left(user),
+                      "level_premium": level_needs_premium(b["course"], level)},
             "audio": b["course"].get("audio"), "write": b["course"].get("write"),
             "stt_locale": b["course"].get("stt_locale"), "tts_locale": b["course"].get("tts_locale"),
             "practice_label": C.PRACTICE_LABEL}
@@ -202,6 +211,8 @@ def lesson(user, lesson_id):
     _live(lang, level)
     row = LtLesson.objects.filter(user=user, lesson_id=lesson_id).first()
     if row is None:
+        if level_needs_premium(b["course"], level) and not premium(user):
+            raise TeachError("premium", 402)
         if not _lesson_open(user, b, level, lesson_id):
             raise TeachError("locked", 403)
         left = free_lessons_left(user)

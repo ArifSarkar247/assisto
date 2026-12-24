@@ -204,6 +204,10 @@ class ValidatorTests(SimpleTestCase):
                                           en="Mina and I are called Khan.", pron_bn="মিনা উন্ট ইশ হাইসেন খান"),
                                [tisch, heissen])
         self.assertFalse([e for e in rec["errors"] if "grammar" in e], rec)
+        # modal before the pronoun: the verb after "ich" is an infinitive
+        rec = self._check_item(self._good(target="Wie muss ich heißen?", bn="আমার নাম কী হতে হবে?",
+                                          en="What must my name be?", pron_bn="ভি মুস ইশ হাইসেন"), [tisch, heissen])
+        self.assertFalse([e for e in rec["errors"] if "grammar" in e], rec)
         # a noun card must carry the right article for its gender
         rec = self._check_item(dict(tisch, target="das Tisch"))
         self.assertIn("article does not match gender", rec["errors"])
@@ -281,6 +285,15 @@ class RealCourseTests(SimpleTestCase):
         self.assertGreaterEqual(a1["units"], 12)
         self.assertGreaterEqual(a1["items"], 500)
         self.assertGreaterEqual(a1["exams"], 1)
+
+    def test_german_a2_is_live_and_fully_validated(self):
+        _course, res = CK.check_course(REAL)
+        a2 = res.levels["A2"]
+        self.assertTrue(a2["complete"], a2["errors"][:10])
+        self.assertEqual(a2["fail"], 0)
+        self.assertGreaterEqual(a2["units"], 12)
+        self.assertGreaterEqual(a2["items"], 600)
+        self.assertGreaterEqual(a2["exams"], 1)
 
     def test_every_item_has_every_field(self):
         files = CK.course_files(REAL)
@@ -361,6 +374,12 @@ class EngineLogicTests(SimpleTestCase):
         self.assertNotIn("answer", s)
         self.assertNotIn("explain", s)
         self.assertEqual(sorted(s["tokens"]), sorted(q["answer"]))
+
+    def test_first_level_free_higher_levels_premium(self):
+        course = {"levels": ["A1", "A2", "B1"]}
+        self.assertFalse(T.level_needs_premium(course, "A1"))
+        self.assertTrue(T.level_needs_premium(course, "A2"))
+        self.assertTrue(T.level_needs_premium(course, "B1"))
 
     def test_profit_guard_margin(self):
         e = T.economics()

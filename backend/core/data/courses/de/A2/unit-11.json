@@ -1,0 +1,1689 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 11,
+ "id": "de-a2-u11",
+ "version": 1,
+ "title": {
+  "bn": "অবসর, মিডিয়া ও আগ্রহ",
+  "en": "Free time, media and interests"
+ },
+ "can_do": {
+  "bn": "শখ, খেলাধুলা ও ক্লাব (Verein) নিয়ে কথা বলতে পারবেন, সিনেমা, সিরিজ, অ্যাপ আর ইন্টারনেটের শব্দ ব্যবহার করতে পারবেন, বন্ধুকে আমন্ত্রণ জানিয়ে পরিকল্পনা করতে পারবেন, আর প্রিপোজিশনসহ ক্রিয়া (sich interessieren für, sich freuen auf/über, warten auf, denken an, sprechen über) ও wo-/da- শব্দ (worauf, darauf) ঠিকভাবে বলতে পারবেন।",
+  "en": "Talk about hobbies, sport and clubs (Verein), use words for films, series, apps and the internet, invite a friend and make plans, and use verbs with prepositions (sich interessieren für, sich freuen auf/über, warten auf, denken an, sprechen über) and wo-/da- words (worauf, darauf) correctly."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শখ, খেলাধুলা ও ক্লাব",
+    "en": "Words: hobbies, sport and clubs"
+   },
+   "intro": {
+    "bn": "জার্মানিতে বন্ধু বানানোর সবচেয়ে সহজ পথ হলো একটা Verein (ক্লাব) — ফুটবল, ক্রিকেট, ব্যাডমিন্টন বা গান। শখ আর ক্লাবের শব্দগুলো এখানে।",
+    "en": "The easiest way to make friends in Germany is a Verein (club) — football, cricket, badminton or music. Here are the words for hobbies and clubs."
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verein",
+     "pron_bn": "ডের ফেয়ারআইন",
+     "bn": "ক্লাব, সংগঠন",
+     "en": "club, association",
+     "gender": "m",
+     "plural": "die Vereine",
+     "example": {
+      "target": "Mein Sohn spielt Fußball in einem Verein.",
+      "bn": "আমার ছেলে একটা ক্লাবে ফুটবল খেলে।",
+      "en": "My son plays football in a club."
+     }
+    },
+    {
+     "id": "de-a2-u11-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Mitglied",
+     "pron_bn": "ডাস মিটগ্লীট",
+     "bn": "সদস্য",
+     "en": "member",
+     "gender": "n",
+     "plural": "die Mitglieder",
+     "example": {
+      "target": "Rafi ist Mitglied im Verein.",
+      "bn": "রাফি ক্লাবের সদস্য।",
+      "en": "Rafi is a member of the club."
+     }
+    },
+    {
+     "id": "de-a2-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Training",
+     "pron_bn": "ডাস ট্রেনিং",
+     "bn": "অনুশীলন, ট্রেনিং",
+     "en": "training, practice",
+     "gender": "n",
+     "plural": "die Trainings",
+     "example": {
+      "target": "Das Training ist jeden Dienstag am Abend.",
+      "bn": "প্রতি মঙ্গলবার সন্ধ্যায় অনুশীলন হয়।",
+      "en": "Training is every Tuesday evening."
+     }
+    },
+    {
+     "id": "de-a2-u11-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "trainieren",
+     "pron_bn": "ট্রেনীরেন",
+     "bn": "অনুশীলন করা",
+     "en": "to train, to practise",
+     "conj": {
+      "ich": "trainiere",
+      "du": "trainierst",
+      "er": "trainiert",
+      "wir": "trainieren",
+      "ihr": "trainiert",
+      "sie_pl": "trainieren"
+     },
+     "example": {
+      "target": "Wir trainieren am Samstag im Park.",
+      "bn": "আমরা শনিবার পার্কে অনুশীলন করি।",
+      "en": "We train in the park on Saturday."
+     }
+    },
+    {
+     "id": "de-a2-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fitnessstudio",
+     "pron_bn": "ডাস ফিটনেসশটুডিও",
+     "bn": "জিম",
+     "en": "gym",
+     "gender": "n",
+     "plural": "die Fitnessstudios",
+     "example": {
+      "target": "Nach der Arbeit gehe ich ins Fitnessstudio.",
+      "bn": "কাজের পরে আমি জিমে যাই।",
+      "en": "After work I go to the gym."
+     }
+    },
+    {
+     "id": "de-a2-u11-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "wandern",
+     "pron_bn": "ভান্ডার্ন",
+     "bn": "প্রকৃতিতে লম্বা হাঁটা, হাইকিং করা",
+     "en": "to hike",
+     "conj": {
+      "ich": "wandere",
+      "du": "wanderst",
+      "er": "wandert",
+      "wir": "wandern",
+      "ihr": "wandert",
+      "sie_pl": "wandern"
+     },
+     "example": {
+      "target": "Am Sonntag wandern wir am See.",
+      "bn": "রবিবার আমরা লেকের ধারে হাইকিং করি।",
+      "en": "On Sunday we go hiking by the lake."
+     }
+    },
+    {
+     "id": "de-a2-u11-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "malen",
+     "pron_bn": "মালেন",
+     "bn": "ছবি আঁকা",
+     "en": "to paint, to draw",
+     "conj": {
+      "ich": "male",
+      "du": "malst",
+      "er": "malt",
+      "wir": "malen",
+      "ihr": "malt",
+      "sie_pl": "malen"
+     },
+     "example": {
+      "target": "Meine Tochter malt sehr gern.",
+      "bn": "আমার মেয়ে ছবি আঁকতে খুব ভালোবাসে।",
+      "en": "My daughter loves painting."
+     }
+    },
+    {
+     "id": "de-a2-u11-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "fotografieren",
+     "pron_bn": "ফোটোগ্রাফীরেন",
+     "bn": "ছবি তোলা",
+     "en": "to take photos",
+     "conj": {
+      "ich": "fotografiere",
+      "du": "fotografierst",
+      "er": "fotografiert",
+      "wir": "fotografieren",
+      "ihr": "fotografiert",
+      "sie_pl": "fotografieren"
+     },
+     "example": {
+      "target": "Am Wochenende fotografiere ich im Park.",
+      "bn": "সপ্তাহান্তে আমি পার্কে ছবি তুলি।",
+      "en": "At the weekend I take photos in the park."
+     }
+    },
+    {
+     "id": "de-a2-u11-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mannschaft",
+     "pron_bn": "ডি মানশাফট",
+     "bn": "দল, টিম (খেলার)",
+     "en": "team (sports)",
+     "gender": "f",
+     "plural": "die Mannschaften",
+     "example": {
+      "target": "Unsere Mannschaft spielt am Samstag.",
+      "bn": "আমাদের দল শনিবার খেলবে।",
+      "en": "Our team is playing on Saturday."
+     }
+    },
+    {
+     "id": "de-a2-u11-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Spiel",
+     "pron_bn": "ডাস শপীল",
+     "bn": "খেলা, ম্যাচ",
+     "en": "game, match",
+     "gender": "n",
+     "plural": "die Spiele",
+     "example": {
+      "target": "Das Spiel war sehr spannend.",
+      "bn": "খেলাটা খুব রোমাঞ্চকর ছিল।",
+      "en": "The match was very exciting."
+     }
+    },
+    {
+     "id": "de-a2-u11-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "spannend",
+     "pron_bn": "শপানেন্ট",
+     "bn": "রোমাঞ্চকর, উত্তেজনাপূর্ণ",
+     "en": "exciting",
+     "example": {
+      "target": "Der Film ist sehr spannend.",
+      "bn": "সিনেমাটা খুব রোমাঞ্চকর।",
+      "en": "The film is very exciting."
+     }
+    },
+    {
+     "id": "de-a2-u11-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Interesse",
+     "pron_bn": "ডাস ইন্টারেসে",
+     "bn": "আগ্রহ",
+     "en": "interest",
+     "gender": "n",
+     "plural": "die Interessen",
+     "example": {
+      "target": "Ich habe viele Interessen: Musik, Sport und Kochen.",
+      "bn": "আমার অনেক আগ্রহ: গান, খেলাধুলা আর রান্না।",
+      "en": "I have many interests: music, sport and cooking."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মিডিয়া, মোবাইল ও ইন্টারনেট",
+    "en": "Words: media, phone and internet"
+   },
+   "intro": {
+    "bn": "সিনেমা, সিরিজ, পত্রিকা, অ্যাপ আর পাসওয়ার্ড — অবসর আর অনলাইন জীবনের দরকারি শব্দ।",
+    "en": "Films, series, newspapers, apps and passwords — useful words for free time and life online."
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Film",
+     "pron_bn": "ডের ফিল্ম",
+     "bn": "সিনেমা, ছবি",
+     "en": "film, movie",
+     "gender": "m",
+     "plural": "die Filme",
+     "example": {
+      "target": "Der Film beginnt um acht.",
+      "bn": "সিনেমাটা আটটায় শুরু হয়।",
+      "en": "The film starts at eight."
+     }
+    },
+    {
+     "id": "de-a2-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Serie",
+     "pron_bn": "ডি জেরিয়ে",
+     "bn": "সিরিজ (টিভি বা অনলাইন)",
+     "en": "series (TV or online)",
+     "gender": "f",
+     "plural": "die Serien",
+     "example": {
+      "target": "Ich schaue abends eine Serie auf Deutsch.",
+      "bn": "আমি সন্ধ্যায় জার্মান ভাষায় একটা সিরিজ দেখি।",
+      "en": "In the evening I watch a series in German."
+     }
+    },
+    {
+     "id": "de-a2-u11-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "schauen",
+     "pron_bn": "শাউয়েন",
+     "bn": "দেখা (টিভি, সিনেমা)",
+     "en": "to watch",
+     "conj": {
+      "ich": "schaue",
+      "du": "schaust",
+      "er": "schaut",
+      "wir": "schauen",
+      "ihr": "schaut",
+      "sie_pl": "schauen"
+     },
+     "example": {
+      "target": "Am Wochenende schauen wir zusammen Fußball.",
+      "bn": "সপ্তাহান্তে আমরা একসাথে ফুটবল দেখি।",
+      "en": "At the weekend we watch football together."
+     }
+    },
+    {
+     "id": "de-a2-u11-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zeitung",
+     "pron_bn": "ডি ৎসাইটুং",
+     "bn": "সংবাদপত্র, পত্রিকা",
+     "en": "newspaper",
+     "gender": "f",
+     "plural": "die Zeitungen",
+     "example": {
+      "target": "Mein Vater liest jeden Morgen die Zeitung.",
+      "bn": "আমার বাবা প্রতিদিন সকালে পত্রিকা পড়েন।",
+      "en": "My father reads the newspaper every morning."
+     }
+    },
+    {
+     "id": "de-a2-u11-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fernsehen",
+     "pron_bn": "ডাস ফেয়ার্নজেয়েন",
+     "bn": "টেলিভিশন (টিভির অনুষ্ঠান)",
+     "en": "television (TV programmes)",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Was kommt heute im Fernsehen?",
+      "bn": "আজ টিভিতে কী দেখাচ্ছে?",
+      "en": "What's on TV today?"
+     }
+    },
+    {
+     "id": "de-a2-u11-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die App",
+     "pron_bn": "ডি এপ",
+     "bn": "অ্যাপ",
+     "en": "app",
+     "gender": "f",
+     "plural": "die Apps",
+     "example": {
+      "target": "Mit dieser App lerne ich jeden Tag Deutsch.",
+      "bn": "এই অ্যাপ দিয়ে আমি প্রতিদিন জার্মান শিখি।",
+      "en": "With this app I learn German every day."
+     }
+    },
+    {
+     "id": "de-a2-u11-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "herunterladen",
+     "pron_bn": "হেরুন্টারলাডেন",
+     "bn": "ডাউনলোড করা",
+     "en": "to download",
+     "conj": {
+      "ich": "lade herunter",
+      "du": "lädst herunter",
+      "er": "lädt herunter",
+      "wir": "laden herunter",
+      "ihr": "ladet herunter",
+      "sie_pl": "laden herunter"
+     },
+     "example": {
+      "target": "Ich lade die App auf mein Handy herunter.",
+      "bn": "আমি অ্যাপটা আমার মোবাইলে ডাউনলোড করছি।",
+      "en": "I am downloading the app onto my phone."
+     }
+    },
+    {
+     "id": "de-a2-u11-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Passwort",
+     "pron_bn": "ডাস পাসভর্ট",
+     "bn": "পাসওয়ার্ড",
+     "en": "password",
+     "gender": "n",
+     "plural": "die Passwörter",
+     "example": {
+      "target": "Ich habe mein Passwort vergessen.",
+      "bn": "আমি আমার পাসওয়ার্ড ভুলে গেছি।",
+      "en": "I have forgotten my password."
+     }
+    },
+    {
+     "id": "de-a2-u11-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "vergessen",
+     "pron_bn": "ফেয়ারগেসেন",
+     "bn": "ভুলে যাওয়া",
+     "en": "to forget",
+     "conj": {
+      "ich": "vergesse",
+      "du": "vergisst",
+      "er": "vergisst",
+      "wir": "vergessen",
+      "ihr": "vergesst",
+      "sie_pl": "vergessen"
+     },
+     "example": {
+      "target": "Ich vergesse oft mein Passwort.",
+      "bn": "আমি প্রায়ই আমার পাসওয়ার্ড ভুলে যাই।",
+      "en": "I often forget my password."
+     }
+    },
+    {
+     "id": "de-a2-u11-n10",
+     "type": "word",
+     "pos": "adv",
+     "target": "online",
+     "pron_bn": "অনলাইন",
+     "bn": "অনলাইনে",
+     "en": "online",
+     "example": {
+      "target": "Ich kaufe die Tickets online.",
+      "bn": "আমি টিকিটগুলো অনলাইনে কিনি।",
+      "en": "I buy the tickets online."
+     }
+    },
+    {
+     "id": "de-a2-u11-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kurs",
+     "pron_bn": "ডের কুর্স",
+     "bn": "কোর্স",
+     "en": "course",
+     "gender": "m",
+     "plural": "die Kurse",
+     "example": {
+      "target": "Der Kurs beginnt im Herbst.",
+      "bn": "কোর্সটা শরৎকালে শুরু হবে।",
+      "en": "The course starts in autumn."
+     }
+    },
+    {
+     "id": "de-a2-u11-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Veranstaltung",
+     "pron_bn": "ডি ফেয়ারআনশটাল্টুং",
+     "bn": "অনুষ্ঠান, আয়োজন",
+     "en": "event",
+     "gender": "f",
+     "plural": "die Veranstaltungen",
+     "example": {
+      "target": "Am Samstag gibt es eine Veranstaltung im Park.",
+      "bn": "শনিবার পার্কে একটা অনুষ্ঠান আছে।",
+      "en": "On Saturday there is an event in the park."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: পরিকল্পনা ও আমন্ত্রণ",
+    "en": "Useful phrases: plans and invitations"
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du Lust auf Kino?",
+     "pron_bn": "হাস্ট ডু লুস্ট আউফ কীনো",
+     "bn": "সিনেমায় যেতে ইচ্ছা আছে?",
+     "en": "Do you feel like going to the cinema?",
+     "example": {
+      "target": "Hast du am Freitag Lust auf Kino?",
+      "bn": "শুক্রবার কি তোমার সিনেমায় যেতে ইচ্ছা আছে?",
+      "en": "Do you feel like going to the cinema on Friday?"
+     }
+    },
+    {
+     "id": "de-a2-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe keine Lust.",
+     "pron_bn": "ইশ হাবে কাইনে লুস্ট",
+     "bn": "আমার ইচ্ছা করছে না।",
+     "en": "I don't feel like it.",
+     "example": {
+      "target": "Fußball im Regen? Nein, ich habe keine Lust.",
+      "bn": "বৃষ্টিতে ফুটবল? না, আমার ইচ্ছা করছে না।",
+      "en": "Football in the rain? No, I don't feel like it."
+     }
+    },
+    {
+     "id": "de-a2-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das macht mir Spaß.",
+     "pron_bn": "ডাস মাখট মীয়ার শপাস",
+     "bn": "এটা করতে আমার খুব ভালো লাগে।",
+     "en": "I enjoy it.",
+     "example": {
+      "target": "Ich male gern. Das macht mir Spaß.",
+      "bn": "আমি ছবি আঁকতে ভালোবাসি। এটা করতে আমার খুব ভালো লাগে।",
+      "en": "I like painting. I enjoy it."
+     }
+    },
+    {
+     "id": "de-a2-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wofür interessierst du dich?",
+     "pron_bn": "ভোফুয়ার ইন্টারেসীয়ার্স্ট ডু ডিশ",
+     "bn": "তুমি কিসে আগ্রহী?",
+     "en": "What are you interested in?",
+     "example": {
+      "target": "Wofür interessierst du dich? — Für Musik.",
+      "bn": "তুমি কিসে আগ্রহী? — গানে।",
+      "en": "What are you interested in? — Music."
+     }
+    },
+    {
+     "id": "de-a2-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Worauf freust du dich?",
+     "pron_bn": "ভোরাউফ ফ্রয়স্ট ডু ডিশ",
+     "bn": "তুমি কিসের জন্য আনন্দে অপেক্ষা করছ?",
+     "en": "What are you looking forward to?",
+     "example": {
+      "target": "Worauf freust du dich? — Auf das Wochenende.",
+      "bn": "তুমি কিসের জন্য আনন্দে অপেক্ষা করছ? — সপ্তাহান্তের জন্য।",
+      "en": "What are you looking forward to? — The weekend."
+     }
+    },
+    {
+     "id": "de-a2-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin dabei!",
+     "pron_bn": "ইশ বিন ডাবাই",
+     "bn": "আমিও আছি!",
+     "en": "Count me in!",
+     "example": {
+      "target": "Wir spielen am Sonntag Fußball. — Gut, ich bin dabei!",
+      "bn": "আমরা রবিবার ফুটবল খেলব। — ঠিক আছে, আমিও আছি!",
+      "en": "We are playing football on Sunday. — Good, count me in!"
+     }
+    },
+    {
+     "id": "de-a2-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie wäre es mit Samstag?",
+     "pron_bn": "ভী ভেরে এস মিট জামস্টাক",
+     "bn": "শনিবার হলে কেমন হয়?",
+     "en": "How about Saturday?",
+     "example": {
+      "target": "Am Freitag kann ich nicht. Wie wäre es mit Samstag?",
+      "bn": "শুক্রবার আমি পারব না। শনিবার হলে কেমন হয়?",
+      "en": "I can't on Friday. How about Saturday?"
+     }
+    },
+    {
+     "id": "de-a2-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann treffen wir uns?",
+     "pron_bn": "ভান ট্রেফেন ভীয়ার উন্স",
+     "bn": "আমরা কখন দেখা করব?",
+     "en": "When shall we meet?",
+     "example": {
+      "target": "Gut, und wann treffen wir uns?",
+      "bn": "ঠিক আছে, আর আমরা কখন দেখা করব?",
+      "en": "Good, and when shall we meet?"
+     }
+    },
+    {
+     "id": "de-a2-u11-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich melde mich bei dir.",
+     "pron_bn": "ইশ মেল্ডে মিশ বাই ডীয়ার",
+     "bn": "আমি তোমাকে জানাব।",
+     "en": "I'll get in touch with you.",
+     "example": {
+      "target": "Ich weiß es noch nicht. Ich melde mich morgen bei dir.",
+      "bn": "আমি এখনো জানি না। আমি কাল তোমাকে জানাব।",
+      "en": "I don't know yet. I'll get in touch with you tomorrow."
+     }
+    },
+    {
+     "id": "de-a2-u11-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was hast du am Wochenende vor?",
+     "pron_bn": "ভাস হাস্ট ডু আম ভখেনএন্ডে ফোর",
+     "bn": "সপ্তাহান্তে তোমার কী পরিকল্পনা?",
+     "en": "What are you planning for the weekend?",
+     "example": {
+      "target": "Hallo Mina! Was hast du am Wochenende vor?",
+      "bn": "হ্যালো মিনা! সপ্তাহান্তে তোমার কী পরিকল্পনা?",
+      "en": "Hello Mina! What are you planning for the weekend?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আগ্রহ, আনন্দ, অপেক্ষা",
+    "en": "Full sentences: interests, looking forward, waiting"
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich interessiere mich für Fußball.",
+     "pron_bn": "ইশ ইন্টারেসীরে মিশ ফুয়ার ফুসবাল",
+     "bn": "আমি ফুটবলে আগ্রহী।",
+     "en": "I am interested in football.",
+     "example": {
+      "target": "Mein Bruder und ich interessieren uns nicht für Fußball, aber für Musik.",
+      "bn": "আমার ভাই আর আমার ফুটবলে আগ্রহ নেই, কিন্তু গানে আগ্রহ আছে।",
+      "en": "My brother and I are not interested in football, but in music."
+     }
+    },
+    {
+     "id": "de-a2-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich freue mich auf das Wochenende.",
+     "pron_bn": "ইশ ফ্রয়ে মিশ আউফ ডাস ভখেনএন্ডে",
+     "bn": "আমি সপ্তাহান্তের জন্য আনন্দে অপেক্ষা করছি।",
+     "en": "I am looking forward to the weekend.",
+     "example": {
+      "target": "Ich freue mich auf das Wochenende, dann besuche ich meine Freunde.",
+      "bn": "আমি সপ্তাহান্তের অপেক্ষায় আছি, তখন আমি আমার বন্ধুদের সাথে দেখা করতে যাব।",
+      "en": "I am looking forward to the weekend, then I will visit my friends."
+     }
+    },
+    {
+     "id": "de-a2-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir freuen uns über das Geschenk.",
+     "pron_bn": "ভীয়ার ফ্রয়েন উন্স উবার ডাস গেশেংক",
+     "bn": "উপহারটা পেয়ে আমরা খুশি।",
+     "en": "We are happy about the present.",
+     "example": {
+      "target": "Danke! Wir freuen uns sehr über das Geschenk.",
+      "bn": "ধন্যবাদ! উপহারটা পেয়ে আমরা খুব খুশি।",
+      "en": "Thank you! We are very happy about the present."
+     }
+    },
+    {
+     "id": "de-a2-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich warte auf den Bus.",
+     "pron_bn": "ইশ ভার্টে আউফ ডেন বুস",
+     "bn": "আমি বাসের জন্য অপেক্ষা করছি।",
+     "en": "I am waiting for the bus.",
+     "example": {
+      "target": "Ich warte schon zwanzig Minuten auf den Bus.",
+      "bn": "আমি বিশ মিনিট ধরে বাসের জন্য অপেক্ষা করছি।",
+      "en": "I have been waiting for the bus for twenty minutes."
+     }
+    },
+    {
+     "id": "de-a2-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich denke oft an meine Familie in Bangladesch.",
+     "pron_bn": "ইশ ডেংকে অফট আন মাইনে ফামিলিয়ে ইন বাংলাডেশ",
+     "bn": "আমি প্রায়ই বাংলাদেশে আমার পরিবারের কথা ভাবি।",
+     "en": "I often think of my family in Bangladesh.",
+     "example": {
+      "target": "Am Abend denke ich oft an meine Familie in Bangladesch.",
+      "bn": "সন্ধ্যায় আমি প্রায়ই বাংলাদেশে আমার পরিবারের কথা ভাবি।",
+      "en": "In the evening I often think of my family in Bangladesh."
+     }
+    },
+    {
+     "id": "de-a2-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir sprechen über den Film.",
+     "pron_bn": "ভীয়ার শপ্রেশেন উবার ডেন ফিল্ম",
+     "bn": "আমরা সিনেমাটা নিয়ে কথা বলছি।",
+     "en": "We are talking about the film.",
+     "example": {
+      "target": "Nach dem Kino sprechen wir lange über den Film.",
+      "bn": "সিনেমা হলের পরে আমরা অনেকক্ষণ সিনেমাটা নিয়ে কথা বলি।",
+      "en": "After the cinema we talk about the film for a long time."
+     }
+    },
+    {
+     "id": "de-a2-u11-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Darauf freue ich mich sehr.",
+     "pron_bn": "ডারাউফ ফ্রয়ে ইশ মিশ জেয়ার",
+     "bn": "এর জন্য আমি খুব আনন্দে অপেক্ষা করছি।",
+     "en": "I am really looking forward to that.",
+     "example": {
+      "target": "Im Juli kommt meine Mutter. Darauf freue ich mich sehr.",
+      "bn": "জুলাইয়ে আমার মা আসবেন। এর জন্য আমি খুব আনন্দে অপেক্ষা করছি।",
+      "en": "My mother is coming in July. I am really looking forward to that."
+     }
+    },
+    {
+     "id": "de-a2-u11-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Worüber sprecht ihr?",
+     "pron_bn": "ভোরুবার শপ্রেশট ইয়ার",
+     "bn": "তোমরা কী নিয়ে কথা বলছ?",
+     "en": "What are you talking about?",
+     "example": {
+      "target": "Hallo, ihr zwei! Worüber sprecht ihr?",
+      "bn": "হ্যালো, তোমরা দুজন! তোমরা কী নিয়ে কথা বলছ?",
+      "en": "Hello, you two! What are you talking about?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: প্রিপোজিশনসহ ক্রিয়া ও wo-/da- শব্দ",
+    "en": "Grammar: verbs with prepositions and wo-/da- words"
+   },
+   "explain": {
+    "bn": "১) কিছু জার্মান ক্রিয়ার সাথে সবসময় একটা নির্দিষ্ট প্রিপোজিশন (Präposition) বসে। এটা বাংলা থেকে অনুবাদ করে পাওয়া যায় না — ক্রিয়া আর প্রিপোজিশন একসাথে মুখস্থ করুন: sich interessieren für (…তে আগ্রহী হওয়া), sich freuen auf (সামনে আসছে এমন কিছুর জন্য আনন্দে অপেক্ষা করা), sich freuen über (পেয়ে গেছেন বা ঘটে গেছে এমন কিছুতে খুশি হওয়া), warten auf (…র জন্য অপেক্ষা করা), denken an (…র কথা ভাবা), sprechen über (… নিয়ে কথা বলা)।\n২) এই ছয়টার পরেই Akkusativ: der → den, ein → einen। Ich warte auf den Bus। die আর das বদলায় না: Ich freue mich auf das Wochenende, Ich denke an meine Familie।\n৩) sich মানে নিজেকে — কর্তা অনুযায়ী বদলায়: ich freue mich, du freust dich, er/sie freut sich, wir freuen uns, ihr freut euch, sie/Sie freuen sich।\n৪) জিনিস বা বিষয় নিয়ে প্রশ্ন করতে wo + প্রিপোজিশন: für → wofür, über → worüber, auf → worauf, an → woran। প্রিপোজিশন স্বরবর্ণ (a, u, ü) দিয়ে শুরু হলে মাঝে r বসে: wo-r-auf। Worauf wartest du? — Auf den Bus।\n৫) উত্তরে আগের কথাটা আবার না বলে da + প্রিপোজিশন: dafür, darüber, darauf, daran। Freust du dich auf den Sommer? — Ja, ich freue mich sehr darauf। Fußball? Dafür interessiere ich mich nicht।\n৬) মানুষ হলে wo-/da- চলে না: প্রিপোজিশন + wen / সর্বনাম। Auf wen wartest du? — Auf Mina. Ich warte auf sie।",
+    "en": "1) Some German verbs always go with a fixed preposition. You cannot get it by translating from Bangla — learn the verb and its preposition together: sich interessieren für (to be interested in), sich freuen auf (to look forward to something coming), sich freuen über (to be happy about something you got or that happened), warten auf (to wait for), denken an (to think of), sprechen über (to talk about).\n2) All six take the accusative: der → den, ein → einen. Ich warte auf den Bus. die and das stay the same: Ich freue mich auf das Wochenende, Ich denke an meine Familie.\n3) sich means oneself and changes with the subject: ich freue mich, du freust dich, er/sie freut sich, wir freuen uns, ihr freut euch, sie/Sie freuen sich.\n4) To ask about a thing or topic, use wo + preposition: für → wofür, über → worüber, auf → worauf, an → woran. If the preposition starts with a vowel (a, u, ü), add an r: wo-r-auf. Worauf wartest du? — Auf den Bus.\n5) In an answer, instead of repeating the thing, use da + preposition: dafür, darüber, darauf, daran. Freust du dich auf den Sommer? — Ja, ich freue mich sehr darauf. Fußball? Dafür interessiere ich mich nicht.\n6) For people, wo-/da- words do not work: use preposition + wen / a pronoun. Auf wen wartest du? — Auf Mina. Ich warte auf sie."
+   },
+   "table": [
+    [
+     "Verb + Präposition",
+     "Frage (Sache)",
+     "Antwort mit da-"
+    ],
+    [
+     "sich interessieren für",
+     "Wofür?",
+     "dafür"
+    ],
+    [
+     "sich freuen auf",
+     "Worauf?",
+     "darauf"
+    ],
+    [
+     "sich freuen über",
+     "Worüber?",
+     "darüber"
+    ],
+    [
+     "warten auf",
+     "Worauf?",
+     "darauf"
+    ],
+    [
+     "denken an",
+     "Woran?",
+     "daran"
+    ],
+    [
+     "sprechen über",
+     "Worüber?",
+     "darüber"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sich interessieren für",
+     "pron_bn": "জিশ ইন্টারেসীরেন ফুয়ার",
+     "bn": "…তে আগ্রহী হওয়া",
+     "en": "to be interested in",
+     "example": {
+      "target": "Interessierst du dich für Musik?",
+      "bn": "তুমি কি গানে আগ্রহী?",
+      "en": "Are you interested in music?"
+     }
+    },
+    {
+     "id": "de-a2-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sich freuen auf · sich freuen über",
+     "pron_bn": "জিশ ফ্রয়েন আউফ · জিশ ফ্রয়েন উবার",
+     "bn": "সামনের কিছুর জন্য আনন্দে অপেক্ষা করা · পাওয়া কিছুতে খুশি হওয়া",
+     "en": "to look forward to · to be happy about",
+     "example": {
+      "target": "Ich freue mich auf den Sommer und über die Sonne heute.",
+      "bn": "আমি গ্রীষ্মের জন্য আনন্দে অপেক্ষা করছি, আর আজকের রোদে খুশি।",
+      "en": "I am looking forward to the summer and I am happy about the sun today."
+     }
+    },
+    {
+     "id": "de-a2-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "warten auf · denken an",
+     "pron_bn": "ভার্টেন আউফ · ডেংকেন আন",
+     "bn": "…র জন্য অপেক্ষা করা · …র কথা ভাবা",
+     "en": "to wait for · to think of",
+     "example": {
+      "target": "Ich warte auf den Zug und denke an meine Mutter.",
+      "bn": "আমি ট্রেনের জন্য অপেক্ষা করছি আর মায়ের কথা ভাবছি।",
+      "en": "I am waiting for the train and thinking of my mother."
+     }
+    },
+    {
+     "id": "de-a2-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sprechen über",
+     "pron_bn": "শপ্রেশেন উবার",
+     "bn": "… নিয়ে কথা বলা",
+     "en": "to talk about",
+     "example": {
+      "target": "Im Sprachkurs sprechen wir über unsere Hobbys.",
+      "bn": "ভাষা কোর্সে আমরা আমাদের শখ নিয়ে কথা বলি।",
+      "en": "In the language course we talk about our hobbies."
+     }
+    },
+    {
+     "id": "de-a2-u11-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wofür · worauf · worüber · woran",
+     "pron_bn": "ভোফুয়ার · ভোরাউফ · ভোরুবার · ভোরান",
+     "bn": "কিসে · কিসের জন্য · কী নিয়ে · কিসের কথা (প্রশ্নে)",
+     "en": "what … for · what … for/on · what … about · what … of (in questions)",
+     "example": {
+      "target": "Worauf wartest du? — Auf die U-Bahn.",
+      "bn": "তুমি কিসের জন্য অপেক্ষা করছ? — ইউ-বানের জন্য।",
+      "en": "What are you waiting for? — The underground."
+     }
+    },
+    {
+     "id": "de-a2-u11-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "dafür · darauf · darüber · daran",
+     "pron_bn": "ডাফুয়ার · ডারাউফ · ডারুবার · ডারান",
+     "bn": "এতে · এর জন্য · এ নিয়ে · এর কথা (উত্তরে)",
+     "en": "for it · for/on it · about it · of it (in answers)",
+     "example": {
+      "target": "Fußball? Dafür interessiere ich mich nicht.",
+      "bn": "ফুটবল? ওতে আমার আগ্রহ নেই।",
+      "en": "Football? I'm not interested in that."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u11-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক প্রিপোজিশন দিন।",
+      "en": "Fill in the right preposition."
+     },
+     "explain": {
+      "bn": "warten auf + Akkusativ: Ich warte auf den Bus।",
+      "en": "warten auf + accusative: Ich warte auf den Bus."
+     },
+     "target": "Ich warte ___ den Bus.",
+     "answer": "auf"
+    },
+    {
+     "id": "de-a2-u11-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক প্রিপোজিশন বাছুন: Ich interessiere mich ___ Musik.",
+      "en": "Choose the right preposition: Ich interessiere mich ___ Musik."
+     },
+     "explain": {
+      "bn": "sich interessieren für।",
+      "en": "sich interessieren für."
+     },
+     "options": [
+      "für",
+      "auf",
+      "an"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u11-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "প্রশ্নশব্দ দিন (denken an)।",
+      "en": "Fill in the question word (denken an)."
+     },
+     "explain": {
+      "bn": "an → wo-r-an = Woran।",
+      "en": "an → wo-r-an = Woran."
+     },
+     "target": "___ denkst du? — An meine Familie.",
+     "answer": "Woran"
+    },
+    {
+     "id": "de-a2-u11-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে উত্তর বানান।",
+      "en": "Put the words in order to make the answer."
+     },
+     "explain": {
+      "bn": "ক্রিয়া (freue) দ্বিতীয় স্থানে, darauf শেষে।",
+      "en": "The verb (freue) in position 2, darauf at the end."
+     },
+     "answer": [
+      "Ich",
+      "freue",
+      "mich",
+      "sehr",
+      "darauf."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: হামবুর্গে নুসরাতের অবসর",
+    "en": "Reading: Nusrat's free time in Hamburg"
+   },
+   "text": {
+    "target": "Seit einem Jahr wohne ich in Hamburg. Am Anfang hatte ich hier keine Freunde, und ich habe oft an meine Familie in Sylhet gedacht. Dann hat mir eine Kollegin von einem Badminton-Verein erzählt. Ich interessiere mich schon lange für Badminton, also bin ich Mitglied geworden. Das Training ist jeden Mittwoch, und am Wochenende gibt es manchmal Spiele gegen andere Vereine. Nach dem Training sitzen wir oft zusammen und sprechen über alles: über die Arbeit, über Filme und über unsere Länder. Abends schaue ich gern deutsche Serien, denn so lerne ich viele neue Wörter. Mit einer App spreche ich jeden Sonntag per Video mit meinen Eltern. Im Dezember fliege ich nach Bangladesch. Darauf freue ich mich schon sehr! Nusrat",
+    "bn": "এক বছর ধরে আমি হামবুর্গে থাকি। শুরুতে এখানে আমার কোনো বন্ধু ছিল না, আর আমি প্রায়ই সিলেটে আমার পরিবারের কথা ভাবতাম। তারপর এক সহকর্মী আমাকে একটা ব্যাডমিন্টন ক্লাবের কথা বললেন। অনেক দিন ধরেই আমি ব্যাডমিন্টনে আগ্রহী, তাই আমি সদস্য হয়ে গেলাম। প্রতি বুধবার অনুশীলন হয়, আর সপ্তাহান্তে মাঝে মাঝে অন্য ক্লাবের সাথে খেলা হয়। অনুশীলনের পরে আমরা প্রায়ই একসাথে বসি আর সব কিছু নিয়ে কথা বলি: কাজ, সিনেমা আর আমাদের দেশ নিয়ে। সন্ধ্যায় আমি জার্মান সিরিজ দেখতে ভালোবাসি, কারণ এভাবে অনেক নতুন শব্দ শিখি। প্রতি রবিবার একটা অ্যাপ দিয়ে আমি বাবা-মায়ের সাথে ভিডিওতে কথা বলি। ডিসেম্বরে আমি বাংলাদেশে যাব। এর জন্য আমি এখনই খুব আনন্দে অপেক্ষা করছি! নুসরাত",
+    "en": "I have lived in Hamburg for a year. At the beginning I had no friends here, and I often thought of my family in Sylhet. Then a colleague told me about a badminton club. I have been interested in badminton for a long time, so I became a member. Training is every Wednesday, and at the weekend there are sometimes matches against other clubs. After training we often sit together and talk about everything: about work, about films and about our countries. In the evening I like watching German series, because that way I learn lots of new words. Every Sunday I talk to my parents by video with an app. In December I am flying to Bangladesh. I am already really looking forward to it! Nusrat"
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-r01",
+     "type": "word",
+     "pos": "conj",
+     "target": "also",
+     "pron_bn": "আলজো",
+     "bn": "তাই, সুতরাং",
+     "en": "so, therefore",
+     "example": {
+      "target": "Ich habe Zeit, also komme ich mit.",
+      "bn": "আমার সময় আছে, তাই আমি সাথে আসছি।",
+      "en": "I have time, so I am coming along."
+     }
+    },
+    {
+     "id": "de-a2-u11-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Video",
+     "pron_bn": "ডাস ভিডেও",
+     "bn": "ভিডিও",
+     "en": "video",
+     "gender": "n",
+     "plural": "die Videos",
+     "example": {
+      "target": "Ich schaue ein Video auf dem Handy.",
+      "bn": "আমি মোবাইলে একটা ভিডিও দেখছি।",
+      "en": "I am watching a video on my phone."
+     }
+    },
+    {
+     "id": "de-a2-u11-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wort",
+     "pron_bn": "ডাস ভর্ট",
+     "bn": "শব্দ",
+     "en": "word",
+     "gender": "n",
+     "plural": "die Wörter",
+     "example": {
+      "target": "Jeden Tag lerne ich zehn Wörter.",
+      "bn": "প্রতিদিন আমি দশটা শব্দ শিখি।",
+      "en": "Every day I learn ten words."
+     }
+    },
+    {
+     "id": "de-a2-u11-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "fliegen",
+     "pron_bn": "ফ্লীগেন",
+     "bn": "বিমানে যাওয়া, উড়ে যাওয়া",
+     "en": "to fly",
+     "conj": {
+      "ich": "fliege",
+      "du": "fliegst",
+      "er": "fliegt",
+      "wir": "fliegen",
+      "ihr": "fliegt",
+      "sie_pl": "fliegen"
+     },
+     "example": {
+      "target": "Im Dezember fliege ich nach Dhaka.",
+      "bn": "ডিসেম্বরে আমি বিমানে ঢাকা যাব।",
+      "en": "In December I am flying to Dhaka."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শুরু থেকেই হামবুর্গে নুসরাতের অনেক বন্ধু ছিল।",
+      "en": "Nusrat had many friends in Hamburg right from the start."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Am Anfang hatte ich hier keine Freunde — শুরুতে কোনো বন্ধু ছিল না।",
+      "en": "The text says: Am Anfang hatte ich hier keine Freunde — at first she had no friends."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অনুশীলন কবে হয়?",
+      "en": "When is training?"
+     },
+     "explain": {
+      "bn": "Das Training ist jeden Mittwoch = প্রতি বুধবার।",
+      "en": "Das Training ist jeden Mittwoch = every Wednesday."
+     },
+     "options": [
+      "am Montag",
+      "am Mittwoch",
+      "am Freitag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u11-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাত ডিসেম্বরে বাংলাদেশে যাওয়ার জন্য আনন্দে অপেক্ষা করছেন।",
+      "en": "Nusrat is looking forward to flying to Bangladesh in December."
+     },
+     "explain": {
+      "bn": "Im Dezember fliege ich nach Bangladesch. Darauf freue ich mich schon sehr!",
+      "en": "Im Dezember fliege ich nach Bangladesch. Darauf freue ich mich schon sehr!"
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: শনিবারের পরিকল্পনা",
+    "en": "Listening: plans for Saturday"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hallo Karim! Hast du am Samstag Zeit?",
+     "bn": "হ্যালো করিম! শনিবার তোমার সময় আছে?",
+     "en": "Hi Karim! Do you have time on Saturday?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, warum? Was hast du vor?",
+     "bn": "হ্যাঁ, কেন? তোমার কী পরিকল্পনা?",
+     "en": "Yes, why? What are you planning?"
+    },
+    {
+     "spk": "A",
+     "text": "Im Kino läuft ein neuer Film aus Indien. Hast du Lust darauf?",
+     "bn": "সিনেমা হলে ভারতের একটা নতুন সিনেমা চলছে। দেখতে ইচ্ছা আছে?",
+     "en": "There is a new film from India at the cinema. Do you feel like it?"
+    },
+    {
+     "spk": "B",
+     "text": "Ist das ein Liebesfilm? Dafür interessiere ich mich nicht so.",
+     "bn": "এটা কি প্রেমের সিনেমা? ওতে আমার তেমন আগ্রহ নেই।",
+     "en": "Is it a romantic film? I'm not so interested in that."
+    },
+    {
+     "spk": "A",
+     "text": "Nein, es ist ein Krimi. Er ist sehr spannend.",
+     "bn": "না, এটা একটা গোয়েন্দা সিনেমা। খুব রোমাঞ্চকর।",
+     "en": "No, it's a crime film. It is very exciting."
+    },
+    {
+     "spk": "B",
+     "text": "Ein Krimi? Super, dann bin ich dabei! Wann beginnt der Film?",
+     "bn": "গোয়েন্দা সিনেমা? দারুণ, তাহলে আমিও আছি! সিনেমাটা কখন শুরু হবে?",
+     "en": "A crime film? Great, then count me in! When does the film start?"
+    },
+    {
+     "spk": "A",
+     "text": "Um acht Uhr. Wir treffen uns um halb acht vor dem Kino.",
+     "bn": "আটটায়। আমরা সাড়ে সাতটায় সিনেমা হলের সামনে দেখা করব।",
+     "en": "At eight o'clock. We'll meet at half past seven in front of the cinema."
+    },
+    {
+     "spk": "B",
+     "text": "Gut, ich freue mich darauf. Bis Samstag!",
+     "bn": "ঠিক আছে, আমি আনন্দে অপেক্ষা করছি। শনিবার দেখা হবে!",
+     "en": "Good, I'm looking forward to it. See you on Saturday!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u11-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du Lust darauf?",
+     "pron_bn": "হাস্ট ডু লুস্ট ডারাউফ",
+     "bn": "তোমার কি এতে ইচ্ছা আছে?",
+     "en": "Do you feel like it?",
+     "example": {
+      "target": "Am Sonntag spielt unsere Mannschaft. Hast du Lust darauf?",
+      "bn": "রবিবার আমাদের দল খেলবে। তোমার কি দেখতে ইচ্ছা আছে?",
+      "en": "Our team is playing on Sunday. Do you feel like it?"
+     }
+    },
+    {
+     "id": "de-a2-u11-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Krimi",
+     "pron_bn": "ডের ক্রিমি",
+     "bn": "গোয়েন্দা সিনেমা বা গল্প",
+     "en": "crime film, crime story",
+     "gender": "m",
+     "plural": "die Krimis",
+     "example": {
+      "target": "Am Sonntag schaue ich einen Krimi im Fernsehen.",
+      "bn": "রবিবার আমি টিভিতে একটা গোয়েন্দা সিনেমা দেখি।",
+      "en": "On Sunday I watch a crime film on TV."
+     }
+    },
+    {
+     "id": "de-a2-u11-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "vor dem Kino",
+     "pron_bn": "ফোর ডেম কীনো",
+     "bn": "সিনেমা হলের সামনে",
+     "en": "in front of the cinema",
+     "example": {
+      "target": "Wir treffen uns um halb acht vor dem Kino.",
+      "bn": "আমরা সাড়ে সাতটায় সিনেমা হলের সামনে দেখা করব।",
+      "en": "We will meet at half past seven in front of the cinema."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিনা কোন দিনের কথা বলছে?",
+      "en": "Listen: which day is Mina talking about?"
+     },
+     "explain": {
+      "bn": "Hast du am Samstag Zeit? = শনিবার।",
+      "en": "Hast du am Samstag Zeit? = Saturday."
+     },
+     "tts": "Hallo Karim! Hast du am Samstag Zeit?",
+     "options": [
+      "am Freitag",
+      "am Samstag",
+      "am Sonntag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সিনেমাটা কী ধরনের?",
+      "en": "Listen: what kind of film is it?"
+     },
+     "explain": {
+      "bn": "Nein, es ist ein Krimi = এটা গোয়েন্দা সিনেমা।",
+      "en": "Nein, es ist ein Krimi = it is a crime film."
+     },
+     "tts": "Ist das ein Liebesfilm? Dafür interessiere ich mich nicht so. Nein, es ist ein Krimi.",
+     "options": [
+      "ein Liebesfilm",
+      "ein Krimi",
+      "ein Fußballfilm"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তারা কখন দেখা করবে?",
+      "en": "Listen: when will they meet?"
+     },
+     "explain": {
+      "bn": "um halb acht = সাড়ে সাতটায়।",
+      "en": "um halb acht = at half past seven."
+     },
+     "tts": "Um acht Uhr. Wir treffen uns um halb acht vor dem Kino.",
+     "options": [
+      "um halb acht",
+      "um acht Uhr",
+      "um halb neun"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: নতুন সহকর্মীকে শখের কথা ও আমন্ত্রণ",
+    "en": "Writing: hobbies and an invitation to a new colleague"
+   },
+   "task": {
+    "bn": "আপনার নতুন সহকর্মী জুলিয়া জানতে চেয়েছেন অবসরে আপনি কী করেন। একটা ছোট বার্তা লিখুন: সম্বোধন দিন, আপনি কিসে আগ্রহী বলুন (sich interessieren für), তাঁকে একটা কাজে আমন্ত্রণ জানান আর সময় বলুন, কিসের জন্য আনন্দে অপেক্ষা করছেন বলুন (sich freuen auf / darauf), আর শুভেচ্ছা দিয়ে শেষ করুন।",
+    "en": "Your new colleague Julia asked what you do in your free time. Write a short message: greet her, say what you are interested in (sich interessieren für), invite her to an activity and give a time, say what you are looking forward to (sich freuen auf / darauf), and close with greetings."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "hallo",
+      "hi "
+     ],
+     "bn": "সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a greeting"
+    },
+    {
+     "any": [
+      "interessiere mich",
+      "interessiere ich mich"
+     ],
+     "bn": "আগ্রহের কথা বলেছেন (sich interessieren für)",
+     "en": "You said what you are interested in (sich interessieren für)"
+    },
+    {
+     "any": [
+      "hast du lust",
+      "kommst du mit",
+      "möchtest du",
+      "wie wäre es",
+      "willst du"
+     ],
+     "bn": "আমন্ত্রণ জানিয়েছেন",
+     "en": "You invited her"
+    },
+    {
+     "any": [
+      "freue mich",
+      "freue ich mich"
+     ],
+     "bn": "আনন্দে অপেক্ষার কথা বলেছেন (sich freuen auf)",
+     "en": "You said what you are looking forward to (sich freuen auf)"
+    },
+    {
+     "any": [
+      "viele grüße",
+      "liebe grüße",
+      "bis bald",
+      "bis samstag",
+      "bis sonntag"
+     ],
+     "bn": "শুভেচ্ছা দিয়ে শেষ করেছেন",
+     "en": "You closed with greetings"
+    }
+   ],
+   "model": {
+    "target": "Hallo Julia, danke für deine Nachricht! In meiner Freizeit spiele ich gern Badminton, und ich interessiere mich auch sehr für Fotografie. Am Samstag gibt es im Park eine Veranstaltung für Fotografie. Hast du Lust darauf? Wir könnten uns um zehn Uhr am Bahnhof treffen. Danach können wir zusammen Kaffee trinken. Ich freue mich schon darauf! Viele Grüße, Mina",
+    "bn": "হ্যালো জুলিয়া, তোমার বার্তার জন্য ধন্যবাদ! অবসরে আমি ব্যাডমিন্টন খেলতে ভালোবাসি, আর ফটোগ্রাফিতেও আমার খুব আগ্রহ। শনিবার পার্কে ফটোগ্রাফির একটা অনুষ্ঠান আছে। তোমার কি যেতে ইচ্ছা আছে? আমরা দশটায় স্টেশনে দেখা করতে পারি। তারপর একসাথে কফি খেতে পারি। আমি এখনই আনন্দে অপেক্ষা করছি! শুভেচ্ছা, মিনা",
+    "en": "Hi Julia, thanks for your message! In my free time I like playing badminton, and I am also very interested in photography. On Saturday there is a photography event in the park. Do you feel like it? We could meet at ten o'clock at the station. Afterwards we can have coffee together. I am already looking forward to it! Best wishes, Mina"
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich interessiere mich sehr für Fotografie.",
+     "pron_bn": "ইশ ইন্টারেসীরে মিশ জেয়ার ফুয়ার ফোটোগ্রাফী",
+     "bn": "ফটোগ্রাফিতে আমার খুব আগ্রহ।",
+     "en": "I am very interested in photography.",
+     "example": {
+      "target": "In meiner Freizeit fotografiere ich viel, denn ich interessiere mich sehr für Fotografie.",
+      "bn": "অবসরে আমি অনেক ছবি তুলি, কারণ ফটোগ্রাফিতে আমার খুব আগ্রহ।",
+      "en": "In my free time I take a lot of photos, because I am very interested in photography."
+     }
+    },
+    {
+     "id": "de-a2-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kommst du am Samstag mit?",
+     "pron_bn": "কমস্ট ডু আম জামস্টাক মিট",
+     "bn": "তুমি কি শনিবার আমাদের সাথে আসবে?",
+     "en": "Are you coming along on Saturday?",
+     "example": {
+      "target": "Wir gehen ins Kino. Kommst du am Samstag mit?",
+      "bn": "আমরা সিনেমায় যাচ্ছি। তুমি কি শনিবার আমাদের সাথে আসবে?",
+      "en": "We are going to the cinema. Are you coming along on Saturday?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u11-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ক্লাবে ভর্তি হওয়ার কথা",
+    "en": "Speaking: joining a club"
+   },
+   "task": {
+    "bn": "মাইক চেপে একটা ফুটবল ক্লাবে ফোন করুন: সালাম দিন আর নাম বলুন, আপনি কিসে আগ্রহী বলুন, সদস্য হতে চান বলুন, অনুশীলন কবে আর খরচ কত জিজ্ঞেস করুন, আর বলুন আপনি আনন্দে অপেক্ষা করছেন।",
+    "en": "Hold the mic and call a football club: greet and say your name, say what you are interested in, say you want to become a member, ask when training is and how much it costs, and say you are looking forward to it."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "hallo",
+      "mein name ist",
+      "ich heiße"
+     ],
+     "bn": "সালাম দিয়েছেন বা নাম বলেছেন",
+     "en": "You greeted or said your name"
+    },
+    {
+     "any": [
+      "interessiere mich"
+     ],
+     "bn": "আগ্রহের কথা বলেছেন",
+     "en": "You said what you are interested in"
+    },
+    {
+     "any": [
+      "mitglied"
+     ],
+     "bn": "সদস্য হতে চান বলেছেন",
+     "en": "You said you want to become a member"
+    },
+    {
+     "any": [
+      "wann ist das training",
+      "wann",
+      "was kostet",
+      "kostet"
+     ],
+     "bn": "সময় বা খরচ জিজ্ঞেস করেছেন",
+     "en": "You asked about the time or the cost"
+    },
+    {
+     "any": [
+      "freue mich"
+     ],
+     "bn": "আনন্দে অপেক্ষার কথা বলেছেন",
+     "en": "You said you are looking forward to it"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, mein Name ist Arif Hossain. Ich interessiere mich sehr für Fußball und möchte gern Mitglied in Ihrem Verein werden. In Bangladesch habe ich lange in einer Mannschaft gespielt. Wann ist das Training? Und was kostet die Mitgliedschaft im Monat? Ich freue mich schon darauf!",
+    "bn": "শুভ দিন, আমার নাম আরিফ হোসেন। ফুটবলে আমার খুব আগ্রহ, আর আমি আপনাদের ক্লাবের সদস্য হতে চাই। বাংলাদেশে আমি অনেক দিন একটা দলে খেলেছি। অনুশীলন কবে হয়? আর সদস্যপদের খরচ মাসে কত? আমি এখনই আনন্দে অপেক্ষা করছি!",
+    "en": "Good day, my name is Arif Hossain. I am very interested in football and would like to become a member of your club. In Bangladesh I played in a team for a long time. When is training? And how much is the membership per month? I am already looking forward to it!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich möchte gern Mitglied in Ihrem Verein werden.",
+     "pron_bn": "ইশ মোশটে গেয়ার্ন মিটগ্লীট ইন ঈরেম ফেয়ারআইন ভেয়ার্ডেন",
+     "bn": "আমি আপনাদের ক্লাবের সদস্য হতে চাই।",
+     "en": "I would like to become a member of your club.",
+     "example": {
+      "target": "Ich spiele gern Fußball. Ich möchte gern Mitglied in Ihrem Verein werden.",
+      "bn": "আমি ফুটবল খেলতে ভালোবাসি। আমি আপনাদের ক্লাবের সদস্য হতে চাই।",
+      "en": "I like playing football. I would like to become a member of your club."
+     }
+    },
+    {
+     "id": "de-a2-u11-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Was kostet die Mitgliedschaft im Monat?",
+     "pron_bn": "ভাস কস্টেট ডি মিটগ্লীটশাফট ইম মোনাট",
+     "bn": "সদস্যপদের খরচ মাসে কত?",
+     "en": "How much is the membership per month?",
+     "example": {
+      "target": "Entschuldigung, was kostet die Mitgliedschaft im Monat?",
+      "bn": "মাফ করবেন, সদস্যপদের খরচ মাসে কত?",
+      "en": "Excuse me, how much is the membership per month?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Verein' মানে কী?",
+     "en": "What does 'der Verein' mean?"
+    },
+    "explain": {
+     "bn": "Verein = ক্লাব, সংগঠন।",
+     "en": "Verein = club, association."
+    },
+    "options": [
+     "ক্লাব / club",
+     "খেলা / game",
+     "সদস্য / member"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "মোবাইলে একটা অ্যাপ নামানোকে জার্মানে কী বলে?",
+     "en": "What is putting an app onto your phone called in German?"
+    },
+    "explain": {
+     "bn": "herunterladen = ডাউনলোড করা।",
+     "en": "herunterladen = to download."
+    },
+    "options": [
+     "herunterladen",
+     "abheben",
+     "wandern"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "প্রতিদিন সকালে কী পড়া যায়?",
+     "en": "What can you read every morning?"
+    },
+    "explain": {
+     "bn": "die Zeitung = পত্রিকা।",
+     "en": "die Zeitung = the newspaper."
+    },
+    "options": [
+     "die Zeitung",
+     "das Passwort",
+     "die Mannschaft"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক প্রিপোজিশন দিন।",
+     "en": "Fill in the right preposition."
+    },
+    "explain": {
+     "bn": "sich interessieren für।",
+     "en": "sich interessieren für."
+    },
+    "target": "Ich interessiere mich ___ Fotografie.",
+    "answer": "für"
+   },
+   {
+    "id": "de-a2-u11-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "উপহারটা পেয়ে গেছেন। সঠিক প্রিপোজিশন বাছুন: Wir freuen uns ___ das Geschenk.",
+     "en": "You have already got the present. Choose the preposition: Wir freuen uns ___ das Geschenk."
+    },
+    "explain": {
+     "bn": "পাওয়া হয়ে গেছে → sich freuen über।",
+     "en": "Already received → sich freuen über."
+    },
+    "options": [
+     "über",
+     "an",
+     "für"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "প্রশ্নশব্দ দিন।",
+     "en": "Fill in the question word."
+    },
+    "explain": {
+     "bn": "warten auf → wo-r-auf = Worauf।",
+     "en": "warten auf → wo-r-auf = Worauf."
+    },
+    "target": "___ wartest du? — Auf den Bus.",
+    "answer": "Worauf"
+   },
+   {
+    "id": "de-a2-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক উত্তর বাছুন: Freust du dich auf den Sommer? — Ja, ich freue mich sehr ___.",
+     "en": "Choose the right answer: Freust du dich auf den Sommer? — Ja, ich freue mich sehr ___."
+    },
+    "explain": {
+     "bn": "sich freuen auf → উত্তরে darauf।",
+     "en": "sich freuen auf → in the answer: darauf."
+    },
+    "options": [
+     "darauf",
+     "worauf",
+     "dafür"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক প্রিপোজিশন দিন।",
+     "en": "Fill in the right preposition."
+    },
+    "explain": {
+     "bn": "denken an + Akkusativ।",
+     "en": "denken an + accusative."
+    },
+    "target": "Ich denke oft ___ meine Familie.",
+    "answer": "an"
+   },
+   {
+    "id": "de-a2-u11-q09",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Fußballverein Blau-Weiß: Training für Erwachsene jeden Donnerstag. Neue Mitglieder sind willkommen!' — অনুশীলন বৃহস্পতিবার।",
+     "en": "Read: 'Fußballverein Blau-Weiß: Training für Erwachsene jeden Donnerstag. Neue Mitglieder sind willkommen!' — Training is on Thursday."
+    },
+    "explain": {
+     "bn": "jeden Donnerstag = প্রতি বৃহস্পতিবার।",
+     "en": "jeden Donnerstag = every Thursday."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-a2-u11-q10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Heute im Fernsehen: 20:15 Uhr Krimi, 22:00 Uhr Nachrichten.' — গোয়েন্দা সিনেমা কখন?",
+     "en": "Read: 'Heute im Fernsehen: 20:15 Uhr Krimi, 22:00 Uhr Nachrichten.' — When is the crime film?"
+    },
+    "explain": {
+     "bn": "20:15 Uhr Krimi।",
+     "en": "20:15 Uhr Krimi."
+    },
+    "options": [
+     "um 20:15 Uhr",
+     "um 22:00 Uhr",
+     "um 18:00 Uhr"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তিনি কিসে আগ্রহী?",
+     "en": "Listen: what is he interested in?"
+    },
+    "explain": {
+     "bn": "Ich interessiere mich sehr für Musik = গানে।",
+     "en": "Ich interessiere mich sehr für Musik = music."
+    },
+    "tts": "Ich interessiere mich sehr für Musik. Am Wochenende spiele ich Gitarre.",
+    "options": [
+     "Musik",
+     "Fußball",
+     "Fotografie"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q12",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তারা কোথায় দেখা করবে?",
+     "en": "Listen: where will they meet?"
+    },
+    "explain": {
+     "bn": "am Bahnhof = স্টেশনে।",
+     "en": "am Bahnhof = at the station."
+    },
+    "tts": "Wann treffen wir uns? Am Sonntag um zehn Uhr am Bahnhof.",
+    "options": [
+     "am Bahnhof",
+     "vor dem Kino",
+     "im Park"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u11-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি সপ্তাহান্তের জন্য আনন্দে অপেক্ষা করছি।'",
+     "en": "Write in German: 'I am looking forward to the weekend.'"
+    },
+    "explain": {
+     "bn": "sich freuen auf + Akkusativ: Ich freue mich auf das Wochenende.",
+     "en": "sich freuen auf + accusative: Ich freue mich auf das Wochenende."
+    },
+    "answer": [
+     "Ich freue mich auf das Wochenende.",
+     "Ich freue mich aufs Wochenende.",
+     "Ich freue mich auf das Wochenende",
+     "Ich freue mich aufs Wochenende"
+    ]
+   },
+   {
+    "id": "de-a2-u11-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "warte দ্বিতীয় স্থানে, তারপর auf den Bus।",
+     "en": "warte in position 2, then auf den Bus."
+    },
+    "answer": [
+     "Ich",
+     "warte",
+     "auf",
+     "den",
+     "Bus."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1727 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 2,
+ "id": "de-a2-u02",
+ "version": 1,
+ "title": {
+  "bn": "পরিবার ও উৎসব",
+  "en": "Family and celebrations"
+ },
+ "can_do": {
+  "bn": "ঈদ, বড়দিন, জন্মদিন ও বিয়ের কথা বলতে পারবেন, দাওয়াত দিতে ও গ্রহণ বা ভদ্রভাবে না করতে পারবেন, শুভেচ্ছা জানাতে পারবেন, আর Dativ সর্বনাম (mir, dir, ihm …) ও geben, schenken, helfen, gefallen, gehören দিয়ে কে কাকে কী দেয় বলতে পারবেন।",
+  "en": "Talk about Eid, Christmas, birthdays and weddings, give and accept or politely decline invitations, send good wishes, and say who gives what to whom using dative pronouns (mir, dir, ihm …) and geben, schenken, helfen, gefallen, gehören."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u02-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: উৎসব ও অনুষ্ঠান",
+    "en": "Words: festivals and celebrations"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fest",
+     "pron_bn": "ডাস ফেস্ট",
+     "bn": "উৎসব",
+     "en": "festival, celebration",
+     "gender": "n",
+     "plural": "die Feste",
+     "example": {
+      "target": "Das Zuckerfest ist für uns ein sehr wichtiges Fest.",
+      "bn": "রোজার ঈদ আমাদের জন্য খুব গুরুত্বপূর্ণ একটা উৎসব।",
+      "en": "Eid al-Fitr is a very important festival for us."
+     }
+    },
+    {
+     "id": "de-a2-u02-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Geburtstag",
+     "pron_bn": "ডের গেবুর্টসটাক",
+     "bn": "জন্মদিন",
+     "en": "birthday",
+     "gender": "m",
+     "plural": "die Geburtstage",
+     "example": {
+      "target": "Morgen hat meine Tochter Geburtstag.",
+      "bn": "কাল আমার মেয়ের জন্মদিন।",
+      "en": "Tomorrow is my daughter's birthday."
+     }
+    },
+    {
+     "id": "de-a2-u02-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hochzeit",
+     "pron_bn": "ডি হখৎসাইট",
+     "bn": "বিয়ে, বিয়ের অনুষ্ঠান",
+     "en": "wedding",
+     "gender": "f",
+     "plural": "die Hochzeiten",
+     "example": {
+      "target": "Die Hochzeit von meinem Bruder ist im Dezember.",
+      "bn": "আমার ভাইয়ের বিয়ে ডিসেম্বরে।",
+      "en": "My brother's wedding is in December."
+     }
+    },
+    {
+     "id": "de-a2-u02-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Geschenk",
+     "pron_bn": "ডাস গেশেঙ্ক",
+     "bn": "উপহার",
+     "en": "present, gift",
+     "gender": "n",
+     "plural": "die Geschenke",
+     "example": {
+      "target": "Das Geschenk ist für meine Mutter.",
+      "bn": "উপহারটা আমার মায়ের জন্য।",
+      "en": "The present is for my mother."
+     }
+    },
+    {
+     "id": "de-a2-u02-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Einladung",
+     "pron_bn": "ডি আইনলাডুং",
+     "bn": "দাওয়াত, আমন্ত্রণ",
+     "en": "invitation",
+     "gender": "f",
+     "plural": "die Einladungen",
+     "example": {
+      "target": "Danke für die Einladung, ich komme gern.",
+      "bn": "দাওয়াতের জন্য ধন্যবাদ, আমি সানন্দে আসব।",
+      "en": "Thanks for the invitation, I will be happy to come."
+     }
+    },
+    {
+     "id": "de-a2-u02-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Party",
+     "pron_bn": "ডি পার্টি",
+     "bn": "পার্টি",
+     "en": "party",
+     "gender": "f",
+     "plural": "die Partys",
+     "example": {
+      "target": "Am Samstag gibt es eine Party bei Rafi.",
+      "bn": "শনিবার রাফির বাসায় একটা পার্টি আছে।",
+      "en": "On Saturday there is a party at Rafi's."
+     }
+    },
+    {
+     "id": "de-a2-u02-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Gast",
+     "pron_bn": "ডের গাস্ট",
+     "bn": "অতিথি",
+     "en": "guest",
+     "gender": "m",
+     "plural": "die Gäste",
+     "example": {
+      "target": "Zur Hochzeit kommen viele Gäste.",
+      "bn": "বিয়েতে অনেক অতিথি আসবেন।",
+      "en": "Many guests are coming to the wedding."
+     }
+    },
+    {
+     "id": "de-a2-u02-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Feier",
+     "pron_bn": "ডি ফাইয়ার",
+     "bn": "অনুষ্ঠান",
+     "en": "celebration, party",
+     "gender": "f",
+     "plural": "die Feiern",
+     "example": {
+      "target": "Die Feier beginnt um sieben Uhr.",
+      "bn": "অনুষ্ঠান সাতটায় শুরু হবে।",
+      "en": "The celebration starts at seven o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u02-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kuchen",
+     "pron_bn": "ডের কুখেন",
+     "bn": "কেক",
+     "en": "cake",
+     "gender": "m",
+     "plural": "die Kuchen",
+     "example": {
+      "target": "Meine Schwester kauft einen Kuchen.",
+      "bn": "আমার বোন একটা কেক কিনছে।",
+      "en": "My sister is buying a cake."
+     }
+    },
+    {
+     "id": "de-a2-u02-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Blume",
+     "pron_bn": "ডি ব্লুমে",
+     "bn": "ফুল",
+     "en": "flower",
+     "gender": "f",
+     "plural": "die Blumen",
+     "example": {
+      "target": "Ich kaufe Blumen für meine Kollegin.",
+      "bn": "আমি আমার সহকর্মীর জন্য ফুল কিনছি।",
+      "en": "I am buying flowers for my colleague."
+     }
+    },
+    {
+     "id": "de-a2-u02-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zuckerfest",
+     "pron_bn": "ডাস ৎসুকারফেস্ট",
+     "bn": "ঈদুল ফিতর (রোজার ঈদ)",
+     "en": "Eid al-Fitr",
+     "gender": "n",
+     "plural": "die Zuckerfeste",
+     "example": {
+      "target": "Das Zuckerfest feiern wir mit Freunden und Familie.",
+      "bn": "রোজার ঈদ আমরা বন্ধু আর পরিবারের সাথে পালন করি।",
+      "en": "We celebrate Eid al-Fitr with friends and family."
+     },
+     "note": {
+      "bn": "কোরবানির ঈদ = das Opferfest। অনেক জার্মান 'Ramadanfest'-ও বলে।",
+      "en": "Eid al-Adha = das Opferfest. Many Germans also say 'Ramadanfest'."
+     }
+    },
+    {
+     "id": "de-a2-u02-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "Weihnachten",
+     "pron_bn": "ভাইনাখটেন",
+     "bn": "বড়দিন (ক্রিসমাস)",
+     "en": "Christmas",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Zu Weihnachten schenken wir unseren Kollegen Kuchen.",
+      "bn": "বড়দিনে আমরা আমাদের সহকর্মীদের কেক উপহার দিই।",
+      "en": "At Christmas we give our colleagues cake."
+     },
+     "no_article": true,
+     "note": {
+      "bn": "সাধারণত আর্টিকেল ছাড়া: zu/an Weihnachten। জার্মানিতে সবচেয়ে বড় উৎসব।",
+      "en": "Usually without an article: zu/an Weihnachten. The biggest festival in Germany."
+     }
+    }
+   ],
+   "intro": {
+    "bn": "জার্মানিতে সহকর্মী, প্রতিবেশী আর বন্ধুদের সাথে উৎসবের কথা বলা সম্পর্ক গড়ার সবচেয়ে সহজ উপায়। ঈদ, বড়দিন, জন্মদিন — সবকিছুর শব্দ এখানে।",
+    "en": "In Germany, talking about festivals with colleagues, neighbours and friends is the easiest way to build relationships. Words for Eid, Christmas and birthdays are here."
+   }
+  },
+  {
+   "id": "de-a2-u02-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দেওয়া, ভালো লাগা, সাহায্য করা",
+    "en": "Words: giving, liking, helping"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "schenken",
+     "pron_bn": "শেঙ্কেন",
+     "bn": "উপহার দেওয়া",
+     "en": "to give (as a present)",
+     "conj": {
+      "ich": "schenke",
+      "du": "schenkst",
+      "er": "schenkt",
+      "wir": "schenken",
+      "ihr": "schenkt",
+      "sie_pl": "schenken"
+     },
+     "example": {
+      "target": "Was schenkst du deinem Vater?",
+      "bn": "তুমি তোমার বাবাকে কী উপহার দেবে?",
+      "en": "What are you giving your father?"
+     }
+    },
+    {
+     "id": "de-a2-u02-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "geben",
+     "pron_bn": "গেবেন",
+     "bn": "দেওয়া",
+     "en": "to give",
+     "conj": {
+      "ich": "gebe",
+      "du": "gibst",
+      "er": "gibt",
+      "wir": "geben",
+      "ihr": "gebt",
+      "sie_pl": "geben"
+     },
+     "example": {
+      "target": "Gibst du mir bitte das Handy?",
+      "bn": "আমাকে মোবাইলটা দেবে, প্লিজ?",
+      "en": "Can you give me the phone, please?"
+     },
+     "forms": [
+      "gegeben"
+     ]
+    },
+    {
+     "id": "de-a2-u02-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "gefallen",
+     "pron_bn": "গেফালেন",
+     "bn": "ভালো লাগা",
+     "en": "to please, to like",
+     "conj": {
+      "ich": "gefalle",
+      "du": "gefällst",
+      "er": "gefällt",
+      "wir": "gefallen",
+      "ihr": "gefallt",
+      "sie_pl": "gefallen"
+     },
+     "example": {
+      "target": "Die Jacke gefällt mir sehr.",
+      "bn": "জ্যাকেটটা আমার খুব ভালো লাগে।",
+      "en": "I like the jacket a lot."
+     },
+     "note": {
+      "bn": "যেটা ভালো লাগে সেটা কর্তা, যার ভালো লাগে সে Dativ: Das gefällt mir।",
+      "en": "The thing liked is the subject, the person is in the dative: Das gefällt mir."
+     }
+    },
+    {
+     "id": "de-a2-u02-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "helfen",
+     "pron_bn": "হেলফেন",
+     "bn": "সাহায্য করা",
+     "en": "to help",
+     "conj": {
+      "ich": "helfe",
+      "du": "hilfst",
+      "er": "hilft",
+      "wir": "helfen",
+      "ihr": "helft",
+      "sie_pl": "helfen"
+     },
+     "example": {
+      "target": "Mein Bruder hilft mir in der Küche.",
+      "bn": "আমার ভাই রান্নাঘরে আমাকে সাহায্য করে।",
+      "en": "My brother helps me in the kitchen."
+     },
+     "forms": [
+      "geholfen"
+     ]
+    },
+    {
+     "id": "de-a2-u02-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "gehören",
+     "pron_bn": "গেহোরেন",
+     "bn": "কারো হওয়া, মালিকানায় থাকা",
+     "en": "to belong (to)",
+     "conj": {
+      "ich": "gehöre",
+      "du": "gehörst",
+      "er": "gehört",
+      "wir": "gehören",
+      "ihr": "gehört",
+      "sie_pl": "gehören"
+     },
+     "example": {
+      "target": "Das Fahrrad gehört meiner Schwester.",
+      "bn": "সাইকেলটা আমার বোনের।",
+      "en": "The bicycle belongs to my sister."
+     }
+    },
+    {
+     "id": "de-a2-u02-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "feiern",
+     "pron_bn": "ফাইয়ার্ন",
+     "bn": "উদযাপন করা, পালন করা",
+     "en": "to celebrate",
+     "conj": {
+      "ich": "feiere",
+      "du": "feierst",
+      "er": "feiert",
+      "wir": "feiern",
+      "ihr": "feiert",
+      "sie_pl": "feiern"
+     },
+     "example": {
+      "target": "Wir feiern das Zuckerfest mit der Familie.",
+      "bn": "আমরা পরিবারের সাথে রোজার ঈদ পালন করি।",
+      "en": "We celebrate Eid al-Fitr with the family."
+     },
+     "forms": [
+      "gefeiert"
+     ]
+    },
+    {
+     "id": "de-a2-u02-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "einladen",
+     "pron_bn": "আইনলাডেন",
+     "bn": "দাওয়াত দেওয়া",
+     "en": "to invite",
+     "conj": {
+      "ich": "lade ein",
+      "du": "lädst ein",
+      "er": "lädt ein",
+      "wir": "laden ein",
+      "ihr": "ladet ein",
+      "sie_pl": "laden ein"
+     },
+     "example": {
+      "target": "Ich lade meine Kollegen zum Essen ein.",
+      "bn": "আমি আমার সহকর্মীদের খাওয়ার দাওয়াত দিচ্ছি।",
+      "en": "I am inviting my colleagues for a meal."
+     },
+     "forms": [
+      "eingeladen"
+     ]
+    },
+    {
+     "id": "de-a2-u02-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "gratulieren",
+     "pron_bn": "গ্রাটুলীরেন",
+     "bn": "অভিনন্দন জানানো",
+     "en": "to congratulate",
+     "conj": {
+      "ich": "gratuliere",
+      "du": "gratulierst",
+      "er": "gratuliert",
+      "wir": "gratulieren",
+      "ihr": "gratuliert",
+      "sie_pl": "gratulieren"
+     },
+     "example": {
+      "target": "Wir gratulieren dir zum Geburtstag!",
+      "bn": "জন্মদিনে তোমাকে অভিনন্দন!",
+      "en": "We congratulate you on your birthday!"
+     }
+    },
+    {
+     "id": "de-a2-u02-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "danken",
+     "pron_bn": "ডাঙ্কেন",
+     "bn": "ধন্যবাদ দেওয়া",
+     "en": "to thank",
+     "conj": {
+      "ich": "danke",
+      "du": "dankst",
+      "er": "dankt",
+      "wir": "danken",
+      "ihr": "dankt",
+      "sie_pl": "danken"
+     },
+     "example": {
+      "target": "Ich danke dir für das Geschenk.",
+      "bn": "উপহারের জন্য তোমাকে ধন্যবাদ।",
+      "en": "I thank you for the present."
+     }
+    },
+    {
+     "id": "de-a2-u02-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "bringen",
+     "pron_bn": "ব্রিঙেন",
+     "bn": "নিয়ে আসা, এনে দেওয়া",
+     "en": "to bring",
+     "conj": {
+      "ich": "bringe",
+      "du": "bringst",
+      "er": "bringt",
+      "wir": "bringen",
+      "ihr": "bringt",
+      "sie_pl": "bringen"
+     },
+     "example": {
+      "target": "Kannst du mir bitte Wasser bringen?",
+      "bn": "আমাকে একটু পানি এনে দিতে পারবে?",
+      "en": "Can you bring me some water, please?"
+     },
+     "forms": [
+      "gebracht"
+     ]
+    },
+    {
+     "id": "de-a2-u02-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Glückwunsch",
+     "pron_bn": "ডের গ্লুকভুনশ",
+     "bn": "শুভেচ্ছা, অভিনন্দন",
+     "en": "congratulations, good wishes",
+     "gender": "m",
+     "plural": "die Glückwünsche",
+     "example": {
+      "target": "Vielen Dank für eure Glückwünsche!",
+      "bn": "তোমাদের শুভেচ্ছার জন্য অনেক ধন্যবাদ!",
+      "en": "Many thanks for your good wishes!"
+     }
+    },
+    {
+     "id": "de-a2-u02-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "glücklich",
+     "pron_bn": "গ্লুকলিশ",
+     "bn": "সুখী, খুশি",
+     "en": "happy",
+     "example": {
+      "target": "Am Tag der Hochzeit waren alle glücklich.",
+      "bn": "বিয়ের দিন সবাই খুশি ছিল।",
+      "en": "On the wedding day everyone was happy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: শুভেচ্ছা ও দাওয়াত",
+    "en": "Useful phrases: wishes and invitations"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Herzlichen Glückwunsch zum Geburtstag!",
+     "pron_bn": "হের্ৎসলিশেন গ্লুকভুনশ ৎসুম গেবুর্টসটাক",
+     "bn": "শুভ জন্মদিন!",
+     "en": "Happy birthday!",
+     "example": {
+      "target": "Liebe Mina, herzlichen Glückwunsch zum Geburtstag!",
+      "bn": "প্রিয় মিনা, শুভ জন্মদিন!",
+      "en": "Dear Mina, happy birthday!"
+     }
+    },
+    {
+     "id": "de-a2-u02-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Alles Gute!",
+     "pron_bn": "আলেস গুটে",
+     "bn": "সব ভালো হোক! শুভকামনা!",
+     "en": "All the best!",
+     "example": {
+      "target": "Alles Gute zur Hochzeit!",
+      "bn": "বিয়ের জন্য শুভকামনা!",
+      "en": "All the best for your wedding!"
+     }
+    },
+    {
+     "id": "de-a2-u02-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Frohe Weihnachten!",
+     "pron_bn": "ফ্রোয়ে ভাইনাখটেন",
+     "bn": "শুভ বড়দিন!",
+     "en": "Merry Christmas!",
+     "example": {
+      "target": "Frohe Weihnachten, Frau Weber!",
+      "bn": "শুভ বড়দিন, মিসেস ভেবার!",
+      "en": "Merry Christmas, Ms Weber!"
+     }
+    },
+    {
+     "id": "de-a2-u02-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich wünsche dir ein schönes Fest!",
+     "pron_bn": "ইশ ভুনশে ডীয়ার আইন শোনেস ফেস্ট",
+     "bn": "তোমার উৎসব সুন্দর কাটুক!",
+     "en": "I wish you a lovely celebration!",
+     "example": {
+      "target": "Morgen ist das Zuckerfest. Ich wünsche dir ein schönes Fest!",
+      "bn": "কাল রোজার ঈদ। তোমার উৎসব সুন্দর কাটুক! (ঈদ মোবারক!)",
+      "en": "Tomorrow is Eid al-Fitr. I wish you a lovely celebration!"
+     }
+    },
+    {
+     "id": "de-a2-u02-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Vielen Dank für die Einladung!",
+     "pron_bn": "ফীলেন ডাঙ্ক ফুর ডি আইনলাডুং",
+     "bn": "দাওয়াতের জন্য অনেক ধন্যবাদ!",
+     "en": "Thank you very much for the invitation!",
+     "example": {
+      "target": "Vielen Dank für die Einladung! Ich komme gern.",
+      "bn": "দাওয়াতের জন্য অনেক ধন্যবাদ! আমি সানন্দে আসব।",
+      "en": "Thank you very much for the invitation! I will be happy to come."
+     }
+    },
+    {
+     "id": "de-a2-u02-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich komme gern.",
+     "pron_bn": "ইশ কমে গের্ন",
+     "bn": "আমি সানন্দে আসব।",
+     "en": "I'd be happy to come.",
+     "example": {
+      "target": "Am Samstag? Ja, ich komme gern.",
+      "bn": "শনিবার? হ্যাঁ, আমি সানন্দে আসব।",
+      "en": "On Saturday? Yes, I'd be happy to come."
+     }
+    },
+    {
+     "id": "de-a2-u02-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Leider kann ich nicht kommen.",
+     "pron_bn": "লাইডার কান ইশ নিশট কমেন",
+     "bn": "দুঃখিত, আমি আসতে পারব না।",
+     "en": "Unfortunately I can't come.",
+     "example": {
+      "target": "Danke für die Einladung, aber leider kann ich nicht kommen.",
+      "bn": "দাওয়াতের জন্য ধন্যবাদ, কিন্তু দুঃখিত, আমি আসতে পারব না।",
+      "en": "Thanks for the invitation, but unfortunately I can't come."
+     }
+    },
+    {
+     "id": "de-a2-u02-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das gefällt mir sehr gut.",
+     "pron_bn": "ডাস গেফেল্ট মীয়ার জেয়ার গুট",
+     "bn": "এটা আমার খুব ভালো লেগেছে।",
+     "en": "I like that very much.",
+     "example": {
+      "target": "Danke für das Geschenk! Das gefällt mir sehr gut.",
+      "bn": "উপহারের জন্য ধন্যবাদ! এটা আমার খুব ভালো লেগেছে।",
+      "en": "Thanks for the present! I like it very much."
+     }
+    },
+    {
+     "id": "de-a2-u02-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist für dich.",
+     "pron_bn": "ডাস ইস্ট ফুর ডিশ",
+     "bn": "এটা তোমার জন্য।",
+     "en": "This is for you.",
+     "example": {
+      "target": "Hier, das ist für dich. Alles Gute!",
+      "bn": "এই নাও, এটা তোমার জন্য। শুভকামনা!",
+      "en": "Here, this is for you. All the best!"
+     }
+    },
+    {
+     "id": "de-a2-u02-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kannst du mir helfen?",
+     "pron_bn": "কান্সট ডু মীয়ার হেলফেন",
+     "bn": "তুমি কি আমাকে সাহায্য করতে পারবে?",
+     "en": "Can you help me?",
+     "example": {
+      "target": "Ich habe viele Gäste. Kannst du mir helfen?",
+      "bn": "আমার অনেক অতিথি। তুমি কি আমাকে সাহায্য করতে পারবে?",
+      "en": "I have a lot of guests. Can you help me?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: উপহার ও সাহায্য",
+    "en": "Full sentences: presents and help"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich schenke meiner Mutter Blumen.",
+     "pron_bn": "ইশ শেঙ্কে মাইনার মুটার ব্লুমেন",
+     "bn": "আমি আমার মাকে ফুল উপহার দিই।",
+     "en": "I give my mother flowers.",
+     "example": {
+      "target": "Zum Geburtstag schenke ich meiner Mutter Blumen.",
+      "bn": "জন্মদিনে আমি আমার মাকে ফুল উপহার দিই।",
+      "en": "For her birthday I give my mother flowers."
+     }
+    },
+    {
+     "id": "de-a2-u02-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zum Zuckerfest besuchen wir unsere Familie in Sylhet.",
+     "pron_bn": "ৎসুম ৎসুকারফেস্ট বেজুখেন ভীয়ার উনজেরে ফামিলিয়ে ইন সিলেট",
+     "bn": "রোজার ঈদে আমরা সিলেটে আমাদের পরিবারের কাছে যাই।",
+     "en": "For Eid al-Fitr we visit our family in Sylhet.",
+     "example": {
+      "target": "Zum Zuckerfest besuchen wir unsere Familie in Sylhet und feiern zusammen.",
+      "bn": "রোজার ঈদে আমরা সিলেটে পরিবারের কাছে যাই আর একসাথে উদযাপন করি।",
+      "en": "For Eid al-Fitr we visit our family in Sylhet and celebrate together."
+     }
+    },
+    {
+     "id": "de-a2-u02-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Jacke gefällt mir sehr gut.",
+     "pron_bn": "ডি ইয়াকে গেফেল্ট মীয়ার জেয়ার গুট",
+     "bn": "জ্যাকেটটা আমার খুব ভালো লাগছে।",
+     "en": "I like the jacket very much.",
+     "example": {
+      "target": "Die Jacke gefällt mir sehr gut, aber sie ist zu teuer.",
+      "bn": "জ্যাকেটটা আমার খুব ভালো লাগছে, কিন্তু এটা খুব দামি।",
+      "en": "I like the jacket very much, but it is too expensive."
+     }
+    },
+    {
+     "id": "de-a2-u02-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich helfe dir in der Küche.",
+     "pron_bn": "ইশ হেলফে ডীয়ার ইন ডের কুশে",
+     "bn": "আমি রান্নাঘরে তোমাকে সাহায্য করি।",
+     "en": "I'll help you in the kitchen.",
+     "example": {
+      "target": "Du hast viele Gäste? Ich helfe dir in der Küche.",
+      "bn": "তোমার অনেক অতিথি? আমি রান্নাঘরে তোমাকে সাহায্য করব।",
+      "en": "You have a lot of guests? I'll help you in the kitchen."
+     }
+    },
+    {
+     "id": "de-a2-u02-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wem gehört das Handy? – Es gehört ihm.",
+     "pron_bn": "ভেম গেহোর্ট ডাস হ্যান্ডি - এস গেহোর্ট ঈম",
+     "bn": "মোবাইলটা কার? – এটা ওর (ছেলেটির)।",
+     "en": "Whose phone is this? – It's his.",
+     "example": {
+      "target": "Wem gehört das Handy? – Es gehört ihm, dem Mann dort.",
+      "bn": "মোবাইলটা কার? – এটা ওর, ওই লোকটার।",
+      "en": "Whose phone is this? – It's his, that man's over there."
+     }
+    },
+    {
+     "id": "de-a2-u02-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir laden euch zu unserer Hochzeit ein.",
+     "pron_bn": "ভীয়ার লাডেন অয়শ ৎসু উনজেরার হখৎসাইট আইন",
+     "bn": "আমরা তোমাদের আমাদের বিয়েতে দাওয়াত দিচ্ছি।",
+     "en": "We are inviting you to our wedding.",
+     "example": {
+      "target": "Wir laden euch zu unserer Hochzeit im Mai ein.",
+      "bn": "আমরা মে মাসে আমাদের বিয়েতে তোমাদের দাওয়াত দিচ্ছি।",
+      "en": "We are inviting you to our wedding in May."
+     }
+    },
+    {
+     "id": "de-a2-u02-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kannst du ihr das Geschenk geben?",
+     "pron_bn": "কান্সট ডু ঈয়ার ডাস গেশেঙ্ক গেবেন",
+     "bn": "তুমি কি ওকে (মেয়েটিকে) উপহারটা দিতে পারবে?",
+     "en": "Can you give her the present?",
+     "example": {
+      "target": "Mina ist im Büro. Kannst du ihr das Geschenk geben?",
+      "bn": "মিনা অফিসে আছে। তুমি কি ওকে উপহারটা দিতে পারবে?",
+      "en": "Mina is in the office. Can you give her the present?"
+     }
+    },
+    {
+     "id": "de-a2-u02-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Kollegen haben mir zum Geburtstag gratuliert.",
+     "pron_bn": "মাইনে কলেগেন হাবেন মীয়ার ৎসুম গেবুর্টসটাক গ্রাটুলীর্ট",
+     "bn": "আমার সহকর্মীরা জন্মদিনে আমাকে অভিনন্দন জানিয়েছে।",
+     "en": "My colleagues congratulated me on my birthday.",
+     "example": {
+      "target": "Meine Kollegen haben mir zum Geburtstag gratuliert und einen Kuchen gebracht.",
+      "bn": "আমার সহকর্মীরা জন্মদিনে আমাকে অভিনন্দন জানিয়েছে আর একটা কেক এনেছে।",
+      "en": "My colleagues congratulated me on my birthday and brought a cake."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Dativ সর্বনাম ও Dativ ক্রিয়া",
+    "en": "Grammar: dative pronouns and dative verbs"
+   },
+   "explain": {
+    "bn": "১) Dativ হলো 'কাকে / কার জন্য' — যে মানুষ কিছু পায় বা যার জন্য কিছু হয়। প্রশ্ন: Wem? (কাকে?)। Wem schenkst du die Blumen? – Meiner Mutter।\n২) Dativ সর্বনাম মুখস্থ করুন: ich → mir, du → dir, er → ihm, sie → ihr, es → ihm, wir → uns, ihr → euch, sie → ihnen, Sie → Ihnen। খেয়াল করুন: ihr দুইবার আসে — 'মেয়েটিকে' (Dativ) আর 'তোমরা' (কর্তা)।\n৩) geben, schenken, bringen-এ দুটো কর্ম থাকে: মানুষ (Dativ) + জিনিস (Akkusativ): Ich schenke meiner Mutter (কাকে) eine Tasche (কী)। Dativ সর্বনাম সাধারণত জিনিসের আগে বসে: Ich gebe dir das Buch।\n৪) কিছু ক্রিয়ার পরে একটাই কর্ম, কিন্তু সবসময় Dativ: helfen, danken, gratulieren, gehören, gefallen। তাই Ich helfe dir (dich নয়!), Ich danke Ihnen।\n৫) gefallen উল্টো চলে: যেটা ভালো লাগে সেটা কর্তা, মানুষটা Dativ: Die Jacke gefällt mir। বহুবচনে: Die Blumen gefallen mir। আর্টিকেলের Dativ: dem Mann, der Frau, dem Kind, den Kindern (বহুবচনে -n)।",
+    "en": "1) The dative means 'to whom / for whom' — the person who receives something. Question: Wem? (to whom?). Wem schenkst du die Blumen? – Meiner Mutter.\n2) Learn the dative pronouns: ich → mir, du → dir, er → ihm, sie → ihr, es → ihm, wir → uns, ihr → euch, sie → ihnen, Sie → Ihnen. Note: ihr appears twice — 'to her' (dative) and 'you all' (subject).\n3) geben, schenken, bringen have two objects: person (dative) + thing (accusative): Ich schenke meiner Mutter (to whom) eine Tasche (what). A dative pronoun usually comes before the thing: Ich gebe dir das Buch.\n4) Some verbs have only one object, but it is always dative: helfen, danken, gratulieren, gehören, gefallen. So Ich helfe dir (not dich!), Ich danke Ihnen.\n5) gefallen works the other way round: the thing liked is the subject, the person is dative: Die Jacke gefällt mir. Plural: Die Blumen gefallen mir. Dative articles: dem Mann, der Frau, dem Kind, den Kindern (plural adds -n)."
+   },
+   "table": [
+    [
+     "Nominativ",
+     "Dativ",
+     "Beispiel"
+    ],
+    [
+     "ich",
+     "mir",
+     "Hilfst du mir?"
+    ],
+    [
+     "du",
+     "dir",
+     "Das gefällt dir."
+    ],
+    [
+     "er / es",
+     "ihm",
+     "Ich gebe ihm das Buch."
+    ],
+    [
+     "sie",
+     "ihr",
+     "Wir gratulieren ihr."
+    ],
+    [
+     "wir",
+     "uns",
+     "Kannst du uns helfen?"
+    ],
+    [
+     "ihr",
+     "euch",
+     "Gehört das euch?"
+    ],
+    [
+     "sie",
+     "ihnen",
+     "Ich danke ihnen."
+    ],
+    [
+     "Sie",
+     "Ihnen",
+     "Wie gefällt es Ihnen?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u02-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich ↔ mir · du ↔ dir",
+     "pron_bn": "ইশ ↔ মীয়ার · ডু ↔ ডীয়ার",
+     "bn": "Dativ: আমাকে, তোমাকে",
+     "en": "dative: (to) me, (to) you",
+     "example": {
+      "target": "Hilfst du mir? – Ja, ich helfe dir.",
+      "bn": "তুমি কি আমাকে সাহায্য করবে? – হ্যাঁ, আমি তোমাকে সাহায্য করব।",
+      "en": "Will you help me? – Yes, I'll help you."
+     }
+    },
+    {
+     "id": "de-a2-u02-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "er ↔ ihm · sie ↔ ihr · es ↔ ihm",
+     "pron_bn": "এয়ার ↔ ঈম · জি ↔ ঈয়ার · এস ↔ ঈম",
+     "bn": "Dativ: তাকে (ছেলে), তাকে (মেয়ে)",
+     "en": "dative: (to) him, (to) her, (to) it",
+     "example": {
+      "target": "Mina hat heute Geburtstag. Wir gratulieren ihr.",
+      "bn": "আজ মিনার জন্মদিন। আমরা ওকে অভিনন্দন জানাই।",
+      "en": "It's Mina's birthday today. We congratulate her."
+     }
+    },
+    {
+     "id": "de-a2-u02-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir ↔ uns · ihr ↔ euch · sie ↔ ihnen · Sie ↔ Ihnen",
+     "pron_bn": "ভীয়ার ↔ উন্স · ঈয়ার ↔ অয়শ · জি ↔ ঈনেন · জি ↔ ঈনেন",
+     "bn": "Dativ: আমাদের, তোমাদের, তাদের, আপনাকে",
+     "en": "dative: (to) us, (to) you (plural), (to) them, (to) you (polite)",
+     "example": {
+      "target": "Die Nachbarn helfen uns, und wir danken ihnen.",
+      "bn": "প্রতিবেশীরা আমাদের সাহায্য করেন, আর আমরা তাদের ধন্যবাদ দিই।",
+      "en": "The neighbours help us, and we thank them."
+     }
+    },
+    {
+     "id": "de-a2-u02-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "helfen · danken · gratulieren · gehören · gefallen + Dativ",
+     "pron_bn": "হেলফেন · ডাঙ্কেন · গ্রাটুলীরেন · গেহোরেন · গেফালেন + ডাটিফ",
+     "bn": "যে ক্রিয়ার পরে সবসময় Dativ",
+     "en": "verbs that always take the dative",
+     "example": {
+      "target": "Kannst du mir helfen? Ich danke dir!",
+      "bn": "তুমি কি আমাকে সাহায্য করতে পারবে? তোমাকে ধন্যবাদ!",
+      "en": "Can you help me? Thank you!"
+     }
+    },
+    {
+     "id": "de-a2-u02-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "jemandem etwas geben · schenken · bringen",
+     "pron_bn": "ইয়েমান্ডেম এটভাস গেবেন · শেঙ্কেন · ব্রিঙেন",
+     "bn": "কাউকে কিছু দেওয়া, উপহার দেওয়া, এনে দেওয়া — মানুষটা ডাটিভে",
+     "en": "to give, present, bring someone something — the person is dative",
+     "example": {
+      "target": "Kannst du dem Kind das Geschenk geben?",
+      "bn": "তুমি কি বাচ্চাটাকে উপহারটা দিতে পারবে?",
+      "en": "Can you give the child the present?"
+     }
+    },
+    {
+     "id": "de-a2-u02-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wem gehört das? · Wie gefällt dir …?",
+     "pron_bn": "ভেম গেহোর্ট ডাস · ভি গেফেল্ট ডীয়ার",
+     "bn": "এটা কার? · … তোমার কেমন লাগছে?",
+     "en": "Whose is this? · How do you like …?",
+     "example": {
+      "target": "Wie gefällt dir die Party? – Sehr gut!",
+      "bn": "পার্টিটা তোমার কেমন লাগছে? – খুব ভালো!",
+      "en": "How do you like the party? – Very much!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u02-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক Dativ সর্বনাম লিখুন।",
+      "en": "Write the correct dative pronoun."
+     },
+     "explain": {
+      "bn": "Mina = sie → Dativ: ihr।",
+      "en": "Mina = sie → dative: ihr."
+     },
+     "target": "Mina hat Geburtstag. Ich schenke ___ eine Tasche.",
+     "answer": "ihr"
+    },
+    {
+     "id": "de-a2-u02-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপ বেছে নিন।",
+      "en": "Choose the correct form."
+     },
+     "explain": {
+      "bn": "gefallen + Dativ: du → dir।",
+      "en": "gefallen takes the dative: du → dir."
+     },
+     "target": "Rafi, wie gefällt ___ die Party?",
+     "options": [
+      "dich",
+      "dir",
+      "du"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u02-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক Dativ সর্বনাম লিখুন।",
+      "en": "Write the correct dative pronoun."
+     },
+     "explain": {
+      "bn": "helfen + Dativ: wir → uns।",
+      "en": "helfen takes the dative: wir → uns."
+     },
+     "target": "Wir haben viel Arbeit. Kannst du ___ helfen?",
+     "answer": "uns"
+    },
+    {
+     "id": "de-a2-u02-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান: 'আমি তোমাকে একটা কেক এনে দিচ্ছি।'",
+      "en": "Put the words in order: 'I am bringing you a cake.'"
+     },
+     "explain": {
+      "bn": "ক্রিয়া দ্বিতীয় স্থানে; Dativ সর্বনাম (dir) জিনিসের (einen Kuchen) আগে।",
+      "en": "Verb in position 2; the dative pronoun (dir) before the thing (einen Kuchen)."
+     },
+     "answer": [
+      "Ich",
+      "bringe",
+      "dir",
+      "einen",
+      "Kuchen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ঈদের দাওয়াত",
+    "en": "Reading: an Eid invitation"
+   },
+   "text": {
+    "target": "Liebe Laura, nächste Woche ist das Zuckerfest. Das ist das Fest nach dem Ramadan, und es ist für uns so wichtig wie Weihnachten für viele Deutsche. Wir feiern am Samstag ab 14 Uhr bei uns zu Hause, und ich möchte dich herzlich einladen. Meine Mutter kocht Biryani und macht viele Süßigkeiten. Meine Geschwister kommen auch, und unsere Nachbarn bringen einen Kuchen mit. Du musst kein Geschenk mitbringen! Bei uns bekommen nur die Kinder Geschenke, meistens Geld oder neue Kleidung. Wenn du möchtest, kannst du Jonas mitbringen. Er hat mir letzten Monat beim Umzug geholfen, und ich möchte ihm danken. Bitte schreib mir bis Donnerstag, ob ihr kommt. Ich freue mich auf euch! Liebe Grüße, Nusrat",
+    "bn": "প্রিয় লরা, আগামী সপ্তাহে রোজার ঈদ। এটা রমজানের পরের উৎসব, আর আমাদের কাছে এটা ততটাই গুরুত্বপূর্ণ, যতটা অনেক জার্মানের কাছে বড়দিন। আমরা শনিবার দুপুর ২টা থেকে আমাদের বাসায় উদযাপন করব, আর আমি তোমাকে আন্তরিকভাবে দাওয়াত দিতে চাই। আমার মা বিরিয়ানি রাঁধবেন আর অনেক মিষ্টি বানাবেন। আমার ভাইবোনেরাও আসবে, আর আমাদের প্রতিবেশীরা একটা কেক নিয়ে আসবেন। তোমাকে কোনো উপহার আনতে হবে না! আমাদের এখানে শুধু বাচ্চারা উপহার পায়, বেশিরভাগ সময় টাকা বা নতুন জামাকাপড়। তুমি চাইলে ইয়োনাসকে নিয়ে আসতে পারো। সে গত মাসে বাসা বদলাতে আমাকে সাহায্য করেছে, আর আমি তাকে ধন্যবাদ দিতে চাই। দয়া করে বৃহস্পতিবারের মধ্যে আমাকে লিখে জানাও তোমরা আসছ কি না। তোমাদের অপেক্ষায় রইলাম! ভালোবাসা, নুসরাত",
+    "en": "Dear Laura, next week is Eid al-Fitr. It is the festival after Ramadan, and for us it is as important as Christmas is for many Germans. We are celebrating on Saturday from 2 pm at our home, and I would like to invite you warmly. My mother is cooking biryani and making lots of sweets. My brothers and sisters are coming too, and our neighbours are bringing a cake. You don't have to bring a present! With us only the children get presents, usually money or new clothes. If you like, you can bring Jonas. He helped me with my move last month, and I want to thank him. Please write to me by Thursday whether you are coming. I'm looking forward to seeing you! Love, Nusrat"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nächste Woche",
+     "pron_bn": "নেশস্টে ভোখে",
+     "bn": "আগামী সপ্তাহে",
+     "en": "next week",
+     "example": {
+      "target": "Nächste Woche habe ich frei.",
+      "bn": "আগামী সপ্তাহে আমার ছুটি।",
+      "en": "Next week I have time off."
+     }
+    },
+    {
+     "id": "de-a2-u02-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "wichtig",
+     "pron_bn": "ভিশটিশ",
+     "bn": "গুরুত্বপূর্ণ, জরুরি",
+     "en": "important",
+     "example": {
+      "target": "Das Fest ist für meine Familie sehr wichtig.",
+      "bn": "উৎসবটা আমার পরিবারের জন্য খুব গুরুত্বপূর্ণ।",
+      "en": "The festival is very important for my family."
+     }
+    },
+    {
+     "id": "de-a2-u02-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Süßigkeit",
+     "pron_bn": "ডি জুসিশকাইট",
+     "bn": "মিষ্টি, মিষ্টান্ন",
+     "en": "sweet, candy",
+     "gender": "f",
+     "plural": "die Süßigkeiten",
+     "example": {
+      "target": "Zum Zuckerfest essen wir viele Süßigkeiten.",
+      "bn": "রোজার ঈদে আমরা অনেক মিষ্টি খাই।",
+      "en": "For Eid al-Fitr we eat lots of sweets."
+     }
+    },
+    {
+     "id": "de-a2-u02-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "meistens",
+     "pron_bn": "মাইস্টেন্স",
+     "bn": "বেশিরভাগ সময়",
+     "en": "usually, mostly",
+     "example": {
+      "target": "Am Wochenende bin ich meistens zu Hause.",
+      "bn": "সপ্তাহান্তে আমি বেশিরভাগ সময় বাসায় থাকি।",
+      "en": "At the weekend I am usually at home."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u02-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লরাকে একটা উপহার আনতে হবে।",
+      "en": "Laura has to bring a present."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Du musst kein Geschenk mitbringen — উপহার আনতে হবে না।",
+      "en": "The text says: Du musst kein Geschenk mitbringen — no present needed."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u02-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অনুষ্ঠান কবে?",
+      "en": "When is the celebration?"
+     },
+     "explain": {
+      "bn": "am Samstag ab 14 Uhr = শনিবার দুপুর ২টা থেকে।",
+      "en": "am Samstag ab 14 Uhr = on Saturday from 2 pm."
+     },
+     "options": [
+      "am Donnerstag ab 14 Uhr",
+      "am Samstag ab 14 Uhr",
+      "am Sonntag ab 4 Uhr"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u02-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাত কেন ইয়োনাসকে ধন্যবাদ দিতে চান?",
+      "en": "Why does Nusrat want to thank Jonas?"
+     },
+     "explain": {
+      "bn": "Er hat mir beim Umzug geholfen = বাসা বদলাতে সাহায্য করেছে।",
+      "en": "Er hat mir beim Umzug geholfen = he helped her move."
+     },
+     "options": [
+      "Er hat ihr beim Umzug geholfen.",
+      "Er hat ihr ein Geschenk gegeben.",
+      "Er hat Biryani gekocht."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: আব্বুর জন্মদিনের উপহার",
+    "en": "Listening: a birthday present for Dad"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Mina, nächsten Freitag hat Papa Geburtstag. Was schenken wir ihm?",
+     "bn": "মিনা, আগামী শুক্রবার আব্বুর জন্মদিন। আমরা তাঁকে কী উপহার দেব?",
+     "en": "Mina, Dad's birthday is next Friday. What shall we give him?"
+    },
+    {
+     "spk": "B",
+     "text": "Vielleicht ein Buch? Er liest doch so gern.",
+     "bn": "হয়তো একটা বই? উনি তো পড়তে খুব ভালোবাসেন।",
+     "en": "Maybe a book? He loves reading."
+    },
+    {
+     "spk": "A",
+     "text": "Ein Buch hat er letztes Jahr bekommen. Wie findest du eine Uhr?",
+     "bn": "বই তো উনি গত বছর পেয়েছেন। একটা ঘড়ি কেমন হয়?",
+     "en": "He got a book last year. What do you think of a watch?"
+    },
+    {
+     "spk": "B",
+     "text": "Eine Uhr ist zu teuer. Aber eine schöne Tasche gefällt ihm bestimmt.",
+     "bn": "ঘড়ির দাম খুব বেশি। কিন্তু একটা সুন্দর ব্যাগ নিশ্চয়ই ওনার ভালো লাগবে।",
+     "en": "A watch is too expensive. But he will certainly like a nice bag."
+    },
+    {
+     "spk": "A",
+     "text": "Gute Idee! Und Mama? Hilft sie uns beim Kuchen?",
+     "bn": "ভালো বুদ্ধি! আর আম্মু? উনি কি কেক বানাতে আমাদের সাহায্য করবেন?",
+     "en": "Good idea! And Mum? Will she help us with the cake?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, sie backt einen Schokoladenkuchen. Ich kaufe morgen die Tasche.",
+     "bn": "হ্যাঁ, উনি একটা চকলেট কেক বানাবেন। আমি কাল ব্যাগটা কিনব।",
+     "en": "Yes, she is baking a chocolate cake. I'll buy the bag tomorrow."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u02-h01",
+     "type": "word",
+     "pos": "adv",
+     "target": "vielleicht",
+     "pron_bn": "ফীলাইশট",
+     "bn": "হয়তো",
+     "en": "maybe, perhaps",
+     "example": {
+      "target": "Vielleicht komme ich morgen.",
+      "bn": "হয়তো আমি কাল আসব।",
+      "en": "Maybe I'll come tomorrow."
+     }
+    },
+    {
+     "id": "de-a2-u02-h02",
+     "type": "word",
+     "pos": "adv",
+     "target": "bestimmt",
+     "pron_bn": "বেশটিমট",
+     "bn": "নিশ্চয়ই",
+     "en": "certainly, surely",
+     "example": {
+      "target": "Die Blumen gefallen ihr bestimmt.",
+      "bn": "ফুলগুলো নিশ্চয়ই ওর ভালো লাগবে।",
+      "en": "She will certainly like the flowers."
+     }
+    },
+    {
+     "id": "de-a2-u02-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tasche",
+     "pron_bn": "ডি টাশে",
+     "bn": "ব্যাগ",
+     "en": "bag",
+     "gender": "f",
+     "plural": "die Taschen",
+     "example": {
+      "target": "Die Tasche gehört meiner Schwester.",
+      "bn": "ব্যাগটা আমার বোনের।",
+      "en": "The bag belongs to my sister."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u02-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কার জন্মদিন?",
+      "en": "Listen: whose birthday is it?"
+     },
+     "explain": {
+      "bn": "Papa hat Geburtstag = আব্বুর জন্মদিন।",
+      "en": "Papa hat Geburtstag = Dad's birthday."
+     },
+     "tts": "Mina, nächsten Freitag hat Papa Geburtstag. Was schenken wir ihm?",
+     "options": [
+      "Mama",
+      "Papa",
+      "Mina"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u02-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ঘড়ি কেন নয়?",
+      "en": "Listen: why not a watch?"
+     },
+     "explain": {
+      "bn": "Eine Uhr ist zu teuer = খুব দামি।",
+      "en": "Eine Uhr ist zu teuer = too expensive."
+     },
+     "tts": "Eine Uhr ist zu teuer. Aber eine schöne Tasche gefällt ihm bestimmt.",
+     "options": [
+      "Sie ist zu teuer.",
+      "Er hat schon eine Uhr.",
+      "Sie gefällt ihm nicht."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u02-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে তারা কী উপহার দেবে?",
+      "en": "Listen: what present do they choose in the end?"
+     },
+     "explain": {
+      "bn": "Ich kaufe morgen die Tasche = ব্যাগ।",
+      "en": "Ich kaufe morgen die Tasche = the bag."
+     },
+     "tts": "Ja, sie backt einen Schokoladenkuchen. Ich kaufe morgen die Tasche.",
+     "options": [
+      "ein Buch",
+      "eine Uhr",
+      "eine Tasche"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা দাওয়াত লিখুন",
+    "en": "Writing: write an invitation"
+   },
+   "task": {
+    "bn": "একজন বন্ধুকে আপনার জন্মদিন বা ঈদের অনুষ্ঠানে দাওয়াত দিয়ে একটা ছোট মেসেজ লিখুন: কী অনুষ্ঠান, কবে, কোথায়, কী আনতে হবে বা হবে না, আর কবের মধ্যে উত্তর দিতে হবে।",
+    "en": "Write a short message inviting a friend to your birthday or Eid celebration: what it is, when, where, what to bring or not, and by when to reply."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "hallo"
+     ],
+     "bn": "সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a greeting"
+    },
+    {
+     "any": [
+      "lade",
+      "einladen",
+      "einladung"
+     ],
+     "bn": "দাওয়াত দিয়েছেন",
+     "en": "You invited your friend"
+    },
+    {
+     "any": [
+      "am ",
+      "um ",
+      "ab "
+     ],
+     "bn": "দিন বা সময় লিখেছেন",
+     "en": "You gave the day or time"
+    },
+    {
+     "any": [
+      "bescheid",
+      "schreib mir",
+      "antworte",
+      "ich freue mich"
+     ],
+     "bn": "উত্তর চেয়েছেন বা আনন্দ জানিয়েছেন",
+     "en": "You asked for a reply or said you look forward to it"
+    },
+    {
+     "any": [
+      "liebe grüße",
+      "viele grüße",
+      "bis bald"
+     ],
+     "bn": "সুন্দরভাবে শেষ করেছেন",
+     "en": "You ended the message properly"
+    }
+   ],
+   "model": {
+    "target": "Liebe Sara, am Samstag habe ich Geburtstag, und ich lade dich herzlich zu meiner Party ein. Wir feiern ab 18 Uhr bei mir zu Hause. Du musst kein Geschenk mitbringen, aber vielleicht einen kleinen Salat? Bitte sag mir bis Donnerstag Bescheid. Ich freue mich auf dich! Liebe Grüße, Mina",
+    "bn": "প্রিয় সারা, শনিবার আমার জন্মদিন, আর আমি তোমাকে আমার পার্টিতে আন্তরিকভাবে দাওয়াত দিচ্ছি। আমরা সন্ধ্যা ৬টা (18 Uhr) থেকে আমার বাসায় উদযাপন করব। তোমাকে কোনো উপহার আনতে হবে না, তবে হয়তো একটু সালাদ? দয়া করে বৃহস্পতিবারের মধ্যে আমাকে জানিও। তোমার অপেক্ষায় রইলাম! ভালোবাসা, মিনা",
+    "en": "Dear Sara, it's my birthday on Saturday, and I warmly invite you to my party. We are celebrating from 6 pm (18 Uhr) at my place. You don't have to bring a present, but maybe a small salad? Please let me know by Thursday. I'm looking forward to seeing you! Love, Mina"
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lade dich zu meiner Geburtstagsparty ein.",
+     "pron_bn": "ইশ লাডে ডিশ ৎসু মাইনার গেবুর্টসটাকসপার্টি আইন",
+     "bn": "আমি তোমাকে আমার জন্মদিনের পার্টিতে দাওয়াত দিচ্ছি।",
+     "en": "I am inviting you to my birthday party.",
+     "example": {
+      "target": "Am Samstag feiere ich, und ich lade dich zu meiner Geburtstagsparty ein.",
+      "bn": "শনিবার আমি উদযাপন করছি, আর তোমাকে আমার জন্মদিনের পার্টিতে দাওয়াত দিচ্ছি।",
+      "en": "On Saturday I am celebrating, and I am inviting you to my birthday party."
+     }
+    },
+    {
+     "id": "de-a2-u02-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bitte sag mir bis Freitag Bescheid.",
+     "pron_bn": "বিটে জাক মীয়ার বিস ফ্রাইটাক বেশাইট",
+     "bn": "দয়া করে শুক্রবারের মধ্যে আমাকে জানিও।",
+     "en": "Please let me know by Friday.",
+     "example": {
+      "target": "Kommst du? Bitte sag mir bis Freitag Bescheid.",
+      "bn": "তুমি আসবে? দয়া করে শুক্রবারের মধ্যে আমাকে জানিও।",
+      "en": "Are you coming? Please let me know by Friday."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u02-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বাংলাদেশের একটা উৎসবের কথা বলুন",
+    "en": "Speaking: talk about a festival in Bangladesh"
+   },
+   "task": {
+    "bn": "মাইক চেপে একজন জার্মান সহকর্মীকে বাংলাদেশের একটা উৎসবের কথা বলুন (যেমন ঈদ বা পহেলা বৈশাখ): কবে, কার সাথে উদযাপন করেন, কে কাকে কী উপহার দেয়, আর আপনার কী ভালো লাগে।",
+    "en": "Hold the mic and tell a German colleague about a festival in Bangladesh (e.g. Eid or Pohela Boishakh): when, who you celebrate with, who gives whom what, and what you like."
+   },
+   "checks": [
+    {
+     "any": [
+      "feiern",
+      "feier"
+     ],
+     "bn": "কীভাবে উদযাপন করেন বলেছেন",
+     "en": "You said how you celebrate"
+    },
+    {
+     "any": [
+      "schenken",
+      "schenke",
+      "geben",
+      "gebe",
+      "bekommen"
+     ],
+     "bn": "উপহারের কথা বলেছেন",
+     "en": "You talked about presents"
+    },
+    {
+     "any": [
+      "mir",
+      "dir",
+      "ihm",
+      "ihr",
+      "uns",
+      "ihnen",
+      "den kindern"
+     ],
+     "bn": "Dativ ব্যবহার করেছেন",
+     "en": "You used the dative"
+    },
+    {
+     "any": [
+      "gefällt",
+      "gefallen"
+     ],
+     "bn": "কী ভালো লাগে বলেছেন",
+     "en": "You said what you like"
+    }
+   ],
+   "model": {
+    "target": "Unser wichtigstes Fest ist das Zuckerfest. Wir feiern es drei Tage mit der ganzen Familie. Am Morgen gehen die Männer in die Moschee. Danach essen wir zusammen. Die Eltern schenken den Kindern Geld und neue Kleider. Mir gefällt das Essen am besten, besonders die Süßigkeiten von meiner Mutter.",
+    "bn": "আমাদের সবচেয়ে গুরুত্বপূর্ণ উৎসব রোজার ঈদ। আমরা পুরো পরিবারের সাথে তিন দিন এটা উদযাপন করি। সকালে পুরুষেরা মসজিদে যান। তারপর আমরা একসাথে খাই। মা-বাবা বাচ্চাদের টাকা আর নতুন জামা উপহার দেন। আমার সবচেয়ে ভালো লাগে খাবার, বিশেষ করে আম্মুর বানানো মিষ্টি।",
+    "en": "Our most important festival is Eid al-Fitr. We celebrate it for three days with the whole family. In the morning the men go to the mosque. After that we eat together. Parents give the children money and new clothes. I like the food best, especially my mother's sweets."
+   },
+   "items": [
+    {
+     "id": "de-a2-u02-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zum Zuckerfest bekommen die Kinder Geld.",
+     "pron_bn": "ৎসুম ৎসুকারফেস্ট বেকমেন ডি কিন্ডার গেল্ট",
+     "bn": "রোজার ঈদে বাচ্চারা টাকা (সালামি) পায়।",
+     "en": "For Eid al-Fitr the children get money.",
+     "example": {
+      "target": "Zum Zuckerfest bekommen die Kinder Geld von den Eltern.",
+      "bn": "রোজার ঈদে বাচ্চারা মা-বাবার কাছ থেকে টাকা (সালামি) পায়।",
+      "en": "For Eid al-Fitr the children get money from their parents."
+     }
+    },
+    {
+     "id": "de-a2-u02-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die neuen Kleider gefallen den Kindern sehr.",
+     "pron_bn": "ডি নয়েন ক্লাইডার গেফালেন ডেন কিন্ডার্ন জেয়ার",
+     "bn": "নতুন জামাগুলো বাচ্চাদের খুব ভালো লাগে।",
+     "en": "The children really like the new clothes.",
+     "example": {
+      "target": "Die neuen Kleider gefallen den Kindern sehr, und sie sind glücklich.",
+      "bn": "নতুন জামাগুলো বাচ্চাদের খুব ভালো লাগে, আর তারা খুশি।",
+      "en": "The children really like the new clothes, and they are happy."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u02-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'das Geschenk' মানে কী?",
+     "en": "What does 'das Geschenk' mean?"
+    },
+    "explain": {
+     "bn": "Geschenk = উপহার; schenken = উপহার দেওয়া।",
+     "en": "Geschenk = present; schenken = to give a present."
+    },
+    "options": [
+     "দাওয়াত / invitation",
+     "উপহার / present",
+     "অতিথি / guest"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বন্ধুর জন্মদিনে কী বলবেন?",
+     "en": "What do you say on a friend's birthday?"
+    },
+    "explain": {
+     "bn": "জন্মদিনে: Herzlichen Glückwunsch zum Geburtstag!",
+     "en": "On a birthday: Herzlichen Glückwunsch zum Geburtstag!"
+    },
+    "options": [
+     "Gute Besserung!",
+     "Herzlichen Glückwunsch zum Geburtstag!",
+     "Guten Appetit!"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Hochzeit' মানে কী?",
+     "en": "What does 'die Hochzeit' mean?"
+    },
+    "explain": {
+     "bn": "Hochzeit = বিয়ের অনুষ্ঠান; heiraten = বিয়ে করা।",
+     "en": "Hochzeit = wedding; heiraten = to get married."
+    },
+    "options": [
+     "বিয়ে / wedding",
+     "জন্মদিন / birthday",
+     "ছুটি / holiday"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u02-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক Dativ সর্বনাম লিখুন।",
+     "en": "Write the correct dative pronoun."
+    },
+    "explain": {
+     "bn": "Rafi = er → Dativ: ihm।",
+     "en": "Rafi = er → dative: ihm."
+    },
+    "target": "Rafi hat morgen Geburtstag. Was schenkst du ___?",
+    "answer": "ihm"
+   },
+   {
+    "id": "de-a2-u02-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "helfen + Dativ: Ich helfe dir।",
+     "en": "helfen takes the dative: Ich helfe dir."
+    },
+    "options": [
+     "Ich helfe dich.",
+     "Ich helfe dir.",
+     "Ich helfe du."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "gefallen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of gefallen."
+    },
+    "explain": {
+     "bn": "die Blumen বহুবচন → gefallen।",
+     "en": "die Blumen is plural → gefallen."
+    },
+    "target": "Die Blumen ___ meiner Mutter sehr.",
+    "answer": "gefallen"
+   },
+   {
+    "id": "de-a2-u02-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Gehört das Handy ___, Herr Fischer?' — সঠিক শব্দ বেছে নিন।",
+     "en": "'Gehört das Handy ___, Herr Fischer?' — choose the correct word."
+    },
+    "explain": {
+     "bn": "Herr Fischer-কে Sie বলা হয় → Dativ: Ihnen।",
+     "en": "Herr Fischer is addressed with Sie → dative: Ihnen."
+    },
+    "options": [
+     "Sie",
+     "Ihnen",
+     "Ihr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q08",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Liebe Kollegen, am Freitag habe ich Geburtstag. Ich bringe Kuchen ins Büro mit. Viele Grüße, Karim' — করিম শুক্রবার অফিসে কেক আনবেন।",
+     "en": "Read: 'Liebe Kollegen, am Freitag habe ich Geburtstag. Ich bringe Kuchen ins Büro mit. Viele Grüße, Karim' — Karim will bring cake to the office on Friday."
+    },
+    "explain": {
+     "bn": "Ich bringe Kuchen ins Büro mit = অফিসে কেক আনব।",
+     "en": "Ich bringe Kuchen ins Büro mit = I'll bring cake to the office."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-a2-u02-q09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wir heiraten! Die Feier ist am 12. Juni in Hamburg. Bitte antwortet bis zum 1. Mai.' — কবের মধ্যে উত্তর দিতে হবে?",
+     "en": "Read: 'Wir heiraten! Die Feier ist am 12. Juni in Hamburg. Bitte antwortet bis zum 1. Mai.' — By when must you reply?"
+    },
+    "explain": {
+     "bn": "bis zum 1. Mai = ১ মে-র মধ্যে।",
+     "en": "bis zum 1. Mai = by 1 May."
+    },
+    "options": [
+     "bis zum 12. Juni",
+     "bis zum 1. Mai",
+     "bis zum 1. Juni"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ব্যাগটা কে কিনবে?",
+     "en": "Listen: who will buy the bag?"
+    },
+    "explain": {
+     "bn": "Ich kaufe morgen die Tasche — বক্তা নিজে (মিনা) কিনবে।",
+     "en": "Ich kaufe morgen die Tasche — the speaker (Mina) will buy it."
+    },
+    "tts": "Ja, sie backt einen Schokoladenkuchen. Ich kaufe morgen die Tasche.",
+    "options": [
+     "Mama",
+     "Papa",
+     "Mina"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u02-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পার্টি কবে?",
+     "en": "Listen: when is the party?"
+    },
+    "explain": {
+     "bn": "am Samstag um acht Uhr = শনিবার আটটায়।",
+     "en": "am Samstag um acht Uhr = on Saturday at eight."
+    },
+    "tts": "Hallo Rafi, ich lade dich zu meiner Party ein. Wir feiern am Samstag um acht Uhr.",
+    "options": [
+     "am Freitag um acht Uhr",
+     "am Samstag um acht Uhr",
+     "am Samstag um sechs Uhr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u02-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি তোমাকে সাহায্য করছি।'",
+     "en": "Write in German: 'I am helping you.' (informal)"
+    },
+    "explain": {
+     "bn": "helfen + Dativ: Ich helfe dir।",
+     "en": "helfen + dative: Ich helfe dir."
+    },
+    "answer": [
+     "Ich helfe dir.",
+     "Ich helfe dir"
+    ]
+   },
+   {
+    "id": "de-a2-u02-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "einladen আলাদা হয়: lade … ein; ein একদম শেষে।",
+     "en": "einladen separates: lade … ein; ein goes at the end."
+    },
+    "answer": [
+     "Ich",
+     "lade",
+     "dich",
+     "zum",
+     "Essen",
+     "ein."
+    ]
+   },
+   {
+    "id": "de-a2-u02-q14",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "দাওয়াত পেয়ে আসতে পারবেন না। কী লিখবেন?",
+     "en": "You got an invitation but can't come. What do you write?"
+    },
+    "explain": {
+     "bn": "ভদ্রভাবে না বলা: Danke …, aber leider kann ich nicht kommen।",
+     "en": "A polite no: Danke …, aber leider kann ich nicht kommen."
+    },
+    "options": [
+     "Danke für die Einladung, aber leider kann ich nicht kommen.",
+     "Ich komme gern, bis Samstag!",
+     "Herzlichen Glückwunsch zum Geburtstag!"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

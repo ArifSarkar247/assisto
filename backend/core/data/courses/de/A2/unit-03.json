@@ -1,0 +1,1724 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 3,
+ "id": "de-a2-u03",
+ "version": 1,
+ "title": {
+  "bn": "বাসা খোঁজা ও বাসা বদল",
+  "en": "Finding a flat and moving"
+ },
+ "can_do": {
+  "bn": "বাসার বিজ্ঞাপন আর বাড়ির নিয়মকানুন (Hausordnung) বুঝতে পারবেন, বাড়িওয়ালার কাছে ভাড়া, জামানত ও দেখার সময় জিজ্ঞেস করতে পারবেন, বাসা বদলের দিনে বলতে পারবেন কোন জিনিস কোথায় রাখবেন, আর দুই-মুখী প্রিপজিশন দিয়ে stellen/stehen, legen/liegen, hängen ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Understand flat ads and house rules (Hausordnung), ask a landlord about rent, deposit and viewings, say where things go on moving day, and use stellen/stehen, legen/liegen and hängen correctly with two-way prepositions."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাসা খোঁজা ও বাসা বদল",
+    "en": "Words: flat hunting and moving"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Anzeige",
+     "pron_bn": "ডি আনৎসাইগে",
+     "bn": "বিজ্ঞাপন",
+     "en": "advertisement, ad",
+     "gender": "f",
+     "plural": "die Anzeigen",
+     "example": {
+      "target": "Ich lese jeden Tag die Anzeigen für Wohnungen.",
+      "bn": "আমি প্রতিদিন বাসার বিজ্ঞাপনগুলো পড়ি।",
+      "en": "I read the flat ads every day."
+     }
+    },
+    {
+     "id": "de-a2-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vermieter",
+     "pron_bn": "ডের ফেয়ারমীটার",
+     "bn": "বাড়িওয়ালা",
+     "en": "landlord",
+     "gender": "m",
+     "plural": "die Vermieter",
+     "example": {
+      "target": "Ich rufe morgen den Vermieter an.",
+      "bn": "আমি কাল বাড়িওয়ালাকে ফোন করব।",
+      "en": "I'll call the landlord tomorrow."
+     },
+     "note": {
+      "bn": "মহিলা হলে: die Vermieterin।",
+      "en": "For a woman: die Vermieterin."
+     }
+    },
+    {
+     "id": "de-a2-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mieter",
+     "pron_bn": "ডের মীটার",
+     "bn": "ভাড়াটে",
+     "en": "tenant",
+     "gender": "m",
+     "plural": "die Mieter",
+     "example": {
+      "target": "Alle Mieter müssen die Hausordnung lesen.",
+      "bn": "সব ভাড়াটেকে বাড়ির নিয়মকানুন পড়তে হবে।",
+      "en": "All tenants have to read the house rules."
+     }
+    },
+    {
+     "id": "de-a2-u03-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kaution",
+     "pron_bn": "ডি কাউৎসিওন",
+     "bn": "জামানত (অগ্রিম)",
+     "en": "deposit",
+     "gender": "f",
+     "plural": "die Kautionen",
+     "example": {
+      "target": "Die Kaution kostet 1200 Euro.",
+      "bn": "জামানত ১২০০ ইউরো।",
+      "en": "The deposit is 1200 euros."
+     },
+     "note": {
+      "bn": "বাসা ছাড়ার সময় জামানত ফেরত পাওয়া যায়, যদি কোনো ক্ষতি না হয়।",
+      "en": "You get the deposit back when you move out if nothing is damaged."
+     }
+    },
+    {
+     "id": "de-a2-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nebenkosten",
+     "pron_bn": "ডি নেবেনকস্টেন",
+     "bn": "বাড়তি খরচ (পানি, হিটিং, ময়লা ইত্যাদি)",
+     "en": "additional costs, utilities",
+     "gender": "f",
+     "plural": "die Nebenkosten",
+     "example": {
+      "target": "Wie hoch sind die Nebenkosten?",
+      "bn": "বাড়তি খরচ কত?",
+      "en": "How high are the additional costs?"
+     },
+     "plural_only": true,
+     "note": {
+      "bn": "শুধু বহুবচন। Kaltmiete + Nebenkosten = Warmmiete।",
+      "en": "Plural only. Basic rent + utilities = total rent."
+     }
+    },
+    {
+     "id": "de-a2-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Umzug",
+     "pron_bn": "ডের উমৎসুক",
+     "bn": "বাসা বদল",
+     "en": "move (house)",
+     "gender": "m",
+     "plural": "die Umzüge",
+     "example": {
+      "target": "Der Umzug ist am Samstag.",
+      "bn": "বাসা বদল শনিবার।",
+      "en": "The move is on Saturday."
+     }
+    },
+    {
+     "id": "de-a2-u03-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Karton",
+     "pron_bn": "ডের কারটন",
+     "bn": "কার্টন, বাক্স",
+     "en": "cardboard box",
+     "gender": "m",
+     "plural": "die Kartons",
+     "example": {
+      "target": "Ich brauche zehn Kartons für den Umzug.",
+      "bn": "বাসা বদলের জন্য আমার দশটা কার্টন লাগবে।",
+      "en": "I need ten boxes for the move."
+     }
+    },
+    {
+     "id": "de-a2-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Etage",
+     "pron_bn": "ডি এটাশে",
+     "bn": "তলা",
+     "en": "floor, storey",
+     "gender": "f",
+     "plural": "die Etagen",
+     "example": {
+      "target": "Auf welcher Etage wohnen Sie?",
+      "bn": "আপনি কোন তলায় থাকেন?",
+      "en": "Which floor do you live on?"
+     }
+    },
+    {
+     "id": "de-a2-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Aufzug",
+     "pron_bn": "ডের আউফৎসুক",
+     "bn": "লিফট",
+     "en": "lift, elevator",
+     "gender": "m",
+     "plural": "die Aufzüge",
+     "example": {
+      "target": "Gibt es im Haus einen Aufzug?",
+      "bn": "বাড়িতে কি লিফট আছে?",
+      "en": "Is there a lift in the building?"
+     }
+    },
+    {
+     "id": "de-a2-u03-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Keller",
+     "pron_bn": "ডের কেলার",
+     "bn": "মাটির নিচের ঘর (বেসমেন্ট)",
+     "en": "cellar, basement",
+     "gender": "m",
+     "plural": "die Keller",
+     "example": {
+      "target": "Die Fahrräder stehen im Keller.",
+      "bn": "সাইকেলগুলো বেসমেন্টে রাখা আছে।",
+      "en": "The bicycles are in the basement."
+     }
+    },
+    {
+     "id": "de-a2-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Besichtigung",
+     "pron_bn": "ডি বেজিশটিগুং",
+     "bn": "বাসা দেখা (দেখার অ্যাপয়েন্টমেন্ট)",
+     "en": "viewing",
+     "gender": "f",
+     "plural": "die Besichtigungen",
+     "example": {
+      "target": "Die Besichtigung ist am Montag um zehn Uhr.",
+      "bn": "বাসা দেখার সময় সোমবার দশটায়।",
+      "en": "The viewing is on Monday at ten o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u03-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Nachbar",
+     "pron_bn": "ডের নাখবার",
+     "bn": "প্রতিবেশী",
+     "en": "neighbour",
+     "gender": "m",
+     "plural": "die Nachbarn",
+     "example": {
+      "target": "Mein Nachbar ist sehr nett.",
+      "bn": "আমার প্রতিবেশী খুব ভালো মানুষ।",
+      "en": "My neighbour is very nice."
+     },
+     "note": {
+      "bn": "মহিলা হলে: die Nachbarin।",
+      "en": "For a woman: die Nachbarin."
+     }
+    }
+   ],
+   "intro": {
+    "bn": "জার্মানিতে বাসা খোঁজা কঠিন — বিজ্ঞাপনের শব্দ বুঝলে ভাড়া, জামানত আর বাড়তি খরচ নিয়ে ভুল হবে না।",
+    "en": "Finding a flat in Germany is hard — if you understand the ad words, you won't get the rent, deposit and extra costs wrong."
+   }
+  },
+  {
+   "id": "de-a2-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জিনিস রাখা ও আসবাব",
+    "en": "Words: placing things and furniture"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "stellen",
+     "pron_bn": "শটেলেন",
+     "bn": "(খাড়া করে) রাখা",
+     "en": "to put (upright), to stand",
+     "conj": {
+      "ich": "stelle",
+      "du": "stellst",
+      "er": "stellt",
+      "wir": "stellen",
+      "ihr": "stellt",
+      "sie_pl": "stellen"
+     },
+     "example": {
+      "target": "Ich stelle die Lampe auf den Tisch.",
+      "bn": "আমি বাতিটা টেবিলের ওপর রাখি।",
+      "en": "I put the lamp on the table."
+     },
+     "note": {
+      "bn": "Wohin? → Akkusativ।",
+      "en": "Wohin? → accusative."
+     }
+    },
+    {
+     "id": "de-a2-u03-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "stehen",
+     "pron_bn": "শটেয়েন",
+     "bn": "(খাড়া হয়ে) থাকা",
+     "en": "to stand, to be (upright)",
+     "conj": {
+      "ich": "stehe",
+      "du": "stehst",
+      "er": "steht",
+      "wir": "stehen",
+      "ihr": "steht",
+      "sie_pl": "stehen"
+     },
+     "example": {
+      "target": "Die Lampe steht auf dem Tisch.",
+      "bn": "বাতিটা টেবিলের ওপর আছে।",
+      "en": "The lamp is on the table."
+     },
+     "forms": [
+      "gestanden"
+     ],
+     "note": {
+      "bn": "Wo? → Dativ।",
+      "en": "Wo? → dative."
+     }
+    },
+    {
+     "id": "de-a2-u03-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "legen",
+     "pron_bn": "লেগেন",
+     "bn": "(শুইয়ে) রাখা",
+     "en": "to lay, to put (flat)",
+     "conj": {
+      "ich": "lege",
+      "du": "legst",
+      "er": "legt",
+      "wir": "legen",
+      "ihr": "legt",
+      "sie_pl": "legen"
+     },
+     "example": {
+      "target": "Ich lege das Handy auf das Bett.",
+      "bn": "আমি মোবাইলটা বিছানার ওপর রাখি।",
+      "en": "I put the phone on the bed."
+     }
+    },
+    {
+     "id": "de-a2-u03-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "liegen",
+     "pron_bn": "লীগেন",
+     "bn": "(শোয়ানো অবস্থায়) থাকা",
+     "en": "to lie, to be (flat)",
+     "conj": {
+      "ich": "liege",
+      "du": "liegst",
+      "er": "liegt",
+      "wir": "liegen",
+      "ihr": "liegt",
+      "sie_pl": "liegen"
+     },
+     "example": {
+      "target": "Das Handy liegt auf dem Bett.",
+      "bn": "মোবাইলটা বিছানার ওপর আছে।",
+      "en": "The phone is on the bed."
+     },
+     "forms": [
+      "gelegen"
+     ]
+    },
+    {
+     "id": "de-a2-u03-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "hängen",
+     "pron_bn": "হেঙেন",
+     "bn": "ঝোলানো; ঝুলে থাকা",
+     "en": "to hang",
+     "conj": {
+      "ich": "hänge",
+      "du": "hängst",
+      "er": "hängt",
+      "wir": "hängen",
+      "ihr": "hängt",
+      "sie_pl": "hängen"
+     },
+     "example": {
+      "target": "Ich hänge das Bild an die Wand.",
+      "bn": "আমি ছবিটা দেয়ালে ঝোলাই।",
+      "en": "I hang the picture on the wall."
+     },
+     "forms": [
+      "gehangen"
+     ],
+     "note": {
+      "bn": "একই ক্রিয়া দুই অর্থে: an die Wand hängen (Wohin) — an der Wand hängen (Wo)।",
+      "en": "One verb, two uses: an die Wand hängen (where to) — an der Wand hängen (where)."
+     }
+    },
+    {
+     "id": "de-a2-u03-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "umziehen",
+     "pron_bn": "উমৎসীয়েন",
+     "bn": "বাসা বদলানো",
+     "en": "to move (house)",
+     "conj": {
+      "ich": "ziehe um",
+      "du": "ziehst um",
+      "er": "zieht um",
+      "wir": "ziehen um",
+      "ihr": "zieht um",
+      "sie_pl": "ziehen um"
+     },
+     "example": {
+      "target": "Im Mai ziehe ich nach Berlin um.",
+      "bn": "মে মাসে আমি বার্লিনে বাসা বদলাচ্ছি।",
+      "en": "In May I am moving to Berlin."
+     },
+     "forms": [
+      "umgezogen"
+     ],
+     "note": {
+      "bn": "Perfekt: ist umgezogen।",
+      "en": "Perfekt: ist umgezogen."
+     }
+    },
+    {
+     "id": "de-a2-u03-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Regal",
+     "pron_bn": "ডাস রেগাল",
+     "bn": "তাক, শেলফ",
+     "en": "shelf, shelves",
+     "gender": "n",
+     "plural": "die Regale",
+     "example": {
+      "target": "Das Regal steht im Wohnzimmer.",
+      "bn": "শেলফটা বসার ঘরে আছে।",
+      "en": "The shelf is in the living room."
+     }
+    },
+    {
+     "id": "de-a2-u03-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Teppich",
+     "pron_bn": "ডের টেপিশ",
+     "bn": "কার্পেট",
+     "en": "carpet, rug",
+     "gender": "m",
+     "plural": "die Teppiche",
+     "example": {
+      "target": "Wir kaufen einen Teppich für das Wohnzimmer.",
+      "bn": "আমরা বসার ঘরের জন্য একটা কার্পেট কিনছি।",
+      "en": "We are buying a rug for the living room."
+     }
+    },
+    {
+     "id": "de-a2-u03-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bild",
+     "pron_bn": "ডাস বিল্ট",
+     "bn": "ছবি",
+     "en": "picture",
+     "gender": "n",
+     "plural": "die Bilder",
+     "example": {
+      "target": "Das Bild hängt über dem Sofa.",
+      "bn": "ছবিটা সোফার ওপরে ঝুলছে।",
+      "en": "The picture hangs above the sofa."
+     }
+    },
+    {
+     "id": "de-a2-u03-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fenster",
+     "pron_bn": "ডাস ফেন্সটার",
+     "bn": "জানালা",
+     "en": "window",
+     "gender": "n",
+     "plural": "die Fenster",
+     "example": {
+      "target": "Der Tisch steht vor dem Fenster.",
+      "bn": "টেবিলটা জানালার সামনে আছে।",
+      "en": "The table is in front of the window."
+     }
+    },
+    {
+     "id": "de-a2-u03-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wand",
+     "pron_bn": "ডি ভান্ট",
+     "bn": "দেয়াল",
+     "en": "wall",
+     "gender": "f",
+     "plural": "die Wände",
+     "example": {
+      "target": "An der Wand hängt eine Uhr.",
+      "bn": "দেয়ালে একটা ঘড়ি ঝুলছে।",
+      "en": "A clock hangs on the wall."
+     }
+    },
+    {
+     "id": "de-a2-u03-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Boden",
+     "pron_bn": "ডের বোডেন",
+     "bn": "মেঝে",
+     "en": "floor (of a room)",
+     "gender": "m",
+     "plural": "die Böden",
+     "example": {
+      "target": "Die Kartons stehen auf dem Boden.",
+      "bn": "কার্টনগুলো মেঝেতে রাখা আছে।",
+      "en": "The boxes are on the floor."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: বাড়িওয়ালা ও বাসা বদল",
+    "en": "Useful phrases: the landlord and moving"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich interessiere mich für die Wohnung.",
+     "pron_bn": "ইশ ইন্টারেসীরে মিশ ফুর ডি ভোনুং",
+     "bn": "বাসাটার ব্যাপারে আমি আগ্রহী।",
+     "en": "I am interested in the flat.",
+     "example": {
+      "target": "Guten Tag, ich interessiere mich für die Wohnung in der Anzeige.",
+      "bn": "শুভ দিন, বিজ্ঞাপনের বাসাটার ব্যাপারে আমি আগ্রহী।",
+      "en": "Good day, I am interested in the flat in the ad."
+     }
+    },
+    {
+     "id": "de-a2-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann kann ich die Wohnung besichtigen?",
+     "pron_bn": "ভান কান ইশ ডি ভোনুং বেজিশটিগেন",
+     "bn": "কখন বাসাটা দেখতে আসতে পারি?",
+     "en": "When can I view the flat?",
+     "example": {
+      "target": "Wann kann ich die Wohnung besichtigen? Geht es am Montag?",
+      "bn": "কখন বাসাটা দেখতে আসতে পারি? সোমবার হবে?",
+      "en": "When can I view the flat? Is Monday possible?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie hoch ist die Kaution?",
+     "pron_bn": "ভি হোখ ইস্ট ডি কাউৎসিওন",
+     "bn": "জামানত কত?",
+     "en": "How much is the deposit?",
+     "example": {
+      "target": "Die Miete ist gut. Und wie hoch ist die Kaution?",
+      "bn": "ভাড়া ঠিক আছে। আর জামানত কত?",
+      "en": "The rent is fine. And how much is the deposit?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sind die Nebenkosten inklusive?",
+     "pron_bn": "জিন্ড ডি নেবেনকস্টেন ইনক্লুজীভে",
+     "bn": "বাড়তি খরচ কি এর মধ্যে ধরা আছে?",
+     "en": "Are the utilities included?",
+     "example": {
+      "target": "Die Miete ist 600 Euro. Sind die Nebenkosten inklusive?",
+      "bn": "ভাড়া ৬০০ ইউরো। বাড়তি খরচ কি এর মধ্যে ধরা আছে?",
+      "en": "The rent is 600 euros. Are the utilities included?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wohin stellen wir das Sofa?",
+     "pron_bn": "ভোহিন শটেলেন ভীয়ার ডাস জোফা",
+     "bn": "সোফাটা আমরা কোথায় রাখব?",
+     "en": "Where shall we put the sofa?",
+     "example": {
+      "target": "Rafi, wohin stellen wir das Sofa?",
+      "bn": "রাফি, সোফাটা আমরা কোথায় রাখব?",
+      "en": "Rafi, where shall we put the sofa?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo soll der Schrank stehen?",
+     "pron_bn": "ভো জল ডের শ্রাঙ্ক শটেয়েন",
+     "bn": "আলমারিটা কোথায় থাকবে?",
+     "en": "Where should the wardrobe go?",
+     "example": {
+      "target": "Tanvir, wo soll der Schrank stehen?",
+      "bn": "তানভীর, আলমারিটা কোথায় থাকবে?",
+      "en": "Tanvir, where should the wardrobe go?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kannst du mir beim Umzug helfen?",
+     "pron_bn": "কান্সট ডু মীয়ার বাইম উমৎসুক হেলফেন",
+     "bn": "বাসা বদলাতে তুমি কি আমাকে সাহায্য করতে পারবে?",
+     "en": "Can you help me with the move?",
+     "example": {
+      "target": "Am Samstag ziehe ich um. Kannst du mir beim Umzug helfen?",
+      "bn": "শনিবার আমি বাসা বদলাচ্ছি। তুমি কি আমাকে সাহায্য করতে পারবে?",
+      "en": "I am moving on Saturday. Can you help me with the move?"
+     }
+    },
+    {
+     "id": "de-a2-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bitte trennen Sie den Müll.",
+     "pron_bn": "বিটে ট্রেনেন জি ডেন মুল",
+     "bn": "দয়া করে ময়লা আলাদা করে ফেলুন।",
+     "en": "Please separate your rubbish.",
+     "example": {
+      "target": "Bitte trennen Sie den Müll, das ist hier sehr wichtig.",
+      "bn": "দয়া করে ময়লা আলাদা করে ফেলুন, এখানে এটা খুব জরুরি।",
+      "en": "Please separate your rubbish; that is very important here."
+     }
+    },
+    {
+     "id": "de-a2-u03-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Nach zehn Uhr abends ist Ruhezeit.",
+     "pron_bn": "নাখ ৎসেন উয়ার আবেন্টস ইস্ট রুয়েৎসাইট",
+     "bn": "রাত দশটার পর শান্ত থাকার সময়।",
+     "en": "After ten in the evening it is quiet time.",
+     "example": {
+      "target": "Nach zehn Uhr abends ist Ruhezeit, bitte keine laute Musik.",
+      "bn": "রাত দশটার পর শান্ত থাকার সময়, দয়া করে জোরে গান বাজাবেন না।",
+      "en": "After ten in the evening it is quiet time, please no loud music."
+     }
+    },
+    {
+     "id": "de-a2-u03-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Die Wohnung ist ab sofort frei.",
+     "pron_bn": "ডি ভোনুং ইস্ট আপ জোফোর্ট ফ্রাই",
+     "bn": "বাসাটা এখনই খালি আছে।",
+     "en": "The flat is available immediately.",
+     "example": {
+      "target": "Die Wohnung ist ab sofort frei. Wann möchten Sie kommen?",
+      "bn": "বাসাটা এখনই খালি আছে। আপনি কখন আসতে চান?",
+      "en": "The flat is available immediately. When would you like to come?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: কোন জিনিস কোথায়",
+    "en": "Full sentences: what goes where"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich stelle den Tisch in die Küche.",
+     "pron_bn": "ইশ শটেলে ডেন টিশ ইন ডি কুশে",
+     "bn": "আমি টেবিলটা রান্নাঘরে রাখছি।",
+     "en": "I am putting the table in the kitchen.",
+     "example": {
+      "target": "Ich stelle den Tisch in die Küche, dort ist mehr Platz.",
+      "bn": "আমি টেবিলটা রান্নাঘরে রাখছি, সেখানে জায়গা বেশি।",
+      "en": "I am putting the table in the kitchen; there is more space there."
+     }
+    },
+    {
+     "id": "de-a2-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Tisch steht jetzt in der Küche.",
+     "pron_bn": "ডের টিশ শটেট ইয়েৎস্ট ইন ডের কুশে",
+     "bn": "টেবিলটা এখন রান্নাঘরে আছে।",
+     "en": "The table is in the kitchen now.",
+     "example": {
+      "target": "Der Tisch steht jetzt in der Küche, neben dem Fenster.",
+      "bn": "টেবিলটা এখন রান্নাঘরে, জানালার পাশে।",
+      "en": "The table is in the kitchen now, next to the window."
+     }
+    },
+    {
+     "id": "de-a2-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lege den Teppich vor das Sofa.",
+     "pron_bn": "ইশ লেগে ডেন টেপিশ ফোর ডাস জোফা",
+     "bn": "আমি কার্পেটটা সোফার সামনে পাতছি।",
+     "en": "I am putting the rug in front of the sofa.",
+     "example": {
+      "target": "Ich lege den Teppich vor das Sofa, das sieht schön aus.",
+      "bn": "আমি কার্পেটটা সোফার সামনে পাতছি, দেখতে সুন্দর লাগে।",
+      "en": "I am putting the rug in front of the sofa; it looks nice."
+     }
+    },
+    {
+     "id": "de-a2-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Teppich liegt vor dem Sofa.",
+     "pron_bn": "ডের টেপিশ লীগট ফোর ডেম জোফা",
+     "bn": "কার্পেটটা সোফার সামনে পাতা আছে।",
+     "en": "The rug is in front of the sofa.",
+     "example": {
+      "target": "Der Teppich liegt vor dem Sofa, und der Fernseher steht an der Wand.",
+      "bn": "কার্পেটটা সোফার সামনে, আর টিভিটা দেয়ালের পাশে।",
+      "en": "The rug is in front of the sofa, and the TV is against the wall."
+     }
+    },
+    {
+     "id": "de-a2-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir hängen das Bild an die Wand.",
+     "pron_bn": "ভীয়ার হেঙেন ডাস বিল্ট আন ডি ভান্ট",
+     "bn": "আমরা ছবিটা দেয়ালে ঝোলাচ্ছি।",
+     "en": "We are hanging the picture on the wall.",
+     "example": {
+      "target": "Wir hängen das Bild an die Wand über dem Bett.",
+      "bn": "আমরা ছবিটা বিছানার ওপরে দেয়ালে ঝোলাচ্ছি।",
+      "en": "We are hanging the picture on the wall above the bed."
+     }
+    },
+    {
+     "id": "de-a2-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Bild hängt an der Wand neben dem Fenster.",
+     "pron_bn": "ডাস বিল্ট হেঙ্গট আন ডের ভান্ট নেবেন ডেম ফেন্সটার",
+     "bn": "ছবিটা জানালার পাশে দেয়ালে ঝুলছে।",
+     "en": "The picture hangs on the wall next to the window.",
+     "example": {
+      "target": "Das Bild hängt an der Wand neben dem Fenster. Gefällt es dir?",
+      "bn": "ছবিটা জানালার পাশে দেয়ালে ঝুলছে। তোমার ভালো লাগছে?",
+      "en": "The picture hangs on the wall next to the window. Do you like it?"
+     }
+    },
+    {
+     "id": "de-a2-u03-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Lampe steht zwischen dem Bett und dem Schrank.",
+     "pron_bn": "ডি লাম্পে শটেট ৎসভিশেন ডেম বেট উন্ট ডেম শ্রাঙ্ক",
+     "bn": "বাতিটা বিছানা আর আলমারির মাঝখানে আছে।",
+     "en": "The lamp is between the bed and the wardrobe.",
+     "example": {
+      "target": "Die Lampe steht zwischen dem Bett und dem Schrank, neben der Tür.",
+      "bn": "বাতিটা বিছানা আর আলমারির মাঝখানে, দরজার পাশে।",
+      "en": "The lamp is between the bed and the wardrobe, next to the door."
+     }
+    },
+    {
+     "id": "de-a2-u03-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Kartons stehen noch im Keller.",
+     "pron_bn": "ডি কারটন্স শটেয়েন নখ ইম কেলার",
+     "bn": "কার্টনগুলো এখনো বেসমেন্টে আছে।",
+     "en": "The boxes are still in the basement.",
+     "example": {
+      "target": "Die Kartons stehen noch im Keller, wir holen sie morgen.",
+      "bn": "কার্টনগুলো এখনো বেসমেন্টে আছে, আমরা কাল নিয়ে আসব।",
+      "en": "The boxes are still in the basement; we'll get them tomorrow."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: দুই-মুখী প্রিপজিশন (Wohin? / Wo?)",
+    "en": "Grammar: two-way prepositions (Wohin? / Wo?)"
+   },
+   "explain": {
+    "bn": "১) নয়টি প্রিপজিশন কখনো Akkusativ, কখনো Dativ নেয়: in, an, auf, unter, über, vor, hinter, neben, zwischen। এদের বলে Wechselpräpositionen (দুই-মুখী প্রিপজিশন)।\n২) নিয়ম একটাই প্রশ্ন দিয়ে: Wohin? (কোথায় যাচ্ছে — নড়াচড়া, জায়গা বদল) → Akkusativ। Wo? (কোথায় আছে — স্থির অবস্থান) → Dativ। Ich gehe in die Küche (Wohin?) — Ich bin in der Küche (Wo?)।\n৩) জোড়া ক্রিয়া মনে রাখুন: stellen (খাড়া করে রাখা) → stehen (খাড়া থাকা); legen (শুইয়ে রাখা) → liegen (শোয়ানো থাকা); hängen (ঝোলানো) → hängen (ঝুলে থাকা)। stellen/legen/hängen + Akkusativ: Ich stelle den Stuhl an den Tisch। stehen/liegen/hängen + Dativ: Der Stuhl steht am Tisch।\n৪) আর্টিকেল বদল: der → den (Akk.) / dem (Dat.); die → die / der; das → das / dem; বহুবচন die → die / den (+ n)। ছোট রূপ: in dem = im, in das = ins, an dem = am, an das = ans।\n৫) কাজের টিপ: বোতল, আলমারি, ল্যাম্প খাড়া থাকে (stehen); মোবাইল, কার্পেট, বই শোয়ানো থাকে (liegen); ছবি, ঘড়ি, জামা ঝোলে (hängen)।",
+    "en": "1) Nine prepositions take either the accusative or the dative: in, an, auf, unter, über, vor, hinter, neben, zwischen. They are called Wechselpräpositionen (two-way prepositions).\n2) One question decides: Wohin? (where to — movement, change of place) → accusative. Wo? (where — fixed position) → dative. Ich gehe in die Küche (Wohin?) — Ich bin in der Küche (Wo?).\n3) Remember the verb pairs: stellen (put upright) → stehen (stand); legen (lay down) → liegen (lie); hängen (hang up) → hängen (be hanging). stellen/legen/hängen + accusative: Ich stelle den Stuhl an den Tisch. stehen/liegen/hängen + dative: Der Stuhl steht am Tisch.\n4) Article changes: der → den (acc.) / dem (dat.); die → die / der; das → das / dem; plural die → die / den (+ n). Short forms: in dem = im, in das = ins, an dem = am, an das = ans.\n5) Practical tip: bottles, wardrobes and lamps stand (stehen); phones, rugs and books lie (liegen); pictures, clocks and clothes hang (hängen)."
+   },
+   "table": [
+    [
+     "",
+     "Wohin? (Akkusativ)",
+     "Wo? (Dativ)"
+    ],
+    [
+     "der Tisch",
+     "auf den Tisch",
+     "auf dem Tisch"
+    ],
+    [
+     "die Wand",
+     "an die Wand",
+     "an der Wand"
+    ],
+    [
+     "das Regal",
+     "ins Regal",
+     "im Regal"
+    ],
+    [
+     "die Kartons",
+     "in die Kartons",
+     "in den Kartons"
+    ],
+    [
+     "Verb",
+     "stellen · legen · hängen",
+     "stehen · liegen · hängen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wohin? + Akkusativ: in den · in die · ins",
+     "pron_bn": "ভোহিন + আকুজাটিফ: ইন ডেন · ইন ডি · ইন্স",
+     "bn": "কোথায় (যাচ্ছে)? — নড়াচড়া, তাই Akkusativ",
+     "en": "where to? — movement, so accusative",
+     "example": {
+      "target": "Ich stelle den Stuhl in die Küche.",
+      "bn": "আমি চেয়ারটা রান্নাঘরে রাখছি।",
+      "en": "I am putting the chair in the kitchen."
+     }
+    },
+    {
+     "id": "de-a2-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo? + Dativ: im · in der · im",
+     "pron_bn": "ভো + ডাটিফ: ইম · ইন ডের · ইম",
+     "bn": "কোথায় (আছে)? — স্থির অবস্থান, তাই Dativ",
+     "en": "where? — position, so dative",
+     "example": {
+      "target": "Der Stuhl steht in der Küche.",
+      "bn": "চেয়ারটা রান্নাঘরে আছে।",
+      "en": "The chair is in the kitchen."
+     }
+    },
+    {
+     "id": "de-a2-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "stellen ↔ stehen · legen ↔ liegen · hängen ↔ hängen",
+     "pron_bn": "শটেলেন ↔ শটেয়েন · লেগেন ↔ লীগেন · হেঙেন ↔ হেঙেন",
+     "bn": "রাখা (কাজ) ↔ থাকা (অবস্থা)",
+     "en": "putting (action) ↔ being there (position)",
+     "example": {
+      "target": "Wir müssen die Lampe neben das Bett stellen. Dort soll sie stehen.",
+      "bn": "আমাদের বাতিটা বিছানার পাশে রাখতে হবে। ওখানেই এটা থাকবে।",
+      "en": "We have to put the lamp next to the bed. That's where it should stand."
+     }
+    },
+    {
+     "id": "de-a2-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in · an · auf · unter · über · vor · hinter · neben · zwischen",
+     "pron_bn": "ইন · আন · আউফ · উন্টার · উবার · ফোর · হিন্টার · নেবেন · ৎসভিশেন",
+     "bn": "নয়টি দুই-মুখী প্রিপজিশন (Wechselpräpositionen)",
+     "en": "the nine two-way prepositions",
+     "example": {
+      "target": "Die Tasche liegt unter dem Tisch, und die Schuhe stehen hinter der Tür.",
+      "bn": "ব্যাগটা টেবিলের নিচে, আর জুতাগুলো দরজার পেছনে।",
+      "en": "The bag is under the table, and the shoes are behind the door."
+     }
+    },
+    {
+     "id": "de-a2-u03-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "an die Wand ↔ an der Wand",
+     "pron_bn": "আন ডি ভান্ট ↔ আন ডের ভান্ট",
+     "bn": "দেয়ালে (ঝোলানো) ↔ দেয়ালে (ঝুলছে)",
+     "en": "onto the wall ↔ on the wall",
+     "example": {
+      "target": "Ich hänge die Uhr an die Wand. Jetzt hängt sie an der Wand.",
+      "bn": "আমি ঘড়িটা দেয়ালে ঝোলাই। এখন এটা দেয়ালে ঝুলছে।",
+      "en": "I hang the clock on the wall. Now it is hanging on the wall."
+     }
+    },
+    {
+     "id": "de-a2-u03-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "auf den Boden ↔ auf dem Boden",
+     "pron_bn": "আউফ ডেন বোডেন ↔ আউফ ডেম বোডেন",
+     "bn": "মেঝেতে (রাখা) ↔ মেঝেতে (আছে)",
+     "en": "onto the floor ↔ on the floor",
+     "example": {
+      "target": "Wir legen den Teppich auf den Boden. Jetzt liegt er auf dem Boden.",
+      "bn": "আমরা কার্পেটটা মেঝেতে পাতি। এখন এটা মেঝেতে আছে।",
+      "en": "We lay the rug on the floor. Now it is on the floor."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u03-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক আর্টিকেল লিখুন (Wohin? → Akkusativ)।",
+      "en": "Write the correct article (Wohin? → accusative)."
+     },
+     "explain": {
+      "bn": "stellen = নড়াচড়া → Akkusativ; das Bett → neben das Bett।",
+      "en": "stellen = movement → accusative; das Bett → neben das Bett."
+     },
+     "target": "Ich stelle die Lampe neben ___ Bett.",
+     "answer": "das"
+    },
+    {
+     "id": "de-a2-u03-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক আর্টিকেল লিখুন (Wo? → Dativ)।",
+      "en": "Write the correct article (Wo? → dative)."
+     },
+     "explain": {
+      "bn": "stehen = অবস্থান → Dativ; das Bett → neben dem Bett।",
+      "en": "stehen = position → dative; das Bett → neben dem Bett."
+     },
+     "target": "Die Lampe steht neben ___ Bett.",
+     "answer": "dem"
+    },
+    {
+     "id": "de-a2-u03-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক ক্রিয়া বেছে নিন।",
+      "en": "Choose the correct verb."
+     },
+     "explain": {
+      "bn": "বোতল খাড়া হয়ে আছে, আর এখানে অবস্থান (Wo?) → steht।",
+      "en": "The bottle is upright and this is position (Wo?) → steht."
+     },
+     "target": "Die Flasche ___ auf dem Tisch.",
+     "options": [
+      "stellt",
+      "steht",
+      "legt"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u03-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "hängen + an die Wand (Wohin? → Akkusativ)।",
+      "en": "hängen + an die Wand (where to? → accusative)."
+     },
+     "answer": [
+      "Wir",
+      "hängen",
+      "das",
+      "Bild",
+      "an",
+      "die",
+      "Wand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বাসার বিজ্ঞাপন ও বাড়ির নিয়মকানুন",
+    "en": "Reading: a flat ad and house rules"
+   },
+   "text": {
+    "target": "Helle 2-Zimmer-Wohnung in Hannover, 55 Quadratmeter, ab 1. März frei. Die Wohnung liegt in der dritten Etage, es gibt einen Aufzug. Die Küche hat einen Herd und einen Kühlschrank, das Bad hat ein Fenster. Kaltmiete: 520 Euro, Nebenkosten: 140 Euro, Kaution: drei Kaltmieten. Zur Wohnung gehört ein Kellerraum. Haustiere sind leider nicht erlaubt. Besichtigung am Samstag von 10 bis 12 Uhr. Kontakt: Herr Fischer, Telefon 0511 447721. Aus der Hausordnung: Die Ruhezeiten sind von 13 bis 15 Uhr und von 22 bis 6 Uhr. In dieser Zeit bitte keine laute Musik und keine Waschmaschine! Fahrräder stehen im Hof, nicht im Treppenhaus. Den Müll trennen wir: Papier kommt in die blaue Tonne, Plastik in die gelbe Tonne. Jede Woche putzt eine Familie das Treppenhaus. Der Plan hängt neben der Haustür.",
+    "bn": "হ্যানোভারে আলো-ভরা ২ রুমের বাসা, ৫৫ বর্গমিটার, ১ মার্চ থেকে খালি। বাসাটা তিন তলায়, লিফট আছে। রান্নাঘরে চুলা আর ফ্রিজ আছে, বাথরুমে একটা জানালা আছে। মূল ভাড়া: ৫২০ ইউরো, বাড়তি খরচ: ১৪০ ইউরো, জামানত: তিন মাসের মূল ভাড়া। বাসার সাথে বেসমেন্টে একটা ঘর আছে। দুঃখিত, পোষা প্রাণী রাখা নিষেধ। বাসা দেখা শনিবার সকাল ১০টা থেকে ১২টা। যোগাযোগ: হের ফিশার, ফোন ০৫১১ ৪৪৭৭২১।\nবাড়ির নিয়মকানুন থেকে: শান্ত থাকার সময় দুপুর ১টা থেকে ৩টা আর রাত ১০টা থেকে সকাল ৬টা। এই সময়ে জোরে গান বা ওয়াশিং মেশিন চালানো যাবে না! সাইকেল থাকবে উঠানে, সিঁড়িঘরে নয়। আমরা ময়লা আলাদা করি: কাগজ যায় নীল ডাস্টবিনে, প্লাস্টিক হলুদ ডাস্টবিনে। প্রতি সপ্তাহে একটা পরিবার সিঁড়িঘর পরিষ্কার করে। তালিকাটা মূল দরজার পাশে ঝোলানো আছে।",
+    "en": "Bright 2-room flat in Hanover, 55 square metres, available from 1 March. The flat is on the third floor; there is a lift. The kitchen has a cooker and a fridge, the bathroom has a window. Basic rent: 520 euros, utilities: 140 euros, deposit: three months' basic rent. A basement room comes with the flat. Unfortunately pets are not allowed. Viewing on Saturday from 10 to 12. Contact: Mr Fischer, phone 0511 447721.\nFrom the house rules: quiet times are from 1 pm to 3 pm and from 10 pm to 6 am. During this time, please no loud music and no washing machine! Bicycles stand in the courtyard, not in the stairwell. We separate our rubbish: paper goes in the blue bin, plastic in the yellow bin. Every week one family cleans the stairwell. The rota hangs next to the front door."
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hausordnung",
+     "pron_bn": "ডি হাউসঅর্ডনুং",
+     "bn": "বাড়ির নিয়মকানুন",
+     "en": "house rules",
+     "gender": "f",
+     "plural": "die Hausordnungen",
+     "example": {
+      "target": "Bitte lesen Sie die Hausordnung.",
+      "bn": "দয়া করে বাড়ির নিয়মকানুন পড়ুন।",
+      "en": "Please read the house rules."
+     }
+    },
+    {
+     "id": "de-a2-u03-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ruhezeit",
+     "pron_bn": "ডি রুয়েৎসাইট",
+     "bn": "শান্ত থাকার সময়",
+     "en": "quiet time",
+     "gender": "f",
+     "plural": "die Ruhezeiten",
+     "example": {
+      "target": "Die Ruhezeit beginnt um zehn Uhr abends.",
+      "bn": "শান্ত থাকার সময় শুরু হয় রাত দশটায়।",
+      "en": "Quiet time starts at ten in the evening."
+     }
+    },
+    {
+     "id": "de-a2-u03-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Müll",
+     "pron_bn": "ডের মুল",
+     "bn": "ময়লা, আবর্জনা",
+     "en": "rubbish, garbage",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Wohin kommt der Müll?",
+      "bn": "ময়লা কোথায় ফেলব?",
+      "en": "Where does the rubbish go?"
+     }
+    },
+    {
+     "id": "de-a2-u03-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Treppenhaus",
+     "pron_bn": "ডাস ট্রেপেনহাউস",
+     "bn": "সিঁড়িঘর",
+     "en": "stairwell",
+     "gender": "n",
+     "plural": "die Treppenhäuser",
+     "example": {
+      "target": "Im Treppenhaus dürfen keine Fahrräder stehen.",
+      "bn": "সিঁড়িঘরে সাইকেল রাখা যাবে না।",
+      "en": "No bicycles may be left in the stairwell."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বাড়িতে লিফট আছে।",
+      "en": "The building has a lift."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: es gibt einen Aufzug — হ্যাঁ।",
+      "en": "The text says: es gibt einen Aufzug — yes."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a2-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সাইকেল কোথায় রাখতে হবে?",
+      "en": "Where must bicycles be kept?"
+     },
+     "explain": {
+      "bn": "Fahrräder stehen im Hof = উঠানে।",
+      "en": "Fahrräder stehen im Hof = in the courtyard."
+     },
+     "options": [
+      "im Treppenhaus",
+      "im Hof",
+      "im Keller"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u03-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রাত ২৩টায় (১১টায়) ওয়াশিং মেশিন চালানো যায়।",
+      "en": "You may use the washing machine at 23:00 (11 pm)."
+     },
+     "explain": {
+      "bn": "২২টা থেকে ৬টা Ruhezeit — keine Waschmaschine।",
+      "en": "22:00 to 6:00 is quiet time — keine Waschmaschine."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বাসা বদলের দিন",
+    "en": "Listening: moving day"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Tanvir, wohin stellen wir das Sofa?",
+     "bn": "তানভীর, সোফাটা আমরা কোথায় রাখব?",
+     "en": "Tanvir, where shall we put the sofa?"
+    },
+    {
+     "spk": "B",
+     "text": "Stellen wir es an die Wand, neben die Tür.",
+     "bn": "চলো এটা দেয়ালের পাশে রাখি, দরজার পাশে।",
+     "en": "Let's put it against the wall, next to the door."
+    },
+    {
+     "spk": "A",
+     "text": "Gut. Und den Teppich legen wir vor das Sofa, oder?",
+     "bn": "ঠিক আছে। আর কার্পেটটা সোফার সামনে পাতব, তাই না?",
+     "en": "Good. And we'll put the rug in front of the sofa, right?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, genau. Das Regal stellen wir zwischen das Fenster und den Schrank.",
+     "bn": "হ্যাঁ, ঠিক তাই। শেলফটা জানালা আর আলমারির মাঝখানে রাখব।",
+     "en": "Yes, exactly. We'll put the shelf between the window and the wardrobe."
+    },
+    {
+     "spk": "A",
+     "text": "Wo ist eigentlich die Lampe? Ich finde sie nicht.",
+     "bn": "আচ্ছা, বাতিটা কোথায়? আমি খুঁজে পাচ্ছি না।",
+     "en": "Where is the lamp, actually? I can't find it."
+    },
+    {
+     "spk": "B",
+     "text": "Die Lampe liegt noch im Karton. Der Karton steht im Flur.",
+     "bn": "বাতিটা এখনো কার্টনে আছে। কার্টনটা করিডোরে রাখা।",
+     "en": "The lamp is still in the box. The box is in the hallway."
+    },
+    {
+     "spk": "A",
+     "text": "Super, danke für deine Hilfe! Heute Abend koche ich für dich.",
+     "bn": "দারুণ, তোমার সাহায্যের জন্য ধন্যবাদ! আজ রাতে আমি তোমার জন্য রান্না করব।",
+     "en": "Great, thanks for your help! Tonight I'll cook for you."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u03-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tür",
+     "pron_bn": "ডি টুয়ার",
+     "bn": "দরজা",
+     "en": "door",
+     "gender": "f",
+     "plural": "die Türen",
+     "example": {
+      "target": "Das Sofa steht neben der Tür.",
+      "bn": "সোফাটা দরজার পাশে আছে।",
+      "en": "The sofa is next to the door."
+     }
+    },
+    {
+     "id": "de-a2-u03-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Flur",
+     "pron_bn": "ডের ফ্লুয়ার",
+     "bn": "করিডোর, ঢোকার পথ",
+     "en": "hallway, corridor",
+     "gender": "m",
+     "plural": "die Flure",
+     "example": {
+      "target": "Die Schuhe stehen im Flur.",
+      "bn": "জুতাগুলো করিডোরে রাখা আছে।",
+      "en": "The shoes are in the hallway."
+     }
+    },
+    {
+     "id": "de-a2-u03-h03",
+     "type": "word",
+     "pos": "adv",
+     "target": "genau",
+     "pron_bn": "গেনাউ",
+     "bn": "ঠিক তাই, একদম",
+     "en": "exactly",
+     "example": {
+      "target": "Ist das Ihre Wohnung? – Ja, genau.",
+      "bn": "এটা কি আপনার বাসা? – হ্যাঁ, ঠিক তাই।",
+      "en": "Is this your flat? – Yes, exactly."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সোফাটা কোথায় রাখবে?",
+      "en": "Listen: where will they put the sofa?"
+     },
+     "explain": {
+      "bn": "an die Wand, neben die Tür = দেয়ালে, দরজার পাশে।",
+      "en": "an die Wand, neben die Tür = against the wall, next to the door."
+     },
+     "tts": "Tanvir, wohin stellen wir das Sofa? Stellen wir es an die Wand, neben die Tür.",
+     "options": [
+      "neben das Fenster",
+      "an die Wand, neben die Tür",
+      "in den Flur"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বাতিটা কোথায়?",
+      "en": "Listen: where is the lamp?"
+     },
+     "explain": {
+      "bn": "Die Lampe liegt noch im Karton = কার্টনে।",
+      "en": "Die Lampe liegt noch im Karton = in the box."
+     },
+     "tts": "Die Lampe liegt noch im Karton. Der Karton steht im Flur.",
+     "options": [
+      "im Karton",
+      "auf dem Schrank",
+      "unter dem Sofa"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেলফটা কোথায় রাখবে?",
+      "en": "Listen: where will they put the shelf?"
+     },
+     "explain": {
+      "bn": "zwischen das Fenster und den Schrank = জানালা আর আলমারির মাঝে।",
+      "en": "zwischen das Fenster und den Schrank = between the window and the wardrobe."
+     },
+     "tts": "Ja, genau. Das Regal stellen wir zwischen das Fenster und den Schrank.",
+     "options": [
+      "neben die Tür",
+      "vor das Sofa",
+      "zwischen das Fenster und den Schrank"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: নতুন ঘরের বর্ণনা",
+    "en": "Writing: describe your new room"
+   },
+   "task": {
+    "bn": "একজন বন্ধুকে ছোট একটা ই-মেইল লিখুন: আপনি বাসা বদলেছেন, আর নতুন ঘরে কোন জিনিস কোথায় আছে (অন্তত তিনটি জিনিস, stehen / liegen / hängen আর দুই-মুখী প্রিপজিশন দিয়ে)।",
+    "en": "Write a short e-mail to a friend: you have moved, and say where things are in your new room (at least three things, using stehen / liegen / hängen and two-way prepositions)."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "umgezogen",
+      "neue wohnung",
+      "neues zimmer"
+     ],
+     "bn": "বাসা বদলের কথা লিখেছেন",
+     "en": "You said you moved"
+    },
+    {
+     "any": [
+      "steht",
+      "stehen"
+     ],
+     "bn": "stehen ব্যবহার করেছেন",
+     "en": "You used stehen"
+    },
+    {
+     "any": [
+      "liegt",
+      "liegen",
+      "hängt",
+      "hängen"
+     ],
+     "bn": "liegen বা hängen ব্যবহার করেছেন",
+     "en": "You used liegen or hängen"
+    },
+    {
+     "any": [
+      "neben dem",
+      "neben der",
+      "vor dem",
+      "vor der",
+      "an der",
+      "auf dem",
+      "unter dem",
+      "über dem",
+      "zwischen",
+      "im ",
+      "in der",
+      "hinter dem"
+     ],
+     "bn": "Dativ-এ অবস্থান লিখেছেন",
+     "en": "You described a position with the dative"
+    },
+    {
+     "any": [
+      "liebe grüße",
+      "viele grüße",
+      "bis bald"
+     ],
+     "bn": "সুন্দরভাবে শেষ করেছেন",
+     "en": "You ended the message properly"
+    }
+   ],
+   "model": {
+    "target": "Hallo Karim, ich bin letzte Woche umgezogen! Mein neues Zimmer ist klein, aber hell. Das Bett steht neben dem Fenster, und der Schrank steht an der Wand. Vor dem Bett liegt ein Teppich. Über dem Tisch hängt ein Bild von Sylhet. Besuch mich bald! Viele Grüße, Rafi",
+    "bn": "হ্যালো করিম, আমি গত সপ্তাহে বাসা বদলেছি! আমার নতুন ঘরটা ছোট, কিন্তু আলো-ভরা। বিছানাটা জানালার পাশে, আর আলমারিটা দেয়ালের পাশে। বিছানার সামনে একটা কার্পেট পাতা। টেবিলের ওপরে সিলেটের একটা ছবি ঝুলছে। শিগগির বেড়াতে এসো! শুভেচ্ছা, রাফি",
+    "en": "Hi Karim, I moved last week! My new room is small but bright. The bed is next to the window, and the wardrobe is against the wall. There is a rug in front of the bed. A picture of Sylhet hangs above the table. Visit me soon! Best wishes, Rafi"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin letzte Woche umgezogen.",
+     "pron_bn": "ইশ বিন লেৎস্টে ভোখে উমগেৎসোগেন",
+     "bn": "আমি গত সপ্তাহে বাসা বদলেছি।",
+     "en": "I moved last week.",
+     "example": {
+      "target": "Ich bin letzte Woche umgezogen, jetzt wohne ich in Köln.",
+      "bn": "আমি গত সপ্তাহে বাসা বদলেছি, এখন কোলনে থাকি।",
+      "en": "I moved last week; now I live in Cologne."
+     }
+    },
+    {
+     "id": "de-a2-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Bett steht neben dem Fenster.",
+     "pron_bn": "মাইন বেট শটেট নেবেন ডেম ফেন্সটার",
+     "bn": "আমার বিছানাটা জানালার পাশে।",
+     "en": "My bed is next to the window.",
+     "example": {
+      "target": "Mein Bett steht neben dem Fenster, und an der Wand hängt ein Bild.",
+      "bn": "আমার বিছানাটা জানালার পাশে, আর দেয়ালে একটা ছবি ঝুলছে।",
+      "en": "My bed is next to the window, and a picture hangs on the wall."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u03-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বাড়িওয়ালাকে ফোন",
+    "en": "Speaking: calling a landlord"
+   },
+   "task": {
+    "bn": "মাইক চেপে একটা বাসার বিজ্ঞাপন নিয়ে বাড়িওয়ালাকে ফোন করুন: নিজের পরিচয় দিন, বলুন আপনি আগ্রহী, ভাড়া/জামানত/বাড়তি খরচ জিজ্ঞেস করুন, আর দেখার সময় ঠিক করুন।",
+    "en": "Hold the mic and call a landlord about a flat ad: introduce yourself, say you are interested, ask about the rent/deposit/utilities, and arrange a viewing."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "hallo",
+      "mein name ist",
+      "ich heiße"
+     ],
+     "bn": "সালাম দিয়ে পরিচয় দিয়েছেন",
+     "en": "You greeted and introduced yourself"
+    },
+    {
+     "any": [
+      "interessiere mich",
+      "anzeige",
+      "noch frei"
+     ],
+     "bn": "বাসার ব্যাপারে আগ্রহ জানিয়েছেন",
+     "en": "You said you are interested in the flat"
+    },
+    {
+     "any": [
+      "miete",
+      "kaution",
+      "nebenkosten"
+     ],
+     "bn": "টাকার কথা জিজ্ঞেস করেছেন",
+     "en": "You asked about the money"
+    },
+    {
+     "any": [
+      "besichtigen",
+      "besichtigung",
+      "termin",
+      "wann"
+     ],
+     "bn": "দেখার সময় ঠিক করেছেন",
+     "en": "You arranged a viewing"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, mein Name ist Nusrat Akter. Ich interessiere mich für die Wohnung in der Anzeige. Ist sie noch frei? Wie hoch ist die Kaution, und sind die Nebenkosten inklusive? Kann ich die Wohnung am Samstag besichtigen? Vielen Dank, bis Samstag!",
+    "bn": "শুভ দিন, আমার নাম নুসরাত আক্তার। বিজ্ঞাপনের বাসাটার ব্যাপারে আমি আগ্রহী। এটা কি এখনো খালি আছে? জামানত কত, আর বাড়তি খরচ কি এর মধ্যে ধরা? আমি কি শনিবার বাসাটা দেখতে আসতে পারি? অনেক ধন্যবাদ, শনিবার দেখা হবে!",
+    "en": "Good day, my name is Nusrat Akter. I am interested in the flat in the ad. Is it still available? How much is the deposit, and are the utilities included? Can I view the flat on Saturday? Thank you very much, see you on Saturday!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u03-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ist die Wohnung noch frei?",
+     "pron_bn": "ইস্ট ডি ভোনুং নখ ফ্রাই",
+     "bn": "বাসাটা কি এখনো খালি আছে?",
+     "en": "Is the flat still available?",
+     "example": {
+      "target": "Guten Tag, ich habe Ihre Anzeige gelesen. Ist die Wohnung noch frei?",
+      "bn": "শুভ দিন, আমি আপনার বিজ্ঞাপনটা পড়েছি। বাসাটা কি এখনো খালি আছে?",
+      "en": "Good day, I have read your ad. Is the flat still available?"
+     }
+    },
+    {
+     "id": "de-a2-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kann ich die Wohnung am Samstag besichtigen?",
+     "pron_bn": "কান ইশ ডি ভোনুং আম জামসটাক বেজিশটিগেন",
+     "bn": "আমি কি শনিবার বাসাটা দেখতে আসতে পারি?",
+     "en": "Can I view the flat on Saturday?",
+     "example": {
+      "target": "Kann ich die Wohnung am Samstag besichtigen? Um zehn Uhr?",
+      "bn": "আমি কি শনিবার বাসাটা দেখতে আসতে পারি? দশটায়?",
+      "en": "Can I view the flat on Saturday? At ten o'clock?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Kaution' মানে কী?",
+     "en": "What does 'die Kaution' mean?"
+    },
+    "explain": {
+     "bn": "Kaution = বাসা ভাড়ার জামানত।",
+     "en": "Kaution = rental deposit."
+    },
+    "options": [
+     "জামানত / deposit",
+     "ভাড়া / rent",
+     "বিজ্ঞাপন / ad"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বাসা দেখার অ্যাপয়েন্টমেন্টকে কী বলে?",
+     "en": "What is a flat viewing called?"
+    },
+    "explain": {
+     "bn": "die Besichtigung = বাসা দেখা।",
+     "en": "die Besichtigung = viewing."
+    },
+    "options": [
+     "der Umzug",
+     "die Besichtigung",
+     "die Hausordnung"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Vermieter' কে?",
+     "en": "Who is 'der Vermieter'?"
+    },
+    "explain": {
+     "bn": "Vermieter = যিনি ভাড়া দেন (বাড়িওয়ালা); Mieter = ভাড়াটে।",
+     "en": "Vermieter = the landlord; Mieter = the tenant."
+    },
+    "options": [
+     "ভাড়াটে / tenant",
+     "প্রতিবেশী / neighbour",
+     "বাড়িওয়ালা / landlord"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u03-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক আর্টিকেল লিখুন।",
+     "en": "Write the correct article."
+    },
+    "explain": {
+     "bn": "legen = নড়াচড়া (Wohin?) → Akkusativ; der Boden → auf den Boden।",
+     "en": "legen = movement (Wohin?) → accusative; der Boden → auf den Boden."
+    },
+    "target": "Ich lege den Teppich auf ___ Boden.",
+    "answer": "den"
+   },
+   {
+    "id": "de-a2-u03-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক আর্টিকেল লিখুন।",
+     "en": "Write the correct article."
+    },
+    "explain": {
+     "bn": "hängen (Wo?) → Dativ; die Wand → an der Wand।",
+     "en": "hängen (Wo?) → dative; die Wand → an der Wand."
+    },
+    "target": "Das Bild hängt an ___ Wand.",
+    "answer": "der"
+   },
+   {
+    "id": "de-a2-u03-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "liegen = অবস্থান → Dativ: auf dem Bett।",
+     "en": "liegen = position → dative: auf dem Bett."
+    },
+    "options": [
+     "Das Handy liegt auf das Bett.",
+     "Das Handy liegt auf dem Bett.",
+     "Das Handy legt auf dem Bett."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u03-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Wohin stellst du den Schrank?' — সঠিক উত্তর বেছে নিন।",
+     "en": "'Wohin stellst du den Schrank?' — choose the correct answer."
+    },
+    "explain": {
+     "bn": "Wohin? → Akkusativ: in das (ins) Schlafzimmer।",
+     "en": "Wohin? → accusative: in das (ins) Schlafzimmer."
+    },
+    "options": [
+     "Im Schlafzimmer.",
+     "Ins Schlafzimmer.",
+     "In dem Schlafzimmer."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u03-q08",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Zimmer in WG frei, 380 Euro warm, Kaution 500 Euro, ab 1. Mai.' — 380 ইউরোর মধ্যে বাড়তি খরচ ধরা আছে।",
+     "en": "Read: 'Zimmer in WG frei, 380 Euro warm, Kaution 500 Euro, ab 1. Mai.' — The 380 euros include the utilities."
+    },
+    "explain": {
+     "bn": "warm = Warmmiete, মানে বাড়তি খরচসহ।",
+     "en": "warm = total rent, i.e. utilities included."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-a2-u03-q09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Hausordnung: Fahrräder bitte nur im Keller abstellen. Ruhezeit: 22 bis 7 Uhr.' — সাইকেল কোথায় রাখতে হবে?",
+     "en": "Read: 'Hausordnung: Fahrräder bitte nur im Keller abstellen. Ruhezeit: 22 bis 7 Uhr.' — Where must bicycles be kept?"
+    },
+    "explain": {
+     "bn": "nur im Keller = শুধু বেসমেন্টে।",
+     "en": "nur im Keller = only in the basement."
+    },
+    "options": [
+     "im Treppenhaus",
+     "im Hof",
+     "im Keller"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u03-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কার্টনটা কোথায়?",
+     "en": "Listen: where is the box?"
+    },
+    "explain": {
+     "bn": "Der Karton steht im Flur = করিডোরে।",
+     "en": "Der Karton steht im Flur = in the hallway."
+    },
+    "tts": "Die Lampe liegt noch im Karton. Der Karton steht im Flur.",
+    "options": [
+     "im Flur",
+     "im Keller",
+     "in der Küche"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u03-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: জামানত কত?",
+     "en": "Listen: how much is the deposit?"
+    },
+    "explain": {
+     "bn": "Die Kaution ist 1500 Euro = ১৫০০ ইউরো।",
+     "en": "Die Kaution ist 1500 Euro = 1500 euros."
+    },
+    "tts": "Die Miete ist 500 Euro warm. Die Kaution ist 1500 Euro.",
+    "options": [
+     "500 Euro",
+     "1000 Euro",
+     "1500 Euro"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u03-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'বাসাটা কি এখনো খালি আছে?'",
+     "en": "Write in German: 'Is the flat still available?'"
+    },
+    "explain": {
+     "bn": "Ist … noch frei? — ক্রিয়া প্রথমে।",
+     "en": "Ist … noch frei? — verb first."
+    },
+    "answer": [
+     "Ist die Wohnung noch frei?",
+     "Ist die Wohnung noch frei"
+    ]
+   },
+   {
+    "id": "de-a2-u03-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Wo? → Dativ: neben dem Fenster।",
+     "en": "Wo? → dative: neben dem Fenster."
+    },
+    "answer": [
+     "Das",
+     "Bett",
+     "steht",
+     "neben",
+     "dem",
+     "Fenster."
+    ]
+   },
+   {
+    "id": "de-a2-u03-q14",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "বাড়িওয়ালাকে ই-মেইলে কীভাবে আগ্রহ জানাবেন?",
+     "en": "How do you show interest in a flat in an e-mail to a landlord?"
+    },
+    "explain": {
+     "bn": "ভদ্রভাবে: Ich interessiere mich für die Wohnung।",
+     "en": "Politely: Ich interessiere mich für die Wohnung."
+    },
+    "options": [
+     "Ich will die Wohnung sofort!",
+     "Ich interessiere mich für die Wohnung.",
+     "Die Wohnung gefällt mich."
+    ],
+    "answer": 1
+   }
+  ]
+ }
+}
