@@ -116,14 +116,13 @@ void main() {
       expect(find.text('Ledger history'), findsOneWidget);
       expect(
         find.text(
-          'Rahman family — everyone sees the same list. Even if someone deletes '
-          'something, it stays written here.',
+          'Rahman family — everyone sees this same list. Even a removed entry stays here.',
         ),
         findsOneWidget,
       );
       expect(find.text('Today'), findsOneWidget);
       expect(find.text('Yesterday'), findsOneWidget);
-      expect(find.text('Ammu deleted'), findsOneWidget);
+      expect(find.text('Ammu removed'), findsOneWidget);
       final gone = t.widget<Text>(find.text('Bazar ৳900.00 (written by Rafi)'));
       expect(gone.style?.decoration, TextDecoration.lineThrough);
       expect(find.text('Paid Ammu back ৳450.00'), findsOneWidget);
@@ -133,7 +132,7 @@ void main() {
       expect(find.text('Rafi added'), findsOneWidget);
       // newest first: the delete is above Rafi's add of the same spend
       expect(
-        t.getTopLeft(find.text('Ammu deleted')).dy,
+        t.getTopLeft(find.text('Ammu removed')).dy,
         lessThan(t.getTopLeft(find.text('Rafi added')).dy),
       );
       expect(find.byKey(const ValueKey('fah-privacy')), findsOneWidget);
@@ -206,11 +205,11 @@ void main() {
       final api = _Api()..fail = true;
       await _pump(t, const FamLedgerHistoryPage(familyId: 10), api);
       expect(find.byKey(const ValueKey('fah-retry')), findsOneWidget);
-      expect(find.text('Ammu deleted'), findsNothing);
+      expect(find.text('Ammu removed'), findsNothing);
       api.fail = false;
       await t.tap(find.byKey(const ValueKey('fah-retry')));
       await t.pumpAndSettle();
-      expect(find.text('Ammu deleted'), findsOneWidget);
+      expect(find.text('Ammu removed'), findsOneWidget);
     });
 
     testWidgets('200% text: nothing overflows', (t) async {
@@ -275,7 +274,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(FamLedgerHistoryPage), findsOneWidget);
       expect(api.gets.last, 'family/accounting/history?family=10&limit=100');
-      expect(find.text('Ammu deleted'), findsOneWidget);
+      expect(find.text('Ammu removed'), findsOneWidget);
     });
   });
 }
