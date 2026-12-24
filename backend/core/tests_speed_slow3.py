@@ -41,9 +41,24 @@ V = "/api/v1"
 GOLDEN = Path(__file__).resolve().parent / "test_goldens" / "speed_slow3" / "snapshots.json"
 WRITE = os.environ.get("SPEEDSLOW3_WRITE") == "1" or not GOLDEN.exists()
 
-# ceilings: {name: {call: (max SQL, max file parses)}} — filled from the
-# characterization run; a ceiling is never raised.
-CEILINGS = {}
+# characterization run on the UNCHANGED code (checks 51617097738, branch
+# ci/speed-slow3-base = origin/main 6ba688744 + this test): SQL / file parses
+# / in-process ms of the cold call
+BEFORE = {
+    "row51_train_schedule": {"page_bn_cold": (9, 319, 2618.0), "page_bn_warm": (2, 0, 28.1),
+                             "page_en_warm": (3, 0, 27.7)},
+    "row41_train_search": {"search_701_cold": (2, 319, 2179.2), "search_all": (0, 0, 11.5),
+                           "search_bn_digits": (0, 0, 10.7), "search_dhaka": (0, 0, 13.6)},
+}
+# ceilings after speed-slow3: {name: {call: (max SQL, max file parses)}}.
+# A fresh worker reads each train data file once (stations, segments, trains,
+# the trains' source blocks, the two metadata reads) instead of br_trains.json
+# once PER TRAIN. A ceiling is never raised.
+CEILINGS = {
+    "row51_train_schedule": {"page_bn_cold": (9, 6), "page_bn_warm": (2, 0), "page_en_warm": (3, 0)},
+    "row41_train_search": {"search_701_cold": (2, 6), "search_all": (0, 0),
+                           "search_bn_digits": (0, 0), "search_dhaka": (0, 0)},
+}
 
 _CSRF = re.compile(r'(name="(?:csrfmiddlewaretoken|_ot)" value=")[^"]*(")')
 _NONCE = re.compile(r'(nonce=")[^"]*(")')
