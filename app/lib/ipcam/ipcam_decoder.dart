@@ -23,7 +23,29 @@ abstract class IpDecoder {
   Future<void> close();
 }
 
-class NativeIpDecoder implements IpDecoder {
+/// cctvgrid-b: a decoder that can be opened on the phone's SOFTWARE codec
+/// instead of the hardware one (see [shouldUseSoftware]).
+abstract class SoftwareChoice {
+  bool get software;
+  set software(bool v);
+
+  /// The codec the last open got (e.g. "c2.android.avc.decoder"), '' unknown.
+  String get codecName;
+}
+
+/// cctvgrid-b: when a small picture's decoder cannot keep up (its backlog
+/// overflowed) the tile reopens on the phone's software decoder ONCE, at the
+/// next key picture. Measured on the 2 GB emulator: its hardware path
+/// (c2.goldfish.h264.decoder, ByteBuffer output) fed ~14 pictures a second
+/// for ALL tiles together, so every tile fell to key pictures only (CI
+/// 51637072840). A small (sub-stream) picture is cheap in software and a
+/// cheap phone's hardware decoder is often limited in how many cameras it
+/// can decode at once; a big picture (main stream, [allowed] false) never
+/// switches — software HD on a 2 GB phone would be slower still.
+bool shouldUseSoftware({required bool allowed, required bool software, required bool overflow}) =>
+    allowed && overflow && !software;
+
+class NativeIpDecoder implements IpDecoder, SoftwareChoice {
   static const _ch = MethodChannel('com.assisto/guardbox');
   String lastError = '';
 
@@ -31,6 +53,11 @@ class NativeIpDecoder implements IpDecoder {
   /// Guard Box keeps the default 'guard').
   final String id;
   NativeIpDecoder({this.id = 'guard'});
+
+  @override
+  bool software = false;
+  @override
+  String codecName = '';
 
   @override
   Future<bool> available() async {
@@ -54,7 +81,8 @@ class NativeIpDecoder implements IpDecoder {
 
   @override
   Future<String?> open(String mime, List<Uint8List> csd) async {
-    final r = await _call('decOpen', {'mime': mime, 'csd': csd});
+    final r = await _call('decOpen', {'mime': mime, 'csd': csd, if (software) 'sw': true});
+    if (r?['ok'] == true) codecName = (r?['codec'] ?? '').toString();
     return r?['ok'] == true ? null : (lastError.isEmpty ? 'open' : lastError);
   }
 
@@ -68,8 +96,14 @@ class NativeIpDecoder implements IpDecoder {
     if (r == null || r['ok'] != true) return null;
     final j = r['jpeg'], g = r['gray'];
     if (j is! Uint8List || g is! Uint8List) return null;
-    return IpFrame(j, g, (r['gw'] as num).toInt(), (r['gh'] as num).toInt(), (r['w'] as num).toInt(),
-        (r['h'] as num).toInt());
+    return IpFrame(
+      j,
+      g,
+      (r['gw'] as num).toInt(),
+      (r['gh'] as num).toInt(),
+      (r['w'] as num).toInt(),
+      (r['h'] as num).toInt(),
+    );
   }
 
   @override
@@ -87,11 +121,29 @@ class NativeIpDecoder implements IpDecoder {
 class FeedGate {
   final int maxBacklog;
   final int lowPowerAfter;
+
+  /// cctvgrid-b: null (Guard Box, unchanged) = "key pictures only" stays on
+  /// for the whole session. Set (the LAN grid) = after this long the gate
+  /// tries every picture again; overflowing again soon doubles the wait (at
+  /// most [maxRecover]). A short start-up rush (several cameras and decoders
+  /// starting at once) then no longer leaves a tile at one picture every
+  /// 2 s for good (CI 47624534519: 0.5 fps per tile).
+  final Duration? recoverAfter;
+  final Duration maxRecover;
   bool waitKey = true; // the decoder starts on a key picture
   bool keyOnly;
   int dropped = 0;
+  int recoveries = 0;
+  DateTime? _keyOnlySince;
+  Duration? _wait;
   final _overflows = <DateTime>[];
-  FeedGate({this.maxBacklog = 20, this.lowPowerAfter = 3, this.keyOnly = false});
+  FeedGate({
+    this.maxBacklog = 20,
+    this.lowPowerAfter = 3,
+    this.keyOnly = false,
+    this.recoverAfter,
+    this.maxRecover = const Duration(minutes: 4),
+  });
 
   /// [backlog] = units already waiting. True = feed this one.
   bool accept(AccessUnit au, int backlog, {DateTime? now}) {
@@ -100,13 +152,32 @@ class FeedGate {
       _overflows
         ..add(t)
         ..removeWhere((e) => t.difference(e) > const Duration(seconds: 60));
-      if (_overflows.length >= lowPowerAfter) keyOnly = true;
+      if (_overflows.length >= lowPowerAfter && !keyOnly) {
+        keyOnly = true;
+        _keyOnlySince = t;
+        final r = recoverAfter;
+        if (r != null) {
+          final w = _wait == null ? r : _wait! * 2;
+          _wait = w > maxRecover ? maxRecover : w;
+        }
+      }
       waitKey = true;
       dropped++;
       return false;
     }
     if (au.key) {
       waitKey = false;
+      final since = _keyOnlySince, w = _wait;
+      if (keyOnly && since != null && w != null) {
+        final t = now ?? DateTime.now();
+        if (t.difference(since) >= w) {
+          // try every picture again, starting at this key picture
+          keyOnly = false;
+          _keyOnlySince = null;
+          _overflows.clear();
+          recoveries++;
+        }
+      }
       return true;
     }
     if (waitKey || keyOnly) {

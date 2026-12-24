@@ -90,6 +90,9 @@ class LanTileFeed extends ChangeNotifier {
       'key_only': p.gate.keyOnly,
       'drop': p.gate.dropped,
       'dfail': p.decodeFails,
+      'sw_switch': p.softwareSwitches,
+      'recover': p.gate.recoveries,
+      if (p.dec is SoftwareChoice) 'codec': (p.dec as SoftwareChoice).codecName,
     };
   }
 
@@ -115,7 +118,17 @@ class LanTileFeed extends ChangeNotifier {
       return;
     }
     startedAt ??= DateTime.now();
-    final pipe = IpCamPipeline(cam.url(q), decoderFor(slot), opener: opener);
+    // cctvgrid-b: a start-up rush may drop a tile to key pictures only;
+    // it tries full speed again after 15 s (not "never", as before)
+    final pipe = IpCamPipeline(
+      cam.url(q),
+      decoderFor(slot),
+      opener: opener,
+      gate: FeedGate(recoverAfter: kGridKeyOnlyRecover),
+      // a small tile may move to the phone's software decoder when the
+      // hardware one cannot keep up (never the big HD view)
+      allowSoftware: q == GridQuality.sub,
+    );
     _pipe = pipe;
     status = TileStatus.connecting;
     _notify();
@@ -126,6 +139,8 @@ class LanTileFeed extends ChangeNotifier {
   Future<void> _loop(int gen, IpCamPipeline pipe) async {
     while (gen == _gen && !_disposed) {
       final t0 = DateTime.now();
+      final before = status;
+      var fresh = false;
       final f = pipe.decoding ? await pipe.grab(maxW: _grabW, timeoutMs: 2000) : null;
       if (gen != _gen || _disposed) break;
       if (f != null) {
@@ -142,6 +157,7 @@ class LanTileFeed extends ChangeNotifier {
           firstFrameAt ??= DateTime.now();
           meter.frame(DateTime.now());
           status = TileStatus.live;
+          fresh = true;
         }
       } else if (pipe.state == PipeState.waiting) {
         status = TileStatus.lost;
@@ -149,7 +165,9 @@ class LanTileFeed extends ChangeNotifier {
         status = TileStatus.noDecoder;
       }
       meter.bytes(bytesNow, DateTime.now());
-      _notify();
+      // cctvgrid-b: repaint only for a new picture or a new state (every
+      // loop turn used to rebuild + re-raster the tile, picture or not)
+      if (fresh || status != before) _notify();
       final every = Duration(milliseconds: _fps <= 0 ? 500 : 1000 ~/ _fps);
       final left = every - DateTime.now().difference(t0);
       await Future<void>.delayed(left > Duration.zero ? left : const Duration(milliseconds: 30));
