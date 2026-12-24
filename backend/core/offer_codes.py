@@ -58,6 +58,8 @@ MSG = {
                      "This customer has already used this code."),
     "order_closed": ("এই অর্ডারে আর কোড বসানো যায় না (ডেলিভার, বাতিল বা ফেরত)।",
                      "A code can't be added to this order now (delivered, cancelled or returned)."),
+    "below_floor": ("এই কোডের ছাড় দিলে পণ্যের সর্বনিম্ন দামের নিচে বিক্রি হয় — কোডটি এই কার্টে চলবে না।",
+                    "This code's discount would sell below your minimum price — it can't be used on this cart."),
     "order_has_code": ("এই অর্ডারে আগেই একটি কোড বসানো আছে।", "This order already has a code."),
 }
 

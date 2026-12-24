@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
+import '../../widgets/local_counter.dart';
 import '../../widgets/skeleton.dart';
 import 'market_source.dart';
 import 'market_widgets.dart';
@@ -686,6 +687,7 @@ class _StepSheetState extends State<_StepSheet> {
           controller: _code,
           keyboardType: TextInputType.number,
           maxLength: 6,
+          buildCounter: localCounter,
           decoration: InputDecoration(labelText: t.svfCode),
         ),
         DsButton(

@@ -860,6 +860,13 @@ class CheckoutView(APIView):
                             status=422, code="offer_" + oerr[0])
         disc_arg = d.get("discount", 0)
         if offer is not None:
+            # honest: a code whose discount the shop's own minimum prices
+            # would cut is refused, never "applied" for less (or for ৳0)
+            floor_ok, _r = selling.apply_cart_discount(cart, "%d.%02d" % (offer_disc // 100, offer_disc % 100))
+            if floor_ok < offer_disc:
+                from . import offer_codes as OCS
+                return _err(lang, OCS.message("below_floor", "bn"), OCS.message("below_floor", "en"),
+                            status=422, code="offer_below_floor")
             tot = max(0, selling.taka_to_poisha(disc_arg)) + offer_disc
             disc_arg = "%d.%02d" % (tot // 100, tot % 100)
         res, reason = selling.checkout(

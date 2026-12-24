@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
+import '../../widgets/local_counter.dart';
 import '../../widgets/skeleton.dart';
 import '../market/market_source.dart' show mkList;
 import '../market/market_widgets.dart' show MkBadge, MkError, mkMessage, mkNum, mkSnack, mkTaka;
@@ -489,6 +490,7 @@ class _NewCodeSheetState extends State<_NewCodeSheet> {
             controller: _code,
             textCapitalization: TextCapitalization.characters,
             maxLength: 12,
+            buildCounter: localCounter,
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9-]'))],
             decoration: InputDecoration(labelText: t.ofcFormCode, hintText: 'SHEET50'),
           ),
@@ -561,6 +563,7 @@ class _NewCodeSheetState extends State<_NewCodeSheet> {
             key: const Key('ofc-f-title'),
             controller: _title,
             maxLength: 120,
+            buildCounter: localCounter,
             decoration: InputDecoration(labelText: t.ofcFormPostTitle),
           ),
           if (_error != null) ...[
@@ -660,6 +663,7 @@ class _AddPostSheetState extends State<_AddPostSheet> {
             key: const Key('ofc-p-title'),
             controller: _title,
             maxLength: 120,
+            buildCounter: localCounter,
             decoration: InputDecoration(labelText: t.ofcFormPostTitle),
           ),
           if (_error != null) ...[

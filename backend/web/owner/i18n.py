@@ -2149,7 +2149,7 @@ EN.update({
     "mkt_docs": "Seller verification",
     "mkt_docs_intro": "Required: national ID (both sides), a live shop photo taken with the camera, and the bKash / Nagad number proven by an SMS code; the trade licence is optional and gives an extra \"licence verified\" badge. Decide within 48 hours (older ones are marked red). Files are encrypted on the server; only you can open them here (every opening is logged). Buyers only ever see the badges. Files are deleted 90 days after your decision, or at once if the seller asks.",
     "mkt_docs_no_sms": "The SMS gateway is not connected yet, so no wallet number can be proven — the wallet step stays waiting and cannot be approved.",
-    "mkt_doc_step": "Step", "mkt_doc_files": "Document",
+    "mkt_doc_step": "Step", "mkt_doc_files": "File",
     "mkt_doc_nid": "National ID", "mkt_doc_trade": "Trade licence",
     "mkt_doc_shop": "Live shop photo", "mkt_doc_wallet": "bKash / Nagad number",
     "mkt_doc_open": "Open", "mkt_doc_sms_ok": "number proven by SMS code",

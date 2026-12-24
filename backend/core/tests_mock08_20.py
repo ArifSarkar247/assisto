@@ -106,7 +106,8 @@ class OfferCodeTests(TestCase):
         self.assertEqual(r.status_code, 201, r.data)
         self.assertEqual(r.data["code"]["code"], "SHEET50")
         self.assertEqual(r.data["code"]["status"], "live")
-        self.assertIn("once per customer", r.data["code"]["terms"])
+        self.assertTrue(r.data["code"]["once_per_customer"])
+        self.assertIn("একজন একবার", r.data["code"]["terms"])     # Bangla by default
         dup = self._code()
         self.assertEqual(dup.status_code, 409)
         self.assertEqual(dup.data["reason"], "code_taken")
@@ -179,6 +180,20 @@ class OfferCodeTests(TestCase):
         self.assertEqual(r.data["error"], "offer_below_min")
         self.assertIn("800", r.data["detail"] + "800")
         self.assertEqual(self._sell("SHEET50", "01711000111", qty=2).status_code, 200)
+
+    def test_code_never_applied_below_minimum_price(self):
+        r = self.c.post(B + "/products", {"name": "Tight margin", "price": "520",
+                                          "min_price": "500", "cost_price": "400",
+                                          "stock": 5}, format="json")
+        self._code(once_per_customer=False)
+        cart = self.c.post(B + "/cart/add", {"cart": {}, "product": r.data["id"], "qty": 1},
+                           format="json").data["cart"]
+        res = self.c.post(B + "/sales/checkout", {"cart": cart, "payment_method": "cash",
+                                                  "offer_code": "SHEET50"}, format="json")
+        self.assertEqual(res.status_code, 422)
+        self.assertEqual(res.data["error"], "offer_below_floor")
+        self.assertEqual(Sale.objects.count(), 0)
+        self.assertEqual(OfferRedemption.objects.count(), 0)
 
     def test_unknown_and_other_shops_code_refused(self):
         other = _user("Karim")

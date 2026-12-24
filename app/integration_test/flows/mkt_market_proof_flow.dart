@@ -70,6 +70,20 @@ const _rice = 'মিনিকেট চাল ৫ কেজি';
 const _price = '৳৩৫০';
 const _phoneD = '01700000004';
 const _phoneE = '01700000006';
+/// mock08-20: run a server call that may be REFUSED; f.net swallows an
+/// exception (runAsync -> null), so the refusal comes back as a value.
+Future<({Map<String, dynamic>? ok, ApiException? err})> _try(
+    RFlow f, Future<Map<String, dynamic>> Function() call) async {
+  final r = await f.net(() async {
+    try {
+      return (ok: await call(), err: null);
+    } on ApiException catch (e) {
+      return (ok: null, err: e);
+    }
+  });
+  return r;
+}
+
 // mock08-20: the CI-only fake SMS code (settings_e2eproof.E2E_TEST_OTP)
 const _otpCode = String.fromEnvironment('E2E_TEST_OTP', defaultValue: '135790');
 
@@ -1081,28 +1095,37 @@ void registerMktMarketProofFlows() {
       final pr = await f.net(() => api.getJson('/business/products'));
       final products = ((pr['products'] ?? pr['results']) as List).cast<Map>();
       final rice = products.firstWhere((p) => p['name'] == _rice);
-      Future<Map<String, dynamic>> sell(String code, String phone) async {
+      Future<({Map<String, dynamic>? ok, ApiException? err})> sell(String code, String phone) async {
         final cart = (await f.net(() => api.postJson('/business/cart/add',
             {'cart': <String, dynamic>{}, 'product': rice['id'], 'qty': 1})))['cart'];
-        return f.net(() => api.postJson('/business/sales/checkout', {
-              'cart': cart,
-              'payment_method': 'cash',
-              if (code.isNotEmpty) 'offer_code': code,
-              'customer_phone': phone,
-            }));
+        return _try(
+            f,
+            () => api.postJson('/business/sales/checkout', {
+                  'cart': cart,
+                  'payment_method': 'cash',
+                  if (code.isNotEmpty) 'offer_code': code,
+                  'customer_phone': phone,
+                }));
       }
 
-      final s1 = await sell(code.toLowerCase(), '01700000002');
+      // the seeded rice has its minimum price = its price: the code would sell
+      // below the floor -> refused (never "applied" for ৳0)
+      await f.net(() => api.postJson('/business/products/${rice['id']}', {'min_price': '350'}));
+      final r0 = await sell(code, '01700000002');
+      if (r0.err == null || '${r0.err!.body?['error']}' != 'offer_below_floor') {
+        throw TestFailure('below-floor code not refused: ${r0.ok ?? r0.err?.body}');
+      }
+      await f.net(() => api.postJson('/business/products/${rice['id']}', {'min_price': '250'}));
+      final s1 = (await sell(code.toLowerCase(), '01700000002')).ok ?? (throw TestFailure('sale 1 refused'));
       if ((s1['offer'] as Map?)?['discount'] != 5000 || s1['total'] != 30000) throw TestFailure('sale 1: $s1');
-      final s2 = await sell('$code-WA', _phoneE);
+      final s2 = (await sell('$code-WA', _phoneE)).ok ?? (throw TestFailure('sale 2 refused'));
       if ((s2['offer'] as Map?)?['code'] != '$code-WA') throw TestFailure('sale 2: $s2');
-      final s3 = await sell('', _phoneD);
+      final s3 = (await sell('', _phoneD)).ok ?? (throw TestFailure('sale 3 refused'));
       if (s3['offer'] != null) throw TestFailure('sale 3 counted a code: $s3');
-      try {
-        await sell(code, '+8801700000002');
-        throw TestFailure('the same customer used the code twice');
-      } on ApiException catch (e) {
-        if (!'${e.body?['detail'] ?? e.message}'.contains('আগেই')) throw TestFailure('refusal: ${e.body}');
+      final again = await sell(code, '+8801700000002');
+      if (again.err == null) throw TestFailure('the same customer used the code twice');
+      if (!'${again.err!.body?['detail'] ?? again.err!.message}'.contains('আগেই')) {
+        throw TestFailure('refusal: ${again.err!.body}');
       }
     });
     await f.step('results on the phone: ২টি orders, ৳৬০০ sales, ৳১০০ discount; Facebook ১টি, WhatsApp ১টি', () async {
@@ -1191,13 +1214,12 @@ void registerMktMarketProofFlows() {
       final v = await f.net(() => api.getJson('/market/verify'));
       final s = (v['steps'] as List).cast<Map>().firstWhere((s) => s['step'] == 'shop_photo');
       if (s['state'] != 'submitted') throw TestFailure('shop photo: $s');
-      try {
-        await f.net(() => api.postMultipart('/market/verify/shop_photo',
-            fields: {'source': 'gallery'}, files: {'file': (<int>[0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4, 5], 'g.jpg')}));
-        throw TestFailure('a gallery shop photo was accepted');
-      } on ApiException catch (e) {
-        if (!'${e.body?['reason']}'.contains('camera_only')) throw TestFailure('refusal: ${e.body}');
-      }
+      final g = await _try(
+          f,
+          () => api.postMultipart('/market/verify/shop_photo',
+              fields: {'source': 'gallery'}, files: {'file': (<int>[0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4, 5], 'g.jpg')}));
+      if (g.err == null) throw TestFailure('a gallery shop photo was accepted: ${g.ok}');
+      if (!'${g.err!.body?['reason']}'.contains('camera_only')) throw TestFailure('refusal: ${g.err!.body}');
     });
     await f.step('bKash number: SMS code (CI fake gateway) -> proven -> "in review", never done by itself', () async {
       await f.tap(find.byKey(const ValueKey('svf-step-wallet')), settleSeconds: 2);
@@ -1231,21 +1253,15 @@ void registerMktMarketProofFlows() {
       final bv = await f.net(() => b.getJson('/market/verify'));
       if ((bv['steps'] as List).any((s) => (s as Map)['state'] != 'none')) throw TestFailure('B sees: $bv');
       final d = await _person(f, _phoneD);
-      try {
-        final dv = await f.net(() => d.getJson('/market/verify'));
-        throw TestFailure('D (not a seller) got verification data: $dv');
-      } on ApiException catch (e) {
-        if (e.status != 403) throw TestFailure('D: ${e.status} ${e.body}');
-      }
+      final dv = await _try(f, () => d.getJson('/market/verify'));
+      if (dv.err == null) throw TestFailure('D (not a seller) got verification data: ${dv.ok}');
+      if (dv.err!.status != 403) throw TestFailure('D: ${dv.err!.status} ${dv.err!.body}');
       // D's need with A's offer (mm4 made one) never carries the badge yet
       final needs = ((await f.net(() => api.getJson('/market/sell')))['needs'] as List).cast<Map>();
       for (final n in needs.where((n) => n['my_bid'] != null)) {
-        Map<String, dynamic> nd;
-        try {
-          nd = await f.net(() => d.getJson('/market/needs/${n['id']}'));
-        } on ApiException {
-          continue; // not D's need
-        }
+        final r = await _try(f, () => d.getJson('/market/needs/${n['id']}'));
+        final nd = r.ok;
+        if (nd == null) continue; // not D's need
         final bids = ((((nd['need'] as Map?)?['ranking'] as Map?)?['bids'] as List?) ?? const []).cast<Map>();
         if (bids.any((b) => b['verified'] == true) || '$nd'.contains('0011')) {
           throw TestFailure('need ${n['id']}: $nd');
