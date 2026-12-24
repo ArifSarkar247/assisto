@@ -7,6 +7,8 @@
 /// a card moves on only when the server says it passed.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -398,12 +400,14 @@ class _TeachCardState extends State<TeachCard> {
   bool _busy = false;
   bool _writing = false;
   bool _noSpeech = false;
+  Timer? _heardCheck;
 
   TeachApi get _api => TeachApi(context.read<AppState>().api);
   String get _id => '${widget.item['id']}';
 
   @override
   void dispose() {
+    _heardCheck?.cancel();
     _heard.dispose();
     _typed.dispose();
     _voice.dispose();
@@ -623,7 +627,8 @@ class _TeachCardState extends State<TeachCard> {
             if (!_voice.lastStartListened && mounted) setState(() => _noSpeech = true);
             // nothing heard at all (no German speech engine, or no sound
             // reached it): offer the honest "cannot hear German" choice
-            Future<void>.delayed(const Duration(milliseconds: 700), () {
+            _heardCheck?.cancel();
+            _heardCheck = Timer(const Duration(milliseconds: 700), () {
               if (mounted && _heard.text.trim().isEmpty) setState(() => _noSpeech = true);
             });
           },
