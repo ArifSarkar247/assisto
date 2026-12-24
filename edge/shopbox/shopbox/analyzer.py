@@ -592,11 +592,16 @@ class CameraAnalyzer:
         # the person stands (bottom-centre of the box), "centroid" the old
         # box centre (see ZONE_POINT)
         zpts = pts
-        if self.has_model and getattr(self.cfg, "zone_point", ZONE_POINT) == "foot":
+        zmode = getattr(self.cfg, "zone_point", ZONE_POINT) if self.has_model else "centroid"
+        if zmode == "foot":
             zpts = [((d.x1 + d.x2) / 2.0, d.y2) for d in (dets or [])]
 
         for zid, poly in self.restricted:
-            inside = any(point_in_polygon(x, y, poly) for x, y in zpts)
+            if zmode == "grid":          # the phone's rule: 2 of 9 box points inside
+                inside = any(DR.box_in_zone((d.x1, d.y1, d.x2, d.y2), poly)
+                             for d in (dets or []))
+            else:
+                inside = any(point_in_polygon(x, y, poly) for x, y in zpts)
             hits = self._restricted_hits.get(zid, 0) + 1 if inside else 0
             self._restricted_hits[zid] = hits
             if inside and hits >= confirm and not out:

@@ -10,6 +10,9 @@ and a threshold sweep costs nothing:
     e   per person box (score >= 0.25): motion energy vs the previous sampled
         frame (mean |diff| of the 640-px grey inside the box, the share of
         its pixels that changed by > 25, the upper half's mean)
+    f   per such box: optical-flow magnitude / box height, flow coherence,
+        change of flow magnitude vs the previous frame; fg = the whole
+        picture's mean flow (camera / bus shake)
     e2  the same vs the frame two samples back (~0.33 s = the Shop Box's
         3 fps analysis) - the fight rule's input as shipped
     k   RTMPose-t keypoints (17 COCO points, normalised x, y, score) of the
@@ -31,6 +34,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
 import os
 import re
 import sys
@@ -212,6 +216,41 @@ def energy(g, prev, b):
             round(float(up.mean()), 2)]
 
 
+FLOW_W = 320
+
+
+def flow_feats(g, prev, boxes, prev_mag):
+    """cctv-b fight cue (Farneback optical flow on the 320-px grey, ~6 fps):
+    per box [mean |flow| / box height, coherence = |mean vector| / mean |flow|
+    (1 = everything moves one way, like walking or the bus swaying; low =
+    limbs flailing in many directions), mean |change of |flow|| vs the
+    previous frame (the 'violent flows' cue)]; plus the whole picture's
+    mean |flow|. Returns (per-box list, global mean, this frame's magnitude)."""
+    import cv2
+
+    h, w = g.shape
+    sw, sh = FLOW_W, max(2, int(round(h * FLOW_W / w)))
+    a = cv2.resize(prev, (sw, sh), interpolation=cv2.INTER_AREA)
+    b = cv2.resize(g, (sw, sh), interpolation=cv2.INTER_AREA)
+    fl = cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 2, 13, 2, 5, 1.1, 0)
+    mag = np.hypot(fl[..., 0], fl[..., 1])
+    out = []
+    for bx in boxes:
+        x1, y1 = int(bx[0] * sw), int(bx[1] * sh)
+        x2, y2 = max(x1 + 2, int(bx[2] * sw)), max(y1 + 2, int(bx[3] * sh))
+        m = mag[y1:y2, x1:x2]
+        if m.size == 0:
+            out.append([0.0, 0.0, 0.0])
+            continue
+        bh = max(2.0, (y2 - y1))
+        mm = float(m.mean())
+        vx, vy = float(fl[y1:y2, x1:x2, 0].mean()), float(fl[y1:y2, x1:x2, 1].mean())
+        coh = math.hypot(vx, vy) / mm if mm > 1e-6 else 0.0
+        ch = float(np.abs(m - prev_mag[y1:y2, x1:x2]).mean()) if prev_mag is not None else 0.0
+        out.append([round(mm / bh, 4), round(coh, 3), round(ch / bh, 4)])
+    return out, round(float(mag.mean()), 3), mag
+
+
 def frames_of(path, item):
     """Yield (t, frame) at ~TARGET_FPS (bus: every 4th frame)."""
     import cv2
@@ -257,6 +296,7 @@ def process(item, det, pose, out_dir):
     motion = MotionDetector(min_area_frac=DetectionConfig().motion_min_area_frac) if meva else None
     rng = np.random.default_rng(7)
     rows, prev, prev2, k = [], None, None, 0
+    prev_mag = None
     for t, f in frames_of(item["path"], item):
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         spread, luma = N.frame_stats(f)
@@ -271,6 +311,7 @@ def process(item, det, pose, out_dir):
         strong = [b for b in src if b[4] >= ENERGY_MIN_SCORE]
         if prev is not None:
             row["e"] = [energy(g, prev, b) for b in strong]
+            row["f"], row["fg"], prev_mag = flow_feats(g, prev, strong, prev_mag)
         if prev2 is not None:            # ~0.33 s back = the Shop Box's 3 fps
             row["e2"] = [energy(g, prev2, b) for b in strong]
         big = sorted([b for b in strong if b[4] >= POSE_MIN_SCORE and b[3] - b[1] >= POSE_MIN_H],

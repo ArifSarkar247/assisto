@@ -3,7 +3,8 @@
  "intrusion": {
   "foot": {"cfg": {"zone_point": "foot"}},
   "c2": {"cfg": {"confirm_frames": 2}},
-  "foot_c2": {"cfg": {"zone_point": "foot", "confirm_frames": 2}}
+  "foot_c2": {"cfg": {"zone_point": "foot", "confirm_frames": 2}},
+  "grid": {"cfg": {"zone_point": "grid"}}
  },
  "crowd": {
   "score25": {"mod": {"shopbox.detect_rules.CROWD_SCORE": 0.25}},
