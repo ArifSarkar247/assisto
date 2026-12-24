@@ -8,7 +8,7 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0185_share_envelope'),
+        ('core', '0195_rel1718_create_idem_key'),
     ]
 
     operations = [
