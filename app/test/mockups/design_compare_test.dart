@@ -36,25 +36,25 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 46 — row 43, ride & food
-  Cmp('46_ride_food_top', 'ride_food', 'রাইড ও খাবার — শুরু', 'Ride & food — start'),
-  Cmp('46_ride_food_log', 'p3l_food', 'রাইড ও খাবার — খাবারের খাতা', 'Ride & food — food diary'),
-  // 47 — row 44, farmer mode
-  Cmp('47_farmer_home', 'farmer', 'কৃষক মোড — মূল পাতা', 'Farmer mode — home'),
-  Cmp('47_farmer_calendar', 'farm_calendar', 'কৃষক মোড — ফসলের পঞ্জিকা', 'Farmer mode — crop calendar'),
-  Cmp('47_farmer_disease', 'farm_dz_picker', 'কৃষক মোড — রোগ চেনা', 'Farmer mode — disease check'),
-  // 48 — row 46, blood donor
-  Cmp('48_blood_hub', 'blood_hub', 'রক্তদাতা — মূল পাতা', 'Blood donors — home'),
-  Cmp('48_blood_request', 'blood_request_near', 'রক্তদাতা — কাছের অনুরোধ', 'Blood donors — a nearby request'),
-  Cmp('48_blood_error', 'blood_hub_error', 'রক্তদাতা — লোড হয়নি', 'Blood donors — load error'),
-  // 49 — row 47, floating chat bubble
-  Cmp('49_bubble_turn_on', 'bbl2_install_day', 'ভাসমান বাবল — চালু করুন', 'Chat bubbles — turn on'),
-  Cmp('49_bubble_settings', 'bbl2_settings_turn_on', 'ভাসমান বাবল — সেটিংস', 'Chat bubbles — settings'),
-  Cmp('49_bubble_cant_open', 'bbl_window_cant_open', 'ভাসমান বাবল — চ্যাট খোলেনি', 'Chat bubbles — chat did not open'),
-  // 50 — row 49, safety plans
-  Cmp('50_safety_plan_free', 'spl_free_guardian', 'সেফটি প্ল্যান — ফ্রি', 'Safety plans — free'),
-  Cmp('50_safety_plan_family', 'spl_family_active', 'সেফটি প্ল্যান — Safe Family চালু', 'Safety plans — Safe Family on'),
-  Cmp('50_safety_ad_unlock', 'spl_ad_unlock', 'সেফটি প্ল্যান — বিজ্ঞাপনে আনলক', 'Safety plans — unlock with an ad'),
+  // 48 — row 43, ride & food
+  Cmp('48_ride_food_top', 'ride_food', 'রাইড ও খাবার — শুরু', 'Ride & food — start'),
+  Cmp('48_ride_food_log', 'p3l_food', 'রাইড ও খাবার — খাবারের খাতা', 'Ride & food — food diary'),
+  // 49 — row 44, farmer mode
+  Cmp('49_farmer_home', 'farmer', 'কৃষক মোড — মূল পাতা', 'Farmer mode — home'),
+  Cmp('49_farmer_calendar', 'farm_calendar', 'কৃষক মোড — ফসলের পঞ্জিকা', 'Farmer mode — crop calendar'),
+  Cmp('49_farmer_disease', 'farm_dz_picker', 'কৃষক মোড — রোগ চেনা', 'Farmer mode — disease check'),
+  // 51 — row 46, blood donor
+  Cmp('51_blood_hub', 'blood_hub', 'রক্তদাতা — মূল পাতা', 'Blood donors — home'),
+  Cmp('51_blood_request', 'blood_request_near', 'রক্তদাতা — কাছের অনুরোধ', 'Blood donors — a nearby request'),
+  Cmp('51_blood_error', 'blood_hub_error', 'রক্তদাতা — লোড হয়নি', 'Blood donors — load error'),
+  // 52 — row 47, floating chat bubble
+  Cmp('52_bubble_turn_on', 'bbl2_install_day', 'ভাসমান বাবল — চালু করুন', 'Chat bubbles — turn on'),
+  Cmp('52_bubble_settings', 'bbl2_settings_turn_on', 'ভাসমান বাবল — সেটিংস', 'Chat bubbles — settings'),
+  Cmp('52_bubble_cant_open', 'bbl_window_cant_open', 'ভাসমান বাবল — চ্যাট খোলেনি', 'Chat bubbles — chat did not open'),
+  // 53 — row 49, safety plans
+  Cmp('53_safety_plan_free', 'spl_free_guardian', 'সেফটি প্ল্যান — ফ্রি', 'Safety plans — free'),
+  Cmp('53_safety_plan_family', 'spl_family_active', 'সেফটি প্ল্যান — Safe Family চালু', 'Safety plans — Safe Family on'),
+  Cmp('53_safety_ad_unlock', 'spl_ad_unlock', 'সেফটি প্ল্যান — বিজ্ঞাপনে আনলক', 'Safety plans — unlock with an ad'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
