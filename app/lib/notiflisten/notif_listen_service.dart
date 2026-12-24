@@ -271,13 +271,22 @@ class NotifListenService {
 
   /// rel-17-18: saves run one at a time (auto-save on resume and a tap on
   /// the review screen can reach the same payment together).
-  static Future<void> _saveLock = Future.value();
+  static bool _saving = false;
+  static final _saveWaiters = <Completer<void>>[];
 
-  static Future<T> _oneAtATime<T>(Future<T> Function() f) {
-    final prev = _saveLock;
-    final done = Completer<void>();
-    _saveLock = done.future;
-    return prev.then((_) => f()).whenComplete(done.complete);
+  static Future<T> _oneAtATime<T>(Future<T> Function() f) async {
+    while (_saving) {
+      final c = Completer<void>();
+      _saveWaiters.add(c);
+      await c.future;
+    }
+    _saving = true;
+    try {
+      return await f();
+    } finally {
+      _saving = false;
+      if (_saveWaiters.isNotEmpty) _saveWaiters.removeAt(0).complete();
+    }
   }
 
   /// Writes ONE confirmed entry. [kind] is what the user tapped (income /

@@ -145,7 +145,7 @@ def _due_local(f, tz):
     e = LIA._to_epoch(f.get("due_at"))
     if e is None or e != e:
         return None
-    if abs(e) > 1e11:   # milliseconds since 1970 (Date.now())
+    if abs(e) >= 1e12:   # milliseconds since 1970 (Date.now()); seconds stay < 1e12 to year 9999
         e = e / 1000.0
     try:
         return datetime.fromtimestamp(e, tz).replace(tzinfo=None)
