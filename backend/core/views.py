@@ -309,6 +309,48 @@ def _rn_refuse(request, reason, code=status.HTTP_429_TOO_MANY_REQUESTS):
                     status=code)
 
 
+import re as _re_idem  # noqa: E402
+
+_IDEM_KEY_RE = _re_idem.compile(r"^[A-Za-z0-9._:\-]{8,64}$")
+
+
+def _idem_key(request):
+    """rel-17-18: the create's Idempotency-Key header ('' when absent / malformed)."""
+    k = str(request.META.get("HTTP_IDEMPOTENCY_KEY") or "").strip()
+    return k if _IDEM_KEY_RE.match(k) else ""
+
+
+def idem_create(view, request, do_create):
+    """rel-17-18: a create retried with the same Idempotency-Key (the phone's
+    offline queue after a timeout whose row DID save on the server; a second
+    tap on Add) answers 200 with the row already made — never a second
+    reminder / meeting / khata entry. No key: `do_create()` unchanged. Two
+    requests with one key at once: the unique (user, scope, key) row makes
+    the second wait for the first and then return its row."""
+    key = _idem_key(request)
+    if not key:
+        return do_create()
+    from .models import CreateIdemKey
+    scope = str(getattr(view, "basename", None) or getattr(view, "kind", "")
+                or type(view).__name__)[:40]
+    with transaction.atomic():
+        row, made = CreateIdemKey.objects.get_or_create(user=request.user, scope=scope, key=key)
+        if made:
+            CreateIdemKey.objects.filter(
+                user=request.user, created_at__lt=timezone.now() - timedelta(days=7)).delete()
+        else:
+            row = CreateIdemKey.objects.select_for_update().get(pk=row.pk)
+            if row.object_id:
+                obj = view.get_queryset().filter(pk=row.object_id).first()
+                if obj is not None:
+                    return Response(view.get_serializer(obj).data, status=status.HTTP_200_OK)
+        resp = do_create()
+        oid = resp.data.get("id") if isinstance(getattr(resp, "data", None), dict) else None
+        if isinstance(oid, int) and 200 <= resp.status_code < 300:
+            CreateIdemKey.objects.filter(pk=row.pk).update(object_id=oid)
+        return resp
+
+
 class SyncedViewSet(viewsets.ModelViewSet):
     """Per-user CRUD with audit logging and recoverable (undoable) deletes."""
     kind = ""   # 'reminder' | 'note' | 'todo'
@@ -319,10 +361,14 @@ class SyncedViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         # remnotes: server-side abuse caps (per day + total), bilingual.
         from . import remnotes as RN
-        why = RN.over_cap(request.user, self.kind)
-        if why:
-            return _rn_refuse(request, why)
-        return super().create(request, *args, **kwargs)
+        def go():
+            why = RN.over_cap(request.user, self.kind)
+            if why:
+                return _rn_refuse(request, why)
+            return super(SyncedViewSet, self).create(request, *args, **kwargs)
+        # rel-17-18: a retry of a create that already saved is not a new item
+        # (and is not counted against the daily cap)
+        return idem_create(self, request, go)
 
     def perform_create(self, serializer):
         obj = serializer.save(user=self.request.user, source=MemoryItem.SOURCE_MANUAL)
@@ -1235,6 +1281,11 @@ class OwnedViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         return self.model.objects.filter(user=self.request.user)
 
+    def create(self, request, *args, **kwargs):
+        # rel-17-18: Idempotency-Key -> a retried create returns the same row
+        return idem_create(self, request, lambda: super(OwnedViewSet, self).create(
+            request, *args, **kwargs))
+
     def perform_create(self, serializer):
         obj = serializer.save(user=self.request.user)
         log(self.request.user, f"{self.kind}.create", id=obj.id)
@@ -1253,6 +1304,29 @@ class AccountViewSet(OwnedViewSet):
 
 class TransactionViewSet(OwnedViewSet):
     model = Transaction; kind = "txn"; serializer_class = TransactionSerializer
+
+    def create(self, request, *args, **kwargs):
+        """rel-17-18 (row 18): ONE khata row per wallet TrxID. The SMS and the
+        wallet-app notification of one payment, the same payment saved on two
+        phones, or a resend after a lost response all carry the same TrxID
+        (`ref`) for the same wallet account: the second create answers 200
+        with the row already saved. One user's creates run one at a time
+        here (row lock) so two at once still make one row."""
+        d = request.data if hasattr(request.data, "get") else {}
+        ref = str(d.get("ref") or "").strip()
+        try:
+            acc = int(d.get("account"))
+        except (TypeError, ValueError):
+            acc = None
+        if d.get("source") != "notification" or not ref or acc is None:
+            return super().create(request, *args, **kwargs)
+        with transaction.atomic():
+            User.objects.select_for_update().filter(pk=request.user.pk).first()
+            have = Transaction.objects.filter(user=request.user, account_id=acc,
+                                              source="notification", ref__iexact=ref).first()
+            if have is not None:
+                return Response(self.get_serializer(have).data, status=status.HTTP_200_OK)
+            return super().create(request, *args, **kwargs)
 
     def get_queryset(self):
         qs = Transaction.objects.filter(user=self.request.user)

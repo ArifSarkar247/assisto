@@ -401,6 +401,7 @@ void registerPerfFlows({List<String>? only}) {
   registerSpeedproofFlows();
   registerSpeedproof2Flows(); // speed4252
   registerSpeedproof3Flows(); // speed359
+  registerSpeedproofSyFlows(); // rel-17-18: rows 17 / 18 / 34 (only=sy)
   registerQuranDiagFlow(); // quranjank: only when asked (only=q15)
 
   // ------------------------------------------------------------- end marker

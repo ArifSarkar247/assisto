@@ -38,10 +38,19 @@ class MoneyNotif {
   /// Stable key so the SMS and the wallet-app notification of ONE payment
   /// become one entry (TrxID first; else wallet + type + amount + minute).
   String get dedupeKey {
-    if (trxId != null && trxId!.isNotEmpty) return '$wallet|$trxId';
+    if (trxId != null && trxId!.isNotEmpty) return '$wallet|${trxId!.toUpperCase()}';
     final d = date;
     final m = d == null ? '' : '${d.year}-${d.month}-${d.day}-${d.hour}-${d.minute}';
-    return '$wallet|$type|$amount|$m';
+    return '$wallet|$type|${amountKey(amount)}|$m';
+  }
+
+  /// rel-17-18: one amount, one spelling — "Tk 500" (int 500) and
+  /// "Tk 500.00" (double 500.0) of ONE payment used to give two keys
+  /// ("500" / "500.0"), so auto-save kept both as separate entries.
+  static String amountKey(num? a) {
+    if (a == null) return '';
+    if (a == a.roundToDouble()) return '${a.round()}';
+    return a.toStringAsFixed(2);
   }
 }
 

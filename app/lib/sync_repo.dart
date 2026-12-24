@@ -33,6 +33,14 @@ class SyncedRepo extends ChangeNotifier {
         'pending_op': m['pendingOp'],
       };
 
+  /// rel-17-18: the Idempotency-Key of a local item's create (stable across
+  /// retries and app restarts: the localId is stored with the row).
+  @visibleForTesting
+  static String idemKey(String entity, String localId) {
+    final k = '$entity-${localId.replaceAll(RegExp(r'[^A-Za-z0-9._:-]'), '')}';
+    return k.length > 64 ? k.substring(0, 64) : k;
+  }
+
   String _newId() =>
       '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(1 << 32)}';
 
@@ -206,7 +214,12 @@ class SyncedRepo extends ChangeNotifier {
         final op = m['pendingOp'];
         try {
           if (op == 'create') {
-            final j = await api.createItem(path, Map<String, dynamic>.from(m['data']));
+            // rel-17-18: one key per local item — a create whose answer was
+            // lost (timeout after the server saved it) is retried by the next
+            // sync with the SAME key, and the server returns that row instead
+            // of saving a second reminder / khata entry / due
+            final j = await api.createItemOnce(
+                path, Map<String, dynamic>.from(m['data']), idemKey(entity, '${m['localId']}'));
             m['serverId'] = j['id'];
             m['pendingOp'] = 'none';
             if (j['id'] != null) _createdServerId['${m['localId']}'] = j['id'] as Object;

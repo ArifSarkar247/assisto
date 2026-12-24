@@ -32,7 +32,11 @@ N_KHATA = 500
 N_LEADS = 500
 N_THREADS = 150
 # speed359: + child emergency audio + career tools (ON in production; perf flow sx29/sx59)
-PERF_FLAGS = ("budget_remittance", "home_watchman", "child_emergency_audio", "career_plus")
+PERF_FLAGS = ("budget_remittance", "home_watchman", "child_emergency_audio", "career_plus",
+              # rel-17-18: Personal Secretary's Today brief (perf flow sy17)
+              "ps_secretary")
+N_PS_MEETINGS = 8
+N_PS_FOLLOWUPS = 30
 
 FIRST = ["Rahim", "Karim", "Salma", "Nasrin", "Jamal", "Rupa", "Tanvir", "Mitu",
          "Arif", "Shila", "Habib", "Lima", "Sohel", "Nipa", "Babul", "Ruma"]
@@ -110,6 +114,31 @@ class Command(BaseCommand):
                      recurrence=("none", "daily", "weekly", "monthly")[i % 4])
             for i in range(N_REMINDERS)])
         out["reminders"] = Reminder.objects.filter(user=user).count()
+
+        # ---------------------------------------------------- PS secretary
+        # rel-17-18 (perf flow sy17): today's meetings on the emulator's clock
+        # (UTC wall time; two overlap) + follow-ups due -3..+3 days
+        from core.models import PaCollectionItem
+        old = [it.id for it in PaCollectionItem.objects.filter(
+                   user=user, collection__in=["schedule", "followups"])
+               if str((it.data or {}).get("title", "")).startswith(TAG)]
+        PaCollectionItem.objects.filter(id__in=old).delete()
+        day0 = now.replace(hour=8, minute=0, second=0, microsecond=0)
+        PaCollectionItem.objects.bulk_create([
+            PaCollectionItem(user=user, collection="schedule", data={
+                "title": f"{TAG} Meeting {i + 1} with {_name(i)}", "kind": "meeting",
+                "start": (day0 + timedelta(minutes=90 * i - (45 if i == 3 else 0)))
+                .replace(tzinfo=None).isoformat(timespec="minutes"),
+                "duration_min": 60, "place": ("Gulshan", "Motijheel", "")[i % 3],
+                "people": [_name(i)], "status": "confirmed"})
+            for i in range(N_PS_MEETINGS)] + [
+            PaCollectionItem(user=user, collection="followups", data={
+                "title": f"{TAG} Follow-up {i + 1}: quotation", "counterpart": _name(i + 40),
+                "status": "waiting" if i % 3 else "replied", "nudge": "off",
+                "due_at": (now + timedelta(hours=6 * i - 72)).isoformat().replace("+00:00", "Z")})
+            for i in range(N_PS_FOLLOWUPS)])
+        out["ps_items"] = PaCollectionItem.objects.filter(
+            user=user, collection__in=["schedule", "followups"]).count()
 
         # ---------------------------------------------------- money
         acc = Account.objects.filter(user=user).first() or Account.objects.create(
