@@ -53,6 +53,10 @@ on:
         description: 'Plan only: pick the devices from the live catalog + show the quota decision, start NO matrix (no quota used)'
         type: boolean
         default: false
+      inspect_gs:
+        description: 'With dry_run only: gs://<test-lab bucket>/<results dir> of a PAST run — download its per-device logs (logcat, test xml, Robo logs) as an artifact; starts nothing'
+        default: ''
+        required: false
 
 permissions:
   contents: read
@@ -242,6 +246,44 @@ jobs:
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Inspect a past run's results (dry_run + inspect_gs; reads only, no matrix)
+        if: steps.pre.outputs.run == 'true' && inputs.dry_run && inputs.inspect_gs != ''
+        env:
+          GS: ${{ inputs.inspect_gs }}
+        run: |
+          set -uo pipefail
+          case "$GS" in (gs://test-lab-*|gs://assisto-247-*) ;; (*) echo "::error::inspect_gs must be a gs://test-lab-* or gs://assisto-247-* path"; exit 1;; esac
+          GS="${GS%/}"; mkdir -p inspect
+          for d in $(gcloud storage ls "$GS/" 2>&1); do
+            case "$d" in (gs://*/) ;; (*) echo "$d"; continue;; esac
+            axis=$(basename "$d"); mkdir -p "inspect/$axis"
+            gcloud storage ls -r "$d" > "inspect/$axis/files.txt" 2>&1 || true
+            # small text evidence only (no videos / screenshots)
+            grep -E '(logcat|\.xml|\.txt|\.json|\.log)$' "inspect/$axis/files.txt" | head -40 | while read -r f; do
+              gcloud storage cp "$f" "inspect/$axis/$(echo "${f#"$d"}" | tr '/' '_')" 2>/dev/null || true
+            done
+          done
+          {
+            echo "### Inspect $GS"
+            for a in inspect/*/; do
+              [ -d "$a" ] || continue
+              echo "**$(basename "$a")**"; echo '```'
+              ls "$a" | head -40
+              for x in "$a"*.xml; do [ -f "$x" ] && head -c 3000 "$x"; done
+              grep -hE 'FATAL|ANR in|AndroidRuntime|Robo|robo|E/flutter|INSTALL_FAILED|crashed' "$a"*logcat* 2>/dev/null | head -60
+              echo '```'
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload inspected logs
+        continue-on-error: true
+        if: steps.pre.outputs.run == 'true' && inputs.dry_run && inputs.inspect_gs != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: testlab-inspect
+          path: inspect/
+          retention-days: 3
+          if-no-files-found: warn
+
       - name: Fill the Robo script (secrets masked, never committed)
         if: steps.quota.outputs.go == 'true'
         env:
@@ -283,6 +325,9 @@ jobs:
             while read -r d; do [ -n "$d" ] && args+=(--device "$d"); done < "$devs"
             local extra=()
             [ -n "$BUCKET" ] && extra+=(--results-bucket "$BUCKET")
+            # GitHub runs this with bash -e: without "|| rc=$?" gcloud's exit 10
+            # ("some failed") ended the step before the virtual matrix + log (run 51615027869)
+            local rc=0
             gcloud firebase test android run \
               --type robo \
               --app "$apk" \
@@ -293,8 +338,7 @@ jobs:
               --results-dir "tl-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-$label" \
               --client-details "matrixLabel=assisto-tl1-$label" \
               "${extra[@]}" \
-              --format=json > "out_$label.json" 2> "log_$label.txt"
-            local rc=$?
+              --format=json > "out_$label.json" 2> "log_$label.txt" || rc=$?
             # gcloud: 0 all passed, 10 some failed, 15/18/19 infra/inconclusive
             echo "gcloud ($label) exit $rc"; cat "log_$label.txt"
             [ -s "out_$label.json" ] || echo "[]" > "out_$label.json"

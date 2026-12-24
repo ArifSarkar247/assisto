@@ -500,6 +500,8 @@ jobs:
           [ -n "$BUCKET" ] && extra+=(--results-bucket "$BUCKET")
           echo "results bucket: ${BUCKET:-Test Lab default}"
           # G1: 45 min = the per-test maximum on physical devices (was 25m)
+          # bash -e: keep going on gcloud's "some failed" (10) so results are still copied
+          rc=0
           gcloud firebase test android run --type instrumentation \
             --app app/build/app/outputs/flutter-apk/app-debug.apk \
             --test app/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
@@ -508,8 +510,8 @@ jobs:
             --results-dir "tl-e2e-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             --client-details "matrixLabel=assisto-e2e" \
             "${extra[@]}" \
-            --format=json > tl_out.json 2> tl_log.txt
-          echo "gcloud exit $?"; cat tl_log.txt | tail -40
+            --format=json > tl_out.json 2> tl_log.txt || rc=$?
+          echo "gcloud exit $rc"; tail -40 tl_log.txt
           URL=$(grep -oE 'https://console\.(developers|cloud)\.google\.com/storage/browser/[^] ]+' tl_log.txt | head -1 || true)
           if [ -n "$URL" ]; then
             GS="gs://${URL#*storage/browser/}"; GS="${GS%/}"
