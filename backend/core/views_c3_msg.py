@@ -507,14 +507,14 @@ def sync_delivered(user):
               .only(*_MARK_FIELDS)
               .order_by("-created_at"))[:SYNC_CAP]
         n += mark(user, _attach(list(qs)), now=now)
+    # fix-25dec: a hidden manager never gets delivered receipts in the
+    # official community's groups; leave them out (same query, a subquery)
+    # so their rows never fill SYNC_CAP.
+    from .hidden_admins import hidden_circle_groups_q
     gids = list(CircleGroupMember.objects.filter(
-        member=user, status="active").values_list("group_id", flat=True))
-    if gids:
-        # fix-25dec: a hidden manager never gets delivered receipts there;
-        # leave those groups out so their rows never fill SYNC_CAP.
-        from .hidden_admins import hidden_circle_groups
-        hidden = hidden_circle_groups(user.id, gids)
-        gids = [g for g in gids if g not in hidden]
+        member=user, status="active").exclude(
+        group_id__in=hidden_circle_groups_q(user.id).values("circle_group_id"))
+        .values_list("group_id", flat=True))
     if gids:
         qs = (CircleMessage.objects.filter(group_id__in=gids)
               .exclude(sender=user).exclude(receipts__user=user)

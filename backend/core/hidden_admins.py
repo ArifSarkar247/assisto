@@ -45,12 +45,19 @@ def hidden_circle_groups(user_id, circle_group_ids):
     gids = {int(g) for g in (circle_group_ids or ()) if g}
     if not user_id or not gids:
         return set()
+    return set(hidden_circle_groups_q(user_id).filter(
+        circle_group_id__in=sorted(gids)).values_list("circle_group_id", flat=True))
+
+
+def hidden_circle_groups_q(user_id):
+    """The CommunityGroup rows (circle_group_id set) where `user_id` is a
+    hidden manager — a lazy queryset, usable as a subquery
+    (`.values("circle_group_id")`) so callers add no extra round trip."""
     from .models import CommunityGroup, ManagedProfileManager
-    return set(CommunityGroup.objects.filter(
-        circle_group_id__in=sorted(gids),
+    return CommunityGroup.objects.filter(
+        circle_group_id__isnull=False,
         community__creator_id__in=ManagedProfileManager.objects.filter(
-            manager_id=user_id).values("profile_id"),
-    ).values_list("circle_group_id", flat=True))
+            manager_id=user_id).values("profile_id"))
 
 
 def community_of_circle_group(circle_group_id):
