@@ -14,6 +14,7 @@ import '../../widgets/app_sheet.dart';
 import '../../widgets/cv_empty.dart' show pickCirclePerson;
 import '../../widgets/finance_common.dart' show normalizeDigits;
 import '../../widgets/ladder_common.dart' show taka;
+import '../../widgets/local_counter.dart' show localCounter;
 import '../../widgets/local_digits.dart';
 
 /// mock-01 (owner mockup 01_travel_shared, row 41): a trip plan several
@@ -585,6 +586,7 @@ class _ItemSheetState extends State<_ItemSheet> {
             key: const ValueKey('mts_f_what'),
             controller: _what,
             maxLength: 120,
+            buildCounter: localCounter,
             decoration: InputDecoration(labelText: t.mtsFieldWhat),
           ),
           TextField(
@@ -691,6 +693,7 @@ class _CostSheetState extends State<_CostSheet> {
             key: const ValueKey('mts_c_label'),
             controller: _label,
             maxLength: 80,
+            buildCounter: localCounter,
             decoration: InputDecoration(labelText: t.mtsCostLabel),
           ),
           TextField(
