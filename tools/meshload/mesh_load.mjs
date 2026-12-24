@@ -48,8 +48,9 @@ fs.chmodSync(OUT, 0o755);
 function log(...a) { console.log(new Date().toISOString(), ...a); }
 
 function sh(...args) { return execFileSync(args[0], args.slice(1), { encoding: 'utf8' }); }
+let CUR_N = 0;
 function cg(k, file) {
-  try { return fs.readFileSync(`/sys/fs/cgroup/mesh${k}/${file}`, 'utf8'); } catch { return ''; }
+  try { return fs.readFileSync(`/sys/fs/cgroup/s${CUR_N}p${k}/${file}`, 'utf8'); } catch { return ''; }
 }
 function cpuUsec(k) {
   const m = /usage_usec (\d+)/.exec(cg(k, 'cpu.stat'));
@@ -179,6 +180,7 @@ async function waitFor(fn, ms, what) {
 function d(a, b, k) { return (b?.[k] ?? 0) - (a?.[k] ?? 0); }
 
 async function runSize(n) {
+  CUR_N = n;
   log(sh('bash', path.join(here, 'net.sh'), 'up', String(n), String(NET.up_kbit),
     String(NET.down_kbit), String(NET.delay_ms), String(NET.jitter_ms),
     String(NET.loss_pct_per_hop), String(CPU_PCT)));
@@ -188,8 +190,8 @@ async function runSize(n) {
     for (let k = 1; k <= n; k++) {
       log(`mesh ${n}: launching phone ${k}`);
       const wrap = path.join(OUT, `chrome${k}.sh`);
-      fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/mesh${k}/cgroup.procs\n` +
-        `exec ip netns exec mesh${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
+      fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/s${n}p${k}/cgroup.procs\n` +
+        `exec ip netns exec s${n}p${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
       const b = await chromium.launch({
         executablePath: wrap, headless: true, chromiumSandbox: false,
         args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
