@@ -55996,5 +55996,11 @@
   "shareScore": "Score",
   "shareScoreOf": "{score}/100",
   "@shareScoreOf": {"placeholders": {"score": {"type": "String"}}},
-  "shareJoin": "Join"
+  "shareJoin": "Join",
+  "dzAiOffTitle": "AI replies off",
+  "dzFoodKcalUnit": "kcal",
+  "dzFoodProtein": "Protein",
+  "dzFoodFat": "Fat",
+  "dzFoodCarb": "Carbs",
+  "dzBkPickServiceHint": "Choose a service to see the free times."
 }
