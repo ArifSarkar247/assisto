@@ -230,8 +230,9 @@ void registerAgentCoreFlows() {
       await f.tap(ok, settleSeconds: 4);
       // the probe runs inside eventually (already off the fake clock): no
       // f.net here (run 49486413360: the nested runAsync never answered)
+      // inbox 015: a delete is held 10 s (Undo) before it reaches the server
       await f.eventually('server: the note is gone', () async =>
-          !(await api.listItems('notes')).any((n) => n['id'] == noteId));
+          !(await api.listItems('notes')).any((n) => n['id'] == noteId), seconds: 35);
       await f.pumpFor(const Duration(seconds: 3));
       await f.shot('ag2-approved');
     });

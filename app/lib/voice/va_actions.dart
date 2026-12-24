@@ -1,3 +1,4 @@
+import '../widgets/money_digits.dart' show asciiDigits, moneyDigitsFor;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -265,7 +266,8 @@ class VaExecutor {
     );
     if (pick == null) return VaOutcome(t.vaCancelled, icon: Icons.close_rounded);
     final name = pick['name'] ?? who;
-    final number = pick['phone'] ?? '';
+    // inbox 015: the screen may show Bangla digits; the dialler gets ASCII
+    final number = asciiDigits(pick['phone'] ?? '');
     // Direct call when CALL_PHONE is (or now gets) granted; otherwise the
     // dialer opens with the number filled in and the user taps call.
     var direct = false;
@@ -278,11 +280,11 @@ class VaExecutor {
     } catch (_) {}
     if (direct) {
       return VaOutcome(t.vaCalling(name),
-          icon: Icons.call_rounded, title: name, subtitle: number);
+          icon: Icons.call_rounded, title: name, subtitle: moneyDigitsFor(context, number));
     }
     final ok = await _launch('tel:${Uri.encodeComponent(number)}');
     return VaOutcome(ok ? t.vaDialerReady(name) : t.vaErrNoApp,
-        icon: Icons.dialpad_rounded, title: name, subtitle: number, ok: ok);
+        icon: Icons.dialpad_rounded, title: name, subtitle: moneyDigitsFor(context, number), ok: ok);
   }
 
   Future<VaOutcome> _message(VaIntent i, {required bool whatsapp}) async {

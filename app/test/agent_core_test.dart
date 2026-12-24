@@ -328,6 +328,8 @@ void main() {
       expect(find.text("Delete note: 'Grocery list'?"), findsOneWidget);
       expect(find.text(en.acApCostFree), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('ac_approve_11')));
+      // inbox 015: a delete waits 10 s with Undo before it reaches the server
+      await tester.pump(const Duration(seconds: 11));
       await _settle(tester);
       expect(src.calls, contains('decide:11:approve'));
       expect(_runState(tester), en.acStateDone);
@@ -353,6 +355,36 @@ void main() {
   });
 
   group('approval inbox', () {
+    testWidgets('inbox 015: delete / send say their action in red, name who gets it, and hold 10 s with Undo',
+        (tester) async {
+      _phone(tester, height: 2200);
+      AgentCorePush.debugCancel = (id) async {};
+      final src = FakeAgentCore('approval');
+      await tester.pumpWidget(_app(AgentApprovalsScreen(source: src)));
+      await _settle(tester);
+      // the delete card (11) and the send card (12): action words, not "Approve"
+      expect(find.descendant(of: find.byKey(const ValueKey('ac_approval_11')), matching: find.text(en.acApproveDelete)), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('ac_approval_12')), matching: find.text(en.acApproveSend)), findsOneWidget);
+      expect(find.text(en.acApprove), findsNothing);
+      expect(find.byKey(const ValueKey('ac_send_to_12')), findsOneWidget);
+      expect(find.text(en.acApSendTo('017•••••678')), findsOneWidget);
+      // tap Delete -> nothing sent yet, Undo shown; Undo -> never sent
+      await tester.tap(find.byKey(const ValueKey('ac_approve_11')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('ac_undo_11')), findsOneWidget);
+      expect(src.calls.where((c) => c.startsWith('decide:11')), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('ac_undo_11')));
+      await tester.pump(const Duration(seconds: 12));
+      await _settle(tester);
+      expect(src.calls.where((c) => c.startsWith('decide:11')), isEmpty);
+      expect(find.byKey(const ValueKey('ac_approve_11')), findsOneWidget);
+      // tap again and let the 10 s pass -> approved once
+      await tester.tap(find.byKey(const ValueKey('ac_approve_11')));
+      await tester.pump(const Duration(seconds: 11));
+      await _settle(tester);
+      expect(src.calls.where((c) => c == 'decide:11:approve').length, 1);
+    });
+
     testWidgets('lists cards with what / to whom (partly hidden) / cost / expiry; reject',
         (tester) async {
       _phone(tester, height: 2200);

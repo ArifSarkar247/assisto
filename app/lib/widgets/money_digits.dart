@@ -35,6 +35,16 @@ String toBanglaDigits(String s) {
   return b.toString();
 }
 
+/// inbox 015: what is DIALLED or COPIED is always ASCII 0-9 (Bangla
+/// U+09E6..U+09EF -> 0-9), whatever the screen shows.
+String asciiDigits(String s) {
+  final b = StringBuffer();
+  for (final cu in s.codeUnits) {
+    b.writeCharCode(cu >= 0x09E6 && cu <= 0x09EF ? 0x30 + (cu - 0x09E6) : cu);
+  }
+  return b.toString();
+}
+
 /// Context-aware variant (no global flag needed).
 String moneyDigitsFor(BuildContext context, String s) =>
     Localizations.maybeLocaleOf(context)?.languageCode == 'bn'

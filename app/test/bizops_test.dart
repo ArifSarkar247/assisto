@@ -119,7 +119,11 @@ void main() {
     expect(find.byType(BizRunScreen), findsOneWidget);
     expect(find.textContaining('Karim a due reminder'), findsOneWidget);
     expect(find.byKey(const ValueKey('ac_share_wa_khata.tagada')), findsNothing); // nothing before OK
-    await tester.tap(find.text(en.acApprove).first);
+    // inbox 015: a step that leaves the phone says "Send" (not "Approve")
+    // and waits 10 s with Undo before it reaches the server
+    expect(find.text(en.acApproveSend), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('ac_approve_31')));
+    await tester.pump(const Duration(seconds: 11));
     await _settle(tester, 20);
     expect(ac.calls, contains('decide:31:approve'));
     expect(find.byKey(const ValueKey('ac_share_wa_khata.tagada')), findsOneWidget);

@@ -22939,6 +22939,25 @@
   "acHistoryEmpty": "You haven't given the agent a task yet.",
   "acApprovalsEmpty": "Nothing is waiting for your approval.",
   "acApprove": "Approve",
+  "acApproveDelete": "Delete",
+  "acApproveSend": "Send",
+  "acApSendTo": "To: {to}",
+  "@acApSendTo": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "acHoldNote": "Done in {seconds} s. You can still take it back.",
+  "@acHoldNote": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "acHoldUndo": "Undo",
   "acReject": "Reject",
   "acRiskExternal": "Sends outside",
   "acRiskMoney": "Money",

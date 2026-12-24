@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../ds/ds.dart';
 
@@ -176,12 +177,29 @@ class AcMessage extends StatelessWidget {
 
 /// One pending approval: exactly what will be done, by which step, for which
 /// task, what it costs, until when — and one-tap Approve / Reject.
-class AcApprovalCard extends StatelessWidget {
+/// Owner decision (inbox 015, mockup 32): what an approval does.
+enum AcApAction { approve, delete, send }
+
+/// A delete step (risk "delete" or a "*.delete" tool) or a step whose result
+/// leaves the phone (risk "external") is named by its action and drawn as a
+/// danger button; anything else keeps the plain Approve.
+AcApAction acApActionOf(AcApproval ap) {
+  if (ap.risk == 'delete' || ap.tool.endsWith('.delete')) return AcApAction.delete;
+  if (ap.risk == 'external') return AcApAction.send;
+  return AcApAction.approve;
+}
+
+class AcApprovalCard extends StatefulWidget {
   final AcApproval ap;
   final bool busy;
   final bool fromNotification;
   final DateTime? now;
   final VoidCallback onApprove, onReject;
+
+  /// inbox 015: a delete / send is held this long after the tap, with Undo,
+  /// before it reaches the server (the server cannot take a delete or a sent
+  /// message back afterwards).
+  final Duration holdFor;
   const AcApprovalCard(
       {super.key,
       required this.ap,
@@ -189,7 +207,52 @@ class AcApprovalCard extends StatelessWidget {
       required this.onReject,
       this.busy = false,
       this.fromNotification = false,
-      this.now});
+      this.now,
+      this.holdFor = const Duration(seconds: 10)});
+
+  @override
+  State<AcApprovalCard> createState() => _AcApprovalCardState();
+}
+
+class _AcApprovalCardState extends State<AcApprovalCard> {
+  Timer? _tick;
+  int _left = 0; // seconds left in the Undo window; 0 = not holding
+
+  AcApproval get ap => widget.ap;
+  bool get busy => widget.busy;
+  bool get fromNotification => widget.fromNotification;
+  DateTime? get now => widget.now;
+  VoidCallback get onReject => widget.onReject;
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  void _approveTapped() {
+    if (acApActionOf(ap) == AcApAction.approve || widget.holdFor <= Duration.zero) {
+      widget.onApprove();
+      return;
+    }
+    setState(() => _left = widget.holdFor.inSeconds.clamp(1, 600));
+    _tick?.cancel();
+    _tick = Timer.periodic(const Duration(seconds: 1), (tm) {
+      if (!mounted) return tm.cancel();
+      if (_left <= 1) {
+        tm.cancel();
+        setState(() => _left = 0);
+        widget.onApprove();
+      } else {
+        setState(() => _left -= 1);
+      }
+    });
+  }
+
+  void _undo() {
+    _tick?.cancel();
+    setState(() => _left = 0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +266,21 @@ class AcApprovalCard extends StatelessWidget {
       for (final d in ap.details)
         if (!acIsRawIdKey(d.key)) d,
     ];
+    final action = acApActionOf(ap);
+    final to = ap.details
+        .where((d) => d.key.trim().toLowerCase() == 'to')
+        .map((d) => d.value)
+        .firstOrNull ?? '';
+    final approveLabel = switch (action) {
+      AcApAction.delete => t.acApproveDelete,
+      AcApAction.send => t.acApproveSend,
+      AcApAction.approve => t.acApprove,
+    };
+    final approveIcon = switch (action) {
+      AcApAction.delete => Icons.delete_outline_rounded,
+      AcApAction.send => Icons.send_rounded,
+      AcApAction.approve => Icons.check_rounded,
+    };
     return Card(
       key: ValueKey('ac_approval_${ap.id}'),
       margin: const EdgeInsets.symmetric(vertical: Gap.sm),
@@ -224,6 +302,18 @@ class AcApprovalCard extends StatelessWidget {
           Semantics(
               header: true,
               child: Text(ap.title, style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
+          // inbox 015: a send names exactly who receives it
+          if (action == AcApAction.send && to.isNotEmpty) ...[
+            const SizedBox(height: Gap.xs),
+            Row(children: [
+              Icon(Icons.person_outline_rounded, size: 18, color: s.onSurface),
+              const SizedBox(width: Gap.xs),
+              Expanded(
+                  child: Text(t.acApSendTo(acDigits(to, acBn(context))),
+                      key: ValueKey('ac_send_to_${ap.id}'),
+                      style: AType.bodyMedium.copyWith(color: s.onSurface, fontWeight: FontWeight.w700))),
+            ]),
+          ],
           if (ap.goal.isNotEmpty) ...[
             const SizedBox(height: Gap.xs),
             Text(t.acApForGoal(ap.goal), style: AType.bodyMedium.copyWith(color: s.onSurfaceVariant)),
@@ -278,16 +368,48 @@ class AcApprovalCard extends StatelessWidget {
           ]),
           const SizedBox(height: Gap.lg),
           // design-1-batch-a: the two answers as full-width buttons, Approve
-          // first (they used to stack at two different widths, indented).
-          DsButton(
-              buttonKey: ValueKey('ac_approve_${ap.id}'),
-              onPressed: expired ? null : onApprove,
-              busy: busy,
-              icon: Icons.check_rounded,
-              label: t.acApprove,
-              expand: true),
-          const SizedBox(height: Gap.sm),
-          DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject, expand: true),
+          // first. inbox 015: a delete / send is a red button named by its
+          // action ("Delete" / "Send") and waits 10 s with Undo.
+          if (_left > 0) ...[
+            Container(
+              key: ValueKey('ac_hold_${ap.id}'),
+              padding: const EdgeInsets.all(Gap.md),
+              decoration: BoxDecoration(
+                  color: s.ds.dangerBg, borderRadius: BorderRadius.circular(Radii.md)),
+              child: Row(children: [
+                Icon(Icons.timer_outlined, color: s.ds.dangerInk),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                    child: Text(t.acHoldNote(acNum(context, _left)),
+                        style: AType.bodyMedium.copyWith(color: s.ds.dangerInk))),
+              ]),
+            ),
+            const SizedBox(height: Gap.sm),
+            DsButton(
+                buttonKey: ValueKey('ac_undo_${ap.id}'),
+                onPressed: _undo,
+                icon: Icons.undo_rounded,
+                label: t.acHoldUndo,
+                expand: true),
+          ] else ...[
+            action == AcApAction.approve
+                ? DsButton(
+                    buttonKey: ValueKey('ac_approve_${ap.id}'),
+                    onPressed: expired ? null : _approveTapped,
+                    busy: busy,
+                    icon: approveIcon,
+                    label: approveLabel,
+                    expand: true)
+                : DsButton.danger(
+                    buttonKey: ValueKey('ac_approve_${ap.id}'),
+                    onPressed: expired ? null : _approveTapped,
+                    busy: busy,
+                    icon: approveIcon,
+                    label: approveLabel,
+                    expand: true),
+            const SizedBox(height: Gap.sm),
+            DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject, expand: true),
+          ],
         ]),
       ),
     );
