@@ -160,6 +160,18 @@ JobsApplyPage _page({bool bn = false, bool gmail = true, bool cv = true, Directo
   },
 );
 
+/// The CV card leaves "loading" once the (real) file write finished.
+Future<void> _untilCv(WidgetTester tester) async {
+  for (var i = 0; i < 60; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump(const Duration(milliseconds: 20));
+    if (find.byKey(const ValueKey('mk07-cv-loading')).evaluate().isEmpty &&
+        find.byType(JobsApplyPage).evaluate().isNotEmpty) {
+      return;
+    }
+  }
+}
+
 void main() {
   late AppLocalizations en;
   late AppLocalizations bn;
@@ -287,7 +299,7 @@ void main() {
       addTearDown(() => dir.deleteSync(recursive: true));
       await tester.pumpWidget(_app(_Host(_page(dir: dir))));
       await tester.tap(find.text('open:none'));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await _untilCv(tester);
       await _settle(tester);
       expect(find.text(en.mk07ApplyTitle), findsOneWidget);
       expect(find.textContaining('Junior Accountant · Acme Foods Ltd · '), findsOneWidget);
@@ -312,7 +324,7 @@ void main() {
     testWidgets('a bad address is refused before anything opens', (tester) async {
       _phone(tester);
       await tester.pumpWidget(_app(_page()));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await _untilCv(tester);
       await _settle(tester);
       await tester.enterText(find.byKey(const ValueKey('jh-apply-to')), 'hr@');
       await tester.tap(find.byKey(const ValueKey('jh-apply-open')));
@@ -329,7 +341,7 @@ void main() {
       addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
       await tester.pumpWidget(_app(_Host(_page(gmail: false))));
       await tester.tap(find.text('open:none'));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await _untilCv(tester);
       await _settle(tester);
       expect(find.text(en.mk07ApplyOpenApp), findsOneWidget);
       expect(find.text(en.mk07ApplyNoteApp), findsOneWidget);
@@ -356,7 +368,7 @@ void main() {
     testWidgets('Bangla, 200% text, dark: no overflow; size in Bangla digits', (tester) async {
       _phone(tester, height: 4200);
       await tester.pumpWidget(_app(fakeApplyCvPage(bn: true), lang: 'bn', scale: 2.0, dark: true));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await _untilCv(tester);
       await _settle(tester);
       expect(tester.takeException(), isNull);
       expect(find.text(bn.mk07CvAttachLine('১৮৪')), findsOneWidget);
