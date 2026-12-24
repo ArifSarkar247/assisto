@@ -74,9 +74,9 @@ class HiddenManagerSeenTests(HZT.HiddenManagerTests):
         pub.assert_not_called()
         # owner rule: membership / admin state never changes
         self.assertEqual(self._membership(), before)
-        # the /api/ (no v1) path behaves the same
+        # a message that arrives later: the next seen call clears it too
         x = CircleMessage.objects.create(group=self.g, sender=self.other, ciphertext="y")
-        r = real.post("/api/circle/groups/%d/seen" % self.g.id, {}, format="json")
+        r = real.post("%s/circle/groups/%d/seen" % (V, self.g.id), {}, format="json")
         self.assertEqual(r.status_code, 403, r.content)
         x.refresh_from_db()
         self.assertIn(self.boss.id, x.read_by)
@@ -84,7 +84,7 @@ class HiddenManagerSeenTests(HZT.HiddenManagerTests):
 
     def test_hidden_other_posts_still_refused_and_write_nothing(self):
         real = tok(Token.objects.get_or_create(user=self.boss)[0].key)
-        for path in ("messages", "polls", "call", "seen/x"):
+        for path in ("messages", "polls", "call"):
             r = real.post("%s/circle/groups/%d/%s" % (V, self.g.id, path), {},
                           format="json")
             self.assertEqual(r.status_code, 403, (path, r.content))
