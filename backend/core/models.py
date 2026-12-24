@@ -10004,3 +10004,58 @@ class ShareVipPurchase(models.Model):
         constraints = [models.UniqueConstraint(fields=["user", "idem"],
                                                name="share_vip_purchase_uniq")]
 # ---- /share ----
+
+
+# ---- remote-support ---- "help on your phone" (row 60, P2 #14; mockup 04,
+# held for the owner's yes). A CONSENT record over an ordinary 1:1 Circle
+# call: the screen picture travels on that call (in-call screen share), the
+# server never sees or records it. Only the two people can read a session;
+# the helped person alone reads its audit trail (views_remote_support).
+class RemoteSupportSession(models.Model):
+    STATES = [("asking", "asking"), ("consent", "consent"), ("live", "live"),
+              ("closed", "closed")]
+    helped = models.ForeignKey(User, on_delete=models.CASCADE,
+                               related_name="support_helped")
+    # null until someone uses her code
+    helper = models.ForeignKey(User, null=True, blank=True,
+                               on_delete=models.CASCADE,
+                               related_name="support_helping")
+    asked_by = models.CharField(max_length=6, default="helper")  # helper|helped
+    via = models.CharField(max_length=6, default="circle")       # circle|code
+    # one-time 6-digit code (cleared when used or when the session closes)
+    code = models.CharField(max_length=6, null=True, blank=True, db_index=True)
+    state = models.CharField(max_length=8, choices=STATES, default="asking")
+    end_reason = models.CharField(max_length=12, blank=True, default="")
+    ended_by = models.CharField(max_length=6, blank=True, default="")
+    # view + pointer only; control is stored per session, OFF by default and
+    # not usable by any app build yet (owner decision, Play risk)
+    control_allowed = models.BooleanField(default=False)
+    # the app reports a private page is covered right now (never which one)
+    covered = models.BooleanField(default=False)
+    max_minutes = models.PositiveSmallIntegerField(default=30)
+    call = models.ForeignKey("CallRecord", null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True)   # ask/code/consent
+    accepted_at = models.DateTimeField(null=True, blank=True)  # her yes = live
+    live_until = models.DateTimeField(null=True, blank=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["helped", "state"], name="rs_helped_state"),
+                   models.Index(fields=["helper", "state"], name="rs_helper_state")]
+
+
+class RemoteSupportLog(models.Model):
+    """The helped person's audit trail: who, when, what (never screen data)."""
+    session = models.ForeignKey(RemoteSupportSession, on_delete=models.CASCADE,
+                                related_name="log")
+    what = models.CharField(max_length=16)
+    by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                           related_name="+")
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["at", "id"]
+# ---- /remote-support ----
