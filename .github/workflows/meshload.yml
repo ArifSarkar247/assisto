@@ -1,0 +1,66 @@
+# meshload (mockup 05 yes, owner 24 Dec): the meeting participant cap WITH
+# PROOF. A headless WebRTC full-mesh load test (tools/meshload): one
+# Chromium per simulated phone, each in its own network namespace (shaped
+# weak 4G: 1.5 / 3 Mbit/s, RTT ~80 ms, ~1 % loss) and CPU cgroup (40 % of one
+# runner core), media exactly like the app's group mesh (Opus 32k FEC/DTX,
+# 320x240@15 at 150 kbit/s, 80 kbit/s half-res from 5 people). Sizes 2..10.
+# The proven cap (every phone meets every bar) is in the artifact
+# meshload-result and the step summary; backend/core/logic/group_call.py
+# MAX_PEOPLE is pinned to the committed tools/meshload/RESULT.json by
+# core.tests_meeting.MeshCapProofTests. No server, no secrets, no live host.
+name: meshload
+
+on:
+  push:
+    branches: ['ci/merge-04-05', 'ci/meshload*']
+    paths: ['tools/meshload/**', '.github/workflows/meshload.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: meshload-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mesh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PW_VERSION: 1.48.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: playwright + chromium
+        working-directory: tools/meshload
+        run: |
+          npm init -y >/dev/null && npm i -s playwright@$PW_VERSION
+          npx -y playwright@$PW_VERSION install --with-deps chromium >/dev/null
+      - name: kernel shaping (netem) available?
+        run: |
+          if sudo modprobe sch_netem 2>/dev/null; then echo "MESH_NETEM=1" >> $GITHUB_ENV
+          elif sudo apt-get install -y -q "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 && sudo modprobe sch_netem; then
+            echo "MESH_NETEM=1" >> $GITHUB_ENV
+          else
+            echo "::warning::sch_netem missing: rate shaping only (no delay/loss)"; echo "MESH_NETEM=0" >> $GITHUB_ENV
+          fi
+          nproc; grep 'model name' /proc/cpuinfo | head -1; cat /sys/fs/cgroup/cgroup.subtree_control
+      - name: mesh 2,4,6,8,10
+        working-directory: tools/meshload
+        run: |
+          sudo -E env "PATH=$PATH" MESH_NETEM=$MESH_NETEM node mesh_load.mjs "$RUNNER_TEMP/meshload" 2,4,6,8,10
+          cat "$RUNNER_TEMP/meshload/RESULT.md" >> $GITHUB_STEP_SUMMARY
+          python3 -c "import json,sys; r=json.load(open('$RUNNER_TEMP/meshload/RESULT.json')); print('proven_cap', r['proven_cap']); sys.exit(0 if r['proven_cap']>=2 else 1)"
+      - name: upload result
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshload-result
+          path: |
+            ${{ runner.temp }}/meshload/RESULT.json
+            ${{ runner.temp }}/meshload/RESULT.md
+          retention-days: 30

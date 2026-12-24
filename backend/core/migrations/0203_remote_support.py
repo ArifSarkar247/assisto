@@ -25,7 +25,6 @@ class Migration(migrations.Migration):
                 ('state', models.CharField(choices=[('asking', 'asking'), ('consent', 'consent'), ('live', 'live'), ('closed', 'closed')], default='asking', max_length=8)),
                 ('end_reason', models.CharField(blank=True, default='', max_length=12)),
                 ('ended_by', models.CharField(blank=True, default='', max_length=6)),
-                ('control_allowed', models.BooleanField(default=False)),
                 ('covered', models.BooleanField(default=False)),
                 ('max_minutes', models.PositiveSmallIntegerField(default=30)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),

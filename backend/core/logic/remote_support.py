@@ -7,9 +7,14 @@ A support session is a CONSENT record over an ordinary My Circle 1:1 call
 sender exactly like in-call screen share (app/lib/calls/screen_share.dart);
 the server never receives, sees or records the screen. The session adds:
 who helps whom, the helped person's yes (every session, on her own phone),
-a hard time limit, "pointer" hints from the helper, the per-session control
-permission (stored, OFF by default, not usable by any app yet) and the
-audit trail the helped person can read.
+a hard time limit, "pointer" hints from the helper and the audit trail the
+helped person can read.
+
+PERMANENT OWNER RULE (24 Dec, mockup 04 yes): ONLY "see screen + draw
+arrows + talk". There is NO phone control, no input injection and no
+Accessibility service — not stored, not switchable, not planned. CI guards:
+core.tests_remote_support.NoControlGuardTests and
+app/test/remote_support_no_control_guard_test.dart.
 
 No Django imports here, so these rules are unit-tested without a DB.
 """
@@ -121,14 +126,10 @@ def accept_step(state, side):
     return None
 
 
-def may_set_control(side, state, via):
-    """Control (the helper taps for her) is stored per session only: just the
-    helped person, just while live, never for a code helper from outside her
-    circle. No app build can use it yet (CONTROL_SUPPORTED)."""
-    return side == "helped" and state == "live" and via == "circle"
-
-
-CONTROL_SUPPORTED = False   # an Accessibility-based app feature; owner decision
+# The helper can never tap for her (permanent owner rule): there is no
+# control state, endpoint or switch anywhere. Kept as a constant so every
+# snapshot says it plainly and tests can pin it.
+CAN_CONTROL = False
 
 
 def clean_guide(payload):
@@ -195,10 +196,6 @@ T = {
     "helper_only": ("শুধু সাহায্যকারী তীর দেখাতে পারেন।", "Only the helper can point."),
     "helped_only": ("শুধু যাঁর ফোন, তিনিই এটা ঠিক করেন।",
                     "Only the person whose phone it is can decide this."),
-    "control_no": ("সার্কেলের বাইরের কাউকে ফোন চালাতে দেওয়া যায় না।",
-                   "Someone outside your Circle can't be allowed to control your phone."),
-    "control_later": ("ফোন চালানোর সুবিধা এখনো অ্যাপে নেই — সাহায্যকারী শুধু দেখতে ও তীর দেখাতে পারেন।",
-                      "Control is not in the app yet — the helper can only see and point."),
     "bad_call": ("এই কলটি আপনাদের দুজনের চলমান কল নয়।", "That is not a live call between you two."),
     "bad_guide": ("ভুল তীরের তথ্য।", "Invalid pointer."),
     "slow_down": ("একটু ধীরে।", "Slow down a little."),

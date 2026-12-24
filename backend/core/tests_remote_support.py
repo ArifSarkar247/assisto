@@ -4,8 +4,9 @@ Covers: the helped person's yes is required for EVERY session (whoever
 asked, circle or code; the helper can never start it), anyone else gets 404,
 the one-time code (expiry, single use, wrong-code rate limit, codes per hour),
 a block refuses and closes, either side ends at once, the hard time limit and
-the linked call ending, control OFF by default and only hers to set (never
-for a code helper), pointer hints helper -> her only while live, the audit
+the linked call ending, NO phone control anywhere (permanent owner rule
+24 Dec: no field, no endpoint, no switch; NoControlGuardTests also scans
+the backend), pointer hints helper -> her only while live, the audit
 trail is hers only, and the language follows the user.
 
 Push is off (no service account); sample people are made up.
@@ -57,12 +58,11 @@ class PureRuleTests(SimpleTestCase):
         self.assertEqual(R.clamp_minutes(500, "code"), R.CODE_MAX_MINUTES)
         self.assertEqual(R.clamp_minutes(1), 5)
 
-    def test_control_rules(self):
-        self.assertFalse(R.CONTROL_SUPPORTED)
-        self.assertTrue(R.may_set_control("helped", "live", "circle"))
-        self.assertFalse(R.may_set_control("helper", "live", "circle"))
-        self.assertFalse(R.may_set_control("helped", "consent", "circle"))
-        self.assertFalse(R.may_set_control("helped", "live", "code"))
+    def test_never_control(self):
+        self.assertIs(R.CAN_CONTROL, False)
+        self.assertFalse(hasattr(R, "may_set_control"))
+        sheet = R.consent_sheet("en", "Sakib", "circle")
+        self.assertEqual(sheet["cannot"], ["Cannot tap anything for you"])
 
     def test_guide_validation(self):
         self.assertEqual(R.clean_guide({"kind": "arrow", "x": 0.5, "y": 0.25}),
@@ -263,16 +263,15 @@ class PrivacyTests(_Base):
     def test_audit_is_hers_only(self):
         s = self.live()
         sid = s["session_id"]
-        self.act(MUM, sid, "control", allowed=True)
         self.act(SON, sid, "end")
         hers = self.get(MUM, sid).json()
         whats = [x["what"] for x in hers["log"]]
-        self.assertEqual(whats, ["asked", "allowed", "control_on", "ended"])
+        self.assertEqual(whats, ["asked", "allowed", "ended"])
         self.assertNotIn("log", self.get(SON, sid).json())
         h = self.c[MUM].get(f"{V}/remote-support/history").json()["sessions"]
         self.assertEqual(len(h), 1)
         self.assertEqual(h[0]["helper_name"], "Sakib")
-        self.assertTrue(h[0]["control_allowed"])
+        self.assertNotIn("control_allowed", h[0])
         self.assertEqual(h[0]["ended_by"], "helper")
         # the helper's own history does not list her session
         self.assertEqual(self.c[SON].get(f"{V}/remote-support/history")
@@ -372,28 +371,26 @@ class LiveTests(_Base):
             out = self.get(MUM, s["session_id"]).json()
         self.assertEqual((out["state"], out["end_reason"]), ("closed", "call_ended"))
 
-    def test_control_default_off_and_hers_only(self):
+    def test_no_control_endpoint_or_field(self):
+        """Permanent owner rule (24 Dec): see + point + talk only."""
         s = self.live()
         sid = s["session_id"]
-        self.assertFalse(s["control_allowed"])
-        self.assertTrue(s["view_only"])
-        self.assertFalse(s["control_supported"])
-        self.act(SON, sid, "control", status=403, allowed=True)
-        out = self.act(MUM, sid, "control", allowed=True)
-        self.assertTrue(out["control_allowed"])
-        self.assertIn("not in the app yet", out["detail"])
-        self.assertFalse(self.act(MUM, sid, "control", allowed=False)
-                         ["control_allowed"])
-        # a new session starts OFF again
+        self.assertIs(s["view_only"], True)
+        self.assertIs(s["can_control"], False)
+        self.assertNotIn("control_allowed", s)
+        for who in (MUM, SON):
+            r = self.c[who].post(f"{V}/remote-support/{sid}/control",
+                                 {"allowed": True}, format="json")
+            self.assertEqual(r.status_code, 404)
+        fields = {f.name for f in RemoteSupportSession._meta.get_fields()}
+        self.assertFalse({f for f in fields if "control" in f}, fields)
+        # a code helper from outside her circle: the same, view only
         self.act(MUM, sid, "end")
-        self.assertFalse(self.live()["control_allowed"])
-
-    def test_no_control_for_code_helper(self):
         code = self.make_code()["consent"]["code"]
-        sid = self.use_code(OUT, code).json()["session_id"]
-        self.act(MUM, sid, "accept")
-        r = self.act(MUM, sid, "control", status=403, allowed=True)
-        self.assertEqual(r["code"], "control_no")
+        sid2 = self.use_code(OUT, code).json()["session_id"]
+        out = self.act(MUM, sid2, "accept")
+        self.assertIs(out["view_only"], True)
+        self.assertIs(out["can_control"], False)
 
     def test_pointer_goes_to_her_only_while_live(self):
         s = self.offer()
@@ -456,3 +453,75 @@ class LanguageTests(_Base):
         self.assertIn("দেখছেন", out["bar"])
         self.assertTrue(RemoteSupportLog.objects.filter(
             session_id=s["session_id"], what="allowed").exists())
+
+
+class NoControlGuardTests(SimpleTestCase):
+    """CI guard (permanent owner rule 24 Dec, mockup 04): remote support is
+    ONLY see screen + draw arrows + talk. Fails if phone control, input
+    injection or an Accessibility service appears in the backend engine,
+    the Android overlay, the app code, pubspec or the workflow manifest
+    edits. The app side has its own guard
+    (app/test/remote_support_no_control_guard_test.dart)."""
+    BAD = ("AccessibilityService", "BIND_ACCESSIBILITY_SERVICE",
+           "accessibilityservice", "accessibility_service", "dispatchGesture",
+           "GestureDescription", "injectInputEvent", "INJECT_EVENTS",
+           "performGlobalAction", "AccessibilityNodeInfo", "input tap",
+           "input swipe", "sendPointerSync", "sendKeyDownUpSync")
+
+    def _root(self):
+        from pathlib import Path
+        return Path(__file__).resolve().parents[2]
+
+    def _scan(self, paths, allow=lambda path, line: False):
+        hits = []
+        for base in paths:
+            if not base.exists():
+                continue
+            files = [base] if base.is_file() else [
+                p for p in base.rglob("*") if p.is_file() and p.suffix in
+                (".kt", ".java", ".xml", ".dart", ".yaml", ".yml", ".gradle",
+                 ".kts", ".py", ".pro")]
+            for f in files:
+                try:
+                    text = f.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                for n, line in enumerate(text.splitlines(), 1):
+                    for bad in self.BAD:
+                        if bad.lower() in line.lower() and not allow(f, line):
+                            hits.append(f"{f}:{n}: {bad}")
+        return hits
+
+    def test_engine_has_no_control(self):
+        root = self._root()
+        files = [root / "backend/core/logic/remote_support.py",
+                 root / "backend/core/views_remote_support.py"]
+        self.assertEqual(self._scan(files), [])
+        for f in files:
+            src = f.read_text(encoding="utf-8")
+            self.assertNotIn("control_allowed", src)
+            self.assertNotIn("SupportControlView", src)
+        urls = (root / "backend/core/urls.py").read_text(encoding="utf-8")
+        self.assertNotIn("remote-support/<int:pk>/control", urls)
+
+    def test_app_has_no_accessibility_or_injection(self):
+        root = self._root()
+        app = root / "app"
+        if not app.exists():
+            self.skipTest("app tree not in this checkout")
+        hits = self._scan([app / "lib", app / "android_overlay",
+                           app / "pubspec.yaml"])
+        self.assertEqual(hits, [])
+
+    def test_workflow_manifest_never_adds_accessibility(self):
+        root = self._root()
+        wf = root / ".github/workflows/android.yml"
+        if not wf.exists():
+            self.skipTest("workflows not in this checkout")
+
+        def allow(path, line):
+            # the Play strip / forbidden-permission lists only REMOVE it
+            return ("for P in" in line or "SYSTEM_ALERT_WINDOW BIND_ACCESSIBILITY_SERVICE"
+                    in line or "tools:node=\"remove\"" in line
+                    or line.strip().startswith("#"))
+        self.assertEqual(self._scan([wf], allow), [])

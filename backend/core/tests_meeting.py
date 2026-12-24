@@ -6,7 +6,11 @@ actions, remove + deny are final, join-code guessing guard, a block with the
 host refuses neutrally, the call is a normal GroupCall room (legs between
 every pair), AI notes OFF by default + the notice must be shown before any
 note, minutes charged once per language and refunded when the AI answer is
-cut or unusable (the AI call is mocked), and the language follows the user.
+cut or unusable (the AI call is mocked), the language follows the user,
+the minutes price is set through Profit Guard (>= 40 % worst-case profit on
+the live router's dearest model) and shown BEFORE use, never charged above
+the shown price, and the participant cap is the one the mesh load test
+proved (tools/meshload/RESULT.json).
 
 Push is off (no service account); sample people are made up.
 """
@@ -91,6 +95,9 @@ class _Base(TestCase):
         for i, n in enumerate(NAMES):
             u = User.objects.create_user(name=n, phone="0174200%04d" % i,
                                          password="pw12345!", language="en")
+            # enough credits for any minutes price (the price tests set less)
+            User.objects.filter(pk=u.pk).update(ai_credits=500)
+            u.refresh_from_db()
             self.u.append(u)
             self.c.append(self.client_for(u, "en"))
 
@@ -501,3 +508,122 @@ class MeetingMinutesTests(_Base):
         self.assertEqual(got["decisions"], ["Fixed decision"])
         self.assertEqual(self.c[4].get(f"{V}/meetings/{mid}/minutes")
                          .status_code, 404)
+
+
+class MeetingPriceTests(_Base):
+    """Owner 24 Dec (mockup 05 yes): the minutes price is set through Profit
+    Guard with >= 40 % worst-case margin and shown before use."""
+
+    def ready(self):
+        mid = self.live_with_notes()
+        self.note(0, mid, "Sales are 86% of target")
+        self.note(1, mid, "আমি মঙ্গলবারের মধ্যে কুরিয়ারের দাম তুলনা করব")
+        self.c[0].post(f"{V}/meetings/{mid}/end")
+        return mid
+
+    def _worst_profit_pct(self, credits, worst_usd):
+        from core.logic import plan_book as BOOK
+        price_bdt = credits * BOOK.MIN_BDT_PER_CREDIT       # cheapest credit
+        keep = price_bdt * BOOK.NET_PCT - price_bdt * BOOK.OVERHEAD_PCT
+        cost = worst_usd * BOOK.SAFETY_USD_BDT
+        return (keep - cost) / price_bdt
+
+    def test_worst_case_keeps_40_percent_on_the_dearest_model(self):
+        from core import ai_config as C
+        from core import ai_prompt as P
+        from core import views_meetings as VM
+        m = TeamMeeting.objects.get(pk=self.ready())
+        for lang in ("bn", "en"):
+            for worst in (False, True):
+                credits = VM.minutes_price(m, lang, worst=worst)
+                system, prompt = VM._minutes_input(m, lang, worst=worst)
+                # independent worst case: EVERY known price row (and the
+                # unknown-model fallback), input counted high, output = cap +
+                # the largest thinking headroom the default effort allows
+                in_tok = (M.est_tokens(system) + M.est_tokens(prompt)
+                          + M.PROMPT_SLACK_TOKENS)
+                out_tok = M.MINUTES_OUT_TOKENS + ai._THINK_HEADROOM["low"]
+                rows = list(C.DEFAULT_PRICES.values()) + [C.FALLBACK_PRICE]
+                worst_usd = max(M.job_cost_usd(in_tok, out_tok, r) for r in rows)
+                pct = self._worst_profit_pct(credits, worst_usd)
+                self.assertGreaterEqual(pct, 0.40, (lang, worst, credits, worst_usd))
+        # the worst-case line covers any real meeting
+        self.assertLessEqual(VM.minutes_price(m, "bn"), VM.worst_price_any("bn"))
+        self.assertGreater(M.est_tokens("অ" * 100), 100)   # Bangla counted high
+        self.assertTrue(P.PII_TOKEN_NOTE)
+
+    def test_price_follows_the_live_router(self):
+        from core import ai_router as AR
+        from core import views_meetings as VM
+        m = TeamMeeting.objects.get(pk=self.ready())
+        base = VM.minutes_price(m, "en")
+        conf = AR.cfg()
+        cheap = dict(conf, models=dict(conf["models"],
+                                       anthropic_medium="claude-haiku-5-5",
+                                       anthropic_strong="claude-haiku-5-5"))
+        with mock.patch("core.ai_router.cfg", return_value=cheap):
+            low = VM.minutes_price(m, "en")
+        dear = dict(conf, effort=dict(conf["effort"], medium="max", strong="max"))
+        with mock.patch("core.ai_router.cfg", return_value=dear):
+            high = VM.minutes_price(m, "en")
+        self.assertLessEqual(low, base)
+        self.assertGreater(high, base)      # more thinking headroom = dearer
+        from core import billing
+        from core.logic import pricing
+        floor = pricing.credit_cost("meeting_minutes", billing.cfg())
+        self.assertGreaterEqual(low, floor)
+
+    def test_price_is_shown_before_use(self):
+        mid = self.ready()
+        host = self.c[0].get(f"{V}/meetings/{mid}").json()
+        p = host["minutes_price"]
+        self.assertGreater(p["credits"], 0)
+        self.assertLessEqual(p["credits"], p["max_credits"])
+        self.assertEqual(p["balance"], 500)
+        self.assertNotIn("minutes_price", self.c[1].get(f"{V}/meetings/{mid}").json())
+        got = self.c[0].get(f"{V}/meetings/{mid}/minutes").json()
+        self.assertEqual(got["minutes_price"]["credits"], p["credits"])
+        self.assertNotIn("minutes_price",
+                         self.c[1].get(f"{V}/meetings/{mid}/minutes").json())
+        lst = self.c[0].get(f"{V}/meetings").json()
+        self.assertGreaterEqual(lst["minutes_max_credits"], p["max_credits"])
+        self.assertEqual(lst["max"], M.MAX_PEOPLE)
+
+    def test_charged_exactly_the_shown_price(self):
+        mid = self.ready()
+        shown = self.c[0].get(f"{V}/meetings/{mid}").json()["minutes_price"]["credits"]
+        with mock.patch("core.ai.generate", side_effect=fake_ai(charged=shown)) as g:
+            r = self.c[0].post(f"{V}/meetings/{mid}/minutes",
+                               {"expected_credits": shown}, format="json")
+        self.assertEqual(r.status_code, 201, r.content)
+        kw = g.call_args.kwargs
+        self.assertEqual(kw["charge_action"], "meeting_minutes")
+        self.assertEqual(kw["charge_min_credits"], shown)
+        self.assertEqual(r.json()["charged"], shown)
+
+    def test_never_above_the_shown_price(self):
+        mid = self.ready()
+        shown = self.c[0].get(f"{V}/meetings/{mid}").json()["minutes_price"]["credits"]
+        with mock.patch("core.ai.generate") as g:
+            r = self.c[0].post(f"{V}/meetings/{mid}/minutes",
+                               {"expected_credits": shown - 1}, format="json")
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual((r.json()["code"], r.json()["charged"]), ("price_changed", 0))
+        self.assertEqual(r.json()["minutes_price"]["credits"], shown)
+        g.assert_not_called()
+
+    def test_not_enough_credits_never_calls_ai(self):
+        mid = self.ready()
+        User.objects.filter(pk=self.u[0].pk).update(ai_credits=1)
+        with mock.patch("core.ai.generate") as g:
+            r = self.c[0].post(f"{V}/meetings/{mid}/minutes")
+        self.assertEqual(r.status_code, 402)
+        self.assertEqual(r.json()["code"], "credits")
+        self.assertEqual(r.json()["minutes_price"]["balance"], 1)
+        g.assert_not_called()
+
+    def test_generate_raises_the_charge_to_the_price(self):
+        """ai.generate passes the price to billing.charge as min_credits."""
+        import inspect
+        src = inspect.getsource(ai.generate)
+        self.assertIn("min_credits=int(charge_min_credits or 0)", src)

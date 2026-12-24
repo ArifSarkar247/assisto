@@ -666,7 +666,7 @@ def _web_search_usd(provider):
 def generate(task, data="", tier="cheap", max_tokens=800, feature="", user=None,
              extra_system="", history=None, charge_action=None, digits=None,
              task_class=None, mode=None, out_meta=None, upgrade=False, pii=None,
-             level="", web=False, stream=None):
+             level="", web=False, stream=None, charge_min_credits=0):
     """Run one AI job through the router. `task` is the trusted instruction;
     `data` is untrusted user content (wrapped safely). `history` is optional
     prior {"role","content"} turns. `digits='bn'` returns Bangla digits.
@@ -827,7 +827,10 @@ def generate(task, data="", tier="cheap", max_tokens=800, feature="", user=None,
         action = pricing.TIER_ACTION.get(tier, "ai_msg_cheap")
         if charge_action:      # e.g. web_answer prices search + LLM as one action
             action = charge_action
-        res = billing.charge(user, action, qty=1, note=feature or action)
+        # meetings: a caller that priced the job's WORST case through Profit
+        # Guard (and showed that price first) raises the charge to it
+        res = billing.charge(user, action, qty=1, note=feature or action,
+                             min_credits=int(charge_min_credits or 0))
         if not res["ok"]:
             raise AIUnavailable("budget" if res.get("reason") == "guard_over"
                                 else "credits")

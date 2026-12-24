@@ -221,11 +221,97 @@ def snapshot(meeting, me, request=None, lang="bn"):
         "my_state": mine.state if mine else "",
         "in_call": bool(mine and mine.in_call),
         "room_id": meeting.room_id,
-        "people": people, "max": M.MAX_PEOPLE,
+        "people": people, "max": M.MAX_PEOPLE, "max_minutes": M.MAX_MINUTES,
         "seats_used": M.seats_used(states),
         "waiting": states.count("waiting") if is_host else 0,
         "minutes_langs": sorted(langs.values_list("lang", flat=True)),
+        **({"minutes_price": price_block(meeting, me, lang)}
+           if is_host and meeting.ai_notes else {}),
     }
+
+
+def _minutes_input(meeting, lang, worst=False):
+    """(system, prompt) exactly as ai.generate will send them (worst=True:
+    the longest notes the AI can ever get)."""
+    from . import ai_prompt as P
+    names = {p.user_id: PUSH.display_name(p.user).strip() for p in
+             meeting.people.select_related("user")}
+    if worst:
+        data = M.worst_notes_text()
+    else:
+        lines = list(meeting.note_lines.values_list("user_id", "text"))
+        data = M.notes_text([(names.get(uid, "?"), t) for uid, t in lines])
+    when = (meeting.started_at or meeting.scheduled_at or meeting.created_at)
+    task = M.minutes_task(meeting.title, timezone.localtime(when).date()
+                          .isoformat(), _people_names(meeting), lang)
+    system = P.system_prompt(P.PII_TOKEN_NOTE)
+    prompt = task + (f"\n\n<data>\n{data}\n</data>" if data else "")
+    return system, prompt
+
+
+def minutes_price(meeting, lang, worst=False):
+    """Profit Guard price of the minutes job for `meeting` (see price_of_input)."""
+    return price_of_input(*_minutes_input(meeting, lang, worst=worst))
+
+
+def worst_price_any(lang):
+    """The dearest minutes job any meeting can make (longest title, a full
+    room of 40-character names, notes at the cap) — for the lobby line."""
+    from . import ai_prompt as P
+    task = M.minutes_task("অ" * M.TITLE_MAX, "2026-12-31",
+                          ["অ" * 40] * M.MAX_PEOPLE, lang)
+    prompt = task + "\n\n<data>\n" + M.worst_notes_text() + "\n</data>"
+    return price_of_input(P.system_prompt(P.PII_TOKEN_NOTE), prompt)
+
+
+def price_of_input(system, prompt):
+    """Profit Guard price (credits) of ONE minutes job for this meeting:
+    the dearest model the LIVE router may use for it (medium tier, every
+    main-class provider, unknown model = the dearest price row), input
+    counted high (M.est_tokens), output = the cap + the thinking headroom of
+    the configured effort; then >= 40 % worst-case profit on the cheapest
+    credit (plan_book.level_credits), never below the pricing-table floor."""
+    from . import ai as AI
+    from . import ai_config as C
+    from . import ai_router as AR
+    from . import billing
+    from .logic import ai_levels as AL
+    from .logic import plan_book as BOOK
+    from .logic import pricing
+    conf = AR.cfg()
+    prices = conf.get("prices") or {}
+    in_tok = M.est_tokens(system) + M.est_tokens(prompt) + M.PROMPT_SLACK_TOKENS
+    worst_usd = 0.0
+    for prov in C.ORDER["main"]:
+        model = C.model_for(conf, prov, "medium", "main")
+        out_tok = M.MINUTES_OUT_TOKENS
+        if model in C.EFFORT_MODELS:
+            eff = C.effort_for(conf, "medium", "main")
+            out_tok = min(AI._MAX_TOKENS_CAP,
+                          out_tok + AI._THINK_HEADROOM.get(eff, max(AI._THINK_HEADROOM.values())))
+        worst_usd = max(worst_usd, M.job_cost_usd(in_tok, out_tok,
+                                                  AL.price_of(model, prices)))
+    bcfg = billing.cfg()
+    return max(BOOK.level_credits(worst_usd, bcfg.get("usd_bdt")),
+               pricing.credit_cost("meeting_minutes", bcfg))
+
+
+def price_block(meeting, me, lang):
+    """Host only: the price shown BEFORE use (notes so far / worst case)."""
+    return {"credits": minutes_price(meeting, lang),
+            "max_credits": minutes_price(meeting, lang, worst=True),
+            "balance": _balance(me)}
+
+
+def _balance(me):
+    """Spendable credits now (a paid plan's monthly pool lands first)."""
+    from . import billing
+    try:
+        billing.ensure_monthly_pool(me)
+        me.refresh_from_db(fields=["ai_credits"])
+    except Exception:  # noqa: BLE001 — the price line never breaks the page
+        log.exception("meetings: balance read failed")
+    return int(getattr(me, "ai_credits", 0) or 0)
 
 
 def lobby(meeting, me, lang="bn"):
@@ -270,7 +356,9 @@ class MeetingsView(APIView):
         qs = TeamMeeting.objects.filter(pk__in=list(ids))
         if request.query_params.get("open") in ("1", "true"):
             qs = qs.filter(state__in=M.OPEN_STATES)
-        return Response({"meetings": [_row(m, me) for m in qs[:100]]})
+        return Response({"meetings": [_row(m, me) for m in qs[:100]],
+                         "max": M.MAX_PEOPLE, "max_minutes": M.MAX_MINUTES,
+                         "minutes_max_credits": worst_price_any(lang)})
 
     def post(self, request):
         me = request.user
@@ -640,9 +728,12 @@ class MeetingMinutesView(APIView):
         rows = {mm.lang: mm for mm in qs}
         want = request.query_params.get("lang") or lang
         pick = rows.get(want) or next(iter(rows.values()), None)
-        return Response({"meeting_id": m.id, "title": m.title,
-                         "minutes": _minutes_row(pick, lang) if pick else None,
-                         "langs": sorted(rows)})
+        body = {"meeting_id": m.id, "title": m.title,
+                "minutes": _minutes_row(pick, lang) if pick else None,
+                "langs": sorted(rows)}
+        if p.state == "host":
+            body["minutes_price"] = price_block(m, me, lang)
+        return Response(body)
 
     def post(self, request, pk):
         """Host: write the minutes in my language (the one I use now)."""
@@ -657,6 +748,21 @@ class MeetingMinutesView(APIView):
         lines = list(m.note_lines.values_list("user_id", "text"))
         if not lines:
             return _err(lang, "no_notes", status=409, charged=0)
+        # Profit Guard price, shown before use: never charge more than the
+        # price the app showed (expected_credits), never start without credits
+        price = minutes_price(m, lang)
+        expected = (request.data or {}).get("expected_credits")
+        if expected is not None:
+            try:
+                expected = int(expected)
+            except (TypeError, ValueError):
+                expected = -1
+            if price > expected:
+                return _err(lang, "price_changed", status=409, charged=0,
+                            minutes_price=price_block(m, me, lang))
+        if _balance(me) < price:
+            return _err(lang, "credits", status=402, charged=0,
+                        minutes_price=price_block(m, me, lang))
         now = timezone.now()
         with transaction.atomic():
             TeamMeeting.objects.select_for_update().get(pk=m.pk)
@@ -684,8 +790,10 @@ class MeetingMinutesView(APIView):
         meta = {}
         try:
             out, _cost = ai.generate(task, data=data, tier="medium",
-                                     max_tokens=1500, feature="meeting_minutes",
-                                     user=me, pii=True, out_meta=meta)
+                                     max_tokens=M.MINUTES_OUT_TOKENS,
+                                     feature="meeting_minutes", user=me, pii=True,
+                                     out_meta=meta, charge_action="meeting_minutes",
+                                     charge_min_credits=price)
         except ai.AIUnavailable as e:
             # generate itself returned any credit it took
             mm.status = "failed"

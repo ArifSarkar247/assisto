@@ -212,6 +212,15 @@ _ACTION_DEFAULTS = {
     # ≈ $0.003, booked at $0.004. NET floor = ceil(0.004*120/0.60) = 1 and
     # the plan_book per-credit cap (৳0.669) = ceil(0.004*125/0.669) = 1.
     "ai_reply_suggest":    {"provider_cost": 0.004, "credits": 1},
+    # meetings (mockup 05 yes, 24 Dec): ONE AI summary (minutes) of a team
+    # meeting. The live price is computed per meeting by
+    # views_meetings.minutes_price from the LIVE router (medium-tier model of
+    # every main-class provider, its price row, the thinking headroom of the
+    # configured effort) on the meeting's own notes, so the worst case keeps
+    # >= 40 % profit (plan_book.level_credits) and the app shows it BEFORE
+    # use; this row is only the floor: a tiny meeting on the default Opus
+    # slot (~1k in + 2.5k out tokens = $0.055) -> ceil(0.055*125/0.669) = 11.
+    "meeting_minutes":     {"provider_cost": 0.055, "credits": 11},
     "ai_reply_auto":       {"provider_cost": 0.004, "credits": 1},
 }
 

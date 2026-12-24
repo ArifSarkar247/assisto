@@ -20,9 +20,9 @@ Rules (server-enforced):
   * either side may ask (circle only); someone outside her circle needs her
     one-time 6-digit code (10 minutes, cleared when used, wrong codes
     rate-limited per helper, codes per hour capped per person);
-  * view + pointer only. Control is a per-session switch only she can set,
-    OFF by default, never for a code helper, and no app build can use it yet
-    (CONTROL_SUPPORTED = False);
+  * view + pointer + talk ONLY (permanent owner rule, 24 Dec): no phone
+    control, no input injection, no Accessibility service — there is no
+    control field, switch or endpoint (R.CAN_CONTROL = False);
   * a hard time limit (30 min default, 60 max; 15 for a code helper) and
     the session ends when its linked call ends; either side ends at once;
   * sensitive pages (bKash / Nagad / bank / password / OTP / PIN) must be
@@ -44,7 +44,6 @@ Endpoints (Token auth), all under /api/v1/:
   POST remote-support/<id>/accept           helper agrees | she says yes (live)
   POST remote-support/<id>/decline          either side, before live
   POST remote-support/<id>/end              either side, any open state
-  POST remote-support/<id>/control {allowed} her switch (stored; app later)
   POST remote-support/<id>/call {call_id}   link the live 1:1 call carrying it
   POST rt/send {topic:"support.guide", payload:{session_id, kind, x, y, ...}}
        helper -> her screen (arrow | circle | tap | clear), live only
@@ -256,9 +255,8 @@ def snapshot(s, me, request=None, lang="bn"):
                   "in_circle": bool(other and G.my_edge(me, other.pk))},
         "my_step": ("accept" if R.accept_step(s.state, side) else ""),
         "sharing": live,                                  # the visible state
-        "view_only": not s.control_allowed,
-        "control_allowed": s.control_allowed,
-        "control_supported": R.CONTROL_SUPPORTED,
+        "view_only": True,                 # always (permanent owner rule)
+        "can_control": R.CAN_CONTROL,      # always False
         "covered": s.covered,
         "max_minutes": s.max_minutes,
         "expires_at": s.expires_at.isoformat() if s.expires_at else None,
@@ -297,7 +295,6 @@ def _history_row(s, lang):
             "accepted_at": s.accepted_at.isoformat() if s.accepted_at else None,
             "ended_at": s.ended_at.isoformat() if s.ended_at else None,
             "seconds": R.duration_s(s.accepted_at, s.ended_at),
-            "control_allowed": bool(s.log.filter(what="control_on").exists()),
             "end_reason": s.end_reason, "ended_by": s.ended_by}
 
 
@@ -423,8 +420,8 @@ class SupportJoinCodeView(APIView):
 
 
 class SupportHistoryView(APIView):
-    """Audit for the person who was helped: who, when, how long, whether
-    control was ever allowed. The helper's side is not listed here."""
+    """Audit for the person who was helped: who, when, how long. The
+    helper's side is not listed here."""
     def get(self, request):
         me = request.user
         lang = req_lang(request)
@@ -507,29 +504,6 @@ class SupportEndView(_Action):
                    ("canceled" if s.asked_by == side else "declined"),
                    side, by_user=me)
         return Response(snapshot(s, me, request, lang))
-
-
-class SupportControlView(_Action):
-    """Her per-session control switch. Stored; OFF by default; no app can
-    use it yet. Turning it off is always allowed."""
-    def act(self, request, s, side, me, lang):
-        if side != "helped":
-            return _err(lang, "helped_only", status=403)
-        on = _truthy((request.data or {}).get("allowed"))
-        if on:
-            if s.via != "circle":
-                return _err(lang, "control_no", status=403)
-            if not R.may_set_control(side, s.state, s.via):
-                return _err(lang, "not_live", status=409)
-        if on != s.control_allowed:
-            s.control_allowed = on
-            s.save(update_fields=["control_allowed"])
-            _log(s, "control_on" if on else "control_off", me)
-            _changed(s)
-        body = snapshot(s, me, request, lang)
-        if on and not R.CONTROL_SUPPORTED:
-            body["detail"] = R.text("control_later", lang)
-        return Response(body)
 
 
 class SupportCallView(_Action):

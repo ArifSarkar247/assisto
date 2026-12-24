@@ -9,14 +9,18 @@ No Django imports here, so these rules are unit-tested without a DB.
 from __future__ import annotations
 
 import json
+import math
 import re
 import secrets
 
 from . import group_call as GC
 
-# a meeting seats what the group-call mesh seats (owner decision pending on
-# a bigger plan cap, mockup 05: "Business: 25 people, 90 min" needs a video
-# server and the owner's cost OK)
+# a meeting seats what the group-call mesh seats — the cap MEASURED on CI by
+# the headless WebRTC mesh load test (tools/meshload, .github/workflows/
+# meshload.yml; evidence in tools/meshload/RESULT.json, pinned by
+# core.tests_meeting.MeshCapProofTests). Owner 24 Dec: no new paid server
+# without the owner — "25 people, 90 min" needs an SFU
+# (owner_actions/MEETING_SFU_COST_PLAN_BN.md).
 MAX_PEOPLE = GC.MAX_PEOPLE
 TITLE_MAX = 120
 DEFAULT_MINUTES = 45
@@ -122,6 +126,36 @@ def notes_text(lines, max_chars=NOTES_CHARS_FOR_AI):
         out.append(row)
         size += len(row) + 1
     return "\n".join(reversed(out))
+
+
+# ---------------------------------------------------------------- price
+# The minutes price is set through Profit Guard (owner 24 Dec): the WORST
+# provider cost of this exact job, at >= 40 % profit on the cheapest credit
+# (plan_book.level_credits), shown BEFORE the host taps Write summary.
+MINUTES_OUT_TOKENS = 1500          # the answer cap passed to ai.generate
+PROMPT_SLACK_TOKENS = 600          # injection guard, PII token note, wrapping
+
+
+def est_tokens(text):
+    """A deliberately HIGH token count for `text`: ASCII at 2 chars a token
+    (real English is ~4), any other script (Bangla) at 1.25 tokens a char
+    (real Bangla is ~0.5-1). Used only to price the worst case."""
+    text = text or ""
+    ascii_n = sum(1 for ch in text if ord(ch) < 128)
+    return int(math.ceil(ascii_n * 0.5 + (len(text) - ascii_n) * 1.25))
+
+
+def job_cost_usd(in_tokens, out_tokens, price):
+    """USD for one call at a price row {in, out, cache_write}; input is
+    counted at the dearer of plain input and cache write."""
+    p = price or {}
+    in_price = max(float(p.get("in", 0) or 0), float(p.get("cache_write", 0) or 0))
+    return (in_tokens * in_price + out_tokens * float(p.get("out", 0) or 0)) / 1e6
+
+
+def worst_notes_text():
+    """The longest notes the AI can ever get (all Bangla, at the cap)."""
+    return "অ" * NOTES_CHARS_FOR_AI
 
 
 # ---------------------------------------------------------------- minutes
@@ -243,6 +277,9 @@ T = {
                "The summary was cut off — no credits were used. Please try again."),
     "no_key": ("AI এখনো যুক্ত হয়নি।", "AI is not connected yet."),
     "credits": ("যথেষ্ট ক্রেডিট নেই।", "Not enough credits."),
+    "price_changed": ("নোট বেড়েছে, তাই সারাংশের দাম বদলেছে। নতুন দাম দেখে আবার চাপুন। কোনো ক্রেডিট কাটা হয়নি।",
+                      "The notes grew, so the summary price changed. Check the new price and tap "
+                      "again. No credits were used."),
     "user_limit": ("আজকের AI সীমা শেষ।", "Today's AI limit is reached."),
     "ai_down": ("এখন AI পাওয়া গেল না — কোনো ক্রেডিট কাটা হয়নি। একটু পর চেষ্টা করুন।",
                 "AI is not available now — no credits were used. Try again shortly."),

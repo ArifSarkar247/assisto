@@ -1258,7 +1258,6 @@ urlpatterns += [
     path("remote-support/<int:pk>/accept", rsupport.SupportAcceptView.as_view()),
     path("remote-support/<int:pk>/decline", rsupport.SupportDeclineView.as_view()),
     path("remote-support/<int:pk>/end", rsupport.SupportEndView.as_view()),
-    path("remote-support/<int:pk>/control", rsupport.SupportControlView.as_view()),
     path("remote-support/<int:pk>/call", rsupport.SupportCallView.as_view()),
 ]
 # ---- /remote-support ----

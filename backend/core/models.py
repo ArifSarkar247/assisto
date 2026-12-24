@@ -10027,9 +10027,8 @@ class RemoteSupportSession(models.Model):
     state = models.CharField(max_length=8, choices=STATES, default="asking")
     end_reason = models.CharField(max_length=12, blank=True, default="")
     ended_by = models.CharField(max_length=6, blank=True, default="")
-    # view + pointer only; control is stored per session, OFF by default and
-    # not usable by any app build yet (owner decision, Play risk)
-    control_allowed = models.BooleanField(default=False)
+    # view + pointer + talk only: NO control field, ever (permanent owner
+    # rule 24 Dec; CI guard core.tests_remote_support.NoControlGuardTests)
     # the app reports a private page is covered right now (never which one)
     covered = models.BooleanField(default=False)
     max_minutes = models.PositiveSmallIntegerField(default=30)
