@@ -622,6 +622,25 @@ _GH_ACME = {"jobs": [
      "location": {"name": "Dhaka"}, "updated_at": "2026-12-03T09:00:00Z"},
 ]}
 _BOARD_HOSTS = ("boards-api.greenhouse.io", "api.lever.co")
+# mock07 (job alerts): Greenhouse board "grow-ci" lists the first N of these
+# openings; the flow raises N through POST ci-e2e/jobboard (JobBoardSimView)
+# to make NEW jobs appear between two runs of the real alert job.
+_GROW_JOBS = [
+    {"title": "Grow Accountant (CI) %d" % i, "absolute_url": "https://boards.greenhouse.io/grow-ci/jobs/%d" % (200 + i),
+     "location": {"name": "Dhaka"}, "updated_at": ""}
+    for i in range(1, 6)]
+GROW = {"n": 1}
+
+
+def grow_set(n):
+    """CI only: the grow-ci board now lists `n` openings (0..5); its cached
+    copy is dropped so the next real read sees the change."""
+    import hashlib
+    from django.core.cache import cache
+    GROW["n"] = max(0, min(len(_GROW_JOBS), int(n)))
+    url = "https://boards-api.greenhouse.io/v1/boards/grow-ci/jobs"
+    cache.delete("career:src:" + hashlib.sha1(url.encode()).hexdigest())
+    return GROW["n"]
 
 
 def _wrap_safe_fetch(real):
@@ -630,11 +649,13 @@ def _wrap_safe_fetch(real):
         u = urlparse(url)
         if u.hostname not in _BOARD_HOSTS:
             return real(url, *a, **kw)
-        board = "acme-ci" if "/acme-ci" in u.path else ("down-ci" if "/down-ci" in u.path else "")
-        status = 200 if board == "acme-ci" and u.hostname.startswith("boards-api") else (
+        board = "acme-ci" if "/acme-ci" in u.path else ("down-ci" if "/down-ci" in u.path else (
+            "grow-ci" if "/grow-ci" in u.path else ""))
+        status = 200 if board in ("acme-ci", "grow-ci") and u.hostname.startswith("boards-api") else (
             503 if board == "down-ci" else 404)
         record("jobboard", host=u.hostname, board=board or u.path[-40:], status=status)
-        body = json.dumps(_GH_ACME).encode() if status == 200 else b"{}"
+        doc = {"jobs": _GROW_JOBS[:GROW["n"]]} if board == "grow-ci" else _GH_ACME
+        body = json.dumps(doc).encode() if status == 200 else b"{}"
         return {"final_url": url, "status": status, "ctype": "application/json",
                 "body": body, "hops": []}
     return fake_safe_fetch

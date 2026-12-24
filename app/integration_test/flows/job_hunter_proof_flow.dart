@@ -27,12 +27,27 @@
 //        appname; CI fake answers for appname "assisto-ci" only): "officer"
 //        -> NGO / UN jobs with organisation + "ReliefWeb" source; area filter;
 //        Track -> date picker opens ON the published closing date -> 2
-//        reminders on the server, the last one on that day
+//        reminders on the server, the last one on that day; mock20: each
+//        card shows the closing date ("Deadline: …", the first with the
+//        track hint) + the "link only" note
+//   jh5  mock07 job alerts (owner mockup 07_job_alerts): Job Hunter -> bell
+//        -> "+ New" alert (accountant, Dhaka) -> quiet time off; the REAL
+//        alert job (career_alerts_tick, CI fake clock) runs a baseline (no
+//        push), the CI board "grow-ci" gets 2 new openings, the 09:05 Dhaka
+//        run pushes ONCE ("২টি নতুন accountant চাকরি, Dhaka"), a second run
+//        in the same slot pushes nothing; the screen shows the search
+//   jh6  mock07 apply with the CV (owner mockup 07_job_apply_cv): A has a CV
+//        -> Apply by email shows "<Name>_CV.pdf · KB · will be attached" +
+//        "Open in Gmail" -> the native hand-off (platform channel faked, so
+//        nothing is sent) gets To / Subject / letter + a REAL PDF file on the
+//        phone -> "Yes, sent" -> Applied; no email app on the phone -> honest
+//        line + share, the page stays; no mailto is used
 import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/career/job_alerts_screen.dart';
 import 'package:assisto/screens/career/job_find_screen.dart';
 import 'package:assisto/screens/jobs_screen.dart';
 import 'package:assisto/widgets/jobs_filters.dart' show jobsCatLabel;
@@ -478,7 +493,15 @@ void registerJobHunterProofFlows() {
       f.expectVisible(_sees('ReliefWeb: ${_bn.crrSrcOk('২')}'), 'ReliefWeb: ২টি চাকরি');
       f.expectVisible(_sees('UNHCR (CI)'), 'the hiring organisation');
       f.expectVisible(find.text(_bn.crrJobsSourceLabel('ReliefWeb')).first, 'the result names its source');
+      // mock20: the published closing date on the card (Bangla digits), the
+      // first card says Track sets the reminder for that date
+      final dl0 = f.tester.widget<Text>(find.byKey(const ValueKey('mk20-deadline-0'))).data ?? '';
+      if (!dl0.startsWith('শেষ তারিখ: ') || !dl0.contains('—') || RegExp(r'[0-9]').hasMatch(dl0)) {
+        throw TestFailure('deadline line on the first ReliefWeb card: "$dl0"');
+      }
       await f.scrollToBuilt(find.text('Field Officer (CI)'), what: 'the second ReliefWeb job');
+      f.expectVisible(find.byKey(const ValueKey('mk20-deadline-1')), 'the deadline line on the second card');
+      await f.scrollToBuilt(find.text(_bn.mk20LinkOnly), what: 'the ReliefWeb link-only note');
       await f.shot('jobs-reliefweb');
     });
     await f.step('area "Cox" -> only the Cox\'s Bazar job', () async {
@@ -518,4 +541,225 @@ void registerJobHunterProofFlows() {
     });
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 6));
+
+  // ------------------------------------------------------------ jh5
+  realityFlow('jh5_job_alerts_new_jobs_pushed_once', 'Job Hunter',
+      'mock07 job alerts: bell -> + New alert (accountant, Dhaka) -> quiet off; real alert job: baseline = no push; 2 new jobs on the board -> the 09:05 run pushes ONCE in Bangla; same slot again = nothing',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    // a clean start for this flow (a retry must not hit the 5-alert limit)
+    for (final s in await f.net(() => _rows(api, 'career/searches'))) {
+      if (s['alert'] == true) await f.net(() => api.deleteItem('career/searches', (s['id'] as num).toInt()));
+    }
+    await f.net(() => api.postJson('/ci-e2e/jobboard', {'board': 'grow-ci', 'n': 1}));
+    if (!(await f.net(() => _rows(api, 'career/sources'))).any((x) => x['value'] == 'grow-ci')) {
+      await f.net(() => api.createItem('career/sources', {'kind': 'greenhouse', 'value': 'grow-ci', 'label': 'Grow CI'}));
+    }
+    Future<int> alertSearchId() async {
+      final r = await f.net(() => api.getJson('/career/alerts'));
+      final s = (r['searches'] as List).cast<Map>().where((x) => x['alert'] == true && x['q'] == 'accountant' &&
+          x['loc'] == 'Dhaka');
+      return s.isEmpty ? 0 : (s.last['id'] as num).toInt();
+    }
+
+    Future<List<Map>> jobPushes(double since) async {
+      final o = await f.net(() => api.getJson('/ci-e2e/outbox?kind=push&user=me&since=$since'));
+      return (o['rows'] as List).cast<Map>().where((r) => r['push_kind'] == 'job_alert').toList();
+    }
+
+    await f.step('Job Hunter -> find jobs -> bell -> Job alerts', () async {
+      await _openJobs(f);
+      final entry = find.text(_bn.crrJobsFindEntry).hitTestable();
+      await f.waitFor(entry, seconds: 15, what: 'the legal-sources card');
+      await f.tap(entry, settleSeconds: 3);
+      await f.waitFor(find.byType(JobFindScreen), what: 'find jobs screen');
+      await f.tap(find.byKey(const ValueKey('mk07-open-alerts')), settleSeconds: 3);
+      await f.waitFor(find.byType(JobAlertsScreen), what: 'Job alerts');
+      await f.waitFor(find.text(_bn.mk07MySearches), seconds: 15, what: '"My searches"');
+    });
+    await f.step('+ New: accountant in Dhaka, every day -> an alert ON on the server', () async {
+      await f.tap(find.text(_bn.mk07New).hitTestable(), settleSeconds: 2);
+      await f.enter('accountant', field: find.byKey(const ValueKey('mk07-new-q')));
+      await f.enter('Dhaka', field: find.byKey(const ValueKey('mk07-new-loc')));
+      await f.shot('jobs-alert-new');
+      await f.tap(find.byKey(const ValueKey('mk07-new-save')), settleSeconds: 3);
+      await f.eventually('the alert is ON on the server', () async => (await alertSearchId()) > 0);
+      await f.waitFor(find.text('accountant · Dhaka'), seconds: 10, what: 'the new search row');
+    });
+    final sid = await alertSearchId();
+    await f.step('quiet time OFF (so a night-time CI run still checks) -> saved', () async {
+      final q = find.byKey(const ValueKey('mk07-quiet'));
+      await f.scrollToBuilt(q, what: 'quiet-time switch');
+      if (f.tester.widget<Switch>(q).value) await f.tap(q, settleSeconds: 2);
+      await f.eventually('quiet time off on the server', () async =>
+          ((await api.getJson('/career/alerts'))['prefs'] as Map)['quiet'] == false);
+    });
+    // the next 09:05 Dhaka (UTC+6) from now, in minutes (the CI tick moves
+    // the server clock by at most 24 h)
+    int toNine() {
+      final d = DateTime.now().toUtc().add(const Duration(hours: 6));
+      var target = DateTime.utc(d.year, d.month, d.day, 9, 5);
+      if (!target.isAfter(d)) target = target.add(const Duration(days: 1));
+      return target.difference(d).inMinutes + 1;
+    }
+
+    if (toNine() <= 12) {
+      f.note('within 12 min of 09:05 Dhaka: waiting it out');
+      await f.pumpFor(Duration(minutes: toNine() + 1));
+    }
+    final nine = toNine();
+    final base = nine > 240 ? nine - 240 : 0;
+    final since = ((await f.net(() => api.getJson('/ci-e2e/outbox?kind=none')))['now'] as num).toDouble();
+    await f.step('the real alert job, first run = BASELINE: remembered, nothing pushed', () async {
+      final r = await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'career_alerts_tick', 'advance_min': base}));
+      f.note('baseline ${r['fake_now']} ${r['output']}');
+      final s = ((await f.net(() => api.getJson('/career/alerts')))['searches'] as List).cast<Map>()
+          .firstWhere((x) => x['id'] == sid);
+      if ('${s['last_checked']}'.isEmpty || s['last_new'] != 0) throw TestFailure('after the baseline: $s');
+      final p = await jobPushes(since);
+      if (p.isNotEmpty) throw TestFailure('the baseline pushed: $p');
+    });
+    await f.step('2 new openings on the board -> the 09:05 run pushes ONCE, in Bangla', () async {
+      await f.net(() => api.postJson('/ci-e2e/jobboard', {'board': 'grow-ci', 'n': 3}));
+      final r = await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'career_alerts_tick', 'advance_min': nine}));
+      f.note('09:05 run ${r['fake_now']} ${r['output']}');
+      final p = await jobPushes(since);
+      if (p.length != 1 || p.single['title_bn'] != '২টি নতুন accountant চাকরি, Dhaka' ||
+          '${(p.single['data'] as Map)['route']}' != 'career/alerts' ||
+          '${(p.single['data'] as Map)['search_id']}' != '$sid') {
+        throw TestFailure('job_alert pushes: $p');
+      }
+      if (!'${p.single['body']}'.contains('Grow Accountant (CI)')) throw TestFailure('push body: $p');
+    });
+    await f.step('the same slot again: nothing new is pushed (each job once)', () async {
+      await f.net(() => api.postJson('/ci-e2e/tick', {'job': 'career_alerts_tick', 'advance_min': nine}));
+      final p = await jobPushes(since);
+      if (p.length != 1) throw TestFailure('pushed again: $p');
+      final s = ((await f.net(() => api.getJson('/career/alerts')))['searches'] as List).cast<Map>()
+          .firstWhere((x) => x['id'] == sid);
+      if (s['last_new'] != 2) throw TestFailure('the search: $s');
+    });
+    await f.step('the screen shows the search with its alert on (pull to refresh)', () async {
+      await f.back();
+      await f.tap(find.byKey(const ValueKey('mk07-open-alerts')), settleSeconds: 3);
+      await f.waitFor(find.text('accountant · Dhaka'), seconds: 15, what: 'the search row');
+      if (!f.tester.widget<Switch>(find.byKey(ValueKey('mk07-switch-$sid'))).value) {
+        throw TestFailure('the alert switch is off on screen');
+      }
+      await f.shot('jobs-alerts');
+    });
+    await f.step('quiet time back ON', () async {
+      final q = find.byKey(const ValueKey('mk07-quiet'));
+      await f.scrollToBuilt(q, what: 'quiet-time switch');
+      if (!f.tester.widget<Switch>(q).value) await f.tap(q, settleSeconds: 2);
+      await f.eventually('quiet time on again', () async =>
+          ((await api.getJson('/career/alerts'))['prefs'] as Map)['quiet'] == true);
+    });
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 20));
+
+  // ------------------------------------------------------------ jh6
+  realityFlow('jh6_apply_email_with_cv_attached', 'Job Hunter',
+      'mock07 apply with the CV: "<Name>_CV.pdf · KB · will be attached" + Open in Gmail -> native hand-off gets To/Subject/letter + a real PDF on the phone -> Yes, sent -> Applied; no email app -> honest line + share; no mailto',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    final jobCv = 'অ্যাকাউন্ট্যান্ট সিভি $_tag';
+    final jobNoApp = 'ক্যাশিয়ার সিভি $_tag';
+    for (final t in [jobCv, jobNoApp]) {
+      await f.net(() => api.createItem('jobs', {
+            'title': t,
+            'company': 'Acme CI',
+            'jd': 'হিসাব বিভাগে লোক লাগবে। সিভি পাঠান: $_hr',
+          }));
+    }
+    final cv = await f.net(() => api.createItem('cv', {
+          'name': 'Rahim Uddin CI',
+          'headline': 'Junior Accountant',
+          'email': 'rahim@reality.test',
+          'phone': '01700000001',
+          'location': 'Dhaka',
+          'summary': 'Commerce graduate with two years of accounts work (made-up CI data).',
+        }));
+    const ch = MethodChannel('com.assisto/email_apply');
+    final sends = <Map<String, dynamic>>[];
+    var answer = 'gmail';
+    f.tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, (c) async {
+      if (c.method == 'info') return {'gmail': true, 'email_apps': 1};
+      sends.add((c.arguments as Map).cast<String, dynamic>());
+      return answer;
+    });
+    final links = _Links(f.tester)..install();
+    try {
+      await f.step('tracker -> the job -> Apply by email: the CV PDF card + "Open in Gmail"', () async {
+        await _openJobs(f);
+        await _tab(f, _bn.jobsTabTracker);
+        await _openJob(f, jobCv);
+        final b = find.byKey(const ValueKey('jh-apply-email'));
+        await f.scrollToBuilt(b, what: 'Apply by email');
+        await f.tap(b, settleSeconds: 2);
+        await f.waitFor(find.byKey(const ValueKey('mk07-cv-ready')), seconds: 30, what: 'the CV PDF card (ready)');
+        f.expectVisible(find.text('Rahim_Uddin_CI_CV.pdf'), 'the CV file name');
+        f.expectVisible(_sees(_bn.mk07CvAttachLine('').split('·').first.trim()), '"your CV · KB · will be attached"');
+        f.expectVisible(find.text(_bn.mk07ApplyOpenGmail), '"Open in Gmail"');
+        f.expectVisible(find.text(_bn.mk07ApplyNoteGmail), 'Assisto sends nothing itself');
+        final to = f.tester.widget<TextField>(find.byKey(const ValueKey('jh-apply-to'))).controller!;
+        if (to.text != _hr) throw TestFailure('To was "${to.text}"');
+        await f.shot('jobs-apply-cv');
+      });
+      await f.step('"Open in Gmail" -> To / Subject / letter + a real PDF file handed over', () async {
+        await f.tap(find.byKey(const ValueKey('jh-apply-open')), settleSeconds: 3);
+        if (sends.length != 1) throw TestFailure('native hand-offs: $sends');
+        final a = sends.single;
+        if (a['to'] != _hr || a['subject'] != _bn.jh27ApplySubjectText(jobCv) ||
+            !'${a['body']}'.contains('$jobCv পদের জন্য') ||
+            !'${a['path']}'.endsWith('/share_plus/Rahim_Uddin_CI_CV.pdf')) {
+          throw TestFailure('hand-off: $a');
+        }
+        final head = await f.net(() async => (await File('${a['path']}').readAsBytes()).take(4).toList());
+        if (head.join(',') != '37,80,68,70') throw TestFailure('the attachment is not a PDF: $head');
+        if (links.links.isNotEmpty) throw TestFailure('a mailto was opened as well: ${links.links}');
+        await f.waitFor(find.text(_bn.jh27ApplySentAsk), what: '"Did you send it?"');
+        await f.tap(find.byKey(const ValueKey('jh-apply-sent-yes')), settleSeconds: 3);
+      });
+      await f.step('"Yes, sent" -> Applied on the server with the address', () async {
+        await f.eventually('the job is Applied', () async {
+          final j = (await _rows(api, 'jobs')).firstWhere((x) => x['title'] == jobCv);
+          return j['status'] == 'applied' && j['apply_email'] == _hr;
+        });
+        await _closeSheet(f);
+      });
+      await f.step('no email app on the phone -> honest line + "Share CV PDF", the page stays', () async {
+        answer = 'no_email_app';
+        await _openJob(f, jobNoApp);
+        final b = find.byKey(const ValueKey('jh-apply-email'));
+        await f.scrollToBuilt(b, what: 'Apply by email');
+        await f.tap(b, settleSeconds: 2);
+        await f.waitFor(find.byKey(const ValueKey('mk07-cv-ready')), seconds: 30, what: 'the CV PDF card');
+        await f.tap(find.byKey(const ValueKey('jh-apply-open')), settleSeconds: 3);
+        final w = await f.scrollToBuilt(find.byKey(const ValueKey('mk07-no-email-app')), what: 'the no-email-app line');
+        f.expectVisible(find.descendant(of: w, matching: find.text(_bn.mk07ApplyNoEmailApp)), 'the honest line');
+        f.expectVisible(find.text(_bn.mk07ShareCv), 'Share CV PDF');
+        f.expectVisible(find.text(_bn.mk07ApplyTitle), 'the page is still open');
+        if (links.links.isNotEmpty) throw TestFailure('a mailto was opened: ${links.links}');
+        await f.shot('jobs-apply-no-email-app');
+        final j = (await f.net(() => _rows(api, 'jobs'))).firstWhere((x) => x['title'] == jobNoApp);
+        if (j['status'] == 'applied') throw TestFailure('marked applied without an email app: $j');
+        await _closeSheet(f);
+        await _closeSheet(f);
+      });
+    } finally {
+      links.remove();
+      f.tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ch, null);
+      try {
+        await f.net(() => api.deleteItem('cv', (cv['id'] as num).toInt()));
+      } catch (_) {}
+    }
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 8));
 }
