@@ -161,6 +161,7 @@ def _close(s, reason, by="", now=None, by_user=None):
     s.ended_at = now
     s.code = None
     s.save(update_fields=["state", "end_reason", "ended_by", "ended_at", "code"])
+    _book_relay(s, now)
     _log(s, reason, by_user)
     _changed(s)
     return s
@@ -258,9 +259,94 @@ def screen_call_allowed(caller, callee):
     for s in RemoteSupportSession.objects.filter(helped=caller, helper=callee,
                                                  state="live"):
         sweep(s, now)
-        if s.state == "live":
-            return True
+        if s.state != "live":
+            continue
+        # owner 016: inside the 40 % rule — never while Profit Guard is
+        # "over", never past the monthly free relayed minutes
+        if guard_over() or free_relay_used(caller, now) >= R.FREE_RELAY_MIN_MONTH:
+            return False
+        if not s.free_call:
+            s.free_call = True
+            s.save(update_fields=["free_call"])
+        return True
     return False
+
+
+def guard_over():
+    try:
+        from . import billing
+        g = billing.guard_state()
+        # over = cost above 60 % of net revenue; with no revenue at all, any
+        # cost already breaks the 40 % rule
+        return bool(g.get("over")) or (float(g.get("rev7d") or 0) <= 0
+                                       and float(g.get("cost7d") or 0) > 0)
+    except Exception:
+        log.exception("remote support: profit guard read failed")
+        return True          # cannot tell: no free exception
+
+
+def free_relay_used(user, now=None):
+    """Relayed minutes of her free screen calls this calendar month."""
+    from django.db.models import Sum
+    now = timezone.localtime(now or timezone.now())
+    month0 = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    return RemoteSupportSession.objects.filter(
+        helped=user, free_call=True, created_at__gte=month0).aggregate(
+        s=Sum("relay_min"))["s"] or 0
+
+
+def relay_bdt_per_min():
+    """Worst-case ৳ for ONE relayed minute of a screen call (both directions
+    leave our TURN server once, at R.RELAY_WORST_KBPS, at the configured
+    egress price, at >= ৳125 / USD)."""
+    from django.conf import settings
+    from . import turn_monitor as TM
+    from .logic import plan_book as BOOK
+    price = float(getattr(settings, "TURN_EGRESS_USD_PER_GB", 0.1093))
+    try:
+        from . import billing
+        usd_bdt = float(billing.cfg().get("usd_bdt") or 0)
+    except Exception:
+        usd_bdt = 0.0
+    usd_bdt = max(usd_bdt, BOOK.SAFETY_USD_BDT)
+    return TM.usd_for_bytes(TM.bytes_per_min_estimate(R.RELAY_WORST_KBPS),
+                            price) * usd_bdt
+
+
+def _book_relay(s, now):
+    """Session over: book its relayed minutes to Profit Guard (video cost)
+    and, for a free screen call, end the call too (the exception ends with
+    the session)."""
+    if not s.call_id:
+        return
+    rec = CallRecord.objects.filter(pk=s.call_id).first()
+    if rec is None:
+        return
+    try:
+        sess = C2.session_of(rec)
+    except Exception:
+        sess = None
+    try:
+        if s.free_call and CS.is_live(rec.state):
+            C2.end_call(rec, "hangup", by="server", now=now, sess=sess)
+            rec.refresh_from_db()
+    except Exception:
+        log.exception("remote support: ending the free screen call failed")
+    if sess is None or not sess.relayed:
+        return
+    starts = [t for t in (s.accepted_at, sess.connected_at) if t]
+    start = max(starts) if starts else None
+    end = min([t for t in (now, getattr(rec, "ended_at", None)) if t])
+    mins = R.relay_minutes(start, end)
+    if mins <= 0:
+        return
+    s.relay_min = mins
+    s.save(update_fields=["relay_min"])
+    try:
+        from . import billing
+        billing.record_cost("video", mins * relay_bdt_per_min())
+    except Exception:
+        log.exception("remote support: relay cost not booked")
 
 
 def snapshot(s, me, request=None, lang="bn"):

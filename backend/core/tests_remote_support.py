@@ -560,3 +560,115 @@ class ScreenCallTests(_Base):
         self.act(MUM, s["session_id"], "end")
         CallRecord.objects.all().update(state="ended")
         self.assertIs(self.place(MUM, SON).json()["allowed"], False)
+
+
+@override_settings(CALLS_FREE_TESTING_DEFAULT=False)
+class RelayProfitGuardTests(_Base):
+    """Owner 016 (24 Dec): the free screen call runs peer-to-peer; TURN relay
+    is only the ICE fallback, its minutes are booked to Profit Guard at the
+    worst-case bitrate, capped per helped person per month, and the free
+    exception stops while Profit Guard says the 40 % rule is broken."""
+
+    def ledger(self, revenue, cost):
+        from core.models import DailyLedger
+        DailyLedger.objects.all().delete()
+        DailyLedger.objects.create(date=timezone.localdate(),
+                                   revenue_by_source={"subs": revenue},
+                                   variable_cost_by_type={"ai": cost})
+
+    def place(self, i, j, kind="video"):
+        m = CircleMember.objects.get(user=self.u[i], peer_user=self.u[j])
+        return self.c[i].post(f"{V}/circle/{m.pk}/call", {"kind": kind},
+                              format="json")
+
+    def video_cost(self):
+        from core.models import DailyLedger
+        row = DailyLedger.objects.get(date=timezone.localdate())
+        return float((row.variable_cost_by_type or {}).get("video", 0) or 0)
+
+    def test_guard_over_stops_the_free_exception(self):
+        from core import views_remote_support as RSV
+        s = self.live()
+        self.ledger(1000, 590)                 # 59 % < 60 %: inside the rule
+        self.assertTrue(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+        self.ledger(1000, 610)                 # 61 % > 60 %: over
+        self.assertFalse(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+        self.ledger(0, 5)                      # no revenue + a cost: refused
+        self.assertFalse(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+        self.act(MUM, s["session_id"], "end")
+
+    def test_relayed_minutes_are_booked_and_the_call_ends(self):
+        from core import views_remote_support as RSV
+        from core.models import CallSession
+        self.ledger(1000, 0)
+        s = self.live()
+        sid = s["session_id"]
+        r = self.place(MUM, SON)
+        self.assertEqual(r.status_code, 201, r.content)
+        row = RemoteSupportSession.objects.get(pk=sid)
+        self.assertTrue(row.free_call)
+        rec = CallRecord.objects.filter(caller=self.u[MUM], callee=self.u[SON]).latest("id")
+        self.act(MUM, sid, "call", call_id=rec.pk)
+        ten = timezone.now() - timedelta(minutes=10)
+        CallRecord.objects.filter(pk=rec.pk).update(state="active")
+        C2.session_of(rec)
+        CallSession.objects.filter(call=rec).update(relayed=True, connected_at=ten)
+        RemoteSupportSession.objects.filter(pk=sid).update(accepted_at=ten)
+        self.act(MUM, sid, "end")
+        row.refresh_from_db()
+        self.assertIn(row.relay_min, (10, 11))
+        self.assertAlmostEqual(self.video_cost(),
+                               row.relay_min * RSV.relay_bdt_per_min(), places=4)
+        rec.refresh_from_db()
+        self.assertNotIn(rec.state, ("ringing", "active"))   # free call ended too
+
+    def test_p2p_call_costs_nothing(self):
+        from core.models import CallSession
+        self.ledger(1000, 0)
+        s = self.live()
+        self.place(MUM, SON)
+        rec = CallRecord.objects.filter(caller=self.u[MUM]).latest("id")
+        self.act(MUM, s["session_id"], "call", call_id=rec.pk)
+        C2.session_of(rec)
+        CallSession.objects.filter(call=rec).update(
+            relayed=False, connected_at=timezone.now() - timedelta(minutes=20))
+        self.act(MUM, s["session_id"], "end")
+        self.assertEqual(RemoteSupportSession.objects.get(
+            pk=s["session_id"]).relay_min, 0)
+        self.assertEqual(self.video_cost(), 0)
+
+    def test_monthly_free_relay_cap(self):
+        from core import views_remote_support as RSV
+        self.ledger(1000, 0)
+        RemoteSupportSession.objects.create(
+            helped=self.u[MUM], helper=self.u[SON], state="closed",
+            free_call=True, relay_min=R.FREE_RELAY_MIN_MONTH)
+        self.live()
+        self.assertFalse(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+
+    def test_worst_case_month_inside_the_40_percent_rule(self):
+        """Worst case per helped person and month: the whole free cap relayed
+        plus one more full session started just under it, at the worst
+        bitrate and >= ৳125/USD. Profit Guard refuses the exception as soon
+        as variable cost passes 60 % of net revenue, so the most one session
+        can add past that line is MAX_MINUTES of relay."""
+        from core import views_remote_support as RSV
+        rate = RSV.relay_bdt_per_min()
+        self.assertGreater(rate, 0)
+        worst_user_month = (R.FREE_RELAY_MIN_MONTH + R.MAX_MINUTES) * rate
+        # e.g. ~৳0.3 a minute -> ~৳54 a month per helped person, booked as cost
+        self.assertLess(worst_user_month, 100)
+        # a ledger exactly at the 60 % line + one worst session still keeps
+        # the trailing-week margin within one session of the 40 % rule, and
+        # the NEXT free call is refused
+        self.ledger(10000, 6000 - R.MAX_MINUTES * rate)
+        s = self.live()
+        self.assertTrue(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+        from core import billing
+        billing.record_cost("video", R.MAX_MINUTES * rate + 0.01)
+        g = billing.guard_state()
+        self.assertTrue(g["over"])
+        self.assertFalse(RSV.screen_call_allowed(self.u[MUM], self.u[SON]))
+        margin = 1 - g["cost7d"] / g["rev7d"]
+        self.assertGreaterEqual(margin, 0.40 - 0.001)
+        self.act(MUM, s["session_id"], "end")

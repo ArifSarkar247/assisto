@@ -10031,6 +10031,11 @@ class RemoteSupportSession(models.Model):
     # rule 24 Dec; CI guard core.tests_remote_support.NoControlGuardTests)
     # the app reports a private page is covered right now (never which one)
     covered = models.BooleanField(default=False)
+    # owner 016 (24 Dec): the screen call ran under the free exception (no
+    # video plan; her -> this helper, live session only) and the TURN relay
+    # minutes booked to Profit Guard for it (worst-case estimate)
+    free_call = models.BooleanField(default=False)
+    relay_min = models.PositiveIntegerField(default=0)
     max_minutes = models.PositiveSmallIntegerField(default=30)
     call = models.ForeignKey("CallRecord", null=True, blank=True,
                              on_delete=models.SET_NULL, related_name="+")

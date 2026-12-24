@@ -131,6 +131,26 @@ def accept_step(state, side):
 # snapshot says it plainly and tests can pin it.
 CAN_CONTROL = False
 
+# ---------------------------------------------------------------- relay
+# owner 016 (24 Dec): the screen call needs no video plan while a session is
+# live (her -> that helper only). It runs PEER-TO-PEER; our TURN relay is
+# only the ICE fallback. Relayed minutes are booked to Profit Guard at the
+# WORST-case bitrate, free relayed minutes are capped per helped person per
+# month, and the exception stops while Profit Guard is "over" (variable cost
+# above 60 % of net revenue = the 40 % rule).
+RELAY_WORST_KBPS = 1500 + 52     # per direction: a 720p helper camera (the
+                                 # dearer side; her screen is capped at 1 Mbit/s)
+                                 # + Opus 52 kbit/s with overhead
+FREE_RELAY_MIN_MONTH = 120       # free relayed screen-call minutes / helped person
+
+
+def relay_minutes(start, end):
+    """Whole minutes (rounded UP) between start and end; 0 when unknown."""
+    if not start or not end or end <= start:
+        return 0
+    s = (end - start).total_seconds()
+    return int(s // 60) + (1 if s % 60 else 0)
+
 
 def clean_guide(payload):
     """Validate one pointer hint -> dict, or None. Coordinates are fractions

@@ -26,6 +26,8 @@ class Migration(migrations.Migration):
                 ('end_reason', models.CharField(blank=True, default='', max_length=12)),
                 ('ended_by', models.CharField(blank=True, default='', max_length=6)),
                 ('covered', models.BooleanField(default=False)),
+                ('free_call', models.BooleanField(default=False)),
+                ('relay_min', models.PositiveIntegerField(default=0)),
                 ('max_minutes', models.PositiveSmallIntegerField(default=30)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('expires_at', models.DateTimeField(blank=True, null=True)),

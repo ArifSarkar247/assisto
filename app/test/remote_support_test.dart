@@ -17,6 +17,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:assisto/calls/webrtc_media.dart' show WebRtcCallMedia;
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/models.dart';
 import 'package:assisto/remote_support/remote_ask_screen.dart';
@@ -154,6 +155,12 @@ Map<String, dynamic> offerSnap() => {
 };
 
 void main() {
+  test('owner 016: the screen call is peer-to-peer first (TURN only as the ICE fallback)', () {
+    // no forced relay policy: ICE tries host / server-reflexive first and
+    // uses our TURN relay only when a direct path fails
+    expect(WebRtcCallMedia.debugIcePolicy, isNull);
+  });
+
   group('sensitive apps', () {
     test('every listed money / bank / wallet / password app is covered', () {
       for (final p in kSensitivePackages) {
