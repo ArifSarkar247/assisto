@@ -206,6 +206,11 @@ class _Leg {
   int restarts = 0;
   Timer? offerWait;
 
+  /// speed-slow3: when this phone's current offer was sent, and the timer
+  /// of a deferred re-offer (see 'restart_request').
+  DateTime? offeredAt;
+  Timer? reofferLater;
+
   /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
   /// at once instead of waiting ~30 s for "failed".
   Timer? recover;
@@ -807,6 +812,7 @@ class GroupCallController extends ChangeNotifier {
     try {
       final offer = await media.createOffer(leg.callId);
       await signaling.signal(leg.callId, 'offer', {...offer, 'g': leg.gen});
+      leg.offeredAt = now();
       log.add('offer ${leg.callId} g=${leg.gen}');
     } catch (e) {
       callLog('group_call#8', e);
@@ -837,6 +843,7 @@ class GroupCallController extends ChangeNotifier {
     if (leg == null) return;
     leg.closed = true;
     leg.offerWait?.cancel();
+    leg.reofferLater?.cancel();
     leg.recover?.cancel();
     log.add('leg-$id');
     try {
@@ -961,7 +968,28 @@ class GroupCallController extends ChangeNotifier {
         }
         return;
       case 'restart_request':
-        if (leg.offerer) await _sendOfferNow(leg);
+        if (!leg.offerer) return;
+        // speed-slow3: the asker had not yet seen the offer this phone just
+        // sent (its generation is older) — the offer is on its way. A handed-
+        // over leg asks after 1.5 s, and making + sending the first offer
+        // took ~3.6 s on the CI emulator: the re-offer rebuilt the peer and
+        // started the whole negotiation again (+~2.5 s). Give the sent offer
+        // the same wait an answerer gives an offer ([offerWait]); re-offer
+        // only if no answer came by then. A real failure (same generation,
+        // or an answer already set) still re-offers at once.
+        final sent = leg.offeredAt;
+        if (g < leg.gen && !leg.remoteSet && sent != null &&
+            now().difference(sent) < offerWait) {
+          log.add('reoffer-later ${leg.callId} g=${leg.gen}');
+          final gen = leg.gen;
+          leg.reofferLater?.cancel();
+          leg.reofferLater = Timer(offerWait, () {
+            if (leg.closed || isEnded || leg.remoteSet || leg.gen != gen) return;
+            unawaited(_serial(leg, () => _sendOfferNow(leg)));
+          });
+          return;
+        }
+        await _sendOfferNow(leg);
         return;
       default:
         return;
