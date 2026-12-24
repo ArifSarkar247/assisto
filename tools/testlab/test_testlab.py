@@ -21,8 +21,10 @@ FIX = os.path.join(HERE, "fixtures")
 sys.path.insert(0, HERE)
 
 import pick_devices  # noqa: E402
+import quota_guard  # noqa: E402
 import robo_lint  # noqa: E402
 import summarize  # noqa: E402
+import tl_group  # noqa: E402
 
 
 def load(name):
@@ -181,6 +183,103 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("google-github-actions/auth@v2.", raw)  # pinned by version
         self.assertIn("testlab-summary.md", raw)
         self.assertIn("assisto-247", raw)
+
+
+class GapG5CoverTest(unittest.TestCase):
+    """G5: the x86 APK must not change which API levels count as covered."""
+    def test_virtual_fill_skips_real_physical_levels(self):
+        cat = load("catalog_sample.json")
+        phys, _ = pick_devices.pick(cat, "full", max_physical=4, max_virtual=0)
+        cover = {int(d.split("version=")[1].split(",")[0]) for d in phys}
+        devs, _ = pick_devices.pick(cat, "full", abi="x86_64", max_physical=4,
+                                    max_virtual=10, cover_apis=sorted(cover))
+        phys_ids = {m["id"] for m in cat if m.get("form") == "PHYSICAL"}
+        virt = [d for d in devs if d.split(",")[0][6:] not in phys_ids]
+        vapis = [int(d.split("version=")[1].split(",")[0]) for d in virt]
+        self.assertTrue(virt)
+        self.assertFalse(cover & set(vapis), (cover, vapis))   # no repeated level
+        self.assertEqual(len(vapis), len(set(vapis)))
+
+
+E2E_YML = os.path.join(ROOT, ".github", "workflows", "e2e.yml")
+
+
+class GapG1GroupTest(unittest.TestCase):
+    def setUp(self):
+        self.txt = open(E2E_YML).read()
+
+    def test_dispatch_group_is_honoured_with_its_seed(self):
+        r = tl_group.resolve("workflow_dispatch", "start+bizasst", "", 0, self.txt)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["only"], "start,bizasst")
+        self.assertEqual(r["seeds"], "seed_biz_assist")
+        r = tl_group.resolve("workflow_dispatch", "start+kidaudio", "", 0, self.txt)
+        self.assertEqual(r["seeds"], "seed_rows_18_59")   # (callmoney || kidaudio)
+        r = tl_group.resolve("workflow_dispatch", "start+photofood", "", 0, self.txt)
+        self.assertEqual(r["flags"], ["E2E_PHOTO_MODELS", "PHOTO_WORKER"])
+
+    def test_nightly_default_unchanged_and_rotation(self):
+        r = tl_group.resolve("schedule", "", "", 123, self.txt)
+        self.assertEqual((r["groups"], r["only"], r["seeds"]), (["e2e"], "e2e", ""))
+        for doy in range(5):
+            r = tl_group.resolve("schedule", "", "rotate", doy, self.txt)
+            self.assertTrue(r["ok"], r)          # every rotation bundle passes DENY
+            self.assertEqual(r["groups"], tl_group.ROTATION[doy])
+
+    def test_emulator_only_groups_refused_not_crashing(self):
+        for g in ("start+gcall3", "start+lk2emu", "start+callmoney", "start+homenet",
+                  "start+trainproof", "start+atproof+atnine", "start+sjproof"):
+            r = tl_group.resolve("workflow_dispatch", g, "", 0, self.txt)
+            self.assertFalse(r["ok"], g)
+            self.assertTrue(r["reason"])
+
+    def test_bad_bundle_is_a_config_error(self):
+        with self.assertRaises(SystemExit):
+            tl_group.resolve("schedule", "", "start+nope", 0, self.txt)
+
+    def test_every_option_resolves_and_flags_still_mirror_e2e(self):
+        for g in tl_group.group_options(self.txt):
+            tl_group.resolve("workflow_dispatch", g, "", 0, self.txt)
+        for tok, flags in tl_group.FLAGS:
+            for f in flags:
+                self.assertIn("%s: ${{ contains(matrix.group, '%s') && '1'" % (f, tok), self.txt)
+
+
+class GapG2QuotaTest(unittest.TestCase):
+    def step(self, name, status="completed", conclusion="success",
+             started="2026-12-24T10:00:00Z"):
+        return {"name": name, "status": status, "conclusion": conclusion, "started_at": started}
+
+    def test_count(self):
+        since = quota_guard.parse_time("2026-12-23T12:00:00Z")
+        jobs = [
+            {"run_id": 1, "run_attempt": 1, "name": "testlab", "steps": [
+                self.step("Run Robo on the matrix [quota 2P+1V]")]},
+            {"run_id": 2, "run_attempt": 1, "name": "testlab", "steps": [
+                self.step("Run the proof flows on the phones (instrumentation) [quota 3P+0V]",
+                          conclusion="failure")]},
+            {"run_id": 3, "run_attempt": 1, "name": "testlab", "steps": [   # skipped: no spend
+                self.step("Run Robo on the matrix [quota P+V]", conclusion="skipped")]},
+            {"run_id": 4, "run_attempt": 1, "name": "testlab", "steps": [   # too old
+                self.step("Run Robo on the matrix [quota 4P+8V]", started="2026-12-23T11:00:00Z")]},
+            {"run_id": 5, "run_attempt": 1, "name": "testlab", "steps": [   # this run
+                self.step("Run Robo on the matrix [quota 4P+8V]", status="in_progress",
+                          conclusion=None)]},
+            {"run_id": 6, "run_attempt": 1, "name": "testlab", "steps": [   # not started
+                self.step("Run Robo on the matrix [quota 4P+8V]", status="pending",
+                          conclusion=None)]},
+        ]
+        p, v, lines = quota_guard.count(jobs, since, me=(5, 1))
+        self.assertEqual((p, v), (5, 1))
+        self.assertEqual(len(lines), 2)
+
+    def test_workflows_carry_the_marker_and_share_the_group(self):
+        for wf in ("testlab.yml", "e2e.yml"):
+            raw = open(os.path.join(ROOT, ".github", "workflows", wf)).read()
+            self.assertRegex(raw, r"name: Run .*\[quota \$\{\{ steps\.devs\.outputs\.np \}\}P\+")
+            self.assertIn("group: testlab-quota", raw)
+            self.assertIn("quota_guard.py", raw)
+            self.assertIn("GCP_TESTLAB_SA not set — owner step:", raw)
 
 
 if __name__ == "__main__":

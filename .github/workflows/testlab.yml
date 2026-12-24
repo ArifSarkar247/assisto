@@ -14,6 +14,14 @@
 # results bucket by gcloud — never committed).
 # Quota: Spark (free) allows only a few tests per day (owner doc); "smoke" = 3
 # devices fits; "full" is capped by the "plan" input.
+# tl-gaps (TESTLAB_RUN_PLAN.md §7): no GCP_TESTLAB_SA = clean NOT RUN (green,
+# with the owner step), never red. G2: a daily quota guard
+# (tools/testlab/quota_guard.py) counts this workflow + the e2e.yml Test Lab
+# leg over the last 24 h and stops BEFORE spending if the run would pass the
+# Spark caps (repo variables TESTLAB_PHYSICAL_PER_DAY / _VIRTUAL_PER_DAY,
+# default 5 / 10). G3: results bucket = input, else repo variable
+# TESTLAB_BUCKET, else Test Lab's default. G5: the x86 APK never filters the
+# physical phones. G8: summary with run link + board rows, artifact 14 days.
 name: Test Lab (Robo + devices)
 
 on:
@@ -38,7 +46,7 @@ on:
         options: [spark, blaze]
         default: spark
       results_bucket:
-        description: 'Optional gs:// bucket for raw results (empty = Test Lab default bucket)'
+        description: 'Optional gs:// bucket for raw results (empty = repo variable TESTLAB_BUCKET, else Test Lab default bucket; "default" = always the default)'
         default: ''
         required: false
 
@@ -47,7 +55,8 @@ permissions:
   actions: read   # gh run download of the android.yml artifact
 
 concurrency:
-  group: testlab
+  # shared with the e2e.yml Test Lab leg: the quota guard sees every spend
+  group: testlab-quota
   cancel-in-progress: false
 
 env:
@@ -81,13 +90,24 @@ jobs:
           python3 tools/testlab/test_testlab.py
 
       - name: Prerequisites present?
+        id: pre
         env:
           SA: ${{ secrets.GCP_TESTLAB_SA }}
           A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
           A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
         run: |
+          if [ -z "$SA" ]; then
+            # Not set up yet: a clean NOT RUN (green), never red.
+            {
+              echo "### Firebase Test Lab — NOT RUN"
+              echo "GCP_TESTLAB_SA not set — owner step: owner_actions/TESTLAB_SETUP.md (steps 1, 3, 4)."
+              echo "Nothing was sent to Test Lab; no quota used."
+            } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
+            echo "::notice::Test Lab NOT RUN: GCP_TESTLAB_SA not set — owner step: TESTLAB_SETUP.md"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           missing=""
-          [ -n "$SA" ] || missing="$missing GCP_TESTLAB_SA"
           [ -n "$A_PHONE" ] || missing="$missing CALL_PROOF_A_PHONE"
           [ -n "$A_PASS" ] || missing="$missing CALL_PROOF_A_PASSWORD"
           if [ -n "$missing" ]; then
@@ -98,8 +118,10 @@ jobs:
             echo "::error::missing secrets:$missing"
             exit 1
           fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
 
       - name: Get the APK
+        if: steps.pre.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SRC: ${{ inputs.apk_source }}
@@ -125,16 +147,20 @@ jobs:
           if grep -q "lib/arm64-v8a/" apk/list.txt; then echo "APK ABI: arm64-v8a"; else echo "::warning::APK has no arm64-v8a libs"; fi
 
       - name: Authenticate to Google Cloud
+        if: steps.pre.outputs.run == 'true'
         uses: google-github-actions/auth@v2.1.7
         with:
           credentials_json: ${{ secrets.GCP_TESTLAB_SA }}
 
       - name: Set up gcloud
+        if: steps.pre.outputs.run == 'true'
         uses: google-github-actions/setup-gcloud@v2.1.2
         with:
           project_id: assisto-247
 
       - name: Device catalog -> matrix
+        id: devs
+        if: steps.pre.outputs.run == 'true'
         env:
           SET: ${{ inputs.device_set }}
           PLAN: ${{ inputs.plan }}
@@ -146,8 +172,12 @@ jobs:
             # Virtual devices: ARM images for the arm64 APK; x86 when the run
             # also gave us the x86_64 smoke APK.
             VABI=arm64-v8a; [ -f apk/app-x64.apk ] && VABI=x86_64
-            python3 tools/testlab/pick_devices.py catalog.json --set "$SET" $CAPS --form physical > phys.txt 2> picker.txt
-            python3 tools/testlab/pick_devices.py catalog.json --set "$SET" $CAPS --abi "$VABI" --form virtual > virt.txt 2> picker_v.txt
+            # G5: physical phones always run the arm64 APK; the virtual fill
+            # skips the API levels those REAL picks cover (never re-derived
+            # under the x86 ABI, which would repeat a level = wasted quota).
+            python3 tools/testlab/pick_devices.py catalog.json --set "$SET" $CAPS --abi arm64-v8a --form physical > phys.txt 2> picker.txt
+            COVER=$(grep -oE 'version=[0-9]+' phys.txt | cut -d= -f2 | paste -sd, -)
+            python3 tools/testlab/pick_devices.py catalog.json --set "$SET" $CAPS --abi "$VABI" --cover-apis "$COVER" --form virtual > virt.txt 2> picker_v.txt
             {
               echo "### Test Lab catalog (live)"
               echo '```'
@@ -173,8 +203,32 @@ jobs:
             head -n "$KEEP" virt.txt > v && mv v virt.txt
           fi
           echo "physical:"; cat phys.txt; echo "virtual:"; cat virt.txt
+          echo "np=$(grep -c . phys.txt || true)" >> "$GITHUB_OUTPUT"
+          echo "nv=$(grep -c . virt.txt || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Daily quota guard (G2; both Test Lab workflows, last 24 h)
+        id: quota
+        if: steps.pre.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NP: ${{ steps.devs.outputs.np }}
+          NV: ${{ steps.devs.outputs.nv }}
+          PLAN: ${{ inputs.plan }}
+          CAP_P: ${{ vars.TESTLAB_PHYSICAL_PER_DAY }}
+          CAP_V: ${{ vars.TESTLAB_VIRTUAL_PER_DAY }}
+        run: |
+          python3 tools/testlab/quota_guard.py --want-physical "${NP:-0}" --want-virtual "${NV:-0}" \
+            --plan "$PLAN" --cap-physical "${CAP_P:-5}" --cap-virtual "${CAP_V:-10}"
+          if grep -q '^ok=false' "$GITHUB_OUTPUT"; then
+            {
+              echo "### Firebase Test Lab — NOT RUN (quota)"
+              echo "The daily Spark quota would be passed; nothing was sent. Re-run after the window, or use plan=blaze."
+            } | tee -a "$GITHUB_STEP_SUMMARY" > testlab-summary.md
+            echo "::warning::Test Lab NOT RUN: daily quota guard (see summary)"
+          fi
 
       - name: Fill the Robo script (secrets masked, never committed)
+        if: steps.quota.outputs.ok == 'true'
         env:
           A_PHONE: ${{ secrets.CALL_PROOF_A_PHONE }}
           A_PASS: ${{ secrets.CALL_PROOF_A_PASSWORD }}
@@ -195,12 +249,18 @@ jobs:
           PY
           python3 tools/testlab/robo_lint.py "$RUNNER_TEMP/robo.json" --filled
 
-      - name: Run Robo on the matrix
+      # The "[quota nP+mV]" marker in this NAME is what quota_guard.py counts.
+      - name: Run Robo on the matrix [quota ${{ steps.devs.outputs.np }}P+${{ steps.devs.outputs.nv }}V]
+        if: steps.quota.outputs.ok == 'true'
         env:
           TIMEOUT: ${{ inputs.robo_timeout }}
-          BUCKET: ${{ inputs.results_bucket }}
+          BUCKET_IN: ${{ inputs.results_bucket }}
+          BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
         run: |
           set -uo pipefail
+          # G3: input, else repo variable, else Test Lab's default bucket
+          BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
+          echo "results bucket: ${BUCKET:-Test Lab default}"
           run_matrix () {  # $1 = label, $2 = devices file, $3 = apk
             local label="$1" devs="$2" apk="$3"
             if ! grep -q . "$devs"; then echo "[]" > "out_$label.json"; : > "log_$label.txt"; return 0; fi
@@ -230,7 +290,7 @@ jobs:
           run_matrix virtual virt.txt "$VAPK"
 
       - name: Fetch per-device logcats (crash detection)
-        if: always()
+        if: always() && steps.quota.outputs.ok == 'true'
         run: |
           set -uo pipefail
           for label in physical virtual; do
@@ -246,8 +306,12 @@ jobs:
           done
           ls -R res_* 2>/dev/null | head -50 || true
 
-      - name: Summary table
+      - name: Summary table (+ run link and board rows, G4/G8)
         if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SET: ${{ inputs.device_set }}
+          SRC: ${{ inputs.apk_source }}
         run: |
           set -uo pipefail
           # Prerequisite failure already wrote a NOT RUN note: keep it.
@@ -255,7 +319,17 @@ jobs:
             [ -s testlab-summary.md ] || echo "### Firebase Test Lab — no results (see log)" > testlab-summary.md
             exit 0
           fi
-          : > testlab-summary.md
+          {
+            echo "## Test Lab Robo — run $RUN_URL"
+            echo ""
+            echo "device_set=$SET, apk_source=$SRC, commit ${GITHUB_SHA:0:9}, $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo "**Board rows this run can evidence** (only when EVERY physical device is PASS):"
+            echo "row 55 (start + login on each brand), row 2 (My Circle message sent);"
+            echo "partial only: row 3 (call set-up; the callee does not answer — full proof = owner two-phone test),"
+            echo "row 5 (home opens). Write this run link into those rows today (TESTLAB_RUN_PLAN.md §5)."
+            echo ""
+          } > testlab-summary.md
           for label in physical virtual; do
             [ -f "out_$label.json" ] || continue
             python3 tools/testlab/summarize.py --outcome "out_$label.json" \
@@ -274,10 +348,11 @@ jobs:
         with:
           name: testlab-summary
           path: testlab-summary.md
-          retention-days: 2
+          retention-days: 14   # G8: small text file; evidence outlives the 2-day bulk artifacts
           if-no-files-found: ignore
 
       - name: Verdict (any device not PASS = red)
+        if: steps.quota.outputs.ok == 'true'
         run: |
           python3 - <<'PY'
           import json, os, sys
