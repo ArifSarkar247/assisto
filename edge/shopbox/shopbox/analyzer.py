@@ -69,6 +69,12 @@ ZONE_POINT = "centroid"
 RESTRICTED_CHECK_S = 0.0
 RESTRICTED_ZOOM = False
 ZOOM_MAX_AREA = 0.35
+# cctv-b: a camera with a crowd zone also runs the person model every
+# CROWD_TILES_S seconds on 4 overlapping tiles (2 x 2) of the picture, so far,
+# small people are counted too (0 = off, as before).
+CROWD_TILES_S = 0.0
+TILE_FRAC = 0.6              # each tile is 60 % of the width / height
+TILE_NMS_IOU = 0.5
 TRACK_MAX_JUMP = 0.25        # normalised distance a centroid may move per frame
 GATE_PATCH_EVERY_S = 5.0     # cctvdet: "gate left open" is minutes, not frames
 SMALL_W = 160                # cctvdet: the grey picture the zone / tamper checks use
@@ -182,6 +188,38 @@ def zone_crop(frame, poly, pad: float = 0.15):
     return crop, (x1, y1, x2, y2)
 
 
+def tile_boxes(detector, frame, score_thr: float) -> List[list]:
+    """Person boxes of the 4 overlapping 2 x 2 tiles (each TILE_FRAC of the
+    picture), in full-frame coordinates: [x1, y1, x2, y2, score]."""
+    h, w = frame.shape[:2]
+    out = []
+    for ty in (0.0, 1.0 - TILE_FRAC):
+        for tx in (0.0, 1.0 - TILE_FRAC):
+            crop = frame[int(ty * h):int((ty + TILE_FRAC) * h), int(tx * w):int((tx + TILE_FRAC) * w)]
+            img, _night = model_input(crop)
+            for d in detector.detect(img, score_thr=score_thr):
+                out.append([tx + d.x1 * TILE_FRAC, ty + d.y1 * TILE_FRAC,
+                            tx + d.x2 * TILE_FRAC, ty + d.y2 * TILE_FRAC, d.score])
+    return out
+
+
+def merge_boxes(a: List[list], b: List[list], iou_thr: float = TILE_NMS_IOU) -> List[list]:
+    """a + the boxes of b that overlap no box of a (and no kept b box) by >= iou_thr."""
+    out = [list(x) for x in a]
+    for x in sorted(b, key=lambda v: -v[4]):
+        if all(_iou_l(x, y) < iou_thr for y in out):
+            out.append(list(x))
+    return out
+
+
+def _iou_l(a, b) -> float:
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / u if u > 0 else 0.0
+
+
 def _dist(a, b) -> float:
     return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
 
@@ -201,6 +239,7 @@ class CameraAnalyzer:
         self._zmask_cache = None
         self._restricted_hits: Dict[str, int] = {}
         self._last_rcheck: Optional[float] = None
+        self._last_tiles: Optional[float] = None
         self._person_hits = 0
         self._prev_pts: List[Tuple[float, float]] = []
         self._prev_age = 0
@@ -479,13 +518,23 @@ class CameraAnalyzer:
             return
         boxes = None
         vehicles = None
-        if self.has_model and (m.motion or self.zrules.needs_person_check(
+        tiles_s = float(getattr(self.cfg, "crowd_tiles_s", CROWD_TILES_S) or 0.0)
+        tiles_due = (tiles_s > 0 and self.has_model and self._has_crowd_zone()
+                     and (self._last_tiles is None or now - self._last_tiles >= tiles_s))
+        if self.has_model and (m.motion or tiles_due or self.zrules.needs_person_check(
                 now, wd, minute, self._last_pcheck)
                 or self.zrules.needs_vehicle_check(now, self._last_pcheck)):
             if self._frame_dets is None:
                 self._detect(frame)
             boxes = [[d.x1, d.y1, d.x2, d.y2, d.score] for d in (self._frame_raw or [])]
             boxes += self._zoom_boxes(frame, boxes)
+            if tiles_due:
+                self._last_tiles = now
+                try:
+                    low = self.zrules.weak_floor(self._frame_thr or self.cfg.person_score)
+                    boxes = merge_boxes(boxes, self._tile_boxes(frame, low))
+                except Exception:
+                    pass
             if self._frame_veh is not None:
                 vehicles = [[v.x1, v.y1, v.x2, v.y2, v.score, v.cls] for v in self._frame_veh]
                 vehicles += self._zoom_vehicles(frame, vehicles)
@@ -607,6 +656,13 @@ class CameraAnalyzer:
             sig = payload.build_signals(etype, detector="motion_only",
                                         motion_in_zone=True)
         return Trigger(etype, sig, frame, now, m)
+
+    def _has_crowd_zone(self) -> bool:
+        return any(DR._opt_num(z.get("opts") or {}, "crowd_n", 0, 0, 50) > 0
+                   for z in self.zrules.zones)
+
+    def _tile_boxes(self, frame, score_thr):
+        return tile_boxes(self.detector, frame, score_thr)
 
     @staticmethod
     def _inside_restricted(poly, zmode, dets, zpts) -> bool:

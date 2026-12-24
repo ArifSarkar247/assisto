@@ -45,7 +45,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "edge", "shopbox"))
 sys.path.insert(0, HERE)
 
-CROWD_S = 30.0
+CROWD_S = 15.0
 PERSON_COOL_S = 60.0       # engine cool-down for person-type alerts (run_clips)
 BASE = 1_700_000_000.0
 
@@ -182,6 +182,7 @@ def _replay(doc, zones: list, setting: dict):
         return [Detection(*b[:4], b[4]) for b in det.fr.get("pz") or [] if b[4] >= thr]
 
     an._zoom_restricted = _zoom
+    an._tile_boxes = lambda frame, thr: [b for b in det.fr.get("pt") or [] if b[4] >= thr]
     cur = {"m": None}
     an.motion.update = lambda frame, zone=None: cur["m"]
     keep_mi = A.model_input
@@ -261,15 +262,21 @@ def eval_intrusion(docs, settings: Dict[str, dict]) -> dict:
 
 
 # ------------------------------------------------------------------ crowd
-def crowd_n_for(doc, poly) -> int:
+def crowd_ns_for(doc, poly) -> List[int]:
+    """Crowd sizes to test on one camera: what its annotated count reaches
+    60 / 80 / 90 % of the time (at least 3), distinct."""
     from shopbox.detect_rules import box_in_zone
 
     counts = sorted(sum(1 for g in gt_people(f) if box_in_zone(g, poly))
                     for f in doc["frames"] if "m" in f)
     if not counts:
-        return 0
-    n = counts[int(0.8 * (len(counts) - 1))]
-    return max(3, n)
+        return []
+    out = []
+    for q in (0.6, 0.8, 0.9):
+        n = max(3, counts[int(q * (len(counts) - 1))])
+        if n not in out:
+            out.append(n)
+    return out
 
 
 CROWD_SETTINGS = {"before": {}}
@@ -283,10 +290,7 @@ def eval_crowd(docs, settings: Dict[str, dict]) -> dict:
     for name, st in settings.items():
         agg = {"dev": [0, 0, 0, 0, 0.0], "held": [0, 0, 0, 0, 0.0]}
         per = []
-        for d in docs:
-            n = crowd_n_for(d, poly)
-            if n <= 0:
-                continue
+        for d, n in [(d, n) for d in docs for n in crowd_ns_for(d, poly)]:
             frames = [f for f in d["frames"] if "m" in f]
             ts = [f["t"] for f in frames]
             on = [sum(1 for g in gt_people(f) if box_in_zone(g, poly)) >= n for f in frames]

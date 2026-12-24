@@ -21,6 +21,8 @@ and a threshold sweep costs nothing:
         CameraAnalyzer.process computes it: motion, warming_up, scene_change
     pz  (MEVA, 3-fps frames) person boxes of the restricted zone's zoomed
         crop (analyzer.zone_crop), full-frame coordinates
+    pt  (MEVA, once a second) person boxes of the 2 x 2 overlapping tiles
+        (analyzer.tile_boxes) for crowd counting
     g   (MEVA) the HUMAN person boxes of Kitware's KPF tracks at that frame
     dk  (MEVA, every 12th frame) simulated low light: person boxes on the
         darkened frame for each night pre-processing candidate
@@ -332,6 +334,11 @@ def process(item, det, pose, out_dir):
                             round(float(m.changed_frac), 4)]
             fr30 = int(round(t * 30.0))
             row["g"] = gt.get(fr30) or gt.get(fr30 + 1) or gt.get(fr30 - 1) or []
+            if k % 6 == 0:                # crowd tiles (analyzer.tile_boxes), once a second
+                from shopbox.analyzer import tile_boxes
+
+                row["pt"] = [[r4(b[0]), r4(b[1]), r4(b[2]), r4(b[3]), round(b[4], 3)]
+                             for b in tile_boxes(det, f, CACHE_THR)]
             if zone and k % 2 == 0:       # the restricted zone's zoomed second look
                 from shopbox.analyzer import zone_crop
 
