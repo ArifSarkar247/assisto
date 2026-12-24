@@ -706,9 +706,9 @@ void registerJobHunterProofFlows() {
         f.expectVisible(find.text('Rahim_Uddin_CI_CV.pdf'), 'the CV file name');
         f.expectVisible(_sees(_bn.mk07CvAttachLine('').split('·').first.trim()), '"your CV · KB · will be attached"');
         f.expectVisible(find.text(_bn.mk07ApplyOpenGmail), '"Open in Gmail"');
-        await f.scrollToBuilt(find.text(_bn.mk07ApplyNoteGmail), what: 'Assisto sends nothing itself');
         final to = f.tester.widget<TextField>(find.byKey(const ValueKey('jh-apply-to'))).controller!;
         if (to.text != _hr) throw TestFailure('To was "${to.text}"');
+        await f.scrollToBuilt(find.text(_bn.mk07ApplyNoteGmail), what: 'Assisto sends nothing itself');
         await f.shot('jobs-apply-cv');
       });
       await f.step('"Open in Gmail" -> To / Subject / letter + a real PDF file handed over', () async {
