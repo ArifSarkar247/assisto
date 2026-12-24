@@ -1,7 +1,8 @@
 # remote-support (row 60, P2 #14; mockup 04): "help on your phone" consent
 # records over 1:1 Circle calls. Additive only: two new tables.
-# NOTE for the merge: ci/meeting-engine and ci/legacy-inactivity both add an
-# 0186; this one depends on 0185 and is renumbered / chained at merge.
+# Renumbered 24 Dec to 0203 for merge after main (0195); depends on
+# 0195_rel1718_create_idem_key. If merged together with the meeting /
+# legacy branches (0201 / 0202) the lead adds a merge migration.
 from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
@@ -10,7 +11,7 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0185_share_envelope'),
+        ('core', '0195_rel1718_create_idem_key'),
     ]
 
     operations = [
