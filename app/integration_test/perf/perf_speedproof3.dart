@@ -390,7 +390,7 @@ void registerSpeedproofSyFlows() {
       at = DateTime(at.year, at.month, at.day, at.hour, (at.minute ~/ 10) * 10);
       final today = at.day == now.day;
       final title = 'Perf supplier meeting ${now.millisecondsSinceEpoch % 100000}';
-      await f.tester.enterText(find.byKey(const ValueKey('ps-pickup-msg')),
+      await f.enter(field: find.byKey(const ValueKey('ps-pickup-msg')),
           'Meeting with the supplier ${today ? 'today' : 'tomorrow'} at ${_enHm(at)}');
       final findBtn = find.byKey(const ValueKey('ps-pickup-find'));
       await f.tester.ensureVisible(findBtn);
@@ -398,7 +398,7 @@ void registerSpeedproofSyFlows() {
       await _timed(p, 'ps_pickup_find', () => f.tester.tap(findBtn, warnIfMissed: false),
           () => find.byKey(const ValueKey('ps-pickup-title')).evaluate().isNotEmpty, sameRoute: true);
       await _tapSeen(f, find.byKey(const ValueKey('ps-kind-meeting')));
-      await f.tester.enterText(find.byKey(const ValueKey('ps-pickup-title')), title);
+      await f.enter(title, field: find.byKey(const ValueKey('ps-pickup-title')));
       await f.pumpFor(const Duration(milliseconds: 400));
       final add = find.byKey(const ValueKey('ps-pickup-add'));
       await f.tester.ensureVisible(add);
@@ -432,7 +432,7 @@ void registerSpeedproofSyFlows() {
       await _timed(p, 'callnote_sheet_open', () {
         unawaited(showCallNoteSheet(ctx, const NotifLaunch(kind: 'callnote', mode: 'type', source: 'sim')));
       }, () => find.byType(CallNoteSheet).evaluate().isNotEmpty);
-      await f.tester.enterText(find.byKey(const ValueKey('cmn_callnote_text')),
+      await f.enter(field: find.byKey(const ValueKey('cmn_callnote_text')),
           'Call Rahim tomorrow at 5 pm about the shop rent');
       await f.pumpFor(const Duration(milliseconds: 300));
       final go = find.byKey(const ValueKey('cmn_callnote_go'));
@@ -502,6 +502,10 @@ void registerSpeedproofSyFlows() {
         return cards.isNotEmpty && cards.every((e) => (e.widget as UnseenCard).dest.id == 'sajek');
       }
 
+      // the field is focused first (a finger tap), then the typing is timed
+      await f.tester.ensureVisible(field.first);
+      await f.tester.tap(field.first, warnIfMissed: false);
+      await f.pumpFor(const Duration(milliseconds: 400));
       await _timed(p, 'unseen_search', () => f.tester.enterText(field.first, 'Sajek'), onlySajek, sameRoute: true);
       final heart = find.byTooltip(f.t.unseenAddWishlist);
       if (heart.evaluate().isNotEmpty) {
