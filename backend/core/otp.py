@@ -66,10 +66,13 @@ PURPOSES = ("signup", "login", "password_reset", "delete_account", "section8",
             "vault_reset",
             # recovery: prove the NEW number a lost-phone recovery request
             # will be finished on (support recovery, core/account_recovery)
-            "account_recovery")
+            "account_recovery",
+            # mock08-20: a Market seller proves their bKash / Nagad number
+            # (core/market_verify; signed-in seller only)
+            "seller_wallet")
 # Purposes that only make sense for a signed-in user.
 AUTHED_PURPOSES = ("delete_account", "section8", "change_number", "email_verify",
-                   "vault_reset")
+                   "vault_reset", "seller_wallet")
 # Own-account purposes: the code goes to the SIGNED-IN user's phone / verified
 # email only (never to a number typed by the caller).
 OWN_ACCOUNT_PURPOSES = ("delete_account", "section8", "vault_reset")

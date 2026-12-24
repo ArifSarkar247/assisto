@@ -56,10 +56,73 @@ def market(request):
         "deals": MarketDeal.objects.count(),
         "delivered": MarketDeal.objects.filter(status="delivered").count(),
     }
+    # mock08-20: seller verification queue (documents decrypted only when
+    # the owner opens one; wallet steps without the SMS proof can't be approved)
+    from core import market_verify as MV
+    from core.models import MarketSellerDoc
+    docs = list(MarketSellerDoc.objects.filter(state__in=("submitted", "pending_sms"),
+                                               purged_at__isnull=True)
+                .select_related("seller", "seller__user", "seller__business")
+                .order_by("submitted_at")[:100])
+    now = timezone.now()
+    for d in docs:
+        # owner 24 Dec: decide within 48 hours — waiting time, overdue marked
+        d.wait_h = max(0, int((now - d.submitted_at).total_seconds() // 3600)) if d.submitted_at else 0
+        d.overdue = d.state == "submitted" and d.wait_h >= MV.REVIEW_HOURS
+        d.optional = d.step not in MV.REQUIRED
+        d.wallet_full = MV.wallet_number(d) if d.step == "wallet" else ""
+        d.can_approve = (d.wallet_proven_at is not None) if d.step == "wallet" else bool(d.file1)
+        d.n_files = (1 if d.file1 else 0) + (1 if d.file2 else 0)
+    stats["docs"] = len(docs)
+    stats["docs_overdue"] = sum(1 for d in docs if d.overdue)
     return page(request, "owner/market.html",
                 {"rows": rows, "st": st, "reports": reports, "stats": stats,
-                 "statuses": MarketSeller.STATUSES},
+                 "statuses": MarketSeller.STATUSES, "docs": docs,
+                 "sms_ready": MV.sms_ready(), "purge_days": MV.PURGE_DAYS,
+                 "review_hours": MV.REVIEW_HOURS},
                 nav="market")
+
+
+@require_http_methods(["POST"])
+@owner_view()
+def market_doc_act(request, pk):
+    """mock08-20: approve / reject ONE verification step (audited)."""
+    from core import market_verify as MV
+    from core.models import MarketSellerDoc
+    d = MarketSellerDoc.objects.filter(pk=pk).first()
+    if d is None:
+        raise Http404
+    decision = request.POST.get("decision")
+    if decision not in ("approved", "rejected"):
+        raise Http404
+    before = {"state": d.state}
+    doc, err = MV.review(request.owner, pk, decision, request.POST.get("note", ""))
+    if err:
+        return done("/owner/market", "invalid")
+    S.audit(request, request.owner, "market_doc.%s" % decision,
+            "market_doc:%s:%s" % (pk, d.step), before=before, after={"state": doc.state})
+    return done("/owner/market")
+
+
+@require_http_methods(["GET"])
+@owner_view()
+def market_doc_file(request, pk, n):
+    """mock08-20: the owner opens one document — decrypted in memory for
+    this response only (no-store), every view audited. Never a public URL."""
+    from django.http import HttpResponse
+    from core import market_verify as MV
+    from core.models import MarketSellerDoc
+    d = MarketSellerDoc.objects.filter(pk=pk).first()
+    if d is None or n not in (1, 2):
+        raise Http404
+    data, mime = MV.file_bytes(d, n)
+    if data is None:
+        raise Http404
+    S.audit(request, request.owner, "market_doc.view", "market_doc:%s:%s:%s" % (pk, d.step, n))
+    resp = HttpResponse(data, content_type=mime)
+    resp["Content-Disposition"] = "inline"
+    resp["Cache-Control"] = "private, no-store"
+    return resp
 
 
 @require_http_methods(["POST"])
