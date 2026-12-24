@@ -127,3 +127,45 @@ jobs:
             behave.json
             behave.txt
           retention-days: 7
+
+  # cctv-b: contact sheets of every MEVA alert scored FALSE, for a person to
+  # adjudicate (activity-centric tracks: a "false" alert may be a real person
+  # nobody annotated). Runs only while tools/cctvacc/behave/adjudicate.on
+  # exists on the branch. Artifact only; nothing committed.
+  thumbs:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wanted?
+        id: want
+        run: |
+          if [ -f tools/cctvacc/behave/adjudicate.on ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.want.outputs.go == '1'
+        with:
+          python-version: "3.11"
+      - name: Install
+        if: steps.want.outputs.go == '1'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt pyyaml==6.0.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        if: steps.want.outputs.go == '1'
+        with:
+          name: cctv-behave
+          path: res
+      - name: MEVA clips (checked) + sheets
+        if: steps.want.outputs.go == '1'
+        run: |
+          python tools/cctvacc/behave/fetch_sets.py --set meva --out "$RUNNER_TEMP/media" --list items.json
+          python tools/cctvacc/behave/thumbs.py --result res/behave.json --items items.json --out thumbs
+          rm -rf "$RUNNER_TEMP/media"
+      - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.go == '1'
+        with:
+          name: cctv-behave-thumbs
+          path: thumbs
+          retention-days: 5
