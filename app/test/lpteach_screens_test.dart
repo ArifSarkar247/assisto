@@ -76,7 +76,8 @@ void main() {
   testWidgets('review: due cards one by one, the meaning check goes to the server, then a summary', (t) async {
     await t.pumpWidget(_app(const TeachReviewScreen(), FakeApi(mode: FakeMode.data)));
     await t.pumpAndSettle();
-    expect(find.text('Review · 8 due'), findsOneWidget);
+    expect(find.text('Review · 2 due'), findsOneWidget);
+    expect(find.text('Card 1 of 2'), findsOneWidget); // title and counter: the same list
     expect(find.text('Hallo!'), findsOneWidget);
     await t.scrollUntilVisible(
       find.byKey(const ValueKey('lt-check-de-a1-u01-v01-1')),

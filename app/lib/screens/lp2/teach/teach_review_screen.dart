@@ -122,7 +122,9 @@ class _TeachReviewScreenState extends State<TeachReviewScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.items != null ? tr.ltPracticeMistakes : tr.ltReviewTitle(ld(context, _due))),
+        // one source: the title counts the cards of THIS session (the same list
+        // the card counter walks); more due cards come in the next session
+        title: Text(widget.items != null ? tr.ltPracticeMistakes : tr.ltReviewTitle(ld(context, _items.length))),
         bottom: _items.isEmpty
             ? null
             : PreferredSize(

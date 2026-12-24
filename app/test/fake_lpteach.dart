@@ -456,7 +456,7 @@ Map<String, dynamic>? fakeLpTeachGet(String path, {bool bn = false}) {
   if (p.startsWith('lp/teach/path/')) return fakeLpTeachPath(bn: bn);
   if (p.startsWith('lp/teach/lesson/')) return fakeLpTeachLesson(p.split('/').last);
   if (p.startsWith('lp/teach/summary/')) return fakeLpTeachSummary();
-  if (p.startsWith('lp/teach/review/')) return {'items': _items, 'due': 8, 'summary': fakeLpTeachSummary()};
+  if (p.startsWith('lp/teach/review/')) return {'items': _items, 'due': 2, 'summary': fakeLpTeachSummary()};
   if (p.startsWith('lp/teach/exam/')) return fakeLpTeachExam();
   if (p.startsWith('lp/teach/mistakes/')) {
     return {
