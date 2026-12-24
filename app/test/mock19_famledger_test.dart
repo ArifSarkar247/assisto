@@ -136,7 +136,7 @@ void main() {
         lessThan(t.getTopLeft(find.text('Rafi added')).dy),
       );
       expect(find.byKey(const ValueKey('fah-privacy')), findsOneWidget);
-      expect(find.textContaining('Only members of this family see this'), findsOneWidget);
+      expect(find.textContaining('Only members of this family see it'), findsOneWidget);
     });
 
     testWidgets('Bangla: Bangla words, money and times', (t) async {
