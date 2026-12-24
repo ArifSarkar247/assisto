@@ -169,14 +169,43 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
     );
   }
 
+  /// design-1-batch-a: the three ways to add something sit in ONE row of
+  /// equal tiles (icon over a word) instead of three stacked, uneven buttons
+  /// that took a third of the screen.
   Widget _actions(AppLocalizations t) => Padding(
         padding: const EdgeInsets.only(bottom: Gap.md),
-        child: Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-          DsButton.secondary(buttonKey: const ValueKey('ps-act-pickup'), onPressed: _pickup, icon: Icons.content_paste_go_rounded, label: t.psecPickupTitle),
-          DsButton.secondary(buttonKey: const ValueKey('ps-act-meeting'), onPressed: () => _open(const PaScheduleScreen()), icon: Icons.event_rounded, label: t.psecAddMeeting),
-          DsButton.secondary(buttonKey: const ValueKey('ps-act-followup'), onPressed: () => _open(const LiaisonScreen()), icon: Icons.forward_to_inbox_rounded, label: t.psecAddFollowup),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _actionTile(const ValueKey('ps-act-pickup'), Icons.content_paste_go_rounded, t.psecPickupTitle, _pickup)),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: _actionTile(const ValueKey('ps-act-meeting'), Icons.event_rounded, t.psecAddMeeting, () => _open(const PaScheduleScreen()))),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: _actionTile(const ValueKey('ps-act-followup'), Icons.forward_to_inbox_rounded, t.psecAddFollowup, () => _open(const LiaisonScreen()))),
         ]),
       );
+
+  Widget _actionTile(Key key, IconData icon, String label, VoidCallback onTap) {
+    final cs = Theme.of(context).colorScheme;
+    return OutlinedButton(
+      key: key,
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: cs.ds.card,
+        foregroundColor: cs.ds.primaryInk,
+        side: BorderSide(color: cs.ds.border, width: 1.2),
+        minimumSize: const Size(kMinTap, 88),
+        padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: Gap.sm),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DsRadius.button)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 24),
+        const SizedBox(height: Gap.xs),
+        Text(label,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.ds.primaryInk)),
+      ]),
+    );
+  }
 
   Widget _failedBox(AppLocalizations t) => Padding(
         padding: const EdgeInsets.all(Gap.lg),
@@ -255,6 +284,12 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
     final people = psCirclePeople(l['circle']);
     final state = '${l['state'] ?? ''}';
     final late = state == 'overdue';
+    // design-1-batch-a: the server joins a time clash with a warning sign;
+    // the clash becomes its own small red line (the icon already warns).
+    final full = _line(l);
+    final cut = full.indexOf('\u26a0');
+    final main = cut < 0 ? full : full.substring(0, cut).trim();
+    final clash = cut < 0 ? '' : full.substring(cut + 1).replaceFirst('\ufe0f', '').trim();
     final buttons = <Widget>[];
     if (section == 'meetings') {
       for (final p in people) {
@@ -289,16 +324,24 @@ class _PsTodayScreenState extends State<PsTodayScreen> {
           ),
           const SizedBox(width: Gap.sm),
           Expanded(
-            child: Text(_line(l),
-                style: AType.bodyMedium.copyWith(
-                    color: late ? cs.error : cs.ds.text,
-                    fontWeight: late ? FontWeight.w600 : FontWeight.normal)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(main,
+                  style: AType.bodyMedium.copyWith(
+                      color: late ? cs.error : cs.ds.text,
+                      fontWeight: late ? FontWeight.w600 : FontWeight.normal)),
+              if (clash.isNotEmpty)
+                Text(clash,
+                    key: const ValueKey('ps-clash-note'),
+                    style: AType.bodySmall.copyWith(color: cs.error)),
+            ]),
           ),
         ]),
+        // design-1-batch-a: the buttons start exactly under the text (not
+        // under the dot) and wrap onto a second line with room between.
         if (buttons.isNotEmpty)
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: Gap.lg),
-            child: Wrap(spacing: Gap.sm, children: buttons),
+            padding: const EdgeInsetsDirectional.only(start: 16 + Gap.sm, top: Gap.xs),
+            child: Wrap(spacing: Gap.sm, runSpacing: Gap.sm, crossAxisAlignment: WrapCrossAlignment.center, children: buttons),
           ),
       ]),
     );

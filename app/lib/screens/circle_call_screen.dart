@@ -1707,6 +1707,16 @@ class _CircleCallScreenState extends State<CircleCallScreen>
             ),
           ),
           ),
+          // design-1-batch-a: every other call button has a word under it;
+          // the red one now says what it does too.
+          const SizedBox(height: Gap.xs),
+          ExcludeSemantics(
+            child: Text(t.c2CallHangup,
+                key: const Key('call-hangup-label'),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: AType.bodySmall.copyWith(color: CallInk.textSoft)),
+          ),
         ],
       ),
     );
@@ -1861,13 +1871,17 @@ class _CircleCallScreenState extends State<CircleCallScreen>
               label: Text(t.c2CallAgain),
               onPressed: _retry,
             ),
-          OutlinedButton(
+          // design-1-batch-a: Close is as tall as "Call again" and carries an
+          // icon, so the pair reads as two equal choices.
+          OutlinedButton.icon(
             key: const Key('call-close'),
             style: OutlinedButton.styleFrom(
+                minimumSize: const Size(kMinTap, kMinTap + 2),
                 foregroundColor: CallInk.text,
                 side: const BorderSide(color: CallInk.textHint)),
             onPressed: _close,
-            child: Text(t.close),
+            icon: const Icon(Icons.close_rounded),
+            label: Text(t.close),
           ),
         ],
       ),

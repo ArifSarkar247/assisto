@@ -401,7 +401,11 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
           Expanded(
             child: _turns.isEmpty && !listening
                 ? _welcome(scheme)
-                : ListView(
+                : _turns.isEmpty
+                    // design-1-batch-a: what it hears goes in the big empty
+                    // middle of the screen, large, not squeezed above the mic.
+                    ? _hearing(scheme)
+                    : ListView(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(
                         Gap.lg, Gap.sm, Gap.lg, Gap.lg),
@@ -460,20 +464,38 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
                 .bodyMedium
                 ?.copyWith(color: scheme.ds.muted)),
         const SizedBox(height: Gap.xl),
-        Wrap(
-          spacing: Gap.sm,
-          runSpacing: Gap.sm,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final e in examples)
-              ActionChip(
-                avatar: Icon(Icons.mic_none_rounded, size: 18, color: scheme.primary),
-                // design3 (2.0x): a chip label is one line by default — let a
-                // long example wrap instead of being cut
-                label: Text(e, softWrap: true, maxLines: 4, textAlign: TextAlign.center),
-                onPressed: () => _handle(e),
+        // design-1-batch-a: the examples as one tidy list (one per line,
+        // left-aligned, the whole row tappable) instead of a centred cloud of
+        // chips of every width that was hard to scan.
+        Text(t.vaTryTitle,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.ds.muted)),
+        const SizedBox(height: Gap.sm),
+        DsSurface(
+          flat: true,
+          borderColor: scheme.ds.border,
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            for (final (i, e) in examples.indexed) ...[
+              if (i > 0) Divider(height: 1, indent: Gap.lg + 24 + Gap.md, color: scheme.ds.border),
+              InkWell(
+                key: ValueKey('va_example_$i'),
+                onTap: () => _handle(e),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: kMinTap),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.sm),
+                    child: Row(children: [
+                      Icon(Icons.mic_none_rounded, size: 24, color: scheme.ds.primaryInk),
+                      const SizedBox(width: Gap.md),
+                      Expanded(
+                          child: Text(e,
+                              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.ds.text))),
+                    ]),
+                  ),
+                ),
               ),
-          ],
+            ],
+          ]),
         ),
       ],
     );
@@ -518,6 +540,50 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
     ];
   }
 
+  Widget _hearing(ColorScheme scheme) {
+    final partial = _ctrl.text;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: Gap.lg),
+        child: Text(
+          partial.isEmpty ? t.vaListening : partial,
+          key: const ValueKey('va_hearing'),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: partial.isEmpty ? scheme.ds.muted : scheme.ds.text),
+        ),
+      ),
+    );
+  }
+
+  Widget _sideButton(ColorScheme scheme,
+      {required IconData icon, required String label, required VoidCallback onTap}) {
+    return SizedBox(
+      width: 88,
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.md),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: Gap.xs),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon, size: 26, color: scheme.ds.muted),
+              const SizedBox(height: Gap.xxs),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.ds.muted)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _bottom(ColorScheme scheme, bool listening) {
     final partial = _ctrl.text;
     final status = switch (_phase) {
@@ -528,7 +594,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
     return Container(
       padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.lg),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        if (listening && partial.isNotEmpty)
+        if (listening && partial.isNotEmpty && _turns.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.md),
             child: Text(partial,
@@ -565,14 +631,14 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: Gap.md),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          IconButton(
-            tooltip: t.vaTypeInstead,
-            iconSize: 26,
-            onPressed: () => setState(() => _typing = !_typing),
-            icon: Icon(_typing ? Icons.keyboard_hide_rounded : Icons.keyboard_rounded,
-                color: scheme.ds.muted),
+          // design-1-batch-a: the two side buttons say what they do
+          _sideButton(
+            scheme,
+            icon: _typing ? Icons.keyboard_hide_rounded : Icons.keyboard_rounded,
+            label: t.vaTypeInstead,
+            onTap: () => setState(() => _typing = !_typing),
           ),
-          const SizedBox(width: Gap.xl),
+          const SizedBox(width: Gap.md),
           _MicOrb(
             animation: _pulse,
             listening: listening || widget.debugListening,
@@ -586,13 +652,12 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
               }
             },
           ),
-          const SizedBox(width: Gap.xl),
-          IconButton(
-            tooltip: t.vaStopSpeaking,
-            iconSize: 26,
-            onPressed: () => VaNative.stopSpeaking(),
-            icon: Icon(Icons.volume_off_rounded,
-                color: scheme.ds.muted),
+          const SizedBox(width: Gap.md),
+          _sideButton(
+            scheme,
+            icon: Icons.volume_off_rounded,
+            label: t.vaStopSpeaking,
+            onTap: () => VaNative.stopSpeaking(),
           ),
         ]),
       ]),
@@ -797,15 +862,21 @@ class _ResultCardState extends State<_ResultCard> {
                 child: ChatCard(c),
               ),
             if (o.buttons.isNotEmpty) ...[
-              const SizedBox(height: Gap.xs),
-              // aligned under the reply text: icon 40 + gap 12, minus the
-              // button's own 12dp start inset = 40
+              const SizedBox(height: Gap.sm),
+              // aligned under the reply text: icon 40 + gap 12
               Padding(
-                padding: const EdgeInsets.only(left: 40),
+                padding: const EdgeInsets.only(left: 52),
                 child: Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
+                // design-1-batch-a: Undo / Turn off look like buttons (a
+                // thin outline), not like a loose blue link
                 for (var i = 0; i < o.buttons.length; i++)
-                  TextButton.icon(
+                  OutlinedButton.icon(
                     key: _isUndo(o.buttons[i]) ? const ValueKey('va_undo') : null,
+                    style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(kMinTap, kMinTap),
+                        foregroundColor: scheme.ds.primaryInk,
+                        side: BorderSide(color: scheme.ds.border, width: 1.2),
+                        padding: const EdgeInsets.symmetric(horizontal: Gap.md)),
                     onPressed: _used.contains(i) || (_isUndo(o.buttons[i]) && _undone == true)
                         ? null
                         : () => _tap(i),

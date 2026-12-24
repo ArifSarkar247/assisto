@@ -68,6 +68,12 @@ IconData acStateIcon(String state) => switch (state) {
     };
 
 /// Text/icon colour for a state (theme pairs, AA in light + dark).
+/// design-1-batch-a: a detail line that is only an internal record number.
+bool acIsRawIdKey(String key) {
+  final k = key.trim().toLowerCase();
+  return k == 'id' || k.endsWith('_id');
+}
+
 Color acStateColor(ColorScheme s, String state) => switch (state) {
       'done' => s.primary,
       'failed' || 'budget' || 'expired' => s.error,
@@ -191,6 +197,12 @@ class AcApprovalCard extends StatelessWidget {
     final s = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
     final expired = ap.expired(now ?? DateTime.now());
+    // design-1-batch-a: a bare database number ("id: 42") tells a person
+    // nothing; the title above already names the thing. Other lines stay.
+    final shown = [
+      for (final d in ap.details)
+        if (!acIsRawIdKey(d.key)) d,
+    ];
     return Card(
       key: ValueKey('ac_approval_${ap.id}'),
       margin: const EdgeInsets.symmetric(vertical: Gap.sm),
@@ -220,7 +232,7 @@ class AcApprovalCard extends StatelessWidget {
             const SizedBox(height: Gap.xs),
             Text(t.acApStep(ap.toolLabel), style: AType.bodyMedium.copyWith(color: s.onSurfaceVariant)),
           ],
-          if (ap.details.isNotEmpty) ...[
+          if (shown.isNotEmpty) ...[
             const SizedBox(height: Gap.md),
             Text(t.acApDetails, style: tt.labelLarge),
             const SizedBox(height: Gap.xs),
@@ -231,7 +243,7 @@ class AcApprovalCard extends StatelessWidget {
                   color: s.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(Radii.md)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                for (final d in ap.details)
+                for (final d in shown)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: Gap.xxs),
                     child: Text('${d.key}: ${acDigits(d.value, acBn(context))}',
@@ -265,22 +277,21 @@ class AcApprovalCard extends StatelessWidget {
                     style: AType.bodyMedium.copyWith(color: expired ? s.error : null))),
           ]),
           const SizedBox(height: Gap.lg),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: Gap.sm,
-            runSpacing: Gap.sm,
+          // design-1-batch-a: the two answers side by side at the same size
+          // (they used to stack at different widths).
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject),
-              FilledButton.icon(
-                key: ValueKey('ac_approve_${ap.id}'),
-                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: busy || expired ? null : onApprove,
-                icon: busy
-                    ? const SizedBox(
-                        width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.check_rounded),
-                label: Text(t.acApprove),
-              ),
+              Expanded(child: DsButton.secondary(buttonKey: ValueKey('ac_reject_${ap.id}'), onPressed: busy ? null : onReject, icon: Icons.close_rounded, label: t.acReject, expand: true)),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                  child: DsButton(
+                      buttonKey: ValueKey('ac_approve_${ap.id}'),
+                      onPressed: expired ? null : onApprove,
+                      busy: busy,
+                      icon: Icons.check_rounded,
+                      label: t.acApprove,
+                      expand: true)),
             ],
           ),
         ]),

@@ -25,7 +25,7 @@ jobs:
     env:
       # design-1-batch-a: rows 3 (calls), 16 (Agent Core), 17 (secretary),
       # 18 (after-call notes + money), 20 (voice and text actions).
-      SHOTS: c2_call_incoming_video,c2_call_connected_voice,c2_call_failed,circle_call_history,callpip_pip_window,ac_compose,ac_run_approval,ac_run_done,ac_history,ac_offline,daily_brief,psec_today,psec_today_empty,psec_pickup,cmn_callnote,cmn_review,cmn_review_empty,cmn_settings,cmn_consent_money,voice_assistant,voice_listening,voice_results,voice_confirm
+      SHOTS: c2_call_incoming_video,c2_call_connected_voice,c2_call_failed,circle_call_history,callpip_pip_window,ac_compose,ac_run_approval,ac_run_done,ac_offline,daily_brief,psec_today,psec_today_empty,psec_pickup,cmn_callnote,cmn_review,voice_assistant,voice_listening,voice_results,voice_confirm
     steps:
       - uses: actions/checkout@v4
         with:

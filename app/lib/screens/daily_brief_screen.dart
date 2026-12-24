@@ -274,13 +274,13 @@ class _DailyBriefScreenState extends State<DailyBriefScreen>
             _emptyCard(t.dbMorningEmpty)
           else ...[
             if (b.overdue.isNotEmpty) ...[
-              _sectionTitle(t.dbSecOverdue, Brand.danger),
-              ...b.overdue.map(_itemTile),
+              _sectionTitle(t.dbSecOverdue, Brand.danger, b.overdue.length),
+              _group(b.overdue, overdue: true),
               const SizedBox(height: Gap.md),
             ],
             if (b.today.isNotEmpty) ...[
-              _sectionTitle(t.dbSecToday, Brand.blue),
-              ...b.today.map(_itemTile),
+              _sectionTitle(t.dbSecToday, Brand.blue, b.today.length),
+              _group(b.today),
             ],
           ],
           const SizedBox(height: Gap.lg),
@@ -308,18 +308,18 @@ class _DailyBriefScreenState extends State<DailyBriefScreen>
             _emptyCard(t.dbNightEmpty)
           else ...[
             if (b.doneToday.isNotEmpty) ...[
-              _sectionTitle(t.dbSecDone, Brand.success),
-              ...b.doneToday.map(_itemTile),
+              _sectionTitle(t.dbSecDone, Brand.success, b.doneToday.length),
+              _group(b.doneToday),
               const SizedBox(height: Gap.md),
             ],
             if (b.openToday.isNotEmpty) ...[
-              _sectionTitle(t.dbSecOpen, Brand.warning),
-              ...b.openToday.map(_itemTile),
+              _sectionTitle(t.dbSecOpen, Brand.warning, b.openToday.length),
+              _group(b.openToday),
               const SizedBox(height: Gap.md),
             ],
             if (b.tomorrow.isNotEmpty) ...[
-              _sectionTitle(t.dbSecTomorrow, Brand.blue),
-              ...b.tomorrow.map(_itemTile),
+              _sectionTitle(t.dbSecTomorrow, Brand.blue, b.tomorrow.length),
+              _group(b.tomorrow),
             ],
           ],
           const SizedBox(height: Gap.lg),
@@ -340,17 +340,38 @@ class _DailyBriefScreenState extends State<DailyBriefScreen>
     return DateFormat.yMMMEd(Localizations.localeOf(context).toLanguageTag()).format(d);
   }
 
-  Widget _sectionTitle(String label, Color tint) => Padding(
+  /// design-1-batch-a: the section count sits next to its name ("Overdue
+  /// (2)") in the app's digits, so the size of the day is clear at a glance.
+  Widget _sectionTitle(String label, Color tint, int count) => Padding(
         padding: const EdgeInsets.only(bottom: Gap.sm, top: Gap.xs),
         child: Row(children: [
           Container(width: 8, height: 8,
               decoration: BoxDecoration(color: tint, shape: BoxShape.circle)),
           const SizedBox(width: Gap.sm),
-          Expanded(child: Text(label, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w800))),
+          Expanded(
+              child: Text(
+                  '$label (${NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(count)})',
+                  style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w800))),
         ]),
       );
 
-  Widget _itemTile(BriefItem it) {
+  /// design-1-batch-a: one card per section with thin lines between the
+  /// items (five separate big cards filled the whole screen before).
+  Widget _group(List<BriefItem> items, {bool overdue = false}) => DsSurface(
+        flat: true,
+        borderColor: Theme.of(context).colorScheme.ds.border,
+        padding: EdgeInsets.zero,
+        child: Column(children: [
+          for (final (i, it) in items.indexed) ...[
+            if (i > 0)
+              Divider(height: 1, indent: Gap.lg, endIndent: Gap.lg,
+                  color: Theme.of(context).colorScheme.ds.border),
+            _itemTile(it, overdue: overdue),
+          ],
+        ]),
+      );
+
+  Widget _itemTile(BriefItem it, {bool overdue = false}) {
     final scheme = Theme.of(context).colorScheme;
     IconData icon;
     String kindLabel;
@@ -372,16 +393,21 @@ class _DailyBriefScreenState extends State<DailyBriefScreen>
         kindLabel = t.dbKindReminder;
     }
     final time = _timeOf(it.when);
-    return Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsSurface(flat: true, borderColor: Theme.of(context).colorScheme.ds.border,
-        padding: EdgeInsets.zero,
-        child: ListTile(
-        leading: Icon(icon, color: scheme.primary),
-        title: Text(it.title,
-            maxLines: 2, overflow: TextOverflow.ellipsis),
-        subtitle: Text(time == null ? kindLabel : '$kindLabel · $time',
-            style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+    // overdue items carry the red of their section; the rest stay blue
+    final ink = overdue ? scheme.ds.dangerInk : scheme.ds.primaryInk;
+    final soft = overdue ? scheme.ds.dangerBg : scheme.ds.primarySoft;
+    return ListTile(
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(color: soft, shape: BoxShape.circle),
+        child: Icon(icon, size: 22, color: ink),
       ),
-      ));
+      title: Text(it.title,
+          maxLines: 2, overflow: TextOverflow.ellipsis),
+      subtitle: Text(time == null ? kindLabel : '$kindLabel · $time',
+          style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+    );
   }
 
   String? _timeOf(String? iso) {

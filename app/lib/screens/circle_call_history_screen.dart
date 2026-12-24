@@ -335,6 +335,9 @@ class _CircleCallHistoryScreenState extends State<CircleCallHistoryScreen> {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(color: missed ? DsTokens.of(context).dangerInk : DsTokens.of(context).text),
       ),
+      // design-1-batch-a: the talk time sits right after the outcome
+      // ("Friend · 01:05") instead of floating mid-row, and every line uses
+      // the app's text styles (no raw font sizes).
       subtitle: Row(
         children: [
           Icon(
@@ -345,30 +348,28 @@ class _CircleCallHistoryScreenState extends State<CircleCallHistoryScreen> {
                     : missed
                         ? Icons.call_missed_rounded
                         : Icons.call_received_rounded,
-            size: 14,
+            size: 16,
             color: dirColor,
           ),
           const SizedBox(width: Gap.xs),
-          Expanded(
+          Flexible(
             child: Text(
-              outcome.isNotEmpty
-                  ? outcome
-                  : CircleRelation.labelFor(_t, relation,
-                      custom: call['custom_label'] as String?),
+              [
+                outcome.isNotEmpty
+                    ? outcome
+                    : CircleRelation.labelFor(_t, relation,
+                        custom: call['custom_label'] as String?),
+                if (duration.isNotEmpty && !missed && !declined)
+                  _digits(duration),
+              ].join(' · '),
               maxLines: a11yMaxLines(context, 1),
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: dirColor, fontSize: 12),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: dirColor),
             ),
           ),
-          if (duration.isNotEmpty && !missed && !declined) ...[
-            const SizedBox(width: Gap.xs),
-            // qa1: the server sends "01:05"; the row's time already uses
-            // Bangla digits, so the duration must too.
-            Text(
-                _digits(duration),
-                style:
-                    TextStyle(color: DsTokens.of(context).muted, fontSize: 12)),
-          ],
         ],
       ),
       trailing: Row(
@@ -376,7 +377,10 @@ class _CircleCallHistoryScreenState extends State<CircleCallHistoryScreen> {
         children: [
           if (at != null)
             Text(_relativeTime(at),
-                style: TextStyle(fontSize: 11, color: DsTokens.of(context).muted)),
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: DsTokens.of(context).muted)),
           IconButton(
             tooltip: kind == 'video'
                 ? _t.circleCallBackVideo

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
+import '../widgets/money_digits.dart' show moneyDigitsFor;
 import 'package:assisto/widgets/app_sheet.dart';
 
 /// Lets the confirm sheet ask its question out loud and hear "yes" / "no".
@@ -195,12 +196,21 @@ class _VaConfirmSheetState extends State<VaConfirmSheet> {
             ],
             if (widget.choices.isNotEmpty) ...[
               const SizedBox(height: Gap.md),
+              // design-1-batch-a: the picked number is clearly picked (blue
+              // fill + blue edge; the two cards looked the same before) and
+              // numbers use the app's digits (Bangla digits in Bangla).
               for (var i = 0; i < widget.choices.length; i++)
                 Card(
+                  key: ValueKey('va_choice_$i'),
                   margin: const EdgeInsets.only(bottom: Gap.sm),
-                  color: i == _sel
-                      ? scheme.primaryContainer
-                      : scheme.surfaceContainerHighest,
+                  elevation: 0,
+                  color: i == _sel ? scheme.ds.primarySoft : scheme.ds.card,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(Radii.md),
+                    side: BorderSide(
+                        color: i == _sel ? scheme.ds.primaryInk : scheme.ds.border,
+                        width: i == _sel ? 2 : 1),
+                  ),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(Radii.md),
                     onTap: () => setState(() => _sel = i),
@@ -213,24 +223,20 @@ class _VaConfirmSheetState extends State<VaConfirmSheet> {
                                 ? Icons.radio_button_checked_rounded
                                 : Icons.radio_button_off_rounded,
                             color: i == _sel
-                                ? scheme.onPrimaryContainer
-                                : scheme.onSurfaceVariant),
+                                ? scheme.ds.primaryInk
+                                : scheme.ds.muted),
                         const SizedBox(width: Gap.md),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(widget.choices[i]['name'] ?? '',
-                                  style: TextStyle(
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                       fontWeight: FontWeight.w600,
-                                      color: i == _sel
-                                          ? scheme.onPrimaryContainer
-                                          : scheme.onSurface)),
-                              Text(widget.choices[i]['phone'] ?? '',
-                                  style: TextStyle(
-                                      color: i == _sel
-                                          ? scheme.onPrimaryContainer
-                                          : scheme.onSurfaceVariant)),
+                                      color: scheme.ds.text)),
+                              Text(moneyDigitsFor(context, widget.choices[i]['phone'] ?? ''),
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                      color: scheme.ds.muted)),
                             ],
                           ),
                         ),

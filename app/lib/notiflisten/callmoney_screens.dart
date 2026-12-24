@@ -605,6 +605,7 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
     final p = r.p;
     final busy = _busy.contains(r.q.id);
     final focus = r.q.id == widget.focusId;
+    final ds = DsTokens.of(context);
     return Card(
       key: ValueKey('cmn_row_${r.q.id}'),
       shape: focus
@@ -615,24 +616,59 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
       child: Padding(
         padding: const EdgeInsets.all(Gap.md),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Chip(label: Text(walletLabel(t, p.wallet))),
-            const SizedBox(width: Gap.sm),
+          // design-1-batch-a: amount first and big, the wallet as a small
+          // tag; who + when on one grey line; fee and TrxID on one small
+          // line; the original message as a two-line quote (it repeated
+          // every number above in full).
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(
               child: Text(p.amount == null ? t.clnAmountUnknown : tkOf(context, p.amount),
-                  style: Theme.of(context).textTheme.titleLarge),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+            ),
+            const SizedBox(width: Gap.sm),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+              decoration: BoxDecoration(
+                  color: ds.primarySoft, borderRadius: BorderRadius.circular(Radii.pill)),
+              child: Text(walletLabel(t, p.wallet),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: ds.primaryInk)),
             ),
           ]),
-          if ((p.counterparty ?? '').isNotEmpty)
-            Text(t.clnWith(moneyDigitsFor(context, p.counterparty!))),
-          if (p.date != null) Text(_when(context, p.date!)),
-          if (p.fee != null && p.fee! > 0) Text(t.clnFee(tkOf(context, p.fee))),
-          if ((p.trxId ?? '').isNotEmpty) Text(t.clnTrx(p.trxId!)),
-          const SizedBox(height: Gap.xs),
-          Text(r.q.text,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall),
+          if ((p.counterparty ?? '').isNotEmpty || p.date != null)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xxs),
+              child: Text(
+                  [
+                    if ((p.counterparty ?? '').isNotEmpty) t.clnWith(moneyDigitsFor(context, p.counterparty!)),
+                    if (p.date != null) _when(context, p.date!),
+                  ].join(' · '),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.muted)),
+            ),
+          if ((p.fee != null && p.fee! > 0) || (p.trxId ?? '').isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: Gap.xxs),
+              child: Wrap(spacing: Gap.md, runSpacing: Gap.xxs, children: [
+                if (p.fee != null && p.fee! > 0)
+                  Text(t.clnFee(tkOf(context, p.fee)),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: ds.muted)),
+                if ((p.trxId ?? '').isNotEmpty)
+                  Text(t.clnTrx(p.trxId!),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: ds.muted)),
+              ]),
+            ),
+          const SizedBox(height: Gap.sm),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(Gap.sm),
+            decoration: BoxDecoration(
+                color: ds.cardHighest,
+                borderRadius: BorderRadius.circular(Radii.sm),
+                border: BorderDirectional(start: BorderSide(color: ds.border, width: 3))),
+            child: Text(r.q.text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: ds.muted)),
+          ),
           if (!p.ok) ...[
             const SizedBox(height: Gap.xs),
             Text(p.amount == null ? t.clnUnclearAmount : t.clnUnclear,
@@ -658,12 +694,14 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
             const SizedBox(height: Gap.xs),
             Text(t.clnDuplicate, style: TextStyle(color: Brand.warnInk(context))),
           ],
-          const SizedBox(height: Gap.sm),
-          Text(t.clnSaveAsQ, style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: Gap.xs),
+          // design-1-batch-a: the question is asked once at the top of the
+          // page; here the two answers are chips without the check mark that
+          // used to cover their arrow.
+          const SizedBox(height: Gap.md),
           Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
             ChoiceChip(
               key: ValueKey('cmn_inc_${r.q.id}'),
+              showCheckmark: false,
               avatar: Icon(Icons.south_west_rounded, color: tk.success, size: 18),
               label: Text(t.clnIncome),
               selected: r.kind == 'income',
@@ -671,6 +709,7 @@ class _MoneyNotifReviewScreenState extends State<MoneyNotifReviewScreen> {
             ),
             ChoiceChip(
               key: ValueKey('cmn_exp_${r.q.id}'),
+              showCheckmark: false,
               avatar: Icon(Icons.north_east_rounded, color: tk.warning, size: 18),
               label: Text(t.clnExpense),
               selected: r.kind == 'expense',
@@ -918,7 +957,19 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
           key: const ValueKey('cmn_callnote_sheet'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             Text(t.clnCallEndedTitle, style: Theme.of(context).textTheme.titleLarge),
-            if (src.isNotEmpty) Text(t.clnCallFrom(src)),
+            // design-1-batch-a: which call, in grey with a phone mark (it was
+            // plain black text that read like a second title)
+            if (src.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xxs),
+                child: Row(children: [
+                  Icon(Icons.call_rounded, size: 16, color: DsTokens.of(context).muted),
+                  const SizedBox(width: Gap.xs),
+                  Flexible(
+                      child: Text(t.clnCallFrom(src),
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: DsTokens.of(context).muted))),
+                ]),
+              ),
             const SizedBox(height: Gap.sm),
             _NeverRecorded(text: t.clnNeverRecordedShort),
             const SizedBox(height: Gap.md),
@@ -937,9 +988,24 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
                   suffixIcon: VoiceMicButton(voice: _voice, input: _text),
                 ),
               ),
-              const SizedBox(height: Gap.sm),
-              Text(t.clnCallNoteExamples, style: Theme.of(context).textTheme.bodySmall),
-              const SizedBox(height: Gap.md),
+              // design-1-batch-a: the rule ("a time makes a reminder ...")
+              // as three small tags anyone can read at a glance, instead of a
+              // long grey sentence under the counter.
+              const SizedBox(height: Gap.xs),
+              Text(t.clnOutTitle,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: DsTokens.of(context).muted)),
+              const SizedBox(height: Gap.xs),
+              Wrap(
+                key: const ValueKey('cmn_callnote_outcomes'),
+                spacing: Gap.sm,
+                runSpacing: Gap.sm,
+                children: [
+                  _outTag(context, Icons.alarm_rounded, t.clnOutReminder),
+                  _outTag(context, Icons.menu_book_rounded, t.clnOutDue),
+                  _outTag(context, Icons.sticky_note_2_rounded, t.clnOutNote),
+                ],
+              ),
+              const SizedBox(height: Gap.lg),
               ValueListenableBuilder<TextEditingValue>(
                 valueListenable: _text,
                 builder: (context, v, _) => FilledButton.icon(
@@ -984,6 +1050,22 @@ class _CallNoteSheetState extends State<CallNoteSheet> {
           ]),
         ),
       ),
+    );
+  }
+
+  Widget _outTag(BuildContext context, IconData icon, String text) {
+    final ds = DsTokens.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+      decoration: BoxDecoration(
+          color: ds.primarySoft, borderRadius: BorderRadius.circular(Radii.pill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 16, color: ds.primaryInk),
+        const SizedBox(width: Gap.xs),
+        Flexible(
+            child: Text(text,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: ds.primaryInk))),
+      ]),
     );
   }
 

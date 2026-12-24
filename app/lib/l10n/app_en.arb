@@ -22813,6 +22813,10 @@
   "acIntro": "Type or say a task. The agent plans it step by step using your Assisto data. It always asks you before it sends, pays, books or deletes anything.",
   "acGoalLabel": "What should the agent do?",
   "acGoalHint": "e.g. Where did I spend the most this month?",
+  "acExamplesTitle": "Try one of these",
+  "acExample1": "Where did I spend the most this month?",
+  "acExample2": "Remind me of every bill due next week",
+  "acExample3": "Make a list of what to buy for Eid",
   "acCheckCost": "See the cost",
   "acCheckingCost": "Working out the cost…",
   "acEstimateTitle": "Cost before it runs",
@@ -43787,6 +43791,10 @@
     "description": "callmoney"
   },
   "clnCallNoteExamples": "Say or type it your way — a time makes a reminder, money makes a khata due, anything else becomes a note.",
+  "clnOutTitle": "What it becomes",
+  "clnOutReminder": "A time → reminder",
+  "clnOutDue": "Money → khata due",
+  "clnOutNote": "Anything else → note",
   "@clnCallNoteExamples": {
     "description": "callmoney"
   },

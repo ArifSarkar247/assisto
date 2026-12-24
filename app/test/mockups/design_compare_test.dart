@@ -46,19 +46,15 @@ const cmps = <Cmp>[
   Cmp('32_agent_compose', 'ac_compose', 'এজেন্ট — কাজ লিখুন', 'Agent — new task'),
   Cmp('32_agent_approval', 'ac_run_approval', 'এজেন্ট — অনুমোদন চাই', 'Agent — needs approval'),
   Cmp('32_agent_done', 'ac_run_done', 'এজেন্ট — কাজ শেষ', 'Agent — task done'),
-  Cmp('32_agent_history', 'ac_history', 'এজেন্ট — আগের কাজ', 'Agent — history'),
   Cmp('32_agent_offline', 'ac_offline', 'এজেন্ট — নেট নেই', 'Agent — offline'),
+  Cmp('32_agent_brief', 'daily_brief', 'এজেন্ট — সকালের ব্রিফ', 'Agent — morning brief'),
   // 33 - row 17, personal secretary
-  Cmp('33_secretary_brief', 'daily_brief', 'সেক্রেটারি — সকালের ব্রিফ', 'Secretary — daily brief'),
   Cmp('33_secretary_today', 'psec_today', 'সেক্রেটারি — আজ', 'Secretary — today'),
   Cmp('33_secretary_empty', 'psec_today_empty', 'সেক্রেটারি — প্রথমবার', 'Secretary — first run'),
   Cmp('33_secretary_pickup', 'psec_pickup', 'সেক্রেটারি — মেসেজ থেকে কাজ', 'Secretary — task from a message'),
   // 34 - row 18, after-call notes and money from notifications
   Cmp('34_callnote_sheet', 'cmn_callnote', 'কলের পরে নোট', 'After-call note'),
   Cmp('34_money_review', 'cmn_review', 'টাকার হিসাব — যাচাই', 'Money — review'),
-  Cmp('34_money_review_empty', 'cmn_review_empty', 'টাকার হিসাব — খালি', 'Money — nothing yet'),
-  Cmp('34_callnote_settings', 'cmn_settings', 'কলের নোট ও টাকা — সেটিংস', 'Call notes and money — settings'),
-  Cmp('34_money_consent', 'cmn_consent_money', 'টাকার হিসাব — অনুমতি', 'Money — permission'),
   // 35 - row 20, voice and text actions
   Cmp('35_voice_home', 'voice_assistant', 'ভয়েস — শুরু', 'Voice — start'),
   Cmp('35_voice_listening', 'voice_listening', 'ভয়েস — শুনছে', 'Voice — listening'),

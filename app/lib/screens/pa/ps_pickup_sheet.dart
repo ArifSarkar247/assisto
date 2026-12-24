@@ -211,7 +211,9 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: insets),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
+        // design-1-batch-a: a little air above the title (it touched the
+        // top edge where the sheet has no handle).
+        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(t.psecPickupTitle,
               style: Theme.of(context)
@@ -236,9 +238,12 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
                 labelText: t.psecPasteHint),
           ),
           const SizedBox(height: Gap.sm),
-          Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-            DsButton.secondary(buttonKey: const ValueKey('ps-pickup-paste'), onPressed: _paste, icon: Icons.content_paste_rounded, label: t.psecPasteBtn),
-            DsButton(buttonKey: const ValueKey('ps-pickup-find'), onPressed: _find, icon: Icons.manage_search_rounded, label: t.psecFindBtn),
+          // design-1-batch-a: Paste and Find share the row: Find (the next
+          // step) takes two thirds, Paste one third.
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: DsButton.secondary(buttonKey: const ValueKey('ps-pickup-paste'), onPressed: _paste, icon: Icons.content_paste_rounded, label: t.psecPasteBtn, expand: true)),
+            const SizedBox(width: Gap.sm),
+            Expanded(flex: 2, child: DsButton(buttonKey: const ValueKey('ps-pickup-find'), onPressed: _find, icon: Icons.manage_search_rounded, label: t.psecFindBtn, expand: true)),
           ]),
           if (f != null) ...[
             const Divider(height: Gap.xl),

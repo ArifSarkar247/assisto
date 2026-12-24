@@ -170,8 +170,11 @@ class CallPipLayout extends StatelessWidget {
               if (self)
                 Positioned(
                   key: const Key('call-pip-self'),
+                  // design-1-batch-a: my camera sits in the TOP corner, so
+                  // Android's own mute / camera / end buttons (drawn along
+                  // the bottom of the window) never land on top of it.
                   right: Gap.xs,
-                  bottom: Gap.xs,
+                  top: Gap.xs,
                   width: iw,
                   height: ih,
                   child: Semantics(
@@ -191,7 +194,7 @@ class CallPipLayout extends StatelessWidget {
               if (c.isLive && !c.remoteMicOn)
                 const Positioned(
                   left: Gap.sm,
-                  bottom: Gap.sm,
+                  top: Gap.sm,
                   child: Icon(Icons.mic_off_rounded,
                       color: CallInk.text, size: 20),
                 ),

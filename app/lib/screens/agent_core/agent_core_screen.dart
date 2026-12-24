@@ -258,6 +258,9 @@ class _AgentCoreScreenState extends State<AgentCoreScreen> {
                         onTap: _openApprovals,
                       ),
                     ),
+                  // design-1-batch-a: air between the banner and the run
+                  // (the two "waiting" lines used to touch).
+                  if (_approvals > 0) const SizedBox(height: Gap.lg),
                   ..._body(context),
                 ],
               ),
@@ -319,7 +322,24 @@ class _AgentCoreScreenState extends State<AgentCoreScreen> {
               suffixIcon: VoiceMicButton(voice: _voice, input: _input),
             ),
           ),
-          const SizedBox(height: Gap.md),
+          // design-1-batch-a: three tap-to-fill examples, so a first-time
+          // user sees what the agent can do instead of an empty box.
+          const SizedBox(height: Gap.sm),
+          Text(t.acExamplesTitle, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: s.ds.muted)),
+          const SizedBox(height: Gap.xs),
+          Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+            for (final (i, ex) in [t.acExample1, t.acExample2, t.acExample3].indexed)
+              ActionChip(
+                key: ValueKey('ac_example_$i'),
+                avatar: Icon(Icons.auto_awesome_rounded, size: 18, color: s.ds.primaryInk),
+                label: Text(ex),
+                onPressed: () => setState(() {
+                  _input.text = ex;
+                  _input.selection = TextSelection.collapsed(offset: ex.length);
+                }),
+              ),
+          ]),
+          const SizedBox(height: Gap.lg),
           DsButton(buttonKey: const ValueKey('ac_check_cost'), onPressed: _input.text.trim().isEmpty ? null : _toConfirm, icon: Icons.toll_rounded, label: t.acCheckCost),
         ];
       case AcPhase.confirm:
@@ -345,24 +365,33 @@ class _AgentCoreScreenState extends State<AgentCoreScreen> {
           Container(
             key: const ValueKey('ac_offline_queued'),
             padding: const EdgeInsets.all(Gap.md),
+            // design-1-batch-a: "not started yet" is not a success, so the
+            // box is neutral (it was green, the colour of "done").
             decoration: BoxDecoration(
-                color: s.ds.successBg, borderRadius: BorderRadius.circular(Radii.md)),
+                color: s.ds.cardHighest,
+                borderRadius: BorderRadius.circular(Radii.md),
+                border: Border.all(color: s.ds.border)),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.cloud_off_rounded, color: s.ds.successInk),
+              Icon(Icons.cloud_off_rounded, color: s.ds.text),
               const SizedBox(width: Gap.sm),
               Expanded(
                   child: Text(t.acOfflineQueued,
-                      style: AType.bodyMedium.copyWith(color: s.ds.successInk, height: 1.4))),
+                      style: AType.bodyMedium.copyWith(color: s.ds.text, height: 1.4))),
             ]),
           ),
           const SizedBox(height: Gap.md),
-          Wrap(alignment: WrapAlignment.end, spacing: Gap.sm, runSpacing: Gap.sm, children: [
-            DsButton.secondary(onPressed: _newTask, label: t.acDiscard),
-            FilledButton(
-                key: const ValueKey('ac_send_now'),
-                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: _send,
-                child: Text(t.acSendNow)),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+                child: DsButton.secondary(
+                    onPressed: _newTask, label: t.acDiscard, expand: true)),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+                child: DsButton(
+                    buttonKey: const ValueKey('ac_send_now'),
+                    onPressed: _send,
+                    icon: Icons.send_rounded,
+                    label: t.acSendNow,
+                    expand: true)),
           ]),
         ];
       case AcPhase.run:
@@ -382,15 +411,14 @@ class _AgentCoreScreenState extends State<AgentCoreScreen> {
               onRetryGoal: _retryGoal,
             ),
           const SizedBox(height: Gap.lg),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: const ValueKey('ac_new_task'),
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: _newTask,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(t.acNewTask),
-            ),
+          // design-1-batch-a: "New task" is a real full-width button, not a
+          // small link lost under the run.
+          DsButton.secondary(
+            buttonKey: const ValueKey('ac_new_task'),
+            onPressed: _newTask,
+            icon: Icons.add_rounded,
+            label: t.acNewTask,
+            expand: true,
           ),
         ];
     }

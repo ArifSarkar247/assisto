@@ -212,6 +212,25 @@ class _IncomingCallScreenState extends State<IncomingCallScreen>
                 horizontal: Gap.xl, vertical: Gap.xxl),
             child: Column(
               children: [
+                // design-1-batch-a: the same "encrypted call" line the call
+                // screen shows, so the promise is visible before answering.
+                Row(
+                  key: const Key('incoming-encrypted'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.lock_outline_rounded,
+                        size: 14, color: CallInk.textHint),
+                    const SizedBox(width: Gap.xs),
+                    Flexible(
+                      child: Text(t.c2CallEncrypted,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          style: AType.bodySmall
+                              .copyWith(color: CallInk.textHint)),
+                    ),
+                  ],
+                ),
                 const Spacer(),
                 // x1-calls A3: the caller's real photo (cached)
                 CallAvatar(name: name, photoUrl: p.callerPhoto, radius: 64),
@@ -230,7 +249,7 @@ class _IncomingCallScreenState extends State<IncomingCallScreen>
                   textAlign: TextAlign.center,
                   style: AType.bodyLarge.copyWith(color: CallInk.textSoft),
                 ),
-                const Spacer(flex: 2),
+                const Spacer(flex: 3),
                 if (!_ended)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
