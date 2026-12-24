@@ -106,19 +106,23 @@ class _AlwaysOnProtectionScreenState extends State<AlwaysOnProtectionScreen>
       _loading = true;
       _failed = false;
     });
+    // rows-3-11 (speed): the phone's own answers (capabilities, engine
+    // running?) are read WHILE the server answers — they were asked one
+    // after the other, after the server. Read-only; same results.
+    final capsF = AntiTheftService.capabilities()
+        .then<Map<String, dynamic>>((c) => c, onError: (Object e) {
+      // best-effort: unknown capabilities -> the screen shows the safe
+      // defaults (camera option disabled with its reason).
+      reportNonFatal('antitheft.capabilities', e);
+      return const <String, dynamic>{};
+    });
+    final runningF = AntiTheftService.isRunning()..ignore();
     try {
       final st = await _api.engineState();
       // grab-guard: this is MY protected phone (own-device alert filter)
       unawaited(OwnDeviceGuard.rememberPhone(st['phone_id']));
-      Map<String, dynamic> caps = const {};
-      try {
-        caps = await AntiTheftService.capabilities();
-      } catch (e) {
-        // best-effort: unknown capabilities -> the screen shows the safe
-        // defaults (camera option disabled with its reason).
-        reportNonFatal('antitheft.capabilities', e);
-      }
-      var running = await AntiTheftService.isRunning();
+      final Map<String, dynamic> caps = await capsF;
+      var running = await runningF;
       // After a restart (or if the OS stopped it) the native engine still has
       // its scoped token: resume it now that the owner is looking at this
       // screen in the foreground. Never at app launch, only here.

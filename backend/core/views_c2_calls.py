@@ -294,6 +294,24 @@ def missed_streak(rec):
         return 1
 
 
+def missed_texts(name, n, video, preview=True):
+    """(title_bn, title_en, body_bn, body_en) of a missed-call notification.
+    rows-3-11: preview=False (the callee's "show preview" off) names nobody."""
+    if not preview:
+        if n > 1:
+            return ("%dটি মিসড কল" % n, "%d missed calls" % n,
+                    "দেখতে Assisto খুলুন", "Open Assisto to see")
+        return ("মিসড কল", "Missed call",
+                "ভিডিও কল" if video else "ভয়েস কল",
+                "Video call" if video else "Voice call")
+    if n > 1:
+        return ("%s (%d)" % (name, n), "%s (%d)" % (name, n),
+                "%dটি মিসড কল" % n, "%d missed calls" % n)
+    return ("%s-এর মিসড কল" % name, "Missed call from %s" % name,
+            "ভিডিও কল" if video else "ভয়েস কল",
+            "Video call" if video else "Voice call")
+
+
 def hook_missed_call(rec, reason):
     """'Missed call from X' on the callee's phones (data-only; the app draws a
     quiet notification). Never raises."""
@@ -301,25 +319,30 @@ def hook_missed_call(rec, reason):
         if rec.callee_id == rec.caller_id:
             return False
         caller = rec.caller
-        name = PUSH.display_name(caller)
         edge = PUSH._reverse_edge(rec.callee, caller)
+        # rows-3-11 (privacy): no "missed call from X" from someone the
+        # callee blocked / removed, or with call notifications off.
+        if PUSH.edge_refuses(edge, declined=rec.room_id is None):
+            return False
+        prefs = PUSH._m1_notif(rec.callee)
+        if not prefs.get("calls", True):
+            return False
+        preview = prefs.get("show_preview", True)
+        name = PUSH.display_name(caller)
         video = rec.kind == "video"
         # x1-calls A1-g: ONE notification per caller, WhatsApp-style
         # "T Shanto BD (6)" — the app replaces it by caller_id (group_key).
         n = missed_streak(rec)
         photo, ver = photo_of(caller)
-        if n > 1:
-            title_bn, title_en = "%s (%d)" % (name, n), "%s (%d)" % (name, n)
-            body_bn, body_en = "%dটি মিসড কল" % n, "%d missed calls" % n
-        else:
-            title_bn, title_en = ("%s-এর মিসড কল" % name,
-                                  "Missed call from %s" % name)
-            body_bn = "ভিডিও কল" if video else "ভয়েস কল"
-            body_en = "Video call" if video else "Voice call"
+        title_bn, title_en, body_bn, body_en = missed_texts(name, n, video,
+                                                           preview)
+        if not preview:   # rows-3-11: the lock screen names nobody
+            name, photo, ver = "", "", ""
         return PUSH.safe_push(
             rec.callee, "missed_call", title_bn, title_en, body_bn, body_en,
             data={"call_id": rec.id, "caller_id": caller.id,
                   "caller_name": name, "video": video, "reason": reason,
+                  "preview": "1" if preview else "0",
                   "missed_count": n, "group_key": "caller-%s" % caller.id,
                   "caller_photo": photo, "caller_photo_v": ver,
                   "chat_id": edge.id if edge is not None else "",
@@ -404,6 +427,45 @@ def sweep_user(user, now=None):
     for r in CallRecord.objects.filter(
             Q(caller=user) | Q(callee=user), state__in=CS.LIVE_STATES):
         sweep(r, now)
+
+
+# rows-3-11 (privacy): call metadata minimisation. The call history row
+# itself (who / when / how long) stays for the people in the call; what only
+# helped deliver the ring — the callee phone's brand / model / Android / app
+# version and Google's message id — is blanked after META_KEEP_DAYS (the ring
+# delivery trend keeps its own per-day counts, CallDeliveryDaily), and the
+# post-call quality ratings (network kind, round-trip, loss) are deleted
+# after QUALITY_KEEP_DAYS (Owner Admin reads the last 7 days).
+META_KEEP_DAYS = 45
+QUALITY_KEEP_DAYS = 90
+RETENTION_EVERY_S = 3600
+
+
+def privacy_retention(now=None, force=False):
+    """Run the call-metadata retention (cron calls_sweep, at most once an
+    hour unless force). Returns {"sessions": n, "quality": n}. Never raises."""
+    out = {"sessions": 0, "quality": 0}
+    try:
+        from django.core.cache import cache
+        if not force and not cache.add("calls:privacy_retention", 1,
+                                       RETENTION_EVERY_S):
+            return out
+        now = now or timezone.now()
+        from .models import CallQualityReport
+        old = now - timedelta(days=META_KEEP_DAYS)
+        out["sessions"] = (CallSession.objects
+                           .filter(call__started_at__lt=old)
+                           .exclude(callee_brand="", callee_model="",
+                                    callee_app="", callee_sdk=0,
+                                    fcm_msg_id="")
+                           .update(callee_brand="", callee_model="",
+                                   callee_app="", callee_sdk=0,
+                                   fcm_msg_id=""))
+        out["quality"], _ = CallQualityReport.objects.filter(
+            created_at__lt=now - timedelta(days=QUALITY_KEEP_DAYS)).delete()
+    except Exception:
+        log.exception("calls: privacy_retention failed")
+    return out
 
 
 def prune_events(now=None):

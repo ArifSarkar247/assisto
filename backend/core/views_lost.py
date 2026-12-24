@@ -36,6 +36,14 @@ from .views_security import _primary_phone, _notify_owner_and_circle
 # missed check-ins + a floor + a grace window; longer when the engine reports
 # the phone is battery-optimised). at-heartbeat (owner 24 Oct).
 TRAIL_LIMIT = 50           # recent heartbeats returned in the lost-phone view
+MAX_EVENTS_PER_BATCH = 50  # rows-3-11: one store-and-forward batch
+# rows-3-11 (Bangla): the evidence pack's status / event names in Bangla
+PDF_STATUS_BN = {"owned": "নিজের ফোন", "reported_stolen": "চুরি বলে জানানো",
+                 "transfer_pending": "হস্তান্তর চলছে", "transferred": "হস্তান্তর হয়েছে"}
+PDF_KIND_BN = {"intruder_photo": "অনুপ্রবেশকারীর ছবি", "sim_change": "সিম বদলেছে",
+               "failed_unlock": "ভুল আনলক চেষ্টা", "low_battery_loc": "চার্জ কম (অবস্থানসহ)",
+               "airplane_guard": "এয়ারপ্লেন মোড চালু"}
+MAX_PHOTO_BYTES = 5 * 1024 * 1024   # rows-3-11: one evidence photo
 
 
 def _f(v):
@@ -108,18 +116,33 @@ def _lost_phone_payload(request, phone, viewer_is_owner):
     trail = [{"lat": h.lat, "lng": h.lng, "at": h.at.isoformat()}
              for h in phone.heartbeats.all()[:TRAIL_LIMIT]
              if h.lat is not None and h.lng is not None]
-    events = [{"kind": e.kind, "data": e.data,
+    # rows-3-11 (privacy): intruder photos, IMEIs and SIM / number details
+    # are the OWNER's. A circle member helping while the phone is lost sees
+    # where it is and what happened — never the thief's face, the IMEIs or a
+    # number. The owner's photos load through the auth-checked
+    # security/event/<id>/photo (the app's path); no bearer media link that
+    # anyone holding it could open is put in this answer any more.
+    from .logic.antitheft import helper_safe_data
+    events = []
+    for e in phone.captured_events.all()[:TRAIL_LIMIT]:
+        if not viewer_is_owner and (e.photo or e.kind == "intruder_photo"):
+            continue
+        row = {"kind": e.kind,
+               "data": e.data if viewer_is_owner else helper_safe_data(e.data),
                "at": (e.at or e.created_at).isoformat(),
-               "photo_url": _photo_url(request, e)}
-              for e in phone.captured_events.all()[:TRAIL_LIMIT]]
+               "photo_url": None}
+        if viewer_is_owner:
+            row["id"] = e.id
+            row["has_photo"] = bool(e.photo)
+        events.append(row)
     sim = None
     sc = phone.captured_events.filter(kind="sim_change").order_by("-created_at").first()
     if sc:
-        sim = dict(sc.data or {})
+        sim = dict(sc.data or {}) if viewer_is_owner else helper_safe_data(sc.data)
         sim["at"] = (sc.at or sc.created_at).isoformat()
     return {
-        "imei1": phone.imei1,
-        "imei2": phone.imei2,
+        "imei1": phone.imei1 if viewer_is_owner else None,
+        "imei2": phone.imei2 if viewer_is_owner else None,
         "model": phone.model_name,
         "armed": phone.armed,
         "lost_mode": phone.lost_mode,
@@ -215,6 +238,18 @@ class CapturedEventsView(APIView):
 
         uploaded = request.FILES.get("file") or request.FILES.get("photo")
         if uploaded is not None:
+            # rows-3-11: an evidence photo is a small camera JPEG/PNG — never
+            # an unbounded file of any kind on the server's disk
+            if getattr(uploaded, "size", 0) > MAX_PHOTO_BYTES:
+                return Response({"ok": False, "reason": "photo_too_large",
+                                 "max_bytes": MAX_PHOTO_BYTES},
+                                status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+            head = uploaded.read(8)
+            uploaded.seek(0)
+            if not (head.startswith(b"\xff\xd8\xff")
+                    or head.startswith(b"\x89PNG\r\n\x1a\n")):
+                return Response({"ok": False, "reason": "not_a_photo"},
+                                status=status.HTTP_400_BAD_REQUEST)
             # multipart single-event variant (intruder photo, usually)
             kind = str(request.data.get("kind", "intruder_photo"))
             if kind not in self.VALID:
@@ -237,7 +272,7 @@ class CapturedEventsView(APIView):
             if not isinstance(events, list):
                 return Response({"ok": False, "reason": "events_not_list"},
                                 status=status.HTTP_400_BAD_REQUEST)
-            for e in events:
+            for e in events[:MAX_EVENTS_PER_BATCH]:   # rows-3-11: bounded
                 kind = str((e or {}).get("kind", ""))
                 if kind not in self.VALID:
                     continue
@@ -303,6 +338,7 @@ class LostModeView(APIView):
                 status=status.HTTP_409_CONFLICT)
 
         now = timezone.now()
+        was_on = bool(phone.lost_mode)
         phone.lost_mode = True
         if request.data.get("message") is not None:
             phone.lost_message = str(request.data.get("message"))[:2000]
@@ -314,6 +350,12 @@ class LostModeView(APIView):
             phone.lost_since = now
         phone.save()
 
+        if was_on:
+            # rows-3-11 (privacy / no spam): lost mode was already on — a
+            # second "on" (message edit, a retry) never tells the whole
+            # circle again; the first alert stands.
+            return Response({"ok": True, "lost_mode": True,
+                             "lost_since": phone.lost_since.isoformat()})
         when = now.strftime("%Y-%m-%d %H:%M")
         _notify_owner_and_circle(
             request.user,
@@ -578,7 +620,13 @@ class EvidencePdfView(APIView):
             ("row", pick(lang, "জিডি নম্বর", "GD number"),
              phone.gd_number or pick(lang, "(করা হয়নি)", "(not filed)")),
             ("row", pick(lang, "অবস্থা", "Status"),
-             f"{phone.status} · armed {phone.armed} · lost mode {phone.lost_mode}"),
+             # rows-3-11 (Bangla): the Bangla pack says it in Bangla (it
+             # printed "owned · armed True · lost mode False")
+             pick(lang, "%s · সুরক্ষা %s · হারানো মোড %s" % (
+                 PDF_STATUS_BN.get(phone.status, phone.status),
+                 "চালু" if phone.armed else "বন্ধ",
+                 "চালু" if phone.lost_mode else "বন্ধ"),
+                 f"{phone.status} · armed {phone.armed} · lost mode {phone.lost_mode}")),
             ("row", pick(lang, "শেষ দেখা (আনুমানিক)", "Approx. last seen"),
              f"{when or unk} · {place or unk}"),
         ]
@@ -591,12 +639,13 @@ class EvidencePdfView(APIView):
                                      f"(battery {h.battery if h.battery is not None else '?'}%, "
                                      f"{h.network or '?'})"))
         if not trail_items:
-            trail_items.append(pick(lang, "(কোনো লোকেশন রেকর্ড নেই)",
+            trail_items.append(pick(lang, "(কোনো অবস্থান রেকর্ড নেই)",
                                     "(no location heartbeats recorded)"))
         ev_items = []
         for e in list(phone.captured_events.all()[:TRAIL_LIMIT]):
             t = (e.at or e.created_at).strftime("%Y-%m-%d %H:%M")
-            ev_items.append(("b", f"{t}  {e.kind}  {e.data or {}}"))
+            kind = pick(lang, PDF_KIND_BN.get(e.kind, e.kind), e.kind)
+            ev_items.append(("b", f"{t}  {kind}  {e.data or {}}"))
         if not ev_items:
             ev_items.append(pick(lang, "(কোনো ঘটনা ধরা পড়েনি)", "(no captured events)"))
         sig_items = [("b", f"{s.get('at', '?')}  {s.get('kind', '?')}")
@@ -608,7 +657,7 @@ class EvidencePdfView(APIView):
                     "Values marked (unknown) were never captured — not withheld.")
         sections = [
             (pick(lang, "ফোনের তথ্য", "Phone"), facts),
-            (pick(lang, "লোকেশন ট্রেইল (সাম্প্রতিক)", "Location trail (recent heartbeats)"), trail_items),
+            (pick(lang, "সাম্প্রতিক অবস্থানের পথ", "Location trail (recent heartbeats)"), trail_items),
             (pick(lang, "ধরা পড়া ঘটনা", "Captured events"), ev_items),
             (pick(lang, "চুরির সংকেত", "Theft signals"), sig_items),
         ]

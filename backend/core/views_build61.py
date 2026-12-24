@@ -711,6 +711,14 @@ class RtcTurnView(APIView):
     * Healthy -> short-lived ICE servers the client plugs into WebRTC.
     """
     def get(self, request):
+        # rows-3-11 (privacy): the ICE answer carries a live TURN credential
+        # — no proxy, HTTP cache or the phone's HTTP stack may keep a copy.
+        resp = self._get(request)
+        resp["Cache-Control"] = "no-store, private, max-age=0"
+        resp["Pragma"] = "no-cache"
+        return resp
+
+    def _get(self, request):
         import os
         from .logic import rtc as RTC
         secret = getattr(settings, "TURN_STATIC_SECRET", "")
@@ -983,7 +991,11 @@ class CirclePlaceCallView(APIView):
                 callee = PUSH.member_peer_user(m)
             except Exception:
                 rev = callee = None
-            if (rev is not None and rev.blocked) or (
+            # rows-3-11 (privacy): a callee who blocked me with the edge
+            # STATE (not only the flag) or declined / removed me can't be
+            # rung either — same neutral reason.
+            if (rev is not None and (rev.blocked or rev.state in (
+                    "blocked", "declined"))) or (
                     callee is not None and callee.pk != request.user.pk
                     and not call_prefs(callee)["incoming_calls"]):
                 return Response({"allowed": False, "kind": kind,
