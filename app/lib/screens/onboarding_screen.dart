@@ -300,7 +300,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  /// "Step 1 of 8" — Bangla digits in Bangla (it showed "ধাপ 1 / 8").
+  /// "Step 1 of 8" — Bangla digits in Bangla (it showed ASCII digits).
   String _stepLabel(AppLocalizations t) =>
       notifLocalizeDigits(context, t.onbProgressStep(_page + 1, _steps));
 
