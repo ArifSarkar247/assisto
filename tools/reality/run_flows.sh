@@ -377,6 +377,19 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
       echo "low_power=$(timeout 10 adb shell settings get global low_power 2>/dev/null | tr -d '\r')" ;;
     assist)
       timeout 20 adb shell am start -a android.intent.action.ASSIST -n "$PKG/com.assisto.assisto.voice.AssistEntryActivity" 2>&1 | tail -2 ;;
+    # mock-02 (wk3): the synthetic wake-word clips made by e2e.yml with
+    # tools/wakeword/proof/make_clips.py (eSpeak voices, no real person):
+    # the English "Hey/Hi/Okay Assisto" positives + two near-miss phrases
+    # ("Hey assistant, ...", Bangla "he Asif, ...").
+    wake_clips)
+      D="${WAKE_CLIPS_DIR:-$RUNNER_TEMP/wakeclips}"
+      timeout 20 adb shell "mkdir -p $DEV/wakeclips" >/dev/null 2>&1 || true
+      n=0
+      for c in "$D"/pos_*_en-*.raw "$D"/neg_00_*.raw "$D"/neg_12_*.raw; do
+        [ -f "$c" ] || continue
+        timeout 30 adb push "$c" "$DEV/wakeclips/" >/dev/null 2>&1 && n=$((n + 1))
+      done
+      echo "pushed=$n" ;;
     # rows 18 + 59 (ci/rows-18-59): money from notifications, the after-call
     # note and the child's emergency audio with the REAL listener / shade /
     # modem (tools/reality/notif_host.py; sample SMS texts, no real data).

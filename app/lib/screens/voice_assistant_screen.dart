@@ -13,6 +13,7 @@ import '../voice/va_confirm_sheet.dart';
 import '../voice/va_launch.dart';
 import '../voice/va_native.dart';
 import '../voice/va_wake.dart';
+import '../voice/wake_history.dart';
 import '../voice/voice_intents.dart';
 import '../widgets/chat_cards.dart';
 import '../widgets/chatnav.dart';
@@ -145,6 +146,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
   @override
   void dispose() {
     VoiceAssistantScreen.isOpen = false;
+    WakeSession.end(); // mock-02: no command after the wake-up -> "heard nothing"
     VaLaunch.relisten.removeListener(_onRelisten);
     _voice?.removeListener(_onVoice);
     _voice?.dispose();
@@ -272,6 +274,8 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen>
         locked: _locked,
         onUnlocked: _onUnlocked,
         replyLang: _replyLang).run(intent);
+    // mock-02: the wake history keeps this first command (on the phone)
+    unawaited(WakeSession.said(said, intent.action, out.ok));
     if (!mounted) return;
     setState(() {
       _turns[_turns.length - 1] = VaTurn(said, out);

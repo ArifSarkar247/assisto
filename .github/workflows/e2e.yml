@@ -125,6 +125,13 @@ jobs:
           python tools/photo_model/convert_realesrgan.py --out backend/core/photo_models
           python tools/photo_model/install_d1_models.py --dir backend/core/photo_models
           ls -la backend/core/photo_models
+      - name: Wake-word test clips (wakeads only; synthetic eSpeak voices, no real person)
+        if: contains(env.E2E_GROUP, 'wakeads')
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null
+          python -m pip install -q numpy scipy
+          python tools/wakeword/proof/make_clips.py "$RUNNER_TEMP/wakeclips"
+          ls "$RUNNER_TEMP/wakeclips" | head -60
       - name: Throw-away backend with CI fakes (migrate, seed_e2e self-check, serve :8700)
         run: bash tools/e2e/backend_up.sh
 
