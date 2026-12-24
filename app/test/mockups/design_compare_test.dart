@@ -1,4 +1,4 @@
-// design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+// design-14-37 / design-1-batch-e (owner rule: a visible UI change needs a mockup + the owner's
 // "yes" before it reaches main). Builds the BEFORE | AFTER owner mockups from
 // two real gallery runs of test/screenshots_test.dart: one on main ("before")
 // and one on the design branch ("after"). Both halves are real screenshots of
@@ -36,28 +36,22 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — লোড হয়নি', 'Food calories — load failed'),
+  // 51 — row 50, linked devices + encrypted backup
+  Cmp('51_linked_devices', 'cx_linked_devices', 'লিংকড ডিভাইস — তালিকা', 'Linked devices — list'),
+  Cmp('51_linked_devices_empty', 'cx_linked_devices_empty', 'লিংকড ডিভাইস — কোনো ফোন নেই', 'Linked devices — none yet'),
+  Cmp('51_backup', 'enc_backup', 'এনক্রিপ্টেড ব্যাকআপ', 'Encrypted backup'),
+  // 52 — row 51, Owner Admin (the owner's screens in the app)
+  Cmp('52_owner_analytics', 'owner_analytics', 'মালিক — অ্যানালিটিক্স', 'Owner — analytics'),
+  Cmp('52_owner_users', 'admin_users', 'মালিক — ব্যবহারকারী', 'Owner — users'),
+  // 53 — row 54, ads + consent
+  Cmp('53_ads_gate', 'ad_gate_train', 'বিজ্ঞাপন — দেখে চালু করুন', 'Ads — watch to unlock'),
+  Cmp('53_ads_banner', 'ad_banner_dictionary', 'বিজ্ঞাপন — নিচের ব্যানার', 'Ads — bottom banner'),
+  Cmp('53_ads_privacy', 'admobump_ads_privacy_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার)', 'Ads — privacy (required)'),
+  Cmp('53_ads_privacy_bd', 'admobump_ads_privacy_not_required', 'বিজ্ঞাপন — গোপনীয়তা (দরকার নেই)', 'Ads — privacy (not needed)'),
+  // 54 — row 59, kids watch + emergency audio
+  Cmp('54_kids_watch', 'kids_watch', 'বাচ্চাদের ঘড়ি', 'Kids watch'),
+  Cmp('54_kids_watch_sos', 'kids_watch_sos', 'বাচ্চাদের ঘড়ি — SOS এসেছে', 'Kids watch — SOS'),
+  Cmp('54_kid_audio', 'kid_audio', 'জরুরি অডিও', 'Emergency audio'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

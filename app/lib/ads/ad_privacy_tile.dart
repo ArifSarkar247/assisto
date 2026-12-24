@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../ds/ds.dart' show DsAvatar, DsTokens;
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import 'ads_service.dart';
@@ -54,6 +55,9 @@ class _AdPrivacyTileState extends State<AdPrivacyTile> {
       valueListenable: AdConsent.instance.privacyStatus,
       builder: (context, status, _) {
         final t = AppLocalizations.of(context);
+        // design-1-batch-e: the icon in a soft disc; "not needed here" gets
+        // a green shield instead of a grey icon
+        final ds = DsTokens.of(context);
         final c = AdConsent.instance;
         // no AdMob consent flow in this APK, or a paid plan (zero ads)
         if (!c.active || !c.bridge.linked || AdsService.instance.config.paid) {
@@ -64,7 +68,7 @@ class _AdPrivacyTileState extends State<AdPrivacyTile> {
             return ListTile(
               key: const Key('settings-ad-privacy'),
               minTileHeight: 56,
-              leading: const Icon(Icons.privacy_tip_rounded),
+              leading: DsAvatar(size: 40, child: Icon(Icons.privacy_tip_rounded, size: 22, color: ds.primaryInk)),
               title: Text(t.adsPrivacyTitle),
               subtitle: Text(t.adsPrivacySub),
               trailing: _busy
@@ -81,7 +85,7 @@ class _AdPrivacyTileState extends State<AdPrivacyTile> {
               child: ListTile(
                 key: const Key('settings-ad-privacy-info'),
                 minTileHeight: 56,
-                leading: const Icon(Icons.privacy_tip_outlined),
+                leading: DsAvatar(size: 40, child: Icon(Icons.verified_user_outlined, size: 22, color: ds.successInk)),
                 title: Text(t.adsPrivacyTitle),
                 subtitle: Text(t.adsPrivacyNotRequired),
               ),

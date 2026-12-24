@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../ds/ds.dart' show DsAvatar;
 import '../widgets/local_digits.dart' show toLocalDigits;
 import '../widgets/app_sheet.dart';
 import 'ad_control.dart';
@@ -163,6 +164,8 @@ class _GateSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final tk = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
     final note = switch (grant) {
       AdGateGrant.once => t.adGateOnceNote,
       AdGateGrant.window => t.adGateWindowNote(toLocalDigits('$minutes',
@@ -178,11 +181,38 @@ class _GateSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(t.adGateTitle, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: Gap.sm),
-            Text(t.adGateBody(what)),
-            const SizedBox(height: Gap.xs),
-            Text(note, style: Theme.of(context).textTheme.bodySmall),
+            // design-1-batch-e: a play badge beside the title, and what the
+            // user gets (how long it stays free) as a green line of its own —
+            // it was small grey print under the body.
+            Row(children: [
+              DsAvatar(
+                  size: 44,
+                  child: Icon(Icons.play_arrow_rounded, size: 26, color: tk.primaryInk)),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Text(t.adGateTitle,
+                    style: tx.titleLarge?.copyWith(color: tk.text, fontWeight: FontWeight.w700)),
+              ),
+            ]),
+            const SizedBox(height: Gap.md),
+            Text(t.adGateBody(what), style: tx.bodyLarge?.copyWith(color: tk.text)),
+            const SizedBox(height: Gap.md),
+            Container(
+              padding: const EdgeInsets.all(Gap.md),
+              decoration: BoxDecoration(
+                color: tk.successBg,
+                borderRadius: BorderRadius.circular(DsRadius.card),
+              ),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(grant == AdGateGrant.perUse ? Icons.info_outline_rounded : Icons.lock_open_rounded,
+                    size: 20, color: tk.successInk),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(note,
+                      style: tx.bodyMedium?.copyWith(color: tk.successInk, fontWeight: FontWeight.w600)),
+                ),
+              ]),
+            ),
             const SizedBox(height: Gap.lg),
             FilledButton.icon(
               key: const ValueKey('ad-gate-watch'),

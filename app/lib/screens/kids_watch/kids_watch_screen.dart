@@ -370,7 +370,8 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, 96)),
         children: [
           for (final w in _worn) ChipWornCard(worn: w),
-          _HonestCard(),
+          // design-1-batch-e: the child's card comes first; the honest card
+          // (always visible) moves under the cards instead of above them
           for (final w in _watches) _watchCard(t, w),
           for (final c in _chips)
             ChipCard(
@@ -384,10 +385,13 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
           if (phonePlans.isNotEmpty) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(Gap.xs, Gap.md, Gap.xs, Gap.xs),
-              child: Text(t.kwPhonePlansHeading, style: AType.titleSmall),
+              child: Text(t.kwPhonePlansHeading,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             ),
             for (final p in phonePlans) _planCard(t, p),
           ],
+          const SizedBox(height: Gap.sm),
+          _HonestCard(),
         ],
       ),
     );
@@ -400,12 +404,13 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
       );
 
   Widget _watchCard(AppLocalizations t, Map<String, dynamic> w) {
-    final scheme = Theme.of(context).colorScheme;
     final mine = w['mine'] == true;
     final paired = w['state'] == 'paired';
     final full = w['mode'] == 'full';
     final live = w['live'] is Map ? (w['live'] as Map).cast<String, dynamic>() : null;
     final battery = w['battery'];
+    final tk = DsTokens.of(context);
+    final lowBattery = battery is num && battery <= 20;
     final planId = w['school_plan_id'];
     final plan = planId == null
         ? null
@@ -416,25 +421,36 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
         padding: const EdgeInsets.all(Gap.md),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.watch_rounded, color: scheme.primary),
-            const SizedBox(width: Gap.sm),
-            Expanded(child: Text('${w['child_name']}', style: AType.titleMedium)),
-            if (battery != null)
-              Text(t.kwBattery(_d('$battery')), style: AType.bodyMedium),
+            DsAvatar(size: 40, child: Icon(Icons.watch_rounded, size: 22, color: tk.primaryInk)),
+            const SizedBox(width: Gap.md),
+            Expanded(
+                child: Text('${w['child_name']}',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: tk.text, fontWeight: FontWeight.w700))),
+            if (battery != null) ...[
+              Icon(lowBattery ? Icons.battery_alert_rounded : Icons.battery_std_rounded,
+                  size: 18, color: lowBattery ? tk.dangerInk : tk.muted),
+              const SizedBox(width: Gap.xxs),
+              Text(t.kwBattery(_d('$battery')),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: lowBattery ? tk.dangerInk : tk.text,
+                      fontWeight: lowBattery ? FontWeight.w700 : null)),
+            ],
           ]),
           const SizedBox(height: Gap.xs),
           Wrap(spacing: Gap.xs, runSpacing: Gap.xs, children: [
             if (!paired)
               _chip(w['state'] == 'pending' ? t.kwWaitingWatch : t.kwPairExpired,
-                  DsTokens.of(context).successBg, DsTokens.of(context).successInk),
+                  w['state'] == 'pending' ? tk.cardHighest : tk.dangerBg,
+                  w['state'] == 'pending' ? tk.text : tk.dangerInk),
             if (paired)
               _chip(w['online'] == true ? t.kwOnline : t.kwOffline,
                   w['online'] == true ? DsTokens.of(context).primarySoft : DsTokens.of(context).cardHighest,
                   w['online'] == true ? DsTokens.of(context).primaryInk : DsTokens.of(context).muted),
             if (paired)
               _chip(full ? t.kwModeFull : t.kwModeSafety,
-                  full ? DsTokens.of(context).primarySoft : DsTokens.of(context).dangerBg,
-                  full ? DsTokens.of(context).primaryInk : DsTokens.of(context).dangerInk),
+                  full ? tk.primarySoft : tk.cardHighest,
+                  full ? tk.primaryInk : tk.text),
           ]),
           if (w['sos_at'] != null) ...[
             const SizedBox(height: Gap.sm),
@@ -460,56 +476,109 @@ class _KidsWatchScreenState extends State<KidsWatchScreen>
                 style: AType.bodyMedium.copyWith(color: DsTokens.of(context).muted)),
           if (plan != null && plan.isNotEmpty) _todayLine(t, plan),
           if (mine) _sosLine(t, w),
-          const SizedBox(height: Gap.sm),
-          Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+          const SizedBox(height: Gap.md),
+          // design-1-batch-e: the everyday actions as equal tiles (they were
+          // up to nine mixed buttons wrapping in any order)
+          _quickRow([
             if ('${w['sim_phone'] ?? ''}'.isNotEmpty)
-              FilledButton.tonalIcon(
-                  key: ValueKey('kwg-call-${w['id']}'),
-                  onPressed: () => _callWatch(w),
-                  icon: const Icon(Icons.call_rounded),
-                  label: Text(t.kwgCallWatch)),
+              _quick(ValueKey('kwg-call-${w['id']}'), Icons.call_rounded, t.kwgCallWatch,
+                  () => _callWatch(w)),
             if (paired) ...[
-              FilledButton.tonalIcon(
-                  onPressed: () => _command(w, 'locate_now'),
-                  icon: const Icon(Icons.my_location_rounded),
-                  label: Text(t.kwLocateNow)),
-              FilledButton.tonalIcon(
-                  onPressed: () => _command(w, 'find_watch'),
-                  icon: const Icon(Icons.notifications_active_rounded),
-                  label: Text(t.kwRingWatch)),
-              FilledButton.tonalIcon(
-                  onPressed: () => _voice(w),
-                  icon: const Icon(Icons.record_voice_over_rounded),
-                  label: Text(t.kwVoiceMessages)),
+              _quick(null, Icons.my_location_rounded, t.kwLocateNow,
+                  () => _command(w, 'locate_now')),
+              _quick(null, Icons.notifications_active_rounded, t.kwRingWatch,
+                  () => _command(w, 'find_watch')),
+              _quick(null, Icons.record_voice_over_rounded, t.kwVoiceMessages, () => _voice(w)),
             ],
-            if (mine)
+          ]),
+          if (mine) ...[
+            const SizedBox(height: Gap.sm),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
+                    onPressed: () => _plan(plan != null && plan.isNotEmpty ? plan : null, watch: w),
+                    icon: const Icon(Icons.school_rounded),
+                    label: Text(plan != null && plan.isNotEmpty ? t.kwEditSchoolMode : t.kwSetSchoolMode,
+                        textAlign: TextAlign.center)),
+              ),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: OutlinedButton.icon(
+                    key: ValueKey('kwg-settings-${w['id']}'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
+                    onPressed: () => _settings(w),
+                    icon: const Icon(Icons.tune_rounded),
+                    label: Text(t.kwgSettings, textAlign: TextAlign.center)),
+              ),
+            ]),
+            if (!paired) ...[
+              const SizedBox(height: Gap.sm),
               OutlinedButton.icon(
-                  onPressed: () => _plan(plan != null && plan.isNotEmpty ? plan : null, watch: w),
-                  icon: const Icon(Icons.school_rounded),
-                  label: Text(plan != null && plan.isNotEmpty ? t.kwEditSchoolMode : t.kwSetSchoolMode)),
-            if (mine)
-              OutlinedButton.icon(
-                  key: ValueKey('kwg-settings-${w['id']}'),
-                  onPressed: () => _settings(w),
-                  icon: const Icon(Icons.tune_rounded),
-                  label: Text(t.kwgSettings)),
-            if (mine && !paired)
-              OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(kMinTap)),
                   onPressed: () => _repair(w),
                   icon: const Icon(Icons.sms_rounded),
                   label: Text(t.kwSmsSetup)),
-            if (mine && paired)
-              TextButton.icon(
-                  onPressed: () => _sms(w),
-                  icon: const Icon(Icons.sms_rounded),
-                  label: Text(t.kwSmsSetup)),
-            if (mine)
+            ],
+            const SizedBox(height: Gap.xs),
+            Row(children: [
+              if (paired)
+                TextButton.icon(
+                    onPressed: () => _sms(w),
+                    icon: const Icon(Icons.sms_rounded),
+                    label: Text(t.kwSmsSetup)),
+              const Spacer(),
               TextButton.icon(
                   onPressed: () => _remove(w),
-                  icon: Icon(Icons.delete_outline_rounded, color: DsTokens.of(context).dangerInk),
-                  label: Text(t.kwRemove, style: AType.bodyMedium.copyWith(color: DsTokens.of(context).dangerInk))),
-          ]),
+                  icon: Icon(Icons.delete_outline_rounded, color: tk.dangerInk),
+                  label: Text(t.kwRemove,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(color: tk.dangerInk))),
+            ]),
+          ],
         ]),
+      ),
+    );
+  }
+
+  /// Equal-width action tiles, two per row (four in one row on wide screens).
+  Widget _quickRow(List<Widget> tiles) {
+    if (tiles.isEmpty) return const SizedBox.shrink();
+    final rows = <Widget>[];
+    for (var i = 0; i < tiles.length; i += 2) {
+      if (i > 0) rows.add(const SizedBox(height: Gap.sm));
+      rows.add(IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(child: tiles[i]),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: i + 1 < tiles.length ? tiles[i + 1] : const SizedBox()),
+        ]),
+      ));
+    }
+    return Column(children: rows);
+  }
+
+  Widget _quick(Key? key, IconData icon, String label, VoidCallback onTap) {
+    final tk = DsTokens.of(context);
+    return Material(
+      color: tk.primarySoft,
+      borderRadius: BorderRadius.circular(DsRadius.card),
+      child: InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(DsRadius.card),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.sm),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(icon, color: tk.primaryInk),
+              const SizedBox(height: Gap.xs),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: tk.primaryInk)),
+            ]),
+          ),
+        ),
       ),
     );
   }
