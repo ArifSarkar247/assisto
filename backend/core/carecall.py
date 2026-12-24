@@ -345,7 +345,7 @@ def _status_push(ring, what):
     _tz = rtz(cc.receiver)
     tbn_t, ten_t = time_label(at, "bn", _tz), time_label(at, "en", _tz)
     if what == "missed":
-        tbn = "কেয়ার কল %s — %s দুবার ধরেননি" % (tbn_t, r_name)
+        tbn = "কেয়ার কল %s — %s দুবার কল ধরেননি" % (tbn_t, r_name)
         ten = "Care Call %s — %s did not answer twice" % (ten_t, r_name)
         bbn, ben = "এখনই কল করুন। “%s”" % cc.text, "Call them now. “%s”" % cc.text
     elif what == "late":
@@ -600,9 +600,19 @@ def ack(receiver, cc_id, slot, action, now=None):
     sd = slot_dt(slot)
     if sd is None or action not in ("done", "snooze"):
         return None, "bad_ack"
-    ring, _ = CareCallRing.objects.get_or_create(
-        care_call=cc, slot=slot_of(sd),
-        defaults={"scheduled_at": sd, "status": "ringing", "attempts": 1, "last_ring_at": now})
+    ring = CareCallRing.objects.filter(care_call=cc, slot=slot_of(sd)).first()
+    if ring is None:
+        # priv-21: an answer for a slot the server never rang (the phone's
+        # own alarm, offline) is only taken for a REAL slot of this schedule
+        # — its clock time on the receiver's clock, within the last 2 days or
+        # the upcoming slot, while the link is accepted. Before, any made-up
+        # slot created a ring and pushed "confirmed" to the setter, so one
+        # request could fire 50 pushes at another person, without limit.
+        if not _real_slot(cc, sd, now):
+            return None, "bad_ack"
+        ring, _ = CareCallRing.objects.get_or_create(
+            care_call=cc, slot=slot_of(sd),
+            defaults={"scheduled_at": sd, "status": "ringing", "attempts": 1, "last_ring_at": now})
     if ring.status == "done":
         return ring, None
     if action == "done":
@@ -621,6 +631,32 @@ def ack(receiver, cc_id, slot, action, now=None):
     return ring, None
 
 
+def _real_slot(cc, sd, now):
+    link = link_of(cc.setter, cc.receiver)
+    if link is None or link.status != "accepted":
+        return False
+    if sd.astimezone(rtz(cc.receiver)).strftime("%H:%M") != cc.time_hhmm:
+        return False
+    latest = max(now + timedelta(minutes=10), cc.next_at or now)
+    return now - timedelta(days=2) <= sd <= latest
+
+
+def still_family(setter, receiver, memo=None):
+    """priv-21: consent is two-sided and live — a receiver who removed or
+    blocked the setter in My Circle (or whom the setter removed) gets no
+    more Care Calls, even if the Care Call link itself was never stopped."""
+    k = (setter.pk, receiver.pk)
+    if memo is not None and k in memo:
+        return memo[k]
+    try:
+        ok = is_family(setter, receiver)
+    except Exception:  # noqa: BLE001 — never ring on a lookup failure
+        ok = False
+    if memo is not None:
+        memo[k] = ok
+    return ok
+
+
 # --------------------------------------------------------------- the tick
 def _rings_today(receiver, now):
     from .models import CareCallRing
@@ -634,11 +670,14 @@ def tick(now=None):
     now = now or timezone.now()
     out = {"made": 0, "rang": 0, "missed": 0, "escalated": 0, "skipped": 0}
     lim = limits()
+    fam = {}
     # 1. materialise due slots
-    for cc in CareCall.objects.filter(active=True, next_at__isnull=False, next_at__lte=now)[:500]:
+    for cc in (CareCall.objects.filter(active=True, next_at__isnull=False, next_at__lte=now)
+               .select_related("setter", "receiver")[:500]):
         link = CareCallLink.objects.filter(setter_id=cc.setter_id, receiver_id=cc.receiver_id).first()
         sched = cc.next_at
         ok = (link is not None and link.status == "accepted"
+              and still_family(cc.setter, cc.receiver, fam)
               and now - sched <= timedelta(minutes=STALE_MIN)
               and _rings_today(cc.receiver, now) < lim["carecall_rings_per_receiver_day"]
               and _month_ok(cc, now))
@@ -662,7 +701,8 @@ def tick(now=None):
     for ring in due:
         cc = ring.care_call
         link = CareCallLink.objects.filter(setter_id=cc.setter_id, receiver_id=cc.receiver_id).first()
-        if link is None or link.status != "accepted":
+        if (link is None or link.status != "accepted"
+                or not still_family(cc.setter, cc.receiver, fam)):
             ring.status, ring.due_at = "off", None
             ring.save(update_fields=["status", "due_at"])
             continue
@@ -797,8 +837,12 @@ def mine(user):
     CareCallLinkCache.reset()
     sent = [cc_dict(cc, user) for cc in CareCall.objects.filter(setter=user).select_related("receiver")[:100]]
     accepted = set(CareCallLink.objects.filter(receiver=user, status="accepted").values_list("setter_id", flat=True))
+    fam = {}
+    # priv-21: the phone plans its own alarms from this list — a setter no
+    # longer in the receiver's My Circle family never rings it locally either
     received = [cc_dict(cc, user) for cc in CareCall.objects.filter(
-        receiver=user, active=True, setter_id__in=list(accepted)).select_related("setter")[:100]]
+        receiver=user, active=True, setter_id__in=list(accepted)).select_related("setter", "receiver")[:100]
+        if still_family(cc.setter, cc.receiver, fam)]
     links = []
     for ln in CareCallLink.objects.filter(receiver=user).select_related("setter").order_by("-id"):
         name = name_for(user, ln.setter)
@@ -830,6 +874,6 @@ def voice_for(user, cc_id):
         return cc
     if user.pk == cc.receiver_id:
         ln = link_of(cc.setter, cc.receiver)
-        if ln is not None and ln.status == "accepted":
+        if ln is not None and ln.status == "accepted" and still_family(cc.setter, cc.receiver):
             return cc
     return None

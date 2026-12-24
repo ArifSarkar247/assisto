@@ -269,7 +269,9 @@ jobs:
           # nightly-honest: run 50836400141 lost 2 groups to Maven Central
           # "429 Too Many Requests" while Gradle resolved plugins (an infra
           # error, no flow ran). Retry ONLY that kind of download failure.
-          for attempt in 1 2 3; do
+          # 22 + 23 Dec: two nights a Maven outage outlasted 3 tries (4.5 min);
+          # 5 tries with a longer wait (~17 min) ride it out.
+          for attempt in 1 2 3 4 5; do
             set +e
             timeout 1800 flutter build apk --debug --target-platform=android-x64 \
               --target=integration_test/reality_all_test.dart \
@@ -278,11 +280,11 @@ jobs:
             rc=${PIPESTATUS[0]}
             set -e
             [ "$rc" = 0 ] && break
-            if [ "$attempt" = 3 ] || ! grep -qE "Too Many Requests|Could not GET|Could not resolve all|error while downloading artifacts" build_apk.log; then
+            if [ "$attempt" = 5 ] || ! grep -qE "Too Many Requests|Could not GET|Could not resolve|error while downloading artifacts|Error resolving plugin" build_apk.log; then
               exit "$rc"
             fi
-            echo "::warning::Gradle download failure (attempt $attempt); retrying in $((attempt * 90)) s"
-            sleep $((attempt * 90))
+            echo "::warning::Gradle download failure (attempt $attempt); retrying in $((attempt * 100)) s"
+            sleep $((attempt * 100))
           done
           ls -la build/app/outputs/flutter-apk/
           echo "REALITY_APK=$PWD/build/app/outputs/flutter-apk/app-debug.apk" >> "$GITHUB_ENV"

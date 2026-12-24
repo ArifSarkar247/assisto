@@ -237,7 +237,7 @@ class NotifListenService {
   /// Already in the khata? (this phone's saved keys, or the same TrxID on the server)
   static Future<bool> isDuplicate(AppState app, MoneyNotif p) async {
     if ((await _savedKeys()).contains(p.dedupeKey)) return true;
-    final ref = p.trxId;
+    final ref = p.trxId?.toUpperCase();
     if (ref == null || ref.isEmpty) return false;
     return app.txns.items.any((x) => '${(x['data'] as Map?)?['ref'] ?? ''}'.toUpperCase() == ref);
   }
@@ -264,21 +264,60 @@ class NotifListenService {
         'ref': (p.trxId ?? '').length > 40 ? p.trxId!.substring(0, 40) : (p.trxId ?? ''),
       };
 
+  /// Tests: records the khata write instead of the repo (the repo needs the
+  /// on-phone database).
+  @visibleForTesting
+  static Future<void> Function(AppState app, Map<String, dynamic> row)? writeTxnForTest;
+
+  /// rel-17-18: saves run one at a time (auto-save on resume and a tap on
+  /// the review screen can reach the same payment together).
+  static bool _saving = false;
+  static final _saveWaiters = <Completer<void>>[];
+
+  static Future<T> _oneAtATime<T>(Future<T> Function() f) async {
+    while (_saving) {
+      final c = Completer<void>();
+      _saveWaiters.add(c);
+      await c.future;
+    }
+    _saving = true;
+    try {
+      return await f();
+    } finally {
+      _saving = false;
+      if (_saveWaiters.isNotEmpty) _saveWaiters.removeAt(0).complete();
+    }
+  }
+
   /// Writes ONE confirmed entry. [kind] is what the user tapped (income /
   /// expense). Returns false when it could not be saved (offline / no account).
   static Future<bool> saveConfirmed(AppState app, AppLocalizations t, MoneyNotif p, String kind,
-      {required int queueId}) async {
-    if (p.amount == null || (kind != 'income' && kind != 'expense')) return false;
-    final name = walletLabel(t, p.wallet);
-    final acc = await walletAccount(app, p.wallet, name);
-    if (acc == null) return false;
-    final who = maskPhone((p.counterparty ?? '').trim());
-    final note = who.isEmpty ? name : '$name · $who';
-    await app.txns.add(txnPayload(p, acc, kind, note));
-    await _rememberKey(p.dedupeKey);
-    await bridge.moneyDone([queueId]);
-    return true;
-  }
+          {required int queueId}) =>
+      _oneAtATime(() async {
+        if (p.amount == null || (kind != 'income' && kind != 'expense')) return false;
+        // rel-17-18: the same TrxID already in the khata (auto-save got it a
+        // moment ago, the review card was still open; the SMS twin) is never
+        // a second entry — the waiting item is simply done.
+        if ((p.trxId ?? '').isNotEmpty && await isDuplicate(app, p)) {
+          await bridge.moneyDone([queueId]);
+          return true;
+        }
+        final name = walletLabel(t, p.wallet);
+        final acc = await walletAccount(app, p.wallet, name);
+        if (acc == null) return false;
+        final who = maskPhone((p.counterparty ?? '').trim());
+        final note = who.isEmpty ? name : '$name · $who';
+        final row = txnPayload(p, acc, kind, note);
+        final w = writeTxnForTest;
+        if (w != null) {
+          await w(app, row);
+        } else {
+          await app.txns.add(row);
+        }
+        await _rememberKey(p.dedupeKey);
+        await bridge.moneyDone([queueId]);
+        return true;
+      });
 
   /// Auto-save (only after the user turned it on): every clearly parsed,
   /// non-duplicate item is saved; OTP / promo items are dropped; unclear ones

@@ -42,6 +42,11 @@ def _need_flag(ctx, key):
 
 def _biz(ctx):
     from ..models import BusinessProfile
+    memo = getattr(ctx, "_biz_memo", None)
+    if memo is not None:            # speed-16-37: the read-only morning card
+        if "biz" not in memo:
+            memo["biz"] = BusinessProfile.objects.filter(user=ctx.user).first()
+        return memo["biz"]
     return BusinessProfile.objects.filter(user=ctx.user).first()
 
 

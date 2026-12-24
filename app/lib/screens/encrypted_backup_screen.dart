@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -95,16 +96,9 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
   // =====================================================================
   // CRYPTO — reuses crypto/e2e.dart (Pbkdf2, ChaCha20Poly1305, Sha256).
   // The passphrase is NEVER logged and NEVER sent to the server.
+  // speed4252: the heavy work runs in a background isolate (below the
+  // class: _sealBackupJob / _openBackupJob) — same primitives, same cost.
   // =====================================================================
-
-  String _sha256Hex(List<int> bytes) {
-    final h = Sha256.hash(bytes);
-    final sb = StringBuffer();
-    for (final b in h) {
-      sb.write(b.toRadixString(16).padLeft(2, '0'));
-    }
-    return sb.toString();
-  }
 
   Uint8List _randomBytes(int n) {
     final r = Random.secure();
@@ -113,36 +107,6 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
       out[i] = r.nextInt(256);
     }
     return out;
-  }
-
-  /// Deterministic transfer code from the bundle text — mirrors
-  /// backup_transfer.make_transfer_code (domain-tagged SHA-256 → alphabet).
-  String _transferCode(String bundleText) {
-    final bundleSum = _sha256Hex(utf8.encode(bundleText));
-    final tagged = Sha256.hash(utf8.encode('assisto-transfer-code:$bundleSum'));
-    final chars = <String>[];
-    for (var i = 0; i < _kCodeGroups * _kCodeGroupLen; i++) {
-      chars.add(_kCodeAlphabet[tagged[i] % _kCodeAlphabet.length]);
-    }
-    final groups = <String>[];
-    for (var g = 0; g < _kCodeGroups; g++) {
-      groups.add(chars.sublist(g * _kCodeGroupLen, (g + 1) * _kCodeGroupLen).join());
-    }
-    return groups.join('-');
-  }
-
-  int? _countItems(String exportJson) {
-    try {
-      final decoded = jsonDecode(exportJson);
-      if (decoded is Map) {
-        var n = 0;
-        decoded.forEach((_, v) {
-          if (v is List) n += v.length;
-        });
-        return n;
-      }
-    } catch (_) {}
-    return null;
   }
 
   Future<void> _createBackup() async {
@@ -166,40 +130,19 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
     try {
       // 1) the EXISTING export (GET /export) — reused, no new endpoint.
       final raw = await app.api.exportRaw();
-      final plainBytes = Uint8List.fromList(utf8.encode(raw));
-      final plainSum = _sha256Hex(plainBytes);
-      final items = _countItems(raw);
 
-      // 2) stretch passphrase → key, seal with ChaCha20-Poly1305 (crypto/e2e).
+      // 2)-4) stretch passphrase -> key, seal with ChaCha20-Poly1305
+      // (crypto/e2e), manifest + bundle + transfer code. speed4252: in a
+      // background isolate — PBKDF2 at 120k iterations froze the screen for
+      // seconds on a 2 GB phone. Same parameters, same bytes.
       final salt = _randomBytes(16);
       final nonce = _randomBytes(12);
-      final key = Pbkdf2.derive(utf8.encode(p1), salt, _kKdfIters, 32);
-      final cipher = ChaCha20Poly1305.encrypt(key, nonce, plainBytes);
-
-      // 3) manifest (plaintext header, NO secrets) — mirrors build_manifest().
       final createdAt = DateTime.now().toUtc().toIso8601String();
-      final manifest = <String, dynamic>{
-        'format': _kFmt,
-        'version': _kFmtVersion,
-        'kdf': _kKdf,
-        'kdf_iters': _kKdfIters,
-        'aead': _kAead,
-        'salt': base64Encode(salt),
-        'nonce': base64Encode(nonce),
-        'cipher_len': cipher.length,
-        'plaintext_sha256': plainSum,
-        'source': 'assisto-export',
-        'created_at': createdAt,
-        if (items != null) 'item_count': items,
-      };
-
-      // 4) the bundle = base64(JSON{manifest, ct}). Opaque, shareable text.
-      final bundleObj = <String, dynamic>{
-        'manifest': manifest,
-        'ct': base64Encode(cipher),
-      };
-      final bundleText = base64Encode(utf8.encode(jsonEncode(bundleObj)));
-      final code = _transferCode(bundleText);
+      final sealed = await _sealBackupOffUi(raw, p1, salt, nonce, createdAt);
+      final bundleText = sealed.bundleText;
+      final code = sealed.code;
+      final items = sealed.items;
+      final cipherLen = sealed.cipherLen;
 
       if (!mounted) return;
       setState(() {
@@ -208,7 +151,7 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
           code: code,
           createdAt: createdAt,
           items: items,
-          bytes: cipher.length,
+          bytes: cipherLen,
         );
         _busy = false;
       });
@@ -299,39 +242,15 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
     }
     setState(() => _rBusy = true);
     try {
-      // parse bundle → manifest + ciphertext
-      final obj = jsonDecode(utf8.decode(base64Decode(input)))
-          as Map<String, dynamic>;
-      final manifest = obj['manifest'] as Map<String, dynamic>;
-      final ct = base64Decode(obj['ct'] as String);
-
-      if (manifest['format'] != _kFmt) {
-        throw const _RestoreError('bad_format');
-      }
-      final iters = (manifest['kdf_iters'] as int?) ?? _kKdfIters;
-      if ((manifest['kdf'] as String?) != _kKdf || iters < 100000) {
-        throw const _RestoreError('bad_format');
-      }
-      final salt = base64Decode(manifest['salt'] as String);
-      final nonce = base64Decode(manifest['nonce'] as String);
-      final expectSum = (manifest['plaintext_sha256'] as String?)?.toLowerCase();
-
-      final key = Pbkdf2.derive(utf8.encode(pass), salt, iters, 32);
-      final plain = ChaCha20Poly1305.decrypt(key, nonce, ct);
-      if (plain == null) {
-        // AEAD auth failed → wrong passphrase or tampered bundle. HONEST error.
-        throw const _RestoreError('wrong_pass');
-      }
-      // belt-and-braces integrity check against the manifest commitment.
-      if (expectSum != null && _sha256Hex(plain) != expectSum) {
-        throw const _RestoreError('integrity');
-      }
-      final text = utf8.decode(plain);
+      // parse -> PBKDF2 -> AEAD open -> checksum, in a background isolate
+      // (speed4252: the key derivation froze the screen on the UI thread)
+      final res = await _openBackupOffUi(input, pass);
+      if (res.error != null) throw _RestoreError(res.error!);
       if (!mounted) return;
       setState(() {
         _rBusy = false;
-        _rItems = (manifest['item_count'] as int?) ?? _countItems(text);
-        _rSuccess = text.length > 2000 ? '${text.substring(0, 2000)}…' : text;
+        _rItems = res.items;
+        _rSuccess = res.preview;
       });
     } on _RestoreError catch (e) {
       if (!mounted) return;
@@ -795,3 +714,146 @@ class _RestoreError implements Exception {
   final String code;
   const _RestoreError(this.code);
 }
+
+// =====================================================================
+// speed4252 — the backup's heavy work, off the UI thread. Top-level (no
+// screen state captured) so it can run in Isolate.run. The primitives and
+// parameters are the same as before (PBKDF2-HMAC-SHA256 x 120k, 32-byte
+// key, ChaCha20-Poly1305) and the bundle bytes are built the same way.
+// =====================================================================
+
+String _sha256Hex(List<int> bytes) {
+  final h = Sha256.hash(bytes);
+  final sb = StringBuffer();
+  for (final b in h) {
+    sb.write(b.toRadixString(16).padLeft(2, '0'));
+  }
+  return sb.toString();
+}
+
+/// Deterministic transfer code from the bundle text — mirrors
+/// backup_transfer.make_transfer_code (domain-tagged SHA-256 → alphabet).
+String _transferCode(String bundleText) {
+  final bundleSum = _sha256Hex(utf8.encode(bundleText));
+  final tagged = Sha256.hash(utf8.encode('assisto-transfer-code:$bundleSum'));
+  final chars = <String>[];
+  for (var i = 0; i < _kCodeGroups * _kCodeGroupLen; i++) {
+    chars.add(_kCodeAlphabet[tagged[i] % _kCodeAlphabet.length]);
+  }
+  final groups = <String>[];
+  for (var g = 0; g < _kCodeGroups; g++) {
+    groups.add(chars.sublist(g * _kCodeGroupLen, (g + 1) * _kCodeGroupLen).join());
+  }
+  return groups.join('-');
+}
+
+int? _countItems(String exportJson) {
+  try {
+    final decoded = jsonDecode(exportJson);
+    if (decoded is Map) {
+      var n = 0;
+      decoded.forEach((_, v) {
+        if (v is List) n += v.length;
+      });
+      return n;
+    }
+  } catch (_) {}
+  return null;
+}
+
+typedef _Sealed = ({String bundleText, String code, int cipherLen, int? items});
+
+/// export text + passphrase -> the shareable bundle (pure; any isolate).
+_Sealed _sealBackupJob(
+    String raw, String pass, Uint8List salt, Uint8List nonce, String createdAt) {
+  final plainBytes = Uint8List.fromList(utf8.encode(raw));
+  final plainSum = _sha256Hex(plainBytes);
+  final items = _countItems(raw);
+  final key = Pbkdf2.derive(utf8.encode(pass), salt, _kKdfIters, 32);
+  final cipher = ChaCha20Poly1305.encrypt(key, nonce, plainBytes);
+  // manifest (plaintext header, NO secrets) — mirrors build_manifest().
+  final manifest = <String, dynamic>{
+    'format': _kFmt,
+    'version': _kFmtVersion,
+    'kdf': _kKdf,
+    'kdf_iters': _kKdfIters,
+    'aead': _kAead,
+    'salt': base64Encode(salt),
+    'nonce': base64Encode(nonce),
+    'cipher_len': cipher.length,
+    'plaintext_sha256': plainSum,
+    'source': 'assisto-export',
+    'created_at': createdAt,
+    if (items != null) 'item_count': items,
+  };
+  // the bundle = base64(JSON{manifest, ct}). Opaque, shareable text.
+  final bundleObj = <String, dynamic>{
+    'manifest': manifest,
+    'ct': base64Encode(cipher),
+  };
+  final bundleText = base64Encode(utf8.encode(jsonEncode(bundleObj)));
+  return (
+    bundleText: bundleText,
+    code: _transferCode(bundleText),
+    cipherLen: cipher.length,
+    items: items,
+  );
+}
+
+Future<_Sealed> _sealBackupOffUi(
+        String raw, String pass, Uint8List salt, Uint8List nonce, String createdAt) =>
+    Isolate.run(() => _sealBackupJob(raw, pass, salt, nonce, createdAt));
+
+typedef _Opened = ({String? error, String preview, int? items});
+
+/// bundle + passphrase -> the decrypted preview, or an error code
+/// (bad_format | wrong_pass | integrity | bad) — never a partial restore.
+_Opened _openBackupJob(String input, String pass) {
+  try {
+    // parse bundle → manifest + ciphertext
+    final obj = jsonDecode(utf8.decode(base64Decode(input))) as Map<String, dynamic>;
+    final manifest = obj['manifest'] as Map<String, dynamic>;
+    final ct = base64Decode(obj['ct'] as String);
+    if (manifest['format'] != _kFmt) {
+      return (error: 'bad_format', preview: '', items: null);
+    }
+    final iters = (manifest['kdf_iters'] as int?) ?? _kKdfIters;
+    if ((manifest['kdf'] as String?) != _kKdf || iters < 100000) {
+      return (error: 'bad_format', preview: '', items: null);
+    }
+    final salt = base64Decode(manifest['salt'] as String);
+    final nonce = base64Decode(manifest['nonce'] as String);
+    final expectSum = (manifest['plaintext_sha256'] as String?)?.toLowerCase();
+    final key = Pbkdf2.derive(utf8.encode(pass), salt, iters, 32);
+    final plain = ChaCha20Poly1305.decrypt(key, nonce, ct);
+    if (plain == null) {
+      // AEAD auth failed → wrong passphrase or tampered bundle. HONEST error.
+      return (error: 'wrong_pass', preview: '', items: null);
+    }
+    // belt-and-braces integrity check against the manifest commitment.
+    if (expectSum != null && _sha256Hex(plain) != expectSum) {
+      return (error: 'integrity', preview: '', items: null);
+    }
+    final text = utf8.decode(plain);
+    return (
+      error: null,
+      preview: text.length > 2000 ? '${text.substring(0, 2000)}…' : text,
+      items: (manifest['item_count'] as int?) ?? _countItems(text),
+    );
+  } catch (_) {
+    return (error: 'bad', preview: '', items: null);
+  }
+}
+
+Future<_Opened> _openBackupOffUi(String input, String pass) =>
+    Isolate.run(() => _openBackupJob(input, pass));
+
+/// Tests only: the same off-UI-thread seal / open the screen uses.
+@visibleForTesting
+Future<({String bundleText, String code, int cipherLen, int? items})> debugSealBackup(
+        String raw, String pass, Uint8List salt, Uint8List nonce, String createdAt) =>
+    _sealBackupOffUi(raw, pass, salt, nonce, createdAt);
+
+@visibleForTesting
+Future<({String? error, String preview, int? items})> debugOpenBackup(String input, String pass) =>
+    _openBackupOffUi(input, pass);

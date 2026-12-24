@@ -93,11 +93,72 @@ def _http():
     return requests
 
 
+# ------------------------------------------------- shared disk copy (perfmem)
+# speed (row 31): the process cache (LocMem) is per gunicorn worker and empty
+# after every restart/deploy, so the first reader of a surah on each worker
+# waited for QuranEnc again (CI first open: meaning 730 ms server time). The
+# books (and the publisher-version check, with the SAME 24 h expiry) are also
+# kept on disk: one fetch serves every worker and survives restarts. Texts are
+# stored exactly as fetched (verbatim); off when QURAN_QE_DISK_DIR is "".
+_disk_lock = __import__("threading").Lock()
+_disk_cache = {}
+
+
+def _disk():
+    from django.conf import settings
+    d = getattr(settings, "QURAN_QE_DISK_DIR", "") or ""
+    if not d:
+        return None
+    with _disk_lock:
+        c = _disk_cache.get(d)
+        if c is None:
+            from django.core.cache.backends.filebased import FileBasedCache
+            c = FileBasedCache(d, {"TIMEOUT": QE_TTL, "OPTIONS": {"MAX_ENTRIES": 2000}})
+            _disk_cache[d] = c
+        return c
+
+
+def _two_tier_get(ck):
+    v = cache.get(ck)
+    if v:
+        return v
+    dc = _disk()
+    if dc is None:
+        return None
+    try:
+        w = dc.get(ck)
+        left = QE_TTL - (time.time() - w["at"]) if w else 0
+        v = w["v"] if left > 1 else None
+    except Exception:  # noqa: BLE001 — a broken disk copy is just a miss
+        return None
+    if v:
+        # back into the process cache for what is LEFT of its 24 h (the
+        # publisher check stays daily, counted from the original fetch)
+        cache.set(ck, v, int(left))
+    return v
+
+
+def _two_tier_set(ck, v):
+    cache.set(ck, v, QE_TTL)
+    dc = _disk()
+    if dc is not None:
+        try:
+            dc.set(ck, {"at": time.time(), "v": v}, QE_TTL)
+        except Exception:  # noqa: BLE001 — disk full / read-only: memory still works
+            pass
+
+
+def reset_process_caches():
+    """Tests: forget this worker's prepared answers (disk copy untouched)."""
+    from . import prepared_json
+    prepared_json.clear()
+
+
 # ---------------------------------------------------------------- QuranEnc
 def qe_version(key, http=None):
     """Publisher's current version of a translation (cached 24 h)."""
     ck = "qv:ver:%s" % key
-    v = cache.get(ck)
+    v = _two_tier_get(ck)
     if v:
         return v
     try:
@@ -109,7 +170,7 @@ def qe_version(key, http=None):
     v = {"version": str(d.get("version") or ""), "last_update": d.get("last_update")}
     if not v["version"]:
         raise SourceError("quranenc_no_version")
-    cache.set(ck, v, QE_TTL)
+    _two_tier_set(ck, v)
     return v
 
 
@@ -120,7 +181,7 @@ def qe_sura(key, surah, http=None):
         raise SourceError("bad_ref")
     ver = qe_version(key, http=http)
     ck = "qv:qe:%s:%s:%s" % (key, ver["version"], surah)
-    hit = cache.get(ck)
+    hit = _two_tier_get(ck)
     if hit:
         return hit
     try:
@@ -136,7 +197,7 @@ def qe_sura(key, surah, http=None):
               "footnotes": x.get("footnotes") or ""} for x in rows]
     out = {"key": key, "version": ver["version"], "last_update": ver["last_update"],
            "items": items}
-    cache.set(ck, out, QE_TTL)
+    _two_tier_set(ck, out)
     return out
 
 
@@ -147,18 +208,47 @@ def book_meta(key, version):
             "version": version, "source": QE_SOURCE, "source_url": QE_SOURCE_URL}
 
 
+def meaning_versions(surah):
+    """(bn version, en version) when BOTH books of this surah are cached at
+    their current publisher version (no network), else (None, None). Small
+    values only: the views key their prepared answer on these."""
+    out = []
+    for key in ("bengali_zakaria", "english_saheeh"):
+        ver = _two_tier_get("qv:ver:%s" % key)
+        if not ver:
+            return (None, None)
+        ck = "qv:qe:%s:%s:%s" % (key, ver["version"], surah)
+        if not (cache.has_key(ck) or _disk_has(ck)):  # noqa: W601 — Django cache API
+            return (None, None)
+        out.append(ver["version"])
+    return tuple(out)
+
+
+def _disk_has(ck):
+    dc = _disk()
+    try:
+        return dc is not None and dc.has_key(ck)  # noqa: W601
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def meaning(surah, http=None):
     """Bangla + English meaning for a whole surah (both, always).
 
     speed (board row 31): the two books are fetched AT THE SAME TIME — on a
     cache miss each one is two QuranEnc round trips (version + surah), so the
     reader's first open of a surah waited for four in a row (1.36 s for
-    Al-Baqarah on the CI 2 GB run 50696818645); now it waits for two."""
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="quranenc") as ex:
-        f_bn = ex.submit(qe_sura, "bengali_zakaria", surah, http)
-        f_en = ex.submit(qe_sura, "english_saheeh", surah, http)
-        bn, en = f_bn.result(), f_en.result()
+    Al-Baqarah on the CI 2 GB run 50696818645); now it waits for two.
+    perfmem: when both books are already cached no thread pool is started."""
+    if all(meaning_versions(surah)):
+        bn = qe_sura("bengali_zakaria", surah, http)
+        en = qe_sura("english_saheeh", surah, http)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=2, thread_name_prefix="quranenc") as ex:
+            f_bn = ex.submit(qe_sura, "bengali_zakaria", surah, http)
+            f_en = ex.submit(qe_sura, "english_saheeh", surah, http)
+            bn, en = f_bn.result(), f_en.result()
     return {"ok": True, "surah": surah,
             "bn": {**book_meta("bengali_zakaria", bn["version"]), "items": bn["items"]},
             "en": {**book_meta("english_saheeh", en["version"]), "items": en["items"]}}

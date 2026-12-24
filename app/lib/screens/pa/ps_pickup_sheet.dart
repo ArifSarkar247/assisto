@@ -44,6 +44,14 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
   bool _dateOnly = true;
   Map<String, dynamic>? _person;
   bool _busy = false;
+  // rel-17-18: this sheet's id for the Idempotency-Key of its create
+  final String _sheetId = '${DateTime.now().microsecondsSinceEpoch}';
+
+  /// The same words added again from this sheet (a retry after "could not
+  /// save" whose first try DID reach the server) = the same key -> the
+  /// server returns that row, never a second meeting / follow-up.
+  String _idem(String kind, Map<String, dynamic> body) =>
+      'pspick-$_sheetId-$kind-${body.toString().hashCode.toUnsigned(32).toRadixString(16)}';
 
   @override
   void initState() {
@@ -140,6 +148,7 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
     final api = context.read<AppState>().api;
     final messenger = ScaffoldMessenger.of(context);
     final nav = Navigator.of(context);
+    if (_busy) return; // rel-17-18: a fast double tap on Add = one row
     setState(() => _busy = true);
     var ok = false;
     final title = _title.text.trim();
@@ -148,7 +157,7 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
     try {
       switch (_kind) {
         case PsKind.meeting:
-          await api.createItem('pa_schedule', {
+          final body = <String, dynamic>{
             'title': title,
             'kind': 'meeting',
             'start': _at!.toIso8601String(),
@@ -158,10 +167,11 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
             'circle_people': circle,
             'note': '',
             'status': 'confirmed',
-          });
+          };
+          await api.createItemOnce('pa_schedule', body, _idem('m', body));
           ok = true;
         case PsKind.followup:
-          await api.createItem('pa/followups', {
+          final body = <String, dynamic>{
             'title': title,
             'counterpart': who,
             'contact': '',
@@ -169,7 +179,8 @@ class _PsPickupSheetState extends State<PsPickupSheet> {
             'nudge': 'off',
             'circle_people': circle,
             'due_at': _at?.toUtc().toIso8601String(),
-          });
+          };
+          await api.createItemOnce('pa/followups', body, _idem('f', body));
           ok = true;
         case PsKind.reminder:
           ok = await addReminderForMe(context, title, _at!);

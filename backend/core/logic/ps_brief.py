@@ -46,7 +46,10 @@ def _people(slot):
 
 def _circle_ids(row):
     out = []
-    for v in (row.get("circle_ids") or []):
+    raw = row.get("circle_ids")
+    if not isinstance(raw, (list, tuple)):
+        return out   # rel-17-18: a lone id (12) / text from an old row: no crash
+    for v in raw:
         try:
             out.append(int(v))
         except (TypeError, ValueError):
@@ -57,7 +60,8 @@ def _circle_ids(row):
 def _circle(row):
     """My Circle people picked on the row: [{"id": int, "name": str}]."""
     out = []
-    for p in (row.get("circle_people") or []):
+    raw = row.get("circle_people")
+    for p in (raw if isinstance(raw, (list, tuple)) else []):
         if not isinstance(p, dict):
             continue
         try:
@@ -134,10 +138,34 @@ def meetings_section(slots, now_local):
 
 
 def _due_local(f, tz):
+    """The follow-up's due time on the user's clock, or None. rel-17-18: a
+    row with an odd due value (epoch in MILLISECONDS from a web client,
+    year 9999, NaN) used to raise and 500 the WHOLE brief; now an epoch in
+    ms is read as ms and an impossible date counts as "no due date"."""
     e = LIA._to_epoch(f.get("due_at"))
-    if e is None:
+    if e is None or e != e:
         return None
-    return datetime.fromtimestamp(e, tz).replace(tzinfo=None)
+    if abs(e) >= 1e12:   # milliseconds since 1970 (Date.now()); seconds stay < 1e12 to year 9999
+        e = e / 1000.0
+    try:
+        return datetime.fromtimestamp(e, tz).replace(tzinfo=None)
+    except (OverflowError, ValueError, OSError):
+        return None
+
+
+def _sane_slot(s):
+    """rel-17-18: one stored schedule row with an impossible start (year 1 /
+    9999 -> start + duration overflows) must not 500 the whole brief; it is
+    left out (the schedule screen still lists it for editing)."""
+    if not isinstance(s, dict):
+        return False
+    st = SCH.parse_dt(s.get("start"))
+    return st is None or 1900 <= st.year <= 9000
+
+
+def _sane(slots, followups):
+    return ([s for s in (slots or []) if _sane_slot(s)],
+            [f for f in (followups or []) if isinstance(f, dict)])
 
 
 def followups_section(followups, now_local, tz=timezone.utc):
@@ -199,6 +227,7 @@ def reminders_section(reminders, now_local):
 
 def build(slots, followups, reminders, now_local, tz=timezone.utc, extra_sections=()):
     """The PS Today page. `now_local` is the naive local time in `tz`."""
+    slots, followups = _sane(slots, followups)
     secs = []
     m_lines, head = meetings_section(slots, now_local)
     if m_lines:
@@ -226,6 +255,7 @@ def build(slots, followups, reminders, now_local, tz=timezone.utc, extra_section
 
 def proactive_lines(slots, followups, now_local, tz=timezone.utc):
     """Short lines for Agent Core's morning brief (meetings + overdue only)."""
+    slots, followups = _sane(slots, followups)
     out = []
     m_lines, _ = meetings_section(slots, now_local)
     if m_lines:

@@ -58,12 +58,20 @@ def base_url():
 
 
 # ------------------------------------------------------------ identity rules
+def _sec_state(user):
+    """The AccountSecurityState row or None — read once per read-only request
+    (speed4252: the security page read it three times)."""
+    from .models import AccountSecurityState
+    from .req_memo import memo
+    return memo(("acctsec.state", user.pk),
+                lambda: AccountSecurityState.objects.filter(user=user).first())
+
+
 def identity_block(user, kind, now=None):
     """None when `kind` ('email' | 'phone') may change now, else
     (reason, until) with reason identity_locked | identity_cooldown."""
     now = now or timezone.now()
-    from .models import AccountSecurityState
-    st = AccountSecurityState.objects.filter(user=user).first()
+    st = _sec_state(user)
     if st is None:
         return None
     if st.identity_locked_until and st.identity_locked_until > now:
@@ -271,8 +279,7 @@ def nudge(user, now=None):
     from .otp import verified_email
     if verified_email(user) or not (user.phone or "").strip():
         return {"show": False, "stage": None}
-    from .models import AccountSecurityState
-    st = AccountSecurityState.objects.filter(user=user).first()
+    st = _sec_state(user)
     n = st.email_nudge_count if st else 0
     if n <= 0:
         return {"show": True, "stage": 0}

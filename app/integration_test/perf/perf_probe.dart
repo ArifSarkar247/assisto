@@ -318,6 +318,12 @@ void perfFlow(String id, String board, String feature,
       p.out['reopen_to_home_ms'] = sw.elapsedMilliseconds;
       await f.pumpFor(const Duration(seconds: 2));
       await body(p);
+      // perfmem (22 Dec): a flow that took no memory sample of its own (the
+      // speedproof "s.." flows) gets one now, on the screen it ended on, so
+      // collect.py judges its PSS bar on a real dumpsys number instead of
+      // "no sample" (= an impossible FAIL). After the timed opens: the
+      // handshake never sits inside a measured window.
+      if (p.mem.isEmpty) await p.memory('after');
       ok = true;
     } catch (e) {
       p.notes.add('stopped: ${'$e'.split('\n').first}');

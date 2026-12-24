@@ -8,6 +8,7 @@ import '../../feature_flags.dart' show FeatureFlags;
 import '../../home_api.dart';
 import '../../messaging/badges_bus.dart';
 import '../../offline/net_status.dart'; // home-slownet
+import '../../offline/refresh_gate.dart'; // rel-05
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/chatnav.dart';
@@ -71,6 +72,9 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
   final _scroll = ScrollController();
   late HomeBadges _badges = widget.debugBadges ?? HomeBadges.empty;
   Future<void> Function()? _refreshDiscover;
+  // rel-05: one badge refresh at a time; a burst of triggers = one request,
+  // a newer answer is never painted over by an older one
+  late final _badgeGate = RefreshGate(_fetchBadges);
 
   @override
   void initState() {
@@ -99,13 +103,15 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
     if (mounted) setState(() {});
   }
 
+  // rel-05: a badges push / a chat read = the server's counts changed after
+  // any request already on the way -> one follow-up fetch after it
   void _onBadgesTick() {
-    if (mounted && widget.debugBadges == null) _loadBadges();
+    if (mounted && widget.debugBadges == null) _loadBadges(changed: true);
   }
 
   void _onBackOnline() {
     if (!mounted) return;
-    _onBadgesTick();
+    if (widget.debugBadges == null) _loadBadges();
     _refreshDiscover?.call();
   }
 
@@ -123,6 +129,7 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
   @override
   void dispose() {
     HomeChatLink.unregister(_newChat);
+    _badgeGate.close(); // rel-05
     BadgesBus.instance.tick.removeListener(_onBadgesTick);
     NetStatus.instance.removeBackOnline(_onBackOnline);
     FeatureFlags.instance.removeListener(_onFlags);
@@ -134,23 +141,35 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _onBadgesTick();
+      if (widget.debugBadges == null) _loadBadges();
       _refreshDiscover?.call();
     }
   }
 
   /// Same badge source and rules as the old home (GET /home/badges).
-  Future<void> _loadBadges() async {
+  /// rel-05: through [_badgeGate] ([changed] = the counts changed on the
+  /// server since any request already on the way).
+  Future<void> _loadBadges({bool changed = false}) =>
+      _badgeGate(changed: changed);
+
+  Future<bool> _fetchBadges(bool Function() isLatest) async {
+    if (!mounted) return true;
     final app = context.read<AppState>();
-    if (!app.loggedIn) return;
+    if (!app.loggedIn) return true;
+    var ok = false;
     try {
       final b = await app.api.homeBadges();
-      _liveBadges = true;
-      CircleBadges.instance.setUnread(b.myCircleUnread);
-      if (mounted) setState(() => _badges = b);
-      unawaited(HomeBadges.writeCached(app.user?.id, b)); // home-slownet
+      ok = true;
+      // rel-05: an older answer that lands after a newer one is dropped
+      if (isLatest() && mounted) {
+        _liveBadges = true;
+        CircleBadges.instance.setUnread(b.myCircleUnread);
+        setState(() => _badges = b);
+        unawaited(HomeBadges.writeCached(app.user?.id, b)); // home-slownet
+      }
     } catch (_) {/* offline: keep the last counts */}
     await CircleBadges.instance.refreshMissed(app.api);
+    return ok;
   }
 
   Future<void> _openChat({String? sessionId, bool fresh = false}) async {
@@ -168,7 +187,7 @@ class _HomeV2ScreenState extends State<HomeV2Screen>
   Future<void> _push(Widget screen, {String? name}) async {
     await Navigator.push(context,
         MaterialPageRoute(builder: (_) => screen, settings: RouteSettings(name: name)));
-    if (widget.debugBadges == null) _loadBadges();
+    if (widget.debugBadges == null) _loadBadges(changed: true);
   }
 
   final _heroSlot = GlobalKey(debugLabel: 'hv2_hero_slot'); // ownerfix

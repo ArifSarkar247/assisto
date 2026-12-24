@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import '../api.dart';
 import '../config.dart';
 import 'vault_e2e.dart';
+import 'vault_lock.dart';
 
 /// Abstract so screens/tests can inject a fake (no network in tests).
 abstract class VaultE2EBackend {
@@ -143,7 +144,9 @@ class ApiVaultE2EBackend implements VaultE2EBackend {
     if (file != null) {
       req.files.add(http.MultipartFile.fromBytes('file', file, filename: 'sealed.bin'));
     }
-    final res = await http.Response.fromStream(await req.send());
+    // rel-39: a stalled upload ends (honest "no internet"), never spins forever
+    final res = await http.Response.fromStream(
+        await req.send().timeout(const Duration(seconds: 120)));
     if (res.statusCode < 200 || res.statusCode >= 300) _throw(res.statusCode, res.body);
     return jsonDecode(res.body) as Map<String, dynamic>;
   }
@@ -156,7 +159,9 @@ class ApiVaultE2EBackend implements VaultE2EBackend {
     req.fields['hours'] = '$hours';
     req.fields['max_opens'] = '$maxOpens';
     req.files.add(http.MultipartFile.fromBytes('blob', blob, filename: 'share.bin'));
-    final res = await http.Response.fromStream(await req.send());
+    // rel-39: a stalled upload ends (honest "no internet"), never spins forever
+    final res = await http.Response.fromStream(
+        await req.send().timeout(const Duration(seconds: 120)));
     if (res.statusCode < 200 || res.statusCode >= 300) _throw(res.statusCode, res.body);
     return jsonDecode(res.body) as Map<String, dynamic>;
   }
@@ -186,4 +191,41 @@ Future<bool> syncE2ERecoveryCode(VaultE2EBackend be, String code, {VaultE2E? key
   } catch (_) {
     return false;
   }
+}
+
+/// rel-39: make a NEW recovery code — honestly. With the end-to-end lock on,
+/// the code is only real once the server holds the key wrapped under it (a
+/// new phone recovers through that wrap). If that store fails (no internet,
+/// key not open) the OLD code stays in force on this phone too (its hash and
+/// its local wrap are put back) and null is returned, so the app never shows
+/// the user a code that would not open their sealed documents.
+/// Key not open (lock off): the phone-only code, as before.
+Future<String?> makeVaultRecoveryCode(VaultLock lock, VaultE2EBackend? be,
+    {VaultE2E? keyring}) async {
+  final k = keyring ?? VaultE2E.instance;
+  // the key is open only when the lock is set up (the vault's PIN / fingerprint
+  // gate opens it); a closed key has nothing to wrap -> the phone-only code
+  if (!k.unlocked) return lock.newRecoveryCode();
+  if (be == null) return null;
+  final oldHash = await lock.kv.read(VaultSlots.recovery);
+  final oldWrap = await k.kv.read(E2ESlots.recLocal);
+  final code = await lock.newRecoveryCode();
+  if (code == null) return null;
+  if (await syncE2ERecoveryCode(be, code, keyring: k)) return code;
+  // put the old code back (best-effort per slot)
+  try {
+    if (oldHash == null) {
+      await lock.kv.delete(VaultSlots.recovery);
+    } else {
+      await lock.kv.write(VaultSlots.recovery, oldHash);
+    }
+  } catch (_) {}
+  try {
+    if (oldWrap == null) {
+      await k.kv.delete(E2ESlots.recLocal);
+    } else {
+      await k.kv.write(E2ESlots.recLocal, oldWrap);
+    }
+  } catch (_) {}
+  return null;
 }

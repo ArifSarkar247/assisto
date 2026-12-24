@@ -116,9 +116,15 @@ def sms_steps(host, port, password="123456"):
 
 # --------------------------------------------------------------- watches
 
-def _watch_json(w, user, now):
+def _watch_json(w, user, now, plan_ids=None):
     online = bool(w.last_seen_at and (now - w.last_seen_at).total_seconds() < 900)
-    plan = KW._plan_of(w)
+    # speed359: a list passes {watch id: school plan id} read in one query
+    # (a watch has at most one plan — SchoolPlan.watch is one-to-one)
+    if plan_ids is not None:
+        pid = plan_ids.get(w.id)
+    else:
+        plan = KW._plan_of(w)
+        pid = plan.id if plan else None
     out = {"id": w.id, "child_name": w.child_name, "code_tail": w.imei[-4:],
            "state": w.state, "mine": w.owner_id == user.id, "maker": w.maker,
            "mode": "full" if KW.full_mode(w, now) else "safety_only",
@@ -129,7 +135,7 @@ def _watch_json(w, user, now):
            "live": ({"lat": w.last_lat, "lng": w.last_lng, "at": _iso(w.last_fix_at),
                      "acc_m": w.last_acc_m, "source": w.last_source}
                     if w.last_lat is not None else None),
-           "school_plan_id": plan.id if plan else None,
+           "school_plan_id": pid,
            # gap-kidswatch: the watch's SIM (guardians CALL it — a normal,
            # visible call), whether its SOS button calls anyone, an active SOS
            "sim_phone": w.sim_phone or "",
@@ -216,17 +222,25 @@ class WatchListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        from .models import KidsWatch
+        from .models import KidsWatch, SchoolPlan
+        from . import billing, req_memo
         if not flag_on(request.user):
             return _off()
         now = timezone.now()
-        own = list(KidsWatch.objects.filter(owner=request.user))
-        qs = KidsWatch.objects.exclude(owner=request.user).select_related("owner")
-        if _json_contains_ok():
-            qs = qs.filter(guardian_ids__contains=[request.user.id])
-        shared = [w for w in qs[:2000] if KW.can_view_watch(request.user, w)]
-        return R({"watches": [_watch_json(w, request.user, now) for w in own + shared],
-                  "month_credits": KW.month_credits()})
+        # speed359: read-only — the owner row comes with each watch, the
+        # plan ids in one query, each Circle check / guardian list and the
+        # pricing row once per request. Same rows, same bytes.
+        with req_memo.scope(), billing.config_scope():
+            own = list(KidsWatch.objects.filter(owner=request.user).select_related("owner"))
+            qs = KidsWatch.objects.exclude(owner=request.user).select_related("owner")
+            if _json_contains_ok():
+                qs = qs.filter(guardian_ids__contains=[request.user.id])
+            shared = [w for w in qs[:2000] if KW.can_view_watch(request.user, w)]
+            rows = own + shared
+            plan_ids = dict(SchoolPlan.objects.filter(watch_id__in=[w.id for w in rows])
+                            .values_list("watch_id", "id")) if rows else {}
+            return R({"watches": [_watch_json(w, request.user, now, plan_ids) for w in rows],
+                      "month_credits": KW.month_credits()})
 
     def post(self, request):
         from .models import KidsWatch, User
@@ -664,9 +678,15 @@ class PlanListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        from .models import SchoolPlan
+        from . import req_memo
         if not school_on(request.user):
             return _off()
+        # speed359: read-only — each Circle check / watcher list once per request
+        with req_memo.scope():
+            return self._list(request)
+
+    def _list(self, request):
+        from .models import SchoolPlan
         now = timezone.now()
         mine = list(SchoolPlan.objects.filter(owner=request.user)
                     .select_related("owner", "child_user", "watch"))

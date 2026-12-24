@@ -91,7 +91,7 @@ def _run_out(run, lang, detail=False):
          "created_at": run.created_at.isoformat(),
          "finished_at": run.finished_at.isoformat() if run.finished_at else None,
          "feedback": run.feedback,
-         "approvals": [_ap_out(a, lang) for a in run.approvals.filter(status="pending")]}
+         "approvals": [_ap_out(a, lang) for a in RN.pending_approvals(run)]}
     cr = RN.crisis_of(run)
     if cr:
         # AF-3: the helpline card + the (never automatic) "tell my family" offer
@@ -112,7 +112,10 @@ def _run_out(run, lang, detail=False):
 def _shares(run):
     from ..logic import business_khata as K
     out = []
-    for s in run.steps.filter(kind="tool", state="done").order_by("no"):
+    pf = getattr(run, "_out_pf", None)       # speed-16-37: read once by RN.prefetch_out
+    steps = pf["tool_steps"] if pf is not None else \
+        run.steps.filter(kind="tool", state="done").order_by("no")
+    for s in steps:
         r = (T.unseal(s.result_sealed) or {}).get("r") or {}
         if r.get("prepared") and r.get("share_text"):
             to = r.get("share_to") or ""
@@ -249,7 +252,10 @@ def _estimate(user):
 
 class ToolsView(_Gated):
     def get(self, request):
-        return Response({"version": 1, "estimate": _estimate(request.user),
+        from .. import billing
+        with billing.config_scope():     # speed-16-37: one pricing-config read
+            est = _estimate(request.user)
+        return Response({"version": 1, "estimate": est,
                          "topics": {k: {"label": TP.label(k, req_lang(request)),
                                         "tools": list(v["tools"])} for k, v in TP.TOPICS.items()},
                          "tools": [t.spec() for t in TL.TOOLS]})
@@ -271,6 +277,8 @@ class RunsView(_Gated):
         from ..models import AgentRun
         lang = req_lang(request)
         rows = AgentRun.objects.filter(user=request.user).select_related("goal")[:20]
+        # speed-16-37: the per-run reads of the cards in 3 queries for all runs
+        rows = RN.prefetch_out(rows, user=request.user)
         return Response({"runs": [_run_out(r, lang) for r in rows]})
 
 
@@ -284,7 +292,8 @@ def _my_run(request, pk):
 
 class RunView(_Gated):
     def get(self, request, pk):
-        return Response(_run_out(_my_run(request, pk), req_lang(request), detail=True))
+        run = RN.prefetch_out([_my_run(request, pk)], user=request.user)[0]   # speed-16-37
+        return Response(_run_out(run, req_lang(request), detail=True))
 
 
 class RunCancelView(_Gated):
@@ -323,8 +332,11 @@ class ApprovalsView(_Gated):
     def get(self, request):
         from ..models import AgentApproval
         lang = req_lang(request)
-        rows = (AgentApproval.objects.filter(user=request.user, status="pending")
-                .select_related("run", "run__goal", "step")[:20])
+        rows = list(AgentApproval.objects.filter(user=request.user, status="pending")
+                    .select_related("run", "run__goal", "step")[:20])
+        for a in rows:
+            if a.run.user_id == request.user.pk:
+                a.run.user = request.user      # speed-16-37: the owner row is not read again
         return Response({"approvals": [_ap_out(a, lang) for a in rows]})
 
 
@@ -353,8 +365,10 @@ def _biz_on(request):
 class BizBriefView(_Gated):
     def get(self, request):
         from . import bizops as BZ
+        from .. import billing
         _biz_on(request)
-        return Response(BZ.card(request.user, req_lang(request), play=is_play_flavour(request)))
+        with billing.config_scope():     # speed-16-37: one pricing-config read
+            return Response(BZ.card(request.user, req_lang(request), play=is_play_flavour(request)))
 
 
 class BizActView(_Gated):

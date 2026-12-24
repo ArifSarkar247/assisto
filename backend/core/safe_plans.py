@@ -88,8 +88,12 @@ def _row(user, collection=STATE, lock=False):
 
 def get_state(user, now=None):
     from .models import PaCollectionItem
-    row = PaCollectionItem.objects.filter(user=user, collection=STATE).order_by("id").first()
-    s = dict(row.data or {}) if row else {}
+    from .req_memo import memo   # speed4252: one read per read-only request
+
+    def read():
+        row = PaCollectionItem.objects.filter(user=user, collection=STATE).order_by("id").first()
+        return dict(row.data or {}) if row else {}
+    s = memo(("safe_plans.state", user.pk), read)
     return SP.roll_period(s, SP.period_key(_local(_now(now))))
 
 
@@ -245,8 +249,10 @@ def plan_features(user, now=None):
 
 
 # ---------------------------------------------------------------- charging
-def _school_left(c, child_id, now):
-    if not child_id or not school_for_child(child_id, now, c):
+def _school_left(c, child_id, now, covered=None):
+    """`covered` = the caller already knows the child's school code is active
+    (speed4252: status() checked it a line before)."""
+    if not child_id or not (covered or school_for_child(child_id, now, c)):
         return 0
     from .models import PaCollectionItem
     row = PaCollectionItem.objects.filter(user_id=child_id, collection=SCHOOL_USE).first()
@@ -387,12 +393,13 @@ def status(user, now=None, play=False):
     s = get_state(user, now)
     nts = _ts(now)
     schools = []
-    for cid in sorted(_children_ids(user)):
+    kids = _children_ids(user)   # speed4252: once (was again for "children")
+    for cid in sorted(kids):
         code = school_for_child(cid, now, c)
         if code:
             schools.append({"child_id": cid, "code": code,
                             "name": c["schools"][code]["name"],
-                            "left": _school_left(c, cid, now)})
+                            "left": _school_left(c, cid, now, covered=code)})
     bal = SP.balance(c, s, _quota_plan(plan, src), nts)
     a = SP.ad_progress(s, SP.day_key(_local(now)))
     ok_ads, why = ads_eligible(user)
@@ -433,14 +440,14 @@ def status(user, now=None, play=False):
         "pack_products": c["packs"], "pack_valid_days": c["pack_valid_days"],
         "free_requests": c["free_requests"],
         "play_account_id": _play_account(user),
-        "children": _children_list(user),
+        "children": _children_list(user, kids),
     }
 
 
-def _children_list(user):
+def _children_list(user, kids=None):
     from .models import User
     try:
-        ids = list(_children_ids(user))[:20]
+        ids = list(kids if kids is not None else _children_ids(user))[:20]
         return [{"id": u.pk, "name": u.name or ""}
                 for u in User.objects.filter(pk__in=ids).order_by("name")]
     except Exception:

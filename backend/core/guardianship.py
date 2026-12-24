@@ -63,6 +63,11 @@ JOURNEY_LIVE = ("pending", "accepted", "active")
 
 
 def _peer_ok(owner_id, user_id):
+    from .req_memo import memo   # speed4252: once per pair per read-only request
+    return memo(("peer_ok", owner_id, user_id), lambda: _peer_ok_raw(owner_id, user_id))
+
+
+def _peer_ok_raw(owner_id, user_id):
     from .models import CircleMember
     if CircleMember.objects.filter(user_id=owner_id, peer_user_id=user_id,
                                    state="accepted", blocked=False).exists():
@@ -80,9 +85,33 @@ def _edge(owner, peer):
     from .models import CircleMember
     if owner is None or peer is None:
         return None
-    return (CircleMember.objects
-            .filter(user=owner, peer_user=peer, state="accepted", blocked=False)
-            .first())
+    from .req_memo import memo   # speed4252
+    return memo(("edge", owner.pk, peer.pk), lambda: (
+        CircleMember.objects.filter(user=owner, peer_user=peer, state="accepted",
+                                    blocked=False).first()))
+
+
+def prime_edges(user, peer_ids):
+    """speed359: `user`'s edge to each peer AND each peer's edge back, read in
+    two queries into the request memo (verified_parent / _edge then read
+    none). Same pick as _edge's `.first()` (CircleMember's ordering). Does
+    nothing outside a req_memo scope."""
+    from .models import CircleMember
+    from .req_memo import active, prime
+    ids = [int(i) for i in peer_ids if i]
+    if user is None or not ids or not active():
+        return
+    order = list(CircleMember._meta.ordering or ["pk"])
+    fwd, back = {}, {}
+    for e in CircleMember.objects.filter(user=user, peer_user_id__in=ids, state="accepted",
+                                         blocked=False).order_by(*order):
+        fwd.setdefault(e.peer_user_id, e)
+    for e in CircleMember.objects.filter(user_id__in=ids, peer_user=user, state="accepted",
+                                         blocked=False).order_by(*order):
+        back.setdefault(e.user_id, e)
+    for i in ids:
+        prime(("edge", user.pk, i), fwd.get(i))
+        prime(("edge", i, user.pk), back.get(i))
 
 
 def verified_parent(guardian, child):
@@ -142,7 +171,13 @@ def _name(viewer, user):
 
 # ------------------------------------------------------------- raw links
 def _links_for_child(child):
-    """[(guardian_user_id, source_dict)] for one child account."""
+    """[(guardian_user_id, source_dict)] for one child account.
+    speed4252: once per child per read-only request (core.req_memo)."""
+    from .req_memo import memo
+    return memo(("links_for_child", child.id), lambda: _links_for_child_raw(child))
+
+
+def _links_for_child_raw(child):
     from .models import JourneyRequest, KidsWatch, SchoolPlan, VehicleTracker
     out = []
     for w in KidsWatch.objects.filter(child_user=child).exclude(state="disabled"):
@@ -235,15 +270,17 @@ def guardians_of(child):
     child can remove them.  Ordered by name; nobody is listed twice."""
     from .models import User
     links = _links_for_child(child)
-    users = {u.id: u for u in User.objects.filter(pk__in={uid for uid, _ in links})}
+    # speed4252: the guardians AND whoever set each link up, in one query
+    # (an owner outside the guardian list was one query per source)
+    users = {u.id: u for u in User.objects.filter(
+        pk__in={uid for uid, _ in links} | {s["owner_id"] for _, s in links if s["owner_id"]})}
     rows = {}
     for uid, src in links:
         u = users.get(uid)
         if u is None:
             continue
         row = rows.setdefault(uid, {"id": uid, "name": _name(child, u), "sources": []})
-        owner = users.get(src["owner_id"]) or (
-            User.objects.filter(pk=src["owner_id"]).first())
+        owner = users.get(src["owner_id"])
         row["sources"].append({**{k: v for k, v in src.items() if k != "owner_id"},
                                "removable": _removable(src),
                                "set_up_by": _name(child, owner) if owner else ""})
@@ -276,7 +313,13 @@ def _peers_of(user):
 def children_of(guardian):
     """Every child `guardian` watches (own or shared), each with the OTHER
     guardians by name — "also watched by Dad".  Account-less children (a
-    watch with no child account) are keyed by the watch."""
+    watch with no child account) are keyed by the watch.
+    speed4252: computed once per read-only request (core.req_memo)."""
+    from .req_memo import memo
+    return memo(("children_of", guardian.id), lambda: _children_of(guardian))
+
+
+def _children_of(guardian):
     from .models import JourneyRequest, KidsWatch, SchoolPlan, User, VehicleTracker
     me = guardian.id
     owners = _peers_of(guardian) | {me}
@@ -333,7 +376,10 @@ def children_of(guardian):
         if cu is not None:
             k["name"] = _name(guardian, cu) or k["name"]
             others = [g for g in guardians_of(cu) if g["id"] != me]
-            k["co_guardians"] = [{"id": g["id"], "name": _co_name(guardian, g)}
+            # speed4252: the co-guardians' accounts in one query (was one each)
+            gusers = {u.id: u for u in User.objects.filter(pk__in=[g["id"] for g in others])} \
+                if others else {}
+            k["co_guardians"] = [{"id": g["id"], "name": _co_name(guardian, g, gusers)}
                                  for g in others]
             # small-features: a friend who only shared a one-off trip is
             # listed here while the trip lasts, but nobody may add a
@@ -349,9 +395,12 @@ def children_of(guardian):
     return out
 
 
-def _co_name(viewer, g):
-    from .models import User
-    u = User.objects.filter(pk=g["id"]).first()
+def _co_name(viewer, g, users=None):
+    if users is not None:
+        u = users.get(g["id"])
+    else:
+        from .models import User
+        u = User.objects.filter(pk=g["id"]).first()
     return _name(viewer, u) if u else g["name"]
 
 

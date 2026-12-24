@@ -140,6 +140,12 @@ SHARE_SECRET_VIP = os.getenv("SHARE_SECRET_VIP", "")
 SHARE_SECRET_PUBLIC = os.getenv("SHARE_SECRET_PUBLIC", "")
 SHARE_SECRET_ADMIN = os.getenv("SHARE_SECRET_ADMIN", "")
 SHARE_BOT_SECRET = os.getenv("SHARE_BOT_SECRET", "")
+# sharehook (22 Dec): ONE signing secret for the single URL
+# /api/v1/share/webhook (all three channels); also the fallback for a
+# per-channel URL whose own SHARE_SECRET_<CH> is unset. Unset = refused (503).
+SHARE_WEBHOOK_SECRET = os.getenv("SHARE_WEBHOOK_SECRET", "")
+SHARE_IMAGE_HOSTS = [h.strip().lower() for h in os.getenv(
+    "SHARE_IMAGE_HOSTS", "shareassisto.halaladz.com").split(",") if h.strip()]
 SHARE_DECISION_URL = os.getenv("SHARE_DECISION_URL", "")
 SHARE_SYNC = env_bool("SHARE_SYNC", False)
 # ---- /halaladz ----
@@ -301,6 +307,10 @@ MEDIA_X_ACCEL = env_bool("MEDIA_X_ACCEL", False)
 # aliasing this dir, then CIRCLE_BLOB_X_ACCEL=1 (see .phaseB/proposals/md1.md).
 CIRCLE_BLOB_ROOT = os.getenv("CIRCLE_BLOB_ROOT", str(BASE_DIR / "private" / "circle_blobs"))
 CIRCLE_BLOB_X_ACCEL = env_bool("CIRCLE_BLOB_X_ACCEL", False)
+# speed row 31 (perfmem): QuranEnc books (verbatim, re-checked against the
+# publisher's version every 24 h) also kept on disk, shared by the gunicorn
+# workers and kept across restarts (core/quran_bilingual.py). "" = off.
+QURAN_QE_DISK_DIR = os.getenv("QURAN_QE_DISK_DIR", str(BASE_DIR / "private" / "quran_qe"))
 # chat-actions: "Delete for everyone" window in minutes (WhatsApp ~2 days).
 # Enforced on the SERVER (1:1 + groups); the app reads it from the chat GET.
 CIRCLE_DELETE_EVERYONE_WINDOW_MIN = int(os.getenv("CIRCLE_DELETE_EVERYONE_WINDOW_MIN", "2880"))

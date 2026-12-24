@@ -134,11 +134,13 @@ def closed_text(order, lang):
 
 
 # ------------------------------------------------------------------ risk
-def risk_detail(order):
+def risk_detail(order, info=None):
     """Owner-only, honest: the counts behind the level (never shown to the
-    customer). Counts only — no other shop's name or order ever leaves."""
+    customer). Counts only — no other shop's name or order ever leaves.
+    `info` = this order's row of bizai_service.cod_risk_many() (a list)."""
     from . import bizai_service as BA
-    info = BA.cod_risk(order.customer_phone, exclude_order=order)
+    if info is None:
+        info = BA.cod_risk(order.customer_phone, exclude_order=order)
     d, r = info["delivered"], info["returned"]
     lvl = info["level"]
     if lvl == BA.NEW:
@@ -159,9 +161,45 @@ def _asks(order):
                                   direction="out", meta__cod_order=order.pk).order_by("-id")
 
 
-def state(order):
-    """For the owner's app: where the confirmation stands + the risk."""
-    m = _asks(order).first() if order.business_id else None
+def latest_asks(orders):
+    """speed-23-29: {order.pk: the newest ask message} for a list of orders —
+    one query per shop instead of one per order (== _asks(order).first())."""
+    from .models import Message
+    out, by_biz = {}, {}
+    for o in orders:
+        if o.business_id:
+            by_biz.setdefault(o.business_id, []).append(o.pk)
+    for bid, pks in by_biz.items():
+        for m in Message.objects.filter(thread__business_id=bid, kind=KIND_ASK, direction="out",
+                                        meta__cod_order__in=pks).order_by("-id"):
+            k = (m.meta or {}).get("cod_order")
+            if k in pks and k not in out:
+                out[k] = m
+    return out
+
+
+def state_many(orders):
+    """{order.pk: state(order)} for a list (2 queries per shop/phone, not per order)."""
+    from . import bizai_service as BA
+    orders = list(orders)
+    asks = latest_asks(orders)
+    try:
+        risks = BA.cod_risk_many(orders)
+    except Exception:  # noqa: BLE001 — then each order reads its own (and logs as before)
+        risks = {}
+    return {o.pk: state(o, ask=asks.get(o.pk), risk=risks.get(o.pk)) for o in orders}
+
+
+_UNSET = object()
+
+
+def state(order, ask=_UNSET, risk=None):
+    """For the owner's app: where the confirmation stands + the risk.
+    `ask` / `risk` = this order's rows of latest_asks() / cod_risk_many()."""
+    if ask is _UNSET:
+        m = _asks(order).first() if order.business_id else None
+    else:
+        m = ask if order.business_id else None
     out = {"stage": "none", "asked_at": None, "reminded_at": None, "answered_at": None,
            "auto_cancel_at": None, "send_status": "", "send_error": "",
            "can_ask": bool(order.business_id) and is_open_cod(order) and (
@@ -178,7 +216,7 @@ def state(order):
             out["auto_cancel_at"] = (datetime.fromtimestamp(meta["reminded_ts"], tz=dtz.utc)
                                      + CANCEL_AFTER).isoformat()
     try:
-        out["risk"] = risk_detail(order)
+        out["risk"] = risk_detail(order, info=risk)
     except Exception:  # noqa: BLE001 — the risk line never blocks the card
         log.exception("bizsales cod risk")
         out["risk"] = None

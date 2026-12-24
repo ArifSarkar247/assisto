@@ -178,8 +178,16 @@ def _task_out(it):
 
 
 def _list_tasks(proj):
-    return [_task_out(it) for it in _rows(proj.user_id, TASKS).order_by("id")[:MAX_LIST_TASKS]
-            if str((it.data or {}).get("project_id")) == str(proj.id)]
+    """The list's tasks (id order). rel36: filter by project FIRST, then cap
+    to the newest MAX_LIST_TASKS -- capping the owner's whole collection
+    first silently dropped newer tasks once they had 500+ rows anywhere."""
+    from django.db.models import Q
+    rows = _rows(proj.user_id, TASKS).filter(
+        Q(data__project_id=proj.id) | Q(data__project_id=str(proj.id))).order_by("-id")
+    out = [_task_out(it) for it in rows[:MAX_LIST_TASKS]
+           if str((it.data or {}).get("project_id")) == str(proj.id)]
+    out.reverse()
+    return out
 
 
 def _project_out(proj, user):
@@ -229,7 +237,7 @@ class SharedListView(APIView):
 
 
 _EDITABLE = ("title", "description", "status", "priority", "due", "progress",
-             "parent_id", "repeat", "est_min", "assignee_uid")
+             "parent_id", "repeat", "est_min", "assignee_uid", "repeat_day")
 
 
 def _clean_changes(body):
@@ -511,11 +519,18 @@ def save_planner_prefs(user, body):
 def _my_tasks(user):
     """Own tasks + tasks assigned to me on lists shared with me."""
     out = []
-    for it in _rows(user.id, TASKS).order_by("id")[:MAX_LIST_TASKS]:
+    # rel36: skip done / given-to-someone-else rows FIRST, then cap to the
+    # newest MAX_LIST_TASKS (capping first dropped new tasks after 500 rows)
+    for it in _rows(user.id, TASKS).order_by("-id").iterator(chunk_size=500):
         d = dict(it.data or {}, id=it.id)
         if TM._int_or_none(d.get("assignee_uid")) not in (None, user.id):
             continue        # on my shared list but given to someone else
+        if d.get("status") == TM.STATUS_DONE:
+            continue        # never in today's plan
         out.append(d)
+        if len(out) >= MAX_LIST_TASKS:
+            break
+    out.reverse()
     for row in _rows(user.id, SHAREDIN)[:50]:
         proj = _project((row.data or {}).get("project_id"))
         if _role(user, proj) != "member":
@@ -626,11 +641,12 @@ class PlannerPolishView(APIView):
             return _err(request, "empty", "আজকের পরিকল্পনায় কিছু নেই — আগে কাজ বা মিটিং যোগ করুন।",
                         "Nothing planned today — add a task or meeting first.")
         task = POLISH_TASK.replace("{lang}", "Bangla (Bangla digits)" if lang == "bn" else "English")
+        meta = {}
         try:
             text, _cost = ai.generate(task, data=DP.ai_data(plan), tier="cheap", max_tokens=400,
                                       feature="day_planner", user=request.user,
                                       charge_action="day_plan_polish", pii=True,
-                                      digits="bn" if lang == "bn" else None)
+                                      digits="bn" if lang == "bn" else None, out_meta=meta)
         except ai.AIUnavailable as e:
             msg = {"no_key": ("AI এখনো যুক্ত হয়নি — নিয়ম-মাফিক পরিকল্পনাটি ঠিকই আছে।",
                               "AI is not connected yet — your rule-based plan still works."),
@@ -642,8 +658,40 @@ class PlannerPolishView(APIView):
                                            "Couldn't polish with AI now — no credits were used."))
             return Response({"ok": False, "reason": e.reason, "detail": pick(lang, bn_m, en_m)},
                             status=402 if e.reason == "credits" else 503)
-        lines = [ln.strip()[2:].strip() if ln.strip().startswith("- ") else ln.strip()
-                 for ln in str(text or "").splitlines() if ln.strip()][:5]
-        return Response({"ok": True, "advice": lines, "charged": _polish_cost(),
+        raw = [ln.strip() for ln in str(text or "").splitlines() if ln.strip()]
+        charged = int(meta.get("charged") or 0)
+        cut = bool(meta.get("truncated"))
+        if cut:
+            # rel36 / owner rule: a cut reply never ends mid-word and is never
+            # charged as complete -- drop the cut last line, give the credits
+            # back (same lots as the charge)
+            raw = raw[:-1]
+            _polish_refund(request.user, meta, "day_plan_polish_cut")
+            charged = 0
+        lines = [ln[2:].strip() if ln.startswith("- ") else ln for ln in raw][:5]
+        lines = [ln for ln in lines if ln]
+        if not lines:
+            if not cut:
+                _polish_refund(request.user, meta, "day_plan_polish_empty")
+            return Response({"ok": False, "reason": "cut" if cut else "empty",
+                             "detail": pick(lang, "এখন AI দিয়ে সাজানো গেল না — কোনো ক্রেডিট কাটা হয়নি।",
+                                            "Couldn't polish with AI now — no credits were used.")},
+                            status=503)
+        try:
+            request.user.refresh_from_db(fields=["ai_credits"])
+        except Exception:  # noqa: BLE001 — balance is informational
+            pass
+        return Response({"ok": True, "advice": lines, "charged": charged, "cut": cut,
                          "balance": int(getattr(request.user, "ai_credits", 0) or 0),
                          "ai": True})
+
+
+def _polish_refund(user, meta, why):
+    """Give back what ai.generate charged for a reply we cannot use (same
+    pattern as mktengine_service._refund)."""
+    charged = int((meta or {}).get("charged") or 0)
+    if user is not None and charged > 0:
+        from . import billing
+        billing.credit(user, "adjust", charged, note="ai_refund:" + why,
+                       spend_ref=(meta or {}).get("spend_ref") or None)
+    return charged
