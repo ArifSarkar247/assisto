@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../ds/ds.dart';
+import '../l10n/app_localizations.dart';
 import '../theme.dart';
 import 'notif_models.dart';
 
@@ -21,78 +22,78 @@ class NotifFeedCard extends StatelessWidget {
     final time = notifAgo(context, event.timeIso);
 
     final ds = DsTokens.of(context);
-    // designv2: alive DS card; unread = soft primary tint + pulsing dot
+    final t = AppLocalizations.of(context);
+    final tx = Theme.of(context).textTheme;
+    // design-1-6-55 (row 6): a small type line on top ("Family alert"), the
+    // time on the right of it (it was a third grey line under the text), the
+    // unread dot next to the time; unread text in full colour, read muted.
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.sm),
       child: DsSurface(
         onTap: onTap,
         color: event.seen ? null : ds.primarySoft,
-        padding: const EdgeInsets.all(Gap.md),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                  color: vis.tint.withValues(alpha: ds.isDark ? 0.22 : 0.12),
-                  borderRadius: BorderRadius.circular(DsRadius.card),
-                ),
-                child: Icon(vis.icon, color: vis.tint, size: 22),
+        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, Gap.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 44,
+              width: 44,
+              decoration: BoxDecoration(
+                color: vis.tint.withValues(alpha: ds.isDark ? 0.22 : 0.12),
+                shape: BoxShape.circle,
               ),
-              const SizedBox(width: Gap.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                    color: ds.text,
-                                    fontWeight: event.seen
-                                        ? FontWeight.w600
-                                        : FontWeight.w700),
-                          ),
+              child: Icon(vis.icon, color: vis.tint, size: 22),
+            ),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          notifTypeLabel(t, event.type),
+                          style: tx.labelMedium?.copyWith(
+                              color: ds.muted, fontWeight: FontWeight.w600),
                         ),
-                        if (!event.seen) ...[
-                          const SizedBox(width: Gap.sm),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: DsStatusDot(color: ds.primary, size: 8, pulse: false), // a list: static (cheap)
-                          ),
-                        ],
+                      ),
+                      if (time.isNotEmpty) ...[
+                        const SizedBox(width: Gap.sm),
+                        Text(
+                          time,
+                          style: tx.labelMedium?.copyWith(
+                              color: event.seen ? ds.muted : ds.primaryInk,
+                              fontWeight: event.seen ? null : FontWeight.w700),
+                        ),
                       ],
+                      if (!event.seen) ...[
+                        const SizedBox(width: 6),
+                        DsStatusDot(color: ds.primary, size: 10, pulse: false), // a list: static (cheap)
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    title,
+                    style: tx.titleSmall?.copyWith(
+                        color: ds.text,
+                        fontWeight: event.seen ? FontWeight.w600 : FontWeight.w800),
+                  ),
+                  if (body.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      body,
+                      style: tx.bodyMedium?.copyWith(
+                          color: event.seen ? ds.muted : ds.text, height: 1.35),
                     ),
-                    if (body.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        body,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: ds.muted, height: 1.3),
-                      ),
-                    ],
-                    if (time.isNotEmpty) ...[
-                      const SizedBox(height: Gap.xs),
-                      Text(
-                        time,
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelSmall
-                            ?.copyWith(color: ds.muted),
-                      ),
-                    ],
                   ],
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
+        ),
       ),
     );
   }

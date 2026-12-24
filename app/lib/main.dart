@@ -41,6 +41,7 @@ import 'ads/ads_service.dart' show AdsService;
 import 'services/home_widget_service.dart';
 import 'services/security_guard.dart' show SecurityHeartbeat;
 import 'services/startup_guard.dart';
+import 'screens/app_loading_screen.dart'; // design-1-6-55
 import 'home_api.dart';
 import 'widgets/a11y_prefs.dart';
 import 'offline/offline_strip.dart'; // offline1st
@@ -717,7 +718,9 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     if (app.loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      // design-1-6-55 (row 55): continues the native splash (brand gradient
+      // + logo) and says so when this start is a safe-mode recovery.
+      return const AppLoadingScreen();
     }
     // invite-join: an invited person goes straight to "Join X's circle"
     // (that screen has its own language switch).

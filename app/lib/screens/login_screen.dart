@@ -157,153 +157,210 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
+    final smsCode = !_register && (_otp?.smsEnabled ?? false);
+    final emailCode = !smsCode && !_register && (_otp?.emailEnabled ?? false);
+    // design-1-6-55 (row 55): one clear path. The form sits in one card
+    // (title, fields with icons, "Forgot password?" right under the password,
+    // the error in a tinted box, ONE main button); the other ways in are
+    // full-width outlined buttons under an "or" line (they were four
+    // look-alike text links); "New here?" is its own line at the bottom.
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: 12),
-                  Center(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(26),
-                      child: Image.asset('assets/branding/new_logo.png',
-                          width: 104, height: 104, fit: BoxFit.cover),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text('Assisto',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 4),
-                  Text(t.loginMotto, textAlign: TextAlign.center),
-                  const SizedBox(height: 28),
-                  Text(_register ? t.register : t.login,
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 16),
-                  if (_register) ...[
-                    TextField(
-                      controller: _name,
-                      decoration: InputDecoration(labelText: t.name),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _phone,
-                      keyboardType: TextInputType.phone,
-                      decoration: InputDecoration(labelText: t.phoneOptional),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(labelText: t.emailOptional),
-                    ),
-                  ] else
-                    // tl1: identifiers = Android resource-ids for Test Lab Robo.
-                    RoboId(id: 'tl_login_id',
-                      child: TextField(
-                        controller: _identifier,
-                        decoration: InputDecoration(labelText: t.phoneOrEmail),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.asset('assets/branding/new_logo.png',
+                            width: 56, height: 56, cacheWidth: 168, fit: BoxFit.cover),
                       ),
-                    ),
-                  const SizedBox(height: 12),
-                  RoboId(id: 'tl_login_password',
-                    child: ObscureTextField(
-                      controller: _password,
-                      decoration: InputDecoration(labelText: t.password),
-                    ),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 12),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(_error!,
-                          key: const Key('login-error'),
-                          style: AType.bodyMedium.copyWith(
-                              color: Theme.of(context).colorScheme.error)),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  RoboId(id: 'tl_login_submit',
-                    child: FilledButton(
-                    onPressed: _busy ? null : _submit,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: _busy
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2))
-                          : Text(_register ? t.register : t.login),
-                    ),
-                  ),
+                      const SizedBox(width: 12),
+                      Text('Assisto',
+                          style: tx.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.w800, color: ds.text)),
+                    ],
                   ),
                   const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: _busy
-                        ? null
-                        : () => setState(() {
-                              _register = !_register;
-                              _error = null;
-                            }),
-                    child: Text(_register ? t.haveAccount : t.noAccount),
+                  Text(t.loginMotto,
+                      textAlign: TextAlign.center,
+                      style: tx.bodyMedium?.copyWith(color: ds.muted)),
+                  const SizedBox(height: 20),
+                  DsCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(_register ? t.register : t.login,
+                            style: tx.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w800, color: ds.text)),
+                        const SizedBox(height: 16),
+                        if (_register) ...[
+                          TextField(
+                            controller: _name,
+                            decoration: InputDecoration(
+                                labelText: t.name,
+                                prefixIcon: const Icon(Icons.person_outline_rounded)),
+                          ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _phone,
+                            keyboardType: TextInputType.phone,
+                            decoration: InputDecoration(
+                                labelText: t.phoneOptional,
+                                prefixIcon: const Icon(Icons.phone_android_rounded)),
+                          ),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: _email,
+                            keyboardType: TextInputType.emailAddress,
+                            decoration: InputDecoration(
+                                labelText: t.emailOptional,
+                                prefixIcon: const Icon(Icons.alternate_email_rounded)),
+                          ),
+                        ] else
+                          // tl1: identifiers = Android resource-ids for Test Lab Robo.
+                          RoboId(id: 'tl_login_id',
+                            child: TextField(
+                              controller: _identifier,
+                              decoration: InputDecoration(
+                                  labelText: t.phoneOrEmail,
+                                  prefixIcon: const Icon(Icons.person_outline_rounded)),
+                            ),
+                          ),
+                        const SizedBox(height: 12),
+                        RoboId(id: 'tl_login_password',
+                          child: ObscureTextField(
+                            controller: _password,
+                            decoration: InputDecoration(
+                                labelText: t.password,
+                                prefixIcon: const Icon(Icons.lock_outline_rounded)),
+                          ),
+                        ),
+                        if (!_register)
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: TextButton(
+                              onPressed: _busy
+                                  ? null
+                                  // recovery: choose SMS or verified email; lost
+                                  // phone -> support recovery (email-link reset is
+                                  // one tap further: "Use my email address")
+                                  : () => Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (_) => const ForgotPasswordScreen())),
+                              child: Text(t.resetForgotLink),
+                            ),
+                          )
+                        else
+                          const SizedBox(height: 12),
+                        if (_error != null) ...[
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: scheme.error.withValues(alpha: ds.isDark ? 0.16 : 0.08),
+                              borderRadius: BorderRadius.circular(DsRadius.card),
+                              border: Border.all(color: scheme.error.withValues(alpha: 0.4)),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(Icons.error_outline_rounded, color: scheme.error, size: 20),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Semantics(
+                                    liveRegion: true,
+                                    child: Text(_error!,
+                                        key: const Key('login-error'),
+                                        style: AType.bodyMedium.copyWith(color: scheme.error)),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        RoboId(id: 'tl_login_submit',
+                          child: FilledButton(
+                            onPressed: _busy ? null : _submit,
+                            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                            child: _busy
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(strokeWidth: 2))
+                                : Text(_register ? t.register : t.login),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  if (!_register)
-                    TextButton(
-                      onPressed: _busy
-                          ? null
-                          // recovery: choose SMS or verified email; lost
-                          // phone -> support recovery (email-link reset is
-                          // one tap further: "Use my email address")
-                          : () => Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => const ForgotPasswordScreen())),
-                      child: Text(t.resetForgotLink),
-                    ),
-                  // framebar: honest one-time-code sign-in — SMS only when
-                  // the gateway is live; email codes when SMS is off; no
-                  // button at all when neither can send (never a dead end).
-                  if (!_register && (_otp?.smsEnabled ?? false))
-                    TextButton.icon(
-                      key: const Key('login-with-sms'),
-                      onPressed: _busy
-                          ? null
-                          : () => _openCodeSignIn(MaterialPageRoute<String>(
-                              builder: (_) =>
-                                  OtpLoginScreen(backend: widget.otpBackend))),
-                      icon: const Icon(Icons.sms_rounded, size: 18),
-                      label: Text(t.otpLoginWithSms),
-                    )
-                  else if (!_register && (_otp?.emailEnabled ?? false))
-                    TextButton.icon(
-                      key: const Key('login-with-email-code'),
-                      onPressed: _busy
-                          ? null
-                          : () => _openCodeSignIn(MaterialPageRoute<String>(
-                              builder: (_) => OtpLoginScreen(
-                                  backend: widget.otpBackend,
-                                  emailMode: true))),
-                      icon: const Icon(Icons.email_rounded, size: 18),
-                      label: Text(t.fbLoginWithEmailCode),
-                    ),
-                  // circle-extras (row 50): sign in by linking to the main
-                  // phone (QR / 8-character code) — no password, no SMS.
-                  if (!_register)
-                    TextButton.icon(
+                  if (!_register) ...[
+                    const SizedBox(height: 20),
+                    Row(children: [
+                      Expanded(child: Divider(color: ds.border)),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(t.loginOrDivider,
+                            style: tx.labelLarge?.copyWith(color: ds.muted)),
+                      ),
+                      Expanded(child: Divider(color: ds.border)),
+                    ]),
+                    const SizedBox(height: 12),
+                    // framebar: honest one-time-code sign-in — SMS only when
+                    // the gateway is live; email codes when SMS is off; no
+                    // button at all when neither can send (never a dead end).
+                    if (smsCode)
+                      _altButton(
+                        key: const Key('login-with-sms'),
+                        icon: Icons.sms_rounded,
+                        label: t.otpLoginWithSms,
+                        onTap: () => _openCodeSignIn(MaterialPageRoute<String>(
+                            builder: (_) => OtpLoginScreen(backend: widget.otpBackend))),
+                      )
+                    else if (emailCode)
+                      _altButton(
+                        key: const Key('login-with-email-code'),
+                        icon: Icons.email_rounded,
+                        label: t.fbLoginWithEmailCode,
+                        onTap: () => _openCodeSignIn(MaterialPageRoute<String>(
+                            builder: (_) => OtpLoginScreen(
+                                backend: widget.otpBackend, emailMode: true))),
+                      ),
+                    if (smsCode || emailCode) const SizedBox(height: 10),
+                    // circle-extras (row 50): sign in by linking to the main
+                    // phone (QR / 8-character code) — no password, no SMS.
+                    _altButton(
                       key: const Key('login-link-phone'),
+                      icon: Icons.qr_code_scanner_rounded,
+                      label: t.dlkLoginEntry,
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => const LinkPhoneScreen())),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  Center(
+                    child: TextButton(
                       onPressed: _busy
                           ? null
-                          : () => Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => const LinkPhoneScreen())),
-                      icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
-                      label: Text(t.dlkLoginEntry),
+                          : () => setState(() {
+                                _register = !_register;
+                                _error = null;
+                              }),
+                      style: TextButton.styleFrom(
+                          textStyle: tx.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                      child: Text(_register ? t.haveAccount : t.noAccount,
+                          textAlign: TextAlign.center),
                     ),
+                  ),
                 ],
               ),
             ),
@@ -312,4 +369,23 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+
+  /// design-1-6-55: another way to sign in — full width, same height as the
+  /// main button, clearly secondary (outlined).
+  Widget _altButton({
+    required Key key,
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) =>
+      OutlinedButton.icon(
+        key: key,
+        onPressed: _busy ? null : onTap,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(50),
+          alignment: Alignment.center,
+        ),
+        icon: Icon(icon, size: 20),
+        label: Text(label, textAlign: TextAlign.center),
+      );
 }

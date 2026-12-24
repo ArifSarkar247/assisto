@@ -24,6 +24,7 @@ import 'package:assisto/widgets/bn_day_periods.dart';
 import 'package:assisto/updater.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/login_screen.dart';
+import 'package:assisto/screens/app_loading_screen.dart'; // design-1-6-55
 import 'package:assisto/screens/otp/otp_verify_screen.dart';
 import 'package:assisto/screens/otp/email_verify_screen.dart'; // emailrel
 import 'package:assisto/screens/otp/otp_login_screen.dart';
@@ -647,6 +648,10 @@ Map<String, GallerySpec> gallerySpecs() {
   // name -> (builder, mode, fullMatrix)
   return <String, GallerySpec>{
     'login': (build: (_) => const LoginScreen(), mode: FakeMode.data, full: true),
+    // design-1-6-55 (row 55): the start-up screen while the saved sign-in is
+    // read, and the same after a start that never reached home (safe mode).
+    'app_loading': (build: (_) => const AppLoadingScreen(safeMode: false), mode: FakeMode.data, full: true),
+    'app_loading_safe': (build: (_) => const AppLoadingScreen(safeMode: true), mode: FakeMode.data, full: true),
     'language_picker': (build: (_) => const LanguagePickerScreen(), mode: FakeMode.data, full: true),
     'home_welcome': (build: (_) => const HomeScreen(), mode: FakeMode.data, full: true),
     'notification_centre': (build: (_) => const NotificationCentreScreen(), mode: FakeMode.data, full: true),

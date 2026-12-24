@@ -35,7 +35,12 @@ final _before = _side == 'before';
 typedef _Act = Future<void> Function(WidgetTester tester, AppLocalizations t);
 
 class _Extra {
-  const _Extra(this.build, {this.mode = FakeMode.data, this.act, this.beforeOnly = false});
+  const _Extra(
+    this.build, {
+    this.mode = FakeMode.data,
+    this.act,
+    this.beforeOnly = false,
+  });
   final Widget Function() build;
   final FakeMode mode;
   final _Act? act;
@@ -43,7 +48,9 @@ class _Extra {
 }
 
 Future<void> _settle(WidgetTester tester) async {
-  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 400)),
+  );
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 80));
   }
@@ -104,7 +111,8 @@ final _extras = <String, _Extra>{
 
 void main() {
   final skip = _out == null || _side == null;
-  final only = (_only == null || _only.isEmpty) ? null : _only.split(',').toSet();
+  final o = _only;
+  final only = (o == null || o.isEmpty) ? null : o.split(',').toSet();
 
   setUpAll(() async {
     if (skip) return;
@@ -117,18 +125,34 @@ void main() {
     if (x.beforeOnly && !_before) return;
     for (final lang in ['bn', 'en']) {
       for (final br in [Brightness.light, Brightness.dark]) {
-        testWidgets('extra shot $name $lang ${br.name}', skip: skip, (tester) async {
+        testWidgets('extra shot $name $lang ${br.name}', skip: skip, (
+          tester,
+        ) async {
           debugDisableShadows = false;
           final key = GlobalKey();
-          await galleryPump(tester, name, lang, br, x.build(), x.mode, key: key);
+          await galleryPump(
+            tester,
+            name,
+            lang,
+            br,
+            x.build(),
+            x.mode,
+            key: key,
+          );
           if (x.act != null) {
             await x.act!(tester, lookupAppLocalizations(Locale(lang)));
           }
-          final boundary = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-          final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 2.0)) as ui.Image;
-          final bytes = await tester.runAsync(() => image.toByteData(format: ui.ImageByteFormat.png));
-          File('$_out/${name}_${lang}_${br == Brightness.light ? 'light' : 'dark'}.png')
-              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          final boundary =
+              key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+          final image = await tester.runAsync(
+            () => boundary.toImage(pixelRatio: 2.0),
+          ) as ui.Image;
+          final bytes = await tester.runAsync(
+            () => image.toByteData(format: ui.ImageByteFormat.png),
+          );
+          File(
+            '$_out/${name}_${lang}_${br == Brightness.light ? 'light' : 'dark'}.png',
+          ).writeAsBytesSync(bytes!.buffer.asUint8List());
           image.dispose();
           debugDisableShadows = true;
         });

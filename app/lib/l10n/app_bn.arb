@@ -26882,5 +26882,20 @@
   "shareFieldNotNumber": "একটি সংখ্যা লিখুন",
   "shareFieldPositive": "০-এর বেশি হতে হবে",
   "shareUpdateHint": "এই কার্ডের সবকিছু দেখতে Assisto আপডেট করুন।",
-  "shareJoin": "যোগ দিন"
+  "shareJoin": "যোগ দিন",
+  "startOpeningLabel": "Assisto খুলছে",
+  "startSafeModeNote": "গতবার Assisto ঠিকমতো খোলেনি, তাই এবার নিরাপদভাবে চালু হচ্ছে। কয়েক সেকেন্ড বেশি লাগতে পারে।",
+  "langPickEnglishBangla": "ইংরেজি",
+  "loginOrDivider": "অথবা",
+  "notifNewCount": "{count}টি নতুন",
+  "notifAllSeen": "সব দেখা হয়ে গেছে",
+  "pushSetStatusOn": "চালু",
+  "pushSetStatusOff": "বন্ধ",
+  "pushSetStatusOnOpen": "অ্যাপ খুললে",
+  "pushSetSectionStatus": "অবস্থা",
+  "pushSetSectionMore": "কিছু যেন বাদ না পড়ে",
+  "pushSetSummaryOk": "নোটিফিকেশন ঠিকমতো আসছে",
+  "pushSetSummaryOkBody": "মেসেজ, কল, রিমাইন্ডার ও পরিবারের সতর্কতা আপনার কাছে পৌঁছাবে।",
+  "pushSetSummaryIssues": "{count}টি জিনিস দেখে নিন",
+  "pushSetSummaryIssuesBody": "ঠিক না হওয়া পর্যন্ত কিছু সতর্কতা শুধু অ্যাপ খুললে দেখা যাবে।"
 }

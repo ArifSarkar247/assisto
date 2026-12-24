@@ -18,6 +18,7 @@ import '../widgets/notif_models.dart';
 import '../widgets/notif_reminder_card.dart';
 import '../widgets/notif_feed_card.dart';
 import '../push/push_payload.dart' show PushRouting;
+import '../push/push_settings_screen.dart'; // design-1-6-55
 import '../halaladz/halaladz_api.dart' show hzSafeUri; // halaladz
 import '../halaladz/halaladz_support_screen.dart'; // halaladz
 
@@ -137,6 +138,17 @@ class _NotificationCentreScreenState extends State<NotificationCentreScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text(t.notifCentreTitle),
+        // design-1-6-55 (row 6): the notification settings one tap away
+        // from the bell screen (they were only deep inside Settings).
+        actions: [
+          IconButton(
+            key: const ValueKey('notif_open_settings'),
+            tooltip: t.pushSetTitle,
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const PushSettingsScreen())),
+          ),
+        ],
         bottom: TabBar(
           controller: _tabs,
           isScrollable: true, // design3: full labels at 2.0x, never cut
@@ -413,6 +425,16 @@ class _RemindersTabState extends State<_RemindersTab>
               tint: Brand.success,
             )
           else ...[
+            // design-1-6-55: what was MISSED comes first (it was last, below
+            // the fold), then today, then later.
+            _Section(
+              title: t.notifSectionMissed,
+              items: missed,
+              overdue: true,
+              onDone: _done,
+              onSnooze: _snooze,
+              onOpen: _open,
+            ),
             _Section(
               title: t.notifSectionToday,
               items: today,
@@ -423,14 +445,6 @@ class _RemindersTabState extends State<_RemindersTab>
             _Section(
               title: t.notifSectionUpcoming,
               items: upcoming,
-              onDone: _done,
-              onSnooze: _snooze,
-              onOpen: _open,
-            ),
-            _Section(
-              title: t.notifSectionMissed,
-              items: missed,
-              overdue: true,
               onDone: _done,
               onSnooze: _snooze,
               onOpen: _open,
@@ -470,13 +484,33 @@ class _Section extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: Gap.md, bottom: Gap.sm),
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: overdue ? scheme.error : scheme.ds.text, // a11y1: AA red
-                ),
-          ),
+          child: Row(children: [
+            Flexible(
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: overdue ? scheme.error : scheme.ds.text, // a11y1: AA red
+                    ),
+              ),
+            ),
+            const SizedBox(width: Gap.sm),
+            // design-1-6-55: how many, at a glance
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+              decoration: BoxDecoration(
+                color: (overdue ? scheme.ds.dangerInk : scheme.ds.primaryInk)
+                    .withValues(alpha: scheme.ds.isDark ? 0.24 : 0.12),
+                borderRadius: BorderRadius.circular(DsRadius.chip),
+              ),
+              child: Text(
+                notifLocalizeDigits(context, '${items.length}'),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: overdue ? scheme.ds.dangerInk : scheme.ds.primaryInk),
+              ),
+            ),
+          ]),
         ),
         for (final r in items)
           NotifReminderCard(
@@ -667,7 +701,20 @@ class _FeedTabState extends State<_FeedTab>
           padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, 0),
           child: Row(
             children: [
-              const Spacer(),
+              // design-1-6-55: how many are new, left; "Mark all read", right
+              Expanded(
+                child: Text(
+                  anyUnseen
+                      ? t.notifNewCount(notifLocalizeDigits(
+                          context, '${_events.where((e) => !e.seen).length}'))
+                      : t.notifAllSeen,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: anyUnseen
+                          ? DsTokens.of(context).primaryInk
+                          : DsTokens.of(context).muted),
+                ),
+              ),
               TextButton.icon(
                 onPressed: anyUnseen ? _markAllRead : null,
                 icon: const Icon(Icons.done_all_rounded, size: 18),

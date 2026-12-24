@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
+import '../ds/ds.dart';
 import '../theme.dart';
 import 'notif_models.dart';
 
@@ -24,94 +25,145 @@ class NotifReminderCard extends StatelessWidget {
     this.overdue = false,
   });
 
+  /// design-1-6-55 (row 6): the icon says WHAT the reminder is about
+  /// (medicine, a subscription, a meeting …) instead of one alarm clock for all.
+  static IconData moduleIcon(String? module) {
+    switch (module) {
+      case 'family':
+      case 'medicine':
+      case 'family_care':
+        return Icons.medication_rounded;
+      case 'subscriptions':
+        return Icons.autorenew_rounded;
+      case 'meetings':
+      case 'calendar':
+        return Icons.event_rounded;
+      case 'money':
+      case 'bills':
+      case 'billing':
+        return Icons.receipt_long_rounded;
+      case 'birthdays':
+        return Icons.cake_rounded;
+      case 'business':
+      case 'khata':
+        return Icons.storefront_rounded;
+      default:
+        return Icons.alarm_rounded;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
     final title = pickText(context, reminder.title);
     final when = notifWhen(context, reminder.whenIso);
     final canOpen = (reminder.route ?? '').isNotEmpty;
+    // design-1-6-55: overdue = AA-contrast danger ink (Brand.danger was
+    // ~3.9:1 on white) + a coloured edge, not just red text.
+    final accent = overdue ? ds.dangerInk : ds.primaryInk;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: Gap.sm),
-      clipBehavior: Clip.antiAlias,
-      shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
-      child: InkWell(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: DsSurface(
         onTap: canOpen ? onOpen : null,
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        padding: EdgeInsets.zero,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    height: 40,
-                    width: 40,
-                    decoration: BoxDecoration(
-                      color: (overdue ? Brand.danger : scheme.primary)
-                          .withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                    ),
-                    child: Icon(
-                      overdue
-                          ? Icons.notification_important_rounded
-                          : Icons.alarm_rounded,
-                      size: 22,
-                      color: overdue ? Brand.danger : scheme.primary,
-                    ),
-                  ),
-                  const SizedBox(width: Gap.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title.isEmpty ? t.notifReminderFallbackTitle : title,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        if (when.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            when,
-                            style: TextStyle(
-                              color: overdue
-                                  ? Brand.danger
-                                  : scheme.onSurfaceVariant,
-                              height: 1.3,
+              Container(width: 4, color: overdue ? ds.dangerInk : Colors.transparent),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.sm, Gap.xs),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 40,
+                            width: 40,
+                            decoration: BoxDecoration(
+                              color: accent.withValues(alpha: ds.isDark ? 0.22 : 0.12),
+                              borderRadius: BorderRadius.circular(DsRadius.card),
+                            ),
+                            child: Icon(
+                              overdue
+                                  ? Icons.notification_important_rounded
+                                  : moduleIcon(reminder.module),
+                              size: 22,
+                              color: accent,
+                            ),
+                          ),
+                          const SizedBox(width: Gap.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  title.isEmpty ? t.notifReminderFallbackTitle : title,
+                                  style: tx.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700, color: ds.text),
+                                ),
+                                if (when.isNotEmpty) ...[
+                                  const SizedBox(height: 2),
+                                  Row(children: [
+                                    Icon(Icons.schedule_rounded,
+                                        size: 14, color: overdue ? ds.dangerInk : ds.muted),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        when,
+                                        style: tx.bodySmall?.copyWith(
+                                          color: overdue ? ds.dangerInk : ds.muted,
+                                          fontWeight: overdue ? FontWeight.w600 : null,
+                                          height: 1.3,
+                                        ),
+                                      ),
+                                    ),
+                                  ]),
+                                ],
+                              ],
                             ),
                           ),
                         ],
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: Gap.xs),
+                      // actions line up under the text, not under the icon
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 40 + Gap.md - Gap.sm),
+                        child: Wrap(
+                          spacing: 0,
+                          runSpacing: 0,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            TextButton.icon(
+                              onPressed: onDone,
+                              icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
+                              label: Text(t.notifDone),
+                            ),
+                            _SnoozeMenu(onSelected: onSnooze),
+                            if (canOpen)
+                              TextButton.icon(
+                                onPressed: onOpen,
+                                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                                label: Text(t.notifOpen),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              const SizedBox(height: Gap.sm),
-              Wrap(
-                spacing: Gap.sm,
-                runSpacing: Gap.xs,
-                children: [
-                  FilledButton.tonalIcon(
-                    onPressed: onDone,
-                    icon: const Icon(Icons.check_rounded, size: 18),
-                    label: Text(t.notifDone),
-                  ),
-                  _SnoozeMenu(onSelected: onSnooze),
-                  TextButton.icon(
-                    onPressed: canOpen ? onOpen : null,
-                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                    label: Text(t.notifOpen),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
+        ),
         ),
       ),
     );
