@@ -11,7 +11,7 @@ from .base import owner_view, page
 
 
 @require_http_methods(["GET"])
-@owner_view(perm="reports")
+@owner_view()   # owner only: the owner's own course-progress tool
 def lp_teach(request):
     from core.logic import lp_course as C
     from core.models import LtAttempt, LtLesson
