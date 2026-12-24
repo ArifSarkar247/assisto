@@ -525,3 +525,38 @@ class NoControlGuardTests(SimpleTestCase):
                     in line or "tools:node=\"remove\"" in line
                     or line.strip().startswith("#"))
         self.assertEqual(self._scan([wf], allow), [])
+
+
+class ScreenCallTests(_Base):
+    """The 1:1 video call that carries her screen: placed by HER on her
+    circle edge (member_id in the snapshot); a free plan may place it only
+    while her session with that helper is live."""
+
+    def place(self, i, j, kind="video"):
+        m = CircleMember.objects.get(user=self.u[i], peer_user=self.u[j])
+        return self.c[i].post(f"{V}/circle/{m.pk}/call", {"kind": kind},
+                              format="json")
+
+    def test_snapshot_names_her_circle_edge(self):
+        s = self.live()
+        edge = CircleMember.objects.get(user=self.u[MUM], peer_user=self.u[SON])
+        self.assertEqual(s["other"]["member_id"], edge.pk)
+        self.assertTrue(s["other"]["in_circle"])
+
+    @override_settings(CALLS_FREE_TESTING_DEFAULT=False)
+    def test_free_video_only_for_a_live_session(self):
+        before = self.place(MUM, SON).json()
+        self.assertIs(before.get("allowed"), False, before)
+        self.assertTrue(before["upgrade_required"])
+        s = self.offer()
+        self.act(MUM, s["session_id"], "accept")              # live
+        r = self.place(MUM, SON)
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertNotEqual(r.json().get("allowed"), False)
+        # not to someone else, and not the helper calling her
+        self.assertIs(self.place(MUM, AUNT).json()["allowed"], False)
+        self.assertIs(self.place(SON, MUM).json().get("allowed"), False)
+        # ended session: the plan rule is back
+        self.act(MUM, s["session_id"], "end")
+        CallRecord.objects.all().update(state="ended")
+        self.assertIs(self.place(MUM, SON).json()["allowed"], False)

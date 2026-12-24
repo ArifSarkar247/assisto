@@ -84,6 +84,8 @@ import 'flows/mkt_market_proof_flow.dart'; // e2e-23-24 (rows 23, 24)
 import 'flows/learn_cert_proof_flow.dart'; // e2e-47-32 (row 32)
 import 'flows/admin_feed_proof_flow.dart'; // e2e-51-38 (rows 51 + 38)
 import 'flows/nominee_row60_flow.dart'; // e2e-60 (row 60)
+import 'flows/meeting_row60_flow.dart'; // meet05 (row 60, mockup 05)
+import 'flows/remote_row60_flow.dart'; // remote support (row 60, mockup 04)
 import 'flows/wake_ads_proof_flow.dart'; // e2e-19-54 (rows 19, 54)
 import 'flows/unseen_world_proof_flow.dart'; // e2e-27-34 (row 34)
 import 'flows/circle_extras_flow.dart'; // circle-extras + e2e-48-50 (rows 48, 50)
@@ -261,6 +263,8 @@ void main() {
   if (only.split(',').contains('adminfeed')) registerAdminFeedProofFlows();
   // e2e-60: digital inheritance / nominee access (row 60) -> opt-in (e2e.yml start+row60)
   if (only.split(',').contains('row60')) registerNomineeRow60Flows();
+  if (only.split(',').contains('row60')) registerMeetingRow60Flows(); // meet05
+  if (only.split(',').contains('row60')) registerRemoteRow60Flows(); // remote support
   // e2e-19-54: Hey Assisto wake word (row 19) + ads/consent (row 54) -> opt-in
   // (e2e.yml start+wakeads)
   if (only.split(',').contains('wakeads')) registerWakeAdsProofFlows();

@@ -61,6 +61,8 @@ import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
 import 'callsbar_shots.dart'; // callsbar
 import 'group_call_shots.dart'; // group-calls
+import 'meeting_shots.dart'; // meet05
+import 'remote_support_shots.dart'; // remote support (mockup 04)
 import 'package:assisto/screens/language_picker_screen.dart';
 import 'package:assisto/screens/home_screen.dart';
 import 'package:assisto/screens/agent_thread_screen.dart';
@@ -1686,6 +1688,10 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in callsbarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // group-calls: 8-tile grid, video on mobile data, Add person, Join bar
     for (final e in groupCallShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // meet05 (mockup 05): Team meetings lobby, meeting in progress, summary
+    for (final e in meetingShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // remote support (mockup 04): consent page, no-Usage-access card, helper view, covered
+    for (final e in remoteSupportShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // invite-join: Join X's circle (form / signed in / expired / offline),
     // share sheet, invited-not-joined list
     for (final e in inviteShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),

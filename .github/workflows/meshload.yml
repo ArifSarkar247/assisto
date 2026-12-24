@@ -51,7 +51,7 @@ jobs:
       - name: mesh 2,4,6,8,10
         working-directory: tools/meshload
         run: |
-          sudo -E env "PATH=$PATH" MESH_NETEM=$MESH_NETEM node mesh_load.mjs "$RUNNER_TEMP/meshload" 2,4,6,8,10
+          sudo -E env "PATH=$PATH" "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright" MESH_NETEM=$MESH_NETEM node mesh_load.mjs "$RUNNER_TEMP/meshload" 2,4,6,8,10
           cat "$RUNNER_TEMP/meshload/RESULT.md" >> $GITHUB_STEP_SUMMARY
           python3 -c "import json,sys; r=json.load(open('$RUNNER_TEMP/meshload/RESULT.json')); print('proven_cap', r['proven_cap']); sys.exit(0 if r['proven_cap']>=2 else 1)"
       - name: upload result

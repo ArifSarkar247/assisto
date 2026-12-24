@@ -45,6 +45,7 @@ class WebRtcCallMedia
         VideoSizeSource,
         // circle-screenshare
         ScreenShareMedia,
+        ScreenCoverMedia, // remote support: black out money / bank apps
         ScreenShareSurface {
   WebRtcCallMedia({this.cameraBlocked = false, this.facing = 'user'});
 
@@ -938,6 +939,22 @@ class WebRtcCallMedia
   @override
   bool get screenSharing => _screenTrack != null;
 
+  bool _screenCovered = false;
+
+  @override
+  bool get screenCovered => _screenCovered;
+
+  @override
+  Future<void> setScreenCovered(bool covered) async {
+    _screenCovered = covered;
+    try {
+      // a disabled track keeps the share alive but sends black frames
+      _screenTrack?.enabled = !covered;
+    } catch (e) {
+      callLog('webrtc_media#ss3', e);
+    }
+  }
+
   @override
   Future<bool> startScreenShare(
       {required Future<bool> Function() beforeCapture}) async {
@@ -981,6 +998,7 @@ class WebRtcCallMedia
       throw const ScreenShareFailed('no screen track');
     }
     final track = tracks.first;
+    if (_screenCovered) track.enabled = false; // remote support: still covered
     _screen = s;
     _screenTrack = track;
     var added = false;

@@ -627,3 +627,22 @@ class MeetingPriceTests(_Base):
         import inspect
         src = inspect.getsource(ai.generate)
         self.assertIn("min_credits=int(charge_min_credits or 0)", src)
+
+
+class MeetingHandTests(_Base):
+    def hand(self, i, mid, up=True):
+        return self.c[i].post(f"{V}/rt/send", {"topic": "meeting.hand",
+                              "payload": {"meeting_id": mid, "up": up}},
+                              format="json")
+
+    def test_hand_reaches_everyone_inside_only(self):
+        mid = self.live_with_notes()
+        r = self.hand(1, mid)
+        self.assertEqual(r.status_code, 201, r.content)
+        ev = RtEvent.objects.filter(user=self.u[0], topic="meeting.hand").last()
+        self.assertEqual((ev.payload["user_id"], ev.payload["up"],
+                          ev.payload["meeting_id"]), (self.u[1].pk, True, mid))
+        self.assertFalse(RtEvent.objects.filter(user=self.u[3],
+                                                topic="meeting.hand").exists())
+        self.assertEqual(self.hand(3, mid).status_code, 404)   # outsider
+        self.assertEqual(self.hand(1, mid, up=False).json()["up"], False)

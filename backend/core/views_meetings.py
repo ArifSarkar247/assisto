@@ -358,7 +358,7 @@ class MeetingsView(APIView):
             qs = qs.filter(state__in=M.OPEN_STATES)
         return Response({"meetings": [_row(m, me) for m in qs[:100]],
                          "max": M.MAX_PEOPLE, "max_minutes": M.MAX_MINUTES,
-                         "minutes_max_credits": worst_price_any(lang)})
+                         "minutes_max_credits": worst_price_any(req_lang(request))})
 
     def post(self, request):
         me = request.user
@@ -869,3 +869,36 @@ class MeetingMinutesSendView(APIView):
             _publish(m, "meeting.minutes", {"lang": mm.lang},
                      user_ids=[u for u in _inside_ids(m) if u != me.pk])
         return Response(_minutes_row(mm, lang))
+
+
+# ---------------------------------------------------------------- raise hand
+HAND_PER_MIN = 20
+
+
+def _produce_meeting(request, topic, payload):
+    """rt/send meeting.hand {meeting_id, up}: someone IN the live call raises
+    or lowers a hand; everyone inside gets meeting.hand {user_id, up}. Anyone
+    else: 404 (a meeting's existence is never revealed)."""
+    if topic != "meeting.hand":
+        return {"detail": "bad topic", "code": "bad_topic"}, 422
+    me = request.user
+    try:
+        mid = int(payload.get("meeting_id"))
+    except (TypeError, ValueError):
+        return {"detail": "not found"}, 404
+    m, p = _meeting_for(me, mid)
+    if m is None:
+        return {"detail": "not found"}, 404
+    if m.state != "live" or not p.in_call:
+        return {"detail": "not in the call", "code": "not_in_call"}, 409
+    key = "meet:hand:%s:%s" % (m.pk, me.pk)
+    n = cache.get(key, 0)
+    if n >= HAND_PER_MIN:
+        return {"detail": "slow down", "code": "slow_down"}, 429
+    cache.set(key, n + 1, 60)
+    up = payload.get("up") is True
+    _publish(m, "meeting.hand", {"user_id": me.pk, "up": up})
+    return {"ok": True, "up": up}, 201
+
+
+C2.register_producer("meeting.", _produce_meeting)

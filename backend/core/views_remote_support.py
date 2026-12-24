@@ -240,6 +240,29 @@ def _relation(owner, peer_id):
     return (e.custom_label or e.relation or "").strip()
 
 
+def _edge_id(me, other):
+    if other is None:
+        return None
+    e = G.my_edge(me, other.pk)
+    return e.pk if e is not None else None
+
+
+def screen_call_allowed(caller, callee):
+    """The 1:1 VIDEO call that carries her screen may be placed without a
+    video plan: the helped person (caller) has a LIVE session with this
+    helper. It carries her SCREEN, not a camera conversation; the circle /
+    block rules of the call stay as they are."""
+    if caller is None or callee is None:
+        return False
+    now = timezone.now()
+    for s in RemoteSupportSession.objects.filter(helped=caller, helper=callee,
+                                                 state="live"):
+        sweep(s, now)
+        if s.state == "live":
+            return True
+    return False
+
+
 def snapshot(s, me, request=None, lang="bn"):
     side = _side(s, me)
     other = s.helper if side == "helped" else s.helped
@@ -252,7 +275,9 @@ def snapshot(s, me, request=None, lang="bn"):
         "other": {"user_id": other.pk if other else None, "name": other_name,
                   "relation": _relation(me, other.pk if other else None),
                   "photo_url": C2.photo_of(other, request)[0] if other else "",
-                  "in_circle": bool(other and G.my_edge(me, other.pk))},
+                  "in_circle": bool(other and G.my_edge(me, other.pk)),
+                  # my circle edge to them: the app places the 1:1 call on it
+                  "member_id": _edge_id(me, other)},
         "my_step": ("accept" if R.accept_step(s.state, side) else ""),
         "sharing": live,                                  # the visible state
         "view_only": True,                 # always (permanent owner rule)
