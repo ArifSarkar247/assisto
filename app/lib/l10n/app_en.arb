@@ -56255,5 +56255,7 @@
   "ltTryTestAgain": "Take the test again",
   "@ltTryTestAgain": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
   "ltSayWord": "Now say: {word}",
-  "@ltSayWord": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"word": {"type": "String"}}}
+  "@ltSayWord": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"word": {"type": "String"}}},
+  "ltLevelPremium": "This level is part of Premium. The first level stays free with a daily lesson.",
+  "@ltLevelPremium": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"}
 }

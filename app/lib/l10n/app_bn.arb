@@ -27015,5 +27015,6 @@
   "ltQuestionN": "প্রশ্ন {n}",
   "ltRightAnswer": "সঠিক উত্তর: {answer}",
   "ltTryTestAgain": "আবার টেস্ট দিন",
-  "ltSayWord": "এবার বলুন: {word}"
+  "ltSayWord": "এবার বলুন: {word}",
+  "ltLevelPremium": "এই লেভেল প্রিমিয়ামের অংশ। প্রথম লেভেল দৈনিক পাঠসহ ফ্রি থাকে।"
 }

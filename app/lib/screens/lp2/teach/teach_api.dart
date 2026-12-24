@@ -133,6 +133,8 @@ String teachError(AppLocalizations tr, Object e) {
     switch (e.reason) {
       case 'daily_limit':
         return tr.ltDailyLimit;
+      case 'premium':
+        return tr.ltLevelPremium;
       case 'locked':
         return tr.ltLocked;
       case 'level_not_live':
