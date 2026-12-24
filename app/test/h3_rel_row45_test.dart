@@ -104,7 +104,11 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('inv-create')));
     await tester.pumpAndSettle();
-    // honest error shown; the form stays -> Create again
+    // honest error shown; the form stays -> Create again (the error snack bar
+    // sits over the bottom button: the user waits for it to go)
+    expect(find.byType(SnackBar), findsOneWidget);
+    ScaffoldMessenger.of(tester.element(find.byType(NewInvoiceScreen))).hideCurrentSnackBar();
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('inv-create')),
       300,
