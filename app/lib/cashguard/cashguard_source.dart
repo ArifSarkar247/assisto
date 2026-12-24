@@ -19,7 +19,9 @@ abstract class CashGuardSource {
   /// GET shop/events/<id>/clip — {status, url, meta (my wrap), expires_at}.
   Future<Map<String, dynamic>> clip(int eventId);
 
-  /// POST shop/events/<id>/clip/viewed — the owner watched it (deletes it).
+  /// POST shop/events/<id>/clip/viewed — someone watched it. cctv-a (owner
+  /// decision 016): only noted; the server keeps the clip until its keep
+  /// time ends or the owner deletes it ([CashClipDeleteSource]).
   Future<Map<String, dynamic>> clipViewed(int eventId);
 
   /// The clip's ciphertext from its signed link (no auth header needed).
@@ -32,7 +34,14 @@ abstract class CashGuardSource {
   Future<Map<String, dynamic>> linkEzviz(int cameraId, String serial, String code);
 }
 
-class ApiCashGuardSource implements CashGuardSource {
+/// cctv-a (owner decision 016): DELETE shop/events/<id>/clip — the OWNER
+/// removes the server copy now. Optional: a source without it shows no
+/// delete button.
+abstract class CashClipDeleteSource {
+  Future<Map<String, dynamic>> deleteClip(int eventId);
+}
+
+class ApiCashGuardSource implements CashGuardSource, CashClipDeleteSource {
   final ApiClient api;
   ApiCashGuardSource(this.api);
 
@@ -51,6 +60,10 @@ class ApiCashGuardSource implements CashGuardSource {
   @override
   Future<Map<String, dynamic>> clipViewed(int eventId) =>
       api.postJson('/shop/events/$eventId/clip/viewed', const {});
+
+  @override
+  Future<Map<String, dynamic>> deleteClip(int eventId) =>
+      api.deleteJson('/shop/events/$eventId/clip');
 
   @override
   Future<Uint8List> download(String url) async {

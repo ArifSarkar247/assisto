@@ -4,11 +4,17 @@
 //  2. "Past clips" plays the camera's own recordings for EZVIZ and Dahua too,
 //     in words that name THAT brand and its app (never Imou); Imou cameras
 //     keep exactly today's words. Synthetic data only.
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 
+import 'package:assisto/cashguard/clip_crypto.dart';
+import 'package:assisto/cashguard/clip_save.dart';
 import 'package:assisto/l10n/app_localizations.dart';
+import 'package:assisto/screens/watchman/cash_guard_clip.dart';
 import 'package:assisto/l10n/app_localizations_en.dart';
 import 'package:assisto/screens/home_v2/home_v2_shortcuts.dart';
 import 'package:assisto/screens/watchman/cctv_clips_screen.dart';
@@ -16,6 +22,7 @@ import 'package:assisto/screens/watchman/cctv_playback_screen.dart';
 import 'package:assisto/theme.dart';
 import 'package:assisto/widgets/home_quick_buttons.dart';
 
+import 'cashguard_fakes.dart' show FakeCashGuard;
 import 'gap_cctv_shots.dart' show GapFakeClips, GapFakePlayback, gapNow;
 
 final en = AppLocalizationsEn();
@@ -245,6 +252,100 @@ void main() {
       );
       await _settle(tester);
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  // owner decision 016 (24 Dec): a watch never deletes the evidence; the
+  // clip stays until its keep time or the owner's own delete; save to phone
+  group('alert clip: kept until expiry, owner delete, save to phone', () {
+    Uint8List jpeg() => Uint8List.fromList(img.encodeJpg(img.Image(width: 8, height: 6)));
+    CashClip clip() => cashClipPreview([jpeg(), jpeg(), jpeg()]);
+    final until = DateTime(2026, 11, 18, 14, 30);
+
+    testWidgets('owner: keep-until line, save to phone, delete asks first', (tester) async {
+      _phone(tester);
+      final cash = FakeCashGuard();
+      final saved = <int>[];
+      await tester.pumpWidget(_app(Scaffold(
+          body: CashClipSheet(
+              source: cash, eventId: 5, owner: true, preview: clip(),
+              previewKeptUntil: until,
+              saver: (c, id) async {
+                saved.add(id);
+                return 'ok';
+              }))));
+      await _settle(tester);
+      expect(find.text(en.cgClipKeptUntilOwner('18/11 14:30')), findsOneWidget);
+      expect(find.text(en.cgClipDeleteOnView), findsNothing);
+      // save to phone: only on the tap, the saver gets the decrypted clip
+      await tester.tap(find.byKey(const ValueKey('cg-clip-save')));
+      await _settle(tester);
+      expect(saved, [5]);
+      expect(find.text(en.cgClipSavedPhone), findsOneWidget);
+      // delete: asked inline first; "Keep it" keeps it
+      await tester.tap(find.byKey(const ValueKey('cg-clip-delete')));
+      await _settle(tester);
+      expect(find.text(en.cgClipDeleteAsk), findsOneWidget);
+      await tester.tap(find.text(en.cgClipDeleteKeep));
+      await _settle(tester);
+      expect(cash.calls.where((c) => c.startsWith('delete:')), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('cg-clip-delete')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('cg-clip-delete-yes')));
+      await _settle(tester);
+      expect(cash.calls, contains('delete:5'));
+      expect(find.text(en.cgClipDeletedNow), findsOneWidget);
+      expect(find.byKey(const ValueKey('cg-clip-delete')), findsNothing);
+      expect(find.byKey(const ValueKey('cg-clip-save')), findsOneWidget); // still on screen
+    });
+
+    testWidgets('a failed save says so; an old phone is told to use Share', (tester) async {
+      _phone(tester);
+      for (final (r, text) in [('error', en.cgClipSaveFailed), ('unsupported', en.md1SaveOld)]) {
+        await tester.pumpWidget(_app(Scaffold(
+            body: CashClipSheet(
+                key: UniqueKey(), source: FakeCashGuard(), eventId: 6, owner: true,
+                preview: clip(), saver: (c, id) async => r))));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('cg-clip-save')));
+        await _settle(tester);
+        expect(find.text(text), findsOneWidget, reason: r);
+        await tester.pump(const Duration(seconds: 5));
+        await _settle(tester);
+      }
+    });
+
+    testWidgets('a family viewer can save but never delete', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(Scaffold(
+          body: CashClipSheet(
+              source: FakeCashGuard(), eventId: 7, owner: false, preview: clip(),
+              previewKeptUntil: until, saver: (c, id) async => 'ok'))));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('cg-clip-save')), findsOneWidget);
+      expect(find.byKey(const ValueKey('cg-clip-delete')), findsNothing);
+      expect(find.text(en.cgClipKeptUntilViewer('18/11 14:30')), findsOneWidget);
+    });
+
+    testWidgets('Bangla, dark, 200 % text with the delete question open', (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(_app(
+          Scaffold(
+              body: CashClipSheet(
+                  source: FakeCashGuard(), eventId: 8, owner: true, preview: clip(),
+                  previewKeptUntil: until, saver: (c, id) async => 'ok')),
+          lang: 'bn', scale: 2.0, dark: true));
+      await _settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('cg-clip-delete')));
+      await tester.tap(find.byKey(const ValueKey('cg-clip-delete')));
+      await _settle(tester);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('the saved file is a real animated GIF of the frames', () {
+      final gif = clipToGif([jpeg(), jpeg()], 5);
+      expect(String.fromCharCodes(gif.sublist(0, 6)), 'GIF89a');
+      expect(() => clipToGif([Uint8List.fromList([1, 2, 3])], 5), throwsStateError);
     });
   });
 }

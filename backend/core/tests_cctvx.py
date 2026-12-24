@@ -754,16 +754,42 @@ class ShareTests(_X):
         plain = EC.open_clip(ct, env.data["meta"], self.mgr.id, priv)
         import hashlib
         self.assertEqual(hashlib.sha256(plain).hexdigest(), v["plain_sha256"])
-        # the member watched it -> kept for the owner; the owner watched -> gone
+        # cctv-a (owner decision 016): no watch deletes it — not the member's,
+        # not the owner's; only the owner's delete (or the keep time) does
         path = clip.blob.path
         r = self.m.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
         self.assertFalse(r.data["deleted"])
         self.assertTrue(os.path.exists(path))
         r = self.client.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
+        self.assertFalse(r.data["deleted"])
+        self.assertTrue(os.path.exists(path))
+        self.assertEqual(self.m.delete("/api/v1/shop/events/%d/clip" % ev.id).status_code, 403)
+        self.assertTrue(os.path.exists(path))
+        r = self.client.delete("/api/v1/shop/events/%d/clip" % ev.id)
         self.assertTrue(r.data["deleted"])
         self.assertFalse(os.path.exists(path))
 
-    def test_owner_watched_first_member_still_gets_it_then_deleted(self):
+    def test_cctva_watching_never_deletes_expiry_and_owner_delete_do(self):
+        """Owner decision 016 (24 Dec): evidence is never lost by one view —
+        kept until its keep time (24 h / 30 days) or until the OWNER deletes."""
+        from core.cashguard_views import purge_clips
+        from core.models import ShopEventClip
+        ev, clip, ct, priv, pub, v = self._clip()
+        url = "/api/v1/shop/events/%d/clip" % ev.id
+        for _ in range(3):                      # watching again and again
+            r = self.client.post(url + "/viewed", {}, format="json")
+            self.assertFalse(r.data["deleted"])
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertEqual(purge_clips(), 0)      # not expired -> stays
+        # the keep time ends -> deleted by the purge, the photo stays
+        ShopEventClip.objects.filter(pk=clip.pk).update(
+            expires_at=timezone.now() - timedelta(seconds=1))
+        self.assertEqual(purge_clips(), 1)
+        self.assertEqual(self.client.get(url).status_code, 410)
+        # (owner delete + 403 for anyone else: test_share_rewrap_... and
+        # tests_cashguard's clip round trip)
+
+    def test_owner_watched_first_member_still_gets_it_and_it_stays_until_expiry(self):
         ev, clip, ct, priv, pub, v = self._clip()
         w = self._wrap(ev, base64.b64decode(v["recipient_private"]), pub)
         self.client.post("/api/v1/shop/events/%d/clip/share" % ev.id,
@@ -771,7 +797,15 @@ class ShareTests(_X):
         r = self.client.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
         self.assertEqual((r.data["deleted"], r.data["kept_for"]), (False, 1))
         r = self.m.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
-        self.assertTrue(r.data["deleted"])
+        self.assertEqual((r.data["deleted"], r.data["kept_for"]), (False, 0))
+        # both watched: still kept (evidence) until the keep time ends
+        self.assertEqual(self.m.get("/api/v1/shop/events/%d/clip" % ev.id).status_code, 200)
+        from core.cashguard_views import purge_clips
+        from core.models import ShopEventClip
+        ShopEventClip.objects.filter(pk=clip.pk).update(
+            expires_at=timezone.now() - timedelta(minutes=1))
+        self.assertEqual(purge_clips(), 1)
+        self.assertEqual(ShopEventClip.objects.get(pk=clip.pk).status, "expired")
 
     def test_gapcctv_past_clips_page_lists_kept_clips_by_camera_with_honest_keep_time(self):
         from core.models import ShopEventClip
@@ -819,8 +853,9 @@ class ShareTests(_X):
         self.assertFalse(rows[cam.id]["cloud_playback"])
 
     def test_gapcctv_sheet_share_tile_only_while_the_server_has_the_clip(self):
-        # gap-cctv: after the owner watched (server copy deleted) the alert's
-        # Actions sheet must not offer "Share clip" — it has no bytes to send
+        # gap-cctv: once the server copy is gone (cctv-a: the owner deleted
+        # it — a watch no longer does) the alert's Actions sheet must not
+        # offer "Share clip" — it has no bytes to send
         ev, clip, ct, priv, pub, v = self._clip()
         clip.status = "ready"
         clip.save(update_fields=["status"])
@@ -828,13 +863,16 @@ class ShareTests(_X):
         self.assertTrue(d.data["actions"]["share_clip"])
         self.client.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
         d = self.client.get("/api/v1/shop/events/%d" % ev.id)
+        self.assertTrue(d.data["actions"]["share_clip"])       # watched: still there
+        self.client.delete("/api/v1/shop/events/%d/clip" % ev.id)
+        d = self.client.get("/api/v1/shop/events/%d" % ev.id)
         self.assertFalse(d.data["actions"]["share_clip"])
 
     def test_share_after_delete_needs_the_same_ciphertext(self):
         from django.core.files.uploadedfile import SimpleUploadedFile
         ev, clip, ct, priv, pub, v = self._clip()
         self._kept_meta = self.client.get("/api/v1/shop/events/%d/clip" % ev.id).data["meta"]
-        self.client.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
+        self.client.delete("/api/v1/shop/events/%d/clip" % ev.id)      # cctv-a: owner delete
         w = self._wrap(ev, base64.b64decode(v["recipient_private"]), pub)
         s = self.client.post("/api/v1/shop/events/%d/clip/share" % ev.id,
                              {"uid": self.mgr.id, "wrap": w}, format="json")
@@ -849,7 +887,8 @@ class ShareTests(_X):
                                "blob": SimpleUploadedFile("c.bin", ct)}, format="multipart")
         self.assertEqual(ok.status_code, 201, ok.data)
         r = self.m.post("/api/v1/shop/events/%d/clip/viewed" % ev.id, {}, format="json")
-        self.assertTrue(r.data["deleted"])
+        self.assertFalse(r.data["deleted"])          # cctv-a: kept until its keep time
+        self.assertEqual(self.m.get("/api/v1/shop/events/%d/clip" % ev.id).status_code, 200)
 
     def test_only_circle_people_and_caps(self):
         ev, clip, ct, priv, pub, v = self._clip()

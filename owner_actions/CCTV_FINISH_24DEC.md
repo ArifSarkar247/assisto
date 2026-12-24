@@ -41,12 +41,15 @@ decision; **mockup** = visible change waiting for the owner's yes.
 
 Nothing in part A needs a migration (all state lives in existing JSON fields).
 
+| E2 | Past clips kept as evidence (owner decision 016 with the yes on 46) | a watch by the owner deleted the server copy | evidence could be lost after one view | **built now:** a watch is only noted; the clip stays until its keep time (24 h / 30 days with Premium AI / the add-on's days) or the OWNER deletes it (`DELETE shop/events/<id>/clip`, asked inline first); "Save to phone" (animated GIF of the decrypted frames to the gallery, on the tap only); the line on Past clips and in the player says so; migration 0210 (status "deleted", choices only) | a2 |
+
 ## 2. Branches
 
 - **`ci/cctv-a1`** — server only, nothing visible: B2, B3, C2–C5, E1 server field, F1 flag, G1(b),
   fixtures, sims, `backend/core/tests_cctv_a.py`. Merge-ready after green.
-- **`ci/cctv-a2`** — app: one tile (D1) + brand-neutral past clips (E1 app). Held for the owner's yes
-  on mockups **46** and **47** (`owner_actions/mockups/README_BN.md` waiting list).
+- **`ci/cctv-a2`** — app: one tile (D1) + brand-neutral past clips (E1 app) + evidence kept until
+  expiry / owner delete + save to phone (E2). Owner said YES to mockups **46** and **47** (inbox 016).
+  Tested head: `ci/cctv-a2-arb` (= a2 + its ARB proposal applied; CI-only, never merged).
 
 ## 3. What only the owner can do
 

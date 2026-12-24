@@ -176,7 +176,7 @@ class _CctvClipsScreenState extends State<CctvClipsScreen> {
           padding: withNavBarInset(context, const EdgeInsets.fromLTRB(16, 8, 16, 32)),
           children: [
             // the honest keep time, always
-            Text(t.gcvClipsKeep(wmDigits(lang, hours), wmDigits(lang, premium)),
+            Text(t.gcvClipsKeep2(wmDigits(lang, hours), wmDigits(lang, premium)),
                 key: const ValueKey('gcv-clips-keep')),
             for (final c in longer)
               Padding(
