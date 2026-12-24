@@ -10059,3 +10059,82 @@ class RemoteSupportLog(models.Model):
     class Meta:
         ordering = ["at", "id"]
 # ---- /remote-support ----
+# ---- meetings ---- office / team meetings (row 60, P2 #14; mockup 05, held
+# for the owner's yes). A THIN layer over GroupCall: the meeting keeps the
+# title, host, time, join code, waiting room, admitted list and the AI-notes
+# switch; the live call is an ordinary GroupCall room (views_meetings).
+class TeamMeeting(models.Model):
+    KINDS = [("voice", "voice"), ("video", "video")]
+    host = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name="meetings_hosted")
+    title = models.CharField(max_length=120)
+    kind = models.CharField(max_length=8, choices=KINDS, default="video")
+    scheduled_at = models.DateTimeField(null=True, blank=True)
+    duration_min = models.PositiveSmallIntegerField(default=45)
+    code = models.CharField(max_length=8, unique=True)
+    waiting_room = models.BooleanField(default=True)
+    ai_notes = models.BooleanField(default=False)
+    state = models.CharField(max_length=10, default="scheduled")
+    room = models.ForeignKey(GroupCall, null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    started_at = models.DateTimeField(null=True, blank=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["host", "state"], name="mt_host_state")]
+
+
+class TeamMeetingParticipant(models.Model):
+    STATES = [("host", "host"), ("waiting", "waiting"),
+              ("admitted", "admitted"), ("denied", "denied"),
+              ("removed", "removed")]
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="people")
+    user = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name="meeting_seats")
+    state = models.CharField(max_length=10, choices=STATES, default="waiting")
+    in_call = models.BooleanField(default=False)
+    # when this person was shown the AI-notes notice (their notes count only
+    # after it)
+    told_ai_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    admitted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        unique_together = [("meeting", "user")]
+        ordering = ["created_at", "id"]
+
+
+class TeamMeetingNote(models.Model):
+    """One sentence a participant's OWN phone transcribed (never audio)."""
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="note_lines")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    text = models.CharField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+
+class TeamMeetingMinutes(models.Model):
+    """AI minutes of one meeting in one language (charged once to the host;
+    refunded when the answer is cut or unusable)."""
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="minutes")
+    lang = models.CharField(max_length=2, default="bn")
+    status = models.CharField(max_length=8, default="pending")  # pending|ready|failed
+    body = models.JSONField(default=dict, blank=True)
+    edited = models.BooleanField(default=False)
+    charged = models.PositiveIntegerField(default=0)
+    created_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("meeting", "lang")]
+# ---- /meetings ----
