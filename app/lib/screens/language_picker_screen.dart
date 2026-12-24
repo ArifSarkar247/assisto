@@ -20,7 +20,8 @@ class _LanguagePickerScreenState extends State<LanguagePickerScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final t = AppLocalizations.of(context);
+    // the picker speaks the CHOSEN language (the app locale is not set yet)
+    final bnT = lookupAppLocalizations(const Locale('bn'));
     final bn = _code == 'bn';
     // design-1-6-55 (row 55): the real Assisto logo + name (not a generic
     // icon), the question in BOTH scripts (the user has not chosen yet), two
@@ -49,14 +50,14 @@ class _LanguagePickerScreenState extends State<LanguagePickerScreen> {
                         fontWeight: FontWeight.w800, color: scheme.ds.text)),
                 const SizedBox(height: Gap.xl),
                 // the question in both scripts, the chosen one first
-                Text(bn ? t.chooseLanguage : 'Choose your language',
+                Text(bn ? bnT.chooseLanguage : 'Choose your language',
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
                         .headlineSmall
                         ?.copyWith(fontWeight: FontWeight.w700, color: scheme.ds.text)),
                 const SizedBox(height: Gap.xs),
-                Text(bn ? 'Choose your language' : lookupAppLocalizations(const Locale('bn')).chooseLanguage,
+                Text(bn ? 'Choose your language' : bnT.chooseLanguage,
                     textAlign: TextAlign.center,
                     style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
                 const SizedBox(height: Gap.xl),
@@ -71,13 +72,13 @@ class _LanguagePickerScreenState extends State<LanguagePickerScreen> {
                     expand: true,
                     onPressed: () =>
                         context.read<AppState>().setLocale(Locale(_code)),
-                    label: bn ? AppLocalizations.of(context).continueWord : 'Continue',
+                    label: bn ? bnT.continueWord : 'Continue',
                   ),
                 ),
                 const SizedBox(height: Gap.sm),
                 Text(
                   bn
-                      ? AppLocalizations.of(context).chooseLanguageSub
+                      ? bnT.chooseLanguageSub
                       : 'You can change this later in Settings.',
                   textAlign: TextAlign.center,
                   style: AType.bodySmall.copyWith(color: scheme.ds.muted),

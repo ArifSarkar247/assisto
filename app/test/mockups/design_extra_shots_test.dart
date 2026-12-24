@@ -167,7 +167,17 @@ void main() {
             key: key,
           );
           if (x.act != null) {
+            // touch phone: no keyboard-focus glow on the tapped button
+            FocusManager.instance.highlightStrategy =
+                FocusHighlightStrategy.alwaysTouch;
+            addTearDown(
+              () => FocusManager.instance.highlightStrategy =
+                  FocusHighlightStrategy.automatic,
+            );
             await x.act!(tester, lookupAppLocalizations(Locale(lang)));
+            // a phone shows no focus / hover glow after a tap: drop both
+            FocusManager.instance.primaryFocus?.unfocus();
+            await tester.pump(const Duration(milliseconds: 400));
           }
           final boundary =
               key.currentContext!.findRenderObject() as RenderRepaintBoundary;
