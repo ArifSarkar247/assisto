@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:http/http.dart' as http;
 import 'config.dart';
 import 'feature_gates.dart' show kMedicalFeaturesAllowed;
@@ -805,9 +806,19 @@ class ApiClient {
 
   // nearby (owner 3 Nov 18:50): Assisto's own emergency list. The phone
   // caches the area (offline) and sends its version token `v`.
+  // speed-53-61: a full area is ~300 KB of JSON in a big city; it is decoded
+  // on a background isolate so the list screen never freezes (same map).
   Future<Map<String, dynamic>> nearbyArea(double lat, double lon,
-          {String v = ''}) =>
-      getJson('/nearby/area?lat=$lat&lon=$lon&v=${Uri.encodeQueryComponent(v)}');
+      {String v = ''}) async {
+    final r = await _c.get(
+        AppConfig.api('/nearby/area?lat=$lat&lon=$lon&v=${Uri.encodeQueryComponent(v)}'),
+        headers: _headers());
+    if (r.statusCode == 200) {
+      final body = r.body;
+      return body.length > 64 * 1024 ? await compute(_decodeJsonMap, body) : _decodeJsonMap(body);
+    }
+    _fail(r);
+  }
 
   /// "Report wrong number" -> Owner Admin review queue.
   Future<Map<String, dynamic>> nearbyReport(int place,
@@ -1897,3 +1908,6 @@ class ApiClient {
     _fail(r);
   }
 }
+
+/// speed-53-61: top-level so it can run on a background isolate.
+Map<String, dynamic> _decodeJsonMap(String body) => jsonDecode(body) as Map<String, dynamic>;

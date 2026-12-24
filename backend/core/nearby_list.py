@@ -140,21 +140,59 @@ def _in_box(lat0, lat1, lon0, lon1):
             | Q(o_lat__gte=lat0, o_lat__lt=lat1, o_lon__gte=lon0, o_lon__lt=lon1))
 
 
+def switches():
+    """(disabled countries, world switch on?) in ONE read — the same answer
+    as disabled_countries() + world_on()."""
+    from .models import NearbyDataset
+    off, world = set(), False
+    for key, enabled in (NearbyDataset.objects.filter(Q(enabled=False) | Q(key=WORLD_KEY))
+                         .values_list("key", "enabled")):
+        if key == WORLD_KEY:
+            world = world or bool(enabled)
+        elif not enabled:
+            off.add(key)
+    return off, world
+
+
+_AREA_COLS = ("id", "category", "name", "name_en", "phone", "lat", "lon", "o_name",
+              "o_name_en", "o_phone", "o_lat", "o_lon", "source", "country", "refreshed_at")
+
+
+def _row_t(t):
+    """row() from a values_list tuple (_AREA_COLS) — no model instance."""
+    (pid, cat, name, name_en, phone, la, lo, o_name, o_name_en, o_phone, o_lat, o_lon,
+     source, _cc, _ref) = t
+    ph = o_phone or phone
+    return [pid, cat, o_name or name, o_name_en or name_en,
+            round(o_lat if o_lat is not None else la, 6),
+            round(o_lon if o_lon is not None else lo, 6), ph, source,
+            ("admin" if o_phone else source) if ph else ""]
+
+
 def area(lat, lon, have=""):
     """The emergency list for the 3x3-degree area around (lat, lon).
 
     Returns the compact rows (FIELDS) for the phone to cache and sort, the
     area's version token, the data-based country (nearest place's country —
     our own reverse lookup, never paid geocoding) and the attribution.
-    `have` = the token the phone already caches -> {"unchanged": True}."""
+    `have` = the token the phone already caches -> {"unchanged": True}.
+
+    speed-53-61: the owner's switches are one read, the rows are plain
+    tuples (no model per place), and a first download (no token) takes the
+    area's countries from the rows themselves instead of a separate
+    DISTINCT query — the answer is byte-identical (tests_speed5361)."""
     from .models import NearbyPlace
     lat0, lat1, lon0, lon1 = area_box(lat, lon)
-    off = disabled_countries()
-    world = world_on()
+    off, world = switches()
     qs = (NearbyPlace.objects.filter(category__in=EMERGENCY, hidden=False)
           .filter(_in_box(lat0, lat1, lon0, lon1))
           .exclude(source="biz"))
-    countries = set(qs.values_list("country", flat=True).distinct())
+    got = None
+    if have:
+        countries = set(qs.values_list("country", flat=True).distinct())
+    else:
+        got = list(qs.values_list(*_AREA_COLS))
+        countries = {t[13] for t in got}
     countries = {c for c in countries if country_allowed(c, world, off)}
     token = versions(countries) if countries else "empty"
     base = {"area": {"key": area_key(lat, lon), "lat0": lat0, "lat1": lat1,
@@ -162,12 +200,14 @@ def area(lat, lon, have=""):
             "version": token, "attribution": ATTRIBUTION, "copyright_url": COPYRIGHT_URL}
     if have and have == token:
         return dict(base, unchanged=True)
+    if got is None:
+        got = list(qs.filter(country__in=countries).values_list(*_AREA_COLS))
     rows = []
-    for p in qs.filter(country__in=countries).only(
-            "id", "category", "name", "name_en", "phone", "lat", "lon", "o_name",
-            "o_name_en", "o_phone", "o_lat", "o_lon", "source", "country", "refreshed_at"):
-        r = row(p)
-        rows.append((haversine_m(lat, lon, r[4], r[5]), r, p.country, p.refreshed_at))
+    for t in got:
+        if t[13] not in countries:
+            continue
+        r = _row_t(t)
+        rows.append((haversine_m(lat, lon, r[4], r[5]), r, t[13], t[14]))
     rows.sort(key=lambda x: x[0])
     rows = rows[:MAX_ROWS]
     near_cc = rows[0][2] if rows and rows[0][0] <= 60000 else ""
