@@ -4,7 +4,10 @@
   "foot": {"cfg": {"zone_point": "foot"}},
   "c2": {"cfg": {"confirm_frames": 2}},
   "foot_c2": {"cfg": {"zone_point": "foot", "confirm_frames": 2}},
-  "grid": {"cfg": {"zone_point": "grid"}}
+  "grid": {"cfg": {"zone_point": "grid"}},
+  "foot_check1": {"cfg": {"zone_point": "foot", "restricted_check_s": 1.0}},
+  "foot_check1_zoom": {"cfg": {"zone_point": "foot", "restricted_check_s": 1.0, "restricted_zoom": true}},
+  "foot_check1_zoom_c2": {"cfg": {"zone_point": "foot", "restricted_check_s": 1.0, "restricted_zoom": true, "confirm_frames": 2}}
  },
  "crowd": {
   "score25": {"mod": {"shopbox.detect_rules.CROWD_SCORE": 0.25}},

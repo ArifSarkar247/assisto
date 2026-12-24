@@ -19,6 +19,8 @@ and a threshold sweep costs nothing:
         larger person boxes - the hand-in-pocket rule's input
     m   (MEVA, 3-fps frames) the Shop Box MotionDetector result exactly as
         CameraAnalyzer.process computes it: motion, warming_up, scene_change
+    pz  (MEVA, 3-fps frames) person boxes of the restricted zone's zoomed
+        crop (analyzer.zone_crop), full-frame coordinates
     g   (MEVA) the HUMAN person boxes of Kitware's KPF tracks at that frame
     dk  (MEVA, every 12th frame) simulated low light: person boxes on the
         darkened frame for each night pre-processing candidate
@@ -45,6 +47,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "edge", "shopbox"))
+sys.path.insert(0, HERE)
 
 CACHE_THR = 0.10
 POSE_MIN_SCORE = 0.30
@@ -294,6 +297,11 @@ def process(item, det, pose, out_dir):
     if meva:
         gt = meva_gt(item, item.get("w") or 1920, item.get("h") or 1072)
     motion = MotionDetector(min_area_frac=DetectionConfig().motion_min_area_frac) if meva else None
+    zone = None
+    if meva and gt:
+        from gtzone import pick_zone
+
+        zone = pick_zone([gt.get(f, []) for f in range(0, max(gt) + 1, 10)])
     rng = np.random.default_rng(7)
     rows, prev, prev2, k = [], None, None, 0
     prev_mag = None
@@ -325,6 +333,14 @@ def process(item, det, pose, out_dir):
                             round(float(m.changed_frac), 4)]
             fr30 = int(round(t * 30.0))
             row["g"] = gt.get(fr30) or gt.get(fr30 + 1) or gt.get(fr30 - 1) or []
+            if zone and k % 2 == 0:       # the restricted zone's zoomed second look
+                from shopbox.analyzer import zone_crop
+
+                crop, (cx1, cy1, cx2, cy2) = zone_crop(f, zone)
+                img, _ = N.model_input(crop)
+                sx, sy = cx2 - cx1, cy2 - cy1
+                row["pz"] = [[r4(cx1 + b[0] * sx), r4(cy1 + b[1] * sy), r4(cx1 + b[2] * sx),
+                              r4(cy1 + b[3] * sy), b[4]] for b in boxes_of(det, img)]
             if k % DARK_EVERY == 0:
                 dk = {}
                 for lvl, (kk, sig) in DARK_LEVELS.items():
@@ -339,6 +355,7 @@ def process(item, det, pose, out_dir):
            "split": item["split"], "frames": rows}
     if meva:
         doc["acts"] = meva_acts(item)
+        doc["zone"] = zone
     name = item["id"].replace("/", "__") + ".json.gz"
     with gzip.open(os.path.join(out_dir, name), "wt", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"))

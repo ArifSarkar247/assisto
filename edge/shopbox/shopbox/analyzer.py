@@ -60,6 +60,15 @@ from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
 # ("centroid" = box centre, as before; "foot" = bottom-centre). Measured on
 # MEVA CCTV by tools/cctvacc/behave (CI) - see cctv_thresholds.json.
 ZONE_POINT = "centroid"
+# cctv-b: while a restricted zone is armed the person model also runs at
+# least every RESTRICTED_CHECK_S seconds WITHOUT motion (a far person is too
+# small for the motion gate; 0 = only on motion, as before), a frame where
+# the model did not run leaves the zone's confirm count as it was (no
+# observation is not "nobody there"), and a small restricted zone with no
+# person box gets a second look on its own crop (RESTRICTED_ZOOM).
+RESTRICTED_CHECK_S = 0.0
+RESTRICTED_ZOOM = False
+ZOOM_MAX_AREA = 0.35
 TRACK_MAX_JUMP = 0.25        # normalised distance a centroid may move per frame
 GATE_PATCH_EVERY_S = 5.0     # cctvdet: "gate left open" is minutes, not frames
 SMALL_W = 160                # cctvdet: the grey picture the zone / tamper checks use
@@ -160,6 +169,19 @@ def downscale(frame, width: int):
                       interpolation=cv2.INTER_AREA)
 
 
+def zone_crop(frame, poly, pad: float = 0.15):
+    """(crop, (x1, y1, x2, y2) normalised) of a zone's bounding box plus
+    `pad` on each side — the zoomed second look (post / gate / restricted)."""
+    x1, y1, x2, y2 = DR.poly_bbox(poly)
+    px, py = (x2 - x1) * pad, (y2 - y1) * pad
+    x1, y1 = max(0.0, x1 - px), max(0.0, y1 - py)
+    x2, y2 = min(1.0, x2 + px), min(1.0, y2 + py)
+    h, w = frame.shape[:2]
+    crop = frame[int(y1 * h):max(int(y1 * h) + 2, int(y2 * h)),
+                 int(x1 * w):max(int(x1 * w) + 2, int(x2 * w))]
+    return crop, (x1, y1, x2, y2)
+
+
 def _dist(a, b) -> float:
     return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
 
@@ -178,6 +200,7 @@ class CameraAnalyzer:
         self._zone_since: Optional[float] = None
         self._zmask_cache = None
         self._restricted_hits: Dict[str, int] = {}
+        self._last_rcheck: Optional[float] = None
         self._person_hits = 0
         self._prev_pts: List[Tuple[float, float]] = []
         self._prev_age = 0
@@ -542,8 +565,13 @@ class CameraAnalyzer:
             return None
 
         dets = self._frame_dets          # cctvdet: already run this frame?
-        if dets is None and self.v2 and self.has_model and m.motion:
+        rcheck = float(getattr(self.cfg, "restricted_check_s", RESTRICTED_CHECK_S) or 0.0)
+        due = (rcheck > 0 and self.restricted and self.has_model
+               and (self._last_rcheck is None or now - self._last_rcheck >= rcheck))
+        if dets is None and self.v2 and self.has_model and (m.motion or due):
             dets = self._detect(frame)       # once per frame, shared below
+        if dets is not None and self.restricted:
+            self._last_rcheck = now
         cash = self._cash_rule(frame, m, now, confirm, dets)
         if not self.v2:
             return cash
@@ -580,6 +608,35 @@ class CameraAnalyzer:
                                         motion_in_zone=True)
         return Trigger(etype, sig, frame, now, m)
 
+    @staticmethod
+    def _inside_restricted(poly, zmode, dets, zpts) -> bool:
+        if zmode == "grid":              # the phone's rule: 2 of 9 box points inside
+            return any(DR.box_in_zone((d.x1, d.y1, d.x2, d.y2), poly) for d in (dets or []))
+        if zpts is None:
+            zpts = ([((d.x1 + d.x2) / 2.0, d.y2) for d in (dets or [])] if zmode == "foot"
+                    else [box_centroid((d.x1, d.y1, d.x2, d.y2)) for d in (dets or [])])
+        return any(point_in_polygon(x, y, poly) for x, y in zpts)
+
+    def _zoom_restricted(self, frame, poly):
+        """cctv-b: person boxes of a SMALL restricted zone's own crop (zoomed
+        to the model's input), in full-frame coordinates, at the frame's
+        person threshold; [] for a big zone."""
+        from .person import Detection
+
+        x1, y1, x2, y2 = DR.poly_bbox(poly)
+        if (x2 - x1) * (y2 - y1) > ZOOM_MAX_AREA:
+            return []
+        crop, (cx1, cy1, cx2, cy2) = zone_crop(frame, poly)
+        try:
+            img, night = model_input(crop)
+            thr = self._frame_thr if self._frame_thr is not None else self.cfg.person_score
+            dets = self.detector.detect(img, score_thr=thr)
+        except Exception:
+            return []
+        sx, sy = cx2 - cx1, cy2 - cy1
+        return [Detection(cx1 + d.x1 * sx, cy1 + d.y1 * sy, cx1 + d.x2 * sx,
+                          cy1 + d.y2 * sy, d.score) for d in dets]
+
     def _v2_rules(self, frame, m, now, confirm, dets) -> Optional[Trigger]:
         # centroids of what is moving: people when the model is available (so
         # shadows / lights do not count), else motion blobs (honest fallback)
@@ -596,12 +653,17 @@ class CameraAnalyzer:
         if zmode == "foot":
             zpts = [((d.x1 + d.x2) / 2.0, d.y2) for d in (dets or [])]
 
+        observed = dets is not None or not self.has_model
+        keep_unobserved = float(getattr(self.cfg, "restricted_check_s",
+                                        RESTRICTED_CHECK_S) or 0.0) > 0
         for zid, poly in self.restricted:
-            if zmode == "grid":          # the phone's rule: 2 of 9 box points inside
-                inside = any(DR.box_in_zone((d.x1, d.y1, d.x2, d.y2), poly)
-                             for d in (dets or []))
-            else:
-                inside = any(point_in_polygon(x, y, poly) for x, y in zpts)
+            if not observed and keep_unobserved:
+                continue                 # the model did not look this frame
+            inside = self._inside_restricted(poly, zmode, dets, zpts)
+            if (not inside and dets is not None and self.has_model
+                    and getattr(self.cfg, "restricted_zoom", RESTRICTED_ZOOM)):
+                zd = self._zoom_restricted(frame, poly)
+                inside = self._inside_restricted(poly, zmode, zd, None)
             hits = self._restricted_hits.get(zid, 0) + 1 if inside else 0
             self._restricted_hits[zid] = hits
             if inside and hits >= confirm and not out:

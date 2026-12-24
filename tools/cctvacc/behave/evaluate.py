@@ -43,8 +43,8 @@ from typing import Dict, List, Optional, Tuple
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "edge", "shopbox"))
+sys.path.insert(0, HERE)
 
-GT_MIN_H = 0.06            # annotated people smaller than this are not "truth"
 CROWD_S = 30.0
 PERSON_COOL_S = 60.0       # engine cool-down for person-type alerts (run_clips)
 BASE = 1_700_000_000.0
@@ -81,38 +81,19 @@ def pr(tp: int, fp: int, fn: int) -> dict:
 
 
 # ------------------------------------------------------------------ geometry
-def pip(x, y, poly) -> bool:
-    from shopbox.zone import point_in_polygon
-
-    return point_in_polygon(x, y, poly)
-
-
-def foot(b):
-    return ((b[0] + b[2]) / 2.0, b[3])
-
-
-def rect(x1, y1, x2, y2):
-    return [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
+from gtzone import GT_MIN_H, big, foot, pip, rect  # noqa: E402,F401
+from gtzone import pick_zone as _pick  # noqa: E402
 
 
 def gt_people(fr) -> list:
-    return [g for g in fr.get("g") or [] if g[3] - g[1] >= GT_MIN_H]
+    return big(fr.get("g"))
 
 
 def pick_zone(doc) -> list:
-    """A restricted zone where people SOMETIMES are: of the 2 x 2 blocks of a
-    4 x 4 grid, the one whose 'someone's feet inside' time share is closest
-    to 25 % (human tracks only — never the model)."""
-    frames = [f for f in doc["frames"] if "m" in f]
-    best, bd = None, 9.0
-    for gy in range(3):
-        for gx in range(3):
-            poly = rect(gx / 4, gy / 4, (gx + 2) / 4, (gy + 2) / 4)
-            occ = sum(1 for f in frames
-                      if any(pip(*foot(g), poly) for g in gt_people(f))) / max(1, len(frames))
-            if occ >= 0.03 and abs(occ - 0.25) < bd:
-                best, bd = poly, abs(occ - 0.25)
-    return best
+    """The bench's restricted zone of a MEVA clip (features.py stores it)."""
+    if doc.get("zone"):
+        return doc["zone"]
+    return _pick([f.get("g") for f in doc["frames"] if "m" in f])
 
 
 def intervals(ts: List[float], on: List[bool], gap: float, min_len: float) -> List[Tuple[float, float]]:
@@ -189,6 +170,14 @@ def _replay(doc, zones: list, setting: dict):
     clock = {"t": BASE}
     an = CameraAnalyzer(cam, app.hours_for(cam), cfg, det, clock=lambda: clock["t"])
     an.tamper.due = lambda now: False          # tamper is not under test here
+
+    def _zoom(frame, poly):
+        from shopbox.person import Detection
+
+        thr = an._frame_thr if an._frame_thr is not None else cfg.person_score
+        return [Detection(*b[:4], b[4]) for b in det.fr.get("pz") or [] if b[4] >= thr]
+
+    an._zoom_restricted = _zoom
     cur = {"m": None}
     an.motion.update = lambda frame, zone=None: cur["m"]
     keep_mi = A.model_input
@@ -462,18 +451,20 @@ def eval_night(meva, thr: float) -> dict:
                              "frame_recall": round(r["frames_hit"] / r["frames"], 3) if r["frames"] else None,
                              "people": r["gt"], "frames": r["frames"],
                              "mean_luma": round(sum(lum) / len(lum), 1) if lum else None}
-    # day reference: the same frames before darkening
-    ref = {"gt": 0, "found": 0}
-    for d in meva:
-        for fr in d["frames"]:
-            if not fr.get("dk"):
-                continue
-            gts = [g for g in fr.get("g") or [] if g[3] - g[1] >= 0.08]
-            bs = [b for b in fr.get("p") or [] if b[4] >= 0.45]
-            ref["gt"] += len(gts)
-            ref["found"] += sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
-    out["day_reference"] = {"person_recall": round(ref["found"] / ref["gt"], 3) if ref["gt"] else None,
-                            "people": ref["gt"]}
+    # day reference: the same frames before darkening, at the night and the
+    # day threshold
+    for key, t in (("day_reference", thr), ("day_reference_day_thr", 0.45)):
+        ref = {"gt": 0, "found": 0}
+        for d in meva:
+            for fr in d["frames"]:
+                if not fr.get("dk"):
+                    continue
+                gts = [g for g in fr.get("g") or [] if g[3] - g[1] >= 0.08]
+                bs = [b for b in fr.get("p") or [] if b[4] >= t]
+                ref["gt"] += len(gts)
+                ref["found"] += sum(1 for g in gts if any(iou(g, b) >= 0.3 for b in bs))
+        out[key] = {"person_recall": round(ref["found"] / ref["gt"], 3) if ref["gt"] else None,
+                    "people": ref["gt"], "thr": t}
     return out
 
 
