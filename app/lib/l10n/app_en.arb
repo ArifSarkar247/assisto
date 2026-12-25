@@ -56231,5 +56231,18 @@
   "rsContactSub": "See {name}'s screen or show yours — arrows and talk only",
   "@rsContactSub": {"description": "remote support (mockup 04): see + draw arrows + talk only", "placeholders": {"name": {"type": "String"}}},
   "rsUsageManual": "Open Settings → Apps → Special app access → Usage access → Assisto, and turn it on.",
-  "@rsUsageManual": {"description": "remote support (mockup 04): where Usage access is when Settings cannot open"}
+  "@rsUsageManual": {"description": "remote support (mockup 04): where Usage access is when Settings cannot open"},
+  "shareBuyZone": "Buy zone",
+  "shareTargetN": "Target {n}",
+  "@shareTargetN": {"placeholders": {"n": {"type": "String"}}},
+  "shareTargetHit": "reached",
+  "shareScore": "Score",
+  "shareScoreOf": "{score}/100",
+  "@shareScoreOf": {"placeholders": {"score": {"type": "String"}}},
+  "dzAiOffTitle": "AI replies off",
+  "dzFoodKcalUnit": "kcal",
+  "dzFoodProtein": "Protein",
+  "dzFoodFat": "Fat",
+  "dzFoodCarb": "Carbs",
+  "dzBkPickServiceHint": "Choose a service to see the free times."
 }

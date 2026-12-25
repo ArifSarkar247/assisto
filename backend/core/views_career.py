@@ -93,10 +93,11 @@ class CvPrintLinkView(APIView):
         off = _off(request)
         if off:
             return off
-        if S.cv_row(request.user) is None:
+        item = S.cv_item(request.user)
+        if item is None:
             return Response({"detail": "no_cv"}, status=404)
         lang = "bn" if request.data.get("lang") == "bn" else "en"
-        token = S.print_token(request.user, lang)
+        token = S.print_token(request.user, lang, row_id=item.pk)
         return Response({"url": request.build_absolute_uri("/api/v1/career/cv/print/" + token),
                          "path": "/career/cv/print/" + token,
                          "expires_in": S.PRINT_TTL_S})
@@ -105,9 +106,12 @@ class CvPrintLinkView(APIView):
 def cv_print_page(request, token):
     """Plain Django view: the signed token is the only credential."""
     from .models import User
-    uid, lang = S.read_print_token(token)
+    uid, lang, rid = S.read_print_token_row(token)
     user = User.objects.filter(pk=uid, is_active=True).first() if uid else None
-    row = S.cv_row(user) if user is not None else None
+    row = None
+    if user is not None:
+        # h3-rel row 28: that exact CV; deleted -> expired, never another one
+        row = S.cv_row_by_id(user.pk, rid) if rid else S.cv_row(user)
     if user is None or row is None or not S.flag_on(user):
         return HttpResponse("Link expired / লিংকের মেয়াদ শেষ", status=410,
                             content_type="text/plain; charset=utf-8")

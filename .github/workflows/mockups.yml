@@ -1,0 +1,57 @@
+# Owner mockups (test/mockups/mockups_test.dart) rendered on a GitHub runner
+# and uploaded as PNGs, so the 2-core server never runs Flutter for them.
+# Download: bin/gh run download <id> -n owner-mockups-png -D owner_actions/mockups
+# Optional: set MOCK_FILTER below (a test-name substring) to render a subset.
+name: mockups
+
+on:
+  push:
+    branches: ['ci/**']
+    paths: ['app/test/mockups/**', 'app/lib/assisto_share/**', '.github/workflows/mockups.yml']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or SHA'
+        required: true
+
+concurrency:
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: mockups-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.event.inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: pub get + gen-l10n
+        working-directory: app
+        run: flutter pub get && flutter gen-l10n
+      - name: render mockups
+        working-directory: app
+        env:
+          ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
+          MOCK_FILTER: 'mockup 22_'
+        run: |
+          export FLUTTER_ROOT="$(dirname "$(dirname "$(command -v flutter)")")"
+          flutter precache --no-android --no-ios >/dev/null 2>&1 || true
+          flutter test --no-pub test/mockups/mockups_test.dart --plain-name "$MOCK_FILTER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-mockups-png
+          path: ${{ runner.temp }}/mockups
+          if-no-files-found: error
+          retention-days: 7
