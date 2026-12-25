@@ -119,6 +119,7 @@ import 'package:assisto/screens/blood/blood_banks_screen.dart'; // blood
 import 'package:assisto/screens/blood/blood_verify_screen.dart'; // blood
 import 'fake_blood.dart'; // blood
 import 'package:assisto/screens/business/books_screen.dart'; // ledger
+import 'package:assisto/widgets/famacct_history.dart'; // mock19
 import 'package:assisto/screens/business/acct/acct_home_screen.dart'; // acctui
 import 'package:assisto/screens/business/acct/acct_entry_screen.dart'; // acctui
 import 'package:assisto/screens/business/acct/acct_opening_screen.dart'; // acctui
@@ -1038,6 +1039,10 @@ Map<String, GallerySpec> gallerySpecs() {
     'fcg_board_stale': (build: (_) => FamilyV3Screen(debugStaleAt: DateTime(2026, 11, 17, 9, 40)), mode: FakeMode.data, full: true), // gap-familycare
     'fcg_ledger_goals': (build: (l) => FcSectionPage(section: FcSection.ledger, title: l == 'bn' ? '\u09aa\u09b0\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09b9\u09bf\u09b8\u09be\u09ac' : 'Family ledger', familyId: 10, familyMembers: const [{'id': 'u5', 'name': 'Sakib'}], debugLedgerTab: 1), mode: FakeMode.data, full: true), // gap-familycare
     'fcg_ledger_shared': (build: (l) => FcSectionPage(section: FcSection.ledger, title: l == 'bn' ? '\u09aa\u09b0\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09b9\u09bf\u09b8\u09be\u09ac' : 'Family ledger', familyId: 10, familyMembers: const [{'id': 'u5', 'name': 'Sakib'}]), mode: FakeMode.data, full: true), // gap-familycare
+    // mock19: the shared ledger's history (19_family_ledger_history) + its empty state;
+    // fcg_ledger_shared above shows the "Added by" card line (19_family_ledger_card_added_by)
+    'fcg_ledger_history': (build: (l) => const FamLedgerHistoryPage(familyId: 10), mode: FakeMode.data, full: true), // mock19
+    'fcg_ledger_history_empty': (build: (l) => const FamLedgerHistoryPage(familyId: 10), mode: FakeMode.empty, full: false), // mock19
     'fcg_board_tasks': (build: (_) => const FcScene(scene: 'tasks', child: FamilyV3Screen(debugScrollOffset: 1400)), mode: FakeMode.data, full: true), // gap-familycare
     'fcr_member_me': (build: (l) => FcMemberPage(familyId: 10, userId: 1, seed: fcFakeMembers(bn: l == 'bn').last, myRole: 'admin'), mode: FakeMode.data, full: true), // fcrest
     'fcr_member_admin': (build: (l) => FcMemberPage(familyId: 10, userId: 5, seed: fcFakeMembers(bn: l == 'bn')[1], myRole: 'admin'), mode: FakeMode.data, full: true), // fcrest

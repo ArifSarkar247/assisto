@@ -98,6 +98,14 @@ extension FamAcctApi on ApiClient {
         if (ref != null) 'client_ref': ref,
       });
 
+  /// mock19: GET /family/accounting/history?family=<id> -> {family:{id,name},
+  /// events:[{kind: added|edited|removed|settled|goal_gift, at, by, by_name,
+  /// amount_poisha, note, payer, payer_name, added_by_name, before?, from?,
+  /// to?, goal_name?, member_name?}]} newest first. Members of that family
+  /// only (anyone else: 404). Names are the ones THIS phone's user sees.
+  Future<Map<String, dynamic>> famAcctHistory(int family, {int limit = 100}) =>
+      getJson('/family/accounting/history?family=$family&limit=$limit');
+
   /// close | reopen (who made it, or a family admin)
   Future<Map<String, dynamic>> famGoalAction(int goalId, String action) =>
       postJson('/family/accounting/goals/$goalId/$action');

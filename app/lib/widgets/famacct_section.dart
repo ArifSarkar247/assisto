@@ -8,6 +8,7 @@ import '../famacct_api.dart';
 import '../l10n/app_localizations.dart';
 import 'skeleton.dart';
 import 'famacct_sheets.dart';
+import 'famacct_history.dart'; // mock19
 import 'money_digits.dart'; // gap-familycare
 import '../family_v3/fc_manage.dart' show fcrTextSheet; // gap-familycare
 
@@ -214,12 +215,28 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                   style: _headerSub),
           ]),
         ),
+        // mock19: the shared ledger's history (who added / changed / deleted)
+        if (_shared)
+          IconButton(
+              key: const ValueKey('fa-history'),
+              tooltip: AppLocalizations.of(context).faHistory,
+              onPressed: _openHistory,
+              icon: const Icon(Icons.history_rounded, color: Colors.white)),
         IconButton(
             tooltip: AppLocalizations.of(context).refresh,
             onPressed: _load,
             icon: const Icon(Icons.sync_rounded, color: Colors.white)),
       ]),
     );
+  }
+
+  void _openHistory() {
+    final fam = _fam;
+    if (fam == null) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => FamLedgerHistoryPage(
+            familyId: fam,
+            familyName: '${(summary['family'] as Map?)?['name'] ?? ''}')));
   }
 
   // --------------------------- EXPENSES ----------------------------------
@@ -252,8 +269,13 @@ class _FamAcctSectionState extends State<FamAcctSection> {
     final pn = '${e['payer_name'] ?? ''}';
     // famledger: 'self' reads as "Myself" like the split rows below it
     final payerName = pn.isNotEmpty && e['payer'] != 'self' ? pn : _name(e['payer']);
-    // famledger: the server also sends added_by / added_by_name; the card
-    // line for it waits for the owner's yes (mockup 19_family_ledger_card_added_by).
+    // mock19 (19_family_ledger_card_added_by): who WROTE it, only when that
+    // is not who paid (Ammu writes the bill Rina paid). The name is the one
+    // this user sees (nickname first, server side); 'self' = "Myself".
+    final addedBy = e['added_by'];
+    final an = '${e['added_by_name'] ?? ''}';
+    final addedByName = addedBy == 'self' || an.isEmpty ? _name(addedBy) : an;
+    final showAddedBy = _shared && addedBy != null && addedBy != e['payer'];
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.md),
       child: Card(
@@ -271,12 +293,17 @@ class _FamAcctSectionState extends State<FamAcctSection> {
                           style: Theme.of(context).textTheme.titleMedium),
                       Text(AppLocalizations.of(context).faPaidBy.replaceFirst('%s', payerName),
                           style: TextStyle(color: scheme.onSurfaceVariant)),
+                      if (showAddedBy)
+                        Text(AppLocalizations.of(context).faAddedBy(addedByName),
+                            key: ValueKey('fa-added-by-${e['id']}'),
+                            style: TextStyle(color: scheme.onSurfaceVariant)),
                     ]),
               ),
               Text(FamAcctLocal.fmtPoisha(totalP),
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               if (!_shared || e['can_delete'] == true) // gap-familycare
                 IconButton(
+                    key: ValueKey('fa-delete-${e['id']}'), // mock19: e2e finds it by key
                     tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
                     icon: const Icon(Icons.delete_outline_rounded),
                     onPressed: () => _deleteExpense(e)),
