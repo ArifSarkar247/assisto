@@ -908,11 +908,11 @@
       "en": "wir → uns."
      },
      "options": [
+      "euch",
       "uns",
-      "sich",
-      "euch"
+      "sich"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u09-g-x3",
@@ -927,11 +927,11 @@
       "en": "Advice: Sie sollten."
      },
      "options": [
-      "sollten",
       "sollst",
-      "solltest"
+      "solltest",
+      "sollten"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u09-g-x4",
@@ -1064,11 +1064,11 @@
       "en": "Am Wochenende … die Nummer 116117."
      },
      "options": [
-      "112",
       "116117",
-      "110"
+      "110",
+      "112"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u09-r-x3",
@@ -1219,11 +1219,11 @@
      },
      "tts": "Nicht gut. Ich habe seit vier Tagen Husten und Schnupfen, und gestern hatte ich Fieber.",
      "options": [
-      "seit zwei Tagen",
       "seit vier Tagen",
-      "seit gestern"
+      "seit gestern",
+      "seit zwei Tagen"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u09-h-x2",
@@ -1239,11 +1239,11 @@
      },
      "tts": "Sie haben eine starke Erkältung. Ich verschreibe Ihnen einen Hustensaft.",
      "options": [
+      "Tabletten",
       "einen Hustensaft",
-      "eine Salbe",
-      "Tabletten"
+      "eine Salbe"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u09-h-x3",
@@ -1259,11 +1259,11 @@
      },
      "tts": "Dreimal am Tag nach dem Essen. Und Sie sollten sich drei Tage ausruhen.",
      "options": [
+      "eine Woche",
       "einen Tag",
-      "drei Tage",
-      "eine Woche"
+      "drei Tage"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1475,11 +1475,11 @@
      "en": "der Zahnarzt = dentist."
     },
     "options": [
+     "zur Apotheke",
      "zum Zahnarzt",
-     "zum Augenarzt",
-     "zur Apotheke"
+     "zum Augenarzt"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u09-q02",
@@ -1494,11 +1494,11 @@
      "en": "der Krankenwagen = ambulance."
     },
     "options": [
-     "অ্যাম্বুলেন্স / ambulance",
      "হাসপাতাল / hospital",
-     "ওষুধ / medicine"
+     "ওষুধ / medicine",
+     "অ্যাম্বুলেন্স / ambulance"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u09-q03",
@@ -1547,11 +1547,11 @@
      "en": "er → sich."
     },
     "options": [
-     "sich",
      "ihn",
-     "mich"
+     "mich",
+     "sich"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u09-q06",
@@ -1566,11 +1566,11 @@
      "en": "With du: solltest."
     },
     "options": [
+     "Du solltet zum Arzt gehen.",
      "Du solltest zum Arzt gehen.",
-     "Du sollten zum Arzt gehen.",
-     "Du solltet zum Arzt gehen."
+     "Du sollten zum Arzt gehen."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u09-q07",
@@ -1620,11 +1620,11 @@
     },
     "tts": "Ich habe eine Allergie gegen Katzen. Meine Augen tun weh.",
     "options": [
+     "Fieber",
      "eine Allergie",
-     "ein Unfall",
-     "Fieber"
+     "ein Unfall"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u09-q10",
@@ -1640,11 +1640,11 @@
     },
     "tts": "Nehmen Sie die Salbe zweimal am Tag, am Morgen und am Abend.",
     "options": [
+     "dreimal am Tag",
      "einmal am Tag",
-     "zweimal am Tag",
-     "dreimal am Tag"
+     "zweimal am Tag"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u09-q11",

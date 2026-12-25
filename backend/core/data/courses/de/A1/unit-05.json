@@ -873,11 +873,11 @@
       "en": "To ask a price, use Wie viel."
      },
      "options": [
+      "Wo kostet die Jacke?",
       "Wie viel kostet die Jacke?",
-      "Wie viele kostet die Jacke?",
-      "Wo kostet die Jacke?"
+      "Wie viele kostet die Jacke?"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u05-g-x3",
@@ -892,11 +892,11 @@
       "en": "After sein the adjective has no ending, and the verb is in second place."
      },
      "options": [
-      "Die Jacke ist teuer.",
       "Die Jacke ist teure.",
-      "Die Jacke teuer ist."
+      "Die Jacke teuer ist.",
+      "Die Jacke ist teuer."
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u05-g-x4",
@@ -1018,11 +1018,11 @@
       "en": "Sie kostet nur 45 Euro = it costs only 45 euros."
      },
      "options": [
+      "61 Euro",
       "120 Euro",
-      "45 Euro",
-      "61 Euro"
+      "45 Euro"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u05-r-x3",
@@ -1196,10 +1196,10 @@
      },
      "tts": "Brauchen Sie eine Tüte? Nein, danke.",
      "options": [
-      "হ্যাঁ / yes",
-      "না / no"
+      "না / no",
+      "হ্যাঁ / yes"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1420,11 +1420,11 @@
      "en": "schwarz = black."
     },
     "options": [
+     "লাল / red",
      "সাদা / white",
-     "কালো / black",
-     "লাল / red"
+     "কালো / black"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u05-q03",
@@ -1473,11 +1473,11 @@
      "en": "Schuhe can be counted (plural), so Wie viele."
     },
     "options": [
+     "Wer",
      "Wie viel",
-     "Wie viele",
-     "Wer"
+     "Wie viele"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u05-q06",
@@ -1530,11 +1530,11 @@
      "en": "fünf (5) und vierzig (40) = 45."
     },
     "options": [
+     "40",
      "54",
-     "45",
-     "40"
+     "45"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u05-q09",

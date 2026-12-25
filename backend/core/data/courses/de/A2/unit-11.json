@@ -1192,11 +1192,11 @@
      },
      "tts": "Hallo Karim! Hast du am Samstag Zeit?",
      "options": [
-      "am Freitag",
       "am Samstag",
-      "am Sonntag"
+      "am Sonntag",
+      "am Freitag"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u11-h-x2",
@@ -1212,11 +1212,11 @@
      },
      "tts": "Ist das ein Liebesfilm? Dafür interessiere ich mich nicht so. Nein, es ist ein Krimi.",
      "options": [
+      "ein Fußballfilm",
       "ein Liebesfilm",
-      "ein Krimi",
-      "ein Fußballfilm"
+      "ein Krimi"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u11-h-x3",
@@ -1445,11 +1445,11 @@
      "en": "Verein = club, association."
     },
     "options": [
-     "ক্লাব / club",
      "খেলা / game",
-     "সদস্য / member"
+     "সদস্য / member",
+     "ক্লাব / club"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u11-q02",
@@ -1464,11 +1464,11 @@
      "en": "herunterladen = to download."
     },
     "options": [
+     "wandern",
      "herunterladen",
-     "abheben",
-     "wandern"
+     "abheben"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u11-q03",
@@ -1483,11 +1483,11 @@
      "en": "die Zeitung = the newspaper."
     },
     "options": [
-     "die Zeitung",
      "das Passwort",
-     "die Mannschaft"
+     "die Mannschaft",
+     "die Zeitung"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u11-q04",
@@ -1517,11 +1517,11 @@
      "en": "Already received → sich freuen über."
     },
     "options": [
+     "für",
      "über",
-     "an",
-     "für"
+     "an"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u11-q06",
@@ -1599,11 +1599,11 @@
      "en": "20:15 Uhr Krimi."
     },
     "options": [
-     "um 20:15 Uhr",
      "um 22:00 Uhr",
-     "um 18:00 Uhr"
+     "um 18:00 Uhr",
+     "um 20:15 Uhr"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u11-q11",
@@ -1619,11 +1619,11 @@
     },
     "tts": "Ich interessiere mich sehr für Musik. Am Wochenende spiele ich Gitarre.",
     "options": [
+     "Fotografie",
      "Musik",
-     "Fußball",
-     "Fotografie"
+     "Fußball"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u11-q12",

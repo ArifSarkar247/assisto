@@ -786,6 +786,39 @@ def check_exam(lang, level, exam, res, plan):
         rec["state"] = "fail"
 
 
+# Right-answer position balance (soft): with no option shuffling in the
+# engine, a level whose right answer sits in one position too often can be
+# passed by guessing that position. Lesson exercises, unit tests and exams
+# of a level are counted together.
+ANSWER_SKEW_MAX = 0.45
+ANSWER_SKEW_MIN_QUESTIONS = 20
+
+
+def _mc_questions(obj):
+    if isinstance(obj, dict):
+        if obj.get("type") in ("mcq", "listen_mcq") and isinstance(obj.get("answer"), int):
+            yield obj
+        for v in obj.values():
+            yield from _mc_questions(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _mc_questions(v)
+
+
+def answer_skew(docs):
+    """-> (position, share, n) when one option position holds more than
+    ANSWER_SKEW_MAX of the right answers, else None."""
+    count = {}
+    for q in _mc_questions(docs):
+        count[q["answer"]] = count.get(q["answer"], 0) + 1
+    n = sum(count.values())
+    if n < ANSWER_SKEW_MIN_QUESTIONS:
+        return None
+    pos, top = max(count.items(), key=lambda kv: kv[1])
+    share = top / n
+    return (pos, round(share, 3), n) if share > ANSWER_SKEW_MAX else None
+
+
 def check_course(root):
     files = course_files(root)
     course = files["course"]
@@ -925,6 +958,13 @@ def check_course(root):
             r = res.items.get(ex.get("id") or ex.get("_file"))
             if r and r["errors"]:
                 summ["errors"].extend(f"{ex.get('id')}: {x}" for x in r["errors"][:20])
+        skew = answer_skew(list(units) + list(exams))
+        summ["warnings"] = []
+        if skew:
+            msg = (f"{lvl}: right answer in option position {skew[0] + 1} for {skew[1]:.0%} of "
+                   f"{skew[2]} multiple-choice questions (max {ANSWER_SKEW_MAX:.0%})")
+            summ["warnings"].append(msg)
+            res.flags.append(msg)
         if plan.get("letters") and units and "letters" not in {l.get("kind") for l in units[0].get("lessons") or []}:
             summ["errors"].append("first unit needs a letters/sounds lesson")
         summ["complete"] = bool(
@@ -948,6 +988,8 @@ def main(argv):
               f"complete={s['complete']}")
         for e in s["errors"][:80]:
             print("  ERROR", e)
+        for w in s.get("warnings") or []:
+            print("  WARNING", w)
     bad = 0
     for iid, r in res.items.items():
         if r["errors"]:

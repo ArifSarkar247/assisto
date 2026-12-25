@@ -1,0 +1,238 @@
+#U 8
+T স্বপ্ন, ইচ্ছা আর ভবিষ্যতের পরিকল্পনা | Dreams, wishes and plans for the future
+C নিজের স্বপ্ন, ইচ্ছা আর ভবিষ্যতের পরিকল্পনা নিয়ে কথা বলতে পারবেন; অবাস্তব অবস্থা কল্পনা করতে পারবেন (Wenn ich mehr Zeit hätte, würde ich …); আফসোস বা ইচ্ছা প্রকাশ করতে পারবেন (Ich wünschte, …); আর werden দিয়ে ভবিষ্যতের কথা বলতে পারবেন। | Talk about your dreams, wishes and plans for the future; imagine unreal situations (Wenn ich mehr Zeit hätte, würde ich …); express wishes or regrets (Ich wünschte, …); and talk about the future with werden.
+
+#L vocab
+T শব্দ: স্বপ্ন আর লক্ষ্য | Words: dreams and goals
+I অনেকে জার্মানিতে আসেন একটা স্বপ্ন নিয়ে: ভালো কাজ, পড়াশোনা, পরিবারের জন্য ভালো জীবন। এই ইউনিটে আপনি নিজের স্বপ্নের কথা বলবেন — আর 'যদি … হতো' ধরনের বাক্য বানাবেন। | Many people come to Germany with a dream: good work, studies, a better life for the family. In this unit you will talk about your own dream — and build 'if … were' sentences.
+n der Traum | ডের ট্রাউম | স্বপ্ন | dream | m | die Träume
+= Mein Traum ist ein eigenes kleines Restaurant. | আমার স্বপ্ন নিজের একটা ছোট রেস্তোরাঁ। | My dream is a small restaurant of my own.
+n der Wunsch | ডের ভুন্শ | ইচ্ছা | wish | m | die Wünsche
+= Mein größter Wunsch ist, dass meine Eltern mich besuchen. | আমার সবচেয়ে বড় ইচ্ছা, মা-বাবা আমাকে দেখতে আসুক। | My biggest wish is that my parents visit me.
+n die Zukunft | ডি ৎসুকুন্ফ্ট | ভবিষ্যৎ | future | f | -
+= In Zukunft möchte ich mehr Zeit mit meiner Familie verbringen. | ভবিষ্যতে আমি পরিবারের সাথে আরও বেশি সময় কাটাতে চাই। | In future I want to spend more time with my family.
+n die Chance | ডি শাঁসে | সুযোগ | chance, opportunity | f | die Chancen
+= Mit guten Kenntnissen in Deutsch hat man mehr Chancen. | ভালো জার্মান জানলে সুযোগ বেশি পাওয়া যায়। | With good knowledge of German you have more chances.
+n der Erfolg | ডের এয়ারফোল্গ | সাফল্য | success | m | die Erfolge
+= Viel Erfolg bei der Prüfung! | পরীক্ষায় অনেক সাফল্য কামনা করি! | Good luck with the exam!
+n das Glück | ডাস গ্ল্যুক | ভাগ্য; সুখ | luck; happiness | n | -
+= Ich hatte Glück und habe schnell eine Wohnung gefunden. | আমার ভাগ্য ভালো ছিল, দ্রুত একটা বাসা পেয়েছি। | I was lucky and found a flat quickly.
+n der Plan | ডের প্লান | পরিকল্পনা | plan | m | die Pläne
+= Hast du schon Pläne für den Sommer? | গ্রীষ্মের জন্য কোনো পরিকল্পনা করেছ? | Have you already got plans for the summer?
+n die Rente | ডি রেন্টে | অবসর; পেনশন | retirement; pension | f | die Renten
+= Wenn ich in Rente bin, möchte ich zurück nach Sylhet. | অবসরে গেলে আমি সিলেটে ফিরে যেতে চাই। | When I retire I want to go back to Sylhet.
+n das Abenteuer | ডাস আবেন্টয়ার | রোমাঞ্চকর অভিজ্ঞতা, অ্যাডভেঞ্চার | adventure | n | die Abenteuer
+= Die erste Zeit in Deutschland war ein großes Abenteuer. | জার্মানিতে প্রথম সময়টা একটা বড় অ্যাডভেঞ্চার ছিল। | The first months in Germany were a big adventure.
+n die Welt | ডি ভেল্ট | পৃথিবী, বিশ্ব | world | f | die Welten
+= Ich möchte einmal eine Reise um die ganze Welt machen. | আমি একবার পুরো পৃথিবী ঘুরতে চাই। | I'd like to travel around the whole world one day.
+a eigen | আইগেন | নিজের | own
+= Ich möchte später eine eigene Firma gründen. | আমি পরে নিজের একটা কোম্পানি গড়তে চাই। | Later I want to start my own company.
+a reich | রাইশ | ধনী | rich
+= Wenn ich reich wäre, würde ich ein Haus für meine Eltern kaufen. | আমি ধনী হলে মা-বাবার জন্য একটা বাড়ি কিনতাম। | If I were rich, I would buy a house for my parents.
+
+#L vocab
+T শব্দ: পরিকল্পনা আর পরিবর্তন | Words: planning and change
+v träumen | ট্রয়মেন | স্বপ্ন দেখা | to dream | träume, träumst, träumt, träumen, träumt, träumen | geträumt
+= Ich träume von einem Haus mit Garten. | আমি বাগানওয়ালা একটা বাড়ির স্বপ্ন দেখি। | I dream of a house with a garden.
+o সাথে von + Dativ: von einem Haus träumen। | With von + dative: von einem Haus träumen.
+v sich wünschen | জিশ ভ্যুন্শেন | কামনা করা, চাওয়া | to wish for | wünsche mir, wünschst dir, wünscht sich, wünschen uns, wünscht euch, wünschen sich | gewünscht
+= Zum Geburtstag wünsche ich mir ein Fahrrad. | জন্মদিনে আমি একটা সাইকেল চাই। | For my birthday I'd like a bicycle.
+v planen | প্লানেন | পরিকল্পনা করা | to plan | plane, planst, plant, planen, plant, planen | geplant
+= Wir planen eine Reise nach Bangladesch im Winter. | আমরা শীতে বাংলাদেশে যাওয়ার পরিকল্পনা করছি। | We are planning a trip to Bangladesh in winter.
+v gründen | গ্র্যুন্ডেন | প্রতিষ্ঠা করা, গড়ে তোলা | to found, to start | gründe, gründest, gründet, gründen, gründet, gründen | gegründet
+= Meine Schwester hat in Berlin eine kleine Firma gegründet. | আমার বোন বার্লিনে একটা ছোট কোম্পানি গড়েছে। | My sister has founded a small company in Berlin.
+v sparen | শপারেন | সঞ্চয় করা | to save (money) | spare, sparst, spart, sparen, spart, sparen | gespart
+= Ich spare jeden Monat hundert Euro für die Reise. | আমি প্রতি মাসে ভ্রমণের জন্য একশো ইউরো জমাই। | I save a hundred euros every month for the trip.
+v sich verändern | জিশ ফেয়ারএন্ডার্ন | বদলে যাওয়া | to change | verändere mich, veränderst dich, verändert sich, verändern uns, verändert euch, verändern sich | verändert
+= Mein Leben hat sich in Deutschland sehr verändert. | জার্মানিতে আমার জীবন অনেক বদলে গেছে। | My life has changed a lot in Germany.
+v verwirklichen | ফেয়ারভির্কলিশেন | বাস্তবায়ন করা | to realise, to make come true | verwirkliche, verwirklichst, verwirklicht, verwirklichen, verwirklicht, verwirklichen | verwirklicht
+= Mit viel Arbeit hat sie ihren Traum verwirklicht. | অনেক পরিশ্রম করে তিনি তাঁর স্বপ্ন সত্যি করেছেন। | With a lot of work she made her dream come true.
+v werden | ভের্ডেন | হওয়া; (ভবিষ্যৎ বোঝাতে) করবে | to become; will (future) | werde, wirst, wird, werden, werdet, werden | geworden wurde
+= Ich werde nächstes Jahr die B1-Prüfung machen. | আমি আগামী বছর B1 পরীক্ষা দেব। | I will take the B1 exam next year.
+v vermissen | ফেয়ারমিসেন | মিস করা, অভাব বোধ করা | to miss | vermisse, vermisst, vermisst, vermissen, vermisst, vermissen | vermisst
+= Ich vermisse meine Familie und das Essen von meiner Mutter. | আমি আমার পরিবার আর মায়ের রান্না মিস করি। | I miss my family and my mother's cooking.
+d irgendwann | ইর্গেন্টভান | কোনো একদিন | some day, at some point
+= Irgendwann möchte ich in Bangladesch eine Schule bauen. | কোনো একদিন আমি বাংলাদেশে একটা স্কুল বানাতে চাই। | Some day I want to build a school in Bangladesh.
+d wahrscheinlich | ভারশাইনলিশ | সম্ভবত | probably
+= Wahrscheinlich ziehen wir nächstes Jahr um. | সম্ভবত আমরা আগামী বছর বাসা বদলাব। | We will probably move next year.
+d endlich | এন্টলিশ | অবশেষে | finally
+= Endlich habe ich eine feste Stelle! | অবশেষে আমি একটা স্থায়ী চাকরি পেয়েছি! | Finally I have a permanent job!
+
+#L vocab
+T শব্দ: জীবনের আরও শব্দ | Words: more words about life
+n der Garten | ডের গার্টেন | বাগান | garden | m | die Gärten
+= Hinter dem Haus ist ein kleiner Garten. | বাড়ির পেছনে একটা ছোট বাগান আছে। | Behind the house there is a small garden.
+n die Kleidung | ডি ক্লাইডুং | কাপড়চোপড় | clothes, clothing | f | -
+= Im Winter braucht man warme Kleidung. | শীতে গরম কাপড় লাগে। | In winter you need warm clothes.
+n das Geschirr | ডাস গেশির | থালাবাসন | dishes, crockery | n | -
+= Nach dem Essen wasche ich das Geschirr. | খাওয়ার পরে আমি থালাবাসন ধুই। | After eating I wash the dishes.
+n der Ramadan | ডের রামাদান | রমজান | Ramadan | m | -
+= Im Ramadan essen wir erst am Abend. | রমজানে আমরা শুধু সন্ধ্যায় খাই। | During Ramadan we only eat in the evening.
+v verbringen | ফেয়ারব্রিঙেন | (সময়) কাটানো | to spend (time) | verbringe, verbringst, verbringt, verbringen, verbringt, verbringen | verbracht
+= Am Wochenende verbringe ich viel Zeit mit meinen Kindern. | সপ্তাহান্তে আমি বাচ্চাদের সাথে অনেক সময় কাটাই। | At the weekend I spend a lot of time with my children.
+a ganz | গান্ৎস | পুরো, সম্পূর্ণ | whole, entire
+= Ich habe den ganzen Tag gearbeitet. | আমি সারাদিন কাজ করেছি। | I worked the whole day.
+p der erste Tag | ডের এয়ার্স্টে টাগ | প্রথম দিন | the first day
+= Der erste Tag im neuen Job war sehr spannend. | নতুন চাকরির প্রথম দিনটা খুব রোমাঞ্চকর ছিল। | The first day in the new job was very exciting.
+p nächstes Jahr | নেখস্টেস ইয়ার | আগামী বছর | next year
+= Nächstes Jahr möchte ich nach Bangladesch fliegen. | আগামী বছর আমি বাংলাদেশে যেতে চাই। | Next year I want to fly to Bangladesh.
+p vor allem | ফোর আলেম | বিশেষ করে, সবার আগে | above all, especially
+= Ich vermisse vor allem meine Mutter. | আমি বিশেষ করে মাকে মিস করি। | Above all I miss my mother.
+
+#L phrases
+T বাক্যাংশ: স্বপ্ন আর ইচ্ছার কথা | Phrases: talking about dreams and wishes
+p Wenn ich Zeit hätte, würde ich … | ভেন ইশ ৎসাইট হেটে, ভ্যুর্ডে ইশ … | আমার সময় থাকলে আমি … করতাম। | If I had time, I would …
+= Wenn ich Zeit hätte, würde ich mehr Sport machen. | আমার সময় থাকলে আমি আরও খেলাধুলা করতাম। | If I had time, I would do more sport.
+p Wenn ich du wäre, … | ভেন ইশ ডু ভেয়ারে, … | আমি তুমি হলে … | If I were you, …
+= Wenn ich du wäre, würde ich den Kurs sofort buchen. | আমি তুমি হলে কোর্সটা এখনই বুক করতাম। | If I were you, I would book the course right away.
+p Ich wünschte, ich könnte … | ইশ ভ্যুন্শটে, ইশ ক্যোন্টে … | আহা, যদি আমি … পারতাম! | I wish I could …
+= Ich wünschte, ich könnte meine Familie öfter sehen. | আহা, যদি পরিবারকে আরও বেশি দেখতে পারতাম! | I wish I could see my family more often.
+p Am liebsten würde ich … | আম লীবস্টেন ভ্যুর্ডে ইশ … | সবচেয়ে বেশি আমি … করতে চাইতাম | Most of all I would like to …
+= Am liebsten würde ich als Lehrerin arbeiten. | সবচেয়ে বেশি আমি শিক্ষিকা হিসেবে কাজ করতে চাইতাম। | Most of all I would like to work as a teacher.
+p Das wäre mein Traum. | ডাস ভেয়ারে মাইন ট্রাউম | সেটাই হতো আমার স্বপ্ন। | That would be my dream.
+= Ein Haus am Meer? Das wäre mein Traum! | সমুদ্রের ধারে একটা বাড়ি? সেটাই হতো আমার স্বপ্ন! | A house by the sea? That would be my dream!
+p Ich habe vor, … zu … | ইশ হাবে ফোর, … ৎসু … | আমার … করার পরিকল্পনা আছে | I intend to …
+= Ich habe vor, nächstes Jahr eine Ausbildung zu machen. | আমার আগামী বছর একটা প্রশিক্ষণ নেওয়ার পরিকল্পনা আছে। | I intend to start vocational training next year.
+p Wer weiß, was die Zukunft bringt. | ভের ভাইস, ভাস ডী ৎসুকুন্ফ্ট ব্রিঙ্গট | কে জানে ভবিষ্যৎ কী আনে। | Who knows what the future will bring.
+= Vielleicht gehe ich zurück, vielleicht bleibe ich. Wer weiß, was die Zukunft bringt. | হয়তো ফিরে যাব, হয়তো থেকে যাব। কে জানে ভবিষ্যৎ কী আনে। | Maybe I'll go back, maybe I'll stay. Who knows what the future will bring.
+p Hätte ich das nur früher gewusst! | হেটে ইশ ডাস নুর ফ্র্যুয়ার গেভুস্ট | আহা, যদি আগে জানতাম! | If only I had known that earlier!
+= Der Kurs ist kostenlos? Hätte ich das nur früher gewusst! | কোর্সটা বিনামূল্যে? আহা, যদি আগে জানতাম! | The course is free? If only I had known that earlier!
+p Ich drücke dir die Daumen! | ইশ ড্র্যুকে ডীর ডী ডাউমেন | তোমার জন্য শুভকামনা! | I'll keep my fingers crossed for you!
+= Morgen ist dein Vorstellungsgespräch? Ich drücke dir die Daumen! | কাল তোমার ইন্টারভিউ? তোমার জন্য শুভকামনা! | Your interview is tomorrow? I'll keep my fingers crossed for you!
+p Das ist leichter gesagt als getan. | ডাস ইস্ট লাইশটার গেজাগ্ট আলস গেটান | বলা সহজ, করা কঠিন। | That's easier said than done.
+= Mehr sparen? Das ist leichter gesagt als getan. | আরও বেশি জমানো? বলা সহজ, করা কঠিন। | Save more? That's easier said than done.
+
+#L sentences
+T বাক্য: যদি … হতো | Sentences: if … were
+s Wenn ich mehr Geld hätte, würde ich eine größere Wohnung mieten. | ভেন ইশ মেয়ার গেল্ট হেটে, ভ্যুর্ডে ইশ আইনে গ্র্যোসারে ভোনুং মীটেন | আমার আরও টাকা থাকলে আমি একটা বড় বাসা ভাড়া নিতাম। | If I had more money, I would rent a bigger flat.
+= Wenn ich mehr Geld hätte, würde ich eine größere Wohnung im Zentrum mieten. | আমার আরও টাকা থাকলে আমি শহরের কেন্দ্রে একটা বড় বাসা ভাড়া নিতাম। | If I had more money, I would rent a bigger flat in the centre.
+s Wenn das Wetter schön wäre, könnten wir grillen. | ভেন ডাস ভেটার শ্যোন ভেয়ারে, ক্যোন্টেন ভীর গ্রিলেন | আবহাওয়া ভালো হলে আমরা বারবিকিউ করতে পারতাম। | If the weather were nice, we could have a barbecue.
+= Wenn das Wetter heute schön wäre, könnten wir im Park grillen. | আজ আবহাওয়া ভালো হলে আমরা পার্কে বারবিকিউ করতে পারতাম। | If the weather were nice today, we could have a barbecue in the park.
+s Ich wünschte, meine Eltern wären hier. | ইশ ভ্যুন্শটে, মাইনে এল্টার্ন ভেয়ারেন হীর | আহা, যদি মা-বাবা এখানে থাকতেন! | I wish my parents were here.
+= Ich wünschte, meine Eltern wären heute hier und könnten mit uns feiern. | আহা, যদি মা-বাবা আজ এখানে থাকতেন আর আমাদের সাথে উৎসব করতে পারতেন! | I wish my parents were here today and could celebrate with us.
+s In fünf Jahren werde ich wahrscheinlich in Deutschland leben. | ইন ফ্যুন্ফ ইয়ারেন ভের্ডে ইশ ভারশাইনলিশ ইন ডয়চলান্ট লেবেন | পাঁচ বছর পর আমি সম্ভবত জার্মানিতে থাকব। | In five years I will probably live in Germany.
+= In fünf Jahren werde ich wahrscheinlich mit meiner Familie in Deutschland leben. | পাঁচ বছর পর আমি সম্ভবত পরিবারসহ জার্মানিতে থাকব। | In five years I will probably live in Germany with my family.
+s Später möchte ich ein eigenes Geschäft eröffnen. | শপেটার ম্যোশটে ইশ আইন আইগেনেস গেশেফ্ট এয়ারঅফনেন | পরে আমি নিজের একটা দোকান খুলতে চাই। | Later I want to open my own shop.
+= Später möchte ich in Köln ein eigenes Geschäft mit Kleidung eröffnen. | পরে আমি কোলনে নিজের একটা কাপড়ের দোকান খুলতে চাই। | Later I want to open my own clothes shop in Cologne.
+s Wenn ich nicht nach Deutschland gekommen wäre, wäre ich Lehrer geworden. | ভেন ইশ নিশট নাখ ডয়চলান্ট গেকমেন ভেয়ারে, ভেয়ারে ইশ লেরার গেভোর্ডেন | জার্মানিতে না এলে আমি শিক্ষক হতাম। | If I hadn't come to Germany, I would have become a teacher.
+= Wenn ich nicht nach Deutschland gekommen wäre, wäre ich in Bangladesch Lehrer geworden. | জার্মানিতে না এলে আমি বাংলাদেশে শিক্ষক হতাম। | If I hadn't come to Germany, I would have become a teacher in Bangladesh.
+s Mein Bruder träumt davon, Pilot zu werden. | মাইন ব্রুডার ট্রয়ম্ট ডাফোন, পিলোট ৎসু ভের্ডেন | আমার ভাই পাইলট হওয়ার স্বপ্ন দেখে। | My brother dreams of becoming a pilot.
+= Mein kleiner Bruder träumt schon lange davon, Pilot zu werden. | আমার ছোট ভাই অনেক দিন ধরে পাইলট হওয়ার স্বপ্ন দেখে। | My little brother has long dreamed of becoming a pilot.
+s Ohne meine Familie hätte ich das nicht geschafft. | ওনে মাইনে ফামীলিয়ে হেটে ইশ ডাস নিশট গেশাফ্ট | পরিবার ছাড়া আমি এটা পারতাম না। | I wouldn't have managed it without my family.
+= Ohne die Hilfe meiner Familie hätte ich das Studium nicht geschafft. | পরিবারের সাহায্য ছাড়া আমি পড়াশোনা শেষ করতে পারতাম না। | I wouldn't have managed my studies without my family's help.
+
+#L grammar
+T ব্যাকরণ: অবাস্তব শর্ত — Wenn ich … hätte, würde ich … | Grammar: unreal conditions — Wenn ich … hätte, würde ich …
+EB ১) বাস্তব শর্ত (সম্ভব): Wenn ich Zeit habe, komme ich। (সময় পেলে আসব।) অবাস্তব শর্ত (এখন সত্যি নয়, শুধু কল্পনা): Wenn ich Zeit hätte, würde ich kommen। (সময় থাকলে আসতাম — কিন্তু সময় নেই।)
+EB ২) অবাস্তব শর্তে দুই অংশেই Konjunktiv II: wenn-অংশে hätte/wäre/könnte বা würde, মূল অংশে würde + Infinitiv বা hätte/wäre/könnte: Wenn ich reich wäre, würde ich reisen।
+EB ৩) ক্রিয়ার স্থান: wenn-বাক্যে ক্রিয়া শেষে; তারপর কমা, আর মূলবাক্য ক্রিয়া দিয়ে শুরু: Wenn ich mehr Zeit hätte, würde ich Gitarre lernen।
+EB ৪) ইচ্ছা বা আফসোস: Ich wünschte, ich hätte mehr Zeit। Hätte ich nur mehr Zeit! অতীতের অবাস্তব: hätte/wäre + Partizip: Wenn ich das gewusst hätte, wäre ich gekommen।
+EB ৫) ভবিষ্যৎ: werden + Infinitiv (শেষে): Ich werde nächstes Jahr heiraten। তবে সময় বোঝানো শব্দ থাকলে জার্মানরা সাধারণত Präsens বলে: Nächstes Jahr heirate ich। werden বেশি ব্যবহার হয় প্রতিজ্ঞা আর অনুমানে: Er wird wohl krank sein।
+EE 1) Real condition (possible): Wenn ich Zeit habe, komme ich. (If I have time, I'll come.) Unreal condition (not true now, only imagined): Wenn ich Zeit hätte, würde ich kommen. (If I had time, I would come — but I don't.)
+EE 2) In unreal conditions both parts use Konjunktiv II: in the wenn part hätte/wäre/könnte or würde, in the main part würde + infinitive or hätte/wäre/könnte: Wenn ich reich wäre, würde ich reisen.
+EE 3) Word order: verb at the end of the wenn clause; then a comma, and the main clause starts with the verb: Wenn ich mehr Zeit hätte, würde ich Gitarre lernen.
+EE 4) Wishes or regrets: Ich wünschte, ich hätte mehr Zeit. Hätte ich nur mehr Zeit! Unreal past: hätte/wäre + participle: Wenn ich das gewusst hätte, wäre ich gekommen.
+EE 5) Future: werden + infinitive (at the end): Ich werde nächstes Jahr heiraten. But with a time word Germans usually use the present: Nächstes Jahr heirate ich. werden is used more for promises and guesses: Er wird wohl krank sein.
+TB বাস্তব / real ; অবাস্তব / unreal
+TB Wenn ich Zeit habe, komme ich. ; Wenn ich Zeit hätte, würde ich kommen.
+TB Wenn es nicht regnet, gehen wir raus. ; Wenn es nicht regnen würde, würden wir rausgehen.
+TB Wenn ich kann, helfe ich dir. ; Wenn ich könnte, würde ich dir helfen.
+p Wenn ich … hätte, würde ich … | ভেন ইশ … হেটে, ভ্যুর্ডে ইশ … | আমার … থাকলে আমি … করতাম | if I had …, I would …
+= Wenn ich ein Auto hätte, würde ich meine Freunde öfter besuchen. | আমার গাড়ি থাকলে বন্ধুদের সাথে আরও বেশি দেখা করতাম। | If I had a car, I would visit my friends more often.
+p Wenn ich … wäre, würde ich … | ভেন ইশ … ভেয়ারে, ভ্যুর্ডে ইশ … | আমি … হলে আমি … করতাম | if I were …, I would …
+= Wenn ich Bürgermeister wäre, würde ich mehr Parks bauen. | আমি মেয়র হলে আরও পার্ক বানাতাম। | If I were mayor, I would build more parks.
+p Wenn ich könnte, würde ich … | ভেন ইশ ক্যোন্টে, ভ্যুর্ডে ইশ … | পারলে আমি … করতাম | if I could, I would …
+= Wenn ich könnte, würde ich heute früher nach Hause gehen. | পারলে আজ আমি আগে বাসায় যেতাম। | If I could, I would go home earlier today.
+p Ich wünschte, ich hätte … | ইশ ভ্যুন্শটে, ইশ হেটে … | আহা, যদি আমার … থাকত | I wish I had …
+= Ich wünschte, ich hätte mehr Zeit zum Lernen. | আহা, যদি পড়ার জন্য আরও সময় থাকত! | I wish I had more time for studying.
+p Wenn ich das gewusst hätte, … | ভেন ইশ ডাস গেভুস্ট হেটে, … | অতীতের অবাস্তব: যদি জানতাম … | unreal past: if I had known …
+= Wenn ich das gewusst hätte, wäre ich früher gekommen. | যদি জানতাম, আগে আসতাম। | If I had known that, I would have come earlier.
+p ich werde + Infinitiv | ইশ ভের্ডে + ইনফিনিটিফ | ভবিষ্যৎ: werde আর শেষে মূল ক্রিয়া | future: werde with the main verb at the end
+= Ich werde dich morgen anrufen, ganz sicher! | আমি কাল তোমাকে ফোন করব, একদম নিশ্চিত! | I will call you tomorrow, for sure!
+X gap grammar | Konjunktiv II লিখুন (haben, ich)। | Write the Konjunktiv II (haben, ich). | অবাস্তব শর্ত: wenn ich … hätte। | Unreal condition: wenn ich … hätte. | Wenn ich mehr Geld ___, würde ich ein Auto kaufen. | hätte
+X gap grammar | Konjunktiv II লিখুন (sein, ich)। | Write the Konjunktiv II (sein, ich). | wenn ich … wäre। | wenn ich … wäre. | Wenn ich du ___, würde ich zum Arzt gehen. | wäre
+X mcq grammar | কোন বাক্যটি অবাস্তব (কল্পনা)? | Which sentence is unreal (imagined)? | hätte … würde = অবাস্তব। | hätte … würde = unreal. |  | Wenn ich Zeit habe, komme ich. ;; Wenn ich Zeit hätte, würde ich kommen. ;; Wenn ich Zeit hatte, kam ich. | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | wenn-বাক্যে ক্রিয়া (wäre) শেষে, তারপর মূলবাক্য ক্রিয়া (würde) দিয়ে শুরু। | Verb (wäre) at the end of the wenn clause, then the main clause starts with the verb (würde). | Wenn ich reich wäre, würde ich reisen.
+
+#L reading
+T পড়া: একজন শেফের গল্প | Reading: a chef's story
+RT Vom Tellerwäscher zum Chefkoch
+RT Als Jamal Uddin vor zwölf Jahren nach München kam, sprach er kein Wort Deutsch. Seine erste Arbeit war in der Küche eines großen Hotels: Er wusch Teller, jeden Tag zehn Stunden. „Damals dachte ich oft: Wenn ich nur zu Hause geblieben wäre!“, erzählt er heute und lacht. Aber Jamal gab nicht auf. Am Abend lernte er Deutsch, am Wochenende half er den Köchen. Ein Koch merkte, dass Jamal Talent hatte, und zeigte ihm viele Rezepte. Nach drei Jahren machte Jamal eine Ausbildung zum Koch. Heute leitet er die Küche in einem bekannten Restaurant, in dem deutsche und bengalische Gerichte zusammen auf der Karte stehen. Sein Lieblingsgericht ist Fischcurry mit bayerischen Kartoffeln. Hat er noch einen Traum? „Ja“, sagt Jamal. „Wenn ich genug Geld hätte, würde ich in Dhaka eine Kochschule für junge Leute eröffnen. Ich würde ihnen zeigen, dass man mit harter Arbeit viel erreichen kann.“
+RB থালা ধোয়া থেকে প্রধান রাঁধুনি
+RB বারো বছর আগে জামাল উদ্দিন যখন মিউনিখে আসেন, তখন তিনি একটা জার্মান শব্দও বলতে পারতেন না। তাঁর প্রথম কাজ ছিল একটা বড় হোটেলের রান্নাঘরে: তিনি থালা ধুতেন, প্রতিদিন দশ ঘণ্টা। „তখন প্রায়ই ভাবতাম: আহা, যদি দেশেই থেকে যেতাম!“, আজ হাসতে হাসতে বলেন তিনি। কিন্তু জামাল হাল ছাড়েননি। সন্ধ্যায় তিনি জার্মান শিখতেন, সপ্তাহান্তে রাঁধুনিদের সাহায্য করতেন। একজন রাঁধুনি টের পেলেন যে জামালের প্রতিভা আছে, আর তাঁকে অনেক রেসিপি দেখালেন। তিন বছর পরে জামাল রাঁধুনি হওয়ার প্রশিক্ষণ নিলেন। আজ তিনি একটা পরিচিত রেস্তোরাঁর রান্নাঘর পরিচালনা করেন, যেখানে মেনুতে জার্মান আর বাঙালি খাবার একসাথে থাকে। তাঁর প্রিয় খাবার বাভারিয়ান আলুর সাথে মাছের তরকারি। তাঁর কি এখনো কোনো স্বপ্ন আছে? „হ্যাঁ“, বলেন জামাল। „যথেষ্ট টাকা থাকলে আমি ঢাকায় তরুণদের জন্য একটা রান্নার স্কুল খুলতাম। আমি তাদের দেখাতাম, কঠোর পরিশ্রমে অনেক কিছু অর্জন করা যায়।“
+RE From dishwasher to head chef
+RE When Jamal Uddin came to Munich twelve years ago, he didn't speak a word of German. His first job was in the kitchen of a big hotel: he washed plates, ten hours every day. "Back then I often thought: if only I had stayed at home!" he says today, laughing. But Jamal didn't give up. In the evenings he learned German; at weekends he helped the cooks. One cook noticed that Jamal had talent and showed him many recipes. After three years Jamal did vocational training as a cook. Today he runs the kitchen in a well-known restaurant where German and Bengali dishes are on the menu together. His favourite dish is fish curry with Bavarian potatoes. Does he still have a dream? "Yes," says Jamal. "If I had enough money, I would open a cookery school for young people in Dhaka. I would show them that you can achieve a lot with hard work."
+n das Talent | ডাস টালেন্ট | প্রতিভা | talent | n | die Talente
+= Meine Tochter hat großes Talent für Musik. | আমার মেয়ের সংগীতে বড় প্রতিভা আছে। | My daughter has a great talent for music.
+n das Gericht | ডাস গেরিশট | খাবারের পদ | dish (food) | n | die Gerichte
+= Biryani ist ein bekanntes Gericht aus Bangladesch. | বিরিয়ানি বাংলাদেশের একটা পরিচিত খাবার। | Biryani is a well-known dish from Bangladesh.
+o আরেক অর্থ: আদালত (das Gericht)। | Another meaning: court of law (das Gericht).
+a bekannt | বেকান্ট | পরিচিত, বিখ্যাত | well-known
+= Das Restaurant ist in der ganzen Stadt bekannt. | রেস্তোরাঁটা পুরো শহরে পরিচিত। | The restaurant is well known in the whole town.
+v waschen | ভাশেন | ধোয়া | to wash | wasche, wäschst, wäscht, waschen, wascht, waschen | gewaschen wusch
+= Nach dem Essen wasche ich immer das Geschirr. | খাওয়ার পরে আমি সবসময় থালাবাসন ধুই। | After eating I always wash the dishes.
+X tf reading | মিউনিখে আসার সময় জামাল ভালো জার্মান জানতেন। | Jamal spoke good German when he came to Munich. | er sprach kein Wort Deutsch — একটা শব্দও না। | er sprach kein Wort Deutsch — not a single word. | false
+X mcq reading | জামাল কীভাবে রাঁধুনি হলেন? | How did Jamal become a cook? | Nach drei Jahren machte Jamal eine Ausbildung zum Koch। | After three years he did training as a cook. |  | Er hat in Dhaka studiert. ;; Er hat eine Ausbildung zum Koch gemacht. ;; Er hat ein Restaurant gekauft. | 1
+X mcq reading | জামালের স্বপ্ন কী? | What is Jamal's dream? | eine Kochschule in Dhaka eröffnen। | to open a cookery school in Dhaka. |  | ein Hotel in München kaufen ;; eine Kochschule in Dhaka eröffnen ;; wieder Teller waschen | 1
+
+#L listening
+T শোনা: দুই বন্ধুর গল্প — লটারি জিতলে? | Listening: two friends — what if you won the lottery?
+SL A | Stell dir vor, du gewinnst eine Million Euro im Lotto. Was würdest du machen? | কল্পনা করো, তুমি লটারিতে দশ লাখ ইউরো জিতেছ। কী করতে? | Imagine you win a million euros in the lottery. What would you do?
+SL B | Zuerst würde ich meinen Eltern ein Haus in Comilla kaufen. Sie wohnen schon so lange zur Miete. | প্রথমে আমি কুমিল্লায় মা-বাবার জন্য একটা বাড়ি কিনতাম। তাঁরা অনেক দিন ধরে ভাড়া বাসায় থাকেন। | First I would buy my parents a house in Comilla. They have been renting for so long.
+SL A | Und dann? Würdest du aufhören zu arbeiten? | তারপর? কাজ ছেড়ে দিতে? | And then? Would you stop working?
+SL B | Nein, ich glaube nicht. Ohne Arbeit wäre mir langweilig. Aber ich würde nur noch drei Tage pro Woche arbeiten. | না, মনে হয় না। কাজ ছাড়া আমার একঘেয়ে লাগত। তবে আমি সপ্তাহে মাত্র তিন দিন কাজ করতাম। | No, I don't think so. I would be bored without work. But I would only work three days a week.
+SL A | Ich würde sofort eine Weltreise machen. Ein ganzes Jahr! | আমি সাথে সাথে বিশ্বভ্রমণে বের হতাম। পুরো এক বছর! | I would go on a world trip right away. A whole year!
+SL B | Typisch! Aber ehrlich gesagt, wenn ich so viel Geld hätte, würde ich auch einen Teil spenden. | তোমার মতোই! তবে সত্যি বলতে, এত টাকা থাকলে আমি একটা অংশ দানও করতাম। | Typical! But honestly, if I had so much money, I would also donate some of it.
+n das Lotto | ডাস লোটো | লটারি | lottery | n | -
+= Mein Onkel spielt jede Woche Lotto, aber er hat nie gewonnen. | আমার চাচা প্রতি সপ্তাহে লটারি খেলেন, কিন্তু কখনো জেতেননি। | My uncle plays the lottery every week, but he has never won.
+v gewinnen | গেভিনেন | জেতা | to win | gewinne, gewinnst, gewinnt, gewinnen, gewinnt, gewinnen | gewonnen gewann
+= Unsere Mannschaft hat das Spiel gewonnen. | আমাদের দল খেলাটা জিতেছে। | Our team won the match.
+v spenden | শপেন্ডেন | দান করা | to donate | spende, spendest, spendet, spenden, spendet, spenden | gespendet
+= Im Ramadan spenden viele Menschen Geld für Arme. | রমজানে অনেক মানুষ গরিবদের জন্য টাকা দান করেন। | During Ramadan many people donate money to the poor.
+X listen_mcq listening | শুনুন: ছেলেটা প্রথমে কী করত? | Listen: what would he do first? | meinen Eltern ein Haus kaufen। | buy his parents a house. | Zuerst würde ich meinen Eltern ein Haus in Comilla kaufen. Sie wohnen schon so lange zur Miete. | eine Weltreise machen ;; den Eltern ein Haus kaufen ;; aufhören zu arbeiten | 1
+X listen_mcq listening | শুনুন: সে কি কাজ ছেড়ে দিত? | Listen: would he stop working? | nur noch drei Tage pro Woche arbeiten। | only work three days a week. | Nein, ich glaube nicht. Ohne Arbeit wäre mir langweilig. Aber ich würde nur noch drei Tage pro Woche arbeiten. | Ja, sofort. ;; Nein, aber er würde weniger arbeiten. ;; Nein, er würde mehr arbeiten. | 1
+X listen_mcq listening | শুনুন: মেয়েটা কী করত? | Listen: what would she do? | eine Weltreise machen, ein ganzes Jahr। | a world trip for a whole year. | Ich würde sofort eine Weltreise machen. Ein ganzes Jahr! | ein Haus kaufen ;; eine Weltreise machen ;; Geld spenden | 1
+
+#L writing
+T লেখা: আমার স্বপ্ন | Writing: my dream
+K একটা ম্যাগাজিন পাঠকদের জিজ্ঞেস করছে: „আপনার সবচেয়ে বড় স্বপ্ন কী?“ উত্তর লিখুন (৮০–১০০ শব্দ): আপনার স্বপ্ন কী আর কেন, এখন আপনি এর জন্য কী করছেন, কী বাধা আছে, আর Wenn ich …, würde ich … দিয়ে একটা অবাস্তব শর্ত। | A magazine asks its readers: "What is your biggest dream?" Write an answer (80–100 words): what your dream is and why, what you are doing for it now, what obstacles there are, and one unreal condition with Wenn ich …, würde ich ….
+M 80
+CK traum; träume; wunsch | স্বপ্নের কথা লিখেছেন | You described your dream
+CK weil; denn | কারণ লিখেছেন | You gave a reason
+CK spare; lerne; mache; arbeite | এখন কী করছেন লিখেছেন | You said what you are doing now
+CK aber; leider; problem; schwierig | বাধার কথা লিখেছেন | You named an obstacle
+CK hätte; wäre; könnte; würde | অবাস্তব শর্ত (Konjunktiv II) লিখেছেন | You wrote an unreal condition (Konjunktiv II)
+MO Mein größter Traum ist eine eigene kleine Bäckerei. Ich backe sehr gern, und ich möchte deutsches Brot und bengalische Süßigkeiten zusammen verkaufen. Im Moment arbeite ich in einer Bäckerei und lerne viel über die Arbeit. Außerdem spare ich jeden Monat etwas Geld. Leider ist es nicht leicht, weil man für ein Geschäft viel Geld und einen Meisterbrief braucht. Wenn ich mehr Zeit hätte, würde ich schon jetzt einen Kurs für Selbstständige machen. Aber ich bin sicher: Irgendwann werde ich meinen Traum verwirklichen. | আমার সবচেয়ে বড় স্বপ্ন নিজের একটা ছোট বেকারি। আমি বেক করতে খুব ভালোবাসি, আর জার্মান রুটি আর বাঙালি মিষ্টি একসাথে বিক্রি করতে চাই। এখন আমি একটা বেকারিতে কাজ করি আর কাজটা সম্পর্কে অনেক শিখছি। তাছাড়া প্রতি মাসে কিছু টাকা জমাই। দুঃখের বিষয়, এটা সহজ নয়, কারণ ব্যবসার জন্য অনেক টাকা আর মাস্টার সনদ লাগে। আরও সময় থাকলে আমি এখনই নিজের ব্যবসা করতে চাওয়াদের একটা কোর্স করতাম। তবে আমি নিশ্চিত: কোনো একদিন আমি আমার স্বপ্ন সত্যি করব। | My biggest dream is a small bakery of my own. I love baking, and I would like to sell German bread and Bengali sweets together. At the moment I work in a bakery and am learning a lot about the work. I also save some money every month. Unfortunately it isn't easy, because you need a lot of money and a master craftsman's certificate for a business. If I had more time, I would already take a course for self-employed people. But I am sure: some day I will make my dream come true.
+s Mein größter Traum ist eine eigene Bäckerei. | মাইন গ্র্যোস্টার ট্রাউম ইস্ট আইনে আইগেনে বেকেরাই | আমার সবচেয়ে বড় স্বপ্ন নিজের একটা বেকারি। | My biggest dream is a bakery of my own.
+= Mein größter Traum ist eine eigene Bäckerei mit Süßigkeiten aus Bangladesch. | আমার সবচেয়ে বড় স্বপ্ন বাংলাদেশি মিষ্টির নিজের একটা বেকারি। | My biggest dream is a bakery of my own with sweets from Bangladesh.
+s Irgendwann werde ich meinen Traum verwirklichen. | ইর্গেন্টভান ভের্ডে ইশ মাইনেন ট্রাউম ফেয়ারভির্কলিশেন | কোনো একদিন আমি আমার স্বপ্ন সত্যি করব। | Some day I will make my dream come true.
+= Es dauert lange, aber irgendwann werde ich meinen Traum verwirklichen. | অনেক সময় লাগবে, কিন্তু কোনো একদিন আমি আমার স্বপ্ন সত্যি করব। | It will take a long time, but some day I will make my dream come true.
+
+#L speaking
+T বলা: যদি … হতো? | Speaking: what if …?
+K মাইক চেপে তিনটা প্রশ্নের উত্তর দিন, প্রতিটায় Konjunktiv II দিয়ে: (১) Was würdest du machen, wenn du eine Million Euro hättest? (২) Wenn du einen Tag Bürgermeister wärst, was würdest du ändern? (৩) Was wünschst du dir für die Zukunft? | Hold the mic and answer three questions, each with Konjunktiv II: (1) Was würdest du machen, wenn du eine Million Euro hättest? (2) Wenn du einen Tag Bürgermeister wärst, was würdest du ändern? (3) Was wünschst du dir für die Zukunft?
+CK würde ich; ich würde | würde ব্যবহার করেছেন | You used würde
+CK wenn ich; hätte; wäre | অবাস্তব শর্ত বলেছেন | You used an unreal condition
+CK bürgermeister; ändern; stadt | মেয়রের প্রশ্নের উত্তর দিয়েছেন | You answered the mayor question
+CK zukunft; wünsche; ich wünschte; später | ভবিষ্যতের ইচ্ছা বলেছেন | You talked about your wishes for the future
+MO Wenn ich eine Million Euro hätte, würde ich zuerst meiner Familie helfen und dann ein kleines Haus kaufen. Wenn ich einen Tag Bürgermeister wäre, würde ich mehr Spielplätze und billige Wohnungen bauen. Für die Zukunft wünsche ich mir, dass meine Kinder gesund sind und eine gute Ausbildung bekommen. Und ich wünschte, ich könnte schon perfekt Deutsch sprechen! | আমার দশ লাখ ইউরো থাকলে প্রথমে পরিবারকে সাহায্য করতাম, তারপর একটা ছোট বাড়ি কিনতাম। এক দিনের জন্য মেয়র হলে আরও খেলার মাঠ আর সস্তা বাসা বানাতাম। ভবিষ্যতের জন্য আমার কামনা, আমার বাচ্চারা সুস্থ থাকুক আর ভালো শিক্ষা পাক। আর আহা, যদি এখনই নিখুঁত জার্মান বলতে পারতাম! | If I had a million euros, I would first help my family and then buy a small house. If I were mayor for a day, I would build more playgrounds and cheap flats. For the future I wish that my children are healthy and get a good education. And I wish I could already speak perfect German!
+s Wenn ich Bürgermeister wäre, würde ich mehr Spielplätze bauen. | ভেন ইশ ব্যুর্গারমাইস্টার ভেয়ারে, ভ্যুর্ডে ইশ মেয়ার শপীলপ্লেৎসে বাউয়েন | আমি মেয়র হলে আরও খেলার মাঠ বানাতাম। | If I were mayor, I would build more playgrounds.
+= Wenn ich Bürgermeister wäre, würde ich in der ganzen Stadt mehr Spielplätze bauen. | আমি মেয়র হলে পুরো শহরে আরও খেলার মাঠ বানাতাম। | If I were mayor, I would build more playgrounds in the whole town.
+s Für die Zukunft wünsche ich mir Gesundheit für meine Familie. | ফ্যুর ডী ৎসুকুন্ফ্ট ভ্যুন্শে ইশ মীর গেজুন্টহাইট ফ্যুর মাইনে ফামীলিয়ে | ভবিষ্যতের জন্য আমি পরিবারের সুস্বাস্থ্য কামনা করি। | For the future I wish for good health for my family.
+= Für die Zukunft wünsche ich mir vor allem Gesundheit für meine Familie. | ভবিষ্যতের জন্য আমি সবার আগে পরিবারের সুস্বাস্থ্য কামনা করি। | For the future I wish above all for good health for my family.
+
+#TEST
+X mcq vocab | 'die Zukunft' মানে কী? | What does 'die Zukunft' mean? | Zukunft = ভবিষ্যৎ। | Zukunft = the future. |  | ভবিষ্যৎ / future ;; অতীত / past ;; বর্তমান / present | 0
+X mcq vocab | 'Ich drücke dir die Daumen!' মানে কী? | What does 'Ich drücke dir die Daumen!' mean? | শুভকামনা জানানোর কথা। | A way to wish someone luck. |  | আমি তোমাকে ব্যথা দিচ্ছি। / I'm hurting you. ;; তোমার জন্য শুভকামনা! / Fingers crossed for you! ;; তোমার হাত দাও। / Give me your hand. | 1
+X mcq vocab | 'sparen' মানে কী? | What does 'sparen' mean? | sparen = টাকা জমানো। | sparen = to save money. |  | টাকা জমানো / to save money ;; দান করা / to donate ;; জেতা / to win | 0
+X gap grammar | Konjunktiv II লিখুন (werden, ich)। | Write the Konjunktiv II (werden, ich). | মূল অংশে würde + Infinitiv। | Main part: würde + infinitive. | Wenn ich Zeit hätte, ___ ich dich besuchen. | würde
+X gap grammar | Konjunktiv II লিখুন (können, ich)। | Write the Konjunktiv II (können, ich). | ich wünschte, ich könnte … | ich wünschte, ich könnte … | Ich wünschte, ich ___ besser kochen. | könnte
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | wenn-বাক্যে ক্রিয়া শেষে, তারপর মূলবাক্যে আগে ক্রিয়া। | Verb at the end of the wenn clause, then the main clause starts with the verb. |  | Wenn ich reich wäre, ich würde reisen. ;; Wenn ich reich wäre, würde ich reisen. ;; Wenn wäre ich reich, würde ich reisen. | 1
+X mcq grammar | 'আমি জানলে আসতাম' (অতীত) — কোনটা? | 'If I had known, I would have come' — which one? | অতীতের অবাস্তব: hätte gewusst … wäre gekommen। | Unreal past: hätte gewusst … wäre gekommen. |  | Wenn ich das wüsste, komme ich. ;; Wenn ich das gewusst hätte, wäre ich gekommen. ;; Wenn ich das wusste, kam ich. | 1
+X mcq writing | বন্ধুর কাল পরীক্ষা। কী লিখবেন? | Your friend has an exam tomorrow. What do you write? | Viel Erfolg! = সাফল্য কামনা। | Viel Erfolg! = good luck. |  | Viel Erfolg morgen! ;; Gute Besserung! ;; Herzliches Beileid! | 0
+X listen_mcq listening | শুনুন: লোকটার স্বপ্ন কী? | Listen: what is the man's dream? | ein eigenes Café = নিজের একটা ক্যাফে। | ein eigenes Café = a café of his own. | Mein Traum ist ein eigenes kleines Café mit Büchern, in dem man auch Deutsch lernen kann. | eine Weltreise ;; ein eigenes Café ;; ein großes Auto | 1
+X listen_mcq listening | শুনুন: মেয়েটা কেন আসতে পারছে না? | Listen: why can't she come? | wenn ich nicht arbeiten müsste = তাকে কাজ করতে হবে। | she has to work. | Ich würde gern kommen, wenn ich am Samstag nicht arbeiten müsste. | Sie ist krank. ;; Sie muss arbeiten. ;; Sie hat keine Lust. | 1
+X tf reading | পড়ুন: 'Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport machen.' — লোকটা অনেক খেলাধুলা করেন। | Read: 'Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport machen.' — The person does a lot of sport. | অবাস্তব: বাস্তবে তিনি অনেক কাজ করেন আর কম খেলাধুলা করেন। | Unreal: in reality he works a lot and does little sport. | false
+X mcq reading | পড়ুন: 'Nächstes Jahr werde ich meine Ausbildung beenden und dann eine Stelle in einem Krankenhaus suchen.' — আগামী বছর কী হবে? | Read: 'Nächstes Jahr werde ich meine Ausbildung beenden und dann eine Stelle in einem Krankenhaus suchen.' — What will happen next year? | Ausbildung beenden = প্রশিক্ষণ শেষ করা। | Ausbildung beenden = finish the training. |  | Sie beginnt eine Ausbildung. ;; Sie beendet ihre Ausbildung. ;; Sie arbeitet schon im Krankenhaus. | 1
+X type writing | জার্মানে লিখুন: 'আমি তুমি হলে …' (Wenn …) | Write in German: 'If I were you …' (Wenn …) | Wenn ich du wäre … | Wenn ich du wäre … | Wenn ich du wäre ;; Wenn ich du wäre, ;; Wenn ich du wäre …
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | hätte … würde: অবাস্তব শর্ত। | hätte … würde: unreal condition. | Wenn ich Zeit hätte, würde ich kommen.

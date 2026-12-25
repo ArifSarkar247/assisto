@@ -1628,11 +1628,11 @@
       "en": "With du the verb ends in -(s)t: du heißt."
      },
      "options": [
-      "Wie heißt du?",
       "Wie heiße du?",
-      "Wie heißen du?"
+      "Wie heißen du?",
+      "Wie heißt du?"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u01-g-x3",
@@ -1775,11 +1775,11 @@
       "en": "Jetzt wohne ich in Leipzig = Now I live in Leipzig."
      },
      "options": [
+      "Berlin",
       "Sylhet",
-      "Leipzig",
-      "Berlin"
+      "Leipzig"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u01-r-x3",
@@ -1921,11 +1921,11 @@
      },
      "tts": "Ich komme aus Bangladesch, aus Khulna.",
      "options": [
-      "Dhaka",
       "Sylhet",
-      "Khulna"
+      "Khulna",
+      "Dhaka"
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "de-a1-u01-h-x3",
@@ -1941,11 +1941,11 @@
      },
      "tts": "Ich wohne jetzt in Bonn.",
      "options": [
-      "Berlin",
       "Bonn",
-      "Köln"
+      "Köln",
+      "Berlin"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -2154,11 +2154,11 @@
      "en": "Auf Wiedersehen is the polite goodbye; Tschüss is informal."
     },
     "options": [
+     "Hallo!",
      "Tschüss!",
-     "Auf Wiedersehen!",
-     "Hallo!"
+     "Auf Wiedersehen!"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u01-q03",
@@ -2206,11 +2206,11 @@
      "en": "W-word first, then the verb."
     },
     "options": [
-     "Woher Sie kommen?",
      "Woher kommen Sie?",
-     "Sie woher kommen?"
+     "Sie woher kommen?",
+     "Woher Sie kommen?"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u01-q06",
@@ -2245,11 +2245,11 @@
     },
     "tts": "Guten Tag! Ich heiße Farzana Akter.",
     "options": [
-     "Farzana Akter",
      "Nusrat Akter",
-     "Farzana Islam"
+     "Farzana Islam",
+     "Farzana Akter"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u01-q08",
@@ -2265,11 +2265,11 @@
     },
     "tts": "Ich komme aus Dhaka, aber ich wohne in München.",
     "options": [
+     "Berlin",
      "Dhaka",
-     "München",
-     "Berlin"
+     "München"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u01-q09",
@@ -2298,11 +2298,11 @@
      "en": "Only Deutsch and Englisch are mentioned."
     },
     "options": [
+     "Bengalisch",
      "Deutsch",
-     "Englisch",
-     "Bengalisch"
+     "Englisch"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a1-u01-q11",

@@ -1,0 +1,253 @@
+#U 2
+T কর্মস্থলের দৈনন্দিন জীবন | Everyday life at work
+C সহকর্মী আর বসের সাথে কাজ নিয়ে কথা বলতে পারবেন: মিটিং, সময়সূচি, সমস্যা আর অনুরোধ; Relativsatz (der/die/das, den) দিয়ে মানুষ ও জিনিস আরও স্পষ্ট করে বর্ণনা করতে পারবেন; কাজের ছোট ইমেইল লিখতে পারবেন। | Talk about work with colleagues and your boss: meetings, schedules, problems and requests; describe people and things more precisely with relative clauses (der/die/das, den); write short work emails.
+
+#L vocab
+T শব্দ: অফিস আর কারখানা | Words: office and workplace
+I কাজে ভালো যোগাযোগ মানে শুধু কাজ করা নয় — কে কী করে, কোন যন্ত্র কোথায়, কোন মিটিং কখন, তা পরিষ্কার বলা। এখানে কর্মস্থলের সবচেয়ে দরকারি শব্দগুলো আছে। | Good communication at work means more than doing the job — saying clearly who does what, where a machine is and when a meeting is. Here are the most useful workplace words.
+n der Vorgesetzte | ডের ফোরগেজেৎসটে | ঊর্ধ্বতন কর্মকর্তা, বস | supervisor, superior | m | die Vorgesetzten
+= Der Vorgesetzte hat mir die neue Aufgabe genau erklärt. | বস আমাকে নতুন কাজটা ভালো করে বুঝিয়ে দিয়েছেন। | The supervisor explained the new task to me carefully.
+o বিশেষণ থেকে তৈরি বিশেষ্য: ein Vorgesetzter, mein Vorgesetzter। নারী: die Vorgesetzte। | A noun made from an adjective: ein Vorgesetzter, mein Vorgesetzter. Female: die Vorgesetzte.
+n die Sitzung | ডি জিৎসুং | সভা, বৈঠক | meeting (formal) | f | die Sitzungen
+= Die Sitzung beginnt um neun Uhr im großen Raum. | সভা নয়টায় বড় ঘরে শুরু হবে। | The meeting starts at nine o'clock in the big room.
+n die Tagesordnung | ডি টাগেসঅর্ডনুং | আলোচ্যসূচি | agenda | f | die Tagesordnungen
+= Was steht heute auf der Tagesordnung? | আজকের আলোচ্যসূচিতে কী আছে? | What is on the agenda today?
+n das Protokoll | ডাস প্রোটোকল | সভার কার্যবিবরণী | minutes (of a meeting) | n | die Protokolle
+= Wer schreibt heute das Protokoll? | আজ কার্যবিবরণী কে লিখবে? | Who is taking the minutes today?
+n die Frist | ডি ফ্রিস্ট | সময়সীমা | deadline | f | die Fristen
+= Die Frist für den Bericht ist Freitag. | প্রতিবেদনের সময়সীমা শুক্রবার। | The deadline for the report is Friday.
+n der Bericht | ডের বেরিশট | প্রতিবেদন, রিপোর্ট | report | m | die Berichte
+= Ich muss den Bericht bis morgen fertig schreiben. | কাল পর্যন্ত আমাকে রিপোর্টটা লিখে শেষ করতে হবে। | I have to finish writing the report by tomorrow.
+n die Maschine | ডি মাশীনে | যন্ত্র, মেশিন | machine | f | die Maschinen
+= Die Maschine, die dort steht, ist schon wieder kaputt. | ওখানে যে মেশিনটা আছে, সেটা আবার নষ্ট। | The machine that stands over there is broken again.
+n der Drucker | ডের ড্রুকার | প্রিন্টার | printer | m | die Drucker
+= Der Drucker im Flur druckt leider sehr langsam. | করিডোরের প্রিন্টারটা দুঃখজনকভাবে খুব ধীরে ছাপে। | The printer in the corridor unfortunately prints very slowly.
+n die Kundin | ডি কুন্ডিন | (নারী) গ্রাহক | customer (female) | f | die Kundinnen
+= Die Kundin hat sich über die lange Wartezeit beschwert. | গ্রাহক দীর্ঘ অপেক্ষার সময় নিয়ে অভিযোগ করেছেন। | The customer complained about the long waiting time.
+n der Auftrag | ডের আউফট্রাগ | অর্ডার, কাজের দায়িত্ব | order, assignment | m | die Aufträge
+= Wir haben einen großen Auftrag aus Hamburg bekommen. | আমরা হামবুর্গ থেকে একটা বড় অর্ডার পেয়েছি। | We have received a big order from Hamburg.
+n die Schicht | ডি শিশট | শিফট (কাজের পালা) | shift | f | die Schichten
+= Meine Schicht endet heute um zehn Uhr abends. | আজ আমার শিফট রাত দশটায় শেষ হবে। | My shift ends at ten o'clock tonight.
+a zuständig | ৎসুশটেন্ডিগ | দায়িত্বপ্রাপ্ত (কোনো কাজের জন্য) | responsible (for), in charge
+= Wer ist für die Bestellungen zuständig? | অর্ডারগুলোর দায়িত্বে কে আছেন? | Who is in charge of the orders?
+
+#L vocab
+T শব্দ: কাজের ক্রিয়া | Words: verbs for work
+v erledigen | এয়ারলেডিগেন | (কাজ) সেরে ফেলা | to get done, to deal with | erledige, erledigst, erledigt, erledigen, erledigt, erledigen | erledigt
+= Ich erledige die E-Mails immer am Morgen. | আমি ইমেইলগুলো সবসময় সকালে সেরে ফেলি। | I always deal with the emails in the morning.
+v vertreten | ফেয়ারট্রেটেন | কারও বদলি হিসেবে কাজ করা | to stand in for | vertrete, vertrittst, vertritt, vertreten, vertretet, vertreten | vertreten
+= Wer vertritt Frau Müller, wenn sie im Urlaub ist? | ফ্রাউ ম্যুলার ছুটিতে থাকলে তাঁর বদলি কে? | Who stands in for Ms Müller when she is on holiday?
+v sich beschweren | জিশ বেশভেরেন | অভিযোগ করা | to complain | beschwere mich, beschwerst dich, beschwert sich, beschweren uns, beschwert euch, beschweren sich | beschwert
+= Der Kunde hat sich über den Preis beschwert. | গ্রাহক দাম নিয়ে অভিযোগ করেছেন। | The customer complained about the price.
+o সাথে über + Akkusativ: sich über den Lärm beschweren। | With über + accusative: sich über den Lärm beschweren.
+v vereinbaren | ফেয়ারআইনবারেন | (সময় বা বিষয়) ঠিক করা, সম্মত হওয়া | to arrange, to agree on | vereinbare, vereinbarst, vereinbart, vereinbaren, vereinbart, vereinbaren | vereinbart
+= Wir haben einen Termin für Montag vereinbart. | আমরা সোমবারের জন্য একটা সময় ঠিক করেছি। | We have arranged an appointment for Monday.
+v sich verspäten | জিশ ফেয়ারশপেটেন | দেরি করা | to be late | verspäte mich, verspätest dich, verspätet sich, verspäten uns, verspätet euch, verspäten sich | verspätet
+= Entschuldigung, ich habe mich wegen des Staus verspätet. | দুঃখিত, যানজটের কারণে আমার দেরি হয়েছে। | Sorry, I am late because of the traffic jam.
+v ausdrucken | আউসড্রুকেন | প্রিন্ট করা | to print out | drucke aus, druckst aus, druckt aus, drucken aus, druckt aus, drucken aus | ausgedruckt
+= Können Sie mir den Plan bitte ausdrucken? | দয়া করে প্ল্যানটা আমার জন্য প্রিন্ট করে দেবেন? | Could you please print the plan out for me?
+v weiterleiten | ভাইটারলাইটেন | (ইমেইল বা বার্তা) অন্যকে পাঠিয়ে দেওয়া | to forward | leite weiter, leitest weiter, leitet weiter, leiten weiter, leitet weiter, leiten weiter | weitergeleitet
+= Ich leite Ihnen die E-Mail von Herrn Wagner weiter. | আমি হের ভাগনারের ইমেইলটা আপনাকে পাঠিয়ে দিচ্ছি। | I am forwarding Mr Wagner's email to you.
+v sich einigen | জিশ আইনিগেন | একমত হওয়া | to agree, to reach agreement | einige mich, einigst dich, einigt sich, einigen uns, einigt euch, einigen sich | geeinigt
+= Nach einer langen Diskussion haben wir uns auf einen Plan geeinigt. | দীর্ঘ আলোচনার পরে আমরা একটা পরিকল্পনায় একমত হয়েছি। | After a long discussion we agreed on a plan.
+v eintragen | আইনট্রাগেন | (তালিকায়/ফর্মে) লিখে দেওয়া | to enter (in a list or form) | trage ein, trägst ein, trägt ein, tragen ein, tragt ein, tragen ein | eingetragen
+= Ich habe meine Arbeitszeit schon in das Formular eingetragen. | আমি আমার কাজের সময় আগেই ফর্মে লিখে দিয়েছি। | I have already entered my working hours in the form.
+n der Ablauf | ডের আপলাউফ | কাজের ধারা, প্রক্রিয়া | procedure, process | m | die Abläufe
+= Am ersten Tag erklärt Ihnen die Kollegin den Ablauf. | প্রথম দিন সহকর্মী আপনাকে কাজের ধারাটা বুঝিয়ে দেবেন। | On the first day the colleague will explain the procedure to you.
+n die Pünktlichkeit | ডি প্যুঙ্কটলিশকাইট | সময়ানুবর্তিতা | punctuality | f | -
+= In deutschen Firmen ist Pünktlichkeit sehr wichtig. | জার্মান কোম্পানিতে সময়ানুবর্তিতা খুব জরুরি। | In German companies punctuality is very important.
+a dringend | ড্রিঙেন্ট | জরুরি | urgent
+= Ich habe eine dringende Frage zum Dienstplan. | ডিউটির সময়সূচি নিয়ে আমার একটা জরুরি প্রশ্ন আছে। | I have an urgent question about the duty roster.
+
+#L vocab
+T শব্দ: অফিসের আরও শব্দ | Words: more office words
+n der Raum | ডের রাউম | ঘর, কক্ষ | room | m | die Räume
+= Die Besprechung ist heute im Raum drei. | মিটিংটা আজ তিন নম্বর ঘরে। | The meeting is in room three today.
+n die Wartezeit | ডি ভার্টেৎসাইট | অপেক্ষার সময় | waiting time | f | die Wartezeiten
+= Beim Arzt ist die Wartezeit oft lang. | ডাক্তারের কাছে অপেক্ষার সময় প্রায়ই লম্বা। | At the doctor's the waiting time is often long.
+n die Bestellung | ডি বেশটেলুং | অর্ডার | order | f | die Bestellungen
+= Ihre Bestellung kommt morgen mit der Post. | আপনার অর্ডারটা কাল ডাকে আসবে। | Your order is coming tomorrow by post.
+n der Stau | ডের শটাউ | যানজট | traffic jam | m | die Staus
+= Heute Morgen war ich eine Stunde im Stau. | আজ সকালে আমি এক ঘণ্টা যানজটে ছিলাম। | This morning I was in a traffic jam for an hour.
+n die Sorge | ডি জোর্গে | চিন্তা, দুশ্চিন্তা | worry | f | die Sorgen
+= Keine Sorge, wir schaffen das! | চিন্তা নেই, আমরা পারব! | No worries, we'll manage it!
+n der Eingang | ডের আইনগাং | প্রবেশপথ | entrance | m | die Eingänge
+= Wir treffen uns um acht am Eingang. | আমরা আটটায় প্রবেশপথে দেখা করব। | We'll meet at the entrance at eight.
+v besprechen | বেশপ্রেখেন | আলোচনা করা | to discuss | bespreche, besprichst, bespricht, besprechen, besprecht, besprechen | besprochen
+= Das besprechen wir morgen in der Sitzung. | এটা আমরা কাল সভায় আলোচনা করব। | We'll discuss that tomorrow in the meeting.
+v klären | ক্লেরেন | পরিষ্কার করা, মীমাংসা করা | to clarify, to sort out | kläre, klärst, klärt, klären, klärt, klären | geklärt
+= Diese Frage müssen wir noch mit dem Chef klären. | এই প্রশ্নটা আমাদের বসের সাথে আরও পরিষ্কার করতে হবে। | We still have to clarify this question with the boss.
+v schaffen | শাফেন | পেরে ওঠা, শেষ করতে পারা | to manage, to get done | schaffe, schaffst, schafft, schaffen, schafft, schaffen | geschafft
+= Zusammen schaffen wir das bis Freitag. | একসাথে আমরা শুক্রবারের মধ্যে এটা পারব। | Together we'll get it done by Friday.
+v fehlen | ফেলেন | অনুপস্থিত থাকা, কম পড়া | to be missing, to be absent | fehle, fehlst, fehlt, fehlen, fehlt, fehlen | gefehlt
+= Heute fehlen zwei Kollegen, sie sind krank. | আজ দুজন সহকর্মী অনুপস্থিত, তাঁরা অসুস্থ। | Two colleagues are absent today; they are ill.
+d nachts | নাখটস | রাতে | at night
+= Mein Bruder arbeitet nachts im Krankenhaus. | আমার ভাই রাতে হাসপাতালে কাজ করে। | My brother works at night in the hospital.
+r per | পের | মাধ্যমে, দিয়ে (ডাক, ইমেইল …) | by, via
+= Ich schicke Ihnen den Plan per E-Mail. | আমি আপনাকে প্ল্যানটা ইমেইলে পাঠাচ্ছি। | I'll send you the plan by email.
+
+#L phrases
+T বাক্যাংশ: কাজে অনুরোধ আর সমন্বয় | Phrases: requests and coordination at work
+p Hätten Sie kurz Zeit? | হেটেন জি কুর্ৎস ৎসাইট | আপনার কি একটু সময় হবে? | Do you have a moment?
+= Hätten Sie kurz Zeit? Ich habe eine Frage zum Auftrag. | আপনার কি একটু সময় হবে? অর্ডারটা নিয়ে আমার একটা প্রশ্ন আছে। | Do you have a moment? I have a question about the order.
+p Ich kümmere mich darum. | ইশ ক্যুমারে মিশ ডারুম | আমি এটা দেখছি। | I'll take care of it.
+= Keine Sorge, ich kümmere mich darum. | চিন্তা করবেন না, আমি এটা দেখছি। | Don't worry, I'll take care of it.
+p Könnten wir den Termin verschieben? | ক্যোন্টেন ভীর ডেন টেরমীন ফেয়ারশীবেন | আমরা কি সময়টা পিছিয়ে দিতে পারি? | Could we postpone the appointment?
+= Könnten wir den Termin auf Donnerstag verschieben? | আমরা কি সময়টা বৃহস্পতিবারে সরিয়ে নিতে পারি? | Could we move the appointment to Thursday?
+p Ich schaffe das heute nicht mehr. | ইশ শাফে ডাস হয়টে নিশট মেয়ার | আজ আমি এটা আর শেষ করতে পারব না। | I won't manage it today.
+= Tut mir leid, ich schaffe das heute nicht mehr, aber morgen früh ist es fertig. | দুঃখিত, আজ এটা আর শেষ করতে পারব না, তবে কাল সকালে হয়ে যাবে। | Sorry, I won't manage it today, but it will be ready tomorrow morning.
+p Wer ist dafür zuständig? | ভের ইস্ট ডাফ্যুর ৎসুশটেন্ডিগ | এর দায়িত্বে কে? | Who is responsible for that?
+= Der Drucker ist kaputt. Wer ist dafür zuständig? | প্রিন্টারটা নষ্ট। এর দায়িত্বে কে? | The printer is broken. Who is responsible for that?
+p Ich bin heute im Homeoffice. | ইশ বিন হয়টে ইম হোমঅফিস | আজ আমি বাসা থেকে কাজ করছি। | I am working from home today.
+= Ich bin heute im Homeoffice, aber am Telefon kann man mich erreichen. | আজ আমি বাসা থেকে কাজ করছি, তবে ফোনে আমাকে পাওয়া যাবে। | I am working from home today, but you can reach me by phone.
+p Ich melde mich später bei Ihnen. | ইশ মেল্ডে মিশ শপেটার বাই ঈনেন | আমি পরে আপনার সাথে যোগাযোগ করব। | I'll get back to you later.
+= Ich kläre das mit dem Chef und melde mich später bei Ihnen. | আমি বসের সাথে ব্যাপারটা পরিষ্কার করে পরে আপনার সাথে যোগাযোগ করব। | I'll clarify it with the boss and get back to you later.
+p Das habe ich nicht ganz verstanden. | ডাস হাবে ইশ নিশট গান্ৎস ফেয়ারশটান্ডেন | এটা আমি পুরোপুরি বুঝিনি। | I didn't quite understand that.
+= Entschuldigung, das habe ich nicht ganz verstanden. Können Sie es wiederholen? | দুঃখিত, এটা আমি পুরোপুরি বুঝিনি। আবার বলবেন? | Sorry, I didn't quite understand that. Can you repeat it?
+p Ich hätte eine Bitte. | ইশ হেটে আইনে বিটে | আপনার কাছে একটা অনুরোধ ছিল। | I have a request.
+= Ich hätte eine Bitte: Können Sie mich am Samstag vertreten? | একটা অনুরোধ ছিল: শনিবার আমার বদলি হিসেবে কাজ করতে পারবেন? | I have a request: can you stand in for me on Saturday?
+p Gute Zusammenarbeit! | গুটে ৎসুজামেনআর্বাইট | একসাথে কাজ ভালো হোক! | Here's to good teamwork!
+= Herzlich willkommen im Team und auf gute Zusammenarbeit! | দলে আন্তরিক স্বাগতম, একসাথে কাজ ভালো হোক! | A warm welcome to the team, and here's to good teamwork!
+
+#L sentences
+T বাক্য: মানুষ আর জিনিসের বর্ণনা | Sentences: describing people and things
+s Das ist der Kollege, der mir am ersten Tag geholfen hat. | ডাস ইস্ট ডের কোলেগে, ডের মীর আম এয়ার্স্টেন টাগ গেহোলফেন হাট | ইনি সেই সহকর্মী, যিনি প্রথম দিন আমাকে সাহায্য করেছেন। | This is the colleague who helped me on the first day.
+= Das ist der Kollege, der mir am ersten Tag alles gezeigt hat. | ইনি সেই সহকর্মী, যিনি প্রথম দিন আমাকে সবকিছু দেখিয়েছেন। | This is the colleague who showed me everything on the first day.
+s Die Frau, die dort sitzt, leitet unsere Abteilung. | ডী ফ্রাউ, ডী ডোর্ট জিৎস্ট, লাইটেট উনজেরে আপটাইলুং | ওখানে যে মহিলা বসে আছেন, তিনি আমাদের বিভাগ পরিচালনা করেন। | The woman who is sitting over there runs our department.
+= Die Frau, die dort am Fenster sitzt, leitet unsere Abteilung. | জানালার পাশে যে মহিলা বসে আছেন, তিনি আমাদের বিভাগ পরিচালনা করেন। | The woman who is sitting by the window runs our department.
+s Der Bericht, den ich geschrieben habe, liegt auf Ihrem Tisch. | ডের বেরিশট, ডেন ইশ গেশ্রিবেন হাবে, লীগট আউফ ঈরেম টিশ | আমি যে রিপোর্টটা লিখেছি, সেটা আপনার টেবিলে আছে। | The report that I wrote is on your desk.
+= Der Bericht, den ich gestern geschrieben habe, liegt auf Ihrem Tisch. | গতকাল আমি যে রিপোর্টটা লিখেছি, সেটা আপনার টেবিলে আছে। | The report that I wrote yesterday is on your desk.
+s Das Programm, das wir benutzen, ist ziemlich alt. | ডাস প্রোগ্রাম, ডাস ভীর বেনুৎসেন, ইস্ট ৎসীমলিশ আল্ট | আমরা যে প্রোগ্রামটা ব্যবহার করি, সেটা বেশ পুরোনো। | The program that we use is quite old.
+= Das Programm, das wir im Büro benutzen, ist ziemlich alt. | অফিসে আমরা যে প্রোগ্রামটা ব্যবহার করি, সেটা বেশ পুরোনো। | The program that we use in the office is quite old.
+s Ich habe die Sitzung um eine Stunde verschoben. | ইশ হাবে ডী জিৎসুং উম আইনে শটুন্ডে ফেয়ারশোবেন | আমি সভাটা এক ঘণ্টা পিছিয়েছি। | I have postponed the meeting by one hour.
+= Ich habe die Sitzung um eine Stunde verschoben, weil der Chef später kommt. | বস দেরিতে আসবেন বলে আমি সভাটা এক ঘণ্টা পিছিয়েছি। | I postponed the meeting by one hour because the boss is coming later.
+s Bis wann muss der Auftrag fertig sein? | বিস ভান মুস ডের আউফট্রাগ ফের্টিশ জাইন | অর্ডারটা কখনের মধ্যে শেষ করতে হবে? | By when does the order have to be finished?
+= Bis wann muss der Auftrag für die Kundin fertig sein? | গ্রাহকের অর্ডারটা কখনের মধ্যে শেষ করতে হবে? | By when does the customer's order have to be finished?
+s Wir sollten die Aufgaben besser verteilen. | ভীর জোল্টেন ডী আউফগাবেন বেসার ফেয়ারটাইলেন | আমাদের কাজগুলো আরও ভালোভাবে ভাগ করা উচিত। | We should share out the tasks better.
+= Wir sollten die Aufgaben im Team besser verteilen. | আমাদের দলের মধ্যে কাজগুলো আরও ভালোভাবে ভাগ করা উচিত। | We should share out the tasks in the team better.
+s Kannst du mir zeigen, wie die Maschine funktioniert? | কান্সট ডু মীর ৎসাইগেন, ভী ডী মাশীনে ফুঙ্কৎসিওনীর্ট | মেশিনটা কীভাবে চলে, আমাকে দেখাবে? | Can you show me how the machine works?
+= Kannst du mir noch einmal zeigen, wie die Maschine funktioniert? | মেশিনটা কীভাবে চলে, আমাকে আরেকবার দেখাবে? | Can you show me once more how the machine works?
+
+#L grammar
+T ব্যাকরণ: Relativsatz — der, die, das, den | Grammar: relative clauses — der, die, das, den
+EB ১) Relativsatz (সম্বন্ধবাচক বাক্য) একটা বিশেষ্যকে আরও ব্যাখ্যা করে — বাংলায় 'যে/যিনি … সে/তিনি'। Das ist der Kollege. Er hilft mir. → Das ist der Kollege, der mir hilft। (ইনি সেই সহকর্মী, যিনি আমাকে সাহায্য করেন।)
+EB ২) Relativpronomen (der/die/das) বিশেষ্যের লিঙ্গ আর বচন মেনে চলে: der Kollege → der, die Frau → die, das Programm → das, বহুবচন die Kollegen → die।
+EB ৩) কারক (Kasus) ঠিক হয় পার্শ্ববাক্যের ভেতরে শব্দটার কাজ দেখে। কর্তা (Nominativ) হলে der/die/das: der Kollege, der mir hilft। কর্ম (Akkusativ) হলে পুংলিঙ্গে den: der Bericht, den ich schreibe। die আর das Akkusativ-এ একই থাকে।
+EB ৪) Relativsatz-এর আগে-পরে কমা, আর ক্রিয়া একদম শেষে: Die Frau, die dort sitzt, ist meine Chefin। Perfekt-এ: …, den ich geschrieben habe।
+EB ৫) কৌশল: দুটো ছোট বাক্য বানান, তারপর দ্বিতীয় বাক্যের er/sie/es/ihn-কে der/die/das/den দিয়ে বদলান আর ক্রিয়া শেষে পাঠান।
+EE 1) A relative clause describes a noun more precisely — in English 'who/which/that'. Das ist der Kollege. Er hilft mir. → Das ist der Kollege, der mir hilft. (This is the colleague who helps me.)
+EE 2) The relative pronoun (der/die/das) follows the gender and number of the noun: der Kollege → der, die Frau → die, das Programm → das, plural die Kollegen → die.
+EE 3) The case depends on the word's job inside the relative clause. Subject (nominative): der/die/das: der Kollege, der mir hilft. Object (accusative): masculine becomes den: der Bericht, den ich schreibe. die and das stay the same in the accusative.
+EE 4) Commas before and after the relative clause, and the verb at the very end: Die Frau, die dort sitzt, ist meine Chefin. In the Perfekt: …, den ich geschrieben habe.
+EE 5) Trick: make two short sentences, then replace er/sie/es/ihn in the second with der/die/das/den and send the verb to the end.
+TB  ; পুং / m ; স্ত্রী / f ; ক্লীব / n ; বহু / pl
+TB Nominativ ; der ; die ; das ; die
+TB Akkusativ ; den ; die ; das ; die
+p der Kollege, der … hilft | ডের কোলেগে, ডের … হিল্ফ্ট | পুংলিঙ্গ কর্তা: der | masculine subject: der
+= Das ist der Kollege, der mir immer hilft. | ইনি সেই সহকর্মী, যিনি সবসময় আমাকে সাহায্য করেন। | This is the colleague who always helps me.
+p der Bericht, den ich schreibe | ডের বেরিশট, ডেন ইশ শ্রাইবে | পুংলিঙ্গ কর্ম: den | masculine object: den
+= Der Kunde, den ich gestern besucht habe, bestellt heute. | গতকাল যে গ্রাহকের কাছে আমি গিয়েছিলাম, তিনি আজ অর্ডার দিচ্ছেন। | The customer whom I visited yesterday is ordering today.
+p die Frau, die dort sitzt | ডী ফ্রাউ, ডী ডোর্ট জিৎস্ট | স্ত্রীলিঙ্গ: die (কর্তা ও কর্ম দুটোতেই) | feminine: die (subject and object)
+= Die Frau, die dort sitzt, ist meine Kollegin. | ওখানে যে মহিলা বসে আছেন, তিনি আমার সহকর্মী। | The woman who is sitting over there is my colleague.
+p das Programm, das wir benutzen | ডাস প্রোগ্রাম, ডাস ভীর বেনুৎসেন | ক্লীবলিঙ্গ: das (কর্তা ও কর্ম দুটোতেই) | neuter: das (subject and object)
+= Das Programm, das wir benutzen, ist leider sehr langsam. | আমরা যে প্রোগ্রামটা ব্যবহার করি, সেটা দুঃখজনকভাবে খুব ধীর। | The program that we use is unfortunately very slow.
+p die Kollegen, die … arbeiten | ডী কোলেগেন, ডী … আর্বাইটেন | বহুবচন: die | plural: die
+= Die Kollegen, die nachts arbeiten, haben morgen frei. | যে সহকর্মীরা রাতে কাজ করেন, কাল তাঁদের ছুটি। | The colleagues who work at night are off tomorrow.
+p …, den ich geschrieben habe. | …, ডেন ইশ গেশ্রিবেন হাবে | Perfekt-এ: হাবে/বিন একদম শেষে | In the Perfekt: habe/bin at the very end
+= Das ist der Brief, den ich gestern geschrieben habe. | এটা সেই চিঠি, যেটা আমি গতকাল লিখেছি। | This is the letter that I wrote yesterday.
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | der Drucker (পুং), পার্শ্ববাক্যে কর্ম (ich habe ihn gekauft) — তাই den। | der Drucker (m) is the object in the clause (ich habe ihn gekauft) — so den. | Der Drucker, ___ ich gekauft habe, ist schon kaputt. | den
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | die Kollegin (স্ত্রী) — die। | die Kollegin (f) — die. | Die Kollegin, ___ neben mir sitzt, kommt aus Polen. | die
+X mcq grammar | সঠিক বাক্যটি বেছে নিন। | Choose the correct sentence. | Relativsatz-এ ক্রিয়া (arbeitet) একদম শেষে। | In a relative clause the verb (arbeitet) is at the very end. |  | Das ist der Mann, der arbeitet in der Küche. ;; Das ist der Mann, der in der Küche arbeitet. ;; Das ist der Mann, arbeitet der in der Küche. | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | das Programm → das, ক্রিয়া (benutzen) শেষে। | das Programm → das, verb (benutzen) at the end. | Das ist das Programm, das wir jeden Tag benutzen.
+
+#L reading
+T পড়া: সহকর্মীদের ইমেইল | Reading: an email to colleagues
+RT Betreff: Neue Regeln für die Frühschicht
+RT Liebe Kolleginnen und Kollegen,
+RT ab nächster Woche gibt es einige Änderungen für alle, die in der Frühschicht arbeiten. Die Schicht beginnt nicht mehr um sechs, sondern um halb sieben. Die Pause, die bisher um neun war, ist jetzt um halb zehn. Bitte tragen Sie Ihre Arbeitszeit selbst in das neue Programm ein, das wir seit Montag benutzen. Wer Fragen zum Programm hat, kann sich an Herrn Fischer wenden, der für die Technik zuständig ist. Außerdem bekommen wir eine neue Maschine für die Verpackung. Herr Fischer zeigt allen Mitarbeitern, wie sie funktioniert. Die Schulung findet am Mittwoch um zwei Uhr in Raum drei statt und dauert ungefähr eine Stunde. Die Teilnahme ist Pflicht. Kollegen, die am Mittwoch frei haben, melden sich bitte bei mir, dann vereinbaren wir einen anderen Termin.
+RT Vielen Dank und beste Grüße
+RT Monika Braun, Schichtleiterin
+RB বিষয়: সকালের শিফটের নতুন নিয়ম
+RB প্রিয় সহকর্মীরা,
+RB আগামী সপ্তাহ থেকে যাঁরা সকালের শিফটে কাজ করেন, তাঁদের সবার জন্য কিছু পরিবর্তন আসছে। শিফট আর ছয়টায় নয়, সাড়ে ছয়টায় শুরু হবে। যে বিরতি এতদিন নয়টায় ছিল, সেটা এখন সাড়ে নয়টায়। সোমবার থেকে আমরা যে নতুন প্রোগ্রামটা ব্যবহার করছি, তাতে দয়া করে নিজের কাজের সময় নিজেই লিখে দিন। প্রোগ্রাম নিয়ে কারও প্রশ্ন থাকলে হের ফিশারের কাছে যেতে পারেন, যিনি প্রযুক্তির দায়িত্বে আছেন। এছাড়া প্যাকেজিংয়ের জন্য আমরা একটা নতুন মেশিন পাচ্ছি। হের ফিশার সব কর্মীকে দেখাবেন এটা কীভাবে চলে। প্রশিক্ষণটা বুধবার দুইটায় তিন নম্বর ঘরে হবে, আর প্রায় এক ঘণ্টা চলবে। অংশ নেওয়া বাধ্যতামূলক। যে সহকর্মীদের বুধবার ছুটি, তাঁরা দয়া করে আমাকে জানাবেন, তখন আমরা অন্য একটা সময় ঠিক করব।
+RB অনেক ধন্যবাদ ও শুভেচ্ছা
+RB মোনিকা ব্রাউন, শিফট প্রধান
+RE Subject: New rules for the early shift
+RE Dear colleagues,
+RE from next week there are some changes for everyone who works on the early shift. The shift no longer starts at six but at half past six. The break, which used to be at nine, is now at half past nine. Please enter your working hours yourselves in the new program that we have been using since Monday. Anyone with questions about the program can contact Mr Fischer, who is responsible for technical matters. We are also getting a new packing machine. Mr Fischer will show all employees how it works. The training takes place on Wednesday at two o'clock in room three and lasts about an hour. Attendance is compulsory. Colleagues who are off on Wednesday, please let me know, and we will arrange another date.
+RE Many thanks and best regards
+RE Monika Braun, shift supervisor
+n die Änderung | ডি এন্ডেরুং | পরিবর্তন | change | f | die Änderungen
+= Gibt es Änderungen im Dienstplan für nächste Woche? | আগামী সপ্তাহের ডিউটির সময়সূচিতে কি কোনো পরিবর্তন আছে? | Are there any changes in the duty roster for next week?
+n die Schulung | ডি শুলুং | (কর্মীদের) প্রশিক্ষণ | training session | f | die Schulungen
+= Die Schulung für das neue Programm dauert zwei Stunden. | নতুন প্রোগ্রামের প্রশিক্ষণ দুই ঘণ্টা চলবে। | The training for the new program lasts two hours.
+n die Teilnahme | ডি টাইলনামে | অংশগ্রহণ | participation, attendance | f | -
+= Die Teilnahme an der Schulung ist kostenlos. | প্রশিক্ষণে অংশ নেওয়া বিনামূল্যে। | Attendance at the training is free of charge.
+v sich wenden an | জিশ ভেন্ডেন আন | (কারও) কাছে যাওয়া, যোগাযোগ করা | to turn to, to contact | wende mich, wendest dich, wendet sich, wenden uns, wendet euch, wenden sich | gewandt gewendet
+= Bei Fragen wenden Sie sich bitte an Frau Braun im Büro. | প্রশ্ন থাকলে দয়া করে অফিসে ফ্রাউ ব্রাউনের সাথে যোগাযোগ করুন। | If you have questions, please contact Ms Braun in the office.
+X tf reading | সকালের শিফট এখন ছয়টায় শুরু হয়। | The early shift now starts at six. | nicht mehr um sechs, sondern um halb sieben — এখন সাড়ে ছয়টায়। | nicht mehr um sechs, sondern um halb sieben — now at half past six. | false
+X mcq reading | প্রোগ্রাম নিয়ে প্রশ্ন থাকলে কার কাছে যাবেন? | Who do you contact with questions about the program? | Herrn Fischer, der für die Technik zuständig ist। | Mr Fischer, who is responsible for technical matters. |  | Monika Braun ;; Herr Fischer ;; der Chef | 1
+X mcq reading | বুধবার ছুটি থাকলে কী করবেন? | What should you do if you are off on Wednesday? | melden sich bitte bei mir = শিফট প্রধানকে জানাবেন। | melden sich bitte bei mir = tell the shift supervisor. |  | Nichts, die Schulung ist freiwillig. ;; Sich bei Frau Braun melden. ;; Am Mittwoch trotzdem kommen. | 1
+
+#L listening
+T শোনা: সকালের টিম মিটিং | Listening: the morning team meeting
+SL A | Guten Morgen zusammen. Wir haben heute drei Punkte auf der Tagesordnung. | সবাইকে সুপ্রভাত। আজ আলোচ্যসূচিতে তিনটা বিষয় আছে। | Good morning, everyone. We have three points on the agenda today.
+SL A | Erstens: Der Auftrag aus Hamburg muss schon bis Donnerstag fertig sein, nicht bis Freitag. | প্রথমত: হামবুর্গের অর্ডারটা শুক্রবার নয়, বৃহস্পতিবারের মধ্যেই শেষ করতে হবে। | First: the Hamburg order must be finished by Thursday, not Friday.
+SL B | Das wird knapp. Können uns Kollegen aus der Spätschicht helfen? | সময় খুব কম। বিকেলের শিফটের সহকর্মীরা কি আমাদের সাহায্য করতে পারেন? | That will be tight. Can colleagues from the late shift help us?
+SL A | Ja, zwei Kollegen kommen am Mittwoch früher. Zweitens: Frau Akter ist ab Montag zwei Wochen im Urlaub. | হ্যাঁ, দুজন সহকর্মী বুধবার আগে আসবেন। দ্বিতীয়ত: ফ্রাউ আক্তার সোমবার থেকে দুই সপ্তাহ ছুটিতে। | Yes, two colleagues will come earlier on Wednesday. Second: Ms Akter is on holiday for two weeks from Monday.
+SL B | Wer vertritt sie? | তাঁর বদলি কে? | Who is standing in for her?
+SL A | Herr Becker übernimmt ihre Aufgaben. Und drittens: Der Drucker im ersten Stock ist kaputt, bitte benutzen Sie den Drucker im Erdgeschoss. | হের বেকার তাঁর কাজগুলো নেবেন। আর তৃতীয়ত: দোতলার প্রিন্টারটা নষ্ট, দয়া করে নিচতলার প্রিন্টারটা ব্যবহার করুন। | Mr Becker is taking over her tasks. And third: the printer on the first floor is broken; please use the printer on the ground floor.
+n das Thema | ডাস টেমা | বিষয় | topic | n | die Themen
+= Das letzte Thema besprechen wir morgen. | শেষ বিষয়টা আমরা কাল আলোচনা করব। | We will discuss the last topic tomorrow.
+a knapp | ক্নাপ | খুব কম, টানাটানি (সময়/টাকা) | tight, scarce
+= Die Zeit ist knapp, aber wir schaffen das. | সময় খুব কম, কিন্তু আমরা পারব। | Time is tight, but we will manage it.
+v übernehmen | ঊবারনেমেন | (দায়িত্ব) নেওয়া | to take over | übernehme, übernimmst, übernimmt, übernehmen, übernehmt, übernehmen | übernommen
+= Ich übernehme heute das Telefon. | আজ ফোন সামলানোর দায়িত্ব আমি নিচ্ছি। | I am taking over the phone today.
+X listen_mcq listening | শুনুন: হামবুর্গের অর্ডার কবের মধ্যে শেষ করতে হবে? | Listen: by when must the Hamburg order be finished? | bis Donnerstag, nicht bis Freitag = বৃহস্পতিবার। | bis Donnerstag, nicht bis Freitag = by Thursday. | Erstens: Der Auftrag aus Hamburg muss schon bis Donnerstag fertig sein, nicht bis Freitag. | bis Mittwoch ;; bis Donnerstag ;; bis Freitag | 1
+X listen_mcq listening | শুনুন: ফ্রাউ আক্তারের বদলি কে? | Listen: who is standing in for Ms Akter? | Herr Becker übernimmt ihre Aufgaben। | Herr Becker übernimmt ihre Aufgaben. | Herr Becker übernimmt ihre Aufgaben. | Herr Becker ;; Frau Braun ;; zwei Kollegen aus der Spätschicht | 0
+X listen_mcq listening | শুনুন: কোন প্রিন্টার ব্যবহার করবেন? | Listen: which printer should you use? | den Drucker im Erdgeschoss = নিচতলার প্রিন্টার। | den Drucker im Erdgeschoss = the one on the ground floor. | Der Drucker im ersten Stock ist kaputt, bitte benutzen Sie den Drucker im Erdgeschoss. | im ersten Stock ;; im Erdgeschoss ;; im Büro vom Chef | 1
+
+#L writing
+T লেখা: বসকে কাজের ইমেইল | Writing: a work email to your boss
+K আপনার বসকে একটা ইমেইল লিখুন (৬০–৮০ শব্দ): (১) আপনি অর্ডারটা সময়মতো শেষ করতে পারবেন না — কারণ লিখুন, (২) নতুন একটা সময় প্রস্তাব করুন, (৩) সাহায্য চেয়ে একটা অনুরোধ করুন। অন্তত একটা Relativsatz ব্যবহার করুন। | Write an email to your boss (60–80 words): (1) you cannot finish the order on time — give the reason, (2) suggest a new deadline, (3) ask for help. Use at least one relative clause.
+M 60
+CK sehr geehrte; liebe; lieber; hallo | সম্বোধন দিয়ে শুরু করেছেন | You opened with a greeting
+CK leider; nicht rechtzeitig; schaffe; nicht fertig | সময়মতো না পারার কথা লিখেছেন | You said you cannot finish on time
+CK weil; denn; deshalb | কারণ লিখেছেন | You gave a reason
+CK bis; montag; dienstag; mittwoch; donnerstag; freitag; morgen | নতুন সময় প্রস্তাব করেছেন | You suggested a new deadline
+CK den ich; den wir; die ich; die wir; das ich; das wir; der mir; die mir; der für; die für; der hier; die hier; die dort; der dort; das dort; die nachts; der uns; die uns | একটা Relativsatz লিখেছেন (যেমন …, die mir hilft / …, den wir brauchen) | You wrote a relative clause (e.g. …, die mir hilft / …, den wir brauchen)
+CK grüßen; grüße | ভদ্র সমাপ্তি দিয়েছেন | You closed politely
+MO Sehr geehrter Herr Wagner, leider schaffe ich den Bericht nicht bis Freitag, weil die Maschine, die wir für die Tests brauchen, seit zwei Tagen kaputt ist. Ich könnte den Bericht bis Dienstag fertig machen. Hätten Sie vielleicht einen Kollegen, der mir am Montag bei den Tests helfen kann? Dann geht es schneller. Vielen Dank für Ihr Verständnis. Mit freundlichen Grüßen, Polash Islam | সম্মানিত হের ভাগনার, দুঃখের সাথে জানাচ্ছি, শুক্রবারের মধ্যে আমি রিপোর্টটা শেষ করতে পারছি না, কারণ পরীক্ষার জন্য যে মেশিনটা লাগে, সেটা দুই দিন ধরে নষ্ট। মঙ্গলবারের মধ্যে আমি রিপোর্টটা শেষ করতে পারব। আপনার কাছে কি এমন কোনো সহকর্মী আছেন, যিনি সোমবার পরীক্ষায় আমাকে সাহায্য করতে পারেন? তাহলে কাজ দ্রুত হবে। বোঝার জন্য অনেক ধন্যবাদ। শুভেচ্ছাসহ, পলাশ ইসলাম | Dear Mr Wagner, unfortunately I won't manage the report by Friday because the machine that we need for the tests has been broken for two days. I could finish the report by Tuesday. Do you perhaps have a colleague who can help me with the tests on Monday? Then it will go faster. Thank you for your understanding. Kind regards, Polash Islam
+s Leider schaffe ich den Bericht nicht bis Freitag. | লাইডার শাফে ইশ ডেন বেরিশট নিশট বিস ফ্রাইটাগ | দুঃখিত, শুক্রবারের মধ্যে আমি রিপোর্টটা শেষ করতে পারছি না। | Unfortunately I won't manage the report by Friday.
+= Leider schaffe ich den Bericht nicht bis Freitag, weil mir noch Zahlen fehlen. | দুঃখিত, শুক্রবারের মধ্যে আমি রিপোর্টটা শেষ করতে পারছি না, কারণ আমার কাছে এখনো কিছু সংখ্যা নেই। | Unfortunately I won't manage the report by Friday because I am still missing some figures.
+s Vielen Dank für Ihr Verständnis. | ফীলেন ডাঙ্ক ফ্যুর ঈর ফেয়ারশটেন্ডনিস | বোঝার জন্য অনেক ধন্যবাদ। | Thank you for your understanding.
+= Der Termin muss leider ausfallen. Vielen Dank für Ihr Verständnis. | দুঃখিত, সময়টা বাতিল করতে হচ্ছে। বোঝার জন্য অনেক ধন্যবাদ। | Unfortunately the appointment has to be cancelled. Thank you for your understanding.
+
+#L speaking
+T বলা: নতুন সহকর্মীকে কর্মস্থল চেনানো | Speaking: showing a new colleague around
+K মাইক চেপে একজন নতুন সহকর্মীকে আপনার কর্মস্থল চেনান: অন্তত তিনজন মানুষ বা জিনিসকে Relativsatz দিয়ে বর্ণনা করুন (যেমন „Das ist die Frau, die …“), শিফট বা বিরতির সময় বলুন, আর একটা জরুরি নিয়ম বলুন। | Hold the mic and show a new colleague around your workplace: describe at least three people or things with relative clauses (e.g. "Das ist die Frau, die …"), say the shift or break times, and one important rule.
+CK das ist der; das ist die; das ist das | কাউকে বা কিছুকে পরিচয় করিয়ে দিয়েছেন | You introduced someone or something
+CK den ich; den wir; die ich; die wir; das ich; das wir; der mir; die mir; der für; die für; der hier; die hier; die dort; der dort; das dort; die nachts; der uns; die uns | Relativsatz ব্যবহার করেছেন | You used a relative clause
+CK pause; schicht; uhr | সময়ের কথা বলেছেন | You talked about times
+CK muss; darf; bitte; wichtig | একটা নিয়ম বলেছেন | You named a rule
+MO Herzlich willkommen! Das ist Herr Fischer, der für die Technik zuständig ist. Und das ist die Maschine, die wir jeden Tag benutzen. Der Raum, den du dort siehst, ist die Kantine. Die Frühschicht beginnt um halb sieben, die Pause ist um halb zehn. Ganz wichtig: Wir müssen hier immer Schuhe tragen, die vorne hart sind. | আন্তরিক স্বাগতম! ইনি হের ফিশার, যিনি প্রযুক্তির দায়িত্বে আছেন। আর এটা সেই মেশিন, যেটা আমরা প্রতিদিন ব্যবহার করি। ওখানে যে ঘরটা দেখছ, সেটা ক্যান্টিন। সকালের শিফট সাড়ে ছয়টায় শুরু হয়, বিরতি সাড়ে নয়টায়। খুব জরুরি: এখানে সবসময় এমন জুতা পরতে হবে, যার সামনের অংশ শক্ত। | A warm welcome! This is Mr Fischer, who is responsible for technical matters. And this is the machine that we use every day. The room that you see over there is the canteen. The early shift starts at half past six; the break is at half past nine. Very important: here we must always wear shoes that are hard at the front.
+s Das ist die Kollegin, die dir bei Fragen hilft. | ডাস ইস্ট ডী কোলেগিন, ডী ডীর বাই ফ্রাগেন হিল্ফ্ট | ইনি সেই সহকর্মী, যিনি প্রশ্ন থাকলে তোমাকে সাহায্য করবেন। | This is the colleague who will help you with questions.
+= Das ist die Kollegin, die dir bei Fragen zum Programm hilft. | ইনি সেই সহকর্মী, যিনি প্রোগ্রাম নিয়ে প্রশ্ন থাকলে তোমাকে সাহায্য করবেন। | This is the colleague who will help you with questions about the program.
+s Hier musst du immer deine Karte zeigen. | হীর মুস্ট ডু ইমার ডাইনে কার্টে ৎসাইগেন | এখানে তোমাকে সবসময় তোমার কার্ড দেখাতে হবে। | Here you always have to show your card.
+= Am Eingang musst du immer deine Karte zeigen. | ঢোকার পথে তোমাকে সবসময় তোমার কার্ড দেখাতে হবে। | At the entrance you always have to show your card.
+
+#TEST
+X mcq vocab | 'die Frist' মানে কী? | What does 'die Frist' mean? | Frist = যে সময়ের মধ্যে কাজ শেষ করতে হবে। | Frist = the time by which something must be done. |  | সময়সীমা / deadline ;; সভা / meeting ;; শিফট / shift | 0
+X mcq vocab | 'Wer ist dafür zuständig?' মানে কী? | What does 'Wer ist dafür zuständig?' mean? | zuständig = দায়িত্বপ্রাপ্ত। | zuständig = responsible, in charge. |  | এটা কে কিনেছে? / Who bought this? ;; এর দায়িত্বে কে? / Who is responsible for that? ;; কে দেরি করেছে? / Who is late? | 1
+X mcq vocab | 'vertreten' মানে কী? | What does 'vertreten' mean? | vertreten = কারও বদলি হিসেবে কাজ করা। | vertreten = to stand in for someone. |  | বদলি হিসেবে কাজ করা / to stand in for ;; অভিযোগ করা / to complain ;; প্রিন্ট করা / to print | 0
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | der Kunde, পার্শ্ববাক্যে কর্তা — der। | der Kunde is the subject in the clause — der. | Der Kunde, ___ gestern angerufen hat, möchte heute bestellen. | der
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | der Auftrag, পার্শ্ববাক্যে কর্ম (wir haben ihn bekommen) — den। | der Auftrag is the object (wir haben ihn bekommen) — den. | Der Auftrag, ___ wir bekommen haben, ist sehr groß. | den
+X mcq grammar | সঠিক Relativpronomen বেছে নিন: 'Das Formular, ___ Sie ausfüllen müssen, liegt hier.' | Choose the right relative pronoun: 'Das Formular, ___ Sie ausfüllen müssen, liegt hier.' | das Formular (ক্লীব) — das। | das Formular (n) — das. |  | der ;; den ;; das | 2
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | ক্রিয়া শেষে, আর কমা আছে। | Verb at the end, with commas. |  | Die Kollegen, die nachts arbeiten, haben morgen frei. ;; Die Kollegen die arbeiten nachts haben morgen frei. ;; Die Kollegen, den nachts arbeiten, haben morgen frei. | 0
+X mcq writing | আপনি একটা কথা বোঝেননি। কাজে ভদ্রভাবে কী বলবেন? | You didn't understand something. What do you say politely at work? | Das habe ich nicht ganz verstanden + আবার বলার অনুরোধ। | Das habe ich nicht ganz verstanden + a request to repeat. |  | Was? Noch mal! ;; Das habe ich nicht ganz verstanden. Können Sie es wiederholen? ;; Das ist falsch. | 1
+X listen_mcq listening | শুনুন: সভা কখন শুরু হবে? | Listen: when does the meeting start? | um halb elf = সাড়ে দশটায়। | um halb elf = at half past ten. | Die Sitzung beginnt heute nicht um zehn, sondern erst um halb elf. | um zehn ;; um halb elf ;; um elf | 1
+X listen_mcq listening | শুনুন: কে রিপোর্টটা লিখবে? | Listen: who will write the report? | Frau Weber schreibt den Bericht। | Frau Weber schreibt den Bericht. | Herr Klein ist krank, deshalb schreibt Frau Weber diese Woche den Bericht. | Herr Klein ;; Frau Weber ;; der Chef | 1
+X tf reading | পড়ুন: 'Die Kantine ist wegen Renovierung bis Freitag geschlossen.' — ক্যান্টিন আজ খোলা। | Read: 'Die Kantine ist wegen Renovierung bis Freitag geschlossen.' — The canteen is open today. | geschlossen = বন্ধ, শুক্রবার পর্যন্ত। | geschlossen = closed, until Friday. | false
+X mcq reading | পড়ুন: 'Wer am Samstag arbeiten möchte, trägt sich bitte bis Mittwoch in die Liste ein.' — শনিবার কাজ করতে চাইলে কী করবেন? | Read: 'Wer am Samstag arbeiten möchte, trägt sich bitte bis Mittwoch in die Liste ein.' — What do you do if you want to work on Saturday? | in die Liste eintragen = তালিকায় নাম লেখা, বুধবারের মধ্যে। | in die Liste eintragen = put your name on the list by Wednesday. |  | Den Chef anrufen. ;; Sich bis Mittwoch in die Liste eintragen. ;; Am Samstag einfach kommen. | 1
+X type writing | জার্মানে লিখুন: 'আমি এটা দেখছি।' | Write in German: 'I'll take care of it.' | sich kümmern um → Ich kümmere mich darum. | sich kümmern um → Ich kümmere mich darum. | Ich kümmere mich darum. ;; Ich kümmere mich darum ;; Ich kümmere mich drum.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | der Bericht (কর্ম) → den, ক্রিয়া (geschrieben habe) শেষে। | der Bericht (object) → den, verb (geschrieben habe) at the end. | Das ist der Bericht, den ich geschrieben habe.

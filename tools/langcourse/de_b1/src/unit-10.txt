@@ -1,0 +1,232 @@
+#U 10
+T পরিবেশ ও সমাজ | Environment and society
+C পরিবেশ, জলবায়ু আর শক্তি সাশ্রয় নিয়ে কথা বলতে পারবেন; স্বেচ্ছাসেবা আর সমাজে অংশ নেওয়া নিয়ে মত দিতে পারবেন; Genitiv (des/der) আর wegen, trotz, während, statt, innerhalb দিয়ে কারণ, সময় আর বিপরীত বলতে পারবেন। | Talk about the environment, climate and saving energy; give opinions on volunteering and taking part in society; use the genitive (des/der) and wegen, trotz, während, statt, innerhalb for reasons, time and contrast.
+
+#L vocab
+T শব্দ: পরিবেশ আর জলবায়ু | Words: environment and climate
+I বাংলাদেশ জলবায়ু পরিবর্তনে সবচেয়ে ক্ষতিগ্রস্ত দেশগুলোর একটা, আর জার্মানিতে পরিবেশ রক্ষা দৈনন্দিন জীবনের অংশ। খবর আর লেখায় এই বিষয়ে Genitiv খুব বেশি আসে: wegen des Klimawandels। | Bangladesh is one of the countries most affected by climate change, and in Germany protecting the environment is part of daily life. News and texts on this topic use the genitive a lot: wegen des Klimawandels.
+n die Umwelt | ডি উমভেল্ট | পরিবেশ | environment | f | -
+= Wir müssen mehr für die Umwelt tun. | পরিবেশের জন্য আমাদের আরও বেশি করতে হবে। | We have to do more for the environment.
+n der Umweltschutz | ডের উমভেল্টশুৎস | পরিবেশ রক্ষা | environmental protection | m | -
+= Umweltschutz beginnt im Alltag, zum Beispiel beim Einkaufen. | পরিবেশ রক্ষা শুরু হয় দৈনন্দিন জীবনে, যেমন কেনাকাটায়। | Environmental protection starts in everyday life, for example when shopping.
+n das Klima | ডাস ক্লীমা | জলবায়ু | climate | n | -
+= Das Klima in Deutschland ist ganz anders als in Bangladesch. | জার্মানির জলবায়ু বাংলাদেশের চেয়ে একেবারে আলাদা। | The climate in Germany is very different from Bangladesh.
+n der Klimawandel | ডের ক্লীমাভান্ডেল | জলবায়ু পরিবর্তন | climate change | m | -
+= Wegen des Klimawandels gibt es mehr Überschwemmungen. | জলবায়ু পরিবর্তনের কারণে বন্যা বেড়েছে। | Because of climate change there are more floods.
+n die Überschwemmung | ডি ঊবারশ্ভেমুং | বন্যা | flood | f | die Überschwemmungen
+= Nach der Überschwemmung haben viele Familien Hilfe gebraucht. | বন্যার পরে অনেক পরিবারের সাহায্য দরকার হয়েছে। | After the flood many families needed help.
+n die Energie | ডি এনের্গী | শক্তি, জ্বালানি | energy | f | die Energien
+= Mit neuen Lampen kann man viel Energie sparen. | নতুন বাতি দিয়ে অনেক শক্তি বাঁচানো যায়। | You can save a lot of energy with new lamps.
+n die Luft | ডি লুফ্ট | বাতাস | air | f | -
+= In der Stadt ist die Luft oft schlecht. | শহরে বাতাস প্রায়ই খারাপ থাকে। | In the city the air is often bad.
+n das Plastik | ডাস প্লাস্টিক | প্লাস্টিক | plastic | n | -
+= Ich nehme immer eine Tasche mit, um Plastik zu vermeiden. | প্লাস্টিক এড়াতে আমি সবসময় একটা ব্যাগ সাথে নিই। | I always take a bag with me to avoid plastic.
+n die Verpackung | ডি ফেয়ারপাকুং | মোড়ক, প্যাকেট | packaging | f | die Verpackungen
+= Viele Produkte haben zu viel Verpackung. | অনেক পণ্যে খুব বেশি মোড়ক থাকে। | Many products have too much packaging.
+n der Verkehr | ডের ফেয়ারকের | যানবাহন চলাচল, ট্রাফিক | traffic | m | -
+= Der Verkehr ist eine große Ursache für Lärm. | যানবাহন শব্দ দূষণের একটা বড় কারণ। | Traffic is a big cause of noise.
+a umweltfreundlich | উমভেল্টফ্রয়েন্টলিশ | পরিবেশবান্ধব | environmentally friendly
+= Das Fahrrad ist sehr umweltfreundlich. | সাইকেল খুব পরিবেশবান্ধব। | The bicycle is very environmentally friendly.
+a nachhaltig | নাখহাল্টিশ | টেকসই | sustainable
+= Wir sollten nachhaltig leben, damit unsere Kinder eine Zukunft haben. | আমাদের টেকসইভাবে বাঁচা উচিত, যাতে আমাদের সন্তানদের ভবিষ্যৎ থাকে। | We should live sustainably so that our children have a future.
+
+#L vocab
+T শব্দ: সমাজ আর স্বেচ্ছাসেবা | Words: society and volunteering
+n die Gesellschaft | ডি গেজেলশাফ্ট | সমাজ | society | f | die Gesellschaften
+= In unserer Gesellschaft leben Menschen aus vielen Kulturen. | আমাদের সমাজে অনেক সংস্কৃতির মানুষ বাস করে। | People from many cultures live in our society.
+n die Hilfe | ডি হিল্ফে | সাহায্য | help | f | -
+= Vielen Dank für Ihre Hilfe beim Umzug! | বাসা বদলে সাহায্যের জন্য অনেক ধন্যবাদ! | Many thanks for your help with the move!
+n die Organisation | ডি অর্গানিজাৎসিওন | সংগঠন, সংস্থা | organisation | f | die Organisationen
+= Die Organisation hilft Familien, die neu in der Stadt sind. | সংস্থাটা শহরে নতুন আসা পরিবারদের সাহায্য করে। | The organisation helps families who are new in town.
+n der Freiwillige | ডের ফ্রাইভিলিগে | স্বেচ্ছাসেবক | volunteer | m | die Freiwilligen
+= Bei dem Fest haben zwanzig Freiwillige geholfen. | উৎসবে বিশজন স্বেচ্ছাসেবক সাহায্য করেছেন। | Twenty volunteers helped at the festival.
+o বিশেষণ থেকে তৈরি: ein Freiwilliger। নারী: die Freiwillige। | Made from an adjective: ein Freiwilliger. Female: die Freiwillige.
+n die Spende | ডি শপেন্ডে | দান, অনুদান | donation | f | die Spenden
+= Die Spenden gehen an Familien in Sylhet. | অনুদানগুলো সিলেটের পরিবারদের কাছে যাবে। | The donations go to families in Sylhet.
+n die Armut | ডি আর্মুট | দারিদ্র্য | poverty | f | -
+= Bildung hilft gegen Armut. | শিক্ষা দারিদ্র্যের বিরুদ্ধে সাহায্য করে। | Education helps against poverty.
+n die Bildung | ডি বিল্ডুং | শিক্ষা | education | f | -
+= Gute Bildung ist für alle Kinder wichtig. | সব শিশুর জন্য ভালো শিক্ষা জরুরি। | Good education is important for all children.
+n die Gleichberechtigung | ডি গ্লাইশবেরেশটিগুং | সমান অধিকার | equal rights, equality | f | -
+= Gleichberechtigung von Frauen und Männern ist ein wichtiges Recht. | নারী-পুরুষের সমান অধিকার একটা গুরুত্বপূর্ণ অধিকার। | Equal rights for women and men are an important right.
+v sich engagieren | জিশ আঁগাজীরেন | (সমাজের কাজে) যুক্ত হওয়া | to get involved | engagiere mich, engagierst dich, engagiert sich, engagieren uns, engagiert euch, engagieren sich | engagiert
+= Meine Schwester engagiert sich in einem Verein für Kinder. | আমার বোন শিশুদের একটা সংগঠনে যুক্ত। | My sister is involved in an association for children.
+v unterstützen | উন্টারশ্ট্যুৎসেন | সমর্থন করা, সাহায্য করা | to support | unterstütze, unterstützt, unterstützt, unterstützen, unterstützt, unterstützen | unterstützt
+= Die Stadt unterstützt Familien mit wenig Geld. | শহর কর্তৃপক্ষ কম আয়ের পরিবারদের সাহায্য করে। | The city supports families with little money.
+v schützen | শ্যুৎসেন | রক্ষা করা | to protect | schütze, schützt, schützt, schützen, schützt, schützen | geschützt
+= Wir müssen die Natur für unsere Kinder schützen. | আমাদের সন্তানদের জন্য প্রকৃতি রক্ষা করতে হবে। | We have to protect nature for our children.
+v verschwenden | ফেয়ারশ্ভেন্ডেন | অপচয় করা | to waste | verschwende, verschwendest, verschwendet, verschwenden, verschwendet, verschwenden | verschwendet
+= Wir verschwenden zu viel Wasser und Essen. | আমরা খুব বেশি পানি আর খাবার অপচয় করি। | We waste too much water and food.
+
+#L vocab
+T শব্দ: সমাজ আর প্রকৃতির আরও শব্দ | Words: more words on society and nature
+n der Alltag | ডের আলটাগ | দৈনন্দিন জীবন | everyday life | m | -
+= Im Alltag spreche ich viel Deutsch. | দৈনন্দিন জীবনে আমি অনেক জার্মান বলি। | In everyday life I speak a lot of German.
+n das Produkt | ডাস প্রোডুক্ট | পণ্য | product | n | die Produkte
+= Dieses Produkt kommt aus Bangladesch. | এই পণ্যটা বাংলাদেশ থেকে এসেছে। | This product comes from Bangladesh.
+n die Natur | ডি নাটুর | প্রকৃতি | nature | f | -
+= Am Wochenende sind wir gern in der Natur. | সপ্তাহান্তে আমরা প্রকৃতির মাঝে থাকতে ভালোবাসি। | At the weekend we like being out in nature.
+n das Projekt | ডাস প্রোইয়েক্ট | প্রকল্প | project | n | die Projekte
+= Das Projekt hilft Kindern beim Lernen. | প্রকল্পটা বাচ্চাদের পড়াশোনায় সাহায্য করে। | The project helps children with their learning.
+n der Markt | ডের মার্ক্ট | বাজার | market | m | die Märkte
+= Am Samstag kaufe ich Obst auf dem Markt. | শনিবার আমি বাজার থেকে ফল কিনি। | On Saturday I buy fruit at the market.
+n der Sonnenuntergang | ডের জোনেনউন্টারগাং | সূর্যাস্ত | sunset | m | die Sonnenuntergänge
+= Am Strand haben wir den Sonnenuntergang gesehen. | সৈকতে আমরা সূর্যাস্ত দেখেছি। | We watched the sunset on the beach.
+a aktiv | আক্টীফ | সক্রিয় | active
+= Meine Großmutter ist noch sehr aktiv. | আমার দাদি এখনো খুব সক্রিয়। | My grandmother is still very active.
+
+#L phrases
+T বাক্যাংশ: পরিবেশ নিয়ে কথা | Phrases: talking about the environment
+p Wegen des Wetters … | ভেগেন ডেস ভেটার্স … | আবহাওয়ার কারণে … | Because of the weather …
+= Wegen des Wetters fällt das Fest im Park aus. | আবহাওয়ার কারণে পার্কের উৎসব বাতিল। | Because of the weather the festival in the park is cancelled.
+p Trotz des Regens … | ট্রোৎস ডেস রেগেন্স … | বৃষ্টি সত্ত্বেও … | Despite the rain …
+= Trotz des Regens sind viele Leute zum Fest gekommen. | বৃষ্টি সত্ত্বেও অনেক মানুষ উৎসবে এসেছেন। | Despite the rain many people came to the celebration.
+p Während der Woche … | ভেরেন্ট ডের ভোখে … | সপ্তাহের মধ্যে … | During the week …
+= Während der Woche fahre ich mit dem Fahrrad zur Arbeit. | সপ্তাহের দিনগুলোতে আমি সাইকেলে কাজে যাই। | During the week I cycle to work.
+p Statt des Autos … | শটাট ডেস আউটোস … | গাড়ির বদলে … | Instead of the car …
+= Statt des Autos nehme ich lieber den Zug. | গাড়ির বদলে আমি বরং ট্রেন নিই। | Instead of the car I'd rather take the train.
+p Jeder kann etwas tun. | ইয়েডার কান এটভাস টুন | সবাই কিছু না কিছু করতে পারে। | Everyone can do something.
+= Für die Umwelt kann jeder etwas tun, auch zu Hause. | পরিবেশের জন্য সবাই কিছু না কিছু করতে পারে, বাসাতেও। | Everyone can do something for the environment, even at home.
+p Das Licht ausmachen, wenn man rausgeht. | ডাস লিশট আউসমাখেন, ভেন মান রাউসগেট | বের হওয়ার সময় বাতি নিভিয়ে দেওয়া। | Turning off the light when you go out.
+= Mein Tipp: das Licht ausmachen, wenn man rausgeht. | আমার পরামর্শ: বের হওয়ার সময় বাতি নিভিয়ে দাও। | My tip: turn off the light when you go out.
+p Das ist mir wichtig. | ডাস ইস্ট মীর ভিশটিশ | এটা আমার কাছে জরুরি। | That's important to me.
+= Gesundes Essen ohne viel Plastik, das ist mir wichtig. | কম প্লাস্টিকে স্বাস্থ্যকর খাবার, এটা আমার কাছে জরুরি। | Healthy food without a lot of plastic, that's important to me.
+p Ich mache bei … mit. | ইশ মাখে বাই … মিট | আমি … -এ অংশ নিই। | I take part in …
+= Ich mache bei einem Projekt für saubere Parks mit. | আমি পরিষ্কার পার্কের একটা প্রকল্পে অংশ নিই। | I take part in a project for clean parks.
+p Das geht uns alle an. | ডাস গেট উন্স আলে আন | এটা আমাদের সবার বিষয়। | That concerns us all.
+= Der Klimawandel geht uns alle an, auch in Bangladesch. | জলবায়ু পরিবর্তন আমাদের সবার বিষয়, বাংলাদেশেও। | Climate change concerns us all, in Bangladesh too.
+p Innerhalb einer Woche … | ইনারহাল্প আইনার ভোখে … | এক সপ্তাহের মধ্যে … | Within a week …
+= Innerhalb einer Woche haben wir 500 Euro gesammelt. | এক সপ্তাহের মধ্যে আমরা ৫০০ ইউরো তুলেছি। | Within a week we collected 500 euros.
+
+#L sentences
+T বাক্য: কারণ, সময়, বিপরীত — Genitiv | Sentences: reason, time, contrast — the genitive
+s Wegen der Hitze bleiben viele Menschen zu Hause. | ভেগেন ডের হিৎসে ব্লাইবেন ফীলে মেন্শেন ৎসু হাউজে | গরমের কারণে অনেক মানুষ বাসায় থাকে। | Because of the heat many people stay at home.
+= Wegen der Hitze bleiben im Sommer viele Menschen tagsüber zu Hause. | গ্রীষ্মে গরমের কারণে অনেক মানুষ দিনে বাসায় থাকে। | Because of the heat many people stay at home during the day in summer.
+s Trotz der hohen Preise kaufe ich Bio-Gemüse. | ট্রোৎস ডের হোয়েন প্রাইজে কাউফে ইশ বিও-গেম্যুজে | দাম বেশি হলেও আমি জৈব সবজি কিনি। | Despite the high prices I buy organic vegetables.
+= Trotz der hohen Preise kaufe ich auf dem Markt Bio-Gemüse. | দাম বেশি হলেও আমি বাজার থেকে জৈব সবজি কিনি। | Despite the high prices I buy organic vegetables at the market.
+s Während des Ramadans essen wir erst am Abend. | ভেরেন্ট ডেস রামাডান্স এসেন ভীর এয়ার্স্ট আম আবেন্ট | রমজানের সময় আমরা শুধু সন্ধ্যায় খাই। | During Ramadan we only eat in the evening.
+= Während des Ramadans essen wir erst nach Sonnenuntergang. | রমজানের সময় আমরা সূর্যাস্তের পরে খাই। | During Ramadan we only eat after sunset.
+s Das ist das Auto meines Bruders. | ডাস ইস্ট ডাস আউটো মাইনেস ব্রুডার্স | এটা আমার ভাইয়ের গাড়ি। | That is my brother's car.
+= Das ist das Auto meines Bruders, er fährt es nur am Wochenende. | এটা আমার ভাইয়ের গাড়ি, সে শুধু সপ্তাহান্তে চালায়। | That is my brother's car; he only drives it at weekends.
+s Die Zahl der Fahrradfahrer ist stark gestiegen. | ডী ৎসাল ডের ফারাটফারার ইস্ট শটার্ক গেশটীগেন | সাইকেল আরোহীর সংখ্যা অনেক বেড়েছে। | The number of cyclists has risen sharply.
+= In den letzten Jahren ist die Zahl der Fahrradfahrer stark gestiegen. | গত কয়েক বছরে সাইকেল আরোহীর সংখ্যা অনেক বেড়েছে। | In recent years the number of cyclists has risen sharply.
+s Viele Länder spüren die Folgen des Klimawandels. | ফীলে লেন্ডার শপ্যুরেন ডী ফোল্গেন ডেস ক্লীমাভান্ডেল্স | অনেক দেশ জলবায়ু পরিবর্তনের ফল টের পাচ্ছে। | Many countries feel the consequences of climate change.
+= Bangladesch gehört zu den Ländern, die die Folgen des Klimawandels stark spüren. | বাংলাদেশ সেই দেশগুলোর একটা, যারা জলবায়ু পরিবর্তনের ফল তীব্রভাবে টের পাচ্ছে। | Bangladesh is one of the countries that strongly feel the consequences of climate change.
+s Ich trenne den Müll, um die Umwelt zu schützen. | ইশ ট্রেনে ডেন ম্যুল, উম ডী উমভেল্ট ৎসু শ্যুৎসেন | পরিবেশ রক্ষার জন্য আমি ময়লা আলাদা করি। | I separate the rubbish in order to protect the environment.
+= Zu Hause trenne ich den Müll, um die Umwelt zu schützen. | পরিবেশ রক্ষার জন্য বাসায় আমি ময়লা আলাদা করি। | At home I separate the rubbish in order to protect the environment.
+s Außerhalb der Stadt ist die Luft viel besser. | আউসারহাল্প ডের শটাট ইস্ট ডী লুফ্ট ফীল বেসার | শহরের বাইরে বাতাস অনেক ভালো। | Outside the city the air is much better.
+= Außerhalb der Stadt ist die Luft viel besser, deshalb wandern wir dort gern. | শহরের বাইরে বাতাস অনেক ভালো, তাই আমরা সেখানে হাঁটতে ভালোবাসি। | Outside the city the air is much better, so we like hiking there.
+
+#L grammar
+T ব্যাকরণ: Genitiv আর Genitiv-এর প্রিপোজিশন | Grammar: the genitive and genitive prepositions
+EB ১) Genitiv মালিকানা বা সম্পর্ক বোঝায় — বাংলায় '-এর': das Auto meines Bruders (আমার ভাইয়ের গাড়ি), die Farbe der Tür (দরজার রং)। কথায় প্রায়ই von + Dativ বলা হয়: das Auto von meinem Bruder। কিন্তু লেখা আর খবরে Genitiv বেশি।
+EB ২) আর্টিকেল: পুং ও ক্লীব des / eines / meines, আর বিশেষ্যে -s বা -es যোগ হয়: des Mannes, des Kindes, des Autos। স্ত্রী ও বহুবচনে der / einer / meiner, বিশেষ্য বদলায় না: der Frau, der Kinder।
+EB ৩) নাম হলে শুধু -s, কোনো apostrophe নয়: Rafis Fahrrad, Annas Mutter।
+EB ৪) কিছু প্রিপোজিশন Genitiv চায়: wegen (কারণে), trotz (সত্ত্বেও), während (সময়ে, চলাকালে), statt (বদলে), innerhalb (ভেতরে, মধ্যে), außerhalb (বাইরে)। Wegen des Regens bleiben wir zu Hause।
+EB ৫) কথায় wegen আর trotz-এর পরে অনেকে Dativ বলে (wegen dem Regen), কিন্তু লেখায় আর পরীক্ষায় Genitiv ব্যবহার করুন।
+EE 1) The genitive shows possession or relationship — in English 'of' or ''s': das Auto meines Bruders (my brother's car), die Farbe der Tür (the colour of the door). In speech people often say von + dative: das Auto von meinem Bruder. But writing and news use the genitive more.
+EE 2) Articles: masculine and neuter des / eines / meines, and the noun adds -s or -es: des Mannes, des Kindes, des Autos. Feminine and plural der / einer / meiner, and the noun does not change: der Frau, der Kinder.
+EE 3) With names just -s, no apostrophe: Rafis Fahrrad, Annas Mutter.
+EE 4) Some prepositions take the genitive: wegen (because of), trotz (despite), während (during), statt (instead of), innerhalb (within, inside), außerhalb (outside). Wegen des Regens bleiben wir zu Hause.
+EE 5) In speech many people use the dative after wegen and trotz (wegen dem Regen), but in writing and exams use the genitive.
+TB  ; পুং / m ; স্ত্রী / f ; ক্লীব / n ; বহু / pl
+TB Genitiv ; des Mannes ; der Frau ; des Kindes ; der Kinder
+TB ein/mein ; eines/meines Mannes ; einer/meiner Frau ; eines/meines Kindes ; meiner Kinder
+p des + Nomen + -s | ডেস + নোমেন + এস | পুং ও ক্লীব: des, বিশেষ্যে -s | masculine and neuter: des, noun + -s
+= Die Wohnung des Lehrers liegt neben der Schule. | শিক্ষকের বাসাটা স্কুলের পাশে। | The teacher's flat is next to the school.
+p die Meinung der Nachbarn | ডী মাইনুং ডের নাখবার্ন | স্ত্রীলিঙ্গ ও বহুবচনে der: প্রতিবেশীদের মত | feminine and plural take der: the neighbours' opinion
+= Die Meinung der Nachbarn ist mir wichtig. | প্রতিবেশীদের মত আমার কাছে জরুরি। | The neighbours' opinion is important to me.
+p wegen + Genitiv | ভেগেন + গেনিটিফ | কারণ বোঝাতে wegen, পরে ষষ্ঠী কারক | reason: wegen
+= Wegen eines Unfalls war die Straße geschlossen. | একটা দুর্ঘটনার কারণে রাস্তা বন্ধ ছিল। | Because of an accident the road was closed.
+p trotz + Genitiv | ট্রোৎস + গেনিটিফ | বিপরীত: trotz (সত্ত্বেও) | contrast: trotz (despite)
+= Trotz des Regens spielen die Kinder jeden Tag draußen. | বৃষ্টি সত্ত্বেও বাচ্চারা প্রতিদিন বাইরে খেলে। | Despite the rain the children play outside every day.
+p während + Genitiv | ভেরেন্ট + গেনিটিফ | সময়: während (চলাকালে) | time: während (during)
+= Während des Unterrichts sind Handys verboten. | ক্লাস চলাকালে মোবাইল নিষেধ। | Phones are forbidden during lessons.
+p innerhalb / außerhalb + Genitiv | ইনারহাল্প / আউসারহাল্প + গেনিটিফ | ভেতরে বা মধ্যে / বাইরে | within / outside
+= Bitte zahlen Sie die Rechnung innerhalb einer Woche. | দয়া করে এক সপ্তাহের মধ্যে বিল দিন। | Please pay the bill within one week.
+X gap grammar | Genitiv আর্টিকেল লিখুন। | Write the genitive article. | das Wetter (ক্লীব) → des Wetters। | das Wetter (n) → des Wetters. | Wegen ___ Wetters bleiben wir heute zu Hause. | des
+X gap grammar | Genitiv আর্টিকেল লিখুন। | Write the genitive article. | die Pause (স্ত্রী) → der Pause। | die Pause (f) → der Pause. | Während ___ Pause trinke ich einen Tee. | der
+X mcq grammar | সঠিক রূপটি বেছে নিন। | Choose the correct form. | পুং Genitiv: des Mannes। | Masculine genitive: des Mannes. |  | das Auto des Mann ;; das Auto des Mannes ;; das Auto der Mannes | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | trotz + Genitiv (des Regens), তারপর ক্রিয়া (gehen)। | trotz + genitive (des Regens), then the verb (gehen). | Trotz des Regens gehen wir spazieren.
+
+#L reading
+T পড়া: একটা পরিবেশ প্রকল্প | Reading: an environmental project
+RT „Saubere Ufer“ – Nachbarn räumen den Rhein auf
+RT Bonn. Jeden ersten Samstag des Monats treffen sich am Rheinufer Freiwillige der Initiative „Saubere Ufer“. Mit Handschuhen und Säcken sammeln sie Müll: Flaschen, Verpackungen, Zigaretten und sogar alte Fahrräder. Gegründet wurde die Initiative vor drei Jahren von Selim Chowdhury, einem Ingenieur aus Chittagong. „In meiner Heimat habe ich gesehen, was Plastik im Wasser anrichtet“, erzählt er. „Während der Monsunzeit kommt dort der ganze Müll aus den Flüssen ins Meer.“ Am Anfang waren sie nur fünf Leute, heute kommen oft mehr als fünfzig. Trotz des schlechten Wetters im November waren beim letzten Mal 38 Helfer dabei. Innerhalb von zwei Stunden sammelten sie über 200 Kilo Müll. Die Stadt unterstützt das Projekt: Sie stellt Säcke zur Verfügung und holt den Müll ab. Wer mitmachen möchte, braucht keine Anmeldung. Nach der Arbeit gibt es Tee und Kuchen – und viele Gespräche.
+RB „পরিষ্কার নদীতীর“ – প্রতিবেশীরা রাইন পরিষ্কার করছেন
+RB বন। প্রতি মাসের প্রথম শনিবার „পরিষ্কার নদীতীর“ উদ্যোগের স্বেচ্ছাসেবকেরা রাইন নদীর তীরে জড়ো হন। হাতমোজা আর বস্তা নিয়ে তাঁরা ময়লা তোলেন: বোতল, মোড়ক, সিগারেট, এমনকি পুরোনো সাইকেলও। তিন বছর আগে চট্টগ্রামের প্রকৌশলী সেলিম চৌধুরী উদ্যোগটা শুরু করেন। „আমার দেশে আমি দেখেছি পানিতে প্লাস্টিক কী ক্ষতি করে“, বলেন তিনি। „বর্ষার সময় সেখানে নদী থেকে সব ময়লা সাগরে চলে যায়।“ শুরুতে তাঁরা মাত্র পাঁচজন ছিলেন, আজ প্রায়ই পঞ্চাশজনের বেশি আসেন। নভেম্বরের খারাপ আবহাওয়া সত্ত্বেও গতবার ৩৮ জন সাহায্যকারী ছিলেন। দুই ঘণ্টার মধ্যে তাঁরা ২০০ কেজির বেশি ময়লা তুলেছেন। শহর কর্তৃপক্ষ প্রকল্পটাকে সমর্থন করে: তারা বস্তা দেয় আর ময়লা নিয়ে যায়। যে অংশ নিতে চান, তাঁর নাম লেখানোর দরকার নেই। কাজের পরে চা আর কেক থাকে – আর অনেক গল্প।
+RE "Clean Banks" – neighbours clean up the Rhine
+RE Bonn. Every first Saturday of the month, volunteers from the "Clean Banks" initiative meet on the bank of the Rhine. With gloves and sacks they collect rubbish: bottles, packaging, cigarettes and even old bicycles. The initiative was founded three years ago by Selim Chowdhury, an engineer from Chittagong. "In my home country I saw what plastic does in the water," he says. "During the monsoon all the rubbish from the rivers goes into the sea there." At the beginning there were only five of them; today often more than fifty come. Despite the bad weather in November, 38 helpers took part last time. Within two hours they collected over 200 kilos of rubbish. The city supports the project: it provides sacks and collects the rubbish. Anyone who wants to join doesn't need to register. After the work there is tea and cake – and lots of conversation.
+n der Fluss | ডের ফ্লুস | নদী | river | m | die Flüsse
+= Bangladesch ist ein Land der Flüsse. | বাংলাদেশ নদীর দেশ। | Bangladesh is a land of rivers.
+n die Heimat | ডি হাইমাট | জন্মভূমি, নিজের দেশ | homeland, home | f | -
+= Ich vermisse meine Heimat, besonders im Winter. | আমি আমার জন্মভূমি মিস করি, বিশেষ করে শীতে। | I miss my homeland, especially in winter.
+n die Initiative | ডি ইনিৎসিয়াটীভে | উদ্যোগ | initiative | f | die Initiativen
+= Die Initiative sammelt Kleidung für Familien mit wenig Geld. | উদ্যোগটা কম আয়ের পরিবারদের জন্য কাপড় সংগ্রহ করে। | The initiative collects clothes for families with little money.
+v mitmachen | মিটমাখেন | অংশ নেওয়া, সাথে করা | to join in | mache mit, machst mit, macht mit, machen mit, macht mit, machen mit | mitgemacht
+= Möchtest du beim Fest im Park mitmachen? | তুমি কি পার্কের উৎসবে অংশ নিতে চাও? | Would you like to join in the festival in the park?
+X tf reading | উদ্যোগটা প্রতি শনিবার হয়। | The initiative meets every Saturday. | Jeden ersten Samstag des Monats — শুধু মাসের প্রথম শনিবার। | Only on the first Saturday of the month. | false
+X mcq reading | সেলিম চৌধুরী কেন উদ্যোগটা শুরু করেছেন? | Why did Selim Chowdhury start the initiative? | তিনি দেশে দেখেছেন পানিতে প্লাস্টিক কী ক্ষতি করে। | He saw at home what plastic does in water. |  | Weil er Geld verdienen wollte. ;; Weil er in seiner Heimat Plastik im Wasser gesehen hat. ;; Weil die Stadt es wollte. | 1
+X mcq reading | শহর কর্তৃপক্ষ কী করে? | What does the city do? | Sie stellt Säcke zur Verfügung und holt den Müll ab। | It provides sacks and collects the rubbish. |  | Sie bezahlt die Helfer. ;; Sie gibt Säcke und holt den Müll ab. ;; Sie macht nichts. | 1
+
+#L listening
+T শোনা: রেডিও সাক্ষাৎকার — শক্তি সাশ্রয় | Listening: radio interview — saving energy
+SL A | Frau Neumann, Sie beraten Familien beim Energiesparen. Was ist Ihr wichtigster Tipp? | ফ্রাউ নয়মান, আপনি পরিবারদের শক্তি সাশ্রয়ে পরামর্শ দেন। আপনার সবচেয়ে জরুরি পরামর্শ কী? | Ms Neumann, you advise families on saving energy. What is your most important tip?
+SL B | Ganz einfach: Richtig heizen und lüften. Lieber dreimal am Tag fünf Minuten das Fenster ganz öffnen, statt es den ganzen Tag ein bisschen offen zu lassen. | খুব সহজ: ঠিকভাবে গরম করা আর বাতাস ঢোকানো। সারাদিন জানালা একটু খোলা রাখার বদলে দিনে তিনবার পাঁচ মিনিট করে পুরো খুলে দিন। | Very simple: heat and air the rooms correctly. Better to open the window fully three times a day for five minutes instead of leaving it open a little all day.
+SL A | Und in der Küche? | আর রান্নাঘরে? | And in the kitchen?
+SL B | Beim Kochen immer einen Deckel benutzen. Das spart fast die Hälfte der Energie. Und den Kühlschrank nicht neben den Herd stellen. | রান্নার সময় সবসময় ঢাকনা ব্যবহার করুন। এতে প্রায় অর্ধেক শক্তি বাঁচে। আর ফ্রিজ চুলার পাশে রাখবেন না। | Always use a lid when cooking. That saves almost half the energy. And don't put the fridge next to the cooker.
+SL A | Lohnt sich das wirklich? | এতে কি সত্যিই লাভ হয়? | Is it really worth it?
+SL B | Auf jeden Fall. Eine Familie mit vier Personen kann so im Jahr bis zu 300 Euro sparen – und gleichzeitig etwas für das Klima tun. | অবশ্যই। চারজনের একটা পরিবার এভাবে বছরে ৩০০ ইউরো পর্যন্ত বাঁচাতে পারে – আর একই সাথে জলবায়ুর জন্য কিছু করতে পারে। | Definitely. A family of four can save up to 300 euros a year this way – and do something for the climate at the same time.
+n der Deckel | ডের ডেকেল | ঢাকনা | lid | m | die Deckel
+= Mit Deckel kocht das Wasser viel schneller. | ঢাকনা দিলে পানি অনেক দ্রুত ফোটে। | With a lid the water boils much faster.
+n der Herd | ডের হের্ট | চুলা | cooker, stove | m | die Herde
+= Der Herd in unserer Wohnung ist neu. | আমাদের বাসার চুলাটা নতুন। | The cooker in our flat is new.
+n die Hälfte | ডি হেল্ফটে | অর্ধেক | half | f | die Hälften
+= Die Hälfte der Teilnehmer kommt aus Asien. | অংশগ্রহণকারীদের অর্ধেক এশিয়া থেকে এসেছেন। | Half of the participants come from Asia.
+X listen_mcq listening | শুনুন: কীভাবে বাতাস ঢোকানো উচিত? | Listen: how should you air a room? | dreimal am Tag fünf Minuten ganz öffnen। | open fully three times a day for five minutes. | Lieber dreimal am Tag fünf Minuten das Fenster ganz öffnen, statt es den ganzen Tag ein bisschen offen zu lassen. | den ganzen Tag ein bisschen offen ;; dreimal am Tag fünf Minuten ganz offen ;; nie | 1
+X listen_mcq listening | শুনুন: ঢাকনা দিলে কত শক্তি বাঁচে? | Listen: how much energy does a lid save? | fast die Hälfte = প্রায় অর্ধেক। | almost half. | Beim Kochen immer einen Deckel benutzen. Das spart fast die Hälfte der Energie. | ein Zehntel ;; fast die Hälfte ;; alles | 1
+X listen_mcq listening | শুনুন: একটা পরিবার বছরে কত বাঁচাতে পারে? | Listen: how much can a family save a year? | bis zu 300 Euro। | up to 300 euros. | Eine Familie mit vier Personen kann so im Jahr bis zu 300 Euro sparen. | 30 Euro ;; 300 Euro ;; 3000 Euro | 1
+
+#L writing
+T লেখা: পত্রিকায় পাঠকের মত | Writing: a letter to the editor
+K স্থানীয় পত্রিকা লিখেছে: „শহরের কেন্দ্রে কি গাড়ি নিষিদ্ধ করা উচিত?“ পাঠকের মত লিখুন (৮০–১০০ শব্দ): আপনার মত, অন্তত দুটো যুক্তি (একটা wegen বা trotz দিয়ে), একটা বিপরীত যুক্তি, আর একটা প্রস্তাব। | The local newspaper asks: "Should cars be banned from the city centre?" Write a letter to the editor (80–100 words): your opinion, at least two arguments (one with wegen or trotz), one counter-argument, and a suggestion.
+M 80
+CK meiner meinung nach; ich finde; ich bin dafür; ich bin dagegen | নিজের মত | Your opinion
+CK wegen; trotz; während; statt | Genitiv-এর প্রিপোজিশন ব্যবহার করেছেন | You used a genitive preposition
+CK luft; lärm; umwelt; klima; verkehr | পরিবেশের যুক্তি দিয়েছেন | You gave an environmental argument
+CK andererseits; aber; allerdings; zwar | বিপরীত যুক্তি দিয়েছেন | You gave a counter-argument
+CK sollte; könnte; vorschlag; schlage vor | প্রস্তাব দিয়েছেন | You made a suggestion
+MO Ich finde, Autos sollten im Zentrum verboten werden. Wegen des starken Verkehrs ist die Luft in der Innenstadt sehr schlecht, und der Lärm stört alle. Ohne Autos wäre das Zentrum ruhiger und schöner für Familien und Touristen. Andererseits brauchen ältere Menschen und Geschäfte einen Weg ins Zentrum. Deshalb schlage ich vor: Die Stadt sollte mehr Busse einsetzen, die Tickets billiger machen und Ausnahmen für Lieferwagen und Menschen mit Behinderung erlauben. Trotz der Kosten lohnt sich das für alle. | আমার মনে হয়, শহরের কেন্দ্রে গাড়ি নিষিদ্ধ করা উচিত। প্রচুর যানবাহনের কারণে কেন্দ্রে বাতাস খুব খারাপ, আর শব্দে সবাই বিরক্ত। গাড়ি ছাড়া কেন্দ্রটা পরিবার আর পর্যটকদের জন্য শান্ত আর সুন্দর হতো। অন্যদিকে বয়স্ক মানুষ আর দোকানগুলোর কেন্দ্রে আসার একটা পথ দরকার। তাই আমার প্রস্তাব: শহর কর্তৃপক্ষের আরও বাস চালানো, টিকিট সস্তা করা আর ডেলিভারি গাড়ি ও প্রতিবন্ধী মানুষদের জন্য ছাড় দেওয়া উচিত। খরচ সত্ত্বেও এটা সবার জন্য লাভজনক। | I think cars should be banned from the centre. Because of the heavy traffic the air in the city centre is very bad, and the noise bothers everyone. Without cars the centre would be quieter and nicer for families and tourists. On the other hand, older people and shops need a way into the centre. So I suggest: the city should run more buses, make tickets cheaper and allow exceptions for delivery vans and people with disabilities. Despite the costs, it is worth it for everyone.
+s Wegen des starken Verkehrs ist die Luft sehr schlecht. | ভেগেন ডেস শটার্কেন ফেয়ারকের্স ইস্ট ডী লুফ্ট জের শ্লেশট | প্রচুর যানবাহনের কারণে বাতাস খুব খারাপ। | Because of the heavy traffic the air is very bad.
+= Wegen des starken Verkehrs ist die Luft im Zentrum sehr schlecht. | প্রচুর যানবাহনের কারণে কেন্দ্রে বাতাস খুব খারাপ। | Because of the heavy traffic the air in the centre is very bad.
+s Deshalb schlage ich vor, mehr Busse einzusetzen. | ডেসহাল্প শ্লাগে ইশ ফোর, মেয়ার বুসে আইনৎসুজেৎসেন | তাই আমি আরও বাস চালানোর প্রস্তাব দিচ্ছি। | So I suggest running more buses.
+= Deshalb schlage ich vor, in der Stadt mehr Busse einzusetzen. | তাই আমি শহরে আরও বাস চালানোর প্রস্তাব দিচ্ছি। | So I suggest running more buses in the city.
+
+#L speaking
+T বলা: আমি পরিবেশের জন্য কী করি | Speaking: what I do for the environment
+K মাইক চেপে বলুন: আপনি প্রতিদিন পরিবেশের জন্য কী করেন (অন্তত তিনটা জিনিস), কী করা আপনার জন্য কঠিন আর কেন, আর জলবায়ু পরিবর্তন বাংলাদেশ বা জার্মানিকে কীভাবে প্রভাবিত করে। wegen / trotz / während অন্তত একবার ব্যবহার করুন। | Hold the mic and say what you do for the environment every day (at least three things), what is hard for you and why, and how climate change affects Bangladesh or Germany. Use wegen / trotz / während at least once.
+CK müll; plastik; fahrrad; bus; bahn; strom; wasser; licht | প্রতিদিনের কাজের কথা বলেছেন | You named everyday actions
+CK schwer; schwierig; nicht leicht | কী কঠিন বলেছেন | You said what is difficult
+CK klimawandel; überschwemmung; hitze; bangladesch; deutschland | জলবায়ু পরিবর্তনের প্রভাব বলেছেন | You talked about the effects of climate change
+CK wegen; trotz; während | Genitiv-এর প্রিপোজিশন ব্যবহার করেছেন | You used a genitive preposition
+MO Ich trenne den Müll, fahre meistens mit dem Fahrrad und kaufe Gemüse ohne Plastik. Schwierig finde ich es im Winter, weil es dann kalt und dunkel ist und ich lieber den Bus nehme. Wegen des Klimawandels gibt es in Bangladesch immer mehr Überschwemmungen, und viele Familien verlieren ihre Häuser. Trotz der Probleme bin ich optimistisch, weil viele junge Leute etwas tun. | আমি ময়লা আলাদা করি, বেশির ভাগ সময় সাইকেলে চলি আর প্লাস্টিক ছাড়া সবজি কিনি। শীতে আমার কাছে কঠিন লাগে, কারণ তখন ঠান্ডা আর অন্ধকার, আর আমি বরং বাস নিই। জলবায়ু পরিবর্তনের কারণে বাংলাদেশে বন্যা বাড়ছে, আর অনেক পরিবার ঘরবাড়ি হারাচ্ছে। সমস্যা সত্ত্বেও আমি আশাবাদী, কারণ অনেক তরুণ কিছু করছে। | I separate the rubbish, cycle most of the time and buy vegetables without plastic. I find it difficult in winter because it is cold and dark then and I'd rather take the bus. Because of climate change there are more and more floods in Bangladesh, and many families lose their homes. Despite the problems I am optimistic because many young people are doing something.
+s Ich kaufe Gemüse am liebsten ohne Plastik. | ইশ কাউফে গেম্যুজে আম লীবস্টেন ওনে প্লাস্টিক | আমি সবজি প্লাস্টিক ছাড়া কিনতেই সবচেয়ে বেশি পছন্দ করি। | I prefer to buy vegetables without plastic.
+= Ich kaufe Gemüse am liebsten ohne Plastik auf dem Markt. | আমি বাজার থেকে প্লাস্টিক ছাড়া সবজি কিনতেই সবচেয়ে বেশি পছন্দ করি। | I prefer to buy vegetables without plastic at the market.
+s Trotz der Probleme bin ich optimistisch. | ট্রোৎস ডের প্রোব্লেমে বিন ইশ অপটিমিস্টিশ | সমস্যা সত্ত্বেও আমি আশাবাদী। | Despite the problems I am optimistic.
+= Trotz der Probleme bin ich optimistisch, weil viele junge Leute aktiv sind. | সমস্যা সত্ত্বেও আমি আশাবাদী, কারণ অনেক তরুণ সক্রিয়। | Despite the problems I am optimistic because many young people are active.
+
+#TEST
+X mcq vocab | 'die Überschwemmung' মানে কী? | What does 'die Überschwemmung' mean? | Überschwemmung = বন্যা। | Überschwemmung = flood. |  | বন্যা / flood ;; খরা / drought ;; ঝড় / storm | 0
+X mcq vocab | 'nachhaltig' মানে কী? | What does 'nachhaltig' mean? | nachhaltig = টেকসই। | nachhaltig = sustainable. |  | দামি / expensive ;; টেকসই / sustainable ;; দ্রুত / fast | 1
+X mcq vocab | 'sich engagieren' মানে কী? | What does 'sich engagieren' mean? | sich engagieren = সমাজের কাজে যুক্ত হওয়া। | sich engagieren = to get involved. |  | যুক্ত হওয়া / to get involved ;; বিয়ে করা / to get engaged ;; চাকরি পাওয়া / to get a job | 0
+X gap grammar | Genitiv আর্টিকেল লিখুন। | Write the genitive article. | der Regen (পুং) → des Regens। | der Regen (m) → des Regens. | Trotz ___ Regens fahren wir zum See. | des
+X gap grammar | Genitiv আর্টিকেল লিখুন। | Write the genitive article. | die Arbeit (স্ত্রী) → der Arbeit। | die Arbeit (f) → der Arbeit. | Während ___ Arbeit darf man nicht rauchen. | der
+X mcq grammar | 'আমার বোনের বাসা' — কোনটা ঠিক? | 'my sister's flat' — which is correct? | স্ত্রী Genitiv: meiner Schwester। | Feminine genitive: meiner Schwester. |  | die Wohnung meines Schwester ;; die Wohnung meiner Schwester ;; die Wohnung meine Schwester | 1
+X mcq grammar | কোন প্রিপোজিশন Genitiv চায়? | Which preposition takes the genitive? | wegen + Genitiv। | wegen + genitive. |  | mit ;; wegen ;; für | 1
+X mcq writing | পরিবেশ নিয়ে মত দিতে কোন বাক্যটা মানানসই? | Which sentence fits when giving an opinion on the environment? | মত + কারণ। | Opinion + reason. |  | Ich finde, wir sollten weniger Plastik benutzen, weil es die Meere verschmutzt. ;; Plastik ist rot. ;; Ich habe Plastik gekauft. | 0
+X listen_mcq listening | শুনুন: উৎসব কেন বাতিল? | Listen: why is the festival cancelled? | wegen des Sturms = ঝড়ের কারণে। | because of the storm. | Das Stadtfest am Samstag fällt wegen des Sturms leider aus. | wegen des Regens ;; wegen des Sturms ;; wegen der Hitze | 1
+X listen_mcq listening | শুনুন: কোথায় স্বেচ্ছাসেবক লাগবে? | Listen: where are volunteers needed? | in der Kleiderkammer = কাপড়ের ঘরে। | in the clothing store. | Wir suchen Freiwillige für unsere Kleiderkammer, jeden Dienstag von drei bis sechs. | im Krankenhaus ;; in der Kleiderkammer ;; im Park | 1
+X tf reading | পড়ুন: 'Während der Bauarbeiten ist der Spielplatz bis Ende Juni geschlossen.' — জুন শেষ পর্যন্ত খেলার মাঠ খোলা। | Read: 'Während der Bauarbeiten ist der Spielplatz bis Ende Juni geschlossen.' — The playground is open until the end of June. | geschlossen = বন্ধ। | geschlossen = closed. | false
+X mcq reading | পড়ুন: 'Glas bitte nur werktags von 8 bis 20 Uhr einwerfen – wegen des Lärms.' — কখন কাচ ফেলা যাবে না? | Read: 'Glas bitte nur werktags von 8 bis 20 Uhr einwerfen – wegen des Lärms.' — When may you not throw in glass? | werktags 8–20 Uhr শুধু; রবিবার বা রাতে নয়। | Only weekdays 8–20; not on Sunday or at night. |  | am Montag um 10 Uhr ;; am Sonntag ;; am Freitag um 15 Uhr | 1
+X type writing | জার্মানে লিখুন: 'বৃষ্টি সত্ত্বেও' (trotz) | Write in German: 'despite the rain' (trotz) | trotz + Genitiv: trotz des Regens। | trotz + genitive: trotz des Regens. | trotz des Regens ;; Trotz des Regens ;; trotz des Regens.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | wegen + Genitiv, তারপর ক্রিয়া ২ নম্বর স্থানে। | wegen + genitive, then the verb in position 2. | Wegen des Wetters bleiben wir zu Hause.

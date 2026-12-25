@@ -888,11 +888,11 @@
       "en": "Before months and seasons use im: im Mai, im Sommer."
      },
      "options": [
-      "Am Mai ist es heiß.",
       "Im Mai ist es heiß.",
-      "In Mai ist es heiß."
+      "In Mai ist es heiß.",
+      "Am Mai ist es heiß."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u11-g-x3",
@@ -1034,11 +1034,11 @@
       "en": "Am Wochenende habe ich … Fußball gespielt = he played football."
      },
      "options": [
+      "Er ist ins Kino gegangen.",
       "Er ist geschwommen.",
-      "Er hat Fußball gespielt.",
-      "Er ist ins Kino gegangen."
+      "Er hat Fußball gespielt."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u11-r-x3",
@@ -1172,11 +1172,11 @@
      },
      "tts": "Wollen wir zusammen schwimmen gehen?",
      "options": [
+      "Rad fahren",
       "Fußball spielen",
-      "schwimmen gehen",
-      "Rad fahren"
+      "schwimmen gehen"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u11-h-x2",
@@ -1192,11 +1192,11 @@
      },
      "tts": "Hm, ich schwimme nicht so gern. Ich gehe lieber ins Kino.",
      "options": [
+      "tanzen",
       "ins Kino gehen",
-      "schwimmen",
-      "tanzen"
+      "schwimmen"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u11-h-x3",
@@ -1212,11 +1212,11 @@
      },
      "tts": "Gute Idee! Am Samstag regnet es sowieso.",
      "options": [
+      "Es regnet.",
       "Es ist sonnig.",
-      "Es schneit.",
-      "Es regnet."
+      "Es schneit."
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1421,12 +1421,12 @@
      "en": "Herbst = autumn."
     },
     "options": [
-     "গ্রীষ্মকাল / summer",
-     "শরৎকাল / autumn",
      "শীতকাল / winter",
-     "বসন্তকাল / spring"
+     "বসন্তকাল / spring",
+     "গ্রীষ্মকাল / summer",
+     "শরৎকাল / autumn"
     ],
-    "answer": 1
+    "answer": 3
    },
    {
     "id": "de-a1-u11-q02",
@@ -1441,11 +1441,11 @@
      "en": "regnen = to rain."
     },
     "options": [
+     "বৃষ্টি হচ্ছে। / It is raining.",
      "রোদ উঠেছে। / It is sunny.",
-     "তুষার পড়ছে। / It is snowing.",
-     "বৃষ্টি হচ্ছে। / It is raining."
+     "তুষার পড়ছে। / It is snowing."
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a1-u11-q03",
@@ -1460,12 +1460,12 @@
      "en": "der Regen = rain — weather, not a hobby."
     },
     "options": [
+     "tanzen",
      "schwimmen",
      "lesen",
-     "der Regen",
-     "tanzen"
+     "der Regen"
     ],
-    "answer": 2
+    "answer": 3
    },
    {
     "id": "de-a1-u11-q04",
@@ -1532,11 +1532,11 @@
      "en": "haben in position 2, gespielt at the very end."
     },
     "options": [
+     "Ich gespielt habe Fußball.",
      "Ich habe gespielt Fußball.",
-     "Ich habe Fußball gespielt.",
-     "Ich gespielt habe Fußball."
+     "Ich habe Fußball gespielt."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u11-q08",
@@ -1552,11 +1552,11 @@
     },
     "tts": "Heute ist es kalt und es schneit.",
     "options": [
+     "warm und Regen",
      "warm und sonnig",
-     "kalt und Schnee",
-     "warm und Regen"
+     "kalt und Schnee"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u11-q09",
@@ -1605,11 +1605,11 @@
      "en": "Wollen wir ins Kino gehen? = Shall we go to the cinema?"
     },
     "options": [
+     "শনিবারে ফুটবল খেলতে / to play football on Saturday",
      "শুক্রবারে সিনেমা দেখতে যেতে / to go to the cinema on Friday",
-     "শুক্রবারে সাঁতার কাটতে / to go swimming on Friday",
-     "শনিবারে ফুটবল খেলতে / to play football on Saturday"
+     "শুক্রবারে সাঁতার কাটতে / to go swimming on Friday"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u11-q12",
@@ -1662,11 +1662,11 @@
      "en": "Ja, gern! = Yes, I'd love to!"
     },
     "options": [
-     "Ja, gern!",
      "Leider kann ich nicht.",
-     "Wie bitte?"
+     "Wie bitte?",
+     "Ja, gern!"
     ],
-    "answer": 0
+    "answer": 2
    }
   ]
  }

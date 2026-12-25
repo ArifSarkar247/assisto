@@ -882,11 +882,11 @@
       "en": "The comparative of gut is irregular: besser (not guter)."
      },
      "options": [
-      "guter",
       "besser",
-      "am gutesten"
+      "am gutesten",
+      "guter"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u05-g-x3",
@@ -901,11 +901,11 @@
       "en": "gern – lieber – am liebsten."
      },
      "options": [
+      "lieber",
       "liebsten",
-      "gernsten",
-      "lieber"
+      "gernsten"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u05-g-x4",
@@ -1030,11 +1030,11 @@
       "en": "nicht so schnell wie eine Pizza, aber viel gesünder und auch billiger."
      },
      "options": [
+      "teurer, aber leckerer",
       "schneller und billiger",
-      "gesünder und billiger",
-      "teurer, aber leckerer"
+      "gesünder und billiger"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u05-r-x3",
@@ -1176,11 +1176,11 @@
      },
      "tts": "Ja. Ich nehme die Tomatensuppe und als Hauptgericht das Hähnchen mit Reis. Ist das scharf?",
      "options": [
-      "Fisch mit Kartoffeln",
       "Hähnchen mit Reis",
-      "Gemüsesuppe"
+      "Gemüsesuppe",
+      "Fisch mit Kartoffeln"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u05-h-x2",
@@ -1437,11 +1437,11 @@
      "en": "die Speisekarte = the menu."
     },
     "options": [
+     "das Trinkgeld",
      "die Rechnung",
-     "die Speisekarte",
-     "das Trinkgeld"
+     "die Speisekarte"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u05-q02",
@@ -1456,11 +1456,11 @@
      "en": "die Nachspeise = dessert; die Vorspeise = starter."
     },
     "options": [
-     "die Vorspeise",
      "das Hauptgericht",
-     "die Nachspeise"
+     "die Nachspeise",
+     "die Vorspeise"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u05-q03",
@@ -1475,11 +1475,11 @@
      "en": "Trinkgeld = tip, usually about ten per cent."
     },
     "options": [
-     "বকশিশ / tip",
      "পানীয় / drink",
-     "বিল / bill"
+     "বিল / bill",
+     "বকশিশ / tip"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u05-q04",
@@ -1509,11 +1509,11 @@
      "en": "Equal: so … wie."
     },
     "options": [
-     "Der Tee ist so heiß als der Kaffee.",
      "Der Tee ist so heiß wie der Kaffee.",
-     "Der Tee ist heißer wie der Kaffee."
+     "Der Tee ist heißer wie der Kaffee.",
+     "Der Tee ist so heiß als der Kaffee."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u05-q06",
@@ -1543,11 +1543,11 @@
      "en": "Short words change a → ä: alt → älter."
     },
     "options": [
-     "alter",
      "älter",
-     "am älter"
+     "am älter",
+     "alter"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u05-q08",
@@ -1582,11 +1582,11 @@
     },
     "tts": "Guten Tag, ich möchte für Samstag um sieben Uhr einen Tisch für vier Personen reservieren.",
     "options": [
+     "sieben Personen",
      "zwei Personen",
-     "vier Personen",
-     "sieben Personen"
+     "vier Personen"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u05-q10",

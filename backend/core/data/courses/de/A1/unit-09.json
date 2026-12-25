@@ -872,11 +872,11 @@
       "en": "Modal (kann) second, main verb (sprechen) at the end."
      },
      "options": [
-      "Ich kann sprechen gut Deutsch.",
       "Ich kann gut Deutsch sprechen.",
-      "Ich sprechen kann gut Deutsch."
+      "Ich sprechen kann gut Deutsch.",
+      "Ich kann sprechen gut Deutsch."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u09-g-x3",
@@ -891,11 +891,11 @@
       "en": "-in for a woman, and no article before a job."
      },
      "options": [
-      "Krankenpfleger",
       "die Krankenpflegerin",
-      "Krankenpflegerin"
+      "Krankenpflegerin",
+      "Krankenpfleger"
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "de-a1-u09-g-x4",
@@ -1031,11 +1031,11 @@
       "en": "acht Stunden am Tag = eight hours a day."
      },
      "options": [
+      "elf Stunden",
       "sechs Stunden",
-      "acht Stunden",
-      "elf Stunden"
+      "acht Stunden"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u09-r-x3",
@@ -1205,11 +1205,11 @@
      },
      "tts": "Im Moment bin ich arbeitslos. Ich suche eine Stelle.",
      "options": [
+      "Nein, er sucht eine Stelle.",
       "Ja, im Krankenhaus.",
-      "Ja, im Restaurant.",
-      "Nein, er sucht eine Stelle."
+      "Ja, im Restaurant."
      ],
-     "answer": 2
+     "answer": 0
     },
     {
      "id": "de-a1-u09-h-x3",
@@ -1225,11 +1225,11 @@
      },
      "tts": "Am Samstag kann ich arbeiten, aber am Sonntag nicht.",
      "options": [
-      "am Samstag",
       "am Sonntag",
-      "am Samstag und am Sonntag"
+      "am Samstag und am Sonntag",
+      "am Samstag"
      ],
-     "answer": 0
+     "answer": 2
     }
    ]
   },
@@ -1429,11 +1429,11 @@
      "en": "Koch + in = female cook."
     },
     "options": [
-     "ডাক্তার (মহিলা) / female doctor",
      "রাঁধুনি (মহিলা) / female cook",
-     "বিক্রয়কর্মী (মহিলা) / female shop assistant"
+     "বিক্রয়কর্মী (মহিলা) / female shop assistant",
+     "ডাক্তার (মহিলা) / female doctor"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u09-q02",
@@ -1467,11 +1467,11 @@
      "en": "eine Stelle suchen = to look for a job."
     },
     "options": [
-     "চাকরির পদ / job, position",
      "অফিস / office",
-     "বেতন / salary"
+     "বেতন / salary",
+     "চাকরির পদ / job, position"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u09-q04",
@@ -1501,11 +1501,11 @@
      "en": "will second, werden at the end."
     },
     "options": [
+     "Ich will Ärztin werden.",
      "Ich will werden Ärztin.",
-     "Ich werden will Ärztin.",
-     "Ich will Ärztin werden."
+     "Ich werden will Ärztin."
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a1-u09-q06",
@@ -1538,11 +1538,11 @@
      "en": "With Sie, sein → sind."
     },
     "options": [
-     "ist",
      "bist",
-     "sind"
+     "sind",
+     "ist"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u09-q08",
@@ -1631,11 +1631,11 @@
      "en": "Work is Tuesday to Saturday, so Sunday and Monday are free."
     },
     "options": [
-     "am Dienstag",
      "am Sonntag und am Montag",
-     "am Samstag"
+     "am Samstag",
+     "am Dienstag"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u09-q13",

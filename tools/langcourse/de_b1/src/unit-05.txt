@@ -1,0 +1,255 @@
+#U 5
+T বাসা, ভাড়ার চুক্তি আর প্রতিবেশী | Home, tenancy and neighbours
+C ভাড়ার চুক্তি আর বাড়ির নিয়ম বুঝতে পারবেন; বাসায় কিছু নষ্ট হলে বাড়িওয়ালা বা হাউসমাইস্টারকে জানাতে পারবেন; প্রতিবেশীর সাথে সমস্যা ভদ্রভাবে মেটাতে পারবেন; Passiv (wird repariert, muss bezahlt werden) দিয়ে কী করা হয় তা বলতে পারবেন। | Understand a tenancy agreement and house rules; report something broken to the landlord or caretaker; solve problems with neighbours politely; say what is done using the passive (wird repariert, muss bezahlt werden).
+
+#L vocab
+T শব্দ: চুক্তি আর খরচ | Words: contract and costs
+I জার্মানিতে বাসা ভাড়ার চুক্তি লম্বা আর আইনি ভাষায় লেখা। সেখানে প্রায়ই Passiv থাকে: 'Die Miete wird am Monatsanfang bezahlt.' এই ইউনিটে চুক্তির দরকারি শব্দ আর Passiv একসাথে শিখবেন। | In Germany tenancy agreements are long and written in legal language. They often use the passive: 'Die Miete wird am Monatsanfang bezahlt.' In this unit you learn the key contract words together with the passive.
+n der Mietvertrag | ডের মীটফেয়ারট্রাগ | ভাড়ার চুক্তি | tenancy agreement, lease | m | die Mietverträge
+= Der Mietvertrag wurde für zwei Jahre abgeschlossen. | ভাড়ার চুক্তিটা দুই বছরের জন্য করা হয়েছিল। | The tenancy agreement was signed for two years.
+n die Kaltmiete | ডি কাল্টমীটে | মূল ভাড়া (বিদ্যুৎ-পানি-হিটিং ছাড়া) | basic rent (without utilities) | f | die Kaltmieten
+= Die Kaltmiete beträgt 600 Euro im Monat. | মূল ভাড়া মাসে ৬০০ ইউরো। | The basic rent is 600 euros a month.
+n die Warmmiete | ডি ভার্মমীটে | মোট ভাড়া (হিটিং ও অন্যান্য খরচসহ) | total rent (including heating and utilities) | f | die Warmmieten
+= Mit Heizung und Wasser beträgt die Warmmiete 780 Euro. | হিটিং আর পানিসহ মোট ভাড়া ৭৮০ ইউরো। | With heating and water the total rent is 780 euros.
+n der Strom | ডের শট্রোম | বিদ্যুৎ | electricity | m | -
+= Der Strom ist nicht in der Miete enthalten. | বিদ্যুৎ ভাড়ার মধ্যে ধরা নেই। | Electricity is not included in the rent.
+n die Heizung | ডি হাইৎসুং | হিটার, ঘর গরমের ব্যবস্থা | heating | f | die Heizungen
+= Im Winter läuft die Heizung fast den ganzen Tag. | শীতে হিটার প্রায় সারাদিন চলে। | In winter the heating runs almost all day.
+n die Abrechnung | ডি আপরেশনুং | হিসাবের বিবরণী (বছরের খরচের) | statement, bill (annual) | f | die Abrechnungen
+= Mit der Abrechnung müssen wir noch 120 Euro bezahlen. | হিসাবের বিবরণী অনুযায়ী আমাদের আরও ১২০ ইউরো দিতে হবে। | According to the statement we still have to pay 120 euros.
+n der Schaden | ডের শাডেন | ক্ষতি, নষ্ট হওয়া | damage | m | die Schäden
+= Der Schaden in der Küche muss sofort gemeldet werden. | রান্নাঘরের ক্ষতির কথা সাথে সাথে জানাতে হবে। | The damage in the kitchen must be reported immediately.
+n die Reparatur | ডি রেপারাটুর | মেরামত | repair | f | die Reparaturen
+= Die Reparatur wird vom Vermieter bezahlt. | মেরামতের খরচ বাড়িওয়ালা দেন। | The repair is paid for by the landlord.
+n der Handwerker | ডের হান্টভের্কার | মিস্ত্রি, কারিগর | tradesman, workman | m | die Handwerker
+= Morgen kommt ein Handwerker und repariert das Fenster. | কাল একজন মিস্ত্রি এসে জানালাটা মেরামত করবেন। | Tomorrow a workman is coming to repair the window.
+n die Wohnungsübergabe | ডি ভোনুংসঊবারগাবে | বাসা বুঝিয়ে দেওয়া/বুঝে নেওয়া | handover of a flat | f | die Wohnungsübergaben
+= Bei der Wohnungsübergabe wird ein Protokoll geschrieben. | বাসা বুঝিয়ে দেওয়ার সময় একটা লিখিত বিবরণী তৈরি করা হয়। | A report is written at the handover of the flat.
+v kündigen | ক্যুন্ডিগেন | (চুক্তি) বাতিল করা, ছেড়ে দেওয়ার নোটিশ দেওয়া | to give notice, to cancel | kündige, kündigst, kündigt, kündigen, kündigt, kündigen | gekündigt
+= Wir müssen die Wohnung drei Monate vorher kündigen. | তিন মাস আগে বাসা ছাড়ার নোটিশ দিতে হবে। | We have to give three months' notice on the flat.
+a enthalten | এন্টহাল্টেন | অন্তর্ভুক্ত, ধরা আছে | included
+= Ist das Internet in der Miete enthalten? | ইন্টারনেট কি ভাড়ার মধ্যে ধরা আছে? | Is the internet included in the rent?
+
+#L vocab
+T শব্দ: সমস্যা আর মেরামত | Words: problems and repairs
+n das Rohr | ডাস রোর | পাইপ | pipe | n | die Rohre
+= Das Rohr in der Küche ist undicht. | রান্নাঘরের পাইপটা ফুটো। | The pipe in the kitchen is leaking.
+n der Schimmel | ডের শিমেল | ছত্রাক, স্যাঁতসেঁতে দাগ | mould | m | -
+= Im Bad ist Schimmel an der Wand. | বাথরুমের দেয়ালে ছত্রাক জমেছে। | There is mould on the wall in the bathroom.
+n die Steckdose | ডি শটেকডোজে | বৈদ্যুতিক সকেট | socket | f | die Steckdosen
+= Die Steckdose im Flur funktioniert nicht mehr. | করিডোরের সকেটটা আর কাজ করছে না। | The socket in the hallway doesn't work any more.
+n der Lärm | ডের লেয়ার্ম | শব্দ, কোলাহল | noise | m | -
+= Der Lärm von der Baustelle beginnt schon um sieben Uhr. | নির্মাণস্থলের শব্দ সকাল সাতটা থেকেই শুরু হয়। | The noise from the building site starts at seven o'clock.
+n die Wäsche | ডি ভেশে | কাপড় (ধোয়ার) | laundry | f | -
+= Die Wäsche darf nicht im Treppenhaus hängen. | সিঁড়িঘরে কাপড় ঝোলানো যাবে না। | Laundry may not hang in the stairwell.
+n der Hof | ডের হোফ | উঠান | courtyard | m | die Höfe
+= Die Fahrräder werden im Hof abgestellt. | সাইকেলগুলো উঠানে রাখা হয়। | The bicycles are parked in the courtyard.
+v reparieren | রেপারীরেন | মেরামত করা | to repair | repariere, reparierst, repariert, reparieren, repariert, reparieren | repariert
+= Wann wird die Heizung repariert? | হিটার কবে মেরামত করা হবে? | When will the heating be repaired?
+v melden | মেল্ডেন | জানানো, রিপোর্ট করা | to report | melde, meldest, meldet, melden, meldet, melden | gemeldet
+= Ich habe den Schaden sofort beim Hausmeister gemeldet. | আমি ক্ষতির কথা সাথে সাথে হাউসমাইস্টারকে জানিয়েছি। | I reported the damage to the caretaker immediately.
+v lüften | ল্যুফটেন | জানালা খুলে বাতাস ঢোকানো | to air, to ventilate | lüfte, lüftest, lüftet, lüften, lüftet, lüften | gelüftet
+= Gegen Schimmel sollte man dreimal am Tag lüften. | ছত্রাক ঠেকাতে দিনে তিনবার জানালা খুলে বাতাস ঢোকানো উচিত। | To prevent mould you should air the rooms three times a day.
+v stören | শ্ট্যোরেন | বিরক্ত করা | to disturb | störe, störst, stört, stören, stört, stören | gestört
+= Entschuldigung, störe ich? | দুঃখিত, বিরক্ত করছি না তো? | Sorry, am I disturbing you?
+v sich ärgern | জিশ এয়ার্গার্ন | রাগ করা, বিরক্ত হওয়া | to be annoyed | ärgere mich, ärgerst dich, ärgert sich, ärgern uns, ärgert euch, ärgern sich | geärgert
+= Ich ärgere mich über den Lärm in der Nacht. | রাতের শব্দে আমি বিরক্ত। | I am annoyed about the noise at night.
+a undicht | উনডিশট | ফুটো, পানি চুইয়ে পড়ে এমন | leaking
+= Das Fenster ist undicht, deshalb ist es im Zimmer kalt. | জানালাটা ফাঁকা, তাই রুমে ঠান্ডা লাগে। | The window lets in air, so it is cold in the room.
+
+#L vocab
+T শব্দ: বাসার আরও শব্দ | Words: more home words
+n die Baustelle | ডি বাউশটেলে | নির্মাণস্থল | building site | f | die Baustellen
+= Vor unserem Haus ist seit Monaten eine Baustelle. | আমাদের বাড়ির সামনে কয়েক মাস ধরে নির্মাণকাজ চলছে। | There has been a building site in front of our house for months.
+n das Haustier | ডাস হাউসটীর | পোষা প্রাণী | pet | n | die Haustiere
+= In unserer Wohnung sind Haustiere erlaubt. | আমাদের বাসায় পোষা প্রাণী রাখা যায়। | Pets are allowed in our flat.
+v betragen | বেট্রাগেন | (পরিমাণ) হওয়া | to amount to | betrage, beträgst, beträgt, betragen, betragt, betragen | betragen
+= Die Miete beträgt 700 Euro im Monat. | ভাড়া মাসে ৭০০ ইউরো। | The rent is 700 euros a month.
+v renovieren | রেনোভীরেন | মেরামত করে নতুন করা | to renovate | renoviere, renovierst, renoviert, renovieren, renoviert, renovieren | renoviert
+= Wir renovieren im Sommer die Küche. | গ্রীষ্মে আমরা রান্নাঘরটা নতুন করে সাজাব। | We are renovating the kitchen in the summer.
+v tropfen | ট্রোপ্ফেন | টপটপ করে পড়া | to drip | tropfe, tropfst, tropft, tropfen, tropft, tropfen | getropft
+= Das Rohr tropft schon wieder. | পাইপটা আবার টপটপ করছে। | The pipe is dripping again.
+v ändern | এন্ডার্ন | বদলানো | to change | ändere, änderst, ändert, ändern, ändert, ändern | geändert
+= Der Vermieter will die Hausordnung ändern. | বাড়িওয়ালা বাড়ির নিয়ম বদলাতে চান। | The landlord wants to change the house rules.
+v benutzen | বেনুৎসেন | ব্যবহার করা | to use | benutze, benutzt, benutzt, benutzen, benutzt, benutzen | benutzt
+= Darf ich kurz Ihr Telefon benutzen? | আমি কি একটু আপনার ফোনটা ব্যবহার করতে পারি? | May I use your phone for a moment?
+v bauen | বাউয়েন | তৈরি করা, বানানো | to build | baue, baust, baut, bauen, baut, bauen | gebaut
+= Die Stadt baut neue Wohnungen für Familien. | শহর কর্তৃপক্ষ পরিবারদের জন্য নতুন বাসা বানাচ্ছে। | The city is building new flats for families.
+a neu | নয় | নতুন | new
+= Wir haben eine neue Wohnung im Zentrum. | শহরের কেন্দ্রে আমাদের একটা নতুন বাসা আছে। | We have a new flat in the centre.
+p in Ordnung | ইন অর্ডনুং | ঠিকঠাক, ঠিক আছে | all right, in order
+= Bei der Wohnungsübergabe war alles in Ordnung. | বাসা বুঝিয়ে দেওয়ার সময় সব ঠিকঠাক ছিল। | At the handover of the flat everything was in order.
+
+#L phrases
+T বাক্যাংশ: বাড়িওয়ালা আর প্রতিবেশীর সাথে | Phrases: with the landlord and neighbours
+p Ich möchte einen Schaden melden. | ইশ ম্যোশটে আইনেন শাডেন মেল্ডেন | আমি একটা ক্ষতির কথা জানাতে চাই। | I would like to report some damage.
+= Guten Tag, ich möchte einen Schaden in meiner Wohnung melden. | শুভ দিন, আমি আমার বাসার একটা ক্ষতির কথা জানাতে চাই। | Hello, I would like to report some damage in my flat.
+p Wann kann jemand vorbeikommen? | ভান কান ইয়েমান্ট ফোরবাইকমেন | কখন কেউ আসতে পারবেন? | When can someone come by?
+= Die Heizung ist kaputt. Wann kann jemand vorbeikommen? | হিটারটা নষ্ট। কখন কেউ আসতে পারবেন? | The heating is broken. When can someone come by?
+p Das muss dringend repariert werden. | ডাস মুস ড্রিঙেন্ট রেপারীর্ট ভের্ডেন | এটা জরুরিভাবে মেরামত করতে হবে। | This has to be repaired urgently.
+= Das Rohr ist undicht, das muss dringend repariert werden. | পাইপটা ফুটো, এটা জরুরিভাবে মেরামত করতে হবে। | The pipe is leaking; it has to be repaired urgently.
+p Könnten Sie die Musik bitte leiser machen? | ক্যোন্টেন জি ডী মুজীক বিটে লাইজার মাখেন | দয়া করে গানটা একটু আস্তে করবেন? | Could you please turn the music down?
+= Es ist schon elf Uhr. Könnten Sie die Musik bitte leiser machen? | রাত এগারোটা বাজে। দয়া করে গানটা একটু আস্তে করবেন? | It's already eleven o'clock. Could you please turn the music down?
+p Ich wollte mich vorstellen. | ইশ ভোল্টে মিশ ফোরশটেলেন | আমি নিজের পরিচয় দিতে চেয়েছিলাম। | I wanted to introduce myself.
+= Hallo, ich bin neu im Haus und wollte mich vorstellen. | হ্যালো, আমি এই বাড়িতে নতুন, নিজের পরিচয় দিতে চেয়েছিলাম। | Hello, I'm new in the building and wanted to introduce myself.
+p Das ist mir sehr unangenehm. | ডাস ইস্ট মীর জের উনআনগেনেম | এটা আমার জন্য খুব লজ্জার/অস্বস্তির। | I'm very embarrassed about this.
+= Entschuldigung für den Lärm gestern, das ist mir sehr unangenehm. | গতকালের শব্দের জন্য দুঃখিত, এটা আমার জন্য খুব লজ্জার। | Sorry about the noise yesterday; I'm very embarrassed about it.
+p Wir feiern am Samstag eine Party. | ভীর ফাইয়ার্ন আম জামস্টাগ আইনে পার্টি | শনিবার আমরা একটা পার্টি করছি। | We are having a party on Saturday.
+= Wir feiern am Samstag eine Party und bitten um Verständnis. | শনিবার আমরা একটা পার্টি করছি, আশা করি আপনারা বুঝবেন। | We are having a party on Saturday and ask for your understanding.
+p Darf ich das Paket für Sie annehmen? | ডার্ফ ইশ ডাস পাকেট ফ্যুর জি আননেমেন | আমি কি আপনার পার্সেলটা রেখে দিতে পারি? | May I take the parcel for you?
+= Sie waren nicht da. Darf ich das Paket für Sie annehmen? | আপনি বাসায় ছিলেন না। আমি কি আপনার পার্সেলটা রেখে দিতে পারি? | You weren't in. May I take the parcel for you?
+p Wer ist für die Reinigung zuständig? | ভের ইস্ট ফ্যুর ডী রাইনিগুং ৎসুশটেন্ডিগ | পরিষ্কারের দায়িত্বে কে? | Who is responsible for the cleaning?
+= Das Treppenhaus ist schmutzig. Wer ist für die Reinigung zuständig? | সিঁড়িঘরটা নোংরা। পরিষ্কারের দায়িত্বে কে? | The stairwell is dirty. Who is responsible for the cleaning?
+p Das steht im Mietvertrag. | ডাস শটেট ইম মীটফেয়ারট্রাগ | এটা ভাড়ার চুক্তিতে লেখা আছে। | That is in the tenancy agreement.
+= Haustiere sind nicht erlaubt, das steht im Mietvertrag. | পোষা প্রাণী রাখা নিষেধ, এটা ভাড়ার চুক্তিতে লেখা আছে। | Pets are not allowed; that is in the tenancy agreement.
+
+#L sentences
+T বাক্য: কী করা হয় — Passiv | Sentences: what is done — the passive
+s Der Müll wird jeden Dienstag abgeholt. | ডের ম্যুল ভির্ট ইয়েডেন ডীনস্টাগ আপগেহোল্ট | প্রতি মঙ্গলবার ময়লা নিয়ে যাওয়া হয়। | The rubbish is collected every Tuesday.
+= Der Müll wird jeden Dienstag früh abgeholt. | প্রতি মঙ্গলবার সকালে ময়লা নিয়ে যাওয়া হয়। | The rubbish is collected early every Tuesday.
+s Die Miete wird am Anfang des Monats bezahlt. | ডী মীটে ভির্ট আম আনফাং ডেস মোনাটস বেৎসাল্ট | ভাড়া মাসের শুরুতে দেওয়া হয়। | The rent is paid at the beginning of the month.
+= Die Miete wird am Anfang des Monats per Dauerauftrag bezahlt. | ভাড়া মাসের শুরুতে স্থায়ী নির্দেশে দেওয়া হয়। | The rent is paid by standing order at the beginning of the month.
+s Das Treppenhaus wird einmal pro Woche geputzt. | ডাস ট্রেপেনহাউস ভির্ট আইনমাল প্রো ভোখে গেপুৎস্ট | সিঁড়িঘর সপ্তাহে একবার পরিষ্কার করা হয়। | The stairwell is cleaned once a week.
+= Das Treppenhaus wird einmal pro Woche von einer Firma geputzt. | একটা কোম্পানি সপ্তাহে একবার সিঁড়িঘর পরিষ্কার করে। | The stairwell is cleaned once a week by a company.
+s Hier darf nicht geraucht werden. | হীর ডার্ফ নিশট গেরাউখট ভের্ডেন | এখানে ধূমপান করা যাবে না। | Smoking is not allowed here.
+= Im Haus und auf dem Balkon darf nicht geraucht werden. | বাড়ির ভেতরে আর বারান্দায় ধূমপান করা যাবে না। | Smoking is not allowed in the building or on the balcony.
+s Die Heizung muss vor dem Winter geprüft werden. | ডী হাইৎসুং মুস ফোর ডেম ভিন্টার গেপ্র্যুফ্ট ভের্ডেন | শীতের আগে হিটার পরীক্ষা করতে হবে। | The heating must be checked before the winter.
+= Die Heizung muss jedes Jahr vor dem Winter geprüft werden. | প্রতি বছর শীতের আগে হিটার পরীক্ষা করতে হবে। | The heating must be checked every year before the winter.
+s Zwischen 22 und 6 Uhr ist Nachtruhe. | ৎসভিশেন ২২ উন্ট ৬ উর ইস্ট নাখটরুয়ে | রাত ২২টা থেকে সকাল ৬টা পর্যন্ত রাতের নীরবতা। | Night-time quiet hours are from 22 to 6 o'clock.
+= Bitte denken Sie daran: Zwischen 22 und 6 Uhr ist Nachtruhe. | দয়া করে মনে রাখবেন: রাত ২২টা থেকে সকাল ৬টা পর্যন্ত রাতের নীরবতা। | Please remember: night-time quiet hours are from 22 to 6 o'clock.
+s Unsere Nachbarn haben sich über die Musik beschwert. | উনজেরে নাখবার্ন হাবেন জিশ ঊবার ডী মুজীক বেশভের্ট | আমাদের প্রতিবেশীরা গান নিয়ে অভিযোগ করেছেন। | Our neighbours complained about the music.
+= Unsere Nachbarn haben sich gestern über die laute Musik beschwert. | আমাদের প্রতিবেশীরা গতকাল জোরে গান নিয়ে অভিযোগ করেছেন। | Our neighbours complained yesterday about the loud music.
+s Die Kaution bekommen Sie nach dem Auszug zurück. | ডী কাউৎসিওন বেকমেন জি নাখ ডেম আউসৎসুগ ৎসুর্যুক | বাসা ছাড়ার পরে আপনি জামানত ফেরত পাবেন। | You get the deposit back after moving out.
+= Die Kaution bekommen Sie nach dem Auszug zurück, wenn alles in Ordnung ist. | সব ঠিক থাকলে বাসা ছাড়ার পরে আপনি জামানত ফেরত পাবেন। | You get the deposit back after moving out if everything is in order.
+
+#L grammar
+T ব্যাকরণ: Passiv Präsens — wird + Partizip | Grammar: present passive — wird + participle
+EB ১) Aktiv-এ কর্তা কাজ করে: Der Hausmeister repariert die Heizung। Passiv-এ কাজটাই মূল — কে করছে, তা জরুরি নয়: Die Heizung wird repariert। (হিটার মেরামত করা হচ্ছে।)
+EB ২) গঠন: werden (২ নম্বর স্থানে) + Partizip II (শেষে)। ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden: Die Fenster werden geputzt।
+EB ৩) কে করছে বলতে চাইলে von + Dativ: Die Heizung wird vom Hausmeister repariert। জিনিস বা কারণ হলে durch: Das Haus wird durch den Sturm beschädigt।
+EB ৪) মোডাল ক্রিয়ার সাথে: মোডাল (২ নম্বর স্থানে) + Partizip + werden (শেষে): Das Rohr muss repariert werden। Hier darf nicht geraucht werden। নিয়ম আর নির্দেশনায় এটা খুব বেশি দেখা যায়।
+EB ৫) ভাড়ার চুক্তি, বাড়ির নিয়ম আর অফিসের চিঠিতে Passiv-ই বেশি থাকে, কারণ সেখানে কাজটা জরুরি, মানুষ নয়।
+EE 1) In the active the subject does the action: Der Hausmeister repariert die Heizung. In the passive the action is the focus — who does it does not matter: Die Heizung wird repariert. (The heating is being repaired.)
+EE 2) Form: werden (position 2) + past participle (at the end). ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden: Die Fenster werden geputzt.
+EE 3) To say who does it, use von + dative: Die Heizung wird vom Hausmeister repariert. For a thing or cause, use durch: Das Haus wird durch den Sturm beschädigt.
+EE 4) With modal verbs: modal (position 2) + participle + werden (at the end): Das Rohr muss repariert werden. Hier darf nicht geraucht werden. This is very common in rules and instructions.
+EE 5) Tenancy agreements, house rules and official letters use the passive a lot, because the action matters there, not the person.
+TB Aktiv ; Passiv
+TB Der Hausmeister repariert die Heizung. ; Die Heizung wird repariert.
+TB Man putzt die Fenster. ; Die Fenster werden geputzt.
+TB Man muss das Rohr reparieren. ; Das Rohr muss repariert werden.
+p wird + Partizip | ভির্ট + পার্টিৎসিপ | কাজের বাক্য: wird, আর Partizip বাক্যের একদম শেষে | passive: wird … + participle at the end
+= Die Wohnung wird jedes Jahr renoviert. | বাসাটা প্রতি বছর নতুন করে সাজানো হয়। | The flat is renovated every year.
+p werden + Partizip (Plural) | ভের্ডেন + পার্টিৎসিপ (প্লুরাল) | বহুবচনে werden ব্যবহার হয় | plural: werden
+= Die Mülltonnen werden am Montag abgeholt. | ময়লার ড্রামগুলো সোমবার নিয়ে যাওয়া হয়। | The bins are collected on Monday.
+p von + Dativ (wer?) | ফোন + ডাটিফ (ভের) | কে কাজটা করছে, তা বলতে von আর Dativ | who does it: von + dative
+= Das Fenster wird von einem Handwerker repariert. | জানালাটা একজন মিস্ত্রি মেরামত করছেন। | The window is being repaired by a workman.
+p muss … werden | মুস … ভের্ডেন | মোডাল ক্রিয়ার সাথে কাজের বাক্য: শেষে Partizip আর werden | modal + participle + werden
+= Die Kaution muss vor dem Umzug bezahlt werden. | বাসায় ওঠার আগে জামানত দিতে হবে। | The deposit must be paid before the move.
+p darf nicht … werden | ডার্ফ নিশট … ভের্ডেন | নিষেধ বোঝাতে darf nicht, আর শেষে Partizip ও werden | not allowed: darf nicht + participle + werden
+= Im Hof darf nicht gegrillt werden. | উঠানে বারবিকিউ করা যাবে না। | Barbecuing is not allowed in the courtyard.
+p man putzt – es wird geputzt | মান পুৎস্ট - এস ভির্ট গেপুৎস্ট | কর্তার বাক্য (man) থেকে কাজের বাক্য (wird + Partizip) | from active (man) to passive (wird + participle)
+= Die Tür wird jeden Abend um zehn Uhr abgeschlossen. | প্রতি সন্ধ্যায় দশটায় দরজা তালা দেওয়া হয়। | The door is locked at ten o'clock every evening.
+X gap grammar | werden-এর সঠিক রূপ লিখুন। | Write the correct form of werden. | die Heizung (একবচন) → wird। | die Heizung (singular) → wird. | Die Heizung ___ morgen repariert. | wird
+X gap grammar | werden-এর সঠিক রূপ লিখুন। | Write the correct form of werden. | die Fenster (বহুবচন) → werden। | die Fenster (plural) → werden. | Die Fenster ___ einmal im Monat geputzt. | werden
+X mcq grammar | সঠিক বাক্যটি বেছে নিন। | Choose the correct sentence. | মোডাল + Partizip + werden শেষে। | modal + participle + werden at the end. |  | Die Miete muss pünktlich bezahlt werden. ;; Die Miete muss werden pünktlich bezahlt. ;; Die Miete wird pünktlich bezahlen müssen. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | wird (২ নম্বর স্থানে) + abgeholt (শেষে)। | wird (position 2) + abgeholt (at the end). | Der Müll wird am Montag abgeholt.
+
+#L reading
+T পড়া: বাড়ির নিয়ম | Reading: house rules
+RT Hausordnung – Haus Lindenstraße 12
+RT 1. Ruhezeiten: Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit. In dieser Zeit darf keine laute Musik gespielt werden. Auch Waschmaschinen sollten nachts nicht benutzt werden.
+RT 2. Treppenhaus: Das Treppenhaus wird jeden Freitag von einer Firma geputzt. Fahrräder, Schuhe und Kinderwagen dürfen dort nicht abgestellt werden, weil der Weg im Notfall frei sein muss.
+RT 3. Müll: Der Müll wird getrennt. Papier, Plastik und Biomüll kommen in die richtigen Tonnen im Hof. Große Möbel werden nur nach Anmeldung bei der Stadt abgeholt.
+RT 4. Schäden: Schäden in der Wohnung oder im Haus müssen sofort beim Hausmeister, Herrn Krüger, gemeldet werden. Bei Wasserschäden am Wochenende rufen Sie bitte die Notrufnummer im Eingang an.
+RT 5. Grillen: Auf den Balkonen darf nicht mit Holzkohle gegrillt werden. Ein Elektrogrill ist erlaubt.
+RT Vielen Dank für Ihre Rücksicht – so wohnen alle gut zusammen!
+RB বাড়ির নিয়ম – লিন্ডেনস্ট্রাসে ১২ নম্বর বাড়ি
+RB ১. নীরবতার সময়: রাত ২২টা থেকে সকাল ৬টা আর রবিবার নীরবতার সময়। এই সময়ে জোরে গান বাজানো যাবে না। রাতে ওয়াশিং মেশিনও না চালানো উচিত।
+RB ২. সিঁড়িঘর: প্রতি শুক্রবার একটা কোম্পানি সিঁড়িঘর পরিষ্কার করে। সেখানে সাইকেল, জুতা আর বাচ্চার গাড়ি রাখা যাবে না, কারণ জরুরি অবস্থায় পথ খালি থাকতে হবে।
+RB ৩. ময়লা: ময়লা আলাদা করা হয়। কাগজ, প্লাস্টিক আর জৈব ময়লা উঠানের সঠিক ড্রামে যায়। বড় আসবাব শুধু শহর কর্তৃপক্ষের কাছে নাম লেখানোর পরে নিয়ে যাওয়া হয়।
+RB ৪. ক্ষতি: বাসায় বা বাড়িতে কোনো ক্ষতি হলে সাথে সাথে হাউসমাইস্টার হের ক্রুগারকে জানাতে হবে। সপ্তাহান্তে পানির ক্ষতি হলে দয়া করে প্রবেশপথে লেখা জরুরি নম্বরে ফোন করুন।
+RB ৫. বারবিকিউ: বারান্দায় কাঠকয়লা দিয়ে বারবিকিউ করা যাবে না। বৈদ্যুতিক গ্রিল চলবে।
+RB অন্যের কথা ভাবার জন্য অনেক ধন্যবাদ – এভাবে সবাই মিলে ভালো থাকি!
+RE House rules – Lindenstraße 12
+RE 1. Quiet hours: from 22:00 to 6:00 and on Sundays are quiet hours. During this time no loud music may be played. Washing machines should not be used at night either.
+RE 2. Stairwell: the stairwell is cleaned every Friday by a company. Bicycles, shoes and prams may not be left there, because the way must be clear in an emergency.
+RE 3. Rubbish: rubbish is separated. Paper, plastic and organic waste go into the right bins in the courtyard. Large furniture is only collected after registering with the city.
+RE 4. Damage: damage in the flat or the building must be reported immediately to the caretaker, Mr Krüger. For water damage at the weekend please call the emergency number in the entrance.
+RE 5. Barbecues: no charcoal barbecues on the balconies. An electric grill is allowed.
+RE Thank you for your consideration – this way everyone lives well together!
+n die Rücksicht | ডি র্যুকজিশট | অন্যের কথা ভাবা, বিবেচনা | consideration | f | -
+= Bitte nehmen Sie Rücksicht auf die Nachbarn. | দয়া করে প্রতিবেশীদের কথা ভাবুন। | Please be considerate towards the neighbours.
+n die Notrufnummer | ডি নোটরুফনুমার | জরুরি ফোন নম্বর | emergency number | f | die Notrufnummern
+= Die Notrufnummer hängt im Eingang. | জরুরি ফোন নম্বরটা প্রবেশপথে টাঙানো আছে। | The emergency number is on the wall in the entrance.
+v abstellen | আপশটেলেন | (কোথাও) রেখে দেওয়া, পার্ক করা | to put down, to park | stelle ab, stellst ab, stellt ab, stellen ab, stellt ab, stellen ab | abgestellt
+= Wo kann ich mein Fahrrad abstellen? | আমার সাইকেলটা কোথায় রাখতে পারি? | Where can I leave my bicycle?
+v grillen | গ্রিলেন | বারবিকিউ করা | to barbecue | grille, grillst, grillt, grillen, grillt, grillen | gegrillt
+= Im Sommer grillen wir oft im Park. | গ্রীষ্মে আমরা প্রায়ই পার্কে বারবিকিউ করি। | In summer we often have barbecues in the park.
+X tf reading | শুক্রবার বাসিন্দারা নিজেরাই সিঁড়িঘর পরিষ্কার করেন। | On Fridays the residents clean the stairwell themselves. | wird jeden Freitag von einer Firma geputzt — একটা কোম্পানি করে। | wird jeden Freitag von einer Firma geputzt — a company does it. | false
+X mcq reading | সিঁড়িঘরে সাইকেল রাখা যাবে না কেন? | Why may bicycles not be left in the stairwell? | weil der Weg im Notfall frei sein muss। | weil der Weg im Notfall frei sein muss. |  | Weil sie schmutzig sind. ;; Weil der Weg im Notfall frei sein muss. ;; Weil die Firma dort putzt. | 1
+X mcq reading | বারান্দায় কী চলবে? | What is allowed on the balcony? | Ein Elektrogrill ist erlaubt। | Ein Elektrogrill ist erlaubt. |  | ein Holzkohlegrill ;; ein Elektrogrill ;; laute Musik am Sonntag | 1
+
+#L listening
+T শোনা: হাউসমাইস্টারকে ফোন | Listening: calling the caretaker
+SL A | Krüger, Hausverwaltung, guten Tag. | ক্রুগার, বাড়ি ব্যবস্থাপনা, শুভ দিন। | Krüger, property management, hello.
+SL B | Guten Tag, Herr Krüger, hier ist Ruma Begum aus dem dritten Stock. In meiner Küche tropft Wasser von der Decke. | শুভ দিন, হের ক্রুগার, আমি চারতলার রুমা বেগম। আমার রান্নাঘরে ছাদ থেকে পানি টপটপ করে পড়ছে। | Hello, Mr Krüger, this is Ruma Begum from the third floor. Water is dripping from the ceiling in my kitchen.
+SL A | Oh, das ist dringend. Wahrscheinlich ist ein Rohr in der Wohnung über Ihnen undicht. | ওহ, এটা জরুরি। সম্ভবত আপনার ওপরের বাসায় একটা পাইপ ফুটো। | Oh, that's urgent. Probably a pipe in the flat above you is leaking.
+SL B | Was soll ich jetzt machen? | আমি এখন কী করব? | What should I do now?
+SL A | Stellen Sie bitte einen Eimer unter die Stelle und schalten Sie in der Küche den Strom aus. Ich komme in einer halben Stunde vorbei. | দয়া করে জায়গাটার নিচে একটা বালতি রাখুন আর রান্নাঘরের বিদ্যুৎ বন্ধ করে দিন। আমি আধা ঘণ্টার মধ্যে আসছি। | Please put a bucket under the spot and switch off the electricity in the kitchen. I'll come by in half an hour.
+SL B | Vielen Dank! Muss ich die Reparatur bezahlen? | অনেক ধন্যবাদ! মেরামতের খরচ কি আমাকে দিতে হবে? | Thank you very much! Do I have to pay for the repair?
+SL A | Nein, keine Sorge. Das wird von der Versicherung bezahlt. | না, চিন্তা করবেন না। এটা বিমা থেকে দেওয়া হবে। | No, don't worry. That will be paid by the insurance.
+n die Decke | ডি ডেকে | ছাদ (ঘরের ভেতরের); কম্বল | ceiling; blanket | f | die Decken
+= Von der Decke tropft Wasser. | ছাদ থেকে পানি পড়ছে। | Water is dripping from the ceiling.
+n der Eimer | ডের আইমার | বালতি | bucket | m | die Eimer
+= Stellen Sie einen Eimer unter das Rohr. | পাইপের নিচে একটা বালতি রাখুন। | Put a bucket under the pipe.
+v ausschalten | আউসশাল্টেন | বন্ধ করা (সুইচ) | to switch off | schalte aus, schaltest aus, schaltet aus, schalten aus, schaltet aus, schalten aus | ausgeschaltet
+= Bitte schalten Sie das Licht aus, wenn Sie gehen. | যাওয়ার সময় দয়া করে বাতি বন্ধ করে দিন। | Please switch off the light when you leave.
+X listen_mcq listening | শুনুন: রুমা বেগমের সমস্যা কী? | Listen: what is Ruma Begum's problem? | Wasser tropft von der Decke = ছাদ থেকে পানি পড়ছে। | Wasser tropft von der Decke = water is dripping from the ceiling. | In meiner Küche tropft Wasser von der Decke. | Die Heizung ist kalt. ;; Wasser tropft von der Decke. ;; Der Strom ist weg. | 1
+X listen_mcq listening | শুনুন: হাউসমাইস্টার কী করতে বলছেন? | Listen: what does the caretaker tell her to do? | একটা বালতি রাখুন আর বিদ্যুৎ বন্ধ করুন। | Put a bucket under it and switch off the electricity. | Stellen Sie bitte einen Eimer unter die Stelle und schalten Sie in der Küche den Strom aus. | Die Polizei anrufen. ;; Einen Eimer hinstellen und den Strom ausschalten. ;; Die Wohnung verlassen. | 1
+X listen_mcq listening | শুনুন: মেরামতের খরচ কে দেবে? | Listen: who will pay for the repair? | von der Versicherung = বিমা। | von der Versicherung = the insurance. | Nein, keine Sorge. Das wird von der Versicherung bezahlt. | Frau Begum ;; der Nachbar ;; die Versicherung | 2
+
+#L writing
+T লেখা: বাড়িওয়ালাকে ক্ষতির খবর | Writing: reporting damage to the landlord
+K আপনার বাসার বাথরুমে ছত্রাক জমেছে আর জানালা ঠিকমতো বন্ধ হয় না। বাড়িওয়ালাকে চিঠি লিখুন (৭০–৯০ শব্দ): (১) কী সমস্যা আর কবে থেকে, (২) আপনি নিজে কী করেছেন, (৩) কী করা দরকার (Passiv দিয়ে: muss repariert werden), (৪) কখন মিস্ত্রি আসতে পারেন। | There is mould in your bathroom and the window doesn't close properly. Write to your landlord (70–90 words): (1) what the problem is and since when, (2) what you have done yourself, (3) what needs to be done (with the passive: muss repariert werden), (4) when a workman can come.
+M 70
+CK sehr geehrte; sehr geehrter | সম্মানসূচক সম্বোধন | Formal greeting
+CK schimmel; fenster; undicht; schaden | সমস্যার কথা লিখেছেন | You described the problem
+CK seit | কবে থেকে লিখেছেন | You said since when
+CK gelüftet; lüfte; geputzt; versucht | নিজে কী করেছেন লিখেছেন | You said what you have done
+CK repariert werden; gemacht werden; geprüft werden; erneuert werden | Passiv ব্যবহার করেছেন | You used the passive
+CK vormittag; nachmittag; montag; dienstag; mittwoch; donnerstag; freitag; jederzeit; zu hause | মিস্ত্রি কখন আসতে পারেন লিখেছেন | You said when a workman can come
+MO Sehr geehrter Herr Schneider, seit drei Wochen ist im Badezimmer Schimmel an der Wand. Ich lüfte jeden Tag dreimal und habe die Wand schon geputzt, aber der Schimmel kommt immer wieder. Außerdem schließt das Fenster im Schlafzimmer nicht richtig, deshalb ist es nachts sehr kalt. Ich glaube, das Fenster muss repariert werden, und die Wand muss von einem Fachmann geprüft werden. Ein Handwerker kann gern am Dienstag oder Donnerstag nachmittags kommen, da bin ich zu Hause. Mit freundlichen Grüßen, Habib Rahman | সম্মানিত হের শ্নাইডার, তিন সপ্তাহ ধরে বাথরুমের দেয়ালে ছত্রাক জমেছে। আমি প্রতিদিন তিনবার জানালা খুলে বাতাস ঢোকাই আর দেয়ালটা পরিষ্কারও করেছি, কিন্তু ছত্রাক বারবার ফিরে আসে। তাছাড়া শোবার ঘরের জানালা ঠিকমতো বন্ধ হয় না, তাই রাতে খুব ঠান্ডা লাগে। আমার মনে হয় জানালাটা মেরামত করা দরকার, আর দেয়ালটা একজন বিশেষজ্ঞকে দিয়ে পরীক্ষা করানো দরকার। মঙ্গল বা বৃহস্পতিবার বিকেলে একজন মিস্ত্রি আসতে পারেন, তখন আমি বাসায় থাকি। শুভেচ্ছাসহ, হাবিব রহমান | Dear Mr Schneider, for three weeks there has been mould on the bathroom wall. I air the room three times a day and have already cleaned the wall, but the mould keeps coming back. In addition, the bedroom window doesn't close properly, so it is very cold at night. I think the window needs to be repaired, and the wall needs to be checked by a specialist. A workman is welcome to come on Tuesday or Thursday afternoon; I am at home then. Kind regards, Habib Rahman
+s Seit drei Wochen ist Schimmel im Bad. | জাইট ড্রাই ভোখেন ইস্ট শিমেল ইম বাড | তিন সপ্তাহ ধরে বাথরুমে ছত্রাক। | There has been mould in the bathroom for three weeks.
+= Seit drei Wochen ist Schimmel im Bad, obwohl ich jeden Tag lüfte. | প্রতিদিন বাতাস ঢোকালেও তিন সপ্তাহ ধরে বাথরুমে ছত্রাক। | There has been mould in the bathroom for three weeks, although I air it every day.
+s Ein Handwerker kann gern am Dienstag kommen. | আইন হান্টভের্কার কান গের্ন আম ডীনস্টাগ কমেন | একজন মিস্ত্রি মঙ্গলবার আসতে পারেন। | A workman is welcome to come on Tuesday.
+= Ein Handwerker kann gern am Dienstag nach drei Uhr kommen. | একজন মিস্ত্রি মঙ্গলবার তিনটার পরে আসতে পারেন। | A workman is welcome to come on Tuesday after three o'clock.
+
+#L speaking
+T বলা: প্রতিবেশীর সাথে সমস্যা মেটানো | Speaking: solving a problem with a neighbour
+K আপনার প্রতিবেশী প্রায় প্রতি রাতে দেরিতে জোরে গান বাজান। মাইক চেপে তাঁর সাথে ভদ্রভাবে কথা বলুন: (১) নিজের পরিচয় দিন, (২) সমস্যাটা বলুন, (৩) কেন এটা আপনার জন্য কঠিন (weil …), (৪) একটা সমাধান প্রস্তাব করুন। | Your neighbour plays loud music late almost every night. Hold the mic and talk to them politely: (1) introduce yourself, (2) explain the problem, (3) why it is hard for you (weil …), (4) suggest a solution.
+CK ich wohne; ich bin; nachbar; nachbarin | নিজের পরিচয় দিয়েছেন | You introduced yourself
+CK musik; laut; lärm | সমস্যাটা বলেছেন | You explained the problem
+CK weil; denn | কারণ বলেছেন | You gave a reason
+CK könnten sie; vielleicht; wäre es möglich; leiser | সমাধান/অনুরোধ করেছেন | You suggested a solution or asked politely
+MO Guten Abend, entschuldigen Sie die Störung. Ich bin Ihre Nachbarin aus dem zweiten Stock. Ich wollte Sie freundlich bitten: In den letzten Tagen war die Musik nachts oft sehr laut. Das ist für mich schwierig, weil ich um fünf Uhr aufstehen muss. Könnten Sie die Musik nach zehn Uhr bitte etwas leiser machen? Am Wochenende ist das natürlich nicht so schlimm. | শুভ সন্ধ্যা, বিরক্ত করার জন্য দুঃখিত। আমি তিনতলায় আপনার প্রতিবেশী। আপনাকে বিনীতভাবে একটা অনুরোধ করতে চেয়েছিলাম: গত কয়েক দিন রাতে গান প্রায়ই খুব জোরে ছিল। এটা আমার জন্য কঠিন, কারণ আমাকে ভোর পাঁচটায় উঠতে হয়। দয়া করে দশটার পরে গানটা একটু আস্তে করবেন? সপ্তাহান্তে অবশ্য এটা অত সমস্যা নয়। | Good evening, sorry to disturb you. I am your neighbour from the second floor. I wanted to ask you kindly: over the last few days the music has often been very loud at night. That is difficult for me because I have to get up at five o'clock. Could you please turn the music down a little after ten o'clock? At the weekend it's of course not so bad.
+s Entschuldigen Sie die Störung. | এন্টশুল্ডিগেন জি ডী শ্ট্যোরুং | বিরক্ত করার জন্য দুঃখিত। | Sorry to disturb you.
+= Entschuldigen Sie die Störung, haben Sie kurz Zeit? | বিরক্ত করার জন্য দুঃখিত, একটু সময় হবে? | Sorry to disturb you; do you have a moment?
+s Das ist für mich schwierig, weil ich früh aufstehen muss. | ডাস ইস্ট ফ্যুর মিশ শ্ভীরিশ, ভাইল ইশ ফ্র্যু আউফশটেয়েন মুস | এটা আমার জন্য কঠিন, কারণ আমাকে সকালে উঠতে হয়। | That is difficult for me because I have to get up early.
+= Das ist für mich schwierig, weil ich jeden Tag früh aufstehen muss. | এটা আমার জন্য কঠিন, কারণ আমাকে প্রতিদিন সকালে উঠতে হয়। | That is difficult for me because I have to get up early every day.
+
+#TEST
+X mcq vocab | 'die Warmmiete' মানে কী? | What does 'die Warmmiete' mean? | Warmmiete = হিটিং ও অন্যান্য খরচসহ মোট ভাড়া। | Warmmiete = total rent including heating and utilities. |  | মোট ভাড়া / total rent ;; জামানত / deposit ;; বিদ্যুৎ বিল / electricity bill | 0
+X mcq vocab | 'Das Rohr ist undicht.' মানে কী? | What does 'Das Rohr ist undicht.' mean? | undicht = ফুটো। | undicht = leaking. |  | পাইপটা নতুন। / The pipe is new. ;; পাইপটা ফুটো। / The pipe is leaking. ;; পাইপটা পরিষ্কার। / The pipe is clean. | 1
+X mcq vocab | 'lüften' মানে কী? | What does 'lüften' mean? | lüften = জানালা খুলে বাতাস ঢোকানো। | lüften = to air a room. |  | বাতাস ঢোকানো / to air a room ;; পরিষ্কার করা / to clean ;; রং করা / to paint | 0
+X gap grammar | werden-এর সঠিক রূপ লিখুন। | Write the correct form of werden. | der Müll (একবচন) → wird। | der Müll (singular) → wird. | Der Müll ___ jeden Montag abgeholt. | wird
+X gap grammar | Partizip লিখুন (reparieren)। | Write the participle (reparieren). | -ieren ক্রিয়ায় ge- নেই: repariert। | -ieren verbs take no ge-: repariert. | Die Heizung muss bald ___ werden. | repariert
+X mcq grammar | Passiv-এ কোনটা ঠিক? 'Man putzt das Treppenhaus.' | Which is the correct passive? 'Man putzt das Treppenhaus.' | das Treppenhaus wird + Partizip। | das Treppenhaus wird + participle. |  | Das Treppenhaus wird geputzt. ;; Das Treppenhaus ist putzen. ;; Das Treppenhaus putzt man werden. | 0
+X mcq grammar | 'Hier ___ nicht geraucht werden.' — কোনটা ঠিক? | 'Hier ___ nicht geraucht werden.' — which is correct? | নিষেধ: darf nicht … werden। | Not allowed: darf nicht … werden. |  | wird ;; darf ;; hat | 1
+X mcq writing | প্রতিবেশীকে ভদ্রভাবে আস্তে করতে বলবেন কীভাবে? | How do you politely ask a neighbour to be quieter? | Könnten Sie … = ভদ্র অনুরোধ। | Könnten Sie … = a polite request. |  | Ruhe jetzt! ;; Könnten Sie bitte etwas leiser sein? ;; Ich rufe die Polizei. | 1
+X listen_mcq listening | শুনুন: মিস্ত্রি কবে আসবেন? | Listen: when is the workman coming? | am Mittwoch zwischen acht und zwölf। | am Mittwoch zwischen acht und zwölf. | Der Handwerker kommt am Mittwoch zwischen acht und zwölf Uhr. Bitte seien Sie zu Hause. | Montag ab acht ;; Mittwoch zwischen acht und zwölf ;; Freitag nachmittags | 1
+X listen_mcq listening | শুনুন: মোট ভাড়া কত? | Listen: how much is the total rent? | warm 850 Euro। | warm 850 Euro. | Die Kaltmiete beträgt 690 Euro, warm sind es 850 Euro im Monat. | 690 Euro ;; 850 Euro ;; 950 Euro | 1
+X tf reading | পড়ুন: 'Die Kaution beträgt drei Kaltmieten und wird auf ein extra Konto gezahlt.' — জামানত তিন মাসের মূল ভাড়া। | Read: 'Die Kaution beträgt drei Kaltmieten und wird auf ein extra Konto gezahlt.' — The deposit is three months' basic rent. | drei Kaltmieten = তিন মাসের মূল ভাড়া। | drei Kaltmieten = three months' basic rent. | true
+X mcq reading | পড়ুন: 'Sperrmüll wird nur nach Anmeldung abgeholt. Termine unter Telefon 0228 7700.' — বড় আসবাব ফেলতে কী করবেন? | Read: 'Sperrmüll wird nur nach Anmeldung abgeholt. Termine unter Telefon 0228 7700.' — What do you do to get rid of large furniture? | nur nach Anmeldung = আগে ফোন করে নাম লেখাতে হবে। | nur nach Anmeldung = you must register first by phone. |  | Einfach auf die Straße stellen. ;; Vorher anrufen und einen Termin machen. ;; In die Papiertonne werfen. | 1
+X type writing | জার্মানে লিখুন: 'এটা জরুরিভাবে মেরামত করতে হবে।' | Write in German: 'This has to be repaired urgently.' | muss + Partizip + werden। | muss + participle + werden. | Das muss dringend repariert werden. ;; Das muss dringend repariert werden ;; Es muss dringend repariert werden.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Passiv: wird … bezahlt। | Passive: wird … bezahlt. | Die Miete wird pünktlich bezahlt.

@@ -1,0 +1,234 @@
+#U 11
+T টাকা, চুক্তি আর গ্রাহকের অধিকার | Money, contracts and consumer rights
+C ব্যাংক, বিমা আর চুক্তি নিয়ে দরকারি কথা বুঝতে ও বলতে পারবেন; ভুল বিল বা সতর্কতা চিঠি (Mahnung) পেলে কী করবেন জানবেন; চুক্তি বাতিল বা অভিযোগের চিঠি লিখতে পারবেন; n-Deklination (den Kunden, dem Kollegen, Herrn) ঠিকভাবে ব্যবহার করতে পারবেন। | Understand and talk about banks, insurance and contracts; know what to do with a wrong bill or a reminder letter (Mahnung); write a letter cancelling a contract or making a complaint; use the n-declension correctly (den Kunden, dem Kollegen, Herrn).
+
+#L vocab
+T শব্দ: টাকা আর বিমা | Words: money and insurance
+I জার্মানিতে চিঠির মাধ্যমে অনেক কাজ হয়: বিল, চুক্তি, বিমা, সতর্কতা। সময়মতো উত্তর না দিলে খরচ বেড়ে যায়। এই ইউনিটে এমন চিঠি বোঝা আর নিজের অধিকার রক্ষার ভাষা শিখবেন। | In Germany a lot happens by letter: bills, contracts, insurance, reminders. If you don't answer in time, costs go up. In this unit you learn to understand such letters and to stand up for your rights.
+n der Kunde | ডের কুন্ডে | গ্রাহক | customer | m | die Kunden
+= Der Verkäufer hat dem Kunden einen günstigen Vertrag angeboten. | বিক্রেতা গ্রাহককে একটা সস্তা চুক্তির প্রস্তাব দিয়েছেন। | The salesman offered the customer a cheap contract.
+o n-Deklination: den Kunden, dem Kunden, des Kunden। | n-declension: den Kunden, dem Kunden, des Kunden.
+n die Haftpflichtversicherung | ডি হাফ্টপ্ফ্লিশটফেয়ারজিশেরুং | দায় বিমা (অন্যের ক্ষতি হলে) | personal liability insurance | f | die Haftpflichtversicherungen
+= Die Haftpflichtversicherung bezahlt, wenn ich aus Versehen etwas kaputt mache. | ভুল করে কিছু নষ্ট করলে দায় বিমা খরচ দেয়। | The liability insurance pays if I break something by accident.
+n der Beitrag | ডের বাইট্রাগ | (নিয়মিত) চাঁদা, প্রিমিয়াম | contribution, premium | m | die Beiträge
+= Der Beitrag für die Versicherung wird jeden Monat abgebucht. | বিমার প্রিমিয়াম প্রতি মাসে অ্যাকাউন্ট থেকে কেটে নেওয়া হয়। | The insurance premium is debited every month.
+n die Mahnung | ডি মানুং | সতর্কতা চিঠি (বিল না দিলে) | payment reminder | f | die Mahnungen
+= Ich habe eine Mahnung bekommen, weil ich die Rechnung vergessen habe. | বিল দিতে ভুলে যাওয়ায় আমি একটা সতর্কতা চিঠি পেয়েছি। | I got a reminder because I forgot the bill.
+n der Betrag | ডের বেট্রাগ | পরিমাণ (টাকার) | amount | m | die Beträge
+= Bitte überweisen Sie den Betrag bis zum 15. Mai. | দয়া করে ১৫ মে-র মধ্যে টাকাটা পাঠান। | Please transfer the amount by 15 May.
+n die Steuer | ডি শটয়ার | কর, ট্যাক্স | tax | f | die Steuern
+= Von meinem Gehalt gehen fast dreißig Prozent für Steuern weg. | আমার বেতনের প্রায় ত্রিশ শতাংশ কর হিসেবে চলে যায়। | Almost thirty per cent of my salary goes on tax.
+n der Kredit | ডের ক্রেডীট | ঋণ | loan, credit | m | die Kredite
+= Für das Auto haben wir einen Kredit von der Bank bekommen. | গাড়ির জন্য আমরা ব্যাংক থেকে ঋণ পেয়েছি। | We got a loan from the bank for the car.
+n die Zinsen | ডি ৎসিন্জেন | সুদ | interest | f | die Zinsen | plural_only
+= Bei diesem Kredit sind die Zinsen sehr hoch. | এই ঋণে সুদ খুব বেশি। | The interest on this loan is very high.
+n das Onlinebanking | ডাস অনলাইনব্যাংকিং | অনলাইন ব্যাংকিং | online banking | n | -
+= Mit Onlinebanking kann ich jederzeit Geld überweisen. | অনলাইন ব্যাংকিংয়ে আমি যেকোনো সময় টাকা পাঠাতে পারি। | With online banking I can transfer money at any time.
+n der Dauerauftrag | ডের ডাউয়ারআউফট্রাগ | স্থায়ী নির্দেশ (প্রতি মাসে স্বয়ংক্রিয় পেমেন্ট) | standing order | m | die Daueraufträge
+= Die Miete bezahle ich mit einem Dauerauftrag. | আমি ভাড়া একটা স্থায়ী নির্দেশ দিয়ে দিই। | I pay the rent by standing order.
+n die Lastschrift | ডি লাস্টশ্রিফ্ট | ডেবিট (প্রতিষ্ঠান অ্যাকাউন্ট থেকে টাকা কেটে নেয়) | direct debit | f | die Lastschriften
+= Der Handyvertrag wird per Lastschrift bezahlt. | মোবাইলের চুক্তির টাকা ডেবিটে কেটে নেওয়া হয়। | The mobile contract is paid by direct debit.
+a monatlich | মোনাটলিশ | মাসিক | monthly
+= Die monatlichen Kosten für Strom sind gestiegen. | বিদ্যুতের মাসিক খরচ বেড়েছে। | The monthly costs for electricity have gone up.
+
+#L vocab
+T শব্দ: চুক্তি আর অধিকার | Words: contracts and rights
+n der Widerruf | ডের ভীডাররুফ | চুক্তি প্রত্যাহার (নির্দিষ্ট সময়ের মধ্যে) | withdrawal, cancellation (within a period) | m | die Widerrufe
+= Wenn Sie online kaufen, haben Sie ein Recht auf Widerruf innerhalb von 14 Tagen. | অনলাইনে কিনলে ১৪ দিনের মধ্যে প্রত্যাহারের অধিকার আছে। | If you buy online, you have a right of withdrawal within 14 days.
+n das Recht | ডাস রেশট | অধিকার; আইন | right; law | n | die Rechte
+= Als Mieter haben Sie viele Rechte. | ভাড়াটে হিসেবে আপনার অনেক অধিকার আছে। | As a tenant you have many rights.
+n die Laufzeit | ডি লাউফৎসাইট | (চুক্তির) মেয়াদ | term, duration (of a contract) | f | die Laufzeiten
+= Der Vertrag hat eine Laufzeit von 24 Monaten. | চুক্তিটার মেয়াদ ২৪ মাস। | The contract has a term of 24 months.
+n die Bedingung | ডি বেডিঙ্গুং | শর্ত | condition | f | die Bedingungen
+= Lesen Sie die Bedingungen genau, bevor Sie unterschreiben. | সই করার আগে শর্তগুলো ভালো করে পড়ুন। | Read the conditions carefully before you sign.
+n die Verbraucherzentrale | ডি ফেয়ারব্রাউখারৎসেন্ট্রালে | ভোক্তা পরামর্শ কেন্দ্র | consumer advice centre | f | die Verbraucherzentralen
+= Die Verbraucherzentrale hat mir bei dem Problem mit dem Vertrag geholfen. | চুক্তির সমস্যায় ভোক্তা পরামর্শ কেন্দ্র আমাকে সাহায্য করেছে। | The consumer advice centre helped me with the contract problem.
+n der Fehler | ডের ফেলার | ভুল | mistake, error | m | die Fehler
+= In der Rechnung ist ein Fehler: Ich habe nur ein Paket bestellt. | বিলে একটা ভুল আছে: আমি মাত্র একটা পার্সেল অর্ডার করেছি। | There is a mistake in the bill: I only ordered one parcel.
+v abschließen | আপশ্লীসেন | (চুক্তি) করা; তালা দেওয়া | to sign (a contract); to lock | schließe ab, schließt ab, schließt ab, schließen ab, schließt ab, schließen ab | abgeschlossen
+= Ich habe online eine neue Versicherung abgeschlossen. | আমি অনলাইনে একটা নতুন বিমা করেছি। | I took out a new insurance policy online.
+v widerrufen | ভীডাররুফেন | প্রত্যাহার করা | to withdraw, to revoke | widerrufe, widerrufst, widerruft, widerrufen, widerruft, widerrufen | widerrufen
+= Ich möchte den Vertrag widerrufen, den ich gestern abgeschlossen habe. | গতকাল যে চুক্তি করেছি, সেটা আমি প্রত্যাহার করতে চাই। | I would like to withdraw from the contract that I signed yesterday.
+v abbuchen | আপবুখেন | (অ্যাকাউন্ট থেকে) কেটে নেওয়া | to debit | buche ab, buchst ab, bucht ab, buchen ab, bucht ab, buchen ab | abgebucht
+= Die Firma hat 30 Euro zu viel von meinem Konto abgebucht. | কোম্পানি আমার অ্যাকাউন্ট থেকে ৩০ ইউরো বেশি কেটে নিয়েছে। | The company debited 30 euros too much from my account.
+v erstatten | এয়ারশটাটেন | ফেরত দেওয়া (টাকা) | to refund | erstatte, erstattest, erstattet, erstatten, erstattet, erstatten | erstattet
+= Die Krankenkasse erstattet einen Teil der Kosten. | স্বাস্থ্যবিমা খরচের একটা অংশ ফেরত দেয়। | The health insurance refunds part of the costs.
+v reklamieren | রেক্লামীরেন | (ত্রুটি নিয়ে) অভিযোগ করা | to complain about, to return as faulty | reklamiere, reklamierst, reklamiert, reklamieren, reklamiert, reklamieren | reklamiert
+= Ich habe den kaputten Fernseher im Geschäft reklamiert. | আমি নষ্ট টিভিটা নিয়ে দোকানে অভিযোগ করেছি। | I complained about the broken TV at the shop.
+a schriftlich | শ্রিফ্টলিশ | লিখিতভাবে | in writing
+= Die Kündigung muss schriftlich sein, eine E-Mail reicht nicht immer. | চুক্তি বাতিলের নোটিশ লিখিত হতে হবে, ইমেইল সবসময় যথেষ্ট নয়। | The notice must be in writing; an email is not always enough.
+
+#L vocab
+T শব্দ: টাকার আরও শব্দ | Words: more money words
+n das Prozent | ডাস প্রোৎসেন্ট | শতাংশ | per cent | n | die Prozente
+= Im Sommer gibt es zwanzig Prozent Rabatt. | গ্রীষ্মে বিশ শতাংশ ছাড় থাকে। | In summer there is a twenty per cent discount.
+n der Rabatt | ডের রাবাট | ছাড় | discount | m | die Rabatte
+= Mit der Karte bekommen Sie zehn Prozent Rabatt. | কার্ড দিয়ে আপনি দশ শতাংশ ছাড় পাবেন। | With the card you get ten per cent off.
+p aus Versehen | আউস ফেয়ারজেয়েন | ভুল করে, অনিচ্ছায় | by accident
+= Ich habe aus Versehen die falsche Datei gelöscht. | আমি ভুল করে ভুল ফাইলটা মুছে ফেলেছি। | I deleted the wrong file by accident.
+d jederzeit | ইয়েডারৎসাইট | যেকোনো সময় | at any time
+= Sie können mich jederzeit anrufen. | আপনি আমাকে যেকোনো সময় ফোন করতে পারেন। | You can call me at any time.
+d mindestens | মিন্ডেস্টেন্স | অন্তত | at least
+= Ich lerne jeden Tag mindestens eine Stunde. | আমি প্রতিদিন অন্তত এক ঘণ্টা পড়ি। | I study for at least one hour every day.
+a kostenlos | কোস্টেনলোস | বিনামূল্যে | free of charge
+= Das Konto ist kostenlos. | অ্যাকাউন্টটা বিনা খরচে। | The account is free of charge.
+
+#L phrases
+T বাক্যাংশ: ব্যাংক আর গ্রাহক সেবায় | Phrases: at the bank and customer service
+p Ich möchte ein Girokonto eröffnen. | ইশ ম্যোশটে আইন জিরোকোন্টো এয়ারঅফনেন | আমি একটা চলতি হিসাব খুলতে চাই। | I would like to open a current account.
+= Guten Tag, ich möchte ein kostenloses Girokonto eröffnen. | শুভ দিন, আমি একটা বিনা খরচের চলতি হিসাব খুলতে চাই। | Hello, I would like to open a free current account.
+p In meiner Rechnung ist ein Fehler. | ইন মাইনার রেশনুং ইস্ট আইন ফেলার | আমার বিলে একটা ভুল আছে। | There is a mistake in my bill.
+= In meiner Rechnung ist ein Fehler, der Betrag ist zu hoch. | আমার বিলে একটা ভুল আছে, টাকার পরিমাণ খুব বেশি। | There is a mistake in my bill; the amount is too high.
+p Ich möchte meine Mitgliedschaft kündigen. | ইশ ম্যোশটে মাইনে মিটগ্লীডশাফ্ট ক্যুন্ডিগেন | আমি আমার সদস্যপদ বাতিল করতে চাই। | I would like to cancel my membership.
+= Ich möchte meine Mitgliedschaft im Fitnessstudio kündigen. | আমি ফিটনেস স্টুডিওর সদস্যপদ বাতিল করতে চাই। | I would like to cancel my membership at the gym.
+p Bitte bestätigen Sie mir die Kündigung schriftlich. | বিটে বেশটেটিগেন জি মীর ডী ক্যুন্ডিগুং শ্রিফ্টলিশ | দয়া করে বাতিলের বিষয়টা আমাকে লিখিতভাবে নিশ্চিত করুন। | Please confirm the cancellation to me in writing.
+= Bitte bestätigen Sie mir die Kündigung schriftlich per Post. | দয়া করে বাতিলের বিষয়টা ডাকে লিখিতভাবে নিশ্চিত করুন। | Please confirm the cancellation to me in writing by post.
+p Welche Unterlagen brauchen Sie? | ভেল্শে উন্টারলাগেন ব্রাউখেন জি | আপনার কোন কাগজপত্র লাগবে? | Which documents do you need?
+= Welche Unterlagen brauchen Sie, um das Konto zu eröffnen? | অ্যাকাউন্ট খুলতে আপনার কোন কাগজপত্র লাগবে? | Which documents do you need to open the account?
+p Diese Bestellung ist nicht von mir. | ডীজে বেশটেলুং ইস্ট নিশট ফোন মীর | এই অর্ডারটা আমার নয়। | This order isn't mine.
+= Diese Bestellung ist nicht von mir, bitte buchen Sie das Geld zurück. | এই অর্ডারটা আমার নয়, দয়া করে টাকাটা ফেরত দিন। | This order isn't mine; please refund the money.
+p Ich möchte mit Ihrem Vorgesetzten sprechen. | ইশ ম্যোশটে মিট ঈরেম ফোরগেজেৎসটেন শপ্রেখেন | আমি আপনার ঊর্ধ্বতনের সাথে কথা বলতে চাই। | I would like to speak to your supervisor.
+= Das Problem ist immer noch da. Ich möchte mit Ihrem Vorgesetzten sprechen. | সমস্যাটা এখনো রয়ে গেছে। আমি আপনার ঊর্ধ্বতনের সাথে কথা বলতে চাই। | The problem is still there. I would like to speak to your supervisor.
+p Kann ich das in Raten bezahlen? | কান ইশ ডাস ইন রাটেন বেৎসালেন | আমি কি এটা কিস্তিতে দিতে পারি? | Can I pay this in instalments?
+= Die Rechnung ist sehr hoch. Kann ich das in Raten bezahlen? | বিলটা অনেক বেশি। আমি কি এটা কিস্তিতে দিতে পারি? | The bill is very high. Can I pay this in instalments?
+p Mir wurde zu viel berechnet. | মীর ভুর্ডে ৎসু ফীল বেরেশনেট | আমার কাছ থেকে বেশি টাকা নেওয়া হয়েছে। | I was overcharged.
+= Mir wurde im letzten Monat zu viel berechnet. | গত মাসে আমার কাছ থেকে বেশি টাকা নেওয়া হয়েছে। | I was overcharged last month.
+p Ich lege eine Kopie bei. | ইশ লেগে আইনে কোপী বাই | আমি একটা কপি সাথে দিচ্ছি। | I am enclosing a copy.
+= Ich lege eine Kopie der Rechnung bei. | আমি বিলের একটা কপি সাথে দিচ্ছি। | I am enclosing a copy of the bill.
+
+#L sentences
+T বাক্য: n-Deklination ব্যবহারে | Sentences: using the n-declension
+s Ich habe gestern mit Herrn Schmidt telefoniert. | ইশ হাবে গেস্টার্ন মিট হের্ন শ্মিট টেলেফোনীর্ট | আমি গতকাল হের শ্মিটের সাথে ফোনে কথা বলেছি। | I spoke to Mr Schmidt on the phone yesterday.
+= Ich habe gestern mit Herrn Schmidt von der Versicherung telefoniert. | আমি গতকাল বিমা কোম্পানির হের শ্মিটের সাথে ফোনে কথা বলেছি। | Yesterday I spoke on the phone to Mr Schmidt from the insurance company.
+s Kennst du meinen Kollegen aus Polen? | কেন্স্ট ডু মাইনেন কোলেগেন আউস পোলেন | তুমি কি পোল্যান্ড থেকে আসা আমার সহকর্মীকে চেনো? | Do you know my colleague from Poland?
+= Kennst du meinen Kollegen aus Polen? Er spricht auch Englisch. | তুমি কি পোল্যান্ড থেকে আসা আমার সহকর্মীকে চেনো? সে ইংরেজিও বলে। | Do you know my colleague from Poland? He also speaks English.
+s Der Polizist hat dem Touristen den Weg gezeigt. | ডের পোলিৎসিস্ট হাট ডেম টুরিস্টেন ডেন ভেগ গেৎসাইগ্ট | পুলিশ পর্যটককে রাস্তা দেখিয়েছেন। | The police officer showed the tourist the way.
+= Der Polizist hat dem Touristen den Weg zum Bahnhof gezeigt. | পুলিশ পর্যটককে স্টেশনের রাস্তা দেখিয়েছেন। | The police officer showed the tourist the way to the station.
+s Wir helfen unserem Nachbarn beim Umzug. | ভীর হেল্ফেন উনজেরেম নাখবার্ন বাইম উমৎসুগ | আমরা প্রতিবেশীকে বাসা বদলে সাহায্য করছি। | We are helping our neighbour with the move.
+= Am Samstag helfen wir unserem Nachbarn beim Umzug. | শনিবার আমরা প্রতিবেশীকে বাসা বদলে সাহায্য করছি। | On Saturday we are helping our neighbour with the move.
+s Die Bank hat dem Kunden einen Kredit gegeben. | ডী ব্যাংক হাট ডেম কুন্ডেন আইনেন ক্রেডীট গেগেবেন | ব্যাংক গ্রাহককে ঋণ দিয়েছে। | The bank gave the customer a loan.
+= Die Bank hat dem Kunden einen Kredit mit niedrigen Zinsen gegeben. | ব্যাংক গ্রাহককে কম সুদে ঋণ দিয়েছে। | The bank gave the customer a loan with low interest.
+s Wie ist Ihr Name, bitte? | ভী ইস্ট ঈর নামে, বিটে | আপনার নাম কী, দয়া করে? | What is your name, please?
+= Wie ist Ihr Name, bitte? Ich finde Ihren Vertrag nicht. | আপনার নাম কী, দয়া করে? আমি আপনার চুক্তিটা খুঁজে পাচ্ছি না। | What is your name, please? I can't find your contract.
+s Ich habe die Rechnung pünktlich bezahlt. | ইশ হাবে ডী রেশনুং প্যুঙ্কটলিশ বেৎসাল্ট | আমি বিলটা সময়মতো দিয়েছি। | I paid the bill on time.
+= Ich habe die Rechnung pünktlich bezahlt, trotzdem habe ich eine Mahnung bekommen. | আমি বিলটা সময়মতো দিয়েছি, তবুও একটা সতর্কতা চিঠি পেয়েছি। | I paid the bill on time; nevertheless I got a reminder.
+s Die Versicherung übernimmt die Kosten für den Schaden. | ডী ফেয়ারজিশেরুং ঊবারনিম্ট ডী কোস্টেন ফ্যুর ডেন শাডেন | বিমা ক্ষতির খরচ বহন করে। | The insurance covers the costs of the damage.
+= Die Versicherung übernimmt die Kosten für den Schaden am Auto. | বিমা গাড়ির ক্ষতির খরচ বহন করে। | The insurance covers the costs of the damage to the car.
+
+#L grammar
+T ব্যাকরণ: n-Deklination | Grammar: the n-declension
+EB ১) কিছু পুংলিঙ্গ বিশেষ্য Nominativ ছাড়া সব কারকে -n বা -en নেয়। এদের বলে n-Deklination: der Kunde → den Kunden, dem Kunden, des Kunden।
+EB ২) কোন শব্দগুলো? (ক) -e দিয়ে শেষ হওয়া পুংলিঙ্গ মানুষ বা প্রাণী: der Kunde, der Kollege, der Junge, der Neffe, der Löwe। (খ) -ent, -ant, -ist দিয়ে শেষ হওয়া: der Student, der Patient, der Praktikant, der Polizist, der Tourist, der Journalist। (গ) কিছু বিশেষ শব্দ: der Mensch, der Nachbar, der Herr (→ Herrn), der Bauer।
+EB ৩) উদাহরণ: Ich frage den Kollegen। Ich helfe dem Patienten। Das ist das Auto des Nachbarn। Sehr geehrter Herr Klein → Ich schreibe Herrn Klein।
+EB ৪) বিশেষ: der Name → den Namen, dem Namen, কিন্তু Genitiv des Namens। একইভাবে der Buchstabe, der Gedanke।
+EB ৫) চিঠির ঠিকানা আর সম্বোধনে খেয়াল করুন: An Herrn Rahman (Herr নয়!)।
+EE 1) Some masculine nouns add -n or -en in every case except the nominative. This is called the n-declension: der Kunde → den Kunden, dem Kunden, des Kunden.
+EE 2) Which words? (a) Masculine people or animals ending in -e: der Kunde, der Kollege, der Junge, der Neffe, der Löwe. (b) Nouns ending in -ent, -ant, -ist: der Student, der Patient, der Praktikant, der Polizist, der Tourist, der Journalist. (c) Some special words: der Mensch, der Nachbar, der Herr (→ Herrn), der Bauer.
+EE 3) Examples: Ich frage den Kollegen. Ich helfe dem Patienten. Das ist das Auto des Nachbarn. Sehr geehrter Herr Klein → Ich schreibe Herrn Klein.
+EE 4) Special: der Name → den Namen, dem Namen, but genitive des Namens. Likewise der Buchstabe, der Gedanke.
+EE 5) Watch out in addresses: An Herrn Rahman (not Herr!).
+TB  ; der Kunde ; der Student ; der Herr
+TB Nominativ ; der Kunde ; der Student ; der Herr
+TB Akkusativ ; den Kunden ; den Studenten ; den Herrn
+TB Dativ ; dem Kunden ; dem Studenten ; dem Herrn
+TB Genitiv ; des Kunden ; des Studenten ; des Herrn
+p den Kunden · dem Kunden | ডেন কুন্ডেন · ডেম কুন্ডেন | -e দিয়ে শেষ পুংলিঙ্গ: -n যোগ হয় | masculine ending in -e: add -n
+= Der Verkäufer hilft dem Kunden sehr freundlich. | বিক্রেতা গ্রাহককে খুব বন্ধুসুলভভাবে সাহায্য করছেন। | The salesman helps the customer very kindly.
+p den Studenten · dem Patienten | ডেন শটুডেন্টেন · ডেম পাৎসিয়েন্টেন | যেসব শব্দের শেষে -ent, -ant বা -ist, সেগুলোতে -en যোগ হয় | -ent/-ant/-ist: add -en
+= Die Ärztin gibt dem Patienten ein Rezept. | ডাক্তার রোগীকে একটা প্রেসক্রিপশন দিচ্ছেন। | The doctor gives the patient a prescription.
+p den Nachbarn · den Menschen | ডেন নাখবার্ন · ডেন মেন্শেন | বিশেষ কিছু শব্দ, যেমন Nachbar আর Mensch-ও এভাবে বদলায় | special words: Nachbar, Mensch
+= Ich kenne den Nachbarn aus der ersten Etage noch nicht. | দোতলার প্রতিবেশীকে আমি এখনো চিনি না। | I don't know the neighbour from the first floor yet.
+p Herrn Klein | হের্ন ক্লাইন | প্রথম কারক ছাড়া সব কারকে Herrn | Herr → Herrn (except nominative)
+= Ich habe Herrn Klein eine E-Mail geschrieben. | আমি হের ক্লাইনকে একটা ইমেইল লিখেছি। | I wrote Mr Klein an email.
+p den Namen · des Namens | ডেন নামেন · ডেস নামেন্স | Name শব্দটার ষষ্ঠী কারকে শেষে -ns যোগ হয় | Name: genitive -ns
+= Ich habe den Namen des Kunden vergessen. | আমি গ্রাহকের নামটা ভুলে গেছি। | I have forgotten the customer's name.
+p An Herrn … | আন হের্ন … | চিঠির ঠিকানায় Herrn | in an address: Herrn
+= Den Brief schicke ich an Herrn Karim Ahmed in Bonn. | চিঠিটা আমি বনে হের করিম আহমেদের কাছে পাঠাচ্ছি। | I am sending the letter to Mr Karim Ahmed in Bonn.
+X gap grammar | সঠিক রূপ লিখুন (der Kollege)। | Write the correct form (der Kollege). | helfen + Dativ: dem Kollegen। | helfen + dative: dem Kollegen. | Ich helfe dem ___ bei der Arbeit. | Kollegen
+X gap grammar | সঠিক রূপ লিখুন (der Herr)। | Write the correct form (der Herr). | Akkusativ: Herrn। | Accusative: Herrn. | Ich rufe ___ Schneider morgen an. | Herrn
+X mcq grammar | সঠিক রূপটি বেছে নিন। | Choose the correct form. | der Student → den Studenten (Akkusativ)। | der Student → den Studenten (accusative). |  | Ich kenne den Student. ;; Ich kenne den Studenten. ;; Ich kenne der Studenten. | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | dem Patienten (Dativ) + ein Medikament (Akkusativ)। | dem Patienten (dative) + ein Medikament (accusative). | Die Ärztin gibt dem Patienten ein Medikament.
+
+#L reading
+T পড়া: ভোক্তা পরামর্শ — ফোনে চুক্তির ফাঁদ | Reading: consumer advice — contract traps on the phone
+RT Verbraucher-Tipp: Vorsicht bei Verträgen am Telefon
+RT Herr Rahim aus Köln bekam letzten Monat einen Anruf. Eine freundliche Frau bot ihm einen neuen Stromvertrag an: „Sie sparen jedes Jahr 200 Euro!“ Herr Rahim sagte am Telefon „ja“, weil er dachte, er bekommt zuerst Informationen per Post. Zwei Wochen später kam ein Brief: Sein alter Vertrag war gekündigt, und der neue Vertrag hatte eine Laufzeit von zwei Jahren – mit höheren Preisen. Was kann man in so einem Fall tun? Die Verbraucherzentrale erklärt: Bei Verträgen am Telefon oder im Internet hat der Kunde ein Widerrufsrecht. Innerhalb von 14 Tagen kann man den Vertrag ohne Grund widerrufen. Die Frist beginnt erst, wenn der Kunde die Vertragsunterlagen bekommen hat. Am besten schickt man den Widerruf schriftlich, per Einschreiben oder per E-Mail, und hebt eine Kopie auf. Herr Rahim hat genau das gemacht. Nach einer Woche bekam er eine Bestätigung, und sein alter Vertrag läuft weiter. Unser Tipp: Sagen Sie am Telefon nie sofort „ja“. Lassen Sie sich alle Angebote schriftlich schicken.
+RB ভোক্তা পরামর্শ: ফোনে চুক্তির ব্যাপারে সাবধান
+RB কোলনের হের রহিম গত মাসে একটা ফোন পেলেন। একজন বন্ধুসুলভ মহিলা তাঁকে বিদ্যুতের নতুন চুক্তির প্রস্তাব দিলেন: „আপনি প্রতি বছর ২০০ ইউরো বাঁচাবেন!“ হের রহিম ফোনে „হ্যাঁ“ বললেন, কারণ তিনি ভেবেছিলেন আগে ডাকে তথ্য পাবেন। দুই সপ্তাহ পরে একটা চিঠি এলো: তাঁর পুরোনো চুক্তি বাতিল হয়ে গেছে, আর নতুন চুক্তির মেয়াদ দুই বছর – বেশি দামে। এমন ক্ষেত্রে কী করা যায়? ভোক্তা পরামর্শ কেন্দ্র বুঝিয়ে বলছে: ফোনে বা ইন্টারনেটে করা চুক্তিতে গ্রাহকের প্রত্যাহারের অধিকার আছে। ১৪ দিনের মধ্যে কোনো কারণ ছাড়াই চুক্তি প্রত্যাহার করা যায়। সময়সীমা শুরু হয় তখনই, যখন গ্রাহক চুক্তির কাগজপত্র হাতে পান। সবচেয়ে ভালো হলো লিখিতভাবে, রেজিস্টার্ড ডাকে বা ইমেইলে প্রত্যাহারের চিঠি পাঠানো আর একটা কপি রেখে দেওয়া। হের রহিম ঠিক তাই করেছেন। এক সপ্তাহ পরে তিনি একটা নিশ্চিতকরণ পেলেন, আর তাঁর পুরোনো চুক্তি চলছে। আমাদের পরামর্শ: ফোনে কখনো সাথে সাথে „হ্যাঁ“ বলবেন না। সব প্রস্তাব লিখিতভাবে পাঠাতে বলুন।
+RE Consumer tip: be careful with contracts on the phone
+RE Mr Rahim from Cologne got a call last month. A friendly woman offered him a new electricity contract: "You'll save 200 euros every year!" Mr Rahim said "yes" on the phone because he thought he would first receive information by post. Two weeks later a letter came: his old contract had been cancelled, and the new contract had a term of two years – with higher prices. What can you do in such a case? The consumer advice centre explains: with contracts made by phone or on the internet the customer has a right of withdrawal. Within 14 days you can withdraw from the contract without giving a reason. The period only begins when the customer has received the contract documents. It is best to send the withdrawal in writing, by registered post or by email, and keep a copy. Mr Rahim did exactly that. After a week he received a confirmation, and his old contract continues. Our tip: never say "yes" straight away on the phone. Have all offers sent to you in writing.
+n das Angebot | ডাস আনগেবোট | প্রস্তাব, অফার | offer | n | die Angebote
+= Das Angebot klingt gut, aber ich möchte es zuerst schriftlich sehen. | প্রস্তাবটা ভালো শোনাচ্ছে, কিন্তু আমি আগে লিখিতভাবে দেখতে চাই। | The offer sounds good, but I want to see it in writing first.
+n das Einschreiben | ডাস আইনশ্রাইবেন | রেজিস্টার্ড ডাক | registered letter | n | die Einschreiben
+= Die Kündigung schicke ich per Einschreiben. | বাতিলের নোটিশ আমি রেজিস্টার্ড ডাকে পাঠাই। | I send the notice of cancellation by registered post.
+v anbieten | আনবীটেন | প্রস্তাব দেওয়া | to offer | biete an, bietest an, bietet an, bieten an, bietet an, bieten an | angeboten bot an
+= Die Firma bietet den Mitarbeitern einen Sprachkurs an. | কোম্পানি কর্মীদের ভাষা কোর্সের সুযোগ দেয়। | The company offers the employees a language course.
+v aufheben | আউফহেবেন | রেখে দেওয়া; তুলে নেওয়া | to keep; to pick up | hebe auf, hebst auf, hebt auf, heben auf, hebt auf, heben auf | aufgehoben
+= Heben Sie alle Rechnungen mindestens zwei Jahre auf. | সব বিল অন্তত দুই বছর রেখে দিন। | Keep all bills for at least two years.
+X tf reading | হের রহিম ভেবেছিলেন তিনি আগে ডাকে তথ্য পাবেন। | Mr Rahim thought he would first receive information by post. | weil er dachte, er bekommt zuerst Informationen per Post — হ্যাঁ। | Yes, that is what he thought. | true
+X mcq reading | প্রত্যাহারের সময়সীমা কখন শুরু হয়? | When does the withdrawal period begin? | wenn der Kunde die Vertragsunterlagen bekommen hat। | when the customer has received the contract documents. |  | am Tag des Anrufs ;; wenn der Kunde die Unterlagen bekommen hat ;; nach einem Monat | 1
+X mcq reading | লেখার শেষ পরামর্শ কী? | What is the final tip in the text? | কখনো সাথে সাথে „ja“ বলবেন না; প্রস্তাব লিখিতভাবে চান। | Never say "yes" immediately; ask for offers in writing. |  | Am Telefon sofort ja sagen. ;; Angebote schriftlich schicken lassen. ;; Nie Strom sparen. | 1
+
+#L listening
+T শোনা: ব্যাংকে অ্যাকাউন্ট খোলা | Listening: opening a bank account
+SL A | Guten Tag, Sie möchten ein Konto eröffnen? Nehmen Sie bitte Platz. | শুভ দিন, আপনি অ্যাকাউন্ট খুলতে চান? দয়া করে বসুন। | Hello, you'd like to open an account? Please take a seat.
+SL B | Ja, ein Girokonto. Ich habe eine neue Stelle, und mein Arbeitgeber braucht meine Kontonummer. | হ্যাঁ, একটা চলতি হিসাব। আমি নতুন চাকরি পেয়েছি, আর আমার নিয়োগকর্তার আমার অ্যাকাউন্ট নম্বর দরকার। | Yes, a current account. I have a new job, and my employer needs my account number.
+SL A | Gern. Ich brauche Ihren Pass, Ihre Meldebescheinigung und Ihre Steuer-ID. | অবশ্যই। আমার আপনার পাসপোর্ট, ঠিকানা নিবন্ধনের সনদ আর কর শনাক্তকরণ নম্বর লাগবে। | Certainly. I need your passport, your registration certificate and your tax ID.
+SL B | Die Steuer-ID habe ich leider nicht dabei. Kann ich sie später nachreichen? | দুঃখিত, কর শনাক্তকরণ নম্বরটা সাথে নেই। পরে কি জমা দিতে পারি? | Unfortunately I don't have my tax ID with me. Can I hand it in later?
+SL A | Ja, das ist kein Problem. Das Konto kostet im Monat vier Euro. Wenn jeden Monat mindestens 700 Euro Gehalt eingehen, ist es kostenlos. | হ্যাঁ, সমস্যা নেই। অ্যাকাউন্টের খরচ মাসে চার ইউরো। প্রতি মাসে অন্তত ৭০০ ইউরো বেতন এলে এটা বিনা খরচে। | Yes, that's no problem. The account costs four euros a month. If at least 700 euros of salary come in every month, it is free.
+SL B | Das ist gut. Und bekomme ich auch eine Karte für den Geldautomaten? | ভালো। আর আমি কি এটিএম-এর জন্য একটা কার্ডও পাব? | Good. And will I also get a card for the cash machine?
+SL A | Ja, die Karte und die Geheimzahl schicken wir Ihnen getrennt per Post, in etwa einer Woche. | হ্যাঁ, কার্ড আর পিন আমরা আলাদাভাবে ডাকে পাঠাব, প্রায় এক সপ্তাহের মধ্যে। | Yes, we'll send you the card and the PIN separately by post, in about a week.
+n das Girokonto | ডাস জিরোকোন্টো | চলতি হিসাব | current account | n | die Girokonten
+= Für das Gehalt braucht man in Deutschland ein Girokonto. | জার্মানিতে বেতনের জন্য একটা চলতি হিসাব লাগে। | In Germany you need a current account for your salary.
+v nachreichen | নাখরাইশেন | পরে জমা দেওয়া | to hand in later | reiche nach, reichst nach, reicht nach, reichen nach, reicht nach, reichen nach | nachgereicht
+= Das Zeugnis kann ich nächste Woche nachreichen. | সনদটা আমি আগামী সপ্তাহে জমা দিতে পারি। | I can hand in the certificate next week.
+a getrennt | গেট্রেন্ট | আলাদাভাবে | separately
+= Wir bezahlen getrennt, bitte. | আমরা আলাদা আলাদা দেব, দয়া করে। | We'll pay separately, please.
+X listen_mcq listening | শুনুন: কোন কাগজটা সাথে নেই? | Listen: which document doesn't he have with him? | Die Steuer-ID habe ich leider nicht dabei। | He doesn't have his tax ID. | Die Steuer-ID habe ich leider nicht dabei. Kann ich sie später nachreichen? | den Pass ;; die Meldebescheinigung ;; die Steuer-ID | 2
+X listen_mcq listening | শুনুন: অ্যাকাউন্ট কখন বিনা খরচে? | Listen: when is the account free? | mindestens 700 Euro Gehalt im Monat। | at least 700 euros of salary a month. | Das Konto kostet im Monat vier Euro. Wenn jeden Monat mindestens 700 Euro Gehalt eingehen, ist es kostenlos. | immer ;; ab 700 Euro Gehalt im Monat ;; nie | 1
+X listen_mcq listening | শুনুন: কার্ড কীভাবে আসবে? | Listen: how will the card arrive? | per Post, getrennt von der Geheimzahl। | by post, separately from the PIN. | Ja, die Karte und die Geheimzahl schicken wir Ihnen getrennt per Post, in etwa einer Woche. | sofort am Schalter ;; per Post in etwa einer Woche ;; per E-Mail | 1
+
+#L writing
+T লেখা: চুক্তি বাতিলের চিঠি | Writing: a letter cancelling a contract
+K আপনি ফিটনেস স্টুডিওর সদস্যপদ বাতিল করতে চান, কারণ আপনি অন্য শহরে চলে যাচ্ছেন। স্টুডিওকে চিঠি লিখুন (৬০–৮০ শব্দ): আপনার নাম আর সদস্য নম্বর, কোন তারিখে বাতিল চান, কারণ, আর লিখিত নিশ্চিতকরণের অনুরোধ। | You want to cancel your gym membership because you are moving to another city. Write to the gym (60–80 words): your name and membership number, from which date you want to cancel, the reason, and a request for written confirmation.
+M 60
+CK sehr geehrte | সম্মানসূচক সম্বোধন | Formal greeting
+CK kündige; kündigung; kündigen | বাতিলের কথা স্পষ্ট লিখেছেন | You clearly stated the cancellation
+CK nummer; mitgliedsnummer; kundennummer | সদস্য নম্বর লিখেছেন | You gave your membership number
+CK weil; da; umzug; ziehe | কারণ লিখেছেন | You gave a reason
+CK bestätigen; bestätigung; schriftlich | নিশ্চিতকরণ চেয়েছেন | You asked for confirmation
+CK freundlichen grüßen | ভদ্র সমাপ্তি | Polite closing
+MO Sehr geehrte Damen und Herren, hiermit kündige ich meine Mitgliedschaft in Ihrem Studio zum 31. März. Meine Mitgliedsnummer ist 40518. Ich kündige, weil ich wegen einer neuen Stelle nach Hamburg ziehe. Laut Vertrag beträgt die Kündigungsfrist einen Monat. Bitte buchen Sie ab April keine Beiträge mehr von meinem Konto ab. Ich bitte Sie, mir die Kündigung schriftlich zu bestätigen. Mit freundlichen Grüßen, Shirin Akter | সম্মানিত মহোদয়/মহোদয়া, এতদ্বারা আমি ৩১ মার্চ থেকে আপনাদের স্টুডিওর সদস্যপদ বাতিল করছি। আমার সদস্য নম্বর ৪০৫১৮। নতুন চাকরির কারণে আমি হামবুর্গে চলে যাচ্ছি বলে বাতিল করছি। চুক্তি অনুযায়ী নোটিশ পিরিয়ড এক মাস। দয়া করে এপ্রিল থেকে আমার অ্যাকাউন্ট থেকে আর কোনো চাঁদা কাটবেন না। অনুরোধ করছি, বাতিলের বিষয়টা আমাকে লিখিতভাবে নিশ্চিত করুন। শুভেচ্ছাসহ, শিরিন আক্তার | Dear Sir or Madam, I hereby cancel my membership of your gym as of 31 March. My membership number is 40518. I am cancelling because I am moving to Hamburg for a new job. According to the contract the notice period is one month. Please do not debit any more contributions from my account from April. I ask you to confirm the cancellation to me in writing. Kind regards, Shirin Akter
+s Hiermit kündige ich meinen Vertrag. | হীরমিট ক্যুন্ডিগে ইশ মাইনেন ফেয়ারট্রাগ | এতদ্বারা আমি আমার চুক্তি বাতিল করছি। | I hereby cancel my contract.
+= Hiermit kündige ich meinen Vertrag zum 31. März. | এতদ্বারা আমি ৩১ মার্চ থেকে আমার চুক্তি বাতিল করছি। | I hereby cancel my contract as of 31 March.
+s Bitte buchen Sie keine Beiträge mehr ab. | বিটে বুখেন জি কাইনে বাইট্রেগে মেয়ার আপ | দয়া করে আর কোনো চাঁদা কাটবেন না। | Please do not debit any more contributions.
+= Bitte buchen Sie ab Mai keine Beiträge mehr von meinem Konto ab. | দয়া করে মে থেকে আমার অ্যাকাউন্ট থেকে আর কোনো চাঁদা কাটবেন না। | Please do not debit any more contributions from my account from May.
+
+#L speaking
+T বলা: গ্রাহক সেবায় অভিযোগ | Speaking: complaining to customer service
+K আপনার মোবাইল কোম্পানি এই মাসে ভুল করে ৮০ ইউরো বেশি কেটেছে। মাইক চেপে গ্রাহক সেবায় ফোন করুন: (১) নাম আর গ্রাহক নম্বর বলুন, (২) সমস্যাটা ব্যাখ্যা করুন, (৩) কী চান বলুন (টাকা ফেরত), (৪) লিখিত নিশ্চিতকরণ চান। | Your mobile company wrongly charged you 80 euros extra this month. Hold the mic and call customer service: (1) give your name and customer number, (2) explain the problem, (3) say what you want (a refund), (4) ask for written confirmation.
+CK mein name; ich heiße; kundennummer | নাম/গ্রাহক নম্বর বলেছেন | You gave your name or customer number
+CK rechnung; abgebucht; zu viel; fehler | সমস্যাটা বলেছেন | You explained the problem
+CK zurück; erstatten; zurückbuchen | টাকা ফেরত চেয়েছেন | You asked for a refund
+CK schriftlich; bestätigung; bestätigen | লিখিত নিশ্চিতকরণ চেয়েছেন | You asked for written confirmation
+MO Guten Tag, mein Name ist Liton Das, meine Kundennummer ist 7731. Ich rufe an, weil in meiner Rechnung ein Fehler ist. Normalerweise zahle ich 25 Euro im Monat, aber diesen Monat haben Sie 105 Euro abgebucht. Ich habe keine Extras bestellt. Bitte erstatten Sie mir die 80 Euro zurück. Und könnten Sie mir das bitte schriftlich bestätigen? | শুভ দিন, আমার নাম লিটন দাস, আমার গ্রাহক নম্বর ৭৭৩১। আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে। সাধারণত আমি মাসে ২৫ ইউরো দিই, কিন্তু এই মাসে আপনারা ১০৫ ইউরো কেটেছেন। আমি কোনো বাড়তি সেবা অর্ডার করিনি। দয়া করে আমাকে ৮০ ইউরো ফেরত দিন। আর দয়া করে এটা আমাকে লিখিতভাবে নিশ্চিত করবেন? | Hello, my name is Liton Das; my customer number is 7731. I'm calling because there is a mistake in my bill. Normally I pay 25 euros a month, but this month you debited 105 euros. I didn't order any extras. Please refund the 80 euros to me. And could you please confirm that to me in writing?
+s Ich rufe an, weil in meiner Rechnung ein Fehler ist. | ইশ রুফে আন, ভাইল ইন মাইনার রেশনুং আইন ফেলার ইস্ট | আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে। | I'm calling because there is a mistake in my bill.
+= Guten Tag, ich rufe an, weil in meiner Rechnung ein Fehler ist. | শুভ দিন, আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে। | Hello, I'm calling because there is a mistake in my bill.
+s Bitte erstatten Sie mir das Geld zurück. | বিটে এয়ারশটাটেন জি মীর ডাস গেল্ট ৎসুর্যুক | দয়া করে আমাকে টাকাটা ফেরত দিন। | Please refund the money to me.
+= Bitte erstatten Sie mir das Geld so schnell wie möglich zurück. | দয়া করে যত দ্রুত সম্ভব আমাকে টাকাটা ফেরত দিন। | Please refund the money to me as quickly as possible.
+
+#TEST
+X mcq vocab | 'die Mahnung' কী? | What is 'die Mahnung'? | Mahnung = বিল না দিলে সতর্কতা চিঠি। | Mahnung = a reminder when a bill is unpaid. |  | সতর্কতা চিঠি / payment reminder ;; বেতনের স্লিপ / payslip ;; দাওয়াত / invitation | 0
+X mcq vocab | 'schriftlich' মানে কী? | What does 'schriftlich' mean? | schriftlich = লিখিতভাবে। | schriftlich = in writing. |  | মুখে / orally ;; লিখিতভাবে / in writing ;; দ্রুত / quickly | 1
+X mcq vocab | 'die Laufzeit' একটা চুক্তিতে কী? | What is 'die Laufzeit' in a contract? | Laufzeit = চুক্তির মেয়াদ। | Laufzeit = the term of the contract. |  | মেয়াদ / term ;; দাম / price ;; সই / signature | 0
+X gap grammar | সঠিক রূপ লিখুন (der Kunde)। | Write the correct form (der Kunde). | Akkusativ: den Kunden। | Accusative: den Kunden. | Die Verkäuferin begrüßt den ___. | Kunden
+X gap grammar | সঠিক রূপ লিখুন (der Nachbar)। | Write the correct form (der Nachbar). | Dativ: dem Nachbarn। | Dative: dem Nachbarn. | Ich gebe dem ___ den Schlüssel. | Nachbarn
+X mcq grammar | চিঠির ঠিকানায় কোনটা ঠিক? | Which is correct in a letter address? | ঠিকানায় Herrn। | In an address: Herrn. |  | An Herr Müller ;; An Herrn Müller ;; An Herren Müller | 1
+X mcq grammar | কোন শব্দ n-Deklination নয়? | Which word does not follow the n-declension? | der Tisch সাধারণ বিশেষ্য: den Tisch। | der Tisch is a normal noun: den Tisch. |  | der Kollege ;; der Tisch ;; der Student | 1
+X mcq writing | চুক্তি বাতিলের চিঠি কীভাবে শুরু করবেন? | How do you start a cancellation letter? | Hiermit kündige ich … | Hiermit kündige ich … |  | Hiermit kündige ich meinen Vertrag. ;; Ich liebe meinen Vertrag. ;; Bitte schicken Sie mir einen Vertrag. | 0
+X listen_mcq listening | শুনুন: বিলটা কবের মধ্যে দিতে হবে? | Listen: by when must the bill be paid? | bis zum 20. Juni। | by 20 June. | Bitte überweisen Sie den Betrag von 89 Euro bis zum 20. Juni. | bis zum 2. Juni ;; bis zum 20. Juni ;; bis zum 20. Juli | 1
+X listen_mcq listening | শুনুন: প্রত্যাহারের জন্য কত দিন সময়? | Listen: how many days do you have to withdraw? | 14 Tage। | 14 days. | Sie können den Vertrag innerhalb von 14 Tagen ohne Grund widerrufen. | 7 Tage ;; 14 Tage ;; 30 Tage | 1
+X tf reading | পড়ুন: 'Die Kündigung muss spätestens drei Monate vor Ende der Laufzeit schriftlich bei uns eingehen.' — ফোন করেই বাতিল করা যাবে। | Read: 'Die Kündigung muss spätestens drei Monate vor Ende der Laufzeit schriftlich bei uns eingehen.' — You can cancel by phone. | schriftlich = লিখিত; ফোনে নয়। | schriftlich = in writing; not by phone. | false
+X mcq reading | পড়ুন: '2. Mahnung: Bitte zahlen Sie 45 € plus 5 € Mahngebühr bis 10.07.' — মোট কত দিতে হবে? | Read: '2. Mahnung: Bitte zahlen Sie 45 € plus 5 € Mahngebühr bis 10.07.' — How much must you pay in total? | ৪৫ + ৫ = ৫০ ইউরো। | 45 + 5 = 50 euros. |  | 45 € ;; 50 € ;; 5 € | 1
+X type writing | জার্মানে লিখুন: 'আমার বিলে একটা ভুল আছে।' | Write in German: 'There is a mistake in my bill.' | In meiner Rechnung ist ein Fehler. | In meiner Rechnung ist ein Fehler. | In meiner Rechnung ist ein Fehler. ;; In meiner Rechnung ist ein Fehler ;; Meine Rechnung hat einen Fehler.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | helfen + Dativ: dem Kollegen। | helfen + dative: dem Kollegen. | Ich helfe dem Kollegen bei der Arbeit.
