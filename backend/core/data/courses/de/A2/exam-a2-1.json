@@ -1,0 +1,1187 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "de-a2-exam-1",
+ "lang": "de",
+ "level": "A2",
+ "version": 1,
+ "title": {
+  "bn": "জার্মান A2 প্র্যাকটিস পরীক্ষা ১",
+  "en": "German A2 practice exam 1"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়",
+  "en": "Practice exam — written by Assisto, not an official exam or certificate"
+ },
+ "pass_pct": 60,
+ "modules": [
+  {
+   "id": "hoeren",
+   "skill": "listening",
+   "minutes": 30,
+   "title": {
+    "bn": "শোনা",
+    "en": "Listening"
+   },
+   "parts": [
+    {
+     "id": "h1",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটি ছোট ঘোষণা শুনবেন (স্টেশন, দোকান, রেডিও, ডাক্তারের চেম্বার)। প্রতিটি দুবার শোনা যাবে। সঠিক উত্তর বেছে নিন।",
+      "en": "You will hear five short announcements (station, shop, radio, doctor's surgery). You hear each twice. Choose the correct answer."
+     },
+     "questions": [
+      {
+       "id": "h1-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Achtung am Gleis 4: Der Regionalexpress nach Hannover, Abfahrt 8 Uhr 15, hat heute etwa 20 Minuten Verspätung. Grund ist eine Störung an einem Signal. Wir bitten um Entschuldigung.",
+       "prompt": {
+        "bn": "ট্রেনটি কেন দেরিতে আসছে?",
+        "en": "Why is the train late?"
+       },
+       "options": [
+        "Wegen einer Störung an einem Signal.",
+        "Weil das Wetter schlecht ist.",
+        "Weil der Zug zu voll ist."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "ঘোষণায় বলা হয়েছে: Grund ist eine Störung an einem Signal — একটি সিগন্যালে সমস্যা।",
+        "en": "The announcement says: the reason is a fault at a signal."
+       }
+      },
+      {
+       "id": "h1-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Liebe Kundinnen und Kunden, nur heute: Alle Getränke im Erdgeschoss sind 20 Prozent billiger. Unser Markt schließt heute schon um 18 Uhr, nicht wie immer um 20 Uhr.",
+       "prompt": {
+        "bn": "আজ সুপারমার্কেট কখন বন্ধ হবে?",
+        "en": "When does the supermarket close today?"
+       },
+       "options": [
+        "Um 20 Uhr.",
+        "Um 18 Uhr.",
+        "Um 8 Uhr."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "আজ 18 Uhr-এ বন্ধ হবে; 20 Uhr হলো সাধারণ সময়, আজ নয়।",
+        "en": "Today it closes at 18:00; 20:00 is the usual time, not today."
+       }
+      },
+      {
+       "id": "h1-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Und jetzt das Wetter für morgen: Am Vormittag regnet es im ganzen Land. Am Nachmittag kommt die Sonne, und es wird warm, bis 22 Grad. Am Abend kann es im Süden Gewitter geben.",
+       "prompt": {
+        "bn": "আগামীকাল বিকেলে আবহাওয়া কেমন হবে?",
+        "en": "What will the weather be like tomorrow afternoon?"
+       },
+       "options": [
+        "Es regnet den ganzen Tag.",
+        "Es ist sonnig und warm.",
+        "Es gibt Schnee."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Am Nachmittag kommt die Sonne — বিকেলে রোদ উঠবে, 22 ডিগ্রি পর্যন্ত গরম।",
+        "en": "In the afternoon the sun comes out and it gets warm, up to 22 degrees."
+       }
+      },
+      {
+       "id": "h1-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Sie sind mit der Praxis Dr. Becker verbunden. Wir haben vom 10. bis zum 21. Juli Urlaub. In dringenden Fällen gehen Sie bitte zu Dr. Hartmann in der Bahnhofstraße 12.",
+       "prompt": {
+        "bn": "ছুটির সময় জরুরি দরকারে রোগীরা কী করবেন?",
+        "en": "What should patients do in an urgent case during the holiday?"
+       },
+       "options": [
+        "Sie rufen später wieder an.",
+        "Sie gehen zu einer anderen Ärztin oder einem anderen Arzt.",
+        "Sie gehen ins Krankenhaus."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "জরুরি হলে Dr. Hartmann-এর কাছে যেতে বলা হয়েছে — অন্য একজন ডাক্তার।",
+        "en": "In urgent cases patients should go to Dr. Hartmann, another doctor."
+       }
+      },
+      {
+       "id": "h1-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Information für alle Fahrgäste: Wegen Bauarbeiten fährt die Straßenbahn Linie 3 am Wochenende nicht. Bitte nehmen Sie den Bus 63. Er fährt alle zehn Minuten ab Hauptbahnhof.",
+       "prompt": {
+        "bn": "সপ্তাহান্তে যাত্রীরা কী নেবেন?",
+        "en": "What should passengers take at the weekend?"
+       },
+       "options": [
+        "Die Straßenbahn Linie 3.",
+        "Den Bus 63.",
+        "Ein Taxi vom Hauptbahnhof."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "নির্মাণকাজের জন্য ট্রাম ৩ চলবে না; বাস 63 নিতে বলা হয়েছে।",
+        "en": "Tram line 3 does not run because of building work; passengers should take bus 63."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "plays": 1,
+     "instructions": {
+      "bn": "নতুন প্রতিবেশীর সাথে একটি কথোপকথন শুনবেন, একবার। বাক্যগুলো ঠিক (richtig) না ভুল (falsch)?",
+      "en": "You will hear a conversation with a new neighbour, once. Are the sentences true (richtig) or false (falsch)?"
+     },
+     "questions": [
+      {
+       "id": "h2-1",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Herr Weber: Guten Abend, Herr Rahman. Sind Sie neu hier im Haus?\nRafi: Guten Abend. Ja, ich bin letzte Woche eingezogen, in den zweiten Stock.\nHerr Weber: Willkommen! Ich bin Klaus Weber, ich wohne direkt unter Ihnen. Woher kommen Sie?\nRafi: Aus Bangladesch, aus Sylhet. Ich arbeite jetzt als Koch in einem Restaurant in der Stadt.\nHerr Weber: Ah, interessant! Übrigens: Der Müll wird hier am Dienstag abgeholt. Die gelben Säcke stellen Sie am Montagabend vor die Tür.\nRafi: Danke, das wusste ich noch nicht. Und wo kann ich meine Wäsche waschen?\nHerr Weber: Im Keller gibt es eine Waschmaschine. Sie brauchen dafür eine Karte vom Hausmeister.\nRafi: Super, dann gehe ich morgen zum Hausmeister. Vielen Dank, Herr Weber!",
+       "prompt": {
+        "bn": "Rafi wohnt schon ein Jahr in diesem Haus.",
+        "en": "Rafi has lived in this building for a year."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Rafi বলেছেন: ich bin letzte Woche eingezogen — তিনি গত সপ্তাহে উঠেছেন।",
+        "en": "Rafi says he moved in last week."
+       }
+      },
+      {
+       "id": "h2-2",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Herr Weber: Guten Abend, Herr Rahman. Sind Sie neu hier im Haus?\nRafi: Guten Abend. Ja, ich bin letzte Woche eingezogen, in den zweiten Stock.\nHerr Weber: Willkommen! Ich bin Klaus Weber, ich wohne direkt unter Ihnen. Woher kommen Sie?\nRafi: Aus Bangladesch, aus Sylhet. Ich arbeite jetzt als Koch in einem Restaurant in der Stadt.\nHerr Weber: Ah, interessant! Übrigens: Der Müll wird hier am Dienstag abgeholt. Die gelben Säcke stellen Sie am Montagabend vor die Tür.\nRafi: Danke, das wusste ich noch nicht. Und wo kann ich meine Wäsche waschen?\nHerr Weber: Im Keller gibt es eine Waschmaschine. Sie brauchen dafür eine Karte vom Hausmeister.\nRafi: Super, dann gehe ich morgen zum Hausmeister. Vielen Dank, Herr Weber!",
+       "prompt": {
+        "bn": "Herr Weber wohnt unter Rafi.",
+        "en": "Mr Weber lives below Rafi."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "ich wohne direkt unter Ihnen — ঠিক আপনার নিচের তলায় থাকি।",
+        "en": "'I live directly below you.'"
+       }
+      },
+      {
+       "id": "h2-3",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Herr Weber: Guten Abend, Herr Rahman. Sind Sie neu hier im Haus?\nRafi: Guten Abend. Ja, ich bin letzte Woche eingezogen, in den zweiten Stock.\nHerr Weber: Willkommen! Ich bin Klaus Weber, ich wohne direkt unter Ihnen. Woher kommen Sie?\nRafi: Aus Bangladesch, aus Sylhet. Ich arbeite jetzt als Koch in einem Restaurant in der Stadt.\nHerr Weber: Ah, interessant! Übrigens: Der Müll wird hier am Dienstag abgeholt. Die gelben Säcke stellen Sie am Montagabend vor die Tür.\nRafi: Danke, das wusste ich noch nicht. Und wo kann ich meine Wäsche waschen?\nHerr Weber: Im Keller gibt es eine Waschmaschine. Sie brauchen dafür eine Karte vom Hausmeister.\nRafi: Super, dann gehe ich morgen zum Hausmeister. Vielen Dank, Herr Weber!",
+       "prompt": {
+        "bn": "Rafi arbeitet in einem Krankenhaus.",
+        "en": "Rafi works in a hospital."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Rafi রেস্টুরেন্টে রাঁধুনি (Koch) হিসেবে কাজ করেন, হাসপাতালে নয়।",
+        "en": "Rafi works as a cook in a restaurant, not in a hospital."
+       }
+      },
+      {
+       "id": "h2-4",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Herr Weber: Guten Abend, Herr Rahman. Sind Sie neu hier im Haus?\nRafi: Guten Abend. Ja, ich bin letzte Woche eingezogen, in den zweiten Stock.\nHerr Weber: Willkommen! Ich bin Klaus Weber, ich wohne direkt unter Ihnen. Woher kommen Sie?\nRafi: Aus Bangladesch, aus Sylhet. Ich arbeite jetzt als Koch in einem Restaurant in der Stadt.\nHerr Weber: Ah, interessant! Übrigens: Der Müll wird hier am Dienstag abgeholt. Die gelben Säcke stellen Sie am Montagabend vor die Tür.\nRafi: Danke, das wusste ich noch nicht. Und wo kann ich meine Wäsche waschen?\nHerr Weber: Im Keller gibt es eine Waschmaschine. Sie brauchen dafür eine Karte vom Hausmeister.\nRafi: Super, dann gehe ich morgen zum Hausmeister. Vielen Dank, Herr Weber!",
+       "prompt": {
+        "bn": "Die gelben Säcke stellt man am Montagabend vor die Tür.",
+        "en": "You put the yellow bags outside on Monday evening."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Herr Weber ঠিক এটাই বলেছেন: am Montagabend vor die Tür — সোমবার সন্ধ্যায় দরজার সামনে।",
+        "en": "Mr Weber says exactly this: on Monday evening in front of the door."
+       }
+      },
+      {
+       "id": "h2-5",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Herr Weber: Guten Abend, Herr Rahman. Sind Sie neu hier im Haus?\nRafi: Guten Abend. Ja, ich bin letzte Woche eingezogen, in den zweiten Stock.\nHerr Weber: Willkommen! Ich bin Klaus Weber, ich wohne direkt unter Ihnen. Woher kommen Sie?\nRafi: Aus Bangladesch, aus Sylhet. Ich arbeite jetzt als Koch in einem Restaurant in der Stadt.\nHerr Weber: Ah, interessant! Übrigens: Der Müll wird hier am Dienstag abgeholt. Die gelben Säcke stellen Sie am Montagabend vor die Tür.\nRafi: Danke, das wusste ich noch nicht. Und wo kann ich meine Wäsche waschen?\nHerr Weber: Im Keller gibt es eine Waschmaschine. Sie brauchen dafür eine Karte vom Hausmeister.\nRafi: Super, dann gehe ich morgen zum Hausmeister. Vielen Dank, Herr Weber!",
+       "prompt": {
+        "bn": "Für die Waschmaschine braucht man eine Karte.",
+        "en": "You need a card for the washing machine."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Sie brauchen dafür eine Karte vom Hausmeister — হাউসমাইস্টারের কাছ থেকে কার্ড লাগে।",
+        "en": "You need a card from the caretaker for it."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটি ফোন মেসেজ শুনবেন। প্রতিটি দুবার শোনা যাবে। সঠিক উত্তর বেছে নিন।",
+      "en": "You will hear five phone messages. You hear each twice. Choose the correct answer."
+     },
+     "questions": [
+      {
+       "id": "h3-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Mina, hier ist Nusrat. Ich kann heute leider nicht zum Sprachkurs kommen, mein Sohn ist krank. Kannst du mir bitte die Hausaufgaben schicken? Am besten per Foto. Danke dir!",
+       "prompt": {
+        "bn": "Nusrat কী চান?",
+        "en": "What does Nusrat want?"
+       },
+       "options": [
+        "Mina soll sie zum Arzt fahren.",
+        "Mina soll ihr die Hausaufgaben schicken.",
+        "Mina soll auf ihren Sohn aufpassen."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Kannst du mir bitte die Hausaufgaben schicken? — বাড়ির কাজ পাঠাতে বলেছেন।",
+        "en": "She asks Mina to send her the homework."
+       }
+      },
+      {
+       "id": "h3-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Guten Tag, Herr Hossain, hier ist Frau Klein vom Bürgeramt. Für Ihre Anmeldung fehlt noch die Bestätigung von Ihrem Vermieter. Bitte bringen Sie das Formular bis Freitag vorbei. Wir haben von 8 bis 12 Uhr geöffnet.",
+       "prompt": {
+        "bn": "Herr Hossain-কে কী আনতে হবে?",
+        "en": "What does Mr Hossain have to bring?"
+       },
+       "options": [
+        "Seinen Reisepass.",
+        "Ein Foto.",
+        "Die Bestätigung vom Vermieter."
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "নিবন্ধনের জন্য বাড়িওয়ালার নিশ্চয়তাপত্র (Bestätigung vom Vermieter) এখনো বাকি।",
+        "en": "The confirmation from his landlord is still missing for the registration."
+       }
+      },
+      {
+       "id": "h3-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Karim, Tanvir hier. Das Fußballspiel am Samstag ist nicht um 15 Uhr, sondern schon um 14 Uhr. Wir treffen uns um halb zwei vor dem Sportplatz. Bring bitte etwas zu trinken mit!",
+       "prompt": {
+        "bn": "ওরা কখন দেখা করবে?",
+        "en": "When will they meet?"
+       },
+       "options": [
+        "Um 13 Uhr 30.",
+        "Um 14 Uhr.",
+        "Um 15 Uhr."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "um halb zwei = দেড়টা, অর্থাৎ 13:30; খেলা শুরু 14 Uhr-এ।",
+        "en": "'Halb zwei' means 1:30 pm (13:30); the match starts at 14:00."
+       }
+      },
+      {
+       "id": "h3-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Guten Morgen, hier ist die Zahnarztpraxis Schneider. Herr Ahmed, wir müssen Ihren Termin am Mittwoch leider absagen. Die Ärztin ist krank. Können Sie am Donnerstag um 9 Uhr kommen? Bitte rufen Sie uns zurück.",
+       "prompt": {
+        "bn": "Herr Ahmed-কে কী করতে হবে?",
+        "en": "What does Mr Ahmed have to do?"
+       },
+       "options": [
+        "Am Mittwoch in die Praxis gehen.",
+        "Die Praxis zurückrufen.",
+        "Eine E-Mail schreiben."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "শেষে বলা হয়েছে: Bitte rufen Sie uns zurück — আমাদের আবার ফোন করুন।",
+        "en": "At the end they say: please call us back."
+       }
+      },
+      {
+       "id": "h3-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo, hier ist Sabine Wolf von der Firma Krüger Logistik. Vielen Dank für Ihre Bewerbung. Wir möchten Sie gern kennenlernen. Haben Sie nächste Woche am Dienstag Zeit für ein Gespräch? Bitte bringen Sie Ihre Zeugnisse mit.",
+       "prompt": {
+        "bn": "Sabine Wolf কেন ফোন করেছেন?",
+        "en": "Why is Sabine Wolf calling?"
+       },
+       "options": [
+        "Sie lädt zu einem Vorstellungsgespräch ein.",
+        "Sie sagt eine Bewerbung ab.",
+        "Sie sucht eine Wohnung."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "Haben Sie Zeit für ein Gespräch? — চাকরির সাক্ষাৎকারের দাওয়াত।",
+        "en": "She invites the applicant to a job interview."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "plays": 2,
+     "instructions": {
+      "bn": "রেডিওতে একটি সাক্ষাৎকার শুনবেন: জার্মানিতে কাজ করা একজন বাংলাদেশি নার্স। দুবার শোনা যাবে। প্রশ্নের উত্তর দিন।",
+      "en": "You will hear a radio interview with a Bangladeshi nurse working in Germany. You hear it twice. Answer the questions."
+     },
+     "questions": [
+      {
+       "id": "h4-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Moderatorin: Heute ist Farzana Akter bei uns im Studio. Frau Akter, Sie kommen aus Bangladesch und arbeiten in Köln. Was machen Sie beruflich?\nFarzana: Ich bin Pflegefachfrau. Ich arbeite seit zwei Jahren in einem Altenheim.\nModeratorin: Wie haben Sie Deutsch gelernt?\nFarzana: Zuerst in Dhaka, in einem Sprachkurs. Hier in Köln habe ich dann noch einen Kurs für Pflege gemacht. Am Anfang war es schwer, weil die alten Leute oft schnell oder Dialekt sprechen.\nModeratorin: Was gefällt Ihnen an Ihrer Arbeit?\nFarzana: Die Menschen! Viele Bewohner erzählen mir Geschichten aus ihrem Leben. Das finde ich schön. Nicht so schön ist der Schichtdienst, besonders die Nachtschicht.\nModeratorin: Und in der Freizeit?\nFarzana: Am Wochenende koche ich gern mit Freundinnen. Und im Sommer fahre ich mit dem Fahrrad am Rhein entlang.",
+       "prompt": {
+        "bn": "Farzana কোথায় কাজ করেন?",
+        "en": "Where does Farzana work?"
+       },
+       "options": [
+        "In einem Krankenhaus in Dhaka.",
+        "In einem Altenheim in Köln.",
+        "In einem Restaurant am Rhein."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Ich arbeite seit zwei Jahren in einem Altenheim — কোলনের একটি বৃদ্ধাশ্রমে।",
+        "en": "She has worked in a care home in Cologne for two years."
+       }
+      },
+      {
+       "id": "h4-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Moderatorin: Heute ist Farzana Akter bei uns im Studio. Frau Akter, Sie kommen aus Bangladesch und arbeiten in Köln. Was machen Sie beruflich?\nFarzana: Ich bin Pflegefachfrau. Ich arbeite seit zwei Jahren in einem Altenheim.\nModeratorin: Wie haben Sie Deutsch gelernt?\nFarzana: Zuerst in Dhaka, in einem Sprachkurs. Hier in Köln habe ich dann noch einen Kurs für Pflege gemacht. Am Anfang war es schwer, weil die alten Leute oft schnell oder Dialekt sprechen.\nModeratorin: Was gefällt Ihnen an Ihrer Arbeit?\nFarzana: Die Menschen! Viele Bewohner erzählen mir Geschichten aus ihrem Leben. Das finde ich schön. Nicht so schön ist der Schichtdienst, besonders die Nachtschicht.\nModeratorin: Und in der Freizeit?\nFarzana: Am Wochenende koche ich gern mit Freundinnen. Und im Sommer fahre ich mit dem Fahrrad am Rhein entlang.",
+       "prompt": {
+        "bn": "Farzana প্রথমে কোথায় জার্মান শিখেছেন?",
+        "en": "Where did Farzana first learn German?"
+       },
+       "options": [
+        "In Köln an der Uni.",
+        "In einem Sprachkurs in Dhaka.",
+        "Im Internet."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Zuerst in Dhaka, in einem Sprachkurs — প্রথমে ঢাকায় একটি ভাষা কোর্সে।",
+        "en": "First in Dhaka, in a language course."
+       }
+      },
+      {
+       "id": "h4-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Moderatorin: Heute ist Farzana Akter bei uns im Studio. Frau Akter, Sie kommen aus Bangladesch und arbeiten in Köln. Was machen Sie beruflich?\nFarzana: Ich bin Pflegefachfrau. Ich arbeite seit zwei Jahren in einem Altenheim.\nModeratorin: Wie haben Sie Deutsch gelernt?\nFarzana: Zuerst in Dhaka, in einem Sprachkurs. Hier in Köln habe ich dann noch einen Kurs für Pflege gemacht. Am Anfang war es schwer, weil die alten Leute oft schnell oder Dialekt sprechen.\nModeratorin: Was gefällt Ihnen an Ihrer Arbeit?\nFarzana: Die Menschen! Viele Bewohner erzählen mir Geschichten aus ihrem Leben. Das finde ich schön. Nicht so schön ist der Schichtdienst, besonders die Nachtschicht.\nModeratorin: Und in der Freizeit?\nFarzana: Am Wochenende koche ich gern mit Freundinnen. Und im Sommer fahre ich mit dem Fahrrad am Rhein entlang.",
+       "prompt": {
+        "bn": "শুরুতে কাজটা কেন কঠিন ছিল?",
+        "en": "Why was it difficult at the beginning?"
+       },
+       "options": [
+        "Weil die Kolleginnen unfreundlich waren.",
+        "Weil die alten Leute schnell oder Dialekt sprechen.",
+        "Weil die Arbeit sehr weit weg war."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "weil-বাক্যে কারণ: বয়স্ক মানুষরা প্রায়ই দ্রুত বা আঞ্চলিক ভাষায় কথা বলেন।",
+        "en": "The weil clause gives the reason: the old people often speak fast or in dialect."
+       }
+      },
+      {
+       "id": "h4-4",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Moderatorin: Heute ist Farzana Akter bei uns im Studio. Frau Akter, Sie kommen aus Bangladesch und arbeiten in Köln. Was machen Sie beruflich?\nFarzana: Ich bin Pflegefachfrau. Ich arbeite seit zwei Jahren in einem Altenheim.\nModeratorin: Wie haben Sie Deutsch gelernt?\nFarzana: Zuerst in Dhaka, in einem Sprachkurs. Hier in Köln habe ich dann noch einen Kurs für Pflege gemacht. Am Anfang war es schwer, weil die alten Leute oft schnell oder Dialekt sprechen.\nModeratorin: Was gefällt Ihnen an Ihrer Arbeit?\nFarzana: Die Menschen! Viele Bewohner erzählen mir Geschichten aus ihrem Leben. Das finde ich schön. Nicht so schön ist der Schichtdienst, besonders die Nachtschicht.\nModeratorin: Und in der Freizeit?\nFarzana: Am Wochenende koche ich gern mit Freundinnen. Und im Sommer fahre ich mit dem Fahrrad am Rhein entlang.",
+       "prompt": {
+        "bn": "Farzana mag die Nachtschicht sehr.",
+        "en": "Farzana likes the night shift very much."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "তিনি বলেছেন শিফটের কাজ, বিশেষ করে রাতের শিফট, ভালো লাগে না (nicht so schön)।",
+        "en": "She says shift work, especially the night shift, is not so nice."
+       }
+      },
+      {
+       "id": "h4-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Moderatorin: Heute ist Farzana Akter bei uns im Studio. Frau Akter, Sie kommen aus Bangladesch und arbeiten in Köln. Was machen Sie beruflich?\nFarzana: Ich bin Pflegefachfrau. Ich arbeite seit zwei Jahren in einem Altenheim.\nModeratorin: Wie haben Sie Deutsch gelernt?\nFarzana: Zuerst in Dhaka, in einem Sprachkurs. Hier in Köln habe ich dann noch einen Kurs für Pflege gemacht. Am Anfang war es schwer, weil die alten Leute oft schnell oder Dialekt sprechen.\nModeratorin: Was gefällt Ihnen an Ihrer Arbeit?\nFarzana: Die Menschen! Viele Bewohner erzählen mir Geschichten aus ihrem Leben. Das finde ich schön. Nicht so schön ist der Schichtdienst, besonders die Nachtschicht.\nModeratorin: Und in der Freizeit?\nFarzana: Am Wochenende koche ich gern mit Freundinnen. Und im Sommer fahre ich mit dem Fahrrad am Rhein entlang.",
+       "prompt": {
+        "bn": "গ্রীষ্মকালে Farzana কী করেন?",
+        "en": "What does Farzana do in summer?"
+       },
+       "options": [
+        "Sie fährt Fahrrad am Rhein.",
+        "Sie fliegt nach Bangladesch.",
+        "Sie macht einen Kochkurs."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "im Sommer fahre ich mit dem Fahrrad am Rhein entlang — রাইন নদীর ধারে সাইকেল চালান।",
+        "en": "In summer she rides her bike along the Rhine."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lesen",
+   "skill": "reading",
+   "minutes": 30,
+   "title": {
+    "bn": "পড়া",
+    "en": "Reading"
+   },
+   "parts": [
+    {
+     "id": "l1",
+     "instructions": {
+      "bn": "পত্রিকার ছোট প্রতিবেদনটি পড়ুন আর প্রশ্নের উত্তর দিন।",
+      "en": "Read the short newspaper article and answer the questions."
+     },
+     "text": {
+      "target": "Neuer Sprachtreff in Leipzig\nSeit März gibt es in der Stadtbibliothek Leipzig einen Sprachtreff. Jeden Mittwoch von 17 bis 19 Uhr treffen sich dort Menschen aus vielen Ländern und sprechen zusammen Deutsch. Die Idee hatte Petra Lange, eine Lehrerin in Rente. „Viele Leute lernen im Kurs gut Grammatik, aber sie haben im Alltag wenig Kontakt mit Deutschen“, sagt sie. Beim Sprachtreff sitzen immer vier oder fünf Personen an einem Tisch, mit einer Helferin oder einem Helfer aus Leipzig. Sie sprechen über einfache Themen: Arbeit, Familie, Essen, Wohnungssuche. Der Kaffee und der Tee sind kostenlos, Kuchen kostet einen Euro. Imran aus Khulna kommt jede Woche. „Hier habe ich keine Angst vor Fehlern“, erzählt er. „Und ich habe schon zwei gute Freunde gefunden.“ Eine Anmeldung ist nicht nötig.",
+      "bn": "লাইপজিগে নতুন ভাষা আড্ডা\nমার্চ থেকে লাইপজিগের নগর লাইব্রেরিতে একটি ভাষা আড্ডা আছে। প্রতি বুধবার বিকেল ৫টা থেকে সন্ধ্যা ৭টা পর্যন্ত অনেক দেশের মানুষ সেখানে দেখা করে একসাথে জার্মান বলেন। ধারণাটা অবসরপ্রাপ্ত শিক্ষিকা পেত্রা লাঙ্গের। তিনি বলেন, „অনেকে কোর্সে ভালো ব্যাকরণ শেখেন, কিন্তু দৈনন্দিন জীবনে জার্মানদের সাথে যোগাযোগ কম।“ আড্ডায় প্রতি টেবিলে চার-পাঁচজন বসেন, সাথে লাইপজিগের একজন সহায়ক। তাঁরা সহজ বিষয়ে কথা বলেন: কাজ, পরিবার, খাবার, বাসা খোঁজা। কফি আর চা বিনামূল্যে, কেক ১ ইউরো। খুলনার ইমরান প্রতি সপ্তাহে আসেন। „এখানে ভুল করতে ভয় লাগে না“, তিনি বলেন। „আর আমি দুজন ভালো বন্ধুও পেয়েছি।“ আগে নাম লেখানোর দরকার নেই।",
+      "en": "New language meetup in Leipzig\nSince March there has been a language meetup in Leipzig city library. Every Wednesday from 17:00 to 19:00 people from many countries meet there and speak German together. The idea came from Petra Lange, a retired teacher. \"Many people learn grammar well in the course, but they have little contact with Germans in everyday life,\" she says. At the meetup four or five people always sit at one table, with a helper from Leipzig. They talk about simple topics: work, family, food, looking for a flat. Coffee and tea are free; cake costs 1 euro. Imran from Khulna comes every week. \"Here I am not afraid of mistakes,\" he says. \"And I have already found two good friends.\" No registration is needed."
+     },
+     "questions": [
+      {
+       "id": "l1-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ভাষা আড্ডা কখন হয়?",
+        "en": "When does the language meetup take place?"
+       },
+       "options": [
+        "Jeden Montag am Vormittag.",
+        "Jeden Mittwoch von 17 bis 19 Uhr.",
+        "Nur im März."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "লেখায় আছে: Jeden Mittwoch von 17 bis 19 Uhr।",
+        "en": "The text says: every Wednesday from 17:00 to 19:00."
+       }
+      },
+      {
+       "id": "l1-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Petra Lange কে?",
+        "en": "Who is Petra Lange?"
+       },
+       "options": [
+        "Eine Lehrerin in Rente.",
+        "Eine Studentin aus Khulna.",
+        "Die Chefin der Bibliothek."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "eine Lehrerin in Rente = অবসরপ্রাপ্ত শিক্ষিকা।",
+        "en": "'Eine Lehrerin in Rente' means a retired teacher."
+       }
+      },
+      {
+       "id": "l1-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Kaffee und Tee kosten einen Euro.",
+        "en": "Coffee and tea cost one euro."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "কফি আর চা বিনামূল্যে (kostenlos); ১ ইউরো লাগে শুধু কেকের জন্য।",
+        "en": "Coffee and tea are free; only cake costs one euro."
+       }
+      },
+      {
+       "id": "l1-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Imran hat beim Sprachtreff Freunde gefunden.",
+        "en": "Imran has found friends at the language meetup."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Imran বলেছেন: ich habe schon zwei gute Freunde gefunden।",
+        "en": "Imran says he has already found two good friends."
+       }
+      },
+      {
+       "id": "l1-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Man muss sich vorher anmelden.",
+        "en": "You have to register in advance."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "শেষ বাক্য: Eine Anmeldung ist nicht nötig — নাম লেখানোর দরকার নেই।",
+        "en": "Last sentence: no registration is needed."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "instructions": {
+      "bn": "পাঁচজন মানুষ কিছু খুঁজছেন। প্রত্যেকের জন্য সবচেয়ে মানানসই বিজ্ঞাপন বেছে নিন।",
+      "en": "Five people are looking for something. Choose the best ad for each person."
+     },
+     "questions": [
+      {
+       "id": "l2-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Mina শনিবার সকালে একটি জার্মান কোর্স খুঁজছেন, কারণ সপ্তাহে তিনি কাজ করেন। কোন বিজ্ঞাপনটি মানানসই?",
+        "en": "Mina is looking for a German course on Saturday mornings because she works during the week. Which ad fits?"
+       },
+       "options": [
+        "Deutschkurs A2, Montag bis Freitag, 9 bis 12 Uhr, Volkshochschule.",
+        "Deutschkurs A2 am Wochenende: samstags 9 bis 13 Uhr, Sprachschule Lingua.",
+        "Englischkurs für Anfänger, samstags 10 Uhr, Online."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "শনিবার সকালের জার্মান কোর্স শুধু দ্বিতীয় বিজ্ঞাপনে আছে।",
+        "en": "Only the second ad offers a German course on Saturday mornings."
+       }
+      },
+      {
+       "id": "l2-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Karim তাঁর পরিবারের জন্য তিন রুমের একটা বাসা চান, বাগান থাকলে ভালো। কোনটি?",
+        "en": "Karim wants a three-room flat for his family, ideally with a garden. Which one?"
+       },
+       "options": [
+        "1-Zimmer-Apartment, möbliert, Stadtmitte, 450 Euro warm.",
+        "3-Zimmer-Wohnung im Erdgeschoss mit kleinem Garten, 820 Euro kalt.",
+        "Zimmer in WG frei, 2 Studentinnen suchen Mitbewohnerin."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "৩ রুম আর বাগান (Garten) — দ্বিতীয় বিজ্ঞাপন।",
+        "en": "Three rooms and a garden: the second ad."
+       }
+      },
+      {
+       "id": "l2-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Tanvir-এর একটা পুরোনো সাইকেল লাগবে, কিন্তু টাকা কম। কোনটি?",
+        "en": "Tanvir needs a used bike but has little money. Which one?"
+       },
+       "options": [
+        "Fahrradmarkt am Sonntag: gebrauchte Fahrräder ab 40 Euro.",
+        "Neue E-Bikes im Angebot, nur 1500 Euro.",
+        "Fahrradreparatur in 24 Stunden, Termin online."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "gebrauchte Fahrräder ab 40 Euro = পুরোনো সাইকেল, ৪০ ইউরো থেকে — সস্তা।",
+        "en": "Used bikes from 40 euros: cheap and second-hand."
+       }
+      },
+      {
+       "id": "l2-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Nusrat-এর ছোট মেয়ে প্রতি বিকেলে স্কুলের পরে ব্যস্ত থাকবে, এমন কিছু খুঁজছেন — খেলাধুলা হলে ভালো। কোনটি?",
+        "en": "Nusrat is looking for an afternoon activity for her young daughter after school, ideally sport. Which one?"
+       },
+       "options": [
+        "Yoga für Erwachsene, Dienstag 19 Uhr.",
+        "Kinderturnen für 6- bis 10-Jährige, montags und donnerstags 15 Uhr.",
+        "Seniorentreff mit Kaffee und Kuchen, jeden Freitag."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Kinderturnen = বাচ্চাদের ব্যায়াম/খেলাধুলা, বিকেল ৩টায়।",
+        "en": "'Kinderturnen' is gymnastics for children, at 15:00."
+       }
+      },
+      {
+       "id": "l2-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Rafi রেস্টুরেন্টে সন্ধ্যায় কাজের পাশাপাশি দিনের বেলায় একটা খণ্ডকালীন কাজ চান। কোনটি?",
+        "en": "Rafi works evenings in a restaurant and wants a part-time job during the day. Which one?"
+       },
+       "options": [
+        "Bäckerei sucht Verkäufer, Teilzeit, 6 bis 11 Uhr.",
+        "Nachtportier für Hotel gesucht, Vollzeit, 22 bis 6 Uhr.",
+        "Koch für Restaurant gesucht, Vollzeit, abends."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "দিনের বেলায়, Teilzeit (খণ্ডকালীন): বেকারির কাজ সকাল ৬টা-১১টা।",
+        "en": "Daytime and part-time: the bakery job from 6 to 11."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "instructions": {
+      "bn": "ই-মেইলটি পড়ুন আর প্রশ্নের উত্তর দিন।",
+      "en": "Read the e-mail and answer the questions."
+     },
+     "text": {
+      "target": "Betreff: Ihr Praktikum bei uns\nSehr geehrter Herr Islam,\nvielen Dank für Ihr Interesse an einem Praktikum in unserer Autowerkstatt. Wir freuen uns, dass Sie ab dem 1. September vier Wochen bei uns arbeiten möchten. Ihre Arbeitszeit ist von Montag bis Freitag, 7:30 bis 16 Uhr. Am ersten Tag kommen Sie bitte um 8 Uhr ins Büro zu mir, nicht direkt in die Werkstatt. Bitte bringen Sie Ihren Ausweis und Ihre Krankenversicherungskarte mit. Arbeitskleidung und Schuhe bekommen Sie von uns. Mittagessen können Sie in unserer Kantine für 4 Euro kaufen. Wenn Sie noch Fragen haben, schreiben Sie mir gern oder rufen Sie an.\nMit freundlichen Grüßen\nAndrea Neumann, Personalabteilung",
+      "bn": "বিষয়: আমাদের এখানে আপনার ইন্টার্নশিপ\nপ্রিয় জনাব ইসলাম,\nআমাদের গাড়ি মেরামতের কারখানায় ইন্টার্নশিপে আগ্রহের জন্য অনেক ধন্যবাদ। আমরা খুশি যে আপনি ১ সেপ্টেম্বর থেকে চার সপ্তাহ আমাদের এখানে কাজ করতে চান। আপনার কাজের সময় সোমবার থেকে শুক্রবার, সকাল ৭:৩০ থেকে বিকেল ৪টা (১৬টা)। প্রথম দিন দয়া করে সকাল ৮টায় আমার অফিসে আসবেন, সরাসরি কারখানায় নয়। আপনার পরিচয়পত্র আর স্বাস্থ্যবিমা কার্ড সাথে আনবেন। কাজের পোশাক আর জুতা আমরা দেব। দুপুরের খাবার আমাদের ক্যান্টিনে ৪ ইউরোতে কিনতে পারবেন। আর কোনো প্রশ্ন থাকলে আমাকে লিখুন বা ফোন করুন।\nশুভেচ্ছাসহ\nআন্দ্রেয়া নয়মান, মানবসম্পদ বিভাগ",
+      "en": "Subject: Your internship with us\nDear Mr Islam,\nThank you very much for your interest in an internship in our car repair workshop. We are happy that you want to work with us for four weeks from 1 September. Your working hours are Monday to Friday, 7:30 to 16:00. On the first day please come to my office at 8:00, not directly to the workshop. Please bring your ID and your health insurance card. You will get work clothes and shoes from us. You can buy lunch in our canteen for 4 euros. If you have any more questions, feel free to write to me or call.\nKind regards\nAndrea Neumann, Human Resources"
+     },
+     "questions": [
+      {
+       "id": "l3-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Herr Islam macht vier Wochen ein Praktikum.",
+        "en": "Mr Islam is doing a four-week internship."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "vier Wochen bei uns arbeiten — চার সপ্তাহ।",
+        "en": "'Work with us for four weeks.'"
+       }
+      },
+      {
+       "id": "l3-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "প্রথম দিন Herr Islam কোথায় যাবেন?",
+        "en": "Where does Mr Islam go on the first day?"
+       },
+       "options": [
+        "Direkt in die Werkstatt.",
+        "Ins Büro von Frau Neumann.",
+        "In die Kantine."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Am ersten Tag kommen Sie bitte um 8 Uhr ins Büro zu mir — অফিসে, কারখানায় নয়।",
+        "en": "On the first day he comes to her office at 8:00, not to the workshop."
+       }
+      },
+      {
+       "id": "l3-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "প্রথম দিন কখন আসতে হবে?",
+        "en": "What time must he come on the first day?"
+       },
+       "options": [
+        "Um 7:30 Uhr.",
+        "Um 8 Uhr.",
+        "Um 16 Uhr."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "সাধারণ কাজ শুরু 7:30-এ, কিন্তু প্রথম দিন 8 Uhr-এ।",
+        "en": "Work usually starts at 7:30, but on the first day at 8:00."
+       }
+      },
+      {
+       "id": "l3-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "Herr Islam muss eigene Arbeitsschuhe mitbringen.",
+        "en": "Mr Islam has to bring his own work shoes."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Arbeitskleidung und Schuhe bekommen Sie von uns — কোম্পানিই দেবে।",
+        "en": "The company gives him work clothes and shoes."
+       }
+      },
+      {
+       "id": "l3-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "In der Kantine kostet das Mittagessen 4 Euro.",
+        "en": "Lunch in the canteen costs 4 euros."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Mittagessen ... für 4 Euro — ৪ ইউরো।",
+        "en": "Lunch is 4 euros."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l4",
+     "instructions": {
+      "bn": "নোটিশ আর সাইনগুলো পড়ুন। সঠিক উত্তর বেছে নিন বা ঠিক/ভুল বলুন।",
+      "en": "Read the notices and signs. Choose the correct answer or say true/false."
+     },
+     "questions": [
+      {
+       "id": "l4-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "নোটিশ: „Liebe Hausbewohner, am Donnerstag von 9 bis 14 Uhr gibt es kein Wasser. Grund: Reparatur im Keller. Ihre Hausverwaltung.“ — এর মানে কী?",
+        "en": "Notice: \"Dear residents, on Thursday from 9 to 14 there is no water. Reason: repair in the basement. Your property management.\" What does it mean?"
+       },
+       "options": [
+        "Am Donnerstag gibt es einige Stunden kein Wasser.",
+        "Der Keller ist am Donnerstag geschlossen.",
+        "Die Hausverwaltung hat am Donnerstag Urlaub."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "বৃহস্পতিবার সকাল ৯টা থেকে দুপুর ২টা পর্যন্ত পানি থাকবে না।",
+        "en": "On Thursday there is no water from 9 to 14, that is for a few hours."
+       }
+      },
+      {
+       "id": "l4-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সাইন: „Bürgeramt – Termine nur online. Ohne Termin keine Bedienung.“ — বিবৃতি: Man kann ohne Termin ins Bürgeramt kommen und warten.",
+        "en": "Sign: \"Citizens' office – appointments online only. No service without an appointment.\" Statement: You can come to the office without an appointment and wait."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Ohne Termin keine Bedienung — অ্যাপয়েন্টমেন্ট ছাড়া সেবা দেওয়া হয় না।",
+        "en": "No service without an appointment."
+       }
+      },
+      {
+       "id": "l4-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফার্মেসির দরজায়: „Heute Notdienst: Apotheke am Markt, Marktplatz 5, bis 8 Uhr morgens.“ — বিবৃতি: Heute Nacht kann man in der Apotheke am Markt Medikamente kaufen.",
+        "en": "On a pharmacy door: \"Emergency service today: Market Pharmacy, Marktplatz 5, until 8 in the morning.\" Statement: Tonight you can buy medicine at the Market Pharmacy."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Notdienst = জরুরি সেবা; সকাল ৮টা পর্যন্ত খোলা, তাই রাতেও ওষুধ পাওয়া যাবে।",
+        "en": "'Notdienst' is the emergency service; open until 8 am, so also at night."
+       }
+      },
+      {
+       "id": "l4-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ট্রেনে: „Ruhebereich – bitte nicht telefonieren und leise sprechen.“ — এখানে কী করা যাবে?",
+        "en": "On a train: \"Quiet zone – please do not make phone calls and speak quietly.\" What can you do here?"
+       },
+       "options": [
+        "Laut Musik hören.",
+        "Ein Buch lesen.",
+        "Mit dem Handy telefonieren."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "শান্ত এলাকায় ফোন বা জোরে কথা চলবে না; বই পড়া ঠিক আছে।",
+        "en": "In the quiet zone no calls or loud talking; reading a book is fine."
+       }
+      },
+      {
+       "id": "l4-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কাজের জায়গায় নোটিশ: „Team-Besprechung verschoben: nicht am Montag, sondern am Dienstag um 10 Uhr im Raum 2.“ — বিবৃতি: Die Besprechung ist am Montag.",
+        "en": "Notice at work: \"Team meeting moved: not on Monday but on Tuesday at 10 in room 2.\" Statement: The meeting is on Monday."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "সভা সরিয়ে মঙ্গলবার (Dienstag) করা হয়েছে, সোমবার নয়।",
+        "en": "The meeting was moved to Tuesday, not Monday."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreiben",
+   "skill": "writing",
+   "minutes": 30,
+   "title": {
+    "bn": "লেখা",
+    "en": "Writing"
+   },
+   "parts": [
+    {
+     "id": "s1",
+     "instructions": {
+      "bn": "ছোট একটি মেসেজ লিখুন (প্রায় ২০–৩০ শব্দ)। তিনটি বিষয়ই লিখবেন।",
+      "en": "Write a short message (about 20–30 words). Cover all three points."
+     },
+     "task": {
+      "bn": "আপনি আজ সন্ধ্যায় সহকর্মী Lukas-এর সাথে সিনেমায় যাওয়ার কথা ছিল, কিন্তু আপনাকে বেশি সময় কাজ করতে হবে। Lukas-কে SMS লিখুন: (১) দুঃখ প্রকাশ করুন আর বলুন আপনি আসতে পারবেন না, (২) কারণ লিখুন, (৩) অন্য একটি দিন প্রস্তাব করুন।",
+      "en": "You were going to the cinema with your colleague Lukas this evening, but you have to work longer. Write Lukas an SMS: (1) say sorry and that you cannot come, (2) give the reason, (3) suggest another day."
+     },
+     "min_words": 20,
+     "checks": [
+      {
+       "any": [
+        "tut mir leid",
+        "leider",
+        "entschuldigung",
+        "sorry",
+        "kann nicht",
+        "nicht kommen"
+       ],
+       "bn": "দুঃখ প্রকাশ / আসতে না পারার কথা",
+       "en": "Says sorry / cannot come"
+      },
+      {
+       "any": [
+        "weil",
+        "muss",
+        "arbeiten",
+        "länger",
+        "überstunden",
+        "schicht"
+       ],
+       "bn": "কারণ বলেছেন (যেমন weil ich länger arbeiten muss)",
+       "en": "Gives the reason (e.g. weil ich länger arbeiten muss)"
+      },
+      {
+       "any": [
+        "montag",
+        "dienstag",
+        "mittwoch",
+        "donnerstag",
+        "freitag",
+        "samstag",
+        "sonntag",
+        "morgen",
+        "wochenende",
+        "nächste woche",
+        "hast du"
+       ],
+       "bn": "অন্য দিন প্রস্তাব করেছেন",
+       "en": "Suggests another day"
+      }
+     ],
+     "model": {
+      "target": "Hallo Lukas, es tut mir leid, aber ich kann heute Abend nicht ins Kino kommen, weil ich länger arbeiten muss. Hast du am Samstag Zeit? Dann können wir zusammen gehen. Viele Grüße, Rafi",
+      "bn": "হাই লুকাস, দুঃখিত, আজ সন্ধ্যায় সিনেমায় আসতে পারছি না, কারণ আমাকে বেশি সময় কাজ করতে হবে। তোমার কি শনিবার সময় আছে? তাহলে আমরা একসাথে যেতে পারি। শুভেচ্ছা, রাফি",
+      "en": "Hi Lukas, I'm sorry, but I can't come to the cinema this evening because I have to work longer. Are you free on Saturday? Then we can go together. Best wishes, Rafi"
+     }
+    },
+    {
+     "id": "s2",
+     "instructions": {
+      "bn": "একটি আধা-আনুষ্ঠানিক ই-মেইল লিখুন (প্রায় ৩০–৪০ শব্দ)। সঠিক সম্বোধন ও সমাপ্তি দিন, তিনটি বিষয়ই লিখবেন।",
+      "en": "Write a semi-formal e-mail (about 30–40 words). Use a correct greeting and ending and cover all three points."
+     },
+     "task": {
+      "bn": "আপনার বাসায় তিন দিন ধরে হিটার কাজ করছে না। বাড়ির ব্যবস্থাপক Herr Schmidt-কে ই-মেইল লিখুন: (১) সমস্যাটা বলুন, (২) কবে থেকে, (৩) কখন কোনো টেকনিশিয়ান আসতে পারেন জিজ্ঞেস করুন / আপনি কখন বাসায় থাকেন বলুন।",
+      "en": "The heating in your flat has not worked for three days. Write to the property manager Mr Schmidt: (1) describe the problem, (2) say since when, (3) ask when a technician can come / say when you are at home."
+     },
+     "min_words": 30,
+     "checks": [
+      {
+       "any": [
+        "sehr geehrter herr schmidt",
+        "sehr geehrter",
+        "guten tag herr schmidt"
+       ],
+       "bn": "আনুষ্ঠানিক সম্বোধন (Sehr geehrter Herr Schmidt)",
+       "en": "Formal greeting (Sehr geehrter Herr Schmidt)"
+      },
+      {
+       "any": [
+        "heizung",
+        "funktioniert nicht",
+        "kaputt",
+        "kalt"
+       ],
+       "bn": "সমস্যা: হিটার কাজ করছে না",
+       "en": "Problem: the heating does not work"
+      },
+      {
+       "any": [
+        "seit",
+        "tagen",
+        "montag",
+        "dienstag",
+        "mittwoch",
+        "donnerstag",
+        "freitag",
+        "samstag",
+        "sonntag"
+       ],
+       "bn": "কবে থেকে (seit drei Tagen)",
+       "en": "Since when (seit drei Tagen)"
+      },
+      {
+       "any": [
+        "techniker",
+        "kommen",
+        "wann",
+        "zu hause",
+        "könnten sie",
+        "können sie"
+       ],
+       "bn": "টেকনিশিয়ান / কখন আসবেন / কখন বাসায় আছেন",
+       "en": "Technician / when can someone come / when you are home"
+      },
+      {
+       "any": [
+        "mit freundlichen grüßen",
+        "mit freundlichen gruessen",
+        "freundliche grüße",
+        "viele grüße"
+       ],
+       "bn": "ভদ্র সমাপ্তি (Mit freundlichen Grüßen)",
+       "en": "Polite ending (Mit freundlichen Grüßen)"
+      }
+     ],
+     "model": {
+      "target": "Sehr geehrter Herr Schmidt,\nseit drei Tagen funktioniert die Heizung in meiner Wohnung nicht. Es ist sehr kalt, besonders am Abend. Könnten Sie bitte bald einen Techniker schicken? Ich bin jeden Tag ab 15 Uhr zu Hause.\nMit freundlichen Grüßen\nKarim Chowdhury, Wohnung 7",
+      "bn": "প্রিয় জনাব শ্মিট,\nতিন দিন ধরে আমার বাসার হিটার কাজ করছে না। খুব ঠান্ডা, বিশেষ করে সন্ধ্যায়। দয়া করে তাড়াতাড়ি একজন টেকনিশিয়ান পাঠাতে পারবেন? আমি প্রতিদিন বিকেল ১৫টা (৩টা) থেকে বাসায় থাকি।\nশুভেচ্ছাসহ\nকরিম চৌধুরী, ফ্ল্যাট ৭",
+      "en": "Dear Mr Schmidt,\nthe heating in my flat has not been working for three days. It is very cold, especially in the evening. Could you please send a technician soon? I am at home every day from 15:00.\nKind regards\nKarim Chowdhury, flat 7"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sprechen",
+   "skill": "speaking",
+   "minutes": 15,
+   "title": {
+    "bn": "বলা",
+    "en": "Speaking"
+   },
+   "parts": [
+    {
+     "id": "k1",
+     "instructions": {
+      "bn": "প্রশ্ন করুন আর উত্তর দিন। কার্ডের শব্দ দিয়ে সঙ্গীকে একটি প্রশ্ন করুন, তারপর তাঁর প্রশ্নের উত্তর দিন।",
+      "en": "Ask and answer. Use the word on each card to ask your partner a question, then answer their question."
+     },
+     "task": {
+      "bn": "কার্ড: Wohnort? — Beruf? — Familie? — Sprachen? — Freizeit? প্রতিটি কার্ড থেকে একটি প্রশ্ন বানান (যেমন „Wo wohnen Sie?“) আর নিজের সম্পর্কে পূর্ণ বাক্যে উত্তর দিন।",
+      "en": "Cards: Wohnort? — Beruf? — Familie? — Sprachen? — Freizeit? Make one question from each card (e.g. \"Wo wohnen Sie?\") and answer about yourself in full sentences."
+     },
+     "checks": [
+      {
+       "any": [
+        "wo wohnen sie",
+        "wo wohnst du",
+        "ich wohne"
+       ],
+       "bn": "বাসস্থান নিয়ে প্রশ্ন/উত্তর",
+       "en": "Question/answer about where you live"
+      },
+      {
+       "any": [
+        "was sind sie von beruf",
+        "was machst du beruflich",
+        "was machen sie beruflich",
+        "ich arbeite",
+        "ich bin"
+       ],
+       "bn": "পেশা নিয়ে প্রশ্ন/উত্তর",
+       "en": "Question/answer about your job"
+      },
+      {
+       "any": [
+        "familie",
+        "verheiratet",
+        "kinder",
+        "geschwister"
+       ],
+       "bn": "পরিবার নিয়ে",
+       "en": "About family"
+      },
+      {
+       "any": [
+        "sprachen",
+        "ich spreche",
+        "sprechen sie",
+        "sprichst du"
+       ],
+       "bn": "ভাষা নিয়ে",
+       "en": "About languages"
+      },
+      {
+       "any": [
+        "freizeit",
+        "in meiner freizeit",
+        "gern",
+        "am wochenende"
+       ],
+       "bn": "অবসর সময় নিয়ে",
+       "en": "About free time"
+      }
+     ],
+     "model": {
+      "target": "Wo wohnen Sie? – Ich wohne in Frankfurt, in einer kleinen Wohnung. Was sind Sie von Beruf? – Ich bin Elektriker und arbeite bei einer Firma. Haben Sie Familie? – Ja, ich bin verheiratet und habe eine Tochter. Welche Sprachen sprechen Sie? – Ich spreche Bengalisch, Englisch und ein bisschen Deutsch. Was machen Sie in Ihrer Freizeit? – Am Wochenende spiele ich gern Cricket mit Freunden.",
+      "bn": "আপনি কোথায় থাকেন? – আমি ফ্রাংকফুর্টে একটা ছোট বাসায় থাকি। আপনার পেশা কী? – আমি ইলেকট্রিশিয়ান, একটা কোম্পানিতে কাজ করি। আপনার পরিবার আছে? – হ্যাঁ, আমি বিবাহিত, একটা মেয়ে আছে। আপনি কোন কোন ভাষা বলেন? – আমি বাংলা, ইংরেজি আর একটু জার্মান বলি। অবসরে কী করেন? – সপ্তাহান্তে বন্ধুদের সাথে ক্রিকেট খেলতে ভালোবাসি।",
+      "en": "Where do you live? – I live in Frankfurt, in a small flat. What is your job? – I am an electrician and work for a company. Do you have a family? – Yes, I am married and have a daughter. Which languages do you speak? – I speak Bengali, English and a little German. What do you do in your free time? – At the weekend I like playing cricket with friends."
+     }
+    },
+    {
+     "id": "k2",
+     "instructions": {
+      "bn": "নিজের জীবন সম্পর্কে প্রায় এক মিনিট বলুন। পরীক্ষক পরে একটি-দুটি প্রশ্ন করতে পারেন।",
+      "en": "Talk about your life for about one minute. The examiner may ask one or two questions afterwards."
+     },
+     "task": {
+      "bn": "বিষয়: জার্মানিতে আমার জীবন। বলুন: আপনার বাসা কেমন (Wohnung), আপনার কাজ বা কোর্স (Arbeit), অবসরে কী করেন (Freizeit)। অন্তত একটি weil-বাক্য আর একটি অতীত কালের (Perfekt) বাক্য বলুন।",
+      "en": "Topic: my life in Germany. Talk about your flat (Wohnung), your job or course (Arbeit) and your free time (Freizeit). Use at least one weil sentence and one sentence in the past (Perfekt)."
+     },
+     "checks": [
+      {
+       "any": [
+        "wohnung",
+        "zimmer",
+        "ich wohne",
+        "wg"
+       ],
+       "bn": "বাসা নিয়ে বলেছেন",
+       "en": "Talks about the flat"
+      },
+      {
+       "any": [
+        "arbeit",
+        "ich arbeite",
+        "kurs",
+        "ausbildung",
+        "kollegen"
+       ],
+       "bn": "কাজ বা কোর্স নিয়ে",
+       "en": "Talks about work or the course"
+      },
+      {
+       "any": [
+        "freizeit",
+        "am wochenende",
+        "gern",
+        "abends"
+       ],
+       "bn": "অবসর নিয়ে",
+       "en": "Talks about free time"
+      },
+      {
+       "any": [
+        "weil"
+       ],
+       "bn": "weil দিয়ে কারণ বলেছেন",
+       "en": "Gives a reason with weil"
+      },
+      {
+       "any": [
+        "habe",
+        "bin",
+        "gemacht",
+        "gefahren",
+        "gekommen",
+        "gelernt",
+        "war"
+       ],
+       "bn": "অতীত কালের বাক্য (Perfekt)",
+       "en": "A sentence in the past (Perfekt)"
+      }
+     ],
+     "model": {
+      "target": "Ich wohne seit einem Jahr in Hamburg. Meine Wohnung ist klein, aber hell, und sie hat einen Balkon. Ich arbeite in einem Hotel an der Rezeption. Die Arbeit gefällt mir, weil ich mit vielen Menschen spreche. In meiner Freizeit gehe ich gern spazieren oder ich treffe Freunde. Letzten Sonntag bin ich mit Freunden an die Elbe gefahren, und wir haben dort zusammen gegessen.",
+      "bn": "আমি এক বছর ধরে হামবুর্গে থাকি। আমার বাসা ছোট, কিন্তু আলো-ঝলমলে, একটা বারান্দাও আছে। আমি একটা হোটেলের রিসেপশনে কাজ করি। কাজটা ভালো লাগে, কারণ অনেক মানুষের সাথে কথা বলি। অবসরে হাঁটতে যাই বা বন্ধুদের সাথে দেখা করি। গত রবিবার বন্ধুদের সাথে এলবে নদীর ধারে গিয়েছিলাম, সেখানে আমরা একসাথে খেয়েছি।",
+      "en": "I have lived in Hamburg for a year. My flat is small but bright, and it has a balcony. I work at the reception of a hotel. I like the work because I talk to many people. In my free time I like going for walks or I meet friends. Last Sunday I went to the Elbe with friends, and we ate together there."
+     }
+    },
+    {
+     "id": "k3",
+     "instructions": {
+      "bn": "সঙ্গীর সাথে মিলে কিছু পরিকল্পনা করুন। প্রস্তাব দিন, সঙ্গীর প্রস্তাবে সাড়া দিন, শেষে একটা সময় ঠিক করুন।",
+      "en": "Plan something together with your partner. Make suggestions, react to your partner's suggestions and agree on a time in the end."
+     },
+     "task": {
+      "bn": "আপনি আর আপনার সহপাঠী মিলে কোর্সের নতুন এক বন্ধুকে শহর ঘুরিয়ে দেখাতে চান। আপনার ক্যালেন্ডার: শনিবার সকালে কাজ, বিকেল ফাঁকা; রবিবার ১১টায় ডাক্তারের অ্যাপয়েন্টমেন্ট, তারপর ফাঁকা। একটা দিন ও সময় খুঁজুন আর কোথায় দেখা করবেন ঠিক করুন।",
+      "en": "You and a classmate want to show a new friend from the course around the town. Your calendar: Saturday morning work, afternoon free; Sunday doctor's appointment at 11, free afterwards. Find a day and time and agree where to meet."
+     },
+     "checks": [
+      {
+       "any": [
+        "wann hast du zeit",
+        "hast du zeit",
+        "haben sie zeit",
+        "passt es dir",
+        "geht es bei dir"
+       ],
+       "bn": "সময় আছে কিনা জিজ্ঞেস করেছেন",
+       "en": "Asks when the partner has time"
+      },
+      {
+       "any": [
+        "wie wäre es",
+        "wollen wir",
+        "sollen wir",
+        "können wir",
+        "ich schlage vor"
+       ],
+       "bn": "প্রস্তাব দিয়েছেন",
+       "en": "Makes a suggestion"
+      },
+      {
+       "any": [
+        "da kann ich nicht",
+        "leider nicht",
+        "da habe ich",
+        "da muss ich",
+        "geht leider nicht"
+       ],
+       "bn": "কেন সময় নেই বলেছেন",
+       "en": "Says why a time does not work"
+      },
+      {
+       "any": [
+        "treffen uns",
+        "einverstanden",
+        "das passt",
+        "gute idee",
+        "okay, dann"
+       ],
+       "bn": "একমত হয়ে দেখা করার জায়গা/সময় ঠিক করেছেন",
+       "en": "Agrees and fixes the meeting point/time"
+      }
+     ],
+     "model": {
+      "target": "A: Wann hast du am Wochenende Zeit? – B: Am Samstag kann ich nur am Nachmittag. Am Vormittag muss ich arbeiten. A: Da kann ich leider nicht, da habe ich einen Kurs. Wie wäre es mit Sonntag? – B: Am Sonntag habe ich um 11 Uhr einen Arzttermin. Geht es um 14 Uhr? – A: Ja, das passt. Wollen wir uns am Hauptbahnhof treffen? – B: Gute Idee, dann treffen wir uns um 14 Uhr am Hauptbahnhof.",
+      "bn": "ক: সপ্তাহান্তে তোমার কখন সময় আছে? – খ: শনিবার শুধু বিকেলে পারব। সকালে কাজ করতে হবে। ক: তখন আমি দুঃখিত, পারব না, তখন আমার একটা কোর্স আছে। রবিবার হলে কেমন হয়? – খ: রবিবার ১১টায় আমার ডাক্তারের অ্যাপয়েন্টমেন্ট আছে। ১৪টায় (দুপুর ২টায়) হবে? – ক: হ্যাঁ, ঠিক আছে। আমরা কি প্রধান স্টেশনে দেখা করব? – খ: ভালো বুদ্ধি, তাহলে ১৪টায় প্রধান স্টেশনে দেখা হবে।",
+      "en": "A: When are you free at the weekend? – B: On Saturday I can only do the afternoon. In the morning I have to work. A: Unfortunately I can't then, I have a course. How about Sunday? – B: On Sunday I have a doctor's appointment at 11. Does 14:00 work? – A: Yes, that suits me. Shall we meet at the main station? – B: Good idea, then we'll meet at 14:00 at the main station."
+     }
+    }
+   ]
+  }
+ ]
+}

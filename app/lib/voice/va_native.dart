@@ -49,12 +49,15 @@ class VaNative {
   /// audioroute: read-aloud (AI assistant, aivoice, Car Mode, hands-free
   /// loop) plays on the media stream, so it follows the connected earphones;
   /// a stale call / mic session is cleared first (never on the earpiece).
-  static Future<String?> speak(String text, String lang) async {
+  ///
+  /// lpteach: [rate] 1.0 = normal, 0.5 = slow (language lessons). Every call
+  /// sets the rate, so a slow lesson line never leaves the assistant slow.
+  static Future<String?> speak(String text, String lang, {double rate = 1.0}) async {
     try {
       await AudioRouteService.instance
           .preparePlayback(AudioUse.assistantSpeak);
     } catch (_) {}
-    return _call<String>('speak', {'text': text, 'lang': lang});
+    return _call<String>('speak', {'text': text, 'lang': lang, 'rate': rate});
   }
 
   static Future<void> stopSpeaking() => _call<void>('stopSpeaking');

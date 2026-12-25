@@ -1,0 +1,1709 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 8,
+ "id": "de-a2-u08",
+ "version": 1,
+ "title": {
+  "bn": "ভ্রমণ ও যাতায়াত",
+  "en": "Travel and transport"
+ },
+ "can_do": {
+  "bn": "ট্রেনের টিকিট কিনতে, দেরি আর সংযোগ ট্রেন নিয়ে জিজ্ঞেস করতে, হোটেলে চেক-ইন করতে, wenn দিয়ে শর্ত ও সময় বলতে, আর ভ্রমণের গল্প অতীতে বলতে ও লিখতে (fuhr, kam, ging / bin gefahren) পারবেন।",
+  "en": "Buy train tickets, ask about delays and connections, check in at a hotel, talk about conditions and times with wenn, and tell and write travel stories in the past (fuhr, kam, ging / bin gefahren)."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u08-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ট্রেন ভ্রমণ ও দেরি",
+    "en": "Words: train travel and delays"
+   },
+   "intro": {
+    "bn": "জার্মানিতে ট্রেনে অনেক ভ্রমণ হয়, আর দেরিও হয়। প্ল্যাটফর্ম, সংযোগ ট্রেন আর ঘোষণার শব্দ শিখুন।",
+    "en": "People travel a lot by train in Germany — and trains are often late. Learn the words for platforms, connections and announcements."
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reise",
+     "pron_bn": "ডি রাইজে",
+     "bn": "ভ্রমণ, সফর",
+     "en": "trip, journey",
+     "gender": "f",
+     "plural": "die Reisen",
+     "example": {
+      "target": "Die Reise nach München dauert sechs Stunden.",
+      "bn": "মিউনিখ যেতে ছয় ঘণ্টা লাগে।",
+      "en": "The journey to Munich takes six hours."
+     }
+    },
+    {
+     "id": "de-a2-u08-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verspätung",
+     "pron_bn": "ডি ফেরশপেটুং",
+     "bn": "দেরি, বিলম্ব",
+     "en": "delay",
+     "gender": "f",
+     "plural": "die Verspätungen",
+     "example": {
+      "target": "Der Bus hat zehn Minuten Verspätung.",
+      "bn": "বাসটা দশ মিনিট দেরিতে চলছে।",
+      "en": "The bus is ten minutes late."
+     }
+    },
+    {
+     "id": "de-a2-u08-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gleis",
+     "pron_bn": "ডাস গ্লাইস",
+     "bn": "প্ল্যাটফর্ম (রেললাইন)",
+     "en": "platform, track",
+     "gender": "n",
+     "plural": "die Gleise",
+     "example": {
+      "target": "Der Zug nach Berlin fährt von Gleis 7.",
+      "bn": "বার্লিনের ট্রেন ৭ নম্বর প্ল্যাটফর্ম থেকে ছাড়ে।",
+      "en": "The train to Berlin leaves from platform 7."
+     }
+    },
+    {
+     "id": "de-a2-u08-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Abfahrt",
+     "pron_bn": "ডি আপফার্ট",
+     "bn": "ছাড়ার সময়, যাত্রা শুরু",
+     "en": "departure",
+     "gender": "f",
+     "plural": "die Abfahrten",
+     "example": {
+      "target": "Die Abfahrt ist um acht Uhr.",
+      "bn": "ছাড়ার সময় আটটায়।",
+      "en": "The departure is at eight o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u08-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ankunft",
+     "pron_bn": "ডি আনকুনফট",
+     "bn": "পৌঁছানোর সময়",
+     "en": "arrival",
+     "gender": "f",
+     "plural": "die Ankünfte",
+     "example": {
+      "target": "Die Ankunft in Hamburg ist um elf Uhr.",
+      "bn": "হামবুর্গে পৌঁছানোর সময় এগারোটায়।",
+      "en": "The arrival in Hamburg is at eleven o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u08-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Anschluss",
+     "pron_bn": "ডের আনশলুস",
+     "bn": "সংযোগ ট্রেন বা বাস (পরের গাড়ি)",
+     "en": "connection (next train or bus)",
+     "gender": "m",
+     "plural": "die Anschlüsse",
+     "example": {
+      "target": "In Frankfurt habe ich nur zehn Minuten für den Anschluss.",
+      "bn": "ফ্রাংকফুর্টে পরের ট্রেন ধরতে আমার হাতে মাত্র দশ মিনিট।",
+      "en": "In Frankfurt I only have ten minutes for my connection."
+     }
+    },
+    {
+     "id": "de-a2-u08-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fahrkarte",
+     "pron_bn": "ডি ফারকার্টে",
+     "bn": "টিকিট (বাস-ট্রেনের)",
+     "en": "ticket (bus, train)",
+     "gender": "f",
+     "plural": "die Fahrkarten",
+     "example": {
+      "target": "Ich kaufe die Fahrkarte am Bahnhof.",
+      "bn": "আমি স্টেশন থেকে টিকিট কিনি।",
+      "en": "I buy the ticket at the station."
+     }
+    },
+    {
+     "id": "de-a2-u08-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sitzplatz",
+     "pron_bn": "ডের জিৎসপ্লাৎস",
+     "bn": "বসার আসন, সিট",
+     "en": "seat",
+     "gender": "m",
+     "plural": "die Sitzplätze",
+     "example": {
+      "target": "Im Zug gibt es keinen Sitzplatz mehr.",
+      "bn": "ট্রেনে আর কোনো সিট খালি নেই।",
+      "en": "There are no more seats on the train."
+     }
+    },
+    {
+     "id": "de-a2-u08-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "einsteigen",
+     "pron_bn": "আইনশটাইগেন",
+     "bn": "(গাড়িতে) ওঠা",
+     "en": "to get on, to board",
+     "conj": {
+      "ich": "steige ein",
+      "du": "steigst ein",
+      "er": "steigt ein",
+      "wir": "steigen ein",
+      "ihr": "steigt ein",
+      "sie_pl": "steigen ein"
+     },
+     "example": {
+      "target": "Bitte steigen Sie schnell ein!",
+      "bn": "দয়া করে তাড়াতাড়ি উঠে পড়ুন!",
+      "en": "Please get on quickly!"
+     },
+     "forms": [
+      "eingestiegen",
+      "stieg"
+     ]
+    },
+    {
+     "id": "de-a2-u08-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "verpassen",
+     "pron_bn": "ফেরপাসেন",
+     "bn": "মিস করা, ধরতে না পারা",
+     "en": "to miss (a train, bus)",
+     "conj": {
+      "ich": "verpasse",
+      "du": "verpassst",
+      "er": "verpasst",
+      "wir": "verpassen",
+      "ihr": "verpasst",
+      "sie_pl": "verpassen"
+     },
+     "example": {
+      "target": "Ich verpasse oft den Bus.",
+      "bn": "আমি প্রায়ই বাস মিস করি।",
+      "en": "I often miss the bus."
+     },
+     "forms": [
+      "verpasst",
+      "verpasste",
+      "verpassten"
+     ]
+    },
+    {
+     "id": "de-a2-u08-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausfallen",
+     "pron_bn": "আউসফালেন",
+     "bn": "বাতিল হওয়া (ট্রেন, ক্লাস)",
+     "en": "to be cancelled",
+     "conj": {
+      "ich": "falle aus",
+      "du": "fällst aus",
+      "er": "fällt aus",
+      "wir": "fallen aus",
+      "ihr": "fallt aus",
+      "sie_pl": "fallen aus"
+     },
+     "example": {
+      "target": "Heute fallen viele Züge aus.",
+      "bn": "আজ অনেক ট্রেন বাতিল।",
+      "en": "Many trains are cancelled today."
+     },
+     "forms": [
+      "ausgefallen",
+      "fiel"
+     ]
+    },
+    {
+     "id": "de-a2-u08-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Durchsage",
+     "pron_bn": "ডি ডুর্খজাগে",
+     "bn": "ঘোষণা (মাইকে)",
+     "en": "announcement",
+     "gender": "f",
+     "plural": "die Durchsagen",
+     "example": {
+      "target": "Die Durchsage am Gleis ist sehr laut.",
+      "bn": "প্ল্যাটফর্মের ঘোষণাটা খুব জোরে হয়।",
+      "en": "The announcement on the platform is very loud."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ছুটি ও হোটেল",
+    "en": "Words: holidays and hotels"
+   },
+   "intro": {
+    "bn": "ছুটিতে বেড়াতে গেলে: হোটেল বুক করা, রিসেপশনে চাবি নেওয়া, লাগেজ রাখা।",
+    "en": "On holiday: booking a hotel, getting the key at reception, leaving your luggage."
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Strand",
+     "pron_bn": "ডের শট্রান্ট",
+     "bn": "সমুদ্রসৈকত",
+     "en": "beach",
+     "gender": "m",
+     "plural": "die Strände",
+     "example": {
+      "target": "Im Urlaub gehe ich gern an den Strand.",
+      "bn": "ছুটিতে আমি সৈকতে যেতে ভালোবাসি।",
+      "en": "On holiday I like going to the beach."
+     }
+    },
+    {
+     "id": "de-a2-u08-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hotel",
+     "pron_bn": "ডাস হোটেল",
+     "bn": "হোটেল",
+     "en": "hotel",
+     "gender": "n",
+     "plural": "die Hotels",
+     "example": {
+      "target": "Das Hotel ist nicht weit vom Bahnhof.",
+      "bn": "হোটেলটা স্টেশন থেকে বেশি দূরে নয়।",
+      "en": "The hotel is not far from the station."
+     }
+    },
+    {
+     "id": "de-a2-u08-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Einzelzimmer",
+     "pron_bn": "ডাস আইনৎসেলৎসিমার",
+     "bn": "একজনের ঘর (সিঙ্গেল রুম)",
+     "en": "single room",
+     "gender": "n",
+     "plural": "die Einzelzimmer",
+     "example": {
+      "target": "Ein Einzelzimmer kostet 70 Euro.",
+      "bn": "সিঙ্গেল রুমের ভাড়া ৭০ ইউরো।",
+      "en": "A single room costs 70 euros."
+     }
+    },
+    {
+     "id": "de-a2-u08-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Doppelzimmer",
+     "pron_bn": "ডাস ডপেলৎসিমার",
+     "bn": "দুজনের ঘর (ডাবল রুম)",
+     "en": "double room",
+     "gender": "n",
+     "plural": "die Doppelzimmer",
+     "example": {
+      "target": "Wir möchten ein Doppelzimmer für das Wochenende.",
+      "bn": "আমরা সপ্তাহান্তের জন্য একটা ডাবল রুম চাই।",
+      "en": "We would like a double room for the weekend."
+     }
+    },
+    {
+     "id": "de-a2-u08-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rezeption",
+     "pron_bn": "ডি রেৎসেপৎসিওন",
+     "bn": "রিসেপশন, অভ্যর্থনা কাউন্টার",
+     "en": "reception",
+     "gender": "f",
+     "plural": "die Rezeptionen",
+     "example": {
+      "target": "Den Schlüssel bekommen Sie an der Rezeption.",
+      "bn": "চাবিটা আপনি রিসেপশনে পাবেন।",
+      "en": "You get the key at the reception."
+     }
+    },
+    {
+     "id": "de-a2-u08-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Koffer",
+     "pron_bn": "ডের কফার",
+     "bn": "স্যুটকেস",
+     "en": "suitcase",
+     "gender": "m",
+     "plural": "die Koffer",
+     "example": {
+      "target": "Mein Koffer ist sehr groß.",
+      "bn": "আমার স্যুটকেসটা খুব বড়।",
+      "en": "My suitcase is very big."
+     }
+    },
+    {
+     "id": "de-a2-u08-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gepäck",
+     "pron_bn": "ডাস গেপেক",
+     "bn": "মালপত্র, লাগেজ",
+     "en": "luggage",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Entschuldigung, ist das Ihr Gepäck?",
+      "bn": "মাফ করবেন, এটা কি আপনার লাগেজ?",
+      "en": "Excuse me, is this your luggage?"
+     }
+    },
+    {
+     "id": "de-a2-u08-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schlüssel",
+     "pron_bn": "ডের শ্লুসেল",
+     "bn": "চাবি",
+     "en": "key",
+     "gender": "m",
+     "plural": "die Schlüssel",
+     "example": {
+      "target": "Hier ist Ihr Schlüssel für Zimmer 12.",
+      "bn": "এই নিন ১২ নম্বর ঘরের চাবি।",
+      "en": "Here is your key for room 12."
+     }
+    },
+    {
+     "id": "de-a2-u08-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "buchen",
+     "pron_bn": "বুখেন",
+     "bn": "বুক করা",
+     "en": "to book",
+     "conj": {
+      "ich": "buche",
+      "du": "buchst",
+      "er": "bucht",
+      "wir": "buchen",
+      "ihr": "bucht",
+      "sie_pl": "buchen"
+     },
+     "example": {
+      "target": "Ich buche das Hotel im Internet.",
+      "bn": "আমি হোটেলটা ইন্টারনেটে বুক করি।",
+      "en": "I book the hotel online."
+     }
+    },
+    {
+     "id": "de-a2-u08-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "übernachten",
+     "pron_bn": "উবারনাখটেন",
+     "bn": "রাত কাটানো",
+     "en": "to stay overnight",
+     "conj": {
+      "ich": "übernachte",
+      "du": "übernachtest",
+      "er": "übernachtet",
+      "wir": "übernachten",
+      "ihr": "übernachtet",
+      "sie_pl": "übernachten"
+     },
+     "example": {
+      "target": "Wir übernachten in einem kleinen Hotel.",
+      "bn": "আমরা একটা ছোট হোটেলে রাত কাটাই।",
+      "en": "We are staying overnight in a small hotel."
+     }
+    },
+    {
+     "id": "de-a2-u08-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "reisen",
+     "pron_bn": "রাইজেন",
+     "bn": "ভ্রমণ করা",
+     "en": "to travel",
+     "conj": {
+      "ich": "reise",
+      "du": "reist",
+      "er": "reist",
+      "wir": "reisen",
+      "ihr": "reist",
+      "sie_pl": "reisen"
+     },
+     "example": {
+      "target": "Ich reise gern mit dem Zug.",
+      "bn": "আমি ট্রেনে ভ্রমণ করতে পছন্দ করি।",
+      "en": "I like travelling by train."
+     },
+     "forms": [
+      "gereist"
+     ]
+    },
+    {
+     "id": "de-a2-u08-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Meer",
+     "pron_bn": "ডাস মেয়ার",
+     "bn": "সমুদ্র",
+     "en": "sea",
+     "gender": "n",
+     "plural": "die Meere",
+     "example": {
+      "target": "Im Sommer fahren wir ans Meer.",
+      "bn": "গ্রীষ্মে আমরা সমুদ্রে বেড়াতে যাই।",
+      "en": "In summer we go to the sea."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: স্টেশনে ও হোটেলে",
+    "en": "Useful phrases: at the station and the hotel"
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hat der Zug Verspätung?",
+     "pron_bn": "হাট ডের ৎসুক ফেরশপেটুং",
+     "bn": "ট্রেনটা কি দেরিতে আসছে?",
+     "en": "Is the train delayed?",
+     "example": {
+      "target": "Entschuldigung, hat der Zug nach Köln Verspätung?",
+      "bn": "মাফ করবেন, কোলোনের ট্রেনটা কি দেরিতে আসছে?",
+      "en": "Excuse me, is the train to Cologne delayed?"
+     }
+    },
+    {
+     "id": "de-a2-u08-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Von welchem Gleis fährt der Zug?",
+     "pron_bn": "ফন ভেলশেম গ্লাইস ফের্ট ডের ৎসুক",
+     "bn": "ট্রেনটা কোন প্ল্যাটফর্ম থেকে ছাড়ে?",
+     "en": "Which platform does the train leave from?",
+     "example": {
+      "target": "Von welchem Gleis fährt der Zug nach Hamburg?",
+      "bn": "হামবুর্গের ট্রেনটা কোন প্ল্যাটফর্ম থেকে ছাড়ে?",
+      "en": "Which platform does the train to Hamburg leave from?"
+     }
+    },
+    {
+     "id": "de-a2-u08-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Einmal hin und zurück, bitte.",
+     "pron_bn": "আইনমাল হিন উন্ট ৎসুরুক বিটে",
+     "bn": "একটা যাওয়া-আসার টিকিট, দয়া করে।",
+     "en": "One return ticket, please.",
+     "example": {
+      "target": "Nach Bremen, einmal hin und zurück, bitte.",
+      "bn": "ব্রেমেন, একটা যাওয়া-আসার টিকিট, দয়া করে।",
+      "en": "To Bremen, one return ticket, please."
+     }
+    },
+    {
+     "id": "de-a2-u08-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe meinen Anschluss verpasst.",
+     "pron_bn": "ইশ হাবে মাইনেন আনশলুস ফেরপাস্ট",
+     "bn": "আমি আমার পরের ট্রেনটা ধরতে পারিনি।",
+     "en": "I have missed my connection.",
+     "example": {
+      "target": "Der Zug hatte Verspätung. Ich habe meinen Anschluss verpasst.",
+      "bn": "ট্রেনটা দেরি করেছিল। আমি আমার পরের ট্রেনটা ধরতে পারিনি।",
+      "en": "The train was late. I have missed my connection."
+     }
+    },
+    {
+     "id": "de-a2-u08-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist dieser Platz noch frei?",
+     "pron_bn": "ইস্ট ডীজার প্লাৎস নখ ফ্রাই",
+     "bn": "এই সিটটা কি এখনো খালি?",
+     "en": "Is this seat still free?",
+     "example": {
+      "target": "Entschuldigung, ist dieser Platz noch frei?",
+      "bn": "মাফ করবেন, এই সিটটা কি এখনো খালি?",
+      "en": "Excuse me, is this seat still free?"
+     }
+    },
+    {
+     "id": "de-a2-u08-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe ein Zimmer reserviert.",
+     "pron_bn": "ইশ হাবে আইন ৎসিমার রেজারভীর্ট",
+     "bn": "আমি একটা ঘর রিজার্ভ করেছি।",
+     "en": "I have booked a room.",
+     "example": {
+      "target": "Guten Abend, ich habe ein Zimmer reserviert. Mein Name ist Rahman.",
+      "bn": "শুভ সন্ধ্যা, আমি একটা ঘর রিজার্ভ করেছি। আমার নাম রহমান।",
+      "en": "Good evening, I have booked a room. My name is Rahman."
+     }
+    },
+    {
+     "id": "de-a2-u08-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist das Frühstück inklusive?",
+     "pron_bn": "ইস্ট ডাস ফ্রুশটুক ইনক্লুজীভে",
+     "bn": "নাশতা কি ভাড়ার মধ্যে ধরা আছে?",
+     "en": "Is breakfast included?",
+     "example": {
+      "target": "Das Zimmer kostet 80 Euro. Ist das Frühstück inklusive?",
+      "bn": "ঘরের ভাড়া ৮০ ইউরো। নাশতা কি এর মধ্যে ধরা আছে?",
+      "en": "The room costs 80 euros. Is breakfast included?"
+     }
+    },
+    {
+     "id": "de-a2-u08-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bis wann muss ich das Zimmer verlassen?",
+     "pron_bn": "বিস ভান মুস ইশ ডাস ৎসিমার ফেরলাসেন",
+     "bn": "কয়টার মধ্যে ঘর ছাড়তে হবে?",
+     "en": "By what time do I have to leave the room?",
+     "example": {
+      "target": "Bis wann muss ich das Zimmer am Sonntag verlassen?",
+      "bn": "রবিবার কয়টার মধ্যে ঘর ছাড়তে হবে?",
+      "en": "By what time do I have to leave the room on Sunday?"
+     }
+    },
+    {
+     "id": "de-a2-u08-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Der Zug fällt heute aus.",
+     "pron_bn": "ডের ৎসুক ফেল্ট হয়টে আউস",
+     "bn": "ট্রেনটা আজ বাতিল।",
+     "en": "The train is cancelled today.",
+     "example": {
+      "target": "Der Zug fällt heute aus. Wir nehmen den Bus.",
+      "bn": "ট্রেনটা আজ বাতিল। আমরা বাসে যাব।",
+      "en": "The train is cancelled today. We'll take the bus."
+     }
+    },
+    {
+     "id": "de-a2-u08-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gute Reise!",
+     "pron_bn": "গুটে রাইজে",
+     "bn": "যাত্রা শুভ হোক!",
+     "en": "Have a good trip!",
+     "example": {
+      "target": "Tschüss, Mina! Gute Reise!",
+      "bn": "বিদায়, মিনা! যাত্রা শুভ হোক!",
+      "en": "Bye, Mina! Have a good trip!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: ভ্রমণের গল্প",
+    "en": "Full sentences: travel stories"
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn der Zug Verspätung hat, rufe ich dich an.",
+     "pron_bn": "ভেন ডের ৎসুক ফেরশপেটুং হাট রুফে ইশ ডিশ আন",
+     "bn": "ট্রেন দেরি করলে আমি তোমাকে ফোন করব।",
+     "en": "If the train is late, I'll call you.",
+     "example": {
+      "target": "Wenn der Zug Verspätung hat, rufe ich dich vom Bahnhof an.",
+      "bn": "ট্রেন দেরি করলে আমি স্টেশন থেকে তোমাকে ফোন করব।",
+      "en": "If the train is late, I'll call you from the station."
+     }
+    },
+    {
+     "id": "de-a2-u08-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn ich Urlaub habe, fahre ich ans Meer.",
+     "pron_bn": "ভেন ইশ উয়ারলাউপ হাবে ফারে ইশ আন্স মেয়ার",
+     "bn": "ছুটি পেলে আমি সমুদ্রে বেড়াতে যাই।",
+     "en": "When I have a holiday, I go to the sea.",
+     "example": {
+      "target": "Wenn ich im Sommer Urlaub habe, fahre ich ans Meer.",
+      "bn": "গ্রীষ্মে ছুটি পেলে আমি সমুদ্রে বেড়াতে যাই।",
+      "en": "When I have a holiday in summer, I go to the sea."
+     }
+    },
+    {
+     "id": "de-a2-u08-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Letztes Jahr fuhren wir mit dem Zug nach München.",
+     "pron_bn": "লেৎসটেস ইয়ার ফুরেন ভীয়ার মিট ডেম ৎসুক নাখ ম্যুনশেন",
+     "bn": "গত বছর আমরা ট্রেনে করে মিউনিখ গিয়েছিলাম।",
+     "en": "Last year we went to Munich by train.",
+     "example": {
+      "target": "Letztes Jahr fuhren wir mit dem Zug nach München. Die Reise war schön.",
+      "bn": "গত বছর আমরা ট্রেনে করে মিউনিখ গিয়েছিলাম। ভ্রমণটা সুন্দর ছিল।",
+      "en": "Last year we went to Munich by train. The trip was nice."
+     }
+    },
+    {
+     "id": "de-a2-u08-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir kamen erst um Mitternacht im Hotel an.",
+     "pron_bn": "ভীয়ার কামেন এরস্ট উম মিটারনাখট ইম হোটেল আন",
+     "bn": "আমরা মাঝরাতে গিয়ে হোটেলে পৌঁছেছিলাম।",
+     "en": "We only arrived at the hotel at midnight.",
+     "example": {
+      "target": "Der Zug hatte Verspätung, und wir kamen erst um Mitternacht im Hotel an.",
+      "bn": "ট্রেন দেরি করেছিল, আর আমরা মাঝরাতে গিয়ে হোটেলে পৌঁছেছিলাম।",
+      "en": "The train was late, and we only arrived at the hotel at midnight."
+     }
+    },
+    {
+     "id": "de-a2-u08-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin gestern nach Hamburg gefahren.",
+     "pron_bn": "ইশ বিন গেস্টার্ন নাখ হামবুর্ক গেফারেন",
+     "bn": "আমি গতকাল হামবুর্গে গিয়েছি।",
+     "en": "I went to Hamburg yesterday.",
+     "example": {
+      "target": "Ich bin gestern mit dem Bus nach Hamburg gefahren.",
+      "bn": "আমি গতকাল বাসে করে হামবুর্গে গিয়েছি।",
+      "en": "I went to Hamburg by bus yesterday."
+     }
+    },
+    {
+     "id": "de-a2-u08-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn du früh buchst, ist die Fahrkarte billiger.",
+     "pron_bn": "ভেন ডু ফ্রু বুখস্ট ইস্ট ডি ফারকার্টে বিলিগার",
+     "bn": "আগেভাগে বুক করলে টিকিট সস্তা হয়।",
+     "en": "If you book early, the ticket is cheaper.",
+     "example": {
+      "target": "Wenn du früh buchst, ist die Fahrkarte nach Berlin billiger.",
+      "bn": "আগেভাগে বুক করলে বার্লিনের টিকিট সস্তা হয়।",
+      "en": "If you book early, the ticket to Berlin is cheaper."
+     }
+    },
+    {
+     "id": "de-a2-u08-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nach dem Frühstück gingen wir an den Strand.",
+     "pron_bn": "নাখ ডেম ফ্রুশটুক গিঙেন ভীয়ার আন ডেন শট্রান্ট",
+     "bn": "নাশতার পরে আমরা সৈকতে গিয়েছিলাম।",
+     "en": "After breakfast we went to the beach.",
+     "example": {
+      "target": "Nach dem Frühstück gingen wir an den Strand. Das Wetter war schön.",
+      "bn": "নাশতার পরে আমরা সৈকতে গিয়েছিলাম। আবহাওয়া সুন্দর ছিল।",
+      "en": "After breakfast we went to the beach. The weather was nice."
+     }
+    },
+    {
+     "id": "de-a2-u08-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Zug fiel aus, und wir mussten den Bus nehmen.",
+     "pron_bn": "ডের ৎসুক ফীল আউস উন্ট ভীয়ার মুস্টেন ডেন বুস নেমেন",
+     "bn": "ট্রেনটা বাতিল হয়েছিল, তাই আমাদের বাসে যেতে হয়েছিল।",
+     "en": "The train was cancelled, and we had to take the bus.",
+     "example": {
+      "target": "Am Sonntag fiel der Zug aus, und wir mussten den Bus nehmen.",
+      "bn": "রবিবার ট্রেনটা বাতিল হয়েছিল, তাই আমাদের বাসে যেতে হয়েছিল।",
+      "en": "On Sunday the train was cancelled, and we had to take the bus."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: wenn-বাক্য আর গল্পের অতীত (fuhr, kam, ging)",
+    "en": "Grammar: wenn-clauses and the story past (fuhr, kam, ging)"
+   },
+   "explain": {
+    "bn": "১) wenn = 'যখন' (প্রতিবার, নিয়মিত) বা 'যদি' (শর্ত)। wenn-এর পরে ক্রিয়া বাক্যাংশের শেষে যায়: Der Zug hat Verspätung → wenn der Zug Verspätung hat। দুই অংশের মাঝে কমা দিন।\n২) wenn-অংশ আগে এলে পুরোটাই প্রথম স্থান ধরা হয়, তাই পরের অংশ ক্রিয়া দিয়ে শুরু: Wenn ich Urlaub habe, fahre ich ans Meer। wenn-অংশ পরে এলে স্বাভাবিক ক্রম: Ich fahre ans Meer, wenn ich Urlaub habe।\n৩) অতীতের দুই রূপ। কথায় (বন্ধু, ফোন, মেসেজ) সাধারণত Perfekt: Ich bin nach Hamburg gefahren। গল্পে, খবরে, লেখায় Präteritum: Wir fuhren nach Hamburg। sein, haben আর modal ক্রিয়া কথাতেও সাধারণত Präteritum: Ich war müde, ich hatte keine Zeit।\n৪) সাধারণ অনিয়মিত ক্রিয়ার Präteritum শিখে নিন: fahren → fuhr, kommen → kam, gehen → ging, sein → war, haben → hatte, es gibt → es gab, ausfallen → fiel aus। ich আর er-এর রূপ একই (ich kam, er kam); wir/sie-তে -en: wir kamen, sie gingen। নিয়মিত ক্রিয়ায় -te: buchen → buchte, verpassen → verpasste।\n৫) জার্মানিতে ট্রেন ভ্রমণের টিপস: আগে বুক করলে টিকিট সস্তা। ট্রেন অনেক দেরি করলে টাকার কিছু অংশ ফেরত চাওয়া যায়। প্ল্যাটফর্মের ঘোষণা (Durchsage) মন দিয়ে শুনুন — শেষ মুহূর্তে Gleis বদলে যেতে পারে।",
+    "en": "1) wenn = 'when' (every time, regularly) or 'if' (condition). After wenn the verb goes to the end of the clause: Der Zug hat Verspätung → wenn der Zug Verspätung hat. Put a comma between the two parts.\n2) If the wenn-part comes first, it counts as position one, so the next part starts with the verb: Wenn ich Urlaub habe, fahre ich ans Meer. If the wenn-part comes second, the order is normal: Ich fahre ans Meer, wenn ich Urlaub habe.\n3) Two past forms. In speech (friends, phone, messages) you usually use the Perfekt: Ich bin nach Hamburg gefahren. In stories, news and writing the Präteritum: Wir fuhren nach Hamburg. sein, haben and modal verbs usually use the Präteritum even in speech: Ich war müde, ich hatte keine Zeit.\n4) Learn the Präteritum of common irregular verbs: fahren → fuhr, kommen → kam, gehen → ging, sein → war, haben → hatte, es gibt → es gab, ausfallen → fiel aus. ich and er have the same form (ich kam, er kam); wir/sie add -en: wir kamen, sie gingen. Regular verbs add -te: buchen → buchte, verpassen → verpasste.\n5) Train tips in Germany: tickets are cheaper if you book early. If a train is very late, you can ask for part of the money back. Listen carefully to the announcements (Durchsage) — the platform can change at the last minute."
+   },
+   "table": [
+    [
+     "Infinitiv",
+     "Präteritum (Geschichte)",
+     "Perfekt (gesprochen)"
+    ],
+    [
+     "fahren",
+     "er fuhr",
+     "er ist gefahren"
+    ],
+    [
+     "kommen",
+     "er kam",
+     "er ist gekommen"
+    ],
+    [
+     "gehen",
+     "er ging",
+     "er ist gegangen"
+    ],
+    [
+     "sein",
+     "er war",
+     "er ist gewesen"
+    ],
+    [
+     "haben",
+     "er hatte",
+     "er hat gehabt"
+    ],
+    [
+     "es gibt",
+     "es gab",
+     "es hat gegeben"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u08-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wenn + Verb am Satzende",
+     "pron_bn": "ভেন + ফের্ব আম জাৎসএন্ডে",
+     "bn": "wenn (যখন / যদি)-এর পরে ক্রিয়া বাক্যাংশের একদম শেষে",
+     "en": "after wenn (when / if) the verb goes to the end of the clause",
+     "example": {
+      "target": "Wenn es regnet, bleiben wir im Hotel.",
+      "bn": "বৃষ্টি হলে আমরা হোটেলে থাকি।",
+      "en": "When it rains, we stay in the hotel."
+     }
+    },
+    {
+     "id": "de-a2-u08-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wenn ich Zeit habe, reise ich.",
+     "pron_bn": "ভেন ইশ ৎসাইট হাবে রাইজে ইশ",
+     "bn": "wenn-অংশ আগে এলে পরের অংশ ক্রিয়া দিয়ে শুরু: সময় পেলে আমি ভ্রমণ করি।",
+     "en": "when the wenn-part comes first, the next part starts with the verb: When I have time, I travel.",
+     "example": {
+      "target": "Wenn ich Geld habe, reise ich nach Bangladesch.",
+      "bn": "টাকা থাকলে আমি বাংলাদেশে বেড়াতে যাই।",
+      "en": "When I have money, I travel to Bangladesh."
+     }
+    },
+    {
+     "id": "de-a2-u08-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich fuhr · er fuhr · wir fuhren",
+     "pron_bn": "ইশ ফুয়ার · এয়ার ফুয়ার · ভীয়ার ফুরেন",
+     "bn": "fahren-এর Präteritum (গল্পে, লেখায়): গেলাম / গেল / গেলাম (আমরা)",
+     "en": "Präteritum of fahren (stories, writing): I went · he went · we went",
+     "example": {
+      "target": "Im Sommer fuhren wir ans Meer.",
+      "bn": "গ্রীষ্মে আমরা সমুদ্রে গিয়েছিলাম।",
+      "en": "In summer we went to the sea."
+     }
+    },
+    {
+     "id": "de-a2-u08-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich kam · er kam · wir kamen",
+     "pron_bn": "ইশ কাম · এয়ার কাম · ভীয়ার কামেন",
+     "bn": "kommen-এর Präteritum: এলাম / এল / এলাম (আমরা)",
+     "en": "Präteritum of kommen: I came · he came · we came",
+     "example": {
+      "target": "Der Zug kam pünktlich.",
+      "bn": "ট্রেনটা সময়মতো এসেছিল।",
+      "en": "The train came on time."
+     }
+    },
+    {
+     "id": "de-a2-u08-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich ging · er ging · wir gingen",
+     "pron_bn": "ইশ গিং · এয়ার গিং · ভীয়ার গিঙেন",
+     "bn": "gehen-এর Präteritum: (হেঁটে) গেলাম / গেল / গেলাম (আমরা)",
+     "en": "Präteritum of gehen: I went · he went · we went (on foot)",
+     "example": {
+      "target": "Am Abend gingen wir ins Restaurant.",
+      "bn": "সন্ধ্যায় আমরা রেস্টুরেন্টে গিয়েছিলাম।",
+      "en": "In the evening we went to a restaurant."
+     }
+    },
+    {
+     "id": "de-a2-u08-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich war · ich hatte · es gab",
+     "pron_bn": "ইশ ভার · ইশ হাটে · এস গাপ",
+     "bn": "ছিলাম (sein) · আমার ছিল (haben) · ছিল / পাওয়া যেত (es gibt)",
+     "en": "I was (sein) · I had (haben) · there was / there were (es gibt)",
+     "example": {
+      "target": "Das Hotel war klein, aber es gab einen Balkon.",
+      "bn": "হোটেলটা ছোট ছিল, কিন্তু একটা বারান্দা ছিল।",
+      "en": "The hotel was small, but there was a balcony."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u08-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক ক্রিয়া লিখুন (haben)।",
+      "en": "Write the correct verb (haben)."
+     },
+     "explain": {
+      "bn": "wenn-এর পরে ক্রিয়া শেষে: … Verspätung hat।",
+      "en": "After wenn the verb goes to the end: … Verspätung hat."
+     },
+     "target": "Wenn der Zug Verspätung ___, rufe ich dich an.",
+     "answer": "hat"
+    },
+    {
+     "id": "de-a2-u08-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক? 'Wenn ich Urlaub habe, …'",
+      "en": "Which is correct? 'Wenn ich Urlaub habe, …'"
+     },
+     "explain": {
+      "bn": "wenn-অংশ আগে এলে পরের অংশ ক্রিয়া দিয়ে শুরু: fahre ich।",
+      "en": "After a wenn-part, the next part starts with the verb: fahre ich."
+     },
+     "options": [
+      "fahre ich nach Sylhet.",
+      "ich fahre nach Sylhet.",
+      "nach Sylhet ich fahre."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u08-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কী বসবে? 'Gestern ___ der Zug zu spät.' (kommen, Präteritum)",
+      "en": "What fits the gap? 'Gestern ___ der Zug zu spät.' (kommen, Präteritum)"
+     },
+     "explain": {
+      "bn": "kommen → kam (er/sie/es)।",
+      "en": "kommen → kam (er/sie/es)."
+     },
+     "options": [
+      "kam",
+      "kommt",
+      "kamen"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u08-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Wenn + কর্তা + ক্রিয়া শেষে, তারপর ক্রিয়া + কর্তা।",
+      "en": "Wenn + subject + verb at the end, then verb + subject."
+     },
+     "answer": [
+      "Wenn",
+      "es",
+      "regnet,",
+      "bleiben",
+      "wir",
+      "im",
+      "Hotel."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: আমাদের মিউনিখ ভ্রমণ",
+    "en": "Reading: our trip to Munich"
+   },
+   "text": {
+    "target": "Im August machten Mina und ich eine Reise nach München. Wir hatten zwei Fahrkarten für den Zug um acht Uhr. Am Morgen fuhren wir mit der U-Bahn zum Bahnhof. Dort hörten wir eine Durchsage: Der Zug hatte dreißig Minuten Verspätung. In Frankfurt verpassten wir deshalb unseren Anschluss. Wir mussten eine Stunde warten und kamen erst um fünf Uhr in München an. Das Hotel war nicht weit vom Bahnhof, und wir gingen zu Fuß dorthin. An der Rezeption bekamen wir den Schlüssel für unser Doppelzimmer. Das Zimmer war klein, aber sauber, und das Frühstück war inklusive. Am nächsten Tag gingen wir in die Stadt und sahen viele schöne Häuser. Die Reise war lang, aber wir hatten viel Spaß. Wenn wir wieder Urlaub haben, fahren wir bestimmt noch einmal nach Bayern.",
+    "bn": "আগস্টে মিনা আর আমি মিউনিখে বেড়াতে গিয়েছিলাম। আমাদের কাছে আটটার ট্রেনের দুটো টিকিট ছিল। সকালে আমরা ইউ-বানে করে স্টেশনে গেলাম। সেখানে একটা ঘোষণা শুনলাম: ট্রেনটা ত্রিশ মিনিট দেরিতে চলছে। তাই ফ্রাংকফুর্টে আমরা পরের ট্রেনটা ধরতে পারলাম না। আমাদের এক ঘণ্টা অপেক্ষা করতে হলো, আর আমরা পাঁচটায় গিয়ে মিউনিখে পৌঁছালাম। হোটেলটা স্টেশন থেকে বেশি দূরে ছিল না, তাই আমরা হেঁটেই গেলাম। রিসেপশনে আমরা আমাদের ডাবল রুমের চাবি পেলাম। ঘরটা ছোট ছিল, কিন্তু পরিষ্কার, আর নাশতা ভাড়ার মধ্যেই ধরা ছিল। পরদিন আমরা শহরে গিয়ে অনেক সুন্দর বাড়ি দেখলাম। যাত্রাটা লম্বা ছিল, কিন্তু আমরা খুব মজা করেছি। আবার ছুটি পেলে আমরা নিশ্চয়ই আরেকবার বায়ার্নে যাব।",
+    "en": "In August Mina and I went on a trip to Munich. We had two tickets for the eight o'clock train. In the morning we took the underground to the station. There we heard an announcement: the train was thirty minutes late. So we missed our connection in Frankfurt. We had to wait an hour and only arrived in Munich at five o'clock. The hotel was not far from the station, and we walked there. At the reception we got the key for our double room. The room was small but clean, and breakfast was included. The next day we went into town and saw many beautiful buildings. The journey was long, but we had a lot of fun. When we have a holiday again, we will certainly go to Bavaria once more."
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "sauber",
+     "pron_bn": "জাউবার",
+     "bn": "পরিষ্কার",
+     "en": "clean",
+     "example": {
+      "target": "Das Zimmer ist klein, aber sauber.",
+      "bn": "ঘরটা ছোট, কিন্তু পরিষ্কার।",
+      "en": "The room is small, but clean."
+     }
+    },
+    {
+     "id": "de-a2-u08-r02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "am nächsten Tag",
+     "pron_bn": "আম নেখস্টেন টাক",
+     "bn": "পরদিন",
+     "en": "the next day",
+     "example": {
+      "target": "Am nächsten Tag fuhren wir nach Hause.",
+      "bn": "পরদিন আমরা বাড়ি ফিরেছিলাম।",
+      "en": "The next day we went home."
+     }
+    },
+    {
+     "id": "de-a2-u08-r03",
+     "type": "word",
+     "pos": "adv",
+     "target": "deshalb",
+     "pron_bn": "ডেসহাল্প",
+     "bn": "সেজন্য, তাই",
+     "en": "therefore, that's why",
+     "example": {
+      "target": "Der Zug hatte Verspätung, deshalb kam ich zu spät.",
+      "bn": "ট্রেন দেরি করেছিল, তাই আমি দেরিতে এসেছিলাম।",
+      "en": "The train was late, that's why I came late."
+     }
+    },
+    {
+     "id": "de-a2-u08-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Spaß",
+     "pron_bn": "ডের শপাস",
+     "bn": "মজা, আনন্দ",
+     "en": "fun",
+     "gender": "m",
+     "plural": "die Späße",
+     "example": {
+      "target": "Die Reise hat viel Spaß gemacht.",
+      "bn": "ভ্রমণটা খুব মজার ছিল।",
+      "en": "The trip was a lot of fun."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u08-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ট্রেনটা সময়মতো এসেছিল।",
+      "en": "The train was on time."
+     },
+     "explain": {
+      "bn": "Der Zug hatte dreißig Minuten Verspätung = ট্রেন ত্রিশ মিনিট দেরিতে ছিল।",
+      "en": "Der Zug hatte dreißig Minuten Verspätung = the train was thirty minutes late."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u08-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তারা কখন মিউনিখে পৌঁছেছিল?",
+      "en": "When did they arrive in Munich?"
+     },
+     "explain": {
+      "bn": "kamen erst um fünf Uhr in München an = পাঁচটায় পৌঁছেছিল।",
+      "en": "kamen erst um fünf Uhr in München an = they arrived at five."
+     },
+     "options": [
+      "um acht Uhr",
+      "um fünf Uhr",
+      "um drei Uhr"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u08-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাশতা ভাড়ার মধ্যে ধরা ছিল।",
+      "en": "Breakfast was included."
+     },
+     "explain": {
+      "bn": "das Frühstück war inklusive।",
+      "en": "das Frühstück war inklusive."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: হোটেলের রিসেপশনে",
+    "en": "Listening: at the hotel reception"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Abend und willkommen!",
+     "bn": "শুভ সন্ধ্যা, স্বাগতম!",
+     "en": "Good evening and welcome!"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Abend. Mein Name ist Karim Hossain. Ich habe ein Einzelzimmer für zwei Nächte reserviert.",
+     "bn": "শুভ সন্ধ্যা। আমার নাম করিম হোসেন। আমি দুই রাতের জন্য একটা সিঙ্গেল রুম রিজার্ভ করেছি।",
+     "en": "Good evening. My name is Karim Hossain. I have booked a single room for two nights."
+    },
+    {
+     "spk": "A",
+     "text": "Einen Moment, bitte. Ja, Herr Hossain, Sie haben Zimmer 24.",
+     "bn": "এক মিনিট, দয়া করে। হ্যাঁ, জনাব হোসেন, আপনার ঘর ২৪ নম্বর।",
+     "en": "One moment, please. Yes, Mr Hossain, you have room 24."
+    },
+    {
+     "spk": "B",
+     "text": "Danke. Ist das Frühstück inklusive?",
+     "bn": "ধন্যবাদ। নাশতা কি ভাড়ার মধ্যে ধরা আছে?",
+     "en": "Thank you. Is breakfast included?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, es gibt Frühstück von sieben bis zehn Uhr im Restaurant.",
+     "bn": "হ্যাঁ, সাতটা থেকে দশটা পর্যন্ত রেস্টুরেন্টে নাশতা দেওয়া হয়।",
+     "en": "Yes, there is breakfast from seven to ten o'clock in the restaurant."
+    },
+    {
+     "spk": "B",
+     "text": "Und bis wann muss ich das Zimmer am Freitag verlassen?",
+     "bn": "আর শুক্রবার কয়টার মধ্যে ঘর ছাড়তে হবে?",
+     "en": "And by what time do I have to leave the room on Friday?"
+    },
+    {
+     "spk": "A",
+     "text": "Bis elf Uhr, bitte. Hier ist Ihr Schlüssel.",
+     "bn": "এগারোটার মধ্যে, দয়া করে। এই নিন আপনার চাবি।",
+     "en": "By eleven o'clock, please. Here is your key."
+    },
+    {
+     "spk": "B",
+     "text": "Vielen Dank. Kann ich danach mein Gepäck noch hier lassen?",
+     "bn": "অনেক ধন্যবাদ। এরপর কি আমার লাগেজ এখানে রেখে যেতে পারি?",
+     "en": "Thank you very much. Can I leave my luggage here after that?"
+    },
+    {
+     "spk": "A",
+     "text": "Natürlich, kein Problem.",
+     "bn": "অবশ্যই, কোনো সমস্যা নেই।",
+     "en": "Of course, no problem."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u08-h01",
+     "type": "word",
+     "pos": "interj",
+     "target": "Willkommen!",
+     "pron_bn": "ভিলকমেন",
+     "bn": "স্বাগতম!",
+     "en": "Welcome!",
+     "example": {
+      "target": "Willkommen in Berlin!",
+      "bn": "বার্লিনে স্বাগতম!",
+      "en": "Welcome to Berlin!"
+     }
+    },
+    {
+     "id": "de-a2-u08-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Einen Moment, bitte.",
+     "pron_bn": "আইনেন মোমেন্ট বিটে",
+     "bn": "এক মিনিট, দয়া করে।",
+     "en": "One moment, please.",
+     "example": {
+      "target": "Einen Moment, bitte. Ich suche Ihren Namen.",
+      "bn": "এক মিনিট, দয়া করে। আমি আপনার নামটা খুঁজছি।",
+      "en": "One moment, please. I'm looking for your name."
+     }
+    },
+    {
+     "id": "de-a2-u08-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kein Problem.",
+     "pron_bn": "কাইন প্রোব্লেম",
+     "bn": "কোনো সমস্যা নেই।",
+     "en": "No problem.",
+     "example": {
+      "target": "Ich komme zehn Minuten später. – Kein Problem.",
+      "bn": "আমি দশ মিনিট পরে আসব। – কোনো সমস্যা নেই।",
+      "en": "I'll come ten minutes later. – No problem."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u08-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: করিম কী ধরনের ঘর রিজার্ভ করেছেন?",
+      "en": "Listen: what kind of room has Karim booked?"
+     },
+     "explain": {
+      "bn": "ein Einzelzimmer = একজনের ঘর।",
+      "en": "ein Einzelzimmer = a single room."
+     },
+     "tts": "Guten Abend. Mein Name ist Karim Hossain. Ich habe ein Einzelzimmer für zwei Nächte reserviert.",
+     "options": [
+      "ein Einzelzimmer",
+      "ein Doppelzimmer",
+      "zwei Zimmer"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u08-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নাশতা কখন?",
+      "en": "Listen: when is breakfast?"
+     },
+     "explain": {
+      "bn": "von sieben bis zehn Uhr = সাতটা থেকে দশটা।",
+      "en": "von sieben bis zehn Uhr = from seven to ten."
+     },
+     "tts": "Ja, es gibt Frühstück von sieben bis zehn Uhr im Restaurant.",
+     "options": [
+      "7:00 – 10:00 Uhr",
+      "6:00 – 9:00 Uhr",
+      "8:00 – 11:00 Uhr"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u08-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শুক্রবার কয়টার মধ্যে ঘর ছাড়তে হবে?",
+      "en": "Listen: by what time must he leave the room on Friday?"
+     },
+     "explain": {
+      "bn": "bis elf Uhr = এগারোটার মধ্যে।",
+      "en": "bis elf Uhr = by eleven o'clock."
+     },
+     "tts": "Bis elf Uhr, bitte. Hier ist Ihr Schlüssel.",
+     "options": [
+      "bis zehn Uhr",
+      "bis elf Uhr",
+      "bis zwölf Uhr"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ভ্রমণের খবর",
+    "en": "Writing: news from a trip"
+   },
+   "task": {
+    "bn": "বন্ধুকে একটা মেসেজ লিখুন: কোথায় গিয়েছিলেন, কীভাবে গিয়েছিলেন (Perfekt বা Präteritum), পথে কী সমস্যা হয়েছিল, হোটেল কেমন ছিল, আর wenn দিয়ে একটা পরিকল্পনা।",
+    "en": "Write a message to a friend: where you went, how you travelled (Perfekt or Präteritum), what problem you had on the way, what the hotel was like, and a plan with wenn."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "hallo",
+      "liebe",
+      "lieber",
+      "hi "
+     ],
+     "bn": "সম্বোধন লিখেছেন",
+     "en": "You greeted your friend"
+    },
+    {
+     "any": [
+      "gefahren",
+      "fuhr",
+      "gekommen",
+      "kam",
+      "gegangen",
+      "ging",
+      "war "
+     ],
+     "bn": "অতীতের রূপ ব্যবহার করেছেন",
+     "en": "You used a past form"
+    },
+    {
+     "any": [
+      "zug",
+      "bus",
+      "bahn",
+      "auto",
+      "flugzeug"
+     ],
+     "bn": "কীসে গিয়েছিলেন লিখেছেন",
+     "en": "You said how you travelled"
+    },
+    {
+     "any": [
+      "hotel",
+      "zimmer",
+      "übernachtet",
+      "uebernachtet"
+     ],
+     "bn": "থাকার জায়গার কথা লিখেছেন",
+     "en": "You wrote about where you stayed"
+    },
+    {
+     "any": [
+      "wenn"
+     ],
+     "bn": "wenn-বাক্য লিখেছেন",
+     "en": "You wrote a wenn-clause"
+    }
+   ],
+   "model": {
+    "target": "Hallo Rafi, ich war am Wochenende in Hamburg. Ich bin mit dem Zug gefahren, aber der Zug hatte eine Stunde Verspätung. Ich habe in einem kleinen Hotel am Bahnhof übernachtet. Das Zimmer war sauber, und das Frühstück war gut. Hamburg ist sehr schön! Wenn du im Sommer Zeit hast, fahren wir zusammen hin. Viele Grüße, Mina",
+    "bn": "হ্যালো রাফি, সপ্তাহান্তে আমি হামবুর্গে ছিলাম। আমি ট্রেনে গিয়েছিলাম, কিন্তু ট্রেনটা এক ঘণ্টা দেরি করেছিল। আমি স্টেশনের কাছে একটা ছোট হোটেলে রাত কাটিয়েছি। ঘরটা পরিষ্কার ছিল, আর নাশতাও ভালো ছিল। হামবুর্গ খুব সুন্দর! গ্রীষ্মে তোমার সময় থাকলে আমরা একসাথে যাব। শুভেচ্ছা, মিনা",
+    "en": "Hello Rafi, I was in Hamburg at the weekend. I went by train, but the train was an hour late. I stayed in a small hotel at the station. The room was clean and the breakfast was good. Hamburg is very beautiful! If you have time in summer, we'll go there together. Best wishes, Mina"
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin mit dem Zug nach Hamburg gefahren.",
+     "pron_bn": "ইশ বিন মিট ডেম ৎসুক নাখ হামবুর্ক গেফারেন",
+     "bn": "আমি ট্রেনে করে হামবুর্গে গিয়েছি।",
+     "en": "I went to Hamburg by train.",
+     "example": {
+      "target": "Am Wochenende bin ich mit dem Zug nach Hamburg gefahren.",
+      "bn": "সপ্তাহান্তে আমি ট্রেনে করে হামবুর্গে গিয়েছি।",
+      "en": "At the weekend I went to Hamburg by train."
+     }
+    },
+    {
+     "id": "de-a2-u08-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn du Zeit hast, kannst du mich besuchen.",
+     "pron_bn": "ভেন ডু ৎসাইট হাস্ট কান্সট ডু মিশ বেজুখেন",
+     "bn": "তোমার সময় থাকলে আমার কাছে বেড়াতে আসতে পারো।",
+     "en": "If you have time, you can visit me.",
+     "example": {
+      "target": "Wenn du im Sommer Zeit hast, kannst du mich in Berlin besuchen.",
+      "bn": "গ্রীষ্মে তোমার সময় থাকলে বার্লিনে আমার কাছে বেড়াতে আসতে পারো।",
+      "en": "If you have time in summer, you can visit me in Berlin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u08-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: স্টেশনের তথ্যকেন্দ্রে",
+    "en": "Speaking: at the station information desk"
+   },
+   "task": {
+    "bn": "আপনার ট্রেন দেরি করছে। তথ্যকেন্দ্রে জোরে বলুন: ট্রেন কত দেরি জিজ্ঞেস করুন, পরের ট্রেন বা সংযোগের কথা জিজ্ঞেস করুন, কোন প্ল্যাটফর্ম, আর একটা যাওয়া-আসার টিকিট চান।",
+    "en": "Your train is late. At the information desk say aloud: ask how late the train is, ask about the next train or your connection, which platform, and ask for a return ticket."
+   },
+   "checks": [
+    {
+     "any": [
+      "verspätung",
+      "verspaetung"
+     ],
+     "bn": "দেরির কথা জিজ্ঞেস করেছেন",
+     "en": "You asked about the delay"
+    },
+    {
+     "any": [
+      "anschluss",
+      "nächste zug",
+      "naechste zug",
+      "umsteigen"
+     ],
+     "bn": "সংযোগ বা পরের ট্রেনের কথা জিজ্ঞেস করেছেন",
+     "en": "You asked about the connection or next train"
+    },
+    {
+     "any": [
+      "gleis"
+     ],
+     "bn": "প্ল্যাটফর্ম জিজ্ঞেস করেছেন",
+     "en": "You asked about the platform"
+    },
+    {
+     "any": [
+      "hin und zurück",
+      "hin und zurueck",
+      "fahrkarte"
+     ],
+     "bn": "টিকিট চেয়েছেন",
+     "en": "You asked for a ticket"
+    }
+   ],
+   "model": {
+    "target": "Entschuldigung, hat der Zug nach Köln Verspätung? Ich habe in Frankfurt nur zehn Minuten für den Anschluss. Wann fährt der nächste Zug nach Köln, und von welchem Gleis? Und ich brauche noch eine Fahrkarte nach Bonn, einmal hin und zurück, bitte.",
+    "bn": "মাফ করবেন, কোলোনের ট্রেনটা কি দেরিতে আসছে? ফ্রাংকফুর্টে পরের ট্রেন ধরতে আমার হাতে মাত্র দশ মিনিট। কোলোনের পরের ট্রেন কখন, আর কোন প্ল্যাটফর্ম থেকে? আর আমার বন-এর একটা যাওয়া-আসার টিকিটও লাগবে, দয়া করে।",
+    "en": "Excuse me, is the train to Cologne delayed? In Frankfurt I only have ten minutes for my connection. When is the next train to Cologne, and from which platform? And I also need a ticket to Bonn, a return, please."
+   },
+   "items": [
+    {
+     "id": "de-a2-u08-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich brauche eine Fahrkarte nach Köln, hin und zurück.",
+     "pron_bn": "ইশ ব্রাউখে আইনে ফারকার্টে নাখ ক্যোলন হিন উন্ট ৎসুরুক",
+     "bn": "আমার কোলোনের একটা যাওয়া-আসার টিকিট লাগবে।",
+     "en": "I need a return ticket to Cologne.",
+     "example": {
+      "target": "Guten Tag, ich brauche eine Fahrkarte nach Köln, hin und zurück.",
+      "bn": "শুভ দিন, আমার কোলোনের একটা যাওয়া-আসার টিকিট লাগবে।",
+      "en": "Good day, I need a return ticket to Cologne."
+     }
+    },
+    {
+     "id": "de-a2-u08-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wann fährt der nächste Zug nach Frankfurt?",
+     "pron_bn": "ভান ফের্ট ডের নেখস্টে ৎসুক নাখ ফ্রাংকফুর্ট",
+     "bn": "ফ্রাংকফুর্টের পরের ট্রেন কখন ছাড়বে?",
+     "en": "When does the next train to Frankfurt leave?",
+     "example": {
+      "target": "Mein Zug fällt aus. Wann fährt der nächste Zug nach Frankfurt?",
+      "bn": "আমার ট্রেনটা বাতিল। ফ্রাংকফুর্টের পরের ট্রেন কখন ছাড়বে?",
+      "en": "My train is cancelled. When does the next train to Frankfurt leave?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u08-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Verspätung' মানে কী?",
+     "en": "What does 'die Verspätung' mean?"
+    },
+    "explain": {
+     "bn": "die Verspätung = দেরি।",
+     "en": "die Verspätung = delay."
+    },
+    "options": [
+     "দেরি / delay",
+     "টিকিট / ticket",
+     "প্ল্যাটফর্ম / platform"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "হোটেলে চাবি কোথায় পাবেন?",
+     "en": "Where do you get the key in a hotel?"
+    },
+    "explain": {
+     "bn": "an der Rezeption = রিসেপশনে।",
+     "en": "an der Rezeption = at the reception."
+    },
+    "options": [
+     "an der Rezeption",
+     "am Gleis",
+     "im Koffer"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "দুজন মানুষের জন্য ঘর:",
+     "en": "A room for two people:"
+    },
+    "explain": {
+     "bn": "das Doppelzimmer = দুজনের ঘর।",
+     "en": "das Doppelzimmer = double room."
+    },
+    "options": [
+     "das Einzelzimmer",
+     "das Doppelzimmer",
+     "das Wohnzimmer"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u08-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "fahren-এর Präteritum লিখুন (wir)।",
+     "en": "Write the Präteritum of fahren (wir)."
+    },
+    "explain": {
+     "bn": "fahren → fuhr; wir-এর সাথে fuhren।",
+     "en": "fahren → fuhr; with wir: fuhren."
+    },
+    "target": "Letztes Jahr ___ wir nach Bremen.",
+    "answer": "fuhren"
+   },
+   {
+    "id": "de-a2-u08-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? 'Wenn ich Zeit ___, besuche ich dich.'",
+     "en": "What fits the gap? 'Wenn ich Zeit ___, besuche ich dich.'"
+    },
+    "explain": {
+     "bn": "wenn-এর পরে ক্রিয়া শেষে; ich → habe।",
+     "en": "After wenn the verb goes last; ich → habe."
+    },
+    "options": [
+     "habe",
+     "hat",
+     "haben"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "wenn-অংশ আগে এলে পরের অংশ ক্রিয়া দিয়ে শুরু।",
+     "en": "After a wenn-part the next part starts with the verb."
+    },
+    "options": [
+     "Wenn der Zug ausfällt, nehme ich den Bus.",
+     "Wenn der Zug ausfällt, ich nehme den Bus.",
+     "Wenn fällt der Zug aus, nehme ich den Bus."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "gehen-এর Präteritum (er):",
+     "en": "Präteritum of gehen (er):"
+    },
+    "explain": {
+     "bn": "gehen → ging।",
+     "en": "gehen → ging."
+    },
+    "options": [
+     "er ging",
+     "er gingte",
+     "er gehte"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধুকে মুখে বলছেন: 'আমি গতকাল বার্লিনে গিয়েছি।' কোনটা সবচেয়ে স্বাভাবিক?",
+     "en": "Telling a friend: 'I went to Berlin yesterday.' Which is most natural?"
+    },
+    "explain": {
+     "bn": "কথায় সাধারণত Perfekt: ich bin … gefahren।",
+     "en": "In speech we usually use the Perfekt: ich bin … gefahren."
+    },
+    "options": [
+     "Ich bin gestern nach Berlin gefahren.",
+     "Ich habe gestern nach Berlin gefahren.",
+     "Ich fahre gestern nach Berlin."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u08-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ট্রেন কোন প্ল্যাটফর্ম থেকে ছাড়বে?",
+     "en": "Listen: which platform does the train leave from?"
+    },
+    "explain": {
+     "bn": "Gleis neun = ৯ নম্বর প্ল্যাটফর্ম।",
+     "en": "Gleis neun = platform 9."
+    },
+    "tts": "Der Zug nach Leipzig fährt heute von Gleis neun.",
+    "options": [
+     "Gleis 5",
+     "Gleis 9",
+     "Gleis 19"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u08-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ট্রেন কত দেরি?",
+     "en": "Listen: how late is the train?"
+    },
+    "explain": {
+     "bn": "zwanzig Minuten = বিশ মিনিট।",
+     "en": "zwanzig Minuten = twenty minutes."
+    },
+    "tts": "Achtung bitte: Der Zug nach Dresden hat heute zwanzig Minuten Verspätung.",
+    "options": [
+     "10 Minuten",
+     "12 Minuten",
+     "20 Minuten"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u08-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wir kamen um zehn Uhr im Hotel an. Das Zimmer war groß und sauber.' — ঘরটা নোংরা ছিল।",
+     "en": "Read: 'Wir kamen um zehn Uhr im Hotel an. Das Zimmer war groß und sauber.' — The room was dirty."
+    },
+    "explain": {
+     "bn": "sauber = পরিষ্কার।",
+     "en": "sauber = clean."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u08-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Der Zug fiel aus. Deshalb fuhr Karim mit dem Bus nach Bremen.' — করিম কীভাবে গিয়েছিল?",
+     "en": "Read: 'Der Zug fiel aus. Deshalb fuhr Karim mit dem Bus nach Bremen.' — How did Karim travel?"
+    },
+    "explain": {
+     "bn": "fuhr … mit dem Bus = বাসে গিয়েছিল।",
+     "en": "fuhr … mit dem Bus = went by bus."
+    },
+    "options": [
+     "mit dem Zug",
+     "mit dem Bus",
+     "mit dem Auto"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u08-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'ট্রেনটা কি দেরিতে আসছে?'",
+     "en": "Write in German: 'Is the train delayed?'"
+    },
+    "explain": {
+     "bn": "Hat der Zug Verspätung?",
+     "en": "Hat der Zug Verspätung?"
+    },
+    "answer": [
+     "Hat der Zug Verspätung?",
+     "Hat der Zug Verspätung",
+     "Hat der Zug Verspaetung?"
+    ]
+   },
+   {
+    "id": "de-a2-u08-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Wenn + … + ক্রিয়া শেষে, তারপর ক্রিয়া + কর্তা।",
+     "en": "Wenn + … + verb last, then verb + subject."
+    },
+    "answer": [
+     "Wenn",
+     "ich",
+     "Urlaub",
+     "habe,",
+     "fahre",
+     "ich",
+     "ans",
+     "Meer."
+    ]
+   }
+  ]
+ }
+}

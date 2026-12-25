@@ -2628,3 +2628,28 @@ BN.update({
     "m_confirm_act": "হয়নি: আগে 'হ্যাঁ, আমি নিশ্চিত' টিক দিন, তারপর আবার বোতাম চাপুন।",
 })
 # ---- /owner-admin-leftovers ----
+
+# ---- lpteach: Owner Admin -> Language course progress ----
+EN.update({
+    "nav_lpteach": "Language courses",
+    "lt_intro": "Teaching-engine courses, counted live from the course files by the same validators that decide what learners see. A level goes live only when every planned unit, every unit test and a practice exam exist and no item fails a check.",
+    "lt_course": "Course", "lt_level": "Level", "lt_units": "Units", "lt_lessons": "Lessons", "lt_items": "Items",
+    "lt_exercises": "exercises", "lt_validated": "Validated", "lt_fails": "failing", "lt_clean": "No flags",
+    "lt_flags": "for review", "lt_human": "Human-reviewed", "lt_tests": "Tests", "lt_exam": "practice exam",
+    "lt_state": "State", "lt_live": "Live", "lt_building": "Not live", "lt_errors": "open errors",
+    "lt_learners": "Learners", "lt_done": "lessons done", "lt_passed": "unit tests passed",
+    "lt_planned": "more levels are planned with no content yet.",
+    "lt_honest": "Validated = passed every automatic check (spelling, grammar rules, Bangla/English meaning match, level words, structure). Human review has not started; no item is called human-checked until a reviewer signs it off. Scores are practice scores, never an official certificate.",
+})
+BN.update({
+    "nav_lpteach": "ভাষা কোর্স",
+    "lt_intro": "শেখানোর ইঞ্জিনের কোর্স — কোর্স ফাইল থেকে এখনই গোনা, একই যাচাই দিয়ে যা ঠিক করে শিক্ষার্থী কী দেখবেন। কোনো লেভেল চালু হয় শুধু তখনই, যখন পরিকল্পিত সব ইউনিট, সব ইউনিট টেস্ট ও একটি প্র্যাকটিস পরীক্ষা আছে এবং কোনো আইটেম যাচাইয়ে ফেল করে না।",
+    "lt_course": "কোর্স", "lt_level": "লেভেল", "lt_units": "ইউনিট", "lt_lessons": "পাঠ", "lt_items": "আইটেম",
+    "lt_exercises": "অনুশীলন", "lt_validated": "যাচাই পাস", "lt_fails": "ফেল", "lt_clean": "কোনো চিহ্ন নেই",
+    "lt_flags": "দেখার জন্য চিহ্নিত", "lt_human": "মানুষের রিভিউ", "lt_tests": "টেস্ট", "lt_exam": "প্র্যাকটিস পরীক্ষা",
+    "lt_state": "অবস্থা", "lt_live": "চালু", "lt_building": "চালু নয়", "lt_errors": "খোলা ত্রুটি",
+    "lt_learners": "শিক্ষার্থী", "lt_done": "পাঠ শেষ", "lt_passed": "ইউনিট টেস্ট পাস",
+    "lt_planned": "টি লেভেলের পরিকল্পনা আছে, কনটেন্ট এখনো নেই।",
+    "lt_honest": "যাচাই পাস = সব স্বয়ংক্রিয় যাচাই পাস (বানান, ব্যাকরণের নিয়ম, বাংলা/ইংরেজি অর্থের মিল, লেভেলের শব্দ, গঠন)। মানুষের রিভিউ এখনো শুরু হয়নি; রিভিউয়ার সই না করা পর্যন্ত কোনো আইটেমকে মানুষের যাচাই করা বলা হয় না। স্কোর শুধু অনুশীলনের, কখনো অফিসিয়াল সার্টিফিকেট নয়।",
+})
+# ---- /lpteach ----

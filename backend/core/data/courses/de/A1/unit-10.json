@@ -1,0 +1,1704 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 10,
+ "id": "de-a1-u10",
+ "version": 1,
+ "title": {
+  "bn": "স্বাস্থ্য",
+  "en": "Health"
+ },
+ "can_do": {
+  "bn": "শরীরের অঙ্গের নাম বলতে পারবেন, কোথায় ব্যথা বা কী অসুখ বলতে পারবেন, ডাক্তারের অ্যাপয়েন্টমেন্ট নিতে পারবেন, ফার্মেসিতে ওষুধ চাইতে পারবেন, ডাক্তারের নির্দেশ (dürfen, sollen) বুঝতে পারবেন আর কাজে অসুস্থতার খবর জানাতে পারবেন।",
+  "en": "Name body parts, say what hurts or what is wrong, make a doctor's appointment, ask for medicine at the pharmacy, understand the doctor's instructions (dürfen, sollen) and report in sick at work."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শরীরের অঙ্গ",
+    "en": "Words: parts of the body"
+   },
+   "intro": {
+    "bn": "ডাক্তারকে ঠিকভাবে বলতে হলে অঙ্গের নাম জানা দরকার। প্রতিটি শব্দ article সহ শিখুন — Mir tut der Kopf weh বলতে article লাগে।",
+    "en": "To tell a doctor what is wrong you need the body parts. Learn each word with its article — Mir tut der Kopf weh needs it."
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kopf",
+     "pron_bn": "ডের কপ্ফ",
+     "bn": "মাথা",
+     "en": "head",
+     "gender": "m",
+     "plural": "die Köpfe",
+     "example": {
+      "target": "Mein Kopf tut weh.",
+      "bn": "আমার মাথা ব্যথা করছে।",
+      "en": "My head hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bauch",
+     "pron_bn": "ডের বাউখ",
+     "bn": "পেট",
+     "en": "belly, stomach",
+     "gender": "m",
+     "plural": "die Bäuche",
+     "example": {
+      "target": "Mir tut der Bauch weh.",
+      "bn": "আমার পেট ব্যথা করছে।",
+      "en": "My stomach hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Rücken",
+     "pron_bn": "ডের রুকেন",
+     "bn": "পিঠ",
+     "en": "back",
+     "gender": "m",
+     "plural": "die Rücken",
+     "example": {
+      "target": "Nach der Arbeit tut mir der Rücken weh.",
+      "bn": "কাজের পরে আমার পিঠ ব্যথা করে।",
+      "en": "After work my back hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hals",
+     "pron_bn": "ডের হালস",
+     "bn": "গলা",
+     "en": "throat, neck",
+     "gender": "m",
+     "plural": "die Hälse",
+     "example": {
+      "target": "Mein Hals tut weh, ich kann nicht sprechen.",
+      "bn": "আমার গলা ব্যথা, আমি কথা বলতে পারছি না।",
+      "en": "My throat hurts, I can't speak."
+     }
+    },
+    {
+     "id": "de-a1-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Auge",
+     "pron_bn": "ডাস আউগে",
+     "bn": "চোখ",
+     "en": "eye",
+     "gender": "n",
+     "plural": "die Augen",
+     "example": {
+      "target": "Mir tun die Augen weh.",
+      "bn": "আমার চোখ ব্যথা করছে।",
+      "en": "My eyes hurt."
+     }
+    },
+    {
+     "id": "de-a1-u10-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ohr",
+     "pron_bn": "ডাস ওয়ার",
+     "bn": "কান",
+     "en": "ear",
+     "gender": "n",
+     "plural": "die Ohren",
+     "example": {
+      "target": "Das Kind hat Schmerzen im Ohr.",
+      "bn": "বাচ্চাটার কানে ব্যথা।",
+      "en": "The child has an earache."
+     }
+    },
+    {
+     "id": "de-a1-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zahn",
+     "pron_bn": "ডের ৎসান",
+     "bn": "দাঁত",
+     "en": "tooth",
+     "gender": "m",
+     "plural": "die Zähne",
+     "example": {
+      "target": "Mir tut ein Zahn weh.",
+      "bn": "আমার একটা দাঁত ব্যথা করছে।",
+      "en": "One of my teeth hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hand",
+     "pron_bn": "ডি হান্ট",
+     "bn": "হাত (কবজি থেকে আঙুল)",
+     "en": "hand",
+     "gender": "f",
+     "plural": "die Hände",
+     "example": {
+      "target": "Meine Hand tut sehr weh.",
+      "bn": "আমার হাত খুব ব্যথা করছে।",
+      "en": "My hand hurts a lot."
+     }
+    },
+    {
+     "id": "de-a1-u10-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arm",
+     "pron_bn": "ডের আর্ম",
+     "bn": "বাহু, হাত",
+     "en": "arm",
+     "gender": "m",
+     "plural": "die Arme",
+     "example": {
+      "target": "Rafi hat Schmerzen im Arm.",
+      "bn": "রাফির হাতে ব্যথা।",
+      "en": "Rafi has a pain in his arm."
+     }
+    },
+    {
+     "id": "de-a1-u10-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bein",
+     "pron_bn": "ডাস বাইন",
+     "bn": "পা (উরু থেকে গোড়ালি)",
+     "en": "leg",
+     "gender": "n",
+     "plural": "die Beine",
+     "example": {
+      "target": "Mein Bein tut weh, ich kann nicht gehen.",
+      "bn": "আমার পা ব্যথা, আমি হাঁটতে পারছি না।",
+      "en": "My leg hurts, I can't walk."
+     }
+    },
+    {
+     "id": "de-a1-u10-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fuß",
+     "pron_bn": "ডের ফুস",
+     "bn": "পায়ের পাতা",
+     "en": "foot",
+     "gender": "m",
+     "plural": "die Füße",
+     "example": {
+      "target": "Mein Fuß tut weh, ich nehme den Bus.",
+      "bn": "আমার পায়ে ব্যথা, আমি বাস নিই।",
+      "en": "My foot hurts, I am taking the bus."
+     }
+    },
+    {
+     "id": "de-a1-u10-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "krank",
+     "pron_bn": "ক্রাংক",
+     "bn": "অসুস্থ",
+     "en": "ill, sick",
+     "example": {
+      "target": "Mina ist krank, sie kann nicht arbeiten.",
+      "bn": "মিনা অসুস্থ, সে কাজ করতে পারছে না।",
+      "en": "Mina is ill, she can't work."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ডাক্তার, ফার্মেসি আর অসুখ",
+    "en": "Words: doctor, pharmacy and illness"
+   },
+   "intro": {
+    "bn": "জার্মানিতে প্রথমে সাধারণত Hausarzt-এর কাছে যান। ওষুধ পাওয়া যায় Apotheke-তে, অনেক ওষুধের জন্য Rezept লাগে।",
+    "en": "In Germany you usually go to your Hausarzt first. Medicine comes from the Apotheke, and many medicines need a Rezept."
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hausarzt",
+     "pron_bn": "ডের হাউসআর্ৎস্ট",
+     "bn": "পারিবারিক ডাক্তার (প্রথমে যাঁর কাছে যান)",
+     "en": "family doctor, GP",
+     "gender": "m",
+     "plural": "die Hausärzte",
+     "example": {
+      "target": "Ich gehe morgen zum Hausarzt.",
+      "bn": "আমি কাল পারিবারিক ডাক্তারের কাছে যাব।",
+      "en": "I am going to the family doctor tomorrow."
+     }
+    },
+    {
+     "id": "de-a1-u10-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Praxis",
+     "pron_bn": "ডি প্রাক্সিস",
+     "bn": "ডাক্তারের চেম্বার",
+     "en": "doctor's practice, surgery",
+     "gender": "f",
+     "plural": "die Praxen",
+     "example": {
+      "target": "Die Praxis ist neben der Apotheke.",
+      "bn": "চেম্বারটা ফার্মেসির পাশে।",
+      "en": "The practice is next to the pharmacy."
+     }
+    },
+    {
+     "id": "de-a1-u10-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Apotheke",
+     "pron_bn": "ডি আপোটেকে",
+     "bn": "ফার্মেসি, ওষুধের দোকান",
+     "en": "pharmacy",
+     "gender": "f",
+     "plural": "die Apotheken",
+     "example": {
+      "target": "Die Apotheke ist gleich um die Ecke.",
+      "bn": "ফার্মেসিটা ঠিক মোড়ের কাছেই।",
+      "en": "The pharmacy is just around the corner."
+     }
+    },
+    {
+     "id": "de-a1-u10-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Medikament",
+     "pron_bn": "ডাস মেডিকামেন্ট",
+     "bn": "ওষুধ",
+     "en": "medicine",
+     "gender": "n",
+     "plural": "die Medikamente",
+     "example": {
+      "target": "Nehmen Sie das Medikament nach dem Essen.",
+      "bn": "খাবারের পরে ওষুধটা খান।",
+      "en": "Take the medicine after meals."
+     }
+    },
+    {
+     "id": "de-a1-u10-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tablette",
+     "pron_bn": "ডি টাবলেটে",
+     "bn": "ট্যাবলেট, বড়ি",
+     "en": "tablet, pill",
+     "gender": "f",
+     "plural": "die Tabletten",
+     "example": {
+      "target": "Ich nehme eine Tablette gegen Kopfschmerzen.",
+      "bn": "আমি মাথাব্যথার জন্য একটা ট্যাবলেট খাই।",
+      "en": "I take a tablet for my headache."
+     }
+    },
+    {
+     "id": "de-a1-u10-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Rezept",
+     "pron_bn": "ডাস রেৎসেপ্ট",
+     "bn": "প্রেসক্রিপশন",
+     "en": "prescription",
+     "gender": "n",
+     "plural": "die Rezepte",
+     "example": {
+      "target": "Mit dem Rezept gehen Sie zur Apotheke.",
+      "bn": "প্রেসক্রিপশন নিয়ে ফার্মেসিতে যান।",
+      "en": "Take the prescription to the pharmacy."
+     }
+    },
+    {
+     "id": "de-a1-u10-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schmerzen",
+     "pron_bn": "ডি শমেরৎসেন",
+     "bn": "ব্যথা",
+     "en": "pain",
+     "gender": "m",
+     "plural": "die Schmerzen",
+     "example": {
+      "target": "Ich habe Schmerzen im Bauch.",
+      "bn": "আমার পেটে ব্যথা।",
+      "en": "I have a pain in my stomach."
+     },
+     "plural_only": true,
+     "note": {
+      "bn": "সাধারণত বহুবচনে বলা হয় (একবচন: der Schmerz)।",
+      "en": "Usually said in the plural (singular: der Schmerz)."
+     }
+    },
+    {
+     "id": "de-a1-u10-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kopfschmerzen",
+     "pron_bn": "ডি কপ্ফশমেরৎসেন",
+     "bn": "মাথাব্যথা",
+     "en": "headache",
+     "gender": "m",
+     "plural": "die Kopfschmerzen",
+     "example": {
+      "target": "Ich habe heute Kopfschmerzen.",
+      "bn": "আজ আমার মাথাব্যথা।",
+      "en": "I have a headache today."
+     },
+     "plural_only": true,
+     "note": {
+      "bn": "সবসময় বহুবচনে: Ich habe Kopfschmerzen।",
+      "en": "Always plural: Ich habe Kopfschmerzen."
+     }
+    },
+    {
+     "id": "de-a1-u10-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fieber",
+     "pron_bn": "ডাস ফীবার",
+     "bn": "জ্বর",
+     "en": "fever, temperature",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich habe Fieber und Kopfschmerzen.",
+      "bn": "আমার জ্বর আর মাথাব্যথা।",
+      "en": "I have a fever and a headache."
+     }
+    },
+    {
+     "id": "de-a1-u10-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankmeldung",
+     "pron_bn": "ডি ক্রাংকমেলডুং",
+     "bn": "অসুস্থতার সনদ (কাজের জায়গার জন্য)",
+     "en": "sick note",
+     "gender": "f",
+     "plural": "die Krankmeldungen",
+     "example": {
+      "target": "Ich brauche eine Krankmeldung für die Arbeit.",
+      "bn": "কাজের জন্য আমার একটা অসুস্থতার সনদ লাগবে।",
+      "en": "I need a sick note for work."
+     }
+    },
+    {
+     "id": "de-a1-u10-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "dürfen",
+     "pron_bn": "ডুরফেন",
+     "bn": "অনুমতি থাকা, পারা",
+     "en": "may, to be allowed to",
+     "conj": {
+      "ich": "darf",
+      "du": "darfst",
+      "er": "darf",
+      "wir": "dürfen",
+      "ihr": "dürft",
+      "sie_pl": "dürfen"
+     },
+     "example": {
+      "target": "Sie dürfen heute nicht arbeiten.",
+      "bn": "আজ আপনি কাজ করতে পারবেন না।",
+      "en": "You must not work today."
+     }
+    },
+    {
+     "id": "de-a1-u10-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "sollen",
+     "pron_bn": "জলেন",
+     "bn": "উচিত হওয়া (কেউ বলেছে বলে)",
+     "en": "should, to be supposed to",
+     "conj": {
+      "ich": "soll",
+      "du": "sollst",
+      "er": "soll",
+      "wir": "sollen",
+      "ihr": "sollt",
+      "sie_pl": "sollen"
+     },
+     "example": {
+      "target": "Der Arzt sagt, ich soll viel trinken.",
+      "bn": "ডাক্তার বলেন, আমার বেশি করে পানি খাওয়া উচিত।",
+      "en": "The doctor says I should drink a lot."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: ডাক্তারের কাছে",
+    "en": "Useful phrases: at the doctor's"
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was fehlt Ihnen?",
+     "pron_bn": "ভাস ফেয়াল্ট ইনেন",
+     "bn": "আপনার কী সমস্যা?",
+     "en": "What seems to be the problem?",
+     "example": {
+      "target": "Guten Tag, Herr Ahmed. Was fehlt Ihnen?",
+      "bn": "শুভ দিন, জনাব আহমেদ। আপনার কী সমস্যা?",
+      "en": "Good day, Mr Ahmed. What seems to be the problem?"
+     }
+    },
+    {
+     "id": "de-a1-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir geht es nicht gut.",
+     "pron_bn": "মীয়ার গেয়েট এস নিশট গুট",
+     "bn": "আমার শরীর ভালো নেই।",
+     "en": "I don't feel well.",
+     "example": {
+      "target": "Ich bin krank, mir geht es nicht gut.",
+      "bn": "আমি অসুস্থ, আমার শরীর ভালো নেই।",
+      "en": "I am ill, I don't feel well."
+     }
+    },
+    {
+     "id": "de-a1-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich brauche einen Termin.",
+     "pron_bn": "ইশ ব্রাউখে আইনেন টেরমীন",
+     "bn": "আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+     "en": "I need an appointment.",
+     "example": {
+      "target": "Guten Morgen, ich brauche heute einen Termin.",
+      "bn": "সুপ্রভাত, আজ আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+      "en": "Good morning, I need an appointment today."
+     }
+    },
+    {
+     "id": "de-a1-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie heute einen Termin frei?",
+     "pron_bn": "হাবেন জি হয়টে আইনেন টেরমীন ফ্রাই",
+     "bn": "আজ কি কোনো খালি অ্যাপয়েন্টমেন্ট আছে?",
+     "en": "Do you have a free appointment today?",
+     "example": {
+      "target": "Entschuldigung, haben Sie heute noch einen Termin frei?",
+      "bn": "মাফ করবেন, আজ কি এখনো কোনো খালি অ্যাপয়েন্টমেন্ট আছে?",
+      "en": "Excuse me, do you still have a free appointment today?"
+     }
+    },
+    {
+     "id": "de-a1-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Seit wann haben Sie das?",
+     "pron_bn": "জাইট ভান হাবেন জি ডাস",
+     "bn": "কবে থেকে আপনার এটা হচ্ছে?",
+     "en": "How long have you had this?",
+     "example": {
+      "target": "Seit wann haben Sie Fieber?",
+      "bn": "কবে থেকে আপনার জ্বর?",
+      "en": "How long have you had a fever?"
+     }
+    },
+    {
+     "id": "de-a1-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Seit gestern.",
+     "pron_bn": "জাইট গেস্টার্ন",
+     "bn": "গতকাল থেকে।",
+     "en": "Since yesterday.",
+     "example": {
+      "target": "Ich habe seit gestern Kopfschmerzen.",
+      "bn": "গতকাল থেকে আমার মাথাব্যথা।",
+      "en": "I have had a headache since yesterday."
+     }
+    },
+    {
+     "id": "de-a1-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gute Besserung!",
+     "pron_bn": "গুটে বেসেরুং",
+     "bn": "তাড়াতাড়ি সুস্থ হয়ে উঠুন!",
+     "en": "Get well soon!",
+     "example": {
+      "target": "Du bist krank? Gute Besserung!",
+      "bn": "তুমি অসুস্থ? তাড়াতাড়ি সুস্থ হয়ে ওঠো!",
+      "en": "You are ill? Get well soon!"
+     }
+    },
+    {
+     "id": "de-a1-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dreimal täglich eine Tablette.",
+     "pron_bn": "ড্রাইমাল টেগলিশ আইনে টাবলেটে",
+     "bn": "দিনে তিনবার একটা করে ট্যাবলেট।",
+     "en": "One tablet three times a day.",
+     "example": {
+      "target": "Nehmen Sie dreimal täglich eine Tablette.",
+      "bn": "দিনে তিনবার একটা করে ট্যাবলেট খান।",
+      "en": "Take one tablet three times a day."
+     }
+    },
+    {
+     "id": "de-a1-u10-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin krankgeschrieben.",
+     "pron_bn": "ইশ বিন ক্রাংকগেশ্রীবেন",
+     "bn": "ডাক্তার আমাকে অসুস্থতার ছুটি লিখে দিয়েছেন।",
+     "en": "I am on sick leave (the doctor signed me off).",
+     "example": {
+      "target": "Ich bin bis Freitag krankgeschrieben.",
+      "bn": "ডাক্তার আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন।",
+      "en": "I am on sick leave until Friday."
+     }
+    },
+    {
+     "id": "de-a1-u10-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich kann heute nicht kommen.",
+     "pron_bn": "ইশ কান হয়টে নিশট কমেন",
+     "bn": "আমি আজ আসতে পারব না।",
+     "en": "I can't come today.",
+     "example": {
+      "target": "Ich bin krank, ich kann heute nicht zur Arbeit kommen.",
+      "bn": "আমি অসুস্থ, আজ কাজে আসতে পারব না।",
+      "en": "I am ill, I can't come to work today."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: অসুখ আর চিকিৎসা",
+    "en": "Full sentences: illness and treatment"
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe Halsschmerzen und Fieber.",
+     "pron_bn": "ইশ হাবে হালসশমেরৎসেন উন্ট ফীবার",
+     "bn": "আমার গলা ব্যথা আর জ্বর।",
+     "en": "I have a sore throat and a fever.",
+     "example": {
+      "target": "Seit Sonntag habe ich Halsschmerzen und Fieber.",
+      "bn": "রবিবার থেকে আমার গলা ব্যথা আর জ্বর।",
+      "en": "I have had a sore throat and a fever since Sunday."
+     }
+    },
+    {
+     "id": "de-a1-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mir tut der Rücken weh.",
+     "pron_bn": "মীয়ার টুট ডের রুকেন ভে",
+     "bn": "আমার পিঠ ব্যথা করছে।",
+     "en": "My back hurts.",
+     "example": {
+      "target": "Ich arbeite viel im Büro, und mir tut der Rücken weh.",
+      "bn": "আমি অফিসে অনেক কাজ করি, আর আমার পিঠ ব্যথা করে।",
+      "en": "I work a lot in the office, and my back hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich rufe in der Praxis an und mache einen Termin.",
+     "pron_bn": "ইশ রুফে ইন ডের প্রাক্সিস আন উন্ট মাখে আইনেন টেরমীন",
+     "bn": "আমি চেম্বারে ফোন করে একটা অ্যাপয়েন্টমেন্ট নিই।",
+     "en": "I call the practice and make an appointment.",
+     "example": {
+      "target": "Am Montag rufe ich in der Praxis an und mache einen Termin.",
+      "bn": "সোমবার আমি চেম্বারে ফোন করে একটা অ্যাপয়েন্টমেন্ট নিই।",
+      "en": "On Monday I call the practice and make an appointment."
+     }
+    },
+    {
+     "id": "de-a1-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Apotheke ist bis zwanzig Uhr offen.",
+     "pron_bn": "ডি আপোটেকে ইস্ট বিস ৎসভানৎসিশ উয়ার অফেন",
+     "bn": "ফার্মেসিটা রাত আটটা পর্যন্ত খোলা।",
+     "en": "The pharmacy is open until eight in the evening.",
+     "example": {
+      "target": "Die Apotheke am Bahnhof ist bis zwanzig Uhr offen.",
+      "bn": "রেলস্টেশনের ফার্মেসিটা রাত আটটা পর্যন্ত খোলা।",
+      "en": "The pharmacy at the station is open until eight in the evening."
+     }
+    },
+    {
+     "id": "de-a1-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Sie dürfen heute keinen Sport machen.",
+     "pron_bn": "জি ডুরফেন হয়টে কাইনেন শপোর্ট মাখেন",
+     "bn": "আজ আপনি কোনো ব্যায়াম বা খেলাধুলা করতে পারবেন না।",
+     "en": "You must not do any sport today.",
+     "example": {
+      "target": "Sie haben Fieber, Sie dürfen heute keinen Sport machen.",
+      "bn": "আপনার জ্বর, আজ আপনি কোনো ব্যায়াম করতে পারবেন না।",
+      "en": "You have a fever, you must not do any sport today."
+     }
+    },
+    {
+     "id": "de-a1-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Trink viel Wasser und schlaf viel!",
+     "pron_bn": "ট্রিংক ফীল ভাসার উন্ট শলাফ ফীল",
+     "bn": "বেশি করে পানি খাও আর বেশি ঘুমাও!",
+     "en": "Drink a lot of water and sleep a lot!",
+     "example": {
+      "target": "Du bist krank? Trink viel Wasser und schlaf viel!",
+      "bn": "তুমি অসুস্থ? বেশি করে পানি খাও আর বেশি ঘুমাও!",
+      "en": "You are ill? Drink a lot of water and sleep a lot!"
+     }
+    },
+    {
+     "id": "de-a1-u10-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich rufe sofort meinen Chef an.",
+     "pron_bn": "ইশ রুফে জোফোর্ট মাইনেন শেফ আন",
+     "bn": "আমি সাথে সাথে আমার বসকে ফোন করি।",
+     "en": "I call my boss right away.",
+     "example": {
+      "target": "Ich bin krank, ich rufe sofort meinen Chef an.",
+      "bn": "আমি অসুস্থ, সাথে সাথে আমার বসকে ফোন করি।",
+      "en": "I am ill, I call my boss right away."
+     }
+    },
+    {
+     "id": "de-a1-u10-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Arzt sagt, ich soll im Bett bleiben.",
+     "pron_bn": "ডের আর্ৎস্ট জাগট ইশ জল ইম বেট ব্লাইবেন",
+     "bn": "ডাক্তার বলেন, আমার বিছানায় থাকা উচিত।",
+     "en": "The doctor says I should stay in bed.",
+     "example": {
+      "target": "Der Arzt sagt, ich soll heute im Bett bleiben.",
+      "bn": "ডাক্তার বলেন, আজ আমার বিছানায় থাকা উচিত।",
+      "en": "The doctor says I should stay in bed today."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Mir tut … weh, dürfen, sollen আর du-আদেশ",
+    "en": "Grammar: Mir tut … weh, dürfen, sollen and the du-imperative"
+   },
+   "explain": {
+    "bn": "১) ব্যথা বলার দুই উপায়। (ক) Mir tut der Kopf weh = আমার মাথা ব্যথা করছে। অঙ্গ একটা হলে tut, একাধিক হলে tun: Mir tun die Füße weh। এখানে ich নয়, mir বলতে হয়। (খ) অঙ্গ + Schmerzen: Ich habe Kopfschmerzen, Bauchschmerzen, Halsschmerzen, Rückenschmerzen।\n২) dürfen = অনুমতি আছে (Darf ich …? = আমি কি … করতে পারি?)। nicht dürfen = নিষেধ: Sie dürfen nicht rauchen। ডাক্তারের কাছে খুব কাজের।\n৩) sollen = অন্য কেউ বলেছে বলে করা উচিত: Der Arzt sagt, ich soll im Bett bleiben। müssen-এর মতো এরাও modal: দ্বিতীয় স্থানে বসে, মূল ক্রিয়া শেষে। রূপ: ich darf, du darfst, er darf; ich soll, du sollst, er soll।\n৪) du-আদেশ (বন্ধু, পরিবার, বাচ্চাকে): du-রূপ থেকে -st বাদ দিন, du বলবেন না। du nimmst → Nimm!, du trinkst → Trink!, du gehst → Geh!। a→ä বদলানো ক্রিয়ায় umlaut চলে যায়: du schläfst → Schlaf!, du fährst → Fahr!। ডাক্তার বা অপরিচিতের সাথে Sie-আদেশ: Nehmen Sie eine Tablette!\n৫) জার্মানিতে অসুস্থ হলে: প্রথম দিনেই কাজ শুরুর আগে বসকে জানান। অসুস্থতা তিন দিনের বেশি চললে সাধারণত ডাক্তারের Krankmeldung লাগে (কোনো কোনো কোম্পানি প্রথম দিন থেকেই চায়)। এখন ডাক্তার এটা সাধারণত ইলেকট্রনিকভাবে আপনার Krankenkasse-তে পাঠান, আর কোম্পানি সেখান থেকে পায়।",
+    "en": "1) Two ways to say something hurts. (a) Mir tut der Kopf weh = my head hurts. One body part: tut; several: tun — Mir tun die Füße weh. You say mir here, not ich. (b) Body part + Schmerzen: Ich habe Kopfschmerzen, Bauchschmerzen, Halsschmerzen, Rückenschmerzen.\n2) dürfen = to be allowed (Darf ich …? = May I …?). nicht dürfen = not allowed: Sie dürfen nicht rauchen. Very useful at the doctor's.\n3) sollen = should, because someone else said so: Der Arzt sagt, ich soll im Bett bleiben. Like müssen, these are modal verbs: second place, main verb at the end. Forms: ich darf, du darfst, er darf; ich soll, du sollst, er soll.\n4) du-imperative (friends, family, children): take the du form, drop -st, and leave out du. du nimmst → Nimm!, du trinkst → Trink!, du gehst → Geh!. Verbs that change a→ä lose the umlaut: du schläfst → Schlaf!, du fährst → Fahr!. With a doctor or a stranger use the Sie-imperative: Nehmen Sie eine Tablette!\n5) If you are ill in Germany: tell your boss on the first day, before work starts. If the illness lasts more than three days you usually need a doctor's sick note (Krankmeldung); some employers want it from day one. Today the doctor usually sends it electronically to your health insurance (Krankenkasse), and the employer gets it from there."
+   },
+   "table": [
+    [
+     "",
+     "dürfen",
+     "sollen",
+     "du-Imperativ"
+    ],
+    [
+     "ich",
+     "darf",
+     "soll",
+     "—"
+    ],
+    [
+     "du",
+     "darfst",
+     "sollst",
+     "Nimm! Trink! Geh!"
+    ],
+    [
+     "er / sie / es",
+     "darf",
+     "soll",
+     "—"
+    ],
+    [
+     "wir",
+     "dürfen",
+     "sollen",
+     "—"
+    ],
+    [
+     "ihr",
+     "dürft",
+     "sollt",
+     "—"
+    ],
+    [
+     "sie / Sie",
+     "dürfen",
+     "sollen",
+     "Nehmen Sie!"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir tut … weh.",
+     "pron_bn": "মীয়ার টুট … ভে",
+     "bn": "আমার … ব্যথা করছে (একটা অঙ্গ)",
+     "en": "My … hurts (one body part)",
+     "example": {
+      "target": "Mir tut der Bauch weh.",
+      "bn": "আমার পেট ব্যথা করছে।",
+      "en": "My stomach hurts."
+     }
+    },
+    {
+     "id": "de-a1-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir tun … weh.",
+     "pron_bn": "মীয়ার টুন … ভে",
+     "bn": "আমার … ব্যথা করছে (একাধিক অঙ্গ, বহুবচন)",
+     "en": "My … hurt (several, plural)",
+     "example": {
+      "target": "Mir tun die Füße weh.",
+      "bn": "আমার পা দুটো ব্যথা করছে।",
+      "en": "My feet hurt."
+     }
+    },
+    {
+     "id": "de-a1-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe Kopfschmerzen · Bauchschmerzen · Rückenschmerzen.",
+     "pron_bn": "ইশ হাবে কপ্ফশমেরৎসেন · বাউখশমেরৎসেন · রুকেনশমেরৎসেন",
+     "bn": "অঙ্গের নাম + schmerzen = ঐ অঙ্গের ব্যথা",
+     "en": "body part + schmerzen = pain in that part",
+     "example": {
+      "target": "Ich habe Bauchschmerzen und Fieber.",
+      "bn": "আমার পেটব্যথা আর জ্বর।",
+      "en": "I have a stomach ache and a fever."
+     }
+    },
+    {
+     "id": "de-a1-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich darf · du darfst · Sie dürfen",
+     "pron_bn": "ইশ ডার্ফ · ডু ডার্ফস্ট · জি ডুরফেন",
+     "bn": "dürfen = অনুমতি; nicht dürfen = নিষেধ",
+     "en": "dürfen = permission; with nicht it means forbidden",
+     "example": {
+      "target": "Darf ich heute arbeiten? — Nein, Sie dürfen nicht arbeiten.",
+      "bn": "আমি কি আজ কাজ করতে পারি? — না, আপনি কাজ করতে পারবেন না।",
+      "en": "May I work today? — No, you must not work."
+     }
+    },
+    {
+     "id": "de-a1-u10-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich soll · du sollst · Sie sollen",
+     "pron_bn": "ইশ জল · ডু জলস্ট · জি জলেন",
+     "bn": "sollen = অন্য কেউ (ডাক্তার, বস) বলেছে বলে করা উচিত",
+     "en": "sollen = you should, because someone (doctor, boss) said so",
+     "example": {
+      "target": "Du sollst viel trinken, sagt der Arzt.",
+      "bn": "ডাক্তার বলেন, তোমার বেশি করে পানি খাওয়া উচিত।",
+      "en": "You should drink a lot, the doctor says."
+     }
+    },
+    {
+     "id": "de-a1-u10-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Nimm! · Trink! · Geh! · Schlaf!",
+     "pron_bn": "নিম · ট্রিংক · গে · শলাফ",
+     "bn": "du-আদেশ: du-রূপ থেকে -st বাদ, du শব্দটা বলা হয় না",
+     "en": "du-imperative: drop -st from the du form and leave out du",
+     "example": {
+      "target": "Nimm eine Tablette und geh ins Bett!",
+      "bn": "একটা ট্যাবলেট খাও আর বিছানায় যাও!",
+      "en": "Take a tablet and go to bed!"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "tut না tun? সঠিক রূপ লিখুন।",
+      "en": "tut or tun? Write the correct form."
+     },
+     "explain": {
+      "bn": "die Füße বহুবচন, তাই tun।",
+      "en": "die Füße is plural, so tun."
+     },
+     "target": "Mir ___ die Füße weh.",
+     "answer": "tun"
+    },
+    {
+     "id": "de-a1-u10-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বন্ধুকে বলুন: 'একটা ট্যাবলেট খাও!' (nehmen)",
+      "en": "Tell a friend: 'Take a tablet!' (nehmen)"
+     },
+     "explain": {
+      "bn": "du nimmst → -st বাদ → Nimm!",
+      "en": "du nimmst → drop -st → Nimm!"
+     },
+     "options": [
+      "Nehm eine Tablette!",
+      "Nimm eine Tablette!",
+      "Nimmst eine Tablette!"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u10-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "রোগী ডাক্তারের কাছে অনুমতি চাইছেন: „___ ich heute duschen?“",
+      "en": "The patient asks the doctor for permission: „___ ich heute duschen?“"
+     },
+     "explain": {
+      "bn": "অনুমতি চাওয়া = dürfen → Darf ich …?",
+      "en": "Asking for permission = dürfen → Darf ich …?"
+     },
+     "options": [
+      "Darf",
+      "Will",
+      "Muss"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u10-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দগুলো সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "কর্তা + habe + seit gestern + Fieber।",
+      "en": "Subject + habe + seit gestern + Fieber."
+     },
+     "answer": [
+      "Ich",
+      "habe",
+      "seit",
+      "gestern",
+      "Fieber."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বসকে অসুস্থতার ই-মেইল",
+    "en": "Reading: a sick-day e-mail to the boss"
+   },
+   "text": {
+    "target": "Liebe Frau Schneider, leider bin ich krank. Ich habe seit gestern Fieber und starke Halsschmerzen. Heute Morgen war ich beim Hausarzt. Der Arzt sagt, ich soll drei Tage im Bett bleiben und viel trinken. Ich bin bis Donnerstag krankgeschrieben. Die Krankmeldung bekommt die Firma elektronisch von meiner Krankenkasse. Am Freitag kann ich wieder arbeiten. Viele Grüße, Selim Habib",
+    "bn": "প্রিয় মিসেস শ্নাইডার, দুঃখের সাথে জানাচ্ছি আমি অসুস্থ। গতকাল থেকে আমার জ্বর আর গলায় খুব ব্যথা। আজ সকালে আমি পারিবারিক ডাক্তারের কাছে গিয়েছিলাম। ডাক্তার বলেছেন, আমার তিন দিন বিছানায় থাকা আর বেশি করে পানি খাওয়া উচিত। ডাক্তার আমাকে বৃহস্পতিবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন। অসুস্থতার সনদটা কোম্পানি আমার স্বাস্থ্যবিমা থেকে ইলেকট্রনিকভাবে পাবে। শুক্রবার আমি আবার কাজ করতে পারব। শুভেচ্ছাসহ, সেলিম হাবিব",
+    "en": "Dear Ms Schneider, unfortunately I am ill. Since yesterday I have had a fever and a very sore throat. This morning I was at my family doctor's. The doctor says I should stay in bed for three days and drink a lot. I am on sick leave until Thursday. The company gets the sick note electronically from my health insurance. On Friday I can work again. Best wishes, Selim Habib"
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "gesund",
+     "pron_bn": "গেজুন্ট",
+     "bn": "সুস্থ, স্বাস্থ্যকর",
+     "en": "healthy, well",
+     "example": {
+      "target": "Ich bin wieder gesund.",
+      "bn": "আমি আবার সুস্থ।",
+      "en": "I am well again."
+     }
+    },
+    {
+     "id": "de-a1-u10-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankenkasse",
+     "pron_bn": "ডি ক্রাংকেনকাসে",
+     "bn": "স্বাস্থ্যবিমা প্রতিষ্ঠান",
+     "en": "health insurance (company)",
+     "gender": "f",
+     "plural": "die Krankenkassen",
+     "example": {
+      "target": "Wie heißt Ihre Krankenkasse?",
+      "bn": "আপনার স্বাস্থ্যবিমা প্রতিষ্ঠানের নাম কী?",
+      "en": "What is the name of your health insurance?"
+     }
+    },
+    {
+     "id": "de-a1-u10-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "bleiben",
+     "pron_bn": "ব্লাইবেন",
+     "bn": "থাকা",
+     "en": "to stay",
+     "conj": {
+      "ich": "bleibe",
+      "du": "bleibst",
+      "er": "bleibt",
+      "wir": "bleiben",
+      "ihr": "bleibt",
+      "sie_pl": "bleiben"
+     },
+     "example": {
+      "target": "Ich bleibe heute im Bett.",
+      "bn": "আজ আমি বিছানায় থাকছি।",
+      "en": "I am staying in bed today."
+     }
+    },
+    {
+     "id": "de-a1-u10-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "stark",
+     "pron_bn": "শটার্ক",
+     "bn": "তীব্র, শক্তিশালী",
+     "en": "strong, severe",
+     "example": {
+      "target": "Ich habe starke Schmerzen.",
+      "bn": "আমার খুব তীব্র ব্যথা।",
+      "en": "I am in severe pain."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সেলিমের পেটব্যথা।",
+      "en": "Selim has a stomach ache."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Fieber und starke Halsschmerzen — জ্বর আর গলাব্যথা।",
+      "en": "The text says: Fieber und starke Halsschmerzen — fever and a sore throat."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সেলিম কবে পর্যন্ত অসুস্থতার ছুটিতে?",
+      "en": "Until when is Selim on sick leave?"
+     },
+     "explain": {
+      "bn": "Ich bin bis Donnerstag krankgeschrieben।",
+      "en": "Ich bin bis Donnerstag krankgeschrieben."
+     },
+     "options": [
+      "bis Freitag",
+      "bis Donnerstag",
+      "bis Montag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u10-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সেলিম আজ সকালে ডাক্তারের কাছে গিয়েছিলেন।",
+      "en": "Selim went to the doctor this morning."
+     },
+     "explain": {
+      "bn": "Heute Morgen war ich beim Hausarzt।",
+      "en": "Heute Morgen war ich beim Hausarzt."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারের চেম্বারে ফোন",
+    "en": "Listening: phoning the doctor's practice"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Praxis Doktor Wolf, guten Morgen!",
+     "bn": "ডাক্তার ভল্ফের চেম্বার, সুপ্রভাত!",
+     "en": "Dr Wolf's practice, good morning!"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Morgen, hier ist Shirin Akter. Ich brauche bitte einen Termin.",
+     "bn": "সুপ্রভাত, আমি শিরিন আক্তার বলছি। আমার একটা অ্যাপয়েন্টমেন্ট দরকার।",
+     "en": "Good morning, this is Shirin Akter. I need an appointment, please."
+    },
+    {
+     "spk": "A",
+     "text": "Was fehlt Ihnen denn?",
+     "bn": "আপনার কী সমস্যা?",
+     "en": "What seems to be the problem?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich habe Bauchschmerzen und mir ist schlecht.",
+     "bn": "আমার পেটব্যথা আর বমি বমি লাগছে।",
+     "en": "I have a stomach ache and I feel sick."
+    },
+    {
+     "spk": "A",
+     "text": "Seit wann haben Sie das?",
+     "bn": "কবে থেকে এটা হচ্ছে?",
+     "en": "How long have you had this?"
+    },
+    {
+     "spk": "B",
+     "text": "Seit Montag.",
+     "bn": "সোমবার থেকে।",
+     "en": "Since Monday."
+    },
+    {
+     "spk": "A",
+     "text": "Können Sie heute um elf Uhr kommen?",
+     "bn": "আপনি কি আজ এগারোটায় আসতে পারবেন?",
+     "en": "Can you come today at eleven o'clock?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, das geht. Vielen Dank!",
+     "bn": "হ্যাঁ, পারব। অনেক ধন্যবাদ!",
+     "en": "Yes, that works. Thank you very much!"
+    },
+    {
+     "spk": "A",
+     "text": "Bringen Sie bitte Ihre Gesundheitskarte mit.",
+     "bn": "দয়া করে আপনার স্বাস্থ্য কার্ডটা সাথে আনবেন।",
+     "en": "Please bring your health insurance card."
+    },
+    {
+     "spk": "B",
+     "text": "Ja, natürlich. Bis später!",
+     "bn": "হ্যাঁ, অবশ্যই। পরে দেখা হবে!",
+     "en": "Yes, of course. See you later!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u10-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gesundheitskarte",
+     "pron_bn": "ডি গেজুন্টহাইটসকার্টে",
+     "bn": "স্বাস্থ্যবিমা কার্ড",
+     "en": "health insurance card",
+     "gender": "f",
+     "plural": "die Gesundheitskarten",
+     "example": {
+      "target": "Bringen Sie bitte Ihre Gesundheitskarte mit.",
+      "bn": "দয়া করে আপনার স্বাস্থ্যবিমা কার্ডটা সাথে আনবেন।",
+      "en": "Please bring your health insurance card."
+     }
+    },
+    {
+     "id": "de-a1-u10-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir ist schlecht.",
+     "pron_bn": "মীয়ার ইস্ট শলেশট",
+     "bn": "আমার বমি বমি লাগছে।",
+     "en": "I feel sick.",
+     "example": {
+      "target": "Ich habe Bauchschmerzen und mir ist schlecht.",
+      "bn": "আমার পেটব্যথা আর বমি বমি লাগছে।",
+      "en": "I have a stomach ache and I feel sick."
+     }
+    },
+    {
+     "id": "de-a1-u10-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das geht.",
+     "pron_bn": "ডাস গেয়েট",
+     "bn": "ঠিক আছে, চলবে।",
+     "en": "That works.",
+     "example": {
+      "target": "Um elf Uhr? Ja, das geht.",
+      "bn": "এগারোটায়? হ্যাঁ, চলবে।",
+      "en": "At eleven o'clock? Yes, that works."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শিরিনের কী সমস্যা?",
+      "en": "Listen: what is Shirin's problem?"
+     },
+     "explain": {
+      "bn": "Ich habe Bauchschmerzen = আমার পেটব্যথা।",
+      "en": "Ich habe Bauchschmerzen = I have a stomach ache."
+     },
+     "tts": "Ich habe Bauchschmerzen und mir ist schlecht.",
+     "options": [
+      "Kopfschmerzen",
+      "Bauchschmerzen",
+      "Fieber"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কবে থেকে সমস্যা?",
+      "en": "Listen: since when has she had the problem?"
+     },
+     "explain": {
+      "bn": "Seit Montag = সোমবার থেকে।",
+      "en": "Seit Montag = since Monday."
+     },
+     "tts": "Seit wann haben Sie das? Seit Montag.",
+     "options": [
+      "seit Sonntag",
+      "seit gestern",
+      "seit Montag"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a1-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অ্যাপয়েন্টমেন্ট কখন?",
+      "en": "Listen: when is the appointment?"
+     },
+     "explain": {
+      "bn": "um elf Uhr = এগারোটায়।",
+      "en": "um elf Uhr = at eleven o'clock."
+     },
+     "tts": "Können Sie heute um elf Uhr kommen?",
+     "options": [
+      "heute um elf Uhr",
+      "heute um zehn Uhr",
+      "morgen um elf Uhr"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অসুস্থতার খবর জানান",
+    "en": "Writing: report in sick"
+   },
+   "task": {
+    "bn": "আপনি অসুস্থ। বস বা ভাষা কোর্সের শিক্ষককে একটা ছোট ই-মেইল লিখুন: সম্বোধন, আপনি অসুস্থ, কী সমস্যা, ডাক্তারের কাছে যাচ্ছেন/গিয়েছেন, কবে পর্যন্ত আসতে পারবেন না।",
+    "en": "You are ill. Write a short e-mail to your boss or your language teacher: greeting, you are ill, what is wrong, you are going / went to the doctor, until when you can't come."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "sehr geehrte",
+      "hallo",
+      "guten tag"
+     ],
+     "bn": "সম্বোধন লিখেছেন",
+     "en": "You wrote a greeting"
+    },
+    {
+     "any": [
+      "ich bin krank",
+      "bin ich krank",
+      "krankgeschrieben",
+      "geht es nicht gut"
+     ],
+     "bn": "অসুস্থ বলেছেন",
+     "en": "You said you are ill"
+    },
+    {
+     "any": [
+      "schmerzen",
+      "fieber",
+      "tut",
+      "schlecht"
+     ],
+     "bn": "কী সমস্যা লিখেছেন",
+     "en": "You said what is wrong"
+    },
+    {
+     "any": [
+      "arzt",
+      "hausarzt",
+      "praxis",
+      "ärztin"
+     ],
+     "bn": "ডাক্তারের কথা লিখেছেন",
+     "en": "You mentioned the doctor"
+    },
+    {
+     "any": [
+      "bis montag",
+      "bis dienstag",
+      "bis mittwoch",
+      "bis donnerstag",
+      "bis freitag",
+      "bis samstag",
+      "bis sonntag",
+      "bis morgen",
+      "nicht kommen"
+     ],
+     "bn": "কবে পর্যন্ত আসবেন না লিখেছেন",
+     "en": "You said until when you can't come"
+    }
+   ],
+   "model": {
+    "target": "Lieber Herr Fischer, leider bin ich krank. Ich habe Fieber und mir tut der Kopf weh. Heute gehe ich zum Hausarzt. Ich bin bis Mittwoch krankgeschrieben und kann nicht kommen. Viele Grüße, Jamal Hossain",
+    "bn": "প্রিয় জনাব ফিশার, দুঃখের সাথে জানাচ্ছি আমি অসুস্থ। আমার জ্বর আর মাথাব্যথা। আজ আমি পারিবারিক ডাক্তারের কাছে যাচ্ছি। ডাক্তার আমাকে বুধবার পর্যন্ত ছুটি দিয়েছেন, আমি আসতে পারব না। শুভেচ্ছাসহ, জামাল হোসেন",
+    "en": "Dear Mr Fischer, unfortunately I am ill. I have a fever and a headache. Today I am going to my family doctor. I am on sick leave until Wednesday and can't come. Best wishes, Jamal Hossain"
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Leider bin ich krank.",
+     "pron_bn": "লাইডার বিন ইশ ক্রাংক",
+     "bn": "দুঃখের সাথে জানাচ্ছি, আমি অসুস্থ।",
+     "en": "Unfortunately I am ill.",
+     "example": {
+      "target": "Liebe Frau Weber, leider bin ich krank.",
+      "bn": "প্রিয় মিসেস ভেবার, দুঃখের সাথে জানাচ্ছি, আমি অসুস্থ।",
+      "en": "Dear Ms Weber, unfortunately I am ill."
+     }
+    },
+    {
+     "id": "de-a1-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Heute gehe ich zum Hausarzt.",
+     "pron_bn": "হয়টে গেয়ে ইশ ৎসুম হাউসআর্ৎস্ট",
+     "bn": "আজ আমি পারিবারিক ডাক্তারের কাছে যাচ্ছি।",
+     "en": "Today I am going to my family doctor.",
+     "example": {
+      "target": "Ich habe Fieber, heute gehe ich zum Hausarzt.",
+      "bn": "আমার জ্বর, আজ আমি পারিবারিক ডাক্তারের কাছে যাচ্ছি।",
+      "en": "I have a fever, today I am going to my family doctor."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u10-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ডাক্তারকে সমস্যা বলুন",
+    "en": "Speaking: tell the doctor what is wrong"
+   },
+   "task": {
+    "bn": "আপনি ডাক্তারের চেম্বারে। মাইক চেপে জোরে বলুন: সালাম, কোথায় ব্যথা বা কী সমস্যা, কবে থেকে, আর একটা প্রশ্ন (Darf ich …? / Wie oft soll ich …?)।",
+    "en": "You are at the doctor's. Hold the mic and say aloud: greeting, where it hurts or what is wrong, since when, and one question (Darf ich …? / Wie oft soll ich …?)."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo",
+      "guten abend"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "tut",
+      "weh",
+      "schmerzen",
+      "fieber",
+      "schlecht"
+     ],
+     "bn": "কী সমস্যা বলেছেন",
+     "en": "You said what is wrong"
+    },
+    {
+     "any": [
+      "seit"
+     ],
+     "bn": "কবে থেকে বলেছেন (seit …)",
+     "en": "You said since when (seit …)"
+    },
+    {
+     "any": [
+      "darf ich",
+      "soll ich",
+      "muss ich",
+      "kann ich"
+     ],
+     "bn": "একটা প্রশ্ন করেছেন",
+     "en": "You asked a question"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, Frau Doktor. Mir geht es nicht gut. Mir tut der Hals weh und ich habe Fieber. Das habe ich seit Sonntag. Darf ich arbeiten? Und wie oft soll ich die Tabletten nehmen?",
+    "bn": "শুভ দিন, ডাক্তার সাহেবা। আমার শরীর ভালো নেই। আমার গলা ব্যথা আর জ্বর। রবিবার থেকে এটা হচ্ছে। আমি কি কাজ করতে পারব? আর ট্যাবলেটগুলো কতবার খাব?",
+    "en": "Good day, doctor. I don't feel well. My throat hurts and I have a fever. I have had this since Sunday. May I work? And how often should I take the tablets?"
+   },
+   "items": [
+    {
+     "id": "de-a1-u10-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mir tut der Hals weh und ich habe Fieber.",
+     "pron_bn": "মীয়ার টুট ডের হালস ভে উন্ট ইশ হাবে ফীবার",
+     "bn": "আমার গলা ব্যথা আর জ্বর।",
+     "en": "My throat hurts and I have a fever.",
+     "example": {
+      "target": "Ich bin krank: Mir tut der Hals weh und ich habe Fieber.",
+      "bn": "আমি অসুস্থ: আমার গলা ব্যথা আর জ্বর।",
+      "en": "I am ill: my throat hurts and I have a fever."
+     }
+    },
+    {
+     "id": "de-a1-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie oft soll ich die Tabletten nehmen?",
+     "pron_bn": "ভি অফট জল ইশ ডি টাবলেটেন নেমেন",
+     "bn": "ট্যাবলেটগুলো কতবার খাব?",
+     "en": "How often should I take the tablets?",
+     "example": {
+      "target": "Danke. Wie oft soll ich die Tabletten nehmen?",
+      "bn": "ধন্যবাদ। ট্যাবলেটগুলো কতবার খাব?",
+      "en": "Thank you. How often should I take the tablets?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„der Rücken“ মানে কী?",
+     "en": "What does „der Rücken“ mean?"
+    },
+    "explain": {
+     "bn": "Rücken = পিঠ।",
+     "en": "Rücken = back."
+    },
+    "options": [
+     "পেট / stomach",
+     "পিঠ / back",
+     "গলা / throat"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "প্রেসক্রিপশনের ওষুধ কোথায় কেনেন?",
+     "en": "Where do you buy prescription medicine?"
+    },
+    "explain": {
+     "bn": "ওষুধ = Apotheke (ফার্মেসি)।",
+     "en": "Medicine = Apotheke (pharmacy)."
+    },
+    "options": [
+     "in der Bank",
+     "in der Apotheke",
+     "im Bahnhof"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„die Krankmeldung“ মানে কী?",
+     "en": "What does „die Krankmeldung“ mean?"
+    },
+    "explain": {
+     "bn": "Krankmeldung = কাজের জায়গার জন্য অসুস্থতার সনদ।",
+     "en": "Krankmeldung = sick note for work."
+    },
+    "options": [
+     "অ্যাপয়েন্টমেন্ট / appointment",
+     "প্রেসক্রিপশন / prescription",
+     "অসুস্থতার সনদ / sick note"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u10-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন।",
+     "en": "Fill the gap."
+    },
+    "explain": {
+     "bn": "der Bauch একটা অঙ্গ, তাই tut।",
+     "en": "der Bauch is one body part, so tut."
+    },
+    "target": "Mir ___ der Bauch weh.",
+    "answer": "tut"
+   },
+   {
+    "id": "de-a1-u10-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধুকে বলুন: 'বেশি করে পানি খাও!'",
+     "en": "Tell a friend: 'Drink a lot of water!'"
+    },
+    "explain": {
+     "bn": "du trinkst → -st বাদ → Trink!",
+     "en": "du trinkst → drop -st → Trink!"
+    },
+    "options": [
+     "Trinkst viel Wasser!",
+     "Trinken viel Wasser!",
+     "Trink viel Wasser!"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u10-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "dürfen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of dürfen."
+    },
+    "explain": {
+     "bn": "Sie-এর সাথে dürfen (infinitive-এর মতো)।",
+     "en": "With Sie: dürfen (like the infinitive)."
+    },
+    "target": "Der Arzt sagt: Sie ___ heute nicht arbeiten.",
+    "answer": [
+     "dürfen",
+     "duerfen"
+    ]
+   },
+   {
+    "id": "de-a1-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কোনটা? „Ich ___ Kopfschmerzen.“",
+     "en": "Which word fits? „Ich ___ Kopfschmerzen.“"
+    },
+    "explain": {
+     "bn": "Ich habe Kopfschmerzen (haben)।",
+     "en": "Ich habe Kopfschmerzen (haben)."
+    },
+    "options": [
+     "habe",
+     "bin",
+     "tut"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u10-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোথায় ব্যথা?",
+     "en": "Listen: what hurts?"
+    },
+    "explain": {
+     "bn": "die Augen = চোখ।",
+     "en": "die Augen = the eyes."
+    },
+    "tts": "Mir tun die Augen weh.",
+    "options": [
+     "die Ohren",
+     "die Augen",
+     "die Füße"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u10-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: অ্যাপয়েন্টমেন্ট কবে?",
+     "en": "Listen: when is the appointment?"
+    },
+    "explain": {
+     "bn": "am Donnerstag um neun Uhr।",
+     "en": "am Donnerstag um neun Uhr."
+    },
+    "tts": "Ihr Termin ist am Donnerstag um neun Uhr.",
+    "options": [
+     "am Dienstag um neun Uhr",
+     "am Donnerstag um zehn Uhr",
+     "am Donnerstag um neun Uhr"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ট্যাবলেট কতবার খেতে হবে?",
+     "en": "Listen: how often should you take the tablet?"
+    },
+    "explain": {
+     "bn": "zweimal täglich = দিনে দুবার।",
+     "en": "zweimal täglich = twice a day."
+    },
+    "tts": "Nehmen Sie zweimal täglich eine Tablette.",
+    "options": [
+     "zweimal täglich",
+     "dreimal täglich",
+     "einmal täglich"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u10-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Ich bin krank. Ich habe Fieber und bleibe heute zu Hause.“ — লোকটি আজ কাজে যাচ্ছেন।",
+     "en": "Read: „Ich bin krank. Ich habe Fieber und bleibe heute zu Hause.“ — The person is going to work today."
+    },
+    "explain": {
+     "bn": "bleibe heute zu Hause = আজ বাড়িতে থাকছি।",
+     "en": "bleibe heute zu Hause = I am staying at home today."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u10-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Die Apotheke am Bahnhof ist von 8 bis 20 Uhr offen.“ — ফার্মেসি কখন বন্ধ হয়?",
+     "en": "Read: „Die Apotheke am Bahnhof ist von 8 bis 20 Uhr offen.“ — When does the pharmacy close?"
+    },
+    "explain": {
+     "bn": "bis 20 Uhr = রাত ৮টা পর্যন্ত খোলা।",
+     "en": "bis 20 Uhr = open until 8 pm."
+    },
+    "options": [
+     "um 8 Uhr",
+     "um 18 Uhr",
+     "um 20 Uhr"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u10-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার মাথাব্যথা।'",
+     "en": "Write in German: 'I have a headache.'"
+    },
+    "explain": {
+     "bn": "Ich habe Kopfschmerzen. / Mir tut der Kopf weh.",
+     "en": "Ich habe Kopfschmerzen. / Mir tut der Kopf weh."
+    },
+    "answer": [
+     "Ich habe Kopfschmerzen.",
+     "Ich habe Kopfschmerzen",
+     "Mir tut der Kopf weh.",
+     "Mir tut der Kopf weh"
+    ]
+   },
+   {
+    "id": "de-a1-u10-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + বাকি অংশ।",
+     "en": "Subject + verb + rest."
+    },
+    "answer": [
+     "Ich",
+     "brauche",
+     "einen",
+     "Termin."
+    ]
+   }
+  ]
+ }
+}

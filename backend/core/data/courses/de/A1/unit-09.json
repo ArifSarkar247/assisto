@@ -1,0 +1,1681 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 9,
+ "id": "de-a1-u09",
+ "version": 1,
+ "title": {
+  "bn": "কাজ আর পেশা",
+  "en": "Work and jobs"
+ },
+ "can_do": {
+  "bn": "নিজের ও অন্যের পেশা বলতে ও জিজ্ঞেস করতে পারবেন (পুরুষ ও মহিলা রূপসহ), কাজের জায়গা আর কাজের সময় বলতে পারবেন, সহজ চাকরির বিজ্ঞাপন বুঝতে পারবেন, আর können, müssen, wollen দিয়ে বাক্য বানাতে পারবেন।",
+  "en": "Say and ask about jobs (male and female forms), talk about your workplace and working hours, understand a simple job advert, and make sentences with können, müssen and wollen."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পেশা (পুরুষ ও মহিলা)",
+    "en": "Words: jobs (male and female)"
+   },
+   "intro": {
+    "bn": "জার্মানে প্রায় প্রতিটি পেশার দুটি রূপ: পুরুষের জন্য der, মহিলার জন্য -in দিয়ে die। নার্সিং আর রান্নার কাজ বাংলাদেশিদের মধ্যে খুব জনপ্রিয়।",
+    "en": "Almost every German job has two forms: der for a man, die with -in for a woman. Nursing and cooking jobs are very popular with Bangladeshis."
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Beruf",
+     "pron_bn": "ডের বেরুফ",
+     "bn": "পেশা",
+     "en": "job, profession",
+     "gender": "m",
+     "plural": "die Berufe",
+     "example": {
+      "target": "Ich lerne einen Beruf in Deutschland.",
+      "bn": "আমি জার্মানিতে একটা পেশা শিখছি।",
+      "en": "I am learning a profession in Germany."
+     }
+    },
+    {
+     "id": "de-a1-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arzt",
+     "pron_bn": "ডের আর্ৎস্ট",
+     "bn": "ডাক্তার (পুরুষ)",
+     "en": "doctor (male)",
+     "gender": "m",
+     "plural": "die Ärzte",
+     "example": {
+      "target": "Der Arzt arbeitet im Krankenhaus.",
+      "bn": "ডাক্তার হাসপাতালে কাজ করেন।",
+      "en": "The doctor works in the hospital."
+     }
+    },
+    {
+     "id": "de-a1-u09-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ärztin",
+     "pron_bn": "ডি এয়ার্ৎস্টিন",
+     "bn": "ডাক্তার (মহিলা)",
+     "en": "doctor (female)",
+     "gender": "f",
+     "plural": "die Ärztinnen",
+     "example": {
+      "target": "Frau Rahman ist Ärztin in Dhaka.",
+      "bn": "মিসেস রহমান ঢাকায় ডাক্তার।",
+      "en": "Ms Rahman is a doctor in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u09-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Krankenpfleger",
+     "pron_bn": "ডের ক্রাংকেনপ্ফ্লেগার",
+     "bn": "নার্স (পুরুষ)",
+     "en": "nurse (male)",
+     "gender": "m",
+     "plural": "die Krankenpfleger",
+     "example": {
+      "target": "Rafi ist Krankenpfleger in Hamburg.",
+      "bn": "রাফি হামবুর্গে নার্স।",
+      "en": "Rafi is a nurse in Hamburg."
+     }
+    },
+    {
+     "id": "de-a1-u09-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankenpflegerin",
+     "pron_bn": "ডি ক্রাংকেনপ্ফ্লেগেরিন",
+     "bn": "নার্স (মহিলা)",
+     "en": "nurse (female)",
+     "gender": "f",
+     "plural": "die Krankenpflegerinnen",
+     "example": {
+      "target": "Nusrat arbeitet als Krankenpflegerin.",
+      "bn": "নুসরাত নার্স হিসেবে কাজ করে।",
+      "en": "Nusrat works as a nurse."
+     }
+    },
+    {
+     "id": "de-a1-u09-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Koch",
+     "pron_bn": "ডের কখ",
+     "bn": "বাবুর্চি, রাঁধুনি (পুরুষ)",
+     "en": "cook, chef (male)",
+     "gender": "m",
+     "plural": "die Köche",
+     "example": {
+      "target": "Der Koch arbeitet im Restaurant.",
+      "bn": "বাবুর্চি রেস্টুরেন্টে কাজ করেন।",
+      "en": "The cook works in the restaurant."
+     }
+    },
+    {
+     "id": "de-a1-u09-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Köchin",
+     "pron_bn": "ডি কোশিন",
+     "bn": "রাঁধুনি (মহিলা)",
+     "en": "cook, chef (female)",
+     "gender": "f",
+     "plural": "die Köchinnen",
+     "example": {
+      "target": "Die Köchin kommt aus Sylhet.",
+      "bn": "রাঁধুনি সিলেট থেকে এসেছেন।",
+      "en": "The cook comes from Sylhet."
+     }
+    },
+    {
+     "id": "de-a1-u09-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ingenieur",
+     "pron_bn": "ডের ইনশেনিয়োর",
+     "bn": "ইঞ্জিনিয়ার (পুরুষ)",
+     "en": "engineer (male)",
+     "gender": "m",
+     "plural": "die Ingenieure",
+     "example": {
+      "target": "Karim ist Ingenieur und arbeitet in Stuttgart.",
+      "bn": "করিম ইঞ্জিনিয়ার, তিনি স্টুটগার্টে কাজ করেন।",
+      "en": "Karim is an engineer and works in Stuttgart."
+     }
+    },
+    {
+     "id": "de-a1-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ingenieurin",
+     "pron_bn": "ডি ইনশেনিয়োরিন",
+     "bn": "ইঞ্জিনিয়ার (মহিলা)",
+     "en": "engineer (female)",
+     "gender": "f",
+     "plural": "die Ingenieurinnen",
+     "example": {
+      "target": "Shila ist Ingenieurin bei einer Firma in Bremen.",
+      "bn": "শিলা ব্রেমেনের একটা কোম্পানিতে ইঞ্জিনিয়ার।",
+      "en": "Shila is an engineer at a company in Bremen."
+     }
+    },
+    {
+     "id": "de-a1-u09-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Verkäufer",
+     "pron_bn": "ডের ফেয়ারকয়ফার",
+     "bn": "বিক্রয়কর্মী (পুরুষ)",
+     "en": "shop assistant (male)",
+     "gender": "m",
+     "plural": "die Verkäufer",
+     "example": {
+      "target": "Der Verkäufer arbeitet im Supermarkt.",
+      "bn": "বিক্রয়কর্মী সুপারমার্কেটে কাজ করেন।",
+      "en": "The shop assistant works in the supermarket."
+     }
+    },
+    {
+     "id": "de-a1-u09-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verkäuferin",
+     "pron_bn": "ডি ফেয়ারকয়ফেরিন",
+     "bn": "বিক্রয়কর্মী (মহিলা)",
+     "en": "shop assistant (female)",
+     "gender": "f",
+     "plural": "die Verkäuferinnen",
+     "example": {
+      "target": "Rupa ist Verkäuferin in einer Bäckerei.",
+      "bn": "রুপা একটা বেকারিতে বিক্রয়কর্মী।",
+      "en": "Rupa is a shop assistant in a bakery."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: কাজের জায়গা আর modal ক্রিয়া",
+    "en": "Words: the workplace and modal verbs"
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Firma",
+     "pron_bn": "ডি ফির্মা",
+     "bn": "কোম্পানি, প্রতিষ্ঠান",
+     "en": "company, firm",
+     "gender": "f",
+     "plural": "die Firmen",
+     "example": {
+      "target": "Die Firma ist in Frankfurt.",
+      "bn": "কোম্পানিটা ফ্রাঙ্কফুর্টে।",
+      "en": "The company is in Frankfurt."
+     }
+    },
+    {
+     "id": "de-a1-u09-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Büro",
+     "pron_bn": "ডাস বুরো",
+     "bn": "অফিস",
+     "en": "office",
+     "gender": "n",
+     "plural": "die Büros",
+     "example": {
+      "target": "Mein Büro ist im Zentrum.",
+      "bn": "আমার অফিস শহরের কেন্দ্রে।",
+      "en": "My office is in the city centre."
+     }
+    },
+    {
+     "id": "de-a1-u09-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Krankenhaus",
+     "pron_bn": "ডাস ক্রাংকেনহাউস",
+     "bn": "হাসপাতাল",
+     "en": "hospital",
+     "gender": "n",
+     "plural": "die Krankenhäuser",
+     "example": {
+      "target": "Nusrat arbeitet im Krankenhaus in München.",
+      "bn": "নুসরাত মিউনিখের হাসপাতালে কাজ করে।",
+      "en": "Nusrat works in the hospital in Munich."
+     }
+    },
+    {
+     "id": "de-a1-u09-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kollege",
+     "pron_bn": "ডের কলেগে",
+     "bn": "সহকর্মী (পুরুষ)",
+     "en": "colleague (male)",
+     "gender": "m",
+     "plural": "die Kollegen",
+     "example": {
+      "target": "Mein Kollege kommt aus Köln.",
+      "bn": "আমার সহকর্মী কোলন থেকে এসেছেন।",
+      "en": "My colleague comes from Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u09-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kollegin",
+     "pron_bn": "ডি কলেগিন",
+     "bn": "সহকর্মী (মহিলা)",
+     "en": "colleague (female)",
+     "gender": "f",
+     "plural": "die Kolleginnen",
+     "example": {
+      "target": "Meine Kollegin spricht Englisch.",
+      "bn": "আমার সহকর্মী ইংরেজি বলেন।",
+      "en": "My colleague speaks English."
+     }
+    },
+    {
+     "id": "de-a1-u09-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Chef",
+     "pron_bn": "ডের শেফ",
+     "bn": "বস, প্রধান",
+     "en": "boss",
+     "gender": "m",
+     "plural": "die Chefs",
+     "example": {
+      "target": "Mein Chef heißt Herr Becker.",
+      "bn": "আমার বসের নাম জনাব বেকার।",
+      "en": "My boss is called Mr Becker."
+     }
+    },
+    {
+     "id": "de-a1-u09-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Stelle",
+     "pron_bn": "ডি শটেলে",
+     "bn": "চাকরির পদ",
+     "en": "job, position",
+     "gender": "f",
+     "plural": "die Stellen",
+     "example": {
+      "target": "Ich suche eine Stelle als Koch.",
+      "bn": "আমি বাবুর্চির একটা চাকরি খুঁজছি।",
+      "en": "I am looking for a job as a cook."
+     }
+    },
+    {
+     "id": "de-a1-u09-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Arbeitszeit",
+     "pron_bn": "ডি আরবাইটসৎসাইট",
+     "bn": "কাজের সময়",
+     "en": "working hours",
+     "gender": "f",
+     "plural": "die Arbeitszeiten",
+     "example": {
+      "target": "Die Arbeitszeit ist von acht bis sechzehn Uhr.",
+      "bn": "কাজের সময় সকাল আটটা থেকে বিকেল চারটা।",
+      "en": "Working hours are from eight a.m. to four p.m."
+     }
+    },
+    {
+     "id": "de-a1-u09-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "verdienen",
+     "pron_bn": "ফেয়ারডীনেন",
+     "bn": "আয় করা, বেতন পাওয়া",
+     "en": "to earn",
+     "conj": {
+      "ich": "verdiene",
+      "du": "verdienst",
+      "er": "verdient",
+      "wir": "verdienen",
+      "ihr": "verdient",
+      "sie_pl": "verdienen"
+     },
+     "example": {
+      "target": "Sie verdienen 2400 Euro im Monat.",
+      "bn": "আপনি মাসে ২৪০০ ইউরো আয় করবেন।",
+      "en": "You earn 2400 euros a month."
+     }
+    },
+    {
+     "id": "de-a1-u09-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "können",
+     "pron_bn": "কোনেন",
+     "bn": "পারা (সামর্থ্য)",
+     "en": "can, to be able to",
+     "conj": {
+      "ich": "kann",
+      "du": "kannst",
+      "er": "kann",
+      "wir": "können",
+      "ihr": "könnt",
+      "sie_pl": "können"
+     },
+     "example": {
+      "target": "Ich kann gut Deutsch sprechen.",
+      "bn": "আমি ভালো জার্মান বলতে পারি।",
+      "en": "I can speak German well."
+     }
+    },
+    {
+     "id": "de-a1-u09-vb03",
+     "type": "word",
+     "pos": "verb",
+     "target": "müssen",
+     "pron_bn": "মুসেন",
+     "bn": "করতেই হবে, বাধ্য হওয়া",
+     "en": "must, to have to",
+     "conj": {
+      "ich": "muss",
+      "du": "musst",
+      "er": "muss",
+      "wir": "müssen",
+      "ihr": "müsst",
+      "sie_pl": "müssen"
+     },
+     "example": {
+      "target": "Ich muss morgen früh arbeiten.",
+      "bn": "কাল সকালে আমাকে কাজ করতে হবে।",
+      "en": "I have to work early tomorrow."
+     }
+    },
+    {
+     "id": "de-a1-u09-vb04",
+     "type": "word",
+     "pos": "verb",
+     "target": "wollen",
+     "pron_bn": "ভলেন",
+     "bn": "চাওয়া (ইচ্ছা)",
+     "en": "to want",
+     "conj": {
+      "ich": "will",
+      "du": "willst",
+      "er": "will",
+      "wir": "wollen",
+      "ihr": "wollt",
+      "sie_pl": "wollen"
+     },
+     "example": {
+      "target": "Tanvir will Koch werden.",
+      "bn": "তানভীর বাবুর্চি হতে চায়।",
+      "en": "Tanvir wants to become a cook."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: পেশা আর কাজ",
+    "en": "Useful phrases: jobs and work"
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was sind Sie von Beruf?",
+     "pron_bn": "ভাস জিন্ট জি ফন বেরুফ",
+     "bn": "আপনার পেশা কী?",
+     "en": "What do you do for a living?",
+     "example": {
+      "target": "Guten Tag! Was sind Sie von Beruf?",
+      "bn": "শুভ দিন! আপনার পেশা কী?",
+      "en": "Good day! What do you do for a living?"
+     }
+    },
+    {
+     "id": "de-a1-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was bist du von Beruf?",
+     "pron_bn": "ভাস বিস্ট ডু ফন বেরুফ",
+     "bn": "তোমার পেশা কী?",
+     "en": "What do you do? (informal)",
+     "example": {
+      "target": "Rafi, was bist du von Beruf?",
+      "bn": "রাফি, তোমার পেশা কী?",
+      "en": "Rafi, what do you do?"
+     }
+    },
+    {
+     "id": "de-a1-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin … von Beruf.",
+     "pron_bn": "ইশ বিন … ফন বেরুফ",
+     "bn": "আমি পেশায় …।",
+     "en": "I am a … by profession.",
+     "example": {
+      "target": "Ich bin Koch von Beruf.",
+      "bn": "আমি পেশায় বাবুর্চি।",
+      "en": "I am a cook by profession."
+     }
+    },
+    {
+     "id": "de-a1-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich arbeite als …",
+     "pron_bn": "ইশ আরবাইটে আলস",
+     "bn": "আমি … হিসেবে কাজ করি",
+     "en": "I work as …",
+     "example": {
+      "target": "Ich arbeite als Krankenpflegerin.",
+      "bn": "আমি নার্স হিসেবে কাজ করি।",
+      "en": "I work as a nurse."
+     }
+    },
+    {
+     "id": "de-a1-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo arbeiten Sie?",
+     "pron_bn": "ভো আরবাইটেন জি",
+     "bn": "আপনি কোথায় কাজ করেন?",
+     "en": "Where do you work?",
+     "example": {
+      "target": "Und wo arbeiten Sie jetzt?",
+      "bn": "আর আপনি এখন কোথায় কাজ করেন?",
+      "en": "And where do you work now?"
+     }
+    },
+    {
+     "id": "de-a1-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich arbeite bei …",
+     "pron_bn": "ইশ আরবাইটে বাই",
+     "bn": "আমি … -তে (প্রতিষ্ঠানে) কাজ করি",
+     "en": "I work at/for … (a company)",
+     "example": {
+      "target": "Ich arbeite bei einer Firma in Bonn.",
+      "bn": "আমি বনের একটা কোম্পানিতে কাজ করি।",
+      "en": "I work for a company in Bonn."
+     }
+    },
+    {
+     "id": "de-a1-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich suche Arbeit.",
+     "pron_bn": "ইশ জুখে আরবাইট",
+     "bn": "আমি কাজ খুঁজছি।",
+     "en": "I am looking for work.",
+     "example": {
+      "target": "Ich suche Arbeit in einem Restaurant.",
+      "bn": "আমি একটা রেস্টুরেন্টে কাজ খুঁজছি।",
+      "en": "I am looking for work in a restaurant."
+     }
+    },
+    {
+     "id": "de-a1-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann beginnt die Arbeit?",
+     "pron_bn": "ভান বেগিন্ট ডি আরবাইট",
+     "bn": "কাজ কখন শুরু হয়?",
+     "en": "When does work start?",
+     "example": {
+      "target": "Entschuldigung, wann beginnt die Arbeit am Montag?",
+      "bn": "মাফ করবেন, সোমবার কাজ কখন শুরু হয়?",
+      "en": "Excuse me, when does work start on Monday?"
+     }
+    },
+    {
+     "id": "de-a1-u09-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin arbeitslos.",
+     "pron_bn": "ইশ বিন আরবাইটসলোস",
+     "bn": "আমি বেকার।",
+     "en": "I am unemployed.",
+     "example": {
+      "target": "Ich bin arbeitslos und suche eine Stelle.",
+      "bn": "আমি বেকার, একটা চাকরি খুঁজছি।",
+      "en": "I am unemployed and looking for a job."
+     }
+    },
+    {
+     "id": "de-a1-u09-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich arbeite Teilzeit.",
+     "pron_bn": "ইশ আরবাইটে টাইলৎসাইট",
+     "bn": "আমি খণ্ডকালীন কাজ করি।",
+     "en": "I work part-time.",
+     "example": {
+      "target": "Ich arbeite Teilzeit, nur vier Stunden am Tag.",
+      "bn": "আমি খণ্ডকালীন কাজ করি, দিনে মাত্র চার ঘণ্টা।",
+      "en": "I work part-time, only four hours a day."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আমার কাজ",
+    "en": "Full sentences: my work"
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin Krankenpfleger und arbeite im Krankenhaus.",
+     "pron_bn": "ইশ বিন ক্রাংকেনপ্ফ্লেগার উন্ট আরবাইটে ইম ক্রাংকেনহাউস",
+     "bn": "আমি নার্স, হাসপাতালে কাজ করি।",
+     "en": "I am a nurse and work in the hospital.",
+     "example": {
+      "target": "Ich bin Krankenpfleger und arbeite im Krankenhaus in Bonn.",
+      "bn": "আমি নার্স, বনের হাসপাতালে কাজ করি।",
+      "en": "I am a nurse and work in the hospital in Bonn."
+     }
+    },
+    {
+     "id": "de-a1-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Schwester ist Ärztin in Dhaka.",
+     "pron_bn": "মাইনে শভেস্টার ইস্ট এয়ার্ৎস্টিন ইন ঢাকা",
+     "bn": "আমার বোন ঢাকায় ডাক্তার।",
+     "en": "My sister is a doctor in Dhaka.",
+     "example": {
+      "target": "Meine Schwester ist Ärztin in Dhaka, und ich bin Krankenpfleger.",
+      "bn": "আমার বোন ঢাকায় ডাক্তার, আর আমি নার্স।",
+      "en": "My sister is a doctor in Dhaka, and I am a nurse."
+     }
+    },
+    {
+     "id": "de-a1-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich arbeite von Montag bis Freitag.",
+     "pron_bn": "ইশ আরবাইটে ফন মোনটাক বিস ফ্রাইটাক",
+     "bn": "আমি সোমবার থেকে শুক্রবার কাজ করি।",
+     "en": "I work from Monday to Friday.",
+     "example": {
+      "target": "Ich arbeite von Montag bis Freitag im Büro.",
+      "bn": "আমি সোমবার থেকে শুক্রবার অফিসে কাজ করি।",
+      "en": "I work in the office from Monday to Friday."
+     }
+    },
+    {
+     "id": "de-a1-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Arbeit beginnt um sieben Uhr.",
+     "pron_bn": "ডি আরবাইট বেগিন্ট উম জীবেন উয়ার",
+     "bn": "কাজ সাতটায় শুরু হয়।",
+     "en": "Work starts at seven o'clock.",
+     "example": {
+      "target": "Die Arbeit beginnt um sieben Uhr, ich muss früh aufstehen.",
+      "bn": "কাজ সাতটায় শুরু হয়, আমাকে সকাল সকাল উঠতে হয়।",
+      "en": "Work starts at seven o'clock, I have to get up early."
+     }
+    },
+    {
+     "id": "de-a1-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich kann gut Englisch sprechen.",
+     "pron_bn": "ইশ কান গুট এংলিশ শপ্রেখেন",
+     "bn": "আমি ভালো ইংরেজি বলতে পারি।",
+     "en": "I can speak English well.",
+     "example": {
+      "target": "Ich kann gut Englisch sprechen, aber nur ein bisschen Deutsch.",
+      "bn": "আমি ভালো ইংরেজি বলতে পারি, কিন্তু জার্মান শুধু একটু।",
+      "en": "I can speak English well, but only a little German."
+     }
+    },
+    {
+     "id": "de-a1-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Samstag muss ich nicht arbeiten.",
+     "pron_bn": "আম জামসটাক মুস ইশ নিশট আরবাইটেন",
+     "bn": "শনিবার আমাকে কাজ করতে হয় না।",
+     "en": "I don't have to work on Saturday.",
+     "example": {
+      "target": "Am Samstag muss ich nicht arbeiten, dann lerne ich Deutsch.",
+      "bn": "শনিবার আমাকে কাজ করতে হয় না, তখন আমি জার্মান শিখি।",
+      "en": "I don't have to work on Saturday, so then I study German."
+     }
+    },
+    {
+     "id": "de-a1-u09-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Tanvir will in Deutschland eine Ausbildung machen.",
+     "pron_bn": "টানভীর ভিল ইন ডয়চলান্ট আইনে আউসবিলডুং মাখেন",
+     "bn": "তানভীর জার্মানিতে আউসবিলডুং (কাজ শেখার প্রশিক্ষণ) করতে চায়।",
+     "en": "Tanvir wants to do vocational training in Germany.",
+     "example": {
+      "target": "Tanvir will in Deutschland eine Ausbildung als Koch machen.",
+      "bn": "তানভীর জার্মানিতে বাবুর্চির আউসবিলডুং করতে চায়।",
+      "en": "Tanvir wants to train as a cook in Germany."
+     }
+    },
+    {
+     "id": "de-a1-u09-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Firma sucht einen Koch.",
+     "pron_bn": "ডি ফির্মা জুখট আইনেন কখ",
+     "bn": "কোম্পানিটা একজন বাবুর্চি খুঁজছে।",
+     "en": "The company is looking for a cook.",
+     "example": {
+      "target": "Die Firma sucht einen Koch für das Restaurant.",
+      "bn": "কোম্পানিটা রেস্টুরেন্টের জন্য একজন বাবুর্চি খুঁজছে।",
+      "en": "The company is looking for a cook for the restaurant."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: können, müssen, wollen আর পেশার নাম",
+    "en": "Grammar: können, müssen, wollen and job titles"
+   },
+   "explain": {
+    "bn": "১) Modal ক্রিয়া: können = পারা, müssen = করতেই হবে, wollen = চাওয়া। এরা বাক্যের দ্বিতীয় স্থানে বসে, আর মূল ক্রিয়া infinitive রূপে (‑en) একদম শেষে যায়: Ich kann Deutsch sprechen. Ich muss heute arbeiten.\n২) ich আর er/sie/es-এ modal ক্রিয়ার রূপ একই, শেষে কিছু যোগ হয় না: ich kann – er kann, ich muss – er muss, ich will – er will। du-তে -st: du kannst, du musst, du willst।\n৩) প্রশ্নে modal প্রথমে, মূল ক্রিয়া তবুও শেষে: Kannst du am Samstag arbeiten? না বলতে nicht মূল ক্রিয়ার আগে: Ich muss heute nicht arbeiten (আজ কাজ করতে হবে না)।\n৪) পেশা বলতে article লাগে না: Ich bin Krankenpfleger. প্রশ্ন: Was sind Sie von Beruf? উত্তর: Ich bin Ingenieur von Beruf / Ich arbeite als Ingenieur।\n৫) মহিলার পেশা: শেষে -in যোগ করুন, article সবসময় die: der Lehrer → die Lehrerin, der Verkäufer → die Verkäuferin। কিছু শব্দে umlaut আসে: der Arzt → die Ärztin, der Koch → die Köchin। বহুবচনে -innen: die Ärztinnen।",
+    "en": "1) Modal verbs: können = can, müssen = must / have to, wollen = to want. They stand in second place and the main verb goes to the very end in the infinitive (-en): Ich kann Deutsch sprechen. Ich muss heute arbeiten.\n2) For ich and er/sie/es the modal has the same form with no ending: ich kann – er kann, ich muss – er muss, ich will – er will. With du add -st: du kannst, du musst, du willst.\n3) In questions the modal comes first, the main verb still at the end: Kannst du am Samstag arbeiten? To say no, put nicht before the main verb: Ich muss heute nicht arbeiten (I don't have to work today).\n4) No article before a job: Ich bin Krankenpfleger. Question: Was sind Sie von Beruf? Answer: Ich bin Ingenieur von Beruf / Ich arbeite als Ingenieur.\n5) Jobs for women: add -in, the article is always die: der Lehrer → die Lehrerin, der Verkäufer → die Verkäuferin. Some get an umlaut: der Arzt → die Ärztin, der Koch → die Köchin. Plural: -innen (die Ärztinnen)."
+   },
+   "table": [
+    [
+     "",
+     "können",
+     "müssen",
+     "wollen"
+    ],
+    [
+     "ich",
+     "kann",
+     "muss",
+     "will"
+    ],
+    [
+     "du",
+     "kannst",
+     "musst",
+     "willst"
+    ],
+    [
+     "er / sie / es",
+     "kann",
+     "muss",
+     "will"
+    ],
+    [
+     "wir",
+     "können",
+     "müssen",
+     "wollen"
+    ],
+    [
+     "ihr",
+     "könnt",
+     "müsst",
+     "wollt"
+    ],
+    [
+     "sie / Sie",
+     "können",
+     "müssen",
+     "wollen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich kann · du kannst · er kann",
+     "pron_bn": "ইশ কান · ডু কান্সট · এয়ার কান",
+     "bn": "können (পারা) — ich আর er-এ একই রূপ",
+     "en": "können (can) — the same form for ich and er",
+     "example": {
+      "target": "Ich kann Englisch sprechen. Kannst du Deutsch sprechen?",
+      "bn": "আমি ইংরেজি বলতে পারি। তুমি কি জার্মান বলতে পারো?",
+      "en": "I can speak English. Can you speak German?"
+     }
+    },
+    {
+     "id": "de-a1-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich muss · du musst · er muss",
+     "pron_bn": "ইশ মুস · ডু মুস্ট · এয়ার মুস",
+     "bn": "müssen (করতেই হবে) — ich আর er-এ muss",
+     "en": "müssen (must) — muss for ich and er",
+     "example": {
+      "target": "Ich muss heute arbeiten. Musst du auch arbeiten?",
+      "bn": "আজ আমাকে কাজ করতে হবে। তোমাকেও কি কাজ করতে হবে?",
+      "en": "I have to work today. Do you have to work too?"
+     }
+    },
+    {
+     "id": "de-a1-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich will · du willst · er will",
+     "pron_bn": "ইশ ভিল · ডু ভিলস্ট · এয়ার ভিল",
+     "bn": "wollen (চাওয়া) — ich আর er-এ will",
+     "en": "wollen (to want) — will for ich and er",
+     "example": {
+      "target": "Mina will Ärztin werden.",
+      "bn": "মিনা ডাক্তার হতে চায়।",
+      "en": "Mina wants to become a doctor."
+     }
+    },
+    {
+     "id": "de-a1-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "muss … sein · kann … sprechen",
+     "pron_bn": "মুস … জাইন · কান … শপ্রেখেন",
+     "bn": "মডাল ক্রিয়া দ্বিতীয় স্থানে, মূল ক্রিয়া বাক্যের শেষে",
+     "en": "the modal verb is second, the main verb goes to the end",
+     "example": {
+      "target": "Ich muss um acht Uhr im Krankenhaus sein.",
+      "bn": "আমাকে আটটায় হাসপাতালে থাকতে হবে।",
+      "en": "I have to be at the hospital at eight o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u09-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin Arzt. · Ich bin Ärztin.",
+     "pron_bn": "ইশ বিন আর্ৎস্ট · ইশ বিন এয়ার্ৎস্টিন",
+     "bn": "পেশার আগে article বসে না; মহিলার জন্য শেষে -in",
+     "en": "jobs come without an article; -in for a woman",
+     "example": {
+      "target": "Ich bin Arzt und meine Frau ist Ärztin.",
+      "bn": "আমি ডাক্তার, আর আমার স্ত্রীও ডাক্তার।",
+      "en": "I am a doctor and my wife is a doctor too."
+     }
+    },
+    {
+     "id": "de-a1-u09-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Lehrer · die Lehrerin",
+     "pron_bn": "ডের লেয়ারার · ডি লেয়ারেরিন",
+     "bn": "পুরুষবাচক পেশা + in = মহিলাবাচক পেশা",
+     "en": "male job title + in = female job title",
+     "example": {
+      "target": "Herr Becker ist Lehrer, Frau Becker ist Lehrerin.",
+      "bn": "জনাব বেকার শিক্ষক, মিসেস বেকার শিক্ষিকা।",
+      "en": "Mr Becker is a teacher (male), Ms Becker is a teacher (female)."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "müssen-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of müssen."
+     },
+     "explain": {
+      "bn": "ich-এর সাথে müssen → muss।",
+      "en": "With ich, müssen → muss."
+     },
+     "target": "Ich ___ heute nicht arbeiten.",
+     "answer": "muss"
+    },
+    {
+     "id": "de-a1-u09-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটা ঠিক?",
+      "en": "Which sentence is correct?"
+     },
+     "explain": {
+      "bn": "modal (kann) দ্বিতীয় স্থানে, মূল ক্রিয়া (sprechen) শেষে।",
+      "en": "Modal (kann) second, main verb (sprechen) at the end."
+     },
+     "options": [
+      "Ich kann sprechen gut Deutsch.",
+      "Ich kann gut Deutsch sprechen.",
+      "Ich sprechen kann gut Deutsch."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "নুসরাত মহিলা, সে নার্স। „Nusrat ist ___.“",
+      "en": "Nusrat is a woman and a nurse. „Nusrat ist ___.“"
+     },
+     "explain": {
+      "bn": "মহিলার জন্য -in, আর পেশার আগে article নেই।",
+      "en": "-in for a woman, and no article before a job."
+     },
+     "options": [
+      "Krankenpfleger",
+      "die Krankenpflegerin",
+      "Krankenpflegerin"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a1-u09-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দগুলো সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "will দ্বিতীয় স্থানে, arbeiten শেষে।",
+      "en": "will in second place, arbeiten at the end."
+     },
+     "answer": [
+      "Tanvir",
+      "will",
+      "in",
+      "Deutschland",
+      "arbeiten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা চাকরির বিজ্ঞাপন",
+    "en": "Reading: a job advert"
+   },
+   "text": {
+    "target": "Stellenanzeige: Das Restaurant „Sonne“ in Leipzig sucht einen Koch oder eine Köchin. Die Arbeitszeit ist von Dienstag bis Samstag, acht Stunden am Tag, von 11 bis 19 Uhr. Am Sonntag und am Montag ist das Restaurant zu. Sie kochen gern und sprechen ein bisschen Deutsch? Dann sind Sie bei uns richtig! Sie arbeiten in einem jungen Team und verdienen 2400 Euro im Monat. Sie haben Fragen? Schreiben Sie bitte eine E-Mail an Frau Lange.",
+    "bn": "চাকরির বিজ্ঞাপন: লাইপজিগের „জনে“ রেস্টুরেন্ট একজন বাবুর্চি (পুরুষ বা মহিলা) খুঁজছে। কাজের সময় মঙ্গলবার থেকে শনিবার, দিনে আট ঘণ্টা, ১১টা থেকে ১৯টা। রবিবার আর সোমবার রেস্টুরেন্ট বন্ধ। আপনি রান্না করতে ভালোবাসেন আর একটু জার্মান বলেন? তাহলে আপনি আমাদের জন্য ঠিক মানুষ! আপনি একটা তরুণ দলে কাজ করবেন আর মাসে ২৪০০ ইউরো আয় করবেন। কোনো প্রশ্ন আছে? দয়া করে মিসেস লাঙেকে একটা ই-মেইল লিখুন।",
+    "en": "Job advert: The restaurant „Sonne“ in Leipzig is looking for a male or female cook. Working hours are Tuesday to Saturday, eight hours a day, from 11:00 to 19:00. On Sunday and Monday the restaurant is closed. You like cooking and speak a little German? Then you are right for us! You work in a young team and earn 2400 euros a month. Any questions? Please write an e-mail to Ms Lange."
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Stellenanzeige",
+     "pron_bn": "ডি শটেলেনআনৎসাইগে",
+     "bn": "চাকরির বিজ্ঞাপন",
+     "en": "job advert",
+     "gender": "f",
+     "plural": "die Stellenanzeigen",
+     "example": {
+      "target": "Die Stellenanzeige ist für einen Koch.",
+      "bn": "চাকরির বিজ্ঞাপনটা একজন বাবুর্চির জন্য।",
+      "en": "The job advert is for a cook."
+     }
+    },
+    {
+     "id": "de-a1-u09-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "kochen",
+     "pron_bn": "কখেন",
+     "bn": "রান্না করা",
+     "en": "to cook",
+     "conj": {
+      "ich": "koche",
+      "du": "kochst",
+      "er": "kocht",
+      "wir": "kochen",
+      "ihr": "kocht",
+      "sie_pl": "kochen"
+     },
+     "example": {
+      "target": "Ich koche gern für meine Kollegen.",
+      "bn": "আমি সহকর্মীদের জন্য রান্না করতে ভালোবাসি।",
+      "en": "I like cooking for my colleagues."
+     }
+    },
+    {
+     "id": "de-a1-u09-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Team",
+     "pron_bn": "ডাস টীম",
+     "bn": "দল, টিম",
+     "en": "team",
+     "gender": "n",
+     "plural": "die Teams",
+     "example": {
+      "target": "Wir sind ein Team.",
+      "bn": "আমরা একটা দল।",
+      "en": "We are a team."
+     }
+    },
+    {
+     "id": "de-a1-u09-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Monat",
+     "pron_bn": "ডের মোনাট",
+     "bn": "মাস",
+     "en": "month",
+     "gender": "m",
+     "plural": "die Monate",
+     "example": {
+      "target": "Der Sprachkurs dauert einen Monat.",
+      "bn": "ভাষা কোর্সটা এক মাস চলে।",
+      "en": "The language course lasts one month."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রেস্টুরেন্টটা একজন ডাক্তার খুঁজছে।",
+      "en": "The restaurant is looking for a doctor."
+     },
+     "explain": {
+      "bn": "বিজ্ঞাপনে আছে: einen Koch oder eine Köchin — বাবুর্চি।",
+      "en": "The advert says: einen Koch oder eine Köchin — a cook."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "দিনে কত ঘণ্টা কাজ?",
+      "en": "How many hours a day is the job?"
+     },
+     "explain": {
+      "bn": "acht Stunden am Tag = দিনে আট ঘণ্টা।",
+      "en": "acht Stunden am Tag = eight hours a day."
+     },
+     "options": [
+      "sechs Stunden",
+      "acht Stunden",
+      "elf Stunden"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u09-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সোমবার রেস্টুরেন্ট বন্ধ।",
+      "en": "The restaurant is closed on Monday."
+     },
+     "explain": {
+      "bn": "Am Sonntag und am Montag ist das Restaurant zu।",
+      "en": "Am Sonntag und am Montag ist das Restaurant zu."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: জবসেন্টারে কথা",
+    "en": "Listening: a talk at the job centre"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag, Herr Hossain. Was sind Sie von Beruf?",
+     "bn": "শুভ দিন, জনাব হোসেন। আপনার পেশা কী?",
+     "en": "Good day, Mr Hossain. What do you do for a living?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich bin Elektriker von Beruf.",
+     "bn": "আমি পেশায় ইলেকট্রিশিয়ান।",
+     "en": "I am an electrician by profession."
+    },
+    {
+     "spk": "A",
+     "text": "Wo arbeiten Sie jetzt?",
+     "bn": "আপনি এখন কোথায় কাজ করেন?",
+     "en": "Where do you work now?"
+    },
+    {
+     "spk": "B",
+     "text": "Im Moment bin ich arbeitslos. Ich suche eine Stelle.",
+     "bn": "এই মুহূর্তে আমি বেকার। আমি একটা চাকরি খুঁজছি।",
+     "en": "At the moment I am unemployed. I am looking for a job."
+    },
+    {
+     "spk": "A",
+     "text": "Haben Sie Erfahrung?",
+     "bn": "আপনার কি অভিজ্ঞতা আছে?",
+     "en": "Do you have experience?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, ich habe fünf Jahre in Dhaka gearbeitet.",
+     "bn": "হ্যাঁ, আমি ঢাকায় পাঁচ বছর কাজ করেছি।",
+     "en": "Yes, I worked in Dhaka for five years."
+    },
+    {
+     "spk": "A",
+     "text": "Können Sie auch am Wochenende arbeiten?",
+     "bn": "আপনি কি সপ্তাহান্তেও কাজ করতে পারবেন?",
+     "en": "Can you also work at the weekend?"
+    },
+    {
+     "spk": "B",
+     "text": "Am Samstag kann ich arbeiten, aber am Sonntag nicht.",
+     "bn": "শনিবার আমি কাজ করতে পারি, কিন্তু রবিবার না।",
+     "en": "I can work on Saturday, but not on Sunday."
+    },
+    {
+     "spk": "A",
+     "text": "Gut. Und sprechen Sie Deutsch?",
+     "bn": "ভালো। আর আপনি কি জার্মান বলেন?",
+     "en": "Good. And do you speak German?"
+    },
+    {
+     "spk": "B",
+     "text": "Ein bisschen. Ich mache jetzt einen Sprachkurs.",
+     "bn": "একটু। আমি এখন একটা ভাষা কোর্স করছি।",
+     "en": "A little. I am doing a language course now."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u09-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Elektriker",
+     "pron_bn": "ডের এলেকট্রিকার",
+     "bn": "ইলেকট্রিশিয়ান (পুরুষ)",
+     "en": "electrician (male)",
+     "gender": "m",
+     "plural": "die Elektriker",
+     "example": {
+      "target": "Herr Hossain ist Elektriker.",
+      "bn": "জনাব হোসেন ইলেকট্রিশিয়ান।",
+      "en": "Mr Hossain is an electrician."
+     }
+    },
+    {
+     "id": "de-a1-u09-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Moment",
+     "pron_bn": "ইম মোমেন্ট",
+     "bn": "এই মুহূর্তে, এখন",
+     "en": "at the moment",
+     "example": {
+      "target": "Im Moment bin ich arbeitslos.",
+      "bn": "এই মুহূর্তে আমি বেকার।",
+      "en": "At the moment I am unemployed."
+     }
+    },
+    {
+     "id": "de-a1-u09-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erfahrung",
+     "pron_bn": "ডি এয়ারফারুং",
+     "bn": "অভিজ্ঞতা",
+     "en": "experience",
+     "gender": "f",
+     "plural": "die Erfahrungen",
+     "example": {
+      "target": "Ich habe drei Jahre Erfahrung als Koch.",
+      "bn": "বাবুর্চি হিসেবে আমার তিন বছরের অভিজ্ঞতা আছে।",
+      "en": "I have three years of experience as a cook."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: জনাব হোসেনের পেশা কী?",
+      "en": "Listen: what is Mr Hossain's job?"
+     },
+     "explain": {
+      "bn": "Ich bin Elektriker von Beruf।",
+      "en": "Ich bin Elektriker von Beruf."
+     },
+     "tts": "Ich bin Elektriker von Beruf.",
+     "options": [
+      "Koch",
+      "Elektriker",
+      "Ingenieur"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তিনি কি এখন কাজ করছেন?",
+      "en": "Listen: is he working now?"
+     },
+     "explain": {
+      "bn": "Im Moment bin ich arbeitslos = এই মুহূর্তে আমি বেকার।",
+      "en": "Im Moment bin ich arbeitslos = at the moment I am unemployed."
+     },
+     "tts": "Im Moment bin ich arbeitslos. Ich suche eine Stelle.",
+     "options": [
+      "Ja, im Krankenhaus.",
+      "Ja, im Restaurant.",
+      "Nein, er sucht eine Stelle."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a1-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তিনি কোন দিন কাজ করতে পারেন?",
+      "en": "Listen: which day can he work?"
+     },
+     "explain": {
+      "bn": "Am Samstag kann ich arbeiten, aber am Sonntag nicht।",
+      "en": "Am Samstag kann ich arbeiten, aber am Sonntag nicht."
+     },
+     "tts": "Am Samstag kann ich arbeiten, aber am Sonntag nicht.",
+     "options": [
+      "am Samstag",
+      "am Sonntag",
+      "am Samstag und am Sonntag"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: চাকরির জন্য নিজের পরিচয়",
+    "en": "Writing: a short job profile"
+   },
+   "task": {
+    "bn": "জবসেন্টার বা একটা কোম্পানির জন্য ৫–৬টি বাক্যে নিজের পরিচয় লিখুন: নাম, পেশা, কোথায় কাজ করেছেন/করেন, কী পারেন, কোথায় কাজ করতে চান, কবে কাজ করতে পারেন।",
+    "en": "Write 5–6 sentences about yourself for the job centre or a company: name, job, where you work(ed), what you can do, where you want to work, when you can work."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "von beruf",
+      "ich arbeite als",
+      "ich bin elektriker",
+      "ich bin koch",
+      "ich bin krankenpfleger"
+     ],
+     "bn": "পেশা বলেছেন",
+     "en": "You said your job"
+    },
+    {
+     "any": [
+      "ich kann"
+     ],
+     "bn": "কী পারেন বলেছেন (ich kann …)",
+     "en": "You said what you can do (ich kann …)"
+    },
+    {
+     "any": [
+      "ich will",
+      "ich möchte",
+      "ich moechte"
+     ],
+     "bn": "কী চান বলেছেন (ich will …)",
+     "en": "You said what you want (ich will …)"
+    },
+    {
+     "any": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "stunden",
+      "teilzeit",
+      "vollzeit",
+      "wochenende"
+     ],
+     "bn": "কবে/কত ঘণ্টা কাজ করতে পারেন বলেছেন",
+     "en": "You said when or how many hours you can work"
+    }
+   ],
+   "model": {
+    "target": "Ich heiße Arif Islam. Ich bin Elektriker von Beruf. In Bangladesch arbeite ich bei einer Firma in Dhaka. Ich kann gut Englisch und ein bisschen Deutsch sprechen. Ich will in Deutschland arbeiten. Ich kann von Montag bis Samstag arbeiten.",
+    "bn": "আমার নাম আরিফ ইসলাম। আমি পেশায় ইলেকট্রিশিয়ান। বাংলাদেশে আমি ঢাকার একটা কোম্পানিতে কাজ করি। আমি ভালো ইংরেজি আর একটু জার্মান বলতে পারি। আমি জার্মানিতে কাজ করতে চাই। আমি সোমবার থেকে শনিবার কাজ করতে পারি।",
+    "en": "My name is Arif Islam. I am an electrician by profession. In Bangladesh I work for a company in Dhaka. I can speak English well and a little German. I want to work in Germany. I can work from Monday to Saturday."
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin Elektriker von Beruf.",
+     "pron_bn": "ইশ বিন এলেকট্রিকার ফন বেরুফ",
+     "bn": "আমি পেশায় ইলেকট্রিশিয়ান।",
+     "en": "I am an electrician by profession.",
+     "example": {
+      "target": "Guten Tag, ich bin Elektriker von Beruf.",
+      "bn": "শুভ দিন, আমি পেশায় ইলেকট্রিশিয়ান।",
+      "en": "Good day, I am an electrician by profession."
+     }
+    },
+    {
+     "id": "de-a1-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich will in Deutschland arbeiten.",
+     "pron_bn": "ইশ ভিল ইন ডয়চলান্ট আরবাইটেন",
+     "bn": "আমি জার্মানিতে কাজ করতে চাই।",
+     "en": "I want to work in Germany.",
+     "example": {
+      "target": "Ich lerne Deutsch, denn ich will in Deutschland arbeiten.",
+      "bn": "আমি জার্মান শিখছি, কারণ আমি জার্মানিতে কাজ করতে চাই।",
+      "en": "I am learning German because I want to work in Germany."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u09-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: চাকরির ইন্টারভিউতে নিজের কথা",
+    "en": "Speaking: yourself at a job interview"
+   },
+   "task": {
+    "bn": "ইন্টারভিউতে মাইক চেপে জোরে নিজের পরিচয় দিন: নাম, পেশা, এখন কোথায় কাজ করেন, কী পারেন, কবে কাজ করতে পারেন।",
+    "en": "At an interview, hold the mic and introduce yourself aloud: name, job, where you work now, what you can do, when you can work."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich heiße",
+      "mein name ist"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "von beruf",
+      "ich arbeite als",
+      "ich bin krankenpflegerin",
+      "ich bin krankenpfleger"
+     ],
+     "bn": "পেশা বলেছেন",
+     "en": "You said your job"
+    },
+    {
+     "any": [
+      "ich arbeite",
+      "krankenhaus",
+      "firma",
+      "restaurant",
+      "büro"
+     ],
+     "bn": "কোথায় কাজ করেন বলেছেন",
+     "en": "You said where you work"
+    },
+    {
+     "any": [
+      "ich kann"
+     ],
+     "bn": "কী পারেন বা কবে পারেন বলেছেন",
+     "en": "You said what or when you can work"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag! Mein Name ist Ruma Akter. Ich bin Krankenpflegerin von Beruf. Ich arbeite jetzt im Krankenhaus in Chittagong. Ich kann gut Englisch sprechen und lerne Deutsch. Ich kann auch am Wochenende arbeiten.",
+    "bn": "শুভ দিন! আমার নাম রুমা আক্তার। আমি পেশায় নার্স। আমি এখন চট্টগ্রামের হাসপাতালে কাজ করি। আমি ভালো ইংরেজি বলতে পারি আর জার্মান শিখছি। আমি সপ্তাহান্তেও কাজ করতে পারি।",
+    "en": "Good day! My name is Ruma Akter. I am a nurse by profession. I now work in the hospital in Chittagong. I can speak English well and I am learning German. I can also work at the weekend."
+   },
+   "items": [
+    {
+     "id": "de-a1-u09-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin Krankenpflegerin von Beruf.",
+     "pron_bn": "ইশ বিন ক্রাংকেনপ্ফ্লেগেরিন ফন বেরুফ",
+     "bn": "আমি পেশায় নার্স।",
+     "en": "I am a nurse by profession.",
+     "example": {
+      "target": "Mein Name ist Ruma, ich bin Krankenpflegerin von Beruf.",
+      "bn": "আমার নাম রুমা, আমি পেশায় নার্স।",
+      "en": "My name is Ruma, I am a nurse by profession."
+     }
+    },
+    {
+     "id": "de-a1-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich kann auch am Wochenende arbeiten.",
+     "pron_bn": "ইশ কান আউখ আম ভখেনএন্ডে আরবাইটেন",
+     "bn": "আমি সপ্তাহান্তেও কাজ করতে পারি।",
+     "en": "I can also work at the weekend.",
+     "example": {
+      "target": "Ja, ich kann auch am Wochenende arbeiten.",
+      "bn": "হ্যাঁ, আমি সপ্তাহান্তেও কাজ করতে পারি।",
+      "en": "Yes, I can also work at the weekend."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„die Köchin“ মানে কী?",
+     "en": "What does „die Köchin“ mean?"
+    },
+    "explain": {
+     "bn": "Koch + in = মহিলা রাঁধুনি।",
+     "en": "Koch + in = female cook."
+    },
+    "options": [
+     "ডাক্তার (মহিলা) / female doctor",
+     "রাঁধুনি (মহিলা) / female cook",
+     "বিক্রয়কর্মী (মহিলা) / female shop assistant"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„der Verkäufer“-এর মহিলাবাচক রূপ কোনটা?",
+     "en": "What is the female form of „der Verkäufer“?"
+    },
+    "explain": {
+     "bn": "-in যোগ করুন, article die।",
+     "en": "Add -in, the article is die."
+    },
+    "options": [
+     "die Verkäufer",
+     "die Verkäuferin",
+     "der Verkäuferin"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "„die Stelle“ (চাকরির প্রসঙ্গে) মানে কী?",
+     "en": "What does „die Stelle“ mean (about work)?"
+    },
+    "explain": {
+     "bn": "eine Stelle suchen = চাকরি খোঁজা।",
+     "en": "eine Stelle suchen = to look for a job."
+    },
+    "options": [
+     "চাকরির পদ / job, position",
+     "অফিস / office",
+     "বেতন / salary"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "können-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of können."
+    },
+    "explain": {
+     "bn": "du-এর সাথে können → kannst।",
+     "en": "With du, können → kannst."
+    },
+    "target": "Du ___ gut Deutsch sprechen.",
+    "answer": "kannst"
+   },
+   {
+    "id": "de-a1-u09-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "will দ্বিতীয় স্থানে, werden শেষে।",
+     "en": "will second, werden at the end."
+    },
+    "options": [
+     "Ich will werden Ärztin.",
+     "Ich werden will Ärztin.",
+     "Ich will Ärztin werden."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u09-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "müssen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of müssen."
+    },
+    "explain": {
+     "bn": "wir-এর সাথে müssen (infinitive-এর মতো)।",
+     "en": "With wir: müssen (like the infinitive)."
+    },
+    "target": "Wir ___ heute lange arbeiten.",
+    "answer": [
+     "müssen",
+     "muessen"
+    ]
+   },
+   {
+    "id": "de-a1-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কোনটা? „Was ___ Sie von Beruf?“",
+     "en": "Which word fits? „Was ___ Sie von Beruf?“"
+    },
+    "explain": {
+     "bn": "Sie-এর সাথে sein → sind।",
+     "en": "With Sie, sein → sind."
+    },
+    "options": [
+     "ist",
+     "bist",
+     "sind"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u09-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলাটি কোথায় কাজ করেন?",
+     "en": "Listen: where does the woman work?"
+    },
+    "explain": {
+     "bn": "im Supermarkt = সুপারমার্কেটে।",
+     "en": "im Supermarkt = in the supermarket."
+    },
+    "tts": "Ich arbeite als Verkäuferin im Supermarkt.",
+    "options": [
+     "im Supermarkt",
+     "im Krankenhaus",
+     "im Restaurant"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কাজ কখন শুরু হয়?",
+     "en": "Listen: when does work start?"
+    },
+    "explain": {
+     "bn": "beginnt um sechs Uhr = ছয়টায় শুরু।",
+     "en": "beginnt um sechs Uhr = starts at six."
+    },
+    "tts": "Die Arbeit beginnt um sechs Uhr und endet um vierzehn Uhr.",
+    "options": [
+     "um sieben Uhr",
+     "um sechs Uhr",
+     "um vierzehn Uhr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u09-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কোন দিন তিনি কাজ করেন না?",
+     "en": "Listen: which day does he not work?"
+    },
+    "explain": {
+     "bn": "aber am Sonntag nicht = কিন্তু রবিবার না।",
+     "en": "aber am Sonntag nicht = but not on Sunday."
+    },
+    "tts": "Ich muss am Samstag arbeiten, aber am Sonntag nicht.",
+    "options": [
+     "am Samstag",
+     "am Freitag",
+     "am Sonntag"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u09-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Die Firma sucht eine Ingenieurin. Die Arbeit ist Vollzeit, 40 Stunden pro Woche.“ — চাকরিটা খণ্ডকালীন।",
+     "en": "Read: „Die Firma sucht eine Ingenieurin. Die Arbeit ist Vollzeit, 40 Stunden pro Woche.“ — The job is part-time."
+    },
+    "explain": {
+     "bn": "Vollzeit = পূর্ণকালীন, খণ্ডকালীন (Teilzeit) নয়।",
+     "en": "Vollzeit = full-time, not part-time (Teilzeit)."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u09-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: „Karim ist Koch. Er arbeitet im Restaurant von Dienstag bis Samstag.“ — করিমের ছুটি কবে?",
+     "en": "Read: „Karim ist Koch. Er arbeitet im Restaurant von Dienstag bis Samstag.“ — When is Karim free?"
+    },
+    "explain": {
+     "bn": "মঙ্গলবার থেকে শনিবার কাজ, তাই রবিবার আর সোমবার ছুটি।",
+     "en": "Work is Tuesday to Saturday, so Sunday and Monday are free."
+    },
+    "options": [
+     "am Dienstag",
+     "am Sonntag und am Montag",
+     "am Samstag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u09-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি পেশায় ইঞ্জিনিয়ার।' (পুরুষ)",
+     "en": "Write in German: 'I am an engineer by profession.' (male)"
+    },
+    "explain": {
+     "bn": "Ich bin Ingenieur von Beruf.",
+     "en": "Ich bin Ingenieur von Beruf."
+    },
+    "answer": [
+     "Ich bin Ingenieur von Beruf.",
+     "Ich bin Ingenieur von Beruf",
+     "Ich bin von Beruf Ingenieur.",
+     "Ich bin Ingenieur."
+    ]
+   },
+   {
+    "id": "de-a1-u09-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "kann দ্বিতীয় স্থানে, sprechen শেষে।",
+     "en": "kann second, sprechen at the end."
+    },
+    "answer": [
+     "Ich",
+     "kann",
+     "gut",
+     "Englisch",
+     "sprechen."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1717 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 10,
+ "id": "de-a2-u10",
+ "version": 1,
+ "title": {
+  "bn": "ব্যাংক, পোস্ট অফিস ও সরকারি অফিস",
+  "en": "Bank, post office and authorities"
+ },
+ "can_do": {
+  "bn": "ব্যাংকে অ্যাকাউন্ট খুলতে, টাকা তুলতে ও ট্রান্সফার করতে পারবেন, পোস্ট অফিসে পার্সেল পাঠাতে পারবেন, নাগরিক সেবা অফিসে অ্যাপয়েন্টমেন্ট চাইতে পারবেন, মোবাইল ও ইন্টারনেট চুক্তি বাতিল করতে পারবেন, আর würde/könnte/hätte/wäre ও পরোক্ষ প্রশ্ন (ob, W-শব্দ) দিয়ে ভদ্রভাবে কথা বলতে পারবেন।",
+  "en": "Open a bank account, withdraw and transfer money, send a parcel at the post office, ask for an appointment at the citizens' office, cancel a phone or internet contract, and speak politely with würde/könnte/hätte/wäre and indirect questions (ob, W-words)."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ব্যাংক ও টাকা",
+    "en": "Words: bank and money"
+   },
+   "intro": {
+    "bn": "জার্মানিতে বেতন, ভাড়া, মোবাইল বিল — সব ব্যাংক অ্যাকাউন্ট দিয়ে চলে। অ্যাকাউন্ট খোলা, টাকা তোলা আর ট্রান্সফারের শব্দগুলো এখানে।",
+    "en": "In Germany salary, rent and phone bills all go through a bank account. Here are the words for opening an account, withdrawing money and making transfers."
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Konto",
+     "pron_bn": "ডাস কনটো",
+     "bn": "ব্যাংক অ্যাকাউন্ট",
+     "en": "bank account",
+     "gender": "n",
+     "plural": "die Konten",
+     "example": {
+      "target": "Für die Arbeit brauche ich ein Konto in Deutschland.",
+      "bn": "কাজের জন্য জার্মানিতে আমার একটা ব্যাংক অ্যাকাউন্ট লাগবে।",
+      "en": "I need a bank account in Germany for work."
+     }
+    },
+    {
+     "id": "de-a2-u10-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "eröffnen",
+     "pron_bn": "এয়ারওফনেন",
+     "bn": "খোলা (অ্যাকাউন্ট)",
+     "en": "to open (an account)",
+     "conj": {
+      "ich": "eröffne",
+      "du": "eröffnest",
+      "er": "eröffnet",
+      "wir": "eröffnen",
+      "ihr": "eröffnet",
+      "sie_pl": "eröffnen"
+     },
+     "example": {
+      "target": "Mina eröffnet heute ein Konto bei der Bank.",
+      "bn": "মিনা আজ ব্যাংকে একটা অ্যাকাউন্ট খুলছে।",
+      "en": "Mina is opening an account at the bank today."
+     }
+    },
+    {
+     "id": "de-a2-u10-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Überweisung",
+     "pron_bn": "ডি উবারভাইজুং",
+     "bn": "ব্যাংক ট্রান্সফার (টাকা পাঠানো)",
+     "en": "bank transfer",
+     "gender": "f",
+     "plural": "die Überweisungen",
+     "example": {
+      "target": "Die Überweisung dauert einen Tag.",
+      "bn": "ট্রান্সফারে এক দিন সময় লাগে।",
+      "en": "The transfer takes one day."
+     }
+    },
+    {
+     "id": "de-a2-u10-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "überweisen",
+     "pron_bn": "উবারভাইজেন",
+     "bn": "ট্রান্সফার করা, ব্যাংকে টাকা পাঠানো",
+     "en": "to transfer (money)",
+     "conj": {
+      "ich": "überweise",
+      "du": "überweist",
+      "er": "überweist",
+      "wir": "überweisen",
+      "ihr": "überweist",
+      "sie_pl": "überweisen"
+     },
+     "example": {
+      "target": "Ich überweise die Miete jeden Monat.",
+      "bn": "আমি প্রতি মাসে ভাড়াটা ট্রান্সফার করি।",
+      "en": "I transfer the rent every month."
+     }
+    },
+    {
+     "id": "de-a2-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bankkarte",
+     "pron_bn": "ডি বাংককার্টে",
+     "bn": "ব্যাংক কার্ড (ডেবিট কার্ড)",
+     "en": "bank card (debit card)",
+     "gender": "f",
+     "plural": "die Bankkarten",
+     "example": {
+      "target": "Kann ich mit der Bankkarte bezahlen?",
+      "bn": "আমি কি ব্যাংক কার্ড দিয়ে টাকা দিতে পারি?",
+      "en": "Can I pay with the bank card?"
+     }
+    },
+    {
+     "id": "de-a2-u10-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Geheimzahl",
+     "pron_bn": "ডি গেহাইমৎসাল",
+     "bn": "পিন নম্বর (গোপন নম্বর)",
+     "en": "PIN (secret number)",
+     "gender": "f",
+     "plural": "die Geheimzahlen",
+     "example": {
+      "target": "Meine Geheimzahl ist nur für mich.",
+      "bn": "আমার পিন নম্বর শুধু আমার জন্য।",
+      "en": "My PIN is only for me."
+     }
+    },
+    {
+     "id": "de-a2-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Geldautomat",
+     "pron_bn": "ডের গেল্টআউটোমাট",
+     "bn": "এটিএম (টাকা তোলার মেশিন)",
+     "en": "cash machine (ATM)",
+     "gender": "m",
+     "plural": "die Geldautomaten",
+     "example": {
+      "target": "Gibt es hier einen Geldautomaten?",
+      "bn": "এখানে কি কোনো এটিএম আছে?",
+      "en": "Is there a cash machine here?"
+     }
+    },
+    {
+     "id": "de-a2-u10-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "abheben",
+     "pron_bn": "আপহেবেন",
+     "bn": "(টাকা) তোলা",
+     "en": "to withdraw (money)",
+     "conj": {
+      "ich": "hebe ab",
+      "du": "hebst ab",
+      "er": "hebt ab",
+      "wir": "heben ab",
+      "ihr": "hebt ab",
+      "sie_pl": "heben ab"
+     },
+     "example": {
+      "target": "Ich hebe 50 Euro ab.",
+      "bn": "আমি ৫০ ইউরো তুলছি।",
+      "en": "I am withdrawing 50 euros."
+     }
+    },
+    {
+     "id": "de-a2-u10-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gebühr",
+     "pron_bn": "ডি গেবুয়ার",
+     "bn": "ফি, চার্জ",
+     "en": "fee",
+     "gender": "f",
+     "plural": "die Gebühren",
+     "example": {
+      "target": "Das Konto kostet keine Gebühr.",
+      "bn": "এই অ্যাকাউন্টে কোনো ফি লাগে না।",
+      "en": "The account has no fee."
+     }
+    },
+    {
+     "id": "de-a2-u10-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ausweis",
+     "pron_bn": "ডের আউসভাইস",
+     "bn": "পরিচয়পত্র (আইডি কার্ড)",
+     "en": "ID card",
+     "gender": "m",
+     "plural": "die Ausweise",
+     "example": {
+      "target": "Für das Konto brauche ich meinen Ausweis.",
+      "bn": "অ্যাকাউন্টের জন্য আমার পরিচয়পত্র লাগবে।",
+      "en": "I need my ID card for the account."
+     }
+    },
+    {
+     "id": "de-a2-u10-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rechnung",
+     "pron_bn": "ডি রেশনুং",
+     "bn": "বিল",
+     "en": "bill, invoice",
+     "gender": "f",
+     "plural": "die Rechnungen",
+     "example": {
+      "target": "Ich muss die Rechnung bis Freitag bezahlen.",
+      "bn": "শুক্রবারের মধ্যে আমাকে বিলটা পরিশোধ করতে হবে।",
+      "en": "I have to pay the bill by Friday."
+     }
+    },
+    {
+     "id": "de-a2-u10-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kontoauszug",
+     "pron_bn": "ডের কনটোআউসৎসুক",
+     "bn": "ব্যাংক স্টেটমেন্ট",
+     "en": "bank statement",
+     "gender": "m",
+     "plural": "die Kontoauszüge",
+     "example": {
+      "target": "Den Kontoauszug bekomme ich online.",
+      "bn": "ব্যাংক স্টেটমেন্টটা আমি অনলাইনে পাই।",
+      "en": "I get the bank statement online."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পোস্ট অফিস, সরকারি অফিস ও চুক্তি",
+    "en": "Words: post office, authorities and contracts"
+   },
+   "intro": {
+    "bn": "দেশে পার্সেল পাঠানো, অফিসে কাগজপত্র জমা দেওয়া, মোবাইল বা ইন্টারনেটের চুক্তি নেওয়া ও বাতিল করা — এসবের দরকারি শব্দ।",
+    "en": "Sending a parcel home, handing in documents at an office, getting or cancelling a phone or internet contract — the words you need."
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Briefkasten",
+     "pron_bn": "ডের ব্রীফকাস্টেন",
+     "bn": "ডাকবাক্স, চিঠির বাক্স",
+     "en": "letterbox, postbox",
+     "gender": "m",
+     "plural": "die Briefkästen",
+     "example": {
+      "target": "Der Brief ist schon im Briefkasten.",
+      "bn": "চিঠিটা এর মধ্যে ডাকবাক্সে।",
+      "en": "The letter is already in the postbox."
+     }
+    },
+    {
+     "id": "de-a2-u10-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Päckchen",
+     "pron_bn": "ডাস পেকশেন",
+     "bn": "ছোট পার্সেল",
+     "en": "small parcel",
+     "gender": "n",
+     "plural": "die Päckchen",
+     "example": {
+      "target": "Ich schicke meiner Schwester ein Päckchen.",
+      "bn": "আমি আমার বোনকে একটা ছোট পার্সেল পাঠাচ্ছি।",
+      "en": "I am sending my sister a small parcel."
+     }
+    },
+    {
+     "id": "de-a2-u10-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Briefmarke",
+     "pron_bn": "ডি ব্রীফমার্কে",
+     "bn": "ডাকটিকিট",
+     "en": "stamp",
+     "gender": "f",
+     "plural": "die Briefmarken",
+     "example": {
+      "target": "Ich brauche zwei Briefmarken, bitte.",
+      "bn": "আমার দুটো ডাকটিকিট লাগবে, প্লিজ।",
+      "en": "I need two stamps, please."
+     }
+    },
+    {
+     "id": "de-a2-u10-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "abholen",
+     "pron_bn": "আপহোলেন",
+     "bn": "গিয়ে নিয়ে আসা, সংগ্রহ করা",
+     "en": "to pick up, to collect",
+     "conj": {
+      "ich": "hole ab",
+      "du": "holst ab",
+      "er": "holt ab",
+      "wir": "holen ab",
+      "ihr": "holt ab",
+      "sie_pl": "holen ab"
+     },
+     "example": {
+      "target": "Ich hole das Paket morgen bei der Post ab.",
+      "bn": "আমি কাল পোস্ট অফিস থেকে পার্সেলটা নিয়ে আসব।",
+      "en": "I will pick up the parcel at the post office tomorrow."
+     }
+    },
+    {
+     "id": "de-a2-u10-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vertrag",
+     "pron_bn": "ডের ফেয়ারট্রাক",
+     "bn": "চুক্তি, কন্ট্রাক্ট",
+     "en": "contract",
+     "gender": "m",
+     "plural": "die Verträge",
+     "example": {
+      "target": "Ich unterschreibe den Vertrag heute.",
+      "bn": "আমি আজ চুক্তিতে সই করছি।",
+      "en": "I am signing the contract today."
+     }
+    },
+    {
+     "id": "de-a2-u10-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kündigung",
+     "pron_bn": "ডি কুন্ডিগুং",
+     "bn": "চুক্তি বাতিলের নোটিশ",
+     "en": "cancellation (notice)",
+     "gender": "f",
+     "plural": "die Kündigungen",
+     "example": {
+      "target": "Ich schicke die Kündigung heute.",
+      "bn": "আমি আজ চুক্তি বাতিলের নোটিশটা পাঠাচ্ছি।",
+      "en": "I am sending the cancellation today."
+     }
+    },
+    {
+     "id": "de-a2-u10-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Handyvertrag",
+     "pron_bn": "ডের হেন্ডিফেয়ারট্রাক",
+     "bn": "মোবাইল ফোনের চুক্তি",
+     "en": "mobile phone contract",
+     "gender": "m",
+     "plural": "die Handyverträge",
+     "example": {
+      "target": "Mein Handyvertrag kostet 20 Euro im Monat.",
+      "bn": "আমার মোবাইল চুক্তির খরচ মাসে ২০ ইউরো।",
+      "en": "My phone contract costs 20 euros a month."
+     }
+    },
+    {
+     "id": "de-a2-u10-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Internet",
+     "pron_bn": "ডাস ইন্টারনেট",
+     "bn": "ইন্টারনেট",
+     "en": "internet",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Internet in meiner Wohnung ist schnell.",
+      "bn": "আমার বাসার ইন্টারনেট দ্রুত।",
+      "en": "The internet in my flat is fast."
+     }
+    },
+    {
+     "id": "de-a2-u10-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Behörde",
+     "pron_bn": "ডি বেহোর্ডে",
+     "bn": "সরকারি অফিস, কর্তৃপক্ষ",
+     "en": "public authority, government office",
+     "gender": "f",
+     "plural": "die Behörden",
+     "example": {
+      "target": "Bei der Behörde braucht man oft einen Termin.",
+      "bn": "সরকারি অফিসে প্রায়ই অ্যাপয়েন্টমেন্ট লাগে।",
+      "en": "At the authority you often need an appointment."
+     }
+    },
+    {
+     "id": "de-a2-u10-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Dokument",
+     "pron_bn": "ডাস ডকুমেন্ট",
+     "bn": "কাগজপত্র, ডকুমেন্ট",
+     "en": "document",
+     "gender": "n",
+     "plural": "die Dokumente",
+     "example": {
+      "target": "Bringen Sie bitte alle Dokumente mit.",
+      "bn": "দয়া করে সব কাগজপত্র সাথে আনুন।",
+      "en": "Please bring all documents with you."
+     }
+    },
+    {
+     "id": "de-a2-u10-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schalter",
+     "pron_bn": "ডের শাল্টার",
+     "bn": "কাউন্টার",
+     "en": "counter",
+     "gender": "m",
+     "plural": "die Schalter",
+     "example": {
+      "target": "Bitte gehen Sie zu Schalter 3.",
+      "bn": "দয়া করে ৩ নম্বর কাউন্টারে যান।",
+      "en": "Please go to counter 3."
+     }
+    },
+    {
+     "id": "de-a2-u10-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "möglich",
+     "pron_bn": "মোগলিশ",
+     "bn": "সম্ভব",
+     "en": "possible",
+     "example": {
+      "target": "Ist ein Termin am Montag möglich?",
+      "bn": "সোমবারে কি একটা অ্যাপয়েন্টমেন্ট সম্ভব?",
+      "en": "Is an appointment on Monday possible?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: ব্যাংকে, পোস্ট অফিসে, ফোনে",
+    "en": "Useful phrases: at the bank, at the post office, on the phone"
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte ein Konto eröffnen.",
+     "pron_bn": "ইশ মোশটে আইন কনটো এয়ারওফনেন",
+     "bn": "আমি একটা অ্যাকাউন্ট খুলতে চাই।",
+     "en": "I would like to open an account.",
+     "example": {
+      "target": "Guten Tag, ich möchte ein Konto eröffnen.",
+      "bn": "শুভ দিন, আমি একটা অ্যাকাউন্ট খুলতে চাই।",
+      "en": "Good day, I would like to open an account."
+     }
+    },
+    {
+     "id": "de-a2-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie mir bitte helfen?",
+     "pron_bn": "কোনটেন জি মীয়ার বিটে হেলফেন",
+     "bn": "আপনি কি দয়া করে আমাকে একটু সাহায্য করতে পারবেন?",
+     "en": "Could you help me, please?",
+     "example": {
+      "target": "Entschuldigung, könnten Sie mir bitte helfen?",
+      "bn": "মাফ করবেন, আপনি কি দয়া করে আমাকে একটু সাহায্য করতে পারবেন?",
+      "en": "Excuse me, could you help me, please?"
+     }
+    },
+    {
+     "id": "de-a2-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie lange dauert das?",
+     "pron_bn": "ভী লাংগে ডাউয়ার্ট ডাস",
+     "bn": "এতে কত সময় লাগবে?",
+     "en": "How long does it take?",
+     "example": {
+      "target": "Ich möchte Geld nach Bangladesch überweisen. Wie lange dauert das?",
+      "bn": "আমি বাংলাদেশে টাকা পাঠাতে চাই। এতে কত সময় লাগবে?",
+      "en": "I would like to transfer money to Bangladesh. How long does it take?"
+     }
+    },
+    {
+     "id": "de-a2-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo muss ich hier unterschreiben?",
+     "pron_bn": "ভো মুস ইশ হীয়ার উন্টারশ্রাইবেন",
+     "bn": "আমাকে এখানে কোথায় সই করতে হবে?",
+     "en": "Where do I have to sign here?",
+     "example": {
+      "target": "Ich habe alles ausgefüllt. Wo muss ich hier unterschreiben?",
+      "bn": "আমি সব পূরণ করেছি। আমাকে এখানে কোথায় সই করতে হবে?",
+      "en": "I have filled in everything. Where do I have to sign here?"
+     }
+    },
+    {
+     "id": "de-a2-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich hätte gern zehn Briefmarken.",
+     "pron_bn": "ইশ হেটে গেয়ার্ন ৎসেন ব্রীফমার্কেন",
+     "bn": "আমি দশটা ডাকটিকিট চাই।",
+     "en": "I would like ten stamps.",
+     "example": {
+      "target": "Guten Tag, ich hätte gern zehn Briefmarken, bitte.",
+      "bn": "শুভ দিন, আমি দশটা ডাকটিকিট চাই, প্লিজ।",
+      "en": "Good day, I would like ten stamps, please."
+     }
+    },
+    {
+     "id": "de-a2-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was kostet ein Paket nach Bangladesch?",
+     "pron_bn": "ভাস কস্টেট আইন পাকেট নাখ বাংলাডেশ",
+     "bn": "বাংলাদেশে একটা পার্সেল পাঠাতে কত খরচ?",
+     "en": "How much is a parcel to Bangladesh?",
+     "example": {
+      "target": "Entschuldigung, was kostet ein Paket nach Bangladesch?",
+      "bn": "মাফ করবেন, বাংলাদেশে একটা পার্সেল পাঠাতে কত খরচ?",
+      "en": "Excuse me, how much is a parcel to Bangladesh?"
+     }
+    },
+    {
+     "id": "de-a2-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe eine Frage zu meiner Rechnung.",
+     "pron_bn": "ইশ হাবে আইনে ফ্রাগে ৎসু মাইনার রেশনুং",
+     "bn": "আমার বিল নিয়ে আমার একটা প্রশ্ন আছে।",
+     "en": "I have a question about my bill.",
+     "example": {
+      "target": "Hallo, hier ist Karim Rahman. Ich habe eine Frage zu meiner Rechnung.",
+      "bn": "হ্যালো, আমি করিম রহমান বলছি। আমার বিল নিয়ে আমার একটা প্রশ্ন আছে।",
+      "en": "Hello, this is Karim Rahman. I have a question about my bill."
+     }
+    },
+    {
+     "id": "de-a2-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wäre ein Termin am Montag möglich?",
+     "pron_bn": "ভেরে আইন টেয়ারমিন আম মোনটাক মোগলিশ",
+     "bn": "সোমবারে কি একটা অ্যাপয়েন্টমেন্ট পাওয়া সম্ভব হবে?",
+     "en": "Would an appointment on Monday be possible?",
+     "example": {
+      "target": "Ich arbeite bis Freitag. Wäre ein Termin am Montag möglich?",
+      "bn": "আমি শুক্রবার পর্যন্ত কাজ করি। সোমবারে কি একটা অ্যাপয়েন্টমেন্ট সম্ভব হবে?",
+      "en": "I work until Friday. Would an appointment on Monday be possible?"
+     }
+    },
+    {
+     "id": "de-a2-u10-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte meinen Vertrag kündigen.",
+     "pron_bn": "ইশ মোশটে মাইনেন ফেয়ারট্রাক কুন্ডিগেন",
+     "bn": "আমি আমার চুক্তিটা বাতিল করতে চাই।",
+     "en": "I would like to cancel my contract.",
+     "example": {
+      "target": "Das Internet ist zu teuer. Ich möchte meinen Vertrag kündigen.",
+      "bn": "ইন্টারনেটটা খুব দামি। আমি আমার চুক্তিটা বাতিল করতে চাই।",
+      "en": "The internet is too expensive. I would like to cancel my contract."
+     }
+    },
+    {
+     "id": "de-a2-u10-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Können Sie das bitte wiederholen?",
+     "pron_bn": "কোনেন জি ডাস বিটে ভীডারহোলেন",
+     "bn": "আপনি কি কথাটা দয়া করে আবার বলবেন?",
+     "en": "Can you repeat that, please?",
+     "example": {
+      "target": "Entschuldigung, das war zu schnell. Können Sie das bitte wiederholen?",
+      "bn": "মাফ করবেন, এটা খুব দ্রুত হয়ে গেল। আপনি কি কথাটা দয়া করে আবার বলবেন?",
+      "en": "Sorry, that was too fast. Can you repeat that, please?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: ভদ্র অনুরোধ ও প্রশ্ন",
+    "en": "Full sentences: polite requests and questions"
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich würde gern ein Konto eröffnen.",
+     "pron_bn": "ইশ ভুর্ডে গেয়ার্ন আইন কনটো এয়ারওফনেন",
+     "bn": "আমি একটা অ্যাকাউন্ট খুলতে চাই।",
+     "en": "I would like to open an account.",
+     "example": {
+      "target": "Ich würde gern ein Konto eröffnen. Was brauche ich dafür?",
+      "bn": "আমি একটা অ্যাকাউন্ট খুলতে চাই। এর জন্য আমার কী লাগবে?",
+      "en": "I would like to open an account. What do I need for it?"
+     }
+    },
+    {
+     "id": "de-a2-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Könnten Sie mir sagen, wo der Geldautomat ist?",
+     "pron_bn": "কোনটেন জি মীয়ার জাগেন ভো ডের গেল্টআউটোমাট ইস্ট",
+     "bn": "আপনি কি আমাকে বলতে পারবেন এটিএমটা কোথায়?",
+     "en": "Could you tell me where the cash machine is?",
+     "example": {
+      "target": "Entschuldigung, könnten Sie mir sagen, wo der Geldautomat ist?",
+      "bn": "মাফ করবেন, আপনি কি আমাকে বলতে পারবেন এটিএমটা কোথায়?",
+      "en": "Excuse me, could you tell me where the cash machine is?"
+     }
+    },
+    {
+     "id": "de-a2-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich möchte 200 Euro nach Bangladesch überweisen.",
+     "pron_bn": "ইশ মোশটে ৎসভাইহুন্ডার্ট অয়রো নাখ বাংলাডেশ উবারভাইজেন",
+     "bn": "আমি বাংলাদেশে ২০০ ইউরো পাঠাতে চাই।",
+     "en": "I would like to transfer 200 euros to Bangladesh.",
+     "example": {
+      "target": "Jeden Monat überweise ich 200 Euro an meine Familie in Bangladesch.",
+      "bn": "প্রতি মাসে আমি বাংলাদেশে আমার পরিবারের কাছে ২০০ ইউরো পাঠাই।",
+      "en": "Every month I transfer 200 euros to my family in Bangladesh."
+     }
+    },
+    {
+     "id": "de-a2-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Paket ist leider noch nicht angekommen.",
+     "pron_bn": "ডাস পাকেট ইস্ট লাইডার নখ নিশট আনগেকমেন",
+     "bn": "দুঃখের বিষয়, পার্সেলটা এখনো পৌঁছায়নি।",
+     "en": "Unfortunately the parcel has not arrived yet.",
+     "example": {
+      "target": "Ich habe das Paket am Montag geschickt, aber es ist leider noch nicht angekommen.",
+      "bn": "আমি সোমবারে পার্সেলটা পাঠিয়েছি, কিন্তু দুঃখের বিষয়, এটা এখনো পৌঁছায়নি।",
+      "en": "I sent the parcel on Monday, but unfortunately it has not arrived yet."
+     }
+    },
+    {
+     "id": "de-a2-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich weiß nicht, ob das Paket schon da ist.",
+     "pron_bn": "ইশ ভাইস নিশট অপ ডাস পাকেট শোন ডা ইস্ট",
+     "bn": "আমি জানি না পার্সেলটা এর মধ্যে এসেছে কি না।",
+     "en": "I don't know whether the parcel is already there.",
+     "example": {
+      "target": "Ich weiß nicht, ob das Paket schon da ist. Ich rufe die Post an.",
+      "bn": "আমি জানি না পার্সেলটা এসেছে কি না। আমি পোস্ট অফিসে ফোন করছি।",
+      "en": "I don't know whether the parcel is there. I am calling the post office."
+     }
+    },
+    {
+     "id": "de-a2-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich hätte gern einen Termin beim Bürgeramt.",
+     "pron_bn": "ইশ হেটে গেয়ার্ন আইনেন টেয়ারমিন বাইম বুর্গারআম্ট",
+     "bn": "আমি নাগরিক সেবা অফিসে একটা অ্যাপয়েন্টমেন্ট চাই।",
+     "en": "I would like an appointment at the citizens' office.",
+     "example": {
+      "target": "Ich wohne jetzt in Köln. Ich hätte gern einen Termin beim Bürgeramt.",
+      "bn": "আমি এখন কোলনে থাকি। আমি নাগরিক সেবা অফিসে একটা অ্যাপয়েন্টমেন্ট চাই।",
+      "en": "I live in Cologne now. I would like an appointment at the citizens' office."
+     }
+    },
+    {
+     "id": "de-a2-u10-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Handyvertrag endet im Dezember.",
+     "pron_bn": "মাইন হেন্ডিফেয়ারট্রাক এন্ডেট ইম ডেৎসেম্বার",
+     "bn": "আমার মোবাইল চুক্তি ডিসেম্বরে শেষ হবে।",
+     "en": "My phone contract ends in December.",
+     "example": {
+      "target": "Mein Handyvertrag endet im Dezember, dann bekomme ich einen neuen Vertrag.",
+      "bn": "আমার মোবাইল চুক্তি ডিসেম্বরে শেষ হবে, তখন আমি নতুন একটা চুক্তি নেব।",
+      "en": "My phone contract ends in December, then I will get a new contract."
+     }
+    },
+    {
+     "id": "de-a2-u10-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Können Sie mir sagen, wie lange die Bank heute offen ist?",
+     "pron_bn": "কোনেন জি মীয়ার জাগেন ভী লাংগে ডি বাংক হয়টে অফেন ইস্ট",
+     "bn": "আপনি কি আমাকে বলতে পারবেন আজ ব্যাংক কতক্ষণ খোলা থাকবে?",
+     "en": "Can you tell me how long the bank is open today?",
+     "example": {
+      "target": "Entschuldigung, können Sie mir sagen, wie lange die Bank heute offen ist?",
+      "bn": "মাফ করবেন, আপনি কি আমাকে বলতে পারবেন আজ ব্যাংক কতক্ষণ খোলা থাকবে?",
+      "en": "Excuse me, can you tell me how long the bank is open today?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: ভদ্র Konjunktiv II (würde, könnte, hätte, wäre) ও পরোক্ষ প্রশ্ন (ob, W-শব্দ)",
+    "en": "Grammar: polite Konjunktiv II (würde, könnte, hätte, wäre) and indirect questions (ob, W-words)"
+   },
+   "explain": {
+    "bn": "১) ভদ্রভাবে অনুরোধ করতে জার্মানরা Konjunktiv II ব্যবহার করে। সবচেয়ে সহজ রূপ: würde + মূল ক্রিয়া (Infinitiv) একদম শেষে। Würden Sie mir bitte helfen? = আপনি কি দয়া করে আমাকে সাহায্য করবেন? Ich würde gern ein Konto eröffnen = আমি একটা অ্যাকাউন্ট খুলতে চাই।\n২) können → könnte। Können Sie …? ঠিক আছে, কিন্তু Könnten Sie …? আরও ভদ্র — ব্যাংক, অফিস, অচেনা মানুষের সাথে এটাই বলুন। নিজের প্রস্তাব দিতেও: Ich könnte am Dienstag kommen = আমি মঙ্গলবারে আসতে পারি।\n৩) haben → hätte, sein → wäre। Ich hätte gern … = আমি … চাই (möchte-র মতোই ভদ্র, দোকান ও পোস্ট অফিসে খুব চলে)। Wäre ein Termin am Freitag möglich? = শুক্রবারে কি অ্যাপয়েন্টমেন্ট সম্ভব হবে? Das wäre gut = সেটা ভালো হবে।\n৪) পরোক্ষ প্রশ্ন: সরাসরি না জিজ্ঞেস করে Können Sie mir sagen, … / Wissen Sie, … / Ich weiß nicht, … দিয়ে শুরু করলে আরও ভদ্র শোনায়। কমার পরে প্রশ্নশব্দ (wo, wann, wie lange, was, welche), তারপর কর্তা, আর ক্রিয়া একদম শেষে: Wo ist die Post? → Können Sie mir sagen, wo die Post ist?\n৫) হ্যাঁ/না প্রশ্নে কোনো প্রশ্নশব্দ নেই — তখন ob (কি না) বসান, ক্রিয়া আবার একদম শেষে: Ist das Paket da? → Ich weiß nicht, ob das Paket da ist। ভুল: … ob ist das Paket da।\n৬) পুরো বাক্যটা প্রশ্ন হলে (Können Sie mir sagen, …?) শেষে ? দিন; Ich weiß nicht, … দিয়ে শুরু হলে শেষে দাঁড়ি (.)।",
+    "en": "1) To ask politely, Germans use the Konjunktiv II. The easiest form is würde + the main verb (infinitive) at the very end. Würden Sie mir bitte helfen? = Would you help me, please? Ich würde gern ein Konto eröffnen = I would like to open an account.\n2) können → könnte. Können Sie …? is fine, but Könnten Sie …? is more polite — use it at the bank, at offices and with strangers. To offer something yourself: Ich könnte am Dienstag kommen = I could come on Tuesday.\n3) haben → hätte, sein → wäre. Ich hätte gern … = I would like … (as polite as möchte, very common in shops and at the post office). Wäre ein Termin am Freitag möglich? = Would an appointment on Friday be possible? Das wäre gut = That would be good.\n4) Indirect questions: instead of asking directly, start with Können Sie mir sagen, … / Wissen Sie, … / Ich weiß nicht, … — it sounds more polite. After the comma comes the question word (wo, wann, wie lange, was, welche), then the subject, and the verb goes to the very end: Wo ist die Post? → Können Sie mir sagen, wo die Post ist?\n5) A yes/no question has no question word — then use ob (whether), and the verb again goes to the end: Ist das Paket da? → Ich weiß nicht, ob das Paket da ist. Wrong: … ob ist das Paket da.\n6) If the whole sentence is a question (Können Sie mir sagen, …?), end with ?; if it starts with Ich weiß nicht, …, end with a full stop."
+   },
+   "table": [
+    [
+     "Person",
+     "werden → würde",
+     "können → könnte",
+     "haben → hätte",
+     "sein → wäre"
+    ],
+    [
+     "ich",
+     "würde",
+     "könnte",
+     "hätte",
+     "wäre"
+    ],
+    [
+     "du",
+     "würdest",
+     "könntest",
+     "hättest",
+     "wärst"
+    ],
+    [
+     "er / sie / es",
+     "würde",
+     "könnte",
+     "hätte",
+     "wäre"
+    ],
+    [
+     "wir",
+     "würden",
+     "könnten",
+     "hätten",
+     "wären"
+    ],
+    [
+     "ihr",
+     "würdet",
+     "könntet",
+     "hättet",
+     "wärt"
+    ],
+    [
+     "sie / Sie",
+     "würden",
+     "könnten",
+     "hätten",
+     "wären"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich würde · du würdest · Sie würden",
+     "pron_bn": "ইশ ভুর্ডে · ডু ভুর্ডেস্ট · জি ভুর্ডেন",
+     "bn": "würde-র রূপ: আমি …তাম · তুমি …তে · আপনি …তেন (ভদ্র অনুরোধ)",
+     "en": "forms of würde: I would · you would · you (formal) would",
+     "example": {
+      "target": "Würden Sie das bitte wiederholen?",
+      "bn": "আপনি কি দয়া করে কথাটা আবার বলবেন?",
+      "en": "Would you repeat that, please?"
+     }
+    },
+    {
+     "id": "de-a2-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich könnte · Sie könnten",
+     "pron_bn": "ইশ কোনটে · জি কোনটেন",
+     "bn": "können-এর ভদ্র রূপ: আমি পারতাম · আপনি কি পারতেন",
+     "en": "polite forms of können: I could · you could",
+     "example": {
+      "target": "Ich könnte am Dienstag um 10 Uhr kommen.",
+      "bn": "আমি মঙ্গলবার ১০টায় আসতে পারি।",
+      "en": "I could come on Tuesday at 10 o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich hätte gern … · wir hätten gern …",
+     "pron_bn": "ইশ হেটে গেয়ার্ন · ভীয়ার হেটেন গেয়ার্ন",
+     "bn": "আমি … চাই · আমরা … চাই (ভদ্রভাবে, möchte-র মতো)",
+     "en": "I would like … · we would like … (polite, like möchte)",
+     "example": {
+      "target": "Ich hätte gern eine Briefmarke für diesen Brief.",
+      "bn": "এই চিঠির জন্য আমি একটা ডাকটিকিট চাই।",
+      "en": "I would like a stamp for this letter."
+     }
+    },
+    {
+     "id": "de-a2-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "es wäre · das wäre",
+     "pron_bn": "এস ভেরে · ডাস ভেরে",
+     "bn": "হতো, হবে (sein-এর ভদ্র রূপ)",
+     "en": "it would be · that would be",
+     "example": {
+      "target": "Am Freitag? Ja, das wäre gut.",
+      "bn": "শুক্রবারে? হ্যাঁ, সেটা ভালো হবে।",
+      "en": "On Friday? Yes, that would be good."
+     }
+    },
+    {
+     "id": "de-a2-u10-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Können Sie mir sagen, wo …?",
+     "pron_bn": "কোনেন জি মীয়ার জাগেন ভো",
+     "bn": "আপনি কি আমাকে বলতে পারবেন, … কোথায়?",
+     "en": "Can you tell me where …?",
+     "example": {
+      "target": "Können Sie mir sagen, wo die Post ist?",
+      "bn": "আপনি কি আমাকে বলতে পারবেন পোস্ট অফিসটা কোথায়?",
+      "en": "Can you tell me where the post office is?"
+     }
+    },
+    {
+     "id": "de-a2-u10-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich weiß nicht, ob …",
+     "pron_bn": "ইশ ভাইস নিশট অপ",
+     "bn": "আমি জানি না, … কি না",
+     "en": "I don't know whether …",
+     "example": {
+      "target": "Ich weiß nicht, ob die Bank heute offen ist.",
+      "bn": "আমি জানি না আজ ব্যাংক খোলা কি না।",
+      "en": "I don't know whether the bank is open today."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ভদ্র অনুরোধ: শূন্যস্থান পূরণ করুন।",
+      "en": "Polite request: fill the gap."
+     },
+     "explain": {
+      "bn": "Könnten Sie … ? বা Würden Sie … ? — দুটোই ভদ্র।",
+      "en": "Könnten Sie …? or Würden Sie …? — both are polite."
+     },
+     "target": "___ Sie mir bitte helfen?",
+     "answer": [
+      "Könnten",
+      "Würden"
+     ]
+    },
+    {
+     "id": "de-a2-u10-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন পরোক্ষ প্রশ্নটা ঠিক?",
+      "en": "Which indirect question is correct?"
+     },
+     "explain": {
+      "bn": "wo-র পরে কর্তা (die Bank), ক্রিয়া (ist) একদম শেষে।",
+      "en": "After wo comes the subject (die Bank), the verb (ist) goes to the end."
+     },
+     "options": [
+      "Können Sie mir sagen, wo ist die Bank?",
+      "Können Sie mir sagen, wo die Bank ist?",
+      "Können Sie mir sagen, die Bank wo ist?"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u10-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "হ্যাঁ/না প্রশ্ন পরোক্ষভাবে: শূন্যস্থান পূরণ করুন।",
+      "en": "Indirect yes/no question: fill the gap."
+     },
+     "explain": {
+      "bn": "প্রশ্নশব্দ নেই → ob।",
+      "en": "No question word → ob."
+     },
+     "target": "Ich weiß nicht, ___ das Paket schon da ist.",
+     "answer": "ob"
+    },
+    {
+     "id": "de-a2-u10-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে ভদ্র বাক্য বানান।",
+      "en": "Put the words in order to make a polite sentence."
+     },
+     "explain": {
+      "bn": "hätte দ্বিতীয় স্থানে, তারপর gern।",
+      "en": "hätte in position 2, then gern."
+     },
+     "answer": [
+      "Ich",
+      "hätte",
+      "gern",
+      "zwei",
+      "Briefmarken."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: তানভীরের ব্যস্ত সপ্তাহ",
+    "en": "Reading: Tanvir's busy week"
+   },
+   "text": {
+    "target": "Hallo Mina, ich bin jetzt seit drei Wochen in Leipzig, und diese Woche hatte ich viele Termine. Am Montag war ich beim Bürgeramt. Mein Termin war um 9 Uhr, aber ich musste fast eine Stunde warten. Dann habe ich meine Meldebescheinigung bekommen. Am Dienstag bin ich zur Bank gegangen, denn ich brauche ein Konto für mein Gehalt. Die Frau am Schalter war sehr nett. Sie hat gefragt, ob ich einen Arbeitsvertrag habe. Zum Glück hatte ich alle Dokumente dabei. Das Konto kostet keine Gebühr, und die Bankkarte kommt in einer Woche mit der Post. Am Mittwoch wollte ich einen Handyvertrag machen, aber der Vertrag war zu teuer. Jetzt habe ich eine Prepaid-Karte. Weißt du, ob man Geld billig nach Bangladesch überweisen kann? Meine Mutter braucht Geld für den Arzt. Viele Grüße, Tanvir",
+    "bn": "হ্যালো মিনা, আমি এখন তিন সপ্তাহ ধরে লাইপজিগে আছি, আর এই সপ্তাহে আমার অনেক অ্যাপয়েন্টমেন্ট ছিল। সোমবার আমি নাগরিক সেবা অফিসে গিয়েছিলাম। আমার অ্যাপয়েন্টমেন্ট ছিল ৯টায়, কিন্তু আমাকে প্রায় এক ঘণ্টা অপেক্ষা করতে হয়েছে। তারপর আমি আমার ঠিকানা নিবন্ধনের সনদ পেয়েছি। মঙ্গলবার আমি ব্যাংকে গিয়েছিলাম, কারণ বেতনের জন্য আমার একটা অ্যাকাউন্ট লাগবে। কাউন্টারের মহিলা খুব ভালো ছিলেন। তিনি জিজ্ঞেস করলেন আমার চাকরির চুক্তিপত্র আছে কি না। ভাগ্য ভালো, সব কাগজপত্র আমার সাথে ছিল। অ্যাকাউন্টে কোনো ফি নেই, আর ব্যাংক কার্ডটা এক সপ্তাহের মধ্যে ডাকে আসবে। বুধবার আমি একটা মোবাইল চুক্তি নিতে চেয়েছিলাম, কিন্তু চুক্তিটা খুব দামি ছিল। এখন আমার একটা প্রিপেইড কার্ড আছে। তুমি কি জানো, কম খরচে বাংলাদেশে টাকা পাঠানো যায় কি না? ডাক্তারের জন্য আমার মায়ের টাকা লাগবে। শুভেচ্ছা, তানভীর",
+    "en": "Hello Mina, I have been in Leipzig for three weeks now, and this week I had lots of appointments. On Monday I was at the citizens' office. My appointment was at 9 o'clock, but I had to wait almost an hour. Then I got my registration certificate. On Tuesday I went to the bank, because I need an account for my salary. The woman at the counter was very nice. She asked whether I have an employment contract. Luckily I had all my documents with me. The account has no fee, and the bank card will come by post in a week. On Wednesday I wanted to get a phone contract, but the contract was too expensive. Now I have a prepaid card. Do you know whether you can transfer money cheaply to Bangladesh? My mother needs money for the doctor. Best wishes, Tanvir"
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "warten",
+     "pron_bn": "ভার্টেন",
+     "bn": "অপেক্ষা করা",
+     "en": "to wait",
+     "conj": {
+      "ich": "warte",
+      "du": "wartest",
+      "er": "wartet",
+      "wir": "warten",
+      "ihr": "wartet",
+      "sie_pl": "warten"
+     },
+     "example": {
+      "target": "Ich warte am Schalter.",
+      "bn": "আমি কাউন্টারে অপেক্ষা করছি।",
+      "en": "I am waiting at the counter."
+     }
+    },
+    {
+     "id": "de-a2-u10-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "bekommen",
+     "pron_bn": "বেকমেন",
+     "bn": "পাওয়া",
+     "en": "to get, to receive",
+     "conj": {
+      "ich": "bekomme",
+      "du": "bekommst",
+      "er": "bekommt",
+      "wir": "bekommen",
+      "ihr": "bekommt",
+      "sie_pl": "bekommen"
+     },
+     "example": {
+      "target": "Ich bekomme die Bankkarte mit der Post.",
+      "bn": "আমি ব্যাংক কার্ডটা ডাকে পাব।",
+      "en": "I will get the bank card by post."
+     }
+    },
+    {
+     "id": "de-a2-u10-r03",
+     "type": "word",
+     "pos": "adv",
+     "target": "fast",
+     "pron_bn": "ফাস্ট",
+     "bn": "প্রায়",
+     "en": "almost",
+     "example": {
+      "target": "Es ist fast 9 Uhr.",
+      "bn": "প্রায় ৯টা বাজে।",
+      "en": "It is almost 9 o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u10-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "dabei",
+     "pron_bn": "ডাবাই",
+     "bn": "সাথে (আছে)",
+     "en": "with me, on me",
+     "example": {
+      "target": "Ich habe meinen Ausweis dabei.",
+      "bn": "আমার পরিচয়পত্র আমার সাথে আছে।",
+      "en": "I have my ID card with me."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীরকে নাগরিক সেবা অফিসে অপেক্ষা করতে হয়নি।",
+      "en": "Tanvir did not have to wait at the citizens' office."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: ich musste fast eine Stunde warten — প্রায় এক ঘণ্টা অপেক্ষা করতে হয়েছে।",
+      "en": "The text says: ich musste fast eine Stunde warten — he had to wait almost an hour."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ব্যাংক কার্ডটা কীভাবে আসবে?",
+      "en": "How will the bank card come?"
+     },
+     "explain": {
+      "bn": "die Bankkarte kommt in einer Woche mit der Post = ডাকে আসবে।",
+      "en": "die Bankkarte kommt … mit der Post = by post."
+     },
+     "options": [
+      "mit der Post",
+      "am Schalter",
+      "per E-Mail"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u10-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর এখন একটা মোবাইল চুক্তি নিয়েছেন।",
+      "en": "Tanvir now has a phone contract."
+     },
+     "explain": {
+      "bn": "চুক্তিটা খুব দামি ছিল, তাই এখন তাঁর Prepaid-Karte আছে।",
+      "en": "The contract was too expensive, so he now has a prepaid card."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পোস্ট অফিসে পার্সেল পাঠানো",
+    "en": "Listening: sending a parcel at the post office"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag. Ich möchte dieses Paket nach Bangladesch schicken.",
+     "bn": "শুভ দিন। আমি এই পার্সেলটা বাংলাদেশে পাঠাতে চাই।",
+     "en": "Good day. I would like to send this parcel to Bangladesh."
+    },
+    {
+     "spk": "B",
+     "text": "Gern. Das Paket wiegt vier Kilo. Das kostet 48 Euro.",
+     "bn": "অবশ্যই। পার্সেলটার ওজন চার কেজি। এর খরচ ৪৮ ইউরো।",
+     "en": "Certainly. The parcel weighs four kilos. That costs 48 euros."
+    },
+    {
+     "spk": "A",
+     "text": "Oh, das ist teuer. Und wie lange dauert das?",
+     "bn": "ওহ, এটা তো দামি। আর এতে কত সময় লাগবে?",
+     "en": "Oh, that is expensive. And how long does it take?"
+    },
+    {
+     "spk": "B",
+     "text": "Ungefähr zwei Wochen.",
+     "bn": "প্রায় দুই সপ্তাহ।",
+     "en": "About two weeks."
+    },
+    {
+     "spk": "A",
+     "text": "Könnten Sie mir sagen, ob ich das Paket online sehen kann?",
+     "bn": "আপনি কি আমাকে বলতে পারবেন পার্সেলটা অনলাইনে দেখা যাবে কি না?",
+     "en": "Could you tell me whether I can track the parcel online?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, Sie bekommen eine Sendungsnummer. Hier ist sie.",
+     "bn": "হ্যাঁ, আপনি একটা ট্র্যাকিং নম্বর পাবেন। এই যে।",
+     "en": "Yes, you get a tracking number. Here it is."
+    },
+    {
+     "spk": "A",
+     "text": "Danke. Und ich hätte gern noch fünf Briefmarken für Deutschland.",
+     "bn": "ধন্যবাদ। আর আমি জার্মানির জন্য আরও পাঁচটা ডাকটিকিট চাই।",
+     "en": "Thanks. And I would also like five stamps for Germany."
+    },
+    {
+     "spk": "B",
+     "text": "Das macht zusammen 52 Euro und 75 Cent. Mit Karte oder bar?",
+     "bn": "সব মিলিয়ে ৫২ ইউরো ৭৫ সেন্ট। কার্ডে না নগদে?",
+     "en": "That comes to 52 euros and 75 cents altogether. By card or in cash?"
+    },
+    {
+     "spk": "A",
+     "text": "Mit Karte, bitte.",
+     "bn": "কার্ডে, প্লিজ।",
+     "en": "By card, please."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u10-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mit Karte oder bar?",
+     "pron_bn": "মিট কার্টে ওডার বার",
+     "bn": "কার্ডে না নগদে?",
+     "en": "By card or in cash?",
+     "example": {
+      "target": "Das macht 12 Euro. Mit Karte oder bar?",
+      "bn": "মোট ১২ ইউরো। কার্ডে না নগদে?",
+      "en": "That is 12 euros. By card or in cash?"
+     }
+    },
+    {
+     "id": "de-a2-u10-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sendungsnummer",
+     "pron_bn": "ডি জেন্ডুংসনুমার",
+     "bn": "ট্র্যাকিং নম্বর (পার্সেলের নম্বর)",
+     "en": "tracking number",
+     "gender": "f",
+     "plural": "die Sendungsnummern",
+     "example": {
+      "target": "Hier ist Ihre Sendungsnummer.",
+      "bn": "এই যে আপনার ট্র্যাকিং নম্বর।",
+      "en": "Here is your tracking number."
+     }
+    },
+    {
+     "id": "de-a2-u10-h03",
+     "type": "word",
+     "pos": "adv",
+     "target": "ungefähr",
+     "pron_bn": "উনগেফেয়ার",
+     "bn": "প্রায়, আনুমানিক",
+     "en": "about, approximately",
+     "example": {
+      "target": "Das kostet ungefähr 50 Euro.",
+      "bn": "এর খরচ প্রায় ৫০ ইউরো।",
+      "en": "That costs about 50 euros."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পার্সেলটার খরচ কত?",
+      "en": "Listen: how much does the parcel cost?"
+     },
+     "explain": {
+      "bn": "Das kostet 48 Euro = ৪৮ ইউরো।",
+      "en": "Das kostet 48 Euro = 48 euros."
+     },
+     "tts": "Gern. Das Paket wiegt vier Kilo. Das kostet 48 Euro.",
+     "options": [
+      "18 Euro",
+      "48 Euro",
+      "84 Euro"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পার্সেলটা পৌঁছাতে কত সময় লাগবে?",
+      "en": "Listen: how long will the parcel take?"
+     },
+     "explain": {
+      "bn": "Ungefähr zwei Wochen = প্রায় দুই সপ্তাহ।",
+      "en": "Ungefähr zwei Wochen = about two weeks."
+     },
+     "tts": "Und wie lange dauert das? Ungefähr zwei Wochen.",
+     "options": [
+      "zwei Tage",
+      "zwei Wochen",
+      "zwei Monate"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তিনি আর কী কিনলেন?",
+      "en": "Listen: what else does she buy?"
+     },
+     "explain": {
+      "bn": "ich hätte gern noch fünf Briefmarken = আরও পাঁচটা ডাকটিকিট।",
+      "en": "ich hätte gern noch fünf Briefmarken = five more stamps."
+     },
+     "tts": "Danke. Und ich hätte gern noch fünf Briefmarken für Deutschland.",
+     "options": [
+      "fünf Briefmarken",
+      "fünf Pakete",
+      "eine Bankkarte"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ইন্টারনেট চুক্তি বাতিলের ই-মেইল",
+    "en": "Writing: an e-mail cancelling an internet contract"
+   },
+   "task": {
+    "bn": "আপনি অন্য শহরে চলে যাচ্ছেন। ইন্টারনেট কোম্পানিকে একটা আনুষ্ঠানিক ই-মেইল লিখুন: সঠিক সম্বোধন দিন, চুক্তি বাতিল করতে চান আর কেন তা বলুন, ভদ্রভাবে (könnten/würde) জিজ্ঞেস করুন চুক্তি কবে শেষ হবে বা রাউটার ফেরত দিতে হবে কি না, আর সঠিকভাবে শেষ করুন।",
+    "en": "You are moving to another city. Write a formal e-mail to your internet company: use the right greeting, say that you want to cancel the contract and why, ask politely (könnten/würde) when the contract ends or whether you must return the router, and close correctly."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "sehr geehrter"
+     ],
+     "bn": "আনুষ্ঠানিক সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a formal greeting"
+    },
+    {
+     "any": [
+      "kündigen",
+      "kündige",
+      "kündigung"
+     ],
+     "bn": "চুক্তি বাতিলের কথা বলেছেন",
+     "en": "You said you want to cancel"
+    },
+    {
+     "any": [
+      "könnten",
+      "würde",
+      "wäre",
+      "hätte"
+     ],
+     "bn": "ভদ্র Konjunktiv II ব্যবহার করেছেন",
+     "en": "You used a polite Konjunktiv II form"
+    },
+    {
+     "any": [
+      "ob ich",
+      "ob der",
+      "ob die",
+      "ob das",
+      "ob man",
+      "wann der",
+      "wann die",
+      "wann mein",
+      "wie lange"
+     ],
+     "bn": "পরোক্ষ প্রশ্ন (ob বা W-শব্দ) করেছেন",
+     "en": "You asked an indirect question (ob or a W-word)"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen",
+      "mit freundlichen grüssen"
+     ],
+     "bn": "আনুষ্ঠানিকভাবে শেষ করেছেন",
+     "en": "You closed formally"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, ich ziehe im Mai nach München. Deshalb möchte ich meinen Internetvertrag kündigen. Meine Kundennummer ist 458812. Könnten Sie mir bitte sagen, wann der Vertrag endet? Ich würde auch gern wissen, ob ich den Router zurückschicken muss. Vielen Dank für Ihre Hilfe. Mit freundlichen Grüßen, Nusrat Akter",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, আমি মে মাসে মিউনিখে চলে যাচ্ছি। তাই আমি আমার ইন্টারনেট চুক্তি বাতিল করতে চাই। আমার গ্রাহক নম্বর ৪৫৮৮১২। আপনি কি দয়া করে আমাকে বলবেন চুক্তিটা কবে শেষ হবে? আমি এটাও জানতে চাই রাউটারটা ফেরত পাঠাতে হবে কি না। আপনার সাহায্যের জন্য অনেক ধন্যবাদ। বিনীত শুভেচ্ছাসহ, নুসরাত আক্তার",
+    "en": "Dear Sir or Madam, I am moving to Munich in May. That is why I would like to cancel my internet contract. My customer number is 458812. Could you please tell me when the contract ends? I would also like to know whether I have to send the router back. Thank you very much for your help. Yours faithfully, Nusrat Akter"
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Könnten Sie mir bitte sagen, wann der Vertrag endet?",
+     "pron_bn": "কোনটেন জি মীয়ার বিটে জাগেন ভান ডের ফেয়ারট্রাক এন্ডেট",
+     "bn": "আপনি কি দয়া করে আমাকে বলবেন চুক্তিটা কবে শেষ হবে?",
+     "en": "Could you please tell me when the contract ends?",
+     "example": {
+      "target": "Sehr geehrte Damen und Herren, könnten Sie mir bitte sagen, wann der Vertrag endet?",
+      "bn": "সম্মানিত মহোদয়/মহোদয়া, আপনি কি দয়া করে আমাকে বলবেন চুক্তিটা কবে শেষ হবে?",
+      "en": "Dear Sir or Madam, could you please tell me when the contract ends?"
+     }
+    },
+    {
+     "id": "de-a2-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich würde gern wissen, ob ich den Router zurückschicken muss.",
+     "pron_bn": "ইশ ভুর্ডে গেয়ার্ন ভিসেন অপ ইশ ডেন রাউটার ৎসুরুকশিকেন মুস",
+     "bn": "আমি জানতে চাই রাউটারটা ফেরত পাঠাতে হবে কি না।",
+     "en": "I would like to know whether I have to send the router back.",
+     "example": {
+      "target": "Danke. Ich würde gern wissen, ob ich den Router zurückschicken muss.",
+      "bn": "ধন্যবাদ। আমি জানতে চাই রাউটারটা ফেরত পাঠাতে হবে কি না।",
+      "en": "Thank you. I would like to know whether I have to send the router back."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u10-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ব্যাংকে অ্যাকাউন্ট খোলা",
+    "en": "Speaking: opening an account at the bank"
+   },
+   "task": {
+    "bn": "মাইক চেপে ব্যাংকের কাউন্টারে কথা বলুন: সালাম দিন, অ্যাকাউন্ট খুলতে চান বলুন, ভদ্রভাবে জিজ্ঞেস করুন কী কী কাগজ লাগবে আর ফি আছে কি না, বাংলাদেশে টাকা পাঠানো যায় কি না জিজ্ঞেস করুন, আর ধন্যবাদ দিন।",
+    "en": "Hold the mic and talk at the bank counter: greet, say you want to open an account, ask politely which documents you need and whether there is a fee, ask whether you can send money to Bangladesh, and say thank you."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "konto eröffnen",
+      "ein konto"
+     ],
+     "bn": "অ্যাকাউন্ট খোলার কথা বলেছেন",
+     "en": "You said you want to open an account"
+    },
+    {
+     "any": [
+      "könnten",
+      "würde",
+      "hätte",
+      "wäre"
+     ],
+     "bn": "ভদ্র রূপ ব্যবহার করেছেন",
+     "en": "You used a polite form"
+    },
+    {
+     "any": [
+      "ob ich",
+      "ob man",
+      "ob das",
+      "ob es",
+      "welche dokumente",
+      "was brauche ich"
+     ],
+     "bn": "কাগজপত্র বা টাকা পাঠানো নিয়ে প্রশ্ন করেছেন",
+     "en": "You asked about documents or sending money"
+    },
+    {
+     "any": [
+      "danke",
+      "vielen dank"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag. Ich würde gern ein Konto eröffnen. Könnten Sie mir sagen, welche Dokumente ich brauche? Ich habe meinen Reisepass und meine Meldebescheinigung dabei. Kostet das Konto eine Gebühr? Und ich würde gern wissen, ob ich mit dem Konto Geld nach Bangladesch überweisen kann. Vielen Dank!",
+    "bn": "শুভ দিন। আমি একটা অ্যাকাউন্ট খুলতে চাই। আপনি কি আমাকে বলতে পারবেন আমার কী কী কাগজপত্র লাগবে? আমার সাথে পাসপোর্ট আর ঠিকানা নিবন্ধনের সনদ আছে। অ্যাকাউন্টে কি কোনো ফি লাগে? আর আমি জানতে চাই এই অ্যাকাউন্ট দিয়ে বাংলাদেশে টাকা পাঠাতে পারব কি না। অনেক ধন্যবাদ!",
+    "en": "Good day. I would like to open an account. Could you tell me which documents I need? I have my passport and my registration certificate with me. Does the account have a fee? And I would like to know whether I can transfer money to Bangladesh with this account. Thank you very much!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u10-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Könnten Sie mir sagen, welche Dokumente ich brauche?",
+     "pron_bn": "কোনটেন জি মীয়ার জাগেন ভেলশে ডকুমেন্টে ইশ ব্রাউখে",
+     "bn": "আপনি কি আমাকে বলতে পারবেন আমার কী কী কাগজপত্র লাগবে?",
+     "en": "Could you tell me which documents I need?",
+     "example": {
+      "target": "Ich möchte ein Konto eröffnen. Könnten Sie mir sagen, welche Dokumente ich brauche?",
+      "bn": "আমি একটা অ্যাকাউন্ট খুলতে চাই। আপনি কি আমাকে বলতে পারবেন আমার কী কী কাগজপত্র লাগবে?",
+      "en": "I would like to open an account. Could you tell me which documents I need?"
+     }
+    },
+    {
+     "id": "de-a2-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kostet das Konto eine Gebühr?",
+     "pron_bn": "কস্টেট ডাস কনটো আইনে গেবুয়ার",
+     "bn": "এই অ্যাকাউন্টে কি কোনো ফি লাগে?",
+     "en": "Does the account have a fee?",
+     "example": {
+      "target": "Kostet das Konto eine Gebühr? — Nein, es kostet nichts.",
+      "bn": "এই অ্যাকাউন্টে কি কোনো ফি লাগে? — না, কোনো খরচ নেই।",
+      "en": "Does the account have a fee? — No, it costs nothing."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Geldautomat' মানে কী?",
+     "en": "What does 'der Geldautomat' mean?"
+    },
+    "explain": {
+     "bn": "Geldautomat = এটিএম, টাকা তোলার মেশিন।",
+     "en": "Geldautomat = cash machine (ATM)."
+    },
+    "options": [
+     "এটিএম / cash machine",
+     "ডাকটিকিট / stamp",
+     "কাউন্টার / counter"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বাংলাদেশে পার্সেল পাঠাতে কোথায় যাবেন?",
+     "en": "Where do you go to send a parcel to Bangladesh?"
+    },
+    "explain": {
+     "bn": "পার্সেল পাঠানো হয় পোস্ট অফিসে: zur Post।",
+     "en": "Parcels are sent at the post office: zur Post."
+    },
+    "options": [
+     "zur Post",
+     "zum Bürgeramt",
+     "zum Geldautomaten"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "সঠিক শব্দ বাছুন: Ich möchte meinen Handyvertrag ___.",
+     "en": "Choose the right word: Ich möchte meinen Handyvertrag ___."
+    },
+    "explain": {
+     "bn": "চুক্তি বাতিল = kündigen।",
+     "en": "To cancel a contract = kündigen."
+    },
+    "options": [
+     "kündigen",
+     "abheben",
+     "überweisen"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u10-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ভদ্রভাবে চান (haben-এর Konjunktiv II): শূন্যস্থান পূরণ করুন।",
+     "en": "Ask politely (Konjunktiv II of haben): fill the gap."
+    },
+    "explain": {
+     "bn": "Ich hätte gern … = আমি … চাই।",
+     "en": "Ich hätte gern … = I would like …"
+    },
+    "target": "Ich ___ gern drei Briefmarken.",
+    "answer": [
+     "hätte"
+    ]
+   },
+   {
+    "id": "de-a2-u10-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "পরোক্ষ প্রশ্নে ক্রিয়া একদম শেষে: … wann die Post öffnet?",
+     "en": "In an indirect question the verb goes to the end: … wann die Post öffnet?"
+    },
+    "options": [
+     "Wissen Sie, wann die Post öffnet?",
+     "Wissen Sie, wann öffnet die Post?",
+     "Wissen Sie, die Post wann öffnet?"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u10-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (হ্যাঁ/না প্রশ্ন)।",
+     "en": "Fill the gap (yes/no question)."
+    },
+    "explain": {
+     "bn": "প্রশ্নশব্দ নেই → ob।",
+     "en": "No question word → ob."
+    },
+    "target": "Können Sie mir sagen, ___ das Paket schon angekommen ist?",
+    "answer": "ob"
+   },
+   {
+    "id": "de-a2-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "অফিসে কোনটা সবচেয়ে ভদ্র?",
+     "en": "Which is the most polite at an office?"
+    },
+    "explain": {
+     "bn": "Könnten Sie … bitte …? = সবচেয়ে ভদ্র অনুরোধ।",
+     "en": "Könnten Sie … bitte …? = the most polite request."
+    },
+    "options": [
+     "Helfen Sie mir!",
+     "Könnten Sie mir bitte helfen?",
+     "Sie helfen mir jetzt."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u10-q08",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Bürgeramt: Termine nur online. Bitte bringen Sie Ihren Reisepass mit.' — অ্যাপয়েন্টমেন্ট ফোনে নেওয়া যায়।",
+     "en": "Read: 'Bürgeramt: Termine nur online. Bitte bringen Sie Ihren Reisepass mit.' — You can book an appointment by phone."
+    },
+    "explain": {
+     "bn": "Termine nur online = অ্যাপয়েন্টমেন্ট শুধু অনলাইনে।",
+     "en": "Termine nur online = appointments only online."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u10-q09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Eine Überweisung ins Ausland kostet 5 Euro Gebühr und dauert drei bis fünf Tage.' — ফি কত?",
+     "en": "Read: 'Eine Überweisung ins Ausland kostet 5 Euro Gebühr und dauert drei bis fünf Tage.' — How much is the fee?"
+    },
+    "explain": {
+     "bn": "kostet 5 Euro Gebühr = ৫ ইউরো ফি।",
+     "en": "kostet 5 Euro Gebühr = a fee of 5 euros."
+    },
+    "options": [
+     "3 Euro",
+     "5 Euro",
+     "15 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটি কী চান?",
+     "en": "Listen: what does the man want?"
+    },
+    "explain": {
+     "bn": "ich würde gern ein Konto eröffnen = অ্যাকাউন্ট খুলতে চান।",
+     "en": "ich würde gern ein Konto eröffnen = he wants to open an account."
+    },
+    "tts": "Guten Tag, ich würde gern ein Konto eröffnen. Was brauche ich dafür?",
+    "options": [
+     "ein Konto eröffnen",
+     "ein Paket schicken",
+     "einen Vertrag kündigen"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u10-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ব্যাংক কার্ড কবে আসবে?",
+     "en": "Listen: when will the bank card come?"
+    },
+    "explain": {
+     "bn": "in ungefähr einer Woche = প্রায় এক সপ্তাহে।",
+     "en": "in ungefähr einer Woche = in about a week."
+    },
+    "tts": "Ihre Bankkarte kommt in ungefähr einer Woche mit der Post.",
+    "options": [
+     "morgen",
+     "in einer Woche",
+     "in einem Monat"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u10-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন (würde দিয়ে): 'আমি একটা অ্যাকাউন্ট খুলতে চাই।'",
+     "en": "Write in German (with würde): 'I would like to open an account.'"
+    },
+    "explain": {
+     "bn": "würde দ্বিতীয় স্থানে, eröffnen একদম শেষে।",
+     "en": "würde in position 2, eröffnen at the end."
+    },
+    "answer": [
+     "Ich würde gern ein Konto eröffnen.",
+     "Ich würde gerne ein Konto eröffnen.",
+     "Ich würde gern ein Konto eröffnen",
+     "Ich würde gerne ein Konto eröffnen"
+    ]
+   },
+   {
+    "id": "de-a2-u10-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে পরোক্ষ প্রশ্ন বানান।",
+     "en": "Put the words in order to make an indirect question."
+    },
+    "explain": {
+     "bn": "wo-র পরে কর্তা (die Post), ক্রিয়া (ist) একদম শেষে।",
+     "en": "After wo comes the subject (die Post), then the verb (ist) at the end."
+    },
+    "answer": [
+     "Können",
+     "Sie",
+     "mir",
+     "sagen,",
+     "wo",
+     "die",
+     "Post",
+     "ist?"
+    ]
+   },
+   {
+    "id": "de-a2-u10-q14",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "চুক্তি বাতিলের ই-মেইলে কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is right in an e-mail cancelling a contract?"
+    },
+    "explain": {
+     "bn": "চুক্তি বাতিল = den Vertrag kündigen।",
+     "en": "To cancel a contract = den Vertrag kündigen."
+    },
+    "options": [
+     "Ich möchte meinen Vertrag kündigen.",
+     "Ich möchte meinen Vertrag abheben.",
+     "Ich möchte meinen Vertrag überweisen."
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

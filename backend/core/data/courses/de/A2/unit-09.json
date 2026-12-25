@@ -1,0 +1,1723 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 9,
+ "id": "de-a2-u09",
+ "version": 1,
+ "title": {
+  "bn": "স্বাস্থ্য ও স্বাস্থ্যবিমা",
+  "en": "Health and health insurance"
+ },
+ "can_do": {
+  "bn": "বিশেষজ্ঞ ডাক্তার আর উপসর্গ বিস্তারিত বলতে, ফার্মেসিতে ওষুধ নিয়ে জিজ্ঞেস করতে, স্বাস্থ্য কার্ড ও বিমার প্রশ্নের উত্তর দিতে, ১১২-তে জরুরি ফোন করতে, reflexive ক্রিয়া (sich fühlen, sich verletzen) ব্যবহার করতে আর sollen দিয়ে পরামর্শ দিতে ও চাইতে পারবেন।",
+  "en": "Describe symptoms and name specialist doctors, ask about medicine at the pharmacy, answer questions about your health card and insurance, make an emergency call to 112, use reflexive verbs (sich fühlen, sich verletzen), and give and ask for advice with sollen."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বিশেষজ্ঞ ডাক্তার ও উপসর্গ",
+    "en": "Words: specialist doctors and symptoms"
+   },
+   "intro": {
+    "bn": "A1-এ আপনি শরীরের অংশ আর সহজ ব্যথার কথা শিখেছেন। এবার বিশেষজ্ঞ ডাক্তার আর উপসর্গ আরও বিস্তারিত বলতে শিখুন।",
+    "en": "In A1 you learnt body parts and simple pain. Now learn specialist doctors and how to describe symptoms in more detail."
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Facharzt",
+     "pron_bn": "ডের ফাখআর্ৎসট",
+     "bn": "বিশেষজ্ঞ ডাক্তার (পুরুষ)",
+     "en": "specialist doctor (male)",
+     "gender": "m",
+     "plural": "die Fachärzte",
+     "example": {
+      "target": "Für einen Termin beim Facharzt muss man oft lange warten.",
+      "bn": "বিশেষজ্ঞ ডাক্তারের অ্যাপয়েন্টমেন্টের জন্য প্রায়ই অনেকদিন অপেক্ষা করতে হয়।",
+      "en": "For an appointment with a specialist you often have to wait a long time."
+     }
+    },
+    {
+     "id": "de-a2-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fachärztin",
+     "pron_bn": "ডি ফাখএর্ৎসটিন",
+     "bn": "বিশেষজ্ঞ ডাক্তার (নারী)",
+     "en": "specialist doctor (female)",
+     "gender": "f",
+     "plural": "die Fachärztinnen",
+     "example": {
+      "target": "Meine Fachärztin arbeitet im Krankenhaus.",
+      "bn": "আমার বিশেষজ্ঞ ডাক্তার হাসপাতালে কাজ করেন।",
+      "en": "My specialist works at the hospital."
+     }
+    },
+    {
+     "id": "de-a2-u09-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zahnarzt",
+     "pron_bn": "ডের ৎসানআর্ৎসট",
+     "bn": "দাঁতের ডাক্তার",
+     "en": "dentist",
+     "gender": "m",
+     "plural": "die Zahnärzte",
+     "example": {
+      "target": "Mir tut ein Zahn weh. Ich muss zum Zahnarzt.",
+      "bn": "আমার একটা দাঁত ব্যথা করছে। আমাকে দাঁতের ডাক্তারের কাছে যেতে হবে।",
+      "en": "One of my teeth hurts. I have to go to the dentist."
+     }
+    },
+    {
+     "id": "de-a2-u09-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Augenarzt",
+     "pron_bn": "ডের আউগেনআর্ৎসট",
+     "bn": "চোখের ডাক্তার",
+     "en": "eye doctor",
+     "gender": "m",
+     "plural": "die Augenärzte",
+     "example": {
+      "target": "Am Montag habe ich einen Termin beim Augenarzt.",
+      "bn": "সোমবার আমার চোখের ডাক্তারের কাছে অ্যাপয়েন্টমেন্ট।",
+      "en": "On Monday I have an appointment with the eye doctor."
+     }
+    },
+    {
+     "id": "de-a2-u09-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Husten",
+     "pron_bn": "ডের হুস্টেন",
+     "bn": "কাশি",
+     "en": "cough",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Ich habe seit gestern Husten.",
+      "bn": "গতকাল থেকে আমার কাশি।",
+      "en": "I have had a cough since yesterday."
+     }
+    },
+    {
+     "id": "de-a2-u09-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schnupfen",
+     "pron_bn": "ডের শনুপফেন",
+     "bn": "সর্দি",
+     "en": "runny nose, cold",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Winter habe ich oft Schnupfen.",
+      "bn": "শীতকালে আমার প্রায়ই সর্দি হয়।",
+      "en": "In winter I often have a runny nose."
+     }
+    },
+    {
+     "id": "de-a2-u09-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erkältung",
+     "pron_bn": "ডি এরকেলটুং",
+     "bn": "ঠান্ডা লাগা (সর্দি-কাশি)",
+     "en": "cold (illness)",
+     "gender": "f",
+     "plural": "die Erkältungen",
+     "example": {
+      "target": "Mina hat eine starke Erkältung.",
+      "bn": "মিনার খুব ঠান্ডা লেগেছে।",
+      "en": "Mina has a bad cold."
+     }
+    },
+    {
+     "id": "de-a2-u09-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Grippe",
+     "pron_bn": "ডি গ্রিপে",
+     "bn": "ফ্লু, ইনফ্লুয়েঞ্জা",
+     "en": "flu",
+     "gender": "f",
+     "plural": "die Grippen",
+     "example": {
+      "target": "Mit Grippe muss man im Bett bleiben.",
+      "bn": "ফ্লু হলে বিছানায় থাকতে হয়।",
+      "en": "With the flu you have to stay in bed."
+     }
+    },
+    {
+     "id": "de-a2-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Allergie",
+     "pron_bn": "ডি আলেরগী",
+     "bn": "অ্যালার্জি",
+     "en": "allergy",
+     "gender": "f",
+     "plural": "die Allergien",
+     "example": {
+      "target": "Ich habe eine Allergie gegen Milch.",
+      "bn": "আমার দুধে অ্যালার্জি আছে।",
+      "en": "I have an allergy to milk."
+     }
+    },
+    {
+     "id": "de-a2-u09-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "schwindlig",
+     "pron_bn": "শভিন্ডলিশ",
+     "bn": "মাথা ঘোরা অবস্থা",
+     "en": "dizzy",
+     "example": {
+      "target": "Am Morgen ist mir oft schwindlig.",
+      "bn": "সকালে প্রায়ই আমার মাথা ঘোরে।",
+      "en": "In the morning I often feel dizzy."
+     }
+    },
+    {
+     "id": "de-a2-u09-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich fühlen",
+     "pron_bn": "জিশ ফুলেন",
+     "bn": "(শরীর-মন) লাগা, অনুভব করা",
+     "en": "to feel",
+     "conj": {
+      "ich": "fühle mich",
+      "du": "fühlst dich",
+      "er": "fühlt sich",
+      "wir": "fühlen uns",
+      "ihr": "fühlt euch",
+      "sie_pl": "fühlen sich"
+     },
+     "example": {
+      "target": "Heute fühle ich mich schon gut.",
+      "bn": "আজ আমার এরই মধ্যে ভালো লাগছে।",
+      "en": "Today I already feel good."
+     },
+     "forms": [
+      "gefühlt",
+      "fühlte"
+     ]
+    },
+    {
+     "id": "de-a2-u09-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich verletzen",
+     "pron_bn": "জিশ ফেরলেৎসেন",
+     "bn": "আঘাত পাওয়া, চোট লাগা",
+     "en": "to hurt oneself, to get injured",
+     "conj": {
+      "ich": "verletze mich",
+      "du": "verletzt dich",
+      "er": "verletzt sich",
+      "wir": "verletzen uns",
+      "ihr": "verletzt euch",
+      "sie_pl": "verletzen sich"
+     },
+     "example": {
+      "target": "Karim hat sich bei der Arbeit verletzt.",
+      "bn": "করিম কাজের সময় চোট পেয়েছে।",
+      "en": "Karim got injured at work."
+     },
+     "forms": [
+      "verletzt",
+      "verletzte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জরুরি অবস্থা, ফার্মেসি ও বিমা",
+    "en": "Words: emergencies, pharmacy and insurance"
+   },
+   "intro": {
+    "bn": "১১২, অ্যাম্বুলেন্স, জরুরি বিভাগ, মলম আর কাশির সিরাপ — আর স্বাস্থ্যবিমার দরকারি শব্দ।",
+    "en": "112, ambulance, emergency department, ointment and cough syrup — and useful words for health insurance."
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Notruf",
+     "pron_bn": "ডের নোটরুফ",
+     "bn": "জরুরি কল, জরুরি নম্বর",
+     "en": "emergency call, emergency number",
+     "gender": "m",
+     "plural": "die Notrufe",
+     "example": {
+      "target": "Der Notruf in Deutschland ist 112.",
+      "bn": "জার্মানিতে জরুরি নম্বর ১১২।",
+      "en": "The emergency number in Germany is 112."
+     }
+    },
+    {
+     "id": "de-a2-u09-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Krankenwagen",
+     "pron_bn": "ডের ক্রাংকেনভাগেন",
+     "bn": "অ্যাম্বুলেন্স",
+     "en": "ambulance",
+     "gender": "m",
+     "plural": "die Krankenwagen",
+     "example": {
+      "target": "Der Krankenwagen kommt in zehn Minuten.",
+      "bn": "অ্যাম্বুলেন্স দশ মিনিটের মধ্যে আসবে।",
+      "en": "The ambulance is coming in ten minutes."
+     }
+    },
+    {
+     "id": "de-a2-u09-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Notaufnahme",
+     "pron_bn": "ডি নোটআউফনামে",
+     "bn": "জরুরি বিভাগ (হাসপাতালের)",
+     "en": "emergency department, A&E",
+     "gender": "f",
+     "plural": "die Notaufnahmen",
+     "example": {
+      "target": "In der Nacht ist die Notaufnahme im Krankenhaus offen.",
+      "bn": "রাতে হাসপাতালের জরুরি বিভাগ খোলা থাকে।",
+      "en": "At night the emergency department in the hospital is open."
+     }
+    },
+    {
+     "id": "de-a2-u09-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Unfall",
+     "pron_bn": "ডের উনফাল",
+     "bn": "দুর্ঘটনা",
+     "en": "accident",
+     "gender": "m",
+     "plural": "die Unfälle",
+     "example": {
+      "target": "Auf der Straße gab es einen Unfall.",
+      "bn": "রাস্তায় একটা দুর্ঘটনা ঘটেছে।",
+      "en": "There was an accident on the street."
+     }
+    },
+    {
+     "id": "de-a2-u09-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Versicherung",
+     "pron_bn": "ডি ফেরজিশেরুং",
+     "bn": "বিমা",
+     "en": "insurance",
+     "gender": "f",
+     "plural": "die Versicherungen",
+     "example": {
+      "target": "Die Versicherung bezahlt den Arzt.",
+      "bn": "বিমা ডাক্তারের খরচ দেয়।",
+      "en": "The insurance pays for the doctor."
+     }
+    },
+    {
+     "id": "de-a2-u09-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "versichert",
+     "pron_bn": "ফেরজিশার্ট",
+     "bn": "বিমা করা আছে এমন",
+     "en": "insured",
+     "example": {
+      "target": "Ich bin bei einer Krankenkasse versichert.",
+      "bn": "আমার একটা স্বাস্থ্যবিমা প্রতিষ্ঠানে বিমা করা আছে।",
+      "en": "I am insured with a health insurance fund."
+     }
+    },
+    {
+     "id": "de-a2-u09-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Salbe",
+     "pron_bn": "ডি জালবে",
+     "bn": "মলম",
+     "en": "ointment, cream",
+     "gender": "f",
+     "plural": "die Salben",
+     "example": {
+      "target": "Nehmen Sie die Salbe am Morgen und am Abend.",
+      "bn": "মলমটা সকালে আর সন্ধ্যায় লাগান।",
+      "en": "Use the ointment in the morning and in the evening."
+     }
+    },
+    {
+     "id": "de-a2-u09-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hustensaft",
+     "pron_bn": "ডের হুস্টেনজাফট",
+     "bn": "কাশির সিরাপ",
+     "en": "cough syrup",
+     "gender": "m",
+     "plural": "die Hustensäfte",
+     "example": {
+      "target": "Ich kaufe einen Hustensaft in der Apotheke.",
+      "bn": "আমি ফার্মেসি থেকে একটা কাশির সিরাপ কিনছি।",
+      "en": "I am buying cough syrup at the pharmacy."
+     }
+    },
+    {
+     "id": "de-a2-u09-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nebenwirkung",
+     "pron_bn": "ডি নেবেনভির্কুং",
+     "bn": "পার্শ্বপ্রতিক্রিয়া",
+     "en": "side effect",
+     "gender": "f",
+     "plural": "die Nebenwirkungen",
+     "example": {
+      "target": "Das Medikament hat keine Nebenwirkungen.",
+      "bn": "ওষুধটার কোনো পার্শ্বপ্রতিক্রিয়া নেই।",
+      "en": "The medicine has no side effects."
+     }
+    },
+    {
+     "id": "de-a2-u09-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "verschreiben",
+     "pron_bn": "ফেরশ্রাইবেন",
+     "bn": "(ওষুধ) লিখে দেওয়া",
+     "en": "to prescribe",
+     "conj": {
+      "ich": "verschreibe",
+      "du": "verschreibst",
+      "er": "verschreibt",
+      "wir": "verschreiben",
+      "ihr": "verschreibt",
+      "sie_pl": "verschreiben"
+     },
+     "example": {
+      "target": "Die Ärztin verschreibt mir eine Salbe.",
+      "bn": "ডাক্তার আমাকে একটা মলম লিখে দিচ্ছেন।",
+      "en": "The doctor is prescribing me an ointment."
+     },
+     "forms": [
+      "verschrieben"
+     ]
+    },
+    {
+     "id": "de-a2-u09-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich ausruhen",
+     "pron_bn": "জিশ আউসরুয়েন",
+     "bn": "বিশ্রাম নেওয়া",
+     "en": "to rest",
+     "conj": {
+      "ich": "ruhe mich aus",
+      "du": "ruhst dich aus",
+      "er": "ruht sich aus",
+      "wir": "ruhen uns aus",
+      "ihr": "ruht euch aus",
+      "sie_pl": "ruhen sich aus"
+     },
+     "example": {
+      "target": "Am Wochenende ruhe ich mich aus.",
+      "bn": "সপ্তাহান্তে আমি বিশ্রাম নিই।",
+      "en": "At the weekend I rest."
+     },
+     "forms": [
+      "ausgeruht"
+     ]
+    },
+    {
+     "id": "de-a2-u09-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich anmelden",
+     "pron_bn": "জিশ আনমেলডেন",
+     "bn": "নাম লেখানো, উপস্থিতি জানানো",
+     "en": "to register, to check in",
+     "conj": {
+      "ich": "melde mich an",
+      "du": "meldest dich an",
+      "er": "meldet sich an",
+      "wir": "melden uns an",
+      "ihr": "meldet euch an",
+      "sie_pl": "melden sich an"
+     },
+     "example": {
+      "target": "In der Praxis melde ich mich an der Rezeption an.",
+      "bn": "প্র্যাকটিসে গিয়ে আমি রিসেপশনে নাম লেখাই।",
+      "en": "At the practice I check in at the reception."
+     },
+     "forms": [
+      "angemeldet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: প্র্যাকটিস, ফার্মেসি ও জরুরি অবস্থা",
+    "en": "Useful phrases: practice, pharmacy and emergencies"
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich fühle mich nicht wohl.",
+     "pron_bn": "ইশ ফুলে মিশ নিশট ভোল",
+     "bn": "আমার শরীরটা ভালো লাগছে না।",
+     "en": "I don't feel well.",
+     "example": {
+      "target": "Ich fühle mich nicht wohl und bleibe heute zu Hause.",
+      "bn": "আমার শরীরটা ভালো লাগছে না, তাই আজ বাড়িতে থাকছি।",
+      "en": "I don't feel well and I'm staying at home today."
+     }
+    },
+    {
+     "id": "de-a2-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo tut es weh?",
+     "pron_bn": "ভো টুট এস ভে",
+     "bn": "কোথায় ব্যথা করছে?",
+     "en": "Where does it hurt?",
+     "example": {
+      "target": "Wo tut es weh? Am Bauch?",
+      "bn": "কোথায় ব্যথা করছে? পেটে?",
+      "en": "Where does it hurt? In your stomach?"
+     }
+    },
+    {
+     "id": "de-a2-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich brauche eine Überweisung zum Facharzt.",
+     "pron_bn": "ইশ ব্রাউখে আইনে উবারভাইজুং ৎসুম ফাখআর্ৎসট",
+     "bn": "আমার বিশেষজ্ঞ ডাক্তারের কাছে যাওয়ার রেফারেল লাগবে।",
+     "en": "I need a referral to a specialist.",
+     "example": {
+      "target": "Mein Rücken tut seit Wochen weh. Ich brauche eine Überweisung zum Facharzt.",
+      "bn": "কয়েক সপ্তাহ ধরে আমার পিঠে ব্যথা। আমার বিশেষজ্ঞ ডাক্তারের কাছে যাওয়ার রেফারেল লাগবে।",
+      "en": "My back has been hurting for weeks. I need a referral to a specialist."
+     },
+     "note": {
+      "bn": "Überweisung = হাউসআর্ৎসট-এর লেখা কাগজ, যা নিয়ে বিশেষজ্ঞের কাছে যান। (ব্যাংকে একই শব্দের মানে টাকা পাঠানো।)",
+      "en": "Überweisung = the family doctor's note that sends you to a specialist. (At the bank the same word means a money transfer.)"
+     }
+    },
+    {
+     "id": "de-a2-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bei welcher Krankenkasse sind Sie versichert?",
+     "pron_bn": "বাই ভেলশার ক্রাংকেনকাসে জিন্ট জী ফেরজিশার্ট",
+     "bn": "আপনার স্বাস্থ্যবিমা কোন প্রতিষ্ঠানে?",
+     "en": "Which health insurance are you with?",
+     "example": {
+      "target": "Guten Tag. Bei welcher Krankenkasse sind Sie versichert?",
+      "bn": "শুভ দিন। আপনার স্বাস্থ্যবিমা কোন প্রতিষ্ঠানে?",
+      "en": "Good day. Which health insurance are you with?"
+     }
+    },
+    {
+     "id": "de-a2-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie Ihre Karte dabei?",
+     "pron_bn": "হাবেন জী ঈরে কার্টে ডাবাই",
+     "bn": "আপনার কার্ডটা কি সাথে আছে?",
+     "en": "Do you have your card with you?",
+     "example": {
+      "target": "Haben Sie Ihre Karte dabei? – Ja, hier ist meine Gesundheitskarte.",
+      "bn": "আপনার কার্ডটা কি সাথে আছে? – হ্যাঁ, এই যে আমার স্বাস্থ্য কার্ড।",
+      "en": "Do you have your card with you? – Yes, here is my health insurance card."
+     }
+    },
+    {
+     "id": "de-a2-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Rufen Sie den Notruf 112 an!",
+     "pron_bn": "রুফেন জী ডেন নোটরুফ আইনস আইনস ৎস্ভাই আন",
+     "bn": "জরুরি নম্বর ১১২-তে ফোন করুন!",
+     "en": "Call the emergency number 112!",
+     "example": {
+      "target": "Mein Kollege hatte einen Unfall. Rufen Sie den Notruf 112 an!",
+      "bn": "আমার সহকর্মীর দুর্ঘটনা হয়েছে। জরুরি নম্বর ১১২-তে ফোন করুন!",
+      "en": "My colleague has had an accident. Call the emergency number 112!"
+     }
+    },
+    {
+     "id": "de-a2-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich brauche einen Krankenwagen!",
+     "pron_bn": "ইশ ব্রাউখে আইনেন ক্রাংকেনভাগেন",
+     "bn": "আমার একটা অ্যাম্বুলেন্স লাগবে!",
+     "en": "I need an ambulance!",
+     "example": {
+      "target": "Schnell, ich brauche einen Krankenwagen!",
+      "bn": "তাড়াতাড়ি, আমার একটা অ্যাম্বুলেন্স লাগবে!",
+      "en": "Quick, I need an ambulance!"
+     }
+    },
+    {
+     "id": "de-a2-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Brauche ich dafür ein Rezept?",
+     "pron_bn": "ব্রাউখে ইশ ডাফুয়ার আইন রেৎসেপ্ট",
+     "bn": "এর জন্য কি প্রেসক্রিপশন লাগবে?",
+     "en": "Do I need a prescription for it?",
+     "example": {
+      "target": "Ich möchte eine Salbe. Brauche ich dafür ein Rezept?",
+      "bn": "আমি একটা মলম চাই। এর জন্য কি প্রেসক্রিপশন লাগবে?",
+      "en": "I'd like an ointment. Do I need a prescription for it?"
+     }
+    },
+    {
+     "id": "de-a2-u09-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gibt es Nebenwirkungen?",
+     "pron_bn": "গিপ্ট এস নেবেনভির্কুঙেন",
+     "bn": "কোনো পার্শ্বপ্রতিক্রিয়া আছে কি?",
+     "en": "Are there any side effects?",
+     "example": {
+      "target": "Ich nehme das Medikament seit gestern. Gibt es Nebenwirkungen?",
+      "bn": "আমি গতকাল থেকে ওষুধটা খাচ্ছি। কোনো পার্শ্বপ্রতিক্রিয়া আছে কি?",
+      "en": "I have been taking the medicine since yesterday. Are there any side effects?"
+     }
+    },
+    {
+     "id": "de-a2-u09-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie oft soll ich das nehmen?",
+     "pron_bn": "ভি অফট জল ইশ ডাস নেমেন",
+     "bn": "এটা কতবার খেতে হবে?",
+     "en": "How often should I take it?",
+     "example": {
+      "target": "Danke für den Hustensaft. Wie oft soll ich das nehmen?",
+      "bn": "কাশির সিরাপের জন্য ধন্যবাদ। এটা কতবার খেতে হবে?",
+      "en": "Thanks for the cough syrup. How often should I take it?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: অসুখ ও পরামর্শ",
+    "en": "Full sentences: illness and advice"
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich fühle mich seit drei Tagen schwach.",
+     "pron_bn": "ইশ ফুলে মিশ জাইট ড্রাই টাগেন শভাখ",
+     "bn": "তিন দিন ধরে আমার শরীর দুর্বল লাগছে।",
+     "en": "I have been feeling weak for three days.",
+     "example": {
+      "target": "Ich fühle mich seit drei Tagen schwach und habe Husten.",
+      "bn": "তিন দিন ধরে আমার শরীর দুর্বল লাগছে আর কাশি হচ্ছে।",
+      "en": "I have been feeling weak for three days and I have a cough."
+     }
+    },
+    {
+     "id": "de-a2-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Rafi hat sich beim Fußball am Bein verletzt.",
+     "pron_bn": "রাফি হাট জিশ বাইম ফুসবাল আম বাইন ফেরলেৎসট",
+     "bn": "ফুটবল খেলতে গিয়ে রাফির পায়ে চোট লেগেছে।",
+     "en": "Rafi hurt his leg playing football.",
+     "example": {
+      "target": "Rafi hat sich gestern beim Fußball am Bein verletzt.",
+      "bn": "গতকাল ফুটবল খেলতে গিয়ে রাফির পায়ে চোট লেগেছে।",
+      "en": "Rafi hurt his leg playing football yesterday."
+     }
+    },
+    {
+     "id": "de-a2-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Arzt sagt, ich soll mich zwei Tage ausruhen.",
+     "pron_bn": "ডের আর্ৎসট জাগট ইশ জল মিশ ৎস্ভাই টাগে আউসরুয়েন",
+     "bn": "ডাক্তার বলেছেন আমাকে দুই দিন বিশ্রাম নিতে হবে।",
+     "en": "The doctor says I should rest for two days.",
+     "example": {
+      "target": "Der Arzt sagt, ich soll mich zwei Tage ausruhen und viel trinken.",
+      "bn": "ডাক্তার বলেছেন আমাকে দুই দিন বিশ্রাম নিতে আর বেশি করে পানি খেতে হবে।",
+      "en": "The doctor says I should rest for two days and drink a lot."
+     }
+    },
+    {
+     "id": "de-a2-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Sie sollten zum Augenarzt gehen.",
+     "pron_bn": "জী জল্টেন ৎসুম আউগেনআর্ৎসট গেয়েন",
+     "bn": "আপনার চোখের ডাক্তারের কাছে যাওয়া উচিত।",
+     "en": "You should go to the eye doctor.",
+     "example": {
+      "target": "Ihre Augen tun weh? Sie sollten zum Augenarzt gehen.",
+      "bn": "আপনার চোখ ব্যথা করছে? আপনার চোখের ডাক্তারের কাছে যাওয়া উচিত।",
+      "en": "Your eyes hurt? You should go to the eye doctor."
+     }
+    },
+    {
+     "id": "de-a2-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn Sie Fieber haben, sollten Sie im Bett bleiben.",
+     "pron_bn": "ভেন জী ফীবার হাবেন জল্টেন জী ইম বেট ব্লাইবেন",
+     "bn": "জ্বর থাকলে আপনার বিছানায় থাকা উচিত।",
+     "en": "If you have a fever, you should stay in bed.",
+     "example": {
+      "target": "Wenn Sie Fieber haben, sollten Sie im Bett bleiben und nicht arbeiten.",
+      "bn": "জ্বর থাকলে আপনার বিছানায় থাকা উচিত, কাজ করা উচিত নয়।",
+      "en": "If you have a fever, you should stay in bed and not work."
+     }
+    },
+    {
+     "id": "de-a2-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In Deutschland muss jeder eine Krankenversicherung haben.",
+     "pron_bn": "ইন ডয়চলান্ট মুস ইয়েডার আইনে ক্রাংকেনফেরজিশেরুং হাবেন",
+     "bn": "জার্মানিতে প্রত্যেকের স্বাস্থ্যবিমা থাকতে হয়।",
+     "en": "In Germany everyone must have health insurance.",
+     "example": {
+      "target": "In Deutschland muss jeder eine Krankenversicherung haben, auch Kinder.",
+      "bn": "জার্মানিতে প্রত্যেকের স্বাস্থ্যবিমা থাকতে হয়, বাচ্চাদেরও।",
+      "en": "In Germany everyone must have health insurance, children too."
+     }
+    },
+    {
+     "id": "de-a2-u09-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bei einem Unfall rufen Sie sofort 112 an.",
+     "pron_bn": "বাই আইনেম উনফাল রুফেন জী জোফর্ট আইনস আইনস ৎস্ভাই আন",
+     "bn": "দুর্ঘটনা ঘটলে সঙ্গে সঙ্গে ১১২-তে ফোন করুন।",
+     "en": "In an accident, call 112 at once.",
+     "example": {
+      "target": "Bei einem Unfall rufen Sie sofort 112 an und bleiben ruhig.",
+      "bn": "দুর্ঘটনা ঘটলে সঙ্গে সঙ্গে ১১২-তে ফোন করুন আর শান্ত থাকুন।",
+      "en": "In an accident, call 112 at once and stay calm."
+     }
+    },
+    {
+     "id": "de-a2-u09-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In der Praxis melden Sie sich zuerst an der Rezeption an.",
+     "pron_bn": "ইন ডের প্রাক্সিস মেলডেন জী জিশ ৎসুয়েরস্ট আন ডের রেৎসেপৎসিওন আন",
+     "bn": "প্র্যাকটিসে গিয়ে প্রথমে রিসেপশনে নাম লেখান।",
+     "en": "At the practice you first check in at the reception.",
+     "example": {
+      "target": "In der Praxis melden Sie sich zuerst an der Rezeption an und warten dann.",
+      "bn": "প্র্যাকটিসে গিয়ে প্রথমে রিসেপশনে নাম লেখান, তারপর অপেক্ষা করুন।",
+      "en": "At the practice you first check in at the reception and then wait."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: reflexive ক্রিয়া আর sollen দিয়ে পরামর্শ",
+    "en": "Grammar: reflexive verbs and advice with sollen"
+   },
+   "explain": {
+    "bn": "১) কিছু ক্রিয়ার সাথে একটা 'নিজেকে' শব্দ লাগে — এদের বলে reflexive ক্রিয়া: sich fühlen (লাগা, অনুভব করা), sich verletzen (চোট পাওয়া), sich ausruhen (বিশ্রাম নেওয়া), sich anmelden (নাম লেখানো)। অভিধানে এরা sich সহ লেখা থাকে।\n২) sich বদলায় কর্তা অনুযায়ী: ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch, sie/Sie → sich। সাধারণ বাক্যে sich বসে ক্রিয়ার ঠিক পরে: Ich fühle mich gut। প্রশ্নে কর্তার পরে: Wie fühlst du dich? আলাদা হয়ে যাওয়া ক্রিয়ায় উপসর্গ শেষে: Ich ruhe mich aus. Ich melde mich an।\n৩) Perfekt-এ reflexive ক্রিয়া haben নেয়: Ich habe mich verletzt. Er hat sich angemeldet। আদেশে: Ruh dich aus! (du) · Ruhen Sie sich aus! (Sie)।\n৪) sollen দিয়ে পরামর্শ: (ক) অন্য কেউ বলেছে: Der Arzt sagt, ich soll mich ausruhen। (খ) পরামর্শ চাওয়া: Soll ich zum Arzt gehen? Was soll ich tun? (গ) ভদ্রভাবে পরামর্শ দেওয়া — sollte রূপ: Du solltest viel trinken. Sie sollten zum Facharzt gehen। মনে রাখুন: sollte = 'উচিত' (পরামর্শ), muss = 'বাধ্য'।\n৫) জার্মানিতে চিকিৎসা: সবার স্বাস্থ্যবিমা থাকা বাধ্যতামূলক। ডাক্তারের কাছে সবসময় Gesundheitskarte নিয়ে যান। বিশেষজ্ঞের কাছে যেতে প্রায়ই হাউসআর্ৎসট-এর Überweisung লাগে। রাতে বা সাপ্তাহিক ছুটিতে প্র্যাকটিস বন্ধ থাকলে 116117-এ ফোন করুন। জীবন-মরণ জরুরি অবস্থায় (দুর্ঘটনা, বুকে ব্যথা, শ্বাসকষ্ট) সঙ্গে সঙ্গে 112।",
+    "en": "1) Some verbs need a word for 'oneself' — these are reflexive verbs: sich fühlen (to feel), sich verletzen (to hurt oneself), sich ausruhen (to rest), sich anmelden (to check in, register). Dictionaries list them with sich.\n2) sich changes with the subject: ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch, sie/Sie → sich. In a normal sentence sich comes right after the verb: Ich fühle mich gut. In a question it comes after the subject: Wie fühlst du dich? With separable verbs the prefix goes to the end: Ich ruhe mich aus. Ich melde mich an.\n3) In the Perfekt reflexive verbs take haben: Ich habe mich verletzt. Er hat sich angemeldet. Imperative: Ruh dich aus! (du) · Ruhen Sie sich aus! (Sie).\n4) Advice with sollen: (a) someone else said so: Der Arzt sagt, ich soll mich ausruhen. (b) asking for advice: Soll ich zum Arzt gehen? Was soll ich tun? (c) giving polite advice — the sollte form: Du solltest viel trinken. Sie sollten zum Facharzt gehen. Remember: sollte = 'should' (advice), muss = 'must'.\n5) Health care in Germany: health insurance is compulsory for everyone. Always take your Gesundheitskarte to the doctor. For a specialist you often need an Überweisung from your family doctor. At night or at the weekend, when practices are closed, call 116117. In a life-threatening emergency (accident, chest pain, breathing problems) call 112 at once."
+   },
+   "table": [
+    [
+     "Person",
+     "sich",
+     "Beispiel"
+    ],
+    [
+     "ich",
+     "mich",
+     "Ich fühle mich gut."
+    ],
+    [
+     "du",
+     "dich",
+     "Ruh dich aus!"
+    ],
+    [
+     "er / sie / es",
+     "sich",
+     "Er hat sich verletzt."
+    ],
+    [
+     "wir",
+     "uns",
+     "Wir melden uns an."
+    ],
+    [
+     "ihr",
+     "euch",
+     "Wie fühlt ihr euch?"
+    ],
+    [
+     "sie / Sie",
+     "sich",
+     "Sie sollten sich ausruhen."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich fühle mich · du fühlst dich · er fühlt sich",
+     "pron_bn": "ইশ ফুলে মিশ · ডু ফুলস্ট ডিশ · এয়ার ফুল্ট জিশ",
+     "bn": "নিজের উপর ফেরা সর্বনাম: mich (আমি), dich (তুমি), sich (সে)",
+     "en": "reflexive pronouns: mich (I), dich (you), sich (he/she)",
+     "example": {
+      "target": "Wie fühlst du dich heute?",
+      "bn": "আজ তোমার কেমন লাগছে?",
+      "en": "How do you feel today?"
+     }
+    },
+    {
+     "id": "de-a2-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir fühlen uns · ihr fühlt euch · sie fühlen sich",
+     "pron_bn": "ভীয়ার ফুলেন উন্স · ঈয়ার ফুল্ট অয়শ · জি ফুলেন জিশ",
+     "bn": "বহুবচনে: uns (আমরা), euch (তোমরা), sich (তারা / আপনি)",
+     "en": "plural: uns (we), euch (you all), sich (they / you formal)",
+     "example": {
+      "target": "Die Kinder fühlen sich nicht gut.",
+      "bn": "বাচ্চাদের শরীর ভালো লাগছে না।",
+      "en": "The children don't feel well."
+     }
+    },
+    {
+     "id": "de-a2-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe mich verletzt.",
+     "pron_bn": "ইশ হাবে মিশ ফেরলেৎসট",
+     "bn": "আমি চোট পেয়েছি। (Perfekt-এ haben + sich)",
+     "en": "I have hurt myself. (Perfekt with haben + sich)",
+     "example": {
+      "target": "Ich habe mich an der Hand verletzt.",
+      "bn": "আমার হাতে চোট লেগেছে।",
+      "en": "I have hurt my hand."
+     }
+    },
+    {
+     "id": "de-a2-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ruh dich aus! · Ruhen Sie sich aus!",
+     "pron_bn": "রু ডিশ আউস · রুয়েন জী জিশ আউস",
+     "bn": "বিশ্রাম নাও! · বিশ্রাম নিন!",
+     "en": "Rest! (du) · Rest! (Sie)",
+     "example": {
+      "target": "Du hast Fieber. Ruh dich aus!",
+      "bn": "তোমার জ্বর। বিশ্রাম নাও!",
+      "en": "You have a fever. Get some rest!"
+     }
+    },
+    {
+     "id": "de-a2-u09-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Soll ich …? · Was soll ich tun?",
+     "pron_bn": "জল ইশ · ভাস জল ইশ টুন",
+     "bn": "আমার কি … করা উচিত? · আমার কী করা উচিত?",
+     "en": "Should I …? · What should I do?",
+     "example": {
+      "target": "Ich habe seit Tagen Husten. Was soll ich tun?",
+      "bn": "কয়েক দিন ধরে আমার কাশি। আমার কী করা উচিত?",
+      "en": "I have had a cough for days. What should I do?"
+     }
+    },
+    {
+     "id": "de-a2-u09-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "du solltest · Sie sollten",
+     "pron_bn": "ডু জল্টেস্ট · জী জল্টেন",
+     "bn": "তোমার … উচিত · আপনার … উচিত (পরামর্শ)",
+     "en": "you should (advice, du · Sie)",
+     "example": {
+      "target": "Du solltest mehr Wasser trinken.",
+      "bn": "তোমার আরও বেশি পানি খাওয়া উচিত।",
+      "en": "You should drink more water."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক reflexive শব্দ লিখুন।",
+      "en": "Write the correct reflexive pronoun."
+     },
+     "explain": {
+      "bn": "du → dich।",
+      "en": "du → dich."
+     },
+     "target": "Wie fühlst du ___ heute?",
+     "answer": "dich"
+    },
+    {
+     "id": "de-a2-u09-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কী বসবে? 'Wir haben ___ an der Rezeption angemeldet.'",
+      "en": "What fits the gap? 'Wir haben ___ an der Rezeption angemeldet.'"
+     },
+     "explain": {
+      "bn": "wir → uns।",
+      "en": "wir → uns."
+     },
+     "options": [
+      "uns",
+      "sich",
+      "euch"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ভদ্রভাবে পরামর্শ দিন: 'Sie haben Fieber. Sie ___ im Bett bleiben.'",
+      "en": "Give polite advice: 'Sie haben Fieber. Sie ___ im Bett bleiben.'"
+     },
+     "explain": {
+      "bn": "পরামর্শে Sie sollten।",
+      "en": "Advice: Sie sollten."
+     },
+     "options": [
+      "sollten",
+      "sollst",
+      "solltest"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u09-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Ich habe + mich + … + verletzt (শেষে)।",
+      "en": "Ich habe + mich + … + verletzt (at the end)."
+     },
+     "answer": [
+      "Ich",
+      "habe",
+      "mich",
+      "am",
+      "Arm",
+      "verletzt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: জার্মানিতে অসুস্থ হলে কী করবেন",
+    "en": "Reading: what to do when you are ill in Germany"
+   },
+   "text": {
+    "target": "Wenn Sie in Deutschland krank sind, gehen Sie zuerst zu Ihrem Hausarzt. Melden Sie sich an der Rezeption an und zeigen Sie Ihre Gesundheitskarte. Die Karte bekommen Sie von Ihrer Krankenkasse, denn in Deutschland muss jeder versichert sein. Der Hausarzt untersucht Sie und verschreibt Ihnen vielleicht ein Medikament. Wenn Sie einen Facharzt brauchen, zum Beispiel einen Augenarzt, bekommen Sie oft eine Überweisung. Auf einen Termin beim Facharzt muss man manchmal lange warten. Am Abend und am Wochenende sind viele Praxen zu. Dann können Sie die Nummer 116117 anrufen. In einem Notfall, zum Beispiel bei einem schweren Unfall, rufen Sie sofort die 112 an. Der Krankenwagen kommt dann schnell. Und noch ein Tipp: Wenn Sie sich krank fühlen, sollten Sie sich ausruhen und viel trinken. Gute Besserung!",
+    "bn": "জার্মানিতে অসুস্থ হলে প্রথমে আপনার হাউসআর্ৎসট (পারিবারিক ডাক্তার)-এর কাছে যান। রিসেপশনে নাম লেখান আর আপনার স্বাস্থ্য কার্ড দেখান। কার্ডটা আপনি আপনার স্বাস্থ্যবিমা প্রতিষ্ঠান থেকে পান, কারণ জার্মানিতে প্রত্যেকের বিমা থাকতে হয়। ডাক্তার আপনাকে পরীক্ষা করবেন আর হয়তো একটা ওষুধ লিখে দেবেন। বিশেষজ্ঞ ডাক্তার লাগলে, যেমন চোখের ডাক্তার, প্রায়ই একটা রেফারেল পান। বিশেষজ্ঞের অ্যাপয়েন্টমেন্টের জন্য কখনো কখনো অনেকদিন অপেক্ষা করতে হয়। সন্ধ্যায় আর সপ্তাহান্তে অনেক প্র্যাকটিস বন্ধ থাকে। তখন ১১৬১১৭ নম্বরে ফোন করতে পারেন। জরুরি অবস্থায়, যেমন বড় দুর্ঘটনায়, সঙ্গে সঙ্গে ১১২-তে ফোন করুন। তখন অ্যাম্বুলেন্স তাড়াতাড়ি চলে আসে। আরেকটা পরামর্শ: অসুস্থ লাগলে বিশ্রাম নিন আর বেশি করে পানি খান। তাড়াতাড়ি সেরে উঠুন!",
+    "en": "If you are ill in Germany, first go to your family doctor. Check in at the reception and show your health insurance card. You get the card from your health insurance fund, because in Germany everyone must be insured. The doctor examines you and may prescribe a medicine. If you need a specialist, for example an eye doctor, you often get a referral. You sometimes have to wait a long time for an appointment with a specialist. In the evening and at the weekend many practices are closed. Then you can call the number 116117. In an emergency, for example after a serious accident, call 112 at once. The ambulance then comes quickly. And one more tip: if you feel ill, you should rest and drink a lot. Get well soon!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "untersuchen",
+     "pron_bn": "উন্টারজুখেন",
+     "bn": "(ডাক্তারি) পরীক্ষা করা",
+     "en": "to examine",
+     "conj": {
+      "ich": "untersuche",
+      "du": "untersuchst",
+      "er": "untersucht",
+      "wir": "untersuchen",
+      "ihr": "untersucht",
+      "sie_pl": "untersuchen"
+     },
+     "example": {
+      "target": "Die Ärztin untersucht meinen Rücken.",
+      "bn": "ডাক্তার আমার পিঠ পরীক্ষা করছেন।",
+      "en": "The doctor is examining my back."
+     }
+    },
+    {
+     "id": "de-a2-u09-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Notfall",
+     "pron_bn": "ডের নোটফাল",
+     "bn": "জরুরি অবস্থা",
+     "en": "emergency",
+     "gender": "m",
+     "plural": "die Notfälle",
+     "example": {
+      "target": "Das ist ein Notfall! Rufen Sie den Krankenwagen!",
+      "bn": "এটা জরুরি অবস্থা! অ্যাম্বুলেন্স ডাকুন!",
+      "en": "This is an emergency! Call the ambulance!"
+     }
+    },
+    {
+     "id": "de-a2-u09-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zum Beispiel",
+     "pron_bn": "ৎসুম বাইশপীল",
+     "bn": "যেমন, উদাহরণস্বরূপ",
+     "en": "for example",
+     "example": {
+      "target": "Ich brauche einen Facharzt, zum Beispiel einen Zahnarzt.",
+      "bn": "আমার একজন বিশেষজ্ঞ ডাক্তার লাগবে, যেমন দাঁতের ডাক্তার।",
+      "en": "I need a specialist, for example a dentist."
+     }
+    },
+    {
+     "id": "de-a2-u09-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "schwer",
+     "pron_bn": "শভেয়ার",
+     "bn": "গুরুতর; ভারী; কঠিন",
+     "en": "serious; heavy; difficult",
+     "example": {
+      "target": "Der Unfall war nicht schwer.",
+      "bn": "দুর্ঘটনাটা গুরুতর ছিল না।",
+      "en": "The accident was not serious."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "স্বাস্থ্য কার্ডটা হাউসআর্ৎসট দেন।",
+      "en": "You get the health insurance card from the family doctor."
+     },
+     "explain": {
+      "bn": "Die Karte bekommen Sie von Ihrer Krankenkasse = কার্ড দেয় স্বাস্থ্যবিমা প্রতিষ্ঠান।",
+      "en": "Die Karte bekommen Sie von Ihrer Krankenkasse = from the health insurance fund."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সপ্তাহান্তে প্র্যাকটিস বন্ধ থাকলে কোন নম্বরে ফোন করবেন (জরুরি অবস্থা নয়)?",
+      "en": "At the weekend, when practices are closed (not an emergency), which number do you call?"
+     },
+     "explain": {
+      "bn": "Am Wochenende … die Nummer 116117।",
+      "en": "Am Wochenende … die Nummer 116117."
+     },
+     "options": [
+      "112",
+      "116117",
+      "110"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u09-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বড় দুর্ঘটনায় সঙ্গে সঙ্গে ১১২-তে ফোন করতে হয়।",
+      "en": "After a serious accident you call 112 at once."
+     },
+     "explain": {
+      "bn": "bei einem schweren Unfall, rufen Sie sofort die 112 an।",
+      "en": "bei einem schweren Unfall, rufen Sie sofort die 112 an."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারের কাছে",
+    "en": "Listening: at the doctor's"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag, Herr Ahmed. Wie fühlen Sie sich?",
+     "bn": "শুভ দিন, জনাব আহমেদ। আপনার কেমন লাগছে?",
+     "en": "Good afternoon, Mr Ahmed. How are you feeling?"
+    },
+    {
+     "spk": "B",
+     "text": "Nicht gut. Ich habe seit vier Tagen Husten und Schnupfen, und gestern hatte ich Fieber.",
+     "bn": "ভালো না। চার দিন ধরে আমার কাশি আর সর্দি, আর গতকাল জ্বর ছিল।",
+     "en": "Not good. I have had a cough and a runny nose for four days, and yesterday I had a fever."
+    },
+    {
+     "spk": "A",
+     "text": "Haben Sie auch Kopfschmerzen?",
+     "bn": "মাথাব্যথাও আছে কি?",
+     "en": "Do you also have a headache?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, ein bisschen. Und manchmal ist mir schwindlig.",
+     "bn": "হ্যাঁ, একটু। আর মাঝে মাঝে মাথা ঘোরে।",
+     "en": "Yes, a little. And sometimes I feel dizzy."
+    },
+    {
+     "spk": "A",
+     "text": "Sie haben eine starke Erkältung. Ich verschreibe Ihnen einen Hustensaft.",
+     "bn": "আপনার খুব ঠান্ডা লেগেছে। আমি আপনাকে একটা কাশির সিরাপ লিখে দিচ্ছি।",
+     "en": "You have a bad cold. I'm prescribing you a cough syrup."
+    },
+    {
+     "spk": "B",
+     "text": "Wie oft soll ich den Saft nehmen?",
+     "bn": "সিরাপটা কতবার খেতে হবে?",
+     "en": "How often should I take the syrup?"
+    },
+    {
+     "spk": "A",
+     "text": "Dreimal am Tag nach dem Essen. Und Sie sollten sich drei Tage ausruhen.",
+     "bn": "দিনে তিনবার, খাওয়ার পরে। আর আপনার তিন দিন বিশ্রাম নেওয়া উচিত।",
+     "en": "Three times a day after meals. And you should rest for three days."
+    },
+    {
+     "spk": "B",
+     "text": "Brauche ich eine Krankmeldung für meine Firma?",
+     "bn": "আমার কোম্পানির জন্য কি অসুস্থতার সনদ লাগবে?",
+     "en": "Do I need a sick note for my company?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, ich schreibe Sie bis Freitag krank. Gute Besserung!",
+     "bn": "হ্যাঁ, আমি আপনাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি লিখে দিচ্ছি। তাড়াতাড়ি সেরে উঠুন!",
+     "en": "Yes, I'm putting you on sick leave until Friday. Get well soon!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u09-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir ist schwindlig.",
+     "pron_bn": "মীয়ার ইস্ট শভিন্ডলিশ",
+     "bn": "আমার মাথা ঘুরছে।",
+     "en": "I feel dizzy.",
+     "example": {
+      "target": "Ich habe Fieber, und mir ist schwindlig.",
+      "bn": "আমার জ্বর, আর মাথা ঘুরছে।",
+      "en": "I have a fever and I feel dizzy."
+     }
+    },
+    {
+     "id": "de-a2-u09-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "dreimal am Tag",
+     "pron_bn": "ড্রাইমাল আম টাক",
+     "bn": "দিনে তিনবার",
+     "en": "three times a day",
+     "example": {
+      "target": "Nehmen Sie den Hustensaft dreimal am Tag.",
+      "bn": "কাশির সিরাপটা দিনে তিনবার খান।",
+      "en": "Take the cough syrup three times a day."
+     }
+    },
+    {
+     "id": "de-a2-u09-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "krankschreiben",
+     "pron_bn": "ক্রাংকশ্রাইবেন",
+     "bn": "অসুস্থতার ছুটি লিখে দেওয়া (ডাক্তার)",
+     "en": "to put on sick leave (doctor)",
+     "conj": {
+      "ich": "schreibe krank",
+      "du": "schreibst krank",
+      "er": "schreibt krank",
+      "wir": "schreiben krank",
+      "ihr": "schreibt krank",
+      "sie_pl": "schreiben krank"
+     },
+     "example": {
+      "target": "Die Ärztin schreibt mich bis Mittwoch krank.",
+      "bn": "ডাক্তার আমাকে বুধবার পর্যন্ত অসুস্থতার ছুটি লিখে দিচ্ছেন।",
+      "en": "The doctor is putting me on sick leave until Wednesday."
+     },
+     "forms": [
+      "krankgeschrieben"
+     ]
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কত দিন ধরে কাশি?",
+      "en": "Listen: how long has he had a cough?"
+     },
+     "explain": {
+      "bn": "seit vier Tagen = চার দিন ধরে।",
+      "en": "seit vier Tagen = for four days."
+     },
+     "tts": "Nicht gut. Ich habe seit vier Tagen Husten und Schnupfen, und gestern hatte ich Fieber.",
+     "options": [
+      "seit zwei Tagen",
+      "seit vier Tagen",
+      "seit gestern"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ডাক্তার কী লিখে দিচ্ছেন?",
+      "en": "Listen: what is the doctor prescribing?"
+     },
+     "explain": {
+      "bn": "einen Hustensaft = কাশির সিরাপ।",
+      "en": "einen Hustensaft = a cough syrup."
+     },
+     "tts": "Sie haben eine starke Erkältung. Ich verschreibe Ihnen einen Hustensaft.",
+     "options": [
+      "einen Hustensaft",
+      "eine Salbe",
+      "Tabletten"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কত দিন বিশ্রাম নেওয়া উচিত?",
+      "en": "Listen: how long should he rest?"
+     },
+     "explain": {
+      "bn": "sich drei Tage ausruhen = তিন দিন বিশ্রাম।",
+      "en": "sich drei Tage ausruhen = rest for three days."
+     },
+     "tts": "Dreimal am Tag nach dem Essen. Und Sie sollten sich drei Tage ausruhen.",
+     "options": [
+      "einen Tag",
+      "drei Tage",
+      "eine Woche"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অসুস্থ বন্ধুকে পরামর্শ",
+    "en": "Writing: advice for a sick friend"
+   },
+   "task": {
+    "bn": "আপনার বন্ধু মিনা লিখেছে: 'তিন দিন ধরে আমার কাশি, শরীর দুর্বল লাগছে।' উত্তর লিখুন: কেমন লাগছে জিজ্ঞেস করুন, অন্তত দুটো পরামর্শ দিন (du solltest …), কোন ডাক্তারের কাছে যাবে বলুন, আর তাড়াতাড়ি সেরে ওঠার শুভকামনা জানান।",
+    "en": "Your friend Mina writes: 'I've had a cough for three days and I feel weak.' Write a reply: ask how she feels, give at least two pieces of advice (du solltest …), say which doctor she should see, and wish her a quick recovery."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "fühlst du dich",
+      "fuehlst du dich",
+      "wie geht es dir"
+     ],
+     "bn": "কেমন লাগছে জিজ্ঞেস করেছেন",
+     "en": "You asked how she feels"
+    },
+    {
+     "any": [
+      "solltest",
+      "sollst"
+     ],
+     "bn": "পরামর্শ দিয়েছেন (solltest)",
+     "en": "You gave advice (solltest)"
+    },
+    {
+     "any": [
+      "ruh dich aus",
+      "ausruhen",
+      "dich aus"
+     ],
+     "bn": "বিশ্রামের কথা বলেছেন (reflexive)",
+     "en": "You told her to rest (reflexive)"
+    },
+    {
+     "any": [
+      "arzt",
+      "ärztin",
+      "aerztin",
+      "praxis"
+     ],
+     "bn": "ডাক্তারের কথা লিখেছেন",
+     "en": "You mentioned a doctor"
+    },
+    {
+     "any": [
+      "gute besserung"
+     ],
+     "bn": "শুভকামনা জানিয়েছেন",
+     "en": "You wished her a quick recovery"
+    }
+   ],
+   "model": {
+    "target": "Liebe Mina, das tut mir leid! Wie fühlst du dich heute? Du solltest dich ausruhen und viel Tee trinken. Wenn du Fieber hast, solltest du im Bett bleiben. Wenn der Husten nicht besser wird, solltest du morgen zum Hausarzt gehen. Brauchst du etwas aus der Apotheke? Ich kann dir Hustensaft bringen. Gute Besserung! Deine Nusrat",
+    "bn": "প্রিয় মিনা, শুনে খারাপ লাগল! আজ তোমার কেমন লাগছে? তোমার বিশ্রাম নেওয়া আর বেশি করে চা খাওয়া উচিত। জ্বর থাকলে বিছানায় থাকা উচিত। কাশি না কমলে কাল হাউসআর্ৎসট-এর কাছে যাওয়া উচিত। ফার্মেসি থেকে কিছু লাগবে? আমি তোমার জন্য কাশির সিরাপ নিয়ে আসতে পারি। তাড়াতাড়ি সেরে ওঠো! তোমার নুসরাত",
+    "en": "Dear Mina, I'm sorry to hear that! How do you feel today? You should rest and drink a lot of tea. If you have a fever, you should stay in bed. If the cough doesn't get better, you should go to the family doctor tomorrow. Do you need anything from the pharmacy? I can bring you cough syrup. Get well soon! Yours, Nusrat"
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du solltest dich ausruhen und viel Tee trinken.",
+     "pron_bn": "ডু জল্টেস্ট ডিশ আউসরুয়েন উন্ট ফীল টে ট্রিংকেন",
+     "bn": "তোমার বিশ্রাম নেওয়া আর বেশি করে চা খাওয়া উচিত।",
+     "en": "You should rest and drink a lot of tea.",
+     "example": {
+      "target": "Du hast eine Erkältung. Du solltest dich ausruhen und viel Tee trinken.",
+      "bn": "তোমার ঠান্ডা লেগেছে। তোমার বিশ্রাম নেওয়া আর বেশি করে চা খাওয়া উচিত।",
+      "en": "You have a cold. You should rest and drink a lot of tea."
+     }
+    },
+    {
+     "id": "de-a2-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn es nicht besser wird, solltest du zum Arzt gehen.",
+     "pron_bn": "ভেন এস নিশট বেসার ভির্ট জল্টেস্ট ডু ৎসুম আর্ৎসট গেয়েন",
+     "bn": "অবস্থা ভালো না হলে তোমার ডাক্তারের কাছে যাওয়া উচিত।",
+     "en": "If it doesn't get better, you should go to the doctor.",
+     "example": {
+      "target": "Wenn es bis morgen nicht besser wird, solltest du zum Arzt gehen.",
+      "bn": "কাল পর্যন্ত ভালো না হলে তোমার ডাক্তারের কাছে যাওয়া উচিত।",
+      "en": "If it doesn't get better by tomorrow, you should go to the doctor."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u09-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ১১২-তে জরুরি ফোন",
+    "en": "Speaking: an emergency call to 112"
+   },
+   "task": {
+    "bn": "কাজের জায়গায় আপনার সহকর্মী চোট পেয়েছেন। ১১২-তে ফোন করে জোরে বলুন: আপনার নাম, কী হয়েছে (Unfall, verletzt), কোথায় আপনারা আছেন, সহকর্মীর কেমন লাগছে, আর অ্যাম্বুলেন্স চান।",
+    "en": "Your colleague has been injured at work. Call 112 and say aloud: your name, what happened (Unfall, verletzt), where you are, how your colleague feels, and ask for an ambulance."
+   },
+   "checks": [
+    {
+     "any": [
+      "mein name",
+      "ich heiße",
+      "ich heisse",
+      "hier ist",
+      "hier spricht"
+     ],
+     "bn": "নিজের নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "unfall",
+      "verletzt",
+      "notfall"
+     ],
+     "bn": "কী হয়েছে বলেছেন",
+     "en": "You said what happened"
+    },
+    {
+     "any": [
+      "straße",
+      "strasse",
+      "wir sind in",
+      "adresse",
+      "firma"
+     ],
+     "bn": "কোথায় আছেন বলেছেন",
+     "en": "You said where you are"
+    },
+    {
+     "any": [
+      "schwindlig",
+      "fühlt sich",
+      "fuehlt sich",
+      "schmerzen",
+      "tut"
+     ],
+     "bn": "সহকর্মীর অবস্থা বলেছেন",
+     "en": "You said how your colleague feels"
+    },
+    {
+     "any": [
+      "krankenwagen"
+     ],
+     "bn": "অ্যাম্বুলেন্স চেয়েছেন",
+     "en": "You asked for an ambulance"
+    }
+   ],
+   "model": {
+    "target": "Hallo, hier ist Karim Rahman. Mein Kollege hatte einen Unfall. Er ist gefallen und hat sich am Kopf verletzt. Er fühlt sich schwindlig, und der Arm tut ihm sehr weh. Wir sind in der Firma Weber, Bahnhofstraße 15 in Leipzig. Bitte schicken Sie schnell einen Krankenwagen!",
+    "bn": "হ্যালো, আমি করিম রহমান বলছি। আমার সহকর্মীর দুর্ঘটনা হয়েছে। তিনি পড়ে গিয়ে মাথায় চোট পেয়েছেন। তাঁর মাথা ঘুরছে, আর হাতে খুব ব্যথা। আমরা লাইপজিগে, বানহফস্ট্রাসে ১৫-তে ভেবার কোম্পানিতে আছি। দয়া করে তাড়াতাড়ি একটা অ্যাম্বুলেন্স পাঠান!",
+    "en": "Hello, this is Karim Rahman. My colleague has had an accident. He fell and hurt his head. He feels dizzy and his arm hurts a lot. We are at the Weber company, Bahnhofstraße 15 in Leipzig. Please send an ambulance quickly!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u09-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Kollege hat sich am Kopf verletzt.",
+     "pron_bn": "মাইন কলেগে হাট জিশ আম কপ্ফ ফেরলেৎসট",
+     "bn": "আমার সহকর্মী মাথায় চোট পেয়েছেন।",
+     "en": "My colleague has hurt his head.",
+     "example": {
+      "target": "Bitte kommen Sie schnell! Mein Kollege hat sich am Kopf verletzt.",
+      "bn": "দয়া করে তাড়াতাড়ি আসুন! আমার সহকর্মী মাথায় চোট পেয়েছেন।",
+      "en": "Please come quickly! My colleague has hurt his head."
+     }
+    },
+    {
+     "id": "de-a2-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir sind in der Bahnhofstraße 15.",
+     "pron_bn": "ভীয়ার জিন্ট ইন ডের বানহোফশট্রাসে ফুনফৎসেন",
+     "bn": "আমরা বানহফস্ট্রাসে ১৫-তে আছি।",
+     "en": "We are at Bahnhofstraße 15.",
+     "example": {
+      "target": "Wir sind in der Bahnhofstraße 15, in der Firma Weber.",
+      "bn": "আমরা বানহফস্ট্রাসে ১৫-তে, ভেবার কোম্পানিতে আছি।",
+      "en": "We are at Bahnhofstraße 15, at the Weber company."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "দাঁত ব্যথা করছে। কার কাছে যাবেন?",
+     "en": "Your tooth hurts. Who do you go to?"
+    },
+    "explain": {
+     "bn": "der Zahnarzt = দাঁতের ডাক্তার।",
+     "en": "der Zahnarzt = dentist."
+    },
+    "options": [
+     "zum Zahnarzt",
+     "zum Augenarzt",
+     "zur Apotheke"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Krankenwagen' মানে কী?",
+     "en": "What does 'der Krankenwagen' mean?"
+    },
+    "explain": {
+     "bn": "der Krankenwagen = অ্যাম্বুলেন্স।",
+     "en": "der Krankenwagen = ambulance."
+    },
+    "options": [
+     "অ্যাম্বুলেন্স / ambulance",
+     "হাসপাতাল / hospital",
+     "ওষুধ / medicine"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "জার্মানিতে জরুরি নম্বর কোনটা?",
+     "en": "Which is the emergency number in Germany?"
+    },
+    "explain": {
+     "bn": "Notruf 112 = জরুরি নম্বর।",
+     "en": "Notruf 112 = emergency number."
+    },
+    "options": [
+     "112",
+     "116",
+     "911"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক reflexive শব্দ লিখুন।",
+     "en": "Write the correct reflexive pronoun."
+    },
+    "explain": {
+     "bn": "ich → mich।",
+     "en": "ich → mich."
+    },
+    "target": "Ich fühle ___ heute nicht gut.",
+    "answer": "mich"
+   },
+   {
+    "id": "de-a2-u09-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? 'Er hat ___ beim Sport verletzt.'",
+     "en": "What fits the gap? 'Er hat ___ beim Sport verletzt.'"
+    },
+    "explain": {
+     "bn": "er → sich।",
+     "en": "er → sich."
+    },
+    "options": [
+     "sich",
+     "ihn",
+     "mich"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধুকে পরামর্শ দিন:",
+     "en": "Give a friend advice:"
+    },
+    "explain": {
+     "bn": "du-এর সাথে solltest।",
+     "en": "With du: solltest."
+    },
+    "options": [
+     "Du solltest zum Arzt gehen.",
+     "Du sollten zum Arzt gehen.",
+     "Du solltet zum Arzt gehen."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "আলাদা হওয়া ক্রিয়া: ruhe … aus; sich ক্রিয়ার পরে।",
+     "en": "Separable verb: ruhe … aus; the pronoun follows the verb."
+    },
+    "options": [
+     "Ich ruhe mich am Wochenende aus.",
+     "Ich ausruhe mich am Wochenende.",
+     "Ich ruhe am Wochenende aus mich."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক রূপ লিখুন (sollen)।",
+     "en": "Write the correct form (sollen)."
+    },
+    "explain": {
+     "bn": "Der Arzt sagt, ich soll …।",
+     "en": "Der Arzt sagt, ich soll …"
+    },
+    "target": "Der Arzt sagt, ich ___ viel trinken.",
+    "answer": "soll"
+   },
+   {
+    "id": "de-a2-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সমস্যা কী?",
+     "en": "Listen: what is the problem?"
+    },
+    "explain": {
+     "bn": "Allergie gegen Katzen = বিড়ালে অ্যালার্জি।",
+     "en": "Allergie gegen Katzen = an allergy to cats."
+    },
+    "tts": "Ich habe eine Allergie gegen Katzen. Meine Augen tun weh.",
+    "options": [
+     "eine Allergie",
+     "ein Unfall",
+     "Fieber"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মলমটা কতবার লাগাতে হবে?",
+     "en": "Listen: how often should the ointment be used?"
+    },
+    "explain": {
+     "bn": "zweimal am Tag = দিনে দুবার।",
+     "en": "zweimal am Tag = twice a day."
+    },
+    "tts": "Nehmen Sie die Salbe zweimal am Tag, am Morgen und am Abend.",
+    "options": [
+     "einmal am Tag",
+     "zweimal am Tag",
+     "dreimal am Tag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u09-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Praxis Dr. Klein: Bitte bringen Sie Ihre Gesundheitskarte und die Überweisung mit.' — শুধু টাকা নিয়ে আসতে হবে।",
+     "en": "Read: 'Praxis Dr. Klein: Bitte bringen Sie Ihre Gesundheitskarte und die Überweisung mit.' — You only need to bring money."
+    },
+    "explain": {
+     "bn": "Gesundheitskarte আর Überweisung আনতে হবে।",
+     "en": "You must bring the health card and the referral."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u09-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Rafi fühlt sich schwach und hat Husten. Die Ärztin sagt, er soll sich drei Tage ausruhen.' — রাফির কী করা উচিত?",
+     "en": "Read: 'Rafi fühlt sich schwach und hat Husten. Die Ärztin sagt, er soll sich drei Tage ausruhen.' — What should Rafi do?"
+    },
+    "explain": {
+     "bn": "sich ausruhen = বিশ্রাম নেওয়া।",
+     "en": "sich ausruhen = to rest."
+    },
+    "options": [
+     "sich ausruhen",
+     "arbeiten",
+     "Sport machen"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u09-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার একটা অ্যাম্বুলেন্স লাগবে!'",
+     "en": "Write in German: 'I need an ambulance!'"
+    },
+    "explain": {
+     "bn": "Ich brauche einen Krankenwagen! — der Krankenwagen → einen।",
+     "en": "Ich brauche einen Krankenwagen! — der Krankenwagen → einen."
+    },
+    "answer": [
+     "Ich brauche einen Krankenwagen!",
+     "Ich brauche einen Krankenwagen.",
+     "Ich brauche einen Krankenwagen"
+    ]
+   },
+   {
+    "id": "de-a2-u09-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Sie sollten + sich + … + ausruhen (শেষে)।",
+     "en": "Sie sollten + sich + … + ausruhen (at the end)."
+    },
+    "answer": [
+     "Sie",
+     "sollten",
+     "sich",
+     "zwei",
+     "Tage",
+     "ausruhen."
+    ]
+   }
+  ]
+ }
+}
