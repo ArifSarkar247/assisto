@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:audioplayers/audioplayers.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -105,6 +109,53 @@ class KidAudioNotice {
   }
 }
 
+/// owner 017 rule (2): a short audible tone on the child's phone the moment
+/// emergency audio starts (two soft beeps, made in memory — no asset, no
+/// network), on top of the on-screen notice. Never blocks the flow.
+class KidAudioTone {
+  KidAudioTone._();
+
+  /// 16-bit mono PCM WAV: two 880 Hz beeps of 180 ms with a 120 ms gap.
+  static Uint8List wav({int rate = 16000}) {
+    const beep = 0.18, gap = 0.12;
+    final n = (rate * (beep * 2 + gap)).round();
+    final pcm = ByteData(n * 2);
+    for (var i = 0; i < n; i++) {
+      final t = i / rate;
+      final on = t < beep || (t >= beep + gap && t < beep * 2 + gap);
+      final v = on ? (math.sin(2 * math.pi * 880 * t) * 0.35 * 32767).round() : 0;
+      pcm.setInt16(i * 2, v, Endian.little);
+    }
+    final b = BytesBuilder();
+    void u32(int v) => b.add((ByteData(4)..setUint32(0, v, Endian.little)).buffer.asUint8List());
+    void u16(int v) => b.add((ByteData(2)..setUint16(0, v, Endian.little)).buffer.asUint8List());
+    b.add('RIFF'.codeUnits);
+    u32(36 + n * 2);
+    b.add('WAVEfmt '.codeUnits);
+    u32(16);
+    u16(1);
+    u16(1);
+    u32(rate);
+    u32(rate * 2);
+    u16(2);
+    u16(16);
+    b.add('data'.codeUnits);
+    u32(n * 2);
+    b.add(pcm.buffer.asUint8List());
+    return b.toBytes();
+  }
+
+  static Future<void> play() async {
+    try {
+      final p = AudioPlayer();
+      await p.play(BytesSource(wav()));
+      unawaited(Future<void>.delayed(const Duration(seconds: 2), p.dispose));
+    } catch (e) {
+      callLog('kidaudio#tone', e);
+    }
+  }
+}
+
 class KidAudioChild {
   KidAudioChild._();
 
@@ -117,6 +168,8 @@ class KidAudioChild {
       showNotice = KidAudioNotice.show;
   @visibleForTesting
   static Future<void> Function(Map<String, dynamic> member) openCall = _openCallScreen;
+  @visibleForTesting
+  static Future<void> Function() playTone = KidAudioTone.play;
 
   static Future<void> _openCallScreen(Map<String, dynamic> member) async {
     final nav = appNavigatorKey.currentState;
@@ -175,7 +228,9 @@ class KidAudioChild {
         await CallKeepAlive.stop();
         return 'refused';
       }
-      // 3) an ordinary, visible Circle voice call to the parent
+      // 3) owner 017: a short tone the child hears, then an ordinary,
+      // visible Circle voice call to the parent
+      await playTone();
       await openCall({'id': memberId, 'name': name});
       return 'started';
     } catch (e) {

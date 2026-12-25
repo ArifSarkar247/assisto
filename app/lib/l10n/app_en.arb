@@ -51679,6 +51679,8 @@
   "@adGateNotNow": {
     "description": "adcontrol rewarded gate"
   },
+  "adGateNoAd": "Continue without the ad",
+  "@adGateNoAd": {"description": "owner 017: safety-related features always work without the ad"},
   "adGateWhatTrain": "to see this train's live location",
   "@adGateWhatTrain": {
     "description": "adcontrol rewarded gate"

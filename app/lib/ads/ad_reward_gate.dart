@@ -113,6 +113,14 @@ class AdRewardGate {
     return AdsService.instance.config.control.trainFreeMinutes;
   }
 
+  /// owner 017: safety-related rewarded placements (security switch-on,
+  /// manual scan / number check, and any safety spot) always offer a path
+  /// without the ad, next to "Not now".
+  static bool noAdPath(String placement) {
+    final s = AdControl.spot(placement);
+    return s != null && (s.safety || s.group == 'security');
+  }
+
   /// Run [action] behind one rewarded ad at [placement]. [unlockId] names
   /// what a once / window grant unlocks (e.g. 'scam', 'train_live').
   /// [what] is the short Bangla/English line "to see the live location".
@@ -140,12 +148,20 @@ class AdRewardGate {
       return true;
     }
     if (!context.mounted) return false;
-    final go = await showAppSheet<bool>(
+    final noAd = noAdPath(placement);
+    final go = await showAppSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => _GateSheet(what: what, grant: grant, minutes: minutes),
+      builder: (ctx) =>
+          _GateSheet(what: what, grant: grant, minutes: minutes, noAd: noAd),
     );
-    if (go != true || !context.mounted) return false;
+    if (!context.mounted) return false;
+    if (go == 'noad' && noAd) {
+      // owner 017: a safety-related feature always works without the ad
+      await action();
+      return true;
+    }
+    if (go != 'watch') return false;
     final out = await _show(context, placement);
     if (out == RewardOutcome.dismissed) return false; // closed early: try again
     if (out == RewardOutcome.earned) await _remember(grant, id);
@@ -156,10 +172,12 @@ class AdRewardGate {
 }
 
 class _GateSheet extends StatelessWidget {
-  const _GateSheet({required this.what, required this.grant, required this.minutes});
+  const _GateSheet(
+      {required this.what, required this.grant, required this.minutes, this.noAd = false});
   final String what;
   final AdGateGrant grant;
   final int minutes;
+  final bool noAd;
 
   @override
   Widget build(BuildContext context) {
@@ -218,17 +236,32 @@ class _GateSheet extends StatelessWidget {
             FilledButton.icon(
               key: const ValueKey('ad-gate-watch'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              onPressed: () => Navigator.pop(context, true),
+              onPressed: () => Navigator.pop(context, 'watch'),
               icon: const Icon(Icons.play_circle_outline_rounded),
               label: Text(t.adGateWatch),
             ),
             const SizedBox(height: Gap.xs),
-            TextButton(
-              key: const ValueKey('ad-gate-cancel'),
-              style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(t.adGateNotNow),
-            ),
+            // owner 017: "Not now" is always there; a safety-related
+            // feature also gets "Continue without the ad" on the same row
+            Row(children: [
+              Expanded(
+                child: TextButton(
+                  key: const ValueKey('ad-gate-cancel'),
+                  style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  onPressed: () => Navigator.pop(context, 'not_now'),
+                  child: Text(t.adGateNotNow, textAlign: TextAlign.center),
+                ),
+              ),
+              if (noAd)
+                Expanded(
+                  child: TextButton(
+                    key: const ValueKey('ad-gate-noad'),
+                    style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    onPressed: () => Navigator.pop(context, 'noad'),
+                    child: Text(t.adGateNoAd, textAlign: TextAlign.center),
+                  ),
+                ),
+            ]),
           ],
         ),
       ),

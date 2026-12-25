@@ -178,6 +178,7 @@ void main() {
         order.add('call');
         opened = m;
       };
+      KidAudioChild.playTone = () async => order.add('tone');
       return KidAudioChild.run(
         fetchPending: () async => pending
             ? {
@@ -198,6 +199,7 @@ void main() {
       expect(order, [
         'notice:Emergency: your parent is listening',
         'event:started:true',
+        'tone', // owner 017: the child hears a short tone before the call
         'call',
       ]);
       expect(opened, {'id': 77, 'name': 'Baba'});
@@ -212,6 +214,7 @@ void main() {
     test('server says no (emergency over) -> no call', () async {
       expect(await go(shown: true, serverOk: false), 'refused');
       expect(order.contains('call'), isFalse);
+      expect(order.contains('tone'), isFalse);
     });
 
     test('nothing pending -> nothing at all', () async {
@@ -246,6 +249,27 @@ void main() {
     }
     // the call goes through the existing call screen (calls / WebRTC stack)
     expect(File('lib/calls/kid_audio_child.dart').readAsStringSync(), contains('CircleCallScreen('));
+  });
+
+  // owner 017 rules (2) + (3): an audible start tone; no AI / speech service
+  // and no upload of audio anywhere in the kid-audio sources.
+  test('start tone is a real short WAV (two beeps, under one second)', () {
+    final w = KidAudioTone.wav();
+    expect(String.fromCharCodes(w.sublist(0, 4)), 'RIFF');
+    expect(String.fromCharCodes(w.sublist(8, 12)), 'WAVE');
+    final dataBytes = w.length - 44;
+    expect(dataBytes / 2 / 16000, inInclusiveRange(0.3, 1.0));
+    expect(w.sublist(44).any((b) => b != 0), isTrue);
+  });
+
+  test('no AI, transcription or audio upload in the kid-audio sources', () {
+    for (final f in ['lib/calls/kid_audio_child.dart', 'lib/screens/kid_audio/kid_audio_screen.dart',
+        'lib/kid_audio_api.dart']) {
+      final src = File(f).readAsStringSync().toLowerCase();
+      for (final bad in ['transcri', 'speech_to_text', 'speechtotext', '/ai/', 'whisper', 'upload']) {
+        expect(src.contains(bad), isFalse, reason: '$f mentions $bad');
+      }
+    }
   });
 
   testWidgets('parent: listen asks for the phone channel; refusal shows the reason', (t) async {
