@@ -356,10 +356,8 @@ void main() {
       );
       await tester.pump();
       await tester.pump();
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('rs-usage-allow')),
-        200,
-      );
+      await tester.ensureVisible(find.byKey(const Key('rs-usage-allow')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('rs-usage-allow')));
       await tester.pump();
       expect(src.opened, 1);

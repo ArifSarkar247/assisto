@@ -180,8 +180,9 @@ Widget _helper(String l, {bool covered = false}) => RemoteHelperScreen(
     'other': {'user_id': 1, 'name': _n(l, 'Mum', 'মা'), 'member_id': 9},
   },
   previewMarks: const [
-    GuideMark('circle', 0.36, 0.255),
-    GuideMark('arrow', 0.70, 0.33),
+    // her "Sound & ringtone" row, like mockup 04_remote_helper
+    GuideMark('circle', 0.36, 0.36),
+    GuideMark('arrow', 0.70, 0.43),
   ],
 );
 

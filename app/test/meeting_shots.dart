@@ -95,6 +95,7 @@ Widget _call(String l) => MeetingCallScreen(
   snapshot: meetSnap(l),
   controller: meetingShotController(l),
   screenService: ShotScreenService(),
+  now: meetClock,
 );
 
 Widget _minutes(String l) => MeetingMinutesScreen(

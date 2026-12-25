@@ -32,6 +32,7 @@ class RemoteSupportWatcher {
     final sid = (e.payload['session_id'] as num?)?.toInt();
     final st = '${e.payload['state'] ?? ''}';
     if (sid == null || !(st == 'asking' || st == 'consent')) return;
+    if (RemoteAskScreen.showing.contains(sid)) return; // already on screen
     final key = '$sid:$st';
     if (_opened.contains(key)) return;
     try {

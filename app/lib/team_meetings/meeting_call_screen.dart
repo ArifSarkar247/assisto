@@ -46,6 +46,7 @@ class MeetingCallScreen extends StatefulWidget {
     this.sendRt,
     this.notesEngine,
     this.screenService,
+    this.now,
   });
 
   final TeamMeetingApi api;
@@ -66,6 +67,9 @@ class MeetingCallScreen extends StatefulWidget {
 
   final NotesEngine? notesEngine;
   final ScreenShareService? screenService;
+
+  /// Tests / gallery: a fixed clock for the elapsed time.
+  final DateTime Function()? now;
 
   @override
   State<MeetingCallScreen> createState() => _MeetingCallScreenState();
@@ -640,8 +644,15 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     final t = _t;
     final c = _c;
     final since = c?.connectedAt ?? _m.startedAt ?? _openedAt;
-    final s = DateTime.now().difference(since).inSeconds.clamp(0, 359999);
-    final mm = (s ~/ 60).toString().padLeft(2, '0');
+    final s = (widget.now?.call() ?? DateTime.now())
+        .difference(since)
+        .inSeconds
+        .clamp(0, 359999);
+    // m:ss under an hour, h:mm:ss after (never "75:08")
+    final h = s ~/ 3600;
+    final mm = h > 0
+        ? ((s ~/ 60) % 60).toString().padLeft(2, '0')
+        : (s ~/ 60).toString().padLeft(2, '0');
     final ss = (s % 60).toString().padLeft(2, '0');
     final people = c != null && c.inCallCount > 0 ? c.inCallCount : _inside;
     return Padding(
@@ -663,7 +674,7 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
             runSpacing: Gap.xs,
             children: [
               Text(
-                '${_d('$mm:$ss')} · ${t.tmeetPeople(_d('$people'))}',
+                '${_d(h > 0 ? '$h:$mm:$ss' : '$mm:$ss')} · ${t.tmeetPeople(_d('$people'))}',
                 key: const Key('tmeet-call-status'),
                 style: AType.bodyMedium.copyWith(color: CallInk.textSoft),
               ),

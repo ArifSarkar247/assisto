@@ -49,6 +49,10 @@ class RemoteAskScreen extends StatefulWidget {
 
   @override
   State<RemoteAskScreen> createState() => _RemoteAskScreenState();
+
+  /// Sessions whose page is on screen right now (the live-event watcher
+  /// never opens a second page for the same session).
+  static final Set<int> showing = {};
 }
 
 class _RemoteAskScreenState extends State<RemoteAskScreen> {
@@ -87,6 +91,8 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
 
   @override
   void dispose() {
+    final id = _id;
+    if (id != null) RemoteAskScreen.showing.remove(id);
     _poll?.cancel();
     _life?.dispose();
     super.dispose();
@@ -197,6 +203,8 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final id = _id;
+    if (id != null) RemoteAskScreen.showing.add(id);
     final t = _t;
     return Scaffold(
       appBar: AppBar(title: Text(t.rsAskTitle)),
