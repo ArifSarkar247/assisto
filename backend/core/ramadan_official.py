@@ -16,7 +16,10 @@ Owner Admin view):
 ``approximate: False, official: True`` while they are current, else the
 tabular estimate (core.logic.ramadan.approx_next_ramadan) with
 ``approximate: True, official: False`` — the safe fallback when the owner has
-not set a date (or set one for a past year).
+not set a date (or set one for a past year). The estimate's ``basis`` is
+"tabular" (arithmetic Hijri calendar) or, once the owner switched on Islamic
+Foundation's published timetable (core.ramadan_table), "ifb_calendar" — the
+dates that timetable assumes, still labelled approximate.
 """
 import logging
 from datetime import timedelta
@@ -122,6 +125,22 @@ def info(today=None):
         return off
     out = dict(R.approx_next_ramadan(today))
     out["official"] = False
+    out["basis"] = "tabular"
+    # new-5 (Ramadan 2027): once the owner switched on Islamic Foundation's published
+    # timetable, ITS assumed dates (2027: 9 Feb - 10 Mar, "subject to moon
+    # sighting") are a better estimate than the arithmetic calendar — still
+    # approximate until the committee's announcement is typed in.
+    try:
+        from . import ramadan_table as RT
+        exp = RT.expected_dates(today)
+    except Exception:  # noqa: BLE001
+        log.warning("ramadan_official: expected dates read failed", exc_info=True)
+        exp = None
+    if exp is not None:
+        out.update(start=exp["start"].isoformat(), end=exp["end"].isoformat(),
+                   in_ramadan=exp["start"] <= today <= exp["end"],
+                   basis="ifb_calendar", expected_source=exp["source"],
+                   expected_published=exp["published"])
     return out
 
 

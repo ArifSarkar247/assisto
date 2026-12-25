@@ -265,6 +265,11 @@ void registerQuranProofFlows() {
       await f.openRoute('ramadan', settleSeconds: 4);
       await f.waitFor(find.byKey(const Key('ramadan-district-chip')), seconds: 25, what: 'district chip');
       f.expectVisible(_sees('Dhaka'), 'Dhaka times');
+      // new-5 (Ramadan 2027): no official table switched on in the seed ->
+      // the times say they are calculated (never shown as official)
+      await f.waitFor(find.byKey(const Key('ramadan-ifb-note')), seconds: 10,
+          what: 'calculated-times label');
+      expect(find.byKey(const Key('ramadan-official-note')), findsNothing);
       await f.shot('ramadan-dhaka');
     });
     await f.step('change district: search "Gazi" -> Gazipur', () async {
