@@ -163,10 +163,24 @@ class ChildAudioRuleTests(TestCase):
         names = {f.name for f in KidAudioSession._meta.get_fields()}
         for bad in ("audio", "recording", "file", "transcript", "blob", "media"):
             self.assertFalse(any(bad in n for n in names), (bad, names))
-        src = inspect.getsource(KA).lower()
-        for bad in ("transcri", "whisper", "speech_to_text", "openai", "anthropic", "gemini",
-                    "ai_router", "ai_client", "llm"):
-            self.assertNotIn(bad, src)
+        # code only (the docstring may say "no transcript"): every imported
+        # module and every name the module uses
+        import ast
+        tree = ast.parse(inspect.getsource(KA))
+        used = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                used |= {a.name.lower() for a in node.names}
+            elif isinstance(node, ast.ImportFrom):
+                used.add((node.module or "").lower())
+                used |= {a.name.lower() for a in node.names}
+            elif isinstance(node, ast.Name):
+                used.add(node.id.lower())
+            elif isinstance(node, ast.Attribute):
+                used.add(node.attr.lower())
+        for bad in ("transcri", "whisper", "speech", "openai", "anthropic", "gemini",
+                    "ai_router", "ai_client", "llm", "upload", "s3"):
+            self.assertFalse([u for u in used if bad in u], bad)
 
     # (4)
     def test_4_childs_own_consent_and_both_parents_see_the_log(self):

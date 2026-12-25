@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import '../api.dart';
+import '../audio/audio_route_service.dart';
 import '../feature_flags.dart';
 import '../kid_audio_api.dart';
 import '../l10n/app_localizations.dart';
@@ -147,6 +148,7 @@ class KidAudioTone {
 
   static Future<void> play() async {
     try {
+      await AudioRouteService.instance.preparePlayback(AudioUse.media);
       final p = AudioPlayer();
       await p.play(BytesSource(wav()));
       unawaited(Future<void>.delayed(const Duration(seconds: 2), p.dispose));
