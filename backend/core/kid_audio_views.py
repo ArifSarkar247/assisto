@@ -209,7 +209,7 @@ class LogView(APIView):
         KA.enforce(me)
         kids = KA.my_children(me)
         rows = (KidAudioSession.objects.filter(Q(guardian=me) | Q(child=me) | Q(child_id__in=kids))
-                .select_related("guardian", "child").order_by("-created_at")[:100])
+                .select_related("guardian", "child")[:100])
         # speed359: each person's name read once per request (was twice per row)
         with req_memo.scope():
             return Response({"sessions": [KA.session_row(s, me) for s in rows]})

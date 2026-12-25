@@ -107,19 +107,17 @@ def is_guardian(guardian, child):
 
 
 def my_children(user):
-    """ids of the people `user` is a VERIFIED parent of (core.guardianship)."""
+    """Lazy queryset of the ids of the people `user` is a VERIFIED parent of
+    (the same two-edge rule as core.guardianship.verified_parent: my accepted,
+    unblocked edge calls them "child" and theirs back calls me father /
+    mother / parent). Used as a sub-query, so it adds no SQL round trip."""
     from .models import CircleMember
-    if user is None or not getattr(user, "pk", None):
-        return []
-    ids = (CircleMember.objects.filter(user=user, state="accepted", blocked=False,
-                                       relation=CHILD_EDGE, peer_user__isnull=False)
-           .values_list("peer_user_id", flat=True)[:20])
-    from .models import User
-    out = []
-    for kid in User.objects.filter(pk__in=list(ids)):
-        if is_guardian(user, kid):
-            out.append(kid.pk)
-    return out
+    mine = (CircleMember.objects.filter(user=user, state="accepted", blocked=False,
+                                        relation=CHILD_EDGE, peer_user__isnull=False)
+            .values("peer_user_id"))
+    return (CircleMember.objects.filter(peer_user=user, state="accepted", blocked=False,
+                                        relation__in=PARENT_EDGES, user_id__in=mine)
+            .values("user_id"))
 
 
 def is_minor(birth_year, now=None):
