@@ -8,9 +8,12 @@ name: CCTV behaviour alerts accuracy (intrusion / crowd / fight / theft / night)
 # cached per code version; the scoring job is light.
 on:
   push:
-    branches: ["ci/cctv-b", "ci/cctv-b-*"]
+    branches: ["ci/cctv-b", "ci/cctv-b-*", "ci/cctv-c", "ci/cctv-c-*"]
     paths:
       - "tools/cctvacc/behave/**"
+      - "app/lib/cctv/phone_intrusion.dart"
+      - "edge/shopbox/shopbox/zoomtile.py"
+      - "edge/shopbox/shopbox/fight.py"
       - ".github/workflows/cctv-behave.yml"
       - "edge/shopbox/shopbox/behave.py"
       - "edge/shopbox/shopbox/analyzer.py"
@@ -172,6 +175,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r edge/shopbox/requirements.txt
+      # cctv-c: Dart for the phone replay (the phone's own intrusion code)
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
       - uses: actions/download-artifact@v4
         with:
           pattern: behave-feats-*
@@ -184,7 +193,8 @@ jobs:
       - name: Score (before / after, development / held-out)
         run: |
           set -o pipefail
-          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json | tee behave.txt
+          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json --dart "$(command -v dart)" \
+            --fight-head fight_head.json | tee behave.txt
           { echo '## CCTV behaviour alerts (openly licensed sets)'; echo; sed -n '/^| type/,$p' behave.txt; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         continue-on-error: true
@@ -193,6 +203,122 @@ jobs:
           path: |
             behave.json
             behave.txt
+            fight_head.json
+          retention-days: 7
+
+  # cctv-c: X3D-XS -> ONNX for the Shop Box (onnxruntime, no torch on the
+  # box); accepted only when its logits equal torch's (x3d_export.py)
+  x3donnx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (CPU torch + PyTorchVideo + onnx)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.3.1 torchvision==0.18.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install pytorchvideo==0.1.5 fvcore iopath onnx==1.16.2 onnxruntime==1.19.2 "numpy==1.26.4" opencv-python-headless==4.10.0.84
+      - name: Weights (SHA-256 verified) + export + parity
+        run: |
+          curl -sSfL --retry 6 --retry-all-errors --retry-delay 30 -o /tmp/X3D_XS.pyth \
+            https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/X3D_XS.pyth
+          echo "6dafc96144c88f800b190d2cb179ff69b8fd48c40afd4deca6c1e61f76fdfe86  /tmp/X3D_XS.pyth" | sha256sum -c -
+          mkdir -p onnx
+          python tools/cctvacc/behave/x3d_export.py --weights /tmp/X3D_XS.pyth --out onnx/x3d_xs.onnx
+          cat onnx/x3d_xs.onnx.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x3d-onnx
+          path: onnx
+          retention-days: 5
+
+  # cctv-c: the fight check IN THE SHOP BOX CODE (shopbox/fight.py: flow
+  # gate + X3D ONNX + the heads fit on the development half) on the
+  # HELD-OUT bus clips + MEVA (false alerts per camera-hour), with its cost
+  fight-edge:
+    needs: [score, x3donnx]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Shop Box runtime deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt pyyaml==6.0.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg p7zip-full p7zip-rar unrar >/dev/null || \
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg p7zip-full >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: x3d-onnx
+          path: onnx
+      - uses: actions/download-artifact@v4
+        with:
+          name: cctv-behave
+          path: res
+      - name: Person model (SHA-256 verified)
+        run: cd edge/shopbox && python -m shopbox.model_fetch models/yolox_nano.onnx
+      - name: Bus + MEVA clips (checked; never committed) -> the edge fight check
+        run: |
+          set -o pipefail
+          python tools/cctvacc/behave/fetch_sets.py --set bus --out "$RUNNER_TEMP/media" --list bus.json
+          python tools/cctvacc/behave/fetch_sets.py --set meva --out "$RUNNER_TEMP/media" --list meva.json
+          python -c "import json;json.dump(json.load(open('bus.json'))+json.load(open('meva.json')),open('items.json','w'))"
+          cd edge/shopbox && python -m shopbox.fight bench --onnx ../../onnx/x3d_xs.onnx \
+            --head ../../res/fight_head.json --items ../../items.json \
+            --yolox models/yolox_nano.onnx --configs "1.6:0.6,1.6:0,4:0,6:0" --out ../../fight_edge.json | tail -80
+      - name: Delete the media
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/media"
+      - name: Summary
+        if: always()
+        run: |
+          { echo '## Fight check in the Shop Box code (held-out)'; echo '```'; cat fight_edge.json | head -60; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fight-edge
+          path: fight_edge.json
+          retention-days: 7
+
+  # cctv-c: the fight check's cost per frame on the Shop Box's two systems
+  fight-cost:
+    needs: [score, x3donnx]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Shop Box runtime deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: x3d-onnx
+          path: onnx
+      - uses: actions/download-artifact@v4
+        with:
+          name: cctv-behave
+          path: res
+      - name: Cost (synthetic frames, no media)
+        working-directory: edge/shopbox
+        run: python -m shopbox.fight cost --onnx ../../onnx/x3d_xs.onnx --head ../../res/fight_head.json --out ../../fight_cost_${{ matrix.os }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fight-cost-${{ matrix.os }}
+          path: fight_cost_${{ matrix.os }}.json
           retention-days: 7
 
   # cctv-b: contact sheets of every MEVA alert scored FALSE, for a person to

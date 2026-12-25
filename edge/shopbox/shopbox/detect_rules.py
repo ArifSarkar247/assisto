@@ -81,6 +81,12 @@ CROSS_MARGIN = 0.02          # in / out counts only clear of the line (no jitter
 DWELL_KEEP_SCORE = 1.0       # a visit already seen keeps going on a weaker box (1.0 = off: no gain measured)
 CROWD_SCORE = 0.3            # people counted for a crowd (box score floor)
 CROWD_KEEP_S = 20.0          # a crowd survives a short dip below crowd_n
+# cctv-c: count calibration for FAR (small) people: a box shorter than
+# CROWD_SMALL_H of the picture also counts from CROWD_SMALL_SCORE (a far
+# person scores low on the full picture). 0 = off. Measured on MEVA by
+# tools/cctvacc/behave (CI); Shop Box only (not in cctv_thresholds.json).
+CROWD_SMALL_SCORE = 0.0
+CROWD_SMALL_H = 0.12
 VEH_START_SCORE = 0.0        # a parking stay / a line track counts only once one
                              # of its boxes reached this score (weak boxes keep it)
 VEH_PRESENT_FRAC = 0.0       # a parking alert needs the vehicle in this share of the
@@ -372,6 +378,8 @@ class ZoneRules:
                 low = min(low, DWELL_KEEP_SCORE)
             if _opt_num(opts, "crowd_n", 0, 0, 50) > 0:
                 low = min(low, CROWD_SCORE)
+                if CROWD_SMALL_SCORE > 0:
+                    low = min(low, CROWD_SMALL_SCORE)
         return low
 
     @property
@@ -584,7 +592,9 @@ class ZoneRules:
                 strong = [b for b in all_in if len(b) < 5 or float(b[4]) >= min_score]
                 in_zone = [b for b in all_in if len(b) < 5 or float(b[4]) >= floor]
                 crowd_boxes = [b for b in all_in if len(b) < 5
-                               or float(b[4]) >= min(min_score, CROWD_SCORE)]
+                               or float(b[4]) >= min(min_score, CROWD_SCORE)
+                               or (CROWD_SMALL_SCORE > 0 and b[3] - b[1] < CROWD_SMALL_H
+                                   and float(b[4]) >= CROWD_SMALL_SCORE)]
                 if z["type"] == "post":
                     # cctvdet3: a lone WEAK box (a shadow, a poster) must be
                     # seen POST_WEAK_HITS checks in a row to count as manned;

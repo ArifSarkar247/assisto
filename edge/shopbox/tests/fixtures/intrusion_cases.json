@@ -1,0 +1,509 @@
+{
+ "_doc": "cctv-c: shared restricted-zone cases - the Shop Box (edge/shopbox/tests/test_cctvc_phone_parity.py: analyzer._inside_restricted, zoomtile.zone_crop_box) and the phone (app/test/phone_intrusion_test.dart: boxInRestricted, restrictedCrop) must give these answers.",
+ "zones": {
+  "floor": [
+   [
+    0.0,
+    0.6
+   ],
+   [
+    1.0,
+    0.6
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ]
+  ],
+  "wall": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.62
+   ],
+   [
+    0.0,
+    0.62
+   ]
+  ],
+  "door": [
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.6,
+    0.4
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    0.4,
+    0.8
+   ]
+  ],
+  "tri": [
+   [
+    0.1,
+    0.9
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    0.9,
+    0.9
+   ]
+  ],
+  "corner": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.3,
+    0.0
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    0.0,
+    0.3
+   ]
+  ]
+ },
+ "inside": [
+  {
+   "zone": "floor",
+   "box": [
+    0.4,
+    0.2,
+    0.5,
+    0.7
+   ],
+   "foot": true,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.6,
+    0.3,
+    0.8,
+    0.9
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.79
+   ],
+   "foot": true,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.81
+   ],
+   "foot": true,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": false
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.42,
+    0.5,
+    0.58,
+    0.95
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.3,
+    0.35,
+    0.7,
+    0.85
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "floor",
+   "box": [
+    0.05,
+    0.5,
+    0.2,
+    0.89
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.4,
+    0.2,
+    0.5,
+    0.7
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.6,
+    0.3,
+    0.8,
+    0.9
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.79
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.81
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.42,
+    0.5,
+    0.58,
+    0.95
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.3,
+    0.35,
+    0.7,
+    0.85
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "wall",
+   "box": [
+    0.05,
+    0.5,
+    0.2,
+    0.89
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.4,
+    0.2,
+    0.5,
+    0.7
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.6,
+    0.3,
+    0.8,
+    0.9
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": false
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.79
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.81
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": false
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.42,
+    0.5,
+    0.58,
+    0.95
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.3,
+    0.35,
+    0.7,
+    0.85
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "door",
+   "box": [
+    0.05,
+    0.5,
+    0.2,
+    0.89
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": false
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.4,
+    0.2,
+    0.5,
+    0.7
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.6,
+    0.3,
+    0.8,
+    0.9
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.79
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.45,
+    0.3,
+    0.55,
+    0.81
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.0,
+    0.0,
+    0.1,
+    0.1
+   ],
+   "foot": false,
+   "centroid": false,
+   "grid": false
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.42,
+    0.5,
+    0.58,
+    0.95
+   ],
+   "foot": false,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.3,
+    0.35,
+    0.7,
+    0.85
+   ],
+   "foot": true,
+   "centroid": true,
+   "grid": true
+  },
+  {
+   "zone": "tri",
+   "box": [
+    0.05,
+    0.5,
+    0.2,
+    0.89
+   ],
+   "foot": true,
+   "centroid": false,
+   "grid": false
+  }
+ ],
+ "crops": [
+  {
+   "zone": "floor",
+   "crop": null
+  },
+  {
+   "zone": "wall",
+   "crop": null
+  },
+  {
+   "zone": "door",
+   "crop": [
+    0.37,
+    0.34,
+    0.63,
+    0.86
+   ]
+  },
+  {
+   "zone": "tri",
+   "crop": null
+  },
+  {
+   "zone": "corner",
+   "crop": [
+    0,
+    0,
+    0.345,
+    0.345
+   ]
+  }
+ ]
+}

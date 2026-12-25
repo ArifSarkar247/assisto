@@ -22,7 +22,13 @@ and a threshold sweep costs nothing:
     pz  (MEVA, 3-fps frames) person boxes of the restricted zone's zoomed
         crop (analyzer.zone_crop), full-frame coordinates
     pt  (MEVA, once a second) person boxes of the 2 x 2 overlapping tiles
-        (analyzer.tile_boxes) for crowd counting
+        (analyzer.tile_boxes) for crowd counting; 6th number = the tile
+        (0, 1 = the top row)
+    pf  (MEVA, once a second) cctv-c: person boxes of the 3 small tiles
+        across the top band (zoomtile.far_boxes) - far people
+    pm  (MEVA, 3-fps frames) cctv-c: the PHONE camera's motion decision
+        (motion_gate.PhoneMotion = shop_motion.dart MotionDetector.feedGrid
+        with the pixel check) on the same frames - the phone replay
     g   (MEVA) the HUMAN person boxes of Kitware's KPF tracks at that frame
     dk  (MEVA, every 12th frame) simulated low light: person boxes on the
         darkened frame for each night pre-processing candidate
@@ -298,6 +304,9 @@ def process(item, det, pose, out_dir):
     if meva:
         gt = meva_gt(item, item.get("w") or 1920, item.get("h") or 1072)
     motion = MotionDetector(min_area_frac=DetectionConfig().motion_min_area_frac) if meva else None
+    from shopbox.motion_gate import PhoneMotion
+
+    pmotion = PhoneMotion(pixel=True) if meva else None
     zone = None
     if meva and gt:
         from gtzone import pick_zone
@@ -332,13 +341,16 @@ def process(item, det, pose, out_dir):
                 m = motion.update(downscale(f, 640), None)
                 row["m"] = [int(m.motion), int(m.warming_up), int(m.scene_change),
                             round(float(m.changed_frac), 4)]
+                row["pm"] = int(bool(pmotion.feed(g)))
             fr30 = int(round(t * 30.0))
             row["g"] = gt.get(fr30) or gt.get(fr30 + 1) or gt.get(fr30 - 1) or []
             if k % 6 == 0:                # crowd tiles (analyzer.tile_boxes), once a second
-                from shopbox.zoomtile import tile_boxes
+                from shopbox.zoomtile import far_boxes, tile_boxes
 
-                row["pt"] = [[r4(b[0]), r4(b[1]), r4(b[2]), r4(b[3]), round(b[4], 3)]
+                row["pt"] = [[r4(b[0]), r4(b[1]), r4(b[2]), r4(b[3]), round(b[4], 3), b[5]]
                              for b in tile_boxes(det, f, CACHE_THR)]
+                row["pf"] = [[r4(b[0]), r4(b[1]), r4(b[2]), r4(b[3]), round(b[4], 3), b[5]]
+                             for b in far_boxes(det, f, CACHE_THR)]
             if zone and k % 2 == 0:       # the restricted zone's zoomed second look
                 from shopbox.zoomtile import zone_crop
 

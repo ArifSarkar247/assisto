@@ -114,6 +114,41 @@ Future<PersonDetect?> guardPersonDetector({double threshold = kPersonScoreDay}) 
   };
 }
 
+/// cctv-c: one model run on a REGION of a photo ([crop] = x1, y1, x2, y2,
+/// 0..1) — the restricted zone's zoomed second look (phone_intrusion.dart).
+/// Raw boxes in WHOLE-photo coordinates (no night 2-picture rule: the zone
+/// rule counts its own checks). [lastCropMs] = the native time of the last
+/// run (cost). Null when the model is not available.
+typedef CropDetect = Future<List<List<double>>?> Function(Uint8List jpeg, List<double> crop);
+
+int? lastCropMs;
+
+Future<CropDetect?> guardCropDetector({double threshold = kPersonScoreDay}) async {
+  try {
+    final ok = await _channel.invokeMethod<bool>('available');
+    if (ok != true) return null;
+  } catch (_) {
+    return null;
+  }
+  final path = await ensureGuardModel();
+  if (path == null) return null;
+  return (Uint8List jpeg, List<double> crop) async {
+    try {
+      final r = await _channel.invokeMapMethod<String, dynamic>('detect',
+          {'model': path, 'jpeg': jpeg, 'thr': threshold, 'crop': crop, ...kGuardNightArgs});
+      if (r == null || r['ok'] != true) return null;
+      final ms = r['ms'];
+      if (ms is num) lastCropMs = ms.round();
+      return [
+        for (final b in (r['boxes'] as List? ?? const []))
+          if (b is List && b.length >= 5) [for (final v in b) (v as num).toDouble()]
+      ];
+    } catch (_) {
+      return null;
+    }
+  };
+}
+
 Future<void> closeGuardDetector() async {
   try {
     await _channel.invokeMethod<bool>('close');
