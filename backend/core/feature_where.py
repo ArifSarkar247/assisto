@@ -138,6 +138,9 @@ WHERE = {
     "vault_phone_first": (
         "Menu ☰ → Tools → Documents (files stay on this phone; \"Move my documents to this phone\" appears once if old server copies exist)",
         "মেনু ☰ → টুলস → ডকুমেন্টস (ফাইল এই ফোনেই থাকে; পুরোনো সার্ভার কপি থাকলে একবার \"আমার কাগজ এই ফোনে আনুন\" আসে)"),
+    "sales_setup_interview": (
+        "Not in the app yet — server only until the owner's yes on mockup 81 (Business → AI sales → 5-minute setup)",
+        "অ্যাপে এখনো নেই — নকশা ৮১-তে হ্যাঁ না পাওয়া পর্যন্ত শুধু সার্ভার (বিজনেস → AI সেলস → ৫ মিনিটে সেটআপ)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),

@@ -2382,6 +2382,11 @@ class OwnerPolicy(models.Model):
     returns = models.TextField(blank=True, default="")
     hours = models.CharField(max_length=160, blank=True, default="")
     payment_note = models.TextField(blank=True, default="")
+    # sales-setup (REMAINING_WORK new-2): the shop's own address (the AI used
+    # to guess it from the FAQ) + the setup-interview questions the owner
+    # answered "later" (core.bizai_setup). Additive; blank = not set.
+    shop_address = models.CharField(max_length=200, blank=True, default="")
+    setup_skipped = models.JSONField(default=list, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
 

@@ -138,6 +138,13 @@ def policies_for(business, agent):
     ht = BZ.hours_text(agent.hours)
     if ht:
         out["hours"] = ht
+    elif pol and (pol.hours or "").strip():
+        # sales-setup (new-2): the owner's own opening-hours line when the
+        # agent has no structured hours
+        out["hours"] = pol.hours.strip()
+    if pol and (getattr(pol, "shop_address", "") or "").strip():
+        # sales-setup (new-2): the shop's own address field (never guessed)
+        out["address"] = pol.shop_address.strip()
     return out
 
 
