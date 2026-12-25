@@ -124,6 +124,22 @@ class ContractPriceTests(TestCase):
             self.assertGreaterEqual(value_bdt, cost_bdt / pricing.MARGIN_NET_FLOOR, pages)
             self.assertGreaterEqual(value_bdt, cost_bdt * 1.4, pages)
 
+    def test_forty_percent_rule_on_the_routers_real_model(self):
+        """ai-price-audit: the 40 % check runs on the model the LIVE router
+        really uses for the medium tier (Opus by default) — the old version
+        of this test priced Sonnet and passed while the real worst case did
+        not. Below 40 % is allowed only while the row waits for the owner's
+        money decision (ai_price_audit.KNOWN_GAPS,
+        owner_actions/AI_PRICE_AUDIT_BN.md)."""
+        from core import ai_price_audit as A
+        from core import ai_router as R
+        conf = R.cfg()
+        row = next(r for r in A.own_priced_rows(conf) if r["id"] == "contract_ai")
+        self.assertEqual(row["worst_model"], max(
+            (C2 for C2 in row["models"]), key=lambda m: m["cost_usd"])["model"])
+        self.assertIn(conf["models"]["anthropic_medium"], [m["model"] for m in row["models"]])
+        self.assertTrue(row["ok"] or "contract_ai" in A.KNOWN_GAPS, row)
+
     def test_billed_here_never_twice(self):
         from core import ai_levels_service as ALS
         self.assertTrue(ALS.exempt("contract.ai"))
