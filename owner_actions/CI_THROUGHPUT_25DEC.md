@@ -61,3 +61,19 @@ the cap — a money decision, not taken.
 ## Proof
 
 Before (25 Dec 01:31 UTC, live snapshot): 48 runs open, **21 jobs running, 87 jobs queued**.
+
+After (25 Dec 01:36 → 03:20 UTC, 22 snapshots every ~5 min): **17–21 jobs running** (almost always
+20), 84–120 queued. As expected the cap stays 20 — these changes decide *which* jobs hold the 20
+slots (gates/merges never thrown away, one bench at a time, no docs-only runs, superseded branch
+runs cancelled). They act on other branches only after this branch reaches main and those branches
+pick up the new workflow files.
+
+Proof on ci/ci-throughput:
+- (a) docs-only push `f6046ac53` (and this one): **no run started**; the first push `e170e04a3`
+  (`[skip ci]`) also started nothing.
+- (b) code push `e0a58f8cb`: `checks` run 51702654005 started; `changes` printed
+  "concurrency rules ok (53 workflows…)"; backend and flutter-static green (it waited ~76 min in the
+  queue for backend). The remaining flutter-test shards were cancelled by hand to give the slots back
+  (this branch changes no app code).
+- (c) superseding push: `checks` run 51702583431 (`3381bc4f5`, queued) was **cancelled** by the
+  newer run 51702654005 on the same branch.
