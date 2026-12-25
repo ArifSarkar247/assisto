@@ -2471,7 +2471,7 @@ Widget taskCalendarWeek(BuildContext c, bool bn) {
       ? ['শনি ২', 'রবি ৩', 'সোম ৪', 'মঙ্গল ৫', 'বুধ ৬', 'বৃহঃ ৭', 'শুক্র ৮']
       : ['Sat 2', 'Sun 3', 'Mon 4', 'Tue 5', 'Wed 6', 'Thu 7', 'Fri 8'];
   final items = <int, List<String>>{
-    1: [s(bn, 'বাক্স কেনা ✓', 'Buy boxes ✓')],
+    1: [s(bn, 'বাক্স কেনা (শেষ)', 'Buy boxes (done)')],
     3: [s(bn, 'বাড়িওয়ালাকে জানানো', 'Tell the landlord')],
     6: [s(bn, 'ভ্যান ঠিক করা', 'Book the van'), s(bn, 'চাবি হস্তান্তর', 'Hand over keys')],
   };
@@ -2591,9 +2591,9 @@ Widget salesSetup(BuildContext c, bool bn) => _baRow(
           tone: 'warn'),
     ]),
     _page(c, bn, title: s(bn, '৫ মিনিটে দোকান সেটআপ', '5-minute shop setup'), children: [
-      LinearProgressIndicator(value: 0.6, borderRadius: BorderRadius.circular(4)),
+      LinearProgressIndicator(value: 0.2, borderRadius: BorderRadius.circular(4)),
       _gap(Gap.xs),
-      _body(c, s(bn, 'প্রশ্ন ৩/৫', 'Question 3 of 5'), muted: true, small: true),
+      _body(c, s(bn, 'প্রশ্ন ১/৫', 'Question 1 of 5'), muted: true, small: true),
       _gap(Gap.sm),
       _note(c, Icons.smart_toy_rounded,
           s(bn, 'ঢাকার ভেতরে আর বাইরে ডেলিভারি চার্জ কত? জানা না থাকলে "পরে" লিখুন — তখন ক্রেতাকে বলব "দোকান নিশ্চিত করে জানাবে", কখনো ৳০ নয়।',
@@ -2602,8 +2602,7 @@ Widget salesSetup(BuildContext c, bool bn) => _baRow(
       _field(c, s(bn, 'ঢাকার ভেতরে', 'Inside Dhaka'), s(bn, '৳৬০', '৳60')),
       _field(c, s(bn, 'ঢাকার বাইরে', 'Outside Dhaka'), s(bn, '৳১২০', '৳120')),
       _group(c, [
-        _row(c, s(bn, 'দোকানের ঠিকানা', 'Shop address'), sub: s(bn, 'বাড়ি ১২, রোড ৩, মিরপুর ১০ ✓', 'House 12, Road 3, Mirpur 10 ✓'), leading: _bubble(c, Icons.storefront_rounded, size: 36)),
-        _row(c, s(bn, 'বাকি', 'Next'), sub: s(bn, 'খোলার সময় · পেমেন্ট (বিকাশ/নগদ/COD) · ফেরত-নীতি', 'Opening hours · payment (bKash/Nagad/COD) · returns'), leading: _bubble(c, Icons.pending_actions_rounded, size: 36)),
+        _row(c, s(bn, 'পরের প্রশ্ন', 'Next questions'), sub: s(bn, 'দোকানের ঠিকানা · খোলার সময় · পেমেন্ট (বিকাশ/নগদ/COD) · ফেরত-নীতি', 'Shop address · opening hours · payment (bKash/Nagad/COD) · returns'), leading: _bubble(c, Icons.pending_actions_rounded, size: 36)),
       ]),
       _gap(Gap.sm),
       _body(c, s(bn, 'প্রতিটি উত্তর আপনি দেখে "সেভ" চাপলে তবেই কাজে লাগে।', 'Each answer is used only after you review it and tap "Save".'), muted: true, small: true),
@@ -2741,13 +2740,13 @@ Widget vehicleSell(BuildContext c, bool bn) => _baRow(
         ),
       ),
       _gap(Gap.sm),
-      Center(child: Text('K7P-4QX', style: Theme.of(c).textTheme.headlineSmall?.copyWith(color: DsTokens.of(c).text, fontWeight: FontWeight.w700, letterSpacing: 2))),
+      Center(child: Text('K7P4 QXW2', style: Theme.of(c).textTheme.headlineSmall?.copyWith(color: DsTokens.of(c).text, fontWeight: FontWeight.w700, letterSpacing: 2))),
       Center(child: _body(c, s(bn, 'ক্রেতা Assisto-তে এই কোড দেবেন · ২৪ ঘণ্টা বৈধ', 'The buyer enters this code in Assisto · valid 24 hours'), muted: true, small: true)),
       _gap(Gap.md),
       _group(c, [
         _row(c, s(bn, 'ক্রেতা পাবেন', 'The buyer gets'), sub: s(bn, 'গাড়ি, ট্র্যাকার, লাইভ লোকেশন — আজ থেকে', 'Vehicle, tracker, live location — from today'), leading: _bubble(c, Icons.check_rounded, size: 32)),
         _row(c, s(bn, 'ক্রেতা পাবেন না', 'The buyer does not get'), sub: s(bn, 'আপনার আগের যাত্রা, ড্রাইভার, রিপোর্ট', 'Your past trips, drivers, reports'), leading: _bubble(c, Icons.block_rounded, size: 32)),
-        _row(c, s(bn, 'ইঞ্জিন-বন্ধ ক্ষমতা', 'Engine cut-off'), sub: s(bn, 'ক্রেতার কাছে আবার যাচাইয়ের পর চালু', 'Turned on again only after the buyer re-verifies'), leading: _bubble(c, Icons.power_settings_new_rounded, size: 32)),
+        _row(c, s(bn, 'ইঞ্জিন-বন্ধ ক্ষমতা', 'Engine cut-off'), sub: s(bn, 'ক্রেতা ট্র্যাকারের লেবেলের শেষ ৬টি সংখ্যা মিলিয়ে দিলে তবেই চালু', 'On only after the buyer enters the last 6 digits on the tracker label'), leading: _bubble(c, Icons.power_settings_new_rounded, size: 32)),
       ]),
       _gap(Gap.sm),
       _note(c, Icons.shield_rounded,
