@@ -57,6 +57,7 @@ tools/*
 !tools/itag/
 !tools/lp/
 !tools/quranshikhi/
+!tools/langcourse/
 tools/lp/**/*.mp3
 tools/lp/**/*.wav
 tools/lp/out/
@@ -105,3 +106,4 @@ tools/wakeword/real_clips/
 *.wakeword-clips.zip
 backend/agent_eval_reports/
 maptiles/
+tools/langcourse/**/__pycache__/

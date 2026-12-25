@@ -218,3 +218,16 @@ class EnglishApiTests(TestCase):
 
     def test_a_higher_english_level_is_not_served(self, _f):
         self.assertEqual(self.c.get(V + "/path/en/A2").status_code, 404)
+
+
+class EnglishBuildersTests(SimpleTestCase):
+    """tools/langcourse/en_a1: the committed JSON equals the builders' output."""
+
+    def test_committed_json_equals_builder_output(self):
+        import importlib.util
+        here = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "tools", "langcourse", "en_a1", "test_builders.py")
+        spec = importlib.util.spec_from_file_location("en_a1_test_builders", here)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.BuildersMatchCommittedJson("test_committed_json_equals_builder_output").test_committed_json_equals_builder_output()
