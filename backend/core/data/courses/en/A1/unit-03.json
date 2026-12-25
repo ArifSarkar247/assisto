@@ -1,0 +1,1671 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 3,
+ "id": "en-a1-u03",
+ "version": 1,
+ "title": {
+  "bn": "পরিবার ও মানুষ",
+  "en": "Family and people"
+ },
+ "can_do": {
+  "bn": "পরিবারের সদস্যদের নাম বলতে পারবেন; কার কয়জন ভাইবোন বা সন্তান আছে জিজ্ঞেস করে উত্তর দিতে পারবেন (have, has); my, your, his, her, our, their আর 's দিয়ে কার জিনিস বা কার আত্মীয় বলতে পারবেন; সহজ বিশেষণ দিয়ে মানুষের চেহারা ও স্বভাব বর্ণনা করতে পারবেন।",
+  "en": "Name the people in your family; ask and answer how many brothers, sisters or children someone has (have, has); say whose family member or thing it is with my, your, his, her, our, their and 's; describe people with simple adjectives."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরিবার",
+    "en": "Words: the family"
+   },
+   "intro": {
+    "bn": "বাংলায় চাচা, মামা, খালু, ফুপা — প্রত্যেকের আলাদা নাম। ইংরেজিতে এরা সবাই uncle; চাচি, মামি, খালা, ফুপু — সবাই aunt; আর চাচাতো, মামাতো, খালাতো, ফুপাতো ভাইবোন সবাই cousin। কোন দিকের আত্মীয় বোঝাতে বলুন: my mother's brother (মামা)।",
+    "en": "Bangla has a different word for each uncle and aunt. In English every one of them is an uncle or an aunt, and all their children are cousins. To show which side, say: my mother's brother."
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "father",
+     "pron_bn": "ফাদার",
+     "bn": "বাবা, আব্বা",
+     "en": "a man who has a child; your male parent",
+     "plural": "fathers",
+     "example": {
+      "target": "My father is a teacher.",
+      "bn": "আমার বাবা একজন শিক্ষক।",
+      "en": "My dad's job is teaching."
+     }
+    },
+    {
+     "id": "en-a1-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "mother",
+     "pron_bn": "মাদার",
+     "bn": "মা, আম্মা",
+     "en": "a woman who has a child; your female parent",
+     "plural": "mothers",
+     "example": {
+      "target": "My mother is a doctor.",
+      "bn": "আমার মা একজন ডাক্তার।",
+      "en": "My mum works as a doctor."
+     }
+    },
+    {
+     "id": "en-a1-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "parents",
+     "pron_bn": "প্যারেন্টস",
+     "bn": "মা-বাবা",
+     "en": "your mother and father together",
+     "plural": "parents",
+     "example": {
+      "target": "My parents live in Rangpur.",
+      "bn": "আমার মা-বাবা রংপুরে থাকেন।",
+      "en": "My mum and dad have their home in Rangpur."
+     }
+    },
+    {
+     "id": "en-a1-u03-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "brother",
+     "pron_bn": "ব্রাদার",
+     "bn": "ভাই",
+     "en": "a boy or man with the same parents as you",
+     "plural": "brothers",
+     "example": {
+      "target": "I have one brother.",
+      "bn": "আমার একজন ভাই আছে।",
+      "en": "There is a single boy in my family besides me."
+     }
+    },
+    {
+     "id": "en-a1-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "sister",
+     "pron_bn": "সিস্টার",
+     "bn": "বোন",
+     "en": "a girl or woman with the same parents as you",
+     "plural": "sisters",
+     "example": {
+      "target": "My sister is a student.",
+      "bn": "আমার বোন একজন ছাত্রী।",
+      "en": "My sister studies."
+     }
+    },
+    {
+     "id": "en-a1-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "son",
+     "pron_bn": "সান",
+     "bn": "ছেলে (সন্তান)",
+     "en": "a male child of a parent",
+     "plural": "sons",
+     "example": {
+      "target": "Their son is six years old.",
+      "bn": "তাদের ছেলের বয়স ছয় বছর।",
+      "en": "Their boy's age is six."
+     }
+    },
+    {
+     "id": "en-a1-u03-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "daughter",
+     "pron_bn": "ডটার",
+     "bn": "মেয়ে (সন্তান)",
+     "en": "a female child of a parent",
+     "plural": "daughters",
+     "example": {
+      "target": "Her daughter is a nurse.",
+      "bn": "তার মেয়ে একজন নার্স।",
+      "en": "Her girl works as a nurse."
+     }
+    },
+    {
+     "id": "en-a1-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "husband",
+     "pron_bn": "হাজব্যান্ড",
+     "bn": "স্বামী",
+     "en": "the man a woman is married to",
+     "plural": "husbands",
+     "example": {
+      "target": "Her husband is from Sylhet.",
+      "bn": "তার স্বামী সিলেট থেকে এসেছেন।",
+      "en": "Her partner's home town is Sylhet."
+     }
+    },
+    {
+     "id": "en-a1-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "wife",
+     "pron_bn": "ওয়াইফ",
+     "bn": "স্ত্রী",
+     "en": "the woman a man is married to",
+     "plural": "wives",
+     "example": {
+      "target": "His wife is a teacher.",
+      "bn": "তার স্ত্রী একজন শিক্ষিকা।",
+      "en": "His partner's job is teaching."
+     }
+    },
+    {
+     "id": "en-a1-u03-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "uncle",
+     "pron_bn": "আঙ্কেল",
+     "bn": "চাচা, মামা, খালু, ফুপা — সবাই uncle",
+     "en": "the brother of your mother or father, or your aunt's husband",
+     "plural": "uncles",
+     "example": {
+      "target": "My uncle lives in Cumilla.",
+      "bn": "আমার চাচা কুমিল্লায় থাকেন।",
+      "en": "My father's brother has his home in Cumilla."
+     }
+    },
+    {
+     "id": "en-a1-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "aunt",
+     "pron_bn": "আন্ট",
+     "bn": "চাচি, মামি, খালা, ফুপু — সবাই aunt",
+     "en": "the sister of your mother or father, or your uncle's wife",
+     "plural": "aunts",
+     "example": {
+      "target": "My aunt is very kind.",
+      "bn": "আমার খালা খুব ভালো মানুষ।",
+      "en": "My mother's sister is a nice person."
+     }
+    },
+    {
+     "id": "en-a1-u03-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "cousin",
+     "pron_bn": "কাজিন",
+     "bn": "চাচাতো, মামাতো, খালাতো বা ফুপাতো ভাই/বোন",
+     "en": "the child of your uncle or aunt",
+     "plural": "cousins",
+     "example": {
+      "target": "My cousin is my best friend.",
+      "bn": "আমার খালাতো বোন আমার সবচেয়ে কাছের বন্ধু।",
+      "en": "My aunt's daughter is my closest friend."
+     }
+    },
+    {
+     "id": "en-a1-u03-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "grandfather",
+     "pron_bn": "গ্র্যান্ডফাদার",
+     "bn": "দাদা, নানা",
+     "en": "the father of your father or mother",
+     "plural": "grandfathers",
+     "example": {
+      "target": "My grandfather is seventy years old.",
+      "bn": "আমার দাদার বয়স সত্তর বছর।",
+      "en": "My father's father is seventy."
+     }
+    },
+    {
+     "id": "en-a1-u03-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "grandmother",
+     "pron_bn": "গ্র্যান্ডমাদার",
+     "bn": "দাদি, নানি",
+     "en": "the mother of your father or mother",
+     "plural": "grandmothers",
+     "example": {
+      "target": "My grandmother lives with us.",
+      "bn": "আমার দাদি আমাদের সাথে থাকেন।",
+      "en": "My father's mother shares our home."
+     }
+    },
+    {
+     "id": "en-a1-u03-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "family",
+     "pron_bn": "ফ্যামিলি",
+     "bn": "পরিবার",
+     "en": "parents, children and other relatives as a group",
+     "plural": "families",
+     "example": {
+      "target": "My family is big.",
+      "bn": "আমার পরিবার বড়।",
+      "en": "There are a lot of people in my household."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মানুষের বর্ণনা",
+    "en": "Words: describing people"
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "have",
+     "pron_bn": "হ্যাভ",
+     "bn": "থাকা (আমার আছে); he/she/it-এর সাথে has",
+     "en": "to own something or to be related to someone; has with he/she/it",
+     "conj": {
+      "base": "have",
+      "s3": "has",
+      "ing": "having",
+      "past": "had"
+     },
+     "example": {
+      "target": "I have two cousins.",
+      "bn": "আমার দুজন কাজিন আছে।",
+      "en": "There are two cousins in my family."
+     }
+    },
+    {
+     "id": "en-a1-u03-n02",
+     "type": "word",
+     "pos": "adj",
+     "target": "tall",
+     "pron_bn": "টল",
+     "bn": "লম্বা",
+     "en": "higher than most people",
+     "example": {
+      "target": "My brother is very tall.",
+      "bn": "আমার ভাই খুব লম্বা।",
+      "en": "My brother is higher than most people."
+     }
+    },
+    {
+     "id": "en-a1-u03-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "short",
+     "pron_bn": "শর্ট",
+     "bn": "খাটো; ছোট (চুল)",
+     "en": "lower than most people; also small in length",
+     "example": {
+      "target": "My grandmother is short.",
+      "bn": "আমার দাদি খাটো।",
+      "en": "My grandmother is a small person."
+     }
+    },
+    {
+     "id": "en-a1-u03-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "young",
+     "pron_bn": "ইয়াং",
+     "bn": "কম বয়সী, তরুণ",
+     "en": "at an early age of life",
+     "example": {
+      "target": "Our teacher is young.",
+      "bn": "আমাদের শিক্ষক কম বয়সী।",
+      "en": "Our teacher is in his twenties."
+     }
+    },
+    {
+     "id": "en-a1-u03-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "old",
+     "pron_bn": "ওল্ড",
+     "bn": "বয়স্ক; পুরনো",
+     "en": "having lived for many years; also used for things",
+     "example": {
+      "target": "My grandfather is old but very active.",
+      "bn": "আমার দাদা বয়স্ক, কিন্তু খুব কর্মঠ।",
+      "en": "My grandfather has lived many years and still does a lot."
+     }
+    },
+    {
+     "id": "en-a1-u03-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "beautiful",
+     "pron_bn": "বিউটিফুল",
+     "bn": "সুন্দর",
+     "en": "very nice to look at",
+     "example": {
+      "target": "Your sister is beautiful.",
+      "bn": "তোমার বোন সুন্দর।",
+      "en": "Your sister is lovely to look at."
+     }
+    },
+    {
+     "id": "en-a1-u03-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "friendly",
+     "pron_bn": "ফ্রেন্ডলি",
+     "bn": "মিশুক, বন্ধুসুলভ",
+     "en": "kind and easy to talk to",
+     "example": {
+      "target": "My uncle is friendly.",
+      "bn": "আমার মামা মিশুক মানুষ।",
+      "en": "My uncle is easy to talk to."
+     }
+    },
+    {
+     "id": "en-a1-u03-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "quiet",
+     "pron_bn": "কোয়ায়েট",
+     "bn": "চুপচাপ, শান্ত",
+     "en": "speaking very little",
+     "example": {
+      "target": "My cousin is quiet.",
+      "bn": "আমার কাজিন চুপচাপ।",
+      "en": "My cousin talks very little."
+     }
+    },
+    {
+     "id": "en-a1-u03-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "married",
+     "pron_bn": "ম্যারিড",
+     "bn": "বিবাহিত",
+     "en": "having a husband or a wife",
+     "example": {
+      "target": "My sister is married.",
+      "bn": "আমার বোন বিবাহিত।",
+      "en": "My sister has a husband."
+     }
+    },
+    {
+     "id": "en-a1-u03-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "hair",
+     "pron_bn": "হেয়ার",
+     "bn": "চুল (গোনা যায় না — hairs নয়)",
+     "en": "what grows on your head; it stays singular here",
+     "plural": "-",
+     "example": {
+      "target": "My mother has long hair.",
+      "bn": "আমার মায়ের লম্বা চুল।",
+      "en": "My mum's hair is long."
+     }
+    },
+    {
+     "id": "en-a1-u03-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "eye",
+     "pron_bn": "আই",
+     "bn": "চোখ",
+     "en": "the part of the face you see with",
+     "plural": "eyes",
+     "example": {
+      "target": "She has big eyes.",
+      "bn": "তার চোখ বড় বড়।",
+      "en": "Her eyes are large."
+     }
+    },
+    {
+     "id": "en-a1-u03-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "black",
+     "pron_bn": "ব্ল্যাক",
+     "bn": "কালো",
+     "en": "the darkest colour, like the night",
+     "example": {
+      "target": "He has black hair.",
+      "bn": "তার চুল কালো।",
+      "en": "His hair is dark."
+     }
+    },
+    {
+     "id": "en-a1-u03-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "long",
+     "pron_bn": "লং",
+     "bn": "লম্বা (দৈর্ঘ্যে)",
+     "en": "big from one end to the other",
+     "example": {
+      "target": "Her hair is long.",
+      "bn": "তার চুল লম্বা।",
+      "en": "Her hair reaches far down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পরিবার নিয়ে প্রশ্ন ও উত্তর",
+    "en": "Phrases: questions and answers about family"
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How many brothers and sisters do you have?",
+     "pron_bn": "হাউ মেনি ব্রাদার্স অ্যান্ড সিস্টার্স ডু ইউ হ্যাভ",
+     "bn": "আপনার কয়জন ভাইবোন?",
+     "en": "What is the number of brothers and sisters in your family?",
+     "example": {
+      "target": "Rafi, how many brothers and sisters do you have?",
+      "bn": "রাফি, তোমার কয়জন ভাইবোন?",
+      "en": "Rafi, what is the number of your brothers and sisters?"
+     }
+    },
+    {
+     "id": "en-a1-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have two brothers and one sister.",
+     "pron_bn": "আই হ্যাভ টু ব্রাদার্স অ্যান্ড ওয়ান সিস্টার",
+     "bn": "আমার দুই ভাই আর এক বোন।",
+     "en": "My family has two boys and a girl besides me.",
+     "example": {
+      "target": "I have two brothers and one sister, and I am the youngest.",
+      "bn": "আমার দুই ভাই আর এক বোন, আমি সবার ছোট।",
+      "en": "Besides me there are two boys and a girl; I am the baby of the family."
+     }
+    },
+    {
+     "id": "en-a1-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Are you married?",
+     "pron_bn": "আর ইউ ম্যারিড",
+     "bn": "আপনি কি বিবাহিত?",
+     "en": "Do you have a husband or a wife?",
+     "example": {
+      "target": "Excuse me, are you married?",
+      "bn": "মাফ করবেন, আপনি কি বিবাহিত?",
+      "en": "Sorry, do you have a husband or a wife?"
+     }
+    },
+    {
+     "id": "en-a1-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have a son and a daughter.",
+     "pron_bn": "আই হ্যাভ আ সান অ্যান্ড আ ডটার",
+     "bn": "আমার একটা ছেলে আর একটা মেয়ে।",
+     "en": "I am the parent of one boy and one girl.",
+     "example": {
+      "target": "I am married and I have a son and a daughter.",
+      "bn": "আমি বিবাহিত, আমার একটা ছেলে আর একটা মেয়ে।",
+      "en": "I have a wife, a boy and a girl."
+     }
+    },
+    {
+     "id": "en-a1-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Who is this?",
+     "pron_bn": "হু ইজ দিস",
+     "bn": "ইনি কে?",
+     "en": "Can you tell me this person's name?",
+     "example": {
+      "target": "Who is this in the photo?",
+      "bn": "ছবিতে ইনি কে?",
+      "en": "Which person is this in the picture?"
+     }
+    },
+    {
+     "id": "en-a1-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What is your mother's name?",
+     "pron_bn": "হোয়াট ইজ ইওর মাদার্স নেম",
+     "bn": "আপনার মায়ের নাম কী?",
+     "en": "What do people call your mum?",
+     "example": {
+      "target": "Excuse me, what is your mother's name?",
+      "bn": "মাফ করবেন, আপনার মায়ের নাম কী?",
+      "en": "Sorry, what is your mum called?"
+     }
+    },
+    {
+     "id": "en-a1-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "He looks like his father.",
+     "pron_bn": "হি লুকস লাইক হিজ ফাদার",
+     "bn": "সে দেখতে তার বাবার মতো।",
+     "en": "His face is similar to his dad's face.",
+     "example": {
+      "target": "Sakib is tall. He looks like his father.",
+      "bn": "সাকিব লম্বা। সে দেখতে তার বাবার মতো।",
+      "en": "Sakib is tall, just like his dad."
+     }
+    },
+    {
+     "id": "en-a1-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am an only child.",
+     "pron_bn": "আই অ্যাম অ্যান ওনলি চাইল্ড",
+     "bn": "আমি মা-বাবার একমাত্র সন্তান।",
+     "en": "My parents have just one child: me.",
+     "example": {
+      "target": "I am an only child, so my cousins are like brothers.",
+      "bn": "আমি একমাত্র সন্তান, তাই কাজিনরা আমার ভাইয়ের মতো।",
+      "en": "My parents have just me, so my cousins feel like brothers."
+     }
+    },
+    {
+     "id": "en-a1-u03-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "We live together.",
+     "pron_bn": "উই লিভ টুগেদার",
+     "bn": "আমরা একসাথে থাকি।",
+     "en": "We share one home.",
+     "example": {
+      "target": "My grandmother and my parents live together.",
+      "bn": "আমার দাদি আর মা-বাবা একসাথে থাকেন।",
+      "en": "My grandmother shares a home with my parents."
+     }
+    },
+    {
+     "id": "en-a1-u03-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This is my family.",
+     "pron_bn": "দিস ইজ মাই ফ্যামিলি",
+     "bn": "এ আমার পরিবার।",
+     "en": "Let me show you my relatives.",
+     "example": {
+      "target": "This is my family in Rajshahi.",
+      "bn": "এ রাজশাহীতে আমার পরিবার।",
+      "en": "Here are my relatives in Rajshahi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার পরিবার",
+    "en": "Sentences: my family"
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My father is a farmer in Rangpur.",
+     "pron_bn": "মাই ফাদার ইজ আ ফার্মার ইন রংপুর",
+     "bn": "আমার বাবা রংপুরে একজন কৃষক।",
+     "en": "My dad grows crops in Rangpur.",
+     "example": {
+      "target": "My father is a farmer in Rangpur and my mother is a teacher.",
+      "bn": "আমার বাবা রংপুরে কৃষক আর মা শিক্ষিকা।",
+      "en": "My dad farms in Rangpur and my mum teaches."
+     }
+    },
+    {
+     "id": "en-a1-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My sister's name is Mitu.",
+     "pron_bn": "মাই সিস্টার্স নেম ইজ মিতু",
+     "bn": "আমার বোনের নাম মিতু।",
+     "en": "People call my sister Mitu.",
+     "example": {
+      "target": "My sister's name is Mitu and she is ten.",
+      "bn": "আমার বোনের নাম মিতু, তার বয়স দশ।",
+      "en": "My sister is called Mitu and her age is ten."
+     }
+    },
+    {
+     "id": "en-a1-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Our grandmother lives with us.",
+     "pron_bn": "আওয়ার গ্র্যান্ডমাদার লিভস উইথ আস",
+     "bn": "আমাদের দাদি আমাদের সাথে থাকেন।",
+     "en": "Our father's mother shares our home.",
+     "example": {
+      "target": "Our grandmother lives with us in Dhanmondi.",
+      "bn": "আমাদের দাদি ধানমন্ডিতে আমাদের সাথে থাকেন।",
+      "en": "Our father's mother shares our home in Dhanmondi."
+     }
+    },
+    {
+     "id": "en-a1-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My uncle has three children.",
+     "pron_bn": "মাই আঙ্কেল হ্যাজ থ্রি চিলড্রেন",
+     "bn": "আমার চাচার তিনটা সন্তান।",
+     "en": "My father's brother is a parent of three.",
+     "example": {
+      "target": "My uncle has three children: two sons and a daughter.",
+      "bn": "আমার চাচার তিন সন্তান: দুই ছেলে আর এক মেয়ে।",
+      "en": "My father's brother is a parent of two boys and a girl."
+     }
+    },
+    {
+     "id": "en-a1-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Her husband is tall and friendly.",
+     "pron_bn": "হার হাজব্যান্ড ইজ টল অ্যান্ড ফ্রেন্ডলি",
+     "bn": "তার স্বামী লম্বা আর মিশুক।",
+     "en": "The man she is married to is tall and easy to talk to.",
+     "example": {
+      "target": "Mina's husband is tall and friendly.",
+      "bn": "মিনার স্বামী লম্বা আর মিশুক।",
+      "en": "The man Mina married is tall and easy to talk to."
+     }
+    },
+    {
+     "id": "en-a1-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Their son is ten years old.",
+     "pron_bn": "দেয়ার সান ইজ টেন ইয়ার্স ওল্ড",
+     "bn": "তাদের ছেলের বয়স দশ বছর।",
+     "en": "The age of their boy is ten.",
+     "example": {
+      "target": "Their son is ten years old and their daughter is seven.",
+      "bn": "তাদের ছেলের বয়স দশ, মেয়ের সাত।",
+      "en": "Their boy is ten and their girl is seven."
+     }
+    },
+    {
+     "id": "en-a1-u03-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My brother is not married.",
+     "pron_bn": "মাই ব্রাদার ইজ নট ম্যারিড",
+     "bn": "আমার ভাই এখনো বিয়ে করেনি।",
+     "en": "My brother has no wife.",
+     "example": {
+      "target": "My brother is not married, but my sister is.",
+      "bn": "আমার ভাই বিয়ে করেনি, কিন্তু বোন বিবাহিত।",
+      "en": "My brother has no wife, but my sister has a husband."
+     }
+    },
+    {
+     "id": "en-a1-u03-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She has long black hair.",
+     "pron_bn": "শি হ্যাজ লং ব্ল্যাক হেয়ার",
+     "bn": "তার লম্বা কালো চুল।",
+     "en": "Her hair is dark and goes far down.",
+     "example": {
+      "target": "My aunt is short and she has long black hair.",
+      "bn": "আমার খালা খাটো, তার লম্বা কালো চুল।",
+      "en": "My aunt is a small woman with dark, long hair."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: my, his, her, 's আর have, has",
+    "en": "Grammar: my, his, her, 's and have, has"
+   },
+   "explain": {
+    "bn": "১) কার জিনিস বা কার আত্মীয়: I → my, you → your, he → his, she → her, it → its, we → our, they → their। যেমন: my mother, your phone, our house।\n২) বাংলা 'তার' ছেলে-মেয়ে দুজনের জন্য, কিন্তু ইংরেজিতে আলাদা: ছেলের হলে his, মেয়ের হলে her। Rafi and his sister — Mina and her brother। 'Mina and his brother' ভুল।\n৩) নাম বা মানুষের পরে 's: Rafi's bag (রাফির ব্যাগ), my father's name (আমার বাবার নাম)। 'the bag of Rafi' বা 'Rafi bag' বলবেন না।\n৪) have (আছে): I, you, we, they-এর সাথে have; he, she, it ও একজন মানুষের সাথে has। I have a brother. My uncle has three children. 'She have' বা 'My father have' ভুল।\n৫) প্রশ্ন ও না-বোধকে does/doesn't-এর পরে আবার have: Does she have a son? He doesn't have a car। 'Does she has' ভুল।",
+    "en": "1) To say whose: I → my, you → your, he → his, she → her, it → its, we → our, they → their. Example: my mother, your phone, our house.\n2) Bangla 'tar' is for a man or a woman, but English has his (a man's) and her (a woman's). Rafi and his sister — Mina and her brother. 'Mina and his brother' is wrong.\n3) Put 's after a name or a person: Rafi's bag, my father's name. Do not say 'the bag of Rafi' or 'Rafi bag'.\n4) have: I, you, we, they take have; he, she, it and one person take has. I have a brother. My uncle has three children. 'She have' and 'My father have' are wrong.\n5) After does / doesn't use have again: Does she have a son? He doesn't have a car. 'Does she has' is wrong."
+   },
+   "table": [
+    [
+     "I",
+     "my",
+     "I have"
+    ],
+    [
+     "you",
+     "your",
+     "you have"
+    ],
+    [
+     "he",
+     "his",
+     "he has"
+    ],
+    [
+     "she",
+     "her",
+     "she has"
+    ],
+    [
+     "it",
+     "its",
+     "it has"
+    ],
+    [
+     "we",
+     "our",
+     "we have"
+    ],
+    [
+     "they",
+     "their",
+     "they have"
+    ],
+    [
+     "Rafi",
+     "Rafi's",
+     "Rafi has"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "my bag · your bag",
+     "pron_bn": "মাই ব্যাগ · ইওর ব্যাগ",
+     "bn": "আমার ব্যাগ · তোমার/আপনার ব্যাগ",
+     "en": "the bag that belongs to me · the one that belongs to you",
+     "example": {
+      "target": "This is my bag and that is your bag.",
+      "bn": "এটা আমার ব্যাগ আর ওটা তোমার ব্যাগ।",
+      "en": "This bag belongs to me; that one belongs to you."
+     }
+    },
+    {
+     "id": "en-a1-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "his phone · her phone",
+     "pron_bn": "হিজ ফোন · হার ফোন",
+     "bn": "তার (ছেলের) ফোন · তার (মেয়ের) ফোন",
+     "en": "a phone that belongs to a man · to a woman",
+     "example": {
+      "target": "Rafi has his phone and Mina has her phone.",
+      "bn": "রাফির কাছে তার ফোন, মিনার কাছে তার ফোন।",
+      "en": "Each of them, Rafi and Mina, holds their own phone."
+     }
+    },
+    {
+     "id": "en-a1-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "our house · their house",
+     "pron_bn": "আওয়ার হাউস · দেয়ার হাউস",
+     "bn": "আমাদের বাড়ি · তাদের বাড়ি",
+     "en": "the house that belongs to us · to them",
+     "example": {
+      "target": "Our house is small, but their house is big.",
+      "bn": "আমাদের বাড়ি ছোট, কিন্তু তাদের বাড়ি বড়।",
+      "en": "We own a small house; they own a large one."
+     }
+    },
+    {
+     "id": "en-a1-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Rafi's sister · my father's name",
+     "pron_bn": "রাফিজ সিস্টার · মাই ফাদার্স নেম",
+     "bn": "রাফির বোন · আমার বাবার নাম — নাম বা মানুষের পরে 's",
+     "en": "'s after a name or a person shows whose it is",
+     "example": {
+      "target": "Rafi's sister is my friend.",
+      "bn": "রাফির বোন আমার বন্ধু।",
+      "en": "The sister of Rafi is a friend of mine."
+     }
+    },
+    {
+     "id": "en-a1-u03-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have · she has",
+     "pron_bn": "আই হ্যাভ · শি হ্যাজ",
+     "bn": "আমার আছে · তার আছে — he, she, it-এর সাথে has",
+     "en": "have with I, you, we and they; has with he, she and it",
+     "example": {
+      "target": "I have a brother and she has two sisters.",
+      "bn": "আমার একজন ভাই আছে, আর তার দুই বোন।",
+      "en": "There is one brother in my family and two sisters in hers."
+     }
+    },
+    {
+     "id": "en-a1-u03-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Does she have a son?",
+     "pron_bn": "ডাজ শি হ্যাভ আ সান",
+     "bn": "তার কি ছেলে আছে? (does-এর পরে have, has নয়)",
+     "en": "a question with does uses have: is she the mother of a boy?",
+     "example": {
+      "target": "Does she have a son or a daughter?",
+      "bn": "তার কি ছেলে, না মেয়ে?",
+      "en": "Is her child a boy or a girl?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u03-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "have বা has লিখুন।",
+      "en": "Write have or has."
+     },
+     "explain": {
+      "bn": "Mina = she (একজন), তাই has।",
+      "en": "Mina = she (one person), so has."
+     },
+     "target": "Mina ___ two sisters.",
+     "answer": [
+      "has"
+     ]
+    },
+    {
+     "id": "en-a1-u03-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "তার (মেয়ের) = her, ভাইয়ের = brother's।",
+      "en": "Hers = her, the brother's name = brother's name."
+     },
+     "options": [
+      "Her brother name is Rafi.",
+      "Her brother's name is Rafi.",
+      "She brother's name is Rafi."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u03-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "নাদিয়া ও তার ভাই সম্পর্কে কোনটা ঠিক?",
+      "en": "Which is correct about Nadia and her brother?"
+     },
+     "explain": {
+      "bn": "নাদিয়া মেয়ে, তাই her brother।",
+      "en": "Nadia is a woman, so her brother."
+     },
+     "options": [
+      "Nadia and his brother are here.",
+      "Nadia and her brother are here.",
+      "Nadia and she brother are here."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u03-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "What + is + your father's name? — বাবার = father's।",
+      "en": "What + is + your father's name? — the father's name = father's name."
+     },
+     "answer": [
+      "What",
+      "is",
+      "your",
+      "father's",
+      "name?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: তাসনিমের পরিবার",
+    "en": "Reading: Tasnim's family"
+   },
+   "text": {
+    "target": "My name is Tasnim. I live in Mirpur with my family. There are six people in my family: my grandmother, my parents, my two brothers and me. My father works in a bank. My mother is a nurse at a hospital. My brothers are Sakib and Rakib. Sakib is eighteen and Rakib is twelve. My grandmother is old, but she is very active. My uncle and aunt live in Cumilla. Their daughter, Anika, is my cousin and my best friend.",
+    "bn": "আমার নাম তাসনিম। আমি পরিবারের সাথে মিরপুরে থাকি। আমার পরিবারে ছয়জন: দাদি, মা-বাবা, আমার দুই ভাই আর আমি। আমার বাবা একটা ব্যাংকে কাজ করেন। আমার মা একটা হাসপাতালের নার্স। আমার ভাইদের নাম সাকিব আর রাকিব। সাকিবের বয়স আঠারো, রাকিবের বারো। আমার দাদি বয়স্ক, কিন্তু খুব কর্মঠ। আমার চাচা-চাচি কুমিল্লায় থাকেন। তাঁদের মেয়ে আনিকা আমার কাজিন আর সবচেয়ে কাছের বন্ধু।",
+    "en": "Tasnim lives in Mirpur with her grandmother, her parents and her two brothers, Sakib (18) and Rakib (12). Her father works in a bank and her mother is a nurse. Her cousin Anika in Cumilla is her best friend."
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "nurse",
+     "pron_bn": "নার্স",
+     "bn": "নার্স",
+     "en": "a person who looks after sick people in a hospital",
+     "plural": "nurses",
+     "example": {
+      "target": "My mother is a nurse.",
+      "bn": "আমার মা একজন নার্স।",
+      "en": "My mum cares for sick people at work."
+     }
+    },
+    {
+     "id": "en-a1-u03-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "hospital",
+     "pron_bn": "হসপিটাল",
+     "bn": "হাসপাতাল",
+     "en": "a building where doctors and nurses help sick people",
+     "plural": "hospitals",
+     "example": {
+      "target": "My aunt works at a hospital.",
+      "bn": "আমার খালা একটা হাসপাতালে কাজ করেন।",
+      "en": "My aunt's job is in a place for sick people."
+     }
+    },
+    {
+     "id": "en-a1-u03-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "active",
+     "pron_bn": "অ্যাক্টিভ",
+     "bn": "কর্মঠ, সচল",
+     "en": "busy and moving a lot",
+     "example": {
+      "target": "My grandmother is old but active.",
+      "bn": "আমার দাদি বয়স্ক, কিন্তু কর্মঠ।",
+      "en": "My grandmother has lived many years but still does a lot."
+     }
+    },
+    {
+     "id": "en-a1-u03-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "best friend",
+     "pron_bn": "বেস্ট ফ্রেন্ড",
+     "bn": "সবচেয়ে কাছের বন্ধু",
+     "en": "the friend you like most",
+     "example": {
+      "target": "Anika is my best friend.",
+      "bn": "আনিকা আমার সবচেয়ে কাছের বন্ধু।",
+      "en": "Of all my friends, I like Anika most."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তাসনিমের পরিবারে পাঁচজন।",
+      "en": "There are five people in Tasnim's family."
+     },
+     "explain": {
+      "bn": "লেখায় আছে There are six people — ছয়জন।",
+      "en": "The text says there are six people."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আনিকা কে?",
+      "en": "Who is Anika?"
+     },
+     "explain": {
+      "bn": "Anika, is my cousin — সে তাসনিমের কাজিন।",
+      "en": "The text says Anika is my cousin."
+     },
+     "options": [
+      "Tasnim's cousin",
+      "Tasnim's sister",
+      "Tasnim's aunt"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u03-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তাসনিমের মা হাসপাতালে কাজ করেন।",
+      "en": "Tasnim's mother works at a hospital."
+     },
+     "explain": {
+      "bn": "My mother is a nurse at a hospital।",
+      "en": "My mother is a nurse at a hospital."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ফোনে পরিবারের ছবি",
+    "en": "Listening: a family photo on the phone"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Who is this in the photo?",
+     "bn": "ছবিতে ইনি কে?",
+     "en": "Which person is this in the picture?"
+    },
+    {
+     "spk": "B",
+     "text": "This is my brother, Shahin.",
+     "bn": "এ আমার ভাই, শাহিন।",
+     "en": "That is Shahin, my brother."
+    },
+    {
+     "spk": "A",
+     "text": "He is very tall! How old is he?",
+     "bn": "সে তো খুব লম্বা! তার বয়স কত?",
+     "en": "He is so tall! What is his age?"
+    },
+    {
+     "spk": "B",
+     "text": "He is twenty-six, and he is married.",
+     "bn": "তার বয়স ছাব্বিশ, আর সে বিবাহিত।",
+     "en": "His age is twenty-six and he has a wife."
+    },
+    {
+     "spk": "A",
+     "text": "And who is the little girl?",
+     "bn": "আর ছোট মেয়েটা কে?",
+     "en": "And the small girl — who is she?"
+    },
+    {
+     "spk": "B",
+     "text": "That's his daughter, Joya. She is three.",
+     "bn": "ও তার মেয়ে, জয়া। তার বয়স তিন।",
+     "en": "She is Joya, his girl; her age is three."
+    },
+    {
+     "spk": "A",
+     "text": "She looks like her mother.",
+     "bn": "সে দেখতে তার মায়ের মতো।",
+     "en": "Her face is like her mum's."
+    },
+    {
+     "spk": "B",
+     "text": "Yes! Her mother is my sister-in-law, Lipi. She is from Sylhet.",
+     "bn": "হ্যাঁ! তার মা আমার ভাবি, লিপি। সে সিলেটের মেয়ে।",
+     "en": "Right! Her mum, Lipi, is my brother's wife, and her home town is Sylhet."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u03-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "photo",
+     "pron_bn": "ফটো",
+     "bn": "ছবি (ক্যামেরা বা ফোনে তোলা)",
+     "en": "a picture you take with a camera or phone",
+     "plural": "photos",
+     "example": {
+      "target": "This is a photo of my family.",
+      "bn": "এটা আমার পরিবারের একটা ছবি।",
+      "en": "Here is a picture of my relatives."
+     }
+    },
+    {
+     "id": "en-a1-u03-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "little",
+     "pron_bn": "লিটল",
+     "bn": "ছোট্ট",
+     "en": "small, often young",
+     "example": {
+      "target": "The little baby is my cousin.",
+      "bn": "ছোট্ট বাচ্চাটা আমার কাজিন।",
+      "en": "That tiny child is my cousin."
+     }
+    },
+    {
+     "id": "en-a1-u03-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "sister-in-law",
+     "pron_bn": "সিস্টার-ইন-ল",
+     "bn": "ভাবি; ননদ; শালি (ভাইয়ের স্ত্রী বা স্বামী/স্ত্রীর বোন)",
+     "en": "your brother's wife, or the sister of your husband or wife",
+     "plural": "sisters-in-law",
+     "example": {
+      "target": "My sister-in-law is from Sylhet.",
+      "bn": "আমার ভাবি সিলেটের মেয়ে।",
+      "en": "My brother's wife has her home town in Sylhet."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শাহিনের বয়স কত?",
+      "en": "Listen: how old is Shahin?"
+     },
+     "explain": {
+      "bn": "twenty-six = ২৬।",
+      "en": "twenty-six = 26."
+     },
+     "tts": "He is twenty-six, and he is married.",
+     "options": [
+      "26",
+      "36",
+      "62"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: জয়া কে?",
+      "en": "Listen: who is Joya?"
+     },
+     "explain": {
+      "bn": "his daughter = তার মেয়ে।",
+      "en": "his daughter."
+     },
+     "tts": "That's his daughter, Joya. She is three.",
+     "options": [
+      "his sister",
+      "his daughter",
+      "his wife"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: জয়ার মা কোথা থেকে এসেছেন?",
+      "en": "Listen: where is Joya's mother from?"
+     },
+     "explain": {
+      "bn": "She is from Sylhet = সে সিলেটের।",
+      "en": "She is from Sylhet."
+     },
+     "tts": "Her mother is my sister-in-law, Lipi. She is from Sylhet.",
+     "options": [
+      "Dhaka",
+      "Sylhet",
+      "Khulna"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার পরিবার",
+    "en": "Writing: my family"
+   },
+   "task": {
+    "bn": "আপনার পরিবার নিয়ে ৫-৬টি বাক্য লিখুন: পরিবারে কয়জন, বাবা বা মা কী করেন, ভাইবোনের নাম ও বয়স, একজন আত্মীয়ের বর্ণনা। have/has আর his/her ঠিকভাবে ব্যবহার করুন।",
+    "en": "Write 5-6 sentences about your family: how many people, what your father or mother does, your brothers' or sisters' names and ages, and a description of one relative. Use have/has and his/her correctly."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "there are",
+      "people in my family",
+      "we are"
+     ],
+     "bn": "পরিবারে কয়জন লিখেছেন",
+     "en": "You wrote how many people are in your family"
+    },
+    {
+     "any": [
+      "my father",
+      "my mother",
+      "my parents"
+     ],
+     "bn": "মা বা বাবার কথা লিখেছেন",
+     "en": "You wrote about your father or mother"
+    },
+    {
+     "any": [
+      "brother",
+      "sister",
+      "cousin"
+     ],
+     "bn": "ভাইবোন বা কাজিনের কথা লিখেছেন",
+     "en": "You wrote about a brother, sister or cousin"
+    },
+    {
+     "any": [
+      "i have",
+      "has"
+     ],
+     "bn": "have/has ব্যবহার করেছেন",
+     "en": "You used have/has"
+    },
+    {
+     "any": [
+      "his",
+      "her",
+      "their",
+      "'s"
+     ],
+     "bn": "his/her/their বা 's ব্যবহার করেছেন",
+     "en": "You used his/her/their or 's"
+    }
+   ],
+   "model": {
+    "target": "There are five people in my family. My father is a driver and my mother is a teacher. I have one brother and one sister. My brother's name is Rubel and he is fifteen years old. My sister is married and her husband is very friendly.",
+    "bn": "আমার পরিবারে পাঁচজন। আমার বাবা গাড়িচালক আর মা শিক্ষিকা। আমার এক ভাই আর এক বোন। আমার ভাইয়ের নাম রুবেল, তার বয়স পনেরো বছর। আমার বোন বিবাহিত, আর তার স্বামী খুব মিশুক।",
+    "en": "A family of five: the father drives, the mother teaches; brother Rubel is fifteen, and the married sister has a friendly husband."
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There are five people in my family.",
+     "pron_bn": "দেয়ার আর ফাইভ পিপল ইন মাই ফ্যামিলি",
+     "bn": "আমার পরিবারে পাঁচজন।",
+     "en": "My family has five members.",
+     "example": {
+      "target": "There are five people in my family, and we live in Badda.",
+      "bn": "আমার পরিবারে পাঁচজন, আমরা বাড্ডায় থাকি।",
+      "en": "My family of five has its home in Badda."
+     }
+    },
+    {
+     "id": "en-a1-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My brother has a son.",
+     "pron_bn": "মাই ব্রাদার হ্যাজ আ সান",
+     "bn": "আমার ভাইয়ের একটা ছেলে আছে।",
+     "en": "My brother is the father of a boy.",
+     "example": {
+      "target": "My brother has a son, so I am an uncle.",
+      "bn": "আমার ভাইয়ের একটা ছেলে আছে, তাই আমি চাচা।",
+      "en": "My brother is a dad, which makes me an uncle."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u03-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: পরিবারের ছবি দেখিয়ে পরিচয় দিন",
+    "en": "Speaking: show a family photo"
+   },
+   "task": {
+    "bn": "ফোনে পরিবারের একটা ছবি দেখিয়ে জোরে বলুন: তিনজন মানুষ কে (This is my …), তাঁদের বয়স, আর প্রত্যেকের একটা বর্ণনা (tall, young, kind …)। his/her আর he/she গুলিয়ে ফেলবেন না।",
+    "en": "Show a family photo on your phone and say aloud: who three people are (This is my …), their ages, and one description of each (tall, young, kind …). Do not mix up his/her and he/she."
+   },
+   "checks": [
+    {
+     "any": [
+      "this is my"
+     ],
+     "bn": "পরিচয় দিয়েছেন (This is my …)",
+     "en": "You introduced someone (This is my …)"
+    },
+    {
+     "any": [
+      "he is",
+      "she is",
+      "he's",
+      "she's"
+     ],
+     "bn": "he/she ব্যবহার করেছেন",
+     "en": "You used he/she"
+    },
+    {
+     "any": [
+      "years old"
+     ],
+     "bn": "বয়স বলেছেন",
+     "en": "You said an age"
+    },
+    {
+     "any": [
+      "tall",
+      "short",
+      "young",
+      "old",
+      "kind",
+      "friendly",
+      "beautiful",
+      "quiet",
+      "active"
+     ],
+     "bn": "বর্ণনা দিয়েছেন",
+     "en": "You described someone"
+    },
+    {
+     "any": [
+      "his",
+      "her"
+     ],
+     "bn": "his/her ব্যবহার করেছেন",
+     "en": "You used his/her"
+    }
+   ],
+   "model": {
+    "target": "This is my grandfather. He is seventy-two years old, but he is very active. This is my mother. She is forty-five years old and she is very kind. And this is my little cousin, Joya. Her hair is long and she is four years old.",
+    "bn": "ইনি আমার দাদা। তাঁর বয়স বাহাত্তর বছর, কিন্তু খুব কর্মঠ। ইনি আমার মা। তাঁর বয়স পঁয়তাল্লিশ বছর, তিনি খুব দয়ালু। আর এ আমার ছোট্ট কাজিন জয়া। তার লম্বা চুল, বয়স চার বছর।",
+    "en": "The speaker shows a grandfather (72, active), a mother (45, kind) and a little cousin, Joya (4, long hair)."
+   },
+   "items": [
+    {
+     "id": "en-a1-u03-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "This is my grandfather.",
+     "pron_bn": "দিস ইজ মাই গ্র্যান্ডফাদার",
+     "bn": "ইনি আমার দাদা।",
+     "en": "Let me introduce my father's father.",
+     "example": {
+      "target": "This is my grandfather. He is very old.",
+      "bn": "ইনি আমার দাদা। তাঁর অনেক বয়স।",
+      "en": "Meet my father's father; he has lived many years."
+     }
+    },
+    {
+     "id": "en-a1-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is forty-five years old.",
+     "pron_bn": "শি ইজ ফোর্টি-ফাইভ ইয়ার্স ওল্ড",
+     "bn": "তাঁর বয়স পঁয়তাল্লিশ বছর।",
+     "en": "Her age is forty-five.",
+     "example": {
+      "target": "My mother is kind. She is forty-five years old.",
+      "bn": "আমার মা দয়ালু। তাঁর বয়স পঁয়তাল্লিশ বছর।",
+      "en": "My mum is a nice person; her age is forty-five."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'aunt' কে?",
+     "en": "Who is an 'aunt'?"
+    },
+    "explain": {
+     "bn": "aunt = চাচি, মামি, খালা, ফুপু — সবাই।",
+     "en": "aunt = any sister of your parents or your uncle's wife."
+    },
+    "options": [
+     "চাচি, মামি, খালা বা ফুপু / your parent's sister or your uncle's wife",
+     "দাদা বা নানা / your parent's father",
+     "কাজিন / your uncle's child"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "আপনার মামার ছেলে আপনার কী হয়?",
+     "en": "What is your mother's brother's son to you?"
+    },
+    "explain": {
+     "bn": "মামাতো ভাই = cousin।",
+     "en": "Your uncle's son is your cousin."
+    },
+    "options": [
+     "brother",
+     "cousin",
+     "uncle"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'tall'-এর উল্টো কোনটা?",
+     "en": "What is the opposite of 'tall'?"
+    },
+    "explain": {
+     "bn": "tall (লম্বা) ↔ short (খাটো)।",
+     "en": "tall ↔ short."
+    },
+    "options": [
+     "old",
+     "short",
+     "quiet"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u03-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "have বা has লিখুন।",
+     "en": "Write have or has."
+    },
+    "explain": {
+     "bn": "my parents = they (একাধিক), তাই have।",
+     "en": "my parents = they, so have."
+    },
+    "target": "My parents ___ a small house.",
+    "answer": [
+     "have"
+    ]
+   },
+   {
+    "id": "en-a1-u03-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "his বা her লিখুন।",
+     "en": "Write his or her."
+    },
+    "explain": {
+     "bn": "মিনা মেয়ে, তাই her।",
+     "en": "Mina is a woman, so her."
+    },
+    "target": "Mina lives with ___ grandmother.",
+    "answer": [
+     "her"
+    ]
+   },
+   {
+    "id": "en-a1-u03-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "does-এর পরে have।",
+     "en": "After does use have."
+    },
+    "options": [
+     "Does he has a sister?",
+     "Does he have a sister?",
+     "Do he has a sister?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u03-q07",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তার কয়জন ভাই?",
+     "en": "Listen: how many brothers does she have?"
+    },
+    "explain": {
+     "bn": "three brothers = তিন ভাই।",
+     "en": "three brothers."
+    },
+    "tts": "I have three brothers and one sister.",
+    "options": [
+     "1",
+     "2",
+     "3"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u03-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটির স্ত্রী কী কাজ করেন?",
+     "en": "Listen: what is the man's wife's job?"
+    },
+    "explain": {
+     "bn": "My wife is a doctor।",
+     "en": "My wife is a doctor."
+    },
+    "tts": "My wife is a doctor. She works at a hospital in Khulna.",
+    "options": [
+     "a nurse",
+     "a teacher",
+     "a doctor"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u03-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: রাফির বোনের নাম কী?",
+     "en": "Listen: what is Rafi's sister's name?"
+    },
+    "explain": {
+     "bn": "Rafi's sister's name is Mukta।",
+     "en": "Rafi's sister's name is Mukta."
+    },
+    "tts": "Rafi's sister's name is Mukta. She is twelve.",
+    "options": [
+     "Mitu",
+     "Mukta",
+     "Mina"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u03-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Jamal has two daughters. His wife is a teacher.' — জামালের দুই ছেলে।",
+     "en": "Read: 'Jamal has two daughters. His wife is a teacher.' — Jamal has two sons."
+    },
+    "explain": {
+     "bn": "two daughters = দুই মেয়ে, ছেলে নয়।",
+     "en": "two daughters, not sons."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u03-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Selim is Sumi's husband. Sumi's brother is Kamal.' — কামাল সেলিমের কী হয়?",
+     "en": "Read: 'Selim is Sumi's husband. Sumi's brother is Kamal.' — Who is Kamal to Selim?"
+    },
+    "explain": {
+     "bn": "স্ত্রীর ভাই = brother-in-law (শালা)।",
+     "en": "Your wife's brother is your brother-in-law."
+    },
+    "options": [
+     "his brother-in-law",
+     "his son",
+     "his uncle"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u03-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমার একজন বোন আছে।'",
+     "en": "Write in English: 'I have a sister.'"
+    },
+    "explain": {
+     "bn": "I have a sister. — I-এর সাথে have।",
+     "en": "I have a sister. — I takes have."
+    },
+    "answer": [
+     "I have a sister.",
+     "I have one sister.",
+     "I have a sister"
+    ]
+   },
+   {
+    "id": "en-a1-u03-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "My mother's name + is + নাম।",
+     "en": "My mother's name + is + the name."
+    },
+    "answer": [
+     "My",
+     "mother's",
+     "name",
+     "is",
+     "Parvin."
+    ]
+   }
+  ]
+ }
+}
