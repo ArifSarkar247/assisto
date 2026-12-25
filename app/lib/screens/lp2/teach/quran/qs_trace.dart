@@ -11,6 +11,7 @@ library;
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../ds/ds.dart';
@@ -193,13 +194,20 @@ class QsTracePadState extends State<QsTracePad> {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(16),
-                    child: GestureDetector(
+                    // the pad wins the finger at once — tracing never scrolls the card
+                    child: RawGestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onPanStart: (d) => setState(() => _strokes.add([d.localPosition])),
-                      onPanUpdate: (d) => setState(() {
-                        if (_strokes.isEmpty) _strokes.add([]);
-                        _strokes.last.add(d.localPosition);
-                      }),
+                      gestures: {
+                        _EagerPan: GestureRecognizerFactoryWithHandlers<_EagerPan>(_EagerPan.new, (r) {
+                          r
+                            ..onStart = (d) =>
+                                setState(() => _strokes.add([d.localPosition]))
+                                  ..onUpdate = (d) => setState(() {
+                                    if (_strokes.isEmpty) _strokes.add([]);
+                                    _strokes.last.add(d.localPosition);
+                                  });
+                        }),
+                      },
                       child: CustomPaint(
                         size: Size(side, side),
                         painter: _TracePainter(
@@ -262,6 +270,16 @@ class QsTracePadState extends State<QsTracePad> {
         Text(tr.qsTraceScope, style: AType.bodySmall.copyWith(color: t.muted)),
       ],
     );
+  }
+}
+
+/// A pan that claims the pointer as soon as it touches the pad, so the
+/// surrounding list never steals a tracing stroke.
+class _EagerPan extends PanGestureRecognizer {
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    resolve(GestureDisposition.accepted);
   }
 }
 

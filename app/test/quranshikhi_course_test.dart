@@ -260,6 +260,8 @@ void main() {
       expect(find.byKey(const Key('qs-speak-note')), findsOneWidget);
       expect(find.textContaining('not a replacement for a teacher'), findsWidgets);
       await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+      await t.dragFrom(const Offset(6, 400), const Offset(0, -150)); // away from the screen edge
+      await t.pumpAndSettle();
       expect(find.text('Read, trace or build, and recite first'), findsOneWidget);
     },
   );
@@ -281,6 +283,11 @@ void main() {
     await t.pumpAndSettle();
     expect(_posts('speak').single['value'], 'unavailable');
     await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.dragFrom(const Offset(6, 400), const Offset(0, -150)); // away from the screen edge
+    await t.pumpAndSettle();
+    // a 'did not catch that' notice may sit over the bottom of the card — clear it
+    t.state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first).clearSnackBars();
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('lt-done-title')), findsOneWidget);
@@ -369,6 +376,8 @@ void main() {
     await t.pumpAndSettle();
     expect(_posts('check').single['lesson_id'], 'review');
     await _show(t, find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
+    await t.dragFrom(const Offset(6, 400), const Offset(0, -150)); // away from the screen edge
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lt-next-qur-q1-u01-ba')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('qs-review-card-qur-q3-u01-iqlab1')), findsOneWidget);
