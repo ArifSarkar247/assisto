@@ -62,6 +62,7 @@ import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
 import 'callsbar_shots.dart'; // callsbar
 import 'group_call_shots.dart'; // group-calls
+import 'm0306_shots.dart'; // merge-03-06: CCTV direct + digital legacy (mockups 03, 06)
 import 'package:assisto/screens/language_picker_screen.dart';
 import 'package:assisto/screens/home_screen.dart';
 import 'package:assisto/screens/agent_thread_screen.dart';
@@ -1704,6 +1705,9 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in callsbarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // group-calls: 8-tile grid, video on mobile data, Add person, Join bar
     for (final e in groupCallShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // merge-03-06 (owner yes 24 Dec): Hikvision/Dahua direct scan, channels, result;
+    // digital legacy rule + nominee page — compare with owner_actions/mockups 03_*, 06_*
+    for (final e in m0306Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // invite-join: Join X's circle (form / signed in / expired / offline),
     // share sheet, invited-not-joined list
     for (final e in inviteShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),

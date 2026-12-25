@@ -85,6 +85,7 @@ const _launchPrefixes = <String>[
   'lk_', // langkoja: Korea/Japan work-language paths + phone-voice listening
   // 3 Nov bndigits6: screens the website bn sweep found with ASCII digits
   'ai_knowledge', 'nominee', 'crm_lead_detail', 'jobs', 'landlord', 'exam',
+  'lgc_', // merge-03-06: digital legacy rule + nominee page (mockups 06)
   'crr_', // p2career: CV export, Find jobs, role interview (3 Nov)
   'farm_', // p3farm: Farmer mode help / crop calendar / disease check
   // p3faith (3 Nov): Ramadan tracker + Quran

@@ -335,7 +335,8 @@ _DICT_SECTIONS = ("guarantees", "limits", "referral", "profit_guard", "shop", "o
                   "retention",   # retention1
                   "billing",     # billing-v2: staged unlock + refund window
                   "plans_v2",    # plans-v2 (own labelled card, not the generic list)
-                  "sms", "email")   # smsotp: SMS routing/caps/cost, email cap
+                  "sms", "email",   # smsotp: SMS routing/caps/cost, email cap
+                  "legacy")   # legacy-price: digital legacy SMS/call cost guard
 
 
 # Plan-row keys the editor never shows or posts. Owner decision: nothing is

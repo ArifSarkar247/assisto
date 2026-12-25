@@ -10142,3 +10142,90 @@ class MarketSellerDoc(models.Model):
                                                name="mkt_seller_doc_step")]
         indexes = [models.Index(fields=["state", "submitted_at"], name="mkt_doc_state_at")]
 # ---- /mock08-20 ----
+
+# ---- legacy-inactivity (row 60, digital legacy "if I don't respond") ----
+# The server engine for mockups 06_legacy_inactivity / 06_legacy_nominee_view
+# (owner yes 24 Dec; settings LEGACY_INACTIVITY_ENABLED kill switch, ON by
+# default). Logic: core/legacy_inactivity.py. Additive tables only (migration
+# 0202_legacy_inactivity, after 0195_rel1718_create_idem_key).
+class LegacyRule(models.Model):
+    """One per account: "if I don't respond for N days" ladder before the
+    chosen nominees may VIEW the chosen parts. Ladder states (server-only):
+    watching -> push -> sms_call -> trusted -> final_wait -> released.
+    `off` = the owner has not switched the rule on."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE,
+                                related_name="legacy_rule")
+    enabled = models.BooleanField(default=False)
+    window_days = models.PositiveSmallIntegerField(default=60)   # 30|60|90
+    nominee_ids = models.JSONField(default=list, blank=True)     # Nominee pks (own)
+    trusted_user_ids = models.JSONField(default=list, blank=True)  # 2 users
+    wishes = models.TextField(blank=True, default="")             # "wishes" scope
+    state = models.CharField(max_length=12, default="off")
+    cycle = models.PositiveIntegerField(default=0)                # ladder episode
+    step_since = models.DateTimeField(null=True, blank=True)
+    ladder_started_at = models.DateTimeField(null=True, blank=True)
+    armed_at = models.DateTimeField(null=True, blank=True)        # last (re)arm
+    trusted_confirmed = models.JSONField(default=list, blank=True)
+    halted_reason = models.CharField(max_length=40, blank=True, default="")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["enabled", "state"])]
+
+
+class LegacyGrant(models.Model):
+    """View-only access a released ladder gave ONE nominee to the scopes the
+    owner chose on that Nominee row. Revocable; every view is audited."""
+    rule = models.ForeignKey(LegacyRule, on_delete=models.CASCADE,
+                             related_name="grants")
+    nominee = models.ForeignKey(Nominee, on_delete=models.CASCADE,
+                                related_name="legacy_grants")
+    grantee = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="legacy_grants_received")
+    scopes = models.JSONField(default=list, blank=True)
+    cycle = models.PositiveIntegerField(default=0)
+    released_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    revoked_reason = models.CharField(max_length=40, blank=True, default="")
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=["rule", "nominee", "cycle"], name="legacy_grant_once")]
+
+
+class LegacyEvent(models.Model):
+    """Honest audit log of the ladder: every step, send (and its real result),
+    cancel, confirmation, release, view and revoke. `dedupe` (unique, null for
+    plain log lines) is claimed BEFORE a send so overlapping cron runs can
+    never send the same step twice."""
+    rule = models.ForeignKey(LegacyRule, on_delete=models.CASCADE, null=True,
+                             blank=True, related_name="events")  # null = engine
+    cycle = models.PositiveIntegerField(default=0)
+    kind = models.CharField(max_length=24)
+    actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
+                              blank=True, related_name="+")
+    detail = models.JSONField(default=dict, blank=True)
+    dedupe = models.CharField(max_length=120, null=True, blank=True, unique=True)
+    at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-at", "-id"]
+        indexes = [models.Index(fields=["rule", "at"])]
+
+
+class LegacyEngineState(models.Model):
+    """Singleton (pk=1): when the ladder job ran. A gap longer than the
+    allowed tick gap is an OUTAGE and is never counted against any user."""
+    first_tick_at = models.DateTimeField(null=True, blank=True)
+    last_tick_at = models.DateTimeField(null=True, blank=True)
+
+
+class LegacyOutage(models.Model):
+    """A period the ladder job did not run (or the clock jumped forward):
+    subtracted from every inactivity window and every waiting period."""
+    start = models.DateTimeField()
+    end = models.DateTimeField()
+    reason = models.CharField(max_length=24, default="job_gap")
+
+    class Meta:
+        ordering = ["start"]

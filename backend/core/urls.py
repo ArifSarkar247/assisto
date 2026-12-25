@@ -2,6 +2,7 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from . import views
+from . import views_legacy as vlegacy  # legacy-inactivity
 from . import media_sign
 from . import views_aileft_catalog as aileft_cat   # aileft
 from . import invoice_views as invv   # invoices
@@ -498,6 +499,14 @@ urlpatterns = [
     path("nominees/<int:pk>/request-release", views.nominee_request_release),
     path("nominees/<int:pk>/confirm-open", views.nominee_confirm_open),
     path("nominees/<int:pk>/cancel-release", views.nominee_cancel_release),
+    # legacy-inactivity (row 60): 404 while LEGACY_INACTIVITY_ENABLED is off
+    path("legacy/rule", vlegacy.legacy_rule),
+    path("legacy/im-here", vlegacy.legacy_im_here),
+    path("legacy/grants/<int:grant_id>/revoke", vlegacy.legacy_revoke),
+    path("legacy/trusted", vlegacy.legacy_trusted_list),
+    path("legacy/trusted/<int:owner_id>", vlegacy.legacy_trusted_answer),
+    path("legacy/shared", vlegacy.legacy_shared),
+    path("legacy/shared/<int:grant_id>/<str:scope>", vlegacy.legacy_shared_view),
     path("jobs/<int:pk>/tailor", views.JobTailorView.as_view()),
 
     # ===== Module 5 (P13+) =====
