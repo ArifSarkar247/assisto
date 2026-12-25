@@ -917,11 +917,11 @@
       "en": "After three use the plural; book just adds -s."
      },
      "options": [
+      "three bookes",
       "three book",
-      "three books",
-      "three bookes"
+      "three books"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u02-g-x3",
@@ -936,11 +936,11 @@
       "en": "taka has no plural: 100 taka."
      },
      "options": [
-      "It's 100 takas.",
       "It's 100 taka.",
-      "It's 100 takaes."
+      "It's 100 takaes.",
+      "It's 100 takas."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u02-g-x4",
@@ -1210,11 +1210,11 @@
      },
      "tts": "I am thirty-four years old.",
      "options": [
-      "24",
       "34",
-      "43"
+      "43",
+      "24"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u02-h-x2",
@@ -1230,11 +1230,11 @@
      },
      "tts": "It's 01552 908877. Zero one double five two, nine zero eight, double eight, double seven.",
      "options": [
+      "01552 980877",
       "01552 908877",
-      "01525 908877",
-      "01552 980877"
+      "01525 908877"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u02-h-x3",
@@ -1250,11 +1250,11 @@
      },
      "tts": "Thank you. The new SIM card is 300 taka.",
      "options": [
+      "3,000 taka",
       "30 taka",
-      "300 taka",
-      "3,000 taka"
+      "300 taka"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1472,11 +1472,11 @@
      "en": "fifteen = 15, fifty = 50."
     },
     "options": [
-     "fifty",
      "fifteen",
-     "five"
+     "five",
+     "fifty"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u02-q03",
@@ -1491,11 +1491,11 @@
      "en": "expensive = high in price."
     },
     "options": [
-     "দামি / high in price",
      "সস্তা / low in price",
-     "মোট / all together"
+     "মোট / all together",
+     "দামি / high in price"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u02-q04",
@@ -1564,11 +1564,11 @@
     },
     "tts": "This shirt is four hundred and fifty taka.",
     "options": [
-     "405 taka",
      "450 taka",
-     "540 taka"
+     "540 taka",
+     "405 taka"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u02-q08",
@@ -1584,11 +1584,11 @@
     },
     "tts": "My number is zero one seven double one, three four double six.",
     "options": [
-     "01711 3466",
      "01771 3466",
-     "01711 3446"
+     "01711 3446",
+     "01711 3466"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u02-q09",
@@ -1604,11 +1604,11 @@
     },
     "tts": "My daughter is thirteen years old.",
     "options": [
-     "13",
      "30",
-     "3"
+     "3",
+     "13"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u02-q10",
@@ -1637,11 +1637,11 @@
      "en": "Age: 45."
     },
     "options": [
-     "44",
      "45",
-     "54"
+     "54",
+     "44"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u02-q12",

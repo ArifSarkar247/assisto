@@ -958,11 +958,11 @@
       "en": "After he add -s; go ends in o, so -es: goes."
      },
      "options": [
-      "He go to school.",
       "He goes to school.",
-      "He gos to school."
+      "He gos to school.",
+      "He go to school."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u05-g-x3",
@@ -977,11 +977,11 @@
       "en": "English uses subject + verb + object: I eat rice."
      },
      "options": [
+      "Rice I eat.",
       "I rice eat.",
-      "I eat rice.",
-      "Rice I eat."
+      "I eat rice."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u05-g-x4",
@@ -1256,11 +1256,11 @@
      },
      "tts": "I usually leave home at eight o'clock.",
      "options": [
+      "9:00",
       "7:00",
-      "8:00",
-      "9:00"
+      "8:00"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u05-h-x2",
@@ -1296,11 +1296,11 @@
      },
      "tts": "Yes, I work from Saturday to Thursday. Friday is my holiday.",
      "options": [
-      "Saturday",
       "Thursday",
-      "Friday"
+      "Friday",
+      "Saturday"
      ],
-     "answer": 2
+     "answer": 1
     }
    ]
   },
@@ -1514,11 +1514,11 @@
      "en": "quarter to = 15 minutes before: 9:45."
     },
     "options": [
-     "10:15",
      "9:45",
-     "10:30"
+     "10:30",
+     "10:15"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u05-q02",
@@ -1533,11 +1533,11 @@
      "en": "Friday is the weekly holiday."
     },
     "options": [
+     "Tuesday",
      "Friday",
-     "Monday",
-     "Tuesday"
+     "Monday"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u05-q03",
@@ -1552,11 +1552,11 @@
      "en": "early = before the usual time; late = after it."
     },
     "options": [
-     "সকাল সকাল, আগে / before the usual time",
      "দেরিতে / after the usual time",
-     "প্রতিদিন / each day"
+     "প্রতিদিন / each day",
+     "সকাল সকাল, আগে / before the usual time"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u05-q04",
@@ -1664,11 +1664,11 @@
     },
     "tts": "I never work on Friday. I work from Saturday to Thursday.",
     "options": [
+     "Thursday",
      "Friday",
-     "Saturday",
-     "Thursday"
+     "Saturday"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u05-q10",
@@ -1684,11 +1684,11 @@
     },
     "tts": "Mina gets up at six, and she has breakfast at seven.",
     "options": [
+     "8:00",
      "6:00",
-     "7:00",
-     "8:00"
+     "7:00"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u05-q11",
@@ -1717,11 +1717,11 @@
      "en": "On Monday she takes a rickshaw."
     },
     "options": [
-     "on foot",
      "by rickshaw",
-     "by bus"
+     "by bus",
+     "on foot"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u05-q13",

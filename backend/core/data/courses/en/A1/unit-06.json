@@ -911,11 +911,11 @@
       "en": "bread is uncountable — no -s and no a; some bread is right."
      },
      "options": [
+      "I want a bread.",
       "I want two breads.",
-      "I want some bread.",
-      "I want a bread."
+      "I want some bread."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u06-g-x2",
@@ -947,11 +947,11 @@
       "en": "eggs are countable (plural), so How many."
      },
      "options": [
-      "much",
       "many",
-      "any"
+      "any",
+      "much"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u06-g-x4",
@@ -1078,11 +1078,11 @@
       "en": "Rice is cheap this week, but onions are expensive."
      },
      "options": [
+      "fish",
       "rice",
-      "onions",
-      "fish"
+      "onions"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u06-r-x3",
@@ -1216,11 +1216,11 @@
      },
      "tts": "OK, one hundred taka a kilo. How many kilos do you need?",
      "options": [
-      "120 taka",
       "100 taka",
-      "200 taka"
+      "200 taka",
+      "120 taka"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u06-h-x2",
@@ -1256,11 +1256,11 @@
      },
      "tts": "Sorry, we don't have any bananas today. Anything else?",
      "options": [
+      "onions",
       "mangoes",
-      "bananas",
-      "onions"
+      "bananas"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1480,11 +1480,11 @@
      "en": "half a kilo = 500 grams."
     },
     "options": [
+     "1000 g",
      "500 g",
-     "250 g",
-     "1000 g"
+     "250 g"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u06-q03",
@@ -1499,11 +1499,11 @@
      "en": "cheap = costing little; expensive = costing a lot."
     },
     "options": [
+     "fresh",
      "expensive",
-     "cheap",
-     "fresh"
+     "cheap"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u06-q04",
@@ -1571,11 +1571,11 @@
      "en": "eggs are countable: How many + plural (eggs)."
     },
     "options": [
+     "How many egg do you need?",
      "How much eggs do you need?",
-     "How many eggs do you need?",
-     "How many egg do you need?"
+     "How many eggs do you need?"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u06-q08",
@@ -1591,11 +1591,11 @@
     },
     "tts": "The chicken is two hundred and fifty taka a kilo.",
     "options": [
-     "150 taka",
      "250 taka",
-     "205 taka"
+     "205 taka",
+     "150 taka"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u06-q09",
@@ -1611,11 +1611,11 @@
     },
     "tts": "Can I have half a kilo of dal and two kilos of rice, please?",
     "options": [
-     "half a kilo",
      "one kilo",
-     "two kilos"
+     "two kilos",
+     "half a kilo"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "en-a1-u06-q10",
@@ -1631,11 +1631,11 @@
     },
     "tts": "Sorry, we don't have any fresh fish today.",
     "options": [
-     "fish",
      "eggs",
-     "milk"
+     "milk",
+     "fish"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u06-q11",
@@ -1664,11 +1664,11 @@
      "en": "onions: half a kilo."
     },
     "options": [
+     "half a kilo",
      "5 kg",
-     "1 kg",
-     "half a kilo"
+     "1 kg"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "en-a1-u06-q13",

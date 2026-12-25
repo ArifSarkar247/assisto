@@ -1182,11 +1182,11 @@
      },
      "tts": "He is twenty-six, and he is married.",
      "options": [
-      "26",
       "36",
-      "62"
+      "62",
+      "26"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u03-h-x2",
@@ -1222,11 +1222,11 @@
      },
      "tts": "Her mother is my sister-in-law, Lipi. She is from Sylhet.",
      "options": [
+      "Khulna",
       "Dhaka",
-      "Sylhet",
-      "Khulna"
+      "Sylhet"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1476,11 +1476,11 @@
      "en": "tall ↔ short."
     },
     "options": [
+     "quiet",
      "old",
-     "short",
-     "quiet"
+     "short"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u03-q04",
@@ -1529,11 +1529,11 @@
      "en": "After does use have."
     },
     "options": [
-     "Does he has a sister?",
      "Does he have a sister?",
-     "Do he has a sister?"
+     "Do he has a sister?",
+     "Does he has a sister?"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u03-q07",
@@ -1569,11 +1569,11 @@
     },
     "tts": "My wife is a doctor. She works at a hospital in Khulna.",
     "options": [
+     "a doctor",
      "a nurse",
-     "a teacher",
-     "a doctor"
+     "a teacher"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "en-a1-u03-q09",
@@ -1622,11 +1622,11 @@
      "en": "Your wife's brother is your brother-in-law."
     },
     "options": [
+     "his uncle",
      "his brother-in-law",
-     "his son",
-     "his uncle"
+     "his son"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u03-q12",

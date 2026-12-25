@@ -916,11 +916,11 @@
       "en": "After like use -ing: I like playing cricket. 'I am like' is wrong — like is already the verb."
      },
      "options": [
+      "I am like cricket.",
       "I like play cricket.",
-      "I like playing cricket.",
-      "I am like cricket."
+      "I like playing cricket."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u12-g-x2",
@@ -952,11 +952,11 @@
       "en": "yesterday = the past; I takes was."
      },
      "options": [
-      "Yesterday I am at home.",
       "Yesterday I was at home.",
-      "Yesterday I were at home."
+      "Yesterday I were at home.",
+      "Yesterday I am at home."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u12-g-x4",
@@ -1080,11 +1080,11 @@
       "en": "I don't like swimming in the sea, so I read a book."
      },
      "options": [
-      "He played football.",
       "He read a book.",
-      "He swam in the sea."
+      "He swam in the sea.",
+      "He played football."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u12-r-x3",
@@ -1219,11 +1219,11 @@
      },
      "tts": "I usually watch TV or play games on my phone.",
      "options": [
+      "He reads books.",
       "He plays football.",
-      "He watches TV or plays phone games.",
-      "He reads books."
+      "He watches TV or plays phone games."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u12-h-x2",
@@ -1239,11 +1239,11 @@
      },
      "tts": "We play in the park on Friday afternoon. Would you like to come?",
      "options": [
-      "at school",
       "on the beach",
-      "in the park"
+      "in the park",
+      "at school"
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "en-a1-u12-h-x3",
@@ -1259,11 +1259,11 @@
      },
      "tts": "At four o'clock. Last Friday we were twelve players.",
      "options": [
+      "at twelve o'clock",
       "at four o'clock",
-      "at two o'clock",
-      "at twelve o'clock"
+      "at two o'clock"
      ],
-     "answer": 0
+     "answer": 1
     }
    ]
   },
@@ -1497,11 +1497,11 @@
      "en": "yesterday = the day before today."
     },
     "options": [
+     "আজ / this day",
      "আগামীকাল / the next day",
-     "গতকাল / the day before today",
-     "আজ / this day"
+     "গতকাল / the day before today"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u12-q04",
@@ -1516,11 +1516,11 @@
      "en": "she takes likes, then the -ing form."
     },
     "options": [
-     "She like singing.",
      "She likes singing.",
-     "She is like singing."
+     "She is like singing.",
+     "She like singing."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u12-q05",
@@ -1609,11 +1609,11 @@
     },
     "tts": "Yesterday I was at my grandmother's house in Bogura.",
     "options": [
-     "at school",
      "in Bogura",
-     "at the park"
+     "at the park",
+     "at school"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u12-q10",
@@ -1629,11 +1629,11 @@
     },
     "tts": "Sorry, I'm busy on Friday. Let's play on Saturday!",
     "options": [
+     "He doesn't like cricket.",
      "Yes, Friday is fine.",
-     "He is busy on Friday.",
-     "He doesn't like cricket."
+     "He is busy on Friday."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u12-q11",
@@ -1662,11 +1662,11 @@
      "en": "we were very tired."
     },
     "options": [
-     "very tired",
      "sick",
-     "busy"
+     "busy",
+     "very tired"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u12-q13",

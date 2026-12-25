@@ -931,11 +931,11 @@
       "en": "More than one near = these, and chairs is plural."
      },
      "options": [
+      "These chair are new.",
       "This chairs are new.",
-      "These chairs are new.",
-      "These chair are new."
+      "These chairs are new."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u04-g-x4",
@@ -1061,11 +1061,11 @@
       "en": "The rent is 35,000 taka a month."
      },
      "options": [
-      "3,500 taka",
       "35,000 taka",
-      "53,000 taka"
+      "53,000 taka",
+      "3,500 taka"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u04-r-x3",
@@ -1206,11 +1206,11 @@
      },
      "tts": "Yes, there are three rooms. This is the living room.",
      "options": [
+      "four",
       "two",
-      "three",
-      "four"
+      "three"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u04-h-x2",
@@ -1226,11 +1226,11 @@
      },
      "tts": "No, that's my sister's room. My room is here, next to the kitchen.",
      "options": [
-      "his sister's room",
       "his own room",
-      "his mother's room"
+      "his mother's room",
+      "his sister's room"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u04-h-x3",
@@ -1246,11 +1246,11 @@
      },
      "tts": "Yes, there is. We are on the sixth floor.",
      "options": [
-      "the fourth floor",
       "the fifth floor",
-      "the sixth floor"
+      "the sixth floor",
+      "the fourth floor"
      ],
-     "answer": 2
+     "answer": 1
     }
    ]
   },
@@ -1468,11 +1468,11 @@
      "en": "kitchen = a room for cooking."
     },
     "options": [
-     "রান্নাঘর / a room for cooking",
      "শোবার ঘর / a room for sleeping",
-     "বারান্দা / a small open place outside"
+     "বারান্দা / a small open place outside",
+     "রান্নাঘর / a room for cooking"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u04-q02",
@@ -1487,11 +1487,11 @@
      "en": "wardrobe = a tall cupboard for clothes."
     },
     "options": [
-     "fridge",
      "wardrobe",
-     "balcony"
+     "balcony",
+     "fridge"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u04-q03",
@@ -1506,11 +1506,11 @@
      "en": "clean ↔ dirty."
     },
     "options": [
+     "small",
      "dirty",
-     "bright",
-     "small"
+     "bright"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u04-q04",
@@ -1559,11 +1559,11 @@
      "en": "One flat = a flat; the article cannot be left out."
     },
     "options": [
-     "I live in flat.",
      "I live in a flat.",
-     "I live in an flat."
+     "I live in an flat.",
+     "I live in flat."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u04-q07",
@@ -1578,11 +1578,11 @@
      "en": "More than one, far away = those."
     },
     "options": [
+     "These book are mine.",
      "Those books are mine.",
-     "That books are mine.",
-     "These book are mine."
+     "That books are mine."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u04-q08",
@@ -1598,11 +1598,11 @@
     },
     "tts": "There are two bedrooms and one bathroom in my flat.",
     "options": [
-     "one",
      "two",
-     "three"
+     "three",
+     "one"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u04-q09",
@@ -1618,11 +1618,11 @@
     },
     "tts": "Your key? It's on the table in the kitchen.",
     "options": [
-     "on the bed",
      "on the table",
-     "in the wardrobe"
+     "in the wardrobe",
+     "on the bed"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u04-q10",
@@ -1671,11 +1671,11 @@
      "en": "three rooms."
     },
     "options": [
+     "4",
      "2",
-     "3",
-     "4"
+     "3"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u04-q13",
