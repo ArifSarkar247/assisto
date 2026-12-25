@@ -681,7 +681,7 @@ class _ChipPairSheetState extends State<ChipPairSheet> {
           for (final o in kVehOperators)
             ChoiceChip(
               materialTapTargetSize: MaterialTapTargetSize.padded,
-              label: Text(vehOperatorLabel(o)),
+              label: Text(vehOperatorLabel(t, o)),
               selected: _operator == o,
               onSelected: (_) => setState(() => _operator = o),
             ),
