@@ -24,3 +24,8 @@ class CoreConfig(AppConfig):
         # 100 % of a budget category (crossing only; quiet hours; capped).
         from . import budget_push
         budget_push.connect()
+        # quranshikhi (perf2gb s14c): validate + index the course files once at
+        # server start, in the background, so the first lesson a learner opens
+        # does not wait for it (never in tests / one-off management commands).
+        from .logic import lp_course
+        lp_course.warm_in_background()

@@ -224,12 +224,16 @@ def is_tanzil_sequence(s):
         return False
     words = s.split(" ")
     idx = _word_index()
-    t = tanzil()
+    lines = _split_lines()
     for key, i in idx.get(words[0], ()):
-        line = t[key].split(" ")
-        if line[i:i + len(words)] == words:
+        if lines[key][i:i + len(words)] == words:
             return True
     return False
+
+
+@lru_cache(maxsize=1)
+def _split_lines():
+    return {k: v.split(" ") for k, v in tanzil().items()}
 
 
 def ref_text(ref):
@@ -261,6 +265,7 @@ def arabic_runs(s):
     return _AR_RUN.findall(s or "")
 
 
+@lru_cache(maxsize=50000)
 def arabic_string_problem(s):
     """None when every Arabic run in ``s`` is a Tanzil word sequence (byte-exact)
     or a short Qaida drill; else the reason."""
@@ -634,6 +639,10 @@ def course_strings_problems(obj, where="course"):
     Arabic must be Tanzil-exact or a short drill. -> [problem]."""
     CK = _ck()
     out = []
+    # lesson items are already checked one by one (check_item) — scan the rest
+    if isinstance(obj, dict) and isinstance(obj.get("lessons"), list):
+        obj = dict(obj, lessons=[{k: v for k, v in les.items() if k != "items"} if isinstance(les, dict) else les
+                                 for les in obj["lessons"]])
     for s in CK._all_strings(obj):
         p = arabic_string_problem(s)
         if p and f"{where}: {p}" not in out:

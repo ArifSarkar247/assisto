@@ -92,6 +92,27 @@ def bundle(lang):
     return b
 
 
+def warm_in_background():
+    """Build every course bundle in a daemon thread — only in a serving
+    process (gunicorn / runserver), never in tests or management commands."""
+    import sys
+    argv = [str(a) for a in sys.argv]
+    prog = os.path.basename(argv[0]) if argv else ""
+    serving = "gunicorn" in prog or "uvicorn" in prog or "daphne" in prog or (
+        prog.startswith("manage") and len(argv) > 1 and argv[1] == "runserver")
+    if not serving:
+        return False
+
+    def run():
+        for lang in courses():
+            try:
+                bundle(lang)
+            except Exception:  # noqa: BLE001 — a broken course is reported by the first real request
+                pass
+    threading.Thread(target=run, name="lp-course-warm", daemon=True).start()
+    return True
+
+
 def _reviewed(root):
     try:
         d = CK.load_json(os.path.join(root, "reviewed.json"))

@@ -354,6 +354,8 @@ class QuranValidatorTests(SimpleTestCase):
         Q.tanzil.cache_clear()
         Q._word_index.cache_clear()
         Q.is_tanzil_sequence.cache_clear()
+        Q._split_lines.cache_clear()
+        Q.arabic_string_problem.cache_clear()
         try:
             with mock.patch.dict(os.environ, {"QURAN_UTHMANI_PATH": bad}):
                 with self.assertRaises(Q.TanzilError):
@@ -362,6 +364,8 @@ class QuranValidatorTests(SimpleTestCase):
             Q.tanzil.cache_clear()
             Q._word_index.cache_clear()
             Q.is_tanzil_sequence.cache_clear()
+            Q._split_lines.cache_clear()
+            Q.arabic_string_problem.cache_clear()
 
     def _tmpdir(self):
         import shutil

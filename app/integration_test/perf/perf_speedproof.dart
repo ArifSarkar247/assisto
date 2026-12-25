@@ -339,6 +339,7 @@ void registerSpeedproofFlows() {
       await p.scroll('qs_card_scroll', downs: 3, ups: 3);
       await p.openTimed('qs_trace_pad', () async {
         final w = find.byKey(const ValueKey('lt-write-qur-q1-u01-alif'));
+        await p.f.scrollToBuilt(w, what: 'the trace button');
         await p.f.tester.ensureVisible(w);
         await p.f.tester.pump();
         await p.f.tester.tap(w);
