@@ -41,7 +41,7 @@ class QsTraceResult {
   TextPainter make(double size) => TextPainter(
     text: TextSpan(
       text: glyph,
-      style: TextStyle(fontFamily: kQsArabicFont, fontSize: size, color: color, height: 1.0),
+      style: AType.bodyLarge.copyWith(fontFamily: kQsArabicFont, fontSize: size, color: color, height: 1.0),
     ),
     textDirection: TextDirection.rtl,
     textAlign: TextAlign.center,
@@ -62,7 +62,7 @@ Future<List<bool>> qsGlyphMask(String glyph) async {
   const n = kQsTraceGrid;
   final rec = ui.PictureRecorder();
   final canvas = Canvas(rec);
-  final (tp, off) = qsGlyphLayout(glyph, n.toDouble(), const Color(0xFF000000));
+  final (tp, off) = qsGlyphLayout(glyph, n.toDouble(), Colors.black);
   tp.paint(canvas, off);
   final img = await rec.endRecording().toImage(n, n);
   final data = await img.toByteData(format: ui.ImageByteFormat.rawRgba);

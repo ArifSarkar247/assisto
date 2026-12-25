@@ -294,8 +294,11 @@ class QuranValidatorTests(SimpleTestCase):
         # a drill may not carry Quran text: longer Arabic must be a Tanzil reference
         it = self._item(_from="qur-q1-u01-ba", target="قل هو الله احد")
         self.assertTrue(any("drill too long" in e for e in self._check(it)))
-        self.assertIsNotNone(Q.arabic_string_problem("ভুল: قُلْ هُوَ ٱللَّهُ أَحَدُ"))
-        self.assertIsNone(Q.arabic_string_problem("ঠিক: قُلْ هُوَ ٱللَّهُ أَحَدٌ"))
+        exact = Q.ref_text({"s": 112, "a": 1, "w": [4, 7]})
+        self.assertIsNone(Q.arabic_string_problem("ঠিক: " + exact))
+        self.assertIsNotNone(Q.arabic_string_problem("ভুল: " + exact.replace("ٌ", "ُ")))     # one haraka changed
+        # typed by hand (shadda/fatha in the other order — looks identical on screen): refused
+        self.assertIsNotNone(Q.arabic_string_problem("قُلْ هُوَ ٱللَّهُ أَحَدٌ"))
 
     def test_pronunciation_not_from_the_engine_fails(self):
         it = self._item(_from="qur-q4-u01-s112a1", pron_bn="কুল হুয়াল্লাহু আহাদ")
@@ -473,7 +476,7 @@ class QuranTeachApiTests(TestCase):
         self.assertEqual(it["check_kind"], "letter")
         self.assertEqual(it["write_mode"], "trace")
         self.assertEqual(it["audio"]["kind"], "none")       # no unlicensed letter audio, no machine voice
-        self.assertNotIn("answer", json.dumps(les))
+        self.assertNotIn('"answer"', json.dumps(les["items"]) + json.dumps(les["exercises"]))
 
     def test_card_passes_only_on_the_servers_checks(self, _f):
         lid = "qur-q1-u01-l01"

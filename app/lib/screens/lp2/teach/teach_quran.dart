@@ -138,6 +138,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
   late bool _writing = widget.startWriting;
   bool _noSpeech = false;
   late bool _reveal = widget.startRevealed;
+  Timer? _heardCheck;
 
   TeachApi get _api => TeachApi(context.read<AppState>().api);
   String get _id => '${widget.item['id']}';
@@ -146,6 +147,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
 
   @override
   void dispose() {
+    _heardCheck?.cancel();
     _heard.dispose();
     _voice.dispose();
     super.dispose();
@@ -231,11 +233,12 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
       children: [
         Row(
           children: [
-            Text(
-              tr.ltCardOf(ld(context, widget.index + 1), ld(context, widget.count)),
-              style: AType.labelLarge.copyWith(color: t.muted),
+            Expanded(
+              child: Text(
+                tr.ltCardOf(ld(context, widget.index + 1), ld(context, widget.count)),
+                style: AType.labelLarge.copyWith(color: t.muted),
+              ),
             ),
-            const Spacer(),
             if (it['heavy'] == true) _Tag(text: tr.qsHeavy, color: Brand.warning),
           ],
         ),
@@ -255,12 +258,15 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
                     },
                     color: Brand.info,
                   ),
-                  const Spacer(),
+                  const SizedBox(width: Gap.sm),
                   if (ref.isNotEmpty)
-                    Text(
-                      qsRefLabel(context, ref),
-                      key: ValueKey('qs-ref-$_id'),
-                      style: AType.labelMedium.copyWith(color: t.muted),
+                    Expanded(
+                      child: Text(
+                        qsRefLabel(context, ref),
+                        key: ValueKey('qs-ref-$_id'),
+                        textAlign: TextAlign.end,
+                        style: AType.labelMedium.copyWith(color: t.muted),
+                      ),
                     ),
                 ],
               ),
@@ -276,6 +282,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
                   style: qsArabicStyle(context, _type),
                 ),
               ),
+              if (ref.isNotEmpty) const SizedBox(height: Gap.sm),
               if (ref.isNotEmpty)
                 Text(
                   tr.qvSourceTanzil,
@@ -340,7 +347,12 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
                             Text(
                               '${forms[k]}',
                               textDirection: TextDirection.rtl,
-                              style: TextStyle(fontFamily: kQsArabicFont, fontSize: 36, height: 1.5, color: t.text),
+                              style: AType.bodyLarge.copyWith(
+                                fontFamily: kQsArabicFont,
+                                fontSize: 36,
+                                height: 1.5,
+                                color: t.text,
+                              ),
                             ),
                             Text(switch (k) {
                               'isolated' => tr.qsFormIsolated,
@@ -417,7 +429,8 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
           onDone: _heardText,
           onHeld: (_) {
             if (!_voice.lastStartListened && mounted) setState(() => _noSpeech = true);
-            Future<void>.delayed(const Duration(milliseconds: 700), () {
+            _heardCheck?.cancel();
+            _heardCheck = Timer(const Duration(milliseconds: 700), () {
               if (mounted && _heard.text.trim().isEmpty) setState(() => _noSpeech = true);
             });
           },
@@ -457,7 +470,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
                   '${ex['target']}',
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: kQsArabicFont, fontSize: 34, height: 1.8, color: t.text),
+                  style: AType.bodyLarge.copyWith(fontFamily: kQsArabicFont, fontSize: 34, height: 1.8, color: t.text),
                 ),
                 Text(
                   '${ex['pron_bn']}',
@@ -633,7 +646,7 @@ class _QuranTaskStepState extends State<_QuranTaskStep> {
                   '${model['target']}',
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: kQsArabicFont, fontSize: 26, height: 2.0, color: t.text),
+                  style: AType.bodyLarge.copyWith(fontFamily: kQsArabicFont, fontSize: 26, height: 2.0, color: t.text),
                 ),
                 Text('${model['bn']}', style: AType.bodyMedium.copyWith(color: t.primaryInk)),
               ],

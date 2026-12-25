@@ -272,14 +272,17 @@ def engine_pron(text):
 
 
 # --------------------------------------------------------------------- skeleton / speak
-def skeleton(s):
+def skeleton(s, keep_alif=False):
     """Arabic letters only (what speech-to-text can return): marks, tatweel,
     alif and hamza forms dropped; ؤ->و, ئ/ى->ي, ة->ه. Same as the app's
-    qlSkeleton (recite_check.dart)."""
+    qlSkeleton (recite_check.dart). ``keep_alif``: alif/hamza kept as ا (for
+    drills that are nothing but an alif or hamza, e.g. أَ)."""
     out = []
     for ch in s or "":
         o = ord(ch)
         if ch in "آأإاٱء":
+            if keep_alif:
+                out.append("ا")
             continue
         if ch == "ؤ":
             out.append("و")
@@ -324,6 +327,11 @@ def pron_score(target, heard, also=None, tips=None):
     words = [w for w in (target or "").split(" ") if skeleton(w)]
     e = "".join(skeleton(w) for w in words)
     h = skeleton(heard).replace(" ", "")
+    if not e and skeleton(target, keep_alif=True):
+        # an alif / hamza drill (أَ, إِ, أُ …): compare with the alif kept
+        words = [w for w in (target or "").split(" ") if w]
+        e = skeleton(target, keep_alif=True).replace(" ", "")
+        h = skeleton(heard, keep_alif=True).replace(" ", "")
 
     def score(exp):
         if not exp or not h:
@@ -343,8 +351,9 @@ def pron_score(target, heard, also=None, tips=None):
     ok, sm = _lcs_ok(e, h)
     out, k = [], 0
     whole = best >= 85
+    alif_drill = bool(e) and not "".join(skeleton(w) for w in words)
     for w in words:
-        n = len(skeleton(w))
+        n = len(skeleton(w, keep_alif=alif_drill))
         hit = sum(ok[k:k + n])
         k += n
         out.append({"w": w, "ok": whole or (n == 0) or hit * 4 >= n * 3})

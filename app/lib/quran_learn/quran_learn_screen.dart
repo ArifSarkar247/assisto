@@ -34,7 +34,7 @@ import 'uthmani_text.dart';
 import '../quran/quran_ayah_audio.dart'; // gap-quranblood Q6
 import '../quran/quran_bilingual_api.dart';
 import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
-import '../screens/lp2/teach/quran/qs_entry.dart' show QsCourseEntryCard; // quranshikhi 24 Dec
+import '../screens/lp2/teach/quran/qs_entry.dart' show QsCourseEntryCard, QsEntryScreen; // quranshikhi 24 Dec
 
 bool _bn(BuildContext c) => Localizations.localeOf(c).languageCode == 'bn';
 
@@ -128,6 +128,13 @@ class _QuranLearnScreenState extends State<QuranLearnScreen>
         title: Text(t.qlTitle),
         actions: [
           IconButton(
+            key: const Key('qs-entry-appbar'),
+            tooltip: t.qsEntryTitle,
+            icon: const Icon(Icons.route_rounded),
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const QsEntryScreen())),
+          ),
+          IconButton(
             key: const Key('ql-about'),
             tooltip: t.qlAbout,
             icon: const Icon(Icons.info_outline_rounded),
@@ -147,9 +154,6 @@ class _QuranLearnScreenState extends State<QuranLearnScreen>
                 _todayCard(t, p),
                 const SizedBox(height: Gap.md),
                 _continueCard(t, p),
-                // quranshikhi (24 Dec): the step-by-step course on the teaching engine
-                const SizedBox(height: Gap.md),
-                const QsCourseEntryCard(),
                 for (final course in const [kCourseQaida, kCourseNazera]) ...[
                   const SizedBox(height: Gap.lg),
                   _courseHeader(t, p, course),
@@ -158,6 +162,10 @@ class _QuranLearnScreenState extends State<QuranLearnScreen>
                   for (final s in kQlStages.where((s) => s.course == course))
                     _stageTile(t, p, s),
                 ],
+                // quranshikhi (24 Dec): the step-by-step course on the teaching
+                // engine (also one tap away from the app bar)
+                const SizedBox(height: Gap.lg),
+                const QsCourseEntryCard(),
                 const SizedBox(height: Gap.lg),
                 Row(children: [
                   Icon(Icons.volunteer_activism_rounded,

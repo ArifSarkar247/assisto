@@ -198,6 +198,7 @@ class AudioRouteService extends ChangeNotifier {
     'lib/quran_learn/recite_listener.dart': AudioUse.assistantListen,
     // quranview: per-ayah recitation (Quran Foundation audio, streamed)
     'lib/quran/quran_ayah_audio.dart': AudioUse.media,
+    'lib/screens/lp2/teach/quran/qs_bits.dart': AudioUse.media, // quranshikhi: licensed ayah recitation
     // SOS: the documented exception — the voice-SOS listener never moves
     // audio, and sirens play on STREAM_ALARM on the loudspeaker by design.
     'lib/widgets/voice_sos_service.dart': AudioUse.sos,

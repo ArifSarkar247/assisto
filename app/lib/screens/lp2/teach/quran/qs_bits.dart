@@ -50,7 +50,12 @@ TextStyle qsArabicStyle(BuildContext context, String type) {
     'word' => 46.0,
     _ => 32.0,
   };
-  return TextStyle(fontFamily: kQsArabicFont, fontSize: size, height: type == 'ayah' ? 2.1 : 1.6, color: t.text);
+  return AType.bodyLarge.copyWith(
+    fontFamily: kQsArabicFont,
+    fontSize: size,
+    height: type == 'ayah' ? 2.1 : 1.6,
+    color: t.text,
+  );
 }
 
 /// "Surah 112 · Ayah 1" style reference label (Bangla digits in Bangla).
@@ -88,7 +93,9 @@ class _QsListenState extends State<QsListen> {
     try {
       final qf = await qsQuranApi(context).qf(s, a);
       if (qf != null && qf['enabled'] == true) url = '${qf['audio_url'] ?? ''}';
-    } catch (_) {}
+    } catch (_) {
+      url = null; // the honest "not switched on yet / failed" line below tells the learner
+    }
     if (!mounted) return;
     if (url == null || url.isEmpty || qvBannedAudio(url)) {
       setState(() => _busy = false);

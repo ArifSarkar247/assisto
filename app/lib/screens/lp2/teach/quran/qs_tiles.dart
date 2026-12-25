@@ -61,7 +61,7 @@ class _QsTileBuilderState extends State<QsTileBuilder> {
           child: Text(
             text,
             textDirection: TextDirection.rtl,
-            style: TextStyle(fontFamily: kQsArabicFont, fontSize: 26, height: 1.7, color: t.text),
+            style: AType.bodyLarge.copyWith(fontFamily: kQsArabicFont, fontSize: 26, height: 1.7, color: t.text),
           ),
         ),
       ),

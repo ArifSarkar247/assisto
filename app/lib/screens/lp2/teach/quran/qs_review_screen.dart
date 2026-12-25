@@ -74,7 +74,8 @@ Future<void> qsPickGoal(BuildContext context, String lang, int current) async {
   final api = TeachApi(context.read<AppState>().api);
   final picked = await showAppSheet<int>(
     context: context,
-    builder: (c) => Padding(
+    isScrollControlled: true,
+    builder: (c) => SingleChildScrollView(
       padding: Gap.screen,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -296,7 +297,12 @@ class _QsMistakesScreenState extends State<QsMistakesScreen> {
                             textAlign: TextAlign.right,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontFamily: kQsArabicFont, fontSize: 30, height: 1.9, color: t.text),
+                            style: AType.bodyLarge.copyWith(
+                              fontFamily: kQsArabicFont,
+                              fontSize: 30,
+                              height: 1.9,
+                              color: t.text,
+                            ),
                           ),
                           Row(
                             children: [

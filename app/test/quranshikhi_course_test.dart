@@ -62,10 +62,14 @@ Widget _app(Widget child, ApiClient api, {String lang = 'en', bool dark = false,
   );
 }
 
+/// A microphone that "hears" [_heard] (or nothing, like a phone without an
+/// Arabic speech engine when [_works] is false). A NEW fake per screen —
+/// every card owns (and disposes) its own microphone, as in the app.
+String _heard = 'باء';
+bool _works = true;
+
 class _FakeVoice extends VoiceDictation {
-  String heard;
-  bool works;
-  _FakeVoice(this.heard, {this.works = true}) : super(mode: 'en', learnLocale: 'ar-SA');
+  _FakeVoice() : super(mode: 'en', learnLocale: 'ar-SA');
 
   @override
   Future<void> start(
@@ -75,15 +79,14 @@ class _FakeVoice extends VoiceDictation {
     bool quietNoMatch = false,
     bool explain = true,
   }) async {
-    lastStartListened = works;
-    if (works) input.text = heard;
+    lastStartListened = _works;
+    if (_works) input.text = _heard;
   }
 
   @override
   Future<void> stop() async {}
 }
 
-_FakeVoice _voice = _FakeVoice('باء');
 final _played = <String>[];
 final _ascii = RegExp(r'[0-9]');
 
@@ -96,9 +99,27 @@ Future<List<bool>> _bandMask(String _) async {
 /// A straight stroke down the middle of the 280 px pad (= grid column 36).
 List<Offset> get _midStroke => [for (var y = 40.0; y <= 240; y += 2) Offset(140, y)];
 
+/// Bring [f] on screen: ensureVisible once it is built, else drag the list from
+/// its left edge (never over the tracing pad, which takes finger drags).
 Future<void> _show(WidgetTester t, Finder f) async {
-  await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
-  await t.pumpAndSettle();
+  for (var i = 0; i < 40; i++) {
+    if (f.evaluate().isNotEmpty) {
+      await t.ensureVisible(f.first);
+      await t.pumpAndSettle();
+      return;
+    }
+    await t.dragFrom(const Offset(6, 400), const Offset(0, -250));
+    await t.pumpAndSettle();
+  }
+  fail('not found: $f');
+}
+
+/// Back to the top of the card (the Arabic and the pronunciation).
+Future<void> _top(WidgetTester t) async {
+  for (var i = 0; i < 12; i++) {
+    await t.dragFrom(const Offset(6, 150), const Offset(0, 400));
+    await t.pumpAndSettle();
+  }
 }
 
 Future<void> _open(WidgetTester t, String lesson, {String lang = 'en', bool dark = false, double scale = 1}) async {
@@ -143,8 +164,9 @@ void main() {
     fakeQsReset();
     QuranBilingualApi.clearForTest();
     _played.clear();
-    _voice = _FakeVoice('باء');
-    debugTeachVoice = (_) => _voice;
+    _heard = 'باء';
+    _works = true;
+    debugTeachVoice = (_) => _FakeVoice();
     debugQsTraceMask = _bandMask;
     debugQsPlay = (url, rate) async {
       _played.add('$rate|$url');
@@ -191,10 +213,13 @@ void main() {
       expect(find.text('বা'), findsOneWidget);
       expect(find.text('হরফ বা — মাখরাজ: দুই ঠোঁট'), findsWidgets); // Bangla even in the English app
       expect(find.text('Letter Ba — makhraj: the lips'), findsWidgets);
+      await _show(t, find.byKey(const ValueKey('qs-forms-qur-q1-u01-ba')));
       expect(find.byKey(const ValueKey('qs-forms-qur-q1-u01-ba')), findsOneWidget);
       expect(find.text('بـ'), findsOneWidget);
+      await _show(t, find.textContaining('Makhraj: the lips. Press'));
       expect(find.textContaining('Makhraj: the lips. Press'), findsOneWidget);
       // no licensed letter recording -> an honest line, never a machine voice
+      await _show(t, find.byKey(const Key('qs-no-audio')));
       expect(find.byKey(const Key('qs-no-audio')), findsOneWidget);
       expect(find.byKey(const Key('qs-listen')), findsNothing);
       await _show(t, find.byKey(const ValueKey('qs-example-qur-q1-u01-ba')));
@@ -213,6 +238,7 @@ void main() {
       expect(find.text('Not this one — read the Arabic again and try once more.'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
       await t.pumpAndSettle();
+      await _top(t);
       expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-ba')), findsOneWidget); // revealed after the right reading
       await _traceLetter(t, 'qur-q1-u01-ba');
       final w = _posts('write').single['value'] as Map;
@@ -220,7 +246,7 @@ void main() {
       expect(w['strokes'], 1);
       expect(find.byKey(const Key('qs-trace-result')), findsOneWidget);
       // recite: a different letter -> % + ONE Bangla tip + the honest note
-      _voice.heard = 'تاء'; // the card made its microphone once; change what it hears
+      _heard = 'تاء';
       await _show(t, find.byKey(const Key('lp2-hold')));
       await t.longPress(find.byKey(const Key('lp2-hold')));
       await t.pumpAndSettle();
@@ -234,8 +260,8 @@ void main() {
   );
 
   testWidgets('a phone without Arabic speech: recorded as not checked; then Next — and no ad at the end', (t) async {
-    _voice = _FakeVoice('', works: false);
-    debugTeachVoice = (_) => _voice;
+    _heard = '';
+    _works = false;
     await _open(t, 'qur-q1-u01-l01');
     await _show(t, find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
     await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
@@ -278,7 +304,9 @@ void main() {
       await _show(t, find.byKey(const ValueKey('lt-write-qur-q4-u01-s1a1')));
       await t.tap(find.byKey(const ValueKey('lt-write-qur-q4-u01-s1a1')));
       await t.pumpAndSettle();
-      expect(find.text('• • •'), findsOneWidget); // the ayah is hidden while building it
+      // the ayah is hidden while building it (scroll back up to the Arabic)
+      await _top(t);
+      expect(find.text('• • •'), findsOneWidget);
       for (final i in const [0, 2, 1, 3]) {
         await _show(t, find.byKey(ValueKey('qs-tile-$i')));
         await t.tap(find.byKey(ValueKey('qs-tile-$i')));
@@ -297,12 +325,12 @@ void main() {
   ) async {
     debugQsGet = (path) async => path.startsWith('/quran/qf/') ? {'ok': true, 'enabled': false} : {'ok': false};
     await _open(t, 'qur-q4-u01-l01');
+    expect(find.byKey(const Key('qs-meaning-failed')), findsOneWidget);
     await _show(t, find.byKey(const Key('qs-listen')));
     await t.tap(find.byKey(const Key('qs-listen')));
     await t.pumpAndSettle();
     expect(_played, isEmpty);
     expect(find.textContaining("owner's Quran Foundation key"), findsOneWidget);
-    expect(find.byKey(const Key('qs-meaning-failed')), findsOneWidget);
   });
 
   testWidgets('rule card: the rule explained in Bangla and English, quick check by rule name', (t) async {
