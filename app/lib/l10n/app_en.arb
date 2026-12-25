@@ -56002,5 +56002,498 @@
   "dzFoodProtein": "Protein",
   "dzFoodFat": "Fat",
   "dzFoodCarb": "Carbs",
-  "dzBkPickServiceHint": "Choose a service to see the free times."
+  "dzBkPickServiceHint": "Choose a service to see the free times.",
+  "mtpTitle": "My rider points",
+  "@mtpTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpPoints": "{n} points",
+  "@mtpPoints": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpMonth": "+{n} this month",
+  "@mtpMonth": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpThanks": "Your true updates help other riders see where the train is. Thank you!",
+  "@mtpThanks": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRate": "{points} points = {credits} AI credits",
+  "@mtpRate": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpRedeem": "Redeem for credits",
+  "@mtpRedeem": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRedeemNeed": "You can redeem once you have {n} points.",
+  "@mtpRedeemNeed": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpRedeemDone": "{credits} AI credits added",
+  "@mtpRedeemDone": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpHowTitle": "How you earned them",
+  "@mtpHowTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpLive": "{train} — live share",
+  "@mtpLive": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "train": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpCheckin": "Station check-in (confirmed)",
+  "@mtpCheckin": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpText": "16318 reply shared",
+  "@mtpText": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpNotCounted": "Check-in not counted",
+  "@mtpNotCounted": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpNotCountedFar": "Too far from the station, nobody confirmed",
+  "@mtpNotCountedFar": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRedeemRow": "Redeemed for {credits} AI credits",
+  "@mtpRedeemRow": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpEarlier": "Points for a confirmed report",
+  "@mtpEarlier": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpDurHm": "{h} h {m} min",
+  "@mtpDurHm": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpDurM": "{m} min",
+  "@mtpDurM": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpEmpty": "No points yet. Share live from the train or check in at a station — when another rider confirms it, you get points.",
+  "@mtpEmpty": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpTrust": "Points only for confirmed, true updates. No points for fake locations. Other riders never see your name.",
+  "@mtpTrust": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpOpenSub": "Points for true train updates",
+  "@mtpOpenSub": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "maoGps": "As of {time} · GPS from {n} riders",
+  "@maoGps": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "maoGpsOne": "As of {time} · GPS from 1 rider",
+  "@maoGpsOne": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoCell": "As of {time} · riders' mobile towers",
+  "@maoCell": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoCheckin": "As of {time} · a station report",
+  "@maoCheckin": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoText": "As of {time} · a shared 16318 reply or post",
+  "@maoText": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoPredicted": "Estimate · the usual delay on this day, not live",
+  "@maoPredicted": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "maoTimetable": "Estimate · the official timetable, not live",
+  "@maoTimetable": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "trAtStationTime": "At {station}: {time}",
+  "@trAtStationTime": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsEditing": "{n} people editing together",
+  "@mtsEditing": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsDays": "{n} days",
+  "@mtsDays": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsDayOne": "1 day",
+  "@mtsDayOne": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsChanged": "{name} changed: {what}",
+  "@mtsChanged": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsAdded": "{name} added: {what}",
+  "@mtsAdded": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsRemoved": "{name} removed: {what}",
+  "@mtsRemoved": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsUndid": "{name} undid a change: {what}",
+  "@mtsUndid": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostAdded": "{name} added a cost: {what}",
+  "@mtsCostAdded": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostRemoved": "{name} removed a cost: {what}",
+  "@mtsCostRemoved": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsUndo": "Undo",
+  "@mtsUndo": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsOk": "OK",
+  "@mtsOk": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsDay": "Day {n} · {date}",
+  "@mtsDay": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsAddedByMe": "Added by me",
+  "@mtsAddedByMe": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddedBy": "Added by {name}",
+  "@mtsAddedBy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostTitle": "Cost split",
+  "@mtsCostTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsTotal": "Total",
+  "@mtsTotal": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsEach": "Each",
+  "@mtsEach": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsGets": "{name} gets",
+  "@mtsGets": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsYouGet": "You get",
+  "@mtsYouGet": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsSettled": "All settled",
+  "@mtsSettled": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPrivacy": "Only the people you add can see and change this. Every change shows who made it.",
+  "@mtsPrivacy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddPerson": "Add a person",
+  "@mtsAddPerson": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddPersonSub": "Only people in your My Circle can be added.",
+  "@mtsAddPersonSub": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddLine": "Add to plan",
+  "@mtsAddLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddCost": "Add a cost",
+  "@mtsAddCost": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsEditLine": "Change this",
+  "@mtsEditLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsDeleteLine": "Remove",
+  "@mtsDeleteLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldWhat": "What",
+  "@mtsFieldWhat": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldTime": "Time (24 h, e.g. 07:30)",
+  "@mtsFieldTime": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldDay": "Day",
+  "@mtsFieldDay": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldKind": "Type",
+  "@mtsFieldKind": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindBus": "Bus",
+  "@mtsKindBus": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindTrain": "Train",
+  "@mtsKindTrain": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindLaunch": "Launch",
+  "@mtsKindLaunch": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindAir": "Flight",
+  "@mtsKindAir": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindCar": "Car",
+  "@mtsKindCar": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindHotel": "Hotel",
+  "@mtsKindHotel": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindFood": "Food",
+  "@mtsKindFood": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindBeach": "Beach",
+  "@mtsKindBeach": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindPlace": "Place",
+  "@mtsKindPlace": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindOther": "Other",
+  "@mtsKindOther": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsCostLabel": "For what",
+  "@mtsCostLabel": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsCostAmount": "Amount (৳)",
+  "@mtsCostAmount": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPaidBy": "Who paid",
+  "@mtsPaidBy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsMe": "Me",
+  "@mtsMe": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsSave": "Save",
+  "@mtsSave": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPlanTogether": "Plan together",
+  "@mtsPlanTogether": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsTogetherTitle": "Planned together",
+  "@mtsTogetherTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsNothingYet": "Nothing planned yet. Add the first line — everyone in the plan sees it.",
+  "@mtsNothingYet": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPeopleN": "{n} people",
+  "@mtsPeopleN": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpCapReached": "You have redeemed the most for this month ({n} AI credits). More next month.",
+  "@mtpCapReached": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }

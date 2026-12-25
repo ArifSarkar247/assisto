@@ -25,6 +25,10 @@
 //        kept on the phone ("waiting to send"); network back -> the page
 //        returns to the server BY ITSELF (no tap) and the saved report
 //        reaches the server (a 2nd person agreeing -> accepted)
+//   tp8  mock-21: the "as of / from where" line (GPS / usual delay /
+//        timetable) + the bold time AT a searched station
+//   tp9  mock-01: rider points only for confirmed reports, the page, redeem
+//   tp10 mock-01: a trip plan edited together (two accounts, undo, split)
 // Every step: screenshots in English AND Bangla. All riders/texts are
 // made-up sample data. The `train_tracker` switch stays OFF (A is a preview
 // tester only).
@@ -37,6 +41,7 @@ import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/train/dest_alarm_screen.dart'; // train-real
+import 'package:assisto/screens/life/travel_shared_screen.dart'; // mock-01
 import 'package:assisto/screens/train/train_line_view.dart';
 import 'package:assisto/screens/train/train_paste_screen.dart';
 import 'package:assisto/screens/train/train_tracker_screen.dart';
@@ -531,8 +536,9 @@ void registerTrainProofFlows() {
         // train-real: offline station search = the time AT that station,
         // also by the old English name (the pack's other names)
         await _search(f, 'Bogra');
-        await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-            seconds: 30, what: 'offline "Bogra" -> at Bogura 15:41');
+        // mock-21: the bold "At Bogura: 15:41" line (was the grey "at Bogura · Leaves 15:41")
+        await f.scrollToBuilt(find.text(f.t.trAtStationTime('Bogura', '15:41')),
+            seconds: 30, what: 'offline "Bogra" -> At Bogura: 15:41');
         await f.shot('offline_station_search_en');
         await _search(f, _no);
         await f.waitFor(find.textContaining('$_no · '), what: '771 row offline');
@@ -656,20 +662,22 @@ void registerTrainProofFlows() {
     await f.step('search the station I am at: Bogura -> trains with the time THERE', () async {
       await _openList(f);
       await _search(f, 'Bogura');
-      // existing texts: "at Bogura · Leaves 15:41 · arrives 19:00" (not Dhaka's 09:10)
+      // mock-21: the bold "At Bogura: 15:41" line under 771's own "Leaves
+      // 09:10 · arrives 19:00" (before: one grey "at Bogura · Leaves 15:41")
       // (771 is several rows down: the list is in clock order at Bogura)
-      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-          seconds: 30, what: '"at Bogura · Leaves 15:41"');
+      await f.scrollToBuilt(find.text(f.t.trAtStationTime('Bogura', '15:41')),
+          seconds: 30, what: '"At Bogura: 15:41"');
+      expect(f.tester.widget<Text>(_k('tr2_times_$_no')).data, f.t.trDepArr('09:10', '19:00'));
       // the old English name finds the same station and time
       await _search(f, 'Bogra');
-      await f.scrollToBuilt(find.text('${f.t.tr2KindAt('Bogura')} · ${f.t.trDepArr('15:41', '19:00')}'),
-          seconds: 30, what: '"Bogra" -> Bogura 15:41');
+      await f.scrollToBuilt(find.text(f.t.trAtStationTime('Bogura', '15:41')),
+          seconds: 30, what: '"Bogra" -> At Bogura: 15:41');
       await f.shot('station_search_en');
       await _lang(f, 'bn');
       try {
         await _search(f, '\u09ac\u0997\u09c1\u09a1\u09bc\u09be'); // Bogura as a Bangla keyboard types it (\u09a1+\u09bc)
-        await f.scrollToBuilt(_k('tr2_times_$_no'), seconds: 30, what: 'Bangla station search');
-        await f.waitFor(find.descendant(of: _k('tr2_times_$_no'), matching: _sees('\u09e7\u09eb:\u09ea\u09e7'), matchRoot: true),
+        await f.scrollToBuilt(_k('tr2_at_$_no'), seconds: 30, what: 'Bangla station search');
+        await f.waitFor(find.descendant(of: _k('tr2_at_$_no'), matching: _sees('\u09e7\u09eb:\u09ea\u09e7'), matchRoot: true),
             what: 'Bangla digits for 15:41');
         await f.shot('station_search_bn');
       } finally {
@@ -749,4 +757,285 @@ void registerTrainProofFlows() {
       await f.net(() => DestAlarmController.I.stop());
     }
   }, timeout: const Duration(minutes: 9));
+
+  // ------------------------------------------------------------ mock-01-21
+  // Owner mockups 21 (as-of line, station time) and 01 (rider points, a trip
+  // plan edited together). Real app, real server; made-up riders and trips.
+  realityFlow('tp8_asof_station_time', 'Train Tracker', 'Mockup 21: the grey "as of / from where" line under the chips — 3 riders\' GPS in Dhaka time -> usual delay "Estimate" -> official timetable — and the bold "At Bogura: 15:41" line on a station search (bn + en, Bangla digits)',
+      (f) async {
+    await _lang(f, 'en');
+    final toks = <String>[];
+    await f.step('train running now with 3 riders (fake clock + real /train/ping)', () async {
+      final c = await _sim(f, {
+        'op': 'clock',
+        'no': _no,
+        'minutes_after_dep': 300,
+        'device_today': trainDhakaToday(),
+      });
+      _date = '${c['date']}';
+      final g = await _sim(f, {'op': 'riders', 'no': _no, 'date': _date, 'minutes': 6, 'delay_min': 10});
+      final riders = (g['riders'] as List).cast<List>();
+      for (var k = 0; k < riders.length; k++) {
+        final api = await _rider(f, k);
+        final tr = await f.net(() => api.postJson('/train/$_no/trip', {'date': _date}));
+        toks.add('${tr['token']}');
+        final r = await f.net(() => api.postJson('/train/ping', {'token': toks[k], 'points': riders[k]}));
+        expect((r['accepted'] as num).toInt(), greaterThanOrEqualTo(riders[k].length - 1));
+      }
+    });
+    await f.step('the train page: "As of HH:MM · GPS from 3 riders" in Dhaka time', () async {
+      await _openLive(f);
+      final v = await f.net(() => _api(f).getJson('/train/$_no/live?date=$_date'));
+      final a = _m(v['asof']);
+      expect(a['kind'], 'gps', reason: '$a');
+      expect(a['n'], 3, reason: '$a');
+      final hm = trainHm('${a['at']}');
+      f.note('newest rider point ${a['at']} -> Dhaka $hm (phone zone ${DateTime.now().timeZoneName})');
+      await _shots(f, 'asof_gps', check: (bn) async {
+        final t = _t(f, bn);
+        await f.waitFor(
+            find.descendant(of: _k('mao_line'), matching: find.text(_d(bn, t.maoGps(hm, '3'))), matchRoot: true),
+            seconds: 30,
+            what: 'as-of line: GPS from 3 riders at $hm');
+        // under the freshness chip
+        expect(f.tester.getTopLeft(_k('mao_line')).dy, greaterThan(f.tester.getTopLeft(_k('tr2_fresh')).dy));
+      });
+    });
+    await f.step('riders stop, the live state expires -> "Estimate · the usual delay on this day, not live"', () async {
+      for (var k = 0; k < toks.length; k++) {
+        final api = await _rider(f, k);
+        await f.net(() => api.postJson('/train/trip/stop', {'token': toks[k]}));
+      }
+      await _sim(f, {'op': 'learn', 'no': _no, 'date': _date, 'weeks': 4, 'delay_min': 16});
+      final a = await _sim(f, {'op': 'advance', 'no': _no, 'date': _date, 'minutes': 16});
+      expect(a['mode'], 'predicted', reason: '$a');
+      await _waitChip(f, f.t.tr2FreshPredicted);
+      await _shots(f, 'asof_predicted', check: (bn) async {
+        await f.waitFor(
+            find.descendant(of: _k('mao_line'), matching: find.text(_t(f, bn).maoPredicted), matchRoot: true),
+            what: 'as-of line: usual delay, not live');
+      });
+    });
+    await f.step('nothing learned -> "Estimate · the official timetable, not live"', () async {
+      await _sim(f, {'op': 'forget', 'no': _no});
+      await _waitChip(f, f.t.tr2FreshTimetable);
+      await f.waitFor(
+          find.descendant(of: _k('mao_line'), matching: find.text(f.t.maoTimetable), matchRoot: true),
+          what: 'as-of line: official timetable');
+      await f.shot('asof_timetable_en');
+    });
+    await f.step('station search: grey own times + the bold "At Bogura: 15:41" (bn + en)', () async {
+      await f.back();
+      await _openList(f);
+      await _search(f, 'Bogura');
+      await f.scrollToBuilt(find.text(f.t.trAtStationTime('Bogura', '15:41')),
+          seconds: 30, what: '"At Bogura: 15:41"');
+      expect(f.tester.widget<Text>(_k('tr2_times_$_no')).data, f.t.trDepArr('09:10', '19:00'),
+          reason: "771's own times stay grey above the station line");
+      final bold = f.tester.widget<Text>(_k('tr2_at_$_no'));
+      expect(bold.style?.fontWeight, FontWeight.w700);
+      expect(f.tester.getTopLeft(_k('tr2_at_$_no')).dy, greaterThan(f.tester.getTopLeft(_k('tr2_times_$_no')).dy));
+      await f.shot('station_time_en');
+      await _lang(f, 'bn');
+      try {
+        await _search(f, 'বগুড়া');
+        await f.scrollToBuilt(_k('tr2_at_$_no'), seconds: 30, what: 'Bangla station search');
+        await f.waitFor(
+            find.descendant(of: _k('tr2_at_$_no'), matching: _sees('১৫:৪১'), matchRoot: true),
+            what: 'Bangla "15:41" on the bold line');
+        final txt = f.tester.widget<Text>(_k('tr2_at_$_no')).data ?? '';
+        expect(RegExp(r'[0-9]').hasMatch(txt), isFalse, reason: txt);
+        await f.shot('station_time_bn');
+      } finally {
+        await _lang(f, 'en');
+      }
+    });
+  }, timeout: const Duration(minutes: 8));
+
+  realityFlow('tp9_rider_points', 'Train Tracker', 'Mockup 01: rider points only for CONFIRMED reports — a check-in another rider agrees with earns +10, a far one is listed "not counted" with 0; the page (balance, this month, how you earned them); redeem 100 -> 10 AI credits once (bn + en)',
+      (f) async {
+    await _lang(f, 'en');
+    if (_date.isEmpty) f.skip('no train clock (tp8 did not run)');
+    late Map<String, dynamic> st1, st2;
+    await f.step('my check-in + another rider agrees -> +10; 55 km away -> 0 (server)', () async {
+      final v = await f.net(() => _api(f).getJson('/train/$_no/live?date=$_date'));
+      // stations with a position (passing stations on the line may have none)
+      final st = [
+        for (final x in (_m(v['line'])['stations'] as List? ?? const []))
+          if (_m(x)['lat'] is num && _m(x)['lng'] is num) _m(x)
+      ];
+      if (st.length < 3) throw TestFailure('fewer than 3 stations with a position: ${st.length}');
+      st1 = st[1];
+      st2 = st[2];
+      f.note('check-in at ${st1['id']}, far report at ${st2['id']}');
+      final me = _api(f);
+      final a = await f.net(() => me.postJson('/train/$_no/checkin', {
+            'date': _date, 'station_id': st1['id'], 'kind': 'left',
+            'lat': st1['lat'], 'lng': st1['lng'], 'acc': 10,
+          }));
+      expect(a['status'], 'accepted', reason: 'at the station: $a');
+      expect(a['points'], 0, reason: 'no points until someone else agrees: $a');
+      final r1 = await _rider(f, 0);
+      final b = await f.net(() => r1.postJson('/train/$_no/checkin',
+          {'date': _date, 'station_id': st1['id'], 'kind': 'left'}));
+      expect(b['points'], 10, reason: '$b');
+      final far = await f.net(() => me.postJson('/train/$_no/checkin', {
+            'date': _date, 'station_id': st2['id'], 'kind': 'left',
+            'lat': (st2['lat'] as num) + 0.5, 'lng': st2['lng'], 'acc': 10,
+          }));
+      expect(far['reason'], 'far_from_station', reason: '$far');
+      final page = await f.net(() => me.getJson('/train/points/mine'));
+      final h = [for (final x in page['history'] as List) _m(x)];
+      final ok = h.firstWhere((x) => x['kind'] == 'checkin_match' && x['st_en'] == st1['en'],
+          orElse: () => const <String, dynamic>{});
+      expect(ok['points'], 10, reason: '$h');
+      expect(h.any((x) => x['kind'] == 'checkin_far' && x['points'] == 0), isTrue, reason: '$h');
+      expect(page['money'], false);
+      f.note('points ${page['points']} (month ${page['month']}), ${h.length} lines');
+    });
+    await f.step('the page from the train list (bn + en)', () async {
+      if (find.byType(TrainLiveScreen).evaluate().isNotEmpty) await f.back();
+      await _openList(f);
+      await f.scrollTo(_k('mtp_open'));
+      await f.tap(_k('mtp_open'), settleSeconds: 2);
+      await f.waitFor(_k('mtp_points'), seconds: 20, what: 'my points');
+      await _shots(f, 'points', check: (bn) async {
+        final t = _t(f, bn);
+        await f.waitFor(find.text(t.mtpCheckin), what: '"Station check-in (confirmed)"');
+        await f.waitFor(find.text(t.mtpNotCounted), what: '"Check-in not counted"');
+        await f.waitFor(_sees('${bn ? st1['bn'] : st1['en']}'), what: 'the station on my line');
+        await f.waitFor(find.text(_d(bn, '+10')), what: '+10');
+        await f.scrollTo(_k('mtp_trust')); // the last card: below the fold
+        await f.waitFor(find.text(t.mtpTrust), what: 'the honesty note');
+      });
+    });
+    await f.step('redeem: 100 sample confirmed points -> 10 AI credits, once', () async {
+      final before = await _sim(f, {'op': 'points', 'n': 100, 'ref': 'tp9_$_tag'});
+      await f.back();
+      await f.tap(_k('mtp_open'), settleSeconds: 2);
+      await f.waitFor(_k('mtp_points'), seconds: 20, what: 'my points (reloaded)');
+      await f.scrollTo(_k('mtp_redeem'));
+      await f.tap(_k('mtp_redeem'), settleSeconds: 2);
+      await f.waitFor(find.text(f.t.mtpRedeemDone('10')), seconds: 15, what: '"10 AI credits added"');
+      await f.shot('points_redeemed_en');
+      final after = await _sim(f, {'op': 'circle', 'phone': _riderPhones[2]});
+      expect((after['ai_credits'] as num) - (before['ai_credits'] as num), 10,
+          reason: 'credits before ${before['ai_credits']} after ${after['ai_credits']}');
+      final page = await f.net(() => _api(f).getJson('/train/points/mine'));
+      expect(page['points'], (before['points'] as num) - 100, reason: '$page');
+      // a second tap cannot redeem the rest (under 100 now)
+      final again = await f.net(() async {
+        try {
+          return await _api(f).postJson('/train/points/redeem');
+        } on ApiException catch (e) {
+          return {'status': e.status, 'reason': e.reason};
+        }
+      });
+      expect(again['status'], 400, reason: '$again');
+    });
+  }, timeout: const Duration(minutes: 6));
+
+  realityFlow('tp10_travel_shared', 'Travel planner', 'Mockup 01: a trip plan edited together — A adds a My Circle person in the app, B changes a time from B\'s phone, A sees "B changed: … 11:00 → 12:00" and taps Undo (back for everyone, B sees who undid it), costs split with integer taka, a stranger gets 404 (bn + en)',
+      (f) async {
+    await _lang(f, 'en');
+    late int id, cid;
+    late String riderName;
+    String iso(DateTime d) =>
+        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final d0 = DateTime.parse(trainDhakaToday()).add(const Duration(days: 2));
+    await f.step('A and a made-up rider are in each other\'s My Circle; A starts a plan', () async {
+      final c = await _sim(f, {'op': 'circle', 'phone': _riderPhones[0]});
+      cid = (c['circle_member_id'] as num).toInt();
+      riderName = '${c['peer_name']}';
+      final r = await f.net(() => _api(f).postJson('/travel/shared', {
+            'title': "Cox's Bazar (sample $_tag)",
+            'start': iso(d0),
+            'end': iso(d0.add(const Duration(days: 2))),
+            'items': [
+              {'day': iso(d0), 'time': '07:30', 'title': 'bus from Dhaka', 'kind': 'bus'},
+              {'day': iso(d0.add(const Duration(days: 2))), 'time': '11:00', 'title': 'hotel check-out', 'kind': 'hotel'},
+            ],
+          }));
+      id = (r['id'] as num).toInt();
+      f.note('plan $id, circle edge $cid ($riderName)');
+    });
+    await f.step('A adds the person from My Circle in the app', () async {
+      await f.pushScreen(SharedTripScreen(tripId: id));
+      await f.waitFor(_k('mts_people'), seconds: 20, what: 'the plan');
+      await f.tap(_k('mts_add_person'), settleSeconds: 2);
+      await f.waitFor(_k('cv-circle-$cid'), seconds: 20, what: 'the rider in the My Circle picker');
+      await f.shot('plan_pick_person_en');
+      await f.tap(_k('cv-circle-$cid'), settleSeconds: 3);
+      await f.waitFor(find.text(f.t.mtsEditing('2')), seconds: 20, what: '"2 people editing together"');
+      await f.shot('plan_two_people_en');
+    });
+    await f.step('B moves the check-out 11:00 -> 12:00 from B\'s phone; A sees who changed what', () async {
+      final b = await _rider(f, 0);
+      final p = await f.net(() => b.getJson('/travel/shared/$id'));
+      final it = _m((p['items'] as List).firstWhere((x) => (x as Map)['title'] == 'hotel check-out'));
+      final r = await f.net(() =>
+          b.postJson('/travel/shared/$id/items/${it['id']}', {'time': '12:00', 'version': it['version']}));
+      expect(r['ok'], true);
+      await f.back();
+      await f.pushScreen(SharedTripScreen(tripId: id));
+      await _shots(f, 'plan_changed', check: (bn) async {
+        final t = _t(f, bn);
+        final from = bn ? 'সকাল ১১:০০' : '11:00'; // "সকাল ১১:০০"
+        final to = bn ? 'দুপুর ১২:০০' : '12:00'; // "দুপুর ১২:০০"
+        await f.waitFor(
+            find.descendant(
+                of: _k('mts_pending_text'),
+                matching: find.text(_d(bn, t.mtsChanged(riderName, 'hotel check-out $from → $to'))),
+                matchRoot: true),
+            seconds: 20,
+            what: '"$riderName changed: hotel check-out 11:00 → 12:00"');
+      });
+    });
+    await f.step('A taps Undo -> 11:00 again for everyone; B sees who undid it', () async {
+      await f.tap(_k('mts_undo'), settleSeconds: 3);
+      await f.eventually('the banner is gone', () async => _k('mts_pending').evaluate().isEmpty, seconds: 15);
+      final b = await _rider(f, 0);
+      final p = await f.net(() => b.getJson('/travel/shared/$id'));
+      final it = _m((p['items'] as List).firstWhere((x) => (x as Map)['title'] == 'hotel check-out'));
+      expect(it['time'], '11:00', reason: '$it');
+      final pend = _m(p['pending']);
+      expect((pend['action'], _m(pend['actor'])['me']), ('undo', false), reason: '$pend');
+      await f.shot('plan_undone_en');
+    });
+    await f.step('costs: B paid 6,000; A adds 3,000 in the app -> total 9,000, each 4,500, B gets 1,500', () async {
+      final b = await _rider(f, 0);
+      await f.net(() => b.postJson('/travel/shared/$id/costs', {'label': 'hotel', 'amount': '6000'}));
+      await f.back();
+      await f.pushScreen(SharedTripScreen(tripId: id));
+      await f.scrollTo(_k('mts_add_cost'));
+      await f.tap(_k('mts_add_cost'), settleSeconds: 2);
+      await f.tester.enterText(_k('mts_c_label'), 'bus');
+      await f.tester.enterText(_k('mts_c_amount'), '3000');
+      await f.pumpFor(const Duration(milliseconds: 500));
+      await f.scrollTo(_k('mts_c_save'));
+      await f.tap(_k('mts_c_save'), settleSeconds: 3);
+      final p = await f.net(() => _api(f).getJson('/travel/shared/$id'));
+      final sp = _m(p['split']);
+      expect((sp['total'], sp['each'], _m(sp['top'])['gets']), (900000, 450000, 150000), reason: '$sp');
+      await f.scrollTo(_k('mts_split'));
+      await _shots(f, 'plan_split', check: (bn) async {
+        final t = _t(f, bn);
+        await f.waitFor(find.text(_d(bn, '৳9,000')), what: 'total');
+        await f.waitFor(find.text(_d(bn, '৳4,500')), what: 'each');
+        await f.waitFor(find.text(t.mtsGets(riderName)), what: '"$riderName gets"');
+      });
+    });
+    await f.step('privacy: someone outside the plan gets 404', () async {
+      final x = await _rider(f, 2);
+      final code = await f.net(() async {
+        try {
+          await x.getJson('/travel/shared/$id');
+          return 200;
+        } on ApiException catch (e) {
+          return e.status ?? 0;
+        }
+      });
+      expect(code, 404);
+    });
+  }, timeout: const Duration(minutes: 7));
 }
