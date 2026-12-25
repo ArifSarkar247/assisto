@@ -175,6 +175,15 @@ class _QsListenState extends State<QsListen> {
   }
 }
 
+/// The publisher's name without a repeated "QuranEnc.com" (the source line
+/// already names QuranEnc.com once: "publisher · QuranEnc.com · version").
+String qsPublisher(String p) {
+  var s = p.replaceAll(RegExp(r'\s*·\s*QuranEnc\.com\s*'), '').trim();
+  final m = RegExp(r'^QuranEnc\.com\s*\((.*)\)$').firstMatch(s);
+  if (m != null) s = m.group(1)!.trim();
+  return s.isEmpty ? p : s;
+}
+
 /// Bangla + English meaning of one ayah from QuranEnc (both languages always —
 /// the owner's Quran language rule), verbatim, with the source line.
 class QsMeaning extends StatefulWidget {
@@ -239,7 +248,7 @@ class _QsMeaningState extends State<QsMeaning> {
             style: AType.bodyLarge.copyWith(color: t.text, height: 1.5),
           ),
           Text(
-            tr.qvSourceQe('${block['publisher'] ?? ''}', ld(context, '${block['version'] ?? ''}')),
+            tr.qvSourceQe(qsPublisher('${block['publisher'] ?? ''}'), ld(context, '${block['version'] ?? ''}')),
             style: AType.bodySmall.copyWith(color: t.muted),
           ),
         ],

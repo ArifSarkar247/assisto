@@ -244,6 +244,44 @@ class ShippedQuranCourseTests(SimpleTestCase):
         for bad in ("certified", "ijazah granted", "সনদ দেওয়া"):
             self.assertNotIn(bad, txt)
 
+    def test_arabic_inside_bangla_or_english_text_is_bidi_isolated(self):
+        """Owner 25 Dec (inbox 020, mockup 71): a letter range inside Bangla text
+        must read ا → خ — every Arabic run in a mixed string sits in an FSI…PDI
+        isolate (pure Arabic strings are left exactly as they are)."""
+        mixed = 0
+        for rel, doc in self.docs:
+            for s in _strings(doc):
+                if not AR_RUN.search(s) or not re.search(r"[A-Za-z\u0980-\u09FF]", s):
+                    continue
+                mixed += 1
+                outside = re.sub("\u2068[^\u2069]*\u2069", "", s)
+                self.assertIsNone(AR_RUN.search(outside), (rel, s[:60]))
+        self.assertGreater(mixed, 300)
+        u = json.load(open(os.path.join(QUR, "Q1", "unit-01.json"), encoding="utf-8"))
+        self.assertEqual(u["title"]["bn"], "হরফ \u2068ا\u2069–\u2068خ\u2069")
+
+    def test_letters_have_no_audio_and_never_a_machine_voice(self):
+        """Owner 25 Dec (inbox 020): letter audio stays OFF until a licensed human
+        qari recording exists; Quran words/ayat only the licensed recitation."""
+        for rel, doc in self.docs:
+            for _les, it in _items(doc):
+                kind = (it.get("audio") or {}).get("kind")
+                if it["type"] in ("letter", "sound"):
+                    self.assertEqual(kind, "none", (rel, it["id"]))
+                else:
+                    self.assertEqual(kind, "qf_ayah", (rel, it["id"]))
+                self.assertNotIn("tts", it)
+        course = json.load(open(os.path.join(QUR, "course.json"), encoding="utf-8"))
+        self.assertEqual(course["audio"]["engine"], "licensed_recitation")
+        self.assertIn("machine voice is not used", course["audio"]["licence_en"])
+
+    def test_quranenc_source_line_names_quranenc_once(self):
+        """Owner 25 Dec (inbox 020, mockup 74): no doubled 'QuranEnc.com' — the app line
+        is 'publisher · QuranEnc.com · version', so publishers never carry it."""
+        from core import quran_bilingual as QB
+        for key, book in QB.QE_BOOKS.items():
+            self.assertNotIn("QuranEnc", book["publisher"], key)
+
     def test_files_equal_the_generator_output(self):
         gen = os.path.join(REPO, "tools", "quranshikhi", "gen_course.py")
         r = subprocess.run([sys.executable, gen, "--check"], capture_output=True, text=True, timeout=900)

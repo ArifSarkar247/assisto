@@ -63,9 +63,24 @@ class _QuranIntro extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        tr.qsRuleTitle,
+                        style: AType.titleMedium.copyWith(fontWeight: FontWeight.w800, color: t.text),
+                      ),
+                    ),
+                    const QsPronReviewChip(),
+                  ],
+                ),
+                const SizedBox(height: Gap.xs),
+                // owner 25 Dec (inbox 020): tajweed texts keep "under review" until a
+                // qualified teacher signs them off
                 Text(
-                  tr.qsRuleTitle,
-                  style: AType.titleMedium.copyWith(fontWeight: FontWeight.w800, color: t.text),
+                  tr.qsRuleNeedsTeacher,
+                  key: const Key('qs-rule-needs-teacher'),
+                  style: AType.bodySmall.copyWith(color: t.muted),
                 ),
                 const SizedBox(height: Gap.sm),
                 QsBoth(pair: l['explain'], style: AType.bodyLarge.copyWith(height: 1.6)),

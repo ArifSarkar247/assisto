@@ -294,6 +294,10 @@ void main() {
       expect(find.byKey(const Key('qs-meaning-en')), findsOneWidget);
       expect(find.textContaining('QuranEnc.com · version 1.1.1'), findsOneWidget);
       expect(find.textContaining('QuranEnc.com · version 1.1.2'), findsOneWidget);
+      // owner 25 Dec (mockup 74): every source line names QuranEnc.com exactly once
+      for (final w in t.widgetList<Text>(find.textContaining('QuranEnc.com'))) {
+        expect('QuranEnc.com'.allMatches(w.data ?? '').length, 1, reason: w.data);
+      }
       await _show(t, find.byKey(const Key('qs-listen')));
       await t.tap(find.byKey(const Key('qs-listen')));
       await t.pumpAndSettle();
@@ -341,6 +345,9 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.byKey(const Key('qs-rule-explain')), findsOneWidget);
+    // owner 25 Dec: tajweed texts keep "under review" until a qualified teacher signs off
+    expect(find.byKey(const Key('qs-rule-needs-teacher')), findsOneWidget);
+    expect(find.text('Under review'), findsOneWidget);
     expect(find.textContaining('two-count ghunnah'), findsOneWidget);
     expect(find.textContaining('দুই মাত্রা গুন্নাহ'), findsOneWidget);
     await t.tap(find.byKey(const Key('lt-intro-start')));
@@ -430,6 +437,28 @@ void main() {
     final u = (path['units'] as List).first as Map;
     final bn = (u['title'] as Map)['bn'] as String;
     expect(bn, 'হরফ \u2068ا\u2069–\u2068خ\u2069');
+  });
+
+  test('publisher names never repeat QuranEnc.com in the source line', () {
+    expect(qsPublisher('QuranEnc.com (Encyclopedia of the Noble Quran)'), 'Encyclopedia of the Noble Quran');
+    expect(qsPublisher('Noor International Center · QuranEnc.com'), 'Noor International Center');
+    expect(qsPublisher('Noor International Center'), 'Noor International Center');
+  });
+
+  testWidgets('letters: no audio button and never a machine voice (Listen is a licensed recording only)', (t) async {
+    final spoken = <String>[];
+    debugTeachSpeak = (text, locale, rate) async {
+      spoken.add(text);
+      return 'ok';
+    };
+    addTearDown(() => debugTeachSpeak = null);
+    await _open(t, 'qur-q1-u01-l01');
+    await _show(t, find.byKey(const Key('qs-no-audio')));
+    expect(find.byKey(const Key('qs-listen')), findsNothing);
+    expect(find.byKey(const Key('qs-slow')), findsNothing);
+    expect(find.textContaining('machine voice is never used'), findsOneWidget);
+    expect(spoken, isEmpty);
+    expect(_played, isEmpty);
   });
 
   test('tracing score: covering the letter = full marks, scribbling off it costs, nothing = 0', () async {

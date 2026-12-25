@@ -1349,7 +1349,11 @@ def course_json():
 
 
 def build():
-    files = {"course.json": course_json(), "reviewed.json": {"reviewed": {}, "note": "No human review yet — qari review pending (owner action)."}}
+    files = {"course.json": course_json(), "reviewed.json": {
+        "reviewed": {},
+        "note": "No human review yet. Owner decision 25 Dec (inbox 020): the Bangla pronunciation AND every tajweed "
+                "rule text need a qualified teacher's / qari's sign-off; until then the app keeps the \"যাচাই চলছে\" "
+                "tag (owner action: arrange the teacher)."}}
     for lvl, fn in (("Q1", q1), ("Q2", q2), ("Q3", q3), ("Q4", q4)):
         units, exams = fn()
         for u in units:

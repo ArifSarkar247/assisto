@@ -56407,5 +56407,7 @@
   "qsFinishCardFirst": "Read, trace or build, and recite first",
   "@qsFinishCardFirst": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"},
   "qsPathTitle": "{course} · {level}",
-  "@qsPathTitle": {"description": "quranshikhi: Quran Shikhi course on the teaching engine", "placeholders": {"course": {"type": "String"}, "level": {"type": "String"}}}
+  "@qsPathTitle": {"description": "quranshikhi: Quran Shikhi course on the teaching engine", "placeholders": {"course": {"type": "String"}, "level": {"type": "String"}}},
+  "qsRuleNeedsTeacher": "Rule text under review — it needs a qualified teacher's sign-off before this tag is removed.",
+  "@qsRuleNeedsTeacher": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"}
 }
