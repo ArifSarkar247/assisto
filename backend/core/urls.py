@@ -2314,3 +2314,14 @@ urlpatterns += [
     path("travel/shared/<int:pk>/changes/<int:chid>/<str:what>",
          tsh.SharedTripChangeView.as_view()),
 ]
+
+# ---- farm-listing ---- REMAINING_WORK new-6 part 3 (mockup 83; switch farmer_listing)
+from . import views_farm_listing as farml  # noqa: E402
+urlpatterns += [
+    path("farm/listings", farml.FarmListingsView.as_view()),
+    path("farm/listings/mine", farml.FarmMyListingsView.as_view()),
+    path("farm/listings/<int:pk>/<str:action>", farml.FarmListingActView.as_view()),
+    path("farm/requests", farml.FarmRequestsView.as_view()),
+    path("farm/requests/<int:pk>/<str:action>", farml.FarmRequestActView.as_view()),
+]
+# ---- /farm-listing ----

@@ -10567,3 +10567,42 @@ class TeamMeetingMinutes(models.Model):
     class Meta:
         unique_together = [("meeting", "lang")]
 # ---- /meetings ----
+# ---- farm-listing ---- REMAINING_WORK new-6 part 3 (old plan Part 3.12;
+# mockup 83): farmers list a crop / animal / produce for sale; buyers send a
+# "contact request" and phone numbers are shared ONLY after the farmer
+# accepts. Behind the switch farmer_listing (core.farm_listing).
+class FarmListing(models.Model):
+    KINDS = ("crop", "animal", "produce")
+    STATES = ("live", "sold", "removed", "held")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="farm_listings")
+    kind = models.CharField(max_length=8)
+    title = models.CharField(max_length=80)
+    qty_text = models.CharField(max_length=40, blank=True, default="")
+    price_taka = models.PositiveIntegerField(default=0)       # 0 = "ask"
+    division = models.CharField(max_length=16)
+    district = models.CharField(max_length=40, blank=True, default="")
+    state = models.CharField(max_length=8, default="live")
+    reporters = models.JSONField(default=list, blank=True)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["state", "division", "kind"], name="farm_list_state_div")]
+
+
+class FarmContactRequest(models.Model):
+    STATES = ("pending", "accepted", "declined", "withdrawn")
+    listing = models.ForeignKey(FarmListing, on_delete=models.CASCADE, related_name="requests")
+    requester = models.ForeignKey(User, on_delete=models.CASCADE, related_name="farm_requests")
+    note = models.CharField(max_length=200, blank=True, default="")
+    state = models.CharField(max_length=10, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["listing", "requester"],
+                                               name="farm_req_one_per_listing")]
+# ---- /farm-listing ----

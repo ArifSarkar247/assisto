@@ -138,6 +138,9 @@ WHERE = {
     "vault_phone_first": (
         "Menu ☰ → Tools → Documents (files stay on this phone; \"Move my documents to this phone\" appears once if old server copies exist)",
         "মেনু ☰ → টুলস → ডকুমেন্টস (ফাইল এই ফোনেই থাকে; পুরোনো সার্ভার কপি থাকলে একবার \"আমার কাগজ এই ফোনে আনুন\" আসে)"),
+    "farmer_listing": (
+        "Not in the app yet — server only until the owner's yes on mockup 83 (Farmer mode → Farmers & animals list)",
+        "অ্যাপে এখনো নেই — নকশা ৮৩-তে হ্যাঁ না পাওয়া পর্যন্ত শুধু সার্ভার (কৃষক মোড → কৃষক ও পশুর তালিকা)"),
     "assisto_market": (
         "Menu ☰ → Shopping → Assisto Market",
         "মেনু ☰ → কেনাকাটা → Assisto মার্কেট"),
