@@ -21,6 +21,8 @@ A POS sale was already charged at checkout, so its invoice is always computed
 VAT-INCLUSIVE from the charged total (the paper can never show a different
 amount from what the customer paid). Manual invoices follow the VAT mode.
 """
+import re
+
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -336,6 +338,32 @@ class ManualInvoicesView(APIView):
         prof, role, bad = _require_business(request)
         if bad:
             return bad
+        key = _client_key(request)
+        if not key:
+            return self._create(request, prof)
+        # h3-rel row 45: the same invoice sent again (a second tap on Create,
+        # Try again after an answer lost on a weak network) is THE invoice
+        # already made — never a second one with the next number
+        from .models import CreateIdemKey
+        with transaction.atomic():
+            row, made = CreateIdemKey.objects.get_or_create(
+                user=request.user, scope="invoice.manual:%d" % prof.id, key=key)
+            if not made:
+                row = CreateIdemKey.objects.select_for_update().get(pk=row.pk)
+                prev = _manual_row(prof, row.object_id) if row.object_id else None
+                if prev is not None:
+                    out = manual_out(prev)
+                    out["verify_url"] = (_site() + IC.verify_path("m", prev.id)) \
+                        if prev.data.get("verify_qr", True) else ""
+                    out["replayed"] = True
+                    return Response(out, status=200)
+            resp = self._create(request, prof)
+            oid = resp.data.get("id") if isinstance(getattr(resp, "data", None), dict) else None
+            if isinstance(oid, int) and resp.status_code == 201:
+                CreateIdemKey.objects.filter(pk=row.pk).update(object_id=oid)
+            return resp
+
+    def _create(self, request, prof):
         lang = req_lang(request)
         settings, _ = load_settings(prof)
         d = request.data if isinstance(request.data, dict) else {}
@@ -373,8 +401,11 @@ class ManualInvoicesView(APIView):
             paid = max(0, min(int(d.get("paid") or 0), calc["total"]))
         except (TypeError, ValueError):
             paid = 0
-        from .models import PaCollectionItem
+        from .models import BusinessProfile, PaCollectionItem
         with transaction.atomic():
+            # h3-rel row 45: two creates at once must not both count the same
+            # rows and print the same invoice number — one waits for the other
+            BusinessProfile.objects.select_for_update().filter(pk=prof.pk).first()
             serial = len(_manual_rows(prof)) + 1
             data = {
                 "business_id": prof.id, "number": IC.number("SV", serial),
@@ -399,6 +430,21 @@ class ManualInvoicesView(APIView):
         out = manual_out(row)
         out["verify_url"] = (_site() + IC.verify_path("m", row.id)) if data["verify_qr"] else ""
         return Response(out, status=201)
+
+
+_CLIENT_KEY = re.compile(r"^[A-Za-z0-9._:\-]{8,64}$")
+
+
+def _client_key(request):
+    """h3-rel row 45: this phone's id of one invoice (Idempotency-Key header
+    or `client_id` in the body); '' when absent / malformed."""
+    k = str(request.META.get("HTTP_IDEMPOTENCY_KEY") or "").strip()
+    if not k:
+        try:
+            k = str(request.data.get("client_id") or "").strip()
+        except Exception:  # noqa: BLE001
+            k = ""
+    return k if _CLIENT_KEY.match(k) else ""
 
 
 def _manual_row(prof, pk):
@@ -458,6 +504,10 @@ def public_status(kind, pk):
             return None
         prof = s.business or BusinessProfile.objects.filter(user_id=s.user_id).first()
         settings = load_settings(prof)[0] if prof else IC.default_settings()
+        if not settings.get("verify_qr", True):
+            # h3-rel row 45: the shop switched the receipt-check QR off -> its
+            # old links stop showing the shop, BIN and totals too
+            return None
         serial = Sale.objects.filter(user_id=s.user_id, business_id=s.business_id,
                                      id__lte=s.id).count()
         return {"shop": settings["name"] or (prof.shop_name if prof else ""),
@@ -468,6 +518,8 @@ def public_status(kind, pk):
     if r is None:
         return None
     d = r.data or {}
+    if not d.get("verify_qr", True):
+        return None          # h3-rel row 45: made without the QR -> no public page
     from datetime import datetime
     try:
         at = datetime.fromisoformat(d.get("issued_at"))

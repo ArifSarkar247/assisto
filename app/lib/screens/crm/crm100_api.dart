@@ -72,8 +72,12 @@ class Crm100Api {
         if (business != null) 'business': business,
         if (lang != null) 'lang': lang,
       });
+  /// h3-rel row 15: [clientId] = this phone's id of ONE send; the same id
+  /// again (a second tap, Try again after a lost answer) is the same send on
+  /// the server — never a second SMS, charge or history row.
   Future<Map<String, dynamic>> sendLog(CustomerTarget target, String channel, String text,
-          {int? business, String purpose = 'message', int? lead, String? bulkId}) =>
+          {int? business, String purpose = 'message', int? lead, String? bulkId,
+          String? clientId}) =>
       _c.postJson('/crm/send/log', {
         ...target.body,
         'channel': channel,
@@ -82,9 +86,10 @@ class Crm100Api {
         if (business != null) 'business': business,
         if (lead != null) 'lead': lead,
         if (bulkId != null) 'bulk_id': bulkId,
+        if (clientId != null) 'client_id': clientId,
       });
   Future<Map<String, dynamic>> sendSms(CustomerTarget target, String text, int credits,
-          {int? business, String? lang, int? lead, String? bulkId}) =>
+          {int? business, String? lang, int? lead, String? bulkId, String? clientId}) =>
       _c.postJson('/crm/send/sms', {
         ...target.body,
         'text': text,
@@ -93,7 +98,12 @@ class Crm100Api {
         if (lang != null) 'lang': lang,
         if (lead != null) 'lead': lead,
         if (bulkId != null) 'bulk_id': bulkId,
+        if (clientId != null) 'client_id': clientId,
       });
+
+  /// h3-rel row 15: a fresh send id (8-64 of [A-Za-z0-9._:-]).
+  static String newClientId(String kind) =>
+      'crm-$kind-${DateTime.now().microsecondsSinceEpoch}';
   Future<Map<String, dynamic>> sendBulk(List<CustomerTarget> targets, String text,
           {int? business, String? lang}) =>
       _c.postJson('/crm/send/bulk', {

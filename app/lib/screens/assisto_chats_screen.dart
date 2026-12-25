@@ -186,6 +186,7 @@ class _AssistoChatsScreenState extends State<AssistoChatsScreen> {
     if (!await ChatSessionActions.confirmDelete(context) || !mounted) return;
     try {
       await context.read<AppState>().api.chatDeleteSession('${row['id']}');
+      await ChatSessionActions.forgetLocalCopy('${row['id']}'); // h3-rel row 1
       if (mounted) setState(() => _rows!.remove(row));
     } catch (_) {
       _failSnack();
