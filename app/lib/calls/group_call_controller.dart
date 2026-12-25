@@ -217,6 +217,11 @@ class _Leg {
   /// netswitch: when this phone (offerer) last sent an offer.
   DateTime? lastOfferAt;
 
+  /// netswitch: when this leg's current peer was (re)built for a
+  /// negotiation — a peer built after the last network change already
+  /// gathers on the new network.
+  DateTime? builtAt;
+
   /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
   /// at once instead of waiting ~30 s for "failed".
   Timer? recover;
@@ -833,6 +838,7 @@ class GroupCallController extends ChangeNotifier {
   /// Only from inside [_serial] for this leg.
   Future<void> _sendOfferNow(_Leg leg) async {
     if (leg.closed || isEnded) return;
+    leg.builtAt = now();
     if (leg.gen > 0) {
       // a fresh peer for every re-offer: no half-renegotiated state
       await _rebuildPeer(leg);
@@ -965,6 +971,7 @@ class GroupCallController extends ChangeNotifier {
         if (g != 0 && g == leg.gen && leg.remoteSet) return;
         leg.offerWait?.cancel();
         leg.askWait?.cancel();
+        leg.builtAt = now();
         if (leg.remoteSet) await _rebuildPeer(leg);
         leg.gen = g;
         try {
@@ -1141,7 +1148,11 @@ class GroupCallController extends ChangeNotifier {
   /// The phone lost its network mid-call (no Wi-Fi, no data).
   bool _netLost = false;
 
+  /// netswitch: when the phone last reported a network event.
+  DateTime? _netEventAt;
+
   void _onNetwork(String kind) {
+    _netEventAt = now();
     if (kind == 'lost') {
       // gcall-net (21 Dec): remember the outage. Offers / 'fail' events sent
       // while offline are lost, so the legs must be re-negotiated when ANY
@@ -1185,10 +1196,20 @@ class GroupCallController extends ChangeNotifier {
         _netBackPending = false;
         if (_netLost || !isLive || isEnded || _disposed) return;
         _log('net settled ${_netKind ?? ''}');
+        final netAt = _netEventAt;
         for (final leg in _legs.values.toList()) {
           // a fresh network = a fresh budget: restarts spent while offline
           // (every attempt failed to even leave the phone) do not count
           if (wasBack) leg.restarts = 0;
+          // netswitch (e2e 51762349906: Wi-Fi -> data -> Wi-Fi): a leg whose
+          // peer was built AFTER the last network event is already on this
+          // network — another round would only throw that peer away (one
+          // more ask -> offer -> answer, 3-5 s on a busy phone)
+          final b = leg.builtAt;
+          if (b != null && netAt != null && b.isAfter(netAt)) {
+            _log('net fresh leg ${leg.callId}');
+            continue;
+          }
           _renegotiate(leg);
         }
       });

@@ -99,6 +99,66 @@ void main() {
     });
   });
 
+  group('group call: Wi-Fi -> data -> Wi-Fi', () {
+    test('a leg whose peer was built AFTER the last network event is not '
+        'thrown away when the network settles; the others re-negotiate',
+        () async {
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = GroupCallController(
+        media: FakeGroupMedia(hub, 2),
+        signaling: FakeGroupSignaling(hub, 2),
+        roomId: 1,
+        myId: 2,
+        answerCallId: 9001,
+        networkEvents: net.stream,
+        now: hub.clock.now,
+        pollEvery: const Duration(hours: 1),
+        statsEvery: const Duration(hours: 1),
+        offerWait: const Duration(milliseconds: 20),
+        repairAfter: const Duration(hours: 1),
+        recoverAfter: const Duration(hours: 1),
+        quickRepairAfter: const Duration(milliseconds: 40),
+        netSettle: const Duration(milliseconds: 250),
+      );
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      final ab = b.legIds.firstWhere((l) => b.legPeer(l) == 1);
+      final bc = b.legIds.firstWhere((l) => b.legPeer(l) == 3);
+      expect(b.legIds.every(b.legConnected), isTrue, reason: b.log.join('\n'));
+      hub.clock.tick();
+      net.add('cellular'); // the phone moved; the settle timer runs
+      await settle(5);
+      hub.clock.tick();
+      // A re-offers A-B meanwhile: B builds that peer on the NEW network
+      hub.medias[1]!.link(ab, MediaLinkState.failed);
+      await settle();
+      expect(b.log, contains('answer $ab g=2'));
+      final before = b.log.length;
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await settle();
+      final after = b.log.sublist(before);
+      expect(after, contains('net settled cellular'), reason: b.log.join('\n'));
+      expect(after, contains('net fresh leg $ab'));
+      expect(after.where((l) => l.startsWith('ask-offer $ab')), isEmpty,
+          reason: after.join('\n'));
+      expect(after, contains('ask-offer $bc'));
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue,
+            reason: '${p.myId}: ${p.log.join('\n')}');
+        p.dispose();
+      }
+      await net.close();
+    });
+  });
+
   group('group call: no offer storm, no lost ask', () {
     test('the SAME offer delivered twice never rebuilds the answering peer',
         () async {
