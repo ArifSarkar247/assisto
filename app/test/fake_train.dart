@@ -49,6 +49,76 @@ Map<String, dynamic> trainLive701({bool live = false}) {
     'freshness': live
         ? {'state': 'live', 'age_s': 25, 'updated_at': now.toIso8601String()}
         : {'state': 'timetable', 'age_s': 0},
+    // mock-21: when + from where (engine asof_of)
+    'asof': live
+        ? {'kind': 'gps', 'at': now.subtract(const Duration(seconds: 25)).toIso8601String(), 'n': 3}
+        : {'kind': 'timetable', 'at': null, 'n': 0},
+  };
+}
+
+/// mock-21 gallery seam: null = the normal live / estimate answer.
+String? trainLiveAsOfCase;
+
+/// mock-21 (21_train_asof_line): the three as-of cases of the mockup —
+/// live (3 riders' GPS), a 12-min-old shared 16318 reply, a learned
+/// "predicted" delay. Made-up times.
+Map<String, dynamic> trainLive701AsOf(String which) {
+  final v = trainLive701(live: which != 'predicted');
+  final now = DateTime.now().toUtc();
+  switch (which) {
+    case 'text':
+      v['freshness'] = {'state': 'stale', 'age_s': 720, 'updated_at': now.subtract(const Duration(minutes: 12)).toIso8601String()};
+      v['asof'] = {'kind': 'text', 'at': now.subtract(const Duration(minutes: 12)).toIso8601String(), 'n': 1};
+      v['live'] = {...(v['live'] as Map), 'age_s': 720, 'sharers': 0};
+      break;
+    case 'predicted':
+      v['freshness'] = {'state': 'predicted', 'age_s': null, 'updated_at': null};
+      v['asof'] = {'kind': 'predicted', 'at': null, 'n': 0};
+      v['delay_min'] = 10;
+      break;
+  }
+  return v;
+}
+
+/// mock-21 (21_train_station_time): "Bogura" searched — two trains with the
+/// time AT Bogura; 771's weekly off day falls on today (Dhaka) so the red
+/// line shows. Made-up subset of the official times.
+List<Map<String, dynamic>> trainSearchBogura() {
+  final w = DateTime.now().toUtc().add(const Duration(hours: 6));
+  final offToday = DateTime.utc(w.year, w.month, w.day).weekday - 1;
+  return [
+    {'no': '713', 'name_bn': 'করতোয়া এক্সপ্রেস', 'name_en': 'Karatoa Express',
+     'from': {'id': 'santahar', 'bn': 'সান্তাহার', 'en': 'Santahar'},
+     'to': {'id': 'burimari', 'bn': 'বুড়িমারী', 'en': 'Burimari'},
+     'dep': '09:25', 'arr': '16:00', 'off_days': <int>[], 'approved': true,
+     'at': {'id': 'bogura', 'bn': 'বগুড়া', 'en': 'Bogura', 'arr': '10:17', 'dep': '10:19', 'time': '10:19'}},
+    {'no': '771', 'name_bn': 'রংপুর এক্সপ্রেস', 'name_en': 'Rangpur Express',
+     'from': {'id': 'dhaka', 'bn': 'ঢাকা', 'en': 'Dhaka'},
+     'to': {'id': 'rangpur', 'bn': 'রংপুর', 'en': 'Rangpur'},
+     'dep': '09:10', 'arr': '19:00', 'off_days': [offToday], 'approved': true,
+     'at': {'id': 'bogura', 'bn': 'বগুড়া', 'en': 'Bogura', 'arr': '15:36', 'dep': '15:41', 'time': '15:41'}},
+  ];
+}
+
+/// mock-01 (01_train_points): the rider-points page (server train_points.page).
+Map<String, dynamic> trainPointsPage({bool empty = false}) {
+  final now = DateTime.now().toUtc();
+  String ago(int d) => now.subtract(Duration(days: d)).toIso8601String();
+  return {
+    'ok': true, 'points': empty ? 0 : 185, 'month': empty ? 0 : 60,
+    'rate': {'points': 100, 'credits': 10}, 'can_redeem': !empty, 'money': false,
+    'history': empty
+        ? <Map<String, dynamic>>[]
+        : [
+            {'id': 4, 'kind': 'live_share', 'points': 40, 'at': ago(5), 'no': '771',
+             'name_bn': 'রংপুর এক্সপ্রেস', 'name_en': 'Rangpur Express', 'min': 190},
+            {'id': 3, 'kind': 'checkin_match', 'points': 10, 'at': ago(5), 'no': '771',
+             'name_bn': 'রংপুর এক্সপ্রেস', 'name_en': 'Rangpur Express', 'st_bn': 'বগুড়া', 'st_en': 'Bogura'},
+            {'id': 2, 'kind': 'text_match', 'points': 5, 'at': ago(7), 'no': '705',
+             'name_bn': 'একতা এক্সপ্রেস', 'name_en': 'Ekota Express', 'st_bn': 'জয়দেবপুর', 'st_en': 'Joydebpur'},
+            {'id': 1, 'kind': 'checkin_far', 'points': 0, 'at': ago(8), 'no': '771',
+             'name_bn': 'রংপুর এক্সপ্রেস', 'name_en': 'Rangpur Express', 'why': 'far'},
+          ],
   };
 }
 
@@ -131,15 +201,22 @@ Map<String, dynamic>? fakeTrainGet(String path, {required bool bn, required bool
         'sms': {'to': '16318', 'cost_bdt': 4}, 'hotlines': {'police': '999', 'rail': '131'}};
   }
   if (path.startsWith('/train/search')) {
+    // mock-21: a station search ("Bogura" / Bangla) -> the time AT it
+    final q = (Uri.tryParse(path)?.queryParameters['q'] ?? '').toLowerCase();
+    if (!empty && (q.contains('bog') || q.contains('বগু'))) return {'trains': trainSearchBogura()};
     return {'trains': empty ? [] : [trainSummary701()]};
   }
+  if (path.startsWith('/train/points/mine')) return trainPointsPage(empty: empty); // mock-01
   if (path.contains('/seat')) return trainSeat701(empty: empty); // sjtrain
   // train-app: offline pack
   if (path.startsWith('/train/offline/meta')) {
     return {'version': '2026-11-17', 'size_bytes': 431000, 'updated_at': '2026-11-17T06:00:00Z'};
   }
   if (path.startsWith('/train/offline/pack')) return trainOfflinePackJson();
-  if (path.contains('/live')) return trainLive701(live: !empty);
+  if (path.contains('/live')) {
+    final c = trainLiveAsOfCase; // mock-21 gallery: text | predicted
+    return c == null ? trainLive701(live: !empty) : trainLive701AsOf(c);
+  }
   if (path.contains('/chat')) return trainChatRoom(joined: !empty, bn: bn);
   return null;
 }
@@ -177,6 +254,9 @@ Map<String, dynamic> trainOfflinePackJson() => {
 
 /// train-app (V2): POST stubs — check-in accepted, shared text parsed.
 Map<String, dynamic>? fakeTrainPost(String path, Map<String, dynamic> body) {
+  if (path.startsWith('/train/points/redeem')) {
+    return {'ok': true, 'spent': 100, 'credits': 10, 'points': 85}; // mock-01
+  }
   if (path.endsWith('/checkin')) return {'ok': true, 'status': 'accepted', 'points': 5};
   if (path.startsWith('/train/text')) {
     return {

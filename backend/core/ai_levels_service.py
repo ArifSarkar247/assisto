@@ -307,6 +307,9 @@ FREE_EXEMPT = {
     # sjtrain: safety is never paywalled; one cheap call per train-chat message
     # (already rate-limited per user: train_chat.PER_MIN / PER_DAY)
     "train.chat_mod": "train chat safety moderation (one cheap check per message, rate-limited)",
+    # vision-3: contract AI is charged BEFORE the call by contract_ai.analyze
+    # (5 credits/page, min 10) and refunded when cut / failed / empty
+    "contract.ai": "contract analyzer AI read: credits taken first by contract_ai.analyze, refunded on cut or failure",
 }
 
 

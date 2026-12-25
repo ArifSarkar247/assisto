@@ -34,12 +34,13 @@ String vehBrandLabel(AppLocalizations tr, String b) => switch (b) {
       _ => tr.v100BrandUnsure,
     };
 
-String vehOperatorLabel(String o) => switch (o) {
-      'gp' => 'Grameenphone',
-      'robi' => 'Robi',
-      'airtel' => 'Airtel',
-      'banglalink' => 'Banglalink',
-      _ => 'Teletalk',
+/// tracker-wizard: localized operator names (Bangla screens show Bangla).
+String vehOperatorLabel(AppLocalizations tr, String o) => switch (o) {
+      'gp' => tr.twOpGp,
+      'robi' => tr.twOpRobi,
+      'airtel' => tr.twOpAirtel,
+      'banglalink' => tr.twOpBanglalink,
+      _ => tr.twOpTeletalk,
     };
 
 /// `sms:` link that opens the phone's SMS app with [body] for [number].
@@ -257,7 +258,7 @@ class _VehSetupViewState extends State<VehSetupView> {
       ],
       if (!paired) ...[
         const SizedBox(height: Gap.md),
-        Text(tr.v100SetupSendThese(vehOperatorLabel(widget.operator)),
+        Text(tr.v100SetupSendThese(vehOperatorLabel(tr, widget.operator)),
             style: Theme.of(context).textTheme.titleMedium),
         if (idHint == 'id_10')
           Padding(

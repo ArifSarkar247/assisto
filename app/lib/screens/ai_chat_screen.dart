@@ -132,7 +132,11 @@ class AiChatScreen extends StatefulWidget {
   /// aivoice (tests / gallery only): render the voice-conversation bar in
   /// this phase without starting the mic.
   final LoopPhase? debugLoopPhase;
-  const AiChatScreen({super.key, this.initialSession, this.debugLoopPhase});
+  /// tracker-wizard: text placed in the input box (NOT sent) — e.g. the
+  /// tracker help screen's "Ask in chat" with the model / SIM / status
+  /// already written; the user reads it and taps Send himself.
+  final String? initialDraft;
+  const AiChatScreen({super.key, this.initialSession, this.debugLoopPhase, this.initialDraft});
   @override
   State<AiChatScreen> createState() => _AiChatScreenState();
 }
@@ -196,6 +200,8 @@ class _AiChatScreenState extends State<AiChatScreen>
       if (mounted) setState(() {});
     });
     _loop.addListener(_onLoop);
+    final draft = widget.initialDraft;
+    if (draft != null && draft.isNotEmpty) _input.text = draft;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _voice.loadMode();

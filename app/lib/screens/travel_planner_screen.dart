@@ -17,6 +17,8 @@ import 'expense_split_screen.dart'; // p3life
 import 'life/life_common.dart'; // p3life
 import 'life/life_logic.dart' show tripSplitScope; // p3life
 import 'life/life_travel.dart'; // p3life
+import 'life/travel_shared_screen.dart'; // mock-01
+import '../widgets/finance_common.dart' show normalizeDigits; // mock-01
 import '../widgets/num_input.dart'; // savesweep
 
 /// TRAVEL PLANNER — ADVANCED, KEY-GATED (#35, SPEC v2.1 §21).
@@ -116,6 +118,8 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
     super.dispose();
   }
   List<Map<String, dynamic>> _trips = [];
+  // mock-01: trips planned together with My Circle people (server copy)
+  List<Map<String, dynamic>> _shared = [];
   bool _loading = true, _error = false;
   bool _offline = false; // p3life: showing the saved copy
   Object? _failCause; // qa2: why it failed (5xx = our server, not the internet)
@@ -132,9 +136,17 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
       _error = false;
     });
     try {
+      final api = context.read<AppState>().api;
       final r = await LifeCache.list(context, _tripsPath); // p3life: offline copy
       _trips = r.rows;
       _offline = r.offline;
+      // mock-01: shared plans need the server; offline they simply wait
+      try {
+        final sh = await api.travelSharedList();
+        _shared = [for (final x in (sh['trips'] as List? ?? const [])) Map<String, dynamic>.from(x as Map)];
+      } catch (_) {
+        _shared = const [];
+      }
     } catch (e) {
       _error = true;
       _failCause = e;
@@ -206,7 +218,7 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
         icon: const Icon(Icons.add_rounded),
         label: Text(tr.tvNewTrip),
       ),
-      body: _trips.isEmpty
+      body: _trips.isEmpty && _shared.isEmpty
           ? _Welcome(onAdd: () => _openTripEditor())
           : RefreshIndicator(
               onRefresh: _load,
@@ -214,6 +226,12 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
                 padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, 96)),
                 children: [
                   if (_offline) const LifeOfflineBanner(), // p3life
+                  // mock-01: plans edited together with My Circle people
+                  if (_shared.isNotEmpty) ...[
+                    DsSectionHeader(tr.mtsTogetherTitle),
+                    for (final s in _shared) _SharedTripCard(trip: s, onBack: _load),
+                    const SizedBox(height: Gap.md),
+                  ],
                   for (final t in _trips)
                     _TripCard(
                       trip: t,
@@ -227,6 +245,47 @@ class _TravelPlannerScreenState extends State<TravelPlannerScreen> {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// mock-01: one shared plan in the trip list (opens the shared screen).
+class _SharedTripCard extends StatelessWidget {
+  final Map<String, dynamic> trip;
+  final Future<void> Function() onBack;
+  const _SharedTripCard({required this.trip, required this.onBack});
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = AppLocalizations.of(context);
+    final ds = DsTokens.of(context);
+    final id = (trip['id'] as num).toInt();
+    final when = [
+      if (trip['start'] != null) tvNiceDate(context, '${trip['start']}'),
+      if (trip['end'] != null && trip['end'] != trip['start']) tvNiceDate(context, '${trip['end']}'),
+    ].join(' – ');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: DsCard(
+        key: ValueKey('mts_trip_$id'),
+        onTap: () async {
+          await Navigator.of(context).push(MaterialPageRoute(builder: (_) => SharedTripScreen(tripId: id)));
+          await onBack();
+        },
+        child: Row(children: [
+          Icon(Icons.groups_rounded, color: ds.primaryInk),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('${trip['title'] ?? ''}', style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700)),
+              Text(
+                  [ld(context, tr.mtsPeopleN('${trip['members'] ?? 1}')), if (when.isNotEmpty) when].join(' · '),
+                  style: AType.bodyMedium.copyWith(color: ds.muted)),
+            ]),
+          ),
+          const Icon(Icons.chevron_right_rounded),
+        ]),
+      ),
     );
   }
 }
@@ -455,6 +514,44 @@ class _TravelTripDetailScreenState extends State<TravelTripDetailScreen> {
     }
   }
 
+  /// mock-01: start (or reopen) the shared copy of this trip — its days and
+  /// activities become the first lines (added by me) — and open it.
+  Future<void> _planTogether() async {
+    final api = context.read<AppState>().api;
+    final start = _parseDate('${widget.trip['start'] ?? ''}');
+    String iso(DateTime d) =>
+        '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final items = <Map<String, dynamic>>[];
+    for (final d in _days) {
+      final n = int.tryParse('${d['day'] ?? ''}') ?? 1;
+      final day = start == null ? null : iso(start.add(Duration(days: n - 1)));
+      for (final a in (d['activities'] as List? ?? const []).whereType<Map>()) {
+        final what = '${a['what'] ?? ''}'.trim();
+        if (what.isEmpty) continue;
+        final place = '${a['place'] ?? ''}'.trim();
+        items.add({
+          if (day != null) 'day': day,
+          'time': normalizeDigits('${a['time'] ?? ''}'.trim()),
+          'title': place.isEmpty ? what : '$what · $place',
+        });
+      }
+    }
+    try {
+      final r = await api.travelSharedCreate({
+        'title': '${widget.trip['destination'] ?? ''}',
+        if ('${widget.trip['start'] ?? ''}'.isNotEmpty) 'start': widget.trip['start'],
+        if ('${widget.trip['end'] ?? ''}'.isNotEmpty) 'end': widget.trip['end'],
+        'source_trip_id': _tripId,
+        'items': items,
+      });
+      if (!mounted) return;
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => SharedTripScreen(tripId: (r['id'] as num).toInt(), initial: r)));
+    } catch (e) {
+      if (mounted) _toast(lifeSaveFailText(AppLocalizations.of(context), e, offline: _offline));
+    }
+  }
+
   Future<void> _delete(String path, int id) async {
     try {
       await context.read<AppState>().api.deleteItem(path, id);
@@ -494,6 +591,13 @@ class _TravelTripDetailScreenState extends State<TravelTripDetailScreen> {
         appBar: AppBar(
           title: Text(dest),
           actions: [
+            // mock-01: edit this plan TOGETHER with My Circle people
+            IconButton(
+              key: const ValueKey('tv-plan-together'),
+              icon: const Icon(Icons.group_add_rounded),
+              tooltip: tr.mtsPlanTogether,
+              onPressed: _tripId < 0 ? null : _planTogether,
+            ),
             // p3life: read-only link to a My Circle person (SMS) / any app
             IconButton(
               key: const ValueKey('tv-share'),

@@ -218,6 +218,9 @@ class AudioRouteService extends ChangeNotifier {
     // sjduring: the quiet 30 s clip after a danger PIN (the SOS exception:
     // never moves audio, never asks for the mic)
     'lib/screens/safe_journey/sj_danger_audio.dart': AudioUse.sos,
+    // owner 017: the short start tone on the child's phone when emergency
+    // audio begins (playback only)
+    'lib/calls/kid_audio_child.dart': AudioUse.media,
   };
 
 

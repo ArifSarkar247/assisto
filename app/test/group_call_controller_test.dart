@@ -383,6 +383,48 @@ void main() {
       await net.close();
     });
 
+    test('radios coming back one by one (cellular, Wi-Fi, cellular, Wi-Fi '
+        'within moments) re-negotiate each leg ONCE, and every leg comes back',
+        () async {
+      // h1-nightly (calls2emu 51623788349, gc3_netdrop 45.8 s): each of the
+      // four reports re-negotiated every leg, each fresh offer killed the
+      // one before it, and only the slow full repair brought the call back.
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      expect(a.legIds.every(a.legConnected), isTrue);
+      net.add('lost');
+      await settle();
+      for (final k in ['cellular', 'wifi', 'cellular', 'wifi']) {
+        net.add(k); // no pause: the radios flap faster than netSettle
+      }
+      await settle();
+      for (final l in a.legIds) {
+        expect(a.log.where((x) => x.startsWith('offer $l ')).toList(),
+            ['offer $l g=1', 'offer $l g=2'],
+            reason: 'one re-offer per leg after the flapping:\n${a.log.join('\n')}');
+      }
+      expect(a.log.where((x) => x.startsWith('net settled')).length, 1);
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue,
+            reason: '${p.myId}: ${p.log.join('\n')}');
+      }
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
     test('a leg closed while its peer is being rebuilt leaves no live peer '
         'behind (no mic / camera for a gone leg)', () async {
       final hub = Hub();

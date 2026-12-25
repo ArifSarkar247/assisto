@@ -4,6 +4,12 @@ Idempotent: same file -> 'unchanged', nothing rewritten. Bounded: 25 s HTTP
 timeout per request, 2 MB file cap, 400 items cap. A failure leaves the last
 good list in place (the app shows its date; > 4 days old = "stale").
 
+Owner order 019 (25 Dec 2026): at most one network attempt a Dhaka day
+('already_today' = nothing requested), robots.txt obeyed ('robots_disallow' =
+nothing downloaded, exit 1 so ops_watch tells the owner), honest
+User-Agent with the support address, the file cached (same link / 304 /
+same SHA-256 = 'unchanged'). See core.tcb_prices.
+
 Crontab (/etc/cron.d/assisto-app, daily 13:40 Dhaka):
     40 13 * * * ubuntu cd /home/ubuntu/assisto/backend && flock -n /tmp/assisto-tcb-prices-fetch.lock nice -n15 ionice -c3 /home/ubuntu/assisto/.venv/bin/python manage.py tcb_prices_fetch >> /home/ubuntu/assisto/backend/logs/tcb_prices_fetch.log 2>&1
 """
@@ -24,6 +30,7 @@ class Command(BaseCommand):
         self.stdout.write("%s tcb_prices_fetch %s date=%s items=%d" % (
             timezone.now().isoformat(timespec="seconds"), status,
             (payload or {}).get("date", "-"), n))
-        if status in ("no_link", "empty"):
-            # nothing usable today: exit non-zero so ops_watch notices if it repeats
+        if status in ("no_link", "empty", "robots_disallow"):
+            # nothing usable today (or the site's robots.txt now says no):
+            # exit non-zero so ops_watch notices if it repeats
             raise SystemExit(1)

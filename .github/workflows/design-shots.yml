@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SHOTS: p1_agent_home,p1_agent_first_run,p1_agent_inbox,p1_agent_chat,photo_studio_free_empty,photo_studio_free_enhanced,photo_studio_pb_cards,bkg_first_run,bkg_today,bkg_book_pick,food_cal,food_cal_empty,food_cal_fail
+      SHOTS: blood_setup
     steps:
       - uses: actions/checkout@v4
         with:

@@ -43,6 +43,24 @@ int vaultDaysLeft(DateTime expiry, DateTime now) =>
         .difference(DateTime.utc(now.year, now.month, now.day))
         .inDays;
 
+/// design-1-batch-c (owner 43): (expired, ending within 90 days) from the
+/// papers the phone already has — no server call, so the "Needs renewing"
+/// card also shows from the offline copy.
+(int, int) vaultRenewCounts(List<Map<String, dynamic>> docs, DateTime now) {
+  var expired = 0, soon = 0;
+  for (final d in docs) {
+    final e = DateTime.tryParse('${d['expiry_date'] ?? ''}');
+    if (e == null) continue;
+    final left = vaultDaysLeft(e, now);
+    if (left < 0) {
+      expired++;
+    } else if (left <= 90) {
+      soon++;
+    }
+  }
+  return (expired, soon);
+}
+
 /// rel-39: why adding a document failed, in the user's words (no internet /
 /// storage full / our server / could not save) — never the raw exception.
 String vaultUploadFailText(AppLocalizations t, Object e) {
@@ -963,6 +981,45 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       child: Text(t, style: AType.labelSmall.copyWith(color: Brand.onTint(context, c))));
   }
 
+  /// design-1-batch-c: one line at the top when papers need renewing —
+  /// expired, or ending within 90 days (before, only a small pale badge on
+  /// each row said so).
+  Widget? _renewCard(AppLocalizations t) {
+    final (expired, soon) = vaultRenewCounts(_docs, DateTime.now());
+    if (expired == 0 && soon == 0) return null;
+    final ds = Theme.of(context).colorScheme.ds;
+    final danger = expired > 0;
+    final ink = danger ? ds.dangerInk : Brand.warnInk(context);
+    final lines = [
+      if (expired > 0) t.dbcVaultExpiredN(fmtInt(context, expired)),
+      if (soon > 0) t.dbcVaultSoonN(fmtInt(context, soon)),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: Container(
+        key: const Key('vault_renew_card'),
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          color: danger ? ds.dangerBg : Brand.warning.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: Border.all(color: danger ? ds.dangerBorder : Brand.warning.withValues(alpha: 0.5)),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.event_busy_rounded, color: ink),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.dbcVaultRenewTitle,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(color: ink, fontWeight: FontWeight.w800)),
+              Text(lines.join(' · '),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.text)),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+
   // ------------------------------------------------------------------ build
   /// p3docs: the end-to-end lock's state at the top of the list.
   Widget _e2eCard(AppLocalizations t) {
@@ -1067,7 +1124,9 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
           : _error
               ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.cloud_off_rounded, danger: true, title: t.loadFailed, benefit: honestFailText(t, _failCause, otherwise: t.checkInternetRetry), actionLabel: t.retry, onAction: _load)])
               : _docs.isEmpty
-                  ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.folder_open_rounded, title: t.vaultEmptyTitle, benefit: t.vaultEmptyMessage, actionLabel: _e2eFlag ? t.vaultE2eTitle : null, onAction: _e2eFlag ? _openE2E : null, actionKey: const Key('vault_e2e_empty'))])
+                  // design-1-batch-c: with the end-to-end lock off the empty
+                  // vault had no button at all — now "Add your first paper"
+                  ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.folder_open_rounded, title: t.vaultEmptyTitle, benefit: t.vaultEmptyMessage, actionLabel: _e2eFlag ? t.vaultE2eTitle : t.dbcVaultAddFirst, onAction: _e2eFlag ? _openE2E : (_offlineMode ? () => _snack(t.vaultNeedInternet) : _add), actionKey: _e2eFlag ? const Key('vault_e2e_empty') : const Key('vault_add_first'))])
                   : RefreshIndicator(
                       onRefresh: _load,
                       child: ListView(
@@ -1083,20 +1142,38 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
                         if (!_offlineMode && !_hasRecoveryCode && !_nudgeDismissed && !widget.previewUnlocked)
                           _nudge(t),
                         if (_e2eFlag && !_offlineMode) _e2eCard(t),
+                        if (_query.isEmpty) ...[_renewCard(t)].whereType<Widget>(),
                         for (final doc in filtered)
-                          DsCard(padding: EdgeInsets.zero, child: ListTile(
-                            minVerticalPadding: Gap.sm,
+                          Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(padding: EdgeInsets.zero, child: ListTile(
+                            minVerticalPadding: Gap.md,
                             onTap: () => _openDoc(doc),
-                            leading: Icon(doc['_e2e_locked'] == true
-                                ? Icons.lock_rounded
-                                : vaultTypeOf(doc['doc_type']).icon),
+                            // design-1-batch-c: the paper's symbol on a tinted
+                            // square (a bare grey icon before)
+                            leading: Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).colorScheme.ds.primarySoft,
+                                borderRadius: BorderRadius.circular(DsRadius.card),
+                              ),
+                              child: Icon(
+                                  doc['_e2e_locked'] == true
+                                      ? Icons.lock_rounded
+                                      : vaultTypeOf(doc['doc_type']).icon,
+                                  color: Theme.of(context).colorScheme.ds.primaryInk),
+                            ),
                             title: Text(doc['_e2e_locked'] == true
                                 ? t.vaultE2eLockedTitle
-                                : '${doc['title'] ?? ''}'),
+                                : '${doc['title'] ?? ''}',
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                             subtitle: Wrap(spacing: Gap.sm, runSpacing: Gap.xs,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                Text(vaultTypeOf(doc['doc_type']).label(t)),
+                                // design-1-batch-c: the kind only when it says
+                                // more than the name ("Passport / Passport")
+                                if (vaultTypeOf(doc['doc_type']).label(t).trim().toLowerCase() !=
+                                    '${doc['title'] ?? ''}'.trim().toLowerCase())
+                                  Text(vaultTypeOf(doc['doc_type']).label(t)),
                                 if (_expiryBadge(doc['expiry_date']) != null)
                                   _expiryBadge(doc['expiry_date'])!,
                                 if (doc['e2e'] == true)
@@ -1111,7 +1188,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
                                   ),
                               ]),
                             trailing: const Icon(Icons.chevron_right_rounded),
-                          )),
+                          ))),
                       ],
                     )),
     );

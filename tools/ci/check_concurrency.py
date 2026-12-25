@@ -18,7 +18,7 @@ WF = ROOT / ".github/workflows"
 BENCH = {"perf2gb.yml", "startspeed.yml", "design-shots.yml"}
 # bench workflows that today live only on their own branches: warn (not fail)
 # when they reach a branch without the shared group, so a merge is not blocked
-BENCH_LATER = ("meshload", "mock-shots", "design-shots")
+BENCH_LATER = ("meshload", "mock-shots", "mock-compare", "design-shots")
 
 
 def conc(text):

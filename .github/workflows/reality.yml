@@ -87,10 +87,15 @@ jobs:
           # NIGHTLY since linkchan), the push to a follower's PHONE in
           # cx-bubble.yml (case ch1: real push code -> mock FCM -> device) and
           # the two-phone version in linkchan2emu.yml (e2e.yml start+lk2emu).
-          rotate = ["kidswatch", "ledger", "nearbycity", "homefeed", "vehicle", "itag", "quranblood", "chat"]
+          # h1-nightly (24 Dec, OWNER_NEEDS_TO_9 H1 row 45): "ledger" (ldg1-ldg4,
+          # incl. ldg4 invoice papers) runs EVERY night now, not every 4th —
+          # row 45 needs 3 green nights IN A ROW on main. One more runner per
+          # night (~35 min, two drives with a real app kill between them).
+          nightly_optin = ["ledger"]
+          rotate = ["kidswatch", "nearbycity", "homefeed", "vehicle", "itag", "quranblood", "chat"]
           if os.environ.get("EVENT") == "schedule" or want == ["nightly"]:
               d = datetime.datetime.now(datetime.timezone.utc).toordinal()
-              want = allg + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
+              want = allg + nightly_optin + [rotate[(2 * d) % len(rotate)], rotate[(2 * d + 1) % len(rotate)]]
           sel = ([g for g in allg if not want or g in want]
                  + [g for g in optin if g in want]) or allg
           print("groups=" + json.dumps(sel))

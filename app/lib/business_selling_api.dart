@@ -210,8 +210,10 @@ extension BusinessSellingApi on ApiClient {
     String? note,
     String? customerName,
     String? customerPhone,
+    String? offerCode, // mock08-20: a Prochar offer code typed at the till
   }) =>
       _postGuardMin('/business/sales/checkout', {
+        if (offerCode != null && offerCode.isNotEmpty) 'offer_code': offerCode,
         'cart': cart,
         if (businessId != null) 'business': businessId,
         if (customerId != null) 'customer': customerId,
@@ -225,6 +227,22 @@ extension BusinessSellingApi on ApiClient {
         if (discountTaka != null) 'discount': '$discountTaka',
         if (discountPercent != null) 'discount_percent': discountPercent,
         if (note != null && note.isNotEmpty) 'note': note,
+      });
+
+  /// mock08-20: POST bizai/offers/check — does this offer code work for a
+  /// cart of [subtotalPoisha]? -> {ok, code, discount (poisha), terms,
+  /// once_per_customer}; a refusal throws ApiException with `detail`.
+  Future<Map<String, dynamic>> offerCheck({
+    required String code,
+    required int subtotalPoisha,
+    int? businessId,
+    String? customerPhone,
+  }) =>
+      postJson('/bizai/offers/check', {
+        'code': code,
+        'subtotal': subtotalPoisha,
+        if (businessId != null) 'business': businessId,
+        if (customerPhone != null && customerPhone.isNotEmpty) 'customer_phone': customerPhone,
       });
 
   /// GET sales/{id}/receipt/ — structured receipt (`build_receipt`). Staff see

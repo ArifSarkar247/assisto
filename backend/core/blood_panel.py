@@ -284,8 +284,22 @@ def _searches_today(user, at):
                                      at__gte=at - timedelta(hours=24)).count()
 
 
-def public_card(d, viewer_area, lang="bn", on_day=None):
-    """What another user sees of a donor. Coarse only."""
+def accepted_for(donor_user_id, seeker):
+    """city-blood-best (privacy): has this donor ACCEPTED one of the
+    seeker's requests ("I can donate" / "I donated", not withdrawn)? Only
+    then can the seeker see the number the donor chose to show — never in
+    a stranger's search, never from a first message."""
+    from .models import BloodRecipient
+    if seeker is None or donor_user_id is None:
+        return False
+    return BloodRecipient.objects.filter(user_id=donor_user_id, request__requester=seeker,
+                                         response__in=SHARE_DONOR_ANSWERS).exists()
+
+
+def public_card(d, viewer_area, lang="bn", on_day=None, reveal=False):
+    """What another user sees of a donor. Coarse only. [reveal]: the donor
+    accepted this viewer's request (accepted_for) — only then the phone /
+    e-mail the donor chose to show is included."""
     u = d.user
     dist = MR.district(d.district)
     _ok, km = BR.within(viewer_area, BR.area_of(d.lat, d.lng, d.district), 10 ** 6)
@@ -299,8 +313,8 @@ def public_card(d, viewer_area, lang="bn", on_day=None):
            # owner final 2 Nov: never hidden — status + exact days
            "status": donor_status(d, el), "days_left": el["days_left"],
            "donated_days_ago": el["donated_days_ago"],
-           "phone": (u.phone or None) if d.phone_public else None,
-           "email": (u.email or None) if d.email_public else None}
+           "phone": (u.phone or None) if (reveal and d.phone_public) else None,
+           "email": (u.email or None) if (reveal and d.email_public) else None}
     return out
 
 
@@ -541,6 +555,11 @@ def candidates(req, at):
     for d in (BloodDonor.objects
               .filter(enabled=True, available=True, user__is_active=True,
                       blood_group__in=BR.donor_groups_for(req.blood_group))
+              # city-blood-best (speed): the same SQL superset pre-filter as
+              # the search — only donors who can possibly be in range leave
+              # the database (was: every compatible donor in the country);
+              # the exact rule below still decides (tests_blood_bench oracle)
+              .filter(_near_q(a, req.radius_km))
               .exclude(user_id=req.requester_id)
               .exclude(user_id__in=blocked_me_donor_ids(req.requester))   # gap B1
               .select_related("user")):
@@ -689,7 +708,8 @@ def responders(req, lang="bn"):
         d = get_donor(row.user)
         if d is None:
             continue
-        card = public_card(d, a, lang)
+        # the donor said "I can" / "I donated" on THIS request = accepted
+        card = public_card(d, a, lang, reveal=row.response in SHARE_DONOR_ANSWERS)
         th = BloodThread.objects.filter(donor=row.user, seeker=req.requester).first()
         card.update({"response": row.response, "thread_id": th.id if th else None,
                      "responded_at": row.responded_at.isoformat() if row.responded_at else None})
@@ -1045,9 +1065,12 @@ def thread_json(th, user, lang="bn"):
             "unread": th.donor_unread if s == "donor" else th.seeker_unread,
             "blocked": bool(th.blocked_by), "blocked_by_me": th.blocked_by == s,
             "circle_ask": th.circle_ask,
-            # gap B1: a donor who blocked this seeker never shows the number
+            # gap B1: a donor who blocked this seeker never shows the number;
+            # city-blood-best: and only after the donor accepted a request
+            # of this seeker (a first message never reveals it)
             "phone": (th.donor.phone or None)
-            if (s == "seeker" and d and d.phone_public and th.blocked_by != "donor") else None}
+            if (s == "seeker" and d and d.phone_public and th.blocked_by != "donor"
+                and accepted_for(th.donor_id, th.seeker)) else None}
 
 
 def mark_read(th, user):

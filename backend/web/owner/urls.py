@@ -41,6 +41,7 @@ from . import views_boards as BRD    # adminboards
 from . import views_blood as BLD     # blood
 from . import views_quranpron as QPR  # quranpron
 from . import views_lp as LPR        # lpcore
+from . import views_lpteach as LPT   # lpteach
 from . import views_nearby as NBY    # nearby
 from . import views_city as CTY      # citydata
 from . import views_site3 as WS3     # sitev3: website go-live switch
@@ -167,6 +168,8 @@ urlpatterns = [
     path("market", MKT.market),                                          # amarket
     path("market/sellers/<int:pk>/act", MKT.market_seller_act),          # amarket
     path("market/reports/<int:pk>/act", MKT.market_report_act),          # amarket
+    path("market/docs/<int:pk>/act", MKT.market_doc_act),                # mock08-20
+    path("market/docs/<int:pk>/file/<int:n>", MKT.market_doc_file),      # mock08-20
     path("system", OPS.system_health),                           # ops-watch
     path("vitals/crash-rate", OPS.crash_rate_page),              # ops-watch
     path("agent-runs", AGR.agent_runs),                          # agent-core
@@ -210,4 +213,5 @@ urlpatterns = [
     path("city/learned/<int:pk>", CTY.city_learned),               # citydata
     path("lp", LPR.lp_review),                                     # lpcore
     path("lp/<int:pk>/act", LPR.lp_review_action),                 # lpcore
+    path("lp-teach", LPT.lp_teach),                                # lpteach
 ]

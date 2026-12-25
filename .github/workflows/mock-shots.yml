@@ -1,0 +1,61 @@
+# mock-02 (owner rule: a new screen needs a mockup + the owner's "yes"; the
+# BUILT screen must match it). Renders the gallery shots of the screens built
+# from an owner mockup (test/screenshots_test.dart, fictional data) and joins
+# each with its mockup PNG (owner_actions/mockups/) into one MOCKUP | BUILT
+# image (test/mockups/mock_vs_built_test.dart). Artifact: mock-vs-built.
+# Never deploys anything.
+name: mock-shots
+
+on:
+  push:
+    branches: ['ci/mock-0*']
+  workflow_dispatch:
+
+concurrency:
+  group: mock-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SHOTS: wake_test,wake_test_done,wake_test_off,wake_history,wake_history_empty,voice_wake_on_bottom
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: gallery shots of the built screens
+        working-directory: app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/after
+          ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
+        run: |
+          mkdir -p "$ASSISTO_SHOT_DIR"
+          flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+      - name: join mockup | built
+        working-directory: app
+        env:
+          ASSISTO_CMP_AFTER: ${{ runner.temp }}/after
+          ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
+        run: flutter test --no-pub test/mockups/mock_vs_built_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mock-vs-built
+          path: ${{ runner.temp }}/mockups
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mock-shots-raw
+          path: ${{ runner.temp }}/after
+          if-no-files-found: ignore
+          retention-days: 7

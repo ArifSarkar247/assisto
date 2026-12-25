@@ -1,8 +1,7 @@
 """kidaudio (owner 2 Nov PART 1 b): child emergency audio — the gates (no
 emergency / adult / unverified guardian / no prior consent / flag off ->
-refused, each refusal audited), the emergencies that count (SOS, fall, late
-journey with no answer, watch SOS) and the ones that end it ("I'm safe",
-answered "Are you OK?"), the session time limit enforced by the SERVER, the
+refused, each refusal audited), the emergencies that count (SOS, watch SOS;
+owner 017: not a fall or a late journey) and the one that ends it ("I'm safe"), the session time limit enforced by the SERVER, the
 per-emergency cap, the audit visible to BOTH sides, the visible-notice
 contract (no notice -> no audio), and the watch path (a normal call; never a
 listen command)."""
@@ -186,13 +185,16 @@ class EmergencyTests(Base):
         self.assertTrue(push and push[0]["high"])
 
     def test_late_journey_without_answer(self):
+        # owner 017 rule (1): a missed "Are you OK?" opens audio only once the
+        # child's device proves it showed the check — not proven today, so a
+        # late journey (answered or not) is never an emergency for audio
         c = self.consent()
         j = Journey.objects.create(traveller=self.child, status="active",
                                    ask_sent_at=self.now - timedelta(minutes=12),
                                    escalated_at=self.now - timedelta(minutes=2))
-        em = KA.active_emergency(self.child, self.now)
-        self.assertEqual(em["kind"], "journey_late")
-        # the child answered "Are you OK?" -> not an emergency
+        self.assertIsNone(KA.active_emergency(self.child, self.now))
+        self.assertEqual(KA.request_listen(self.parent, c)[1], "no_emergency")
+        # the child answered "Are you OK?" -> still not an emergency
         Journey.objects.filter(pk=j.pk).update(responded_at=self.now - timedelta(minutes=1))
         self.assertIsNone(KA.active_emergency(self.child, self.now))
         self.assertEqual(KA.request_listen(self.parent, c)[1], "no_emergency")

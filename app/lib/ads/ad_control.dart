@@ -181,6 +181,14 @@ class AdControl {
     AdSpot('train_family_watch', 'safety', 'banner,native,rewarded', false, 'banner', safety: true),
   ];
 
+  /// owner 017: NO ad ever on these screens — even if the server says on
+  /// (SOS, safety, calls, child, Quran, blood donor, Family Care, payment).
+  /// Mirrors backend core/logic/ad_control.py NEVER_ADS.
+  static const neverAds = <String>{
+    'sos', 'safe_journey_active', 'family_care', 'blood_donor', 'care_call',
+    'quran', 'child_accounts', 'chats_calls', 'payment',
+  };
+
   static final Map<String, AdSpot> _byKey = {for (final s in spots) s.key: s};
 
   static AdSpot? spot(String key) => _byKey[key.trim().toLowerCase()];
@@ -199,7 +207,7 @@ class AdControl {
   static AdKind? kindFor(String key, AdConfig cfg, {required bool loggedIn}) {
     if (!loggedIn || cfg.paid || !cfg.adsEnabled) return null;
     final s = spot(key);
-    if (s == null) return null;
+    if (s == null || neverAds.contains(s.key)) return null;
     final ctl = cfg.control;
     final row = ctl.rows[s.key];
     if (row == null) {

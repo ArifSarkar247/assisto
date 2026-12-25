@@ -1,0 +1,1751 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 4,
+ "id": "de-a1-u04",
+ "version": 1,
+ "title": {
+  "bn": "খাবার ও পানীয়",
+  "en": "Food and drink"
+ },
+ "can_do": {
+  "bn": "খাবার আর পানীয়ের নাম বলতে পারবেন, ক্যাফে বা ইমবিসে ভদ্রভাবে অর্ডার দিতে ও দাম জিজ্ঞেস করতে পারবেন, হালাল খাবার আর শূকরের মাংস নিয়ে জিজ্ঞেস করতে পারবেন, আর einen/ein/eine, kein, möchten ও mögen ব্যবহার করতে পারবেন।",
+  "en": "Name food and drinks, order politely and ask the price in a café or snack bar, ask about halal food and pork, and use einen/ein/eine, kein, möchten and mögen."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u04-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: খাবার",
+    "en": "Words: food"
+   },
+   "intro": {
+    "bn": "জার্মানিতে বাইরে খেতে গেলে সবচেয়ে দরকারি প্রশ্ন: 'Ist das halal?' আর 'Ist das mit Schweinefleisch?' — এই ইউনিটে দুটোই শিখবেন।",
+    "en": "Eating out in Germany, the most useful questions are 'Ist das halal?' and 'Ist das mit Schweinefleisch?' — you learn both in this unit."
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Brot",
+     "pron_bn": "দাস ব্রোট",
+     "bn": "রুটি (পাউরুটি)",
+     "en": "bread",
+     "gender": "n",
+     "plural": "die Brote",
+     "example": {
+      "target": "Ich esse gern Brot.",
+      "bn": "আমি রুটি খেতে পছন্দ করি।",
+      "en": "I like eating bread."
+     }
+    },
+    {
+     "id": "de-a1-u04-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Brötchen",
+     "pron_bn": "দাস ব্রোটশেন",
+     "bn": "ছোট গোল রুটি (ব্রেড রোল)",
+     "en": "bread roll",
+     "gender": "n",
+     "plural": "die Brötchen",
+     "example": {
+      "target": "Zwei Brötchen, bitte.",
+      "bn": "দুটো ব্রেড রোল, দয়া করে।",
+      "en": "Two rolls, please."
+     }
+    },
+    {
+     "id": "de-a1-u04-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Reis",
+     "pron_bn": "ডের রাইস",
+     "bn": "ভাত; চাল",
+     "en": "rice",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "In Bangladesch essen wir jeden Tag Reis.",
+      "bn": "বাংলাদেশে আমরা প্রতিদিন ভাত খাই।",
+      "en": "In Bangladesh we eat rice every day."
+     }
+    },
+    {
+     "id": "de-a1-u04-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fleisch",
+     "pron_bn": "দাস ফ্লাইশ",
+     "bn": "মাংস",
+     "en": "meat",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Isst du Fleisch?",
+      "bn": "তুমি কি মাংস খাও?",
+      "en": "Do you eat meat?"
+     }
+    },
+    {
+     "id": "de-a1-u04-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hähnchen",
+     "pron_bn": "দাস হেনশেন",
+     "bn": "মুরগির মাংস",
+     "en": "chicken",
+     "gender": "n",
+     "plural": "die Hähnchen",
+     "example": {
+      "target": "Ich nehme Reis mit Hähnchen.",
+      "bn": "আমি মুরগির মাংস দিয়ে ভাত নেব।",
+      "en": "I'll have rice with chicken."
+     }
+    },
+    {
+     "id": "de-a1-u04-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fisch",
+     "pron_bn": "ডের ফিশ",
+     "bn": "মাছ",
+     "en": "fish",
+     "gender": "m",
+     "plural": "die Fische",
+     "example": {
+      "target": "Wir essen gern Fisch.",
+      "bn": "আমরা মাছ খেতে পছন্দ করি।",
+      "en": "We like eating fish."
+     }
+    },
+    {
+     "id": "de-a1-u04-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gemüse",
+     "pron_bn": "দাস গেমুজে",
+     "bn": "সবজি",
+     "en": "vegetables",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich esse viel Gemüse.",
+      "bn": "আমি অনেক সবজি খাই।",
+      "en": "I eat a lot of vegetables."
+     }
+    },
+    {
+     "id": "de-a1-u04-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Obst",
+     "pron_bn": "দাস ওপস্ট",
+     "bn": "ফল (সাধারণভাবে)",
+     "en": "fruit",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Obst ist sehr lecker.",
+      "bn": "ফল খুব সুস্বাদু।",
+      "en": "Fruit is very tasty."
+     }
+    },
+    {
+     "id": "de-a1-u04-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Apfel",
+     "pron_bn": "ডের আপফেল",
+     "bn": "আপেল",
+     "en": "apple",
+     "gender": "m",
+     "plural": "die Äpfel",
+     "example": {
+      "target": "Der Apfel ist lecker.",
+      "bn": "আপেলটা সুস্বাদু।",
+      "en": "The apple is tasty."
+     }
+    },
+    {
+     "id": "de-a1-u04-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ei",
+     "pron_bn": "দাস আই",
+     "bn": "ডিম",
+     "en": "egg",
+     "gender": "n",
+     "plural": "die Eier",
+     "example": {
+      "target": "Zum Frühstück esse ich zwei Eier.",
+      "bn": "সকালের নাস্তায় আমি দুটো ডিম খাই।",
+      "en": "For breakfast I eat two eggs."
+     }
+    },
+    {
+     "id": "de-a1-u04-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Käse",
+     "pron_bn": "ডের কেজে",
+     "bn": "পনির (চিজ)",
+     "en": "cheese",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Käse ist sehr gut.",
+      "bn": "পনিরটা খুব ভালো।",
+      "en": "The cheese is very good."
+     }
+    },
+    {
+     "id": "de-a1-u04-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Suppe",
+     "pron_bn": "ডি জুপে",
+     "bn": "স্যুপ",
+     "en": "soup",
+     "gender": "f",
+     "plural": "die Suppen",
+     "example": {
+      "target": "Die Suppe ist sehr lecker.",
+      "bn": "স্যুপটা খুব মজার।",
+      "en": "The soup is very tasty."
+     }
+    },
+    {
+     "id": "de-a1-u04-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Schweinefleisch",
+     "pron_bn": "দাস শভাইনেফ্লাইশ",
+     "bn": "শূকরের মাংস",
+     "en": "pork",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Schweinefleisch ist nicht halal.",
+      "bn": "শূকরের মাংস হালাল নয়।",
+      "en": "Pork is not halal."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পানীয়, বেলার খাবার ও ক্রিয়া",
+    "en": "Words: drinks, meals and verbs"
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wasser",
+     "pron_bn": "দাস ভাসার",
+     "bn": "পানি",
+     "en": "water",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich trinke viel Wasser.",
+      "bn": "আমি অনেক পানি খাই।",
+      "en": "I drink a lot of water."
+     }
+    },
+    {
+     "id": "de-a1-u04-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kaffee",
+     "pron_bn": "ডের কাফে",
+     "bn": "কফি",
+     "en": "coffee",
+     "gender": "m",
+     "plural": "die Kaffees",
+     "example": {
+      "target": "Ich trinke gern Kaffee.",
+      "bn": "আমি কফি খেতে পছন্দ করি।",
+      "en": "I like drinking coffee."
+     }
+    },
+    {
+     "id": "de-a1-u04-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Tee",
+     "pron_bn": "ডের টে",
+     "bn": "চা",
+     "en": "tea",
+     "gender": "m",
+     "plural": "die Tees",
+     "example": {
+      "target": "Einen Tee, bitte.",
+      "bn": "একটা চা, দয়া করে।",
+      "en": "A tea, please."
+     }
+    },
+    {
+     "id": "de-a1-u04-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Milch",
+     "pron_bn": "ডি মিলশ",
+     "bn": "দুধ",
+     "en": "milk",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Möchten Sie Milch im Kaffee?",
+      "bn": "কফিতে দুধ দেবেন?",
+      "en": "Would you like milk in your coffee?"
+     }
+    },
+    {
+     "id": "de-a1-u04-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Saft",
+     "pron_bn": "ডের জাফট",
+     "bn": "জুস, ফলের রস",
+     "en": "juice",
+     "gender": "m",
+     "plural": "die Säfte",
+     "example": {
+      "target": "Ich möchte einen Saft.",
+      "bn": "আমি একটা জুস চাই।",
+      "en": "I would like a juice."
+     }
+    },
+    {
+     "id": "de-a1-u04-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Frühstück",
+     "pron_bn": "দাস ফ্রুশটুক",
+     "bn": "সকালের নাস্তা",
+     "en": "breakfast",
+     "gender": "n",
+     "plural": "die Frühstücke",
+     "example": {
+      "target": "Zum Frühstück esse ich Brot.",
+      "bn": "সকালের নাস্তায় আমি রুটি খাই।",
+      "en": "For breakfast I eat bread."
+     }
+    },
+    {
+     "id": "de-a1-u04-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Mittagessen",
+     "pron_bn": "দাস মিটাকএসেন",
+     "bn": "দুপুরের খাবার",
+     "en": "lunch",
+     "gender": "n",
+     "plural": "die Mittagessen",
+     "example": {
+      "target": "Das Mittagessen ist um eins.",
+      "bn": "দুপুরের খাবার একটায়।",
+      "en": "Lunch is at one."
+     }
+    },
+    {
+     "id": "de-a1-u04-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Abendessen",
+     "pron_bn": "দাস আবেন্টএসেন",
+     "bn": "রাতের খাবার",
+     "en": "dinner",
+     "gender": "n",
+     "plural": "die Abendessen",
+     "example": {
+      "target": "Zum Abendessen gibt es Reis und Fisch.",
+      "bn": "রাতের খাবারে ভাত আর মাছ আছে।",
+      "en": "For dinner there is rice and fish."
+     }
+    },
+    {
+     "id": "de-a1-u04-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "halal",
+     "pron_bn": "হালাল",
+     "bn": "হালাল (ইসলামি নিয়মে অনুমোদিত)",
+     "en": "halal",
+     "example": {
+      "target": "Ist das Fleisch halal?",
+      "bn": "মাংসটা কি হালাল?",
+      "en": "Is the meat halal?"
+     }
+    },
+    {
+     "id": "de-a1-u04-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "lecker",
+     "pron_bn": "লেকার",
+     "bn": "সুস্বাদু, মজার",
+     "en": "tasty, delicious",
+     "example": {
+      "target": "Das Hähnchen ist sehr lecker.",
+      "bn": "মুরগির মাংসটা খুব মজার।",
+      "en": "The chicken is very tasty."
+     }
+    },
+    {
+     "id": "de-a1-u04-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "essen",
+     "pron_bn": "এসেন",
+     "bn": "খাওয়া",
+     "en": "to eat",
+     "conj": {
+      "ich": "esse",
+      "du": "isst",
+      "er": "isst",
+      "wir": "essen",
+      "ihr": "esst",
+      "sie_pl": "essen"
+     },
+     "example": {
+      "target": "Was isst du gern?",
+      "bn": "তুমি কী খেতে পছন্দ করো?",
+      "en": "What do you like to eat?"
+     }
+    },
+    {
+     "id": "de-a1-u04-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "trinken",
+     "pron_bn": "ট্রিংকেন",
+     "bn": "পান করা (পানি, চা ইত্যাদি খাওয়া)",
+     "en": "to drink",
+     "conj": {
+      "ich": "trinke",
+      "du": "trinkst",
+      "er": "trinkt",
+      "wir": "trinken",
+      "ihr": "trinkt",
+      "sie_pl": "trinken"
+     },
+     "example": {
+      "target": "Ich trinke Tee.",
+      "bn": "আমি চা খাই।",
+      "en": "I drink tea."
+     }
+    },
+    {
+     "id": "de-a1-u04-vb03",
+     "type": "word",
+     "pos": "verb",
+     "target": "möchten",
+     "pron_bn": "মোশটেন",
+     "bn": "চাওয়া (ভদ্রভাবে)",
+     "en": "would like",
+     "conj": {
+      "ich": "möchte",
+      "du": "möchtest",
+      "er": "möchte",
+      "wir": "möchten",
+      "ihr": "möchtet",
+      "sie_pl": "möchten"
+     },
+     "example": {
+      "target": "Ich möchte ein Wasser.",
+      "bn": "আমি একটা পানি চাই।",
+      "en": "I would like a water."
+     }
+    },
+    {
+     "id": "de-a1-u04-vb04",
+     "type": "word",
+     "pos": "verb",
+     "target": "mögen",
+     "pron_bn": "মোগেন",
+     "bn": "পছন্দ করা",
+     "en": "to like",
+     "conj": {
+      "ich": "mag",
+      "du": "magst",
+      "er": "mag",
+      "wir": "mögen",
+      "ihr": "mögt",
+      "sie_pl": "mögen"
+     },
+     "example": {
+      "target": "Ich mag Fisch.",
+      "bn": "আমি মাছ পছন্দ করি।",
+      "en": "I like fish."
+     }
+    },
+    {
+     "id": "de-a1-u04-vb05",
+     "type": "word",
+     "pos": "verb",
+     "target": "nehmen",
+     "pron_bn": "নেমেন",
+     "bn": "নেওয়া (অর্ডারে: এটা নেব)",
+     "en": "to take, to have (when ordering)",
+     "conj": {
+      "ich": "nehme",
+      "du": "nimmst",
+      "er": "nimmt",
+      "wir": "nehmen",
+      "ihr": "nehmt",
+      "sie_pl": "nehmen"
+     },
+     "example": {
+      "target": "Ich nehme ein Brötchen.",
+      "bn": "আমি একটা ব্রেড রোল নেব।",
+      "en": "I'll have a bread roll."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: ক্যাফে ও ইমবিসে অর্ডার",
+    "en": "Useful phrases: ordering in a café or snack bar"
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was möchten Sie?",
+     "pron_bn": "ভাস মোশটেন জি",
+     "bn": "আপনি কী নেবেন?",
+     "en": "What would you like?",
+     "example": {
+      "target": "Guten Tag! Was möchten Sie?",
+      "bn": "শুভ দিন! আপনি কী নেবেন?",
+      "en": "Good day! What would you like?"
+     }
+    },
+    {
+     "id": "de-a1-u04-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich hätte gern …",
+     "pron_bn": "ইশ হেটে গের্ন …",
+     "bn": "আমি … নিতে চাই (ভদ্রভাবে)",
+     "en": "I would like …",
+     "example": {
+      "target": "Ich hätte gern einen Tee, bitte.",
+      "bn": "আমি একটা চা নিতে চাই, দয়া করে।",
+      "en": "I would like a tea, please."
+     }
+    },
+    {
+     "id": "de-a1-u04-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was kostet das?",
+     "pron_bn": "ভাস কস্টেট ডাস",
+     "bn": "এটার দাম কত?",
+     "en": "How much is this?",
+     "example": {
+      "target": "Entschuldigung, was kostet das Brötchen?",
+      "bn": "মাফ করবেন, ব্রেড রোলটার দাম কত?",
+      "en": "Excuse me, how much is the bread roll?"
+     }
+    },
+    {
+     "id": "de-a1-u04-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das macht … Euro.",
+     "pron_bn": "ডাস মাখট … অয়রো",
+     "bn": "সব মিলিয়ে … ইউরো হলো।",
+     "en": "That comes to … euros.",
+     "example": {
+      "target": "Das macht fünf Euro zwanzig.",
+      "bn": "সব মিলিয়ে ৫ ইউরো ২০ সেন্ট হলো।",
+      "en": "That comes to 5 euros 20."
+     }
+    },
+    {
+     "id": "de-a1-u04-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist das mit Schweinefleisch?",
+     "pron_bn": "ইস্ট ডাস মিট শভাইনেফ্লাইশ",
+     "bn": "এতে কি শূকরের মাংস আছে?",
+     "en": "Does this have pork in it?",
+     "example": {
+      "target": "Entschuldigung, ist das mit Schweinefleisch?",
+      "bn": "মাফ করবেন, এতে কি শূকরের মাংস আছে?",
+      "en": "Excuse me, does this have pork in it?"
+     }
+    },
+    {
+     "id": "de-a1-u04-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich esse kein Schweinefleisch.",
+     "pron_bn": "ইশ এসে কাইন শভাইনেফ্লাইশ",
+     "bn": "আমি শূকরের মাংস খাই না।",
+     "en": "I don't eat pork.",
+     "example": {
+      "target": "Danke, aber ich esse kein Schweinefleisch.",
+      "bn": "ধন্যবাদ, কিন্তু আমি শূকরের মাংস খাই না।",
+      "en": "Thank you, but I don't eat pork."
+     }
+    },
+    {
+     "id": "de-a1-u04-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie auch etwas ohne Fleisch?",
+     "pron_bn": "হাবেন জি আউখ এটভাস ওনে ফ্লাইশ",
+     "bn": "মাংস ছাড়া কিছু আছে কি?",
+     "en": "Do you also have something without meat?",
+     "example": {
+      "target": "Entschuldigung, haben Sie auch etwas ohne Fleisch?",
+      "bn": "মাফ করবেন, মাংস ছাড়া কিছু আছে কি?",
+      "en": "Excuse me, do you also have something without meat?"
+     }
+    },
+    {
+     "id": "de-a1-u04-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Für hier oder zum Mitnehmen?",
+     "pron_bn": "ফুর হীয়ার ওডার ৎসুম মিটনেমেন",
+     "bn": "এখানে খাবেন, না নিয়ে যাবেন?",
+     "en": "For here or to take away?",
+     "example": {
+      "target": "Zwei Brötchen. Für hier oder zum Mitnehmen?",
+      "bn": "দুটো ব্রেড রোল। এখানে খাবেন, না নিয়ে যাবেন?",
+      "en": "Two rolls. For here or to take away?"
+     }
+    },
+    {
+     "id": "de-a1-u04-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Guten Appetit!",
+     "pron_bn": "গুটেন আপেটিট",
+     "bn": "ভালো করে খান! (খাওয়ার আগে)",
+     "en": "Enjoy your meal!",
+     "example": {
+      "target": "Das Essen ist da. Guten Appetit!",
+      "bn": "খাবার এসে গেছে। ভালো করে খান!",
+      "en": "The food is here. Enjoy your meal!"
+     }
+    },
+    {
+     "id": "de-a1-u04-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Die Rechnung, bitte.",
+     "pron_bn": "ডি রেশনুং বিটে",
+     "bn": "বিলটা দিন, দয়া করে।",
+     "en": "The bill, please.",
+     "example": {
+      "target": "Entschuldigung, die Rechnung, bitte.",
+      "bn": "মাফ করবেন, বিলটা দিন, দয়া করে।",
+      "en": "Excuse me, the bill, please."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: কী খাই, কী পছন্দ করি",
+    "en": "Full sentences: what I eat and like"
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zum Frühstück esse ich Brot mit Käse.",
+     "pron_bn": "ৎসুম ফ্রুশটুক এসে ইশ ব্রোট মিট কেজে",
+     "bn": "সকালের নাস্তায় আমি পনির দিয়ে রুটি খাই।",
+     "en": "For breakfast I eat bread with cheese.",
+     "example": {
+      "target": "Zum Frühstück esse ich Brot mit Käse und trinke Tee.",
+      "bn": "সকালের নাস্তায় আমি পনির দিয়ে রুটি খাই আর চা খাই।",
+      "en": "For breakfast I eat bread with cheese and drink tea."
+     }
+    },
+    {
+     "id": "de-a1-u04-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich möchte einen Kaffee mit Milch.",
+     "pron_bn": "ইশ মোশটে আইনেন কাফে মিট মিলশ",
+     "bn": "আমি দুধ দিয়ে একটা কফি চাই।",
+     "en": "I would like a coffee with milk.",
+     "example": {
+      "target": "Ich möchte einen Kaffee mit Milch, bitte.",
+      "bn": "আমি দুধ দিয়ে একটা কফি চাই, দয়া করে।",
+      "en": "I would like a coffee with milk, please."
+     }
+    },
+    {
+     "id": "de-a1-u04-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Möchtest du ein Wasser oder einen Saft?",
+     "pron_bn": "মোশটেস্ট ডু আইন ভাসার ওডার আইনেন জাফট",
+     "bn": "তুমি পানি নেবে, না জুস?",
+     "en": "Would you like a water or a juice?",
+     "example": {
+      "target": "Möchtest du ein Wasser oder einen Saft, Mina?",
+      "bn": "মিনা, তুমি পানি নেবে, না জুস?",
+      "en": "Would you like a water or a juice, Mina?"
+     }
+    },
+    {
+     "id": "de-a1-u04-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich mag keinen Fisch.",
+     "pron_bn": "ইশ মাক কাইনেন ফিশ",
+     "bn": "আমি মাছ পছন্দ করি না।",
+     "en": "I don't like fish.",
+     "example": {
+      "target": "Ich mag keinen Fisch, aber ich mag Hähnchen.",
+      "bn": "আমি মাছ পছন্দ করি না, কিন্তু মুরগির মাংস পছন্দ করি।",
+      "en": "I don't like fish, but I like chicken."
+     }
+    },
+    {
+     "id": "de-a1-u04-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Bruder isst sehr gern Reis.",
+     "pron_bn": "মাইন ব্রুডার ইস্ট জেয়ার গের্ন রাইস",
+     "bn": "আমার ভাই ভাত খেতে খুব পছন্দ করে।",
+     "en": "My brother really likes eating rice.",
+     "example": {
+      "target": "Mein Bruder isst sehr gern Reis mit Fisch.",
+      "bn": "আমার ভাই মাছ দিয়ে ভাত খেতে খুব পছন্দ করে।",
+      "en": "My brother really likes eating rice with fish."
+     }
+    },
+    {
+     "id": "de-a1-u04-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir essen kein Schweinefleisch, nur Halal-Fleisch.",
+     "pron_bn": "ভীয়ার এসেন কাইন শভাইনেফ্লাইশ নুর হালাল-ফ্লাইশ",
+     "bn": "আমরা শূকরের মাংস খাই না, শুধু হালাল মাংস খাই।",
+     "en": "We don't eat pork, only halal meat.",
+     "example": {
+      "target": "Bei uns essen wir kein Schweinefleisch, nur Halal-Fleisch.",
+      "bn": "আমাদের বাড়িতে আমরা শূকরের মাংস খাই না, শুধু হালাল মাংস।",
+      "en": "At home we don't eat pork, only halal meat."
+     }
+    },
+    {
+     "id": "de-a1-u04-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Was isst du zum Mittagessen?",
+     "pron_bn": "ভাস ইস্ট ডু ৎসুম মিটাকএসেন",
+     "bn": "তুমি দুপুরে কী খাও?",
+     "en": "What do you eat for lunch?",
+     "example": {
+      "target": "Was isst du heute zum Mittagessen?",
+      "bn": "আজ দুপুরে তুমি কী খাবে?",
+      "en": "What are you eating for lunch today?"
+     }
+    },
+    {
+     "id": "de-a1-u04-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Hähnchen ist halal und sehr lecker.",
+     "pron_bn": "ডাস হেনশেন ইস্ট হালাল উন্ট জেয়ার লেকার",
+     "bn": "মুরগির মাংসটা হালাল আর খুব মজার।",
+     "en": "The chicken is halal and very tasty.",
+     "example": {
+      "target": "Das Hähnchen hier ist halal und sehr lecker.",
+      "bn": "এখানকার মুরগির মাংস হালাল আর খুব মজার।",
+      "en": "The chicken here is halal and very tasty."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Akkusativ (einen/ein/eine), kein, möchten, mögen",
+    "en": "Grammar: accusative (einen/ein/eine), kein, möchten, mögen"
+   },
+   "explain": {
+    "bn": "১) কোনো কিছু খাই, চাই, নিই বা পছন্দ করি — সেই জিনিসটা হলো কর্ম (Akkusativ)। কর্মে শুধু der শব্দের আর্টিকেল বদলায়: ein → einen (der → den)। das আর die শব্দ একই থাকে: Ich esse einen Apfel, ein Ei, eine Suppe।\n২) না বলতে kein: এটা ein-এর মতোই চলে — keinen Apfel, kein Ei, keine Suppe। আর্টিকেল ছাড়া শব্দেও (Fleisch, Reis, Wasser) kein: Ich esse kein Schweinefleisch। 'Ich esse nicht Schweinefleisch' ভুল।\n৩) möchten = ভদ্রভাবে চাওয়া: ich möchte, du möchtest, er/sie möchte (শেষে t নেই!), wir möchten, ihr möchtet, sie/Sie möchten। দোকান বা ক্যাফেতে 'Ich will' রূঢ় শোনায় — বলুন 'Ich möchte …' বা 'Ich hätte gern …'।\n৪) mögen = পছন্দ করা, অনিয়মিত: ich mag, du magst, er mag, wir mögen, ihr mögt, sie mögen। কোনো কাজ করতে পছন্দ করলে ক্রিয়ার পরে gern: Ich esse gern Fisch।\n৫) essen আর nehmen-এ du ও er রূপে স্বর বদলায় (e → i): du isst, er isst; du nimmst, er nimmt। trinken নিয়মিত: du trinkst, er trinkt।",
+    "en": "1) The thing you eat, want, take or like is the object (accusative). Only der words change their article: ein → einen (der → den). das and die words stay the same: Ich esse einen Apfel, ein Ei, eine Suppe.\n2) To say 'no/not any' use kein, which works like ein: keinen Apfel, kein Ei, keine Suppe. Words without an article (Fleisch, Reis, Wasser) also take kein: Ich esse kein Schweinefleisch. 'Ich esse nicht Schweinefleisch' is wrong.\n3) möchten = to ask politely: ich möchte, du möchtest, er/sie möchte (no t!), wir möchten, ihr möchtet, sie/Sie möchten. In a shop or café 'Ich will' sounds rude — say 'Ich möchte …' or 'Ich hätte gern …'.\n4) mögen = to like, irregular: ich mag, du magst, er mag, wir mögen, ihr mögt, sie mögen. To like doing something, put gern after the verb: Ich esse gern Fisch.\n5) essen and nehmen change their vowel with du and er (e → i): du isst, er isst; du nimmst, er nimmt. trinken is regular: du trinkst, er trinkt."
+   },
+   "table": [
+    [
+     "",
+     "der (m)",
+     "das (n)",
+     "die (f)",
+     "Plural"
+    ],
+    [
+     "Nominativ",
+     "ein / kein Apfel",
+     "ein / kein Ei",
+     "eine / keine Suppe",
+     "– / keine Eier"
+    ],
+    [
+     "Akkusativ",
+     "einen / keinen Apfel",
+     "ein / kein Ei",
+     "eine / keine Suppe",
+     "– / keine Eier"
+    ],
+    [
+     "",
+     "möchten",
+     "mögen",
+     "essen",
+     "nehmen"
+    ],
+    [
+     "ich",
+     "möchte",
+     "mag",
+     "esse",
+     "nehme"
+    ],
+    [
+     "du",
+     "möchtest",
+     "magst",
+     "isst",
+     "nimmst"
+    ],
+    [
+     "er / sie / es",
+     "möchte",
+     "mag",
+     "isst",
+     "nimmt"
+    ],
+    [
+     "wir",
+     "möchten",
+     "mögen",
+     "essen",
+     "nehmen"
+    ],
+    [
+     "ihr",
+     "möchtet",
+     "mögt",
+     "esst",
+     "nehmt"
+    ],
+    [
+     "sie / Sie",
+     "möchten",
+     "mögen",
+     "essen",
+     "nehmen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u04-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "einen Apfel · ein Ei · eine Suppe",
+     "pron_bn": "আইনেন আপফেল · আইন আই · আইনে জুপে",
+     "bn": "কর্ম (Akkusativ): শুধু der শব্দে ein বদলে einen হয়",
+     "en": "object (accusative): only der words change ein to einen",
+     "example": {
+      "target": "Ich esse einen Apfel, ein Ei und eine Suppe.",
+      "bn": "আমি একটা আপেল, একটা ডিম আর একটা স্যুপ খাই।",
+      "en": "I eat an apple, an egg and a soup."
+     }
+    },
+    {
+     "id": "de-a1-u04-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "keinen Kaffee · kein Wasser · keine Milch",
+     "pron_bn": "কাইনেন কাফে · কাইন ভাসার · কাইনে মিলশ",
+     "bn": "না-বোধক kein, ein-এর মতোই চলে: কফি না · পানি না · দুধ না",
+     "en": "negative kein works like ein: no coffee · no water · no milk",
+     "example": {
+      "target": "Ich trinke keinen Kaffee und keine Milch.",
+      "bn": "আমি কফিও খাই না, দুধও খাই না।",
+      "en": "I drink no coffee and no milk."
+     }
+    },
+    {
+     "id": "de-a1-u04-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich möchte · du möchtest · Sie möchten",
+     "pron_bn": "ইশ মোশটে · ডু মোশটেস্ট · জি মোশটেন",
+     "bn": "möchten: ভদ্রভাবে চাওয়া (ক্যাফে, দোকানে)",
+     "en": "möchten: asking politely (café, shop)",
+     "example": {
+      "target": "Ich möchte einen Tee. Was möchtest du?",
+      "bn": "আমি একটা চা চাই। তুমি কী নেবে?",
+      "en": "I would like a tea. What would you like?"
+     }
+    },
+    {
+     "id": "de-a1-u04-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich mag · du magst · er mag",
+     "pron_bn": "ইশ মাক · ডু মাকস্ট · এয়ার মাক",
+     "bn": "mögen: পছন্দ করা (অনিয়মিত)",
+     "en": "mögen: to like (irregular)",
+     "example": {
+      "target": "Ich mag Reis. Magst du auch Reis?",
+      "bn": "আমি ভাত পছন্দ করি। তুমিও কি ভাত পছন্দ করো?",
+      "en": "I like rice. Do you like rice too?"
+     }
+    },
+    {
+     "id": "de-a1-u04-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "du isst · er isst · du nimmst · er nimmt",
+     "pron_bn": "ডু ইস্ট · এয়ার ইস্ট · ডু নিমস্ট · এয়ার নিমট",
+     "bn": "essen আর nehmen: du ও er রূপে e বদলে i",
+     "en": "essen and nehmen: e changes to i with du and er",
+     "example": {
+      "target": "Was isst du? Ich nehme Fisch, und Karim nimmt Hähnchen.",
+      "bn": "তুমি কী খাবে? আমি মাছ নেব, আর করিম মুরগি নেবে।",
+      "en": "What are you eating? I'll have fish, and Karim is having chicken."
+     }
+    },
+    {
+     "id": "de-a1-u04-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich trinke gern Tee.",
+     "pron_bn": "ইশ ট্রিংকে গের্ন টে",
+     "bn": "gern = পছন্দ করে করা (ক্রিয়ার পরে বসে): আমি চা খেতে পছন্দ করি।",
+     "en": "gern = to like doing (comes after the verb): I like drinking tea.",
+     "example": {
+      "target": "Ich trinke gern Tee, aber nicht gern Kaffee.",
+      "bn": "আমি চা খেতে পছন্দ করি, কিন্তু কফি পছন্দ করি না।",
+      "en": "I like drinking tea, but not coffee."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u04-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ein-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of ein."
+     },
+     "explain": {
+      "bn": "Kaffee হলো der শব্দ, কর্মে einen।",
+      "en": "Kaffee is a der word, so the object form is einen."
+     },
+     "target": "Ich möchte ___ Kaffee.",
+     "answer": "einen"
+    },
+    {
+     "id": "de-a1-u04-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "Fleisch das শব্দ, তাই kein; nicht এখানে ভুল।",
+      "en": "Fleisch is a das word, so kein; nicht is wrong here."
+     },
+     "options": [
+      "Ich esse keinen Fleisch.",
+      "Ich esse kein Fleisch.",
+      "Ich esse nicht Fleisch."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u04-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "essen-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of essen."
+     },
+     "explain": {
+      "bn": "du-এর সাথে essen = isst (e → i)।",
+      "en": "With du, essen = isst (e → i)."
+     },
+     "target": "Was ___ du?",
+     "answer": "isst"
+    },
+    {
+     "id": "de-a1-u04-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "হ্যাঁ/না প্রশ্নে ক্রিয়া প্রথমে; Tee der শব্দ, তাই einen।",
+      "en": "In a yes/no question the verb comes first; Tee is a der word, so einen."
+     },
+     "answer": [
+      "Möchtest",
+      "du",
+      "einen",
+      "Tee?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ইমবিসে দুপুরের খাবার",
+    "en": "Reading: lunch at a snack bar"
+   },
+   "text": {
+    "target": "Karim und Nadia sind in Berlin. Es ist zwölf Uhr und sie haben Hunger. Sie gehen in einen Imbiss. Karim fragt: „Ist das Fleisch halal?“ Der Mann sagt: „Ja, das Hähnchen ist halal. Wir haben kein Schweinefleisch.“ Karim nimmt Reis mit Hähnchen und eine Cola. Nadia mag kein Fleisch. Sie nimmt eine Gemüsesuppe und ein Wasser. Das Essen ist sehr lecker. Zusammen kostet es vierzehn Euro fünfzig. Nadia sagt: „Hier essen wir wieder!“",
+    "bn": "করিম আর নাদিয়া বার্লিনে। এখন দুপুর ১২টা, তাদের ক্ষুধা লেগেছে। তারা একটা ছোট খাবারের দোকানে যায়। করিম জিজ্ঞেস করে: „মাংসটা কি হালাল?“ লোকটি বলে: „হ্যাঁ, মুরগির মাংস হালাল। আমাদের এখানে শূকরের মাংস নেই।“ করিম মুরগির মাংস দিয়ে ভাত আর একটা কোলা নেয়। নাদিয়া মাংস পছন্দ করে না। সে একটা সবজির স্যুপ আর একটা পানি নেয়। খাবারটা খুব মজার। সব মিলিয়ে দাম ১৪ ইউরো ৫০ সেন্ট। নাদিয়া বলে: „এখানে আমরা আবার খাব!“",
+    "en": "Karim and Nadia are in Berlin. It is twelve o'clock and they are hungry. They go into a snack bar. Karim asks: \"Is the meat halal?\" The man says: \"Yes, the chicken is halal. We have no pork.\" Karim has rice with chicken and a cola. Nadia doesn't like meat. She has a vegetable soup and a water. The food is very tasty. Together it costs 14.50 euros. Nadia says: \"We'll eat here again!\""
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Imbiss",
+     "pron_bn": "ডের ইমবিস",
+     "bn": "ছোট খাবারের দোকান (ফাস্ট ফুড)",
+     "en": "snack bar, takeaway",
+     "gender": "m",
+     "plural": "die Imbisse",
+     "example": {
+      "target": "Der Imbiss hat Halal-Fleisch.",
+      "bn": "ইমবিসটায় হালাল মাংস আছে।",
+      "en": "The snack bar has halal meat."
+     }
+    },
+    {
+     "id": "de-a1-u04-r02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hunger haben",
+     "pron_bn": "হুংগার হাবেন",
+     "bn": "ক্ষুধা লাগা",
+     "en": "to be hungry",
+     "example": {
+      "target": "Ich habe Hunger.",
+      "bn": "আমার ক্ষুধা লেগেছে।",
+      "en": "I am hungry."
+     }
+    },
+    {
+     "id": "de-a1-u04-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gemüsesuppe",
+     "pron_bn": "ডি গেমুজেজুপে",
+     "bn": "সবজির স্যুপ",
+     "en": "vegetable soup",
+     "gender": "f",
+     "plural": "die Gemüsesuppen",
+     "example": {
+      "target": "Die Gemüsesuppe ist heute sehr lecker.",
+      "bn": "আজ সবজির স্যুপটা খুব মজার।",
+      "en": "The vegetable soup is very tasty today."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u04-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ইমবিসের মুরগির মাংস হালাল।",
+      "en": "The chicken at the snack bar is halal."
+     },
+     "explain": {
+      "bn": "Der Mann sagt: das Hähnchen ist halal।",
+      "en": "The man says: das Hähnchen ist halal."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a1-u04-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাদিয়া কী নেয়?",
+      "en": "What does Nadia have?"
+     },
+     "explain": {
+      "bn": "Sie nimmt eine Gemüsesuppe und ein Wasser।",
+      "en": "Sie nimmt eine Gemüsesuppe und ein Wasser."
+     },
+     "options": [
+      "Reis mit Hähnchen",
+      "Gemüsesuppe und Wasser",
+      "Cola und Brot"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u04-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সব মিলিয়ে দাম কত?",
+      "en": "How much does it cost together?"
+     },
+     "explain": {
+      "bn": "vierzehn Euro fünfzig = 14,50 €।",
+      "en": "vierzehn Euro fünfzig = €14.50."
+     },
+     "options": [
+      "4,50 €",
+      "14,50 €",
+      "40,50 €"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বেকারিতে অর্ডার",
+    "en": "Listening: ordering at a bakery"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Morgen! Was möchten Sie?",
+     "bn": "সুপ্রভাত! আপনি কী নেবেন?",
+     "en": "Good morning! What would you like?"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Morgen! Einen Kaffee mit Milch, bitte, aber ohne Zucker.",
+     "bn": "সুপ্রভাত! দুধ দিয়ে একটা কফি, দয়া করে, কিন্তু চিনি ছাড়া।",
+     "en": "Good morning! A coffee with milk, please, but without sugar."
+    },
+    {
+     "spk": "A",
+     "text": "Gern. Möchten Sie auch etwas essen?",
+     "bn": "অবশ্যই। কিছু খাবেনও?",
+     "en": "Sure. Would you also like something to eat?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja. Haben Sie Brötchen mit Hähnchen? Ist das Hähnchen halal?",
+     "bn": "হ্যাঁ। মুরগির মাংসের রোল আছে? মুরগিটা কি হালাল?",
+     "en": "Yes. Do you have rolls with chicken? Is the chicken halal?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, das Hähnchen ist halal.",
+     "bn": "হ্যাঁ, মুরগির মাংস হালাল।",
+     "en": "Yes, the chicken is halal."
+    },
+    {
+     "spk": "B",
+     "text": "Gut, dann nehme ich zwei Brötchen mit Hähnchen.",
+     "bn": "ভালো, তাহলে আমি মুরগির মাংসের দুটো রোল নেব।",
+     "en": "Good, then I'll have two rolls with chicken."
+    },
+    {
+     "spk": "A",
+     "text": "Für hier oder zum Mitnehmen?",
+     "bn": "এখানে খাবেন, না নিয়ে যাবেন?",
+     "en": "For here or to take away?"
+    },
+    {
+     "spk": "B",
+     "text": "Zum Mitnehmen, bitte. Was kostet das?",
+     "bn": "নিয়ে যাব, দয়া করে। দাম কত?",
+     "en": "To take away, please. How much is it?"
+    },
+    {
+     "spk": "A",
+     "text": "Das macht sechs Euro vierzig.",
+     "bn": "সব মিলিয়ে ৬ ইউরো ৪০ সেন্ট।",
+     "en": "That comes to 6 euros 40."
+    },
+    {
+     "spk": "B",
+     "text": "Hier, bitte. Danke und tschüss!",
+     "bn": "এই নিন। ধন্যবাদ, বিদায়!",
+     "en": "Here you are. Thanks and bye!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u04-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zucker",
+     "pron_bn": "ডের ৎসুকার",
+     "bn": "চিনি",
+     "en": "sugar",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Ich trinke Tee ohne Zucker.",
+      "bn": "আমি চিনি ছাড়া চা খাই।",
+      "en": "I drink tea without sugar."
+     }
+    },
+    {
+     "id": "de-a1-u04-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zum Mitnehmen",
+     "pron_bn": "ৎসুম মিটনেমেন",
+     "bn": "নিয়ে যাওয়ার জন্য (পার্সেল)",
+     "en": "to take away",
+     "example": {
+      "target": "Einen Kaffee zum Mitnehmen, bitte.",
+      "bn": "নিয়ে যাওয়ার জন্য একটা কফি, দয়া করে।",
+      "en": "A coffee to take away, please."
+     }
+    },
+    {
+     "id": "de-a1-u04-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hier, bitte.",
+     "pron_bn": "হীয়ার বিটে",
+     "bn": "এই নিন।",
+     "en": "Here you are.",
+     "example": {
+      "target": "Hier, bitte, sechs Euro vierzig.",
+      "bn": "এই নিন, ৬ ইউরো ৪০ সেন্ট।",
+      "en": "Here you are, 6 euros 40."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u04-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: লোকটি কী পান করবে?",
+      "en": "Listen: what does the man want to drink?"
+     },
+     "explain": {
+      "bn": "Einen Kaffee mit Milch, aber ohne Zucker = দুধ দিয়ে কফি, চিনি ছাড়া।",
+      "en": "Einen Kaffee mit Milch, aber ohne Zucker = coffee with milk, no sugar."
+     },
+     "tts": "Guten Morgen! Einen Kaffee mit Milch, bitte, aber ohne Zucker.",
+     "options": [
+      "দুধ দিয়ে চা / tea with milk",
+      "দুধ দিয়ে কফি, চিনি ছাড়া / coffee with milk, no sugar",
+      "চিনি দিয়ে কফি / coffee with sugar"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u04-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সে কয়টা রোল নেয়?",
+      "en": "Listen: how many rolls does he take?"
+     },
+     "explain": {
+      "bn": "zwei Brötchen = দুটো রোল।",
+      "en": "zwei Brötchen = two rolls."
+     },
+     "tts": "Gut, dann nehme ich zwei Brötchen mit Hähnchen.",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u04-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: দাম কত?",
+      "en": "Listen: how much is it?"
+     },
+     "explain": {
+      "bn": "sechs Euro vierzig = 6,40 €।",
+      "en": "sechs Euro vierzig = €6.40."
+     },
+     "tts": "Das macht sechs Euro vierzig.",
+     "options": [
+      "6,40 €",
+      "4,60 €",
+      "16,40 €"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমি কী খাই আর কী খাই না",
+    "en": "Writing: what I eat and don't eat"
+   },
+   "task": {
+    "bn": "জার্মান রুমমেটকে (WG) ৪–৫টি বাক্যে লিখুন: নাস্তায় ও দুপুরে কী খান, কী পান করেন, কী পছন্দ করেন, আর কী খান না।",
+    "en": "Write 4–5 sentences to a German flatmate (WG): what you eat for breakfast and lunch, what you drink, what you like, and what you don't eat."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "zum frühstück",
+      "zum mittagessen",
+      "zum abendessen",
+      "zum fruehstueck"
+     ],
+     "bn": "কোন বেলায় কী খান লিখেছেন",
+     "en": "You said what you eat at a meal"
+    },
+    {
+     "any": [
+      "ich esse",
+      "ich trinke"
+     ],
+     "bn": "essen বা trinken ব্যবহার করেছেন",
+     "en": "You used essen or trinken"
+    },
+    {
+     "any": [
+      "ich mag",
+      "gern"
+     ],
+     "bn": "কী পছন্দ করেন লিখেছেন",
+     "en": "You said what you like"
+    },
+    {
+     "any": [
+      "kein",
+      "keine",
+      "keinen",
+      "nicht"
+     ],
+     "bn": "কী খান না লিখেছেন",
+     "en": "You said what you don't eat"
+    }
+   ],
+   "model": {
+    "target": "Zum Frühstück esse ich Brot mit Ei und trinke Tee mit Milch. Zum Mittagessen esse ich gern Reis mit Fisch oder Hähnchen. Ich mag Obst sehr. Ich esse kein Schweinefleisch, nur Halal-Fleisch.",
+    "bn": "সকালের নাস্তায় আমি ডিম দিয়ে রুটি খাই আর দুধ-চা খাই। দুপুরে আমি মাছ বা মুরগি দিয়ে ভাত খেতে পছন্দ করি। আমি ফল খুব পছন্দ করি। আমি শূকরের মাংস খাই না, শুধু হালাল মাংস খাই।",
+    "en": "For breakfast I eat bread with egg and drink tea with milk. For lunch I like eating rice with fish or chicken. I like fruit a lot. I don't eat pork, only halal meat."
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich trinke Tee mit Milch.",
+     "pron_bn": "ইশ ট্রিংকে টে মিট মিলশ",
+     "bn": "আমি দুধ দিয়ে চা খাই।",
+     "en": "I drink tea with milk.",
+     "example": {
+      "target": "Zum Frühstück trinke ich Tee mit Milch.",
+      "bn": "সকালের নাস্তায় আমি দুধ দিয়ে চা খাই।",
+      "en": "For breakfast I drink tea with milk."
+     }
+    },
+    {
+     "id": "de-a1-u04-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich esse sehr gern Obst.",
+     "pron_bn": "ইশ এসে জেয়ার গের্ন ওপস্ট",
+     "bn": "আমি ফল খেতে খুব পছন্দ করি।",
+     "en": "I really like eating fruit.",
+     "example": {
+      "target": "Ich esse sehr gern Obst und Gemüse.",
+      "bn": "আমি ফল আর সবজি খেতে খুব পছন্দ করি।",
+      "en": "I really like eating fruit and vegetables."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u04-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ক্যাফেতে অর্ডার দিন",
+    "en": "Speaking: order in a café"
+   },
+   "task": {
+    "bn": "ক্যাফেতে জোরে অর্ডার দিন: সালাম, একটা পানীয় আর একটা খাবার (möchte দিয়ে), মাংস বা হালাল নিয়ে প্রশ্ন, শেষে দাম জিজ্ঞেস।",
+    "en": "Order aloud in a café: greet, ask for a drink and a dish (with möchte), ask about meat or halal, then ask the price."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo",
+      "guten abend"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "ich möchte",
+      "ich hätte gern",
+      "ich nehme",
+      "ich moechte"
+     ],
+     "bn": "ভদ্রভাবে অর্ডার দিয়েছেন",
+     "en": "You ordered politely"
+    },
+    {
+     "any": [
+      "halal",
+      "schweinefleisch",
+      "ohne fleisch"
+     ],
+     "bn": "হালাল বা মাংস নিয়ে জিজ্ঞেস করেছেন",
+     "en": "You asked about halal or meat"
+    },
+    {
+     "any": [
+      "was kostet",
+      "wie viel"
+     ],
+     "bn": "দাম জিজ্ঞেস করেছেন",
+     "en": "You asked the price"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag! Ich möchte einen Tee mit Milch und eine Suppe, bitte. Ist die Suppe ohne Fleisch? Ich esse kein Schweinefleisch. Was kostet das?",
+    "bn": "শুভ দিন! আমি দুধ দিয়ে একটা চা আর একটা স্যুপ চাই, দয়া করে। স্যুপটা কি মাংস ছাড়া? আমি শূকরের মাংস খাই না। দাম কত?",
+    "en": "Good day! I would like a tea with milk and a soup, please. Is the soup without meat? I don't eat pork. How much is it?"
+   },
+   "items": [
+    {
+     "id": "de-a1-u04-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ist die Suppe ohne Fleisch?",
+     "pron_bn": "ইস্ট ডি জুপে ওনে ফ্লাইশ",
+     "bn": "স্যুপটা কি মাংস ছাড়া?",
+     "en": "Is the soup without meat?",
+     "example": {
+      "target": "Entschuldigung, ist die Suppe ohne Fleisch?",
+      "bn": "মাফ করবেন, স্যুপটা কি মাংস ছাড়া?",
+      "en": "Excuse me, is the soup without meat?"
+     }
+    },
+    {
+     "id": "de-a1-u04-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Einen Tee mit Milch, bitte.",
+     "pron_bn": "আইনেন টে মিট মিলশ বিটে",
+     "bn": "দুধ দিয়ে একটা চা, দয়া করে।",
+     "en": "A tea with milk, please.",
+     "example": {
+      "target": "Guten Tag! Einen Tee mit Milch, bitte.",
+      "bn": "শুভ দিন! দুধ দিয়ে একটা চা, দয়া করে।",
+      "en": "Good day! A tea with milk, please."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u04-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'das Hähnchen' মানে কী?",
+     "en": "What does 'das Hähnchen' mean?"
+    },
+    "explain": {
+     "bn": "Hähnchen = মুরগির মাংস।",
+     "en": "Hähnchen = chicken."
+    },
+    "options": [
+     "মুরগির মাংস / chicken",
+     "মাছ / fish",
+     "গরুর মাংস / beef"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u04-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'শূকরের মাংস' জার্মানে কী?",
+     "en": "What is 'pork' in German?"
+    },
+    "explain": {
+     "bn": "Schweinefleisch = শূকরের মাংস।",
+     "en": "Schweinefleisch = pork."
+    },
+    "options": [
+     "das Rindfleisch",
+     "das Schweinefleisch",
+     "das Hähnchen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u04-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'সকালের নাস্তা' জার্মানে কী?",
+     "en": "What is 'breakfast' in German?"
+    },
+    "explain": {
+     "bn": "das Frühstück = সকালের নাস্তা।",
+     "en": "das Frühstück = breakfast."
+    },
+    "options": [
+     "das Abendessen",
+     "das Mittagessen",
+     "das Frühstück"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u04-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ein-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of ein."
+    },
+    "explain": {
+     "bn": "Saft der শব্দ, কর্মে einen।",
+     "en": "Saft is a der word, so the object form is einen."
+    },
+    "target": "Ich nehme ___ Saft.",
+    "answer": "einen"
+   },
+   {
+    "id": "de-a1-u04-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "essen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of essen."
+    },
+    "explain": {
+     "bn": "er-এর সাথে essen = isst।",
+     "en": "With er, essen = isst."
+    },
+    "target": "Er ___ gern Reis.",
+    "answer": "isst"
+   },
+   {
+    "id": "de-a1-u04-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "ক্যাফেতে কোনটা ভদ্র?",
+     "en": "Which is polite in a café?"
+    },
+    "explain": {
+     "bn": "Ich möchte … bitte = ভদ্র অনুরোধ।",
+     "en": "Ich möchte … bitte = a polite request."
+    },
+    "options": [
+     "Ich will Kaffee!",
+     "Ich möchte einen Kaffee, bitte.",
+     "Kaffee jetzt."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u04-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমি মাংস খাই না' — কোনটা ঠিক?",
+     "en": "'I don't eat meat' — which is correct?"
+    },
+    "explain": {
+     "bn": "Fleisch das শব্দ, তাই kein।",
+     "en": "Fleisch is a das word, so kein."
+    },
+    "options": [
+     "Ich esse keine Fleisch.",
+     "Ich esse kein Fleisch.",
+     "Ich esse keinen Fleisch."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u04-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "mögen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of mögen."
+    },
+    "explain": {
+     "bn": "du-এর সাথে mögen = magst।",
+     "en": "With du, mögen = magst."
+    },
+    "target": "___ du Fisch?",
+    "answer": [
+     "Magst",
+     "magst"
+    ]
+   },
+   {
+    "id": "de-a1-u04-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কী চায়?",
+     "en": "Listen: what does she want?"
+    },
+    "explain": {
+     "bn": "einen Tee ohne Zucker = চিনি ছাড়া চা।",
+     "en": "einen Tee ohne Zucker = tea without sugar."
+    },
+    "tts": "Ich möchte einen Tee ohne Zucker, bitte.",
+    "options": [
+     "চিনি ছাড়া চা / tea without sugar",
+     "চিনি দিয়ে চা / tea with sugar",
+     "চিনি ছাড়া কফি / coffee without sugar"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u04-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: দাম কত?",
+     "en": "Listen: how much is it?"
+    },
+    "explain": {
+     "bn": "acht Euro zwanzig = 8,20 €।",
+     "en": "acht Euro zwanzig = €8.20."
+    },
+    "tts": "Das macht acht Euro zwanzig.",
+    "options": [
+     "8,20 €",
+     "2,80 €",
+     "18,20 €"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u04-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Im Imbiss gibt es kein Schweinefleisch. Das Hähnchen ist halal.' — ইমবিসে শূকরের মাংস পাওয়া যায়।",
+     "en": "Read: 'Im Imbiss gibt es kein Schweinefleisch. Das Hähnchen ist halal.' — The snack bar sells pork."
+    },
+    "explain": {
+     "bn": "kein Schweinefleisch = শূকরের মাংস নেই।",
+     "en": "kein Schweinefleisch = no pork."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u04-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Rupa mag keinen Kaffee. Sie trinkt gern Tee mit Milch.' — রুপা কী পান করতে পছন্দ করে?",
+     "en": "Read: 'Rupa mag keinen Kaffee. Sie trinkt gern Tee mit Milch.' — What does Rupa like to drink?"
+    },
+    "explain": {
+     "bn": "trinkt gern Tee mit Milch = দুধ-চা পছন্দ করে।",
+     "en": "trinkt gern Tee mit Milch = likes tea with milk."
+    },
+    "options": [
+     "Kaffee",
+     "Tee mit Milch",
+     "Wasser"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u04-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি শূকরের মাংস খাই না।'",
+     "en": "Write in German: 'I don't eat pork.'"
+    },
+    "explain": {
+     "bn": "Ich esse kein Schweinefleisch.",
+     "en": "Ich esse kein Schweinefleisch."
+    },
+    "answer": [
+     "Ich esse kein Schweinefleisch.",
+     "Ich esse kein Schweinefleisch"
+    ]
+   },
+   {
+    "id": "de-a1-u04-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + কর্ম + bitte।",
+     "en": "Subject + verb + object + bitte."
+    },
+    "answer": [
+     "Ich",
+     "möchte",
+     "ein",
+     "Wasser,",
+     "bitte."
+    ]
+   }
+  ]
+ }
+}

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../screens/voice_assistant_screen.dart';
 import '../state.dart';
 import 'va_native.dart';
+import 'wake_history.dart';
 import '../ads/app_open_gate.dart' show AppEntry;
 import '../feature_flags.dart' show FeatureFlags; // feature-flags
 import '../widgets/feature_unavailable.dart'; // feature-flags
@@ -33,6 +34,9 @@ class VaLaunch {
       if (!app.loggedIn || !app.onboarded || app.locale == null) return;
       if (!await VaNative.consumeAssistLaunch()) return;
       AppEntry.mark('assist'); // p2-money: no app-open ad for this entry
+      // mock-02: a "Hey Assisto" detection just before this launch gets
+      // what the user now says (or "heard nothing") in the wake history
+      await WakeSession.begin(await WakeHistory.claimRecent());
       if (!context.mounted) return;
       // feature-flags: Assisto Voice switched off -> the friendly notice.
       if (!FeatureFlags.instance.isOn('voice_assistant')) {

@@ -94,7 +94,9 @@ class HomeQuickButtons {
     QuickShortcut(
         'business', Icons.storefront_outlined, (t) => t.myBusinessTitle),
     QuickShortcut('crm', Icons.handshake_outlined, (t) => t.crmTitle),
-    QuickShortcut('shop_box', Icons.videocam_outlined, (t) => t.shopBoxTitle),
+    // cctv-a (owner rule, one job = one tile): CCTV is ONE shortcut; Shop
+    // Box is a section inside it (a saved Shop Box tile becomes this one)
+    QuickShortcut('watchman', Icons.videocam_outlined, (t) => t.hv2TileCctv),
     QuickShortcut('inbox', Icons.mark_email_unread_outlined, (t) => t.aiInbox),
     QuickShortcut('jobs', Icons.work_outline, (t) => t.jobHunter),
     QuickShortcut('dictionary', Icons.translate, (t) => t.dictionaryTitle),
@@ -129,6 +131,7 @@ class HomeQuickButtons {
     'nominee': 'family', // sections of Family
     'guardians': 'family',
     'probashi_plan': 'family',
+    'shop_box': 'watchman', // cctv-a: Shop Box lives inside CCTV
   };
 
   /// The tile a saved route means now (svcclean).

@@ -10,6 +10,7 @@ import '../../widgets/app_sheet.dart';
 import '../../widgets/local_counter.dart';
 import 'market_source.dart';
 import 'market_widgets.dart';
+import 'seller_verify_screen.dart' show SvBadge;
 import '../../widgets/num_input.dart'; // savesweep
 
 /// amarket: one need, role-aware.
@@ -253,6 +254,18 @@ class _MarketNeedScreenState extends State<MarketNeedScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('${b['seller_name']}', style: Theme.of(context).textTheme.titleSmall),
                     Text('${b['seller_area'] ?? ''}', style: AType.bodyMedium.copyWith(color: cs.ds.muted)),
+                    // mock08-20: the only verification detail buyers see
+                    if (b['verified'] == true)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Gap.xs),
+                        child: SvBadge(key: ValueKey('amk-verified-${b['id']}'), label: t.svfBadge),
+                      ),
+                    if (b['licence_verified'] == true)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Gap.xs),
+                        child: SvBadge(
+                            key: ValueKey('amk-licence-${b['id']}'), label: t.svfLicenceBadge, licence: true),
+                      ),
                   ]),
                 ),
                 const SizedBox(width: Gap.sm),

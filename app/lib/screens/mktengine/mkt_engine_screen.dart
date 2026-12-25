@@ -13,6 +13,7 @@ import '../../widgets/local_counter.dart';
 import '../../widgets/local_digits.dart';
 import 'mkt_questionnaire.dart';
 import 'mkt_source.dart';
+import 'offer_codes_screen.dart';
 import '../../plans_v2/buy_inside.dart';
 import '../../bizai/bizai_source.dart' show bizaiRemindPost, bizaiTrackedText; // bizai
 
@@ -414,6 +415,14 @@ class _MktEngineScreenState extends State<MktEngineScreen> {
                 onPressed: _openQuestions,
                 icon: Icons.edit_note_rounded,
                 label: t.mktEditAnswers,
+              ),
+              // mock08-20: offer codes + which post brought the orders
+              DsButton.secondary(
+                key: const Key('mkt-offer-codes'),
+                onPressed: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const OfferCodesScreen())),
+                icon: Icons.local_offer_outlined,
+                label: t.ofcTitle,
               ),
             ]),
           ),

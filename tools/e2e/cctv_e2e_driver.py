@@ -789,11 +789,22 @@ def run():
         fam_env = family.get(API + "/shop/events/%d/clip" % cev.id, timeout=10)
         check("cashguard: viewer without a key is told honestly (409)",
               fam_env.status_code == 409, fam_env.text[:200])
+        # cctv-a (owner decision 016): a watch never deletes the evidence;
+        # only the owner's own delete (or the keep time) does
+        path = clip.blob.path
         v = owner.post(API + "/shop/events/%d/clip/viewed" % cev.id, json={}, timeout=10)
+        still = owner.get(API + "/shop/events/%d/clip" % cev.id, timeout=10)
+        check("cashguard: watched -> KEPT on the server until its keep time (200, file there)",
+              v.json().get("deleted") is False and v.json().get("kept_until") and
+              still.status_code == 200 and os.path.exists(path), v.text[:200])
+        fdel = family.delete(API + "/shop/events/%d/clip" % cev.id, timeout=10)
+        check("cashguard: a family viewer cannot delete it (403)", fdel.status_code == 403,
+              fdel.text[:200])
+        d = owner.delete(API + "/shop/events/%d/clip" % cev.id, timeout=10)
         gone = owner.get(API + "/shop/events/%d/clip" % cev.id, timeout=10)
-        check("cashguard: watched -> deleted on the server (410, file gone)",
-              v.json().get("deleted") is True and gone.status_code == 410 and
-              not os.path.exists(clip.blob.path), gone.text[:200])
+        check("cashguard: owner delete -> deleted on the server (410, file gone)",
+              d.json().get("deleted") is True and gone.status_code == 410 and
+              not os.path.exists(path), gone.text[:200])
 
         # ---------------------------------------------- video is refused
         import requests

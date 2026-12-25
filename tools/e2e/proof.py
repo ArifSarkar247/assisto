@@ -113,6 +113,10 @@ BOARD = {
     "mm1_need_bn_digits_seller_blind": [24], "mm2_group_target_bulk_accept_cod": [24],
     "mm3_cod_status_rate_cancel_report": [24], "mm4_seller_bid_bn_digits_delivered": [24],
     "mm5_offline_bn200": [24],
+    # mock08-20: offer codes + post attribution (row 23), seller verification
+    # + Market safety line (row 24)
+    "mk6_offer_code_post_attribution_bn": [23],
+    "mm6_seller_verify_camera_private_safety_bn": [24],
     # gcall3: My Circle 3-person group call on two emulators (e2e.yml
     # group=start+gcall3 -> calls2emu.yml) + the 3-way video case
     "gc3_three_way": [3, 2], "18wg_core": [3, 2], "gc3_netdrop": [3, 2],
@@ -120,6 +124,7 @@ BOARD = {
     # restore (row 50) (e2e.yml group=start+chanlink)
     "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],
     "cx4_backup_restore": [50],
+    "cx5_community_join": [48],   # h1-nightly: community join by invite link + admin approval
     # linkchan: the same rows on TWO emulators, the real app on both
     # (linkchan2emu.yml; e2e.yml group=start+lk2emu)
     "lk2_link": [50], "lk2_unlink": [50], "lk2_channels": [48],
@@ -135,8 +140,11 @@ BOARD = {
     # e2e-60: digital inheritance / nominee access (e2e.yml group=start+row60)
     "nr1_save_request_grace_cancel": [60], "nr2_release_after_grace_revoke": [60],
     "nr3_nominee_sees_nothing_offline_bn200": [60],
+    "nr4_legacy_rule_honest_sms_bn": [60],   # merge-03-06: mockup 06 rule page
     # e2e-19-54: Hey Assisto wake word + ads/consent (e2e.yml group=start+wakeads)
     "wk1_off_default_disclosure_mic_denied": [19], "wk2_on_fgs_saver_pause_off_detect": [19],
+    # mock-02: self-test from real detections + wake history (rows 19/20)
+    "wk3_selftest_history_false_wake": [19, 20],
     "ad1_eea_form_first_no_means_npa": [54], "ad2_change_consent_from_settings": [54],
     "ad3_bd_no_form_testers_failure_safe": [54], "ad4_never_on_forbidden_screens": [54],
     "ad5_paid_plan_zero_ads": [54],
@@ -146,6 +154,8 @@ BOARD = {
     "tp1_data_771_772": [41], "tp2_live_three_riders": [41], "tp3_freshness_ladder": [41],
     "tp4_paste_16318": [41], "tp5_station_checkin": [41], "tp6_offline_pack": [41],
     "tp7_user_path_alarm": [41],
+    # mock-01-21: as-of line + station time, rider points, shared trip plan
+    "tp8_asof_station_time": [41], "tp9_rider_points": [41], "tp10_travel_shared": [41],
     # rows-18-59: money from notifications + after-call note (e2e.yml group=start+callmoney)
     # and the child's emergency audio on the child's phone (group=start+kidaudio)
     "cm1_money_notif_review_save": [18], "cm2_callnote_sim_call": [18],

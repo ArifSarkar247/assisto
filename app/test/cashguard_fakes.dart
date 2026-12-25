@@ -13,7 +13,7 @@ import 'cctv1_fakes.dart';
 final Uint8List kTinyPng = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
 
-class FakeCashGuard implements CashGuardSource {
+class FakeCashGuard implements CashGuardSource, CashClipDeleteSource {
   /// 'free' | 'business' | 'away' | 'fail'
   final String mode;
   FakeCashGuard([this.mode = 'free']);
@@ -60,13 +60,22 @@ class FakeCashGuard implements CashGuardSource {
     if (clipStatus == 'viewed') throw ApiException('The owner watched this clip, so it was deleted. The photo stays.', 410);
     if (clipStatus == 'pending') return {'status': 'pending', 'event_id': eventId};
     return {'status': 'ready', 'event_id': eventId, 'url': 'https://example.invalid/c.bin',
-            'meta': clipMeta, 'delete_on_view': true};
+            'meta': clipMeta, 'delete_on_view': false, 'can_delete': true,
+            'expires_at': '2026-11-18T14:30:00+06:00'};
   }
 
   @override
   Future<Map<String, dynamic>> clipViewed(int eventId) async {
     calls.add('viewed:$eventId');
-    return {'ok': true, 'deleted': true, 'status': 'viewed'};
+    // cctv-a (owner decision 016): a watch is only noted, never a delete
+    return {'ok': true, 'deleted': false, 'status': 'ready',
+            'kept_until': '2026-11-18T14:30:00+06:00'};
+  }
+
+  @override
+  Future<Map<String, dynamic>> deleteClip(int eventId) async {
+    calls.add('delete:$eventId');
+    return {'ok': true, 'deleted': true, 'status': 'deleted'};
   }
 
   @override

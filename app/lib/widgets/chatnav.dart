@@ -83,6 +83,7 @@ import '../screens/agent_core/agent_core_screen.dart'; // agent-core
 import '../screens/agent_studio_screen.dart';
 import '../screens/jobs_screen.dart';
 import '../screens/cv_builder_screen.dart';
+import '../screens/career/job_alerts_screen.dart'; // mock07
 import '../screens/inbox_screen.dart';
 import '../screens/guide_screen.dart';
 import '../screens/nearby_screen.dart';
@@ -327,6 +328,7 @@ class ChatNav {
     'agent_approvals': (_) => const AgentApprovalsScreen(),
     'jobs': (_) => const JobsScreen(),
     'cv': (_) => const CvBuilderScreen(),
+    'job_alerts': (_) => const JobAlertsScreen(), // mock07: a job_alert push opens it
     'resume': (_) => const CvBuilderScreen(),
     'inbox': (_) => const InboxScreen(),
     'guide': (_) => const GuideScreen(),

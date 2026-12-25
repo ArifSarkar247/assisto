@@ -74,13 +74,16 @@ def _owner_name(user):
         return getattr(user, "name", "") or ""
 
 
-def approved_members(phone):
+def approved_members(phone, eng=None):
     """The owner's ACCEPTED, unblocked CircleMember rows approved for alerts:
-    the Section-8 family approver + the members ticked in alert_member_ids."""
+    the Section-8 family approver + the members ticked in alert_member_ids.
+    rows-3-11 (speed): pass the phone's engine when you have it (one read
+    less); the peer account comes with each row (was one read per member)."""
     ids = set()
     if phone.family_approver_id:
         ids.add(phone.family_approver_id)
-    eng = AntiTheftEngine.objects.filter(phone=phone).first()
+    if eng is None:
+        eng = AntiTheftEngine.objects.filter(phone=phone).first()
     if eng is not None:
         for x in (eng.alert_member_ids or []):
             try:
@@ -90,14 +93,16 @@ def approved_members(phone):
     if not ids:
         return []
     return list(CircleMember.objects.filter(
-        id__in=ids, user=phone.owner, state="accepted", blocked=False))
+        id__in=ids, user_id=phone.owner_id, state="accepted", blocked=False)
+        .select_related("peer_user"))
 
 
-def approved_family_users(phone):
-    """Users (with an Assisto account) who may receive/see this phone's alerts."""
+def approved_family_users(phone, eng=None, members=None):
+    """Users (with an Assisto account) who may receive/see this phone's alerts.
+    `members`: approved_members(phone) already read by the caller."""
     from . import push
     out, seen = [], {phone.owner_id}
-    for m in approved_members(phone):
+    for m in (members if members is not None else approved_members(phone, eng)):
         peer = push.member_peer_user(m)
         if peer is not None and peer.pk not in seen:
             seen.add(peer.pk)
@@ -542,7 +547,8 @@ def _event_json(ev, viewer_is_owner=True):
         "at": ev.at.isoformat(),
         "received_at": ev.received_at.isoformat() if ev.received_at else None,
         "late": ev.late,
-        "data": ev.data or {},
+        # rows-3-11 (privacy): IMEIs / SIM ids / numbers stay with the owner
+        "data": (ev.data or {}) if viewer_is_owner else at.helper_safe_data(ev.data),
         "lat": ev.lat, "lng": ev.lng, "accuracy_m": ev.accuracy_m,
         "battery": ev.battery,
         "has_photo": bool(ev.photo),
@@ -613,13 +619,46 @@ def prune_expired(now=None, limit=PRUNE_BATCH):
         ids = list(AntiTheftEvent.objects.filter(at__lt=cutoff)
                    .values_list("id", flat=True)[:limit])
         if not ids:
-            return 0
+            return prune_legacy(now, limit)
         for ev in AntiTheftEvent.objects.filter(id__in=ids).exclude(photo=""):
             try:
                 ev.photo.delete(save=False)
             except Exception:
                 pass
         n, _ = AntiTheftEvent.objects.filter(id__in=ids).delete()
+        return n + prune_legacy(now, limit)
+    except Exception:
+        return 0
+
+
+def prune_legacy(now=None, limit=PRUNE_BATCH):
+    """rows-3-11 (privacy): the same retention for the older lost-phone path
+    (security/events + security/heartbeat): its evidence photos (stored as
+    plain files) and events after EVENT_RETENTION_DAYS, and the location
+    trail after HEARTBEAT_RETENTION_HOURS even for a phone that never checks
+    in again (PhoneHeartbeat.prune only ran on that phone's next heartbeat).
+    Bounded; returns rows deleted. Never raises."""
+    try:
+        from .models import (CapturedEvent, HEARTBEAT_RETENTION_HOURS,
+                             PhoneHeartbeat)
+        now = now or timezone.now()
+        cutoff = now - timedelta(days=at.EVENT_RETENTION_DAYS)
+        ids = list(CapturedEvent.objects.filter(created_at__lt=cutoff)
+                   .values_list("id", flat=True)[:limit])
+        n = 0
+        if ids:
+            for ev in CapturedEvent.objects.filter(id__in=ids).exclude(photo=""):
+                try:
+                    ev.photo.delete(save=False)
+                except Exception:
+                    pass
+            n, _ = CapturedEvent.objects.filter(id__in=ids).delete()
+        hb = list(PhoneHeartbeat.objects.filter(
+            at__lt=now - timedelta(hours=HEARTBEAT_RETENTION_HOURS))
+            .values_list("id", flat=True)[:limit * 4])
+        if hb:
+            m, _ = PhoneHeartbeat.objects.filter(id__in=hb).delete()
+            n += m
         return n
     except Exception:
         return 0
@@ -641,6 +680,13 @@ class EngineStateView(APIView):
         members = CircleMember.objects.filter(user=request.user, state="accepted",
                                               blocked=False)
         recent = [_event_json(e) for e in phone.engine_events.all()[:5]]
+        # rows-3-11 (speed): who gets the alerts / the nominee count were
+        # each worked out twice (and the engine re-read) — once each now;
+        # the answer is byte-for-byte the same.
+        alert_members = approved_members(phone, eng)
+        tc = [u for u in approved_family_users(phone, eng, members=alert_members)
+              if u.pk != phone.owner_id]
+        nominees = nominee_count(request.user)
         return Response({
             # grab-guard: the app remembers its own protected phone id
             "phone_id": phone.id,
@@ -656,7 +702,7 @@ class EngineStateView(APIView):
             "failed_unlock_threshold": eng.failed_unlock_threshold,
             "approver": _member_brief(approver) if approver else None,
             "alert_member_ids": list(eng.alert_member_ids or []),
-            "alert_members": [_member_brief(m) for m in approved_members(phone)],
+            "alert_members": [_member_brief(m) for m in alert_members],
             "candidates": [_member_brief(m) for m in members],
             "capabilities": eng.capabilities or {},
             "last_ingest_at": eng.last_ingest_at.isoformat() if eng.last_ingest_at else None,
@@ -672,16 +718,16 @@ class EngineStateView(APIView):
             "recent": recent,
             # antitheft2: who gets the alerts — none set -> the app asks the
             # owner to add a trusted contact (alerts are recorded meanwhile).
-            "trusted_contacts": len(trusted_contacts(phone)),
-            "needs_trusted_contact": not trusted_contacts(phone),
+            "trusted_contacts": len(tc),
+            "needs_trusted_contact": not tc,
             "location": self._location(phone, eng),
             "night_guard": bool(eng.night_guard),
             "snatch_sensitivity": _sensitivity(eng),  # flag-antitheft
             "grab_confirm_window_s": at.CONFIRM_WINDOW_S,
             # theftalerts: nominee switch + an honest count of who can get it
             "alert_nominee": bool(eng.alert_nominee),
-            "nominees_saved": nominee_count(request.user)[0],
-            "nominees_reachable": nominee_count(request.user)[1],
+            "nominees_saved": nominees[0],
+            "nominees_reachable": nominees[1],
             "home_wifi_count": len([h for h in (eng.home_wifi or [])
                                     if at.wifi_hash_ok(h)]),
             "wifi_seen": bool(eng.last_wifi_hash and eng.last_wifi_at and
@@ -1605,8 +1651,20 @@ class EngineWatchingView(APIView):
             seen.add(phone.id)
             out.append(self._brief(phone, me))
         # phones where I am ticked into alert_member_ids
-        for eng in AntiTheftEngine.objects.filter(enabled=True).select_related(
-                "phone", "phone__owner"):
+        # rows-3-11 (speed): only engines that CAN name me — an owner with an
+        # accepted, unblocked circle edge to me (by account, or by my number
+        # for an edge made before I joined), or one that alerts nominees.
+        # This used to load EVERY enabled engine in the country and run the
+        # full check (2+ queries) on each; can_view still decides below.
+        digits = "".join(ch for ch in (me.phone or "") if ch.isdigit())[-10:]
+        edge = Q(peer_user=me)
+        if len(digits) >= 8:
+            edge |= Q(peer_user__isnull=True, phone__endswith=digits)
+        owners = CircleMember.objects.filter(
+            edge, state="accepted", blocked=False).values("user_id")
+        for eng in AntiTheftEngine.objects.filter(enabled=True).filter(
+                Q(phone__owner_id__in=owners) | Q(alert_nominee=True)
+        ).select_related("phone", "phone__owner"):
             phone = eng.phone
             if phone.id in seen or phone.owner_id == me.id:
                 continue

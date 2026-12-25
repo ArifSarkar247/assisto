@@ -23,6 +23,8 @@ POST /api/v1/ci-e2e/train-sim
   {op: learn, no, date, weeks?, delay_min?} / {op: forget, no}
   {op: text16318, no, date, delay_min?} -> a made-up 16318-style reply that
         fits "now" (the last halt passed)
+  {op: points, n?}   mock-01: made-up confirmed points for the caller
+  {op: circle, phone} mock-01: caller <-> that rider in each other's My Circle
 All riders, texts and delays are MADE UP sample data.
 """
 import random
@@ -314,5 +316,41 @@ def op_text16318(d):
                                       "ch": round(s["ch"])}, "at": at.isoformat()}
 
 
+def op_points(d):
+    """mock-01: made-up CONFIRMED live-share points for the caller (so the
+    e2e can prove redeem -> AI credits end to end on a fresh CI database)."""
+    from core.models import TrainPointLedger, User
+    u = User.objects.get(pk=int(d["_user_id"]))
+    n = max(1, min(500, int(d.get("n") or 100)))
+    TrainPointLedger.objects.create(user=u, points=n, reason="live_share",
+                                    detail={"no": "771", "name_en": "Rangpur Express",
+                                            "name_bn": "রংপুর এক্সপ্রেস", "min": 190},
+                                    ref="ci:%s" % d.get("ref", n))
+    return {"points": sum(TrainPointLedger.objects.filter(user=u).values_list("points", flat=True)),
+            "ai_credits": User.objects.get(pk=u.pk).ai_credits}
+
+
+def op_circle(d):
+    """mock-01: the caller and the made-up rider with `phone` are in each
+    other's My Circle (accepted) — the shared trip plan adds only those."""
+    from core.models import CircleMember, User
+    from core.phone import find_user
+    me = User.objects.get(pk=int(d["_user_id"]))
+    peer = find_user(str(d["phone"]))
+    if peer is None:
+        raise ValueError("no such rider")
+    e, _ = CircleMember.objects.update_or_create(
+        user=me, peer_user=peer,
+        defaults={"name": peer.name or "Rider", "phone": peer.phone or "", "state": "accepted",
+                  "relation": "friend"})
+    CircleMember.objects.update_or_create(
+        user=peer, peer_user=me,
+        defaults={"name": me.name or "Tester", "phone": me.phone or "", "state": "accepted",
+                  "relation": "friend"})
+    return {"circle_member_id": e.id, "peer_user_id": peer.pk, "peer_name": peer.name,
+            "ai_credits": me.ai_credits}
+
+
 OPS = {"clock": op_clock, "riders": op_riders, "advance": op_advance, "state": op_state,
-       "learn": op_learn, "forget": op_forget, "text16318": op_text16318}
+       "learn": op_learn, "forget": op_forget, "text16318": op_text16318,
+       "points": op_points, "circle": op_circle}   # mock-01
