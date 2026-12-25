@@ -258,6 +258,12 @@ REGISTRY = (
     # sealed uploads (server holds only ciphertext) and time-limited
     # encrypted share links (/d/<token>#key). Hidden until a two-phone test.
     ('vault_e2e', 'daily_life', 'Documents end-to-end lock + expiring share links', 'ডকুমেন্টস এন্ড-টু-এন্ড তালা + মেয়াদি শেয়ার লিংক', False, ()),
+    # vault-phone-first (owner 017, 25 Dec): Documents live ENCRYPTED ON THE
+    # PHONE; backup optional and end-to-end; renewal reminders computed on the
+    # phone (offline); "move my documents to this phone" for old server
+    # copies (deleted only after the user's own confirm). Internal + closed
+    # first (MIN_BUILD in views_features.py).
+    ('vault_phone_first', 'daily_life', 'Documents on this phone (encrypted) + optional E2E backup', 'ডকুমেন্টস এই ফোনে (এনক্রিপ্টেড) + ঐচ্ছিক এন্ড-টু-এন্ড ব্যাকআপ', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

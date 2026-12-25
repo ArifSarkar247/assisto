@@ -1052,11 +1052,11 @@
       "en": "jetzt bin ich krank = now I am ill."
      },
      "options": [
+      "Er arbeitet am Donnerstag.",
       "Er ist krank.",
-      "Er hat keinen Reisepass.",
-      "Er arbeitet am Donnerstag."
+      "Er hat keinen Reisepass."
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u12-r-x3",
@@ -1190,11 +1190,11 @@
      },
      "tts": "Guten Tag. Ich möchte mich anmelden. Ich bin letzte Woche nach Leipzig gezogen.",
      "options": [
-      "Er möchte sich anmelden.",
       "Er möchte einen Reisepass kaufen.",
-      "Er sucht eine Arbeit."
+      "Er sucht eine Arbeit.",
+      "Er möchte sich anmelden."
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u12-h-x2",
@@ -1210,11 +1210,11 @@
      },
      "tts": "Sind Sie verheiratet oder ledig? Ich bin ledig.",
      "options": [
-      "verheiratet",
       "ledig",
-      "geschieden"
+      "geschieden",
+      "verheiratet"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u12-h-x3",
@@ -1230,11 +1230,11 @@
      },
      "tts": "Gut. Ihren Reisepass, bitte. Und bitte unterschreiben Sie hier unten.",
      "options": [
-      "das Geburtsdatum",
       "die Telefonnummer",
-      "den Reisepass"
+      "den Reisepass",
+      "das Geburtsdatum"
      ],
-     "answer": 2
+     "answer": 1
     }
    ]
   },
@@ -1447,11 +1447,11 @@
      "en": "Unterschrift = signature."
     },
     "options": [
-     "জন্মতারিখ / date of birth",
      "সই / signature",
-     "জাতীয়তা / nationality"
+     "জাতীয়তা / nationality",
+     "জন্মতারিখ / date of birth"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u12-q02",
@@ -1466,11 +1466,11 @@
      "en": "Familienstand = marital status: ledig or verheiratet."
     },
     "options": [
+     "Bengalisch",
      "Dhaka",
-     "ledig",
-     "Bengalisch"
+     "ledig"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u12-q03",
@@ -1485,11 +1485,11 @@
      "en": "The Anmeldung is done at the Bürgeramt."
     },
     "options": [
-     "zum Bürgeramt",
      "zum Bahnhof",
-     "zum Supermarkt"
+     "zum Supermarkt",
+     "zum Bürgeramt"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u12-q04",
@@ -1519,11 +1519,11 @@
      "en": "schicken is not movement → haben."
     },
     "options": [
-     "Ich bin die E-Mail geschickt.",
      "Ich habe die E-Mail geschickt.",
-     "Ich habe die E-Mail schicken."
+     "Ich habe die E-Mail schicken.",
+     "Ich bin die E-Mail geschickt."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u12-q06",
@@ -1555,11 +1555,11 @@
      "en": "Unknown name: Sehr geehrte Damen und Herren,"
     },
     "options": [
-     "Hallo Leute,",
      "Liebe Ausländerbehörde,",
-     "Sehr geehrte Damen und Herren,"
+     "Sehr geehrte Damen und Herren,",
+     "Hallo Leute,"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u12-q08",
@@ -1574,11 +1574,11 @@
      "en": "To a friend: Viele Grüße; to an office: Mit freundlichen Grüßen."
     },
     "options": [
-     "Viele Grüße",
      "Sehr geehrte Damen und Herren",
-     "Mit freundlichen Grüßen, Ihre Behörde"
+     "Mit freundlichen Grüßen, Ihre Behörde",
+     "Viele Grüße"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u12-q09",
@@ -1594,11 +1594,11 @@
     },
     "tts": "Ich habe am Mittwoch einen Termin, aber leider muss ich ihn absagen.",
     "options": [
-     "am Montag",
      "am Mittwoch",
-     "am Freitag"
+     "am Freitag",
+     "am Montag"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u12-q10",
@@ -1614,11 +1614,11 @@
     },
     "tts": "Bitte füllen Sie zuerst das Formular aus.",
     "options": [
+     "einen Brief schicken",
      "ein Formular ausfüllen",
-     "morgen wiederkommen",
-     "einen Brief schicken"
+     "morgen wiederkommen"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u12-q11",
@@ -1647,11 +1647,11 @@
      "en": "Staatsangehörigkeit: bangladeschisch = Bangladeshi."
     },
     "options": [
+     "indisch / Indian",
      "deutsch / German",
-     "bangladeschisch / Bangladeshi",
-     "indisch / Indian"
+     "bangladeschisch / Bangladeshi"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u12-q13",

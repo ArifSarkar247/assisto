@@ -349,7 +349,48 @@ def fake_roleplay(prompt):
     return text, cut
 
 
+_CONTRACT = "You review a contract / agreement for a person in Bangladesh"
+
+
+def fake_contract(prompt):
+    """nai-3: the contract analyzer's AI read. Follows the prompt's language;
+    a contract containing CUT-CI is cut at the output limit on the FIRST read
+    (the Continue read is complete). Records only language / cut / continue —
+    never a word of the contract or the answer (privacy rule)."""
+    bn = "Write in Bangla" in prompt
+    cont = "<shown>" in prompt
+    cut = "CUT-CI" in prompt and not cont
+    if bn:
+        if cont:
+            text = ("২. দৈনিক জরিমানা — এতে যা বলা আছে: দেরিতে প্রতিদিন ৫০০ টাকা। কেন ঝুঁকি: মাসে "
+                    "১৫,০০০ টাকা পর্যন্ত হতে পারে। কী বলবেন: সর্বোচ্চ সীমা লিখিয়ে নিন।\n\n"
+                    "পরের ধাপ: সংশোধিত কপি চেয়ে নিন; বড় অঙ্ক হলে আইনজীবীর সাথে কথা বলুন। (CI)")
+        else:
+            text = ("সংক্ষেপে: এটি একটি বাসা ভাড়ার চুক্তি, ঝুঁকি মাঝারি। (CI)\n\n## ঝুঁকির ধারা\n"
+                    "১. স্বয়ংক্রিয় নবায়ন — এতে যা বলা আছে: চুক্তি নিজে থেকে নবায়ন হয়। কেন ঝুঁকি: "
+                    "ছাড়তে চাইলে আটকে যেতে পারেন। কী বলবেন: দুই মাসের নোটিশ লিখিয়ে নিন।")
+            text += (" দ্বিতীয় ঝুঁকি হলো দৈনিক জরি" if cut else
+                     "\n\nপরের ধাপ: বাড়িওয়ালার সাথে কথা বলে ধারাটি বদলে নিন। (CI)")
+    else:
+        if cont:
+            text = ("2. Daily late fee — What it says: Tk 500 a day. Why it is risky: up to Tk "
+                    "15,000 a month. What to ask or change: a written cap.\n\n"
+                    "Next step: ask for a corrected copy; talk to a lawyer for big amounts. (CI)")
+        else:
+            text = ("Summary: a flat rental agreement with medium risk. (CI)\n\n## Risky clauses\n"
+                    "1. Auto-renewal — What it says: it renews by itself. Why it is risky: you "
+                    "may be locked in. What to ask or change: a two-month notice period.")
+            text += (" The second risk is the daily la" if cut else
+                     "\n\nNext step: ask the landlord to change this clause. (CI)")
+    record("ai_contract", bn=bn, cut=cut, cont=cont)
+    return text, cut
+
+
 def fake_call_anthropic(key, model, system, prompt, max_tokens, history=None):
+    if _CONTRACT in (prompt or ""):
+        text, cut = fake_contract(prompt or "")
+        itok = (len(system or "") + len(prompt or "")) // 4 + 1
+        return text, itok, len(text) // 4 + 1, {"model": model, "truncated": cut}
     if any(m in (system or "") + (prompt or "") for m in _ROLEPLAY):
         text, cut = fake_roleplay(prompt or "")
         itok = (len(system or "") + len(prompt or "")) // 4 + 1

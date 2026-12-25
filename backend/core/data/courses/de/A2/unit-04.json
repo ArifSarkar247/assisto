@@ -927,11 +927,11 @@
       "en": "das Kleid is neuter; after ein the adjective takes -es: ein kurzes Kleid."
      },
      "options": [
-      "ein kurzes",
       "ein kurze",
-      "eine kurze"
+      "eine kurze",
+      "ein kurzes"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u04-g-x4",
@@ -1206,11 +1206,11 @@
      },
      "tts": "Nein, er ist mir zu klein. Ich brauche Größe L, nicht M.",
      "options": [
-      "Er ist kaputt.",
       "Er ist zu klein.",
-      "Er ist zu teuer."
+      "Er ist zu teuer.",
+      "Er ist kaputt."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u04-h-x2",
@@ -1226,11 +1226,11 @@
      },
      "tts": "Ja, bitte. Ich habe diesen Pullover am Freitag gekauft. Ich möchte ihn umtauschen.",
      "options": [
+      "am Samstag",
       "am Montag",
-      "am Freitag",
-      "am Samstag"
+      "am Freitag"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u04-h-x3",
@@ -1246,11 +1246,11 @@
      },
      "tts": "Hm, Grün gefällt mir nicht so. Kann ich mein Geld zurückbekommen? Natürlich. Sie bekommen die 35 Euro zurück.",
      "options": [
+      "sein Geld zurück",
       "einen grünen Pullover",
-      "einen grauen Pullover in L",
-      "sein Geld zurück"
+      "einen grauen Pullover in L"
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1480,11 +1480,11 @@
      "en": "eng = tight."
     },
     "options": [
+     "billig",
      "bequem",
-     "eng",
-     "billig"
+     "eng"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u04-q03",
@@ -1552,11 +1552,11 @@
      "en": "das Kleid is neuter → welches."
     },
     "options": [
+     "Welchen",
      "Welcher",
-     "Welches",
-     "Welchen"
+     "Welches"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u04-q07",
@@ -1626,11 +1626,11 @@
     },
     "tts": "Vielen Dank für Ihre Bestellung. Wir liefern das Paket am Donnerstag.",
     "options": [
+     "am Samstag",
      "am Dienstag",
-     "am Donnerstag",
-     "am Samstag"
+     "am Donnerstag"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u04-q11",

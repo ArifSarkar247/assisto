@@ -757,12 +757,12 @@
       "en": "⁨ا⁩ (Alif) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
       "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
       "গলার মাঝখান / the middle of the throat",
-      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)"
+      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
      ],
-     "answer": 0,
+     "answer": 3,
      "explain": {
       "bn": "আলিফ-এর মাখরাজ: মুখ ও গলার ফাঁকা জায়গা (জাওফ)।",
       "en": "The makhraj of Alif: the empty space of mouth and throat (jawf)."
@@ -777,12 +777,12 @@
       "en": "⁨ب⁩ (Ba) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
       "জিহ্বার আগা / the tip of the tongue",
       "দুই ঠোঁট / the lips",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
-      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": {
       "bn": "বা-এর মাখরাজ: দুই ঠোঁট।",
       "en": "The makhraj of Ba: the lips."
@@ -797,12 +797,12 @@
       "en": "⁨ت⁩ (Ta) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-      "দুই ঠোঁট / the lips",
       "জিহ্বার আগা / the tip of the tongue",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "দুই ঠোঁট / the lips"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": {
       "bn": "তা-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Ta: the tip of the tongue."
@@ -817,12 +817,12 @@
       "en": "⁨ث⁩ (Tha) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
-      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
       "দুই ঠোঁট / the lips",
-      "জিহ্বার আগা / the tip of the tongue"
+      "জিহ্বার আগা / the tip of the tongue",
+      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": {
       "bn": "ছা-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Tha: the tip of the tongue."
@@ -955,12 +955,12 @@
      "en": "What is this letter called? ⁨ا⁩"
     },
     "options": [
-     "আলিফ / Alif",
      "বা / Ba",
      "তা / Ta",
-     "ছা / Tha"
+     "ছা / Tha",
+     "আলিফ / Alif"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "⁨ا⁩ = আলিফ।",
      "en": "⁨ا⁩ = Alif."
@@ -975,12 +975,12 @@
      "en": "What is this letter called? ⁨ب⁩"
     },
     "options": [
+     "আইন / Ain",
      "তোয়া / Ta (heavy)",
      "বা / Ba",
-     "যোয়া / Dha (heavy)",
-     "আইন / Ain"
+     "যোয়া / Dha (heavy)"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "⁨ب⁩ = বা।",
      "en": "⁨ب⁩ = Ba."
@@ -995,12 +995,12 @@
      "en": "What is this letter called? ⁨ت⁩"
     },
     "options": [
-     "আলিফ / Alif",
-     "বা / Ba",
      "তা / Ta",
-     "ছা / Tha"
+     "ছা / Tha",
+     "আলিফ / Alif",
+     "বা / Ba"
     ],
-    "answer": 2,
+    "answer": 0,
     "explain": {
      "bn": "⁨ت⁩ = তা।",
      "en": "⁨ت⁩ = Ta."
@@ -1015,12 +1015,12 @@
      "en": "What is this letter called? ⁨ث⁩"
     },
     "options": [
-     "তোয়া / Ta (heavy)",
-     "যোয়া / Dha (heavy)",
      "আইন / Ain",
-     "ছা / Tha"
+     "ছা / Tha",
+     "তোয়া / Ta (heavy)",
+     "যোয়া / Dha (heavy)"
     ],
-    "answer": 3,
+    "answer": 1,
     "explain": {
      "bn": "⁨ث⁩ = ছা।",
      "en": "⁨ث⁩ = Tha."
@@ -1035,12 +1035,12 @@
      "en": "What is this letter called? ⁨ج⁩"
     },
     "options": [
-     "জীম / Jim",
      "আলিফ / Alif",
      "বা / Ba",
-     "তা / Ta"
+     "তা / Ta",
+     "জীম / Jim"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "⁨ج⁩ = জীম।",
      "en": "⁨ج⁩ = Jim."
@@ -1055,12 +1055,12 @@
      "en": "⁨ج⁩ (Jim) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার আগা / the tip of the tongue",
-     "দুই ঠোঁট / the lips",
      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips"
     ],
-    "answer": 2,
+    "answer": 0,
     "explain": {
      "bn": "জীম-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
      "en": "The makhraj of Jim: the middle of the tongue and the hard palate."
@@ -1075,12 +1075,12 @@
      "en": "⁨ح⁩ (Ha (deep)) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-     "জিহ্বার আগা / the tip of the tongue",
      "দুই ঠোঁট / the lips",
-     "গলার মাঝখান / the middle of the throat"
+     "গলার মাঝখান / the middle of the throat",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue"
     ],
-    "answer": 3,
+    "answer": 1,
     "explain": {
      "bn": "হা (হা-এ-হুত্তি)-এর মাখরাজ: গলার মাঝখান।",
      "en": "The makhraj of Ha (deep): the middle of the throat."
@@ -1095,12 +1095,12 @@
      "en": "⁨خ⁩ (Kha) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
-     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-     "জিহ্বার আগা / the tip of the tongue"
+     "জিহ্বার আগা / the tip of the tongue",
+     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "খা-এর মাখরাজ: গলার উপরের অংশ (মুখের কাছে)।",
      "en": "The makhraj of Kha: the top of the throat (near the mouth)."
@@ -1115,12 +1115,12 @@
      "en": "Which is Alif — at the end of a word?"
     },
     "options": [
+     "ـث",
      "ـب",
      "ـا",
-     "ـت",
-     "ـث"
+     "ـت"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "আলিফ শব্দের শেষে: ⁨ـا⁩",
      "en": "Alif at the end of a word: ⁨ـا⁩"
@@ -1135,12 +1135,12 @@
      "en": "Which is Ba — at the start of a word?"
     },
     "options": [
+     "جـ",
      "تـ",
      "ثـ",
-     "بـ",
-     "جـ"
+     "بـ"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "বা শব্দের শুরুতে: ⁨بـ⁩",
      "en": "Ba at the start of a word: ⁨بـ⁩"

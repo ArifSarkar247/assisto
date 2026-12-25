@@ -862,11 +862,11 @@
       "en": "Use nicht with an adjective (groß)."
      },
      "options": [
+      "keine",
       "nicht",
-      "kein",
-      "keine"
+      "kein"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u07-g-x3",
@@ -881,11 +881,11 @@
       "en": "der Balkon, accusative → keinen."
      },
      "options": [
+      "kein",
       "nicht",
-      "keinen",
-      "kein"
+      "keinen"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u07-g-x4",
@@ -1160,11 +1160,11 @@
      },
      "tts": "Es ist 14 Quadratmeter groß und sehr hell.",
      "options": [
+      "16 Quadratmeter",
       "12 Quadratmeter",
-      "14 Quadratmeter",
-      "16 Quadratmeter"
+      "14 Quadratmeter"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u07-h-x2",
@@ -1180,11 +1180,11 @@
      },
      "tts": "Ja, ein Bett und einen Schrank, aber keinen Tisch.",
      "options": [
+      "Tisch",
       "Bett",
-      "Schrank",
-      "Tisch"
+      "Schrank"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
      "id": "de-a1-u07-h-x3",
@@ -1200,11 +1200,11 @@
      },
      "tts": "320 Euro warm. Du kannst am Samstag um elf Uhr kommen.",
      "options": [
-      "320 Euro",
       "380 Euro",
-      "230 Euro"
+      "230 Euro",
+      "320 Euro"
      ],
-     "answer": 0
+     "answer": 2
     }
    ]
   },
@@ -1410,11 +1410,11 @@
      "en": "die Küche = kitchen."
     },
     "options": [
+     "শোবার ঘর / bedroom",
      "রান্নাঘর / kitchen",
-     "বাথরুম / bathroom",
-     "শোবার ঘর / bedroom"
+     "বাথরুম / bathroom"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u07-q02",
@@ -1482,11 +1482,11 @@
      "en": "Use nicht with a verb or a place."
     },
     "options": [
-     "nicht",
      "kein",
-     "keine"
+     "keine",
+     "nicht"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u07-q06",
@@ -1535,11 +1535,11 @@
      "en": "die Küche → in der Küche."
     },
     "options": [
+     "in das",
      "im",
-     "in der",
-     "in das"
+     "in der"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u07-q09",
@@ -1575,11 +1575,11 @@
     },
     "tts": "Im Zimmer gibt es ein Bett und einen Tisch, aber keinen Schrank.",
     "options": [
+     "Schrank",
      "Bett",
-     "Tisch",
-     "Schrank"
+     "Tisch"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a1-u07-q11",

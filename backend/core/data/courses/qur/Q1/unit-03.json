@@ -791,12 +791,12 @@
       "en": "⁨ض⁩ (Dad) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
       "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
-      "গলার মাঝখান / the middle of the throat"
+      "গলার মাঝখান / the middle of the throat",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": {
       "bn": "দোয়াদ-এর মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত।",
       "en": "The makhraj of Dad: the side of the tongue and the upper molars."
@@ -831,12 +831,12 @@
       "en": "⁨ظ⁩ (Dha (heavy)) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
       "দুই ঠোঁট / the lips",
-      "জিহ্বার আগা / the tip of the tongue",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+      "জিহ্বার আগা / the tip of the tongue"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "যোয়া-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Dha (heavy): the tip of the tongue."
@@ -851,12 +851,12 @@
       "en": "⁨ع⁩ (Ain) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "গলার মাঝখান / the middle of the throat",
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
       "জিহ্বার আগা / the tip of the tongue",
-      "দুই ঠোঁট / the lips",
-      "গলার মাঝখান / the middle of the throat"
+      "দুই ঠোঁট / the lips"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": {
       "bn": "আইন-এর মাখরাজ: গলার মাঝখান।",
       "en": "The makhraj of Ain: the middle of the throat."
@@ -992,12 +992,12 @@
      "en": "What is this letter called? ⁨ض⁩"
     },
     "options": [
-     "দোয়াদ / Dad",
-     "তোয়া / Ta (heavy)",
      "যোয়া / Dha (heavy)",
-     "আইন / Ain"
+     "আইন / Ain",
+     "দোয়াদ / Dad",
+     "তোয়া / Ta (heavy)"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "⁨ض⁩ = দোয়াদ।",
      "en": "⁨ض⁩ = Dad."
@@ -1032,12 +1032,12 @@
      "en": "What is this letter called? ⁨ظ⁩"
     },
     "options": [
+     "আইন / Ain",
      "দোয়াদ / Dad",
      "তোয়া / Ta (heavy)",
-     "যোয়া / Dha (heavy)",
-     "আইন / Ain"
+     "যোয়া / Dha (heavy)"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "⁨ظ⁩ = যোয়া।",
      "en": "⁨ظ⁩ = Dha (heavy)."
@@ -1052,12 +1052,12 @@
      "en": "What is this letter called? ⁨ع⁩"
     },
     "options": [
+     "আইন / Ain",
      "আলিফ / Alif",
      "বা / Ba",
-     "তা / Ta",
-     "আইন / Ain"
+     "তা / Ta"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨ع⁩ = আইন।",
      "en": "⁨ع⁩ = Ain."
@@ -1072,12 +1072,12 @@
      "en": "What is this letter called? ⁨غ⁩"
     },
     "options": [
-     "গাইন / Ghain",
      "দোয়াদ / Dad",
      "তোয়া / Ta (heavy)",
-     "যোয়া / Dha (heavy)"
+     "যোয়া / Dha (heavy)",
+     "গাইন / Ghain"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "⁨غ⁩ = গাইন।",
      "en": "⁨غ⁩ = Ghain."
@@ -1092,12 +1092,12 @@
      "en": "⁨غ⁩ (Ghain) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার আগা / the tip of the tongue",
-     "দুই ঠোঁট / the lips",
      "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips"
     ],
-    "answer": 2,
+    "answer": 0,
     "explain": {
      "bn": "গাইন-এর মাখরাজ: গলার উপরের অংশ (মুখের কাছে)।",
      "en": "The makhraj of Ghain: the top of the throat (near the mouth)."
@@ -1112,12 +1112,12 @@
      "en": "⁨ف⁩ (Fa) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
-     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "জিহ্বার আগা / the tip of the tongue",
-     "দুই ঠোঁট / the lips"
+     "দুই ঠোঁট / the lips",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars"
     ],
-    "answer": 3,
+    "answer": 1,
     "explain": {
      "bn": "ফা-এর মাখরাজ: দুই ঠোঁট।",
      "en": "The makhraj of Fa: the lips."
@@ -1132,12 +1132,12 @@
      "en": "⁨ق⁩ (Qaf) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার গোড়া / the back of the tongue",
-     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-     "জিহ্বার আগা / the tip of the tongue"
+     "জিহ্বার আগা / the tip of the tongue",
+     "জিহ্বার গোড়া / the back of the tongue",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "ক্বাফ-এর মাখরাজ: জিহ্বার গোড়া।",
      "en": "The makhraj of Qaf: the back of the tongue."
@@ -1152,12 +1152,12 @@
      "en": "Which is Dad — at the start of a word?"
     },
     "options": [
-     "طـ",
-     "ضـ",
      "ظـ",
-     "عـ"
+     "عـ",
+     "طـ",
+     "ضـ"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "দোয়াদ শব্দের শুরুতে: ⁨ضـ⁩",
      "en": "Dad at the start of a word: ⁨ضـ⁩"

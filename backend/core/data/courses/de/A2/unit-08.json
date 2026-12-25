@@ -913,11 +913,11 @@
       "en": "After a wenn-part, the next part starts with the verb: fahre ich."
      },
      "options": [
+      "nach Sylhet ich fahre.",
       "fahre ich nach Sylhet.",
-      "ich fahre nach Sylhet.",
-      "nach Sylhet ich fahre."
+      "ich fahre nach Sylhet."
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u08-g-x3",
@@ -1206,11 +1206,11 @@
      },
      "tts": "Guten Abend. Mein Name ist Karim Hossain. Ich habe ein Einzelzimmer für zwei Nächte reserviert.",
      "options": [
-      "ein Einzelzimmer",
       "ein Doppelzimmer",
-      "zwei Zimmer"
+      "zwei Zimmer",
+      "ein Einzelzimmer"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u08-h-x2",
@@ -1455,11 +1455,11 @@
      "en": "die Verspätung = delay."
     },
     "options": [
-     "দেরি / delay",
      "টিকিট / ticket",
-     "প্ল্যাটফর্ম / platform"
+     "প্ল্যাটফর্ম / platform",
+     "দেরি / delay"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u08-q02",
@@ -1474,11 +1474,11 @@
      "en": "an der Rezeption = at the reception."
     },
     "options": [
-     "an der Rezeption",
      "am Gleis",
-     "im Koffer"
+     "im Koffer",
+     "an der Rezeption"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u08-q03",
@@ -1493,11 +1493,11 @@
      "en": "das Doppelzimmer = double room."
     },
     "options": [
-     "das Einzelzimmer",
      "das Doppelzimmer",
-     "das Wohnzimmer"
+     "das Wohnzimmer",
+     "das Einzelzimmer"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u08-q04",
@@ -1527,11 +1527,11 @@
      "en": "After wenn the verb goes last; ich → habe."
     },
     "options": [
+     "haben",
      "habe",
-     "hat",
-     "haben"
+     "hat"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u08-q06",
@@ -1565,11 +1565,11 @@
      "en": "gehen → ging."
     },
     "options": [
+     "er gehte",
      "er ging",
-     "er gingte",
-     "er gehte"
+     "er gingte"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u08-q08",
@@ -1584,11 +1584,11 @@
      "en": "In speech we usually use the Perfekt: ich bin … gefahren."
     },
     "options": [
-     "Ich bin gestern nach Berlin gefahren.",
      "Ich habe gestern nach Berlin gefahren.",
-     "Ich fahre gestern nach Berlin."
+     "Ich fahre gestern nach Berlin.",
+     "Ich bin gestern nach Berlin gefahren."
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u08-q09",
@@ -1604,11 +1604,11 @@
     },
     "tts": "Der Zug nach Leipzig fährt heute von Gleis neun.",
     "options": [
-     "Gleis 5",
      "Gleis 9",
-     "Gleis 19"
+     "Gleis 19",
+     "Gleis 5"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u08-q10",
@@ -1624,11 +1624,11 @@
     },
     "tts": "Achtung bitte: Der Zug nach Dresden hat heute zwanzig Minuten Verspätung.",
     "options": [
-     "10 Minuten",
      "12 Minuten",
-     "20 Minuten"
+     "20 Minuten",
+     "10 Minuten"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u08-q11",
@@ -1657,11 +1657,11 @@
      "en": "fuhr … mit dem Bus = went by bus."
     },
     "options": [
+     "mit dem Auto",
      "mit dem Zug",
-     "mit dem Bus",
-     "mit dem Auto"
+     "mit dem Bus"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u08-q13",

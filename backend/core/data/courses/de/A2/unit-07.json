@@ -918,11 +918,11 @@
       "en": "After dass the verb (beginnt) goes to the end."
      },
      "options": [
+      "die Pause beginnt um zwölf Uhr.",
       "die Pause um zwölf Uhr beginnt.",
-      "beginnt die Pause um zwölf Uhr.",
-      "die Pause beginnt um zwölf Uhr."
+      "beginnt die Pause um zwölf Uhr."
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u07-g-x3",
@@ -937,11 +937,11 @@
       "en": "With wir: konnten."
      },
      "options": [
+      "können",
       "konnten",
-      "konnte",
-      "können"
+      "konnte"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a2-u07-g-x4",
@@ -1084,11 +1084,11 @@
       "en": "die Frühschicht beginnt um sechs = at six."
      },
      "options": [
+      "um sieben Uhr",
       "um fünf Uhr",
-      "um sechs Uhr",
-      "um sieben Uhr"
+      "um sechs Uhr"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u07-r-x3",
@@ -1244,11 +1244,11 @@
      },
      "tts": "Ich habe am Freitag einen Termin beim Arzt. Kannst du meine Frühschicht übernehmen?",
      "options": [
-      "eine Besprechung",
       "ein Termin beim Arzt",
-      "die Nachtschicht"
+      "die Nachtschicht",
+      "eine Besprechung"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u07-h-x3",
@@ -1264,11 +1264,11 @@
      },
      "tts": "Gern. Ich sage dem Chef, dass wir die Schichten tauschen.",
      "options": [
+      "dass die Pause zu Ende ist",
       "dass er krank ist",
-      "dass sie die Schichten tauschen",
-      "dass die Pause zu Ende ist"
+      "dass sie die Schichten tauschen"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1462,11 +1462,11 @@
      "en": "die Nachtschicht = night shift."
     },
     "options": [
+     "বিরতি / break",
      "রাতের শিফট / night shift",
-     "সকালের শিফট / early shift",
-     "বিরতি / break"
+     "সকালের শিফট / early shift"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u07-q02",
@@ -1481,11 +1481,11 @@
      "en": "Feierabend = the end of the working day."
     },
     "options": [
-     "die Pause",
      "der Feierabend",
-     "die Besprechung"
+     "die Besprechung",
+     "die Pause"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u07-q03",
@@ -1500,11 +1500,11 @@
      "en": "verboten = not allowed."
     },
     "options": [
+     "এখানে বিরতি। / Here is the break.",
      "এখানে ধূমপান নিষেধ। / Smoking is not allowed here.",
-     "এখানে ধূমপান করা যায়। / Smoking is allowed here.",
-     "এখানে বিরতি। / Here is the break."
+     "এখানে ধূমপান করা যায়। / Smoking is allowed here."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u07-q04",
@@ -1534,11 +1534,11 @@
      "en": "With du: musstest."
     },
     "options": [
+     "mussten",
      "musste",
-     "musstest",
-     "mussten"
+     "musstest"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u07-q06",
@@ -1553,11 +1553,11 @@
      "en": "After dass the verb (hat) goes to the end."
     },
     "options": [
-     "Ich glaube, dass Rafi heute Frühschicht hat.",
      "Ich glaube, dass Rafi hat heute Frühschicht.",
-     "Ich glaube, dass hat Rafi heute Frühschicht."
+     "Ich glaube, dass hat Rafi heute Frühschicht.",
+     "Ich glaube, dass Rafi heute Frühschicht hat."
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u07-q07",
@@ -1572,11 +1572,11 @@
      "en": "Past of wollen = wollte."
     },
     "options": [
+     "Ich sollte früher gehen.",
      "Ich wollte früher gehen.",
-     "Ich will früher gehen.",
-     "Ich sollte früher gehen."
+     "Ich will früher gehen."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u07-q08",
@@ -1627,11 +1627,11 @@
     },
     "tts": "Mina konnte heute nicht kommen. Sie musste zum Arzt.",
     "options": [
+     "Sie hatte Nachtschicht.",
      "Sie hatte Urlaub.",
-     "Sie musste zum Arzt.",
-     "Sie hatte Nachtschicht."
+     "Sie musste zum Arzt."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u07-q11",

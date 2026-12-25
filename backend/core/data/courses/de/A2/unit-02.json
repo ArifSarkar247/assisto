@@ -1097,11 +1097,11 @@
       "en": "am Samstag ab 14 Uhr = on Saturday from 2 pm."
      },
      "options": [
+      "am Sonntag ab 4 Uhr",
       "am Donnerstag ab 14 Uhr",
-      "am Samstag ab 14 Uhr",
-      "am Sonntag ab 4 Uhr"
+      "am Samstag ab 14 Uhr"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u02-r-x3",
@@ -1250,11 +1250,11 @@
      },
      "tts": "Eine Uhr ist zu teuer. Aber eine schöne Tasche gefällt ihm bestimmt.",
      "options": [
-      "Sie ist zu teuer.",
       "Er hat schon eine Uhr.",
-      "Sie gefällt ihm nicht."
+      "Sie gefällt ihm nicht.",
+      "Sie ist zu teuer."
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u02-h-x3",
@@ -1270,11 +1270,11 @@
      },
      "tts": "Ja, sie backt einen Schokoladenkuchen. Ich kaufe morgen die Tasche.",
      "options": [
+      "eine Tasche",
       "ein Buch",
-      "eine Uhr",
-      "eine Tasche"
+      "eine Uhr"
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1480,11 +1480,11 @@
      "en": "Geschenk = present; schenken = to give a present."
     },
     "options": [
+     "অতিথি / guest",
      "দাওয়াত / invitation",
-     "উপহার / present",
-     "অতিথি / guest"
+     "উপহার / present"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u02-q02",
@@ -1499,11 +1499,11 @@
      "en": "On a birthday: Herzlichen Glückwunsch zum Geburtstag!"
     },
     "options": [
-     "Gute Besserung!",
      "Herzlichen Glückwunsch zum Geburtstag!",
-     "Guten Appetit!"
+     "Guten Appetit!",
+     "Gute Besserung!"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u02-q03",
@@ -1518,11 +1518,11 @@
      "en": "Hochzeit = wedding; heiraten = to get married."
     },
     "options": [
+     "ছুটি / holiday",
      "বিয়ে / wedding",
-     "জন্মদিন / birthday",
-     "ছুটি / holiday"
+     "জন্মদিন / birthday"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u02-q04",
@@ -1552,11 +1552,11 @@
      "en": "helfen takes the dative: Ich helfe dir."
     },
     "options": [
-     "Ich helfe dich.",
      "Ich helfe dir.",
-     "Ich helfe du."
+     "Ich helfe du.",
+     "Ich helfe dich."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u02-q06",
@@ -1619,11 +1619,11 @@
      "en": "bis zum 1. Mai = by 1 May."
     },
     "options": [
+     "bis zum 1. Juni",
      "bis zum 12. Juni",
-     "bis zum 1. Mai",
-     "bis zum 1. Juni"
+     "bis zum 1. Mai"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u02-q10",
@@ -1659,11 +1659,11 @@
     },
     "tts": "Hallo Rafi, ich lade dich zu meiner Party ein. Wir feiern am Samstag um acht Uhr.",
     "options": [
-     "am Freitag um acht Uhr",
      "am Samstag um acht Uhr",
-     "am Samstag um sechs Uhr"
+     "am Samstag um sechs Uhr",
+     "am Freitag um acht Uhr"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u02-q12",
@@ -1716,11 +1716,11 @@
      "en": "A polite no: Danke …, aber leider kann ich nicht kommen."
     },
     "options": [
+     "Herzlichen Glückwunsch zum Geburtstag!",
      "Danke für die Einladung, aber leider kann ich nicht kommen.",
-     "Ich komme gern, bis Samstag!",
-     "Herzlichen Glückwunsch zum Geburtstag!"
+     "Ich komme gern, bis Samstag!"
     ],
-    "answer": 0
+    "answer": 1
    }
   ]
  }

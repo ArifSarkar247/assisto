@@ -719,6 +719,57 @@ class DocumentFileView(APIView):
         return resp
 
 
+class DocumentMovedView(APIView):
+    """vault-phone-first (owner 017): POST documents/<id>/moved
+    {"confirm": true, "sha256": "<hex of the plain file the phone saved>"}.
+
+    The old server copy is deleted ONLY when (1) the user confirmed it on the
+    phone (`confirm` must be the JSON value true — nothing else counts) and
+    (2) the phone proves it holds an identical copy (SHA-256 of the plain
+    bytes). Anything else deletes nothing. Owner only (404 for anyone else).
+    End-to-end backup copies are never "moved" (they ARE the backup)."""
+
+    def post(self, request, pk):
+        import hashlib
+        import hmac
+        from . import billing
+        from . import feature_flags as FF
+        from . import vault_at_rest
+        doc = Document.objects.filter(user=request.user, pk=pk).first()
+        if doc is None:
+            return Response({"ok": False, "reason": "not_found"}, status=status.HTTP_404_NOT_FOUND)
+        if not FF.is_on("vault_phone_first", request.user):
+            return Response({"ok": False, "reason": "off"}, status=status.HTTP_403_FORBIDDEN)
+        d = request.data if hasattr(request.data, "get") else {}
+        if d.get("confirm") is not True:
+            return Response({"ok": False, "reason": "confirm_required", "deleted": False},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if doc.e2e:
+            return Response({"ok": False, "reason": "e2e_doc", "deleted": False},
+                            status=status.HTTP_400_BAD_REQUEST)
+        want = str(d.get("sha256") or "").strip().lower()
+        if doc.file:
+            plain = vault_at_rest.plain_bytes(doc)
+            if plain is None:
+                return Response({"ok": False, "reason": "unreadable", "deleted": False},
+                                status=status.HTTP_409_CONFLICT)
+            have = hashlib.sha256(plain).hexdigest()
+            if not want or not hmac.compare_digest(have, want):
+                return Response({"ok": False, "reason": "mismatch", "deleted": False},
+                                status=status.HTTP_409_CONFLICT)
+        freed = vault_at_rest.accounted_size(doc)
+        if doc.file:
+            doc.file.delete(save=False)
+        doc.delete()
+        if freed:
+            try:
+                billing.add_storage(request.user, -freed)
+            except Exception:
+                pass
+        log(request.user, "document.moved_to_phone", id=pk)
+        return Response({"ok": True, "deleted": True, "id": pk})
+
+
 class EmergencyCardView(APIView):
     """Feature 14 — one emergency card per user."""
     def get(self, request):

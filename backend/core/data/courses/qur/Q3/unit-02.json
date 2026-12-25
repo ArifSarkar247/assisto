@@ -162,12 +162,12 @@
       "en": "Which tajweed rule is here? ⁨هُمْ عَن⁩"
      },
      "options": [
-      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
       "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
-      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": {
       "bn": "⁨هُمْ عَن⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
       "en": "⁨هُمْ عَن⁩: Izhar shafawi — clear mim sakinah."
@@ -182,12 +182,12 @@
       "en": "Which tajweed rule is here? ⁨لَمْ يَلِدْ⁩"
      },
      "options": [
-      "চিকন র (তারকীক) / Light ra (tarqiq)",
       "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
       "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
-      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+      "চিকন র (তারকীক) / Light ra (tarqiq)"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": {
       "bn": "⁨لَمْ يَلِدْ⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
       "en": "⁨لَمْ يَلِدْ⁩: Izhar shafawi — clear mim sakinah."
@@ -202,12 +202,12 @@
       "en": "How is it read? ⁨وَلَمْ يَكُن⁩"
      },
      "options": [
+      "আলাম্‌ ইয়াজ্‌‘আল্‌",
       "ওয়ালাম্‌ ইয়াকুন্‌",
       "হুম্‌ ‘আন্‌",
-      "লাম্‌ ইয়ালিদ্‌",
-      "আলাম্‌ ইয়াজ্‌‘আল্‌"
+      "লাম্‌ ইয়ালিদ্‌"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": {
       "bn": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌",
       "en": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌"
@@ -363,12 +363,12 @@
       "en": "Which tajweed rule is here? ⁨أَطْعَمَهُم مِّن⁩"
      },
      "options": [
-      "চিকন র (তারকীক) / Light ra (tarqiq)",
-      "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
       "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
-      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim"
      ],
-     "answer": 1,
+     "answer": 3,
      "explain": {
       "bn": "⁨أَطْعَمَهُم مِّن⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
       "en": "⁨أَطْعَمَهُم مِّن⁩: Idgham shafawi — mim merges into mim."
@@ -383,12 +383,12 @@
       "en": "Which tajweed rule is here? ⁨وَءَامَنَهُم مِّنْ⁩"
      },
      "options": [
-      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
-      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
       "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
-      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": {
       "bn": "⁨وَءَامَنَهُم مِّنْ⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
       "en": "⁨وَءَامَنَهُم مِّنْ⁩: Idgham shafawi — mim merges into mim."
@@ -584,12 +584,12 @@
       "en": "Which tajweed rule is here? ⁨تَرْمِيهِم بِحِجَارَةٍ⁩"
      },
      "options": [
-      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
       "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩"
+      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
      ],
-     "answer": 3,
+     "answer": 2,
      "explain": {
       "bn": "⁨تَرْمِيهِم بِحِجَارَةٍ⁩: ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে।",
       "en": "⁨تَرْمِيهِم بِحِجَارَةٍ⁩: Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩."
@@ -604,12 +604,12 @@
       "en": "How is it read? ⁨يَعْلَم بِأَنَّ⁩"
      },
      "options": [
+      "ওয়ালাম্‌ ইয়াকুন্‌",
       "হুম্‌ ‘আন্‌",
       "লাম্‌ ইয়ালিদ্‌",
-      "ইয়া‘লাঁম্‌ বি’আঁন্‌",
-      "ওয়ালাম্‌ ইয়াকুন্‌"
+      "ইয়া‘লাঁম্‌ বি’আঁন্‌"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "⁨يَعْلَم بِأَنَّ⁩ = ইয়া‘লাঁম্‌ বি’আঁন্‌",
       "en": "⁨يَعْلَم بِأَنَّ⁩ = ইয়া‘লাঁম্‌ বি’আঁন্‌"
@@ -765,12 +765,12 @@
       "en": "Which tajweed rule is here? ⁨حَمَّالَةَ⁩"
      },
      "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
       "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
-      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": {
       "bn": "⁨حَمَّالَةَ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
       "en": "⁨حَمَّالَةَ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
@@ -785,12 +785,12 @@
       "en": "Which tajweed rule is here? ⁨ٱلْجِنَّةِ⁩"
      },
      "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
       "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
-      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
-      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": {
       "bn": "⁨ٱلْجِنَّةِ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
       "en": "⁨ٱلْجِنَّةِ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
@@ -990,12 +990,12 @@
      "en": "Which tajweed rule is here? ⁨حَمَّالَةَ⁩"
     },
     "options": [
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
-     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨حَمَّالَةَ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
      "en": "⁨حَمَّالَةَ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
@@ -1010,12 +1010,12 @@
      "en": "Which tajweed rule is here? ⁨لَمْ يَلِدْ⁩"
     },
     "options": [
-     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
-     "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "⁨لَمْ يَلِدْ⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
      "en": "⁨لَمْ يَلِدْ⁩: Izhar shafawi — clear mim sakinah."
@@ -1070,12 +1070,12 @@
      "en": "Which tajweed rule is here? ⁨ٱلْجِنَّةِ⁩"
     },
     "options": [
-     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
      "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
-     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah"
     ],
-    "answer": 3,
+    "answer": 2,
     "explain": {
      "bn": "⁨ٱلْجِنَّةِ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
      "en": "⁨ٱلْجِنَّةِ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
@@ -1090,12 +1090,12 @@
      "en": "How is it read? ⁨وَلَمْ يَكُن⁩"
     },
     "options": [
-     "ওয়ালাম্‌ ইয়াকুন্‌",
      "হুম্‌ ‘আন্‌",
      "লাম্‌ ইয়ালিদ্‌",
-     "আলাম্‌ ইয়াজ্‌‘আল্‌"
+     "আলাম্‌ ইয়াজ্‌‘আল্‌",
+     "ওয়ালাম্‌ ইয়াকুন্‌"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌",
      "en": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌"
@@ -1110,12 +1110,12 @@
      "en": "How is it read? ⁨رَبِّهِم مِّن⁩"
     },
     "options": [
-     "ক্বুলূ-বিহিঁম্‌ মা-",
      "রব্বিহিঁম্‌ মিন্‌",
      "ওয়ারা--’ইহিঁম্‌ মুহী--ত্ব্‌",
-     "কুংতুঁম্‌ বিহ্‌"
+     "কুংতুঁম্‌ বিহ্‌",
+     "ক্বুলূ-বিহিঁম্‌ মা-"
     ],
-    "answer": 1,
+    "answer": 0,
     "explain": {
      "bn": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌",
      "en": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌"

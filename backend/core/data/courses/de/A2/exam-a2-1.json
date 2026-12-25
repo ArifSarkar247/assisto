@@ -41,11 +41,11 @@
         "en": "Why is the train late?"
        },
        "options": [
-        "Wegen einer Störung an einem Signal.",
         "Weil das Wetter schlecht ist.",
-        "Weil der Zug zu voll ist."
+        "Weil der Zug zu voll ist.",
+        "Wegen einer Störung an einem Signal."
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "ঘোষণায় বলা হয়েছে: Grund ist eine Störung an einem Signal — একটি সিগন্যালে সমস্যা।",
         "en": "The announcement says: the reason is a fault at a signal."
@@ -61,11 +61,11 @@
         "en": "When does the supermarket close today?"
        },
        "options": [
-        "Um 20 Uhr.",
         "Um 18 Uhr.",
-        "Um 8 Uhr."
+        "Um 8 Uhr.",
+        "Um 20 Uhr."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "আজ 18 Uhr-এ বন্ধ হবে; 20 Uhr হলো সাধারণ সময়, আজ নয়।",
         "en": "Today it closes at 18:00; 20:00 is the usual time, not today."
@@ -81,11 +81,11 @@
         "en": "What will the weather be like tomorrow afternoon?"
        },
        "options": [
-        "Es regnet den ganzen Tag.",
         "Es ist sonnig und warm.",
-        "Es gibt Schnee."
+        "Es gibt Schnee.",
+        "Es regnet den ganzen Tag."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "Am Nachmittag kommt die Sonne — বিকেলে রোদ উঠবে, 22 ডিগ্রি পর্যন্ত গরম।",
         "en": "In the afternoon the sun comes out and it gets warm, up to 22 degrees."
@@ -101,11 +101,11 @@
         "en": "What should patients do in an urgent case during the holiday?"
        },
        "options": [
+        "Sie gehen ins Krankenhaus.",
         "Sie rufen später wieder an.",
-        "Sie gehen zu einer anderen Ärztin oder einem anderen Arzt.",
-        "Sie gehen ins Krankenhaus."
+        "Sie gehen zu einer anderen Ärztin oder einem anderen Arzt."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "জরুরি হলে Dr. Hartmann-এর কাছে যেতে বলা হয়েছে — অন্য একজন ডাক্তার।",
         "en": "In urgent cases patients should go to Dr. Hartmann, another doctor."
@@ -236,11 +236,11 @@
         "en": "What does Nusrat want?"
        },
        "options": [
-        "Mina soll sie zum Arzt fahren.",
         "Mina soll ihr die Hausaufgaben schicken.",
-        "Mina soll auf ihren Sohn aufpassen."
+        "Mina soll auf ihren Sohn aufpassen.",
+        "Mina soll sie zum Arzt fahren."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "Kannst du mir bitte die Hausaufgaben schicken? — বাড়ির কাজ পাঠাতে বলেছেন।",
         "en": "She asks Mina to send her the homework."
@@ -276,11 +276,11 @@
         "en": "When will they meet?"
        },
        "options": [
-        "Um 13 Uhr 30.",
         "Um 14 Uhr.",
-        "Um 15 Uhr."
+        "Um 15 Uhr.",
+        "Um 13 Uhr 30."
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "um halb zwei = দেড়টা, অর্থাৎ 13:30; খেলা শুরু 14 Uhr-এ।",
         "en": "'Halb zwei' means 1:30 pm (13:30); the match starts at 14:00."
@@ -296,11 +296,11 @@
         "en": "What does Mr Ahmed have to do?"
        },
        "options": [
-        "Am Mittwoch in die Praxis gehen.",
         "Die Praxis zurückrufen.",
-        "Eine E-Mail schreiben."
+        "Eine E-Mail schreiben.",
+        "Am Mittwoch in die Praxis gehen."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "শেষে বলা হয়েছে: Bitte rufen Sie uns zurück — আমাদের আবার ফোন করুন।",
         "en": "At the end they say: please call us back."
@@ -316,11 +316,11 @@
         "en": "Why is Sabine Wolf calling?"
        },
        "options": [
+        "Sie sucht eine Wohnung.",
         "Sie lädt zu einem Vorstellungsgespräch ein.",
-        "Sie sagt eine Bewerbung ab.",
-        "Sie sucht eine Wohnung."
+        "Sie sagt eine Bewerbung ab."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": {
         "bn": "Haben Sie Zeit für ein Gespräch? — চাকরির সাক্ষাৎকারের দাওয়াত।",
         "en": "She invites the applicant to a job interview."
@@ -346,11 +346,11 @@
         "en": "Where does Farzana work?"
        },
        "options": [
+        "In einem Restaurant am Rhein.",
         "In einem Krankenhaus in Dhaka.",
-        "In einem Altenheim in Köln.",
-        "In einem Restaurant am Rhein."
+        "In einem Altenheim in Köln."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "Ich arbeite seit zwei Jahren in einem Altenheim — কোলনের একটি বৃদ্ধাশ্রমে।",
         "en": "She has worked in a care home in Cologne for two years."
@@ -366,11 +366,11 @@
         "en": "Where did Farzana first learn German?"
        },
        "options": [
-        "In Köln an der Uni.",
         "In einem Sprachkurs in Dhaka.",
-        "Im Internet."
+        "Im Internet.",
+        "In Köln an der Uni."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "Zuerst in Dhaka, in einem Sprachkurs — প্রথমে ঢাকায় একটি ভাষা কোর্সে।",
         "en": "First in Dhaka, in a language course."
@@ -465,11 +465,11 @@
         "en": "When does the language meetup take place?"
        },
        "options": [
+        "Nur im März.",
         "Jeden Montag am Vormittag.",
-        "Jeden Mittwoch von 17 bis 19 Uhr.",
-        "Nur im März."
+        "Jeden Mittwoch von 17 bis 19 Uhr."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "লেখায় আছে: Jeden Mittwoch von 17 bis 19 Uhr।",
         "en": "The text says: every Wednesday from 17:00 to 19:00."
@@ -484,11 +484,11 @@
         "en": "Who is Petra Lange?"
        },
        "options": [
+        "Die Chefin der Bibliothek.",
         "Eine Lehrerin in Rente.",
-        "Eine Studentin aus Khulna.",
-        "Die Chefin der Bibliothek."
+        "Eine Studentin aus Khulna."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": {
         "bn": "eine Lehrerin in Rente = অবসরপ্রাপ্ত শিক্ষিকা।",
         "en": "'Eine Lehrerin in Rente' means a retired teacher."
@@ -592,11 +592,11 @@
         "en": "Tanvir needs a used bike but has little money. Which one?"
        },
        "options": [
-        "Fahrradmarkt am Sonntag: gebrauchte Fahrräder ab 40 Euro.",
         "Neue E-Bikes im Angebot, nur 1500 Euro.",
-        "Fahrradreparatur in 24 Stunden, Termin online."
+        "Fahrradreparatur in 24 Stunden, Termin online.",
+        "Fahrradmarkt am Sonntag: gebrauchte Fahrräder ab 40 Euro."
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "gebrauchte Fahrräder ab 40 Euro = পুরোনো সাইকেল, ৪০ ইউরো থেকে — সস্তা।",
         "en": "Used bikes from 40 euros: cheap and second-hand."
@@ -696,11 +696,11 @@
         "en": "What time must he come on the first day?"
        },
        "options": [
-        "Um 7:30 Uhr.",
         "Um 8 Uhr.",
-        "Um 16 Uhr."
+        "Um 16 Uhr.",
+        "Um 7:30 Uhr."
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "সাধারণ কাজ শুরু 7:30-এ, কিন্তু প্রথম দিন 8 Uhr-এ।",
         "en": "Work usually starts at 7:30, but on the first day at 8:00."
@@ -752,11 +752,11 @@
         "en": "Notice: \"Dear residents, on Thursday from 9 to 14 there is no water. Reason: repair in the basement. Your property management.\" What does it mean?"
        },
        "options": [
-        "Am Donnerstag gibt es einige Stunden kein Wasser.",
         "Der Keller ist am Donnerstag geschlossen.",
-        "Die Hausverwaltung hat am Donnerstag Urlaub."
+        "Die Hausverwaltung hat am Donnerstag Urlaub.",
+        "Am Donnerstag gibt es einige Stunden kein Wasser."
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "বৃহস্পতিবার সকাল ৯টা থেকে দুপুর ২টা পর্যন্ত পানি থাকবে না।",
         "en": "On Thursday there is no water from 9 to 14, that is for a few hours."
@@ -799,11 +799,11 @@
         "en": "On a train: \"Quiet zone – please do not make phone calls and speak quietly.\" What can you do here?"
        },
        "options": [
+        "Mit dem Handy telefonieren.",
         "Laut Musik hören.",
-        "Ein Buch lesen.",
-        "Mit dem Handy telefonieren."
+        "Ein Buch lesen."
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "শান্ত এলাকায় ফোন বা জোরে কথা চলবে না; বই পড়া ঠিক আছে।",
         "en": "In the quiet zone no calls or loud talking; reading a book is fine."

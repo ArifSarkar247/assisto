@@ -9,6 +9,8 @@ Runs seed_rel33 and seed_rel36 (each self-checks) and adds the vault part:
   * none of A's documents from an earlier run of the r39 flows (titles carry a
     run tag, so this only keeps the list short), A's storage meter recounted
     from what is left (a re-run never starts "full").
+  * nai-3 contract AI (flow r36_4): flag contract_analyzer allowed for A, A
+    topped up to 400 test credits.
 Self-check -> --out; the workflow fails before the emulator when red.
 """
 import json
@@ -76,6 +78,26 @@ class Command(BaseCommand):
         checks = {"user A exists": a is not None, "A's storage is not full": not st["full"]}
         out["failed_critical"] += [k for k, v in checks.items() if not v]
         out["vault"] = {"old_flow_docs_removed": gone, "storage": st, "checks": checks}
+
+        # nai-3: the contract analyzer's AI read (flow r36_4): the flag on for
+        # A and enough test credits for two paid reads (the fake AI answers)
+        from core import feature_flags as FF
+        from core.models import FeatureFlag
+        FF.ensure_seeded()
+        row = FeatureFlag.objects.filter(key="contract_analyzer").first()
+        if row is not None and a is not None and a.id not in (row.allow_user_ids or []):
+            row.allow_user_ids = list(row.allow_user_ids or []) + [a.id]
+            row.save(update_fields=["allow_user_ids", "updated_at"])
+        FF.invalidate()
+        if a is not None:
+            a.refresh_from_db(fields=["ai_credits"])
+            if int(a.ai_credits or 0) < 400:
+                billing.credit(a, "topup", 400 - int(a.ai_credits or 0), note="ci e2e contract")
+            a.refresh_from_db(fields=["ai_credits"])
+        cchecks = {"contract flag row exists": row is not None,
+                   "A has credits for the contract reads": a is not None and a.ai_credits >= 400}
+        out["failed_critical"] += [k for k, v in cchecks.items() if not v]
+        out["contract"] = {"checks": cchecks}
         with open(opts["out"], "w", encoding="utf-8") as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1, default=str)
         self.stdout.write(json.dumps(out, ensure_ascii=False, default=str))

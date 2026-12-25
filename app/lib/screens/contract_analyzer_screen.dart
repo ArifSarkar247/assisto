@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../ads/ad_banner_slot.dart' show AdBannerSlot;
+import '../api.dart' show ApiException;
+import '../payments/credits_out_sheet.dart' show CreditsOut; // nai-3: 402
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -668,6 +670,13 @@ class _HonestMarker extends StatelessWidget {
 /// the server's own honest message (no credits used). Photo / scan OCR is
 /// not offered (the card text says it comes later). Still hidden behind
 /// [kShowKeySeams] — the visible result card waits for the owner's yes.
+///
+/// nai-3 (price before use, the meetings / CV pattern): the run carries
+/// `expected_credits` = the price the dialog showed (Continue: the price the
+/// cut message named), so the server never charges more; a 409
+/// price_changed shows the server's message and the next tap shows the new
+/// price; a short balance (quote `enough: false` or a 402) opens the shared
+/// buy-credits sheet, then the quote runs again once.
 class _DeeperAiCard extends StatefulWidget {
   const _DeeperAiCard({required this.textOf});
   final String Function() textOf;
@@ -678,21 +687,39 @@ class _DeeperAiCard extends StatefulWidget {
 class _DeeperAiCardState extends State<_DeeperAiCard> {
   bool _busy = false;
   String? _answer, _note, _continueAfter;
+  int? _continueCredits;
 
   Future<Map<String, dynamic>> _post(Map<String, dynamic> body) =>
       context.read<AppState>().api.postJson('/contract/ai', body);
 
-  Future<void> _run({String? continueAfter}) async {
+  int? _int(Object? v) => v is num ? v.toInt() : int.tryParse('${v ?? ''}');
+
+  /// Out of credits: the server's message, then the shared buy-credits
+  /// sheet; credits landed -> the quote runs again (once).
+  Future<void> _outOfCredits(String msg, int need, bool retried) async {
+    setState(() => _note = msg);
+    final ok = await CreditsOut.offer(context, screen: 'contract', need: need);
+    if (ok && mounted && !retried) await _run(retried: true);
+  }
+
+  Future<void> _run({String? continueAfter, bool retried = false}) async {
     final t = AppLocalizations.of(context);
     final text = widget.textOf();
     if (text.isEmpty) return;
     setState(() => _busy = true);
     try {
+      int? expected = continueAfter == null ? null : _continueCredits;
       if (continueAfter == null) {
         final q = await _post({'text': text, 'dry_run': true});
         if (!mounted) return;
         if (q['ai_state'] != 'quote') {
           setState(() => _note = '${q['message'] ?? ''}');
+          return;
+        }
+        expected = _int(q['credits_needed']);
+        if (q['enough'] == false) {
+          setState(() => _busy = false);
+          await _outOfCredits('${q['message'] ?? ''}', expected ?? 0, retried);
           return;
         }
         final ok = await showDialog<bool>(
@@ -712,6 +739,7 @@ class _DeeperAiCardState extends State<_DeeperAiCard> {
       final r = await _post({
         'text': text,
         if (continueAfter != null) 'continue_after': continueAfter,
+        if (expected != null) 'expected_credits': expected,
       });
       if (!mounted) return;
       final state = '${r['ai_state'] ?? ''}';
@@ -720,11 +748,28 @@ class _DeeperAiCardState extends State<_DeeperAiCard> {
         if (state == 'used' || state == 'cut') {
           _answer = continueAfter == null ? body : '${_answer ?? ''}\n\n$body';
           _continueAfter = state == 'cut' ? '${r['continue_after'] ?? ''}' : null;
+          _continueCredits = state == 'cut' ? _int(r['continue_credits']) : null;
           _note = state == 'cut' ? '${r['message'] ?? ''}' : null;
         } else {
           _note = '${r['message'] ?? ''}';
         }
       });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      final b = e.body ?? const <String, dynamic>{};
+      final msg = '${b['message'] ?? ''}';
+      if (e.status == 402 && b['ai_state'] == 'credits') {
+        setState(() => _busy = false);
+        await _outOfCredits(msg, _int(b['credits_needed']) ?? 0, retried);
+      } else if (e.status == 409 && b['ai_state'] == 'price_changed') {
+        // nothing charged: say so; Continue keeps the new price it was told
+        setState(() {
+          _note = msg;
+          if (continueAfter != null) _continueCredits = _int(b['credits_needed']);
+        });
+      } else {
+        setState(() => _note = serverFailText(t, e));
+      }
     } catch (e) {
       if (mounted) setState(() => _note = serverFailText(t, e));
     } finally {

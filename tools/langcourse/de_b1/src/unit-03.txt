@@ -1,0 +1,242 @@
+#U 3
+T স্বাস্থ্য ও সুস্থ জীবন | Health and healthy living
+C ডাক্তার বা হাসপাতালে লক্ষণ, চিকিৎসা আর পরীক্ষার কথা বিস্তারিত বলতে ও বুঝতে পারবেন; চাপ, ঘুম আর খাবার নিয়ে পরামর্শ দিতে পারবেন; Relativsatz-এ dem/der/denen আর প্রিপোজিশন (mit dem, bei der) ব্যবহার করতে পারবেন। | Describe and understand symptoms, treatment and tests at the doctor's or in hospital in detail; give advice on stress, sleep and food; use dem/der/denen and prepositions (mit dem, bei der) in relative clauses.
+
+#L vocab
+T শব্দ: চিকিৎসা ও হাসপাতাল | Words: treatment and hospital
+I A2-তে আপনি বলতে শিখেছেন কোথায় ব্যথা। B1-এ আপনি কতদিন ধরে, কেমন ব্যথা, কোন চিকিৎসা হয়েছে আর হাসপাতালে কী হবে — এসব বুঝবেন ও বলবেন। | At A2 you learned to say where it hurts. At B1 you understand and say for how long, what kind of pain, which treatment you had and what will happen in hospital.
+n der Patient | ডের পাৎসিয়েন্ট | রোগী | patient | m | die Patienten
+= Der Patient wartet schon seit einer Stunde. | রোগী এক ঘণ্টা ধরে অপেক্ষা করছেন। | The patient has been waiting for an hour.
+o n-Deklination: den Patienten, dem Patienten। নারী: die Patientin। | n-declension: den Patienten, dem Patienten. Female: die Patientin.
+n die Patientin | ডি পাৎসিয়েন্টিন | (নারী) রোগী | patient (female) | f | die Patientinnen
+= Die Patientin, mit der ich gesprochen habe, darf morgen nach Hause. | যে রোগীর সাথে আমি কথা বলেছি, তিনি কাল বাড়ি যেতে পারবেন। | The patient I spoke to may go home tomorrow.
+n das Symptom | ডাস জ্যুম্পটোম | লক্ষণ, উপসর্গ | symptom | n | die Symptome
+= Welche Symptome haben Sie seit gestern? | গতকাল থেকে আপনার কী কী লক্ষণ আছে? | What symptoms have you had since yesterday?
+n die Behandlung | ডি বেহান্ডলুং | চিকিৎসা | treatment | f | die Behandlungen
+= Die Behandlung dauert ungefähr drei Wochen. | চিকিৎসা প্রায় তিন সপ্তাহ চলবে। | The treatment takes about three weeks.
+n die Untersuchung | ডি উন্টারজুখুং | পরীক্ষা (শারীরিক বা ল্যাবের) | examination, check-up | f | die Untersuchungen
+= Vor der Untersuchung dürfen Sie nichts essen. | পরীক্ষার আগে আপনি কিছু খেতে পারবেন না। | You may not eat anything before the examination.
+n die Operation | ডি অপেরাৎসিওন | অস্ত্রোপচার, অপারেশন | operation, surgery | f | die Operationen
+= Nach der Operation muss er eine Woche im Krankenhaus bleiben. | অপারেশনের পরে তাঁকে এক সপ্তাহ হাসপাতালে থাকতে হবে। | After the operation he has to stay in hospital for a week.
+n die Spritze | ডি শপ্রিৎসে | ইনজেকশন | injection | f | die Spritzen
+= Die Ärztin hat mir eine Spritze gegen die Schmerzen gegeben. | ডাক্তার আমাকে ব্যথার জন্য একটা ইনজেকশন দিয়েছেন। | The doctor gave me an injection for the pain.
+n das Blut | ডাস ব্লুট | রক্ত | blood | n | -
+= Morgen früh nehmen wir Ihnen Blut ab. | কাল সকালে আমরা আপনার রক্ত নেব। | Tomorrow morning we will take a blood sample from you.
+n der Blutdruck | ডের ব্লুটড্রুক | রক্তচাপ | blood pressure | m | -
+= Mein Vater muss jeden Tag seinen Blutdruck messen. | আমার বাবাকে প্রতিদিন রক্তচাপ মাপতে হয়। | My father has to measure his blood pressure every day.
+p eine Überweisung zum Facharzt | আইনে ঊবারভাইজুং ৎসুম ফাখআর্ৎস্ট | বিশেষজ্ঞের কাছে যাওয়ার রেফারাল | a referral to a specialist
+= Für eine Überweisung zum Facharzt gehen Sie bitte zuerst zum Hausarzt. | বিশেষজ্ঞের কাছে যাওয়ার রেফারালের জন্য দয়া করে আগে হাউসআর্ৎস্টের কাছে যান। | For a referral to a specialist please go to your family doctor first.
+o একই শব্দের দুই অর্থ — ডাক্তারের কাছে 'রেফারাল', ব্যাংকে 'টাকা পাঠানো'। | One word, two meanings — at the doctor's 'referral', at the bank 'transfer'.
+n die Krankschreibung | ডি ক্রাঙ্কশ্রাইবুং | অসুস্থতার সনদ (কাজে না যাওয়ার জন্য) | sick note | f | die Krankschreibungen
+= Die Krankschreibung muss ich spätestens nach drei Tagen beim Arbeitgeber abgeben. | অসুস্থতার সনদ আমাকে সর্বোচ্চ তিন দিনের মধ্যে নিয়োগকর্তার কাছে জমা দিতে হবে। | I have to hand in the sick note to my employer within three days at the latest.
+a chronisch | ক্রোনিশ | দীর্ঘস্থায়ী (রোগ) | chronic
+= Meine Mutter hat eine chronische Krankheit und braucht jeden Tag Tabletten. | আমার মায়ের একটা দীর্ঘস্থায়ী রোগ আছে, প্রতিদিন ট্যাবলেট লাগে। | My mother has a chronic illness and needs tablets every day.
+
+#L vocab
+T শব্দ: সুস্থ জীবন আর মন | Words: healthy living and mind
+n die Krankheit | ডি ক্রাঙ্কহাইট | রোগ, অসুস্থতা | illness, disease | f | die Krankheiten
+= Diabetes ist eine Krankheit, die viele Menschen in Bangladesch haben. | ডায়াবেটিস এমন একটা রোগ, যা বাংলাদেশে অনেক মানুষের আছে। | Diabetes is an illness that many people in Bangladesh have.
+n der Stress | ডের শট্রেস | মানসিক চাপ | stress | m | -
+= Zu viel Stress ist schlecht für das Herz. | বেশি মানসিক চাপ হৃদ্‌যন্ত্রের জন্য খারাপ। | Too much stress is bad for the heart.
+n das Herz | ডাস হের্ৎস | হৃদ্‌যন্ত্র, হৃদয় | heart | n | die Herzen
+= Sport ist gut für das Herz. | খেলাধুলা হৃদ্‌যন্ত্রের জন্য ভালো। | Sport is good for the heart.
+n der Schlaf | ডের শ্লাফ | ঘুম | sleep | m | -
+= Schlaf ist so wichtig wie Essen und Sport. | ঘুম খাবার আর খেলাধুলার মতোই জরুরি। | Sleep is as important as food and exercise.
+n das Gewicht | ডাস গেভিশট | ওজন | weight | n | -
+= Der Arzt hat gesagt, ich soll auf mein Gewicht achten. | ডাক্তার বলেছেন, আমার ওজনের দিকে খেয়াল রাখা উচিত। | The doctor said I should watch my weight.
+n die Vorsorge | ডি ফোরজোর্গে | প্রতিরোধমূলক স্বাস্থ্য পরীক্ষা | preventive care, check-up | f | -
+= Die Krankenkasse bezahlt die Vorsorge einmal im Jahr. | স্বাস্থ্যবিমা বছরে একবার প্রতিরোধমূলক পরীক্ষার খরচ দেয়। | The health insurance pays for a check-up once a year.
+n die Impfung | ডি ইম্পফুং | টিকা | vaccination | f | die Impfungen
+= Vor der Reise brauche ich noch eine Impfung. | ভ্রমণের আগে আমার আরেকটা টিকা লাগবে। | I still need a vaccination before the trip.
+n die Ursache | ডি উরজাখে | কারণ | cause | f | die Ursachen
+= Die Ärzte suchen noch die Ursache für die Schmerzen. | ডাক্তাররা এখনো ব্যথার কারণ খুঁজছেন। | The doctors are still looking for the cause of the pain.
+v sich erholen | জিশ এয়ারহোলেন | সেরে ওঠা, বিশ্রাম নিয়ে চাঙ্গা হওয়া | to recover, to rest | erhole mich, erholst dich, erholt sich, erholen uns, erholt euch, erholen sich | erholt
+= Nach der Operation hat sie sich schnell erholt. | অপারেশনের পরে তিনি দ্রুত সেরে উঠেছেন। | After the operation she recovered quickly.
+v achten auf | আখটেন আউফ | খেয়াল রাখা | to pay attention to | achte, achtest, achtet, achten, achtet, achten | geachtet
+= Achten Sie auf genug Schlaf und viel Wasser. | যথেষ্ট ঘুম আর বেশি পানির দিকে খেয়াল রাখুন। | Make sure you get enough sleep and plenty of water.
+v vermeiden | ফেয়ারমাইডেন | এড়িয়ে চলা | to avoid | vermeide, vermeidest, vermeidet, vermeiden, vermeidet, vermeiden | vermieden
+= Sie sollten Zucker und süße Getränke vermeiden. | আপনার চিনি আর মিষ্টি পানীয় এড়িয়ে চলা উচিত। | You should avoid sugar and sweet drinks.
+v zunehmen | ৎসুনেমেন | ওজন বাড়া | to put on weight | nehme zu, nimmst zu, nimmt zu, nehmen zu, nehmt zu, nehmen zu | zugenommen
+= Im Winter nehme ich immer ein bisschen zu. | শীতকালে আমার সবসময় একটু ওজন বাড়ে। | In winter I always put on a little weight.
+o বিপরীত: abnehmen (ওজন কমা)। | Opposite: abnehmen (to lose weight).
+
+#L vocab
+T শব্দ: শরীর ও স্বাস্থ্যের আরও শব্দ | Words: more body and health words
+n das Knie | ডাস ক্নী | হাঁটু | knee | n | die Knie
+= Beim Fußball habe ich mich am Knie verletzt. | ফুটবল খেলতে গিয়ে হাঁটুতে আঘাত পেয়েছি। | I hurt my knee playing football.
+n der Diabetes | ডের ডিয়াবেটেস | ডায়াবেটিস | diabetes | m | -
+= Mein Onkel hat Diabetes und darf keinen Zucker essen. | আমার চাচার ডায়াবেটিস আছে, তিনি চিনি খেতে পারেন না। | My uncle has diabetes and is not allowed to eat sugar.
+v messen | মেসেন | মাপা | to measure | messe, misst, misst, messen, messt, messen | gemessen
+= Die Ärztin misst meinen Blutdruck. | ডাক্তার আমার রক্তচাপ মাপছেন। | The doctor is measuring my blood pressure.
+v abgeben | আপগেবেন | জমা দেওয়া | to hand in | gebe ab, gibst ab, gibt ab, geben ab, gebt ab, geben ab | abgegeben
+= Das Formular können Sie an der Rezeption abgeben. | ফর্মটা আপনি রিসেপশনে জমা দিতে পারেন। | You can hand in the form at reception.
+v drücken | ড্র্যুকেন | চাপ দেওয়া | to press | drücke, drückst, drückt, drücken, drückt, drücken | gedrückt
+= Drücken Sie hier, dann geht die Tür auf. | এখানে চাপ দিন, তাহলে দরজা খুলবে। | Press here and the door opens.
+v husten | হুস্টেন | কাশা | to cough | huste, hustest, hustet, husten, hustet, husten | gehustet
+= Mein Sohn hustet seit drei Tagen. | আমার ছেলে তিন দিন ধরে কাশছে। | My son has been coughing for three days.
+d spätestens | শপেটেস্টেন্স | সবচেয়ে দেরি হলেও, সর্বোচ্চ | at the latest
+= Bitte kommen Sie spätestens um acht Uhr. | দয়া করে সবচেয়ে দেরি হলেও আটটার মধ্যে আসুন। | Please come at eight o'clock at the latest.
+d genug | গেনুগ | যথেষ্ট | enough
+= Trinken Sie genug Wasser, besonders im Sommer. | যথেষ্ট পানি পান করুন, বিশেষ করে গ্রীষ্মে। | Drink enough water, especially in summer.
+a freundlich | ফ্রয়েন্টলিশ | বন্ধুসুলভ, ভদ্র | friendly
+= Die Krankenpfleger hier sind sehr freundlich. | এখানকার নার্সরা খুব বন্ধুসুলভ। | The nurses here are very friendly.
+a geschlossen | গেশ্লোসেন | বন্ধ | closed
+= Am Sonntag ist die Apotheke geschlossen. | রবিবার ফার্মেসি বন্ধ থাকে। | The pharmacy is closed on Sunday.
+
+#L phrases
+T বাক্যাংশ: ডাক্তারের সাথে কথা | Phrases: talking to the doctor
+p Seit wann haben Sie die Beschwerden? | জাইট ভান হাবেন জি ডী বেশভের্ডেন | কবে থেকে আপনার এই সমস্যা? | Since when have you had these complaints?
+= Seit wann haben Sie die Beschwerden im Rücken? | কবে থেকে আপনার পিঠে এই সমস্যা? | Since when have you had the back pain?
+p Ich habe seit drei Tagen Fieber. | ইশ হাবে জাইট ড্রাই টাগেন ফীবার | তিন দিন ধরে আমার জ্বর। | I have had a fever for three days.
+= Ich habe seit drei Tagen Fieber und kann nicht schlafen. | তিন দিন ধরে আমার জ্বর, আর ঘুমাতে পারছি না। | I have had a fever for three days and can't sleep.
+p Es tut hier weh, wenn ich drücke. | এস টুট হীর ভে, ভেন ইশ ড্র্যুকে | চাপ দিলে এখানে ব্যথা করে। | It hurts here when I press.
+= Es tut hier links weh, wenn ich drücke. | চাপ দিলে এখানে বাঁ দিকে ব্যথা করে। | It hurts here on the left when I press.
+p Ich bin allergisch gegen … | ইশ বিন আলের্গিশ গেগেন … | … -এ আমার অ্যালার্জি আছে। | I am allergic to …
+= Ich bin allergisch gegen Milch. | দুধে আমার অ্যালার্জি আছে। | I am allergic to milk.
+p Wie oft muss ich die Tabletten nehmen? | ভী অফট মুস ইশ ডী টাবলেটেন নেমেন | ট্যাবলেট কতবার খেতে হবে? | How often do I have to take the tablets?
+= Wie oft muss ich die Tabletten nehmen, vor oder nach dem Essen? | ট্যাবলেট কতবার খেতে হবে, খাওয়ার আগে না পরে? | How often do I have to take the tablets, before or after meals?
+p Werden Sie bald wieder gesund! | ভের্ডেন জি বাল্ট ভীডার গেজুন্ট | শিগগির সুস্থ হয়ে উঠুন! | Get well soon!
+= Herr Klein, ich habe gehört, Sie sind krank. Werden Sie bald wieder gesund! | হের ক্লাইন, শুনলাম আপনি অসুস্থ। শিগগির সুস্থ হয়ে উঠুন! | Mr Klein, I heard you are ill. Get well soon!
+p Ich möchte eine zweite Meinung hören. | ইশ ম্যোশটে আইনে ৎসভাইটে মাইনুং হ্যোরেন | আমি আরেকজন ডাক্তারের মত শুনতে চাই। | I would like to hear a second opinion.
+= Vor der Operation möchte ich eine zweite Meinung hören. | অপারেশনের আগে আমি আরেকজন ডাক্তারের মত শুনতে চাই। | Before the operation I would like to hear a second opinion.
+p Muss ich nüchtern kommen? | মুস ইশ ন্যুশটার্ন কমেন | আমাকে কি খালি পেটে আসতে হবে? | Do I have to come on an empty stomach?
+= Muss ich zur Untersuchung nüchtern kommen? | পরীক্ষার জন্য কি খালি পেটে আসতে হবে? | Do I have to come for the examination on an empty stomach?
+p Ich brauche einen Dolmetscher. | ইশ ব্রাউখে আইনেন ডোলমেচার | আমার একজন দোভাষী লাগবে। | I need an interpreter.
+= Für das Gespräch mit dem Arzt brauche ich einen Dolmetscher. | ডাক্তারের সাথে কথা বলার জন্য আমার একজন দোভাষী লাগবে। | I need an interpreter for the conversation with the doctor.
+p Mir ist übel. | মীর ইস্ট ঊবেল | আমার বমি বমি লাগছে। | I feel sick.
+= Mir ist übel, und ich habe Kopfschmerzen. | আমার বমি বমি লাগছে, আর মাথাব্যথা করছে। | I feel sick and I have a headache.
+
+#L sentences
+T বাক্য: লক্ষণ আর পরামর্শ | Sentences: symptoms and advice
+s Der Arzt, bei dem ich war, hat mir Ruhe verschrieben. | ডের আর্ৎস্ট, বাই ডেম ইশ ভার, হাট মীর রুয়ে ফেয়ারশ্রীবেন | যে ডাক্তারের কাছে আমি গিয়েছিলাম, তিনি আমাকে বিশ্রাম নিতে বলেছেন। | The doctor I went to prescribed rest.
+= Der Arzt, bei dem ich gestern war, hat mir eine Woche Ruhe verschrieben. | গতকাল যে ডাক্তারের কাছে গিয়েছিলাম, তিনি আমাকে এক সপ্তাহ বিশ্রাম নিতে বলেছেন। | The doctor I went to yesterday prescribed a week of rest.
+s Das ist die Klinik, in der meine Schwester arbeitet. | ডাস ইস্ট ডী ক্লীনিক, ইন ডের মাইনে শ্ভেস্টার আর্বাইটেট | এটা সেই ক্লিনিক, যেখানে আমার বোন কাজ করে। | This is the clinic where my sister works.
+= Das ist die Klinik, in der meine Schwester als Krankenpflegerin arbeitet. | এটা সেই ক্লিনিক, যেখানে আমার বোন নার্স হিসেবে কাজ করে। | This is the clinic where my sister works as a nurse.
+s Die Medikamente, die ich nehme, machen mich müde. | ডী মেডিকামেন্টে, ডী ইশ নেমে, মাখেন মিশ ম্যুডে | যে ওষুধগুলো আমি খাই, সেগুলো আমাকে ক্লান্ত করে। | The medicines I take make me tired.
+= Die Medikamente, die ich gegen die Allergie nehme, machen mich müde. | অ্যালার্জির জন্য যে ওষুধগুলো খাই, সেগুলো আমাকে ক্লান্ত করে। | The medicines I take for the allergy make me tired.
+s Du solltest weniger Zucker essen. | ডু জোল্টেস্ট ভেনিগার ৎসুকার এসেন | তোমার কম চিনি খাওয়া উচিত। | You should eat less sugar.
+= Du solltest weniger Zucker essen und mehr zu Fuß gehen. | তোমার কম চিনি খাওয়া আর বেশি হাঁটা উচিত। | You should eat less sugar and walk more.
+s Wegen der Grippe konnte ich nicht zur Arbeit gehen. | ভেগেন ডের গ্রিপে কোন্টে ইশ নিশট ৎসুর আর্বাইট গেয়েন | ফ্লুর কারণে আমি কাজে যেতে পারিনি। | Because of the flu I couldn't go to work.
+= Wegen der Grippe konnte ich eine Woche nicht zur Arbeit gehen. | ফ্লুর কারণে আমি এক সপ্তাহ কাজে যেতে পারিনি। | Because of the flu I couldn't go to work for a week.
+s Ich schlafe schlecht, weil ich so viel Stress habe. | ইশ শ্লাফে শ্লেশট, ভাইল ইশ জো ফীল শট্রেস হাবে | আমার এত চাপ যে ঘুম ভালো হয় না। | I sleep badly because I have so much stress.
+= Ich schlafe seit Wochen schlecht, weil ich bei der Arbeit so viel Stress habe. | কাজে এত চাপ যে কয়েক সপ্তাহ ধরে আমার ঘুম ভালো হয় না। | I have been sleeping badly for weeks because I have so much stress at work.
+s Ihre Werte sind zum Glück normal. | ঈরে ভের্টে জিন্ড ৎসুম গ্ল্যুক নরমাল | সৌভাগ্যবশত আপনার পরীক্ষার ফল স্বাভাবিক। | Fortunately your results are normal.
+= Wir haben Ihr Blut untersucht, Ihre Werte sind zum Glück normal. | আমরা আপনার রক্ত পরীক্ষা করেছি, সৌভাগ্যবশত ফল স্বাভাবিক। | We have tested your blood; fortunately your results are normal.
+s Ich muss mich operieren lassen. | ইশ মুস মিশ অপেরীরেন লাসেন | আমাকে অপারেশন করাতে হবে। | I have to have an operation.
+= Im Mai muss ich mich am Knie operieren lassen. | মে মাসে আমাকে হাঁটুর অপারেশন করাতে হবে। | In May I have to have an operation on my knee.
+
+#L grammar
+T ব্যাকরণ: Relativsatz — dem, der, denen আর প্রিপোজিশন | Grammar: relative clauses — dem, der, denen and prepositions
+EB ১) কিছু ক্রিয়া Dativ চায় (helfen, danken, gefallen, gehören)। Relativsatz-এ তখন Dativ-এর Relativpronomen: পুং ও ক্লীব dem, স্ত্রী der, বহুবচন denen। Der Arzt hilft mir. → der Arzt, der mir hilft (কর্তা)। Ich helfe dem Patienten. → der Patient, dem ich helfe (Dativ)।
+EB ২) খেয়াল করুন: বহুবচনের Dativ হলো denen — 'den' নয়! die Kinder, denen ich helfe।
+EB ৩) প্রিপোজিশন (mit, bei, von, zu, in, über, für …) থাকলে সেটা Relativpronomen-এর ঠিক আগে বসে। কারক ঠিক করে প্রিপোজিশন: mit/bei/von/zu + Dativ: der Arzt, bei dem ich war; die Kollegin, mit der ich spreche। für/über + Akkusativ: das Problem, über das wir sprechen; der Kollege, für den ich arbeite।
+EB ৪) জায়গার জন্য: in dem / in der, অথবা সহজে wo: die Stadt, in der ich wohne = die Stadt, wo ich wohne।
+EB ৫) কীভাবে বানাবেন: দ্বিতীয় বাক্যে প্রিপোজিশন + বিশেষ্য খুঁজুন (Ich war bei dem Arzt)। তারপর bei dem Arzt → bei dem, আর ক্রিয়া শেষে: der Arzt, bei dem ich war।
+EE 1) Some verbs need the dative (helfen, danken, gefallen, gehören). In a relative clause you then use the dative relative pronoun: masculine and neuter dem, feminine der, plural denen. Der Arzt hilft mir. → der Arzt, der mir hilft (subject). Ich helfe dem Patienten. → der Patient, dem ich helfe (dative).
+EE 2) Note: the plural dative is denen — not 'den'! die Kinder, denen ich helfe.
+EE 3) A preposition (mit, bei, von, zu, in, über, für …) comes right before the relative pronoun. The preposition decides the case: mit/bei/von/zu + dative: der Arzt, bei dem ich war; die Kollegin, mit der ich spreche. für/über + accusative: das Problem, über das wir sprechen; der Kollege, für den ich arbeite.
+EE 4) For places: in dem / in der, or simply wo: die Stadt, in der ich wohne = die Stadt, wo ich wohne.
+EE 5) How to build it: find the preposition + noun in the second sentence (Ich war bei dem Arzt). Then bei dem Arzt → bei dem, and the verb at the end: der Arzt, bei dem ich war.
+TB  ; পুং / m ; স্ত্রী / f ; ক্লীব / n ; বহু / pl
+TB Nominativ ; der ; die ; das ; die
+TB Akkusativ ; den ; die ; das ; die
+TB Dativ ; dem ; der ; dem ; denen
+p der Patient, dem ich helfe | ডের পাৎসিয়েন্ট, ডেম ইশ হেল্ফে | Dativ-এ পুংলিঙ্গের সম্বন্ধবাচক সর্বনাম: dem | dative masculine: dem
+= Der Mann, dem ich den Weg gezeigt habe, war sehr freundlich. | যে লোকটাকে আমি রাস্তা দেখিয়েছি, তিনি খুব বন্ধুসুলভ ছিলেন। | The man I showed the way to was very friendly.
+p die Kinder, denen ich helfe | ডী কিন্ডার, ডেনেন ইশ হেল্ফে | Dativ বহুবচন: denen | dative plural: denen
+= Die Nachbarn, denen ich beim Umzug geholfen habe, haben mich eingeladen. | যে প্রতিবেশীদের আমি বাসা বদলে সাহায্য করেছি, তাঁরা আমাকে দাওয়াত দিয়েছেন। | The neighbours I helped with the move have invited me.
+p der Arzt, bei dem ich war | ডের আর্ৎস্ট, বাই ডেম ইশ ভার | প্রিপোজিশন + dem | preposition + dem
+= Die Praxis, bei der ich heute war, ist am Mittwoch geschlossen. | আজ যে চেম্বারে গিয়েছিলাম, সেটা বুধবার বন্ধ থাকে। | The surgery I went to today is closed on Wednesdays.
+p die Kollegin, mit der ich spreche | ডী কোলেগিন, মিট ডের ইশ শপ্রেখে | mit + der (স্ত্রী Dativ) | mit + der (feminine dative)
+= Die Ärztin, mit der ich gesprochen habe, kommt aus Indien. | যে ডাক্তারের সাথে আমি কথা বলেছি, তিনি ভারত থেকে এসেছেন। | The doctor I spoke to comes from India.
+p das Problem, über das wir sprechen | ডাস প্রোব্লেম, ঊবার ডাস ভীর শপ্রেখেন | über-এর পরে কর্মকারক (Akkusativ) | über + accusative
+= Das Thema, über das wir heute sprechen, ist gesunder Schlaf. | আজ যে বিষয়ে আমরা কথা বলছি, তা হলো সুস্থ ঘুম। | The topic we are talking about today is healthy sleep.
+p die Stadt, in der ich wohne | ডী শটাট, ইন ডের ইশ ভোনে | জায়গা: in der = wo | place: in der = wo
+= Die Stadt, in der ich wohne, hat ein sehr großes Krankenhaus. | যে শহরে আমি থাকি, সেখানে খুব বড় একটা হাসপাতাল আছে। | The town I live in has a very big hospital.
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | helfen + Dativ, die Kinder (বহু) → denen। | helfen takes the dative, die Kinder (plural) → denen. | Die Kinder, ___ ich bei den Hausaufgaben helfe, sind sehr nett. | denen
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | bei + Dativ, der Zahnarzt (পুং) → dem। | bei + dative, der Zahnarzt (m) → dem. | Der Zahnarzt, bei ___ ich war, ist sehr gut. | dem
+X mcq grammar | সঠিক রূপটি বেছে নিন: 'Die Kollegin, ___ ich oft spreche, ist krank.' | Choose the right form: 'Die Kollegin, ___ ich oft spreche, ist krank.' | sprechen mit + Dativ, স্ত্রী → mit der। | sprechen mit + dative, feminine → mit der. |  | mit die ;; mit der ;; mit dem | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | in + der (die Stadt), ক্রিয়া (wohne) শেষে। | in + der (die Stadt), verb (wohne) at the end. | Das ist die Stadt, in der ich wohne.
+
+#L reading
+T পড়া: স্বাস্থ্য পত্রিকা — কাজের চাপ আর ঘুম | Reading: health magazine — work stress and sleep
+RT Immer müde? Tipps für einen gesunden Schlaf
+RT Viele Menschen, die in Schichten arbeiten, schlafen schlecht. Das ist nicht nur unangenehm, sondern auch gefährlich: Wer zu wenig schläft, macht mehr Fehler und hat öfter Unfälle. Auf Dauer kann schlechter Schlaf auch zu Krankheiten wie Bluthochdruck oder Diabetes führen. Die Ärztin Dr. Petra Lange, mit der wir gesprochen haben, gibt einige einfache Tipps. Erstens: Gehen Sie möglichst immer zur gleichen Zeit ins Bett, auch am Wochenende. Zweitens: Benutzen Sie eine Stunde vor dem Schlafen kein Handy, denn das helle Licht hält wach. Drittens: Trinken Sie am Abend keinen Kaffee und keinen schwarzen Tee. Viertens: Ein kurzer Spaziergang nach dem Abendessen hilft vielen Menschen beim Einschlafen. „Patienten, denen diese Tipps nicht helfen, sollten zum Hausarzt gehen“, sagt Dr. Lange. „Manchmal steckt eine Krankheit hinter dem schlechten Schlaf, die man behandeln kann.“
+RB সবসময় ক্লান্ত? সুস্থ ঘুমের পরামর্শ
+RB শিফটে কাজ করা অনেক মানুষের ঘুম ভালো হয় না। এটা শুধু অস্বস্তিকর নয়, বিপজ্জনকও: যে কম ঘুমায়, সে বেশি ভুল করে আর বেশি দুর্ঘটনায় পড়ে। দীর্ঘ সময় ধরে খারাপ ঘুম উচ্চ রক্তচাপ বা ডায়াবেটিসের মতো রোগও ডেকে আনতে পারে। ডাক্তার পেত্রা লাঙ্গে, যাঁর সাথে আমরা কথা বলেছি, কয়েকটা সহজ পরামর্শ দিয়েছেন। প্রথমত: সম্ভব হলে সবসময় একই সময়ে বিছানায় যান, সপ্তাহান্তেও। দ্বিতীয়ত: ঘুমানোর এক ঘণ্টা আগে মোবাইল ব্যবহার করবেন না, কারণ উজ্জ্বল আলো জাগিয়ে রাখে। তৃতীয়ত: সন্ধ্যায় কফি বা কালো চা খাবেন না। চতুর্থত: রাতের খাবারের পরে অল্প হাঁটা অনেকের ঘুম আসতে সাহায্য করে। „যে রোগীদের এই পরামর্শে কাজ হয় না, তাঁদের হাউসআর্ৎস্টের কাছে যাওয়া উচিত“, বলেন ডা. লাঙ্গে। „কখনো কখনো খারাপ ঘুমের পেছনে এমন রোগ থাকে, যার চিকিৎসা করা যায়।“
+RE Always tired? Tips for healthy sleep
+RE Many people who work in shifts sleep badly. That is not only unpleasant but also dangerous: people who sleep too little make more mistakes and have more accidents. In the long term, poor sleep can also lead to illnesses such as high blood pressure or diabetes. The doctor Dr Petra Lange, whom we spoke to, gives some simple tips. First: if possible, always go to bed at the same time, even at weekends. Second: do not use your phone for an hour before sleeping, because the bright light keeps you awake. Third: do not drink coffee or black tea in the evening. Fourth: a short walk after dinner helps many people fall asleep. "Patients whom these tips do not help should go to their family doctor," says Dr Lange. "Sometimes there is an illness behind poor sleep that can be treated."
+a gefährlich | গেফেয়ারলিশ | বিপজ্জনক | dangerous
+= Zu wenig Schlaf ist beim Fahren sehr gefährlich. | গাড়ি চালানোর সময় কম ঘুম খুব বিপজ্জনক। | Too little sleep is very dangerous when driving.
+v führen zu | ফ্যুরেন ৎসু | (কোনো ফলের) দিকে নিয়ে যাওয়া | to lead to | führe, führst, führt, führen, führt, führen | geführt
+= Zu viel Zucker kann zu Diabetes führen. | বেশি চিনি ডায়াবেটিস ডেকে আনতে পারে। | Too much sugar can lead to diabetes.
+v behandeln | বেহান্ডেল্ন | চিকিৎসা করা; আচরণ করা | to treat | behandle, behandelst, behandelt, behandeln, behandelt, behandeln | behandelt
+= Die Ärztin behandelt viele Patienten aus Asien. | ডাক্তার এশিয়া থেকে আসা অনেক রোগীর চিকিৎসা করেন। | The doctor treats many patients from Asia.
+a wach | ভাখ | জেগে থাকা | awake
+= Nach der Nachtschicht bin ich oft noch lange wach. | রাতের শিফটের পরে আমি প্রায়ই অনেকক্ষণ জেগে থাকি। | After the night shift I am often awake for a long time.
+X tf reading | লেখা অনুযায়ী, কম ঘুম দুর্ঘটনার ঝুঁকি বাড়ায়। | According to the text, too little sleep increases the risk of accidents. | Wer zu wenig schläft, … hat öfter Unfälle — হ্যাঁ। | Wer zu wenig schläft, … hat öfter Unfälle — yes. | true
+X mcq reading | ঘুমের আগে মোবাইল কেন ব্যবহার করা উচিত নয়? | Why shouldn't you use your phone before sleeping? | das helle Licht hält wach = উজ্জ্বল আলো জাগিয়ে রাখে। | das helle Licht hält wach = the bright light keeps you awake. |  | Weil es zu teuer ist. ;; Weil das helle Licht wach hält. ;; Weil man dann zu viel isst. | 1
+X mcq reading | কোন রোগীদের ডাক্তারের কাছে যাওয়া উচিত? | Which patients should go to the doctor? | Patienten, denen diese Tipps nicht helfen। | Patienten, denen diese Tipps nicht helfen. |  | Alle Schichtarbeiter. ;; Patienten, denen die Tipps nicht helfen. ;; Nur Kinder. | 1
+
+#L listening
+T শোনা: হাসপাতালে ভর্তি | Listening: admission to hospital
+SL A | Guten Morgen, Herr Hossain. Ich bin Schwester Klara. Ich erkläre Ihnen kurz den Ablauf für heute. | সুপ্রভাত, হের হোসেন। আমি নার্স ক্লারা। আজকের কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি। | Good morning, Mr Hossain. I'm Nurse Klara. I'll briefly explain today's procedure to you.
+SL B | Guten Morgen. Wann ist die Operation? | সুপ্রভাত। অপারেশন কখন? | Good morning. When is the operation?
+SL A | Die Operation ist morgen um acht Uhr. Heute machen wir nur noch ein paar Untersuchungen. Um elf nehmen wir Blut ab. | অপারেশন কাল সকাল আটটায়। আজ আমরা শুধু আরও কয়েকটা পরীক্ষা করব। এগারোটায় রক্ত নেব। | The operation is tomorrow at eight o'clock. Today we'll only do a few more tests. At eleven we'll take blood.
+SL B | Darf ich heute noch etwas essen? | আজ কি আমি আর কিছু খেতে পারব? | May I still eat something today?
+SL A | Ja, bis zum Abendessen ist alles erlaubt. Ab zehn Uhr abends dürfen Sie aber nichts mehr essen und trinken. | হ্যাঁ, রাতের খাবার পর্যন্ত সব চলবে। তবে রাত দশটার পরে আর কিছু খাওয়া বা পান করা যাবে না। | Yes, everything is allowed until dinner. But from ten o'clock in the evening you may not eat or drink anything.
+SL B | Und kann meine Frau mich besuchen? | আর আমার স্ত্রী কি আমাকে দেখতে আসতে পারবেন? | And can my wife visit me?
+SL A | Natürlich. Die Besuchszeit ist von zwei bis sieben Uhr. Wenn Sie Schmerzen haben, drücken Sie einfach die Klingel neben dem Bett. | অবশ্যই। দেখা করার সময় দুইটা থেকে সাতটা। ব্যথা হলে শুধু বিছানার পাশের বেলটা চাপুন। | Of course. Visiting hours are from two to seven o'clock. If you are in pain, just press the bell next to the bed.
+n die Besuchszeit | ডি বেজুখসৎসাইট | দেখা করার সময় (হাসপাতালে) | visiting hours | f | die Besuchszeiten
+= Die Besuchszeit im Krankenhaus endet um sieben Uhr. | হাসপাতালে দেখা করার সময় সাতটায় শেষ হয়। | Visiting hours at the hospital end at seven o'clock.
+n die Klingel | ডি ক্লিঙেল | বেল, ঘণ্টি | bell, buzzer | f | die Klingeln
+= Drücken Sie die Klingel, wenn Sie Hilfe brauchen. | সাহায্য লাগলে বেলটা চাপুন। | Press the bell if you need help.
+p Ich erkläre Ihnen kurz den Ablauf. | ইশ এয়ারক্লেরে ঈনেন কুর্ৎস ডেন আপলাউফ | কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি। | I'll briefly explain the procedure to you.
+= Guten Morgen, ich erkläre Ihnen kurz den Ablauf. | সুপ্রভাত, কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি। | Good morning, I'll briefly explain the procedure to you.
+X listen_mcq listening | শুনুন: অপারেশন কখন? | Listen: when is the operation? | morgen um acht Uhr = কাল সকাল আটটায়। | morgen um acht Uhr = tomorrow at eight. | Die Operation ist morgen um acht Uhr. Heute machen wir nur noch ein paar Untersuchungen. | heute um elf ;; morgen um acht ;; morgen um zehn | 1
+X listen_mcq listening | শুনুন: কখন থেকে আর কিছু খাওয়া যাবে না? | Listen: from when may he not eat anything? | Ab zehn Uhr abends = রাত দশটা থেকে। | Ab zehn Uhr abends = from ten in the evening. | Ja, bis zum Abendessen ist alles erlaubt. Ab zehn Uhr abends dürfen Sie aber nichts mehr essen und trinken. | ab acht Uhr morgens ;; ab dem Mittagessen ;; ab zehn Uhr abends | 2
+X listen_mcq listening | শুনুন: দেখা করার সময় কখন? | Listen: what are the visiting hours? | von zwei bis sieben Uhr = দুইটা থেকে সাতটা। | von zwei bis sieben Uhr = from two to seven. | Die Besuchszeit ist von zwei bis sieben Uhr. | von zwei bis sieben ;; von acht bis elf ;; den ganzen Tag | 0
+
+#L writing
+T লেখা: বসকে অসুস্থতার খবর | Writing: telling your boss you are ill
+K আপনার বসকে ইমেইল লিখুন (৬০–৮০ শব্দ): (১) আপনি অসুস্থ — কী লক্ষণ, (২) ডাক্তার কী বলেছেন আর কতদিন কাজে আসতে পারবেন না, (৩) অসুস্থতার সনদ কখন পাঠাবেন, (৪) আপনার জরুরি কাজ কে দেখতে পারে। | Write an email to your boss (60–80 words): (1) you are ill — which symptoms, (2) what the doctor said and how long you can't come to work, (3) when you will send the sick note, (4) who can take care of your urgent work.
+M 60
+CK krank; fieber; grippe; schmerzen; erkältung | অসুস্থতা বা লক্ষণের কথা লিখেছেন | You described your illness or symptoms
+CK arzt; ärztin; praxis | ডাক্তারের কথা লিখেছেন | You mentioned the doctor
+CK bis; tage; woche | কতদিন অনুপস্থিত থাকবেন লিখেছেন | You said how long you will be away
+CK krankschreibung; bescheinigung; krankmeldung | অসুস্থতার সনদের কথা লিখেছেন | You mentioned the sick note
+CK vertreten; übernehmen; kümmern; kollege; kollegin | কাজ কে দেখবে লিখেছেন | You said who can take over
+MO Sehr geehrte Frau Weber, leider bin ich krank. Ich habe seit gestern hohes Fieber und starke Halsschmerzen. Heute Morgen war ich bei meiner Hausärztin, die mich bis Freitag krankgeschrieben hat. Die Krankschreibung schicke ich Ihnen heute noch per Post. Den Bericht, der bis Mittwoch fertig sein muss, kann meine Kollegin Shila übernehmen. Sie hat alle Unterlagen. Ich hoffe, dass ich am Montag wieder arbeiten kann. Mit freundlichen Grüßen, Imran Ahmed | সম্মানিত ফ্রাউ ভেবার, দুঃখের সাথে জানাচ্ছি, আমি অসুস্থ। গতকাল থেকে আমার খুব জ্বর আর গলায় প্রচণ্ড ব্যথা। আজ সকালে আমি আমার হাউসআর্ৎস্টিনের কাছে গিয়েছিলাম, তিনি আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন। অসুস্থতার সনদ আমি আজই ডাকে পাঠাচ্ছি। যে রিপোর্টটা বুধবারের মধ্যে শেষ করতে হবে, সেটা আমার সহকর্মী শিলা নিতে পারেন। সব কাগজ তাঁর কাছে আছে। আশা করি সোমবার আবার কাজ করতে পারব। শুভেচ্ছাসহ, ইমরান আহমেদ | Dear Ms Weber, unfortunately I am ill. Since yesterday I have had a high fever and a very sore throat. This morning I went to my family doctor, who has signed me off sick until Friday. I will post the sick note to you today. My colleague Shila can take over the report that has to be finished by Wednesday. She has all the documents. I hope that I can work again on Monday. Kind regards, Imran Ahmed
+s Meine Ärztin hat mich bis Freitag krankgeschrieben. | মাইনে এয়ার্ৎসটিন হাট মিশ বিস ফ্রাইটাগ ক্রাঙ্কগেশ্রীবেন | আমার ডাক্তার আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন। | My doctor has signed me off sick until Friday.
+= Meine Ärztin hat mich bis Freitag krankgeschrieben, ich soll viel schlafen. | আমার ডাক্তার আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন, আমাকে বেশি ঘুমাতে বলেছেন। | My doctor has signed me off sick until Friday; I should sleep a lot.
+s Ich hoffe, dass ich bald wieder arbeiten kann. | ইশ হফে, ডাস ইশ বাল্ট ভীডার আর্বাইটেন কান | আশা করি শিগগিরই আবার কাজ করতে পারব। | I hope that I can work again soon.
+= Ich hoffe, dass ich am Montag wieder arbeiten kann. | আশা করি সোমবার আবার কাজ করতে পারব। | I hope that I can work again on Monday.
+
+#L speaking
+T বলা: বন্ধুকে স্বাস্থ্যের পরামর্শ | Speaking: health advice for a friend
+K আপনার এক বন্ধু সবসময় ক্লান্ত, তার কাজের চাপ বেশি আর সে কম ঘুমায়। মাইক চেপে তাকে অন্তত তিনটা পরামর্শ দিন (du solltest …), কারণ বলুন (weil …), আর একজন ডাক্তারের কথা বলুন, যাঁর কাছে সে যেতে পারে (Relativsatz দিয়ে)। | A friend of yours is always tired, has a lot of stress at work and sleeps little. Hold the mic and give at least three pieces of advice (du solltest …), give reasons (weil …), and mention a doctor he could go to (with a relative clause).
+CK du solltest; solltest du; du musst | পরামর্শ দিয়েছেন (du solltest) | You gave advice (du solltest)
+CK schlaf; schlafen; bett | ঘুম নিয়ে কথা বলেছেন | You talked about sleep
+CK weil; denn | কারণ বলেছেন | You gave a reason
+CK bei dem; bei der; zu dem; zu der; den ich; die ich | Relativsatz দিয়ে ডাক্তারের কথা বলেছেন | You mentioned a doctor with a relative clause
+MO Du siehst wirklich müde aus. Du solltest jeden Abend zur gleichen Zeit ins Bett gehen, weil dein Körper dann besser schläft. Außerdem solltest du am Abend keinen Kaffee trinken. Und vielleicht solltest du nach der Arbeit kurz spazieren gehen. Wenn das nicht hilft, geh zu Dr. Klein. Das ist die Ärztin, bei der ich letztes Jahr war. Sie hat mir sehr geholfen. | তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে। প্রতিদিন সন্ধ্যায় একই সময়ে তোমার শুতে যাওয়া উচিত, কারণ তাহলে তোমার শরীর ভালো ঘুমায়। তাছাড়া সন্ধ্যায় তোমার কফি খাওয়া উচিত নয়। আর হয়তো কাজের পরে একটু হাঁটা উচিত। এতে কাজ না হলে ডা. ক্লাইনের কাছে যাও। ইনি সেই ডাক্তার, যাঁর কাছে আমি গত বছর গিয়েছিলাম। তিনি আমাকে অনেক সাহায্য করেছেন। | You really look tired. You should go to bed at the same time every evening because your body sleeps better then. Also you shouldn't drink coffee in the evening. And maybe you should go for a short walk after work. If that doesn't help, go to Dr Klein. She is the doctor I went to last year. She helped me a lot.
+s Du siehst wirklich müde aus. | ডু জীস্ট ভির্কলিশ ম্যুডে আউস | তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে। | You really look tired.
+= Du siehst wirklich müde aus, hast du wieder nachts gearbeitet? | তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে, আবার রাতে কাজ করেছ? | You really look tired; did you work at night again?
+s Geh doch mal zum Arzt! | গে ডখ মাল ৎসুম আর্ৎস্ট | একবার ডাক্তারের কাছে যাও! | Go and see a doctor!
+= Du hustest seit Wochen. Geh doch mal zum Arzt! | তুমি কয়েক সপ্তাহ ধরে কাশছ। একবার ডাক্তারের কাছে যাও না! | You have been coughing for weeks. Go and see a doctor!
+
+#TEST
+X mcq vocab | 'die Überweisung' ডাক্তারের কাছে কী? | What is 'die Überweisung' at the doctor's? | ডাক্তারের কাছে Überweisung = বিশেষজ্ঞের কাছে পাঠানোর কাগজ। | At the doctor's, Überweisung = a referral to a specialist. |  | রেফারাল / referral ;; প্রেসক্রিপশন / prescription ;; বিল / bill | 0
+X mcq vocab | 'Mir ist übel.' মানে কী? | What does 'Mir ist übel.' mean? | übel = বমি বমি ভাব। | übel = feeling sick (nausea). |  | আমার ঠান্ডা লাগছে। / I am cold. ;; আমার বমি বমি লাগছে। / I feel sick. ;; আমি ক্লান্ত। / I am tired. | 1
+X mcq vocab | 'sich erholen' মানে কী? | What does 'sich erholen' mean? | sich erholen = সেরে ওঠা, বিশ্রাম নিয়ে চাঙ্গা হওয়া। | sich erholen = to recover. |  | সেরে ওঠা / to recover ;; ওজন বাড়া / to put on weight ;; এড়িয়ে চলা / to avoid | 0
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | danken + Dativ, die Ärzte (বহু) → denen। | danken takes the dative, die Ärzte (plural) → denen. | Die Ärzte, ___ ich danken möchte, arbeiten auf Station drei. | denen
+X gap grammar | সঠিক Relativpronomen লিখুন। | Write the correct relative pronoun. | mit + Dativ, die Ärztin (স্ত্রী) → der। | mit + dative, die Ärztin (f) → der. | Die Ärztin, mit ___ ich gesprochen habe, kommt aus Syrien. | der
+X mcq grammar | সঠিক রূপটি বেছে নিন: 'Das Krankenhaus, in ___ ich arbeite, ist sehr groß.' | Choose the right form: 'Das Krankenhaus, in ___ ich arbeite, ist sehr groß.' | in (কোথায়?) + Dativ, ক্লীব → dem। | in (where?) + dative, neuter → dem. |  | das ;; dem ;; den | 1
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | über + Akkusativ, das Thema (ক্লীব) → über das। | über + accusative, das Thema (n) → über das. |  | Das Thema, über das wir sprechen, ist wichtig. ;; Das Thema, über dem wir sprechen, ist wichtig. ;; Das Thema, das wir über sprechen, ist wichtig. | 0
+X mcq writing | বন্ধু অসুস্থ। মেসেজে কী লিখবেন? | Your friend is ill. What do you write in a message? | Gute Besserung = দ্রুত সেরে ওঠো। | Gute Besserung = get well soon. |  | Herzlichen Glückwunsch! ;; Gute Besserung! ;; Guten Appetit! | 1
+X listen_mcq listening | শুনুন: ট্যাবলেট কতবার খেতে হবে? | Listen: how often must you take the tablets? | dreimal am Tag nach dem Essen = দিনে তিনবার খাওয়ার পরে। | dreimal am Tag nach dem Essen = three times a day after meals. | Nehmen Sie die Tabletten dreimal am Tag, immer nach dem Essen. | einmal am Tag ;; zweimal am Tag ;; dreimal am Tag | 2
+X listen_mcq listening | শুনুন: রক্ত পরীক্ষার জন্য কীভাবে আসতে হবে? | Listen: how should you come for the blood test? | nüchtern = খালি পেটে। | nüchtern = on an empty stomach. | Für die Blutabnahme kommen Sie bitte morgen früh nüchtern, also ohne Frühstück. | nach dem Frühstück ;; nüchtern, ohne Frühstück ;; am Abend | 1
+X tf reading | পড়ুন: 'Praxis Dr. Schmidt — Sprechzeiten: Mo–Fr 8–12 Uhr, Di und Do auch 15–18 Uhr.' — বুধবার বিকেলে চেম্বার খোলা। | Read: 'Praxis Dr. Schmidt — Sprechzeiten: Mo–Fr 8–12 Uhr, Di und Do auch 15–18 Uhr.' — The surgery is open on Wednesday afternoon. | বিকেলে শুধু Di (মঙ্গল) আর Do (বৃহস্পতি)। | Afternoons only on Di (Tuesday) and Do (Thursday). | false
+X mcq reading | পড়ুন: 'Bitte bringen Sie zur Vorsorge Ihre Gesundheitskarte und Ihren Impfpass mit.' — কী আনতে হবে? | Read: 'Bitte bringen Sie zur Vorsorge Ihre Gesundheitskarte und Ihren Impfpass mit.' — What must you bring? | Gesundheitskarte und Impfpass। | Gesundheitskarte und Impfpass. |  | Gesundheitskarte und Impfpass ;; Reisepass und Foto ;; Geld und Rezept | 0
+X type writing | জার্মানে লিখুন: 'তিন দিন ধরে আমার জ্বর।' | Write in German: 'I have had a fever for three days.' | seit + Dativ: seit drei Tagen। | seit + dative: seit drei Tagen. | Ich habe seit drei Tagen Fieber. ;; Ich habe seit drei Tagen Fieber ;; Seit drei Tagen habe ich Fieber.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | bei + dem (der Arzt), ক্রিয়া (war) শেষে। | bei + dem (der Arzt), verb (war) at the end. | Das ist der Arzt, bei dem ich war.

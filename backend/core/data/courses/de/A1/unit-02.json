@@ -1076,11 +1076,11 @@
       "en": "Hauptstraße 15, 50667 Köln — 50667 is the postcode, 15 the house number."
      },
      "options": [
+      "0176",
       "50667",
-      "15",
-      "0176"
+      "15"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-a1-u02-r-x3",
@@ -1228,11 +1228,11 @@
      },
      "tts": "Ich bin dreißig Jahre alt.",
      "options": [
+      "33",
       "13",
-      "30",
-      "33"
+      "30"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a1-u02-h-x2",
@@ -1488,11 +1488,11 @@
      "en": "Tens end in -zig: fünfzig = 50."
     },
     "options": [
+     "fünf",
      "fünfzehn",
-     "fünfzig",
-     "fünf"
+     "fünfzig"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u02-q03",
@@ -1507,11 +1507,11 @@
      "en": "Postleitzahl = postcode (e.g. 53111)."
     },
     "options": [
+     "রাস্তা / street",
      "পোস্ট কোড / postcode",
-     "ফোন নম্বর / phone number",
-     "রাস্তা / street"
+     "ফোন নম্বর / phone number"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u02-q04",
@@ -1556,11 +1556,11 @@
      "en": "arbeit- ends in t, so du arbeitest."
     },
     "options": [
+     "Du arbeiten viel.",
      "Du arbeitst viel.",
-     "Du arbeitest viel.",
-     "Du arbeiten viel."
+     "Du arbeitest viel."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u02-q07",
@@ -1575,11 +1575,11 @@
      "en": "For age use sein + Jahre alt."
     },
     "options": [
-     "Ich habe zwanzig Jahre.",
      "Ich bin zwanzig Jahre alt.",
-     "Ich bin zwanzig alt Jahre."
+     "Ich bin zwanzig alt Jahre.",
+     "Ich habe zwanzig Jahre."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u02-q08",
@@ -1595,11 +1595,11 @@
     },
     "tts": "Meine Nummer ist null eins sieben sechs, vier fünf null zwei.",
     "options": [
-     "0176 4502",
      "0176 4520",
-     "0167 4502"
+     "0167 4502",
+     "0176 4502"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u02-q09",
@@ -1615,11 +1615,11 @@
     },
     "tts": "Ich bin neunzehn Jahre alt.",
     "options": [
-     "9",
      "19",
-     "90"
+     "90",
+     "9"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u02-q10",
@@ -1668,11 +1668,11 @@
      "en": "Alter = age: 27."
     },
     "options": [
-     "17",
      "27",
-     "72"
+     "72",
+     "17"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u02-q13",

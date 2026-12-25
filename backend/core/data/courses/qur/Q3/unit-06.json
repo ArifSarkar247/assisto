@@ -162,12 +162,12 @@
       "en": "Which tajweed rule is here? ⁨مَّأْكُولٍۭ⁩"
      },
      "options": [
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
       "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
       "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
-      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
-      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": {
       "bn": "⁨مَّأْكُولٍۭ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
       "en": "⁨مَّأْكُولٍۭ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
@@ -182,12 +182,12 @@
       "en": "Which tajweed rule is here? ⁨عَبَدتُّمْ⁩"
      },
      "options": [
-      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
       "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
       "চিকন র (তারকীক) / Light ra (tarqiq)",
-      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": {
       "bn": "⁨عَبَدتُّمْ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
       "en": "⁨عَبَدتُّمْ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
@@ -202,12 +202,12 @@
       "en": "How is it read? ⁨مَا خَلَقَ⁩"
      },
      "options": [
+      "আবা-বী--ল্‌",
       "মা- খালাক্ব্‌",
       "মা’কূ--ল্‌",
-      "‘আবাত্তুম্‌",
-      "আবা-বী--ল্‌"
+      "‘আবাত্তুম্‌"
      ],
-     "answer": 0,
+     "answer": 1,
      "explain": {
       "bn": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌",
       "en": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌"
@@ -363,12 +363,12 @@
       "en": "Which tajweed rule is here? ⁨تَوَّابًۢا⁩"
      },
      "options": [
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
       "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
-      "চিকন র (তারকীক) / Light ra (tarqiq)",
-      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+      "চিকন র (তারকীক) / Light ra (tarqiq)"
      ],
-     "answer": 1,
+     "answer": 2,
      "explain": {
       "bn": "⁨تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
       "en": "⁨تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
@@ -383,12 +383,12 @@
       "en": "Which tajweed rule is here? ⁨كَانَ تَوَّابًۢا⁩"
      },
      "options": [
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
       "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts",
       "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
-      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "⁨كَانَ تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
       "en": "⁨كَانَ تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
@@ -403,12 +403,12 @@
       "en": "How is it read? ⁨طُوًى⁩"
      },
      "options": [
-      "ছব্বা-",
       "ত্বুওয়া-",
       "শাক্ক্বা-",
-      "মা’কূ--ল্‌"
+      "মা’কূ--ল্‌",
+      "ছব্বা-"
      ],
-     "answer": 1,
+     "answer": 0,
      "explain": {
       "bn": "⁨طُوًى⁩ = ত্বুওয়া-",
       "en": "⁨طُوًى⁩ = ত্বুওয়া-"
@@ -584,12 +584,12 @@
       "en": "Which tajweed rule is here? ⁨ذَاتَ لَهَبٍ⁩"
      },
      "options": [
-      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
-      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
       "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": {
       "bn": "⁨ذَاتَ لَهَبٍ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
       "en": "⁨ذَاتَ لَهَبٍ⁩: Strong qalqalah — a stronger bounce when stopping."
@@ -604,12 +604,12 @@
       "en": "How is it read? ⁨إِذَا وَقَبَ⁩"
      },
      "options": [
+      "মা- খালাক্ব্‌",
       "মা’কূ--ল্‌",
       "‘আবাত্তুম্‌",
-      "ইযা- ওয়াক্বব্‌",
-      "মা- খালাক্ব্‌"
+      "ইযা- ওয়াক্বব্‌"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "⁨إِذَا وَقَبَ⁩ = ইযা- ওয়াক্বব্‌",
       "en": "⁨إِذَا وَقَبَ⁩ = ইযা- ওয়াক্বব্‌"
@@ -765,12 +765,12 @@
       "en": "Which tajweed rule is here? ⁨وَلِىَ دِينِ⁩"
      },
      "options": [
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": {
       "bn": "⁨وَلِىَ دِينِ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
       "en": "⁨وَلِىَ دِينِ⁩: Madd arid — stopping makes it 2/4/6 counts."
@@ -785,12 +785,12 @@
       "en": "Which tajweed rule is here? ⁨فِى تَضْلِيلٍ⁩"
      },
      "options": [
-      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
-      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
       "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
-      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩"
      ],
-     "answer": 0,
+     "answer": 2,
      "explain": {
       "bn": "⁨فِى تَضْلِيلٍ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
       "en": "⁨فِى تَضْلِيلٍ⁩: Madd arid — stopping makes it 2/4/6 counts."
@@ -970,12 +970,12 @@
      "en": "Which tajweed rule is here? ⁨وَمَا كَسَبَ⁩"
     },
     "options": [
-     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
-     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza",
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a"
     ],
-    "answer": 2,
+    "answer": 1,
     "explain": {
      "bn": "⁨وَمَا كَسَبَ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
      "en": "⁨وَمَا كَسَبَ⁩: Strong qalqalah — a stronger bounce when stopping."
@@ -990,12 +990,12 @@
      "en": "Which tajweed rule is here? ⁨وَلِىَ دِينِ⁩"
     },
     "options": [
-     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
-     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
     ],
-    "answer": 3,
+    "answer": 2,
     "explain": {
      "bn": "⁨وَلِىَ دِينِ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
      "en": "⁨وَلِىَ دِينِ⁩: Madd arid — stopping makes it 2/4/6 counts."
@@ -1030,12 +1030,12 @@
      "en": "Which tajweed rule is here? ⁨كَانَ تَوَّابًۢا⁩"
     },
     "options": [
-     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
-     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
-     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "⁨كَانَ تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
      "en": "⁨كَانَ تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
@@ -1070,12 +1070,12 @@
      "en": "Which tajweed rule is here? ⁨فِى تَضْلِيلٍ⁩"
     },
     "options": [
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
-     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨فِى تَضْلِيلٍ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
      "en": "⁨فِى تَضْلِيلٍ⁩: Madd arid — stopping makes it 2/4/6 counts."
@@ -1090,12 +1090,12 @@
      "en": "How is it read? ⁨مَا خَلَقَ⁩"
     },
     "options": [
+     "আবা-বী--ল্‌",
      "মা- খালাক্ব্‌",
      "মা’কূ--ল্‌",
-     "‘আবাত্তুম্‌",
-     "আবা-বী--ল্‌"
+     "‘আবাত্তুম্‌"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌",
      "en": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌"
@@ -1110,12 +1110,12 @@
      "en": "How is it read? ⁨طُوًى⁩"
     },
     "options": [
-     "ছব্বা-",
-     "ত্বুওয়া-",
      "শাক্ক্বা-",
-     "ওয়ামা- কাসাব্‌"
+     "ওয়ামা- কাসাব্‌",
+     "ছব্বা-",
+     "ত্বুওয়া-"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "⁨طُوًى⁩ = ত্বুওয়া-",
      "en": "⁨طُوًى⁩ = ত্বুওয়া-"
