@@ -859,9 +859,15 @@ void registerTrainProofFlows() {
     late Map<String, dynamic> st1, st2;
     await f.step('my check-in + another rider agrees -> +10; 55 km away -> 0 (server)', () async {
       final v = await f.net(() => _api(f).getJson('/train/$_no/live?date=$_date'));
-      final st = [for (final x in (_m(v['line'])['stations'] as List)) _m(x)];
+      // stations with a position (passing stations on the line may have none)
+      final st = [
+        for (final x in (_m(v['line'])['stations'] as List? ?? const []))
+          if (_m(x)['lat'] is num && _m(x)['lng'] is num) _m(x)
+      ];
+      if (st.length < 3) throw TestFailure('fewer than 3 stations with a position: ${st.length}');
       st1 = st[1];
       st2 = st[2];
+      f.note('check-in at ${st1['id']}, far report at ${st2['id']}');
       final me = _api(f);
       final a = await f.net(() => me.postJson('/train/$_no/checkin', {
             'date': _date, 'station_id': st1['id'], 'kind': 'left',
