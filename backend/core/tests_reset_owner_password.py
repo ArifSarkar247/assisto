@@ -29,8 +29,9 @@ class ResetOwnerPasswordTests(TestCase):
     def test_lists_only_panel_accounts_and_never_prints_the_password(self):
         new = "Very-Strong-Pass-2027!"
         out = self._run(["1", "n"], [new, new])
-        self.assertIn("boss_ci", out)
-        self.assertNotIn("plain_user", out)
+        self.assertIn("boss@example.com", out)
+        self.assertNotIn("p@example.com", out)
+        self.assertEqual(out.count("boss@example.com"), 2)  # list line + OK line, never doubled
         self.assertNotIn(new, out)
         self.owner.refresh_from_db()
         self.assertTrue(self.owner.check_password(new))
