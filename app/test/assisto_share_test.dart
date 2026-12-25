@@ -521,6 +521,118 @@ void main() {
     });
   });
 
+  group('v1.1: buy zone, every target, score, live refresh', () {
+    Map<String, dynamic> sig({int hit = 0}) => {
+          'kind': 'signal',
+          'title': 'GP - Grameenphone',
+          'badge': {'text': hit > 0 ? 'Target 1 hit' : 'Open', 'tone': hit > 0 ? 'good' : 'info'},
+          'levels': {
+            'side': 'buy',
+            'entry': 314,
+            'stop_loss': 300,
+            'target': 330,
+            'buy_zone_low': 316,
+            'buy_zone_high': 312, // swapped on purpose: the app orders them
+            'targets': [330, {'value': 345}],
+            'targets_hit': hit,
+          },
+          'score': 78,
+          'lines': [
+            {'text': 'Buy zone 312-316', 'role': 'zone'},
+            {'text': 'Target 2: 345', 'role': 'targets'},
+            {'text': 'Score 78/100', 'role': 'score'},
+            {'text': 'Volume twice the average'},
+          ],
+          'state_url': '/api/v1/share/cards/9',
+        };
+
+    test('parser: zone, targets, hit count, score bounds', () {
+      final c = card(sig(hit: 1));
+      expect(c.levels!.zoneLow, 312);
+      expect(c.levels!.zoneHigh, 316);
+      expect(c.levels!.targets.map((t) => t.value), [330, 345]);
+      expect(c.levels!.targets.map((t) => t.hit), [true, false]);
+      expect(c.score, 78);
+      expect(card({'kind': 'signal', 'score': 140}).score, isNull);
+      expect(card({'kind': 'signal', 'score': 'x'}).score, isNull);
+      // half a zone is no zone
+      expect(card({'kind': 'signal', 'levels': {'entry': 5, 'buy_zone_low': 4}}).levels!.hasZone, isFalse);
+    });
+
+    testWidgets('new fields replace entry / single target; role lines hidden', (tester) async {
+      await tester.pumpWidget(app(ShareCardView(card: card(sig()), api: FakeShareApi())));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('share-level-zone')), findsOneWidget);
+      expect(find.byKey(const ValueKey('share-level-entry')), findsNothing);
+      expect(find.text('312–316'), findsOneWidget);
+      expect(find.byKey(const ValueKey('share-level-target-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('share-level-target-2')), findsOneWidget);
+      expect(find.byKey(const ValueKey('share-level-target')), findsNothing);
+      expect(find.byKey(const ValueKey('share-card-score')), findsOneWidget);
+      expect(find.text('78/100'), findsOneWidget);
+      expect(find.text('Buy zone 312-316'), findsNothing);
+      expect(find.text('Score 78/100'), findsNothing);
+      expect(find.text('Volume twice the average'), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
+    });
+
+    testWidgets('without v1.1 fields the role lines stay (old server)', (tester) async {
+      final j = sig()..remove('score');
+      (j['levels'] as Map).removeWhere((k, _) => '$k'.startsWith('buy_zone') || '$k'.startsWith('targets'));
+      await tester.pumpWidget(app(ShareCardView(card: card(j), api: FakeShareApi())));
+      expect(find.byKey(const ValueKey('share-level-entry')), findsOneWidget);
+      expect(find.text('Buy zone 312-316'), findsOneWidget);
+      expect(find.text('Score 78/100'), findsOneWidget);
+    });
+
+    testWidgets('a reached target is ticked; Bangla digits in labels', (tester) async {
+      await tester.pumpWidget(app(ShareCardView(card: card(sig(hit: 1)), api: FakeShareApi()),
+          locale: const Locale('bn')));
+      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      expect(find.text(bnDigits('78/100')), findsOneWidget);
+    });
+
+    testWidgets('refetchVisible: a TP reply in the open chat updates the status', (tester) async {
+      ShareCardView.refreshAll();
+      final api = FakeShareApi();
+      api.states['/share/cards/9'] = ShareResult(200, {'ok': true, 'card': sig()});
+      await tester.pumpWidget(app(ShareCardView(card: card(sig()), api: api)));
+      await tester.pump();
+      expect(api.gets.length, 1);
+      expect(find.text('Open'), findsOneWidget);
+      api.states['/share/cards/9'] = ShareResult(200, {'ok': true, 'card': sig(hit: 1)});
+      ShareCardView.refetchVisible();
+      await tester.pump();
+      await tester.pump();
+      expect(api.gets.length, 2);
+      expect(find.text('Target 1 hit'), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    });
+
+    testWidgets('a deleted card (hidden in the fresh state) disappears live', (tester) async {
+      ShareCardView.refreshAll();
+      final api = FakeShareApi();
+      api.states['/share/cards/9'] = ShareResult(200, {'ok': true, 'card': sig()});
+      await tester.pumpWidget(app(ShareCardView(card: card(sig()), api: api)));
+      await tester.pump();
+      api.states['/share/cards/9'] = ShareResult(200, {'ok': true, 'card': {...sig(), 'hidden': true}});
+      ShareCardView.refetchVisible();
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('GP - Grameenphone'), findsNothing);
+    });
+
+    testWidgets('360 px phone at 2.0x text: zone + 2 targets + score fit', (tester) async {
+      tester.view.physicalSize = const Size(360 * 3, 740 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app(ShareCardView(card: card(sig(hit: 1)), api: FakeShareApi()),
+          scale: 2, locale: const Locale('bn'), b: Brightness.dark));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('200% text, dark theme', () {
     for (final b in Brightness.values) {
       testWidgets('review + signal at 2.0x on a 360 px phone ($b)', (tester) async {

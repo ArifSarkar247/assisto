@@ -366,9 +366,22 @@ the structured block (unknown keys are ignored by builds that do not draw it):
                         "net_return": 0.06, "at": "…", "line_bn": "…", "line_en": "…"}]}
 ```
 plus the generic fields every build already draws: `title` (code · name),
-`subtitle` (time · status), `lines` (buy zone, targets, stop loss, score,
-reason, last updates), `levels`, `status_text`, and a `link` action "Open
-chart" (`url` = chart_url). `signal_update` cards: title "🎯 GP · Target 1
+`subtitle` (time · status), `lines` (buy zone, targets, score, reason, last
+updates), `levels`, and a `link` action "Open chart" (`url` = chart_url).
+
+fix-25dec (owner 25 Dec 2026), envelope `signal` cards:
+- No stop-loss line and `status_text` is `null`: the stop loss is the
+  `levels.stop_loss` tile and the status is the `badge`.
+- No "Target 1" line until a target is hit (target 1 is the `levels.target`
+  tile); from the first hit every target line is sent, reached ones with "✓".
+- Prices in `levels.*` and in the `signal` block are numbers with at most 2
+  decimals (400.696166 → 400.7); every price in a text line too (`fmt`).
+- Status `pending` → badge "অপেক্ষায়" / "Pending" (no tone).
+- `disclaimer` (every Share card): Share may send `{"bn": "…", "en": "…"}`;
+  the card's `disclaimer` is then only the viewer's language. Cards stored
+  before this fix kept that dict as text and are read back the same way; one
+  that was cut off shows our own disclaimer in the viewer's language. A
+  plain one-language text keeps the old rule (bn: our Bangla line + theirs). `signal_update` cards: title "🎯 GP · Target 1
 hit", lines price / net, `text` = Share's wording.
 
 ---------------------------------------------------------------------------
@@ -412,6 +425,7 @@ All additive: every field is optional, `v` stays 1, older builds ignore them.
 Server (ci/share-webhook) sends for envelope `signal` cards: `levels.buy_zone_low/high`
 (when both > 0), `levels.targets` (numbers, max 6) + `levels.targets_hit` (a count),
 `score`, lines with `role` zone / targets (one line per target, "Target 2: ৳345",
-"✓" when reached) / score / reason in the member's language, the status as
-`badge`, the time as `subtitle`, and the https chart `link`. Update replies carry
+"✓" when reached; target 1's line only after a target is hit) / score / reason
+in the member's language, the status as `badge` (no `status_text`, no stop-loss
+line), the time as `subtitle`, and the https chart `link`. Update replies carry
 `parent_card_id` and never `reply_to`.
