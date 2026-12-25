@@ -70,4 +70,4 @@ if bad:
     print("CI concurrency rules (owner order 018) broken:")
     print("\n".join("  " + b for b in bad))
     sys.exit(1)
-print("concurrency rules ok")
+print("concurrency rules ok (%d workflows; gate, main/merge/nightly and bench rules hold)" % len(list(WF.glob("*.yml"))))
