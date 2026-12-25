@@ -25,10 +25,16 @@
 //        Quran -> Continue reading names it (Bangla digits) and opens there;
 //        200% text: list + reader without layout errors; backend down ->
 //        the Arabic still there + the honest Bangla line
+//   qr5  quranshikhi (24 Dec): the step-by-step Quran Shikhi course (teaching
+//        engine): entry -> path from the server -> alif card: quick check,
+//        tracing on the real pad, recitation / honest no-Arabic-speech ->
+//        Next only after the server passed the card -> counted for today
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
+import 'package:assisto/ds/ds.dart' show DsButton;
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/l10n/quran_sura_names_bn.dart' show suraNameBn;
 import 'package:assisto/quran/quran_asset.dart';
@@ -113,6 +119,20 @@ Future<void> _jump(RFlow f, String ref) async {
   await f.pumpFor(const Duration(milliseconds: 600));
   await f.tap(find.byKey(const Key('quran-jump')), settleSeconds: 3);
   await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader for $ref');
+}
+
+/// quranshikhi: bring [target] on screen on the Quran card — dragging the list
+/// at its left edge (never over the tracing pad, which takes finger drags),
+/// up first (the card's top) and then down.
+Future<void> _qsTo(RFlow f, Finder target, {bool upFirst = true}) async {
+  for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
+    final down = upFirst ? i >= 14 : (i < 14 || i >= 28);
+    await f.tester.dragFrom(Offset(8, down ? 520 : 220), Offset(0, down ? -260 : 260));
+    await f.pumpFor(const Duration(milliseconds: 350));
+  }
+  await f.waitFor(target, seconds: 2);
+  await f.tester.ensureVisible(target.first);
+  await f.pumpFor(const Duration(milliseconds: 400));
 }
 
 void registerQuranProofFlows() {
@@ -292,6 +312,19 @@ void registerQuranProofFlows() {
       await f.shot('tracker-kept');
       await f.back();
     });
+    // vision-5: no official date is set on the CI server -> the next-Ramadan
+    // card must say "approximate" + the moon-sighting note (never "official")
+    await f.step('next Ramadan dates labelled approximate until the owner sets them', () async {
+      await f.openRoute('ramadan', settleSeconds: 4);
+      await f.scrollToBuilt(find.byKey(const Key('ramadan-approx')), seconds: 25,
+          what: 'next-Ramadan card');
+      await f.scrollToBuilt(find.text(f.t.rmd2MoonNote), what: 'moon-sighting note');
+      if (find.text(f.t.rmd2OfficialNote).evaluate().isNotEmpty) {
+        throw TestFailure('"official" shown with no official date set');
+      }
+      await f.shot('ramadan-approximate');
+      await f.back();
+    });
     await f.step('backend unreachable: saved times shown with their date', () async {
       await _net(f, 'block');
       try {
@@ -440,5 +473,129 @@ void registerQuranProofFlows() {
       await f.net(() => f.app.setLocale(const Locale('en'), syncServer: false));
       await f.pumpFor(const Duration(seconds: 2));
     }
+  }, timeout: const Duration(minutes: 6));
+
+  // quranshikhi (24 Dec): qr5 — the step-by-step Quran Shikhi course on the
+  // teaching engine, through the UI, against the in-runner Django (seed_safe_faith
+  // allow-lists language_packs for A; the course files ship with the backend).
+  // Quran Shikhi home -> "Step-by-step Quran course" -> course path from the
+  // server (levels by name) -> first lesson -> intro -> the alif card: Arabic,
+  // "under review" pronunciation, the honest "no letter audio" line (no machine
+  // voice), quick check (server decides), TRACING on the real pad (the phone
+  // measures, the server records), recitation (or the honest "phone cannot hear
+  // Arabic" on an emulator without Arabic speech) -> Next only after the SERVER
+  // passed the card -> counted for today's goal.
+  realityFlow('qr5_quranshikhi_course_card', 'Quran proof',
+      'Quran Shikhi course: entry -> path (server) -> alif card: check, trace, recite -> server passes the card -> Next',
+      (f) async {
+    await f.home();
+    await f.step('Quran Shikhi home -> step-by-step course -> path from the server', () async {
+      await f.openRoute('quran_learn', settleSeconds: 3);
+      await f.waitFor(find.byKey(const Key('ql-home')), seconds: 20, what: 'Quran Shikhi home');
+      final open = find.byKey(const Key('qs-entry-open'));
+      await f.scrollToBuilt(open, what: 'the course entry');
+      final mark = f.httpMark;
+      await f.tap(open, settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('lt-path')), seconds: 25, what: 'the Quran course path');
+      f.expectHttp('GET', '/lp/teach/catalog', since: mark);
+      f.expectHttp('GET', '/lp/teach/path/qur/Q1', since: mark);
+      expect(find.byKey(const ValueKey('lt-level-Q4')), findsOneWidget);
+      await f.shot('qs-path');
+    });
+    await f.step('first lesson -> intro -> the alif card (Arabic, under review, honest audio line)', () async {
+      await f.tap(find.byKey(const ValueKey('lt-lesson-qur-q1-u01-l01')), settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('lt-intro-start')), seconds: 20, what: 'the lesson intro');
+      await f.tap(find.byKey(const Key('lt-intro-start')));
+      await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-alif')), what: 'the alif card');
+      expect(find.byKey(const Key('qs-under-review')), findsOneWidget);
+      await _qsTo(f, find.byKey(const Key('qs-no-audio')));
+      await f.shot('qs-card');
+    });
+    await f.step('quick check: the server says wrong / right', () async {
+      for (var i = 0; i < 4; i++) {
+        final opt = find.byKey(ValueKey('lt-check-qur-q1-u01-alif-$i'));
+        await _qsTo(f, opt);
+        final mark = f.httpMark;
+        await f.tap(opt, settleSeconds: 2);
+        f.expectHttp('POST', '/lp/teach/card', since: mark);
+        if (find.byKey(const Key('qs-try-again')).evaluate().isEmpty) break;
+      }
+      expect(find.byKey(const Key('qs-try-again')), findsNothing);
+      await _qsTo(f, find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')));
+      expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')), findsOneWidget);
+    });
+    await f.step('trace the letter on the real pad (phone measures, server records)', () async {
+      await _qsTo(f, find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')));
+      await f.tap(find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')), settleSeconds: 1);
+      final pad = find.byKey(const Key('qs-trace-pad'));
+      await _qsTo(f, pad);
+      await f.pumpFor(const Duration(milliseconds: 500));
+      final c = f.tester.getCenter(pad);
+      final side = f.tester.getSize(pad).width;
+      for (final dx in const [-5.0, 0.0, 5.0]) {
+        await f.tester.timedDragFrom(Offset(c.dx + dx, c.dy - side * 0.36), Offset(0, side * 0.72),
+            const Duration(milliseconds: 600));
+        await f.pumpFor(const Duration(milliseconds: 200));
+      }
+      await _qsTo(f, find.byKey(const Key('qs-trace-check')));
+      final mark = f.httpMark;
+      await f.tap(find.byKey(const Key('qs-trace-check')), settleSeconds: 2);
+      f.expectHttp('POST', '/lp/teach/card', since: mark);
+      await f.waitFor(find.byKey(const Key('qs-trace-result')), what: 'the tracing result');
+      await f.shot('qs-trace');
+    });
+    await f.step('recite (or the honest "phone cannot hear Arabic")', () async {
+      final hold = find.byKey(const Key('lp2-hold'));
+      await _qsTo(f, hold);
+      final bind = f.h.binding;
+      final was = bind.shouldPropagateDevicePointerEvents;
+      bind.shouldPropagateDevicePointerEvents = true; // a real press, as on a phone
+      try {
+        await f.tester.longPress(hold.hitTestable().first, warnIfMissed: false);
+        await f.pumpFor(const Duration(seconds: 3));
+      } finally {
+        bind.shouldPropagateDevicePointerEvents = was;
+      }
+      final no = find.byKey(const Key('perm-reason-no'));
+      if (no.evaluate().isNotEmpty) await f.tap(no, settleSeconds: 2);
+      final none = find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-alif'));
+      if (none.evaluate().isNotEmpty) {
+        // the speech engine's "did not catch that" notice can sit over the button
+        final sm = find.byType(ScaffoldMessenger);
+        if (sm.evaluate().isNotEmpty) f.tester.state<ScaffoldMessengerState>(sm.first).clearSnackBars();
+        await f.pumpFor(const Duration(milliseconds: 600));
+        await _qsTo(f, none);
+        final mark = f.httpMark;
+        await f.tap(none, settleSeconds: 2);
+        f.expectHttp('POST', '/lp/teach/card', since: mark);
+        // the server records it as "not checked" (never a pass) ...
+        final api = ApiClient.detached(f.app.api.token ?? '');
+        await f.eventually('the server recorded the recitation as not checked', () async {
+          final l = await api.getJson('/lp/teach/lesson/qur-q1-u01-l01');
+          return (((l['progress'] as Map?)?['speak_unchecked'] as num?) ?? 0) >= 1;
+        });
+        // ... and the card says so, just below the microphone
+        await _qsTo(f, find.byKey(const Key('qs-speak-skipped')), upFirst: false);
+      }
+      await f.shot('qs-card-checked');
+    });
+    await f.step('Next only after the server passed the card; counted for today', () async {
+      final next = find.byKey(const ValueKey('lt-next-qur-q1-u01-alif'));
+      await _qsTo(f, next);
+      // keys, not words: the app may run in Bangla
+      await f.eventually('Next enabled (the server passed the card)', () async => f.tester.widget<DsButton>(next).onPressed != null);
+      await f.tap(next, settleSeconds: 2);
+      await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-ba')), what: 'the ba card');
+      final api = ApiClient.detached(f.app.api.token ?? '');
+      await f.eventually('the card is counted on the server', () async {
+        final s = await api.getJson('/lp/teach/summary/qur');
+        return ((s['today'] as num?) ?? 0) >= 1;
+      });
+      await f.eventually('the lesson progress has one passed card', () async {
+        final l = await api.getJson('/lp/teach/lesson/qur-q1-u01-l01');
+        return (((l['progress'] as Map?)?['cards_passed'] as num?) ?? 0) >= 1;
+      });
+    });
+    await f.backToHome();
   }, timeout: const Duration(minutes: 6));
 }

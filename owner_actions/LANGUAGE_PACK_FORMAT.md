@@ -80,3 +80,24 @@ Free: lessons, placement, mock, pronunciation (no limit). AI role-play: 3 free t
 1. Write `<code>.json` (original content, bn + en everywhere).
 2. Push to CI: `core.tests_p2lang.PackFilesTests` validates every file in the folder.
 3. The card in the app turns on by itself (flag `language_packs` must be on).
+
+## Teaching engine (lpteach, 24 Dec) — `backend/core/data/courses/<lang>/`
+One folder per course: `course.json` (format `assisto.lp.course/1`: lang, name {bn,en}, `scale` one of
+CEFR / JLPT / HSK / TOPIK / EPS-TOPIK / IELTS / QURAN, `script` latin / arabic / kana / kanji / hanzi / hangul
+(Write = typing for latin, tracing for new scripts), `stt_locale`, `tts_locale`, `audio` (phone TTS rates + licence line),
+`write.equivalents` (ae -> ä …), `pron_tips` (pattern -> one Bangla tip), `plan` per level: units, letters, test_questions,
+exam_modules), `reviewed.json` (human sign-offs; empty until reviewers start), and per level `<LEVEL>/unit-NN.json`
+(`assisto.lp.unit/1`) + `<LEVEL>/exam-<lvl>-N.json` (`assisto.lp.exam/1`).
+- Unit = title, can_do, lessons (kinds letters · vocab · phrases · sentences · grammar · reading · listening · writing ·
+  speaking — all but letters required), `test` (≥ plan.test_questions, ≥ 3 skills).
+- Item (every card): `id, type (letter|sound|word|phrase|sentence), pos, target, pron_bn (Bangla letters), bn, en,
+  example {target, bn, en}`; nouns `gender` + `plural` (+ `plural_only` / `no_article`), verbs `conj`
+  {ich, du, er, wir, ihr, sie_pl}; optional `say` (what to speak) / `write` (what to type).
+- Exercise / question: `id, type (mcq|tf|gap|order|listen_mcq|type), skill, prompt{bn,en}, explain{bn,en}` + options/answer/target/tts.
+- Exam: `modules[{id, skill, minutes, parts[{id, instructions, text?, questions? | task + checks + model}]}]`, label says "practice exam".
+- Validator: `backend/core/logic/lp_course_check.py` (also a CLI). HARD (level cannot go live): structure, Bangla script,
+  German spelling rules + learner-misspelling list, article-gender and pronoun-verb agreement for words the course teaches,
+  bn<->en<->target consistency (numbers, question marks, days/months/countries), Bangla glossary, copyright markers.
+  SOFT (flag for human review): words outside the level list (all words taught up to that level + function words),
+  Bangla pronunciation far from the rule-based reading, negation wording, a target taught twice.
+  A level is LIVE only when every planned unit + unit test + an exam exist and no item fails. Tests: `core.tests_lpteach`.

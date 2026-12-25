@@ -56,16 +56,41 @@ _MSG = {
                  "The bulk price must be lower than the single price, from at least 2 pieces."),
     "need_budget": ("দাম কমাতে বলার আগে চাহিদায় সর্বোচ্চ বাজেট দিন।",
                     "Add your highest budget to the need before asking for a lower price."),
+    # mock08-20: seller verification (core/market_verify.py)
+    "not_applied": ("আগে Market-এ বিক্রেতা হিসেবে আবেদন করুন।",
+                    "Apply as a Market seller first."),
+    "bad_step": ("এই ধাপ নেই।", "There is no such step."),
+    "no_file": ("একটি ছবি দিন।", "Add a photo."),
+    "need_both_sides": ("জাতীয় পরিচয়পত্রের দুই পাশের ছবিই দিন।",
+                        "Add photos of both sides of the national ID."),
+    "camera_only": ("দোকানের ছবি এখনই ক্যামেরায় তুলতে হবে — গ্যালারির ছবি নেওয়া হয় না।",
+                    "The shop photo must be taken now with the camera — gallery photos are not accepted."),
+    "too_large": ("ফাইলটি খুব বড় (৬ MB পর্যন্ত)।", "The file is too large (up to 6 MB)."),
+    "bad_file": ("শুধু ছবি (JPG, PNG) — ট্রেড লাইসেন্সে PDF-ও চলে।",
+                 "Photos only (JPG, PNG) — the trade licence may also be a PDF."),
+    "already_approved": ("এই ধাপ আগেই অনুমোদিত।", "This step is already approved."),
+    "bad_provider": ("bKash বা Nagad বেছে নিন।", "Pick bKash or Nagad."),
+    "bad_number": ("বাংলাদেশের মোবাইল নম্বর লিখুন (০১…)।", "Write a Bangladesh mobile number (01…)."),
+    "no_number": ("আগে নম্বরটি দিন।", "Add the number first."),
+    "otp:invalid_code": ("কোড মেলেনি — আবার দেখে লিখুন।", "The code did not match — check and try again."),
+    "otp:expired": ("কোডের মেয়াদ শেষ — নতুন কোড নিন।", "The code has expired — get a new one."),
+    "otp:locked": ("অনেকবার ভুল হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+                   "Too many wrong tries — please try again later."),
+    "otp:rate_limited": ("একটু পরে আবার কোড চান।", "Please ask for a code again a little later."),
+    "otp:no_active_code": ("কোনো চালু কোড নেই — নতুন কোড নিন।", "No active code — get a new one."),
 }
 
 _CODE = {"off": 404, "not_found": 404, "rate_limited": 429, "too_many_open": 429,
+         "not_applied": 403, "too_large": 413, "already_approved": 409,
+         "otp:locked": 423, "otp:rate_limited": 429,
          "not_seller": 403, "need_business": 403, "not_your_category": 403,
          "need_business_plan": 402,
          "not_open": 409, "bid_gone": 409, "chat_blocked": 409}
 
 
 def refuse(request, reason):
-    bn, en = _MSG.get(reason, _MSG["not_found"])
+    bn, en = _MSG.get(reason) or (_MSG["otp:invalid_code"] if reason.startswith("otp:")
+                                  else _MSG["not_found"])
     return Response({"reason": reason, "detail": pick(req_lang(request), bn, en)},
                     status=_CODE.get(reason, status.HTTP_400_BAD_REQUEST))
 
@@ -278,4 +303,85 @@ class SellerInviteView(_Base):
                 return refuse(request, "not_found")
             n = MK._int((request.data or {}).get("n")) or 1
             return Response({"code": MK.invite_code(n), "link": MK.invite_link(n)})
+        return self.handle(request, go)
+
+
+# ---- mock08-20 ---- seller verification (owner mockup 08_market_seller_verify)
+class SellerVerifyView(_Base):
+    """GET market/verify -> my four steps (states only, never file bytes).
+    DELETE market/verify (or POST market/verify/delete) -> every document and
+    the number deleted at once (the seller's right; the badge goes too)."""
+
+    def get(self, request):
+        def go():
+            from . import market_verify as MV
+            s = MV.seller_of(request.user)
+            if s is None:
+                return refuse(request, "not_applied")
+            return Response(MV.payload(s, self.lang))
+        return self.handle(request, go)
+
+    def delete(self, request):
+        def go():
+            from . import market_verify as MV
+            if MV.seller_of(request.user) is None:
+                return refuse(request, "not_applied")
+            n = MV.delete_all(request.user)
+            return Response({"ok": True, "deleted": n,
+                             **MV.payload(MV.seller_of(request.user), self.lang)})
+        return self.handle(request, go)
+
+
+class SellerVerifyStepView(_Base):
+    """POST market/verify/<step>:
+         nid         multipart file (front) + file2 (back)
+         trade       multipart file (photo or PDF)
+         shop_photo  multipart file + source=camera (the app opens the camera only)
+         wallet      JSON {provider: bkash|nagad, number}
+         wallet/confirm is its own route; delete = DELETE market/verify."""
+
+    def post(self, request, step):
+        def go():
+            from . import market_verify as MV
+            u = request.user
+            if step == "delete":
+                if MV.seller_of(u) is None:
+                    return refuse(request, "not_applied")
+                n = MV.delete_all(u)
+                return Response({"ok": True, "deleted": n, **MV.payload(MV.seller_of(u), self.lang)})
+            if step == "wallet":
+                d = request.data or {}
+                out, err = MV.wallet_start(u, str(d.get("provider") or ""),
+                                           str(d.get("number") or ""), request=request,
+                                           lang=self.lang)
+                if err:
+                    return refuse(request, err)
+                return Response({"ok": True, **out, **MV.payload(MV.seller_of(u), self.lang)})
+            if step not in ("nid", "trade", "shop_photo"):
+                return refuse(request, "bad_step")
+            files = []
+            for k in ("file", "file2"):
+                f = request.FILES.get(k)
+                if f is None:
+                    continue
+                if f.size and f.size > MV.MAX_BYTES:
+                    return refuse(request, "too_large")
+                files.append(f.read(MV.MAX_BYTES + 1))
+            doc, err = MV.submit_files(u, step, files,
+                                       source=str(request.data.get("source") or ""))
+            if err:
+                return refuse(request, err)
+            return Response({"ok": True, **MV.payload(doc.seller, self.lang)},
+                            status=status.HTTP_201_CREATED)
+        return self.handle(request, go)
+
+
+class SellerVerifyWalletConfirmView(_Base):
+    def post(self, request):
+        def go():
+            from . import market_verify as MV
+            d, err = MV.wallet_confirm(request.user, str((request.data or {}).get("code") or ""))
+            if err:
+                return refuse(request, err)
+            return Response({"ok": True, **MV.payload(d.seller, self.lang)})
         return self.handle(request, go)

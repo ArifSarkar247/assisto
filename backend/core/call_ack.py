@@ -268,8 +268,11 @@ def take_missed_pending(user, lang="bn", now=None):
     returned ONCE (the flag is cleared)."""
     from .models import CallSession
     from . import push as PUSH
-    from .views_c2_calls import missed_streak, photo_of
+    from .views_c2_calls import missed_streak, missed_texts, photo_of
     now = now or timezone.now()
+    # rows-3-11 (privacy): the callee's own "show preview" / call
+    # notification switches and blocks hold for these late rows too
+    prefs = PUSH._m1_notif(user)
     qs = (CallSession.objects.filter(
         missed_pending=True, call__callee=user,
         call__started_at__gte=now - timedelta(days=PENDING_DAYS))
@@ -279,19 +282,20 @@ def take_missed_pending(user, lang="bn", now=None):
         rec = sess.call
         ids.append(sess.pk)
         caller = rec.caller
+        edge = PUSH._reverse_edge(user, caller)
+        if not prefs.get("calls", True) or PUSH.edge_refuses(
+                edge, declined=rec.room_id is None):
+            continue   # taken (cleared) but never shown
+        preview = prefs.get("show_preview", True)
         name = PUSH.seen_name(user, caller)
         video = rec.kind == "video"
         n = missed_streak(rec)
-        if n > 1:
-            title_bn = title_en = "%s (%d)" % (name, n)
-            body_bn, body_en = "%dটি মিসড কল" % n, "%d missed calls" % n
-        else:
-            title_bn, title_en = "%s-এর মিসড কল" % name, "Missed call from %s" % name
-            body_bn = "ভিডিও কল" if video else "ভয়েস কল"
-            body_en = "Video call" if video else "Voice call"
+        title_bn, title_en, body_bn, body_en = missed_texts(name, n, video,
+                                                           preview)
         en = lang == "en"
         photo, ver = photo_of(caller)
-        edge = PUSH._reverse_edge(user, caller)
+        if not preview:
+            name, photo, ver = "", "", ""
         rows.append({
             "kind": "missed_call", "call_id": str(rec.id),
             "caller_id": str(caller.id), "caller_name": name,

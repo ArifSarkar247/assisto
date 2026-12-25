@@ -297,6 +297,17 @@ class VendorLiveEndView(_OwnerBase):
                       mb=round(float(secs or 0) * float(kb or 0) / 8.0 / 1024.0, 2))
         except Exception:  # noqa: BLE001
             pass
+        # cctv-a: the watched seconds also count toward the brand cloud's own
+        # free monthly traffic (Owner Admin quota card; 80 / 100 % warnings)
+        # — before, only the Imou /stream path was counted
+        try:
+            from . import cctv_connect_views as CCV
+            from .logic.cctv_connect import quota as Q
+            qp = CCV.QUOTA_PROVIDER.get(cam.vendor or "")
+            if qp and secs:
+                Q.bump(qp, mb=round(T.vendor_estimate_bytes(int(secs)) / 1e6, 2))
+        except Exception:  # noqa: BLE001 - counting never breaks a live view
+            pass
         now = timezone.now().timestamp()
         others = [v for v in (CT.month_doc(cam.site.owner_id).get("vsess") or {}).values()
                   if v.get("open") and int(v.get("cam") or 0) == cam.pk

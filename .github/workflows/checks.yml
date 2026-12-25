@@ -10,6 +10,16 @@ name: checks
 on:
   push:
     branches: ['ci/**']
+    # ci-throughput 25 Dec (owner order 018): a push that changes ONLY owner/docs text or
+    # mockup PNGs starts no run (no runner slot used). Any other file still runs the
+    # suites it touches (the `changes` job below). main has no required status checks;
+    # `[skip ci]` commits are skipped by GitHub itself.
+    paths-ignore:
+      - 'owner_actions/**'
+      - 'docs/**'
+      - '*.md'
+      - '.phaseB/**.md'
+      - '.phaseB/**.log'
   workflow_dispatch:
     inputs:
       ref:
@@ -17,7 +27,9 @@ on:
         required: true
 
 concurrency:
-  group: checks-${{ github.event.inputs.ref || github.ref }}
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: checks-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.event.inputs.ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -65,6 +77,10 @@ jobs:
       # in every workflow; an unpinned `channel: stable` fails here.
       - name: Flutter toolchain pin guard
         run: python3 tools/ci/check_flutter_pin.py
+      # ci-throughput 25 Dec (owner order 018): release gates, main, ci/merge-* and
+      # nightlies are never cancelled; benches share one group.
+      - name: CI concurrency rules guard
+        run: python3 tools/ci/check_concurrency.py
 
   backend:
     needs: changes

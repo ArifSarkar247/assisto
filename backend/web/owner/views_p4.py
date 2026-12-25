@@ -1,6 +1,7 @@
 """p4-world: Owner Admin → Unseen World. Data-source status (last refresh,
-errors, calls + cost today, on/off), key readiness, web-answer cost, and the
-owner-entered gold/fuel prices (every edit audited)."""
+errors, calls + cost today, on/off), key readiness, web-answer cost, the
+owner-entered gold/fuel prices, and (vision-5/8) the official Ramadan dates and
+the official TCB/DAM market prices (CSV paste) — every edit audited."""
 from datetime import date
 
 from django.http import Http404
@@ -70,8 +71,78 @@ def world(request):
                 S.audit(request, request.owner, "world.value", "world:value:%s" % key,
                         before=before, after=after)
                 return done("/owner/world")
+        elif action == "ramadan":
+            # vision-5: the committee's official Ramadan start (+ Eid)
+            from core import ramadan_official as RO
+            start = eid = None
+            bad = False
+            for name in ("start", "eid"):
+                raw = request.POST.get(name, "").strip()
+                if raw:
+                    try:
+                        d = date.fromisoformat(raw)
+                    except ValueError:
+                        bad = True
+                        continue
+                    if name == "start":
+                        start = d
+                    else:
+                        eid = d
+            probs = ["ramadan_bad_date"] if bad else RO.validate(start, eid)
+            if probs:
+                ctx["problems"] = [T[k] for k in probs]
+                status = 400
+            else:
+                before, after = RO.save(request.owner, start, eid,
+                                        request.POST.get("note", ""))
+                S.audit(request, request.owner, "ramadan.official", "world:ramadan",
+                        before=before, after=after)
+                return done("/owner/world")
+        elif action == "prices":
+            # vision-8: official prices (TCB / DAM) pasted as CSV — never scraped
+            from core import official_prices as OP
+            rows, probs = OP.parse_csv(request.POST.get("csv", ""))
+            if not rows and not probs:
+                probs = [(0, "op_empty")]
+            if rows:
+                res = OP.save_rows(request.owner, rows)
+                S.audit(request, request.owner, "prices.official", "world:prices",
+                        before={}, after=dict(res, rows=[
+                            {"source": r["source"], "item": r["item"], "unit": r["unit"],
+                             "min": str(r["min"]), "max": str(r["max"]),
+                             "as_of": r["as_of"].isoformat()} for r in rows[:50]]))
+            if probs:
+                msgs = []
+                for n, k in probs[:20]:
+                    key = k if k.startswith("op_") else "op_" + k
+                    msgs.append(((T["op_line"] % n) + " " if n else "") + T[key])
+                ctx["problems"] = msgs
+                ctx["csv"] = request.POST.get("csv", "")
+                ctx["op_saved"] = len(rows)
+                status = 400
+            else:
+                return done("/owner/world")
+        elif action == "price_del":
+            from core import official_prices as OP
+            try:
+                pk = int(request.POST.get("id", ""))
+            except ValueError:
+                raise Http404
+            before = OP.delete_row(pk)
+            if before is None:
+                raise Http404
+            S.audit(request, request.owner, "prices.official.delete", "world:prices:%d" % pk,
+                    before=before, after={})
+            return done("/owner/world")
         else:
             raise Http404
+    from core import official_prices as OP
+    from core import ramadan_official as RO
+    rs = RO.stored()
+    ctx.update({"ramadan": {"start": rs["start"].isoformat() if rs["start"] else "",
+                            "eid": rs["eid"].isoformat() if rs["eid"] else "",
+                            "note": rs["note"], "info": RO.info()},
+                "prices": OP.owner_rows()})
     st = W.status_rows()
     lang = getattr(request, "owner_lang", "bn")
     values = []

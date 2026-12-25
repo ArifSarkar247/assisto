@@ -56,6 +56,7 @@ tools/*
 !tools/wakeword/
 !tools/itag/
 !tools/lp/
+!tools/quranshikhi/
 tools/lp/**/*.mp3
 tools/lp/**/*.wav
 tools/lp/out/
@@ -78,6 +79,8 @@ owner_actions/photo_bench/.media_tmp/
 !tools/play_pack/
 !tools/places/
 !tools/relgate/
+!tools/meshload/
+tools/meshload/node_modules/
 !tools/calls2emu/
 !tools/playvideos/
 !tools/owner_shots/

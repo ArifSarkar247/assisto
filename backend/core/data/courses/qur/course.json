@@ -1,0 +1,350 @@
+{
+ "format": "assisto.lp.course/1",
+ "lang": "qur",
+ "version": 1,
+ "name": {
+  "bn": "কুরআন শিখি",
+  "en": "Quran Shikhi"
+ },
+ "scale": "QURAN",
+ "script": "arabic",
+ "rtl": true,
+ "free": true,
+ "ads": false,
+ "stt_locale": "ar-SA",
+ "tts_locale": "ar-SA",
+ "levels": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4"
+ ],
+ "level_names": {
+  "Q1": {
+   "bn": "কায়দা — হরফ, রূপ, মাখরাজ",
+   "en": "Qaida — letters, shapes, makhraj"
+  },
+  "Q2": {
+   "bn": "হরকত ও পড়ার চিহ্ন",
+   "en": "Harakat and reading marks"
+  },
+  "Q3": {
+   "bn": "তাজবীদ",
+   "en": "Tajweed"
+  },
+  "Q4": {
+   "bn": "ছোট সূরা ও পূর্ণ তিলাওয়াত",
+   "en": "Short surahs and full recitation"
+  }
+ },
+ "authoring": {
+  "source": "original + Tanzil",
+  "author": "assisto-quranshikhi",
+  "created": "2026-12-24",
+  "generator": "tools/quranshikhi/gen_course.py",
+  "note": "Explanations, letter names, makhraj notes, tests and practice checks are Assisto's own writing; only the ORDER follows the Noorani Qaida method (no book page copied). Every Quran word/ayah is copied byte for byte from the Tanzil Quran Text (Uthmani 1.1, CC BY 3.0); no Quran meaning is written in this course — the app shows QuranEnc's licensed translations verbatim. No AI wrote or changed any Quran text."
+ },
+ "sources": {
+  "quran_text": "Tanzil Quran Text (Uthmani 1.1), Tanzil Project, CC BY 3.0 — tanzil.net",
+  "quran_text_sha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326",
+  "meaning_bn": "QuranEnc.com — Bengali, Abu Bakr Zakaria (verbatim, publisher + version shown)",
+  "meaning_en": "QuranEnc.com — English, Saheeh International (verbatim, publisher + version shown)",
+  "pronunciation": "Assisto rule-based Bangla pronunciation with tajweed (core/quran_pron.py) — under review"
+ },
+ "pron_review": {
+  "bn": "যাচাই চলছে",
+  "en": "Under review",
+  "note_bn": "বাংলা উচ্চারণ নিয়মভিত্তিক (AI নয়); একজন ক্বারি যাচাই না করা পর্যন্ত \"যাচাই চলছে\"।",
+  "note_en": "Bangla pronunciation is rule-based (no AI); under review until a qari approves it."
+ },
+ "speak_note": {
+  "bn": "ফোনের আরবি ভয়েস-চেনা শুধু হরফ মেলায় — যবর/যের/পেশ, মাদ্দের দৈর্ঘ্য, গুন্নাহ, কলকলা বা মাখরাজের সূক্ষ্মতা বোঝে না। এই নম্বর অনুশীলনের মাপ, শিক্ষকের বিকল্প নয়।",
+  "en": "The phone's Arabic speech recognition matches LETTERS only — it cannot judge harakat, madd length, ghunnah, qalqalah or makhraj. The number is a practice measure, not a replacement for a teacher."
+ },
+ "practice_label": {
+  "en": "Practice course by Assisto — not a certificate or ijazah, and not a replacement for a qualified teacher.",
+  "bn": "Assisto-র অনুশীলন কোর্স — কোনো সনদ বা ইজাযাহ নয়, যোগ্য শিক্ষকের বিকল্পও নয়।"
+ },
+ "audio": {
+  "engine": "licensed_recitation",
+  "slow_rate": 0.6,
+  "ayah": "Quran Foundation per-ayah recitation (licensed; needs the owner's QF key)",
+  "licence_en": "Quran words and ayat: the Quran Foundation per-ayah recitation (licensed through the owner's QF developer key; streamed, never stored longer than the QF terms allow); slow = the same recitation played at 0.6x speed. Letters and syllables: no audio yet — no openly licensed Qaida recording was found, and a machine voice is not used for Quran letters (owner action: a licensed qari recording).",
+  "licence_bn": "কুরআনের শব্দ ও আয়াত: Quran Foundation-এর প্রতি-আয়াত তিলাওয়াত (মালিকের QF কী দিয়ে লাইসেন্সকৃত; শুধু বাজানো, QF-এর শর্তের বেশি রাখা হয় না); ধীর = একই তিলাওয়াত ০.৬ গতিতে। হরফ ও অক্ষর: এখনো অডিও নেই — খোলা লাইসেন্সের কায়দা রেকর্ডিং পাওয়া যায়নি, আর কুরআনের হরফে যন্ত্রের কণ্ঠ ব্যবহার করা হয় না (মালিকের কাজ: লাইসেন্সপ্রাপ্ত ক্বারির রেকর্ডিং)।"
+ },
+ "write": {
+  "mode": "trace",
+  "trace_pass": 70,
+  "tip_bn": "হরফগুলো আঙুল দিয়ে ছায়ার ওপর আঁকুন; শব্দ ও আয়াত টুকরো সাজিয়ে বানান।",
+  "tip_en": "Trace the letters with your finger over the guide; build words and ayat from their pieces."
+ },
+ "pron_tips": [
+  {
+   "id": "ب",
+   "match": "ب",
+   "bn": "বা: দুই ঠোঁটের ভেজা অংশ একসাথে চেপে ছেড়ে দিন — বাংলা \"ব\"-এর মতো, কিন্তু পরিষ্কার।",
+   "en": "Ba: Press the wet inner parts of both lips together and release, like a clear \"b\"."
+  },
+  {
+   "id": "ت",
+   "match": "ت",
+   "bn": "তা: জিহ্বার আগা উপরের সামনের দুই দাঁতের গোড়ায় লাগিয়ে হালকা \"ত\"।",
+   "en": "Ta: Tongue tip on the roots of the upper front teeth; a light \"t\"."
+  },
+  {
+   "id": "ث",
+   "match": "ث",
+   "bn": "ছা: জিহ্বার আগা উপরের সামনের দাঁতের মাথায় আলতো লাগিয়ে বাতাস ছাড়ুন — ইংরেজি \"think\"-এর \"th\"। বাংলা \"স\" নয়।",
+   "en": "Tha: Tongue tip lightly on the edges of the upper front teeth with air flowing, as \"th\" in \"think\" - not an \"s\"."
+  },
+  {
+   "id": "ج",
+   "match": "ج",
+   "bn": "জীম: জিহ্বার মাঝখান উপরের তালুতে লাগিয়ে — \"জ\"।",
+   "en": "Jim: Middle of the tongue against the hard palate - \"j\"."
+  },
+  {
+   "id": "ح",
+   "match": "ح",
+   "bn": "হা (হা-এ-হুত্তি): গলার মাঝখান থেকে চাপা, ফিসফিসে \"হ\" — গলা একটু সরু করে বাতাস ছাড়ুন।",
+   "en": "Ha (deep): From the middle of the throat: a breathy, narrowed \"h\"."
+  },
+  {
+   "id": "خ",
+   "match": "خ",
+   "bn": "খা: গলার উপরের অংশ থেকে খসখসে \"খ\" — মোটা আওয়াজ।",
+   "en": "Kha: From the top of the throat: a rough \"kh\" - a heavy letter."
+  },
+  {
+   "id": "د",
+   "match": "د",
+   "bn": "দাল: জিহ্বার আগা উপরের সামনের দাঁতের গোড়ায় — হালকা \"দ\"।",
+   "en": "Dal: Tongue tip on the roots of the upper front teeth - a light \"d\"."
+  },
+  {
+   "id": "ذ",
+   "match": "ذ",
+   "bn": "যাল: জিহ্বার আগা উপরের সামনের দাঁতের মাথায় — ইংরেজি \"this\"-এর \"th\"; \"জ\" নয়।",
+   "en": "Dhal: Tongue tip on the edges of the upper front teeth - as \"th\" in \"this\"; not a \"j\"."
+  },
+  {
+   "id": "ر",
+   "match": "ر",
+   "bn": "রা: জিহ্বার আগা উপরের মাড়ির কাছে — \"র\"; যবর/পেশ থাকলে মোটা, যের থাকলে চিকন।",
+   "en": "Ra: Tongue tip near the upper gum - \"r\"; heavy with fatha or damma, light with kasra."
+  },
+  {
+   "id": "ز",
+   "match": "ز",
+   "bn": "যা: জিহ্বার আগা নিচের সামনের দাঁতের কাছে — গুনগুনে \"z\" (ইংরেজি zoo)।",
+   "en": "Zay: Tongue tip near the lower front teeth - a buzzing \"z\" as in \"zoo\"."
+  },
+  {
+   "id": "س",
+   "match": "س",
+   "bn": "সীন: জিহ্বার আগা নিচের দাঁতের কাছে — শিসের মতো পাতলা \"স\"।",
+   "en": "Sin: Tongue tip near the lower front teeth - a thin, whistling \"s\"."
+  },
+  {
+   "id": "ش",
+   "match": "ش",
+   "bn": "শীন: জিহ্বার মাঝখান তালুর দিকে — \"শ\"।",
+   "en": "Shin: Middle of the tongue towards the palate - \"sh\"."
+  },
+  {
+   "id": "ص",
+   "match": "ص",
+   "bn": "সোয়াদ: ⁨س⁩-এর জায়গা থেকেই, কিন্তু মুখ ভরা মোটা \"স\"।",
+   "en": "Sad: Same place as ⁨س⁩ but heavy - a full-mouth \"s\"."
+  },
+  {
+   "id": "ض",
+   "match": "ض",
+   "bn": "দোয়াদ: জিহ্বার পাশ উপরের মাড়ির দাঁতে লাগিয়ে — মোটা আওয়াজ; এটা শেখা কঠিন, শিক্ষকের কাছে শুনে নিন।",
+   "en": "Dad: Side of the tongue against the upper molars - heavy; hard to learn, hear it from a teacher."
+  },
+  {
+   "id": "ط",
+   "match": "ط",
+   "bn": "তোয়া: ⁨ت⁩-এর জায়গা থেকেই, কিন্তু জিহ্বা উঁচু করে মোটা \"ত\"।",
+   "en": "Ta (heavy): Same place as ⁨ت⁩ with the tongue raised - a heavy \"t\"."
+  },
+  {
+   "id": "ظ",
+   "match": "ظ",
+   "bn": "যোয়া: ⁨ذ⁩-এর জায়গা থেকেই (জিহ্বার আগা দাঁতের মাথায়), কিন্তু মোটা।",
+   "en": "Dha (heavy): Same place as ⁨ذ⁩ (tongue tip on the teeth edges) but heavy."
+  },
+  {
+   "id": "ع",
+   "match": "ع",
+   "bn": "আইন: গলার মাঝখান চেপে বের হওয়া আওয়াজ — বাংলায় এর মতো কোনো হরফ নেই; শিক্ষকের কাছে শুনে নিন।",
+   "en": "Ain: A squeezed sound from the middle of the throat - no Bangla letter matches it; hear it from a teacher."
+  },
+  {
+   "id": "غ",
+   "match": "غ",
+   "bn": "গাইন: গলার উপরের অংশ থেকে গড়গড়ে \"গ\" — মোটা আওয়াজ।",
+   "en": "Ghain: From the top of the throat: a gargling \"gh\" - heavy."
+  },
+  {
+   "id": "ف",
+   "match": "ف",
+   "bn": "ফা: নিচের ঠোঁটের ভেতরের দিক উপরের সামনের দাঁতে লাগিয়ে — ইংরেজি \"f\"।",
+   "en": "Fa: Inner lower lip against the upper front teeth - an \"f\"."
+  },
+  {
+   "id": "ق",
+   "match": "ق",
+   "bn": "ক্বাফ: জিহ্বার একেবারে গোড়া নরম তালুতে — গভীর, মোটা \"ক\"।",
+   "en": "Qaf: The very back of the tongue against the soft palate - a deep, heavy \"q\"."
+  },
+  {
+   "id": "ك",
+   "match": "ك",
+   "bn": "কাফ: জিহ্বার গোড়া, ⁨ق⁩-এর একটু সামনে — হালকা \"ক\"।",
+   "en": "Kaf: Back of the tongue, a little in front of ⁨ق⁩ - a light \"k\"."
+  },
+  {
+   "id": "ل",
+   "match": "ل",
+   "bn": "লাম: জিহ্বার আগার দুই পাশ উপরের মাড়িতে — \"ল\"।",
+   "en": "Lam: Edges of the tongue tip on the upper gum - \"l\"."
+  },
+  {
+   "id": "م",
+   "match": "م",
+   "bn": "মীম: দুই ঠোঁটের শুকনো অংশ মিলিয়ে, নাক দিয়েও একটু আওয়াজ — \"ম\"।",
+   "en": "Mim: Dry parts of both lips together, with a little sound through the nose - \"m\"."
+  },
+  {
+   "id": "ن",
+   "match": "ن",
+   "bn": "নূন: জিহ্বার আগা উপরের মাড়িতে, নাক দিয়েও আওয়াজ — \"ন\"।",
+   "en": "Nun: Tongue tip on the upper gum, with sound through the nose - \"n\"."
+  },
+  {
+   "id": "و",
+   "match": "و",
+   "bn": "ওয়াও: দুই ঠোঁট গোল করে, পুরো বন্ধ না করে — ইংরেজি \"w\"।",
+   "en": "Waw: Round both lips without closing them - \"w\"."
+  },
+  {
+   "id": "ه",
+   "match": "ه",
+   "bn": "হা (হা-এ-হাওয়াজ): গলার একেবারে ভেতর থেকে হালকা \"হ\"।",
+   "en": "Ha (light): From the deepest part of the throat - a light \"h\"."
+  },
+  {
+   "id": "ي",
+   "match": "ي",
+   "bn": "ইয়া: জিহ্বার মাঝখান তালুর দিকে — ইংরেজি \"y\"।",
+   "en": "Ya: Middle of the tongue towards the palate - \"y\"."
+  },
+  {
+   "id": "general",
+   "match": "",
+   "bn": "ধীরে শুনে (যদি অডিও থাকে) আবার পড়ুন; প্রতিটি হরফ নিজের মাখরাজ থেকে স্পষ্ট বলুন।",
+   "en": "Listen again slowly (when audio is available) and read again; say each letter clearly from its makhraj."
+  }
+ ],
+ "plan": {
+  "Q1": {
+   "units": 5,
+   "letters": true,
+   "test_questions": 12,
+   "pass_pct": 70,
+   "required_kinds": [
+    "letters",
+    "grammar",
+    "speaking"
+   ],
+   "exam_modules": {
+    "chena": {
+     "parts": 2,
+     "questions": 15
+    },
+    "makhraj": {
+     "parts": 2,
+     "questions": 10
+    },
+    "tilawat": {
+     "parts": 2,
+     "questions": 0
+    }
+   }
+  },
+  "Q2": {
+   "units": 6,
+   "letters": false,
+   "test_questions": 12,
+   "pass_pct": 70,
+   "required_kinds": [
+    "grammar",
+    "speaking"
+   ],
+   "exam_modules": {
+    "pora": {
+     "parts": 2,
+     "questions": 15
+    },
+    "chinho": {
+     "parts": 2,
+     "questions": 10
+    },
+    "tilawat": {
+     "parts": 2,
+     "questions": 0
+    }
+   }
+  },
+  "Q3": {
+   "units": 6,
+   "letters": false,
+   "test_questions": 12,
+   "pass_pct": 70,
+   "required_kinds": [
+    "grammar",
+    "speaking"
+   ],
+   "exam_modules": {
+    "niyom": {
+     "parts": 2,
+     "questions": 15
+    },
+    "pora": {
+     "parts": 2,
+     "questions": 10
+    },
+    "tilawat": {
+     "parts": 2,
+     "questions": 0
+    }
+   }
+  },
+  "Q4": {
+   "units": 6,
+   "letters": false,
+   "test_questions": 12,
+   "pass_pct": 70,
+   "required_kinds": [
+    "ayat",
+    "speaking"
+   ],
+   "exam_modules": {
+    "hifz": {
+     "parts": 2,
+     "questions": 15
+    },
+    "tartib": {
+     "parts": 2,
+     "questions": 10
+    },
+    "tilawat": {
+     "parts": 2,
+     "questions": 0
+    }
+   }
+  }
+ }
+}

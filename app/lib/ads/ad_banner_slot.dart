@@ -363,15 +363,16 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 2),
+                    // design-1-batch-e: a neutral "Ad" tag in the DS text
+                    // style (it was a fixed 12 px on the accent container)
                     decoration: BoxDecoration(
-                      color: scheme.tertiaryContainer,
+                      color: scheme.ds.cardHighest,
                       borderRadius: BorderRadius.circular(Radii.sm),
+                      border: Border.all(color: scheme.ds.border),
                     ),
                     child: Text(t.h1AdLabel,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: scheme.onTertiaryContainer)),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700, color: scheme.ds.text)),
                   ),
                 ),
                 const SizedBox(width: Gap.sm),
@@ -391,15 +392,20 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
                         minimumSize: const Size(48, 48),
                         tapTargetSize: MaterialTapTargetSize.padded,
                         padding: const EdgeInsets.symmetric(horizontal: Gap.sm),
-                        foregroundColor: scheme.primary,
+                        foregroundColor: scheme.ds.primaryInk,
                       ),
-                      child: Text(t.adBannerRemoveAds,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              decoration: TextDecoration.underline)),
+                      // wraps at large text instead of being cut with "…"
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icon(Icons.block_rounded, size: 16),
+                        const SizedBox(width: Gap.xs),
+                        Flexible(
+                          child: Text(t.adBannerRemoveAds,
+                              textAlign: TextAlign.end,
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                  color: scheme.ds.primaryInk,
+                                  decoration: TextDecoration.underline)),
+                        ),
+                      ]),
                     ),
                   ),
                   ),

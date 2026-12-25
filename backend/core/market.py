@@ -887,6 +887,12 @@ def ranked_for(need, lang):
             "rating_avg": (s.rating_sum / s.rating_count) if s.rating_count else None,
             "rating_count": s.rating_count,
             "km": distance_km(s.area, need.area),
+            # mock08-20: buyers see only the badges (NID + live shop photo +
+            # wallet approved by the owner; the optional licence = its own
+            # badge), never a document or the wallet number; keys sent only
+            # when true
+            **({"verified": True} if (s.verify_level or 0) >= 3 else {}),
+            **({"licence_verified": True} if s.licence_verified else {}),
         })
     return rank_bids(data, pool, need.budget_max, lang)
 

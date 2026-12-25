@@ -21,7 +21,8 @@ on:
     paths: ['deploy/transit/**', 'backend/core/citytransit/**', '.github/workflows/transit_data.yml']
 
 concurrency:
-  group: transit-data
+  # ci-throughput 25 Dec: the scheduled monthly build has its own group, so a push never cancels it
+  group: transit-data${{ github.event_name == 'schedule' && format('-run-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:

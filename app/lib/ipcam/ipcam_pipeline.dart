@@ -26,6 +26,11 @@ class IpCamPipeline {
   final Duration Function(int attempt) backoff;
   final FeedGate gate;
 
+  /// cctvgrid-b: this (small, sub-stream) picture may move to the phone's
+  /// software decoder when the hardware one cannot keep up. Guard Box: off.
+  final bool allowSoftware;
+  int softwareSwitches = 0;
+
   PipeState state = PipeState.idle;
   RtspFail? lastFail;
   String codec = '';
@@ -39,6 +44,7 @@ class IpCamPipeline {
   final _q = <AccessUnit>[];
   bool _pumping = false;
   bool _decOpen = false;
+  bool _reopen = false; // cctvgrid-b: close + reopen the decoder (software)
   int _feedFailsInRow = 0;
   bool _stopped = false;
   Timer? _retry;
@@ -53,11 +59,16 @@ class IpCamPipeline {
   /// the LAN grid's "data per minute".
   int get bytesIn => _bytesDone + (_s?.bytesIn ?? 0);
 
-  IpCamPipeline(this.url, this.dec,
-      {SessionOpener? opener, Duration Function(int)? backoff, FeedGate? gate})
-      : opener = opener ?? openRtsp,
-        backoff = backoff ?? defaultBackoff,
-        gate = gate ?? FeedGate();
+  IpCamPipeline(
+    this.url,
+    this.dec, {
+    SessionOpener? opener,
+    Duration Function(int)? backoff,
+    FeedGate? gate,
+    this.allowSoftware = false,
+  }) : opener = opener ?? openRtsp,
+       backoff = backoff ?? defaultBackoff,
+       gate = gate ?? FeedGate();
 
   static Duration defaultBackoff(int attempt) => Duration(seconds: min(60, 2 << min(attempt, 5)));
 
@@ -92,12 +103,16 @@ class IpCamPipeline {
       lastFail = null;
       state = PipeState.playing;
       gate.restart();
-      _sub = s.units.listen(_onUnit, onError: (Object e) {
-        lastFail = e is RtspException ? e.kind : RtspFail.closed;
-        _lost();
-      }, onDone: () {
-        if (!_stopped) _lost();
-      });
+      _sub = s.units.listen(
+        _onUnit,
+        onError: (Object e) {
+          lastFail = e is RtspException ? e.kind : RtspFail.closed;
+          _lost();
+        },
+        onDone: () {
+          if (!_stopped) _lost();
+        },
+      );
       return null;
     } on RtspException catch (e) {
       lastFail = e.kind;
@@ -141,7 +156,16 @@ class IpCamPipeline {
   void _onUnit(AccessUnit au) {
     unitsIn++;
     if (!gate.accept(au, _q.length)) {
-      if (_q.length >= gate.maxBacklog) _q.clear();
+      if (_q.length >= gate.maxBacklog) {
+        _q.clear();
+        final Object d = dec; // SoftwareChoice is not an IpDecoder subtype
+        if (d is SoftwareChoice && shouldUseSoftware(allowed: allowSoftware, software: d.software, overflow: true)) {
+          // reopen on the software decoder at the next key picture
+          d.software = true;
+          softwareSwitches++;
+          _reopen = true;
+        }
+      }
       return;
     }
     _q.add(au);
@@ -153,6 +177,13 @@ class IpCamPipeline {
     try {
       while (_q.isNotEmpty && !_stopped) {
         final au = _q.removeAt(0);
+        if (_reopen) {
+          _reopen = false;
+          if (_decOpen) {
+            _decOpen = false;
+            await dec.close();
+          }
+        }
         if (!_decOpen) {
           if (!au.key) continue;
           final s = _s;

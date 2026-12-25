@@ -1523,7 +1523,69 @@ Widget jobReliefwebCard(BuildContext c, bool bn) {
 
 // ---------------------------------------------------------------- registry
 
+
+// ---------------------------------------------------------------- 50
+// Row 46, Blood donor — "who sees my number". Text only: the server now shows
+// a donor's chosen-to-show number ONLY to a family whose request the donor
+// answered "I can donate". BEFORE = the text in the app today (main ARB,
+// typed here); AFTER = this branch's ARB (AppLocalizations).
+Widget bloodPhoneTexts(BuildContext c, bool bn) {
+  final l = AppLocalizations.of(c);
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  Widget box(String label, String text, {required bool after}) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: Gap.xs),
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          color: after ? t.primarySoft : t.cardAlt,
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: Border.all(color: t.border),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              style: tx.labelLarge?.copyWith(color: after ? t.primaryInk : t.muted, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(text, style: tx.bodyMedium?.copyWith(color: t.text)),
+        ]),
+      );
+  Widget pair(String where, String before, String after) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.lg),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(where, style: tx.titleSmall?.copyWith(color: t.text, fontWeight: FontWeight.w800)),
+          box(s(bn, 'আগে (এখন অ্যাপে)', 'Before (in the app today)'), before, after: false),
+          box(s(bn, 'পরে (প্রস্তাব)', 'After (proposed)'), after, after: true),
+        ]),
+      );
+  return _page(c, bn, title: l.bpPhonePublicConfirmTitle, children: [
+    Text(
+        s(bn, '৫০ · রক্তদাতা — নম্বর কে দেখবেন (শুধু লেখা বদল, পাতা একই)',
+            '50 · Blood donor — who sees the number (text only, same screens)'),
+        style: tx.bodySmall?.copyWith(color: t.muted)),
+    _gap(),
+    pair(
+        s(bn, '১. দাতা হওয়ার পাতা — "${l.bpPhonePublic}"-এর নিচের লেখা',
+            '1. Become a donor — under "${l.bpPhonePublic}"'),
+        s(bn, 'বন্ধ (প্রস্তাবিত): মানুষ অ্যাপে বার্তা দেন। চালু: কাছাকাছি আপনার গ্রুপ খোঁজা যে কেউ নম্বর দেখেন।',
+            'Off (recommended): people message you in the app. On: anyone searching your group nearby sees your number.'),
+        l.bpPhonePublicWhoSub),
+    pair(
+        s(bn, '২. নিশ্চিত করার বাক্স — "${l.bpPhonePublicConfirmTitle}"',
+            '2. Confirm box — "${l.bpPhonePublicConfirmTitle}"'),
+        s(bn,
+            'কাছাকাছি আপনার রক্তের গ্রুপ খোঁজা Assisto-র যে কেউ — অচেনা মানুষও — আপনার নম্বর দেখবেন, কল বা SMS করতে পারবেন। "আমি দাতা" ট্যাব থেকে যেকোনো সময় আবার গোপন করতে পারবেন।',
+            'Anyone in Assisto who searches your blood group near you will see your number and can call or SMS you — including people you do not know. You can hide it again any time from the "Me as donor" tab.'),
+        l.bpPhonePublicConfirmBody),
+    pair(
+        s(bn, '৩. "আমি দাতা" ট্যাব — নম্বর খোলা থাকলে', '3. "Me as donor" tab — when the number is shown'),
+        s(bn, 'কাছাকাছি আপনার গ্রুপ খোঁজা Assisto-র যে কেউ নম্বরটি দেখে কল করতে পারেন। গোপন করতে চাপুন।',
+            'Anyone in Assisto who searches your blood group near you can see and call it. Tap to hide it.'),
+        l.bpMePhoneShownSub),
+  ]);
+}
+
 final mocks = <Mock>[
+  const Mock('50_blood_phone_texts', bloodPhoneTexts, size: Size(360, 1180)),
   const Mock('01_train_points', trainPoints),
   const Mock('01_travel_shared', travelShared),
   const Mock('02_wake_test', wakeTest),

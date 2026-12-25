@@ -199,6 +199,77 @@ void main() {
       }
     });
 
+    // speed-slow3 (gc3_netdrop): the answer's send failed (network flapping
+    // right after it came back) and was dropped silently
+    test('a failed answer send is resent; the pair connects with no re-offer',
+        () async {
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2]));
+      final sig = _FailFirstAnswer(hub, 2);
+      const long = Duration(hours: 1);
+      final b = GroupCallController(
+        media: FakeGroupMedia(hub, 2),
+        signaling: sig,
+        roomId: 1,
+        myId: 2,
+        answerCallId: 9001,
+        now: hub.clock.now,
+        pollEvery: long,
+        statsEvery: long,
+        offerWait: long,
+        repairAfter: long,
+        recoverAfter: long,
+        quickRepairAfter: long,
+      );
+      await b.start();
+      await settle();
+      expect(sig.failed, 1);
+      final ab = a.legIds.single;
+      expect(a.legConnected(ab), isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await settle();
+      expect(b.log.any((l) => l.startsWith('resend answer $ab')), isTrue,
+          reason: b.log.join('\n'));
+      expect(a.legConnected(ab), isTrue, reason: a.log.join('\n'));
+      expect(b.legConnected(ab), isTrue);
+      expect(a.log.where((l) => l.startsWith('offer $ab ')).length, 1);
+      a.dispose();
+      b.dispose();
+    });
+
+    // speed-slow3 (gc3_netdrop): the leg's backlog read failed while the
+    // network switched — the offer that came before the leg was lost
+    test('a failed backlog read is retried', () async {
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2]));
+      final sig = _FailFirstBacklog(hub, 2);
+      const long = Duration(hours: 1);
+      final b = GroupCallController(
+        media: FakeGroupMedia(hub, 2),
+        signaling: sig,
+        roomId: 1,
+        myId: 2,
+        answerCallId: 9001,
+        now: hub.clock.now,
+        pollEvery: long,
+        statsEvery: long,
+        offerWait: long,
+        repairAfter: long,
+        recoverAfter: long,
+        quickRepairAfter: long,
+      );
+      await b.start();
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      await settle();
+      expect(sig.backlogCalls, greaterThanOrEqualTo(2));
+      final ab = a.legIds.single;
+      expect(b.legConnected(ab), isTrue, reason: b.log.join('\n'));
+      a.dispose();
+      b.dispose();
+    });
+
     test('a failed leg re-offers (new generation) and reconnects', () async {
       final (hub, a, b, c) = await threeInCall();
       final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
@@ -383,6 +454,48 @@ void main() {
       await net.close();
     });
 
+    test('radios coming back one by one (cellular, Wi-Fi, cellular, Wi-Fi '
+        'within moments) re-negotiate each leg ONCE, and every leg comes back',
+        () async {
+      // h1-nightly (calls2emu 51623788349, gc3_netdrop 45.8 s): each of the
+      // four reports re-negotiated every leg, each fresh offer killed the
+      // one before it, and only the slow full repair brought the call back.
+      final hub = Hub();
+      final net = StreamController<String>.broadcast();
+      final a = phoneFor(hub, 1, net: net.stream);
+      await a.start(initial: hub.hostStart(1, [2, 3]));
+      final b = phoneFor(hub, 2, answer: 9001);
+      await b.start();
+      await settle();
+      final c = phoneFor(hub, 3, answer: 9002);
+      await c.start();
+      await settle();
+      net.add('wifi');
+      await settle();
+      expect(a.legIds.every(a.legConnected), isTrue);
+      net.add('lost');
+      await settle();
+      for (final k in ['cellular', 'wifi', 'cellular', 'wifi']) {
+        net.add(k); // no pause: the radios flap faster than netSettle
+      }
+      await settle();
+      for (final l in a.legIds) {
+        expect(a.log.where((x) => x.startsWith('offer $l ')).toList(),
+            ['offer $l g=1', 'offer $l g=2'],
+            reason: 'one re-offer per leg after the flapping:\n${a.log.join('\n')}');
+      }
+      expect(a.log.where((x) => x.startsWith('net settled')).length, 1);
+      for (final p in [a, b, c]) {
+        expect(p.legIds.every(p.legConnected), isTrue,
+            reason: '${p.myId}: ${p.log.join('\n')}');
+      }
+      await proveAll(hub, [a, b, c]);
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
+      await net.close();
+    });
+
     test('a leg closed while its peer is being rebuilt leaves no live peer '
         'behind (no mic / camera for a gone leg)', () async {
       final hub = Hub();
@@ -537,4 +650,32 @@ void main() {
       b.dispose();
     });
   });
+}
+
+/// speed-slow3: the first 'answer' this phone sends fails (network flap).
+class _FailFirstAnswer extends FakeGroupSignaling {
+  _FailFirstAnswer(super.hub, super.uid);
+  int failed = 0;
+
+  @override
+  Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
+    if (kind == 'answer' && failed == 0) {
+      failed++;
+      throw StateError('network flap');
+    }
+    return super.signal(legId, kind, data);
+  }
+}
+
+/// speed-slow3: the first backlog read fails (network switch).
+class _FailFirstBacklog extends FakeGroupSignaling {
+  _FailFirstBacklog(super.hub, super.uid);
+  int backlogCalls = 0;
+
+  @override
+  Future<List<Map<String, dynamic>>> backlog(int legId) async {
+    backlogCalls++;
+    if (backlogCalls == 1) throw StateError('network switched');
+    return super.backlog(legId);
+  }
 }

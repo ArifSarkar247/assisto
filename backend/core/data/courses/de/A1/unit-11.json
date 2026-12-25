@@ -1,0 +1,1673 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 11,
+ "id": "de-a1-u11",
+ "version": 1,
+ "title": {
+  "bn": "অবসর, আবহাওয়া ও ঋতু",
+  "en": "Free time, weather and seasons"
+ },
+ "can_do": {
+  "bn": "নিজের শখ ও পছন্দ-অপছন্দ বলতে পারবেন, আবহাওয়া ও ঋতুর কথা বলতে পারবেন, বন্ধুকে আমন্ত্রণ জানাতে বা ভদ্রভাবে না বলতে পারবেন, আর গত সপ্তাহান্তে কী করেছেন তা Perfekt দিয়ে বলতে পারবেন।",
+  "en": "Talk about your hobbies, likes and dislikes, describe the weather and seasons, invite a friend or politely say no, and say what you did last weekend with the Perfekt."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অবসর ও শখ",
+    "en": "Words: free time and hobbies"
+   },
+   "intro": {
+    "bn": "ছুটির দিনে কী করেন — খেলা, পড়া, সিনেমা, বন্ধুদের সাথে দেখা। এই শব্দগুলো দিয়ে জার্মান সহকর্মী বা ক্লাসের বন্ধুদের সাথে সহজে গল্প শুরু করা যায়।",
+    "en": "What you do on your days off — sport, reading, cinema, meeting friends. These words help you start easy small talk with German colleagues or classmates."
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Freizeit",
+     "pron_bn": "ডি ফ্রাইৎসাইট",
+     "bn": "অবসর সময়",
+     "en": "free time",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In meiner Freizeit spiele ich Fußball.",
+      "bn": "অবসর সময়ে আমি ফুটবল খেলি।",
+      "en": "In my free time I play football."
+     }
+    },
+    {
+     "id": "de-a1-u11-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hobby",
+     "pron_bn": "ডাস হবি",
+     "bn": "শখ",
+     "en": "hobby",
+     "gender": "n",
+     "plural": "die Hobbys",
+     "example": {
+      "target": "Mein Hobby ist Musik.",
+      "bn": "আমার শখ গান-বাজনা।",
+      "en": "My hobby is music."
+     }
+    },
+    {
+     "id": "de-a1-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Ausflug",
+     "pron_bn": "ডের আউসফ্লুক",
+     "bn": "বেড়াতে যাওয়া, ছোট ভ্রমণ",
+     "en": "trip, outing",
+     "gender": "m",
+     "plural": "die Ausflüge",
+     "example": {
+      "target": "Der Ausflug nach Bonn ist am Samstag.",
+      "bn": "বনে বেড়াতে যাওয়াটা শনিবারে।",
+      "en": "The trip to Bonn is on Saturday."
+     }
+    },
+    {
+     "id": "de-a1-u11-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fußball",
+     "pron_bn": "ডের ফুসবাল",
+     "bn": "ফুটবল",
+     "en": "football",
+     "gender": "m",
+     "plural": "die Fußbälle",
+     "example": {
+      "target": "Rafi spielt am Samstag Fußball.",
+      "bn": "রাফি শনিবারে ফুটবল খেলে।",
+      "en": "Rafi plays football on Saturday."
+     }
+    },
+    {
+     "id": "de-a1-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Musik",
+     "pron_bn": "ডি মুজিক",
+     "bn": "গান-বাজনা, সংগীত",
+     "en": "music",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Ich mag Musik aus Bangladesch.",
+      "bn": "আমি বাংলাদেশের গান পছন্দ করি।",
+      "en": "I like music from Bangladesh."
+     }
+    },
+    {
+     "id": "de-a1-u11-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Kino",
+     "pron_bn": "ডাস কিনো",
+     "bn": "সিনেমা হল",
+     "en": "cinema",
+     "gender": "n",
+     "plural": "die Kinos",
+     "example": {
+      "target": "Wir gehen heute ins Kino.",
+      "bn": "আমরা আজ সিনেমা দেখতে যাচ্ছি।",
+      "en": "We are going to the cinema today."
+     }
+    },
+    {
+     "id": "de-a1-u11-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "spielen",
+     "pron_bn": "শপীলেন",
+     "bn": "খেলা",
+     "en": "to play",
+     "conj": {
+      "ich": "spiele",
+      "du": "spielst",
+      "er": "spielt",
+      "wir": "spielen",
+      "ihr": "spielt",
+      "sie_pl": "spielen"
+     },
+     "example": {
+      "target": "Wir spielen am Samstag zusammen Fußball.",
+      "bn": "আমরা শনিবারে একসাথে ফুটবল খেলি।",
+      "en": "We play football together on Saturday."
+     }
+    },
+    {
+     "id": "de-a1-u11-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "schwimmen",
+     "pron_bn": "শভিমেন",
+     "bn": "সাঁতার কাটা",
+     "en": "to swim",
+     "conj": {
+      "ich": "schwimme",
+      "du": "schwimmst",
+      "er": "schwimmt",
+      "wir": "schwimmen",
+      "ihr": "schwimmt",
+      "sie_pl": "schwimmen"
+     },
+     "example": {
+      "target": "Im Sommer schwimme ich gern.",
+      "bn": "গ্রীষ্মকালে আমি সাঁতার কাটতে ভালোবাসি।",
+      "en": "In summer I like to swim."
+     }
+    },
+    {
+     "id": "de-a1-u11-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "lesen",
+     "pron_bn": "লেজেন",
+     "bn": "পড়া",
+     "en": "to read",
+     "conj": {
+      "ich": "lese",
+      "du": "liest",
+      "er": "liest",
+      "wir": "lesen",
+      "ihr": "lest",
+      "sie_pl": "lesen"
+     },
+     "example": {
+      "target": "Am Abend liest Mina ein Buch.",
+      "bn": "সন্ধ্যায় মিনা একটা বই পড়ে।",
+      "en": "In the evening Mina reads a book."
+     }
+    },
+    {
+     "id": "de-a1-u11-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "treffen",
+     "pron_bn": "ট্রেফেন",
+     "bn": "দেখা করা",
+     "en": "to meet",
+     "conj": {
+      "ich": "treffe",
+      "du": "triffst",
+      "er": "trifft",
+      "wir": "treffen",
+      "ihr": "trefft",
+      "sie_pl": "treffen"
+     },
+     "example": {
+      "target": "Ich treffe am Sonntag meine Freunde.",
+      "bn": "আমি রবিবারে আমার বন্ধুদের সাথে দেখা করি।",
+      "en": "I meet my friends on Sunday."
+     }
+    },
+    {
+     "id": "de-a1-u11-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "tanzen",
+     "pron_bn": "টান্ৎসেন",
+     "bn": "নাচা",
+     "en": "to dance",
+     "conj": {
+      "ich": "tanze",
+      "du": "tanzt",
+      "er": "tanzt",
+      "wir": "tanzen",
+      "ihr": "tanzt",
+      "sie_pl": "tanzen"
+     },
+     "example": {
+      "target": "Karim tanzt nicht gern.",
+      "bn": "করিম নাচতে পছন্দ করে না।",
+      "en": "Karim does not like dancing."
+     }
+    },
+    {
+     "id": "de-a1-u11-v12",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Rad fahren",
+     "pron_bn": "রাট ফারেন",
+     "bn": "সাইকেল চালানো",
+     "en": "to ride a bike",
+     "example": {
+      "target": "Am Wochenende fahre ich gern Rad.",
+      "bn": "সপ্তাহান্তে আমি সাইকেল চালাতে ভালোবাসি।",
+      "en": "At the weekend I like riding my bike."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আবহাওয়া ও ঋতু",
+    "en": "Words: weather and seasons"
+   },
+   "intro": {
+    "bn": "জার্মানিতে আবহাওয়া নিয়ে কথা বলা খুব সাধারণ। বাংলাদেশের ছয় ঋতুর বদলে জার্মানিতে চারটি ঋতু: Frühling, Sommer, Herbst, Winter।",
+    "en": "Talking about the weather is very common in Germany. Instead of Bangladesh's six seasons, Germany has four: Frühling, Sommer, Herbst, Winter."
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wetter",
+     "pron_bn": "ডাস ভেটার",
+     "bn": "আবহাওয়া",
+     "en": "weather",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Das Wetter ist heute schön.",
+      "bn": "আজ আবহাওয়া সুন্দর।",
+      "en": "The weather is nice today."
+     }
+    },
+    {
+     "id": "de-a1-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sonne",
+     "pron_bn": "ডি জনে",
+     "bn": "সূর্য, রোদ",
+     "en": "sun",
+     "gender": "f",
+     "plural": "die Sonnen",
+     "example": {
+      "target": "Die Sonne ist heute sehr warm.",
+      "bn": "আজ রোদ খুব গরম।",
+      "en": "The sun is very warm today."
+     }
+    },
+    {
+     "id": "de-a1-u11-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Regen",
+     "pron_bn": "ডের রেগেন",
+     "bn": "বৃষ্টি",
+     "en": "rain",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Juli gibt es in Sylhet viel Regen.",
+      "bn": "জুলাই মাসে সিলেটে অনেক বৃষ্টি হয়।",
+      "en": "In July there is a lot of rain in Sylhet."
+     }
+    },
+    {
+     "id": "de-a1-u11-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schnee",
+     "pron_bn": "ডের শনে",
+     "bn": "তুষার, বরফ",
+     "en": "snow",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Winter gibt es in München oft Schnee.",
+      "bn": "শীতকালে মিউনিখে প্রায়ই বরফ পড়ে।",
+      "en": "In winter there is often snow in Munich."
+     }
+    },
+    {
+     "id": "de-a1-u11-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "es regnet",
+     "pron_bn": "এস রেগনেট",
+     "bn": "বৃষ্টি হচ্ছে",
+     "en": "it is raining",
+     "example": {
+      "target": "Es regnet, wir spielen heute nicht Fußball.",
+      "bn": "বৃষ্টি হচ্ছে, আজ আমরা ফুটবল খেলছি না।",
+      "en": "It is raining, we are not playing football today."
+     }
+    },
+    {
+     "id": "de-a1-u11-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "heiß",
+     "pron_bn": "হাইস",
+     "bn": "খুব গরম",
+     "en": "hot",
+     "example": {
+      "target": "Im Mai ist es in Dhaka sehr heiß.",
+      "bn": "মে মাসে ঢাকায় খুব গরম থাকে।",
+      "en": "In May it is very hot in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u11-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Wind",
+     "pron_bn": "ডের ভিন্ট",
+     "bn": "বাতাস, হাওয়া",
+     "en": "wind",
+     "gender": "m",
+     "plural": "die Winde",
+     "example": {
+      "target": "Im Herbst ist der Wind oft kalt.",
+      "bn": "শরৎকালে বাতাস প্রায়ই ঠান্ডা থাকে।",
+      "en": "In autumn the wind is often cold."
+     }
+    },
+    {
+     "id": "de-a1-u11-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "sonnig",
+     "pron_bn": "জনিশ",
+     "bn": "রোদেলা",
+     "en": "sunny",
+     "example": {
+      "target": "Morgen ist es sonnig.",
+      "bn": "কাল রোদেলা দিন থাকবে।",
+      "en": "Tomorrow it will be sunny."
+     }
+    },
+    {
+     "id": "de-a1-u11-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Frühling",
+     "pron_bn": "ডের ফ্রুলিং",
+     "bn": "বসন্তকাল",
+     "en": "spring",
+     "gender": "m",
+     "plural": "die Frühlinge",
+     "example": {
+      "target": "Im Frühling ist das Wetter oft schön.",
+      "bn": "বসন্তকালে আবহাওয়া প্রায়ই সুন্দর থাকে।",
+      "en": "In spring the weather is often nice."
+     }
+    },
+    {
+     "id": "de-a1-u11-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sommer",
+     "pron_bn": "ডের জমার",
+     "bn": "গ্রীষ্মকাল",
+     "en": "summer",
+     "gender": "m",
+     "plural": "die Sommer",
+     "example": {
+      "target": "Der Sommer in Deutschland ist nicht sehr heiß.",
+      "bn": "জার্মানিতে গ্রীষ্মকাল খুব বেশি গরম নয়।",
+      "en": "Summer in Germany is not very hot."
+     }
+    },
+    {
+     "id": "de-a1-u11-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Herbst",
+     "pron_bn": "ডের হের্বস্ট",
+     "bn": "শরৎকাল",
+     "en": "autumn",
+     "gender": "m",
+     "plural": "die Herbste",
+     "example": {
+      "target": "Im Herbst regnet es oft.",
+      "bn": "শরৎকালে প্রায়ই বৃষ্টি হয়।",
+      "en": "In autumn it often rains."
+     }
+    },
+    {
+     "id": "de-a1-u11-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Winter",
+     "pron_bn": "ডের ভিন্টার",
+     "bn": "শীতকাল",
+     "en": "winter",
+     "gender": "m",
+     "plural": "die Winter",
+     "example": {
+      "target": "Der Winter in Hamburg ist sehr kalt.",
+      "bn": "হামবুর্গে শীতকাল খুব ঠান্ডা।",
+      "en": "Winter in Hamburg is very cold."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: আমন্ত্রণ ও আবহাওয়া",
+    "en": "Useful phrases: invitations and weather"
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie ist das Wetter heute?",
+     "pron_bn": "ভি ইস্ট ডাস ভেটার হয়টে",
+     "bn": "আজ আবহাওয়া কেমন?",
+     "en": "What is the weather like today?",
+     "example": {
+      "target": "Wie ist das Wetter heute in Dhaka?",
+      "bn": "আজ ঢাকায় আবহাওয়া কেমন?",
+      "en": "What is the weather like in Dhaka today?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was machst du in deiner Freizeit?",
+     "pron_bn": "ভাস মাখস্ট ডু ইন ডাইনার ফ্রাইৎসাইট",
+     "bn": "অবসর সময়ে তুমি কী করো?",
+     "en": "What do you do in your free time?",
+     "example": {
+      "target": "Was machst du in deiner Freizeit, Tanvir?",
+      "bn": "তানভীর, অবসর সময়ে তুমি কী করো?",
+      "en": "What do you do in your free time, Tanvir?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was machst du gern?",
+     "pron_bn": "ভাস মাখস্ট ডু গেয়ার্ন",
+     "bn": "তুমি কী করতে ভালোবাসো?",
+     "en": "What do you like doing?",
+     "example": {
+      "target": "Was machst du gern am Wochenende?",
+      "bn": "সপ্তাহান্তে তুমি কী করতে ভালোবাসো?",
+      "en": "What do you like doing at the weekend?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du am Wochenende Zeit?",
+     "pron_bn": "হাস্ট ডু আম ভখেনএন্ডে ৎসাইট",
+     "bn": "সপ্তাহান্তে তোমার সময় আছে?",
+     "en": "Are you free at the weekend?",
+     "example": {
+      "target": "Hallo Mina, hast du am Wochenende Zeit?",
+      "bn": "হ্যালো মিনা, সপ্তাহান্তে তোমার সময় আছে?",
+      "en": "Hello Mina, are you free at the weekend?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wollen wir ins Kino gehen?",
+     "pron_bn": "ভলেন ভীয়ার ইন্স কিনো গেয়েন",
+     "bn": "চলো সিনেমা দেখতে যাই?",
+     "en": "Shall we go to the cinema?",
+     "example": {
+      "target": "Wollen wir am Samstag ins Kino gehen?",
+      "bn": "শনিবারে চলো সিনেমা দেখতে যাই?",
+      "en": "Shall we go to the cinema on Saturday?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du Lust?",
+     "pron_bn": "হাস্ট ডু লুস্ট",
+     "bn": "তোমার ইচ্ছা আছে?",
+     "en": "Do you feel like it?",
+     "example": {
+      "target": "Ich gehe schwimmen. Hast du Lust?",
+      "bn": "আমি সাঁতার কাটতে যাচ্ছি। তোমার ইচ্ছা আছে?",
+      "en": "I am going swimming. Do you feel like it?"
+     }
+    },
+    {
+     "id": "de-a1-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ja, gern!",
+     "pron_bn": "ইয়া গেয়ার্ন",
+     "bn": "হ্যাঁ, অবশ্যই! (খুশি মনে রাজি)",
+     "en": "Yes, I'd love to!",
+     "example": {
+      "target": "Kommst du mit? — Ja, gern!",
+      "bn": "তুমি সাথে আসবে? — হ্যাঁ, অবশ্যই!",
+      "en": "Are you coming along? — Yes, I'd love to!"
+     }
+    },
+    {
+     "id": "de-a1-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gute Idee!",
+     "pron_bn": "গুটে ইডে",
+     "bn": "ভালো বুদ্ধি!",
+     "en": "Good idea!",
+     "example": {
+      "target": "Wir spielen im Park Fußball? Gute Idee!",
+      "bn": "আমরা পার্কে ফুটবল খেলব? ভালো বুদ্ধি!",
+      "en": "We play football in the park? Good idea!"
+     }
+    },
+    {
+     "id": "de-a1-u11-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Leider kann ich nicht.",
+     "pron_bn": "লাইডার কান ইশ নিশট",
+     "bn": "দুঃখিত, আমি পারব না।",
+     "en": "Sorry, I can't.",
+     "example": {
+      "target": "Am Samstag? Leider kann ich nicht, ich lerne Deutsch.",
+      "bn": "শনিবারে? দুঃখিত, আমি পারব না, আমি জার্মান শিখছি।",
+      "en": "On Saturday? Sorry, I can't, I am studying German."
+     }
+    },
+    {
+     "id": "de-a1-u11-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bis Samstag!",
+     "pron_bn": "বিস জামস্টাক",
+     "bn": "শনিবারে দেখা হবে!",
+     "en": "See you on Saturday!",
+     "example": {
+      "target": "Gut, dann bis Samstag!",
+      "bn": "ঠিক আছে, তাহলে শনিবারে দেখা হবে!",
+      "en": "Good, see you on Saturday then!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: পছন্দ, আবহাওয়া, গত সপ্তাহান্ত",
+    "en": "Full sentences: likes, weather, last weekend"
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich spiele gern Fußball.",
+     "pron_bn": "ইশ শপীলে গেয়ার্ন ফুসবাল",
+     "bn": "আমি ফুটবল খেলতে ভালোবাসি।",
+     "en": "I like playing football.",
+     "example": {
+      "target": "Ich spiele gern Fußball, aber Mina liest lieber.",
+      "bn": "আমি ফুটবল খেলতে ভালোবাসি, কিন্তু মিনা বরং পড়তে বেশি পছন্দ করে।",
+      "en": "I like playing football, but Mina prefers reading."
+     }
+    },
+    {
+     "id": "de-a1-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mina tanzt gern, aber sie schwimmt nicht gern.",
+     "pron_bn": "মিনা টান্ৎসট গেয়ার্ন আবার জি শভিমট নিশট গেয়ার্ন",
+     "bn": "মিনা নাচতে ভালোবাসে, কিন্তু সাঁতার কাটতে পছন্দ করে না।",
+     "en": "Mina likes dancing, but she does not like swimming.",
+     "example": {
+      "target": "Mina tanzt gern, aber sie schwimmt nicht gern im Winter.",
+      "bn": "মিনা নাচতে ভালোবাসে, কিন্তু শীতকালে সাঁতার কাটতে পছন্দ করে না।",
+      "en": "Mina likes dancing, but she does not like swimming in winter."
+     }
+    },
+    {
+     "id": "de-a1-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lese lieber ein Buch.",
+     "pron_bn": "ইশ লেজে লীবার আইন বুখ",
+     "bn": "আমি বরং একটা বই পড়তে বেশি পছন্দ করি।",
+     "en": "I prefer to read a book.",
+     "example": {
+      "target": "Fußball? Nein, ich lese lieber ein Buch.",
+      "bn": "ফুটবল? না, আমি বরং একটা বই পড়তে বেশি পছন্দ করি।",
+      "en": "Football? No, I prefer to read a book."
+     }
+    },
+    {
+     "id": "de-a1-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Heute ist es sonnig und warm.",
+     "pron_bn": "হয়টে ইস্ট এস জনিশ উন্ট ভার্ম",
+     "bn": "আজ রোদেলা আর গরম।",
+     "en": "Today it is sunny and warm.",
+     "example": {
+      "target": "Heute ist es sonnig und warm, wir gehen in den Park.",
+      "bn": "আজ রোদেলা আর গরম, আমরা পার্কে যাচ্ছি।",
+      "en": "Today it is sunny and warm, we are going to the park."
+     }
+    },
+    {
+     "id": "de-a1-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Winter ist es in Deutschland sehr kalt.",
+     "pron_bn": "ইম ভিন্টার ইস্ট এস ইন ডয়চলান্ট জেয়ার কাল্ট",
+     "bn": "জার্মানিতে শীতকালে খুব ঠান্ডা থাকে।",
+     "en": "In winter it is very cold in Germany.",
+     "example": {
+      "target": "Im Winter ist es in Deutschland sehr kalt, aber in Bangladesch ist es warm.",
+      "bn": "জার্মানিতে শীতকালে খুব ঠান্ডা, কিন্তু বাংলাদেশে তখনো গরম।",
+      "en": "In winter it is very cold in Germany, but in Bangladesh it is warm."
+     }
+    },
+    {
+     "id": "de-a1-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Juli regnet es in Bangladesch viel.",
+     "pron_bn": "ইম ইউলি রেগনেট এস ইন বাংলাডেশ ফীল",
+     "bn": "জুলাই মাসে বাংলাদেশে অনেক বৃষ্টি হয়।",
+     "en": "In July it rains a lot in Bangladesh.",
+     "example": {
+      "target": "Im Juli regnet es in Bangladesch viel, aber es ist warm.",
+      "bn": "জুলাই মাসে বাংলাদেশে অনেক বৃষ্টি হয়, কিন্তু গরম থাকে।",
+      "en": "In July it rains a lot in Bangladesh, but it is warm."
+     }
+    },
+    {
+     "id": "de-a1-u11-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Wochenende habe ich Fußball gespielt.",
+     "pron_bn": "আম ভখেনএন্ডে হাবে ইশ ফুসবাল গেশপীল্ট",
+     "bn": "সপ্তাহান্তে আমি ফুটবল খেলেছি।",
+     "en": "At the weekend I played football.",
+     "example": {
+      "target": "Am Wochenende habe ich mit Karim Fußball gespielt.",
+      "bn": "সপ্তাহান্তে আমি করিমের সাথে ফুটবল খেলেছি।",
+      "en": "At the weekend I played football with Karim."
+     }
+    },
+    {
+     "id": "de-a1-u11-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gestern haben wir Freunde getroffen.",
+     "pron_bn": "গেস্টার্ন হাবেন ভীয়ার ফ্রয়ন্ডে গেট্রফেন",
+     "bn": "গতকাল আমরা বন্ধুদের সাথে দেখা করেছি।",
+     "en": "Yesterday we met friends.",
+     "example": {
+      "target": "Gestern haben wir im Park Freunde getroffen.",
+      "bn": "গতকাল আমরা পার্কে বন্ধুদের সাথে দেখা করেছি।",
+      "en": "Yesterday we met friends in the park."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: gern/lieber, es regnet, im Mai, Perfekt (haben)",
+    "en": "Grammar: gern/lieber, es regnet, im Mai, Perfekt with haben"
+   },
+   "explain": {
+    "bn": "১) পছন্দ বলতে ক্রিয়ার পরে gern বসান: Ich spiele gern Fußball = আমি ফুটবল খেলতে ভালোবাসি। আরও বেশি পছন্দ হলে lieber: Ich lese lieber = আমি বরং পড়তে বেশি পছন্দ করি। পছন্দ না হলে nicht gern: Ich tanze nicht gern।\n২) আবহাওয়ার বাক্যে কর্তা সবসময় es: es regnet (বৃষ্টি হচ্ছে), es schneit (তুষার পড়ছে), es ist kalt / warm / sonnig। বাংলায় 'ঠান্ডা' বললেই হয়, কিন্তু জার্মানে es বাদ দেওয়া যায় না।\n৩) মাস আর ঋতুর আগে im বসে: im Januar, im Juli, im Sommer, im Winter। কিন্তু দিনের আগে am: am Samstag, am Wochenende।\n৪) অতীতের কথা (Perfekt): haben-এর রূপ দ্বিতীয় স্থানে, আর মূল ক্রিয়ার ge-…-t রূপ বাক্যের একদম শেষে: Ich habe Fußball gespielt। spielen → gespielt, machen → gemacht, lernen → gelernt। কিছু ক্রিয়া অনিয়মিত: lesen → gelesen, treffen → getroffen।\n৫) বাক্য সময় দিয়ে শুরু হলে ক্রিয়া তবুও দ্বিতীয় স্থানে থাকে: Am Wochenende habe ich Fußball gespielt। Im Winter ist es kalt।",
+    "en": "1) To say you like doing something, put gern after the verb: Ich spiele gern Fußball. For something you like more, use lieber: Ich lese lieber. For dislike: nicht gern — Ich tanze nicht gern.\n2) Weather sentences always use es as the subject: es regnet, es schneit, es ist kalt / warm / sonnig. German never drops this es.\n3) Months and seasons take im: im Januar, im Juli, im Sommer, im Winter. Days take am: am Samstag, am Wochenende.\n4) Talking about the past (Perfekt): the form of haben is in position 2, the ge-…-t form of the main verb goes to the very end: Ich habe Fußball gespielt. spielen → gespielt, machen → gemacht, lernen → gelernt. Some verbs are irregular: lesen → gelesen, treffen → getroffen.\n5) If the sentence starts with a time word, the verb still stays in position 2: Am Wochenende habe ich Fußball gespielt. Im Winter ist es kalt."
+   },
+   "table": [
+    [
+     "Person",
+     "Präsens",
+     "Perfekt"
+    ],
+    [
+     "ich",
+     "spiele",
+     "habe … gespielt"
+    ],
+    [
+     "du",
+     "spielst",
+     "hast … gespielt"
+    ],
+    [
+     "er / sie",
+     "spielt",
+     "hat … gespielt"
+    ],
+    [
+     "wir",
+     "spielen",
+     "haben … gespielt"
+    ],
+    [
+     "ihr",
+     "spielt",
+     "habt … gespielt"
+    ],
+    [
+     "sie / Sie",
+     "spielen",
+     "haben … gespielt"
+    ],
+    [
+     "Monat / Jahreszeit",
+     "im Januar, im Juli",
+     "im Sommer, im Winter"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "gern · lieber · nicht gern",
+     "pron_bn": "গেয়ার্ন · লীবার · নিশট গেয়ার্ন",
+     "bn": "ভালোবাসি · বেশি পছন্দ করি · পছন্দ করি না",
+     "en": "like · prefer · don't like",
+     "example": {
+      "target": "Ich schwimme gern, ich tanze lieber, aber ich lese nicht gern.",
+      "bn": "আমি সাঁতার কাটতে ভালোবাসি, নাচতে আরও বেশি পছন্দ করি, কিন্তু পড়তে পছন্দ করি না।",
+      "en": "I like swimming, I prefer dancing, but I don't like reading."
+     }
+    },
+    {
+     "id": "de-a1-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Verb + gern: Ich spiele gern.",
+     "pron_bn": "ফেয়ার্ব গেয়ার্ন ইশ শপীলে গেয়ার্ন",
+     "bn": "gern বসে ক্রিয়ার ঠিক পরে: আমি খেলতে ভালোবাসি।",
+     "en": "gern comes right after the verb: I like playing.",
+     "example": {
+      "target": "Ich spiele gern Fußball und lese gern.",
+      "bn": "আমি ফুটবল খেলতে আর পড়তে ভালোবাসি।",
+      "en": "I like playing football and reading."
+     }
+    },
+    {
+     "id": "de-a1-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "es regnet · es schneit · es ist kalt",
+     "pron_bn": "এস রেগনেট · এস শনাইট · এস ইস্ট কাল্ট",
+     "bn": "বৃষ্টি হচ্ছে · তুষার পড়ছে · ঠান্ডা",
+     "en": "it rains · it snows · it is cold",
+     "example": {
+      "target": "Im Winter schneit es und es ist kalt.",
+      "bn": "শীতকালে তুষার পড়ে আর ঠান্ডা থাকে।",
+      "en": "In winter it snows and it is cold."
+     }
+    },
+    {
+     "id": "de-a1-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Januar · im März · im Mai · im Juli",
+     "pron_bn": "ইম ইয়ানুয়ার · ইম মের্ৎস · ইম মাই · ইম ইউলি",
+     "bn": "জানুয়ারিতে · মার্চে · মে মাসে · জুলাইয়ে",
+     "en": "in January · in March · in May · in July",
+     "example": {
+      "target": "Im Mai ist es in Dhaka sehr heiß.",
+      "bn": "মে মাসে ঢাকায় খুব গরম থাকে।",
+      "en": "In May it is very hot in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u11-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Sommer · im Winter · am Wochenende",
+     "pron_bn": "ইম জমার · ইম ভিন্টার · আম ভখেনএন্ডে",
+     "bn": "গ্রীষ্মকালে · শীতকালে · সপ্তাহান্তে",
+     "en": "in summer · in winter · at the weekend",
+     "example": {
+      "target": "Im Sommer schwimme ich, im Winter lese ich.",
+      "bn": "গ্রীষ্মকালে আমি সাঁতার কাটি, শীতকালে বই পড়ি।",
+      "en": "In summer I swim, in winter I read."
+     }
+    },
+    {
+     "id": "de-a1-u11-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Perfekt: habe … gespielt · gemacht · gelesen · getroffen",
+     "pron_bn": "পেয়ারফেক্ট হাবে গেশপীল্ট · গেমাখট · গেলেজেন · গেট্রফেন",
+     "bn": "অতীত (Perfekt): haben + শেষে মূল ক্রিয়ার ge-রূপ",
+     "en": "past (Perfekt): haben + the ge- form at the end",
+     "example": {
+      "target": "Ich habe ein Buch gelesen. Und was hast du gemacht?",
+      "bn": "আমি একটা বই পড়েছি। আর তুমি কী করেছ?",
+      "en": "I read a book. And what did you do?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u11-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থান পূরণ করুন (আবহাওয়া)।",
+      "en": "Fill the gap (weather)."
+     },
+     "explain": {
+      "bn": "আবহাওয়ার কথায় কর্তা es: es ist kalt — ঠান্ডা।",
+      "en": "Weather sentences use es: es ist kalt."
+     },
+     "target": "Im Winter ___ es sehr kalt.",
+     "answer": "ist"
+    },
+    {
+     "id": "de-a1-u11-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "মাস ও ঋতুর আগে im: im Mai, im Sommer।",
+      "en": "Before months and seasons use im: im Mai, im Sommer."
+     },
+     "options": [
+      "Am Mai ist es heiß.",
+      "Im Mai ist es heiß.",
+      "In Mai ist es heiß."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u11-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Perfekt: শূন্যস্থান পূরণ করুন।",
+      "en": "Perfekt: fill the gap."
+     },
+     "explain": {
+      "bn": "ich-এর সাথে haben = habe; শেষে gespielt।",
+      "en": "With ich, haben = habe; gespielt goes to the end."
+     },
+     "target": "Ich ___ gestern Fußball gespielt.",
+     "answer": "habe"
+    },
+    {
+     "id": "de-a1-u11-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Am Wochenende প্রথমে এলে ক্রিয়া (habe) দ্বিতীয় স্থানে, তারপর ich; gespielt একদম শেষে।",
+      "en": "When Am Wochenende comes first, the verb (habe) is second, then ich; gespielt goes last."
+     },
+     "answer": [
+      "Am",
+      "Wochenende",
+      "habe",
+      "ich",
+      "Fußball",
+      "gespielt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: হামবুর্গ থেকে তানভীরের বার্তা",
+    "en": "Reading: Tanvir's message from Hamburg"
+   },
+   "text": {
+    "target": "Hallo Mina! Wie geht es dir? Hier in Hamburg ist jetzt Herbst. Es regnet oft und es ist kalt. Am Wochenende habe ich mit Freunden im Park Fußball gespielt. Am Sonntag hat es den ganzen Tag geregnet, also habe ich zu Hause ein Buch gelesen. Im Winter ist es hier sehr kalt, aber ich mag den Schnee. Meine Lieblingsjahreszeit ist aber der Sommer. Dann schwimme ich gern im See. In Dhaka ist es im Juli heiß und es regnet viel, oder? Was machst du gern in deiner Freizeit? Viele Grüße, Tanvir",
+    "bn": "হ্যালো মিনা! কেমন আছ? এখানে হামবুর্গে এখন শরৎকাল। প্রায়ই বৃষ্টি হয় আর ঠান্ডা। সপ্তাহান্তে আমি বন্ধুদের সাথে পার্কে ফুটবল খেলেছি। রবিবারে সারাদিন বৃষ্টি হয়েছে, তাই আমি বাসায় একটা বই পড়েছি। এখানে শীতকালে খুব ঠান্ডা, কিন্তু আমার বরফ ভালো লাগে। তবে আমার সবচেয়ে প্রিয় ঋতু গ্রীষ্মকাল। তখন আমি হ্রদে সাঁতার কাটতে ভালোবাসি। ঢাকায় জুলাই মাসে গরম আর অনেক বৃষ্টি হয়, তাই না? অবসর সময়ে তুমি কী করতে ভালোবাসো? শুভেচ্ছা, তানভীর",
+    "en": "Hello Mina! How are you? Here in Hamburg it is autumn now. It often rains and it is cold. At the weekend I played football in the park with friends. On Sunday it rained all day, so I read a book at home. In winter it is very cold here, but I like the snow. My favourite season, though, is summer. Then I like swimming in the lake. In Dhaka it is hot in July and it rains a lot, right? What do you like doing in your free time? Best wishes, Tanvir"
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-r01",
+     "type": "word",
+     "pos": "adv",
+     "target": "gestern",
+     "pron_bn": "গেস্টার্ন",
+     "bn": "গতকাল",
+     "en": "yesterday",
+     "example": {
+      "target": "Gestern habe ich im Park Fußball gespielt.",
+      "bn": "গতকাল আমি পার্কে ফুটবল খেলেছি।",
+      "en": "Yesterday I played football in the park."
+     }
+    },
+    {
+     "id": "de-a1-u11-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der See",
+     "pron_bn": "ডের জে",
+     "bn": "হ্রদ, লেক",
+     "en": "lake",
+     "gender": "m",
+     "plural": "die Seen",
+     "example": {
+      "target": "Im Sommer schwimmen wir im See.",
+      "bn": "গ্রীষ্মকালে আমরা হ্রদে সাঁতার কাটি।",
+      "en": "In summer we swim in the lake."
+     }
+    },
+    {
+     "id": "de-a1-u11-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Jahreszeit",
+     "pron_bn": "ডি ইয়ারেসৎসাইট",
+     "bn": "ঋতু",
+     "en": "season",
+     "gender": "f",
+     "plural": "die Jahreszeiten",
+     "example": {
+      "target": "Der Herbst ist eine schöne Jahreszeit.",
+      "bn": "শরৎকাল একটা সুন্দর ঋতু।",
+      "en": "Autumn is a beautiful season."
+     }
+    },
+    {
+     "id": "de-a1-u11-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den ganzen Tag",
+     "pron_bn": "ডেন গান্ৎসেন টাক",
+     "bn": "সারাদিন",
+     "en": "all day",
+     "example": {
+      "target": "Am Sonntag habe ich den ganzen Tag gelesen.",
+      "bn": "রবিবারে আমি সারাদিন পড়েছি।",
+      "en": "On Sunday I read all day."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "হামবুর্গে এখন গ্রীষ্মকাল।",
+      "en": "It is summer in Hamburg now."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Hier in Hamburg ist jetzt Herbst — এখন শরৎকাল।",
+      "en": "The text says: Hier in Hamburg ist jetzt Herbst — it is autumn."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সপ্তাহান্তে তানভীর কী করেছে?",
+      "en": "What did Tanvir do at the weekend?"
+     },
+     "explain": {
+      "bn": "Am Wochenende habe ich … Fußball gespielt = সপ্তাহান্তে ফুটবল খেলেছি।",
+      "en": "Am Wochenende habe ich … Fußball gespielt = he played football."
+     },
+     "options": [
+      "Er ist geschwommen.",
+      "Er hat Fußball gespielt.",
+      "Er ist ins Kino gegangen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u11-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রবিবারে বৃষ্টির কারণে তানভীর বাসায় বই পড়েছে।",
+      "en": "On Sunday Tanvir read a book at home because of the rain."
+     },
+     "explain": {
+      "bn": "Am Sonntag hat es … geregnet, also habe ich zu Hause ein Buch gelesen।",
+      "en": "Am Sonntag hat es … geregnet, also habe ich zu Hause ein Buch gelesen."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: শনিবারের পরিকল্পনা",
+    "en": "Listening: plans for Saturday"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hallo Nusrat! Hast du am Samstag Zeit?",
+     "bn": "হ্যালো নুসরাত! শনিবারে তোমার সময় আছে?",
+     "en": "Hello Nusrat! Are you free on Saturday?"
+    },
+    {
+     "spk": "B",
+     "text": "Hallo Karim! Ja, am Samstag habe ich frei. Warum?",
+     "bn": "হ্যালো করিম! হ্যাঁ, শনিবারে আমার ছুটি। কেন?",
+     "en": "Hello Karim! Yes, I am off on Saturday. Why?"
+    },
+    {
+     "spk": "A",
+     "text": "Wollen wir zusammen schwimmen gehen?",
+     "bn": "চলো একসাথে সাঁতার কাটতে যাই?",
+     "en": "Shall we go swimming together?"
+    },
+    {
+     "spk": "B",
+     "text": "Hm, ich schwimme nicht so gern. Ich gehe lieber ins Kino.",
+     "bn": "হুম, আমি সাঁতার কাটতে তেমন পছন্দ করি না। আমি বরং সিনেমা দেখতে যেতে চাই।",
+     "en": "Hm, I don't like swimming that much. I'd rather go to the cinema."
+    },
+    {
+     "spk": "A",
+     "text": "Gute Idee! Am Samstag regnet es sowieso.",
+     "bn": "ভালো বুদ্ধি! শনিবারে তো এমনিতেও বৃষ্টি হবে।",
+     "en": "Good idea! It is going to rain on Saturday anyway."
+    },
+    {
+     "spk": "B",
+     "text": "Super. Der Film beginnt um 18 Uhr.",
+     "bn": "দারুণ। সিনেমাটা ১৮টায় শুরু হয়।",
+     "en": "Great. The film starts at 18:00."
+    },
+    {
+     "spk": "A",
+     "text": "Okay, dann treffen wir uns um halb sechs vor dem Kino.",
+     "bn": "ঠিক আছে, তাহলে আমরা সাড়ে পাঁচটায় সিনেমা হলের সামনে দেখা করি।",
+     "en": "Okay, then let's meet at half past five in front of the cinema."
+    },
+    {
+     "spk": "B",
+     "text": "Ja, gern! Bis Samstag!",
+     "bn": "হ্যাঁ, অবশ্যই! শনিবারে দেখা হবে!",
+     "en": "Yes, sure! See you on Saturday!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u11-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wollen wir zusammen schwimmen gehen?",
+     "pron_bn": "ভলেন ভীয়ার ৎসুজামেন শভিমেন গেয়েন",
+     "bn": "চলো একসাথে সাঁতার কাটতে যাই?",
+     "en": "Shall we go swimming together?",
+     "example": {
+      "target": "Es ist warm. Wollen wir zusammen schwimmen gehen?",
+      "bn": "গরম পড়েছে। চলো একসাথে সাঁতার কাটতে যাই?",
+      "en": "It is warm. Shall we go swimming together?"
+     }
+    },
+    {
+     "id": "de-a1-u11-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich gehe lieber ins Kino.",
+     "pron_bn": "ইশ গেয়ে লীবার ইন্স কিনো",
+     "bn": "আমি বরং সিনেমা দেখতে যেতে চাই।",
+     "en": "I'd rather go to the cinema.",
+     "example": {
+      "target": "Fußball? Nein, ich gehe lieber ins Kino.",
+      "bn": "ফুটবল? না, আমি বরং সিনেমা দেখতে যেতে চাই।",
+      "en": "Football? No, I'd rather go to the cinema."
+     }
+    },
+    {
+     "id": "de-a1-u11-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe frei.",
+     "pron_bn": "ইশ হাবে ফ্রাই",
+     "bn": "আমার ছুটি আছে।",
+     "en": "I am off (work).",
+     "example": {
+      "target": "Am Sonntag habe ich frei.",
+      "bn": "রবিবারে আমার ছুটি।",
+      "en": "On Sunday I am off."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: করিম কী প্রস্তাব দেয়?",
+      "en": "Listen: what does Karim suggest?"
+     },
+     "explain": {
+      "bn": "Wollen wir zusammen schwimmen gehen? = চলো সাঁতার কাটতে যাই?",
+      "en": "Wollen wir zusammen schwimmen gehen? = Shall we go swimming?"
+     },
+     "tts": "Wollen wir zusammen schwimmen gehen?",
+     "options": [
+      "Fußball spielen",
+      "schwimmen gehen",
+      "Rad fahren"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নুসরাত কী করতে বেশি পছন্দ করে?",
+      "en": "Listen: what does Nusrat prefer?"
+     },
+     "explain": {
+      "bn": "Ich gehe lieber ins Kino = আমি বরং সিনেমা দেখতে যেতে চাই।",
+      "en": "Ich gehe lieber ins Kino = I'd rather go to the cinema."
+     },
+     "tts": "Hm, ich schwimme nicht so gern. Ich gehe lieber ins Kino.",
+     "options": [
+      "ins Kino gehen",
+      "schwimmen",
+      "tanzen"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শনিবারে আবহাওয়া কেমন হবে?",
+      "en": "Listen: what will the weather be like on Saturday?"
+     },
+     "explain": {
+      "bn": "Am Samstag regnet es = শনিবারে বৃষ্টি হবে।",
+      "en": "Am Samstag regnet es = it will rain on Saturday."
+     },
+     "tts": "Gute Idee! Am Samstag regnet es sowieso.",
+     "options": [
+      "Es ist sonnig.",
+      "Es schneit.",
+      "Es regnet."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার অবসর আর গত সপ্তাহান্ত",
+    "en": "Writing: my free time and last weekend"
+   },
+   "task": {
+    "bn": "একজন বন্ধুকে ৫–৬ বাক্যে লিখুন: আপনি কী করতে ভালোবাসেন আর কী পছন্দ করেন না, আপনার শহরে এখন আবহাওয়া কেমন, আর গত সপ্তাহান্তে কী করেছেন (Perfekt)।",
+    "en": "Write 5–6 sentences to a friend: what you like and don't like doing, what the weather is like in your city now, and what you did last weekend (Perfekt)."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "gern",
+      "lieber"
+     ],
+     "bn": "কী করতে ভালোবাসেন লিখেছেন",
+     "en": "You said what you like doing"
+    },
+    {
+     "any": [
+      "nicht gern",
+      "nicht so gern"
+     ],
+     "bn": "কী পছন্দ করেন না লিখেছেন",
+     "en": "You said what you don't like"
+    },
+    {
+     "any": [
+      "es regnet",
+      "es ist",
+      "es schneit",
+      "sonnig",
+      "das wetter"
+     ],
+     "bn": "আবহাওয়ার কথা লিখেছেন",
+     "en": "You described the weather"
+    },
+    {
+     "any": [
+      "ich habe",
+      "wir haben",
+      "habe ich",
+      "haben wir"
+     ],
+     "bn": "Perfekt দিয়ে সপ্তাহান্তের কথা লিখেছেন",
+     "en": "You used the Perfekt for last weekend"
+    }
+   ],
+   "model": {
+    "target": "Hallo Laura! In meiner Freizeit spiele ich gern Fußball und lese gern. Ich tanze nicht gern. Hier in Khulna ist es jetzt sehr warm und es regnet oft. Am Wochenende habe ich mit Freunden Fußball gespielt. Am Sonntag habe ich Deutsch gelernt. Was machst du gern? Viele Grüße, Arif",
+    "bn": "হ্যালো লরা! অবসর সময়ে আমি ফুটবল খেলতে আর পড়তে ভালোবাসি। নাচতে আমার ভালো লাগে না। এখানে খুলনায় এখন খুব গরম আর প্রায়ই বৃষ্টি হয়। সপ্তাহান্তে আমি বন্ধুদের সাথে ফুটবল খেলেছি। রবিবারে আমি জার্মান শিখেছি। তুমি কী করতে ভালোবাসো? শুভেচ্ছা, আরিফ",
+    "en": "Hello Laura! In my free time I like playing football and reading. I don't like dancing. Here in Khulna it is very warm now and it often rains. At the weekend I played football with friends. On Sunday I studied German. What do you like doing? Best wishes, Arif"
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In meiner Freizeit lese ich gern.",
+     "pron_bn": "ইন মাইনার ফ্রাইৎসাইট লেজে ইশ গেয়ার্ন",
+     "bn": "অবসর সময়ে আমি পড়তে ভালোবাসি।",
+     "en": "In my free time I like reading.",
+     "example": {
+      "target": "In meiner Freizeit lese ich gern und spiele Fußball.",
+      "bn": "অবসর সময়ে আমি পড়তে ভালোবাসি আর ফুটবল খেলি।",
+      "en": "In my free time I like reading and I play football."
+     }
+    },
+    {
+     "id": "de-a1-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Sonntag habe ich Deutsch gelernt.",
+     "pron_bn": "আম জনটাক হাবে ইশ ডয়চ গেলের্ন্ট",
+     "bn": "রবিবারে আমি জার্মান শিখেছি।",
+     "en": "On Sunday I studied German.",
+     "example": {
+      "target": "Am Sonntag habe ich mit Mina Deutsch gelernt.",
+      "bn": "রবিবারে আমি মিনার সাথে জার্মান শিখেছি।",
+      "en": "On Sunday I studied German with Mina."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u11-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বন্ধুকে আমন্ত্রণ জানান",
+    "en": "Speaking: invite a friend"
+   },
+   "task": {
+    "bn": "মাইক চেপে একজন বন্ধুকে আমন্ত্রণ জানান: সালাম দিন, সময় আছে কিনা জিজ্ঞেস করুন, একটা কাজের প্রস্তাব দিন, দিন আর সময় বলুন, আবহাওয়ার কথা একটা বাক্য বলুন।",
+    "en": "Hold the mic and invite a friend: greet, ask if they are free, suggest an activity, say the day and time, and add one sentence about the weather."
+   },
+   "checks": [
+    {
+     "any": [
+      "hallo",
+      "guten tag",
+      "hi"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "hast du",
+      "zeit"
+     ],
+     "bn": "সময় আছে কিনা জিজ্ঞেস করেছেন",
+     "en": "You asked if your friend is free"
+    },
+    {
+     "any": [
+      "wollen wir",
+      "hast du lust",
+      "kommst du mit"
+     ],
+     "bn": "প্রস্তাব দিয়েছেন",
+     "en": "You suggested an activity"
+    },
+    {
+     "any": [
+      "am samstag",
+      "am sonntag",
+      "am wochenende",
+      "um"
+     ],
+     "bn": "দিন বা সময় বলেছেন",
+     "en": "You said the day or time"
+    },
+    {
+     "any": [
+      "es regnet",
+      "es ist",
+      "sonnig",
+      "das wetter",
+      "warm",
+      "kalt"
+     ],
+     "bn": "আবহাওয়ার কথা বলেছেন",
+     "en": "You mentioned the weather"
+    }
+   ],
+   "model": {
+    "target": "Hallo Rafi! Hast du am Sonntag Zeit? Das Wetter ist schön, es ist sonnig und warm. Wollen wir im Park Fußball spielen? Um drei Uhr? Ja? Super, bis Sonntag!",
+    "bn": "হ্যালো রাফি! রবিবারে তোমার সময় আছে? আবহাওয়া সুন্দর, রোদেলা আর গরম। চলো পার্কে ফুটবল খেলি? তিনটায়? হ্যাঁ? দারুণ, রবিবারে দেখা হবে!",
+    "en": "Hello Rafi! Are you free on Sunday? The weather is nice, it is sunny and warm. Shall we play football in the park? At three o'clock? Yes? Great, see you on Sunday!"
+   },
+   "items": [
+    {
+     "id": "de-a1-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Hast du am Sonntag Zeit?",
+     "pron_bn": "হাস্ট ডু আম জনটাক ৎসাইট",
+     "bn": "রবিবারে তোমার সময় আছে?",
+     "en": "Are you free on Sunday?",
+     "example": {
+      "target": "Hallo Rafi, hast du am Sonntag Zeit?",
+      "bn": "হ্যালো রাফি, রবিবারে তোমার সময় আছে?",
+      "en": "Hello Rafi, are you free on Sunday?"
+     }
+    },
+    {
+     "id": "de-a1-u11-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wollen wir im Park Fußball spielen?",
+     "pron_bn": "ভলেন ভীয়ার ইম পার্ক ফুসবাল শপীলেন",
+     "bn": "চলো পার্কে ফুটবল খেলি?",
+     "en": "Shall we play football in the park?",
+     "example": {
+      "target": "Das Wetter ist schön. Wollen wir im Park Fußball spielen?",
+      "bn": "আবহাওয়া সুন্দর। চলো পার্কে ফুটবল খেলি?",
+      "en": "The weather is nice. Shall we play football in the park?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Herbst' মানে কী?",
+     "en": "What does 'der Herbst' mean?"
+    },
+    "explain": {
+     "bn": "Herbst = শরৎকাল।",
+     "en": "Herbst = autumn."
+    },
+    "options": [
+     "গ্রীষ্মকাল / summer",
+     "শরৎকাল / autumn",
+     "শীতকাল / winter",
+     "বসন্তকাল / spring"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Es regnet.' মানে কী?",
+     "en": "What does 'Es regnet.' mean?"
+    },
+    "explain": {
+     "bn": "regnen = বৃষ্টি হওয়া।",
+     "en": "regnen = to rain."
+    },
+    "options": [
+     "রোদ উঠেছে। / It is sunny.",
+     "তুষার পড়ছে। / It is snowing.",
+     "বৃষ্টি হচ্ছে। / It is raining."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কোনটা শখ নয়?",
+     "en": "Which one is NOT a hobby?"
+    },
+    "explain": {
+     "bn": "der Regen = বৃষ্টি — এটা আবহাওয়া, শখ নয়।",
+     "en": "der Regen = rain — weather, not a hobby."
+    },
+    "options": [
+     "schwimmen",
+     "lesen",
+     "der Regen",
+     "tanzen"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u11-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন।",
+     "en": "Fill the gap."
+    },
+    "explain": {
+     "bn": "মাসের আগে im: im Januar।",
+     "en": "Before a month use im: im Januar."
+    },
+    "target": "___ Januar ist es in Berlin kalt.",
+    "answer": [
+     "Im",
+     "im"
+    ]
+   },
+   {
+    "id": "de-a1-u11-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমি বরং পড়তে বেশি পছন্দ করি' — কোনটা?",
+     "en": "'I prefer reading' — which one?"
+    },
+    "explain": {
+     "bn": "বেশি পছন্দ = lieber।",
+     "en": "Prefer = lieber."
+    },
+    "options": [
+     "Ich lese gern.",
+     "Ich lese lieber.",
+     "Ich lese nicht gern."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u11-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Perfekt: শূন্যস্থান পূরণ করুন।",
+     "en": "Perfekt: fill the gap."
+    },
+    "explain": {
+     "bn": "wir-এর সাথে haben; শেষে getroffen।",
+     "en": "With wir use haben; getroffen at the end."
+    },
+    "target": "Gestern ___ wir Freunde getroffen.",
+    "answer": "haben"
+   },
+   {
+    "id": "de-a1-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "haben দ্বিতীয় স্থানে, gespielt একদম শেষে।",
+     "en": "haben in position 2, gespielt at the very end."
+    },
+    "options": [
+     "Ich habe gespielt Fußball.",
+     "Ich habe Fußball gespielt.",
+     "Ich gespielt habe Fußball."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u11-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আজ আবহাওয়া কেমন?",
+     "en": "Listen: what is the weather like today?"
+    },
+    "explain": {
+     "bn": "Heute ist es kalt und es schneit = আজ ঠান্ডা আর তুষার পড়ছে।",
+     "en": "Heute ist es kalt und es schneit = cold and snowing."
+    },
+    "tts": "Heute ist es kalt und es schneit.",
+    "options": [
+     "warm und sonnig",
+     "kalt und Schnee",
+     "warm und Regen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u11-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সপ্তাহান্তে তিনি কী করেছেন?",
+     "en": "Listen: what did she do at the weekend?"
+    },
+    "explain": {
+     "bn": "Am Wochenende habe ich ein Buch gelesen = একটা বই পড়েছি।",
+     "en": "Am Wochenende habe ich ein Buch gelesen = she read a book."
+    },
+    "tts": "Am Wochenende habe ich ein Buch gelesen.",
+    "options": [
+     "Sie hat ein Buch gelesen.",
+     "Sie hat Fußball gespielt.",
+     "Sie hat getanzt."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u11-q10",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ich heiße Shila. Im Sommer schwimme ich gern, aber im Winter lese ich lieber.' — শিলা শীতকালে সাঁতার কাটতে ভালোবাসে।",
+     "en": "Read: 'Ich heiße Shila. Im Sommer schwimme ich gern, aber im Winter lese ich lieber.' — Shila likes swimming in winter."
+    },
+    "explain": {
+     "bn": "শীতকালে সে বরং পড়ে (lese ich lieber)।",
+     "en": "In winter she prefers reading (lese ich lieber)."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u11-q11",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Hast du am Freitag Zeit? Wollen wir ins Kino gehen? Jamal' — জামাল কী চায়?",
+     "en": "Read: 'Hast du am Freitag Zeit? Wollen wir ins Kino gehen? Jamal' — What does Jamal want?"
+    },
+    "explain": {
+     "bn": "Wollen wir ins Kino gehen? = চলো সিনেমা দেখতে যাই?",
+     "en": "Wollen wir ins Kino gehen? = Shall we go to the cinema?"
+    },
+    "options": [
+     "শুক্রবারে সিনেমা দেখতে যেতে / to go to the cinema on Friday",
+     "শুক্রবারে সাঁতার কাটতে / to go swimming on Friday",
+     "শনিবারে ফুটবল খেলতে / to play football on Saturday"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u11-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি ফুটবল খেলতে ভালোবাসি।'",
+     "en": "Write in German: 'I like playing football.'"
+    },
+    "explain": {
+     "bn": "Ich spiele gern Fußball.",
+     "en": "Ich spiele gern Fußball."
+    },
+    "answer": [
+     "Ich spiele gern Fußball.",
+     "Ich spiele gerne Fußball.",
+     "Ich spiele gern Fussball."
+    ]
+   },
+   {
+    "id": "de-a1-u11-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "সময় প্রথমে, তারপর ক্রিয়া, তারপর es।",
+     "en": "Time first, then the verb, then es."
+    },
+    "answer": [
+     "Im",
+     "Herbst",
+     "regnet",
+     "es",
+     "oft."
+    ]
+   },
+   {
+    "id": "de-a1-u11-q14",
+    "type": "mcq",
+    "skill": "speaking",
+    "prompt": {
+     "bn": "বন্ধু জিজ্ঞেস করল 'Wollen wir ins Kino gehen?' — খুশি মনে রাজি হতে কী বলবেন?",
+     "en": "A friend asks 'Wollen wir ins Kino gehen?' — how do you say yes happily?"
+    },
+    "explain": {
+     "bn": "Ja, gern! = হ্যাঁ, অবশ্যই!",
+     "en": "Ja, gern! = Yes, I'd love to!"
+    },
+    "options": [
+     "Ja, gern!",
+     "Leider kann ich nicht.",
+     "Wie bitte?"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

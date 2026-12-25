@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../ds/ds.dart' show DsAvatar;
 import '../widgets/local_digits.dart' show toLocalDigits;
 import '../widgets/app_sheet.dart';
 import 'ad_control.dart';
@@ -112,6 +113,14 @@ class AdRewardGate {
     return AdsService.instance.config.control.trainFreeMinutes;
   }
 
+  /// owner 017: safety-related rewarded placements (security switch-on,
+  /// manual scan / number check, and any safety spot) always offer a path
+  /// without the ad, next to "Not now".
+  static bool noAdPath(String placement) {
+    final s = AdControl.spot(placement);
+    return s != null && (s.safety || s.group == 'security');
+  }
+
   /// Run [action] behind one rewarded ad at [placement]. [unlockId] names
   /// what a once / window grant unlocks (e.g. 'scam', 'train_live').
   /// [what] is the short Bangla/English line "to see the live location".
@@ -139,12 +148,20 @@ class AdRewardGate {
       return true;
     }
     if (!context.mounted) return false;
-    final go = await showAppSheet<bool>(
+    final noAd = noAdPath(placement);
+    final go = await showAppSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => _GateSheet(what: what, grant: grant, minutes: minutes),
+      builder: (ctx) =>
+          _GateSheet(what: what, grant: grant, minutes: minutes, noAd: noAd),
     );
-    if (go != true || !context.mounted) return false;
+    if (!context.mounted) return false;
+    if (go == 'noad' && noAd) {
+      // owner 017: a safety-related feature always works without the ad
+      await action();
+      return true;
+    }
+    if (go != 'watch') return false;
     final out = await _show(context, placement);
     if (out == RewardOutcome.dismissed) return false; // closed early: try again
     if (out == RewardOutcome.earned) await _remember(grant, id);
@@ -155,14 +172,18 @@ class AdRewardGate {
 }
 
 class _GateSheet extends StatelessWidget {
-  const _GateSheet({required this.what, required this.grant, required this.minutes});
+  const _GateSheet(
+      {required this.what, required this.grant, required this.minutes, this.noAd = false});
   final String what;
   final AdGateGrant grant;
   final int minutes;
+  final bool noAd;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final tk = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
     final note = switch (grant) {
       AdGateGrant.once => t.adGateOnceNote,
       AdGateGrant.window => t.adGateWindowNote(toLocalDigits('$minutes',
@@ -171,33 +192,76 @@ class _GateSheet extends StatelessWidget {
     };
     return SafeArea(
       top: false,
-      child: Padding(
+      // design-1-batch-e: scrolls when the sheet is short (large text)
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
         child: Column(
           key: const ValueKey('ad-gate-sheet'),
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(t.adGateTitle, style: Theme.of(context).textTheme.titleLarge),
+            // design-1-batch-e: a play badge beside the title, and what the
+            // user gets (how long it stays free) as a green line of its own —
+            // it was small grey print under the body.
+            Row(children: [
+              DsAvatar(
+                  size: 36,
+                  child: Icon(Icons.play_arrow_rounded, size: 22, color: tk.primaryInk)),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Text(t.adGateTitle,
+                    style: tx.titleLarge?.copyWith(color: tk.text, fontWeight: FontWeight.w700)),
+              ),
+            ]),
             const SizedBox(height: Gap.sm),
-            Text(t.adGateBody(what)),
-            const SizedBox(height: Gap.xs),
-            Text(note, style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: Gap.lg),
+            Text(t.adGateBody(what), style: tx.bodyMedium?.copyWith(color: tk.text)),
+            const SizedBox(height: Gap.sm),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+              decoration: BoxDecoration(
+                color: tk.successBg,
+                borderRadius: BorderRadius.circular(DsRadius.card),
+              ),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(grant == AdGateGrant.perUse ? Icons.info_outline_rounded : Icons.lock_open_rounded,
+                    size: 20, color: tk.successInk),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(note,
+                      style: tx.bodyMedium?.copyWith(color: tk.successInk, fontWeight: FontWeight.w600)),
+                ),
+              ]),
+            ),
+            const SizedBox(height: Gap.md),
             FilledButton.icon(
               key: const ValueKey('ad-gate-watch'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              onPressed: () => Navigator.pop(context, true),
+              onPressed: () => Navigator.pop(context, 'watch'),
               icon: const Icon(Icons.play_circle_outline_rounded),
               label: Text(t.adGateWatch),
             ),
-            const SizedBox(height: Gap.sm),
-            TextButton(
-              key: const ValueKey('ad-gate-cancel'),
-              style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(t.adGateNotNow),
-            ),
+            const SizedBox(height: Gap.xs),
+            // owner 017: "Not now" is always there; a safety-related
+            // feature also gets "Continue without the ad" on the same row
+            Row(children: [
+              Expanded(
+                child: TextButton(
+                  key: const ValueKey('ad-gate-cancel'),
+                  style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  onPressed: () => Navigator.pop(context, 'not_now'),
+                  child: Text(t.adGateNotNow, textAlign: TextAlign.center),
+                ),
+              ),
+              if (noAd)
+                Expanded(
+                  child: TextButton(
+                    key: const ValueKey('ad-gate-noad'),
+                    style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    onPressed: () => Navigator.pop(context, 'noad'),
+                    child: Text(t.adGateNoAd, textAlign: TextAlign.center),
+                  ),
+                ),
+            ]),
           ],
         ),
       ),

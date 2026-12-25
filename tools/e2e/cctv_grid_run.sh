@@ -38,7 +38,9 @@ while :; do
     pss=$(echo "$m" | awk '/TOTAL PSS:/{print $3; exit} /^ *TOTAL /{print $2; exit}')
     rss=$(echo "$m" | awk '/TOTAL RSS:/{print $6; exit}')
     avail=$(T=10 A shell cat /proc/meminfo 2>/dev/null | awk '/MemAvailable/{print $2}')
-    printf '%s\t%s\t%s\t%s\n' "$now" "${pss:-}" "${rss:-}" "${avail:-}" >> "$OUT/mem.tsv"
+    # cctvgrid-b: the grid phase running now (last meter line) -> PSS per phase
+    ph=$(grep -ao '"phase":"[a-z0-9]*"' "$OUT/logcat.txt" 2>/dev/null | tail -1 | cut -d'"' -f4)
+    printf '%s\t%s\t%s\t%s\t%s\n' "$now" "${pss:-}" "${rss:-}" "${avail:-}" "${ph:-start}" >> "$OUT/mem.tsv"
   fi
   # a screenshot every ~2.5 min (2x2, 3x3, scrolled, big) for the owner doc
   if [ -n "$pid" ] && [ $(( now / 30 % 5 )) -eq 4 ]; then

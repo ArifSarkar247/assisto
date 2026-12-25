@@ -46,6 +46,8 @@ class FakeMarketSource implements MarketSource {
             'status': 'active', 'seller_name': 'Rahim Store', 'seller_area': 'Mirpur',
             'score': 93.1, 'total': 304000, 'recommended': true, 'cheapest': false,
             'fastest': true, 'over_budget': false,
+            'verified': true, // mock08-20: the only verification details buyers see
+            'licence_verified': true,
             'reasons': ['400 more than the lowest price (1%)', 'Delivery in 1 day — fastest',
               'Rating 4.6/5 (12 deals)', 'about 0 km away'],
           },

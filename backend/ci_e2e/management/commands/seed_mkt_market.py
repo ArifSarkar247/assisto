@@ -13,6 +13,7 @@ Marketing (A = Rahim Store's owner):
     customers B (01700000002) and E (01700000006) -> the thank-you follow-up
     is due for both; E said STOP (opt-out recorded) -> E must get NOTHING.
 Market:
+  * mock08-20: no offer codes / seller documents left from an earlier run;
   * A and B are owner-approved grocery sellers (Business plan, own shops);
   * D (buyer) has one open need "সয়াবিন তেল ৫ লিটার" that A sees in Sell;
   * old Market rows of A/B/D/E are removed (re-runnable).
@@ -121,6 +122,13 @@ class Command(BaseCommand):
         MarketNeed.objects.filter(buyer__in=people).delete()
         MarketBid.objects.filter(seller__in=people).delete()
         MarketBlock.objects.filter(user__in=people).delete()
+        # mock08-20: a clean start for offer codes + seller verification
+        # (instance deletes, so the encrypted files go too)
+        from core.models import MarketSellerDoc, OfferCode
+        for doc in MarketSellerDoc.objects.filter(seller__user__in=people):
+            doc.delete()
+        MarketSeller.objects.filter(user__in=people).update(verify_level=0, licence_verified=False)
+        OfferCode.objects.filter(business__user__in=people).delete()
         bbiz = BusinessProfile.objects.filter(user=b).order_by("id").first() or \
             BusinessProfile.objects.create(user=b, shop_name="Karim Traders")
         for x, xb, area in ((a, biz, "mirpur"), (b, bbiz, "badda")):

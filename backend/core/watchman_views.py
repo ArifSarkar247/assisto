@@ -1075,11 +1075,43 @@ CLIP_DEFAULT_HOURS = 24          # cash_guard.CLIP_TTL_S
 CLIP_PREMIUM_DAYS = 30           # owner 17 Nov: 30 days with Premium AI
 
 
+# cctv-a (owner 24 Dec): "Past clips" plays the camera's OWN recordings for
+# every brand cloud that can list them — Imou, EZVIZ and Dahua (DoLynk).
+RECORDINGS_VENDORS = ("imou", "ezviz", "dahua")
+
+
+def _cloud_recordings(cam, role, viewer):
+    """cctv-a: the brand ("imou" | "ezviz" | "dahua") whose cloud can list
+    AND play this camera's own recordings for this person, else "". Only an
+    imported camera with an active link of a provider that lists
+    recordings, and only someone the stream endpoint admits (the owner, or
+    a viewer the owner allowed live). Never raises."""
+    try:
+        vendor = (cam.vendor or "").lower()
+        if vendor not in RECORDINGS_VENDORS or not cam.vendor_ref:
+            return ""
+        if role != "owner":
+            from . import cctv_team_views as CTV
+            if not CTV.viewer_live_ok(cam, viewer):
+                return ""
+        from . import cctv_connect_views as CCV
+        from .logic import cctv_connect as CC
+        link, _serial, _ch = CCV.link_of_camera(cam)
+        if link is None or not CC.enabled(link.provider):
+            return ""
+        a = CC.ADAPTERS.get(link.provider)
+        return vendor if a is not None and hasattr(a, "recordings") else ""
+    except Exception:
+        return ""
+
+
 def _cloud_playback(cam, role, viewer):
     """gap-cctv3: may this person play the camera's OWN recordings (SD card
     / Imou cloud) through the brand cloud? Only an imported Imou camera with
     an active link, and only someone the stream endpoint admits (the owner,
-    or a viewer the owner allowed live). Never raises."""
+    or a viewer the owner allowed live). Never raises. Kept Imou-only: the
+    apps that read this field word the screen for Imou; newer apps read
+    "recordings_brand" ([_cloud_recordings]) and name the brand."""
     try:
         if (cam.vendor or "").lower() != "imou" or not cam.vendor_ref:
             return False
@@ -1154,7 +1186,9 @@ class WatchmanClipsView(_OwnerBase):
             "site": s.id, "role": role, "clips": rows,
             "cameras": [{"id": c.id, "name": c.name or "", "keep_days": keep[c.id],
                          # gap-cctv3: its own recordings can be played back
-                         "cloud_playback": _cloud_playback(c, role, viewer)}
+                         "cloud_playback": _cloud_playback(c, role, viewer),
+                         # cctv-a: the brand whose own recordings play here
+                         "recordings_brand": _cloud_recordings(c, role, viewer)}
                         for c in cams],
             "default_hours": CLIP_DEFAULT_HOURS, "premium_days": CLIP_PREMIUM_DAYS,
             # an upsell line only for the owner, only when some camera keeps

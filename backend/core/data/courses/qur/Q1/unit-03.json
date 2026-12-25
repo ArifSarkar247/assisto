@@ -1,0 +1,1226 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q1",
+ "unit": 3,
+ "id": "qur-q1-u03",
+ "version": 1,
+ "title": {
+  "bn": "হরফ ⁨ض⁩–⁨ق⁩",
+  "en": "Letters ⁨ض⁩–⁨ق⁩"
+ },
+ "can_do": {
+  "bn": "⁨ض⁩ থেকে ⁨ق⁩ পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
+  "en": "I can recognise, name, trace and place (makhraj) the letters ⁨ض⁩ to ⁨ق⁩."
+ },
+ "lessons": [
+  {
+   "id": "qur-q1-u03-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "হরফ ⁨ض⁩ থেকে ⁨ق⁩",
+    "en": "Letters ⁨ض⁩ to ⁨ق⁩"
+   },
+   "intro": {
+    "bn": "প্রতিটি হরফ বড় করে দেখুন, নাম ও মাখরাজ পড়ুন, আঙুল দিয়ে হরফটা আঁকুন আর নাম জোরে বলুন। আরবি ডান থেকে বাঁয়ে লেখা ও পড়া হয়।",
+    "en": "Look at each letter, read its name and makhraj, trace it with your finger and say its name aloud. Arabic is written and read from right to left."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u03-dad",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ض",
+     "pron_bn": "দোয়াদ",
+     "bn": "হরফ দোয়াদ — মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত",
+     "en": "Letter Dad — makhraj: the side of the tongue and the upper molars",
+     "say": "ضاد",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ض",
+      "final": "ـض",
+      "initial": "ضـ",
+      "medial": "ـضـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত। জিহ্বার পাশ উপরের মাড়ির দাঁতে লাগিয়ে — মোটা আওয়াজ; এটা শেখা কঠিন, শিক্ষকের কাছে শুনে নিন।",
+      "en": "Makhraj: the side of the tongue and the upper molars. Side of the tongue against the upper molars - heavy; hard to learn, hear it from a teacher."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "example": {
+      "target": "رَّضِىَ",
+      "pron_bn": "রাদ্বিই",
+      "quran": {
+       "s": 98,
+       "a": 8,
+       "w": [
+        13,
+        13
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-tta",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ط",
+     "pron_bn": "তোয়া",
+     "bn": "হরফ তোয়া — মাখরাজ: জিহ্বার আগা",
+     "en": "Letter Ta (heavy) — makhraj: the tip of the tongue",
+     "say": "طاء",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ط",
+      "final": "ـط",
+      "initial": "طـ",
+      "medial": "ـطـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার আগা। ⁨ت⁩-এর জায়গা থেকেই, কিন্তু জিহ্বা উঁচু করে মোটা \"ত\"।",
+      "en": "Makhraj: the tip of the tongue. Same place as ⁨ت⁩ with the tongue raised - a heavy \"t\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "example": {
+      "target": "صِرَٰطَ",
+      "pron_bn": "ছিরা--ত্ব্‌",
+      "quran": {
+       "s": 1,
+       "a": 7,
+       "w": [
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-zha",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ظ",
+     "pron_bn": "যোয়া",
+     "bn": "হরফ যোয়া — মাখরাজ: জিহ্বার আগা",
+     "en": "Letter Dha (heavy) — makhraj: the tip of the tongue",
+     "say": "ظاء",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ظ",
+      "final": "ـظ",
+      "initial": "ظـ",
+      "medial": "ـظـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার আগা। ⁨ذ⁩-এর জায়গা থেকেই (জিহ্বার আগা দাঁতের মাথায়), কিন্তু মোটা।",
+      "en": "Makhraj: the tip of the tongue. Same place as ⁨ذ⁩ (tongue tip on the teeth edges) but heavy."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "example": {
+      "target": "ظَهْرَكَ",
+      "pron_bn": "য্বহ্‌রক্‌",
+      "quran": {
+       "s": 94,
+       "a": 3,
+       "w": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-ain",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ع",
+     "pron_bn": "আইন",
+     "bn": "হরফ আইন — মাখরাজ: গলার মাঝখান",
+     "en": "Letter Ain — makhraj: the middle of the throat",
+     "say": "عين",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ع",
+      "final": "ـع",
+      "initial": "عـ",
+      "medial": "ـعـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: গলার মাঝখান। গলার মাঝখান চেপে বের হওয়া আওয়াজ — বাংলায় এর মতো কোনো হরফ নেই; শিক্ষকের কাছে শুনে নিন।",
+      "en": "Makhraj: the middle of the throat. A squeezed sound from the middle of the throat - no Bangla letter matches it; hear it from a teacher."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "مَعَ",
+      "pron_bn": "মা‘",
+      "quran": {
+       "s": 94,
+       "a": 5,
+       "w": [
+        1,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-ghain",
+     "type": "letter",
+     "pos": "letter",
+     "target": "غ",
+     "pron_bn": "গাইন",
+     "bn": "হরফ গাইন — মাখরাজ: গলার উপরের অংশ (মুখের কাছে)",
+     "en": "Letter Ghain — makhraj: the top of the throat (near the mouth)",
+     "say": "غين",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "غ",
+      "final": "ـغ",
+      "initial": "غـ",
+      "medial": "ـغـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: গলার উপরের অংশ (মুখের কাছে)। গলার উপরের অংশ থেকে গড়গড়ে \"গ\" — মোটা আওয়াজ।",
+      "en": "Makhraj: the top of the throat (near the mouth). From the top of the throat: a gargling \"gh\" - heavy."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "example": {
+      "target": "غَيْرِ",
+      "pron_bn": "গাই-র্‌",
+      "quran": {
+       "s": 1,
+       "a": 7,
+       "w": [
+        4,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-fa",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ف",
+     "pron_bn": "ফা",
+     "bn": "হরফ ফা — মাখরাজ: দুই ঠোঁট",
+     "en": "Letter Fa — makhraj: the lips",
+     "say": "فاء",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ف",
+      "final": "ـف",
+      "initial": "فـ",
+      "medial": "ـفـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: দুই ঠোঁট। নিচের ঠোঁটের ভেতরের দিক উপরের সামনের দাঁতে লাগিয়ে — ইংরেজি \"f\"।",
+      "en": "Makhraj: the lips. Inner lower lip against the upper front teeth - an \"f\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "example": {
+      "target": "فِىٓ",
+      "pron_bn": "ফী-",
+      "quran": {
+       "s": 95,
+       "a": 4,
+       "w": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "id": "qur-q1-u03-qaf",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ق",
+     "pron_bn": "ক্বাফ",
+     "bn": "হরফ ক্বাফ — মাখরাজ: জিহ্বার গোড়া",
+     "en": "Letter Qaf — makhraj: the back of the tongue",
+     "say": "قاف",
+     "write_mode": "trace",
+     "forms": {
+      "isolated": "ق",
+      "final": "ـق",
+      "initial": "قـ",
+      "medial": "ـقـ"
+     },
+     "note": {
+      "bn": "মাখরাজ: জিহ্বার গোড়া। জিহ্বার একেবারে গোড়া নরম তালুতে — গভীর, মোটা \"ক\"।",
+      "en": "Makhraj: the back of the tongue. The very back of the tongue against the soft palate - a deep, heavy \"q\"."
+     },
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true,
+     "example": {
+      "target": "قُلْ",
+      "pron_bn": "ক্বুল্‌",
+      "quran": {
+       "s": 109,
+       "a": 1,
+       "w": [
+        4,
+        4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u03-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "হরফের রূপ — শুরু, মাঝে, শেষে",
+    "en": "Letter shapes — start, middle, end"
+   },
+   "intro": {
+    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (⁨ـ⁩) দেখায় কোন দিকে জোড়া লাগছে। ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
+    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (⁨ـ⁩) shows where it joins. ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ never join the next letter, so they only have an end shape."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u03-f-dad-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ضـ",
+     "pron_bn": "দোয়াদ (শব্দের শুরুতে)",
+     "bn": "দোয়াদ — শব্দের শুরুতে",
+     "en": "Dad — at the start of a word",
+     "say": "ضاد",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-dad-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـضـ",
+     "pron_bn": "দোয়াদ (শব্দের মাঝে)",
+     "bn": "দোয়াদ — শব্দের মাঝে",
+     "en": "Dad — in the middle of a word",
+     "say": "ضاد",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-dad-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـض",
+     "pron_bn": "দোয়াদ (শব্দের শেষে)",
+     "bn": "দোয়াদ — শব্দের শেষে",
+     "en": "Dad — at the end of a word",
+     "say": "ضاد",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-tta-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "طـ",
+     "pron_bn": "তোয়া (শব্দের শুরুতে)",
+     "bn": "তোয়া — শব্দের শুরুতে",
+     "en": "Ta (heavy) — at the start of a word",
+     "say": "طاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-tta-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـطـ",
+     "pron_bn": "তোয়া (শব্দের মাঝে)",
+     "bn": "তোয়া — শব্দের মাঝে",
+     "en": "Ta (heavy) — in the middle of a word",
+     "say": "طاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-tta-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـط",
+     "pron_bn": "তোয়া (শব্দের শেষে)",
+     "bn": "তোয়া — শব্দের শেষে",
+     "en": "Ta (heavy) — at the end of a word",
+     "say": "طاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-zha-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ظـ",
+     "pron_bn": "যোয়া (শব্দের শুরুতে)",
+     "bn": "যোয়া — শব্দের শুরুতে",
+     "en": "Dha (heavy) — at the start of a word",
+     "say": "ظاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-zha-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـظـ",
+     "pron_bn": "যোয়া (শব্দের মাঝে)",
+     "bn": "যোয়া — শব্দের মাঝে",
+     "en": "Dha (heavy) — in the middle of a word",
+     "say": "ظاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-zha-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـظ",
+     "pron_bn": "যোয়া (শব্দের শেষে)",
+     "bn": "যোয়া — শব্দের শেষে",
+     "en": "Dha (heavy) — at the end of a word",
+     "say": "ظاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ain-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "عـ",
+     "pron_bn": "আইন (শব্দের শুরুতে)",
+     "bn": "আইন — শব্দের শুরুতে",
+     "en": "Ain — at the start of a word",
+     "say": "عين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ain-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـعـ",
+     "pron_bn": "আইন (শব্দের মাঝে)",
+     "bn": "আইন — শব্দের মাঝে",
+     "en": "Ain — in the middle of a word",
+     "say": "عين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ain-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـع",
+     "pron_bn": "আইন (শব্দের শেষে)",
+     "bn": "আইন — শব্দের শেষে",
+     "en": "Ain — at the end of a word",
+     "say": "عين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ghain-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "غـ",
+     "pron_bn": "গাইন (শব্দের শুরুতে)",
+     "bn": "গাইন — শব্দের শুরুতে",
+     "en": "Ghain — at the start of a word",
+     "say": "غين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ghain-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـغـ",
+     "pron_bn": "গাইন (শব্দের মাঝে)",
+     "bn": "গাইন — শব্দের মাঝে",
+     "en": "Ghain — in the middle of a word",
+     "say": "غين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-ghain-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـغ",
+     "pron_bn": "গাইন (শব্দের শেষে)",
+     "bn": "গাইন — শব্দের শেষে",
+     "en": "Ghain — at the end of a word",
+     "say": "غين",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-fa-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "فـ",
+     "pron_bn": "ফা (শব্দের শুরুতে)",
+     "bn": "ফা — শব্দের শুরুতে",
+     "en": "Fa — at the start of a word",
+     "say": "فاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-fa-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـفـ",
+     "pron_bn": "ফা (শব্দের মাঝে)",
+     "bn": "ফা — শব্দের মাঝে",
+     "en": "Fa — in the middle of a word",
+     "say": "فاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-fa-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـف",
+     "pron_bn": "ফা (শব্দের শেষে)",
+     "bn": "ফা — শব্দের শেষে",
+     "en": "Fa — at the end of a word",
+     "say": "فاء",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-qaf-ini",
+     "type": "letter",
+     "pos": "letter",
+     "target": "قـ",
+     "pron_bn": "ক্বাফ (শব্দের শুরুতে)",
+     "bn": "ক্বাফ — শব্দের শুরুতে",
+     "en": "Qaf — at the start of a word",
+     "say": "قاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-qaf-med",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـقـ",
+     "pron_bn": "ক্বাফ (শব্দের মাঝে)",
+     "bn": "ক্বাফ — শব্দের মাঝে",
+     "en": "Qaf — in the middle of a word",
+     "say": "قاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q1-u03-f-qaf-fin",
+     "type": "letter",
+     "pos": "letter",
+     "target": "ـق",
+     "pron_bn": "ক্বাফ (শব্দের শেষে)",
+     "bn": "ক্বাফ — শব্দের শেষে",
+     "en": "Qaf — at the end of a word",
+     "say": "قاف",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u03-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "মাখরাজ — কোথা থেকে আওয়াজ",
+    "en": "Makhraj — where each sound comes from"
+   },
+   "explain": {
+    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার পাশ ও উপরের মাড়ির দাঁত: ⁨ض⁩; জিহ্বার আগা: ⁨ط⁩ ⁨ظ⁩; গলার মাঝখান: ⁨ع⁩; গলার উপরের অংশ (মুখের কাছে): ⁨غ⁩; দুই ঠোঁট: ⁨ف⁩; জিহ্বার গোড়া: ⁨ق⁩। মোটা হরফ (মুখ ভরে পড়ুন): ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨غ⁩ ⁨ق⁩। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
+    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the side of the tongue and the upper molars: ⁨ض⁩; the tip of the tongue: ⁨ط⁩ ⁨ظ⁩; the middle of the throat: ⁨ع⁩; the top of the throat (near the mouth): ⁨غ⁩; the lips: ⁨ف⁩; the back of the tongue: ⁨ق⁩. Heavy letters (full mouth): ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨غ⁩ ⁨ق⁩. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
+   },
+   "items": [
+    {
+     "id": "qur-q1-u03-w-dad",
+     "type": "word",
+     "pos": "q",
+     "target": "رَّضِىَ",
+     "pron_bn": "রাদ্বিই",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 98,
+      "a": 8,
+      "w": [
+       13,
+       13
+      ]
+     },
+     "say": "رَّضِىَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 98,
+      "a": 8
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-tta",
+     "type": "word",
+     "pos": "q",
+     "target": "وَطُورِ",
+     "pron_bn": "ওয়াত্বূ--র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 95,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "وَطُورِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 95,
+      "a": 2
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-zha",
+     "type": "word",
+     "pos": "q",
+     "target": "ظَهْرَكَ",
+     "pron_bn": "য্বহ্‌রক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 94,
+      "a": 3,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ظَهْرَكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 94,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-ain",
+     "type": "word",
+     "pos": "q",
+     "target": "مَعَ",
+     "pron_bn": "মা‘",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 94,
+      "a": 5,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "مَعَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 94,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-ghain",
+     "type": "word",
+     "pos": "q",
+     "target": "غَيْرِ",
+     "pron_bn": "গাই-র্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 7,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "غَيْرِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 7
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-fa",
+     "type": "word",
+     "pos": "q",
+     "target": "فِىٓ",
+     "pron_bn": "ফী-",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 95,
+      "a": 4,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "فِىٓ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 95,
+      "a": 4
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q1-u03-w-qaf",
+     "type": "word",
+     "pos": "q",
+     "target": "قُلْ",
+     "pron_bn": "ক্বুল্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 109,
+      "a": 1,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "قُلْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 1
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q1-u03-mk-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "⁨ض⁩ (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ض⁩ (Dad) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+      "গলার মাঝখান / the middle of the throat"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "দোয়াদ-এর মাখরাজ: জিহ্বার পাশ ও উপরের মাড়ির দাঁত।",
+      "en": "The makhraj of Dad: the side of the tongue and the upper molars."
+     }
+    },
+    {
+     "id": "qur-q1-u03-mk-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "⁨ط⁩ (তোয়া) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ط⁩ (Ta (heavy)) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার আগা / the tip of the tongue",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "তোয়া-এর মাখরাজ: জিহ্বার আগা।",
+      "en": "The makhraj of Ta (heavy): the tip of the tongue."
+     }
+    },
+    {
+     "id": "qur-q1-u03-mk-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "⁨ظ⁩ (যোয়া) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ظ⁩ (Dha (heavy)) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "দুই ঠোঁট / the lips",
+      "জিহ্বার আগা / the tip of the tongue",
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "যোয়া-এর মাখরাজ: জিহ্বার আগা।",
+      "en": "The makhraj of Dha (heavy): the tip of the tongue."
+     }
+    },
+    {
+     "id": "qur-q1-u03-mk-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "⁨ع⁩ (আইন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ع⁩ (Ain) — where does its sound come from (makhraj)?"
+     },
+     "options": [
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "জিহ্বার আগা / the tip of the tongue",
+      "দুই ঠোঁট / the lips",
+      "গলার মাঝখান / the middle of the throat"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "আইন-এর মাখরাজ: গলার মাঝখান।",
+      "en": "The makhraj of Ain: the middle of the throat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q1-u03-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: হরফের নাম ক্রমে",
+    "en": "Speaking: the letter names in order"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨ع⁩ ⁨غ⁩ ⁨ف⁩ ⁨ق⁩",
+    "en": "Hold the mic and say these letter names aloud, in order: ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨ع⁩ ⁨غ⁩ ⁨ف⁩ ⁨ق⁩"
+   },
+   "checks": [
+    {
+     "any": [
+      "ضاد"
+     ],
+     "bn": "দোয়াদ বলেছেন",
+     "en": "You said Dad"
+    },
+    {
+     "any": [
+      "طاء"
+     ],
+     "bn": "তোয়া বলেছেন",
+     "en": "You said Ta (heavy)"
+    },
+    {
+     "any": [
+      "ظاء"
+     ],
+     "bn": "যোয়া বলেছেন",
+     "en": "You said Dha (heavy)"
+    },
+    {
+     "any": [
+      "عين"
+     ],
+     "bn": "আইন বলেছেন",
+     "en": "You said Ain"
+    },
+    {
+     "any": [
+      "غين"
+     ],
+     "bn": "গাইন বলেছেন",
+     "en": "You said Ghain"
+    },
+    {
+     "any": [
+      "فاء"
+     ],
+     "bn": "ফা বলেছেন",
+     "en": "You said Fa"
+    },
+    {
+     "any": [
+      "قاف"
+     ],
+     "bn": "ক্বাফ বলেছেন",
+     "en": "You said Qaf"
+    }
+   ],
+   "model": {
+    "target": "ضاد طاء ظاء عين غين فاء قاف",
+    "bn": "দোয়াদ - তোয়া - যোয়া - আইন - গাইন - ফা - ক্বাফ",
+    "en": "Dad - Ta (heavy) - Dha (heavy) - Ain - Ghain - Fa - Qaf"
+   },
+   "items": [
+    {
+     "id": "qur-q1-u03-sp-dad",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ضَ",
+     "pron_bn": "দা",
+     "bn": "দা — যবর দিয়ে",
+     "en": "da — with fatha",
+     "say": "ضَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q1-u03-sp-tta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "طَ",
+     "pron_bn": "তা",
+     "bn": "তা — যবর দিয়ে",
+     "en": "ta — with fatha",
+     "say": "طَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    },
+    {
+     "id": "qur-q1-u03-sp-zha",
+     "type": "sound",
+     "pos": "sound",
+     "target": "ظَ",
+     "pron_bn": "যা",
+     "bn": "যা — যবর দিয়ে",
+     "en": "dha — with fatha",
+     "say": "ظَ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q1-u03-t01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ⁨ض⁩",
+     "en": "What is this letter called? ⁨ض⁩"
+    },
+    "options": [
+     "দোয়াদ / Dad",
+     "তোয়া / Ta (heavy)",
+     "যোয়া / Dha (heavy)",
+     "আইন / Ain"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨ض⁩ = দোয়াদ।",
+     "en": "⁨ض⁩ = Dad."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ⁨ط⁩",
+     "en": "What is this letter called? ⁨ط⁩"
+    },
+    "options": [
+     "আলিফ / Alif",
+     "তোয়া / Ta (heavy)",
+     "বা / Ba",
+     "তা / Ta"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨ط⁩ = তোয়া।",
+     "en": "⁨ط⁩ = Ta (heavy)."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ⁨ظ⁩",
+     "en": "What is this letter called? ⁨ظ⁩"
+    },
+    "options": [
+     "দোয়াদ / Dad",
+     "তোয়া / Ta (heavy)",
+     "যোয়া / Dha (heavy)",
+     "আইন / Ain"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨ظ⁩ = যোয়া।",
+     "en": "⁨ظ⁩ = Dha (heavy)."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t04",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ⁨ع⁩",
+     "en": "What is this letter called? ⁨ع⁩"
+    },
+    "options": [
+     "আলিফ / Alif",
+     "বা / Ba",
+     "তা / Ta",
+     "আইন / Ain"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨ع⁩ = আইন।",
+     "en": "⁨ع⁩ = Ain."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t05",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "এই হরফের নাম কী? ⁨غ⁩",
+     "en": "What is this letter called? ⁨غ⁩"
+    },
+    "options": [
+     "গাইন / Ghain",
+     "দোয়াদ / Dad",
+     "তোয়া / Ta (heavy)",
+     "যোয়া / Dha (heavy)"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨غ⁩ = গাইন।",
+     "en": "⁨غ⁩ = Ghain."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "⁨غ⁩ (গাইন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨غ⁩ (Ghain) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips",
+     "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "গাইন-এর মাখরাজ: গলার উপরের অংশ (মুখের কাছে)।",
+     "en": "The makhraj of Ghain: the top of the throat (near the mouth)."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "⁨ف⁩ (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ف⁩ (Fa) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue",
+     "দুই ঠোঁট / the lips"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "ফা-এর মাখরাজ: দুই ঠোঁট।",
+     "en": "The makhraj of Fa: the lips."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "⁨ق⁩ (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ق⁩ (Qaf) — where does its sound come from (makhraj)?"
+    },
+    "options": [
+     "জিহ্বার গোড়া / the back of the tongue",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+     "জিহ্বার আগা / the tip of the tongue"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "ক্বাফ-এর মাখরাজ: জিহ্বার গোড়া।",
+     "en": "The makhraj of Qaf: the back of the tongue."
+    }
+   },
+   {
+    "id": "qur-q1-u03-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি দোয়াদ-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Dad — at the start of a word?"
+    },
+    "options": [
+     "طـ",
+     "ضـ",
+     "ظـ",
+     "عـ"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "দোয়াদ শব্দের শুরুতে: ⁨ضـ⁩",
+     "en": "Dad at the start of a word: ⁨ضـ⁩"
+    }
+   },
+   {
+    "id": "qur-q1-u03-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কোনটি তোয়া-এর রূপ — শব্দের শুরুতে?",
+     "en": "Which is Ta (heavy) — at the start of a word?"
+    },
+    "options": [
+     "ظـ",
+     "عـ",
+     "طـ",
+     "غـ"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "তোয়া শব্দের শুরুতে: ⁨طـ⁩",
+     "en": "Ta (heavy) at the start of a word: ⁨طـ⁩"
+    }
+   },
+   {
+    "id": "qur-q1-u03-t11",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ক্রমে সাজান (ডান থেকে বাঁয়ে প্রথমটি আগে)",
+     "en": "Put in alphabet order (first one first)"
+    },
+    "answer": [
+     "ض",
+     "ط",
+     "ظ",
+     "ع"
+    ],
+    "explain": {
+     "bn": "ক্রম: ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨ع⁩",
+     "en": "Order: ⁨ض⁩ ⁨ط⁩ ⁨ظ⁩ ⁨ع⁩"
+    }
+   },
+   {
+    "id": "qur-q1-u03-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ক্রমে সাজান",
+     "en": "Put in alphabet order"
+    },
+    "answer": [
+     "ع",
+     "غ",
+     "ف",
+     "ق"
+    ],
+    "explain": {
+     "bn": "ক্রম: ⁨ع⁩ ⁨غ⁩ ⁨ف⁩ ⁨ق⁩",
+     "en": "Order: ⁨ع⁩ ⁨غ⁩ ⁨ف⁩ ⁨ق⁩"
+    }
+   }
+  ]
+ }
+}

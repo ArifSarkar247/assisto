@@ -10,7 +10,8 @@ on:
   push:
     branches: ['ci/**']
     # cost control (owner 28 Oct): the agent evals only test backend code
-    paths: ['backend/**', '.github/workflows/agent-eval.yml']
+    # ci-throughput 25 Dec: backend docs and static web assets cannot change an eval result
+    paths: ['backend/**', '!backend/**.md', '!backend/**/static/**', '.github/workflows/agent-eval.yml']
   workflow_dispatch:
     inputs:
       ref:
@@ -18,7 +19,9 @@ on:
         required: true
 
 concurrency:
-  group: agent-eval-${{ github.event.inputs.ref || github.ref }}
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: agent-eval-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.event.inputs.ref || github.ref }}
   cancel-in-progress: true
 
 permissions:

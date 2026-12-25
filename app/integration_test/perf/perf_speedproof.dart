@@ -21,6 +21,7 @@ import 'package:assisto/screens/credits_screen.dart';
 import 'package:assisto/screens/journey_live_screen.dart';
 import 'package:assisto/screens/journey_start_screen.dart';
 import 'package:assisto/screens/language_partner_screen.dart';
+import 'package:assisto/screens/lp2/teach/teach_lesson_screen.dart'; // lpteach
 import 'package:assisto/screens/mess_accounting_screen.dart';
 import 'package:assisto/screens/quran_screen.dart' show QuranReaderScreen, QuranScreen;
 import 'package:assisto/widgets/ai_markdown.dart';
@@ -305,6 +306,48 @@ void registerSpeedproofFlows() {
   // ------------------------------------------------------------- Language Partner
   perfFlow('s14_lp', '১২. ভাষা সঙ্গী', 'Language Partner start', (p) async {
     await _push(p, 'language_partner', () => const LanguagePartnerScreen());
+  });
+
+  // lpteach: the German A1 lesson card on a 2 GB phone — lesson open (cold +
+  // warm), intro -> first card, then scrolling the card (Listen / Speak /
+  // Write / example / quick check). Account A has language_packs (seed_reality).
+  perfFlow('s14b_lt_card', '১২খ. ভাষা কোর্স — লেসন কার্ড', 'German A1 lesson card (teaching engine)', (p) async {
+    await _push(p, 'lt_lesson', () => const TeachLessonScreen(lessonId: 'de-a1-u01-l01', title: 'A1'),
+        ready: find.byKey(const Key('lt-intro-start')));
+    try {
+      await p.openTimed('lt_card', () async {
+        await p.f.tester.tap(find.byKey(const Key('lt-intro-start')));
+      }, sameRoute: true, ready: find.byKey(const ValueKey('lt-target-de-a1-u01-a01')));
+      await p.scroll('lt_card_scroll', downs: 3, ups: 2);
+    } catch (e) {
+      p.notes.add('lt_card: ${'$e'.split('\n').first}');
+    }
+    await p.memory('after');
+  });
+
+  // quranshikhi: the Quran Shikhi letter card on a 2 GB phone — lesson open
+  // (cold + warm), intro -> first letter card (Amiri Quran font, shapes,
+  // makhraj in bn + en), scrolling the card, then opening the tracing pad.
+  // Account A has language_packs (seed_reality); the course ships with the backend.
+  perfFlow('s14c_qs_card', '১২গ. কুরআন শিখি — হরফের কার্ড', 'Quran Shikhi letter card (teaching engine)', (p) async {
+    await _push(p, 'qs_lesson', () => const TeachLessonScreen(lessonId: 'qur-q1-u01-l01', title: 'Q1'),
+        ready: find.byKey(const Key('lt-intro-start')));
+    try {
+      await p.openTimed('qs_card', () async {
+        await p.f.tester.tap(find.byKey(const Key('lt-intro-start')));
+      }, sameRoute: true, ready: find.byKey(const ValueKey('qs-target-qur-q1-u01-alif')));
+      await p.scroll('qs_card_scroll', downs: 3, ups: 3);
+      await p.openTimed('qs_trace_pad', () async {
+        final w = find.byKey(const ValueKey('lt-write-qur-q1-u01-alif'));
+        await p.f.scrollToBuilt(w, what: 'the trace button');
+        await p.f.tester.ensureVisible(w);
+        await p.f.tester.pump();
+        await p.f.tester.tap(w);
+      }, sameRoute: true, ready: find.byKey(const Key('qs-trace-pad')));
+    } catch (e) {
+      p.notes.add('qs_card: ${'$e'.split('\n').first}');
+    }
+    await p.memory('after');
   });
 
   // ------------------------------------------------------------- Quran

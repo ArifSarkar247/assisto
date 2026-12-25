@@ -37,23 +37,28 @@ QE_BOOKS = {
         "lang": "bn", "role": "meaning",
         "title_bn": "বাংলা অনুবাদ — আবু বকর মুহাম্মাদ যাকারিয়া",
         "title_en": "Bengali Translation — Abu Bakr Zakaria",
-        "publisher": "QuranEnc.com (Encyclopedia of the Noble Quran)",
+        "publisher": "Encyclopedia of the Noble Quran",
     },
     "english_saheeh": {
         "lang": "en", "role": "meaning",
         "title_bn": "ইংরেজি অনুবাদ — Saheeh International",
         "title_en": "English Translation — Saheeh International",
-        "publisher": "Noor International Center · QuranEnc.com",
+        "publisher": "Noor International Center",
     },
     "bengali_mokhtasar": {
         "lang": "bn", "role": "tafsir",
         "title_bn": "আল-মুখতাসার ফী তাফসীরিল কুরআন (বাংলা)",
         "title_en": "Al-Mukhtasar in Interpreting the Noble Quran (Bengali)",
-        "publisher": "Tafsir Center for Quranic Studies · QuranEnc.com",
+        "publisher": "Tafsir Center for Quranic Studies",
     },
 }
 
 QE_TTL = 24 * 3600          # re-check the publisher's version daily
+# speed-slow3 (row 31): a surah's text is keyed on the publisher's VERSION, so
+# it stays valid until that version changes (still checked daily, above). It
+# used to expire after 24 h too: the first reader of a surah each day waited
+# for a fresh 1.3 MB download of a text that had not changed.
+QE_SURA_TTL = 30 * 24 * 3600
 QF_MAX_AGE = 6 * 24 * 3600  # < 7 days (QF developer terms, section 3)
 
 QF_SLUG = "quran_foundation"
@@ -118,7 +123,7 @@ def _disk():
         return c
 
 
-def _two_tier_get(ck):
+def _two_tier_get(ck, ttl=QE_TTL):
     v = cache.get(ck)
     if v:
         return v
@@ -127,23 +132,24 @@ def _two_tier_get(ck):
         return None
     try:
         w = dc.get(ck)
-        left = QE_TTL - (time.time() - w["at"]) if w else 0
+        left = ttl - (time.time() - w["at"]) if w else 0
         v = w["v"] if left > 1 else None
     except Exception:  # noqa: BLE001 — a broken disk copy is just a miss
         return None
     if v:
         # back into the process cache for what is LEFT of its 24 h (the
         # publisher check stays daily, counted from the original fetch)
-        cache.set(ck, v, int(left))
+        # (the process copy never longer than a day: memory stays as before)
+        cache.set(ck, v, int(min(left, QE_TTL)))
     return v
 
 
-def _two_tier_set(ck, v):
-    cache.set(ck, v, QE_TTL)
+def _two_tier_set(ck, v, ttl=QE_TTL):
+    cache.set(ck, v, min(ttl, QE_TTL))
     dc = _disk()
     if dc is not None:
         try:
-            dc.set(ck, {"at": time.time(), "v": v}, QE_TTL)
+            dc.set(ck, {"at": time.time(), "v": v}, ttl)
         except Exception:  # noqa: BLE001 — disk full / read-only: memory still works
             pass
 
@@ -155,10 +161,12 @@ def reset_process_caches():
 
 
 # ---------------------------------------------------------------- QuranEnc
-def qe_version(key, http=None):
-    """Publisher's current version of a translation (cached 24 h)."""
+def qe_version(key, http=None, fresh=False):
+    """Publisher's current version of a translation (cached 24 h).
+    [fresh]: ask the publisher now (core.quran_prepare renews the check
+    before it runs out, so no reader waits for it)."""
     ck = "qv:ver:%s" % key
-    v = _two_tier_get(ck)
+    v = None if fresh else _two_tier_get(ck)
     if v:
         return v
     try:
@@ -181,7 +189,7 @@ def qe_sura(key, surah, http=None):
         raise SourceError("bad_ref")
     ver = qe_version(key, http=http)
     ck = "qv:qe:%s:%s:%s" % (key, ver["version"], surah)
-    hit = _two_tier_get(ck)
+    hit = _two_tier_get(ck, QE_SURA_TTL)
     if hit:
         return hit
     try:
@@ -197,7 +205,7 @@ def qe_sura(key, surah, http=None):
               "footnotes": x.get("footnotes") or ""} for x in rows]
     out = {"key": key, "version": ver["version"], "last_update": ver["last_update"],
            "items": items}
-    _two_tier_set(ck, out)
+    _two_tier_set(ck, out, QE_SURA_TTL)
     return out
 
 

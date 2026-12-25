@@ -52,8 +52,10 @@ import 'package:assisto/screens/market/market_need_form.dart';
 import 'package:assisto/screens/market/market_need_screen.dart';
 import 'package:assisto/screens/market/market_screen.dart';
 import 'package:assisto/screens/market/market_source.dart';
+import 'package:assisto/screens/market/seller_verify_screen.dart';
 import 'package:assisto/screens/mktengine/mkt_engine_screen.dart';
 import 'package:assisto/screens/mktengine/mkt_questionnaire.dart';
+import 'package:assisto/screens/mktengine/offer_codes_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +70,22 @@ const _rice = 'মিনিকেট চাল ৫ কেজি';
 const _price = '৳৩৫০';
 const _phoneD = '01700000004';
 const _phoneE = '01700000006';
+/// mock08-20: run a server call that may be REFUSED; f.net swallows an
+/// exception (runAsync -> null), so the refusal comes back as a value.
+Future<({Map<String, dynamic>? ok, ApiException? err})> _try(
+    RFlow f, Future<Map<String, dynamic>> Function() call) async {
+  final r = await f.net(() async {
+    try {
+      return (ok: await call(), err: null);
+    } on ApiException catch (e) {
+      return (ok: null, err: e);
+    }
+  });
+  return r;
+}
+
+// mock08-20: the CI-only fake SMS code (settings_e2eproof.E2E_TEST_OTP)
+const _otpCode = String.fromEnvironment('E2E_TEST_OTP', defaultValue: '135790');
 
 Finder _sees(String s) => find.byWidgetPredicate((w) =>
     (w is Text && (w.data ?? w.textSpan?.toPlainText() ?? '').contains(s)) ||
@@ -1009,6 +1027,281 @@ void registerMktMarketProofFlows() {
     });
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 6));
+  // ============================================================ mock08-20
+  // mk6: Prochar offer codes (mockup 08_prochar_offer_code)
+  realityFlow('mk6_offer_code_post_attribution_bn', 'Marketing engine',
+      'Offer code made in Bangla on the phone (৳৫০ off over ৳৩০০, once per customer) + a WhatsApp post variant; till sales: one with the code, one with the WhatsApp code, one without; the same customer again refused; the screen shows the ledger numbers per post in Bangla digits (no guesses)',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    // unique per run (codes are unique per shop; a retried flow makes a new one)
+    final code = 'SH$_tag';
+    await f.step('marketing engine -> অফার কোড -> new code form in Bangla', () async {
+      await _ensurePlan(f, api);
+      await _openMkt(f);
+      final entry = find.byKey(const Key('mkt-offer-codes'));
+      await f.scrollToBuilt(entry, what: 'the offer codes button');
+      await f.tester.ensureVisible(entry);
+      await f.tap(entry, settleSeconds: 4);
+      await f.waitFor(find.byType(OfferCodesScreen), what: 'offer codes screen');
+      await f.waitFor(find.byKey(const Key('ofc-new')), seconds: 20, what: 'new code button');
+      await f.shot('ofc-start');
+      await f.tap(find.byKey(const Key('ofc-new')), settleSeconds: 2);
+      await f.waitFor(find.byKey(const Key('ofc-form')), what: 'form');
+      await f.tester.enterText(find.byKey(const Key('ofc-f-code')), code);
+      await f.tester.enterText(find.byKey(const Key('ofc-f-amount')), '৫০');
+      await f.tester.enterText(find.byKey(const Key('ofc-f-min')), '৩০০');
+      await f.pumpFor(const Duration(milliseconds: 400));
+      final fb = find.byKey(const ValueKey('ofc-f-ch-facebook'));
+      await f.tester.ensureVisible(fb);
+      await f.tap(fb, settleSeconds: 0.6);
+      await f.tester.enterText(find.byKey(const Key('ofc-f-title')), 'শীতের চাদর — নতুন স্টক');
+      await f.pumpFor(const Duration(milliseconds: 400));
+      await f.shot('ofc-form');
+      final save = find.byKey(const Key('ofc-f-save'));
+      await f.tester.ensureVisible(save);
+      await f.tap(save, settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('ofc-results')), seconds: 20, what: 'the code card');
+    });
+    late int rootId;
+    await f.step('server row: the code, ৳50 off (5000 poisha) over ৳300, once per customer; Bangla terms', () async {
+      final codes = ((await f.net(() => api.getJson('/bizai/offers')))['codes'] as List).cast<Map>();
+      final c = codes.firstWhere((x) => x['code'] == code, orElse: () => const {});
+      if (c['amount'] != 5000 || c['min_order'] != 30000 || c['once_per_customer'] != true || c['status'] != 'live') {
+        throw TestFailure('offer code on the server: $c');
+      }
+      rootId = (c['id'] as num).toInt();
+      f.expectVisible(_sees('৳৫০ ছাড়'), 'terms in Bangla digits');
+      f.expectVisible(_sees('একজন একবার'), 'once per customer');
+    });
+    await f.step('add the WhatsApp status post -> <code>-WA on the server', () async {
+      final add = find.byKey(const Key('ofc-add-post'));
+      await f.scrollToBuilt(add, what: 'add a post');
+      await f.tester.ensureVisible(add);
+      await f.tap(add, settleSeconds: 2);
+      await f.waitFor(find.byKey(const Key('ofc-post-form')), what: 'post form');
+      await f.tap(find.byKey(const ValueKey('ofc-p-ch-whatsapp')), settleSeconds: 0.6);
+      final save = find.byKey(const Key('ofc-p-save'));
+      await f.tester.ensureVisible(save);
+      await f.tap(save, settleSeconds: 4);
+      await f.waitFor(_sees('$code-WA'), seconds: 15, what: 'the WhatsApp code row');
+      final d = (await f.net(() => api.getJson('/bizai/offers/$rootId')))['code'] as Map;
+      final codes = [for (final s in (d['sources'] as List)) (s as Map)['code']];
+      if (!codes.contains('$code-WA')) throw TestFailure('variant not on the server: $codes');
+    });
+    await f.step('till: the code (customer B), the WhatsApp code (customer E), one sale without a code; B again refused', () async {
+      final pr = await f.net(() => api.getJson('/business/products'));
+      final products = ((pr['products'] ?? pr['results']) as List).cast<Map>();
+      final rice = products.firstWhere((p) => p['name'] == _rice);
+      Future<({Map<String, dynamic>? ok, ApiException? err})> sell(String code, String phone) async {
+        final cart = (await f.net(() => api.postJson('/business/cart/add',
+            {'cart': <String, dynamic>{}, 'product': rice['id'], 'qty': 1})))['cart'];
+        return _try(
+            f,
+            () => api.postJson('/business/sales/checkout', {
+                  'cart': cart,
+                  'payment_method': 'cash',
+                  if (code.isNotEmpty) 'offer_code': code,
+                  'customer_phone': phone,
+                }));
+      }
+
+      // the seeded rice has its minimum price = its price: the code would sell
+      // below the floor -> refused (never "applied" for ৳0)
+      await f.net(() => api.postJson('/business/products/${rice['id']}', {'min_price': '350'}));
+      final r0 = await sell(code, '01700000002');
+      if (r0.err == null || '${r0.err!.body?['error']}' != 'offer_below_floor') {
+        throw TestFailure('below-floor code not refused: ${r0.ok ?? r0.err?.body}');
+      }
+      await f.net(() => api.postJson('/business/products/${rice['id']}', {'min_price': '250'}));
+      final s1 = (await sell(code.toLowerCase(), '01700000002')).ok ?? (throw TestFailure('sale 1 refused'));
+      if ((s1['offer'] as Map?)?['discount'] != 5000 || s1['total'] != 30000) throw TestFailure('sale 1: $s1');
+      final s2 = (await sell('$code-WA', _phoneE)).ok ?? (throw TestFailure('sale 2 refused'));
+      if ((s2['offer'] as Map?)?['code'] != '$code-WA') throw TestFailure('sale 2: $s2');
+      final s3 = (await sell('', _phoneD)).ok ?? (throw TestFailure('sale 3 refused'));
+      if (s3['offer'] != null) throw TestFailure('sale 3 counted a code: $s3');
+      final again = await sell(code, '+8801700000002');
+      if (again.err == null) throw TestFailure('the same customer used the code twice');
+      if (!'${again.err!.body?['detail'] ?? again.err!.message}'.contains('আগেই')) {
+        throw TestFailure('refusal: ${again.err!.body}');
+      }
+    });
+    await f.step('results on the phone: ২টি orders, ৳৬০০ sales, ৳১০০ discount; Facebook ১টি, WhatsApp ১টি', () async {
+      final d = (await f.net(() => api.getJson('/bizai/offers/$rootId')))['code'] as Map;
+      final r = d['results'] as Map;
+      if (r['orders'] != 2 || r['sales'] != 60000 || r['discount'] != 10000) throw TestFailure('results: $r');
+      await f.backToHome();
+      await f.pushScreen(const OfferCodesScreen(), settleSeconds: 5);
+      await f.waitFor(find.byKey(const Key('ofc-results')), seconds: 20, what: 'results');
+      f.expectVisible(find.descendant(of: find.byKey(const Key('ofc-results')), matching: _sees('২টি')), '২টি orders');
+      f.expectVisible(_sees('৳৬০০'), 'sales ৳৬০০');
+      f.expectVisible(_sees('৳১০০'), 'discount ৳১০০');
+      await f.scrollToBuilt(find.byKey(ValueKey('ofc-src-$code-WA')), what: 'WhatsApp row');
+      f.expectVisible(find.descendant(of: find.byKey(ValueKey('ofc-src-$code-WA')), matching: _sees('১টি')), 'WA ১টি');
+      f.expectVisible(_sees('শুধু যে অর্ডারে কোড লেখা হয়েছে'), 'the honest line');
+      await f.shot('ofc-results');
+    });
+    await f.step('Bangla at 200%: the offer code screen', () async {
+      f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      try {
+        await f.backToHome();
+        await f.pushScreen(const OfferCodesScreen(), settleSeconds: 5);
+        await f.shot('ofc-200');
+        _noLayoutError(f, 'offer codes');
+      } finally {
+        f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      }
+    });
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 6));
+
+  // mm6: seller verification + safety line (mockups 08_market_seller_verify, 20)
+  realityFlow('mm6_seller_verify_camera_private_safety_bn', 'Assisto Market',
+      'Seller A: 4 steps in Bangla; NID both sides + live shop photo (camera only, no gallery button; the server refuses a non-camera upload); bKash number proven by the SMS code (CI fake gateway) -> in review, never "done" without the owner; files never readable by B or D; buyers see no badge yet; the guide shows the safety line (১৬১২১); delete my documents -> gone',
+      (f) async {
+    await f.home();
+    await _online(f);
+    final api = _apiA(f);
+    await _bangla(f);
+    final asked = <bool>[];
+    // the phone's own camera hand-off is faked (the emulator has no camera):
+    // a made-up JPEG, recorded as camera / gallery
+    Future<(List<int>, String)?> picker(bool camera) async {
+      asked.add(camera);
+      return (<int>[0xFF, 0xD8, 0xFF, 0xE0, ...List.filled(64, camera ? 7 : 9)], camera ? 'cam.jpg' : 'gal.jpg');
+    }
+
+    await f.step('বিক্রেতা tab -> বিক্রেতা যাচাই -> 4 steps, nothing sent yet', () async {
+      await f.net(() => api.postJson('/market/verify/delete'));
+      await openMarket(f, tab: 2);
+      final tile = find.byKey(const Key('amk-verify'));
+      await f.scrollToBuilt(tile, what: 'seller verification tile');
+      await f.shot('svf-tile');
+      // the real tile opens the screen; the camera hand-off is swapped below
+      await f.backToHome();
+      await f.pushScreen(SellerVerifyScreen(picker: picker), settleSeconds: 4);
+      await f.waitFor(find.byKey(const Key('svf-next')), seconds: 20, what: 'next-step button');
+      f.expectVisible(find.text(_bn.svfSteps), '৪টি ধাপ');
+      f.expectVisible(find.text(_bn.svfBadge), 'badge preview');
+      f.expectVisible(_sees('৯০ দিন'), '90-day deletion line in Bangla digits');
+      await f.shot('svf-start');
+    });
+    await f.step('NID: front (camera) + back (gallery) -> server: submitted, encrypted', () async {
+      await f.tap(find.byKey(const ValueKey('svf-step-nid')), settleSeconds: 2);
+      await f.waitFor(find.byKey(const ValueKey('svf-sheet-nid')), what: 'NID sheet');
+      await f.tap(find.byKey(const ValueKey('svf-cam-0')), settleSeconds: 0.8);
+      await f.tap(find.byKey(const ValueKey('svf-gal-1')), settleSeconds: 0.8);
+      await f.shot('svf-nid');
+      await f.tap(find.byKey(const Key('svf-send')), settleSeconds: 4);
+      final v = await f.net(() => api.getJson('/market/verify'));
+      final nid = (v['steps'] as List).cast<Map>().firstWhere((s) => s['step'] == 'nid');
+      if (nid['state'] != 'submitted' || nid['has_files'] != true) throw TestFailure('nid: $nid');
+      if ('$v'.contains('mktverify') || '$v'.contains('/m/')) throw TestFailure('a file path leaked: $v');
+      f.expectVisible(find.text(_bn.svfInReview), 'দেখা হচ্ছে');
+    });
+    await f.step('shop photo: camera ONLY (no gallery button); the server refuses a non-camera upload', () async {
+      await f.tap(find.byKey(const ValueKey('svf-step-shop_photo')), settleSeconds: 2);
+      await f.waitFor(find.byKey(const ValueKey('svf-sheet-shop_photo')), what: 'shop photo sheet');
+      if (find.byKey(const ValueKey('svf-gal-0')).evaluate().isNotEmpty) throw TestFailure('a gallery button');
+      f.expectVisible(_sees('গ্যালারির ছবি নেওয়া হয় না'), 'camera-only line');
+      final before = asked.length;
+      await f.tap(find.byKey(const ValueKey('svf-cam-0')), settleSeconds: 0.8);
+      if (asked.sublist(before).any((c) => !c)) throw TestFailure('the gallery was opened');
+      await f.shot('svf-shop');
+      await f.tap(find.byKey(const Key('svf-send')), settleSeconds: 4);
+      final v = await f.net(() => api.getJson('/market/verify'));
+      final s = (v['steps'] as List).cast<Map>().firstWhere((s) => s['step'] == 'shop_photo');
+      if (s['state'] != 'submitted') throw TestFailure('shop photo: $s');
+      final g = await _try(
+          f,
+          () => api.postMultipart('/market/verify/shop_photo',
+              fields: {'source': 'gallery'}, files: {'file': (<int>[0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4, 5], 'g.jpg')}));
+      if (g.err == null) throw TestFailure('a gallery shop photo was accepted: ${g.ok}');
+      if (!'${g.err!.body?['reason']}'.contains('camera_only')) throw TestFailure('refusal: ${g.err!.body}');
+    });
+    await f.step('bKash number: SMS code (CI fake gateway) -> proven -> "in review", never done by itself', () async {
+      await f.tap(find.byKey(const ValueKey('svf-step-wallet')), settleSeconds: 2);
+      await f.waitFor(find.byKey(const ValueKey('svf-sheet-wallet')), what: 'wallet sheet');
+      await f.tester.enterText(find.byKey(const Key('svf-number')), '০১৭০০০০০০১১');
+      await f.pumpFor(const Duration(milliseconds: 400));
+      await f.tap(find.byKey(const Key('svf-send-code')), settleSeconds: 4);
+      final v0 = await f.net(() => api.getJson('/market/verify'));
+      if (v0['sms_ready'] == true) {
+        await f.waitFor(find.byKey(const Key('svf-code')), seconds: 15, what: 'code field');
+        await f.tester.enterText(find.byKey(const Key('svf-code')), _otpCode);
+        await f.pumpFor(const Duration(milliseconds: 400));
+        await f.tap(find.byKey(const Key('svf-confirm')), settleSeconds: 4);
+        final w = (((await f.net(() => api.getJson('/market/verify')))['steps']) as List)
+            .cast<Map>()
+            .firstWhere((s) => s['step'] == 'wallet');
+        if (w['state'] != 'submitted' || w['proven'] != true || w['last4'] != '0011') throw TestFailure('wallet: $w');
+      } else {
+        f.note('SMS gateway off on this run: the honest waiting state is checked');
+        final w = ((v0['steps']) as List).cast<Map>().firstWhere((s) => s['step'] == 'wallet');
+        if (w['state'] != 'pending_sms') throw TestFailure('wallet: $w');
+        f.expectVisible(find.text(_bn.svfWaitSms), 'SMS-এর অপেক্ষায়');
+      }
+      final v = await f.net(() => api.getJson('/market/verify'));
+      if (v['verified'] == true) throw TestFailure('verified without the owner');
+      if (find.text(_bn.svfDone).evaluate().isNotEmpty) throw TestFailure('a step shows done without the owner');
+      await f.shot('svf-wallet');
+    });
+    await f.step('privacy: B and D never see A\'s documents or number; buyers see no badge yet', () async {
+      final b = await f.h.backend(userB: true);
+      final bv = await f.net(() => b.getJson('/market/verify'));
+      if ((bv['steps'] as List).any((s) => (s as Map)['state'] != 'none')) throw TestFailure('B sees: $bv');
+      final d = await _person(f, _phoneD);
+      final dv = await _try(f, () => d.getJson('/market/verify'));
+      if (dv.err == null) throw TestFailure('D (not a seller) got verification data: ${dv.ok}');
+      if (dv.err!.status != 403) throw TestFailure('D: ${dv.err!.status} ${dv.err!.body}');
+      // D's need with A's offer (mm4 made one) never carries the badge yet
+      final needs = ((await f.net(() => api.getJson('/market/sell')))['needs'] as List).cast<Map>();
+      for (final n in needs.where((n) => n['my_bid'] != null)) {
+        final r = await _try(f, () => d.getJson('/market/needs/${n['id']}'));
+        final nd = r.ok;
+        if (nd == null) continue; // not D's need
+        final bids = ((((nd['need'] as Map?)?['ranking'] as Map?)?['bids'] as List?) ?? const []).cast<Map>();
+        if (bids.any((b) => b['verified'] == true) || '$nd'.contains('0011')) {
+          throw TestFailure('need ${n['id']}: $nd');
+        }
+      }
+    });
+    await f.step('Market guide: the safety line in Bangla (১৬১২১)', () async {
+      await openMarket(f);
+      await f.tap(find.byKey(const Key('amk-guide-btn')).first, settleSeconds: 2);
+      await f.waitFor(find.byKey(const Key('amk-guide-safety')), what: 'safety line');
+      f.expectVisible(_sees('১৬১২১'), 'consumer rights hotline');
+      f.expectVisible(_sees('bKash বা Nagad-এ আগে টাকা পাঠাবেন না'), 'no advance line');
+      await f.shot('amk-guide-safety');
+    });
+    await f.step('delete my documents -> everything gone on the server', () async {
+      await f.backToHome();
+      await f.pushScreen(SellerVerifyScreen(picker: picker), settleSeconds: 4);
+      final del = find.byKey(const Key('svf-delete'));
+      await f.scrollToBuilt(del, what: 'delete button');
+      await f.tester.ensureVisible(del);
+      await f.tap(del, settleSeconds: 2);
+      await f.tap(find.byKey(const Key('svf-delete-yes')), settleSeconds: 4);
+      final v = await f.net(() => api.getJson('/market/verify'));
+      if ((v['steps'] as List).any((s) => (s as Map)['state'] != 'none')) throw TestFailure('left: $v');
+      await f.shot('svf-deleted');
+    });
+    await f.step('Bangla at 200%: verification screen + guide', () async {
+      f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      try {
+        await f.backToHome();
+        await f.pushScreen(SellerVerifyScreen(picker: picker), settleSeconds: 4);
+        await f.shot('svf-200');
+        _noLayoutError(f, 'seller verification');
+      } finally {
+        f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      }
+    });
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 7));
+
 }
 
 /// The Market screens' own server seam (the same the app builds).

@@ -376,14 +376,14 @@ def phone_texts(kind, lang, message, contact):
                  else "Assisto অ্যালার্ম: এই ফোনটি হারানো বলে জানানো হয়েছে",
                  "body": ("If you found it, please press Stop and call the owner%s."
                           % ((": " + contact) if contact else "")) if en else
-                 ("ফোনটি পেয়ে থাকলে Stop চাপুন এবং মালিককে ফোন করুন%s।"
+                 ("ফোনটি পেয়ে থাকলে “থামান” চাপুন এবং মালিককে ফোন করুন%s।"
                   % ((": " + contact) if contact else "")),
                  "stop": "Stop" if en else "থামান"})
     body = message or ("Please return this phone to its owner." if en
                        else "দয়া করে ফোনটি মালিককে ফেরত দিন।")
     if contact:
         body += ("\nOwner: " if en else "\nমালিকের নম্বর: ") + contact
-    return {"title": "This phone is lost" if en else "এই ফোনটি হারানো গেছে",
+    return {"title": "This phone is lost" if en else "এই ফোনটি হারিয়ে গেছে",
             "body": body, "stop": "Stop" if en else "থামান"}
 
 

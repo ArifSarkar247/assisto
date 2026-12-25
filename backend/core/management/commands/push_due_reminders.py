@@ -12,7 +12,9 @@ Idempotent WITHOUT a migration: a small JSON sent-marker file outside the repo
 (env PUSH_REMINDER_STATE_FILE, default /home/ubuntu/.assisto_push_reminders.json)
 records "<reminder_id>@<fire_time_iso>" keys; entries older than 2 days are
 pruned. Editing a reminder's time produces a new key, so the new time fires
-once too. The file is locked (fcntl) so overlapping cron runs cannot double-send.
+once too. A separate <file>.lock (fcntl) serialises overlapping runs so they
+cannot double-send; the file is replaced atomically (minfold), saved after
+every push, so a stop at the time limit never re-sends the window.
 
 The push carries the reminder title (it is the user's own data, sent only to
 their own devices) + ids. Run every minute from cron, e.g.:
@@ -33,6 +35,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from core import push
+from core.atomic_file import atomic_write
 from core.models import Reminder
 
 DEFAULT_STATE_FILE = "/home/ubuntu/.assisto_push_reminders.json"
@@ -51,6 +54,21 @@ SNOOZE_COLLECTION = "rem_snooze"
 
 def _state_path():
     return os.getenv("PUSH_REMINDER_STATE_FILE", DEFAULT_STATE_FILE)
+
+
+def load_state(path):
+    """The sent-marker dict; a missing / unreadable file = {} (first run)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            state = json.loads(fh.read() or "{}")
+        return state if isinstance(state, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(path, state):
+    """minfold: atomic (temp file + fsync + os.replace) — never half-written."""
+    atomic_write(path, json.dumps(state))
 
 
 def _lead(r):
@@ -217,20 +235,27 @@ class Command(BaseCommand):
         now = timezone.now()
         path = opts.get("state_file") or _state_path()
         sent = skipped = 0
-        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
-        with os.fdopen(fd, "r+", encoding="utf-8") as fh:
-            fcntl.flock(fh, fcntl.LOCK_EX)
-            try:
-                state = json.loads(fh.read() or "{}")
-                if not isinstance(state, dict):
-                    state = {}
-            except ValueError:
-                state = {}
+        # minfold: the lock lives in its own file (<state>.lock) so the state
+        # file itself can be replaced atomically (core.atomic_file): a stop at
+        # minute_jobs' time limit never leaves a half-written marker file
+        # (= every reminder in the window sent again). The state is saved
+        # after EVERY push, so a stop loses at most the one in flight.
+        lock_fd = os.open(path + ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_EX)
+            state = load_state(path)
             cutoff = (now - timedelta(days=KEEP_DAYS)).timestamp()
             tries = state.get(TRIES_KEY)
             tries = tries if isinstance(tries, dict) else {}
             state = {k: v for k, v in state.items()
                      if isinstance(v, (int, float)) and v >= cutoff}
+
+            def save():
+                out = dict(state)
+                if tries:
+                    out[TRIES_KEY] = tries
+                save_state(path, out)
+
             due_keys = set()
             for r, fire in due_reminders(now, opts.get("window") or 5):
                 key = marker_key(r, fire)
@@ -262,13 +287,14 @@ class Command(BaseCommand):
                 else:
                     tries[key] = t
                 sent += 1 if n else 0
+                save()          # minfold: checkpoint after every push
             # keep retry counts only for fires still inside the window
             tries = {k: v for k, v in tries.items() if k in due_keys}
-            if tries:
-                state[TRIES_KEY] = tries
-            fh.seek(0)
-            fh.truncate()
-            json.dump(state, fh)
-            fcntl.flock(fh, fcntl.LOCK_UN)
+            save()
+        finally:
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            finally:
+                os.close(lock_fd)
         self.stdout.write(self.style.SUCCESS(
             "push_due_reminders: pushed=%d already_sent=%d" % (sent, skipped)))

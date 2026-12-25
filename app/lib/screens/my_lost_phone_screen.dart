@@ -66,13 +66,14 @@ class _MyLostPhoneScreenState extends State<MyLostPhoneScreen>
     });
     try {
       final api = context.read<AppState>().api;
-      final d = await api.securityLostPhone();
+      // rows-3-11 (speed): both reads start together (were one after the
+      // other — two round trips before the first frame with data).
       // at100: best-effort — how many phones I help protect (trusted contact)
-      var watching = 0;
-      try {
-        final w = await api.engineWatching();
-        watching = ((w['watching'] as List?) ?? const []).length;
-      } catch (_) {} // best-effort: the "phones I protect" card is optional
+      final watchingF = api.engineWatching().then<int>(
+          (w) => ((w['watching'] as List?) ?? const []).length,
+          onError: (Object _) => 0); // best-effort: the card is optional
+      final d = await api.securityLostPhone();
+      final watching = await watchingF;
       if (!mounted) return;
       setState(() {
         _data = d;

@@ -1,0 +1,958 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q3",
+ "unit": 4,
+ "id": "qur-q3-u04",
+ "version": 1,
+ "title": {
+  "bn": "র — মোটা ও চিকন",
+  "en": "Ra — heavy and light"
+ },
+ "can_do": {
+  "bn": "কখন র মোটা, কখন চিকন — চিনে পড়তে পারি।",
+  "en": "I can tell when ra is heavy and when it is light."
+ },
+ "lessons": [
+  {
+   "id": "qur-q3-u04-l01",
+   "kind": "grammar",
+   "title": {
+    "bn": "মোটা র",
+    "en": "Heavy ra"
+   },
+   "explain": {
+    "bn": "⁨ر⁩-এ যবর বা পেশ থাকলে, বা জযমওয়ালা ⁨ر⁩-এর আগে যবর/পেশ থাকলে র মোটা — জিহ্বার পেছনটা উঁচু, মুখ ভরে। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Ra is heavy with a fatha or damma, or when a ⁨ر⁩ with sukun follows a fatha/damma — back of the tongue raised, full mouth. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u04-ratafkhim1",
+     "type": "word",
+     "pos": "q",
+     "target": "رَبَّ",
+     "pron_bn": "রব্‌",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 106,
+      "a": 3,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "رَبَّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 3
+     },
+     "rule": "ra_tafkhim"
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim2",
+     "type": "word",
+     "pos": "q",
+     "target": "طَيْرًا",
+     "pron_bn": "ত্বাইরা-",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 105,
+      "a": 3,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "طَيْرًا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 3
+     },
+     "rule": "ra_tafkhim"
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim3",
+     "type": "word",
+     "pos": "q",
+     "target": "قُرَيْشٍ",
+     "pron_bn": "ক্বুরাই-শ্‌",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 106,
+      "a": 1,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "قُرَيْشٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 1
+     },
+     "rule": "ra_tafkhim"
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim4",
+     "type": "word",
+     "pos": "q",
+     "target": "لِرَبِّكَ",
+     "pron_bn": "লিরব্বিক্‌",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 108,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "لِرَبِّكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 108,
+      "a": 2
+     },
+     "rule": "ra_tafkhim"
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim5",
+     "type": "word",
+     "pos": "q",
+     "target": "وَأَرْسَلَ",
+     "pron_bn": "ওয়া’আর্‌সাল্‌",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 105,
+      "a": 3,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "وَأَرْسَلَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 3
+     },
+     "rule": "ra_tafkhim"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u04-ratafkhim-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨رَبَّ⁩",
+      "en": "Which tajweed rule is here? ⁨رَبَّ⁩"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨رَبَّ⁩: মোটা র (তাফখীম)।",
+      "en": "⁨رَبَّ⁩: Heavy ra (tafkhim)."
+     }
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨طَيْرًا⁩",
+      "en": "Which tajweed rule is here? ⁨طَيْرًا⁩"
+     },
+     "options": [
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨طَيْرًا⁩: মোটা র (তাফখীম)।",
+      "en": "⁨طَيْرًا⁩: Heavy ra (tafkhim)."
+     }
+    },
+    {
+     "id": "qur-q3-u04-ratafkhim-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨قُرَيْشٍ⁩",
+      "en": "How is it read? ⁨قُرَيْشٍ⁩"
+     },
+     "options": [
+      "ক্বুরাই-শ্‌",
+      "রব্‌",
+      "ত্বাইরা-",
+      "লিরব্বিক্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨قُرَيْشٍ⁩ = ক্বুরাই-শ্‌",
+      "en": "⁨قُرَيْشٍ⁩ = ক্বুরাই-শ্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u04-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "চিকন র",
+    "en": "Light ra"
+   },
+   "explain": {
+    "bn": "⁨ر⁩-এ যের থাকলে, বা জযমওয়ালা ⁨ر⁩-এর আগে যের থাকলে (পরে মোটা হরফ না এলে) র চিকন। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Ra is light with a kasra, or when a ⁨ر⁩ with sukun follows a kasra (and no heavy letter comes after). The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u04-ratarqiq1",
+     "type": "word",
+     "pos": "q",
+     "target": "رِحْلَةَ",
+     "pron_bn": "রিহ্‌লাহ্‌",
+     "bn": "চিকন র (তারকীক)",
+     "en": "Light ra (tarqiq)",
+     "quran": {
+      "s": 106,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "رِحْلَةَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 2
+     },
+     "rule": "ra_tarqiq"
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq2",
+     "type": "word",
+     "pos": "q",
+     "target": "شَرِّ مَا",
+     "pron_bn": "শার্‌রি মা-",
+     "bn": "চিকন র (তারকীক)",
+     "en": "Light ra (tarqiq)",
+     "quran": {
+      "s": 113,
+      "a": 2,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "شَرِّ مَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 2
+     },
+     "rule": "ra_tarqiq"
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq3",
+     "type": "word",
+     "pos": "q",
+     "target": "شَرِّ غَاسِقٍ",
+     "pron_bn": "শার্‌রি গা-সিক্ব্‌",
+     "bn": "চিকন র (তারকীক)",
+     "en": "Light ra (tarqiq)",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "شَرِّ غَاسِقٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "rule": "ra_tarqiq"
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَٱسْتَغْفِرْهُ",
+     "pron_bn": "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
+     "bn": "চিকন র (তারকীক)",
+     "en": "Light ra (tarqiq)",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "وَٱسْتَغْفِرْهُ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "rule": "ra_tarqiq"
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq5",
+     "type": "word",
+     "pos": "q",
+     "target": "قُرِئَ",
+     "pron_bn": "ক্বুরি’",
+     "bn": "চিকন র (তারকীক)",
+     "en": "Light ra (tarqiq)",
+     "quran": {
+      "s": 84,
+      "a": 21,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "قُرِئَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 84,
+      "a": 21
+     },
+     "rule": "ra_tarqiq"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u04-ratarqiq-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨رِحْلَةَ⁩",
+      "en": "Which tajweed rule is here? ⁨رِحْلَةَ⁩"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+      "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨رِحْلَةَ⁩: চিকন র (তারকীক)।",
+      "en": "⁨رِحْلَةَ⁩: Light ra (tarqiq)."
+     }
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨شَرِّ مَا⁩",
+      "en": "Which tajweed rule is here? ⁨شَرِّ مَا⁩"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨شَرِّ مَا⁩: চিকন র (তারকীক)।",
+      "en": "⁨شَرِّ مَا⁩: Light ra (tarqiq)."
+     }
+    },
+    {
+     "id": "qur-q3-u04-ratarqiq-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨شَرِّ غَاسِقٍ⁩",
+      "en": "How is it read? ⁨شَرِّ غَاسِقٍ⁩"
+     },
+     "options": [
+      "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
+      "শার্‌রি গা-সিক্ব্‌",
+      "ক্বুরি’",
+      "রব্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨شَرِّ غَاسِقٍ⁩ = শার্‌রি গা-সিক্ব্‌",
+      "en": "⁨شَرِّ غَاسِقٍ⁩ = শার্‌রি গা-সিক্ব্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u04-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "লীন",
+    "en": "Leen"
+   },
+   "explain": {
+    "bn": "যবরের পরে জযমওয়ালা ⁨و⁩ বা ⁨ي⁩ — নরম \"আও/আই\"; থামলে ২–৬ মাত্রা টানা যায়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A ⁨و⁩ or ⁨ي⁩ with sukun after a fatha — a soft aw/ay; when stopping it may be stretched 2-6 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u04-maddleen1",
+     "type": "word",
+     "pos": "q",
+     "target": "خَوْفٍۭ",
+     "pron_bn": "খাও-ফ্‌",
+     "bn": "মাদ্দে লীন — নরম আও/আই",
+     "en": "Madd leen — the soft aw/ay",
+     "quran": {
+      "s": 106,
+      "a": 4,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "خَوْفٍۭ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 4
+     },
+     "rule": "madd_leen"
+    },
+    {
+     "id": "qur-q3-u04-maddleen2",
+     "type": "word",
+     "pos": "q",
+     "target": "هَـٰذَا ٱلْبَيْتِ",
+     "pron_bn": "হা-যাল্‌ বাই-ত্‌",
+     "bn": "মাদ্দে লীন — নরম আও/আই",
+     "en": "Madd leen — the soft aw/ay",
+     "quran": {
+      "s": 106,
+      "a": 3,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "هَـٰذَا ٱلْبَيْتِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 3
+     },
+     "rule": "madd_leen"
+    },
+    {
+     "id": "qur-q3-u04-maddleen3",
+     "type": "word",
+     "pos": "q",
+     "target": "عَيْنَيْنِ",
+     "pron_bn": "‘আইনাই-ন্‌",
+     "bn": "মাদ্দে লীন — নরম আও/আই",
+     "en": "Madd leen — the soft aw/ay",
+     "quran": {
+      "s": 90,
+      "a": 8,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "عَيْنَيْنِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 90,
+      "a": 8
+     },
+     "rule": "madd_leen"
+    },
+    {
+     "id": "qur-q3-u04-maddleen4",
+     "type": "word",
+     "pos": "q",
+     "target": "وَشَفَتَيْنِ",
+     "pron_bn": "ওয়াশাফাতাই-ন্‌",
+     "bn": "মাদ্দে লীন — নরম আও/আই",
+     "en": "Madd leen — the soft aw/ay",
+     "quran": {
+      "s": 90,
+      "a": 9,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "وَشَفَتَيْنِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 90,
+      "a": 9
+     },
+     "rule": "madd_leen"
+    },
+    {
+     "id": "qur-q3-u04-maddleen5",
+     "type": "word",
+     "pos": "q",
+     "target": "لِإِيلَـٰفِ قُرَيْشٍ",
+     "pron_bn": "লি’ঈ-লা-ফি ক্বুরাই-শ্‌",
+     "bn": "মাদ্দে লীন — নরম আও/আই",
+     "en": "Madd leen — the soft aw/ay",
+     "quran": {
+      "s": 106,
+      "a": 1,
+      "w": [
+       4,
+       5
+      ]
+     },
+     "say": "لِإِيلَـٰفِ قُرَيْشٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 1
+     },
+     "rule": "madd_leen"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u04-maddleen-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨خَوْفٍۭ⁩",
+      "en": "Which tajweed rule is here? ⁨خَوْفٍۭ⁩"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨خَوْفٍۭ⁩: মাদ্দে লীন — নরম আও/আই।",
+      "en": "⁨خَوْفٍۭ⁩: Madd leen — the soft aw/ay."
+     }
+    },
+    {
+     "id": "qur-q3-u04-maddleen-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨هَـٰذَا ٱلْبَيْتِ⁩",
+      "en": "Which tajweed rule is here? ⁨هَـٰذَا ٱلْبَيْتِ⁩"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "⁨هَـٰذَا ٱلْبَيْتِ⁩: মাদ্দে লীন — নরম আও/আই।",
+      "en": "⁨هَـٰذَا ٱلْبَيْتِ⁩: Madd leen — the soft aw/ay."
+     }
+    },
+    {
+     "id": "qur-q3-u04-maddleen-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨عَيْنَيْنِ⁩",
+      "en": "How is it read? ⁨عَيْنَيْنِ⁩"
+     },
+     "options": [
+      "রব্‌",
+      "ত্বাইরা-",
+      "‘আইনাই-ন্‌",
+      "ক্বুরাই-শ্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌",
+      "en": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u04-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নিয়ম মেনে পড়া",
+    "en": "Speaking: read with the rules"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই উদাহরণগুলো নিয়ম মেনে পড়ুন।",
+    "en": "Hold the mic and read these examples applying the rules."
+   },
+   "checks": [
+    {
+     "any": [
+      "رَبَّ"
+     ],
+     "bn": "রব্‌ পড়েছেন",
+     "en": "You read ⁨رَبَّ⁩"
+    },
+    {
+     "any": [
+      "طَيْرًا"
+     ],
+     "bn": "ত্বাইরা- পড়েছেন",
+     "en": "You read ⁨طَيْرًا⁩"
+    },
+    {
+     "any": [
+      "قُرَيْشٍ"
+     ],
+     "bn": "ক্বুরাই-শ্‌ পড়েছেন",
+     "en": "You read ⁨قُرَيْشٍ⁩"
+    },
+    {
+     "any": [
+      "لِرَبِّكَ"
+     ],
+     "bn": "লিরব্বিক্‌ পড়েছেন",
+     "en": "You read ⁨لِرَبِّكَ⁩"
+    }
+   ],
+   "model": {
+    "target": "رَبَّ · طَيْرًا",
+    "bn": "রব্‌ - ত্বাইরা-",
+    "en": "Read with the tajweed rules"
+   },
+   "items": [
+    {
+     "id": "qur-q3-u04-sp1",
+     "type": "word",
+     "pos": "q",
+     "target": "رَبَّ هَـٰذَا",
+     "pron_bn": "রব্বা হা-যা-",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 106,
+      "a": 3,
+      "w": [
+       1,
+       2
+      ]
+     },
+     "say": "رَبَّ هَـٰذَا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 106,
+      "a": 3
+     },
+     "rule": "ra_tafkhim"
+    },
+    {
+     "id": "qur-q3-u04-sp2",
+     "type": "word",
+     "pos": "q",
+     "target": "وَرَأَيْتَ",
+     "pron_bn": "ওয়ারা’আই-ত্‌",
+     "bn": "মোটা র (তাফখীম)",
+     "en": "Heavy ra (tafkhim)",
+     "quran": {
+      "s": 110,
+      "a": 2,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "وَرَأَيْتَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 2
+     },
+     "rule": "ra_tafkhim"
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q3-u04-t01",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨رَبَّ⁩",
+     "en": "Which tajweed rule is here? ⁨رَبَّ⁩"
+    },
+    "options": [
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+     "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨رَبَّ⁩: মোটা র (তাফখীম)।",
+     "en": "⁨رَبَّ⁩: Heavy ra (tafkhim)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t02",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨رِحْلَةَ⁩",
+     "en": "Which tajweed rule is here? ⁨رِحْلَةَ⁩"
+    },
+    "options": [
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
+     "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨رِحْلَةَ⁩: চিকন র (তারকীক)।",
+     "en": "⁨رِحْلَةَ⁩: Light ra (tarqiq)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t03",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨خَوْفٍۭ⁩",
+     "en": "Which tajweed rule is here? ⁨خَوْفٍۭ⁩"
+    },
+    "options": [
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨خَوْفٍۭ⁩: মাদ্দে লীন — নরম আও/আই।",
+     "en": "⁨خَوْفٍۭ⁩: Madd leen — the soft aw/ay."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨طَيْرًا⁩",
+     "en": "Which tajweed rule is here? ⁨طَيْرًا⁩"
+    },
+    "options": [
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨طَيْرًا⁩: মোটা র (তাফখীম)।",
+     "en": "⁨طَيْرًا⁩: Heavy ra (tafkhim)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨شَرِّ مَا⁩",
+     "en": "Which tajweed rule is here? ⁨شَرِّ مَا⁩"
+    },
+    "options": [
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨شَرِّ مَا⁩: চিকন র (তারকীক)।",
+     "en": "⁨شَرِّ مَا⁩: Light ra (tarqiq)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨هَـٰذَا ٱلْبَيْتِ⁩",
+     "en": "Which tajweed rule is here? ⁨هَـٰذَا ٱلْبَيْتِ⁩"
+    },
+    "options": [
+     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay",
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨هَـٰذَا ٱلْبَيْتِ⁩: মাদ্দে লীন — নরম আও/আই।",
+     "en": "⁨هَـٰذَا ٱلْبَيْتِ⁩: Madd leen — the soft aw/ay."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨قُرَيْشٍ⁩",
+     "en": "Which tajweed rule is here? ⁨قُرَيْشٍ⁩"
+    },
+    "options": [
+     "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨قُرَيْشٍ⁩: মোটা র (তাফখীম)।",
+     "en": "⁨قُرَيْشٍ⁩: Heavy ra (tafkhim)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨شَرِّ غَاسِقٍ⁩",
+     "en": "Which tajweed rule is here? ⁨شَرِّ غَاسِقٍ⁩"
+    },
+    "options": [
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+     "চিকন র (তারকীক) / Light ra (tarqiq)"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨شَرِّ غَاسِقٍ⁩: চিকন র (তারকীক)।",
+     "en": "⁨شَرِّ غَاسِقٍ⁩: Light ra (tarqiq)."
+    }
+   },
+   {
+    "id": "qur-q3-u04-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨عَيْنَيْنِ⁩",
+     "en": "How is it read? ⁨عَيْنَيْنِ⁩"
+    },
+    "options": [
+     "‘আইনাই-ন্‌",
+     "রব্‌",
+     "ত্বাইরা-",
+     "ক্বুরাই-শ্‌"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌",
+     "en": "⁨عَيْنَيْنِ⁩ = ‘আইনাই-ন্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u04-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨لِرَبِّكَ⁩",
+     "en": "How is it read? ⁨لِرَبِّكَ⁩"
+    },
+    "options": [
+     "ওয়াস্‌তাগ্‌ফির্‌হ্‌",
+     "লিরব্বিক্‌",
+     "ক্বুরি’",
+     "খাও-ফ্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨لِرَبِّكَ⁩ = লিরব্বিক্‌",
+     "en": "⁨لِرَبِّكَ⁩ = লিরব্বিক্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u04-t11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "\"মোটা র\" নিয়মটি এই ইউনিটে শেখা হয়েছে।",
+     "en": "\"Heavy ra\" was taught in this unit."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "মোটা র: ⁨ر⁩-এ যবর বা পেশ থাকলে, বা জযমওয়ালা ⁨ر⁩-এর আগে যবর/পেশ থাকলে র …",
+     "en": "Heavy ra: Ra is heavy with a fatha or damma, or when a ⁨ر⁩ with sukun fo…"
+    }
+   },
+   {
+    "id": "qur-q3-u04-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "আয়াতের শব্দগুলো ক্রমে সাজান",
+     "en": "Put the ayah's words in order"
+    },
+    "answer": [
+     "فَلْيَعْبُدُوا۟",
+     "رَبَّ",
+     "هَـٰذَا",
+     "ٱلْبَيْتِ"
+    ],
+    "explain": {
+     "bn": "ঠিক ক্রম: ⁨فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ⁩",
+     "en": "Right order: ⁨فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ⁩"
+    }
+   }
+  ]
+ }
+}

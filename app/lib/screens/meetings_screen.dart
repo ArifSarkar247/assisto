@@ -12,6 +12,8 @@ import '../widgets/meet_model.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../ds/ds.dart';
 import '../widgets/skeleton.dart' show SkeletonList;
+import '../feature_flags.dart' show FeatureFlags; // meet05
+import '../team_meetings/team_meetings_screen.dart'; // meet05
 
 /// Meetings / appointments (module-5 "Life") — ADVANCED (SPEC v2.1 §21).
 ///
@@ -244,6 +246,16 @@ class _MeetingsScreenState extends State<MeetingsScreen> {
       appBar: AppBar(
         title: Text(t.meetingsTitle),
         actions: [
+          // meet05 (mockup 05): office / team video meetings live next to
+          // the calendar meetings (one job = one place; no extra tile)
+          if (FeatureFlags.instance.isOn('corporate_meetings'))
+            IconButton(
+              key: const Key('tmeet-entry'),
+              tooltip: t.tmeetEntry,
+              icon: const Icon(Icons.video_call_rounded),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const TeamMeetingsScreen())),
+            ),
           IconButton(
             tooltip: mStr(context, _showPast ? 'mUpcoming' : 'mPast'),
             icon: Icon(_showPast ? Icons.upcoming_rounded : Icons.history_rounded),

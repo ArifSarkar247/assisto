@@ -1,0 +1,1715 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 2,
+ "id": "de-a1-u02",
+ "version": 1,
+ "title": {
+  "bn": "সংখ্যা, বয়স, ফোন নম্বর ও ঠিকানা",
+  "en": "Numbers, age, phone number and address"
+ },
+ "can_do": {
+  "bn": "০ থেকে ১০০ পর্যন্ত গুনতে পারবেন; বয়স, ফোন নম্বর, ঠিকানা ও ই-মেইল বলতে ও জিজ্ঞেস করতে পারবেন; নিজের নাম বানান করতে পারবেন; নিয়মিত ক্রিয়া আর haben ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Count from 0 to 100; say and ask for age, phone number, address and e-mail; spell your name; use regular verbs and haben correctly."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u02-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সংখ্যা ০ থেকে ১০০",
+    "en": "Words: numbers 0 to 100"
+   },
+   "intro": {
+    "bn": "ফোন নম্বর, বয়স, দাম, ঠিকানা — সব জায়গায় সংখ্যা লাগে। ২১ থেকে বড় সংখ্যায় জার্মানে আগে একক, পরে দশক বলে: einundzwanzig = এক-আর-বিশ।",
+    "en": "Numbers are everywhere: phone numbers, age, prices, addresses. From 21 on, German says the unit first, then the ten: einundzwanzig = one-and-twenty."
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-v01",
+     "type": "word",
+     "pos": "num",
+     "target": "null",
+     "pron_bn": "নুল",
+     "bn": "শূন্য (০)",
+     "en": "zero (0)",
+     "example": {
+      "target": "Meine Nummer ist null eins sieben null.",
+      "bn": "আমার নম্বর ০১৭০।",
+      "en": "My number is 0170."
+     }
+    },
+    {
+     "id": "de-a1-u02-v02",
+     "type": "phrase",
+     "pos": "num",
+     "target": "eins · zwei · drei",
+     "pron_bn": "আইন্স · ৎসভাই · ড্রাই",
+     "bn": "এক · দুই · তিন (১, ২, ৩)",
+     "en": "one · two · three (1, 2, 3)",
+     "example": {
+      "target": "Eins, zwei, drei — wir lernen zusammen!",
+      "bn": "এক, দুই, তিন — আমরা একসাথে শিখি!",
+      "en": "One, two, three — we learn together!"
+     }
+    },
+    {
+     "id": "de-a1-u02-v03",
+     "type": "phrase",
+     "pos": "num",
+     "target": "vier · fünf · sechs",
+     "pron_bn": "ফীয়ার · ফুনফ · জেক্স",
+     "bn": "চার · পাঁচ · ছয় (৪, ৫, ৬)",
+     "en": "four · five · six (4, 5, 6)",
+     "example": {
+      "target": "Meine Hausnummer ist sechs.",
+      "bn": "আমার বাড়ির নম্বর ৬।",
+      "en": "My house number is 6."
+     }
+    },
+    {
+     "id": "de-a1-u02-v04",
+     "type": "phrase",
+     "pos": "num",
+     "target": "sieben · acht · neun",
+     "pron_bn": "জীবেন · আখট · নয়ন",
+     "bn": "সাত · আট · নয় (৭, ৮, ৯)",
+     "en": "seven · eight · nine (7, 8, 9)",
+     "example": {
+      "target": "Wir sind acht im Sprachkurs.",
+      "bn": "ভাষা কোর্সে আমরা ৮ জন।",
+      "en": "There are 8 of us in the language course."
+     }
+    },
+    {
+     "id": "de-a1-u02-v05",
+     "type": "phrase",
+     "pos": "num",
+     "target": "zehn · elf · zwölf",
+     "pron_bn": "ৎসেন · এলফ · ৎসভোলফ",
+     "bn": "দশ · এগারো · বারো (১০, ১১, ১২)",
+     "en": "ten · eleven · twelve (10, 11, 12)",
+     "example": {
+      "target": "Ich habe zwölf Euro.",
+      "bn": "আমার কাছে ১২ ইউরো আছে।",
+      "en": "I have 12 euros."
+     }
+    },
+    {
+     "id": "de-a1-u02-v06",
+     "type": "phrase",
+     "pos": "num",
+     "target": "dreizehn · vierzehn · fünfzehn",
+     "pron_bn": "ড্রাইৎসেন · ফীয়ারৎসেন · ফুনফৎসেন",
+     "bn": "তেরো · চোদ্দ · পনেরো (১৩, ১৪, ১৫) — সংখ্যা + zehn",
+     "en": "thirteen · fourteen · fifteen (13, 14, 15) — number + zehn",
+     "example": {
+      "target": "Der Sprachkurs hat fünfzehn Teilnehmer.",
+      "bn": "ভাষা কোর্সে ১৫ জন অংশগ্রহণকারী।",
+      "en": "The language course has 15 participants."
+     }
+    },
+    {
+     "id": "de-a1-u02-v07",
+     "type": "phrase",
+     "pos": "num",
+     "target": "sechzehn · siebzehn",
+     "pron_bn": "জেশৎসেন · জীপৎসেন",
+     "bn": "ষোলো · সতেরো (১৬, ১৭) — sechs থেকে s, sieben থেকে en বাদ",
+     "en": "sixteen · seventeen (16, 17) — sechs loses s, sieben loses en",
+     "example": {
+      "target": "Lena ist siebzehn Jahre alt.",
+      "bn": "লেনার বয়স ১৭ বছর।",
+      "en": "Lena is 17 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-v08",
+     "type": "phrase",
+     "pos": "num",
+     "target": "achtzehn · neunzehn",
+     "pron_bn": "আখটৎসেন · নয়নৎসেন",
+     "bn": "আঠারো · উনিশ (১৮, ১৯)",
+     "en": "eighteen · nineteen (18, 19)",
+     "example": {
+      "target": "Ich bin neunzehn Jahre alt.",
+      "bn": "আমার বয়স ১৯ বছর।",
+      "en": "I am 19 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-v09",
+     "type": "phrase",
+     "pos": "num",
+     "target": "zwanzig · einundzwanzig · zweiundzwanzig",
+     "pron_bn": "ৎসভানৎসিশ · আইনউন্টৎসভানৎসিশ · ৎসভাইউন্টৎসভানৎসিশ",
+     "bn": "বিশ · একুশ · বাইশ (২০, ২১, ২২) — আগে একক, তারপর und, তারপর দশক",
+     "en": "twenty · twenty-one · twenty-two (20, 21, 22) — first the unit, then und, then the ten",
+     "example": {
+      "target": "Ich bin einundzwanzig Jahre alt.",
+      "bn": "আমার বয়স ২১ বছর।",
+      "en": "I am 21 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-v10",
+     "type": "phrase",
+     "pos": "num",
+     "target": "dreißig · vierzig · fünfzig",
+     "pron_bn": "ড্রাইসিশ · ফীয়ারৎসিশ · ফুনফৎসিশ",
+     "bn": "ত্রিশ · চল্লিশ · পঞ্চাশ (৩০, ৪০, ৫০) — dreißig লেখা হয় ß দিয়ে",
+     "en": "thirty · forty · fifty (30, 40, 50) — dreißig is written with ß",
+     "example": {
+      "target": "Frau Weber ist vierzig Jahre alt.",
+      "bn": "মিসেস ভেবারের বয়স ৪০ বছর।",
+      "en": "Ms Weber is 40 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-v11",
+     "type": "phrase",
+     "pos": "num",
+     "target": "sechzig · siebzig · achtzig · neunzig",
+     "pron_bn": "জেশৎসিশ · জীপৎসিশ · আখটৎসিশ · নয়নৎসিশ",
+     "bn": "ষাট · সত্তর · আশি · নব্বই (৬০, ৭০, ৮০, ৯০)",
+     "en": "sixty · seventy · eighty · ninety (60, 70, 80, 90)",
+     "example": {
+      "target": "Herr Müller ist achtzig Jahre alt.",
+      "bn": "জনাব মুলারের বয়স ৮০ বছর।",
+      "en": "Mr Müller is 80 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-v12",
+     "type": "word",
+     "pos": "num",
+     "target": "hundert",
+     "pron_bn": "হুন্ডার্ট",
+     "bn": "একশো (১০০)",
+     "en": "a hundred (100)",
+     "example": {
+      "target": "Das Handy kostet hundert Euro.",
+      "bn": "মোবাইলটার দাম ১০০ ইউরো।",
+      "en": "The mobile phone costs 100 euros."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বয়স, ফোন, ঠিকানা ও নতুন ক্রিয়া",
+    "en": "Words: age, phone, address and new verbs"
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zahl",
+     "pron_bn": "ডি ৎসাল",
+     "bn": "সংখ্যা",
+     "en": "number",
+     "gender": "f",
+     "plural": "die Zahlen",
+     "example": {
+      "target": "Wir lernen die Zahlen von null bis hundert.",
+      "bn": "আমরা ০ থেকে ১০০ পর্যন্ত সংখ্যা শিখছি।",
+      "en": "We are learning the numbers from 0 to 100."
+     }
+    },
+    {
+     "id": "de-a1-u02-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Alter",
+     "pron_bn": "দাস আল্টার",
+     "bn": "বয়স",
+     "en": "age",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Bitte schreiben Sie hier Ihr Alter.",
+      "bn": "দয়া করে এখানে আপনার বয়স লিখুন।",
+      "en": "Please write your age here."
+     }
+    },
+    {
+     "id": "de-a1-u02-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Jahr",
+     "pron_bn": "দাস ইয়ার",
+     "bn": "বছর",
+     "en": "year",
+     "gender": "n",
+     "plural": "die Jahre",
+     "example": {
+      "target": "Ich bin dreißig Jahre alt.",
+      "bn": "আমার বয়স ৩০ বছর।",
+      "en": "I am 30 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "alt",
+     "pron_bn": "আল্ট",
+     "bn": "বয়স্ক, পুরনো (বয়স বলতে ব্যবহার হয়)",
+     "en": "old",
+     "example": {
+      "target": "Wie alt ist Herr Weber?",
+      "bn": "জনাব ভেবারের বয়স কত?",
+      "en": "How old is Mr Weber?"
+     }
+    },
+    {
+     "id": "de-a1-u02-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Telefonnummer",
+     "pron_bn": "ডি টেলেফোননুমার",
+     "bn": "ফোন নম্বর",
+     "en": "phone number",
+     "gender": "f",
+     "plural": "die Telefonnummern",
+     "example": {
+      "target": "Meine Telefonnummer ist 030 4455 6677.",
+      "bn": "আমার ফোন নম্বর 030 4455 6677।",
+      "en": "My phone number is 030 4455 6677."
+     }
+    },
+    {
+     "id": "de-a1-u02-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Handy",
+     "pron_bn": "দাস হেন্ডি",
+     "bn": "মোবাইল ফোন",
+     "en": "mobile phone",
+     "gender": "n",
+     "plural": "die Handys",
+     "example": {
+      "target": "Haben Sie ein Handy?",
+      "bn": "আপনার কি মোবাইল ফোন আছে?",
+      "en": "Do you have a mobile phone?"
+     }
+    },
+    {
+     "id": "de-a1-u02-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Adresse",
+     "pron_bn": "ডি আড্রেসে",
+     "bn": "ঠিকানা",
+     "en": "address",
+     "gender": "f",
+     "plural": "die Adressen",
+     "example": {
+      "target": "Meine Adresse ist Hauptstraße 5 in Bonn.",
+      "bn": "আমার ঠিকানা হাউপ্টস্ট্রাসে 5, বন।",
+      "en": "My address is Hauptstraße 5 in Bonn."
+     }
+    },
+    {
+     "id": "de-a1-u02-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Straße",
+     "pron_bn": "ডি শট্রাসে",
+     "bn": "রাস্তা",
+     "en": "street",
+     "gender": "f",
+     "plural": "die Straßen",
+     "example": {
+      "target": "In welcher Straße wohnen Sie?",
+      "bn": "আপনি কোন রাস্তায় থাকেন?",
+      "en": "Which street do you live on?"
+     }
+    },
+    {
+     "id": "de-a1-u02-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hausnummer",
+     "pron_bn": "ডি হাউসনুমার",
+     "bn": "বাড়ির নম্বর",
+     "en": "house number",
+     "gender": "f",
+     "plural": "die Hausnummern",
+     "example": {
+      "target": "Die Hausnummer ist zwölf.",
+      "bn": "বাড়ির নম্বর ১২।",
+      "en": "The house number is 12."
+     }
+    },
+    {
+     "id": "de-a1-u02-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Postleitzahl",
+     "pron_bn": "ডি পস্টলাইটৎসাল",
+     "bn": "পোস্ট কোড",
+     "en": "postcode",
+     "gender": "f",
+     "plural": "die Postleitzahlen",
+     "example": {
+      "target": "Die Postleitzahl von Bonn ist 53111.",
+      "bn": "বনের পোস্ট কোড 53111।",
+      "en": "The postcode of Bonn is 53111."
+     }
+    },
+    {
+     "id": "de-a1-u02-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die E-Mail-Adresse",
+     "pron_bn": "ডি ঈমেইল-আড্রেসে",
+     "bn": "ই-মেইল ঠিকানা",
+     "en": "e-mail address",
+     "gender": "f",
+     "plural": "die E-Mail-Adressen",
+     "example": {
+      "target": "Bitte schreiben Sie Ihre E-Mail-Adresse.",
+      "bn": "দয়া করে আপনার ই-মেইল ঠিকানা লিখুন।",
+      "en": "Please write your e-mail address."
+     }
+    },
+    {
+     "id": "de-a1-u02-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Buchstabe",
+     "pron_bn": "ডের বুখশটাবে",
+     "bn": "অক্ষর (বর্ণমালার)",
+     "en": "letter (of the alphabet)",
+     "gender": "m",
+     "plural": "die Buchstaben",
+     "example": {
+      "target": "Mein Name hat vier Buchstaben: M, I, N, A.",
+      "bn": "আমার নামে ৪টি অক্ষর: M, I, N, A।",
+      "en": "My name has 4 letters: M, I, N, A."
+     }
+    },
+    {
+     "id": "de-a1-u02-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "haben",
+     "pron_bn": "হাবেন",
+     "bn": "থাকা (আমার … আছে)",
+     "en": "to have",
+     "conj": {
+      "ich": "habe",
+      "du": "hast",
+      "er": "hat",
+      "wir": "haben",
+      "ihr": "habt",
+      "sie_pl": "haben"
+     },
+     "example": {
+      "target": "Ich habe ein Handy und eine E-Mail-Adresse.",
+      "bn": "আমার একটা মোবাইল আর একটা ই-মেইল ঠিকানা আছে।",
+      "en": "I have a mobile phone and an e-mail address."
+     }
+    },
+    {
+     "id": "de-a1-u02-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "schreiben",
+     "pron_bn": "শ্রাইবেন",
+     "bn": "লেখা",
+     "en": "to write",
+     "conj": {
+      "ich": "schreibe",
+      "du": "schreibst",
+      "er": "schreibt",
+      "wir": "schreiben",
+      "ihr": "schreibt",
+      "sie_pl": "schreiben"
+     },
+     "example": {
+      "target": "Ich schreibe meine Adresse.",
+      "bn": "আমি আমার ঠিকানা লিখি।",
+      "en": "I write my address."
+     }
+    },
+    {
+     "id": "de-a1-u02-vb03",
+     "type": "word",
+     "pos": "verb",
+     "target": "buchstabieren",
+     "pron_bn": "বুখশটাবীরেন",
+     "bn": "বানান করা",
+     "en": "to spell",
+     "conj": {
+      "ich": "buchstabiere",
+      "du": "buchstabierst",
+      "er": "buchstabiert",
+      "wir": "buchstabieren",
+      "ihr": "buchstabiert",
+      "sie_pl": "buchstabieren"
+     },
+     "example": {
+      "target": "Ich buchstabiere: R, A, F, I.",
+      "bn": "আমি বানান করছি: R, A, F, I।",
+      "en": "I am spelling it: R, A, F, I."
+     }
+    },
+    {
+     "id": "de-a1-u02-vb04",
+     "type": "word",
+     "pos": "verb",
+     "target": "arbeiten",
+     "pron_bn": "আরবাইটেন",
+     "bn": "কাজ করা",
+     "en": "to work",
+     "conj": {
+      "ich": "arbeite",
+      "du": "arbeitest",
+      "er": "arbeitet",
+      "wir": "arbeiten",
+      "ihr": "arbeitet",
+      "sie_pl": "arbeiten"
+     },
+     "example": {
+      "target": "Mina arbeitet in Hamburg.",
+      "bn": "মিনা হামবুর্গে কাজ করে।",
+      "en": "Mina works in Hamburg."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: বয়স, নম্বর, বানান",
+    "en": "Useful phrases: age, numbers, spelling"
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie alt bist du?",
+     "pron_bn": "ভি আল্ট বিস্ট ডু",
+     "bn": "তোমার বয়স কত?",
+     "en": "How old are you? (informal)",
+     "example": {
+      "target": "Hallo Rafi, wie alt bist du?",
+      "bn": "হ্যালো রাফি, তোমার বয়স কত?",
+      "en": "Hi Rafi, how old are you?"
+     }
+    },
+    {
+     "id": "de-a1-u02-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie alt sind Sie?",
+     "pron_bn": "ভি আল্ট জিন্ট জি",
+     "bn": "আপনার বয়স কত?",
+     "en": "How old are you? (polite)",
+     "example": {
+      "target": "Frau Akter, wie alt sind Sie?",
+      "bn": "মিসেস আক্তার, আপনার বয়স কত?",
+      "en": "Ms Akter, how old are you?"
+     }
+    },
+    {
+     "id": "de-a1-u02-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin … Jahre alt.",
+     "pron_bn": "ইশ বিন … ইয়ারে আল্ট",
+     "bn": "আমার বয়স … বছর।",
+     "en": "I am … years old.",
+     "example": {
+      "target": "Ich bin achtzehn Jahre alt.",
+      "bn": "আমার বয়স ১৮ বছর।",
+      "en": "I am 18 years old."
+     }
+    },
+    {
+     "id": "de-a1-u02-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie ist Ihre Telefonnummer?",
+     "pron_bn": "ভি ইস্ট ঈরে টেলেফোননুমার",
+     "bn": "আপনার ফোন নম্বর কত?",
+     "en": "What is your phone number?",
+     "example": {
+      "target": "Entschuldigung, wie ist Ihre Telefonnummer?",
+      "bn": "মাফ করবেন, আপনার ফোন নম্বর কত?",
+      "en": "Excuse me, what is your phone number?"
+     }
+    },
+    {
+     "id": "de-a1-u02-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Meine Nummer ist …",
+     "pron_bn": "মাইনে নুমার ইস্ট …",
+     "bn": "আমার নম্বর …",
+     "en": "My number is …",
+     "example": {
+      "target": "Meine Nummer ist 0176 2290 4513.",
+      "bn": "আমার নম্বর 0176 2290 4513।",
+      "en": "My number is 0176 2290 4513."
+     }
+    },
+    {
+     "id": "de-a1-u02-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie ist Ihre Adresse?",
+     "pron_bn": "ভি ইস্ট ঈরে আড্রেসে",
+     "bn": "আপনার ঠিকানা কী?",
+     "en": "What is your address?",
+     "example": {
+      "target": "Herr Ahmed, wie ist Ihre Adresse?",
+      "bn": "জনাব আহমেদ, আপনার ঠিকানা কী?",
+      "en": "Mr Ahmed, what is your address?"
+     }
+    },
+    {
+     "id": "de-a1-u02-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie schreibt man das?",
+     "pron_bn": "ভি শ্রাইবট মান ডাস",
+     "bn": "এটা কীভাবে লেখে? (বানান কী?)",
+     "en": "How do you spell that?",
+     "example": {
+      "target": "Hossain? Wie schreibt man das?",
+      "bn": "হোসেন? এটা কীভাবে লেখে?",
+      "en": "Hossain? How do you spell that?"
+     }
+    },
+    {
+     "id": "de-a1-u02-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Buchstabieren Sie bitte!",
+     "pron_bn": "বুখশটাবীরেন জি বিটে",
+     "bn": "দয়া করে বানান করুন!",
+     "en": "Please spell it!",
+     "example": {
+      "target": "Ihr Familienname? Buchstabieren Sie bitte!",
+      "bn": "আপনার পদবি? দয়া করে বানান করুন!",
+      "en": "Your surname? Please spell it!"
+     }
+    },
+    {
+     "id": "de-a1-u02-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Etwas langsamer, bitte.",
+     "pron_bn": "এটভাস লাংজামার বিটে",
+     "bn": "আরেকটু ধীরে বলুন, দয়া করে।",
+     "en": "A bit slower, please.",
+     "example": {
+      "target": "Die Nummer? Etwas langsamer, bitte.",
+      "bn": "নম্বরটা? আরেকটু ধীরে বলুন, দয়া করে।",
+      "en": "The number? A bit slower, please."
+     }
+    },
+    {
+     "id": "de-a1-u02-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie eine E-Mail-Adresse?",
+     "pron_bn": "হাবেন জি আইনে ঈমেইল-আড্রেসে",
+     "bn": "আপনার কি ই-মেইল ঠিকানা আছে?",
+     "en": "Do you have an e-mail address?",
+     "example": {
+      "target": "Haben Sie eine E-Mail-Adresse, Frau Islam?",
+      "bn": "মিসেস ইসলাম, আপনার কি ই-মেইল ঠিকানা আছে?",
+      "en": "Do you have an e-mail address, Ms Islam?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: নিজের তথ্য দেওয়া",
+    "en": "Full sentences: giving your details"
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nusrat ist einundzwanzig Jahre alt.",
+     "pron_bn": "নুসরাত ইস্ট আইনউন্টৎসভানৎসিশ ইয়ারে আল্ট",
+     "bn": "নুসরাতের বয়স ২১ বছর।",
+     "en": "Nusrat is 21 years old.",
+     "example": {
+      "target": "Nusrat ist einundzwanzig Jahre alt und wohnt in Bonn.",
+      "bn": "নুসরাতের বয়স ২১ বছর, সে বনে থাকে।",
+      "en": "Nusrat is 21 years old and lives in Bonn."
+     }
+    },
+    {
+     "id": "de-a1-u02-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Telefonnummer beginnt mit null eins sieben sechs.",
+     "pron_bn": "মাইনে টেলেফোননুমার বেগিন্ট মিট নুল আইন্স জীবেন জেক্স",
+     "bn": "আমার ফোন নম্বর ০১৭৬ দিয়ে শুরু।",
+     "en": "My phone number starts with 0176.",
+     "example": {
+      "target": "Meine Nummer beginnt mit null eins fünf sieben.",
+      "bn": "আমার নম্বর ০১৫৭ দিয়ে শুরু।",
+      "en": "My number starts with 0157."
+     }
+    },
+    {
+     "id": "de-a1-u02-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wohne in der Hauptstraße, Nummer zwölf.",
+     "pron_bn": "ইশ ভোনে ইন ডের হাউপটশট্রাসে নুমার ৎসভোলফ",
+     "bn": "আমি হাউপ্টস্ট্রাসেতে থাকি, ১২ নম্বর।",
+     "en": "I live on Hauptstraße, number 12.",
+     "example": {
+      "target": "Ich wohne in der Hauptstraße, Nummer zwölf, in Köln.",
+      "bn": "আমি কোলনে হাউপ্টস্ট্রাসেতে থাকি, ১২ নম্বর।",
+      "en": "I live on Hauptstraße, number 12, in Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u02-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie ist die Postleitzahl von Köln?",
+     "pron_bn": "ভি ইস্ট ডি পস্টলাইটৎসাল ফন কোলন",
+     "bn": "কোলনের পোস্ট কোড কত?",
+     "en": "What is the postcode of Cologne?",
+     "example": {
+      "target": "Entschuldigung, wie ist die Postleitzahl von Köln?",
+      "bn": "মাফ করবেন, কোলনের পোস্ট কোড কত?",
+      "en": "Excuse me, what is the postcode of Cologne?"
+     }
+    },
+    {
+     "id": "de-a1-u02-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe keine E-Mail-Adresse.",
+     "pron_bn": "ইশ হাবে কাইনে ঈমেইল-আড্রেসে",
+     "bn": "আমার কোনো ই-মেইল ঠিকানা নেই।",
+     "en": "I don't have an e-mail address.",
+     "example": {
+      "target": "Ich habe keine E-Mail-Adresse, aber ein Handy.",
+      "bn": "আমার ই-মেইল ঠিকানা নেই, কিন্তু মোবাইল আছে।",
+      "en": "I don't have an e-mail address, but I have a mobile."
+     }
+    },
+    {
+     "id": "de-a1-u02-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Arbeitest du in Berlin?",
+     "pron_bn": "আরবাইটেস্ট ডু ইন বেরলিন",
+     "bn": "তুমি কি বার্লিনে কাজ করো?",
+     "en": "Do you work in Berlin?",
+     "example": {
+      "target": "Arbeitest du in Berlin oder in Hamburg?",
+      "bn": "তুমি কি বার্লিনে কাজ করো, না হামবুর্গে?",
+      "en": "Do you work in Berlin or in Hamburg?"
+     }
+    },
+    {
+     "id": "de-a1-u02-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir haben einen Sprachkurs um neun.",
+     "pron_bn": "ভীয়ার হাবেন আইনেন শপ্রাখকুর্স উম নয়ন",
+     "bn": "আমাদের ৯টায় একটা ভাষা কোর্স আছে।",
+     "en": "We have a language course at 9.",
+     "example": {
+      "target": "Heute haben wir einen Sprachkurs um neun.",
+      "bn": "আজ ৯টায় আমাদের একটা ভাষা কোর্স আছে।",
+      "en": "Today we have a language course at 9."
+     }
+    },
+    {
+     "id": "de-a1-u02-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Können Sie Ihren Namen buchstabieren?",
+     "pron_bn": "কোনেন জি ঈরেন নামেন বুখশটাবীরেন",
+     "bn": "আপনি কি আপনার নাম বানান করতে পারবেন?",
+     "en": "Can you spell your name?",
+     "example": {
+      "target": "Entschuldigung, können Sie Ihren Namen buchstabieren?",
+      "bn": "মাফ করবেন, আপনি কি আপনার নাম বানান করতে পারবেন?",
+      "en": "Excuse me, can you spell your name?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: নিয়মিত ক্রিয়া ও haben",
+    "en": "Grammar: regular verbs and haben"
+   },
+   "explain": {
+    "bn": "১) নিয়মিত ক্রিয়া: মূল রূপ (wohnen) থেকে -en বাদ দিলে মূল অংশ wohn- থাকে। তারপর কর্তা অনুযায়ী শেষ যোগ হয়: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en। যেমন: ich wohne, du wohnst, er wohnt।\n২) মূল অংশ t বা d দিয়ে শেষ হলে (arbeit-) du, er আর ihr-এ মাঝখানে একটা e বসে, উচ্চারণ সহজ করতে: du arbeitest, er arbeitet, ihr arbeitet।\n৩) haben (থাকা) অনিয়মিত — মুখস্থ করুন: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben। du আর er-এ b পড়ে যায়।\n৪) বাংলায় 'আমার একটা ফোন আছে' — জার্মানে বলে 'Ich habe ein Handy' (আমি একটা ফোন রাখি)। কিন্তু বয়স বলতে haben নয়, sein: Ich bin 20 Jahre alt। 'Ich habe 20 Jahre' ভুল।\n৫) সাধারণ বাক্যে ক্রিয়া সবসময় দ্বিতীয় জায়গায়: Ich arbeite heute. / Heute arbeite ich. হ্যাঁ/না প্রশ্নে ক্রিয়া প্রথমে: Hast du ein Handy?",
+    "en": "1) Regular verbs: take -en off the infinitive (wohnen) to get the stem wohn-. Then add the ending for the subject: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Example: ich wohne, du wohnst, er wohnt.\n2) If the stem ends in t or d (arbeit-), du, er and ihr add an extra e to make it easy to say: du arbeitest, er arbeitet, ihr arbeitet.\n3) haben (to have) is irregular — learn it: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben. du and er drop the b.\n4) Bangla says 'amar ekta phone ache'; German says 'Ich habe ein Handy' (I have a phone). For age use sein, not haben: Ich bin 20 Jahre alt. 'Ich habe 20 Jahre' is wrong.\n5) In a statement the verb is always in second place: Ich arbeite heute. / Heute arbeite ich. In a yes/no question the verb comes first: Hast du ein Handy?"
+   },
+   "table": [
+    [
+     "",
+     "wohnen",
+     "arbeiten",
+     "haben"
+    ],
+    [
+     "ich",
+     "wohne",
+     "arbeite",
+     "habe"
+    ],
+    [
+     "du",
+     "wohnst",
+     "arbeitest",
+     "hast"
+    ],
+    [
+     "er / sie / es",
+     "wohnt",
+     "arbeitet",
+     "hat"
+    ],
+    [
+     "wir",
+     "wohnen",
+     "arbeiten",
+     "haben"
+    ],
+    [
+     "ihr",
+     "wohnt",
+     "arbeitet",
+     "habt"
+    ],
+    [
+     "sie / Sie",
+     "wohnen",
+     "arbeiten",
+     "haben"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u02-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich wohne · du wohnst · er wohnt",
+     "pron_bn": "ইশ ভোনে · ডু ভোনস্ট · এয়ার ভোনট",
+     "bn": "নিয়মিত ক্রিয়া, একবচন: -e, -st, -t",
+     "en": "regular verb, singular: -e, -st, -t",
+     "example": {
+      "target": "Ich wohne in Bonn, du wohnst in Köln.",
+      "bn": "আমি বনে থাকি, তুমি কোলনে থাকো।",
+      "en": "I live in Bonn, you live in Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u02-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir wohnen · ihr wohnt · sie wohnen",
+     "pron_bn": "ভীয়ার ভোনেন · ঈয়ার ভোনট · জি ভোনেন",
+     "bn": "নিয়মিত ক্রিয়া, বহুবচন: -en, -t, -en",
+     "en": "regular verb, plural: -en, -t, -en",
+     "example": {
+      "target": "Wir wohnen in Leipzig. Wo wohnt ihr?",
+      "bn": "আমরা লাইপজিগে থাকি। তোমরা কোথায় থাকো?",
+      "en": "We live in Leipzig. Where do you (all) live?"
+     }
+    },
+    {
+     "id": "de-a1-u02-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "du arbeitest · er arbeitet",
+     "pron_bn": "ডু আরবাইটেস্ট · এয়ার আরবাইটেট",
+     "bn": "মূল অংশ t/d-এ শেষ হলে মাঝে একটা e: -est, -et",
+     "en": "stem ending in t/d adds an e: -est, -et",
+     "example": {
+      "target": "Du arbeitest in Hamburg, und Mina arbeitet in Bremen.",
+      "bn": "তুমি হামবুর্গে কাজ করো, আর মিনা ব্রেমেনে কাজ করে।",
+      "en": "You work in Hamburg, and Mina works in Bremen."
+     }
+    },
+    {
+     "id": "de-a1-u02-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich habe · du hast · er hat",
+     "pron_bn": "ইশ হাবে · ডু হাস্ট · এয়ার হাট",
+     "bn": "haben, একবচন (অনিয়মিত: du hast, er hat)",
+     "en": "haben, singular (irregular: du hast, er hat)",
+     "example": {
+      "target": "Ich habe ein Handy. Hast du auch ein Handy?",
+      "bn": "আমার একটা মোবাইল আছে। তোমারও কি মোবাইল আছে?",
+      "en": "I have a mobile phone. Do you have one too?"
+     }
+    },
+    {
+     "id": "de-a1-u02-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir haben · ihr habt · sie haben",
+     "pron_bn": "ভীয়ার হাবেন · ঈয়ার হাপট · জি হাবেন",
+     "bn": "haben, বহুবচন ও ভদ্র Sie",
+     "en": "haben, plural and polite Sie",
+     "example": {
+      "target": "Habt ihr eine E-Mail-Adresse?",
+      "bn": "তোমাদের কি ই-মেইল ঠিকানা আছে?",
+      "en": "Do you (all) have an e-mail address?"
+     }
+    },
+    {
+     "id": "de-a1-u02-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Heute arbeite ich.",
+     "pron_bn": "হয়টে আরবাইটে ইশ",
+     "bn": "ক্রিয়া সবসময় দ্বিতীয় জায়গায়: আজ আমি কাজ করি।",
+     "en": "the verb is always in second place: Today I work.",
+     "example": {
+      "target": "Heute arbeite ich in Köln.",
+      "bn": "আজ আমি কোলনে কাজ করি।",
+      "en": "Today I work in Cologne."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u02-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "wohnen-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of wohnen."
+     },
+     "explain": {
+      "bn": "du-এর সাথে শেষে -st: du wohnst।",
+      "en": "With du the ending is -st: du wohnst."
+     },
+     "target": "Du ___ in Berlin.",
+     "answer": "wohnst"
+    },
+    {
+     "id": "de-a1-u02-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "arbeit- t দিয়ে শেষ, তাই er-এ -et: er arbeitet।",
+      "en": "arbeit- ends in t, so er takes -et: er arbeitet."
+     },
+     "options": [
+      "Er arbeitt in Hamburg.",
+      "Er arbeitet in Hamburg.",
+      "Er arbeiten in Hamburg."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u02-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "haben-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of haben."
+     },
+     "explain": {
+      "bn": "du-এর সাথে haben = hast (b পড়ে যায়)। প্রশ্নে ক্রিয়া প্রথমে।",
+      "en": "With du, haben = hast (the b drops). In a question the verb comes first."
+     },
+     "target": "___ du ein Handy?",
+     "answer": [
+      "Hast",
+      "hast"
+     ]
+    },
+    {
+     "id": "de-a1-u02-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান (Heute দিয়ে শুরু)।",
+      "en": "Put the words in order (start with Heute)."
+     },
+     "explain": {
+      "bn": "Heute প্রথমে, তারপর ক্রিয়া (দ্বিতীয় জায়গা), তারপর কর্তা।",
+      "en": "Heute first, then the verb (second place), then the subject."
+     },
+     "answer": [
+      "Heute",
+      "arbeite",
+      "ich",
+      "in",
+      "Köln."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ভাষা কোর্সে ভর্তির তথ্য",
+    "en": "Reading: details for the language course"
+   },
+   "text": {
+    "target": "Guten Tag! Mein Name ist Tanvir Hossain. Ich komme aus Chittagong in Bangladesch und bin zweiundzwanzig Jahre alt. Jetzt wohne ich in Köln. Meine Adresse ist Hauptstraße 15, 50667 Köln. Meine Telefonnummer ist 0176 2290 4513. Ich habe auch eine E-Mail-Adresse: tanvir punkt hossain at web punkt de. Ich arbeite in einem Restaurant und lerne am Abend Deutsch. Mein Sprachkurs hat zwölf Teilnehmer. Wir lernen zusammen die Zahlen und das Alphabet.",
+    "bn": "শুভ দিন! আমার নাম তানভীর হোসেন। আমি বাংলাদেশের চট্টগ্রাম থেকে এসেছি, আমার বয়স ২২ বছর। এখন আমি কোলনে থাকি। আমার ঠিকানা হাউপ্টস্ট্রাসে 15, 50667 কোলন। আমার ফোন নম্বর 0176 2290 4513। আমার একটা ই-মেইল ঠিকানাও আছে: tanvir.hossain@web.de। আমি একটা রেস্তোরাঁয় কাজ করি আর সন্ধ্যায় জার্মান শিখি। আমার ভাষা কোর্সে ১২ জন অংশগ্রহণকারী। আমরা একসাথে সংখ্যা আর বর্ণমালা শিখি।",
+    "en": "Good day! My name is Tanvir Hossain. I come from Chittagong in Bangladesh and I am 22 years old. Now I live in Cologne. My address is Hauptstraße 15, 50667 Cologne. My phone number is 0176 2290 4513. I also have an e-mail address: tanvir.hossain@web.de. I work in a restaurant and learn German in the evening. My language course has 12 participants. We learn the numbers and the alphabet together."
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Teilnehmer",
+     "pron_bn": "ডের টাইলনেমার",
+     "bn": "অংশগ্রহণকারী",
+     "en": "participant",
+     "gender": "m",
+     "plural": "die Teilnehmer",
+     "example": {
+      "target": "Der Sprachkurs hat zwölf Teilnehmer.",
+      "bn": "ভাষা কোর্সে ১২ জন অংশগ্রহণকারী।",
+      "en": "The language course has 12 participants."
+     }
+    },
+    {
+     "id": "de-a1-u02-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Restaurant",
+     "pron_bn": "দাস রেস্টোরাং",
+     "bn": "রেস্তোরাঁ",
+     "en": "restaurant",
+     "gender": "n",
+     "plural": "die Restaurants",
+     "example": {
+      "target": "Ich arbeite in einem Restaurant.",
+      "bn": "আমি একটা রেস্তোরাঁয় কাজ করি।",
+      "en": "I work in a restaurant."
+     }
+    },
+    {
+     "id": "de-a1-u02-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "am Abend",
+     "pron_bn": "আম আবেন্ট",
+     "bn": "সন্ধ্যায়",
+     "en": "in the evening",
+     "example": {
+      "target": "Am Abend lerne ich Deutsch.",
+      "bn": "সন্ধ্যায় আমি জার্মান শিখি।",
+      "en": "In the evening I learn German."
+     }
+    },
+    {
+     "id": "de-a1-u02-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Punkt",
+     "pron_bn": "ডের পুংক্ট",
+     "bn": "ডট, বিন্দু (ই-মেইলে '.')",
+     "en": "dot, point",
+     "gender": "m",
+     "plural": "die Punkte",
+     "example": {
+      "target": "Die E-Mail-Adresse hat einen Punkt.",
+      "bn": "ই-মেইল ঠিকানায় একটা ডট আছে।",
+      "en": "The e-mail address has a dot."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u02-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীরের বয়স ২২ বছর।",
+      "en": "Tanvir is 22 years old."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: zweiundzwanzig Jahre alt = ২২ বছর।",
+      "en": "The text says: zweiundzwanzig Jahre alt = 22 years old."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a1-u02-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীরের পোস্ট কোড কত?",
+      "en": "What is Tanvir's postcode?"
+     },
+     "explain": {
+      "bn": "Hauptstraße 15, 50667 Köln — 50667 পোস্ট কোড, 15 বাড়ির নম্বর।",
+      "en": "Hauptstraße 15, 50667 Köln — 50667 is the postcode, 15 the house number."
+     },
+     "options": [
+      "50667",
+      "15",
+      "0176"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u02-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর সকালে জার্মান শেখেন।",
+      "en": "Tanvir learns German in the morning."
+     },
+     "explain": {
+      "bn": "লেখায় আছে am Abend = সন্ধ্যায়।",
+      "en": "The text says am Abend = in the evening."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারের চেম্বারে নাম লেখানো",
+    "en": "Listening: registering at the doctor's"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag! Wie ist Ihr Name, bitte?",
+     "bn": "শুভ দিন! আপনার নাম কী, দয়া করে?",
+     "en": "Good day! What is your name, please?"
+    },
+    {
+     "spk": "B",
+     "text": "Mein Name ist Shila Chowdhury.",
+     "bn": "আমার নাম শিলা চৌধুরী।",
+     "en": "My name is Shila Chowdhury."
+    },
+    {
+     "spk": "A",
+     "text": "Chowdhury? Wie schreibt man das?",
+     "bn": "চৌধুরী? এটা কীভাবে লেখে?",
+     "en": "Chowdhury? How do you spell that?"
+    },
+    {
+     "spk": "B",
+     "text": "C, H, O, W, D, H, U, R, Y.",
+     "bn": "C, H, O, W, D, H, U, R, Y।",
+     "en": "C, H, O, W, D, H, U, R, Y."
+    },
+    {
+     "spk": "A",
+     "text": "Danke. Wie alt sind Sie?",
+     "bn": "ধন্যবাদ। আপনার বয়স কত?",
+     "en": "Thank you. How old are you?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich bin dreißig Jahre alt.",
+     "bn": "আমার বয়স ৩০ বছর।",
+     "en": "I am 30 years old."
+    },
+    {
+     "spk": "A",
+     "text": "Und wie ist Ihre Telefonnummer?",
+     "bn": "আর আপনার ফোন নম্বর কত?",
+     "en": "And what is your phone number?"
+    },
+    {
+     "spk": "B",
+     "text": "Null eins fünf sieben, drei acht zwei neun, vier vier eins null.",
+     "bn": "০১৫৭ ৩৮২৯ ৪৪১০।",
+     "en": "0157 3829 4410."
+    },
+    {
+     "spk": "A",
+     "text": "Und Ihre Adresse?",
+     "bn": "আর আপনার ঠিকানা?",
+     "en": "And your address?"
+    },
+    {
+     "spk": "B",
+     "text": "Bergstraße sieben, null vier eins null neun Leipzig.",
+     "bn": "বের্গস্ট্রাসে ৭, ০৪১০৯ লাইপজিগ।",
+     "en": "Bergstraße 7, 04109 Leipzig."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u02-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie ist Ihr Name, bitte?",
+     "pron_bn": "ভি ইস্ট ঈয়ার নামে বিটে",
+     "bn": "আপনার নাম কী, দয়া করে?",
+     "en": "What is your name, please?",
+     "example": {
+      "target": "Guten Tag! Wie ist Ihr Name, bitte?",
+      "bn": "শুভ দিন! আপনার নাম কী, দয়া করে?",
+      "en": "Good day! What is your name, please?"
+     }
+    },
+    {
+     "id": "de-a1-u02-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Und Ihre Adresse?",
+     "pron_bn": "উন্ট ঈরে আড্রেসে",
+     "bn": "আর আপনার ঠিকানা?",
+     "en": "And your address?",
+     "example": {
+      "target": "Danke. Und Ihre Adresse?",
+      "bn": "ধন্যবাদ। আর আপনার ঠিকানা?",
+      "en": "Thank you. And your address?"
+     }
+    },
+    {
+     "id": "de-a1-u02-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Arztpraxis",
+     "pron_bn": "ডি আর্ৎস্টপ্রাক্সিস",
+     "bn": "ডাক্তারের চেম্বার",
+     "en": "doctor's practice",
+     "gender": "f",
+     "plural": "die Arztpraxen",
+     "example": {
+      "target": "Die Arztpraxis ist in der Hauptstraße.",
+      "bn": "ডাক্তারের চেম্বারটা হাউপ্টস্ট্রাসেতে।",
+      "en": "The doctor's practice is on Hauptstraße."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u02-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শিলার বয়স কত?",
+      "en": "Listen: how old is Shila?"
+     },
+     "explain": {
+      "bn": "dreißig = ৩০।",
+      "en": "dreißig = 30."
+     },
+     "tts": "Ich bin dreißig Jahre alt.",
+     "options": [
+      "13",
+      "30",
+      "33"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u02-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তার ফোন নম্বর কোনটা?",
+      "en": "Listen: which is her phone number?"
+     },
+     "explain": {
+      "bn": "null eins fünf sieben, drei acht zwei neun, vier vier eins null।",
+      "en": "null eins fünf sieben, drei acht zwei neun, vier vier eins null."
+     },
+     "tts": "Null eins fünf sieben, drei acht zwei neun, vier vier eins null.",
+     "options": [
+      "0157 3829 4410",
+      "0175 3829 4410",
+      "0157 3289 4410"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u02-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বাড়ির নম্বর কত?",
+      "en": "Listen: what is the house number?"
+     },
+     "explain": {
+      "bn": "Bergstraße sieben = বাড়ির নম্বর ৭।",
+      "en": "Bergstraße sieben = house number 7."
+     },
+     "tts": "Bergstraße sieben, null vier eins null neun Leipzig.",
+     "options": [
+      "7",
+      "17",
+      "70"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ফর্মের তথ্য বাক্যে লিখুন",
+    "en": "Writing: your form details in sentences"
+   },
+   "task": {
+    "bn": "ভাষা কোর্সের ফর্মের জন্য ৫টি বাক্য লিখুন: নাম, বয়স, ঠিকানা, ফোন নম্বর, ই-মেইল।",
+    "en": "Write 5 sentences for a language-course form: name, age, address, phone number, e-mail."
+   },
+   "min_words": 20,
+   "checks": [
+    {
+     "any": [
+      "ich heiße",
+      "mein name ist"
+     ],
+     "bn": "নাম লিখেছেন",
+     "en": "You wrote your name"
+    },
+    {
+     "any": [
+      "jahre alt"
+     ],
+     "bn": "বয়স লিখেছেন",
+     "en": "You wrote your age"
+    },
+    {
+     "any": [
+      "meine adresse ist",
+      "ich wohne in"
+     ],
+     "bn": "ঠিকানা লিখেছেন",
+     "en": "You wrote your address"
+    },
+    {
+     "any": [
+      "telefonnummer",
+      "meine nummer",
+      "handynummer"
+     ],
+     "bn": "ফোন নম্বর লিখেছেন",
+     "en": "You wrote your phone number"
+    },
+    {
+     "any": [
+      "e-mail"
+     ],
+     "bn": "ই-মেইল লিখেছেন",
+     "en": "You wrote your e-mail"
+    }
+   ],
+   "model": {
+    "target": "Mein Name ist Mina Akter. Ich bin zweiundzwanzig Jahre alt. Meine Adresse ist Hauptstraße 8, 53111 Bonn. Meine Telefonnummer ist 0176 4455 2190. Meine E-Mail-Adresse ist mina at web punkt de.",
+    "bn": "আমার নাম মিনা আক্তার। আমার বয়স ২২ বছর। আমার ঠিকানা হাউপ্টস্ট্রাসে 8, 53111 বন। আমার ফোন নম্বর 0176 4455 2190। আমার ই-মেইল ঠিকানা mina@web.de।",
+    "en": "My name is Mina Akter. I am 22 years old. My address is Hauptstraße 8, 53111 Bonn. My phone number is 0176 4455 2190. My e-mail address is mina@web.de."
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin zweiundzwanzig Jahre alt.",
+     "pron_bn": "ইশ বিন ৎসভাইউন্টৎসভানৎসিশ ইয়ারে আল্ট",
+     "bn": "আমার বয়স ২২ বছর।",
+     "en": "I am 22 years old.",
+     "example": {
+      "target": "Ich bin zweiundzwanzig Jahre alt und wohne in Bonn.",
+      "bn": "আমার বয়স ২২ বছর, আমি বনে থাকি।",
+      "en": "I am 22 years old and live in Bonn."
+     }
+    },
+    {
+     "id": "de-a1-u02-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine E-Mail-Adresse ist mina at web punkt de.",
+     "pron_bn": "মাইনে ঈমেইল-আড্রেসে ইস্ট মিনা এট ভেপ পুংক্ট ডে",
+     "bn": "আমার ই-মেইল ঠিকানা mina@web.de।",
+     "en": "My e-mail address is mina@web.de.",
+     "example": {
+      "target": "Meine E-Mail-Adresse ist mina at web punkt de, bitte schreiben Sie mir.",
+      "bn": "আমার ই-মেইল ঠিকানা mina@web.de, দয়া করে আমাকে লিখুন।",
+      "en": "My e-mail address is mina@web.de, please write to me."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u02-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: রিসেপশনে নিজের তথ্য দিন",
+    "en": "Speaking: give your details at reception"
+   },
+   "task": {
+    "bn": "ডাক্তারের চেম্বার বা অফিসের রিসেপশনে জোরে বলুন: নাম ও বানান, বয়স, ফোন নম্বর, ঠিকানা।",
+    "en": "Say aloud at a doctor's or office reception: your name and its spelling, age, phone number, address."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich heiße",
+      "mein name ist"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "ich buchstabiere",
+      "buchstabiere"
+     ],
+     "bn": "বানান করেছেন",
+     "en": "You spelled your name"
+    },
+    {
+     "any": [
+      "jahre alt"
+     ],
+     "bn": "বয়স বলেছেন",
+     "en": "You said your age"
+    },
+    {
+     "any": [
+      "nummer"
+     ],
+     "bn": "ফোন নম্বর বলেছেন",
+     "en": "You said your phone number"
+    },
+    {
+     "any": [
+      "adresse",
+      "ich wohne"
+     ],
+     "bn": "ঠিকানা বলেছেন",
+     "en": "You said your address"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag! Mein Name ist Karim Rahman. Ich buchstabiere: R, A, H, M, A, N. Ich bin dreißig Jahre alt. Meine Nummer ist null eins fünf eins, drei drei acht vier. Ich wohne in der Hauptstraße zwölf in Bonn.",
+    "bn": "শুভ দিন! আমার নাম করিম রহমান। আমি বানান করছি: R, A, H, M, A, N। আমার বয়স ৩০ বছর। আমার নম্বর ০১৫১ ৩৩৮৪। আমি বনে হাউপ্টস্ট্রাসে ১২-তে থাকি।",
+    "en": "Good day! My name is Karim Rahman. I spell it: R, A, H, M, A, N. I am 30 years old. My number is 0151 3384. I live at Hauptstraße 12 in Bonn."
+   },
+   "items": [
+    {
+     "id": "de-a1-u02-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich buchstabiere: R, A, H, M, A, N.",
+     "pron_bn": "ইশ বুখশটাবীরে: এর, আ, হা, এম, আ, এন",
+     "bn": "আমি বানান করছি: R, A, H, M, A, N।",
+     "en": "I spell it: R, A, H, M, A, N.",
+     "example": {
+      "target": "Mein Name ist Rahman. Ich buchstabiere: R, A, H, M, A, N.",
+      "bn": "আমার নাম রহমান। আমি বানান করছি: R, A, H, M, A, N।",
+      "en": "My name is Rahman. I spell it: R, A, H, M, A, N."
+     }
+    },
+    {
+     "id": "de-a1-u02-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Nummer ist null eins fünf eins, drei drei acht vier.",
+     "pron_bn": "মাইনে নুমার ইস্ট নুল আইন্স ফুনফ আইন্স, ড্রাই ড্রাই আখট ফীয়ার",
+     "bn": "আমার নম্বর ০১৫১ ৩৩৮৪।",
+     "en": "My number is 0151 3384.",
+     "example": {
+      "target": "Hier ist meine Nummer: null eins fünf eins, drei drei acht vier.",
+      "bn": "এই যে আমার নম্বর: ০১৫১ ৩৩৮৪।",
+      "en": "Here is my number: 0151 3384."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u02-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'siebzehn' কত?",
+     "en": "What number is 'siebzehn'?"
+    },
+    "explain": {
+     "bn": "sieb + zehn = ৭ + ১০ = ১৭।",
+     "en": "sieb + zehn = 7 + 10 = 17."
+    },
+    "options": [
+     "7",
+     "17",
+     "70"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "৫০ জার্মানে কী?",
+     "en": "What is 50 in German?"
+    },
+    "explain": {
+     "bn": "দশক শেষ হয় -zig দিয়ে: fünfzig = ৫০।",
+     "en": "Tens end in -zig: fünfzig = 50."
+    },
+    "options": [
+     "fünfzehn",
+     "fünfzig",
+     "fünf"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Postleitzahl' মানে কী?",
+     "en": "What does 'die Postleitzahl' mean?"
+    },
+    "explain": {
+     "bn": "Postleitzahl = পোস্ট কোড (যেমন 53111)।",
+     "en": "Postleitzahl = postcode (e.g. 53111)."
+    },
+    "options": [
+     "পোস্ট কোড / postcode",
+     "ফোন নম্বর / phone number",
+     "রাস্তা / street"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u02-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "lernen-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of lernen."
+    },
+    "explain": {
+     "bn": "ihr-এর সাথে শেষে -t: ihr lernt।",
+     "en": "With ihr the ending is -t: ihr lernt."
+    },
+    "target": "Ihr ___ Deutsch.",
+    "answer": "lernt"
+   },
+   {
+    "id": "de-a1-u02-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "haben-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of haben."
+    },
+    "explain": {
+     "bn": "er/sie/es-এর সাথে haben = hat।",
+     "en": "With er/sie/es, haben = hat."
+    },
+    "target": "Er ___ ein Handy.",
+    "answer": "hat"
+   },
+   {
+    "id": "de-a1-u02-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "arbeit- t-এ শেষ, তাই du arbeitest।",
+     "en": "arbeit- ends in t, so du arbeitest."
+    },
+    "options": [
+     "Du arbeitst viel.",
+     "Du arbeitest viel.",
+     "Du arbeiten viel."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বয়স বলতে কোন বাক্যটা ঠিক?",
+     "en": "Which sentence gives your age correctly?"
+    },
+    "explain": {
+     "bn": "বয়স বলতে sein + Jahre alt।",
+     "en": "For age use sein + Jahre alt."
+    },
+    "options": [
+     "Ich habe zwanzig Jahre.",
+     "Ich bin zwanzig Jahre alt.",
+     "Ich bin zwanzig alt Jahre."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: নম্বরটা কোনটা?",
+     "en": "Listen: which is the number?"
+    },
+    "explain": {
+     "bn": "null eins sieben sechs, vier fünf null zwei।",
+     "en": "null eins sieben sechs, vier fünf null zwei."
+    },
+    "tts": "Meine Nummer ist null eins sieben sechs, vier fünf null zwei.",
+    "options": [
+     "0176 4502",
+     "0176 4520",
+     "0167 4502"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u02-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তার বয়স কত?",
+     "en": "Listen: how old is he?"
+    },
+    "explain": {
+     "bn": "neunzehn = ১৯।",
+     "en": "neunzehn = 19."
+    },
+    "tts": "Ich bin neunzehn Jahre alt.",
+    "options": [
+     "9",
+     "19",
+     "90"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বাড়ির নম্বর কত?",
+     "en": "Listen: what is the house number?"
+    },
+    "explain": {
+     "bn": "achtzehn = ১৮।",
+     "en": "achtzehn = 18."
+    },
+    "tts": "Ich wohne in der Hauptstraße achtzehn.",
+    "options": [
+     "8",
+     "18",
+     "80"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Frau Klein ist vierzig Jahre alt und wohnt in Bonn.' — মিসেস ক্লাইনের বয়স ১৪।",
+     "en": "Read: 'Frau Klein ist vierzig Jahre alt und wohnt in Bonn.' — Ms Klein is 14."
+    },
+    "explain": {
+     "bn": "vierzig = ৪০, vierzehn = ১৪।",
+     "en": "vierzig = 40, vierzehn = 14."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u02-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Name: Arif Islam. Alter: 27. Stadt: Bremen.' — আরিফের বয়স কত?",
+     "en": "Read: 'Name: Arif Islam. Alter: 27. Stadt: Bremen.' — How old is Arif?"
+    },
+    "explain": {
+     "bn": "Alter = বয়স: 27।",
+     "en": "Alter = age: 27."
+    },
+    "options": [
+     "17",
+     "27",
+     "72"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u02-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন (বন্ধুকে): 'তোমার বয়স কত?'",
+     "en": "Write in German (to a friend): 'How old are you?'"
+    },
+    "explain": {
+     "bn": "Wie alt bist du?",
+     "en": "Wie alt bist du?"
+    },
+    "answer": [
+     "Wie alt bist du?",
+     "Wie alt bist du"
+    ]
+   },
+   {
+    "id": "de-a1-u02-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "W-শব্দ প্রথমে, তারপর ক্রিয়া।",
+     "en": "W-word first, then the verb."
+    },
+    "answer": [
+     "Wie",
+     "ist",
+     "Ihre",
+     "Telefonnummer?"
+    ]
+   }
+  ]
+ }
+}

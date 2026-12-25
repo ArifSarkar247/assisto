@@ -47,6 +47,17 @@ NP.RESULT["not_proven"] = [
     "Google's FCM servers (local mock FCM; same message as Play services)",
 ]
 TAG = int(time.time()) % 100000
+# h1-nightly (row 47 "with Bangla UI"): cx-bubble.yml builds the app with
+# NOTIFPROOF_LANG=bn and sets CX_LANG=bn; then the opened chat (in the bubble,
+# or from the notification on Android 8-10) must show the app's OWN labels in
+# Bangla, not only the (Bangla) message text B typed.
+CX_LANG = os.environ.get("CX_LANG", "")
+BN = re.compile("[\u0980-\u09FF]")
+
+
+def bangla_ui_labels(texts, typed):
+    """App labels in Bengali script that are NOT the text B typed."""
+    return [t for t in texts if BN.search(t) and typed not in t]
 FLAG_BUBBLE = 0x1000
 
 
@@ -233,6 +244,10 @@ def case_old_android(B, edge_b):
         ok, texts = NP.app_shows([text], timeout=60)
         NP.shot("b0_old_android_opened")
         c.check("a tap opens the chat with the message", ok, texts[:30])
+        if CX_LANG == "bn":
+            lab = bangla_ui_labels(texts, text)
+            c.r["bangla_ui"] = lab[:10]
+            c.check("the chat's own labels are in Bangla (Bangla UI)", bool(lab), texts[:30])
     NP.sh("cmd statusbar collapse")
     c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
     c.check("app process alive", bool(NP.pid()), "")
@@ -321,6 +336,10 @@ def case_tap(B, edge_b):
     c.r["bubble_activity"] = acts.strip()[:300]
     c.check("the expanded bubble runs Assisto's BubbleActivity", "BubbleActivity" in acts, acts[:300])
     c.check("the decrypted message is shown inside the bubble", ok, texts[:30])
+    if CX_LANG == "bn":
+        lab = bangla_ui_labels(texts, getattr(case_floats, "text", "ভাসমান বাবল"))
+        c.r["bangla_ui"] = lab[:10]
+        c.check("the bubble chat's own labels are in Bangla (Bangla UI)", bool(lab), texts[:30])
     c.check("no crash", not fatal_in_logcat(), fatal_in_logcat())
     return c.done()
 
@@ -452,9 +471,10 @@ def report():
     with open(os.path.join(NP.OUT, "bubbleproof.json"), "w", encoding="utf-8") as f:
         json.dump(NP.RESULT, f, ensure_ascii=False, indent=1)
     L = ["### Floating chat bubble (row 47) + channel push (row 48) — %s" % ("PASS" if ok else "FAIL"), "",
-         "Emulator API %s Google APIs; B's encrypted message arrives while Settings is in front; "
+         "Emulator API %s Google APIs; app UI language: %s; B's encrypted message arrives while Settings is in front; "
          "real push code -> mock FCM -> Play-services broadcast. FCM token: %s." %
-         (NP.RESULT["setup"].get("sdk", "?"), NP.RESULT["setup"].get("fcm_token", "?")), "",
+         (NP.RESULT["setup"].get("sdk", "?"), CX_LANG or "account default (en)",
+          NP.RESULT["setup"].get("fcm_token", "?")), "",
          "| case | result | failed checks |", "|---|---|---|"]
     for c in cases:
         bad = "; ".join(x["check"] for x in c["checks"] if not x["ok"]) or "—"

@@ -160,6 +160,10 @@ OWNER_OFF_LIST = ("sos", "safe_journey_active", "family_care", "blood_donor", "c
                   "quran", "child_accounts", "chats_calls", "reminder_alarm", "lost_mode",
                   "payment", "first_launch_login", "timed_test", "certificates",
                   "finance_forms")
+# owner 017: NO ad ever — not even when switched on in Owner Admin — on SOS,
+# safety, calls, child, Quran, blood donor, Family Care and payment screens.
+NEVER_ADS = ("sos", "safe_journey_active", "family_care", "blood_donor", "care_call",
+             "quran", "child_accounts", "chats_calls", "payment")
 # part D — every one of these MUST be a default-ON row of that type
 OWNER_ON_LIST = {
     "home": "native", "discover_native": "native", "app_open": "app_open",
@@ -233,7 +237,8 @@ def normalize(raw):
     for p in PLACEMENTS:
         s = stored.get(p["key"]) if isinstance(stored.get(p["key"]), dict) else {}
         typ = s.get("type") if s.get("type") in p["allowed"] else p["type"]
-        placements[p["key"]] = {"on": _bool(s.get("on"), p["on"]), "type": typ}
+        on = _bool(s.get("on"), p["on"]) and p["key"] not in NEVER_ADS
+        placements[p["key"]] = {"on": on, "type": typ}
     caps_raw = raw.get("caps") if isinstance(raw.get("caps"), dict) else {}
     caps = {k: _int(caps_raw.get(k), CAP_DEFAULTS[k], lo, hi)
             for k, (lo, hi) in CAP_BOUNDS.items()}
@@ -259,6 +264,8 @@ def apply_change(current, key, on=None, typ=None, confirm_safety=False):
             return None, "type_not_allowed"
         row["type"] = typ
     if on is not None:
+        if on and key in NEVER_ADS:
+            return None, "never_ads_here"
         if on and not row["on"] and p["safety"] and not confirm_safety:
             return None, "needs_safety_confirm"
         row["on"] = bool(on)

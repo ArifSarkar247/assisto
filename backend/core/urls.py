@@ -2,6 +2,9 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from . import views
+from . import views_legacy as vlegacy  # legacy-inactivity
+
+from . import views_tracker_wizard as trackwiz  # tracker-wizard
 from . import media_sign
 from . import views_aileft_catalog as aileft_cat   # aileft
 from . import invoice_views as invv   # invoices
@@ -33,6 +36,7 @@ from . import views_famcare as famc  # famcare
 from . import views_family_brain as fcb  # fcbrain
 from . import views_family_v3 as f3  # fcscreen
 from . import views_moneybar  # moneybar
+from . import views_contract_ai  # vision-3
 from . import views_ads as ads_views
 from . import vault_recovery as vaultrec  # vault100
 from . import vault_e2e as vaulte2e  # p3docs
@@ -261,6 +265,7 @@ urlpatterns = [
     path("artist/favourite", views.FavouriteArtistView.as_view()),
     path("finance", views.FinanceView.as_view()),
     path("prices/official", views_moneybar.OfficialPricesView.as_view()),  # moneybar
+    path("contract/ai", views_contract_ai.ContractAIView.as_view()),  # vision-3
     path("guides", views.govt_guide),
     path("me/elderly", views.ElderlyModeView.as_view()),
     path("autopay/stop-all", views.autopay_stop_all),
@@ -502,6 +507,14 @@ urlpatterns = [
     path("nominees/<int:pk>/request-release", views.nominee_request_release),
     path("nominees/<int:pk>/confirm-open", views.nominee_confirm_open),
     path("nominees/<int:pk>/cancel-release", views.nominee_cancel_release),
+    # legacy-inactivity (row 60): 404 while LEGACY_INACTIVITY_ENABLED is off
+    path("legacy/rule", vlegacy.legacy_rule),
+    path("legacy/im-here", vlegacy.legacy_im_here),
+    path("legacy/grants/<int:grant_id>/revoke", vlegacy.legacy_revoke),
+    path("legacy/trusted", vlegacy.legacy_trusted_list),
+    path("legacy/trusted/<int:owner_id>", vlegacy.legacy_trusted_answer),
+    path("legacy/shared", vlegacy.legacy_shared),
+    path("legacy/shared/<int:grant_id>/<str:scope>", vlegacy.legacy_shared_view),
     path("jobs/<int:pk>/tailor", views.JobTailorView.as_view()),
 
     # ===== Module 5 (P13+) =====
@@ -1028,6 +1041,8 @@ urlpatterns[:0] = [
     path("family/accounting/expenses", m1r.FamExpensesView.as_view()),
     path("family/accounting/expenses/delete",
          m1r.FamExpenseDeleteView.as_view()),
+    # mock19: edit a spend (who added it / a family admin; kept in the history)
+    path("family/accounting/expenses/edit", m1r.FamExpenseEditView.as_view()),
     path("family/accounting/pool", m1r.FamPoolView.as_view()),
     path("family/accounting/pool/contribute",
          m1r.FamPoolContributeView.as_view()),
@@ -1100,6 +1115,10 @@ urlpatterns += [
     path("vehicle/drivers/<int:did>/report", veh100.DriverReportView.as_view()),
     path("vehicle/maintenance", veh100.MaintenanceView.as_view()),
     path("vehicle/setup-guide", veh100.SetupGuideView.as_view()),
+    # tracker-wizard (mockup 29): capability table, per-model SMS plan, status
+    path("vehicle/wizard/models", trackwiz.WizardModelsView.as_view()),
+    path("vehicle/wizard/plan", trackwiz.WizardPlanView.as_view()),
+    path("vehicle/wizard/status/<int:pk>", trackwiz.WizardStatusView.as_view()),
 ]
 # ---- /v1-vehicle ----
 
@@ -1251,6 +1270,37 @@ urlpatterns += [
     path("circle/group-calls/group/<int:gid>", gcalls.GroupLiveCallView.as_view()),
 # ---- /group-calls ----
 ]
+# ---- remote-support ---- "help on your phone" engine (row 60; mockup 04, held)
+from . import views_remote_support as rsupport  # noqa: E402
+urlpatterns += [
+    path("remote-support", rsupport.SupportListView.as_view()),
+    path("remote-support/code", rsupport.SupportCodeView.as_view()),
+    path("remote-support/join-code", rsupport.SupportJoinCodeView.as_view()),
+    path("remote-support/history", rsupport.SupportHistoryView.as_view()),
+    path("remote-support/<int:pk>", rsupport.SupportDetailView.as_view()),
+    path("remote-support/<int:pk>/accept", rsupport.SupportAcceptView.as_view()),
+    path("remote-support/<int:pk>/decline", rsupport.SupportDeclineView.as_view()),
+    path("remote-support/<int:pk>/end", rsupport.SupportEndView.as_view()),
+    path("remote-support/<int:pk>/call", rsupport.SupportCallView.as_view()),
+]
+# ---- /remote-support ----
+# ---- meetings ---- office / team meetings engine (row 60; mockup 05, held)
+from . import views_meetings as meetings  # noqa: E402
+urlpatterns += [
+    path("meetings", meetings.MeetingsView.as_view()),
+    path("meetings/join-code", meetings.MeetingJoinCodeView.as_view()),
+    path("meetings/<int:pk>", meetings.MeetingDetailView.as_view()),
+    path("meetings/<int:pk>/admit", meetings.MeetingAdmitView.as_view()),
+    path("meetings/<int:pk>/deny", meetings.MeetingDenyView.as_view()),
+    path("meetings/<int:pk>/remove", meetings.MeetingRemoveView.as_view()),
+    path("meetings/<int:pk>/enter", meetings.MeetingEnterView.as_view()),
+    path("meetings/<int:pk>/leave", meetings.MeetingLeaveView.as_view()),
+    path("meetings/<int:pk>/end", meetings.MeetingEndView.as_view()),
+    path("meetings/<int:pk>/notes", meetings.MeetingNotesView.as_view()),
+    path("meetings/<int:pk>/minutes", meetings.MeetingMinutesView.as_view()),
+    path("meetings/<int:pk>/minutes/send", meetings.MeetingMinutesSendView.as_view()),
+]
+# ---- /meetings ----
 # ---- /c2-calls ----
 # ---- b2-badges ---- bell / Reminders-tab badge watermark (opening clears
 # the badge; items stay unread until tapped; SOS/family alerts keep counting)
@@ -1769,6 +1819,8 @@ urlpatterns += [
     path("train/offline/meta", tev.OfflineMetaView.as_view()),
     path("train/offline/pack", tev.OfflinePackView.as_view()),
     path("train/points", tev.PointsView.as_view()),
+    path("train/points/mine", tev.PointsMineView.as_view()),        # mock-01
+    path("train/points/redeem", tev.PointsRedeemView.as_view()),    # mock-01
     path("train/<str:no>/trip", tev.TripOpenView.as_view()),
     path("train/<str:no>/now", tev.NowView.as_view()),
     path("train/<str:no>/checkin", tev.CheckinView.as_view()),
@@ -1839,6 +1891,10 @@ urlpatterns += [
     path("market/deals/<int:pk>/chat", mkv.DealChatView.as_view()),
     path("market/report", mkv.ReportView.as_view()),
     path("market/block", mkv.BlockView.as_view()),
+    # mock08-20: seller verification (4 steps; documents owner-review only)
+    path("market/verify", mkv.SellerVerifyView.as_view()),
+    path("market/verify/wallet/confirm", mkv.SellerVerifyWalletConfirmView.as_view()),
+    path("market/verify/<str:step>", mkv.SellerVerifyStepView.as_view()),
 ]
 # ---- /amarket ----
 # ---- mktengine ---- Marketing Engine v1 (owner P3-D, flag marketing_engine)
@@ -1875,6 +1931,10 @@ urlpatterns += [
     path("career/jobs/search", careerv.JobSearchView.as_view()),
     path("career/jobs/sources/test", careerv.JobSourceTestView.as_view()),
     path("career/jobs/deadline", careerv.JobDeadlineView.as_view()),
+    # mock07: job alerts (saved searches checked on a schedule -> push once)
+    path("career/alerts", careerv.JobAlertsView.as_view()),
+    path("career/alerts/prefs", careerv.JobAlertPrefsView.as_view()),
+    path("career/alerts/<int:pk>", careerv.JobAlertView.as_view()),
     path("career/interview/roles", careerv.InterviewRolesView.as_view()),
     path("career/interview/roles/<slug:role>", careerv.InterviewRolesView.as_view()),
     path("career/interview/feedback", careerv.InterviewFeedbackView.as_view()),
@@ -1956,8 +2016,6 @@ urlpatterns += [
     path("safe-plans", spv.SafePlansView.as_view()),
     path("safe-plans/use", spv.SafePlansUseView.as_view()),
     path("safe-plans/child", spv.SafePlansChildView.as_view()),
-    path("safe-plans/ad/ticket", spv.SafeAdTicketView.as_view()),
-    path("safe-plans/ad/ticket/<str:nonce>", spv.SafeAdTicketStateView.as_view()),
     path("safe-plans/school/redeem", spv.SchoolRedeemView.as_view()),
     path("safe-plans/school/<str:code>/attendance", spv.SchoolAttendanceView.as_view()),
     path("safe-plans/school/<str:code>/broadcast", spv.SchoolBroadcastView.as_view()),
@@ -2005,6 +2063,7 @@ urlpatterns += [
 # ---- /recovery ----
 # ---- bizai ---- AI sales agent in the in-app shop chat + outcome card
 from . import views_bizai as bzai  # noqa: E402
+from . import views_offer_codes as ocv  # noqa: E402  mock08-20
 urlpatterns += [
     path("bizai/shop-link", bzai.ShopLinkView.as_view()),
     path("bizai/outcomes", bzai.OutcomesView.as_view()),
@@ -2019,6 +2078,12 @@ urlpatterns += [
     path("bizai/prochar", bzai.ProcharView.as_view()),
     path("bizai/prochar/tracked/<str:item_id>", bzai.ProcharTrackedView.as_view()),
     path("bizai/prochar/remind", bzai.ProcharRemindView.as_view()),  # gap-bizai
+    # mock08-20: Prochar offer codes + honest order attribution
+    path("bizai/offers", ocv.OffersView.as_view()),
+    path("bizai/offers/check", ocv.OfferCheckView.as_view()),
+    path("bizai/offers/apply-order", ocv.OfferApplyOrderView.as_view()),
+    path("bizai/offers/<int:pk>", ocv.OfferDetailView.as_view()),
+    path("bizai/offers/<int:pk>/<str:action>", ocv.OfferActView.as_view()),
     path("bizai/daily", bzai.BizDailyView.as_view()),   # bizai2
     path("bizai/cctv/accuracy", bzai.CctvAccuracyView.as_view()),
     path("bizai/cctv/missed", bzai.CctvMissedView.as_view()),
@@ -2113,6 +2178,27 @@ urlpatterns += [
     path("lp/certificate/<int:pk>", lpv.LpCertificateView.as_view()),
 ]
 # ---- /lpcore ----
+# ---- lpteach ---- teaching engine (owner 24 Dec inbox 004 C + 006; API.md §11)
+from . import lp_teach_views as ltv  # noqa: E402
+urlpatterns += [
+    path("lp/teach/catalog", ltv.LtCatalogView.as_view()),
+    path("lp/teach/path/<str:lang>/<str:level>", ltv.LtPathView.as_view()),
+    path("lp/teach/lesson/<str:lesson_id>", ltv.LtLessonView.as_view()),
+    path("lp/teach/card", ltv.LtCardView.as_view()),
+    path("lp/teach/exercise", ltv.LtExerciseView.as_view()),
+    path("lp/teach/exercise/retry", ltv.LtRetryView.as_view()),
+    path("lp/teach/task", ltv.LtTaskView.as_view()),
+    path("lp/teach/review/<str:lang>", ltv.LtReviewView.as_view()),
+    path("lp/teach/mistakes/<str:lang>", ltv.LtMistakesView.as_view()),
+    path("lp/teach/summary/<str:lang>", ltv.LtSummaryView.as_view()),
+    path("lp/teach/goal/<str:lang>", ltv.LtGoalView.as_view()),
+    path("lp/teach/test/<str:unit_id>/start", ltv.LtTestStartView.as_view()),
+    path("lp/teach/test/<int:pk>/submit", ltv.LtTestSubmitView.as_view()),
+    path("lp/teach/exam/<str:exam_id>", ltv.LtExamView.as_view()),
+    path("lp/teach/exam/<str:exam_id>/start", ltv.LtExamStartView.as_view()),
+    path("lp/teach/exam-attempt/<int:pk>/submit", ltv.LtExamSubmitView.as_view()),
+]
+# ---- /lpteach ----
 
 # ---- buyinside ---- plan recommendation from real usage + purchase origins
 from . import views_buyinside as buyv  # noqa: E402
@@ -2212,3 +2298,19 @@ urlpatterns += [
     path("share/cards/<int:pk>/image", shv.ShareCardImageView.as_view()),
 ]
 # ---- /share ----
+
+# mock-01 (owner mockup 01_travel_shared): a trip plan edited together
+from . import travel_shared as tsh  # noqa: E402
+urlpatterns += [
+    path("travel/shared", tsh.SharedTripListView.as_view()),
+    path("travel/shared/<int:pk>", tsh.SharedTripView.as_view()),
+    path("travel/shared/<int:pk>/members", tsh.SharedTripMembersView.as_view()),
+    path("travel/shared/<int:pk>/leave", tsh.SharedTripLeaveView.as_view()),
+    path("travel/shared/<int:pk>/items", tsh.SharedTripItemsView.as_view()),
+    path("travel/shared/<int:pk>/items/<int:iid>", tsh.SharedTripItemView.as_view()),
+    path("travel/shared/<int:pk>/items/<int:iid>/delete", tsh.SharedTripItemView.as_view()),
+    path("travel/shared/<int:pk>/costs", tsh.SharedTripCostsView.as_view()),
+    path("travel/shared/<int:pk>/costs/<int:cid>/delete", tsh.SharedTripCostDeleteView.as_view()),
+    path("travel/shared/<int:pk>/changes/<int:chid>/<str:what>",
+         tsh.SharedTripChangeView.as_view()),
+]

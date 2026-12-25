@@ -16,7 +16,9 @@ on:
         required: true
 
 concurrency:
-  group: ds2-goldens-${{ github.event.inputs.ref || github.ref }}
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: ds2-goldens-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.event.inputs.ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -38,47 +40,16 @@ jobs:
       - name: pub get + gen-l10n
         working-directory: app
         run: flutter pub get && flutter gen-l10n
-      - name: write goldens
-        working-directory: app
-        env:
-          ASSISTO_SHOT_DIR: ${{ runner.temp }}/shots
-        run: flutter test --no-pub --update-goldens test/ds2_golden_test.dart
-      - name: check the baselines pass
-        working-directory: app
-        run: flutter test --no-pub test/ds2_golden_test.dart
-      - name: 2.0x font sweep, every gallery screen, bn + en (design3)
-        if: always()
-        working-directory: app
-        env:
-          DS2_XL: '1'
-          ASSISTO_SHOT_DIR: ${{ runner.temp }}/shots
-        run: flutter test --no-pub test/ds2_xl_sweep_test.dart
-      - name: owner mockups (design3, MOCK_SHOTS=1)
-        if: always()
-        continue-on-error: true
+      - name: cctv-a mockups 46 + 47 (MOCK_SHOTS=1) — CI-only branch
         working-directory: app
         env:
           MOCK_SHOTS: '1'
           ASSISTO_SHOT_DIR: ${{ runner.temp }}/shots
-        run: flutter test --no-pub test/tracker_wizard_mock_test.dart
+        run: flutter test --no-pub test/mockups/cctv_a_mock_test.dart
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: owner-mockups
-          path: ${{ runner.temp }}/shots/tracker_wizard
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ds2-xl-sweep
-          path: ${{ runner.temp }}/shots/xl_sweep
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ds2-goldens
-          path: app/test/goldens/ds2
+          name: cctv-a-mockups
+          path: ${{ runner.temp }}/shots/cctv_a
           if-no-files-found: error
           retention-days: 7

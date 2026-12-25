@@ -1,0 +1,14 @@
+{
+  "code": "200",
+  "msg": "Operation succeeded",
+  "data": [
+    {"id": "e1", "recType": 2, "deviceSerial": "SIMEZTRACE1", "channelNo": 1,
+     "startTime": 1798762200000, "endTime": 1798762500000, "type": "ALARM",
+     "coverPic": "", "downloadPath": "", "fileSize": 0},
+    {"id": "e2", "recType": 2, "deviceSerial": "SIMEZTRACE1", "channelNo": 1,
+     "startTime": 1798765800000, "endTime": 1798767600000, "type": "",
+     "coverPic": "", "downloadPath": "", "fileSize": 0},
+    {"id": "e3-broken", "recType": 2, "deviceSerial": "SIMEZTRACE1", "channelNo": 1,
+     "startTime": 1798767600000, "endTime": 1798767600000}
+  ]
+}

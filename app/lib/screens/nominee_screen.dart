@@ -13,6 +13,8 @@ import '../ds/ds.dart';
 import '../services/action_feedback.dart'; // db1
 import '../services/error_kind.dart'; // qa2
 import '../api.dart' show ApiException;
+import '../legacy/legacy_screens.dart'; // legacy (mockups 06)
+import '../legacy/legacy_source.dart'; // legacy
 
 /// Nominee / family access (feature 36) — ADVANCED.
 ///
@@ -36,6 +38,8 @@ class NomineeScreen extends StatefulWidget {
 
 class _NomineeScreenState extends State<NomineeScreen> {
   List<Map<String, dynamic>> _list = [];
+  // legacy: what other people's released rules opened for ME (view only)
+  List<Map<String, dynamic>> _shared = const [];
   bool _loading = true, _error = false, _saving = false;
   Object? _failCause; // qa2: why it failed (5xx = our server, not the internet)
 
@@ -59,7 +63,48 @@ class _NomineeScreenState extends State<NomineeScreen> {
       _failCause = e;
     }
     if (mounted) setState(() => _loading = false);
+    _loadShared();
   }
+
+  LegacySource get _legacy => ApiLegacySource(context.read<AppState>().api);
+
+  Future<void> _loadShared() async {
+    try {
+      final s = await _legacy.shared();
+      if (mounted) setState(() => _shared = s);
+    } catch (_) {
+      // optional row: a failure only hides it
+    }
+  }
+
+  Widget _sharedRow(AppLocalizations tr) => Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, 0),
+        child: DsCard(
+          padding: EdgeInsets.zero,
+          child: DsListRow(
+            key: const ValueKey('nominee-legacy-shared'),
+            leading: const Icon(Icons.inventory_2_rounded),
+            title: tr.lgcSharedListTitle,
+            subtitle: _shared.map((g) => '${g['owner_name']}').join(', '),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => LegacySharedScreen(source: _legacy))),
+          ),
+        ),
+      );
+
+  Widget _ruleRow(AppLocalizations tr) => DsCard(
+        padding: EdgeInsets.zero,
+        child: DsListRow(
+          key: const ValueKey('nominee-legacy-rule'),
+          leading: const Icon(Icons.hourglass_bottom_rounded),
+          title: tr.lgcEntry,
+          subtitle: tr.lgcEntrySub,
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => LegacyRuleScreen(source: _legacy))),
+        ),
+      );
 
   /// Add / edit a nominee. Captures name, relationship, phone, the categories
   /// they may access, the priority order and the release trigger. On save we
@@ -329,7 +374,14 @@ class _NomineeScreenState extends State<NomineeScreen> {
               onPressed: _saving ? null : () => _edit(tr),
               icon: const Icon(Icons.person_add_alt_rounded),
               label: Text(tr.nominee2)),
-      body: _loading
+      body: !_loading && _shared.isNotEmpty
+          ? Column(children: [_sharedRow(tr), Expanded(child: _body(tr, scheme))])
+          : _body(tr, scheme),
+    );
+  }
+
+  Widget _body(AppLocalizations tr, ColorScheme scheme) {
+    return _loading
           ? const SkeletonList()
           : _error
               ? StateMessage(
@@ -352,6 +404,9 @@ class _NomineeScreenState extends State<NomineeScreen> {
                           // Standing explanation of the safety guarantee.
                           _SafetyHeader(),
                           const SizedBox(height: Gap.lg),
+                          // legacy (owner yes 24 Dec): "If I stop responding"
+                          _ruleRow(tr),
+                          const SizedBox(height: Gap.lg),
                           for (var i = 0; i < _list.length; i++) ...[
                             NomineeCard(
                               nominee: _list[i],
@@ -364,8 +419,7 @@ class _NomineeScreenState extends State<NomineeScreen> {
                           ],
                         ],
                       ),
-                    ),
-    );
+                    );
   }
 }
 

@@ -280,7 +280,9 @@ class TaskItem {
       due: (j['due'] ?? '').toString().trim(),
       progress: progress,
       parentId: _posInt(j['parent_id']),
-      repeat: kRepeats.contains('${j['repeat'] ?? ''}') ? '${j['repeat']}' : '',
+      // design-1-batch-c: a row with no repeat read as the text "null" (a
+      // stray "once" chip on every such task)
+      repeat: kRepeats.contains('${j['repeat'] ?? ''}') ? '${j['repeat'] ?? ''}' : '',
       estMin: (_posInt(j['est_min']) ?? 0).clamp(0, kMaxEstMin),
       assigneeUid: _posInt(j['assignee_uid']),
       repeatDay: _dayOrNull(j['repeat_day']),
@@ -659,4 +661,13 @@ const Map<String, List<String>> _strings = {
   'tmFromCircle': ['My Circle \u09A5\u09C7\u0995\u09C7 \u09AC\u09BE\u099B\u09C1\u09A8', 'Pick from My Circle'],
   'tmNeedsInternet': ['\u09AD\u09BE\u0997 \u0995\u09B0\u09BE \u09A4\u09BE\u09B2\u09BF\u0995\u09BE \u09A6\u09C7\u0996\u09A4\u09C7 \u0987\u09A8\u09CD\u099F\u09BE\u09B0\u09A8\u09C7\u099F \u09B2\u09BE\u0997\u09C7', 'Shared lists need the internet'],
   'tmOpenPlanner': ['\u0986\u099C\u0995\u09C7\u09B0 \u09AA\u09B0\u09BF\u0995\u09B2\u09CD\u09AA\u09A8\u09BE', 'Plan my day'],
+  // design-1-batch-c
+  'tmMyLists': ['\u0986\u09AE\u09BE\u09B0 \u09AA\u09CD\u09B0\u099C\u09C7\u0995\u09CD\u099F', 'My projects'],
+  'tmNoOwnListYet': ['\u098F\u0996\u09A8\u09CB \u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BF\u099C\u09C7\u09B0 \u0995\u09CB\u09A8\u09CB \u09AA\u09CD\u09B0\u099C\u09C7\u0995\u09CD\u099F \u09A8\u09C7\u0987\u0964 \u09AC\u09BE\u099C\u09BE\u09B0, \u0985\u09AB\u09BF\u09B8 \u09AC\u09BE \u09AC\u09BE\u09B8\u09BE\u09B0 \u0995\u09BE\u099C \u098F\u0995 \u099C\u09BE\u09AF\u09BC\u0997\u09BE\u09AF\u09BC \u09B0\u09BE\u0996\u09C1\u09A8\u0964', 'No project of your own yet. Keep shopping, office or home jobs in one place.'],
+  'tmDoneOfTotal': ['{n}\u099F\u09BF\u09B0 \u09AE\u09A7\u09CD\u09AF\u09C7 {d}\u099F\u09BF \u09B6\u09C7\u09B7', '{d} of {n} done'],
+  'tmNextUp': ['\u09AA\u09B0\u09C7\u09B0 \u0995\u09BE\u099C: {name}', 'Next: {name}'],
+  'tmDueTomorrow': ['\u0995\u09BE\u09B2', 'Tomorrow'],
+  'tmDueYesterday': ['\u0997\u09A4\u0995\u09BE\u09B2', 'Yesterday'],
+  'tmMoreSteps': ['\u0986\u09B0\u0993 {n}\u099F\u09BF \u09A7\u09BE\u09AA', '{n} more steps'],
+  'tmAllDone': ['\u09B8\u09AC \u0995\u09BE\u099C \u09B6\u09C7\u09B7', 'All done'],
 };

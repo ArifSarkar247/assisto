@@ -493,7 +493,13 @@ class EstimateComputeView(APIView):
         inputs = (request.data or {}).get("inputs") or {}
         if not isinstance(inputs, dict):
             inputs = {}
-        return Response(ET.compute(tid, inputs, estimate_rates(), req_lang(request)))
+        official = None
+        if any(t == tid for t, _l in ET.OFFICIAL_LINES):
+            # vision-8: owner-entered official prices (TCB / DAM), read once
+            from . import official_prices as OP
+            official = OP.resolver()
+        return Response(ET.compute(tid, inputs, estimate_rates(), req_lang(request),
+                                   official=official))
 
 
 # ============================================================ daily planner

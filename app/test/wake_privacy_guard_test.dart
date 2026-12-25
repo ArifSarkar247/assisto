@@ -103,6 +103,31 @@ void main() {
     expect(eng.contains('FileInputStream'), isTrue);
   });
 
+  test('mock-02: the wake history keeps the time only; CI audio is debug-only', () {
+    final log = _code('$_kt/WakeLog.kt');
+    final feed = _code('$_kt/WakeDebugFeed.kt');
+    for (final (name, code) in [('WakeLog', log), ('WakeDebugFeed', feed)]) {
+      for (final bad in [
+        'java.net', 'HttpURLConnection', 'okhttp', 'Socket', 'URL(',
+        'FileOutputStream', 'writeBytes', 'MediaRecorder', 'AudioRecord',
+        'sendBroadcast', 'ContentResolver', 'File(',
+      ]) {
+        expect(code.contains(bad), isFalse, reason: '$name must not use $bad');
+      }
+    }
+    // one history entry = its id + time, nothing else
+    final puts = RegExp(r'\.put\("(\w+)"').allMatches(log).map((m) => m.group(1)).toSet();
+    expect(puts, {'id', 't'});
+    // a release build refuses every CI hook
+    expect('return "refused:not_debuggable"'.allMatches(feed).length, 2);
+    expect(feed, contains('FLAG_DEBUGGABLE'));
+    final svc = _code('$_kt/WakeWordService.kt');
+    expect(svc, contains('if (WakeDebugFeed.on) {'));
+    // self-test detections are counted, never logged, never open Voice
+    expect(log, contains('if (test) return'));
+    expect(svc, contains('if (test) return'));
+  });
+
   test('turning it off stops the service at once (native contract)', () {
     final svc = _code('$_kt/WakeWordService.kt');
     final stop = svc.substring(svc.indexOf('fun stop(ctx: Context)'));

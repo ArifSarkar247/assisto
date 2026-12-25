@@ -242,10 +242,17 @@ class _KidAudioScreenState extends State<KidAudioScreen>
   Widget _parentCard(AppLocalizations t, Map<String, dynamic> c) {
     final active = c['active'] == true;
     return DsCard(key: ValueKey('kau-parent-${c['id']}'), padding: const EdgeInsets.all(Gap.md), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('${c['other_name'] ?? ''}', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: Gap.xs),
-          Text(_stateText(t, c)),
+          Row(children: [
+            DsAvatar(name: '${c['other_name'] ?? ''}', size: 40),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Text('${c['other_name'] ?? ''}',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+          ]),
           const SizedBox(height: Gap.sm),
+          _statePill(_stateText(t, c), active),
+          const SizedBox(height: Gap.md),
           if (active) ...[
             _big(t.kauListen, _busy ? null : () => _listen(c, 'phone'),
                 key: ValueKey('kau-listen-${c['id']}'), icon: Icons.hearing_rounded),
@@ -260,11 +267,38 @@ class _KidAudioScreenState extends State<KidAudioScreen>
           if (c['revoked_at'] == null)
             TextButton(
               key: ValueKey('kau-off-${c['id']}'),
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: DsTokens.of(context).dangerInk),
               onPressed: _busy ? null : () => _act(() => _api.kauRevoke(c['id'] as int), okText: t.kauStateRevoked),
               child: Text(t.kauTurnOff),
             ),
         ]));
+  }
+
+  /// design-1-batch-e: the consent state as a pill — green dot when the
+  /// emergency listen is ready, grey otherwise (it was a plain grey line).
+  Widget _statePill(String text, bool on) {
+    final tk = DsTokens.of(context);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs),
+        decoration: BoxDecoration(
+          color: on ? tk.successBg : tk.cardHighest,
+          borderRadius: BorderRadius.circular(DsRadius.chip),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          DsStatusDot(color: on ? tk.success : tk.muted, size: 8, pulse: false),
+          const SizedBox(width: Gap.xs + Gap.xxs),
+          Flexible(
+            child: Text(text,
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: on ? tk.successInk : tk.text)),
+          ),
+        ]),
+      ),
+    );
   }
 
   Widget _childCard(AppLocalizations t, Map<String, dynamic> c) {
@@ -428,7 +462,6 @@ class _KidAudioScreenState extends State<KidAudioScreen>
                   children: [
                     DsEmptyState(
                       icon: Icons.cloud_off_rounded,
-                      danger: true,
                       title: t.kauLoadFailed,
                       actionLabel: t.kauRetry,
                       onAction: _load,
@@ -441,22 +474,36 @@ class _KidAudioScreenState extends State<KidAudioScreen>
                     padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xl)),
                     children: [
                       Text(t.kauIntro, style: text.bodyMedium),
-                      const SizedBox(height: Gap.md),
+                      // design-1-batch-e: in an emergency the "Listen now"
+                      // card comes first; the rules follow (always visible)
+                      if (_cfg['enabled'] == true) ...[
+                        const SizedBox(height: Gap.lg),
+                        Text(t.kauParentSection, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                        for (final c in mine) ...[
+                          const SizedBox(height: Gap.sm),
+                          _parentCard(t, c),
+                        ],
+                      ],
+                      if (asks.isNotEmpty) ...[
+                        const SizedBox(height: Gap.lg),
+                        Text(t.kauChildSection, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                        for (final c in asks) ...[
+                          const SizedBox(height: Gap.sm),
+                          _childCard(t, c),
+                        ],
+                      ],
+                      const SizedBox(height: Gap.lg),
                       DsCard(padding: const EdgeInsets.all(Gap.md), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                            Text(t.kauRulesTitle, style: text.titleSmall),
+                            Row(children: [
+                              Icon(Icons.verified_user_outlined, size: 20, color: DsTokens.of(context).primaryInk),
+                              const SizedBox(width: Gap.sm),
+                              Expanded(child: Text(t.kauRulesTitle, style: text.titleSmall)),
+                            ]),
                             const SizedBox(height: Gap.xs),
                             Text(t.kauRules, key: const ValueKey('kau-rules')),
                           ])),
-                      if (asks.isNotEmpty) ...[
-                        const SizedBox(height: Gap.lg),
-                        Text(t.kauChildSection, style: text.titleMedium),
-                        for (final c in asks) _childCard(t, c),
-                      ],
                       if (_cfg['enabled'] == true) ...[
                         const SizedBox(height: Gap.lg),
-                        Text(t.kauParentSection, style: text.titleMedium),
-                        for (final c in mine) _parentCard(t, c),
-                        const SizedBox(height: Gap.sm),
                         _setup(t),
                       ],
                       const SizedBox(height: Gap.lg),

@@ -1,0 +1,1158 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q3",
+ "unit": 6,
+ "id": "qur-q3-u06",
+ "version": 1,
+ "title": {
+  "bn": "থামা (ওয়াকফ)",
+  "en": "Stopping (waqf)"
+ },
+ "can_do": {
+  "bn": "আয়াতের শেষে ও চিহ্ন দেখে ঠিকভাবে থামতে পারি।",
+  "en": "I can stop correctly at ayah ends and at the stop signs."
+ },
+ "lessons": [
+  {
+   "id": "qur-q3-u06-l01",
+   "kind": "grammar",
+   "title": {
+    "bn": "থামা",
+    "en": "Stopping"
+   },
+   "explain": {
+    "bn": "থামার সময় শেষ হরফের স্বর বাদ দিয়ে জযম করুন; ⁨ة⁩ থাকলে \"হ\" করে থামুন। ছোট চিহ্ন: ⁨ۘ⁩ ও ⁨ۗ⁩ থামুন, ⁨ۖ⁩ ও ⁨ۚ⁩ চালিয়ে যেতে পারেন। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "When stopping, drop the last vowel and end on a sukun; a ⁨ة⁩ becomes \"h\". Small signs: stop at ⁨ۘ⁩ and ⁨ۗ⁩; at ⁨ۖ⁩ and ⁨ۚ⁩ you may continue. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u06-waqf1",
+     "type": "word",
+     "pos": "q",
+     "target": "مَّأْكُولٍۭ",
+     "pron_bn": "মা’কূ--ল্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 105,
+      "a": 5,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "مَّأْكُولٍۭ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 5
+     },
+     "rule": "waqf"
+    },
+    {
+     "id": "qur-q3-u06-waqf2",
+     "type": "word",
+     "pos": "q",
+     "target": "عَبَدتُّمْ",
+     "pron_bn": "‘আবাত্তুম্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "عَبَدتُّمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "waqf"
+    },
+    {
+     "id": "qur-q3-u06-waqf3",
+     "type": "word",
+     "pos": "q",
+     "target": "مَا خَلَقَ",
+     "pron_bn": "মা- খালাক্ব্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 113,
+      "a": 2,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "مَا خَلَقَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 2
+     },
+     "rule": "waqf"
+    },
+    {
+     "id": "qur-q3-u06-waqf4",
+     "type": "word",
+     "pos": "q",
+     "target": "أَبَابِيلَ",
+     "pron_bn": "আবা-বী--ল্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 105,
+      "a": 3,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "أَبَابِيلَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 3
+     },
+     "rule": "waqf"
+    },
+    {
+     "id": "qur-q3-u06-waqf5",
+     "type": "word",
+     "pos": "q",
+     "target": "تَعْبُدُونَ",
+     "pron_bn": "তা‘বুদূ--ন্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 109,
+      "a": 2,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "تَعْبُدُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 2
+     },
+     "rule": "waqf"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u06-waqf-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨مَّأْكُولٍۭ⁩",
+      "en": "Which tajweed rule is here? ⁨مَّأْكُولٍۭ⁩"
+     },
+     "options": [
+      "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
+      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨مَّأْكُولٍۭ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
+      "en": "⁨مَّأْكُولٍۭ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
+     }
+    },
+    {
+     "id": "qur-q3-u06-waqf-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨عَبَدتُّمْ⁩",
+      "en": "Which tajweed rule is here? ⁨عَبَدتُّمْ⁩"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨عَبَدتُّمْ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
+      "en": "⁨عَبَدتُّمْ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
+     }
+    },
+    {
+     "id": "qur-q3-u06-waqf-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨مَا خَلَقَ⁩",
+      "en": "How is it read? ⁨مَا خَلَقَ⁩"
+     },
+     "options": [
+      "মা- খালাক্ব্‌",
+      "মা’কূ--ল্‌",
+      "‘আবাত্তুম্‌",
+      "আবা-বী--ল্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌",
+      "en": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u06-l02",
+   "kind": "grammar",
+   "title": {
+    "bn": "দুই যবরে থামা",
+    "en": "Stopping on fathatan"
+   },
+   "explain": {
+    "bn": "দুই যবরে থামলে \"ন\" বাদ দিয়ে \"আ\" ২ মাত্রা টেনে থামুন। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Stopping on fathatan drops the n and stretches \"a\" for 2 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u06-maddiwad1",
+     "type": "word",
+     "pos": "q",
+     "target": "تَوَّابًۢا",
+     "pron_bn": "তাওয়্‌ওয়া-বা-",
+     "bn": "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান",
+     "en": "Madd iwad — stopping on fathatan gives a long a",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       7,
+       7
+      ]
+     },
+     "say": "تَوَّابًۢا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "rule": "madd_iwad"
+    },
+    {
+     "id": "qur-q3-u06-maddiwad2",
+     "type": "word",
+     "pos": "q",
+     "target": "كَانَ تَوَّابًۢا",
+     "pron_bn": "কা-না তাওয়্‌ওয়া-বা-",
+     "bn": "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান",
+     "en": "Madd iwad — stopping on fathatan gives a long a",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       6,
+       7
+      ]
+     },
+     "say": "كَانَ تَوَّابًۢا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "rule": "madd_iwad"
+    },
+    {
+     "id": "qur-q3-u06-maddiwad3",
+     "type": "word",
+     "pos": "q",
+     "target": "طُوًى",
+     "pron_bn": "ত্বুওয়া-",
+     "bn": "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান",
+     "en": "Madd iwad — stopping on fathatan gives a long a",
+     "quran": {
+      "s": 79,
+      "a": 16,
+      "w": [
+       5,
+       5
+      ]
+     },
+     "say": "طُوًى",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 79,
+      "a": 16
+     },
+     "rule": "madd_iwad"
+    },
+    {
+     "id": "qur-q3-u06-maddiwad4",
+     "type": "word",
+     "pos": "q",
+     "target": "صَبًّا",
+     "pron_bn": "ছব্বা-",
+     "bn": "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান",
+     "en": "Madd iwad — stopping on fathatan gives a long a",
+     "quran": {
+      "s": 80,
+      "a": 25,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "صَبًّا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 80,
+      "a": 25
+     },
+     "rule": "madd_iwad"
+    },
+    {
+     "id": "qur-q3-u06-maddiwad5",
+     "type": "word",
+     "pos": "q",
+     "target": "شَقًّا",
+     "pron_bn": "শাক্ক্বা-",
+     "bn": "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান",
+     "en": "Madd iwad — stopping on fathatan gives a long a",
+     "quran": {
+      "s": 80,
+      "a": 26,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "شَقًّا",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 80,
+      "a": 26
+     },
+     "rule": "madd_iwad"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u06-maddiwad-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨تَوَّابًۢا⁩",
+      "en": "Which tajweed rule is here? ⁨تَوَّابًۢا⁩"
+     },
+     "options": [
+      "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "চিকন র (তারকীক) / Light ra (tarqiq)",
+      "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
+      "en": "⁨تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
+     }
+    },
+    {
+     "id": "qur-q3-u06-maddiwad-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كَانَ تَوَّابًۢا⁩",
+      "en": "Which tajweed rule is here? ⁨كَانَ تَوَّابًۢا⁩"
+     },
+     "options": [
+      "মাদ্দে বাদাল — হামযার পরে মাদ্দ, ২ মাত্রা / Madd badal — madd after a hamza, 2 counts",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨كَانَ تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
+      "en": "⁨كَانَ تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
+     }
+    },
+    {
+     "id": "qur-q3-u06-maddiwad-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨طُوًى⁩",
+      "en": "How is it read? ⁨طُوًى⁩"
+     },
+     "options": [
+      "ছব্বা-",
+      "ত্বুওয়া-",
+      "শাক্ক্বা-",
+      "মা’কূ--ল্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨طُوًى⁩ = ত্বুওয়া-",
+      "en": "⁨طُوًى⁩ = ত্বুওয়া-"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u06-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "থামায় কলকলা",
+    "en": "Bounce when stopping"
+   },
+   "explain": {
+    "bn": "থামার হরফ ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ হলে বড় কলকলা দিয়ে থামুন। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "If the stopping letter is ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩, stop with the strong bounce. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u06-qalqalahkubra1",
+     "type": "word",
+     "pos": "q",
+     "target": "وَمَا كَسَبَ",
+     "pron_bn": "ওয়ামা- কাসাব্‌",
+     "bn": "বড় কলকলা — থামার সময় জোরালো ধাক্কা",
+     "en": "Strong qalqalah — a stronger bounce when stopping",
+     "quran": {
+      "s": 111,
+      "a": 2,
+      "w": [
+       4,
+       5
+      ]
+     },
+     "say": "وَمَا كَسَبَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 2
+     },
+     "rule": "qalqalah_kubra"
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra2",
+     "type": "word",
+     "pos": "q",
+     "target": "ذَاتَ لَهَبٍ",
+     "pron_bn": "যা-তা লাহাব্‌",
+     "bn": "বড় কলকলা — থামার সময় জোরালো ধাক্কা",
+     "en": "Strong qalqalah — a stronger bounce when stopping",
+     "quran": {
+      "s": 111,
+      "a": 3,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "ذَاتَ لَهَبٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 3
+     },
+     "rule": "qalqalah_kubra"
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra3",
+     "type": "word",
+     "pos": "q",
+     "target": "إِذَا وَقَبَ",
+     "pron_bn": "ইযা- ওয়াক্বব্‌",
+     "bn": "বড় কলকলা — থামার সময় জোরালো ধাক্কা",
+     "en": "Strong qalqalah — a stronger bounce when stopping",
+     "quran": {
+      "s": 113,
+      "a": 3,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "إِذَا وَقَبَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 3
+     },
+     "rule": "qalqalah_kubra"
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra4",
+     "type": "word",
+     "pos": "q",
+     "target": "إِذَا حَسَدَ",
+     "pron_bn": "ইযা- হাসাদ্‌",
+     "bn": "বড় কলকলা — থামার সময় জোরালো ধাক্কা",
+     "en": "Strong qalqalah — a stronger bounce when stopping",
+     "quran": {
+      "s": 113,
+      "a": 5,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "إِذَا حَسَدَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 113,
+      "a": 5
+     },
+     "rule": "qalqalah_kubra"
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra5",
+     "type": "word",
+     "pos": "q",
+     "target": "وَسَقَ",
+     "pron_bn": "ওয়াসাক্ব্‌",
+     "bn": "বড় কলকলা — থামার সময় জোরালো ধাক্কা",
+     "en": "Strong qalqalah — a stronger bounce when stopping",
+     "quran": {
+      "s": 84,
+      "a": 17,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "وَسَقَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 84,
+      "a": 17
+     },
+     "rule": "qalqalah_kubra"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u06-qalqalahkubra-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَمَا كَسَبَ⁩",
+      "en": "Which tajweed rule is here? ⁨وَمَا كَسَبَ⁩"
+     },
+     "options": [
+      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨وَمَا كَسَبَ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+      "en": "⁨وَمَا كَسَبَ⁩: Strong qalqalah — a stronger bounce when stopping."
+     }
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ذَاتَ لَهَبٍ⁩",
+      "en": "Which tajweed rule is here? ⁨ذَاتَ لَهَبٍ⁩"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "⁨ذَاتَ لَهَبٍ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+      "en": "⁨ذَاتَ لَهَبٍ⁩: Strong qalqalah — a stronger bounce when stopping."
+     }
+    },
+    {
+     "id": "qur-q3-u06-qalqalahkubra-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨إِذَا وَقَبَ⁩",
+      "en": "How is it read? ⁨إِذَا وَقَبَ⁩"
+     },
+     "options": [
+      "মা’কূ--ল্‌",
+      "‘আবাত্তুম্‌",
+      "ইযা- ওয়াক্বব্‌",
+      "মা- খালাক্ব্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨إِذَا وَقَبَ⁩ = ইযা- ওয়াক্বব্‌",
+      "en": "⁨إِذَا وَقَبَ⁩ = ইযা- ওয়াক্বব্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u06-l04",
+   "kind": "grammar",
+   "title": {
+    "bn": "থামায় মাদ্দ",
+    "en": "Madd when stopping"
+   },
+   "explain": {
+    "bn": "থামার আগের হরফ মাদ্দের হলে ২/৪/৬ মাত্রা টানুন। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "If the letter before the stop is a madd letter, stretch 2/4/6 counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+   },
+   "items": [
+    {
+     "id": "qur-q3-u06-maddarid1",
+     "type": "word",
+     "pos": "q",
+     "target": "وَلِىَ دِينِ",
+     "pron_bn": "ওয়ালিয়া দী--ন্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 109,
+      "a": 6,
+      "w": [
+       2,
+       3
+      ]
+     },
+     "say": "وَلِىَ دِينِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 6
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u06-maddarid2",
+     "type": "word",
+     "pos": "q",
+     "target": "فِى تَضْلِيلٍ",
+     "pron_bn": "ফী- তাদ্ব্‌লী--ল্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 105,
+      "a": 2,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "فِى تَضْلِيلٍ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 105,
+      "a": 2
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u06-maddarid3",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْمَاعُونَ",
+     "pron_bn": "আল্‌মা-‘ঊ--ন্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 107,
+      "a": 7,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "ٱلْمَاعُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 107,
+      "a": 7
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u06-maddarid4",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْكَـٰفِرُونَ",
+     "pron_bn": "আল্‌কা-ফিরূ--ন্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 109,
+      "a": 1,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "ٱلْكَـٰفِرُونَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 1
+     },
+     "rule": "madd_arid"
+    },
+    {
+     "id": "qur-q3-u06-maddarid5",
+     "type": "word",
+     "pos": "q",
+     "target": "ٱلْمُسْتَقِيمَ",
+     "pron_bn": "আল্‌মুস্‌তাক্বী--ম্‌",
+     "bn": "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা",
+     "en": "Madd arid — stopping makes it 2/4/6 counts",
+     "quran": {
+      "s": 1,
+      "a": 6,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "ٱلْمُسْتَقِيمَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 6
+     },
+     "rule": "madd_arid"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q3-u06-maddarid-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَلِىَ دِينِ⁩",
+      "en": "Which tajweed rule is here? ⁨وَلِىَ دِينِ⁩"
+     },
+     "options": [
+      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "⁨وَلِىَ دِينِ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+      "en": "⁨وَلِىَ دِينِ⁩: Madd arid — stopping makes it 2/4/6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u06-maddarid-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨فِى تَضْلِيلٍ⁩",
+      "en": "Which tajweed rule is here? ⁨فِى تَضْلِيلٍ⁩"
+     },
+     "options": [
+      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
+      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨فِى تَضْلِيلٍ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+      "en": "⁨فِى تَضْلِيلٍ⁩: Madd arid — stopping makes it 2/4/6 counts."
+     }
+    },
+    {
+     "id": "qur-q3-u06-maddarid-px",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨ٱلْمَاعُونَ⁩",
+      "en": "How is it read? ⁨ٱلْمَاعُونَ⁩"
+     },
+     "options": [
+      "মা- খালাক্ব্‌",
+      "আবা-বী--ল্‌",
+      "তা‘বুদূ--ন্‌",
+      "আল্‌মা-‘ঊ--ন্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "⁨ٱلْمَاعُونَ⁩ = আল্‌মা-‘ঊ--ন্‌",
+      "en": "⁨ٱلْمَاعُونَ⁩ = আল্‌মা-‘ঊ--ন্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q3-u06-l05",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নিয়ম মেনে পড়া",
+    "en": "Speaking: read with the rules"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই উদাহরণগুলো নিয়ম মেনে পড়ুন।",
+    "en": "Hold the mic and read these examples applying the rules."
+   },
+   "checks": [
+    {
+     "any": [
+      "مَّأْكُولٍۭ"
+     ],
+     "bn": "মা’কূ--ল্‌ পড়েছেন",
+     "en": "You read ⁨مَّأْكُولٍۭ⁩"
+    },
+    {
+     "any": [
+      "عَبَدتُّمْ"
+     ],
+     "bn": "‘আবাত্তুম্‌ পড়েছেন",
+     "en": "You read ⁨عَبَدتُّمْ⁩"
+    },
+    {
+     "any": [
+      "مَا خَلَقَ"
+     ],
+     "bn": "মা- খালাক্ব্‌ পড়েছেন",
+     "en": "You read ⁨مَا خَلَقَ⁩"
+    },
+    {
+     "any": [
+      "أَبَابِيلَ"
+     ],
+     "bn": "আবা-বী--ল্‌ পড়েছেন",
+     "en": "You read ⁨أَبَابِيلَ⁩"
+    }
+   ],
+   "model": {
+    "target": "مَّأْكُولٍۭ · عَبَدتُّمْ",
+    "bn": "মা’কূ--ল্‌ - ‘আবাত্তুম্‌",
+    "en": "Read with the tajweed rules"
+   },
+   "items": [
+    {
+     "id": "qur-q3-u06-sp1",
+     "type": "word",
+     "pos": "q",
+     "target": "لَهَبٍ وَتَبَّ",
+     "pron_bn": "লাহাবিঁও ওয়াতাব্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       7,
+       8
+      ]
+     },
+     "say": "لَهَبٍ وَتَبَّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "rule": "waqf"
+    },
+    {
+     "id": "qur-q3-u06-sp2",
+     "type": "word",
+     "pos": "q",
+     "target": "مَّا عَبَدتُّمْ",
+     "pron_bn": "মা- ‘আবাত্তুম্‌",
+     "bn": "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম",
+     "en": "Stopping (waqf) — drop the last vowel, end on sukun",
+     "quran": {
+      "s": 109,
+      "a": 4,
+      "w": [
+       3,
+       4
+      ]
+     },
+     "say": "مَّا عَبَدتُّمْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 109,
+      "a": 4
+     },
+     "rule": "waqf"
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q3-u06-t01",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨مَّأْكُولٍۭ⁩",
+     "en": "Which tajweed rule is here? ⁨مَّأْكُولٍۭ⁩"
+    },
+    "options": [
+     "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+     "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨مَّأْكُولٍۭ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
+     "en": "⁨مَّأْكُولٍۭ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t02",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨تَوَّابًۢا⁩",
+     "en": "Which tajweed rule is here? ⁨تَوَّابًۢا⁩"
+    },
+    "options": [
+     "মোটা র (তাফখীম) / Heavy ra (tafkhim)",
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "চিকন র (তারকীক) / Light ra (tarqiq)",
+     "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
+     "en": "⁨تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t03",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَمَا كَسَبَ⁩",
+     "en": "Which tajweed rule is here? ⁨وَمَا كَسَبَ⁩"
+    },
+    "options": [
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+     "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨وَمَا كَسَبَ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+     "en": "⁨وَمَا كَسَبَ⁩: Strong qalqalah — a stronger bounce when stopping."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَلِىَ دِينِ⁩",
+     "en": "Which tajweed rule is here? ⁨وَلِىَ دِينِ⁩"
+    },
+    "options": [
+     "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
+     "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
+     "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨وَلِىَ دِينِ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+     "en": "⁨وَلِىَ دِينِ⁩: Madd arid — stopping makes it 2/4/6 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨عَبَدتُّمْ⁩",
+     "en": "Which tajweed rule is here? ⁨عَبَدتُّمْ⁩"
+    },
+    "options": [
+     "থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম / Stopping (waqf) — drop the last vowel, end on sukun",
+     "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨عَبَدتُّمْ⁩: থামা (ওয়াকফ) — শেষ হরকত বাদ দিয়ে জযম।",
+     "en": "⁨عَبَدتُّمْ⁩: Stopping (waqf) — drop the last vowel, end on sukun."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كَانَ تَوَّابًۢا⁩",
+     "en": "Which tajweed rule is here? ⁨كَانَ تَوَّابًۢا⁩"
+    },
+    "options": [
+     "মাদ্দে লাযিম — ৬ মাত্রা / Madd lazim — 6 counts",
+     "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
+     "মাদ্দে লীন — নরম আও/আই / Madd leen — the soft aw/ay"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨كَانَ تَوَّابًۢا⁩: মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান।",
+     "en": "⁨كَانَ تَوَّابًۢا⁩: Madd iwad — stopping on fathatan gives a long a."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ذَاتَ لَهَبٍ⁩",
+     "en": "Which tajweed rule is here? ⁨ذَاتَ لَهَبٍ⁩"
+    },
+    "options": [
+     "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
+     "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
+     "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
+     "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨ذَاتَ لَهَبٍ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+     "en": "⁨ذَاتَ لَهَبٍ⁩: Strong qalqalah — a stronger bounce when stopping."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨فِى تَضْلِيلٍ⁩",
+     "en": "Which tajweed rule is here? ⁨فِى تَضْلِيلٍ⁩"
+    },
+    "options": [
+     "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
+     "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
+     "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
+     "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨فِى تَضْلِيلٍ⁩: মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা।",
+     "en": "⁨فِى تَضْلِيلٍ⁩: Madd arid — stopping makes it 2/4/6 counts."
+    }
+   },
+   {
+    "id": "qur-q3-u06-t09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨مَا خَلَقَ⁩",
+     "en": "How is it read? ⁨مَا خَلَقَ⁩"
+    },
+    "options": [
+     "মা- খালাক্ব্‌",
+     "মা’কূ--ল্‌",
+     "‘আবাত্তুম্‌",
+     "আবা-বী--ল্‌"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌",
+     "en": "⁨مَا خَلَقَ⁩ = মা- খালাক্ব্‌"
+    }
+   },
+   {
+    "id": "qur-q3-u06-t10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨طُوًى⁩",
+     "en": "How is it read? ⁨طُوًى⁩"
+    },
+    "options": [
+     "ছব্বা-",
+     "ত্বুওয়া-",
+     "শাক্ক্বা-",
+     "ওয়ামা- কাসাব্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨طُوًى⁩ = ত্বুওয়া-",
+     "en": "⁨طُوًى⁩ = ত্বুওয়া-"
+    }
+   },
+   {
+    "id": "qur-q3-u06-t11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "\"থামা\" নিয়মটি এই ইউনিটে শেখা হয়েছে।",
+     "en": "\"Stopping\" was taught in this unit."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "থামা: থামার সময় শেষ হরফের স্বর বাদ দিয়ে জযম করুন; ⁨ة⁩ থাকলে \"হ\" কর…",
+     "en": "Stopping: When stopping, drop the last vowel and end on a sukun; a ⁨ة⁩ b…"
+    }
+   },
+   {
+    "id": "qur-q3-u06-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "আয়াতের শব্দগুলো ক্রমে সাজান",
+     "en": "Put the ayah's words in order"
+    },
+    "answer": [
+     "فَجَعَلَهُمْ",
+     "كَعَصْفٍ",
+     "مَّأْكُولٍۭ"
+    ],
+    "explain": {
+     "bn": "ঠিক ক্রম: ⁨فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ⁩",
+     "en": "Right order: ⁨فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ⁩"
+    }
+   }
+  ]
+ }
+}

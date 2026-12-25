@@ -12,8 +12,12 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: design-shots-${{ github.ref }}
-  cancel-in-progress: true
+  # ci-throughput 25 Dec (owner order 018): benches/measurements share ONE group so at most one
+  # runs at a time and they never crowd out gates/checks. GitHub keeps one pending run per group
+  # (a newer pending bench replaces an older pending one) — re-dispatch if yours shows cancelled.
+  # Scheduled nightlies get a group of their own and are never cancelled.
+  group: ${{ github.event_name == 'schedule' && format('bench-nightly-{0}', github.run_id) || 'bench-measure' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -23,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SHOTS: p1_agent_home,p1_agent_first_run,p1_agent_inbox,p1_agent_chat,photo_studio_free_empty,photo_studio_free_enhanced,photo_studio_pb_cards,bkg_first_run,bkg_today,bkg_book_pick,food_cal,food_cal_empty,food_cal_fail
+      SHOTS: blood_setup
     steps:
       - uses: actions/checkout@v4
         with:

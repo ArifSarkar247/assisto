@@ -1,0 +1,1685 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 3,
+ "id": "de-a1-u03",
+ "version": 1,
+ "title": {
+  "bn": "পরিবার ও বন্ধু",
+  "en": "Family and friends"
+ },
+ "can_do": {
+  "bn": "পরিবারের সদস্যদের পরিচয় দিতে পারবেন, বৈবাহিক অবস্থা বলতে পারবেন, কাউকে ছোট করে বর্ণনা করতে পারবেন, আর der/die/das, ein/eine ও mein/dein/sein/ihr/Ihr ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Introduce your family members, say your marital status, describe people briefly, and use der/die/das, ein/eine and mein/dein/sein/ihr/Ihr correctly."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরিবারের সদস্য",
+    "en": "Words: family members"
+   },
+   "intro": {
+    "bn": "প্রতিটি শব্দ আর্টিকেলসহ শিখুন: der Vater, die Mutter, das Kind। বহুবচনও একসাথে মুখস্থ করুন।",
+    "en": "Learn every word with its article: der Vater, die Mutter, das Kind. Learn the plural at the same time."
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Familie",
+     "pron_bn": "ডি ফামিলিয়ে",
+     "bn": "পরিবার",
+     "en": "family",
+     "gender": "f",
+     "plural": "die Familien",
+     "example": {
+      "target": "Meine Familie wohnt in Sylhet.",
+      "bn": "আমার পরিবার সিলেটে থাকে।",
+      "en": "My family lives in Sylhet."
+     }
+    },
+    {
+     "id": "de-a1-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vater",
+     "pron_bn": "ডের ফাটার",
+     "bn": "বাবা",
+     "en": "father",
+     "gender": "m",
+     "plural": "die Väter",
+     "example": {
+      "target": "Mein Vater heißt Kamal.",
+      "bn": "আমার বাবার নাম কামাল।",
+      "en": "My father's name is Kamal."
+     }
+    },
+    {
+     "id": "de-a1-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mutter",
+     "pron_bn": "ডি মুটার",
+     "bn": "মা",
+     "en": "mother",
+     "gender": "f",
+     "plural": "die Mütter",
+     "example": {
+      "target": "Meine Mutter ist fünfzig Jahre alt.",
+      "bn": "আমার মায়ের বয়স ৫০ বছর।",
+      "en": "My mother is 50 years old."
+     }
+    },
+    {
+     "id": "de-a1-u03-v04",
+     "type": "phrase",
+     "pos": "noun",
+     "target": "die Eltern",
+     "pron_bn": "ডি এলটার্ন",
+     "bn": "মা-বাবা",
+     "en": "parents",
+     "plural": "die Eltern",
+     "plural_only": true,
+     "note": {
+      "bn": "শুধু বহুবচনে ব্যবহার হয়, আর্টিকেল সবসময় die।",
+      "en": "Used only in the plural; the article is always die."
+     },
+     "example": {
+      "target": "Meine Eltern wohnen in Dhaka.",
+      "bn": "আমার মা-বাবা ঢাকায় থাকেন।",
+      "en": "My parents live in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bruder",
+     "pron_bn": "ডের ব্রুডার",
+     "bn": "ভাই",
+     "en": "brother",
+     "gender": "m",
+     "plural": "die Brüder",
+     "example": {
+      "target": "Mein Bruder wohnt in Chittagong.",
+      "bn": "আমার ভাই চট্টগ্রামে থাকে।",
+      "en": "My brother lives in Chittagong."
+     }
+    },
+    {
+     "id": "de-a1-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schwester",
+     "pron_bn": "ডি শভেস্টার",
+     "bn": "বোন",
+     "en": "sister",
+     "gender": "f",
+     "plural": "die Schwestern",
+     "example": {
+      "target": "Meine Schwester heißt Rupa.",
+      "bn": "আমার বোনের নাম রুপা।",
+      "en": "My sister's name is Rupa."
+     }
+    },
+    {
+     "id": "de-a1-u03-v07",
+     "type": "phrase",
+     "pos": "noun",
+     "target": "die Geschwister",
+     "pron_bn": "ডি গেশভিস্টার",
+     "bn": "ভাই-বোন",
+     "en": "siblings",
+     "plural": "die Geschwister",
+     "plural_only": true,
+     "note": {
+      "bn": "শুধু বহুবচনে ব্যবহার হয়, আর্টিকেল সবসময় die।",
+      "en": "Used only in the plural; the article is always die."
+     },
+     "example": {
+      "target": "Ich habe drei Geschwister.",
+      "bn": "আমার তিন ভাই-বোন।",
+      "en": "I have three siblings."
+     }
+    },
+    {
+     "id": "de-a1-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sohn",
+     "pron_bn": "ডের জোন",
+     "bn": "ছেলে (সন্তান)",
+     "en": "son",
+     "gender": "m",
+     "plural": "die Söhne",
+     "example": {
+      "target": "Mein Sohn ist sieben Jahre alt.",
+      "bn": "আমার ছেলের বয়স ৭ বছর।",
+      "en": "My son is 7 years old."
+     }
+    },
+    {
+     "id": "de-a1-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tochter",
+     "pron_bn": "ডি টখটার",
+     "bn": "মেয়ে (সন্তান)",
+     "en": "daughter",
+     "gender": "f",
+     "plural": "die Töchter",
+     "example": {
+      "target": "Unsere Tochter heißt Sumi.",
+      "bn": "আমাদের মেয়ের নাম সুমি।",
+      "en": "Our daughter's name is Sumi."
+     }
+    },
+    {
+     "id": "de-a1-u03-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Kind",
+     "pron_bn": "দাস কিন্ট",
+     "bn": "শিশু, সন্তান",
+     "en": "child",
+     "gender": "n",
+     "plural": "die Kinder",
+     "example": {
+      "target": "Wir haben zwei Kinder.",
+      "bn": "আমাদের দুটি সন্তান।",
+      "en": "We have two children."
+     }
+    },
+    {
+     "id": "de-a1-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Großvater",
+     "pron_bn": "ডের গ্রোসফাটার",
+     "bn": "দাদা / নানা",
+     "en": "grandfather",
+     "gender": "m",
+     "plural": "die Großväter",
+     "example": {
+      "target": "Mein Großvater ist achtzig Jahre alt.",
+      "bn": "আমার দাদার বয়স ৮০ বছর।",
+      "en": "My grandfather is 80 years old."
+     }
+    },
+    {
+     "id": "de-a1-u03-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Großmutter",
+     "pron_bn": "ডি গ্রোসমুটার",
+     "bn": "দাদি / নানি",
+     "en": "grandmother",
+     "gender": "f",
+     "plural": "die Großmütter",
+     "example": {
+      "target": "Meine Großmutter wohnt in Rajshahi.",
+      "bn": "আমার দাদি রাজশাহীতে থাকেন।",
+      "en": "My grandmother lives in Rajshahi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বন্ধু, বৈবাহিক অবস্থা ও মানুষের বর্ণনা",
+    "en": "Words: friends, marital status and describing people"
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mann",
+     "pron_bn": "ডের মান",
+     "bn": "পুরুষ; স্বামী",
+     "en": "man; husband",
+     "gender": "m",
+     "plural": "die Männer",
+     "example": {
+      "target": "Mein Mann arbeitet in Frankfurt.",
+      "bn": "আমার স্বামী ফ্রাংকফুর্টে কাজ করেন।",
+      "en": "My husband works in Frankfurt."
+     }
+    },
+    {
+     "id": "de-a1-u03-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Frau",
+     "pron_bn": "ডি ফ্রাউ",
+     "bn": "মহিলা; স্ত্রী",
+     "en": "woman; wife",
+     "gender": "f",
+     "plural": "die Frauen",
+     "example": {
+      "target": "Das ist meine Frau Ayesha.",
+      "bn": "ইনি আমার স্ত্রী আয়েশা।",
+      "en": "This is my wife Ayesha."
+     }
+    },
+    {
+     "id": "de-a1-u03-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Freund",
+     "pron_bn": "ডের ফ্রয়ন্ট",
+     "bn": "বন্ধু (ছেলে); বয়ফ্রেন্ড",
+     "en": "friend (male); boyfriend",
+     "gender": "m",
+     "plural": "die Freunde",
+     "example": {
+      "target": "Das ist mein Freund Nabil.",
+      "bn": "এ আমার বন্ধু নাবিল।",
+      "en": "This is my friend Nabil."
+     }
+    },
+    {
+     "id": "de-a1-u03-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Freundin",
+     "pron_bn": "ডি ফ্রয়ন্ডিন",
+     "bn": "বান্ধবী; গার্লফ্রেন্ড",
+     "en": "friend (female); girlfriend",
+     "gender": "f",
+     "plural": "die Freundinnen",
+     "example": {
+      "target": "Meine Freundin wohnt in Bremen.",
+      "bn": "আমার বান্ধবী ব্রেমেনে থাকে।",
+      "en": "My friend lives in Bremen."
+     }
+    },
+    {
+     "id": "de-a1-u03-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "verheiratet",
+     "pron_bn": "ফেয়ারহাইরাটেট",
+     "bn": "বিবাহিত",
+     "en": "married",
+     "example": {
+      "target": "Ich bin verheiratet.",
+      "bn": "আমি বিবাহিত।",
+      "en": "I am married."
+     }
+    },
+    {
+     "id": "de-a1-u03-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "ledig",
+     "pron_bn": "লেডিশ",
+     "bn": "অবিবাহিত",
+     "en": "single (unmarried)",
+     "example": {
+      "target": "Mein Bruder ist ledig.",
+      "bn": "আমার ভাই অবিবাহিত।",
+      "en": "My brother is single."
+     }
+    },
+    {
+     "id": "de-a1-u03-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "geschieden",
+     "pron_bn": "গেশীডেন",
+     "bn": "তালাকপ্রাপ্ত",
+     "en": "divorced",
+     "example": {
+      "target": "Herr Weber ist geschieden.",
+      "bn": "জনাব ভেবার তালাকপ্রাপ্ত।",
+      "en": "Mr Weber is divorced."
+     }
+    },
+    {
+     "id": "de-a1-u03-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "groß",
+     "pron_bn": "গ্রোস",
+     "bn": "লম্বা; বড়",
+     "en": "tall; big",
+     "example": {
+      "target": "Mein Vater ist groß.",
+      "bn": "আমার বাবা লম্বা।",
+      "en": "My father is tall."
+     }
+    },
+    {
+     "id": "de-a1-u03-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "klein",
+     "pron_bn": "ক্লাইন",
+     "bn": "খাটো; ছোট",
+     "en": "short; small",
+     "example": {
+      "target": "Meine Schwester ist noch klein.",
+      "bn": "আমার বোন এখনো ছোট।",
+      "en": "My sister is still small."
+     }
+    },
+    {
+     "id": "de-a1-u03-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "jung",
+     "pron_bn": "ইয়ুং",
+     "bn": "তরুণ, কম বয়সী",
+     "en": "young",
+     "example": {
+      "target": "Meine Mutter ist noch jung.",
+      "bn": "আমার মা এখনো কম বয়সী।",
+      "en": "My mother is still young."
+     }
+    },
+    {
+     "id": "de-a1-u03-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "nett",
+     "pron_bn": "নেট",
+     "bn": "ভালো, অমায়িক",
+     "en": "nice, kind",
+     "example": {
+      "target": "Meine Freundin ist sehr nett.",
+      "bn": "আমার বান্ধবী খুব অমায়িক।",
+      "en": "My friend is very nice."
+     }
+    },
+    {
+     "id": "de-a1-u03-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "lustig",
+     "pron_bn": "লুস্টিশ",
+     "bn": "মজার, হাসিখুশি",
+     "en": "funny, cheerful",
+     "example": {
+      "target": "Mein Großvater ist sehr lustig.",
+      "bn": "আমার দাদা খুব মজার মানুষ।",
+      "en": "My grandfather is very funny."
+     }
+    },
+    {
+     "id": "de-a1-u03-vb01",
+     "type": "word",
+     "pos": "verb",
+     "target": "leben",
+     "pron_bn": "লেবেন",
+     "bn": "বাস করা, বেঁচে থাকা",
+     "en": "to live",
+     "conj": {
+      "ich": "lebe",
+      "du": "lebst",
+      "er": "lebt",
+      "wir": "leben",
+      "ihr": "lebt",
+      "sie_pl": "leben"
+     },
+     "example": {
+      "target": "Meine Großeltern leben in Khulna.",
+      "bn": "আমার দাদা-দাদি খুলনায় থাকেন।",
+      "en": "My grandparents live in Khulna."
+     }
+    },
+    {
+     "id": "de-a1-u03-vb02",
+     "type": "word",
+     "pos": "verb",
+     "target": "besuchen",
+     "pron_bn": "বেজুখেন",
+     "bn": "দেখতে যাওয়া, বেড়াতে যাওয়া",
+     "en": "to visit",
+     "conj": {
+      "ich": "besuche",
+      "du": "besuchst",
+      "er": "besucht",
+      "wir": "besuchen",
+      "ihr": "besucht",
+      "sie_pl": "besuchen"
+     },
+     "example": {
+      "target": "Ich besuche meine Eltern in Dhaka.",
+      "bn": "আমি ঢাকায় মা-বাবাকে দেখতে যাই।",
+      "en": "I visit my parents in Dhaka."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: পরিবার নিয়ে কথা",
+    "en": "Useful phrases: talking about family"
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du Geschwister?",
+     "pron_bn": "হাস্ট ডু গেশভিস্টার",
+     "bn": "তোমার কি ভাই-বোন আছে?",
+     "en": "Do you have brothers or sisters?",
+     "example": {
+      "target": "Rafi, hast du Geschwister?",
+      "bn": "রাফি, তোমার কি ভাই-বোন আছে?",
+      "en": "Rafi, do you have brothers or sisters?"
+     }
+    },
+    {
+     "id": "de-a1-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe einen Bruder und eine Schwester.",
+     "pron_bn": "ইশ হাবে আইনেন ব্রুডার উন্ট আইনে শভেস্টার",
+     "bn": "আমার এক ভাই আর এক বোন আছে।",
+     "en": "I have a brother and a sister.",
+     "example": {
+      "target": "Ich habe einen Bruder und eine Schwester in Khulna.",
+      "bn": "খুলনায় আমার এক ভাই আর এক বোন আছে।",
+      "en": "I have a brother and a sister in Khulna."
+     }
+    },
+    {
+     "id": "de-a1-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin Einzelkind.",
+     "pron_bn": "ইশ বিন আইনৎসেলকিন্ট",
+     "bn": "আমি বাবা-মায়ের একমাত্র সন্তান।",
+     "en": "I am an only child.",
+     "example": {
+      "target": "Ich habe keine Geschwister, ich bin Einzelkind.",
+      "bn": "আমার কোনো ভাই-বোন নেই, আমি একমাত্র সন্তান।",
+      "en": "I have no brothers or sisters, I am an only child."
+     }
+    },
+    {
+     "id": "de-a1-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sind Sie verheiratet?",
+     "pron_bn": "জিন্ট জি ফেয়ারহাইরাটেট",
+     "bn": "আপনি কি বিবাহিত?",
+     "en": "Are you married?",
+     "example": {
+      "target": "Frau Rahman, sind Sie verheiratet?",
+      "bn": "মিসেস রহমান, আপনি কি বিবাহিত?",
+      "en": "Ms Rahman, are you married?"
+     }
+    },
+    {
+     "id": "de-a1-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie Kinder?",
+     "pron_bn": "হাবেন জি কিন্ডার",
+     "bn": "আপনার কি সন্তান আছে?",
+     "en": "Do you have children?",
+     "example": {
+      "target": "Haben Sie Kinder, Herr Islam?",
+      "bn": "জনাব ইসলাম, আপনার কি সন্তান আছে?",
+      "en": "Do you have children, Mr Islam?"
+     }
+    },
+    {
+     "id": "de-a1-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist meine Familie.",
+     "pron_bn": "ডাস ইস্ট মাইনে ফামিলিয়ে",
+     "bn": "এই আমার পরিবার।",
+     "en": "This is my family.",
+     "example": {
+      "target": "Hier, das ist meine Familie.",
+      "bn": "এই যে, এই আমার পরিবার।",
+      "en": "Here, this is my family."
+     }
+    },
+    {
+     "id": "de-a1-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie heißt deine Mutter?",
+     "pron_bn": "ভি হাইস্ট ডাইনে মুটার",
+     "bn": "তোমার মায়ের নাম কী?",
+     "en": "What is your mother's name?",
+     "example": {
+      "target": "Wie heißt deine Mutter, Mina?",
+      "bn": "মিনা, তোমার মায়ের নাম কী?",
+      "en": "Mina, what is your mother's name?"
+     }
+    },
+    {
+     "id": "de-a1-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie alt ist dein Bruder?",
+     "pron_bn": "ভি আল্ট ইস্ট ডাইন ব্রুডার",
+     "bn": "তোমার ভাইয়ের বয়স কত?",
+     "en": "How old is your brother?",
+     "example": {
+      "target": "Und wie alt ist dein Bruder?",
+      "bn": "আর তোমার ভাইয়ের বয়স কত?",
+      "en": "And how old is your brother?"
+     }
+    },
+    {
+     "id": "de-a1-u03-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Er sieht nett aus.",
+     "pron_bn": "এয়ার জীট নেট আউস",
+     "bn": "তাকে ভালো মানুষ মনে হয়।",
+     "en": "He looks nice.",
+     "example": {
+      "target": "Dein Bruder sieht nett aus.",
+      "bn": "তোমার ভাইকে ভালো মানুষ মনে হয়।",
+      "en": "Your brother looks nice."
+     }
+    },
+    {
+     "id": "de-a1-u03-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wir sind eine große Familie.",
+     "pron_bn": "ভীয়ার জিন্ট আইনে গ্রোসে ফামিলিয়ে",
+     "bn": "আমরা একটা বড় পরিবার।",
+     "en": "We are a big family.",
+     "example": {
+      "target": "Wir sind eine große Familie mit fünf Kindern.",
+      "bn": "আমরা পাঁচ সন্তানের একটা বড় পরিবার।",
+      "en": "We are a big family with five children."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আমার পরিবার",
+    "en": "Full sentences: my family"
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Vater heißt Kamal und ist Lehrer.",
+     "pron_bn": "মাইন ফাটার হাইস্ট কামাল উন্ট ইস্ট লেয়ারার",
+     "bn": "আমার বাবার নাম কামাল, তিনি শিক্ষক।",
+     "en": "My father's name is Kamal and he is a teacher.",
+     "example": {
+      "target": "Mein Vater heißt Kamal und ist Lehrer in Rajshahi.",
+      "bn": "আমার বাবার নাম কামাল, তিনি রাজশাহীতে শিক্ষক।",
+      "en": "My father's name is Kamal and he is a teacher in Rajshahi."
+     }
+    },
+    {
+     "id": "de-a1-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Mutter arbeitet im Krankenhaus.",
+     "pron_bn": "মাইনে মুটার আরবাইটেট ইম ক্রাংকেনহাউস",
+     "bn": "আমার মা হাসপাতালে কাজ করেন।",
+     "en": "My mother works at the hospital.",
+     "example": {
+      "target": "Meine Mutter arbeitet im Krankenhaus in Sylhet.",
+      "bn": "আমার মা সিলেটের হাসপাতালে কাজ করেন।",
+      "en": "My mother works at the hospital in Sylhet."
+     }
+    },
+    {
+     "id": "de-a1-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe zwei Brüder und eine Schwester.",
+     "pron_bn": "ইশ হাবে ৎসভাই ব্রুডার উন্ট আইনে শভেস্টার",
+     "bn": "আমার দুই ভাই আর এক বোন।",
+     "en": "I have two brothers and a sister.",
+     "example": {
+      "target": "Ich habe zwei Brüder und eine Schwester, sie wohnen in Dhaka.",
+      "bn": "আমার দুই ভাই আর এক বোন, তারা ঢাকায় থাকে।",
+      "en": "I have two brothers and a sister, they live in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Schwester ist verheiratet und hat ein Kind.",
+     "pron_bn": "মাইনে শভেস্টার ইস্ট ফেয়ারহাইরাটেট উন্ট হাট আইন কিন্ট",
+     "bn": "আমার বোন বিবাহিত, তার একটা সন্তান আছে।",
+     "en": "My sister is married and has a child.",
+     "example": {
+      "target": "Meine Schwester ist verheiratet und hat ein Kind, einen Sohn.",
+      "bn": "আমার বোন বিবাহিত, তার একটা সন্তান আছে, একটা ছেলে।",
+      "en": "My sister is married and has a child, a son."
+     }
+    },
+    {
+     "id": "de-a1-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Seine Frau kommt aus Deutschland.",
+     "pron_bn": "জাইনে ফ্রাউ কমট আউস ডয়চলান্ট",
+     "bn": "তার স্ত্রী জার্মানি থেকে এসেছেন।",
+     "en": "His wife comes from Germany.",
+     "example": {
+      "target": "Das ist Karim. Seine Frau kommt aus Deutschland.",
+      "bn": "এ করিম। তার স্ত্রী জার্মানি থেকে এসেছেন।",
+      "en": "This is Karim. His wife comes from Germany."
+     }
+    },
+    {
+     "id": "de-a1-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ihre Kinder sind noch klein.",
+     "pron_bn": "ঈরে কিন্ডার জিন্ট নখ ক্লাইন",
+     "bn": "তার সন্তানরা এখনো ছোট।",
+     "en": "Her children are still small.",
+     "example": {
+      "target": "Das ist Frau Akter. Ihre Kinder sind noch klein.",
+      "bn": "ইনি মিসেস আক্তার। তার সন্তানরা এখনো ছোট।",
+      "en": "This is Ms Akter. Her children are still small."
+     }
+    },
+    {
+     "id": "de-a1-u03-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Freund Arif ist groß und sehr nett.",
+     "pron_bn": "মাইন ফ্রয়ন্ট আরিফ ইস্ট গ্রোস উন্ট জেয়ার নেট",
+     "bn": "আমার বন্ধু আরিফ লম্বা আর খুব ভালো।",
+     "en": "My friend Arif is tall and very nice.",
+     "example": {
+      "target": "Mein Freund Arif ist groß und sehr nett, er wohnt in Berlin.",
+      "bn": "আমার বন্ধু আরিফ লম্বা আর খুব ভালো, সে বার্লিনে থাকে।",
+      "en": "My friend Arif is tall and very nice, he lives in Berlin."
+     }
+    },
+    {
+     "id": "de-a1-u03-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Unsere Großeltern leben in Khulna.",
+     "pron_bn": "উনজেরে গ্রোসএলটার্ন লেবেন ইন খুলনা",
+     "bn": "আমাদের দাদা-দাদি খুলনায় থাকেন।",
+     "en": "Our grandparents live in Khulna.",
+     "example": {
+      "target": "Unsere Großeltern leben in Khulna, wir besuchen sie oft.",
+      "bn": "আমাদের দাদা-দাদি খুলনায় থাকেন, আমরা প্রায়ই তাঁদের দেখতে যাই।",
+      "en": "Our grandparents live in Khulna, we often visit them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: der/die/das, ein/eine, mein/dein/sein/ihr ও বহুবচন",
+    "en": "Grammar: der/die/das, ein/eine, mein/dein/sein/ihr and plural"
+   },
+   "explain": {
+    "bn": "১) জার্মানে প্রতিটি নামবাচক শব্দের (noun) একটা লিঙ্গ আছে: der (পুংলিঙ্গ), die (স্ত্রীলিঙ্গ), das (ক্লীবলিঙ্গ)। der Vater, die Mutter, das Kind। লিঙ্গ সবসময় অর্থ দেখে বোঝা যায় না, তাই শব্দের সাথে আর্টিকেলও মুখস্থ করুন।\n২) 'একটা / একজন' বলতে: der আর das শব্দে ein, die শব্দে eine: ein Bruder, ein Kind, eine Schwester।\n৩) 'আমার, তোমার…' (possessive) ঠিক ein-এর মতো চলে: mein Bruder, mein Kind, কিন্তু die শব্দে শেষে -e: meine Schwester। একইভাবে dein (তোমার), sein (তার — ছেলে/পুরুষের), ihr (তার — মেয়ে/মহিলার), Ihr (আপনার, বড় হাতের I)।\n৪) কার জিনিস, সেটা দেখে sein না ihr: Karim und sein Sohn, Nusrat und ihr Sohn। sein (তার) আর ক্রিয়া sein (হওয়া) একই দেখতে — বাক্য দেখে বুঝুন।\n৫) বহুবচনে আর্টিকেল সবসময় die, possessive-এর শেষে -e: die Kinder, meine Kinder, meine Eltern। বহুবচনের শেষ শব্দভেদে আলাদা (-e, -er, -n, উমলাউট, কোনো পরিবর্তন নেই): der Sohn → die Söhne, die Tochter → die Töchter, der Onkel → die Onkel।",
+    "en": "1) Every German noun has a gender: der (masculine), die (feminine), das (neuter). der Vater, die Mutter, das Kind. You cannot always guess it from the meaning, so learn the article with each word.\n2) For 'a/an': ein for der and das words, eine for die words: ein Bruder, ein Kind, eine Schwester.\n3) Possessives work exactly like ein: mein Bruder, mein Kind, but die words add -e: meine Schwester. The same for dein (your), sein (his), ihr (her), Ihr (your, polite, capital I).\n4) sein or ihr depends on the owner: Karim und sein Sohn, Nusrat und ihr Sohn. sein (his) looks like the verb sein (to be) — the sentence tells you which.\n5) In the plural the article is always die and possessives end in -e: die Kinder, meine Kinder, meine Eltern. Plural endings differ (-e, -er, -n, umlaut, no change): der Sohn → die Söhne, die Tochter → die Töchter, der Onkel → die Onkel."
+   },
+   "table": [
+    [
+     "",
+     "der (m)",
+     "die (f)",
+     "das (n)",
+     "die (Plural)"
+    ],
+    [
+     "der / die / das",
+     "der Vater",
+     "die Mutter",
+     "das Kind",
+     "die Kinder"
+    ],
+    [
+     "ein / eine",
+     "ein Vater",
+     "eine Mutter",
+     "ein Kind",
+     "– Kinder"
+    ],
+    [
+     "mein",
+     "mein Vater",
+     "meine Mutter",
+     "mein Kind",
+     "meine Kinder"
+    ],
+    [
+     "dein",
+     "dein Bruder",
+     "deine Schwester",
+     "dein Kind",
+     "deine Eltern"
+    ],
+    [
+     "sein / ihr / Ihr",
+     "sein Sohn",
+     "ihre Tochter",
+     "Ihr Kind",
+     "Ihre Kinder"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Vater · die Mutter · das Kind",
+     "pron_bn": "ডের ফাটার · ডি মুটার · দাস কিন্ট",
+     "bn": "তিন লিঙ্গ: der (পুং), die (স্ত্রী), das (ক্লীব)",
+     "en": "three genders: der (m), die (f), das (n)",
+     "example": {
+      "target": "Der Vater, die Mutter und das Kind wohnen in Köln.",
+      "bn": "বাবা, মা আর সন্তান কোলনে থাকে।",
+      "en": "The father, the mother and the child live in Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ein Freund · eine Freundin · ein Kind",
+     "pron_bn": "আইন ফ্রয়ন্ট · আইনে ফ্রয়ন্ডিন · আইন কিন্ট",
+     "bn": "'একটা/একজন': der ও das শব্দে ein, die শব্দে eine",
+     "en": "'a/an': ein for der and das words, eine for die words",
+     "example": {
+      "target": "Karim ist ein Freund, Mina ist eine Freundin.",
+      "bn": "করিম একজন বন্ধু, মিনা একজন বান্ধবী।",
+      "en": "Karim is a friend, Mina is a (female) friend."
+     }
+    },
+    {
+     "id": "de-a1-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "mein Bruder · meine Schwester",
+     "pron_bn": "মাইন ব্রুডার · মাইনে শভেস্টার",
+     "bn": "mein (আমার): die শব্দে meine",
+     "en": "mein (my): meine for die words",
+     "example": {
+      "target": "Mein Bruder und meine Schwester wohnen in Dhaka.",
+      "bn": "আমার ভাই আর বোন ঢাকায় থাকে।",
+      "en": "My brother and my sister live in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "dein Vater · deine Mutter",
+     "pron_bn": "ডাইন ফাটার · ডাইনে মুটার",
+     "bn": "dein (তোমার): die শব্দে deine",
+     "en": "dein (your, informal): deine for die words",
+     "example": {
+      "target": "Wie heißt dein Vater? Und deine Mutter?",
+      "bn": "তোমার বাবার নাম কী? আর তোমার মায়ের?",
+      "en": "What is your father's name? And your mother's?"
+     }
+    },
+    {
+     "id": "de-a1-u03-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sein Sohn · ihre Tochter · Ihr Kind",
+     "pron_bn": "জাইন জোন · ঈরে টখটার · ঈয়ার কিন্ট",
+     "bn": "sein = তার (ছেলে বা পুরুষের), ihr = তার (মেয়ে বা মহিলার), Ihr = আপনার",
+     "en": "sein = his, ihr = her, Ihr = your (polite)",
+     "example": {
+      "target": "Das ist Frau Akter und ihre Tochter.",
+      "bn": "ইনি মিসেস আক্তার আর তার মেয়ে।",
+      "en": "This is Ms Akter and her daughter."
+     }
+    },
+    {
+     "id": "de-a1-u03-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Söhne · die Töchter · die Kinder",
+     "pron_bn": "ডি জোনে · ডি টোশটার · ডি কিন্ডার",
+     "bn": "বহুবচনে আর্টিকেল সবসময় die",
+     "en": "in the plural the article is always die",
+     "example": {
+      "target": "Die Kinder wohnen in Hamburg.",
+      "bn": "সন্তানরা হামবুর্গে থাকে।",
+      "en": "The children live in Hamburg."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u03-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কোনটা বসবে? '___ Mutter heißt Shila.'",
+      "en": "Which word fills the gap? '___ Mutter heißt Shila.'"
+     },
+     "explain": {
+      "bn": "Mutter হলো die শব্দ, তাই meine।",
+      "en": "Mutter is a die word, so meine."
+     },
+     "options": [
+      "Mein",
+      "Meine",
+      "Meinen"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u03-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "ein না eine? লিখুন।",
+      "en": "ein or eine? Write it."
+     },
+     "explain": {
+      "bn": "Kind হলো das শব্দ, তাই ein।",
+      "en": "Kind is a das word, so ein."
+     },
+     "target": "Das ist ___ Kind.",
+     "answer": "ein"
+    },
+    {
+     "id": "de-a1-u03-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Nusrat ist verheiratet. ___ Mann heißt Imran.' কোনটা ঠিক?",
+      "en": "'Nusrat ist verheiratet. ___ Mann heißt Imran.' Which is correct?"
+     },
+     "explain": {
+      "bn": "নুসরাত মহিলা, তাই 'তার' = ihr। বাক্যের শুরুতে বড় হাতে Ihr।",
+      "en": "Nusrat is a woman, so 'her' = ihr, capitalised at the start: Ihr."
+     },
+     "options": [
+      "Sein",
+      "Ihr",
+      "Dein"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u03-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "der Bruder — বহুবচন কোনটা?",
+      "en": "der Bruder — which is the plural?"
+     },
+     "explain": {
+      "bn": "der Bruder → die Brüder (উমলাউট)।",
+      "en": "der Bruder → die Brüder (umlaut)."
+     },
+     "options": [
+      "die Bruders",
+      "die Brüder",
+      "die Bruderen"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নুসরাতের পরিবারের ছবি",
+    "en": "Reading: Nusrat's family photo"
+   },
+   "text": {
+    "target": "Hallo Anna! Hier ist ein Foto von meiner Familie. Das ist mein Vater, er heißt Habib und ist sechzig Jahre alt. Meine Mutter heißt Fatema. Sie ist sehr nett und arbeitet als Lehrerin. Ich habe einen Bruder und eine Schwester. Mein Bruder Selim ist verheiratet, seine Frau heißt Ruma. Sie haben zwei Kinder, einen Sohn und eine Tochter. Meine Schwester Sumi ist noch ledig, sie studiert in Dhaka. Meine Eltern wohnen in Sylhet. Und deine Familie? Viele Grüße, Nusrat",
+    "bn": "হ্যালো আনা! এখানে আমার পরিবারের একটা ছবি। ইনি আমার বাবা, তাঁর নাম হাবিব, বয়স ৬০ বছর। আমার মায়ের নাম ফাতেমা। তিনি খুব অমায়িক, শিক্ষিকা হিসেবে কাজ করেন। আমার এক ভাই আর এক বোন আছে। আমার ভাই সেলিম বিবাহিত, তার স্ত্রীর নাম রুমা। তাদের দুটি সন্তান, একটা ছেলে আর একটা মেয়ে। আমার বোন সুমি এখনো অবিবাহিত, সে ঢাকায় পড়াশোনা করে। আমার মা-বাবা সিলেটে থাকেন। আর তোমার পরিবার? শুভেচ্ছা রইল, নুসরাত",
+    "en": "Hi Anna! Here is a photo of my family. This is my father, his name is Habib and he is 60 years old. My mother's name is Fatema. She is very nice and works as a teacher. I have a brother and a sister. My brother Selim is married, his wife's name is Ruma. They have two children, a son and a daughter. My sister Sumi is still single, she studies in Dhaka. My parents live in Sylhet. And your family? Best wishes, Nusrat"
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Foto",
+     "pron_bn": "দাস ফোটো",
+     "bn": "ছবি (ফটো)",
+     "en": "photo",
+     "gender": "n",
+     "plural": "die Fotos",
+     "example": {
+      "target": "Das ist ein Foto von meiner Familie.",
+      "bn": "এটা আমার পরিবারের একটা ছবি।",
+      "en": "This is a photo of my family."
+     }
+    },
+    {
+     "id": "de-a1-u03-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lehrerin",
+     "pron_bn": "ডি লেয়ারেরিন",
+     "bn": "শিক্ষিকা",
+     "en": "teacher (female)",
+     "gender": "f",
+     "plural": "die Lehrerinnen",
+     "example": {
+      "target": "Meine Mutter ist Lehrerin.",
+      "bn": "আমার মা শিক্ষিকা।",
+      "en": "My mother is a teacher."
+     }
+    },
+    {
+     "id": "de-a1-u03-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "studieren",
+     "pron_bn": "শটুডীরেন",
+     "bn": "বিশ্ববিদ্যালয়ে পড়া",
+     "en": "to study (at university)",
+     "conj": {
+      "ich": "studiere",
+      "du": "studierst",
+      "er": "studiert",
+      "wir": "studieren",
+      "ihr": "studiert",
+      "sie_pl": "studieren"
+     },
+     "example": {
+      "target": "Meine Schwester studiert in Dhaka.",
+      "bn": "আমার বোন ঢাকায় বিশ্ববিদ্যালয়ে পড়ে।",
+      "en": "My sister studies in Dhaka."
+     }
+    },
+    {
+     "id": "de-a1-u03-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Viele Grüße",
+     "pron_bn": "ফীলে গ্রুসে",
+     "bn": "শুভেচ্ছা রইল (চিঠি বা মেসেজের শেষে)",
+     "en": "Best wishes (end of a letter or message)",
+     "example": {
+      "target": "Viele Grüße aus Khulna, deine Mina.",
+      "bn": "খুলনা থেকে শুভেচ্ছা, তোমার মিনা।",
+      "en": "Best wishes from Khulna, your Mina."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাতের বাবার বয়স ৬০ বছর।",
+      "en": "Nusrat's father is 60 years old."
+     },
+     "explain": {
+      "bn": "sechzig Jahre alt = ৬০ বছর।",
+      "en": "sechzig Jahre alt = 60 years old."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a1-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সেলিম আর রুমার কয়টি সন্তান?",
+      "en": "How many children do Selim and Ruma have?"
+     },
+     "explain": {
+      "bn": "zwei Kinder = দুটি সন্তান।",
+      "en": "zwei Kinder = two children."
+     },
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u03-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সুমি বিবাহিত।",
+      "en": "Sumi is married."
+     },
+     "explain": {
+      "bn": "Sumi ist noch ledig = সুমি এখনো অবিবাহিত।",
+      "en": "Sumi ist noch ledig = Sumi is still single."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: মোবাইলে পরিবারের ছবি",
+    "en": "Listening: family photos on the phone"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Ist das deine Familie auf dem Foto?",
+     "bn": "ছবিতে কি তোমার পরিবার?",
+     "en": "Is that your family in the photo?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, das sind meine Eltern und meine Geschwister.",
+     "bn": "হ্যাঁ, এরা আমার মা-বাবা আর ভাই-বোন।",
+     "en": "Yes, those are my parents and my brothers and sisters."
+    },
+    {
+     "spk": "A",
+     "text": "Wie viele Geschwister hast du?",
+     "bn": "তোমার কয়জন ভাই-বোন?",
+     "en": "How many brothers and sisters do you have?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich habe drei: zwei Schwestern und einen Bruder.",
+     "bn": "আমার তিনজন: দুই বোন আর এক ভাই।",
+     "en": "I have three: two sisters and a brother."
+    },
+    {
+     "spk": "A",
+     "text": "Und wer ist das? Ist das dein Bruder?",
+     "bn": "আর এ কে? এ কি তোমার ভাই?",
+     "en": "And who is that? Is that your brother?"
+    },
+    {
+     "spk": "B",
+     "text": "Nein, das ist mein Onkel. Und das ist meine Tante.",
+     "bn": "না, এ আমার চাচা। আর ইনি আমার চাচি।",
+     "en": "No, that is my uncle. And that is my aunt."
+    },
+    {
+     "spk": "A",
+     "text": "Dein Onkel sieht sehr jung aus!",
+     "bn": "তোমার চাচাকে খুব কম বয়সী লাগে!",
+     "en": "Your uncle looks very young!"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, er ist erst dreißig und noch ledig.",
+     "bn": "হ্যাঁ, তার বয়স মাত্র ৩০, আর এখনো অবিবাহিত।",
+     "en": "Yes, he is only thirty and still single."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u03-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie viele Geschwister hast du?",
+     "pron_bn": "ভি ফীলে গেশভিস্টার হাস্ট ডু",
+     "bn": "তোমার কয়জন ভাই-বোন?",
+     "en": "How many brothers and sisters do you have?",
+     "example": {
+      "target": "Nabil, wie viele Geschwister hast du?",
+      "bn": "নাবিল, তোমার কয়জন ভাই-বোন?",
+      "en": "Nabil, how many brothers and sisters do you have?"
+     }
+    },
+    {
+     "id": "de-a1-u03-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Onkel",
+     "pron_bn": "ডের অংকেল",
+     "bn": "চাচা / মামা / খালু / ফুপা",
+     "en": "uncle",
+     "gender": "m",
+     "plural": "die Onkel",
+     "example": {
+      "target": "Mein Onkel wohnt in München.",
+      "bn": "আমার চাচা মিউনিখে থাকেন।",
+      "en": "My uncle lives in Munich."
+     }
+    },
+    {
+     "id": "de-a1-u03-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tante",
+     "pron_bn": "ডি টান্টে",
+     "bn": "চাচি / মামি / খালা / ফুপু",
+     "en": "aunt",
+     "gender": "f",
+     "plural": "die Tanten",
+     "example": {
+      "target": "Meine Tante wohnt in Chittagong.",
+      "bn": "আমার খালা চট্টগ্রামে থাকেন।",
+      "en": "My aunt lives in Chittagong."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তার কয়জন বোন?",
+      "en": "Listen: how many sisters does she have?"
+     },
+     "explain": {
+      "bn": "zwei Schwestern = দুই বোন।",
+      "en": "zwei Schwestern = two sisters."
+     },
+     "tts": "Ich habe drei: zwei Schwestern und einen Bruder.",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ছবির লোকটি কে?",
+      "en": "Listen: who is the man in the photo?"
+     },
+     "explain": {
+      "bn": "mein Onkel = আমার চাচা/মামা।",
+      "en": "mein Onkel = my uncle."
+     },
+     "tts": "Nein, das ist mein Onkel.",
+     "options": [
+      "ভাই / brother",
+      "চাচা বা মামা / uncle",
+      "বাবা / father"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: চাচা কি বিবাহিত?",
+      "en": "Listen: is the uncle married?"
+     },
+     "explain": {
+      "bn": "noch ledig = এখনো অবিবাহিত।",
+      "en": "noch ledig = still single."
+     },
+     "tts": "Ja, er ist erst dreißig und noch ledig.",
+     "options": [
+      "হ্যাঁ, বিবাহিত / yes, married",
+      "না, অবিবাহিত / no, single",
+      "তালাকপ্রাপ্ত / divorced"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আপনার পরিবার",
+    "en": "Writing: your family"
+   },
+   "task": {
+    "bn": "জার্মান বন্ধুকে ৫টি বাক্যে আপনার পরিবারের কথা লিখুন: কে কে আছে, তাদের নাম, কোথায় থাকে, কে বিবাহিত বা অবিবাহিত।",
+    "en": "Write 5 sentences to a German friend about your family: who is in it, their names, where they live, who is married or single."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "mein vater",
+      "meine mutter",
+      "meine eltern"
+     ],
+     "bn": "মা-বাবার কথা লিখেছেন",
+     "en": "You wrote about your parents"
+    },
+    {
+     "any": [
+      "heißt",
+      "heisst"
+     ],
+     "bn": "কারো নাম লিখেছেন",
+     "en": "You gave someone's name"
+    },
+    {
+     "any": [
+      "ich habe"
+     ],
+     "bn": "ভাই-বোন বা সন্তানের কথা লিখেছেন",
+     "en": "You wrote about siblings or children"
+    },
+    {
+     "any": [
+      "verheiratet",
+      "ledig",
+      "geschieden"
+     ],
+     "bn": "বৈবাহিক অবস্থা লিখেছেন",
+     "en": "You wrote about marital status"
+    },
+    {
+     "any": [
+      "wohnt",
+      "wohnen",
+      "lebt",
+      "leben"
+     ],
+     "bn": "কে কোথায় থাকে লিখেছেন",
+     "en": "You wrote where someone lives"
+    }
+   ],
+   "model": {
+    "target": "Meine Familie wohnt in Khulna. Mein Vater heißt Jamal und meine Mutter heißt Shirin. Ich habe einen Bruder und zwei Schwestern. Mein Bruder ist verheiratet und hat einen Sohn. Ich bin noch ledig.",
+    "bn": "আমার পরিবার খুলনায় থাকে। আমার বাবার নাম জামাল, মায়ের নাম শিরিন। আমার এক ভাই আর দুই বোন আছে। আমার ভাই বিবাহিত, তার একটা ছেলে আছে। আমি এখনো অবিবাহিত।",
+    "en": "My family lives in Khulna. My father's name is Jamal and my mother's name is Shirin. I have a brother and two sisters. My brother is married and has a son. I am still single."
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin noch ledig.",
+     "pron_bn": "ইশ বিন নখ লেডিশ",
+     "bn": "আমি এখনো অবিবাহিত।",
+     "en": "I am still single.",
+     "example": {
+      "target": "Ich bin zweiundzwanzig und noch ledig.",
+      "bn": "আমার বয়স ২২, আর আমি এখনো অবিবাহিত।",
+      "en": "I am 22 and still single."
+     }
+    },
+    {
+     "id": "de-a1-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Bruder hat einen Sohn.",
+     "pron_bn": "মাইন ব্রুডার হাট আইনেন জোন",
+     "bn": "আমার ভাইয়ের একটা ছেলে আছে।",
+     "en": "My brother has a son.",
+     "example": {
+      "target": "Mein Bruder ist verheiratet und hat einen Sohn.",
+      "bn": "আমার ভাই বিবাহিত, তার একটা ছেলে আছে।",
+      "en": "My brother is married and has a son."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u03-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: পরিবারের ছবি দেখিয়ে বলুন",
+    "en": "Speaking: show a family photo and talk"
+   },
+   "task": {
+    "bn": "মোবাইলে পরিবারের একটা ছবি দেখিয়ে জোরে বলুন: অন্তত ৩ জনের পরিচয়, একজনের বয়স, আর একজন কেমন মানুষ।",
+    "en": "Show a family photo on your phone and say aloud: introduce at least 3 people, one person's age, and what someone is like."
+   },
+   "checks": [
+    {
+     "any": [
+      "das ist",
+      "das sind"
+     ],
+     "bn": "কাউকে দেখিয়ে পরিচয় দিয়েছেন",
+     "en": "You pointed someone out"
+    },
+    {
+     "any": [
+      "mein",
+      "meine"
+     ],
+     "bn": "আমার (mein/meine) ব্যবহার করেছেন",
+     "en": "You used mein/meine"
+    },
+    {
+     "any": [
+      "jahre alt"
+     ],
+     "bn": "বয়স বলেছেন",
+     "en": "You said someone's age"
+    },
+    {
+     "any": [
+      "nett",
+      "groß",
+      "klein",
+      "jung",
+      "lustig"
+     ],
+     "bn": "কাউকে বর্ণনা করেছেন",
+     "en": "You described someone"
+    }
+   ],
+   "model": {
+    "target": "Das ist meine Familie. Das ist mein Vater, er ist fünfzig Jahre alt. Das ist meine Schwester Rupa, sie ist sehr nett. Und das ist mein Freund Arif, er ist groß und lustig.",
+    "bn": "এই আমার পরিবার। ইনি আমার বাবা, তাঁর বয়স ৫০ বছর। এ আমার বোন রুপা, সে খুব ভালো। আর এ আমার বন্ধু আরিফ, সে লম্বা আর মজার।",
+    "en": "This is my family. This is my father, he is 50 years old. This is my sister Rupa, she is very nice. And this is my friend Arif, he is tall and funny."
+   },
+   "items": [
+    {
+     "id": "de-a1-u03-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist mein Vater, er ist fünfzig Jahre alt.",
+     "pron_bn": "ডাস ইস্ট মাইন ফাটার এয়ার ইস্ট ফুনফৎসিশ ইয়ারে আল্ট",
+     "bn": "ইনি আমার বাবা, তাঁর বয়স ৫০ বছর।",
+     "en": "This is my father, he is 50 years old.",
+     "example": {
+      "target": "Das ist mein Vater, er ist fünfzig Jahre alt und sehr nett.",
+      "bn": "ইনি আমার বাবা, তাঁর বয়স ৫০ বছর, খুব ভালো মানুষ।",
+      "en": "This is my father, he is 50 years old and very nice."
+     }
+    },
+    {
+     "id": "de-a1-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Sie ist sehr nett und lustig.",
+     "pron_bn": "জি ইস্ট জেয়ার নেট উন্ট লুস্টিশ",
+     "bn": "সে খুব ভালো আর হাসিখুশি।",
+     "en": "She is very nice and funny.",
+     "example": {
+      "target": "Das ist meine Schwester. Sie ist sehr nett und lustig.",
+      "bn": "এ আমার বোন। সে খুব ভালো আর হাসিখুশি।",
+      "en": "This is my sister. She is very nice and funny."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Tochter' মানে কী?",
+     "en": "What does 'die Tochter' mean?"
+    },
+    "explain": {
+     "bn": "Tochter = মেয়ে (সন্তান)।",
+     "en": "Tochter = daughter."
+    },
+    "options": [
+     "ছেলে / son",
+     "মেয়ে (সন্তান) / daughter",
+     "বোন / sister"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'verheiratet' মানে কী?",
+     "en": "What does 'verheiratet' mean?"
+    },
+    "explain": {
+     "bn": "verheiratet = বিবাহিত; ledig = অবিবাহিত।",
+     "en": "verheiratet = married; ledig = single."
+    },
+    "options": [
+     "অবিবাহিত / single",
+     "বিবাহিত / married",
+     "তালাকপ্রাপ্ত / divorced"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "মা আর বাবা একসাথে জার্মানে কী?",
+     "en": "What is mother and father together in German?"
+    },
+    "explain": {
+     "bn": "die Eltern = মা-বাবা।",
+     "en": "die Eltern = parents."
+    },
+    "options": [
+     "die Geschwister",
+     "die Eltern",
+     "die Kinder"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Kind' শব্দের আর্টিকেল কোনটা?",
+     "en": "Which article goes with 'Kind'?"
+    },
+    "explain": {
+     "bn": "das Kind (ক্লীবলিঙ্গ)।",
+     "en": "das Kind (neuter)."
+    },
+    "options": [
+     "der",
+     "die",
+     "das"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u03-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "mein-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of mein."
+    },
+    "explain": {
+     "bn": "Schwester হলো die শব্দ, তাই meine।",
+     "en": "Schwester is a die word, so meine."
+    },
+    "target": "Das ist ___ Schwester.",
+    "answer": "meine"
+   },
+   {
+    "id": "de-a1-u03-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আপনার' (Sie) লিখুন।",
+     "en": "Write 'your' (polite Sie)."
+    },
+    "explain": {
+     "bn": "Frau die শব্দ, তাই Ihre (বড় হাতের I)।",
+     "en": "Frau is a die word, so Ihre (capital I)."
+    },
+    "target": "Herr Weber, wie heißt ___ Frau?",
+    "answer": "Ihre"
+   },
+   {
+    "id": "de-a1-u03-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Mina hat einen Bruder. ___ Bruder heißt Nabil.' কোনটা ঠিক?",
+     "en": "'Mina hat einen Bruder. ___ Bruder heißt Nabil.' Which is correct?"
+    },
+    "explain": {
+     "bn": "মিনা মহিলা, তাই 'তার' = ihr (বাক্যের শুরুতে Ihr)।",
+     "en": "Mina is a woman, so 'her' = ihr (Ihr at the start)."
+    },
+    "options": [
+     "Sein",
+     "Ihr",
+     "Mein"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "das Kind — বহুবচন কোনটা?",
+     "en": "das Kind — which is the plural?"
+    },
+    "explain": {
+     "bn": "das Kind → die Kinder।",
+     "en": "das Kind → die Kinder."
+    },
+    "options": [
+     "die Kinds",
+     "die Kinder",
+     "die Kinden"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তার কয়জন ভাই?",
+     "en": "Listen: how many brothers does he have?"
+    },
+    "explain": {
+     "bn": "zwei Brüder = দুই ভাই।",
+     "en": "zwei Brüder = two brothers."
+    },
+    "tts": "Ich habe zwei Brüder und eine Schwester.",
+    "options": [
+     "1",
+     "2",
+     "3"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মায়ের বয়স কত?",
+     "en": "Listen: how old is the mother?"
+    },
+    "explain": {
+     "bn": "fünfzig = ৫০।",
+     "en": "fünfzig = 50."
+    },
+    "tts": "Meine Mutter ist fünfzig Jahre alt.",
+    "options": [
+     "15",
+     "50",
+     "55"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u03-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Das ist Karim. Er ist geschieden und hat eine Tochter.' — করিমের একটা ছেলে আছে।",
+     "en": "Read: 'Das ist Karim. Er ist geschieden und hat eine Tochter.' — Karim has a son."
+    },
+    "explain": {
+     "bn": "eine Tochter = একটা মেয়ে, ছেলে নয়।",
+     "en": "eine Tochter = a daughter, not a son."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u03-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ich heiße Ruma. Mein Mann heißt Liton. Unsere Kinder heißen Nabil und Sumi.' — লিটন কে?",
+     "en": "Read: 'Ich heiße Ruma. Mein Mann heißt Liton. Unsere Kinder heißen Nabil und Sumi.' — Who is Liton?"
+    },
+    "explain": {
+     "bn": "mein Mann = আমার স্বামী।",
+     "en": "mein Mann = my husband."
+    },
+    "options": [
+     "রুমার স্বামী / Ruma's husband",
+     "রুমার ছেলে / Ruma's son",
+     "রুমার ভাই / Ruma's brother"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u03-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার একটা বোন আছে।'",
+     "en": "Write in German: 'I have a sister.'"
+    },
+    "explain": {
+     "bn": "Ich habe eine Schwester.",
+     "en": "Ich habe eine Schwester."
+    },
+    "answer": [
+     "Ich habe eine Schwester.",
+     "Ich habe eine Schwester"
+    ]
+   },
+   {
+    "id": "de-a1-u03-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + বাকি অংশ।",
+     "en": "Subject + verb + rest."
+    },
+    "answer": [
+     "Meine",
+     "Eltern",
+     "wohnen",
+     "in",
+     "Dhaka."
+    ]
+   }
+  ]
+ }
+}

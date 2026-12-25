@@ -21,8 +21,12 @@ CATALOG = (
     "birthdays", "meetings", "memory", "contacts", "medicine_db",
     "health_tips", "nearby", "journey", "scam", "lost_stolen",  # svcclean: one Lost phone tile
     "phone_safety", "vehicles", "subscriptions", "tax", "wrapped",
-    "business", "crm", "shop_box", "inbox", "jobs", "dictionary",
+    "business", "crm", "watchman", "inbox", "jobs", "dictionary",
 )
+
+# cctv-a (one job = one tile): old keys that were merged into another tile;
+# a stored owner default that still names one gets the merged tile instead.
+MERGED = {"shop_box": "watchman"}
 
 # Mirrors HomeQuickButtons.defaults (Dart).
 DEFAULT = ("reminders", "money", "notes", "ai_chat", "family", "documents")
@@ -36,6 +40,7 @@ def normalize(raw):
     for r in list(items) + list(DEFAULT):
         if len(out) == COUNT:
             break
+        r = MERGED.get(r, r) if isinstance(r, str) else r
         if isinstance(r, str) and r in CATALOG and r not in out:
             out.append(r)
     return out
@@ -49,9 +54,9 @@ def validate(raw):
     problems = []
     if len(raw) != COUNT:
         problems.append("home_quick_count")
-    if any(not isinstance(r, str) or r not in CATALOG for r in raw):
+    if any(not isinstance(r, str) or MERGED.get(r, r) not in CATALOG for r in raw):
         problems.append("home_quick_unknown")
-    keys = [r for r in raw if isinstance(r, str)]
+    keys = [MERGED.get(r, r) for r in raw if isinstance(r, str)]
     if len(set(keys)) != len(keys):
         problems.append("home_quick_duplicate")
     return problems

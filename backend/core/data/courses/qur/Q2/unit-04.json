@@ -1,0 +1,1030 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "qur",
+ "level": "Q2",
+ "unit": 4,
+ "id": "qur-q2-u04",
+ "version": 1,
+ "title": {
+  "bn": "তাশদীদ",
+  "en": "Shadda"
+ },
+ "can_do": {
+  "bn": "তাশদীদওয়ালা হরফ দুবার পড়তে ও নূন-মীমে গুন্নাহ করতে পারি।",
+  "en": "I can double a shadda letter and hum the ghunnah on nun and mim."
+ },
+ "lessons": [
+  {
+   "id": "qur-q2-u04-l01",
+   "kind": "letters",
+   "title": {
+    "bn": "তাশদীদ ( ⁨ـّ⁩ ) — যবরের সাথে",
+    "en": "Shadda with fatha"
+   },
+   "intro": {
+    "bn": "ছোট w-এর মতো চিহ্ন = তাশদীদ। হরফটা দুবার পড়া হয় — প্রথমবার জযম দিয়ে আগের হরফের সাথে, তারপর নিজের স্বরে: ⁨أَبَّ⁩ = \"আব্বা\"।",
+    "en": "A small w-like mark = shadda. The letter is read twice — closing the syllable before, then with its own vowel: ⁨أَبَّ⁩ = \"abba\"."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u04-sh-ba",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَبَّ",
+     "pron_bn": "আব্বা",
+     "bn": "আব্বা — তাশদীদ",
+     "en": "abba — shadda",
+     "say": "أَبَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-ta",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَتَّ",
+     "pron_bn": "আত্তা",
+     "bn": "আত্তা — তাশদীদ",
+     "en": "atta — shadda",
+     "say": "أَتَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-jim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَجَّ",
+     "pron_bn": "আজ্জা",
+     "bn": "আজ্জা — তাশদীদ",
+     "en": "ajja — shadda",
+     "say": "أَجَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-dal",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَدَّ",
+     "pron_bn": "আদ্দা",
+     "bn": "আদ্দা — তাশদীদ",
+     "en": "adda — shadda",
+     "say": "أَدَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-sin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَسَّ",
+     "pron_bn": "আস্সা",
+     "bn": "আস্সা — তাশদীদ",
+     "en": "assa — shadda",
+     "say": "أَسَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-shin",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَشَّ",
+     "pron_bn": "আশ্শা",
+     "bn": "আশ্শা — তাশদীদ",
+     "en": "ashsha — shadda",
+     "say": "أَشَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-fa",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَفَّ",
+     "pron_bn": "আফ্ফা",
+     "bn": "আফ্ফা — তাশদীদ",
+     "en": "affa — shadda",
+     "say": "أَفَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-kaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَكَّ",
+     "pron_bn": "আক্কা",
+     "bn": "আক্কা — তাশদীদ",
+     "en": "akka — shadda",
+     "say": "أَكَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-lam",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَلَّ",
+     "pron_bn": "আল্লা",
+     "bn": "আল্লা — তাশদীদ",
+     "en": "alla — shadda",
+     "say": "أَلَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-mim",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَمَّ",
+     "pron_bn": "আম্মা",
+     "bn": "আম্মা — তাশদীদ",
+     "en": "amma — shadda",
+     "say": "أَمَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-nun",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَنَّ",
+     "pron_bn": "আন্না",
+     "bn": "আন্না — তাশদীদ",
+     "en": "anna — shadda",
+     "say": "أَنَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh-qaf",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَقَّ",
+     "pron_bn": "আক্কা",
+     "bn": "আক্কা — তাশদীদ",
+     "en": "aqqa — shadda",
+     "say": "أَقَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "heavy": true
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u04-l02",
+   "kind": "letters",
+   "title": {
+    "bn": "তাশদীদ — তিন স্বরের সাথে",
+    "en": "Shadda with each vowel"
+   },
+   "intro": {
+    "bn": "তাশদীদের সাথে যবর, যের, পেশ। ⁨نّ⁩ ও ⁨مّ⁩-এ গুন্নাহ (নাকের আওয়াজ) মনে রাখুন।",
+    "en": "Shadda with fatha, kasra and damma. Remember the ghunnah on ⁨نّ⁩ and ⁨مّ⁩."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u04-sh3-ba-a",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَبَّ",
+     "pron_bn": "আব্বা",
+     "bn": "আব্বা — তাশদীদ",
+     "en": "abba — shadda",
+     "say": "أَبَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-ba-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِبِّ",
+     "pron_bn": "ইব্বি",
+     "bn": "ইব্বি — তাশদীদ",
+     "en": "ibbi — shadda",
+     "say": "إِبِّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-ba-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُبُّ",
+     "pron_bn": "উব্বু",
+     "bn": "উব্বু — তাশদীদ",
+     "en": "ubbu — shadda",
+     "say": "أُبُّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-lam-a",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَلَّ",
+     "pron_bn": "আল্লা",
+     "bn": "আল্লা — তাশদীদ",
+     "en": "alla — shadda",
+     "say": "أَلَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-lam-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِلِّ",
+     "pron_bn": "ইল্লি",
+     "bn": "ইল্লি — তাশদীদ",
+     "en": "illi — shadda",
+     "say": "إِلِّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-lam-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُلُّ",
+     "pron_bn": "উল্লু",
+     "bn": "উল্লু — তাশদীদ",
+     "en": "ullu — shadda",
+     "say": "أُلُّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-mim-a",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَمَّ",
+     "pron_bn": "আম্মা",
+     "bn": "আম্মা — তাশদীদ",
+     "en": "amma — shadda",
+     "say": "أَمَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-mim-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِمِّ",
+     "pron_bn": "ইম্মি",
+     "bn": "ইম্মি — তাশদীদ",
+     "en": "immi — shadda",
+     "say": "إِمِّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-mim-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُمُّ",
+     "pron_bn": "উম্মু",
+     "bn": "উম্মু — তাশদীদ",
+     "en": "ummu — shadda",
+     "say": "أُمُّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-nun-a",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَنَّ",
+     "pron_bn": "আন্না",
+     "bn": "আন্না — তাশদীদ",
+     "en": "anna — shadda",
+     "say": "أَنَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-nun-i",
+     "type": "sound",
+     "pos": "sound",
+     "target": "إِنِّ",
+     "pron_bn": "ইন্নি",
+     "bn": "ইন্নি — তাশদীদ",
+     "en": "inni — shadda",
+     "say": "إِنِّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    },
+    {
+     "id": "qur-q2-u04-sh3-nun-u",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أُنُّ",
+     "pron_bn": "উন্নু",
+     "bn": "উন্নু — তাশদীদ",
+     "en": "unnu — shadda",
+     "say": "أُنُّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     },
+     "note": {
+      "bn": "গুন্নাহ: ⁨نّ⁩ ও ⁨مّ⁩-এ নাক দিয়ে দুই মাত্রা গুনগুন করুন।",
+      "en": "Ghunnah: hum through the nose for two counts on ⁨نّ⁩ and ⁨مّ⁩."
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u04-l03",
+   "kind": "grammar",
+   "title": {
+    "bn": "তাশদীদ — কুরআনের শব্দে",
+    "en": "Shadda in Quran words"
+   },
+   "explain": {
+    "bn": "তাশদীদ মানে হরফ দুবার: একবার আগের অক্ষর বন্ধ করে, একবার নিজের স্বরে। ⁨نّ⁩ ও ⁨مّ⁩-এ সবসময় দুই মাত্রা গুন্নাহ। নিচের শব্দগুলো কুরআনের — উচ্চারণ লাইনে দ্বিত্ব (যেমন ব্ব) দেখুন।",
+    "en": "Shadda means the letter twice: once closing the syllable before, once with its vowel. ⁨نّ⁩ and ⁨مّ⁩ always carry a two-count ghunnah. The words below are from the Quran — see the doubled letter in the pronunciation."
+   },
+   "items": [
+    {
+     "id": "qur-q2-u04-w1",
+     "type": "word",
+     "pos": "q",
+     "target": "لِلَّهِ",
+     "pron_bn": "লিল্লা--হ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 2,
+      "w": [
+       1,
+       1
+      ]
+     },
+     "say": "لِلَّهِ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 2
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w2",
+     "type": "word",
+     "pos": "q",
+     "target": "إِيَّاكَ",
+     "pron_bn": "ইয়্যা--ক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 1,
+      "a": 5,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "إِيَّاكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 1,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w3",
+     "type": "word",
+     "pos": "q",
+     "target": "بِرَبِّ",
+     "pron_bn": "বিরব্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 114,
+      "a": 1,
+      "w": [
+       6,
+       6
+      ]
+     },
+     "say": "بِرَبِّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 114,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w4",
+     "type": "word",
+     "pos": "q",
+     "target": "تَبَّتْ",
+     "pron_bn": "তাব্বাত্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       4,
+       4
+      ]
+     },
+     "say": "تَبَّتْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w5",
+     "type": "word",
+     "pos": "q",
+     "target": "وَتَبَّ",
+     "pron_bn": "ওয়াতাব্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 1,
+      "w": [
+       8,
+       8
+      ]
+     },
+     "say": "وَتَبَّ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 1
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w6",
+     "type": "word",
+     "pos": "q",
+     "target": "مِّن",
+     "pron_bn": "মিন্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 111,
+      "a": 5,
+      "w": [
+       3,
+       3
+      ]
+     },
+     "say": "مِّن",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 111,
+      "a": 5
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w7",
+     "type": "word",
+     "pos": "q",
+     "target": "فَسَبِّحْ",
+     "pron_bn": "ফাসাব্বিহ্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       0,
+       0
+      ]
+     },
+     "say": "فَسَبِّحْ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "check": "pron"
+    },
+    {
+     "id": "qur-q2-u04-w8",
+     "type": "word",
+     "pos": "q",
+     "target": "رَبِّكَ",
+     "pron_bn": "রব্বিক্‌",
+     "bn": "পড়ার অনুশীলন — হরফ ও হরকত মিলিয়ে",
+     "en": "Reading practice — letters with their vowel marks",
+     "quran": {
+      "s": 110,
+      "a": 3,
+      "w": [
+       2,
+       2
+      ]
+     },
+     "say": "رَبِّكَ",
+     "write_mode": "tiles",
+     "audio": {
+      "kind": "qf_ayah",
+      "s": 110,
+      "a": 3
+     },
+     "check": "pron"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "qur-q2-u04-w-x1",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨لِلَّهِ⁩",
+      "en": "How is it read? ⁨لِلَّهِ⁩"
+     },
+     "options": [
+      "লিল্লা--হ্‌",
+      "ইয়্যা--ক্‌",
+      "বিরব্‌",
+      "তাব্বাত্‌"
+     ],
+     "answer": 0,
+     "explain": {
+      "bn": "⁨لِلَّهِ⁩ = লিল্লা--হ্‌",
+      "en": "⁨لِلَّهِ⁩ = লিল্লা--হ্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u04-w-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨إِيَّاكَ⁩",
+      "en": "How is it read? ⁨إِيَّاكَ⁩"
+     },
+     "options": [
+      "লিল্লা--হ্‌",
+      "ইয়্যা--ক্‌",
+      "বিরব্‌",
+      "তাব্বাত্‌"
+     ],
+     "answer": 1,
+     "explain": {
+      "bn": "⁨إِيَّاكَ⁩ = ইয়্যা--ক্‌",
+      "en": "⁨إِيَّاكَ⁩ = ইয়্যা--ক্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u04-w-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨بِرَبِّ⁩",
+      "en": "How is it read? ⁨بِرَبِّ⁩"
+     },
+     "options": [
+      "লিল্লা--হ্‌",
+      "ইয়্যা--ক্‌",
+      "বিরব্‌",
+      "তাব্বাত্‌"
+     ],
+     "answer": 2,
+     "explain": {
+      "bn": "⁨بِرَبِّ⁩ = বিরব্‌",
+      "en": "⁨بِرَبِّ⁩ = বিরব্‌"
+     }
+    },
+    {
+     "id": "qur-q2-u04-w-x4",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কীভাবে পড়বেন? ⁨تَبَّتْ⁩",
+      "en": "How is it read? ⁨تَبَّتْ⁩"
+     },
+     "options": [
+      "লিল্লা--হ্‌",
+      "ইয়্যা--ক্‌",
+      "বিরব্‌",
+      "তাব্বাত্‌"
+     ],
+     "answer": 3,
+     "explain": {
+      "bn": "⁨تَبَّتْ⁩ = তাব্বাত্‌",
+      "en": "⁨تَبَّتْ⁩ = তাব্বাত্‌"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qur-q2-u04-l04",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: তাশদীদ",
+    "en": "Speaking: shadda"
+   },
+   "task": {
+    "bn": "মাইক চেপে এই তাশদীদের অনুশীলনগুলো পড়ুন।",
+    "en": "Hold the mic and read these shadda drills."
+   },
+   "checks": [
+    {
+     "any": [
+      "أَبَّ"
+     ],
+     "bn": "আব্বা বলেছেন",
+     "en": "You said ⁨أَبَّ⁩"
+    },
+    {
+     "any": [
+      "أَمَّ"
+     ],
+     "bn": "আম্মা বলেছেন",
+     "en": "You said ⁨أَمَّ⁩"
+    },
+    {
+     "any": [
+      "أَنَّ"
+     ],
+     "bn": "আন্না বলেছেন",
+     "en": "You said ⁨أَنَّ⁩"
+    }
+   ],
+   "model": {
+    "target": "أَبَّ أَمَّ أَنَّ",
+    "bn": "আব্বা - আম্মা - আন্না",
+    "en": "abba - amma - anna"
+   },
+   "items": [
+    {
+     "id": "qur-q2-u04-sp1",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَبَّ",
+     "pron_bn": "আব্বা",
+     "bn": "আব্বা — তাশদীদ",
+     "en": "abba — shadda",
+     "say": "أَبَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sp2",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَمَّ",
+     "pron_bn": "আম্মা",
+     "bn": "আম্মা — তাশদীদ",
+     "en": "amma — shadda",
+     "say": "أَمَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    },
+    {
+     "id": "qur-q2-u04-sp3",
+     "type": "sound",
+     "pos": "sound",
+     "target": "أَنَّ",
+     "pron_bn": "আন্না",
+     "bn": "আন্না — তাশদীদ",
+     "en": "anna — shadda",
+     "say": "أَنَّ",
+     "write_mode": "trace",
+     "audio": {
+      "kind": "none"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 70,
+  "questions": [
+   {
+    "id": "qur-q2-u04-t01",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨أَبَّ⁩",
+     "en": "How is it read? ⁨أَبَّ⁩"
+    },
+    "options": [
+     "আব্বা",
+     "আত্তা",
+     "আজ্জা",
+     "আদ্দা"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨أَبَّ⁩ = আব্বা",
+     "en": "⁨أَبَّ⁩ = আব্বা"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t02",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨أَسَّ⁩",
+     "en": "How is it read? ⁨أَسَّ⁩"
+    },
+    "options": [
+     "আল্লা",
+     "আস্সা",
+     "আম্মা",
+     "আন্না"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨أَسَّ⁩ = আস্সা",
+     "en": "⁨أَسَّ⁩ = আস্সা"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t03",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨أَلَّ⁩",
+     "en": "How is it read? ⁨أَلَّ⁩"
+    },
+    "options": [
+     "ইম্মি",
+     "উম্মু",
+     "আল্লা",
+     "ইন্নি"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨أَلَّ⁩ = আল্লা",
+     "en": "⁨أَلَّ⁩ = আল্লা"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t04",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨أَبَّ⁩",
+     "en": "How is it read? ⁨أَبَّ⁩"
+    },
+    "options": [
+     "আস্সা",
+     "আশ্শা",
+     "আফ্ফা",
+     "আব্বা"
+    ],
+    "answer": 3,
+    "explain": {
+     "bn": "⁨أَبَّ⁩ = আব্বা",
+     "en": "⁨أَبَّ⁩ = আব্বা"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t05",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨إِلِّ⁩",
+     "en": "How is it read? ⁨إِلِّ⁩"
+    },
+    "options": [
+     "ইল্লি",
+     "আন্না",
+     "ইব্বি",
+     "উব্বু"
+    ],
+    "answer": 0,
+    "explain": {
+     "bn": "⁨إِلِّ⁩ = ইল্লি",
+     "en": "⁨إِلِّ⁩ = ইল্লি"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t06",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨أُمُّ⁩",
+     "en": "How is it read? ⁨أُمُّ⁩"
+    },
+    "options": [
+     "উন্নু",
+     "উম্মু",
+     "আব্বা",
+     "আত্তা"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨أُمُّ⁩ = উম্মু",
+     "en": "⁨أُمُّ⁩ = উম্মু"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t07",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨لِلَّهِ⁩",
+     "en": "How is it read? ⁨لِلَّهِ⁩"
+    },
+    "options": [
+     "ইয়্যা--ক্‌",
+     "লিল্লা--হ্‌",
+     "বিরব্‌",
+     "তাব্বাত্‌"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨لِلَّهِ⁩ = লিল্লা--হ্‌",
+     "en": "⁨لِلَّهِ⁩ = লিল্লা--হ্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t08",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "কীভাবে পড়বেন? ⁨إِيَّاكَ⁩",
+     "en": "How is it read? ⁨إِيَّاكَ⁩"
+    },
+    "options": [
+     "লিল্লা--হ্‌",
+     "বিরব্‌",
+     "ইয়্যা--ক্‌",
+     "তাব্বাত্‌"
+    ],
+    "answer": 2,
+    "explain": {
+     "bn": "⁨إِيَّاكَ⁩ = ইয়্যা--ক্‌",
+     "en": "⁨إِيَّاكَ⁩ = ইয়্যা--ক্‌"
+    }
+   },
+   {
+    "id": "qur-q2-u04-t09",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "তাশদীদওয়ালা হরফ কতবার পড়া হয়?",
+     "en": "How many times is a shadda letter read?"
+    },
+    "options": [
+     "১ / 1",
+     "২ / 2",
+     "৩ / 3"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "দুবার।",
+     "en": "Twice."
+    }
+   },
+   {
+    "id": "qur-q2-u04-t10",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন হরফে তাশদীদ থাকলে গুন্নাহ হয়?",
+     "en": "Which doubled letter has ghunnah?"
+    },
+    "options": [
+     "ل",
+     "ن",
+     "ب"
+    ],
+    "answer": 1,
+    "explain": {
+     "bn": "⁨نّ⁩ ও ⁨مّ⁩-এ গুন্নাহ।",
+     "en": "⁨نّ⁩ and ⁨مّ⁩ have ghunnah."
+    }
+   },
+   {
+    "id": "qur-q2-u04-t11",
+    "type": "tf",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "গুন্নাহ দুই মাত্রা।",
+     "en": "Ghunnah lasts two counts."
+    },
+    "answer": true,
+    "explain": {
+     "bn": "ঠিক।",
+     "en": "Right."
+    }
+   },
+   {
+    "id": "qur-q2-u04-t12",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "সাজান: আব্বা, ইব্বি, উব্বু",
+     "en": "Order: abba, ibbi, ubbu"
+    },
+    "answer": [
+     "أَبَّ",
+     "إِبِّ",
+     "أُبُّ"
+    ],
+    "explain": {
+     "bn": "⁨أَبَّ⁩ আব্বা, ⁨إِبِّ⁩ ইব্বি, ⁨أُبُّ⁩ উব্বু",
+     "en": "⁨أَبَّ⁩ abba, ⁨إِبِّ⁩ ibbi, ⁨أُبُّ⁩ ubbu"
+    }
+   }
+  ]
+ }
+}

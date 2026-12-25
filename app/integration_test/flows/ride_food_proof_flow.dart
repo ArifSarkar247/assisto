@@ -15,7 +15,7 @@
 //        the trip is NOT recorded; Retry really opens it again (it only hid
 //        the line before); empty Save -> a "type something" hint, not a dead tap
 //   rf3  Food-order diary money (Bangla digits): budget ১৫০০ before the first
-//        order; ১,২৫০.৫০ foodpanda + ৪৫০ Pathao Food -> server poisha 125050 +
+//        order; ১,২৫০.৫০ app order + ৪৫০ home-cooked -> server poisha 125050 +
 //        45000, month ৳১,৭০০.৫০, ৳২০০.৫০ over budget, per-provider lines;
 //        a bad amount is refused; offline -> honest line, the entry is KEPT and
 //        Retry saves it exactly once when back online; offline reopen -> the
@@ -35,6 +35,7 @@ import 'package:assisto/screens/journey_start_screen.dart';
 import 'package:assisto/screens/life/life_ride.dart';
 import 'package:assisto/screens/ride_food_screen.dart';
 import 'package:assisto/state.dart' show Settings;
+import 'package:assisto/widgets/ride_deeplink.dart' show RideDeepLink;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,7 +129,12 @@ Future<void> _openRide(RFlow f) async {
 Future<void> _openTile(RFlow f, String id) async {
   final tile = find.byKey(ValueKey('ride-provider-$id'));
   await f.scrollToBuilt(tile, what: '$id tile');
-  await f.tap(find.descendant(of: tile, matching: find.text(_bn.rideFoodOpen)), settleSeconds: 2);
+  // inbox 020: the provider name is only on its own button ("Pathao খুলুন")
+  final name = [...RideDeepLink.rideProviders, ...RideDeepLink.foodProviders]
+      .firstWhere((p) => p.id == id)
+      .name;
+  await f.tap(find.descendant(of: tile, matching: find.text(_bn.rideFoodOpenIn(name))),
+      settleSeconds: 2);
 }
 
 Future<void> _type(RFlow f, String key, String text) async {
@@ -222,6 +228,9 @@ void registerRideFoodProofFlows() {
                 of: find.byKey(const ValueKey('ride-provider-uber')),
                 matching: find.text(_bn.rideFoodNotInstalled)),
             'Uber: not detected -> website');
+        // design-1-batch-d: the empty recent-trips hint now sits under the
+        // providers (it no longer pushes them off the first screen)
+        await f.scrollToBuilt(find.text(_bn.rideFoodNoTrips), what: 'no recent trips hint');
         f.expectVisible(find.text(_bn.rideFoodNoTrips), 'no recent trips yet');
         await f.shot('ride-open-bn');
         await _top(f);
@@ -399,26 +408,28 @@ void registerRideFoodProofFlows() {
         await f.pumpFor(const Duration(milliseconds: 400));
         await f.tap(find.byKey(const ValueKey('life-form-save')), settleSeconds: 3);
       }
-      await f.step('order ১,২৫০.৫০ foodpanda "কাচ্চি $_tag" -> server 125050 poisha, today', () async {
-        await add('foodpanda', 'কাচ্চি $_tag', '১,২৫০.৫০');
+      // inbox 020: the "from" picker has generic choices (app order / shop or
+      // restaurant / home-cooked) — provider names only on their own buttons
+      await f.step('order ১,২৫০.৫০ app order "কাচ্চি $_tag" -> server 125050 poisha, today', () async {
+        await add('app', 'কাচ্চি $_tag', '১,২৫০.৫০');
         await f.eventually('server row 125050 poisha', () async {
           final rows = await _ordersRaw(api);
           return rows.any((r) =>
-              r['provider'] == 'foodpanda' && r['amount'] == 125050 && r['date'] == iso &&
+              r['provider'] == 'app' && r['amount'] == 125050 && r['date'] == iso &&
               '${r['what']}' == 'কাচ্চি $_tag');
         });
       });
-      await f.step('order ৪৫০ Pathao Food -> month ৳১,৭০০.৫০, ২টি অর্ডার, ৳২০০.৫০ over budget', () async {
-        await add('pathao_food', 'বার্গার', '৪৫০');
-        await f.eventually('two rows, 45000 poisha for Pathao Food', () async {
+      await f.step('order ৪৫০ home-cooked -> month ৳১,৭০০.৫০, ২টি অর্ডার, ৳২০০.৫০ over budget', () async {
+        await add('home', 'বার্গার', '৪৫০');
+        await f.eventually('two rows, 45000 poisha home-cooked', () async {
           final rows = await _ordersRaw(api);
-          return rows.length == 2 && rows.any((r) => r['provider'] == 'pathao_food' && r['amount'] == 45000);
+          return rows.length == 2 && rows.any((r) => r['provider'] == 'home' && r['amount'] == 45000);
         });
         await f.waitFor(find.text('৳১,৭০০.৫০'), what: 'month total ৳১,৭০০.৫০');
         f.expectVisible(find.text(_bd(_bn.p3lFoodOrders(2))), '২টি অর্ডার');
         f.expectVisible(find.text(_bn.p3lFoodOver('৳২০০.৫০')), 'over budget by ৳২০০.৫০');
-        f.expectVisible(find.text('foodpanda: ৳১,২৫০.৫০'), 'foodpanda line');
-        f.expectVisible(find.text('Pathao Food: ৳৪৫০'), 'Pathao Food line');
+        f.expectVisible(find.text('${_bn.p3lFoodApp}: ৳১,২৫০.৫০'), 'app order line');
+        f.expectVisible(find.text('${_bn.p3lFoodHome}: ৳৪৫০'), 'home-cooked line');
         await f.shot('diary-two-orders-over');
       });
       await f.step('a bad amount ("১২ক") is refused with a Bangla line; nothing saved', () async {
@@ -471,19 +482,19 @@ void registerRideFoodProofFlows() {
         await f.shot('diary-offline-copy');
         await _net(f, 'unblock');
       });
-      await f.step('delete the Pathao Food order (confirm) -> gone on the server, total ৳১,৩৪৯.৫০', () async {
+      await f.step('delete the home-cooked order (confirm) -> gone on the server, total ৳১,৩৪৯.৫০', () async {
         await f.back();
         final card = find.byKey(const ValueKey('ride-food-log'));
         await f.scrollToBuilt(card, what: 'diary card');
         await f.tap(card, settleSeconds: 3);
-        final row = find.ancestor(of: _sees('Pathao Food'), matching: find.byType(ListTile));
-        await f.waitFor(row, what: 'Pathao Food row');
+        final row = find.ancestor(of: _sees('৳৪৫০ · ${_bn.p3lFoodHome}'), matching: find.byType(ListTile));
+        await f.waitFor(row, what: 'home-cooked row');
         await f.tap(find.descendant(of: row.first, matching: find.byTooltip(_bn.p3lMore)), settleSeconds: 1);
         await f.tap(find.text(_bn.delete).hitTestable().last, settleSeconds: 1);
         await f.tap(find.widgetWithText(FilledButton, _bn.delete), settleSeconds: 3);
-        await f.eventually('Pathao Food row gone', () async {
+        await f.eventually('home-cooked row gone', () async {
           final rows = await _ordersRaw(api);
-          return rows.length == 2 && rows.every((r) => r['provider'] != 'pathao_food');
+          return rows.length == 2 && rows.every((r) => r['provider'] != 'home');
         });
         await f.waitFor(find.text('৳১,৩৪৯.৫০'), what: 'month total after delete');
         await f.shot('diary-after-delete');
@@ -529,7 +540,7 @@ void registerRideFoodProofFlows() {
         final empty = find.byKey(const ValueKey('life-empty-add'));
         await f.tap(empty.evaluate().isNotEmpty ? empty : find.byKey(const ValueKey('life-add')),
             settleSeconds: 2);
-        await f.tap(find.byKey(const ValueKey('life-choice-provider-foodpanda')), settleSeconds: 1);
+        await f.tap(find.byKey(const ValueKey('life-choice-provider-app')), settleSeconds: 1);
         await f.tester.enterText(find.byKey(const ValueKey('life-field-what')), 'দাওয়াত $_tag');
         await f.tester.enterText(find.byKey(const ValueKey('life-field-amount')), '১,২৩,৪৫৬.৭৮');
         await f.pumpFor(const Duration(milliseconds: 400));
@@ -560,7 +571,7 @@ void registerRideFoodProofFlows() {
       });
       await f.step('small-features: "Tk. 500" is ৳৫০০ (was saved as ৳০.৫০) -> month ৳১,২৩,৯৫৬.৭৮', () async {
         await f.tap(find.byKey(const ValueKey('life-add')), settleSeconds: 2);
-        await f.tap(find.byKey(const ValueKey('life-choice-provider-pathao_food')), settleSeconds: 1);
+        await f.tap(find.byKey(const ValueKey('life-choice-provider-restaurant')), settleSeconds: 1);
         await f.tester.enterText(find.byKey(const ValueKey('life-field-what')), 'চা $_tag');
         await f.tester.enterText(find.byKey(const ValueKey('life-field-amount')), 'Tk. 500');
         await f.pumpFor(const Duration(milliseconds: 400));

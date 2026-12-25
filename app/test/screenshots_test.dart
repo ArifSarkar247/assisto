@@ -28,6 +28,7 @@ import 'package:assisto/screens/otp/otp_verify_screen.dart';
 import 'package:assisto/screens/otp/email_verify_screen.dart'; // emailrel
 import 'package:assisto/screens/otp/otp_login_screen.dart';
 import 'fake_c1_contacts.dart';
+import 'fake_career.dart' show fakeApplyCvPage; // mock07
 import 'fake_m3_circle.dart';
 import 'package:assisto/screens/messenger/m3_add_to_circle_screen.dart';
 import 'package:assisto/screens/messenger/m3_requests_screen.dart';
@@ -42,7 +43,7 @@ import 'fake_account_security.dart'; // recovery
 import 'package:assisto/screens/account_security_screen.dart'; // recovery
 import 'package:assisto/screens/account_recovery_screens.dart'; // recovery
 import 'package:assisto/screens/lost_phone_check_screen.dart'; // gap-recovery
-import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson; // sjalarm, train-app
+import 'fake_train.dart' show trainLive701, trainLine701, trainOfflinePackJson, trainLiveAsOfCase; // sjalarm, train-app, mock-21
 import 'p2_shots.dart'; // p2-money
 import 'p5_shots.dart'; // p5-growth
 import 'invite_shots.dart'; // invite-join
@@ -56,11 +57,18 @@ import 'at100_shots.dart'; // at100
 import 'city_shots.dart'; // cityapp
 import 'city_map_shots.dart'; // mapapp
 import 'gap_nearby_shots.dart'; // gap-nearby
+import 'lpteach_shots.dart'; // lpteach
+import 'quranshikhi_shots.dart'; // quranshikhi
 import 'aivoice_shots.dart'; // aivoice
+import 'mock02_shots.dart'; // mock-02
 import 'aibar_shots.dart'; // aibar
 import 'gap_aichat_shots.dart'; // gap-aichat
 import 'callsbar_shots.dart'; // callsbar
 import 'group_call_shots.dart'; // group-calls
+import 'm0306_shots.dart'; // merge-03-06: CCTV direct + digital legacy (mockups 03, 06)
+
+import 'meeting_shots.dart'; // meet05
+import 'remote_support_shots.dart'; // remote support (mockup 04)
 import 'package:assisto/screens/language_picker_screen.dart';
 import 'package:assisto/screens/home_screen.dart';
 import 'package:assisto/screens/agent_thread_screen.dart';
@@ -90,6 +98,8 @@ import 'package:assisto/screens/train/train_chat_screen.dart'; // train
 import 'package:assisto/screens/train/train_tracker_screen.dart'; // train
 import 'package:assisto/screens/train/train_line_view.dart'; // train-app
 import 'package:assisto/screens/train/train_paste_screen.dart'; // train-app
+import 'package:assisto/screens/train/train_points_screen.dart'; // mock-01
+import 'package:assisto/screens/life/travel_shared_screen.dart'; // mock-01
 import 'package:assisto/screens/train/train_v2_widgets.dart'; // train-app
 import 'package:assisto/train/train_offline.dart'; // train-app
 import 'package:assisto/train/train_fgs.dart'; // train-app
@@ -118,6 +128,7 @@ import 'package:assisto/screens/blood/blood_banks_screen.dart'; // blood
 import 'package:assisto/screens/blood/blood_verify_screen.dart'; // blood
 import 'fake_blood.dart'; // blood
 import 'package:assisto/screens/business/books_screen.dart'; // ledger
+import 'package:assisto/widgets/famacct_history.dart'; // mock19
 import 'package:assisto/screens/business/acct/acct_home_screen.dart'; // acctui
 import 'package:assisto/screens/business/acct/acct_entry_screen.dart'; // acctui
 import 'package:assisto/screens/business/acct/acct_opening_screen.dart'; // acctui
@@ -164,6 +175,7 @@ import 'package:assisto/screens/blog_writer_screen.dart';
 import 'package:assisto/screens/cv_builder_screen.dart';
 import 'package:assisto/screens/career/cv_export_screen.dart'; // p2career
 import 'package:assisto/screens/career/job_find_screen.dart'; // p2career
+import 'package:assisto/screens/career/job_alerts_screen.dart'; // mock07
 import 'package:assisto/screens/career/interview_role_screen.dart'; // p2career
 import 'package:assisto/screens/doc_scanner_screen.dart';
 import 'package:assisto/screens/transcription_screen.dart';
@@ -202,6 +214,9 @@ import 'package:assisto/screens/probashi_screen.dart';
 import 'package:assisto/screens/market/market_screen.dart'; // amarket
 import 'package:assisto/screens/market/market_need_screen.dart'; // amarket
 import 'market_fake.dart'; // amarket
+import 'package:assisto/screens/market/seller_verify_screen.dart'; // mock08-20
+import 'package:assisto/screens/mktengine/offer_codes_screen.dart'; // mock08-20
+import 'mock0820_fakes.dart'; // mock08-20
 import 'package:assisto/screens/student_corner_screen.dart';
 import 'package:assisto/screens/wedding_events_screen.dart';
 import 'package:assisto/screens/task_manager_screen.dart';
@@ -826,6 +841,13 @@ Map<String, GallerySpec> gallerySpecs() {
     'amk_deals': (build: (_) => MarketScreen(source: FakeMarketSource(), initialTab: 3), mode: FakeMode.data, full: true),
     'amk_offers': (build: (_) => MarketNeedScreen(source: FakeMarketSource(), needId: 7), mode: FakeMode.data, full: true),
     'amk_bid': (build: (_) => MarketNeedScreen(source: FakeMarketSource(), needId: 9), mode: FakeMode.data, full: true),
+    // mock08-20: owner mockups 08 (seller verification, offer codes) and 20
+    // (Market safety line) — after-vs-mockup comparison shots
+    'amk_verify': (build: (l) => SellerVerifyScreen(source: FakeSellerVerifySource(lang: l), picker: FakePicker().call), mode: FakeMode.data, full: true),
+    'amk_verify_wallet_wait': (build: (l) => SellerVerifyScreen(source: FakeSellerVerifySource(lang: l, states: {'nid': 'approved', 'trade': 'approved', 'shop_photo': 'submitted', 'wallet': 'pending_sms'}), picker: FakePicker().call), mode: FakeMode.data, full: true),
+    'amk_guide_safety': (build: (_) => Builder(builder: (c) => Scaffold(appBar: AppBar(title: Text(AppLocalizations.of(c).amkTitle)), body: const MarketGuideSheet())), mode: FakeMode.data, full: true),
+    'prochar_offer_codes': (build: (l) => OfferCodesScreen(source: FakeOfferCodeSource(lang: l)), mode: FakeMode.data, full: true),
+    'prochar_offer_codes_empty': (build: (l) => OfferCodesScreen(source: FakeOfferCodeSource(empty: true, lang: l)), mode: FakeMode.data, full: true),
     'student': (build: (_) => const StudentCornerScreen(), mode: FakeMode.data, full: true),
     'wedding': (build: (_) => const WeddingEventsScreen(), mode: FakeMode.data, full: true),
     'task_mgr': (build: (_) => const TaskManagerScreen(), mode: FakeMode.data, full: true),
@@ -856,6 +878,12 @@ Map<String, GallerySpec> gallerySpecs() {
     'crr_cv_export': (build: (_) => const CvExportScreen(recordId: 1), mode: FakeMode.data, full: true),
     'crr_jobs_find': (build: (_) => const JobFindScreen(), mode: FakeMode.data, full: true),
     'crr_jobs_find_empty': (build: (_) => const JobFindScreen(), mode: FakeMode.empty, full: true),
+    // mock07 / mock20 (owner mockups 07_job_alerts, 07_job_apply_cv,
+    // 20_job_reliefweb_card): after-vs-mockup shots (test/mockups/mockup_compare_test.dart)
+    'crr_job_alerts': (build: (_) => const JobAlertsScreen(), mode: FakeMode.data, full: true),
+    'crr_job_alerts_empty': (build: (_) => const JobAlertsScreen(), mode: FakeMode.empty, full: true),
+    'crr_job_apply_cv': (build: (l) => fakeApplyCvPage(bn: l == 'bn'), mode: FakeMode.data, full: true),
+    'crr_jobs_reliefweb': (build: (_) => const JobFindScreen(initialQuery: 'officer'), mode: FakeMode.data, full: true),
     'crr_interview_roles': (build: (_) => const InterviewRoleScreen(), mode: FakeMode.data, full: true),
     'psec_today': (build: (_) => const PsTodayScreen(), mode: FakeMode.data, full: true),
     'psec_today_empty': (build: (_) => const PsTodayScreen(), mode: FakeMode.empty, full: true),
@@ -1027,6 +1055,10 @@ Map<String, GallerySpec> gallerySpecs() {
     'fcg_board_stale': (build: (_) => FamilyV3Screen(debugStaleAt: DateTime(2026, 11, 17, 9, 40)), mode: FakeMode.data, full: true), // gap-familycare
     'fcg_ledger_goals': (build: (l) => FcSectionPage(section: FcSection.ledger, title: l == 'bn' ? '\u09aa\u09b0\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09b9\u09bf\u09b8\u09be\u09ac' : 'Family ledger', familyId: 10, familyMembers: const [{'id': 'u5', 'name': 'Sakib'}], debugLedgerTab: 1), mode: FakeMode.data, full: true), // gap-familycare
     'fcg_ledger_shared': (build: (l) => FcSectionPage(section: FcSection.ledger, title: l == 'bn' ? '\u09aa\u09b0\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09b9\u09bf\u09b8\u09be\u09ac' : 'Family ledger', familyId: 10, familyMembers: const [{'id': 'u5', 'name': 'Sakib'}]), mode: FakeMode.data, full: true), // gap-familycare
+    // mock19: the shared ledger's history (19_family_ledger_history) + its empty state;
+    // fcg_ledger_shared above shows the "Added by" card line (19_family_ledger_card_added_by)
+    'fcg_ledger_history': (build: (l) => const FamLedgerHistoryPage(familyId: 10), mode: FakeMode.data, full: true), // mock19
+    'fcg_ledger_history_empty': (build: (l) => const FamLedgerHistoryPage(familyId: 10), mode: FakeMode.empty, full: false), // mock19
     'fcg_board_tasks': (build: (_) => const FcScene(scene: 'tasks', child: FamilyV3Screen(debugScrollOffset: 1400)), mode: FakeMode.data, full: true), // gap-familycare
     'fcr_member_me': (build: (l) => FcMemberPage(familyId: 10, userId: 1, seed: fcFakeMembers(bn: l == 'bn').last, myRole: 'admin'), mode: FakeMode.data, full: true), // fcrest
     'fcr_member_admin': (build: (l) => FcMemberPage(familyId: 10, userId: 5, seed: fcFakeMembers(bn: l == 'bn')[1], myRole: 'admin'), mode: FakeMode.data, full: true), // fcrest
@@ -1063,6 +1095,16 @@ Map<String, GallerySpec> gallerySpecs() {
         initialText: l == 'bn' ? 'ট্রেন ৭০১ সুবর্ণ এক্সপ্রেস কুমিল্লা ছেড়েছে ১০:২৫, ১৮ মিনিট দেরি' : 'TR 701 SUBARNA EXPRESS departed from CUMILLA at 10:25 AM. Late: 0:18')), mode: FakeMode.data, full: true),
     'tr2_share_in': (build: (l) => _tr2(TrainPasteScreen(initialText: l == 'bn' ? 'সুবর্ণ (৭০১) এইমাত্র ভৈরব বাজার পৌঁছাল, প্রায় ১৫ মিনিট দেরি' : 'Subarna (701) just reached Bhairab Bazar, about 15 min late'), offline: true), mode: FakeMode.data, full: true),
     'tr2_list_offline': (build: (_) => const TrainTrackerScreen(), mode: FakeMode.data, full: true),
+    // mock-01-21 (owner mockups 01 + 21, row 41): rider points, the shared
+    // trip plan, the "as of / from where" line (live GPS / a 12-min-old
+    // 16318 reply / predicted), the bold time AT a searched station
+    'mtp_points': (build: (_) => const TrainPointsScreen(), mode: FakeMode.data, full: true),
+    'mtp_points_empty': (build: (_) => const TrainPointsScreen(), mode: FakeMode.empty, full: true),
+    'mts_trip': (build: (_) => const SharedTripScreen(tripId: 5), mode: FakeMode.data, full: true),
+    'mao_live': (build: (_) => _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03')), mode: FakeMode.data, full: true),
+    'mao_text': (build: (_) => _AsOfCase('text', child: _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03'))), mode: FakeMode.data, full: true),
+    'mao_predicted': (build: (_) => _AsOfCase('predicted', child: _tr2(const TrainLiveScreen(no: '701', date: '2026-11-03'))), mode: FakeMode.data, full: true),
+    'mst_station_time': (build: (l) => TrainTrackerScreen(initialQuery: l == 'bn' ? 'বগুড়া' : 'Bogura'), mode: FakeMode.data, full: true),
     // sjlive (owner 3 Nov): Safe Journey three cards (Live Location default),
     // card 1's four buttons, Who is where now, real life; the four screens
     'sjl_hub': (build: (_) => const _SjFlags(child: SafeJourneyHubScreen(oem: _ShotOem())), mode: FakeMode.data, full: true),
@@ -1678,6 +1720,11 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in cityMapShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // aivoice: no-key banner, voice-conversation bar, Bangla voice help
     for (final e in aivoiceShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // mock-02: Hey Assisto self-test (running / result / off) + wake history
+    for (final e in mock02Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+
+    for (final e in lpteachShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // lpteach
+    for (final e in quranShikhiShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // quranshikhi
     // aibar: credit line under an AI answer + a not-sent turn with Send again
     for (final e in aibarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // gap-aichat: Assisto AI cut answer -> full sentence + hint + Continue
@@ -1686,6 +1733,14 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in callsbarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // group-calls: 8-tile grid, video on mobile data, Add person, Join bar
     for (final e in groupCallShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // merge-03-06 (owner yes 24 Dec): Hikvision/Dahua direct scan, channels, result;
+    // digital legacy rule + nominee page — compare with owner_actions/mockups 03_*, 06_*
+    for (final e in m0306Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+
+    // meet05 (mockup 05): Team meetings lobby, meeting in progress, summary
+    for (final e in meetingShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+    // remote support (mockup 04): consent page, no-Usage-access card, helper view, covered
+    for (final e in remoteSupportShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // invite-join: Join X's circle (form / signed in / expired / offline),
     // share sheet, invited-not-joined list
     for (final e in inviteShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
@@ -2092,6 +2147,33 @@ Widget _tr2(Widget child,
   }
   TrainShareController.I = c;
   return _SjFlags(child: _Tr2Host(sheet: sheet, child: child));
+}
+
+/// mock-21 gallery: the fake /live answer for one as-of case while the shot
+/// is on screen (set before the child loads, cleared when it goes).
+class _AsOfCase extends StatefulWidget {
+  const _AsOfCase(this.which, {required this.child});
+  final String which;
+  final Widget child;
+  @override
+  State<_AsOfCase> createState() => _AsOfCaseState();
+}
+
+class _AsOfCaseState extends State<_AsOfCase> {
+  @override
+  void initState() {
+    super.initState();
+    trainLiveAsOfCase = widget.which;
+  }
+
+  @override
+  void dispose() {
+    trainLiveAsOfCase = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _Tr2Host extends StatefulWidget {

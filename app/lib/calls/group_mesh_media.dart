@@ -9,6 +9,8 @@ import 'call_controller.dart' show MediaLinkState, MediaOpenException;
 import 'call_log.dart';
 import 'call_net_policy.dart' show CallNetPolicy, tuneOpusSdp;
 import 'group_call_controller.dart';
+import 'media_ext.dart'
+    show ScreenShareMedia, ScreenShareDenied, ScreenShareFailed; // meet05
 import 'webrtc_media.dart' show WebRtcCallMedia, offerNeedsRecvOnlyVideo; // gatefix rule
 
 /// group-calls: [GroupMedia] on flutter_webrtc — ONE microphone (+ camera)
@@ -30,7 +32,8 @@ class _Peer {
   bool hasVideo = false;
 }
 
-class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
+class GroupMeshMedia
+    implements GroupMedia, GroupVideoSurface, ScreenShareMedia {
   /// [facing] 'user' (front) | 'environment' (back): the two-emulator proof
   /// runs a second participant on the same emulator with the back camera.
   /// [cameraBlocked]: tests take the camera-unavailable path.
@@ -140,6 +143,15 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
         final s = await pc.addTrack(t, local);
         if (t.kind == 'video') p.video = s;
         if (t.kind == 'audio') p.audio = s;
+      }
+    }
+    // meet05: someone joining while I share my screen sees the screen
+    final scr = _screenTrack;
+    if (scr != null && p.video != null) {
+      try {
+        await p.video!.replaceTrack(scr);
+      } catch (e) {
+        callLog('group_mesh#ss0', e);
       }
     }
     pc.onIceCandidate = (RTCIceCandidate c) {
@@ -459,8 +471,93 @@ class GroupMeshMedia implements GroupMedia, GroupVideoSurface {
   @override
   bool hasRemoteVideo(int legId) => _peers[legId]?.hasVideo ?? false;
 
+  // ------------------------------------------ meet05: screen in a meeting
+  // The mesh sends one video copy per person: sharing replaces the camera
+  // track on EVERY person's video sender (replaceTrack, no renegotiation).
+  // Only a VIDEO meeting has video senders; a voice meeting never offers
+  // the Screen button. Same system consent + mediaProjection service order
+  // as the 1:1 call (media_ext.dart ScreenShareMedia contract).
+  MediaStream? _screen;
+  MediaStreamTrack? _screenTrack;
+
+  @override
+  bool get screenSharing => _screenTrack != null;
+
+  @override
+  Future<bool> startScreenShare(
+      {required Future<bool> Function() beforeCapture}) async {
+    if (_screenTrack != null) return false;
+    if (_videoTrack == null) throw const ScreenShareFailed('no video sender');
+    bool consent;
+    try {
+      consent = await Helper.requestCapturePermission()
+          .timeout(const Duration(minutes: 2));
+    } on TimeoutException {
+      throw const ScreenShareFailed('consent:timeout');
+    } catch (e) {
+      final m = '$e'.toLowerCase();
+      if (m.contains('permission') || m.contains('denied')) {
+        throw const ScreenShareDenied();
+      }
+      throw ScreenShareFailed('consent:$e');
+    }
+    if (!consent) throw const ScreenShareDenied();
+    if (!await beforeCapture()) throw const ScreenShareFailed('service');
+    MediaStream s;
+    try {
+      s = await navigator.mediaDevices
+          .getDisplayMedia({'video': true, 'audio': false});
+    } catch (e) {
+      final m = '$e'.toLowerCase();
+      if (m.contains('permission') || m.contains('revoked')) {
+        throw const ScreenShareDenied();
+      }
+      throw ScreenShareFailed('capture:$e');
+    }
+    final tracks = s.getVideoTracks();
+    if (tracks.isEmpty) {
+      await s.dispose();
+      throw const ScreenShareFailed('no screen track');
+    }
+    _screen = s;
+    _screenTrack = tracks.first;
+    try {
+      for (final p in _peers.values) {
+        await p.video?.replaceTrack(_screenTrack);
+      }
+    } catch (e) {
+      await stopScreenShare();
+      throw ScreenShareFailed('send:$e');
+    }
+    return false;
+  }
+
+  @override
+  Future<void> stopScreenShare() async {
+    final scr = _screenTrack;
+    if (scr == null) return;
+    _screenTrack = null;
+    final cam = _videoTrack;
+    for (final p in _peers.values) {
+      try {
+        await p.video?.replaceTrack(cam);
+      } catch (e) {
+        callLog('group_mesh#ss1', e);
+      }
+    }
+    final st = _screen;
+    _screen = null;
+    try {
+      await scr.stop();
+      await st?.dispose();
+    } catch (e) {
+      callLog('group_mesh#ss2', e);
+    }
+  }
+
   @override
   Future<void> dispose() async {
+    await stopScreenShare();
     for (final id in _peers.keys.toList()) {
       await closePeer(id);
     }

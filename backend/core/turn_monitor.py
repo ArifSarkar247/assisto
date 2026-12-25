@@ -709,7 +709,7 @@ def load_state(path):
 
 
 def save_state(path, state):
-    tmp = path + ".tmp"
-    with open(tmp, "w") as fh:
-        json.dump(state, fh)
-    os.replace(tmp, path)
+    """minfold: unique temp file + fsync + os.replace (core.atomic_file) —
+    a stop at minute_jobs' time limit never leaves a half-written state."""
+    from .atomic_file import atomic_write
+    atomic_write(path, json.dumps(state), mode=0o644)

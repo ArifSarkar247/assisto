@@ -92,12 +92,17 @@ class RegistryTests(SimpleTestCase):
         self.assertEqual(n["caps"]["list_native_every"], 20)
 
     def test_safety_needs_confirmation(self):
-        cur, why = AC.apply_change({}, "sos", on=True)
+        # owner 017: SOS (and the rest of NEVER_ADS) can never be switched on;
+        # the are-you-sure step stays for the other safety rows
+        cur, why = AC.apply_change({}, "sos", on=True, confirm_safety=True)
+        self.assertIsNone(cur)
+        self.assertEqual(why, "never_ads_here")
+        cur, why = AC.apply_change({}, "timed_test", on=True)
         self.assertIsNone(cur)
         self.assertEqual(why, "needs_safety_confirm")
-        cur, why = AC.apply_change({}, "sos", on=True, confirm_safety=True)
+        cur, why = AC.apply_change({}, "timed_test", on=True, confirm_safety=True)
         self.assertIsNone(why)
-        self.assertTrue(cur["placements"]["sos"]["on"])
+        self.assertTrue(cur["placements"]["timed_test"]["on"])
         _, why = AC.apply_change({}, "notes_home", typ="rewarded")
         self.assertEqual(why, "type_not_allowed")
         _, why = AC.apply_change({}, "made_up", on=True)
@@ -264,13 +269,16 @@ class OwnerAdControlTests(OwnerBase):
         self.assertEqual(j["control"]["placements"]["all_services"]["type"], "banner")
 
     def test_safety_placement_needs_are_you_sure(self):
-        r = self.post("/owner/ad-control?lang=en", self._form(on_sos="1"))
+        r = self.post("/owner/ad-control?lang=en", self._form(on_timed_test="1"))
         self.assertEqual(r.status_code, 200)
         self.assertIn("emergency or safety screen", r.content.decode())
-        self.assertFalse(AC.normalize(self._stored())["placements"]["sos"]["on"])
-        r = self.post("/owner/ad-control", self._form(on_sos="1", confirm_safety="sos"))
+        self.assertFalse(AC.normalize(self._stored())["placements"]["timed_test"]["on"])
+        r = self.post("/owner/ad-control", self._form(on_timed_test="1", confirm_safety="timed_test"))
         self.assertEqual(r.status_code, 302)
-        self.assertTrue(AC.normalize(self._stored())["placements"]["sos"]["on"])
+        self.assertTrue(AC.normalize(self._stored())["placements"]["timed_test"]["on"])
+        # owner 017: SOS stays off even when the owner confirms it
+        self.post("/owner/ad-control", self._form(on_sos="1", confirm_safety="sos"))
+        self.assertFalse(AC.normalize(self._stored())["placements"]["sos"]["on"])
 
     def test_caps_clamped(self):
         r = self.post("/owner/ad-control", {"what": "caps", "interstitial_min_gap_sec": "30",

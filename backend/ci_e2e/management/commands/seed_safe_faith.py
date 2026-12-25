@@ -4,7 +4,9 @@ start+safeplans / start+quranproof), AFTER seed_e2e. CI database only.
     python manage.py seed_safe_faith --settings=assisto_backend.settings_e2eproof --out x.json
 
 1. allow-list ONLY demo user A for `safe_plans`, `quran`, `quran_learn`
-   (all default OFF in a fresh DB; the owner's tester allow-list mechanism);
+   and `language_packs` (the Quran Shikhi course runs on the teaching engine,
+   quranshikhi 24 Dec) — all default OFF in a fresh DB; the owner's tester
+   allow-list mechanism;
 2. two guardians: E (Reality Dipu, made up) is A's child in My Circle (A's
    edge says "child", E's edge back says "father" = a verified parent), and
    E accepted A's child school mode through the REAL endpoints (a standing
@@ -36,7 +38,7 @@ class Command(BaseCommand):
         b = find_user("01700000002")
         e = find_user("01700000006")
         FF.ensure_seeded()
-        for key in ("safe_plans", "quran", "quran_learn"):
+        for key in ("safe_plans", "quran", "quran_learn", "language_packs"):
             row = FeatureFlag.objects.filter(key=key).first()
             if row is not None and a.id not in (row.allow_user_ids or []):
                 row.allow_user_ids = list(row.allow_user_ids or []) + [a.id]
@@ -70,6 +72,7 @@ class Command(BaseCommand):
             ("safe_plans on for A", FF.is_on("safe_plans", a, False)),
             ("quran on for A", FF.is_on("quran", a, False)),
             ("quran_learn on for A", FF.is_on("quran_learn", a, False)),
+            ("language_packs on for A (Quran Shikhi course)", FF.is_on("language_packs", a, False)),
             ("A asked E's school mode (201)", r.status_code == 201),
             ("E accepted (2xx)", acc is not None and acc.status_code < 300),
             ("A is a guardian of E", GL.is_guardian(a, e)),

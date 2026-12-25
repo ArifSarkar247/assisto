@@ -1,0 +1,34 @@
+{
+ "_doc": "cctv-b: settings the bench replays. 'before' (evaluate.py) = main before 25 Dec (centroid, model only on motion, no zoom, no crowd tiles); 'after' = this branch's defaults. Tuned on the development half only; evaluate.py reports both halves. cfg = DetectionConfig fields, mod = module constants patched for the replay.",
+ "intrusion": {
+  "after": {},
+  "foot_only": {
+   "cfg": {
+    "restricted_check_s": 0.0,
+    "restricted_zoom": false
+   }
+  },
+  "foot_check1": {
+   "cfg": {
+    "restricted_zoom": false
+   }
+  }
+ },
+ "crowd": {
+  "after": {},
+  "tiles2": {
+   "cfg": {
+    "crowd_tiles_s": 2.0
+   }
+  }
+ },
+ "fight": {
+  "naive": {},
+  "naive6": {
+   "fps": 6
+  }
+ },
+ "pocket": {
+  "naive": {}
+ }
+}

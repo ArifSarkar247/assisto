@@ -300,11 +300,11 @@ void main() {
       AdBlockContext.resetForTest(planAllowsAds: true);
       addTearDown(() => AdBlockContext.resetForTest(planAllowsAds: true));
       final cfg = _free(control: true);
-      // the owner switched the Quran / blood / Family Care spots on (owner
-      // order part C allows it with a warning) ...
+      // the owner switched the Quran / blood / Family Care spots on — owner
+      // 017: the registry itself now refuses them (never an ad there) ...
       for (final k in ['quran', 'blood_donor', 'family_care', 'sos', 'payment', 'child_accounts',
           'chats_calls']) {
-        expect(AdControl.kindFor(k, cfg, loggedIn: true), isNotNull, reason: k);
+        expect(AdControl.kindFor(k, cfg, loggedIn: true), isNull, reason: k);
       }
       // ... yet while such a screen is open nothing can load or show
       await t.pumpWidget(const MaterialApp(home: _HeldPage(child: AdBlockGate(

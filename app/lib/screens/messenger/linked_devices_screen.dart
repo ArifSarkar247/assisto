@@ -12,6 +12,7 @@ import '../../theme.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../../services/error_kind.dart' show serverFailText; // qa2
 import '../../widgets/notif_models.dart' show notifAgo; // circle-extras
+import '../../widgets/money_digits.dart' show moneyDigitsFor;
 import 'link_phone_sheet.dart'; // circle-extras
 
 /// MY CIRCLE HUB ⋮ → Linked devices (SPEC §2).
@@ -157,9 +158,17 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
                         ? _empty()
                         : RefreshIndicator(
                             onRefresh: _load,
-                            // the linked devices as one DS group
+                            // design-1-batch-e: a counted header, the linked
+                            // phones as one DS group, then the encryption
+                            // promise under the list (it was only in the sheet)
                             child: ListView(children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, 0),
+                                child: DsSectionHeader(t.dlkListHeader(
+                                    moneyDigitsFor(context, '${_devices.length}'))),
+                              ),
                               DsGroup(children: [for (final d in _devices) _row(d)]),
+                              _promise(),
                             ]),
                           ),
               ),
@@ -169,39 +178,144 @@ class _LinkedDevicesScreenState extends State<LinkedDevicesScreen> {
 
   Widget _row(Map<String, dynamic> d) {
     final t = _t;
+    final ds = Theme.of(context).colorScheme.ds;
+    final tx = Theme.of(context).textTheme;
     final name = '${d['name'] ?? ''}'.trim();
     final plat = '${d['platform_label'] ?? d['platform'] ?? ''}';
     // circle-extras: "5 min ago" with Bangla digits (was a raw ISO string)
-    final last = notifAgo(context, '${d['last_active'] ?? d['linked_at'] ?? ''}');
+    final lastIso = '${d['last_active'] ?? ''}';
+    final last = notifAgo(context, lastIso.isEmpty ? '${d['linked_at'] ?? ''}' : lastIso);
+    final linkedAgo = notifAgo(context, '${d['linked_at'] ?? ''}');
     final current = d['current'] == true;
-    return ListTile(
-      key: ValueKey('dlk-row-${d['device_id'] ?? d['id']}'),
-      leading: DsAvatar(size: 40, child: Icon(Icons.smartphone_rounded, size: 20,
-          color: Theme.of(context).colorScheme.ds.primaryInk)),
-      title: Text(name.isEmpty ? (plat.isEmpty ? t.dlkUnnamedPhone : plat) : name),
-      subtitle: Text([
-        if (current) t.dlkThisPhone,
-        if (last.isNotEmpty) '${t.msgrLinkedLastActive}: $last',
-      ].join(' · ')),
-      trailing: current
-          ? null
-          : TextButton(
-              key: ValueKey('dlk-unlink-${d['device_id'] ?? d['id']}'),
+    // design-1-batch-e: "active now" (green dot) when used in the last 15 min
+    final lastDt = DateTime.tryParse(lastIso)?.toLocal();
+    final activeNow = lastDt != null &&
+        DateTime.now().difference(lastDt) < const Duration(minutes: 15);
+    final id = d['device_id'] ?? d['id'];
+    return Padding(
+      key: ValueKey('dlk-row-$id'),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          DsAvatar(size: 44, child: Icon(_deviceIcon(d), size: 22, color: ds.primaryInk)),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(name.isEmpty ? (plat.isEmpty ? t.dlkUnnamedPhone : plat) : name,
+                  style: tx.titleMedium?.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
+              if (current)
+                Text(t.dlkThisPhone, style: tx.bodyMedium?.copyWith(color: ds.primaryInk)),
+              const SizedBox(height: Gap.xxs),
+              Text(
+                [
+                  if (name.isNotEmpty && plat.isNotEmpty) plat,
+                  if (linkedAgo.isNotEmpty) t.dlkLinkedAgo(linkedAgo),
+                ].join(' · '),
+                style: tx.bodyMedium?.copyWith(color: ds.muted),
+              ),
+              const SizedBox(height: Gap.xxs),
+              Row(children: [
+                if (activeNow) ...[
+                  DsStatusDot(color: ds.success, size: 8, pulse: false),
+                  const SizedBox(width: Gap.xs + Gap.xxs),
+                ],
+                Flexible(
+                  child: Text(
+                    activeNow
+                        ? t.dlkActiveNow
+                        : (last.isEmpty ? '' : '${t.msgrLinkedLastActive}: $last'),
+                    style: tx.bodyMedium?.copyWith(
+                        color: activeNow ? ds.successInk : ds.muted,
+                        fontWeight: activeNow ? FontWeight.w600 : null),
+                  ),
+                ),
+              ]),
+            ]),
+          ),
+        ]),
+        if (!current)
+          Padding(
+            padding: const EdgeInsets.only(left: 44 + Gap.md, top: Gap.xs),
+            // the sign-out is a red action with its own icon (it was a
+            // blue text link, the colour of "open")
+            child: TextButton.icon(
+              key: ValueKey('dlk-unlink-$id'),
+              style: TextButton.styleFrom(
+                foregroundColor: ds.dangerInk,
+                padding: const EdgeInsets.symmetric(horizontal: Gap.sm),
+                minimumSize: const Size(kMinTap, kMinTap),
+              ),
               onPressed: () => _logout(d),
-              child: Text(t.msgrLinkedLogout),
+              icon: const Icon(Icons.logout_rounded, size: 18),
+              label: Text(t.msgrLinkedLogout),
             ),
+          ),
+      ]),
     );
   }
 
-  Widget _empty() => ListView(padding: const EdgeInsets.all(Gap.lg), children: [
-        MsgrEmptyState(
-          icon: Icons.devices_rounded,
-          title: _t.msgrLinkedEmptyTitle,
-          body: _t.dlkEmptyBody,
-          action: DsButton(
-              onPressed: _startLink, icon: Icons.qr_code_2_rounded, label: _t.dlkSheetTitle),
+  /// Tablet / computer / web / phone icon from the name + platform.
+  IconData _deviceIcon(Map<String, dynamic> d) {
+    final s = '${d['name'] ?? ''} ${d['platform'] ?? ''} ${d['kind'] ?? ''}'.toLowerCase();
+    if (s.contains('tab') || s.contains('ipad')) return Icons.tablet_android_rounded;
+    if (s.contains('web') || s.contains('browser')) return Icons.language_rounded;
+    if (s.contains('windows') || s.contains('mac') || s.contains('desktop') ||
+        s.contains('linux')) {
+      return Icons.computer_rounded;
+    }
+    return Icons.smartphone_rounded;
+  }
+
+  /// The encryption promise, always visible under the list.
+  Widget _promise() {
+    final ds = Theme.of(context).colorScheme.ds;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xl),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(Icons.lock_outline_rounded, size: 18, color: ds.successInk),
+        const SizedBox(width: Gap.sm),
+        Expanded(
+          child: Text(_t.dlkHonest,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.muted)),
         ),
-      ]);
+      ]),
+    );
+  }
+
+  // design-1-batch-e: the empty state explains HOW (3 numbered steps) —
+  // the "Link a phone" action is the hero card above (it was there twice).
+  Widget _empty() {
+    final t = _t;
+    final ds = Theme.of(context).colorScheme.ds;
+    final tx = Theme.of(context).textTheme;
+    Widget step(int n, String s) => Padding(
+          padding: const EdgeInsets.only(bottom: Gap.md),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            DsStepNumber(n),
+            const SizedBox(width: Gap.md),
+            Expanded(child: Text(s, style: tx.bodyLarge?.copyWith(color: ds.text))),
+          ]),
+        );
+    return ListView(padding: const EdgeInsets.all(Gap.lg), children: [
+      MsgrEmptyState(
+        icon: Icons.devices_rounded,
+        title: t.msgrLinkedEmptyTitle,
+        body: t.dlkEmptyBody,
+      ),
+      const SizedBox(height: Gap.lg),
+      DsCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(t.dlkHowTitle,
+              style: tx.titleMedium?.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
+          const SizedBox(height: Gap.md),
+          step(1, t.dlkHow1),
+          step(2, t.dlkHow2),
+          step(3, t.dlkHow3),
+        ]),
+      ),
+      _promise(),
+    ]);
+  }
 
   Widget _error() {
     final t = _t;

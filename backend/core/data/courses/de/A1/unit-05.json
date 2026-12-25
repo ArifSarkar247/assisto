@@ -1,0 +1,1651 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 5,
+ "id": "de-a1-u05",
+ "version": 1,
+ "title": {
+  "bn": "কেনাকাটা ও দাম",
+  "en": "Shopping and prices"
+ },
+ "can_do": {
+  "bn": "দোকানে জিনিস খুঁজতে, দাম জিজ্ঞেস করতে ও বুঝতে (ইউরো, সেন্ট, ১০০০ পর্যন্ত সংখ্যা), কাপড়ের রং ও সাইজ বলতে, আর নগদে বা কার্ডে টাকা দিতে পারবেন।",
+  "en": "Find things in a shop, ask and understand prices (euros, cents, numbers to 1000), talk about clothes, colours and sizes, and pay in cash or by card."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: দোকান, টাকা ও কেনা",
+    "en": "Words: shops, money and buying"
+   },
+   "intro": {
+    "bn": "জার্মানিতে প্রতিদিনের কেনাকাটার শব্দ: সুপারমার্কেট, বেকারি, দাম, ইউরো আর সেন্ট।",
+    "en": "Everyday shopping words in Germany: supermarket, bakery, price, euro and cent."
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Supermarkt",
+     "pron_bn": "ডের জুপারমার্ক্ট",
+     "bn": "সুপারমার্কেট",
+     "en": "supermarket",
+     "gender": "m",
+     "plural": "die Supermärkte",
+     "example": {
+      "target": "Der Supermarkt ist groß und billig.",
+      "bn": "সুপারমার্কেটটা বড় আর সস্তা।",
+      "en": "The supermarket is big and cheap."
+     }
+    },
+    {
+     "id": "de-a1-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bäckerei",
+     "pron_bn": "ডি বেকেরাই",
+     "bn": "বেকারি, রুটির দোকান",
+     "en": "bakery",
+     "gender": "f",
+     "plural": "die Bäckereien",
+     "example": {
+      "target": "Die Bäckerei ist am Sonntag zu.",
+      "bn": "বেকারিটা রবিবারে বন্ধ থাকে।",
+      "en": "The bakery is closed on Sunday."
+     }
+    },
+    {
+     "id": "de-a1-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Laden",
+     "pron_bn": "ডের লাডেন",
+     "bn": "দোকান",
+     "en": "shop, store",
+     "gender": "m",
+     "plural": "die Läden",
+     "example": {
+      "target": "Der Laden ist sehr teuer.",
+      "bn": "দোকানটা খুব দামি।",
+      "en": "The shop is very expensive."
+     }
+    },
+    {
+     "id": "de-a1-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kasse",
+     "pron_bn": "ডি কাসে",
+     "bn": "ক্যাশ কাউন্টার (যেখানে টাকা দেন)",
+     "en": "checkout, till",
+     "gender": "f",
+     "plural": "die Kassen",
+     "example": {
+      "target": "Bitte bezahlen Sie an der Kasse.",
+      "bn": "দয়া করে ক্যাশ কাউন্টারে টাকা দিন।",
+      "en": "Please pay at the checkout."
+     }
+    },
+    {
+     "id": "de-a1-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Preis",
+     "pron_bn": "ডের প্রাইস",
+     "bn": "দাম",
+     "en": "price",
+     "gender": "m",
+     "plural": "die Preise",
+     "example": {
+      "target": "Der Preis ist gut.",
+      "bn": "দামটা ভালো।",
+      "en": "The price is good."
+     }
+    },
+    {
+     "id": "de-a1-u05-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Geld",
+     "pron_bn": "দাস গেল্ট",
+     "bn": "টাকা, অর্থ",
+     "en": "money",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Ich habe kein Geld.",
+      "bn": "আমার কাছে টাকা নেই।",
+      "en": "I have no money."
+     }
+    },
+    {
+     "id": "de-a1-u05-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Euro",
+     "pron_bn": "ডের অয়রো",
+     "bn": "ইউরো (জার্মানির মুদ্রা)",
+     "en": "euro",
+     "gender": "m",
+     "plural": "die Euro",
+     "example": {
+      "target": "Das Hemd kostet zwanzig Euro.",
+      "bn": "শার্টটার দাম বিশ ইউরো।",
+      "en": "The shirt costs twenty euros."
+     }
+    },
+    {
+     "id": "de-a1-u05-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Cent",
+     "pron_bn": "ডের সেন্ট",
+     "bn": "সেন্ট (ইউরোর ছোট ভাগ)",
+     "en": "cent",
+     "gender": "m",
+     "plural": "die Cent",
+     "example": {
+      "target": "Die Tüte kostet zehn Cent.",
+      "bn": "ব্যাগটার দাম দশ সেন্ট।",
+      "en": "The bag costs ten cents."
+     }
+    },
+    {
+     "id": "de-a1-u05-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "kaufen",
+     "pron_bn": "কাউফেন",
+     "bn": "কেনা",
+     "en": "to buy",
+     "conj": {
+      "ich": "kaufe",
+      "du": "kaufst",
+      "er": "kauft",
+      "wir": "kaufen",
+      "ihr": "kauft",
+      "sie_pl": "kaufen"
+     },
+     "example": {
+      "target": "Ich kaufe eine Hose.",
+      "bn": "আমি একটা প্যান্ট কিনছি।",
+      "en": "I am buying a pair of trousers."
+     }
+    },
+    {
+     "id": "de-a1-u05-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "kosten",
+     "pron_bn": "কস্টেন",
+     "bn": "দাম হওয়া",
+     "en": "to cost",
+     "conj": {
+      "ich": "koste",
+      "du": "kostest",
+      "er": "kostet",
+      "wir": "kosten",
+      "ihr": "kostet",
+      "sie_pl": "kosten"
+     },
+     "example": {
+      "target": "Wie viel kostet die Jacke?",
+      "bn": "জ্যাকেটটার দাম কত?",
+      "en": "How much is the jacket?"
+     }
+    },
+    {
+     "id": "de-a1-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "bezahlen",
+     "pron_bn": "বেৎসালেন",
+     "bn": "টাকা দেওয়া, দাম মেটানো",
+     "en": "to pay",
+     "conj": {
+      "ich": "bezahle",
+      "du": "bezahlst",
+      "er": "bezahlt",
+      "wir": "bezahlen",
+      "ihr": "bezahlt",
+      "sie_pl": "bezahlen"
+     },
+     "example": {
+      "target": "Ich bezahle mit Karte.",
+      "bn": "আমি কার্ডে টাকা দিই।",
+      "en": "I pay by card."
+     }
+    },
+    {
+     "id": "de-a1-u05-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "brauchen",
+     "pron_bn": "ব্রাউখেন",
+     "bn": "দরকার হওয়া, লাগা",
+     "en": "to need",
+     "conj": {
+      "ich": "brauche",
+      "du": "brauchst",
+      "er": "braucht",
+      "wir": "brauchen",
+      "ihr": "braucht",
+      "sie_pl": "brauchen"
+     },
+     "example": {
+      "target": "Du brauchst eine Jacke.",
+      "bn": "তোমার একটা জ্যাকেট দরকার।",
+      "en": "You need a jacket."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: কাপড়, রং ও দাম",
+    "en": "Words: clothes, colours and prices"
+   },
+   "intro": {
+    "bn": "কাপড়ের নাম আর রং শিখুন — প্রতিটি নাম-শব্দ আর্টিকেল ও বহুবচনসহ।",
+    "en": "Learn clothes and colours — every noun with its article and plural."
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hose",
+     "pron_bn": "ডি হোজে",
+     "bn": "প্যান্ট",
+     "en": "(pair of) trousers",
+     "gender": "f",
+     "plural": "die Hosen",
+     "example": {
+      "target": "Die Hose ist schwarz.",
+      "bn": "প্যান্টটা কালো।",
+      "en": "The trousers are black."
+     }
+    },
+    {
+     "id": "de-a1-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hemd",
+     "pron_bn": "দাস হেম্ট",
+     "bn": "শার্ট",
+     "en": "shirt",
+     "gender": "n",
+     "plural": "die Hemden",
+     "example": {
+      "target": "Das Hemd ist weiß.",
+      "bn": "শার্টটা সাদা।",
+      "en": "The shirt is white."
+     }
+    },
+    {
+     "id": "de-a1-u05-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Jacke",
+     "pron_bn": "ডি ইয়াকে",
+     "bn": "জ্যাকেট",
+     "en": "jacket",
+     "gender": "f",
+     "plural": "die Jacken",
+     "example": {
+      "target": "Die Jacke ist warm.",
+      "bn": "জ্যাকেটটা গরম।",
+      "en": "The jacket is warm."
+     }
+    },
+    {
+     "id": "de-a1-u05-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schuh",
+     "pron_bn": "ডের শু",
+     "bn": "জুতা",
+     "en": "shoe",
+     "gender": "m",
+     "plural": "die Schuhe",
+     "example": {
+      "target": "Die Schuhe kosten fünfzig Euro.",
+      "bn": "জুতাজোড়ার দাম পঞ্চাশ ইউরো।",
+      "en": "The shoes cost fifty euros."
+     }
+    },
+    {
+     "id": "de-a1-u05-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das T-Shirt",
+     "pron_bn": "দাস টি-শার্ট",
+     "bn": "টি-শার্ট",
+     "en": "T-shirt",
+     "gender": "n",
+     "plural": "die T-Shirts",
+     "example": {
+      "target": "Das T-Shirt ist rot.",
+      "bn": "টি-শার্টটা লাল।",
+      "en": "The T-shirt is red."
+     }
+    },
+    {
+     "id": "de-a1-u05-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Farbe",
+     "pron_bn": "ডি ফার্বে",
+     "bn": "রং",
+     "en": "colour",
+     "gender": "f",
+     "plural": "die Farben",
+     "example": {
+      "target": "Welche Farbe hat die Jacke?",
+      "bn": "জ্যাকেটটার রং কী?",
+      "en": "What colour is the jacket?"
+     }
+    },
+    {
+     "id": "de-a1-u05-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "rot",
+     "pron_bn": "রোট",
+     "bn": "লাল",
+     "en": "red",
+     "example": {
+      "target": "Die Tüte ist rot.",
+      "bn": "ব্যাগটা লাল।",
+      "en": "The bag is red."
+     }
+    },
+    {
+     "id": "de-a1-u05-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "blau",
+     "pron_bn": "ব্লাউ",
+     "bn": "নীল",
+     "en": "blue",
+     "example": {
+      "target": "Die Jacke ist blau und warm.",
+      "bn": "জ্যাকেটটা নীল আর গরম।",
+      "en": "The jacket is blue and warm."
+     }
+    },
+    {
+     "id": "de-a1-u05-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "schwarz",
+     "pron_bn": "শভার্ৎস",
+     "bn": "কালো",
+     "en": "black",
+     "example": {
+      "target": "Meine Schuhe sind schwarz.",
+      "bn": "আমার জুতা কালো।",
+      "en": "My shoes are black."
+     }
+    },
+    {
+     "id": "de-a1-u05-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "weiß",
+     "pron_bn": "ভাইস",
+     "bn": "সাদা",
+     "en": "white",
+     "example": {
+      "target": "Ich suche ein T-Shirt in Weiß.",
+      "bn": "আমি একটা সাদা টি-শার্ট খুঁজছি।",
+      "en": "I am looking for a T-shirt in white."
+     }
+    },
+    {
+     "id": "de-a1-u05-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "teuer",
+     "pron_bn": "টয়ার",
+     "bn": "দামি",
+     "en": "expensive",
+     "example": {
+      "target": "Die Schuhe sind sehr teuer.",
+      "bn": "জুতাগুলো খুব দামি।",
+      "en": "The shoes are very expensive."
+     }
+    },
+    {
+     "id": "de-a1-u05-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "billig",
+     "pron_bn": "বিলিশ",
+     "bn": "সস্তা",
+     "en": "cheap",
+     "example": {
+      "target": "Das T-Shirt ist billig, nur fünf Euro.",
+      "bn": "টি-শার্টটা সস্তা, মাত্র পাঁচ ইউরো।",
+      "en": "The T-shirt is cheap, only five euros."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: দোকানে",
+    "en": "Useful phrases: in the shop"
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie viel kostet das?",
+     "pron_bn": "ভি ফীল কস্টেট ডাস",
+     "bn": "এটার দাম কত?",
+     "en": "How much is this?",
+     "example": {
+      "target": "Entschuldigung, wie viel kostet das?",
+      "bn": "মাফ করবেন, এটার দাম কত?",
+      "en": "Excuse me, how much is this?"
+     }
+    },
+    {
+     "id": "de-a1-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das kostet …",
+     "pron_bn": "ডাস কস্টেট",
+     "bn": "এটার দাম …",
+     "en": "That costs …",
+     "example": {
+      "target": "Das kostet zwölf Euro.",
+      "bn": "এটার দাম বারো ইউরো।",
+      "en": "That costs twelve euros."
+     }
+    },
+    {
+     "id": "de-a1-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich suche …",
+     "pron_bn": "ইশ জুখে",
+     "bn": "আমি … খুঁজছি",
+     "en": "I am looking for …",
+     "example": {
+      "target": "Guten Tag, ich suche eine Jacke in Schwarz.",
+      "bn": "শুভ দিন, আমি একটা কালো জ্যাকেট খুঁজছি।",
+      "en": "Good day, I am looking for a jacket in black."
+     }
+    },
+    {
+     "id": "de-a1-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie das auch in Blau?",
+     "pron_bn": "হাবেন জি ডাস আউখ ইন ব্লাউ",
+     "bn": "এটা কি নীল রঙেও আছে?",
+     "en": "Do you also have this in blue?",
+     "example": {
+      "target": "Das Hemd ist schön. Haben Sie das auch in Blau?",
+      "bn": "শার্টটা সুন্দর। এটা কি নীল রঙেও আছে?",
+      "en": "The shirt is nice. Do you also have it in blue?"
+     }
+    },
+    {
+     "id": "de-a1-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist zu teuer.",
+     "pron_bn": "ডাস ইস্ট ৎসু টয়ার",
+     "bn": "এটা বেশি দামি।",
+     "en": "That is too expensive.",
+     "example": {
+      "target": "Hundert Euro? Das ist zu teuer!",
+      "bn": "একশো ইউরো? এটা বেশি দামি!",
+      "en": "A hundred euros? That is too expensive!"
+     }
+    },
+    {
+     "id": "de-a1-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich nehme das.",
+     "pron_bn": "ইশ নেমে ডাস",
+     "bn": "আমি এটা নেব।",
+     "en": "I'll take it.",
+     "example": {
+      "target": "Das T-Shirt ist billig. Ich nehme das.",
+      "bn": "টি-শার্টটা সস্তা। আমি এটা নেব।",
+      "en": "The T-shirt is cheap. I'll take it."
+     }
+    },
+    {
+     "id": "de-a1-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann ich mit Karte bezahlen?",
+     "pron_bn": "কান ইশ মিট কার্টে বেৎসালেন",
+     "bn": "আমি কি কার্ডে টাকা দিতে পারি?",
+     "en": "Can I pay by card?",
+     "example": {
+      "target": "Entschuldigung, kann ich mit Karte bezahlen?",
+      "bn": "মাফ করবেন, আমি কি কার্ডে টাকা দিতে পারি?",
+      "en": "Excuse me, can I pay by card?"
+     }
+    },
+    {
+     "id": "de-a1-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bar oder mit Karte?",
+     "pron_bn": "বার ওডার মিট কার্টে",
+     "bn": "নগদে, নাকি কার্ডে?",
+     "en": "Cash or card?",
+     "example": {
+      "target": "Zwanzig Euro, bitte. Bar oder mit Karte?",
+      "bn": "বিশ ইউরো, দয়া করে। নগদে, নাকি কার্ডে?",
+      "en": "Twenty euros, please. Cash or card?"
+     }
+    },
+    {
+     "id": "de-a1-u05-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Brauchen Sie eine Tüte?",
+     "pron_bn": "ব্রাউখেন জি আইনে টুটে",
+     "bn": "আপনার কি একটা ব্যাগ লাগবে?",
+     "en": "Do you need a bag?",
+     "example": {
+      "target": "Brauchen Sie eine Tüte? Sie kostet zwanzig Cent.",
+      "bn": "আপনার কি একটা ব্যাগ লাগবে? দাম বিশ সেন্ট।",
+      "en": "Do you need a bag? It costs twenty cents."
+     }
+    },
+    {
+     "id": "de-a1-u05-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Welche Größe haben Sie?",
+     "pron_bn": "ভেলশে গ্রোসে হাবেন জি",
+     "bn": "আপনার সাইজ কত?",
+     "en": "What size are you?",
+     "example": {
+      "target": "Entschuldigung, welche Größe haben Sie?",
+      "bn": "মাফ করবেন, আপনার সাইজ কত?",
+      "en": "Excuse me, what size are you?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: দাম ও কেনাকাটা",
+    "en": "Full sentences: prices and shopping"
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Hose kostet 30 Euro.",
+     "pron_bn": "ডি হোজে কস্টেট ড্রাইসিশ অয়রো",
+     "bn": "প্যান্টটার দাম ৩০ ইউরো।",
+     "en": "The trousers cost 30 euros.",
+     "example": {
+      "target": "Die Hose kostet 30 Euro, das ist billig.",
+      "bn": "প্যান্টটার দাম ৩০ ইউরো, এটা সস্তা।",
+      "en": "The trousers cost 30 euros, that is cheap."
+     }
+    },
+    {
+     "id": "de-a1-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Supermarkt bezahle ich an der Kasse.",
+     "pron_bn": "ইম জুপারমার্ক্ট বেৎসালে ইশ আন ডের কাসে",
+     "bn": "সুপারমার্কেটে আমি ক্যাশ কাউন্টারে টাকা দিই।",
+     "en": "In the supermarket I pay at the checkout.",
+     "example": {
+      "target": "Im Supermarkt bezahle ich an der Kasse mit Karte.",
+      "bn": "সুপারমার্কেটে আমি ক্যাশ কাউন্টারে কার্ডে টাকা দিই।",
+      "en": "In the supermarket I pay by card at the checkout."
+     }
+    },
+    {
+     "id": "de-a1-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie viele T-Shirts brauchst du?",
+     "pron_bn": "ভি ফীলে টি-শার্টস ব্রাউখস্ট ডু",
+     "bn": "তোমার কয়টা টি-শার্ট দরকার?",
+     "en": "How many T-shirts do you need?",
+     "example": {
+      "target": "Mina, wie viele T-Shirts brauchst du?",
+      "bn": "মিনা, তোমার কয়টা টি-শার্ট দরকার?",
+      "en": "Mina, how many T-shirts do you need?"
+     }
+    },
+    {
+     "id": "de-a1-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Schuhe sind schön, aber zu teuer.",
+     "pron_bn": "ডি শুয়ে জিন্ট শোন আবার ৎসু টয়ার",
+     "bn": "জুতাগুলো সুন্দর, কিন্তু বেশি দামি।",
+     "en": "The shoes are nice, but too expensive.",
+     "example": {
+      "target": "Die Schuhe sind schön, aber zu teuer für mich.",
+      "bn": "জুতাগুলো সুন্দর, কিন্তু আমার জন্য বেশি দামি।",
+      "en": "The shoes are nice, but too expensive for me."
+     }
+    },
+    {
+     "id": "de-a1-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich kaufe zwei Hemden und eine Hose.",
+     "pron_bn": "ইশ কাউফে ৎস্ভাই হেমডেন উন্ট আইনে হোজে",
+     "bn": "আমি দুটো শার্ট আর একটা প্যান্ট কিনছি।",
+     "en": "I am buying two shirts and a pair of trousers.",
+     "example": {
+      "target": "Heute kaufe ich zwei Hemden und eine Hose.",
+      "bn": "আজ আমি দুটো শার্ট আর একটা প্যান্ট কিনছি।",
+      "en": "Today I am buying two shirts and a pair of trousers."
+     }
+    },
+    {
+     "id": "de-a1-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie viel Geld hast du?",
+     "pron_bn": "ভি ফীল গেল্ট হাস্ট ডু",
+     "bn": "তোমার কাছে কত টাকা আছে?",
+     "en": "How much money do you have?",
+     "example": {
+      "target": "Karim, wie viel Geld hast du?",
+      "bn": "করিম, তোমার কাছে কত টাকা আছে?",
+      "en": "Karim, how much money do you have?"
+     }
+    },
+    {
+     "id": "de-a1-u05-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Jacke kostet 19,90 Euro.",
+     "pron_bn": "ডি ইয়াকে কস্টেট নয়নৎসেন অয়রো নয়নৎসিশ",
+     "bn": "জ্যাকেটটার দাম ১৯.৯০ ইউরো।",
+     "en": "The jacket costs 19.90 euros.",
+     "example": {
+      "target": "Die Jacke kostet 19,90 Euro. Das ist zu teuer.",
+      "bn": "জ্যাকেটটার দাম ১৯.৯০ ইউরো। এটা বেশি দামি।",
+      "en": "The jacket costs 19.90 euros. That is too expensive."
+     }
+    },
+    {
+     "id": "de-a1-u05-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In der Bäckerei bezahle ich bar.",
+     "pron_bn": "ইন ডের বেকেরাই বেৎসালে ইশ বার",
+     "bn": "বেকারিতে আমি নগদে টাকা দিই।",
+     "en": "At the bakery I pay in cash.",
+     "example": {
+      "target": "In der Bäckerei bezahle ich immer bar.",
+      "bn": "বেকারিতে আমি সবসময় নগদে টাকা দিই।",
+      "en": "At the bakery I always pay in cash."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: বহুবচন, Wie viel/Wie viele, সংখ্যা ১০০০ পর্যন্ত",
+    "en": "Grammar: plurals, Wie viel/Wie viele, numbers to 1000"
+   },
+   "explain": {
+    "bn": "১) জার্মান নাম-শব্দের বহুবচন নানা রকম, তাই প্রতিটি শব্দ বহুবচনসহ মুখস্থ করুন: -e (der Schuh → die Schuhe), -n/-en (die Jacke → die Jacken, das Hemd → die Hemden), উমলাউট (der Laden → die Läden), -s (das T-Shirt → die T-Shirts), আবার কিছু শব্দ বদলায় না (der Euro → die Euro)। বহুবচনে আর্টিকেল সবসময় die।\n২) Wie viel? = কত? — দাম, টাকা বা যা গোনা যায় না: Wie viel kostet das? Wie viel Geld hast du? Wie viele? = কয়টা? — গোনা যায় এমন জিনিস, পরে বহুবচন: Wie viele Hemden brauchst du?\n৩) sein-এর পরে বিশেষণের শেষে কিছু যোগ হয় না: Die Jacke ist teuer. Die Schuhe sind schwarz. zu মানে 'বেশি, অতিরিক্ত': Das ist zu teuer = এটা (আমার জন্য) বেশি দামি — দোকানে খুব কাজের বাক্য।\n৪) সংখ্যা ২১–৯৯: আগে একক, তারপর und, তারপর দশক — বাংলার মতোই একক আগে শোনা যায়: 21 = einundzwanzig, 45 = fünfundvierzig। 100 = hundert, 350 = dreihundertfünfzig, 1000 = tausend। পুরো সংখ্যা এক শব্দে লেখা হয়।\n৫) দাম পড়া: জার্মানিতে দশমিকের জায়গায় কমা বসে: 3,50 € পড়ুন drei Euro fünfzig। 0,20 € = zwanzig Cent।",
+    "en": "1) German plurals come in several forms, so learn every noun with its plural: -e (der Schuh → die Schuhe), -n/-en (die Jacke → die Jacken, das Hemd → die Hemden), umlaut (der Laden → die Läden), -s (das T-Shirt → die T-Shirts), and some do not change (der Euro → die Euro). The plural article is always die.\n2) Wie viel? = how much? — price, money, things you cannot count: Wie viel kostet das? Wie viel Geld hast du? Wie viele? = how many? — countable things, followed by a plural: Wie viele Hemden brauchst du?\n3) After sein the adjective takes no ending: Die Jacke ist teuer. Die Schuhe sind schwarz. zu means 'too': Das ist zu teuer = that is too expensive — a very useful sentence in shops.\n4) Numbers 21–99: ones first, then und, then the tens: 21 = einundzwanzig, 45 = fünfundvierzig. 100 = hundert, 350 = dreihundertfünfzig, 1000 = tausend. The whole number is written as one word.\n5) Reading prices: Germany uses a comma instead of a decimal point: say 3,50 € as drei Euro fünfzig. 0,20 € = zwanzig Cent."
+   },
+   "table": [
+    [
+     "Singular",
+     "Plural",
+     "Regel"
+    ],
+    [
+     "der Schuh",
+     "die Schuhe",
+     "-e"
+    ],
+    [
+     "die Jacke",
+     "die Jacken",
+     "-n"
+    ],
+    [
+     "das Hemd",
+     "die Hemden",
+     "-en"
+    ],
+    [
+     "der Laden",
+     "die Läden",
+     "ä"
+    ],
+    [
+     "das T-Shirt",
+     "die T-Shirts",
+     "-s"
+    ],
+    [
+     "der Euro",
+     "die Euro",
+     "="
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Schuh - die Schuhe",
+     "pron_bn": "ডের শু - ডি শুয়ে",
+     "bn": "বহুবচনে -e যোগ হয়",
+     "en": "plural with -e",
+     "example": {
+      "target": "Im Laden gibt es viele Schuhe.",
+      "bn": "দোকানে অনেক জুতা আছে।",
+      "en": "There are a lot of shoes in the shop."
+     }
+    },
+    {
+     "id": "de-a1-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Jacke - die Jacken",
+     "pron_bn": "ডি ইয়াকে - ডি ইয়াকেন",
+     "bn": "বহুবচনে -n বা -en যোগ হয় (Hemd থেকে Hemden)",
+     "en": "plural with -n or -en (Hemd becomes Hemden)",
+     "example": {
+      "target": "Die Jacken sind im Angebot.",
+      "bn": "জ্যাকেটগুলোতে ছাড় চলছে।",
+      "en": "The jackets are on offer."
+     }
+    },
+    {
+     "id": "de-a1-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Laden - die Läden",
+     "pron_bn": "ডের লাডেন - ডি লেডেন",
+     "bn": "বহুবচনে উমলাউট: a বদলে ä হয়",
+     "en": "plural with an umlaut: a becomes ä",
+     "example": {
+      "target": "Am Sonntag sind die Läden zu.",
+      "bn": "রবিবারে দোকানগুলো বন্ধ থাকে।",
+      "en": "On Sunday the shops are closed."
+     }
+    },
+    {
+     "id": "de-a1-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "einundzwanzig · hundert · tausend",
+     "pron_bn": "আইনউন্টৎসভান্ৎসিশ · হুন্ডার্ট · টাউজেন্ট",
+     "bn": "সংখ্যা: আগে একক, তারপর und, তারপর দশক; একশো = hundert, এক হাজার = tausend",
+     "en": "numbers: the ones come first, then und, then the tens; a hundred = hundert, a thousand = tausend",
+     "example": {
+      "target": "Das Sofa kostet tausend Euro.",
+      "bn": "সোফাটার দাম এক হাজার ইউরো।",
+      "en": "The sofa costs a thousand euros."
+     }
+    },
+    {
+     "id": "de-a1-u05-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie viel? · Wie viele?",
+     "pron_bn": "ভি ফীল · ভি ফীলে",
+     "bn": "কত? (দাম, টাকা) · কয়টা? (গোনা যায় এমন জিনিস)",
+     "en": "How much? (price, money) · How many? (things you can count)",
+     "example": {
+      "target": "Wie viel kostet das? Wie viele Hosen brauchst du?",
+      "bn": "এটার দাম কত? তোমার কয়টা প্যান্ট দরকার?",
+      "en": "How much is this? How many pairs of trousers do you need?"
+     }
+    },
+    {
+     "id": "de-a1-u05-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sein + Adjektiv: Die Jacke ist teuer.",
+     "pron_bn": "জাইন + আডইয়েকটিফ: ডি ইয়াকে ইস্ট টয়ার",
+     "bn": "sein-এর পরে বিশেষণ বদলায় না: জ্যাকেটটা দামি।",
+     "en": "after sein the adjective stays the same: The jacket is expensive.",
+     "example": {
+      "target": "Die Jacke ist teuer, die Hose ist billig.",
+      "bn": "জ্যাকেটটা দামি, প্যান্টটা সস্তা।",
+      "en": "The jacket is expensive, the trousers are cheap."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "das Hemd-এর বহুবচন লিখুন।",
+      "en": "Write the plural of das Hemd."
+     },
+     "explain": {
+      "bn": "das Hemd → die Hemden (-en)।",
+      "en": "das Hemd → die Hemden (-en)."
+     },
+     "target": "Ich kaufe zwei ___.",
+     "answer": "Hemden"
+    },
+    {
+     "id": "de-a1-u05-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "দাম জিজ্ঞেস করুন: কোনটা ঠিক?",
+      "en": "Ask the price: which is correct?"
+     },
+     "explain": {
+      "bn": "দাম জিজ্ঞেস করতে Wie viel।",
+      "en": "To ask a price, use Wie viel."
+     },
+     "options": [
+      "Wie viel kostet die Jacke?",
+      "Wie viele kostet die Jacke?",
+      "Wo kostet die Jacke?"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটা ঠিক?",
+      "en": "Which sentence is correct?"
+     },
+     "explain": {
+      "bn": "sein-এর পরে বিশেষণ বদলায় না, আর ক্রিয়া দ্বিতীয় স্থানে।",
+      "en": "After sein the adjective has no ending, and the verb is in second place."
+     },
+     "options": [
+      "Die Jacke ist teuer.",
+      "Die Jacke ist teure.",
+      "Die Jacke teuer ist."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u05-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "কর্তা (Die Schuhe) + ক্রিয়া (sind) + zu + বিশেষণ।",
+      "en": "Subject (Die Schuhe) + verb (sind) + zu + adjective."
+     },
+     "answer": [
+      "Die",
+      "Schuhe",
+      "sind",
+      "zu",
+      "teuer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নুসরাতের নতুন জ্যাকেট",
+    "en": "Reading: Nusrat's new jacket"
+   },
+   "text": {
+    "target": "Nusrat wohnt in Köln. Es ist kalt, und sie braucht eine Jacke. Am Samstag geht sie in die Stadt. Im Laden gibt es viele Jacken. Eine Jacke in Schwarz kostet 120 Euro. Das ist zu teuer! Eine Jacke in Blau ist im Angebot. Sie kostet nur 45 Euro. Die Jacke ist schön und warm. Nusrat kauft auch zwei T-Shirts. Ein T-Shirt kostet 8 Euro. An der Kasse bezahlt sie mit Karte. Zusammen kostet alles 61 Euro.",
+    "bn": "নুসরাত কোলনে থাকে। ঠান্ডা পড়েছে, তার একটা জ্যাকেট দরকার। শনিবার সে শহরে যায়। দোকানে অনেক জ্যাকেট আছে। একটা কালো জ্যাকেটের দাম ১২০ ইউরো। এটা বেশি দামি! একটা নীল জ্যাকেটে ছাড় চলছে। দাম মাত্র ৪৫ ইউরো। জ্যাকেটটা সুন্দর আর গরম। নুসরাত দুটো টি-শার্টও কেনে। একটা টি-শার্টের দাম ৮ ইউরো। ক্যাশ কাউন্টারে সে কার্ডে টাকা দেয়। সব মিলিয়ে দাম ৬১ ইউরো।",
+    "en": "Nusrat lives in Cologne. It is cold, and she needs a jacket. On Saturday she goes into town. There are many jackets in the shop. A jacket in black costs 120 euros. That is too expensive! A jacket in blue is on offer. It costs only 45 euros. The jacket is nice and warm. Nusrat also buys two T-shirts. One T-shirt costs 8 euros. At the checkout she pays by card. Altogether it costs 61 euros."
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Angebot",
+     "pron_bn": "ইম আনগেবোট",
+     "bn": "ছাড়ে, অফারে",
+     "en": "on offer, on sale",
+     "example": {
+      "target": "Die Schuhe sind heute im Angebot.",
+      "bn": "আজ জুতায় ছাড় চলছে।",
+      "en": "The shoes are on offer today."
+     }
+    },
+    {
+     "id": "de-a1-u05-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "kalt",
+     "pron_bn": "কাল্ট",
+     "bn": "ঠান্ডা",
+     "en": "cold",
+     "example": {
+      "target": "Heute ist es in Köln kalt.",
+      "bn": "আজ কোলনে ঠান্ডা।",
+      "en": "Today it is cold in Cologne."
+     }
+    },
+    {
+     "id": "de-a1-u05-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "warm",
+     "pron_bn": "ভার্ম",
+     "bn": "গরম, উষ্ণ",
+     "en": "warm",
+     "example": {
+      "target": "Die Jacke ist schön warm.",
+      "bn": "জ্যাকেটটা বেশ গরম।",
+      "en": "The jacket is nice and warm."
+     }
+    },
+    {
+     "id": "de-a1-u05-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "schön",
+     "pron_bn": "শোন",
+     "bn": "সুন্দর",
+     "en": "beautiful, nice",
+     "example": {
+      "target": "Das Hemd ist sehr schön.",
+      "bn": "শার্টটা খুব সুন্দর।",
+      "en": "The shirt is very nice."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কালো জ্যাকেটের দাম ১২০ ইউরো।",
+      "en": "The black jacket costs 120 euros."
+     },
+     "explain": {
+      "bn": "Eine Jacke in Schwarz kostet 120 Euro।",
+      "en": "Eine Jacke in Schwarz kostet 120 Euro."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a1-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নীল জ্যাকেটটার দাম কত?",
+      "en": "How much is the blue jacket?"
+     },
+     "explain": {
+      "bn": "Sie kostet nur 45 Euro = দাম মাত্র ৪৫ ইউরো।",
+      "en": "Sie kostet nur 45 Euro = it costs only 45 euros."
+     },
+     "options": [
+      "120 Euro",
+      "45 Euro",
+      "61 Euro"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u05-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাত নগদে টাকা দেয়।",
+      "en": "Nusrat pays in cash."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: sie bezahlt mit Karte — সে কার্ডে টাকা দেয়।",
+      "en": "The text says: sie bezahlt mit Karte — she pays by card."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: কাপড়ের দোকানে",
+    "en": "Listening: in a clothes shop"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag! Kann ich Ihnen helfen?",
+     "bn": "শুভ দিন! আমি কি আপনাকে সাহায্য করতে পারি?",
+     "en": "Good day! Can I help you?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, bitte. Ich suche ein Hemd in Blau.",
+     "bn": "হ্যাঁ, দয়া করে। আমি একটা নীল শার্ট খুঁজছি।",
+     "en": "Yes, please. I am looking for a shirt in blue."
+    },
+    {
+     "spk": "A",
+     "text": "Hier, bitte. Welche Größe haben Sie?",
+     "bn": "এই যে। আপনার সাইজ কত?",
+     "en": "Here you are. What size are you?"
+    },
+    {
+     "spk": "B",
+     "text": "Größe M. Wie viel kostet das Hemd?",
+     "bn": "সাইজ M। শার্টটার দাম কত?",
+     "en": "Size M. How much is the shirt?"
+    },
+    {
+     "spk": "A",
+     "text": "Es kostet 25 Euro.",
+     "bn": "দাম ২৫ ইউরো।",
+     "en": "It costs 25 euros."
+    },
+    {
+     "spk": "B",
+     "text": "Gut, ich nehme es. Kann ich mit Karte bezahlen?",
+     "bn": "ঠিক আছে, আমি এটা নেব। আমি কি কার্ডে টাকা দিতে পারি?",
+     "en": "Good, I'll take it. Can I pay by card?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, natürlich. Brauchen Sie eine Tüte?",
+     "bn": "হ্যাঁ, অবশ্যই। আপনার কি একটা ব্যাগ লাগবে?",
+     "en": "Yes, of course. Do you need a bag?"
+    },
+    {
+     "spk": "B",
+     "text": "Nein, danke. Auf Wiedersehen!",
+     "bn": "না, ধন্যবাদ। আবার দেখা হবে!",
+     "en": "No, thank you. Goodbye!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u05-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann ich Ihnen helfen?",
+     "pron_bn": "কান ইশ ইনেন হেলফেন",
+     "bn": "আমি কি আপনাকে সাহায্য করতে পারি?",
+     "en": "Can I help you?",
+     "example": {
+      "target": "Guten Tag! Kann ich Ihnen helfen?",
+      "bn": "শুভ দিন! আমি কি আপনাকে সাহায্য করতে পারি?",
+      "en": "Good day! Can I help you?"
+     }
+    },
+    {
+     "id": "de-a1-u05-h02",
+     "type": "word",
+     "pos": "adv",
+     "target": "natürlich",
+     "pron_bn": "নাটুরলিশ",
+     "bn": "অবশ্যই",
+     "en": "of course",
+     "example": {
+      "target": "Ja, natürlich, Sie können mit Karte bezahlen.",
+      "bn": "হ্যাঁ, অবশ্যই, আপনি কার্ডে টাকা দিতে পারেন।",
+      "en": "Yes, of course, you can pay by card."
+     }
+    },
+    {
+     "id": "de-a1-u05-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich nehme es.",
+     "pron_bn": "ইশ নেমে এস",
+     "bn": "আমি এটা নেব।",
+     "en": "I'll take it.",
+     "example": {
+      "target": "Das Hemd ist schön. Ich nehme es.",
+      "bn": "শার্টটা সুন্দর। আমি এটা নেব।",
+      "en": "The shirt is nice. I'll take it."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ক্রেতা কী খুঁজছেন?",
+      "en": "Listen: what is the customer looking for?"
+     },
+     "explain": {
+      "bn": "Ich suche ein Hemd in Blau = আমি একটা নীল শার্ট খুঁজছি।",
+      "en": "Ich suche ein Hemd in Blau = I am looking for a shirt in blue."
+     },
+     "tts": "Ja, bitte. Ich suche ein Hemd in Blau.",
+     "options": [
+      "ein Hemd in Blau",
+      "eine Hose in Blau",
+      "ein Hemd in Weiß"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শার্টটার দাম কত?",
+      "en": "Listen: how much is the shirt?"
+     },
+     "explain": {
+      "bn": "Es kostet 25 Euro।",
+      "en": "Es kostet 25 Euro."
+     },
+     "tts": "Es kostet 25 Euro.",
+     "options": [
+      "15 Euro",
+      "25 Euro",
+      "35 Euro"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ক্রেতা কি ব্যাগ নেন?",
+      "en": "Listen: does the customer take a bag?"
+     },
+     "explain": {
+      "bn": "Nein, danke = না, ধন্যবাদ — তিনি ব্যাগ নেন না।",
+      "en": "Nein, danke = no, thank you — he does not take a bag."
+     },
+     "tts": "Brauchen Sie eine Tüte? Nein, danke.",
+     "options": [
+      "হ্যাঁ / yes",
+      "না / no"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: কেনাকাটার খবর",
+    "en": "Writing: what are you buying?"
+   },
+   "task": {
+    "bn": "বন্ধুকে ৪–৫টি ছোট বাক্যে লিখুন: আপনার কী দরকার, কী কিনছেন, কোন রঙের, দাম কত, আর দামটা কেমন (দামি/সস্তা)।",
+    "en": "Write 4–5 short sentences to a friend: what you need, what you are buying, which colour, the price, and whether it is expensive or cheap."
+   },
+   "min_words": 20,
+   "checks": [
+    {
+     "any": [
+      "ich brauche",
+      "ich kaufe",
+      "ich suche",
+      "ich nehme"
+     ],
+     "bn": "কী দরকার বা কী কিনছেন লিখেছেন",
+     "en": "You said what you need or buy"
+    },
+    {
+     "any": [
+      "rot",
+      "blau",
+      "schwarz",
+      "weiß",
+      "weiss"
+     ],
+     "bn": "রং লিখেছেন",
+     "en": "You named a colour"
+    },
+    {
+     "any": [
+      "euro",
+      "kostet",
+      "kosten"
+     ],
+     "bn": "দাম লিখেছেন",
+     "en": "You gave a price"
+    },
+    {
+     "any": [
+      "teuer",
+      "billig",
+      "schön",
+      "schoen",
+      "im angebot"
+     ],
+     "bn": "দাম বা জিনিসটা কেমন বলেছেন",
+     "en": "You gave your opinion"
+    }
+   ],
+   "model": {
+    "target": "Hallo Mina! Ich brauche eine Jacke. Ich kaufe eine Jacke in Blau. Sie kostet 45 Euro. Das ist nicht teuer. Ich kaufe auch zwei T-Shirts.",
+    "bn": "হ্যালো মিনা! আমার একটা জ্যাকেট দরকার। আমি একটা নীল জ্যাকেট কিনছি। দাম ৪৫ ইউরো। এটা বেশি দামি নয়। আমি দুটো টি-শার্টও কিনছি।",
+    "en": "Hello Mina! I need a jacket. I am buying a jacket in blue. It costs 45 euros. That is not expensive. I am also buying two T-shirts."
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich kaufe eine Jacke in Blau.",
+     "pron_bn": "ইশ কাউফে আইনে ইয়াকে ইন ব্লাউ",
+     "bn": "আমি একটা নীল জ্যাকেট কিনছি।",
+     "en": "I am buying a jacket in blue.",
+     "example": {
+      "target": "Heute kaufe ich eine Jacke in Blau.",
+      "bn": "আজ আমি একটা নীল জ্যাকেট কিনছি।",
+      "en": "Today I am buying a jacket in blue."
+     }
+    },
+    {
+     "id": "de-a1-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Sie kostet 45 Euro.",
+     "pron_bn": "জি কস্টেট ফুনফউন্টফীয়ারৎসিশ অয়রো",
+     "bn": "এটার দাম ৪৫ ইউরো।",
+     "en": "It costs 45 euros.",
+     "example": {
+      "target": "Die Jacke ist schön. Sie kostet 45 Euro.",
+      "bn": "জ্যাকেটটা সুন্দর। এটার দাম ৪৫ ইউরো।",
+      "en": "The jacket is nice. It costs 45 euros."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u05-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দোকানে কেনাকাটা",
+    "en": "Speaking: shopping in a store"
+   },
+   "task": {
+    "bn": "আপনি দোকানে আছেন। জোরে বলুন: সালাম দিন, কী খুঁজছেন বলুন, দাম জিজ্ঞেস করুন, জিনিসটা নিন, আর কার্ডে দেওয়া যাবে কিনা জিজ্ঞেস করুন।",
+    "en": "You are in a shop. Say aloud: greet, say what you are looking for, ask the price, take the item, and ask if you can pay by card."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "hallo",
+      "guten morgen",
+      "guten abend"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "ich suche",
+      "ich brauche"
+     ],
+     "bn": "কী খুঁজছেন বলেছেন",
+     "en": "You said what you are looking for"
+    },
+    {
+     "any": [
+      "wie viel kostet",
+      "was kostet"
+     ],
+     "bn": "দাম জিজ্ঞেস করেছেন",
+     "en": "You asked the price"
+    },
+    {
+     "any": [
+      "ich nehme"
+     ],
+     "bn": "জিনিসটা নিয়েছেন",
+     "en": "You took the item"
+    },
+    {
+     "any": [
+      "mit karte",
+      "bar"
+     ],
+     "bn": "কীভাবে টাকা দেবেন বলেছেন",
+     "en": "You talked about paying"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag! Ich suche eine Hose in Schwarz. Wie viel kostet die Hose? Gut, ich nehme sie. Kann ich mit Karte bezahlen?",
+    "bn": "শুভ দিন! আমি একটা কালো প্যান্ট খুঁজছি। প্যান্টটার দাম কত? ঠিক আছে, আমি এটা নেব। আমি কি কার্ডে টাকা দিতে পারি?",
+    "en": "Good day! I am looking for a pair of black trousers. How much are the trousers? Good, I'll take them. Can I pay by card?"
+   },
+   "items": [
+    {
+     "id": "de-a1-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich suche eine Hose in Schwarz.",
+     "pron_bn": "ইশ জুখে আইনে হোজে ইন শভার্ৎস",
+     "bn": "আমি একটা কালো প্যান্ট খুঁজছি।",
+     "en": "I am looking for a pair of black trousers.",
+     "example": {
+      "target": "Guten Tag, ich suche eine Hose in Schwarz.",
+      "bn": "শুভ দিন, আমি একটা কালো প্যান্ট খুঁজছি।",
+      "en": "Good day, I am looking for a pair of black trousers."
+     }
+    },
+    {
+     "id": "de-a1-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie viel kostet die Hose?",
+     "pron_bn": "ভি ফীল কস্টেট ডি হোজে",
+     "bn": "প্যান্টটার দাম কত?",
+     "en": "How much are the trousers?",
+     "example": {
+      "target": "Entschuldigung, wie viel kostet die Hose?",
+      "bn": "মাফ করবেন, প্যান্টটার দাম কত?",
+      "en": "Excuse me, how much are the trousers?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'billig' মানে কী?",
+     "en": "What does 'billig' mean?"
+    },
+    "explain": {
+     "bn": "billig = সস্তা; teuer = দামি।",
+     "en": "billig = cheap; teuer = expensive."
+    },
+    "options": [
+     "দামি / expensive",
+     "সস্তা / cheap",
+     "সুন্দর / nice"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'schwarz' কোন রং?",
+     "en": "Which colour is 'schwarz'?"
+    },
+    "explain": {
+     "bn": "schwarz = কালো।",
+     "en": "schwarz = black."
+    },
+    "options": [
+     "সাদা / white",
+     "কালো / black",
+     "লাল / red"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "দোকানে কোথায় টাকা দেন?",
+     "en": "Where do you pay in a shop?"
+    },
+    "explain": {
+     "bn": "an der Kasse = ক্যাশ কাউন্টারে।",
+     "en": "an der Kasse = at the checkout."
+    },
+    "options": [
+     "an der Kasse",
+     "in der Tüte",
+     "im Preis"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "die Jacke-এর বহুবচন লিখুন।",
+     "en": "Write the plural of die Jacke."
+    },
+    "explain": {
+     "bn": "die Jacke → die Jacken।",
+     "en": "die Jacke → die Jacken."
+    },
+    "target": "Ich brauche zwei ___.",
+    "answer": "Jacken"
+   },
+   {
+    "id": "de-a1-u05-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? '___ Schuhe kaufst du?'",
+     "en": "What fits the gap? '___ Schuhe kaufst du?'"
+    },
+    "explain": {
+     "bn": "Schuhe গোনা যায়, বহুবচন — তাই Wie viele।",
+     "en": "Schuhe can be counted (plural), so Wie viele."
+    },
+    "options": [
+     "Wie viel",
+     "Wie viele",
+     "Wer"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "der Laden-এর বহুবচন কোনটা?",
+     "en": "What is the plural of der Laden?"
+    },
+    "explain": {
+     "bn": "a বদলে ä: die Läden।",
+     "en": "a becomes ä: die Läden."
+    },
+    "options": [
+     "die Laden",
+     "die Läden",
+     "die Ladens"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "ক্রিয়া দ্বিতীয় স্থানে, বিশেষণ বদলায় না।",
+     "en": "Verb in second place, adjective without ending."
+    },
+    "options": [
+     "Das ist zu teuer.",
+     "Das zu teuer ist.",
+     "Das ist zu teure."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u05-q08",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'fünfundvierzig' কোন সংখ্যা?",
+     "en": "Which number is 'fünfundvierzig'?"
+    },
+    "explain": {
+     "bn": "fünf (৫) und vierzig (৪০) = ৪৫।",
+     "en": "fünf (5) und vierzig (40) = 45."
+    },
+    "options": [
+     "54",
+     "45",
+     "40"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: জুতাজোড়ার দাম কত?",
+     "en": "Listen: how much are the shoes?"
+    },
+    "explain": {
+     "bn": "neunundsiebzig = ৭৯।",
+     "en": "neunundsiebzig = 79."
+    },
+    "tts": "Die Schuhe kosten neunundsiebzig Euro.",
+    "options": [
+     "69 Euro",
+     "79 Euro",
+     "97 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটি কীভাবে টাকা দেন?",
+     "en": "Listen: how does the man pay?"
+    },
+    "explain": {
+     "bn": "Ich bezahle bar = আমি নগদে দিই।",
+     "en": "Ich bezahle bar = I pay in cash."
+    },
+    "tts": "Ich bezahle bar, nicht mit Karte.",
+    "options": [
+     "নগদে / in cash",
+     "কার্ডে / by card",
+     "পরে / later"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Das T-Shirt kostet 12 Euro. Die Hose kostet 35 Euro.' — প্যান্টটা টি-শার্টের চেয়ে সস্তা।",
+     "en": "Read: 'Das T-Shirt kostet 12 Euro. Die Hose kostet 35 Euro.' — The trousers are cheaper than the T-shirt."
+    },
+    "explain": {
+     "bn": "প্যান্ট ৩৫ ইউরো, টি-শার্ট ১২ ইউরো — প্যান্টটা দামি।",
+     "en": "The trousers cost 35 euros, the T-shirt 12 — the trousers are more expensive."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Bäckerei ist am Sonntag zu.' — বেকারি কবে বন্ধ?",
+     "en": "Read: 'Die Bäckerei ist am Sonntag zu.' — When is the bakery closed?"
+    },
+    "explain": {
+     "bn": "am Sonntag = রবিবারে।",
+     "en": "am Sonntag = on Sunday."
+    },
+    "options": [
+     "শনিবার / Saturday",
+     "রবিবার / Sunday",
+     "সোমবার / Monday"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'জ্যাকেটটার দাম কত?'",
+     "en": "Write in German: 'How much is the jacket?'"
+    },
+    "explain": {
+     "bn": "Wie viel kostet die Jacke?",
+     "en": "Wie viel kostet die Jacke?"
+    },
+    "answer": [
+     "Wie viel kostet die Jacke?",
+     "Wie viel kostet die Jacke"
+    ]
+   },
+   {
+    "id": "de-a1-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "হ্যাঁ/না প্রশ্নে ক্রিয়া (Kann) প্রথমে, মূল ক্রিয়া (bezahlen) শেষে।",
+     "en": "In a yes/no question the verb (Kann) comes first, the main verb (bezahlen) last."
+    },
+    "answer": [
+     "Kann",
+     "ich",
+     "mit",
+     "Karte",
+     "bezahlen?"
+    ]
+   }
+  ]
+ }
+}

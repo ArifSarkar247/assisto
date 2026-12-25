@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter; // rel36
+import 'package:intl/intl.dart' show DateFormat; // design-1-batch-c
 import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
@@ -450,14 +451,25 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, 96)),
         children: [
           if (_offline) _offlineBanner(),
+          // design-1-batch-c: a "My projects" header like "Shared with me";
+          // with none of my own, a quiet card instead of a full-width blue
+          // button that out-shouted the list someone shared.
+          _header(tmStr(context, 'tmMyLists')),
           if (_projects.isEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: Gap.md),
-              child: DsButton(
-                onPressed: _openProjectEditor,
-                icon: Icons.add_rounded,
-                expand: true,
-                label: tmStr(context, 'tmCreateFirstProject'),
+              child: DsCard(
+                padding: const EdgeInsets.all(Gap.md),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(tmStr(context, 'tmNoOwnListYet'),
+                      style: AType.bodyMedium.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
+                  const SizedBox(height: Gap.sm),
+                  FilledButton.tonalIcon(
+                    onPressed: _openProjectEditor,
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(tmStr(context, 'tmCreateFirstProject')),
+                  ),
+                ]),
               ),
             ),
           for (final p in _projects) ...[
@@ -466,6 +478,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
               project: p,
               summary: ProgressSummary.of(
                   topLevel(_tasks.where((t) => t.projectId == p.id).toList()), _now),
+              next: _nextUp(topLevel(_tasks.where((t) => t.projectId == p.id).toList())),
               onOpen: () => _openProject(p),
               onEdit: () => _openProjectEditor(existing: p),
               onDelete: () => _confirmDeleteProject(p),
@@ -475,23 +488,14 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
             const SizedBox(height: Gap.md),
           ],
           if (_sharedLists.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.sm, bottom: Gap.sm),
-              child: Semantics(
-                header: true,
-                child: Text(tmStr(context, 'tmSharedWithMe'),
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w800)),
-              ),
-            ),
+            _header(tmStr(context, 'tmSharedWithMe')),
             for (final p in _sharedLists) ...[
               _ProjectCard(
                 project: p,
                 summary: ProgressSummary.of(
                     topLevel(_sharedTasks.where((t) => t.projectId == p.id).toList()),
                     _now),
+                next: _nextUp(topLevel(_sharedTasks.where((t) => t.projectId == p.id).toList())),
                 onOpen: () => _openProject(p),
                 onLeave: () => _leaveList(p),
               ),
@@ -501,6 +505,21 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
         ],
       ),
     );
+  }
+
+  Widget _header(String text) => Padding(
+        padding: const EdgeInsets.only(top: Gap.xs, bottom: Gap.sm),
+        child: Semantics(
+          header: true,
+          child: Text(text,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+        ),
+      );
+
+  /// design-1-batch-c: the first open task (overdue first, then by date).
+  TaskItem? _nextUp(List<TaskItem> tasks) {
+    final open = orderTasks(tasks.where((t) => t.status != kStatusDone).toList(), _now);
+    return open.isEmpty ? null : open.first;
   }
 
   Widget _offlineBanner() {
@@ -712,6 +731,7 @@ class _TaskManagerScreenState extends State<TaskManagerScreen> {
 class _ProjectCard extends StatelessWidget {
   final Project project;
   final ProgressSummary summary;
+  final TaskItem? next; // design-1-batch-c: first open task
   final VoidCallback onOpen;
   // p2plan: my list -> edit / delete / share (+ people); a list shared WITH
   // me -> leave only.
@@ -721,6 +741,7 @@ class _ProjectCard extends StatelessWidget {
     required this.project,
     required this.summary,
     required this.onOpen,
+    this.next,
     this.onEdit,
     this.onDelete,
     this.onShare,
@@ -730,8 +751,11 @@ class _ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return DsCard(padding: const EdgeInsets.all(Gap.lg), onTap: onOpen, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    final ds = Theme.of(context).colorScheme.ds;
+    final now = DateTime.now();
+    final nx = next;
+    final nxOverdue = nx != null && isOverdue(nx, now);
+    return DsCard(padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.xs, Gap.lg), onTap: onOpen, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
                 child: Text(project.name,
@@ -766,58 +790,84 @@ class _ProjectCard extends StatelessWidget {
                 ],
               ),
             ]),
-            if (project.description.trim().isNotEmpty) ...[
-              const SizedBox(height: Gap.xs),
-              Text(project.description,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-            ],
-            const SizedBox(height: Gap.md),
-            Row(children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Radii.pill),
-                  child: LinearProgressIndicator(
-                    value: summary.total == 0 ? 0 : summary.percentDone / 100,
-                    minHeight: 8,
-                    backgroundColor: scheme.ds.cardHighest,
-                    color: Brand.success,
+            Padding(
+              padding: const EdgeInsets.only(right: Gap.md),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                if (project.description.trim().isNotEmpty)
+                  Text(project.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AType.bodyMedium.copyWith(color: ds.muted)),
+                const SizedBox(height: Gap.sm),
+                // design-1-batch-c: "2 of 5 done" in words + a bar whose
+                // empty part is visible (it vanished on a white card at 0 %)
+                Row(children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Radii.pill),
+                      child: LinearProgressIndicator(
+                        value: summary.total == 0 ? 0 : summary.percentDone / 100,
+                        minHeight: 8,
+                        backgroundColor: ds.border,
+                        color: Brand.success,
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: Gap.md),
-              Text(tmStrNum(context, 'tmPercentDone', summary.percentDone),
-                  style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
-            ]),
-            const SizedBox(height: Gap.sm),
-            Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
-              _pill(context, Icons.list_alt_rounded,
-                  tmStrNum(context, 'tmSummaryLine', summary.total), null),
-              if (summary.overdue > 0)
-                _pill(context, Icons.warning_amber_rounded,
-                    tmStrNum(context, 'tmOverdueCount', summary.overdue),
-                    Brand.danger),
-              if (project.role == 'member' && project.ownerName.isNotEmpty)
-                _pill(context, Icons.group_outlined,
-                    tmStrName(context, 'tmSharedBy', project.ownerName), null)
-              else if (project.sharedCount > 0)
-                _pill(context, Icons.group_outlined,
-                    tmStrNum(context, 'tmSharedCount', project.sharedCount), null),
-            ]),
+                  const SizedBox(width: Gap.md),
+                  Text(tmStrNum(context, 'tmPercentDone', summary.percentDone),
+                      style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w700)),
+                ]),
+                const SizedBox(height: Gap.xs),
+                Text(
+                    tmStr(context, 'tmDoneOfTotal')
+                        .replaceFirst('{d}', tmNum(context, summary.done))
+                        .replaceFirst('{n}', tmNum(context, summary.total)),
+                    style: AType.bodySmall.copyWith(color: ds.muted)),
+                if (nx != null || summary.total > 0) ...[
+                  const SizedBox(height: Gap.sm),
+                  Row(children: [
+                    Icon(nx == null ? Icons.task_alt_rounded : Icons.subdirectory_arrow_right_rounded,
+                        size: 16, color: nxOverdue ? ds.dangerInk : (nx == null ? ds.successInk : ds.primaryInk)),
+                    const SizedBox(width: Gap.xs),
+                    Expanded(
+                      child: Text(
+                          nx == null ? tmStr(context, 'tmAllDone') : tmStrName(context, 'tmNextUp', nx.title),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AType.bodyMedium.copyWith(color: ds.text, fontWeight: FontWeight.w600)),
+                    ),
+                  ]),
+                ],
+                const SizedBox(height: Gap.sm),
+                Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
+                  if (summary.overdue > 0)
+                    _pill(context, Icons.warning_amber_rounded,
+                        tmStrNum(context, 'tmOverdueCount', summary.overdue), ds.dangerInk, ds.dangerBg),
+                  if (project.role == 'member' && project.ownerName.isNotEmpty)
+                    _pill(context, Icons.group_outlined,
+                        tmStrName(context, 'tmSharedBy', project.ownerName), ds.text, ds.cardHighest)
+                  else if (project.sharedCount > 0)
+                    _pill(context, Icons.group_outlined,
+                        tmStrNum(context, 'tmSharedCount', project.sharedCount), ds.text, ds.cardHighest),
+                ]),
+              ]),
+            ),
           ]));
   }
 
-  Widget _pill(BuildContext c, IconData icon, String label, Color? tint) {
-    final color = tint ?? Theme.of(c).colorScheme.onSurfaceVariant;
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icon, size: 14, color: color),
-      const SizedBox(width: Gap.xs),
-      Flexible(
-          child: Text(label,
-              overflow: TextOverflow.ellipsis,
-              style: AType.bodySmall.copyWith(color: color))),
-    ]);
+  Widget _pill(BuildContext c, IconData icon, String label, Color ink, Color bg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(DsRadius.chip)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 14, color: ink),
+        const SizedBox(width: Gap.xs),
+        Flexible(
+            child: Text(label,
+                overflow: TextOverflow.ellipsis,
+                style: AType.bodySmall.copyWith(color: ink, fontWeight: FontWeight.w600))),
+      ]),
+    );
   }
 }
 
@@ -932,7 +982,11 @@ class _ProjectBoardScreen extends StatefulWidget {
 }
 
 class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
-  bool _board = true;
+  // design-1-batch-c: a phone opens the list (three 280 dp columns side by
+  // side showed one column and a sliver); a tablet opens the board. The
+  // switch in the bar flips it either way.
+  bool? _boardPick;
+  bool get _board => _boardPick ?? MediaQuery.sizeOf(context).width >= 600;
   String? _statusFilter;
   String? _assigneeFilter; // '' sentinel = unassigned
 
@@ -986,7 +1040,7 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
                 ? tmStr(context, 'tmViewList')
                 : tmStr(context, 'tmViewBoard'),
             icon: Icon(_board ? Icons.view_list_rounded : Icons.view_column_rounded),
-            onPressed: () => setState(() => _board = !_board),
+            onPressed: () => setState(() => _boardPick = !_board),
           ),
           _filterMenu(),
         ],
@@ -1019,7 +1073,7 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
             child: LinearProgressIndicator(
               value: s.total == 0 ? 0 : s.percentDone / 100,
               minHeight: 8,
-              backgroundColor: scheme.ds.cardHighest,
+              backgroundColor: scheme.ds.border, // design-1-batch-c: visible track
               color: Brand.success,
             ),
           ),
@@ -1142,6 +1196,7 @@ class _ProjectBoardScreenState extends State<_ProjectBoardScreen> {
         task: ordered[i],
         now: _now,
         steps: stepCount(widget.tasksOf(), ordered[i].id),
+        stepList: subtasksOf(widget.tasksOf(), ordered[i].id),
         onTap: () => _openTaskEditor(existing: ordered[i]),
         onMove: (s) => widget.onMoveTask(ordered[i], s).then((_) => _refresh()),
       ),
@@ -1319,6 +1374,7 @@ class _TaskTile extends StatelessWidget {
   final TaskItem task;
   final DateTime now;
   final (int, int) steps; // p2plan: (done, total) subtasks
+  final List<TaskItem> stepList; // design-1-batch-c: shown in the list view
   final bool compact;
   final VoidCallback onTap;
   final void Function(String) onMove;
@@ -1328,6 +1384,7 @@ class _TaskTile extends StatelessWidget {
     required this.onTap,
     required this.onMove,
     this.steps = (0, 0),
+    this.stepList = const [],
     this.compact = false,
   });
 
@@ -1394,6 +1451,31 @@ class _TaskTile extends StatelessWidget {
                 ),
               ),
             ],
+            // design-1-batch-c: the first steps under the task (before only
+            // a "1/3 steps" count said they existed)
+            if (!compact && stepList.isNotEmpty) ...[
+              const SizedBox(height: Gap.sm),
+              for (final st in stepList.take(3))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Gap.xxs),
+                  child: Row(children: [
+                    Icon(st.status == kStatusDone ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        size: 16, color: st.status == kStatusDone ? scheme.ds.successInk : scheme.ds.muted),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(
+                      child: Text(st.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AType.bodySmall.copyWith(
+                              color: st.status == kStatusDone ? scheme.ds.muted : scheme.ds.text,
+                              decoration: st.status == kStatusDone ? TextDecoration.lineThrough : null)),
+                    ),
+                  ]),
+                ),
+              if (stepList.length > 3)
+                Text(tmStrNum(context, 'tmMoreSteps', stepList.length - 3),
+                    style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+            ],
             const SizedBox(height: Gap.sm),
             Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
               if (task.assignee.trim().isNotEmpty)
@@ -1422,13 +1504,20 @@ class _TaskTile extends StatelessWidget {
           ])));
   }
 
+  /// design-1-batch-c: "Today" / "Tomorrow" / "Yesterday" / "26 Dec" in
+  /// the app language (was "2026-12-26").
   String _dueLabel(BuildContext c) {
     final d = tmParseDue(task.due);
     if (d == null) return task.due;
-    final y = tmNum(c, d.year);
-    final m = tmNum(c, d.month);
-    final day = tmNum(c, d.day);
-    return '$y-$m-$day';
+    final day = DateTime(d.year, d.month, d.day);
+    final today = DateTime(now.year, now.month, now.day);
+    final diff = day.difference(today).inDays;
+    if (diff == 0) return tmStr(c, 'tmDueToday');
+    if (diff == 1) return tmStr(c, 'tmDueTomorrow');
+    if (diff == -1) return tmStr(c, 'tmDueYesterday');
+    final lang = tmIsBn(c) ? 'bn' : 'en';
+    final f = d.year == now.year ? DateFormat('d MMM', lang) : DateFormat('d MMM yyyy', lang);
+    return f.format(d);
   }
 
   Widget _chip(BuildContext c, IconData icon, String label, Color? tint) {

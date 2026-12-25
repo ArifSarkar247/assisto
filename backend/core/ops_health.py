@@ -31,6 +31,7 @@ import re
 import shutil
 import subprocess
 import time
+import zlib
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from datetime import timezone as dt_tz
@@ -87,18 +88,22 @@ class Job:
         return self.cron_line()
 
     def cron_line(self):
+        """The job's own stand-alone line. A non-via line starts with its
+        fixed `sleep N && ` offset (minfold); a via job's line is only the
+        OLD line ops_watch must flag, so it keeps its historic text."""
+        sleep = "" if self.via else "sleep %d && " % start_offset(self.name)
         if self.kind == "backup":
-            return ("%s ubuntu %s/migration/backup.sh >>%s/backup.log 2>&1"
-                    % (self.schedule, APP, CRON_LOGS))
+            return ("%s ubuntu %s%s/migration/backup.sh >>%s/backup.log 2>&1"
+                    % (self.schedule, sleep, APP, CRON_LOGS))
         if self.kind == "restore_test":
-            return ("%s ubuntu %s/migration/restore_test.sh >>%s/restore_test.log 2>&1"
-                    % (self.schedule, APP, CRON_LOGS))
+            return ("%s ubuntu %s%s/migration/restore_test.sh >>%s/restore_test.log 2>&1"
+                    % (self.schedule, sleep, APP, CRON_LOGS))
         lock = ("flock -n %s " % lock_path(self.name)) if self.lock else ""
         args = (" " + self.args) if self.args else ""
-        return ("%s ubuntu cd %s/backend && %stimeout -k 30 %d %s %s manage.py %s%s "
+        return ("%s ubuntu %scd %s/backend && %stimeout -k 30 %d %s %s manage.py %s%s "
                 ">> %s/%s.log 2>&1"
-                % (self.schedule, APP, lock, self.kill_s, self.nice, PY, self.name, args,
-                   CRON_LOGS, self.name))
+                % (self.schedule, sleep, APP, lock, self.kill_s, self.nice, PY, self.name,
+                   args, CRON_LOGS, self.name))
 
 
 def lock_path(name):
@@ -125,10 +130,13 @@ def kill_after(max_s):
 
 # Every scheduled job. Order = the order of the System health page.
 JOBS = (
-    Job("push_due_reminders", MIN, "* * * * *", "nice -n15 ionice -c3"),
-    Job("calls_sweep", MIN, "* * * * *", "nice -n10"),
-    Job("turn_monitor", MIN, "* * * * *"),
-    Job("bizagent_process", MIN, "* * * * *"),
+    # minfold (25 Dec): these four (and shop_guard_tick below) no longer boot
+    # their own Django process every minute — they ride `manage.py minute_jobs`
+    # (the API spiked over 1 s at busy cron minutes on the 2-CPU box).
+    Job("push_due_reminders", MIN, "* * * * *", "nice -n15 ionice -c3", via="minute_jobs"),
+    Job("calls_sweep", MIN, "* * * * *", "nice -n10", via="minute_jobs"),
+    Job("turn_monitor", MIN, "* * * * *", via="minute_jobs"),
+    Job("bizagent_process", MIN, "* * * * *", via="minute_jobs"),
     # minutejobs: both may run from their own two cron lines OR from the one
     # `manage.py minute_jobs` line (one Django start-up instead of two).
     Job("journey_sweep", MIN, "* * * * *", "nice -n10", lock=True, args="--quiet",
@@ -157,7 +165,7 @@ JOBS = (
     # cashguard: encrypted event clips are deleted 24 h after upload
     Job("shop_clip_purge", HOUR, "17 * * * *", "nice -n15 ionice -c3"),
     # cctvx: no-sale checks, escalation steps, offline / late-opening checks
-    Job("shop_guard_tick", MIN, "* * * * *", "nice -n10", lock=True),
+    Job("shop_guard_tick", MIN, "* * * * *", "nice -n10", lock=True, via="minute_jobs"),
     # kidswatch: school-mode late checks, watch battery plan, voice expiry
     Job("school_mode_tick", MIN, "* * * * *", "nice -n10", lock=True, args="--quiet",
         via="minute_jobs"),
@@ -186,6 +194,10 @@ JOBS = (
     # the exact line, which is the honest state.
     # remmeter: prepaid meter low pushes — installed live (15 * * * *)
     Job("meter_low_alerts", HOUR, "15 * * * *", "nice -n15 ionice -c3"),
+    # mock07: job alerts — saved searches checked (daily 09:00 / Friday
+    # 09:00 Dhaka slots), new jobs pushed once (core.career_alerts)
+    Job("career_alerts_tick", HOUR, "40 * * * *", "nice -n15 ionice -c3", lock=True,
+        args="--quiet"),
     # agent-proactive: nudges + morning brief (flag agent_core; UNIQUE per trigger)
     Job("agent_nudges", 15 * MIN, "*/15 * * * *", "nice -n10", args="--quiet"),
     # agentmem: weekly suggestions (Sunday 23:00 Dhaka = 17:00 UTC)
@@ -197,6 +209,9 @@ JOBS = (
     Job("calls_delivery_snapshot", DAY, "10 0 * * *"),
     # pricing-40: monthly real AI usage report to the owner (once per month)
     Job("ai_usage_monthly", 31 * DAY, "10 4 1 * *", grace=3 * DAY),
+    # design-1-batch-c (owner 44): monthly read-only check that every Service
+    # guide link (official .gov.bd pages) still opens
+    Job("guide_link_check", 31 * DAY, "50 4 2 * *", grace=3 * DAY),
     # cashguard: EZVIZ alarm poll (does nothing until EZVIZ keys + a camera)
     Job("ezviz_poll_alarms", MIN, "* * * * *", via="minute_jobs"),   # owner 2 Nov: no own process
     # flagprep: Agent Core worker (queued runs / deadlines; flag agent_core)
@@ -213,6 +228,10 @@ JOBS = (
     # share: Assisto Share backstop (stuck events, decision delivery retry,
     # VIP reminders / expiry, re-seal for new members); idle = a few reads
     Job("share_tick", MIN, "* * * * *", via="minute_jobs"),
+    # speed-slow3: Quran verse page answers prepared ahead (QuranEnc version
+    # check renewed early, every surah's meaning + pronunciation on disk);
+    # idle = ~342 small file checks, a few seconds of work a minute at most
+    Job("quran_prepare", MIN, "* * * * *", via="minute_jobs"),
     # geminioff: idle = one indexed read; ONE Gemini request a day while off
     Job("gemini_probe", MIN, "* * * * *", via="minute_jobs"),
     # aimoney: ads per AI answer recomputed once a local day (idle = one read)
@@ -236,6 +255,9 @@ JOBS = (
     Job("city_tick", MIN, "* * * * *", via="minute_jobs"),
     # messv2: night-before bazar turn reminder (gated 20:00+, once per turn)
     Job("mess_tick", MIN, "* * * * *", via="minute_jobs"),
+    # vision-5: evening-before push for the owner's official Ramadan start
+    # (gated 16:00 -> quiet hours, once per start); idle = one indexed read
+    Job("ramadan_tick", MIN, "* * * * *", via="minute_jobs"),
     # livemon: read-only daily live health (Play vitals, crashes, 5xx, signups,
     # payments) -> logs/live_monitor_*.{json,txt}; gated: once a day from 06:00
     Job("live_monitor", MIN, "* * * * *", via="minute_jobs"),
@@ -245,8 +267,17 @@ JOBS = (
 )
 JOB_BY_NAME = {j.name: j for j in JOBS}
 # What `manage.py minute_jobs` runs, in order: (job name, call_command kwargs).
-MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
+MINUTE_JOBS = (# minfold: calls_sweep FIRST — a ringing / connecting call
+               # must end on time (45 s / 20 s rules), nothing may delay it
+               ("calls_sweep", {}),
+               ("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                ("school_mode_tick", {"quiet": True}),
+               # minfold: CCTV guard steps (no-sale, escalation, offline);
+               # not quiet: its one JSON line per minute, as from its own line
+               ("shop_guard_tick", {}),
+               # minfold: due reminder pushes (the phone's own alarm is the
+               # main ring; this is the backup, so after the safety jobs)
+               ("push_due_reminders", {}),
                # owner 2 Nov: returns at once when EZVIZ is off / has no key
                ("ezviz_poll_alarms", {}),
                # p3docs: cheap; returns at once when no link has ended
@@ -274,6 +305,7 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                # citydata: after nearby; idle = two small reads
                ("city_tick", {"quiet": True}),
                ("mess_tick", {"quiet": True}),   # messv2
+               ("ramadan_tick", {"quiet": True}),   # vision-5
                # geminioff: Gemini 24 h breaker — one check a day while off
                ("gemini_probe", {"quiet": True}),
                # aimoney: ads per AI answer, once a day; idle = one read
@@ -287,11 +319,62 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                ("train_engine_tick", {"quiet": True}),
                # share: Assisto Share backstop; idle = a few indexed reads
                ("share_tick", {"quiet": True}),
+               # minfold: Business AI webhook backstop (the web worker normally
+               # handles each event within a second) and the coturn sample
+               ("bizagent_process", {}),
+               ("turn_monitor", {}),
+
+               # speed-slow3: after the safety jobs; bounded (3 s budget)
+               ("quran_prepare", {"quiet": True}),
                # flagprep: LAST, 20 s budget — never delays the safety jobs above
                ("agent_core_run", {"seconds": 20.0}))
 
 
 MINUTE_JOB_NAMES = tuple(n for n, _ in MINUTE_JOBS)
+
+# minfold: per-job time budget inside `manage.py minute_jobs` (seconds). A job
+# still running at its budget is stopped (SystemExit 124 -> the heartbeat says
+# "stopped by the time limit", ops_watch shows it as failing) and the next job
+# runs. Sweeps are bounded + idempotent, so the rest is done next minute.
+MINUTE_JOB_DEFAULT_BUDGET_S = 10
+MINUTE_JOB_BUDGET_S = {
+    "shop_guard_tick": 15, "push_due_reminders": 15, "bizagent_process": 15,
+    # one-country import / data import, gated to a few runs a day
+    "nearby_import": 30, "city_tick": 30,
+    "ai_exam": 25,              # 15 s exam slices
+    "agent_core_run": 25,       # its own soft budget is 20 s (--seconds)
+}
+# The whole minute_jobs run ends by this many seconds after it started: a job
+# that would start later is skipped this minute (it runs next minute), a job
+# never gets more than the time left. Start offset 3 s + boot ~1.5 s + 40 s
+# = done ~45 s past the minute, well before the next run.
+MINUTE_JOBS_DEADLINE_S = 40
+MINUTE_JOBS_MIN_SLICE_S = 3   # less time left than this -> skip, never start
+
+
+def minute_job_budget(name):
+    return MINUTE_JOB_BUDGET_S.get(name, MINUTE_JOB_DEFAULT_BUDGET_S)
+
+
+# minfold: every recurring cron line starts `sleep N && ` (N = 3..51 s) so the
+# jobs never all boot Django at second 0 of the same minute. Sub-hourly jobs
+# get hand-spread offsets clear of minute_jobs (starts at 3 s); the rest a
+# stable per-name offset. is_scheduled() matches `manage.py <name>` anywhere
+# in a line, so a `sleep N && ` prefix never hides a job.
+MINUTE_JOBS_OFFSET_S = 3
+CRON_OFFSETS = {
+    "bizagent_couriers": 18, "ops_watch": 21, "purge_web_photos": 24,
+    "uptime_check": 27, "purge_disappearing": 30, "check_went_dark": 33,
+    "retention_run": 36, "booking_reminders": 39, "world_refresh": 42,
+    "ai_health_check": 45, "agent_nudges": 48, "tagada_sweep": 51,
+}
+
+
+def start_offset(name):
+    """Seconds a job's cron line sleeps before it starts (3..51)."""
+    if name in CRON_OFFSETS:
+        return CRON_OFFSETS[name]
+    return 3 + zlib.crc32(name.encode()) % 49
 
 # The root service watchdog line (it lives in /etc/cron.d/assisto-watchdog).
 WATCHDOG_LINE = ("*/5 * * * * root systemctl is-active --quiet assisto || systemctl "
@@ -305,11 +388,14 @@ OWN_FILES = {"backup": "/etc/cron.d/assisto-backup"}
 
 
 def minute_jobs_cron_line():
-    """The one line that replaces the journey_sweep + antitheft_escalate lines.
-    No outer flock on purpose: each job takes its own lock inside, so a slow
-    journey sweep never holds back the anti-theft backstop."""
-    return ("* * * * * ubuntu cd %s/backend && nice -n10 %s manage.py minute_jobs "
-            "--log-dir %s >> %s/minute_jobs.log 2>&1" % (APP, PY, CRON_LOGS, CRON_LOGS))
+    """The one line that runs every MINUTE_JOBS job (it replaced the old
+    stand-alone per-minute lines). No outer flock on purpose: each job takes
+    its own lock inside, so a slow journey sweep never holds back the
+    anti-theft backstop. No outer timeout either: every job has its own
+    budget and the run ends by MINUTE_JOBS_DEADLINE_S."""
+    return ("* * * * * ubuntu sleep %d && cd %s/backend && nice -n10 %s manage.py "
+            "minute_jobs --log-dir %s >> %s/minute_jobs.log 2>&1"
+            % (MINUTE_JOBS_OFFSET_S, APP, PY, CRON_LOGS, CRON_LOGS))
 
 # opslife (16 Dec): "postgresql" is only the umbrella unit (active/exited even
 # when the cluster is down) — watch the real cluster unit and redis too.

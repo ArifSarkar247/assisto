@@ -184,6 +184,9 @@ class AudioRouteService extends ChangeNotifier {
   static const Map<String, AudioUse> registry = {
     'lib/calls/webrtc_media.dart': AudioUse.call,
     'lib/calls/group_mesh_media.dart': AudioUse.call, // group-calls
+    // meet05: AI notes speech-to-text rides the meeting call's route (it
+    // listens only while a call holds it; never moves audio itself)
+    'lib/team_meetings/meeting_notes.dart': AudioUse.call,
     'lib/audio/webrtc_audio_fallback.dart': AudioUse.call,
     'lib/messaging/media/voice_recorder_sheet.dart': AudioUse.voiceNoteRecord,
     'lib/messaging/media/voice_player.dart': AudioUse.voiceNotePlay,
@@ -198,6 +201,7 @@ class AudioRouteService extends ChangeNotifier {
     'lib/quran_learn/recite_listener.dart': AudioUse.assistantListen,
     // quranview: per-ayah recitation (Quran Foundation audio, streamed)
     'lib/quran/quran_ayah_audio.dart': AudioUse.media,
+    'lib/screens/lp2/teach/quran/qs_bits.dart': AudioUse.media, // quranshikhi: licensed ayah recitation
     // SOS: the documented exception — the voice-SOS listener never moves
     // audio, and sirens play on STREAM_ALARM on the loudspeaker by design.
     'lib/widgets/voice_sos_service.dart': AudioUse.sos,
@@ -218,6 +222,9 @@ class AudioRouteService extends ChangeNotifier {
     // sjduring: the quiet 30 s clip after a danger PIN (the SOS exception:
     // never moves audio, never asks for the mic)
     'lib/screens/safe_journey/sj_danger_audio.dart': AudioUse.sos,
+    // owner 017: the short start tone on the child's phone when emergency
+    // audio begins (playback only)
+    'lib/calls/kid_audio_child.dart': AudioUse.media,
   };
 
 

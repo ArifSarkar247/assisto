@@ -13,6 +13,7 @@ import 'market_need_form.dart';
 import 'market_need_screen.dart';
 import 'market_source.dart';
 import 'market_widgets.dart';
+import 'seller_verify_screen.dart';
 
 /// ASSISTO MARKET v1 (flag `assisto_market`, default OFF; route 'market').
 /// A buyer posts a NEED; only owner-approved Business sellers send SEALED
@@ -23,7 +24,8 @@ import 'market_widgets.dart';
 class MarketScreen extends StatefulWidget {
   final MarketSource? source;
   final int initialTab;
-  const MarketScreen({super.key, this.source, this.initialTab = 0});
+  final SellerVerifySource? verifySource; // mock08-20 (tests / gallery)
+  const MarketScreen({super.key, this.source, this.initialTab = 0, this.verifySource});
 
   @override
   State<MarketScreen> createState() => _MarketScreenState();
@@ -73,29 +75,11 @@ class _MarketScreenState extends State<MarketScreen> {
   }
 
   void _guide() {
-    final t = AppLocalizations.of(context);
     showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => SingleChildScrollView(
-        key: const Key('amk-guide'),
-        padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xl),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.amkGuideTitle, style: Theme.of(ctx).textTheme.titleMedium),
-          const SizedBox(height: Gap.md),
-          for (final line in [t.amkGuide1, t.amkGuide2, t.amkGuide3, t.amkGuide4, t.amkGuide5])
-            Padding(
-              padding: const EdgeInsets.only(bottom: Gap.sm),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Padding(
-                    padding: EdgeInsets.only(top: 2, right: Gap.sm),
-                    child: Icon(Icons.check_circle_outline_rounded, size: 18)),
-                Expanded(child: Text(line)),
-              ]),
-            ),
-        ]),
-      ),
+      builder: (ctx) => const MarketGuideSheet(),
     );
   }
 
@@ -131,7 +115,7 @@ class _MarketScreenState extends State<MarketScreen> {
                     _NeedsTab(ov: _ov!, onNew: _newNeed, onOpen: _open, onRefresh: _load),
                     _GroupTab(src: _src, areas: _opts('areas'), onOpen: _open,
                         onNewGroup: () => _newNeed(group: true)),
-                    _SellTab(src: _src, ov: _ov!, onOpen: _open),
+                    _SellTab(src: _src, ov: _ov!, onOpen: _open, verifySource: widget.verifySource),
                     _DealsTab(src: _src),
                   ]),
       ),
@@ -315,7 +299,8 @@ class _SellTab extends StatefulWidget {
   final MarketSource src;
   final Map<String, dynamic> ov;
   final Future<void> Function(int id) onOpen;
-  const _SellTab({required this.src, required this.ov, required this.onOpen});
+  final SellerVerifySource? verifySource;
+  const _SellTab({required this.src, required this.ov, required this.onOpen, this.verifySource});
 
   @override
   State<_SellTab> createState() => _SellTabState();
@@ -439,6 +424,24 @@ class _SellTabState extends State<_SellTab> with AutomaticKeepAliveClientMixin {
                 icon: const Icon(Icons.edit_rounded),
                 onPressed: _busy ? null : _apply,
               ),
+            ),
+          ),
+          const SizedBox(height: Gap.sm),
+          // mock08-20: the 4-step seller verification (badge for buyers)
+          DsSurface(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              key: const Key('amk-verify'),
+              minTileHeight: 56,
+              leading: Icon(Icons.verified_user_outlined, color: cs.ds.primaryInk),
+              title: Text(t.svfTitle),
+              subtitle: Text(t.svfEntry),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () async {
+                await Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => SellerVerifyScreen(source: widget.verifySource)));
+                _load();
+              },
             ),
           ),
           const SizedBox(height: Gap.sm),
@@ -727,6 +730,49 @@ class _DealsTabState extends State<_DealsTab> with AutomaticKeepAliveClientMixin
             ),
         ],
       ),
+    );
+  }
+}
+
+
+/// "How Assisto Market works" (the ? in the app bar). mock08-20 (owner
+/// mockup 20_market_safety_line): the last line is the safety line — see the
+/// goods before paying, never an advance by bKash / Nagad, the seller is
+/// responsible for the goods, Report + the consumer rights hotline 16121.
+class MarketGuideSheet extends StatelessWidget {
+  const MarketGuideSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final ds = DsTokens.of(context);
+    return SingleChildScrollView(
+      key: const Key('amk-guide'),
+      padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xl),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(t.amkGuideTitle, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: Gap.md),
+        for (final line in [t.amkGuide1, t.amkGuide2, t.amkGuide3, t.amkGuide4, t.amkGuide5])
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.sm),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Padding(
+                  padding: EdgeInsets.only(top: 2, right: Gap.sm),
+                  child: Icon(Icons.check_circle_outline_rounded, size: 18)),
+              Expanded(child: Text(line)),
+            ]),
+          ),
+        Padding(
+          key: const Key('amk-guide-safety'),
+          padding: const EdgeInsets.only(top: Gap.xs, bottom: Gap.sm),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+                padding: const EdgeInsets.only(top: 2, right: Gap.sm),
+                child: Icon(Icons.shield_outlined, size: 18, color: ds.primaryInk)),
+            Expanded(child: Text(t.amkGuideSafety)),
+          ]),
+        ),
+      ]),
     );
   }
 }

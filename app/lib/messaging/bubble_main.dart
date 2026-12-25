@@ -294,20 +294,38 @@ class _BubbleChatHostState extends State<BubbleChatHost> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(
-                    signedOut
-                        ? Icons.login_rounded
-                        : Icons.chat_bubble_outline_rounded,
-                    size: 48,
-                    color: scheme.primary),
-                const SizedBox(height: 12),
+                // design-1-batch-d: the icon sits in a soft round badge, the
+                // title is bold and the hint muted (all three looked alike)
+                Center(
+                  child: Container(
+                    width: 88,
+                    height: 88,
+                    decoration: BoxDecoration(
+                        color: scheme.primaryContainer, shape: BoxShape.circle),
+                    child: Icon(
+                        signedOut
+                            ? Icons.login_rounded
+                            : Icons.chat_bubble_outline_rounded,
+                        size: 40,
+                        color: scheme.onPrimaryContainer),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Text(signedOut ? t.bblSignedOut : t.bblCantOpen,
                     key: const Key('bbl-state-title'),
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
                 if (!signedOut) ...[
                   const SizedBox(height: 8),
-                  Text(t.bblCantOpenHow, textAlign: TextAlign.center),
+                  Text(t.bblCantOpenHow,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: scheme.onSurfaceVariant)),
                   const SizedBox(height: 16),
                   if (_chat != null)
                     OutlinedButton.icon(

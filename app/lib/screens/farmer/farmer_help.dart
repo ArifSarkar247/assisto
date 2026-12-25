@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/action_feedback.dart' show openForUser;
 import '../../state.dart';
 import '../../theme.dart';
+import '../../ds/ds.dart';
 import '../../voice/reply_speaker.dart';
 import '../../widgets/app_sheet.dart';
 import '../../widgets/farmer_crop_data.dart';
@@ -113,14 +114,14 @@ class _FarmerHelpTabState extends State<FarmerHelpTab> {
     final tiles = <_TileSpec>[
       _TileSpec('disease', Icons.eco_rounded, t.farmTileDisease, t.farmTileDiseaseHint,
           () => _push(FarmDiseaseScreen(worldApi: widget.worldApi, speaker: _speaker))),
+      _TileSpec('call', Icons.call_rounded, t.farmTileCall, t.farmTileCallHint,
+          () => callKrishiCentre(context)),
       _TileSpec('disaster', Icons.storm_rounded, t.farmTileDisaster, t.farmTileDisasterHint,
           () => _push(const DisasterAlertsScreen())),
       _TileSpec('weather', Icons.wb_cloudy_rounded, t.farmTileWeather, t.farmTileWeatherHint,
           () => openFarmSource(context, 'bamis')),
       _TileSpec('market', Icons.storefront_rounded, t.farmTileMarket, t.farmTileMarketHint,
           () => showFarmMarketSheet(context, onKhata: () => widget.onOpenTab(1))),
-      _TileSpec('call', Icons.call_rounded, t.farmTileCall, t.farmTileCallHint,
-          () => callKrishiCentre(context)),
       _TileSpec('khata', Icons.menu_book_rounded, t.farmTileKhata, t.farmTileKhataHint,
           () => widget.onOpenTab(1)),
       _TileSpec('calendar', Icons.calendar_month_rounded, t.farmTileCalendar,
@@ -130,7 +131,23 @@ class _FarmerHelpTabState extends State<FarmerHelpTab> {
       padding: withNavBarInset(
           context, const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, Gap.xl)),
       children: [
-        Text(t.farmHelpIntro, style: AType.bodyLarge.copyWith(height: 1.35)),
+        // design-1-batch-d: the how-to line sits in a soft panel with a
+        // speaker icon, so it reads as a tip and not as body text
+        Container(
+          padding: const EdgeInsets.all(Gap.md),
+          decoration: BoxDecoration(
+            color: DsTokens.of(context).primarySoft,
+            borderRadius: BorderRadius.circular(DsRadius.card),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.touch_app_rounded, size: 26, color: DsTokens.of(context).primaryInk),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: Text(t.farmHelpIntro,
+                  style: AType.bodyLarge.copyWith(height: 1.35, color: DsTokens.of(context).text)),
+            ),
+          ]),
+        ),
         const SizedBox(height: Gap.md),
         for (final s in tiles) ...[
           _FarmBigTile(spec: s, speaker: _speaker),
@@ -161,13 +178,29 @@ class _FarmBigTile extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final k = AssistoTokens.of(context);
+    final ds = DsTokens.of(context);
     final key = 'farm_tile_${spec.id}';
     final speaking = speaker.isSpeaking(key);
+    // design-1-batch-d: one colour per kind of job (green = crops, amber =
+    // disaster, blue = weather / market / khata) so a low-literacy farmer can
+    // find a button by its colour; 16123 is the one solid green call button.
+    final call = spec.id == 'call';
+    final (Color bubble, Color ink) = switch (spec.id) {
+      'disaster' => (k.warningContainer, k.onWarningContainer),
+      'weather' || 'market' => (k.infoContainer, k.onInfoContainer),
+      'khata' || 'calendar' => (ds.primarySoft, ds.primaryInk),
+      'call' => (k.success, k.onSuccess),
+      _ => (k.successContainer, k.onSuccessContainer),
+    };
     return Card(
       key: ValueKey(key),
       margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerHighest,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      color: call ? k.successContainer : ds.card,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: call ? k.success : ds.border, width: call ? 2 : 1),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: spec.onTap,
@@ -179,8 +212,8 @@ class _FarmBigTile extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 28,
-                  backgroundColor: k.successContainer,
-                  child: Icon(spec.icon, size: 32, color: k.onSuccessContainer),
+                  backgroundColor: bubble,
+                  child: Icon(spec.icon, size: 32, color: ink),
                 ),
                 const SizedBox(width: Gap.md),
                 Expanded(
@@ -191,8 +224,8 @@ class _FarmBigTile extends StatelessWidget {
                           style: _body.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 2),
                       Text(spec.hint,
-                          style: AType.bodyLarge
-                              .copyWith(color: scheme.onSurfaceVariant)),
+                          style: AType.bodyLarge.copyWith(
+                              color: call ? k.onSuccessContainer : scheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -312,12 +345,27 @@ class FarmCropCalendarSection extends StatelessWidget {
                   style: _body.copyWith(
                       fontWeight: FontWeight.w700, color: k.onSuccessContainer)),
               const SizedBox(height: Gap.sm),
+              // design-1-batch-d: one row per crop with the job's own icon
+              // (sow / transplant / harvest) instead of a bullet list
               for (final c in active)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                      '• ${farmCropPlanLabel(t, c.crop)}: ${c.jobsIn(month).map((j) => farmJobLabel(t, j)).join(', ')}',
-                      style: AType.bodyLarge.copyWith(color: k.onSuccessContainer)),
+                  padding: const EdgeInsets.only(bottom: Gap.xs),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Icon(
+                        switch (c.jobsIn(month).first) {
+                          'sow' => Icons.grass_rounded,
+                          'transplant' => Icons.spa_rounded,
+                          _ => Icons.agriculture_rounded,
+                        },
+                        size: 22,
+                        color: k.onSuccessContainer),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(
+                      child: Text(
+                          '${farmCropPlanLabel(t, c.crop)}: ${c.jobsIn(month).map((j) => farmJobLabel(t, j)).join(', ')}',
+                          style: AType.bodyLarge.copyWith(color: k.onSuccessContainer)),
+                    ),
+                  ]),
                 ),
             ],
           ),
@@ -523,14 +571,18 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
                 ),
               ),
             )
+          // design-1-batch-d: the "no photo check" notes are a soft panel
+          // with an icon (grey loose text read like an error before)
           else if (_photoReady == false && _offline)
-            Text(t.farmDzPhotoOffline,
+            _DzNote(
                 key: const ValueKey('farm_dz_photo_offline'),
-                style: AType.bodyLarge.copyWith(color: scheme.onSurfaceVariant))
+                icon: Icons.cloud_off_rounded,
+                text: t.farmDzPhotoOffline)
           else if (_photoReady == false)
-            Text(t.farmDzPhotoOff,
+            _DzNote(
                 key: const ValueKey('farm_dz_photo_off'),
-                style: AType.bodyLarge.copyWith(color: scheme.onSurfaceVariant)),
+                icon: Icons.photo_camera_outlined,
+                text: t.farmDzPhotoOff),
           const SizedBox(height: Gap.lg),
           // ---- 1. crop ----------------------------------------------------
           Text(t.farmDzPickCrop, style: _title.copyWith(fontWeight: FontWeight.bold)),
@@ -585,8 +637,15 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
                               size: 26),
                           const SizedBox(width: Gap.sm),
                           Expanded(
-                              child: Text(farmProblemSign(t, p.id),
-                                  style: AType.bodyLarge)),
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(farmProblemSign(t, p.id), style: AType.bodyLarge),
+                              // inbox 020: the source of every description
+                              Text(t.farmDzSourceLine(farmSourceLabel(t, p.source)),
+                                  style: AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
+                            ],
+                          )),
                         ],
                       ),
                     ),
@@ -665,6 +724,12 @@ class _ProblemCard extends StatelessWidget {
                 ),
               ],
             ),
+            // owner decision inbox 020: every disease description says where it
+            // comes from (BRRI / BARI / BJRI official pages) ...
+            Text(t.farmDzSourceLine(farmSourceLabel(t, problem.source)),
+                key: ValueKey('farm_dz_source_${problem.id}'),
+                style: AType.bodyMedium.copyWith(
+                    color: DsTokens.of(context).primaryInk, fontWeight: FontWeight.w600)),
             const SizedBox(height: Gap.xs),
             Text(sign, style: AType.bodyLarge),
             const SizedBox(height: Gap.md),
@@ -672,6 +737,12 @@ class _ProblemCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(care, style: AType.bodyLarge.copyWith(height: 1.35)),
             const SizedBox(height: Gap.md),
+            // ... and to confirm it with the Upazila Agriculture Officer
+            _DzNote(
+                key: ValueKey('farm_dz_officer_${problem.id}'),
+                icon: Icons.person_pin_circle_rounded,
+                text: t.farmDzAskOfficer),
+            const SizedBox(height: Gap.sm),
             Text(t.farmDzNotDiagnosis,
                 style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
             Align(
@@ -768,3 +839,29 @@ String farmProblemCare(AppLocalizations t, String id) => switch (id) {
       'gourd_fruit_fly' => t.farmPbGourdFruitFlyCare,
       _ => id,
     };
+
+
+/// design-1-batch-d: a soft note panel for the disease check.
+class _DzNote extends StatelessWidget {
+  const _DzNote({super.key, required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = DsTokens.of(context);
+    return Container(
+      padding: const EdgeInsets.all(Gap.md),
+      decoration: BoxDecoration(
+        color: ds.cardAlt,
+        border: Border.all(color: ds.border),
+        borderRadius: BorderRadius.circular(DsRadius.card),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, size: 26, color: ds.muted),
+        const SizedBox(width: Gap.sm),
+        Expanded(child: Text(text, style: AType.bodyLarge.copyWith(color: ds.text))),
+      ]),
+    );
+  }
+}

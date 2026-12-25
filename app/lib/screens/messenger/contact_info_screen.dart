@@ -24,6 +24,8 @@ import '../../crypto/key_service.dart';
 import '../../p3/p3_api.dart';
 import '../../p3/story_crypto.dart';
 import '../../messaging/chat_decor/decor_store.dart'; // cde-chat
+import '../../feature_flags.dart' show FeatureFlags; // remote support
+import '../../remote_support/remote_support_hub_screen.dart'; // remote support
 
 /// CONTACT INFO screen for a 1:1 chat (.phaseB/MESSENGER_UI_FULL.md §4).
 ///
@@ -334,6 +336,20 @@ for (final g in groupsInCommon)
                     ),
 ]),
 ],
+// remote support (mockup 04): see + draw arrows + talk — never control
+                if (FeatureFlags.instance.isOn('remote_support'))
+MsgrSetGroup([
+ListTile(
+                    key: const Key('rs-contact-row'),
+                    leading: const Icon(Icons.support_agent_rounded),
+                    title: Text(_t.rsHubTitle),
+                    subtitle: Text(_t.rsContactSub(_name)),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => RemoteSupportHubScreen(
+                            member: {...widget.member, ..._info}))),
+                  ),
+]),
 // c2-calls: per-contact ringtone (the phone's own picker)
                 if (_peerId > 0) ...[
 MsgrSetGroup([

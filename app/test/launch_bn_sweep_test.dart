@@ -44,6 +44,7 @@ const _launchPrefixes = <String>[
   'missing_', // missing alert
   'train_', 'dest_alarm', // train tracker + chat + destination alarm
   'tr2_', // train-app: Train Tracker V2
+  'mtp_', 'mts_', 'mao_', 'mst_', // mock-01-21: rider points, shared trip, as-of line, station time
   'journey_', // journey modes
   'chip_', // tracker chip
   'kid_audio', // child emergency audio
@@ -85,6 +86,7 @@ const _launchPrefixes = <String>[
   'lk_', // langkoja: Korea/Japan work-language paths + phone-voice listening
   // 3 Nov bndigits6: screens the website bn sweep found with ASCII digits
   'ai_knowledge', 'nominee', 'crm_lead_detail', 'jobs', 'landlord', 'exam',
+  'lgc_', // merge-03-06: digital legacy rule + nominee page (mockups 06)
   'crr_', // p2career: CV export, Find jobs, role interview (3 Nov)
   'farm_', // p3farm: Farmer mode help / crop calendar / disease check
   // p3faith (3 Nov): Ramadan tracker + Quran

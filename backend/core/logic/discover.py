@@ -107,7 +107,7 @@ ROUTE_KEYS = (
     "analytics", "name_about", "ramadan", "quran", "quran_learn", "exam", "unseen", "photo_enhance",
     "circle", "circle_add", "messages", "channels", "communities", "notifications", "groups", "status", "legal",
     "subscriptions", "finance", "payment_ladder", "notes", "memory", "nominee",
-    "contacts", "agent_studio", "jobs", "cv", "resume", "inbox", "guide",
+    "contacts", "agent_studio", "jobs", "job_alerts", "cv", "resume", "inbox", "guide",
     "nearby", "watch_feed", "watched_phones", "business", "bargain_rules", "business_plans",
     "journey", "journey_watch", "journey_settings", "journey_requests", "guardians", "referral", "circle_privacy", "circle_calls", "action_center",
     "disaster", "offline", "budget", "tax", "wrapped", "money_voice", "ai_chat",
