@@ -1782,6 +1782,8 @@ urlpatterns += [
     path("train/offline/meta", tev.OfflineMetaView.as_view()),
     path("train/offline/pack", tev.OfflinePackView.as_view()),
     path("train/points", tev.PointsView.as_view()),
+    path("train/points/mine", tev.PointsMineView.as_view()),        # mock-01
+    path("train/points/redeem", tev.PointsRedeemView.as_view()),    # mock-01
     path("train/<str:no>/trip", tev.TripOpenView.as_view()),
     path("train/<str:no>/now", tev.NowView.as_view()),
     path("train/<str:no>/checkin", tev.CheckinView.as_view()),
@@ -2261,3 +2263,19 @@ urlpatterns += [
     path("share/cards/<int:pk>/image", shv.ShareCardImageView.as_view()),
 ]
 # ---- /share ----
+
+# mock-01 (owner mockup 01_travel_shared): a trip plan edited together
+from . import travel_shared as tsh  # noqa: E402
+urlpatterns += [
+    path("travel/shared", tsh.SharedTripListView.as_view()),
+    path("travel/shared/<int:pk>", tsh.SharedTripView.as_view()),
+    path("travel/shared/<int:pk>/members", tsh.SharedTripMembersView.as_view()),
+    path("travel/shared/<int:pk>/leave", tsh.SharedTripLeaveView.as_view()),
+    path("travel/shared/<int:pk>/items", tsh.SharedTripItemsView.as_view()),
+    path("travel/shared/<int:pk>/items/<int:iid>", tsh.SharedTripItemView.as_view()),
+    path("travel/shared/<int:pk>/items/<int:iid>/delete", tsh.SharedTripItemView.as_view()),
+    path("travel/shared/<int:pk>/costs", tsh.SharedTripCostsView.as_view()),
+    path("travel/shared/<int:pk>/costs/<int:cid>/delete", tsh.SharedTripCostDeleteView.as_view()),
+    path("travel/shared/<int:pk>/changes/<int:chid>/<str:what>",
+         tsh.SharedTripChangeView.as_view()),
+]

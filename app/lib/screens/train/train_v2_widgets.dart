@@ -443,3 +443,40 @@ String trainRowTimes(AppLocalizations t, Map tr, bool bn) {
   final name = bn && b.isNotEmpty ? b : (e.isNotEmpty ? e : b);
   return '${t.tr2KindAt(name)} · ${t.trDepArr(dep, '${tr['arr']}')}';
 }
+
+/// mock-21 (owner mockup 21_train_asof_line): the grey line under the
+/// chips — WHEN the position was last confirmed (Dhaka time) and FROM WHERE.
+/// From the server's `asof` {kind, at, n}; null when there is nothing to say.
+/// [hm] formats an ISO time as Dhaka HH:MM (trainHm). Digits are localised
+/// by the caller.
+String? trainAsOfLine(AppLocalizations t, Map<String, dynamic> v, String Function(String iso) hm) {
+  final a = v['asof'];
+  if (a is! Map) return null;
+  final kind = '${a['kind'] ?? ''}';
+  if (kind == 'predicted') return t.maoPredicted;
+  if (kind == 'timetable') return t.maoTimetable;
+  final at = hm('${a['at'] ?? ''}');
+  if (at.isEmpty) return null;
+  final n = (a['n'] as num?)?.toInt() ?? 0;
+  return switch (kind) {
+    'gps' => n == 1 ? t.maoGpsOne(at) : t.maoGps(at, '$n'),
+    'cell' => t.maoCell(at),
+    'checkin' => t.maoCheckin(at),
+    'text' => t.maoText(at),
+    _ => null,
+  };
+}
+
+/// mock-21 (owner mockup 21_train_station_time): a station was searched ->
+/// the bold "At Bogura: 15:41" line under the train's own times (null for
+/// the train's first station, whose time the times line already gives).
+String? trainAtStationLine(AppLocalizations t, Map tr, bool bn) {
+  final at = tr['at'];
+  if (at is! Map) return null;
+  final time = '${at['time'] ?? at['dep'] ?? at['arr'] ?? ''}';
+  if (time.isEmpty || time == 'null' || '${at['dep'] ?? ''}' == '${tr['dep']}') return null;
+  final b = '${at['bn'] ?? ''}', e = '${at['en'] ?? ''}';
+  final name = bn && b.isNotEmpty ? b : (e.isNotEmpty ? e : b);
+  if (name.isEmpty) return null;
+  return t.trAtStationTime(name, time);
+}

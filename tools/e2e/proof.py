@@ -153,6 +153,8 @@ BOARD = {
     "tp1_data_771_772": [41], "tp2_live_three_riders": [41], "tp3_freshness_ladder": [41],
     "tp4_paste_16318": [41], "tp5_station_checkin": [41], "tp6_offline_pack": [41],
     "tp7_user_path_alarm": [41],
+    # mock-01-21: as-of line + station time, rider points, shared trip plan
+    "tp8_asof_station_time": [41], "tp9_rider_points": [41], "tp10_travel_shared": [41],
     # rows-18-59: money from notifications + after-call note (e2e.yml group=start+callmoney)
     # and the child's emergency audio on the child's phone (group=start+kidaudio)
     "cm1_money_notif_review_save": [18], "cm2_callnote_sim_call": [18],

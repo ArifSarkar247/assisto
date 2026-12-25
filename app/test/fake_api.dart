@@ -7,6 +7,7 @@ import 'fake_fcscreen.dart'; // fcscreen
 import 'fake_psec.dart'; // pssec
 import 'fake_p2plan.dart'; // p2plan
 import 'fake_train.dart'; // train
+import 'fake_travel_shared.dart'; // mock-01
 import 'fake_kidswatch.dart'; // kidswatch
 import 'fake_missing.dart'; // missing
 import 'fake_blood.dart'; // blood
@@ -1812,6 +1813,12 @@ class FakeApi extends ApiClient {
       if (mode == FakeMode.fail) _fail();
       return fc;
     }
+    // mock-01: shared trip plan
+    final tsh = fakeTravelSharedGet(path, bn: _bn, empty: mode == FakeMode.empty);
+    if (tsh != null) {
+      if (mode == FakeMode.fail) _fail();
+      return tsh;
+    }
     // train: Train tracker
     final tr = fakeTrainGet(path, bn: _bn, empty: mode == FakeMode.empty);
     if (tr != null) {
@@ -2264,6 +2271,8 @@ class FakeApi extends ApiClient {
   Future<Map<String, dynamic>> postJson(String path, [Map<String, dynamic> body = const {}]) async {
     final trP = fakeTrainPost(path, body); // train-app
     if (trP != null) return trP;
+    final tshP = fakeTravelSharedPost(path, body, bn: _bn); // mock-01
+    if (tshP != null) return tshP;
     final fc3P = fakeFcPost(path, body); // fcscreen
     if (fc3P != null) return fc3P;
     final mapP = fakeCityMapPost(path, body); // mapapp

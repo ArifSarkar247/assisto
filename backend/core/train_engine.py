@@ -68,7 +68,7 @@ NEAR_STATION_M = 500.0
 FAR_STATION_M = 40000.0
 CHECKIN_MATCH_MIN = 10
 CHECKIN_PER_DAY = 20
-CHECKIN_POINTS = 5
+CHECKIN_POINTS = 10   # mock-01: "Station check-in (confirmed) +10"
 POINTS_PER_DAY = 50
 TEXT_PER_HOUR = 10
 TEXT_MATCH_MIN = 15
@@ -311,6 +311,13 @@ def trip_for_share(share, cells_ok=False):
     return trip
 
 
+def trip_for_share_existing(share):
+    """mock-01: the engine trip of a v1 share, or None (never creates one)."""
+    key = hmac.new(settings.SECRET_KEY.encode(), b"share:%d" % share.id,
+                   hashlib.sha256).hexdigest()
+    return TrainTrip.objects.filter(key=key).first()
+
+
 def _num(v):
     try:
         f = float(v)
@@ -485,15 +492,12 @@ def _add_obs(t, d, source, sid, kind, at, late=None, weight=0.3):
 
 
 # ------------------------------------------------------------ E: station check-in
-def _award(user, n):
-    """Points (never money). Daily cap; -> points actually given."""
-    since = timezone.now() - timedelta(days=1)
-    got = sum(TrainPointLedger.objects.filter(user=user, created_at__gte=since)
-              .values_list("points", flat=True))
-    give = max(0, min(n, POINTS_PER_DAY - got))
-    if give:
-        TrainPointLedger.objects.create(user=user, points=give, reason="checkin_match")
-    return give
+def _award(user, n, reason="checkin_match", detail=None, ref=""):
+    """Points (never money). Daily cap; -> points actually given.
+    mock-01: core/train_points.py (positive points only count for the cap —
+    a redeem must not lift it; the rider's own history line)."""
+    from . import train_points as TP
+    return TP.award(user, n, reason, detail, ref)
 
 
 def points_balance(user):
@@ -543,8 +547,13 @@ def checkin(user, t, d, sid, kind, at=None, lat=None, lng=None, acc=None, now=No
         near = dist <= NEAR_STATION_M
         far = dist > FAR_STATION_M
     if far:
-        TrainCheckin.objects.create(user=user, train_no=t["no"], service_date=d, station=sid,
-                                    kind=kind, at=at, near=False, status="rejected")
+        c = TrainCheckin.objects.create(user=user, train_no=t["no"], service_date=d,
+                                        station=sid, kind=kind, at=at, near=False,
+                                        status="rejected")
+        # mock-01: listed as "Check-in not counted" (0 points) with the reason
+        from . import train_points as TP
+        TP.note_refused(user, "checkin_far", TP.train_detail(t, st, why="far"),
+                        ref="ci:%d" % c.id)
         return {"ok": True, "status": "rejected", "reason": "far_from_station", "points": 0}
     win = timedelta(minutes=CHECKIN_MATCH_MIN)
     with transaction.atomic():
@@ -562,9 +571,11 @@ def checkin(user, t, d, sid, kind, at=None, lat=None, lng=None, acc=None, now=No
             _add_obs(t, d, "checkin", sid, kind, at, weight=0.6 if near else 0.5)
             record_passing(t, d, sid, at, "checkin", kind, 0.6 if near else 0.5)
         if matched:
+            from . import train_points as TP
             for c in [me] + others:
                 if c.points == 0:
-                    c.points = _award(c.user, CHECKIN_POINTS)
+                    c.points = _award(c.user, CHECKIN_POINTS, "checkin_match",
+                                      TP.train_detail(t, st), ref="ci:%d" % c.id)
                     c.save(update_fields=["points"])
     me.refresh_from_db()
     if me.status == "accepted":
@@ -794,7 +805,14 @@ def share_text(user, text, no=None, date=None, lat=None, lng=None, acc=None, now
              weight=0.4 if near else 0.3)
     record_passing(t, d, p["station_id"], p["at"], "text", p["kind"], 0.4 if near else 0.3)
     maybe_recompute(t, d, now, force=True)
-    return 200, {"ok": True, "parsed": parsed, "applied": True, "status": "accepted"}
+    # mock-01: a CONFIRMED shared text earns points (once per train, station,
+    # kind and day — re-pasting the same reply earns nothing more)
+    from . import train_points as TP
+    pts = _award(user, TP.TEXT_POINTS, "text_match", TP.train_detail(t, st),
+                 ref="tx:%s:%s:%s:%s" % (t["no"], d.isoformat()[5:], p["station_id"][:12],
+                                         p["kind"][:1]))
+    return 200, {"ok": True, "parsed": parsed, "applied": True, "status": "accepted",
+                 "points": pts}
 
 
 def sms_apply(user, text, no=None, date=None, now=None):
@@ -1082,6 +1100,19 @@ def _code_for(row):
     return sid
 
 
+def asof_of(r):
+    """mock-21 (owner mockup 21_train_asof_line): WHEN the shown position was
+    last confirmed and FROM WHERE — {kind, at, n}. kind: gps | cell |
+    checkin | text (with `at` = the newest report, ISO, and `n` = riders /
+    reports behind it), or predicted | timetable (an estimate: no `at`)."""
+    mode = r.get("mode")
+    if mode in ("timetable", "predicted"):
+        return {"kind": mode, "at": None, "n": 0}
+    src = r.get("src") if r.get("src") in ("gps", "cell", "checkin", "text") else "text"
+    return {"kind": src, "at": (r.get("freshness") or {}).get("updated_at"),
+            "n": int(r.get("contributors") or 0)}
+
+
 def enrich_live_view(view, t, d, now=None):
     """Additive keys on the existing GET /train/<no>/live (app contract):
     freshness, live.{speed_kmh, confidence, contributors, eta_next},
@@ -1093,6 +1124,7 @@ def enrich_live_view(view, t, d, now=None):
     r = read(t, d, now)
     view["freshness"] = r["freshness"]
     view["engine"] = r
+    view["asof"] = asof_of(r)
     if r["mode"] == "timetable":
         view["freshness"] = dict(r["freshness"], note_bn=NOTE_BN, note_en=NOTE_EN)
         return view
@@ -1257,6 +1289,9 @@ def purge(now=None):
                      ("checkins", TrainCheckin.objects.filter(created_at__lt=cut))):
         ids = list(qs.values_list("id", flat=True)[:PURGE_BATCH])
         out[name] = qs.model.objects.filter(id__in=ids).delete()[0] if ids else 0
+    # mock-01: the rider's own "how you earned them" words fade after 30 days
+    from . import train_points as TP
+    out["point_details"] = TP.purge_details(now)
     return out
 
 
