@@ -567,7 +567,7 @@ def table(res: dict) -> str:
                 r["auc_" + sp], r.get("meva_false_per_hour")))
     if res.get("night"):
         L.append("")
-        L.append("| night level | mean luma | none | CLAHE 2 (before) | gamma | CLAHE 3 | blur+CLAHE (after) |")
+        L.append("| night level | mean luma | none | CLAHE 2 (shipped) | gamma | CLAHE 3 | blur+CLAHE (option) |")
         L.append("|---|---|---|---|---|---|---|")
         for lvl in ("dim", "dark", "vdark"):
             v = res["night"].get(lvl)

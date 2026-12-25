@@ -18,11 +18,13 @@ person counts only when NIGHT_CONFIRM checked frames in a row (about 0.3 to
 (GuardBoxChannel.kt enhanceNight) computes the same pixels. Picked on the
 calibration half of night_ir by tools/e2e/cctv_accuracy.py (CI).
 
-cctv-b (25 Dec): NIGHT_PRE "blur_clahe" = a 3 x 3 box blur (box_blur3) before
-the CLAHE: on MEVA CCTV frames darkened in three steps (tools/cctvacc/behave,
-CI) it found more people at "dark" / "very dark" with fewer stray boxes and
-the same at "dim" — picked on the development cameras, reported on the
-held-out ones.
+cctv-b (25 Dec): pre "blur_clahe" = a 3 x 3 box blur (box_blur3) before the
+CLAHE. On MEVA CCTV frames darkened in three steps (tools/cctvacc/behave, CI)
+it found a few more people at "dark" / "very dark" with fewer stray boxes,
+but on the REAL held-out IR night clip c04 (tools/cctvacc, cctv-accuracy
+mode=clips 51703478188 vs main 51722975949) the Shop Box then missed the
+person it finds with plain CLAHE — so NIGHT_PRE stays "clahe"; blur_clahe is
+an option (the phone understands it too).
 """
 from __future__ import annotations
 
@@ -37,7 +39,7 @@ NIGHT_SIDE = 416
 # pictures were treated as IR night (lower threshold, the 2-check night rule).
 NIGHT_SPREAD_MAX = 3.0
 NIGHT_LUMA_MAX = 40.0
-NIGHT_PRE = "blur_clahe"
+NIGHT_PRE = "clahe"
 NIGHT_CLAHE_CLIP = 2.0
 NIGHT_CLAHE_TILES = 8
 NIGHT_GAMMA_TARGET = 0.45

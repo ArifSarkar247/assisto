@@ -1,5 +1,6 @@
-"""cctv-b: night pre-processing "blur_clahe" (3 x 3 box blur, then CLAHE) —
-the shipped NIGHT_PRE, same integer maths as the phone (GuardBoxChannel.kt)."""
+"""cctv-b: night pre-processing option "blur_clahe" (3 x 3 box blur, then
+CLAHE) — same integer maths as the phone (GuardBoxChannel.kt). Measured, NOT
+the shipped NIGHT_PRE: it missed the person of a real IR night clip (c04)."""
 import numpy as np
 
 from shopbox import night
@@ -15,8 +16,8 @@ def test_box_blur3_is_the_integer_replicate_edge_mean():
     assert (out[..., 0] == out[..., 2]).all()
 
 
-def test_blur_clahe_is_shipped_lifts_a_dark_frame_and_quiets_noise():
-    assert night.NIGHT_PRE == "blur_clahe"
+def test_blur_clahe_lifts_a_dark_frame_and_quiets_noise_but_is_not_shipped():
+    assert night.NIGHT_PRE == "clahe"
     rng = np.random.default_rng(3)
     g = np.clip(rng.normal(14, 6, (240, 320)), 0, 255).astype(np.uint8)   # dark + noise
     g[80:160, 120:200] += 20                                             # a dim figure
