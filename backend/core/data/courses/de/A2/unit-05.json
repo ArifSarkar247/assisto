@@ -1,0 +1,1685 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 5,
+ "id": "de-a2-u05",
+ "version": 1,
+ "title": {
+  "bn": "খাবার, রেস্টুরেন্ট ও স্বাস্থ্যকর জীবন",
+  "en": "Food, restaurants and healthy living"
+ },
+ "can_do": {
+  "bn": "রেস্টুরেন্টে টেবিল বুক করে অর্ডার দিতে পারবেন, ভদ্রভাবে অভিযোগ করে বিল দিতে পারবেন, সহজ রেসিপি বুঝতে পারবেন, নিজের খাদ্যাভ্যাস ও স্বাস্থ্যকর অভ্যাসের কথা বলতে পারবেন, আর besser als, so … wie, am besten দিয়ে তুলনা করতে পারবেন।",
+  "en": "Book a table and order in a restaurant, complain politely and pay, understand a simple recipe, talk about your eating and health habits, and compare things with besser als, so … wie and am besten."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রেস্টুরেন্টে",
+    "en": "Words: in the restaurant"
+   },
+   "intro": {
+    "bn": "A1-এ আপনি খাবার আর পানীয়ের নাম শিখেছেন। এবার রেস্টুরেন্টে টেবিল বুক করা, মেনু পড়া, অর্ডার দেওয়া আর বকশিশ দেওয়ার শব্দ।",
+    "en": "In A1 you learned food and drink words. Now the words for booking a table, reading the menu, ordering and tipping in a restaurant."
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Speisekarte",
+     "pron_bn": "ডি শপাইজেকার্টে",
+     "bn": "মেনু (খাবারের তালিকা)",
+     "en": "menu",
+     "gender": "f",
+     "plural": "die Speisekarten",
+     "example": {
+      "target": "Können wir bitte die Speisekarte haben?",
+      "bn": "আমরা কি দয়া করে মেনুটা পেতে পারি?",
+      "en": "Can we have the menu, please?"
+     }
+    },
+    {
+     "id": "de-a2-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kellner",
+     "pron_bn": "ডের কেলনার",
+     "bn": "ওয়েটার",
+     "en": "waiter",
+     "gender": "m",
+     "plural": "die Kellner",
+     "example": {
+      "target": "Der Kellner bringt das Wasser.",
+      "bn": "ওয়েটার পানি নিয়ে আসছে।",
+      "en": "The waiter is bringing the water."
+     }
+    },
+    {
+     "id": "de-a2-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kellnerin",
+     "pron_bn": "ডি কেলনারিন",
+     "bn": "ওয়েট্রেস (নারী ওয়েটার)",
+     "en": "waitress",
+     "gender": "f",
+     "plural": "die Kellnerinnen",
+     "example": {
+      "target": "Die Kellnerin ist sehr nett.",
+      "bn": "ওয়েট্রেস খুব ভালো মানুষ।",
+      "en": "The waitress is very nice."
+     }
+    },
+    {
+     "id": "de-a2-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vorspeise",
+     "pron_bn": "ডি ফোরশপাইজে",
+     "bn": "শুরুর খাবার (স্টার্টার)",
+     "en": "starter",
+     "gender": "f",
+     "plural": "die Vorspeisen",
+     "example": {
+      "target": "Als Vorspeise nehme ich eine Suppe.",
+      "bn": "স্টার্টার হিসেবে আমি একটা স্যুপ নিচ্ছি।",
+      "en": "As a starter I will have a soup."
+     }
+    },
+    {
+     "id": "de-a2-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Hauptgericht",
+     "pron_bn": "ডাস হাউপটগেরিশট",
+     "bn": "মূল খাবার (মেইন কোর্স)",
+     "en": "main course",
+     "gender": "n",
+     "plural": "die Hauptgerichte",
+     "example": {
+      "target": "Das Hauptgericht ist Reis mit Hähnchen.",
+      "bn": "মূল খাবার হলো মুরগির সাথে ভাত।",
+      "en": "The main course is rice with chicken."
+     }
+    },
+    {
+     "id": "de-a2-u05-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachspeise",
+     "pron_bn": "ডি নাখশপাইজে",
+     "bn": "মিষ্টি খাবার (ডেজার্ট)",
+     "en": "dessert",
+     "gender": "f",
+     "plural": "die Nachspeisen",
+     "example": {
+      "target": "Möchten Sie noch eine Nachspeise?",
+      "bn": "আপনি কি আরও একটা ডেজার্ট নেবেন?",
+      "en": "Would you like a dessert as well?"
+     }
+    },
+    {
+     "id": "de-a2-u05-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Getränk",
+     "pron_bn": "ডাস গেট্রেঙ্ক",
+     "bn": "পানীয়",
+     "en": "drink",
+     "gender": "n",
+     "plural": "die Getränke",
+     "example": {
+      "target": "Welches Getränk möchten Sie?",
+      "bn": "আপনি কোন পানীয় নেবেন?",
+      "en": "Which drink would you like?"
+     }
+    },
+    {
+     "id": "de-a2-u05-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reservierung",
+     "pron_bn": "ডি রেজারভীরুং",
+     "bn": "আগাম বুকিং (রিজার্ভেশন)",
+     "en": "reservation",
+     "gender": "f",
+     "plural": "die Reservierungen",
+     "example": {
+      "target": "Ich habe eine Reservierung für heute Abend.",
+      "bn": "আজ সন্ধ্যার জন্য আমার একটা বুকিং আছে।",
+      "en": "I have a reservation for this evening."
+     }
+    },
+    {
+     "id": "de-a2-u05-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Trinkgeld",
+     "pron_bn": "ডাস ট্রিঙ্কগেল্ট",
+     "bn": "বকশিশ (টিপ)",
+     "en": "tip",
+     "gender": "n",
+     "plural": "die Trinkgelder",
+     "example": {
+      "target": "Ich gebe dem Kellner zwei Euro Trinkgeld.",
+      "bn": "আমি ওয়েটারকে দুই ইউরো বকশিশ দিই।",
+      "en": "I give the waiter two euros as a tip."
+     }
+    },
+    {
+     "id": "de-a2-u05-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "reservieren",
+     "pron_bn": "রেজারভীরেন",
+     "bn": "আগে থেকে বুক করা",
+     "en": "to reserve, to book",
+     "conj": {
+      "ich": "reserviere",
+      "du": "reservierst",
+      "er": "reserviert",
+      "wir": "reservieren",
+      "ihr": "reserviert",
+      "sie_pl": "reservieren"
+     },
+     "example": {
+      "target": "Ich reserviere einen Tisch für Samstag.",
+      "bn": "আমি শনিবারের জন্য একটা টেবিল বুক করছি।",
+      "en": "I am booking a table for Saturday."
+     }
+    },
+    {
+     "id": "de-a2-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "empfehlen",
+     "pron_bn": "এমপফেলেন",
+     "bn": "পরামর্শ দেওয়া, সুপারিশ করা",
+     "en": "to recommend",
+     "conj": {
+      "ich": "empfehle",
+      "du": "empfiehlst",
+      "er": "empfiehlt",
+      "wir": "empfehlen",
+      "ihr": "empfehlt",
+      "sie_pl": "empfehlen"
+     },
+     "example": {
+      "target": "Der Kellner empfiehlt den Fisch.",
+      "bn": "ওয়েটার মাছটা নিতে বলছেন।",
+      "en": "The waiter recommends the fish."
+     }
+    },
+    {
+     "id": "de-a2-u05-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "scharf",
+     "pron_bn": "শার্ফ",
+     "bn": "ঝাল",
+     "en": "spicy, hot",
+     "example": {
+      "target": "Das Essen in Bangladesch ist oft sehr scharf.",
+      "bn": "বাংলাদেশের খাবার প্রায়ই খুব ঝাল হয়।",
+      "en": "The food in Bangladesh is often very spicy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রান্না ও স্বাস্থ্যকর জীবন",
+    "en": "Words: cooking and healthy living"
+   },
+   "intro": {
+    "bn": "জার্মানিতে অনেকে নিজে রান্না করেন — এতে টাকা বাঁচে আর স্বাস্থ্যও ভালো থাকে। রেসিপির উপকরণ, রান্নার ক্রিয়া আর অভ্যাসের শব্দ শিখুন।",
+    "en": "Many people in Germany cook for themselves — it saves money and keeps you healthy. Learn recipe ingredients, cooking verbs and words about habits."
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zutat",
+     "pron_bn": "ডি ৎসুটাট",
+     "bn": "উপকরণ (রান্নার)",
+     "en": "ingredient",
+     "gender": "f",
+     "plural": "die Zutaten",
+     "example": {
+      "target": "Für die Suppe brauchen wir nur vier Zutaten.",
+      "bn": "স্যুপের জন্য আমাদের মাত্র চারটা উপকরণ লাগবে।",
+      "en": "For the soup we need only four ingredients."
+     }
+    },
+    {
+     "id": "de-a2-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zwiebel",
+     "pron_bn": "ডি ৎসভীবেল",
+     "bn": "পেঁয়াজ",
+     "en": "onion",
+     "gender": "f",
+     "plural": "die Zwiebeln",
+     "example": {
+      "target": "Zuerst schneide ich die Zwiebel.",
+      "bn": "প্রথমে আমি পেঁয়াজটা কাটি।",
+      "en": "First I cut the onion."
+     }
+    },
+    {
+     "id": "de-a2-u05-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kartoffel",
+     "pron_bn": "ডি কারটফেল",
+     "bn": "আলু",
+     "en": "potato",
+     "gender": "f",
+     "plural": "die Kartoffeln",
+     "example": {
+      "target": "In Deutschland isst man viele Kartoffeln.",
+      "bn": "জার্মানিতে মানুষ অনেক আলু খায়।",
+      "en": "In Germany people eat a lot of potatoes."
+     }
+    },
+    {
+     "id": "de-a2-u05-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Öl",
+     "pron_bn": "ডাস ওল",
+     "bn": "তেল",
+     "en": "oil",
+     "gender": "n",
+     "plural": "die Öle",
+     "example": {
+      "target": "Bitte nimm nicht so viel Öl.",
+      "bn": "দয়া করে এত বেশি তেল দিও না।",
+      "en": "Please do not use so much oil."
+     }
+    },
+    {
+     "id": "de-a2-u05-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "schneiden",
+     "pron_bn": "শনাইডেন",
+     "bn": "কাটা",
+     "en": "to cut",
+     "conj": {
+      "ich": "schneide",
+      "du": "schneidest",
+      "er": "schneidet",
+      "wir": "schneiden",
+      "ihr": "schneidet",
+      "sie_pl": "schneiden"
+     },
+     "example": {
+      "target": "Wir schneiden die Kartoffeln klein.",
+      "bn": "আমরা আলুগুলো ছোট ছোট করে কাটি।",
+      "en": "We cut the potatoes into small pieces."
+     }
+    },
+    {
+     "id": "de-a2-u05-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "braten",
+     "pron_bn": "ব্রাটেন",
+     "bn": "ভাজা",
+     "en": "to fry",
+     "conj": {
+      "ich": "brate",
+      "du": "brätst",
+      "er": "brät",
+      "wir": "braten",
+      "ihr": "bratet",
+      "sie_pl": "braten"
+     },
+     "example": {
+      "target": "Mina brät den Fisch in wenig Öl.",
+      "bn": "মিনা অল্প তেলে মাছটা ভাজছে।",
+      "en": "Mina is frying the fish in a little oil."
+     }
+    },
+    {
+     "id": "de-a2-u05-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ernährung",
+     "pron_bn": "ডি এয়ারনেরুং",
+     "bn": "খাদ্যাভ্যাস, পুষ্টি",
+     "en": "diet, nutrition",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Eine gesunde Ernährung ist gut für Kinder.",
+      "bn": "স্বাস্থ্যকর খাদ্যাভ্যাস বাচ্চাদের জন্য ভালো।",
+      "en": "A healthy diet is good for children."
+     }
+    },
+    {
+     "id": "de-a2-u05-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Sport",
+     "pron_bn": "ডের শপর্ট",
+     "bn": "খেলাধুলা, ব্যায়াম",
+     "en": "sport, exercise",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Am Wochenende mache ich Sport im Park.",
+      "bn": "সপ্তাহান্তে আমি পার্কে ব্যায়াম করি।",
+      "en": "At the weekend I do sport in the park."
+     }
+    },
+    {
+     "id": "de-a2-u05-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gewohnheit",
+     "pron_bn": "ডি গেভোনহাইট",
+     "bn": "অভ্যাস",
+     "en": "habit",
+     "gender": "f",
+     "plural": "die Gewohnheiten",
+     "example": {
+      "target": "Viel Wasser trinken ist eine gute Gewohnheit.",
+      "bn": "বেশি পানি খাওয়া একটা ভালো অভ্যাস।",
+      "en": "Drinking a lot of water is a good habit."
+     }
+    },
+    {
+     "id": "de-a2-u05-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "ungesund",
+     "pron_bn": "উংগেজুন্ট",
+     "bn": "অস্বাস্থ্যকর",
+     "en": "unhealthy",
+     "example": {
+      "target": "Zu viel Zucker ist ungesund.",
+      "bn": "বেশি চিনি অস্বাস্থ্যকর।",
+      "en": "Too much sugar is unhealthy."
+     }
+    },
+    {
+     "id": "de-a2-u05-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "süß",
+     "pron_bn": "জুস",
+     "bn": "মিষ্টি",
+     "en": "sweet",
+     "example": {
+      "target": "Der Tee ist mir zu süß.",
+      "bn": "চা-টা আমার জন্য বেশি মিষ্টি।",
+      "en": "The tea is too sweet for me."
+     }
+    },
+    {
+     "id": "de-a2-u05-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "frisch",
+     "pron_bn": "ফ্রিশ",
+     "bn": "তাজা",
+     "en": "fresh",
+     "example": {
+      "target": "Ich kaufe frisches Gemüse im Supermarkt.",
+      "bn": "আমি সুপারমার্কেট থেকে তাজা সবজি কিনি।",
+      "en": "I buy fresh vegetables at the supermarket."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: অর্ডার, অভিযোগ ও বিল",
+    "en": "Useful phrases: ordering, complaining and paying"
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte einen Tisch reservieren.",
+     "pron_bn": "ইশ মোশটে আইনেন টিশ রেজারভীরেন",
+     "bn": "আমি একটা টেবিল বুক করতে চাই।",
+     "en": "I would like to book a table.",
+     "example": {
+      "target": "Guten Tag, ich möchte einen Tisch für heute Abend reservieren.",
+      "bn": "শুভ দিন, আমি আজ সন্ধ্যার জন্য একটা টেবিল বুক করতে চাই।",
+      "en": "Good day, I would like to book a table for this evening."
+     }
+    },
+    {
+     "id": "de-a2-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was können Sie empfehlen?",
+     "pron_bn": "ভাস কোনেন জি এমপফেলেন",
+     "bn": "আপনি কী নিতে বলবেন?",
+     "en": "What can you recommend?",
+     "example": {
+      "target": "Ich esse kein Schweinefleisch. Was können Sie empfehlen?",
+      "bn": "আমি শূকরের মাংস খাই না। আপনি কী নিতে বলবেন?",
+      "en": "I don't eat pork. What can you recommend?"
+     }
+    },
+    {
+     "id": "de-a2-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist das scharf?",
+     "pron_bn": "ইস্ট ডাস শার্ফ",
+     "bn": "এটা কি ঝাল?",
+     "en": "Is this spicy?",
+     "example": {
+      "target": "Ich nehme das Hähnchen mit Reis. Ist das scharf?",
+      "bn": "আমি ভাতের সাথে মুরগিটা নিচ্ছি। এটা কি ঝাল?",
+      "en": "I will have the chicken with rice. Is it spicy?"
+     }
+    },
+    {
+     "id": "de-a2-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das habe ich nicht bestellt.",
+     "pron_bn": "ডাস হাবে ইশ নিশট বেশটেল্ট",
+     "bn": "এটা আমি অর্ডার করিনি।",
+     "en": "I did not order this.",
+     "example": {
+      "target": "Entschuldigung, das habe ich nicht bestellt. Ich wollte den Fisch.",
+      "bn": "মাফ করবেন, এটা আমি অর্ডার করিনি। আমি মাছটা চেয়েছিলাম।",
+      "en": "Excuse me, I did not order this. I wanted the fish."
+     }
+    },
+    {
+     "id": "de-a2-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das Essen ist kalt.",
+     "pron_bn": "ডাস এসেন ইস্ট কাল্ট",
+     "bn": "খাবারটা ঠান্ডা।",
+     "en": "The food is cold.",
+     "example": {
+      "target": "Entschuldigung, das Essen ist kalt. Können Sie es bitte warm machen?",
+      "bn": "মাফ করবেন, খাবারটা ঠান্ডা। দয়া করে কি গরম করে দিতে পারবেন?",
+      "en": "Excuse me, the food is cold. Could you warm it up, please?"
+     }
+    },
+    {
+     "id": "de-a2-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Die Suppe ist zu salzig.",
+     "pron_bn": "ডি জুপে ইস্ট ৎসু জাল্ৎসিশ",
+     "bn": "স্যুপটায় লবণ বেশি।",
+     "en": "The soup is too salty.",
+     "example": {
+      "target": "Leider ist die Suppe zu salzig.",
+      "bn": "দুঃখের বিষয়, স্যুপটায় লবণ বেশি।",
+      "en": "Unfortunately the soup is too salty."
+     }
+    },
+    {
+     "id": "de-a2-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Zusammen oder getrennt?",
+     "pron_bn": "ৎসুজামেন ওডার গেট্রেন্ট",
+     "bn": "একসাথে বিল দেবেন না আলাদা আলাদা?",
+     "en": "Together or separately?",
+     "example": {
+      "target": "Die Rechnung, bitte. — Zusammen oder getrennt?",
+      "bn": "বিলটা দিন, প্লিজ। — একসাথে না আলাদা আলাদা?",
+      "en": "The bill, please. — Together or separately?"
+     }
+    },
+    {
+     "id": "de-a2-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Stimmt so.",
+     "pron_bn": "শটিমট জো",
+     "bn": "বাকিটা রেখে দিন।",
+     "en": "Keep the change.",
+     "example": {
+      "target": "Das macht 18 Euro. — Hier sind 20 Euro. Stimmt so.",
+      "bn": "মোট ১৮ ইউরো। — এই নিন ২০ ইউরো। বাকিটা রেখে দিন।",
+      "en": "That's 18 euros. — Here are 20 euros. Keep the change."
+     }
+    },
+    {
+     "id": "de-a2-u05-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hat es Ihnen geschmeckt?",
+     "pron_bn": "হাট এস ঈনেন গেশমেকট",
+     "bn": "খাবারটা কি আপনার ভালো লেগেছে?",
+     "en": "Did you enjoy the meal?",
+     "example": {
+      "target": "Hat es Ihnen geschmeckt? — Ja, danke, es war sehr lecker!",
+      "bn": "খাবারটা কি আপনার ভালো লেগেছে? — হ্যাঁ, ধন্যবাদ, খুব মজা ছিল!",
+      "en": "Did you enjoy the meal? — Yes, thank you, it was delicious!"
+     }
+    },
+    {
+     "id": "de-a2-u05-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich esse lieber gesund.",
+     "pron_bn": "ইশ এসে লীবার গেজুন্ট",
+     "bn": "আমি বরং স্বাস্থ্যকর খাবার খেতে পছন্দ করি।",
+     "en": "I prefer to eat healthily.",
+     "example": {
+      "target": "Danke, keine Nachspeise. Ich esse lieber gesund.",
+      "bn": "ধন্যবাদ, ডেজার্ট লাগবে না। আমি বরং স্বাস্থ্যকর খাবার খেতে পছন্দ করি।",
+      "en": "Thank you, no dessert. I prefer to eat healthily."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: খাবার ও অভ্যাসের তুলনা",
+    "en": "Full sentences: comparing food and habits"
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Fisch ist gesünder als Fleisch.",
+     "pron_bn": "ফিশ ইস্ট গেজুন্ডার আলস ফ্লাইশ",
+     "bn": "মাংসের চেয়ে মাছ বেশি স্বাস্থ্যকর।",
+     "en": "Fish is healthier than meat.",
+     "example": {
+      "target": "Viele Ärzte sagen, Fisch ist gesünder als Fleisch.",
+      "bn": "অনেক ডাক্তার বলেন, মাংসের চেয়ে মাছ বেশি স্বাস্থ্যকর।",
+      "en": "Many doctors say fish is healthier than meat."
+     }
+    },
+    {
+     "id": "de-a2-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich trinke lieber Tee als Kaffee.",
+     "pron_bn": "ইশ ট্রিঙ্কে লীবার টে আলস কাফে",
+     "bn": "আমি কফির চেয়ে চা খেতে বেশি পছন্দ করি।",
+     "en": "I prefer tea to coffee.",
+     "example": {
+      "target": "Ich trinke lieber Tee als Kaffee, am liebsten mit Milch.",
+      "bn": "আমি কফির চেয়ে চা বেশি পছন্দ করি, সবচেয়ে পছন্দ দুধ-চা।",
+      "en": "I prefer tea to coffee, best of all with milk."
+     }
+    },
+    {
+     "id": "de-a2-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Restaurant am Bahnhof ist am billigsten.",
+     "pron_bn": "ডাস রেস্টোরাং আম বানহোফ ইস্ট আম বিলিশস্টেন",
+     "bn": "স্টেশনের পাশের রেস্টুরেন্টটা সবচেয়ে সস্তা।",
+     "en": "The restaurant at the station is the cheapest.",
+     "example": {
+      "target": "Das Restaurant am Bahnhof ist am billigsten, aber nicht am besten.",
+      "bn": "স্টেশনের পাশের রেস্টুরেন্টটা সবচেয়ে সস্তা, কিন্তু সবচেয়ে ভালো নয়।",
+      "en": "The restaurant at the station is the cheapest, but not the best."
+     }
+    },
+    {
+     "id": "de-a2-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Essen hier ist so gut wie bei meiner Mutter.",
+     "pron_bn": "ডাস এসেন হীয়ার ইস্ট জো গুট ভী বাই মাইনার মুটার",
+     "bn": "এখানকার খাবার আমার মায়ের রান্নার মতোই ভালো।",
+     "en": "The food here is as good as my mother's.",
+     "example": {
+      "target": "Das Essen hier ist so gut wie bei meiner Mutter in Sylhet.",
+      "bn": "এখানকার খাবার সিলেটে আমার মায়ের রান্নার মতোই ভালো।",
+      "en": "The food here is as good as my mother's in Sylhet."
+     }
+    },
+    {
+     "id": "de-a2-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Wochenende kochen wir zusammen.",
+     "pron_bn": "আম ভখেনএন্ডে কখেন ভীয়ার ৎসুজামেন",
+     "bn": "সপ্তাহান্তে আমরা একসাথে রান্না করি।",
+     "en": "At the weekend we cook together.",
+     "example": {
+      "target": "Am Wochenende kochen wir zusammen Reis mit Fisch für die WG.",
+      "bn": "সপ্তাহান্তে আমরা ডব্লিউজির সবার জন্য একসাথে মাছ-ভাত রান্না করি।",
+      "en": "At the weekend we cook rice with fish together for the flat-share."
+     }
+    },
+    {
+     "id": "de-a2-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Essen ist leider kalt.",
+     "pron_bn": "মাইন এসেন ইস্ট লাইডার কাল্ট",
+     "bn": "দুঃখের বিষয়, আমার খাবারটা ঠান্ডা।",
+     "en": "Unfortunately my food is cold.",
+     "example": {
+      "target": "Entschuldigung, mein Essen ist leider kalt.",
+      "bn": "মাফ করবেন, দুঃখের বিষয়, আমার খাবারটা ঠান্ডা।",
+      "en": "Excuse me, unfortunately my food is cold."
+     }
+    },
+    {
+     "id": "de-a2-u05-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zu Fuß gehen ist besser als mit dem Bus fahren.",
+     "pron_bn": "ৎসু ফুস গেয়েন ইস্ট বেসার আলস মিট ডেম বুস ফারেন",
+     "bn": "বাসে যাওয়ার চেয়ে হেঁটে যাওয়া ভালো।",
+     "en": "Walking is better than taking the bus.",
+     "example": {
+      "target": "Zu Fuß gehen ist besser als mit dem Bus fahren, und es ist gesund.",
+      "bn": "বাসে যাওয়ার চেয়ে হেঁটে যাওয়া ভালো, আর এটা স্বাস্থ্যকর।",
+      "en": "Walking is better than taking the bus, and it is healthy."
+     }
+    },
+    {
+     "id": "de-a2-u05-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich esse jetzt mehr Gemüse als früher.",
+     "pron_bn": "ইশ এসে ইয়েৎস্ট মেয়ার গেমুজে আলস ফ্রুয়ার",
+     "bn": "আমি এখন আগের চেয়ে বেশি সবজি খাই।",
+     "en": "I eat more vegetables now than before.",
+     "example": {
+      "target": "Ich esse jetzt mehr Gemüse als früher, und ich trinke mehr Wasser.",
+      "bn": "আমি এখন আগের চেয়ে বেশি সবজি খাই, আর বেশি পানি খাই।",
+      "en": "I now eat more vegetables than before, and I drink more water."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: তুলনা — besser, am besten, als, wie",
+    "en": "Grammar: comparison — besser, am besten, als, wie"
+   },
+   "explain": {
+    "bn": "১) তুলনা করতে বিশেষণের শেষে -er যোগ করুন (Komparativ), আর তুলনার জিনিসের আগে als (চেয়ে) বসান: billig → billiger: Der Imbiss ist billiger als das Restaurant।\n২) 'সবচেয়ে' বলতে am + বিশেষণ + -sten (Superlativ): am billigsten, am schnellsten। শব্দ -t, -z বা -s দিয়ে শেষ হলে -esten: am kältesten (kalt)।\n৩) অনেক ছোট শব্দে a/o/u বদলে ä/ö/ü হয়: alt → älter → am ältesten, groß → größer → am größten, gesund → gesünder → am gesündesten।\n৪) কিছু শব্দ পুরো অনিয়মিত — মুখস্থ করুন: gut → besser → am besten; viel → mehr → am meisten; gern → lieber → am liebsten। gern ক্রিয়ার সাথে বসে: Ich trinke lieber Tee als Kaffee।\n৫) দুটো জিনিস সমান হলে so + বিশেষণ (কোনো শেষাংশ নয়) + wie: Das Essen ist so gut wie bei meiner Mutter। সমান না হলে: nicht so … wie।",
+    "en": "1) To compare, add -er to the adjective (comparative) and put als (than) before the thing you compare with: billig → billiger: Der Imbiss ist billiger als das Restaurant.\n2) For 'the most' use am + adjective + -sten (superlative): am billigsten, am schnellsten. If the word ends in -t, -z or -s, use -esten: am kältesten (kalt).\n3) Many short words change a/o/u to ä/ö/ü: alt → älter → am ältesten, groß → größer → am größten, gesund → gesünder → am gesündesten.\n4) Some words are fully irregular — learn them by heart: gut → besser → am besten; viel → mehr → am meisten; gern → lieber → am liebsten. gern goes with a verb: Ich trinke lieber Tee als Kaffee.\n5) When two things are equal, use so + adjective (no ending) + wie: Das Essen ist so gut wie bei meiner Mutter. Not equal: nicht so … wie."
+   },
+   "table": [
+    [
+     "Grundform",
+     "Komparativ (+ als)",
+     "Superlativ"
+    ],
+    [
+     "billig",
+     "billiger",
+     "am billigsten"
+    ],
+    [
+     "schnell",
+     "schneller",
+     "am schnellsten"
+    ],
+    [
+     "kalt",
+     "kälter",
+     "am kältesten"
+    ],
+    [
+     "gesund",
+     "gesünder",
+     "am gesündesten"
+    ],
+    [
+     "gut",
+     "besser",
+     "am besten"
+    ],
+    [
+     "viel",
+     "mehr",
+     "am meisten"
+    ],
+    [
+     "gern",
+     "lieber",
+     "am liebsten"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "billig – billiger – am billigsten",
+     "pron_bn": "বিলিশ - বিলিগার - আম বিলিশস্টেন",
+     "bn": "সস্তা – বেশি সস্তা – সবচেয়ে সস্তা (সাধারণ নিয়ম: -er / am -sten)",
+     "en": "cheap – cheaper – the cheapest (normal rule: -er / am -sten)",
+     "example": {
+      "target": "Der Imbiss ist billiger als das Restaurant.",
+      "bn": "রেস্টুরেন্টের চেয়ে ইমবিসটা সস্তা।",
+      "en": "The snack bar is cheaper than the restaurant."
+     }
+    },
+    {
+     "id": "de-a2-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "gut – besser – am besten",
+     "pron_bn": "গুট - বেসার - আম বেস্টেন",
+     "bn": "ভালো – আরও ভালো – সবচেয়ে ভালো (অনিয়মিত)",
+     "en": "good – better – the best (irregular)",
+     "example": {
+      "target": "Der Fisch ist gut, aber das Hähnchen ist besser.",
+      "bn": "মাছটা ভালো, কিন্তু মুরগিটা আরও ভালো।",
+      "en": "The fish is good, but the chicken is better."
+     }
+    },
+    {
+     "id": "de-a2-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "gern – lieber – am liebsten",
+     "pron_bn": "গের্ন - লীবার - আম লীবস্টেন",
+     "bn": "পছন্দ করে – বেশি পছন্দ করে – সবচেয়ে বেশি পছন্দ করে (ক্রিয়ার সাথে)",
+     "en": "like to – prefer to – like most of all (with a verb)",
+     "example": {
+      "target": "Ich esse gern Fisch, lieber Hähnchen und am liebsten Reis mit Gemüse.",
+      "bn": "আমি মাছ খেতে পছন্দ করি, মুরগি আরও বেশি, আর সবচেয়ে বেশি সবজি-ভাত।",
+      "en": "I like eating fish, I prefer chicken and I like rice with vegetables best of all."
+     }
+    },
+    {
+     "id": "de-a2-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "groß – größer · alt – älter · gesund – gesünder",
+     "pron_bn": "গ্রোস - গ্রোসার · আল্ট - এল্টার · গেজুন্ট - গেজুন্ডার",
+     "bn": "ছোট শব্দে a/o/u প্রায়ই ä/ö/ü হয়: বড় – বড় · বয়সী – বেশি বয়সী · স্বাস্থ্যকর – বেশি স্বাস্থ্যকর",
+     "en": "short adjectives often add an umlaut: big – bigger · old – older · healthy – healthier",
+     "example": {
+      "target": "Mein Bruder ist älter und größer als ich.",
+      "bn": "আমার ভাই আমার চেয়ে বয়সে বড় আর লম্বা।",
+      "en": "My brother is older and taller than me."
+     }
+    },
+    {
+     "id": "de-a2-u05-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "viel – mehr – am meisten",
+     "pron_bn": "ফীল - মেয়ার - আম মাইস্টেন",
+     "bn": "বেশি – আরও বেশি – সবচেয়ে বেশি (অনিয়মিত)",
+     "en": "much – more – the most (irregular)",
+     "example": {
+      "target": "Karim isst am meisten, aber Rafi trinkt mehr Wasser.",
+      "bn": "করিম সবচেয়ে বেশি খায়, কিন্তু রাফি বেশি পানি খায়।",
+      "en": "Karim eats the most, but Rafi drinks more water."
+     }
+    },
+    {
+     "id": "de-a2-u05-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "größer als … · so groß wie …",
+     "pron_bn": "গ্রোসার আলস · জো গ্রোস ভী",
+     "bn": "আলাদা হলে: -er + als (চেয়ে); সমান হলে: so … wie (মতো)",
+     "en": "different: -er + als (than); the same: so … wie (as … as)",
+     "example": {
+      "target": "Berlin ist größer als Bonn, aber nicht so groß wie Dhaka.",
+      "bn": "বার্লিন বনের চেয়ে বড়, কিন্তু ঢাকার মতো বড় নয়।",
+      "en": "Berlin is bigger than Bonn, but not as big as Dhaka."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "তুলনা করুন: শূন্যস্থান পূরণ করুন।",
+      "en": "Compare: fill the gap."
+     },
+     "explain": {
+      "bn": "আলাদা জিনিসের তুলনায় als: billiger als।",
+      "en": "To compare different things use als: billiger als."
+     },
+     "target": "Der Imbiss ist billiger ___ das Restaurant.",
+     "answer": "als"
+    },
+    {
+     "id": "de-a2-u05-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Tee schmeckt mir gut, aber Kaffee schmeckt mir ___.' — কোনটা ঠিক?",
+      "en": "'Tee schmeckt mir gut, aber Kaffee schmeckt mir ___.' — which is correct?"
+     },
+     "explain": {
+      "bn": "gut-এর তুলনামূলক রূপ অনিয়মিত: besser (guter নয়)।",
+      "en": "The comparative of gut is irregular: besser (not guter)."
+     },
+     "options": [
+      "guter",
+      "besser",
+      "am gutesten"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Was isst du am ___?' — কোনটা ঠিক?",
+      "en": "'Was isst du am ___?' — which is correct?"
+     },
+     "explain": {
+      "bn": "gern – lieber – am liebsten।",
+      "en": "gern – lieber – am liebsten."
+     },
+     "options": [
+      "liebsten",
+      "gernsten",
+      "lieber"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u05-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "সমান হলে so … wie: Fisch ist so teuer wie Fleisch।",
+      "en": "Equal: so … wie: Fisch ist so teuer wie Fleisch."
+     },
+     "answer": [
+      "Fisch",
+      "ist",
+      "so",
+      "teuer",
+      "wie",
+      "Fleisch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: হামবুর্গে তানভীরের স্বাস্থ্যকর জীবন",
+    "en": "Reading: Tanvir's healthy life in Hamburg"
+   },
+   "text": {
+    "target": "Mein Name ist Tanvir. Ich komme aus Khulna und mache seit einem Jahr eine Ausbildung in Hamburg. Am Anfang habe ich oft Döner oder Pizza gegessen, denn das war schnell und billig. Aber nach drei Monaten war ich immer müde, und ich hatte vier Kilo mehr! Mein Hausarzt hat gesagt: Sie brauchen eine gesündere Ernährung und mehr Bewegung. Jetzt koche ich am Abend selbst. Ein Linsen-Dal mit Reis und frischem Gemüse ist nicht so schnell wie eine Pizza, aber viel gesünder und auch billiger. Am Sonntag koche ich für drei Tage. Ich nehme weniger Öl als meine Mutter, und ich trinke Wasser statt Cola. Zur Arbeit fahre ich jetzt mit dem Fahrrad. Das ist besser als der Bus, denn ich bin danach richtig wach. Am liebsten esse ich immer noch das Essen von meiner Mutter, aber mein eigenes Dal ist auch nicht schlecht!",
+    "bn": "আমার নাম তানভীর। আমি খুলনা থেকে এসেছি, আর এক বছর ধরে হামবুর্গে একটা আউসবিল্ডুং (কারিগরি প্রশিক্ষণ) করছি। শুরুতে আমি প্রায়ই দোনার বা পিৎজা খেতাম, কারণ এটা ছিল দ্রুত আর সস্তা। কিন্তু তিন মাস পর আমি সবসময় ক্লান্ত থাকতাম, আর আমার ওজন চার কিলো বেড়ে গিয়েছিল! আমার পারিবারিক ডাক্তার বললেন: আপনার আরও স্বাস্থ্যকর খাদ্যাভ্যাস আর বেশি নড়াচড়া দরকার। এখন আমি সন্ধ্যায় নিজেই রান্না করি। ভাত আর তাজা সবজির সাথে ডাল পিৎজার মতো দ্রুত হয় না, কিন্তু অনেক বেশি স্বাস্থ্যকর আর সস্তাও। রবিবার আমি তিন দিনের রান্না করে রাখি। আমি আমার মায়ের চেয়ে কম তেল দিই, আর কোলার বদলে পানি খাই। এখন আমি সাইকেলে করে কাজে যাই। এটা বাসের চেয়ে ভালো, কারণ এরপর আমি একদম সতেজ থাকি। সবচেয়ে বেশি পছন্দ এখনো আমার মায়ের রান্না, কিন্তু আমার নিজের ডালও খারাপ না!",
+    "en": "My name is Tanvir. I come from Khulna and have been doing vocational training in Hamburg for a year. At the beginning I often ate döner or pizza, because it was fast and cheap. But after three months I was always tired, and I had gained four kilos! My family doctor said: you need a healthier diet and more exercise. Now I cook for myself in the evening. A lentil dal with rice and fresh vegetables is not as fast as a pizza, but much healthier and also cheaper. On Sunday I cook for three days. I use less oil than my mother, and I drink water instead of cola. Now I go to work by bike. That is better than the bus, because afterwards I am really awake. I still like my mother's food best of all, but my own dal is not bad either!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bewegung",
+     "pron_bn": "ডি বেভেগুং",
+     "bn": "নড়াচড়া, শারীরিক পরিশ্রম",
+     "en": "exercise, movement",
+     "gender": "f",
+     "plural": "die Bewegungen",
+     "example": {
+      "target": "Mehr Bewegung ist gut für den Rücken.",
+      "bn": "বেশি নড়াচড়া পিঠের জন্য ভালো।",
+      "en": "More exercise is good for your back."
+     }
+    },
+    {
+     "id": "de-a2-u05-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "müde",
+     "pron_bn": "মুডে",
+     "bn": "ক্লান্ত",
+     "en": "tired",
+     "example": {
+      "target": "Nach der Arbeit bin ich oft müde.",
+      "bn": "কাজের পরে আমি প্রায়ই ক্লান্ত থাকি।",
+      "en": "After work I am often tired."
+     }
+    },
+    {
+     "id": "de-a2-u05-r03",
+     "type": "word",
+     "pos": "prep",
+     "target": "statt",
+     "pron_bn": "শটাট",
+     "bn": "বদলে, পরিবর্তে",
+     "en": "instead of",
+     "example": {
+      "target": "Ich trinke Wasser statt Saft.",
+      "bn": "আমি জুসের বদলে পানি খাই।",
+      "en": "I drink water instead of juice."
+     }
+    },
+    {
+     "id": "de-a2-u05-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "selbst",
+     "pron_bn": "জেল্বস্ট",
+     "bn": "নিজে, নিজেই",
+     "en": "myself, yourself (by oneself)",
+     "example": {
+      "target": "Am Abend koche ich selbst.",
+      "bn": "সন্ধ্যায় আমি নিজেই রান্না করি।",
+      "en": "In the evening I cook for myself."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শুরুতে তানভীর প্রায়ই নিজে রান্না করত।",
+      "en": "At the beginning Tanvir often cooked for himself."
+     },
+     "explain": {
+      "bn": "Am Anfang habe ich oft Döner oder Pizza gegessen — শুরুতে দোনার বা পিৎজা খেত।",
+      "en": "Am Anfang habe ich oft Döner oder Pizza gegessen — at first he ate döner or pizza."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীরের মতে ডাল পিৎজার তুলনায় কেমন?",
+      "en": "According to Tanvir, how does dal compare with pizza?"
+     },
+     "explain": {
+      "bn": "nicht so schnell wie eine Pizza, aber viel gesünder und auch billiger।",
+      "en": "nicht so schnell wie eine Pizza, aber viel gesünder und auch billiger."
+     },
+     "options": [
+      "schneller und billiger",
+      "gesünder und billiger",
+      "teurer, aber leckerer"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u05-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "এখন তানভীর সাইকেলে করে কাজে যায়।",
+      "en": "Tanvir now goes to work by bike."
+     },
+     "explain": {
+      "bn": "Zur Arbeit fahre ich jetzt mit dem Fahrrad।",
+      "en": "Zur Arbeit fahre ich jetzt mit dem Fahrrad."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেস্টুরেন্টে অর্ডার আর অভিযোগ",
+    "en": "Listening: ordering and complaining in a restaurant"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Abend! Haben Sie schon gewählt?",
+     "bn": "শুভ সন্ধ্যা! আপনি কি বেছে নিয়েছেন?",
+     "en": "Good evening! Have you chosen yet?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja. Ich nehme die Tomatensuppe und als Hauptgericht das Hähnchen mit Reis. Ist das scharf?",
+     "bn": "হ্যাঁ। আমি টমেটো স্যুপ নেব, আর মূল খাবার হিসেবে ভাতের সাথে মুরগি। এটা কি ঝাল?",
+     "en": "Yes. I will have the tomato soup and the chicken with rice as a main course. Is it spicy?"
+    },
+    {
+     "spk": "A",
+     "text": "Ein bisschen. Und was möchten Sie trinken?",
+     "bn": "একটু। আর আপনি কী পান করবেন?",
+     "en": "A little. And what would you like to drink?"
+    },
+    {
+     "spk": "B",
+     "text": "Ein Mineralwasser, bitte.",
+     "bn": "একটা মিনারেল ওয়াটার, প্লিজ।",
+     "en": "A mineral water, please."
+    },
+    {
+     "spk": "B",
+     "text": "Entschuldigung! Die Suppe ist leider kalt, und sie ist auch sehr salzig.",
+     "bn": "মাফ করবেন! দুঃখের বিষয়, স্যুপটা ঠান্ডা, আর এতে লবণও অনেক বেশি।",
+     "en": "Excuse me! Unfortunately the soup is cold, and it is also very salty."
+    },
+    {
+     "spk": "A",
+     "text": "Oh, das tut mir leid. Ich bringe Ihnen sofort eine neue Suppe.",
+     "bn": "ওহ, আমি দুঃখিত। আমি এখনই আপনাকে নতুন একটা স্যুপ এনে দিচ্ছি।",
+     "en": "Oh, I am sorry. I will bring you a new soup right away."
+    },
+    {
+     "spk": "B",
+     "text": "Danke. Die neue Suppe ist viel besser!",
+     "bn": "ধন্যবাদ। নতুন স্যুপটা অনেক ভালো!",
+     "en": "Thank you. The new soup is much better!"
+    },
+    {
+     "spk": "A",
+     "text": "Das freut mich. Die Suppe bezahlen Sie heute nicht.",
+     "bn": "শুনে ভালো লাগল। আজ স্যুপের দাম আপনাকে দিতে হবে না।",
+     "en": "I am glad. You don't pay for the soup today."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u05-h01",
+     "type": "word",
+     "pos": "verb",
+     "target": "wählen",
+     "pron_bn": "ভেলেন",
+     "bn": "বেছে নেওয়া",
+     "en": "to choose",
+     "conj": {
+      "ich": "wähle",
+      "du": "wählst",
+      "er": "wählt",
+      "wir": "wählen",
+      "ihr": "wählt",
+      "sie_pl": "wählen"
+     },
+     "example": {
+      "target": "Haben Sie schon ein Hauptgericht gewählt?",
+      "bn": "আপনি কি মূল খাবার বেছে নিয়েছেন?",
+      "en": "Have you chosen a main course yet?"
+     }
+    },
+    {
+     "id": "de-a2-u05-h02",
+     "type": "word",
+     "pos": "adv",
+     "target": "sofort",
+     "pron_bn": "জোফর্ট",
+     "bn": "এখনই, সঙ্গে সঙ্গে",
+     "en": "immediately, right away",
+     "example": {
+      "target": "Der Kellner bringt sofort eine neue Suppe.",
+      "bn": "ওয়েটার এখনই নতুন একটা স্যুপ নিয়ে আসছে।",
+      "en": "The waiter is bringing a new soup right away."
+     }
+    },
+    {
+     "id": "de-a2-u05-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "salzig",
+     "pron_bn": "জাল্ৎসিশ",
+     "bn": "নোনতা, লবণ বেশি",
+     "en": "salty",
+     "example": {
+      "target": "Die Kartoffeln sind zu salzig.",
+      "bn": "আলুগুলোতে লবণ বেশি।",
+      "en": "The potatoes are too salty."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মূল খাবার হিসেবে তিনি কী নিলেন?",
+      "en": "Listen: what does she order as a main course?"
+     },
+     "explain": {
+      "bn": "als Hauptgericht das Hähnchen mit Reis = মূল খাবার ভাতের সাথে মুরগি।",
+      "en": "als Hauptgericht das Hähnchen mit Reis = chicken with rice as main course."
+     },
+     "tts": "Ja. Ich nehme die Tomatensuppe und als Hauptgericht das Hähnchen mit Reis. Ist das scharf?",
+     "options": [
+      "Fisch mit Kartoffeln",
+      "Hähnchen mit Reis",
+      "Gemüsesuppe"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: স্যুপের সমস্যা কী?",
+      "en": "Listen: what is wrong with the soup?"
+     },
+     "explain": {
+      "bn": "kalt und sehr salzig = ঠান্ডা আর লবণ বেশি।",
+      "en": "kalt und sehr salzig = cold and very salty."
+     },
+     "tts": "Entschuldigung! Die Suppe ist leider kalt, und sie ist auch sehr salzig.",
+     "options": [
+      "Sie ist kalt und salzig.",
+      "Sie ist zu scharf.",
+      "Sie ist zu süß."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে ওয়েটার কী বলেন?",
+      "en": "Listen: what does the waiter say at the end?"
+     },
+     "explain": {
+      "bn": "Die Suppe bezahlen Sie heute nicht = আজ স্যুপের দাম দিতে হবে না।",
+      "en": "Die Suppe bezahlen Sie heute nicht = you don't pay for the soup today."
+     },
+     "tts": "Das freut mich. Die Suppe bezahlen Sie heute nicht.",
+     "options": [
+      "Die Suppe kostet mehr.",
+      "Die Suppe ist heute kostenlos.",
+      "Es gibt keine Suppe mehr."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বন্ধুকে রেস্টুরেন্টের কথা",
+    "en": "Writing: tell a friend about a restaurant"
+   },
+   "task": {
+    "bn": "বন্ধুকে একটা ছোট বার্তা লিখুন: কোন রেস্টুরেন্টে গিয়েছিলেন, কী খেয়েছেন, কোনটা সবচেয়ে ভালো লেগেছে, অন্য জায়গার সাথে তুলনা করুন (besser als / so … wie), আর বন্ধুকে একসাথে যেতে বলুন।",
+    "en": "Write a short message to a friend: which restaurant you went to, what you ate, what you liked best, compare it with another place (besser als / so … wie), and invite your friend to go together."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "hallo",
+      "hi"
+     ],
+     "bn": "সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a greeting"
+    },
+    {
+     "any": [
+      "gegessen",
+      "bestellt",
+      "genommen",
+      "restaurant"
+     ],
+     "bn": "কোথায় কী খেয়েছেন বলেছেন",
+     "en": "You said where and what you ate"
+    },
+    {
+     "any": [
+      "besser",
+      "billiger",
+      "als",
+      "so gut wie",
+      "schneller",
+      "teurer"
+     ],
+     "bn": "তুলনা করেছেন (als / wie)",
+     "en": "You made a comparison (als / wie)"
+    },
+    {
+     "any": [
+      "am besten",
+      "am liebsten",
+      "am billigsten"
+     ],
+     "bn": "সবচেয়ে ভালোটা বলেছেন (am …sten)",
+     "en": "You said what was best (am …sten)"
+    },
+    {
+     "any": [
+      "kommst du",
+      "hast du lust",
+      "wollen wir",
+      "zusammen"
+     ],
+     "bn": "বন্ধুকে একসাথে যেতে বলেছেন",
+     "en": "You invited your friend"
+    }
+   ],
+   "model": {
+    "target": "Hallo Rafi, gestern war ich mit Mina im Restaurant „Sonar Bangla“ am Bahnhof. Ich habe Biryani gegessen, und am besten hat mir die Linsensuppe geschmeckt. Das Essen ist besser als im Imbiss und fast so gut wie bei meiner Mutter. Es ist auch nicht teuer. Wollen wir am Samstag zusammen hingehen? Viele Grüße, Karim",
+    "bn": "হ্যালো রাফি, গতকাল আমি মিনার সাথে স্টেশনের পাশের „সোনার বাংলা“ রেস্টুরেন্টে গিয়েছিলাম। আমি বিরিয়ানি খেয়েছি, আর সবচেয়ে ভালো লেগেছে ডালের স্যুপ। ওখানকার খাবার ইমবিসের চেয়ে ভালো আর প্রায় আমার মায়ের রান্নার মতো। দামও বেশি নয়। শনিবার কি একসাথে যাবে? শুভেচ্ছা, করিম",
+    "en": "Hello Rafi, yesterday I went with Mina to the restaurant „Sonar Bangla“ at the station. I had biryani, and I liked the lentil soup best. The food is better than at the snack bar and almost as good as my mother's. It is not expensive either. Shall we go there together on Saturday? Best wishes, Karim"
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Essen war besser als im Imbiss.",
+     "pron_bn": "ডাস এসেন ভার বেসার আলস ইম ইমবিস",
+     "bn": "খাবারটা ইমবিসের চেয়ে ভালো ছিল।",
+     "en": "The food was better than at the snack bar.",
+     "example": {
+      "target": "Das Essen war besser als im Imbiss und nicht teuer.",
+      "bn": "খাবারটা ইমবিসের চেয়ে ভালো ছিল, আর দামিও নয়।",
+      "en": "The food was better than at the snack bar and not expensive."
+     }
+    },
+    {
+     "id": "de-a2-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am besten hat mir die Suppe geschmeckt.",
+     "pron_bn": "আম বেস্টেন হাট মীয়ার ডি জুপে গেশমেকট",
+     "bn": "সবচেয়ে ভালো লেগেছে স্যুপটা।",
+     "en": "I liked the soup best.",
+     "example": {
+      "target": "Alles war lecker, aber am besten hat mir die Suppe geschmeckt.",
+      "bn": "সবকিছুই মজার ছিল, কিন্তু সবচেয়ে ভালো লেগেছে স্যুপটা।",
+      "en": "Everything was delicious, but I liked the soup best."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u05-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: রেস্টুরেন্টে অর্ডার আর ভদ্রভাবে অভিযোগ",
+    "en": "Speaking: ordering and complaining politely"
+   },
+   "task": {
+    "bn": "মাইক চেপে ওয়েটারের সাথে কথা বলুন: সালাম দিন, জিজ্ঞেস করুন কী ভালো বা ঝাল কি না, স্টার্টার আর মূল খাবার অর্ডার করুন, একটা সমস্যা ভদ্রভাবে বলুন, আর শেষে বিল চান।",
+    "en": "Hold the mic and talk to the waiter: greet, ask what is good or whether it is spicy, order a starter and a main course, politely mention a problem, and ask for the bill at the end."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten abend",
+      "guten tag",
+      "hallo"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "empfehlen",
+      "scharf"
+     ],
+     "bn": "পরামর্শ বা ঝাল নিয়ে জিজ্ঞেস করেছেন",
+     "en": "You asked for a recommendation or about spice"
+    },
+    {
+     "any": [
+      "ich nehme",
+      "ich möchte",
+      "ich hätte gern"
+     ],
+     "bn": "অর্ডার দিয়েছেন",
+     "en": "You ordered"
+    },
+    {
+     "any": [
+      "kalt",
+      "salzig",
+      "nicht bestellt",
+      "zu scharf",
+      "entschuldigung"
+     ],
+     "bn": "সমস্যাটা ভদ্রভাবে বলেছেন",
+     "en": "You mentioned a problem politely"
+    },
+    {
+     "any": [
+      "die rechnung",
+      "bezahlen",
+      "zahlen"
+     ],
+     "bn": "বিল চেয়েছেন",
+     "en": "You asked for the bill"
+    }
+   ],
+   "model": {
+    "target": "Guten Abend! Was können Sie empfehlen? Ist das Hähnchen scharf? Gut, als Vorspeise nehme ich die Linsensuppe, und als Hauptgericht nehme ich das Hähnchen mit Reis. Entschuldigung, die Suppe ist leider kalt. Können Sie mir bitte eine neue Suppe bringen? Danke. Die Rechnung, bitte!",
+    "bn": "শুভ সন্ধ্যা! আপনি কী নিতে বলবেন? মুরগিটা কি ঝাল? ঠিক আছে, স্টার্টার হিসেবে আমি ডালের স্যুপ নিচ্ছি, আর মূল খাবার হিসেবে ভাতের সাথে মুরগি। মাফ করবেন, দুঃখের বিষয়, স্যুপটা ঠান্ডা। দয়া করে কি আমাকে নতুন একটা স্যুপ এনে দিতে পারবেন? ধন্যবাদ। বিলটা দিন, প্লিজ!",
+    "en": "Good evening! What can you recommend? Is the chicken spicy? Good, as a starter I will have the lentil soup, and as a main course the chicken with rice. Excuse me, unfortunately the soup is cold. Could you please bring me a new soup? Thank you. The bill, please!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Als Hauptgericht nehme ich den Fisch.",
+     "pron_bn": "আলস হাউপটগেরিশট নেমে ইশ ডেন ফিশ",
+     "bn": "মূল খাবার হিসেবে আমি মাছটা নিচ্ছি।",
+     "en": "For the main course I will have the fish.",
+     "example": {
+      "target": "Als Vorspeise nehme ich eine Suppe, und als Hauptgericht nehme ich den Fisch.",
+      "bn": "স্টার্টার হিসেবে আমি একটা স্যুপ নিচ্ছি, আর মূল খাবার হিসেবে মাছটা।",
+      "en": "As a starter I will have a soup, and for the main course the fish."
+     }
+    },
+    {
+     "id": "de-a2-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Können Sie mir eine neue Suppe bringen?",
+     "pron_bn": "কোনেন জি মীয়ার আইনে নয়ে জুপে ব্রিংগেন",
+     "bn": "আপনি কি আমাকে নতুন একটা স্যুপ এনে দিতে পারবেন?",
+     "en": "Could you bring me a new soup?",
+     "example": {
+      "target": "Die Suppe ist kalt. Können Sie mir eine neue Suppe bringen?",
+      "bn": "স্যুপটা ঠান্ডা। আপনি কি আমাকে নতুন একটা স্যুপ এনে দিতে পারবেন?",
+      "en": "The soup is cold. Could you bring me a new soup?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "রেস্টুরেন্টে খাবারের তালিকাকে কী বলে?",
+     "en": "What is the list of dishes in a restaurant called?"
+    },
+    "explain": {
+     "bn": "die Speisekarte = মেনু।",
+     "en": "die Speisekarte = the menu."
+    },
+    "options": [
+     "die Rechnung",
+     "die Speisekarte",
+     "das Trinkgeld"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "খাবারের পরে মিষ্টি জিনিসকে কী বলে?",
+     "en": "What do you call the sweet dish after the meal?"
+    },
+    "explain": {
+     "bn": "die Nachspeise = ডেজার্ট; die Vorspeise = স্টার্টার।",
+     "en": "die Nachspeise = dessert; die Vorspeise = starter."
+    },
+    "options": [
+     "die Vorspeise",
+     "das Hauptgericht",
+     "die Nachspeise"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Trinkgeld' মানে কী?",
+     "en": "What does 'Trinkgeld' mean?"
+    },
+    "explain": {
+     "bn": "Trinkgeld = বকশিশ, সাধারণত প্রায় দশ শতাংশ।",
+     "en": "Trinkgeld = tip, usually about ten per cent."
+    },
+    "options": [
+     "বকশিশ / tip",
+     "পানীয় / drink",
+     "বিল / bill"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (gut-এর তুলনা)।",
+     "en": "Fill the gap (comparative of gut)."
+    },
+    "explain": {
+     "bn": "gut → besser → am besten।",
+     "en": "gut → besser → am besten."
+    },
+    "target": "Das Hähnchen ist ___ als der Fisch.",
+    "answer": "besser"
+   },
+   {
+    "id": "de-a2-u05-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "সমান হলে so … wie।",
+     "en": "Equal: so … wie."
+    },
+    "options": [
+     "Der Tee ist so heiß als der Kaffee.",
+     "Der Tee ist so heiß wie der Kaffee.",
+     "Der Tee ist heißer wie der Kaffee."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (gern-এর সর্বোচ্চ রূপ)।",
+     "en": "Fill the gap (superlative of gern)."
+    },
+    "explain": {
+     "bn": "gern → lieber → am liebsten।",
+     "en": "gern → lieber → am liebsten."
+    },
+    "target": "Am ___ esse ich Biryani.",
+    "answer": "liebsten"
+   },
+   {
+    "id": "de-a2-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'alt'-এর তুলনামূলক রূপ কোনটা?",
+     "en": "What is the comparative of 'alt'?"
+    },
+    "explain": {
+     "bn": "ছোট শব্দে a → ä: alt → älter।",
+     "en": "Short words change a → ä: alt → älter."
+    },
+    "options": [
+     "alter",
+     "älter",
+     "am älter"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "রেস্টুরেন্টে খাবার ঠান্ডা। ভদ্রভাবে কী বলবেন?",
+     "en": "Your food is cold in a restaurant. What do you say politely?"
+    },
+    "explain": {
+     "bn": "Entschuldigung + সমস্যা + ভদ্র অনুরোধ।",
+     "en": "Entschuldigung + the problem + a polite request."
+    },
+    "options": [
+     "Kalt! Neues Essen!",
+     "Entschuldigung, das Essen ist leider kalt.",
+     "Das Essen ist sehr lecker."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কয়জনের জন্য টেবিল?",
+     "en": "Listen: the table is for how many people?"
+    },
+    "explain": {
+     "bn": "für vier Personen = চারজনের জন্য।",
+     "en": "für vier Personen = for four people."
+    },
+    "tts": "Guten Tag, ich möchte für Samstag um sieben Uhr einen Tisch für vier Personen reservieren.",
+    "options": [
+     "zwei Personen",
+     "vier Personen",
+     "sieben Personen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ওয়েটার কী নিতে বলছেন?",
+     "en": "Listen: what does the waiter recommend?"
+    },
+    "explain": {
+     "bn": "Heute empfehle ich den Fisch = আজ আমি মাছটা নিতে বলব।",
+     "en": "Heute empfehle ich den Fisch = today I recommend the fish."
+    },
+    "tts": "Heute empfehle ich den Fisch mit Kartoffeln. Er ist ganz frisch.",
+    "options": [
+     "den Fisch",
+     "das Hähnchen",
+     "die Suppe"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Linsensuppe 5,50 € · Gemüsecurry 9,90 € · Hähnchen mit Reis 12,50 €' — গেমুজেকারি সবচেয়ে দামি।",
+     "en": "Read: 'Linsensuppe 5,50 € · Gemüsecurry 9,90 € · Hähnchen mit Reis 12,50 €' — The vegetable curry is the most expensive."
+    },
+    "explain": {
+     "bn": "সবচেয়ে দামি Hähnchen mit Reis (12,50 €)।",
+     "en": "The most expensive is Hähnchen mit Reis (12.50 €)."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Rezept: Zwiebeln schneiden, in wenig Öl braten, dann Linsen und Wasser dazugeben.' — প্রথম কাজ কী?",
+     "en": "Read: 'Rezept: Zwiebeln schneiden, in wenig Öl braten, dann Linsen und Wasser dazugeben.' — What is the first step?"
+    },
+    "explain": {
+     "bn": "প্রথমে: Zwiebeln schneiden = পেঁয়াজ কাটা।",
+     "en": "First: Zwiebeln schneiden = cut the onions."
+    },
+    "options": [
+     "Wasser kochen",
+     "Zwiebeln schneiden",
+     "Linsen braten"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি কফির চেয়ে চা বেশি পছন্দ করি।'",
+     "en": "Write in German: 'I prefer tea to coffee.'"
+    },
+    "explain": {
+     "bn": "lieber … als: Ich trinke lieber Tee als Kaffee.",
+     "en": "lieber … als: Ich trinke lieber Tee als Kaffee."
+    },
+    "answer": [
+     "Ich trinke lieber Tee als Kaffee.",
+     "Ich trinke lieber Tee als Kaffee",
+     "Ich mag lieber Tee als Kaffee.",
+     "Ich mag Tee lieber als Kaffee."
+    ]
+   },
+   {
+    "id": "de-a2-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Fisch ist gesünder als Fleisch — als তুলনার আগে।",
+     "en": "Fisch ist gesünder als Fleisch — als before the thing compared."
+    },
+    "answer": [
+     "Fisch",
+     "ist",
+     "gesünder",
+     "als",
+     "Fleisch."
+    ]
+   }
+  ]
+ }
+}

@@ -9280,6 +9280,84 @@ class LpAttempt(models.Model):
 # ---- /lpcore ----
 
 
+# ---- lpteach ----
+# Teaching engine (owner 24 Dec, inbox 004 C + 006): one learner's honest
+# progress through a course. Content lives in files (core/data/courses);
+# these rows are the server's own record of what the learner actually did —
+# a lesson is done only when every card was checked by the server, a test is
+# graded only here, unanswered = wrong.
+class LtCard(models.Model):
+    """Spaced repetition + mistakes notebook, one row per learner per card."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    lang = models.CharField(max_length=8)
+    level = models.CharField(max_length=8)
+    item_id = models.CharField(max_length=48)
+    box = models.PositiveSmallIntegerField(default=0)
+    due = models.DateField(db_index=True)
+    reps = models.PositiveIntegerField(default=0)
+    lapses = models.PositiveIntegerField(default=0)
+    mistake = models.BooleanField(default=False)
+    mistake_fixes = models.PositiveSmallIntegerField(default=0)
+    wrong_last = models.CharField(max_length=160, blank=True, default="")
+    wrong_mode = models.CharField(max_length=12, blank=True, default="")
+    mistake_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "item_id"], name="core_ltcard_user_item")]
+        indexes = [models.Index(fields=["user", "lang", "due"], name="core_ltcard_due")]
+
+
+class LtLesson(models.Model):
+    """A lesson the learner opened; ``data`` = per-card modes the SERVER checked."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    lang = models.CharField(max_length=8)
+    level = models.CharField(max_length=8)
+    lesson_id = models.CharField(max_length=48)
+    data = models.JSONField(default=dict, blank=True)
+    started_at = models.DateTimeField(default=timezone.now, db_index=True)
+    done_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "lesson_id"], name="core_ltlesson_user_lesson")]
+
+
+class LtAttempt(models.Model):
+    """A unit test or one practice-exam module, graded on the server."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    lang = models.CharField(max_length=8)
+    level = models.CharField(max_length=8)
+    kind = models.CharField(max_length=8)            # unit | exam
+    ref = models.CharField(max_length=48)            # unit id | exam id
+    module = models.CharField(max_length=16, blank=True, default="")
+    started_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    answers = models.JSONField(default=dict, blank=True)
+    score = models.FloatField(default=0)
+    total = models.FloatField(default=0)
+    pct = models.PositiveSmallIntegerField(default=0)
+    passed = models.BooleanField(default=False)
+    counted = models.BooleanField(default=False)     # False = expired / too fast / not submitted
+    detail = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["user", "lang", "level", "kind"], name="core_ltatt_user")]
+
+
+class LtDay(models.Model):
+    """Cards practised per Dhaka day (daily goal + streak)."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    lang = models.CharField(max_length=8)
+    day = models.DateField()
+    cards = models.PositiveIntegerField(default=0)
+    goal = models.PositiveSmallIntegerField(default=20)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "lang", "day"], name="core_ltday_user_day")]
+# ---- /lpteach ----
+
+
 # ---- messv2 ----
 # MESS AND BACHELOR V2 (owner order 10 Nov 01:20, Part 2 A–L). A SHARED mess:
 # members are real users from the creator's My Circle, each enters own meals

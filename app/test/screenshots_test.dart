@@ -57,6 +57,7 @@ import 'at100_shots.dart'; // at100
 import 'city_shots.dart'; // cityapp
 import 'city_map_shots.dart'; // mapapp
 import 'gap_nearby_shots.dart'; // gap-nearby
+import 'lpteach_shots.dart'; // lpteach
 import 'aivoice_shots.dart'; // aivoice
 import 'mock02_shots.dart'; // mock-02
 import 'aibar_shots.dart'; // aibar
@@ -1705,6 +1706,8 @@ Map<String, GallerySpec> gallerySpecs() {
     for (final e in aivoiceShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // mock-02: Hey Assisto self-test (running / result / off) + wake history
     for (final e in mock02Shots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
+
+    for (final e in lpteachShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true), // lpteach
     // aibar: credit line under an AI answer + a not-sent turn with Send again
     for (final e in aibarShots.entries) e.key: (build: e.value, mode: FakeMode.data, full: true),
     // gap-aichat: Assisto AI cut answer -> full sentence + hint + Continue

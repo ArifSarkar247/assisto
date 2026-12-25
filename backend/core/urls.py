@@ -2141,6 +2141,27 @@ urlpatterns += [
     path("lp/certificate/<int:pk>", lpv.LpCertificateView.as_view()),
 ]
 # ---- /lpcore ----
+# ---- lpteach ---- teaching engine (owner 24 Dec inbox 004 C + 006; API.md §11)
+from . import lp_teach_views as ltv  # noqa: E402
+urlpatterns += [
+    path("lp/teach/catalog", ltv.LtCatalogView.as_view()),
+    path("lp/teach/path/<str:lang>/<str:level>", ltv.LtPathView.as_view()),
+    path("lp/teach/lesson/<str:lesson_id>", ltv.LtLessonView.as_view()),
+    path("lp/teach/card", ltv.LtCardView.as_view()),
+    path("lp/teach/exercise", ltv.LtExerciseView.as_view()),
+    path("lp/teach/exercise/retry", ltv.LtRetryView.as_view()),
+    path("lp/teach/task", ltv.LtTaskView.as_view()),
+    path("lp/teach/review/<str:lang>", ltv.LtReviewView.as_view()),
+    path("lp/teach/mistakes/<str:lang>", ltv.LtMistakesView.as_view()),
+    path("lp/teach/summary/<str:lang>", ltv.LtSummaryView.as_view()),
+    path("lp/teach/goal/<str:lang>", ltv.LtGoalView.as_view()),
+    path("lp/teach/test/<str:unit_id>/start", ltv.LtTestStartView.as_view()),
+    path("lp/teach/test/<int:pk>/submit", ltv.LtTestSubmitView.as_view()),
+    path("lp/teach/exam/<str:exam_id>", ltv.LtExamView.as_view()),
+    path("lp/teach/exam/<str:exam_id>/start", ltv.LtExamStartView.as_view()),
+    path("lp/teach/exam-attempt/<int:pk>/submit", ltv.LtExamSubmitView.as_view()),
+]
+# ---- /lpteach ----
 
 # ---- buyinside ---- plan recommendation from real usage + purchase origins
 from . import views_buyinside as buyv  # noqa: E402

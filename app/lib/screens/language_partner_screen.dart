@@ -17,6 +17,7 @@ import 'lp2/lp_data.dart';
 import 'lp2/lp_engine.dart' show bandText;
 import 'lp2/lp_life.dart';
 import 'lp2/lp_mock.dart';
+import 'lp2/teach/teach_path_screen.dart' show TeachEntryScreen;
 import 'lp2/lp_track.dart';
 import 'lp2/lp_vocab.dart';
 
@@ -289,8 +290,11 @@ class _ChipGroup extends StatelessWidget {
               avatar: Icon(chip.icon, size: 18),
               label: Text(label),
               materialTapTargetSize: MaterialTapTargetSize.padded,
-              onPressed: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => LpTrackScreen(title: label, tracks: chip.tracks))),
+              // lpteach: German opens the teaching-engine course when a level is live
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => chip.id == 'de'
+                      ? TeachEntryScreen(lang: 'de', title: label, fallbackTracks: chip.tracks)
+                      : LpTrackScreen(title: label, tracks: chip.tracks))),
             ),
         ]),
       ]);

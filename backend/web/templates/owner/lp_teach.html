@@ -1,0 +1,21 @@
+{% extends "owner/base.html" %}
+{% block heading %}{{ T.nav_lpteach }}{% endblock %}
+{% block content %}
+<p class="mut small">{{ T.lt_intro }}</p>
+{% if rows %}
+<div class="card tbl"><table><thead><tr>
+<th>{{ T.lt_course }}</th><th>{{ T.lt_level }}</th><th>{{ T.lt_units }}</th><th>{{ T.lt_lessons }}</th><th>{{ T.lt_items }}</th>
+<th>{{ T.lt_validated }}</th><th>{{ T.lt_clean }}</th><th>{{ T.lt_human }}</th><th>{{ T.lt_tests }}</th><th>{{ T.lt_state }}</th><th>{{ T.lt_learners }}</th>
+</tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.lang_name }}</td><td>{{ r.level }}</td><td>{{ r.units }}/{{ r.units_planned }}</td><td>{{ r.lessons }}</td>
+<td>{{ r.items }}<br><span class="small mut">{{ r.exercises }} {{ T.lt_exercises }}</span></td>
+<td>{{ r.validated_pct }}%{% if r.fails %}<br><span class="small">{{ r.fails }} {{ T.lt_fails }}</span>{% endif %}</td>
+<td>{{ r.clean_pct }}%<br><span class="small mut">{{ r.flags }} {{ T.lt_flags }}</span></td><td>{{ r.human_pct }}%</td>
+<td>{{ r.tests }} + {{ r.exams }} {{ T.lt_exam }}</td>
+<td>{% if r.live %}<span class="pill ok">{{ T.lt_live }}</span>{% else %}<span class="pill">{{ T.lt_building }}</span>{% if r.errors %}<br><span class="small">{{ r.errors }} {{ T.lt_errors }}</span>{% endif %}{% endif %}</td>
+<td>{{ r.learners }}<br><span class="small mut">{{ r.lessons_done }} {{ T.lt_done }} · {{ r.tests_passed }} {{ T.lt_passed }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% if planned %}<p class="small mut">{{ planned }} {{ T.lt_planned }}</p>{% endif %}
+{% else %}<p class="empty">{{ T.lp_none }}</p>{% endif %}
+<p class="small mut">{{ T.lt_honest }}</p>
+{% endblock %}
