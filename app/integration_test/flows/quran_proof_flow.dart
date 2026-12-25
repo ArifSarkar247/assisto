@@ -120,6 +120,20 @@ Future<void> _jump(RFlow f, String ref) async {
   await f.waitFor(find.byKey(const Key('quran-reader')), seconds: 20, what: 'reader for $ref');
 }
 
+/// quranshikhi: bring [target] on screen on the Quran card — dragging the list
+/// at its left edge (never over the tracing pad, which takes finger drags),
+/// up first (the card's top) and then down.
+Future<void> _qsTo(RFlow f, Finder target) async {
+  for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
+    final down = i >= 14;
+    await f.tester.dragFrom(Offset(8, down ? 520 : 220), Offset(0, down ? -260 : 260));
+    await f.pumpFor(const Duration(milliseconds: 350));
+  }
+  await f.waitFor(target, seconds: 2);
+  await f.tester.ensureVisible(target.first);
+  await f.pumpFor(const Duration(milliseconds: 400));
+}
+
 void registerQuranProofFlows() {
   realityFlow('qr1_quran_read_bookmark_offline', 'Quran proof',
       'Quran: sura list (timed) -> read -> bookmark -> Continue reading + Bookmarks -> para 30 -> backend down: Arabic still there + honest meaning line + Try again',
@@ -480,27 +494,27 @@ void registerQuranProofFlows() {
       await f.tap(find.byKey(const Key('lt-intro-start')));
       await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-alif')), what: 'the alif card');
       expect(find.byKey(const Key('qs-under-review')), findsOneWidget);
-      await f.scrollToBuilt(find.byKey(const Key('qs-no-audio')), what: 'the honest no-letter-audio line');
+      await _qsTo(f, find.byKey(const Key('qs-no-audio')));
       await f.shot('qs-card');
     });
     await f.step('quick check: the server says wrong / right', () async {
       for (var i = 0; i < 4; i++) {
         final opt = find.byKey(ValueKey('lt-check-qur-q1-u01-alif-$i'));
-        await f.scrollToBuilt(opt);
+        await _qsTo(f, opt);
         final mark = f.httpMark;
         await f.tap(opt, settleSeconds: 2);
         f.expectHttp('POST', '/lp/teach/card', since: mark);
         if (find.text(f.t.qsTryAgain).evaluate().isEmpty) break;
       }
       expect(find.text(f.t.qsTryAgain), findsNothing);
+      await _qsTo(f, find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')));
       expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')), findsOneWidget);
     });
     await f.step('trace the letter on the real pad (phone measures, server records)', () async {
-      await f.scrollToBuilt(find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')));
+      await _qsTo(f, find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')));
       await f.tap(find.byKey(const ValueKey('lt-write-qur-q1-u01-alif')), settleSeconds: 1);
       final pad = find.byKey(const Key('qs-trace-pad'));
-      await f.scrollToBuilt(pad, what: 'the tracing pad');
-      await f.tester.ensureVisible(pad);
+      await _qsTo(f, pad);
       await f.pumpFor(const Duration(milliseconds: 500));
       final c = f.tester.getCenter(pad);
       final side = f.tester.getSize(pad).width;
@@ -509,6 +523,7 @@ void registerQuranProofFlows() {
             const Duration(milliseconds: 600));
         await f.pumpFor(const Duration(milliseconds: 200));
       }
+      await _qsTo(f, find.byKey(const Key('qs-trace-check')));
       final mark = f.httpMark;
       await f.tap(find.byKey(const Key('qs-trace-check')), settleSeconds: 2);
       f.expectHttp('POST', '/lp/teach/card', since: mark);
@@ -517,7 +532,7 @@ void registerQuranProofFlows() {
     });
     await f.step('recite (or the honest "phone cannot hear Arabic")', () async {
       final hold = find.byKey(const Key('lp2-hold'));
-      await f.scrollToBuilt(hold);
+      await _qsTo(f, hold);
       final bind = f.h.binding;
       final was = bind.shouldPropagateDevicePointerEvents;
       bind.shouldPropagateDevicePointerEvents = true; // a real press, as on a phone
@@ -530,6 +545,7 @@ void registerQuranProofFlows() {
       final no = find.byKey(const Key('perm-reason-no'));
       if (no.evaluate().isNotEmpty) await f.tap(no, settleSeconds: 2);
       final none = find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-alif'));
+      if (none.evaluate().isNotEmpty) await _qsTo(f, none);
       if (none.evaluate().isNotEmpty) {
         await f.tap(none, settleSeconds: 2);
         await f.waitFor(find.text(f.t.ltSpeakNotChecked), what: 'recitation marked not checked');
@@ -538,7 +554,7 @@ void registerQuranProofFlows() {
     });
     await f.step('Next only after the server passed the card; counted for today', () async {
       final next = find.byKey(const ValueKey('lt-next-qur-q1-u01-alif'));
-      await f.scrollToBuilt(next);
+      await _qsTo(f, next);
       await f.waitFor(find.descendant(of: next, matching: find.text(f.t.ltNext)), what: 'Next enabled');
       await f.tap(next, settleSeconds: 2);
       await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-ba')), what: 'the ba card');

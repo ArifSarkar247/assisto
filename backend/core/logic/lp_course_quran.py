@@ -75,7 +75,7 @@ def bidi_iso(s):
     isolated (reads first -> last, left to right like the sentence); a Quran
     word or phrase is isolated as one right-to-left unit. The Arabic itself is
     never changed (validators read the runs between the isolates)."""
-    if not isinstance(s, str) or FSI in s or not _AR_ANY.search(s) or not _LATIN_OR_BN.search(s):
+    if not isinstance(s, str) or not _AR_ANY.search(s) or not _LATIN_OR_BN.search(s):
         return s
 
     def one(m):
@@ -84,7 +84,10 @@ def bidi_iso(s):
         if all(len(_AR_LETTER.findall(t)) <= 1 for t in toks) and len(toks) > 1:
             return " ".join(FSI + t + PDI for t in toks)
         return FSI + run + PDI
-    return _AR_TOKEN_RUN.sub(one, s)
+    # only the parts outside existing isolates (idempotent; a label already
+    # isolated inside a longer sentence is left as it is)
+    parts = re.split("(" + FSI + "[^" + PDI + "]*" + PDI + ")", s)
+    return "".join(p if p.startswith(FSI) else _AR_TOKEN_RUN.sub(one, p) for p in parts)
 
 
 # Fixed labels for Quran WORD cards. A word card's bn/en must be exactly one of

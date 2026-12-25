@@ -382,7 +382,7 @@ class QuranEngineLogicTests(SimpleTestCase):
         self.assertIn("ق", r["tip"]["bn"])
         r = Q.pron_score("حاء", "هاء")
         self.assertLess(r["pct"], C.SPEAK_PASS)
-        self.assertTrue(r["tip"]["bn"].startswith("ح"))
+        self.assertTrue(r["tip"]["bn"].lstrip("\u2068").startswith("ح"))   # Arabic is bidi-isolated in Bangla text
         r = Q.pron_score("باء", "")
         self.assertEqual(r["pct"], 0)
         self.assertEqual(r["tip"]["id"], "nothing")

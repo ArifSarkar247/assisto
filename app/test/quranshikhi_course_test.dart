@@ -103,13 +103,14 @@ List<Offset> get _midStroke => [for (var y = 40.0; y <= 240; y += 2) Offset(140,
 /// Bring [f] on screen: ensureVisible once it is built, else drag the list from
 /// its left edge (never over the tracing pad, which takes finger drags).
 Future<void> _show(WidgetTester t, Finder f) async {
-  for (var i = 0; i < 40; i++) {
+  // down first, then back up (the target may be above the current position)
+  for (var i = 0; i < 60; i++) {
     if (f.evaluate().isNotEmpty) {
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();
       return;
     }
-    await t.dragFrom(const Offset(6, 400), const Offset(0, -250));
+    await t.dragFrom(i < 30 ? const Offset(6, 400) : const Offset(6, 150), Offset(0, i < 30 ? -250 : 250));
     await t.pumpAndSettle();
   }
   fail('not found: $f');
@@ -251,7 +252,9 @@ void main() {
       _heard = 'تاء';
       await _show(t, find.byKey(const Key('lp2-hold')));
       await t.longPress(find.byKey(const Key('lp2-hold')));
+      await t.pump(const Duration(milliseconds: 400));
       await t.pumpAndSettle();
+      await _show(t, find.byKey(const Key('lt-speak-feedback')));
       expect(find.byKey(const Key('lt-speak-feedback')), findsOneWidget);
       expect(find.byKey(const Key('lt-tip')), findsOneWidget);
       expect(find.byKey(const Key('qs-speak-note')), findsOneWidget);
@@ -490,7 +493,8 @@ void main() {
     expect(find.text('যাচাই চলছে'), findsOneWidget);
     for (final w in t.widgetList<Text>(find.byType(Text))) {
       final s = w.data ?? '';
-      if (RegExp(r'[ঀ-৿]').hasMatch(s) && !s.contains('QuranEnc')) {
+      // source lines carry the publishers' own names and licence (QuranEnc version, CC BY 3.0)
+      if (RegExp(r'[ঀ-৿]').hasMatch(s) && !s.contains('QuranEnc') && !s.contains('CC BY')) {
         expect(_ascii.hasMatch(s), isFalse, reason: s);
       }
     }

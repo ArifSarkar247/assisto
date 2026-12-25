@@ -169,8 +169,8 @@
      ],
      "answer": 0,
      "explain": {
-      "bn": "ٱلْحَمْدُ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
-      "en": "ٱلْحَمْدُ: Moon letter — the ⁨ل⁩ is read."
+      "bn": "⁨ٱلْحَمْدُ⁩: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+      "en": "⁨ٱلْحَمْدُ⁩: Moon letter — the ⁨ل⁩ is read."
      }
     },
     {
@@ -189,8 +189,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ٱلْفِيلِ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
-      "en": "ٱلْفِيلِ: Moon letter — the ⁨ل⁩ is read."
+      "bn": "⁨ٱلْفِيلِ⁩: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+      "en": "⁨ٱلْفِيلِ⁩: Moon letter — the ⁨ل⁩ is read."
      }
     },
     {
@@ -209,8 +209,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "ٱلْبَيْتِ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
-      "en": "ٱلْبَيْتِ: Moon letter — the ⁨ل⁩ is read."
+      "bn": "⁨ٱلْبَيْتِ⁩: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+      "en": "⁨ٱلْبَيْتِ⁩: Moon letter — the ⁨ل⁩ is read."
      }
     }
    ]
@@ -370,8 +370,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ٱلدِّينِ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
-      "en": "ٱلدِّينِ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
+      "bn": "⁨ٱلدِّينِ⁩: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "⁨ٱلدِّينِ⁩: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
      }
     },
     {
@@ -390,8 +390,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "ٱلصِّرَٰطَ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
-      "en": "ٱلصِّرَٰطَ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
+      "bn": "⁨ٱلصِّرَٰطَ⁩: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "⁨ٱلصِّرَٰطَ⁩: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
      }
     },
     {
@@ -410,8 +410,8 @@
      ],
      "answer": 3,
      "explain": {
-      "bn": "ٱلنَّاسَ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
-      "en": "ٱلنَّاسَ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
+      "bn": "⁨ٱلنَّاسَ⁩: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "⁨ٱلنَّاسَ⁩: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
      }
     }
    ]
@@ -1007,8 +1007,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "ٱلْحَطَبِ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
-     "en": "ٱلْحَطَبِ: Moon letter — the ⁨ل⁩ is read."
+     "bn": "⁨ٱلْحَطَبِ⁩: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+     "en": "⁨ٱلْحَطَبِ⁩: Moon letter — the ⁨ل⁩ is read."
     }
    },
    {
@@ -1027,8 +1027,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "ٱلْفَلَقِ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
-     "en": "ٱلْفَلَقِ: Moon letter — the ⁨ل⁩ is read."
+     "bn": "⁨ٱلْفَلَقِ⁩: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+     "en": "⁨ٱلْفَلَقِ⁩: Moon letter — the ⁨ل⁩ is read."
     }
    },
    {
@@ -1047,8 +1047,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "ٱلصَّمَدُ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
-     "en": "ٱلصَّمَدُ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
+     "bn": "⁨ٱلصَّمَدُ⁩: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+     "en": "⁨ٱلصَّمَدُ⁩: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
     }
    },
    {
@@ -1067,8 +1067,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "وَٱلصَّيْفِ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
-     "en": "وَٱلصَّيْفِ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
+     "bn": "⁨وَٱلصَّيْفِ⁩: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+     "en": "⁨وَٱلصَّيْفِ⁩: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
     }
    },
    {
