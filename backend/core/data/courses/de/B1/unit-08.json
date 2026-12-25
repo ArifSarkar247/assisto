@@ -1089,11 +1089,11 @@
       "en": "hätte … würde = unreal."
      },
      "options": [
-      "Wenn ich Zeit habe, komme ich.",
       "Wenn ich Zeit hätte, würde ich kommen.",
-      "Wenn ich Zeit hatte, kam ich."
+      "Wenn ich Zeit hatte, kam ich.",
+      "Wenn ich Zeit habe, komme ich."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u08-g-x4",
@@ -1413,11 +1413,11 @@
      },
      "tts": "Nein, ich glaube nicht. Ohne Arbeit wäre mir langweilig. Aber ich würde nur noch drei Tage pro Woche arbeiten.",
      "options": [
+      "Nein, er würde mehr arbeiten.",
       "Ja, sofort.",
-      "Nein, aber er würde weniger arbeiten.",
-      "Nein, er würde mehr arbeiten."
+      "Nein, aber er würde weniger arbeiten."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u08-h-x3",
@@ -1433,11 +1433,11 @@
      },
      "tts": "Ich würde sofort eine Weltreise machen. Ein ganzes Jahr!",
      "options": [
+      "Geld spenden",
       "ein Haus kaufen",
-      "eine Weltreise machen",
-      "Geld spenden"
+      "eine Weltreise machen"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1661,11 +1661,11 @@
      "en": "A way to wish someone luck."
     },
     "options": [
-     "আমি তোমাকে ব্যথা দিচ্ছি। / I'm hurting you.",
      "তোমার জন্য শুভকামনা! / Fingers crossed for you!",
-     "তোমার হাত দাও। / Give me your hand."
+     "তোমার হাত দাও। / Give me your hand.",
+     "আমি তোমাকে ব্যথা দিচ্ছি। / I'm hurting you."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u08-q03",
@@ -1680,11 +1680,11 @@
      "en": "sparen = to save money."
     },
     "options": [
-     "টাকা জমানো / to save money",
      "দান করা / to donate",
-     "জেতা / to win"
+     "জেতা / to win",
+     "টাকা জমানো / to save money"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u08-q04",
@@ -1729,11 +1729,11 @@
      "en": "Verb at the end of the wenn clause, then the main clause starts with the verb."
     },
     "options": [
+     "Wenn wäre ich reich, würde ich reisen.",
      "Wenn ich reich wäre, ich würde reisen.",
-     "Wenn ich reich wäre, würde ich reisen.",
-     "Wenn wäre ich reich, würde ich reisen."
+     "Wenn ich reich wäre, würde ich reisen."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u08-q07",
@@ -1748,11 +1748,11 @@
      "en": "Unreal past: hätte gewusst … wäre gekommen."
     },
     "options": [
-     "Wenn ich das wüsste, komme ich.",
      "Wenn ich das gewusst hätte, wäre ich gekommen.",
-     "Wenn ich das wusste, kam ich."
+     "Wenn ich das wusste, kam ich.",
+     "Wenn ich das wüsste, komme ich."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u08-q08",
@@ -1767,11 +1767,11 @@
      "en": "Viel Erfolg! = good luck."
     },
     "options": [
-     "Viel Erfolg morgen!",
      "Gute Besserung!",
-     "Herzliches Beileid!"
+     "Herzliches Beileid!",
+     "Viel Erfolg morgen!"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u08-q09",
@@ -1787,11 +1787,11 @@
     },
     "tts": "Mein Traum ist ein eigenes kleines Café mit Büchern, in dem man auch Deutsch lernen kann.",
     "options": [
-     "eine Weltreise",
      "ein eigenes Café",
-     "ein großes Auto"
+     "ein großes Auto",
+     "eine Weltreise"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u08-q10",
@@ -1807,11 +1807,11 @@
     },
     "tts": "Ich würde gern kommen, wenn ich am Samstag nicht arbeiten müsste.",
     "options": [
+     "Sie hat keine Lust.",
      "Sie ist krank.",
-     "Sie muss arbeiten.",
-     "Sie hat keine Lust."
+     "Sie muss arbeiten."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u08-q11",
@@ -1840,11 +1840,11 @@
      "en": "Ausbildung beenden = finish the training."
     },
     "options": [
-     "Sie beginnt eine Ausbildung.",
      "Sie beendet ihre Ausbildung.",
-     "Sie arbeitet schon im Krankenhaus."
+     "Sie arbeitet schon im Krankenhaus.",
+     "Sie beginnt eine Ausbildung."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u08-q13",

@@ -1087,11 +1087,11 @@
       "en": "With a separable verb zu goes in the middle: anzurufen."
      },
      "options": [
-      "Ich gehe nach Hause, um meine Mutter zu anrufen.",
       "Ich gehe nach Hause, um meine Mutter anzurufen.",
-      "Ich gehe nach Hause, um anzurufen meine Mutter."
+      "Ich gehe nach Hause, um anzurufen meine Mutter.",
+      "Ich gehe nach Hause, um meine Mutter zu anrufen."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u09-g-x4",
@@ -1248,11 +1248,11 @@
       "en": "German at level B1 or B2."
      },
      "options": [
+      "ein Stipendium",
       "das Abitur",
-      "Deutsch auf B1 oder B2",
-      "ein Stipendium"
+      "Deutsch auf B1 oder B2"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1390,11 +1390,11 @@
      },
      "tts": "480 Euro, das Buch kostet extra 30 Euro. Sie können auch in drei Raten zahlen.",
      "options": [
+      "510 Euro",
       "30 Euro",
-      "480 Euro",
-      "510 Euro"
+      "480 Euro"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u09-h-x3",
@@ -1652,11 +1652,11 @@
      "en": "sich merken = to remember."
     },
     "options": [
-     "ভুলে যাওয়া / to forget",
      "মনে রাখা / to remember",
-     "লিখে রাখা / to write down"
+     "লিখে রাখা / to write down",
+     "ভুলে যাওয়া / to forget"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u09-q03",
@@ -1739,11 +1739,11 @@
      "en": "ohne … zu = without doing."
     },
     "options": [
+     "damit",
      "um",
-     "ohne",
-     "damit"
+     "ohne"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u09-q08",
@@ -1778,11 +1778,11 @@
     },
     "tts": "Die Ausbildung zum Mechatroniker dauert drei Jahre, davon ein Tag pro Woche in der Berufsschule.",
     "options": [
+     "vier Jahre",
      "zwei Jahre",
-     "drei Jahre",
-     "vier Jahre"
+     "drei Jahre"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u09-q10",
@@ -1798,11 +1798,11 @@
     },
     "tts": "Ich lerne Deutsch, um in Deutschland Medizin zu studieren.",
     "options": [
+     "um zu reisen",
      "um zu arbeiten",
-     "um Medizin zu studieren",
-     "um zu reisen"
+     "um Medizin zu studieren"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u09-q11",
@@ -1831,11 +1831,11 @@
      "en": "Ratenzahlung möglich = you can pay in instalments."
     },
     "options": [
+     "Der Kurs ist kostenlos.",
      "Der Kurs ist am Abend.",
-     "Man kann in Raten zahlen.",
-     "Der Kurs ist kostenlos."
+     "Man kann in Raten zahlen."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u09-q13",

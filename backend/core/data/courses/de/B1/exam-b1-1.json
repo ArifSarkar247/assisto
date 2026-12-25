@@ -146,11 +146,11 @@
         "en": "young people from outside the EU."
        },
        "options": [
-        "für alle Schüler in Bayern",
         "für junge Menschen aus Ländern außerhalb der EU",
-        "für ältere Fachkräfte"
+        "für ältere Fachkräfte",
+        "für alle Schüler in Bayern"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "l2-2",
@@ -184,11 +184,11 @@
         "en": "German at level A2."
        },
        "options": [
+        "Erfahrung in Bayern",
         "Deutsch auf Niveau A2",
-        "ein Studium",
-        "Erfahrung in Bayern"
+        "ein Studium"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "id": "l2-4",
@@ -203,11 +203,11 @@
         "en": "themselves at machines."
        },
        "options": [
+        "gar nicht",
         "beim Personal",
-        "selbst an Automaten",
-        "gar nicht"
+        "selbst an Automaten"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "l2-5",
@@ -222,11 +222,11 @@
         "en": "the board-game corner."
        },
        "options": [
-        "das Café",
         "die Ecke mit Brettspielen",
-        "die Computer"
+        "die Computer",
+        "das Café"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "l2-6",
@@ -265,8 +265,8 @@
         "en": "Karim wants to earn money at weekends; on weekdays he has classes. Which advert?"
        },
        "explain": {
-        "bn": "শুধু সপ্তাহান্তের কাজ দ্বিতীয় বিজ্ঞাপনে।",
-        "en": "Only the second ad offers weekend work."
+        "bn": "শুধু ক্যাফের বিজ্ঞাপনে শনি-রবিবারের কাজ আছে।",
+        "en": "Only the café ad offers work on Saturday and Sunday."
        },
        "options": [
         "Bürokraft gesucht, Mo–Fr 8–16 Uhr, Vollzeit.",
@@ -284,8 +284,8 @@
         "en": "Laila wants to improve her German pronunciation but doesn't want to spend money. Which advert?"
        },
        "explain": {
-        "bn": "বিনামূল্যে কথা বলার আড্ডা — তৃতীয়টা।",
-        "en": "A free conversation meetup — the third one."
+        "bn": "Sprachcafé: বিনামূল্যে, জার্মানদের সাথে কথা বলার সুযোগ।",
+        "en": "The Sprachcafé: free, with native speakers."
        },
        "options": [
         "Privatunterricht Deutsch, 35 € pro Stunde.",
@@ -326,11 +326,11 @@
         "en": "used bicycle for 60 euros."
        },
        "options": [
-        "Neue E-Bikes ab 1999 €.",
         "Fahrradreparatur in 24 Stunden.",
-        "Verkaufe gebrauchtes Damenfahrrad, gut erhalten, 60 €."
+        "Verkaufe gebrauchtes Damenfahrrad, gut erhalten, 60 €.",
+        "Neue E-Bikes ab 1999 €."
        ],
-       "answer": 2
+       "answer": 1
       },
       {
        "id": "l3-5",
@@ -364,11 +364,11 @@
         "en": "A platform for \"free to give away\" posts."
        },
        "options": [
+        "Umzugsfirma: Transport ab 99 €.",
         "Möbelhaus: 20 % Rabatt auf Sofas.",
-        "Tauschbörse: Hier können Sie Möbel und Kleidung kostenlos verschenken.",
-        "Umzugsfirma: Transport ab 99 €."
+        "Tauschbörse: Hier können Sie Möbel und Kleidung kostenlos verschenken."
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "l3-7",
@@ -383,11 +383,11 @@
         "en": "children's computer course at 5 pm."
        },
        "options": [
+        "Laptop zu verkaufen.",
         "Computerkurs für Senioren, vormittags.",
-        "Programmieren für Kinder von 10 bis 14, montags 17 Uhr.",
-        "Laptop zu verkaufen."
+        "Programmieren für Kinder von 10 bis 14, montags 17 Uhr."
        ],
-       "answer": 1
+       "answer": 2
       }
      ]
     },
@@ -547,11 +547,11 @@
         "en": "After the 14-day limit: 50 per cent is kept."
        },
        "options": [
-        "Man bekommt alles zurück.",
         "Man bekommt die Hälfte zurück.",
-        "Man bekommt nichts zurück."
+        "Man bekommt nichts zurück.",
+        "Man bekommt alles zurück."
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "l5-3",
@@ -566,11 +566,11 @@
         "en": "if you miss more than 20 per cent."
        },
        "options": [
+        "wenn man in Raten zahlt",
         "wenn man die Prüfung nicht macht",
-        "wenn man mehr als 20 Prozent verpasst",
-        "wenn man in Raten zahlt"
+        "wenn man mehr als 20 Prozent verpasst"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "l5-4",
@@ -626,11 +626,11 @@
        },
        "tts": "Guten Tag, Frau Rahman, hier ist die Praxis Dr. Hartmann. Ihr Termin am Donnerstag um zehn Uhr muss leider ausfallen, weil die Ärztin krank ist. Wir können Ihnen Freitag um halb neun oder Montag um elf anbieten. Bitte rufen Sie uns zurück.",
        "options": [
+        "ein Krankenhaus",
         "eine Apotheke",
-        "eine Arztpraxis",
-        "ein Krankenhaus"
+        "eine Arztpraxis"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h1-2",
@@ -666,11 +666,11 @@
        },
        "tts": "Achtung, eine Durchsage zu Gleis 7: Der Regionalexpress nach Koblenz, planmäßige Abfahrt 14 Uhr 12, fällt heute aus. Reisende nach Koblenz nehmen bitte den Intercity um 14 Uhr 40 von Gleis 9.",
        "options": [
-        "nach Köln",
         "nach Koblenz",
-        "nach Kassel"
+        "nach Kassel",
+        "nach Köln"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h1-4",
@@ -686,11 +686,11 @@
        },
        "tts": "Achtung, eine Durchsage zu Gleis 7: Der Regionalexpress nach Koblenz, planmäßige Abfahrt 14 Uhr 12, fällt heute aus. Reisende nach Koblenz nehmen bitte den Intercity um 14 Uhr 40 von Gleis 9.",
        "options": [
+        "Gleis 12",
         "Gleis 7",
-        "Gleis 9",
-        "Gleis 12"
+        "Gleis 9"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h1-5",
@@ -706,11 +706,11 @@
        },
        "tts": "Und nun das Wetter für morgen: Im ganzen Land wird es regnerisch und windig, die Temperaturen erreichen höchstens acht Grad. Erst am Wochenende wird es freundlicher, mit Sonne und bis zu fünfzehn Grad.",
        "options": [
+        "Schnee",
         "sonnig und warm",
-        "Regen und Wind",
-        "Schnee"
+        "Regen und Wind"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h1-6",
@@ -726,11 +726,11 @@
        },
        "tts": "Und nun das Wetter für morgen: Im ganzen Land wird es regnerisch und windig, die Temperaturen erreichen höchstens acht Grad. Erst am Wochenende wird es freundlicher, mit Sonne und bis zu fünfzehn Grad.",
        "options": [
-        "morgen Nachmittag",
         "am Wochenende",
-        "nächste Woche"
+        "nächste Woche",
+        "morgen Nachmittag"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h1-7",
@@ -746,11 +746,11 @@
        },
        "tts": "Liebe Kundinnen und Kunden, heute bis 20 Uhr: Alle Obst- und Gemüsesorten sind 30 Prozent billiger. Und vergessen Sie nicht: Ab nächster Woche öffnen wir schon um sieben Uhr morgens.",
        "options": [
-        "Fleisch",
         "Obst und Gemüse",
-        "Getränke"
+        "Getränke",
+        "Fleisch"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h1-8",
@@ -766,11 +766,11 @@
        },
        "tts": "Liebe Kundinnen und Kunden, heute bis 20 Uhr: Alle Obst- und Gemüsesorten sind 30 Prozent billiger. Und vergessen Sie nicht: Ab nächster Woche öffnen wir schon um sieben Uhr morgens.",
        "options": [
+        "Der Markt ist sonntags offen.",
         "Der Markt schließt früher.",
-        "Der Markt öffnet schon um sieben Uhr.",
-        "Der Markt ist sonntags offen."
+        "Der Markt öffnet schon um sieben Uhr."
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h1-9",
@@ -786,11 +786,11 @@
        },
        "tts": "Hallo Rafi, hier ist Maria. Leider klappt es heute Abend mit dem Kino nicht, ich muss für eine Kollegin die Spätschicht übernehmen. Hast du am Samstag Zeit? Dann können wir den neuen Film sehen und danach essen gehen.",
        "options": [
+        "Sie hat keine Lust.",
         "Sie ist krank.",
-        "Sie muss arbeiten.",
-        "Sie hat keine Lust."
+        "Sie muss arbeiten."
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h1-10",
@@ -806,11 +806,11 @@
        },
        "tts": "Hallo Rafi, hier ist Maria. Leider klappt es heute Abend mit dem Kino nicht, ich muss für eine Kollegin die Spätschicht übernehmen. Hast du am Samstag Zeit? Dann können wir den neuen Film sehen und danach essen gehen.",
        "options": [
-        "am Sonntag zu Hause kochen",
         "am Samstag Kino und essen",
-        "nächste Woche telefonieren"
+        "nächste Woche telefonieren",
+        "am Sonntag zu Hause kochen"
        ],
-       "answer": 1
+       "answer": 0
       }
      ]
     },
@@ -856,11 +856,11 @@
        },
        "tts": "Herzlich willkommen im Haus der Geschichte! Unsere Führung dauert etwa anderthalb Stunden. Wir beginnen im Erdgeschoss mit der Zeit nach dem Krieg.",
        "options": [
+        "im Garten",
         "im Erdgeschoss",
-        "im ersten Stock",
-        "im Garten"
+        "im ersten Stock"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "id": "h2-3",
@@ -896,11 +896,11 @@
        },
        "tts": "Große Taschen und Rucksäcke lassen Sie bitte in den Schließfächern neben der Kasse. Dafür brauchen Sie eine Ein-Euro-Münze.",
        "options": [
-        "an der Garderobe",
         "in den Schließfächern neben der Kasse",
-        "im Bus"
+        "im Bus",
+        "an der Garderobe"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h2-5",
@@ -946,11 +946,11 @@
        },
        "tts": "Na, Imran, wie war dein Vorstellungsgespräch in Hamburg? – Ehrlich gesagt, ich bin ganz zufrieden. Das Gespräch hat fast zwei Stunden gedauert.",
        "options": [
-        "aus dem Urlaub",
         "von einem Vorstellungsgespräch",
-        "von seiner Familie"
+        "von seiner Familie",
+        "aus dem Urlaub"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h3-2",
@@ -966,11 +966,11 @@
        },
        "tts": "Na, Imran, wie war dein Vorstellungsgespräch in Hamburg? – Ehrlich gesagt, ich bin ganz zufrieden. Das Gespräch hat fast zwei Stunden gedauert.",
        "options": [
+        "einen ganzen Tag",
         "eine halbe Stunde",
-        "fast zwei Stunden",
-        "einen ganzen Tag"
+        "fast zwei Stunden"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h3-3",
@@ -1006,11 +1006,11 @@
        },
        "tts": "Das Einzige, was mir Sorgen macht, ist die Wohnungssuche. In Hamburg sind die Mieten sehr hoch, und es gibt kaum freie Wohnungen.",
        "options": [
-        "das Gehalt",
         "die Wohnungssuche",
-        "die Kollegen"
+        "die Kollegen",
+        "das Gehalt"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h3-5",
@@ -1026,11 +1026,11 @@
        },
        "tts": "Mein Cousin wohnt in Hamburg und hat ein freies Zimmer. Am Anfang könntest du bei ihm wohnen, bis du etwas findest.",
        "options": [
-        "ein Hotel buchen",
         "bei ihrem Cousin wohnen",
-        "täglich pendeln"
+        "täglich pendeln",
+        "ein Hotel buchen"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h3-6",
@@ -1046,11 +1046,11 @@
        },
        "tts": "Die Firma will sich bis Ende nächster Woche entscheiden. Dann muss ich schnell sein, weil ich im April anfangen soll.",
        "options": [
+        "im April",
         "morgen",
-        "bis Ende nächster Woche",
-        "im April"
+        "bis Ende nächster Woche"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "id": "h3-7",
@@ -1066,11 +1066,11 @@
        },
        "tts": "Die Firma will sich bis Ende nächster Woche entscheiden. Dann muss ich schnell sein, weil ich im April anfangen soll.",
        "options": [
+        "im April",
         "im Februar",
-        "im März",
-        "im April"
+        "im März"
        ],
-       "answer": 2
+       "answer": 0
       }
      ]
     },
@@ -1116,11 +1116,11 @@
        },
        "tts": "Herr Wagner, was tun Sie in Ihrer Firma? – Bei uns können alle ihre Arbeitszeit flexibel planen, und zwei Tage pro Woche ist Homeoffice möglich.",
        "options": [
-        "eine eigene Kita",
         "flexible Zeiten und Homeoffice",
-        "mehr Urlaub"
+        "mehr Urlaub",
+        "eine eigene Kita"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h4-3",
@@ -1176,11 +1176,11 @@
        },
        "tts": "Was ich mir wünsche, sind Kitas mit längeren Öffnungszeiten, vielleicht bis acht Uhr abends, gerade für Eltern im Schichtdienst.",
        "options": [
-        "mehr Geld",
         "Kitas mit längeren Öffnungszeiten",
-        "weniger Arbeit"
+        "weniger Arbeit",
+        "mehr Geld"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "id": "h4-6",

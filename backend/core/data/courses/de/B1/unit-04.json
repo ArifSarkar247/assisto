@@ -1197,11 +1197,11 @@
       "en": "Mixed verb: dachte."
      },
      "options": [
-      "denkte",
       "dachte",
-      "dunk"
+      "dunk",
+      "denkte"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u04-g-x4",
@@ -1343,11 +1343,11 @@
       "en": "ich meine Jacke im Restaurant vergessen hatte = he left his jacket in the restaurant."
      },
      "options": [
+      "Das Restaurant war voll.",
       "Er verlor seinen Pass.",
-      "Er vergaß seine Jacke im Restaurant.",
-      "Das Restaurant war voll."
+      "Er vergaß seine Jacke im Restaurant."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u04-r-x3",
@@ -1495,11 +1495,11 @@
      },
      "tts": "Ich komme gerade aus Dubai, aber mein Koffer ist nicht angekommen.",
      "options": [
+      "aus Istanbul",
       "aus Dhaka",
-      "aus Dubai",
-      "aus Istanbul"
+      "aus Dubai"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u04-h-x2",
@@ -1515,11 +1515,11 @@
      },
      "tts": "Er ist groß und dunkelblau, mit einem roten Band am Griff.",
      "options": [
+      "groß und rot",
       "klein und schwarz",
-      "groß und dunkelblau",
-      "groß und rot"
+      "groß und dunkelblau"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u04-h-x3",
@@ -1760,11 +1760,11 @@
      "en": "Unterkunft = a place to stay (hotel, hostel …)."
     },
     "options": [
+     "ছাড় / discount",
      "থাকার জায়গা / accommodation",
-     "সীমান্ত / border",
-     "ছাড় / discount"
+     "সীমান্ত / border"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u04-q02",
@@ -1866,11 +1866,11 @@
      "en": "abfahren separates: fuhr … ab."
     },
     "options": [
-     "Der Bus abfuhr um neun.",
      "Der Bus fuhr um neun ab.",
-     "Der Bus fahrte um neun ab."
+     "Der Bus fahrte um neun ab.",
+     "Der Bus abfuhr um neun."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u04-q08",
@@ -1905,11 +1905,11 @@
     },
     "tts": "Information zum ICE nach Berlin: Der Zug hat heute etwa 40 Minuten Verspätung.",
     "options": [
+     "4 Stunden",
      "14 Minuten",
-     "40 Minuten",
-     "4 Stunden"
+     "40 Minuten"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u04-q10",
@@ -1925,11 +1925,11 @@
     },
     "tts": "Das Frühstück gibt es von halb sieben bis zehn Uhr im ersten Stock.",
     "options": [
+     "ab zehn Uhr",
      "von sechs bis neun",
-     "von halb sieben bis zehn",
-     "ab zehn Uhr"
+     "von halb sieben bis zehn"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u04-q11",

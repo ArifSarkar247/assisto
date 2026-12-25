@@ -1128,11 +1128,11 @@
       "en": "modal + participle + werden at the end."
      },
      "options": [
+      "Die Miete wird pünktlich bezahlen müssen.",
       "Die Miete muss pünktlich bezahlt werden.",
-      "Die Miete muss werden pünktlich bezahlt.",
-      "Die Miete wird pünktlich bezahlen müssen."
+      "Die Miete muss werden pünktlich bezahlt."
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "de-b1-u05-g-x4",
@@ -1300,11 +1300,11 @@
       "en": "Ein Elektrogrill ist erlaubt."
      },
      "options": [
-      "ein Holzkohlegrill",
       "ein Elektrogrill",
-      "laute Musik am Sonntag"
+      "laute Musik am Sonntag",
+      "ein Holzkohlegrill"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1453,11 +1453,11 @@
      },
      "tts": "Stellen Sie bitte einen Eimer unter die Stelle und schalten Sie in der Küche den Strom aus.",
      "options": [
-      "Die Polizei anrufen.",
       "Einen Eimer hinstellen und den Strom ausschalten.",
-      "Die Wohnung verlassen."
+      "Die Wohnung verlassen.",
+      "Die Polizei anrufen."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u05-h-x3",
@@ -1473,11 +1473,11 @@
      },
      "tts": "Nein, keine Sorge. Das wird von der Versicherung bezahlt.",
      "options": [
+      "die Versicherung",
       "Frau Begum",
-      "der Nachbar",
-      "die Versicherung"
+      "der Nachbar"
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1696,11 +1696,11 @@
      "en": "Warmmiete = total rent including heating and utilities."
     },
     "options": [
+     "বিদ্যুৎ বিল / electricity bill",
      "মোট ভাড়া / total rent",
-     "জামানত / deposit",
-     "বিদ্যুৎ বিল / electricity bill"
+     "জামানত / deposit"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u05-q02",
@@ -1715,11 +1715,11 @@
      "en": "undicht = leaking."
     },
     "options": [
-     "পাইপটা নতুন। / The pipe is new.",
      "পাইপটা ফুটো। / The pipe is leaking.",
-     "পাইপটা পরিষ্কার। / The pipe is clean."
+     "পাইপটা পরিষ্কার। / The pipe is clean.",
+     "পাইপটা নতুন। / The pipe is new."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u05-q03",
@@ -1734,11 +1734,11 @@
      "en": "lüften = to air a room."
     },
     "options": [
+     "রং করা / to paint",
      "বাতাস ঢোকানো / to air a room",
-     "পরিষ্কার করা / to clean",
-     "রং করা / to paint"
+     "পরিষ্কার করা / to clean"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u05-q04",
@@ -1783,11 +1783,11 @@
      "en": "das Treppenhaus wird + participle."
     },
     "options": [
+     "Das Treppenhaus putzt man werden.",
      "Das Treppenhaus wird geputzt.",
-     "Das Treppenhaus ist putzen.",
-     "Das Treppenhaus putzt man werden."
+     "Das Treppenhaus ist putzen."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u05-q07",
@@ -1802,11 +1802,11 @@
      "en": "Not allowed: darf nicht … werden."
     },
     "options": [
-     "wird",
      "darf",
-     "hat"
+     "hat",
+     "wird"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u05-q08",
@@ -1821,11 +1821,11 @@
      "en": "Könnten Sie … = a polite request."
     },
     "options": [
-     "Ruhe jetzt!",
      "Könnten Sie bitte etwas leiser sein?",
-     "Ich rufe die Polizei."
+     "Ich rufe die Polizei.",
+     "Ruhe jetzt!"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u05-q09",
@@ -1841,11 +1841,11 @@
     },
     "tts": "Der Handwerker kommt am Mittwoch zwischen acht und zwölf Uhr. Bitte seien Sie zu Hause.",
     "options": [
+     "Freitag nachmittags",
      "Montag ab acht",
-     "Mittwoch zwischen acht und zwölf",
-     "Freitag nachmittags"
+     "Mittwoch zwischen acht und zwölf"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u05-q10",
@@ -1861,11 +1861,11 @@
     },
     "tts": "Die Kaltmiete beträgt 690 Euro, warm sind es 850 Euro im Monat.",
     "options": [
-     "690 Euro",
      "850 Euro",
-     "950 Euro"
+     "950 Euro",
+     "690 Euro"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u05-q11",

@@ -1181,11 +1181,11 @@
       "en": "In a relative clause the verb (arbeitet) is at the very end."
      },
      "options": [
+      "Das ist der Mann, arbeitet der in der Küche.",
       "Das ist der Mann, der arbeitet in der Küche.",
-      "Das ist der Mann, der in der Küche arbeitet.",
-      "Das ist der Mann, arbeitet der in der Küche."
+      "Das ist der Mann, der in der Küche arbeitet."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u02-g-x4",
@@ -1473,11 +1473,11 @@
      },
      "tts": "Erstens: Der Auftrag aus Hamburg muss schon bis Donnerstag fertig sein, nicht bis Freitag.",
      "options": [
+      "bis Freitag",
       "bis Mittwoch",
-      "bis Donnerstag",
-      "bis Freitag"
+      "bis Donnerstag"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u02-h-x2",
@@ -1513,11 +1513,11 @@
      },
      "tts": "Der Drucker im ersten Stock ist kaputt, bitte benutzen Sie den Drucker im Erdgeschoss.",
      "options": [
-      "im ersten Stock",
       "im Erdgeschoss",
-      "im Büro vom Chef"
+      "im Büro vom Chef",
+      "im ersten Stock"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1784,11 +1784,11 @@
      "en": "zuständig = responsible, in charge."
     },
     "options": [
-     "এটা কে কিনেছে? / Who bought this?",
      "এর দায়িত্বে কে? / Who is responsible for that?",
-     "কে দেরি করেছে? / Who is late?"
+     "কে দেরি করেছে? / Who is late?",
+     "এটা কে কিনেছে? / Who bought this?"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u02-q03",
@@ -1852,11 +1852,11 @@
      "en": "das Formular (n) — das."
     },
     "options": [
-     "der",
      "den",
-     "das"
+     "das",
+     "der"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-b1-u02-q07",
@@ -1910,11 +1910,11 @@
     },
     "tts": "Die Sitzung beginnt heute nicht um zehn, sondern erst um halb elf.",
     "options": [
+     "um elf",
      "um zehn",
-     "um halb elf",
-     "um elf"
+     "um halb elf"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u02-q10",
@@ -1930,11 +1930,11 @@
     },
     "tts": "Herr Klein ist krank, deshalb schreibt Frau Weber diese Woche den Bericht.",
     "options": [
+     "der Chef",
      "Herr Klein",
-     "Frau Weber",
-     "der Chef"
+     "Frau Weber"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u02-q11",
@@ -1963,11 +1963,11 @@
      "en": "in die Liste eintragen = put your name on the list by Wednesday."
     },
     "options": [
+     "Am Samstag einfach kommen.",
      "Den Chef anrufen.",
-     "Sich bis Mittwoch in die Liste eintragen.",
-     "Am Samstag einfach kommen."
+     "Sich bis Mittwoch in die Liste eintragen."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u02-q13",

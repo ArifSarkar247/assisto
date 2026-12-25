@@ -1385,11 +1385,11 @@
      },
      "tts": "Wir haben Ihre Bewerbung als Lagerarbeiter bekommen und möchten Sie gern zu einem Gespräch einladen.",
      "options": [
+      "als Koch",
       "als Fahrer",
-      "als Lagerarbeiter",
-      "als Koch"
+      "als Lagerarbeiter"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u01-h-x2",
@@ -1425,11 +1425,11 @@
      },
      "tts": "Ja, dann Freitag um neun. Das Gespräch dauert etwa eine Stunde, und Sie lernen auch das Lager kennen.",
      "options": [
-      "Donnerstag um zehn",
       "Freitag um neun",
-      "Freitag um zehn"
+      "Freitag um zehn",
+      "Donnerstag um zehn"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1646,11 +1646,11 @@
      "en": "Probezeit = the trial period at the start of a job."
     },
     "options": [
-     "প্রবেশনকাল / probation period",
      "নোটিশ পিরিয়ড / notice period",
-     "ছুটি / holiday"
+     "ছুটি / holiday",
+     "প্রবেশনকাল / probation period"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u01-q02",
@@ -1665,11 +1665,11 @@
      "en": "Fähigkeit = something you are able to do."
     },
     "options": [
-     "দায়িত্ব / responsibility",
      "দক্ষতা / ability",
-     "লক্ষ্য / goal"
+     "লক্ষ্য / goal",
+     "দায়িত্ব / responsibility"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u01-q03",
@@ -1718,11 +1718,11 @@
      "en": "If the subordinate clause comes first, the main clause starts with the verb: …, gehe ich."
     },
     "options": [
-     "Obwohl ich krank bin, ich gehe zur Arbeit.",
      "Obwohl ich krank bin, gehe ich zur Arbeit.",
-     "Obwohl bin ich krank, gehe ich zur Arbeit."
+     "Obwohl bin ich krank, gehe ich zur Arbeit.",
+     "Obwohl ich krank bin, ich gehe zur Arbeit."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u01-q06",
@@ -1791,11 +1791,11 @@
     },
     "tts": "Die Probezeit dauert sechs Monate, danach bekommen Sie einen unbefristeten Vertrag.",
     "options": [
-     "drei Monate",
      "sechs Monate",
-     "ein Jahr"
+     "ein Jahr",
+     "drei Monate"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u01-q10",

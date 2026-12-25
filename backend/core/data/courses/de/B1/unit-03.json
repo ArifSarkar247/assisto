@@ -1111,11 +1111,11 @@
       "en": "sprechen mit + dative, feminine → mit der."
      },
      "options": [
-      "mit die",
       "mit der",
-      "mit dem"
+      "mit dem",
+      "mit die"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u03-g-x4",
@@ -1281,11 +1281,11 @@
       "en": "Patienten, denen diese Tipps nicht helfen."
      },
      "options": [
+      "Nur Kinder.",
       "Alle Schichtarbeiter.",
-      "Patienten, denen die Tipps nicht helfen.",
-      "Nur Kinder."
+      "Patienten, denen die Tipps nicht helfen."
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1403,11 +1403,11 @@
      },
      "tts": "Die Operation ist morgen um acht Uhr. Heute machen wir nur noch ein paar Untersuchungen.",
      "options": [
-      "heute um elf",
       "morgen um acht",
-      "morgen um zehn"
+      "morgen um zehn",
+      "heute um elf"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u03-h-x2",
@@ -1423,11 +1423,11 @@
      },
      "tts": "Ja, bis zum Abendessen ist alles erlaubt. Ab zehn Uhr abends dürfen Sie aber nichts mehr essen und trinken.",
      "options": [
+      "ab zehn Uhr abends",
       "ab acht Uhr morgens",
-      "ab dem Mittagessen",
-      "ab zehn Uhr abends"
+      "ab dem Mittagessen"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
      "id": "de-b1-u03-h-x3",
@@ -1656,11 +1656,11 @@
      "en": "At the doctor's, Überweisung = a referral to a specialist."
     },
     "options": [
-     "রেফারাল / referral",
      "প্রেসক্রিপশন / prescription",
-     "বিল / bill"
+     "বিল / bill",
+     "রেফারাল / referral"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u03-q02",
@@ -1675,11 +1675,11 @@
      "en": "übel = feeling sick (nausea)."
     },
     "options": [
+     "আমি ক্লান্ত। / I am tired.",
      "আমার ঠান্ডা লাগছে। / I am cold.",
-     "আমার বমি বমি লাগছে। / I feel sick.",
-     "আমি ক্লান্ত। / I am tired."
+     "আমার বমি বমি লাগছে। / I feel sick."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u03-q03",
@@ -1694,11 +1694,11 @@
      "en": "sich erholen = to recover."
     },
     "options": [
+     "এড়িয়ে চলা / to avoid",
      "সেরে ওঠা / to recover",
-     "ওজন বাড়া / to put on weight",
-     "এড়িয়ে চলা / to avoid"
+     "ওজন বাড়া / to put on weight"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u03-q04",
@@ -1743,11 +1743,11 @@
      "en": "in (where?) + dative, neuter → dem."
     },
     "options": [
-     "das",
      "dem",
-     "den"
+     "den",
+     "das"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u03-q07",
@@ -1762,11 +1762,11 @@
      "en": "über + accusative, das Thema (n) → über das."
     },
     "options": [
+     "Das Thema, das wir über sprechen, ist wichtig.",
      "Das Thema, über das wir sprechen, ist wichtig.",
-     "Das Thema, über dem wir sprechen, ist wichtig.",
-     "Das Thema, das wir über sprechen, ist wichtig."
+     "Das Thema, über dem wir sprechen, ist wichtig."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u03-q08",
@@ -1781,11 +1781,11 @@
      "en": "Gute Besserung = get well soon."
     },
     "options": [
+     "Guten Appetit!",
      "Herzlichen Glückwunsch!",
-     "Gute Besserung!",
-     "Guten Appetit!"
+     "Gute Besserung!"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u03-q09",
@@ -1801,11 +1801,11 @@
     },
     "tts": "Nehmen Sie die Tabletten dreimal am Tag, immer nach dem Essen.",
     "options": [
+     "dreimal am Tag",
      "einmal am Tag",
-     "zweimal am Tag",
-     "dreimal am Tag"
+     "zweimal am Tag"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-b1-u03-q10",
@@ -1821,11 +1821,11 @@
     },
     "tts": "Für die Blutabnahme kommen Sie bitte morgen früh nüchtern, also ohne Frühstück.",
     "options": [
-     "nach dem Frühstück",
      "nüchtern, ohne Frühstück",
-     "am Abend"
+     "am Abend",
+     "nach dem Frühstück"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u03-q11",
@@ -1854,11 +1854,11 @@
      "en": "Gesundheitskarte und Impfpass."
     },
     "options": [
+     "Geld und Rezept",
      "Gesundheitskarte und Impfpass",
-     "Reisepass und Foto",
-     "Geld und Rezept"
+     "Reisepass und Foto"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u03-q13",

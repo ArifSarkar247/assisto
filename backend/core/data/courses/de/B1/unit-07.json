@@ -1163,11 +1163,11 @@
       "en": "Könnten Sie … is polite."
      },
      "options": [
-      "Machen Sie das Fenster zu!",
       "Könnten Sie bitte das Fenster schließen?",
-      "Fenster zu!"
+      "Fenster zu!",
+      "Machen Sie das Fenster zu!"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u07-g-x4",
@@ -1336,11 +1336,11 @@
       "en": "in einer kleinen Stadt = in a small town."
      },
      "options": [
+      "in einer kleinen Stadt",
       "in einer Großstadt",
-      "in einem Dorf",
-      "in einer kleinen Stadt"
+      "in einem Dorf"
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1450,11 +1450,11 @@
      },
      "tts": "Da hast du recht, aber die Flüge sind im Sommer sehr teuer. Und es ist Regenzeit.",
      "options": [
+      "Die Großeltern sind nicht da.",
       "Es ist zu kalt.",
-      "Die Flüge sind teuer.",
-      "Die Großeltern sind nicht da."
+      "Die Flüge sind teuer."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u07-h-x2",
@@ -1490,11 +1490,11 @@
      },
      "tts": "Gut, das ist ein Kompromiss: Wir fliegen im Dezember, für drei Wochen.",
      "options": [
-      "im Sommer, zwei Wochen",
       "im Dezember, drei Wochen",
-      "gar nicht"
+      "gar nicht",
+      "im Sommer, zwei Wochen"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1720,11 +1720,11 @@
      "en": "A polite way to disagree."
     },
     "options": [
-     "আমি একমত। / I agree.",
      "আমি অন্যভাবে দেখি। / I see it differently.",
-     "আমি দেখতে পাচ্ছি না। / I can't see."
+     "আমি দেখতে পাচ্ছি না। / I can't see.",
+     "আমি একমত। / I agree."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u07-q03",
@@ -1788,11 +1788,11 @@
      "en": "würde + infinitive (sprechen) at the end."
     },
     "options": [
+     "wurde",
      "werde",
-     "würde",
-     "wurde"
+     "würde"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u07-q07",
@@ -1826,11 +1826,11 @@
      "en": "Da hast du recht, aber …"
     },
     "options": [
-     "Das ist falsch.",
      "Da hast du recht, aber …",
-     "Egal."
+     "Egal.",
+     "Das ist falsch."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u07-q09",
@@ -1846,11 +1846,11 @@
     },
     "tts": "Ich habe eine Idee: Wir könnten am Freitag zusammen kochen, statt ins Restaurant zu gehen.",
     "options": [
+     "ins Kino gehen",
      "ins Restaurant gehen",
-     "zusammen kochen",
-     "ins Kino gehen"
+     "zusammen kochen"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u07-q10",
@@ -1866,11 +1866,11 @@
     },
     "tts": "Ich bleibe lieber in der Stadt, wegen der Arbeit und der guten Verbindungen.",
     "options": [
+     "wegen der billigen Mieten",
      "wegen der Natur",
-     "wegen der Arbeit und der Verbindungen",
-     "wegen der billigen Mieten"
+     "wegen der Arbeit und der Verbindungen"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u07-q11",

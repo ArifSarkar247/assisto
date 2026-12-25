@@ -1018,11 +1018,11 @@
       "en": "Masculine genitive: des Mannes."
      },
      "options": [
+      "das Auto der Mannes",
       "das Auto des Mann",
-      "das Auto des Mannes",
-      "das Auto der Mannes"
+      "das Auto des Mannes"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u10-g-x4",
@@ -1162,11 +1162,11 @@
       "en": "He saw at home what plastic does in water."
      },
      "options": [
-      "Weil er Geld verdienen wollte.",
       "Weil er in seiner Heimat Plastik im Wasser gesehen hat.",
-      "Weil die Stadt es wollte."
+      "Weil die Stadt es wollte.",
+      "Weil er Geld verdienen wollte."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u10-r-x3",
@@ -1181,11 +1181,11 @@
       "en": "It provides sacks and collects the rubbish."
      },
      "options": [
+      "Sie macht nichts.",
       "Sie bezahlt die Helfer.",
-      "Sie gibt Säcke und holt den Müll ab.",
-      "Sie macht nichts."
+      "Sie gibt Säcke und holt den Müll ab."
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1319,11 +1319,11 @@
      },
      "tts": "Beim Kochen immer einen Deckel benutzen. Das spart fast die Hälfte der Energie.",
      "options": [
-      "ein Zehntel",
       "fast die Hälfte",
-      "alles"
+      "alles",
+      "ein Zehntel"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u10-h-x3",
@@ -1339,11 +1339,11 @@
      },
      "tts": "Eine Familie mit vier Personen kann so im Jahr bis zu 300 Euro sparen.",
      "options": [
-      "30 Euro",
       "300 Euro",
-      "3000 Euro"
+      "3000 Euro",
+      "30 Euro"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1559,11 +1559,11 @@
      "en": "Überschwemmung = flood."
     },
     "options": [
-     "বন্যা / flood",
      "খরা / drought",
-     "ঝড় / storm"
+     "ঝড় / storm",
+     "বন্যা / flood"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u10-q02",
@@ -1665,11 +1665,11 @@
      "en": "wegen + genitive."
     },
     "options": [
+     "für",
      "mit",
-     "wegen",
-     "für"
+     "wegen"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u10-q08",
@@ -1757,11 +1757,11 @@
      "en": "Only weekdays 8–20; not on Sunday or at night."
     },
     "options": [
+     "am Freitag um 15 Uhr",
      "am Montag um 10 Uhr",
-     "am Sonntag",
-     "am Freitag um 15 Uhr"
+     "am Sonntag"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u10-q13",

@@ -1171,11 +1171,11 @@
       "en": "when the customer has received the contract documents."
      },
      "options": [
-      "am Tag des Anrufs",
       "wenn der Kunde die Unterlagen bekommen hat",
-      "nach einem Monat"
+      "nach einem Monat",
+      "am Tag des Anrufs"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u11-r-x3",
@@ -1190,11 +1190,11 @@
       "en": "Never say \"yes\" immediately; ask for offers in writing."
      },
      "options": [
+      "Nie Strom sparen.",
       "Am Telefon sofort ja sagen.",
-      "Angebote schriftlich schicken lassen.",
-      "Nie Strom sparen."
+      "Angebote schriftlich schicken lassen."
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1341,11 +1341,11 @@
      },
      "tts": "Das Konto kostet im Monat vier Euro. Wenn jeden Monat mindestens 700 Euro Gehalt eingehen, ist es kostenlos.",
      "options": [
-      "immer",
       "ab 700 Euro Gehalt im Monat",
-      "nie"
+      "nie",
+      "immer"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u11-h-x3",
@@ -1575,11 +1575,11 @@
      "en": "Mahnung = a reminder when a bill is unpaid."
     },
     "options": [
-     "সতর্কতা চিঠি / payment reminder",
      "বেতনের স্লিপ / payslip",
-     "দাওয়াত / invitation"
+     "দাওয়াত / invitation",
+     "সতর্কতা চিঠি / payment reminder"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u11-q02",
@@ -1594,11 +1594,11 @@
      "en": "schriftlich = in writing."
     },
     "options": [
+     "দ্রুত / quickly",
      "মুখে / orally",
-     "লিখিতভাবে / in writing",
-     "দ্রুত / quickly"
+     "লিখিতভাবে / in writing"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u11-q03",
@@ -1662,11 +1662,11 @@
      "en": "In an address: Herrn."
     },
     "options": [
-     "An Herr Müller",
      "An Herrn Müller",
-     "An Herren Müller"
+     "An Herren Müller",
+     "An Herr Müller"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u11-q07",
@@ -1720,11 +1720,11 @@
     },
     "tts": "Bitte überweisen Sie den Betrag von 89 Euro bis zum 20. Juni.",
     "options": [
+     "bis zum 20. Juli",
      "bis zum 2. Juni",
-     "bis zum 20. Juni",
-     "bis zum 20. Juli"
+     "bis zum 20. Juni"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u11-q10",
@@ -1740,11 +1740,11 @@
     },
     "tts": "Sie können den Vertrag innerhalb von 14 Tagen ohne Grund widerrufen.",
     "options": [
+     "30 Tage",
      "7 Tage",
-     "14 Tage",
-     "30 Tage"
+     "14 Tage"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u11-q11",
@@ -1773,11 +1773,11 @@
      "en": "45 + 5 = 50 euros."
     },
     "options": [
-     "45 €",
      "50 €",
-     "5 €"
+     "5 €",
+     "45 €"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u11-q13",

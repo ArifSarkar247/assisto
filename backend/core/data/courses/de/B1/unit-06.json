@@ -1153,11 +1153,11 @@
       "en": "Plural (zwei Personen) → wurden."
      },
      "options": [
+      "Zwei Personen werden verletzt worden.",
       "Zwei Personen wurde verletzt.",
-      "Zwei Personen wurden verletzt.",
-      "Zwei Personen werden verletzt worden."
+      "Zwei Personen wurden verletzt."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u06-g-x4",
@@ -1432,11 +1432,11 @@
      },
      "tts": "In Köln ist gestern ein neuer Radweg eröffnet worden. Er ist zwölf Kilometer lang und führt vom Zentrum bis zum Flughafen.",
      "options": [
+      "eine Brücke",
       "ein Flughafen",
-      "ein Radweg",
-      "eine Brücke"
+      "ein Radweg"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u06-h-x2",
@@ -1452,11 +1452,11 @@
      },
      "tts": "In Hamburg wurden heute Morgen bei einem Brand in einem Wohnhaus zwei Personen leicht verletzt.",
      "options": [
+      "zwölf Personen",
       "niemand",
-      "zwei Personen",
-      "zwölf Personen"
+      "zwei Personen"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u06-h-x3",
@@ -1709,11 +1709,11 @@
      "en": "löschen = to delete."
     },
     "options": [
-     "সেভ করা / to save",
      "মুছে ফেলা / to delete",
-     "শেয়ার করা / to share"
+     "শেয়ার করা / to share",
+     "সেভ করা / to save"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u06-q03",
@@ -1728,11 +1728,11 @@
      "en": "Falschmeldung = fake news item."
     },
     "options": [
-     "এটা ভুয়া খবর। / That is fake news.",
      "এটা পুরোনো খবর। / That is old news.",
-     "এটা ভালো খবর। / That is good news."
+     "এটা ভালো খবর। / That is good news.",
+     "এটা ভুয়া খবর। / That is fake news."
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u06-q04",
@@ -1815,11 +1815,11 @@
      "en": "Meiner Meinung nach … = in my opinion …."
     },
     "options": [
-     "Meiner Meinung nach …",
      "Laut der Zeitung …",
-     "Gute Besserung …"
+     "Gute Besserung …",
+     "Meiner Meinung nach …"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u06-q09",
@@ -1835,11 +1835,11 @@
     },
     "tts": "Stell dir vor, gestern ist vor dem Supermarkt mein Fahrrad gestohlen worden!",
     "options": [
-     "mein Handy",
      "mein Fahrrad",
-     "mein Auto"
+     "mein Auto",
+     "mein Handy"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-b1-u06-q10",
@@ -1855,11 +1855,11 @@
     },
     "tts": "Die Sendung über Bangladesch läuft jeden Donnerstag um 20 Uhr im dritten Programm.",
     "options": [
+     "Donnerstag um 22 Uhr",
      "Dienstag um 20 Uhr",
-     "Donnerstag um 20 Uhr",
-     "Donnerstag um 22 Uhr"
+     "Donnerstag um 20 Uhr"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u06-q11",
@@ -1888,11 +1888,11 @@
      "en": "Bahnverkehr unterbrochen = trains were stopped."
     },
     "options": [
-     "Die Züge fuhren zwei Stunden nicht.",
      "Ein neuer Bahnhof wurde gebaut.",
-     "Die Tickets wurden billiger."
+     "Die Tickets wurden billiger.",
+     "Die Züge fuhren zwei Stunden nicht."
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u06-q13",

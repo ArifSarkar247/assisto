@@ -1040,11 +1040,11 @@
       "en": "Repeated → wenn."
      },
      "options": [
-      "Als ich Zeit habe, lese ich.",
       "Wenn ich Zeit habe, lese ich.",
-      "Nachdem ich Zeit habe, lese ich."
+      "Nachdem ich Zeit habe, lese ich.",
+      "Als ich Zeit habe, lese ich."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u12-g-x4",
@@ -1190,11 +1190,11 @@
       "en": "She came exactly on time."
      },
      "options": [
+      "Sie kam nicht.",
       "Sie kam eine Stunde zu spät.",
-      "Sie kam genau pünktlich.",
-      "Sie kam nicht."
+      "Sie kam genau pünktlich."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u12-r-x3",
@@ -1209,11 +1209,11 @@
       "en": "Getting involved in a women's association and finding friends."
      },
      "options": [
+      "eine warme Jacke",
       "ein neuer Job",
-      "ein Verein und neue Freunde",
-      "eine warme Jacke"
+      "ein Verein und neue Freunde"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1334,11 +1334,11 @@
      },
      "tts": "Wir haben Eid gefeiert. Nachdem wir einen Monat gefastet hatten, war das ein großes Fest.",
      "options": [
+      "einen Geburtstag",
       "Weihnachten",
-      "Eid",
-      "einen Geburtstag"
+      "Eid"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-b1-u12-h-x2",
@@ -1354,11 +1354,11 @@
      },
      "tts": "Ja, die Kinder bekommen neue Kleidung und ein bisschen Geld.",
      "options": [
-      "Spielzeug",
       "neue Kleidung und Geld",
-      "einen Baum"
+      "einen Baum",
+      "Spielzeug"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-b1-u12-h-x3",
@@ -1374,11 +1374,11 @@
      },
      "tts": "Und alle essen zusammen Semai, das ist eine süße Speise mit Milch.",
      "options": [
+      "ein Getränk",
       "eine scharfe Suppe",
-      "eine süße Speise mit Milch",
-      "ein Getränk"
+      "eine süße Speise mit Milch"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1579,11 +1579,11 @@
      "en": "Heimweh = homesickness."
     },
     "options": [
+     "বাড়ির কাজ / housework",
      "দেশের জন্য মন কেমন / homesickness",
-     "মাথাব্যথা / headache",
-     "বাড়ির কাজ / housework"
+     "মাথাব্যথা / headache"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-b1-u12-q02",
@@ -1598,11 +1598,11 @@
      "en": "sich gewöhnen an = to get used to."
     },
     "options": [
+     "পরিচিত হওয়া / to get to know",
      "মনে পড়া / to remember",
-     "অভ্যস্ত হওয়া / to get used to",
-     "পরিচিত হওয়া / to get to know"
+     "অভ্যস্ত হওয়া / to get used to"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-b1-u12-q03",
@@ -1617,11 +1617,11 @@
      "en": "Missverständnis = misunderstanding."
     },
     "options": [
-     "ভুল বোঝাবুঝি / misunderstanding",
      "ঝগড়া / quarrel",
-     "বন্ধুত্ব / friendship"
+     "বন্ধুত্ব / friendship",
+     "ভুল বোঝাবুঝি / misunderstanding"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u12-q04",
@@ -1704,11 +1704,11 @@
      "en": "Eid Mubarak = happy Eid."
     },
     "options": [
-     "Eid Mubarak!",
      "Gute Besserung!",
-     "Herzliches Beileid!"
+     "Herzliches Beileid!",
+     "Eid Mubarak!"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-b1-u12-q09",
