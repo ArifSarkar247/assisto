@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../api.dart';
 import '../family_alerts_api.dart';
+import '../offline/net_switch.dart'; // netswitch
 import '../sosat_api.dart';
 
 /// fcsos — Family Care v3 SOS sender (SCREEN 2) + receiver (SCREEN 3).
@@ -45,7 +46,9 @@ class HttpFcSosApi implements FcSosApi {
 
   @override
   Future<Map<String, dynamic>> resolve({required bool mistake}) =>
-      c.postJson('/family/sos/resolve', {'reason': mistake ? 'mistake' : 'safe'});
+      // netswitch: re-sent at once on a new network (resolving is a state)
+      safetyRetry(() => c.postJson(
+          '/family/sos/resolve', {'reason': mistake ? 'mistake' : 'safe'}));
 
   @override
   Future<Map<String, dynamic>> status() => c.getJson('/family/sos/status');

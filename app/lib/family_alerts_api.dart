@@ -1,4 +1,5 @@
 import 'api.dart';
+import 'offline/net_switch.dart'; // netswitch
 
 /// family100 — family alerts delivered by SERVER push (core/family_alerts.py).
 ///
@@ -19,16 +20,18 @@ extension FamilyAlertsApi on ApiClient {
     required String source,
     required String clientId,
   }) =>
-      postJson('/family/sos', {
-        if (lat != null) 'lat': lat,
-        if (lng != null) 'lng': lng,
-        'source': source,
-        'client_id': clientId,
-      });
+      // netswitch: never waits on a socket the network switch killed — a new
+      // network re-sends at once with the SAME press id (one SOS, ever)
+      safetyRetry(() => postJson('/family/sos', {
+            if (lat != null) 'lat': lat,
+            if (lng != null) 'lng': lng,
+            'source': source,
+            'client_id': clientId,
+          }));
 
   /// "I'm safe now" — tells everyone who got the SOS.
   Future<Map<String, dynamic>> familySosResolve() =>
-      postJson('/family/sos/resolve');
+      safetyRetry(() => postJson('/family/sos/resolve')); // idempotent state
 
   Future<Map<String, dynamic>> familyAlerts() => getJson('/family/alerts');
 

@@ -1,4 +1,6 @@
 import '../api.dart';
+import '../family_alerts_api.dart' show newSosClientId; // netswitch
+import '../offline/net_switch.dart'; // netswitch
 
 /// Safe Journey & Personal Safety API surface.
 ///
@@ -61,20 +63,24 @@ extension JourneyApi on ApiClient {
 
   /// Mark arrived ("I'm safe") — auto or manual. POST /journey/<id>/arrived
   Future<void> journeyArrived(int id) =>
-      postJson('/journey/$id/arrived', const {});
+      safetyRetry(() => postJson('/journey/$id/arrived', const {}));
 
   /// qjourney (owner V2): "I've arrived" with the phone's fresh fix. The
   /// server checks it (distance + earliest possible time): an unusual
   /// arrival answers {arrival: 'unusual'} or 400 {pin: 'required'} when a
   /// safety PIN is set — never "arrived safely".
   Future<Map<String, dynamic>> journeyArrivedChecked(int id,
-          {double? lat, double? lng, double? acc, String? pin}) =>
-      postJson('/journey/$id/arrived', {
-        if (lat != null && lng != null) 'lat': lat,
-        if (lat != null && lng != null) 'lng': lng,
-        if (acc != null) 'acc': acc,
-        if (pin != null) 'pin': pin,
-      });
+          {double? lat, double? lng, double? acc, String? pin}) {
+    Future<Map<String, dynamic>> send() => postJson('/journey/$id/arrived', {
+          if (lat != null && lng != null) 'lat': lat,
+          if (lat != null && lng != null) 'lng': lng,
+          if (acc != null) 'acc': acc,
+          if (pin != null) 'pin': pin,
+        });
+    // netswitch: re-sent on a new network — but never a PIN try (a wrong
+    // PIN counted twice could lock the traveller out)
+    return pin == null ? safetyRetry(send) : send();
+  }
 
   /// Stop a journey early (not at destination). Starts the privacy
   /// auto-delete clock. POST /journey/<id>/stop {pin?} — pin is validated
@@ -85,7 +91,7 @@ extension JourneyApi on ApiClient {
   /// Answer the overdue "Are you OK?" prompt to clear the alert path.
   /// POST /journey/<id>/respond {ok:true}
   Future<void> journeyRespondOk(int id) =>
-      postJson('/journey/$id/respond', const {'ok': true});
+      safetyRetry(() => postJson('/journey/$id/respond', const {'ok': true}));
 
   /// item 5: the full trip timeline watchers see (last known locations +
   /// events). GET /journey/<id>/timeline
@@ -102,14 +108,20 @@ extension JourneyApi on ApiClient {
     double? lng,
     bool silent = false,
     bool siren = false,
-  }) =>
-      postJson('/journey/sos', {
-        if (journeyId != null) 'journey_id': journeyId,
-        if (lat != null) 'lat': lat,
-        if (lng != null) 'lng': lng,
-        'silent': silent,
-        'siren': siren,
-      });
+    String? clientId,
+  }) {
+    // netswitch: ONE press id for every try (the server rings the family
+    // once per id — core/family_alerts.sos), re-sent at once on a new network
+    final cid = clientId ?? newSosClientId();
+    return safetyRetry(() => postJson('/journey/sos', {
+          if (journeyId != null) 'journey_id': journeyId,
+          if (lat != null) 'lat': lat,
+          if (lng != null) 'lng': lng,
+          'silent': silent,
+          'siren': siren,
+          'client_id': cid,
+        }));
+  }
 
   /// Store the hashed normal + duress PINs (server hashes; raw never stored).
   /// A duress PIN that differs from the normal one triggers the silent alert.

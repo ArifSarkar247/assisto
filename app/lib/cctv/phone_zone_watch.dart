@@ -15,6 +15,7 @@
 import 'dart:typed_data';
 
 import 'detect_rules.dart';
+import 'phone_intrusion.dart';
 
 /// The motion grid turned like the alert photo (clockwise, as
 /// phonecam_rec_logic.yuvToJpeg turns the frame by the sensor orientation),
@@ -44,6 +45,9 @@ import 'detect_rules.dart';
 class PhoneZoneWatch {
   final ZoneRules rules = ZoneRules();
   final TamperCheck tamper = TamperCheck();
+  /// cctv-c: restricted-zone intrusion (foot point, periodic check, zoomed
+  /// second look) — off unless the camera's tuning says phone_intrusion.
+  final PhoneIntrusion intrusion = PhoneIntrusion();
   final DateTime Function() now;
   double? lastCheck;
   double? _lastPatch;
@@ -71,6 +75,7 @@ class PhoneZoneWatch {
       _maskCache.clear();
       _boolCache.clear();
       rules.configureFromJson(zc);
+      intrusion.configure(zc, tuning: (c['tuning'] as Map?) ?? const {});
       final cd = (c['tuning'] as Map?)?['cooldown_s'];
       if (cd is num) cooldownS = cd.toDouble();
       return;

@@ -110,16 +110,26 @@ class ApiGroupSignaling implements GroupSignaling, GroupNetworkHints {
   // `.catchError((_) {})` in the controller throw "the error handler must
   // return a value of the future's type" when a signal failed (calls2emu
   // 50923749207: an uncaught ArgumentError during a network drop).
+  /// netswitch: a leg's negotiation steps run one at a time, and each one
+  /// awaits its signal. A signal POST written on a socket a network switch
+  /// killed waited up to 75 s (the HTTP bound for a POST) and froze the
+  /// whole leg behind it. The server answers rt/send in well under a second;
+  /// after this the step goes on (the answerer asks again if an offer was
+  /// really lost).
+  static const signalWait = Duration(seconds: 10);
+
   @override
   Future<void> signal(int legId, String kind, Map<String, dynamic> data) async {
-    await transport.send(
-        'call.signal', {'call_id': legId, 'kind': kind, 'data': data});
+    await transport
+        .send('call.signal', {'call_id': legId, 'kind': kind, 'data': data})
+        .timeout(signalWait);
   }
 
   @override
   Future<void> event(int legId, String event, {bool? relayed}) async {
     await calls.api.postJson('/circle/calls/$legId/event',
-        {'event': event, if (relayed != null) 'relayed': relayed});
+        {'event': event, if (relayed != null) 'relayed': relayed}).timeout(
+        signalWait);
   }
 
   static Map<String, dynamic> _env(RealtimeEvent e) =>
@@ -145,6 +155,9 @@ class ApiGroupSignaling implements GroupSignaling, GroupNetworkHints {
 
   @override
   void networkChanged(String kind) {
+    // netswitch: new network -> no request may go out on an old socket,
+    // and the poll stuck on one is abandoned (see the two methods)
+    calls.api.resetConnections();
     unawaited(transport.networkChanged());
   }
 

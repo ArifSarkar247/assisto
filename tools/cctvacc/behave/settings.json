@@ -20,6 +20,56 @@
    "cfg": {
     "crowd_tiles_s": 2.0
    }
+  },
+  "tiles1": {
+   "cfg": {
+    "crowd_tiles_s": 1.0
+   }
+  },
+  "top1": {
+   "cfg": {
+    "crowd_tiles_s": 1.0,
+    "crowd_tiles_mode": "top"
+   }
+  },
+  "far1": {
+   "cfg": {
+    "crowd_tiles_s": 1.0,
+    "crowd_tiles_mode": "far"
+   }
+  },
+  "small15": {
+   "mod": {
+    "shopbox.detect_rules.CROWD_SMALL_SCORE": 0.15
+   }
+  },
+  "small20": {
+   "mod": {
+    "shopbox.detect_rules.CROWD_SMALL_SCORE": 0.2
+   }
+  },
+  "small25": {
+   "mod": {
+    "shopbox.detect_rules.CROWD_SMALL_SCORE": 0.25
+   }
+  },
+  "top1_small20": {
+   "cfg": {
+    "crowd_tiles_s": 1.0,
+    "crowd_tiles_mode": "top"
+   },
+   "mod": {
+    "shopbox.detect_rules.CROWD_SMALL_SCORE": 0.2
+   }
+  },
+  "far1_small20": {
+   "cfg": {
+    "crowd_tiles_s": 1.0,
+    "crowd_tiles_mode": "far"
+   },
+   "mod": {
+    "shopbox.detect_rules.CROWD_SMALL_SCORE": 0.2
+   }
   }
  },
  "fight": {
@@ -30,5 +80,45 @@
  },
  "pocket": {
   "naive": {}
+ },
+ "_doc_c": "cctv-c: 'phone' = the phone-as-camera replay (phone_replay.dart: the phone's own intrusion code, app/lib/cctv/phone_intrusion.dart); 'before' (evaluate.py) = the phone as shipped (no zone rule: a person alert for anyone). crowd: tile modes (analyzer CROWD_TILES_MODE all / top / far) and the far-people count calibration (detect_rules CROWD_SMALL_SCORE).",
+ "phone": {
+  "port_centroid": {
+   "intrusion": true,
+   "zone_point": "centroid",
+   "check_s": 0,
+   "zoom": false
+  },
+  "foot_only": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 0,
+   "zoom": false
+  },
+  "foot_check1": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 1.0,
+   "zoom": false
+  },
+  "after": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 1.0,
+   "zoom": true
+  },
+  "after_check2": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 2.0,
+   "zoom": true
+  },
+  "after_check2_c1": {
+   "intrusion": true,
+   "zone_point": "foot",
+   "check_s": 2.0,
+   "zoom": true,
+   "confirm": 1
+  }
  }
 }

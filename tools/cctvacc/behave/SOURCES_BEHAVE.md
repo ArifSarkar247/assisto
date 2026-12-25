@@ -13,6 +13,11 @@ keypoints and pixel changes; it never identifies anyone, never uses a face.
 | Bus Violence | fight (scuffle) | CC BY 4.0 | L. Ciampi, P. Foszner, N. Messina, M. Staniszewski, C. Gennaro, F. Falchi, G. Serao, M. Cogiel, D. Golba, A. Szczęsna, G. Amato — "Bus Violence: a large-scale benchmark for video violence detection in public transport", Zenodo, doi:10.5281/zenodo.7044203 | https://zenodo.org/records/7044203 |
 | Shoplifting / normal ("Development of Dataset for Detection of Various Events") | theft (possible concealment), hand to pocket | CC BY 4.0 | the authors listed on the Zenodo record, doi:10.5281/zenodo.10149996 | https://zenodo.org/records/10149996 |
 | RTMPose-t (model, not data) | body keypoints for the pocket rule | Apache-2.0 | OpenMMLab MMPose | `sets.json` → `pose_model` (SHA-256 pinned) |
+| X3D-XS (model, not data) | fight: video model; cctv-c exports it to ONNX on CI for the Shop Box (`x3d_export.py`, artifact only, never committed) | Apache-2.0 | Facebook AI Research, PyTorchVideo model zoo (X3D: Feichtenhofer, CVPR 2020) | `https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/X3D_XS.pyth` (SHA-256 pinned in `cctv-behave.yml`) |
+
+cctv-c: the fight heads (`fight_head.json`, two small logistic regressions)
+are fit on the Bus Violence **development** half only (credit above) and are
+a CI artifact; the Shop Box code that uses them is `edge/shopbox/shopbox/fight.py`.
 
 ## Splits (tuning never sees the reported half)
 

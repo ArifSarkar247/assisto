@@ -144,6 +144,8 @@ class ApiCallSignaling implements CallSignaling, RealtimeHints {
 
   @override
   void networkChanged(String kind) {
+    // netswitch: drop the old network's keep-alive sockets first
+    api.resetConnections();
     unawaited(transport.networkChanged());
   }
 }

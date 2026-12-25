@@ -53,7 +53,7 @@ from .config import CameraConfig, DetectionConfig
 from .hours import Hours, Schedule, get_tz
 from .motion import MotionDetector, MotionResult
 from .night import NIGHT_SPREAD_MAX, NightConfirm, frame_stats, model_input
-from .zoomtile import TILE_FRAC, tile_boxes, zone_crop  # noqa: F401 (re-exported)
+from .zoomtile import TILE_FRAC, far_boxes, tile_boxes, zone_crop  # noqa: F401 (re-exported)
 from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
                    normalize_polygon, point_in_polygon, segments_cross, zone_mask)
 
@@ -77,6 +77,12 @@ ZOOM_MAX_AREA = 0.35
 # found on the held-out cameras but many more false crowds on the
 # development cameras, so it stays OFF (an option, not the default).
 CROWD_TILES_S = 0.0
+# cctv-c: which tiles that pass runs: "all" (the 4 overlapping 2 x 2 tiles,
+# cctv-b), "top" (only the top row: far people are at the top of a fixed
+# CCTV picture), "far" (3 smaller tiles across the top band, a ~2.5x zoom
+# there: zoomtile.far_boxes). Measured on MEVA (CI); see
+# owner_actions/CCTV_BENCH_24DEC_BN.md.
+CROWD_TILES_MODE = "all"
 TILE_NMS_IOU = 0.5
 TILE_CONTAIN = 0.6           # a tile box this much inside a kept box = the same person
 TILE_MAX_H = 1.0             # only tile boxes up to this tall are added
@@ -654,7 +660,11 @@ class CameraAnalyzer:
                    for z in self.zrules.zones)
 
     def _tile_boxes(self, frame, score_thr):
-        return tile_boxes(self.detector, frame, score_thr)
+        mode = getattr(self.cfg, "crowd_tiles_mode", CROWD_TILES_MODE)
+        if mode == "far":
+            return far_boxes(self.detector, frame, score_thr)
+        return tile_boxes(self.detector, frame, score_thr,
+                          which=(0, 1) if mode == "top" else None)
 
     @staticmethod
     def _inside_restricted(poly, zmode, dets, zpts) -> bool:

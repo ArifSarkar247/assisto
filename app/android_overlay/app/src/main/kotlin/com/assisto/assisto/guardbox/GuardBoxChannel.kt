@@ -3,6 +3,8 @@ package com.assisto.assisto.guardbox
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapRegionDecoder
+import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -32,6 +34,10 @@ import java.util.concurrent.Executors
  *     claheTiles / gammaTarget — a night bitmap is enhanced before the model
  *     with the SAME integer / double maths as night.py enhance().
  *                                        normalised 0..1, COCO class 0 only
+ *     cctv-c: optional crop [x1, y1, x2, y2] (0..1) — the model runs on that
+ *     region of the photo only (decoded with BitmapRegionDecoder, zoomed to
+ *     416), the restricted zone's "second look"; the boxes come back in
+ *     WHOLE-photo coordinates.
  *   close()                           -> frees the session
  *
  * LAZY + CRASH-GUARDED: nothing is created until the first detect(); every
@@ -65,6 +71,7 @@ object GuardBoxChannel {
                     val model = call.argument<String>("model") ?: ""
                     val jpeg = call.argument<ByteArray>("jpeg")
                     val thr = (call.argument<Double>("thr") ?: 0.45).toFloat()
+                    val crop = call.argument<List<Double>>("crop")
                     val night = NightRule(
                         call.argument<Double>("thrNight")?.toFloat(),
                         (call.argument<Double>("nightSpread") ?: 10.0).toFloat(),
@@ -76,7 +83,7 @@ object GuardBoxChannel {
                     worker.execute {
                         val out: Map<String, Any?> = try {
                             if (jpeg == null || model.isEmpty()) mapOf("ok" to false, "error" to "args")
-                            else detect(model, jpeg, thr, night)
+                            else detect(model, jpeg, thr, night, crop)
                         } catch (t: Throwable) {
                             mapOf("ok" to false, "error" to t.javaClass.simpleName)
                         }
@@ -262,16 +269,41 @@ object GuardBoxChannel {
         return spread < rule.spreadMax || luma < rule.lumaMax
     }
 
-    private fun detect(model: String, jpeg: ByteArray, thrDay: Float, rule: NightRule): Map<String, Any?> {
+    private fun detect(model: String, jpeg: ByteArray, thrDay: Float, rule: NightRule,
+                       crop: List<Double>? = null): Map<String, Any?> {
         val t0 = SystemClock.elapsedRealtime()
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return mapOf("ok" to false, "error" to "decode")
+        // cctv-c: the region to look at (whole photo by default), in pixels
+        val fw = bounds.outWidth
+        val fh = bounds.outHeight
+        var rx1 = 0
+        var ry1 = 0
+        var rx2 = fw
+        var ry2 = fh
+        if (crop != null && crop.size >= 4) {
+            rx1 = (crop[0] * fw).toInt().coerceIn(0, fw - 2)
+            ry1 = (crop[1] * fh).toInt().coerceIn(0, fh - 2)
+            rx2 = (crop[2] * fw).toInt().coerceIn(rx1 + 2, fw)
+            ry2 = (crop[3] * fh).toInt().coerceIn(ry1 + 2, fh)
+        }
+        val region = crop != null && crop.size >= 4
         var sample = 1
-        while (bounds.outWidth / (sample * 2) >= SIDE && bounds.outHeight / (sample * 2) >= SIDE) sample *= 2
-        val src = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size,
-            BitmapFactory.Options().apply { inSampleSize = sample })
-            ?: return mapOf("ok" to false, "error" to "decode")
+        while ((rx2 - rx1) / (sample * 2) >= SIDE && (ry2 - ry1) / (sample * 2) >= SIDE) sample *= 2
+        val src = (if (region) {
+            @Suppress("DEPRECATION")
+            val dec = BitmapRegionDecoder.newInstance(jpeg, 0, jpeg.size, false)
+                ?: return mapOf("ok" to false, "error" to "decode")
+            try {
+                dec.decodeRegion(Rect(rx1, ry1, rx2, ry2), BitmapFactory.Options().apply { inSampleSize = sample })
+            } finally {
+                dec.recycle()
+            }
+        } else {
+            BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size,
+                BitmapFactory.Options().apply { inSampleSize = sample })
+        }) ?: return mapOf("ok" to false, "error" to "decode")
         val w = src.width
         val h = src.height
         val r = minOf(SIDE.toFloat() / h, SIDE.toFloat() / w)
@@ -322,9 +354,16 @@ object GuardBoxChannel {
             }
         }
         val kept = nms(boxes, 0.45f)
+        // cctv-c: 0..1 of the region -> 0..1 of the whole photo
+        val ox = rx1.toDouble() / fw
+        val oy = ry1.toDouble() / fh
+        val sx = (rx2 - rx1).toDouble() / fw
+        val sy = (ry2 - ry1).toDouble() / fh
         val list = kept.map { b ->
-            listOf((b[0] / w).toDouble().coerceIn(0.0, 1.0), (b[1] / h).toDouble().coerceIn(0.0, 1.0),
-                (b[2] / w).toDouble().coerceIn(0.0, 1.0), (b[3] / h).toDouble().coerceIn(0.0, 1.0),
+            listOf(ox + sx * (b[0] / w).toDouble().coerceIn(0.0, 1.0),
+                oy + sy * (b[1] / h).toDouble().coerceIn(0.0, 1.0),
+                ox + sx * (b[2] / w).toDouble().coerceIn(0.0, 1.0),
+                oy + sy * (b[3] / h).toDouble().coerceIn(0.0, 1.0),
                 b[4].toDouble())
         }
         return mapOf("ok" to true, "boxes" to list, "ms" to (SystemClock.elapsedRealtime() - t0),

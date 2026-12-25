@@ -157,6 +157,39 @@
         "meva_false_per_hour": 0.0,
         "run": "51741304585",
         "model": "bench only: optical-flow head + X3D-XS head, threshold picked on dev; recall too low to ship"
+      },
+      "shopbox_edge": {
+        "set": "Bus Violence held-out (280 clips) + MEVA 1 camera-hour, through edge/shopbox/shopbox/fight.py",
+        "precision": 0.947,
+        "p_ci": [
+          0.754,
+          0.991
+        ],
+        "recall": 0.129,
+        "r_ci": [
+          0.083,
+          0.194
+        ],
+        "tp": 18,
+        "fp": 1,
+        "fn": 122,
+        "tn": 139,
+        "meva_false_per_hour": 1.0,
+        "window_s": 1.6,
+        "gate": 0.6,
+        "thr": 0.8,
+        "cost_ms": {
+          "flow_per_frame_linux_ci": 8.8,
+          "person_model_per_frame_linux_ci": 13.7,
+          "x3d_per_run_linux_ci": 55.0,
+          "x3d_per_frame_with_gate_linux_ci": 0.17,
+          "x3d_runs_gated_out_share": 0.963,
+          "flow_per_frame_windows_ci": 12.8,
+          "x3d_per_run_windows_ci": 91.5
+        },
+        "model": "X3D-XS ONNX (opset 17, max |diff| vs torch 9.7e-8, sha256 dcd5287e..., CI artifact only) + flow gate + heads fit on the dev half",
+        "run": "51791506223",
+        "note": "lower 95% bound 0.754 < bar 0.9: label stays OFF; recall too low"
       }
     },
     "theft_concealment": {
@@ -197,5 +230,15 @@
         "note": "hands go to pockets all the time: 264 times per camera-hour on ordinary CCTV"
       }
     }
+  },
+  "_doc_restricted": "cctv-b / cctv-c: restricted-zone intrusion, the SAME rule on the Shop Box (analyzer.py ZONE_POINT, RESTRICTED_CHECK_S, RESTRICTED_ZOOM, ZOOM_MAX_AREA, zoomtile.zone_crop pad) and the phone used as a camera (app/lib/cctv/phone_intrusion.dart): the person's FOOT point inside the zone, a model run every check_s without motion (phone: phone_check_s), no confirm-count reset on frames without a model run, a zoomed second look on a zone <= zoom_max_area. Measured by tools/cctvacc/behave (CI); both test suites assert these values.",
+  "restricted": {
+    "zone_point": "foot",
+    "check_s": 1.0,
+    "phone_check_s": 1.0,
+    "zoom": true,
+    "zoom_max_area": 0.35,
+    "zoom_pad": 0.15,
+    "phone_confirm": 2
   }
 }
