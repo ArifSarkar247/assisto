@@ -118,8 +118,8 @@ String mbOfficialLine(BuildContext context, OfficialItem o) {
   return t.mbTcbMatchLine(officialRange(o), o.unit, o.name);
 }
 
-/// 019 (owner): every official price shown carries "সূত্র: TCB, <date>" /
-/// "Source: TCB, <date>". An owner-entered price names its own source + date;
+/// 019 (owner): every official price shown carries the source + date line
+/// (bn and en "Source: TCB, <date>"). An owner-entered price names its own source + date;
 /// a TCB file item takes the list's date ([listDate]). Empty when no date is
 /// known (never a made-up date).
 String officialSourceLine(BuildContext context, OfficialItem o, {String? listDate}) {
