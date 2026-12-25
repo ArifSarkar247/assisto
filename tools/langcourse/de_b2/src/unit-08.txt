@@ -1,0 +1,290 @@
+#U 8
+T সংস্কৃতি, শিল্প আর সাহিত্য | Culture, art and literature
+C বই, সিনেমা, গান, নাটক আর প্রদর্শনী নিয়ে বিস্তারিত মত দিতে আর সমালোচনা লিখতে পারবেন; বাংলাদেশের সংস্কৃতির কোনো দিক জার্মানদের সামনে উপস্থাপন করতে পারবেন; কথ্য জার্মানের Modalpartikel (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon) বুঝতে ও ব্যবহার করতে পারবেন। | Give a detailed opinion on books, films, songs, plays and exhibitions and write a review; present an aspect of Bangladeshi culture to Germans; understand and use the modal particles of spoken German (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon).
+
+#L vocab
+T শব্দ: সাহিত্য আর পড়া | Words: literature and reading
+I B2-তে আপনি শুধু 'বইটা ভালো' বলবেন না — কেন ভালো, গল্পটা কী নিয়ে, কাকে পড়তে বলবেন, সেটাও বলবেন। এই ইউনিটে শিল্প-সাহিত্যের শব্দ আর কথ্য জার্মানের ছোট ছোট শব্দ (ja, doch, mal …) শিখবেন, যেগুলো কথাকে স্বাভাবিক করে। | At B2 you don't just say 'the book is good' — you say why, what the story is about and whom you would recommend it to. In this unit you learn words for art and literature and the little words of spoken German (ja, doch, mal …) that make speech sound natural.
+n die Literatur | ডি লিটেরাটুর | সাহিত্য | literature | f | die Literaturen
+= Ich interessiere mich sehr für die Literatur aus Bangladesch. | বাংলাদেশের সাহিত্যে আমার অনেক আগ্রহ। | I am very interested in literature from Bangladesh.
+n der Roman | ডের রোমান | উপন্যাস | novel | m | die Romane
+= Den Roman habe ich in einer Woche gelesen. | উপন্যাসটা আমি এক সপ্তাহে পড়ে ফেলেছি। | I read the novel in one week.
+n der Autor | ডের আউটোর | লেখক | author | m | die Autoren
+= Der Autor kommt aus einem kleinen Dorf in Bangladesch. | লেখক বাংলাদেশের একটা ছোট গ্রাম থেকে এসেছেন। | The author comes from a small village in Bangladesh.
+n der Schriftsteller | ডের শ্রিফটশটেলার | সাহিত্যিক, লেখক | writer | m | die Schriftsteller
+= Der Schriftsteller lebt seit vielen Jahren in Berlin. | সাহিত্যিক বহু বছর ধরে বার্লিনে থাকেন। | The writer has lived in Berlin for many years.
+n das Gedicht | ডাস গেডিখট | কবিতা | poem | n | die Gedichte
+= In der Schule haben wir viele Gedichte auswendig gelernt. | স্কুলে আমরা অনেক কবিতা মুখস্থ করেছি। | At school we learned many poems by heart.
+n der Dichter | ডের ডিখটার | কবি | poet | m | die Dichter
+= Der Dichter hat auch viele Lieder geschrieben. | কবি অনেক গানও লিখেছেন। | The poet also wrote many songs.
+n die Geschichte | ডি গেশিখটে | গল্প; ইতিহাস | story; history | f | die Geschichten
+= Meine Großmutter hat mir jeden Abend eine Geschichte erzählt. | আমার দাদি প্রতি সন্ধ্যায় আমাকে একটা গল্প শোনাতেন। | My grandmother told me a story every evening.
+n die Handlung | ডি হান্ডলুং | কাহিনি, ঘটনাপ্রবাহ | plot | f | die Handlungen
+= Die Handlung des Films ist sehr spannend. | সিনেমাটার কাহিনি খুব রোমাঞ্চকর। | The plot of the film is very exciting.
+n die Hauptfigur | ডি হাউপ্টফিগুর | প্রধান চরিত্র | main character | f | die Hauptfiguren
+= Die Hauptfigur ist eine junge Ärztin aus Sylhet. | প্রধান চরিত্র সিলেটের একজন তরুণ ডাক্তার। | The main character is a young doctor from Sylhet.
+n das Werk | ডাস ভের্ক | রচনা, শিল্পকর্ম | work (of art) | n | die Werke
+= Seine Werke wurden in viele Sprachen übersetzt. | তাঁর রচনা অনেক ভাষায় অনূদিত হয়েছে। | His works have been translated into many languages.
+v übersetzen | ঊবারজেৎসেন | অনুবাদ করা | to translate | übersetze, übersetzt, übersetzt, übersetzen, übersetzt, übersetzen | übersetzt
+= Kannst du mir den Brief ins Deutsche übersetzen? | তুমি কি চিঠিটা আমাকে জার্মানে অনুবাদ করে দিতে পারবে? | Can you translate the letter into German for me?
+v erscheinen | এয়ারশাইনেন | প্রকাশিত হওয়া | to be published, to appear | erscheine, erscheinst, erscheint, erscheinen, erscheint, erscheinen | erschienen erschien
+= Das Buch ist letztes Jahr auf Deutsch erschienen. | বইটা গত বছর জার্মান ভাষায় প্রকাশিত হয়েছে। | The book was published in German last year.
+v veröffentlichen | ফেয়ারঅ্যোফেন্টলিশেন | প্রকাশ করা | to publish | veröffentliche, veröffentlichst, veröffentlicht, veröffentlichen, veröffentlicht, veröffentlichen | veröffentlicht
+= Sie hat ihre Gedichte im Internet veröffentlicht. | সে তার কবিতাগুলো ইন্টারনেটে প্রকাশ করেছে। | She published her poems on the internet.
+n die Lesung | ডি লেজুং | লেখকের পাঠ-অনুষ্ঠান | (author's) reading | f | die Lesungen
+= Am Freitag gibt es eine Lesung mit dem Autor. | শুক্রবার লেখকের একটা পাঠ-অনুষ্ঠান আছে। | On Friday there is a reading with the author.
+n die Bibliothek | ডি বিব্লিওটেক | গ্রন্থাগার, লাইব্রেরি | library | f | die Bibliotheken
+= In der Bibliothek kann man kostenlos lesen und lernen. | লাইব্রেরিতে বিনা খরচে পড়া আর শেখা যায়। | In the library you can read and study free of charge.
+n das Jahrhundert | ডাস ইয়ারহুন্ডার্ট | শতাব্দী | century | n | die Jahrhunderte
+= Das Gedicht ist mehr als hundert Jahre alt, es kommt aus dem letzten Jahrhundert. | কবিতাটা একশো বছরেরও বেশি পুরোনো, গত শতাব্দীর। | The poem is more than a hundred years old; it comes from the last century.
+n die Fantasie | ডি ফান্টাজী | কল্পনা | imagination | f | die Fantasien
+= Kinder haben sehr viel Fantasie. | শিশুদের অনেক কল্পনাশক্তি থাকে। | Children have a lot of imagination.
+a traurig | ট্রাউরিশ | দুঃখের, মন খারাপ করা | sad
+= Das Ende des Romans ist sehr traurig. | উপন্যাসের শেষটা খুব দুঃখের। | The end of the novel is very sad.
+a beliebt | বেলীপ্ট | জনপ্রিয় | popular
+= Die Lieder des Dichters sind in ganz Bangladesch beliebt. | কবির গান সারা বাংলাদেশে জনপ্রিয়। | The poet's songs are popular all over Bangladesh.
+
+#L vocab
+T শব্দ: শিল্প, মঞ্চ আর গান | Words: art, stage and music
+n die Kunst | ডি কুন্স্ট | শিল্প, শিল্পকলা | art | f | die Künste
+= Moderne Kunst verstehe ich nicht immer. | আধুনিক শিল্প আমি সবসময় বুঝি না। | I don't always understand modern art.
+n der Künstler | ডের ক্যুন্সটলার | শিল্পী | artist | m | die Künstler
+= Viele junge Künstler leben in Berlin. | অনেক তরুণ শিল্পী বার্লিনে থাকেন। | Many young artists live in Berlin.
+n die Ausstellung | ডি আউসশটেলুং | প্রদর্শনী | exhibition | f | die Ausstellungen
+= Die Ausstellung im Museum gibt es noch bis Ende Mai. | জাদুঘরের প্রদর্শনী মে মাসের শেষ পর্যন্ত চলবে। | The exhibition in the museum is on until the end of May.
+n das Gemälde | ডাস গেমেল্ডে | চিত্রকর্ম, আঁকা ছবি | painting | n | die Gemälde
+= Das Gemälde zeigt einen Fluss am Abend. | চিত্রকর্মটায় সন্ধ্যার একটা নদী দেখানো হয়েছে। | The painting shows a river in the evening.
+n das Theater | ডাস টেয়াটার | থিয়েটার, নাট্যশালা | theatre | n | die Theater
+= Am Samstag gehen wir ins Theater. | শনিবার আমরা থিয়েটারে যাচ্ছি। | On Saturday we are going to the theatre.
+n die Bühne | ডি ব্যুনে | মঞ্চ | stage | f | die Bühnen
+= Auf der Bühne stehen heute nur zwei Personen. | আজ মঞ্চে মাত্র দুজন মানুষ। | Today there are only two people on stage.
+n das Publikum | ডাস পুব্লিকুম | দর্শক-শ্রোতা | audience | n | -
+= Das Publikum war begeistert und hat lange geklatscht. | দর্শকরা মুগ্ধ ছিলেন আর অনেকক্ষণ হাততালি দিয়েছেন। | The audience was thrilled and clapped for a long time.
+v klatschen | ক্লাচেন | হাততালি দেওয়া | to clap | klatsche, klatschst, klatscht, klatschen, klatscht, klatschen | geklatscht
+= Am Ende des Konzerts klatschen alle. | কনসার্টের শেষে সবাই হাততালি দেয়। | At the end of the concert everyone claps.
+n die Aufführung | ডি আউফফ্যুরুং | মঞ্চায়ন, পরিবেশনা | performance | f | die Aufführungen
+= Die Aufführung dauert zwei Stunden mit einer Pause. | পরিবেশনাটা বিরতিসহ দুই ঘণ্টা চলে। | The performance lasts two hours with an interval.
+n der Schauspieler | ডের শাউশপীলার | অভিনেতা | actor | m | die Schauspieler
+= Der Schauspieler spielt die Rolle sehr gut. | অভিনেতা চরিত্রটা খুব ভালো করছেন। | The actor plays the role very well.
+n die Rolle | ডি রোলে | চরিত্র, ভূমিকা | role | f | die Rollen
+= In dem Film spielt sie die Rolle einer Lehrerin. | সিনেমাটায় সে একজন শিক্ষিকার চরিত্রে অভিনয় করছে। | In the film she plays the role of a teacher.
+n die Szene | ডি স্ৎসেনে | দৃশ্য | scene | f | die Szenen
+= Die letzte Szene hat mich sehr berührt. | শেষ দৃশ্যটা আমাকে খুব ছুঁয়ে গেছে। | The last scene really moved me.
+n der Untertitel | ডের উন্টারটিটেল | সাবটাইটেল | subtitle | m | die Untertitel
+= Ich sehe deutsche Filme am liebsten mit Untertiteln. | আমি জার্মান সিনেমা সাবটাইটেলসহ দেখতে সবচেয়ে বেশি পছন্দ করি। | I like watching German films best with subtitles.
+n das Konzert | ডাস কন্ৎসের্ট | কনসার্ট, সংগীতানুষ্ঠান | concert | n | die Konzerte
+= Das Konzert findet im Park statt. | কনসার্টটা পার্কে হবে। | The concert takes place in the park.
+n das Lied | ডাস লীট | গান | song | n | die Lieder
+= Dieses Lied singt man in Bangladesch an vielen Feiertagen. | এই গানটা বাংলাদেশে অনেক ছুটির দিনে গাওয়া হয়। | This song is sung in Bangladesh on many public holidays.
+v singen | জিঙেন | গান গাওয়া | to sing | singe, singst, singt, singen, singt, singen | gesungen sang
+= Meine Schwester singt in einem Chor. | আমার বোন একটা গানের দলে গান গায়। | My sister sings in a choir.
+n der Chor | ডের কোর | গানের দল, কোরাস | choir | m | die Chöre
+= Der Chor hat Lieder aus vielen Ländern gesungen. | গানের দলটা অনেক দেশের গান গেয়েছে। | The choir sang songs from many countries.
+n das Instrument | ডাস ইন্সট্রুমেন্ট | বাদ্যযন্ত্র | instrument | n | die Instrumente
+= Spielst du ein Instrument? | তুমি কি কোনো বাদ্যযন্ত্র বাজাও? | Do you play an instrument?
+n die Eintrittskarte | ডি আইনট্রিটসকার্টে | প্রবেশের টিকিট | ticket (for entry) | f | die Eintrittskarten
+= Die Eintrittskarten für das Konzert sind schon ausverkauft. | কনসার্টের টিকিট এর মধ্যেই সব বিক্রি হয়ে গেছে। | The tickets for the concert are already sold out.
+a ausverkauft | আউসফেয়ারকাউফট | সব বিক্রি হয়ে গেছে | sold out
+= Leider ist die Aufführung heute ausverkauft. | দুঃখের বিষয়, আজকের পরিবেশনার সব টিকিট বিক্রি হয়ে গেছে। | Unfortunately today's performance is sold out.
+
+#L vocab
+T শব্দ: সমালোচনা আর মূল্যায়ন | Words: reviews and judgements
+n die Kritik | ডি ক্রিটীক | সমালোচনা | criticism, review | f | die Kritiken
+= Der Film hat in der Zeitung eine gute Kritik bekommen. | সিনেমাটা পত্রিকায় ভালো সমালোচনা পেয়েছে। | The film got a good review in the newspaper.
+n die Rezension | ডি রেৎসেনজিওন | বই/সিনেমার পর্যালোচনা | review (written) | f | die Rezensionen
+= Bevor ich ein Buch kaufe, lese ich gern ein paar Rezensionen. | বই কেনার আগে আমি কয়েকটা পর্যালোচনা পড়তে পছন্দ করি। | Before I buy a book, I like reading a few reviews.
+a interessant | ইন্টেরেসান্ট | আকর্ষণীয়, মজার | interesting
+= Die Geschichte ist interessant, aber ein bisschen lang. | গল্পটা আকর্ষণীয়, তবে একটু লম্বা। | The story is interesting, but a bit long.
+a beeindruckend | বেআইনড্রুকেন্ট | মনে দাগ কাটার মতো, চমৎকার | impressive
+= Die Bilder in der Ausstellung sind wirklich beeindruckend. | প্রদর্শনীর ছবিগুলো সত্যিই চমৎকার। | The pictures in the exhibition are really impressive.
+v berühren | বের্যুরেন | (মন) ছুঁয়ে যাওয়া | to move, to touch | berühre, berührst, berührt, berühren, berührt, berühren | berührt
+= Die Geschichte der Mutter berührt mich jedes Mal. | মায়ের গল্পটা আমাকে প্রতিবার ছুঁয়ে যায়। | The mother's story moves me every time.
+v darstellen | ডারশটেলেন | তুলে ধরা, ফুটিয়ে তোলা | to portray, to depict | stelle dar, stellst dar, stellt dar, stellen dar, stellt dar, stellen dar | dargestellt
+= Der Film stellt das Leben in einem Dorf sehr realistisch dar. | সিনেমাটা একটা গ্রামের জীবন খুব বাস্তবভাবে তুলে ধরে। | The film portrays life in a village very realistically.
+a realistisch | রেয়ালিস্টিশ | বাস্তবসম্মত | realistic(ally)
+= Die Figuren im Roman wirken sehr realistisch. | উপন্যাসের চরিত্রগুলো খুব বাস্তব মনে হয়। | The characters in the novel seem very realistic.
+n die Figur | ডি ফিগুর | চরিত্র (গল্পের) | character (in a story) | f | die Figuren
+= Im Buch gibt es viele Figuren, aber der alte Fischer gefällt mir am besten. | বইয়ে অনেক চরিত্র আছে, কিন্তু বুড়ো জেলেকে আমার সবচেয়ে ভালো লাগে। | There are many characters in the book, but I like the old fisherman best.
+a anspruchsvoll | আনশপ্রুখসফল | কঠিন, গভীর (বুঝতে মনোযোগ লাগে) | demanding, sophisticated
+= Der Roman ist anspruchsvoll, man muss langsam lesen. | উপন্যাসটা কঠিন, ধীরে পড়তে হয়। | The novel is demanding; you have to read slowly.
+a unterhaltsam | উন্টারহাল্টজাম | বিনোদনমূলক | entertaining
+= Der Film ist nicht sehr anspruchsvoll, aber unterhaltsam. | সিনেমাটা খুব গভীর নয়, তবে বিনোদনমূলক। | The film isn't very demanding, but entertaining.
+a kitschig | কিচিশ | অতিরিক্ত আবেগময়, সস্তা | cheesy, kitschy
+= Das Ende war mir zu kitschig. | শেষটা আমার কাছে খুব বেশি সস্তা আবেগের মনে হয়েছে। | I found the ending too cheesy.
+a übertrieben | ঊবারট্রীবেন | বাড়াবাড়ি | exaggerated, over the top
+= Die Schauspieler spielen manchmal etwas übertrieben. | অভিনেতারা মাঝে মাঝে একটু বাড়াবাড়ি অভিনয় করেন। | The actors sometimes act a bit over the top.
+a gelungen | গেলুঙেন | সফল, ভালোভাবে করা | successful, well done
+= Die Aufführung war sehr gelungen. | পরিবেশনাটা খুব সফল হয়েছিল। | The performance was very successful.
+n die Atmosphäre | ডি আটমোসফেরে | পরিবেশ, আবহ | atmosphere | f | die Atmosphären
+= Im Konzert war die Atmosphäre sehr schön. | কনসার্টে পরিবেশটা খুব সুন্দর ছিল। | The atmosphere at the concert was very nice.
+n die Botschaft | ডি বোটশাফট | বার্তা (গল্প/শিল্পের) | message | f | die Botschaften
+= Die Botschaft des Films ist: Familie ist wichtiger als Geld. | সিনেমার বার্তা হলো: টাকার চেয়ে পরিবার বেশি জরুরি। | The film's message is: family is more important than money.
+a nachdenklich | নাখডেঙ্কলিশ | ভাবনায় পড়া, চিন্তামগ্ন | thoughtful, pensive
+= Nach dem Film war ich lange nachdenklich. | সিনেমার পরে আমি অনেকক্ষণ ভাবনায় ডুবে ছিলাম। | After the film I was pensive for a long time.
+a empfehlenswert | এম্প্ফেলেন্সভের্ট | দেখার/পড়ার মতো, সুপারিশযোগ্য | worth recommending
+= Das Buch ist für alle, die Bangladesch kennenlernen wollen, sehr empfehlenswert. | যাঁরা বাংলাদেশকে জানতে চান, তাঁদের জন্য বইটা খুব পড়ার মতো। | The book is highly recommended for everyone who wants to get to know Bangladesh.
+n der Geschmack | ডের গেশমাক | রুচি; স্বাদ | taste | m | die Geschmäcker
+= Über Geschmack kann man nicht streiten. | রুচি নিয়ে তর্ক চলে না। | There's no arguing about taste.
+n das Kulturerbe | ডাস কুল্টুরএয়ারবে | সাংস্কৃতিক ঐতিহ্য | cultural heritage | n | -
+= Die alten Lieder sind ein wichtiges Kulturerbe. | পুরোনো গানগুলো একটা গুরুত্বপূর্ণ সাংস্কৃতিক ঐতিহ্য। | The old songs are an important cultural heritage.
+
+#L phrases
+T বাক্যাংশ: শিল্প নিয়ে মত | Phrases: talking about art
+p Es geht um … | এস গেট উম … | এটা … নিয়ে | It is about …
+= In dem Roman geht es um eine Familie, die nach Deutschland zieht. | উপন্যাসটা এমন একটা পরিবার নিয়ে, যারা জার্মানিতে চলে আসে। | The novel is about a family that moves to Germany.
+p Was mir besonders gut gefallen hat, war … | ভাস মীর বেজোন্ডার্স গুট গেফালেন হাট, ভার … | আমার বিশেষ করে যা ভালো লেগেছে, তা হলো … | What I particularly liked was …
+= Was mir besonders gut gefallen hat, war die Musik. | আমার বিশেষ করে যা ভালো লেগেছে, তা হলো গানগুলো। | What I particularly liked was the music.
+p Ich fand es schade, dass … | ইশ ফান্ট এস শাডে, ডাস … | আমার খারাপ লেগেছে যে … | I found it a pity that …
+= Ich fand es schade, dass der Film so kurz war. | আমার খারাপ লেগেছে যে সিনেমাটা এত ছোট ছিল। | I found it a pity that the film was so short.
+p Das hat mich nicht überzeugt. | ডাস হাট মিশ নিশট ঊবারৎসয়ক্ট | এটা আমাকে বিশ্বাসযোগ্য মনে হয়নি। | That didn't convince me.
+= Die Geschichte war spannend, aber das Ende hat mich nicht überzeugt. | গল্পটা রোমাঞ্চকর ছিল, কিন্তু শেষটা আমাকে বিশ্বাসযোগ্য মনে হয়নি। | The story was exciting, but the ending didn't convince me.
+p Ich kann das Buch nur empfehlen. | ইশ কান ডাস বুখ নুর এম্প্ফেলেন | বইটা আমি অবশ্যই পড়তে বলব। | I can only recommend the book.
+= Wer gern Geschichten über Familien liest, dem kann ich das Buch nur empfehlen. | যারা পরিবার নিয়ে গল্প পড়তে ভালোবাসেন, তাঁদের বইটা আমি অবশ্যই পড়তে বলব। | Anyone who likes reading stories about families — I can only recommend the book to them.
+p Das ist Geschmackssache. | ডাস ইস্ট গেশমাকসজাখে | এটা রুচির ব্যাপার। | That's a matter of taste.
+= Ob man moderne Kunst schön findet, ist Geschmackssache. | আধুনিক শিল্প সুন্দর লাগে কিনা, এটা রুচির ব্যাপার। | Whether you find modern art beautiful is a matter of taste.
+p Es lohnt sich, … zu … | এস লোন্ট জিশ, … ৎসু … | … করা সার্থক, … করার মতো | It's worth …
+= Es lohnt sich, das Museum am Abend zu besuchen. | সন্ধ্যায় জাদুঘরে যাওয়ার মতো। | It's worth visiting the museum in the evening.
+p Das ist nicht mein Fall. | ডাস ইস্ট নিশট মাইন ফাল | এটা আমার পছন্দের জিনিস নয়। | That's not my thing.
+= Laute Musik ist nicht mein Fall, ich höre lieber ruhige Lieder. | জোরালো গান আমার পছন্দের জিনিস নয়, আমি বরং শান্ত গান শুনি। | Loud music is not my thing; I prefer listening to quiet songs.
+p Ich bin ein großer Fan von … | ইশ বিন আইন গ্রোসার ফেন ফন … | আমি … এর বড় ভক্ত | I am a big fan of …
+= Ich bin ein großer Fan von alten Filmen aus Bangladesch. | আমি বাংলাদেশের পুরোনো সিনেমার বড় ভক্ত। | I am a big fan of old films from Bangladesh.
+p Hast du Lust mitzukommen? | হাস্ট ডু লুস্ট মিটৎসুকমেন? | তুমি কি সাথে আসতে চাও? | Do you feel like coming along?
+= Wir gehen heute Abend ins Konzert. Hast du Lust mitzukommen? | আমরা আজ সন্ধ্যায় কনসার্টে যাচ্ছি। তুমি কি সাথে আসতে চাও? | We are going to a concert tonight. Do you feel like coming along?
+
+#L sentences
+T বাক্য: শিল্প নিয়ে বিস্তারিত বলা | Sentences: talking about art in detail
+s Der Roman spielt im Dhaka der siebziger Jahre. | ডের রোমান শপীল্ট ইম ঢাকা ডের জীবৎসিগার ইয়ারে | উপন্যাসটার ঘটনা সত্তরের দশকের ঢাকায়। | The novel is set in the Dhaka of the seventies.
+= Der Roman spielt im Dhaka der siebziger Jahre und erzählt von drei Freunden. | উপন্যাসটার ঘটনা সত্তরের দশকের ঢাকায়, আর এটা তিন বন্ধুর গল্প বলে। | The novel is set in the Dhaka of the seventies and tells the story of three friends.
+s Die Schauspieler waren hervorragend. | ডি শাউশপীলার ভারেন হেয়ারফোররাগেন্ট | অভিনেতারা অসাধারণ ছিলেন। | The actors were outstanding.
+= Die Handlung war nicht neu, aber die Schauspieler waren hervorragend. | কাহিনি নতুন ছিল না, কিন্তু অভিনেতারা অসাধারণ ছিলেন। | The plot wasn't new, but the actors were outstanding.
+s Die Ausstellung zeigt Werke von Künstlern aus Südasien. | ডি আউসশটেলুং ৎসাইক্ট ভের্কে ফন ক্যুন্সটলার্ন আউস জ্যুটআজিয়েন | প্রদর্শনীতে দক্ষিণ এশিয়ার শিল্পীদের কাজ দেখানো হচ্ছে। | The exhibition shows works by artists from South Asia.
+= Die Ausstellung zeigt Werke von Künstlern aus Südasien, auch aus Bangladesch. | প্রদর্শনীতে দক্ষিণ এশিয়ার শিল্পীদের কাজ দেখানো হচ্ছে, বাংলাদেশেরও। | The exhibition shows works by artists from South Asia, including Bangladesh.
+s Das Buch wurde in mehr als zwanzig Sprachen übersetzt. | ডাস বুখ ভুর্ডে ইন মের আলস ৎসভানৎসিশ শপ্রাখেন ঊবারজেৎস্ট | বইটা বিশটারও বেশি ভাষায় অনূদিত হয়েছে। | The book has been translated into more than twenty languages.
+= Das Buch wurde in mehr als zwanzig Sprachen übersetzt, auch ins Deutsche. | বইটা বিশটারও বেশি ভাষায় অনূদিত হয়েছে, জার্মানেও। | The book has been translated into more than twenty languages, including German.
+s Kultur verbindet Menschen aus verschiedenen Ländern. | কুল্টুর ফেয়ারবিন্ডেট মেনশেন আউস ফেয়ারশীডেনেন লেন্ডার্ন | সংস্কৃতি বিভিন্ন দেশের মানুষকে কাছে আনে। | Culture brings together people from different countries.
+= Kultur verbindet Menschen aus verschiedenen Ländern, auch wenn sie verschiedene Sprachen sprechen. | সংস্কৃতি বিভিন্ন দেশের মানুষকে কাছে আনে, এমনকি তারা ভিন্ন ভিন্ন ভাষায় কথা বললেও। | Culture brings together people from different countries, even if they speak different languages.
+s Der Film regt zum Nachdenken an. | ডের ফিল্ম রেক্ট ৎসুম নাখডেঙ্কেন আন | সিনেমাটা ভাবতে বাধ্য করে। | The film makes you think.
+= Der Film ist nicht leicht, aber er regt zum Nachdenken an. | সিনেমাটা সহজ নয়, কিন্তু এটা ভাবতে বাধ্য করে। | The film is not easy, but it makes you think.
+s Ich gehe lieber ins Kino, als zu Hause Filme zu streamen. | ইশ গেয়ে লীবার ইন্স কীনো, আলস ৎসু হাউজে ফিলমে ৎসু স্ট্রীমেন | বাসায় সিনেমা স্ট্রিম করার চেয়ে আমি সিনেমা হলে যেতে বেশি পছন্দ করি। | I prefer going to the cinema to streaming films at home.
+= Ich gehe lieber ins Kino, als zu Hause Filme zu streamen, weil die Atmosphäre besser ist. | বাসায় সিনেমা স্ট্রিম করার চেয়ে আমি সিনেমা হলে যেতে বেশি পছন্দ করি, কারণ পরিবেশটা ভালো। | I prefer going to the cinema to streaming films at home because the atmosphere is better.
+
+#L grammar
+T ব্যাকরণ: Modalpartikel (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon) | Grammar: modal particles (ja, doch, mal, eben, halt, wohl, eigentlich, denn, schon)
+EB ১) Modalpartikel হলো ছোট শব্দ, যা বাক্যের তথ্য বদলায় না, কিন্তু বক্তার মনোভাব দেখায় — অবাক হওয়া, বন্ধুত্ব, অধৈর্য বা নরম অনুরোধ। এগুলো কথ্য জার্মানে খুব বেশি শোনা যায়, তাই না বুঝলে কথার সুর ভুল বোঝা যায়। এরা সাধারণত ক্রিয়ার পরে, বাক্যের মাঝখানে বসে, কখনো বাক্যের শুরুতে নয়।
+EB ২) ja = দুজনেই জানে বা অবাক হওয়া: Das ist ja toll! Du weißt ja, dass … । doch = অনুরোধ নরম বা জোরালো করা, বা আপত্তি: Komm doch mit! Das habe ich doch gesagt!
+EB ৩) mal = অনুরোধ হালকা করা: Schau mal! Kannst du mal kommen? । denn = প্রশ্নে আগ্রহ বা অবাক: Was machst du denn hier? । eigentlich = আসলে, প্রসঙ্গ বদলানো: Wie heißt du eigentlich?
+EB ৪) eben / halt = বদলানো যায় না, এমনই: Das ist eben so. Das ist halt so (halt বেশি কথ্য, দক্ষিণ জার্মানিতে)। wohl = অনুমান: Er ist wohl krank (সম্ভবত)। schon = আশ্বাস: Das schaffst du schon!
+EB ৫) লেখায় (আনুষ্ঠানিক চিঠি, প্রতিবেদন) এগুলো কম ব্যবহার করুন; কথায়, মেসেজে আর বন্ধুদের ইমেইলে এগুলো ভাষাকে স্বাভাবিক আর বন্ধুসুলভ করে।
+EE 1) Modal particles are small words that do not change the information of a sentence but show the speaker's attitude — surprise, friendliness, impatience or a softer request. They are very frequent in spoken German, so if you don't understand them you can misread the tone. They usually stand after the verb, in the middle of the sentence, never at the very start.
+EE 2) ja = both know it, or surprise: Das ist ja toll! Du weißt ja, dass …. doch = softens or strengthens a request, or contradicts: Komm doch mit! Das habe ich doch gesagt!
+EE 3) mal = makes a request lighter: Schau mal! Kannst du mal kommen? denn = interest or surprise in questions: Was machst du denn hier? eigentlich = actually, changing the subject: Wie heißt du eigentlich?
+EE 4) eben / halt = can't be changed, that's how it is: Das ist eben so. Das ist halt so (halt is more colloquial, southern Germany). wohl = assumption: Er ist wohl krank (probably). schon = reassurance: Das schaffst du schon!
+EE 5) Use them less in writing (formal letters, reports); in speech, messages and emails to friends they make your German sound natural and friendly.
+TB Partikel ; মনোভাব / attitude ; উদাহরণ / example
+TB ja ; অবাক, জানা কথা / surprise, shared knowledge ; Das ist ja toll!
+TB doch ; নরম অনুরোধ, আপত্তি / soft request, contradiction ; Komm doch mit!
+TB mal ; হালকা অনুরোধ / light request ; Schau mal!
+TB denn ; প্রশ্নে আগ্রহ / interest in a question ; Was ist denn los?
+TB eben / halt ; এমনই / that's how it is ; Das ist eben so.
+TB wohl ; অনুমান / assumption ; Er ist wohl krank.
+TB schon ; আশ্বাস / reassurance ; Das schaffst du schon.
+p Das ist ja toll! | ডাস ইস্ট ইয়া টল | এ তো দারুণ! | That's great!
+= Du hast Eintrittskarten für das Konzert? Das ist ja toll! | তোমার কাছে কনসার্টের টিকিট আছে? এ তো দারুণ! | You have tickets for the concert? That's great!
+p Komm doch mit! | কম ডখ মিট | চলো না, সাথে এসো! | Do come along!
+= Wir gehen ins Theater. Komm doch mit! | আমরা থিয়েটারে যাচ্ছি। চলো না, সাথে এসো! | We are going to the theatre. Do come along!
+p Schau mal! | শাউ মাল | একটু দেখো! | Have a look!
+= Schau mal, das Gemälde da ist sehr schön! | একটু দেখো, ওই চিত্রকর্মটা খুব সুন্দর! | Have a look, that painting there is very beautiful!
+p Was ist denn los? | ভাস ইস্ট ডেন লোস? | কী হয়েছে বলো তো? | What's the matter, then?
+= Du siehst so traurig aus. Was ist denn los? | তোমাকে খুব মন খারাপ দেখাচ্ছে। কী হয়েছে বলো তো? | You look so sad. What's the matter, then?
+p Das ist eben so. | ডাস ইস্ট এবেন জো | এটা এমনই, কিছু করার নেই। | That's just the way it is.
+= Die Eintrittskarten sind teuer, aber das ist eben so. | টিকিটের দাম বেশি, কিন্তু এটা এমনই, কিছু করার নেই। | The tickets are expensive, but that's just the way it is.
+p Er ist wohl krank. | এয়ার ইস্ট ভোল ক্রাঙ্ক | সে সম্ভবত অসুস্থ। | He is probably ill.
+= Rafi ist heute nicht zur Arbeit gekommen, er ist wohl krank. | রাফি আজ কাজে আসেনি, সে সম্ভবত অসুস্থ। | Rafi didn't come to work today; he is probably ill.
+p Das schaffst du schon! | ডাস শাফস্ট ডু শোন | তুমি ঠিকই পারবে! | You'll manage it!
+= Morgen singst du zum ersten Mal auf der Bühne? Das schaffst du schon! | কাল তুমি প্রথমবার মঞ্চে গাইবে? তুমি ঠিকই পারবে! | Tomorrow you are singing on stage for the first time? You'll manage it!
+X gap grammar | মানানসই Modalpartikel লিখুন (অবাক হয়ে প্রশ্ন)। | Write the fitting modal particle (surprised question). | প্রশ্নে আগ্রহ বা অবাক → denn। | Interest or surprise in a question → denn. | Was machst du ___ hier? | denn
+X gap grammar | মানানসই Modalpartikel লিখুন (হালকা অনুরোধ)। | Write the fitting modal particle (light request). | হালকা অনুরোধ → mal। | A light request → mal. | Kannst du ___ kurz helfen? | mal ;; doch mal
+X mcq grammar | 'সে সম্ভবত বাসায় নেই' — কোন Partikel? | 'He is probably not at home' — which particle? | অনুমান → wohl। | Assumption → wohl. |  | Er ist wohl nicht zu Hause. ;; Er ist mal nicht zu Hause. ;; Er ist denn nicht zu Hause. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | doch ক্রিয়ার পরে বসে। | doch comes after the verb. | Komm doch heute Abend mit!
+
+#L reading
+T পড়া: একটা উপন্যাসের পর্যালোচনা | Reading: a review of a novel
+RT „Der Fluss vor unserem Haus“ – eine Rezension
+RT Es kommt nicht oft vor, dass ein Roman aus Bangladesch auf Deutsch erscheint. Umso schöner ist es, dass „Der Fluss vor unserem Haus“ von Shirin Akter jetzt in einer gelungenen Übersetzung vorliegt. Die Handlung ist schnell erzählt: Die junge Lehrerin Rupa kehrt nach zwanzig Jahren in Hamburg in ihr Heimatdorf am Fluss zurück, weil ihre Mutter krank ist. Dort muss sie sich entscheiden, ob sie bleibt oder wieder geht. Was den Roman besonders macht, ist nicht die Geschichte selbst, sondern die Sprache. Akter beschreibt den Fluss, den Regen und die Menschen so genau, dass man beim Lesen fast die nasse Erde riecht. Die Figuren wirken realistisch; besonders die Mutter, die viel weiß, aber wenig sagt, hat mich berührt. Kritisch sehe ich allein den Mittelteil, der etwas zu lang geraten ist. Trotzdem: Wer sich für Familiengeschichten und für das Leben zwischen zwei Kulturen interessiert, dem kann ich dieses Buch nur empfehlen.
+RB „আমাদের বাড়ির সামনের নদী“ – একটা পর্যালোচনা
+RB বাংলাদেশের কোনো উপন্যাস জার্মানে প্রকাশিত হওয়া প্রায়ই ঘটে না। তাই আরও আনন্দের যে শিরিন আক্তারের „আমাদের বাড়ির সামনের নদী“ এখন একটা সফল অনুবাদে পাওয়া যাচ্ছে। কাহিনি অল্প কথায় বলা যায়: তরুণ শিক্ষিকা রূপা হামবুর্গে বিশ বছর কাটানোর পর নদীর ধারে নিজের গ্রামে ফিরে আসেন, কারণ তাঁর মা অসুস্থ। সেখানে তাঁকে ঠিক করতে হয় — থাকবেন, নাকি আবার চলে যাবেন। উপন্যাসটাকে যা বিশেষ করে তোলে, তা গল্পটা নিজে নয়, বরং ভাষা। আক্তার নদী, বৃষ্টি আর মানুষকে এত নিখুঁতভাবে বর্ণনা করেন যে পড়তে পড়তে প্রায় ভেজা মাটির গন্ধ পাওয়া যায়। চরিত্রগুলো বাস্তব মনে হয়; বিশেষ করে মা, যিনি অনেক জানেন কিন্তু কম বলেন, আমাকে ছুঁয়ে গেছেন। সমালোচনার চোখে দেখি শুধু মাঝের অংশটা, যা একটু বেশি লম্বা হয়ে গেছে। তবুও: যিনি পারিবারিক গল্প আর দুই সংস্কৃতির মাঝের জীবন নিয়ে আগ্রহী, তাঁকে আমি এই বইটা অবশ্যই পড়তে বলব।
+RE "The River in Front of Our House" – a review
+RE It doesn't happen often that a novel from Bangladesh is published in German. All the nicer, then, that "The River in Front of Our House" by Shirin Akter is now available in a successful translation. The plot is quickly told: the young teacher Rupa returns after twenty years in Hamburg to her home village by the river because her mother is ill. There she has to decide whether to stay or to leave again. What makes the novel special is not the story itself but the language. Akter describes the river, the rain and the people so precisely that while reading you can almost smell the wet earth. The characters seem realistic; the mother in particular, who knows a lot but says little, moved me. The only thing I see critically is the middle part, which has turned out a little too long. Nevertheless: anyone interested in family stories and in life between two cultures — I can only recommend this book to them.
+n der Mittelteil | ডের মিটেলটাইল | মাঝের অংশ | middle part | m | die Mittelteile
+= Der Mittelteil des Films ist etwas zu lang. | সিনেমার মাঝের অংশটা একটু বেশি লম্বা। | The middle part of the film is a bit too long.
+n das Original | ডাস অরিগিনাল | মূল (লেখা/কাজ) | original | n | die Originale
+= Ich möchte den Roman irgendwann im Original lesen. | আমি একদিন উপন্যাসটা মূল ভাষায় পড়তে চাই। | One day I'd like to read the novel in the original.
+v beschreiben | বেশ্রাইবেন | বর্ণনা করা | to describe | beschreibe, beschreibst, beschreibt, beschreiben, beschreibt, beschreiben | beschrieben
+= Der Autor beschreibt das Leben am Fluss sehr genau. | লেখক নদীর ধারের জীবন খুব নিখুঁতভাবে বর্ণনা করেন। | The author describes life by the river very precisely.
+d umso | উমজো | তাই আরও | all the more
+= Der Film war lang, umso schöner war das Ende. | সিনেমাটা লম্বা ছিল, তাই শেষটা আরও সুন্দর লেগেছে। | The film was long, so the ending was all the nicer.
+X tf reading | রূপা হামবুর্গে বিশ বছর থেকেছেন। | Rupa lived in Hamburg for twenty years. | nach zwanzig Jahren in Hamburg — হ্যাঁ। | nach zwanzig Jahren in Hamburg — yes. | true
+X mcq reading | সমালোচকের মতে উপন্যাসের বিশেষত্ব কী? | According to the reviewer, what is special about the novel? | nicht die Geschichte selbst, sondern die Sprache। | Not the story itself but the language. |  | die spannende Handlung ;; die Sprache ;; das kurze Ende | 1
+X mcq reading | সমালোচক কোন অংশের সমালোচনা করেছেন? | Which part does the reviewer criticise? | den Mittelteil, der etwas zu lang ist। | The middle part, which is a bit too long. |  | den Anfang ;; den Mittelteil ;; die Übersetzung | 1
+
+#L listening
+T শোনা: নাটকের পরে দুই বন্ধু | Listening: two friends after a play
+SL A | Na, wie fandest du das Stück? Du sagst ja gar nichts. | তো, নাটকটা কেমন লাগল? তুমি তো কিছুই বলছ না। | So, what did you think of the play? You're not saying anything.
+SL B | Ich bin eben noch ein bisschen nachdenklich. Die letzte Szene mit dem Vater hat mich wirklich berührt. | আমি আসলে এখনো একটু ভাবনায় ডুবে আছি। বাবার সাথে শেষ দৃশ্যটা আমাকে সত্যিই ছুঁয়ে গেছে। | I'm just still a bit thoughtful. The last scene with the father really moved me.
+SL A | Mir hat die Musik am besten gefallen. Aber die Schauspieler haben manchmal etwas übertrieben, oder? | আমার সবচেয়ে ভালো লেগেছে গানগুলো। কিন্তু অভিনেতারা মাঝে মাঝে একটু বাড়াবাড়ি করেছেন, না? | I liked the music best. But the actors sometimes went a bit over the top, didn't they?
+SL B | Das ist wohl Geschmackssache. Ich fand sie eigentlich sehr gut, besonders die junge Frau in der Hauptrolle. | এটা সম্ভবত রুচির ব্যাপার। আমার কাছে তাঁরা আসলে খুব ভালো লেগেছে, বিশেষ করে প্রধান চরিত্রের তরুণীকে। | That's probably a matter of taste. Actually I found them very good, especially the young woman in the lead role.
+SL A | Stimmt, die war toll. Sag mal, nächsten Monat gibt es hier ein Konzert mit Musik aus Südasien. Hast du Lust? | ঠিক, উনি দারুণ ছিলেন। আচ্ছা বলো, আগামী মাসে এখানে দক্ষিণ এশিয়ার গানের একটা কনসার্ট আছে। যাবে? | True, she was great. Tell me, next month there's a concert here with music from South Asia. Do you fancy it?
+SL B | Na klar! Dann kaufen wir die Karten aber gleich morgen, sonst ist es wieder ausverkauft. | অবশ্যই! তাহলে টিকিট কালই কিনে ফেলি, নইলে আবার সব বিক্রি হয়ে যাবে। | Of course! But then let's buy the tickets first thing tomorrow, otherwise it'll be sold out again.
+n das Stück | ডাস শট্যুক | নাটক; টুকরা | play; piece | n | die Stücke
+= Das Stück läuft seit einem Jahr im Theater. | নাটকটা এক বছর ধরে থিয়েটারে চলছে। | The play has been running at the theatre for a year.
+n die Hauptrolle | ডি হাউপ্টরোলে | প্রধান চরিত্র (অভিনয়ে) | lead role | f | die Hauptrollen
+= In der Hauptrolle spielt eine junge Schauspielerin aus Köln. | প্রধান চরিত্রে অভিনয় করছেন কোলনের এক তরুণ অভিনেত্রী। | A young actress from Cologne plays the lead role.
+n die Schauspielerin | ডি শাউশপীলেরিন | অভিনেত্রী | actress | f | die Schauspielerinnen
+= Die Schauspielerin hat für die Rolle Bengalisch gelernt. | অভিনেত্রী চরিত্রটার জন্য বাংলা শিখেছেন। | The actress learned Bengali for the role.
+X listen_mcq listening | শুনুন: দ্বিতীয় বন্ধু চুপ কেন? | Listen: why is the second friend quiet? | ich bin noch nachdenklich — শেষ দৃশ্য তাঁকে ছুঁয়ে গেছে। | She is still thoughtful — the last scene moved her. | Ich bin eben noch ein bisschen nachdenklich. Die letzte Szene mit dem Vater hat mich wirklich berührt. | Sie ist müde. ;; Die letzte Szene hat sie berührt. ;; Ihr hat das Stück nicht gefallen. | 1
+X listen_mcq listening | শুনুন: প্রথম বন্ধুর সবচেয়ে ভালো লেগেছে কী? | Listen: what did the first friend like best? | die Musik = গান। | the music. | Mir hat die Musik am besten gefallen. | die Schauspieler ;; die Musik ;; das Ende | 1
+X listen_mcq listening | শুনুন: টিকিট কখন কিনবে? | Listen: when will they buy the tickets? | gleich morgen = কালই। | first thing tomorrow. | Dann kaufen wir die Karten aber gleich morgen, sonst ist es wieder ausverkauft. | heute Abend ;; gleich morgen ;; nächsten Monat | 1
+
+#L writing
+T লেখা: একটা সিনেমা বা বইয়ের পর্যালোচনা | Writing: a review of a film or book
+K একটা সাংস্কৃতিক ওয়েবসাইটের জন্য আপনার প্রিয় একটা বই, সিনেমা বা নাটকের পর্যালোচনা লিখুন (১৫০ শব্দের মতো): এটা কী নিয়ে (Es geht um …), কী ভালো লেগেছে আর কেন, একটা দুর্বল দিক, আর শেষে কাকে আপনি এটা দেখতে/পড়তে বলবেন। | Write a review of a favourite book, film or play for a culture website (about 150 words): what it is about (Es geht um …), what you liked and why, one weak point, and finally who you would recommend it to.
+M 130
+CK es geht um; handelt von; erzählt | কাহিনি বলেছেন | You described the plot
+CK gefallen; beeindruckend; berührt; hervorragend; gelungen | কী ভালো লেগেছে বলেছেন | You said what you liked
+CK schade; allerdings; nicht überzeugt; zu lang; kitschig | একটা দুর্বল দিক বলেছেন | You named a weak point
+CK empfehlen; empfehlenswert; wer gern | কাকে সুপারিশ করবেন বলেছেন | You said who you would recommend it to
+MO In dem Film „Ein Haus in Sylhet“ geht es um eine Frau, die nach dreißig Jahren in Deutschland in das Haus ihrer Kindheit zurückkehrt. Dort trifft sie ihren Bruder wieder, mit dem sie seit Langem keinen Kontakt hatte. Was mir besonders gut gefallen hat, sind die Bilder: Die grünen Teegärten und der Regen sind wunderschön gefilmt. Auch die Schauspieler sind hervorragend, vor allem die Hauptdarstellerin, deren Blicke oft mehr sagen als Worte. Ich fand es allerdings schade, dass das Ende so schnell kommt; man hätte gern mehr über die Geschwister erfahren. Trotzdem regt der Film zum Nachdenken an: Wo ist eigentlich unser Zuhause? Wer gern ruhige Filme über Familien sieht, dem kann ich ihn nur empfehlen. | „সিলেটের একটা বাড়ি“ সিনেমাটা এক নারীকে নিয়ে, যিনি জার্মানিতে ত্রিশ বছর কাটিয়ে ছোটবেলার বাড়িতে ফিরে আসেন। সেখানে আবার দেখা হয় তাঁর ভাইয়ের সাথে, যার সাথে অনেক দিন কোনো যোগাযোগ ছিল না। আমার বিশেষ করে যা ভালো লেগেছে, তা হলো দৃশ্যগুলো: সবুজ চা-বাগান আর বৃষ্টি অপূর্বভাবে চিত্রায়িত। অভিনেতারাও অসাধারণ, বিশেষ করে প্রধান অভিনেত্রী, যাঁর চাহনি প্রায়ই কথার চেয়ে বেশি বলে। তবে আমার খারাপ লেগেছে যে শেষটা এত তাড়াতাড়ি আসে; ভাইবোনের কথা আরও জানতে ইচ্ছে করছিল। তবুও সিনেমাটা ভাবায়: আসলে আমাদের বাড়ি কোথায়? যাঁরা পরিবার নিয়ে শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব। | The film "A House in Sylhet" is about a woman who returns to her childhood home after thirty years in Germany. There she meets her brother again, with whom she has had no contact for a long time. What I particularly liked are the images: the green tea gardens and the rain are beautifully filmed. The actors are outstanding too, above all the leading actress, whose looks often say more than words. However, I found it a pity that the ending comes so quickly; you would have liked to learn more about the siblings. Nevertheless the film makes you think: where actually is our home? If you like quiet films about families, I can only recommend it.
+s In dem Film geht es um eine Frau, die zurückkehrt. | ইন ডেম ফিল্ম গেট এস উম আইনে ফ্রাউ, ডি ৎসুর্যুককেয়ার্ট | সিনেমাটা এক নারীকে নিয়ে, যিনি ফিরে আসেন। | The film is about a woman who returns.
+= In dem Film geht es um eine Frau, die nach dreißig Jahren in ihr Dorf zurückkehrt. | সিনেমাটা এক নারীকে নিয়ে, যিনি ত্রিশ বছর পরে নিজের গ্রামে ফিরে আসেন। | The film is about a woman who returns to her village after thirty years.
+s Wer gern ruhige Filme sieht, dem kann ich ihn nur empfehlen. | ভের গের্ন রুইগে ফিলমে জীট, ডেম কান ইশ ঈন নুর এম্প্ফেলেন | যাঁরা শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব। | If you like quiet films, I can only recommend it.
+= Wer gern ruhige Filme über Familien sieht, dem kann ich ihn nur empfehlen. | যাঁরা পরিবার নিয়ে শান্ত সিনেমা দেখতে ভালোবাসেন, তাঁদের আমি এটা অবশ্যই দেখতে বলব। | If you like quiet films about families, I can only recommend it.
+
+#L speaking
+T বলা: বাংলাদেশের সংস্কৃতির একটা দিক উপস্থাপন | Speaking: presenting an aspect of Bangladeshi culture
+K মাইক চেপে প্রায় ৩ মিনিট উপস্থাপন করুন: বাংলাদেশের সংস্কৃতির একটা দিক (যেমন বাউল গান, নকশিকাঁথা, রবীন্দ্রসংগীত, জামদানি, পহেলা বৈশাখের মেলা)। (১) এটা কী আর কোথা থেকে এসেছে, (২) মানুষের জীবনে এর ভূমিকা, (৩) আপনার নিজের অভিজ্ঞতা, (৪) জার্মানির সাথে একটা তুলনা, (৫) শ্রোতাদের জন্য একটা পরামর্শ। দু-একটা Modalpartikel ব্যবহার করুন। | Hold the mic and give a presentation of about 3 minutes on an aspect of Bangladeshi culture (e.g. Baul songs, nakshi kantha, Tagore songs, jamdani, the Pohela Boishakh fair): (1) what it is and where it comes from, (2) its role in people's lives, (3) your own experience, (4) a comparison with Germany, (5) a tip for the listeners. Use one or two modal particles.
+CK es geht um; ich möchte euch; ich möchte ihnen; heute stelle ich | বিষয়ের পরিচয় দিয়েছেন | You introduced the topic
+CK tradition; jahrhundert; kulturerbe; seit | ইতিহাস বা ঐতিহ্যের কথা বলেছেন | You talked about history or tradition
+CK ich; meine; erinnere | নিজের অভিজ্ঞতা বলেছেন | You told your own experience
+CK in deutschland; im vergleich; ähnlich; anders | জার্মানির সাথে তুলনা করেছেন | You compared it with Germany
+CK ja; doch; mal; eben; eigentlich; schon | Modalpartikel ব্যবহার করেছেন | You used modal particles
+MO Heute möchte ich euch etwas über Nakshi Kantha erzählen. Das sind bestickte Decken, die Frauen in Bangladesch seit Jahrhunderten aus alten Saris nähen. Jede Decke erzählt eigentlich eine Geschichte: Man sieht Fische, Blumen, Boote und manchmal das ganze Leben eines Dorfes. Früher hat man sie für die Familie gemacht, heute sind sie ein wichtiges Kulturerbe und werden auch verkauft. Meine Großmutter hat mir zur Hochzeit eine Kantha geschenkt, an der sie fast ein Jahr gearbeitet hat. In Deutschland gibt es ja auch alte Traditionen mit Handarbeit, zum Beispiel Quilts, aber die Muster sind ganz anders. Mein Tipp: Wenn ihr mal in Dhaka seid, schaut euch doch die Kanthas im Museum an – es lohnt sich wirklich! | আজ আমি তোমাদের নকশিকাঁথা নিয়ে কিছু বলতে চাই। এগুলো সূচিকর্ম করা কাঁথা, যা বাংলাদেশের নারীরা শত শত বছর ধরে পুরোনো শাড়ি দিয়ে সেলাই করেন। প্রতিটি কাঁথা আসলে একটা গল্প বলে: এতে দেখা যায় মাছ, ফুল, নৌকা আর কখনো কখনো একটা গ্রামের পুরো জীবন। আগে এগুলো পরিবারের জন্য বানানো হতো, আজ এগুলো একটা গুরুত্বপূর্ণ সাংস্কৃতিক ঐতিহ্য আর বিক্রিও হয়। আমার বিয়েতে দাদি আমাকে একটা কাঁথা উপহার দিয়েছিলেন, যাতে তিনি প্রায় এক বছর কাজ করেছিলেন। জার্মানিতেও তো হাতের কাজের পুরোনো ঐতিহ্য আছে, যেমন কুইল্ট, কিন্তু নকশাগুলো একেবারে আলাদা। আমার পরামর্শ: তোমরা কখনো ঢাকায় গেলে জাদুঘরে কাঁথাগুলো দেখে নিয়ো — সত্যিই দেখার মতো! | Today I'd like to tell you something about nakshi kantha. These are embroidered quilts that women in Bangladesh have sewn from old saris for centuries. Each quilt actually tells a story: you see fish, flowers, boats and sometimes the whole life of a village. In the past they were made for the family; today they are an important cultural heritage and are also sold. For my wedding my grandmother gave me a kantha she had worked on for almost a year. In Germany there are of course old traditions of handicraft too, quilts for example, but the patterns are completely different. My tip: if you are ever in Dhaka, do have a look at the kanthas in the museum — it's really worth it!
+s Jede Decke erzählt eigentlich eine Geschichte. | ইয়েডে ডেকে এয়ারৎসেল্ট আইগেন্টলিশ আইনে গেশিখটে | প্রতিটি কাঁথা আসলে একটা গল্প বলে। | Each quilt actually tells a story.
+= Jede Decke erzählt eigentlich eine Geschichte aus dem Leben im Dorf. | প্রতিটি কাঁথা আসলে গ্রামের জীবনের একটা গল্প বলে। | Each quilt actually tells a story from village life.
+s Wenn ihr mal in Dhaka seid, besucht doch das Museum. | ভেন ঈর মাল ইন ঢাকা জাইট, বেজুখট ডখ ডাস মুজেউম | তোমরা কখনো ঢাকায় গেলে জাদুঘরটা ঘুরে এসো। | If you are ever in Dhaka, do visit the museum.
+= Wenn ihr mal in Dhaka seid, besucht doch das Museum, es lohnt sich wirklich. | তোমরা কখনো ঢাকায় গেলে জাদুঘরটা ঘুরে এসো, সত্যিই যাওয়ার মতো। | If you are ever in Dhaka, do visit the museum; it's really worth it.
+
+#TEST
+X mcq vocab | 'die Handlung' (সিনেমায়) মানে কী? | What does 'die Handlung' (of a film) mean? | Handlung = কাহিনি, ঘটনাপ্রবাহ। | Handlung = plot. |  | কাহিনি / plot ;; দোকান / shop ;; টিকিট / ticket | 0
+X mcq vocab | 'ausverkauft' মানে কী? | What does 'ausverkauft' mean? | ausverkauft = সব টিকিট বিক্রি হয়ে গেছে। | ausverkauft = sold out. |  | বিনা খরচে / free ;; সব বিক্রি হয়ে গেছে / sold out ;; বাতিল / cancelled | 1
+X mcq vocab | 'kitschig' মানে কী? | What does 'kitschig' mean? | kitschig = অতিরিক্ত আবেগময়, সস্তা। | kitschig = cheesy. |  | অতিরিক্ত আবেগময় / cheesy ;; দামি / expensive ;; রোমাঞ্চকর / exciting | 0
+X gap grammar | মানানসই Modalpartikel লিখুন (আশ্বাস)। | Write the fitting modal particle (reassurance). | আশ্বাস → schon। | Reassurance → schon. | Keine Angst, das schaffst du ___! | schon
+X gap grammar | মানানসই Modalpartikel লিখুন (অবাক হওয়া)। | Write the fitting modal particle (surprise). | অবাক হওয়া → ja। | Surprise → ja. | Du hast Karten bekommen? Das ist ___ toll! | ja
+X mcq grammar | 'এটা এমনই, কিছু করার নেই' — কোনটা? | 'That's just how it is' — which one? | বদলানো যায় না → eben / halt। | Can't be changed → eben / halt. |  | Das ist denn so. ;; Das ist eben so. ;; Das ist mal so. | 1
+X mcq grammar | কোন বাক্যটা সবচেয়ে নরম অনুরোধ? | Which sentence is the softest request? | doch mal অনুরোধকে নরম করে। | doch mal softens a request. |  | Komm mit! ;; Komm doch mal mit! ;; Du kommst mit. | 1
+X listen_mcq listening | শুনুন: প্রদর্শনী কত দিন খোলা? | Listen: how long is the exhibition open? | bis Ende Mai = মে মাসের শেষ পর্যন্ত। | until the end of May. | Die Ausstellung im Museum ist noch bis Ende Mai geöffnet. | bis Ende März ;; bis Ende Mai ;; bis Ende Juli | 1
+X listen_mcq listening | শুনুন: বইটা কতগুলো ভাষায় অনূদিত? | Listen: into how many languages has the book been translated? | mehr als zwanzig = বিশটারও বেশি। | more than twenty. | Das Buch wurde in mehr als zwanzig Sprachen übersetzt, auch ins Deutsche. | mehr als zwanzig ;; genau zwölf ;; nur zwei ;; fast hundert | 0
+X tf reading | পড়ুন: 'Die Lesung beginnt um 19 Uhr, der Eintritt ist frei.' — পাঠ-অনুষ্ঠানে ঢুকতে টাকা লাগে। | Read: 'Die Lesung beginnt um 19 Uhr, der Eintritt ist frei.' — You have to pay to get into the reading. | der Eintritt ist frei = প্রবেশ বিনা খরচে। | der Eintritt ist frei = entry is free. | false
+X mcq reading | পড়ুন: 'Die Schauspieler sind hervorragend, nur das Ende ist etwas kitschig.' — লেখকের কোনটা পছন্দ হয়নি? | Read: 'Die Schauspieler sind hervorragend, nur das Ende ist etwas kitschig.' — What did the writer not like? | nur das Ende ist kitschig। | Only the ending is cheesy. |  | die Schauspieler ;; das Ende ;; die Musik | 1
+X type writing | জার্মানে লিখুন: 'এটা রুচির ব্যাপার।' | Write in German: 'That's a matter of taste.' | Geschmack + Sache = Geschmackssache। | Geschmack + Sache = Geschmackssache. | Das ist Geschmackssache. ;; Das ist Geschmackssache ;; Das ist Geschmacksache.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | es geht um + বিষয়। | es geht um + topic. | In dem Roman geht es um eine Familie.
+X mcq speaking | বন্ধুকে কনসার্টে ডাকতে কী বলবেন? | How do you invite a friend to a concert? | Hast du Lust mitzukommen? = তুমি কি সাথে আসতে চাও? | Hast du Lust mitzukommen? = Do you feel like coming along? |  | Hast du Lust mitzukommen? ;; Das ist nicht mein Fall. ;; Das hat mich nicht überzeugt. | 0

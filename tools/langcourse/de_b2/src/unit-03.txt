@@ -1,0 +1,252 @@
+#U 3
+T গণমাধ্যম আর মিডিয়া সাক্ষরতা: খবর যাচাই, ভুয়া খবর আর সামাজিক মাধ্যম | Media and media literacy: checking news, false reports and social networks
+C খবর, প্রতিবেদন আর মন্তব্যের মূল কথা ও লেখকের দৃষ্টিভঙ্গি বুঝতে পারবেন; একটা খবর বিশ্বাসযোগ্য কিনা উৎস দেখে যাচাই করতে পারবেন; অন্যের কথা পরোক্ষভাবে (Konjunktiv I: er sei, sie habe, es gebe) জানাতে পারবেন; সামাজিক মাধ্যম নিয়ে যুক্তি দিয়ে মত দিতে পারবেন। | Understand the main points and the writer's point of view in news, reports and comments; check whether a report is credible by looking at the source; report what others said (Konjunktiv I: er sei, sie habe, es gebe); argue your opinion on social networks.
+
+#L vocab
+T শব্দ: গণমাধ্যম আর খবর | Words: the media and the news
+I প্রতিদিন মোবাইলে শত শত খবর আসে — কোনটা সত্যি, কোনটা গুজব? জার্মান খবরে অন্যের কথা প্রায়ই Konjunktiv I-এ লেখা হয়: 'Der Minister sagte, er sei zufrieden.' এর মানে: সাংবাদিক শুধু কথাটা জানাচ্ছেন, নিজে দাবি করছেন না। | Hundreds of news items reach your phone every day — which are true, which are rumours? German news often reports other people's words in Konjunktiv I: 'Der Minister sagte, er sei zufrieden.' This means: the journalist is only passing the words on, not claiming them.
+n die Medien | ডি মেডিয়েন | গণমাধ্যম | the media | n | die Medien | plural_only
+= Die Medien berichten seit Tagen über das Thema. | গণমাধ্যম কয়েক দিন ধরে বিষয়টা নিয়ে খবর দিচ্ছে। | The media have been reporting on the topic for days.
+n der Journalist | ডের ইয়ুর্নালিস্ট | সাংবাদিক | journalist | m | die Journalisten
+= Ein Journalist sollte jede Information genau prüfen. | একজন সাংবাদিকের প্রতিটি তথ্য ভালোভাবে যাচাই করা উচিত। | A journalist should check every piece of information carefully.
+n die Meldung | ডি মেল্ডুং | সংবাদ, খবর (ছোট) | news item, report | f | die Meldungen
+= Die Meldung war zuerst nur im Internet. | খবরটা প্রথমে শুধু ইন্টারনেটে ছিল। | The report was first only on the internet.
+n die Falschmeldung | ডি ফালশমেল্ডুং | ভুয়া খবর | false report, fake news | f | die Falschmeldungen
+= Die Falschmeldung wurde tausend Mal geteilt. | ভুয়া খবরটা হাজারবার শেয়ার হয়েছিল। | The false report was shared thousands of times.
+n das Gerücht | ডাস গেরুশট | গুজব | rumour | n | die Gerüchte
+= Im Dorf hat sich schnell ein Gerücht verbreitet. | গ্রামে দ্রুত একটা গুজব ছড়িয়ে পড়েছে। | A rumour has quickly spread in the village.
+n der Kommentar | ডের কমেন্টার | মন্তব্য, মতামত-লেখা | comment, opinion piece | m | die Kommentare
+= Im Kommentar schreibt der Journalist seine eigene Meinung. | মতামত-লেখায় সাংবাদিক নিজের মত লেখেন। | In the comment the journalist writes his own opinion.
+n die Überschrift | ডি ঊবারশ্রিফট | শিরোনাম | headline, heading | f | die Überschriften
+= Viele Leute lesen nur die Überschrift und nicht den ganzen Artikel. | অনেকে শুধু শিরোনাম পড়েন, পুরো লেখা নয়। | Many people only read the headline and not the whole article.
+n die Reportage | ডি রেপোর্টাজে | সরেজমিন প্রতিবেদন | feature report, reportage | f | die Reportagen
+= Die Reportage zeigt das Leben auf dem Land in Bangladesch. | প্রতিবেদনটা বাংলাদেশের গ্রামের জীবন দেখায়। | The reportage shows life in the countryside in Bangladesh.
+n das Interview | ডাস ইন্টারভিউ | সাক্ষাৎকার | interview | n | die Interviews
+= In einem Interview sagte die Ärztin, sie sei sehr zufrieden. | এক সাক্ষাৎকারে ডাক্তার বলেন, তিনি খুব সন্তুষ্ট। | In an interview the doctor said she was very satisfied.
+n die Umfrage | ডি উমফ্রাগে | জরিপ | survey, poll | f | die Umfragen
+= Laut einer Umfrage lesen junge Leute kaum noch Zeitung. | একটা জরিপ অনুযায়ী তরুণেরা আর প্রায় সংবাদপত্র পড়ে না। | According to a survey young people hardly read newspapers any more.
+n die Aussage | ডি আউসজাগে | বক্তব্য | statement | f | die Aussagen
+= Seine Aussage lässt sich leicht überprüfen. | তাঁর বক্তব্য সহজে যাচাই করা যায়। | His statement is easy to check.
+n das Zitat | ডাস ৎসিটাট | উদ্ধৃতি | quotation | n | die Zitate
+= Das Zitat stammt nicht von dem Experten. | উদ্ধৃতিটা ওই বিশেষজ্ঞের নয়। | The quotation is not from the expert.
+n der Experte | ডের এক্সপের্টে | বিশেষজ্ঞ | expert | m | die Experten
+= Der Experte sagt, das Wasser sei nicht gefährlich. | বিশেষজ্ঞ বলেন, পানি বিপজ্জনক নয়। | The expert says the water is not dangerous.
+n die Zeitschrift | ডি ৎসাইটশ্রিফট | সাময়িকী, ম্যাগাজিন | magazine | f | die Zeitschriften
+= Meine Mutter liest jede Woche eine Zeitschrift über Gesundheit. | আমার মা প্রতি সপ্তাহে স্বাস্থ্য নিয়ে একটা সাময়িকী পড়েন। | My mother reads a magazine about health every week.
+n der Leser | ডের লেজার | পাঠক | reader | m | die Leser
+= Viele Leser haben einen Kommentar geschrieben. | অনেক পাঠক মন্তব্য লিখেছেন। | Many readers have written a comment.
+n die Pressefreiheit | ডি প্রেসেফ্রাইহাইট | সংবাদপত্রের স্বাধীনতা | freedom of the press | f | -
+= Die Pressefreiheit ist ein wichtiges Recht. | সংবাদপত্রের স্বাধীনতা একটা গুরুত্বপূর্ণ অধিকার। | Freedom of the press is an important right.
+
+#L vocab
+T শব্দ: দাবি, ছড়ানো আর যাচাই | Words: claims, spreading and checking
+v behaupten | বেহাউপটেন | দাবি করা | to claim | behaupte, behauptest, behauptet, behaupten, behauptet, behaupten | behauptet
+= Er behauptet, er habe das Video selbst gemacht. | সে দাবি করে, ভিডিওটা সে নিজে বানিয়েছে। | He claims he made the video himself.
+n die Behauptung | ডি বেহাউপটুং | দাবি | claim, assertion | f | die Behauptungen
+= Für diese Behauptung gibt es keinen Beweis. | এই দাবির পক্ষে কোনো প্রমাণ নেই। | There is no proof for this claim.
+v verbreiten | ফেয়ারব্রাইটেন | ছড়ানো | to spread | verbreite, verbreitest, verbreitet, verbreiten, verbreitet, verbreiten | verbreitet
+= Falsche Nachrichten verbreiten sich oft sehr schnell. | ভুল খবর প্রায়ই খুব দ্রুত ছড়ায়। | False news often spreads very quickly.
+v zitieren | ৎসিটীরেন | উদ্ধৃত করা | to quote | zitiere, zitierst, zitiert, zitieren, zitiert, zitieren | zitiert
+= Die Zeitung zitiert eine Ärztin aus dem Krankenhaus. | সংবাদপত্রটা হাসপাতালের একজন ডাক্তারকে উদ্ধৃত করেছে। | The newspaper quotes a doctor from the hospital.
+v mitteilen | মিটটাইলেন | জানানো (আনুষ্ঠানিকভাবে) | to inform, to announce | teile mit, teilst mit, teilt mit, teilen mit, teilt mit, teilen mit | mitgeteilt
+= Die Stadt hat mitgeteilt, dass die Straße bis Montag geschlossen bleibt. | শহর কর্তৃপক্ষ জানিয়েছে, রাস্তাটা সোমবার পর্যন্ত বন্ধ থাকবে। | The city has announced that the road will stay closed until Monday.
+v fälschen | ফেলশেন | জাল করা | to fake, to forge | fälsche, fälschst, fälscht, fälschen, fälscht, fälschen | gefälscht
+= Das Foto wurde mit einem Programm gefälscht. | ছবিটা একটা প্রোগ্রাম দিয়ে জাল করা হয়েছিল। | The photo was faked with a program.
+v bearbeiten | বেআরবাইটেন | সম্পাদনা করা, বদলানো | to edit, to process | bearbeite, bearbeitest, bearbeitet, bearbeiten, bearbeitet, bearbeiten | bearbeitet
+= Viele Fotos im Internet sind stark bearbeitet. | ইন্টারনেটের অনেক ছবি অনেকটা সম্পাদনা করা। | Many photos on the internet are heavily edited.
+v manipulieren | মানিপুলীরেন | কারসাজি করা | to manipulate | manipuliere, manipulierst, manipuliert, manipulieren, manipuliert, manipulieren | manipuliert
+= Das Video wurde manipuliert, damit die Leute es teilen. | মানুষ যাতে শেয়ার করে, সেজন্য ভিডিওটাতে কারসাজি করা হয়েছিল। | The video was manipulated so that people would share it.
+n die Herkunft | ডি হেয়ারকুনফট | উৎপত্তি, কোথা থেকে এসেছে | origin | f | -
+= Niemand kennt die Herkunft des Videos. | ভিডিওটা কোথা থেকে এসেছে, কেউ জানে না। | Nobody knows the origin of the video.
+n die Tatsache | ডি টাটজাখে | বাস্তব ঘটনা, তথ্য | fact | f | die Tatsachen
+= Das ist keine Meinung, das ist eine Tatsache. | এটা কোনো মত নয়, এটা বাস্তব ঘটনা। | That is not an opinion, that is a fact.
+a glaubwürdig | গ্লাউপভ্যুর্ডিশ | বিশ্বাসযোগ্য | credible
+= Ist diese Quelle glaubwürdig? | এই উৎসটা কি বিশ্বাসযোগ্য? | Is this source credible?
+a seriös | জেরিয়্যোস | নির্ভরযোগ্য, গুরুগম্ভীর | reputable, serious
+= Seriöse Zeitungen sagen immer, woher eine Information stammt. | নির্ভরযোগ্য সংবাদপত্র সবসময় জানায়, একটা তথ্য কোথা থেকে এসেছে। | Reputable newspapers always say where a piece of information comes from.
+a einseitig | আইনজাইটিশ | একপেশে | one-sided
+= Der Bericht ist sehr einseitig, er zeigt nur eine Meinung. | প্রতিবেদনটা খুব একপেশে, এটা শুধু একটা মত দেখায়। | The report is very one-sided; it shows only one opinion.
+a objektiv | অপইয়েকটিফ | নিরপেক্ষ, বস্তুনিষ্ঠ | objective
+= Eine Nachricht sollte objektiv sein, ein Kommentar muss das nicht. | খবর নিরপেক্ষ হওয়া উচিত, মন্তব্যের তা হতে হবে না। | A news report should be objective; a comment does not have to be.
+d angeblich | আনগেব্লিশ | কথিত, শোনা যায় যে | allegedly
+= Angeblich soll das Fest in Dhaka stattfinden. | শোনা যায়, উৎসবটা ঢাকায় হবে। | Allegedly the festival is going to take place in Dhaka.
+d vermutlich | ফেয়ারমুটলিশ | সম্ভবত | presumably, probably
+= Das Foto ist vermutlich schon zehn Jahre alt. | ছবিটা সম্ভবত দশ বছর পুরোনো। | The photo is presumably ten years old.
+d tatsächlich | টাটজেশলিশ | সত্যিই, আসলে | actually, really
+= Ist das tatsächlich passiert, oder ist es nur ein Gerücht? | এটা কি সত্যিই ঘটেছে, নাকি শুধু গুজব? | Did that actually happen, or is it just a rumour?
+
+#L vocab
+T শব্দ: সামাজিক মাধ্যম | Words: social networks
+n die Plattform | ডি প্লাটফর্ম | প্ল্যাটফর্ম | platform | f | die Plattformen
+= Auf dieser Plattform teilen Menschen Videos und Fotos. | এই প্ল্যাটফর্মে মানুষ ভিডিও আর ছবি শেয়ার করে। | On this platform people share videos and photos.
+n der Kanal | ডের কানাল | চ্যানেল | channel | m | die Kanäle
+= Ihr Kanal hat über 100.000 Abonnenten. | তাঁর চ্যানেলের ১,০০,০০০-এর বেশি গ্রাহক আছে। | Her channel has over 100,000 subscribers.
+n der Abonnent | ডের আবোনেন্ট | গ্রাহক (চ্যানেলের) | subscriber, follower | m | die Abonnenten
+= Jeden Tag bekommt der Kanal neue Abonnenten. | প্রতিদিন চ্যানেলটা নতুন গ্রাহক পায়। | Every day the channel gets new subscribers.
+n der Influencer | ডের ইনফ্লুয়েন্সার | ইনফ্লুয়েন্সার | influencer | m | die Influencer
+= Der Influencer macht Werbung für Kleidung und Schuhe. | ইনফ্লুয়েন্সার কাপড় আর জুতার বিজ্ঞাপন করেন। | The influencer advertises clothes and shoes.
+n die Reichweite | ডি রাইশভাইটে | পৌঁছানোর পরিধি | reach | f | die Reichweiten
+= Mit großer Reichweite kommt auch große Verantwortung. | বড় পরিধির সাথে বড় দায়িত্বও আসে। | With a big reach comes great responsibility.
+n die Öffentlichkeit | ডি ওএফেন্টলিশকাইট | জনসাধারণ | the public | f | -
+= Die Öffentlichkeit hat ein Recht auf Information. | জনসাধারণের তথ্য পাওয়ার অধিকার আছে। | The public has a right to information.
+a öffentlich | ওএফেন্টলিশ | প্রকাশ্য, সবার জন্য | public
+= Meine Fotos sind nicht öffentlich, nur Freunde sehen sie. | আমার ছবিগুলো সবার জন্য খোলা নয়, শুধু বন্ধুরা দেখে। | My photos are not public; only friends see them.
+a anonym | আনোনুম | নাম-পরিচয়হীন | anonymous
+= Im Internet schreiben viele Menschen anonym. | ইন্টারনেটে অনেকে নাম-পরিচয় ছাড়াই লেখেন। | On the internet many people write anonymously.
+n die Meinungsfreiheit | ডি মাইনুংসফ্রাইহাইট | মত প্রকাশের স্বাধীনতা | freedom of expression | f | -
+= Meinungsfreiheit heißt nicht, dass man andere beleidigen darf. | মত প্রকাশের স্বাধীনতা মানে এই নয় যে অন্যকে অপমান করা যায়। | Freedom of expression does not mean that you may insult others.
+v beleidigen | বেলাইডিগেন | অপমান করা | to insult | beleidige, beleidigst, beleidigt, beleidigen, beleidigt, beleidigen | beleidigt
+= In den Kommentaren wurde der Journalist beleidigt. | মন্তব্যে সাংবাদিককে অপমান করা হয়েছিল। | The journalist was insulted in the comments.
+n der Hasskommentar | ডের হাসকমেন্টার | ঘৃণাসূচক মন্তব্য | hate comment | m | die Hasskommentare
+= Auf Hasskommentare sollte man nicht antworten. | ঘৃণাসূচক মন্তব্যের উত্তর দেওয়া উচিত নয়। | You should not answer hate comments.
+v liken | লাইকেন | লাইক দেওয়া | to like (a post) | like, likest, likt, liken, likt, liken | gelikt
+= Sie hat den Beitrag gelikt, ohne ihn zu lesen. | সে না পড়েই পোস্টটায় লাইক দিয়েছে। | She liked the post without reading it.
+
+#L phrases
+T বাক্যাংশ: খবরের উৎস আর সন্দেহ | Phrases: sources and doubts
+p Dem Bericht zufolge … | ডেম বেরিশট ৎসুফোলগে … | প্রতিবেদন অনুযায়ী … | according to the report …
+= Dem Bericht zufolge gab es bei dem Unfall keine Verletzten. | প্রতিবেদন অনুযায়ী দুর্ঘটনায় কেউ আহত হননি। | According to the report nobody was injured in the accident.
+p Es heißt, dass … | এস হাইস্ট, ডাস … | বলা হচ্ছে যে … | it is said that …
+= Es heißt, dass die Preise im Sommer wieder steigen. | বলা হচ্ছে যে গরমে দাম আবার বাড়বে। | It is said that prices will rise again in the summer.
+p nach Angaben von … | নাখ আনগাবেন ফন … | … এর দেওয়া তথ্য অনুযায়ী | according to information from …
+= Nach Angaben von der Stadt war die Straße drei Tage geschlossen. | শহর কর্তৃপক্ষের দেওয়া তথ্য অনুযায়ী রাস্তাটা তিন দিন বন্ধ ছিল। | According to the city the road was closed for three days.
+p Woher stammt diese Information? | ভোহের শটাম্ট ডীজে ইনফর্মাৎসিওন? | এই তথ্য কোথা থেকে এসেছে? | Where does this information come from?
+= Bevor du das teilst: Woher stammt diese Information eigentlich? | শেয়ার করার আগে: এই তথ্য আসলে কোথা থেকে এসেছে? | Before you share that: where does this information actually come from?
+p Das halte ich für unwahrscheinlich. | ডাস হাল্টে ইশ ফ্যুর উনভারশাইনলিশ | আমার মনে হয় এটা সম্ভাব্য নয়। | I think that is unlikely.
+= Ein Tee gegen alle Krankheiten? Das halte ich für unwahrscheinlich. | সব রোগের এক চা? আমার মনে হয় এটা সম্ভাব্য নয়। | One tea against all diseases? I think that is unlikely.
+p Man sollte nicht alles glauben, was … | মান জোল্টে নিশট আলেস গ্লাউবেন, ভাস … | যা … সব বিশ্বাস করা উচিত নয় | you shouldn't believe everything that …
+= Man sollte nicht alles glauben, was im Internet steht. | ইন্টারনেটে যা লেখা থাকে, সব বিশ্বাস করা উচিত নয়। | You shouldn't believe everything that is on the internet.
+p aus dem Zusammenhang gerissen | আউস ডেম ৎসুজামেনহাং গেরিসেন | প্রসঙ্গ থেকে বিচ্ছিন্ন করে | taken out of context
+= Das Zitat wurde aus dem Zusammenhang gerissen. | উদ্ধৃতিটা প্রসঙ্গ থেকে বিচ্ছিন্ন করে দেওয়া হয়েছে। | The quotation was taken out of context.
+p Es ist nicht auszuschließen, dass … | এস ইস্ট নিশট আউসৎসুশ্লীসেন, ডাস … | বাদ দেওয়া যায় না যে … | it cannot be ruled out that …
+= Es ist nicht auszuschließen, dass das Foto bearbeitet wurde. | বাদ দেওয়া যায় না যে ছবিটা সম্পাদনা করা হয়েছে। | It cannot be ruled out that the photo was edited.
+
+#L sentences
+T বাক্য: খবর যাচাই করা | Sentences: checking the news
+s Ich prüfe immer, wer hinter einer Nachricht steht. | ইশ প্র্যুফে ইমার, ভের হিন্টার আইনার নাখরিশট শটেয়েট | আমি সবসময় যাচাই করি, একটা খবরের পেছনে কে আছে। | I always check who is behind a news item.
+= Bevor ich etwas teile, prüfe ich immer, wer hinter einer Nachricht steht. | কিছু শেয়ার করার আগে আমি সবসময় যাচাই করি, একটা খবরের পেছনে কে আছে। | Before I share something, I always check who is behind a news item.
+s Das Video ist schon mehrere Jahre alt. | ডাস ভিডেও ইস্ট শোন মেরেরে ইয়ারে আল্ট | ভিডিওটা কয়েক বছর পুরোনো। | The video is already several years old.
+= Das Video ist schon mehrere Jahre alt und stammt gar nicht aus Bangladesch. | ভিডিওটা কয়েক বছর পুরোনো আর আদৌ বাংলাদেশের নয়। | The video is already several years old and does not come from Bangladesh at all.
+s Seriöse Medien trennen Nachricht und Meinung. | জেরিয়্যোজে মেডিয়েন ট্রেনেন নাখরিশট উন্ট মাইনুং | নির্ভরযোগ্য গণমাধ্যম খবর আর মত আলাদা রাখে। | Reputable media keep news and opinion apart.
+= Seriöse Medien trennen Nachricht und Meinung immer. | নির্ভরযোগ্য গণমাধ্যম খবর আর মত সবসময় আলাদা রাখে। | Reputable media always keep news and opinion apart.
+s Die Überschrift verspricht mehr, als der Artikel hält. | ডি ঊবারশ্রিফট ফেয়ারশপ্রিশট মের, আলস ডের আর্টিকেল হেল্ট | শিরোনাম যা প্রতিশ্রুতি দেয়, লেখায় তা থাকে না। | The headline promises more than the article delivers.
+= Wie so oft verspricht die Überschrift mehr, als der Artikel hält. | প্রায়ই যেমন হয়, শিরোনাম যা প্রতিশ্রুতি দেয়, লেখায় তা থাকে না। | As so often, the headline promises more than the article delivers.
+s Niemand weiß genau, wer das Gerücht verbreitet hat. | নীমান্ট ভাইস গেনাউ, ভের ডাস গেরুশট ফেয়ারব্রাইটেট হাট | কেউ ঠিক জানে না, গুজবটা কে ছড়িয়েছে। | Nobody knows exactly who spread the rumour.
+= Niemand weiß genau, wer das Gerücht im Dorf zuerst verbreitet hat. | কেউ ঠিক জানে না, গ্রামে গুজবটা প্রথম কে ছড়িয়েছে। | Nobody knows exactly who first spread the rumour in the village.
+s Ein einziges Foto beweist noch gar nichts. | আইন আইনৎসিগেস ফোটো বেভাইস্ট নখ গার নিশটস | শুধু একটা ছবি এখনো কিছুই প্রমাণ করে না। | A single photo doesn't prove anything yet.
+= Ein einziges Foto beweist noch gar nichts, es kann bearbeitet sein. | শুধু একটা ছবি এখনো কিছুই প্রমাণ করে না, এটা সম্পাদনা করা হতে পারে। | A single photo doesn't prove anything yet; it may have been edited.
+
+#L grammar
+T ব্যাকরণ: পরোক্ষ উক্তি: Konjunktiv I | Grammar: Reported speech: Konjunktiv I
+EB ১) খবরে অন্যের কথা জানাতে Konjunktiv I ব্যবহার হয়। এর মানে: "উনি এটা বলেছেন" — সাংবাদিক নিজে দাবি করছেন না। Der Minister sagt: „Ich bin zufrieden.“ → Der Minister sagt, er sei zufrieden।
+EB ২) গঠন: ক্রিয়ার মূল + -e (er/sie/es রূপ সবচেয়ে বেশি দরকার): er habe, er komme, er könne, er müsse, er gebe, er werde। sein আলাদা: ich sei, er sei, wir seien, sie seien।
+EB ৩) অতীত: habe/sei + Partizip: Sie sagte, sie habe den Brief geschrieben। Er sagte, er sei nach Hause gegangen। ভবিষ্যৎ: werde + Infinitiv: Sie sagte, sie werde morgen kommen।
+EB ৪) Konjunktiv I যদি সাধারণ বর্তমানের মতো দেখায় (sie haben, sie kommen), তখন Konjunktiv II নিন: Die Bauern sagen, sie hätten kein Wasser। würde-ও চলে: sie würden kommen।
+EB ৫) প্রশ্ন জানাতে ob বা প্রশ্নবোধক শব্দ: Er fragte, ob das stimme। Sie fragte, wann der Zug komme। দৈনন্দিন কথায় মানুষ প্রায়ই সাধারণ রূপ বলে (Er sagt, dass er müde ist) — কিন্তু খবর পড়তে Konjunktiv I চিনতেই হবে।
+EE 1) News reports use Konjunktiv I to pass on what others said. It means: "this is what he said" — the journalist is not claiming it. Der Minister sagt: „Ich bin zufrieden.“ → Der Minister sagt, er sei zufrieden.
+EE 2) Form: the verb stem + -e (the er/sie/es form is the one you need most): er habe, er komme, er könne, er müsse, er gebe, er werde. sein is special: ich sei, er sei, wir seien, sie seien.
+EE 3) Past: habe/sei + participle: Sie sagte, sie habe den Brief geschrieben. Er sagte, er sei nach Hause gegangen. Future: werde + infinitive: Sie sagte, sie werde morgen kommen.
+EE 4) When Konjunktiv I looks like the normal present (sie haben, sie kommen), use Konjunktiv II: Die Bauern sagen, sie hätten kein Wasser. würde is also possible: sie würden kommen.
+EE 5) To report a question use ob or a question word: Er fragte, ob das stimme. Sie fragte, wann der Zug komme. In everyday speech people often use the normal form (Er sagt, dass er müde ist) — but to read the news you must recognise Konjunktiv I.
+TB সাধারণ / indicative ; Konjunktiv I ; উদাহরণ / example
+TB er ist ; er sei ; Er sagt, er sei krank.
+TB sie hat ; sie habe ; Sie sagt, sie habe keine Zeit.
+TB es gibt ; es gebe ; Man sagt, es gebe ein Problem.
+TB sie haben (Plural) ; sie hätten (Konjunktiv II) ; Sie sagen, sie hätten Hunger.
+p er sei | এর জাই | সে … (পরোক্ষ উক্তিতে sein) | he is (reported)
+= Der Experte sagte, das Problem sei gelöst. | বিশেষজ্ঞ বললেন, সমস্যার সমাধান হয়েছে। | The expert said the problem was solved.
+p sie habe | জী হাবে | তার আছে / সে … করেছে (পরোক্ষ উক্তিতে haben) | she has (reported)
+= Die Nachbarin behauptet, sie habe nichts gehört. | প্রতিবেশী দাবি করেন, তিনি কিছুই শোনেননি। | The neighbour claims she heard nothing.
+p es gebe | এস গেবে | আছে (পরোক্ষ উক্তিতে es gibt) | there is (reported)
+= Die Firma hat mitgeteilt, es gebe keine Probleme mit den Daten. | প্রতিষ্ঠানটা জানাল, তথ্য নিয়ে কোনো সমস্যা নেই। | The company announced there were no problems with the data.
+p er könne | এর ক্যোনে | সে পারে (পরোক্ষ উক্তিতে können) | he can (reported)
+= Der Arzt sagte, er könne erst morgen kommen. | ডাক্তার বললেন, তিনি কাল ছাড়া আসতে পারবেন না। | The doctor said he could only come tomorrow.
+p sie werde | জী ভের্ডে | সে … করবে (পরোক্ষ উক্তিতে werden) | she will (reported)
+= Die Ärztin sagte, sie werde im Mai nach Berlin kommen. | ডাক্তার বললেন, তিনি মে মাসে বার্লিনে আসবেন। | The doctor said she would come to Berlin in May.
+p sie hätten (Plural) | জী হেটেন (প্লুরাল) | তাদের আছে (বহুবচনে Konjunktiv II) | they have (reported, plural)
+= Die Bauern sagen, sie hätten seit Wochen kein Wasser. | কৃষকেরা বলেন, কয়েক সপ্তাহ ধরে তাদের পানি নেই। | The farmers say they have had no water for weeks.
+X gap grammar | Konjunktiv I লিখুন (sein)। | Write the Konjunktiv I (sein). | er ist → er sei। | er ist → er sei. | Der Politiker sagt, er ___ mit dem Ergebnis zufrieden. | sei
+X gap grammar | Konjunktiv I লিখুন (haben)। | Write the Konjunktiv I (haben). | sie hat → sie habe। | sie hat → sie habe. | Die Zeugin sagt, sie ___ den Unfall gesehen. | habe
+X mcq grammar | 'Die Eltern sagen: „Wir haben keine Zeit.“' — পরোক্ষ উক্তি কোনটা ঠিক? | 'Die Eltern sagen: „Wir haben keine Zeit.“' — which reported form is correct? | sie haben (Konj. I) = সাধারণ রূপের মতো → Konjunktiv II hätten। | sie haben (Konj. I) looks like the normal form → Konjunktiv II hätten. |  | Die Eltern sagen, sie hätten keine Zeit. ;; Die Eltern sagen, sie habe keine Zeit. ;; Die Eltern sagen, wir haben keine Zeit. | 0
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | পরোক্ষ প্রশ্ন: ob + … + ক্রিয়া শেষে। | Reported question: ob + … + verb at the end. | Sie fragte, ob die Meldung stimme.
+
+#L reading
+T পড়া: ভাইরাল ভিডিও আর একটা স্থানীয় সংবাদপত্রের যাচাই | Reading: a viral video and a local newspaper's check
+RT Brücke eingestürzt? Was hinter dem Video steckt
+RT Am Wochenende verbreitete sich in sozialen Netzwerken ein Video, das angeblich zeigt, wie die alte Brücke in unserer Stadt einstürzt. Innerhalb von zwölf Stunden wurde es über 30.000 Mal geteilt. Viele Nutzer schrieben, die Stadt habe die Bürger nicht gewarnt, und die Brücke sei seit Jahren gefährlich. Unsere Redaktion hat das Video überprüft. Das Ergebnis: Es stammt nicht aus unserer Stadt, sondern aus einem anderen Land und ist bereits sechs Jahre alt. Mit einer einfachen Bildersuche lässt sich das ursprüngliche Video schnell finden. Ein Sprecher der Stadt teilte mit, die Brücke sei erst im letzten Jahr kontrolliert worden und es gebe keinerlei Gefahr. Eine Medienpädagogin, mit der wir gesprochen haben, erklärt, warum solche Falschmeldungen so erfolgreich sind: Sie lösten starke Gefühle aus, vor allem Angst und Wut, und je stärker das Gefühl, desto schneller teile man einen Beitrag. Ihr Rat: Erst prüfen, dann teilen. Wer nicht sicher sei, solle lieber gar nichts weiterleiten.
+RB সেতু ভেঙে পড়েছে? ভিডিওর পেছনের সত্য
+RB সপ্তাহান্তে সামাজিক মাধ্যমে একটা ভিডিও ছড়িয়ে পড়ে, যেটা নাকি দেখায় আমাদের শহরের পুরোনো সেতুটা ভেঙে পড়ছে। বারো ঘণ্টার মধ্যে এটা ৩০,০০০-এর বেশিবার শেয়ার হয়। অনেক ব্যবহারকারী লেখেন, শহর কর্তৃপক্ষ নাগরিকদের সতর্ক করেনি, আর সেতুটা বহু বছর ধরে বিপজ্জনক। আমাদের সম্পাদকীয় দল ভিডিওটা যাচাই করেছে। ফলাফল: এটা আমাদের শহরের নয়, অন্য একটা দেশের, আর ছয় বছর পুরোনো। একটা সাধারণ ছবি-খোঁজ দিয়েই আসল ভিডিওটা দ্রুত পাওয়া যায়। শহরের একজন মুখপাত্র জানান, সেতুটা গত বছরই পরীক্ষা করা হয়েছে আর কোনো বিপদই নেই। আমরা যে গণমাধ্যম-শিক্ষাবিদের সাথে কথা বলেছি, তিনি ব্যাখ্যা করেন এমন ভুয়া খবর কেন এত সফল হয়: এগুলো তীব্র অনুভূতি জাগায়, বিশেষ করে ভয় আর রাগ, আর অনুভূতি যত তীব্র, মানুষ তত দ্রুত পোস্ট শেয়ার করে। তাঁর পরামর্শ: আগে যাচাই, পরে শেয়ার। যে নিশ্চিত নয়, তার বরং কিছুই না পাঠানো ভালো।
+RE Bridge collapsed? What is behind the video
+RE At the weekend a video spread on social networks that allegedly shows the old bridge in our town collapsing. Within twelve hours it was shared more than 30,000 times. Many users wrote that the town had not warned the citizens and that the bridge had been dangerous for years. Our editorial team checked the video. The result: it is not from our town but from another country, and it is already six years old. With a simple image search the original video can be found quickly. A spokesman for the town said the bridge had been inspected only last year and that there was no danger whatsoever. A media educator we spoke to explains why such false reports are so successful: they trigger strong feelings, above all fear and anger, and the stronger the feeling, the faster people share a post. Her advice: check first, then share. Anyone who is not sure should rather not forward anything at all.
+v einstürzen | আইনশট্যুর্ৎসেন | ভেঙে পড়া | to collapse | stürze ein, stürzt ein, stürzt ein, stürzen ein, stürzt ein, stürzen ein | eingestürzt
+= Das alte Haus ist nach dem starken Regen eingestürzt. | প্রবল বৃষ্টির পরে পুরোনো বাড়িটা ভেঙে পড়েছে। | The old house collapsed after the heavy rain.
+v auslösen | আউসল্যোজেন | জাগানো, সৃষ্টি করা | to trigger | löse aus, löst aus, löst aus, lösen aus, löst aus, lösen aus | ausgelöst
+= Das Video hat bei vielen Menschen Wut ausgelöst. | ভিডিওটা অনেক মানুষের মধ্যে রাগ জাগিয়েছে। | The video triggered anger in many people.
+a ursprünglich | উরশপ্র্যুংলিশ | আসল, মূল | original
+= Das ursprüngliche Foto zeigt etwas ganz anderes. | আসল ছবিটা সম্পূর্ণ অন্য কিছু দেখায়। | The original photo shows something completely different.
+n die Wut | ডি ভুট | রাগ, ক্ষোভ | anger, rage | f | -
+= In den Kommentaren sieht man viel Wut. | মন্তব্যগুলোতে অনেক রাগ দেখা যায়। | You see a lot of anger in the comments.
+X tf reading | ভিডিওটা আমাদের শহরের সেতুর। | The video shows the bridge in our town. | es stammt nicht aus unserer Stadt — অন্য দেশের। | It is not from our town but from another country. | false
+X mcq reading | শহরের মুখপাত্র কী বলেন? | What does the town's spokesman say? | die Brücke sei kontrolliert worden, es gebe keine Gefahr। | The bridge was inspected and there is no danger. |  | Die Brücke ist gefährlich. ;; Die Brücke wurde kontrolliert und ist sicher. ;; Die Brücke wird bald geschlossen. | 1
+X mcq reading | শিক্ষাবিদের মতে ভুয়া খবর কেন এত দ্রুত ছড়ায়? | According to the educator, why does false news spread so fast? | Sie lösten starke Gefühle aus — তীব্র অনুভূতি জাগায়। | They trigger strong feelings. |  | weil sie lang sind ;; weil sie starke Gefühle auslösen ;; weil Journalisten sie schreiben | 1
+
+#L listening
+T শোনা: রেডিওতে সাক্ষাৎকার: শিশু আর সামাজিক মাধ্যম | Listening: radio interview: children and social networks
+SL Moderator | Frau Hartmann, Sie arbeiten als Medienpädagogin an Schulen. Ab welchem Alter sollten Kinder soziale Netzwerke nutzen? | মিসেস হার্টমান, আপনি স্কুলে গণমাধ্যম-শিক্ষাবিদ হিসেবে কাজ করেন। কোন বয়স থেকে বাচ্চাদের সামাজিক মাধ্যম ব্যবহার করা উচিত? | Ms Hartmann, you work as a media educator in schools. From what age should children use social networks?
+SL Frau Hartmann | Ein festes Alter gibt es nicht. Viele Plattformen erlauben ein Konto erst ab dreizehn, aber wichtiger ist, ob die Eltern ihr Kind begleiten. | কোনো নির্দিষ্ট বয়স নেই। অনেক প্ল্যাটফর্ম তেরো বছর থেকে অ্যাকাউন্ট খুলতে দেয়, কিন্তু বেশি গুরুত্বপূর্ণ হলো বাবা-মা সন্তানের পাশে থাকেন কিনা। | There is no fixed age. Many platforms only allow an account from thirteen, but what matters more is whether the parents accompany their child.
+SL Moderator | Was erleben Sie in den Schulen? | স্কুলে আপনি কী দেখেন? | What do you experience in schools?
+SL Frau Hartmann | Die Kinder sind technisch oft sehr fit, aber sie können kaum unterscheiden, ob ein Beitrag Werbung, Meinung oder Nachricht ist. Das muss man üben. | বাচ্চারা প্রযুক্তিতে প্রায়ই খুব দক্ষ, কিন্তু একটা পোস্ট বিজ্ঞাপন, মত না খবর, তা প্রায় আলাদা করতে পারে না। এটা অনুশীলন করতে হয়। | The children are often very skilled technically, but they can hardly tell whether a post is advertising, opinion or news. That has to be practised.
+SL Moderator | Sollte Medienkompetenz ein eigenes Schulfach werden? | মিডিয়া সাক্ষরতা কি আলাদা একটা বিষয় হওয়া উচিত? | Should media literacy become a school subject of its own?
+SL Frau Hartmann | Ich finde, sie gehört in jedes Fach. In Geschichte kann man Quellen prüfen, in Deutsch Überschriften analysieren. Dann lernen Kinder nicht nur Technik, sondern auch kritisches Denken. | আমার মতে এটা প্রতিটি বিষয়ে থাকা উচিত। ইতিহাসে উৎস যাচাই করা যায়, জার্মানে শিরোনাম বিশ্লেষণ করা যায়। তাহলে বাচ্চারা শুধু প্রযুক্তি নয়, সমালোচনামূলক চিন্তাও শিখবে। | I think it belongs in every subject. In history you can check sources, in German you can analyse headlines. Then children learn not only technology but also critical thinking.
+v unterscheiden | উন্টারশাইডেন | পার্থক্য করা | to distinguish, to tell apart | unterscheide, unterscheidest, unterscheidet, unterscheiden, unterscheidet, unterscheiden | unterschieden
+= Kinder können oft nicht unterscheiden, ob etwas Werbung ist. | বাচ্চারা প্রায়ই পার্থক্য করতে পারে না, কিছু একটা বিজ্ঞাপন কিনা। | Children often cannot tell whether something is advertising.
+v begleiten | বেগ্লাইটেন | সঙ্গে থাকা, সঙ্গ দেওয়া | to accompany | begleite, begleitest, begleitet, begleiten, begleitet, begleiten | begleitet
+= Eltern sollten ihre Kinder im Internet begleiten. | বাবা-মার উচিত ইন্টারনেটে সন্তানের পাশে থাকা। | Parents should accompany their children on the internet.
+v analysieren | আনালুজীরেন | বিশ্লেষণ করা | to analyse | analysiere, analysierst, analysiert, analysieren, analysiert, analysieren | analysiert
+= Im Unterricht analysieren wir Überschriften aus der Zeitung. | ক্লাসে আমরা সংবাদপত্রের শিরোনাম বিশ্লেষণ করি। | In class we analyse headlines from the newspaper.
+X listen_mcq listening | শুনুন: অনেক প্ল্যাটফর্মে কোন বয়স থেকে অ্যাকাউন্ট খোলা যায়? | Listen: from what age do many platforms allow an account? | ab dreizehn = তেরো থেকে। | ab dreizehn = from thirteen. | Viele Plattformen erlauben ein Konto erst ab dreizehn. | ab 10 ;; ab 13 ;; ab 18 | 1
+X listen_mcq listening | শুনুন: বাচ্চাদের কোন জিনিসটা কঠিন লাগে? | Listen: what do the children find hard? | Werbung, Meinung oder Nachricht unterscheiden। | Telling advertising, opinion and news apart. | Die Kinder sind technisch oft sehr fit, aber sie können kaum unterscheiden, ob ein Beitrag Werbung, Meinung oder Nachricht ist. | die Technik ;; Werbung und Nachricht unterscheiden ;; ein Konto öffnen | 1
+X listen_mcq listening | শুনুন: মিডিয়া সাক্ষরতা নিয়ে মিসেস হার্টমানের মত কী? | Listen: what is Ms Hartmann's view on media literacy? | sie gehört in jedes Fach — প্রতিটি বিষয়ে। | It belongs in every subject. | Ich finde, sie gehört in jedes Fach. | ein eigenes Fach ;; in jedes Fach ;; nur zu Hause | 1
+
+#L writing
+T লেখা: ফোরামে মত: স্কুলে মিডিয়া সাক্ষরতা | Writing: forum post: media literacy at school
+K একটা শিক্ষা-ফোরামে প্রশ্ন: „Sollte Medienkompetenz ein Pflichtfach werden?“ আপনার মত লিখুন (১৫০ শব্দের মতো): নিজের মত বলুন, অন্তত দুটো যুক্তি আর একটা উদাহরণ দিন, ফোরামে কারও কথা পরোক্ষভাবে উল্লেখ করুন (Konjunktiv I: … schreibt, … sei / habe), আর শেষে সারকথা লিখুন। | An education forum asks: „Sollte Medienkompetenz ein Pflichtfach werden?“ Write your opinion (about 150 words): state your view, give at least two arguments and an example, refer to someone in the forum in reported speech (Konjunktiv I: … schreibt, … sei / habe), and end with a conclusion.
+M 130
+CK meiner meinung nach; ich bin der meinung; ich finde | নিজের মত বলেছেন | You stated your opinion
+CK sei; habe; gebe; könne; werde | Konjunktiv I ব্যবহার করেছেন | You used Konjunktiv I
+CK zum beispiel; beispielsweise; etwa | উদাহরণ দিয়েছেন | You gave an example
+CK zusammenfassend; insgesamt; deshalb; aus diesen gründen | সারকথা লিখেছেন | You wrote a conclusion
+MO Meiner Meinung nach sollte Medienkompetenz in allen Schulen unterrichtet werden, aber nicht unbedingt als eigenes Fach. Ein Nutzer schreibt hier, die Kinder lernten das ohnehin zu Hause. Das halte ich für unwahrscheinlich, denn viele Eltern wissen selbst nicht, wie man eine Falschmeldung erkennt. Ein Beispiel aus meiner Familie: Mein Onkel hat ein Video weitergeleitet, in dem es hieß, ein bestimmter Tee helfe gegen alle Krankheiten. Erst als meine Cousine ihm erklärte, woher das Video stammt, hat er es gelöscht. Zweitens ist die Technik nur ein Teil. Wichtiger ist kritisches Denken: Wer hat das geschrieben? Warum? Gibt es eine zweite Quelle? Solche Fragen lassen sich in Geschichte, Deutsch oder Biologie üben. Zusammenfassend finde ich, dass jede Lehrerin und jeder Lehrer Medienkompetenz in den eigenen Unterricht einbauen sollte. Ein zusätzliches Pflichtfach wäre nur die zweitbeste Lösung. | আমার মতে সব স্কুলে মিডিয়া সাক্ষরতা পড়ানো উচিত, তবে আলাদা বিষয় হিসেবে হতেই হবে এমন নয়। এখানে একজন ব্যবহারকারী লিখেছেন, বাচ্চারা এটা এমনিতেই বাসায় শেখে। আমার মনে হয় এটা সম্ভাব্য নয়, কারণ অনেক বাবা-মা নিজেরাই জানেন না কীভাবে ভুয়া খবর চিনতে হয়। আমার পরিবারের একটা উদাহরণ: আমার চাচা একটা ভিডিও ফরোয়ার্ড করেছিলেন, যেখানে বলা হয়েছিল একটা বিশেষ চা সব রোগে কাজ করে। আমার চাচাতো বোন যখন তাঁকে বোঝাল ভিডিওটা কোথা থেকে এসেছে, তখনই তিনি সেটা মুছে ফেললেন। দ্বিতীয়ত, প্রযুক্তি শুধু একটা অংশ। বেশি গুরুত্বপূর্ণ হলো সমালোচনামূলক চিন্তা: এটা কে লিখেছে? কেন? দ্বিতীয় কোনো উৎস আছে কি? এমন প্রশ্ন ইতিহাস, জার্মান বা জীববিজ্ঞানে অনুশীলন করা যায়। সারকথা, আমার মতে প্রত্যেক শিক্ষকের নিজের ক্লাসে মিডিয়া সাক্ষরতা যুক্ত করা উচিত। একটা বাড়তি বাধ্যতামূলক বিষয় হবে শুধু দ্বিতীয় সেরা সমাধান। | In my opinion media literacy should be taught in all schools, but not necessarily as a subject of its own. One user writes here that children learn it at home anyway. I think that is unlikely, because many parents don't know themselves how to recognise a false report. An example from my family: my uncle forwarded a video which said that a certain tea helped against all diseases. Only when my cousin explained to him where the video came from did he delete it. Secondly, technology is only one part. Critical thinking is more important: who wrote this? Why? Is there a second source? Such questions can be practised in history, German or biology. In conclusion, I think that every teacher should build media literacy into their own lessons. An additional compulsory subject would only be the second-best solution.
+s Ein Nutzer schreibt, das sei nicht nötig. | আইন নুৎসার শ্রাইপট, ডাস জাই নিশট ন্যোটিশ | একজন ব্যবহারকারী লিখেছেন, এটা দরকারি নয়। | One user writes that this is not necessary.
+= Ein Nutzer schreibt hier, das sei nicht nötig, weil Kinder es zu Hause lernen. | এখানে একজন ব্যবহারকারী লিখেছেন, এটা দরকারি নয়, কারণ বাচ্চারা বাসায় শেখে। | One user writes here that this is not necessary because children learn it at home.
+s Solche Fragen lassen sich in jedem Fach üben. | জোলশে ফ্রাগেন লাসেন জিশ ইন ইয়েডেম ফাখ ঊবেন | এমন প্রশ্ন প্রতিটি বিষয়ে অনুশীলন করা যায়। | Such questions can be practised in every subject.
+= Solche Fragen lassen sich in jedem Fach und in jeder Klasse üben. | এমন প্রশ্ন প্রতিটি বিষয়ে আর প্রতিটি শ্রেণিতে অনুশীলন করা যায়। | Such questions can be practised in every subject and in every class.
+
+#L speaking
+T বলা: আলোচনা: সামাজিক মাধ্যম থেকে খবর | Speaking: discussion: news from social networks
+K মাইক চেপে বলুন (প্রায় দুই মিনিট), যেন একজন সঙ্গীর সাথে আলোচনা করছেন: „Kann man Nachrichten aus sozialen Netzwerken vertrauen?“ (১) নিজের মত দিন, (২) সঙ্গী বলেছেন „Alle Nachrichten im Internet sind falsch“ — তাঁর কথা পরোক্ষভাবে বলুন আর সাড়া দিন, (৩) খবর যাচাইয়ের দুটো উপায় বলুন, (৪) একটা সমঝোতায় পৌঁছান। | Hold the mic and speak (about two minutes) as if discussing with a partner: „Kann man Nachrichten aus sozialen Netzwerken vertrauen?“ (1) give your opinion, (2) your partner said „Alle Nachrichten im Internet sind falsch“ — report it and respond, (3) name two ways to check news, (4) reach an agreement.
+CK ich finde; meiner meinung nach; ich bin der meinung | নিজের মত দিয়েছেন | You gave your opinion
+CK du hast gesagt; sie sagt; er sagt; sei; seien | সঙ্গীর কথা পরোক্ষভাবে বলেছেন | You reported your partner's words
+CK quelle; prüfen; überprüfen; zweite | খবর যাচাইয়ের উপায় বলেছেন | You named ways to check news
+CK einverstanden; einigen; kompromiss; da hast du recht | সমঝোতায় পৌঁছেছেন | You reached an agreement
+MO Ich finde, man kann Nachrichten aus sozialen Netzwerken nur zum Teil vertrauen. Du hast gesagt, alle Nachrichten im Internet seien falsch. Das sehe ich etwas anders, denn auch seriöse Zeitungen haben Kanäle auf diesen Plattformen. Das Problem ist, dass man nicht sofort erkennt, wer hinter einem Beitrag steht. Deshalb prüfe ich zwei Dinge: Erstens schaue ich, ob die Quelle bekannt und glaubwürdig ist. Zweitens suche ich die Meldung in einer zweiten Quelle, zum Beispiel auf der Webseite einer Zeitung. Ich glaube, darauf können wir uns einigen: Soziale Netzwerke sind gut, um schnell etwas zu erfahren, aber nicht, um sich eine Meinung zu bilden. | আমার মনে হয়, সামাজিক মাধ্যমের খবরে শুধু আংশিক ভরসা করা যায়। তুমি বলেছ, ইন্টারনেটের সব খবর ভুল। আমি বিষয়টা একটু অন্যভাবে দেখি, কারণ নির্ভরযোগ্য সংবাদপত্রেরও এসব প্ল্যাটফর্মে চ্যানেল আছে। সমস্যা হলো, একটা পোস্টের পেছনে কে আছে তা সাথে সাথে বোঝা যায় না। তাই আমি দুটো জিনিস যাচাই করি: প্রথমত, দেখি উৎসটা পরিচিত আর বিশ্বাসযোগ্য কিনা। দ্বিতীয়ত, খবরটা আরেকটা উৎসে খুঁজি, যেমন কোনো সংবাদপত্রের ওয়েবসাইটে। আমার মনে হয় এ ব্যাপারে আমরা একমত হতে পারি: দ্রুত কিছু জানতে সামাজিক মাধ্যম ভালো, কিন্তু মত তৈরি করতে নয়। | I think you can only partly trust news from social networks. You said that all news on the internet was false. I see that a little differently, because reputable newspapers also have channels on these platforms. The problem is that you can't see immediately who is behind a post. That is why I check two things: first, I look whether the source is known and credible. Second, I search for the report in a second source, for example on a newspaper's website. I think we can agree on this: social networks are good for finding something out quickly, but not for forming an opinion.
+s Du hast gesagt, alle Nachrichten seien falsch. | ডু হাস্ট গেজাগট, আলে নাখরিশটেন জাইয়েন ফালশ | তুমি বলেছ, সব খবর ভুল। | You said that all news was false.
+= Du hast gesagt, alle Nachrichten im Internet seien falsch, aber das stimmt so nicht. | তুমি বলেছ, ইন্টারনেটের সব খবর ভুল, কিন্তু কথাটা এভাবে ঠিক নয়। | You said that all news on the internet was false, but that is not quite right.
+s Darauf können wir uns einigen. | ডারাউফ ক্যোনেন ভীর উন্স আইনিগেন | এ ব্যাপারে আমরা একমত হতে পারি। | We can agree on that.
+= Ich glaube, darauf können wir uns einigen. | আমার মনে হয়, এ ব্যাপারে আমরা একমত হতে পারি। | I think we can agree on that.
+
+#TEST
+X mcq vocab | 'die Falschmeldung' মানে কী? | What does 'die Falschmeldung' mean? | falsch + Meldung = ভুয়া খবর। | falsch + Meldung = false report. |  | ভুয়া খবর / false report ;; খবরের শিরোনাম / headline ;; সাক্ষাৎকার / interview | 0
+X mcq vocab | 'glaubwürdig' মানে কী? | What does 'glaubwürdig' mean? | glaubwürdig = বিশ্বাসযোগ্য। | glaubwürdig = credible. |  | একপেশে / one-sided ;; বিশ্বাসযোগ্য / credible ;; নাম-পরিচয়হীন / anonymous | 1
+X mcq vocab | 'angeblich' মানে কী? | What does 'angeblich' mean? | angeblich = শোনা যায়, কথিত। | angeblich = allegedly. |  | কথিত / allegedly ;; অবশ্যই / certainly ;; কখনো না / never | 0
+X gap vocab | সঠিক শব্দ লিখুন। | Write the correct word. | verbreiten = ছড়ানো। | verbreiten = to spread. | Falsche Nachrichten ___ sich oft sehr schnell. | verbreiten
+X gap grammar | Konjunktiv I লিখুন (geben)। | Write the Konjunktiv I (geben). | es gibt → es gebe। | es gibt → es gebe. | Der Sprecher sagt, es ___ keine Gefahr. | gebe
+X gap grammar | Konjunktiv I লিখুন (können)। | Write the Konjunktiv I (können). | er kann → er könne। | er kann → er könne. | Der Trainer sagt, er ___ am Samstag nicht spielen. | könne
+X mcq grammar | 'Sie sagte: „Ich bin nach Hause gegangen.“' — পরোক্ষ উক্তি কোনটা? | 'Sie sagte: „Ich bin nach Hause gegangen.“' — which is the reported form? | অতীত: sei + Partizip। | Past: sei + participle. |  | Sie sagte, sie sei nach Hause gegangen. ;; Sie sagte, sie habe nach Hause gegangen. ;; Sie sagte, sie gehe nach Hause gegangen. | 0
+X mcq grammar | কোন বাক্যটি পরোক্ষ প্রশ্ন হিসেবে ঠিক? | Which sentence is correct as a reported question? | ob + ক্রিয়া শেষে। | ob + verb at the end. |  | Er fragte, ob stimme das. ;; Er fragte, ob das stimme. ;; Er fragte, stimmt das ob. | 1
+X listen_mcq listening | শুনুন: খবর অনুযায়ী মন্ত্রী কী বলেছেন? | Listen: according to the news, what did the minister say? | er sei zufrieden — তিনি সন্তুষ্ট। | He said he was satisfied. | Der Minister sagte, er sei mit dem Ergebnis der Gespräche zufrieden. | er sei unzufrieden ;; er sei zufrieden ;; er wisse es nicht | 1
+X listen_mcq listening | শুনুন: ভিডিওটা আসলে কত পুরোনো? | Listen: how old is the video really? | acht Jahre = আট বছর। | acht Jahre = eight years. | Das Video ist nicht neu, es wurde schon vor acht Jahren in einem anderen Land aufgenommen. | 2 Jahre ;; 8 Jahre ;; 18 Jahre | 1
+X tf reading | পড়ুন: 'Die Polizei teilte mit, es habe bei dem Brand keine Verletzten gegeben.' — আগুনে কয়েকজন আহত হয়েছেন। | Read: 'Die Polizei teilte mit, es habe bei dem Brand keine Verletzten gegeben.' — Several people were injured in the fire. | keine Verletzten = কেউ আহত হননি। | keine Verletzten = nobody was injured. | false
+X mcq reading | পড়ুন: 'Im Kommentar schreibt die Autorin ihre persönliche Meinung.' — মন্তব্যে কী থাকে? | Read: 'Im Kommentar schreibt die Autorin ihre persönliche Meinung.' — What is in a comment? | persönliche Meinung = ব্যক্তিগত মত। | persönliche Meinung = personal opinion. |  | nur Fakten ;; Werbung ;; die Meinung der Autorin | 2
+X type writing | জার্মানে লিখুন: 'এই তথ্য কোথা থেকে এসেছে?' | Write in German: 'Where does this information come from?' | stammen = আসা (উৎস)। | stammen = to come from (origin). | Woher stammt diese Information? ;; Woher stammt diese Information ;; Woher kommt diese Information?
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Konjunktiv I: sagt, er sei …। | Konjunktiv I: sagt, er sei …. | Der Arzt sagt, sie sei wieder gesund.
