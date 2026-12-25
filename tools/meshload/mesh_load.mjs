@@ -52,7 +52,34 @@ let CUR_N = 0;
 function cg(k, file) {
   try { return fs.readFileSync(`/sys/fs/cgroup/s${CUR_N}p${k}/${file}`, 'utf8'); } catch { return ''; }
 }
+// CPU of one phone = its browser's whole process tree (/proc), so no
+// cgroup is needed (joining one made browser start-up stall at random)
+const PIDS = {};
+function treeUsec(root) {
+  if (!root) return 0;
+  const kids = {};
+  const tick = {};
+  for (const d of fs.readdirSync('/proc')) {
+    if (!/^\d+$/.test(d)) continue;
+    try {
+      const st = fs.readFileSync(`/proc/${d}/stat`, 'utf8');
+      const f = st.slice(st.lastIndexOf(')') + 2).split(' ');
+      const ppid = Number(f[1]);
+      (kids[ppid] = kids[ppid] || []).push(Number(d));
+      tick[d] = Number(f[11]) + Number(f[12]);
+    } catch { /* gone */ }
+  }
+  let sum = 0;
+  const todo = [root];
+  while (todo.length) {
+    const p = todo.pop();
+    sum += tick[p] || 0;
+    for (const c of kids[p] || []) todo.push(c);
+  }
+  return sum * 1e6 / 100;   // USER_HZ 100 -> microseconds
+}
 function cpuUsec(k) {
+  if (PIDS[k]) return treeUsec(PIDS[k]);
   const m = /usage_usec (\d+)/.exec(cg(k, 'cpu.stat'));
   return m ? Number(m[1]) : 0;
 }
@@ -183,7 +210,7 @@ function launchOne(wrap) {
   return chromium.launch({
     executablePath: wrap, headless: true, chromiumSandbox: false, timeout: 40000,
     args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
-      '--autoplay-policy=no-user-gesture-required',
+      '--autoplay-policy=no-user-gesture-required', '--disable-gpu',
       '--disable-features=WebRtcHideLocalIpsWithMdns',
       '--force-fieldtrials=WebRTC-Video-MinVideoBitrate/Disabled/'],
   });
@@ -200,7 +227,7 @@ async function runSize(n) {
     for (let k = 1; k <= n; k++) {
       log(`mesh ${n}: launching phone ${k}`);
       const wrap = path.join(OUT, `chrome${k}.sh`);
-      fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/s${n}p${k}/cgroup.procs\n` +
+      fs.writeFileSync(wrap, `#!/bin/bash\n` +
         `exec ip netns exec s${n}p${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
       // starting a browser inside a fresh namespace sometimes stalls at
       // random (launch, new page, goto): each phone gets 45 s, up to 3
@@ -231,6 +258,7 @@ async function runSize(n) {
       }
       if (!got) throw new Error(`phone ${k}: browser would not start (3 tries)`);
       browsers.push(got.br);
+      PIDS[k] = got.br.process()?.pid || 0;
       pages.push(got.pg);
       log(`mesh ${n}: phone ${k} ready`);
     }
