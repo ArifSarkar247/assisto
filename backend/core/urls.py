@@ -1024,6 +1024,8 @@ urlpatterns[:0] = [
     path("family/accounting/expenses", m1r.FamExpensesView.as_view()),
     path("family/accounting/expenses/delete",
          m1r.FamExpenseDeleteView.as_view()),
+    # mock19: edit a spend (who added it / a family admin; kept in the history)
+    path("family/accounting/expenses/edit", m1r.FamExpenseEditView.as_view()),
     path("family/accounting/pool", m1r.FamPoolView.as_view()),
     path("family/accounting/pool/contribute",
          m1r.FamPoolContributeView.as_view()),

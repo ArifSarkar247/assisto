@@ -184,11 +184,26 @@ Map<String, dynamic>? fakeFcGet(String path, {bool bn = false, bool empty = fals
   final p = path.startsWith('/') ? path.substring(1) : path;
   // gap-familycare: the SHARED family ledger (only calls with family=<id>)
   if (p.startsWith('family/accounting/') && p.contains('family=')) {
+    // mock19: the ledger history (19_family_ledger_history)
+    if (p.startsWith('family/accounting/history')) {
+      return fcFakeLedgerHistory(bn: bn, empty: empty);
+    }
     if (p.startsWith('family/accounting/expenses')) {
       return {'expenses': [
+        // mock19 (19_family_ledger_card_added_by): Ammu wrote the bill Sakib paid
+        {'id': 82, 'payer': 'u5', 'payer_name': bn ? 'সাকিব' : 'Sakib', 'total_poisha': 125000,
+         'category': 'utilities', 'mode': 'equal', 'note': bn ? 'গ্যাস বিল' : 'Gas bill',
+         'date': '2026-11-16', 'shared': true, 'ai_captured': false, 'can_delete': true,
+         'added_by': 'u7', 'added_by_name': bn ? 'আম্মু' : 'Ammu',
+         'shares': [
+           {'member': 'self', 'name': bn ? 'রিনা' : 'Rina', 'share_poisha': 41667},
+           {'member': 'u5', 'name': bn ? 'সাকিব' : 'Sakib', 'share_poisha': 41667},
+           {'member': 'u7', 'name': bn ? 'আম্মু' : 'Ammu', 'share_poisha': 41666},
+         ]},
         {'id': 81, 'payer': 'u5', 'payer_name': bn ? 'সাকিব' : 'Sakib', 'total_poisha': 240000,
          'category': 'groceries', 'mode': 'equal', 'note': bn ? 'মাসের বাজার' : 'Monthly bazar',
          'date': '2026-11-15', 'shared': true, 'ai_captured': false, 'can_delete': false,
+         'added_by': 'u5', 'added_by_name': bn ? 'সাকিব' : 'Sakib',
          'shares': [
            {'member': 'self', 'name': bn ? 'রিনা' : 'Rina', 'share_poisha': 120000},
            {'member': 'u5', 'name': bn ? 'সাকিব' : 'Sakib', 'share_poisha': 120000},
@@ -271,4 +286,43 @@ class _FcSceneState extends State<FcScene> {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+
+/// mock19: the shared ledger's history as the server sends it (newest first),
+/// on today's / yesterday's Dhaka date so the day headers read as in the
+/// owner mockup (today: a delete, a pay-back, a goal gift; yesterday: adds).
+Map<String, dynamic> fcFakeLedgerHistory({bool bn = false, bool empty = false}) {
+  final family = {'id': 10, 'name': bn ? 'রহমান পরিবার' : 'Rahman family'};
+  if (empty) return {'family': family, 'events': const []};
+  final d = DateTime.now().toUtc().add(const Duration(hours: 6));
+  String at(int daysAgo, int h, int m) =>
+      DateTime.utc(d.year, d.month, d.day - daysAgo, h, m)
+          .subtract(const Duration(hours: 6))
+          .toIso8601String();
+  final ammu = bn ? 'আম্মু' : 'Ammu';
+  final rafi = bn ? 'রাফি' : 'Rafi';
+  final sakib = bn ? 'সাকিব' : 'Sakib';
+  final bazar = bn ? 'বাজার' : 'Bazar';
+  return {
+    'family': family,
+    'events': [
+      {'kind': 'removed', 'event_id': 905, 'id': 71, 'at': at(0, 21, 12), 'by': 'u7',
+       'by_name': ammu, 'amount_poisha': 90000, 'note': bazar, 'payer': 'u6',
+       'payer_name': rafi, 'added_by': 'u6', 'added_by_name': rafi, 'counted': false},
+      {'kind': 'settled', 'event_id': 904, 'id': 73, 'at': at(0, 16, 5), 'by': 'u6',
+       'by_name': rafi, 'amount_poisha': 45000, 'from': 'u6', 'from_name': rafi,
+       'to': 'u7', 'to_name': ammu},
+      {'kind': 'goal_gift', 'id': 12, 'at': at(0, 13, 40), 'by': 'u5', 'by_name': sakib,
+       'amount_poisha': 250000, 'goal_id': 5, 'goal_name': bn ? 'ঈদের তহবিল' : 'Eid fund',
+       'member': 'u5', 'member_name': sakib},
+      {'kind': 'added', 'event_id': 902, 'id': 72, 'at': at(1, 19, 20), 'by': 'self',
+       'by_name': bn ? 'রিনা' : 'Rina', 'amount_poisha': 125000,
+       'note': bn ? 'গ্যাস বিল' : 'Gas bill', 'payer': 'u5', 'payer_name': sakib,
+       'added_by': 'self', 'added_by_name': bn ? 'রিনা' : 'Rina'},
+      {'kind': 'added', 'event_id': 901, 'id': 71, 'at': at(1, 8, 2), 'by': 'u6',
+       'by_name': rafi, 'amount_poisha': 90000, 'note': bazar, 'payer': 'u6',
+       'payer_name': rafi, 'added_by': 'u6', 'added_by_name': rafi},
+    ],
+  };
 }
