@@ -2,11 +2,14 @@
 // owner's "yes" before it reaches users). BEFORE | AFTER from two real gallery
 // runs of test/screenshots_test.dart — "before" on main, "after" on the English
 // course branch — so both halves are real app code with sample data.
-//   78_en_course_entry  — Language Partner start: the "English course (A1)" button
-//                         on the Life English card (hidden in the app until the yes)
+//   78_en_course_entry  — Language Partner start: the English course's own card
+//                         ("English course", level badge A1) first under today's goal
 //   78_en_course_texts  — the lesson card names the course language ("Type in
-//                         English", "My phone cannot hear English"); before = the
-//                         German card as it is in the app today
+//                         English", "My phone cannot hear English"); while writing
+//                         from memory the pronunciation and the example (text and
+//                         audio) stay hidden until Check; "card 1 of 1" = full bar.
+//                         Before = the German card as it is in the app today
+// Owner: YES with changes (inbox 028).
 // Runs only in .github/workflows/lt-design-shots.yml (dispatch with
 // compare=test/mockups/en_course_compare_test.dart), which sets
 // ASSISTO_CMP_BEFORE / ASSISTO_CMP_AFTER / ASSISTO_MOCKUP_DIR; skipped otherwise.
@@ -41,15 +44,15 @@ const cmps = <Cmp>[
     '78_en_course_entry',
     'lp2_start',
     'lp2_start_encourse',
-    'ভাষা সঙ্গী — ইংরেজি কোর্সের বোতাম',
-    'Language Partner — English course button',
+    'ভাষা সঙ্গী — ইংরেজির নিজের কোর্স-কার্ড',
+    'Language Partner — the English course card',
   ),
   Cmp(
     '78_en_course_texts',
     'lt_card',
     'lt_card_en',
-    'ভাষা কোর্স — কার্ডে কোর্সের ভাষার নাম',
-    'Language course — the card names the language',
+    'ভাষা কোর্স — মুখস্থ লেখায় উত্তর লুকানো',
+    'Language course — write from memory hides the answer',
   ),
 ];
 
@@ -149,8 +152,8 @@ void main() {
                           children: [
                             Text(
                               bn
-                                  ? '${m.id.substring(0, 2)} · ${m.bn} — নকশা, মালিকের "হ্যাঁ"-র অপেক্ষায়'
-                                  : '${m.id.substring(0, 2)} · ${m.en} — design, waiting for the owner\'s yes',
+                                  ? '${m.id.substring(0, 2)} · ${m.bn} — হ্যাঁ (inbox ০২৮), পরিবর্তনসহ'
+                                  : '${m.id.substring(0, 2)} · ${m.en} — YES (inbox 028), with the changes',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(c).textTheme.titleSmall

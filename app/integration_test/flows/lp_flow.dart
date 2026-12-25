@@ -24,7 +24,11 @@ void registerLpFlows() {
     await f.home();
     await f.step('open Language Partner (start page)', () async {
       await f.openFeature(f.t.lpTitle, 'language_partner');
+      // mockup 78 (YES, inbox 028): the English course card sits first, under today's goal
+      await f.waitFor(find.byKey(const Key('lp2-en-course')), what: 'the English course card');
+      await f.scrollTo(find.byKey(const Key('lp2-ielts')));
       await f.waitFor(find.byKey(const Key('lp2-ielts')), what: 'the IELTS card');
+      await f.scrollTo(find.byKey(const Key('lp2-life')));
       await f.waitFor(find.byKey(const Key('lp2-life')), what: 'the Life English card');
       await f.shot('lp-start');
     });

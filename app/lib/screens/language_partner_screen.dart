@@ -28,13 +28,13 @@ import 'lp2/lp_vocab.dart';
 /// flash-card decks are replaced by the vocabulary trainer (lp2/lp_vocab.dart).
 /// Life English and vocabulary are bundled (offline); mocks come from
 /// /lp/mocks (owner_actions/LANGUAGE_PARTNER_API.md).
-/// English course entry (owner mockup 78, waiting for the owner's yes): OFF
-/// until the yes — then build with --dart-define=LP_EN_COURSE=true (or flip
-/// the default). The gallery shows it with [LanguagePartnerScreen.showEnglishCourse].
-const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE');
+/// English course card (owner mockup 78 — YES, inbox 028): ON. Its own course
+/// card right under today's goal, so a beginner finds it first. A build can
+/// still switch it off with --dart-define=LP_EN_COURSE=false.
+const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE', defaultValue: true);
 
 class LanguagePartnerScreen extends StatefulWidget {
-  /// null = [kLpEnglishCourseEntry]; the gallery passes true for the mockup.
+  /// null = [kLpEnglishCourseEntry]; tests and the gallery can force it.
   final bool? showEnglishCourse;
   const LanguagePartnerScreen({super.key, this.showEnglishCourse});
   @override
@@ -97,6 +97,25 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               ),
             _GoalCard(p: _p, onVocab: () => _open(const LpVocabScreen())),
             const SizedBox(height: Gap.md),
+            // English A1 course (teaching engine) — its own course card, mockup 78 (YES, inbox 028)
+            if (widget.showEnglishCourse ?? kLpEnglishCourseEntry) ...[
+              _BigCard(
+                key: const Key('lp2-en-course'),
+                icon: Icons.school_rounded,
+                colour: Brand.purple,
+                title: tr.lp2EnglishCourse,
+                badge: 'A1',
+                body: tr.lp2EnglishCourseBody,
+                actions: [
+                  (
+                    tr.lp2LifeStart,
+                    Icons.play_arrow_rounded,
+                    () => _open(TeachEntryScreen(lang: 'en', title: tr.lp2EnglishCourse, fallbackTracks: const [])),
+                  ),
+                ],
+              ),
+              const SizedBox(height: Gap.md),
+            ],
             _BigCard(
               key: const Key('lp2-ielts'),
               icon: Icons.school_rounded,
@@ -124,13 +143,6 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               }(),
               actions: [
                 (tr.lp2LifeStart, Icons.play_arrow_rounded, () => _open(const LpLifeListScreen())),
-                // English A1 course (teaching engine), mockup 78 — hidden until the owner's yes
-                if (widget.showEnglishCourse ?? kLpEnglishCourseEntry)
-                  (
-                    tr.lp2EnglishCourse,
-                    Icons.school_rounded,
-                    () => _open(TeachEntryScreen(lang: 'en', title: tr.lp2EnglishCourse, fallbackTracks: const [])),
-                  ),
               ],
             ),
             const SizedBox(height: Gap.lg),
@@ -226,6 +238,7 @@ class _BigCard extends StatelessWidget {
   final Color colour;
   final String title, body;
   final String? extra;
+  final String? badge; // level badge next to the title (e.g. "A1")
   final List<(String, IconData, VoidCallback)> actions;
   const _BigCard(
       {super.key,
@@ -234,6 +247,7 @@ class _BigCard extends StatelessWidget {
       required this.title,
       required this.body,
       this.extra,
+      this.badge,
       required this.actions});
   @override
   Widget build(BuildContext context) {
@@ -258,6 +272,17 @@ class _BigCard extends StatelessWidget {
                 child: Text(title,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
               ),
+              if (badge != null)
+                Container(
+                  key: const Key('lp2-level-badge'),
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+                  decoration: BoxDecoration(
+                    color: colour.withValues(alpha: DsTokens.of(context).isDark ? 0.22 : 0.12),
+                    borderRadius: BorderRadius.circular(DsRadius.chip),
+                  ),
+                  child: Text(badge!,
+                      style: AType.labelLarge.copyWith(fontWeight: FontWeight.w800, color: Brand.onTint(context, colour))),
+                ),
             ]),
             const SizedBox(height: Gap.sm),
             Text(body, style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),

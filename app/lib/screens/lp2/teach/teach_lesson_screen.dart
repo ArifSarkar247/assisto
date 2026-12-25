@@ -27,6 +27,20 @@ import 'teach_question.dart';
 
 part 'teach_quran.dart';
 
+/// The lesson bar (owner inbox 028: "card 1 of 1" showed a half-full bar):
+/// position among the lesson's WORK steps (intro, cards, exercises, task) —
+/// the closing "done" screen is not a step, so the last step and the done
+/// screen are full. On a cards-only lesson the bar equals the card counter
+/// (card k of N = k/N).
+double ltLessonBarValue(int at, int steps) {
+  if (steps <= 1) return 1;
+  final work = steps - 1;
+  return (at + 1).clamp(1, work) / work;
+}
+
+/// The bar's step number for its label: 1 … work steps.
+int ltLessonBarStep(int at, int steps) => steps <= 1 ? 1 : (at + 1).clamp(1, steps - 1);
+
 class TeachLessonScreen extends StatefulWidget {
   final String lessonId;
   final String title;
@@ -116,9 +130,13 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
             : PreferredSize(
                 preferredSize: const Size.fromHeight(6),
                 child: LinearProgressIndicator(
-                  value: _steps.isEmpty ? 0 : (_at + 1) / _steps.length,
+                  key: const Key('lt-lesson-bar'),
+                  value: _steps.isEmpty ? 0 : ltLessonBarValue(_at, _steps.length),
                   minHeight: 6,
-                  semanticsLabel: tr.ltStepOf(ld(context, _at + 1), ld(context, _steps.length)),
+                  semanticsLabel: tr.ltStepOf(
+                    ld(context, ltLessonBarStep(_at, _steps.length)),
+                    ld(context, _steps.length <= 1 ? 1 : _steps.length - 1),
+                  ),
                 ),
               ),
       ),
@@ -515,6 +533,12 @@ class _TeachCardState extends State<TeachCard> {
 
   bool get _review => widget.lessonId == 'review';
 
+  /// Write from memory (owner inbox 028): while the word is hidden nothing may
+  /// give the answer away — the word, its plural, the Bangla pronunciation, the
+  /// "say" word and the example (text and audio) stay hidden until the learner
+  /// presses Check once. Listen / Slow for the card itself stay.
+  bool get _hideAnswer => _writing && !_writeOk && _write == null;
+
   @override
   Widget build(BuildContext context) {
     final tr = AppLocalizations.of(context);
@@ -580,15 +604,15 @@ class _TeachCardState extends State<TeachCard> {
               ),
               const SizedBox(height: Gap.sm),
               Semantics(
-                label: _writing && !_writeOk ? tr.ltHiddenWhileWriting : '${it['target']}',
+                label: _hideAnswer ? tr.ltHiddenWhileWriting : '${it['target']}',
                 excludeSemantics: true,
                 child: Text(
-                  _writing && !_writeOk ? '• • •' : '${it['target']}',
+                  _hideAnswer ? '• • •' : '${it['target']}',
                   key: ValueKey('lt-target-$_id'),
                   style: AType.displaySmall.copyWith(fontWeight: FontWeight.w800, color: t.text),
                 ),
               ),
-              if ('${it['plural'] ?? ''}'.isNotEmpty && it['plural'] != '-')
+              if (!_hideAnswer && '${it['plural'] ?? ''}'.isNotEmpty && it['plural'] != '-')
                 Text(tr.ltPlural('${it['plural']}'), style: AType.bodyMedium.copyWith(color: t.muted)),
               const SizedBox(height: Gap.sm),
               Row(
@@ -596,11 +620,17 @@ class _TeachCardState extends State<TeachCard> {
                   Icon(Icons.record_voice_over_outlined, size: 18, color: t.primaryInk),
                   const SizedBox(width: Gap.xs),
                   Expanded(
-                    child: Text(
-                      tr.ltSayBn('${it['pron_bn']}'),
-                      key: ValueKey('lt-pron-$_id'),
-                      style: AType.titleMedium.copyWith(color: t.primaryInk, fontWeight: FontWeight.w700),
-                    ),
+                    child: _hideAnswer
+                        ? Text(
+                            tr.ltHiddenUntilCheck,
+                            key: ValueKey('lt-pron-hidden-$_id'),
+                            style: AType.bodyMedium.copyWith(color: t.muted),
+                          )
+                        : Text(
+                            tr.ltSayBn('${it['pron_bn']}'),
+                            key: ValueKey('lt-pron-$_id'),
+                            style: AType.titleMedium.copyWith(color: t.primaryInk, fontWeight: FontWeight.w700),
+                          ),
                   ),
                 ],
               ),
@@ -645,7 +675,7 @@ class _TeachCardState extends State<TeachCard> {
           ],
         ),
         const SizedBox(height: Gap.md),
-        if ('${it['say'] ?? ''}'.isNotEmpty && '${it['say']}' != '${it['target']}') ...[
+        if (!_hideAnswer && '${it['say'] ?? ''}'.isNotEmpty && '${it['say']}' != '${it['target']}') ...[
           Text(
             tr.ltSayWord('${it['say']}'),
             key: ValueKey('lt-sayword-$_id'),
@@ -720,16 +750,25 @@ class _TeachCardState extends State<TeachCard> {
                 style: AType.labelLarge.copyWith(color: t.muted, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: Gap.xs),
+              if (_hideAnswer)
+                Text(
+                  tr.ltHiddenUntilCheck,
+                  key: ValueKey('lt-example-hidden-$_id'),
+                  style: AType.bodyMedium.copyWith(color: t.muted),
+                )
+              else ...[
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Text(
                       '${ex['target']}',
+                      key: ValueKey('lt-example-$_id'),
                       style: AType.bodyLarge.copyWith(color: t.text, fontWeight: FontWeight.w600),
                     ),
                   ),
                   IconButton(
+                    key: ValueKey('lt-example-listen-$_id'),
                     tooltip: tr.ltListenExample,
                     constraints: const BoxConstraints(minWidth: kMinTap, minHeight: kMinTap),
                     icon: const Icon(Icons.volume_up_rounded),
@@ -739,6 +778,7 @@ class _TeachCardState extends State<TeachCard> {
               ),
               Text('${ex['bn']}', style: AType.bodyMedium.copyWith(color: t.text)),
               Text('${ex['en']}', style: AType.bodyMedium.copyWith(color: t.muted)),
+              ],
             ],
           ),
         ),
