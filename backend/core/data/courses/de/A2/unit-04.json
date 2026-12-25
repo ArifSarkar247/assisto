@@ -1,0 +1,1709 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 4,
+ "id": "de-a2-u04",
+ "version": 1,
+ "title": {
+  "bn": "পোশাক ও কেনাকাটা",
+  "en": "Clothes and shopping"
+ },
+ "can_do": {
+  "bn": "দোকানে পোশাক খুঁজে মাপ ও রং বলতে পারবেন, পরে দেখে পছন্দ জানাতে পারবেন, রসিদ দেখিয়ে পণ্য বদলাতে বা টাকা ফেরত চাইতে পারবেন, অনলাইন দোকানকে ছোট ই-মেইল লিখতে পারবেন, আর der/ein/kein-এর পরে বিশেষণের সঠিক শেষাংশ ও welcher/dieser ব্যবহার করতে পারবেন।",
+  "en": "Find clothes in a shop and say your size and colour, try things on and say what you like, exchange goods or ask for a refund with a receipt, write a short e-mail to an online shop, and use adjective endings after der/ein/kein and welcher/dieser."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u04-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পোশাক ও মাপ",
+    "en": "Words: clothes and sizes"
+   },
+   "intro": {
+    "bn": "A1-এ আপনি Hose, Hemd, Jacke, Schuh শিখেছেন। এবার আরও পোশাক, মাপ আর 'মাপে হয় কি না' বলার শব্দ — জার্মানির শীতের জন্য খুব দরকারি।",
+    "en": "In A1 you learned Hose, Hemd, Jacke, Schuh. Now more clothes, sizes and words to say whether something fits — very useful for the German winter."
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Pullover",
+     "pron_bn": "ডের পুলোভার",
+     "bn": "সোয়েটার",
+     "en": "jumper, sweater",
+     "gender": "m",
+     "plural": "die Pullover",
+     "example": {
+      "target": "Im Winter brauche ich einen warmen Pullover.",
+      "bn": "শীতে আমার একটা গরম সোয়েটার লাগে।",
+      "en": "In winter I need a warm jumper."
+     }
+    },
+    {
+     "id": "de-a2-u04-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Kleid",
+     "pron_bn": "ডাস ক্লাইট",
+     "bn": "জামা (মেয়েদের পোশাক)",
+     "en": "dress",
+     "gender": "n",
+     "plural": "die Kleider",
+     "example": {
+      "target": "Das rote Kleid ist sehr schön.",
+      "bn": "লাল জামাটা খুব সুন্দর।",
+      "en": "The red dress is very beautiful."
+     }
+    },
+    {
+     "id": "de-a2-u04-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Rock",
+     "pron_bn": "ডের রক",
+     "bn": "স্কার্ট",
+     "en": "skirt",
+     "gender": "m",
+     "plural": "die Röcke",
+     "example": {
+      "target": "Der Rock ist zu kurz.",
+      "bn": "স্কার্টটা বেশি ছোট।",
+      "en": "The skirt is too short."
+     }
+    },
+    {
+     "id": "de-a2-u04-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mantel",
+     "pron_bn": "ডের মান্টেল",
+     "bn": "লম্বা কোট, ওভারকোট",
+     "en": "coat",
+     "gender": "m",
+     "plural": "die Mäntel",
+     "example": {
+      "target": "Ohne Mantel ist es im Dezember zu kalt.",
+      "bn": "ডিসেম্বরে কোট ছাড়া খুব ঠান্ডা লাগে।",
+      "en": "Without a coat it is too cold in December."
+     }
+    },
+    {
+     "id": "de-a2-u04-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bluse",
+     "pron_bn": "ডি ব্লুজে",
+     "bn": "ব্লাউজ, মেয়েদের শার্ট",
+     "en": "blouse",
+     "gender": "f",
+     "plural": "die Blusen",
+     "example": {
+      "target": "Mina trägt eine weiße Bluse.",
+      "bn": "মিনা একটা সাদা ব্লাউজ পরেছে।",
+      "en": "Mina is wearing a white blouse."
+     }
+    },
+    {
+     "id": "de-a2-u04-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Anzug",
+     "pron_bn": "ডের আনৎসুক",
+     "bn": "স্যুট",
+     "en": "suit",
+     "gender": "m",
+     "plural": "die Anzüge",
+     "example": {
+      "target": "Für das Vorstellungsgespräch kauft Karim einen schwarzen Anzug.",
+      "bn": "চাকরির ইন্টারভিউয়ের জন্য করিম একটা কালো স্যুট কিনছে।",
+      "en": "Karim is buying a black suit for the job interview."
+     }
+    },
+    {
+     "id": "de-a2-u04-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Größe",
+     "pron_bn": "ডি গ্রোসে",
+     "bn": "মাপ, সাইজ",
+     "en": "size",
+     "gender": "f",
+     "plural": "die Größen",
+     "example": {
+      "target": "Haben Sie diese Hose in Größe 32?",
+      "bn": "আপনার কাছে কি এই প্যান্টটা ৩২ সাইজে আছে?",
+      "en": "Do you have these trousers in size 32?"
+     }
+    },
+    {
+     "id": "de-a2-u04-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Umkleidekabine",
+     "pron_bn": "ডি উমক্লাইডেকাবীনে",
+     "bn": "ট্রায়াল রুম, পোশাক বদলের ঘর",
+     "en": "fitting room",
+     "gender": "f",
+     "plural": "die Umkleidekabinen",
+     "example": {
+      "target": "Die Umkleidekabine ist dort links.",
+      "bn": "ট্রায়াল রুমটা ওখানে বাঁদিকে।",
+      "en": "The fitting room is over there on the left."
+     }
+    },
+    {
+     "id": "de-a2-u04-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Stiefel",
+     "pron_bn": "ডের শটীফেল",
+     "bn": "বুট জুতা",
+     "en": "boot",
+     "gender": "m",
+     "plural": "die Stiefel",
+     "example": {
+      "target": "Im Winter trage ich warme Stiefel.",
+      "bn": "শীতে আমি গরম বুট জুতা পরি।",
+      "en": "In winter I wear warm boots."
+     }
+    },
+    {
+     "id": "de-a2-u04-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "eng",
+     "pron_bn": "এং",
+     "bn": "আঁটসাঁট, টাইট",
+     "en": "tight",
+     "example": {
+      "target": "Die Jacke ist mir zu eng.",
+      "bn": "জ্যাকেটটা আমার জন্য বেশি টাইট।",
+      "en": "The jacket is too tight for me."
+     }
+    },
+    {
+     "id": "de-a2-u04-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "bequem",
+     "pron_bn": "বেক্ভেম",
+     "bn": "আরামদায়ক",
+     "en": "comfortable",
+     "example": {
+      "target": "Diese Schuhe sind sehr bequem.",
+      "bn": "এই জুতাগুলো খুব আরামদায়ক।",
+      "en": "These shoes are very comfortable."
+     }
+    },
+    {
+     "id": "de-a2-u04-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "passen",
+     "pron_bn": "পাসেন",
+     "bn": "মাপে লাগা, ফিট হওয়া",
+     "en": "to fit",
+     "conj": {
+      "ich": "passe",
+      "du": "passt",
+      "er": "passt",
+      "wir": "passen",
+      "ihr": "passt",
+      "sie_pl": "passen"
+     },
+     "example": {
+      "target": "Die Hose passt mir nicht.",
+      "bn": "প্যান্টটা আমার মাপে হয় না।",
+      "en": "The trousers do not fit me."
+     },
+     "note": {
+      "bn": "Die Hose passt mir = আমার গায়ে মাপে হয়। কার গায়ে, সেটা mir/dir/Ihnen দিয়ে বলুন।",
+      "en": "Die Hose passt mir = the trousers fit me. Say who with mir/dir/Ihnen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পরে দেখা, বদলানো, অনলাইনে কেনা",
+    "en": "Words: trying on, exchanging, buying online"
+   },
+   "intro": {
+    "bn": "জার্মানিতে অনেক কিছু অনলাইনে কেনা হয়, আর পণ্য ফেরত বা বদলানো খুব স্বাভাবিক। এই ক্রিয়া আর শব্দগুলো দিয়ে দোকানে ও অনলাইনে নিজের অধিকার বুঝে কথা বলতে পারবেন।",
+    "en": "In Germany many things are bought online, and returning or exchanging goods is normal. With these verbs and words you can handle shops and online orders confidently."
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "anprobieren",
+     "pron_bn": "আনপ্রোবীরেন",
+     "bn": "পরে দেখা (ট্রায়াল দেওয়া)",
+     "en": "to try on",
+     "conj": {
+      "ich": "probiere an",
+      "du": "probierst an",
+      "er": "probiert an",
+      "wir": "probieren an",
+      "ihr": "probiert an",
+      "sie_pl": "probieren an"
+     },
+     "example": {
+      "target": "Ich probiere den Mantel an.",
+      "bn": "আমি কোটটা পরে দেখছি।",
+      "en": "I am trying on the coat."
+     }
+    },
+    {
+     "id": "de-a2-u04-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "umtauschen",
+     "pron_bn": "উমটাউশেন",
+     "bn": "বদলে নেওয়া (দোকানে পণ্য)",
+     "en": "to exchange",
+     "conj": {
+      "ich": "tausche um",
+      "du": "tauschst um",
+      "er": "tauscht um",
+      "wir": "tauschen um",
+      "ihr": "tauscht um",
+      "sie_pl": "tauschen um"
+     },
+     "example": {
+      "target": "Kann ich die Hose umtauschen?",
+      "bn": "আমি কি প্যান্টটা বদলে নিতে পারি?",
+      "en": "Can I exchange the trousers?"
+     }
+    },
+    {
+     "id": "de-a2-u04-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "zurückgeben",
+     "pron_bn": "ৎসুরুকগেবেন",
+     "bn": "ফেরত দেওয়া",
+     "en": "to give back, to return",
+     "conj": {
+      "ich": "gebe zurück",
+      "du": "gibst zurück",
+      "er": "gibt zurück",
+      "wir": "geben zurück",
+      "ihr": "gebt zurück",
+      "sie_pl": "geben zurück"
+     },
+     "example": {
+      "target": "Ich gebe die Schuhe zurück, sie sind zu klein.",
+      "bn": "আমি জুতাগুলো ফেরত দিচ্ছি, এগুলো বেশি ছোট।",
+      "en": "I am returning the shoes, they are too small."
+     }
+    },
+    {
+     "id": "de-a2-u04-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "bestellen",
+     "pron_bn": "বেশটেলেন",
+     "bn": "অর্ডার করা",
+     "en": "to order",
+     "conj": {
+      "ich": "bestelle",
+      "du": "bestellst",
+      "er": "bestellt",
+      "wir": "bestellen",
+      "ihr": "bestellt",
+      "sie_pl": "bestellen"
+     },
+     "example": {
+      "target": "Ich bestelle die Jacke im Internet.",
+      "bn": "আমি জ্যাকেটটা ইন্টারনেটে অর্ডার করছি।",
+      "en": "I am ordering the jacket on the internet."
+     }
+    },
+    {
+     "id": "de-a2-u04-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "liefern",
+     "pron_bn": "লীফার্ন",
+     "bn": "পৌঁছে দেওয়া, ডেলিভারি দেওয়া",
+     "en": "to deliver",
+     "conj": {
+      "ich": "liefere",
+      "du": "lieferst",
+      "er": "liefert",
+      "wir": "liefern",
+      "ihr": "liefert",
+      "sie_pl": "liefern"
+     },
+     "example": {
+      "target": "Der Onlineshop liefert das Paket morgen.",
+      "bn": "অনলাইন দোকানটা কাল প্যাকেটটা পৌঁছে দেবে।",
+      "en": "The online shop will deliver the parcel tomorrow."
+     }
+    },
+    {
+     "id": "de-a2-u04-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rückgabe",
+     "pron_bn": "ডি রুকগাবে",
+     "bn": "পণ্য ফেরত দেওয়া (রিটার্ন)",
+     "en": "return (of goods)",
+     "gender": "f",
+     "plural": "die Rückgaben",
+     "example": {
+      "target": "Die Rückgabe ist kostenlos.",
+      "bn": "পণ্য ফেরত দেওয়া বিনামূল্যে।",
+      "en": "Returns are free of charge."
+     }
+    },
+    {
+     "id": "de-a2-u04-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "tragen",
+     "pron_bn": "ট্রাগেন",
+     "bn": "পরা (পোশাক); বহন করা",
+     "en": "to wear; to carry",
+     "conj": {
+      "ich": "trage",
+      "du": "trägst",
+      "er": "trägt",
+      "wir": "tragen",
+      "ihr": "tragt",
+      "sie_pl": "tragen"
+     },
+     "example": {
+      "target": "Im Büro trägt Herr Weber einen Anzug.",
+      "bn": "অফিসে মিস্টার ভেবার স্যুট পরেন।",
+      "en": "In the office Mr Weber wears a suit."
+     }
+    },
+    {
+     "id": "de-a2-u04-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kassenbon",
+     "pron_bn": "ডের কাসেনবং",
+     "bn": "ক্যাশ মেমো, রসিদ",
+     "en": "receipt",
+     "gender": "m",
+     "plural": "die Kassenbons",
+     "example": {
+      "target": "Ohne Kassenbon können Sie nichts umtauschen.",
+      "bn": "রসিদ ছাড়া আপনি কিছুই বদলাতে পারবেন না।",
+      "en": "Without a receipt you cannot exchange anything."
+     }
+    },
+    {
+     "id": "de-a2-u04-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Paket",
+     "pron_bn": "ডাস পাকেট",
+     "bn": "পার্সেল, প্যাকেট",
+     "en": "parcel",
+     "gender": "n",
+     "plural": "die Pakete",
+     "example": {
+      "target": "Heute ist mein Paket gekommen.",
+      "bn": "আজ আমার পার্সেলটা এসেছে।",
+      "en": "My parcel arrived today."
+     }
+    },
+    {
+     "id": "de-a2-u04-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lieferung",
+     "pron_bn": "ডি লীফারুং",
+     "bn": "ডেলিভারি",
+     "en": "delivery",
+     "gender": "f",
+     "plural": "die Lieferungen",
+     "example": {
+      "target": "Die Lieferung dauert eine Woche.",
+      "bn": "ডেলিভারিতে এক সপ্তাহ লাগে।",
+      "en": "The delivery takes a week."
+     }
+    },
+    {
+     "id": "de-a2-u04-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Onlineshop",
+     "pron_bn": "ডের অনলাইনশপ",
+     "bn": "অনলাইন দোকান",
+     "en": "online shop",
+     "gender": "m",
+     "plural": "die Onlineshops",
+     "example": {
+      "target": "Ich kaufe meine Schuhe oft in einem Onlineshop.",
+      "bn": "আমি প্রায়ই একটা অনলাইন দোকান থেকে জুতা কিনি।",
+      "en": "I often buy my shoes in an online shop."
+     }
+    },
+    {
+     "id": "de-a2-u04-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "kaputt",
+     "pron_bn": "কাপুট",
+     "bn": "ভাঙা, নষ্ট",
+     "en": "broken",
+     "example": {
+      "target": "Meine Jacke ist kaputt.",
+      "bn": "আমার জ্যাকেটটা নষ্ট।",
+      "en": "My jacket is broken."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: দোকানে, ট্রায়াল রুমে, ফেরত দিতে",
+    "en": "Useful phrases: in the shop, fitting room and returns"
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann ich das anprobieren?",
+     "pron_bn": "কান ইশ ডাস আনপ্রোবীরেন",
+     "bn": "আমি কি এটা পরে দেখতে পারি?",
+     "en": "Can I try this on?",
+     "example": {
+      "target": "Der Pullover ist schön. Kann ich das anprobieren?",
+      "bn": "সোয়েটারটা সুন্দর। আমি কি এটা পরে দেখতে পারি?",
+      "en": "The jumper is nice. Can I try it on?"
+     }
+    },
+    {
+     "id": "de-a2-u04-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo sind die Umkleidekabinen?",
+     "pron_bn": "ভো জিন্ট ডি উমক্লাইডেকাবীনেন",
+     "bn": "ট্রায়াল রুমগুলো কোথায়?",
+     "en": "Where are the fitting rooms?",
+     "example": {
+      "target": "Entschuldigung, wo sind die Umkleidekabinen?",
+      "bn": "মাফ করবেন, ট্রায়াল রুমগুলো কোথায়?",
+      "en": "Excuse me, where are the fitting rooms?"
+     }
+    },
+    {
+     "id": "de-a2-u04-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie das eine Nummer größer?",
+     "pron_bn": "হাবেন জি ডাস আইনে নুমার গ্রোসার",
+     "bn": "আপনার কাছে কি এটা এক সাইজ বড় আছে?",
+     "en": "Do you have this one size bigger?",
+     "example": {
+      "target": "Die Hose ist zu eng. Haben Sie das eine Nummer größer?",
+      "bn": "প্যান্টটা বেশি টাইট। আপনার কাছে কি এটা এক সাইজ বড় আছে?",
+      "en": "The trousers are too tight. Do you have them one size bigger?"
+     }
+    },
+    {
+     "id": "de-a2-u04-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist mir zu klein.",
+     "pron_bn": "ডাস ইস্ট মীয়ার ৎসু ক্লাইন",
+     "bn": "এটা আমার জন্য বেশি ছোট।",
+     "en": "This is too small for me.",
+     "example": {
+      "target": "Der Rock ist schön, aber das ist mir zu klein.",
+      "bn": "স্কার্টটা সুন্দর, কিন্তু এটা আমার জন্য বেশি ছোট।",
+      "en": "The skirt is nice, but it is too small for me."
+     }
+    },
+    {
+     "id": "de-a2-u04-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das steht dir gut!",
+     "pron_bn": "ডাস শটেট ডীয়ার গুট",
+     "bn": "এটা তোমাকে খুব মানিয়েছে!",
+     "en": "That suits you!",
+     "example": {
+      "target": "Das neue Kleid steht dir gut!",
+      "bn": "নতুন জামাটা তোমাকে খুব মানিয়েছে!",
+      "en": "The new dress suits you!"
+     }
+    },
+    {
+     "id": "de-a2-u04-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie gefällt dir die Jacke?",
+     "pron_bn": "ভী গেফেল্ট ডীয়ার ডি ইয়াকে",
+     "bn": "জ্যাকেটটা তোমার কেমন লাগছে?",
+     "en": "How do you like the jacket?",
+     "example": {
+      "target": "Wie gefällt dir die Jacke? Ich finde sie schön, aber zu teuer.",
+      "bn": "জ্যাকেটটা তোমার কেমন লাগছে? আমার মনে হয় এটা সুন্দর, কিন্তু বেশি দামি।",
+      "en": "How do you like the jacket? I think it is nice, but too expensive."
+     }
+    },
+    {
+     "id": "de-a2-u04-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte das umtauschen.",
+     "pron_bn": "ইশ মোশটে ডাস উমটাউশেন",
+     "bn": "আমি এটা বদলে নিতে চাই।",
+     "en": "I would like to exchange this.",
+     "example": {
+      "target": "Guten Tag, ich möchte das umtauschen. Es ist zu groß.",
+      "bn": "শুভ দিন, আমি এটা বদলে নিতে চাই। এটা বেশি বড়।",
+      "en": "Good day, I would like to exchange this. It is too big."
+     }
+    },
+    {
+     "id": "de-a2-u04-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie den Kassenbon noch?",
+     "pron_bn": "হাবেন জি ডেন কাসেনবং নখ",
+     "bn": "আপনার কাছে কি রসিদটা এখনো আছে?",
+     "en": "Do you still have the receipt?",
+     "example": {
+      "target": "Sie möchten die Schuhe zurückgeben? Haben Sie den Kassenbon noch?",
+      "bn": "আপনি জুতাগুলো ফেরত দিতে চান? আপনার কাছে কি রসিদটা এখনো আছে?",
+      "en": "You want to return the shoes? Do you still have the receipt?"
+     }
+    },
+    {
+     "id": "de-a2-u04-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann ich mein Geld zurückbekommen?",
+     "pron_bn": "কান ইশ মাইন গেল্ট ৎসুরুকবেকমেন",
+     "bn": "আমি কি আমার টাকা ফেরত পেতে পারি?",
+     "en": "Can I get my money back?",
+     "example": {
+      "target": "Der Pullover ist kaputt. Kann ich mein Geld zurückbekommen?",
+      "bn": "সোয়েটারটা নষ্ট। আমি কি আমার টাকা ফেরত পেতে পারি?",
+      "en": "The jumper is broken. Can I get my money back?"
+     }
+    },
+    {
+     "id": "de-a2-u04-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Die Lieferung ist kostenlos.",
+     "pron_bn": "ডি লীফারুং ইস্ট কস্টেনলোস",
+     "bn": "ডেলিভারি বিনামূল্যে।",
+     "en": "Delivery is free.",
+     "example": {
+      "target": "Ab 30 Euro ist die Lieferung kostenlos.",
+      "bn": "৩০ ইউরো থেকে ডেলিভারি বিনামূল্যে।",
+      "en": "From 30 euros delivery is free."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: বিশেষণসহ পোশাকের বর্ণনা",
+    "en": "Full sentences: describing clothes with adjectives"
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der blaue Pullover ist im Angebot.",
+     "pron_bn": "ডের ব্লাউয়ে পুলোভার ইস্ট ইম আনগেবোট",
+     "bn": "নীল সোয়েটারটা অফারে আছে।",
+     "en": "The blue jumper is on special offer.",
+     "example": {
+      "target": "Der blaue Pullover ist im Angebot, er kostet nur 20 Euro.",
+      "bn": "নীল সোয়েটারটা অফারে আছে, দাম মাত্র ২০ ইউরো।",
+      "en": "The blue jumper is on offer, it costs only 20 euros."
+     }
+    },
+    {
+     "id": "de-a2-u04-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich suche einen warmen Mantel für den Winter.",
+     "pron_bn": "ইশ জুখে আইনেন ভারমেন মান্টেল ফুয়ার ডেন ভিন্টার",
+     "bn": "আমি শীতের জন্য একটা গরম কোট খুঁজছি।",
+     "en": "I am looking for a warm coat for the winter.",
+     "example": {
+      "target": "Ich suche einen warmen Mantel für den Winter in Berlin.",
+      "bn": "আমি বার্লিনের শীতের জন্য একটা গরম কোট খুঁজছি।",
+      "en": "I am looking for a warm coat for the winter in Berlin."
+     }
+    },
+    {
+     "id": "de-a2-u04-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nusrat kauft das schwarze Kleid.",
+     "pron_bn": "নুসরাত কাউফট ডাস শভার্ৎসে ক্লাইট",
+     "bn": "নুসরাত কালো জামাটা কিনছে।",
+     "en": "Nusrat is buying the black dress.",
+     "example": {
+      "target": "Nusrat kauft das schwarze Kleid, denn es ist bequem.",
+      "bn": "নুসরাত কালো জামাটা কিনছে, কারণ এটা আরামদায়ক।",
+      "en": "Nusrat is buying the black dress because it is comfortable."
+     }
+    },
+    {
+     "id": "de-a2-u04-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Welche Jacke gefällt dir besser?",
+     "pron_bn": "ভেলশে ইয়াকে গেফেল্ট ডীয়ার বেসার",
+     "bn": "কোন জ্যাকেটটা তোমার বেশি ভালো লাগছে?",
+     "en": "Which jacket do you like better?",
+     "example": {
+      "target": "Welche Jacke gefällt dir besser, die rote oder die blaue?",
+      "bn": "কোন জ্যাকেটটা তোমার বেশি ভালো লাগছে, লালটা না নীলটা?",
+      "en": "Which jacket do you like better, the red one or the blue one?"
+     }
+    },
+    {
+     "id": "de-a2-u04-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Diese Schuhe passen mir nicht.",
+     "pron_bn": "ডীজে শুয়ে পাসেন মীয়ার নিশট",
+     "bn": "এই জুতাগুলো আমার মাপে হয় না।",
+     "en": "These shoes do not fit me.",
+     "example": {
+      "target": "Diese Schuhe passen mir nicht, ich brauche Größe 42.",
+      "bn": "এই জুতাগুলো আমার মাপে হয় না, আমার ৪২ সাইজ লাগবে।",
+      "en": "These shoes do not fit me, I need size 42."
+     }
+    },
+    {
+     "id": "de-a2-u04-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe die Jacke online bestellt.",
+     "pron_bn": "ইশ হাবে ডি ইয়াকে অনলাইন বেশটেল্ট",
+     "bn": "আমি জ্যাকেটটা অনলাইনে অর্ডার করেছি।",
+     "en": "I ordered the jacket online.",
+     "example": {
+      "target": "Ich habe die Jacke am Montag online bestellt.",
+      "bn": "আমি সোমবার জ্যাকেটটা অনলাইনে অর্ডার করেছি।",
+      "en": "I ordered the jacket online on Monday."
+     }
+    },
+    {
+     "id": "de-a2-u04-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist kein neues Hemd.",
+     "pron_bn": "ডাস ইস্ট কাইন নয়েস হেমট",
+     "bn": "এটা নতুন শার্ট নয়।",
+     "en": "This is not a new shirt.",
+     "example": {
+      "target": "Das ist kein neues Hemd, es ist kaputt.",
+      "bn": "এটা নতুন শার্ট নয়, এটা নষ্ট।",
+      "en": "This is not a new shirt, it is broken."
+     }
+    },
+    {
+     "id": "de-a2-u04-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Lieferung ist noch nicht gekommen.",
+     "pron_bn": "ডি লীফারুং ইস্ট নখ নিশট গেকমেন",
+     "bn": "ডেলিভারি এখনো আসেনি।",
+     "en": "The delivery has not arrived yet.",
+     "example": {
+      "target": "Die Lieferung ist noch nicht gekommen, ich warte schon eine Woche.",
+      "bn": "ডেলিভারি এখনো আসেনি, আমি এক সপ্তাহ ধরে অপেক্ষা করছি।",
+      "en": "The delivery has not arrived yet, I have been waiting for a week."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: বিশেষণের শেষাংশ (der/ein/kein) আর welcher/dieser",
+    "en": "Grammar: adjective endings (der/ein/kein) and welcher/dieser"
+   },
+   "explain": {
+    "bn": "১) A1-এ শিখেছেন: Die Jacke ist teuer (বিশেষণ ক্রিয়ার পরে, কোনো শেষাংশ নেই)। কিন্তু বিশেষণ যখন বিশেষ্যের আগে বসে, তখন তার শেষে একটা অংশ যোগ হয়: die teure Jacke।\n২) der / das / die (Nominativ)-এর পরে সব লিঙ্গে শুধু -e: der neue Mantel, das neue Kleid, die neue Bluse। Akkusativ-এ শুধু পুরুষবাচক বদলায়: den neuen Mantel (-en)। das আর die একই থাকে।\n৩) ein / kein / mein-এর পরে বিশেষণ নিজেই লিঙ্গ দেখায়, কারণ ein নিজে দেখায় না: ein warmer Pullover (পুরুষ), ein kurzes Kleid (ক্লীব), eine weiße Bluse (স্ত্রী)। Akkusativ পুরুষবাচক: einen warmen Pullover।\n৪) বহুবচনে die / keine / meine-এর পরে সবসময় -en: die roten Schuhe, keine roten Schuhe। সহজ নিয়ম: den, einen আর বহুবচন — এখানে -en।\n৫) প্রশ্ন: welcher (পুরুষ) / welches (ক্লীব) / welche (স্ত্রী, বহুবচন) = কোনটা? উত্তর: dieser / dieses / diese = এইটা। এদের শেষাংশ der/das/die-র মতো: Welchen Mantel nehmen Sie? – Diesen hier।",
+    "en": "1) In A1 you learned: Die Jacke ist teuer (the adjective comes after the verb, no ending). But when the adjective stands before the noun, it gets an ending: die teure Jacke.\n2) After der / das / die (nominative) the ending is just -e for all genders: der neue Mantel, das neue Kleid, die neue Bluse. In the accusative only the masculine changes: den neuen Mantel (-en). das and die stay the same.\n3) After ein / kein / mein the adjective itself shows the gender, because ein does not: ein warmer Pullover (m), ein kurzes Kleid (n), eine weiße Bluse (f). Accusative masculine: einen warmen Pullover.\n4) In the plural after die / keine / meine the ending is always -en: die roten Schuhe, keine roten Schuhe. Easy rule: den, einen and the plural take -en.\n5) Questions: welcher (m) / welches (n) / welche (f, plural) = which? Answer: dieser / dieses / diese = this one. Their endings are like der/das/die: Welchen Mantel nehmen Sie? – Diesen hier."
+   },
+   "table": [
+    [
+     "",
+     "maskulin",
+     "neutral",
+     "feminin",
+     "Plural"
+    ],
+    [
+     "Nominativ + der",
+     "der neue Mantel",
+     "das neue Kleid",
+     "die neue Bluse",
+     "die neuen Schuhe"
+    ],
+    [
+     "Akkusativ + der",
+     "den neuen Mantel",
+     "das neue Kleid",
+     "die neue Bluse",
+     "die neuen Schuhe"
+    ],
+    [
+     "Nominativ + ein",
+     "ein neuer Mantel",
+     "ein neues Kleid",
+     "eine neue Bluse",
+     "keine neuen Schuhe"
+    ],
+    [
+     "Akkusativ + ein",
+     "einen neuen Mantel",
+     "ein neues Kleid",
+     "eine neue Bluse",
+     "keine neuen Schuhe"
+    ],
+    [
+     "welcher / dieser",
+     "welcher · dieser",
+     "welches · dieses",
+     "welche · diese",
+     "welche · diese"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u04-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der neue Mantel · das neue Kleid · die neue Bluse",
+     "pron_bn": "ডের নয়ে মান্টেল · ডাস নয়ে ক্লাইট · ডি নয়ে ব্লুজে",
+     "bn": "der/das/die-এর পরে বিশেষণে -e: নতুন কোটটা · নতুন জামাটা · নতুন ব্লাউজটা",
+     "en": "after der/das/die the adjective takes -e: the new coat · the new dress · the new blouse",
+     "example": {
+      "target": "Der neue Mantel ist warm, und das neue Kleid ist bequem.",
+      "bn": "নতুন কোটটা গরম, আর নতুন জামাটা আরামদায়ক।",
+      "en": "The new coat is warm, and the new dress is comfortable."
+     }
+    },
+    {
+     "id": "de-a2-u04-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich nehme den neuen Mantel.",
+     "pron_bn": "ইশ নেমে ডেন নয়েন মান্টেল",
+     "bn": "আমি নতুন কোটটা নিচ্ছি। (Akkusativ পুরুষবাচক: den + -en)",
+     "en": "I am taking the new coat. (accusative masculine: den + -en)",
+     "example": {
+      "target": "Ich nehme den neuen Mantel und die neue Bluse.",
+      "bn": "আমি নতুন কোটটা আর নতুন ব্লাউজটা নিচ্ছি।",
+      "en": "I am taking the new coat and the new blouse."
+     }
+    },
+    {
+     "id": "de-a2-u04-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ein warmer Pullover · ein kurzes Kleid · eine weiße Bluse",
+     "pron_bn": "আইন ভারমার পুলোভার · আইন কুর্ৎসেস ক্লাইট · আইনে ভাইসে ব্লুজে",
+     "bn": "ein-এর পরে বিশেষণ লিঙ্গ দেখায়: -er (পুরুষ), -es (ক্লীব), eine-র পরে -e",
+     "en": "after ein the adjective shows the gender: -er (m), -es (n), after eine -e",
+     "example": {
+      "target": "Das ist ein warmer Pullover und ein kurzes Kleid.",
+      "bn": "এটা একটা গরম সোয়েটার আর একটা ছোট জামা।",
+      "en": "This is a warm jumper and a short dress."
+     }
+    },
+    {
+     "id": "de-a2-u04-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich brauche einen warmen Pullover.",
+     "pron_bn": "ইশ ব্রাউখে আইনেন ভারমেন পুলোভার",
+     "bn": "আমার একটা গরম সোয়েটার লাগবে। (einen + -en)",
+     "en": "I need a warm jumper. (einen + -en)",
+     "example": {
+      "target": "Ich brauche einen warmen Pullover und warme Stiefel.",
+      "bn": "আমার একটা গরম সোয়েটার আর গরম বুট জুতা লাগবে।",
+      "en": "I need a warm jumper and warm boots."
+     }
+    },
+    {
+     "id": "de-a2-u04-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "keine roten Schuhe · die roten Schuhe",
+     "pron_bn": "কাইনে রোটেন শুয়ে · ডি রোটেন শুয়ে",
+     "bn": "বহুবচনে die/keine/meine-এর পরে বিশেষণে -en: লাল জুতা নয় · লাল জুতাগুলো",
+     "en": "plural after die/keine/meine: adjective -en: no red shoes · the red shoes",
+     "example": {
+      "target": "Ich habe keine roten Schuhe, aber die schwarzen Schuhe sind schön.",
+      "bn": "আমার কোনো লাল জুতা নেই, কিন্তু কালো জুতাগুলো সুন্দর।",
+      "en": "I have no red shoes, but the black shoes are nice."
+     }
+    },
+    {
+     "id": "de-a2-u04-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Welcher Mantel? – Dieser hier.",
+     "pron_bn": "ভেলশার মান্টেল - ডীজার হীয়ার",
+     "bn": "কোন কোটটা? - এইটা। (কোনটা ↔ এইটা: প্রশ্নে welcher, উত্তরে dieser)",
+     "en": "Which coat? – This one here. (welcher/welche/welches ↔ dieser/diese/dieses)",
+     "example": {
+      "target": "Welches Kleid gefällt dir? – Dieses hier, das grüne.",
+      "bn": "কোন জামাটা তোমার পছন্দ? – এইটা, সবুজটা।",
+      "en": "Which dress do you like? – This one here, the green one."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u04-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বিশেষণের শেষাংশ লিখুন (der Mantel, Nominativ)।",
+      "en": "Write the adjective ending (der Mantel, nominative)."
+     },
+     "explain": {
+      "bn": "der-এর পরে Nominativ-এ বিশেষণে -e: der neue Mantel।",
+      "en": "After der in the nominative the adjective takes -e: der neue Mantel."
+     },
+     "target": "Der neu___ Mantel ist sehr warm.",
+     "answer": "e"
+    },
+    {
+     "id": "de-a2-u04-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Ich kaufe ___ Pullover.' — কোনটা ঠিক?",
+      "en": "'Ich kaufe ___ Pullover.' — which is correct?"
+     },
+     "explain": {
+      "bn": "kaufen-এর পরে Akkusativ; der Pullover পুরুষবাচক → einen warmen Pullover।",
+      "en": "kaufen takes the accusative; der Pullover is masculine → einen warmen Pullover."
+     },
+     "options": [
+      "ein warmer",
+      "einen warmen",
+      "einen warme"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u04-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Das ist ___ Kleid.' — কোনটা ঠিক?",
+      "en": "'Das ist ___ Kleid.' — which is correct?"
+     },
+     "explain": {
+      "bn": "das Kleid ক্লীব; ein-এর পরে বিশেষণে -es: ein kurzes Kleid।",
+      "en": "das Kleid is neuter; after ein the adjective takes -es: ein kurzes Kleid."
+     },
+     "options": [
+      "ein kurzes",
+      "ein kurze",
+      "eine kurze"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u04-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "welche + বিশেষ্য প্রথমে, তারপর ক্রিয়া: Welche Größe brauchen Sie?",
+      "en": "welche + noun first, then the verb: Welche Größe brauchen Sie?"
+     },
+     "answer": [
+      "Welche",
+      "Größe",
+      "brauchen",
+      "Sie?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: অনলাইনে কেনা কোটের সমস্যা",
+    "en": "Reading: a problem with a coat bought online"
+   },
+   "text": {
+    "target": "Hallo Mina, letzte Woche habe ich in einem Onlineshop einen warmen Wintermantel bestellt. Der Mantel war im Angebot und hat nur 59 Euro gekostet. Die Lieferung war kostenlos, und das Paket ist schon nach zwei Tagen gekommen. Aber dann das Problem: Der Mantel ist zu eng, und die Farbe ist auch nicht schön. Auf dem Foto war er dunkelblau, aber in Wirklichkeit ist er fast lila! Zum Glück kann man im Onlineshop alles 30 Tage lang kostenlos zurückschicken. Ich habe den Mantel wieder eingepackt und zur Post gebracht. Am Samstag gehe ich lieber in die Stadt. Dort kann ich die Mäntel anprobieren und sehe die richtige Farbe. Hast du Zeit? Du hast immer gute Ideen, und du weißt, welche Farben mir stehen. Liebe Grüße, Nusrat",
+    "bn": "হ্যালো মিনা, গত সপ্তাহে আমি একটা অনলাইন দোকান থেকে একটা গরম শীতের কোট অর্ডার করেছিলাম। কোটটা অফারে ছিল, দাম মাত্র ৫৯ ইউরো। ডেলিভারি বিনামূল্যে ছিল, আর প্যাকেটটা দুই দিনেই চলে এসেছে। কিন্তু তারপর সমস্যা: কোটটা বেশি টাইট, আর রংটাও সুন্দর না। ছবিতে এটা গাঢ় নীল ছিল, কিন্তু আসলে এটা প্রায় বেগুনি! ভাগ্য ভালো, ওই অনলাইন দোকানে সবকিছু ৩০ দিন পর্যন্ত বিনামূল্যে ফেরত পাঠানো যায়। আমি কোটটা আবার প্যাক করে পোস্ট অফিসে দিয়ে এসেছি। শনিবার আমি বরং শহরে যাব। ওখানে কোটগুলো পরে দেখতে পারব আর আসল রংটা দেখব। তোমার কি সময় আছে? তোমার সবসময় ভালো বুদ্ধি থাকে, আর তুমি জানো কোন রংগুলো আমাকে মানায়। শুভেচ্ছা, নুসরাত",
+    "en": "Hello Mina, last week I ordered a warm winter coat in an online shop. The coat was on offer and cost only 59 euros. Delivery was free, and the parcel came after just two days. But then the problem: the coat is too tight, and the colour is not nice either. In the photo it was dark blue, but in reality it is almost purple! Luckily, in that online shop you can send everything back free of charge for 30 days. I packed the coat again and took it to the post office. On Saturday I would rather go into town. There I can try on the coats and see the real colour. Do you have time? You always have good ideas, and you know which colours suit me. Love, Nusrat"
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "zurückschicken",
+     "pron_bn": "ৎসুরুকশিকেন",
+     "bn": "ফেরত পাঠানো",
+     "en": "to send back",
+     "conj": {
+      "ich": "schicke zurück",
+      "du": "schickst zurück",
+      "er": "schickt zurück",
+      "wir": "schicken zurück",
+      "ihr": "schickt zurück",
+      "sie_pl": "schicken zurück"
+     },
+     "example": {
+      "target": "Ich schicke das Paket heute zurück.",
+      "bn": "আমি আজ প্যাকেটটা ফেরত পাঠাচ্ছি।",
+      "en": "I am sending the parcel back today."
+     }
+    },
+    {
+     "id": "de-a2-u04-r02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in Wirklichkeit",
+     "pron_bn": "ইন ভির্কলিশকাইট",
+     "bn": "আসলে, বাস্তবে",
+     "en": "in reality",
+     "example": {
+      "target": "Auf dem Foto ist die Jacke rot, aber in Wirklichkeit ist sie schwarz.",
+      "bn": "ছবিতে জ্যাকেটটা লাল, কিন্তু আসলে এটা কালো।",
+      "en": "In the photo the jacket is red, but in reality it is black."
+     }
+    },
+    {
+     "id": "de-a2-u04-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zum Glück",
+     "pron_bn": "ৎসুম গ্লুক",
+     "bn": "ভাগ্য ভালো যে",
+     "en": "luckily",
+     "example": {
+      "target": "Zum Glück habe ich den Kassenbon noch.",
+      "bn": "ভাগ্য ভালো, রসিদটা এখনো আমার কাছে আছে।",
+      "en": "Luckily I still have the receipt."
+     }
+    },
+    {
+     "id": "de-a2-u04-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Post",
+     "pron_bn": "ডি পস্ট",
+     "bn": "পোস্ট অফিস; ডাক",
+     "en": "post office; mail",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Ich bringe das Paket zur Post.",
+      "bn": "আমি প্যাকেটটা পোস্ট অফিসে নিয়ে যাচ্ছি।",
+      "en": "I am taking the parcel to the post office."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u04-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নুসরাত কোটটা দোকানে গিয়ে কিনেছে।",
+      "en": "Nusrat bought the coat in a shop in town."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: in einem Onlineshop … bestellt — অনলাইনে অর্ডার করেছে।",
+      "en": "The text says: in einem Onlineshop … bestellt — she ordered it online."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u04-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোটটার সমস্যা কী?",
+      "en": "What is the problem with the coat?"
+     },
+     "explain": {
+      "bn": "Der Mantel ist zu eng, und die Farbe ist auch nicht schön।",
+      "en": "Der Mantel ist zu eng, und die Farbe ist auch nicht schön."
+     },
+     "options": [
+      "Er ist zu teuer.",
+      "Er ist zu eng und hat eine andere Farbe.",
+      "Das Paket ist nicht gekommen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u04-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শনিবার নুসরাত শহরে গিয়ে কোট পরে দেখতে চায়।",
+      "en": "On Saturday Nusrat wants to go into town and try on coats."
+     },
+     "explain": {
+      "bn": "Am Samstag gehe ich lieber in die Stadt. Dort kann ich die Mäntel anprobieren।",
+      "en": "Am Samstag gehe ich lieber in die Stadt. Dort kann ich die Mäntel anprobieren."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: দোকানে সোয়েটার বদলানো",
+    "en": "Listening: exchanging a jumper in a shop"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag! Kann ich Ihnen helfen?",
+     "bn": "শুভ দিন! আমি কি আপনাকে সাহায্য করতে পারি?",
+     "en": "Good day! Can I help you?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, bitte. Ich habe diesen Pullover am Freitag gekauft. Ich möchte ihn umtauschen.",
+     "bn": "হ্যাঁ, দয়া করে। আমি এই সোয়েটারটা শুক্রবার কিনেছি। আমি এটা বদলে নিতে চাই।",
+     "en": "Yes, please. I bought this jumper on Friday. I would like to exchange it."
+    },
+    {
+     "spk": "A",
+     "text": "Was ist das Problem? Ist er kaputt?",
+     "bn": "সমস্যা কী? এটা কি নষ্ট?",
+     "en": "What is the problem? Is it broken?"
+    },
+    {
+     "spk": "B",
+     "text": "Nein, er ist mir zu klein. Ich brauche Größe L, nicht M.",
+     "bn": "না, এটা আমার জন্য বেশি ছোট। আমার L সাইজ লাগবে, M নয়।",
+     "en": "No, it is too small for me. I need size L, not M."
+    },
+    {
+     "spk": "A",
+     "text": "Haben Sie den Kassenbon noch?",
+     "bn": "আপনার কাছে কি রসিদটা এখনো আছে?",
+     "en": "Do you still have the receipt?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, hier ist er.",
+     "bn": "হ্যাঁ, এই যে।",
+     "en": "Yes, here it is."
+    },
+    {
+     "spk": "A",
+     "text": "Den grauen Pullover haben wir leider nicht mehr in L. Aber dieser hier in Grün ist auch schön.",
+     "bn": "দুঃখিত, ধূসর সোয়েটারটা L সাইজে আর নেই। কিন্তু সবুজ রঙের এইটাও সুন্দর।",
+     "en": "Unfortunately we no longer have the grey jumper in L. But this green one here is nice too."
+    },
+    {
+     "spk": "B",
+     "text": "Hm, Grün gefällt mir nicht so. Kann ich mein Geld zurückbekommen?",
+     "bn": "হুম, সবুজ আমার তেমন পছন্দ না। আমি কি আমার টাকা ফেরত পেতে পারি?",
+     "en": "Hmm, I don't like green so much. Can I get my money back?"
+    },
+    {
+     "spk": "A",
+     "text": "Natürlich. Sie bekommen die 35 Euro zurück.",
+     "bn": "অবশ্যই। আপনি ৩৫ ইউরো ফেরত পাবেন।",
+     "en": "Of course. You get the 35 euros back."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u04-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "grau",
+     "pron_bn": "গ্রাউ",
+     "bn": "ধূসর",
+     "en": "grey",
+     "example": {
+      "target": "Ich trage heute einen grauen Pullover.",
+      "bn": "আজ আমি একটা ধূসর সোয়েটার পরেছি।",
+      "en": "Today I am wearing a grey jumper."
+     }
+    },
+    {
+     "id": "de-a2-u04-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "grün",
+     "pron_bn": "গ্রুন",
+     "bn": "সবুজ",
+     "en": "green",
+     "example": {
+      "target": "Das grüne Kleid steht dir gut.",
+      "bn": "সবুজ জামাটা তোমাকে খুব মানিয়েছে।",
+      "en": "The green dress suits you."
+     }
+    },
+    {
+     "id": "de-a2-u04-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nicht mehr",
+     "pron_bn": "নিশট মেয়ার",
+     "bn": "আর নেই, আর না",
+     "en": "no longer, not any more",
+     "example": {
+      "target": "Die Stiefel haben wir nicht mehr in Größe 40.",
+      "bn": "বুট জুতাগুলো ৪০ সাইজে আমাদের কাছে আর নেই।",
+      "en": "We no longer have the boots in size 40."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u04-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সোয়েটারটার সমস্যা কী?",
+      "en": "Listen: what is the problem with the jumper?"
+     },
+     "explain": {
+      "bn": "er ist mir zu klein = এটা আমার জন্য বেশি ছোট।",
+      "en": "er ist mir zu klein = it is too small for me."
+     },
+     "tts": "Nein, er ist mir zu klein. Ich brauche Größe L, nicht M.",
+     "options": [
+      "Er ist kaputt.",
+      "Er ist zu klein.",
+      "Er ist zu teuer."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u04-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সোয়েটারটা কবে কেনা হয়েছিল?",
+      "en": "Listen: when was the jumper bought?"
+     },
+     "explain": {
+      "bn": "am Freitag = শুক্রবারে।",
+      "en": "am Freitag = on Friday."
+     },
+     "tts": "Ja, bitte. Ich habe diesen Pullover am Freitag gekauft. Ich möchte ihn umtauschen.",
+     "options": [
+      "am Montag",
+      "am Freitag",
+      "am Samstag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u04-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে ক্রেতা কী পান?",
+      "en": "Listen: what does the customer get in the end?"
+     },
+     "explain": {
+      "bn": "Sie bekommen die 35 Euro zurück = আপনি ৩৫ ইউরো ফেরত পাবেন।",
+      "en": "Sie bekommen die 35 Euro zurück = you get the 35 euros back."
+     },
+     "tts": "Hm, Grün gefällt mir nicht so. Kann ich mein Geld zurückbekommen? Natürlich. Sie bekommen die 35 Euro zurück.",
+     "options": [
+      "einen grünen Pullover",
+      "einen grauen Pullover in L",
+      "sein Geld zurück"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অনলাইন দোকানে বদলের অনুরোধ",
+    "en": "Writing: asking an online shop for an exchange"
+   },
+   "task": {
+    "bn": "একটা অনলাইন দোকানকে ছোট ই-মেইল লিখুন: আপনি কী অর্ডার করেছিলেন বলুন, সমস্যাটা বলুন (মাপ, রং বা নষ্ট), কোন মাপ বা কী চান বলুন (বদল বা টাকা ফেরত), আর সঠিকভাবে শেষ করুন।",
+    "en": "Write a short e-mail to an online shop: say what you ordered, describe the problem (size, colour or broken), say which size or what you want (exchange or money back), and close correctly."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "sehr geehrter",
+      "guten tag"
+     ],
+     "bn": "সঠিক সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a proper greeting"
+    },
+    {
+     "any": [
+      "bestellt",
+      "gekauft",
+      "bestellung"
+     ],
+     "bn": "কী অর্ডার করেছিলেন বলেছেন",
+     "en": "You said what you ordered"
+    },
+    {
+     "any": [
+      "zu klein",
+      "zu groß",
+      "zu eng",
+      "kaputt",
+      "farbe",
+      "passt nicht",
+      "passen nicht"
+     ],
+     "bn": "সমস্যাটা বলেছেন",
+     "en": "You described the problem"
+    },
+    {
+     "any": [
+      "umtauschen",
+      "größe",
+      "zurück",
+      "geld"
+     ],
+     "bn": "কী চান বলেছেন (বদল বা টাকা ফেরত)",
+     "en": "You said what you want (exchange or refund)"
+    },
+    {
+     "any": [
+      "mit freundlichen grüßen",
+      "viele grüße"
+     ],
+     "bn": "সঠিকভাবে শেষ করেছেন",
+     "en": "You closed the e-mail correctly"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, am Montag habe ich in Ihrem Onlineshop eine schwarze Jacke in Größe M bestellt. Das Paket ist gestern gekommen. Leider ist die Jacke zu eng. Ich möchte sie gern umtauschen. Können Sie mir bitte die gleiche Jacke in Größe L schicken? Mit freundlichen Grüßen, Tanvir Ahmed",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, সোমবার আমি আপনাদের অনলাইন দোকানে M সাইজের একটা কালো জ্যাকেট অর্ডার করেছিলাম। প্যাকেটটা গতকাল এসেছে। দুঃখের বিষয়, জ্যাকেটটা বেশি টাইট। আমি এটা বদলে নিতে চাই। আপনারা কি আমাকে দয়া করে একই জ্যাকেট L সাইজে পাঠাতে পারবেন? বিনীত শুভেচ্ছাসহ, তানভীর আহমেদ",
+    "en": "Dear Sir or Madam, on Monday I ordered a black jacket in size M in your online shop. The parcel arrived yesterday. Unfortunately the jacket is too tight. I would like to exchange it. Could you please send me the same jacket in size L? Yours sincerely, Tanvir Ahmed"
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Leider ist die Jacke zu klein.",
+     "pron_bn": "লাইডার ইস্ট ডি ইয়াকে ৎসু ক্লাইন",
+     "bn": "দুঃখের বিষয়, জ্যাকেটটা বেশি ছোট।",
+     "en": "Unfortunately the jacket is too small.",
+     "example": {
+      "target": "Leider ist die Jacke zu klein, ich brauche Größe L.",
+      "bn": "দুঃখের বিষয়, জ্যাকেটটা বেশি ছোট, আমার L সাইজ লাগবে।",
+      "en": "Unfortunately the jacket is too small, I need size L."
+     }
+    },
+    {
+     "id": "de-a2-u04-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Können Sie mir eine größere Jacke schicken?",
+     "pron_bn": "কোনেন জি মীয়ার আইনে গ্রোসারে ইয়াকে শিকেন",
+     "bn": "আপনি কি আমাকে একটা বড় জ্যাকেট পাঠাতে পারবেন?",
+     "en": "Can you send me a bigger jacket?",
+     "example": {
+      "target": "Die Jacke ist zu eng. Können Sie mir eine größere Jacke schicken?",
+      "bn": "জ্যাকেটটা বেশি টাইট। আপনি কি আমাকে একটা বড় জ্যাকেট পাঠাতে পারবেন?",
+      "en": "The jacket is too tight. Can you send me a bigger jacket?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u04-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দোকানে পোশাক কেনা",
+    "en": "Speaking: buying clothes in a shop"
+   },
+   "task": {
+    "bn": "মাইক চেপে দোকানের বিক্রেতার সাথে কথা বলুন: কী খুঁজছেন আর কোন মাপ বলুন, কোন রং পছন্দ বলুন, পরে দেখতে চান, দাম জিজ্ঞেস করুন, আর সিদ্ধান্ত জানান।",
+    "en": "Hold the mic and talk to the shop assistant: say what you are looking for and your size, say which colour you like, ask to try it on, ask the price and say your decision."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich suche",
+      "ich brauche",
+      "ich möchte"
+     ],
+     "bn": "কী খুঁজছেন বলেছেন",
+     "en": "You said what you are looking for"
+    },
+    {
+     "any": [
+      "größe"
+     ],
+     "bn": "মাপ বলেছেন",
+     "en": "You said your size"
+    },
+    {
+     "any": [
+      "anprobieren",
+      "probieren"
+     ],
+     "bn": "পরে দেখতে চেয়েছেন",
+     "en": "You asked to try it on"
+    },
+    {
+     "any": [
+      "kostet",
+      "wie viel",
+      "preis"
+     ],
+     "bn": "দাম জিজ্ঞেস করেছেন",
+     "en": "You asked the price"
+    },
+    {
+     "any": [
+      "ich nehme",
+      "gefällt mir",
+      "passt"
+     ],
+     "bn": "সিদ্ধান্ত জানিয়েছেন",
+     "en": "You said your decision"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, ich suche einen warmen Pullover in Größe M. Der graue Pullover gefällt mir. Kann ich ihn anprobieren? Wie viel kostet er? Gut, er passt sehr gut. Ich nehme den grauen Pullover.",
+    "bn": "শুভ দিন, আমি M সাইজে একটা গরম সোয়েটার খুঁজছি। ধূসর সোয়েটারটা আমার পছন্দ হয়েছে। আমি কি এটা পরে দেখতে পারি? এটার দাম কত? ভালো, এটা একদম মাপে হয়েছে। আমি ধূসর সোয়েটারটা নিচ্ছি।",
+    "en": "Good day, I am looking for a warm jumper in size M. I like the grey jumper. Can I try it on? How much does it cost? Good, it fits very well. I will take the grey jumper."
+   },
+   "items": [
+    {
+     "id": "de-a2-u04-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich suche eine warme Jacke in Größe M.",
+     "pron_bn": "ইশ জুখে আইনে ভারমে ইয়াকে ইন গ্রোসে এম",
+     "bn": "আমি M সাইজে একটা গরম জ্যাকেট খুঁজছি।",
+     "en": "I am looking for a warm jacket in size M.",
+     "example": {
+      "target": "Guten Tag, ich suche eine warme Jacke in Größe M.",
+      "bn": "শুভ দিন, আমি M সাইজে একটা গরম জ্যাকেট খুঁজছি।",
+      "en": "Good day, I am looking for a warm jacket in size M."
+     }
+    },
+    {
+     "id": "de-a2-u04-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die schwarze Jacke gefällt mir.",
+     "pron_bn": "ডি শভার্ৎসে ইয়াকে গেফেল্ট মীয়ার",
+     "bn": "কালো জ্যাকেটটা আমার পছন্দ হয়েছে।",
+     "en": "I like the black jacket.",
+     "example": {
+      "target": "Die schwarze Jacke gefällt mir. Kann ich sie anprobieren?",
+      "bn": "কালো জ্যাকেটটা আমার পছন্দ হয়েছে। আমি কি এটা পরে দেখতে পারি?",
+      "en": "I like the black jacket. Can I try it on?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u04-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Umkleidekabine' কী?",
+     "en": "What is 'die Umkleidekabine'?"
+    },
+    "explain": {
+     "bn": "Umkleidekabine = ট্রায়াল রুম।",
+     "en": "Umkleidekabine = fitting room."
+    },
+    "options": [
+     "ক্যাশ কাউন্টার / checkout",
+     "ট্রায়াল রুম / fitting room",
+     "পোস্ট অফিস / post office"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "প্যান্টটা মাপে হয় না, বেশি টাইট। কোন শব্দ?",
+     "en": "The trousers do not fit, they are too tight. Which word?"
+    },
+    "explain": {
+     "bn": "eng = টাইট, আঁটসাঁট।",
+     "en": "eng = tight."
+    },
+    "options": [
+     "bequem",
+     "eng",
+     "billig"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "দোকানে জিনিস বদলাতে কী লাগে?",
+     "en": "What do you need to exchange something in a shop?"
+    },
+    "explain": {
+     "bn": "der Kassenbon = রসিদ।",
+     "en": "der Kassenbon = the receipt."
+    },
+    "options": [
+     "den Kassenbon",
+     "die Umkleidekabine",
+     "den Mantel"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u04-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (der Mantel, Akkusativ)।",
+     "en": "Fill the gap (der Mantel, accusative)."
+    },
+    "explain": {
+     "bn": "Akkusativ পুরুষবাচক: den + -en → den neuen Mantel।",
+     "en": "Accusative masculine: den + -en → den neuen Mantel."
+    },
+    "target": "Ich kaufe den ___ Mantel.",
+    "answer": "neuen"
+   },
+   {
+    "id": "de-a2-u04-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "die Bluse স্ত্রীলিঙ্গ: eine weiße Bluse।",
+     "en": "die Bluse is feminine: eine weiße Bluse."
+    },
+    "options": [
+     "Mina trägt ein weißer Bluse.",
+     "Mina trägt eine weiße Bluse.",
+     "Mina trägt eine weißen Bluse."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'___ Kleid gefällt dir?' — কোনটা ঠিক?",
+     "en": "'___ Kleid gefällt dir?' — which is correct?"
+    },
+    "explain": {
+     "bn": "das Kleid ক্লীব → welches।",
+     "en": "das Kleid is neuter → welches."
+    },
+    "options": [
+     "Welcher",
+     "Welches",
+     "Welchen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (বহুবচন)।",
+     "en": "Fill the gap (plural)."
+    },
+    "explain": {
+     "bn": "বহুবচনে keine-এর পরে -en: keine roten Schuhe।",
+     "en": "Plural after keine: -en: keine roten Schuhe."
+    },
+    "target": "Ich habe keine rot___ Schuhe.",
+    "answer": "en"
+   },
+   {
+    "id": "de-a2-u04-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "অনলাইন দোকানকে লিখছেন, জ্যাকেট ছোট। কোন বাক্যটা সবচেয়ে ভালো?",
+     "en": "You write to an online shop, the jacket is small. Which sentence is best?"
+    },
+    "explain": {
+     "bn": "ভদ্র আর পরিষ্কার: Ich möchte die Jacke umtauschen।",
+     "en": "Polite and clear: Ich möchte die Jacke umtauschen."
+    },
+    "options": [
+     "Ich möchte die Jacke umtauschen.",
+     "Die Jacke ist schön, danke.",
+     "Ich bestelle noch eine Jacke."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u04-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তিনি কোন মাপ চান?",
+     "en": "Listen: which size does she want?"
+    },
+    "explain": {
+     "bn": "eine Nummer größer, Größe 40 = এক সাইজ বড়, ৪০।",
+     "en": "eine Nummer größer, Größe 40 = one size bigger, 40."
+    },
+    "tts": "Die Hose ist zu eng. Haben Sie sie eine Nummer größer, in Größe 40?",
+    "options": [
+     "Größe 38",
+     "Größe 40",
+     "Größe 42"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পার্সেলটা কবে আসবে?",
+     "en": "Listen: when will the parcel come?"
+    },
+    "explain": {
+     "bn": "am Donnerstag = বৃহস্পতিবারে।",
+     "en": "am Donnerstag = on Thursday."
+    },
+    "tts": "Vielen Dank für Ihre Bestellung. Wir liefern das Paket am Donnerstag.",
+    "options": [
+     "am Dienstag",
+     "am Donnerstag",
+     "am Samstag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Rückgabe: 14 Tage, nur mit Kassenbon.' — রসিদ ছাড়াও ফেরত দেওয়া যায়।",
+     "en": "Read: 'Rückgabe: 14 Tage, nur mit Kassenbon.' — You can return goods without a receipt."
+    },
+    "explain": {
+     "bn": "nur mit Kassenbon = শুধু রসিদ থাকলে।",
+     "en": "nur mit Kassenbon = only with a receipt."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u04-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Winterstiefel, Größe 36 bis 46, statt 89 Euro nur 59 Euro.' — এখন বুট জুতার দাম কত?",
+     "en": "Read: 'Winterstiefel, Größe 36 bis 46, statt 89 Euro nur 59 Euro.' — What do the boots cost now?"
+    },
+    "explain": {
+     "bn": "statt 89 Euro nur 59 Euro = ৮৯ নয়, মাত্র ৫৯ ইউরো।",
+     "en": "statt 89 Euro nur 59 Euro = not 89, only 59 euros."
+    },
+    "options": [
+     "36 Euro",
+     "59 Euro",
+     "89 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u04-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি কি এটা পরে দেখতে পারি?'",
+     "en": "Write in German: 'Can I try this on?'"
+    },
+    "explain": {
+     "bn": "Kann ich das anprobieren? — an আলাদা হয় না, কারণ modal kann আছে।",
+     "en": "Kann ich das anprobieren? — with the modal kann the verb stays whole at the end."
+    },
+    "answer": [
+     "Kann ich das anprobieren?",
+     "Kann ich das anprobieren",
+     "Kann ich es anprobieren?",
+     "Kann ich es anprobieren"
+    ]
+   },
+   {
+    "id": "de-a2-u04-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "ক্রিয়া দ্বিতীয় স্থানে; einen warmen Mantel একসাথে।",
+     "en": "Verb in position 2; einen warmen Mantel stays together."
+    },
+    "answer": [
+     "Ich",
+     "brauche",
+     "einen",
+     "warmen",
+     "Mantel."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1656 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 7,
+ "id": "de-a1-u07",
+ "version": 1,
+ "title": {
+  "bn": "বাসা ও থাকা",
+  "en": "Living and housing"
+ },
+ "can_do": {
+  "bn": "ফ্ল্যাট, ঘর ও আসবাবের নাম বলতে, নিজের বাসার বর্ণনা দিতে (কী আছে, কী নেই), আর WG-তে ঘর খুঁজতে — খালি কিনা, ভাড়া কত, কখন দেখা যাবে — জিজ্ঞেস করতে পারবেন।",
+  "en": "Name rooms and furniture, describe your home (what there is and is not), and look for a room in a flatshare — ask if it is free, the rent and when you can see it."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ফ্ল্যাট, ঘর ও WG",
+    "en": "Words: flat, rooms and flatshare"
+   },
+   "intro": {
+    "bn": "জার্মানিতে প্রথম কাজগুলোর একটা হলো থাকার জায়গা খোঁজা। ঘরের নাম আর ভাড়ার শব্দ শিখুন।",
+    "en": "One of the first jobs in Germany is finding a place to live. Learn the rooms and the words for rent."
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wohnung",
+     "pron_bn": "ডি ভোনুং",
+     "bn": "ফ্ল্যাট, বাসা",
+     "en": "flat, apartment",
+     "gender": "f",
+     "plural": "die Wohnungen",
+     "example": {
+      "target": "Die Wohnung ist hell und ruhig.",
+      "bn": "ফ্ল্যাটটা আলো-ভরা আর নিরিবিলি।",
+      "en": "The flat is bright and quiet."
+     }
+    },
+    {
+     "id": "de-a1-u07-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Haus",
+     "pron_bn": "দাস হাউস",
+     "bn": "বাড়ি",
+     "en": "house",
+     "gender": "n",
+     "plural": "die Häuser",
+     "example": {
+      "target": "Das Haus hat vier Wohnungen.",
+      "bn": "বাড়িটায় চারটা ফ্ল্যাট আছে।",
+      "en": "The house has four flats."
+     }
+    },
+    {
+     "id": "de-a1-u07-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zimmer",
+     "pron_bn": "দাস ৎসিমার",
+     "bn": "ঘর, কামরা",
+     "en": "room",
+     "gender": "n",
+     "plural": "die Zimmer",
+     "example": {
+      "target": "Mein Zimmer ist klein.",
+      "bn": "আমার ঘরটা ছোট।",
+      "en": "My room is small."
+     }
+    },
+    {
+     "id": "de-a1-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Küche",
+     "pron_bn": "ডি কুশে",
+     "bn": "রান্নাঘর",
+     "en": "kitchen",
+     "gender": "f",
+     "plural": "die Küchen",
+     "example": {
+      "target": "Die Küche ist groß.",
+      "bn": "রান্নাঘরটা বড়।",
+      "en": "The kitchen is big."
+     }
+    },
+    {
+     "id": "de-a1-u07-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bad",
+     "pron_bn": "দাস বাট",
+     "bn": "বাথরুম",
+     "en": "bathroom",
+     "gender": "n",
+     "plural": "die Bäder",
+     "example": {
+      "target": "Das Bad ist neben der Küche.",
+      "bn": "বাথরুমটা রান্নাঘরের পাশে।",
+      "en": "The bathroom is next to the kitchen."
+     }
+    },
+    {
+     "id": "de-a1-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Schlafzimmer",
+     "pron_bn": "দাস শলাফৎসিমার",
+     "bn": "শোবার ঘর",
+     "en": "bedroom",
+     "gender": "n",
+     "plural": "die Schlafzimmer",
+     "example": {
+      "target": "Im Schlafzimmer gibt es ein Bett.",
+      "bn": "শোবার ঘরে একটা খাট আছে।",
+      "en": "There is a bed in the bedroom."
+     }
+    },
+    {
+     "id": "de-a1-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wohnzimmer",
+     "pron_bn": "দাস ভোনৎসিমার",
+     "bn": "বসার ঘর",
+     "en": "living room",
+     "gender": "n",
+     "plural": "die Wohnzimmer",
+     "example": {
+      "target": "Wir sind im Wohnzimmer.",
+      "bn": "আমরা বসার ঘরে আছি।",
+      "en": "We are in the living room."
+     }
+    },
+    {
+     "id": "de-a1-u07-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Balkon",
+     "pron_bn": "ডের বালকোন",
+     "bn": "বারান্দা",
+     "en": "balcony",
+     "gender": "m",
+     "plural": "die Balkons",
+     "example": {
+      "target": "Die Wohnung hat einen Balkon.",
+      "bn": "ফ্ল্যাটটায় একটা বারান্দা আছে।",
+      "en": "The flat has a balcony."
+     }
+    },
+    {
+     "id": "de-a1-u07-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Miete",
+     "pron_bn": "ডি মীটে",
+     "bn": "ভাড়া",
+     "en": "rent",
+     "gender": "f",
+     "plural": "die Mieten",
+     "example": {
+      "target": "Die Miete ist 400 Euro.",
+      "bn": "ভাড়া ৪০০ ইউরো।",
+      "en": "The rent is 400 euros."
+     }
+    },
+    {
+     "id": "de-a1-u07-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die WG",
+     "pron_bn": "ডি ভে-গে",
+     "bn": "শেয়ার করা ফ্ল্যাট (কয়েকজন মিলে থাকা)",
+     "en": "shared flat, flatshare",
+     "gender": "f",
+     "plural": "die WGs",
+     "example": {
+      "target": "Ich wohne in einer WG.",
+      "bn": "আমি একটা শেয়ার করা ফ্ল্যাটে থাকি।",
+      "en": "I live in a shared flat."
+     },
+     "note": {
+      "bn": "WG = Wohngemeinschaft। ছাত্র ও নতুন আসা মানুষের জন্য সবচেয়ে সস্তা থাকার উপায়।",
+      "en": "WG = Wohngemeinschaft. The cheapest way to live for students and newcomers."
+     }
+    },
+    {
+     "id": "de-a1-u07-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mitbewohner",
+     "pron_bn": "ডের মিটবেভোনার",
+     "bn": "ফ্ল্যাটের সঙ্গী (পুরুষ)",
+     "en": "flatmate (male)",
+     "gender": "m",
+     "plural": "die Mitbewohner",
+     "example": {
+      "target": "Mein Mitbewohner heißt Jonas.",
+      "bn": "আমার ফ্ল্যাটের সঙ্গীর নাম ইয়োনাস।",
+      "en": "My flatmate is called Jonas."
+     }
+    },
+    {
+     "id": "de-a1-u07-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mitbewohnerin",
+     "pron_bn": "ডি মিটবেভোনেরিন",
+     "bn": "ফ্ল্যাটের সঙ্গী (নারী)",
+     "en": "flatmate (female)",
+     "gender": "f",
+     "plural": "die Mitbewohnerinnen",
+     "example": {
+      "target": "Meine Mitbewohnerin kommt aus Sylhet.",
+      "bn": "আমার ফ্ল্যাটের সঙ্গিনী সিলেট থেকে এসেছে।",
+      "en": "My flatmate comes from Sylhet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আসবাব ও বাসার বর্ণনা",
+    "en": "Words: furniture and describing a home"
+   },
+   "intro": {
+    "bn": "টেবিল, চেয়ার, খাট, আলমারি — আর ঘর কেমন: আলো-ভরা না অন্ধকার, নিরিবিলি না হইচই-ভরা।",
+    "en": "Table, chair, bed, wardrobe — and what a room is like: bright or dark, quiet or noisy."
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Tisch",
+     "pron_bn": "ডের টিশ",
+     "bn": "টেবিল",
+     "en": "table",
+     "gender": "m",
+     "plural": "die Tische",
+     "example": {
+      "target": "Der Tisch ist klein.",
+      "bn": "টেবিলটা ছোট।",
+      "en": "The table is small."
+     }
+    },
+    {
+     "id": "de-a1-u07-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Stuhl",
+     "pron_bn": "ডের শটুল",
+     "bn": "চেয়ার",
+     "en": "chair",
+     "gender": "m",
+     "plural": "die Stühle",
+     "example": {
+      "target": "Wir haben vier Stühle.",
+      "bn": "আমাদের চারটা চেয়ার আছে।",
+      "en": "We have four chairs."
+     }
+    },
+    {
+     "id": "de-a1-u07-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bett",
+     "pron_bn": "দাস বেট",
+     "bn": "খাট, বিছানা",
+     "en": "bed",
+     "gender": "n",
+     "plural": "die Betten",
+     "example": {
+      "target": "Das Bett ist groß.",
+      "bn": "খাটটা বড়।",
+      "en": "The bed is big."
+     }
+    },
+    {
+     "id": "de-a1-u07-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schrank",
+     "pron_bn": "ডের শ্রাংক",
+     "bn": "আলমারি",
+     "en": "cupboard, wardrobe",
+     "gender": "m",
+     "plural": "die Schränke",
+     "example": {
+      "target": "Im Zimmer gibt es keinen Schrank.",
+      "bn": "ঘরে কোনো আলমারি নেই।",
+      "en": "There is no wardrobe in the room."
+     }
+    },
+    {
+     "id": "de-a1-u07-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Sofa",
+     "pron_bn": "দাস জোফা",
+     "bn": "সোফা",
+     "en": "sofa",
+     "gender": "n",
+     "plural": "die Sofas",
+     "example": {
+      "target": "Das Sofa ist sehr schön.",
+      "bn": "সোফাটা খুব সুন্দর।",
+      "en": "The sofa is very nice."
+     }
+    },
+    {
+     "id": "de-a1-u07-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lampe",
+     "pron_bn": "ডি লাম্পে",
+     "bn": "বাতি, ল্যাম্প",
+     "en": "lamp",
+     "gender": "f",
+     "plural": "die Lampen",
+     "example": {
+      "target": "Die Lampe ist neben dem Bett.",
+      "bn": "বাতিটা খাটের পাশে।",
+      "en": "The lamp is next to the bed."
+     }
+    },
+    {
+     "id": "de-a1-u07-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "dunkel",
+     "pron_bn": "ডুংকেল",
+     "bn": "অন্ধকার",
+     "en": "dark",
+     "example": {
+      "target": "Das Bad ist dunkel.",
+      "bn": "বাথরুমটা অন্ধকার।",
+      "en": "The bathroom is dark."
+     }
+    },
+    {
+     "id": "de-a1-u07-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "laut",
+     "pron_bn": "লাউট",
+     "bn": "শব্দ বেশি, হইচই-ভরা",
+     "en": "loud, noisy",
+     "example": {
+      "target": "Das Zimmer ist laut, aber billig.",
+      "bn": "ঘরটায় শব্দ বেশি, কিন্তু সস্তা।",
+      "en": "The room is noisy, but cheap."
+     }
+    },
+    {
+     "id": "de-a1-u07-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "hell",
+     "pron_bn": "হেল",
+     "bn": "আলো-ভরা, উজ্জ্বল",
+     "en": "bright, light",
+     "example": {
+      "target": "Das Wohnzimmer ist hell.",
+      "bn": "বসার ঘরটা আলো-ভরা।",
+      "en": "The living room is bright."
+     }
+    },
+    {
+     "id": "de-a1-u07-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "ruhig",
+     "pron_bn": "রুহিশ",
+     "bn": "শান্ত, নিরিবিলি",
+     "en": "quiet",
+     "example": {
+      "target": "Die Straße ist ruhig.",
+      "bn": "রাস্তাটা নিরিবিলি।",
+      "en": "The street is quiet."
+     }
+    },
+    {
+     "id": "de-a1-u07-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "mieten",
+     "pron_bn": "মীটেন",
+     "bn": "ভাড়া নেওয়া",
+     "en": "to rent",
+     "conj": {
+      "ich": "miete",
+      "du": "mietest",
+      "er": "mietet",
+      "wir": "mieten",
+      "ihr": "mietet",
+      "sie_pl": "mieten"
+     },
+     "example": {
+      "target": "Ich miete ein Zimmer in Berlin.",
+      "bn": "আমি বার্লিনে একটা ঘর ভাড়া নিচ্ছি।",
+      "en": "I am renting a room in Berlin."
+     }
+    },
+    {
+     "id": "de-a1-u07-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "suchen",
+     "pron_bn": "জুখেন",
+     "bn": "খোঁজা",
+     "en": "to look for, to search",
+     "conj": {
+      "ich": "suche",
+      "du": "suchst",
+      "er": "sucht",
+      "wir": "suchen",
+      "ihr": "sucht",
+      "sie_pl": "suchen"
+     },
+     "example": {
+      "target": "Wir suchen eine Wohnung.",
+      "bn": "আমরা একটা ফ্ল্যাট খুঁজছি।",
+      "en": "We are looking for a flat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: ঘর খোঁজা",
+    "en": "Useful phrases: looking for a room"
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist das Zimmer noch frei?",
+     "pron_bn": "ইস্ট ডাস ৎসিমার নখ ফ্রাই",
+     "bn": "ঘরটা কি এখনো খালি আছে?",
+     "en": "Is the room still available?",
+     "example": {
+      "target": "Guten Tag, ist das Zimmer noch frei?",
+      "bn": "শুভ দিন, ঘরটা কি এখনো খালি আছে?",
+      "en": "Good day, is the room still available?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie hoch ist die Miete?",
+     "pron_bn": "ভি হোখ ইস্ট ডি মীটে",
+     "bn": "ভাড়া কত?",
+     "en": "How much is the rent?",
+     "example": {
+      "target": "Entschuldigung, wie hoch ist die Miete?",
+      "bn": "মাফ করবেন, ভাড়া কত?",
+      "en": "Excuse me, how much is the rent?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ist die Miete warm oder kalt?",
+     "pron_bn": "ইস্ট ডি মীটে ভার্ম ওডার কাল্ট",
+     "bn": "ভাড়ায় কি হিটিং-পানির খরচ ধরা আছে? (warm = খরচসহ, kalt = খরচ ছাড়া)",
+     "en": "Does the rent include heating and bills? (warm = with, kalt = without)",
+     "example": {
+      "target": "Die Miete ist 350 Euro. Ist die Miete warm oder kalt?",
+      "bn": "ভাড়া ৩৫০ ইউরো। এতে কি হিটিং-পানির খরচ ধরা আছে?",
+      "en": "The rent is 350 euros. Does it include heating and bills?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann kann ich das Zimmer ansehen?",
+     "pron_bn": "ভান কান ইশ ডাস ৎসিমার আনজেয়েন",
+     "bn": "কখন ঘরটা দেখতে আসতে পারি?",
+     "en": "When can I see the room?",
+     "example": {
+      "target": "Wann kann ich das Zimmer ansehen? Am Samstag?",
+      "bn": "কখন ঘরটা দেখতে আসতে পারি? শনিবার?",
+      "en": "When can I see the room? On Saturday?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das Zimmer ist möbliert.",
+     "pron_bn": "ডাস ৎসিমার ইস্ট মোব্লীর্ট",
+     "bn": "ঘরটায় আসবাবপত্র আছে।",
+     "en": "The room is furnished.",
+     "example": {
+      "target": "Das Zimmer ist möbliert, es gibt ein Bett und einen Schrank.",
+      "bn": "ঘরটায় আসবাব আছে — একটা খাট আর একটা আলমারি।",
+      "en": "The room is furnished, there is a bed and a wardrobe."
+     }
+    },
+    {
+     "id": "de-a1-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich suche ein Zimmer in einer WG.",
+     "pron_bn": "ইশ জুখে আইন ৎসিমার ইন আইনার ভে-গে",
+     "bn": "আমি একটা শেয়ার করা ফ্ল্যাটে ঘর খুঁজছি।",
+     "en": "I am looking for a room in a shared flat.",
+     "example": {
+      "target": "Ich suche ein Zimmer in einer WG in Leipzig.",
+      "bn": "আমি লাইপজিগে একটা শেয়ার করা ফ্ল্যাটে ঘর খুঁজছি।",
+      "en": "I am looking for a room in a shared flat in Leipzig."
+     }
+    },
+    {
+     "id": "de-a1-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie groß ist das Zimmer?",
+     "pron_bn": "ভি গ্রোস ইস্ট ডাস ৎসিমার",
+     "bn": "ঘরটা কত বড়?",
+     "en": "How big is the room?",
+     "example": {
+      "target": "Wie groß ist das Zimmer, bitte?",
+      "bn": "ঘরটা কত বড়, বলবেন?",
+      "en": "How big is the room, please?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es gibt keinen Balkon.",
+     "pron_bn": "এস গিপ্ট কাইনেন বালকোন",
+     "bn": "কোনো বারান্দা নেই।",
+     "en": "There is no balcony.",
+     "example": {
+      "target": "Die Wohnung ist schön, aber es gibt keinen Balkon.",
+      "bn": "ফ্ল্যাটটা সুন্দর, কিন্তু কোনো বারান্দা নেই।",
+      "en": "The flat is nice, but there is no balcony."
+     }
+    },
+    {
+     "id": "de-a1-u07-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ab wann ist das Zimmer frei?",
+     "pron_bn": "আপ ভান ইস্ট ডাস ৎসিমার ফ্রাই",
+     "bn": "ঘরটা কবে থেকে খালি?",
+     "en": "From when is the room available?",
+     "example": {
+      "target": "Ab wann ist das Zimmer frei? Ab Montag?",
+      "bn": "ঘরটা কবে থেকে খালি? সোমবার থেকে?",
+      "en": "From when is the room available? From Monday?"
+     }
+    },
+    {
+     "id": "de-a1-u07-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo ist das Bad?",
+     "pron_bn": "ভো ইস্ট ডাস বাট",
+     "bn": "বাথরুম কোথায়?",
+     "en": "Where is the bathroom?",
+     "example": {
+      "target": "Entschuldigung, wo ist das Bad?",
+      "bn": "মাফ করবেন, বাথরুম কোথায়?",
+      "en": "Excuse me, where is the bathroom?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আমার বাসা",
+    "en": "Full sentences: my home"
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In der Küche gibt es einen Tisch und vier Stühle.",
+     "pron_bn": "ইন ডের কুশে গিপ্ট এস আইনেন টিশ উন্ট ফীয়ার শটুলে",
+     "bn": "রান্নাঘরে একটা টেবিল আর চারটা চেয়ার আছে।",
+     "en": "In the kitchen there is a table and four chairs.",
+     "example": {
+      "target": "In der Küche gibt es einen Tisch und vier Stühle, aber kein Sofa.",
+      "bn": "রান্নাঘরে একটা টেবিল আর চারটা চেয়ার আছে, কিন্তু কোনো সোফা নেই।",
+      "en": "In the kitchen there is a table and four chairs, but no sofa."
+     }
+    },
+    {
+     "id": "de-a1-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Im Zimmer gibt es ein Bett, aber keinen Schrank.",
+     "pron_bn": "ইম ৎসিমার গিপ্ট এস আইন বেট আবার কাইনেন শ্রাংক",
+     "bn": "ঘরে একটা খাট আছে, কিন্তু কোনো আলমারি নেই।",
+     "en": "There is a bed in the room, but no wardrobe.",
+     "example": {
+      "target": "Im Zimmer gibt es ein Bett und eine Lampe, aber keinen Schrank.",
+      "bn": "ঘরে একটা খাট আর একটা বাতি আছে, কিন্তু কোনো আলমারি নেই।",
+      "en": "There is a bed and a lamp in the room, but no wardrobe."
+     }
+    },
+    {
+     "id": "de-a1-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Wohnung ist nicht groß, aber hell.",
+     "pron_bn": "ডি ভোনুং ইস্ট নিশট গ্রোস আবার হেল",
+     "bn": "ফ্ল্যাটটা বড় নয়, কিন্তু আলো-ভরা।",
+     "en": "The flat is not big, but it is bright.",
+     "example": {
+      "target": "Die Wohnung ist nicht groß, aber hell und ruhig.",
+      "bn": "ফ্ল্যাটটা বড় নয়, কিন্তু আলো-ভরা আর নিরিবিলি।",
+      "en": "The flat is not big, but it is bright and quiet."
+     }
+    },
+    {
+     "id": "de-a1-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wohne mit zwei Mitbewohnern in einer WG.",
+     "pron_bn": "ইশ ভোনে মিট ৎস্ভাই মিটবেভোনার্ন ইন আইনার ভে-গে",
+     "bn": "আমি দুজন সঙ্গীর সাথে একটা শেয়ার করা ফ্ল্যাটে থাকি।",
+     "en": "I live in a shared flat with two flatmates.",
+     "example": {
+      "target": "In Leipzig wohne ich mit zwei Mitbewohnern in einer WG.",
+      "bn": "লাইপজিগে আমি দুজন সঙ্গীর সাথে একটা শেয়ার করা ফ্ল্যাটে থাকি।",
+      "en": "In Leipzig I live in a shared flat with two flatmates."
+     }
+    },
+    {
+     "id": "de-a1-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Zimmer kostet 350 Euro warm.",
+     "pron_bn": "ডাস ৎসিমার কস্টেট ড্রাইহুন্ডার্টফুনফৎসিশ অয়রো ভার্ম",
+     "bn": "ঘরটার ভাড়া খরচসহ ৩৫০ ইউরো।",
+     "en": "The room costs 350 euros including bills.",
+     "example": {
+      "target": "Das Zimmer kostet 350 Euro warm, das ist nicht teuer.",
+      "bn": "ঘরটার ভাড়া খরচসহ ৩৫০ ইউরো, এটা দামি নয়।",
+      "en": "The room costs 350 euros including bills, that is not expensive."
+     }
+    },
+    {
+     "id": "de-a1-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Mitbewohner ist in der Küche.",
+     "pron_bn": "মাইন মিটবেভোনার ইস্ট ইন ডের কুশে",
+     "bn": "আমার ফ্ল্যাটের সঙ্গী রান্নাঘরে আছে।",
+     "en": "My flatmate is in the kitchen.",
+     "example": {
+      "target": "Mein Mitbewohner ist in der Küche, und ich bin im Wohnzimmer.",
+      "bn": "আমার ফ্ল্যাটের সঙ্গী রান্নাঘরে, আর আমি বসার ঘরে।",
+      "en": "My flatmate is in the kitchen, and I am in the living room."
+     }
+    },
+    {
+     "id": "de-a1-u07-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gibt es in der Wohnung einen Balkon?",
+     "pron_bn": "গিপ্ট এস ইন ডের ভোনুং আইনেন বালকোন",
+     "bn": "ফ্ল্যাটে কি কোনো বারান্দা আছে?",
+     "en": "Is there a balcony in the flat?",
+     "example": {
+      "target": "Entschuldigung, gibt es in der Wohnung einen Balkon?",
+      "bn": "মাফ করবেন, ফ্ল্যাটে কি কোনো বারান্দা আছে?",
+      "en": "Excuse me, is there a balcony in the flat?"
+     }
+    },
+    {
+     "id": "de-a1-u07-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist kein Schlafzimmer, das ist die Küche!",
+     "pron_bn": "ডাস ইস্ট কাইন শলাফৎসিমার ডাস ইস্ট ডি কুশে",
+     "bn": "এটা শোবার ঘর নয়, এটা রান্নাঘর!",
+     "en": "That is not a bedroom, that is the kitchen!",
+     "example": {
+      "target": "Nein, das ist kein Schlafzimmer, das ist die Küche!",
+      "bn": "না, এটা শোবার ঘর নয়, এটা রান্নাঘর!",
+      "en": "No, that is not a bedroom, that is the kitchen!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: es gibt, kein আর nicht, im / in der",
+    "en": "Grammar: es gibt, kein and nicht, im / in der"
+   },
+   "explain": {
+    "bn": "১) es gibt = '(কোথাও কিছু) আছে'। es gibt-এর পরে আকুজাটিভ: der Tisch → Es gibt einen Tisch। die Lampe → eine Lampe আর das Bett → ein Bett (এ দুটো বদলায় না)। বহুবচনে আর্টিকেল নেই: Es gibt zwei Stühle। প্রশ্ন: Gibt es hier einen Balkon?\n২) kein = 'কোনো … নেই'। ein-যুক্ত বা আর্টিকেল ছাড়া নাম-শব্দকে না বলতে kein ব্যবহার করুন: Es gibt einen Balkon → Es gibt keinen Balkon। শেষ ein-এর মতোই: keinen (der), keine (die), kein (das), keine (বহুবচন)।\n৩) nicht = 'না/নয়' — ক্রিয়া, বিশেষণ, জায়গা আর der/die/das-যুক্ত নির্দিষ্ট জিনিসের সাথে: Das Zimmer ist nicht groß. Ich wohne nicht in Berlin. Das Bad ist nicht hier। সহজ নিয়ম: ein বা আর্টিকেল ছাড়া নাম-শব্দ → kein; বাকি সব → nicht।\n৪) কোথায়? (Wo?) প্রশ্নের উত্তরে in + ডাটিভ: der/das শব্দে in dem = im (im Zimmer, im Bad, im Wohnzimmer); die শব্দে in der (in der Küche, in der WG, in der Wohnung)।\n৫) বাসা খোঁজার দরকারি শব্দ: Kaltmiete = শুধু ঘরের ভাড়া; Warmmiete = হিটিং, পানি ইত্যাদির খরচসহ ভাড়া। বিজ্ঞাপনে WG-Zimmer মানে শেয়ার করা ফ্ল্যাটে একটা ঘর; möbliert মানে আসবাবসহ।",
+    "en": "1) es gibt = 'there is / there are'. After es gibt comes the accusative: der Tisch → Es gibt einen Tisch. die Lampe → eine Lampe and das Bett → ein Bett (these two do not change). In the plural there is no article: Es gibt zwei Stühle. Question: Gibt es hier einen Balkon?\n2) kein = 'no, not a'. Use kein to negate a noun with ein or with no article: Es gibt einen Balkon → Es gibt keinen Balkon. The endings are like ein: keinen (der), keine (die), kein (das), keine (plural).\n3) nicht = 'not' — with verbs, adjectives, places and specific things with der/die/das: Das Zimmer ist nicht groß. Ich wohne nicht in Berlin. Das Bad ist nicht hier. Simple rule: a noun with ein or no article → kein; everything else → nicht.\n4) To answer 'where?' (Wo?) use in + dative: for der/das words in dem = im (im Zimmer, im Bad, im Wohnzimmer); for die words in der (in der Küche, in der WG, in der Wohnung).\n5) Useful flat-hunting words: Kaltmiete = rent only; Warmmiete = rent including heating, water and other costs. In ads, WG-Zimmer means a room in a shared flat; möbliert means furnished."
+   },
+   "table": [
+    [
+     "",
+     "der",
+     "die",
+     "das",
+     "Plural"
+    ],
+    [
+     "es gibt …",
+     "einen Tisch",
+     "eine Lampe",
+     "ein Bett",
+     "Stühle"
+    ],
+    [
+     "es gibt kein …",
+     "keinen Tisch",
+     "keine Lampe",
+     "kein Bett",
+     "keine Stühle"
+    ],
+    [
+     "wo?",
+     "im Schrank",
+     "in der Küche",
+     "im Bad",
+     "in den Zimmern"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "es gibt + einen / eine / ein",
+     "pron_bn": "এস গিপ্ট + আইনেন / আইনে / আইন",
+     "bn": "es gibt-এর পরে আকুজাটিভ: der শব্দে einen, die শব্দে eine, das শব্দে ein",
+     "en": "after es gibt comes the accusative: einen for der words, eine for die words, ein for das words",
+     "example": {
+      "target": "Es gibt einen Tisch, eine Lampe und ein Bett.",
+      "bn": "একটা টেবিল, একটা বাতি আর একটা খাট আছে।",
+      "en": "There is a table, a lamp and a bed."
+     }
+    },
+    {
+     "id": "de-a1-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "kein · keine · keinen",
+     "pron_bn": "কাইন · কাইনে · কাইনেন",
+     "bn": "kein = 'কোনো … নেই/নয়' — নাম-শব্দের আগে, শেষ ein-এর মতো বদলায়",
+     "en": "kein = 'no, not a' — before a noun, with the same endings as ein",
+     "example": {
+      "target": "Im Zimmer gibt es keinen Schrank und keine Lampe.",
+      "bn": "ঘরে কোনো আলমারি নেই, বাতিও নেই।",
+      "en": "There is no wardrobe and no lamp in the room."
+     }
+    },
+    {
+     "id": "de-a1-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nicht + Adjektiv / Verb",
+     "pron_bn": "নিশট + আডইয়েকটিফ / ফের্ব",
+     "bn": "nicht = 'না/নয়' — বিশেষণ, ক্রিয়া, জায়গা বা নির্দিষ্ট জিনিসের সাথে",
+     "en": "nicht = 'not' — with adjectives, verbs, places or specific things",
+     "example": {
+      "target": "Das Zimmer ist nicht groß, und ich wohne nicht allein.",
+      "bn": "ঘরটা বড় নয়, আর আমি একা থাকি না।",
+      "en": "The room is not big, and I don't live alone."
+     }
+    },
+    {
+     "id": "de-a1-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "im Zimmer · im Bad",
+     "pron_bn": "ইম ৎসিমার · ইম বাট",
+     "bn": "কোথায়? der/das শব্দে in + dem = im: ঘরে · বাথরুমে",
+     "en": "where? for der/das words in + dem = im: in the room · in the bathroom",
+     "example": {
+      "target": "Mina ist im Bad.",
+      "bn": "মিনা বাথরুমে।",
+      "en": "Mina is in the bathroom."
+     }
+    },
+    {
+     "id": "de-a1-u07-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in der Küche · in der WG",
+     "pron_bn": "ইন ডের কুশে · ইন ডের ভে-গে",
+     "bn": "কোথায়? die শব্দে in der: রান্নাঘরে · শেয়ার করা ফ্ল্যাটে",
+     "en": "where? for die words in der: in the kitchen · in the shared flat",
+     "example": {
+      "target": "Der Tisch ist in der Küche.",
+      "bn": "টেবিলটা রান্নাঘরে।",
+      "en": "The table is in the kitchen."
+     }
+    },
+    {
+     "id": "de-a1-u07-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Plural ohne Artikel: Es gibt Stühle.",
+     "pron_bn": "প্লুরাল ওনে আর্টিকেল: এস গিপ্ট শটুলে",
+     "bn": "বহুবচনে es gibt-এর পরে আর্টিকেল বসে না: চেয়ার আছে।",
+     "en": "in the plural, es gibt comes without an article: There are chairs.",
+     "example": {
+      "target": "In der Küche gibt es drei Stühle.",
+      "bn": "রান্নাঘরে তিনটা চেয়ার আছে।",
+      "en": "There are three chairs in the kitchen."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u07-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "der Schrank: সঠিক আর্টিকেল লিখুন।",
+      "en": "der Schrank: write the correct article."
+     },
+     "explain": {
+      "bn": "es gibt + আকুজাটিভ: der → einen।",
+      "en": "es gibt + accusative: der → einen."
+     },
+     "target": "Im Zimmer gibt es ___ Schrank.",
+     "answer": "einen"
+    },
+    {
+     "id": "de-a1-u07-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কী বসবে? 'Das Zimmer ist ___ groß.'",
+      "en": "What fits the gap? 'Das Zimmer ist ___ groß.'"
+     },
+     "explain": {
+      "bn": "বিশেষণের (groß) সাথে nicht।",
+      "en": "Use nicht with an adjective (groß)."
+     },
+     "options": [
+      "nicht",
+      "kein",
+      "keine"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বারান্দা নেই। কোনটা ঠিক? 'Es gibt ___ Balkon.'",
+      "en": "There is no balcony. Which is correct? 'Es gibt ___ Balkon.'"
+     },
+     "explain": {
+      "bn": "der Balkon, আকুজাটিভ → keinen।",
+      "en": "der Balkon, accusative → keinen."
+     },
+     "options": [
+      "nicht",
+      "keinen",
+      "kein"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u07-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "জায়গা প্রথমে, তারপর ক্রিয়া gibt, তারপর es।",
+      "en": "Place first, then the verb gibt, then es."
+     },
+     "answer": [
+      "In",
+      "der",
+      "Küche",
+      "gibt",
+      "es",
+      "einen",
+      "Tisch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: একটা WG-র বিজ্ঞাপন",
+    "en": "Reading: a flatshare ad"
+   },
+   "text": {
+    "target": "WG-Zimmer in Leipzig frei! Wir sind Lena (24, Studentin) und Jonas (27, Koch). Unsere Wohnung hat drei Zimmer, eine Küche, ein Bad und einen Balkon. Die Küche ist groß, und wir kochen oft zusammen. Dein Zimmer ist 16 Quadratmeter groß, hell und ruhig. Es gibt ein Bett, einen Schrank und einen Tisch, aber es gibt keinen Fernseher. Die Miete ist 380 Euro warm, mit Internet. Das Zimmer ist ab 1. März frei. Hast du Interesse? Schreib uns eine Nachricht!",
+    "bn": "লাইপজিগে WG-র ঘর খালি! আমরা লেনা (২৪, ছাত্রী) আর ইয়োনাস (২৭, রাঁধুনি)। আমাদের ফ্ল্যাটে তিনটা ঘর, একটা রান্নাঘর, একটা বাথরুম আর একটা বারান্দা আছে। রান্নাঘরটা বড়, আর আমরা প্রায়ই একসাথে রান্না করি। তোমার ঘরটা ১৬ বর্গমিটার, আলো-ভরা আর নিরিবিলি। একটা খাট, একটা আলমারি আর একটা টেবিল আছে, কিন্তু কোনো টিভি নেই। ভাড়া খরচসহ ৩৮০ ইউরো, ইন্টারনেটসহ। ঘরটা ১ মার্চ থেকে খালি। আগ্রহ আছে? আমাদের একটা মেসেজ লেখো!",
+    "en": "WG room free in Leipzig! We are Lena (24, student) and Jonas (27, cook). Our flat has three rooms, a kitchen, a bathroom and a balcony. The kitchen is big, and we often cook together. Your room is 16 square metres, bright and quiet. There is a bed, a wardrobe and a table, but there is no TV. The rent is 380 euros including bills, with internet. The room is free from 1 March. Interested? Send us a message!"
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Quadratmeter",
+     "pron_bn": "ডের ক্ভাড্রাটমেটার",
+     "bn": "বর্গমিটার",
+     "en": "square metre",
+     "gender": "m",
+     "plural": "die Quadratmeter",
+     "example": {
+      "target": "Das Zimmer ist 16 Quadratmeter groß.",
+      "bn": "ঘরটা ১৬ বর্গমিটার বড়।",
+      "en": "The room is 16 square metres."
+     }
+    },
+    {
+     "id": "de-a1-u07-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "frei",
+     "pron_bn": "ফ্রাই",
+     "bn": "খালি, ফাঁকা",
+     "en": "free, available",
+     "example": {
+      "target": "Das Zimmer ist ab Montag frei.",
+      "bn": "ঘরটা সোমবার থেকে খালি।",
+      "en": "The room is free from Monday."
+     }
+    },
+    {
+     "id": "de-a1-u07-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fernseher",
+     "pron_bn": "ডের ফের্নজেয়ার",
+     "bn": "টিভি",
+     "en": "television, TV",
+     "gender": "m",
+     "plural": "die Fernseher",
+     "example": {
+      "target": "Im Wohnzimmer gibt es einen Fernseher.",
+      "bn": "বসার ঘরে একটা টিভি আছে।",
+      "en": "There is a TV in the living room."
+     }
+    },
+    {
+     "id": "de-a1-u07-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachricht",
+     "pron_bn": "ডি নাখরিশট",
+     "bn": "মেসেজ, বার্তা",
+     "en": "message",
+     "gender": "f",
+     "plural": "die Nachrichten",
+     "example": {
+      "target": "Ich schreibe Lena eine Nachricht.",
+      "bn": "আমি লেনাকে একটা মেসেজ লিখছি।",
+      "en": "I am writing Lena a message."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ঘরে একটা টিভি আছে।",
+      "en": "There is a TV in the room."
+     },
+     "explain": {
+      "bn": "es gibt keinen Fernseher = কোনো টিভি নেই।",
+      "en": "es gibt keinen Fernseher = there is no TV."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ভাড়া কত?",
+      "en": "How much is the rent?"
+     },
+     "explain": {
+      "bn": "Die Miete ist 380 Euro warm।",
+      "en": "Die Miete ist 380 Euro warm."
+     },
+     "options": [
+      "350 Euro",
+      "380 Euro",
+      "16 Euro"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u07-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ফ্ল্যাটে একটা বারান্দা আছে।",
+      "en": "The flat has a balcony."
+     },
+     "explain": {
+      "bn": "… ein Bad und einen Balkon — বারান্দা আছে।",
+      "en": "… ein Bad und einen Balkon — there is a balcony."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: WG-র ঘরের জন্য ফোন",
+    "en": "Listening: calling about a flatshare room"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hallo, hier ist Rafi. Ist das Zimmer noch frei?",
+     "bn": "হ্যালো, আমি রাফি বলছি। ঘরটা কি এখনো খালি আছে?",
+     "en": "Hello, this is Rafi. Is the room still available?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, das Zimmer ist noch frei.",
+     "bn": "হ্যাঁ, ঘরটা এখনো খালি।",
+     "en": "Yes, the room is still available."
+    },
+    {
+     "spk": "A",
+     "text": "Wie groß ist das Zimmer?",
+     "bn": "ঘরটা কত বড়?",
+     "en": "How big is the room?"
+    },
+    {
+     "spk": "B",
+     "text": "Es ist 14 Quadratmeter groß und sehr hell.",
+     "bn": "এটা ১৪ বর্গমিটার আর খুব আলো-ভরা।",
+     "en": "It is 14 square metres and very bright."
+    },
+    {
+     "spk": "A",
+     "text": "Gibt es Möbel im Zimmer?",
+     "bn": "ঘরে কি আসবাবপত্র আছে?",
+     "en": "Is there furniture in the room?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, ein Bett und einen Schrank, aber keinen Tisch.",
+     "bn": "হ্যাঁ, একটা খাট আর একটা আলমারি, কিন্তু কোনো টেবিল নেই।",
+     "en": "Yes, a bed and a wardrobe, but no table."
+    },
+    {
+     "spk": "A",
+     "text": "Und wie hoch ist die Miete?",
+     "bn": "আর ভাড়া কত?",
+     "en": "And how much is the rent?"
+    },
+    {
+     "spk": "B",
+     "text": "320 Euro warm. Du kannst am Samstag um elf Uhr kommen.",
+     "bn": "খরচসহ ৩২০ ইউরো। তুমি শনিবার এগারোটায় আসতে পারো।",
+     "en": "320 euros including bills. You can come on Saturday at eleven o'clock."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u07-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Möbel",
+     "pron_bn": "ডি মোবেল",
+     "bn": "আসবাবপত্র",
+     "en": "furniture",
+     "gender": "n",
+     "plural": "die Möbel",
+     "example": {
+      "target": "Gibt es Möbel im Zimmer?",
+      "bn": "ঘরে কি আসবাবপত্র আছে?",
+      "en": "Is there furniture in the room?"
+     },
+     "plural_only": true,
+     "note": {
+      "bn": "শুধু বহুবচনে ব্যবহার হয়।",
+      "en": "Used only in the plural."
+     }
+    },
+    {
+     "id": "de-a1-u07-h02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du kannst am Samstag kommen.",
+     "pron_bn": "ডু কান্সট আম জামস্টাক কমেন",
+     "bn": "তুমি শনিবার আসতে পারো।",
+     "en": "You can come on Saturday.",
+     "example": {
+      "target": "Du kannst am Samstag um elf Uhr kommen.",
+      "bn": "তুমি শনিবার এগারোটায় আসতে পারো।",
+      "en": "You can come on Saturday at eleven o'clock."
+     }
+    },
+    {
+     "id": "de-a1-u07-h03",
+     "type": "word",
+     "pos": "adv",
+     "target": "noch",
+     "pron_bn": "নখ",
+     "bn": "এখনো",
+     "en": "still",
+     "example": {
+      "target": "Das Zimmer ist noch frei.",
+      "bn": "ঘরটা এখনো খালি।",
+      "en": "The room is still available."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ঘরটা কত বড়?",
+      "en": "Listen: how big is the room?"
+     },
+     "explain": {
+      "bn": "14 Quadratmeter = ১৪ বর্গমিটার।",
+      "en": "14 Quadratmeter = 14 square metres."
+     },
+     "tts": "Es ist 14 Quadratmeter groß und sehr hell.",
+     "options": [
+      "12 Quadratmeter",
+      "14 Quadratmeter",
+      "16 Quadratmeter"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ঘরে কোনটা নেই?",
+      "en": "Listen: what is not in the room?"
+     },
+     "explain": {
+      "bn": "aber keinen Tisch = কিন্তু কোনো টেবিল নেই।",
+      "en": "aber keinen Tisch = but no table."
+     },
+     "tts": "Ja, ein Bett und einen Schrank, aber keinen Tisch.",
+     "options": [
+      "Bett",
+      "Schrank",
+      "Tisch"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a1-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ভাড়া কত?",
+      "en": "Listen: how much is the rent?"
+     },
+     "explain": {
+      "bn": "320 Euro warm = খরচসহ ৩২০ ইউরো।",
+      "en": "320 Euro warm = 320 euros including bills."
+     },
+     "tts": "320 Euro warm. Du kannst am Samstag um elf Uhr kommen.",
+     "options": [
+      "320 Euro",
+      "380 Euro",
+      "230 Euro"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার বাসা",
+    "en": "Writing: my home"
+   },
+   "task": {
+    "bn": "৫টি ছোট বাক্যে আপনার বাসা বা ঘরের বর্ণনা দিন: কোথায় থাকেন, কয়টা ঘর, ঘরে কী আছে, কী নেই, আর ভাড়া কত।",
+    "en": "Describe your flat or room in 5 short sentences: where you live, how many rooms, what there is, what there is not, and the rent."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "ich wohne"
+     ],
+     "bn": "কোথায় থাকেন লিখেছেন",
+     "en": "You said where you live"
+    },
+    {
+     "any": [
+      "es gibt",
+      "hat "
+     ],
+     "bn": "কী আছে লিখেছেন (es gibt)",
+     "en": "You said what there is (es gibt)"
+    },
+    {
+     "any": [
+      "kein",
+      "nicht"
+     ],
+     "bn": "কী নেই বা কেমন নয় লিখেছেন (kein/nicht)",
+     "en": "You said what there is not (kein/nicht)"
+    },
+    {
+     "any": [
+      "zimmer",
+      "küche",
+      "kueche",
+      "bad",
+      "wohnung",
+      "wg"
+     ],
+     "bn": "ঘরের নাম লিখেছেন",
+     "en": "You named rooms"
+    },
+    {
+     "any": [
+      "miete",
+      "euro"
+     ],
+     "bn": "ভাড়া লিখেছেন",
+     "en": "You gave the rent"
+    }
+   ],
+   "model": {
+    "target": "Ich wohne in einer WG in Berlin. Die Wohnung hat drei Zimmer, eine Küche und ein Bad. Mein Zimmer ist klein, aber hell. Es gibt ein Bett und einen Tisch, aber keinen Schrank. Die Miete ist 400 Euro warm.",
+    "bn": "আমি বার্লিনে একটা শেয়ার করা ফ্ল্যাটে থাকি। ফ্ল্যাটে তিনটা ঘর, একটা রান্নাঘর আর একটা বাথরুম আছে। আমার ঘরটা ছোট, কিন্তু আলো-ভরা। একটা খাট আর একটা টেবিল আছে, কিন্তু কোনো আলমারি নেই। ভাড়া খরচসহ ৪০০ ইউরো।",
+    "en": "I live in a shared flat in Berlin. The flat has three rooms, a kitchen and a bathroom. My room is small, but bright. There is a bed and a table, but no wardrobe. The rent is 400 euros including bills."
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Zimmer ist klein, aber hell.",
+     "pron_bn": "মাইন ৎসিমার ইস্ট ক্লাইন আবার হেল",
+     "bn": "আমার ঘরটা ছোট, কিন্তু আলো-ভরা।",
+     "en": "My room is small, but bright.",
+     "example": {
+      "target": "Mein Zimmer ist klein, aber hell und ruhig.",
+      "bn": "আমার ঘরটা ছোট, কিন্তু আলো-ভরা আর নিরিবিলি।",
+      "en": "My room is small, but bright and quiet."
+     }
+    },
+    {
+     "id": "de-a1-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Wohnung hat drei Zimmer.",
+     "pron_bn": "ডি ভোনুং হাট ড্রাই ৎসিমার",
+     "bn": "ফ্ল্যাটটায় তিনটা ঘর আছে।",
+     "en": "The flat has three rooms.",
+     "example": {
+      "target": "Die Wohnung hat drei Zimmer, eine Küche und ein Bad.",
+      "bn": "ফ্ল্যাটটায় তিনটা ঘর, একটা রান্নাঘর আর একটা বাথরুম আছে।",
+      "en": "The flat has three rooms, a kitchen and a bathroom."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u07-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ঘরের জন্য ফোন করুন",
+    "en": "Speaking: call about a room"
+   },
+   "task": {
+    "bn": "আপনি একটা WG-র বিজ্ঞাপন দেখে ফোন করছেন। জোরে বলুন: সালাম দিন, ঘরটা খালি কিনা জিজ্ঞেস করুন, কত বড়, ভাড়া কত, আর কখন দেখতে আসতে পারেন।",
+    "en": "You are calling about a flatshare ad. Say aloud: greet, ask if the room is still free, how big it is, how much the rent is, and when you can see it."
+   },
+   "checks": [
+    {
+     "any": [
+      "hallo",
+      "guten tag",
+      "guten morgen",
+      "guten abend"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "noch frei",
+      "ist das zimmer frei"
+     ],
+     "bn": "ঘর খালি কিনা জিজ্ঞেস করেছেন",
+     "en": "You asked if the room is free"
+    },
+    {
+     "any": [
+      "wie groß",
+      "wie gross",
+      "quadratmeter"
+     ],
+     "bn": "আকার জিজ্ঞেস করেছেন",
+     "en": "You asked about the size"
+    },
+    {
+     "any": [
+      "miete"
+     ],
+     "bn": "ভাড়া জিজ্ঞেস করেছেন",
+     "en": "You asked about the rent"
+    },
+    {
+     "any": [
+      "ansehen",
+      "wann kann ich",
+      "kommen"
+     ],
+     "bn": "দেখতে আসার সময় জিজ্ঞেস করেছেন",
+     "en": "You asked when you can see it"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, hier ist Nusrat Islam. Ist das Zimmer noch frei? Wie groß ist das Zimmer? Wie hoch ist die Miete? Wann kann ich das Zimmer ansehen?",
+    "bn": "শুভ দিন, আমি নুসরাত ইসলাম বলছি। ঘরটা কি এখনো খালি আছে? ঘরটা কত বড়? ভাড়া কত? কখন ঘরটা দেখতে আসতে পারি?",
+    "en": "Good day, this is Nusrat Islam. Is the room still available? How big is the room? How much is the rent? When can I see the room?"
+   },
+   "items": [
+    {
+     "id": "de-a1-u07-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich suche ab März ein Zimmer.",
+     "pron_bn": "ইশ জুখে আপ মের্ৎস আইন ৎসিমার",
+     "bn": "আমি মার্চ থেকে একটা ঘর খুঁজছি।",
+     "en": "I am looking for a room from March.",
+     "example": {
+      "target": "Guten Tag, ich suche ab März ein Zimmer in Leipzig.",
+      "bn": "শুভ দিন, আমি মার্চ থেকে লাইপজিগে একটা ঘর খুঁজছি।",
+      "en": "Good day, I am looking for a room in Leipzig from March."
+     }
+    },
+    {
+     "id": "de-a1-u07-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kann ich das Zimmer am Samstag ansehen?",
+     "pron_bn": "কান ইশ ডাস ৎসিমার আম জামস্টাক আনজেয়েন",
+     "bn": "আমি কি শনিবার ঘরটা দেখতে আসতে পারি?",
+     "en": "Can I see the room on Saturday?",
+     "example": {
+      "target": "Das Zimmer ist schön. Kann ich das Zimmer am Samstag ansehen?",
+      "bn": "ঘরটা সুন্দর। আমি কি শনিবার ঘরটা দেখতে আসতে পারি?",
+      "en": "The room is nice. Can I see the room on Saturday?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Küche' মানে কী?",
+     "en": "What does 'die Küche' mean?"
+    },
+    "explain": {
+     "bn": "die Küche = রান্নাঘর।",
+     "en": "die Küche = kitchen."
+    },
+    "options": [
+     "রান্নাঘর / kitchen",
+     "বাথরুম / bathroom",
+     "শোবার ঘর / bedroom"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "আপনি কোথায় ঘুমান?",
+     "en": "Where do you sleep?"
+    },
+    "explain": {
+     "bn": "Schlafzimmer = শোবার ঘর (schlafen = ঘুমানো)।",
+     "en": "Schlafzimmer = bedroom (schlafen = to sleep)."
+    },
+    "options": [
+     "im Schlafzimmer",
+     "in der Küche",
+     "im Bad"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Miete' মানে কী?",
+     "en": "What does 'die Miete' mean?"
+    },
+    "explain": {
+     "bn": "die Miete = ভাড়া।",
+     "en": "die Miete = rent."
+    },
+    "options": [
+     "ভাড়া / rent",
+     "ঘর / room",
+     "আসবাব / furniture"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "der Tisch: সঠিক শব্দ লিখুন।",
+     "en": "der Tisch: write the correct word."
+    },
+    "explain": {
+     "bn": "es gibt + আকুজাটিভ: der → einen।",
+     "en": "es gibt + accusative: der → einen."
+    },
+    "target": "Es gibt ___ Tisch.",
+    "answer": "einen"
+   },
+   {
+    "id": "de-a1-u07-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? 'Ich wohne ___ in Hamburg.'",
+     "en": "What fits the gap? 'Ich wohne ___ in Hamburg.'"
+    },
+    "explain": {
+     "bn": "ক্রিয়া বা জায়গার সাথে nicht।",
+     "en": "Use nicht with a verb or a place."
+    },
+    "options": [
+     "nicht",
+     "kein",
+     "keine"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বাতি নেই। 'Im Zimmer gibt es ___ Lampe.'",
+     "en": "There is no lamp. 'Im Zimmer gibt es ___ Lampe.'"
+    },
+    "explain": {
+     "bn": "die Lampe → keine।",
+     "en": "die Lampe → keine."
+    },
+    "options": [
+     "kein",
+     "keine",
+     "keinen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u07-q07",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "das Wohnzimmer: সঠিক শব্দ লিখুন।",
+     "en": "das Wohnzimmer: write the correct word."
+    },
+    "explain": {
+     "bn": "das শব্দে in + dem = im।",
+     "en": "For das words in + dem = im."
+    },
+    "target": "Das Sofa ist ___ Wohnzimmer.",
+    "answer": "im"
+   },
+   {
+    "id": "de-a1-u07-q08",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? 'Mein Mitbewohner ist ___ Küche.'",
+     "en": "What fits the gap? 'Mein Mitbewohner ist ___ Küche.'"
+    },
+    "explain": {
+     "bn": "die Küche → in der Küche।",
+     "en": "die Küche → in der Küche."
+    },
+    "options": [
+     "im",
+     "in der",
+     "in das"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ভাড়া কত?",
+     "en": "Listen: how much is the rent?"
+    },
+    "explain": {
+     "bn": "vierhundertzwanzig = ৪২০।",
+     "en": "vierhundertzwanzig = 420."
+    },
+    "tts": "Die Miete ist vierhundertzwanzig Euro warm.",
+    "options": [
+     "240 Euro",
+     "420 Euro",
+     "402 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ঘরে কোনটা নেই?",
+     "en": "Listen: what is not in the room?"
+    },
+    "explain": {
+     "bn": "aber keinen Schrank = কিন্তু কোনো আলমারি নেই।",
+     "en": "aber keinen Schrank = but no wardrobe."
+    },
+    "tts": "Im Zimmer gibt es ein Bett und einen Tisch, aber keinen Schrank.",
+    "options": [
+     "Bett",
+     "Tisch",
+     "Schrank"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Es gibt keinen Balkon.' — ফ্ল্যাটে একটা বারান্দা আছে।",
+     "en": "Read: 'Die Wohnung hat zwei Zimmer, eine Küche und ein Bad. Es gibt keinen Balkon.' — The flat has a balcony."
+    },
+    "explain": {
+     "bn": "Es gibt keinen Balkon = কোনো বারান্দা নেই।",
+     "en": "Es gibt keinen Balkon = there is no balcony."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Das Zimmer ist klein, aber hell und ruhig.' — কোনটা ঠিক?",
+     "en": "Read: 'Das Zimmer ist klein, aber hell und ruhig.' — Which is true?"
+    },
+    "explain": {
+     "bn": "ruhig = নিরিবিলি; ঘরটা ছোট (klein), বড় নয়।",
+     "en": "ruhig = quiet; the room is small (klein), not big."
+    },
+    "options": [
+     "Das Zimmer ist groß.",
+     "Das Zimmer ist ruhig.",
+     "Das Zimmer ist teuer."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'কোনো বারান্দা নেই।'",
+     "en": "Write in German: 'There is no balcony.'"
+    },
+    "explain": {
+     "bn": "Es gibt keinen Balkon. — der Balkon → keinen।",
+     "en": "Es gibt keinen Balkon. — der Balkon → keinen."
+    },
+    "answer": [
+     "Es gibt keinen Balkon.",
+     "Es gibt keinen Balkon"
+    ]
+   },
+   {
+    "id": "de-a1-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + in einer WG।",
+     "en": "Subject + verb + in einer WG."
+    },
+    "answer": [
+     "Ich",
+     "wohne",
+     "in",
+     "einer",
+     "WG."
+    ]
+   }
+  ]
+ }
+}

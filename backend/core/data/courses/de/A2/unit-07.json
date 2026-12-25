@@ -1,0 +1,1710 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 7,
+ "id": "de-a2-u07",
+ "version": 1,
+ "title": {
+  "bn": "কাজের দিন ও সহকর্মী",
+  "en": "Working life and colleagues"
+ },
+ "can_do": {
+  "bn": "শিফট, বিরতি আর কাজের নিয়ম নিয়ে কথা বলতে, অসুস্থতার খবর দিতে, সহকর্মীর সাথে শিফট বদলাতে আর ছোট আলাপ করতে, অতীতে কী করতে হয়েছিল বা পারেননি বলতে (musste, konnte) আর dass দিয়ে কারো কথা জানাতে পারবেন।",
+  "en": "Talk about shifts, breaks and rules at work, call in sick, swap shifts and make small talk with colleagues, say what you had to do or could not do (musste, konnte), and report what someone says with dass."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শিফট, বিরতি ও কাজের সময়",
+    "en": "Words: shifts, breaks and working time"
+   },
+   "intro": {
+    "bn": "জার্মানিতে হাসপাতাল, কারখানা, রেস্টুরেন্ট — অনেক কাজই শিফটে হয়। শিফট, বিরতি আর ওভারটাইমের শব্দ শিখুন।",
+    "en": "In Germany many jobs — hospitals, factories, restaurants — work in shifts. Learn the words for shifts, breaks and overtime."
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Spätschicht",
+     "pron_bn": "ডি শপেটশিশট",
+     "bn": "বিকেল-সন্ধ্যার শিফট",
+     "en": "late shift",
+     "gender": "f",
+     "plural": "die Spätschichten",
+     "example": {
+      "target": "Die Spätschicht beginnt um zwei Uhr.",
+      "bn": "বিকেলের শিফট দুইটায় শুরু হয়।",
+      "en": "The late shift starts at two o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u07-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Frühschicht",
+     "pron_bn": "ডি ফ্রুশিশট",
+     "bn": "সকালের শিফট",
+     "en": "early shift",
+     "gender": "f",
+     "plural": "die Frühschichten",
+     "example": {
+      "target": "Am Montag habe ich Frühschicht.",
+      "bn": "সোমবার আমার সকালের শিফট।",
+      "en": "On Monday I have the early shift."
+     }
+    },
+    {
+     "id": "de-a2-u07-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachtschicht",
+     "pron_bn": "ডি নাখটশিশট",
+     "bn": "রাতের শিফট",
+     "en": "night shift",
+     "gender": "f",
+     "plural": "die Nachtschichten",
+     "example": {
+      "target": "In der Nachtschicht arbeite ich von zehn bis sechs.",
+      "bn": "রাতের শিফটে আমি দশটা থেকে ছয়টা পর্যন্ত কাজ করি।",
+      "en": "On the night shift I work from ten to six."
+     }
+    },
+    {
+     "id": "de-a2-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Dienstplan",
+     "pron_bn": "ডের ডীনস্টপ্লান",
+     "bn": "ডিউটির তালিকা, রোস্টার",
+     "en": "duty roster, rota",
+     "gender": "m",
+     "plural": "die Dienstpläne",
+     "example": {
+      "target": "Wo ist der Dienstplan für Montag?",
+      "bn": "সোমবারের ডিউটির তালিকা কোথায়?",
+      "en": "Where is the rota for Monday?"
+     }
+    },
+    {
+     "id": "de-a2-u07-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Pause",
+     "pron_bn": "ডি পাউজে",
+     "bn": "বিরতি",
+     "en": "break",
+     "gender": "f",
+     "plural": "die Pausen",
+     "example": {
+      "target": "Um zwölf Uhr haben wir Pause.",
+      "bn": "বারোটায় আমাদের বিরতি।",
+      "en": "At twelve o'clock we have a break."
+     }
+    },
+    {
+     "id": "de-a2-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Feierabend",
+     "pron_bn": "ডের ফাইয়ারআবেন্ট",
+     "bn": "দিনের কাজ শেষ হওয়ার সময়",
+     "en": "end of the working day",
+     "gender": "m",
+     "plural": "die Feierabende",
+     "example": {
+      "target": "Um fünf Uhr habe ich Feierabend.",
+      "bn": "পাঁচটায় আমার কাজ শেষ।",
+      "en": "I finish work at five o'clock."
+     },
+     "note": {
+      "bn": "Feierabend মানে কাজ শেষের পরের অবসর সময় — জার্মানরা এটাকে খুব গুরুত্ব দেয়।",
+      "en": "Feierabend is the free time after work — Germans take it very seriously."
+     }
+    },
+    {
+     "id": "de-a2-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Überstunde",
+     "pron_bn": "ডি উবারশটুন্ডে",
+     "bn": "ওভারটাইম (অতিরিক্ত এক ঘণ্টা কাজ)",
+     "en": "hour of overtime",
+     "gender": "f",
+     "plural": "die Überstunden",
+     "example": {
+      "target": "Diesen Monat habe ich zehn Überstunden.",
+      "bn": "এই মাসে আমার দশ ঘণ্টা ওভারটাইম হয়েছে।",
+      "en": "This month I have ten hours of overtime."
+     }
+    },
+    {
+     "id": "de-a2-u07-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Besprechung",
+     "pron_bn": "ডি বেশপ্রেশুং",
+     "bn": "মিটিং, আলোচনা সভা",
+     "en": "meeting",
+     "gender": "f",
+     "plural": "die Besprechungen",
+     "example": {
+      "target": "Die Besprechung beginnt um neun Uhr.",
+      "bn": "মিটিং নয়টায় শুরু হয়।",
+      "en": "The meeting starts at nine o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u07-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Urlaubsantrag",
+     "pron_bn": "ডের উয়ারলাউপসআনট্রাক",
+     "bn": "ছুটির আবেদন",
+     "en": "leave request",
+     "gender": "m",
+     "plural": "die Urlaubsanträge",
+     "example": {
+      "target": "Ich schreibe heute meinen Urlaubsantrag für Juli.",
+      "bn": "আমি আজ জুলাইয়ের জন্য আমার ছুটির আবেদন লিখছি।",
+      "en": "Today I am writing my leave request for July."
+     }
+    },
+    {
+     "id": "de-a2-u07-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kantine",
+     "pron_bn": "ডি কান্টীনে",
+     "bn": "অফিসের ক্যান্টিন",
+     "en": "canteen",
+     "gender": "f",
+     "plural": "die Kantinen",
+     "example": {
+      "target": "In der Pause essen wir in der Kantine.",
+      "bn": "বিরতিতে আমরা ক্যান্টিনে খাই।",
+      "en": "During the break we eat in the canteen."
+     }
+    },
+    {
+     "id": "de-a2-u07-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich krankmelden",
+     "pron_bn": "জিশ ক্রাংকমেলডেন",
+     "bn": "অসুস্থতার কারণে ছুটির খবর দেওয়া",
+     "en": "to call in sick",
+     "conj": {
+      "ich": "melde mich krank",
+      "du": "meldest dich krank",
+      "er": "meldet sich krank",
+      "wir": "melden uns krank",
+      "ihr": "meldet euch krank",
+      "sie_pl": "melden sich krank"
+     },
+     "example": {
+      "target": "Ich habe Fieber und melde mich heute krank.",
+      "bn": "আমার জ্বর, তাই আজ অসুস্থতার ছুটির খবর দিচ্ছি।",
+      "en": "I have a fever and am calling in sick today."
+     },
+     "forms": [
+      "krankgemeldet",
+      "meldete"
+     ],
+     "note": {
+      "bn": "কাজ শুরুর আগেই ফোন করে বসকে জানান। ডাক্তার Krankmeldung সাধারণত সরাসরি Krankenkasse-তে পাঠান।",
+      "en": "Phone your boss before work starts. The doctor usually sends the sick note straight to the health insurance."
+     }
+    },
+    {
+     "id": "de-a2-u07-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "tauschen",
+     "pron_bn": "টাউশেন",
+     "bn": "বদলাবদলি করা",
+     "en": "to swap, to exchange",
+     "conj": {
+      "ich": "tausche",
+      "du": "tauschst",
+      "er": "tauscht",
+      "wir": "tauschen",
+      "ihr": "tauscht",
+      "sie_pl": "tauschen"
+     },
+     "example": {
+      "target": "Mina und ich tauschen am Freitag die Schicht.",
+      "bn": "শুক্রবার মিনা আর আমি শিফট বদলাবদলি করছি।",
+      "en": "Mina and I are swapping shifts on Friday."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সহকর্মী ও কাজের নিয়ম",
+    "en": "Words: colleagues and rules at work"
+   },
+   "intro": {
+    "bn": "কাজের জায়গার নিয়ম, সহকর্মী আর কথা বলার দরকারি ক্রিয়া: sagen, glauben, hoffen।",
+    "en": "Rules at work, colleagues and useful verbs for talking: sagen, glauben, hoffen."
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Regel",
+     "pron_bn": "ডি রেগেল",
+     "bn": "নিয়ম",
+     "en": "rule",
+     "gender": "f",
+     "plural": "die Regeln",
+     "example": {
+      "target": "In der Firma gibt es viele Regeln.",
+      "bn": "কোম্পানিতে অনেক নিয়ম আছে।",
+      "en": "There are many rules in the company."
+     }
+    },
+    {
+     "id": "de-a2-u07-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "rauchen",
+     "pron_bn": "রাউখেন",
+     "bn": "ধূমপান করা",
+     "en": "to smoke",
+     "conj": {
+      "ich": "rauche",
+      "du": "rauchst",
+      "er": "raucht",
+      "wir": "rauchen",
+      "ihr": "raucht",
+      "sie_pl": "rauchen"
+     },
+     "example": {
+      "target": "Ich rauche nicht.",
+      "bn": "আমি ধূমপান করি না।",
+      "en": "I don't smoke."
+     }
+    },
+    {
+     "id": "de-a2-u07-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "verboten",
+     "pron_bn": "ফেরবোটেন",
+     "bn": "নিষেধ, নিষিদ্ধ",
+     "en": "forbidden, prohibited",
+     "example": {
+      "target": "Rauchen ist im Büro verboten.",
+      "bn": "অফিসে ধূমপান নিষেধ।",
+      "en": "Smoking is forbidden in the office."
+     }
+    },
+    {
+     "id": "de-a2-u07-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "erlaubt",
+     "pron_bn": "এরলাউপ্ট",
+     "bn": "অনুমতি আছে এমন",
+     "en": "allowed",
+     "example": {
+      "target": "Ist das Handy bei der Arbeit erlaubt?",
+      "bn": "কাজের সময় মোবাইল ব্যবহারের অনুমতি আছে কি?",
+      "en": "Is the phone allowed at work?"
+     }
+    },
+    {
+     "id": "de-a2-u07-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mitarbeiter",
+     "pron_bn": "ডের মিটআরবাইটার",
+     "bn": "কর্মী (পুরুষ)",
+     "en": "employee (male)",
+     "gender": "m",
+     "plural": "die Mitarbeiter",
+     "example": {
+      "target": "Die Firma hat zwanzig Mitarbeiter.",
+      "bn": "কোম্পানিতে বিশজন কর্মী আছে।",
+      "en": "The company has twenty employees."
+     }
+    },
+    {
+     "id": "de-a2-u07-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mitarbeiterin",
+     "pron_bn": "ডি মিটআরবাইটেরিন",
+     "bn": "কর্মী (নারী)",
+     "en": "employee (female)",
+     "gender": "f",
+     "plural": "die Mitarbeiterinnen",
+     "example": {
+      "target": "Nusrat ist Mitarbeiterin in einem Krankenhaus.",
+      "bn": "নুসরাত একটা হাসপাতালের কর্মী।",
+      "en": "Nusrat is an employee at a hospital."
+     }
+    },
+    {
+     "id": "de-a2-u07-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Abteilung",
+     "pron_bn": "ডি আপটাইলুং",
+     "bn": "বিভাগ",
+     "en": "department",
+     "gender": "f",
+     "plural": "die Abteilungen",
+     "example": {
+      "target": "In welcher Abteilung arbeitest du?",
+      "bn": "তুমি কোন বিভাগে কাজ করো?",
+      "en": "Which department do you work in?"
+     }
+    },
+    {
+     "id": "de-a2-u07-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "erklären",
+     "pron_bn": "এরক্লেরেন",
+     "bn": "বুঝিয়ে বলা",
+     "en": "to explain",
+     "conj": {
+      "ich": "erkläre",
+      "du": "erklärst",
+      "er": "erklärt",
+      "wir": "erklären",
+      "ihr": "erklärt",
+      "sie_pl": "erklären"
+     },
+     "example": {
+      "target": "Kannst du mir den Dienstplan erklären?",
+      "bn": "তুমি কি আমাকে ডিউটির তালিকাটা বুঝিয়ে বলতে পারো?",
+      "en": "Can you explain the rota to me?"
+     }
+    },
+    {
+     "id": "de-a2-u07-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sagen",
+     "pron_bn": "জাগেন",
+     "bn": "বলা",
+     "en": "to say, to tell",
+     "conj": {
+      "ich": "sage",
+      "du": "sagst",
+      "er": "sagt",
+      "wir": "sagen",
+      "ihr": "sagt",
+      "sie_pl": "sagen"
+     },
+     "example": {
+      "target": "Der Chef sagt, dass die Besprechung heute ist.",
+      "bn": "বস বলছেন যে মিটিং আজ।",
+      "en": "The boss says that the meeting is today."
+     },
+     "forms": [
+      "sagte",
+      "sagten"
+     ]
+    },
+    {
+     "id": "de-a2-u07-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "hoffen",
+     "pron_bn": "হফেন",
+     "bn": "আশা করা",
+     "en": "to hope",
+     "conj": {
+      "ich": "hoffe",
+      "du": "hoffst",
+      "er": "hofft",
+      "wir": "hoffen",
+      "ihr": "hofft",
+      "sie_pl": "hoffen"
+     },
+     "example": {
+      "target": "Ich hoffe, dass du bald gesund bist.",
+      "bn": "আশা করি তুমি শিগগির সুস্থ হয়ে যাবে।",
+      "en": "I hope that you are well soon."
+     }
+    },
+    {
+     "id": "de-a2-u07-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "glauben",
+     "pron_bn": "গ্লাউবেন",
+     "bn": "মনে করা, বিশ্বাস করা",
+     "en": "to think, to believe",
+     "conj": {
+      "ich": "glaube",
+      "du": "glaubst",
+      "er": "glaubt",
+      "wir": "glauben",
+      "ihr": "glaubt",
+      "sie_pl": "glauben"
+     },
+     "example": {
+      "target": "Ich glaube, die Kantine ist schon zu.",
+      "bn": "আমার মনে হয় ক্যান্টিন এরই মধ্যে বন্ধ হয়ে গেছে।",
+      "en": "I think the canteen is already closed."
+     }
+    },
+    {
+     "id": "de-a2-u07-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "hilfsbereit",
+     "pron_bn": "হিলফসবেরাইট",
+     "bn": "সাহায্য করতে আগ্রহী",
+     "en": "helpful",
+     "example": {
+      "target": "Meine Kollegen sind sehr hilfsbereit.",
+      "bn": "আমার সহকর্মীরা খুব সাহায্য করতে আগ্রহী।",
+      "en": "My colleagues are very helpful."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: সহকর্মীর সাথে কথা",
+    "en": "Useful phrases: talking with colleagues"
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kannst du meine Schicht übernehmen?",
+     "pron_bn": "কান্সট ডু মাইনে শিশট উবারনেমেন",
+     "bn": "তুমি কি আমার শিফটটা করে দিতে পারবে?",
+     "en": "Can you take over my shift?",
+     "example": {
+      "target": "Ich habe einen Termin. Kannst du meine Schicht übernehmen?",
+      "bn": "আমার একটা অ্যাপয়েন্টমেন্ট আছে। তুমি কি আমার শিফটটা করে দিতে পারবে?",
+      "en": "I have an appointment. Can you take over my shift?"
+     }
+    },
+    {
+     "id": "de-a2-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann hast du Feierabend?",
+     "pron_bn": "ভান হাস্ট ডু ফাইয়ারআবেন্ট",
+     "bn": "তোমার কাজ কখন শেষ হয়?",
+     "en": "When do you finish work?",
+     "example": {
+      "target": "Wann hast du heute Feierabend? Um fünf?",
+      "bn": "আজ তোমার কাজ কখন শেষ? পাঁচটায়?",
+      "en": "When do you finish work today? At five?"
+     }
+    },
+    {
+     "id": "de-a2-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie war dein Wochenende?",
+     "pron_bn": "ভি ভার ডাইন ভোখেনএন্ডে",
+     "bn": "তোমার সপ্তাহান্ত কেমন কাটল?",
+     "en": "How was your weekend?",
+     "example": {
+      "target": "Hallo Mina! Wie war dein Wochenende?",
+      "bn": "হ্যালো মিনা! তোমার সপ্তাহান্ত কেমন কাটল?",
+      "en": "Hello Mina! How was your weekend?"
+     }
+    },
+    {
+     "id": "de-a2-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hast du kurz Zeit?",
+     "pron_bn": "হাস্ট ডু কুর্ৎস ৎসাইট",
+     "bn": "তোমার কি একটু সময় হবে?",
+     "en": "Have you got a moment?",
+     "example": {
+      "target": "Hast du kurz Zeit? Kannst du mir helfen?",
+      "bn": "তোমার কি একটু সময় হবে? আমাকে একটু সাহায্য করতে পারবে?",
+      "en": "Have you got a moment? Can you help me?"
+     }
+    },
+    {
+     "id": "de-a2-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich mache jetzt Pause.",
+     "pron_bn": "ইশ মাখে ইয়েৎস্ট পাউজে",
+     "bn": "আমি এখন বিরতি নিচ্ছি।",
+     "en": "I'm taking a break now.",
+     "example": {
+      "target": "Ich mache jetzt Pause. Bis später!",
+      "bn": "আমি এখন বিরতি নিচ্ছি। পরে দেখা হবে!",
+      "en": "I'm taking a break now. See you later!"
+     }
+    },
+    {
+     "id": "de-a2-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darf man hier rauchen?",
+     "pron_bn": "ডার্ফ মান হীয়ার রাউখেন",
+     "bn": "এখানে কি ধূমপান করা যায়?",
+     "en": "Is smoking allowed here?",
+     "example": {
+      "target": "Darf man hier rauchen? – Nein, das ist verboten.",
+      "bn": "এখানে কি ধূমপান করা যায়? – না, এটা নিষেধ।",
+      "en": "Is smoking allowed here? – No, that is not allowed."
+     }
+    },
+    {
+     "id": "de-a2-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Können wir die Schichten tauschen?",
+     "pron_bn": "ক্যোনেন ভীয়ার ডি শিশটেন টাউশেন",
+     "bn": "আমরা কি শিফট বদলাবদলি করতে পারি?",
+     "en": "Can we swap shifts?",
+     "example": {
+      "target": "Ich habe am Samstag einen Termin. Können wir die Schichten tauschen?",
+      "bn": "শনিবার আমার একটা অ্যাপয়েন্টমেন্ট আছে। আমরা কি শিফট বদলাবদলি করতে পারি?",
+      "en": "I have an appointment on Saturday. Can we swap shifts?"
+     }
+    },
+    {
+     "id": "de-a2-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Schönen Feierabend!",
+     "pron_bn": "শ্যোনেন ফাইয়ারআবেন্ট",
+     "bn": "কাজের পরের সময়টা ভালো কাটুক!",
+     "en": "Have a nice evening after work!",
+     "example": {
+      "target": "Tschüss, bis morgen! Schönen Feierabend!",
+      "bn": "বিদায়, কাল দেখা হবে! কাজের পরের সময়টা ভালো কাটুক!",
+      "en": "Bye, see you tomorrow! Have a nice evening after work!"
+     }
+    },
+    {
+     "id": "de-a2-u07-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin gleich wieder da.",
+     "pron_bn": "ইশ বিন গ্লাইশ ভীডার ডা",
+     "bn": "আমি এক্ষুনি ফিরে আসছি।",
+     "en": "I'll be right back.",
+     "example": {
+      "target": "Ich gehe kurz zum Chef. Ich bin gleich wieder da.",
+      "bn": "আমি একটু বসের কাছে যাচ্ছি। এক্ষুনি ফিরে আসছি।",
+      "en": "I'm just going to the boss. I'll be right back."
+     }
+    },
+    {
+     "id": "de-a2-u07-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wer hat am Sonntag Dienst?",
+     "pron_bn": "ভের হাট আম জনটাক ডীনস্ট",
+     "bn": "রবিবার কার ডিউটি?",
+     "en": "Who is on duty on Sunday?",
+     "example": {
+      "target": "Wer hat am Sonntag Dienst? Du oder ich?",
+      "bn": "রবিবার কার ডিউটি? তোমার না আমার?",
+      "en": "Who is on duty on Sunday? You or me?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: কাজের দিন",
+    "en": "Full sentences: a working day"
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gestern musste ich zwei Überstunden machen.",
+     "pron_bn": "গেস্টার্ন মুস্টে ইশ ৎস্ভাই উবারশটুন্ডেন মাখেন",
+     "bn": "গতকাল আমাকে দুই ঘণ্টা ওভারটাইম করতে হয়েছিল।",
+     "en": "Yesterday I had to do two hours of overtime.",
+     "example": {
+      "target": "Gestern musste ich zwei Überstunden machen. Heute habe ich früher Feierabend.",
+      "bn": "গতকাল আমাকে দুই ঘণ্টা ওভারটাইম করতে হয়েছিল। আজ আমার কাজ আগে শেষ হবে।",
+      "en": "Yesterday I had to do two hours of overtime. Today I finish work earlier."
+     }
+    },
+    {
+     "id": "de-a2-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich konnte nicht kommen, weil ich krank war.",
+     "pron_bn": "ইশ কন্টে নিশট কমেন ভাইল ইশ ক্রাংক ভার",
+     "bn": "আমি আসতে পারিনি, কারণ আমি অসুস্থ ছিলাম।",
+     "en": "I couldn't come because I was ill.",
+     "example": {
+      "target": "Entschuldigung, ich konnte gestern nicht kommen, weil ich krank war.",
+      "bn": "দুঃখিত, আমি গতকাল আসতে পারিনি, কারণ আমি অসুস্থ ছিলাম।",
+      "en": "Sorry, I couldn't come yesterday because I was ill."
+     }
+    },
+    {
+     "id": "de-a2-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Chef sagt, dass die Besprechung um zehn Uhr beginnt.",
+     "pron_bn": "ডের শেফ জাগট ডাস ডি বেশপ্রেশুং উম ৎসেন উয়ার বেগিন্ট",
+     "bn": "বস বলছেন যে মিটিং দশটায় শুরু হবে।",
+     "en": "The boss says that the meeting starts at ten o'clock.",
+     "example": {
+      "target": "Der Chef sagt, dass die Besprechung heute um zehn Uhr im Büro beginnt.",
+      "bn": "বস বলছেন যে মিটিং আজ দশটায় অফিসে শুরু হবে।",
+      "en": "The boss says that the meeting starts today at ten o'clock in the office."
+     }
+    },
+    {
+     "id": "de-a2-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wollte früher gehen, aber ich durfte nicht.",
+     "pron_bn": "ইশ ভল্টে ফ্রুয়ার গেয়েন আবার ইশ ডুর্ফটে নিশট",
+     "bn": "আমি আগে চলে যেতে চেয়েছিলাম, কিন্তু অনুমতি পাইনি।",
+     "en": "I wanted to leave earlier, but I wasn't allowed to.",
+     "example": {
+      "target": "Ich wollte am Freitag früher gehen, aber ich durfte nicht.",
+      "bn": "আমি শুক্রবার আগে চলে যেতে চেয়েছিলাম, কিন্তু অনুমতি পাইনি।",
+      "en": "I wanted to leave earlier on Friday, but I wasn't allowed to."
+     }
+    },
+    {
+     "id": "de-a2-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich glaube, dass Karim heute Nachtschicht hat.",
+     "pron_bn": "ইশ গ্লাউবে ডাস কারিম হয়টে নাখটশিশট হাট",
+     "bn": "আমার মনে হয় করিমের আজ রাতের শিফট।",
+     "en": "I think that Karim is on the night shift today.",
+     "example": {
+      "target": "Ich glaube, dass Karim heute Nachtschicht hat. Er kommt um zehn Uhr.",
+      "bn": "আমার মনে হয় করিমের আজ রাতের শিফট। সে দশটায় আসবে।",
+      "en": "I think that Karim is on the night shift today. He is coming at ten o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In der Firma darf man nur draußen rauchen.",
+     "pron_bn": "ইন ডের ফির্মা ডার্ফ মান নুয়ার ড্রাউসেন রাউখেন",
+     "bn": "কোম্পানিতে শুধু বাইরে ধূমপান করা যায়।",
+     "en": "At the company you may only smoke outside.",
+     "example": {
+      "target": "In der Firma darf man nur draußen rauchen, nicht im Büro.",
+      "bn": "কোম্পানিতে শুধু বাইরে ধূমপান করা যায়, অফিসের ভেতরে নয়।",
+      "en": "At the company you may only smoke outside, not in the office."
+     }
+    },
+    {
+     "id": "de-a2-u07-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich hoffe, dass du bald wieder gesund bist.",
+     "pron_bn": "ইশ হফে ডাস ডু বাল্ট ভীডার গেজুন্ট বিস্ট",
+     "bn": "আশা করি তুমি শিগগির আবার সুস্থ হয়ে উঠবে।",
+     "en": "I hope that you will be well again soon.",
+     "example": {
+      "target": "Gute Besserung! Ich hoffe, dass du bald wieder gesund bist.",
+      "bn": "তাড়াতাড়ি সেরে ওঠো! আশা করি তুমি শিগগির আবার সুস্থ হয়ে উঠবে।",
+      "en": "Get well soon! I hope that you will be well again soon."
+     }
+    },
+    {
+     "id": "de-a2-u07-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am ersten Tag sollte ich viele Formulare ausfüllen.",
+     "pron_bn": "আম এরস্টেন টাক জল্টে ইশ ফীলে ফরমুলারে আউসফুলেন",
+     "bn": "প্রথম দিনে আমাকে অনেক ফর্ম পূরণ করতে বলা হয়েছিল।",
+     "en": "On the first day I was supposed to fill in a lot of forms.",
+     "example": {
+      "target": "Am ersten Tag sollte ich viele Formulare ausfüllen und unterschreiben.",
+      "bn": "প্রথম দিনে আমাকে অনেক ফর্ম পূরণ করে সই করতে বলা হয়েছিল।",
+      "en": "On the first day I was supposed to fill in and sign a lot of forms."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: modal ক্রিয়ার অতীত আর dass-বাক্য",
+    "en": "Grammar: modal verbs in the past and dass-clauses"
+   },
+   "explain": {
+    "bn": "১) অতীতের কথা বলতে modal ক্রিয়া (müssen, können, wollen, dürfen, sollen) সাধারণত Perfekt-এ নয়, Präteritum-এ বলা হয় — কথায় আর লেখায় দুটোতেই। নিয়ম সহজ: umlaut বাদ দিন, তারপর -te লাগান: müssen → musste, können → konnte, dürfen → durfte, wollen → wollte, sollen → sollte।\n২) রূপ: ich musste, du musstest, er/sie musste, wir mussten, ihr musstet, sie/Sie mussten। খেয়াল করুন: ich আর er-এর রূপ একই (ich konnte, er konnte)। মূল ক্রিয়া আগের মতোই বাক্যের শেষে infinitive রূপে: Gestern musste ich lange arbeiten।\n৩) অর্থ: musste = করতে হয়েছিল; konnte = পেরেছিলাম; wollte = চেয়েছিলাম; durfte = অনুমতি ছিল; sollte = কেউ বলেছিল, কথা ছিল। না-বাচক: Ich konnte nicht kommen = আমি আসতে পারিনি। Ich durfte nicht rauchen = আমার ধূমপানের অনুমতি ছিল না।\n৪) dass-বাক্য (যে …): sagen, glauben, hoffen, wissen-এর পরে কমা, তারপর dass। dass-এর পরে ক্রিয়া একদম শেষে: Die Besprechung beginnt um zehn → Der Chef sagt, dass die Besprechung um zehn beginnt। modal থাকলে modal-টাই শেষে: …, dass ich am Samstag arbeiten muss।\n৫) কাজের জায়গায় কাজের কথা: শিফট বদলাতে চাইলে আগে সহকর্মীর সাথে কথা বলুন, তারপর বসকে জানান। অসুস্থ হলে কাজ শুরুর আগেই ফোন করুন (sich krankmelden)। অনেক জায়গায় শুধু বাইরে নির্দিষ্ট জায়গায় ধূমপান করা যায়।",
+    "en": "1) To talk about the past, modal verbs (müssen, können, wollen, dürfen, sollen) normally use the Präteritum, not the Perfekt — in speech and in writing. The rule is easy: drop the umlaut and add -te: müssen → musste, können → konnte, dürfen → durfte, wollen → wollte, sollen → sollte.\n2) Forms: ich musste, du musstest, er/sie musste, wir mussten, ihr musstet, sie/Sie mussten. Note: ich and er have the same form (ich konnte, er konnte). The main verb stays at the end as an infinitive: Gestern musste ich lange arbeiten.\n3) Meaning: musste = had to; konnte = could, was able to; wollte = wanted to; durfte = was allowed to; sollte = was supposed to (someone said so). Negative: Ich konnte nicht kommen = I couldn't come. Ich durfte nicht rauchen = I wasn't allowed to smoke.\n4) dass-clauses (that …): after sagen, glauben, hoffen, wissen put a comma, then dass. After dass the verb goes to the very end: Die Besprechung beginnt um zehn → Der Chef sagt, dass die Besprechung um zehn beginnt. With a modal, the modal goes last: …, dass ich am Samstag arbeiten muss.\n5) Practical tips at work: if you want to swap a shift, talk to your colleague first, then tell the boss. If you are ill, phone before work starts (sich krankmelden). In many places you may only smoke outside in a special area."
+   },
+   "table": [
+    [
+     "",
+     "müssen",
+     "können",
+     "wollen",
+     "dürfen",
+     "sollen"
+    ],
+    [
+     "ich / er / sie",
+     "musste",
+     "konnte",
+     "wollte",
+     "durfte",
+     "sollte"
+    ],
+    [
+     "du",
+     "musstest",
+     "konntest",
+     "wolltest",
+     "durftest",
+     "solltest"
+    ],
+    [
+     "wir / sie / Sie",
+     "mussten",
+     "konnten",
+     "wollten",
+     "durften",
+     "sollten"
+    ],
+    [
+     "ihr",
+     "musstet",
+     "konntet",
+     "wolltet",
+     "durftet",
+     "solltet"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich musste · du musstest · er musste",
+     "pron_bn": "ইশ মুস্টে · ডু মুস্টেস্ট · এয়ার মুস্টে",
+     "bn": "müssen-এর অতীত: আমাকে … হয়েছিল · তোমাকে … হয়েছিল · তাকে … হয়েছিল",
+     "en": "past of müssen: I had to · you had to · he had to",
+     "example": {
+      "target": "Gestern musste ich bis neun Uhr arbeiten.",
+      "bn": "গতকাল আমাকে নয়টা পর্যন্ত কাজ করতে হয়েছিল।",
+      "en": "Yesterday I had to work until nine o'clock."
+     }
+    },
+    {
+     "id": "de-a2-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich konnte · du konntest · er konnte",
+     "pron_bn": "ইশ কন্টে · ডু কন্টেস্ট · এয়ার কন্টে",
+     "bn": "können-এর অতীত: আমি … পেরেছিলাম · তুমি পেরেছিলে · সে পেরেছিল",
+     "en": "past of können: I could · you could · he could",
+     "example": {
+      "target": "Er konnte am Montag nicht kommen.",
+      "bn": "সে সোমবার আসতে পারেনি।",
+      "en": "He couldn't come on Monday."
+     }
+    },
+    {
+     "id": "de-a2-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich wollte · ich durfte · ich sollte",
+     "pron_bn": "ইশ ভল্টে · ইশ ডুর্ফটে · ইশ জল্টে",
+     "bn": "চেয়েছিলাম (wollen) · অনুমতি পেয়েছিলাম (dürfen) · আমাকে বলা হয়েছিল, কথা ছিল (sollen)",
+     "en": "I wanted to (wollen) · I was allowed to (dürfen) · I was supposed to (sollen)",
+     "example": {
+      "target": "Ich wollte Pause machen, aber ich durfte nicht.",
+      "bn": "আমি বিরতি নিতে চেয়েছিলাম, কিন্তু অনুমতি পাইনি।",
+      "en": "I wanted to take a break, but I wasn't allowed to."
+     }
+    },
+    {
+     "id": "de-a2-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir mussten · ihr musstet · sie mussten",
+     "pron_bn": "ভীয়ার মুস্টেন · ঈয়ার মুস্টেট · জি মুস্টেন",
+     "bn": "বহুবচনে: আমাদের … হয়েছিল · তোমাদের … হয়েছিল · তাদের … হয়েছিল",
+     "en": "plural: we had to · you (all) had to · they had to",
+     "example": {
+      "target": "Am Samstag mussten wir alle arbeiten.",
+      "bn": "শনিবার আমাদের সবাইকে কাজ করতে হয়েছিল।",
+      "en": "On Saturday we all had to work."
+     }
+    },
+    {
+     "id": "de-a2-u07-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "…, dass + Verb am Ende",
+     "pron_bn": "ডাস + ফের্ব আম এন্ডে",
+     "bn": "dass (যে)-এর পরে ক্রিয়া বাক্যের একদম শেষে যায়",
+     "en": "after dass (that) the verb goes to the very end",
+     "example": {
+      "target": "Mina sagt, dass sie heute Frühschicht hat.",
+      "bn": "মিনা বলছে যে আজ তার সকালের শিফট।",
+      "en": "Mina says that she has the early shift today."
+     }
+    },
+    {
+     "id": "de-a2-u07-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich glaube, dass … · Ich hoffe, dass … · Ich weiß, dass …",
+     "pron_bn": "ইশ গ্লাউবে ডাস · ইশ হফে ডাস · ইশ ভাইস ডাস",
+     "bn": "আমার মনে হয় যে … · আশা করি যে … · আমি জানি যে …",
+     "en": "I think that … · I hope that … · I know that …",
+     "example": {
+      "target": "Ich weiß, dass die Arbeit um sieben Uhr beginnt.",
+      "bn": "আমি জানি যে কাজ সাতটায় শুরু হয়।",
+      "en": "I know that work starts at seven o'clock."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u07-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "müssen-এর অতীত রূপ লিখুন।",
+      "en": "Write the past form of müssen."
+     },
+     "explain": {
+      "bn": "ich-এর সাথে musste (umlaut নেই, -te)।",
+      "en": "With ich: musste (no umlaut, -te)."
+     },
+     "target": "Gestern ___ ich bis acht Uhr arbeiten.",
+     "answer": "musste"
+    },
+    {
+     "id": "de-a2-u07-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক? 'Der Chef sagt, dass …'",
+      "en": "Which is correct? 'Der Chef sagt, dass …'"
+     },
+     "explain": {
+      "bn": "dass-এর পরে ক্রিয়া (beginnt) একদম শেষে।",
+      "en": "After dass the verb (beginnt) goes to the end."
+     },
+     "options": [
+      "die Pause um zwölf Uhr beginnt.",
+      "beginnt die Pause um zwölf Uhr.",
+      "die Pause beginnt um zwölf Uhr."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে কী বসবে? 'Wir ___ am Sonntag nicht kommen.' (können, অতীত)",
+      "en": "What fits the gap? 'Wir ___ am Sonntag nicht kommen.' (können, past)"
+     },
+     "explain": {
+      "bn": "wir-এর সাথে konnten।",
+      "en": "With wir: konnten."
+     },
+     "options": [
+      "konnten",
+      "konnte",
+      "können"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u07-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Ich hoffe, + dass + কর্তা + … + ক্রিয়া শেষে।",
+      "en": "Ich hoffe, + dass + subject + … + verb at the end."
+     },
+     "answer": [
+      "Ich",
+      "hoffe,",
+      "dass",
+      "du",
+      "bald",
+      "kommst."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: হাসপাতালে আমার প্রথম মাস",
+    "en": "Reading: my first month at the hospital"
+   },
+   "text": {
+    "target": "Ich heiße Nusrat und komme aus Khulna. Seit Oktober arbeite ich als Krankenpflegerin in einem Krankenhaus in Köln. Der erste Monat war nicht leicht. Ich musste jeden Tag um fünf Uhr aufstehen, denn die Frühschicht beginnt um sechs. Am ersten Tag durfte ich noch nicht allein arbeiten. Meine Kollegin Sabine hat mir alles erklärt. Sie war sehr hilfsbereit und hat mir auch den Dienstplan gezeigt. Die Regeln sind klar: Man muss pünktlich sein, und im Krankenhaus darf man nicht rauchen. Im November war ich zwei Tage krank. Ich konnte nicht arbeiten und musste mich am Morgen krankmelden. Mein Chef war freundlich. Er hat gesagt, dass ich zu Hause bleiben soll. Jetzt kenne ich alle Kollegen, und ich weiß, dass ich hier bleiben möchte.",
+    "bn": "আমার নাম নুসরাত, আমি খুলনা থেকে এসেছি। অক্টোবর থেকে আমি কোলোনের একটা হাসপাতালে নার্স হিসেবে কাজ করি। প্রথম মাসটা সহজ ছিল না। আমাকে প্রতিদিন পাঁচটায় উঠতে হতো, কারণ সকালের শিফট ছয়টায় শুরু হয়। প্রথম দিনে আমাকে একা কাজ করতে দেওয়া হয়নি। আমার সহকর্মী জাবিনে আমাকে সব বুঝিয়ে দিয়েছেন। তিনি খুব সাহায্য করতে আগ্রহী ছিলেন, আর আমাকে ডিউটির তালিকাটাও দেখিয়েছেন। নিয়মগুলো পরিষ্কার: সময়মতো আসতে হবে, আর হাসপাতালে ধূমপান করা যায় না। নভেম্বরে আমি দুই দিন অসুস্থ ছিলাম। আমি কাজ করতে পারিনি, তাই সকালেই অসুস্থতার ছুটির খবর দিতে হয়েছিল। আমার বস ভালো ব্যবহার করেছেন। তিনি বলেছেন যে আমার বাড়িতে থাকা উচিত। এখন আমি সব সহকর্মীকে চিনি, আর আমি জানি যে আমি এখানেই থাকতে চাই।",
+    "en": "My name is Nusrat and I come from Khulna. Since October I have been working as a nurse in a hospital in Cologne. The first month was not easy. I had to get up at five o'clock every day, because the early shift starts at six. On the first day I was not allowed to work alone yet. My colleague Sabine explained everything to me. She was very helpful and also showed me the rota. The rules are clear: you must be on time, and you may not smoke in the hospital. In November I was ill for two days. I couldn't work and had to call in sick in the morning. My boss was friendly. He said that I should stay at home. Now I know all my colleagues, and I know that I want to stay here."
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "leicht",
+     "pron_bn": "লাইশট",
+     "bn": "সহজ; হালকা",
+     "en": "easy; light",
+     "example": {
+      "target": "Die Arbeit ist nicht leicht.",
+      "bn": "কাজটা সহজ নয়।",
+      "en": "The work is not easy."
+     }
+    },
+    {
+     "id": "de-a2-u07-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "kennen",
+     "pron_bn": "কেনেন",
+     "bn": "চেনা, জানা (মানুষ বা জায়গা)",
+     "en": "to know (people, places)",
+     "conj": {
+      "ich": "kenne",
+      "du": "kennst",
+      "er": "kennt",
+      "wir": "kennen",
+      "ihr": "kennt",
+      "sie_pl": "kennen"
+     },
+     "example": {
+      "target": "Kennst du die Kollegin aus Sylhet?",
+      "bn": "তুমি কি সিলেটের সহকর্মীকে চেনো?",
+      "en": "Do you know the colleague from Sylhet?"
+     },
+     "forms": [
+      "gekannt",
+      "kannte"
+     ]
+    },
+    {
+     "id": "de-a2-u07-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "zeigen",
+     "pron_bn": "ৎসাইগেন",
+     "bn": "দেখানো",
+     "en": "to show",
+     "conj": {
+      "ich": "zeige",
+      "du": "zeigst",
+      "er": "zeigt",
+      "wir": "zeigen",
+      "ihr": "zeigt",
+      "sie_pl": "zeigen"
+     },
+     "example": {
+      "target": "Kannst du mir die Kantine zeigen?",
+      "bn": "তুমি কি আমাকে ক্যান্টিনটা দেখাতে পারবে?",
+      "en": "Can you show me the canteen?"
+     }
+    },
+    {
+     "id": "de-a2-u07-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "jeden Tag",
+     "pron_bn": "ইয়েডেন টাক",
+     "bn": "প্রতিদিন",
+     "en": "every day",
+     "example": {
+      "target": "Ich fahre jeden Tag mit dem Bus zur Arbeit.",
+      "bn": "আমি প্রতিদিন বাসে করে কাজে যাই।",
+      "en": "I take the bus to work every day."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "প্রথম দিনেই নুসরাত একা কাজ করতে পেরেছিলেন।",
+      "en": "On the first day Nusrat was allowed to work alone."
+     },
+     "explain": {
+      "bn": "Am ersten Tag durfte ich noch nicht allein arbeiten = প্রথম দিনে একা কাজ করার অনুমতি ছিল না।",
+      "en": "Am ersten Tag durfte ich noch nicht allein arbeiten = she was not allowed to work alone yet."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সকালের শিফট কখন শুরু হয়?",
+      "en": "When does the early shift start?"
+     },
+     "explain": {
+      "bn": "die Frühschicht beginnt um sechs = ছয়টায়।",
+      "en": "die Frühschicht beginnt um sechs = at six."
+     },
+     "options": [
+      "um fünf Uhr",
+      "um sechs Uhr",
+      "um sieben Uhr"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u07-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বস বলেছেন যে নুসরাতের বাড়িতে থাকা উচিত।",
+      "en": "The boss said that Nusrat should stay at home."
+     },
+     "explain": {
+      "bn": "Er hat gesagt, dass ich zu Hause bleiben soll।",
+      "en": "Er hat gesagt, dass ich zu Hause bleiben soll."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ক্যান্টিনে সহকর্মীর সাথে",
+    "en": "Listening: with a colleague in the canteen"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hallo Rafi, wie war dein Wochenende?",
+     "bn": "হ্যালো রাফি, তোমার সপ্তাহান্ত কেমন কাটল?",
+     "en": "Hello Rafi, how was your weekend?"
+    },
+    {
+     "spk": "B",
+     "text": "Nicht so gut. Ich wollte meine Familie in Hamburg besuchen, aber ich musste am Samstag arbeiten.",
+     "bn": "খুব ভালো না। আমি হামবুর্গে আমার পরিবারের সাথে দেখা করতে চেয়েছিলাম, কিন্তু শনিবার আমাকে কাজ করতে হয়েছিল।",
+     "en": "Not so good. I wanted to visit my family in Hamburg, but I had to work on Saturday."
+    },
+    {
+     "spk": "A",
+     "text": "Schade! Du, hast du kurz Zeit? Ich habe eine Bitte.",
+     "bn": "আফসোস! শোনো, তোমার কি একটু সময় হবে? তোমার কাছে একটা অনুরোধ আছে।",
+     "en": "What a pity! Listen, have you got a moment? I have a favour to ask."
+    },
+    {
+     "spk": "B",
+     "text": "Klar, was ist los?",
+     "bn": "অবশ্যই, কী হয়েছে?",
+     "en": "Sure, what's up?"
+    },
+    {
+     "spk": "A",
+     "text": "Ich habe am Freitag einen Termin beim Arzt. Kannst du meine Frühschicht übernehmen?",
+     "bn": "শুক্রবার আমার ডাক্তারের কাছে অ্যাপয়েন্টমেন্ট আছে। তুমি কি আমার সকালের শিফটটা করে দিতে পারবে?",
+     "en": "I have a doctor's appointment on Friday. Can you take over my early shift?"
+    },
+    {
+     "spk": "B",
+     "text": "Am Freitag? Ja, das geht. Dann machst du meine Nachtschicht am Sonntag.",
+     "bn": "শুক্রবার? হ্যাঁ, পারব। তাহলে রবিবার তুমি আমার রাতের শিফটটা করবে।",
+     "en": "On Friday? Yes, that works. Then you do my night shift on Sunday."
+    },
+    {
+     "spk": "A",
+     "text": "Gern. Ich sage dem Chef, dass wir die Schichten tauschen.",
+     "bn": "ঠিক আছে। আমি বসকে বলব যে আমরা শিফট বদলাবদলি করছি।",
+     "en": "Sure. I'll tell the boss that we are swapping shifts."
+    },
+    {
+     "spk": "B",
+     "text": "Gut. Jetzt muss ich los, meine Pause ist gleich zu Ende.",
+     "bn": "ভালো। এখন আমাকে যেতে হবে, আমার বিরতি এক্ষুনি শেষ হয়ে যাচ্ছে।",
+     "en": "Good. I have to go now, my break is almost over."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u07-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was ist los?",
+     "pron_bn": "ভাস ইস্ট লোস",
+     "bn": "কী হয়েছে?",
+     "en": "What's up? What's the matter?",
+     "example": {
+      "target": "Mina, was ist los? Bist du krank?",
+      "bn": "মিনা, কী হয়েছে? তুমি কি অসুস্থ?",
+      "en": "Mina, what's the matter? Are you ill?"
+     }
+    },
+    {
+     "id": "de-a2-u07-h02",
+     "type": "word",
+     "pos": "interj",
+     "target": "Schade!",
+     "pron_bn": "শাডে",
+     "bn": "আফসোস! দুঃখের বিষয়!",
+     "en": "What a pity!",
+     "example": {
+      "target": "Du kannst am Samstag nicht kommen? Schade!",
+      "bn": "তুমি শনিবার আসতে পারবে না? আফসোস!",
+      "en": "You can't come on Saturday? What a pity!"
+     }
+    },
+    {
+     "id": "de-a2-u07-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bitte",
+     "pron_bn": "ডি বিটে",
+     "bn": "অনুরোধ",
+     "en": "request, favour",
+     "gender": "f",
+     "plural": "die Bitten",
+     "example": {
+      "target": "Ich habe eine Bitte: Kannst du mir helfen?",
+      "bn": "আমার একটা অনুরোধ আছে: তুমি কি আমাকে সাহায্য করতে পারবে?",
+      "en": "I have a favour to ask: can you help me?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রাফি কেন পরিবারের কাছে যেতে পারেনি?",
+      "en": "Listen: why couldn't Rafi visit his family?"
+     },
+     "explain": {
+      "bn": "aber ich musste am Samstag arbeiten = কিন্তু শনিবার কাজ করতে হয়েছিল।",
+      "en": "aber ich musste am Samstag arbeiten = but he had to work on Saturday."
+     },
+     "tts": "Nicht so gut. Ich wollte meine Familie in Hamburg besuchen, aber ich musste am Samstag arbeiten.",
+     "options": [
+      "Er musste arbeiten.",
+      "Er war krank.",
+      "Er hatte kein Ticket."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শুক্রবার কী আছে?",
+      "en": "Listen: what is on Friday?"
+     },
+     "explain": {
+      "bn": "einen Termin beim Arzt = ডাক্তারের অ্যাপয়েন্টমেন্ট।",
+      "en": "einen Termin beim Arzt = a doctor's appointment."
+     },
+     "tts": "Ich habe am Freitag einen Termin beim Arzt. Kannst du meine Frühschicht übernehmen?",
+     "options": [
+      "eine Besprechung",
+      "ein Termin beim Arzt",
+      "die Nachtschicht"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বসকে কী বলা হবে?",
+      "en": "Listen: what will the boss be told?"
+     },
+     "explain": {
+      "bn": "dass wir die Schichten tauschen = যে তারা শিফট বদলাবদলি করছে।",
+      "en": "dass wir die Schichten tauschen = that they are swapping shifts."
+     },
+     "tts": "Gern. Ich sage dem Chef, dass wir die Schichten tauschen.",
+     "options": [
+      "dass er krank ist",
+      "dass sie die Schichten tauschen",
+      "dass die Pause zu Ende ist"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: সহকর্মীকে মেসেজ",
+    "en": "Writing: a message to a colleague"
+   },
+   "task": {
+    "bn": "একজন সহকর্মীকে ছোট একটা মেসেজ লিখুন: সম্বোধন করুন, গতকাল কেন আসতে পারেননি (konnte/musste), বস কী বলেছেন (dass), আর শিফট বদলাতে অনুরোধ করুন।",
+    "en": "Write a short message to a colleague: greet them, say why you couldn't come yesterday (konnte/musste), what the boss says (dass), and ask to swap a shift."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "hallo",
+      "liebe",
+      "lieber",
+      "hi "
+     ],
+     "bn": "সম্বোধন লিখেছেন",
+     "en": "You greeted your colleague"
+    },
+    {
+     "any": [
+      "konnte",
+      "musste",
+      "wollte",
+      "durfte",
+      "sollte"
+     ],
+     "bn": "modal-এর অতীত রূপ ব্যবহার করেছেন",
+     "en": "You used a modal verb in the past"
+    },
+    {
+     "any": [
+      "dass"
+     ],
+     "bn": "dass-বাক্য লিখেছেন",
+     "en": "You wrote a dass-clause"
+    },
+    {
+     "any": [
+      "schicht",
+      "dienst",
+      "tauschen",
+      "übernehmen",
+      "uebernehmen"
+     ],
+     "bn": "শিফট বদলের কথা লিখেছেন",
+     "en": "You asked about the shift"
+    }
+   ],
+   "model": {
+    "target": "Hallo Mina, gestern konnte ich nicht zur Arbeit kommen, weil ich Fieber hatte. Ich musste zum Arzt gehen. Der Chef sagt, dass ich am Samstag arbeiten soll. Aber am Samstag habe ich einen Termin. Kannst du meine Schicht übernehmen? Ich mache dann deine Schicht am Sonntag. Danke und viele Grüße, Tanvir",
+    "bn": "হ্যালো মিনা, গতকাল আমি কাজে আসতে পারিনি, কারণ আমার জ্বর ছিল। আমাকে ডাক্তারের কাছে যেতে হয়েছিল। বস বলছেন যে আমাকে শনিবার কাজ করতে হবে। কিন্তু শনিবার আমার একটা অ্যাপয়েন্টমেন্ট আছে। তুমি কি আমার শিফটটা করে দিতে পারবে? তাহলে রবিবার আমি তোমার শিফটটা করে দেব। ধন্যবাদ আর শুভেচ্ছা, তানভীর",
+    "en": "Hello Mina, yesterday I couldn't come to work because I had a fever. I had to go to the doctor. The boss says that I should work on Saturday. But I have an appointment on Saturday. Can you take over my shift? Then I'll do your shift on Sunday. Thanks and best wishes, Tanvir"
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gestern konnte ich nicht zur Arbeit kommen.",
+     "pron_bn": "গেস্টার্ন কন্টে ইশ নিশট ৎসুয়ার আরবাইট কমেন",
+     "bn": "গতকাল আমি কাজে আসতে পারিনি।",
+     "en": "Yesterday I couldn't come to work.",
+     "example": {
+      "target": "Gestern konnte ich nicht zur Arbeit kommen, weil ich krank war.",
+      "bn": "গতকাল আমি কাজে আসতে পারিনি, কারণ আমি অসুস্থ ছিলাম।",
+      "en": "Yesterday I couldn't come to work because I was ill."
+     }
+    },
+    {
+     "id": "de-a2-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Chef sagt, dass ich am Samstag arbeiten soll.",
+     "pron_bn": "ডের শেফ জাগট ডাস ইশ আম জামস্টাক আরবাইটেন জল",
+     "bn": "বস বলছেন যে আমাকে শনিবার কাজ করতে হবে।",
+     "en": "The boss says that I should work on Saturday.",
+     "example": {
+      "target": "Der Chef sagt, dass ich am Samstag arbeiten soll. Kannst du meine Schicht übernehmen?",
+      "bn": "বস বলছেন যে আমাকে শনিবার কাজ করতে হবে। তুমি কি আমার শিফটটা করে দিতে পারবে?",
+      "en": "The boss says that I should work on Saturday. Can you take over my shift?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u07-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নতুন সহকর্মীর সাথে আলাপ",
+    "en": "Speaking: small talk with a new colleague"
+   },
+   "task": {
+    "bn": "আপনি নতুন সহকর্মীর সাথে বিরতিতে কথা বলছেন। জোরে বলুন: সপ্তাহান্ত কেমন কেটেছে জিজ্ঞেস করুন, আপনি কী করতে চেয়েছিলেন আর কী করতে হয়েছিল বলুন, একটা নিয়ম জিজ্ঞেস করুন (Darf man …?), আর বিদায় নিন।",
+    "en": "You are talking to a new colleague during the break. Say aloud: ask about the weekend, say what you wanted to do and what you had to do, ask about a rule (Darf man …?), and say goodbye."
+   },
+   "checks": [
+    {
+     "any": [
+      "wochenende"
+     ],
+     "bn": "সপ্তাহান্তের কথা জিজ্ঞেস করেছেন",
+     "en": "You asked about the weekend"
+    },
+    {
+     "any": [
+      "wollte",
+      "musste",
+      "konnte"
+     ],
+     "bn": "অতীতে কী চেয়েছিলেন/করতে হয়েছিল বলেছেন",
+     "en": "You said what you wanted to do / had to do"
+    },
+    {
+     "any": [
+      "darf man",
+      "verboten",
+      "erlaubt"
+     ],
+     "bn": "নিয়ম জিজ্ঞেস করেছেন",
+     "en": "You asked about a rule"
+    },
+    {
+     "any": [
+      "feierabend",
+      "bis morgen",
+      "tschüss",
+      "bis später"
+     ],
+     "bn": "বিদায় নিয়েছেন",
+     "en": "You said goodbye"
+    }
+   ],
+   "model": {
+    "target": "Hallo, wie war dein Wochenende? Ich wollte am Samstag ins Kino gehen, aber ich musste arbeiten. Am Sonntag konnte ich lange schlafen. Sag mal, darf man in der Pause draußen rauchen? Ich rauche nicht, ich frage nur. Okay, ich muss los. Schönen Feierabend!",
+    "bn": "হ্যালো, তোমার সপ্তাহান্ত কেমন কাটল? আমি শনিবার সিনেমায় যেতে চেয়েছিলাম, কিন্তু আমাকে কাজ করতে হয়েছিল। রবিবার অনেকক্ষণ ঘুমাতে পেরেছি। আচ্ছা বলো তো, বিরতিতে কি বাইরে ধূমপান করা যায়? আমি ধূমপান করি না, শুধু জিজ্ঞেস করছি। ঠিক আছে, আমাকে যেতে হবে। কাজের পরের সময়টা ভালো কাটুক!",
+    "en": "Hello, how was your weekend? I wanted to go to the cinema on Saturday, but I had to work. On Sunday I was able to sleep in. Tell me, may you smoke outside during the break? I don't smoke, I'm just asking. Okay, I have to go. Have a nice evening!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u07-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wollte ins Kino gehen, aber ich musste arbeiten.",
+     "pron_bn": "ইশ ভল্টে ইন্স কীনো গেয়েন আবার ইশ মুস্টে আরবাইটেন",
+     "bn": "আমি সিনেমায় যেতে চেয়েছিলাম, কিন্তু আমাকে কাজ করতে হয়েছিল।",
+     "en": "I wanted to go to the cinema, but I had to work.",
+     "example": {
+      "target": "Am Samstag wollte ich ins Kino gehen, aber ich musste arbeiten.",
+      "bn": "শনিবার আমি সিনেমায় যেতে চেয়েছিলাম, কিন্তু আমাকে কাজ করতে হয়েছিল।",
+      "en": "On Saturday I wanted to go to the cinema, but I had to work."
+     }
+    },
+    {
+     "id": "de-a2-u07-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Darf man in der Pause draußen rauchen?",
+     "pron_bn": "ডার্ফ মান ইন ডের পাউজে ড্রাউসেন রাউখেন",
+     "bn": "বিরতিতে কি বাইরে ধূমপান করা যায়?",
+     "en": "May you smoke outside during the break?",
+     "example": {
+      "target": "Entschuldigung, darf man in der Pause draußen rauchen?",
+      "bn": "মাফ করবেন, বিরতিতে কি বাইরে ধূমপান করা যায়?",
+      "en": "Excuse me, may you smoke outside during the break?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Nachtschicht' মানে কী?",
+     "en": "What does 'die Nachtschicht' mean?"
+    },
+    "explain": {
+     "bn": "die Nachtschicht = রাতের শিফট।",
+     "en": "die Nachtschicht = night shift."
+    },
+    "options": [
+     "রাতের শিফট / night shift",
+     "সকালের শিফট / early shift",
+     "বিরতি / break"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কাজ শেষ, এখন বাড়ি যাবেন। কোন শব্দ?",
+     "en": "Work is over, now you go home. Which word?"
+    },
+    "explain": {
+     "bn": "Feierabend = দিনের কাজ শেষের সময়।",
+     "en": "Feierabend = the end of the working day."
+    },
+    "options": [
+     "die Pause",
+     "der Feierabend",
+     "die Besprechung"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Rauchen ist hier verboten.' মানে কী?",
+     "en": "What does 'Rauchen ist hier verboten.' mean?"
+    },
+    "explain": {
+     "bn": "verboten = নিষেধ।",
+     "en": "verboten = not allowed."
+    },
+    "options": [
+     "এখানে ধূমপান নিষেধ। / Smoking is not allowed here.",
+     "এখানে ধূমপান করা যায়। / Smoking is allowed here.",
+     "এখানে বিরতি। / Here is the break."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "können-এর অতীত রূপ লিখুন।",
+     "en": "Write the past form of können."
+    },
+    "explain": {
+     "bn": "ich-এর সাথে konnte।",
+     "en": "With ich: konnte."
+    },
+    "target": "Ich ___ gestern nicht kommen.",
+    "answer": "konnte"
+   },
+   {
+    "id": "de-a2-u07-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে কী বসবে? 'Du ___ am Sonntag arbeiten.' (müssen, অতীত)",
+     "en": "What fits the gap? 'Du ___ am Sonntag arbeiten.' (müssen, past)"
+    },
+    "explain": {
+     "bn": "du-এর সাথে musstest।",
+     "en": "With du: musstest."
+    },
+    "options": [
+     "musste",
+     "musstest",
+     "mussten"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "dass-এর পরে ক্রিয়া (hat) শেষে।",
+     "en": "After dass the verb (hat) goes to the end."
+    },
+    "options": [
+     "Ich glaube, dass Rafi heute Frühschicht hat.",
+     "Ich glaube, dass Rafi hat heute Frühschicht.",
+     "Ich glaube, dass hat Rafi heute Frühschicht."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'আমি আগে চলে যেতে চেয়েছিলাম।' কোনটা?",
+     "en": "'I wanted to leave earlier.' Which one?"
+    },
+    "explain": {
+     "bn": "wollen-এর অতীত = wollte।",
+     "en": "Past of wollen = wollte."
+    },
+    "options": [
+     "Ich wollte früher gehen.",
+     "Ich will früher gehen.",
+     "Ich sollte früher gehen."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সংযোজক শব্দটা লিখুন।",
+     "en": "Write the joining word."
+    },
+    "explain": {
+     "bn": "sagt-এর পরে 'যে' = dass।",
+     "en": "After sagt, 'that' = dass."
+    },
+    "target": "Der Chef sagt, ___ die Besprechung um neun Uhr beginnt.",
+    "answer": "dass"
+   },
+   {
+    "id": "de-a2-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মিটিং কখন?",
+     "en": "Listen: when is the meeting?"
+    },
+    "explain": {
+     "bn": "um halb zehn = সাড়ে নয়টায়।",
+     "en": "um halb zehn = at half past nine."
+    },
+    "tts": "Der Chef sagt, dass die Besprechung heute um halb zehn beginnt.",
+    "options": [
+     "um 9:30 Uhr",
+     "um 10:30 Uhr",
+     "um 9:00 Uhr"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মিনা কেন আসেনি?",
+     "en": "Listen: why didn't Mina come?"
+    },
+    "explain": {
+     "bn": "sie musste zum Arzt = তাকে ডাক্তারের কাছে যেতে হয়েছিল।",
+     "en": "sie musste zum Arzt = she had to go to the doctor."
+    },
+    "tts": "Mina konnte heute nicht kommen. Sie musste zum Arzt.",
+    "options": [
+     "Sie hatte Urlaub.",
+     "Sie musste zum Arzt.",
+     "Sie hatte Nachtschicht."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Liebe Kollegen, ab Montag beginnt die Frühschicht um sechs Uhr, nicht um sieben.' — সকালের শিফট সাতটায় শুরু হবে।",
+     "en": "Read: 'Liebe Kollegen, ab Montag beginnt die Frühschicht um sechs Uhr, nicht um sieben.' — The early shift will start at seven."
+    },
+    "explain": {
+     "bn": "um sechs Uhr, nicht um sieben = ছয়টায়, সাতটায় নয়।",
+     "en": "um sechs Uhr, nicht um sieben = at six, not at seven."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Tanvir wollte Pause machen, aber er durfte nicht, denn die Kantine war zu.' — কোনটা ঠিক?",
+     "en": "Read: 'Tanvir wollte Pause machen, aber er durfte nicht, denn die Kantine war zu.' — Which is true?"
+    },
+    "explain": {
+     "bn": "die Kantine war zu = ক্যান্টিন বন্ধ ছিল।",
+     "en": "die Kantine war zu = the canteen was closed."
+    },
+    "options": [
+     "Die Kantine war zu.",
+     "Tanvir hatte Pause.",
+     "Tanvir war krank."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমাকে কাজ করতে হয়েছিল।'",
+     "en": "Write in German: 'I had to work.'"
+    },
+    "explain": {
+     "bn": "Ich musste arbeiten. — müssen → musste, মূল ক্রিয়া শেষে।",
+     "en": "Ich musste arbeiten. — müssen → musste, main verb at the end."
+    },
+    "answer": [
+     "Ich musste arbeiten.",
+     "Ich musste arbeiten"
+    ]
+   },
+   {
+    "id": "de-a2-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Ich weiß, + dass + কর্তা + … + ক্রিয়া শেষে।",
+     "en": "Ich weiß, + dass + subject + … + verb at the end."
+    },
+    "answer": [
+     "Ich",
+     "weiß,",
+     "dass",
+     "du",
+     "heute",
+     "Frühschicht",
+     "hast."
+    ]
+   }
+  ]
+ }
+}

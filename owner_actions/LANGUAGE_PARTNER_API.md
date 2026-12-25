@@ -141,3 +141,29 @@ level (reading passage length by level), timing (L 30 min, R 60, W 60, S 11-14 m
   duration_sec, accents:["en-GB"|"en-US"], bytes, preview_sec:30, check_sec:30|120 (last), questions:[Q]}]}`.
   **IELTS parts never carry `tts`, turns, intro, transcript or answers any more** (§9's phone-TTS is gone for IELTS;
   track tests keep §9 until their audio exists). A part without audio -> `audio_url:null`, the app shows "not ready".
+
+## 11. lpteach — the teaching engine (owner 24 Dec, inbox 004 C + 006)
+Content: `backend/core/data/courses/<lang>/` (format: LANGUAGE_PACK_FORMAT.md "Teaching engine"). Progress rows:
+`LtCard` (SRS + mistakes), `LtLesson`, `LtAttempt`, `LtDay` (migration 0213). Flag `language_packs`; every
+endpoint reads/writes only `request.user`'s rows. Only LIVE levels (complete + validated) are served.
+- `GET /lp/teach/catalog` -> `{courses:[{lang, name, scale, script, levels:[{id, units, lessons, items}]}]}` (live levels only).
+- `GET /lp/teach/path/<lang>/<level>` -> units -> lessons `{id, kind, title, items, state: done|started|open|locked}`,
+  unit `test {state: locked|open|passed, best_pct, first_pct, attempts, questions, pass_pct}`, `exams[{id, state}]`,
+  `summary`, `gates {premium, free_lessons_left_today}`, `audio`, `write`, `stt_locale`, `tts_locale`.
+  Lessons open in order; the next unit opens after this unit's test is passed.
+- `GET /lp/teach/lesson/<id>` -> lesson (items with `check` = 4 meaning options, no key; exercises without answers).
+  Opening a new lesson: 403 `locked` (out of order), 402 `daily_limit` (free plan: 2 new lessons / Dhaka day).
+- `POST /lp/teach/card {lesson_id|"review", item_id, mode: check|write|speak|listen, value}` ->
+  `{ok, right?, pct?, words?, tip?{bn,en}, exact?, almost?, card_passed, lesson:{progress}}`. speak value =
+  phone transcript or `"unavailable"` (recorded as not checked). A card passes = check + write + (speak ≥ 60 % or unavailable).
+- `POST /lp/teach/exercise {lesson_id, ex_id, answer}` (first try counts) · `POST /lp/teach/exercise/retry {lesson_id}` ·
+  `POST /lp/teach/task {lesson_id, text}` -> `{hits, words, min_words, share, passed, checks, model, lesson}`.
+- `GET /lp/teach/review/<lang>` (due cards) · `GET /lp/teach/mistakes/<lang>` · `GET /lp/teach/summary/<lang>`
+  `{goal, today, met_today, streak, best_streak, week[7], due, mistakes, learned}` · `POST /lp/teach/goal/<lang> {goal: 10|20|30|50}`.
+- `POST /lp/teach/test/<unit_id>/start` -> `{attempt, minutes:30, questions(no keys)}` (403 until every lesson is done);
+  `POST /lp/teach/test/<attempt>/submit {answers}` -> `{score, total, pct, passed, counted, too_fast, late, items[...]}`.
+  Unanswered = wrong; < 2 s per question or after the time limit -> stored, `counted:false`.
+- `GET /lp/teach/exam/<exam_id>` (module states, total, certificate offer when passed) ·
+  `POST /lp/teach/exam/<exam_id>/start {module}` (403 until every unit test passed; free: 1 module / 7 days) ·
+  `POST /lp/teach/exam-attempt/<attempt>/submit {answers}` (writing/speaking parts: rule-based estimate, labelled).
+- Owner: `/owner/lp-teach` (Owner Admin) and `python manage.py lp_course_report` -> `owner_actions/LANGUAGE_PROGRESS_BN.md`.

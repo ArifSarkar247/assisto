@@ -63,6 +63,7 @@ import 'flows/sweep_flow.dart';
 import 'flows/vehicle_st906_flow.dart'; // vehicle-e2e
 import 'flows/vehicle_gt06_flow.dart'; // vehicle-e2e2
 import 'flows/save_sweep_flow.dart'; // savesweep
+import 'flows/lp_teach_flow.dart'; // lpteach
 import 'flows/lp_flow.dart'; // gap-lp
 import 'flows/ai_reply_flow.dart'; // ai-reply-core
 import 'flows/ledger_proof_flow.dart'; // proof-ledger
@@ -131,6 +132,7 @@ void main() {
   if (on('business')) registerBizQualityFlows(); // qbiz
   if (on('docs')) registerDocsVoiceSettingsFlows();
   if (on('lp')) registerLpFlows(); // gap-lp: Language Partner (seed allow-lists A + lp_seed)
+  if (on('lp')) registerLpTeachFlows(); // lpteach: German course path + lesson card (row 30)
   // savesweep: per-form fill -> Save -> reopen -> still there (group 'save')
   if (on('save')) registerSaveSweepFlows();
   // flagproof: hidden features' two-account proofs (group 'flagproof')
