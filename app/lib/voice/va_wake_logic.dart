@@ -103,11 +103,23 @@ class WakeStatus {
   final DateTime? pausedUntil;
   final bool wanted;
   final WakeLevel level;
+
+  /// mock-02: real detections since the app started (self-test counts these).
+  final int detections;
+
+  /// mock-02: "I didn't say it" threshold nudge on this phone (0 = none).
+  final double bias;
+
+  /// mock-02: how long it really listened today (battery estimate).
+  final int listenMsToday;
   const WakeStatus(this.run,
       {this.reason = '',
       this.pausedUntil,
       this.wanted = false,
-      this.level = WakeLevel.normal});
+      this.level = WakeLevel.normal,
+      this.detections = 0,
+      this.bias = 0,
+      this.listenMsToday = 0});
 
   static const unknown = WakeStatus(WakeRun.unknown);
 
@@ -138,7 +150,11 @@ class WakeStatus {
             ? DateTime.fromMillisecondsSinceEpoch(until)
             : null,
         wanted: raw['wanted'] == true,
-        level: WakeLevelX.parse('${raw['level'] ?? ''}'));
+        level: WakeLevelX.parse('${raw['level'] ?? ''}'),
+        detections: raw['detections'] is int ? raw['detections'] as int : 0,
+        bias: raw['bias'] is num ? (raw['bias'] as num).toDouble() : 0,
+        listenMsToday:
+            raw['listenMsToday'] is int ? raw['listenMsToday'] as int : 0);
   }
 }
 

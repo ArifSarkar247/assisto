@@ -91,6 +91,14 @@ class WakeWordService : Service() {
             "pausedUntil" to pausedUntil,
             "wanted" to prefs(ctx).getBoolean("wanted", false),
             "level" to (prefs(ctx).getString("level", "normal") ?: "normal"),
+            // mock-02: self-test counter, local threshold nudge, listening
+            // time today (battery estimate), CI test audio still queued
+            "detections" to WakeLog.detections,
+            "lastWakeAt" to WakeLog.lastWakeAt,
+            "selfTest" to WakeLog.selfTestActive(),
+            "bias" to WakeLog.bias(ctx).toDouble(),
+            "listenMsToday" to WakeLog.listenToday(ctx),
+            "debugPending" to WakeDebugFeed.pending(),
         )
 
         /**
@@ -426,15 +434,49 @@ class WakeWordService : Service() {
                 c.optString("backend", "e2e"), files,
                 c.optInt("windowSamples", 12400), c.optInt("frames", 16)
             )
-            val decider = WakeDecider(threshold, WakeDecider.patienceFor(level))
+            // mock-02: "I didn't say it" nudges the threshold up on this phone
+            var biasSeen = WakeLog.biasVersion
+            var decider = WakeDecider(
+                WakeLog.effectiveThreshold(threshold, WakeLog.bias(this)),
+                WakeDecider.patienceFor(level)
+            )
             val buf = ShortArray(OwwEngine.HOP)
             var zeroRunMs = 0L
+            var heardMs = 0L // listening time not yet added to today's total
+            var heardFlushAt = SystemClock.elapsedRealtime()
             while (alive && my == gen) {
+                if (biasSeen != WakeLog.biasVersion) {
+                    biasSeen = WakeLog.biasVersion
+                    decider = WakeDecider(
+                        WakeLog.effectiveThreshold(threshold, WakeLog.bias(this)),
+                        WakeDecider.patienceFor(level)
+                    )
+                }
+                if (heardMs > 0 && SystemClock.elapsedRealtime() - heardFlushAt > 60_000L) {
+                    WakeLog.addListen(this, heardMs)
+                    heardMs = 0L
+                    heardFlushAt = SystemClock.elapsedRealtime()
+                }
                 if (currentPause().isNotEmpty()) {
                     if (rec != null) {
                         releaseRec(rec); rec = null; engine.reset(); decider.reset()
                     }
                     Thread.sleep(500)
+                    continue
+                }
+                // mock-02 (debuggable builds only): the CI's synthetic clips
+                // go into the same engine + detector instead of the mic.
+                if (WakeDebugFeed.on) {
+                    if (rec != null) { releaseRec(rec); rec = null }
+                    zeroRunMs = 0
+                    val fake = WakeDebugFeed.next()
+                    var fakeFired = false
+                    engine.push(fake, fake.size) { s ->
+                        if (!fakeFired && decider.feed(s, SystemClock.elapsedRealtime())) fakeFired = true
+                    }
+                    heardMs += 80
+                    if (fakeFired) detected(engine, decider)
+                    Thread.sleep(80)
                     continue
                 }
                 if (rec == null) {
@@ -459,18 +501,17 @@ class WakeWordService : Service() {
                     break
                 }
                 var fired = false
+                val d = decider
                 engine.push(buf, n) { s ->
-                    if (!fired && decider.feed(s, SystemClock.elapsedRealtime())) fired = true
+                    if (!fired && d.feed(s, SystemClock.elapsedRealtime())) fired = true
                 }
+                heardMs += n * 1000L / 16000
                 if (fired) {
                     releaseRec(rec); rec = null
-                    engine.reset(); decider.reset()
-                    // keep the mic free for the voice screen; the recording
-                    // callback keeps us paused while it listens
-                    wakeHoldUntil = SystemClock.elapsedRealtime() + 6000
-                    main.post { onWake() }
+                    detected(engine, decider)
                 }
             }
+            WakeLog.addListen(this, heardMs)
         } catch (e: InterruptedException) {
             // restarting / shutting down
         } catch (e: Throwable) {
@@ -517,7 +558,20 @@ class WakeWordService : Service() {
 
     // ---- on wake ---------------------------------------------------------------------
 
-    private fun onWake() {
+    /** A detection (microphone or CI test audio): reset, log, react. */
+    private fun detected(engine: OwwEngine, decider: WakeDecider) {
+        engine.reset(); decider.reset()
+        // mock-02: during "Test the wake word" a detection is only counted
+        // (beep + the page's tick) — no Assisto Voice, not in the history
+        val test = WakeLog.selfTestActive()
+        // keep the mic free for the voice screen; the recording
+        // callback keeps us paused while it listens
+        wakeHoldUntil = SystemClock.elapsedRealtime() + (if (test) 1200 else 6000)
+        WakeLog.detected(this, test)
+        main.post { onWake(test) }
+    }
+
+    private fun onWake(test: Boolean = false) {
         try {
             val tg = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 70)
             tg.startTone(ToneGenerator.TONE_PROP_BEEP2, 160)
@@ -529,6 +583,7 @@ class WakeWordService : Service() {
                 v.vibrate(VibrationEffect.createOneShot(60, VibrationEffect.DEFAULT_AMPLITUDE))
             }
         } catch (ignored: Throwable) {}
+        if (test) return
         // Default assistant → our VoiceInteraction session opens Assisto Voice
         // instantly, from the background and over the lock screen.
         if (AssistoVoiceInteractionService.showFromWake()) return
