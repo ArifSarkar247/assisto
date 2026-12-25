@@ -323,4 +323,20 @@ class PooledHttpClient extends http.BaseClient {
 
   @override
   void close() => _io.close();
+
+  /// The app's pool factory, bound to the zone it is made in: a test's
+  /// `http.runWithClient` override keeps working (also for the pools made
+  /// later by [NetWatchClient.resetConnections]); only the plain default
+  /// client is swapped for this one.
+  static http.Client Function() factoryForZone() {
+    final zone = Zone.current;
+    return () {
+      final c = zone.run(http.Client.new);
+      if (c is IOClient) {
+        c.close(); // nothing ran on it
+        return PooledHttpClient();
+      }
+      return c;
+    };
+  }
 }
