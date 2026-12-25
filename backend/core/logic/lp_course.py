@@ -21,6 +21,7 @@ from datetime import date, timedelta
 
 from . import lp_course_check as CK
 from . import lp_course_quran as QS
+from . import lp_numbers as NUM
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "courses")
 # SRS: box -> days until the next review (box 0 = learn again today).
@@ -173,9 +174,12 @@ def _wtoks(s):
 def pron_score(target, heard, tips=None):
     """Word-aligned pronunciation estimate from the phone's speech-to-text.
     -> {pct, words:[{w, ok}], tip:{bn,en}|None}. Not phoneme analysis."""
-    tw, hw = _wtoks(target), _wtoks(heard)
-    if not tw:
+    raw = _wtoks(target)
+    if not raw:
         return {"pct": 0, "words": [], "tip": None}
+    # spoken numbers: "25" / "twenty-five" / "fünfundzwanzig", "16th of December" / "16 December"
+    tw, groups = NUM.canon(raw)
+    hw, _hg = NUM.canon(_wtoks(heard))
     sm = difflib.SequenceMatcher(None, tw, hw)
     got = [0.0] * len(tw)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -186,8 +190,12 @@ def pron_score(target, heard, tips=None):
             for k, j in zip(range(i1, i2), range(j1, j2)):
                 r = difflib.SequenceMatcher(None, tw[k], hw[j]).ratio()
                 got[k] = r if r >= 0.6 else 0.0
-    pct = int(round(100 * sum(got) / len(tw)))
-    words = [{"w": w, "ok": got[i] >= 0.99} for i, w in enumerate(tw)]
+    per_raw = [1.0] * len(raw)
+    for ci, g in enumerate(groups):
+        for ri in g:
+            per_raw[ri] = got[ci]
+    pct = int(round(100 * sum(per_raw) / len(raw)))
+    words = [{"w": w, "ok": per_raw[i] >= 0.99} for i, w in enumerate(raw)]
     heard_for = {}
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "replace":
@@ -515,6 +523,11 @@ def progress_markdown():
               "(না মিললে লেভেল চালু হয় না); কোর্সে কুরআনের কোনো অর্থ লেখা নেই — অ্যাপ QuranEnc-এর লাইসেন্সপ্রাপ্ত অনুবাদ হুবহু দেখায়; "
               "বাংলা উচ্চারণ নিয়মভিত্তিক ইঞ্জিনের সাথে হুবহু, আর প্রতিটি তাজবীদ উদাহরণে নিয়মটি ইঞ্জিন নিজে খুঁজে পেয়েছে। "
               "\"মানুষের রিভিউ\" এখানে মানে ক্বারির যাচাই — এখনো হয়নি, তাই অ্যাপে উচ্চারণের পাশে \"যাচাই চলছে\"। কোনো সনদ বা ইজাযাহ নয়।"]
+    if any(r["lang"] == "en" for r in rows):
+        L += ["- **ইংরেজি (বাংলাভাষীদের জন্য):** CEFR A1-এর প্রকাশ্য can-do লক্ষ্য ধরে Assisto-র নিজের লেখা; ব্যাখ্যা আগে বাংলায়। "
+              "যাচাই: বড় হাতের I ও নাম, a/an, am/is/are, he/she + -s, এক/একাধিক, there is/are, বানানের ভুলের তালিকা, পুরো বাংলা শব্দকোষ। "
+              "অ্যাপে ভাষা সঙ্গীর শুরুর পাতায় নিজের কোর্স-কার্ড \"ইংরেজি কোর্স\" (A1) — নকশা ৭৮, মালিকের হ্যাঁ (inbox ০২৮); "
+              "নতুন অ্যাপ বিল্ডে দেখা যাবে।"]
     if planned:
         L += ["", "**পরের ধাপ (কনটেন্ট এখনো নেই, তাই অ্যাপে দেখায় না):** " + ", ".join(planned)]
     return "\n".join(L) + "\n"

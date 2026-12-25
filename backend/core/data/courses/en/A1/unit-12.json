@@ -1,0 +1,1710 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 12,
+ "id": "en-a1-u12",
+ "version": 1,
+ "title": {
+  "bn": "অবসর, পছন্দ-অপছন্দ ও গত সপ্তাহান্ত",
+  "en": "Free time, likes and last weekend"
+ },
+ "can_do": {
+  "bn": "অবসরে কী করেন বলতে ও জিজ্ঞেস করতে পারবেন; like, love, hate দিয়ে পছন্দ-অপছন্দ বলতে পারবেন; বন্ধুকে সহজভাবে দাওয়াত দিতে, দাওয়াত নিতে বা ভদ্রভাবে না বলতে পারবেন; was / were দিয়ে গতকাল ও গত সপ্তাহান্তে কোথায় ছিলেন, কেমন ছিল বলতে পারবেন।",
+  "en": "Say and ask what you do in your free time; say what you like, love and hate; invite a friend and accept or say no politely; use was / were to say where you were yesterday and last weekend and how it was."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: খেলা ও শখ",
+    "en": "Words: games and hobbies"
+   },
+   "intro": {
+    "bn": "বাংলাদেশে অবসর মানেই ক্রিকেট, ফুটবল, টিভি, গান, রান্না। ইংরেজিতে শখের কথা বলতে প্রায়ই -ing রূপ লাগে: cooking, singing, reading। খেলার আগে play বসে: play cricket — 'play the cricket' নয়।",
+    "en": "In Bangladesh free time often means cricket, football, TV, songs and cooking. For hobbies English often uses the -ing form: cooking, singing, reading. Sports take play: play cricket — without 'the'."
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "free time",
+     "pron_bn": "ফ্রি টাইম",
+     "bn": "অবসর, ফাঁকা সময়",
+     "en": "the hours away from work or study",
+     "plural": "-",
+     "example": {
+      "target": "What do you do in your free time?",
+      "bn": "অবসরে তুমি কী করো?",
+      "en": "How do you spend the hours after work or study?"
+     }
+    },
+    {
+     "id": "en-a1-u12-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "hobby",
+     "pron_bn": "হবি",
+     "bn": "শখ",
+     "en": "something you enjoy doing in your free time",
+     "plural": "hobbies",
+     "example": {
+      "target": "My hobby is gardening.",
+      "bn": "আমার শখ বাগান করা।",
+      "en": "In my free time I enjoy working with plants."
+     }
+    },
+    {
+     "id": "en-a1-u12-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "cricket",
+     "pron_bn": "ক্রিকেট",
+     "bn": "ক্রিকেট",
+     "en": "a bat-and-ball game, very popular in Bangladesh",
+     "plural": "-",
+     "example": {
+      "target": "We play cricket in the evening.",
+      "bn": "আমরা সন্ধ্যায় ক্রিকেট খেলি।",
+      "en": "After the day ends we have a bat-and-ball game."
+     }
+    },
+    {
+     "id": "en-a1-u12-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "football",
+     "pron_bn": "ফুটবল",
+     "bn": "ফুটবল",
+     "en": "a game where two teams kick a ball",
+     "plural": "-",
+     "example": {
+      "target": "My brother plays football at school.",
+      "bn": "আমার ভাই স্কুলে ফুটবল খেলে।",
+      "en": "My brother kicks a ball with a team at school."
+     }
+    },
+    {
+     "id": "en-a1-u12-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "game",
+     "pron_bn": "গেম",
+     "bn": "খেলা",
+     "en": "an activity with rules that you play for fun",
+     "plural": "games",
+     "example": {
+      "target": "I play games on my phone.",
+      "bn": "আমি ফোনে গেম খেলি।",
+      "en": "I have fun with games on my mobile."
+     }
+    },
+    {
+     "id": "en-a1-u12-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "music",
+     "pron_bn": "মিউজিক",
+     "bn": "গান-বাজনা, সংগীত",
+     "en": "sounds like songs that people enjoy",
+     "plural": "-",
+     "example": {
+      "target": "I love Bangla music.",
+      "bn": "আমি বাংলা গান খুব ভালোবাসি।",
+      "en": "Bangla songs are my favourite sounds."
+     }
+    },
+    {
+     "id": "en-a1-u12-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "song",
+     "pron_bn": "সং",
+     "bn": "গান",
+     "en": "words and music that you sing",
+     "plural": "songs",
+     "example": {
+      "target": "I love this song.",
+      "bn": "এই গানটা আমার খুব প্রিয়।",
+      "en": "This piece of music is my big joy."
+     }
+    },
+    {
+     "id": "en-a1-u12-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "film",
+     "pron_bn": "ফিল্ম",
+     "bn": "সিনেমা, ছবি",
+     "en": "a story you watch on a screen; Americans say movie",
+     "plural": "films",
+     "example": {
+      "target": "We watch a film on Friday.",
+      "bn": "আমরা শুক্রবার একটা সিনেমা দেখি।",
+      "en": "On Friday we see a movie."
+     }
+    },
+    {
+     "id": "en-a1-u12-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "programme",
+     "pron_bn": "প্রোগ্রাম",
+     "bn": "অনুষ্ঠান (টিভি বা রেডিওর)",
+     "en": "a show on television or radio",
+     "plural": "programmes",
+     "example": {
+      "target": "My father watches a cricket programme on TV.",
+      "bn": "আমার বাবা টিভিতে ক্রিকেটের একটা অনুষ্ঠান দেখেন।",
+      "en": "My father sees a cricket show on television."
+     }
+    },
+    {
+     "id": "en-a1-u12-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "park",
+     "pron_bn": "পার্ক",
+     "bn": "পার্ক, উদ্যান",
+     "en": "a green public place with grass and trees",
+     "plural": "parks",
+     "example": {
+      "target": "Children play in the park.",
+      "bn": "বাচ্চারা পার্কে খেলে।",
+      "en": "Kids have fun in the green public place."
+     }
+    },
+    {
+     "id": "en-a1-u12-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "bicycle",
+     "pron_bn": "বাইসাইকেল",
+     "bn": "সাইকেল",
+     "en": "a machine with two wheels that you ride with your feet",
+     "plural": "bicycles",
+     "example": {
+      "target": "I ride my bicycle to the park.",
+      "bn": "আমি সাইকেল চালিয়ে পার্কে যাই।",
+      "en": "I use my two-wheeler to get to the park."
+     }
+    },
+    {
+     "id": "en-a1-u12-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "gardening",
+     "pron_bn": "গার্ডেনিং",
+     "bn": "বাগান করা",
+     "en": "growing plants and flowers as a hobby",
+     "plural": "-",
+     "example": {
+      "target": "My mother loves gardening.",
+      "bn": "আমার মা বাগান করতে খুব ভালোবাসেন।",
+      "en": "My mother enjoys growing plants."
+     }
+    },
+    {
+     "id": "en-a1-u12-v13",
+     "type": "word",
+     "pos": "adj",
+     "target": "popular",
+     "pron_bn": "পপুলার",
+     "bn": "জনপ্রিয়",
+     "en": "liked by many people",
+     "example": {
+      "target": "Cricket is very popular in Bangladesh.",
+      "bn": "বাংলাদেশে ক্রিকেট খুব জনপ্রিয়।",
+      "en": "Many people in Bangladesh like cricket."
+     }
+    },
+    {
+     "id": "en-a1-u12-v14",
+     "type": "word",
+     "pos": "adj",
+     "target": "interesting",
+     "pron_bn": "ইন্টারেস্টিং",
+     "bn": "মজার, আকর্ষণীয়",
+     "en": "it makes you want to know more",
+     "example": {
+      "target": "This film is very interesting.",
+      "bn": "এই সিনেমাটা খুব আকর্ষণীয়।",
+      "en": "This movie keeps my attention."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পছন্দ ও অবসরের কাজ",
+    "en": "Words: likes and free-time actions"
+   },
+   "intro": {
+    "bn": "like (পছন্দ করা), love (খুব ভালোবাসা), hate (একদম অপছন্দ) — এগুলোর পরে কোনো জিনিস বা -ing রূপ বসে: I like tea. I love cooking. সাথে কয়েকটা কাজের শব্দ শিখুন: play, watch, read, cook, sing, visit।",
+    "en": "like, love and hate are followed by a thing or an -ing form: I like tea. I love cooking. Also learn some action words: play, watch, read, cook, sing, visit."
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "like",
+     "pron_bn": "লাইক",
+     "bn": "পছন্দ করা",
+     "en": "to think something is nice",
+     "conj": {
+      "base": "like",
+      "s3": "likes",
+      "ing": "liking",
+      "past": "liked"
+     },
+     "example": {
+      "target": "I like cricket.",
+      "bn": "আমি ক্রিকেট পছন্দ করি।",
+      "en": "Cricket is nice for me."
+     }
+    },
+    {
+     "id": "en-a1-u12-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "love",
+     "pron_bn": "লাভ",
+     "bn": "খুব ভালোবাসা, খুব পছন্দ করা",
+     "en": "to like something very much",
+     "conj": {
+      "base": "love",
+      "s3": "loves",
+      "ing": "loving",
+      "past": "loved"
+     },
+     "example": {
+      "target": "My sister loves singing.",
+      "bn": "আমার বোন গান গাইতে খুব ভালোবাসে।",
+      "en": "Singing makes my sister very happy."
+     }
+    },
+    {
+     "id": "en-a1-u12-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "hate",
+     "pron_bn": "হেট",
+     "bn": "একদম অপছন্দ করা",
+     "en": "to dislike something very much",
+     "conj": {
+      "base": "hate",
+      "s3": "hates",
+      "ing": "hating",
+      "past": "hated"
+     },
+     "example": {
+      "target": "I hate boring films.",
+      "bn": "একঘেয়ে সিনেমা আমার একদম অপছন্দ।",
+      "en": "Dull movies make me very unhappy."
+     }
+    },
+    {
+     "id": "en-a1-u12-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "enjoy",
+     "pron_bn": "এনজয়",
+     "bn": "উপভোগ করা",
+     "en": "to have a good time doing something",
+     "conj": {
+      "base": "enjoy",
+      "s3": "enjoys",
+      "ing": "enjoying",
+      "past": "enjoyed"
+     },
+     "example": {
+      "target": "We enjoy watching cricket.",
+      "bn": "আমরা ক্রিকেট দেখা উপভোগ করি।",
+      "en": "We have a good time when we see cricket."
+     }
+    },
+    {
+     "id": "en-a1-u12-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "play",
+     "pron_bn": "প্লে",
+     "bn": "খেলা",
+     "en": "to take part in a game or sport",
+     "conj": {
+      "base": "play",
+      "s3": "plays",
+      "ing": "playing",
+      "past": "played"
+     },
+     "example": {
+      "target": "They play football on Friday.",
+      "bn": "তারা শুক্রবার ফুটবল খেলে।",
+      "en": "On Friday they have a football game."
+     }
+    },
+    {
+     "id": "en-a1-u12-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "watch",
+     "pron_bn": "ওয়াচ",
+     "bn": "দেখা (টিভি, খেলা)",
+     "en": "to look at something for some time",
+     "conj": {
+      "base": "watch",
+      "s3": "watches",
+      "ing": "watching",
+      "past": "watched"
+     },
+     "example": {
+      "target": "I watch TV in the evening.",
+      "bn": "আমি সন্ধ্যায় টিভি দেখি।",
+      "en": "After the day ends I look at the television."
+     }
+    },
+    {
+     "id": "en-a1-u12-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "read",
+     "pron_bn": "রিড",
+     "bn": "পড়া",
+     "en": "to look at words and understand them",
+     "conj": {
+      "base": "read",
+      "s3": "reads",
+      "ing": "reading",
+      "past": "read"
+     },
+     "example": {
+      "target": "I read in my free time.",
+      "bn": "অবসরে আমি পড়ি।",
+      "en": "I look at books when I have time off."
+     }
+    },
+    {
+     "id": "en-a1-u12-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "draw",
+     "pron_bn": "ড্র",
+     "bn": "ছবি আঁকা",
+     "en": "to make a picture with a pen or a pencil",
+     "conj": {
+      "base": "draw",
+      "s3": "draws",
+      "ing": "drawing",
+      "past": "drew"
+     },
+     "example": {
+      "target": "I like drawing at home.",
+      "bn": "বাসায় ছবি আঁকতে আমার ভালো লাগে।",
+      "en": "Making pictures at home is fun for me."
+     }
+    },
+    {
+     "id": "en-a1-u12-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sing",
+     "pron_bn": "সিং",
+     "bn": "গান গাওয়া",
+     "en": "to make music with your voice",
+     "conj": {
+      "base": "sing",
+      "s3": "sings",
+      "ing": "singing",
+      "past": "sang"
+     },
+     "example": {
+      "target": "She can sing Bangla songs.",
+      "bn": "ও বাংলা গান গাইতে পারে।",
+      "en": "She is able to perform songs in Bangla."
+     }
+    },
+    {
+     "id": "en-a1-u12-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "listen",
+     "pron_bn": "লিসেন",
+     "bn": "শোনা",
+     "en": "to pay attention to sounds or music",
+     "conj": {
+      "base": "listen",
+      "s3": "listens",
+      "ing": "listening",
+      "past": "listened"
+     },
+     "example": {
+      "target": "I listen to music on the bus.",
+      "bn": "আমি বাসে গান শুনি।",
+      "en": "On the bus I have songs in my ears."
+     }
+    },
+    {
+     "id": "en-a1-u12-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "boring",
+     "pron_bn": "বোরিং",
+     "bn": "একঘেয়ে, বিরক্তিকর",
+     "en": "dull, so you want it to end",
+     "example": {
+      "target": "This game is boring.",
+      "bn": "এই খেলাটা একঘেয়ে।",
+      "en": "This game is dull."
+     }
+    },
+    {
+     "id": "en-a1-u12-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "fun",
+     "pron_bn": "ফান",
+     "bn": "মজা",
+     "en": "a good, happy time",
+     "plural": "-",
+     "example": {
+      "target": "Cricket is great fun.",
+      "bn": "ক্রিকেট দারুণ মজার।",
+      "en": "Playing cricket gives a very happy time."
+     }
+    },
+    {
+     "id": "en-a1-u12-n13",
+     "type": "word",
+     "pos": "adv",
+     "target": "yesterday",
+     "pron_bn": "ইয়েস্টারডে",
+     "bn": "গতকাল",
+     "en": "the day before today",
+     "example": {
+      "target": "I was at home yesterday.",
+      "bn": "গতকাল আমি বাসায় ছিলাম।",
+      "en": "The day before today I stayed in my house."
+     }
+    },
+    {
+     "id": "en-a1-u12-n14",
+     "type": "word",
+     "pos": "adj",
+     "target": "last",
+     "pron_bn": "লাস্ট",
+     "bn": "গত, আগের",
+     "en": "the one just before this one",
+     "example": {
+      "target": "We were in Sylhet last year.",
+      "bn": "গত বছর আমরা সিলেটে ছিলাম।",
+      "en": "The year before this one we stayed in Sylhet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অবসর, দাওয়াত ও গতকাল",
+    "en": "Phrases: free time, invitations and yesterday"
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What do you do in your free time?",
+     "pron_bn": "হোয়াট ডু ইউ ডু ইন ইওর ফ্রি টাইম",
+     "bn": "অবসরে আপনি কী করেন?",
+     "en": "How do you spend your hours off?",
+     "example": {
+      "target": "Hi, Joya! What do you do in your free time?",
+      "bn": "হাই জয়া! অবসরে তুমি কী করো?",
+      "en": "Hello, Joya! How do you spend your hours off?"
+     }
+    },
+    {
+     "id": "en-a1-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you like cricket?",
+     "pron_bn": "ডু ইউ লাইক ক্রিকেট",
+     "bn": "আপনি কি ক্রিকেট পছন্দ করেন?",
+     "en": "Is cricket nice for you?",
+     "example": {
+      "target": "Rakib, do you like cricket?",
+      "bn": "রাকিব, তুমি কি ক্রিকেট পছন্দ করো?",
+      "en": "Rakib, is cricket nice for you?"
+     }
+    },
+    {
+     "id": "en-a1-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Yes, I do.",
+     "pron_bn": "ইয়েস, আই ডু",
+     "bn": "হ্যাঁ, করি। (Do you …? প্রশ্নের ছোট উত্তর)",
+     "en": "a short yes answer to a 'Do you …?' question",
+     "example": {
+      "target": "Do you like football? Yes, I do.",
+      "bn": "তুমি কি ফুটবল পছন্দ করো? হ্যাঁ, করি।",
+      "en": "Is football nice for you? It is."
+     }
+    },
+    {
+     "id": "en-a1-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "No, I don't.",
+     "pron_bn": "নো, আই ডোন্ট",
+     "bn": "না, করি না।",
+     "en": "a short answer that means you do not",
+     "example": {
+      "target": "Do you like cooking? No, I don't.",
+      "bn": "তুমি কি রান্না পছন্দ করো? না, করি না।",
+      "en": "Is cooking nice for you? No, it is not."
+     }
+    },
+    {
+     "id": "en-a1-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Would you like to come?",
+     "pron_bn": "উড ইউ লাইক টু কাম",
+     "bn": "তুমি কি আসতে চাও? (ভদ্র দাওয়াত)",
+     "en": "a polite way to invite someone?",
+     "example": {
+      "target": "We are playing cricket. Would you like to come?",
+      "bn": "আমরা ক্রিকেট খেলছি। তুমি কি আসতে চাও?",
+      "en": "We have a cricket game now. Do you want to join us?"
+     }
+    },
+    {
+     "id": "en-a1-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Let's play football!",
+     "pron_bn": "লেটস প্লে ফুটবল",
+     "bn": "চলো ফুটবল খেলি!",
+     "en": "an idea to play football together",
+     "example": {
+      "target": "It's Friday. Let's play football!",
+      "bn": "আজ শুক্রবার। চলো ফুটবল খেলি!",
+      "en": "It is Friday, so how about a football game together!"
+     }
+    },
+    {
+     "id": "en-a1-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "That sounds great!",
+     "pron_bn": "দ্যাট সাউন্ডস গ্রেট",
+     "bn": "দারুণ হবে!",
+     "en": "a happy yes to an idea",
+     "example": {
+      "target": "Let's watch a film! That sounds great!",
+      "bn": "চলো একটা সিনেমা দেখি! দারুণ হবে!",
+      "en": "How about a movie? What a good idea!"
+     }
+    },
+    {
+     "id": "en-a1-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sorry, I'm busy.",
+     "pron_bn": "সরি, আইম বিজি",
+     "bn": "দুঃখিত, আমি ব্যস্ত।",
+     "en": "a polite reason to refuse an invitation",
+     "example": {
+      "target": "Would you like to come? Sorry, I'm busy.",
+      "bn": "তুমি কি আসতে চাও? দুঃখিত, আমি ব্যস্ত।",
+      "en": "Do you want to join? I am afraid I have work."
+     }
+    },
+    {
+     "id": "en-a1-u12-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where were you yesterday?",
+     "pron_bn": "হোয়্যার ওয়্যার ইউ ইয়েস্টারডে",
+     "bn": "গতকাল তুমি কোথায় ছিলে?",
+     "en": "In which place were you the day before today?",
+     "example": {
+      "target": "Rafi, where were you yesterday?",
+      "bn": "রাফি, গতকাল তুমি কোথায় ছিলে?",
+      "en": "Rafi, in which place were you the day before today?"
+     }
+    },
+    {
+     "id": "en-a1-u12-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How was your weekend?",
+     "pron_bn": "হাউ ওয়াজ ইওর উইকেন্ড",
+     "bn": "তোমার সপ্তাহান্ত কেমন কাটল?",
+     "en": "Did you have good days off?",
+     "example": {
+      "target": "Good morning! How was your weekend?",
+      "bn": "শুভ সকাল! সপ্তাহান্ত কেমন কাটল?",
+      "en": "Hello! Did you have good days off?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: পছন্দ ও গত সপ্তাহান্ত",
+    "en": "Sentences: likes and last weekend"
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I love watching cricket on TV.",
+     "pron_bn": "আই লাভ ওয়াচিং ক্রিকেট অন টিভি",
+     "bn": "টিভিতে ক্রিকেট দেখতে আমি খুব ভালোবাসি।",
+     "en": "Seeing cricket on television makes me very happy.",
+     "example": {
+      "target": "I love watching cricket on TV with my father.",
+      "bn": "বাবার সাথে টিভিতে ক্রিকেট দেখতে আমি খুব ভালোবাসি।",
+      "en": "Seeing cricket on television with my father makes me very happy."
+     }
+    },
+    {
+     "id": "en-a1-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My brother hates cooking.",
+     "pron_bn": "মাই ব্রাদার হেটস কুকিং",
+     "bn": "রান্না করা আমার ভাইয়ের একদম অপছন্দ।",
+     "en": "Making food is something my brother really dislikes.",
+     "example": {
+      "target": "My brother hates cooking, but he likes reading.",
+      "bn": "রান্না করা আমার ভাইয়ের একদম অপছন্দ, কিন্তু পড়তে পছন্দ করে।",
+      "en": "My brother dislikes making food, but he enjoys books."
+     }
+    },
+    {
+     "id": "en-a1-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My sister likes reading.",
+     "pron_bn": "মাই সিস্টার লাইকস রিডিং",
+     "bn": "আমার বোন পড়তে পছন্দ করে।",
+     "en": "Books are nice for my sister.",
+     "example": {
+      "target": "My sister likes reading in the evening.",
+      "bn": "আমার বোন সন্ধ্যায় পড়তে পছন্দ করে।",
+      "en": "Books are nice for my sister after the day ends."
+     }
+    },
+    {
+     "id": "en-a1-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We play football in the park.",
+     "pron_bn": "উই প্লে ফুটবল ইন দ্য পার্ক",
+     "bn": "আমরা পার্কে ফুটবল খেলি।",
+     "en": "Our football games happen in the park.",
+     "example": {
+      "target": "We play football in the park on Friday.",
+      "bn": "আমরা শুক্রবার পার্কে ফুটবল খেলি।",
+      "en": "Our football games happen in the park on Friday."
+     }
+    },
+    {
+     "id": "en-a1-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I was at home yesterday.",
+     "pron_bn": "আই ওয়াজ অ্যাট হোম ইয়েস্টারডে",
+     "bn": "গতকাল আমি বাসায় ছিলাম।",
+     "en": "The day before today I stayed in my house.",
+     "example": {
+      "target": "I was sick, so I was at home yesterday.",
+      "bn": "আমি অসুস্থ ছিলাম, তাই গতকাল বাসায় ছিলাম।",
+      "en": "I was ill, so the day before today I stayed in my house."
+     }
+    },
+    {
+     "id": "en-a1-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We were in Cox's Bazar last weekend.",
+     "pron_bn": "উই ওয়্যার ইন কক্সেস বাজার লাস্ট উইকেন্ড",
+     "bn": "গত সপ্তাহান্তে আমরা কক্সবাজারে ছিলাম।",
+     "en": "Our trip on the days off before this week was to Cox's Bazar.",
+     "example": {
+      "target": "We were in Cox's Bazar last weekend. It was great!",
+      "bn": "গত সপ্তাহান্তে আমরা কক্সবাজারে ছিলাম। দারুণ ছিল!",
+      "en": "Our trip on the days off before this week was to Cox's Bazar, and it was lovely!"
+     }
+    },
+    {
+     "id": "en-a1-u12-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The film was very interesting.",
+     "pron_bn": "দ্য ফিল্ম ওয়াজ ভেরি ইন্টারেস্টিং",
+     "bn": "সিনেমাটা খুব আকর্ষণীয় ছিল।",
+     "en": "The movie kept my attention.",
+     "example": {
+      "target": "We watched a film yesterday. The film was very interesting.",
+      "bn": "আমরা গতকাল একটা সিনেমা দেখেছি। সিনেমাটা খুব আকর্ষণীয় ছিল।",
+      "en": "We saw a movie the day before today, and it kept our attention."
+     }
+    },
+    {
+     "id": "en-a1-u12-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Would you like to visit the zoo on Friday?",
+     "pron_bn": "উড ইউ লাইক টু ভিজিট দ্য জু অন ফ্রাইডে",
+     "bn": "শুক্রবার তুমি কি চিড়িয়াখানায় যেতে চাও?",
+     "en": "Do you want to go to the zoo with me on Friday?",
+     "example": {
+      "target": "Nadia, would you like to visit the zoo on Friday?",
+      "bn": "নাদিয়া, শুক্রবার তুমি কি চিড়িয়াখানায় যেতে চাও?",
+      "en": "Nadia, do you want to go to the zoo with me on Friday?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: like + -ing আর was / were",
+    "en": "Grammar: like + -ing and was / were"
+   },
+   "explain": {
+    "bn": "১) like, love, hate, enjoy-এর পরে কোনো জিনিস বা ক্রিয়ার -ing রূপ: I like cricket. I like playing cricket. 'I like play cricket' ভুল।\n২) বাংলায় 'আমি ক্রিকেট পছন্দ করি' — তাই অনেকে লেখেন 'I am like cricket'। এটা ভুল: like নিজেই ক্রিয়া, সাথে am লাগে না — I like cricket।\n৩) he/she-এর সাথে -s: She likes singing. প্রশ্ন ও না-বোধকে do/does: Do you like tea? Yes, I do. / No, I don't. He doesn't like cooking.\n৪) দাওয়াত: Would you like to come? (would like-এর পরে to + ক্রিয়া)। Let's + ক্রিয়া: Let's play football! উত্তর: That sounds great! বা Sorry, I'm busy.\n৫) অতীতে be: am/is → was, are → were। I was, he was, she was, it was; we were, you were, they were। Yesterday I was at home. We were in Cox's Bazar last weekend।\n৬) বাংলায় সময় বোঝাতে 'গতকাল' বললেই চলে, ক্রিয়া একই থাকে; তাই 'Yesterday I am at home' ভুল হয়ে যায়। yesterday, last week, last weekend থাকলে ইংরেজিতে was/were লাগবেই। প্রশ্ন: Were you at home? Was it fun?",
+    "en": "1) After like, love, hate and enjoy use a thing or the -ing form of a verb: I like cricket. I like playing cricket. 'I like play cricket' is wrong.\n2) Bangla says 'ami cricket pochhondo kori', so many learners write 'I am like cricket'. That is wrong: like is the verb itself and needs no am — I like cricket.\n3) With he/she add -s: She likes singing. Questions and negatives use do/does: Do you like tea? Yes, I do. / No, I don't. He doesn't like cooking.\n4) Invitations: Would you like to come? (would like + to + verb). Let's + verb: Let's play football! Answers: That sounds great! or Sorry, I'm busy.\n5) be in the past: am/is → was, are → were. I was, he was, she was, it was; we were, you were, they were. Yesterday I was at home. We were in Cox's Bazar last weekend.\n6) Bangla can keep the same verb and just say 'yesterday', so 'Yesterday I am at home' is a common mistake. With yesterday, last week or last weekend English needs was/were. Questions: Were you at home? Was it fun?"
+   },
+   "table": [
+    [
+     "I / he / she / it",
+     "was",
+     "wasn't",
+     "Was he at home?"
+    ],
+    [
+     "we / you / they",
+     "were",
+     "weren't",
+     "Were you at home?"
+    ],
+    [
+     "like / love / hate / enjoy",
+     "+ thing",
+     "I like cricket.",
+     ""
+    ],
+    [
+     "like / love / hate / enjoy",
+     "+ verb-ing",
+     "I like playing cricket.",
+     ""
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I like playing · She likes reading",
+     "pron_bn": "আই লাইক প্লেয়িং · শি লাইকস রিডিং",
+     "bn": "like + ক্রিয়ার -ing রূপ; he/she-এর সাথে likes",
+     "en": "like + the -ing form; with he or she use likes",
+     "example": {
+      "target": "I like playing cricket and she likes reading.",
+      "bn": "আমি ক্রিকেট খেলতে পছন্দ করি আর ও পড়তে পছন্দ করে।",
+      "en": "Cricket is fun for me and books are fun for her."
+     }
+    },
+    {
+     "id": "en-a1-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "love · like · hate",
+     "pron_bn": "লাভ · লাইক · হেট",
+     "bn": "খুব ভালোবাসি · পছন্দ করি · একদম অপছন্দ করি",
+     "en": "from liking a thing very much to disliking it very much",
+     "example": {
+      "target": "I love music, I like films and I hate boring games.",
+      "bn": "আমি গান খুব ভালোবাসি, সিনেমা পছন্দ করি আর একঘেয়ে খেলা একদম অপছন্দ করি।",
+      "en": "Music is my big joy, movies are nice and dull games are the worst."
+     }
+    },
+    {
+     "id": "en-a1-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Do you like …? · Yes, I do. · No, I don't.",
+     "pron_bn": "ডু ইউ লাইক · ইয়েস, আই ডু · নো, আই ডোন্ট",
+     "bn": "আপনি কি … পছন্দ করেন? · হ্যাঁ, করি। · না, করি না।",
+     "en": "asking about likes, with a short yes or no answer?",
+     "example": {
+      "target": "Do you like gardening? No, I don't.",
+      "bn": "তুমি কি বাগান করতে পছন্দ করো? না, করি না।",
+      "en": "Is gardening nice for you? No, it is not."
+     }
+    },
+    {
+     "id": "en-a1-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I was · he was · it was",
+     "pron_bn": "আই ওয়াজ · হি ওয়াজ · ইট ওয়াজ",
+     "bn": "আমি ছিলাম · সে ছিল · এটা ছিল",
+     "en": "the past of am and is: was",
+     "example": {
+      "target": "I was at home and it was fun.",
+      "bn": "আমি বাসায় ছিলাম, আর ভালোই লেগেছে।",
+      "en": "I stayed in my house and had a good time."
+     }
+    },
+    {
+     "id": "en-a1-u12-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "we were · they were · you were",
+     "pron_bn": "উই ওয়্যার · দে ওয়্যার · ইউ ওয়্যার",
+     "bn": "আমরা ছিলাম · তারা ছিল · তুমি ছিলে",
+     "en": "the past of are: were",
+     "example": {
+      "target": "We were at the park and they were at the zoo.",
+      "bn": "আমরা পার্কে ছিলাম আর ওরা চিড়িয়াখানায় ছিল।",
+      "en": "We spent time in the park and the others were at the zoo."
+     }
+    },
+    {
+     "id": "en-a1-u12-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was it …? · Were you …?",
+     "pron_bn": "ওয়াজ ইট · ওয়্যার ইউ",
+     "bn": "প্রশ্ন: এটা কি … ছিল? · তুমি কি … ছিলে?",
+     "en": "past questions: was or were comes first?",
+     "example": {
+      "target": "Were you at the park? Was it fun?",
+      "bn": "তুমি কি পার্কে ছিলে? মজা হয়েছিল?",
+      "en": "Did you spend time in the park? Did you have a good time?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u12-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "like-এর পরে -ing: I like playing cricket। 'I am like' ভুল — like নিজেই ক্রিয়া।",
+      "en": "After like use -ing: I like playing cricket. 'I am like' is wrong — like is already the verb."
+     },
+     "options": [
+      "I am like cricket.",
+      "I like play cricket.",
+      "I like playing cricket."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u12-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "was বা were লিখুন।",
+      "en": "Write was or were."
+     },
+     "explain": {
+      "bn": "we-এর সাথে অতীতে were।",
+      "en": "we takes were in the past."
+     },
+     "target": "Yesterday we ___ at the bazaar.",
+     "answer": [
+      "were"
+     ]
+    },
+    {
+     "id": "en-a1-u12-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "yesterday = অতীত; I-এর সাথে was।",
+      "en": "yesterday = the past; I takes was."
+     },
+     "options": [
+      "Yesterday I was at home.",
+      "Yesterday I were at home.",
+      "Yesterday I am at home."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u12-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "প্রশ্নে Do প্রথমে, তারপর কর্তা, তারপর like আর -ing রূপ।",
+      "en": "In a question Do comes first, then the subject, then like and the -ing form."
+     },
+     "answer": [
+      "Do",
+      "you",
+      "like",
+      "cooking?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নাবিলের সপ্তাহান্ত",
+    "en": "Reading: Nabil's weekend"
+   },
+   "text": {
+    "target": "Hi Selim,\nHow are you? Last weekend I was in Cox's Bazar with my family. The weather was hot, but the sea was beautiful. On Friday we were on the beach all day. My father and my brother played football on the sand. My mother and my sister took a lot of photos. I don't like swimming in the sea, so I read a book. In the evening we were very tired, but it was great fun. Would you like to come with us next time?\nNabil",
+    "bn": "হাই সেলিম,\nকেমন আছ? গত সপ্তাহান্তে আমি পরিবারের সাথে কক্সবাজারে ছিলাম। আবহাওয়া গরম ছিল, কিন্তু সমুদ্র খুব সুন্দর ছিল। শুক্রবার আমরা সারাদিন সৈকতে ছিলাম। বাবা আর ভাই বালিতে ফুটবল খেলেছে। মা আর বোন অনেক ছবি তুলেছে। সমুদ্রে সাঁতার কাটা আমার পছন্দ না, তাই আমি একটা বই পড়েছি। সন্ধ্যায় আমরা খুব ক্লান্ত ছিলাম, কিন্তু দারুণ মজা হয়েছে। পরের বার তুমি কি আমাদের সাথে আসতে চাও?\nনাবিল",
+    "en": "Nabil tells Selim about his weekend in Cox's Bazar: on Friday the family was on the beach, his father and brother played football, he read a book because he does not like swimming in the sea, and he invites Selim next time."
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "beach",
+     "pron_bn": "বিচ",
+     "bn": "সমুদ্রসৈকত",
+     "en": "the sandy land next to the sea",
+     "plural": "beaches",
+     "example": {
+      "target": "We were on the beach all day.",
+      "bn": "আমরা সারাদিন সৈকতে ছিলাম।",
+      "en": "We spent the whole day on the sand by the sea."
+     }
+    },
+    {
+     "id": "en-a1-u12-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "sea",
+     "pron_bn": "সি",
+     "bn": "সমুদ্র",
+     "en": "the very big area of salt water",
+     "plural": "seas",
+     "example": {
+      "target": "We swam in the sea at Cox's Bazar.",
+      "bn": "আমরা কক্সবাজারে সমুদ্রে সাঁতার কেটেছি।",
+      "en": "We went into the salt water at Cox's Bazar."
+     }
+    },
+    {
+     "id": "en-a1-u12-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "sand",
+     "pron_bn": "স্যান্ড",
+     "bn": "বালি",
+     "en": "the tiny yellow grains on a beach",
+     "plural": "-",
+     "example": {
+      "target": "The children played on the sand.",
+      "bn": "বাচ্চারা বালিতে খেলেছে।",
+      "en": "The kids had fun on the beach ground."
+     }
+    },
+    {
+     "id": "en-a1-u12-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "tired",
+     "pron_bn": "টায়ার্ড",
+     "bn": "ক্লান্ত",
+     "en": "needing rest or sleep",
+     "example": {
+      "target": "In the evening we were very tired.",
+      "bn": "সন্ধ্যায় আমরা খুব ক্লান্ত ছিলাম।",
+      "en": "At the end of the day we needed rest."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাবিল গত সপ্তাহান্তে সিলেটে ছিল।",
+      "en": "Nabil was in Sylhet last weekend."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Last weekend I was in Cox's Bazar — কক্সবাজারে।",
+      "en": "The text says: Last weekend I was in Cox's Bazar."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সৈকতে নাবিল কী করেছে?",
+      "en": "What did Nabil do on the beach?"
+     },
+     "explain": {
+      "bn": "I don't like swimming in the sea, so I read a book — সে বই পড়েছে।",
+      "en": "I don't like swimming in the sea, so I read a book."
+     },
+     "options": [
+      "He read a book.",
+      "He swam in the sea.",
+      "He played football."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u12-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সন্ধ্যায় সবাই ক্লান্ত ছিল, তবে মজা হয়েছে।",
+      "en": "In the evening they were tired, but it was fun."
+     },
+     "explain": {
+      "bn": "In the evening we were very tired, but it was great fun।",
+      "en": "In the evening we were very tired, but it was great fun."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ক্রিকেটের দাওয়াত",
+    "en": "Listening: an invitation to cricket"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hi, Sakib! What do you do on Fridays?",
+     "bn": "হাই সাকিব! শুক্রবার তুমি কী করো?",
+     "en": "Hello, Sakib! How do you spend Friday?"
+    },
+    {
+     "spk": "B",
+     "text": "I usually watch TV or play games on my phone.",
+     "bn": "আমি সাধারণত টিভি দেখি বা ফোনে গেম খেলি।",
+     "en": "Most weeks I look at the television or use phone games."
+    },
+    {
+     "spk": "A",
+     "text": "Do you like cricket?",
+     "bn": "তুমি কি ক্রিকেট পছন্দ করো?",
+     "en": "Is cricket nice for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, I do. I love playing cricket!",
+     "bn": "হ্যাঁ, করি। ক্রিকেট খেলতে আমি খুব ভালোবাসি!",
+     "en": "Yes. Playing cricket is my big joy!"
+    },
+    {
+     "spk": "A",
+     "text": "We play in the park on Friday afternoon. Would you like to come?",
+     "bn": "আমরা শুক্রবার বিকেলে পার্কে খেলি। তুমি কি আসতে চাও?",
+     "en": "Our game is in the park on Friday after lunch. Do you want to join?"
+    },
+    {
+     "spk": "B",
+     "text": "That sounds great! What time?",
+     "bn": "দারুণ হবে! কয়টায়?",
+     "en": "What a good idea! At what time?"
+    },
+    {
+     "spk": "A",
+     "text": "At four o'clock. Last Friday we were twelve players.",
+     "bn": "চারটায়। গত শুক্রবার আমরা বারোজন খেলোয়াড় ছিলাম।",
+     "en": "At four. The Friday before, there were twelve of us."
+    },
+    {
+     "spk": "B",
+     "text": "Great. See you on Friday!",
+     "bn": "দারুণ। শুক্রবার দেখা হবে!",
+     "en": "Good. We will meet on Friday!"
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u12-h01",
+     "type": "word",
+     "pos": "adv",
+     "target": "usually",
+     "pron_bn": "ইউজুয়ালি",
+     "bn": "সাধারণত",
+     "en": "most of the time",
+     "example": {
+      "target": "I usually read in the evening.",
+      "bn": "আমি সাধারণত সন্ধ্যায় পড়ি।",
+      "en": "Most evenings I read."
+     }
+    },
+    {
+     "id": "en-a1-u12-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "player",
+     "pron_bn": "প্লেয়ার",
+     "bn": "খেলোয়াড়",
+     "en": "a person who plays a game or sport",
+     "plural": "players",
+     "example": {
+      "target": "My brother is a good football player.",
+      "bn": "আমার ভাই একজন ভালো ফুটবল খেলোয়াড়।",
+      "en": "My brother plays football well."
+     }
+    },
+    {
+     "id": "en-a1-u12-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What time?",
+     "pron_bn": "হোয়াট টাইম",
+     "bn": "কয়টায়?",
+     "en": "At which hour?",
+     "example": {
+      "target": "Let's meet tomorrow. What time?",
+      "bn": "চলো কাল দেখা করি। কয়টায়?",
+      "en": "How about meeting the next day? At which hour?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সাকিব শুক্রবারে সাধারণত কী করে?",
+      "en": "Listen: what does Sakib usually do on Fridays?"
+     },
+     "explain": {
+      "bn": "watch TV or play games on my phone = টিভি দেখি বা ফোনে গেম খেলি।",
+      "en": "watch TV or play games on my phone."
+     },
+     "tts": "I usually watch TV or play games on my phone.",
+     "options": [
+      "He reads books.",
+      "He plays football.",
+      "He watches TV or plays phone games."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: খেলা কোথায়?",
+      "en": "Listen: where is the game?"
+     },
+     "explain": {
+      "bn": "in the park = পার্কে।",
+      "en": "in the park."
+     },
+     "tts": "We play in the park on Friday afternoon. Would you like to come?",
+     "options": [
+      "on the beach",
+      "in the park",
+      "at school"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: খেলা কয়টায়?",
+      "en": "Listen: what time is the game?"
+     },
+     "explain": {
+      "bn": "At four o'clock = চারটায়; twelve হলো খেলোয়াড়ের সংখ্যা।",
+      "en": "At four o'clock; twelve is the number of players."
+     },
+     "tts": "At four o'clock. Last Friday we were twelve players.",
+     "options": [
+      "at twelve o'clock",
+      "at four o'clock",
+      "at two o'clock"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার অবসর ও গত সপ্তাহান্ত",
+    "en": "Writing: my free time and last weekend"
+   },
+   "task": {
+    "bn": "বন্ধুকে ৫–৬ বাক্যের ছোট বার্তা লিখুন: অবসরে কী করতে ভালোবাসেন (I like / I love + -ing), কী একদম পছন্দ নয় (I don't like / I hate), গত সপ্তাহান্তে কোথায় ছিলেন আর কেমন ছিল (was / were), শেষে বন্ধুকে দাওয়াত দিন (Would you like to …?)।",
+    "en": "Write a 5–6 sentence message to a friend: what you like doing in your free time (I like / I love + -ing), what you do not like (I don't like / I hate), where you were last weekend and how it was (was / were), and invite your friend (Would you like to …?)."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "i like",
+      "i love",
+      "i enjoy"
+     ],
+     "bn": "পছন্দের কথা লিখেছেন",
+     "en": "You wrote what you like"
+    },
+    {
+     "any": [
+      "i don't like",
+      "i do not like",
+      "i hate"
+     ],
+     "bn": "অপছন্দের কথা লিখেছেন",
+     "en": "You wrote what you do not like"
+    },
+    {
+     "any": [
+      "i was",
+      "we were"
+     ],
+     "bn": "was / were লিখেছেন",
+     "en": "You used was / were"
+    },
+    {
+     "any": [
+      "last weekend",
+      "yesterday",
+      "last friday",
+      "last week"
+     ],
+     "bn": "অতীতের সময় লিখেছেন",
+     "en": "You wrote a past time"
+    },
+    {
+     "any": [
+      "would you like to",
+      "let's"
+     ],
+     "bn": "দাওয়াত দিয়েছেন",
+     "en": "You invited your friend"
+    }
+   ],
+   "model": {
+    "target": "Hi Rupa, in my free time I love cooking and I like reading. I don't like watching TV. Last weekend I was in Sylhet with my family. The tea gardens were beautiful and it was great fun. Would you like to cook with me on Friday? Mukta",
+    "bn": "হাই রুপা, অবসরে আমি রান্না করতে খুব ভালোবাসি আর পড়তে পছন্দ করি। টিভি দেখা আমার পছন্দ না। গত সপ্তাহান্তে আমি পরিবারের সাথে সিলেটে ছিলাম। চা-বাগানগুলো খুব সুন্দর ছিল, দারুণ মজা হয়েছে। শুক্রবার তুমি কি আমার সাথে রান্না করতে চাও? মুক্তা",
+    "en": "Mukta tells Rupa she loves cooking and reading but not TV, says she was in Sylhet last weekend, and invites Rupa to cook on Friday."
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In my free time I love cooking.",
+     "pron_bn": "ইন মাই ফ্রি টাইম আই লাভ কুকিং",
+     "bn": "অবসরে আমি রান্না করতে খুব ভালোবাসি।",
+     "en": "Making food is my big joy when I have time off.",
+     "example": {
+      "target": "In my free time I love cooking for my friends.",
+      "bn": "অবসরে আমি বন্ধুদের জন্য রান্না করতে খুব ভালোবাসি।",
+      "en": "When I have time off, making food for my friends is my big joy."
+     }
+    },
+    {
+     "id": "en-a1-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I don't like watching TV.",
+     "pron_bn": "আই ডোন্ট লাইক ওয়াচিং টিভি",
+     "bn": "টিভি দেখা আমার পছন্দ না।",
+     "en": "Television is not fun for me.",
+     "example": {
+      "target": "I don't like watching TV, but I like reading.",
+      "bn": "টিভি দেখা আমার পছন্দ না, কিন্তু পড়তে পছন্দ করি।",
+      "en": "Television is not fun for me, but books are."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u12-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বন্ধুকে দাওয়াত দিন",
+    "en": "Speaking: invite a friend"
+   },
+   "task": {
+    "bn": "জোরে বলুন: বন্ধুকে জিজ্ঞেস করুন সে কী পছন্দ করে (Do you like …?), নিজের শখ বলুন (I love …ing), গত সপ্তাহান্তে কোথায় ছিলেন বলুন (I was …), তারপর দাওয়াত দিন (Would you like to …? / Let's …!)।",
+    "en": "Say aloud: ask your friend what they like (Do you like …?), say your hobby (I love …ing), say where you were last weekend (I was …), then invite your friend (Would you like to …? / Let's …!)."
+   },
+   "checks": [
+    {
+     "any": [
+      "do you like"
+     ],
+     "bn": "Do you like …? জিজ্ঞেস করেছেন",
+     "en": "You asked Do you like …?"
+    },
+    {
+     "any": [
+      "i love",
+      "i like",
+      "i enjoy"
+     ],
+     "bn": "নিজের শখ বলেছেন",
+     "en": "You said your hobby"
+    },
+    {
+     "any": [
+      "i was",
+      "we were"
+     ],
+     "bn": "was / were বলেছেন",
+     "en": "You used was / were"
+    },
+    {
+     "any": [
+      "would you like to",
+      "let's"
+     ],
+     "bn": "দাওয়াত দিয়েছেন",
+     "en": "You invited your friend"
+    }
+   ],
+   "model": {
+    "target": "Hi Rakib! Do you like football? I love playing football. Last weekend I was at the park with my brother. It was great fun. Would you like to play with us on Friday? Let's meet at four!",
+    "bn": "হাই রাকিব! তুমি কি ফুটবল পছন্দ করো? আমি ফুটবল খেলতে খুব ভালোবাসি। গত সপ্তাহান্তে আমি ভাইয়ের সাথে পার্কে ছিলাম। দারুণ মজা হয়েছে। শুক্রবার তুমি কি আমাদের সাথে খেলতে চাও? চলো চারটায় দেখা করি!",
+    "en": "The speaker asks Rakib about football, says he loves it, was at the park last weekend, and invites Rakib to play on Friday at four."
+   },
+   "items": [
+    {
+     "id": "en-a1-u12-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Let's meet at four!",
+     "pron_bn": "লেটস মিট অ্যাট ফোর",
+     "bn": "চলো চারটায় দেখা করি!",
+     "en": "an idea to see each other at four o'clock",
+     "example": {
+      "target": "That sounds great! Let's meet at four!",
+      "bn": "দারুণ হবে! চলো চারটায় দেখা করি!",
+      "en": "Good idea! How about seeing each other at four o'clock!"
+     }
+    },
+    {
+     "id": "en-a1-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It was great fun.",
+     "pron_bn": "ইট ওয়াজ গ্রেট ফান",
+     "bn": "দারুণ মজা হয়েছিল।",
+     "en": "We had a really good time.",
+     "example": {
+      "target": "We were at the zoo. It was great fun.",
+      "bn": "আমরা চিড়িয়াখানায় ছিলাম। দারুণ মজা হয়েছিল।",
+      "en": "We spent time at the zoo and had a really good time."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'hobby' মানে কী?",
+     "en": "What does 'hobby' mean?"
+    },
+    "explain": {
+     "bn": "hobby = শখ।",
+     "en": "hobby = something you enjoy doing in your free time."
+    },
+    "options": [
+     "শখ / something you enjoy in free time",
+     "কাজ / your job",
+     "খেলোয়াড় / a person who plays"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কোন শব্দের মানে 'একদম অপছন্দ করা'?",
+     "en": "Which word means 'dislike very much'?"
+    },
+    "explain": {
+     "bn": "hate = একদম অপছন্দ করা; love ও enjoy পছন্দের শব্দ।",
+     "en": "hate = dislike very much; love and enjoy are positive."
+    },
+    "options": [
+     "love",
+     "enjoy",
+     "hate"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'yesterday' মানে কী?",
+     "en": "What does 'yesterday' mean?"
+    },
+    "explain": {
+     "bn": "yesterday = গতকাল।",
+     "en": "yesterday = the day before today."
+    },
+    "options": [
+     "আজ / this day",
+     "আগামীকাল / the next day",
+     "গতকাল / the day before today"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u12-q04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "she-এর সাথে likes, আর পরে -ing।",
+     "en": "she takes likes, then the -ing form."
+    },
+    "options": [
+     "She likes singing.",
+     "She is like singing.",
+     "She like singing."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u12-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "was বা were লিখুন।",
+     "en": "Write was or were."
+    },
+    "explain": {
+     "bn": "my parents = they, তাই were।",
+     "en": "my parents = they, so were."
+    },
+    "target": "My parents ___ in Rajshahi last week.",
+    "answer": [
+     "were"
+    ]
+   },
+   {
+    "id": "en-a1-u12-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "was বা were লিখুন।",
+     "en": "Write was or were."
+    },
+    "explain": {
+     "bn": "the film = it, তাই was।",
+     "en": "the film = it, so was."
+    },
+    "target": "The film ___ boring.",
+    "answer": [
+     "was"
+    ]
+   },
+   {
+    "id": "en-a1-u12-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "দাওয়াত দিতে কোনটা ঠিক?",
+     "en": "Which invitation is correct?"
+    },
+    "explain": {
+     "bn": "would like-এর পরে to + ক্রিয়া: Would you like to come?",
+     "en": "After would like use to + verb: Would you like to come?"
+    },
+    "options": [
+     "Would you like come?",
+     "Would you like to come?",
+     "Would you like coming?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u12-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটি কী করতে ভালোবাসে?",
+     "en": "Listen: what does the girl love doing?"
+    },
+    "explain": {
+     "bn": "I love singing = গান গাইতে ভালোবাসি; cooking সে একদম পছন্দ করে না।",
+     "en": "I love singing; she hates cooking."
+    },
+    "tts": "I love singing, but I hate cooking.",
+    "options": [
+     "cooking",
+     "singing",
+     "reading"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u12-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: গতকাল ছেলেটি কোথায় ছিল?",
+     "en": "Listen: where was the boy yesterday?"
+    },
+    "explain": {
+     "bn": "at my grandmother's house in Bogura = বগুড়ায় নানির বাড়িতে।",
+     "en": "at his grandmother's house in Bogura."
+    },
+    "tts": "Yesterday I was at my grandmother's house in Bogura.",
+    "options": [
+     "in Bogura",
+     "at the park",
+     "at school"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u12-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কী বলে?",
+     "en": "Listen: what does the man say?"
+    },
+    "explain": {
+     "bn": "Sorry, I'm busy on Friday = শুক্রবার সে ব্যস্ত; তাই শনিবার খেলতে বলে।",
+     "en": "He is busy on Friday, so he asks to play on Saturday."
+    },
+    "tts": "Sorry, I'm busy on Friday. Let's play on Saturday!",
+    "options": [
+     "He doesn't like cricket.",
+     "Yes, Friday is fine.",
+     "He is busy on Friday."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u12-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Mitu loves gardening. She doesn't like football.' — মিতু ফুটবল পছন্দ করে।",
+     "en": "Read: 'Mitu loves gardening. She doesn't like football.' — Mitu likes football."
+    },
+    "explain": {
+     "bn": "She doesn't like football = সে ফুটবল পছন্দ করে না।",
+     "en": "She doesn't like football."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u12-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Last Friday we were at the zoo. It was fun, but we were very tired.' — তারা কেমন ছিল?",
+     "en": "Read: 'Last Friday we were at the zoo. It was fun, but we were very tired.' — How were they?"
+    },
+    "explain": {
+     "bn": "we were very tired = খুব ক্লান্ত ছিলাম।",
+     "en": "we were very tired."
+    },
+    "options": [
+     "sick",
+     "busy",
+     "very tired"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি ক্রিকেট খেলতে পছন্দ করি।' (like + -ing)",
+     "en": "Write in English with like + -ing: say that playing cricket is fun for you."
+    },
+    "explain": {
+     "bn": "I like playing cricket.",
+     "en": "I like playing cricket."
+    },
+    "answer": [
+     "I like playing cricket.",
+     "I like playing cricket"
+    ]
+   },
+   {
+    "id": "en-a1-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা (I) + was + জায়গা + সময় (yesterday)।",
+     "en": "Subject (I) + was + place + time (yesterday)."
+    },
+    "answer": [
+     "I",
+     "was",
+     "at",
+     "home",
+     "yesterday."
+    ]
+   }
+  ]
+ }
+}

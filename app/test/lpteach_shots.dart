@@ -24,4 +24,10 @@ final Map<String, Widget Function(String)> lpteachShots = {
   'lt_exam': (l) => const TeachExamScreen(examId: 'de-a1-exam-1'),
   'lt_exam_module': (l) => TeachExamModuleScreen(run: fakeLpTeachExamRun),
   'lt_goal': (l) => const TeachGoalScreen(),
+  // mockup 78: an English lesson card with the Write box and the "phone cannot hear" choice open
+  'lt_card_en': (l) => TeachLessonScreen(
+    lessonId: 'en-a1-u01-l04',
+    title: l == 'bn' ? 'শব্দ: সম্ভাষণ ও ভদ্রতা' : 'Words: greetings and polite words',
+    debugCardOpen: true,
+  ),
 };
