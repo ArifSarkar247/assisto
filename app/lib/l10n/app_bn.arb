@@ -26882,5 +26882,16 @@
   "shareFieldNotNumber": "একটি সংখ্যা লিখুন",
   "shareFieldPositive": "০-এর বেশি হতে হবে",
   "shareUpdateHint": "এই কার্ডের সবকিছু দেখতে Assisto আপডেট করুন।",
-  "shareJoin": "যোগ দিন"
+  "shareBuyZone": "কেনার জোন",
+  "shareTargetN": "টার্গেট {n}",
+  "shareTargetHit": "ছুঁয়েছে",
+  "shareScore": "স্কোর",
+  "shareScoreOf": "{score}/100",
+  "shareJoin": "যোগ দিন",
+  "dzAiOffTitle": "AI উত্তর বন্ধ",
+  "dzFoodKcalUnit": "ক্যালরি",
+  "dzFoodProtein": "প্রোটিন",
+  "dzFoodFat": "চর্বি",
+  "dzFoodCarb": "শর্করা",
+  "dzBkPickServiceHint": "একটি সেবা বাছলে খালি সময়গুলো দেখাবে।"
 }

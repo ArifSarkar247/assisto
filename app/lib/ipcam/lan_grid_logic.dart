@@ -76,19 +76,19 @@ class LanGridConfig {
         () {
           final urls = brandUrls(brand, host, user, pass, channel: ch);
           return LanCam(nm(ch), urls.first, urls.last); // presets: sub first, main last
-        }()
+        }(),
     ];
   }
 
   Map<String, dynamic> toJson() => {
-        'v': 1,
-        'brand': brand,
-        'host': host,
-        'user': user,
-        'pass': pass,
-        'channels': channels,
-        'lines': lines,
-      };
+    'v': 1,
+    'brand': brand,
+    'host': host,
+    'user': user,
+    'pass': pass,
+    'channels': channels,
+    'lines': lines,
+  };
 
   static LanGridConfig? fromJson(String? raw) {
     if (raw == null || raw.isEmpty) return null;
@@ -111,8 +111,12 @@ class LanGridConfig {
 
 /// Share (0..1) of a tile [top, top+height) inside the visible window
 /// [viewTop, viewTop+viewHeight).
-double visibleFraction(
-    {required double top, required double height, required double viewTop, required double viewHeight}) {
+double visibleFraction({
+  required double top,
+  required double height,
+  required double viewTop,
+  required double viewHeight,
+}) {
   if (height <= 0) return 0;
   final a = top > viewTop ? top : viewTop;
   final b = (top + height) < (viewTop + viewHeight) ? top + height : viewTop + viewHeight;
@@ -155,6 +159,10 @@ class OffGrace {
     return now.difference(_offSince!) >= grace ? GridQuality.off : current;
   }
 }
+
+/// cctvgrid-b: a grid tile that fell back to key pictures only tries every
+/// picture again after this long (doubling while it keeps falling back).
+const Duration kGridKeyOnlyRecover = Duration(seconds: 15);
 
 /// Pictures a second per tile: one big camera 10; a 2x2 grid 6 each; a 3x3
 /// grid 3 each (about 27 small pictures a second in all = what a 2 GB phone

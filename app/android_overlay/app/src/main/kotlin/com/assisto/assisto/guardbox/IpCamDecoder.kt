@@ -93,7 +93,8 @@ object IpCamDecoder {
                 val csd = call.argument<List<ByteArray>>("csd") ?: emptyList()
                 val w = call.argument<Int>("w") ?: 1280
                 val h = call.argument<Int>("h") ?: 720
-                run(result, id) { open(id, mime, csd, w, h) }
+                val sw = (try { call.argument<Boolean>("sw") } catch (_: Throwable) { null }) == true
+                run(result, id) { open(id, mime, csd, w, h, sw) }
             }
             "decFeed" -> {
                 val data = call.argument<ByteArray>("data")
@@ -164,7 +165,19 @@ object IpCamDecoder {
 
     private fun err(e: String): Map<String, Any?> = mapOf("ok" to false, "error" to e)
 
-    private fun open(id: String, mime: String, csd: List<ByteArray>, w: Int, h: Int): Map<String, Any?> {
+    /** cctvgrid-b: the phone's SOFTWARE decoder for [mime] (Google's own
+     *  c2.android.* / OMX.google.*), or null — then the default one is used. */
+    private fun softwareName(mime: String): String? = try {
+        android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos.firstOrNull { ci ->
+            !ci.isEncoder && ci.supportedTypes.any { it.equals(mime, ignoreCase = true) } &&
+                ((Build.VERSION.SDK_INT >= 29 && ci.isSoftwareOnly && !ci.isVendor) ||
+                    ci.name.startsWith("c2.android.") || ci.name.startsWith("OMX.google."))
+        }?.name
+    } catch (_: Throwable) {
+        null
+    }
+
+    private fun open(id: String, mime: String, csd: List<ByteArray>, w: Int, h: Int, sw: Boolean = false): Map<String, Any?> {
         closeSlot(id)
         val sl = slot(id, true) ?: return err("slots")
         val fmt = MediaFormat.createVideoFormat(mime, w.coerceIn(64, 3840), h.coerceIn(64, 2160))
@@ -182,8 +195,9 @@ object IpCamDecoder {
         if (Build.VERSION.SDK_INT >= 30) {
             try { fmt.setInteger(MediaFormat.KEY_LOW_LATENCY, 1) } catch (_: Throwable) {}
         }
+        val swName = if (sw) softwareName(mime) else null
         val c = try {
-            MediaCodec.createDecoderByType(mime)
+            if (swName != null) MediaCodec.createByCodecName(swName) else MediaCodec.createDecoderByType(mime)
         } catch (t: Throwable) {
             slots.remove(id)
             throw t
@@ -243,21 +257,32 @@ object IpCamDecoder {
         }
     }
 
-    /** One decoded picture -> NV21 at <= maxW wide -> JPEG + a small grey frame. */
+    /** One decoded picture -> NV21 at <= maxW wide -> JPEG + a small grey frame.
+     *  cctvgrid-b: the planes are read IN PLACE (only the sampled pixels),
+     *  no longer copied whole into new arrays for every picture (a 640x360
+     *  picture was ~350 KB of garbage per frame per tile -> GC pauses on a
+     *  2 GB phone with 9 tiles). The Image stays open until the copy is done. */
     private fun picture(sl: Slot, c: MediaCodec, idx: Int, g: Grab): Map<String, Any?> {
         val img: Image? = try { c.getOutputImage(idx) } catch (_: Throwable) { null }
-        val src: Yuv = if (img != null) {
-            try { Yuv.fromImage(img) } finally { img.close() }
-        } else {
-            Yuv.fromBuffer(c.getOutputBuffer(idx) ?: return err("nobuf"), sl.outFmt ?: c.outputFormat)
-                ?: return err("colorfmt")
+        val conv: Conv = try {
+            val src: Yuv = if (img != null) {
+                Yuv.fromImage(img)
+            } else {
+                Yuv.fromBuffer(c.getOutputBuffer(idx) ?: return err("nobuf"), sl.outFmt ?: c.outputFormat)
+                    ?: return err("colorfmt")
+            }
+            val s = minOf(1.0, g.maxW.toDouble() / src.w)
+            val cw = maxOf(2, ((src.w * s).toInt()) and 0x7ffffffe)
+            val ch = maxOf(2, ((src.h * s).toInt()) and 0x7ffffffe)
+            Conv(src.w, src.h, cw, ch, src.toNv21(cw, ch))
+        } finally {
+            try { img?.close() } catch (_: Throwable) {}
         }
-        val w = src.w
-        val h = src.h
-        val s = minOf(1.0, g.maxW.toDouble() / w)
-        val tw = maxOf(2, ((w * s).toInt()) and 0x7ffffffe)
-        val th = maxOf(2, ((h * s).toInt()) and 0x7ffffffe)
-        val nv21 = src.toNv21(tw, th)
+        val w = conv.w
+        val h = conv.h
+        val tw = conv.tw
+        val th = conv.th
+        val nv21 = conv.nv21
         val jpeg = ByteArrayOutputStream(tw * th / 4)
         YuvImage(nv21, ImageFormat.NV21, tw, th, null).compressToJpeg(Rect(0, 0, tw, th), g.q, jpeg)
         val gw = minOf(g.gw, tw)
@@ -271,18 +296,20 @@ object IpCamDecoder {
             "w" to w, "h" to h, "decoded" to sl.decoded, "codec" to sl.codecName)
     }
 
+    private class Conv(val w: Int, val h: Int, val tw: Int, val th: Int, val nv21: ByteArray)
+
     /** A YUV 4:2:0 picture as three planes with strides (cropped). */
     private class Yuv(
         val w: Int, val h: Int,
-        val y: ByteArray, val yRow: Int, val yPix: Int, val yOff: Int,
-        val u: ByteArray, val v: ByteArray, val cRow: Int, val cPix: Int, val uOff: Int, val vOff: Int,
+        val y: ByteBuffer, val yRow: Int, val yPix: Int, val yOff: Int,
+        val u: ByteBuffer, val v: ByteBuffer, val cRow: Int, val cPix: Int, val uOff: Int, val vOff: Int,
     ) {
         fun toNv21(tw: Int, th: Int): ByteArray {
             val out = ByteArray(tw * th * 3 / 2)
             for (ty in 0 until th) {
                 val sy = ty * h / th
                 val row = yOff + sy * yRow
-                for (tx in 0 until tw) out[ty * tw + tx] = y[row + (tx * w / tw) * yPix]
+                for (tx in 0 until tw) out[ty * tw + tx] = y.get(row + (tx * w / tw) * yPix)
             }
             var o = tw * th
             for (ty in 0 until th / 2) {
@@ -290,20 +317,19 @@ object IpCamDecoder {
                 for (tx in 0 until tw / 2) {
                     val sx = (tx * 2 * w / tw) / 2
                     val ci = sy * cRow + sx * cPix
-                    out[o++] = v[vOff + ci]
-                    out[o++] = u[uOff + ci]
+                    out[o++] = v.get(vOff + ci)
+                    out[o++] = u.get(uOff + ci)
                 }
             }
             return out
         }
 
         companion object {
-            private fun bytes(b: ByteBuffer): ByteArray {
+            /** A view from the buffer's start (absolute reads, no copy). */
+            private fun view(b: ByteBuffer): ByteBuffer {
                 val d = b.duplicate()
                 d.rewind()
-                val a = ByteArray(d.remaining())
-                d.get(a)
-                return a
+                return d.slice()
             }
 
             fun fromImage(img: Image): Yuv {
@@ -316,8 +342,8 @@ object IpCamDecoder {
                 val cRow = p[1].rowStride
                 val cPix = p[1].pixelStride
                 return Yuv(cr.width(), cr.height(),
-                    bytes(p[0].buffer), yRow, yPix, cy * yRow + cx * yPix,
-                    bytes(p[1].buffer), bytes(p[2].buffer), cRow, cPix,
+                    view(p[0].buffer), yRow, yPix, cy * yRow + cx * yPix,
+                    view(p[1].buffer), view(p[2].buffer), cRow, cPix,
                     (cy / 2) * cRow + (cx / 2) * cPix, (cy / 2) * p[2].rowStride + (cx / 2) * p[2].pixelStride)
             }
 
@@ -335,19 +361,19 @@ object IpCamDecoder {
                 val bottom = int("crop-bottom", height - 1)
                 val w = right - left + 1
                 val h = bottom - top + 1
-                val all = bytes(b)
+                val all = view(b)
                 val ySize = stride * slice
                 return when (int(MediaFormat.KEY_COLOR_FORMAT, 0)) {
                     MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar -> {
                         val cRow = stride / 2
                         val cSize = cRow * (slice / 2)
-                        if (all.size < ySize + 2 * cSize) return null
+                        if (all.capacity() < ySize + 2 * cSize) return null
                         val off = (top / 2) * cRow + left / 2
                         Yuv(w, h, all, stride, 1, top * stride + left,
                             all, all, cRow, 1, ySize + off, ySize + cSize + off)
                     }
                     MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar -> {
-                        if (all.size < ySize + stride * (slice / 2) - 1) return null
+                        if (all.capacity() < ySize + stride * (slice / 2) - 1) return null
                         val off = (top / 2) * stride + (left / 2) * 2
                         Yuv(w, h, all, stride, 1, top * stride + left,
                             all, all, stride, 2, ySize + off, ySize + off + 1)

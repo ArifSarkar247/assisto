@@ -20,21 +20,48 @@ import statistics
 import sys
 
 
+def _parts(raw_lines):
+    """cctvgrid-b: '<TAG> <seq> <k>/<n> <json part>' lines -> [(tag, obj)] in
+    order; the old one-line form '<TAG> {json}' is still read."""
+    out, acc = [], {}
+    for raw in raw_lines:
+        raw = raw.strip()
+        for tag in ("GRID_E2E_DONE", "GRID_E2E"):
+            if not raw.startswith(tag + " "):
+                continue
+            rest = raw[len(tag) + 1:]
+            if rest.startswith("{"):
+                try:
+                    out.append((tag, json.loads(rest)))
+                except ValueError:
+                    pass
+                break
+            f = rest.split(" ", 2)
+            try:
+                seq, (k, n), body = int(f[0]), map(int, f[1].split("/")), f[2] if len(f) > 2 else ""
+            except (ValueError, IndexError):
+                break
+            got = acc.setdefault((tag, seq), {})
+            got[k] = body
+            if len(got) == n:
+                try:
+                    out.append((tag, json.loads("".join(got[i] for i in range(1, n + 1)))))
+                except ValueError:
+                    pass
+                del acc[(tag, seq)]
+            break
+    return out
+
+
 def load(d):
     lines, done = [], None
     p = os.path.join(d, "grid_lines.txt")
-    for raw in open(p, encoding="utf-8", errors="replace") if os.path.exists(p) else []:
-        raw = raw.strip()
-        if raw.startswith("GRID_E2E_DONE "):
-            try:
-                done = json.loads(raw[len("GRID_E2E_DONE "):])
-            except ValueError:
-                pass
-        elif raw.startswith("GRID_E2E "):
-            try:
-                lines.append(json.loads(raw[len("GRID_E2E "):]))
-            except ValueError:
-                pass
+    raw = list(open(p, encoding="utf-8", errors="replace")) if os.path.exists(p) else []
+    for tag, obj in _parts(raw):
+        if tag == "GRID_E2E_DONE":
+            done = {**(done or {}), **obj}
+        else:
+            lines.append(obj)
     mem = []
     p = os.path.join(d, "mem.tsv")
     for raw in open(p) if os.path.exists(p) else []:
@@ -42,7 +69,8 @@ def load(d):
         try:
             mem.append({"t": int(f[0]), "pss_kb": int(f[1]) if f[1] else None,
                         "rss_kb": int(f[2]) if len(f) > 2 and f[2] else None,
-                        "avail_kb": int(f[3]) if len(f) > 3 and f[3] else None})
+                        "avail_kb": int(f[3]) if len(f) > 3 and f[3] else None,
+                        "phase": f[4] if len(f) > 4 else None})
         except (ValueError, IndexError):
             pass
     return lines, done, mem
@@ -55,6 +83,9 @@ def phase_stats(lines, phase, skip_s=20):
     t_first = rows[0].get("t_s", 0)
     rows = [x for x in rows if x.get("t_s", 0) - t_first >= skip_s] or rows
     fps, kb, mb, rss, qs = [], [], [], [], set()
+    last = rows[-1].get("tiles", [])
+    key_only = sum(1 for t in last if t.get("key_only"))
+    drops = sum(int(t.get("drop") or 0) for t in last)
     for r in rows:
         live = [t for t in r.get("tiles", []) if t.get("q") != "off"]
         fps += [t.get("fps", 0) for t in live]
@@ -71,6 +102,8 @@ def phase_stats(lines, phase, skip_s=20):
         "mb_per_min_median": round(statistics.median(mb), 2) if mb else 0,
         "rss_mb_max": max(rss) if rss else None,
         "qualities": sorted(q for q in qs if q),
+        "key_only_tiles_end": key_only,
+        "dropped_units_end": drops,
     }
 
 
@@ -87,6 +120,11 @@ def main(d):
     av = [m["avail_kb"] for m in mem if m.get("avail_kb")]
     out["device_avail_mb_min"] = round(min(av) / 1024) if av else None
     out["mem_samples"] = len(mem)
+    for p, st_ in out["phases"].items():
+        ps = [m["pss_kb"] for m in mem if m.get("pss_kb") and m.get("phase") == p]
+        if st_ is not None:
+            st_["pss_mb_max"] = round(max(ps) / 1024) if ps else None
+            st_["pss_mb_median"] = round(statistics.median(ps) / 1024) if ps else None
 
     checks = {}
     minutes = float((done or {}).get("minutes") or 0)
@@ -116,6 +154,26 @@ def main(d):
             print("| %s | %s / %s | %s | %s | %s | %s |" % (
                 p, s["tile_fps_median"], s["tile_fps_p10"], s["tile_kb_min_median"],
                 s["mb_per_min_median"], s["rss_mb_max"], ",".join(s["qualities"])))
+    print("\n| phase | first tile (ms) | ALL tiles playing (ms) | connect->frame median (ms) | frames | janky | build p90/p99 (ms) | raster p90/p99 (ms) | PSS max (MB) | key-only tiles | dropped units |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for p in ("grid4", "grid9"):
+        fs = (done or {}).get(p + "_start") or {}
+        fr = (done or {}).get(p + "_frames") or {}
+        cf = [x for x in fs.get("connect_to_frame_ms") or [] if x is not None]
+        ph = out["phases"].get(p) or {}
+        out.setdefault("speed", {})[p] = {
+            "first_tile_ms": fs.get("first_tile_ms"), "all_playing_ms": fs.get("all_playing_ms"),
+            "connect_to_frame_median_ms": round(statistics.median(cf)) if cf else None,
+            "frames": fr, "pss_mb_max": ph.get("pss_mb_max"),
+            "key_only_tiles_end": ph.get("key_only_tiles_end"), "dropped_units_end": ph.get("dropped_units_end"),
+            "tile_fps_median": ph.get("tile_fps_median"), "tile_kb_min_median": ph.get("tile_kb_min_median")}
+        print("| %s | %s | %s | %s | %s | %s | %s / %s | %s / %s | %s | %s | %s |" % (
+            p, fs.get("first_tile_ms"), fs.get("all_playing_ms"),
+            round(statistics.median(cf)) if cf else None, fr.get("n"), fr.get("janky"),
+            fr.get("build_p90"), fr.get("build_p99"), fr.get("raster_p90"), fr.get("raster_p99"),
+            ph.get("pss_mb_max"), ph.get("key_only_tiles_end"), ph.get("dropped_units_end")))
+    with open(os.path.join(d, "cctv_grid.json"), "w") as f:
+        json.dump(out, f, indent=1)
     print("\nPSS max %s MB (median %s), device MemAvailable min %s MB, %d samples; minutes %s" % (
         out["pss_mb_max"], out["pss_mb_median"], out["device_avail_mb_min"], len(mem), minutes))
     if big:

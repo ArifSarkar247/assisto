@@ -42,6 +42,17 @@ String bkTime(BuildContext context, String iso) {
       DateTime(local.year, local.month, local.day, local.hour, local.minute));
 }
 
+/// design-14-37: the time split for the booking row — "10:30" big and
+/// "AM" small under it, so every name starts at the same place.
+(String, String) bkTimeParts(BuildContext context, String iso) {
+  final dt = DateTime.tryParse(iso);
+  if (dt == null) return ('', '');
+  final l = dt.toUtc().add(const Duration(hours: 6)); // Asia/Dhaka
+  final d = DateTime(l.year, l.month, l.day, l.hour, l.minute);
+  final loc = appDateLocale(context);
+  return (DateFormat('h:mm', loc).format(d), DateFormat('a', loc).format(d));
+}
+
 /// The Dhaka calendar day of an ISO start.
 DateTime bkDhakaDay(String iso) {
   final dt = DateTime.tryParse(iso);
@@ -204,37 +215,41 @@ class BkBookingTile extends StatelessWidget {
         : bkMap(b['business'])['name']?.toString() ?? '';
     final staff = (b['staff'] ?? '').toString();
     final ds = DsTokens.of(context);
+    final status = (b['status'] ?? '').toString();
+    final (hm, ampm) = bkTimeParts(context, (b['start'] ?? '').toString());
+    final channel = business ? bkChannelText(t, (b['channel'] ?? '').toString()) : '';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.xs),
       child: DsSurface(
         onTap: onTap,
         padding: const EdgeInsets.all(Gap.md),
+        // design-14-37: a request waiting for the owner gets a coloured edge
+        borderColor: business && status == 'requested' ? ds.primary : null,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 40),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              // the time, big and tight; grows with the font (was a fixed
-              // 76 dp box that cut "10:30 AM" at 200%)
+              // the time in its own column: "10:30" big, "AM" small under it
+              // (one width for every row; grows with the font, never cut)
               ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 64, maxWidth: 110),
-                child: Text(bkTime(context, (b['start'] ?? '').toString()),
-                    style: AType.titleMedium.copyWith(
-                        color: ds.primaryInk, fontWeight: FontWeight.w800, letterSpacing: -0.2)),
+                constraints: const BoxConstraints(minWidth: 60, maxWidth: 96),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(hm,
+                      style: AType.titleMedium.copyWith(
+                          color: ds.primaryInk, fontWeight: FontWeight.w800, letterSpacing: -0.2)),
+                  if (ampm.isNotEmpty)
+                    Text(ampm, style: AType.bodySmall.copyWith(color: ds.muted)),
+                ]),
               ),
               const SizedBox(width: Gap.sm),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(who, style: AType.bodyLarge.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
-                  Text([b['service'] ?? '', if (staff.isNotEmpty) staff].join(' · '),
+                  Text([b['service'] ?? '', if (staff.isNotEmpty) staff, if (channel.isNotEmpty) channel].join(' · '),
                       style: AType.bodyMedium.copyWith(color: ds.muted)),
                   if (!business)
                     Text((b['when'] ?? '').toString(), style: AType.bodySmall.copyWith(color: ds.muted)),
                   const SizedBox(height: Gap.xs),
-                  Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
-                    BkStatusChip((b['status'] ?? '').toString()),
-                    if (business)
-                      Text(bkChannelText(t, (b['channel'] ?? '').toString()),
-                          style: Theme.of(context).textTheme.bodySmall),
-                  ]),
+                  BkStatusChip(status),
                 ]),
               ),
               Icon(Icons.chevron_right_rounded, color: ds.muted),
