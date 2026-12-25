@@ -67,20 +67,41 @@ class GuideServiceCard extends StatelessWidget {
           child: Icon(guideServiceIcon(service), color: meta.tint),
         ),
         title: Text(service.name,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
-        subtitle: service.portal.isEmpty
-            ? null
-            : Padding(
-                padding: const EdgeInsets.only(top: 2),
-                // a domain must never break mid-word: one line, scale to fit
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(service.portal,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        // design-1-batch-c: what is inside before opening ("5 steps · 6
+        // papers", and how many papers are ready); the domain is grey text,
+        // not link-blue (it was not a link in the closed card).
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: Gap.xxs),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(
+              [
+                if (service.steps.isNotEmpty) tr.dbcGuideSteps(ld(context, service.steps.length)),
+                if (service.docs.isNotEmpty)
+                  checkedDocs.isEmpty
+                      ? tr.dbcGuidePapers(ld(context, service.docs.length))
+                      : tr.dbcGuidePapersReady(
+                          ld(context, checkedDocs.where((i) => i < service.docs.length).length),
+                          ld(context, service.docs.length)),
+              ].join(' · '),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: scheme.ds.text, fontWeight: FontWeight.w600),
+            ),
+            if (service.portal.isNotEmpty)
+              // a domain must never break mid-word: one line, scale to fit
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.language_rounded, size: 13, color: scheme.ds.muted),
+                  const SizedBox(width: Gap.xxs),
+                  Text(service.portal,
                       maxLines: 1,
-                      style: TextStyle(fontSize: 12, color: scheme.primary)),
-                ),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.ds.muted)),
+                ]),
               ),
+          ]),
+        ),
         trailing: IconButton(
           tooltip: bookmarked ? tr.guideRemoveBookmark : tr.guideSave,
           icon: Icon(bookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,

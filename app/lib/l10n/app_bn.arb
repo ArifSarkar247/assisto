@@ -26893,5 +26893,20 @@
   "dzFoodProtein": "প্রোটিন",
   "dzFoodFat": "চর্বি",
   "dzFoodCarb": "শর্করা",
-  "dzBkPickServiceHint": "একটি সেবা বাছলে খালি সময়গুলো দেখাবে।"
+  "dzBkPickServiceHint": "একটি সেবা বাছলে খালি সময়গুলো দেখাবে।",
+  "dbcMoreNearbyTip": "আরও: কাছাকাছি জায়গা ও পরামর্শ",
+  "dbcLess": "কম দেখান",
+  "dbcQtStepTool": "১. কী করবেন, বেছে নিন",
+  "dbcQtStepText": "২. আপনার লেখা দিন",
+  "dbcVaultAddFirst": "প্রথম কাগজ যোগ করুন",
+  "dbcVaultRenewTitle": "নবায়ন করতে হবে",
+  "dbcVaultExpiredN": "{n}টির মেয়াদ শেষ",
+  "dbcVaultSoonN": "{n}টি ৯০ দিনের মধ্যে শেষ হবে",
+  "dbcGuideSteps": "{n}টি ধাপ",
+  "dbcGuidePapers": "{n}টি কাগজ",
+  "dbcGuidePapersReady": "{total}টির মধ্যে {done}টি কাগজ তৈরি",
+  "dbcStudentOffline": "নেট নেই — শেষবার যা দেখেছিলেন তা-ই দেখাচ্ছি। নেট ফিরলে তবেই বদল সেভ হবে।",
+  "dbcToday": "আজ",
+  "dbcWedGuestAnswers": "অতিথিদের উত্তর ({n} জনকে দাওয়াত)",
+  "dbcWedNextJobs": "সামনের কাজ"
 }
