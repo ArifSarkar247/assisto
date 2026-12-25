@@ -155,7 +155,7 @@
           0.202
         ],
         "meva_false_per_hour": 0.0,
-        "run": "51703399865",
+        "run": "51741304585",
         "model": "bench only: optical-flow head + X3D-XS head, threshold picked on dev; recall too low to ship"
       }
     },
@@ -174,7 +174,7 @@
           0.267
         ],
         "meva_false_per_hour": 2.0,
-        "run": "51703399865",
+        "run": "51741304585",
         "model": "bench only: pose head + X3D-XS head, threshold picked on dev"
       }
     },
@@ -193,7 +193,7 @@
           0.905
         ],
         "meva_per_hour": 264.0,
-        "run": "51703399865",
+        "run": "51741304585",
         "note": "hands go to pockets all the time: 264 times per camera-hour on ordinary CCTV"
       }
     }
