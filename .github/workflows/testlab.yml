@@ -354,8 +354,18 @@ jobs:
           TIMEOUT: ${{ inputs.robo_timeout }}
           BUCKET_IN: ${{ inputs.results_bucket }}
           BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
+          CALL_PROOF_B_PHONE: ${{ secrets.CALL_PROOF_B_PHONE }}
+          CALL_PROOF_B_PASSWORD: ${{ secrets.CALL_PROOF_B_PASSWORD }}
         run: |
           set -uo pipefail
+          echo "::add-mask::$CALL_PROOF_B_PHONE"
+          echo "::add-mask::$CALL_PROOF_B_PASSWORD"
+          # The script calls test account B and waits for the live call
+          # screen: keep B "app open" (presence poll, never answers), else
+          # the server ends the call at once as "offline" (run 51854908684).
+          python3 tools/testlab/callee_keeper.py --every 8 --max-seconds 5400 &
+          KEEPER=$!
+          trap 'kill $KEEPER 2>/dev/null || true' EXIT
           # G3: input, else repo variable, else Test Lab's default bucket
           BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
           echo "results bucket: ${BUCKET:-Test Lab default}"

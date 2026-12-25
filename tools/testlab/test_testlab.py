@@ -221,6 +221,30 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("testlab-summary.md", raw)
         self.assertIn("assisto-247", raw)
 
+    def test_callee_b_is_kept_reachable_during_robo(self):
+        # run 51854908684: B offline -> server ended the call as "offline",
+        # tl_call_hangup never appeared. The Robo step keeps B present.
+        raw = open(os.path.join(ROOT, ".github", "workflows", "testlab.yml")).read()
+        robo = raw[raw.index("- name: Run Robo on the matrix"):]
+        robo = robo[:robo.index("- name: Fetch per-device logcats")]
+        self.assertIn("tools/testlab/callee_keeper.py", robo)
+        for s in ("CALL_PROOF_B_PHONE", "CALL_PROOF_B_PASSWORD"):
+            self.assertIn("secrets." + s, robo)
+        self.assertLess(robo.index("callee_keeper.py"), robo.index("run_matrix physical"))
+
+    def test_callee_keeper_without_credentials_is_a_quiet_no_op(self):
+        import callee_keeper
+        old = {k: os.environ.pop(k, None) for k in ("CALL_PROOF_B_PHONE", "CALL_PROOF_B_PASSWORD")}
+        try:
+            self.assertEqual(callee_keeper.main(["--max-seconds", "0"]), 0)
+        finally:
+            for k, v in old.items():
+                if v is not None:
+                    os.environ[k] = v
+        src = open(os.path.join(HERE, "callee_keeper.py")).read()
+        self.assertNotIn("/accept", src)   # never answers
+        self.assertNotIn("decline", src.split('"""', 2)[2])
+
 
 class GapG5CoverTest(unittest.TestCase):
     """G5: the x86 APK must not change which API levels count as covered."""
