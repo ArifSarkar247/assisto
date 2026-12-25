@@ -1,0 +1,14 @@
+{
+ "_doc": "cctv-d: the human look at the MEVA alerts the ledger scores FALSE (MEVA tracks are activity-centric, so a person nobody annotated counts as false). Key = camera (end of the clip id), value = {alert second: person | false | unclear}. person = a real person's feet inside the zone at that second; unclear is counted as false. From the contact sheets (cctv-behave-thumbs) of cctv-behave run 51791506223 (main as of 25 Dec), read by eye (same calls as the 25 Dec look in CCTV_BENCH_24DEC_BN.md 3ক: held-out 19/22, development 24/25); compare.py uses it for the 'checked' precision and lists every false-scored alert that has no entry here as 'unchecked' (to be drawn by the rescore workflow's thumbs job and added).",
+ "G506": {"62.0": "person", "134.0": "unclear", "283.0": "person"},
+ "G339": {"4.0": "person", "64.7": "person", "247.3": "person"},
+ "G330": {"197.0": "person"},
+ "G421": {"4.3": "person", "64.3": "person", "124.3": "person", "184.3": "person", "296.0": "person"},
+ "G424": {"20.3": "false", "202.0": "false", "264.3": "false"},
+ "G638": {"67.0": "person"},
+ "G299": {"44.0": "person", "189.3": "person"},
+ "G423": {"16.0": "person", "146.7": "person", "289.7": "person"},
+ "G436": {"185.0": "person"},
+ "G336": {"2.0": "person", "67.7": "person", "244.0": "person"},
+ "G328": {"9.0": "person", "74.0": "person"}
+}

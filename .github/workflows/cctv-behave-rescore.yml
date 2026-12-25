@@ -1,0 +1,104 @@
+name: CCTV behaviour bench - rescore cached features (light)
+
+# cctv-d: replays the MEVA features cached by an earlier full cctv-behave run
+# (its behave-feats-meva_* artifacts, kept 5 days) through THIS branch's alert
+# code - no media, no model, minutes instead of hours. The full cctv-behave
+# run is still the proof; this is only for trying rule settings quickly.
+# The contact sheets (thumbs) fetch the openly licensed MEVA clips on the
+# runner, draw every alert the ledger scores false, and delete the clips.
+on:
+  push:
+    branches: ["ci/cctv-d", "ci/cctv-d-*"]
+    paths:
+      - "tools/cctvacc/behave/**"
+      - "edge/shopbox/shopbox/analyzer.py"
+      - "edge/shopbox/shopbox/stillspot.py"
+      - ".github/workflows/cctv-behave-rescore.yml"
+  workflow_dispatch:
+    inputs:
+      feats_run:
+        description: "cctv-behave run id whose behave-feats-meva_* artifacts to replay"
+        required: false
+        default: "51791506223"
+      thumbs:
+        description: "settings to draw contact sheets for (comma separated; empty = none)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cctv-behave-rescore-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FEATS_RUN: ${{ github.event.inputs.feats_run || '51791506223' }}
+  THUMBS: ${{ github.event.inputs.thumbs || 'main,after,still_zoom_m05,still_all_m05,k3of4,k3of5,k2of3,zoom_m05_k3of4,zoom_m05_k3of5,all_m05_k3of5' }}
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Shop Box runtime deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: behave-feats-meva_*
+          path: feats
+          run-id: ${{ env.FEATS_RUN }}
+          github-token: ${{ github.token }}
+      - name: Score (MEVA: intrusion / crowd / night; development / held-out)
+        run: |
+          set -o pipefail
+          ls -R feats | head -30
+          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json | tee behave.txt
+          python tools/cctvacc/behave/compare.py --result behave.json --base main | tee compare.txt
+          { echo '## Rescore (MEVA features of run ${{ env.FEATS_RUN }})'; echo; sed -n '/^| type/,$p' behave.txt; echo; echo '```'; cat compare.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cctv-behave-rescore
+          path: |
+            behave.json
+            behave.txt
+            compare.txt
+          retention-days: 7
+
+  thumbs:
+    needs: score
+    if: ${{ (github.event.inputs.thumbs || 'main,after') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r edge/shopbox/requirements.txt pyyaml==6.0.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: cctv-behave-rescore
+          path: res
+      - name: MEVA clips (checked) + sheets, clips deleted after
+        run: |
+          python tools/cctvacc/behave/fetch_sets.py --set meva --out "$RUNNER_TEMP/media" --list items.json
+          python tools/cctvacc/behave/thumbs.py --result res/behave.json --items items.json --out thumbs \
+            --settings "$THUMBS" --unchecked
+          rm -rf "$RUNNER_TEMP/media"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cctv-behave-rescore-thumbs
+          path: thumbs
+          retention-days: 5

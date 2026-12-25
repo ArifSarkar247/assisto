@@ -40,7 +40,13 @@ def main(argv=None) -> int:
     ap.add_argument("--items", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--settings", default="before,after")
+    ap.add_argument("--unchecked", action="store_true",
+                    help="cctv-d: only false-scored alerts not yet in adjudication.json")
     a = ap.parse_args(argv)
+    adj = {}
+    if a.unchecked:
+        from compare import look
+        adj = json.load(open(os.path.join(HERE, "adjudication.json"), encoding="utf-8"))
     os.makedirs(a.out, exist_ok=True)
     res = json.load(open(a.result, encoding="utf-8"))
     items = {i["id"]: i for i in json.load(open(a.items, encoding="utf-8"))}
@@ -58,6 +64,8 @@ def main(argv=None) -> int:
                     gts[c["id"]] = meva_gt(it, it.get("w") or 1920, it.get("h") or 1072)
                 gt = gts[c["id"]]
                 for t in c.get("fp_times", []):
+                    if a.unchecked and (typ != "intrusion" or look(adj, c["id"], t)):
+                        continue
                     f = frame_at(it["path"], t)
                     if f is None:
                         continue
