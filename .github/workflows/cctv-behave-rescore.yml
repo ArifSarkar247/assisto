@@ -56,7 +56,7 @@ jobs:
           path: feats
           run-id: ${{ env.FEATS_RUN }}
           github-token: ${{ github.token }}
-      - name: Score (MEVA: intrusion / crowd / night; development / held-out)
+      - name: "Score (MEVA - intrusion, crowd, night; development and held-out)"
         run: |
           set -o pipefail
           ls -R feats | head -30
