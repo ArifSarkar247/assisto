@@ -131,6 +131,19 @@ extension VehicleApi on ApiClient {
 
   Future<Map<String, dynamic>> vehMaintenance() => getJson('/vehicle/maintenance');
 
+  // tracker-wizard (mockup 29): capability table, per-model SMS plan (the
+  // server picks DNS name vs IP), owner-only live status for steps 6-7.
+  Future<Map<String, dynamic>> vehWizardModels() => getJson('/vehicle/wizard/models');
+
+  Future<Map<String, dynamic>> vehWizardPlan(String model, String operator,
+          {String password = ''}) =>
+      getJson('/vehicle/wizard/plan?model=${Uri.encodeQueryComponent(model)}'
+          '&operator=${Uri.encodeQueryComponent(operator)}'
+          '${password.isEmpty ? '' : '&password=${Uri.encodeQueryComponent(password)}'}');
+
+  Future<Map<String, dynamic>> vehWizardStatus(int id) =>
+      getJson('/vehicle/wizard/status/$id');
+
   Future<Map<String, dynamic>> vehSetupGuide(String brand, String operator,
           {String password = ''}) =>
       getJson('/vehicle/setup-guide?brand=$brand&operator=$operator'

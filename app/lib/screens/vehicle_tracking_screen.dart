@@ -9,6 +9,7 @@ import '../ds/ds.dart';
 import '../vehicle/veh_format.dart';
 import '../vehicle/vehicle_api.dart';
 import '../vehicle/veh_setup.dart'; // veh100
+import '../vehicle/tracker_wizard.dart'; // tracker-wizard
 import '../widgets/skeleton.dart';
 import '../widgets/cv_empty.dart';
 import '../widgets/where_to_buy.dart'; // chipbuy
@@ -60,7 +61,17 @@ class _VehicleTrackingScreenState extends State<VehicleTrackingScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
+  // tracker-wizard (mockup 29): "Add a tracker" is the 7-step self-setup
+  // wizard; "Other model / not sure" there opens the pair-by-ID sheet below.
   Future<void> _pair() async {
+    final r = await Navigator.push<TwResult>(
+        context, MaterialPageRoute(builder: (_) => const TrackerWizardScreen()));
+    if (!mounted) return;
+    if (r == TwResult.otherModel) return _pairById();
+    _load(); // added, or left half-way (a pending tracker shows its setup again)
+  }
+
+  Future<void> _pairById() async {
     final ok = await showAppSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -480,7 +491,7 @@ class _PairTrackerSheetState extends State<PairTrackerSheet> {
         for (final o in kVehOperators)
           ChoiceChip(
             materialTapTargetSize: MaterialTapTargetSize.padded,
-            label: Text(vehOperatorLabel(o)),
+            label: Text(vehOperatorLabel(tr, o)),
             selected: _operator == o,
             onSelected: (_) => setState(() => _operator = o),
           ),

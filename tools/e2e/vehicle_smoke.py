@@ -25,6 +25,11 @@ SETTINGS = '''from assisto_backend.settings_test import *  # noqa
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": %r, "OPTIONS": {"timeout": 20}}}
 ALLOWED_HOSTS = ["testserver", "127.0.0.1", "localhost"]
+# tracker-wizard: the wizard's server SMS must name THIS listener
+TRACKER_PUBLIC_IP = "127.0.0.1"
+TRACKER_PUBLIC_PORT = %d
+TRACKER_DNS_HOST = "localhost"
+TRACKER_DNS_READY = False
 '''
 
 RESULTS = []
@@ -44,7 +49,7 @@ def main():
         sys.exit("refusing the production tracker port")
     os.makedirs(a.dir, exist_ok=True)
     with open(os.path.join(a.dir, "e2e_vehicle_settings.py"), "w") as f:
-        f.write(SETTINGS % os.path.join(a.dir, "vehicle.sqlite3"))
+        f.write(SETTINGS % (os.path.join(a.dir, "vehicle.sqlite3"), a.port))
     sys.path[:0] = [a.dir, BACKEND]
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([a.dir, BACKEND]),
                DJANGO_SETTINGS_MODULE="e2e_vehicle_settings")
@@ -92,6 +97,56 @@ def main():
                  format="json")
     check("watch_pair_requested", r.status_code == 201, status=r.status_code)
     watch_id = r.data["watch"]["id"] if r.status_code == 201 else 0
+
+    # tracker-wizard (mockup 29): a second customer sets up two trackers with
+    # the wizard API only — model + SIM operator -> the setup SMS -> bind the
+    # device id. The simulated devices then dial EXACTLY the address and port
+    # written in the wizard's server SMS (IP mode for the ST-906; DNS mode for
+    # the GT06N once the lead's switch is on). No SMS is sent by anyone.
+    import re as _re
+    from unittest import mock as _mock
+    from django.test import override_settings
+    sms_gw = _mock.patch("core.sms_service.send_sms").start()
+    wiz = User.objects.create_user(name="Wizard", phone="01710009002", password="pw")
+    wiz.ai_credits = 1000
+    wiz.save()
+    stranger = User.objects.create_user(name="Stranger", phone="01710009003", password="pw")
+    wapi, sapi = APIClient(), APIClient()
+    wapi.force_authenticate(wiz)
+    sapi.force_authenticate(stranger)
+    m = wapi.get("/api/v1/vehicle/wizard/models").data
+    check("wizard_models", [x["id"] for x in m["models"]][:3] == ["st906", "st901", "st903"]
+          and len(m["operators"]) == 5 and m["sends_sms"] is False)
+    p906 = wapi.get("/api/v1/vehicle/wizard/plan?model=st906&operator=gp").data
+    sms906 = [x["sms"] for x in p906["steps"]]
+    check("wizard_st906_sms", sms906 == ["8030000 gpinternet", "8040000 127.0.0.1 %d" % a.port,
+                                         "7100000"] and p906["server"]["kind"] == "ip",
+          sms=sms906)
+    with override_settings(TRACKER_DNS_READY=True):
+        pgt = wapi.get("/api/v1/vehicle/wizard/plan?model=gt06n&operator=teletalk").data
+    smsgt = [x["sms"] for x in pgt["steps"]]
+    check("wizard_gt06n_dns_sms_apn_teletalk",
+          smsgt[:2] == ["APN,wap#", "SERVER,1,localhost,%d,0#" % a.port]
+          and pgt["apn"] == "wap" and pgt["server"]["kind"] == "dns", sms=smsgt)
+    m906 = _re.match(r"^804\d{4} (\S+) (\d+)$", sms906[1])
+    mgt = _re.match(r"^SERVER,1,([^,]+),(\d+),0#$", smsgt[1])
+    wiz_dev = {"st906": ("9170012345", p906["protocol"], (m906.group(1), int(m906.group(2)))),
+               "gt06n": (luhn_imei("35933907700417"), pgt["protocol"],
+                         (mgt.group(1), int(mgt.group(2))))}
+    wiz_ids = {}
+    for k, (dev, proto, _addr) in wiz_dev.items():
+        r = wapi.post("/api/v1/vehicle/trackers", {"imei": dev, "name": k, "protocol": proto},
+                      format="json")
+        check("wizard_bind_" + k, r.status_code == 201, status=r.status_code)
+        wiz_ids[k] = r.data["tracker"]["id"]
+        st = wapi.get("/api/v1/vehicle/wizard/status/%d" % wiz_ids[k]).data
+        check("wizard_wait_pending_" + k, st["state"] == "pending" and not st["connected"])
+    r = sapi.post("/api/v1/vehicle/trackers", {"imei": "9170012345", "protocol": "h02"},
+                  format="json")
+    check("wizard_stranger_cannot_bind", r.status_code == 409, status=r.status_code)
+    check("wizard_stranger_cannot_see",
+          sapi.get("/api/v1/vehicle/trackers").data["trackers"] == [] and
+          sapi.get("/api/v1/vehicle/wizard/status/%d" % wiz_ids["st906"]).status_code == 404)
 
     srv = subprocess.Popen([sys.executable, "-m", "tracker", "--host", "127.0.0.1",
                             "--port", str(a.port), "--settings", "e2e_vehicle_settings"],
@@ -158,7 +213,17 @@ def main():
                   any(c.startswith("UPLOAD,") for c in wd.commands) and
                   "LZ,1,6" in wd.commands, cmds=wd.commands)
             check("watch_never_got_a_listen_command", wd.forbidden_seen == [])
-            for d in (g, h, k, t, bad, wd):
+            # tracker-wizard devices dial the address in their server SMS
+            wh = H02Device(wiz_dev["st906"][0])
+            await wh.connect(*wiz_dev["st906"][2])
+            wg = GT06Device(wiz_dev["gt06n"][0])
+            await wg.connect(*wiz_dev["gt06n"][2])
+            check("wizard_gt06n_login_via_dns_name", await wg.login())
+            for p in path[-3:]:
+                await wh.fix(p["lat"], p["lng"], 0, False, p["at"])
+                await wg.fix(p["lat"], p["lng"], 0, False, p["at"])
+            await asyncio.sleep(3.0)
+            for d in (g, h, k, t, bad, wd, wh, wg):
                 await d.close()
             return len(path)
 
@@ -189,6 +254,11 @@ def main():
               KidsWatchPosition.objects.filter(watch_id=watch_id).count() >= 5)
         check("watch_sos_family_alert",
               FamilyAlert.objects.filter(user=owner, kind="sos").exists())
+        for k, tid in wiz_ids.items():
+            st = wapi.get("/api/v1/vehicle/wizard/status/%d" % tid).data
+            check("wizard_connected_" + k, st["state"] == "paired" and st["connected"]
+                  and st["has_fix"] and st["setup_s"] is not None, status=st)
+        check("wizard_no_sms_sent", not sms_gw.called)
         check("tracker_still_running", srv.poll() is None)
     finally:
         srv.terminate()

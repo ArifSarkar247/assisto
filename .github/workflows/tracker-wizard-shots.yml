@@ -1,0 +1,49 @@
+# tracker-wizard (mockup 29): renders the REAL wizard screens (bn + en,
+# light + dark) for a side-by-side check against the approved mockup PNGs in
+# owner_actions/mockups/29_tracker_*. Fake API, fake SMS launcher; never
+# deploys or sends anything.
+name: tracker-wizard-shots
+
+on:
+  push:
+    branches: ['ci/mock-29-*']
+    paths:
+      - 'app/lib/vehicle/tracker_wizard*.dart'
+      - 'app/test/tracker_wizard*.dart'
+      - '.github/workflows/tracker-wizard-shots.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: tracker-wizard-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: render the wizard
+        working-directory: app
+        env:
+          TW_SHOTS: '1'
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/shots
+        run: |
+          flutter pub get && flutter gen-l10n
+          export FLUTTER_ROOT="$(dirname "$(dirname "$(command -v flutter)")")"
+          flutter test --no-pub test/tracker_wizard_shots_test.dart test/tracker_wizard_test.dart test/code128_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracker-wizard-real-png
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: warn
+          retention-days: 7

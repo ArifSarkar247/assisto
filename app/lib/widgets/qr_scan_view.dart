@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:zxing2/qrcode.dart';
 
+import 'code128.dart';
+
 /// circle-extras (row 50) — a small QR scanner with NO new native code: the
 /// app's existing `camera` plugin streams frames and the pure-Dart zxing2
 /// decoder reads the luminance (Y) plane in a background isolate (~3 frames
@@ -18,7 +20,11 @@ class QrScanView extends StatefulWidget {
     required this.onCode,
     required this.onUnavailable,
     this.size = 260,
+    this.barcodes = false,
   });
+
+  /// tracker-wizard: also read 1-D CODE 128 barcodes (tracker labels).
+  final bool barcodes;
 
   /// Called ONCE with the first decoded text.
   final ValueChanged<String> onCode;
@@ -76,7 +82,7 @@ class _QrScanViewState extends State<QrScanView> {
     _busy = true;
     final p = img.planes.first;
     final frame = YFrame(Uint8List.fromList(p.bytes), img.width, img.height, p.bytesPerRow);
-    compute(decodeQrFrame, frame).then((text) {
+    compute(widget.barcodes ? decodeQrOrBarcodeFrame : decodeQrFrame, frame).then((text) {
       if (text != null && !_done && mounted) {
         _done = true;
         widget.onCode(text);
@@ -183,4 +189,28 @@ String? decodeQrFrame(YFrame f) {
   } catch (_) {
     return null;
   }
+}
+
+/// PURE (tests + isolate): a QR text, else a CODE 128 barcode crossed by one
+/// of a few horizontal or vertical lines through the middle of [f] (the
+/// camera frame is sideways in portrait, so both directions are read).
+String? decodeQrOrBarcodeFrame(YFrame f) {
+  final qr = decodeQrFrame(f);
+  if (qr != null) return qr;
+  return decodeBarcodeFrame(f);
+}
+
+String? decodeBarcodeFrame(YFrame f) {
+  for (final frac in const [0.5, 0.42, 0.58, 0.34, 0.66]) {
+    final y = (f.height * frac).floor().clamp(0, f.height - 1);
+    final off = y * f.rowStride;
+    final row = List<int>.generate(f.width, (x) => f.bytes[off + x]);
+    final r = decodeCode128Line(row);
+    if (r != null) return r;
+    final x = (f.width * frac).floor().clamp(0, f.width - 1);
+    final col = List<int>.generate(f.height, (yy) => f.bytes[yy * f.rowStride + x]);
+    final c = decodeCode128Line(col);
+    if (c != null) return c;
+  }
+  return null;
 }

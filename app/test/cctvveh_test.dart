@@ -373,6 +373,11 @@ void main() {
     expect(find.byType(FloatingActionButton), findsNothing, reason: 'one CTA when empty');
     await _tap(tester, find.byKey(const ValueKey('cv-empty-primary')));
     clock.tap('pair tracker');
+    // tracker-wizard: the CTA opens the 7-step wizard; this test times the
+    // pair-by-ID path ("Another model, or not sure"). The wizard path is timed
+    // in tracker_wizard_test.dart.
+    await _tap(tester, find.byKey(const ValueKey('tw-other-model')));
+    clock.tap('another model / not sure');
 
     clock.read('pair form');
     await tester.enterText(find.widgetWithText(TextField, en.vehImeiLabel), '359339077003915');
@@ -415,6 +420,7 @@ void main() {
     await tester.pumpWidget(_app(const VehicleTrackingScreen(), api: api));
     await _settle(tester);
     await _tap(tester, find.byKey(const ValueKey('cv-empty-primary')));
+    await _tap(tester, find.byKey(const ValueKey('tw-other-model'))); // tracker-wizard
     await tester.enterText(find.widgetWithText(TextField, en.vehImeiLabel), '8160528336');
     await _tap(tester, find.byKey(const ValueKey('veh-pair-submit')));
     await _settle(tester, 20);

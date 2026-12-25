@@ -139,6 +139,18 @@ MAP_TILE_ATTRIBUTION = os.getenv("MAP_TILE_ATTRIBUTION",
                                  "© MapTiler © OpenStreetMap contributors")
 MAP_TILE_MAX_ZOOM = int(os.getenv("MAP_TILE_MAX_ZOOM", "19"))
 
+# tracker-wizard (mockup 29, owner inbox 013): the address the "Add a tracker"
+# wizard puts in the server SMS. The DNS name is used ONLY for models that
+# accept a domain AND only after the lead has checked that the A record
+# exists (`manage.py tracker_dns_check`) and set TRACKER_DNS_READY=1 in the
+# server env; until then every model gets the IP. Both reach the SAME
+# listener (`python -m tracker`, TRACKER_PUBLIC_PORT). Owner step:
+# owner_actions/TRACKER_DNS_OWNER_STEP_BN.md.
+TRACKER_PUBLIC_IP = os.getenv("TRACKER_PUBLIC_IP", "16.4.105.173")
+TRACKER_PUBLIC_PORT = int(os.getenv("TRACKER_PUBLIC_PORT", "5023"))
+TRACKER_DNS_HOST = os.getenv("TRACKER_DNS_HOST", "gps.lifeassisto.com")
+TRACKER_DNS_READY = env_bool("TRACKER_DNS_READY", False)
+
 # ---- halaladz ---- HalalAdz partner integration (core/halaladz.py). The shared
 # HMAC secret lives ONLY in the server's secrets env file (never in git). Empty
 # = the whole HalalAdz link + notify + support feature is OFF (503/disabled).
