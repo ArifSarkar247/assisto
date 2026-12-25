@@ -2303,7 +2303,9 @@ class IntegrationSaveView(_OwnerOnly):
         from . import integrations
         try:
             integrations.save(slug, request.data or {})
-        except ValueError:
+        except ValueError as e:
+            if str(e) == "bad choice":   # qfkeys: a drop-down value not in its list
+                return Response({"detail": "invalid"}, status=status.HTTP_400_BAD_REQUEST)
             return Response({"detail": "unknown"}, status=status.HTTP_404_NOT_FOUND)
         log(request.user, "integration.save", slug=slug)  # never log secret values
         return Response({"ok": True})

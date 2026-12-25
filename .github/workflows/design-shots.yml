@@ -1,0 +1,75 @@
+# design-14-37 (owner rule: a visible UI change needs a mockup + the owner's
+# "yes" BEFORE it reaches main). Renders the same gallery screens of
+# test/screenshots_test.dart twice — on main ("before") and on this design
+# branch ("after") — then joins each pair into one BEFORE | AFTER owner
+# mockup (test/mockups/design_compare_test.dart). Artifact: design-mockups
+# (the PNGs that go to owner_actions/mockups/). Never deploys anything.
+name: design-shots
+
+on:
+  push:
+    branches: ['ci/design-1*']
+  workflow_dispatch:
+
+concurrency:
+  group: design-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SHOTS: p1_agent_home,p1_agent_first_run,p1_agent_inbox,p1_agent_chat,photo_studio_free_empty,photo_studio_free_enhanced,photo_studio_pb_cards,bkg_first_run,bkg_today,bkg_book_pick,food_cal,food_cal_empty,food_cal_fail
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: after
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: before
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: before (main) — gallery shots
+        continue-on-error: true
+        working-directory: before/app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/before
+          ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
+        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+      - name: after (this branch) — gallery shots
+        working-directory: after/app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/after
+          ASSISTO_SHOT_ONLY: ${{ env.SHOTS }}
+        run: flutter pub get && flutter gen-l10n && flutter test --no-pub test/screenshots_test.dart
+      - name: join before | after into owner mockups
+        working-directory: after/app
+        env:
+          ASSISTO_CMP_BEFORE: ${{ runner.temp }}/before
+          ASSISTO_CMP_AFTER: ${{ runner.temp }}/after
+          ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
+        run: flutter test --no-pub test/mockups/design_compare_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-mockups
+          path: ${{ runner.temp }}/mockups
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-shots-raw
+          path: |
+            ${{ runner.temp }}/before
+            ${{ runner.temp }}/after
+          if-no-files-found: ignore
+          retention-days: 7
