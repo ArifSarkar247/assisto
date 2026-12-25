@@ -158,7 +158,7 @@ class IpCamPipeline {
     if (!gate.accept(au, _q.length)) {
       if (_q.length >= gate.maxBacklog) {
         _q.clear();
-        final d = dec;
+        final Object d = dec; // SoftwareChoice is not an IpDecoder subtype
         if (d is SoftwareChoice && shouldUseSoftware(allowed: allowSoftware, software: d.software, overflow: true)) {
           // reopen on the software decoder at the next key picture
           d.software = true;
