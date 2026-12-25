@@ -22,6 +22,21 @@
 </form></td></tr>{% endfor %}
 </tbody></table></div>
 {% else %}<p class="empty">{{ T.mkt_no_sellers }}</p>{% endif %}
+<h3>{{ T.mkt_docs }} ({{ stats.docs }}){% if stats.docs_overdue %} <span class="pill spons">{{ T.mkt_doc_overdue_n }}: {{ stats.docs_overdue }}</span>{% endif %}</h3>
+<p class="mut small">{{ T.mkt_docs_intro }} {% if not sms_ready %}<b>{{ T.mkt_docs_no_sms }}</b>{% endif %}</p>
+{% if docs %}
+<div class="card tbl"><table><thead><tr><th>ID</th><th>{{ T.mkt_seller }}</th><th>{{ T.mkt_doc_step }}</th><th>{{ T.mkt_doc_files }}</th><th>{{ T.status }}</th><th></th></tr></thead><tbody>
+{% for d in docs %}<tr><td>#{{ d.id }}</td>
+<td><b>{{ d.seller.business.shop_name|default:"—" }}</b> · {{ d.seller.user.name|default:"—" }} · <a href="/owner/users/{{ d.seller.user_id }}">#{{ d.seller.user_id }} ›</a><br><span class="mut small">{{ d.submitted_at|date:"Y-m-d H:i" }}</span> · {% if d.overdue %}<b class="pill spons">{{ T.mkt_doc_wait }} {{ d.wait_h }} h &gt; {{ review_hours }} h</b>{% else %}<span class="small">{{ T.mkt_doc_wait }} {{ d.wait_h }} h</span>{% endif %}</td>
+<td>{% if d.step == 'nid' %}{{ T.mkt_doc_nid }}{% elif d.step == 'trade' %}{{ T.mkt_doc_trade }} <span class="mut small">({{ T.mkt_doc_optional }})</span>{% elif d.step == 'shop_photo' %}{{ T.mkt_doc_shop }}{% elif d.step == 'wallet' %}{{ T.mkt_doc_wallet }}{% else %}{{ d.step }}{% endif %}</td>
+<td>{% if d.step == 'wallet' %}{{ d.wallet_provider }} · {{ d.wallet_full|default:"—" }}<br><span class="mut small">{% if d.wallet_proven_at %}{{ T.mkt_doc_sms_ok }}{% else %}{{ T.mkt_doc_sms_wait }}{% endif %}</span>{% else %}{% if d.file1 %}<a href="/owner/market/docs/{{ d.id }}/file/1" target="_blank" rel="noopener">{{ T.mkt_doc_open }} 1</a>{% endif %}{% if d.file2 %} · <a href="/owner/market/docs/{{ d.id }}/file/2" target="_blank" rel="noopener">{{ T.mkt_doc_open }} 2</a>{% endif %}{% if not d.n_files %}—{% endif %}{% endif %}</td>
+<td>{{ d.state }}</td>
+<td><form method="post" action="/owner/market/docs/{{ d.id }}/act" class="inline">{% include "owner/_csrf.html" %}<input name="note" placeholder="{{ T.mkt_doc_reason }}" maxlength="300">
+{% if d.can_approve %}<button class="btn primary" name="decision" value="approved">{{ T.mkt_approve }}</button>{% endif %}
+<button class="btn ghost" name="decision" value="rejected">{{ T.mkt_reject }}</button>
+</form></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">{{ T.mkt_no_docs }}</p>{% endif %}
 <h3>{{ T.mkt_reports }}</h3>
 {% if reports %}
 <div class="card tbl"><table><thead><tr><th>ID</th><th>{{ T.time }}</th><th>{{ T.chr_what }}</th><th>{{ T.chr_reports }}</th><th>{{ T.air_reason }}</th><th>{{ T.status }}</th><th></th></tr></thead><tbody>

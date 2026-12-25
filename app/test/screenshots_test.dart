@@ -202,6 +202,9 @@ import 'package:assisto/screens/probashi_screen.dart';
 import 'package:assisto/screens/market/market_screen.dart'; // amarket
 import 'package:assisto/screens/market/market_need_screen.dart'; // amarket
 import 'market_fake.dart'; // amarket
+import 'package:assisto/screens/market/seller_verify_screen.dart'; // mock08-20
+import 'package:assisto/screens/mktengine/offer_codes_screen.dart'; // mock08-20
+import 'mock0820_fakes.dart'; // mock08-20
 import 'package:assisto/screens/student_corner_screen.dart';
 import 'package:assisto/screens/wedding_events_screen.dart';
 import 'package:assisto/screens/task_manager_screen.dart';
@@ -826,6 +829,13 @@ Map<String, GallerySpec> gallerySpecs() {
     'amk_deals': (build: (_) => MarketScreen(source: FakeMarketSource(), initialTab: 3), mode: FakeMode.data, full: true),
     'amk_offers': (build: (_) => MarketNeedScreen(source: FakeMarketSource(), needId: 7), mode: FakeMode.data, full: true),
     'amk_bid': (build: (_) => MarketNeedScreen(source: FakeMarketSource(), needId: 9), mode: FakeMode.data, full: true),
+    // mock08-20: owner mockups 08 (seller verification, offer codes) and 20
+    // (Market safety line) — after-vs-mockup comparison shots
+    'amk_verify': (build: (l) => SellerVerifyScreen(source: FakeSellerVerifySource(lang: l), picker: FakePicker().call), mode: FakeMode.data, full: true),
+    'amk_verify_wallet_wait': (build: (l) => SellerVerifyScreen(source: FakeSellerVerifySource(lang: l, states: {'nid': 'approved', 'trade': 'approved', 'shop_photo': 'submitted', 'wallet': 'pending_sms'}), picker: FakePicker().call), mode: FakeMode.data, full: true),
+    'amk_guide_safety': (build: (_) => Builder(builder: (c) => Scaffold(appBar: AppBar(title: Text(AppLocalizations.of(c).amkTitle)), body: const MarketGuideSheet())), mode: FakeMode.data, full: true),
+    'prochar_offer_codes': (build: (l) => OfferCodesScreen(source: FakeOfferCodeSource(lang: l)), mode: FakeMode.data, full: true),
+    'prochar_offer_codes_empty': (build: (l) => OfferCodesScreen(source: FakeOfferCodeSource(empty: true, lang: l)), mode: FakeMode.data, full: true),
     'student': (build: (_) => const StudentCornerScreen(), mode: FakeMode.data, full: true),
     'wedding': (build: (_) => const WeddingEventsScreen(), mode: FakeMode.data, full: true),
     'task_mgr': (build: (_) => const TaskManagerScreen(), mode: FakeMode.data, full: true),

@@ -32,5 +32,12 @@ class Command(BaseCommand):
                 return
         from core import market as MK
         n = MK.pool_sweep()
+        # mock08-20: seller documents reviewed 90+ days ago are deleted
+        # (files + wallet number; the review result and badge stay)
+        try:
+            from core import market_verify as MV
+            MV.purge_due(now=now)
+        except Exception:  # noqa: BLE001 — never blocks the group-buy sweep
+            pass
         H.stamp_set("market_pool_sweep", now)
         self.stdout.write("market_pool_sweep expired=%d" % n)

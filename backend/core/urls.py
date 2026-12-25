@@ -1835,6 +1835,10 @@ urlpatterns += [
     path("market/deals/<int:pk>/chat", mkv.DealChatView.as_view()),
     path("market/report", mkv.ReportView.as_view()),
     path("market/block", mkv.BlockView.as_view()),
+    # mock08-20: seller verification (4 steps; documents owner-review only)
+    path("market/verify", mkv.SellerVerifyView.as_view()),
+    path("market/verify/wallet/confirm", mkv.SellerVerifyWalletConfirmView.as_view()),
+    path("market/verify/<str:step>", mkv.SellerVerifyStepView.as_view()),
 ]
 # ---- /amarket ----
 # ---- mktengine ---- Marketing Engine v1 (owner P3-D, flag marketing_engine)
@@ -2001,6 +2005,7 @@ urlpatterns += [
 # ---- /recovery ----
 # ---- bizai ---- AI sales agent in the in-app shop chat + outcome card
 from . import views_bizai as bzai  # noqa: E402
+from . import views_offer_codes as ocv  # noqa: E402  mock08-20
 urlpatterns += [
     path("bizai/shop-link", bzai.ShopLinkView.as_view()),
     path("bizai/outcomes", bzai.OutcomesView.as_view()),
@@ -2015,6 +2020,12 @@ urlpatterns += [
     path("bizai/prochar", bzai.ProcharView.as_view()),
     path("bizai/prochar/tracked/<str:item_id>", bzai.ProcharTrackedView.as_view()),
     path("bizai/prochar/remind", bzai.ProcharRemindView.as_view()),  # gap-bizai
+    # mock08-20: Prochar offer codes + honest order attribution
+    path("bizai/offers", ocv.OffersView.as_view()),
+    path("bizai/offers/check", ocv.OfferCheckView.as_view()),
+    path("bizai/offers/apply-order", ocv.OfferApplyOrderView.as_view()),
+    path("bizai/offers/<int:pk>", ocv.OfferDetailView.as_view()),
+    path("bizai/offers/<int:pk>/<str:action>", ocv.OfferActView.as_view()),
     path("bizai/daily", bzai.BizDailyView.as_view()),   # bizai2
     path("bizai/cctv/accuracy", bzai.CctvAccuracyView.as_view()),
     path("bizai/cctv/missed", bzai.CctvMissedView.as_view()),
