@@ -16,6 +16,7 @@ Made-up data only.
 import io
 import logging
 import os
+import shutil
 from datetime import timedelta
 
 from django.core.files.base import ContentFile
@@ -78,6 +79,9 @@ class _LogSink(logging.Handler):
 
 class _Base(TempDirMixin, TestCase):
     def setUp(self):
+        # one MEDIA_ROOT per class: the DB rolls back between tests, files on
+        # disk do not — every test starts with an empty media/vault/
+        shutil.rmtree(os.path.join(self.tmp_dir, "vault"), ignore_errors=True)
         self.a = _user("01711017001")
         self.b = _user("01711017002")
         self.ca = _c(self.a)
