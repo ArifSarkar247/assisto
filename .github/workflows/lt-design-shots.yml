@@ -10,6 +10,19 @@ on:
   push:
     branches: ['ci/design-1-lang*']
   workflow_dispatch:
+    inputs:
+      shots:
+        description: 'gallery shots (comma list); empty = the lpteach 60-63 list'
+        required: false
+        default: ''
+      before:
+        description: 'branch for the BEFORE half; empty = ci/lang-teacher-de'
+        required: false
+        default: ''
+      compare:
+        description: 'compare test that joins before | after; empty = test/mockups/lt_compare_test.dart'
+        required: false
+        default: ''
 
 concurrency:
   group: lt-design-shots-${{ github.ref }}
@@ -24,14 +37,17 @@ jobs:
     timeout-minutes: 60
     env:
       # lpteach: review, path buttons, mistakes, practice exam (+ module), goal
-      SHOTS: lt_review,lt_path,lt_mistakes,lt_exam,lt_exam_module,lt_goal
+      SHOTS: ${{ github.event.inputs.shots || 'lt_review,lt_path,lt_mistakes,lt_exam,lt_exam_module,lt_goal' }}
+      # English course mockup 78: shots=lp2_start,lt_card,lp2_start_encourse,lt_card_en before=main
+      #   compare=test/mockups/en_course_compare_test.dart
+      COMPARE: ${{ github.event.inputs.compare || 'test/mockups/lt_compare_test.dart' }}
     steps:
       - uses: actions/checkout@v4
         with:
           path: after
       - uses: actions/checkout@v4
         with:
-          ref: ci/lang-teacher-de  # before = the approved path + lesson card (branch A)
+          ref: ${{ github.event.inputs.before || 'ci/lang-teacher-de' }}  # before = the approved path + lesson card (branch A)
           path: before
       - uses: subosito/flutter-action@v2
         with:
@@ -57,7 +73,7 @@ jobs:
           ASSISTO_CMP_BEFORE: ${{ runner.temp }}/before
           ASSISTO_CMP_AFTER: ${{ runner.temp }}/after
           ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
-        run: flutter test --no-pub test/mockups/lt_compare_test.dart
+        run: flutter test --no-pub "$COMPARE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

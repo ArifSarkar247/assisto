@@ -1,0 +1,1784 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 5,
+ "id": "en-a1-u05",
+ "version": 1,
+ "title": {
+  "bn": "আমার দিন: দৈনিক রুটিন ও সময়",
+  "en": "My day: daily routine and time"
+ },
+ "can_do": {
+  "bn": "সময় জিজ্ঞেস করতে ও বলতে পারবেন (o'clock, half past, quarter to/past, am/pm), সপ্তাহের দিনের নাম বলতে পারবেন, নিজের ও অন্যের দৈনিক রুটিন সহজ বর্তমান কালে বলতে পারবেন (I work / he works), আর always, usually, sometimes, never ঠিক জায়গায় বসাতে পারবেন।",
+  "en": "Ask and tell the time (o'clock, half past, quarter to/past, am/pm), name the days of the week, describe your own and another person's daily routine in the present simple (I work / he works), and put always, usually, sometimes and never in the right place."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: প্রতিদিনের কাজ",
+    "en": "Words: things we do every day"
+   },
+   "intro": {
+    "bn": "ঘুম থেকে ওঠা থেকে ঘুমাতে যাওয়া পর্যন্ত — প্রতিদিনের কাজগুলো ইংরেজিতে বলতে শিখুন। অনেক কাজ দুই-তিন শব্দে বলা হয় (get up, go to bed); পুরোটা একসাথে মুখস্থ করুন।",
+    "en": "From getting up to going to bed — learn to say your everyday actions in English. Many actions use two or three words (get up, go to bed); learn them as one piece."
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-v01",
+     "type": "word",
+     "pos": "verb",
+     "target": "get up",
+     "pron_bn": "গেট আপ",
+     "bn": "ঘুম থেকে ওঠা",
+     "en": "to leave your bed after sleeping",
+     "conj": {
+      "base": "get up",
+      "s3": "gets up",
+      "ing": "getting up",
+      "past": "got up"
+     },
+     "example": {
+      "target": "I get up early.",
+      "bn": "আমি সকাল সকাল ঘুম থেকে উঠি।",
+      "en": "I leave my bed at the start of the day."
+     }
+    },
+    {
+     "id": "en-a1-u05-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "have breakfast",
+     "pron_bn": "হ্যাভ ব্রেকফাস্ট",
+     "bn": "সকালের নাশতা করা",
+     "en": "to eat the first meal of the day",
+     "conj": {
+      "base": "have breakfast",
+      "s3": "has breakfast",
+      "ing": "having breakfast",
+      "past": "had breakfast"
+     },
+     "example": {
+      "target": "We have breakfast at home.",
+      "bn": "আমরা বাসায় নাশতা করি।",
+      "en": "We eat our morning meal in our house."
+     }
+    },
+    {
+     "id": "en-a1-u05-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "go to work",
+     "pron_bn": "গো টু ওয়ার্ক",
+     "bn": "কাজে যাওয়া",
+     "en": "to travel to your job",
+     "conj": {
+      "base": "go to work",
+      "s3": "goes to work",
+      "ing": "going to work",
+      "past": "went to work"
+     },
+     "example": {
+      "target": "My father goes to work by bus.",
+      "bn": "আমার বাবা বাসে করে কাজে যান।",
+      "en": "Dad takes the bus to his job."
+     }
+    },
+    {
+     "id": "en-a1-u05-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "come home",
+     "pron_bn": "কাম হোম",
+     "bn": "বাসায় ফেরা",
+     "en": "to arrive back at your house",
+     "conj": {
+      "base": "come home",
+      "s3": "comes home",
+      "ing": "coming home",
+      "past": "came home"
+     },
+     "example": {
+      "target": "I come home in the evening.",
+      "bn": "আমি সন্ধ্যায় বাসায় ফিরি।",
+      "en": "I am back at my house after work, in the evening."
+     }
+    },
+    {
+     "id": "en-a1-u05-v05",
+     "type": "word",
+     "pos": "verb",
+     "target": "cook a meal",
+     "pron_bn": "কুক আ মিল",
+     "bn": "রান্না করা",
+     "en": "to make food hot and ready to eat",
+     "conj": {
+      "base": "cook a meal",
+      "s3": "cooks a meal",
+      "ing": "cooking a meal",
+      "past": "cooked a meal"
+     },
+     "example": {
+      "target": "My mother cooks rice and fish.",
+      "bn": "আমার মা ভাত আর মাছ রান্না করেন।",
+      "en": "Mum makes rice and fish for us."
+     }
+    },
+    {
+     "id": "en-a1-u05-v06",
+     "type": "word",
+     "pos": "verb",
+     "target": "eat",
+     "pron_bn": "ইট",
+     "bn": "খাওয়া",
+     "en": "to put food in your mouth and swallow it",
+     "conj": {
+      "base": "eat",
+      "s3": "eats",
+      "ing": "eating",
+      "past": "ate"
+     },
+     "example": {
+      "target": "We eat lunch at two o'clock.",
+      "bn": "আমরা দুপুর দুইটায় খাবার খাই।",
+      "en": "Our midday meal is at 2 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "lunch",
+     "pron_bn": "লাঞ্চ",
+     "bn": "দুপুরের খাবার",
+     "en": "the meal in the middle of the day",
+     "plural": "lunches",
+     "example": {
+      "target": "We have lunch at home on Friday.",
+      "bn": "শুক্রবার আমরা বাসায় দুপুরের খাবার খাই।",
+      "en": "Each Friday we eat our midday meal in our house."
+     }
+    },
+    {
+     "id": "en-a1-u05-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "dinner",
+     "pron_bn": "ডিনার",
+     "bn": "রাতের খাবার",
+     "en": "the main meal in the evening",
+     "plural": "dinners",
+     "example": {
+      "target": "We have dinner at nine.",
+      "bn": "আমরা নয়টায় রাতের খাবার খাই।",
+      "en": "Our evening meal is at 9 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sleep",
+     "pron_bn": "স্লিপ",
+     "bn": "ঘুমানো",
+     "en": "to rest with your eyes closed, usually at night",
+     "conj": {
+      "base": "sleep",
+      "s3": "sleeps",
+      "ing": "sleeping",
+      "past": "slept"
+     },
+     "example": {
+      "target": "I sleep at eleven o'clock.",
+      "bn": "আমি এগারোটায় ঘুমাই।",
+      "en": "I go to bed at 11 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "say prayers",
+     "pron_bn": "সে প্রেয়ার্স",
+     "bn": "নামাজ পড়া, প্রার্থনা করা",
+     "en": "to pray to God",
+     "conj": {
+      "base": "say prayers",
+      "s3": "says prayers",
+      "ing": "saying prayers",
+      "past": "said prayers"
+     },
+     "example": {
+      "target": "My father says his prayers at the mosque.",
+      "bn": "আমার বাবা মসজিদে নামাজ পড়েন।",
+      "en": "Dad prays at the mosque."
+     }
+    },
+    {
+     "id": "en-a1-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "take a shower",
+     "pron_bn": "টেক আ শাওয়ার",
+     "bn": "গোসল করা",
+     "en": "to wash your body under running water",
+     "conj": {
+      "base": "take a shower",
+      "s3": "takes a shower",
+      "ing": "taking a shower",
+      "past": "took a shower"
+     },
+     "example": {
+      "target": "I take a shower every morning.",
+      "bn": "আমি প্রতিদিন সকালে গোসল করি।",
+      "en": "I wash my body each morning."
+     }
+    },
+    {
+     "id": "en-a1-u05-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "walk",
+     "pron_bn": "ওয়াক",
+     "bn": "হাঁটা, হেঁটে যাওয়া",
+     "en": "to move on foot",
+     "conj": {
+      "base": "walk",
+      "s3": "walks",
+      "ing": "walking",
+      "past": "walked"
+     },
+     "example": {
+      "target": "I walk to school.",
+      "bn": "আমি হেঁটে স্কুলে যাই।",
+      "en": "I go to school on foot."
+     }
+    },
+    {
+     "id": "en-a1-u05-v13",
+     "type": "word",
+     "pos": "verb",
+     "target": "go to bed",
+     "pron_bn": "গো টু বেড",
+     "bn": "ঘুমাতে যাওয়া",
+     "en": "to lie down for the night",
+     "conj": {
+      "base": "go to bed",
+      "s3": "goes to bed",
+      "ing": "going to bed",
+      "past": "went to bed"
+     },
+     "example": {
+      "target": "Rafi goes to bed late.",
+      "bn": "রাফি দেরিতে ঘুমাতে যায়।",
+      "en": "Rafi lies down for the night after the usual time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সময় ও সপ্তাহের দিন",
+    "en": "Words: time and the days of the week"
+   },
+   "intro": {
+    "bn": "ইংরেজিতে সময় বলার দুই উপায়: seven thirty বা half past seven। বাংলার 'সোয়া', 'সাড়ে', 'পৌনে' = quarter past, half past, quarter to। দুপুর ১২টার আগে am, পরে pm। বাংলাদেশে শুক্রবার সাপ্তাহিক ছুটি।",
+    "en": "English tells the time in two ways: seven thirty or half past seven. Bangla 'soa', 'sare', 'poune' = quarter past, half past, quarter to. Before 12 noon say am, after it pm. In Bangladesh Friday is the weekly holiday."
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "time",
+     "pron_bn": "টাইম",
+     "bn": "সময়",
+     "en": "what the clock shows: hours and minutes",
+     "plural": "times",
+     "example": {
+      "target": "It is time for lunch.",
+      "bn": "এখন দুপুরের খাবারের সময়।",
+      "en": "Lunch should start now."
+     }
+    },
+    {
+     "id": "en-a1-u05-n02",
+     "type": "word",
+     "pos": "adv",
+     "target": "o'clock",
+     "pron_bn": "ওক্লক",
+     "bn": "-টা বাজে (ঠিক ঘণ্টায়)",
+     "en": "used for an exact hour: seven o'clock = 7:00",
+     "example": {
+      "target": "It is seven o'clock.",
+      "bn": "এখন সাতটা বাজে।",
+      "en": "The time is 7:00."
+     }
+    },
+    {
+     "id": "en-a1-u05-n03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "half past",
+     "pron_bn": "হাফ পাস্ট",
+     "bn": "সাড়ে (ঘণ্টার পরে ৩০ মিনিট)",
+     "en": "thirty minutes after the hour: half past nine = 9:30",
+     "example": {
+      "target": "The class starts at half past nine.",
+      "bn": "ক্লাস সাড়ে নয়টায় শুরু হয়।",
+      "en": "Class begins at 9:30."
+     }
+    },
+    {
+     "id": "en-a1-u05-n04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "quarter past",
+     "pron_bn": "কোয়ার্টার পাস্ট",
+     "bn": "সোয়া (ঘণ্টার পরে ১৫ মিনিট)",
+     "en": "fifteen minutes after the hour: quarter past eight = 8:15",
+     "example": {
+      "target": "It is quarter past eight.",
+      "bn": "এখন সোয়া আটটা।",
+      "en": "The time is 8:15."
+     }
+    },
+    {
+     "id": "en-a1-u05-n05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "quarter to",
+     "pron_bn": "কোয়ার্টার টু",
+     "bn": "পৌনে (ঘণ্টার ১৫ মিনিট আগে)",
+     "en": "fifteen minutes before the hour: quarter to ten = 9:45",
+     "example": {
+      "target": "The bus comes at quarter to ten.",
+      "bn": "বাস পৌনে দশটায় আসে।",
+      "en": "The bus arrives at 9:45."
+     }
+    },
+    {
+     "id": "en-a1-u05-n06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "am · pm",
+     "pron_bn": "এ এম · পি এম",
+     "bn": "am = রাত ১২টা থেকে দুপুর ১২টা; pm = দুপুর ১২টা থেকে রাত ১২টা",
+     "en": "am = from midnight to noon; pm = from noon to midnight",
+     "example": {
+      "target": "I get up at 6 am.",
+      "bn": "আমি সকাল ৬টায় ঘুম থেকে উঠি।",
+      "en": "I leave my bed at 6 in the morning."
+     }
+    },
+    {
+     "id": "en-a1-u05-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "day",
+     "pron_bn": "ডে",
+     "bn": "দিন",
+     "en": "a time of twenty-four hours; also the light part of it",
+     "plural": "days",
+     "example": {
+      "target": "I work six days a week.",
+      "bn": "আমি সপ্তাহে ছয় দিন কাজ করি।",
+      "en": "I have one free day each week."
+     }
+    },
+    {
+     "id": "en-a1-u05-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "week",
+     "pron_bn": "উইক",
+     "bn": "সপ্তাহ",
+     "en": "seven days together",
+     "plural": "weeks",
+     "example": {
+      "target": "There are seven days in a week.",
+      "bn": "এক সপ্তাহে সাত দিন।",
+      "en": "One week has 7 days."
+     }
+    },
+    {
+     "id": "en-a1-u05-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "Friday",
+     "pron_bn": "ফ্রাইডে",
+     "bn": "শুক্রবার",
+     "en": "Friday, the weekly holiday in Bangladesh",
+     "plural": "Fridays",
+     "example": {
+      "target": "On Friday we go to the mosque.",
+      "bn": "শুক্রবার আমরা মসজিদে যাই।",
+      "en": "Every Friday we visit the mosque."
+     }
+    },
+    {
+     "id": "en-a1-u05-n10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Saturday, Sunday, Monday",
+     "pron_bn": "স্যাটারডে, সানডে, মানডে",
+     "bn": "শনিবার, রবিবার, সোমবার",
+     "en": "three days of the week: Saturday, Sunday and Monday",
+     "example": {
+      "target": "I have English class on Sunday and Monday.",
+      "bn": "রবিবার আর সোমবার আমার ইংরেজি ক্লাস।",
+      "en": "My English lessons are on Sunday and Monday."
+     }
+    },
+    {
+     "id": "en-a1-u05-n11",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Tuesday, Wednesday, Thursday",
+     "pron_bn": "টিউজডে, ওয়েনজডে, থার্সডে",
+     "bn": "মঙ্গলবার, বুধবার, বৃহস্পতিবার",
+     "en": "the middle days of the week: Tuesday, Wednesday and Thursday",
+     "example": {
+      "target": "We have English class from Sunday to Thursday.",
+      "bn": "রবিবার থেকে বৃহস্পতিবার আমাদের ইংরেজি ক্লাস হয়।",
+      "en": "Our English lessons run from Sunday until Thursday."
+     }
+    },
+    {
+     "id": "en-a1-u05-n12",
+     "type": "word",
+     "pos": "adv",
+     "target": "early",
+     "pron_bn": "আর্লি",
+     "bn": "সকাল সকাল, আগে আগে",
+     "en": "before the usual or planned time",
+     "example": {
+      "target": "My mother gets up early.",
+      "bn": "আমার মা সকাল সকাল ঘুম থেকে ওঠেন।",
+      "en": "Mum leaves her bed at the start of the day."
+     }
+    },
+    {
+     "id": "en-a1-u05-n13",
+     "type": "word",
+     "pos": "adv",
+     "target": "late",
+     "pron_bn": "লেট",
+     "bn": "দেরিতে, দেরি",
+     "en": "after the right or usual time",
+     "example": {
+      "target": "The bus is late again.",
+      "bn": "বাসটা আবার দেরি করছে।",
+      "en": "Once more the bus is behind time."
+     }
+    },
+    {
+     "id": "en-a1-u05-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "wake up",
+     "pron_bn": "ওয়েক আপ",
+     "bn": "ঘুম ভাঙা, জেগে ওঠা",
+     "en": "to stop sleeping and open your eyes",
+     "conj": {
+      "base": "wake up",
+      "s3": "wakes up",
+      "ing": "waking up",
+      "past": "woke up"
+     },
+     "example": {
+      "target": "I wake up at five, but I get up at six.",
+      "bn": "আমার পাঁচটায় ঘুম ভাঙে, কিন্তু ছয়টায় বিছানা ছাড়ি।",
+      "en": "My eyes open at 5 am, but I leave my bed at 6 am."
+     }
+    },
+    {
+     "id": "en-a1-u05-n15",
+     "type": "word",
+     "pos": "noun",
+     "target": "weekend",
+     "pron_bn": "উইকেন্ড",
+     "bn": "সাপ্তাহিক ছুটি (বাংলাদেশে সাধারণত শুক্র ও শনিবার)",
+     "en": "the days at the end of the week when many people rest",
+     "plural": "weekends",
+     "example": {
+      "target": "We visit my grandmother at the weekend.",
+      "bn": "সাপ্তাহিক ছুটিতে আমরা নানুর বাসায় যাই।",
+      "en": "On our days off we go to see Grandma."
+     }
+    },
+    {
+     "id": "en-a1-u05-n16",
+     "type": "word",
+     "pos": "noun",
+     "target": "clock",
+     "pron_bn": "ক্লক",
+     "bn": "ঘড়ি (দেয়ালের বা টেবিলের)",
+     "en": "a machine on a wall or table that shows the time",
+     "plural": "clocks",
+     "example": {
+      "target": "The clock says ten o'clock.",
+      "bn": "ঘড়িতে দশটা বাজে।",
+      "en": "The time on the clock is 10:00."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: সময় জিজ্ঞেস করা ও বলা",
+    "en": "Phrases: asking and telling the time"
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What time is it?",
+     "pron_bn": "হোয়াট টাইম ইজ ইট",
+     "bn": "কয়টা বাজে?",
+     "en": "Can you tell me the time?",
+     "example": {
+      "target": "Excuse me, what time is it?",
+      "bn": "শুনছেন, কয়টা বাজে?",
+      "en": "Sorry, can you tell me the time?"
+     }
+    },
+    {
+     "id": "en-a1-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's half past seven.",
+     "pron_bn": "ইটস হাফ পাস্ট সেভেন",
+     "bn": "এখন সাড়ে সাতটা।",
+     "en": "The time is 7:30.",
+     "example": {
+      "target": "It's half past seven. We are late!",
+      "bn": "এখন সাড়ে সাতটা। আমাদের দেরি হয়ে গেছে!",
+      "en": "The time is 7:30 and we are behind time!"
+     }
+    },
+    {
+     "id": "en-a1-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What time do you get up?",
+     "pron_bn": "হোয়াট টাইম ডু ইউ গেট আপ",
+     "bn": "আপনি কয়টায় ঘুম থেকে ওঠেন?",
+     "en": "At what hour do you leave your bed?",
+     "example": {
+      "target": "Rina, what time do you get up?",
+      "bn": "রিনা, তুমি কয়টায় ঘুম থেকে ওঠো?",
+      "en": "Rina, at what hour do you leave your bed?"
+     }
+    },
+    {
+     "id": "en-a1-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at six o'clock",
+     "pron_bn": "অ্যাট সিক্স ওক্লক",
+     "bn": "ছয়টায়",
+     "en": "at 6:00 exactly",
+     "example": {
+      "target": "I get up at six o'clock.",
+      "bn": "আমি ছয়টায় ঘুম থেকে উঠি।",
+      "en": "I leave my bed at 6:00."
+     }
+    },
+    {
+     "id": "en-a1-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the afternoon",
+     "pron_bn": "ইন দি আফটারনুন",
+     "bn": "দুপুরে, বিকেলে",
+     "en": "during the part of the day after lunch",
+     "example": {
+      "target": "I walk in the park in the afternoon.",
+      "bn": "আমি বিকেলে পার্কে হাঁটি।",
+      "en": "After lunch I take a walk among the trees."
+     }
+    },
+    {
+     "id": "en-a1-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in the morning",
+     "pron_bn": "ইন দ্য মর্নিং",
+     "bn": "সকালে",
+     "en": "during the early part of the day",
+     "example": {
+      "target": "I drink tea in the morning.",
+      "bn": "আমি সকালে চা খাই।",
+      "en": "Each day starts with tea for me."
+     }
+    },
+    {
+     "id": "en-a1-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at night",
+     "pron_bn": "অ্যাট নাইট",
+     "bn": "রাতে",
+     "en": "when it is dark, after the evening",
+     "example": {
+      "target": "We sleep at night.",
+      "bn": "আমরা রাতে ঘুমাই।",
+      "en": "We rest in the dark hours."
+     }
+    },
+    {
+     "id": "en-a1-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on Friday",
+     "pron_bn": "অন ফ্রাইডে",
+     "bn": "শুক্রবারে",
+     "en": "on the day called Friday",
+     "example": {
+      "target": "We eat lunch at home on Friday.",
+      "bn": "শুক্রবারে আমরা বাসায় দুপুরের খাবার খাই।",
+      "en": "Each Friday we have our midday meal in our house."
+     }
+    },
+    {
+     "id": "en-a1-u05-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "from nine to five",
+     "pron_bn": "ফ্রম নাইন টু ফাইভ",
+     "bn": "নয়টা থেকে পাঁচটা",
+     "en": "between 9 am and 5 pm",
+     "example": {
+      "target": "I work from nine to five.",
+      "bn": "আমি নয়টা থেকে পাঁচটা কাজ করি।",
+      "en": "My job hours are 9 am until 5 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What day is it today?",
+     "pron_bn": "হোয়াট ডে ইজ ইট টুডে",
+     "bn": "আজ কী বার?",
+     "en": "Which day of the week is it now?",
+     "example": {
+      "target": "Rafi, what day is it today?",
+      "bn": "রাফি, আজ কী বার?",
+      "en": "Rafi, which day of the week is it now?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার আর অন্যদের দিন",
+    "en": "Sentences: my day and other people's days"
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I get up at half past six.",
+     "pron_bn": "আই গেট আপ অ্যাট হাফ পাস্ট সিক্স",
+     "bn": "আমি সাড়ে ছয়টায় ঘুম থেকে উঠি।",
+     "en": "I leave my bed at 6:30.",
+     "example": {
+      "target": "I get up at half past six and say my prayers.",
+      "bn": "আমি সাড়ে ছয়টায় উঠি আর নামাজ পড়ি।",
+      "en": "I leave my bed at 6:30 and pray."
+     }
+    },
+    {
+     "id": "en-a1-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My father goes to work at eight.",
+     "pron_bn": "মাই ফাদার গোজ টু ওয়ার্ক অ্যাট এইট",
+     "bn": "আমার বাবা আটটায় কাজে যান।",
+     "en": "Dad leaves for his job at 8 am.",
+     "example": {
+      "target": "My father goes to work at eight by bus.",
+      "bn": "আমার বাবা আটটায় বাসে করে কাজে যান।",
+      "en": "Dad takes the bus to his job at 8 am."
+     }
+    },
+    {
+     "id": "en-a1-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My mother cooks dinner every evening.",
+     "pron_bn": "মাই মাদার কুকস ডিনার এভ্রি ইভনিং",
+     "bn": "আমার মা প্রতিদিন সন্ধ্যায় রাতের খাবার রান্না করেন।",
+     "en": "Mum makes the evening meal each day.",
+     "example": {
+      "target": "My mother cooks dinner every evening at seven.",
+      "bn": "আমার মা প্রতিদিন সন্ধ্যা সাতটায় রাতের খাবার রান্না করেন।",
+      "en": "Mum makes the evening meal each day at 7 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Karim finishes work at five.",
+     "pron_bn": "করিম ফিনিশেস ওয়ার্ক অ্যাট ফাইভ",
+     "bn": "করিম পাঁচটায় কাজ শেষ করেন।",
+     "en": "Karim's job ends at 5 pm.",
+     "example": {
+      "target": "Karim finishes work at five and comes home at six.",
+      "bn": "করিম পাঁচটায় কাজ শেষ করেন আর ছয়টায় বাসায় ফেরেন।",
+      "en": "Karim's job ends at 5 pm and he is back home at 6 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We always have dinner at nine.",
+     "pron_bn": "উই অলওয়েজ হ্যাভ ডিনার অ্যাট নাইন",
+     "bn": "আমরা সবসময় নয়টায় রাতের খাবার খাই।",
+     "en": "Every day, our evening meal is at 9 pm.",
+     "example": {
+      "target": "We always have dinner at nine at home.",
+      "bn": "আমরা সবসময় নয়টায় বাসায় রাতের খাবার খাই।",
+      "en": "Every day our evening meal is at 9 pm in our house."
+     }
+    },
+    {
+     "id": "en-a1-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He never sleeps in the afternoon.",
+     "pron_bn": "হি নেভার স্লিপস ইন দি আফটারনুন",
+     "bn": "সে কখনো দুপুরে ঘুমায় না।",
+     "en": "He does not rest after lunch at all.",
+     "example": {
+      "target": "He never sleeps in the afternoon because he works.",
+      "bn": "সে কখনো দুপুরে ঘুমায় না, কারণ সে কাজ করে।",
+      "en": "He does not rest after lunch, because he is at his job."
+     }
+    },
+    {
+     "id": "en-a1-u05-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Rina gets up early on Sunday.",
+     "pron_bn": "রিনা গেটস আপ আর্লি অন সানডে",
+     "bn": "রিনা রবিবার সকাল সকাল ঘুম থেকে ওঠে।",
+     "en": "On Sunday Rina leaves her bed at the start of the day.",
+     "example": {
+      "target": "Rina gets up early on Sunday and walks to school.",
+      "bn": "রিনা রবিবার সকাল সকাল উঠে হেঁটে স্কুলে যায়।",
+      "en": "On Sunday Rina leaves her bed at dawn and goes to school on foot."
+     }
+    },
+    {
+     "id": "en-a1-u05-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It is quarter to nine.",
+     "pron_bn": "ইট ইজ কোয়ার্টার টু নাইন",
+     "bn": "এখন পৌনে নয়টা।",
+     "en": "The time is 8:45.",
+     "example": {
+      "target": "It is quarter to nine and I am late for school.",
+      "bn": "এখন পৌনে নয়টা, আর আমার স্কুলের দেরি হয়ে গেছে।",
+      "en": "The time is 8:45 and I am behind time for school."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: present simple, শব্দের ক্রম ও always/never",
+    "en": "Grammar: present simple, word order and always/never"
+   },
+   "explain": {
+    "bn": "১) প্রতিদিনের অভ্যাস, রুটিন বা সবসময় সত্য কথা বলতে present simple: I work, you work, we work, they work।\n২) he, she, it বা একজন মানুষ/একটা জিনিসের পরে ক্রিয়ার শেষে -s লাগে: he works, Mina cooks, the bus comes। বাংলাভাষীরা প্রায়ই এই -s ভুলে যান — 'He work in a bank' ভুল, 'He works in a bank' ঠিক।\n৩) বানানের নিয়ম: -sh, -ch, -s, -x, -o শেষে -es (wash → washes, watch → watches, go → goes); ব্যঞ্জন + y শেষে y বাদ দিয়ে -ies (study → studies); have → has।\n৪) শব্দের ক্রম: বাংলায় ক্রিয়া শেষে বসে ('আমি ভাত খাই'), কিন্তু ইংরেজিতে কর্তা + ক্রিয়া + কর্ম (S-V-O): I eat rice। 'I rice eat' ভুল। সময় ও জায়গা সাধারণত শেষে: I eat rice at home every day।\n৫) always (সবসময়), usually (সাধারণত), sometimes (মাঝে মাঝে), never (কখনো না) সাধারণ ক্রিয়ার আগে বসে: I always get up early। কিন্তু be (am, is, are)-এর পরে: He is always late।\n৬) never নিজেই না-বোধক, তাই সাথে not লাগে না: 'I never don't sleep late' ভুল, 'I never sleep late' ঠিক।",
+    "en": "1) Use the present simple for habits, routines and things that are always true: I work, you work, we work, they work.\n2) After he, she, it or one person or thing the verb takes -s: he works, Mina cooks, the bus comes. Bangla speakers often forget this -s — 'He work in a bank' is wrong, 'He works in a bank' is right.\n3) Spelling: after -sh, -ch, -s, -x, -o add -es (wash → washes, watch → watches, go → goes); after a consonant + y change y to -ies (study → studies); have → has.\n4) Word order: Bangla puts the verb at the end ('ami bhat khai'), English uses subject + verb + object (S-V-O): I eat rice. 'I rice eat' is wrong. Time and place usually go last: I eat rice at home every day.\n5) always, usually, sometimes and never go before a normal verb: I always get up early. But after be (am, is, are): He is always late.\n6) never is already negative, so it takes no not: 'I never don't sleep late' is wrong, 'I never sleep late' is right."
+   },
+   "table": [
+    [
+     "I / you / we / they",
+     "work",
+     "wash",
+     "study",
+     "have"
+    ],
+    [
+     "he / she / it",
+     "works",
+     "washes",
+     "studies",
+     "has"
+    ],
+    [
+     "word order",
+     "subject",
+     "verb",
+     "object",
+     "time / place"
+    ],
+    [
+     "example",
+     "I",
+     "eat",
+     "rice",
+     "every day."
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I work · he works",
+     "pron_bn": "আই ওয়ার্ক · হি ওয়ার্কস",
+     "bn": "আমি কাজ করি · সে কাজ করে (he/she/it-এর পরে -s)",
+     "en": "present simple: the verb takes -s after he, she and it",
+     "example": {
+      "target": "I work in a shop and he works in a bank.",
+      "bn": "আমি একটা দোকানে কাজ করি আর সে একটা ব্যাংকে কাজ করে।",
+      "en": "My job is at a shop; his job is at a bank."
+     }
+    },
+    {
+     "id": "en-a1-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "she washes · he goes",
+     "pron_bn": "শি ওয়াশেস · হি গোজ",
+     "bn": "শব্দের শেষে sh, ch, s, x বা o থাকলে -es যোগ হয়: সে ধোয় = she washes, সে যায় = he goes",
+     "en": "add -es after sh, ch, s, x and o: washes, goes",
+     "example": {
+      "target": "Mina goes to school and Rafi goes to work.",
+      "bn": "মিনা স্কুলে যায় আর রাফি কাজে যায়।",
+      "en": "Mina's day is at school; Rafi's day is at work."
+     }
+    },
+    {
+     "id": "en-a1-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "he studies · she has",
+     "pron_bn": "হি স্টাডিজ · শি হ্যাজ",
+     "bn": "শেষে ব্যঞ্জনবর্ণ আর y থাকলে y বদলে -ies হয় (studies); আর have বদলে হয় has",
+     "en": "consonant + y becomes -ies; have becomes has",
+     "example": {
+      "target": "He studies at night and has breakfast late.",
+      "bn": "সে রাতে পড়াশোনা করে আর দেরিতে নাশতা করে।",
+      "en": "He does his lessons in the dark hours and eats his morning meal after the usual time."
+     }
+    },
+    {
+     "id": "en-a1-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I eat rice.",
+     "pron_bn": "আই ইট রাইস",
+     "bn": "আমি ভাত খাই — ইংরেজিতে ক্রিয়া কর্তার ঠিক পরে (S-V-O)",
+     "en": "word order: the doer, then the action, then the thing",
+     "example": {
+      "target": "We eat rice and fish every day.",
+      "bn": "আমরা প্রতিদিন ভাত আর মাছ খাই।",
+      "en": "Rice and fish are on our table each day."
+     }
+    },
+    {
+     "id": "en-a1-u05-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "always · usually · sometimes",
+     "pron_bn": "অলওয়েজ · ইউজুয়ালি · সামটাইমস",
+     "bn": "সবসময় · সাধারণত · মাঝে মাঝে",
+     "en": "how often: every time, most times, some of the time",
+     "example": {
+      "target": "I usually walk, but I sometimes take a rickshaw.",
+      "bn": "আমি সাধারণত হাঁটি, তবে মাঝে মাঝে রিকশা নিই।",
+      "en": "Most days I go on foot, but some days I use a rickshaw."
+     }
+    },
+    {
+     "id": "en-a1-u05-g06",
+     "type": "word",
+     "pos": "adv",
+     "target": "never",
+     "pron_bn": "নেভার",
+     "bn": "কখনো না (সাথে আর not লাগে না)",
+     "en": "at no time; it already means not",
+     "example": {
+      "target": "He is never late.",
+      "bn": "সে কখনো দেরি করে না।",
+      "en": "He is on time every day; he is never behind."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "cook-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of cook."
+     },
+     "explain": {
+      "bn": "my sister = she (একজন), তাই ক্রিয়ায় -s: cooks।",
+      "en": "my sister = she (one person), so the verb takes -s: cooks."
+     },
+     "target": "My sister ___ dinner every day.",
+     "answer": [
+      "cooks"
+     ]
+    },
+    {
+     "id": "en-a1-u05-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "he-এর পরে -s, আর go-এর শেষে o তাই -es: goes।",
+      "en": "After he add -s; go ends in o, so -es: goes."
+     },
+     "options": [
+      "He goes to school.",
+      "He gos to school.",
+      "He go to school."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "বাংলা 'আমি ভাত খাই' — ইংরেজিতে কোনটা ঠিক?",
+      "en": "Bangla 'ami bhat khai' — which English is correct?"
+     },
+     "explain": {
+      "bn": "ইংরেজিতে কর্তা + ক্রিয়া + কর্ম: I eat rice।",
+      "en": "English uses subject + verb + object: I eat rice."
+     },
+     "options": [
+      "Rice I eat.",
+      "I rice eat.",
+      "I eat rice."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u05-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "always সাধারণ ক্রিয়ার (get up) আগে বসে।",
+      "en": "always goes before the normal verb (get up)."
+     },
+     "answer": [
+      "I",
+      "always",
+      "get",
+      "up",
+      "early."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: রুপার একটা দিন",
+    "en": "Reading: a day in Rupa's life"
+   },
+   "text": {
+    "target": "Rupa is a nurse at a hospital in Mohakhali. Her day starts early. She gets up at half past five and says her prayers. Then she has breakfast with her family. She usually takes a bus to work, but sometimes she takes a rickshaw. Her work starts at seven o'clock and finishes at three. In the afternoon she sleeps for one hour. In the evening she cooks dinner for her children. On Friday she never goes to work. She stays at home with her family.",
+    "bn": "রুপা মহাখালীর একটা হাসপাতালের নার্স। তার দিন শুরু হয় সকাল সকাল। সে সাড়ে পাঁচটায় ঘুম থেকে ওঠে আর নামাজ পড়ে। তারপর পরিবারের সাথে নাশতা করে। সে সাধারণত বাসে করে কাজে যায়, তবে মাঝে মাঝে রিকশা নেয়। তার কাজ সাতটায় শুরু হয় আর তিনটায় শেষ হয়। দুপুরে সে এক ঘণ্টা ঘুমায়। সন্ধ্যায় সে বাচ্চাদের জন্য রাতের খাবার রান্না করে। শুক্রবার সে কখনো কাজে যায় না। সে পরিবারের সাথে বাসায় থাকে।",
+    "en": "Rupa, a nurse in Mohakhali, gets up at 5:30, prays, has breakfast and goes to work by bus or rickshaw. She works from 7:00 to 3:00, rests for an hour, cooks dinner and spends Friday at home with her family."
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "hour",
+     "pron_bn": "আওয়ার",
+     "bn": "ঘণ্টা",
+     "en": "sixty minutes",
+     "plural": "hours",
+     "example": {
+      "target": "She sleeps for one hour.",
+      "bn": "সে এক ঘণ্টা ঘুমায়।",
+      "en": "Her rest lasts sixty minutes."
+     }
+    },
+    {
+     "id": "en-a1-u05-r02",
+     "type": "word",
+     "pos": "adv",
+     "target": "then",
+     "pron_bn": "দেন",
+     "bn": "তারপর",
+     "en": "after that; next",
+     "example": {
+      "target": "I get up. Then I have breakfast.",
+      "bn": "আমি ঘুম থেকে উঠি। তারপর নাশতা করি।",
+      "en": "First I leave my bed; after that I eat my morning meal."
+     }
+    },
+    {
+     "id": "en-a1-u05-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "stay",
+     "pron_bn": "স্টে",
+     "bn": "থাকা (কোথাও থেকে যাওয়া)",
+     "en": "to remain in one place",
+     "conj": {
+      "base": "stay",
+      "s3": "stays",
+      "ing": "staying",
+      "past": "stayed"
+     },
+     "example": {
+      "target": "On Friday I stay at home.",
+      "bn": "শুক্রবার আমি বাসায় থাকি।",
+      "en": "Each Friday I remain in my house."
+     }
+    },
+    {
+     "id": "en-a1-u05-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "minute",
+     "pron_bn": "মিনিট",
+     "bn": "মিনিট",
+     "en": "sixty seconds; a short time",
+     "plural": "minutes",
+     "example": {
+      "target": "The bus comes in ten minutes.",
+      "bn": "বাস দশ মিনিটে আসবে।",
+      "en": "The bus will be here very soon, in 10 minutes."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপা সাড়ে পাঁচটায় ঘুম থেকে ওঠে।",
+      "en": "Rupa gets up at half past five."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: She gets up at half past five — সাড়ে পাঁচটা।",
+      "en": "The text says: She gets up at half past five."
+     },
+     "answer": true
+    },
+    {
+     "id": "en-a1-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপার কাজ কয়টায় শুরু হয়?",
+      "en": "What time does Rupa's work start?"
+     },
+     "explain": {
+      "bn": "Her work starts at seven o'clock = সাতটা।",
+      "en": "Her work starts at seven o'clock."
+     },
+     "options": [
+      "5:30",
+      "7:00",
+      "3:00"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u05-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপা শুক্রবারে কাজে যায়।",
+      "en": "Rupa goes to work on Friday."
+     },
+     "explain": {
+      "bn": "On Friday she never goes to work — শুক্রবার সে কখনো কাজে যায় না।",
+      "en": "On Friday she never goes to work."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: সাব্বিরের কাজের সময়",
+    "en": "Listening: Sabbir's working hours"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Hi Sabbir! What time do you go to work?",
+     "bn": "হাই সাব্বির! তুমি কয়টায় কাজে যাও?",
+     "en": "Hello Sabbir! When do you leave for your job?"
+    },
+    {
+     "spk": "B",
+     "text": "I usually leave home at eight o'clock.",
+     "bn": "আমি সাধারণত আটটায় বাসা থেকে বের হই।",
+     "en": "Most days I go out of my house at 8:00."
+    },
+    {
+     "spk": "A",
+     "text": "And what time does your work start?",
+     "bn": "আর তোমার কাজ কয়টায় শুরু হয়?",
+     "en": "And when does your job begin?"
+    },
+    {
+     "spk": "B",
+     "text": "It starts at nine. I finish at five.",
+     "bn": "নয়টায় শুরু হয়। আমি পাঁচটায় শেষ করি।",
+     "en": "It begins at 9:00 and ends at 5:00."
+    },
+    {
+     "spk": "A",
+     "text": "Do you work on Saturday?",
+     "bn": "তুমি কি শনিবার কাজ করো?",
+     "en": "Is Saturday a work day for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, I work from Saturday to Thursday. Friday is my holiday.",
+     "bn": "হ্যাঁ, শনিবার থেকে বৃহস্পতিবার কাজ করি। শুক্রবার আমার ছুটি।",
+     "en": "Yes, my work days are Saturday to Thursday; Friday is my free day."
+    },
+    {
+     "spk": "A",
+     "text": "What do you do on Friday?",
+     "bn": "শুক্রবার তুমি কী করো?",
+     "en": "How do you spend Friday?"
+    },
+    {
+     "spk": "B",
+     "text": "I sleep late and play cricket with my friends.",
+     "bn": "আমি দেরি করে ঘুমাই আর বন্ধুদের সাথে ক্রিকেট খেলি।",
+     "en": "I stay in bed longer and have a cricket game with my friends."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u05-h01",
+     "type": "word",
+     "pos": "verb",
+     "target": "leave",
+     "pron_bn": "লিভ",
+     "bn": "বের হওয়া, ছেড়ে যাওয়া",
+     "en": "to go out of a place",
+     "conj": {
+      "base": "leave",
+      "s3": "leaves",
+      "ing": "leaving",
+      "past": "left"
+     },
+     "example": {
+      "target": "I leave home at eight o'clock.",
+      "bn": "আমি আটটায় বাসা থেকে বের হই।",
+      "en": "I go out of my house at 8:00."
+     }
+    },
+    {
+     "id": "en-a1-u05-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "holiday",
+     "pron_bn": "হলিডে",
+     "bn": "ছুটির দিন",
+     "en": "a free day away from work or school",
+     "plural": "holidays",
+     "example": {
+      "target": "Friday is my holiday.",
+      "bn": "শুক্রবার আমার ছুটির দিন।",
+      "en": "I get Friday free from my job."
+     }
+    },
+    {
+     "id": "en-a1-u05-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sleep late",
+     "pron_bn": "স্লিপ লেট",
+     "bn": "দেরি করে ঘুমানো (সকালে দেরিতে ওঠা)",
+     "en": "to stay in bed after the usual time",
+     "example": {
+      "target": "On Friday I sleep late.",
+      "bn": "শুক্রবার আমি দেরি করে ঘুমাই।",
+      "en": "Each Friday I stay in bed longer."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সাব্বির কয়টায় বাসা থেকে বের হয়?",
+      "en": "Listen: what time does Sabbir leave home?"
+     },
+     "explain": {
+      "bn": "eight o'clock = আটটা।",
+      "en": "eight o'clock = 8:00."
+     },
+     "tts": "I usually leave home at eight o'clock.",
+     "options": [
+      "9:00",
+      "7:00",
+      "8:00"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সাব্বিরের কাজ কয়টায় শেষ হয়?",
+      "en": "Listen: what time does Sabbir finish work?"
+     },
+     "explain": {
+      "bn": "I finish at five = পাঁচটায় শেষ করি।",
+      "en": "I finish at five = 5:00."
+     },
+     "tts": "It starts at nine. I finish at five.",
+     "options": [
+      "5:00",
+      "9:00",
+      "4:00"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সাব্বিরের ছুটি কোন দিন?",
+      "en": "Listen: which day is Sabbir's holiday?"
+     },
+     "explain": {
+      "bn": "Friday is my holiday = শুক্রবার আমার ছুটি।",
+      "en": "Friday is my holiday."
+     },
+     "tts": "Yes, I work from Saturday to Thursday. Friday is my holiday.",
+     "options": [
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার একটা দিন",
+    "en": "Writing: my day"
+   },
+   "task": {
+    "bn": "আপনার একটা সাধারণ দিন নিয়ে ৬টি বাক্য লিখুন: কয়টায় ঘুম থেকে ওঠেন, নাশতা, কাজে বা স্কুলে যাওয়া, দুপুর বা রাতের খাবার, কয়টায় ঘুমাতে যান। অন্তত একবার always, usually, sometimes বা never ব্যবহার করুন।",
+    "en": "Write 6 sentences about a normal day: when you get up, breakfast, going to work or school, lunch or dinner, and when you go to bed. Use always, usually, sometimes or never at least once."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "i get up",
+      "i usually get up",
+      "i always get up"
+     ],
+     "bn": "কয়টায় ওঠেন লিখেছেন",
+     "en": "You wrote when you get up"
+    },
+    {
+     "any": [
+      "o'clock",
+      "half past",
+      "quarter",
+      " am",
+      " pm"
+     ],
+     "bn": "সময় লিখেছেন",
+     "en": "You wrote a time"
+    },
+    {
+     "any": [
+      "breakfast",
+      "lunch",
+      "dinner"
+     ],
+     "bn": "খাবারের কথা লিখেছেন",
+     "en": "You wrote about a meal"
+    },
+    {
+     "any": [
+      "always",
+      "usually",
+      "sometimes",
+      "never"
+     ],
+     "bn": "always/usually/sometimes/never ব্যবহার করেছেন",
+     "en": "You used always/usually/sometimes/never"
+    },
+    {
+     "any": [
+      "go to bed",
+      "sleep at",
+      "i sleep"
+     ],
+     "bn": "কখন ঘুমান লিখেছেন",
+     "en": "You wrote when you sleep"
+    }
+   ],
+   "model": {
+    "target": "I get up at six o'clock. I always say my prayers in the morning. I have breakfast at half past seven. I usually go to work by bus. I have lunch at one o'clock. I go to bed at eleven.",
+    "bn": "আমি ছয়টায় ঘুম থেকে উঠি। আমি সবসময় সকালে নামাজ পড়ি। আমি সাড়ে সাতটায় নাশতা করি। আমি সাধারণত বাসে করে কাজে যাই। আমি একটায় দুপুরের খাবার খাই। আমি এগারোটায় ঘুমাতে যাই।",
+    "en": "The writer gets up at 6:00, prays, has breakfast at 7:30, usually takes the bus to work, eats lunch at 1:00 and goes to bed at 11:00."
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I usually have lunch at one o'clock.",
+     "pron_bn": "আই ইউজুয়ালি হ্যাভ লাঞ্চ অ্যাট ওয়ান ওক্লক",
+     "bn": "আমি সাধারণত একটায় দুপুরের খাবার খাই।",
+     "en": "Most days my midday meal is at 1 pm.",
+     "example": {
+      "target": "I usually have lunch at one o'clock at home.",
+      "bn": "আমি সাধারণত একটায় বাসায় দুপুরের খাবার খাই।",
+      "en": "Most days I eat my midday meal at home at 1 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I go to bed at eleven.",
+     "pron_bn": "আই গো টু বেড অ্যাট ইলেভেন",
+     "bn": "আমি এগারোটায় ঘুমাতে যাই।",
+     "en": "I lie down for the night at 11 pm.",
+     "example": {
+      "target": "I go to bed at eleven and get up at six.",
+      "bn": "আমি এগারোটায় ঘুমাতে যাই আর ছয়টায় উঠি।",
+      "en": "I lie down at 11 pm and leave my bed at 6 am."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u05-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: অন্য একজনের দিন বলুন",
+    "en": "Speaking: tell someone else's day"
+   },
+   "task": {
+    "bn": "পরিবারের বা পরিচিত একজনের দিন জোরে বলুন (he/she দিয়ে, ক্রিয়ায় -s মনে রাখুন): কয়টায় ওঠেন, কী করেন, কয়টায় কাজে যান বা বাসায় ফেরেন, শুক্রবার কী করেন।",
+    "en": "Say aloud the day of someone in your family or someone you know (with he/she — remember the -s on the verb): when they get up, what they do, when they go to work or come home, and what they do on Friday."
+   },
+   "checks": [
+    {
+     "any": [
+      "he gets up",
+      "she gets up"
+     ],
+     "bn": "gets up (-s সহ) বলেছেন",
+     "en": "You said gets up (with -s)"
+    },
+    {
+     "any": [
+      "he goes",
+      "she goes",
+      "he cooks",
+      "she cooks",
+      "he works",
+      "she works",
+      "he has",
+      "she has"
+     ],
+     "bn": "he/she-এর সাথে ক্রিয়ায় -s বলেছেন",
+     "en": "You used he/she with an -s verb"
+    },
+    {
+     "any": [
+      "o'clock",
+      "half past",
+      "quarter"
+     ],
+     "bn": "সময় বলেছেন",
+     "en": "You said a time"
+    },
+    {
+     "any": [
+      "comes home",
+      "come home"
+     ],
+     "bn": "বাসায় ফেরার কথা বলেছেন",
+     "en": "You said when they come home"
+    },
+    {
+     "any": [
+      "on friday"
+     ],
+     "bn": "শুক্রবারের কথা বলেছেন",
+     "en": "You talked about Friday"
+    }
+   ],
+   "model": {
+    "target": "This is my father. He gets up at five o'clock and says his prayers. He has breakfast at six. He goes to work at half past seven. He comes home at six. On Friday he stays at home with us.",
+    "bn": "ইনি আমার বাবা। তিনি পাঁচটায় ঘুম থেকে ওঠেন আর নামাজ পড়েন। তিনি ছয়টায় নাশতা করেন। তিনি সাড়ে সাতটায় কাজে যান। তিনি ছয়টায় বাসায় ফেরেন। শুক্রবার তিনি আমাদের সাথে বাসায় থাকেন।",
+    "en": "The speaker's father gets up at 5:00, prays, has breakfast at 6:00, goes to work at 7:30, comes home at 6:00 and spends Friday at home."
+   },
+   "items": [
+    {
+     "id": "en-a1-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She comes home at six.",
+     "pron_bn": "শি কামস হোম অ্যাট সিক্স",
+     "bn": "সে ছয়টায় বাসায় ফেরে।",
+     "en": "She is back in her house at 6 pm.",
+     "example": {
+      "target": "Mina comes home at six in the evening.",
+      "bn": "মিনা সন্ধ্যা ছয়টায় বাসায় ফেরে।",
+      "en": "Mina is back in her house at 6 pm."
+     }
+    },
+    {
+     "id": "en-a1-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He works from Sunday to Thursday.",
+     "pron_bn": "হি ওয়ার্কস ফ্রম সানডে টু থার্সডে",
+     "bn": "সে রবিবার থেকে বৃহস্পতিবার কাজ করে।",
+     "en": "His work days are Sunday until Thursday.",
+     "example": {
+      "target": "Rafi works from Sunday to Thursday in a bank.",
+      "bn": "রাফি রবিবার থেকে বৃহস্পতিবার একটা ব্যাংকে কাজ করে।",
+      "en": "Rafi's bank job runs from Sunday until Thursday."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'quarter to ten' মানে কয়টা?",
+     "en": "What time is 'quarter to ten'?"
+    },
+    "explain": {
+     "bn": "quarter to = পৌনে: দশটার ১৫ মিনিট আগে = ৯:৪৫।",
+     "en": "quarter to = 15 minutes before: 9:45."
+    },
+    "options": [
+     "9:45",
+     "10:30",
+     "10:15"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বাংলাদেশে সাপ্তাহিক ছুটি কোন দিন?",
+     "en": "Which day is the weekly holiday in Bangladesh?"
+    },
+    "explain": {
+     "bn": "Friday = শুক্রবার।",
+     "en": "Friday is the weekly holiday."
+    },
+    "options": [
+     "Tuesday",
+     "Friday",
+     "Monday"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'early' মানে কী?",
+     "en": "What does 'early' mean?"
+    },
+    "explain": {
+     "bn": "early = সকাল সকাল, আগে; late = দেরিতে।",
+     "en": "early = before the usual time; late = after it."
+    },
+    "options": [
+     "দেরিতে / after the usual time",
+     "প্রতিদিন / each day",
+     "সকাল সকাল, আগে / before the usual time"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "get up-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of get (up)."
+    },
+    "explain": {
+     "bn": "Rafi = he, তাই gets।",
+     "en": "Rafi = he, so gets."
+    },
+    "target": "Rafi ___ up at six.",
+    "answer": [
+     "gets"
+    ]
+   },
+   {
+    "id": "en-a1-u05-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "study-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of study."
+    },
+    "explain": {
+     "bn": "she-এর পরে, ব্যঞ্জন + y → -ies: studies।",
+     "en": "After she, consonant + y becomes -ies: studies."
+    },
+    "target": "She ___ English at night.",
+    "answer": [
+     "studies"
+    ]
+   },
+   {
+    "id": "en-a1-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "কর্তা + ক্রিয়া + কর্ম, তারপর সময়: I eat rice every day।",
+     "en": "Subject + verb + object, then time: I eat rice every day."
+    },
+    "options": [
+     "I eat every day rice.",
+     "I rice eat every day.",
+     "I eat rice every day."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "always ক্রিয়ার আগে; I-এর পরে -s নয়।",
+     "en": "always goes before the verb; no -s after I."
+    },
+    "options": [
+     "I go always to school by bus.",
+     "I always go to school by bus.",
+     "I always goes to school by bus."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u05-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কয়টা বাজে?",
+     "en": "Listen: what time is it?"
+    },
+    "explain": {
+     "bn": "half past eight = সাড়ে আটটা = ৮:৩০।",
+     "en": "half past eight = 8:30."
+    },
+    "tts": "It's half past eight.",
+    "options": [
+     "8:30",
+     "8:15",
+     "7:30"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কোন দিন কাজ করে না?",
+     "en": "Listen: which day does he not work?"
+    },
+    "explain": {
+     "bn": "I never work on Friday = শুক্রবার কখনো কাজ করি না।",
+     "en": "I never work on Friday."
+    },
+    "tts": "I never work on Friday. I work from Saturday to Thursday.",
+    "options": [
+     "Thursday",
+     "Friday",
+     "Saturday"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মিনা কয়টায় নাশতা করে?",
+     "en": "Listen: what time does Mina have breakfast?"
+    },
+    "explain": {
+     "bn": "she has breakfast at seven = সাতটায় নাশতা।",
+     "en": "she has breakfast at seven."
+    },
+    "tts": "Mina gets up at six, and she has breakfast at seven.",
+    "options": [
+     "8:00",
+     "6:00",
+     "7:00"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Habib goes to work at nine and comes home at six.' — হাবিব নয়টায় বাসায় ফেরে।",
+     "en": "Read: 'Habib goes to work at nine and comes home at six.' — Habib comes home at nine."
+    },
+    "explain": {
+     "bn": "comes home at six = ছয়টায় বাসায় ফেরে; নয়টায় কাজে যায়।",
+     "en": "He comes home at six; he goes to work at nine."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ruma usually walks to school, but on Monday she takes a rickshaw.' — সোমবার রুমা কীভাবে স্কুলে যায়?",
+     "en": "Read: 'Ruma usually walks to school, but on Monday she takes a rickshaw.' — How does Ruma go to school on Monday?"
+    },
+    "explain": {
+     "bn": "on Monday she takes a rickshaw = সোমবার রিকশায়।",
+     "en": "On Monday she takes a rickshaw."
+    },
+    "options": [
+     "by rickshaw",
+     "by bus",
+     "on foot"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'কয়টা বাজে?'",
+     "en": "Write in English: ask for the time."
+    },
+    "explain": {
+     "bn": "What time is it?",
+     "en": "What time is it?"
+    },
+    "answer": [
+     "What time is it?",
+     "What's the time?"
+    ]
+   },
+   {
+    "id": "en-a1-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা (My father) + ক্রিয়া (goes, -es সহ) + জায়গা + সময়।",
+     "en": "Subject (My father) + verb (goes, with -es) + place + time."
+    },
+    "answer": [
+     "My",
+     "father",
+     "goes",
+     "to",
+     "work",
+     "at",
+     "eight."
+    ]
+   },
+   {
+    "id": "en-a1-u05-q15",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'সে রাতের খাবার রান্না করে।' (he দিয়ে)",
+     "en": "Write in English with he: he makes the evening meal."
+    },
+    "explain": {
+     "bn": "He cooks dinner — he-এর পরে cooks (-s সহ)।",
+     "en": "He cooks dinner — cooks with -s after he."
+    },
+    "answer": [
+     "He cooks dinner.",
+     "He cooks dinner"
+    ]
+   }
+  ]
+ }
+}

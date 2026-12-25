@@ -761,6 +761,8 @@ Map<String, GallerySpec> gallerySpecs() {
     'lang_partner': (build: (_) => const LanguagePartnerScreen(), mode: FakeMode.data, full: true),
     // lpapp: Language Partner V2 — the 4 owner-approved screens + hub, life list, vocab
     'lp2_start': (build: (_) => const LanguagePartnerScreen(), mode: FakeMode.data, full: true),
+    // mockup 78 (waiting for the owner's yes): the English course button on the Life English card
+    'lp2_start_encourse': (build: (_) => const LanguagePartnerScreen(showEnglishCourse: true), mode: FakeMode.data, full: true),
     'lp2_result': (build: (l) => LpMockResultScreen(
         title: l == 'bn' ? 'অ্যাকাডেমিক মক ১' : 'Academic mock 1',
         sections: const ['listening', 'reading', 'writing', 'speaking'],

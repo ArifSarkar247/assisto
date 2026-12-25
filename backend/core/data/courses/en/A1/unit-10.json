@@ -1,0 +1,1892 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 10,
+ "id": "en-a1-u10",
+ "version": 1,
+ "title": {
+  "bn": "তারিখ, ক্যালেন্ডার, আবহাওয়া ও উৎসব",
+  "en": "Dates, calendar, weather and festivals"
+ },
+ "can_do": {
+  "bn": "মাসের নাম ও ক্রমবাচক সংখ্যা (first, second …) দিয়ে তারিখ বলতে ও লিখতে পারবেন; জন্মদিন ও উৎসব কবে জিজ্ঞেস করতে ও বলতে পারবেন; আজকের আবহাওয়া ও বাংলাদেশের ঋতু নিয়ে সহজ কথা বলতে পারবেন; সময়ের আগে in, on, at ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Say and write dates with month names and ordinal numbers (first, second …); ask and say when a birthday or a festival is; talk simply about today's weather and the seasons of Bangladesh; use in, on and at correctly with time."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u10-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মাস ও তারিখ",
+    "en": "Words: months and dates"
+   },
+   "intro": {
+    "bn": "ইংরেজিতে মাসের নাম সবসময় বড় হাতের অক্ষরে শুরু হয়: January, May। তারিখ লেখা যায় 16 December, আর পড়া হয় 'the sixteenth of December'।",
+    "en": "English month names always start with a capital letter: January, May. A date is written 16 December and read 'the sixteenth of December'."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "January",
+     "pron_bn": "জানুয়ারি",
+     "bn": "জানুয়ারি",
+     "en": "the first month of the year, January",
+     "plural": "-",
+     "example": {
+      "target": "School starts in January.",
+      "bn": "জানুয়ারিতে স্কুল শুরু হয়।",
+      "en": "The school year begins in January."
+     }
+    },
+    {
+     "id": "en-a1-u10-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "February",
+     "pron_bn": "ফেব্রুয়ারি",
+     "bn": "ফেব্রুয়ারি",
+     "en": "the second month of the year, February",
+     "plural": "-",
+     "example": {
+      "target": "February has twenty-eight days.",
+      "bn": "ফেব্রুয়ারিতে ২৮ দিন।",
+      "en": "There are 28 days in February."
+     }
+    },
+    {
+     "id": "en-a1-u10-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "March",
+     "pron_bn": "মার্চ",
+     "bn": "মার্চ",
+     "en": "the third month of the year, after February",
+     "plural": "-",
+     "example": {
+      "target": "Independence Day is on 26 March.",
+      "bn": "স্বাধীনতা দিবস ২৬ মার্চ।",
+      "en": "We celebrate independence on 26 March."
+     }
+    },
+    {
+     "id": "en-a1-u10-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "April",
+     "pron_bn": "এপ্রিল",
+     "bn": "এপ্রিল",
+     "en": "the fourth month of the year, April",
+     "plural": "-",
+     "example": {
+      "target": "Pohela Boishakh is on 14 April.",
+      "bn": "পহেলা বৈশাখ ১৪ এপ্রিল।",
+      "en": "The Bangla New Year is on 14 April."
+     }
+    },
+    {
+     "id": "en-a1-u10-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "May",
+     "pron_bn": "মে",
+     "bn": "মে",
+     "en": "the fifth month of the year, after April",
+     "plural": "-",
+     "example": {
+      "target": "May is very hot in Bangladesh.",
+      "bn": "বাংলাদেশে মে মাসে খুব গরম।",
+      "en": "In Bangladesh the weather in May is very hot."
+     }
+    },
+    {
+     "id": "en-a1-u10-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "June",
+     "pron_bn": "জুন",
+     "bn": "জুন",
+     "en": "the sixth month of the year, June",
+     "plural": "-",
+     "example": {
+      "target": "The monsoon starts in June.",
+      "bn": "জুন মাসে বর্ষাকাল শুরু হয়।",
+      "en": "The rainy season begins in June."
+     }
+    },
+    {
+     "id": "en-a1-u10-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "July",
+     "pron_bn": "জুলাই",
+     "bn": "জুলাই",
+     "en": "the seventh month of the year, July",
+     "plural": "-",
+     "example": {
+      "target": "July is in the rainy season.",
+      "bn": "জুলাই বর্ষাকালের মাস।",
+      "en": "July comes in the monsoon."
+     }
+    },
+    {
+     "id": "en-a1-u10-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "August",
+     "pron_bn": "অগাস্ট",
+     "bn": "আগস্ট",
+     "en": "the eighth month of the year, August",
+     "plural": "-",
+     "example": {
+      "target": "My birthday is in August.",
+      "bn": "আমার জন্মদিন আগস্টে।",
+      "en": "I was born in August."
+     }
+    },
+    {
+     "id": "en-a1-u10-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "September",
+     "pron_bn": "সেপ্টেম্বর",
+     "bn": "সেপ্টেম্বর",
+     "en": "the ninth month of the year, September",
+     "plural": "-",
+     "example": {
+      "target": "My exam is in September.",
+      "bn": "আমার পরীক্ষা সেপ্টেম্বরে।",
+      "en": "I have a test in September."
+     }
+    },
+    {
+     "id": "en-a1-u10-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "October",
+     "pron_bn": "অক্টোবর",
+     "bn": "অক্টোবর",
+     "en": "the tenth month of the year, October",
+     "plural": "-",
+     "example": {
+      "target": "Durga Puja is in October this year.",
+      "bn": "এ বছর দুর্গাপূজা অক্টোবরে।",
+      "en": "This year the Durga Puja festival comes in October."
+     }
+    },
+    {
+     "id": "en-a1-u10-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "November",
+     "pron_bn": "নভেম্বর",
+     "bn": "নভেম্বর",
+     "en": "the eleventh month of the year, November",
+     "plural": "-",
+     "example": {
+      "target": "Winter starts in November.",
+      "bn": "নভেম্বরে শীত শুরু হয়।",
+      "en": "The cold season begins in November."
+     }
+    },
+    {
+     "id": "en-a1-u10-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "December",
+     "pron_bn": "ডিসেম্বর",
+     "bn": "ডিসেম্বর",
+     "en": "the twelfth and last month of the year, December",
+     "plural": "-",
+     "example": {
+      "target": "It is cold in December.",
+      "bn": "ডিসেম্বরে ঠান্ডা পড়ে।",
+      "en": "December has cold weather."
+     }
+    },
+    {
+     "id": "en-a1-u10-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "month",
+     "pron_bn": "মান্থ",
+     "bn": "মাস",
+     "en": "one of the twelve parts of a year",
+     "plural": "months",
+     "example": {
+      "target": "There are twelve months in a year.",
+      "bn": "এক বছরে বারো মাস।",
+      "en": "A year has 12 months."
+     }
+    },
+    {
+     "id": "en-a1-u10-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "calendar",
+     "pron_bn": "ক্যালেন্ডার",
+     "bn": "ক্যালেন্ডার, দিনপঞ্জি",
+     "en": "a page or app that shows the days, weeks and months",
+     "plural": "calendars",
+     "example": {
+      "target": "The date is on the calendar.",
+      "bn": "তারিখটা ক্যালেন্ডারে আছে।",
+      "en": "You can see the date on the wall chart of days."
+     }
+    },
+    {
+     "id": "en-a1-u10-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "date",
+     "pron_bn": "ডেট",
+     "bn": "তারিখ",
+     "en": "the day and the month, like 16 December",
+     "plural": "dates",
+     "example": {
+      "target": "Please write the date here.",
+      "bn": "দয়া করে এখানে তারিখ লিখুন।",
+      "en": "Put the day and month in this box, please."
+     }
+    },
+    {
+     "id": "en-a1-u10-v16",
+     "type": "word",
+     "pos": "noun",
+     "target": "birthday",
+     "pron_bn": "বার্থডে",
+     "bn": "জন্মদিন",
+     "en": "the day you were born, every year",
+     "plural": "birthdays",
+     "example": {
+      "target": "Today is my birthday!",
+      "bn": "আজ আমার জন্মদিন!",
+      "en": "I was born on this day!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ক্রমবাচক সংখ্যা (প্রথম, দ্বিতীয় …)",
+    "en": "Words: ordinal numbers (first, second …)"
+   },
+   "intro": {
+    "bn": "তারিখ পড়তে ক্রমবাচক সংখ্যা লাগে: 1st = first, 2nd = second, 3rd = third, বাকিগুলোতে সাধারণত -th (4th = fourth)। 21st = twenty-first, 31st = thirty-first। th-এর উচ্চারণে জিভ দাঁতের মাঝে রাখুন।",
+    "en": "Dates need ordinal numbers: 1st = first, 2nd = second, 3rd = third, most others add -th (4th = fourth). 21st = twenty-first, 31st = thirty-first. For th, put your tongue between your teeth."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-n01",
+     "type": "word",
+     "pos": "num",
+     "target": "sixteenth",
+     "pron_bn": "সিক্সটিন্থ",
+     "bn": "ষোড়শ (১৬তম)",
+     "en": "number sixteen in order (16th)",
+     "example": {
+      "target": "Victory Day is on the sixteenth of December.",
+      "bn": "বিজয় দিবস ১৬ ডিসেম্বর।",
+      "en": "Victory Day is 16 December."
+     }
+    },
+    {
+     "id": "en-a1-u10-n02",
+     "type": "word",
+     "pos": "num",
+     "target": "second",
+     "pron_bn": "সেকেন্ড",
+     "bn": "দ্বিতীয় (২য়)",
+     "en": "number two in order (2nd)",
+     "example": {
+      "target": "February is the second month.",
+      "bn": "ফেব্রুয়ারি দ্বিতীয় মাস।",
+      "en": "February comes after January."
+     }
+    },
+    {
+     "id": "en-a1-u10-n03",
+     "type": "word",
+     "pos": "num",
+     "target": "third",
+     "pron_bn": "থার্ড",
+     "bn": "তৃতীয় (৩য়)",
+     "en": "number three in order (3rd)",
+     "example": {
+      "target": "Today is the third of June.",
+      "bn": "আজ ৩ জুন।",
+      "en": "Today is 3 June."
+     }
+    },
+    {
+     "id": "en-a1-u10-n04",
+     "type": "word",
+     "pos": "num",
+     "target": "fourth",
+     "pron_bn": "ফোর্থ",
+     "bn": "চতুর্থ (৪র্থ)",
+     "en": "number four in order (4th)",
+     "example": {
+      "target": "April is the fourth month.",
+      "bn": "এপ্রিল চতুর্থ মাস।",
+      "en": "April comes after March."
+     }
+    },
+    {
+     "id": "en-a1-u10-n05",
+     "type": "word",
+     "pos": "num",
+     "target": "fifth",
+     "pron_bn": "ফিফথ",
+     "bn": "পঞ্চম (৫ম)",
+     "en": "number five in order (5th)",
+     "example": {
+      "target": "May is the fifth month of the year.",
+      "bn": "মে বছরের পঞ্চম মাস।",
+      "en": "May comes after April."
+     }
+    },
+    {
+     "id": "en-a1-u10-n06",
+     "type": "word",
+     "pos": "num",
+     "target": "tenth",
+     "pron_bn": "টেনথ",
+     "bn": "দশম (১০ম)",
+     "en": "number ten in order (10th)",
+     "example": {
+      "target": "October is the tenth month.",
+      "bn": "অক্টোবর দশম মাস।",
+      "en": "October comes after September."
+     }
+    },
+    {
+     "id": "en-a1-u10-n07",
+     "type": "word",
+     "pos": "num",
+     "target": "twelfth",
+     "pron_bn": "টুয়েলফথ",
+     "bn": "দ্বাদশ (১২তম)",
+     "en": "number twelve in order (12th)",
+     "example": {
+      "target": "December is the twelfth month.",
+      "bn": "ডিসেম্বর দ্বাদশ মাস।",
+      "en": "December is the last month."
+     }
+    },
+    {
+     "id": "en-a1-u10-n08",
+     "type": "word",
+     "pos": "num",
+     "target": "twentieth",
+     "pron_bn": "টোয়েন্টিয়েথ",
+     "bn": "বিংশ (২০তম)",
+     "en": "number twenty in order (20th)",
+     "example": {
+      "target": "My birthday is on the twentieth of July.",
+      "bn": "আমার জন্মদিন ২০ জুলাই।",
+      "en": "I was born on 20 July."
+     }
+    },
+    {
+     "id": "en-a1-u10-n09",
+     "type": "word",
+     "pos": "num",
+     "target": "twenty-first",
+     "pron_bn": "টোয়েন্টি-ফার্স্ট",
+     "bn": "একুশতম (২১তম)",
+     "en": "number twenty-one in order (21st)",
+     "example": {
+      "target": "The twenty-first of February is Language Martyrs' Day.",
+      "bn": "একুশে ফেব্রুয়ারি ভাষা শহীদ দিবস।",
+      "en": "On 21 February we remember the language martyrs."
+     }
+    },
+    {
+     "id": "en-a1-u10-n10",
+     "type": "word",
+     "pos": "num",
+     "target": "thirty-first",
+     "pron_bn": "থার্টি-ফার্স্ট",
+     "bn": "একত্রিশতম (৩১তম)",
+     "en": "number thirty-one in order (31st)",
+     "example": {
+      "target": "My exam is on the thirty-first of May.",
+      "bn": "আমার পরীক্ষা ৩১ মে।",
+      "en": "I have a test on 31 May."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আবহাওয়া, ঋতু ও উৎসব",
+    "en": "Words: weather, seasons and festivals"
+   },
+   "intro": {
+    "bn": "আবহাওয়া বলতে ইংরেজিতে It is … লাগে: It is hot. It is raining। বাংলার মতো শুধু 'গরম' বলা নয় — 'Hot today' নয়, It is hot today।",
+    "en": "For weather English needs It is …: It is hot. It is raining. Not just 'Hot today' as in Bangla — say It is hot today."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-m01",
+     "type": "word",
+     "pos": "noun",
+     "target": "weather",
+     "pron_bn": "ওয়েদার",
+     "bn": "আবহাওয়া",
+     "en": "how hot, wet or windy it is outside",
+     "plural": "-",
+     "example": {
+      "target": "The weather is nice today.",
+      "bn": "আজ আবহাওয়া ভালো।",
+      "en": "It is pleasant outside today."
+     }
+    },
+    {
+     "id": "en-a1-u10-m02",
+     "type": "word",
+     "pos": "adj",
+     "target": "hot",
+     "pron_bn": "হট",
+     "bn": "গরম",
+     "en": "very warm",
+     "example": {
+      "target": "It is hot in April.",
+      "bn": "এপ্রিলে গরম পড়ে।",
+      "en": "April has very warm weather."
+     }
+    },
+    {
+     "id": "en-a1-u10-m03",
+     "type": "word",
+     "pos": "adj",
+     "target": "cool",
+     "pron_bn": "কুল",
+     "bn": "হালকা ঠান্ডা, শীতল",
+     "en": "a little cold, in a pleasant way",
+     "example": {
+      "target": "The morning is cool in November.",
+      "bn": "নভেম্বরে সকালটা হালকা ঠান্ডা।",
+      "en": "November mornings are pleasantly fresh."
+     }
+    },
+    {
+     "id": "en-a1-u10-m04",
+     "type": "word",
+     "pos": "adj",
+     "target": "rainy",
+     "pron_bn": "রেইনি",
+     "bn": "বৃষ্টির, বর্ষার",
+     "en": "with a lot of rain",
+     "example": {
+      "target": "It is a rainy day.",
+      "bn": "আজ বৃষ্টির দিন।",
+      "en": "Today it rains a lot."
+     }
+    },
+    {
+     "id": "en-a1-u10-m05",
+     "type": "word",
+     "pos": "adj",
+     "target": "sunny",
+     "pron_bn": "সানি",
+     "bn": "রোদেলা",
+     "en": "with bright sunshine",
+     "example": {
+      "target": "Today is sunny and hot.",
+      "bn": "আজ রোদ আর গরম।",
+      "en": "Today the sun shines and it is very warm."
+     }
+    },
+    {
+     "id": "en-a1-u10-m06",
+     "type": "word",
+     "pos": "adj",
+     "target": "windy",
+     "pron_bn": "উইন্ডি",
+     "bn": "বাতাসের, ঝড়ো হাওয়ার",
+     "en": "with a lot of strong moving air",
+     "example": {
+      "target": "It is windy in Cox's Bazar.",
+      "bn": "কক্সবাজারে খুব বাতাস।",
+      "en": "There is strong wind at Cox's Bazar."
+     }
+    },
+    {
+     "id": "en-a1-u10-m07",
+     "type": "word",
+     "pos": "adj",
+     "target": "cloudy",
+     "pron_bn": "ক্লাউডি",
+     "bn": "মেঘলা",
+     "en": "with grey clouds in the sky",
+     "example": {
+      "target": "It is cloudy today.",
+      "bn": "আজ আকাশ মেঘলা।",
+      "en": "Today the sky is grey."
+     }
+    },
+    {
+     "id": "en-a1-u10-m08",
+     "type": "word",
+     "pos": "verb",
+     "target": "rain",
+     "pron_bn": "রেইন",
+     "bn": "বৃষ্টি হওয়া",
+     "en": "when water falls from the sky",
+     "conj": {
+      "base": "rain",
+      "s3": "rains",
+      "ing": "raining",
+      "past": "rained"
+     },
+     "example": {
+      "target": "It rains every day in July.",
+      "bn": "জুলাই মাসে প্রতিদিন বৃষ্টি হয়।",
+      "en": "In July there is rain on most days."
+     }
+    },
+    {
+     "id": "en-a1-u10-m09",
+     "type": "word",
+     "pos": "noun",
+     "target": "season",
+     "pron_bn": "সিজন",
+     "bn": "ঋতু, মৌসুম",
+     "en": "a part of the year with its own weather",
+     "plural": "seasons",
+     "example": {
+      "target": "Bangladesh has six seasons.",
+      "bn": "বাংলাদেশে ছয়টি ঋতু।",
+      "en": "There are six seasons in Bangladesh."
+     }
+    },
+    {
+     "id": "en-a1-u10-m10",
+     "type": "word",
+     "pos": "noun",
+     "target": "summer",
+     "pron_bn": "সামার",
+     "bn": "গ্রীষ্মকাল",
+     "en": "the hottest season of the year",
+     "plural": "summers",
+     "example": {
+      "target": "Summer is very hot in Dhaka.",
+      "bn": "ঢাকায় গ্রীষ্মকাল খুব গরম।",
+      "en": "In Dhaka the summer is very hot."
+     }
+    },
+    {
+     "id": "en-a1-u10-m11",
+     "type": "word",
+     "pos": "noun",
+     "target": "monsoon",
+     "pron_bn": "মনসুন",
+     "bn": "বর্ষাকাল",
+     "en": "the rainy season, from about June to October",
+     "plural": "monsoons",
+     "example": {
+      "target": "In the monsoon it rains every day.",
+      "bn": "বর্ষাকালে প্রতিদিন বৃষ্টি হয়।",
+      "en": "During the rainy season there is rain daily."
+     }
+    },
+    {
+     "id": "en-a1-u10-m12",
+     "type": "word",
+     "pos": "noun",
+     "target": "winter",
+     "pron_bn": "উইন্টার",
+     "bn": "শীতকাল",
+     "en": "the coldest season of the year",
+     "plural": "winters",
+     "example": {
+      "target": "Winter is cold in Rangpur.",
+      "bn": "রংপুরে শীতকাল ঠান্ডা।",
+      "en": "In Rangpur the coldest season is really cold."
+     }
+    },
+    {
+     "id": "en-a1-u10-m13",
+     "type": "word",
+     "pos": "noun",
+     "target": "festival",
+     "pron_bn": "ফেস্টিভ্যাল",
+     "bn": "উৎসব",
+     "en": "a special time when people celebrate together",
+     "plural": "festivals",
+     "example": {
+      "target": "Eid is a happy festival in Bangladesh.",
+      "bn": "ঈদ বাংলাদেশে আনন্দের উৎসব।",
+      "en": "In Bangladesh Eid is a joyful celebration."
+     }
+    },
+    {
+     "id": "en-a1-u10-m14",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Victory Day",
+     "pron_bn": "ভিক্টরি ডে",
+     "bn": "বিজয় দিবস",
+     "en": "the day Bangladesh celebrates its victory in 1971",
+     "example": {
+      "target": "Victory Day is a holiday.",
+      "bn": "বিজয় দিবস ছুটির দিন।",
+      "en": "Offices and schools close for Victory Day."
+     }
+    },
+    {
+     "id": "en-a1-u10-m15",
+     "type": "word",
+     "pos": "verb",
+     "target": "celebrate",
+     "pron_bn": "সেলিব্রেট",
+     "bn": "উদযাপন করা, পালন করা",
+     "en": "to do something special for a happy day",
+     "conj": {
+      "base": "celebrate",
+      "s3": "celebrates",
+      "ing": "celebrating",
+      "past": "celebrated"
+     },
+     "example": {
+      "target": "We celebrate Pohela Boishakh in April.",
+      "bn": "আমরা এপ্রিলে পহেলা বৈশাখ উদযাপন করি।",
+      "en": "Pohela Boishakh is our April celebration."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: তারিখ, আবহাওয়া ও শুভেচ্ছা",
+    "en": "Phrases: dates, weather and good wishes"
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When is your birthday?",
+     "pron_bn": "হোয়েন ইজ ইওর বার্থডে",
+     "bn": "আপনার জন্মদিন কবে?",
+     "en": "On which date were you born?",
+     "example": {
+      "target": "Rafi, when is your birthday?",
+      "bn": "রাফি, তোমার জন্মদিন কবে?",
+      "en": "Rafi, on which date were you born?"
+     }
+    },
+    {
+     "id": "en-a1-u10-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "My birthday is on 5 May.",
+     "pron_bn": "মাই বার্থডে ইজ অন ফিফথ মে",
+     "bn": "আমার জন্মদিন ৫ মে।",
+     "en": "I was born on 5 May.",
+     "example": {
+      "target": "My birthday is on 5 May, in the summer.",
+      "bn": "আমার জন্মদিন ৫ মে, গ্রীষ্মকালে।",
+      "en": "I was born on 5 May, in the hot season."
+     }
+    },
+    {
+     "id": "en-a1-u10-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What's the date today?",
+     "pron_bn": "হোয়াটস দ্য ডেট টুডে",
+     "bn": "আজ কত তারিখ?",
+     "en": "Which day of the month is it today?",
+     "example": {
+      "target": "Excuse me, what's the date today?",
+      "bn": "শুনছেন, আজ কত তারিখ?",
+      "en": "Sorry, which day of the month is it today?"
+     }
+    },
+    {
+     "id": "en-a1-u10-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What's the weather like?",
+     "pron_bn": "হোয়াটস দ্য ওয়েদার লাইক",
+     "bn": "আবহাওয়া কেমন?",
+     "en": "Is it hot, cold or rainy outside?",
+     "example": {
+      "target": "What's the weather like in Sylhet?",
+      "bn": "সিলেটে আবহাওয়া কেমন?",
+      "en": "Is it hot, cold or rainy in Sylhet?"
+     }
+    },
+    {
+     "id": "en-a1-u10-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's very hot today.",
+     "pron_bn": "ইটস ভেরি হট টুডে",
+     "bn": "আজ খুব গরম।",
+     "en": "The temperature is high today.",
+     "example": {
+      "target": "It's very hot today. Drink water.",
+      "bn": "আজ খুব গরম। পানি পান করুন।",
+      "en": "The temperature is high today, so have some water."
+     }
+    },
+    {
+     "id": "en-a1-u10-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's raining.",
+     "pron_bn": "ইটস রেইনিং",
+     "bn": "বৃষ্টি হচ্ছে।",
+     "en": "Rain is falling now.",
+     "example": {
+      "target": "It's raining in Dhaka now.",
+      "bn": "ঢাকায় এখন বৃষ্টি হচ্ছে।",
+      "en": "Rain is falling in Dhaka at the moment."
+     }
+    },
+    {
+     "id": "en-a1-u10-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Happy New Year!",
+     "pron_bn": "হ্যাপি নিউ ইয়ার",
+     "bn": "শুভ নববর্ষ!",
+     "en": "a greeting for the first day of the year",
+     "example": {
+      "target": "Happy New Year, Mina!",
+      "bn": "শুভ নববর্ষ, মিনা!",
+      "en": "Best wishes for the new year, Mina!"
+     }
+    },
+    {
+     "id": "en-a1-u10-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Eid Mubarak!",
+     "pron_bn": "ঈদ মোবারক",
+     "bn": "ঈদ মোবারক!",
+     "en": "a greeting for the Eid festival",
+     "example": {
+      "target": "Eid Mubarak, Mr Rahman!",
+      "bn": "ঈদ মোবারক, জনাব রহমান!",
+      "en": "Happy Eid to you, Mr Rahman!"
+     }
+    },
+    {
+     "id": "en-a1-u10-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Happy birthday!",
+     "pron_bn": "হ্যাপি বার্থডে",
+     "bn": "শুভ জন্মদিন!",
+     "en": "a greeting on someone's special day of birth",
+     "example": {
+      "target": "Happy birthday, Nadia!",
+      "bn": "শুভ জন্মদিন, নাদিয়া!",
+      "en": "Many happy returns of the day, Nadia!"
+     }
+    },
+    {
+     "id": "en-a1-u10-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "See you on Friday!",
+     "pron_bn": "সি ইউ অন ফ্রাইডে",
+     "bn": "শুক্রবার দেখা হবে!",
+     "en": "We will meet again on Friday!",
+     "example": {
+      "target": "Bye, Tom! See you on Friday!",
+      "bn": "বাই টম! শুক্রবার দেখা হবে!",
+      "en": "Goodbye, Tom! We will meet again on Friday!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: তারিখ, ঋতু ও উৎসব",
+    "en": "Sentences: dates, seasons and festivals"
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My birthday is on 12 March.",
+     "pron_bn": "মাই বার্থডে ইজ অন টুয়েলফথ মার্চ",
+     "bn": "আমার জন্মদিন ১২ মার্চ।",
+     "en": "I was born on 12 March.",
+     "example": {
+      "target": "My birthday is on 12 March, in the summer.",
+      "bn": "আমার জন্মদিন ১২ মার্চ, গ্রীষ্মকালে।",
+      "en": "I was born on 12 March, in the hot season."
+     }
+    },
+    {
+     "id": "en-a1-u10-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Pohela Boishakh is the first day of the Bangla year.",
+     "pron_bn": "পহেলা বৈশাখ ইজ দ্য ফার্স্ট ডে অফ দ্য বাংলা ইয়ার",
+     "bn": "পহেলা বৈশাখ বাংলা বছরের প্রথম দিন।",
+     "en": "Pohela Boishakh starts the Bangla calendar.",
+     "example": {
+      "target": "Pohela Boishakh is the first day of the Bangla year, and we celebrate it.",
+      "bn": "পহেলা বৈশাখ বাংলা বছরের প্রথম দিন, আর আমরা দিনটা উদযাপন করি।",
+      "en": "Pohela Boishakh starts the Bangla calendar, and we celebrate it."
+     }
+    },
+    {
+     "id": "en-a1-u10-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We celebrate Eid with our family.",
+     "pron_bn": "উই সেলিব্রেট ঈদ উইথ আওয়ার ফ্যামিলি",
+     "bn": "আমরা পরিবারের সাথে ঈদ উদযাপন করি।",
+     "en": "Eid is a family time for us.",
+     "example": {
+      "target": "We celebrate Eid with our family in Bogura.",
+      "bn": "আমরা বগুড়ায় পরিবারের সাথে ঈদ উদযাপন করি।",
+      "en": "Eid is a family time for us in Bogura."
+     }
+    },
+    {
+     "id": "en-a1-u10-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It is cool in the morning in winter.",
+     "pron_bn": "ইট ইজ কুল ইন দ্য মর্নিং ইন উইন্টার",
+     "bn": "শীতকালে সকালে হালকা ঠান্ডা থাকে।",
+     "en": "Winter mornings are fresh and a little cold.",
+     "example": {
+      "target": "It is cool in the morning in winter, so I drink hot tea.",
+      "bn": "শীতকালে সকালে ঠান্ডা থাকে, তাই আমি গরম চা খাই।",
+      "en": "Winter mornings are fresh, so I have a hot cup of tea."
+     }
+    },
+    {
+     "id": "en-a1-u10-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The exam is on Sunday at ten o'clock.",
+     "pron_bn": "দি এক্সাম ইজ অন সানডে অ্যাট টেন ও'ক্লক",
+     "bn": "পরীক্ষা রবিবার দশটায়।",
+     "en": "The test takes place at ten on Sunday.",
+     "example": {
+      "target": "The exam is on Sunday at ten o'clock in the morning.",
+      "bn": "পরীক্ষা রবিবার সকাল দশটায়।",
+      "en": "The test takes place at ten am on Sunday."
+     }
+    },
+    {
+     "id": "en-a1-u10-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Christmas is on 25 December.",
+     "pron_bn": "ক্রিসমাস ইজ অন টোয়েন্টি-ফিফথ ডিসেম্বর",
+     "bn": "বড়দিন ২৫ ডিসেম্বর।",
+     "en": "Christians celebrate on 25 December.",
+     "example": {
+      "target": "Christmas is on 25 December, and it is a holiday.",
+      "bn": "বড়দিন ২৫ ডিসেম্বর, আর দিনটা ছুটি।",
+      "en": "Christians celebrate on 25 December, a public holiday."
+     }
+    },
+    {
+     "id": "en-a1-u10-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It is not raining today.",
+     "pron_bn": "ইট ইজ নট রেইনিং টুডে",
+     "bn": "আজ বৃষ্টি হচ্ছে না।",
+     "en": "Today there is no rain.",
+     "example": {
+      "target": "It is not raining today, so we can go out.",
+      "bn": "আজ বৃষ্টি হচ্ছে না, তাই আমরা বাইরে যেতে পারি।",
+      "en": "There is no rain today, so we can go outside."
+     }
+    },
+    {
+     "id": "en-a1-u10-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We don't go to school on Friday.",
+     "pron_bn": "উই ডোন্ট গো টু স্কুল অন ফ্রাইডে",
+     "bn": "আমরা শুক্রবার স্কুলে যাই না।",
+     "en": "Friday is not a school day for us.",
+     "example": {
+      "target": "We don't go to school on Friday or on Victory Day.",
+      "bn": "আমরা শুক্রবার আর বিজয় দিবসে স্কুলে যাই না।",
+      "en": "Friday and Victory Day are not school days for us."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: সময়ের আগে in, on, at",
+    "en": "Grammar: in, on, at with time"
+   },
+   "explain": {
+    "bn": "১) বাংলায় সময় বোঝাতে শব্দের শেষে -এ, -তে বা -য় যোগ করি: জানুয়ারিতে, সোমবারে, পাঁচটায়। ইংরেজিতে শব্দের আগে আলাদা ছোট শব্দ বসে — in, on অথবা at — আর কোনটা বসবে, তা সময়ের ধরনের ওপর নির্ভর করে।\n২) in: মাস, বছর, ঋতু আর দিনের বড় অংশ — in May, in 2027, in winter, in the morning, in the evening।\n৩) on: বার আর তারিখ, বিশেষ দিন — on Friday, on 16 December, on my birthday, on Eid day।\n৪) at: ঘড়ির সময় আর রাত — at 5 o'clock, at ten thirty, at night, at noon।\n৫) সাধারণ ভুল: 'in Monday' (ঠিক: on Monday), 'on January' (ঠিক: in January), 'in 5 o'clock' (ঠিক: at 5 o'clock), 'in night' (ঠিক: at night)। today, tomorrow, every day, this week-এর আগে কিছুই বসে না — 'on today' ভুল।\n৬) প্রশ্ন: কবে? = When is …? (When is your birthday?) কয়টায়? = What time is …? (What time is the class?)",
+    "en": "1) Bangla adds an ending for time: January-te, Sombar-e, panchta-y. English puts a small separate word before the time — in, on or at — and which one depends on the kind of time.\n2) in: months, years, seasons and long parts of the day — in May, in 2027, in winter, in the morning, in the evening.\n3) on: days and dates, special days — on Friday, on 16 December, on my birthday, on Eid day.\n4) at: clock times and night — at 5 o'clock, at ten thirty, at night, at noon.\n5) Common mistakes: 'in Monday' (right: on Monday), 'on January' (right: in January), 'in 5 o'clock' (right: at 5 o'clock), 'in night' (right: at night). Nothing goes before today, tomorrow, every day or this week — 'on today' is wrong.\n6) Questions: When is …? (When is your birthday?) What time is …? (What time is the class?)"
+   },
+   "table": [
+    [
+     "in",
+     "months, years, seasons, parts of the day",
+     "in May, in 2027, in winter, in the morning"
+    ],
+    [
+     "on",
+     "days, dates, special days",
+     "on Friday, on 16 December, on my birthday"
+    ],
+    [
+     "at",
+     "clock times, night",
+     "at 5 o'clock, at night, at noon"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u10-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in May · in winter · in the morning",
+     "pron_bn": "ইন মে · ইন উইন্টার · ইন দ্য মর্নিং",
+     "bn": "in: মাস, বছর, ঋতু, দিনের অংশ (মে মাসে, শীতকালে, সকালে)",
+     "en": "in: for months, years, seasons and parts of the day",
+     "example": {
+      "target": "I study in the morning.",
+      "bn": "আমি সকালে পড়াশোনা করি।",
+      "en": "My study time is early in the day."
+     }
+    },
+    {
+     "id": "en-a1-u10-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on Friday · on 16 December",
+     "pron_bn": "অন ফ্রাইডে · অন সিক্সটিন্থ ডিসেম্বর",
+     "bn": "on: বার ও তারিখ (শুক্রবারে, ১৬ ডিসেম্বরে)",
+     "en": "on: for days and dates, like Friday or 16 December",
+     "example": {
+      "target": "The meeting is on Friday.",
+      "bn": "মিটিং শুক্রবার।",
+      "en": "We meet on Friday."
+     }
+    },
+    {
+     "id": "en-a1-u10-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at 5 o'clock · at night",
+     "pron_bn": "অ্যাট ফাইভ ও'ক্লক · অ্যাট নাইট",
+     "bn": "at: ঘড়ির সময় ও রাত (৫টায়, রাতে)",
+     "en": "at: for clock times and night, like 5 o'clock",
+     "example": {
+      "target": "I finish work at 5 o'clock.",
+      "bn": "আমি ৫টায় কাজ শেষ করি।",
+      "en": "My work ends at 5 pm."
+     }
+    },
+    {
+     "id": "en-a1-u10-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on my birthday · on Eid day",
+     "pron_bn": "অন মাই বার্থডে · অন ঈদ ডে",
+     "bn": "বিশেষ দিনেও on: জন্মদিনে, ঈদের দিনে",
+     "en": "on: also for special days, like a birthday",
+     "example": {
+      "target": "We visit our family on Eid day.",
+      "bn": "ঈদের দিন আমরা আত্মীয়দের বাসায় যাই।",
+      "en": "On the day of Eid we go to see our relatives."
+     }
+    },
+    {
+     "id": "en-a1-u10-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "today · tomorrow · every day",
+     "pron_bn": "টুডে · টুমরো · এভরি ডে",
+     "bn": "এগুলোর আগে in/on/at বসে না: আজ, কাল, প্রতিদিন — 'on today' ভুল",
+     "en": "words used alone, without in, on or at: today, tomorrow",
+     "example": {
+      "target": "I have an exam tomorrow.",
+      "bn": "কাল আমার পরীক্ষা।",
+      "en": "My test is the next day."
+     }
+    },
+    {
+     "id": "en-a1-u10-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When is …? · What time is …?",
+     "pron_bn": "হোয়েন ইজ · হোয়াট টাইম ইজ",
+     "bn": "প্রশ্ন: কবে? = When is …? কয়টায়? = What time is …?",
+     "en": "questions about the day or the clock time: When is …? What time is …?",
+     "example": {
+      "target": "When is Eid this year?",
+      "bn": "এ বছর ঈদ কবে?",
+      "en": "On which date is Eid this year?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u10-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "in, on বা at লিখুন।",
+      "en": "Write in, on or at."
+     },
+     "explain": {
+      "bn": "মাসের আগে in: in June।",
+      "en": "Before a month use in: in June."
+     },
+     "target": "My birthday is ___ June.",
+     "answer": [
+      "in"
+     ]
+    },
+    {
+     "id": "en-a1-u10-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "ঘড়ির সময়ের আগে at।",
+      "en": "Before a clock time use at."
+     },
+     "options": [
+      "The class starts on 9 o'clock.",
+      "The class starts at 9 o'clock.",
+      "The class starts in 9 o'clock."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u10-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "today-র আগে কিছু বসে না।",
+      "en": "Nothing goes before today."
+     },
+     "options": [
+      "I go there in today.",
+      "I go there on today.",
+      "I go there today."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u10-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "in, on বা at লিখুন।",
+      "en": "Write in, on or at."
+     },
+     "explain": {
+      "bn": "তারিখের আগে on: on 16 December।",
+      "en": "Before a date use on: on 16 December."
+     },
+     "target": "Victory Day is ___ 16 December.",
+     "answer": [
+      "on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বাংলাদেশের ঋতু",
+    "en": "Reading: the seasons of Bangladesh"
+   },
+   "text": {
+    "target": "Bangladesh has six seasons, but most people talk about three: summer, the rainy season and winter. Summer is from March to June. It is very hot, and in April and May there are sometimes storms. The rainy season starts in June. It rains a lot in July and August, and the rivers are full. Winter is from November to February. It is cold in the morning and at night, especially in the north. People drink hot tea and eat pitha. Many festivals are in winter and spring, for example Victory Day on 16 December and Pohela Boishakh on 14 April.",
+    "bn": "বাংলাদেশে ছয়টি ঋতু, কিন্তু বেশিরভাগ মানুষ তিনটির কথা বলেন: গ্রীষ্ম, বর্ষা আর শীত। গ্রীষ্মকাল মার্চ থেকে জুন। খুব গরম পড়ে, আর এপ্রিল-মে মাসে মাঝে মাঝে ঝড় হয়। বর্ষাকাল শুরু হয় জুনে। জুলাই আর আগস্টে অনেক বৃষ্টি হয়, নদীগুলো ভরে যায়। শীতকাল নভেম্বর থেকে ফেব্রুয়ারি। সকালে আর রাতে ঠান্ডা থাকে, বিশেষ করে উত্তরাঞ্চলে। মানুষ গরম চা খায় আর পিঠা খায়। অনেক উৎসব শীত আর বসন্তে, যেমন ১৬ ডিসেম্বর বিজয় দিবস আর ১৪ এপ্রিল পহেলা বৈশাখ।",
+    "en": "Bangladesh has three main seasons: a hot summer from March to June, a rainy season from June with full rivers in July and August, and a cold winter from November to February. Victory Day (16 December) and Pohela Boishakh (14 April) are big festivals."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "river",
+     "pron_bn": "রিভার",
+     "bn": "নদী",
+     "en": "a long line of water that goes to the sea",
+     "plural": "rivers",
+     "example": {
+      "target": "The Padma is a river in Bangladesh.",
+      "bn": "পদ্মা বাংলাদেশের একটা নদী।",
+      "en": "The Padma flows through Bangladesh."
+     }
+    },
+    {
+     "id": "en-a1-u10-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "storm",
+     "pron_bn": "স্টর্ম",
+     "bn": "ঝড়",
+     "en": "very strong wind and rain",
+     "plural": "storms",
+     "example": {
+      "target": "There is a storm today.",
+      "bn": "আজ ঝড় হচ্ছে।",
+      "en": "Strong wind and rain are here today."
+     }
+    },
+    {
+     "id": "en-a1-u10-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "north",
+     "pron_bn": "নর্থ",
+     "bn": "উত্তর (দিক)",
+     "en": "the direction at the top of a map",
+     "plural": "-",
+     "example": {
+      "target": "Rangpur is in the north of Bangladesh.",
+      "bn": "রংপুর বাংলাদেশের উত্তরে।",
+      "en": "Rangpur is at the top of the map of Bangladesh."
+     }
+    },
+    {
+     "id": "en-a1-u10-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "full",
+     "pron_bn": "ফুল",
+     "bn": "ভরা, পূর্ণ",
+     "en": "holding as much as it can",
+     "example": {
+      "target": "The rivers are full in August.",
+      "bn": "আগস্টে নদীগুলো ভরা থাকে।",
+      "en": "In August the rivers hold a lot of water."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u10-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শীতকাল নভেম্বর থেকে ফেব্রুয়ারি।",
+      "en": "Winter is from November to February."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: Winter is from November to February।",
+      "en": "The text says: Winter is from November to February."
+     },
+     "answer": true
+    },
+    {
+     "id": "en-a1-u10-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জুলাই-আগস্টে কী হয়?",
+      "en": "What happens in July and August?"
+     },
+     "explain": {
+      "bn": "It rains a lot in July and August — অনেক বৃষ্টি হয়।",
+      "en": "It rains a lot in July and August."
+     },
+     "options": [
+      "It rains a lot.",
+      "It is very cold.",
+      "There are many festivals."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u10-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বিজয় দিবস ১৪ এপ্রিল।",
+      "en": "Victory Day is on 14 April."
+     },
+     "explain": {
+      "bn": "Victory Day on 16 December; 14 April হলো পহেলা বৈশাখ।",
+      "en": "Victory Day is on 16 December; 14 April is Pohela Boishakh."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পহেলা বৈশাখের পরিকল্পনা",
+    "en": "Listening: plans for Pohela Boishakh"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Rupa, when is Pohela Boishakh this year?",
+     "bn": "রুপা, এ বছর পহেলা বৈশাখ কবে?",
+     "en": "Rupa, on which date is Pohela Boishakh this year?"
+    },
+    {
+     "spk": "B",
+     "text": "It's on Tuesday, 14 April.",
+     "bn": "মঙ্গলবার, ১৪ এপ্রিল।",
+     "en": "It falls on Tuesday, 14 April."
+    },
+    {
+     "spk": "A",
+     "text": "Do we have a holiday?",
+     "bn": "আমাদের কি ছুটি আছে?",
+     "en": "Is it a day off for us?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, there is no school on that day.",
+     "bn": "হ্যাঁ, সেদিন স্কুল নেই।",
+     "en": "Yes, schools are not open that day."
+    },
+    {
+     "spk": "A",
+     "text": "What's the weather like in April?",
+     "bn": "এপ্রিলে আবহাওয়া কেমন থাকে?",
+     "en": "Is April hot, cold or rainy?"
+    },
+    {
+     "spk": "B",
+     "text": "It's very hot and sunny, but sometimes it rains in the afternoon.",
+     "bn": "খুব গরম আর রোদ থাকে, তবে মাঝে মাঝে বিকেলে বৃষ্টি হয়।",
+     "en": "Hot and bright, with some rain after lunch now and then."
+    },
+    {
+     "spk": "A",
+     "text": "Let's go to the fair in the morning, then.",
+     "bn": "তাহলে চলো সকালে মেলায় যাই।",
+     "en": "So we can visit the fair early in the day."
+    },
+    {
+     "spk": "B",
+     "text": "Good idea! We can meet at eight o'clock.",
+     "bn": "ভালো বুদ্ধি! আমরা আটটায় দেখা করতে পারি।",
+     "en": "I like that plan! We can meet at eight."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u10-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "fair",
+     "pron_bn": "ফেয়ার",
+     "bn": "মেলা",
+     "en": "an outdoor event with shops, food and games",
+     "plural": "fairs",
+     "example": {
+      "target": "There is a fair in our city.",
+      "bn": "আমাদের শহরে একটা মেলা হচ্ছে।",
+      "en": "Our city has an outdoor event with shops and games."
+     }
+    },
+    {
+     "id": "en-a1-u10-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Good idea!",
+     "pron_bn": "গুড আইডিয়া",
+     "bn": "ভালো বুদ্ধি!",
+     "en": "I like that plan!",
+     "example": {
+      "target": "Let's go to the fair. Good idea!",
+      "bn": "চলো মেলায় যাই। ভালো বুদ্ধি!",
+      "en": "We can visit the fair. I like that plan!"
+     }
+    },
+    {
+     "id": "en-a1-u10-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "this year",
+     "pron_bn": "দিস ইয়ার",
+     "bn": "এ বছর",
+     "en": "in the twelve months we are in now",
+     "example": {
+      "target": "Pohela Boishakh is on Tuesday this year.",
+      "bn": "এ বছর পহেলা বৈশাখ মঙ্গলবার।",
+      "en": "This year Pohela Boishakh falls on Tuesday."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u10-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পহেলা বৈশাখ কবে?",
+      "en": "Listen: when is Pohela Boishakh?"
+     },
+     "explain": {
+      "bn": "Tuesday, 14 April = মঙ্গলবার, ১৪ এপ্রিল।",
+      "en": "Tuesday, 14 April."
+     },
+     "tts": "It's on Tuesday, 14 April.",
+     "options": [
+      "Thursday, 14 April",
+      "Tuesday, 4 April",
+      "Tuesday, 14 April"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u10-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: এপ্রিলে আবহাওয়া কেমন?",
+      "en": "Listen: what is the weather like in April?"
+     },
+     "explain": {
+      "bn": "very hot and sunny = খুব গরম আর রোদ।",
+      "en": "very hot and sunny."
+     },
+     "tts": "It's very hot and sunny, but sometimes it rains in the afternoon.",
+     "options": [
+      "cool and cloudy",
+      "hot and sunny",
+      "cold and windy"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u10-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তারা কয়টায় দেখা করবে?",
+      "en": "Listen: what time will they meet?"
+     },
+     "explain": {
+      "bn": "at eight o'clock = আটটায়।",
+      "en": "at eight o'clock."
+     },
+     "tts": "Good idea! We can meet at eight o'clock.",
+     "options": [
+      "at 8 o'clock",
+      "at 9 o'clock",
+      "at 4 o'clock"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার প্রিয় উৎসব",
+    "en": "Writing: my favourite festival"
+   },
+   "task": {
+    "bn": "আপনার প্রিয় উৎসব বা বিশেষ দিন নিয়ে ৫-৬টি বাক্য লিখুন (প্রায় ৩০ শব্দ): উৎসবের নাম, তারিখ (on দিয়ে), সেই সময়ের আবহাওয়া, আর সেদিন আপনারা কী করেন। in, on, at ঠিকভাবে ব্যবহার করুন।",
+    "en": "Write 5-6 sentences (about 30 words) about your favourite festival or special day: its name, the date (with on), the weather at that time, and what you do on that day. Use in, on and at correctly."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "festival",
+      "eid",
+      "pohela boishakh",
+      "victory day",
+      "puja",
+      "christmas",
+      "birthday",
+      "new year"
+     ],
+     "bn": "উৎসবের নাম লিখেছেন",
+     "en": "You named the festival"
+    },
+    {
+     "any": [
+      "is on",
+      "it's on",
+      "it is on"
+     ],
+     "bn": "তারিখ লিখেছেন (on দিয়ে)",
+     "en": "You wrote the date (with on)"
+    },
+    {
+     "any": [
+      "hot",
+      "cold",
+      "cool",
+      "sunny",
+      "rainy",
+      "windy",
+      "cloudy",
+      "weather"
+     ],
+     "bn": "আবহাওয়া লিখেছেন",
+     "en": "You wrote about the weather"
+    },
+    {
+     "any": [
+      "we celebrate",
+      "we visit",
+      "we eat",
+      "we go",
+      "we wear",
+      "i celebrate",
+      "i visit",
+      "i go",
+      "i wear"
+     ],
+     "bn": "কী করেন লিখেছেন",
+     "en": "You wrote what you do"
+    },
+    {
+     "any": [
+      "in the morning",
+      "in the evening",
+      "in the afternoon",
+      "at night",
+      "o'clock"
+     ],
+     "bn": "in/at দিয়ে সময় লিখেছেন",
+     "en": "You used in/at with a time"
+    }
+   ],
+   "model": {
+    "target": "My favourite festival is Pohela Boishakh. It is on 14 April. The weather is very hot and sunny. In the morning we wear new clothes and go to a fair. We eat panta bhat and fish. At night we visit our grandparents.",
+    "bn": "আমার সবচেয়ে প্রিয় উৎসব পহেলা বৈশাখ। এটা ১৪ এপ্রিল। আবহাওয়া খুব গরম আর রোদেলা। সকালে আমরা নতুন জামা পরে মেলায় যাই। আমরা পান্তা ভাত আর মাছ খাই। রাতে দাদা-দাদির বাসায় যাই।",
+    "en": "The writer loves Pohela Boishakh on 14 April: hot, sunny weather, new clothes, a fair, panta bhat and fish, and a night visit to the grandparents."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My favourite festival is Eid.",
+     "pron_bn": "মাই ফেভারিট ফেস্টিভ্যাল ইজ ঈদ",
+     "bn": "আমার সবচেয়ে প্রিয় উৎসব ঈদ।",
+     "en": "Eid is the festival I like most.",
+     "example": {
+      "target": "My favourite festival is Eid, because I meet my family.",
+      "bn": "আমার সবচেয়ে প্রিয় উৎসব ঈদ, কারণ পরিবারের সবার সাথে দেখা হয়।",
+      "en": "Eid is the festival I like most, because I see my family."
+     }
+    },
+    {
+     "id": "en-a1-u10-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We wear new clothes on Eid day.",
+     "pron_bn": "উই ওয়্যার নিউ ক্লোদস অন ঈদ ডে",
+     "bn": "ঈদের দিন আমরা নতুন জামা পরি।",
+     "en": "On Eid day everyone puts on new clothes.",
+     "example": {
+      "target": "We wear new clothes on Eid day and visit our family.",
+      "bn": "ঈদের দিন আমরা নতুন জামা পরি আর আত্মীয়দের বাসায় যাই।",
+      "en": "On Eid day we put on new clothes and see our family."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u10-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: জন্মদিন, আজকের তারিখ ও আবহাওয়া",
+    "en": "Speaking: birthdays, today's date and the weather"
+   },
+   "task": {
+    "bn": "জোরে বলুন: একজন বন্ধুকে তার জন্মদিন জিজ্ঞেস করুন (When is your birthday?), নিজের জন্মদিন বলুন (on দিয়ে), আজকের বার ও তারিখ বলুন, আজকের আবহাওয়া বলুন, আর আপনার প্রিয় ঋতু বলুন।",
+    "en": "Say aloud: ask a friend about their birthday (When is your birthday?), say your own birthday (with on), say today's day and date, describe today's weather and say your favourite season."
+   },
+   "checks": [
+    {
+     "any": [
+      "when is your birthday",
+      "when's your birthday"
+     ],
+     "bn": "জন্মদিন জিজ্ঞেস করেছেন",
+     "en": "You asked about a birthday"
+    },
+    {
+     "any": [
+      "my birthday is"
+     ],
+     "bn": "নিজের জন্মদিন বলেছেন",
+     "en": "You said your birthday"
+    },
+    {
+     "any": [
+      "today is"
+     ],
+     "bn": "আজকের বার/তারিখ বলেছেন",
+     "en": "You said today's day or date"
+    },
+    {
+     "any": [
+      "hot",
+      "cold",
+      "cool",
+      "sunny",
+      "rainy",
+      "raining",
+      "windy",
+      "cloudy"
+     ],
+     "bn": "আবহাওয়া বলেছেন",
+     "en": "You described the weather"
+    },
+    {
+     "any": [
+      "summer",
+      "winter",
+      "monsoon",
+      "rainy season",
+      "spring"
+     ],
+     "bn": "ঋতু বলেছেন",
+     "en": "You named a season"
+    }
+   ],
+   "model": {
+    "target": "When is your birthday, Sakib? My birthday is on 3 October. Today is Sunday, 25 December. It is cool and sunny today. My favourite season is winter.",
+    "bn": "সাকিব, তোমার জন্মদিন কবে? আমার জন্মদিন ৩ অক্টোবর। আজ রবিবার, ২৫ ডিসেম্বর। আজ হালকা ঠান্ডা আর রোদ। আমার সবচেয়ে প্রিয় ঋতু শীতকাল।",
+    "en": "The speaker asks Sakib about his birthday, says theirs is on 3 October, gives today's date (Sunday, 25 December), the cool, sunny weather and a favourite season, winter."
+   },
+   "items": [
+    {
+     "id": "en-a1-u10-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "My favourite season is winter.",
+     "pron_bn": "মাই ফেভারিট সিজন ইজ উইন্টার",
+     "bn": "আমার সবচেয়ে প্রিয় ঋতু শীতকাল।",
+     "en": "Of all the seasons I like winter most.",
+     "example": {
+      "target": "My favourite season is winter, because it is cool.",
+      "bn": "আমার সবচেয়ে প্রিয় ঋতু শীতকাল, কারণ তখন হালকা ঠান্ডা থাকে।",
+      "en": "I like winter most because the weather is fresh."
+     }
+    },
+    {
+     "id": "en-a1-u10-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Today is Sunday, 25 December.",
+     "pron_bn": "টুডে ইজ সানডে, টোয়েন্টি-ফিফথ ডিসেম্বর",
+     "bn": "আজ রবিবার, ২৫ ডিসেম্বর।",
+     "en": "This day is Sunday, 25 December.",
+     "example": {
+      "target": "Today is Sunday, 25 December, and it is Christmas.",
+      "bn": "আজ রবিবার, ২৫ ডিসেম্বর, আজ বড়দিন।",
+      "en": "This day is Sunday, 25 December — Christmas Day."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u10-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বছরের নবম মাস কোনটা?",
+     "en": "Which is the ninth month of the year?"
+    },
+    "explain": {
+     "bn": "September = নবম মাস।",
+     "en": "September is the ninth month."
+    },
+    "options": [
+     "November",
+     "September",
+     "October"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u10-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'21st' কীভাবে পড়বেন?",
+     "en": "How do you read '21st'?"
+    },
+    "explain": {
+     "bn": "21st = twenty-first (একুশতম)।",
+     "en": "21st = twenty-first."
+    },
+    "options": [
+     "twenty-first",
+     "twentieth",
+     "twenty-one"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u10-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'monsoon' মানে কী?",
+     "en": "What does 'monsoon' mean?"
+    },
+    "explain": {
+     "bn": "monsoon = বর্ষাকাল।",
+     "en": "monsoon = the rainy season."
+    },
+    "options": [
+     "শীতকাল / the cold season",
+     "উৎসব / a festival",
+     "বর্ষাকাল / the rainy season"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u10-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "in, on বা at লিখুন।",
+     "en": "Write in, on or at."
+    },
+    "explain": {
+     "bn": "ঘড়ির সময়ের আগে at।",
+     "en": "Before a clock time use at."
+    },
+    "target": "The class starts ___ 10 o'clock.",
+    "answer": [
+     "at"
+    ]
+   },
+   {
+    "id": "en-a1-u10-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "in, on বা at লিখুন।",
+     "en": "Write in, on or at."
+    },
+    "explain": {
+     "bn": "বারের আগে on।",
+     "en": "Before a day use on."
+    },
+    "target": "We have a holiday ___ Friday.",
+    "answer": [
+     "on"
+    ]
+   },
+   {
+    "id": "en-a1-u10-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "মাসের আগে in।",
+     "en": "Before a month use in."
+    },
+    "options": [
+     "It is cold in January.",
+     "It is cold at January.",
+     "It is cold on January."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u10-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "রাতের আগে at: at night।",
+     "en": "Use at night."
+    },
+    "options": [
+     "I sleep in night.",
+     "I sleep on night.",
+     "I sleep at night."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u10-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটির জন্মদিন কবে?",
+     "en": "Listen: when is the girl's birthday?"
+    },
+    "explain": {
+     "bn": "the second of August = ২ আগস্ট।",
+     "en": "the second of August = 2 August."
+    },
+    "tts": "My birthday is on the second of August.",
+    "options": [
+     "2 April",
+     "2 August",
+     "12 August"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u10-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আজ আবহাওয়া কেমন?",
+     "en": "Listen: what is the weather like today?"
+    },
+    "explain": {
+     "bn": "cloudy and windy = মেঘলা আর বাতাস।",
+     "en": "cloudy and windy."
+    },
+    "tts": "It's cloudy and windy today. Maybe it will rain.",
+    "options": [
+     "sunny and hot",
+     "cloudy and windy",
+     "cool and sunny"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u10-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মিটিং কবে?",
+     "en": "Listen: when is the meeting?"
+    },
+    "explain": {
+     "bn": "on Monday at three o'clock = সোমবার ৩টা।",
+     "en": "on Monday at three o'clock."
+    },
+    "tts": "The meeting is on Monday at three o'clock.",
+    "options": [
+     "Sunday at 3",
+     "Monday at 8",
+     "Monday at 3"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u10-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Pohela Boishakh is on 14 April. People wear red and white.' — পহেলা বৈশাখ ১৪ এপ্রিল।",
+     "en": "Read: 'Pohela Boishakh is on 14 April. People wear red and white.' — Pohela Boishakh is on 14 April."
+    },
+    "explain": {
+     "bn": "লেখায় আছে on 14 April।",
+     "en": "The text says on 14 April."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a1-u10-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Winter is from November to February. It is cold at night.' — রাতে আবহাওয়া কেমন?",
+     "en": "Read: 'Winter is from November to February. It is cold at night.' — What is it like at night?"
+    },
+    "explain": {
+     "bn": "It is cold at night।",
+     "en": "It is cold at night."
+    },
+    "options": [
+     "cold",
+     "rainy",
+     "hot"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u10-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আপনার জন্মদিন কবে?'",
+     "en": "Write in English: 'On which date were you born?' (start with When)"
+    },
+    "explain": {
+     "bn": "When is your birthday?",
+     "en": "When is your birthday?"
+    },
+    "answer": [
+     "When is your birthday?",
+     "When's your birthday?",
+     "When is your birthday"
+    ]
+   },
+   {
+    "id": "en-a1-u10-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "উৎসবের নাম + is + on + তারিখ।",
+     "en": "Name of the day + is + on + the date."
+    },
+    "answer": [
+     "Victory",
+     "Day",
+     "is",
+     "on",
+     "16",
+     "December."
+    ]
+   }
+  ]
+ }
+}
