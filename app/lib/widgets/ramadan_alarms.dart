@@ -36,8 +36,12 @@ class RamadanAlarms {
   static const _kSehriMin = 'ramadan_sehri_alarm_min';
   static const _kIftarOn = 'ramadan_iftar_alert_on';
   static const _kIftarMin = 'ramadan_iftar_alert_min';
-  static const ids = [
-    'ramadan-sehri-0', 'ramadan-sehri-1', 'ramadan-iftar-0', 'ramadan-iftar-1'
+  /// new-5: up to [planDays] days ahead (from the saved month table), so the
+  /// alarms keep ringing even when the app is not opened for a few days.
+  static const planDays = 7;
+  static final List<String> ids = [
+    for (var d = 0; d < planDays; d++) 'ramadan-sehri-$d',
+    for (var d = 0; d < planDays; d++) 'ramadan-iftar-$d',
   ];
 
   static Future<RamadanAlarmPrefs> load() async {
@@ -74,23 +78,40 @@ class RamadanAlarms {
         .subtract(Duration(minutes: minusMin));
   }
 
-  /// Pure plan for today + tomorrow. Only future moments.
+  static String _iso(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// Pure plan. Only future moments. Without [days]: today + tomorrow at
+  /// today's times (as before). With [days] (the month table rows
+  /// {date, sehri_end, iftar}): each of the next [planDays] days that has a
+  /// row uses ITS OWN times; today/tomorrow without a row fall back to
+  /// today's times; later days without a row get nothing (never guessed).
   static List<RamadanAlarm> plan(
       {required String sehriEnd,
       required String iftar,
       required RamadanAlarmPrefs prefs,
-      required DateTime now}) {
+      required DateTime now,
+      List<Map>? days}) {
     final out = <RamadanAlarm>[];
-    for (var d = 0; d < 2; d++) {
+    final byDate = <String, Map>{
+      for (final r in days ?? const <Map>[])
+        if (r['date'] is String) r['date'] as String: r,
+    };
+    final n = byDate.isEmpty ? 2 : planDays;
+    for (var d = 0; d < n; d++) {
       final day = DateTime(now.year, now.month, now.day + d);
+      final row = byDate[_iso(day)];
+      if (row == null && d >= 2) continue;
+      final s = row != null ? '${row['sehri_end'] ?? ''}' : sehriEnd;
+      final i = row != null ? '${row['iftar'] ?? ''}' : iftar;
       if (prefs.sehriOn) {
-        final w = _at(sehriEnd, day, prefs.sehriMin);
+        final w = _at(s, day, prefs.sehriMin);
         if (w != null && w.isAfter(now)) {
           out.add(RamadanAlarm('ramadan-sehri-$d', w, true));
         }
       }
       if (prefs.iftarOn) {
-        final w = _at(iftar, day, prefs.iftarMin);
+        final w = _at(i, day, prefs.iftarMin);
         if (w != null && w.isAfter(now)) {
           out.add(RamadanAlarm('ramadan-iftar-$d', w, false));
         }
@@ -106,6 +127,7 @@ class RamadanAlarms {
     required RamadanAlarmPrefs prefs,
     required String sehriTitle,
     required String iftarTitle,
+    List<Map>? days,
     DateTime? now,
     Future<void> Function(String id, String title, String body, DateTime when)?
         schedule,
@@ -121,7 +143,8 @@ class RamadanAlarms {
           sehriEnd: sehriEnd,
           iftar: iftar,
           prefs: prefs,
-          now: now ?? DateTime.now());
+          now: now ?? DateTime.now(),
+          days: days);
       for (final a in list) {
         await sch(a.localId, a.sehri ? sehriTitle : iftarTitle, '', a.when);
       }

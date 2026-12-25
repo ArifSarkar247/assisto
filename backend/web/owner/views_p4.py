@@ -98,6 +98,59 @@ def world(request):
                 S.audit(request, request.owner, "ramadan.official", "world:ramadan",
                         before=before, after=after)
                 return done("/owner/world")
+        elif action == "ramadan_table":
+            # new-5 (Ramadan 2027): the official IFB 64-district timetable,
+            # pasted (never scraped) with its source + publication date
+            from core import ramadan_table as RT
+            pub = None
+            raw = request.POST.get("published", "").strip()
+            if raw:
+                try:
+                    pub = date.fromisoformat(raw)
+                except ValueError:
+                    pub = None
+            source = request.POST.get("source", "")
+            probs = [(0, k) for k in RT.validate_meta(source, pub)]
+            rows, ignored = [], 0
+            if not probs:
+                rows, probs, ignored = RT.parse(request.POST.get("table", ""), ref=pub)
+                if not rows and not probs:
+                    probs = [(0, "rt_empty")]
+            if rows:
+                before, after = RT.add_rows(request.owner, rows, source, pub)
+                S.audit(request, request.owner, "ramadan.table", "world:ramadan_table",
+                        before=before, after=dict(after, added=len(rows)))
+            if probs:
+                msgs = []
+                for n, k in probs[:30]:
+                    msgs.append(((T["op_line"] % n) + " " if n else "") + T[k])
+                ctx.update(problems=msgs, rt_saved=len(rows), rt_ignored=ignored,
+                           rt_text=request.POST.get("table", ""),
+                           rt_source=source, rt_published=raw)
+                status = 400
+            else:
+                return done("/owner/world#ramadan")
+        elif action == "ramadan_table_on":
+            from core import ramadan_table as RT
+            on = request.POST.get("on") == "1"
+            probs, before, after = RT.set_on(request.owner, on)
+            if probs:
+                ctx["problems"] = [T[k] for k in probs]
+                status = 400
+            else:
+                S.audit(request, request.owner, "ramadan.table.on" if on else "ramadan.table.off",
+                        "world:ramadan_table", before=before, after=after)
+                return done("/owner/world#ramadan")
+        elif action == "ramadan_table_clear":
+            from core import ramadan_table as RT
+            if request.POST.get("confirm") != "1":
+                ctx["problems"] = [T["m_confirm_needed"]]
+                status = 400
+            else:
+                before, after = RT.clear(request.owner)
+                S.audit(request, request.owner, "ramadan.table.clear", "world:ramadan_table",
+                        before=before, after=after)
+                return done("/owner/world#ramadan")
         elif action == "prices":
             # vision-8: official prices (TCB / DAM) pasted as CSV — never scraped
             from core import official_prices as OP
@@ -142,6 +195,7 @@ def world(request):
     ctx.update({"ramadan": {"start": rs["start"].isoformat() if rs["start"] else "",
                             "eid": rs["eid"].isoformat() if rs["eid"] else "",
                             "note": rs["note"], "info": RO.info()},
+                "rt": _rt_ctx(),
                 "prices": OP.owner_rows()})
     st = W.status_rows()
     lang = getattr(request, "owner_lang", "bn")
@@ -153,6 +207,15 @@ def world(request):
     ctx.update({"feeds": st["feeds"], "keys": sorted(st["keys"].items()), "web": st["web"],
                 "values": values})
     return page(request, "owner/world.html", ctx, status=status, nav="world")
+
+
+def _rt_ctx():
+    """new-5: the official sehri/iftar table's state for the Ramadan card."""
+    from core import ramadan_table as RT
+    sm = RT.summary()
+    sm["missing_names"] = ", ".join(bn for bn, _en in sm["missing"][:64])
+    sm["check"] = RT.dhaka_check()
+    return sm
 
 
 # ---- p2plan ---- Owner Admin → estimator rates (owner-curated, with source +

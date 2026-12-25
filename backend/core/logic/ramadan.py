@@ -576,6 +576,12 @@ def iftar_payload(iftar_hhmm, lang="bn"):
 #   * Check value (test-pinned): IFB published Dhaka, 19 Feb 2026 = sehri
 #     05:12, iftar 17:58 (bdnews24, Jan 2026); this calculation lands within
 #     3 minutes. IFB's own district table stays the authority — the UI says so.
+#   * Ramadan 2027 (IFB timetable published 15 Dec 2026): IFB now sets each
+#     district's sehri by dawn at its EASTERNMOST point and iftar by sunset at
+#     its WESTERNMOST point (seconds rounded up). Published Dhaka check values
+#     9 Feb 2027 05:18 / 17:52 and 10 Mar 2027 04:57 / 18:07: this calculation
+#     gives 05:16 / 17:53 and 04:55 / 18:08 — within 2 min, on the safe side.
+#     The official rows themselves come from core.ramadan_table.
 IFB_SEHRI_PRECAUTION_MIN = 3
 IFB_IFTAR_PRECAUTION_MIN = 3
 METHOD_IFB = "ifb"
@@ -586,6 +592,10 @@ IFB_SOURCE = {
     "sehri_precaution_min": IFB_SEHRI_PRECAUTION_MIN,
     "iftar_precaution_min": IFB_IFTAR_PRECAUTION_MIN,
     "authority": "Islamic Foundation Bangladesh district timetable",
+    # new-5 (Ramadan 2027): these times are CALCULATED, never the official
+    # table — core.ramadan_table swaps in the owner-pasted official rows and
+    # labels every answer ("table": official / calculated)
+    "calculated": True,
 }
 
 

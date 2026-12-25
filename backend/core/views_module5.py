@@ -231,6 +231,10 @@ class RamadanTimesView(APIView):
         else:
             out = ramadan.ifb_times(d, lat, lon)
             out["source"] = ramadan.IFB_SOURCE
+            # new-5 (Ramadan 2027): official IFB row when the owner switched the table on;
+            # `table` says "official" (source + date) or "calculated" (method)
+            from . import ramadan_table
+            ramadan_table.apply_today(out, code, d)
         out["district"] = code
         row = ramadan.district_row(code)
         out["name_bn"], out["name_en"] = (row[2], row[1]) if row else ("", "")
@@ -278,6 +282,8 @@ class RamadanMonthView(APIView):
                             status=status.HTTP_400_BAD_REQUEST)
         tbl["source"] = ramadan.IFB_SOURCE
         tbl["approx_ramadan"] = approx
+        from . import ramadan_table   # new-5: official rows day by day, labelled
+        ramadan_table.apply_month(tbl)
         return Response(tbl)
 
 
