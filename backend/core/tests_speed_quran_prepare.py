@@ -102,6 +102,10 @@ class QuranPrepareTests(TestCase):
                 self.assertEqual(self.get(p), body, p)
         self.assertEqual(off.calls, [])
 
+    def test_only_the_named_surahs(self):
+        out = QPR.prepare(budget_s=None, surahs=(112,))
+        self.assertEqual(out, {"versions": 2, "texts": 2, "pron": 1, "missing": 0, "errors": 0})
+
     def test_second_run_is_idle(self):
         QPR.prepare(budget_s=None)
         n = len(self.http.calls)
@@ -161,6 +165,12 @@ class QuranPrepareJobTests(TestCase):
         self.assertEqual(H.MINUTE_JOB_NAMES[-1], "agent_core_run")
         self.assertLess(H.MINUTE_JOB_NAMES.index("share_tick"),
                         H.MINUTE_JOB_NAMES.index("quran_prepare"))
+
+    def test_surah_list_option(self):
+        from core.management.commands.quran_prepare import _surahs
+        self.assertEqual(_surahs("1-3,36,2"), (1, 2, 3, 36))
+        self.assertIsNone(_surahs(""))
+        self.assertEqual(_surahs("113-120"), (113, 114))
 
     @override_settings(QURAN_QE_DISK_DIR="")
     def test_no_shared_copy_means_nothing_to_do(self):

@@ -41,13 +41,15 @@ def _ver_age(dc, key):
         return None
 
 
-def prepare(budget_s=3.0, http=None, clock=time.monotonic):
-    """Fill what is missing, within [budget_s] seconds (None = everything).
-    Returns counts: {"versions", "texts", "pron", "missing", "errors"}."""
+def prepare(budget_s=3.0, http=None, clock=time.monotonic, surahs=None):
+    """Fill what is missing, within [budget_s] seconds (None = everything);
+    [surahs]: only these (default all 114). Returns counts:
+    {"versions", "texts", "pron", "missing", "errors"}."""
     from . import quran_bilingual as QB
     from . import quran_pron as QP
 
     out = {"versions": 0, "texts": 0, "pron": 0, "missing": 0, "errors": 0}
+    todo = tuple(SURAHS if surahs is None else surahs)
     dc = QB._disk()
     if dc is None:          # no shared copy configured: nothing to prepare
         return out
@@ -72,7 +74,7 @@ def prepare(budget_s=3.0, http=None, clock=time.monotonic):
             out["errors"] += 1
             qe_ok = False
             break
-        for s in SURAHS:
+        for s in todo:
             ck = "qv:qe:%s:%s:%s" % (key, ver["version"], s)
             if QB._disk_has(ck):
                 continue
@@ -95,7 +97,7 @@ def prepare(budget_s=3.0, http=None, clock=time.monotonic):
     except Exception:  # noqa: BLE001 — the engine file must exist; never break the job
         out["errors"] += 1
         return out
-    for s in SURAHS:
+    for s in todo:
         ck = "qp:items:%s:%d" % (fp, s)
         try:
             if dc.has_key(ck):  # noqa: W601 — Django cache API

@@ -95,6 +95,8 @@ jobs:
       PERF_ONLY: ${{ github.event.inputs.only || (contains(github.ref, 'ci/photoperf') && 'p07') || ((contains(github.ref, 'ci/speedproof') || github.event_name == 'schedule') && 'p02,s') || '' }}
       # speedproof: the CI Django logs server ms + SQL count per API call
       ASSISTO_CI_TIMING_LOG: ${{ github.workspace }}/perf_out/server_timing.log
+      # speed-slow3: the shared Quran disk copy, as on the live server
+      ASSISTO_CI_QURAN_DISK: ${{ github.workspace }}/perf_out/quran_qe
     steps:
       - uses: actions/checkout@v4
 
@@ -114,8 +116,9 @@ jobs:
           # speed-slow3 (row 31): the live server prepares the Quran verse page's
           # answers ahead (minute job quran_prepare: meaning texts + pronunciation
           # on the shared disk copy) — this server gets the same state. A
-          # QuranEnc outage only leaves the meaning to the first request.
-          timeout 900 python manage.py quran_prepare --all --settings=assisto_backend.settings_ci \
+          # QuranEnc outage only leaves the meaning to the first request. Only
+          # the surahs the flows open (s15: 1-2; QuranEnc downloads stay few).
+          timeout 900 python manage.py quran_prepare --all --surahs 1-3 --settings=assisto_backend.settings_ci \
             || echo "::warning::quran_prepare did not finish (the first Quran open prepares on demand)"
       - name: Start Django on :8700 (10.0.2.2:8700 from the emulator)
         working-directory: backend
