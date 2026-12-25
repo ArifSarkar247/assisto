@@ -645,14 +645,7 @@ class GroupCallController extends ChangeNotifier {
       return;
     }
     // legs
-    // speed-slow3: the new legs are set up AT THE SAME TIME. One after the
-    // other, the second person's peer + offer waited for the first one's
-    // (peer, backlog read, offer, send: ~2-3.5 s each on the CI emulator), so
-    // with 2 new people the last pair started ~6 s after the call screen.
-    // Each leg keeps its own strict order (_serial); _openLeg registers the
-    // leg before its first await, so the loop below still sees it.
     final live = <int>{};
-    final opening = <Future<void>>[];
     for (final l in (s['legs'] as List? ?? const []).whereType<Map>()) {
       final id = (l['call_id'] as num?)?.toInt();
       final peer = (l['peer_id'] as num?)?.toInt();
@@ -663,13 +656,12 @@ class GroupCallController extends ChangeNotifier {
         for (final old in _legs.values.where((x) => x.peerId == peer).toList()) {
           await _closeLeg(old.callId);
         }
-        opening.add(_openLeg(id, peer, l['offerer'] == true));
+        await _openLeg(id, peer, l['offerer'] == true);
       }
     }
     for (final id in _legs.keys.toList()) {
       if (!live.contains(id)) await _closeLeg(id);
     }
-    if (opening.isNotEmpty) await Future.wait(opening);
     for (final t in _tiles.values) {
       final leg = _legs.values.where((l) => l.peerId == t.userId);
       t.legId = leg.isEmpty ? null : leg.first.callId;
@@ -774,13 +766,9 @@ class GroupCallController extends ChangeNotifier {
     }
     if (leg.closed) return;
     if (offerer) {
-      // speed-slow3: queued on the leg, not awaited — the snapshot that
-      // opened this leg no longer holds every later snapshot (a person who
-      // joined meanwhile) until this offer is made and sent (CI: the next
-      // person's leg waited ~3.7 s for it)
-      unawaited(_serial(leg, () async {
+      await _serial(leg, () async {
         if (leg.gen == 0) await _sendOfferNow(leg);
-      }));
+      });
     } else if (!leg.remoteSet) {
       // the offerer sends its offer when it sees the leg; if none comes
       // (it went to a handed-over 1:1 screen, or was lost) ask for one.
