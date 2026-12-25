@@ -66,6 +66,35 @@ LIVE_2NOV = """
 */5 * * * * root systemctl is-active --quiet assisto || systemctl restart assisto; systemctl is-active --quiet coturn || systemctl restart coturn
 """
 
+# minfold (25 Dec): jobs that left their own per-minute line for minute_jobs
+FOLDED_25DEC = ("push_due_reminders", "calls_sweep", "turn_monitor", "shop_guard_tick",
+                "bizagent_process")
+
+
+def _drop_standalone(text, names):
+    """`text` without the uncommented stand-alone lines of `names`."""
+    pats = [H._manage_pat(n) for n in names]
+    import re as _re
+    return "\n".join(ln for ln in text.splitlines()
+                     if not any(_re.search(p, ln) for p in pats)) + "\n"
+
+
+# the same live cron after the lead's minfold switch-over (the five old
+# stand-alone lines removed; the minute_jobs line now runs them)
+LIVE_POSTFOLD = _drop_standalone(LIVE_2NOV, FOLDED_25DEC)
+
+# the per-minute lines as installed on 25 Dec with the lead's `sleep N && `
+# start offsets (cron.d + the user crontab's bizagent_process line)
+LIVE_25DEC_MINUTE = """
+* * * * * ubuntu sleep 33 && cd /home/ubuntu/assisto/backend && nice -n15 ionice -c3 /home/ubuntu/assisto/.venv/bin/python manage.py push_due_reminders >> /home/ubuntu/assisto/backend/logs/push_reminders.log 2>&1
+* * * * * ubuntu sleep 15 && cd /home/ubuntu/assisto/backend && nice -n10 /home/ubuntu/assisto/.venv/bin/python manage.py calls_sweep >> /home/ubuntu/assisto/backend/logs/calls_sweep.log 2>&1
+* * * * * ubuntu sleep 27 && cd /home/ubuntu/assisto/backend && nice -n15 /home/ubuntu/assisto/.venv/bin/python manage.py turn_monitor >/dev/null 2>&1
+* * * * * ubuntu sleep 15 && cd /home/ubuntu/assisto/backend && nice -n10 /home/ubuntu/assisto/.venv/bin/python manage.py minute_jobs --log-dir /home/ubuntu/assisto/backend/logs >> /home/ubuntu/assisto/backend/logs/minute_jobs.log 2>&1
+* * * * * ubuntu sleep 27 && cd /home/ubuntu/assisto/backend && flock -n /tmp/assisto-shop-guard-tick.lock nice -n10 /home/ubuntu/assisto/.venv/bin/python manage.py shop_guard_tick >> /home/ubuntu/assisto/logs/shop_guard_tick.log 2>&1
+* * * * * sleep 3 && cd /home/ubuntu/assisto/backend && nice -n15 /home/ubuntu/assisto/.venv/bin/python manage.py bizagent_process >> /home/ubuntu/assisto/logs/bizagent_process.log 2>&1
+*/5 * * * * ubuntu sleep 3 && nice -n15 /home/ubuntu/assisto/.venv/bin/python /home/ubuntu/assisto/backend/manage.py check_went_dark >/dev/null 2>&1
+"""
+
 # jobs added to JOBS on 2 Nov that are NOT installed live (honest not_scheduled)
 NOT_INSTALLED_2NOV = {"agent_nudges", "agent_memory_learn", "probashi_daily",
                       "calls_delivery_snapshot", "ai_usage_monthly",
@@ -116,7 +145,7 @@ class EveryJobTrackedTests(TestCase):
             self.assertIn(n, H.JOB_BY_NAME)
 
     def test_live_cron_has_no_unknown_command_and_no_double(self):
-        text = installed(LIVE_2NOV)
+        text = installed(LIVE_POSTFOLD)
         d = H.cron_diff(text)
         self.assertEqual(d["unknown"], [])          # every scheduled command is watched
         self.assertEqual(d["double"], [])
@@ -124,7 +153,7 @@ class EveryJobTrackedTests(TestCase):
         self.assertEqual({n for n, _ in d["missing"]}, NOT_INSTALLED_2NOV)
 
     def test_unknown_command_is_reported(self):
-        text = installed(LIVE_2NOV + "0 1 * * * ubuntu cd /x && /v/python manage.py credits_verify\n")
+        text = installed(LIVE_POSTFOLD + "0 1 * * * ubuntu cd /x && /v/python manage.py credits_verify\n")
         self.assertEqual(H.cron_diff(text)["unknown"], ["credits_verify"])
 
 
@@ -137,15 +166,17 @@ class ViaMinuteJobsTests(TestCase):
             self.assertEqual(job.recommended_line(), H.minute_jobs_cron_line())
         missing = dict((j.name, line) for j, line in H.missing_cron(""))
         self.assertEqual(missing["journey_sweep"], H.minute_jobs_cron_line())
-        self.assertEqual(missing["calls_sweep"], H.JOB_BY_NAME["calls_sweep"].cron_line())
+        # minfold: calls_sweep rides minute_jobs now; tagada_sweep keeps its own line
+        self.assertEqual(missing["calls_sweep"], H.minute_jobs_cron_line())
+        self.assertEqual(missing["tagada_sweep"], H.JOB_BY_NAME["tagada_sweep"].cron_line())
 
     def test_old_standalone_line_uncommented_is_a_double_run(self):
         old = H.JOB_BY_NAME["journey_sweep"].cron_line()
-        live = LIVE_2NOV.replace("#OFF * * * * * ubuntu cd /home/ubuntu/assisto/backend && "
+        live = LIVE_POSTFOLD.replace("#OFF * * * * * ubuntu cd /home/ubuntu/assisto/backend && "
                                  "flock -n /tmp/assisto-journey-sweep.lock",
                                  "* * * * * ubuntu cd /home/ubuntu/assisto/backend && "
                                  "flock -n /tmp/assisto-journey-sweep.lock")
-        for text in (installed(live), installed(LIVE_2NOV + old + "\n")):
+        for text in (installed(live), installed(LIVE_POSTFOLD + old + "\n")):
             d = H.cron_diff(text)
             self.assertEqual([n for n, _ in d["old_lines"]], ["journey_sweep"])
             self.assertEqual(d["double"], [("journey_sweep", 2)])
@@ -159,8 +190,80 @@ class ViaMinuteJobsTests(TestCase):
     def test_same_job_in_user_crontab_and_cron_d_is_double(self):
         extra = ("* * * * * ubuntu cd /home/ubuntu/assisto/backend && /v/python manage.py "
                  "bizagent_process >> l 2>&1\n")
-        d = H.cron_diff(installed(LIVE_2NOV + extra))
+        d = H.cron_diff(installed(LIVE_POSTFOLD + extra))
         self.assertIn(("bizagent_process", 2), d["double"])
+        # a non-folded job in both the user crontab and cron.d
+        extra = ("*/15 * * * * ubuntu cd /home/ubuntu/assisto/backend && /v/python manage.py "
+                 "world_refresh >> l 2>&1\n")
+        d = H.cron_diff(installed(LIVE_POSTFOLD + extra))
+        self.assertIn(("world_refresh", 2), d["double"])
+
+
+# ------------------------------------------------------------ minfold switch-over
+class MinuteFoldSwitchTests(TestCase):
+    """minfold: the lead's switch-over is safe — before it, every leftover
+    stand-alone line of a folded job is flagged (old line + runs twice);
+    after it, nothing is missing or double."""
+
+    def test_pre_switch_live_cron_flags_exactly_the_folded_jobs(self):
+        d = H.cron_diff(installed(LIVE_2NOV))
+        self.assertEqual(sorted(n for n, _ in d["old_lines"]), sorted(FOLDED_25DEC))
+        self.assertEqual(sorted(d["double"]), sorted((n, 2) for n in FOLDED_25DEC))
+        self.assertEqual({n for n, _ in d["missing"]}, NOT_INSTALLED_2NOV)
+        snap = H.snapshot(cron_text=installed(LIVE_2NOV), service_runner=lambda u: "")
+        st = {j["name"]: j for j in snap["jobs"]}
+        for n in FOLDED_25DEC:
+            self.assertEqual(st[n]["status"], "double_run", n)
+
+    def test_sleep_offset_lines_are_matched(self):
+        text = installed(LIVE_25DEC_MINUTE)
+        for n in FOLDED_25DEC + ("journey_sweep", "agent_core_run", "check_went_dark"):
+            self.assertTrue(H.is_scheduled(H.JOB_BY_NAME[n], text), n)
+        d = H.cron_diff(text)
+        self.assertEqual(sorted(n for n, _ in d["old_lines"]), sorted(FOLDED_25DEC))
+        self.assertEqual(sorted(d["double"]), sorted((n, 2) for n in FOLDED_25DEC))
+        self.assertEqual(d["unknown"], [])
+        # one folded line left behind is still caught (half-done switch-over)
+        left = _drop_standalone(LIVE_25DEC_MINUTE, FOLDED_25DEC[1:])
+        d = H.cron_diff(installed(left))
+        self.assertEqual([n for n, _ in d["old_lines"]], ["push_due_reminders"])
+        self.assertEqual(d["double"], [("push_due_reminders", 2)])
+        # after the switch-over: no old line, nothing runs twice
+        done = _drop_standalone(LIVE_25DEC_MINUTE, FOLDED_25DEC)
+        d = H.cron_diff(installed(done))
+        self.assertEqual((d["old_lines"], d["double"]), ([], []))
+        for n in FOLDED_25DEC:
+            self.assertTrue(H.is_scheduled(H.JOB_BY_NAME[n], done), n)
+        # a commented-out old line is not a line
+        self.assertEqual(H.cron_diff(installed(done + "#OFF " + LIVE_25DEC_MINUTE.split(
+            "\n")[1] + "\n"))["old_lines"], [])
+
+    def test_sleep_prefix_does_not_make_a_longer_name_match(self):
+        txt = "* * * * * ubuntu sleep 9 && cd /x && /v/python manage.py calls_sweep_v2 >> l 2>&1"
+        self.assertFalse(H.is_scheduled(H.JOB_BY_NAME["calls_sweep"], txt))
+        self.assertEqual(H.old_standalone_lines(txt), [])
+
+    def test_every_recommended_line_has_a_spread_start_offset(self):
+        import re
+        text = H.render_cron_file()
+        cmds = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
+        offsets = {}
+        for ln in cmds:
+            m = re.match(r"^(\S+ \S+ \S+ \S+ \S+) ubuntu sleep (\d+) && ", ln)
+            self.assertIsNotNone(m, ln)
+            self.assertTrue(3 <= int(m.group(2)) <= 51, ln)
+            offsets.setdefault(m.group(1), []).append(int(m.group(2)))
+        # the only every-minute line is minute_jobs, and it starts at 3 s
+        self.assertEqual(offsets["* * * * *"], [H.MINUTE_JOBS_OFFSET_S])
+        for n in FOLDED_25DEC:
+            self.assertNotIn("manage.py %s " % n, text.replace("# per-minute", ""))
+        # the sub-hourly lines never share a start second
+        sub = [o for sched, os_ in offsets.items() if sched.split()[0].startswith(("*/", "*"))
+               for o in os_]
+        self.assertEqual(len(sub), len(set(sub)), offsets)
+        # backup (own cron.d file) carries an offset too
+        self.assertRegex(H.JOB_BY_NAME["backup"].cron_line(), r" ubuntu sleep \d+ && /home/")
+        self.assertEqual(H.start_offset("calls_sweep"), H.start_offset("calls_sweep"))
 
 
 # ------------------------------------------------------------ bounded runtime
@@ -258,7 +361,7 @@ class RenderCronFileTests(TestCase):
         self.assertEqual(out.getvalue(), H.render_cron_file())
         out = StringIO()
         with mock.patch("core.ops_health.installed_cron_text",
-                        return_value=installed(LIVE_2NOV)):
+                        return_value=installed(LIVE_POSTFOLD)):
             call_command("ops_cron_file", "--diff", stdout=out)
         txt = out.getvalue()
         self.assertIn("MISSING (%d)" % len(NOT_INSTALLED_2NOV), txt)
