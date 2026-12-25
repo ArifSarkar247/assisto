@@ -380,3 +380,25 @@ class MinuteFoldTests(_Base):
             self.assertIs(_s.getsignal(_s.SIGALRM), minute_jobs._on_alarm)
         self.assertIs(_s.getsignal(_s.SIGALRM), before)
         self.assertEqual(_s.getitimer(_s.ITIMER_REAL), (0.0, 0.0))
+
+
+class AtomicStateFileTests(SimpleTestCase):
+    """minfold: the folded jobs' state files (turn_monitor, push marker) are
+    rewritten atomically — a stop mid-write keeps the old file whole."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = os.path.join(self.tmp.name, "turn_monitor_state.json")
+
+    def test_turn_monitor_state_survives_a_stop(self):
+        from core import turn_monitor as M
+        M.save_state(self.path, {"ts": 1, "off": 10})
+        for target in ("core.atomic_file.os.replace", "core.atomic_file.os.fsync"):
+            with mock.patch(target, side_effect=SystemExit(124)):
+                with self.assertRaises(SystemExit):
+                    M.save_state(self.path, {"ts": 2, "off": 99})
+            self.assertEqual(M.load_state(self.path), {"ts": 1, "off": 10}, target)
+            self.assertEqual(sorted(os.listdir(self.tmp.name)), ["turn_monitor_state.json"])
+        M.save_state(self.path, {"ts": 3})
+        self.assertEqual(M.load_state(self.path), {"ts": 3})
