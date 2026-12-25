@@ -406,7 +406,8 @@ def today(user, lang, now=None):
                  asr=ramadan.ASR_HANAFI), "00:00")["times"]}
             for i in range(1, 8)]
     since = {}
-    if on["weather"]:
+
+    def weather():
         row = _feed("weather_" + c[0], "weather")
         if _cold(row, now):
             refresh_weather(c[0], force=True, now=now, timeout=INLINE_TIMEOUT_S)
@@ -420,8 +421,8 @@ def today(user, lang, now=None):
             cards["weather"] = w
         else:
             hidden["weather"] = "unavailable"
-    rows = admin_rows()
-    if on["currency"]:
+
+    def currency(rows):
         row = _feed("fx_usd", "fx")
         if _cold(row, now):
             refresh_fx(force=True, now=now, timeout=INLINE_TIMEOUT_S)
@@ -439,34 +440,37 @@ def today(user, lang, now=None):
             nb, ne = fx.pop("note_bn"), fx.pop("note_en")
             fx["note"] = nb if lang == "bn" else ne
         elif official:
-            fx = {"rows": [], "updated": "", "source": "", "source_url": "", "note": ""}
+            # h3-rel row 38: the market source is down but the official rate
+            # exists -> the card still names its source (was "" = no credit)
+            fx = {"rows": [], "updated": official.get("date") or "",
+                  "source": official.get("source") or "",
+                  "source_url": official.get("source_url") or "", "note": ""}
         if fx:
             if official:
                 fx["official"] = official
             cards["currency"] = fx
         else:
             hidden["currency"] = "unavailable"
-    for g in ("gold", "fuel"):
-        if on[g]:
-            card = WF.admin_card(g, rows, lang)
-            if card:
-                card["stale"] = WF.admin_stale(card, g, timezone.localdate(now))
-                cards[g] = card
-            else:
-                hidden[g] = "not_entered"
-    for grp, cid in (("bd", "news_bd"), ("world", "news_world")):
-        if on[cid]:
-            card = _news_card(grp, lang, now)
-            if card:
-                cards[cid] = card
-            else:
-                hidden[cid] = "unavailable"
-    for kind in ("cricket", "football"):
-        if not on[kind]:
-            continue
+
+    def admin(g, rows):
+        card = WF.admin_card(g, rows, lang)
+        if card:
+            card["stale"] = WF.admin_stale(card, g, timezone.localdate(now))
+            cards[g] = card
+        else:
+            hidden[g] = "not_entered"
+
+    def news(cid, grp):
+        card = _news_card(grp, lang, now)
+        if card:
+            cards[cid] = card
+        else:
+            hidden[cid] = "unavailable"
+
+    def sports(kind):
         if not sports_ready(kind):
             hidden[kind] = "needs_key"
-            continue
+            return
         row = _feed(SPORTS[kind]["slug"], "sports")
         if _cold(row, now):
             refresh_sports(kind, force=True, now=now, timeout=INLINE_TIMEOUT_S)
@@ -481,6 +485,38 @@ def today(user, lang, now=None):
                                **WF.freshness(row.last_ok_at, now, "sports"))
         else:
             hidden[kind] = "unavailable"
+
+    def guard(name, fn, *a):
+        """h3-rel row 38: ONE source whose stored answer is odd (a schema
+        change, a half-written row) costs only its own card — before, the
+        exception was a 500 for the whole Today page (prayer times, gold and
+        every other card lost with it)."""
+        try:
+            fn(*a)
+        except Exception:  # noqa: BLE001
+            log.exception("world.today: card %s failed", name)
+            cards.pop(name, None)
+            since.pop(name, None)
+            hidden[name] = "unavailable"
+
+    if on["weather"]:
+        guard("weather", weather)
+    try:
+        rows = admin_rows()
+    except Exception:  # noqa: BLE001
+        log.exception("world.today: admin values failed")
+        rows = []
+    if on["currency"]:
+        guard("currency", currency, rows)
+    for g in ("gold", "fuel"):
+        if on[g]:
+            guard(g, admin, g, rows)
+    for grp, cid in (("bd", "news_bd"), ("world", "news_world")):
+        if on[cid]:
+            guard(cid, news, cid, grp)
+    for kind in ("cricket", "football"):
+        if on[kind]:
+            guard(kind, sports, kind)
     if on.get("notices"):
         cards["notices"] = WF.notices_card(lang)   # p3feed: official links
     if "prayer" in cards:
@@ -524,6 +560,16 @@ def test_search(cfg):
         return (True, "✓ %s: %d results" % (provider, len(rows)))
     except Exception as e:  # noqa: BLE001
         return (False, str(e)[:200])
+
+
+def search_query(user, q):
+    """h3-rel row 38: the words sent to the third-party web search. The AI
+    step was masked (AF-2) but the SEARCH got the raw question — a phone
+    number, NID, account / card number or e-mail typed into "Ask the web"
+    went to Brave / Tavily as is. Those are dropped here (a search never
+    needs them); the rest of the question is unchanged."""
+    from .agentcore import trust as _T
+    return " ".join(_T.TOKEN_RX.sub(" ", _T.Vault().mask(q or "")).split())
 
 
 def _answers_today(user, now):
@@ -577,8 +623,15 @@ def web_answer(user, question, lang, now=None):
                      _msg(lang, "আজ এই সেবা সাময়িক বন্ধ — কাল আবার চেষ্টা করুন।",
                           "This service is paused for today — try again tomorrow.")}
     cfg = I.get("web_search")
+    sq = search_query(user, q)
+    if len(sq) < 3:
+        return 400, {"ok": False, "reason": "private_only",
+                     "message": _msg(lang, "প্রশ্নে শুধু ব্যক্তিগত তথ্য (ফোন নম্বর, NID বা ইমেইল) আছে — "
+                                           "এগুলো কখনো ওয়েব সার্চে পাঠানো হয় না। প্রশ্নটি অন্যভাবে লিখুন।",
+                                     "The question has only private details (phone number, NID or e-mail) — "
+                                     "these are never sent to a web search. Please ask it another way.")}
     try:
-        provider, results = _search(cfg, q, lang)
+        provider, results = _search(cfg, sq, lang)
     except Exception as e:  # noqa: BLE001
         log.warning("world: search failed %s", type(e).__name__)
         return 502, {"ok": False, "reason": "search_failed",

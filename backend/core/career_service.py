@@ -51,13 +51,25 @@ def flag_on(user, play=False):
 
 
 # ======================================================================= CV
-def cv_row(user):
+def cv_item(user):
     from .models import PaCollectionItem
     # e2e-28-29: the SAME row the app edits (it lists newest-first and uses
     # rows.first) — was order_by("id"): with two rows the PDF / print page /
     # ATS / AI polish read a stale CV the user no longer saw
-    it = PaCollectionItem.objects.filter(user=user, collection="cv").order_by(
+    return PaCollectionItem.objects.filter(user=user, collection="cv").order_by(
         "-created_at", "-id").first()
+
+
+def cv_row(user):
+    it = cv_item(user)
+    return dict(it.data or {}) if it else None
+
+
+def cv_row_by_id(user_id, row_id):
+    """h3-rel row 28: exactly the CV a print link was made for, or None
+    when that CV was deleted (never another CV of the same account)."""
+    from .models import PaCollectionItem
+    it = PaCollectionItem.objects.filter(user_id=user_id, pk=row_id, collection="cv").first()
     return dict(it.data or {}) if it else None
 
 
@@ -155,18 +167,30 @@ def cv_pdf(row, lang="en"):
     return buf.getvalue()
 
 
-def print_token(user, lang):
-    return signing.dumps({"u": user.pk, "l": "bn" if lang == "bn" else "en"},
-                         salt=PRINT_SALT, compress=True)
+def print_token(user, lang, row_id=None):
+    """h3-rel row 28: the link names the CV row it was made for ("r"), so a
+    deleted CV's link shows nothing — before, it showed whichever other CV
+    row of the account was left (an older copy the user thought was gone)."""
+    d = {"u": user.pk, "l": "bn" if lang == "bn" else "en"}
+    if row_id:
+        d["r"] = int(row_id)
+    return signing.dumps(d, salt=PRINT_SALT, compress=True)
 
 
 def read_print_token(token):
     """-> (user_id, lang) or (None, None) when bad / older than 30 minutes."""
+    uid, lang, _rid = read_print_token_row(token)
+    return uid, lang
+
+
+def read_print_token_row(token):
+    """-> (user_id, lang, cv row id | None) or (None, None, None)."""
     try:
         d = signing.loads(token, salt=PRINT_SALT, max_age=PRINT_TTL_S)
-        return int(d["u"]), d.get("l", "en")
+        rid = d.get("r")
+        return int(d["u"]), d.get("l", "en"), (int(rid) if rid else None)
     except Exception:  # noqa: BLE001
-        return None, None
+        return None, None, None
 
 
 def print_html(row, lang="en"):

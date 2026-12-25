@@ -41,6 +41,17 @@ BRANDS = [  # (label, regex on brand+manufacturer, lower-cased)
 ]
 
 
+# Models whose Test Lab image cannot run our app, with the evidence. Excluded
+# from every pick (the next model of the same brand is used instead).
+EXCLUDE_MODELS = {
+    # Run 51615027869 (24 Dec): the device was still in Samsung's setup wizard
+    # (Digital Turbine com.dti.amx AfterWizardActivity on top, ActivityTaskManager
+    # "Skipping, user setup not complete") -> Robo LaunchFailedException "App
+    # com.assisto.assisto failed to appear after 45124 milliseconds".
+    "a16x": "Galaxy A16 5G image stuck in the setup wizard (run 51615027869)",
+}
+
+
 def brand_of(m):
     s = ("%s %s" % (m.get("brand", ""), m.get("manufacturer", ""))).lower()
     for label, rx in BRANDS:
@@ -81,15 +92,23 @@ def device(mid, api):
 
 
 def pick(catalog, dset="full", abi="arm64-v8a", lo=26, hi=36,
-         max_physical=5, max_virtual=10, per_brand=2):
+         max_physical=5, max_virtual=10, per_brand=2, cover_apis=None):
+    """cover_apis (G5): API levels already covered by the REAL physical picks
+    (made with the arm64 APK). Given, the virtual fill skips exactly those
+    levels instead of re-deriving the physical picks under a different ABI
+    (an x86_64 APK must not filter the physical phones)."""
     report = []
     phys = [m for m in catalog
-            if m.get("form") == "PHYSICAL" and not deprecated(m) and runs_abi(m, abi)]
+            if m.get("form") == "PHYSICAL" and not deprecated(m) and runs_abi(m, abi)
+            and m.get("id") not in EXCLUDE_MODELS]
     virt = [m for m in catalog
             if m.get("form") in ("VIRTUAL", "EMULATOR") and not deprecated(m)
             and runs_abi(m, abi)]
     present = sorted({(m.get("brand") or m.get("manufacturer") or "?") for m in catalog})
     report.append("catalog brands: " + ", ".join(present))
+    for mid, why in EXCLUDE_MODELS.items():
+        if any(m.get("id") == mid for m in catalog):
+            report.append("  excluded %s: %s" % (mid, why))
 
     by_brand = {}
     for m in phys:
@@ -142,7 +161,8 @@ def pick(catalog, dset="full", abi="arm64-v8a", lo=26, hi=36,
             pref = 0 if (arm and abi == "arm64-v8a") or (not arm and abi != "arm64-v8a") else 1
             return (pref, 0 if "mediumphone" in mid.lower() else 1, mid)
         virt.sort(key=vrank)
-        need = [a for a in range(lo, hi + 1) if a not in {p[2] for p in picked}]
+        taken = set(cover_apis) if cover_apis is not None else {p[2] for p in picked}
+        need = [a for a in range(lo, hi + 1) if a not in taken]
         if dset == "smoke":
             need = need[:1]
         for api in need:
@@ -153,7 +173,8 @@ def pick(catalog, dset="full", abi="arm64-v8a", lo=26, hi=36,
             if len(vpicked) >= (1 if dset == "smoke" else max_virtual):
                 break
     allp = picked + vpicked
-    uncovered = [a for a in range(lo, hi + 1) if a not in {p[2] for p in allp}]
+    done = {p[2] for p in allp} | set(cover_apis or ())
+    uncovered = [a for a in range(lo, hi + 1) if a not in done]
     for label, m, api, form in allp:
         report.append("pick %-8s %-20s %-24s API %d  (%s)" % (
             form, label, "%s %s" % (m.get("id"), m.get("name", "")), api, m.get("brand", "")))
@@ -172,10 +193,15 @@ def main(argv=None):
     ap.add_argument("--max-physical", type=int, default=5)
     ap.add_argument("--max-virtual", type=int, default=10)
     ap.add_argument("--form", default="all", choices=["all", "physical", "virtual"])
+    ap.add_argument("--cover-apis", default=None,
+                    help="G5: comma list of API levels the physical picks already cover")
     a = ap.parse_args(argv)
     cat = json.load(open(a.catalog))
+    cover = None
+    if a.cover_apis is not None:
+        cover = [int(x) for x in a.cover_apis.split(",") if x.strip()]
     devs, report = pick(cat, a.set, a.abi, a.min_api, a.max_api,
-                        a.max_physical, a.max_virtual)
+                        a.max_physical, a.max_virtual, cover_apis=cover)
     print("\n".join(report), file=sys.stderr)
     if a.form != "all":
         phys_ids = {m["id"] for m in cat if m.get("form") == "PHYSICAL"}
