@@ -138,14 +138,28 @@ def policies_for(business, agent):
     ht = BZ.hours_text(agent.hours)
     if ht:
         out["hours"] = ht
-    elif pol and (pol.hours or "").strip():
-        # sales-setup (new-2): the owner's own opening-hours line when the
-        # agent has no structured hours
-        out["hours"] = pol.hours.strip()
-    if pol and (getattr(pol, "shop_address", "") or "").strip():
-        # sales-setup (new-2): the shop's own address field (never guessed)
-        out["address"] = pol.shop_address.strip()
+    extra = _setup_extras(business, pol, has_hours=bool(ht))
+    out.update(extra)
     return out
+
+
+def _setup_extras(business, pol, has_hours):
+    """sales-setup (new-2): the shop's own address field and the owner's own
+    opening-hours line (when the agent has no structured hours) reach the AI
+    facts ONLY while the sales_setup_interview switch is on for this shop's
+    owner. Switch off (today) -> {} and no switch lookup at all unless one of
+    those fields is actually filled, so the facts stay byte-identical."""
+    if pol is None:
+        return {}
+    cand = {}
+    if not has_hours and (pol.hours or "").strip():
+        cand["hours"] = pol.hours.strip()
+    if (getattr(pol, "shop_address", "") or "").strip():
+        cand["address"] = pol.shop_address.strip()
+    if not cand:
+        return {}
+    from . import bizai_setup as ST
+    return cand if ST.switch_on_for(business.user_id) else {}
 
 
 # salesbar: the AI prompt has a HARD size budget, so the cost of one reply

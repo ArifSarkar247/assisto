@@ -179,3 +179,52 @@ class AddressFieldTests(TestCase):
         pols = BS.policies_for(self.biz, _agent(hours={"start": "10:00", "end": "20:00"}))
         self.assertNotIn("address", pols)
         self.assertEqual(pols["hours"], "10:00–20:00")
+
+
+class SwitchOffKeepsTodayTests(TestCase):
+    """Lead 26 Dec: with sales_setup_interview OFF the AI facts are exactly
+    what main produces (no address, no fallback hours line) and the reply
+    path does no extra query."""
+
+    def setUp(self):
+        _flag("sales_setup_interview", on=False)
+        self.owner = _user("Off")
+        self.biz = BusinessProfile.objects.create(user=self.owner, shop_name="Off Store")
+        OwnerPolicy.objects.create(user=self.owner, business=self.biz, returns="3 days exchange",
+                                   payment_note="COD", hours="10-9 daily",
+                                   shop_address="House 1, Mirpur 10")
+        self.plain = _user("Plain")
+        self.biz2 = BusinessProfile.objects.create(user=self.plain, shop_name="Plain Store")
+        OwnerPolicy.objects.create(user=self.plain, business=self.biz2, returns="3 days exchange",
+                                   payment_note="COD")
+
+    def tearDown(self):
+        FF.invalidate()
+
+    def test_facts_byte_identical_to_main(self):
+        pols = BS.policies_for(self.biz, _agent())
+        # main: returns + payment only (hours come only from the agent's structured hours)
+        self.assertEqual(pols, {"returns": "3 days exchange", "payment": "COD"})
+        main_facts = bai.build_context(catalog=[], policies={"returns": "3 days exchange", "payment": "COD"},
+                                       lang="bn")["facts"]
+        self.assertEqual(bai.build_context(catalog=[], policies=pols, lang="bn")["facts"], main_facts)
+        pols = BS.policies_for(self.biz, _agent(hours={"start": "10:00", "end": "20:00"}))
+        self.assertEqual(pols, {"returns": "3 days exchange", "payment": "COD", "hours": "10:00–20:00"})
+
+    def test_no_extra_query_with_switch_off(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        FF.rows()   # warm the per-process switch cache, as on a live worker
+        with CaptureQueriesContext(connection) as plain:
+            BS.policies_for(self.biz2, _agent())
+        with CaptureQueriesContext(connection) as filled:
+            BS.policies_for(self.biz, _agent())
+        self.assertEqual(len(filled), len(plain))
+
+    def test_allow_listed_owner_gets_the_extras(self):
+        FeatureFlag.objects.filter(key="sales_setup_interview").update(allow_user_ids=[self.owner.id])
+        FF.invalidate()
+        pols = BS.policies_for(self.biz, _agent())
+        self.assertEqual(pols["address"], "House 1, Mirpur 10")
+        self.assertEqual(pols["hours"], "10-9 daily")
+        self.assertNotIn("address", BS.policies_for(self.biz2, _agent()))

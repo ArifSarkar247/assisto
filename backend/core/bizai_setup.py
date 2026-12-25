@@ -66,6 +66,27 @@ _OVER = re.compile(r"(over|above|more than|বেশি|উপরে|ওপর�
 _CLAUSE = re.compile(r"[,;।\n]+|\s(?:and|আর|এবং)\s", re.IGNORECASE)
 
 
+FLAG = "sales_setup_interview"
+
+
+def switch_on_for(user_id):
+    """Is the switch on for this shop owner? Reads ONLY the process-cached
+    switch rows (no user fetch): on for everyone / inside the rollout, or the
+    owner is on the switch's allow-list or the global preview testers."""
+    if not user_id:
+        return False
+    try:
+        from . import feature_flags as FF
+        r = FF.rows().get(FLAG)
+        if not r:
+            return False
+        if r["enabled_all"] and FF.in_rollout(FLAG, user_id, r["rollout_pct"]):
+            return True
+        return user_id in (r.get("allow_user_ids") or ()) or user_id in FF.preview_testers()
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def message(reason, lang="bn"):
     bn, en = MSG.get(reason, MSG["unknown_key"])
     return pick(lang, bn, en)
