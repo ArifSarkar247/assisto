@@ -46,6 +46,7 @@ class PushChannels {
     'community_join': messages, // channels: join request / approved
     'market': alerts, // amarket: new need / new offer / accepted deal
     'halaladz': alerts, // halaladz: a HalalAdz notice / support-chat reply
+    'job_alert': alerts, // mock07: a saved job search has new jobs
     // carecall: the Care Call ring (full-screen, call channel), the consent
     // request and the setter's confirmed / did-not-answer update
     'carecall': calls,
@@ -261,6 +262,7 @@ class PushRouting {
     'carecall': 'carecall', // carecall: Care Call home (flag-gated route)
     'silentwatch_family': 'elder_watch', // fcelder: "Check on Ammu" -> Silent Watch
     'business/daily': 'biz_daily', // bizai2: the owner's 9 pm shop summary
+    'career/alerts': 'job_alerts', // mock07: new jobs for a saved search
   };
 
   /// kind -> fallback route when `route` is missing/unknown.
@@ -283,6 +285,7 @@ class PushRouting {
     'channel_post': 'channels', // channels: My Circle -> Channels
     'community_join': 'communities', // channels: My Circle -> Communities
     'market': 'market', // amarket: Assisto Market (flag-gated route)
+    'job_alert': 'job_alerts', // mock07: Job alerts
     'carecall_invite': 'carecall', // carecall
     'carecall_status': 'carecall', // carecall
     'silentwatch_alert': 'elder_watch', // fcelder

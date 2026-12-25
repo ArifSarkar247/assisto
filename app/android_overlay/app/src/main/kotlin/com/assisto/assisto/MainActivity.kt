@@ -439,6 +439,14 @@ class MainActivity : FlutterFragmentActivity() {
             )
         } catch (e: Throwable) {
         }
+        // mock07: "Apply by email" with the CV PDF attached
+        // ("com.assisto/email_apply"). Handler only — runs on a tap.
+        try {
+            com.assisto.assisto.career.EmailApplyChannel.register(
+                this, flutterEngine.dartExecutor.binaryMessenger
+            )
+        } catch (e: Throwable) {
+        }
         // ---- tl1 ---- OEM background guide ("com.assisto/oem_guide"): device
         // + battery-state lookups and the vendor settings screens. Handler only
         // — nothing is resolved or started until the guide screen calls it.

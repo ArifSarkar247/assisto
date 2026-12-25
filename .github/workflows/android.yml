@@ -393,6 +393,11 @@ jobs:
               '\n      <package android:name="com.google.android.apps.youtube.music"/>'
               '\n      <package android:name="com.spotify.music"/>'
               '\n      <package android:name="com.whatsapp"/>'
+              # mock07: apply by email with the CV attached — is Gmail / any
+              # email app installed (API 30+ visibility)
+              '\n      <package android:name="com.google.android.gm"/>'
+              '\n      <intent><action android:name="android.intent.action.SENDTO"/>'
+              '<data android:scheme="mailto"/></intent>'
               # tl1 OEM background guide: vendor settings apps + the two
               # Settings screens, so resolveActivity can verify a screen
               # exists before an "Open" button is shown (API 30+ visibility).

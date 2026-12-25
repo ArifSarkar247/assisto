@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../ds/ds.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../api.dart' show ApiException;
 import '../../l10n/app_localizations.dart';
 import '../../services/error_kind.dart' show honestFailText;
 import '../../state.dart';
 import '../../theme.dart';
 import '../../widgets/app_sheet.dart';
+import '../../widgets/bn_day_periods.dart' show appDateLocale;
 import '../../widgets/local_counter.dart';
 import '../../widgets/local_digits.dart';
 import '../../widgets/skeleton.dart';
+import 'job_alerts_screen.dart'; // mock07
 
 /// p2career (flag career_plus): Job Hunter "Find jobs" — LEGAL sources only.
 ///   * Careerjet official partner API (owner key; honest "not connected").
@@ -22,8 +26,15 @@ import '../../widgets/skeleton.dart';
 /// Every result carries its source label. Saved searches (`career/searches`)
 /// re-run in one tap. Tracking a job can set deadline reminders (3 days
 /// before + the day). Zero Bangla literals.
+/// mock07: the bell opens Job alerts (saved searches checked by the server,
+/// new jobs pushed once); [initialQuery] runs a search on open (an alert's
+/// "Search now"). mock20: a result with a published closing date (ReliefWeb)
+/// shows a "Deadline" line; ReliefWeb results say they are link-only.
 class JobFindScreen extends StatefulWidget {
-  const JobFindScreen({super.key});
+  const JobFindScreen({super.key, this.initialQuery = '', this.initialLocation = ''});
+
+  final String initialQuery;
+  final String initialLocation;
 
   @override
   State<JobFindScreen> createState() => _JobFindScreenState();
@@ -46,7 +57,11 @@ class _JobFindScreenState extends State<JobFindScreen> {
   @override
   void initState() {
     super.initState();
-    _load();
+    _q.text = widget.initialQuery;
+    _loc.text = widget.initialLocation;
+    _load().then((_) {
+      if (mounted && !_failed && widget.initialQuery.trim().isNotEmpty) _search();
+    });
   }
 
   @override
@@ -116,9 +131,39 @@ class _JobFindScreenState extends State<JobFindScreen> {
         'saved_at': DateTime.now().toIso8601String().substring(0, 10),
       });
       setState(() => _searches = [..._searches, row]);
-      _toast(t.crrJobsSearchSaved);
+      // mock07: one tap turns the new saved search into a job alert
+      final id = (row['id'] as num?)?.toInt();
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(
+          content: Text(t.crrJobsSearchSaved),
+          action: id == null ? null : SnackBarAction(label: t.mk07AlertMe, onPressed: () => _alertOn(id)),
+        ));
     } catch (_) {
       _toast(t.saveFailed);
+    }
+  }
+
+  Future<void> _alertOn(int id) async {
+    try {
+      await context.read<AppState>().api.patchJson('/career/alerts/$id', {'alert': true});
+      if (mounted) _toast(t.mk07AlertOnToast);
+    } catch (e) {
+      if (!mounted) return;
+      _toast(e is ApiException && e.status == 400 && e.message.isNotEmpty ? e.message : honestFailText(t, e));
+    }
+  }
+
+  void _openAlerts() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const JobAlertsScreen()));
+
+  /// mock07: the "remind me before the deadline" switch of Job alerts (on
+  /// when unknown — the old behaviour).
+  Future<bool> _deadlineRemindOn() async {
+    try {
+      final r = await context.read<AppState>().api.getJson('/career/alerts');
+      return (r['prefs'] as Map?)?['deadline_remind'] != false;
+    } catch (_) {
+      return true;
     }
   }
 
@@ -157,6 +202,7 @@ class _JobFindScreenState extends State<JobFindScreen> {
       return;
     }
     if (!mounted || id == null) return;
+    if (!await _deadlineRemindOn() || !mounted) return;
     // careermkt: a source that publishes the closing date (ReliefWeb) opens
     // the picker ON that date instead of a guessed "in 7 days"
     await _askDeadline('${j['title'] ?? ''}', 'job:$id', known: DateTime.tryParse('${j['deadline'] ?? ''}'));
@@ -244,7 +290,14 @@ class _JobFindScreenState extends State<JobFindScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(t.crrJobsFindTitle)),
+      appBar: AppBar(title: Text(t.crrJobsFindTitle), actions: [
+        IconButton(
+          key: const ValueKey('mk07-open-alerts'),
+          tooltip: t.mk07AlertsTitle,
+          icon: const Icon(Icons.notifications_active_outlined),
+          onPressed: _openAlerts,
+        ),
+      ]),
       body: _loading
           ? const SkeletonList()
           : _failed
@@ -346,8 +399,17 @@ class _JobFindScreenState extends State<JobFindScreen> {
     );
   }
 
+  /// mock20: "Deadline: 10 January" (the source's published closing date).
+  String? _deadline(Map<String, dynamic> j) {
+    final d = DateTime.tryParse('${j['deadline'] ?? ''}');
+    if (d == null) return null;
+    return ld(context, DateFormat('d MMMM', appDateLocale(context)).format(d));
+  }
+
   List<Widget> _resultsView(BuildContext context, ColorScheme scheme) {
     final res = _results!;
+    // the first card with a closing date explains what Track does with it
+    final hintAt = res.indexWhere((j) => _deadline(j) != null);
     return [
       _header(context, t.crrJobsResultsCount(ld(context, res.length))),
       for (final r in _report)
@@ -363,7 +425,7 @@ class _JobFindScreenState extends State<JobFindScreen> {
           ]),
         ),
       if (res.isEmpty) _note(context, Icons.search_off_rounded, t.crrJobsNoResults),
-      for (final j in res)
+      for (final (i, j) in res.indexed)
         Padding(padding: const EdgeInsets.only(top: 8), child: DsSurface(flat: true, borderColor: Theme.of(context).colorScheme.ds.border,
             padding: const EdgeInsets.all(12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -373,6 +435,13 @@ class _JobFindScreenState extends State<JobFindScreen> {
               const SizedBox(height: 4),
               Text(t.crrJobsSourceLabel('${j['source'] ?? ''}'),
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.primary)),
+              if (_deadline(j) case final d?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(i == hintAt ? t.mk20DeadlineTrackHint(d) : t.mk20Deadline(d),
+                      key: ValueKey('mk20-deadline-$i'),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DsTokens.of(context).muted)),
+                ),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 DsButton.secondary(onPressed: () => _track(j), icon: Icons.playlist_add_rounded, label: t.crrJobsTrack),
@@ -380,6 +449,10 @@ class _JobFindScreenState extends State<JobFindScreen> {
               ]),
             ]),
           )),
+      if (res.any((j) => j['source_kind'] == 'reliefweb')) ...[
+        const SizedBox(height: 12),
+        _note(context, Icons.link_rounded, t.mk20LinkOnly),
+      ],
     ];
   }
 
