@@ -72,10 +72,14 @@ RESTRICTED_ZOOM = True
 ZOOM_MAX_AREA = 0.35
 # cctv-b: a camera with a crowd zone also runs the person model every
 # CROWD_TILES_S seconds on 4 overlapping tiles (2 x 2) of the picture, so far,
-# small people are counted too (0 = off, before 25 Dec).
-CROWD_TILES_S = 2.0
+# small people are counted too (0 = off). Measured on MEVA (CI): more crowds
+# found on the held-out cameras but many more false crowds on the
+# development cameras, so it stays OFF (an option, not the default).
+CROWD_TILES_S = 0.0
 TILE_FRAC = 0.6              # each tile is 60 % of the width / height
 TILE_NMS_IOU = 0.5
+TILE_CONTAIN = 0.6           # a tile box this much inside a kept box = the same person
+TILE_MAX_H = 1.0             # only tile boxes up to this tall are added
 TRACK_MAX_JUMP = 0.25        # normalised distance a centroid may move per frame
 GATE_PATCH_EVERY_S = 5.0     # cctvdet: "gate left open" is minutes, not frames
 SMALL_W = 160                # cctvdet: the grey picture the zone / tamper checks use
@@ -204,13 +208,28 @@ def tile_boxes(detector, frame, score_thr: float) -> List[list]:
     return out
 
 
-def merge_boxes(a: List[list], b: List[list], iou_thr: float = TILE_NMS_IOU) -> List[list]:
-    """a + the boxes of b that overlap no box of a (and no kept b box) by >= iou_thr."""
+def merge_boxes(a: List[list], b: List[list], iou_thr: Optional[float] = None) -> List[list]:
+    """a + the boxes of b that overlap no kept box by >= iou_thr and are not
+    mostly (>= TILE_CONTAIN) inside one (a person cut at a tile border); only
+    tile boxes up to TILE_MAX_H tall are added (the tiles are for SMALL,
+    far people — a big person is already seen on the full picture)."""
+    thr = TILE_NMS_IOU if iou_thr is None else iou_thr
     out = [list(x) for x in a]
     for x in sorted(b, key=lambda v: -v[4]):
-        if all(_iou_l(x, y) < iou_thr for y in out):
+        if x[3] - x[1] > TILE_MAX_H:
+            continue
+        if all(_iou_l(x, y) < thr and _inside_frac(x, y) < TILE_CONTAIN for y in out):
             out.append(list(x))
     return out
+
+
+def _inside_frac(a, b) -> float:
+    """Share of box a's area that lies inside box b."""
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    area = (a[2] - a[0]) * (a[3] - a[1])
+    return inter / area if area > 0 else 0.0
 
 
 def _iou_l(a, b) -> float:

@@ -61,7 +61,7 @@ def types(out):
 
 def test_defaults_are_the_measured_ones():
     assert A.ZONE_POINT == "foot" and A.RESTRICTED_CHECK_S == 1.0
-    assert A.RESTRICTED_ZOOM is True and A.CROWD_TILES_S == 2.0
+    assert A.RESTRICTED_ZOOM is True and A.CROWD_TILES_S == 0.0   # tiles: measured, kept off
 
 
 def test_feet_in_a_floor_zone_alert_but_the_box_centre_would_not():
@@ -142,5 +142,5 @@ def test_crowd_tiles_count_far_people_the_full_picture_misses():
             out += [t.type for t in an.take_extra()]
         return out
 
-    assert "crowd" in go()
-    assert "crowd" not in go(crowd_tiles_s=0.0)
+    assert "crowd" in go(crowd_tiles_s=2.0)
+    assert "crowd" not in go()                     # off by default
