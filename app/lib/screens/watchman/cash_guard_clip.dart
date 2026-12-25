@@ -262,7 +262,7 @@ class _CashClipSheetState extends State<CashClipSheet> {
     if (src is! CashClipDeleteSource || _deleting) return;
     setState(() => _deleting = true);
     try {
-      final r = await src.deleteClip(widget.eventId);
+      final r = await (src as CashClipDeleteSource).deleteClip(widget.eventId);
       if (!mounted) return;
       setState(() {
         _deleting = false;
