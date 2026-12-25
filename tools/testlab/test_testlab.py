@@ -156,6 +156,34 @@ class RoboLintTest(unittest.TestCase):
             self.assertIn(ph, text)
         self.assertTrue(robo_lint.lint(doc, ids, filled=True))
 
+    def test_first_run_prompts_are_dismissed_before_their_targets(self):
+        # Run 51854908684 (25 Dec): ring checklist -> bubbles install-day
+        # screen -> (My Circle) full-screen-calls ask / bubbles card, and on
+        # EEA phones Google's ad-consent form, each covered the next target.
+        acts = json.load(open(os.path.join(HERE, "robo_mycircle.json")))[0]["actions"]
+
+        def first(pred):
+            return next(i for i, a in enumerate(acts) if pred(a))
+
+        def desc(a, key):
+            return "".join(d.get(key, "") for d in a.get("elementDescriptors", []))
+
+        menu = first(lambda a: "Open menu" in desc(a, "contentDescriptionRegex"))
+        row = first(lambda a: desc(a, "resourceId") == "tl_chat_row")
+        later = [i for i, a in enumerate(acts) if a["eventType"] == "VIEW_CLICKED"
+                 and "Later" in desc(a, "contentDescriptionRegex")]
+        consent = [i for i, a in enumerate(acts) if "Accept all" in desc(a, "textRegex")]
+        self.assertGreaterEqual(len([i for i in later if i < menu]), 2)  # checklist + bubbles
+        self.assertTrue(any(menu < i < row for i in later))  # My Circle modal
+        self.assertTrue(any("Not now" in desc(acts[i], "contentDescriptionRegex")
+                            for i in later if menu < i < row))
+        self.assertTrue(consent and consent[0] < menu)
+        # dismissals are optional; the real path never is
+        for i in later + consent:
+            self.assertTrue(acts[i].get("optional"))
+        for i in (menu, row):
+            self.assertFalse(acts[i].get("optional", False))
+
     def test_lint_catches_mistakes(self):
         bad = [{"actions": [
             {"eventType": "VIEW_CLIKED", "elementDescriptors": [{"resourceId": "x"}]},
