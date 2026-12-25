@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/startup_guard.dart';
@@ -81,111 +80,112 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final tx = Theme.of(context).textTheme;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        key: const ValueKey('app_loading'),
-        backgroundColor: Brand.splashMid,
-        // perf (startspeed 2 GB): ONE flat colour — the Android 12+ native
-        // splash is flat too. A full-screen gradient made this first frame
-        // ~230 ms slower to draw on a 2 GB phone (dart_main -> first_frame
-        // 510 vs 280 ms on main), i.e. a slower start.
-        body: ColoredBox(
-          color: Brand.splashMid,
-          child: SizedBox.expand(
-            child: !_content
-                ? const SizedBox.shrink()
-                : SafeArea(
-                    child: Column(
-                      children: [
-                        const Spacer(flex: 5),
-                        Semantics(
-                          label: 'Assisto',
-                          image: true,
-                          child: Image.asset(
-                            'assets/branding/splash_logo_small.png',
-                            width: 112,
-                            height: 112,
-                            excludeFromSemantics: true,
-                          ),
+    // perf (startspeed 2 GB, cold): no AnnotatedRegion / system-bar style
+    // here. Setting the status/navigation bar style during the very first
+    // frame makes Android re-lay out the window before it can show that
+    // frame (first frame ~100 ms later than main on the 2 GB emulator).
+    return Scaffold(
+      key: const ValueKey('app_loading'),
+      backgroundColor: Brand.splashMid,
+      // perf (startspeed 2 GB): ONE flat colour — the Android 12+ native
+      // splash is flat too. A full-screen gradient made this first frame
+      // ~230 ms slower to draw on a 2 GB phone (dart_main -> first_frame
+      // 510 vs 280 ms on main), i.e. a slower start.
+      body: ColoredBox(
+        color: Brand.splashMid,
+        child: SizedBox.expand(
+          child: !_content
+              ? const SizedBox.shrink()
+              : SafeArea(
+                  child: Column(
+                    children: [
+                      const Spacer(flex: 5),
+                      Semantics(
+                        label: 'Assisto',
+                        image: true,
+                        child: Image.asset(
+                          'assets/branding/splash_logo_small.png',
+                          width: 112,
+                          height: 112,
+                          excludeFromSemantics: true,
                         ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Assisto',
-                          style: tx.headlineMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.4,
-                          ),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Assisto',
+                        style: tx.headlineMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.4,
                         ),
-                        const SizedBox(height: 28),
-                        // perf (startspeed 2 GB): the bar appears only if opening
-                        // takes longer than [AppLoadingScreen.barAfter]; a normal
-                        // start paints this screen once instead of re-drawing the
-                        // full-screen gradient every frame for an animation. Own
-                        // layer, no clip.
-                        SizedBox(
-                          width: 132,
-                          height: 4,
-                          child: _bar
-                              ? Semantics(
-                                  label: t.startOpeningLabel,
-                                  child: const RepaintBoundary(
-                                    child: LinearProgressIndicator(
-                                      minHeight: 4,
-                                      color: Colors.white,
-                                      backgroundColor: Brand.splashTrack,
-                                      borderRadius: BorderRadius.all(
-                                        Radius.circular(4),
+                      ),
+                      const SizedBox(height: 28),
+                      // perf (startspeed 2 GB): the bar appears only if opening
+                      // takes longer than [AppLoadingScreen.barAfter]; a normal
+                      // start paints this screen once instead of re-drawing the
+                      // full-screen gradient every frame for an animation. Own
+                      // layer, no clip.
+                      SizedBox(
+                        width: 132,
+                        height: 4,
+                        child: _bar
+                            ? Semantics(
+                                label: t.startOpeningLabel,
+                                child: const RepaintBoundary(
+                                  child: LinearProgressIndicator(
+                                    minHeight: 4,
+                                    color: Colors.white,
+                                    backgroundColor: Brand.splashTrack,
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(4),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            : Semantics(label: t.startOpeningLabel),
+                      ),
+                      const Spacer(flex: 6),
+                      if (_safe)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Container(
+                              key: const ValueKey('app_loading_safe_note'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Brand.splashScrim,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.health_and_safety_rounded,
+                                    color: Colors.white,
+                                    size: 22,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      t.startSafeModeNote,
+                                      style: tx.bodyMedium?.copyWith(
+                                        color: Colors.white,
+                                        height: 1.4,
                                       ),
                                     ),
                                   ),
-                                )
-                              : Semantics(label: t.startOpeningLabel),
-                        ),
-                        const Spacer(flex: 6),
-                        if (_safe)
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-                            child: Semantics(
-                              liveRegion: true,
-                              child: Container(
-                                key: const ValueKey('app_loading_safe_note'),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Brand.splashScrim,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Icon(
-                                      Icons.health_and_safety_rounded,
-                                      color: Colors.white,
-                                      size: 22,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Text(
-                                        t.startSafeModeNote,
-                                        style: tx.bodyMedium?.copyWith(
-                                          color: Colors.white,
-                                          height: 1.4,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                ],
                               ),
                             ),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
-          ),
+                ),
         ),
       ),
     );
