@@ -119,7 +119,7 @@ class FakeMove implements VaultMoveBackend {
   FakeMove(this.docs, this.files);
   final List<Map<String, dynamic>> docs;
   final Map<int, List<int>> files;
-  final moved = <(int, String)>[];
+  final movedCalls = <(int, String)>[];
   bool offline = false;
   @override
   Future<List<Map<String, dynamic>>> serverDocs() async {
@@ -132,7 +132,7 @@ class FakeMove implements VaultMoveBackend {
 
   @override
   Future<bool> moved(int id, String sha256) async {
-    moved.add((id, sha256));
+    movedCalls.add((id, sha256));
     // the server's own rule: hash must match its plain file
     final f = files[id];
     if (f != null && sha(f) != sha256) return false;
@@ -324,7 +324,7 @@ void main() {
 
       // no confirm -> no server call, nothing deleted
       expect(await mv.deleteServerCopies(res.copied, userConfirmed: false), isEmpty);
-      expect(fm.moved, isEmpty);
+      expect(fm.movedCalls, isEmpty);
       expect(fm.docs.length, 3);
 
       // a second run never copies twice
@@ -334,7 +334,7 @@ void main() {
       // confirmed -> deleted with the phone copy's hash
       final del = await mv.deleteServerCopies(res.copied, userConfirmed: true);
       expect(del, [11, 12]);
-      expect(fm.moved.first, (11, sha(plainA)));
+      expect(fm.movedCalls.first, (11, sha(plainA)));
       expect(fm.docs.map((d) => d['id']), [13]);
     });
 
@@ -349,7 +349,7 @@ void main() {
       raw[20] ^= 1;
       final del = await mv.deleteServerCopies(res.copied, userConfirmed: true);
       expect(del, [12]);
-      expect(fm.moved.map((m) => m.$1), [12]);
+      expect(fm.movedCalls.map((m) => m.$1), [12]);
       expect(fm.docs.any((d) => d['id'] == 11), isTrue);
     });
 
@@ -361,7 +361,7 @@ void main() {
       expect(res.failed, [11]);
       expect(await local.bySource(11), isNull);
       await mv.deleteServerCopies([11], userConfirmed: true);
-      expect(fm.moved, isEmpty);
+      expect(fm.movedCalls, isEmpty);
     });
   });
 
@@ -486,7 +486,7 @@ void main() {
       expect(find.byKey(const Key('vault_move_delete_dialog')), findsOneWidget);
       await tester.tap(find.byKey(const Key('vault_move_keep')));
       await tester.pumpAndSettle();
-      expect(move.moved, isEmpty); // never without confirm
+      expect(move.movedCalls, isEmpty); // never without confirm
       expect(move.docs.length, 3);
       expect(find.text('Passport (made-up)'), findsOneWidget); // the phone copy is listed
       expect(find.byKey(const Key('vault_move_pending')), findsOneWidget);
@@ -496,7 +496,7 @@ void main() {
       expect(find.byKey(const Key('vault_move_sheet')), findsNothing);
       await tester.tap(find.byKey(const Key('vault_move_delete_yes')));
       await tester.pumpAndSettle();
-      expect(move.moved.map((m) => m.$1).toSet(), {11, 12});
+      expect(move.movedCalls.map((m) => m.$1).toSet(), {11, 12});
       expect(find.byKey(const Key('vault_move_done_dialog')), findsOneWidget);
       expect(find.textContaining('Deleted the old server copies'), findsOneWidget);
       expect(fb.calls, isEmpty); // backup was never turned on
@@ -508,7 +508,7 @@ void main() {
       await pumpOpen(tester, local: local, move: move, fb: FakeBackupBackend(), sink: FakeSink());
       await tester.tap(find.byKey(const Key('vault_move_not_now')));
       await tester.pumpAndSettle();
-      expect(move.moved, isEmpty);
+      expect(move.movedCalls, isEmpty);
       expect(await tester.runAsync(() => local.list()), isEmpty);
       expect(find.byKey(const Key('vault_move_pending')), findsOneWidget);
     });
