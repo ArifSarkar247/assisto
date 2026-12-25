@@ -545,10 +545,16 @@ void registerQuranProofFlows() {
       final no = find.byKey(const Key('perm-reason-no'));
       if (no.evaluate().isNotEmpty) await f.tap(no, settleSeconds: 2);
       final none = find.byKey(const ValueKey('qs-nospeech-qur-q1-u01-alif'));
-      if (none.evaluate().isNotEmpty) await _qsTo(f, none);
       if (none.evaluate().isNotEmpty) {
+        // the speech engine's "did not catch that" notice can sit over the button
+        final sm = find.byType(ScaffoldMessenger);
+        if (sm.evaluate().isNotEmpty) f.tester.state<ScaffoldMessengerState>(sm.first).clearSnackBars();
+        await f.pumpFor(const Duration(milliseconds: 600));
+        await _qsTo(f, none);
+        final mark = f.httpMark;
         await f.tap(none, settleSeconds: 2);
-        await f.waitFor(find.text(f.t.ltSpeakNotChecked), what: 'recitation marked not checked');
+        f.expectHttp('POST', '/lp/teach/card', since: mark);
+        await _qsTo(f, find.text(f.t.ltSpeakNotChecked));
       }
       await f.shot('qs-card-checked');
     });
