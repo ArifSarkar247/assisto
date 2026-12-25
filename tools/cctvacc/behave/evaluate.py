@@ -182,7 +182,24 @@ def _replay(doc, zones: list, setting: dict):
         return [Detection(*b[:4], b[4]) for b in det.fr.get("pz") or [] if b[4] >= thr]
 
     an._zoom_restricted = _zoom
-    an._tile_boxes = lambda frame, thr: [b for b in det.fr.get("pt") or [] if b[4] >= thr]
+    last_tiles = {"pt": (None, []), "pf": (None, [])}
+
+    def _tiles(frame, thr):
+        """The cached tile boxes of this frame, else of the latest frame that
+        has them (<= 1 s old: the tiles are cached once a second)."""
+        mode = getattr(cfg, "crowd_tiles_mode", A.CROWD_TILES_MODE)
+        key = "pf" if mode == "far" else "pt"
+        t_now = det.fr["t"]
+        if key in det.fr:
+            last_tiles[key] = (t_now, det.fr[key])
+        t_c, src = last_tiles[key]
+        if t_c is None or t_now - t_c > 1.01:
+            return []
+        if mode == "top":
+            src = [b for b in src if len(b) > 5 and b[5] in (0, 1)]
+        return [list(b[:5]) for b in src if b[4] >= thr]
+
+    an._tile_boxes = _tiles
     cur = {"m": None}
     an.motion.update = lambda frame, zone=None: cur["m"]
     keep_mi = A.model_input
@@ -258,6 +275,95 @@ def eval_intrusion(docs, settings: Dict[str, dict]) -> dict:
                           "tp": a[0], "fp": a[1], "events": a[2], "found": a[3],
                           "hours": round(a[4] / 3600.0, 2),
                           "false_per_hour": round(a[1] / (a[4] / 3600.0), 2) if a[4] else None}
+                     for sp, a in agg.items()}
+        res[name]["clips"] = per
+    return res
+
+
+# ------------------------------------------------------------------ phone
+PHONE_SETTINGS = {
+    # main before 25 Dec: the phone camera has NO restricted-zone rule; the
+    # owner gets a plain "person" alert for anyone anywhere in the picture
+    # (motion -> a photo check every >= 5 s, a day person on 2 photos)
+    "before": {"intrusion": False},
+}
+
+
+def phone_input(docs) -> dict:
+    """The cached MEVA frames as the phone sees them (3 a second): its own
+    motion decision, the person boxes above ITS day / night score (night =
+    the enhanced input, like GuardBoxChannel.kt), the zone crop's boxes."""
+    from shopbox.night import PERSON_SCORE_NIGHT
+    from shopbox import thresholds as T
+
+    day = float(T.load()["person_score"])
+    clips = []
+    for d in docs:
+        poly = d.get("_zone") or pick_zone(d)
+        d["_zone"] = poly
+        if not poly:
+            continue
+        frames = []
+        for f in d["frames"]:
+            if "m" not in f:
+                continue
+            night = bool(f.get("n"))
+            thr = PERSON_SCORE_NIGHT if night else day
+            src = (f.get("pe") if night else None) or f.get("p") or []
+            frames.append({"t": f["t"], "pm": int(f.get("pm", f["m"][0])), "n": night,
+                           "p": [b[:5] for b in src if b[4] >= thr],
+                           "pz": [b[:5] for b in f.get("pz") or [] if b[4] >= thr]})
+        clips.append({"id": d["id"], "split": d["split"], "zone": poly, "frames": frames})
+    return {"clips": clips}
+
+
+def eval_phone(docs, settings: Dict[str, dict], dart: str) -> dict:
+    """The phone replay (phone_replay.dart = the phone's own intrusion code)
+    scored like eval_intrusion; + the model runs it costs per second."""
+    import subprocess
+    import tempfile
+
+    if not any("pm" in f for d in docs for f in d["frames"]):
+        return {"skipped": "features without the phone motion (pm)"}
+    inp = phone_input(docs)
+    inp["settings"] = settings
+    with tempfile.TemporaryDirectory() as td:
+        pi, po = os.path.join(td, "in.json"), os.path.join(td, "out.json")
+        with open(pi, "w", encoding="utf-8") as f:
+            json.dump(inp, f)
+        subprocess.run([dart, os.path.join(HERE, "phone_replay.dart"), pi, po], check=True)
+        with open(po, encoding="utf-8") as f:
+            out = json.load(f)
+    by_id = {d["id"]: d for d in docs}
+    res = {}
+    for name, st in settings.items():
+        want = "zone_intrusion" if st.get("intrusion") else "person_detected"
+        agg = {"dev": [0, 0, 0, 0, 0.0, 0, 0, 0], "held": [0, 0, 0, 0, 0.0, 0, 0, 0]}
+        per = []
+        for c in inp["clips"]:
+            r = out[name][c["id"]]
+            d = by_id[c["id"]]
+            frames = [f for f in d["frames"] if "m" in f]
+            ts = [f["t"] for f in frames]
+            on = [any(pip(*foot(g), c["zone"]) for g in gt_people(f)) for f in frames]
+            truth = intervals(ts, on, gap=3.0, min_len=1.0)
+            al = [a[0] for a in r["alerts"] if a[1] == want]
+            sc = score_events(al, truth, PERSON_COOL_S)
+            a = agg[c["split"]]
+            a[0] += sc["tp"]; a[1] += sc["fp"]; a[2] += sc["events"]; a[3] += sc["found"]
+            a[4] += r["sec"]; a[5] += r["photo_runs"]; a[6] += r["zone_checks"]; a[7] += r["zoom_runs"]
+            per.append({"id": c["id"], "split": c["split"], **sc})
+        res[name] = {sp: {"alert_precision": pr(a[0], a[1], 0)["precision"],
+                          "alert_p_ci": pr(a[0], a[1], 0)["p_ci"],
+                          "event_recall": round(a[3] / a[2], 3) if a[2] else None,
+                          "r_ci": [round(x, 3) for x in wilson(a[3], a[2])],
+                          "tp": a[0], "fp": a[1], "events": a[2], "found": a[3],
+                          "hours": round(a[4] / 3600.0, 2),
+                          "false_per_hour": round(a[1] / (a[4] / 3600.0), 2) if a[4] else None,
+                          # cost: model runs per second (photo checks count 1 each)
+                          "photo_runs_per_s": round(a[5] / a[4], 3) if a[4] else None,
+                          "zone_runs_per_s": round(a[6] / a[4], 3) if a[4] else None,
+                          "zoom_runs_per_s": round(a[7] / a[4], 3) if a[4] else None}
                      for sp, a in agg.items()}
         res[name]["clips"] = per
     return res
@@ -534,14 +640,19 @@ def eval_night(meva, thr: float) -> dict:
 # ------------------------------------------------------------------ report
 def table(res: dict) -> str:
     L = ["| type | setting | split | precision | recall | n | notes |", "|---|---|---|---|---|---|---|"]
-    for typ in ("intrusion", "crowd"):
+    for typ in ("intrusion", "phone_intrusion", "crowd"):
+        if "skipped" in res.get(typ, {}):
+            continue
         for name, r in res.get(typ, {}).items():
             for sp in ("dev", "held"):
                 x = r[sp]
                 L.append("| %s | %s | %s | %s %s | %s %s | %d events, %d alerts | %s |" % (
                     typ, name, sp, x["alert_precision"], x["alert_p_ci"], x["event_recall"], x["r_ci"],
                     x["events"], x["tp"] + x["fp"],
-                    ("false/h %s" % x.get("false_per_hour")) if "false_per_hour" in x else ""))
+                    (("false/h %s" % x.get("false_per_hour")) if "false_per_hour" in x else "")
+                    + ((" model runs/s photo %s zone %s zoom %s" % (
+                        x["photo_runs_per_s"], x["zone_runs_per_s"], x["zoom_runs_per_s"]))
+                       if "photo_runs_per_s" in x else "")))
     for name, r in res.get("fight", {}).items():
         for sp in ("dev", "held"):
             x = r[sp]
@@ -594,6 +705,7 @@ def main(argv=None) -> int:
     ap.add_argument("--feats", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--settings", default=os.path.join(HERE, "settings.json"))
+    ap.add_argument("--dart", default="", help="dart executable: run the phone replay")
     a = ap.parse_args(argv)
     docs = load(a.feats)
     meva = [d for d in docs if d["set"] == "meva"]
@@ -608,6 +720,8 @@ def main(argv=None) -> int:
 
     if meva:
         res["intrusion"] = eval_intrusion(meva, {**INTRUSION_SETTINGS, **st.get("intrusion", {})})
+        if a.dart:
+            res["phone_intrusion"] = eval_phone(meva, {**PHONE_SETTINGS, **st.get("phone", {})}, a.dart)
         res["crowd"] = eval_crowd(meva, {**CROWD_SETTINGS, **st.get("crowd", {})})
         res["night"] = eval_night(meva, PERSON_SCORE_NIGHT)
     if bus:

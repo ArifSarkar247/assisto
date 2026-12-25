@@ -16,6 +16,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../cashguard/guard_box_engine.dart' show PersonDetect;
+import '../cctv/phone_intrusion.dart' show ZoomRun, kDetZoneIntrusion;
 import '../cctv/phone_zone_watch.dart';
 import '../cashguard/guard_box_model.dart';
 import '../l10n/app_localizations.dart';
@@ -159,6 +160,8 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
   DateTime? _lastCheck; // a person check at most every 5 s (old phones)
   int _alerts = 0;
   PersonDetect? _detect;
+  CropDetect? _crop; // cctv-c: the restricted zone's zoomed second look
+  final Map<String, DateTime> _intrCool = {};
   bool _modelTried = false;
   Timer? _hb;
   Timer? _hideTimer;
@@ -931,6 +934,7 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
       unawaited(guardPersonDetector().then((d) {
         if (mounted) setState(() => _detect = d);
       }));
+      unawaited(guardCropDetector().then((d) => _crop = d));
     }
   }
 
@@ -1084,6 +1088,22 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
         }
         unawaited(_sendZoneDets(zd, null));
       }
+      final last = _lastAlert;
+      final cool = _detect != null ? _personCooldown : _motionOnlyCooldown;
+      // cctv-c: a restricted zone is armed (camera tuning phone_intrusion):
+      // when no photo check runs now, the person model looks at THIS stream
+      // frame every kPhoneRestrictedCheckS s (a far person is too small for
+      // the motion grid); frames without a model run keep the zone's count
+      final photoNow = r.motion &&
+          !(last != null && now.difference(last) < cool) &&
+          !(_lastCheck != null && now.difference(_lastCheck!).inSeconds < 5 && !guardNightPending);
+      if (!photoNow &&
+          _detect != null &&
+          _zones.intrusion.due(now.millisecondsSinceEpoch / 1000.0)) {
+        _busy = true;
+        unawaited(_intrusionCheck(img, rot).whenComplete(() => _busy = false));
+        return;
+      }
       if (!r.motion) {
         // a post zone is armed / someone stands in a zone: check anyway
         // (a photo at most every 5 s on the phone, like the motion path)
@@ -1096,8 +1116,6 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
         }
         return;
       }
-      final last = _lastAlert;
-      final cool = _detect != null ? _personCooldown : _motionOnlyCooldown;
       if (last != null && now.difference(last) < cool) return;
       // a night person seen once is checked again on the next frame (2-frame rule)
       if (_lastCheck != null && now.difference(_lastCheck!).inSeconds < 5 &&
@@ -1142,8 +1160,12 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
     try {
       final detect = _detect;
       List<List<double>>? boxes;
+      List<List<double>>? first; // cctv-c: the first photo's boxes (zone rule)
+      final tCheck = DateTime.now().millisecondsSinceEpoch / 1000.0;
+      final shot = jpeg;
       if (detect != null && jpeg != null) {
         boxes = _zones.dropPrivate(await detect(jpeg)); // cctvprivacy
+        first = boxes;
         // cctv-accuracy: a DAY person must be on a second photo too
         if (boxes != null && boxes.isNotEmpty && !guardLastNight && kPhoneDayConfirm > 1) {
           final j2 = await grab();
@@ -1165,8 +1187,12 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
       final zd = [...carry];
       if (_zones.active && detect != null) zd.addAll(_zones.onBoxes(boxes, night: _dark.dark));
       if (zd.isNotEmpty) await _sendZoneDets(zd, jpeg);
+      // cctv-c: the same model run feeds the restricted-zone rule
+      final intr = detect != null && _zones.intrusion.active && first != null
+          ? await _intrusionStep(tCheck, shot, first)
+          : false;
       // a zone alert already covers this check (one photo, one clip)
-      final alert = (zoneOnly || zd.isNotEmpty)
+      final alert = (zoneOnly || zd.isNotEmpty || intr)
           ? null
           : phoneAlert(modelAvailable: detect != null, boxes: boxes);
       if (alert != null) {
@@ -1231,8 +1257,63 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
     if (mounted && r.ok) setState(() => _alerts++);
   }
 
+  /// cctv-c: the restricted-zone check on the CURRENT stream frame (no
+  /// still photo: the camera keeps streaming) or, screen off, the camera
+  /// service's newest frame. No picture = no observation (counts kept).
+  Future<void> _intrusionCheck(CameraImage? frame, int rot) async {
+    final detect = _detect;
+    if (detect == null) return;
+    final t = DateTime.now().millisecondsSinceEpoch / 1000.0;
+    Uint8List? jpeg;
+    if (frame != null && frame.planes.length >= 3) {
+      final y = frame.planes[0], u = frame.planes[1], v = frame.planes[2];
+      jpeg = await compute(_yuvJob, <String, Object>{
+        'w': frame.width,
+        'h': frame.height,
+        'y': Uint8List.fromList(y.bytes),
+        'u': Uint8List.fromList(u.bytes),
+        'v': Uint8List.fromList(v.bytes),
+        'yRow': y.bytesPerRow,
+        'uvRow': u.bytesPerRow,
+        'uvPix': u.bytesPerPixel ?? 1,
+        'rot': rot,
+      });
+    } else if (_bgOn) {
+      jpeg = await _bgJpeg();
+    }
+    if (jpeg == null) return;
+    await _intrusionStep(t, jpeg, _zones.dropPrivate(await detect(jpeg)));
+  }
+
+  /// cctv-c: one model run's boxes -> the restricted-zone rule (+ the small
+  /// zone's zoomed second look on the same picture) -> zone_intrusion
+  /// alerts (one per zone a minute). True when an alert was sent.
+  Future<bool> _intrusionStep(double t, Uint8List? jpeg, List<List<double>>? boxes) async {
+    final crop = _crop;
+    ZoomRun? zoom;
+    if (crop != null && jpeg != null) {
+      final pic = jpeg;
+      zoom = (c) async => _zones.dropPrivate(await crop(pic, c));
+    }
+    final ids = await _zones.intrusion.onCheck(t, boxes, zoomRun: zoom);
+    var sent = false;
+    for (final id in ids) {
+      final now = DateTime.now();
+      final prev = _intrCool[id];
+      if (prev != null && now.difference(prev) < _personCooldown) continue;
+      _intrCool[id] = now;
+      _lastAlert = now;
+      await _sendZoneDets([
+        {'type': kDetZoneIntrusion, 'zone': id}
+      ], jpeg, signals: _zones.intrusion.signals(id));
+      sent = true;
+    }
+    return sent;
+  }
+
   /// cctvdet: one alert per zone detection, with the phone's 10 s clip.
-  Future<void> _sendZoneDets(List<Map<String, Object?>> dets, Uint8List? jpeg) async {
+  Future<void> _sendZoneDets(List<Map<String, Object?>> dets, Uint8List? jpeg,
+      {Map<String, dynamic>? signals}) async {
     final dev = _dev;
     final c = _cam;
     if (dev == null) return;
@@ -1246,7 +1327,7 @@ class _PhoneCameraScreenState extends State<PhoneCameraScreen> with WidgetsBindi
           : jpeg.length <= _maxSnapshotBytes
               ? jpeg
               : await compute(shrinkAlertJpeg, jpeg);
-      final r = await dev.ingest('${d['type']}', _zones.signals(d, model: _detect != null),
+      final r = await dev.ingest('${d['type']}', signals ?? _zones.signals(d, model: _detect != null),
           snapshot: snap, clipRef: (jpeg == null || c == null) ? null : ref);
       if (mounted && r.ok) setState(() => _alerts++);
       await recording;

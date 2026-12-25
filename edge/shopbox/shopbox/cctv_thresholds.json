@@ -197,5 +197,15 @@
         "note": "hands go to pockets all the time: 264 times per camera-hour on ordinary CCTV"
       }
     }
+  },
+  "_doc_restricted": "cctv-b / cctv-c: restricted-zone intrusion, the SAME rule on the Shop Box (analyzer.py ZONE_POINT, RESTRICTED_CHECK_S, RESTRICTED_ZOOM, ZOOM_MAX_AREA, zoomtile.zone_crop pad) and the phone used as a camera (app/lib/cctv/phone_intrusion.dart): the person's FOOT point inside the zone, a model run every check_s without motion (phone: phone_check_s), no confirm-count reset on frames without a model run, a zoomed second look on a zone <= zoom_max_area. Measured by tools/cctvacc/behave (CI); both test suites assert these values.",
+  "restricted": {
+    "zone_point": "foot",
+    "check_s": 1.0,
+    "phone_check_s": 1.0,
+    "zoom": true,
+    "zoom_max_area": 0.35,
+    "zoom_pad": 0.15,
+    "phone_confirm": 2
   }
 }

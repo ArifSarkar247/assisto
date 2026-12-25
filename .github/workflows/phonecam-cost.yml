@@ -1,0 +1,138 @@
+name: Phone camera restricted-zone cost (2 GB emulator)
+
+# cctv-c: what the phone-as-camera restricted-zone rule costs per model run
+# (app/integration_test/phone_intrusion_cost_test.dart): the stream frame ->
+# JPEG step, the native person model on the whole picture and on a small
+# zone's crop, the rule itself. 2 GB API 33 x86_64 emulator, 2 cores, PROFILE
+# build started with `am start`. The model runs per second come from the
+# bench replay (cctv-behave.yml, phone_intrusion). No camera, no server.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["ci/cctv-c", "ci/cctv-c-*"]
+    paths:
+      - "app/lib/cctv/phone_intrusion.dart"
+      - "app/lib/cashguard/guard_box_model.dart"
+      - "app/android_overlay/app/src/main/kotlin/com/assisto/assisto/guardbox/GuardBoxChannel.kt"
+      - "app/integration_test/phone_intrusion_cost_test.dart"
+      - "tools/e2e/phonecam_cost_run.sh"
+      - ".github/workflows/phonecam-cost.yml"
+
+concurrency:
+  group: phonecam-cost-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      E2E_DIR: /tmp/assisto-cost-e2e
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk (the emulator image needs ~8 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          df -h / | tail -1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: Add integration_test (CI-only dev dep)
+        working-directory: app
+        run: |
+          python3 - <<'PY'
+          p = "pubspec.yaml"
+          s = open(p).read()
+          if "integration_test:" not in s:
+              s = s.replace("dev_dependencies:\n  flutter_test:\n    sdk: flutter\n",
+                            "dev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+                            "  integration_test:\n    sdk: flutter\n", 1)
+              assert "integration_test:" in s, "dev_dependencies block not found"
+          open(p, "w").write(s)
+          PY
+      - name: Replay android.yml build prep
+        run: python3 tools/reality/replay_android_steps.py
+      - name: Analyze the cost test (fail on errors)
+        working-directory: app
+        run: |
+          set +e
+          flutter analyze integration_test/phone_intrusion_cost_test.dart lib/cctv/phone_intrusion.dart > ia.txt 2>&1; tail -30 ia.txt
+          grep -qE "error •" ia.txt && { echo "::error::the cost test does not compile"; exit 1; }
+          exit 0
+      - name: Build the x86_64 PROFILE test APK
+        working-directory: app
+        run: |
+          python3 "$GITHUB_WORKSPACE/tools/ci/raise_plugin_compile_sdk.py" 36
+          timeout 2400 flutter build apk --profile --target-platform=android-x64 \
+            --target=integration_test/phone_intrusion_cost_test.dart
+          cp build/app/outputs/flutter-apk/app-profile.apk "$RUNNER_TEMP/cost.apk"
+          echo "COST_APK=$RUNNER_TEMP/cost.apk" >> "$GITHUB_ENV"
+          (cd android && timeout 60 ./gradlew --stop) || true
+          rm -rf build/app/intermediates ~/.gradle/caches/transforms-* ~/.gradle/caches/build-cache-* || true
+          df -h / | tail -1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Cost on a 2 GB API 33 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: default
+          profile: pixel_5
+          disable-animations: true
+          emulator-boot-timeout: 600
+          ram-size: 2048M
+          heap-size: 128M
+          cores: 2
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash tools/e2e/phonecam_cost_run.sh
+      - name: Proof (cost table)
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, sys
+          d = os.environ["E2E_DIR"]
+          done = None
+          rows = []
+          for line in open(os.path.join(d, "cost_lines.txt"), encoding="utf-8", errors="replace"):
+              tag, _, js = line.strip().partition(" ")
+              try:
+                  m = json.loads(js)
+              except ValueError:
+                  continue
+              if tag == "PHONE_COST_DONE":
+                  done = m
+              elif tag == "PHONE_COST":
+                  rows.append(m)
+          print("## Phone camera restricted-zone cost (2 GB API 33 emulator)\n")
+          print("| step | runs | p50 ms | p90 ms | max ms |\n|---|---|---|---|---|")
+          for r in rows:
+              print("| %s | %s | %s | %s | %s |" % (r["step"], r["n"], r["p50_ms"], r["p90_ms"], r["max_ms"]))
+          print("\nmodel loaded: %s; native crop ms (last): %s; JPEG bytes: %s" % (
+              (done or {}).get("model"), (done or {}).get("native_crop_ms"), (done or {}).get("jpeg_bytes")))
+          if not done or not done.get("model"):
+              print("\n::error::no PHONE_COST_DONE or the person model did not load")
+              sys.exit(1)
+          PY
+      - name: Upload evidence
+        continue-on-error: true
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phonecam-cost
+          path: |
+            /tmp/assisto-cost-e2e/*.txt
+          retention-days: 5
+          if-no-files-found: warn

@@ -8,9 +8,12 @@ name: CCTV behaviour alerts accuracy (intrusion / crowd / fight / theft / night)
 # cached per code version; the scoring job is light.
 on:
   push:
-    branches: ["ci/cctv-b", "ci/cctv-b-*"]
+    branches: ["ci/cctv-b", "ci/cctv-b-*", "ci/cctv-c", "ci/cctv-c-*"]
     paths:
       - "tools/cctvacc/behave/**"
+      - "app/lib/cctv/phone_intrusion.dart"
+      - "edge/shopbox/shopbox/zoomtile.py"
+      - "edge/shopbox/shopbox/fight.py"
       - ".github/workflows/cctv-behave.yml"
       - "edge/shopbox/shopbox/behave.py"
       - "edge/shopbox/shopbox/analyzer.py"
@@ -172,6 +175,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r edge/shopbox/requirements.txt
+      # cctv-c: Dart for the phone replay (the phone's own intrusion code)
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
       - uses: actions/download-artifact@v4
         with:
           pattern: behave-feats-*
@@ -184,7 +193,7 @@ jobs:
       - name: Score (before / after, development / held-out)
         run: |
           set -o pipefail
-          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json | tee behave.txt
+          python tools/cctvacc/behave/evaluate.py --feats feats --out behave.json --dart "$(command -v dart)" | tee behave.txt
           { echo '## CCTV behaviour alerts (openly licensed sets)'; echo; sed -n '/^| type/,$p' behave.txt; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         continue-on-error: true
