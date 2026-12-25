@@ -123,9 +123,9 @@ Future<void> _jump(RFlow f, String ref) async {
 /// quranshikhi: bring [target] on screen on the Quran card — dragging the list
 /// at its left edge (never over the tracing pad, which takes finger drags),
 /// up first (the card's top) and then down.
-Future<void> _qsTo(RFlow f, Finder target) async {
+Future<void> _qsTo(RFlow f, Finder target, {bool upFirst = true}) async {
   for (var i = 0; i < 40 && target.evaluate().isEmpty; i++) {
-    final down = i >= 14;
+    final down = upFirst ? i >= 14 : (i < 14 || i >= 28);
     await f.tester.dragFrom(Offset(8, down ? 520 : 220), Offset(0, down ? -260 : 260));
     await f.pumpFor(const Duration(milliseconds: 350));
   }
@@ -554,7 +554,14 @@ void registerQuranProofFlows() {
         final mark = f.httpMark;
         await f.tap(none, settleSeconds: 2);
         f.expectHttp('POST', '/lp/teach/card', since: mark);
-        await _qsTo(f, find.text(f.t.ltSpeakNotChecked));
+        // the server records it as "not checked" (never a pass) ...
+        final api = ApiClient.detached(f.app.api.token ?? '');
+        await f.eventually('the server recorded the recitation as not checked', () async {
+          final l = await api.getJson('/lp/teach/lesson/qur-q1-u01-l01');
+          return (((l['progress'] as Map?)?['speak_unchecked'] as num?) ?? 0) >= 1;
+        });
+        // ... and the card says so, just below the microphone
+        await _qsTo(f, find.textContaining(f.t.ltSpeakNotChecked), upFirst: false);
       }
       await f.shot('qs-card-checked');
     });
