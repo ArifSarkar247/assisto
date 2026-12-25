@@ -12,7 +12,7 @@
 // meets every bar (BARS). Writes RESULT.json + RESULT.md.
 //
 // usage (root, CI only): node mesh_load.mjs <out_dir> [sizes=2,4,6,8,10]
-// proven cap so far: 8 (run 51724486159; the cap in core/logic/group_call.py
+// proven cap so far: 8 (run 51724486159, re-run on every release head; the cap in core/logic/group_call.py
 // may never exceed RESULT.json, core.tests_meeting.MeshCapProofTests)
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
