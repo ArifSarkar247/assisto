@@ -135,6 +135,7 @@ BOARD = {
     # e2e-60: digital inheritance / nominee access (e2e.yml group=start+row60)
     "nr1_save_request_grace_cancel": [60], "nr2_release_after_grace_revoke": [60],
     "nr3_nominee_sees_nothing_offline_bn200": [60],
+    "nr4_legacy_rule_honest_sms_bn": [60],   # merge-03-06: mockup 06 rule page
     # e2e-19-54: Hey Assisto wake word + ads/consent (e2e.yml group=start+wakeads)
     "wk1_off_default_disclosure_mic_denied": [19], "wk2_on_fgs_saver_pause_off_detect": [19],
     "ad1_eea_form_first_no_means_npa": [54], "ad2_change_consent_from_settings": [54],

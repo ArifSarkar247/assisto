@@ -1861,6 +1861,8 @@ class FakeApi extends ApiClient {
       if (mode == FakeMode.fail) _fail();
       return bp;
     }
+    // legacy (mockups 06): nothing released to this user in the gallery
+    if (path == '/legacy/shared') return {'shared': const <Object>[]};
     return super.getJson(path);
   }
 

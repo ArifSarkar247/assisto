@@ -82,6 +82,9 @@ WEBSITE_APK_FILE = os.getenv("WEBSITE_APK_FILE", "")
 WEBSITE_APK_URL = os.getenv("WEBSITE_APK_URL", "")
 
 SMS_ENABLED = env_bool("SMS_ENABLED", False)            # OTP designed, off until a provider exists
+# legacy-inactivity (row 60, owner yes 24 Dec on mockups 06): the digital-legacy
+# "if I stop responding" rule. ON by default; env "0" is the kill switch.
+LEGACY_INACTIVITY_ENABLED = env_bool("LEGACY_INACTIVITY_ENABLED", True)
 # AI is ON automatically when a key is present (ANTHROPIC_API_KEY preferred).
 AI_API_KEY = os.getenv("ANTHROPIC_API_KEY", "") or os.getenv("AI_API_KEY", "")
 AI_ENABLED = bool(AI_API_KEY)

@@ -16,6 +16,7 @@ import 'watchman_zones.dart';
 import 'package:assisto/widgets/app_sheet.dart';
 import '../../widgets/local_counter.dart';
 import '../../widgets/num_input.dart'; // savesweep
+import '../../cctvdirect/direct_screens.dart'; // cctvdirect
 
 /// cctv1 camera onboarding + COMPATIBILITY CHECK. The phone cannot reach LAN
 /// cameras from the internet, so the GATEWAY runs the check (reachable? auth
@@ -353,6 +354,20 @@ class _WatchmanAddCameraScreenState extends State<WatchmanAddCameraScreen> {
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => _enterForm(v),
         ),
+      // cctvdirect (owner yes 24 Dec, mockups 03): Hikvision / Dahua found on
+      // this Wi-Fi, no cloud account; the DVR password stays on this phone
+      const SizedBox(height: 8),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: OutlinedButton.icon(
+          key: const ValueKey('wm-add-direct'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+          icon: const Icon(Icons.wifi_find_rounded),
+          label: Text(t.cdrEntry),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => DirectScanScreen(source: widget.source, site: widget.site, limits: widget.limits))),
+        ),
+      ),
       if (_phoneGw) ...[
         const SizedBox(height: 8),
         Text(widget.imouCloud ? t.wmPhoneGwLanLater : t.wmPhoneGwLanLaterNoImou,
