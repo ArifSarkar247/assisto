@@ -199,8 +199,13 @@ class FamilyDocOpenView(APIView):
 
 class FamilyDocFileView(APIView):
     def get(self, request, pk):
-        from django.http import FileResponse
+        from . import vault_at_rest
+        # the owner's own, revocable share is the only other reader of a
+        # vault file; the bytes are opened here (encrypted at rest, 017)
         s = FC.open_share(request.user, pk)
         if s is None or not s.document.file:
             return refuse(request, "not_found")
-        return FileResponse(s.document.file.open("rb"))
+        resp = vault_at_rest.response_for(s.document)
+        if resp is None:
+            return refuse(request, "not_found")
+        return resp
