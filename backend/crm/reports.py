@@ -11,7 +11,7 @@ Sales reports — all computed from REAL data (spec §Reports/dashboard):
 
 Every function takes already-org-scoped querysets so there is no tenant leak.
 When there is no data a function returns zeros / empty lists with a clear
-`has_data` flag so the template can show "পর্যাপ্ত ডাটা নেই / Not enough data"
+`has_data` flag so the template can show "পর্যাপ্ত ডেটা নেই / Not enough data"
 instead of a misleading chart.
 """
 from collections import OrderedDict

@@ -15,7 +15,7 @@ from datetime import date
 from decimal import Decimal
 
 NOT_ENOUGH = {
-    "bn": "পর্যাপ্ত ডাটা নেই — পূর্বাভাসের জন্য অন্তত একটি চলমান ডিল দরকার।",
+    "bn": "পর্যাপ্ত ডেটা নেই — পূর্বাভাসের জন্য অন্তত একটি চলমান ডিল দরকার।",
     "en": "Not enough data — a forecast needs at least one open deal.",
 }
 

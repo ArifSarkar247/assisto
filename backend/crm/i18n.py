@@ -24,7 +24,7 @@ STRINGS = {
     "back": {"bn": "ফিরে যান", "en": "Back"},
     "search": {"bn": "খুঁজুন", "en": "Search"},
     "none_yet": {"bn": "এখনো কিছু নেই", "en": "Nothing yet"},
-    "not_enough_data": {"bn": "পর্যাপ্ত ডাটা নেই", "en": "Not enough data"},
+    "not_enough_data": {"bn": "পর্যাপ্ত ডেটা নেই", "en": "Not enough data"},
     "ai_locked": {"bn": "AI key যোগ হলে চালু হবে",
                   "en": "Available when AI key is added"},
     "to_review": {"bn": "মালিকের পর্যালোচনা বাকি", "en": "TO REVIEW BY OWNER"},
@@ -114,7 +114,7 @@ STRINGS = {
     "target": {"bn": "টার্গেট", "en": "Target"},
     "attainment": {"bn": "অর্জন", "en": "Attainment"},
     # team / onboarding
-    "onboard_erp": {"bn": "Axon ERP-এ হ্যান্ড-অফ", "en": "Hand off to Axon ERP"},
+    "onboard_erp": {"bn": "Axon ERP-তে হস্তান্তর", "en": "Hand off to Axon ERP"},
     "mark_won": {"bn": "Won চিহ্নিত করুন", "en": "Mark Won"},
     "mark_lost": {"bn": "Lost চিহ্নিত করুন", "en": "Mark Lost"},
     "role": {"bn": "রোল", "en": "Role"},

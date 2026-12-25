@@ -80,6 +80,11 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
   bool get _hours => _designs && _byHours;
   bool get _perLine => _designs && _template == 'electronics';
   bool _busy = false;
+
+  /// h3-rel row 45: this form's invoice id for the server. Create sent again
+  /// (a second tap, Try again after an answer lost on a weak network) is the
+  /// invoice already made — never a second one with the next number.
+  final String _clientId = 'inv-${DateTime.now().microsecondsSinceEpoch}';
   final _name = TextEditingController(),
       _phone = TextEditingController(),
       _address = TextEditingController(),
@@ -184,6 +189,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
   }
 
   Future<void> _submit() async {
+    if (_busy) return; // h3-rel row 45: a double tap is one create
     final t = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     if (_name.text.trim().isEmpty) {
@@ -239,6 +245,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
         'no_vat': _noVat,
         'note': _note.text.trim(),
         if (_hours) 'by_hours': true,
+        'client_id': _clientId,
       }, businessId: widget.businessId);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(MaterialPageRoute(

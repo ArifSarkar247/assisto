@@ -655,7 +655,7 @@ def deal_onboard(request, pk):
         result = core_logic.onboard_to_erp(deal.lead)
     else:
         result = {"ok": False, "reason": "no_lead",
-                  "message": "এই ডিলে কোনো লিড লিঙ্ক নেই / No lead linked to this deal"}
+                  "message": "এই ডিলের সাথে কোনো লিড যুক্ত নেই / No lead linked to this deal"}
     audit_log(org, member, "deal.onboard", f"deal#{deal.id}", str(result.get("ok")))
     return render(request, "crm/onboard_result.html",
                   _ctx(request, org, member, deal=deal, result=result))

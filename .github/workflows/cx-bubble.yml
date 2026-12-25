@@ -33,7 +33,9 @@ on:
     branches: ['ci/cxbubble**']
 
 concurrency:
-  group: cxbubble-${{ github.ref }}
+  # ci-throughput rule + h1-nightly (now scheduled): main, ci/merge-* and scheduled runs get a
+  # group of their own (never cancelled); superseded runs on other branches cancel the older one.
+  group: cxbubble-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}
   cancel-in-progress: true
 
 permissions:
