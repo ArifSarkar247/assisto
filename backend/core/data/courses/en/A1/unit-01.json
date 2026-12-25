@@ -1378,11 +1378,11 @@
       "en": "I always takes am."
      },
      "options": [
+      "I are a student.",
       "I is a student.",
-      "I am a student.",
-      "I are a student."
+      "I am a student."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u01-g-x3",
@@ -1524,11 +1524,11 @@
       "en": "My friend Rupa is from Khulna."
      },
      "options": [
-      "Khulna",
       "Rajshahi",
-      "Dhaka"
+      "Dhaka",
+      "Khulna"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u01-r-x3",
@@ -1662,11 +1662,11 @@
      },
      "tts": "Yes, I am. My name is Imran.",
      "options": [
+      "Rafi",
       "Imran",
-      "Karim",
-      "Rafi"
+      "Karim"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u01-h-x2",
@@ -1682,11 +1682,11 @@
      },
      "tts": "I am from Cumilla, but I live in Uttara now.",
      "options": [
-      "Uttara",
       "Cumilla",
-      "Sylhet"
+      "Sylhet",
+      "Uttara"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u01-h-x3",
@@ -1912,11 +1912,11 @@
      "en": "When you meet: Good evening. Good night is only for leaving or bedtime."
     },
     "options": [
-     "Good night!",
      "Good evening!",
-     "Good morning!"
+     "Good morning!",
+     "Good night!"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u01-q02",
@@ -1931,11 +1931,11 @@
      "en": "teacher = a person who teaches."
     },
     "options": [
+     "ডাক্তার / a person who helps sick people",
      "শিক্ষক / a person who teaches",
-     "ছাত্র / a person who studies",
-     "ডাক্তার / a person who helps sick people"
+     "ছাত্র / a person who studies"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u01-q03",
@@ -2003,11 +2003,11 @@
      "en": "Mother is a woman, so she; she takes is."
     },
     "options": [
+     "She are a teacher.",
      "He is a teacher.",
-     "She is a teacher.",
-     "She are a teacher."
+     "She is a teacher."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u01-q07",
@@ -2043,11 +2043,11 @@
     },
     "tts": "Hi! My name is Anika. A, N, I, K, A.",
     "options": [
-     "Annika",
      "Anika",
-     "Anita"
+     "Anita",
+     "Annika"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u01-q09",
@@ -2096,11 +2096,11 @@
      "en": "I am a doctor."
     },
     "options": [
+     "student",
      "doctor",
-     "teacher",
-     "student"
+     "teacher"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u01-q12",

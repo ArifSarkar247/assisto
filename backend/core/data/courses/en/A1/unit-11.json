@@ -1100,11 +1100,11 @@
       "en": "The clinic is closed on Friday."
      },
      "options": [
+      "Friday",
       "Saturday",
-      "Thursday",
-      "Friday"
+      "Thursday"
      ],
-     "answer": 2
+     "answer": 0
     },
     {
      "id": "en-a1-u11-r-x3",
@@ -1119,11 +1119,11 @@
       "en": "The form says: I have a fever and a bad cough."
      },
      "options": [
-      "a headache",
       "a fever and a cough",
-      "a cold"
+      "a cold",
+      "a headache"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1275,11 +1275,11 @@
      },
      "tts": "I have a bad headache and a fever.",
      "options": [
+      "a bad back",
       "a cough and a cold",
-      "a headache and a fever",
-      "a bad back"
+      "a headache and a fever"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u11-h-x3",
@@ -1519,11 +1519,11 @@
      "en": "block capitals = every letter big."
     },
     "options": [
-     "Rafi Islam",
      "rafi islam",
-     "RAFI ISLAM"
+     "RAFI ISLAM",
+     "Rafi Islam"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "en-a1-u11-q03",
@@ -1611,11 +1611,11 @@
      "en": "In a question can comes first: Can I sit here?"
     },
     "options": [
-     "Can I sit here?",
      "I can sit here?",
-     "Can I to sit here?"
+     "Can I to sit here?",
+     "Can I sit here?"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u11-q08",
@@ -1631,11 +1631,11 @@
     },
     "tts": "My date of birth is the fifth of July, nineteen ninety-eight.",
     "options": [
-     "5 June 1998",
      "5 July 1998",
-     "15 July 1989"
+     "15 July 1989",
+     "5 June 1998"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u11-q09",
@@ -1671,11 +1671,11 @@
     },
     "tts": "My first name is Nabil. My surname is Chowdhury.",
     "options": [
+     "Hossain",
      "Nabil",
-     "Chowdhury",
-     "Hossain"
+     "Chowdhury"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u11-q11",
@@ -1704,11 +1704,11 @@
      "en": "on Sunday and Tuesday."
     },
     "options": [
+     "every day",
      "Sunday and Tuesday",
-     "Saturday and Monday",
-     "every day"
+     "Saturday and Monday"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u11-q13",

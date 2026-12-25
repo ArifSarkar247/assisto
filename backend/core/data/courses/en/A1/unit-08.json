@@ -884,11 +884,11 @@
       "en": "A question with she takes Does, and after Does the verb has no -s."
      },
      "options": [
-      "Does she works here?",
       "Does she work here?",
-      "Do she work here?"
+      "Do she work here?",
+      "Does she works here?"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u08-g-x3",
@@ -1042,11 +1042,11 @@
       "en": "He is a driver. He drives a CNG."
      },
      "options": [
-      "driver",
       "garment worker",
-      "teacher"
+      "teacher",
+      "driver"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u08-r-x3",
@@ -1180,11 +1180,11 @@
      },
      "tts": "Yes, I'm Farzana. I'm the new nurse.",
      "options": [
-      "a nurse",
       "a doctor",
-      "a cook"
+      "a cook",
+      "a nurse"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u08-h-x2",
@@ -1200,11 +1200,11 @@
      },
      "tts": "No, I don't. I live in Badda. I come by bus.",
      "options": [
-      "Banani",
       "Badda",
-      "Mirpur"
+      "Mirpur",
+      "Banani"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u08-h-x3",
@@ -1220,11 +1220,11 @@
      },
      "tts": "I start at seven in the morning.",
      "options": [
+      "at 11 am",
       "at 7 am",
-      "at 8 am",
-      "at 11 am"
+      "at 8 am"
      ],
-     "answer": 0
+     "answer": 1
     }
    ]
   },
@@ -1436,11 +1436,11 @@
      "en": "nurse = a person who cares for sick people."
     },
     "options": [
+     "a driver",
      "a farmer",
-     "a nurse",
-     "a driver"
+     "a nurse"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u08-q02",
@@ -1455,11 +1455,11 @@
      "en": "factory = a building where people make things."
     },
     "options": [
+     "দোকান / a place to buy things",
      "কারখানা / a building where people make things",
-     "অফিস / a room with desks",
-     "দোকান / a place to buy things"
+     "অফিস / a room with desks"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u08-q03",
@@ -1548,11 +1548,11 @@
      "en": "A Do question gets: Yes, I do."
     },
     "options": [
+     "Yes, I am.",
      "Yes, I study.",
-     "Yes, I do.",
-     "Yes, I am."
+     "Yes, I do."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u08-q08",
@@ -1608,11 +1608,11 @@
     },
     "tts": "Shila doesn't work on Friday. She visits her parents.",
     "options": [
+     "Only in the morning.",
      "Yes, she does.",
-     "No, she doesn't.",
-     "Only in the morning."
+     "No, she doesn't."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u08-q11",

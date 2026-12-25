@@ -895,11 +895,11 @@
       "en": "You need both am and work-ing."
      },
      "options": [
-      "I am work now.",
       "I working now.",
-      "I am working now."
+      "I am working now.",
+      "I am work now."
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "en-a1-u09-g-x3",
@@ -914,11 +914,11 @@
       "en": "know usually takes no -ing: I know."
      },
      "options": [
+      "I knowing his number.",
       "I am knowing his number.",
-      "I know his number.",
-      "I knowing his number."
+      "I know his number."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u09-g-x4",
@@ -1184,11 +1184,11 @@
      },
      "tts": "Hello, this is Arif Ahmed. Can I speak to Ms Begum, please?",
      "options": [
+      "Mr Rahman",
       "Ms Begum",
-      "Ms Das",
-      "Mr Rahman"
+      "Ms Das"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u09-h-x2",
@@ -1204,11 +1204,11 @@
      },
      "tts": "Sorry, she is in a meeting right now.",
      "options": [
-      "in a meeting",
       "at home",
-      "on a bus"
+      "on a bus",
+      "in a meeting"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u09-h-x3",
@@ -1450,11 +1450,11 @@
      "en": "reply = to answer a message or a letter."
     },
     "options": [
-     "উত্তর দেওয়া / to answer a message",
      "পাঠানো / to send",
-     "চার্জ দেওয়া / to charge"
+     "চার্জ দেওয়া / to charge",
+     "উত্তর দেওয়া / to answer a message"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u09-q03",
@@ -1541,11 +1541,11 @@
      "en": "For a habit use the present simple: I check."
     },
     "options": [
+     "I checking my email every morning.",
      "I check my email every morning.",
-     "I am checking my email every morning.",
-     "I checking my email every morning."
+     "I am checking my email every morning."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u09-q08",
@@ -1581,11 +1581,11 @@
     },
     "tts": "My email is rina dot das at mail dot com.",
     "options": [
+     "rina@das.mail.com",
      "rina.das@mail.com",
-     "rinadas@mail.com",
-     "rina@das.mail.com"
+     "rinadas@mail.com"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u09-q10",
@@ -1601,11 +1601,11 @@
     },
     "tts": "I am busy now. Please call me back after six.",
     "options": [
-     "a call back after six",
      "an email now",
-     "a voice message"
+     "a voice message",
+     "a call back after six"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u09-q11",

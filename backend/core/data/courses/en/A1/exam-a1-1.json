@@ -41,11 +41,11 @@
         "en": "How much is the shirt in the shop?"
        },
        "options": [
+        "550 taka",
         "150 taka",
-        "500 taka",
-        "550 taka"
+        "500 taka"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "বিক্রেতা বলেন \"It is five hundred taka\" — পাঁচশো টাকা।",
         "en": "The seller says \"It is five hundred taka\"."
@@ -61,11 +61,11 @@
         "en": "Where is the bank?"
        },
        "options": [
-        "next to the pharmacy",
         "opposite the school",
-        "behind the mosque"
+        "behind the mosque",
+        "next to the pharmacy"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "\"The bank is next to the pharmacy\" — ফার্মেসির পাশে।",
         "en": "\"The bank is next to the pharmacy\"."
@@ -81,11 +81,11 @@
         "en": "What time is the meeting today?"
        },
        "options": [
-        "10:00",
         "10:30",
-        "11:30"
+        "11:30",
+        "10:00"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "\"half past ten\" = সাড়ে দশটা, মানে ১০:৩০।",
         "en": "\"half past ten\" = 10:30."
@@ -121,11 +121,11 @@
         "en": "What does the man have in the end?"
        },
        "options": [
-        "tea",
         "coffee",
-        "juice"
+        "juice",
+        "tea"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": {
         "bn": "চা নেই, তাই তিনি বলেন \"a juice, please\" — জুস।",
         "en": "There is no tea, so he says \"a juice, please\"."
@@ -281,11 +281,11 @@
         "en": "Listen to the voice message. When is the doctor's appointment?"
        },
        "options": [
-        "Wednesday at three o'clock",
         "Thursday at three o'clock",
-        "Wednesday at five o'clock"
+        "Wednesday at five o'clock",
+        "Wednesday at three o'clock"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "\"on Wednesday … at three o'clock\" — বুধবার তিনটায়। fifth = মাসের ৫ তারিখ, সময় নয়।",
         "en": "\"on Wednesday … at three o'clock\". The fifth is the date, not the time."
@@ -301,11 +301,11 @@
         "en": "Listen to the voice message. How much is the parcel?"
        },
        "options": [
-        "205 taka",
         "250 taka",
-        "520 taka"
+        "520 taka",
+        "205 taka"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "\"two hundred and fifty taka\" = ২৫০ টাকা।",
         "en": "\"two hundred and fifty taka\" = 250 taka."
@@ -462,10 +462,10 @@
         "en": "You are a student looking for a cheap room near the university. Which one?"
        },
        "options": [
-        "Room for a student, 4,000 taka a month, 5 minutes to the university.",
-        "Big family flat, 3 bedrooms, 35,000 taka a month, with a garden."
+        "Big family flat, 3 bedrooms, 35,000 taka a month, with a garden.",
+        "Room for a student, 4,000 taka a month, 5 minutes to the university."
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": {
         "bn": "৪,০০০ টাকার রুম, বিশ্ববিদ্যালয় থেকে ৫ মিনিট — ছাত্রের জন্য সস্তা ও কাছে।",
         "en": "The 4,000 taka room is cheap and 5 minutes from the university."
@@ -485,8 +485,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "প্রথম দোকান \"open every day, Friday too\" — শুক্রবারও খোলা।",
-        "en": "The first shop is \"open every day, Friday too\"."
+        "bn": "যে দোকানের বিজ্ঞাপনে লেখা \"open every day, Friday too\" — সেটা শুক্রবারও খোলা।",
+        "en": "The shop whose ad says \"open every day, Friday too\" is open on Friday."
        }
       },
       {

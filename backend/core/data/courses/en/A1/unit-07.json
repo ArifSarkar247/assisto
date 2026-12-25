@@ -902,11 +902,11 @@
       "en": "opposite needs no of."
      },
      "options": [
+      "The bank opposite is the school.",
       "The bank is opposite of the school.",
-      "The bank is opposite the school.",
-      "The bank opposite is the school."
+      "The bank is opposite the school."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u07-g-x2",
@@ -938,11 +938,11 @@
       "en": "Instructions start with the base verb: Turn left, please."
      },
      "options": [
-      "You turn left please.",
       "Turn left, please.",
-      "Turning left please."
+      "Turning left please.",
+      "You turn left please."
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "en-a1-u07-g-x4",
@@ -1079,11 +1079,11 @@
       "en": "It is next to a pharmacy; the park is opposite, the restaurant behind."
      },
      "options": [
+      "a restaurant",
       "a pharmacy",
-      "a park",
-      "a restaurant"
+      "a park"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u07-r-x3",
@@ -1223,11 +1223,11 @@
      },
      "tts": "No, it's about five minutes on foot.",
      "options": [
+      "50 minutes",
       "5 minutes",
-      "15 minutes",
-      "50 minutes"
+      "15 minutes"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u07-h-x2",
@@ -1243,11 +1243,11 @@
      },
      "tts": "Turn right at the second corner.",
      "options": [
+      "at the bank",
       "at the first corner",
-      "at the second corner",
-      "at the bank"
+      "at the second corner"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u07-h-x3",
@@ -1263,11 +1263,11 @@
      },
      "tts": "The hospital is opposite a big park, next to a bank.",
      "options": [
-      "a bank",
       "a park",
-      "a mosque"
+      "a mosque",
+      "a bank"
      ],
-     "answer": 1
+     "answer": 0
     }
    ]
   },
@@ -1472,11 +1472,11 @@
      "en": "pharmacy = a shop that sells medicine."
     },
     "options": [
+     "ব্যাংক / a place for money",
      "ওষুধের দোকান / a shop that sells medicine",
-     "হাসপাতাল / a place for sick people",
-     "ব্যাংক / a place for money"
+     "হাসপাতাল / a place for sick people"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u07-q02",
@@ -1491,11 +1491,11 @@
      "en": "opposite = on the other side, facing."
     },
     "options": [
+     "পেছনে / at the back",
      "পাশে / right beside",
-     "উল্টো দিকে / on the other side, facing",
-     "পেছনে / at the back"
+     "উল্টো দিকে / on the other side, facing"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u07-q03",
@@ -1510,11 +1510,11 @@
      "en": "metro = the Metro Rail."
     },
     "options": [
+     "metro",
      "rickshaw",
-     "CNG",
-     "metro"
+     "CNG"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "en-a1-u07-q04",
@@ -1546,11 +1546,11 @@
      "en": "opposite is followed directly by the place, with no of."
     },
     "options": [
+     "The mosque the park opposite is.",
      "The mosque is opposite of the park.",
-     "The mosque is opposite the park.",
-     "The mosque the park opposite is."
+     "The mosque is opposite the park."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u07-q06",
@@ -1565,11 +1565,11 @@
      "en": "Instruction: please + base verb."
     },
     "options": [
+     "Please stopping here.",
      "Please stop here.",
-     "You stops here.",
-     "Please stopping here."
+     "You stops here."
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u07-q07",
@@ -1643,11 +1643,11 @@
     },
     "tts": "Rickshaw to Banani? That's eighty taka.",
     "options": [
+     "8 taka",
      "18 taka",
-     "80 taka",
-     "8 taka"
+     "80 taka"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "en-a1-u07-q11",
@@ -1676,11 +1676,11 @@
      "en": "behind = at the back of."
     },
     "options": [
-     "স্কুলের সামনে / in front of the school",
      "স্কুলের পেছনে / behind the school",
-     "স্কুলের পাশে / next to the school"
+     "স্কুলের পাশে / next to the school",
+     "স্কুলের সামনে / in front of the school"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u07-q13",

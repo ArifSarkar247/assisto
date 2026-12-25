@@ -161,7 +161,7 @@ reading = {
              rmcq("l2-3", "আপনার মোবাইল ফোন ভেঙে গেছে, শুক্রবার ঠিক করাতে চান। কোন দোকান?",
                   "Your mobile phone is broken and you want to fix it on Friday. Which shop?",
                   ["Phone repair: open every day, Friday too, 10 am to 10 pm.", "Phone repair: Saturday to Thursday only. Closed on Friday."], 0,
-                  "প্রথম দোকান \"open every day, Friday too\" — শুক্রবারও খোলা।", "The first shop is \"open every day, Friday too\"."),
+                  "যে দোকানের বিজ্ঞাপনে লেখা \"open every day, Friday too\" — সেটা শুক্রবারও খোলা।", "The shop whose ad says \"open every day, Friday too\" is open on Friday."),
              rmcq("l2-4", "আপনি বিকাশে টাকা দিতে চান, ক্যাশ নেই। কোন রেস্তোরাঁ?",
                   "You want to pay with bKash; you have no cash. Which restaurant?",
                   ["Rice and curry, 120 taka. Cash only.", "Rice and curry, 130 taka. Pay with cash, card or bKash."], 1,

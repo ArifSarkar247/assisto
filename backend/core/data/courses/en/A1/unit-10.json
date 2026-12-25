@@ -1081,11 +1081,11 @@
       "en": "Before a clock time use at."
      },
      "options": [
-      "The class starts in 9 o'clock.",
       "The class starts on 9 o'clock.",
-      "The class starts at 9 o'clock."
+      "The class starts at 9 o'clock.",
+      "The class starts in 9 o'clock."
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "en-a1-u10-g-x3",
@@ -1100,11 +1100,11 @@
       "en": "Nothing goes before today."
      },
      "options": [
+      "I go there in today.",
       "I go there on today.",
-      "I go there today.",
-      "I go there in today."
+      "I go there today."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "en-a1-u10-g-x4",
@@ -1365,11 +1365,11 @@
      },
      "tts": "It's on Tuesday, 14 April.",
      "options": [
-      "Tuesday, 14 April",
       "Thursday, 14 April",
-      "Tuesday, 4 April"
+      "Tuesday, 4 April",
+      "Tuesday, 14 April"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "en-a1-u10-h-x2",
@@ -1385,11 +1385,11 @@
      },
      "tts": "It's very hot and sunny, but sometimes it rains in the afternoon.",
      "options": [
+      "cool and cloudy",
       "hot and sunny",
-      "cold and windy",
-      "cool and cloudy"
+      "cold and windy"
      ],
-     "answer": 0
+     "answer": 1
     },
     {
      "id": "en-a1-u10-h-x3",
@@ -1658,11 +1658,11 @@
      "en": "21st = twenty-first."
     },
     "options": [
-     "twenty-one",
      "twenty-first",
-     "twentieth"
+     "twentieth",
+     "twenty-one"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u10-q03",
@@ -1677,11 +1677,11 @@
      "en": "monsoon = the rainy season."
     },
     "options": [
-     "বর্ষাকাল / the rainy season",
      "শীতকাল / the cold season",
-     "উৎসব / a festival"
+     "উৎসব / a festival",
+     "বর্ষাকাল / the rainy season"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u10-q04",
@@ -1730,11 +1730,11 @@
      "en": "Before a month use in."
     },
     "options": [
-     "It is cold on January.",
      "It is cold in January.",
-     "It is cold at January."
+     "It is cold at January.",
+     "It is cold on January."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u10-q07",
@@ -1769,11 +1769,11 @@
     },
     "tts": "My birthday is on the second of August.",
     "options": [
+     "2 April",
      "2 August",
-     "12 August",
-     "2 April"
+     "12 August"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "en-a1-u10-q09",
@@ -1809,11 +1809,11 @@
     },
     "tts": "The meeting is on Monday at three o'clock.",
     "options": [
-     "Monday at 3",
      "Sunday at 3",
-     "Monday at 8"
+     "Monday at 8",
+     "Monday at 3"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "en-a1-u10-q11",
@@ -1842,11 +1842,11 @@
      "en": "It is cold at night."
     },
     "options": [
-     "hot",
      "cold",
-     "rainy"
+     "rainy",
+     "hot"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "en-a1-u10-q13",
