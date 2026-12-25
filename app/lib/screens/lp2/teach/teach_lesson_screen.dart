@@ -30,7 +30,12 @@ part 'teach_quran.dart';
 class TeachLessonScreen extends StatefulWidget {
   final String lessonId;
   final String title;
-  const TeachLessonScreen({super.key, required this.lessonId, required this.title});
+
+  /// Gallery / owner mockups only: open the card's Write box and the
+  /// "phone cannot hear" choice at once (real users reach them by tapping).
+  @visibleForTesting
+  final bool debugCardOpen;
+  const TeachLessonScreen({super.key, required this.lessonId, required this.title, this.debugCardOpen = false});
 
   @override
   State<TeachLessonScreen> createState() => _TeachLessonScreenState();
@@ -170,6 +175,7 @@ class _TeachLessonScreenState extends State<TeachLessonScreen> {
           count: tList(l['items']).length,
           onProgress: _onProgress,
           onNext: _next,
+          debugOpen: widget.debugCardOpen,
         );
       case _Step.exercise:
         final q = tList(l['exercises'])[i];
@@ -407,7 +413,11 @@ class TeachCard extends StatefulWidget {
     required this.count,
     required this.onProgress,
     required this.onNext,
+    this.debugOpen = false,
   });
+
+  /// Gallery / owner mockups only (see TeachLessonScreen.debugCardOpen).
+  final bool debugOpen;
 
   @override
   State<TeachCard> createState() => _TeachCardState();
@@ -424,8 +434,8 @@ class _TeachCardState extends State<TeachCard> {
   bool _checkOk = false, _writeOk = false, _speakOk = false, _speakSkipped = false;
   bool _passed = false;
   bool _busy = false;
-  bool _writing = false;
-  bool _noSpeech = false;
+  late bool _writing = widget.debugOpen;
+  late bool _noSpeech = widget.debugOpen;
   Timer? _heardCheck;
 
   TeachApi get _api => TeachApi(context.read<AppState>().api);

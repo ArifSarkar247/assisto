@@ -28,8 +28,15 @@ import 'lp2/lp_vocab.dart';
 /// flash-card decks are replaced by the vocabulary trainer (lp2/lp_vocab.dart).
 /// Life English and vocabulary are bundled (offline); mocks come from
 /// /lp/mocks (owner_actions/LANGUAGE_PARTNER_API.md).
+/// English course entry (owner mockup 78, waiting for the owner's yes): OFF
+/// until the yes — then build with --dart-define=LP_EN_COURSE=true (or flip
+/// the default). The gallery shows it with [LanguagePartnerScreen.showEnglishCourse].
+const bool kLpEnglishCourseEntry = bool.fromEnvironment('LP_EN_COURSE');
+
 class LanguagePartnerScreen extends StatefulWidget {
-  const LanguagePartnerScreen({super.key});
+  /// null = [kLpEnglishCourseEntry]; the gallery passes true for the mockup.
+  final bool? showEnglishCourse;
+  const LanguagePartnerScreen({super.key, this.showEnglishCourse});
   @override
   State<LanguagePartnerScreen> createState() => _LanguagePartnerScreenState();
 }
@@ -117,6 +124,13 @@ class _LanguagePartnerScreenState extends State<LanguagePartnerScreen> {
               }(),
               actions: [
                 (tr.lp2LifeStart, Icons.play_arrow_rounded, () => _open(const LpLifeListScreen())),
+                // English A1 course (teaching engine), mockup 78 — hidden until the owner's yes
+                if (widget.showEnglishCourse ?? kLpEnglishCourseEntry)
+                  (
+                    tr.lp2EnglishCourse,
+                    Icons.school_rounded,
+                    () => _open(TeachEntryScreen(lang: 'en', title: tr.lp2EnglishCourse, fallbackTracks: const [])),
+                  ),
               ],
             ),
             const SizedBox(height: Gap.lg),

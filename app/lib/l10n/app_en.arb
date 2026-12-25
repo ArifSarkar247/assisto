@@ -28160,6 +28160,8 @@
   "@lp2LifeBody": {"description": "lpapp: Language Partner V2"},
   "lp2LifeDone": "{count} of 10 situations practised",
   "@lp2LifeDone": {"description": "lpapp: Language Partner V2", "placeholders": {"count": {"type": "String"}}},
+  "lp2EnglishCourse": "English course (A1)",
+  "@lp2EnglishCourse": {"description": "Language Partner: Life English card button that opens the English A1 teaching course (mockup 78)"},
   "lp2LifeStart": "Start",
   "@lp2LifeStart": {"description": "lpapp: Language Partner V2"},
   "lp2AbroadTitle": "Going abroad",
