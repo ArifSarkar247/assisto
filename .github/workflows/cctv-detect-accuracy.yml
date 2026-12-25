@@ -34,7 +34,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: cctv-detect-accuracy-${{ github.ref }}-${{ inputs.mode }}
+  group: cctv-detect-accuracy-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}-${{ inputs.mode }}
   cancel-in-progress: true
 
 jobs:
