@@ -2205,16 +2205,30 @@ Widget _vaultMoveSheet(BuildContext c, bool bn) {
           s(bn, 'নেট ছাড়াও খুলবে, নবায়নের সতর্কতাও আসবে।', 'They open and remind you even without internet.')),
       point(Icons.verified_user_rounded, s(bn, 'আপনি না বললে সার্ভার থেকে কিছুই মোছা হবে না।',
           'Nothing is deleted from the server until you say so.')),
-      _gap(Gap.sm),
-      DsListRow(
-        leading: Icon(Icons.cloud_off_rounded, color: t.muted),
-        title: s(bn, 'একটি এনক্রিপ্টেড ব্যাকআপও রাখুন', 'Also keep an encrypted backup'),
-        subtitle: s(bn, 'শুধু আপনিই খুলতে পারবেন, আপনার পাসফ্রেজ দিয়ে। বন্ধ থাকলে কিছুই এই ফোনের বাইরে যায় না।',
-            'Only you can open it, with your passphrase. Off: nothing leaves this phone.'),
-        trailing: Switch(value: false, onChanged: (_) {}),
+      _gap(),
+      Container(
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          color: t.dangerBg,
+          border: Border.all(color: t.dangerBorder),
+          borderRadius: BorderRadius.circular(DsRadius.card),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.warning_amber_rounded, color: t.dangerInk),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Text(
+                s(bn, 'ব্যাকআপ বন্ধ। ফোন হারালে বা রিসেট করলে শুধু এই ফোনে থাকা কাগজ চিরতরে হারাবে। আগে এনক্রিপ্টেড ব্যাকআপ চালু করুন: শুধু আপনিই খুলতে পারবেন, আপনার পাসফ্রেজ দিয়ে।',
+                    'Backup is off. If you lose or reset this phone, documents kept only on it are lost for good. Turn on the encrypted backup first: only you can open it, with your passphrase.'),
+                style: Theme.of(c).textTheme.bodyMedium?.copyWith(color: t.dangerInk)),
+          ),
+        ]),
       ),
+      _gap(),
+      DsButton(label: s(bn, 'ব্যাকআপ চালু করে আনুন', 'Turn on backup, then move'), icon: Icons.cloud_done_rounded,
+          expand: true, onPressed: () {}),
       _gap(Gap.sm),
-      DsButton(label: s(bn, 'এই ফোনে আনুন', 'Move to this phone'), icon: Icons.download_rounded,
+      DsButton.secondary(label: s(bn, 'ব্যাকআপ ছাড়াই আনুন', 'Move without backup'), icon: Icons.phone_android_rounded,
           expand: true, onPressed: () {}),
       Center(child: TextButton(onPressed: () {}, child: Text(s(bn, 'এখন না', 'Not now')))),
     ]),
@@ -2296,7 +2310,10 @@ Widget vaultMoveConfirm(BuildContext c, bool bn) => Stack(children: [
           ],
           actions: [
             TextButton(onPressed: () {}, child: Text(s(bn, 'এখন রাখুন', 'Keep for now'))),
-            FilledButton(onPressed: () {}, child: Text(s(bn, 'সার্ভারের কপি মুছুন', 'Delete server copies'))),
+            DsButton.danger(
+                label: s(bn, 'সার্ভারের কপি মুছুন', 'Delete server copies'),
+                icon: Icons.delete_forever_rounded,
+                onPressed: () {}),
           ]),
     ]);
 

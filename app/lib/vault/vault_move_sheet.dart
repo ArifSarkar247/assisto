@@ -1,8 +1,9 @@
 // vault-phone-first (owner decision 017) — the "move my documents to this
 // phone" prompt, the delete-confirm dialog, the done note and the backup
-// passphrase dialog. Design: owner_actions/mockups/77_vault_move_* (waiting
-// for the owner's yes; the feature switch vault_phone_first stays off until
-// then).
+// passphrase dialog. Design: owner_actions/mockups/77_vault_move_* — owner
+// YES (inbox 027) with conditions: backup offered FIRST with a plain warning,
+// "move without backup" still possible; the delete button in the danger
+// style; a server copy goes only after the user's own confirm here.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,16 +15,18 @@ import '../widgets/app_sheet.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
 import 'vault_backup.dart' show kVaultPassphraseMin;
 
-/// The prompt. null = "Not now"; otherwise whether the user also wants the
-/// encrypted backup.
-Future<({bool backup})?> showVaultMoveSheet(BuildContext context, {required int count, required bool backupOn}) {
-  var backup = backupOn;
-  return showAppSheet<({bool backup})>(
+/// What the user picked on the prompt.
+enum VaultMoveChoice { move, backupThenMove, withoutBackup }
+
+/// The prompt. null = "Not now". With the backup OFF the backup is offered
+/// FIRST, under a plain warning; "move without backup" stays possible.
+Future<VaultMoveChoice?> showVaultMoveSheet(BuildContext context, {required int count, required bool backupOn}) {
+  return showAppSheet<VaultMoveChoice>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setS) {
+      builder: (ctx, _) {
         final t = AppLocalizations.of(ctx);
         final ds = Theme.of(ctx).colorScheme.ds;
         return SingleChildScrollView(
@@ -69,26 +72,51 @@ Future<({bool backup})?> showVaultMoveSheet(BuildContext context, {required int 
                     ],
                   ),
                 ),
-              const SizedBox(height: Gap.sm),
-              SwitchListTile(
-                key: const Key('vault_move_backup_switch'),
-                contentPadding: EdgeInsets.zero,
-                secondary: Icon(backup ? Icons.cloud_done_rounded : Icons.cloud_off_rounded),
-                title: Text(t.vpfMoveBackup),
-                subtitle: Text(t.vpfMoveBackupSub),
-                value: backup,
-                onChanged: backupOn ? null : (v) => setS(() => backup = v),
-              ),
               const SizedBox(height: Gap.md),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  key: const Key('vault_move_now'),
-                  onPressed: () => Navigator.pop(ctx, (backup: backup)),
-                  icon: const Icon(Icons.download_rounded),
-                  label: Text(t.vpfMoveNow),
+              if (!backupOn) ...[
+                Container(
+                  key: const Key('vault_move_no_backup_warn'),
+                  padding: const EdgeInsets.all(Gap.md),
+                  decoration: BoxDecoration(
+                    color: ds.dangerBg,
+                    border: Border.all(color: ds.dangerBorder),
+                    borderRadius: BorderRadius.circular(DsRadius.card),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.warning_amber_rounded, color: ds.dangerInk),
+                      const SizedBox(width: Gap.sm),
+                      Expanded(
+                        child: Text(t.vpfMoveBackupSub, style: AType.bodyMedium.copyWith(color: ds.dangerInk)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+                const SizedBox(height: Gap.md),
+                DsButton(
+                  buttonKey: const Key('vault_move_with_backup'),
+                  label: t.vpfMoveBackup,
+                  icon: Icons.cloud_done_rounded,
+                  expand: true,
+                  onPressed: () => Navigator.pop(ctx, VaultMoveChoice.backupThenMove),
+                ),
+                const SizedBox(height: Gap.sm),
+                DsButton.secondary(
+                  buttonKey: const Key('vault_move_without_backup'),
+                  label: t.vpfMoveWithoutBackup,
+                  icon: Icons.phone_android_rounded,
+                  expand: true,
+                  onPressed: () => Navigator.pop(ctx, VaultMoveChoice.withoutBackup),
+                ),
+              ] else
+                DsButton(
+                  buttonKey: const Key('vault_move_now'),
+                  label: t.vpfMoveNow,
+                  icon: Icons.download_rounded,
+                  expand: true,
+                  onPressed: () => Navigator.pop(ctx, VaultMoveChoice.move),
+                ),
               const SizedBox(height: Gap.xs),
               SizedBox(
                 width: double.infinity,
@@ -141,10 +169,13 @@ Future<bool> showVaultDeleteServerDialog(BuildContext context, {required int cou
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(t.vpfKeepForNow),
           ),
-          FilledButton(
-            key: const Key('vault_move_delete_yes'),
+          // owner 027: the destructive action in the app's danger style
+          // (DsButton.danger = dangerFill / onDangerFill, AA in light + dark)
+          DsButton.danger(
+            buttonKey: const Key('vault_move_delete_yes'),
+            label: t.vpfDeleteYes,
+            icon: Icons.delete_forever_rounded,
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.vpfDeleteYes),
           ),
         ],
       );

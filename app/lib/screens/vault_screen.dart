@@ -387,7 +387,10 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       if (!allHere) {
         final choice = await showVaultMoveSheet(context, count: pend.length, backupOn: _backupOn);
         if (choice == null || !mounted) return;
-        if (choice.backup && !_backupOn) await _turnOnBackup();
+        if (choice == VaultMoveChoice.backupThenMove && !_backupOn) {
+          // owner 027: backup first; cancelled / failed -> nothing moves now
+          if (!await _turnOnBackup() || !mounted) return;
+        }
         if (!mounted) return;
         final res = await runVaultMoveProgress(
             context, pend.length, (p) => _move.copyAll(pend, onProgress: p));

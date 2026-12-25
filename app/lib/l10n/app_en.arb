@@ -32085,8 +32085,8 @@
   "vpfMovePoint1": "They are encrypted on this phone.",
   "vpfMovePoint2": "They open and remind you even without internet.",
   "vpfMovePoint3": "Nothing is deleted from the server until you say so.",
-  "vpfMoveBackup": "Also keep an encrypted backup",
-  "vpfMoveBackupSub": "Only you can open it, with your passphrase. Off: nothing leaves this phone.",
+  "vpfMoveBackup": "Turn on backup, then move",
+  "vpfMoveBackupSub": "Backup is off. If you lose or reset this phone, documents kept only on it are lost for good. Turn on the encrypted backup first: only you can open it, with your passphrase.",
   "vpfMoveNow": "Move to this phone",
   "vpfNotNow": "Not now",
   "vpfMoving": "Moving {done} of {total}…",
@@ -32137,5 +32137,6 @@
   "vpfRestoreNow": "Restore",
   "vpfRestoreWrong": "Wrong passphrase. Try again.",
   "vpfRestored": "Restored {n} documents to this phone",
-  "@vpfRestored": {"placeholders": {"n": {"type": "String"}}}
+  "@vpfRestored": {"placeholders": {"n": {"type": "String"}}},
+  "vpfMoveWithoutBackup": "Move without backup"
 }

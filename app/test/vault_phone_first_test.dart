@@ -17,6 +17,7 @@ import 'package:assisto/models.dart';
 import 'package:assisto/photo_studio/ps_engines.dart' show SecureScreen;
 import 'package:assisto/screens/vault_screen.dart';
 import 'package:assisto/state.dart';
+import 'package:assisto/theme.dart' show AssistoTheme, DsTokens;
 import 'package:assisto/vault/vault_api.dart';
 import 'package:assisto/vault/vault_backup.dart';
 import 'package:assisto/vault/vault_e2e.dart';
@@ -398,6 +399,63 @@ void main() {
     });
   });
 
+  group('owner 027 guards', () {
+    test('only vault_move.dart talks to documents/<id>/moved', () {
+      final hits = [
+        for (final f in _libFiles())
+          if (RegExp(r'''/moved['"]''').hasMatch(f.readAsStringSync())) f.path.replaceAll('\\', '/'),
+      ];
+      expect(hits, ['lib/vault/vault_move.dart']);
+      final mv = _src('lib/vault/vault_move.dart');
+      expect(RegExp(r"'confirm': true").allMatches(mv).length, 1);
+    });
+
+    test('backend.moved() is called only by deleteServerCopies, which needs userConfirmed', () {
+      final callers = [
+        for (final f in _libFiles())
+          if (RegExp(r'\.moved\(').hasMatch(f.readAsStringSync())) f.path.replaceAll('\\', '/'),
+      ];
+      expect(callers, ['lib/vault/vault_move.dart']);
+      final mv = _src('lib/vault/vault_move.dart');
+      final del = mv.indexOf('Future<List<int>> deleteServerCopies(');
+      expect(del, greaterThan(0));
+      final call = mv.indexOf('backend.moved(');
+      expect(call, greaterThan(del), reason: 'the only call sits inside deleteServerCopies');
+      expect(mv.substring(del, call), contains('if (!userConfirmed) return const [];'));
+    });
+
+    test('userConfirmed: true only right after the user said yes on the confirm dialog', () {
+      final uses = <String>[];
+      for (final f in _libFiles()) {
+        final s = f.readAsStringSync();
+        for (final m in RegExp(r'deleteServerCopies\([^)]*userConfirmed:\s*true').allMatches(s)) {
+          uses.add(f.path.replaceAll('\\', '/'));
+          final before = s.substring(0, m.start);
+          final dlg = before.lastIndexOf('showVaultDeleteServerDialog(');
+          expect(dlg, greaterThan(0), reason: '${f.path}: no confirm dialog before');
+          expect(before.substring(dlg), contains('if (!yes)'));
+        }
+      }
+      expect(uses, ['lib/screens/vault_screen.dart']);
+    });
+
+    test('the delete button uses the danger style with readable contrast (light + dark)', () {
+      final sheet = _src('lib/vault/vault_move_sheet.dart');
+      final i = sheet.indexOf("Key('vault_move_delete_yes')");
+      expect(sheet.substring(sheet.lastIndexOf('DsButton', i), i), startsWith('DsButton.danger('));
+      double ratio(Color a, Color b) {
+        final la = a.computeLuminance(), lb = b.computeLuminance();
+        final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+        return (hi + 0.05) / (lo + 0.05);
+      }
+
+      for (final th in [AssistoTheme.light, AssistoTheme.dark]) {
+        final tk = th.extension<DsTokens>()!;
+        expect(ratio(tk.dangerFill, tk.onDangerFill), greaterThanOrEqualTo(4.5), reason: '${th.brightness}');
+      }
+    });
+  });
+
   group('the screen (phone-first switch on)', () {
     setUp(() {
       ChatLockAuth.biometric = (_) async => null;
@@ -441,7 +499,7 @@ void main() {
               backupBackend: fb,
               backup: newBackup(),
               reminderSink: sink,
-            reminderKv: MemoryKv(),
+              reminderKv: MemoryKv(),
             ),
           ),
         ),
@@ -482,7 +540,12 @@ void main() {
       final fb = FakeBackupBackend();
       await pumpOpen(tester, local: local, move: move, fb: fb, sink: FakeSink());
       expect(find.byKey(const Key('vault_move_sheet')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('vault_move_now')));
+      // backup off -> the warning and the backup offer come FIRST (owner 027)
+      expect(find.byKey(const Key('vault_move_no_backup_warn')), findsOneWidget);
+      expect(find.byKey(const Key('vault_move_with_backup')), findsOneWidget);
+      expect(find.byKey(const Key('vault_move_now')), findsNothing);
+      await tester.ensureVisible(find.byKey(const Key('vault_move_without_backup')));
+      await tester.tap(find.byKey(const Key('vault_move_without_backup')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('vault_move_delete_dialog')), findsOneWidget);
       await tester.tap(find.byKey(const Key('vault_move_keep')));
@@ -503,6 +566,42 @@ void main() {
       expect(fb.calls, isEmpty); // backup was never turned on
     });
 
+    testWidgets('backup first: passphrase -> backup on -> move -> confirm still asked', (tester) async {
+      final local = newLocal();
+      final move = FakeMove(serverDocs(), {11: plainA});
+      final fb = FakeBackupBackend();
+      await pumpOpen(tester, local: local, move: move, fb: fb, sink: FakeSink());
+      await tester.ensureVisible(find.byKey(const Key('vault_move_with_backup')));
+      await tester.tap(find.byKey(const Key('vault_move_with_backup')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('vault_pass_dialog')), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('vault_pass_1')), 'made up words 7');
+      await tester.enterText(find.byKey(const Key('vault_pass_2')), 'made up words 7');
+      await tester.tap(find.byKey(const Key('vault_pass_ok')));
+      await tester.pumpAndSettle();
+      expect(fb.key, isNotNull); // the backup is on
+      expect(find.byKey(const Key('vault_move_delete_dialog')), findsOneWidget);
+      expect(move.movedCalls, isEmpty); // still nothing deleted
+      await tester.tap(find.byKey(const Key('vault_move_delete_yes')));
+      await tester.pumpAndSettle();
+      expect(move.movedCalls.map((m) => m.$1).toSet(), {11, 12});
+      expect(find.textContaining('encrypted backup only you can open'), findsOneWidget);
+    });
+
+    testWidgets('backup offer cancelled -> nothing moves, nothing deleted', (tester) async {
+      final local = newLocal();
+      final move = FakeMove(serverDocs(), {11: plainA});
+      await pumpOpen(tester, local: local, move: move, fb: FakeBackupBackend(), sink: FakeSink());
+      await tester.ensureVisible(find.byKey(const Key('vault_move_with_backup')));
+      await tester.tap(find.byKey(const Key('vault_move_with_backup')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(await tester.runAsync(() => local.list()), isEmpty);
+      expect(move.movedCalls, isEmpty);
+      expect(find.byKey(const Key('vault_move_pending')), findsOneWidget);
+    });
+
     testWidgets('"Not now" moves nothing and deletes nothing', (tester) async {
       final local = newLocal();
       final move = FakeMove(serverDocs(), {11: plainA});
@@ -515,6 +614,13 @@ void main() {
     });
   });
 }
+
+// owner 027: no code path other than the confirm on the move screen may ask
+// the server to delete a copy (documents/<id>/moved with confirm:true).
+String _src(String rel) => File(rel).readAsStringSync();
+
+Iterable<File> _libFiles() =>
+    Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'));
 
 class _NoSecure implements SecureScreen {
   @override

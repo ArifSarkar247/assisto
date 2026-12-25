@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0195_rel1718_create_idem_key'),
+        ('core', '0216_merge_train27'),
     ]
 
     operations = [
