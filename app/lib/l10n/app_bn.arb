@@ -27628,5 +27628,20 @@
   "mtsTogetherTitle": "একসাথে প্ল্যান",
   "mtsNothingYet": "এখনো কিছু যোগ হয়নি। প্রথম লাইনটি যোগ করুন — প্ল্যানের সবাই দেখবেন।",
   "mtsPeopleN": "{n} জন",
-  "mtpCapReached": "এই মাসে সর্বোচ্চ {n} AI ক্রেডিট বদলানো হয়ে গেছে। আগামী মাসে আবার পারবেন।"
+  "mtpCapReached": "এই মাসে সর্বোচ্চ {n} AI ক্রেডিট বদলানো হয়ে গেছে। আগামী মাসে আবার পারবেন।",
+  "dbcMoreNearbyTip": "আরও: কাছাকাছি জায়গা ও পরামর্শ",
+  "dbcLess": "কম দেখান",
+  "dbcQtStepTool": "১. কী করবেন, বেছে নিন",
+  "dbcQtStepText": "২. আপনার লেখা দিন",
+  "dbcVaultAddFirst": "প্রথম কাগজ যোগ করুন",
+  "dbcVaultRenewTitle": "নবায়ন করতে হবে",
+  "dbcVaultExpiredN": "{n}টির মেয়াদ শেষ",
+  "dbcVaultSoonN": "{n}টি ৯০ দিনের মধ্যে শেষ হবে",
+  "dbcGuideSteps": "{n}টি ধাপ",
+  "dbcGuidePapers": "{n}টি কাগজ",
+  "dbcGuidePapersReady": "{total}টির মধ্যে {done}টি কাগজ তৈরি",
+  "dbcStudentOffline": "নেট নেই — শেষবার যা দেখেছিলেন তা-ই দেখাচ্ছি। নেট ফিরলে তবেই বদল সেভ হবে।",
+  "dbcToday": "আজ",
+  "dbcWedGuestAnswers": "অতিথিদের উত্তর ({n} জনকে দাওয়াত)",
+  "dbcWedNextJobs": "সামনের কাজ"
 }

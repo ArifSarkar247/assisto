@@ -70,6 +70,21 @@ class _QuickToolsScreenState extends State<QuickToolsScreen> {
     }
   }
 
+  IconData _actionIcon(String a) {
+    switch (a) {
+      case 'summarise':
+        return Icons.short_text_rounded;
+      case 'fix_grammar':
+        return Icons.spellcheck_rounded;
+      case 'translate':
+        return Icons.translate_rounded;
+      case 'change_tone':
+        return Icons.tune_rounded;
+      default:
+        return Icons.ios_share_rounded;
+    }
+  }
+
   String _toneLabel(String v) {
     switch (v) {
       case 'polite':
@@ -288,6 +303,38 @@ class _QuickToolsScreenState extends State<QuickToolsScreen> {
           const SizedBox(height: Gap.lg),
 
           // the text the toolbox works over
+          // design-1-batch-c: pick the tool first (big tiles with a symbol,
+          // two per row), then the text — before, the tools were uneven
+          // chips under the text box and the choice was easy to miss.
+          Text(t.dbcQtStepTool,
+              style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: Gap.sm),
+          LayoutBuilder(builder: (context, c) {
+            final w = (c.maxWidth - Gap.sm) / 2;
+            return Wrap(
+              spacing: Gap.sm,
+              runSpacing: Gap.sm,
+              children: [
+                for (final a in kQuickActions)
+                  SizedBox(
+                    width: w,
+                    child: _ToolTile(
+                      icon: _actionIcon(a),
+                      label: _actionLabel(a),
+                      selected: _action == a,
+                      onTap: () => setState(() {
+                        _action = a;
+                        _result = null;
+                      }),
+                    ),
+                  ),
+              ],
+            );
+          }),
+          const SizedBox(height: Gap.lg),
+          Text(t.dbcQtStepText,
+              style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: Gap.sm),
           TextField(
             controller: _input,
             maxLines: null,
@@ -297,27 +344,6 @@ class _QuickToolsScreenState extends State<QuickToolsScreen> {
               hintText: t.qtInputHint,
               border: const OutlineInputBorder(),
             ),
-          ),
-          const SizedBox(height: Gap.lg),
-
-          Text(t.qtToolLabel,
-              style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: Gap.sm),
-          Wrap(
-            spacing: Gap.sm,
-            runSpacing: Gap.sm,
-            children: [
-              for (final a in kQuickActions)
-                ChoiceChip(
-                  // design3 (2.0x): a long action name wraps inside its chip
-                  label: Text(_actionLabel(a), softWrap: true, maxLines: 3),
-                  selected: _action == a,
-                  onSelected: (_) => setState(() {
-                    _action = a;
-                    _result = null;
-                  }),
-                ),
-            ],
           ),
 
           if (_action == 'change_tone') ...[
@@ -470,6 +496,50 @@ class _NeedsKeyCard extends StatelessWidget {
       tint: Brand.warning,
       title: title,
       message: body,
+    );
+  }
+}
+
+/// design-1-batch-c: one tool as a tile (symbol + name), selected = tinted.
+class _ToolTile extends StatelessWidget {
+  const _ToolTile({required this.icon, required this.label, required this.selected, required this.onTap});
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = Theme.of(context).colorScheme.ds;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? ds.primarySoft : ds.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          side: BorderSide(color: selected ? ds.primaryInk : ds.border, width: selected ? 1.5 : 1),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+              child: Row(children: [
+                Icon(selected ? Icons.check_circle_rounded : icon, size: 20, color: selected ? ds.primaryInk : ds.muted),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Text(label,
+                      style: AType.bodyMedium.copyWith(
+                          color: selected ? ds.primaryInk : ds.text, fontWeight: FontWeight.w700)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

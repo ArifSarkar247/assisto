@@ -15,7 +15,7 @@ import 'unseen_data.dart';
 import 'unseen_l10n.dart'; // lifebar
 import 'local_digits.dart'; // lifebar
 
-class UnseenCard extends StatelessWidget {
+class UnseenCard extends StatefulWidget {
   final Destination dest;
   final String divisionLabel;
   final String catLabel;
@@ -40,145 +40,182 @@ class UnseenCard extends StatelessWidget {
   });
 
   @override
+  State<UnseenCard> createState() => _UnseenCardState();
+}
+
+class _UnseenCardState extends State<UnseenCard> {
+  // design-1-batch-c: nearby + tip fold under "More" so one card no longer
+  // fills the whole screen; the key facts stay on the card.
+  bool _more = false;
+
+  @override
   Widget build(BuildContext context) {
+    final w = widget;
+    final dest = w.dest;
     final t = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final ds = Theme.of(context).colorScheme.ds;
+    final tx = Theme.of(context).textTheme;
     final meta = catMeta(dest.cat);
     final bn = Localizations.localeOf(context).languageCode == 'bn';
-    final tx = uwText(t, dest, bn); // lifebar: Bangla prose in a Bangla UI
-    final cost = t.unseenCostRange(uwMoney(dest.approxCostLow, bn), uwMoney(dest.approxCostHigh, bn));
+    final u = uwText(t, dest, bn); // lifebar: Bangla prose in a Bangla UI
+    final cost = uwCostRange(t, dest.approxCostLow, dest.approxCostHigh, bn);
+    // design-1-batch-c (WCAG): white text sits on the category colour
+    // darkened 45-62 %, so even the light cyan bands pass AA (>= 5.4:1).
+    final top = Color.lerp(meta.tint, Colors.black, 0.45)!;
+    final bottom = Color.lerp(meta.tint, Colors.black, 0.62)!;
+    final hasMore = dest.nearby.isNotEmpty || u.tip.isNotEmpty;
 
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: const EdgeInsets.only(bottom: Gap.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        // Category hero — honest tint band, not a fabricated photo.
+        // Category picture band — honest colour + a large category symbol,
+        // never a made-up photo.
         Container(
           // min height (not fixed): grows with large fonts instead of clipping
-          constraints: const BoxConstraints(minHeight: 72),
+          constraints: const BoxConstraints(minHeight: 96),
           width: double.infinity,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [meta.tint.withValues(alpha: 0.85), meta.tint.withValues(alpha: 0.55)],
+              colors: [top, bottom],
             ),
           ),
-          padding: const EdgeInsets.all(Gap.md),
-          child: Row(children: [
-            Icon(meta.icon, color: Colors.white, size: 28),
-            const SizedBox(width: Gap.sm),
-            Expanded(
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(tx.name,
+          child: Stack(children: [
+            PositionedDirectional(
+              end: -12,
+              bottom: -18,
+              child: ExcludeSemantics(
+                child: Icon(meta.icon, size: 112, color: Colors.white.withValues(alpha: 0.16)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.xs, Gap.md),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Icon(meta.icon, color: Colors.white, size: 16),
+                      const SizedBox(width: Gap.xs),
+                      Flexible(
+                        child: Text('${w.catLabel}  •  ${w.divisionLabel}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: tx.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
+                      ),
+                    ]),
+                    const SizedBox(height: Gap.xs),
+                    Text(u.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16)),
-                    Text('$catLabel  •  $divisionLabel',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.92),
-                            fontSize: 12)),
+                        style: tx.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
                   ]),
-            ),
-            IconButton(
-              tooltip: saved ? t.unseenRemoveWishlist : t.unseenAddWishlist,
-              onPressed: onToggleSave,
-              icon: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                  color: Colors.white),
+                ),
+                IconButton(
+                  tooltip: w.saved ? t.unseenRemoveWishlist : t.unseenAddWishlist,
+                  onPressed: w.onToggleSave,
+                  style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.18)),
+                  icon: Icon(w.saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                      color: Colors.white),
+                ),
+              ]),
             ),
           ]),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, Gap.sm),
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.md, Gap.md, 0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (distanceMeters != null)
-              _chipRow(scheme, Icons.near_me_rounded,
-                  t.unseenKmAway(_km(distanceMeters!, bn))),
-            _fact(scheme, Icons.event_available_rounded, t.unseenBestSeason,
-                '${tx.best}  ($seasonLabel)'),
-            _fact(scheme, Icons.directions_bus_rounded, t.unseenHowToGet,
-                tx.how),
-            _fact(scheme, Icons.payments_rounded, t.unseenApproxCost, cost),
-            if (dest.nearby.isNotEmpty)
-              _fact(scheme, Icons.place_rounded, t.unseenNearby,
-                  tx.near),
-            _fact(scheme, Icons.lightbulb_outline_rounded, t.unseenTip, tx.tip),
-            const SizedBox(height: Gap.xs),
-            // Honest source + photo credit.
+            // the three facts people decide on, as chips
+            Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+              _pill(context, Icons.event_available_rounded, w.seasonLabel, ds.primaryInk, ds.primarySoft),
+              _pill(context, Icons.payments_rounded, cost, ds.successInk, ds.successBg),
+              if (w.distanceMeters != null)
+                _pill(context, Icons.near_me_rounded, t.unseenKmAway(_uwKm(w.distanceMeters!, bn)),
+                    ds.text, ds.cardHighest),
+            ]),
+            const SizedBox(height: Gap.sm),
+            _fact(context, Icons.event_rounded, t.unseenBestSeason, u.best),
+            _fact(context, Icons.directions_bus_rounded, t.unseenHowToGet, u.how),
+            if (_more) ...[
+              if (dest.nearby.isNotEmpty) _fact(context, Icons.place_rounded, t.unseenNearby, u.near),
+              _fact(context, Icons.lightbulb_outline_rounded, t.unseenTip, u.tip),
+            ],
+            if (hasMore)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => setState(() => _more = !_more),
+                  icon: Icon(_more ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
+                  label: Text(_more ? t.dbcLess : t.dbcMoreNearbyTip),
+                ),
+              ),
+            // Honest source (no photo is shown, so no photo credit line).
             Text('${t.unseenSource}: ${dest.source.label}',
-                style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
-            // lifebar: no photo is shown, so no (English) photo credit line
+                style: tx.bodySmall?.copyWith(color: ds.muted)),
           ]),
         ),
-        OverflowBar(
-          alignment: MainAxisAlignment.end,
-          children: [
-            TextButton.icon(
-                onPressed: onDirections,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, Gap.md),
+          child: Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+            FilledButton.tonalIcon(
+                onPressed: w.onDirections,
                 icon: const Icon(Icons.map_rounded, size: 18),
                 label: Text(t.unseenDirections)),
-            TextButton.icon(
-                onPressed: onShare,
+            OutlinedButton.icon(
+                onPressed: w.onShare,
                 icon: const Icon(Icons.share_rounded, size: 18),
                 label: Text(t.unseenShare)),
-          ],
+          ]),
         ),
       ]),
     );
   }
 
-  Widget _fact(ColorScheme scheme, IconData icon, String label, String body) {
+  Widget _pill(BuildContext context, IconData icon, String text, Color ink, Color bg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(DsRadius.chip)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 15, color: ink),
+        const SizedBox(width: Gap.xs),
+        Flexible(
+          child: Text(text,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(color: ink, fontWeight: FontWeight.w700)),
+        ),
+      ]),
+    );
+  }
+
+  /// design-1-batch-c: Text.rich (app font + the phone's text size) — the
+  /// RichText before ignored both, so 200 % text stayed small.
+  Widget _fact(BuildContext context, IconData icon, String label, String body) {
+    final ds = Theme.of(context).colorScheme.ds;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.symmetric(vertical: Gap.xxs),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(icon, size: 16, color: scheme.primary),
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(icon, size: 16, color: ds.primaryInk),
+        ),
         const SizedBox(width: Gap.sm),
         Expanded(
-          child: RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 13, color: scheme.onSurface, height: 1.3),
-              children: [
-                TextSpan(
-                    text: '$label: ',
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                TextSpan(text: body),
-              ],
-            ),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.w700)),
+              TextSpan(text: body),
+            ]),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.text),
           ),
         ),
       ]),
     );
   }
+}
 
-  Widget _chipRow(ColorScheme scheme, IconData icon, String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(children: [
-        Icon(icon, size: 15, color: scheme.secondary),
-        const SizedBox(width: 6),
-        Text(text,
-            style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: scheme.secondary)),
-      ]),
-    );
-  }
-
-  // Bangla/Latin digits are locale-rendered by the framework via String; here
-  // we only format numbers (no Bangla literals).
-  /// e2e-27-34: far places read "12,333 km" (grouped, no decimal); near
-  /// ones keep one decimal ("8.4 km").
-  static String _km(double m, bool bn) {
-    final km = m / 1000;
-    return km >= 100 ? uwMoney(km.round(), bn) : toLocalDigits(km.toStringAsFixed(1), bn);
-  }
+/// e2e-27-34: far places read "12,333 km" (grouped, no decimal); near
+/// ones keep one decimal ("8.4 km").
+String _uwKm(double m, bool bn) {
+  final km = m / 1000;
+  return km >= 100 ? uwMoney(km.round(), bn) : toLocalDigits(km.toStringAsFixed(1), bn);
 }

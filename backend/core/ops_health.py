@@ -201,6 +201,9 @@ JOBS = (
     Job("calls_delivery_snapshot", DAY, "10 0 * * *"),
     # pricing-40: monthly real AI usage report to the owner (once per month)
     Job("ai_usage_monthly", 31 * DAY, "10 4 1 * *", grace=3 * DAY),
+    # design-1-batch-c (owner 44): monthly read-only check that every Service
+    # guide link (official .gov.bd pages) still opens
+    Job("guide_link_check", 31 * DAY, "50 4 2 * *", grace=3 * DAY),
     # cashguard: EZVIZ alarm poll (does nothing until EZVIZ keys + a camera)
     Job("ezviz_poll_alarms", MIN, "* * * * *", via="minute_jobs"),   # owner 2 Nov: no own process
     # flagprep: Agent Core worker (queued runs / deadlines; flag agent_core)

@@ -57526,5 +57526,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dbcMoreNearbyTip": "More: nearby places and a tip",
+  "dbcLess": "Show less",
+  "dbcQtStepTool": "1. Pick what to do",
+  "dbcQtStepText": "2. Add your text",
+  "dbcVaultAddFirst": "Add your first paper",
+  "dbcVaultRenewTitle": "Needs renewing",
+  "dbcVaultExpiredN": "Expired: {n}",
+  "@dbcVaultExpiredN": {"placeholders": {"n": {"type": "String"}}},
+  "dbcVaultSoonN": "Ending within 90 days: {n}",
+  "@dbcVaultSoonN": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuideSteps": "Steps: {n}",
+  "@dbcGuideSteps": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuidePapers": "Papers: {n}",
+  "@dbcGuidePapers": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuidePapersReady": "Papers ready: {done} of {total}",
+  "@dbcGuidePapersReady": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "dbcStudentOffline": "No internet — showing what you saw last time. Changes will not save until you are back online.",
+  "dbcToday": "Today",
+  "dbcWedGuestAnswers": "Guest answers ({n} invited)",
+  "@dbcWedGuestAnswers": {"placeholders": {"n": {"type": "String"}}},
+  "dbcWedNextJobs": "Next jobs"
 }
