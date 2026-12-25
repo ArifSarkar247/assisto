@@ -23,7 +23,7 @@ from .settings_test import BASE_DIR, REST_FRAMEWORK  # noqa: F401
 # Scrub secrets that settings.py's load_dotenv() may have pulled into the env
 # (modules such as core/integrations.py and core/push.py read os.environ).
 for _k in ("ANTHROPIC_API_KEY", "AI_API_KEY", "FCM_SERVICE_ACCOUNT_FILE",
-           "TURN_STATIC_SECRET", "INTEGRATIONS_FERNET_KEY", "OWNER_ALERT_EMAIL",
+           "TURN_STATIC_SECRET", "INTEGRATIONS_FERNET_KEY", "OWNER_ALERT_EMAIL", "OPS_DEADMAN_URL",
            "DB_PASSWORD", "ANALYTICS_HMAC_KEY"):
     os.environ.pop(_k, None)
 

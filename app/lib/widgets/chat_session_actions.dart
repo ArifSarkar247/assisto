@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import '../state.dart' show Settings;
 import '../theme.dart';
 import 'local_counter.dart';
 
@@ -28,6 +29,20 @@ class ChatSessionActions {
       return order[a]!.compareTo(order[b]!);
     });
     return rows;
+  }
+
+  /// aivoice: the key of this phone's offline copy of one AI chat.
+  static String offlineKey(String sessionId) => 'aichat_cache_v1_$sessionId';
+
+  /// h3-rel row 1: a chat deleted on the server (by this phone or another
+  /// one) leaves nothing on this phone either — its offline copy (up to 60
+  /// messages) used to stay and came back when the chat id was opened
+  /// offline. Exact key (a prefix would also hit chat 12 for chat 1).
+  static Future<void> forgetLocalCopy(String sessionId) async {
+    if (sessionId.isEmpty) return;
+    try {
+      await Settings.remove(offlineKey(sessionId));
+    } catch (_) {}
   }
 
   /// 'home' for a home-chat thread, else 'ai'.

@@ -45,8 +45,29 @@ def _decrypt(blob: str) -> dict:
 
 # ---------------------------------------------------------------- registry
 # Each: name, category, unlocks(bn/en), guide(bn/en steps), fields, test
-def _f(key, label_bn, label_en, secret=True):
-    return {"key": key, "label_bn": label_bn, "label_en": label_en, "secret": secret}
+def _f(key, label_bn, label_en, secret=True, write_only=False, choices=None):
+    """write_only (qfkeys): a secret the card never shows again — not even its
+    last 4 characters ("•••• saved"). choices: the card shows a drop-down
+    and only these values are saved."""
+    f = {"key": key, "label_bn": label_bn, "label_en": label_en, "secret": secret or write_only}
+    if write_only:
+        f["write_only"] = True
+    if choices:
+        f["choices"] = list(choices)
+    return f
+
+
+WRITE_ONLY_MASK = "•••• saved"
+
+
+def masked_value(f, value):
+    """What the owner may see of a saved value (never a write-only secret)."""
+    value = str(value or "")
+    if not value:
+        return ""
+    if f.get("write_only"):
+        return WRITE_ONLY_MASK
+    return "•••• " + value[-4:] if f.get("secret") else value
 
 
 # Owner "how to connect" docs live in owner_actions/. One shared note maps every
@@ -659,18 +680,28 @@ REGISTRY = {
     "quran_foundation": {"name": "Quran Foundation API (Quran audio, word-by-word)", "category": "Media",
                          "unlocks_bn": "কুরআনের আয়াত-পাতায় ক্বারির অডিও (ক্বারি বাছাই, পুনরাবৃত্তি), শব্দে শব্দে অর্থ ও ইংরেজি উচ্চারণ।",
                          "unlocks_en": "Quran ayah view: reciter audio (reciter choice, repeat), word-by-word meaning and English transliteration.",
-                         "guide_bn": ["api-docs.quran.foundation → Request Access → ফ্রি ডেভেলপার অ্যাকাউন্ট",
-                                      "Client ID ও Client Secret কপি করুন",
-                                      "নিচে পেস্ট → Save → Test (সবুজ হলে চালু)",
+                         "guide_bn": ["api-docs.quran.foundation → Developer Console → Backend/server app",
+                                      "Client ID ও Client Secret কপি করুন (Secret একবারই দেখায়)",
+                                      "নিচে পেস্ট, পরিবেশ বাছুন (prelive কী = prelive) → Save → Test",
+                                      "Test সবুজ = টোকেন + সূরা-তালিকা পাওয়া গেছে; তখনই অ্যাপে চালু",
+                                      "production অনুমোদন এলে: production-এর Client ID/Secret পেস্ট, পরিবেশ production → Save → Test",
+                                      "বিকল্প (সার্ভার টার্মিনাল): bash ~/assisto/migration/set_quran_keys.sh",
                                       "বিস্তারিত: owner_actions/QURAN_BILINGUAL_SPEC_BN.md (অংশ ৭)"],
-                         "guide_en": ["api-docs.quran.foundation → Request Access → free developer account",
-                                      "Copy the Client ID and Client Secret",
-                                      "Paste below → Save → Test (green = on)",
+                         "guide_en": ["api-docs.quran.foundation → Developer Console → Backend/server app",
+                                      "Copy the Client ID and Client Secret (the secret is shown once)",
+                                      "Paste below, pick the environment (prelive keys = prelive) → Save → Test",
+                                      "Test green = token + chapter list received; the app uses it from then on",
+                                      "When production is approved: paste the production Client ID/Secret, environment production → Save → Test",
+                                      "Fallback (server terminal): bash ~/assisto/migration/set_quran_keys.sh",
                                       "Details: owner_actions/QURAN_BILINGUAL_SPEC_BN.md (section 7)"],
+                         # qfkeys (owner 24 Dec): secret is write-only (never shown
+                         # again, not even last 4); env is a prelive/production choice
                          "fields": [_f("client_id", "Client ID", "Client ID", secret=False),
-                                    _f("client_secret", "Client Secret", "Client Secret"),
-                                    _f("env", "পরিবেশ: production / prelive (ঐচ্ছিক)",
-                                       "Environment: production / prelive (optional)", secret=False)],
+                                    _f("client_secret", "Client Secret (একবার দিলে আর দেখা যাবে না)",
+                                       "Client Secret (never shown again)", write_only=True),
+                                    _f("env", "পরিবেশ: prelive (পরীক্ষা) / production (আসল)",
+                                       "Environment: prelive (test) / production (live)", secret=False,
+                                       choices=("prelive", "production"))],
                          "test": "test_quran_foundation"},
     # ---- cctvconnect (CCTV Guard V3 A1, 9 Nov) ---- brand clouds; each
     # connector is OFF until its key is saved here AND Test is green.
@@ -1145,7 +1176,12 @@ def save(slug: str, data: dict):
     # merge: keep existing secret fields the owner didn't re-enter (blank)
     cur = _decrypt(obj.enc_blob)
     merged = dict(cur)
+    choices = {f["key"]: f["choices"] for f in REGISTRY[slug]["fields"] if f.get("choices")}
     for k, v in data.items():
+        if k in choices and v not in ("", None):
+            v = str(v).strip().lower()
+            if v not in choices[k]:
+                raise ValueError("bad choice")
         if v != "" and v is not None:
             merged[k] = v
     obj.enc_blob = _encrypt(merged)
@@ -1299,7 +1335,10 @@ def list_all(lang="bn") -> list:
                 "label": f["label_bn"] if lang == "bn" else f["label_en"],
                 "secret": f["secret"],
                 "set": has,
-                "masked": "•••• " + str(cfg.get(f["key"]))[-4:] if (has and f["secret"]) else (cfg.get(f["key"]) if has else ""),
+                "masked": masked_value(f, cfg.get(f["key"])) if has else "",
+                "write_only": bool(f.get("write_only")),
+                "choices": f.get("choices") or [],
+                "value": "" if f["secret"] else str(cfg.get(f["key"]) or ""),
             })
         status, badge = card_state(obj, lang)
         last = obj.last_tested if obj else None
