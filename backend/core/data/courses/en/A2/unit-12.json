@@ -1,0 +1,1674 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 12,
+ "id": "en-a2-u12",
+ "version": 1,
+ "title": {
+  "bn": "মানুষ, অনুভূতি ও গল্প বলা",
+  "en": "People, feelings and telling stories"
+ },
+ "can_do": {
+  "bn": "কোনো মানুষের চেহারা ও স্বভাব বর্ণনা করতে পারবেন; নিজের ও অন্যের অনুভূতির কথা বলতে পারবেন; একটা ছোট ঘটনা বা গল্প বলতে ও লিখতে পারবেন — কী চলছিল (past continuous) আর হঠাৎ কী ঘটল (past simple), when, while, suddenly, because, so দিয়ে জুড়ে।",
+  "en": "Describe what a person looks like and what they are like; talk about your own and other people's feelings; tell and write a short story — what was happening (past continuous) and what suddenly happened (past simple), joined with when, while, suddenly, because and so."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: চেহারা ও স্বভাব",
+    "en": "Words: appearance and character"
+   },
+   "intro": {
+    "bn": "চেহারা (দেখতে কেমন): tall, slim, curly hair, a beard। স্বভাব (মানুষটা কেমন): honest, hard-working, funny। প্রশ্ন দুটো আলাদা: What does he look like? (দেখতে কেমন?) — What is he like? (মানুষ হিসেবে কেমন?)",
+    "en": "Appearance (how someone looks): tall, slim, curly hair, a beard. Character (what someone is like): honest, hard-working, funny. Two different questions: What does he look like? — What is he like?"
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-v01",
+     "type": "word",
+     "pos": "adj",
+     "target": "strong",
+     "pron_bn": "স্ট্রং",
+     "bn": "শক্তিশালী, শক্ত",
+     "en": "having a lot of power in the body",
+     "example": {
+      "target": "My uncle is very strong. He can carry fifty kilos.",
+      "bn": "আমার চাচা খুব শক্তিশালী। তিনি পঞ্চাশ কেজি বইতে পারেন।",
+      "en": "My uncle has a lot of power. He can carry 50 kilos."
+     }
+    },
+    {
+     "id": "en-a2-u12-v02",
+     "type": "word",
+     "pos": "adj",
+     "target": "slim",
+     "pron_bn": "স্লিম",
+     "bn": "ছিপছিপে, পাতলা (সুন্দর অর্থে)",
+     "en": "thin in a nice, healthy way",
+     "example": {
+      "target": "My sister is tall and slim.",
+      "bn": "আমার বোন লম্বা আর ছিপছিপে।",
+      "en": "My sister is tall and thin in a healthy way."
+     }
+    },
+    {
+     "id": "en-a2-u12-v03",
+     "type": "word",
+     "pos": "adj",
+     "target": "curly",
+     "pron_bn": "কার্লি",
+     "bn": "কোঁকড়া (চুল)",
+     "en": "with lots of curves",
+     "example": {
+      "target": "The baby has curly black hair.",
+      "bn": "বাচ্চাটার কোঁকড়া কালো চুল।",
+      "en": "The baby's black hair has lots of curves."
+     }
+    },
+    {
+     "id": "en-a2-u12-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "beard",
+     "pron_bn": "বিয়ার্ড",
+     "bn": "দাড়ি",
+     "en": "hair that grows on a man's face",
+     "plural": "beards",
+     "example": {
+      "target": "My grandfather has a long white beard.",
+      "bn": "আমার দাদার লম্বা সাদা দাড়ি।",
+      "en": "My grandfather has long white hair on his face."
+     }
+    },
+    {
+     "id": "en-a2-u12-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "glasses",
+     "pron_bn": "গ্লাসেস",
+     "bn": "চশমা",
+     "en": "two pieces of glass in a frame that help you see",
+     "plural": "-",
+     "example": {
+      "target": "She wears glasses for reading.",
+      "bn": "সে পড়ার সময় চশমা পরে।",
+      "en": "She puts on her reading lenses to read."
+     }
+    },
+    {
+     "id": "en-a2-u12-v06",
+     "type": "word",
+     "pos": "adj",
+     "target": "hard-working",
+     "pron_bn": "হার্ড-ওয়ার্কিং",
+     "bn": "পরিশ্রমী",
+     "en": "always working a lot and doing your best",
+     "example": {
+      "target": "Garment workers are very hard-working.",
+      "bn": "পোশাক শ্রমিকেরা খুব পরিশ্রমী।",
+      "en": "Garment workers do a lot of work every day."
+     }
+    },
+    {
+     "id": "en-a2-u12-v07",
+     "type": "word",
+     "pos": "adj",
+     "target": "honest",
+     "pron_bn": "অনেস্ট",
+     "bn": "সৎ",
+     "en": "always telling the truth",
+     "forms": [
+      "lies",
+      "truth"
+     ],
+     "example": {
+      "target": "He is an honest man. He never tells lies.",
+      "bn": "তিনি একজন সৎ মানুষ। কখনো মিথ্যা বলেন না।",
+      "en": "He never says what is false."
+     }
+    },
+    {
+     "id": "en-a2-u12-v08",
+     "type": "word",
+     "pos": "adj",
+     "target": "lazy",
+     "pron_bn": "লেজি",
+     "bn": "অলস",
+     "en": "wanting to rest instead of working",
+     "forms": [
+      "noon"
+     ],
+     "example": {
+      "target": "My cousin is lazy. He sleeps until noon.",
+      "bn": "আমার কাজিন অলস। দুপুর পর্যন্ত ঘুমায়।",
+      "en": "My cousin hates work. He stays in bed until midday."
+     }
+    },
+    {
+     "id": "en-a2-u12-v09",
+     "type": "word",
+     "pos": "adj",
+     "target": "shy",
+     "pron_bn": "শাই",
+     "bn": "লাজুক",
+     "en": "a little afraid to talk to new people",
+     "example": {
+      "target": "Our new classmate is shy.",
+      "bn": "আমাদের নতুন সহপাঠী লাজুক।",
+      "en": "Our new classmate is quiet with new people."
+     }
+    },
+    {
+     "id": "en-a2-u12-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "funny",
+     "pron_bn": "ফানি",
+     "bn": "মজার, হাসির",
+     "en": "making people laugh",
+     "forms": [
+      "stories",
+      "story",
+      "laugh"
+     ],
+     "example": {
+      "target": "My grandfather tells funny stories.",
+      "bn": "দাদা মজার গল্প বলেন।",
+      "en": "My grandfather's tales make us laugh."
+     }
+    },
+    {
+     "id": "en-a2-u12-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "polite",
+     "pron_bn": "পোলাইট",
+     "bn": "ভদ্র, বিনয়ী",
+     "en": "speaking and acting in a kind, correct way",
+     "example": {
+      "target": "The children are very polite. They always say thank you.",
+      "bn": "বাচ্চারা খুব ভদ্র। সবসময় ধন্যবাদ বলে।",
+      "en": "The children speak kindly. They always say thank you."
+     }
+    },
+    {
+     "id": "en-a2-u12-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "helpful",
+     "pron_bn": "হেল্পফুল",
+     "bn": "সাহায্যকারী, উপকারী",
+     "en": "happy to help other people",
+     "example": {
+      "target": "Our neighbour is very helpful.",
+      "bn": "আমাদের প্রতিবেশী খুব সাহায্যকারী।",
+      "en": "The man next door likes to help us."
+     }
+    },
+    {
+     "id": "en-a2-u12-v13",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What does he look like?",
+     "pron_bn": "হোয়াট ডাজ হি লুক লাইক",
+     "bn": "তিনি দেখতে কেমন?",
+     "en": "a question about how a person looks: tall, short, hair?",
+     "forms": [
+      "look",
+      "looks"
+     ],
+     "example": {
+      "target": "Your new teacher? What does he look like?",
+      "bn": "তোমার নতুন শিক্ষক? তিনি দেখতে কেমন?",
+      "en": "Your new teacher? How does he look?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অনুভূতি ও গল্পের শব্দ",
+    "en": "Words: feelings and story words"
+   },
+   "intro": {
+    "bn": "গল্প বলতে অনুভূতি আর ঘটনার শব্দ লাগে: worried (চিন্তিত), surprised (অবাক), suddenly (হঠাৎ), happen (ঘটা)।",
+    "en": "To tell a story you need feelings and event words: worried, surprised, suddenly, happen."
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-n01",
+     "type": "word",
+     "pos": "adj",
+     "target": "angry",
+     "pron_bn": "অ্যাংগ্রি",
+     "bn": "রাগান্বিত, রাগ",
+     "en": "feeling strongly that something is bad or unfair",
+     "forms": [
+      "upset"
+     ],
+     "example": {
+      "target": "My father was angry because I came home late.",
+      "bn": "দেরি করে বাসায় আসায় বাবা রাগ করেছিলেন।",
+      "en": "My father was upset with me for coming home late."
+     }
+    },
+    {
+     "id": "en-a2-u12-n02",
+     "type": "word",
+     "pos": "adj",
+     "target": "worried",
+     "pron_bn": "ওয়ারিড",
+     "bn": "চিন্তিত",
+     "en": "thinking that something bad may happen",
+     "example": {
+      "target": "My mother was worried when I didn't call.",
+      "bn": "আমি ফোন না করায় মা চিন্তিত ছিলেন।",
+      "en": "My mother thought something bad happened when I didn't call."
+     }
+    },
+    {
+     "id": "en-a2-u12-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "surprised",
+     "pron_bn": "সারপ্রাইজড",
+     "bn": "অবাক",
+     "en": "feeling that something is unexpected",
+     "forms": [
+      "surprise"
+     ],
+     "example": {
+      "target": "I was surprised to see my old friend.",
+      "bn": "পুরোনো বন্ধুকে দেখে আমি অবাক হয়েছিলাম।",
+      "en": "Seeing my old friend was a big surprise for me."
+     }
+    },
+    {
+     "id": "en-a2-u12-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "proud",
+     "pron_bn": "প্রাউড",
+     "bn": "গর্বিত",
+     "en": "happy about something good that you or your family did",
+     "example": {
+      "target": "My parents are proud of me.",
+      "bn": "আমার মা-বাবা আমাকে নিয়ে গর্বিত।",
+      "en": "My mother and father are very happy with what I have done."
+     }
+    },
+    {
+     "id": "en-a2-u12-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "nervous",
+     "pron_bn": "নার্ভাস",
+     "bn": "ঘাবড়ানো, নার্ভাস",
+     "en": "a little afraid before something important",
+     "example": {
+      "target": "I was nervous before my interview.",
+      "bn": "ইন্টারভিউয়ের আগে আমি ঘাবড়ে গিয়েছিলাম।",
+      "en": "Before my interview I felt a little afraid."
+     }
+    },
+    {
+     "id": "en-a2-u12-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "lonely",
+     "pron_bn": "লোনলি",
+     "bn": "একা, নিঃসঙ্গ",
+     "en": "sad because you are alone",
+     "forms": [
+      "alone"
+     ],
+     "example": {
+      "target": "My grandmother feels lonely in the village.",
+      "bn": "গ্রামে আমার নানির একা লাগে।",
+      "en": "My grandmother is sad and alone in the village."
+     }
+    },
+    {
+     "id": "en-a2-u12-n07",
+     "type": "word",
+     "pos": "adv",
+     "target": "suddenly",
+     "pron_bn": "সাডেনলি",
+     "bn": "হঠাৎ",
+     "en": "quickly and by surprise",
+     "forms": [
+      "out"
+     ],
+     "example": {
+      "target": "Suddenly the lights went out.",
+      "bn": "হঠাৎ বাতিগুলো নিভে গেল।",
+      "en": "All at once the lights stopped."
+     }
+    },
+    {
+     "id": "en-a2-u12-n08",
+     "type": "word",
+     "pos": "conj",
+     "target": "while",
+     "pron_bn": "হোয়াইল",
+     "bn": "যখন … চলছিল, ততক্ষণে",
+     "en": "during the time that",
+     "forms": [
+      "rang",
+      "ring"
+     ],
+     "example": {
+      "target": "While I was cooking, the phone rang.",
+      "bn": "আমি যখন রান্না করছিলাম, তখন ফোন বাজল।",
+      "en": "During my cooking, the phone made a sound."
+     }
+    },
+    {
+     "id": "en-a2-u12-n09",
+     "type": "word",
+     "pos": "pron",
+     "target": "everyone",
+     "pron_bn": "এভরিওয়ান",
+     "bn": "সবাই",
+     "en": "all the people",
+     "example": {
+      "target": "Everyone in my family likes fish.",
+      "bn": "আমার পরিবারের সবাই মাছ পছন্দ করে।",
+      "en": "All the people in my family enjoy fish."
+     }
+    },
+    {
+     "id": "en-a2-u12-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "happen",
+     "pron_bn": "হ্যাপেন",
+     "bn": "ঘটা",
+     "en": "to take place, often without a plan",
+     "conj": {
+      "base": "happen",
+      "s3": "happens",
+      "ing": "happening",
+      "past": "happened"
+     },
+     "example": {
+      "target": "What happened? Are you OK?",
+      "bn": "কী হয়েছে? তুমি ঠিক আছ?",
+      "en": "What took place? Are you fine?"
+     }
+    },
+    {
+     "id": "en-a2-u12-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "accident",
+     "pron_bn": "অ্যাক্সিডেন্ট",
+     "bn": "দুর্ঘটনা",
+     "en": "something bad that happens by chance, like a crash",
+     "plural": "accidents",
+     "forms": [
+      "highway"
+     ],
+     "example": {
+      "target": "There was an accident on the highway.",
+      "bn": "মহাসড়কে একটা দুর্ঘটনা ঘটেছিল।",
+      "en": "Two cars hit each other on the big road."
+     }
+    },
+    {
+     "id": "en-a2-u12-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "fall",
+     "pron_bn": "ফল",
+     "bn": "পড়ে যাওয়া",
+     "en": "to go down to the ground by accident",
+     "conj": {
+      "base": "fall",
+      "s3": "falls",
+      "ing": "falling",
+      "past": "fell"
+     },
+     "forms": [
+      "fallen",
+      "off"
+     ],
+     "example": {
+      "target": "He fell off his bicycle in the rain.",
+      "bn": "বৃষ্টিতে সে সাইকেল থেকে পড়ে গিয়েছিল।",
+      "en": "He went down to the ground from his bicycle in the rain."
+     }
+    },
+    {
+     "id": "en-a2-u12-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "laugh",
+     "pron_bn": "লাফ",
+     "bn": "হাসা",
+     "en": "to make a happy sound when something is funny",
+     "conj": {
+      "base": "laugh",
+      "s3": "laughs",
+      "ing": "laughing",
+      "past": "laughed"
+     },
+     "forms": [
+      "joke"
+     ],
+     "example": {
+      "target": "Everyone laughed at his joke.",
+      "bn": "তার কৌতুকে সবাই হেসেছিল।",
+      "en": "His funny story made everyone happy and loud."
+     }
+    },
+    {
+     "id": "en-a2-u12-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "cry",
+     "pron_bn": "ক্রাই",
+     "bn": "কাঁদা",
+     "en": "to have tears in your eyes because you are sad or hurt",
+     "conj": {
+      "base": "cry",
+      "s3": "cries",
+      "ing": "crying",
+      "past": "cried"
+     },
+     "example": {
+      "target": "The baby cried all night.",
+      "bn": "বাচ্চাটা সারা রাত কেঁদেছিল।",
+      "en": "The baby had tears the whole night."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: মানুষ, অনুভূতি ও গল্পের মোড়",
+    "en": "Phrases: people, feelings and story turns"
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What's your new teacher like?",
+     "pron_bn": "হোয়াটস ইওর নিউ টিচার লাইক",
+     "bn": "তোমার নতুন শিক্ষক মানুষ হিসেবে কেমন?",
+     "en": "a question about a person's character: kind, funny, strict?",
+     "example": {
+      "target": "I haven't met him. What's your new teacher like?",
+      "bn": "তাঁর সাথে আমার পরিচয় হয়নি। তোমার নতুন শিক্ষক মানুষ হিসেবে কেমন?",
+      "en": "I don't know him. Is your new teacher kind, funny or strict?"
+     }
+    },
+    {
+     "id": "en-a2-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "He has short black hair.",
+     "pron_bn": "হি হ্যাজ শর্ট ব্ল্যাক হেয়ার",
+     "bn": "তার ছোট কালো চুল।",
+     "en": "His hair is black and cut close to the head.",
+     "example": {
+      "target": "My brother is tall and he has short black hair.",
+      "bn": "আমার ভাই লম্বা, তার ছোট কালো চুল।",
+      "en": "My brother is tall; his hair is black and cut close to the head."
+     }
+    },
+    {
+     "id": "en-a2-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "She looks like her mother.",
+     "pron_bn": "শি লুকস লাইক হার মাদার",
+     "bn": "সে দেখতে তার মায়ের মতো।",
+     "en": "Her face is very similar to her mother's.",
+     "forms": [
+      "similar"
+     ],
+     "example": {
+      "target": "Everyone says she looks like her mother.",
+      "bn": "সবাই বলে সে দেখতে তার মায়ের মতো।",
+      "en": "Everyone says her face is very similar to her mother's."
+     }
+    },
+    {
+     "id": "en-a2-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I was so worried!",
+     "pron_bn": "আই ওয়াজ সো ওয়ারিড",
+     "bn": "আমি খুব চিন্তায় ছিলাম!",
+     "en": "I felt very afraid that something bad had happened!",
+     "example": {
+      "target": "Where were you? I was so worried!",
+      "bn": "কোথায় ছিলে? আমি খুব চিন্তায় ছিলাম!",
+      "en": "Where were you? I felt very afraid for you!"
+     }
+    },
+    {
+     "id": "en-a2-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I couldn't believe it!",
+     "pron_bn": "আই কুডন্ট বিলিভ ইট",
+     "bn": "আমি বিশ্বাসই করতে পারছিলাম না!",
+     "en": "I could not think it was true!",
+     "forms": [
+      "believe"
+     ],
+     "example": {
+      "target": "He gave back my phone. I couldn't believe it!",
+      "bn": "সে আমার ফোন ফেরত দিল। আমি বিশ্বাসই করতে পারছিলাম না!",
+      "en": "He returned my phone. It was too surprising; I could not believe it!"
+     }
+    },
+    {
+     "id": "en-a2-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "One day …",
+     "pron_bn": "ওয়ান ডে",
+     "bn": "একদিন … (গল্পের শুরুতে)",
+     "en": "on a day in the past; a way to start a story",
+     "example": {
+      "target": "One day my mother found a lost child.",
+      "bn": "একদিন আমার মা একটা হারিয়ে যাওয়া শিশুকে খুঁজে পেলেন।",
+      "en": "On a day in the past my mother found a child who was lost."
+     }
+    },
+    {
+     "id": "en-a2-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "because · so",
+     "pron_bn": "বিকজ · সো",
+     "bn": "কারণ (কারণ বলতে) · তাই (ফল বলতে)",
+     "en": "words for a reason and a result",
+     "example": {
+      "target": "I was late because it was raining, so I took a rickshaw.",
+      "bn": "বৃষ্টি হচ্ছিল বলে আমার দেরি হয়েছিল, তাই রিকশা নিলাম।",
+      "en": "Rain made me late, and for that reason I got a rickshaw."
+     }
+    },
+    {
+     "id": "en-a2-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm proud of you!",
+     "pron_bn": "আইম প্রাউড অফ ইউ",
+     "bn": "তোমাকে নিয়ে আমি গর্বিত!",
+     "en": "What you did makes me very happy!",
+     "example": {
+      "target": "You passed the exam! I'm proud of you!",
+      "bn": "তুমি পরীক্ষায় পাস করেছ! তোমাকে নিয়ে আমি গর্বিত!",
+      "en": "You passed the exam! What you did makes me very happy!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কী চলছিল, কী ঘটল",
+    "en": "Sentences: what was happening and what happened"
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I was walking home when it started to rain.",
+     "pron_bn": "আই ওয়াজ ওয়াকিং হোম হোয়েন ইট স্টার্টেড টু রেইন",
+     "bn": "আমি হেঁটে বাসায় ফিরছিলাম, এমন সময় বৃষ্টি শুরু হলো।",
+     "en": "On my way home on foot, the rain began.",
+     "example": {
+      "target": "Yesterday I was walking home when it started to rain.",
+      "bn": "গতকাল আমি হেঁটে বাসায় ফিরছিলাম, এমন সময় বৃষ্টি শুরু হলো।",
+      "en": "Yesterday, on my way home on foot, the rain began."
+     }
+    },
+    {
+     "id": "en-a2-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "They were watching TV when the lights went out.",
+     "pron_bn": "দে ওয়্যার ওয়াচিং টিভি হোয়েন দ্য লাইটস ওয়েন্ট আউট",
+     "bn": "তারা টিভি দেখছিল, এমন সময় বাতি নিভে গেল।",
+     "en": "In the middle of their TV programme, the power stopped.",
+     "forms": [
+      "middle"
+     ],
+     "example": {
+      "target": "They were watching TV when the lights went out. It was a power cut.",
+      "bn": "তারা টিভি দেখছিল, এমন সময় বাতি নিভে গেল। বিদ্যুৎ চলে গিয়েছিল।",
+      "en": "In the middle of their TV programme, the power stopped. It was a power cut."
+     }
+    },
+    {
+     "id": "en-a2-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "While she was cooking, her son came home.",
+     "pron_bn": "হোয়াইল শি ওয়াজ কুকিং, হার সান কেইম হোম",
+     "bn": "সে যখন রান্না করছিল, তখন তার ছেলে বাসায় এল।",
+     "en": "Her son arrived during her time in the kitchen.",
+     "example": {
+      "target": "While she was cooking, her son came home from school.",
+      "bn": "সে যখন রান্না করছিল, তখন তার ছেলে স্কুল থেকে বাসায় এল।",
+      "en": "Her son arrived from school during her time in the kitchen."
+     }
+    },
+    {
+     "id": "en-a2-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "What were you doing at eight o'clock?",
+     "pron_bn": "হোয়াট ওয়্যার ইউ ডুয়িং অ্যাট এইট ও'ক্লক",
+     "bn": "আটটার সময় তুমি কী করছিলে?",
+     "en": "Which activity were you in the middle of at eight?",
+     "example": {
+      "target": "I called you. What were you doing at eight o'clock?",
+      "bn": "আমি তোমাকে ফোন করেছিলাম। আটটার সময় কী করছিলে?",
+      "en": "I phoned you. Which activity were you in the middle of at eight?"
+     }
+    },
+    {
+     "id": "en-a2-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I wasn't listening, so I didn't hear the news.",
+     "pron_bn": "আই ওয়াজন্ট লিসনিং, সো আই ডিডন্ট হিয়ার দ্য নিউজ",
+     "bn": "আমি শুনছিলাম না, তাই খবরটা শুনিনি।",
+     "en": "My mind was not on it, and for that reason the news did not reach me.",
+     "forms": [
+      "mind"
+     ],
+     "example": {
+      "target": "Sorry, I wasn't listening, so I didn't hear the news.",
+      "bn": "দুঃখিত, আমি শুনছিলাম না, তাই খবরটা শুনিনি।",
+      "en": "Sorry, my mind was not on it, so the news did not reach me."
+     }
+    },
+    {
+     "id": "en-a2-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My grandmother is the kindest person I know.",
+     "pron_bn": "মাই গ্র্যান্ডমাদার ইজ দ্য কাইন্ডেস্ট পার্সন আই নো",
+     "bn": "আমার চেনা মানুষদের মধ্যে নানি সবচেয়ে দয়ালু।",
+     "en": "Of all the people in my life, my grandmother is the most kind.",
+     "example": {
+      "target": "My grandmother is the kindest person I know. She helps everyone.",
+      "bn": "আমার চেনা মানুষদের মধ্যে নানি সবচেয়ে দয়ালু। তিনি সবাইকে সাহায্য করেন।",
+      "en": "Of all the people in my life, my grandmother is the most kind. She helps everyone."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: past continuous — was/were + -ing, when, while",
+    "en": "Grammar: past continuous — was/were + -ing, when, while"
+   },
+   "explain": {
+    "bn": "১) অতীতের কোনো মুহূর্তে যা চলছিল: was / were + ক্রিয়া-ing। I was cooking. They were watching TV। বাংলায় 'করছিলাম, দেখছিল'।\n২) চলমান কাজের মাঝে হঠাৎ ঘটনা: চলমান অংশ past continuous, হঠাৎ ঘটনা past simple — I was walking home when it started to rain।\n৩) while + past continuous: While I was cooking, the phone rang। when সাধারণত ছোট ঘটনার আগে, while লম্বা চলমান কাজের আগে।\n৪) প্রশ্ন ও না-বাচক: What were you doing? I wasn't listening. Were they sleeping?\n৫) গল্প জোড়ার শব্দ: first, then, suddenly (হঠাৎ), because (কারণ), so (তাই), in the end (শেষে)।\n৬) সাধারণ ভুল: 'I was go' (ঠিক: I was going), 'When I was walking, it was starting to rain' (ঠিক: it started to rain), 'They was playing' (ঠিক: They were playing)।",
+    "en": "1) What was in progress at a moment in the past: was / were + verb-ing. I was cooking. They were watching TV. Bangla: 'korchhilam, dekhchhilo'.\n2) A sudden event in the middle of an action: the long action in the past continuous, the sudden event in the past simple — I was walking home when it started to rain.\n3) while + past continuous: While I was cooking, the phone rang. when usually comes before the short event, while before the long action.\n4) Questions and negatives: What were you doing? I wasn't listening. Were they sleeping?\n5) Story linkers: first, then, suddenly, because, so, in the end.\n6) Common mistakes: 'I was go' (right: I was going), 'When I was walking, it was starting to rain' (right: it started to rain), 'They was playing' (right: They were playing)."
+   },
+   "table": [
+    [
+     "in progress",
+     "was / were + -ing",
+     "I was cooking. They were watching TV."
+    ],
+    [
+     "interrupted",
+     "past continuous + when + past simple",
+     "I was walking home when it started to rain."
+    ],
+    [
+     "while",
+     "while + past continuous",
+     "While I was cooking, the phone rang."
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I was cooking · they were watching",
+     "pron_bn": "আই ওয়াজ কুকিং · দে ওয়্যার ওয়াচিং",
+     "bn": "চলছিল: was/were + -ing (রান্না করছিলাম, দেখছিল)",
+     "en": "in progress in the past: was or were + -ing",
+     "example": {
+      "target": "At nine o'clock I was cooking dinner.",
+      "bn": "নয়টায় আমি রাতের খাবার রান্না করছিলাম।",
+      "en": "At nine I was in the middle of making dinner."
+     }
+    },
+    {
+     "id": "en-a2-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "… when it started to rain",
+     "pron_bn": "হোয়েন ইট স্টার্টেড টু রেইন",
+     "bn": "… এমন সময় বৃষ্টি শুরু হলো (হঠাৎ ঘটনা: past simple)",
+     "en": "the sudden event, in the past simple",
+     "example": {
+      "target": "We were playing cricket when it started to rain.",
+      "bn": "আমরা ক্রিকেট খেলছিলাম, এমন সময় বৃষ্টি শুরু হলো।",
+      "en": "In the middle of our cricket game, the rain began."
+     }
+    },
+    {
+     "id": "en-a2-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "While I was …",
+     "pron_bn": "হোয়াইল আই ওয়াজ",
+     "bn": "আমি যখন … করছিলাম (লম্বা চলমান কাজ)",
+     "en": "during my long action",
+     "forms": [
+      "someone"
+     ],
+     "example": {
+      "target": "While I was sleeping, someone called me.",
+      "bn": "আমি যখন ঘুমাচ্ছিলাম, তখন কেউ আমাকে ফোন করেছিল।",
+      "en": "During my sleep, a person phoned me."
+     }
+    },
+    {
+     "id": "en-a2-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What were you doing?",
+     "pron_bn": "হোয়াট ওয়্যার ইউ ডুয়িং",
+     "bn": "তুমি কী করছিলে?",
+     "en": "Which activity were you in the middle of?",
+     "example": {
+      "target": "I called at ten. What were you doing?",
+      "bn": "আমি দশটায় ফোন করেছিলাম। কী করছিলে?",
+      "en": "I phoned at ten. Which activity were you in the middle of?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u12-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "was বা were লিখুন।",
+      "en": "Write was or were."
+     },
+     "explain": {
+      "bn": "children = they → were।",
+      "en": "children = they → were."
+     },
+     "target": "The children ___ playing in the park.",
+     "answer": [
+      "were"
+     ]
+    },
+    {
+     "id": "en-a2-u12-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "I + was + -ing।",
+      "en": "I + was + -ing."
+     },
+     "options": [
+      "I was walking to the bus stop.",
+      "I was walk to the bus stop.",
+      "I were walking to the bus stop."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u12-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "চলমান কাজ: was cooking; হঠাৎ ঘটনা: rang।",
+      "en": "Long action: was cooking; sudden event: rang."
+     },
+     "options": [
+      "I cooked when the phone was ringing.",
+      "I was cooking when the phone rang.",
+      "I was cooking when the phone was ring."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u12-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "লম্বা চলমান কাজের আগে While।",
+      "en": "While before the long action."
+     },
+     "target": "___ I was waiting for the bus, I met Rafi.",
+     "answer": [
+      "While"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: সৎ রিকশাচালক",
+    "en": "Reading: the honest rickshaw puller"
+   },
+   "text": {
+    "target": "Last month something surprising happened to me. It was a Friday evening and it was raining hard. I was going home from work by rickshaw. While we were crossing Farmgate, my phone rang, and I answered it. Then I put the phone on the seat next to me. When we arrived at my house, I paid the rickshaw puller and ran inside because I was very wet.\nAn hour later I was looking for my phone, but it wasn't in my bag. I was so worried! All my photos and my bKash account were on it. Suddenly someone knocked on the door. It was the rickshaw puller, Jamal. He was holding my phone. \"You forgot this on the seat,\" he said. I couldn't believe it! I wanted to give him five hundred taka, but he said no. He is the most honest man I have ever met.",
+    "bn": "গত মাসে আমার সাথে একটা অবাক করা ঘটনা ঘটল। সেদিন শুক্রবার সন্ধ্যা, জোরে বৃষ্টি হচ্ছিল। আমি রিকশায় কাজ থেকে বাসায় ফিরছিলাম। আমরা যখন ফার্মগেট পার হচ্ছিলাম, আমার ফোন বাজল, আমি ধরলাম। তারপর ফোনটা পাশের সিটে রাখলাম। বাসায় পৌঁছে রিকশাচালককে ভাড়া দিয়ে দৌড়ে ভেতরে গেলাম, কারণ আমি খুব ভিজে গিয়েছিলাম।\nএক ঘণ্টা পরে আমি ফোন খুঁজছিলাম, কিন্তু ব্যাগে ছিল না। আমি খুব চিন্তায় পড়ে গেলাম! আমার সব ছবি আর বিকাশ অ্যাকাউন্ট ওতে ছিল। হঠাৎ কেউ দরজায় টোকা দিল। রিকশাচালক জামাল। তাঁর হাতে আমার ফোন। \"আপনি এটা সিটে ভুলে রেখে এসেছিলেন,\" তিনি বললেন। আমি বিশ্বাসই করতে পারছিলাম না! আমি তাঁকে পাঁচশো টাকা দিতে চাইলাম, কিন্তু তিনি নিলেন না। জীবনে যত মানুষ দেখেছি, তিনি তাঁদের মধ্যে সবচেয়ে সৎ।",
+    "en": "On a rainy Friday the writer left their phone on a rickshaw seat after a call. An hour later, while they were looking for it, the rickshaw puller, Jamal, knocked on the door with the phone and refused a reward. He is the most honest man they have met."
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "rickshaw puller",
+     "pron_bn": "রিকশা পুলার",
+     "bn": "রিকশাচালক",
+     "en": "a person whose job is to drive a rickshaw",
+     "plural": "rickshaw pullers",
+     "example": {
+      "target": "The rickshaw puller knew the way to my house.",
+      "bn": "রিকশাচালক আমার বাসার পথ চিনতেন।",
+      "en": "The rickshaw driver knew the road to my home."
+     }
+    },
+    {
+     "id": "en-a2-u12-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "knock",
+     "pron_bn": "নক",
+     "bn": "টোকা দেওয়া, দরজায় নক করা",
+     "en": "to hit a door with your hand so people inside hear",
+     "conj": {
+      "base": "knock",
+      "s3": "knocks",
+      "ing": "knocking",
+      "past": "knocked"
+     },
+     "forms": [
+      "midnight",
+      "someone"
+     ],
+     "example": {
+      "target": "Someone knocked on the door at midnight.",
+      "bn": "মাঝরাতে কেউ দরজায় টোকা দিয়েছিল।",
+      "en": "At twelve at night a person hit the door with a hand."
+     }
+    },
+    {
+     "id": "en-a2-u12-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "hold",
+     "pron_bn": "হোল্ড",
+     "bn": "ধরে রাখা, হাতে নেওয়া",
+     "en": "to have something in your hand",
+     "conj": {
+      "base": "hold",
+      "s3": "holds",
+      "ing": "holding",
+      "past": "held"
+     },
+     "forms": [
+      "held"
+     ],
+     "example": {
+      "target": "He was holding an umbrella.",
+      "bn": "তাঁর হাতে একটা ছাতা ছিল।",
+      "en": "There was an umbrella in his hand."
+     }
+    },
+    {
+     "id": "en-a2-u12-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "run",
+     "pron_bn": "রান",
+     "bn": "দৌড়ানো",
+     "en": "to move very fast on your feet",
+     "conj": {
+      "base": "run",
+      "s3": "runs",
+      "ing": "running",
+      "past": "ran"
+     },
+     "forms": [
+      "ran"
+     ],
+     "example": {
+      "target": "I ran to the bus stop because I was late.",
+      "bn": "দেরি হয়ে যাওয়ায় আমি দৌড়ে বাসস্ট্যান্ডে গিয়েছিলাম।",
+      "en": "I went fast on foot to the bus stop because of the time."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখক বৃষ্টির মধ্যে হেঁটে বাসায় ফিরছিলেন।",
+      "en": "The writer was walking home in the rain."
+     },
+     "explain": {
+      "bn": "I was going home from work by rickshaw — রিকশায়, হেঁটে নয়।",
+      "en": "I was going home from work by rickshaw — not on foot."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখক ফোনটা কোথায় রেখেছিলেন?",
+      "en": "Where did the writer put the phone?"
+     },
+     "explain": {
+      "bn": "I put the phone on the seat next to me।",
+      "en": "I put the phone on the seat next to me."
+     },
+     "options": [
+      "in the bag",
+      "in the house",
+      "on the seat next to them"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u12-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "জামাল পাঁচশো টাকা নেননি।",
+      "en": "Jamal didn't take the five hundred taka."
+     },
+     "explain": {
+      "bn": "I wanted to give him five hundred taka, but he said no।",
+      "en": "I wanted to give him five hundred taka, but he said no."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: অফিসে দেরির কারণ",
+    "en": "Listening: why were you late?"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Nabil, you're very late today! What happened?",
+     "bn": "নাবিল, আজ তো অনেক দেরি! কী হয়েছিল?",
+     "en": "Nabil, you arrived after the right time today! What took place?"
+    },
+    {
+     "spk": "B",
+     "text": "I'm so sorry. I was waiting for the bus when I saw an accident.",
+     "bn": "খুব দুঃখিত। আমি বাসের জন্য অপেক্ষা করছিলাম, এমন সময় একটা দুর্ঘটনা দেখলাম।",
+     "en": "Very sorry. During my wait for the bus, I saw a crash."
+    },
+    {
+     "spk": "A",
+     "text": "Oh no! Was anyone hurt?",
+     "bn": "হায়! কেউ কি আঘাত পেয়েছিল?",
+     "en": "Oh dear! Did someone get hurt?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes. An old man was crossing the road and a motorbike hit him. He fell and hurt his leg.",
+     "bn": "জি। একজন বয়স্ক মানুষ রাস্তা পার হচ্ছিলেন, এমন সময় একটা মোটরসাইকেল তাঁকে ধাক্কা দিল। তিনি পড়ে গিয়ে পায়ে ব্যথা পেলেন।",
+     "en": "Yes. An old man was on the road when a motorbike hit him. He went down and his leg was hurt."
+    },
+    {
+     "spk": "A",
+     "text": "That's terrible. What did you do?",
+     "bn": "খুব খারাপ। তুমি কী করলে?",
+     "en": "That is very bad. How did you help?"
+    },
+    {
+     "spk": "B",
+     "text": "I called an ambulance and I stayed with him. He was very nervous, so I talked to him.",
+     "bn": "আমি অ্যাম্বুলেন্স ডাকলাম আর তাঁর সাথে থাকলাম। তিনি খুব ঘাবড়ে গিয়েছিলেন, তাই তাঁর সাথে কথা বললাম।",
+     "en": "I phoned for an ambulance and waited with him. He was afraid, so I talked to him."
+    },
+    {
+     "spk": "A",
+     "text": "You did the right thing. I'm proud of you.",
+     "bn": "তুমি ঠিক কাজই করেছ। তোমাকে নিয়ে আমি গর্বিত।",
+     "en": "That was correct. What you did makes me happy."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u12-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "terrible",
+     "pron_bn": "টেরিবল",
+     "bn": "ভয়াবহ, খুব খারাপ",
+     "en": "very bad",
+     "example": {
+      "target": "The traffic was terrible this morning.",
+      "bn": "আজ সকালে যানজট ভয়াবহ ছিল।",
+      "en": "The traffic jam was very bad this morning."
+     }
+    },
+    {
+     "id": "en-a2-u12-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "ambulance",
+     "pron_bn": "অ্যাম্বুলেন্স",
+     "bn": "অ্যাম্বুলেন্স",
+     "en": "a car that takes sick or hurt people to hospital",
+     "plural": "ambulances",
+     "example": {
+      "target": "Call an ambulance, please!",
+      "bn": "দয়া করে একটা অ্যাম্বুলেন্স ডাকুন!",
+      "en": "Please phone for the hospital car!"
+     }
+    },
+    {
+     "id": "en-a2-u12-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You did the right thing.",
+     "pron_bn": "ইউ ডিড দ্য রাইট থিং",
+     "bn": "তুমি ঠিক কাজই করেছ।",
+     "en": "What you did was correct.",
+     "forms": [
+      "police"
+     ],
+     "example": {
+      "target": "You called the police? You did the right thing.",
+      "bn": "তুমি পুলিশ ডেকেছ? ঠিক কাজই করেছ।",
+      "en": "You phoned the police? What you did was correct."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নাবিল কী করছিল যখন দুর্ঘটনা দেখল?",
+      "en": "Listen: what was Nabil doing when he saw the accident?"
+     },
+     "explain": {
+      "bn": "I was waiting for the bus — বাসের জন্য অপেক্ষা করছিল।",
+      "en": "I was waiting for the bus."
+     },
+     "tts": "I'm so sorry. I was waiting for the bus when I saw an accident.",
+     "options": [
+      "He was waiting for the bus.",
+      "He was driving.",
+      "He was eating."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বয়স্ক মানুষটার কোথায় ব্যথা লাগল?",
+      "en": "Listen: where did the old man get hurt?"
+     },
+     "explain": {
+      "bn": "hurt his leg — পায়ে।",
+      "en": "hurt his leg."
+     },
+     "tts": "Yes. An old man was crossing the road and a motorbike hit him. He fell and hurt his leg.",
+     "options": [
+      "his arm",
+      "his leg",
+      "his head"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: নাবিল কী করেছিল?",
+      "en": "Listen: what did Nabil do?"
+     },
+     "explain": {
+      "bn": "I called an ambulance and I stayed with him।",
+      "en": "I called an ambulance and I stayed with him."
+     },
+     "tts": "I called an ambulance and I stayed with him. He was very nervous, so I talked to him.",
+     "options": [
+      "He went to work.",
+      "He called the police and left.",
+      "He called an ambulance and stayed."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: একটা ছোট গল্প",
+    "en": "Writing: a short story"
+   },
+   "task": {
+    "bn": "একটা ছোট গল্প লিখুন (প্রায় ৭০ শব্দ), শিরোনাম: 'একটা অবাক করা দিন'। কখন ও কোথায়, কী চলছিল (was/were + -ing), হঠাৎ কী ঘটল (suddenly / when + past simple), আপনার অনুভূতি (worried, surprised, happy), আর শেষে কী হলো (in the end)। because বা so অন্তত একবার।",
+    "en": "Write a short story (about 70 words) called 'A surprising day': when and where, what was happening (was/were + -ing), what suddenly happened (suddenly / when + past simple), how you felt (worried, surprised, happy) and what happened in the end (in the end). Use because or so at least once."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "was ",
+      "were "
+     ],
+     "bn": "past continuous / was-were",
+     "en": "Past continuous / was-were"
+    },
+    {
+     "any": [
+      "ing "
+     ],
+     "bn": "-ing রূপ",
+     "en": "An -ing form"
+    },
+    {
+     "any": [
+      "suddenly",
+      "when "
+     ],
+     "bn": "হঠাৎ ঘটনা (suddenly/when)",
+     "en": "A sudden event (suddenly/when)"
+    },
+    {
+     "any": [
+      "worried",
+      "surprised",
+      "happy",
+      "nervous",
+      "angry",
+      "scared",
+      "proud"
+     ],
+     "bn": "অনুভূতি",
+     "en": "A feeling"
+    },
+    {
+     "any": [
+      "in the end",
+      "finally",
+      "because",
+      " so "
+     ],
+     "bn": "শেষ বা কারণ/ফল",
+     "en": "An ending or because/so"
+    }
+   ],
+   "model": {
+    "target": "A SURPRISING DAY\nLast winter I was visiting my grandmother in a village near Rangpur. It was a cold, foggy morning. We were drinking tea on the veranda when suddenly a car stopped in front of the house. I was surprised, because nobody in the village has a car. It was my uncle from Malaysia! He was coming home after eight years, and he didn't tell anyone. My grandmother started to cry because she was so happy. In the end we had a big lunch together.",
+    "bn": "একটা অবাক করা দিন\nগত শীতে আমি রংপুরের কাছে একটা গ্রামে নানির বাসায় বেড়াচ্ছিলাম। সেদিন ঠান্ডা, কুয়াশাঢাকা সকাল। আমরা বারান্দায় চা খাচ্ছিলাম, এমন সময় হঠাৎ একটা গাড়ি বাসার সামনে থামল। আমি অবাক হলাম, কারণ গ্রামে কারও গাড়ি নেই। মালয়েশিয়া থেকে আমার মামা! আট বছর পর তিনি বাড়ি ফিরছিলেন, কাউকে কিছু বলেননি। নানি খুশিতে কেঁদে ফেললেন। শেষে আমরা সবাই মিলে বড় করে দুপুরের খাবার খেলাম।",
+    "en": "On a foggy winter morning at the grandmother's village, a car suddenly stopped outside: an uncle home from Malaysia after eight years, without telling anyone. The grandmother cried with joy and they had a big lunch."
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We were drinking tea when a car stopped.",
+     "pron_bn": "উই ওয়্যার ড্রিংকিং টি হোয়েন আ কার স্টপড",
+     "bn": "আমরা চা খাচ্ছিলাম, এমন সময় একটা গাড়ি থামল।",
+     "en": "In the middle of our tea, a car came to a stop.",
+     "forms": [
+      "veranda"
+     ],
+     "example": {
+      "target": "We were drinking tea on the veranda when a car stopped.",
+      "bn": "আমরা বারান্দায় চা খাচ্ছিলাম, এমন সময় একটা গাড়ি থামল।",
+      "en": "In the middle of our tea on the veranda, a car came to a stop."
+     }
+    },
+    {
+     "id": "en-a2-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My grandmother cried because she was so happy.",
+     "pron_bn": "মাই গ্র্যান্ডমাদার ক্রাইড বিকজ শি ওয়াজ সো হ্যাপি",
+     "bn": "নানি খুশিতে কেঁদে ফেললেন।",
+     "en": "Joy made my grandmother cry.",
+     "forms": [
+      "joy"
+     ],
+     "example": {
+      "target": "When she saw him, my grandmother cried because she was so happy.",
+      "bn": "তাঁকে দেখে নানি খুশিতে কেঁদে ফেললেন।",
+      "en": "When she saw him, joy made my grandmother cry."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u12-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: যে মানুষটাকে আমি শ্রদ্ধা করি",
+    "en": "Speaking: a person I admire"
+   },
+   "task": {
+    "bn": "জোরে বলুন: আপনার শ্রদ্ধার একজন মানুষের কথা বলুন — কে (সম্পর্ক), দেখতে কেমন (দুটো কথা), মানুষ হিসেবে কেমন (দুটো বিশেষণ), আর একটা ছোট ঘটনা যেখানে তিনি কিছু করছিলেন এবং কিছু ঘটল (was … when …), শেষে কেন আপনি গর্বিত বা খুশি (because)।",
+    "en": "Say aloud: talk about a person you admire — who (relation), what they look like (two things), what they are like (two adjectives), and one short event where they were doing something and something happened (was … when …), and why you are proud or happy (because)."
+   },
+   "checks": [
+    {
+     "any": [
+      "my mother",
+      "my father",
+      "my teacher",
+      "my grandmother",
+      "my grandfather",
+      "my sister",
+      "my brother",
+      "my friend",
+      "my aunt",
+      "my uncle"
+     ],
+     "bn": "কে, তা বলেছেন",
+     "en": "You said who"
+    },
+    {
+     "any": [
+      "tall",
+      "short",
+      "slim",
+      "hair",
+      "beard",
+      "glasses"
+     ],
+     "bn": "চেহারা",
+     "en": "Appearance"
+    },
+    {
+     "any": [
+      "kind",
+      "honest",
+      "hard-working",
+      "funny",
+      "polite",
+      "helpful",
+      "strict",
+      "friendly"
+     ],
+     "bn": "স্বভাব",
+     "en": "Character"
+    },
+    {
+     "any": [
+      "was ",
+      "were "
+     ],
+     "bn": "অতীতের ঘটনা (was … when …)",
+     "en": "A past event (was … when …)"
+    },
+    {
+     "any": [
+      "because"
+     ],
+     "bn": "because দিয়ে কারণ",
+     "en": "A reason with because"
+    }
+   ],
+   "model": {
+    "target": "I want to talk about my mother. She is not very tall and she has long black hair and glasses. She is very kind and hard-working. One day she was coming home from the market when she saw a lost child. She stayed with him and called the police. In the end they found his parents. I'm proud of my mother because she always helps people.",
+    "bn": "আমি আমার মায়ের কথা বলতে চাই। তিনি খুব লম্বা নন, তাঁর লম্বা কালো চুল আর চোখে চশমা। তিনি খুব দয়ালু আর পরিশ্রমী। একদিন তিনি বাজার থেকে বাসায় ফিরছিলেন, এমন সময় একটা হারিয়ে যাওয়া শিশুকে দেখলেন। তিনি তার সাথে থাকলেন আর পুলিশে ফোন করলেন। শেষে তার মা-বাবাকে পাওয়া গেল। মাকে নিয়ে আমি গর্বিত, কারণ তিনি সবসময় মানুষকে সাহায্য করেন।",
+    "en": "The speaker describes their kind, hard-working mother (long black hair, glasses), who once found a lost child on her way home from the market and stayed until his parents were found."
+   },
+   "items": [
+    {
+     "id": "en-a2-u12-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is very kind and hard-working.",
+     "pron_bn": "শি ইজ ভেরি কাইন্ড অ্যান্ড হার্ড-ওয়ার্কিং",
+     "bn": "তিনি খুব দয়ালু আর পরিশ্রমী।",
+     "en": "She is good to people and always works a lot.",
+     "example": {
+      "target": "My mother is very kind and hard-working.",
+      "bn": "আমার মা খুব দয়ালু আর পরিশ্রমী।",
+      "en": "My mother is good to people and always works a lot."
+     }
+    },
+    {
+     "id": "en-a2-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I'm proud of my mother because she helps people.",
+     "pron_bn": "আইম প্রাউড অফ মাই মাদার বিকজ শি হেল্পস পিপল",
+     "bn": "মাকে নিয়ে আমি গর্বিত, কারণ তিনি মানুষকে সাহায্য করেন।",
+     "en": "My mother makes me happy and full of respect because she is good to others.",
+     "forms": [
+      "respect",
+      "others"
+     ],
+     "example": {
+      "target": "I'm proud of my mother because she helps people every day.",
+      "bn": "মাকে নিয়ে আমি গর্বিত, কারণ তিনি প্রতিদিন মানুষকে সাহায্য করেন।",
+      "en": "My mother makes me happy and full of respect because she is good to others every day."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'honest' মানে কী?",
+     "en": "What does 'honest' mean?"
+    },
+    "explain": {
+     "bn": "honest = সৎ।",
+     "en": "honest = always telling the truth."
+    },
+    "options": [
+     "সৎ / always telling the truth",
+     "অলস / not wanting to work",
+     "লাজুক / shy"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "পরীক্ষার আগে একটু ভয় লাগলে আপনি …",
+     "en": "If you feel a little afraid before an exam, you are …"
+    },
+    "explain": {
+     "bn": "nervous = ঘাবড়ানো।",
+     "en": "nervous = a little afraid."
+    },
+    "options": [
+     "proud",
+     "nervous",
+     "lazy"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'What does she look like?' কী জানতে চায়?",
+     "en": "What does 'What does she look like?' ask about?"
+    },
+    "explain": {
+     "bn": "look like = দেখতে কেমন।",
+     "en": "look like = appearance."
+    },
+    "options": [
+     "তার স্বভাব / her character",
+     "তার চাকরি / her job",
+     "তার চেহারা / her appearance"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u12-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "was বা were লিখুন।",
+     "en": "Write was or were."
+    },
+    "explain": {
+     "bn": "we → were।",
+     "en": "we → were."
+    },
+    "target": "We ___ watching the match when the lights went out.",
+    "answer": [
+     "were"
+    ]
+   },
+   {
+    "id": "en-a2-u12-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "বন্ধনীর ক্রিয়ার সঠিক রূপ লিখুন: (rain)",
+     "en": "Write the right form: (rain)"
+    },
+    "explain": {
+     "bn": "was + -ing: raining।",
+     "en": "was + -ing: raining."
+    },
+    "target": "It was ___ when I left the office.",
+    "answer": [
+     "raining"
+    ]
+   },
+   {
+    "id": "en-a2-u12-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "they + were + -ing।",
+     "en": "they + were + -ing."
+    },
+    "options": [
+     "They were sleeping.",
+     "They was sleeping.",
+     "They were sleep."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u12-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "While + was cooking; হঠাৎ ঘটনা rang।",
+     "en": "While + was cooking; sudden event rang."
+    },
+    "options": [
+     "While I cooked, the phone was ring.",
+     "While I was cooking, the phone rang.",
+     "While I was cook, the phone rang."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u12-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটার বাবা দেখতে কেমন?",
+     "en": "Listen: what does the girl's father look like?"
+    },
+    "explain": {
+     "bn": "tall … a grey beard — লম্বা, দাড়ি।",
+     "en": "tall … a grey beard."
+    },
+    "tts": "My father is tall and he has a grey beard.",
+    "options": [
+     "short with glasses",
+     "slim with curly hair",
+     "tall with a beard"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u12-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ফোন বাজার সময় সে কী করছিল?",
+     "en": "Listen: what was he doing when the phone rang?"
+    },
+    "explain": {
+     "bn": "I was having a shower — গোসল করছিল।",
+     "en": "I was having a shower."
+    },
+    "tts": "I was having a shower when the phone rang.",
+    "options": [
+     "having a shower",
+     "having dinner",
+     "sleeping"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u12-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মা কেমন অনুভব করছিলেন?",
+     "en": "Listen: how did the mother feel?"
+    },
+    "explain": {
+     "bn": "very worried — খুব চিন্তিত।",
+     "en": "very worried."
+    },
+    "tts": "My mother was very worried because I didn't call her.",
+    "options": [
+     "proud",
+     "worried",
+     "angry"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u12-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'I was walking to school when I found a wallet. I took it to the police.' — সে মানিব্যাগটা নিজের কাছে রেখেছিল।",
+     "en": "Read: 'I was walking to school when I found a wallet. I took it to the police.' — He kept the wallet."
+    },
+    "explain": {
+     "bn": "I took it to the police — পুলিশের কাছে দিয়েছে।",
+     "en": "I took it to the police."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u12-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Tania is shy, but she is very funny with her friends.' — বন্ধুদের সাথে তানিয়া কেমন?",
+     "en": "Read: 'Tania is shy, but she is very funny with her friends.' — What is Tania like with her friends?"
+    },
+    "explain": {
+     "bn": "very funny with her friends।",
+     "en": "very funny with her friends."
+    },
+    "options": [
+     "shy",
+     "angry",
+     "funny"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি টিভি দেখছিলাম।'",
+     "en": "Write in English: 'I was in the middle of watching TV.' (start with I was)"
+    },
+    "explain": {
+     "bn": "I was + watching + TV।",
+     "en": "I was + watching + TV."
+    },
+    "answer": [
+     "I was watching TV.",
+     "I was watching TV",
+     "I was watching television."
+    ]
+   },
+   {
+    "id": "en-a2-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "চলমান কাজ + when + হঠাৎ ঘটনা।",
+     "en": "Long action + when + sudden event."
+    },
+    "answer": [
+     "I",
+     "was",
+     "sleeping",
+     "when",
+     "you",
+     "called."
+    ]
+   }
+  ]
+ }
+}

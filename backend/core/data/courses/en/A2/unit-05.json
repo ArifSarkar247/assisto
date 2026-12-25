@@ -1,0 +1,1610 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 5,
+ "id": "en-a2-u05",
+ "version": 1,
+ "title": {
+  "bn": "স্বাস্থ্য: শরীর, অসুখ ও পরামর্শ",
+  "en": "Health: the body, illness and advice"
+ },
+ "can_do": {
+  "bn": "শরীরের কোথায় ব্যথা বা কী সমস্যা তা ডাক্তার বা ফার্মেসিতে সহজ বাক্যে বলতে পারবেন; should / shouldn't দিয়ে পরামর্শ দিতে ও নিতে পারবেন; ওষুধ কখন, কতবার খেতে হবে বুঝতে পারবেন; ডেঙ্গু থেকে বাঁচার সহজ নির্দেশনা পড়তে পারবেন।",
+  "en": "Tell a doctor or a pharmacist simply where it hurts and what the problem is; give and take advice with should / shouldn't; understand when and how often to take a medicine; read simple advice about staying safe from dengue."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শরীরের অঙ্গ",
+    "en": "Words: parts of the body"
+   },
+   "intro": {
+    "bn": "ব্যথার কথা বলতে শরীরের অঙ্গের নাম লাগে। ইংরেজিতে 'my' দিয়ে বলি: My back hurts (আমার পিঠে ব্যথা) — 'the back hurts' নয়।",
+    "en": "To talk about pain you need the parts of the body. In English we use 'my': My back hurts — not 'the back hurts'."
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "head",
+     "pron_bn": "হেড",
+     "bn": "মাথা",
+     "en": "the top part of the body, with the eyes and the mouth",
+     "plural": "heads",
+     "example": {
+      "target": "My head is hot because of the fever.",
+      "bn": "জ্বরের কারণে আমার মাথা গরম।",
+      "en": "The top of my body is hot from the fever."
+     }
+    },
+    {
+     "id": "en-a2-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "back",
+     "pron_bn": "ব্যাক",
+     "bn": "পিঠ, কোমর",
+     "en": "the part of the body behind you, from the neck to the legs",
+     "plural": "backs",
+     "example": {
+      "target": "My back hurts after a long bus trip.",
+      "bn": "লম্বা বাসযাত্রার পরে আমার পিঠে ব্যথা করে.",
+      "en": "After hours on a bus I have pain behind me."
+     }
+    },
+    {
+     "id": "en-a2-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "stomach",
+     "pron_bn": "স্টমাক",
+     "bn": "পেট",
+     "en": "the part inside the body where food goes",
+     "plural": "stomachs",
+     "example": {
+      "target": "My stomach hurts after spicy food.",
+      "bn": "ঝাল খাবারের পরে আমার পেট ব্যথা করে।",
+      "en": "Hot, spicy meals give me pain inside."
+     }
+    },
+    {
+     "id": "en-a2-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "throat",
+     "pron_bn": "থ্রোট",
+     "bn": "গলা (ভেতরের অংশ)",
+     "en": "the inside of the neck, where food and air go down",
+     "plural": "throats",
+     "example": {
+      "target": "I have a sore throat.",
+      "bn": "আমার গলা ব্যথা।",
+      "en": "The inside of my neck is painful."
+     }
+    },
+    {
+     "id": "en-a2-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "tooth",
+     "pron_bn": "টুথ",
+     "bn": "দাঁত (বহুবচন: teeth)",
+     "en": "one of the hard white things in your mouth",
+     "plural": "teeth",
+     "example": {
+      "target": "I clean my teeth twice a day.",
+      "bn": "আমি দিনে দুবার দাঁত পরিষ্কার করি।",
+      "en": "Two times a day I clean my mouth."
+     }
+    },
+    {
+     "id": "en-a2-u05-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "arm",
+     "pron_bn": "আর্ম",
+     "bn": "হাত (কাঁধ থেকে কবজি)",
+     "en": "the long part of the body from the shoulder to the hand",
+     "plural": "arms",
+     "example": {
+      "target": "He broke his arm playing cricket.",
+      "bn": "ক্রিকেট খেলতে গিয়ে তার হাত ভেঙেছিল।",
+      "en": "His arm got broken in a cricket game."
+     }
+    },
+    {
+     "id": "en-a2-u05-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "leg",
+     "pron_bn": "লেগ",
+     "bn": "পা (উরু থেকে গোড়ালি)",
+     "en": "one of the two long parts of the body that you walk on",
+     "plural": "legs",
+     "example": {
+      "target": "My legs are tired after the walk.",
+      "bn": "হাঁটার পরে আমার পা ক্লান্ত।",
+      "en": "After walking I want to rest my legs."
+     }
+    },
+    {
+     "id": "en-a2-u05-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "hand",
+     "pron_bn": "হ্যান্ড",
+     "bn": "হাত (কবজি থেকে আঙুল)",
+     "en": "the part at the end of the arm with five fingers",
+     "plural": "hands",
+     "example": {
+      "target": "Wash your hands before you eat.",
+      "bn": "খাওয়ার আগে হাত ধুয়ে নিন।",
+      "en": "Clean your hands with water before a meal."
+     }
+    },
+    {
+     "id": "en-a2-u05-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "ear",
+     "pron_bn": "ইয়ার",
+     "bn": "কান",
+     "en": "one of the two parts of the head that you hear with",
+     "plural": "ears",
+     "example": {
+      "target": "My ear hurts a lot.",
+      "bn": "আমার কানে খুব ব্যথা।",
+      "en": "There is strong pain in my ear."
+     }
+    },
+    {
+     "id": "en-a2-u05-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "body",
+     "pron_bn": "বডি",
+     "bn": "শরীর",
+     "en": "all of a person, from the head to the feet",
+     "plural": "bodies",
+     "example": {
+      "target": "Exercise is good for your body.",
+      "bn": "ব্যায়াম শরীরের জন্য ভালো।",
+      "en": "Moving and playing sport helps all of you."
+     }
+    },
+    {
+     "id": "en-a2-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "break",
+     "pron_bn": "ব্রেক",
+     "bn": "ভাঙা",
+     "en": "to make something go into pieces",
+     "conj": {
+      "base": "break",
+      "s3": "breaks",
+      "ing": "breaking",
+      "past": "broke"
+     },
+     "forms": [
+      "broke",
+      "broken"
+     ],
+     "example": {
+      "target": "He broke his leg in a football match.",
+      "bn": "ফুটবল খেলতে গিয়ে তার পা ভেঙেছিল।",
+      "en": "His leg cracked during a football game."
+     }
+    },
+    {
+     "id": "en-a2-u05-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "wash",
+     "pron_bn": "ওয়াশ",
+     "bn": "ধোয়া",
+     "en": "to clean with water and soap",
+     "conj": {
+      "base": "wash",
+      "s3": "washes",
+      "ing": "washing",
+      "past": "washed"
+     },
+     "example": {
+      "target": "I washed my hands with soap.",
+      "bn": "আমি সাবান দিয়ে হাত ধুয়েছিলাম।",
+      "en": "I cleaned my hands with soap."
+     }
+    },
+    {
+     "id": "en-a2-u05-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "soap",
+     "pron_bn": "সোপ",
+     "bn": "সাবান",
+     "en": "a thing you use with water to clean your body",
+     "plural": "-",
+     "example": {
+      "target": "Wash your hands with soap and water.",
+      "bn": "সাবান-পানি দিয়ে হাত ধুয়ে নিন।",
+      "en": "Clean your hands well with soap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অসুখ, ওষুধ ও সুস্থ থাকা",
+    "en": "Words: illness, medicine and staying healthy"
+   },
+   "intro": {
+    "bn": "ডাক্তার ও ফার্মেসিতে এই শব্দগুলো সবসময় লাগে। ওষুধের পাতায় লেখা থাকে: twice a day (দিনে দুবার), after meals (খাওয়ার পরে)।",
+    "en": "You always need these words at a doctor's or a pharmacy. A medicine label says: twice a day, after meals."
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "stomach ache",
+     "pron_bn": "স্টমাক এক",
+     "bn": "পেটব্যথা",
+     "en": "pain in your stomach",
+     "plural": "stomach aches",
+     "example": {
+      "target": "I have a stomach ache after the street food.",
+      "bn": "রাস্তার খাবার খেয়ে আমার পেটব্যথা।",
+      "en": "The food from the road gave me pain inside."
+     }
+    },
+    {
+     "id": "en-a2-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "toothache",
+     "pron_bn": "টুথএক",
+     "bn": "দাঁতব্যথা",
+     "en": "pain in a tooth",
+     "plural": "toothaches",
+     "example": {
+      "target": "I have a toothache, so I'm going to the dentist.",
+      "bn": "আমার দাঁতব্যথা, তাই দাঁতের ডাক্তারের কাছে যাচ্ছি।",
+      "en": "One of my teeth is painful, so I'm going to the dentist."
+     }
+    },
+    {
+     "id": "en-a2-u05-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "dentist",
+     "pron_bn": "ডেন্টিস্ট",
+     "bn": "দাঁতের ডাক্তার",
+     "en": "a doctor for teeth",
+     "plural": "dentists",
+     "example": {
+      "target": "The dentist checked my teeth.",
+      "bn": "দাঁতের ডাক্তার আমার দাঁত পরীক্ষা করলেন।",
+      "en": "The doctor for teeth looked in my mouth."
+     }
+    },
+    {
+     "id": "en-a2-u05-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "temperature",
+     "pron_bn": "টেম্পারেচার",
+     "bn": "শরীরের তাপ, জ্বর",
+     "en": "how hot your body is; a high one is a fever",
+     "plural": "temperatures",
+     "example": {
+      "target": "The nurse took my temperature.",
+      "bn": "নার্স আমার জ্বর মাপলেন।",
+      "en": "The nurse checked how hot my body was."
+     }
+    },
+    {
+     "id": "en-a2-u05-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "tablet",
+     "pron_bn": "ট্যাবলেট",
+     "bn": "ট্যাবলেট, বড়ি",
+     "en": "a small hard piece of medicine that you swallow",
+     "plural": "tablets",
+     "example": {
+      "target": "Take one tablet after meals.",
+      "bn": "খাওয়ার পরে একটা ট্যাবলেট খাবেন।",
+      "en": "Swallow one small piece of medicine after food."
+     }
+    },
+    {
+     "id": "en-a2-u05-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "prescription",
+     "pron_bn": "প্রেসক্রিপশন",
+     "bn": "ব্যবস্থাপত্র, প্রেসক্রিপশন",
+     "en": "a paper from a doctor that says which medicine to take",
+     "plural": "prescriptions",
+     "example": {
+      "target": "Show the prescription at the pharmacy.",
+      "bn": "ফার্মেসিতে প্রেসক্রিপশনটা দেখান।",
+      "en": "Give the doctor's paper to the pharmacy."
+     }
+    },
+    {
+     "id": "en-a2-u05-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "mosquito",
+     "pron_bn": "মসকিটো",
+     "bn": "মশা",
+     "en": "a small flying insect that bites; some carry dengue",
+     "plural": "mosquitoes",
+     "example": {
+      "target": "Mosquitoes bite in the evening.",
+      "bn": "সন্ধ্যায় মশা কামড়ায়।",
+      "en": "These small flying insects bite after the sun goes down."
+     }
+    },
+    {
+     "id": "en-a2-u05-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "dengue",
+     "pron_bn": "ডেঙ্গু",
+     "bn": "ডেঙ্গু জ্বর",
+     "en": "an illness with a high fever that mosquitoes carry",
+     "plural": "-",
+     "example": {
+      "target": "Dengue is common in the rainy season.",
+      "bn": "বর্ষাকালে ডেঙ্গু বেশি হয়।",
+      "en": "This mosquito illness happens a lot in the monsoon."
+     }
+    },
+    {
+     "id": "en-a2-u05-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "bite",
+     "pron_bn": "বাইট",
+     "bn": "কামড়ানো",
+     "en": "to cut into something with your teeth",
+     "conj": {
+      "base": "bite",
+      "s3": "bites",
+      "ing": "biting",
+      "past": "bit"
+     },
+     "forms": [
+      "bitten"
+     ],
+     "example": {
+      "target": "A mosquito bit me on the arm.",
+      "bn": "একটা মশা আমার হাতে কামড়েছিল।",
+      "en": "A small flying insect cut into my arm."
+     }
+    },
+    {
+     "id": "en-a2-u05-n10",
+     "type": "word",
+     "pos": "adj",
+     "target": "common",
+     "pron_bn": "কমন",
+     "bn": "সাধারণ, প্রায়ই হয় এমন",
+     "en": "happening often or found in many places",
+     "example": {
+      "target": "Colds are common in winter.",
+      "bn": "শীতে ঠান্ডা লাগা সাধারণ ব্যাপার।",
+      "en": "Lots of people get a cold in the cold season."
+     }
+    },
+    {
+     "id": "en-a2-u05-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "spicy",
+     "pron_bn": "স্পাইসি",
+     "bn": "ঝাল, মসলাদার",
+     "en": "with a lot of hot taste, like chilli",
+     "example": {
+      "target": "This curry is very spicy.",
+      "bn": "এই তরকারিটা খুব ঝাল।",
+      "en": "This dish has a lot of hot taste."
+     }
+    },
+    {
+     "id": "en-a2-u05-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "healthy",
+     "pron_bn": "হেলদি",
+     "bn": "স্বাস্থ্যকর, সুস্থ",
+     "en": "good for your body; also, well and strong",
+     "example": {
+      "target": "Fruit and vegetables are healthy.",
+      "bn": "ফল আর সবজি স্বাস্থ্যকর।",
+      "en": "Fruit and vegetables are good for your body."
+     }
+    },
+    {
+     "id": "en-a2-u05-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "dizzy",
+     "pron_bn": "ডিজি",
+     "bn": "মাথা ঘোরা",
+     "en": "feeling that everything is turning around you",
+     "example": {
+      "target": "I feel dizzy in the hot sun.",
+      "bn": "কড়া রোদে আমার মাথা ঘোরে।",
+      "en": "In the strong sun everything seems to turn round."
+     }
+    },
+    {
+     "id": "en-a2-u05-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "exercise",
+     "pron_bn": "এক্সারসাইজ",
+     "bn": "ব্যায়াম",
+     "en": "moving your body to stay strong, like walking or sport",
+     "plural": "-",
+     "example": {
+      "target": "I do some exercise every morning.",
+      "bn": "আমি প্রতিদিন সকালে কিছু ব্যায়াম করি।",
+      "en": "Each morning I move my body to stay strong."
+     }
+    },
+    {
+     "id": "en-a2-u05-n15",
+     "type": "word",
+     "pos": "verb",
+     "target": "get better",
+     "pron_bn": "গেট বেটার",
+     "bn": "সেরে ওঠা, ভালো হওয়া",
+     "en": "to become healthy again after an illness",
+     "conj": {
+      "base": "get better",
+      "s3": "gets better",
+      "ing": "getting better",
+      "past": "got better"
+     },
+     "example": {
+      "target": "I hope you get better soon.",
+      "bn": "আশা করি তুমি শিগগির সেরে উঠবে।",
+      "en": "I want you to be well again in a short time."
+     }
+    },
+    {
+     "id": "en-a2-u05-n16",
+     "type": "word",
+     "pos": "adv",
+     "target": "twice",
+     "pron_bn": "টোয়াইস",
+     "bn": "দুবার",
+     "en": "two times",
+     "example": {
+      "target": "Take this medicine twice a day.",
+      "bn": "এই ওষুধ দিনে দুবার খাবেন।",
+      "en": "Use this medicine two times daily."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ডাক্তারের কাছে ও পরামর্শ",
+    "en": "Phrases: at the doctor's and giving advice"
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How are you feeling today?",
+     "pron_bn": "হাউ আর ইউ ফিলিং টুডে",
+     "bn": "আজ কেমন লাগছে?",
+     "en": "Is your health better or worse today?",
+     "example": {
+      "target": "Good morning, Rafi. How are you feeling today?",
+      "bn": "শুভ সকাল, রাফি। আজ কেমন লাগছে?",
+      "en": "Good morning, Rafi. Is your health better or worse today?"
+     }
+    },
+    {
+     "id": "en-a2-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I don't feel well.",
+     "pron_bn": "আই ডোন্ট ফিল ওয়েল",
+     "bn": "আমার শরীরটা ভালো লাগছে না।",
+     "en": "I am not healthy today.",
+     "example": {
+      "target": "I don't feel well, so I'm going home.",
+      "bn": "শরীরটা ভালো লাগছে না, তাই বাসায় যাচ্ছি।",
+      "en": "I am not healthy today, so I'm going home."
+     }
+    },
+    {
+     "id": "en-a2-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It hurts here.",
+     "pron_bn": "ইট হার্টস হিয়ার",
+     "bn": "এখানে ব্যথা করে।",
+     "en": "I have pain in this place.",
+     "example": {
+      "target": "Doctor, it hurts here, on the left.",
+      "bn": "ডাক্তার সাহেব, এখানে ব্যথা করে, বাঁ দিকে।",
+      "en": "Doctor, I have pain in this place, on the left."
+     }
+    },
+    {
+     "id": "en-a2-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You should rest.",
+     "pron_bn": "ইউ শুড রেস্ট",
+     "bn": "আপনার বিশ্রাম নেওয়া উচিত।",
+     "en": "My advice is to stop and relax.",
+     "example": {
+      "target": "You have a fever. You should rest.",
+      "bn": "আপনার জ্বর। আপনার বিশ্রাম নেওয়া উচিত।",
+      "en": "Your body is hot. My advice is to stop and relax."
+     }
+    },
+    {
+     "id": "en-a2-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You shouldn't eat street food.",
+     "pron_bn": "ইউ শুডন্ট ইট স্ট্রিট ফুড",
+     "bn": "আপনার রাস্তার খাবার খাওয়া উচিত নয়।",
+     "en": "My advice is: do not eat food from the road.",
+     "example": {
+      "target": "Your stomach hurts, so you shouldn't eat street food.",
+      "bn": "আপনার পেট ব্যথা, তাই রাস্তার খাবার খাওয়া উচিত নয়।",
+      "en": "Your stomach is painful, so do not eat food from the road."
+     }
+    },
+    {
+     "id": "en-a2-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Why don't you see a doctor?",
+     "pron_bn": "হোয়াই ডোন্ট ইউ সি আ ডক্টর",
+     "bn": "ডাক্তার দেখাচ্ছ না কেন? (পরামর্শ)",
+     "en": "a friendly idea: why not visit a doctor?",
+     "example": {
+      "target": "You have a bad cough. Why don't you see a doctor?",
+      "bn": "তোমার খুব কাশি। ডাক্তার দেখাচ্ছ না কেন?",
+      "en": "Your cough is bad. Why not visit a doctor?"
+     }
+    },
+    {
+     "id": "en-a2-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "after meals",
+     "pron_bn": "আফটার মিলস",
+     "bn": "খাওয়ার পরে",
+     "en": "when you finish eating",
+     "example": {
+      "target": "Take two tablets after meals.",
+      "bn": "খাওয়ার পরে দুটো ট্যাবলেট খাবেন।",
+      "en": "Swallow two tablets when you finish eating."
+     }
+    },
+    {
+     "id": "en-a2-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Get well soon!",
+     "pron_bn": "গেট ওয়েল সুন",
+     "bn": "তাড়াতাড়ি সুস্থ হয়ে ওঠো!",
+     "en": "I hope you are healthy again quickly!",
+     "example": {
+      "target": "I'm sorry you are sick. Get well soon!",
+      "bn": "তুমি অসুস্থ শুনে খারাপ লাগছে। তাড়াতাড়ি সুস্থ হয়ে ওঠো!",
+      "en": "I'm sad you are ill. I hope you are healthy again quickly!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: সমস্যা বলা ও পরামর্শ দেওয়া",
+    "en": "Sentences: saying the problem and giving advice"
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I have had a fever since Monday.",
+     "pron_bn": "আই হ্যাভ হ্যাড আ ফিভার সিন্স মানডে",
+     "bn": "সোমবার থেকে আমার জ্বর।",
+     "en": "My body has been hot from Monday until now.",
+     "example": {
+      "target": "Doctor, I have had a fever since Monday.",
+      "bn": "ডাক্তার সাহেব, সোমবার থেকে আমার জ্বর।",
+      "en": "Doctor, my body has been hot from Monday until now."
+     }
+    },
+    {
+     "id": "en-a2-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You should drink a lot of water.",
+     "pron_bn": "ইউ শুড ড্রিংক আ লট অফ ওয়াটার",
+     "bn": "আপনার প্রচুর পানি পান করা উচিত।",
+     "en": "My advice is to have many glasses of water.",
+     "example": {
+      "target": "It's very hot, so you should drink a lot of water.",
+      "bn": "খুব গরম, তাই আপনার প্রচুর পানি পান করা উচিত।",
+      "en": "The weather is hot, so my advice is to have many glasses of water."
+     }
+    },
+    {
+     "id": "en-a2-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You shouldn't go to work today.",
+     "pron_bn": "ইউ শুডন্ট গো টু ওয়ার্ক টুডে",
+     "bn": "আজ আপনার কাজে যাওয়া উচিত নয়।",
+     "en": "My advice is: do not go to your job today.",
+     "example": {
+      "target": "You have a high fever. You shouldn't go to work today.",
+      "bn": "আপনার অনেক জ্বর। আজ কাজে যাওয়া উচিত নয়।",
+      "en": "Your temperature is high. Do not go to your job today."
+     }
+    },
+    {
+     "id": "en-a2-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Take one tablet three times a day.",
+     "pron_bn": "টেক ওয়ান ট্যাবলেট থ্রি টাইমস আ ডে",
+     "bn": "দিনে তিনবার একটা করে ট্যাবলেট খাবেন।",
+     "en": "Swallow a tablet in the morning, at midday and at night.",
+     "example": {
+      "target": "Take one tablet three times a day for five days.",
+      "bn": "পাঁচ দিন দিনে তিনবার একটা করে ট্যাবলেট খাবেন।",
+      "en": "Swallow a tablet in the morning, at midday and at night for five days."
+     }
+    },
+    {
+     "id": "en-a2-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Should I come back next week?",
+     "pron_bn": "শুড আই কাম ব্যাক নেক্সট উইক",
+     "bn": "আমি কি আগামী সপ্তাহে আবার আসব?",
+     "en": "Is it a good idea to see you again in seven days?",
+     "example": {
+      "target": "Thank you, doctor. Should I come back next week?",
+      "bn": "ধন্যবাদ, ডাক্তার সাহেব। আমি কি আগামী সপ্তাহে আবার আসব?",
+      "en": "Thanks, doctor. Is it a good idea to see you again in seven days?"
+     }
+    },
+    {
+     "id": "en-a2-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My little sister has dengue.",
+     "pron_bn": "মাই লিটল সিস্টার হ্যাজ ডেঙ্গু",
+     "bn": "আমার ছোট বোনের ডেঙ্গু হয়েছে।",
+     "en": "The youngest girl in my family is ill with dengue.",
+     "example": {
+      "target": "My little sister has dengue, so she is in hospital.",
+      "bn": "আমার ছোট বোনের ডেঙ্গু, তাই সে হাসপাতালে।",
+      "en": "The youngest girl in my family is ill with dengue, so she is in hospital."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: পরামর্শ — should, shouldn't, Why don't you …?",
+    "en": "Grammar: advice — should, shouldn't, Why don't you …?"
+   },
+   "explain": {
+    "bn": "১) পরামর্শ দিতে should + ক্রিয়ার মূল রূপ: You should rest. She should see a doctor। বাংলায় '… করা উচিত'। should-এর পরে to বসে না, আর he/she-র পরেও should একই থাকে: 'He should to go' বা 'He shoulds go' ভুল।\n২) না-বাচক: shouldn't (= should not) + মূল রূপ: You shouldn't eat street food।\n৩) প্রশ্ন: Should I …? What should I do? — উত্তর: Yes, you should. / No, you shouldn't।\n৪) নরম পরামর্শ: Why don't you …? (Why don't you take a rest?) বা Maybe you should …।\n৫) ওষুধের নির্দেশে হুকুমের রূপ (imperative): Take one tablet. Don't drink cold water। কর্তা ছাড়া, মূল রূপ দিয়ে শুরু।\n৬) কতবার: once a day (দিনে একবার), twice a day (দুবার), three times a day (তিনবার)।",
+    "en": "1) To give advice use should + base form: You should rest. She should see a doctor. Bangla says '… kora uchit'. No to after should, and should stays the same after he/she: 'He should to go' or 'He shoulds go' is wrong.\n2) Negative: shouldn't (= should not) + base form: You shouldn't eat street food.\n3) Questions: Should I …? What should I do? — answers: Yes, you should. / No, you shouldn't.\n4) Softer advice: Why don't you …? (Why don't you take a rest?) or Maybe you should ….\n5) Medicine instructions use the imperative: Take one tablet. Don't drink cold water. No subject; start with the base form.\n6) How often: once a day, twice a day, three times a day."
+   },
+   "table": [
+    [
+     "advice",
+     "should + base form",
+     "You should rest. He should drink water."
+    ],
+    [
+     "negative",
+     "shouldn't + base form",
+     "You shouldn't eat street food."
+    ],
+    [
+     "soft advice",
+     "Why don't you + base form?",
+     "Why don't you see a doctor?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "you should · he should",
+     "pron_bn": "ইউ শুড · হি শুড",
+     "bn": "পরামর্শ: should + মূল রূপ (… করা উচিত); he/she-র পরেও should",
+     "en": "advice: should + the base form, the same for every person",
+     "example": {
+      "target": "He should see a dentist.",
+      "bn": "তার দাঁতের ডাক্তার দেখানো উচিত।",
+      "en": "My advice for him is a visit to a doctor for teeth."
+     }
+    },
+    {
+     "id": "en-a2-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "you shouldn't",
+     "pron_bn": "ইউ শুডন্ট",
+     "bn": "না-বাচক পরামর্শ: … করা উচিত নয়",
+     "en": "negative advice: should not + base form",
+     "example": {
+      "target": "You shouldn't drink cold water with a sore throat.",
+      "bn": "গলা ব্যথায় ঠান্ডা পানি পান করা উচিত নয়।",
+      "en": "With a painful throat, do not have cold water."
+     }
+    },
+    {
+     "id": "en-a2-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What should I do?",
+     "pron_bn": "হোয়াট শুড আই ডু",
+     "bn": "আমার কী করা উচিত?",
+     "en": "Please give me some advice. What is best?",
+     "example": {
+      "target": "I can't sleep at night. What should I do?",
+      "bn": "রাতে ঘুমাতে পারি না। আমার কী করা উচিত?",
+      "en": "I can't get any sleep at night. What is best for me?"
+     }
+    },
+    {
+     "id": "en-a2-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "once a day · three times a day",
+     "pron_bn": "ওয়ান্স আ ডে · থ্রি টাইমস আ ডে",
+     "bn": "দিনে একবার · দিনে তিনবার",
+     "en": "how often: one time or three times daily",
+     "example": {
+      "target": "Take this tablet once a day, at night.",
+      "bn": "এই ট্যাবলেট দিনে একবার, রাতে খাবেন।",
+      "en": "Swallow this tablet one time daily, at night."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "should বা shouldn't লিখুন।",
+      "en": "Write should or shouldn't."
+     },
+     "explain": {
+      "bn": "জ্বর হলে স্কুলে যাওয়া উচিত নয়: shouldn't।",
+      "en": "With a fever, school is not a good idea: shouldn't."
+     },
+     "target": "You have a fever. You ___ go to school today.",
+     "answer": [
+      "shouldn't"
+     ]
+    },
+    {
+     "id": "en-a2-u05-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "should + মূল রূপ; to বা -s নয়।",
+      "en": "should + base form; no to, no -s."
+     },
+     "options": [
+      "She should to rest.",
+      "She shoulds rest.",
+      "She should rest."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "প্রশ্ন: What + should + I + মূল রূপ।",
+      "en": "Question: What + should + I + base form."
+     },
+     "options": [
+      "What should I do?",
+      "What I should do?",
+      "What should I to do?"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u05-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "নরম পরামর্শ: Why don't you …?",
+      "en": "Soft advice: Why don't you …?"
+     },
+     "target": "Why ___ you see a doctor?",
+     "answer": [
+      "don't"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ডেঙ্গু থেকে নিরাপদ থাকুন",
+    "en": "Reading: stay safe from dengue"
+   },
+   "text": {
+    "target": "STAY SAFE FROM DENGUE\nDengue is common in Bangladesh in the rainy season, from June to October. Mosquitoes carry it, and they usually bite in the early morning and in the evening.\nWhat should you do?\n- Don't keep water in old pots, tyres or flower pots. Mosquitoes grow in clean, still water.\n- Sleep under a mosquito net, also in the day.\n- Wear long sleeves and long trousers.\nWhen should you see a doctor?\nYou should see a doctor at once if you have a high fever, a bad headache, pain behind the eyes or red spots on the skin. Drink a lot of water, juice and saline. You shouldn't take painkillers without a doctor's advice.",
+    "bn": "ডেঙ্গু থেকে নিরাপদ থাকুন\nবাংলাদেশে বর্ষাকালে, জুন থেকে অক্টোবর, ডেঙ্গু বেশি হয়। মশা এটা ছড়ায়, আর সাধারণত ভোরে ও সন্ধ্যায় কামড়ায়।\nকী করবেন?\n- পুরোনো পাত্র, টায়ার বা ফুলের টবে পানি জমতে দেবেন না। পরিষ্কার, জমা পানিতে মশা জন্মায়।\n- মশারির নিচে ঘুমান, দিনেও।\n- লম্বা হাতার জামা আর লম্বা প্যান্ট পরুন।\nকখন ডাক্তার দেখাবেন?\nঅনেক জ্বর, খুব মাথাব্যথা, চোখের পেছনে ব্যথা বা চামড়ায় লাল দাগ হলে সাথে সাথে ডাক্তার দেখান। প্রচুর পানি, জুস আর স্যালাইন খান। ডাক্তারের পরামর্শ ছাড়া ব্যথার ওষুধ খাবেন না।",
+    "en": "Dengue comes with the rainy season (June to October). Do not keep still water, sleep under a mosquito net and wear long clothes. See a doctor at once for a high fever, a bad headache, eye pain or red spots; drink lots of fluids and take no painkillers without advice."
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "mosquito net",
+     "pron_bn": "মসকিটো নেট",
+     "bn": "মশারি",
+     "en": "a thin cloth over a bed that stops mosquitoes",
+     "plural": "mosquito nets",
+     "example": {
+      "target": "Please sleep under a mosquito net.",
+      "bn": "দয়া করে মশারির নিচে ঘুমান।",
+      "en": "Please use the thin cloth over the bed at night."
+     }
+    },
+    {
+     "id": "en-a2-u05-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "skin",
+     "pron_bn": "স্কিন",
+     "bn": "চামড়া, ত্বক",
+     "en": "the outside of the body",
+     "plural": "-",
+     "example": {
+      "target": "The sun is bad for your skin.",
+      "bn": "রোদ ত্বকের জন্য খারাপ।",
+      "en": "Strong sun hurts the outside of your body."
+     }
+    },
+    {
+     "id": "en-a2-u05-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at once",
+     "pron_bn": "অ্যাট ওয়ান্স",
+     "bn": "সাথে সাথে, এখনই",
+     "en": "immediately, now",
+     "example": {
+      "target": "You have a high fever. See a doctor at once.",
+      "bn": "আপনার অনেক জ্বর। সাথে সাথে ডাক্তার দেখান।",
+      "en": "Your temperature is high. Visit a doctor now."
+     }
+    },
+    {
+     "id": "en-a2-u05-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "saline",
+     "pron_bn": "স্যালাইন",
+     "bn": "স্যালাইন (খাবার স্যালাইন)",
+     "en": "water with salt and sugar that you drink when you are ill",
+     "plural": "-",
+     "example": {
+      "target": "Drink saline when you have a stomach ache.",
+      "bn": "পেটব্যথা হলে স্যালাইন খান।",
+      "en": "Have salt and sugar water when your stomach hurts."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মশা সাধারণত দুপুরে কামড়ায়।",
+      "en": "Mosquitoes usually bite at midday."
+     },
+     "explain": {
+      "bn": "they usually bite in the early morning and in the evening — ভোরে ও সন্ধ্যায়।",
+      "en": "they usually bite in the early morning and in the evening."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মশা কোথায় জন্মায়?",
+      "en": "Where do mosquitoes grow?"
+     },
+     "explain": {
+      "bn": "Mosquitoes grow in clean, still water।",
+      "en": "Mosquitoes grow in clean, still water."
+     },
+     "options": [
+      "in hot sand",
+      "in clean, still water",
+      "in dry clothes"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u05-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ডাক্তারের পরামর্শ ছাড়া ব্যথার ওষুধ খাওয়া উচিত নয়।",
+      "en": "You shouldn't take painkillers without a doctor's advice."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: You shouldn't take painkillers without a doctor's advice।",
+      "en": "The text says so."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ডাক্তারের চেম্বারে",
+    "en": "Listening: at the doctor's"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning. What's the matter?",
+     "bn": "শুভ সকাল। কী সমস্যা?",
+     "en": "Good morning. What is wrong?"
+    },
+    {
+     "spk": "B",
+     "text": "I don't feel well, doctor. I have a sore throat and a high temperature.",
+     "bn": "শরীরটা ভালো না, ডাক্তার সাহেব। গলা ব্যথা আর অনেক জ্বর।",
+     "en": "I am ill, doctor. My throat is painful and my body is very hot."
+    },
+    {
+     "spk": "A",
+     "text": "How long have you had the fever?",
+     "bn": "কত দিন ধরে জ্বর?",
+     "en": "From when is your body hot?"
+    },
+    {
+     "spk": "B",
+     "text": "Since Sunday. And I feel dizzy.",
+     "bn": "রবিবার থেকে। আর মাথা ঘোরে।",
+     "en": "From Sunday. Also everything turns round."
+    },
+    {
+     "spk": "A",
+     "text": "OK. Take one tablet three times a day, after meals. You should drink a lot of water and rest.",
+     "bn": "ঠিক আছে। দিনে তিনবার খাওয়ার পরে একটা করে ট্যাবলেট খাবেন। প্রচুর পানি পান করুন আর বিশ্রাম নিন।",
+     "en": "Fine. Swallow a tablet after each of your three meals. Have lots of water and relax."
+    },
+    {
+     "spk": "B",
+     "text": "Should I go to work tomorrow?",
+     "bn": "আগামীকাল কি কাজে যাব?",
+     "en": "Is my job OK for tomorrow?"
+    },
+    {
+     "spk": "A",
+     "text": "No, you shouldn't. Stay at home for three days. If the fever is still high, come back on Thursday.",
+     "bn": "না, যাবেন না। তিন দিন বাসায় থাকুন। জ্বর তখনো বেশি থাকলে বৃহস্পতিবার আবার আসবেন।",
+     "en": "No. Be at home for three days. If your temperature is still high, see me again on Thursday."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u05-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "sore",
+     "pron_bn": "সোর",
+     "bn": "ব্যথাযুক্ত, টনটনে",
+     "en": "painful, often because of an illness",
+     "example": {
+      "target": "I have a sore throat and a cough.",
+      "bn": "আমার গলা ব্যথা আর কাশি।",
+      "en": "My throat is painful and I cough."
+     }
+    },
+    {
+     "id": "en-a2-u05-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How long have you had …?",
+     "pron_bn": "হাউ লং হ্যাভ ইউ হ্যাড",
+     "bn": "কত দিন ধরে … আছে?",
+     "en": "From what time have you had this problem?",
+     "example": {
+      "target": "How long have you had the cough?",
+      "bn": "কত দিন ধরে কাশি?",
+      "en": "From what time have you had this cough?"
+     }
+    },
+    {
+     "id": "en-a2-u05-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Stay at home.",
+     "pron_bn": "স্টে অ্যাট হোম",
+     "bn": "বাসায় থাকুন।",
+     "en": "Remain in your house.",
+     "example": {
+      "target": "You have a fever. Stay at home.",
+      "bn": "আপনার জ্বর। বাসায় থাকুন।",
+      "en": "Your temperature is high. Remain in your house."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রোগীর কী কী সমস্যা?",
+      "en": "Listen: what are the patient's problems?"
+     },
+     "explain": {
+      "bn": "a sore throat and a high temperature — গলা ব্যথা ও জ্বর।",
+      "en": "a sore throat and a high temperature."
+     },
+     "tts": "I don't feel well, doctor. I have a sore throat and a high temperature.",
+     "options": [
+      "a toothache and a cough",
+      "a stomach ache",
+      "a sore throat and a fever"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কতবার ট্যাবলেট খেতে হবে?",
+      "en": "Listen: how often should the patient take the tablet?"
+     },
+     "explain": {
+      "bn": "three times a day — দিনে তিনবার।",
+      "en": "three times a day."
+     },
+     "tts": "OK. Take one tablet three times a day, after meals. You should drink a lot of water and rest.",
+     "options": [
+      "three times a day",
+      "once a day",
+      "twice a day"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রোগী কত দিন বাসায় থাকবে?",
+      "en": "Listen: how many days should the patient stay at home?"
+     },
+     "explain": {
+      "bn": "Stay at home for three days — তিন দিন।",
+      "en": "Stay at home for three days."
+     },
+     "tts": "No, you shouldn't. Stay at home for three days. If the fever is still high, come back on Thursday.",
+     "options": [
+      "one day",
+      "three days",
+      "a week"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: অসুস্থ বন্ধুকে পরামর্শের মেসেজ",
+    "en": "Writing: a message with advice for a sick friend"
+   },
+   "task": {
+    "bn": "আপনার বন্ধুর জ্বর আর গলা ব্যথা। তাকে একটা মেসেজ লিখুন (প্রায় ৫০ শব্দ): দুঃখ প্রকাশ করুন, should দিয়ে দুটো পরামর্শ, shouldn't দিয়ে একটা পরামর্শ, ডাক্তার দেখানোর কথা (Why don't you …?), আর শেষে শুভকামনা।",
+    "en": "Your friend has a fever and a sore throat. Write a message (about 50 words): say you are sorry, give two pieces of advice with should, one with shouldn't, suggest a doctor (Why don't you …?), and finish with good wishes."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "sorry"
+     ],
+     "bn": "দুঃখ প্রকাশ",
+     "en": "You said sorry"
+    },
+    {
+     "any": [
+      "you should"
+     ],
+     "bn": "should দিয়ে পরামর্শ",
+     "en": "Advice with should"
+    },
+    {
+     "any": [
+      "shouldn't",
+      "should not"
+     ],
+     "bn": "shouldn't দিয়ে পরামর্শ",
+     "en": "Advice with shouldn't"
+    },
+    {
+     "any": [
+      "why don't you",
+      "see a doctor",
+      "go to the doctor"
+     ],
+     "bn": "ডাক্তারের পরামর্শ",
+     "en": "You suggested a doctor"
+    },
+    {
+     "any": [
+      "get well soon",
+      "feel better",
+      "take care"
+     ],
+     "bn": "শুভকামনা",
+     "en": "Good wishes"
+    }
+   ],
+   "model": {
+    "target": "Hi Tasnim, I'm sorry you are sick! You should stay in bed and rest. You should drink a lot of warm water and lemon tea. You shouldn't eat cold or spicy food. If the fever is still high tomorrow, why don't you see a doctor? I can come with you. Get well soon! Anika",
+    "bn": "হাই তাসনিম, তুমি অসুস্থ শুনে খারাপ লাগছে! তোমার বিছানায় থেকে বিশ্রাম নেওয়া উচিত। প্রচুর গরম পানি আর লেবু-চা খাওয়া উচিত। ঠান্ডা বা ঝাল খাবার খাওয়া উচিত নয়। আগামীকালও জ্বর বেশি থাকলে ডাক্তার দেখাচ্ছ না কেন? আমি তোমার সাথে যেতে পারি। তাড়াতাড়ি সুস্থ হয়ে ওঠো! আনিকা",
+    "en": "Anika tells sick Tasnim to rest, drink warm water and lemon tea, avoid cold and spicy food, and see a doctor if the fever stays; she offers to go with her and wishes her well."
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You should stay in bed and rest.",
+     "pron_bn": "ইউ শুড স্টে ইন বেড অ্যান্ড রেস্ট",
+     "bn": "তোমার বিছানায় থেকে বিশ্রাম নেওয়া উচিত।",
+     "en": "My advice is to lie down and relax.",
+     "example": {
+      "target": "You have a fever, so you should stay in bed and rest.",
+      "bn": "তোমার জ্বর, তাই বিছানায় থেকে বিশ্রাম নেওয়া উচিত।",
+      "en": "Your temperature is high, so my advice is to lie down and relax."
+     }
+    },
+    {
+     "id": "en-a2-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I can come with you to the doctor.",
+     "pron_bn": "আই ক্যান কাম উইথ ইউ টু দ্য ডক্টর",
+     "bn": "আমি তোমার সাথে ডাক্তারের কাছে যেতে পারি।",
+     "en": "It is OK for me to go to the doctor together with you.",
+     "example": {
+      "target": "If you want, I can come with you to the doctor.",
+      "bn": "চাইলে আমি তোমার সাথে ডাক্তারের কাছে যেতে পারি।",
+      "en": "If you like, it is OK for me to go to the doctor together with you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u05-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ডাক্তারকে সমস্যা বলা",
+    "en": "Speaking: telling the doctor the problem"
+   },
+   "task": {
+    "bn": "জোরে বলুন (আপনি রোগী): শরীরের কোথায় ব্যথা বলুন, কবে থেকে (since …), আর কী কী লক্ষণ (জ্বর, মাথা ঘোরা, কাশি); তারপর ডাক্তারকে দুটো প্রশ্ন করুন: Should I …? আর How often should I take the medicine?",
+    "en": "Say aloud (you are the patient): say where it hurts, since when (since …) and your symptoms (fever, dizzy, cough); then ask the doctor two questions: Should I …? and How often should I take the medicine?"
+   },
+   "checks": [
+    {
+     "any": [
+      "hurts",
+      "pain",
+      "ache",
+      "sore"
+     ],
+     "bn": "কোথায় ব্যথা বলেছেন",
+     "en": "You said where it hurts"
+    },
+    {
+     "any": [
+      "since",
+      "days",
+      "yesterday",
+      "last night"
+     ],
+     "bn": "কবে থেকে বলেছেন",
+     "en": "You said since when"
+    },
+    {
+     "any": [
+      "fever",
+      "temperature",
+      "dizzy",
+      "cough",
+      "headache"
+     ],
+     "bn": "লক্ষণ বলেছেন",
+     "en": "You named symptoms"
+    },
+    {
+     "any": [
+      "should i"
+     ],
+     "bn": "Should I …? প্রশ্ন",
+     "en": "A Should I …? question"
+    },
+    {
+     "any": [
+      "how often",
+      "how many"
+     ],
+     "bn": "ওষুধ কতবার জিজ্ঞেস করেছেন",
+     "en": "You asked how often"
+    }
+   ],
+   "model": {
+    "target": "Good morning, doctor. My stomach hurts here, on the right. I've had the pain since yesterday. I also have a fever and I feel dizzy. Should I stop eating rice? How often should I take the medicine?",
+    "bn": "শুভ সকাল, ডাক্তার সাহেব। আমার পেটে এখানে ব্যথা, ডান দিকে। গতকাল থেকে ব্যথা। আমার জ্বরও আছে আর মাথা ঘোরে। আমি কি ভাত খাওয়া বন্ধ রাখব? ওষুধটা কতবার খাব?",
+    "en": "The patient says the stomach hurts on the right since yesterday, with a fever and dizziness, and asks about rice and how often to take the medicine."
+   },
+   "items": [
+    {
+     "id": "en-a2-u05-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How often should I take it?",
+     "pron_bn": "হাউ অফেন শুড আই টেক ইট",
+     "bn": "এটা কতবার খাব?",
+     "en": "How many times a day is this medicine for?",
+     "example": {
+      "target": "Thank you, doctor. How often should I take it?",
+      "bn": "ধন্যবাদ, ডাক্তার সাহেব। এটা কতবার খাব?",
+      "en": "Thanks, doctor. How many times a day is this medicine for?"
+     }
+    },
+    {
+     "id": "en-a2-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My stomach hurts on the right.",
+     "pron_bn": "মাই স্টমাক হার্টস অন দ্য রাইট",
+     "bn": "আমার পেটের ডান দিকে ব্যথা।",
+     "en": "There is pain inside me on the right side.",
+     "example": {
+      "target": "Doctor, my stomach hurts on the right.",
+      "bn": "ডাক্তার সাহেব, আমার পেটের ডান দিকে ব্যথা।",
+      "en": "Doctor, there is pain inside me on the right side."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'throat' মানে কী?",
+     "en": "What does 'throat' mean?"
+    },
+    "explain": {
+     "bn": "throat = গলা।",
+     "en": "throat = the inside of the neck."
+    },
+    "options": [
+     "পেট / the stomach",
+     "কান / the ear",
+     "গলা / the inside of the neck"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ডাক্তারের লেখা ওষুধের কাগজকে বলে …",
+     "en": "The doctor's paper that says which medicine to take is a …"
+    },
+    "explain": {
+     "bn": "prescription = প্রেসক্রিপশন।",
+     "en": "prescription."
+    },
+    "options": [
+     "prescription",
+     "receipt",
+     "ticket"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'twice a day' মানে কী?",
+     "en": "What does 'twice a day' mean?"
+    },
+    "explain": {
+     "bn": "twice = দুবার।",
+     "en": "twice = two times."
+    },
+    "options": [
+     "দিনে একবার / once a day",
+     "দিনে দুবার / two times a day",
+     "দিনে তিনবার / three times a day"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "should বা shouldn't লিখুন।",
+     "en": "Write should or shouldn't."
+    },
+    "explain": {
+     "bn": "দাঁতব্যথায় দাঁতের ডাক্তার দেখানো উচিত: should।",
+     "en": "With a toothache, see a dentist: should."
+    },
+    "target": "You have a toothache. You ___ see a dentist.",
+    "answer": [
+     "should"
+    ]
+   },
+   {
+    "id": "en-a2-u05-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "should + মূল রূপ।",
+     "en": "should + base form."
+    },
+    "target": "He should ___ more water. (drink)",
+    "answer": [
+     "drink"
+    ]
+   },
+   {
+    "id": "en-a2-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "should + rest।",
+     "en": "should + rest."
+    },
+    "options": [
+     "You should to rest.",
+     "You should resting.",
+     "You should rest."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক পরামর্শ?",
+     "en": "Which is good advice?"
+    },
+    "explain": {
+     "bn": "জমা পানিতে মশা জন্মায়।",
+     "en": "Mosquitoes grow in still water."
+    },
+    "options": [
+     "You shouldn't keep still water at home.",
+     "You shouldn't wash your hands.",
+     "You should eat a lot of sugar."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u05-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তার কোথায় ব্যথা?",
+     "en": "Listen: where does it hurt?"
+    },
+    "explain": {
+     "bn": "my arm hurts — হাতে।",
+     "en": "my arm hurts."
+    },
+    "tts": "I fell off my bicycle and now my arm hurts.",
+    "options": [
+     "his leg",
+     "his arm",
+     "his back"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ডাক্তার কী পরামর্শ দিলেন?",
+     "en": "Listen: what does the doctor advise?"
+    },
+    "explain": {
+     "bn": "You shouldn't eat spicy food — ঝাল খাবার নয়।",
+     "en": "You shouldn't eat spicy food."
+    },
+    "tts": "You shouldn't eat spicy food for a week.",
+    "options": [
+     "eat more fruit",
+     "walk every day",
+     "no spicy food"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কবে থেকে জ্বর?",
+     "en": "Listen: since when has she had a fever?"
+    },
+    "explain": {
+     "bn": "since Tuesday night — মঙ্গলবার রাত থেকে।",
+     "en": "since Tuesday night."
+    },
+    "tts": "I've had a fever since Tuesday night.",
+    "options": [
+     "since Tuesday",
+     "since Thursday",
+     "since Sunday"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Take 1 tablet twice a day after meals. Do not take with milk.' — ওষুধটা দুধের সাথে খাওয়া যাবে।",
+     "en": "Read: 'Take 1 tablet twice a day after meals. Do not take with milk.' — You can take it with milk."
+    },
+    "explain": {
+     "bn": "Do not take with milk — দুধের সাথে নয়।",
+     "en": "Do not take with milk."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Clinic open 9 am to 5 pm. Closed on Friday.' — ক্লিনিক কবে বন্ধ?",
+     "en": "Read: 'Clinic open 9 am to 5 pm. Closed on Friday.' — When is the clinic closed?"
+    },
+    "explain": {
+     "bn": "Closed on Friday — শুক্রবার বন্ধ।",
+     "en": "Closed on Friday."
+    },
+    "options": [
+     "on Saturday",
+     "on Friday",
+     "at 9 am"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আপনার বিশ্রাম নেওয়া উচিত।'",
+     "en": "Write in English: 'My advice is to relax.' (start with You should)"
+    },
+    "explain": {
+     "bn": "You should + rest।",
+     "en": "You should + rest."
+    },
+    "answer": [
+     "You should rest.",
+     "You should rest",
+     "You should relax."
+    ]
+   },
+   {
+    "id": "en-a2-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "প্রশ্নবোধক শব্দ + should + I + মূল রূপ।",
+     "en": "Question word + should + I + base form."
+    },
+    "answer": [
+     "What",
+     "should",
+     "I",
+     "do?"
+    ]
+   }
+  ]
+ }
+}

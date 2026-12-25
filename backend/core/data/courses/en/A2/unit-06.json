@@ -1,0 +1,1616 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 6,
+ "id": "en-a2-u06",
+ "version": 1,
+ "title": {
+  "bn": "কাজ ও চাকরি: নিয়ম, বিজ্ঞাপন ও আবেদন",
+  "en": "Work and jobs: rules, adverts and applying"
+ },
+ "can_do": {
+  "bn": "নিজের কাজ, সময় ও দায়িত্বের কথা বলতে পারবেন; কাজের নিয়ম বোঝাতে পারবেন (have to, don't have to, must, mustn't); সহজ চাকরির বিজ্ঞাপন পড়ে বুঝতে পারবেন; ছোট আবেদন ই-মেইল লিখতে ও সাক্ষাৎকারে সহজ প্রশ্নের উত্তর দিতে পারবেন।",
+  "en": "Talk about your job, hours and duties; explain rules at work (have to, don't have to, must, mustn't); understand a simple job advert; write a short application email and answer simple questions in an interview."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: কর্মস্থল ও চাকরি",
+    "en": "Words: the workplace and jobs"
+   },
+   "intro": {
+    "bn": "চাকরির বিজ্ঞাপন ও অফিসে এই শব্দগুলো খুব দরকারি: salary (বেতন), colleague (সহকর্মী), shift (পালা), experience (অভিজ্ঞতা)।",
+    "en": "These words are very useful in job adverts and at work: salary, colleague, shift, experience."
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "salary",
+     "pron_bn": "স্যালারি",
+     "bn": "বেতন",
+     "en": "the money you get for your job every month",
+     "plural": "salaries",
+     "example": {
+      "target": "My salary is 25,000 taka a month.",
+      "bn": "আমার বেতন মাসে ২৫,০০০ টাকা।",
+      "en": "I get 25,000 taka for my job every month."
+     }
+    },
+    {
+     "id": "en-a2-u06-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "colleague",
+     "pron_bn": "কলিগ",
+     "bn": "সহকর্মী",
+     "en": "a person who works with you",
+     "plural": "colleagues",
+     "example": {
+      "target": "My colleagues are very friendly.",
+      "bn": "আমার সহকর্মীরা খুব বন্ধুসুলভ।",
+      "en": "The people I work with are very kind."
+     }
+    },
+    {
+     "id": "en-a2-u06-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "manager",
+     "pron_bn": "ম্যানেজার",
+     "bn": "ব্যবস্থাপক, ম্যানেজার",
+     "en": "a person who is in charge of workers or a shop",
+     "plural": "managers",
+     "example": {
+      "target": "The manager checks our work every day.",
+      "bn": "ম্যানেজার প্রতিদিন আমাদের কাজ দেখেন।",
+      "en": "The person in charge looks at our work daily."
+     }
+    },
+    {
+     "id": "en-a2-u06-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "customer",
+     "pron_bn": "কাস্টমার",
+     "bn": "গ্রাহক, ক্রেতা",
+     "en": "a person who buys something from a shop or a company",
+     "plural": "customers",
+     "example": {
+      "target": "The shop had a lot of customers on Friday.",
+      "bn": "শুক্রবার দোকানে অনেক ক্রেতা ছিল।",
+      "en": "Many people bought things at the shop on Friday."
+     }
+    },
+    {
+     "id": "en-a2-u06-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "shift",
+     "pron_bn": "শিফট",
+     "bn": "পালা, শিফট (কাজের সময়)",
+     "en": "a fixed period of work, for example at night",
+     "plural": "shifts",
+     "example": {
+      "target": "This week I work the night shift.",
+      "bn": "এই সপ্তাহে আমি রাতের শিফটে কাজ করি।",
+      "en": "My work hours this week are at night."
+     }
+    },
+    {
+     "id": "en-a2-u06-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "experience",
+     "pron_bn": "এক্সপেরিয়েন্স",
+     "bn": "অভিজ্ঞতা",
+     "en": "the knowledge you get from doing a job for some time",
+     "plural": "-",
+     "example": {
+      "target": "She has three years of experience.",
+      "bn": "তার তিন বছরের অভিজ্ঞতা আছে।",
+      "en": "She has done this work for three years."
+     }
+    },
+    {
+     "id": "en-a2-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "interview",
+     "pron_bn": "ইন্টারভিউ",
+     "bn": "সাক্ষাৎকার, ইন্টারভিউ",
+     "en": "a meeting where a company asks you questions for a job",
+     "plural": "interviews",
+     "example": {
+      "target": "I have a job interview on Sunday.",
+      "bn": "রবিবার আমার একটা চাকরির ইন্টারভিউ আছে।",
+      "en": "A company is going to ask me questions on Sunday."
+     }
+    },
+    {
+     "id": "en-a2-u06-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "apply",
+     "pron_bn": "অ্যাপ্লাই",
+     "bn": "আবেদন করা",
+     "en": "to ask in writing for a job or a place",
+     "conj": {
+      "base": "apply",
+      "s3": "applies",
+      "ing": "applying",
+      "past": "applied"
+     },
+     "example": {
+      "target": "I applied for a job in a bank.",
+      "bn": "আমি একটা ব্যাংকে চাকরির জন্য আবেদন করেছিলাম।",
+      "en": "I wrote to a bank to ask for work."
+     }
+    },
+    {
+     "id": "en-a2-u06-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "earn",
+     "pron_bn": "আর্ন",
+     "bn": "আয় করা, উপার্জন করা",
+     "en": "to get money for your work",
+     "conj": {
+      "base": "earn",
+      "s3": "earns",
+      "ing": "earning",
+      "past": "earned"
+     },
+     "example": {
+      "target": "He earns more money now.",
+      "bn": "সে এখন বেশি আয় করে।",
+      "en": "He gets a higher salary now."
+     }
+    },
+    {
+     "id": "en-a2-u06-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "advert",
+     "pron_bn": "অ্যাডভার্ট",
+     "bn": "বিজ্ঞাপন",
+     "en": "a notice in a newspaper or online that tells people about a job or a thing to buy",
+     "plural": "adverts",
+     "example": {
+      "target": "I saw a job advert in the newspaper.",
+      "bn": "আমি পত্রিকায় একটা চাকরির বিজ্ঞাপন দেখেছিলাম।",
+      "en": "There was a notice about a job in the newspaper."
+     }
+    },
+    {
+     "id": "en-a2-u06-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "newspaper",
+     "pron_bn": "নিউজপেপার",
+     "bn": "খবরের কাগজ, পত্রিকা",
+     "en": "printed pages with the news of the day",
+     "plural": "newspapers",
+     "example": {
+      "target": "My father reads the newspaper every morning.",
+      "bn": "বাবা প্রতিদিন সকালে পত্রিকা পড়েন।",
+      "en": "Each morning my father reads the printed news."
+     }
+    },
+    {
+     "id": "en-a2-u06-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "CV",
+     "pron_bn": "সিভি",
+     "bn": "সিভি, জীবনবৃত্তান্ত",
+     "en": "a short list of your education, jobs and skills",
+     "plural": "CVs",
+     "example": {
+      "target": "Please send your CV by email.",
+      "bn": "দয়া করে ই-মেইলে আপনার সিভি পাঠান।",
+      "en": "Please email the list of your education and jobs."
+     }
+    },
+    {
+     "id": "en-a2-u06-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "skill",
+     "pron_bn": "স্কিল",
+     "bn": "দক্ষতা",
+     "en": "something you can do well because you learnt it",
+     "plural": "skills",
+     "example": {
+      "target": "You need computer skills for this job.",
+      "bn": "এই চাকরির জন্য কম্পিউটারের দক্ষতা দরকার।",
+      "en": "You need to use a computer well for this job."
+     }
+    },
+    {
+     "id": "en-a2-u06-v14",
+     "type": "word",
+     "pos": "adj",
+     "target": "full-time",
+     "pron_bn": "ফুল-টাইম",
+     "bn": "পূর্ণকালীন (পুরো সময়ের)",
+     "en": "working all the normal hours of a week",
+     "example": {
+      "target": "It is a full-time job, six days a week.",
+      "bn": "এটা পূর্ণকালীন চাকরি, সপ্তাহে ছয় দিন।",
+      "en": "You work all the normal hours, six days a week."
+     }
+    },
+    {
+     "id": "en-a2-u06-v15",
+     "type": "word",
+     "pos": "adj",
+     "target": "part-time",
+     "pron_bn": "পার্ট-টাইম",
+     "bn": "খণ্ডকালীন",
+     "en": "working only some hours of the day or the week",
+     "example": {
+      "target": "Many students have part-time jobs.",
+      "bn": "অনেক ছাত্রছাত্রী খণ্ডকালীন কাজ করে।",
+      "en": "Lots of students work only some hours a week."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: নিয়ম ও নিরাপত্তা",
+    "en": "Words: rules and safety"
+   },
+   "intro": {
+    "bn": "কারখানা ও অফিসে নিয়ম থাকে। নোটিশে লেখা থাকে: must (করতেই হবে), mustn't (করা যাবে না), no smoking (ধূমপান নিষেধ)।",
+    "en": "Factories and offices have rules. Notices say: must, mustn't, no smoking."
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "rule",
+     "pron_bn": "রুল",
+     "bn": "নিয়ম",
+     "en": "something that says what you must do",
+     "plural": "rules",
+     "example": {
+      "target": "Please read the rules.",
+      "bn": "দয়া করে নিয়মগুলো পড়ুন।",
+      "en": "Please look at the list of what to do."
+     }
+    },
+    {
+     "id": "en-a2-u06-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "helmet",
+     "pron_bn": "হেলমেট",
+     "bn": "হেলমেট",
+     "en": "a hard hat that keeps your head safe",
+     "plural": "helmets",
+     "example": {
+      "target": "You must wear a helmet on a motorbike.",
+      "bn": "মোটরসাইকেলে হেলমেট পরতেই হবে।",
+      "en": "On a motorbike you need a hard hat."
+     }
+    },
+    {
+     "id": "en-a2-u06-n03",
+     "type": "word",
+     "pos": "adj",
+     "target": "safe",
+     "pron_bn": "সেফ",
+     "bn": "নিরাপদ",
+     "en": "free from danger",
+     "example": {
+      "target": "This building is safe.",
+      "bn": "এই ভবনটা নিরাপদ।",
+      "en": "Everyone is free from danger in this building."
+     }
+    },
+    {
+     "id": "en-a2-u06-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "ID card",
+     "pron_bn": "আইডি কার্ড",
+     "bn": "পরিচয়পত্র",
+     "en": "a card with your name and photo that shows who you are",
+     "plural": "ID cards",
+     "example": {
+      "target": "Show your ID card at the gate.",
+      "bn": "গেটে পরিচয়পত্র দেখান।",
+      "en": "Give the card with your photo to the guard at the gate."
+     }
+    },
+    {
+     "id": "en-a2-u06-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "gate",
+     "pron_bn": "গেট",
+     "bn": "ফটক, গেট",
+     "en": "a door in a wall or a fence",
+     "plural": "gates",
+     "example": {
+      "target": "We meet at the factory gate at seven.",
+      "bn": "আমরা সাতটায় কারখানার গেটে দেখা করি।",
+      "en": "At seven we come together at the way into the factory."
+     }
+    },
+    {
+     "id": "en-a2-u06-n06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "on time",
+     "pron_bn": "অন টাইম",
+     "bn": "ঠিক সময়ে, সময়মতো",
+     "en": "at the right time",
+     "example": {
+      "target": "Please come to work on time.",
+      "bn": "দয়া করে সময়মতো কাজে আসুন।",
+      "en": "Please arrive at your job at the right time."
+     }
+    },
+    {
+     "id": "en-a2-u06-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "day off",
+     "pron_bn": "ডে অফ",
+     "bn": "ছুটির দিন",
+     "en": "a day when you stay away from work",
+     "plural": "days off",
+     "example": {
+      "target": "Friday is my day off.",
+      "bn": "শুক্রবার আমার ছুটির দিন।",
+      "en": "I stay away from work on Friday."
+     }
+    },
+    {
+     "id": "en-a2-u06-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "training",
+     "pron_bn": "ট্রেনিং",
+     "bn": "প্রশিক্ষণ",
+     "en": "lessons that teach you how to do a job",
+     "plural": "-",
+     "example": {
+      "target": "New workers get two weeks of training.",
+      "bn": "নতুন কর্মীরা দুই সপ্তাহ প্রশিক্ষণ পায়।",
+      "en": "New workers have lessons for two weeks."
+     }
+    },
+    {
+     "id": "en-a2-u06-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "smoke",
+     "pron_bn": "স্মোক",
+     "bn": "ধূমপান করা",
+     "en": "to breathe in smoke from a cigarette",
+     "conj": {
+      "base": "smoke",
+      "s3": "smokes",
+      "ing": "smoking",
+      "past": "smoked"
+     },
+     "example": {
+      "target": "You mustn't smoke in the factory.",
+      "bn": "কারখানায় ধূমপান করা যাবে না।",
+      "en": "Cigarettes are not allowed in the factory."
+     }
+    },
+    {
+     "id": "en-a2-u06-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "allow",
+     "pron_bn": "অ্যালাউ",
+     "bn": "অনুমতি দেওয়া",
+     "en": "to let someone do something",
+     "conj": {
+      "base": "allow",
+      "s3": "allows",
+      "ing": "allowing",
+      "past": "allowed"
+     },
+     "example": {
+      "target": "Phones are not allowed in the meeting.",
+      "bn": "মিটিংয়ে ফোন চলবে না।",
+      "en": "You cannot use phones in the meeting."
+     }
+    },
+    {
+     "id": "en-a2-u06-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "contract",
+     "pron_bn": "কন্ট্রাক্ট",
+     "bn": "চুক্তিপত্র",
+     "en": "a paper you sign that says the rules of your job",
+     "plural": "contracts",
+     "example": {
+      "target": "Read the contract before you sign it.",
+      "bn": "সই করার আগে চুক্তিপত্রটা পড়ুন।",
+      "en": "Check every line of the job paper before you sign."
+     }
+    },
+    {
+     "id": "en-a2-u06-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "wear a mask",
+     "pron_bn": "ওয়্যার আ মাস্ক",
+     "bn": "মাস্ক পরা",
+     "en": "to cover your nose and mouth",
+     "conj": {
+      "base": "wear a mask",
+      "s3": "wears a mask",
+      "ing": "wearing a mask",
+      "past": "wore a mask"
+     },
+     "forms": [
+      "mask",
+      "masks"
+     ],
+     "example": {
+      "target": "In the hospital you have to wear a mask.",
+      "bn": "হাসপাতালে মাস্ক পরতে হয়।",
+      "en": "In the hospital you must cover your nose and mouth."
+     }
+    },
+    {
+     "id": "en-a2-u06-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "necessary",
+     "pron_bn": "নেসেসারি",
+     "bn": "প্রয়োজনীয়, দরকারি",
+     "en": "needed; you must have or do it",
+     "example": {
+      "target": "Is a uniform necessary?",
+      "bn": "ইউনিফর্ম কি দরকারি?",
+      "en": "Do we need a uniform?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: কাজ নিয়ে কথা",
+    "en": "Phrases: talking about work"
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Which company do you work for?",
+     "pron_bn": "হুইচ কোম্পানি ডু ইউ ওয়ার্ক ফর",
+     "bn": "আপনি কোন কোম্পানিতে কাজ করেন?",
+     "en": "What is the name of your employer?",
+     "example": {
+      "target": "Nice to meet you. Which company do you work for?",
+      "bn": "আপনার সাথে পরিচিত হয়ে ভালো লাগল। আপনি কোন কোম্পানিতে কাজ করেন?",
+      "en": "Nice to meet you. What is the name of your employer?"
+     }
+    },
+    {
+     "id": "en-a2-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I work for a bank.",
+     "pron_bn": "আই ওয়ার্ক ফর আ ব্যাংক",
+     "bn": "আমি একটা ব্যাংকে চাকরি করি।",
+     "en": "A bank is my employer.",
+     "example": {
+      "target": "I work for a bank in Motijheel.",
+      "bn": "আমি মতিঝিলের একটা ব্যাংকে চাকরি করি।",
+      "en": "A bank in Motijheel is my employer."
+     }
+    },
+    {
+     "id": "en-a2-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'm in charge of …",
+     "pron_bn": "আইম ইন চার্জ অফ",
+     "bn": "আমি … দায়িত্বে আছি",
+     "en": "I manage …; it is my duty",
+     "example": {
+      "target": "I'm in charge of ten workers.",
+      "bn": "আমি দশজন কর্মীর দায়িত্বে আছি।",
+      "en": "I manage ten workers."
+     }
+    },
+    {
+     "id": "en-a2-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have to start at eight.",
+     "pron_bn": "আই হ্যাভ টু স্টার্ট অ্যাট এইট",
+     "bn": "আমাকে আটটায় কাজ শুরু করতে হয়।",
+     "en": "My job begins at eight; it is a rule.",
+     "example": {
+      "target": "I have to start at eight, so I get up at six.",
+      "bn": "আমাকে আটটায় কাজ শুরু করতে হয়, তাই ছয়টায় উঠি।",
+      "en": "My job begins at eight, so I wake up at six."
+     }
+    },
+    {
+     "id": "en-a2-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You don't have to …",
+     "pron_bn": "ইউ ডোন্ট হ্যাভ টু",
+     "bn": "আপনাকে … করতে হবে না (দরকার নেই)",
+     "en": "it is not necessary to …",
+     "example": {
+      "target": "You don't have to wear a uniform.",
+      "bn": "আপনাকে ইউনিফর্ম পরতে হবে না।",
+      "en": "A uniform is not necessary."
+     }
+    },
+    {
+     "id": "en-a2-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "You mustn't …",
+     "pron_bn": "ইউ মাস্ন্ট",
+     "bn": "আপনি … করতে পারবেন না (নিষেধ)",
+     "en": "it is not allowed to …",
+     "example": {
+      "target": "You mustn't use your phone at work.",
+      "bn": "কাজের সময় ফোন ব্যবহার করা যাবে না।",
+      "en": "Using your phone at work is not allowed."
+     }
+    },
+    {
+     "id": "en-a2-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to apply for the job.",
+     "pron_bn": "আইড লাইক টু অ্যাপ্লাই ফর দ্য জব",
+     "bn": "আমি চাকরিটার জন্য আবেদন করতে চাই।",
+     "en": "I want to ask for this work.",
+     "example": {
+      "target": "I saw your advert. I'd like to apply for the job.",
+      "bn": "আপনাদের বিজ্ঞাপন দেখেছি। আমি চাকরিটার জন্য আবেদন করতে চাই।",
+      "en": "Your advert was in front of me. I want to ask for this work."
+     }
+    },
+    {
+     "id": "en-a2-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "When can you start?",
+     "pron_bn": "হোয়েন ক্যান ইউ স্টার্ট",
+     "bn": "আপনি কবে থেকে শুরু করতে পারবেন?",
+     "en": "From which day can you begin work?",
+     "example": {
+      "target": "We like your CV. When can you start?",
+      "bn": "আপনার সিভি আমাদের পছন্দ হয়েছে। কবে থেকে শুরু করতে পারবেন?",
+      "en": "Your CV is good. From which day can you begin work?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কাজের নিয়ম ও দায়িত্ব",
+    "en": "Sentences: rules and duties at work"
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We have to wear a uniform.",
+     "pron_bn": "উই হ্যাভ টু ওয়্যার আ ইউনিফর্ম",
+     "bn": "আমাদের ইউনিফর্ম পরতে হয়।",
+     "en": "A uniform is a rule for us.",
+     "example": {
+      "target": "In the factory we have to wear a uniform.",
+      "bn": "কারখানায় আমাদের ইউনিফর্ম পরতে হয়।",
+      "en": "In the factory a uniform is a rule for us."
+     }
+    },
+    {
+     "id": "en-a2-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She has to work on Saturdays.",
+     "pron_bn": "শি হ্যাজ টু ওয়ার্ক অন স্যাটারডেজ",
+     "bn": "তাকে শনিবারেও কাজ করতে হয়।",
+     "en": "Saturday is a work day for her; it is a rule.",
+     "example": {
+      "target": "She has to work on Saturdays, but Friday is free.",
+      "bn": "তাকে শনিবারেও কাজ করতে হয়, কিন্তু শুক্রবার ছুটি।",
+      "en": "Saturday is a work day for her, but Friday is free."
+     }
+    },
+    {
+     "id": "en-a2-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He doesn't have to come on Friday.",
+     "pron_bn": "হি ডাজন্ট হ্যাভ টু কাম অন ফ্রাইডে",
+     "bn": "তাকে শুক্রবার আসতে হয় না।",
+     "en": "Coming to work on Friday is not necessary for him.",
+     "example": {
+      "target": "He doesn't have to come on Friday, because it is his day off.",
+      "bn": "তাকে শুক্রবার আসতে হয় না, কারণ সেটা তার ছুটির দিন।",
+      "en": "Coming on Friday is not necessary for him, because it is his day off."
+     }
+    },
+    {
+     "id": "en-a2-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You must show your ID card.",
+     "pron_bn": "ইউ মাস্ট শো ইওর আইডি কার্ড",
+     "bn": "আপনাকে অবশ্যই পরিচয়পত্র দেখাতে হবে।",
+     "en": "It is a strong rule: everyone shows the card with their photo.",
+     "example": {
+      "target": "At the gate you must show your ID card.",
+      "bn": "গেটে আপনাকে অবশ্যই পরিচয়পত্র দেখাতে হবে।",
+      "en": "At the gate it is a strong rule: everyone shows the card with their photo."
+     }
+    },
+    {
+     "id": "en-a2-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "You mustn't smoke here.",
+     "pron_bn": "ইউ মাস্ন্ট স্মোক হিয়ার",
+     "bn": "এখানে ধূমপান করা নিষেধ।",
+     "en": "Cigarettes are not allowed in this place.",
+     "example": {
+      "target": "This is a hospital. You mustn't smoke here.",
+      "bn": "এটা হাসপাতাল। এখানে ধূমপান নিষেধ।",
+      "en": "This is a hospital. Cigarettes are not allowed in this place."
+     }
+    },
+    {
+     "id": "en-a2-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Do you have to work at night?",
+     "pron_bn": "ডু ইউ হ্যাভ টু ওয়ার্ক অ্যাট নাইট",
+     "bn": "আপনাকে কি রাতে কাজ করতে হয়?",
+     "en": "Is night work a rule for you?",
+     "example": {
+      "target": "Do you have to work at night in the hospital?",
+      "bn": "হাসপাতালে আপনাকে কি রাতে কাজ করতে হয়?",
+      "en": "Is night work a rule for you in the hospital?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: have to, don't have to, must, mustn't",
+    "en": "Grammar: have to, don't have to, must, mustn't"
+   },
+   "explain": {
+    "bn": "১) কাজের নিয়ম বা দরকার: have to / has to + মূল রূপ। I have to start at eight. She has to wear a uniform। he/she/it-এর সাথে has to।\n২) দরকার নেই (করলেও চলে, না করলেও চলে): don't have to / doesn't have to। You don't have to wear a tie।\n৩) must = খুব জোরালো নিয়ম বা নিজের মনে করা দরকার: You must show your ID card। must-এর পরে to নেই, -s নেই।\n৪) mustn't = নিষেধ, করা যাবে না: You mustn't smoke here।\n৫) সবচেয়ে বড় ভুল: don't have to ≠ mustn't! 'You don't have to come' = আসার দরকার নেই (চাইলে আসতে পারেন); 'You mustn't come' = আসা নিষেধ।\n৬) প্রশ্ন ও অতীত: Do you have to …? Does she have to …? অতীতে had to: Yesterday I had to work late।",
+    "en": "1) Rules and needs at work: have to / has to + base form. I have to start at eight. She has to wear a uniform. Use has to with he/she/it.\n2) Not necessary (you can do it or not): don't have to / doesn't have to. You don't have to wear a tie.\n3) must = a very strong rule or your own strong feeling: You must show your ID card. No to and no -s after must.\n4) mustn't = it is not allowed: You mustn't smoke here.\n5) The biggest mistake: don't have to is not mustn't! 'You don't have to come' = it is not necessary (you can come if you like); 'You mustn't come' = coming is not allowed.\n6) Questions and past: Do you have to …? Does she have to …? Past: had to — Yesterday I had to work late."
+   },
+   "table": [
+    [
+     "necessary",
+     "have to / has to · must",
+     "I have to start at eight. You must show your ID."
+    ],
+    [
+     "not necessary",
+     "don't / doesn't have to",
+     "You don't have to wear a tie."
+    ],
+    [
+     "not allowed",
+     "mustn't",
+     "You mustn't smoke here."
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have to · she has to",
+     "pron_bn": "আই হ্যাভ টু · শি হ্যাজ টু",
+     "bn": "করতে হয় (নিয়ম/দরকার); he/she-র সাথে has to",
+     "en": "it is necessary: have to, or has to after he and she",
+     "example": {
+      "target": "My brother has to get up at five.",
+      "bn": "আমার ভাইকে পাঁচটায় উঠতে হয়।",
+      "en": "My brother must wake up at five."
+     }
+    },
+    {
+     "id": "en-a2-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "you don't have to",
+     "pron_bn": "ইউ ডোন্ট হ্যাভ টু",
+     "bn": "করার দরকার নেই (চাইলে করতে পারেন)",
+     "en": "it is not necessary",
+     "example": {
+      "target": "You don't have to pay. It's free.",
+      "bn": "টাকা দিতে হবে না। এটা ফ্রি।",
+      "en": "Paying is not necessary. It costs nothing."
+     }
+    },
+    {
+     "id": "en-a2-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "you must · you mustn't",
+     "pron_bn": "ইউ মাস্ট · ইউ মাস্ন্ট",
+     "bn": "অবশ্যই করতে হবে · করা যাবে না (নিষেধ)",
+     "en": "a strong rule, and something not allowed",
+     "example": {
+      "target": "You must stop at a red light. You mustn't cross.",
+      "bn": "লাল বাতিতে অবশ্যই থামতে হবে। পার হওয়া যাবে না।",
+      "en": "Stopping at a red light is a rule. Crossing is not allowed."
+     }
+    },
+    {
+     "id": "en-a2-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I had to",
+     "pron_bn": "আই হ্যাড টু",
+     "bn": "আমাকে করতে হয়েছিল (have to-এর অতীত)",
+     "en": "the past of have to",
+     "example": {
+      "target": "Yesterday I had to work late.",
+      "bn": "গতকাল আমাকে দেরি পর্যন্ত কাজ করতে হয়েছিল।",
+      "en": "The day before today my job went on until late."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u06-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "have to বা has to লিখুন।",
+      "en": "Write have to or has to."
+     },
+     "explain": {
+      "bn": "my sister = she → has to।",
+      "en": "my sister = she → has to."
+     },
+     "target": "My sister ___ work on Saturdays.",
+     "answer": [
+      "has to"
+     ]
+    },
+    {
+     "id": "en-a2-u06-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'আপনাকে টাকা দিতে হবে না, এটা ফ্রি' — কোনটা?",
+      "en": "'It's free; paying is not necessary.' Which one?"
+     },
+     "explain": {
+      "bn": "দরকার নেই = don't have to। mustn't মানে নিষেধ।",
+      "en": "Not necessary = don't have to. mustn't means not allowed."
+     },
+     "options": [
+      "You don't have to pay.",
+      "You mustn't pay.",
+      "You must pay."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'এখানে ধূমপান নিষেধ' — কোনটা?",
+      "en": "'Smoking is not allowed here.' Which one?"
+     },
+     "explain": {
+      "bn": "নিষেধ = mustn't।",
+      "en": "Not allowed = mustn't."
+     },
+     "options": [
+      "You don't have to smoke here.",
+      "You mustn't smoke here.",
+      "You have to smoke here."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u06-g-x4",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "must + মূল রূপ, to বা -s নয়।",
+      "en": "must + base form, no to, no -s."
+     },
+     "options": [
+      "He must to wear a helmet.",
+      "He musts wear a helmet.",
+      "He must wear a helmet."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: চাকরির বিজ্ঞাপন — ডেলিভারি রাইডার",
+    "en": "Reading: a job advert — delivery rider"
+   },
+   "text": {
+    "target": "JOB: DELIVERY RIDER (Dhaka)\nFastBox, a home delivery company, needs ten riders for Mirpur, Uttara and Dhanmondi.\nWhat you have to do: pick up parcels from our office and deliver them to customers' homes. You have to collect cash or check the payment.\nWhat we need: you must have a motorbike and a driving licence. You must be 20 to 40 years old. You don't have to have experience; we give one week of free training.\nRules: you must wear a helmet at all times. You mustn't use your phone while you ride.\nPay: 18,000 taka a month + 20 taka for every delivery. Shifts: 8 am to 4 pm or 2 pm to 10 pm. One day off every week.\nApply: send your CV by 15 March.",
+    "bn": "চাকরি: ডেলিভারি রাইডার (ঢাকা)\nহোম ডেলিভারি কোম্পানি FastBox-এর মিরপুর, উত্তরা ও ধানমন্ডির জন্য দশজন রাইডার দরকার।\nকী করতে হবে: আমাদের অফিস থেকে পার্সেল নিয়ে গ্রাহকের বাসায় পৌঁছে দেওয়া। নগদ টাকা নিতে হবে বা পেমেন্ট যাচাই করতে হবে।\nকী লাগবে: মোটরসাইকেল আর ড্রাইভিং লাইসেন্স থাকতেই হবে। বয়স ২০ থেকে ৪০ হতে হবে। অভিজ্ঞতা লাগবে না; আমরা এক সপ্তাহ ফ্রি প্রশিক্ষণ দিই।\nনিয়ম: সবসময় হেলমেট পরতেই হবে। চালানোর সময় ফোন ব্যবহার করা যাবে না।\nবেতন: মাসে ১৮,০০০ টাকা + প্রতি ডেলিভারিতে ২০ টাকা। শিফট: সকাল ৮টা থেকে বিকেল ৪টা অথবা দুপুর ২টা থেকে রাত ১০টা। সপ্তাহে এক দিন ছুটি।\nআবেদন: ১৫ মার্চের মধ্যে সিভি পাঠান।",
+    "en": "A delivery company needs ten riders in Dhaka. Riders must have a motorbike and a licence and be 20 to 40; experience is not needed (free training). Helmets always, no phone while riding. Pay: 18,000 taka a month plus 20 taka per delivery; two shifts; one day off a week; apply by 15 March."
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "parcel",
+     "pron_bn": "পার্সেল",
+     "bn": "পার্সেল, মোড়ক",
+     "en": "a thing in a box or a bag that you send by post or delivery",
+     "plural": "parcels",
+     "example": {
+      "target": "A parcel came for you today.",
+      "bn": "আজ তোমার জন্য একটা পার্সেল এসেছে।",
+      "en": "A box was delivered for you today."
+     }
+    },
+    {
+     "id": "en-a2-u06-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "deliver",
+     "pron_bn": "ডেলিভার",
+     "bn": "পৌঁছে দেওয়া",
+     "en": "to take things to a person's home or office",
+     "conj": {
+      "base": "deliver",
+      "s3": "delivers",
+      "ing": "delivering",
+      "past": "delivered"
+     },
+     "example": {
+      "target": "They deliver food to our office.",
+      "bn": "তারা আমাদের অফিসে খাবার পৌঁছে দেয়।",
+      "en": "They bring meals to our office."
+     }
+    },
+    {
+     "id": "en-a2-u06-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "driving licence",
+     "pron_bn": "ড্রাইভিং লাইসেন্স",
+     "bn": "ড্রাইভিং লাইসেন্স",
+     "en": "a card that shows you can drive by law",
+     "plural": "driving licences",
+     "example": {
+      "target": "You must have a driving licence to ride a motorbike.",
+      "bn": "মোটরসাইকেল চালাতে ড্রাইভিং লাইসেন্স থাকতেই হবে।",
+      "en": "By law you need this card to ride a motorbike."
+     }
+    },
+    {
+     "id": "en-a2-u06-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "motorbike",
+     "pron_bn": "মোটরবাইক",
+     "bn": "মোটরসাইকেল",
+     "en": "a bicycle with an engine",
+     "plural": "motorbikes",
+     "example": {
+      "target": "My cousin rides a motorbike to work.",
+      "bn": "আমার কাজিন মোটরসাইকেলে কাজে যায়।",
+      "en": "My cousin goes to work on a bike with an engine."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "এই চাকরিতে অভিজ্ঞতা থাকতেই হবে।",
+      "en": "You must have experience for this job."
+     },
+     "explain": {
+      "bn": "You don't have to have experience — অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হয়।",
+      "en": "You don't have to have experience — training is given."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "চালানোর সময় কী করা নিষেধ?",
+      "en": "What is not allowed while you ride?"
+     },
+     "explain": {
+      "bn": "You mustn't use your phone while you ride।",
+      "en": "You mustn't use your phone while you ride."
+     },
+     "options": [
+      "using your phone",
+      "wearing a helmet",
+      "collecting cash"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u06-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "প্রতি ডেলিভারিতে রাইডার বাড়তি কত পায়?",
+      "en": "How much extra does a rider get for every delivery?"
+     },
+     "explain": {
+      "bn": "+ 20 taka for every delivery।",
+      "en": "+ 20 taka for every delivery."
+     },
+     "options": [
+      "18 taka",
+      "20 taka",
+      "40 taka"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: একটা চাকরির ইন্টারভিউ",
+    "en": "Listening: a job interview"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning, Ms Akter. Please sit down. Why do you want this job?",
+     "bn": "শুভ সকাল, মিস আক্তার। বসুন। আপনি এই চাকরিটা কেন চান?",
+     "en": "Good morning, Ms Akter. Take a seat. What is your reason for wanting this job?"
+    },
+    {
+     "spk": "B",
+     "text": "I like working with customers, and I have two years of experience in a shop.",
+     "bn": "আমি গ্রাহকদের সাথে কাজ করতে পছন্দ করি, আর একটা দোকানে আমার দুই বছরের অভিজ্ঞতা আছে।",
+     "en": "I enjoy helping people who buy things, and I worked in a shop for two years."
+    },
+    {
+     "spk": "A",
+     "text": "Good. In this job you have to work in shifts, sometimes until ten at night. Is that OK?",
+     "bn": "ভালো। এই চাকরিতে শিফটে কাজ করতে হয়, মাঝে মাঝে রাত দশটা পর্যন্ত। আপনার কি সমস্যা হবে?",
+     "en": "Good. This job has fixed work periods, sometimes until 10 pm. Is that fine for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes, that's fine. Do I have to wear a uniform?",
+     "bn": "জি, ঠিক আছে। আমাকে কি ইউনিফর্ম পরতে হবে?",
+     "en": "Yes, no problem. Is a uniform a rule?"
+    },
+    {
+     "spk": "A",
+     "text": "Yes, you do. We give you two shirts. You don't have to buy them.",
+     "bn": "জি, হবে। আমরা দুটো শার্ট দিই। আপনাকে কিনতে হবে না।",
+     "en": "Yes, it is. We give you two shirts. Buying them is not necessary."
+    },
+    {
+     "spk": "B",
+     "text": "Great. When can I start?",
+     "bn": "দারুণ। আমি কবে থেকে শুরু করতে পারব?",
+     "en": "Good. From which day can I begin?"
+    },
+    {
+     "spk": "A",
+     "text": "Next Sunday, the first of June.",
+     "bn": "আগামী রবিবার, ১ জুন।",
+     "en": "On Sunday next week, 1 June."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u06-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Thank you for coming.",
+     "pron_bn": "থ্যাংক ইউ ফর কামিং",
+     "bn": "আসার জন্য ধন্যবাদ।",
+     "en": "It is kind of you to be here.",
+     "example": {
+      "target": "Good morning, Ms Akter. Thank you for coming.",
+      "bn": "শুভ সকাল, মিস আক্তার। আসার জন্য ধন্যবাদ।",
+      "en": "Good morning, Ms Akter. It is kind of you to be here."
+     }
+    },
+    {
+     "id": "en-a2-u06-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is that OK?",
+     "pron_bn": "ইজ দ্যাট ওকে",
+     "bn": "এতে কি আপনার সমস্যা নেই?",
+     "en": "Is that fine for you?",
+     "example": {
+      "target": "We start at seven. Is that OK?",
+      "bn": "আমরা সাতটায় শুরু করি। এতে সমস্যা নেই তো?",
+      "en": "Work begins at seven. Is that fine for you?"
+     }
+    },
+    {
+     "id": "en-a2-u06-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Why do you want this job?",
+     "pron_bn": "হোয়াই ডু ইউ ওয়ান্ট দিস জব",
+     "bn": "আপনি এই চাকরিটা কেন চান?",
+     "en": "What is your reason for wanting this work?",
+     "example": {
+      "target": "Tell me, why do you want this job?",
+      "bn": "বলুন তো, আপনি এই চাকরিটা কেন চান?",
+      "en": "Tell me, what is your reason for wanting this work?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিস আক্তারের কত বছরের অভিজ্ঞতা?",
+      "en": "Listen: how many years of experience does Ms Akter have?"
+     },
+     "explain": {
+      "bn": "two years of experience — দুই বছর।",
+      "en": "two years of experience."
+     },
+     "tts": "I like working with customers, and I have two years of experience in a shop.",
+     "options": [
+      "one year",
+      "ten years",
+      "two years"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ইউনিফর্মের শার্ট কি কিনতে হবে?",
+      "en": "Listen: does she have to buy the uniform shirts?"
+     },
+     "explain": {
+      "bn": "You don't have to buy them — কিনতে হবে না, কোম্পানি দেয়।",
+      "en": "You don't have to buy them — the company gives them."
+     },
+     "tts": "Yes, you do. We give you two shirts. You don't have to buy them.",
+     "options": [
+      "No, she doesn't have to.",
+      "Yes, she has to.",
+      "She must buy one."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সে কবে শুরু করবে?",
+      "en": "Listen: when is she going to start?"
+     },
+     "explain": {
+      "bn": "Next Sunday, the first of June — রবিবার, ১ জুন।",
+      "en": "Next Sunday, the first of June."
+     },
+     "tts": "Next Sunday, the first of June.",
+     "options": [
+      "Monday, 1 June",
+      "Sunday, 1 June",
+      "Sunday, 1 July"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: চাকরির আবেদন ই-মেইল",
+    "en": "Writing: an email to apply for a job"
+   },
+   "task": {
+    "bn": "উপরের ডেলিভারি রাইডারের বিজ্ঞাপন (অথবা আপনার পছন্দের চাকরি) দেখে আবেদন ই-মেইল লিখুন (প্রায় ৬০ শব্দ): কোন চাকরি চান, নিজের পরিচয়, অভিজ্ঞতা ও দক্ষতা, কোন শিফটে কাজ করতে পারবেন, কবে থেকে শুরু করতে পারবেন, আর সিভি সংযুক্ত — এই কথা।",
+    "en": "Write an email to apply for the delivery rider job above (or a job you like), about 60 words: which job, who you are, your experience and skills, which shift you can work, when you can start, and that your CV is attached."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "dear",
+      "hello"
+     ],
+     "bn": "সম্বোধন",
+     "en": "Greeting"
+    },
+    {
+     "any": [
+      "apply for",
+      "applying for",
+      "i would like the job",
+      "i'd like the job"
+     ],
+     "bn": "কোন চাকরি চান",
+     "en": "Which job"
+    },
+    {
+     "any": [
+      "experience",
+      "i worked",
+      "i have worked",
+      "skills"
+     ],
+     "bn": "অভিজ্ঞতা বা দক্ষতা",
+     "en": "Experience or skills"
+    },
+    {
+     "any": [
+      "start",
+      "available"
+     ],
+     "bn": "কবে শুরু করতে পারবেন",
+     "en": "When you can start"
+    },
+    {
+     "any": [
+      "cv",
+      "attached",
+      "attach"
+     ],
+     "bn": "সিভির কথা",
+     "en": "Mentions the CV"
+    }
+   ],
+   "model": {
+    "target": "Dear Sir or Madam,\nI would like to apply for the job of delivery rider in Mirpur. My name is Rubel Hossain and I am 24 years old. I have a motorbike and a driving licence. I worked for a food delivery company for one year, so I know the roads of Mirpur very well. I can work the morning shift. I can start on 1 April. My CV is attached.\nYours faithfully,\nRubel Hossain",
+    "bn": "জনাব/জনাবা,\nআমি মিরপুরে ডেলিভারি রাইডারের চাকরির জন্য আবেদন করতে চাই। আমার নাম রুবেল হোসেন, বয়স ২৪ বছর। আমার মোটরসাইকেল আর ড্রাইভিং লাইসেন্স আছে। আমি এক বছর একটা খাবার ডেলিভারি কোম্পানিতে কাজ করেছি, তাই মিরপুরের রাস্তা খুব ভালো চিনি। আমি সকালের শিফটে কাজ করতে পারব। ১ এপ্রিল থেকে শুরু করতে পারব। আমার সিভি সংযুক্ত করা হলো।\nবিনীত,\nরুবেল হোসেন",
+    "en": "Rubel, 24, applies to be a delivery rider in Mirpur: he has a motorbike and a licence, one year of delivery experience, can work mornings, can start on 1 April and attaches his CV."
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-w01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dear Sir or Madam,",
+     "pron_bn": "ডিয়ার স্যার অর ম্যাডাম",
+     "bn": "জনাব/জনাবা, (নাম না জানলে আনুষ্ঠানিক সম্বোধন)",
+     "en": "a formal way to start a letter when the name is unknown to you",
+     "example": {
+      "target": "Dear Sir or Madam, I would like to apply for the job.",
+      "bn": "জনাব/জনাবা, আমি চাকরিটার জন্য আবেদন করতে চাই।",
+      "en": "To the person reading this: I want to ask for the job."
+     }
+    },
+    {
+     "id": "en-a2-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My CV is attached.",
+     "pron_bn": "মাই সিভি ইজ অ্যাটাচড",
+     "bn": "আমার সিভি সংযুক্ত করা হলো।",
+     "en": "You can find my CV with this email.",
+     "example": {
+      "target": "Thank you for reading. My CV is attached.",
+      "bn": "পড়ার জন্য ধন্যবাদ। আমার সিভি সংযুক্ত করা হলো।",
+      "en": "Thanks for reading. You can find my CV with this email."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u06-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আমার কাজ ও কাজের নিয়ম",
+    "en": "Speaking: my job and the rules at work"
+   },
+   "task": {
+    "bn": "জোরে বলুন: আপনি কী কাজ করেন (বা করতে চান), কোথায়, কখন শুরু ও শেষ; কাজের দুটো নিয়ম (have to / must), একটা জিনিস যা করতে হয় না (don't have to), আর একটা নিষেধ (mustn't)।",
+    "en": "Say aloud: what job you do (or want to do), where, when you start and finish; two rules at work (have to / must), one thing you don't have to do (don't have to) and one thing that is not allowed (mustn't)."
+   },
+   "checks": [
+    {
+     "any": [
+      "i work",
+      "i am a",
+      "i'm a",
+      "i want to be"
+     ],
+     "bn": "পেশা বলেছেন",
+     "en": "You said your job"
+    },
+    {
+     "any": [
+      "start",
+      "finish",
+      "o'clock"
+     ],
+     "bn": "সময় বলেছেন",
+     "en": "You said the hours"
+    },
+    {
+     "any": [
+      "have to",
+      "has to",
+      "must "
+     ],
+     "bn": "নিয়ম (have to/must)",
+     "en": "A rule (have to/must)"
+    },
+    {
+     "any": [
+      "don't have to",
+      "doesn't have to"
+     ],
+     "bn": "দরকার নেই (don't have to)",
+     "en": "Not necessary (don't have to)"
+    },
+    {
+     "any": [
+      "mustn't",
+      "must not"
+     ],
+     "bn": "নিষেধ (mustn't)",
+     "en": "Not allowed (mustn't)"
+    }
+   ],
+   "model": {
+    "target": "I'm a nurse. I work in a hospital in Mohakhali. I start at eight and I finish at four. I have to wear a uniform and I must wash my hands very often. I don't have to work on Fridays. We mustn't use our phones near the patients.",
+    "bn": "আমি একজন নার্স। মহাখালীর একটা হাসপাতালে কাজ করি। আটটায় শুরু করি, চারটায় শেষ করি। আমাকে ইউনিফর্ম পরতে হয় আর খুব ঘন ঘন হাত ধুতে হয়। শুক্রবার কাজ করতে হয় না। রোগীদের কাছে আমাদের ফোন ব্যবহার করা নিষেধ।",
+    "en": "A nurse in Mohakhali works eight to four, must wear a uniform and wash her hands often, does not work on Fridays and cannot use her phone near patients."
+   },
+   "items": [
+    {
+     "id": "en-a2-u06-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I start at eight and finish at four.",
+     "pron_bn": "আই স্টার্ট অ্যাট এইট অ্যান্ড ফিনিশ অ্যাট ফোর",
+     "bn": "আমি আটটায় শুরু করে চারটায় শেষ করি।",
+     "en": "My work hours are from eight until four.",
+     "example": {
+      "target": "At the hospital I start at eight and finish at four.",
+      "bn": "হাসপাতালে আমি আটটায় শুরু করে চারটায় শেষ করি।",
+      "en": "At the hospital my work hours are from eight until four."
+     }
+    },
+    {
+     "id": "en-a2-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We mustn't use our phones near the patients.",
+     "pron_bn": "উই মাস্ন্ট ইউজ আওয়ার ফোনস নিয়ার দ্য পেশেন্টস",
+     "bn": "রোগীদের কাছে আমাদের ফোন ব্যবহার করা নিষেধ।",
+     "en": "Phones are not allowed close to the sick people.",
+     "example": {
+      "target": "It is a rule: we mustn't use our phones near the patients.",
+      "bn": "এটা নিয়ম: রোগীদের কাছে আমাদের ফোন ব্যবহার করা নিষেধ।",
+      "en": "It is a rule: phones are not allowed close to the sick people."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'salary' মানে কী?",
+     "en": "What does 'salary' mean?"
+    },
+    "explain": {
+     "bn": "salary = বেতন।",
+     "en": "salary = money for your job."
+    },
+    "options": [
+     "ছুটি / a day off",
+     "সহকর্মী / a colleague",
+     "বেতন / money for your job"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "যে মানুষ আপনার সাথে কাজ করে সে আপনার …",
+     "en": "A person who works with you is your …"
+    },
+    "explain": {
+     "bn": "colleague = সহকর্মী।",
+     "en": "colleague = a person who works with you."
+    },
+    "options": [
+     "colleague",
+     "customer",
+     "manager"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'apply for a job' মানে কী?",
+     "en": "What does 'apply for a job' mean?"
+    },
+    "explain": {
+     "bn": "apply = আবেদন করা।",
+     "en": "apply = ask in writing."
+    },
+    "options": [
+     "চাকরি ছেড়ে দেওয়া / leave a job",
+     "চাকরির জন্য আবেদন করা / ask for a job in writing",
+     "চাকরিতে বেতন বাড়ানো / earn more"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u06-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "have to বা has to লিখুন।",
+     "en": "Write have to or has to."
+    },
+    "explain": {
+     "bn": "doctors = they → have to।",
+     "en": "doctors = they → have to."
+    },
+    "target": "Doctors often ___ work at night.",
+    "answer": [
+     "have to"
+    ]
+   },
+   {
+    "id": "en-a2-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "নিষেধ = mustn't।",
+     "en": "Not allowed = mustn't."
+    },
+    "target": "You ___ smoke in the hospital. It's not allowed.",
+    "answer": [
+     "mustn't",
+     "must not"
+    ]
+   },
+   {
+    "id": "en-a2-u06-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'টাই পরার দরকার নেই' — কোনটা?",
+     "en": "'A tie is not necessary.' Which one?"
+    },
+    "explain": {
+     "bn": "দরকার নেই = don't have to।",
+     "en": "Not necessary = don't have to."
+    },
+    "options": [
+     "You mustn't wear a tie.",
+     "You have to wear a tie.",
+     "You don't have to wear a tie."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "she → has to + মূল রূপ।",
+     "en": "she → has to + base form."
+    },
+    "options": [
+     "She has to start at nine.",
+     "She have to start at nine.",
+     "She has to starts at nine."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u06-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: সে কোন শিফটে কাজ করে?",
+     "en": "Listen: which shift does he work?"
+    },
+    "explain": {
+     "bn": "the night shift — রাতের শিফট।",
+     "en": "the night shift."
+    },
+    "tts": "This month I work the night shift, from ten to six.",
+    "options": [
+     "the morning shift",
+     "the night shift",
+     "the day shift"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u06-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: চাকরিতে কী করতে হয় না?",
+     "en": "Listen: what doesn't she have to do?"
+    },
+    "explain": {
+     "bn": "I don't have to work on Fridays।",
+     "en": "I don't have to work on Fridays."
+    },
+    "tts": "I have to answer the phone, but I don't have to work on Fridays.",
+    "options": [
+     "answer the phone",
+     "wear a uniform",
+     "work on Fridays"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u06-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বেতন কত?",
+     "en": "Listen: what is the salary?"
+    },
+    "explain": {
+     "bn": "twenty-two thousand = ২২,০০০।",
+     "en": "twenty-two thousand = 22,000."
+    },
+    "tts": "The salary is twenty-two thousand taka a month.",
+    "options": [
+     "22,000 taka",
+     "12,000 taka",
+     "20,000 taka"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u06-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'NO PHONES IN THE FACTORY. Leave your phone at the gate.' — কারখানায় ফোন নেওয়া যায়।",
+     "en": "Read: 'NO PHONES IN THE FACTORY. Leave your phone at the gate.' — You can take your phone into the factory."
+    },
+    "explain": {
+     "bn": "NO PHONES IN THE FACTORY — ফোন নিষেধ।",
+     "en": "NO PHONES IN THE FACTORY — phones are not allowed."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a2-u06-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Part-time job: 4 hours a day, Saturday to Wednesday.' — দিনে কত ঘণ্টা কাজ?",
+     "en": "Read: 'Part-time job: 4 hours a day, Saturday to Wednesday.' — How many hours a day?"
+    },
+    "explain": {
+     "bn": "4 hours a day — দিনে ৪ ঘণ্টা।",
+     "en": "4 hours a day."
+    },
+    "options": [
+     "8 hours",
+     "4 hours",
+     "5 hours"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমাকে আটটায় কাজ শুরু করতে হয়।' (I have to …)",
+     "en": "Write in English: 'My job must begin at eight.' (start with I have to)"
+    },
+    "explain": {
+     "bn": "I have to + start + at eight।",
+     "en": "I have to + start + at eight."
+    },
+    "answer": [
+     "I have to start at eight.",
+     "I have to start work at eight.",
+     "I have to start at 8.",
+     "I have to start at eight o'clock."
+    ]
+   },
+   {
+    "id": "en-a2-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + don't have to + মূল রূপ।",
+     "en": "Subject + don't have to + base form."
+    },
+    "answer": [
+     "You",
+     "don't",
+     "have",
+     "to",
+     "pay."
+    ]
+   }
+  ]
+ }
+}

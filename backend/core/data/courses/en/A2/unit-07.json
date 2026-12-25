@@ -1,0 +1,1578 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 7,
+ "id": "en-a2-u07",
+ "version": 1,
+ "title": {
+  "bn": "আবহাওয়ার পূর্বাভাস, প্রকৃতি ও ভবিষ্যৎ",
+  "en": "Weather forecasts, nature and the future"
+ },
+ "can_do": {
+  "bn": "রেডিও-টিভির সহজ আবহাওয়ার পূর্বাভাস ও ঘূর্ণিঝড়ের সতর্কবার্তা বুঝতে পারবেন; will / won't দিয়ে ভবিষ্যতের অনুমান বলতে পারবেন; সাথে সাথে নেওয়া সিদ্ধান্ত, সাহায্যের প্রস্তাব ও প্রতিশ্রুতি দিতে পারবেন (I'll …, Shall I …?); প্রকৃতি ও পরিবেশ নিয়ে সহজ কথা বলতে পারবেন।",
+  "en": "Understand a simple weather forecast and a cyclone warning on radio or TV; make predictions with will / won't; make quick decisions, offers and promises (I'll …, Shall I …?); talk simply about nature and the environment."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পূর্বাভাস, ঝড় ও বন্যা",
+    "en": "Words: forecasts, storms and floods"
+   },
+   "intro": {
+    "bn": "বাংলাদেশে আবহাওয়ার খবর খুব জরুরি: ঘূর্ণিঝড়, বন্যা, শৈত্যপ্রবাহ। A1-এর hot, rainy, windy-র পরে এবার পূর্বাভাসের শব্দ।",
+    "en": "Weather news matters a lot in Bangladesh: cyclones, floods, cold waves. After hot, rainy and windy at A1, here are the words of a forecast."
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "forecast",
+     "pron_bn": "ফোরকাস্ট",
+     "bn": "পূর্বাভাস",
+     "en": "what experts say the weather will be",
+     "plural": "forecasts",
+     "example": {
+      "target": "The forecast says it will rain tomorrow.",
+      "bn": "পূর্বাভাস বলছে আগামীকাল বৃষ্টি হবে।",
+      "en": "The weather news says there will be rain the day after today."
+     }
+    },
+    {
+     "id": "en-a2-u07-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "cyclone",
+     "pron_bn": "সাইক্লোন",
+     "bn": "ঘূর্ণিঝড়",
+     "en": "a very strong storm with wind that goes round and round",
+     "plural": "cyclones",
+     "example": {
+      "target": "A cyclone hit the coast last year.",
+      "bn": "গত বছর উপকূলে একটা ঘূর্ণিঝড় আঘাত হেনেছিল।",
+      "en": "A very strong storm came to the coast last year."
+     }
+    },
+    {
+     "id": "en-a2-u07-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "coast",
+     "pron_bn": "কোস্ট",
+     "bn": "উপকূল, সমুদ্রতীর",
+     "en": "the land next to the sea",
+     "plural": "coasts",
+     "example": {
+      "target": "Many people live on the coast.",
+      "bn": "অনেক মানুষ উপকূলে থাকেন।",
+      "en": "Lots of people have homes by the sea."
+     }
+    },
+    {
+     "id": "en-a2-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "flood",
+     "pron_bn": "ফ্লাড",
+     "bn": "বন্যা",
+     "en": "a lot of water that covers land that is usually dry",
+     "plural": "floods",
+     "example": {
+      "target": "There was a flood in Sylhet in June.",
+      "bn": "জুনে সিলেটে বন্যা হয়েছিল।",
+      "en": "In June water covered the land in Sylhet."
+     }
+    },
+    {
+     "id": "en-a2-u07-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "warning",
+     "pron_bn": "ওয়ার্নিং",
+     "bn": "সতর্কবার্তা",
+     "en": "a message that says something bad may happen",
+     "plural": "warnings",
+     "example": {
+      "target": "Listen to the cyclone warning on the radio.",
+      "bn": "রেডিওতে ঘূর্ণিঝড়ের সতর্কবার্তা শুনুন।",
+      "en": "Hear the storm message on the radio."
+     }
+    },
+    {
+     "id": "en-a2-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "shelter",
+     "pron_bn": "শেল্টার",
+     "bn": "আশ্রয়কেন্দ্র",
+     "en": "a safe building where people go in a storm",
+     "plural": "shelters",
+     "example": {
+      "target": "We went to the cyclone shelter at night.",
+      "bn": "আমরা রাতে ঘূর্ণিঝড় আশ্রয়কেন্দ্রে গিয়েছিলাম।",
+      "en": "We walked to the safe building for storms at night."
+     }
+    },
+    {
+     "id": "en-a2-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "radio",
+     "pron_bn": "রেডিও",
+     "bn": "রেডিও",
+     "en": "a machine you listen to for news and music",
+     "plural": "radios",
+     "example": {
+      "target": "My grandfather listens to the radio every morning.",
+      "bn": "দাদা প্রতিদিন সকালে রেডিও শোনেন।",
+      "en": "Each morning my grandfather hears the news on his machine."
+     }
+    },
+    {
+     "id": "en-a2-u07-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "umbrella",
+     "pron_bn": "আমব্রেলা",
+     "bn": "ছাতা",
+     "en": "a thing you hold over your head in the rain",
+     "plural": "umbrellas",
+     "example": {
+      "target": "Take an umbrella. It's cloudy.",
+      "bn": "ছাতা নিয়ে যাও। মেঘলা।",
+      "en": "Carry something for the rain. There are clouds."
+     }
+    },
+    {
+     "id": "en-a2-u07-v09",
+     "type": "word",
+     "pos": "adj",
+     "target": "wet",
+     "pron_bn": "ওয়েট",
+     "bn": "ভেজা",
+     "en": "covered with water",
+     "example": {
+      "target": "My shirt is wet from the rain.",
+      "bn": "বৃষ্টিতে আমার শার্ট ভিজে গেছে।",
+      "en": "The rain made my shirt full of water."
+     }
+    },
+    {
+     "id": "en-a2-u07-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "dry",
+     "pron_bn": "ড্রাই",
+     "bn": "শুকনো",
+     "en": "with little water; the opposite of wet",
+     "example": {
+      "target": "Winter is cool and dry.",
+      "bn": "শীতকাল ঠান্ডা আর শুকনো।",
+      "en": "The cold season is cool, with little rain."
+     }
+    },
+    {
+     "id": "en-a2-u07-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "foggy",
+     "pron_bn": "ফগি",
+     "bn": "কুয়াশাচ্ছন্ন",
+     "en": "with thick cloud near the ground, so it is hard to see far",
+     "example": {
+      "target": "It's foggy in the morning in winter.",
+      "bn": "শীতে সকালে কুয়াশা থাকে।",
+      "en": "Winter mornings have thick cloud near the ground."
+     }
+    },
+    {
+     "id": "en-a2-u07-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "power cut",
+     "pron_bn": "পাওয়ার কাট",
+     "bn": "বিদ্যুৎ চলে যাওয়া (লোডশেডিং)",
+     "en": "a time when the electricity stops",
+     "plural": "power cuts",
+     "example": {
+      "target": "There was a power cut in the storm.",
+      "bn": "ঝড়ের সময় বিদ্যুৎ চলে গিয়েছিল।",
+      "en": "The electricity stopped during the storm."
+     }
+    },
+    {
+     "id": "en-a2-u07-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "thunder",
+     "pron_bn": "থান্ডার",
+     "bn": "বজ্রপাতের শব্দ, মেঘের গর্জন",
+     "en": "the loud noise in the sky during a storm",
+     "plural": "-",
+     "example": {
+      "target": "The thunder woke up the baby.",
+      "bn": "মেঘের গর্জনে বাচ্চাটা জেগে উঠেছিল।",
+      "en": "The loud noise of the storm made the baby wake."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: প্রকৃতি ও পরিবেশ",
+    "en": "Words: nature and the environment"
+   },
+   "intro": {
+    "bn": "প্রকৃতি ও পরিবেশ নিয়ে কথা বলতে: tree, forest, air, plastic, rubbish। ঢাকার বায়ুদূষণ ও প্লাস্টিক নিয়ে সহজ বাক্য বলতে পারবেন।",
+    "en": "To talk about nature and the environment: tree, forest, air, plastic, rubbish. You can say simple sentences about air pollution and plastic in Dhaka."
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "tree",
+     "pron_bn": "ট্রি",
+     "bn": "গাছ",
+     "en": "a tall plant with a wooden trunk and leaves",
+     "plural": "trees",
+     "example": {
+      "target": "There is a big mango tree in our village.",
+      "bn": "আমাদের গ্রামে একটা বড় আমগাছ আছে।",
+      "en": "Our village has a tall mango plant."
+     }
+    },
+    {
+     "id": "en-a2-u07-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "forest",
+     "pron_bn": "ফরেস্ট",
+     "bn": "বন, জঙ্গল",
+     "en": "a large area with a lot of trees",
+     "plural": "forests",
+     "example": {
+      "target": "Tigers live in the forest.",
+      "bn": "বাঘ বনে থাকে।",
+      "en": "Tigers have their home among many trees."
+     }
+    },
+    {
+     "id": "en-a2-u07-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "tiger",
+     "pron_bn": "টাইগার",
+     "bn": "বাঘ",
+     "en": "a big wild cat with orange and black lines",
+     "plural": "tigers",
+     "example": {
+      "target": "A tiger is a big, strong animal.",
+      "bn": "বাঘ একটা বড়, শক্তিশালী প্রাণী।",
+      "en": "This striped wild cat is large and powerful."
+     }
+    },
+    {
+     "id": "en-a2-u07-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "air",
+     "pron_bn": "এয়ার",
+     "bn": "বাতাস, বায়ু",
+     "en": "what we breathe",
+     "plural": "-",
+     "example": {
+      "target": "The air in Dhaka is very dirty in winter.",
+      "bn": "শীতে ঢাকার বাতাস খুব দূষিত।",
+      "en": "In the cold season what we breathe in Dhaka is unclean."
+     }
+    },
+    {
+     "id": "en-a2-u07-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "pollution",
+     "pron_bn": "পলিউশন",
+     "bn": "দূষণ",
+     "en": "dirt and smoke that make air, water or land bad",
+     "plural": "-",
+     "example": {
+      "target": "Pollution makes the air in Dhaka dirty.",
+      "bn": "দূষণ ঢাকার বাতাস নোংরা করে।",
+      "en": "Smoke and dirt make what we breathe in Dhaka unclean."
+     }
+    },
+    {
+     "id": "en-a2-u07-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "plastic",
+     "pron_bn": "প্লাস্টিক",
+     "bn": "প্লাস্টিক",
+     "en": "a light material made from oil, used for bags and bottles",
+     "plural": "-",
+     "example": {
+      "target": "Plastic bags are bad for rivers.",
+      "bn": "প্লাস্টিকের ব্যাগ নদীর জন্য খারাপ।",
+      "en": "Bags made from oil hurt rivers."
+     }
+    },
+    {
+     "id": "en-a2-u07-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "rubbish",
+     "pron_bn": "রাবিশ",
+     "bn": "ময়লা, আবর্জনা",
+     "en": "old things you put in the bin",
+     "plural": "-",
+     "example": {
+      "target": "Put your rubbish in the bin.",
+      "bn": "ময়লা ডাস্টবিনে ফেলুন।",
+      "en": "Throw away your waste in the bin."
+     }
+    },
+    {
+     "id": "en-a2-u07-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "put",
+     "pron_bn": "পুট",
+     "bn": "রাখা, বসানো",
+     "en": "to move something to a place",
+     "conj": {
+      "base": "put",
+      "s3": "puts",
+      "ing": "putting",
+      "past": "put"
+     },
+     "example": {
+      "target": "I put the keys on the table.",
+      "bn": "আমি চাবিগুলো টেবিলের ওপর রাখলাম।",
+      "en": "I left the keys on the table."
+     }
+    },
+    {
+     "id": "en-a2-u07-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "bin",
+     "pron_bn": "বিন",
+     "bn": "ময়লার ঝুড়ি, ডাস্টবিন",
+     "en": "a box for rubbish",
+     "plural": "bins",
+     "example": {
+      "target": "The bin is next to the door.",
+      "bn": "ময়লার ঝুড়িটা দরজার পাশে।",
+      "en": "The box for waste is close to the door."
+     }
+    },
+    {
+     "id": "en-a2-u07-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "plant",
+     "pron_bn": "প্ল্যান্ট",
+     "bn": "(গাছ) লাগানো",
+     "en": "to put a young tree or a seed in the ground",
+     "conj": {
+      "base": "plant",
+      "s3": "plants",
+      "ing": "planting",
+      "past": "planted"
+     },
+     "example": {
+      "target": "Our school planted fifty trees.",
+      "bn": "আমাদের স্কুল পঞ্চাশটা গাছ লাগিয়েছিল।",
+      "en": "Our school put fifty young trees in the ground."
+     }
+    },
+    {
+     "id": "en-a2-u07-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "protect",
+     "pron_bn": "প্রটেক্ট",
+     "bn": "রক্ষা করা",
+     "en": "to keep safe from danger",
+     "conj": {
+      "base": "protect",
+      "s3": "protects",
+      "ing": "protecting",
+      "past": "protected"
+     },
+     "example": {
+      "target": "We must protect our rivers.",
+      "bn": "আমাদের নদীগুলো রক্ষা করতেই হবে।",
+      "en": "We must keep our rivers safe."
+     }
+    },
+    {
+     "id": "en-a2-u07-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "throw away",
+     "pron_bn": "থ্রো অ্যাওয়ে",
+     "bn": "ফেলে দেওয়া",
+     "en": "to put something in the rubbish",
+     "conj": {
+      "base": "throw away",
+      "s3": "throws away",
+      "ing": "throwing away",
+      "past": "threw away"
+     },
+     "forms": [
+      "threw",
+      "thrown"
+     ],
+     "example": {
+      "target": "Don't throw away plastic in the river.",
+      "bn": "নদীতে প্লাস্টিক ফেলবেন না।",
+      "en": "Never put plastic in the river."
+     }
+    },
+    {
+     "id": "en-a2-u07-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "island",
+     "pron_bn": "আইল্যান্ড",
+     "bn": "দ্বীপ",
+     "en": "land with water all around it",
+     "plural": "islands",
+     "example": {
+      "target": "There is a small island in the river.",
+      "bn": "নদীতে একটা ছোট দ্বীপ আছে।",
+      "en": "In the river there is a little piece of land with water around it."
+     }
+    },
+    {
+     "id": "en-a2-u07-n14",
+     "type": "word",
+     "pos": "noun",
+     "target": "sky",
+     "pron_bn": "স্কাই",
+     "bn": "আকাশ",
+     "en": "the space above the earth where you see the sun and clouds",
+     "plural": "skies",
+     "example": {
+      "target": "The sky is cloudy. It will rain soon.",
+      "bn": "আকাশ মেঘলা। শিগগির বৃষ্টি হবে।",
+      "en": "The space above us is full of clouds. Rain will come in a short time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: পূর্বাভাস, সিদ্ধান্ত ও প্রস্তাব",
+    "en": "Phrases: forecasts, decisions and offers"
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It will rain tomorrow.",
+     "pron_bn": "ইট উইল রেইন টুমরো",
+     "bn": "আগামীকাল বৃষ্টি হবে।",
+     "en": "There is going to be rain the day after today.",
+     "example": {
+      "target": "The forecast says it will rain tomorrow.",
+      "bn": "পূর্বাভাস বলছে আগামীকাল বৃষ্টি হবে।",
+      "en": "The weather news says there is going to be rain the day after today."
+     }
+    },
+    {
+     "id": "en-a2-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I think it will be hot.",
+     "pron_bn": "আই থিংক ইট উইল বি হট",
+     "bn": "আমার মনে হয় গরম পড়বে।",
+     "en": "My guess is high temperatures.",
+     "example": {
+      "target": "I think it will be hot in April.",
+      "bn": "আমার মনে হয় এপ্রিলে গরম পড়বে।",
+      "en": "My guess is high temperatures in April."
+     }
+    },
+    {
+     "id": "en-a2-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It won't be cold.",
+     "pron_bn": "ইট ওন্ট বি কোল্ড",
+     "bn": "ঠান্ডা পড়বে না।",
+     "en": "The temperature will not be low.",
+     "example": {
+      "target": "Don't take a jacket. It won't be cold.",
+      "bn": "জ্যাকেট নিয়ো না। ঠান্ডা পড়বে না।",
+      "en": "Leave the jacket. The temperature will not be low."
+     }
+    },
+    {
+     "id": "en-a2-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll take an umbrella.",
+     "pron_bn": "আইল টেক অ্যান আমব্রেলা",
+     "bn": "আমি ছাতা নিয়ে যাই (এইমাত্র ঠিক করলাম)।",
+     "en": "I decide now to carry something for the rain.",
+     "example": {
+      "target": "It's cloudy. I'll take an umbrella.",
+      "bn": "মেঘলা। আমি ছাতা নিয়ে যাই।",
+      "en": "There are clouds. I decide now to carry something for the rain."
+     }
+    },
+    {
+     "id": "en-a2-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Shall I close the window?",
+     "pron_bn": "শ্যাল আই ক্লোজ দ্য উইন্ডো",
+     "bn": "জানালাটা বন্ধ করে দেব?",
+     "en": "Do you want me to shut the window?",
+     "example": {
+      "target": "It's very windy. Shall I close the window?",
+      "bn": "খুব বাতাস। জানালাটা বন্ধ করে দেব?",
+      "en": "The wind is strong. Do you want me to shut the window?"
+     }
+    },
+    {
+     "id": "en-a2-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll help you.",
+     "pron_bn": "আইল হেল্প ইউ",
+     "bn": "আমি তোমাকে সাহায্য করব।",
+     "en": "I offer to give you a hand.",
+     "example": {
+      "target": "Your bag is heavy. I'll help you.",
+      "bn": "তোমার ব্যাগ ভারী। আমি সাহায্য করছি।",
+      "en": "Your bag weighs a lot. I offer to give you a hand."
+     }
+    },
+    {
+     "id": "en-a2-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I promise.",
+     "pron_bn": "আই প্রমিস",
+     "bn": "কথা দিচ্ছি।",
+     "en": "You can be sure I will do it.",
+     "example": {
+      "target": "I'll call you every day. I promise.",
+      "bn": "আমি প্রতিদিন তোমাকে ফোন করব। কথা দিচ্ছি।",
+      "en": "I'll phone you daily. You can be sure of it."
+     }
+    },
+    {
+     "id": "en-a2-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "probably",
+     "pron_bn": "প্রোবাবলি",
+     "bn": "সম্ভবত",
+     "en": "very possibly; I think so",
+     "example": {
+      "target": "The flight will probably be late.",
+      "bn": "ফ্লাইট সম্ভবত দেরি করবে।",
+      "en": "I think the plane will arrive after the planned time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আবহাওয়া ও ভবিষ্যৎ",
+    "en": "Sentences: the weather and the future"
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "A cyclone will hit the coast tonight.",
+     "pron_bn": "আ সাইক্লোন উইল হিট দ্য কোস্ট টুনাইট",
+     "bn": "আজ রাতে একটা ঘূর্ণিঝড় উপকূলে আঘাত হানবে।",
+     "en": "A very strong storm is going to reach the land by the sea this evening.",
+     "example": {
+      "target": "The radio says a cyclone will hit the coast tonight.",
+      "bn": "রেডিও বলছে আজ রাতে একটা ঘূর্ণিঝড় উপকূলে আঘাত হানবে।",
+      "en": "The radio news says a very strong storm is going to reach the land by the sea this evening."
+     }
+    },
+    {
+     "id": "en-a2-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The rain will stop in the afternoon.",
+     "pron_bn": "দ্য রেইন উইল স্টপ ইন দ্য আফটারনুন",
+     "bn": "বিকেলে বৃষ্টি থামবে।",
+     "en": "After lunch the weather is going to be dry.",
+     "example": {
+      "target": "The forecast says the rain will stop in the afternoon.",
+      "bn": "পূর্বাভাস বলছে বিকেলে বৃষ্টি থামবে।",
+      "en": "The weather news says that after lunch the weather is going to be dry."
+     }
+    },
+    {
+     "id": "en-a2-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "It will be foggy in the north.",
+     "pron_bn": "ইট উইল বি ফগি ইন দ্য নর্থ",
+     "bn": "উত্তরাঞ্চলে কুয়াশা থাকবে।",
+     "en": "There is going to be thick cloud near the ground at the top of the country.",
+     "example": {
+      "target": "Tomorrow it will be foggy in the north.",
+      "bn": "আগামীকাল উত্তরাঞ্চলে কুয়াশা থাকবে।",
+      "en": "Tomorrow there is going to be thick cloud near the ground at the top of the country."
+     }
+    },
+    {
+     "id": "en-a2-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "People won't go fishing tomorrow.",
+     "pron_bn": "পিপল ওন্ট গো ফিশিং টুমরো",
+     "bn": "আগামীকাল মানুষ মাছ ধরতে যাবে না।",
+     "en": "Nobody is going to catch fish on the day after today.",
+     "example": {
+      "target": "Because of the storm, people won't go fishing tomorrow.",
+      "bn": "ঝড়ের কারণে আগামীকাল মানুষ মাছ ধরতে যাবে না।",
+      "en": "Because of the storm, nobody is going to catch fish on the day after today."
+     }
+    },
+    {
+     "id": "en-a2-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In ten years Dhaka will have more metro lines.",
+     "pron_bn": "ইন টেন ইয়ার্স ঢাকা উইল হ্যাভ মোর মেট্রো লাইনস",
+     "bn": "দশ বছরে ঢাকায় আরও মেট্রো লাইন হবে।",
+     "en": "Ten years from now there are going to be more metro routes in Dhaka.",
+     "example": {
+      "target": "I think in ten years Dhaka will have more metro lines.",
+      "bn": "আমার মনে হয় দশ বছরে ঢাকায় আরও মেট্রো লাইন হবে।",
+      "en": "My guess: ten years from now there are going to be more metro routes in Dhaka."
+     }
+    },
+    {
+     "id": "en-a2-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Shall I carry your bag?",
+     "pron_bn": "শ্যাল আই ক্যারি ইওর ব্যাগ",
+     "bn": "তোমার ব্যাগটা বয়ে দেব?",
+     "en": "Do you want me to take your bag for you?",
+     "example": {
+      "target": "It looks heavy. Shall I carry your bag?",
+      "bn": "ভারী মনে হচ্ছে। তোমার ব্যাগটা বয়ে দেব?",
+      "en": "It seems to weigh a lot. Do you want me to take your bag for you?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: will / won't — অনুমান, সিদ্ধান্ত, প্রস্তাব",
+    "en": "Grammar: will / won't — predictions, decisions, offers"
+   },
+   "explain": {
+    "bn": "১) ভবিষ্যতের অনুমান: will + মূল রূপ। It will rain. Prices will go up। সব কর্তার সাথে will একই, পরে to বা -s নেই।\n২) না-বাচক: won't (= will not): It won't be cold। ছোট রূপ: I'll, you'll, she'll, it'll, we'll, they'll।\n৩) কথা বলার মুহূর্তে নেওয়া সিদ্ধান্ত: It's raining — I'll take an umbrella। (আগে থেকে ঠিক করা হলে going to, ইউনিট ৪)।\n৪) সাহায্যের প্রস্তাব ও প্রতিশ্রুতি: I'll help you. I'll call you tonight, I promise। প্রশ্নে প্রস্তাব: Shall I …? (Shall I open the window?)\n৫) অনুমান নরম করতে: I think … will …, … will probably …, I don't think … will …।\n৬) সাধারণ ভুল: 'It will rains' (ঠিক: It will rain), 'I will to go' (ঠিক: I will go), 'I will going' (ঠিক: I will go), 'Tomorrow will rain' (ঠিক: It will rain tomorrow — ইংরেজিতে কর্তা it লাগবে)।",
+    "en": "1) Predictions about the future: will + base form. It will rain. Prices will go up. will is the same for every subject; no to and no -s after it.\n2) Negative: won't (= will not): It won't be cold. Short forms: I'll, you'll, she'll, it'll, we'll, they'll.\n3) Decisions made at the moment of speaking: It's raining — I'll take an umbrella. (Plans made before use going to, unit 4.)\n4) Offers and promises: I'll help you. I'll call you tonight, I promise. An offer as a question: Shall I …? (Shall I open the window?)\n5) Softer predictions: I think … will …, … will probably …, I don't think … will ….\n6) Common mistakes: 'It will rains' (right: It will rain), 'I will to go' (right: I will go), 'I will going' (right: I will go), 'Tomorrow will rain' (right: It will rain tomorrow — English needs the subject it)."
+   },
+   "table": [
+    [
+     "prediction",
+     "will / won't + base form",
+     "It will rain. It won't be cold."
+    ],
+    [
+     "quick decision",
+     "I'll + base form",
+     "It's raining. I'll take an umbrella."
+    ],
+    [
+     "offer",
+     "I'll … · Shall I …?",
+     "I'll help you. Shall I close the window?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "it will · it won't",
+     "pron_bn": "ইট উইল · ইট ওন্ট",
+     "bn": "হবে · হবে না (অনুমান); will + মূল রূপ",
+     "en": "a prediction: will or will not + base form",
+     "example": {
+      "target": "It will be sunny, but it won't be hot.",
+      "bn": "রোদ থাকবে, কিন্তু গরম পড়বে না।",
+      "en": "There is going to be sun, but the temperature will not be high."
+     }
+    },
+    {
+     "id": "en-a2-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll · she'll · they'll",
+     "pron_bn": "আইল · শিল · দেইল",
+     "bn": "will-এর ছোট রূপ: I will = I'll",
+     "en": "short forms of will",
+     "example": {
+      "target": "She'll be here at six.",
+      "bn": "সে ছয়টায় এখানে আসবে।",
+      "en": "She is going to arrive here at six."
+     }
+    },
+    {
+     "id": "en-a2-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Shall I …?",
+     "pron_bn": "শ্যাল আই",
+     "bn": "আমি কি … করে দেব? (প্রস্তাব)",
+     "en": "an offer: do you want me to …?",
+     "example": {
+      "target": "Shall I call a doctor?",
+      "bn": "আমি কি ডাক্তার ডাকব?",
+      "en": "Do you want me to phone a doctor?"
+     }
+    },
+    {
+     "id": "en-a2-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I don't think it will …",
+     "pron_bn": "আই ডোন্ট থিংক ইট উইল",
+     "bn": "আমার মনে হয় না … হবে",
+     "en": "my guess is that it will not …",
+     "example": {
+      "target": "I don't think it will rain today.",
+      "bn": "আমার মনে হয় না আজ বৃষ্টি হবে।",
+      "en": "My guess is that there will not be rain today."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u07-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "will + মূল রূপ, -s নয়।",
+      "en": "will + base form, no -s."
+     },
+     "target": "It will ___ tomorrow. (rain)",
+     "answer": [
+      "rain"
+     ]
+    },
+    {
+     "id": "en-a2-u07-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "কর্তা it + will + মূল রূপ।",
+      "en": "Subject it + will + base form."
+     },
+     "options": [
+      "Tomorrow will be rain.",
+      "It will rain tomorrow.",
+      "It will rains tomorrow."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "এইমাত্র সিদ্ধান্ত — কোনটা ঠিক?",
+      "en": "A decision now — which is correct?"
+     },
+     "explain": {
+      "bn": "কথা বলার মুহূর্তের সিদ্ধান্ত: I'll।",
+      "en": "A decision at the moment of speaking: I'll."
+     },
+     "options": [
+      "The phone is ringing. I answer it tomorrow.",
+      "The phone is ringing. I'm going to answered it.",
+      "The phone is ringing. I'll answer it."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u07-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+      "en": "Fill in the gap."
+     },
+     "explain": {
+      "bn": "প্রস্তাব: Shall I …?",
+      "en": "An offer: Shall I …?"
+     },
+     "target": "___ I open the window? It's hot.",
+     "answer": [
+      "Shall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ঘূর্ণিঝড়ের সতর্কবার্তা",
+    "en": "Reading: a cyclone warning"
+   },
+   "text": {
+    "target": "CYCLONE WARNING — Wednesday, 6 pm\nA strong cyclone is moving towards the coast of Bangladesh. It will probably hit the coast near Khulna and Barishal early on Thursday morning. The wind will be very strong, and there will be heavy rain and high water in the rivers.\nWhat should people do?\n- Listen to the radio or watch the TV news every hour.\n- Keep water, dry food, medicine, a torch and your phone charger in one bag.\n- When the warning signal goes up, go to the nearest cyclone shelter. Take old people, children and animals with you.\n- Fishing boats must come back to the coast today. They won't be safe at sea.\nThe cyclone will lose power over land on Thursday night. Schools on the coast will be closed on Thursday and Friday.",
+    "bn": "ঘূর্ণিঝড়ের সতর্কবার্তা — বুধবার, সন্ধ্যা ৬টা\nএকটা শক্তিশালী ঘূর্ণিঝড় বাংলাদেশের উপকূলের দিকে আসছে। সম্ভবত বৃহস্পতিবার ভোরে খুলনা ও বরিশালের কাছে উপকূলে আঘাত হানবে। খুব জোরে বাতাস বইবে, ভারী বৃষ্টি হবে আর নদীতে পানি অনেক বাড়বে।\nমানুষের কী করা উচিত?\n- প্রতি ঘণ্টায় রেডিও শুনুন বা টিভির খবর দেখুন।\n- পানি, শুকনো খাবার, ওষুধ, টর্চ আর ফোনের চার্জার এক ব্যাগে রাখুন।\n- বিপদ সংকেত উঠলে সবচেয়ে কাছের আশ্রয়কেন্দ্রে যান। বয়স্ক মানুষ, শিশু ও পশুদের সাথে নিন।\n- মাছ ধরার নৌকাগুলোকে আজই উপকূলে ফিরতে হবে। সমুদ্রে তারা নিরাপদ থাকবে না।\nবৃহস্পতিবার রাতে স্থলভাগে ঘূর্ণিঝড়ের শক্তি কমে যাবে। উপকূলের স্কুলগুলো বৃহস্পতিবার ও শুক্রবার বন্ধ থাকবে।",
+    "en": "A strong cyclone will probably hit the coast near Khulna and Barishal early on Thursday, with strong wind, heavy rain and high rivers. Listen to the news, keep an emergency bag, go to the nearest shelter when the signal goes up, and bring boats back today. Coastal schools close on Thursday and Friday."
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "heavy rain",
+     "pron_bn": "হেভি রেইন",
+     "bn": "ভারী বৃষ্টি",
+     "en": "a lot of rain in a short time",
+     "example": {
+      "target": "There will be heavy rain on Thursday.",
+      "bn": "বৃহস্পতিবার ভারী বৃষ্টি হবে।",
+      "en": "A lot of rain is going to fall on Thursday."
+     }
+    },
+    {
+     "id": "en-a2-u07-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "torch",
+     "pron_bn": "টর্চ",
+     "bn": "টর্চলাইট",
+     "en": "a small light that you carry, with batteries",
+     "plural": "torches",
+     "example": {
+      "target": "Have a torch near your bed.",
+      "bn": "বিছানার কাছে একটা টর্চ রাখুন।",
+      "en": "Put a small light with batteries close to your bed."
+     }
+    },
+    {
+     "id": "en-a2-u07-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "nearest",
+     "pron_bn": "নিয়ারেস্ট",
+     "bn": "সবচেয়ে কাছের",
+     "en": "the closest of all",
+     "example": {
+      "target": "Where is the nearest pharmacy?",
+      "bn": "সবচেয়ে কাছের ফার্মেসি কোথায়?",
+      "en": "Which pharmacy is the closest?"
+     }
+    },
+    {
+     "id": "en-a2-u07-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "signal",
+     "pron_bn": "সিগন্যাল",
+     "bn": "সংকেত",
+     "en": "a sign or a light that gives a message",
+     "plural": "signals",
+     "example": {
+      "target": "The storm signal is number seven today.",
+      "bn": "আজ সাত নম্বর বিপদ সংকেত।",
+      "en": "The storm sign shows number seven today."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ঘূর্ণিঝড় সম্ভবত বুধবার রাতে আঘাত হানবে।",
+      "en": "The cyclone will probably hit on Wednesday night."
+     },
+     "explain": {
+      "bn": "early on Thursday morning — বৃহস্পতিবার ভোরে।",
+      "en": "early on Thursday morning."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a2-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বিপদ সংকেত উঠলে মানুষ কী করবে?",
+      "en": "What should people do when the signal goes up?"
+     },
+     "explain": {
+      "bn": "go to the nearest cyclone shelter — সবচেয়ে কাছের আশ্রয়কেন্দ্রে।",
+      "en": "go to the nearest cyclone shelter."
+     },
+     "options": [
+      "go to the nearest cyclone shelter",
+      "go fishing",
+      "go to school"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u07-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "উপকূলের স্কুল শুক্রবারও বন্ধ থাকবে।",
+      "en": "Schools on the coast will be closed on Friday too."
+     },
+     "explain": {
+      "bn": "closed on Thursday and Friday — দুই দিনই বন্ধ।",
+      "en": "closed on Thursday and Friday."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেডিওর আবহাওয়ার খবর",
+    "en": "Listening: the weather on the radio"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning. Here is the weather for Saturday.",
+     "bn": "শুভ সকাল। এবার শনিবারের আবহাওয়া।",
+     "en": "Good morning. This is the weather news for Saturday."
+    },
+    {
+     "spk": "A",
+     "text": "In Dhaka it will be cloudy in the morning, and it will probably rain in the afternoon.",
+     "bn": "ঢাকায় সকালে মেঘলা থাকবে, আর বিকেলে সম্ভবত বৃষ্টি হবে।",
+     "en": "Dhaka: clouds early, and very possibly rain after lunch."
+    },
+    {
+     "spk": "A",
+     "text": "The top temperature will be thirty-two degrees.",
+     "bn": "সর্বোচ্চ তাপমাত্রা হবে বত্রিশ ডিগ্রি।",
+     "en": "The highest temperature is going to be 32 degrees."
+    },
+    {
+     "spk": "A",
+     "text": "In the north it will be foggy until ten o'clock, so drivers should be careful.",
+     "bn": "উত্তরাঞ্চলে দশটা পর্যন্ত কুয়াশা থাকবে, তাই চালকদের সাবধান থাকা উচিত।",
+     "en": "In the north there is going to be fog until ten, so drivers must take care."
+    },
+    {
+     "spk": "A",
+     "text": "In Chattogram and Cox's Bazar it will be windy, but there won't be a storm.",
+     "bn": "চট্টগ্রাম ও কক্সবাজারে বাতাস থাকবে, তবে ঝড় হবে না।",
+     "en": "Chattogram and Cox's Bazar: strong wind, but there will not be a storm."
+    },
+    {
+     "spk": "A",
+     "text": "On Sunday the weather will be dry and sunny everywhere.",
+     "bn": "রবিবার সবখানে আবহাওয়া শুকনো আর রোদেলা থাকবে।",
+     "en": "On Sunday all parts of the country are going to have dry, bright weather."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u07-h01",
+     "type": "word",
+     "pos": "adj",
+     "target": "careful",
+     "pron_bn": "কেয়ারফুল",
+     "bn": "সাবধান, সতর্ক",
+     "en": "thinking about danger and doing things slowly and well",
+     "example": {
+      "target": "Be careful on the wet road.",
+      "bn": "ভেজা রাস্তায় সাবধানে চলুন।",
+      "en": "Take care on the road when it is full of water."
+     }
+    },
+    {
+     "id": "en-a2-u07-h02",
+     "type": "word",
+     "pos": "adv",
+     "target": "everywhere",
+     "pron_bn": "এভরিহোয়্যার",
+     "bn": "সবখানে, সব জায়গায়",
+     "en": "in all places",
+     "example": {
+      "target": "After the rain there was water everywhere.",
+      "bn": "বৃষ্টির পরে সবখানে পানি ছিল।",
+      "en": "After the rain all places had water."
+     }
+    },
+    {
+     "id": "en-a2-u07-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "thirty-two degrees",
+     "pron_bn": "থার্টি-টু ডিগ্রিজ",
+     "bn": "বত্রিশ ডিগ্রি (৩২°)",
+     "en": "a temperature of 32",
+     "example": {
+      "target": "Today it is thirty-two degrees in Dhaka.",
+      "bn": "আজ ঢাকায় বত্রিশ ডিগ্রি।",
+      "en": "Today the temperature in Dhaka is 32."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শনিবার বিকেলে ঢাকায় কী হবে?",
+      "en": "Listen: what will happen in Dhaka on Saturday afternoon?"
+     },
+     "explain": {
+      "bn": "it will probably rain in the afternoon।",
+      "en": "it will probably rain in the afternoon."
+     },
+     "tts": "In Dhaka it will be cloudy in the morning, and it will probably rain in the afternoon.",
+     "options": [
+      "It will be sunny.",
+      "It will probably rain.",
+      "It will be foggy."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সর্বোচ্চ তাপমাত্রা কত?",
+      "en": "Listen: what will the top temperature be?"
+     },
+     "explain": {
+      "bn": "thirty-two degrees = ৩২ ডিগ্রি।",
+      "en": "thirty-two degrees = 32."
+     },
+     "tts": "The top temperature will be thirty-two degrees.",
+     "options": [
+      "22 degrees",
+      "30 degrees",
+      "32 degrees"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কক্সবাজারে কি ঝড় হবে?",
+      "en": "Listen: will there be a storm in Cox's Bazar?"
+     },
+     "explain": {
+      "bn": "there won't be a storm — ঝড় হবে না।",
+      "en": "there won't be a storm."
+     },
+     "tts": "In Chattogram and Cox's Bazar it will be windy, but there won't be a storm.",
+     "options": [
+      "No, there won't.",
+      "Yes, there will.",
+      "Maybe on Sunday."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আবহাওয়ার জন্য পরিকল্পনা বদল",
+    "en": "Writing: changing plans because of the weather"
+   },
+   "task": {
+    "bn": "আগামীকাল আপনার বন্ধুর সাথে বেড়াতে যাওয়ার কথা, কিন্তু পূর্বাভাসে ঝড়বৃষ্টি। বন্ধুকে একটা মেসেজ লিখুন (প্রায় ৫০ শব্দ): পূর্বাভাসে কী বলছে (will/won't), পরিকল্পনা বদলানোর প্রস্তাব, অন্য একটা দিন বা কাজের প্রস্তাব (Shall we …?), আর একটা প্রতিশ্রুতি বা সাহায্যের প্রস্তাব (I'll …)।",
+    "en": "You and a friend planned a trip tomorrow, but the forecast says storms and rain. Write a message (about 50 words): what the forecast says (will/won't), suggest changing the plan, suggest another day or activity (Shall we …?), and make a promise or an offer (I'll …)."
+   },
+   "min_words": 50,
+   "checks": [
+    {
+     "any": [
+      "forecast",
+      "radio",
+      "news"
+     ],
+     "bn": "পূর্বাভাসের কথা",
+     "en": "You mentioned the forecast"
+    },
+    {
+     "any": [
+      "will rain",
+      "will be",
+      "won't be",
+      "will probably"
+     ],
+     "bn": "will/won't দিয়ে অনুমান",
+     "en": "A prediction with will/won't"
+    },
+    {
+     "any": [
+      "shall we",
+      "let's",
+      "why don't we"
+     ],
+     "bn": "নতুন প্রস্তাব",
+     "en": "You suggested something new"
+    },
+    {
+     "any": [
+      "i'll",
+      "i will"
+     ],
+     "bn": "প্রতিশ্রুতি বা প্রস্তাব (I'll …)",
+     "en": "A promise or an offer (I'll …)"
+    },
+    {
+     "any": [
+      "tomorrow",
+      "sunday",
+      "saturday",
+      "next week",
+      "friday"
+     ],
+     "bn": "দিনের কথা",
+     "en": "You named a day"
+    }
+   ],
+   "model": {
+    "target": "Hi Mukta, the forecast says it will rain all day tomorrow, and there will be a strong wind. The river won't be safe for a boat trip. Shall we go on Sunday instead? It will be dry and sunny then. Tomorrow we can watch a film at my place. I'll make tea and pakora, I promise! Liton",
+    "bn": "হাই মুক্তা, পূর্বাভাস বলছে আগামীকাল সারা দিন বৃষ্টি হবে, আর জোরে বাতাস বইবে। নৌকা ভ্রমণের জন্য নদী নিরাপদ থাকবে না। বরং রবিবার যাই? তখন শুকনো আর রোদেলা থাকবে। আগামীকাল আমার বাসায় একটা সিনেমা দেখতে পারি। আমি চা আর পাকোড়া বানাব, কথা দিচ্ছি! লিটন",
+    "en": "Liton tells Mukta that rain and strong wind make tomorrow's boat trip unsafe, suggests Sunday when it will be dry, and offers a film, tea and pakora at his place tomorrow."
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-w01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Shall we go on Sunday instead?",
+     "pron_bn": "শ্যাল উই গো অন সানডে ইনস্টেড",
+     "bn": "বরং রবিবার যাই?",
+     "en": "What about Sunday as a new day for the trip?",
+     "example": {
+      "target": "It will rain tomorrow. Shall we go on Sunday instead?",
+      "bn": "আগামীকাল বৃষ্টি হবে। বরং রবিবার যাই?",
+      "en": "There is going to be rain tomorrow. What about Sunday as a new day for the trip?"
+     }
+    },
+    {
+     "id": "en-a2-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The river won't be safe for a boat.",
+     "pron_bn": "দ্য রিভার ওন্ট বি সেফ ফর আ বোট",
+     "bn": "নৌকার জন্য নদী নিরাপদ থাকবে না।",
+     "en": "A boat trip on the river will not be free from danger.",
+     "example": {
+      "target": "Because of the storm, the river won't be safe for a boat.",
+      "bn": "ঝড়ের কারণে নৌকার জন্য নদী নিরাপদ থাকবে না।",
+      "en": "Because of the storm, a boat trip on the river will not be free from danger."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u07-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: দশ বছর পরে আমার জীবন",
+    "en": "Speaking: my life in ten years"
+   },
+   "task": {
+    "bn": "জোরে বলুন: দশ বছর পরে আপনার জীবন ও শহর কেমন হবে তার চারটা অনুমান (will / won't), একটা অনুমান I think দিয়ে, একটা probably দিয়ে; তারপর পাশের মানুষকে একটা সাহায্যের প্রস্তাব দিন (Shall I …? / I'll …)।",
+    "en": "Say aloud: four predictions about your life and your city in ten years (will / won't), one with I think and one with probably; then make an offer of help to the person next to you (Shall I …? / I'll …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "in ten years",
+      "in 10 years",
+      "in the future"
+     ],
+     "bn": "ভবিষ্যতের সময় বলেছেন",
+     "en": "You named the future time"
+    },
+    {
+     "any": [
+      "will "
+     ],
+     "bn": "will দিয়ে অনুমান",
+     "en": "A prediction with will"
+    },
+    {
+     "any": [
+      "won't",
+      "will not"
+     ],
+     "bn": "won't দিয়ে অনুমান",
+     "en": "A prediction with won't"
+    },
+    {
+     "any": [
+      "i think",
+      "probably"
+     ],
+     "bn": "I think / probably",
+     "en": "I think / probably"
+    },
+    {
+     "any": [
+      "shall i",
+      "i'll help",
+      "i'll carry",
+      "i'll open",
+      "i'll get"
+     ],
+     "bn": "সাহায্যের প্রস্তাব",
+     "en": "An offer of help"
+    }
+   ],
+   "model": {
+    "target": "In ten years I will have a good job in a bank. I think I will live in Chattogram. I won't live with my parents, but I will visit them every week. Dhaka will probably have more metro lines. Shall I open the window for you? It's hot.",
+    "bn": "দশ বছর পরে আমার একটা ব্যাংকে ভালো চাকরি থাকবে। আমার মনে হয় আমি চট্টগ্রামে থাকব। মা-বাবার সাথে থাকব না, কিন্তু প্রতি সপ্তাহে তাঁদের দেখতে যাব। ঢাকায় সম্ভবত আরও মেট্রো লাইন হবে। আপনার জন্য জানালাটা খুলে দেব? গরম লাগছে।",
+    "en": "The speaker predicts a bank job, life in Chattogram, weekly visits to the parents and more metro lines in Dhaka, then offers to open the window."
+   },
+   "items": [
+    {
+     "id": "en-a2-u07-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In ten years I will have a good job.",
+     "pron_bn": "ইন টেন ইয়ার্স আই উইল হ্যাভ আ গুড জব",
+     "bn": "দশ বছর পরে আমার একটা ভালো চাকরি থাকবে।",
+     "en": "Ten years from now my work is going to be good.",
+     "example": {
+      "target": "I hope in ten years I will have a good job.",
+      "bn": "আশা করি দশ বছর পরে আমার একটা ভালো চাকরি থাকবে।",
+      "en": "I want my work to be good ten years from now."
+     }
+    },
+    {
+     "id": "en-a2-u07-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Shall I open the window for you?",
+     "pron_bn": "শ্যাল আই ওপেন দ্য উইন্ডো ফর ইউ",
+     "bn": "আপনার জন্য জানালাটা খুলে দেব?",
+     "en": "Do you want me to make the window open for you?",
+     "example": {
+      "target": "It's hot in here. Shall I open the window for you?",
+      "bn": "এখানে গরম। আপনার জন্য জানালাটা খুলে দেব?",
+      "en": "It is hot in this room. Do you want me to make the window open for you?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'forecast' মানে কী?",
+     "en": "What does 'forecast' mean?"
+    },
+    "explain": {
+     "bn": "forecast = পূর্বাভাস।",
+     "en": "forecast = what the weather will be."
+    },
+    "options": [
+     "বন্যা / a flood",
+     "পূর্বাভাস / what the weather will be",
+     "আশ্রয়কেন্দ্র / a shelter"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ঘূর্ণিঝড়ের সময় মানুষ যে নিরাপদ ভবনে যায় …",
+     "en": "The safe building people go to in a cyclone is a …"
+    },
+    "explain": {
+     "bn": "shelter = আশ্রয়কেন্দ্র।",
+     "en": "shelter = a safe building."
+    },
+    "options": [
+     "forest",
+     "coast",
+     "shelter"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'rubbish' কোথায় ফেলবেন?",
+     "en": "Where do you put 'rubbish'?"
+    },
+    "explain": {
+     "bn": "rubbish → bin (ডাস্টবিন)।",
+     "en": "rubbish → the bin."
+    },
+    "options": [
+     "in the bin",
+     "in the river",
+     "on the road"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "অনুমান: will + be।",
+     "en": "Prediction: will + be."
+    },
+    "target": "I think it ___ be very hot tomorrow.",
+    "answer": [
+     "will"
+    ]
+   },
+   {
+    "id": "en-a2-u07-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থানে ঠিক শব্দ লিখুন।",
+     "en": "Fill in the gap."
+    },
+    "explain": {
+     "bn": "না-বাচক অনুমান: won't।",
+     "en": "Negative prediction: won't."
+    },
+    "target": "Don't worry, it ___ rain today. (negative)",
+    "answer": [
+     "won't",
+     "will not"
+    ]
+   },
+   {
+    "id": "en-a2-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "will + মূল রূপ।",
+     "en": "will + base form."
+    },
+    "options": [
+     "She will comes tomorrow.",
+     "She will come tomorrow.",
+     "She will to come tomorrow."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u07-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "প্রস্তাব — কোনটা ঠিক?",
+     "en": "An offer — which is correct?"
+    },
+    "explain": {
+     "bn": "প্রস্তাব: Shall I + মূল রূপ?",
+     "en": "An offer: Shall I + base form?"
+    },
+    "options": [
+     "Will I helping you?",
+     "Shall I to help you?",
+     "Shall I help you?"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u07-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: আগামীকাল আবহাওয়া কেমন হবে?",
+     "en": "Listen: what will the weather be like tomorrow?"
+    },
+    "explain": {
+     "bn": "cold and foggy — ঠান্ডা আর কুয়াশা।",
+     "en": "cold and foggy."
+    },
+    "tts": "Tomorrow it will be cold and foggy in the morning.",
+    "options": [
+     "cold and foggy",
+     "hot and sunny",
+     "wet and windy"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কী করবে বলে ঠিক করল?",
+     "en": "Listen: what does the man decide to do?"
+    },
+    "explain": {
+     "bn": "I'll take a rickshaw — রিকশা নেবে।",
+     "en": "I'll take a rickshaw."
+    },
+    "tts": "It's raining again. OK, I'll take a rickshaw.",
+    "options": [
+     "walk",
+     "take a rickshaw",
+     "take the metro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা কী প্রস্তাব দিল?",
+     "en": "Listen: what does the girl offer?"
+    },
+    "explain": {
+     "bn": "Shall I make you a cup of tea? — চা বানিয়ে দেবে।",
+     "en": "Shall I make you a cup of tea?"
+    },
+    "tts": "You look tired. Shall I make you a cup of tea?",
+    "options": [
+     "to call a doctor",
+     "to open the window",
+     "to make tea"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Flood warning: water in the Jamuna will go up by 30 cm tonight.' — আজ রাতে যমুনার পানি বাড়বে।",
+     "en": "Read: 'Flood warning: water in the Jamuna will go up by 30 cm tonight.' — The water in the Jamuna will go up tonight."
+    },
+    "explain": {
+     "bn": "will go up — বাড়বে।",
+     "en": "will go up."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a2-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Sunday: dry and sunny. Monday: heavy rain.' — কবে ছাতা লাগবে?",
+     "en": "Read: 'Sunday: dry and sunny. Monday: heavy rain.' — When will you need an umbrella?"
+    },
+    "explain": {
+     "bn": "Monday: heavy rain — সোমবার ভারী বৃষ্টি।",
+     "en": "Monday: heavy rain."
+    },
+    "options": [
+     "on Monday",
+     "on Sunday",
+     "on both days"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আগামীকাল বৃষ্টি হবে।'",
+     "en": "Write in English: 'There is going to be rain the day after today.' (use will)"
+    },
+    "explain": {
+     "bn": "It will rain tomorrow — কর্তা it লাগবে।",
+     "en": "It will rain tomorrow — English needs it."
+    },
+    "answer": [
+     "It will rain tomorrow.",
+     "It will rain tomorrow",
+     "Tomorrow it will rain."
+    ]
+   },
+   {
+    "id": "en-a2-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "Shall + I + মূল রূপ + বাকিটা?",
+     "en": "Shall + I + base form + the rest?"
+    },
+    "answer": [
+     "Shall",
+     "I",
+     "close",
+     "the",
+     "window?"
+    ]
+   }
+  ]
+ }
+}

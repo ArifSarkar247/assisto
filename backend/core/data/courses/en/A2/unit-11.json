@@ -1,0 +1,1634 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A2",
+ "unit": 11,
+ "id": "en-a2-u11",
+ "version": 1,
+ "title": {
+  "bn": "রান্না ও রেস্তোরাঁ: পরিমাণ ও রেসিপি",
+  "en": "Cooking and eating out: amounts and recipes"
+ },
+ "can_do": {
+  "bn": "একটা সহজ রেসিপি ধাপে ধাপে বুঝতে ও বলতে পারবেন (first, then, after that, finally); পরিমাণ বলতে পারবেন (a lot of, a few, a little, too much, enough); রেস্তোরাঁয় মেনু পড়ে খাবার অর্ডার দিতে, কিছু চাইতে ও সমস্যার কথা ভদ্রভাবে বলতে পারবেন।",
+  "en": "Understand and give a simple recipe step by step (first, then, after that, finally); talk about amounts (a lot of, a few, a little, too much, enough); read a menu, order food in a restaurant, ask for things and politely say what is wrong."
+ },
+ "lessons": [
+  {
+   "id": "en-a2-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রান্নাঘরে",
+    "en": "Words: in the kitchen"
+   },
+   "intro": {
+    "bn": "রেসিপিতে হুকুমের রূপ থাকে: Cut the onions. Add some salt. Fry for five minutes। এই ক্রিয়া আর উপকরণগুলো শিখুন।",
+    "en": "Recipes use the imperative: Cut the onions. Add some salt. Fry for five minutes. Learn these verbs and ingredients."
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "curry",
+     "pron_bn": "কারি",
+     "bn": "তরকারি, ঝোল",
+     "en": "meat, fish or vegetables cooked with spices in a sauce",
+     "plural": "curries",
+     "example": {
+      "target": "My mother makes a very good fish curry.",
+      "bn": "আমার মা খুব ভালো মাছের তরকারি রাঁধেন।",
+      "en": "My mother cooks fish with spices very well."
+     }
+    },
+    {
+     "id": "en-a2-u11-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "salt",
+     "pron_bn": "সল্ট",
+     "bn": "লবণ",
+     "en": "the white thing that makes food taste salty",
+     "plural": "-",
+     "example": {
+      "target": "Add a little salt to the rice.",
+      "bn": "ভাতে একটু লবণ দিন।",
+      "en": "Put some of the white seasoning in the rice."
+     }
+    },
+    {
+     "id": "en-a2-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "oil",
+     "pron_bn": "অয়েল",
+     "bn": "তেল",
+     "en": "a liquid from plants that you cook with",
+     "plural": "-",
+     "example": {
+      "target": "Put two spoons of oil in a pan.",
+      "bn": "একটা প্যানে দুই চামচ তেল দিন।",
+      "en": "Use two spoons of cooking liquid in a pan."
+     }
+    },
+    {
+     "id": "en-a2-u11-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "spice",
+     "pron_bn": "স্পাইস",
+     "bn": "মসলা",
+     "en": "a powder or a seed that gives food a strong taste",
+     "plural": "spices",
+     "example": {
+      "target": "Bangladeshi food has a lot of spices.",
+      "bn": "বাংলাদেশি খাবারে অনেক মসলা থাকে।",
+      "en": "Our food has many strong-tasting powders and seeds."
+     }
+    },
+    {
+     "id": "en-a2-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "garlic",
+     "pron_bn": "গার্লিক",
+     "bn": "রসুন",
+     "en": "a small white plant with a strong smell, used in cooking",
+     "plural": "-",
+     "example": {
+      "target": "Cut the garlic into small pieces.",
+      "bn": "রসুন ছোট ছোট টুকরা করে কাটুন।",
+      "en": "Make the garlic into little bits."
+     }
+    },
+    {
+     "id": "en-a2-u11-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "chilli",
+     "pron_bn": "চিলি",
+     "bn": "মরিচ",
+     "en": "a small green or red vegetable that is very hot",
+     "plural": "chillies",
+     "example": {
+      "target": "I don't like too many chillies.",
+      "bn": "আমি বেশি মরিচ পছন্দ করি না।",
+      "en": "Too many hot chillies are not for me."
+     }
+    },
+    {
+     "id": "en-a2-u11-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "meat",
+     "pron_bn": "মিট",
+     "bn": "মাংস",
+     "en": "the parts of an animal that people eat, like beef or chicken",
+     "plural": "-",
+     "forms": [
+      "beef"
+     ],
+     "example": {
+      "target": "We eat a lot of meat on Eid.",
+      "bn": "ঈদে আমরা অনেক মাংস খাই।",
+      "en": "On Eid our meals have lots of beef and chicken."
+     }
+    },
+    {
+     "id": "en-a2-u11-v08",
+     "type": "word",
+     "pos": "verb",
+     "target": "cut",
+     "pron_bn": "কাট",
+     "bn": "কাটা",
+     "en": "to make into pieces with a knife",
+     "conj": {
+      "base": "cut",
+      "s3": "cuts",
+      "ing": "cutting",
+      "past": "cut"
+     },
+     "forms": [
+      "knife",
+      "pieces",
+      "piece"
+     ],
+     "example": {
+      "target": "Cut the potatoes into four pieces.",
+      "bn": "আলুগুলো চার টুকরা করে কাটুন।",
+      "en": "Make each potato into four bits with a knife."
+     }
+    },
+    {
+     "id": "en-a2-u11-v09",
+     "type": "word",
+     "pos": "verb",
+     "target": "fry",
+     "pron_bn": "ফ্রাই",
+     "bn": "ভাজা",
+     "en": "to cook in hot oil",
+     "conj": {
+      "base": "fry",
+      "s3": "fries",
+      "ing": "frying",
+      "past": "fried"
+     },
+     "forms": [
+      "brown",
+      "until"
+     ],
+     "example": {
+      "target": "Fry the onions until they are brown.",
+      "bn": "পেঁয়াজ বাদামি না হওয়া পর্যন্ত ভাজুন।",
+      "en": "Cook the onions in hot oil until they change colour."
+     }
+    },
+    {
+     "id": "en-a2-u11-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "boil",
+     "pron_bn": "বয়েল",
+     "bn": "সেদ্ধ করা, ফোটানো",
+     "en": "to cook in very hot water",
+     "conj": {
+      "base": "boil",
+      "s3": "boils",
+      "ing": "boiling",
+      "past": "boiled"
+     },
+     "example": {
+      "target": "Boil the eggs for ten minutes.",
+      "bn": "ডিমগুলো দশ মিনিট সেদ্ধ করুন।",
+      "en": "Cook the eggs in very hot water for ten minutes."
+     }
+    },
+    {
+     "id": "en-a2-u11-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "add",
+     "pron_bn": "অ্যাড",
+     "bn": "যোগ করা, দেওয়া",
+     "en": "to put one thing with another",
+     "conj": {
+      "base": "add",
+      "s3": "adds",
+      "ing": "adding",
+      "past": "added"
+     },
+     "example": {
+      "target": "Add the dal and two cups of water.",
+      "bn": "ডাল আর দুই কাপ পানি দিন।",
+      "en": "Put in the dal with two cups of water."
+     }
+    },
+    {
+     "id": "en-a2-u11-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "mix",
+     "pron_bn": "মিক্স",
+     "bn": "মেশানো",
+     "en": "to put things together and move them round",
+     "conj": {
+      "base": "mix",
+      "s3": "mixes",
+      "ing": "mixing",
+      "past": "mixed"
+     },
+     "example": {
+      "target": "Mix the rice and the dal well.",
+      "bn": "চাল আর ডাল ভালো করে মেশান।",
+      "en": "Put the rice and the dal together and move them round."
+     }
+    },
+    {
+     "id": "en-a2-u11-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "pan",
+     "pron_bn": "প্যান",
+     "bn": "প্যান, কড়াই",
+     "en": "a metal pot for cooking",
+     "plural": "pans",
+     "example": {
+      "target": "Put the pan on the gas.",
+      "bn": "প্যানটা চুলায় বসান।",
+      "en": "Put the cooking pot on the gas."
+     }
+    },
+    {
+     "id": "en-a2-u11-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "spoon",
+     "pron_bn": "স্পুন",
+     "bn": "চামচ",
+     "en": "a small thing you use to eat or stir food",
+     "plural": "spoons",
+     "forms": [
+      "spoonful"
+     ],
+     "example": {
+      "target": "Add one spoon of sugar.",
+      "bn": "এক চামচ চিনি দিন।",
+      "en": "Put in a spoonful of sugar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: রেস্তোরাঁয়",
+    "en": "Words: in the restaurant"
+   },
+   "intro": {
+    "bn": "রেস্তোরাঁয় menu দেখে order দিন। খাওয়া শেষে বলুন: Can I have the bill, please? (বিল কথাটা ইউনিট ৯-এ শিখেছেন)।",
+    "en": "In a restaurant look at the menu and order. At the end say: Can I have the bill, please? (bill is from unit 9)."
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "menu",
+     "pron_bn": "মেনু",
+     "bn": "মেনু, খাবারের তালিকা",
+     "en": "a list of the food in a restaurant and the prices",
+     "plural": "menus",
+     "example": {
+      "target": "Could I see the menu, please?",
+      "bn": "মেনুটা দেখতে পারি?",
+      "en": "May I look at the list of food and prices?"
+     }
+    },
+    {
+     "id": "en-a2-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "waiter",
+     "pron_bn": "ওয়েটার",
+     "bn": "ওয়েটার, পরিবেশক",
+     "en": "a person who brings food to the tables in a restaurant",
+     "plural": "waiters",
+     "forms": [
+      "quickly"
+     ],
+     "example": {
+      "target": "The waiter brought our food quickly.",
+      "bn": "ওয়েটার তাড়াতাড়ি আমাদের খাবার এনেছিলেন।",
+      "en": "The man who serves the tables came with our meal fast."
+     }
+    },
+    {
+     "id": "en-a2-u11-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "order",
+     "pron_bn": "অর্ডার",
+     "bn": "অর্ডার দেওয়া, খাবার চাওয়া",
+     "en": "to ask for food or drinks in a restaurant",
+     "conj": {
+      "base": "order",
+      "s3": "orders",
+      "ing": "ordering",
+      "past": "ordered"
+     },
+     "forms": [
+      "biryani",
+      "lassis",
+      "lassi"
+     ],
+     "example": {
+      "target": "We ordered chicken biryani and two lassis.",
+      "bn": "আমরা মুরগির বিরিয়ানি আর দুটো লাচ্ছি অর্ডার দিয়েছিলাম।",
+      "en": "We asked for chicken biryani and two yoghurt drinks."
+     }
+    },
+    {
+     "id": "en-a2-u11-n04",
+     "type": "word",
+     "pos": "adj",
+     "target": "delicious",
+     "pron_bn": "ডেলিশাস",
+     "bn": "খুব সুস্বাদু",
+     "en": "tasting very good",
+     "example": {
+      "target": "This biryani is delicious!",
+      "bn": "এই বিরিয়ানিটা খুব মজা!",
+      "en": "This biryani tastes very good!"
+     }
+    },
+    {
+     "id": "en-a2-u11-n05",
+     "type": "word",
+     "pos": "adj",
+     "target": "hungry",
+     "pron_bn": "হাংরি",
+     "bn": "ক্ষুধার্ত",
+     "en": "wanting to eat",
+     "example": {
+      "target": "I'm very hungry. Let's eat!",
+      "bn": "আমার খুব খিদে পেয়েছে। চলো খাই!",
+      "en": "I want food now. We can eat!"
+     }
+    },
+    {
+     "id": "en-a2-u11-n06",
+     "type": "word",
+     "pos": "adj",
+     "target": "thirsty",
+     "pron_bn": "থার্স্টি",
+     "bn": "তৃষ্ণার্ত",
+     "en": "wanting to drink",
+     "example": {
+      "target": "It's hot and I'm thirsty.",
+      "bn": "গরম, আর আমার তেষ্টা পেয়েছে।",
+      "en": "The weather is hot and I want a drink."
+     }
+    },
+    {
+     "id": "en-a2-u11-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "plate",
+     "pron_bn": "প্লেট",
+     "bn": "প্লেট, থালা",
+     "en": "a flat dish that you put food on",
+     "plural": "plates",
+     "example": {
+      "target": "Could I have another plate, please?",
+      "bn": "আরেকটা প্লেট দেবেন?",
+      "en": "May I have one more dish, please?"
+     }
+    },
+    {
+     "id": "en-a2-u11-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "glass",
+     "pron_bn": "গ্লাস",
+     "bn": "গ্লাস",
+     "en": "a cup made of glass for water or juice",
+     "plural": "glasses",
+     "example": {
+      "target": "Two glasses of water, please.",
+      "bn": "দুই গ্লাস পানি দিন।",
+      "en": "Water for two, please."
+     }
+    },
+    {
+     "id": "en-a2-u11-n09",
+     "type": "word",
+     "pos": "adj",
+     "target": "vegetarian",
+     "pron_bn": "ভেজিটেরিয়ান",
+     "bn": "নিরামিষ, নিরামিষভোজী",
+     "en": "made only from plants, eggs or milk",
+     "forms": [
+      "dishes",
+      "dish"
+     ],
+     "example": {
+      "target": "Do you have any vegetarian dishes?",
+      "bn": "আপনাদের কি কোনো নিরামিষ খাবার আছে?",
+      "en": "Is there any food made only from plants?"
+     }
+    },
+    {
+     "id": "en-a2-u11-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "takeaway",
+     "pron_bn": "টেকঅ্যাওয়ে",
+     "bn": "পার্সেল (নিয়ে যাওয়ার খাবার)",
+     "en": "food that you buy in a restaurant and eat at home",
+     "plural": "takeaways",
+     "example": {
+      "target": "Is it for here or takeaway?",
+      "bn": "এখানে খাবেন, নাকি পার্সেল?",
+      "en": "Will you eat it in the restaurant or at home?"
+     }
+    },
+    {
+     "id": "en-a2-u11-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "dessert",
+     "pron_bn": "ডেজার্ট",
+     "bn": "মিষ্টান্ন, শেষপাতের মিষ্টি",
+     "en": "sweet food after the main meal",
+     "plural": "desserts",
+     "forms": [
+      "mishti",
+      "doi"
+     ],
+     "example": {
+      "target": "For dessert we had mishti doi.",
+      "bn": "শেষপাতে আমরা মিষ্টি দই খেয়েছিলাম।",
+      "en": "After the main meal we ate sweet yoghurt."
+     }
+    },
+    {
+     "id": "en-a2-u11-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "salty",
+     "pron_bn": "সল্টি",
+     "bn": "নোনতা, লবণ বেশি",
+     "en": "with a lot of salt",
+     "forms": [
+      "soup"
+     ],
+     "example": {
+      "target": "Excuse me, my soup is too salty.",
+      "bn": "শুনছেন, আমার স্যুপে লবণ বেশি।",
+      "en": "Sorry, my soup has too much salt."
+     }
+    },
+    {
+     "id": "en-a2-u11-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "tip",
+     "pron_bn": "টিপ",
+     "bn": "বকশিশ",
+     "en": "extra money you give to a waiter for good service",
+     "plural": "tips",
+     "example": {
+      "target": "We left a tip of fifty taka.",
+      "bn": "আমরা পঞ্চাশ টাকা বকশিশ দিয়েছিলাম।",
+      "en": "We gave the waiter fifty taka extra."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অর্ডার দেওয়া ও রেসিপির ধাপ",
+    "en": "Phrases: ordering and recipe steps"
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "A table for four, please.",
+     "pron_bn": "আ টেবল ফর ফোর, প্লিজ",
+     "bn": "চারজনের জন্য একটা টেবিল দিন।",
+     "en": "We need a place for four people to eat.",
+     "example": {
+      "target": "Good evening. A table for four, please.",
+      "bn": "শুভ সন্ধ্যা। চারজনের জন্য একটা টেবিল দিন।",
+      "en": "Good evening. We need a place for four people to eat."
+     }
+    },
+    {
+     "id": "en-a2-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Are you ready to order?",
+     "pron_bn": "আর ইউ রেডি টু অর্ডার",
+     "bn": "অর্ডার দেবেন?",
+     "en": "Do you know what you want to eat?",
+     "example": {
+      "target": "Good evening. Are you ready to order?",
+      "bn": "শুভ সন্ধ্যা। অর্ডার দেবেন?",
+      "en": "Good evening. Do you know what you want to eat?"
+     }
+    },
+    {
+     "id": "en-a2-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll have the chicken curry.",
+     "pron_bn": "আইল হ্যাভ দ্য চিকেন কারি",
+     "bn": "আমি মুরগির তরকারি নেব।",
+     "en": "My order is the chicken curry.",
+     "example": {
+      "target": "I'll have the chicken curry and rice, please.",
+      "bn": "আমি মুরগির তরকারি আর ভাত নেব।",
+      "en": "My order is the chicken curry with rice, please."
+     }
+    },
+    {
+     "id": "en-a2-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I have the bill, please?",
+     "pron_bn": "ক্যান আই হ্যাভ দ্য বিল, প্লিজ",
+     "bn": "বিলটা দেবেন?",
+     "en": "Will you bring the paper with the price, please?",
+     "example": {
+      "target": "That was delicious. Can I have the bill, please?",
+      "bn": "খুব মজা হয়েছে। বিলটা দেবেন?",
+      "en": "That tasted great. Will you bring the paper with the price?"
+     }
+    },
+    {
+     "id": "en-a2-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Not too spicy, please.",
+     "pron_bn": "নট টু স্পাইসি, প্লিজ",
+     "bn": "বেশি ঝাল দেবেন না।",
+     "en": "Please do not make it very hot.",
+     "example": {
+      "target": "The beef curry, but not too spicy, please.",
+      "bn": "গরুর মাংসের তরকারি, কিন্তু বেশি ঝাল দেবেন না।",
+      "en": "The beef curry, but please do not make it very hot."
+     }
+    },
+    {
+     "id": "en-a2-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "First … Next … Finally …",
+     "pron_bn": "ফার্স্ট … নেক্সট … ফাইনালি",
+     "bn": "প্রথমে … এরপর … সবশেষে …",
+     "en": "words for the steps of a recipe in order",
+     "example": {
+      "target": "First cut the onions. Next fry them. Finally add the rice.",
+      "bn": "প্রথমে পেঁয়াজ কাটুন। এরপর ভাজুন। সবশেষে চাল দিন।",
+      "en": "Step one, cut the onions; step two, fry them; last step, put in the rice."
+     }
+    },
+    {
+     "id": "en-a2-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "for five minutes",
+     "pron_bn": "ফর ফাইভ মিনিটস",
+     "bn": "পাঁচ মিনিট ধরে",
+     "en": "during a time of five minutes",
+     "example": {
+      "target": "Fry the garlic for five minutes.",
+      "bn": "রসুন পাঁচ মিনিট ধরে ভাজুন।",
+      "en": "Cook the garlic in hot oil for a time of five minutes."
+     }
+    },
+    {
+     "id": "en-a2-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Enjoy your meal!",
+     "pron_bn": "এনজয় ইওর মিল",
+     "bn": "খাবার উপভোগ করুন!",
+     "en": "I hope you like the food!",
+     "example": {
+      "target": "Here is your biryani. Enjoy your meal!",
+      "bn": "এই যে আপনার বিরিয়ানি। খাবার উপভোগ করুন!",
+      "en": "This is your biryani. I hope you like the food!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: পরিমাণ বলা",
+    "en": "Sentences: talking about amounts"
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We need a lot of rice for the party.",
+     "pron_bn": "উই নিড আ লট অফ রাইস ফর দ্য পার্টি",
+     "bn": "পার্টির জন্য আমাদের অনেক চাল লাগবে।",
+     "en": "Many kilos of rice are necessary for the party.",
+     "example": {
+      "target": "Fifty guests are coming, so we need a lot of rice for the party.",
+      "bn": "পঞ্চাশজন মেহমান আসছেন, তাই পার্টির জন্য আমাদের অনেক চাল লাগবে।",
+      "en": "Fifty guests are coming, so many kilos of rice are necessary for the party."
+     }
+    },
+    {
+     "id": "en-a2-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Add a few green chillies.",
+     "pron_bn": "অ্যাড আ ফিউ গ্রিন চিলিজ",
+     "bn": "কয়েকটা কাঁচা মরিচ দিন।",
+     "en": "Put in three or four green chillies.",
+     "example": {
+      "target": "Add a few green chillies and some salt.",
+      "bn": "কয়েকটা কাঁচা মরিচ আর একটু লবণ দিন।",
+      "en": "Put in three or four green chillies and some salt."
+     }
+    },
+    {
+     "id": "en-a2-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Put a little oil in the pan.",
+     "pron_bn": "পুট আ লিটল অয়েল ইন দ্য প্যান",
+     "bn": "প্যানে একটু তেল দিন।",
+     "en": "Use a small amount of oil in the pan.",
+     "example": {
+      "target": "First put a little oil in the pan.",
+      "bn": "প্রথমে প্যানে একটু তেল দিন।",
+      "en": "First use a small amount of oil in the pan."
+     }
+    },
+    {
+     "id": "en-a2-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There is too much salt in the dal.",
+     "pron_bn": "দেয়ার ইজ টু মাচ সল্ট ইন দ্য ডাল",
+     "bn": "ডালে লবণ বেশি হয়ে গেছে।",
+     "en": "The dal is too salty; the amount of salt is more than right.",
+     "forms": [
+      "salty"
+     ],
+     "example": {
+      "target": "I can't eat it. There is too much salt in the dal.",
+      "bn": "খেতে পারছি না। ডালে লবণ বেশি হয়ে গেছে।",
+      "en": "I can't eat it. The dal is too salty."
+     }
+    },
+    {
+     "id": "en-a2-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There are too many people in the restaurant.",
+     "pron_bn": "দেয়ার আর টু মেনি পিপল ইন দ্য রেস্টুরেন্ট",
+     "bn": "রেস্তোরাঁয় অনেক বেশি মানুষ।",
+     "en": "The restaurant is too full.",
+     "example": {
+      "target": "Let's go. There are too many people in the restaurant.",
+      "bn": "চলো যাই। রেস্তোরাঁয় অনেক বেশি মানুষ।",
+      "en": "We can leave. The restaurant is too full."
+     }
+    },
+    {
+     "id": "en-a2-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We don't have enough plates.",
+     "pron_bn": "উই ডোন্ট হ্যাভ ইনাফ প্লেটস",
+     "bn": "আমাদের যথেষ্ট প্লেট নেই।",
+     "en": "The plates are not enough for everyone.",
+     "example": {
+      "target": "Ten guests are coming and we don't have enough plates.",
+      "bn": "দশজন মেহমান আসছেন, আর আমাদের যথেষ্ট প্লেট নেই।",
+      "en": "Ten guests are coming and the number of plates is not enough."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: a lot of, a few, a little, too much, enough",
+    "en": "Grammar: a lot of, a few, a little, too much, enough"
+   },
+   "explain": {
+    "bn": "১) অনেক: a lot of / lots of — গোনা যায় ও যায় না দুটোতেই: a lot of onions, a lot of rice। প্রশ্ন ও না-বাচকে much / many: We don't have much rice. Are there many people?\n২) কয়েকটা / একটু: a few + গোনা যায় এমন বহুবচন (a few chillies, a few people); a little + গোনা যায় না এমন (a little salt, a little oil)।\n৩) বেশি হয়ে গেছে (খারাপ): too much + গোনা যায় না (too much salt); too many + গোনা যায় (too many people)।\n৪) যথেষ্ট: enough + বিশেষ্য (enough plates, enough water) — কিন্তু বিশেষণের পরে: big enough, hot enough।\n৫) রেসিপির ধাপ: First, Next / Then, After that, Finally + হুকুমের রূপ (Cut, Add, Fry)।\n৬) সাধারণ ভুল: 'a few rice' (ঠিক: a little rice), 'too much people' (ঠিক: too many people), 'enough big' (ঠিক: big enough), 'There are a lot of …' লিখতে পারেন, কিন্তু বলার সময় 'a lot of'-এর পরে বহুবচন খেয়াল করুন।",
+    "en": "1) Many / much: a lot of / lots of — with both countable and uncountable: a lot of onions, a lot of rice. In questions and negatives also much / many: We don't have much rice. Are there many people?\n2) Some, a small amount: a few + countable plural (a few chillies, a few people); a little + uncountable (a little salt, a little oil).\n3) More than is good: too much + uncountable (too much salt); too many + countable (too many people).\n4) Enough: enough + noun (enough plates, enough water) — but after an adjective: big enough, hot enough.\n5) Recipe steps: First, Next / Then, After that, Finally + the imperative (Cut, Add, Fry).\n6) Common mistakes: 'a few rice' (right: a little rice), 'too much people' (right: too many people), 'enough big' (right: big enough); after 'a lot of' check the plural."
+   },
+   "table": [
+    [
+     "countable",
+     "a few · too many · many",
+     "a few chillies, too many people, many plates"
+    ],
+    [
+     "uncountable",
+     "a little · too much · much",
+     "a little salt, too much oil, much rice"
+    ],
+    [
+     "both",
+     "a lot of · enough",
+     "a lot of onions, a lot of rice, enough water, enough plates"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a2-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "a few onions · a little salt",
+     "pron_bn": "আ ফিউ অনিয়নস · আ লিটল সল্ট",
+     "bn": "কয়েকটা (গোনা যায়) · একটু (গোনা যায় না)",
+     "en": "a small number of countable things, a small amount of uncountable things",
+     "example": {
+      "target": "Buy a few onions and a little garlic.",
+      "bn": "কয়েকটা পেঁয়াজ আর একটু রসুন কেনো।",
+      "en": "Get three or four onions and some garlic."
+     }
+    },
+    {
+     "id": "en-a2-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "too much oil · too many chillies",
+     "pron_bn": "টু মাচ অয়েল · টু মেনি চিলিজ",
+     "bn": "বেশি তেল · বেশি মরিচ (প্রয়োজনের চেয়ে বেশি)",
+     "en": "more than is good, for amounts or numbers",
+     "example": {
+      "target": "This curry has too many chillies.",
+      "bn": "এই তরকারিতে মরিচ বেশি হয়ে গেছে।",
+      "en": "This curry is too hot; the number of chillies is too high."
+     }
+    },
+    {
+     "id": "en-a2-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "enough water · hot enough",
+     "pron_bn": "ইনাফ ওয়াটার · হট ইনাফ",
+     "bn": "যথেষ্ট পানি · যথেষ্ট গরম (বিশেষণের পরে enough)",
+     "en": "as much as you need; after an adjective, enough comes second",
+     "example": {
+      "target": "Is the oil hot enough?",
+      "bn": "তেল কি যথেষ্ট গরম হয়েছে?",
+      "en": "Is the oil at the right temperature now?"
+     }
+    },
+    {
+     "id": "en-a2-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "a lot of · lots of",
+     "pron_bn": "আ লট অফ · লটস অফ",
+     "bn": "অনেক (গোনা যায় ও যায় না — দুটোতেই)",
+     "en": "a big number or amount",
+     "example": {
+      "target": "Bangladeshis eat lots of fish.",
+      "bn": "বাংলাদেশিরা অনেক মাছ খান।",
+      "en": "People in Bangladesh eat a big amount of fish."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u11-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "a few বা a little লিখুন।",
+      "en": "Write a few or a little."
+     },
+     "explain": {
+      "bn": "লবণ গোনা যায় না → a little।",
+      "en": "Salt is uncountable → a little."
+     },
+     "target": "Add ___ salt.",
+     "answer": [
+      "a little"
+     ]
+    },
+    {
+     "id": "en-a2-u11-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "people গোনা যায় → too many।",
+      "en": "people is countable → too many."
+     },
+     "options": [
+      "There are too much people.",
+      "There is too many people.",
+      "There are too many people."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a2-u11-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "বিশেষণের পরে enough: big enough।",
+      "en": "enough after an adjective: big enough."
+     },
+     "options": [
+      "The room is big enough.",
+      "The room is enough big.",
+      "The room is enough of big."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u11-g-x4",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "too much বা too many লিখুন।",
+      "en": "Write too much or too many."
+     },
+     "explain": {
+      "bn": "চিনি গোনা যায় না → too much।",
+      "en": "Sugar is uncountable → too much."
+     },
+     "target": "Don't put ___ sugar in my tea.",
+     "answer": [
+      "too much"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: সহজ খিচুড়ির রেসিপি",
+    "en": "Reading: an easy khichuri recipe"
+   },
+   "text": {
+    "target": "EASY KHICHURI (for 4 people)\nYou need: 2 cups of rice, 1 cup of moong dal, 2 onions, a few green chillies, a little garlic and ginger, 1 spoon of turmeric, salt, 3 spoons of oil and 6 cups of water.\nFirst wash the rice and the dal. Next cut the onions and the chillies. Then put the oil in a big pan and fry the onions for five minutes. After that add the garlic, the ginger and the turmeric and mix well. Add the rice and the dal, and fry everything for two minutes. Then add the water and the salt. Cook on a low heat for about 25 minutes. Don't add too much water, or the khichuri will be too soft. Finally add the green chillies.\nServe it hot with fried eggs or beef curry. It is perfect on a rainy day!",
+    "bn": "সহজ খিচুড়ি (৪ জনের জন্য)\nযা লাগবে: ২ কাপ চাল, ১ কাপ মুগ ডাল, ২টা পেঁয়াজ, কয়েকটা কাঁচা মরিচ, একটু রসুন আর আদা, ১ চামচ হলুদ, লবণ, ৩ চামচ তেল আর ৬ কাপ পানি।\nপ্রথমে চাল আর ডাল ধুয়ে নিন। এরপর পেঁয়াজ আর মরিচ কাটুন। তারপর একটা বড় প্যানে তেল দিয়ে পেঁয়াজ পাঁচ মিনিট ভাজুন। এরপর রসুন, আদা আর হলুদ দিয়ে ভালো করে মেশান। চাল আর ডাল দিয়ে সব দুই মিনিট ভাজুন। তারপর পানি আর লবণ দিন। কম আঁচে প্রায় ২৫ মিনিট রান্না করুন। বেশি পানি দেবেন না, নইলে খিচুড়ি বেশি নরম হয়ে যাবে। সবশেষে কাঁচা মরিচ দিন।\nডিম ভাজা বা গরুর মাংসের সাথে গরম গরম পরিবেশন করুন। বৃষ্টির দিনে একদম উপযুক্ত!",
+    "en": "A khichuri recipe for four: wash rice and moong dal, fry onions, add garlic, ginger and turmeric, fry the rice and dal, add water and salt, cook on a low heat for about 25 minutes (not too much water), add green chillies and serve hot."
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "ginger",
+     "pron_bn": "জিঞ্জার",
+     "bn": "আদা",
+     "en": "a root with a hot taste, used in cooking and tea",
+     "plural": "-",
+     "example": {
+      "target": "Ginger tea is good for a cold.",
+      "bn": "ঠান্ডা লাগলে আদা-চা ভালো।",
+      "en": "Tea with this hot root helps when you have a cold."
+     }
+    },
+    {
+     "id": "en-a2-u11-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "turmeric",
+     "pron_bn": "টারমারিক",
+     "bn": "হলুদ (মসলা)",
+     "en": "a yellow spice used in most Bangladeshi curries",
+     "plural": "-",
+     "example": {
+      "target": "Add a spoon of turmeric to the curry.",
+      "bn": "তরকারিতে এক চামচ হলুদ দিন।",
+      "en": "Put a spoonful of the yellow spice in the curry."
+     }
+    },
+    {
+     "id": "en-a2-u11-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "soft",
+     "pron_bn": "সফট",
+     "bn": "নরম",
+     "en": "easy to press",
+     "example": {
+      "target": "The rice is too soft.",
+      "bn": "ভাতটা বেশি নরম হয়ে গেছে।",
+      "en": "The rice is easy to press; it is cooked too long."
+     }
+    },
+    {
+     "id": "en-a2-u11-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "serve",
+     "pron_bn": "সার্ভ",
+     "bn": "পরিবেশন করা",
+     "en": "to give food to people at a meal",
+     "conj": {
+      "base": "serve",
+      "s3": "serves",
+      "ing": "serving",
+      "past": "served"
+     },
+     "forms": [
+      "khichuri"
+     ],
+     "example": {
+      "target": "Serve the khichuri hot.",
+      "bn": "খিচুড়ি গরম গরম পরিবেশন করুন।",
+      "en": "Give people the khichuri while it is hot."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "খিচুড়িতে ৬ কাপ পানি লাগে।",
+      "en": "The khichuri needs 6 cups of water."
+     },
+     "explain": {
+      "bn": "6 cups of water — উপকরণের তালিকায় আছে।",
+      "en": "6 cups of water — in the list."
+     },
+     "answer": true
+    },
+    {
+     "id": "en-a2-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পেঁয়াজ কতক্ষণ ভাজতে হবে?",
+      "en": "How long do you fry the onions?"
+     },
+     "explain": {
+      "bn": "fry the onions for five minutes।",
+      "en": "fry the onions for five minutes."
+     },
+     "options": [
+      "two minutes",
+      "five minutes",
+      "25 minutes"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u11-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বেশি পানি দিলে কী হবে?",
+      "en": "What happens if you add too much water?"
+     },
+     "explain": {
+      "bn": "or the khichuri will be too soft।",
+      "en": "or the khichuri will be too soft."
+     },
+     "options": [
+      "The khichuri will be too spicy.",
+      "The khichuri will be cold.",
+      "The khichuri will be too soft."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেস্তোরাঁয় অর্ডার",
+    "en": "Listening: ordering in a restaurant"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good evening. Are you ready to order?",
+     "bn": "শুভ সন্ধ্যা। অর্ডার দেবেন?",
+     "en": "Good evening. Do you know what you want to eat?"
+    },
+    {
+     "spk": "B",
+     "text": "Yes. I'll have the beef tehari, but not too spicy, please.",
+     "bn": "জি। আমি গরুর মাংসের তেহারি নেব, কিন্তু বেশি ঝাল দেবেন না।",
+     "en": "Yes. My order is the beef tehari, with only a little chilli, please."
+    },
+    {
+     "spk": "C",
+     "text": "And I'd like the vegetable khichuri. Is there any meat in it?",
+     "bn": "আর আমি সবজি খিচুড়ি চাই। এতে কি মাংস আছে?",
+     "en": "And my choice is the vegetable khichuri. Does it have meat?"
+    },
+    {
+     "spk": "A",
+     "text": "No, it's vegetarian. Would you like anything to drink?",
+     "bn": "না, এটা নিরামিষ। কিছু পান করবেন?",
+     "en": "No, it has no meat or fish. Do you want a drink?"
+    },
+    {
+     "spk": "B",
+     "text": "Two glasses of borhani and a bottle of water, please.",
+     "bn": "দুই গ্লাস বোরহানি আর এক বোতল পানি দিন।",
+     "en": "Borhani for two and one bottle of water, please."
+    },
+    {
+     "spk": "A",
+     "text": "Sorry, we haven't got enough borhani tonight. Would you like lassi?",
+     "bn": "দুঃখিত, আজ রাতে যথেষ্ট বোরহানি নেই। লাচ্ছি নেবেন?",
+     "en": "Sorry, the borhani is nearly finished tonight. Do you want lassi?"
+    },
+    {
+     "spk": "B",
+     "text": "OK, two lassis. And can we have the bill at the end, please?",
+     "bn": "ঠিক আছে, দুটো লাচ্ছি। আর শেষে বিলটা দেবেন?",
+     "en": "Fine, lassi for two. And please bring the price paper at the end."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a2-u11-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "bottle",
+     "pron_bn": "বটল",
+     "bn": "বোতল",
+     "en": "a tall glass or plastic thing for water or drinks",
+     "plural": "bottles",
+     "example": {
+      "target": "A bottle of water is twenty taka.",
+      "bn": "এক বোতল পানি বিশ টাকা।",
+      "en": "Water in a plastic container costs twenty taka."
+     }
+    },
+    {
+     "id": "en-a2-u11-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "anything to drink",
+     "pron_bn": "এনিথিং টু ড্রিংক",
+     "bn": "পান করার মতো কিছু",
+     "en": "any drink",
+     "example": {
+      "target": "Would you like anything to drink?",
+      "bn": "কিছু পান করবেন?",
+      "en": "Do you want a drink?"
+     }
+    },
+    {
+     "id": "en-a2-u11-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "at the end",
+     "pron_bn": "অ্যাট দ্য এন্ড",
+     "bn": "শেষে",
+     "en": "when everything else is finished",
+     "example": {
+      "target": "We had tea at the end of the meal.",
+      "bn": "খাওয়ার শেষে আমরা চা খেয়েছিলাম।",
+      "en": "When the meal was finished we had tea."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a2-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: প্রথম লোকটা কী অর্ডার দিল?",
+      "en": "Listen: what does the first man order?"
+     },
+     "explain": {
+      "bn": "I'll have the beef tehari।",
+      "en": "I'll have the beef tehari."
+     },
+     "tts": "Yes. I'll have the beef tehari, but not too spicy, please.",
+     "options": [
+      "beef tehari",
+      "chicken biryani",
+      "vegetable khichuri"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a2-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সবজি খিচুড়িতে কি মাংস আছে?",
+      "en": "Listen: is there meat in the vegetable khichuri?"
+     },
+     "explain": {
+      "bn": "No, it's vegetarian — নিরামিষ।",
+      "en": "No, it's vegetarian."
+     },
+     "tts": "No, it's vegetarian. Would you like anything to drink?",
+     "options": [
+      "Yes, a little.",
+      "No, it's vegetarian.",
+      "Yes, chicken."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a2-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে তারা কী পান করবে?",
+      "en": "Listen: what will they drink in the end?"
+     },
+     "explain": {
+      "bn": "two lassis — বোরহানি শেষ, তাই লাচ্ছি।",
+      "en": "two lassis — there is not enough borhani."
+     },
+     "tts": "OK, two lassis. And can we have the bill at the end, please?",
+     "options": [
+      "borhani",
+      "tea",
+      "lassi"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার প্রিয় খাবারের রেসিপি",
+    "en": "Writing: a recipe for my favourite dish"
+   },
+   "task": {
+    "bn": "আপনার প্রিয় একটা সহজ খাবারের রেসিপি লিখুন (প্রায় ৬০ শব্দ): কী কী লাগবে (a few, a little, পরিমাণসহ), তারপর ধাপগুলো (First, Next, Then, After that, Finally) হুকুমের রূপে, আর একটা সতর্কতা (Don't add too much …)।",
+    "en": "Write a recipe for a simple dish you love (about 60 words): what you need (a few, a little, with amounts), then the steps (First, Next, Then, After that, Finally) in the imperative, and one warning (Don't add too much …)."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "you need",
+      "ingredients"
+     ],
+     "bn": "উপকরণের তালিকা",
+     "en": "A list of what you need"
+    },
+    {
+     "any": [
+      "a few",
+      "a little",
+      "cups",
+      "spoon"
+     ],
+     "bn": "পরিমাণ লিখেছেন",
+     "en": "You gave amounts"
+    },
+    {
+     "any": [
+      "first"
+     ],
+     "bn": "First দিয়ে শুরু",
+     "en": "You started with First"
+    },
+    {
+     "any": [
+      "then",
+      "next",
+      "after that"
+     ],
+     "bn": "ধাপের শব্দ",
+     "en": "Step words"
+    },
+    {
+     "any": [
+      "too much",
+      "too many",
+      "enough"
+     ],
+     "bn": "too much / enough",
+     "en": "too much / enough"
+    }
+   ],
+   "model": {
+    "target": "EGG CURRY (for 2)\nYou need: 4 eggs, 2 onions, a few green chillies, a little garlic, 1 spoon of turmeric, salt and 2 spoons of oil.\nFirst boil the eggs for ten minutes. Next cut the onions. Then fry the onions in the oil. After that add the garlic, the turmeric and a little water. Add the eggs and cook for five minutes. Don't add too much salt. Finally add the chillies and serve with rice.",
+    "bn": "ডিমের তরকারি (২ জনের জন্য)\nযা লাগবে: ৪টা ডিম, ২টা পেঁয়াজ, কয়েকটা কাঁচা মরিচ, একটু রসুন, ১ চামচ হলুদ, লবণ আর ২ চামচ তেল।\nপ্রথমে ডিমগুলো দশ মিনিট সেদ্ধ করুন। এরপর পেঁয়াজ কাটুন। তারপর তেলে পেঁয়াজ ভাজুন। এরপর রসুন, হলুদ আর একটু পানি দিন। ডিমগুলো দিয়ে পাঁচ মিনিট রান্না করুন। বেশি লবণ দেবেন না। সবশেষে মরিচ দিয়ে ভাতের সাথে পরিবেশন করুন।",
+    "en": "An egg curry for two: boil the eggs, cut and fry the onions, add garlic, turmeric and a little water, cook the eggs for five minutes, go easy on the salt and serve with rice and chillies."
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Boil the eggs for ten minutes.",
+     "pron_bn": "বয়েল দ্য এগস ফর টেন মিনিটস",
+     "bn": "ডিমগুলো দশ মিনিট সেদ্ধ করুন।",
+     "en": "Cook the eggs in very hot water for a time of ten minutes.",
+     "example": {
+      "target": "First boil the eggs for ten minutes.",
+      "bn": "প্রথমে ডিমগুলো দশ মিনিট সেদ্ধ করুন।",
+      "en": "Step one: cook the eggs in very hot water for ten minutes."
+     }
+    },
+    {
+     "id": "en-a2-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Don't add too much salt.",
+     "pron_bn": "ডোন্ট অ্যাড টু মাচ সল্ট",
+     "bn": "বেশি লবণ দেবেন না।",
+     "en": "Do not put in more salt than is good.",
+     "example": {
+      "target": "Taste the curry, and don't add too much salt.",
+      "bn": "তরকারিটা চেখে দেখুন, আর বেশি লবণ দেবেন না।",
+      "en": "Taste the curry, and do not put in more salt than is good."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a2-u11-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: রেস্তোরাঁয় খাবার অর্ডার",
+    "en": "Speaking: ordering food in a restaurant"
+   },
+   "task": {
+    "bn": "জোরে বলুন (আপনি অতিথি): কতজনের টেবিল চান বলুন, মেনু চান, একটা প্রধান খাবার ও একটা পানীয় অর্ডার দিন (I'll have … / I'd like …), ঝাল বা লবণ নিয়ে একটা অনুরোধ করুন (not too spicy / a little …), একটা সমস্যা ভদ্রভাবে বলুন, আর শেষে বিল চান।",
+    "en": "Say aloud (you are the guest): ask for a table for a number of people, ask for the menu, order a main dish and a drink (I'll have … / I'd like …), make one request about chilli or salt (not too spicy / a little …), politely mention one problem, and ask for the bill."
+   },
+   "checks": [
+    {
+     "any": [
+      "a table for"
+     ],
+     "bn": "টেবিল চেয়েছেন",
+     "en": "You asked for a table"
+    },
+    {
+     "any": [
+      "menu"
+     ],
+     "bn": "মেনু চেয়েছেন",
+     "en": "You asked for the menu"
+    },
+    {
+     "any": [
+      "i'll have",
+      "i'd like",
+      "i would like"
+     ],
+     "bn": "অর্ডার দিয়েছেন",
+     "en": "You ordered"
+    },
+    {
+     "any": [
+      "not too spicy",
+      "a little",
+      "too much",
+      "too many"
+     ],
+     "bn": "পরিমাণ নিয়ে অনুরোধ",
+     "en": "A request about amounts"
+    },
+    {
+     "any": [
+      "the bill"
+     ],
+     "bn": "বিল চেয়েছেন",
+     "en": "You asked for the bill"
+    }
+   ],
+   "model": {
+    "target": "Good evening. A table for two, please. Could we see the menu? I'll have the chicken biryani, but not too spicy, please. And I'd like a glass of borhani. Excuse me, there isn't enough salt in my soup. Could I have a little salt? Thank you. Can I have the bill, please?",
+    "bn": "শুভ সন্ধ্যা। দুজনের জন্য একটা টেবিল দিন। মেনুটা দেখতে পারি? আমি মুরগির বিরিয়ানি নেব, কিন্তু বেশি ঝাল দেবেন না। আর এক গ্লাস বোরহানি চাই। শুনছেন, আমার স্যুপে লবণ কম হয়েছে। একটু লবণ দেবেন? ধন্যবাদ। বিলটা দেবেন?",
+    "en": "The guest asks for a table for two and the menu, orders chicken biryani (not too spicy) and borhani, asks for a little salt for the soup and asks for the bill."
+   },
+   "items": [
+    {
+     "id": "en-a2-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There isn't enough salt in my soup.",
+     "pron_bn": "দেয়ার ইজন্ট ইনাফ সল্ট ইন মাই স্যুপ",
+     "bn": "আমার স্যুপে যথেষ্ট লবণ নেই।",
+     "en": "The salt in my soup is not enough.",
+     "example": {
+      "target": "Excuse me, there isn't enough salt in my soup.",
+      "bn": "শুনছেন, আমার স্যুপে যথেষ্ট লবণ নেই।",
+      "en": "Sorry, my soup does not have the right amount of salt."
+     }
+    },
+    {
+     "id": "en-a2-u11-k02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Could we see the menu?",
+     "pron_bn": "কুড উই সি দ্য মেনু",
+     "bn": "মেনুটা দেখতে পারি?",
+     "en": "Please may we look at the list of food?",
+     "example": {
+      "target": "Good evening. Could we see the menu?",
+      "bn": "শুভ সন্ধ্যা। মেনুটা দেখতে পারি?",
+      "en": "Good evening. Please may we look at the list of food?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a2-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'fry' মানে কী?",
+     "en": "What does 'fry' mean?"
+    },
+    "explain": {
+     "bn": "fry = তেলে ভাজা।",
+     "en": "fry = cook in hot oil."
+    },
+    "options": [
+     "ভাজা / cook in hot oil",
+     "সেদ্ধ করা / cook in hot water",
+     "কাটা / cut"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "রেস্তোরাঁয় খাবারের তালিকাকে বলে …",
+     "en": "The list of food in a restaurant is the …"
+    },
+    "explain": {
+     "bn": "menu = খাবারের তালিকা।",
+     "en": "menu."
+    },
+    "options": [
+     "bill",
+     "menu",
+     "tip"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "খিদে পেলে আপনি …",
+     "en": "When you want to eat, you are …"
+    },
+    "explain": {
+     "bn": "hungry = ক্ষুধার্ত।",
+     "en": "hungry = wanting to eat."
+    },
+    "options": [
+     "thirsty",
+     "full",
+     "hungry"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u11-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "a few বা a little লিখুন।",
+     "en": "Write a few or a little."
+    },
+    "explain": {
+     "bn": "ডিম গোনা যায় → a few।",
+     "en": "Eggs are countable → a few."
+    },
+    "target": "I need ___ eggs for the cake.",
+    "answer": [
+     "a few"
+    ]
+   },
+   {
+    "id": "en-a2-u11-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "too much বা too many লিখুন।",
+     "en": "Write too much or too many."
+    },
+    "explain": {
+     "bn": "মরিচ গোনা যায় → too many।",
+     "en": "Chillies are countable → too many."
+    },
+    "target": "There are ___ chillies in this curry!",
+    "answer": [
+     "too many"
+    ]
+   },
+   {
+    "id": "en-a2-u11-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "তেল গোনা যায় না → a little।",
+     "en": "Oil is uncountable → a little."
+    },
+    "options": [
+     "Add a little oil.",
+     "Add a few oil.",
+     "Add a many oil."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "বিশেষণের পরে enough।",
+     "en": "enough after the adjective."
+    },
+    "options": [
+     "Is the water enough hot?",
+     "Is the water hot enough?",
+     "Is enough the water hot?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u11-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কয় মিনিট ভাজতে হবে?",
+     "en": "Listen: how many minutes should you fry it?"
+    },
+    "explain": {
+     "bn": "about seven minutes — প্রায় সাত মিনিট।",
+     "en": "about seven minutes."
+    },
+    "tts": "Fry the onions for about seven minutes.",
+    "options": [
+     "five minutes",
+     "seventeen minutes",
+     "seven minutes"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u11-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মহিলা কী অর্ডার দিলেন?",
+     "en": "Listen: what does the woman order?"
+    },
+    "explain": {
+     "bn": "I'll have the fish curry।",
+     "en": "I'll have the fish curry."
+    },
+    "tts": "I'll have the fish curry and a little rice, please.",
+    "options": [
+     "fish curry",
+     "chicken curry",
+     "beef curry"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a2-u11-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: খাবারে কী সমস্যা?",
+     "en": "Listen: what is wrong with the food?"
+    },
+    "explain": {
+     "bn": "too much salt — লবণ বেশি।",
+     "en": "too much salt."
+    },
+    "tts": "Excuse me, there's too much salt in my dal.",
+    "options": [
+     "It's cold.",
+     "There's too much salt.",
+     "It's too spicy."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a2-u11-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Menu — Chicken biryani 250 taka. Beef tehari 220 taka.' — তেহারি বিরিয়ানির চেয়ে সস্তা।",
+     "en": "Read: 'Menu — Chicken biryani 250 taka. Beef tehari 220 taka.' — The tehari is cheaper than the biryani."
+    },
+    "explain": {
+     "bn": "২২০ টাকা < ২৫০ টাকা।",
+     "en": "220 taka is less than 250 taka."
+    },
+    "answer": true
+   },
+   {
+    "id": "en-a2-u11-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'First wash the rice. Then boil it for 15 minutes.' — চাল ধোয়ার পরে কী করবেন?",
+     "en": "Read: 'First wash the rice. Then boil it for 15 minutes.' — What do you do after washing the rice?"
+    },
+    "explain": {
+     "bn": "Then boil it।",
+     "en": "Then boil it."
+    },
+    "options": [
+     "fry it",
+     "cut it",
+     "boil it"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a2-u11-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'বিলটা দেবেন?' (Can I have …)",
+     "en": "Write in English: 'Please bring the price paper.' (start with Can I have)"
+    },
+    "explain": {
+     "bn": "Can I have the bill, please?",
+     "en": "Can I have the bill, please?"
+    },
+    "answer": [
+     "Can I have the bill, please?",
+     "Can I have the bill please?",
+     "Can I have the bill?"
+    ]
+   },
+   {
+    "id": "en-a2-u11-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "হুকুম + a little + জিনিস + বাকিটা।",
+     "en": "Imperative + a little + thing + the rest."
+    },
+    "answer": [
+     "Add",
+     "a",
+     "little",
+     "salt",
+     "to",
+     "the",
+     "rice."
+    ]
+   }
+  ]
+ }
+}

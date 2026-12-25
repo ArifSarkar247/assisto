@@ -1,0 +1,1169 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "en-a2-exam-1",
+ "lang": "en",
+ "level": "A2",
+ "version": 1,
+ "title": {
+  "bn": "ইংরেজি A2 প্র্যাকটিস পরীক্ষা ১",
+  "en": "English A2 practice exam 1"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়",
+  "en": "Practice exam — written by Assisto, not an official exam or certificate"
+ },
+ "pass_pct": 60,
+ "modules": [
+  {
+   "id": "listening",
+   "skill": "listening",
+   "minutes": 25,
+   "title": {
+    "bn": "শোনা",
+    "en": "Listening"
+   },
+   "parts": [
+    {
+     "id": "h1",
+     "plays": 2,
+     "instructions": {
+      "bn": "ছয়টা ছোট কথোপকথন শুনবেন, প্রতিটা দুইবার। প্রতিটা প্রশ্নে সঠিক উত্তর বেছে নিন।",
+      "en": "You will hear six short conversations, each twice. Choose the correct answer for each question."
+     },
+     "questions": [
+      {
+       "id": "h1-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: How was your trip to Sylhet?\nB: It was great, but the train was two hours late, so we arrived at midnight.",
+       "prompt": {
+        "bn": "ট্রেন কত দেরি করেছিল?",
+        "en": "How late was the train?"
+       },
+       "options": [
+        "one hour",
+        "two hours",
+        "twelve hours"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"the train was two hours late\" — দুই ঘণ্টা। midnight হলো পৌঁছানোর সময়।",
+        "en": "\"the train was two hours late\"; midnight was the arrival time."
+       }
+      },
+      {
+       "id": "h1-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Which phone did you buy in the end?\nB: The black one. The white one had a better camera, but it was much more expensive.",
+       "prompt": {
+        "bn": "লোকটা কোন ফোন কিনেছিল?",
+        "en": "Which phone did the man buy?"
+       },
+       "options": [
+        "the white one",
+        "neither phone",
+        "the black one"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"The black one\" — কালোটা; সাদাটা বেশি দামি ছিল।",
+        "en": "\"The black one\"; the white one was more expensive."
+       }
+      },
+      {
+       "id": "h1-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: You don't look well. What's the matter?\nB: I've had a headache since this morning, and now I feel dizzy.\nA: You should go home and rest.",
+       "prompt": {
+        "bn": "মেয়েটার কী সমস্যা?",
+        "en": "What is the woman's problem?"
+       },
+       "options": [
+        "a headache and dizziness",
+        "a toothache",
+        "a stomach ache"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"a headache … I feel dizzy\" — মাথাব্যথা আর মাথা ঘোরা।",
+        "en": "\"a headache … I feel dizzy\"."
+       }
+      },
+      {
+       "id": "h1-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: What are you doing this weekend?\nB: On Friday I'm visiting my aunt in Gazipur, and on Saturday I'm going to clean the flat.",
+       "prompt": {
+        "bn": "শনিবার সে কী করবে?",
+        "en": "What is she going to do on Saturday?"
+       },
+       "options": [
+        "visit her aunt",
+        "clean the flat",
+        "go to Gazipur"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"on Saturday I'm going to clean the flat\"।",
+        "en": "\"on Saturday I'm going to clean the flat\"."
+       }
+      },
+      {
+       "id": "h1-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Have you ever been abroad?\nB: Yes, I've been to India twice and to Nepal once. I went to Nepal last year.",
+       "prompt": {
+        "bn": "সে কতবার ভারতে গিয়েছে?",
+        "en": "How many times has he been to India?"
+       },
+       "options": [
+        "once",
+        "three times",
+        "twice"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"I've been to India twice\" — দুবার; নেপালে একবার।",
+        "en": "\"I've been to India twice\"; Nepal once."
+       }
+      },
+      {
+       "id": "h1-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Excuse me, is this seat free?\nB: Sorry, my friend is sitting here. But the seat next to the window is free.",
+       "prompt": {
+        "bn": "কোন সিটটা খালি?",
+        "en": "Which seat is free?"
+       },
+       "options": [
+        "the seat next to the window",
+        "the seat of her friend",
+        "no seat"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"the seat next to the window is free\" — জানালার পাশেরটা।",
+        "en": "\"the seat next to the window is free\"."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "plays": 1,
+     "instructions": {
+      "bn": "চারটা ঘোষণা শুনবেন (স্টেশন, শপিং মল, হাসপাতাল, আবহাওয়া), প্রতিটা একবার। বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "You will hear four announcements (station, shopping mall, hospital, weather), each once. Say whether each sentence is true or false."
+     },
+     "questions": [
+      {
+       "id": "h2-1",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Attention, please. The ten o'clock train to Rajshahi will leave from platform two, not platform five. We are sorry for the change.",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: রাজশাহীর ট্রেন পাঁচ নম্বর প্ল্যাটফর্ম থেকে ছাড়বে।",
+        "en": "True or false: the train to Rajshahi will leave from platform five."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"from platform two, not platform five\" — দুই নম্বর থেকে।",
+        "en": "\"from platform two, not platform five\"."
+       }
+      },
+      {
+       "id": "h2-2",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Dear customers, the shopping mall will close in fifteen minutes. Please take your shopping to the nearest counter now.",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: শপিং মল পনেরো মিনিট পরে বন্ধ হবে।",
+        "en": "True or false: the shopping mall will close in fifteen minutes."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"will close in fifteen minutes\"।",
+        "en": "\"will close in fifteen minutes\"."
+       }
+      },
+      {
+       "id": "h2-3",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Visitors, please note: you mustn't use your phone in the children's ward. Visiting hours are from four to six in the afternoon.",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: শিশুদের ওয়ার্ডে ফোন ব্যবহার করা যায়।",
+        "en": "True or false: you can use your phone in the children's ward."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "\"you mustn't use your phone\" — নিষেধ।",
+        "en": "\"you mustn't use your phone\" — it is not allowed."
+       }
+      },
+      {
+       "id": "h2-4",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Here is the weather for tomorrow. It will be cold and foggy in the north in the morning, but it will be sunny everywhere in the afternoon.",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: আগামীকাল বিকেলে সবখানে রোদ থাকবে।",
+        "en": "True or false: tomorrow afternoon it will be sunny everywhere."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "\"it will be sunny everywhere in the afternoon\"।",
+        "en": "\"it will be sunny everywhere in the afternoon\"."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "plays": 2,
+     "instructions": {
+      "bn": "রেডিওতে একটা রান্নার স্কুলের মালিকের সাক্ষাৎকার শুনবেন, দুইবার। পাঁচটা প্রশ্নের উত্তর বেছে নিন।",
+      "en": "You will hear a radio interview with the owner of a cooking school, twice. Choose the answers to five questions."
+     },
+     "questions": [
+      {
+       "id": "h3-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Today on City Radio we are talking to Shirin Akter. Shirin, you started a cooking school in Chattogram. When did you start it?\nI started it three years ago, in 2023. Before that I worked in a hotel kitchen for ten years.",
+       "prompt": {
+        "bn": "শিরিন কবে স্কুলটা শুরু করেছিলেন?",
+        "en": "When did Shirin start the school?"
+       },
+       "options": [
+        "ten years ago",
+        "three years ago",
+        "last year"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"I started it three years ago\" — তিন বছর আগে; দশ বছর তিনি হোটেলে কাজ করেছিলেন।",
+        "en": "\"I started it three years ago\"; she worked in a hotel for ten years."
+       }
+      },
+      {
+       "id": "h3-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "I started it three years ago, in 2023. Before that I worked in a hotel kitchen for ten years.",
+       "prompt": {
+        "bn": "স্কুলের আগে শিরিন কী করতেন?",
+        "en": "What did Shirin do before the school?"
+       },
+       "options": [
+        "She was a teacher.",
+        "She had a restaurant in Sylhet.",
+        "She worked in a hotel kitchen."
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"I worked in a hotel kitchen for ten years\"।",
+        "en": "\"I worked in a hotel kitchen for ten years\"."
+       }
+      },
+      {
+       "id": "h3-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Who are your students?\nMost of them are young women, but we also have some men and a few students from abroad. At the moment we have forty students.",
+       "prompt": {
+        "bn": "এখন কতজন ছাত্রছাত্রী?",
+        "en": "How many students are there now?"
+       },
+       "options": [
+        "40",
+        "14",
+        "4"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"At the moment we have forty students\" — ৪০ জন।",
+        "en": "\"At the moment we have forty students\"."
+       }
+      },
+      {
+       "id": "h3-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "What do they learn?\nThey learn Bangladeshi dishes, like biryani and fish curry, and they also learn how to run a small food business.",
+       "prompt": {
+        "bn": "রান্না ছাড়া ছাত্রছাত্রীরা আর কী শেখে?",
+        "en": "What else do the students learn, apart from cooking?"
+       },
+       "options": [
+        "how to speak English",
+        "how to run a small food business",
+        "how to grow vegetables"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"how to run a small food business\" — ছোট খাবারের ব্যবসা চালানো।",
+        "en": "\"how to run a small food business\"."
+       }
+      },
+      {
+       "id": "h3-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "And what are your plans for next year?\nWe're going to open a second school in Sylhet. I'm also going to write a cookbook, but I haven't started it yet!",
+       "prompt": {
+        "bn": "আগামী বছর শিরিন কী করবেন?",
+        "en": "What is Shirin going to do next year?"
+       },
+       "options": [
+        "close the school",
+        "move to Chattogram",
+        "open a school in Sylhet"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"We're going to open a second school in Sylhet\"। বই লেখা এখনো শুরু হয়নি।",
+        "en": "\"We're going to open a second school in Sylhet\". She hasn't started the book yet."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটা ভয়েস মেসেজ শুনবেন, প্রতিটা দুইবার। সঠিক উত্তর বেছে নিন।",
+      "en": "You will hear five voice messages, each twice. Choose the correct answer."
+     },
+     "questions": [
+      {
+       "id": "h4-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hi Rafi, it's Monir. I'm sorry, but I can't come to the meeting at three. My bus has broken down. Could we meet at five instead?",
+       "prompt": {
+        "bn": "মনির কয়টায় দেখা করতে চায়?",
+        "en": "What time does Monir want to meet?"
+       },
+       "options": [
+        "at five",
+        "at three",
+        "at four"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"Could we meet at five instead?\" — পাঁচটায়।",
+        "en": "\"Could we meet at five instead?\"."
+       }
+      },
+      {
+       "id": "h4-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hello, this is Green Bank. Your new card is ready. You can collect it from our Dhanmondi branch from Sunday. Please bring your NID.",
+       "prompt": {
+        "bn": "কার্ড নিতে কী নিয়ে যেতে হবে?",
+        "en": "What must the person bring to collect the card?"
+       },
+       "options": [
+        "a photo",
+        "the NID",
+        "the old card"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"Please bring your NID\"।",
+        "en": "\"Please bring your NID\"."
+       }
+      },
+      {
+       "id": "h4-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hi Mum. I've just arrived in Khulna. The trip was fine, but I've lost my umbrella on the bus! I'll call you tonight.",
+       "prompt": {
+        "bn": "ছেলে বাসে কী হারিয়েছে?",
+        "en": "What has the son lost on the bus?"
+       },
+       "options": [
+        "his phone",
+        "his ticket",
+        "his umbrella"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "\"I've lost my umbrella on the bus\"।",
+        "en": "\"I've lost my umbrella on the bus\"."
+       }
+      },
+      {
+       "id": "h4-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Good morning, Mrs Das. This is the dentist's office. Your appointment is on Wednesday, not Tuesday, at half past eleven.",
+       "prompt": {
+        "bn": "দাঁতের ডাক্তারের অ্যাপয়েন্টমেন্ট কবে?",
+        "en": "When is the dentist's appointment?"
+       },
+       "options": [
+        "Wednesday at 11:30",
+        "Tuesday at 11:30",
+        "Wednesday at 10:30"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "\"on Wednesday, not Tuesday, at half past eleven\" — বুধবার ১১:৩০।",
+        "en": "\"on Wednesday, not Tuesday, at half past eleven\"."
+       }
+      },
+      {
+       "id": "h4-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hello, it's Lipi. We're having a picnic at the lake on Friday. Would you like to come? Please bring some fruit, and don't forget a hat. It will be hot!",
+       "prompt": {
+        "bn": "লিপি কী আনতে বলেছে?",
+        "en": "What does Lipi ask you to bring?"
+       },
+       "options": [
+        "a cake and water",
+        "some fruit and a hat",
+        "chairs"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "\"Please bring some fruit, and don't forget a hat\"।",
+        "en": "\"Please bring some fruit, and don't forget a hat\"."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "skill": "reading",
+   "minutes": 30,
+   "title": {
+    "bn": "পড়া",
+    "en": "Reading"
+   },
+   "parts": [
+    {
+     "id": "l1",
+     "instructions": {
+      "bn": "পাঁচটা নোটিশ বা মেসেজ পড়ুন। প্রতিটার নিচের বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "Read five notices or messages. Say whether the sentence under each one is true or false."
+     },
+     "questions": [
+      {
+       "id": "l1-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "নোটিশ: 'LIFT OUT OF ORDER. Please use the stairs. The engineer will come on Monday.' — লিফট আজ চলছে।",
+        "en": "Notice: 'LIFT OUT OF ORDER. Please use the stairs. The engineer will come on Monday.' — The lift is working today."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "OUT OF ORDER = নষ্ট, চলছে না।",
+        "en": "OUT OF ORDER = it is broken."
+       }
+      },
+      {
+       "id": "l1-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "মেসেজ: 'Sorry, I'm going to be late. The traffic in Farmgate is terrible. Start the meeting without me. — Kamal' — কামাল চান মিটিং তাঁকে ছাড়াই শুরু হোক।",
+        "en": "Message: 'Sorry, I'm going to be late. The traffic in Farmgate is terrible. Start the meeting without me. — Kamal' — Kamal wants the meeting to start without him."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Start the meeting without me।",
+        "en": "Start the meeting without me."
+       }
+      },
+      {
+       "id": "l1-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "নোটিশ: 'Free eye test for people over 60. Every Thursday, 9 am to 1 pm.' — চোখ পরীক্ষার জন্য টাকা দিতে হবে।",
+        "en": "Notice: 'Free eye test for people over 60. Every Thursday, 9 am to 1 pm.' — You have to pay for the eye test."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Free = বিনা মূল্যে।",
+        "en": "Free = no cost."
+       }
+      },
+      {
+       "id": "l1-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ওষুধের লেবেল: 'Take two tablets twice a day after meals. Don't drive after taking this medicine.' — দিনে মোট চারটা ট্যাবলেট খেতে হবে।",
+        "en": "Medicine label: 'Take two tablets twice a day after meals. Don't drive after taking this medicine.' — You take four tablets a day in total."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "two tablets × twice = ৪টা।",
+        "en": "two tablets × twice = four."
+       }
+      },
+      {
+       "id": "l1-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "নোটিশ: 'TO-LET: 2-bedroom flat, 18,000 taka. Bills included. Students not allowed.' — ছাত্ররা এই ফ্ল্যাট ভাড়া নিতে পারে।",
+        "en": "Notice: 'TO-LET: 2-bedroom flat, 18,000 taka. Bills included. Students not allowed.' — Students can rent this flat."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Students not allowed — ছাত্রদের জন্য নয়।",
+        "en": "Students not allowed."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "instructions": {
+      "bn": "রুমানার ই-মেইলটা পড়ুন। প্রতিটা প্রশ্নের সঠিক উত্তর বেছে নিন।",
+      "en": "Read Rumana's email. Choose the correct answer for each question."
+     },
+     "text": {
+      "target": "Hi Anika,\nI'm sorry I didn't write last week, but I was very busy. I've got a new job! I'm working for a travel company in Banani. I started on 1 March, so I've been there for three weeks now. I help customers book hotels and flights. My manager is strict but very kind, and my colleagues are friendly.\nThe only problem is the journey. I live in Mirpur, so I have to take the metro and then a bus. It takes more than an hour. I'm going to look for a flat nearer my office next month.\nAre you still coming to Dhaka in April? We could go to the new restaurant near my office. They make the best kacchi biryani in the city!\nLove,\nRumana",
+      "bn": "হাই আনিকা,\nগত সপ্তাহে লিখতে পারিনি বলে দুঃখিত, খুব ব্যস্ত ছিলাম। আমি নতুন চাকরি পেয়েছি! বনানীর একটা ট্রাভেল কোম্পানিতে কাজ করছি। ১ মার্চ শুরু করেছি, তাই এখন তিন সপ্তাহ হলো। গ্রাহকদের হোটেল আর ফ্লাইট বুক করতে সাহায্য করি। আমার ম্যানেজার কড়া কিন্তু খুব ভালো, আর সহকর্মীরা বন্ধুসুলভ।\nএকমাত্র সমস্যা যাতায়াত। আমি মিরপুরে থাকি, তাই মেট্রো আর তারপর বাসে যেতে হয়। এক ঘণ্টার বেশি লাগে। আগামী মাসে অফিসের কাছে একটা ফ্ল্যাট খুঁজব।\nতুমি কি এখনো এপ্রিলে ঢাকায় আসছ? আমরা আমার অফিসের কাছের নতুন রেস্তোরাঁয় যেতে পারি। ওরা শহরের সবচেয়ে ভালো কাচ্চি বিরিয়ানি বানায়!\nভালোবাসা,\nরুমানা",
+      "en": "Rumana started a new job at a travel company in Banani on 1 March. She likes her manager and colleagues, but the trip from Mirpur takes over an hour, so she will look for a nearer flat next month. She invites Anika to a restaurant in April."
+     },
+     "questions": [
+      {
+       "id": "l2-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "রুমানা গত সপ্তাহে কেন লেখেনি?",
+        "en": "Why didn't Rumana write last week?"
+       },
+       "options": [
+        "She was ill.",
+        "She was abroad.",
+        "She was very busy."
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "I was very busy।",
+        "en": "I was very busy."
+       }
+      },
+      {
+       "id": "l2-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "রুমানা কত দিন ধরে নতুন চাকরিতে আছে?",
+        "en": "How long has Rumana had the new job?"
+       },
+       "options": [
+        "three weeks",
+        "one week",
+        "three months"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "I've been there for three weeks now।",
+        "en": "I've been there for three weeks now."
+       }
+      },
+      {
+       "id": "l2-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "অফিসে তার কাজ কী?",
+        "en": "What is her job at the office?"
+       },
+       "options": [
+        "She drives tourists.",
+        "She helps customers book hotels and flights.",
+        "She cooks in a restaurant."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "I help customers book hotels and flights।",
+        "en": "I help customers book hotels and flights."
+       }
+      },
+      {
+       "id": "l2-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "রুমানার কী সমস্যা?",
+        "en": "What is Rumana's problem?"
+       },
+       "options": [
+        "Her manager is unkind.",
+        "Her salary is low.",
+        "Her trip to work is long."
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "The only problem is the journey … more than an hour।",
+        "en": "The only problem is the journey … more than an hour."
+       }
+      },
+      {
+       "id": "l2-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আগামী মাসে রুমানা কী করবে?",
+        "en": "What is Rumana going to do next month?"
+       },
+       "options": [
+        "look for a flat nearer her office",
+        "change her job",
+        "visit Anika"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "I'm going to look for a flat nearer my office next month।",
+        "en": "I'm going to look for a flat nearer my office next month."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "instructions": {
+      "bn": "লেখাটা পড়ুন। প্রতিটা বাক্য সত্য না মিথ্যা বলুন।",
+      "en": "Read the article. Say whether each sentence is true or false."
+     },
+     "text": {
+      "target": "PLANTING TREES IN OUR CITY\nLast year a group of students from a college in Rajshahi started a project called \"One Student, One Tree\". The city was getting hotter every summer, and there were not enough trees near the roads. So the students decided to plant trees. In the first month they planted five hundred young trees near schools and bus stops. Every student had to water one tree twice a week.\nSome people laughed at them at first, but now many shopkeepers help them. The city office has given them free water. So far the students have planted more than three thousand trees. Next year they are going to start the same project in two more cities.",
+      "bn": "আমাদের শহরে গাছ লাগানো\nগত বছর রাজশাহীর একটা কলেজের একদল ছাত্রছাত্রী \"এক শিক্ষার্থী, এক গাছ\" নামে একটা প্রকল্প শুরু করে। প্রতি গ্রীষ্মে শহর আরও গরম হচ্ছিল, আর রাস্তার পাশে যথেষ্ট গাছ ছিল না। তাই ছাত্রছাত্রীরা গাছ লাগানোর সিদ্ধান্ত নেয়। প্রথম মাসে তারা স্কুল ও বাসস্ট্যান্ডের কাছে পাঁচশো চারা গাছ লাগায়। প্রত্যেক শিক্ষার্থীকে সপ্তাহে দুবার একটা গাছে পানি দিতে হতো।\nশুরুতে কেউ কেউ তাদের নিয়ে হাসাহাসি করেছিল, কিন্তু এখন অনেক দোকানদার তাদের সাহায্য করেন। সিটি অফিস তাদের বিনা মূল্যে পানি দিয়েছে। এ পর্যন্ত ছাত্রছাত্রীরা তিন হাজারের বেশি গাছ লাগিয়েছে। আগামী বছর তারা আরও দুটো শহরে একই প্রকল্প শুরু করবে।",
+      "en": "College students in Rajshahi started \"One Student, One Tree\" because the city was getting hotter. They planted 500 trees in the first month and water them twice a week. Shopkeepers and the city office now help. They have planted over 3,000 trees and will start in two more cities next year."
+     },
+     "questions": [
+      {
+       "id": "l3-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "প্রকল্পটা শুরু করেছিল একটা কলেজের ছাত্রছাত্রীরা।",
+        "en": "College students started the project."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "a group of students from a college in Rajshahi।",
+        "en": "a group of students from a college in Rajshahi."
+       }
+      },
+      {
+       "id": "l3-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "প্রথম মাসে তারা তিন হাজার গাছ লাগিয়েছিল।",
+        "en": "They planted three thousand trees in the first month."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "প্রথম মাসে পাঁচশো; এ পর্যন্ত মোট তিন হাজারের বেশি।",
+        "en": "500 in the first month; more than 3,000 so far in total."
+       }
+      },
+      {
+       "id": "l3-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "প্রত্যেক শিক্ষার্থী সপ্তাহে দুবার একটা গাছে পানি দিত।",
+        "en": "Every student watered one tree twice a week."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "Every student had to water one tree twice a week।",
+        "en": "Every student had to water one tree twice a week."
+       }
+      },
+      {
+       "id": "l3-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "শুরু থেকেই সবাই প্রকল্পটা পছন্দ করেছিল।",
+        "en": "Everyone liked the project from the start."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "Some people laughed at them at first — শুরুতে কেউ কেউ হেসেছিল।",
+        "en": "Some people laughed at them at first."
+       }
+      },
+      {
+       "id": "l3-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আগামী বছর প্রকল্পটা আরও দুটো শহরে শুরু হবে।",
+        "en": "Next year the project will start in two more cities."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "they are going to start the same project in two more cities।",
+        "en": "they are going to start the same project in two more cities."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l4",
+     "instructions": {
+      "bn": "ছোট লেখাটার প্রতিটা ফাঁকের জন্য সঠিক শব্দ বেছে নিন।",
+      "en": "Choose the right word for each gap in the short text."
+     },
+     "text": {
+      "target": "My name is Habib. I (1) ___ born in a small village near Bogura. When I was a child, we (2) ___ have electricity. Now I live in Dhaka and I (3) ___ worked as a driver for six years. Dhaka is (4) ___ than my village, but it is much noisier. Next year I (5) ___ going to visit my village with my children.",
+      "bn": "আমার নাম হাবিব। আমি বগুড়ার কাছে একটা ছোট গ্রামে জন্মেছিলাম। ছোটবেলায় আমাদের বিদ্যুৎ ছিল না। এখন আমি ঢাকায় থাকি, ছয় বছর ধরে ড্রাইভারের কাজ করছি। ঢাকা আমার গ্রামের চেয়ে বড়, কিন্তু অনেক বেশি কোলাহল। আগামী বছর আমি বাচ্চাদের নিয়ে গ্রামে যাব।",
+      "en": "Habib was born near Bogura, had no electricity as a child, has worked as a driver in Dhaka for six years and will visit his village next year."
+     },
+     "questions": [
+      {
+       "id": "l4-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফাঁক (1)",
+        "en": "Gap (1)"
+       },
+       "options": [
+        "am",
+        "was",
+        "were"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "জন্ম: I was born।",
+        "en": "Birth: I was born."
+       }
+      },
+      {
+       "id": "l4-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফাঁক (2)",
+        "en": "Gap (2)"
+       },
+       "options": [
+        "don't",
+        "weren't",
+        "didn't"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "অতীতের না-বাচক: didn't have।",
+        "en": "Past negative: didn't have."
+       }
+      },
+      {
+       "id": "l4-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফাঁক (3)",
+        "en": "Gap (3)"
+       },
+       "options": [
+        "have",
+        "has",
+        "am"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "I + have + worked (… for six years)।",
+        "en": "I + have + worked (… for six years)."
+       }
+      },
+      {
+       "id": "l4-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফাঁক (4)",
+        "en": "Gap (4)"
+       },
+       "options": [
+        "big",
+        "bigger",
+        "biggest"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "তুলনা + than: bigger than।",
+        "en": "Comparison + than: bigger than."
+       }
+      },
+      {
+       "id": "l4-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফাঁক (5)",
+        "en": "Gap (5)"
+       },
+       "options": [
+        "will",
+        "have",
+        "am"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "পরিকল্পনা: I am going to।",
+        "en": "Plan: I am going to."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "skill": "writing",
+   "minutes": 30,
+   "title": {
+    "bn": "লেখা",
+    "en": "Writing"
+   },
+   "parts": [
+    {
+     "id": "s1",
+     "instructions": {
+      "bn": "একটা ছোট মেসেজ লিখুন (প্রায় ৩৫ শব্দ)। তিনটা বিষয়ই লিখতে হবে।",
+      "en": "Write a short message (about 35 words). Cover all three points."
+     },
+     "task": {
+      "bn": "আপনার বন্ধু ইমরান আপনাকে শনিবার তার জন্মদিনের পার্টিতে দাওয়াত দিয়েছে, কিন্তু আপনি যেতে পারবেন না। ইমরানকে লিখুন: (১) দাওয়াতের জন্য ধন্যবাদ, (২) কেন আসতে পারবেন না, (৩) অন্য একটা দিনে দেখা করার প্রস্তাব।",
+      "en": "Your friend Imran has invited you to his birthday party on Saturday, but you can't go. Write to Imran: (1) thank him for the invitation, (2) say why you can't come, (3) suggest meeting on another day."
+     },
+     "min_words": 35,
+     "checks": [
+      {
+       "any": [
+        "thank you for",
+        "thanks for"
+       ],
+       "bn": "দাওয়াতের জন্য ধন্যবাদ",
+       "en": "Thanks for the invitation"
+      },
+      {
+       "any": [
+        "can't come",
+        "cannot come",
+        "i'm sorry",
+        "i'm afraid",
+        "can't go"
+       ],
+       "bn": "আসতে না পারার কথা",
+       "en": "Says you can't come"
+      },
+      {
+       "any": [
+        "because",
+        "i have to",
+        "i'm going to",
+        "i'm visiting",
+        "i'm working"
+       ],
+       "bn": "কারণ",
+       "en": "Gives a reason"
+      },
+      {
+       "any": [
+        "shall we",
+        "could we",
+        "can we",
+        "would you like to",
+        "let's",
+        "how about"
+       ],
+       "bn": "অন্য দিনের প্রস্তাব",
+       "en": "Suggests another day"
+      }
+     ],
+     "model": {
+      "target": "Hi Imran, thank you for inviting me to your party! I'm sorry, but I can't come on Saturday because I have to work late. Could we meet on Sunday evening? I'll bring your present. Happy birthday! Sakib",
+      "bn": "হাই ইমরান, পার্টিতে দাওয়াত দেওয়ার জন্য ধন্যবাদ! দুঃখিত, শনিবার আসতে পারব না, কারণ দেরি পর্যন্ত কাজ করতে হবে। রবিবার সন্ধ্যায় দেখা করতে পারি? তোমার উপহার নিয়ে আসব। শুভ জন্মদিন! সাকিব",
+      "en": "Sakib thanks Imran, says he has to work late on Saturday, suggests Sunday evening and promises a present."
+     }
+    },
+    {
+     "id": "s2",
+     "instructions": {
+      "bn": "একটা ই-মেইল লিখুন (প্রায় ৭০ শব্দ)। শুরুতে সম্বোধন, শেষে বিদায়।",
+      "en": "Write an email (about 70 words). Start with a greeting and end with a closing."
+     },
+     "task": {
+      "bn": "আপনার একজন অনলাইন বন্ধু জানতে চেয়েছে, গত ছুটিতে আপনি কী করেছিলেন। তাকে লিখুন: কোথায় গিয়েছিলেন ও কার সাথে, সেখানে কী কী করেছিলেন, কেমন লেগেছিল, আর আগামী ছুটিতে কী করবেন (going to)।",
+      "en": "An online friend asked what you did on your last holiday. Write to them: where you went and who with, what you did there, how you felt and what you are going to do on your next holiday (going to)."
+     },
+     "min_words": 70,
+     "checks": [
+      {
+       "any": [
+        "hi ",
+        "hello",
+        "dear"
+       ],
+       "bn": "সম্বোধন",
+       "en": "Greeting"
+      },
+      {
+       "any": [
+        "went",
+        "visited",
+        "travelled",
+        "stayed"
+       ],
+       "bn": "অতীতের ক্রিয়া (went, visited)",
+       "en": "Past verbs (went, visited)"
+      },
+      {
+       "any": [
+        "with my",
+        "with our",
+        "with a friend",
+        "alone"
+       ],
+       "bn": "কার সাথে",
+       "en": "Who with"
+      },
+      {
+       "any": [
+        "it was",
+        "felt",
+        "enjoyed",
+        "had a good time",
+        "was amazing",
+        "was beautiful"
+       ],
+       "bn": "কেমন লেগেছিল",
+       "en": "How you felt"
+      },
+      {
+       "any": [
+        "going to",
+        "next holiday",
+        "next year",
+        "next month"
+       ],
+       "bn": "পরের পরিকল্পনা (going to)",
+       "en": "Next plan (going to)"
+      }
+     ],
+     "model": {
+      "target": "Hi Sara,\nThanks for your email. Last month I went to Sylhet with my family for four days. We stayed in a small guest house near the tea gardens. We walked in the hills, visited a beautiful lake and took a boat. The food was delicious, and the weather was cool. I had a great time! On my next holiday I'm going to visit Cox's Bazar, because I want to swim in the sea.\nBest wishes,\nMitu",
+      "bn": "হাই সারা,\nই-মেইলের জন্য ধন্যবাদ। গত মাসে আমি পরিবারের সাথে চার দিনের জন্য সিলেট গিয়েছিলাম। আমরা চা-বাগানের কাছে একটা ছোট গেস্ট হাউসে ছিলাম। পাহাড়ে হেঁটেছি, একটা সুন্দর লেক দেখেছি আর নৌকায় চড়েছি। খাবার খুব মজার ছিল, আবহাওয়া ঠান্ডা। দারুণ সময় কেটেছে! পরের ছুটিতে কক্সবাজার যাব, কারণ সমুদ্রে সাঁতার কাটতে চাই।\nশুভেচ্ছা,\nমিতু",
+      "en": "Mitu spent four days in Sylhet with her family: a guest house near the tea gardens, walks, a lake and a boat, good food and cool weather. Next she is going to Cox's Bazar to swim."
+     }
+    }
+   ]
+  },
+  {
+   "id": "speaking",
+   "skill": "speaking",
+   "minutes": 15,
+   "title": {
+    "bn": "বলা",
+    "en": "Speaking"
+   },
+   "parts": [
+    {
+     "id": "k1",
+     "instructions": {
+      "bn": "পরীক্ষকের প্রশ্নের উত্তর দিন: নিজের পরিচয়, প্রতিদিনের জীবন আর একটা অতীত অভিজ্ঞতা। পুরো বাক্যে, স্পষ্ট করে বলুন।",
+      "en": "Answer the examiner's questions: about yourself, your daily life and a past experience. Speak clearly, in full sentences."
+     },
+     "task": {
+      "bn": "এই বিষয়গুলো বলুন: আপনি কে ও কোথায় থাকেন, কী কাজ বা পড়াশোনা করেন, সাধারণ একটা দিন, আর গত সপ্তাহান্তে কী করেছিলেন।",
+      "en": "Talk about: who you are and where you live, your work or studies, a normal day, and what you did last weekend."
+     },
+     "checks": [
+      {
+       "any": [
+        "my name is",
+        "i'm ",
+        "i am "
+       ],
+       "bn": "পরিচয়",
+       "en": "Introduces yourself"
+      },
+      {
+       "any": [
+        "i live",
+        "i work",
+        "i study"
+       ],
+       "bn": "কোথায় থাকেন / কী করেন",
+       "en": "Where you live / what you do"
+      },
+      {
+       "any": [
+        "usually",
+        "every day",
+        "in the morning",
+        "i get up"
+       ],
+       "bn": "সাধারণ দিন",
+       "en": "A normal day"
+      },
+      {
+       "any": [
+        "last weekend",
+        "last friday",
+        "yesterday",
+        "went",
+        "visited"
+       ],
+       "bn": "গত সপ্তাহান্ত (অতীত)",
+       "en": "Last weekend (past)"
+      }
+     ],
+     "model": {
+      "target": "My name is Rubel and I live in Gazipur. I work in a garment factory as a supervisor. I usually get up at six and I start work at eight. In the evening I play with my daughter. Last weekend I went to my village and visited my parents.",
+      "bn": "আমার নাম রুবেল, আমি গাজীপুরে থাকি। একটা পোশাক কারখানায় সুপারভাইজারের কাজ করি। সাধারণত ছয়টায় উঠি, আটটায় কাজ শুরু করি। সন্ধ্যায় মেয়ের সাথে খেলি। গত সপ্তাহান্তে গ্রামে গিয়ে মা-বাবাকে দেখে এসেছি।",
+      "en": "Rubel from Gazipur, a factory supervisor, describes his normal day and his visit to his parents in the village last weekend."
+     }
+    },
+    {
+     "id": "k2",
+     "instructions": {
+      "bn": "বিষয়: \"Plans and the future\"। কার্ডের শব্দ দিয়ে সঙ্গীকে প্রশ্ন করুন, তারপর সঙ্গীর প্রশ্নের উত্তর দিন।",
+      "en": "Topic: \"Plans and the future\". Ask your partner questions with the word cards, then answer your partner's questions."
+     },
+     "task": {
+      "bn": "শব্দ কার্ড: next weekend · next holiday · in five years · learn · buy। অন্তত তিনটা প্রশ্ন করুন (going to / will) আর তিনটা উত্তর দিন।",
+      "en": "Word cards: next weekend · next holiday · in five years · learn · buy. Ask at least three questions (going to / will) and give three answers."
+     },
+     "checks": [
+      {
+       "any": [
+        "are you going to",
+        "what are you going to",
+        "will you",
+        "what will you"
+       ],
+       "bn": "ভবিষ্যতের প্রশ্ন",
+       "en": "A question about the future"
+      },
+      {
+       "any": [
+        "next weekend",
+        "next holiday",
+        "in five years"
+       ],
+       "bn": "কার্ডের সময়ের শব্দ",
+       "en": "Uses a time card"
+      },
+      {
+       "any": [
+        "i'm going to",
+        "i am going to",
+        "i will",
+        "i'll",
+        "i think"
+       ],
+       "bn": "ভবিষ্যতের উত্তর",
+       "en": "A future answer"
+      },
+      {
+       "any": [
+        "learn",
+        "buy"
+       ],
+       "bn": "learn / buy কার্ড",
+       "en": "Uses the learn or buy card"
+      }
+     ],
+     "model": {
+      "target": "What are you going to do next weekend? I'm going to visit my cousin in Narayanganj. Where are you going to go on your next holiday? I'm going to go to Sylhet. What will you do in five years? I think I will have my own shop. Are you going to learn something new? Yes, I'm going to learn to drive, and then I'll buy a motorbike.",
+      "bn": "আগামী সপ্তাহান্তে কী করবে? আমি নারায়ণগঞ্জে কাজিনের বাসায় যাব। পরের ছুটিতে কোথায় যাবে? সিলেট যাব। পাঁচ বছর পরে কী করবে? আমার মনে হয় আমার নিজের দোকান থাকবে। নতুন কিছু শিখবে? হ্যাঁ, গাড়ি চালানো শিখব, তারপর একটা মোটরসাইকেল কিনব।",
+      "en": "Two people ask and answer about plans: a visit to a cousin, a holiday in Sylhet, their own shop in five years, and learning to drive and buying a motorbike."
+     }
+    },
+    {
+     "id": "k3",
+     "instructions": {
+      "bn": "একটা পরিস্থিতি নিয়ে সঙ্গীর সাথে আলোচনা করে সিদ্ধান্ত নিন। তুলনা করুন, পরামর্শ দিন, আর শেষে একটা বেছে নিন।",
+      "en": "Discuss a situation with your partner and decide together. Compare, make suggestions and choose one in the end."
+     },
+     "task": {
+      "bn": "আপনাদের সহকর্মী অবসরে যাচ্ছেন। উপহারের তিনটা ভাবনা: একটা হাতঘড়ি (৩,০০০ টাকা), একটা গাছ আর সুন্দর টব (১,২০০ টাকা), একটা ছবির অ্যালবাম (৮০০ টাকা)। তুলনা করুন (cheaper, better, the best), পরামর্শ দিন (Why don't we …? / We should …), আর একটা বেছে নিন।",
+      "en": "Your colleague is retiring. Three gift ideas: a watch (3,000 taka), a plant in a nice pot (1,200 taka), a photo album (800 taka). Compare them (cheaper, better, the best), make suggestions (Why don't we …? / We should …) and choose one."
+     },
+     "checks": [
+      {
+       "any": [
+        "cheaper",
+        "more expensive",
+        "better",
+        "the best",
+        "the cheapest"
+       ],
+       "bn": "তুলনা",
+       "en": "Compares"
+      },
+      {
+       "any": [
+        "why don't we",
+        "we should",
+        "let's",
+        "shall we",
+        "how about"
+       ],
+       "bn": "পরামর্শ",
+       "en": "Makes a suggestion"
+      },
+      {
+       "any": [
+        "i think",
+        "in my opinion",
+        "i agree",
+        "i don't agree",
+        "you're right"
+       ],
+       "bn": "মতামত",
+       "en": "Gives an opinion"
+      },
+      {
+       "any": [
+        "let's buy",
+        "we'll buy",
+        "ok, the",
+        "we choose",
+        "let's get"
+       ],
+       "bn": "সিদ্ধান্ত",
+       "en": "Makes a decision"
+      }
+     ],
+     "model": {
+      "target": "I think the watch is the best gift, but it's the most expensive. The photo album is cheaper, and it's more personal. We should put photos of all of us in it. Why don't we buy the album and a plant? I agree, that's a great idea. OK, let's buy the album and the plant.",
+      "bn": "আমার মনে হয় ঘড়িটা সবচেয়ে ভালো উপহার, কিন্তু সবচেয়ে দামি। ছবির অ্যালবামটা সস্তা, আর বেশি আন্তরিক। আমাদের সবার ছবি ওতে রাখা উচিত। অ্যালবাম আর একটা গাছ কিনলে কেমন হয়? আমি একমত, দারুণ ভাবনা। ঠিক আছে, অ্যালবাম আর গাছটা কিনি।",
+      "en": "The partners compare the gifts (the watch is the best but most expensive; the album is cheaper and more personal) and decide to buy the album and the plant."
+     }
+    }
+   ]
+  }
+ ]
+}
