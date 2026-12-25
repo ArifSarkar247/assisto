@@ -53612,7 +53612,7 @@
   "@bpMePhoneShown": {
     "description": "gap-quranblood (17 Nov): Blood Me tab: phone visibility row (public)"
   },
-  "bpMePhoneShownSub": "Anyone in Assisto who searches your blood group near you can see and call it. Tap to hide it.",
+  "bpMePhoneShownSub": "Only a family whose request you said \"I can donate\" to can see and call it. Tap to hide it.",
   "@bpMePhoneShownSub": {
     "description": "gap-quranblood (17 Nov): Blood Me tab: phone visibility row sub (public)"
   },
@@ -53628,7 +53628,7 @@
   "@bpPhonePublicConfirmTitle": {
     "description": "gap-quranblood (17 Nov): Blood: confirm making the number public"
   },
-  "bpPhonePublicConfirmBody": "Anyone in Assisto who searches your blood group near you will see your number and can call or SMS you — including people you do not know. You can hide it again any time from the \"Me as donor\" tab.",
+  "bpPhonePublicConfirmBody": "Only a family whose blood request you answer with \"I can donate\" will see your number and can call or SMS you. Nobody sees it in the donor search. You can hide it again any time from the \"Me as donor\" tab.",
   "@bpPhonePublicConfirmBody": {
     "description": "gap-quranblood (17 Nov): Blood: confirm making the number public (who sees it)"
   },
@@ -53640,7 +53640,7 @@
   "@bpPhoneKeepPrivate": {
     "description": "gap-quranblood (17 Nov): Blood: keep the number private"
   },
-  "bpPhonePublicWhoSub": "Off (recommended): people message you in the app. On: anyone searching your group nearby sees your number.",
+  "bpPhonePublicWhoSub": "Off (recommended): people message you in the app. On: only a family whose request you answer with \"I can donate\" sees your number.",
   "@bpPhonePublicWhoSub": {
     "description": "gap-quranblood (17 Nov): Blood setup: phone switch sub-line (who sees it)"
   },

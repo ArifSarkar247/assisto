@@ -34,11 +34,16 @@ N_THREADS = 150
 # speed359: + child emergency audio + career tools (ON in production; perf flow sx29/sx59)
 PERF_FLAGS = ("budget_remittance", "home_watchman", "child_emergency_audio", "career_plus",
               # rel-17-18: Personal Secretary's Today brief (perf flow sy17)
-              "ps_secretary")
+              "ps_secretary",
+              # city-blood-best: Blood donor hub (perf flow sz46)
+              "blood_donors")
 N_PS_MEETINGS = 8
 N_PS_FOLLOWUPS = 30
 # speed-53-61: made-up Nearby emergency places around Dhaka (perf flow sz53)
 N_NEARBY = 3500
+# city-blood-best: made-up blood donors (perf flow sz46) — the same volume as
+# the row-46 server speed test (3,000 across the country + 220 near Dhaka)
+N_BLOOD_FAR, N_BLOOD_NEAR = 3000, 220
 
 FIRST = ["Rahim", "Karim", "Salma", "Nasrin", "Jamal", "Rupa", "Tanvir", "Mitu",
          "Arif", "Shila", "Habib", "Lima", "Sohel", "Nipa", "Babul", "Ruma"]
@@ -268,6 +273,46 @@ class Command(BaseCommand):
             out["nearby_places"] = len(rows)
         except Exception as e:  # recorded, not fatal: the list then shows "none nearby"
             out["nearby_error"] = repr(e)[:200]
+
+        # ---------------------------------------------------- Blood donor (row 46)
+        # city-blood-best: A is a B+ donor in Dhaka (so the hub searches by
+        # itself) + 3,220 MADE-UP donors (no real person; phones are 019...
+        # test numbers, private), most of the near ones around Farmgate.
+        try:
+            import random
+            from core.logic import blood_rules as BR
+            from core.models import BloodDonor, User
+            BloodDonor.objects.filter(user__username__startswith="perfblood").delete()
+            User.objects.filter(username__startswith="perfblood").delete()
+            rng = random.Random(46)
+            today = timezone.localdate()
+            users = [User(username=f"perfblood{i}", name=f"{_name(i)} {TAG}",
+                          phone=_phone(i, 1950000000), password="!")
+                     for i in range(N_BLOOD_FAR + N_BLOOD_NEAR)]
+            User.objects.bulk_create(users, batch_size=500)
+            users = list(User.objects.filter(username__startswith="perfblood").order_by("id"))
+            donors = []
+            for i, u in enumerate(users):
+                if i < N_BLOOD_NEAR:
+                    lat = round(23.7577 + rng.uniform(-0.05, 0.05), 2)
+                    lng = round(90.3897 + rng.uniform(-0.05, 0.05), 2)
+                    dist = "dhaka"
+                else:
+                    lat, lng, dist = round(rng.uniform(20.9, 26.4), 2), round(rng.uniform(88.2, 92.4), 2), ""
+                donors.append(BloodDonor(
+                    user=u, enabled=True, consent_at=now, consent_version=BR.CONSENT_VERSION,
+                    blood_group=rng.choice(BR.BLOOD_GROUPS), sex=rng.choice("mf"), district=dist,
+                    area_text="Perf area", lat=lat, lng=lng, available=rng.random() > 0.1,
+                    last_donation=(today - timedelta(days=rng.randint(10, 300))) if rng.random() > 0.4 else None))
+            BloodDonor.objects.bulk_create(donors, batch_size=500)
+            me = BloodDonor.objects.filter(user=user).first() or BloodDonor(user=user)
+            me.enabled, me.consent_at, me.consent_version = True, now, BR.CONSENT_VERSION
+            me.blood_group, me.sex, me.district, me.area_text = "B+", "m", "dhaka", "Farmgate"
+            me.lat, me.lng = 23.76, 90.39
+            me.save()
+            out["blood_donors"] = len(donors)
+        except Exception as e:  # recorded, not fatal: the hub then shows "no donors near you"
+            out["blood_error"] = repr(e)[:200]
 
         Path(opts["out"]).write_text(json.dumps(out, indent=2))
         self.stdout.write("seed_perf: " + json.dumps(out))
