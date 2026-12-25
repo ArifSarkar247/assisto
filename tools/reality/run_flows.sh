@@ -32,6 +32,18 @@ mkdir -p "$OUT/shots" "$OUT/device"
 cd app
 
 A() { timeout "${T:-60}" adb "$@"; }
+# dev_put <local file> <device path> [timeout]: put a file into the app's
+# external dir THROUGH `adb shell` (the shell creates it via the /sdcard FUSE
+# view, like the `touch` acks, so it gets the app's SELinux label). Never
+# `adb push` there: once adbd runs as ROOT (atnine/atbattery, `adb root`
+# below) a pushed file lands as u:object_r:storage_file without the app's
+# MLS categories -> the app cannot even stat it ("avc: denied { getattr }
+# ... tclass=file", run 51698601465) and waits forever for the ack ("the CI
+# host never did unplug"). Written to .tmp then renamed, so the app (which
+# polls for the final name) never reads a half-written file.
+dev_put() {
+  timeout "${3:-20}" adb shell "cat > '$2.tmp' && mv -f '$2.tmp' '$2'" < "$1"
+}
 alive() { [ "$(T=10 A shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; }
 
 prep_device() {
@@ -271,7 +283,7 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
     traces)
       timeout 30 adb shell "mkdir -p $DEV/traces" 2>&1
       for t in test/fixtures/sensor_traces/fa_*.csv; do
-        timeout 30 adb push "$t" "$DEV/traces/" >/dev/null 2>&1 && echo "pushed $(basename "$t")"
+        dev_put "$t" "$DEV/traces/$(basename "$t")" 30 >/dev/null 2>&1 && echo "pushed $(basename "$t")"
       done ;;
     pin_on) timeout 20 adb shell locksettings set-pin "$AT_PIN" 2>&1; touch "$OUT/.at_pin" ;;
     pin_off) timeout 20 adb shell locksettings clear --old "$AT_PIN" 2>&1; rm -f "$OUT/.at_pin" ;;
@@ -454,9 +466,10 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
 ( timeout $LIVE_S tail -n +1 -F "$OUT/live_logcat.txt" 2>/dev/null \
     | grep --line-buffered -oE 'REALITY_HOST [a-z_]+ [A-Za-z0-9_.-]+' \
     | while read -r _ verb f; do
-        host_verb "$verb" "$f" > "$OUT/.host_$f.txt" 2>&1
+        # </dev/null: no adb call inside may eat the queued REALITY_HOST lines
+        host_verb "$verb" "$f" > "$OUT/.host_$f.txt" 2>&1 </dev/null
         timeout 10 adb shell "mkdir -p $DEV/acks" >/dev/null 2>&1 || true
-        timeout 20 adb push "$OUT/.host_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
+        dev_put "$OUT/.host_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
         echo "$(date +%T) host $verb $f: $(tr '\n' ' ' < "$OUT/.host_$f.txt" | head -c 300)" >> "$OUT/host.log"
       done ) &
 
@@ -495,7 +508,7 @@ host_verb() {  # $1 = verb, $2 = file; prints the output for the ack
           timeout 10 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
         } > "$OUT/.alarmoff_$f.txt" 2>&1
         timeout 10 adb shell "mkdir -p $DEV/acks" >/dev/null 2>&1 || true
-        timeout 20 adb push "$OUT/.alarmoff_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
+        dev_put "$OUT/.alarmoff_$f.txt" "$DEV/acks/$f" >/dev/null 2>&1 || true
         echo "$(date +%T) alarmoff $f: $(tr '\n' ' ' < "$OUT/.alarmoff_$f.txt" | head -c 400)" >> "$OUT/host.log"
       done ) &
 
@@ -572,7 +585,7 @@ running_id() {  # last flow (or sweep item) STARTED in this attempt
 push_skips() {  # keep the skip list on the device while the drive installs
   ( for _ in $(seq 1 40); do
       timeout 10 adb shell "mkdir -p $DEV" >/dev/null 2>&1
-      timeout 10 adb push "$SKIP_LOCAL" "$DEV/skip_ids.txt" >/dev/null 2>&1
+      dev_put "$SKIP_LOCAL" "$DEV/skip_ids.txt" 10 >/dev/null 2>&1
       sleep 3
     done ) &
 }
