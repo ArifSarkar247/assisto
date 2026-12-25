@@ -20,7 +20,7 @@ class _Src implements ForegroundSource {
   @override
   Future<bool> hasAccess() async => access;
   @override
-  Future<bool> openAccessSettings() async => true;
+  Future<bool> openAccessSettings() async => false; // shows the manual path
   @override
   Future<String?> foreground() async => access ? 'com.android.settings' : null;
 }

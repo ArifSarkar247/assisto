@@ -308,7 +308,7 @@ void main() {
     testWidgets('can / cannot, covered line, code; Yes accepts, then call', (
       tester,
     ) async {
-      tester.view.physicalSize = const Size(360, 800) * 3;
+      tester.view.physicalSize = const Size(360, 1400) * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final api = FakeRsApi(offerSnap());
@@ -340,6 +340,9 @@ void main() {
     });
 
     testWidgets('no Usage access: the honest card + Turn on', (tester) async {
+      tester.view.physicalSize = const Size(360, 1400) * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
       final src = FakeSource(access: false);
       await tester.pumpWidget(
         app(
@@ -432,7 +435,7 @@ void main() {
     testWidgets(
       'tap = arrow at the fraction of HER screen; long-press = circle',
       (tester) async {
-        tester.view.physicalSize = const Size(360, 800) * 3;
+        tester.view.physicalSize = const Size(360, 1400) * 3;
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         final sent = <List<Object>>[];

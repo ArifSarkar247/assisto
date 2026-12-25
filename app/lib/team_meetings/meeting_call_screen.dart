@@ -134,7 +134,7 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
             (topic, p) async {
               await tr.send(topic, p);
             };
-      } catch (_) {}
+      } catch (_) {} // best-effort: no transport (tests) = no live events; the 5 s poll still runs
     }
     _poll = Timer.periodic(const Duration(seconds: 5), (_) => _refresh());
     _setupNotes();
@@ -371,7 +371,8 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     try {
       await _send?.call('meeting.hand', {'meeting_id': _m.id, 'up': up});
     } catch (_) {
-      // older server without the meeting.hand topic: shown on my tile only
+      // best-effort: an older server without the meeting.hand topic — the
+      // hand still shows on my own tile, nothing else depends on it
     }
   }
 
@@ -396,29 +397,36 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
                   for (final p in list)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Gap.xs),
-                      child: Row(
+                      // name on its own line, the two buttons wrap under
+                      // it: nothing overflows at 360 dp / large text
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: Text(
-                              '${p['name'] ?? ''}',
-                              style: Theme.of(ctx).textTheme.titleMedium,
-                            ),
+                          Text(
+                            '${p['name'] ?? ''}',
+                            style: Theme.of(ctx).textTheme.titleMedium,
                           ),
-                          TextButton(
-                            onPressed: () async {
-                              await _hostAct(false, p);
-                              setS(() {});
-                            },
-                            child: Text(t.tmeetDeny),
-                          ),
-                          const SizedBox(width: Gap.xs),
-                          FilledButton(
-                            key: Key('tmeet-admit-${p['user_id']}'),
-                            onPressed: () async {
-                              await _hostAct(true, p);
-                              setS(() {});
-                            },
-                            child: Text(t.tmeetAdmit),
+                          Wrap(
+                            alignment: WrapAlignment.end,
+                            spacing: Gap.xs,
+                            runSpacing: Gap.xs,
+                            children: [
+                              TextButton(
+                                onPressed: () async {
+                                  await _hostAct(false, p);
+                                  setS(() {});
+                                },
+                                child: Text(t.tmeetDeny),
+                              ),
+                              FilledButton(
+                                key: Key('tmeet-admit-${p['user_id']}'),
+                                onPressed: () async {
+                                  await _hostAct(true, p);
+                                  setS(() {});
+                                },
+                                child: Text(t.tmeetAdmit),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -507,7 +515,7 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     await _notes?.setActive(false);
     try {
       await _c?.leave();
-    } catch (_) {}
+    } catch (_) {} // best-effort: the call is already ending; the server sweeps a dropped leg
     if (_keepAlive) unawaited(CallKeepAlive.stop());
     _keepAlive = false;
   }
@@ -516,7 +524,7 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     await _hangUp();
     try {
       await widget.api.leave(_m.id);
-    } catch (_) {}
+    } catch (_) {} // best-effort: offline leave; the server marks me out when the call leg drops
     if (mounted) _close();
   }
 
@@ -525,7 +533,14 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     Map<String, dynamic>? after;
     try {
       after = await widget.api.end(_m.id);
-    } catch (_) {}
+    } catch (_) {
+      // the end did not reach the server: say so (the snackbar outlives
+      // this page) instead of pretending the meeting ended
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text(_t.tmeetFailed)));
+      }
+    }
     if (!mounted) return;
     if (_m.aiNotes) {
       await Navigator.of(context).pushReplacement(
@@ -726,9 +741,13 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
                   style: AType.bodyMedium.copyWith(color: CallInk.text),
                 ),
               ),
-              Text(
-                _t.tmeetAdmit,
-                style: AType.labelLarge.copyWith(color: CallInk.good),
+              const SizedBox(width: Gap.sm),
+              Flexible(
+                child: Text(
+                  _t.tmeetAdmit,
+                  textAlign: TextAlign.end,
+                  style: AType.labelLarge.copyWith(color: CallInk.good),
+                ),
               ),
             ],
           ),
@@ -771,13 +790,18 @@ class _MeetingCallScreenState extends State<MeetingCallScreen> {
     ];
   }
 
-  static const _tileColors = [
-    Color(0xFF283862),
-    Color(0xFF1F4A5C),
-    Color(0xFF3A2E5E),
-    Color(0xFF4A3B2A),
-    Color(0xFF2E4A35),
-    Color(0xFF52303D),
+  // muted dark tints of the brand colours on the call canvas (white text
+  // stays >= 4.5:1 on every one); tokens only, no raw colours
+  static final List<Color> _tileColors = [
+    for (final c in [
+      Brand.blue,
+      Brand.cyan,
+      Brand.purple,
+      CallInk.fair,
+      Brand.green,
+      Brand.danger,
+    ])
+      Color.lerp(Brand.ink, c, 0.38)!,
   ];
 
   Widget _grid() {

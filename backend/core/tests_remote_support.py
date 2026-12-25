@@ -608,9 +608,10 @@ class RelayProfitGuardTests(_Base):
         row = RemoteSupportSession.objects.get(pk=sid)
         self.assertTrue(row.free_call)
         rec = CallRecord.objects.filter(caller=self.u[MUM], callee=self.u[SON]).latest("id")
+        # the callee's phone is not polling in a test: answer it by hand
+        CallRecord.objects.filter(pk=rec.pk).update(state="active")
         self.act(MUM, sid, "call", call_id=rec.pk)
         ten = timezone.now() - timedelta(minutes=10)
-        CallRecord.objects.filter(pk=rec.pk).update(state="active")
         C2.session_of(rec)
         CallSession.objects.filter(call=rec).update(relayed=True, connected_at=ten)
         RemoteSupportSession.objects.filter(pk=sid).update(accepted_at=ten)
@@ -628,6 +629,7 @@ class RelayProfitGuardTests(_Base):
         s = self.live()
         self.place(MUM, SON)
         rec = CallRecord.objects.filter(caller=self.u[MUM]).latest("id")
+        CallRecord.objects.filter(pk=rec.pk).update(state="active")
         self.act(MUM, s["session_id"], "call", call_id=rec.pk)
         C2.session_of(rec)
         CallSession.objects.filter(call=rec).update(

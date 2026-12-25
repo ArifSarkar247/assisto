@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../theme.dart' show Brand;
 import 'remote_call_bridge.dart' show GuideMark;
 
 /// remote support (mockup 04): the helper's marks — a red ARROW pointing at
@@ -14,7 +15,7 @@ class GuideMarksLayer extends StatelessWidget {
   final List<GuideMark> marks;
   final Color? color;
 
-  static const Color red = Color(0xFFE11D48);
+  static const Color red = Brand.danger;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(

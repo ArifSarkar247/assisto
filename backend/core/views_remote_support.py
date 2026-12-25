@@ -161,6 +161,9 @@ def _close(s, reason, by="", now=None, by_user=None):
     s.ended_at = now
     s.code = None
     s.save(update_fields=["state", "end_reason", "ended_by", "ended_at", "code"])
+    if not RemoteSupportSession.objects.filter(helped_id=s.helped_id,
+                                               state="live").exists():
+        cache.delete(_live_key(s.helped_id))
     _book_relay(s, now)
     _log(s, reason, by_user)
     _changed(s)
@@ -255,6 +258,10 @@ def screen_call_allowed(caller, callee):
     block rules of the call stay as they are."""
     if caller is None or callee is None:
         return False
+    # no SQL on the ordinary call path: only someone with a live session
+    # (cache flag set at her yes, cleared at the close) is looked up
+    if not cache.get(_live_key(caller.pk)):
+        return False
     now = timezone.now()
     for s in RemoteSupportSession.objects.filter(helped=caller, helper=callee,
                                                  state="live"):
@@ -270,6 +277,10 @@ def screen_call_allowed(caller, callee):
             s.save(update_fields=["free_call"])
         return True
     return False
+
+
+def _live_key(user_id):
+    return "rs:live:%s" % user_id
 
 
 def guard_over():
@@ -591,6 +602,7 @@ class SupportAcceptView(_Action):
             s.expires_at = None
             s.save(update_fields=["state", "accepted_at", "live_until",
                                   "expires_at"])
+            cache.set(_live_key(s.helped_id), 1, s.max_minutes * 60 + 60)
             _log(s, "allowed", me)
         _changed(s)
         return Response(snapshot(s, me, request, lang))

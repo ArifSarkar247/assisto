@@ -10,6 +10,7 @@ import '../ds/ds.dart';
 import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../widgets/local_counter.dart' show localCounter;
 import '../widgets/notif_models.dart' show notifLocalizeDigits;
 import 'meeting_call_screen.dart';
 import 'meeting_minutes_screen.dart';
@@ -404,7 +405,12 @@ class _TeamMeetingsScreenState extends State<TeamMeetingsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // the badge and the people count wrap at large text / narrow
+          // cards (never cut, never overflow)
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: Gap.sm,
+            runSpacing: Gap.xs,
             children: [
               if (badge != null)
                 _pill(
@@ -415,7 +421,6 @@ class _TeamMeetingsScreenState extends State<TeamMeetingsScreen> {
                   bg: badge.live ? k.dangerBg : a.warningContainer,
                   fg: badge.live ? k.dangerInk : a.onWarningContainer,
                 ),
-              const Spacer(),
               _pill(
                 icon: Icons.groups_rounded,
                 label: t.tmeetPeople(_d('${m.peopleCount}')),
@@ -561,9 +566,12 @@ class _TeamMeetingsScreenState extends State<TeamMeetingsScreen> {
         children: [
           Icon(icon, size: 16, color: fg),
           const SizedBox(width: Gap.xs),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: fg),
+            ),
           ),
         ],
       ),
@@ -797,6 +805,7 @@ class _NewMeetingSheetState extends State<_NewMeetingSheet> {
               key: const Key('tmeet-new-title'),
               controller: _title,
               maxLength: 120,
+              buildCounter: localCounter,
               textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: t.tmeetNameHint),
             ),
@@ -842,7 +851,8 @@ class _NewMeetingSheetState extends State<_NewMeetingSheet> {
               const SizedBox(height: Gap.sm),
               Text(
                 _error!,
-                style: TextStyle(color: DsTokens.of(context).dangerInk),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: DsTokens.of(context).dangerInk),
               ),
             ],
             const SizedBox(height: Gap.lg),
@@ -930,7 +940,8 @@ class _JoinCodeSheetState extends State<_JoinCodeSheet> {
               Text(
                 _error!,
                 key: const Key('tmeet-code-error'),
-                style: TextStyle(color: DsTokens.of(context).dangerInk),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: DsTokens.of(context).dangerInk),
               ),
             ],
             const SizedBox(height: Gap.lg),

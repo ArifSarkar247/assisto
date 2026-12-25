@@ -283,7 +283,9 @@ class _RemoteSupportHubScreenState extends State<RemoteSupportHubScreen> {
             : () async {
                 try {
                   await _api.end(sid);
-                } catch (_) {}
+                } catch (
+                  _
+                ) {} // best-effort: the reload below shows the true state
                 await _load();
               },
         child: Text(t.rsEnd),

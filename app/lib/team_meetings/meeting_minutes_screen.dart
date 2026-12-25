@@ -107,7 +107,10 @@ class _MeetingMinutesScreenState extends State<MeetingMinutesScreen> {
       if (meet == null) {
         try {
           meet = await widget.api.get(widget.meetingId);
-        } catch (_) {}
+        } catch (_) {
+          // best-effort: the meeting header (title / date / length) is
+          // optional; the minutes themselves loaded and are shown
+        }
       }
       if (!mounted) return;
       setState(() {
@@ -284,10 +287,10 @@ class _MeetingMinutesScreenState extends State<MeetingMinutesScreen> {
               ),
               children: [
                 _meta(),
-                const SizedBox(height: Gap.md),
-                if (m == null) ..._none() else ..._body(m),
+                // the result line (credits used / sent / why it failed)
+                // sits at the TOP, where it is seen without scrolling
                 if (_line != null) ...[
-                  const SizedBox(height: Gap.md),
+                  const SizedBox(height: Gap.sm),
                   Semantics(
                     liveRegion: true,
                     child: Text(
@@ -297,6 +300,8 @@ class _MeetingMinutesScreenState extends State<MeetingMinutesScreen> {
                     ),
                   ),
                 ],
+                const SizedBox(height: Gap.md),
+                if (m == null) ..._none() else ..._body(m),
               ],
             ),
       bottomNavigationBar: _loading || _failed ? null : _bottom(m),

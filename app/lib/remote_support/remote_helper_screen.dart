@@ -83,7 +83,7 @@ class RemoteHelperView extends StatelessWidget {
                     width: 12,
                     height: 12,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFFF5A6E),
+                      color: CallInk.poor,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -105,7 +105,7 @@ class RemoteHelperView extends StatelessWidget {
                   ),
                   const Icon(
                     Icons.signal_cellular_alt_rounded,
-                    color: Color(0xFF34D399),
+                    color: CallInk.good,
                   ),
                 ],
               ),
@@ -120,10 +120,7 @@ class RemoteHelperView extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(28),
-                        border: Border.all(
-                          color: const Color(0xFF475569),
-                          width: 4,
-                        ),
+                        border: Border.all(color: CallInk.textHint, width: 4),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Column(
@@ -185,7 +182,7 @@ class RemoteHelperView extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(Gap.md),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1F2430),
+                  color: CallInk.glassHigh,
                   borderRadius: BorderRadius.circular(Radii.lg),
                 ),
                 child: Row(
@@ -251,7 +248,7 @@ class RemoteHelperView extends StatelessWidget {
 
   Widget _veil(String text, IconData icon, {Key? key}) => Container(
     key: key,
-    color: const Color(0xF0111827),
+    color: Brand.ink.withValues(alpha: 0.94),
     padding: const EdgeInsets.all(Gap.xl),
     alignment: Alignment.center,
     child: Column(
@@ -278,7 +275,7 @@ class RemoteHelperView extends StatelessWidget {
   }) {
     final bg = danger
         ? Brand.dangerFill
-        : (on ? const Color(0xFF3F4A5E) : const Color(0xFF2A2F3A));
+        : (on ? CallInk.glassHigh : CallInk.glass);
     return Expanded(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -374,11 +371,12 @@ class _RemoteHelperScreenState extends State<RemoteHelperScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (widget.initial == null) unawaited(_load());
+      if (widget.previewLive) return; // gallery: no live events
       try {
         final app = context.read<AppState>();
         _sub = CallRuntime.instance.transportFor(app).events.listen(_onEvent);
       } catch (_) {
-        /* gallery / tests: no transport */
+        // best-effort: gallery / tests: no transport
       }
     });
   }
@@ -400,7 +398,7 @@ class _RemoteHelperScreenState extends State<RemoteHelperScreen> {
       });
       if ('${s['state']}' == 'closed') _leave();
     } catch (_) {
-      /* the event stream / next action retries */
+      // best-effort: the event stream / next action retries
     }
   }
 
@@ -425,7 +423,7 @@ class _RemoteHelperScreenState extends State<RemoteHelperScreen> {
     try {
       await _api.guide(widget.sessionId, kind, x: x, y: y);
     } catch (_) {
-      /* shown here anyway; the next mark goes again */
+      // best-effort: shown here anyway; the next mark goes again
     }
   }
 
@@ -433,13 +431,13 @@ class _RemoteHelperScreenState extends State<RemoteHelperScreen> {
     setState(_marks.clear);
     try {
       await _api.guide(widget.sessionId, 'clear');
-    } catch (_) {}
+    } catch (_) {} // best-effort: the mark shows here; the next one goes again
   }
 
   Future<void> _end() async {
     try {
       await _api.end(widget.sessionId);
-    } catch (_) {}
+    } catch (_) {} // best-effort: hanging up below ends the session too
     final c = _call;
     if (c != null && !c.isEnded) unawaited(c.hangup());
     _leave();

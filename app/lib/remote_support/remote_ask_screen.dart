@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../api.dart';
+import '../ds/ds.dart' show DsTokens;
 import '../l10n/app_localizations.dart';
 import '../screens/circle_call_screen.dart';
 import '../state.dart';
@@ -128,7 +129,7 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
       final s = await _api.get(id);
       if (mounted) setState(() => _s = s);
     } catch (_) {
-      /* the next tick tries again */
+      // best-effort: the next tick tries again
     }
   }
 
@@ -138,7 +139,7 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
       try {
         await _api.decline(id);
       } catch (_) {
-        /* closing the page is the answer */
+        // best-effort: closing the page is the answer
       }
     }
     if (mounted) Navigator.of(context).maybePop();
@@ -238,12 +239,36 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
     final mine = '${s['my_step'] ?? ''}' == 'accept';
     final closed = state == 'closed';
     final scheme = Theme.of(context).colorScheme;
+    final hasCode = '${consent['code'] ?? ''}'.isNotEmpty;
+    final codeFirst = hasCode && name.isEmpty;
+    List<Widget> codeBlock() => [
+      if (!codeFirst) const SizedBox(height: Gap.lg),
+      Text(
+        '${consent['code_hint'] ?? ''}',
+        style: AType.bodyLarge.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      const SizedBox(height: Gap.xs),
+      SelectableText(
+        notifLocalizeDigits(context, '${consent['code']}'),
+        key: const Key('rs-code'),
+        style: AType.displaySmall.copyWith(
+          fontWeight: FontWeight.w800,
+          letterSpacing: 2,
+        ),
+      ),
+    ];
     return Column(
       children: [
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.lg),
             children: [
+              // code path, nobody joined yet: the code is what she needs
+              // first (read it out on the phone call)
+              if (codeFirst) ...[
+                ...codeBlock(),
+                const SizedBox(height: Gap.lg),
+              ],
               Card(
                 key: const Key('rs-ask-card'),
                 margin: EdgeInsets.zero,
@@ -295,7 +320,8 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
                         ],
                       ),
                       const SizedBox(height: Gap.lg),
-                      if ('${consent['title'] ?? ''}'.isNotEmpty)
+                      if ('${consent['title'] ?? ''}'.isNotEmpty &&
+                          name.isNotEmpty)
                         Text(
                           '${consent['title']}',
                           style: AType.headlineSmall.copyWith(
@@ -332,24 +358,7 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
                 const SizedBox(height: Gap.md),
                 _usageCard(t),
               ],
-              if ('${consent['code'] ?? ''}'.isNotEmpty) ...[
-                const SizedBox(height: Gap.lg),
-                Text(
-                  '${consent['code_hint'] ?? ''}',
-                  style: AType.bodyLarge.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: Gap.xs),
-                SelectableText(
-                  notifLocalizeDigits(context, '${consent['code']}'),
-                  key: const Key('rs-code'),
-                  style: AType.displaySmall.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 2,
-                  ),
-                ),
-              ],
+              if (hasCode && !codeFirst) ...codeBlock(),
               if (closed) ...[
                 const SizedBox(height: Gap.lg),
                 Text(t.rsEnded, style: AType.bodyLarge),
@@ -420,9 +429,9 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
   );
 
   Widget _note(IconData icon, String text, {Key? key}) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final bg = dark ? const Color(0xFF12372A) : const Color(0xFFE3F4EA);
-    final fg = dark ? const Color(0xFFA7E3C4) : const Color(0xFF14653F);
+    final ds = DsTokens.of(context);
+    final bg = ds.successBg;
+    final fg = ds.successInk;
     return Container(
       key: key,
       padding: const EdgeInsets.all(Gap.lg),
@@ -463,7 +472,12 @@ class _RemoteAskScreenState extends State<RemoteAskScreen> {
             child: OutlinedButton(
               key: const Key('rs-usage-allow'),
               onPressed: () async {
-                await _source.openAccessSettings();
+                final opened = await _source.openAccessSettings();
+                if (!opened && mounted) {
+                  // this phone has no direct link: say where it is
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(_t.rsUsageManual)));
+                }
               },
               child: Text(t.rsUsageAllow),
             ),

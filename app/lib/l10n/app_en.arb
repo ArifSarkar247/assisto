@@ -56229,5 +56229,7 @@
   "rsAskedYouBody": "If you help, {name} decides on their own phone whether to show you the screen. You can see it, draw arrows and talk — never tap anything.",
   "@rsAskedYouBody": {"description": "remote support (mockup 04): see + draw arrows + talk only", "placeholders": {"name": {"type": "String"}}},
   "rsContactSub": "See {name}'s screen or show yours — arrows and talk only",
-  "@rsContactSub": {"description": "remote support (mockup 04): see + draw arrows + talk only", "placeholders": {"name": {"type": "String"}}}
+  "@rsContactSub": {"description": "remote support (mockup 04): see + draw arrows + talk only", "placeholders": {"name": {"type": "String"}}},
+  "rsUsageManual": "Open Settings → Apps → Special app access → Usage access → Assisto, and turn it on.",
+  "@rsUsageManual": {"description": "remote support (mockup 04): where Usage access is when Settings cannot open"}
 }

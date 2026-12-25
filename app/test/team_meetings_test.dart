@@ -134,7 +134,7 @@ void main() {
     });
 
     testWidgets('empty: one clear action', (tester) async {
-      phone(tester);
+      phone(tester, h: 1400); // the cap line sits under the settings card
       final api = FakeTeamMeetingApi(
         listAnswer: {'meetings': const [], 'max': 8},
       );
