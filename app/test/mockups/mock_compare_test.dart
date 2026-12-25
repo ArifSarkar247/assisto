@@ -1,7 +1,7 @@
 // mock-01-21 (owner mockups 01 + 21, row 41 — approved 24 Dec, inbox 003).
 // BEFORE | AFTER owner mockups from real gallery shots: main ("before") vs
 // ci/mock-01-21-train ("after"), like design-14-37's design_compare_test.
-// Runs only in .github/workflows/mock-shots.yml, which sets:
+// Runs only in .github/workflows/mock-compare.yml, which sets:
 //   ASSISTO_CMP_BEFORE  dir of main's shots (<shot>_<lang>_<light|dark>.png)
 //   ASSISTO_CMP_AFTER   dir of the branch's shots
 //   ASSISTO_MOCKUP_DIR  where <nn>_<feature>_<bn|en>[_dark].png are written

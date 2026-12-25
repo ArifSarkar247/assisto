@@ -3,7 +3,7 @@
 // server answers (a station search for Bogura; a live page whose answer
 // carries the "as of / from where" fields) so that the SAME test renders on
 // main ("before": no as-of line, the old grey station line) and on the
-// branch ("after"). .github/workflows/mock-shots.yml copies this file into
+// branch ("after"). .github/workflows/mock-compare.yml copies this file into
 // the main checkout too — it only uses APIs that exist on both.
 //
 // Writes <shot>_<bn|en>_<light|dark>.png into $ASSISTO_SHOT_DIR (the gallery's
