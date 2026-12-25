@@ -2064,6 +2064,7 @@ urlpatterns += [
 # ---- bizai ---- AI sales agent in the in-app shop chat + outcome card
 from . import views_bizai as bzai  # noqa: E402
 from . import views_offer_codes as ocv  # noqa: E402  mock08-20
+from . import views_shop_offers as sov  # noqa: E402  shop-offers
 urlpatterns += [
     path("bizai/shop-link", bzai.ShopLinkView.as_view()),
     path("bizai/outcomes", bzai.OutcomesView.as_view()),
@@ -2082,6 +2083,13 @@ urlpatterns += [
     path("bizai/offers", ocv.OffersView.as_view()),
     path("bizai/offers/check", ocv.OfferCheckView.as_view()),
     path("bizai/offers/apply-order", ocv.OfferApplyOrderView.as_view()),
+    # shop-offers (REMAINING_WORK new-1, mockup 80; switch shop_offers_public)
+    # — before the generic <pk>/<action> route below.
+    path("bizai/offers/public", sov.MyShopOffersView.as_view()),
+    path("bizai/offers/public/<int:pk>/stop", sov.StopShopOfferView.as_view()),
+    path("bizai/offers/<int:pk>/public", sov.PublishShopOfferView.as_view()),
+    path("offers/shops", sov.ShopOffersFeedView.as_view()),
+    path("offers/shops/<int:pk>/report", sov.ShopOfferReportView.as_view()),
     path("bizai/offers/<int:pk>", ocv.OfferDetailView.as_view()),
     path("bizai/offers/<int:pk>/<str:action>", ocv.OfferActView.as_view()),
     path("bizai/daily", bzai.BizDailyView.as_view()),   # bizai2

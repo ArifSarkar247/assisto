@@ -10567,3 +10567,33 @@ class TeamMeetingMinutes(models.Model):
     class Meta:
         unique_together = [("meeting", "lang")]
 # ---- /meetings ----
+# ---- shop-offers ---- REMAINING_WORK new-1 (owner checklist 37; mockup 80):
+# a VERIFIED shop (Market seller approved + 3 verification steps) puts one of
+# its own Prochar offer codes into the public Offers page. The offer shows the
+# shop, its rough area (the seller's own area label, never an address), the
+# code, the end date and an honest source line ("shop's own offer · checked
+# <date>"). Expired / stopped codes drop out at read time. Three different
+# users reporting it holds it for the Owner Admin (state "held"). Boost is
+# NOT here (price = owner decision). Behind the switch shop_offers_public.
+class ShopOffer(models.Model):
+    STATES = ("live", "stopped", "held", "removed")
+    business = models.ForeignKey("BusinessProfile", on_delete=models.CASCADE,
+                                 related_name="public_offers")
+    code = models.ForeignKey("OfferCode", on_delete=models.CASCADE, related_name="public")
+    title = models.CharField(max_length=80)
+    category = models.CharField(max_length=16, blank=True, default="")
+    division = models.CharField(max_length=16, blank=True, default="")
+    area = models.CharField(max_length=40, blank=True, default="")
+    state = models.CharField(max_length=8, default="live")
+    verified_at = models.DateTimeField()          # when the shop's checks were last confirmed
+    reporters = models.JSONField(default=list, blank=True)  # user ids (distinct)
+    created_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["state", "division"], name="shop_offer_state_div")]
+        constraints = [models.UniqueConstraint(fields=["code"], name="shop_offer_one_per_code")]
+# ---- /shop-offers ----

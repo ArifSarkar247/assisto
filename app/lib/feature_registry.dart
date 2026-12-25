@@ -168,6 +168,8 @@ const Map<String, bool> kFeatureDefaults = {
   'family_auto_arrival': false,
   // amarket (3 Nov): Assisto Market v1 - hidden until a real pilot.
   'assisto_market': false,
+  // shop-offers (26 Dec): verified shops' own offers on the Offers page.
+  'shop_offers_public': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,
   'home_v2': true,
