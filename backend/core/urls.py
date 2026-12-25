@@ -1981,8 +1981,6 @@ urlpatterns += [
     path("safe-plans", spv.SafePlansView.as_view()),
     path("safe-plans/use", spv.SafePlansUseView.as_view()),
     path("safe-plans/child", spv.SafePlansChildView.as_view()),
-    path("safe-plans/ad/ticket", spv.SafeAdTicketView.as_view()),
-    path("safe-plans/ad/ticket/<str:nonce>", spv.SafeAdTicketStateView.as_view()),
     path("safe-plans/school/redeem", spv.SchoolRedeemView.as_view()),
     path("safe-plans/school/<str:code>/attendance", spv.SchoolAttendanceView.as_view()),
     path("safe-plans/school/<str:code>/broadcast", spv.SchoolBroadcastView.as_view()),

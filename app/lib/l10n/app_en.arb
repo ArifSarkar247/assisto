@@ -1424,6 +1424,8 @@
   "rideFoodRideSection": "Ride",
   "rideFoodFoodSection": "Food",
   "rideFoodOpen": "Open",
+  "rideFoodOpenIn": "Open {name}",
+  "@rideFoodOpenIn": {"placeholders": {"name": {"type": "String"}}},
   "rideFoodOpenInApp": "Open in the provider's app",
   "rideFoodInAppComing": "In-app booking is available when a partner is connected.",
   "ramadanTitle": "Ramadan mode",
@@ -36024,6 +36026,8 @@
   "bbl2SetSub": "New My Circle messages float over other apps as a round photo. Tap to read and reply; drag it to ✕ to close. On for every chat — turn one chat off from its ⋮ menu.",
   "bbl2SettingsOff": "Off on this phone. Turn on so new messages float as a round photo.",
   "bbl2RowTitle": "Floating chats",
+  "bbl2Point1": "Tap the bubble to open the chat; drag it to the bottom of the screen to close it.",
+  "bbl2Point2": "You can turn bubbles off any time in Assisto's settings.",
   "bbl2FaceA11y": "{name}, {count} new. Open chat",
   "@bbl2FaceA11y": {
     "placeholders": {
@@ -38784,6 +38788,9 @@
   "farmDzOfficial": "Read more",
   "farmDzJanala": "More pictures: Krishoker Janala (DAE)",
   "farmConsult": "To be sure, talk to your Upazila Agriculture Officer or call the Krishi Call Centre on 16123.",
+  "farmDzSourceLine": "Source: {source}",
+  "@farmDzSourceLine": {"placeholders": {"source": {"type": "String"}}},
+  "farmDzAskOfficer": "To be sure, talk to your Upazila Agriculture Officer.",
   "farmPbRiceBlastName": "Blast",
   "farmPbRiceBlastSign": "Eye-shaped spots on leaves with a grey centre and brown edge; the neck of the panicle may turn black and break",
   "farmPbRiceBlastCare": "Do not add extra urea. Keep water standing in the field. Next season, use clean seed of a resistant variety.",
@@ -41688,14 +41695,14 @@
   },
   "p3lCardMessage": "Message (optional)",
   "p3lShareRideTitle": "Share my ride",
-  "p3lShareRideBody": "On any ride — Pathao, Uber, CNG or bus — your My Circle sees your live location until you arrive, and is alerted if you don't. Free, always.",
+  "p3lShareRideBody": "On any ride — an app car or bike, a CNG or a bus — your My Circle sees your live location until you arrive, and is alerted if you don't. Free, always.",
   "p3lShareRideButton": "Start Safe Journey",
   "p3lCompareTitle": "How to compare honestly",
   "p3lCompareBody": "Fares and delivery times are only true inside each company's own app, and they change with traffic and demand. Open both apps for the same place and compare what they show. We never show a fare or a price we cannot check, and we never book or order for you.",
   "p3lFoodTitle": "Food order diary",
   "p3lFoodCardBody": "Your own record of orders and a monthly budget — across all apps.",
   "p3lFoodEmptyTitle": "How much goes on food orders?",
-  "p3lFoodEmptyBody": "Write each order once — see this month's total across foodpanda, Pathao Food and restaurants, against your own budget.",
+  "p3lFoodEmptyBody": "Write each order once — see this month's total across food apps and restaurants, against your own budget.",
   "p3lFoodHowTo": "Tap the button, write the date, where from and the amount. Nothing is read from other apps.",
   "p3lFoodAdd": "Add order",
   "p3lFoodEdit": "Edit order",
@@ -41705,6 +41712,10 @@
   "p3lFoodAmount": "Amount",
   "p3lFoodRestaurant": "Restaurant",
   "p3lFoodOther": "Other",
+  "p3lFoodApp": "App order",
+  "p3lFoodShop": "Shop or restaurant",
+  "p3lFoodHome": "Home-cooked",
+  "p3lFoodWhere": "Where from (write your own)",
   "p3lFoodThisMonth": "This month",
   "p3lFoodOrders": "{count} orders",
   "@p3lFoodOrders": {
@@ -53671,7 +53682,7 @@
   "@bpShareReqOther": {
     "description": "gap-quranblood (17 Nov): Blood request detail: share the open request (other donor)"
   },
-  "bpShareReqSub": "WhatsApp, Facebook or Messenger. No phone number is included — add one yourself only if you want.",
+  "bpShareReqSub": "Share to another app. No phone number is included — add one yourself only if you want.",
   "@bpShareReqSub": {
     "description": "gap-quranblood (17 Nov): Blood request detail: under the share button"
   },

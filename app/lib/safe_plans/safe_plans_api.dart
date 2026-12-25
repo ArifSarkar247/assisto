@@ -13,8 +13,6 @@ import '../payments/store_billing.dart';
 abstract class SafePlansApi {
   Future<Map<String, dynamic>> load();
   Future<Map<String, dynamic>> redeemSchool(String code, int childId);
-  Future<Map<String, dynamic>> adTicket(String goal);
-  Future<Map<String, dynamic>> adTicketState(String nonce);
   Future<PayResult> verify(String kind, String productId, String purchaseToken);
 }
 
@@ -33,14 +31,6 @@ class ApiSafePlansApi implements SafePlansApi {
       return e.body ?? {'ok': false, 'reason': 'error'};
     }
   }
-
-  @override
-  Future<Map<String, dynamic>> adTicket(String goal) =>
-      api.postJson('/safe-plans/ad/ticket', {'goal': goal});
-
-  @override
-  Future<Map<String, dynamic>> adTicketState(String nonce) =>
-      api.getJson('/safe-plans/ad/ticket/$nonce');
 
   @override
   Future<PayResult> verify(String kind, String productId, String purchaseToken) =>

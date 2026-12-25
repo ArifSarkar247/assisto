@@ -3,13 +3,14 @@
 
   * plan limits: free 3, Child Plan 15 (one child), Safe Family 150 credits
     (request 1, live trip 3), School Safe 10 per student, guardian limits
-  * PROFIT RULE: every plan, pack and ad unlock >= 40 % worst case with the
+  * PROFIT RULE: every plan and pack >= 40 % worst case with the
     default caps — FAILS if anyone loosens a default too far
   * monthly reset WITHOUT rollover; packs 30 days; never postpaid
   * Play: subscription verified + acknowledged + revenue once; pack verified,
     granted once per token, consumed; refund removes unspent pack requests
-  * rewarded ads: 3 -> 1 day / 3 -> 1 request, only on Google's SSV, daily
-    caps, child accounts never get a ticket (nor a credit)
+  * NO ads (owner decision inbox 020, 25 Dec): no ad-unlock rule, config key,
+    endpoint, status field or out-sheet option; a late Google callback for an
+    old safe_day / safe_req ticket counts nothing
   * ALWAYS FREE: SOS, danger and automatic school alerts bypass every limit
   * switch OFF (default): nothing is ever charged or refused
   * PART 7: the privacy draft carries the "never sell location data" line
@@ -74,7 +75,9 @@ class PureRuleTests(TestCase):
                           c["school_guardians"], c["school_requests"]), (20, 100, 4, 10))
         self.assertEqual((c["cost_location_request"], c["cost_live_trip"]), (1, 3))
         self.assertEqual(c["packs"][0], {"id": "safe_req_10", "requests": 10, "price_bdt": 10})
-        self.assertEqual((c["ads_for_day"], c["ads_for_request"]), (3, 3))
+        for k in ("ads_for_day", "ads_for_request", "day_pass_hours", "day_pass_requests",
+                  "day_unlocks_per_day", "request_unlocks_per_day", "ad_value_bdt_low"):
+            self.assertNotIn(k, c)       # inbox 020: no ad unlock settings at all
         self.assertFalse(c["on_sale"])
 
     def test_plan_limits(self):
@@ -141,27 +144,12 @@ class PureRuleTests(TestCase):
         s = SP.refund(s, took)
         self.assertEqual(SP.balance(c, s, "free", now)["packs"], 10)
 
-    def test_ads_ratio_and_daily_caps(self):
-        c = self.c
-        s, now = {}, 5_000_000
-        for i in range(2):
-            s, u = SP.ad_verified(c, s, "request", now, "d1")
-            self.assertIsNone(u)
-        s, u = SP.ad_verified(c, s, "request", now, "d1")
-        self.assertEqual(u, "request")
-        self.assertEqual(s["ad_requests"], 1)
-        for _ in range(6):
-            s, _ = SP.ad_verified(c, s, "request", now, "d1")
-        self.assertEqual(s["ad_requests"], 3)
-        self.assertFalse(SP.ad_can_start(c, s, "request", "d1"))     # cap 3 / day
-        s, u = SP.ad_verified(c, s, "request", now, "d1")
-        self.assertIsNone(u)
-        self.assertTrue(SP.ad_can_start(c, s, "request", "d2"))      # next day
-        for _ in range(3):
-            s, u = SP.ad_verified(c, s, "day", now, "d1")
-        self.assertEqual(u, "day")
-        self.assertEqual(s["day_pass_until"], now + 24 * 3600)
-        self.assertFalse(SP.ad_can_start(c, s, "day", "d1"))
+    def test_no_rewarded_ad_rules_and_no_ad_rows_in_the_profit_table(self):
+        # inbox 020: a parent can never earn a request or a Child Plan day by ads
+        for name in ("ad_verified", "ad_can_start", "ad_progress", "GOALS"):
+            self.assertFalse(hasattr(SP, name), name)
+        rows = SP.profit_table(self.c)["rows"]
+        self.assertFalse([r for r in rows if r.get("channel") == "ads"])
 
     def test_owner_edit_bounds_and_school_minimum(self):
         self.assertEqual(SP.problems({"child_price_bdt": -5}), ["bad_safe_plans"])
@@ -213,7 +201,8 @@ class ChargeTests(TestCase):
         r = api.post(V + "/safe-plans/use", {"action": "location_request"}, format="json")
         self.assertEqual(r.status_code, 402)
         sheet = r.json()["sheet"]
-        self.assertEqual(set(sheet["options"]), {"buy", "ads", "upgrade"})
+        self.assertEqual(set(sheet["options"]), {"buy", "upgrade"})   # never an ad (inbox 020)
+        self.assertNotIn("ads_for_request", sheet)
         self.assertEqual(sheet["packs"][0]["id"], "safe_req_10")
         st = api.get(V + "/safe-plans").json()
         self.assertEqual(st["plan"], "free")
@@ -427,8 +416,13 @@ class SafePlayTests(PlayBase):
         self.assertEqual(S.status(self.u)["balance"]["packs"], 0)
 
 
-# ------------------------------------------------------------------ ads
-class AdUnlockTests(TestCase):
+# ------------------------------------------------------------------ no ads (inbox 020)
+class NoAdUnlockTests(TestCase):
+    """Owner decision inbox 020 (25 Dec): no ads on SOS, safety, child or
+    Family Care — a parent can never watch an ad to unlock a location
+    request or the Child Plan. The endpoints, the status block and the
+    SSV crediting are gone; old tickets count nothing."""
+
     def setUp(self):
         cache.clear()
         self.mom = mk("01712400001", "Mom")
@@ -439,70 +433,49 @@ class AdUnlockTests(TestCase):
             p = mock.patch(target, return_value=True)
             p.start()
             self.addCleanup(p.stop)
+
+    def test_ticket_endpoints_are_gone_for_guardian_and_child(self):
+        for user in (self.mom, self.kid):
+            for goal in ("day", "request"):
+                r = cl(user).post(V + "/safe-plans/ad/ticket", {"goal": goal}, format="json")
+                self.assertEqual(r.status_code, 404)
+            self.assertEqual(cl(user).get(V + "/safe-plans/ad/ticket/abc").status_code, 404)
+        self.assertFalse(PhotoAdTicket.objects.filter(
+            placement__in=S.RETIRED_AD_PLACEMENTS).exists())
+
+    def test_status_has_no_ad_block_and_no_ad_plan_source(self):
+        for user in (self.mom, self.kid):
+            st = cl(user).get(V + "/safe-plans").json()
+            self.assertNotIn("ads", st)
+            self.assertNotEqual(st["source"], "ads")
+        self.assertFalse(hasattr(S, "ad_ticket"))
+        self.assertFalse(hasattr(S, "on_ad_verified"))
+
+    def test_old_ad_day_pass_in_state_gives_no_child_plan(self):
+        """A day_pass_until left in an account's state from before inbox 020
+        no longer turns the free plan into the Child Plan."""
+        from core.safe_plans import _row, _save, get_state
+        row = _row(self.mom)
+        st = dict(get_state(self.mom))
+        st["day_pass_until"] = int(timezone.now().timestamp()) + 3600
+        _save(row, st)
+        cache.clear()
+        plan, src, _ = S.current_plan(self.mom)
+        self.assertEqual((plan, src), ("free", ""))
+
+    def test_late_google_callback_for_an_old_ticket_counts_nothing(self):
         from core import photo_studio_service as PSS
-        from .tests_admob import _KID, _PEM
+        from .tests_admob import _KID, _PEM, _ssv
         k = mock.patch.object(PSS, "_ssv_keys", return_value={_KID: _PEM})
         k.start()
         self.addCleanup(k.stop)
-
-    def _watch(self, user, goal, txn):
-        from .tests_admob import _ssv
-        t = cl(user).post(V + "/safe-plans/ad/ticket", {"goal": goal}, format="json").json()
-        self.assertTrue(t["ok"], t)
-        r = Client().get(V + "/ads/ssv?" + _ssv(t["nonce"], str(user.pk), txn))
-        self.assertEqual(r.status_code, 200)
-        return t
-
-    def test_child_accounts_never_get_ads(self):
-        r = cl(self.kid).post(V + "/safe-plans/ad/ticket", {"goal": "request"},
-                              format="json").json()
-        self.assertFalse(r["ok"])
-        self.assertEqual(r["reason"], "child_account")
-        self.assertFalse(PhotoAdTicket.objects.filter(user=self.kid).exists())
-        self.assertFalse(S.status(self.kid)["ads"]["eligible"])
-
-    def test_non_guardian_gets_no_ads(self):
-        x = mk("01712400009", "Stranger")
-        r = cl(x).post(V + "/safe-plans/ad/ticket", {"goal": "day"}, format="json").json()
-        self.assertEqual(r["reason"], "not_guardian")
-
-    def test_three_ads_one_request_only_on_google_signature(self):
-        self._watch(self.mom, "request", "tx1")
-        self._watch(self.mom, "request", "tx2")
-        self.assertEqual(S.status(self.mom)["balance"]["ads"], 0)
-        t = self._watch(self.mom, "request", "tx3")
-        self.assertEqual(S.status(self.mom)["balance"]["ads"], 1)
-        # replayed transaction counts nothing
-        from .tests_admob import _ssv
-        Client().get(V + "/ads/ssv?" + _ssv(t["nonce"], str(self.mom.pk), "tx3"))
-        self.assertEqual(S.status(self.mom)["balance"]["ads"], 1)
-        st = cl(self.mom).get(V + "/safe-plans/ad/ticket/%s" % t["nonce"]).json()
-        self.assertTrue(st["credited"])
-        rep = S.admin_report()
-        self.assertEqual((rep["ads_verified"], rep["unlocks_request"]), (3, 1))
-
-    def test_three_ads_one_day_of_child_plan_then_cap(self):
-        for i in range(3):
-            self._watch(self.mom, "day", "d%d" % i)
-        plan, src, _ = S.current_plan(self.mom)
-        self.assertEqual((plan, src), ("child", "ads"))
-        r = cl(self.mom).post(V + "/safe-plans/ad/ticket", {"goal": "day"}, format="json").json()
-        self.assertEqual(r["reason"], "capped")         # 1 day pass per day
-
-    def test_ad_day_pass_is_not_the_paid_monthly_allowance(self):
-        """small-features 21 Dec: 3 ads = Child Plan features for a day + 1
-        day-pass request — NOT the paid plan's 15 monthly requests."""
-        for i in range(3):
-            self._watch(self.mom, "day", "e%d" % i)
-        c = S.cfg()
-        st = S.status(self.mom)
-        self.assertEqual((st["plan"], st["source"]), ("child", "ads"))
-        self.assertEqual(st["allowance"], c["free_requests"])
-        expect = c["free_requests"] + c["day_pass_requests"]
-        self.assertEqual(st["balance"]["total"], expect)
-        for _ in range(expect):
-            self.assertTrue(S.charge(self.mom, "location_request", child=self.kid)["ok"])
-        self.assertFalse(S.charge(self.mom, "location_request", child=self.kid)["ok"])
+        t = PhotoAdTicket.objects.create(user=self.mom, kind="rewarded", placement="safe_req",
+                                         nonce="oldsafeticket1")
+        before = S.status(self.mom)["balance"]["total"]
+        Client().get(V + "/ads/ssv?" + _ssv(t.nonce, str(self.mom.pk), "txold1"))
+        t.refresh_from_db()
+        self.assertNotEqual(t.status, "verified")
+        self.assertEqual(S.status(self.mom)["balance"]["total"], before)
 
 
 # ------------------------------------------------------------------ PART 5 / 7 guards

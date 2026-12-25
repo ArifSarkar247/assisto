@@ -19,14 +19,15 @@ Pure rules + numbers: core/logic/safe_plans.py. This file reads/writes rows.
     NO rollover; extra requests only from PREPAID Play consumable packs
     (sync_pack: verified, granted once per token, then consumed); never
     postpaid — a request with no balance is refused with the "out" sheet.
-  * Rewarded ads (PART 4): guardians only, never child accounts; a ticket per
-    ad (PhotoAdTicket placement safe_day / safe_req) and ONLY Google's signed
-    SSV callback counts it (photo_studio_service.ssv_callback -> on_ad_verified).
+  * NO ads (owner decision inbox 020, 25 Dec): the old rewarded-ad unlock
+    (PART 4) is removed. No ad on SOS, safety, child or Family Care; a parent
+    can never watch an ad to unlock a location request or the Child Plan —
+    the free plan's small monthly allowance and the paid plans only. Old
+    safe_day / safe_req tickets (RETIRED_AD_PLACEMENTS) count nothing.
   * Guardian limits for guardian2 (PART 6): max_guardians(child_user).
   * Paid map calls for mapscost (PART 1): paid_maps_allowed / note_paid_maps.
 """
 import logging
-import secrets
 from datetime import datetime, timedelta, timezone as dt_tz
 
 from django.db import transaction
@@ -41,7 +42,7 @@ STATE = "safe_plans"
 SCHOOL_USE = "safe_school_use"      # per CHILD: school requests used this month
 ENTITLED = ("SUBSCRIPTION_STATE_ACTIVE", "SUBSCRIPTION_STATE_CANCELED",
             "SUBSCRIPTION_STATE_IN_GRACE_PERIOD")
-AD_PLACEMENTS = {"day": "safe_day", "request": "safe_req"}
+RETIRED_AD_PLACEMENTS = ("safe_day", "safe_req")   # inbox 020: never counted again
 BROADCASTS_PER_DAY = 5
 
 
@@ -158,26 +159,21 @@ def _active_sub(user, product_id, now):
 
 
 def current_plan(user, now=None, c=None):
-    """(plan, source, expires_at) — family > child (Play) > child (ad day
-    pass) > free. School coverage is per child (school_for_child)."""
+    """(plan, source, expires_at) — family > child (Play) > free. School
+    coverage is per child (school_for_child). inbox 020: no ad day pass."""
     now = _now(now)
     c = c or cfg()
     for plan in ("family", "child"):
         r = _active_sub(user, c["%s_product_id" % plan], now)
         if r is not None:
             return plan, "play", r.expires_at
-    s = get_state(user, now)
-    until = int(s.get("day_pass_until") or 0)
-    if until > _ts(now):
-        return "child", "ads", datetime.fromtimestamp(until, tz=dt_tz.utc)
     return "free", "", None
 
 
 def _quota_plan(plan, src):
-    """Which monthly allowance a plan spends from. The rewarded-ad day pass
-    gives the Child Plan FEATURES for a day plus its own day-pass request(s)
-    (day_pass_requests) — never the paid Child Plan's 15 monthly requests."""
-    return "free" if src == "ads" else plan
+    """Which monthly allowance a plan spends from (inbox 020: there is no
+    ad day pass any more, so it is always the plan's own allowance)."""
+    return plan
 
 
 def _school_active(c, code, now):
@@ -331,18 +327,16 @@ def refund_charge(user, res, now=None):
 
 
 def out_payload(user, lang="bn", plan=None, play=False):
-    """The approved "requests are over" sheet: buy credits / watch ads /
-    move to Safe Family. Each option only when it can really work."""
+    """The approved "requests are over" sheet: buy credits / move to Safe
+    Family. Each option only when it can really work. inbox 020: never an
+    ad option."""
     c = cfg()
     plan = plan or current_plan(user, c=c)[0]
-    can_ads = ads_eligible(user)[0]
     return {"reason": "safe_credits_out", "plan": plan,
             "options": {"buy": bool(c["on_sale"]),
-                        "ads": can_ads,
                         "upgrade": plan != "family" and bool(c["on_sale"])},
             "packs": c["packs"], "family_product_id": c["family_product_id"],
             "base_plan_id": c["base_plan_id"],
-            "ads_for_request": c["ads_for_request"],
             "family_price_bdt": c["family_price_bdt"],
             "family_credits": c["family_credits"]}
 
@@ -401,8 +395,6 @@ def status(user, now=None, play=False):
                             "name": c["schools"][code]["name"],
                             "left": _school_left(c, cid, now, covered=code)})
     bal = SP.balance(c, s, _quota_plan(plan, src), nts)
-    a = SP.ad_progress(s, SP.day_key(_local(now)))
-    ok_ads, why = ads_eligible(user)
     nxt = _local(now).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     nxt = (nxt + timedelta(days=32)).replace(day=1)
     return {
@@ -417,11 +409,6 @@ def status(user, now=None, play=False):
                   "live_trip": c["cost_live_trip"]},
         "child_id": s.get("child_id"),
         "schools": schools,
-        "ads": {"eligible": ok_ads, "why": why,
-                "for_day": c["ads_for_day"], "for_request": c["ads_for_request"],
-                "day_n": a["day_n"], "req_n": a["req_n"],
-                "day_left": max(0, c["day_unlocks_per_day"] - a["day_unlocks"]),
-                "req_left": max(0, c["request_unlocks_per_day"] - a["req_unlocks"])},
         "plans": {
             "child": {"price_bdt": c["child_price_bdt"], "requests": c["child_requests"],
                       "children": c["child_children"], "guardians": c["child_guardians"],
@@ -592,77 +579,8 @@ def on_play_revoked(pp):
 
 
 # ---------------------------------------------------------------- ads
-def ads_eligible(user):
-    """(ok, why). Guardians only; never a child account; never a paid
-    Premium/Business account (owner 25 Oct: zero ads there); AdMob must be
-    able to verify (real ids + rewarded switch)."""
-    try:
-        if is_child_account(user):
-            return False, "child_account"
-        if not is_guardian(user):
-            return False, "not_guardian"
-        from . import sponsor_service as SS
-        if SS.is_paid(user):
-            return False, "paid_plan"
-        from . import billing
-        if not (SS.admob_real() and billing.flag_on("ads_rewarded")):
-            return False, "ads_not_configured"
-        return True, "ok"
-    except Exception:
-        return False, "error"
-
-
-def ad_ticket(user, goal, now=None):
-    """One SSV ticket for one rewarded ad toward `goal` (day | request)."""
-    from .models import PhotoAdTicket
-    now = _now(now)
-    if goal not in SP.GOALS:
-        return {"ok": False, "reason": "bad_goal"}
-    if not feature_on(user):
-        return {"ok": False, "reason": "off"}
-    ok, why = ads_eligible(user)
-    if not ok:
-        return {"ok": False, "reason": why}
-    c = cfg()
-    if not SP.ad_can_start(c, get_state(user, now), goal, SP.day_key(_local(now))):
-        return {"ok": False, "reason": "capped"}
-    place = AD_PLACEMENTS[goal]
-    PhotoAdTicket.objects.filter(user=user, placement=place, status="pending",
-                                 created_at__lt=now - timedelta(minutes=30)).update(
-        status="expired")
-    t = (PhotoAdTicket.objects.filter(user=user, placement=place, status="pending")
-         .order_by("-created_at").first())
-    if t is None:
-        t = PhotoAdTicket.objects.create(user=user, kind="rewarded", placement=place,
-                                         nonce=secrets.token_urlsafe(24))
-    from .photo_studio_service import _ad_units
-    return {"ok": True, "nonce": t.nonce, "custom_data": t.nonce, "user_id": str(user.pk),
-            "rewarded_unit": _ad_units(user).get("rewarded", ""), "goal": goal}
-
-
-def on_ad_verified(t, value_bdt, now=None):
-    """Called by the SSV callback (Google-signed) for a safe_* ticket."""
-    goal = "day" if t.placement == AD_PLACEMENTS["day"] else "request"
-    now = _now(now)
-    if is_child_account(t.user):
-        return None                      # defence in depth: never for a child
-    c = cfg()
-    with transaction.atomic():
-        row = _row(t.user, lock=True)
-        s = SP.roll_period(dict(row.data or {}), SP.period_key(_local(now)))
-        s, unlocked = SP.ad_verified(c, s, goal, _ts(now), SP.day_key(_local(now)))
-        s["ad_revenue_bdt"] = round(float(s.get("ad_revenue_bdt") or 0) + value_bdt, 4)
-        _save(row, s)
-    return unlocked
-
-
-def ticket_state(user, nonce):
-    from .models import PhotoAdTicket
-    t = PhotoAdTicket.objects.filter(user=user, nonce=str(nonce)[:48],
-                                     placement__in=AD_PLACEMENTS.values()).first()
-    if t is None:
-        return None
-    return {"ok": True, "status": t.status, "credited": t.status == "verified"}
+# inbox 020 (25 Dec): the rewarded-ad unlock (ads_eligible / ad_ticket /
+# on_ad_verified / ticket_state) is removed — Safety plans never show an ad.
 
 
 # ---------------------------------------------------------------- School Safe
@@ -791,10 +709,10 @@ def bus_get(user, code, now=None):
 
 # ---------------------------------------------------------------- Owner Admin
 def admin_report(now=None):
-    """Numbers only (no names, no places): plan counts, ad revenue against
-    unlocks, packs sold. Owner Admin never sees any location."""
+    """Numbers only (no names, no places): plan counts, packs sold. Owner
+    Admin never sees any location. inbox 020: no ad unlocks any more."""
     from django.db.models import Count, Sum
-    from .models import PaCollectionItem, PhotoAdTicket, PlayPurchase
+    from .models import PlayPurchase
     now = _now(now)
     c = cfg()
     subs = {}
@@ -807,25 +725,8 @@ def admin_report(now=None):
     packs = PlayPurchase.objects.filter(kind="pack", product_id__in=pack_ids, granted=True,
                                         revoked=False).aggregate(n=Count("id"),
                                                                  bdt=Sum("price_bdt"))
-    ads = (PhotoAdTicket.objects.filter(placement__in=AD_PLACEMENTS.values(),
-                                        status="verified")
-           .aggregate(n=Count("id"), bdt=Sum("value_bdt")))
-    unlock_day = unlock_req = 0
-    for d in PaCollectionItem.objects.filter(collection=STATE).values_list("data", flat=True):
-        d = d or {}
-        unlock_day += int(d.get("unlocks_day") or 0)
-        unlock_req += int(d.get("unlocks_request") or 0)
-    req_cost = c["request_server_bdt"]
-    day_cost = ((c["child_children"] + c["child_guardians"]) * c["member_server_bdt"] / 30.0
-                + c["day_pass_requests"] * req_cost)
-    unlock_cost = unlock_day * day_cost + unlock_req * req_cost
-    rev = float(ads["bdt"] or 0)
     return {"subs": subs, "packs_sold": int(packs["n"] or 0),
             "packs_bdt": float(packs["bdt"] or 0),
-            "ads_verified": int(ads["n"] or 0), "ads_revenue_bdt": round(rev, 2),
-            "unlocks_day": unlock_day, "unlocks_request": unlock_req,
-            "unlock_cost_bdt": round(unlock_cost, 2),
-            "ads_profit_pct": round(100.0 * (rev - unlock_cost) / rev, 1) if rev else None,
             "schools": [{"code": k, "name": v["name"], "students": v["students"],
                          "covered": len(_covered_children(k)),
                          "paid_until": v["paid_until"], "active": v["active"]}

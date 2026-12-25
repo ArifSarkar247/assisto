@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../calls/call_sound_tiles.dart';
 import '../l10n/app_localizations.dart';
+import '../theme.dart';
+import '../ds/ds.dart';
 import '../widgets/msgr_set_tiles.dart';
 import 'bubble_ask.dart'; // bubbles2
 import 'bubble_card.dart'; // bubbles2
@@ -234,7 +236,7 @@ class _BubbleStatusTileState extends State<BubbleStatusTile> {
       case BubbleReady.on:
         return ListTile(
           key: const Key('bbl2-set-on'),
-          leading: const Icon(Icons.check_circle_rounded),
+          leading: Icon(Icons.check_circle_rounded, color: DsTokens.of(context).successInk),
           title: Text(t.bbl2On),
           subtitle: Text(t.c3SetBubblesSystem),
           onTap: MsgNative.openBubbleSettings,
@@ -249,12 +251,25 @@ class _BubbleStatusTileState extends State<BubbleStatusTile> {
         return const SizedBox.shrink();
       default:
         // 200 % text: the button sits under the text, never squeezed beside it
-        return Column(
+        // design-1-batch-d: the off state is one soft card (round tinted
+        // icon, text, full-width Turn on) instead of a tile + an indented
+        // button that looked detached from it
+        final ds = DsTokens.of(context);
+        return Container(
           key: const Key('bbl2-set-off'),
+          margin: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs),
+          decoration: BoxDecoration(
+            color: ds.primarySoft,
+            borderRadius: BorderRadius.circular(DsRadius.card),
+          ),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ListTile(
-              leading: const Icon(Icons.bubble_chart_outlined),
+              leading: CircleAvatar(
+                backgroundColor: ds.card,
+                child: Icon(Icons.bubble_chart_rounded, color: ds.primaryInk),
+              ),
               title: Text(t.bbl2SettingsOff),
               subtitle: ready == BubbleReady.selectedOnly
                   ? Text(t.bbl2SelectedOnly)
@@ -263,21 +278,19 @@ class _BubbleStatusTileState extends State<BubbleStatusTile> {
                       : null,
             ),
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(72, 0, 16, 8),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FilledButton(
-                  key: const Key('bbl2-set-turn-on'),
-                  style: FilledButton.styleFrom(minimumSize: const Size(96, 48)),
-                  onPressed: () async {
-                    await showBubbleCard(context, initial: _st);
-                    await _load();
-                  },
-                  child: Text(t.bbl2TurnOn),
-                ),
+              padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.md),
+              child: FilledButton(
+                key: const Key('bbl2-set-turn-on'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                onPressed: () async {
+                  await showBubbleCard(context, initial: _st);
+                  await _load();
+                },
+                child: Text(t.bbl2TurnOn),
               ),
             ),
           ],
+        ),
         );
     }
   }

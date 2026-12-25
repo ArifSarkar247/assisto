@@ -13,12 +13,10 @@ INT_FIELDS = ("child_price_bdt", "child_requests", "child_guardians", "family_pr
               "family_update_min", "school_price_bdt", "school_min_students",
               "school_guardians", "school_requests", "free_requests",
               "cost_location_request", "cost_live_trip", "pack_valid_days",
-              "ads_for_day", "ads_for_request", "day_pass_hours", "day_pass_requests",
-              "day_unlocks_per_day", "request_unlocks_per_day",
               "paid_maps_child", "paid_maps_family", "paid_maps_school",
               "sms_per_account", "sms_per_student")
 NUM_FIELDS = ("usd_bdt", "paid_map_call_usd", "request_server_bdt", "member_server_bdt",
-              "sms_bdt", "ad_value_bdt_low", "invoice_fee", "play_fee", "vat")
+              "sms_bdt", "invoice_fee", "play_fee", "vat")
 
 L = {
     "bn": {"title": "নিরাপত্তা প্ল্যান", "intro": "চাইল্ড প্ল্যান, সেফ ফ্যামিলি, স্কুল সেফ — দাম, সীমা, ক্রেডিট, বিজ্ঞাপন-আনলক। শুধু সংখ্যা — কারো লোকেশন এখানে কখনো দেখা যায় না। SOS, বিপদের খবর ও স্কুলের স্বয়ংক্রিয় খবর সবসময় ফ্রি।",

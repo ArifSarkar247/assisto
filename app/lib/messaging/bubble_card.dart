@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../notifications.dart';
 import '../theme.dart';
+import '../ds/ds.dart';
 import '../widgets/app_sheet.dart';
 import 'bubble_ask.dart';
 import 'msg_native.dart';
@@ -96,6 +97,7 @@ class _BubbleTurnOnCardState extends State<BubbleTurnOnCard>
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
     final ready = _st?.ready ?? BubbleReady.unknown;
     final on = ready == BubbleReady.on;
     final blocked = ready == BubbleReady.blocked;
@@ -129,12 +131,39 @@ class _BubbleTurnOnCardState extends State<BubbleTurnOnCard>
         Text(t.bbl2Body,
             textAlign: TextAlign.center,
             style: AType.bodyLarge.copyWith(color: scheme.onSurfaceVariant)),
+        // design-1-batch-d: how a bubble behaves, as two short check lines
+        // (open / close, and off any time) so the choice is clear before
+        // the system page opens
+        const SizedBox(height: Gap.md),
+        for (final b in [t.bbl2Point1, t.bbl2Point2])
+          Padding(
+            padding: const EdgeInsets.only(bottom: Gap.xs),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.check_circle_rounded, size: 20, color: ds.successInk),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: Text(b, style: AType.bodyMedium.copyWith(color: ds.text))),
+            ]),
+          ),
         if (!on && !blocked && ready != BubbleReady.notifsOff) ...[
-          const SizedBox(height: Gap.md),
-          Text(t.bbl2How,
-              key: const Key('bbl2-how'),
-              textAlign: TextAlign.center,
-              style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
+          const SizedBox(height: Gap.sm),
+          // design-1-batch-d: the one step on the next page sits in a soft
+          // panel with a settings icon (centred grey text was easy to miss)
+          Container(
+            padding: const EdgeInsets.all(Gap.md),
+            decoration: BoxDecoration(
+              color: ds.primarySoft,
+              borderRadius: BorderRadius.circular(Radii.md),
+            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.settings_rounded, color: ds.primaryInk),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(t.bbl2How,
+                    key: const Key('bbl2-how'),
+                    style: AType.bodyMedium.copyWith(color: ds.text)),
+              ),
+            ]),
+          ),
         ],
         const SizedBox(height: Gap.xl),
         if (on)
@@ -143,18 +172,18 @@ class _BubbleTurnOnCardState extends State<BubbleTurnOnCard>
             child: Container(
               key: const Key('bbl2-success'),
               padding: const EdgeInsets.all(Gap.md),
+              // design-1-batch-d: "on" is green (success), not brand blue
               decoration: BoxDecoration(
-                color: scheme.primaryContainer,
+                color: ds.successBg,
                 borderRadius: BorderRadius.circular(Radii.md),
               ),
               child: Row(children: [
-                Icon(Icons.check_circle_rounded,
-                    color: scheme.onPrimaryContainer),
+                Icon(Icons.check_circle_rounded, color: ds.successInk),
                 const SizedBox(width: Gap.sm),
                 Expanded(
                   child: Text(t.bbl2On,
                       style: AType.titleMedium.copyWith(
-                          color: scheme.onPrimaryContainer,
+                          color: ds.successInk,
                           fontWeight: FontWeight.w700)),
                 ),
               ]),
