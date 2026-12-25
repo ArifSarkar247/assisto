@@ -99,7 +99,7 @@ const kPhoneDayConfirm = 2;
 
 /// cctvacc2: night enhancement (GuardBoxChannel.kt enhanceNight = night.py
 /// enhance) and the 2-frame night person check — same values as the Shop Box.
-const kNightPre = 'clahe';
+const kNightPre = 'blur_clahe'; // cctv-b: 3x3 box blur, then CLAHE
 const kNightClaheClip = 2.0;
 const kNightClaheTiles = 8;
 const kNightGammaTarget = 0.45;

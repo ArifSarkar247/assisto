@@ -57,22 +57,23 @@ from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
                    normalize_polygon, point_in_polygon, segments_cross, zone_mask)
 
 # cctv-b: which point of a person box must be inside a restricted zone
-# ("centroid" = box centre, as before; "foot" = bottom-centre). Measured on
-# MEVA CCTV by tools/cctvacc/behave (CI) - see cctv_thresholds.json.
-ZONE_POINT = "centroid"
+# ("centroid" = box centre, before 25 Dec; "foot" = bottom-centre, where the
+# person STANDS - a zone is drawn on the floor). Measured on MEVA CCTV by
+# tools/cctvacc/behave (CI): see owner_actions/CCTV_BENCH_24DEC_BN.md.
+ZONE_POINT = "foot"
 # cctv-b: while a restricted zone is armed the person model also runs at
 # least every RESTRICTED_CHECK_S seconds WITHOUT motion (a far person is too
-# small for the motion gate; 0 = only on motion, as before), a frame where
+# small for the motion gate; 0 = only on motion, before 25 Dec), a frame where
 # the model did not run leaves the zone's confirm count as it was (no
 # observation is not "nobody there"), and a small restricted zone with no
 # person box gets a second look on its own crop (RESTRICTED_ZOOM).
-RESTRICTED_CHECK_S = 0.0
-RESTRICTED_ZOOM = False
+RESTRICTED_CHECK_S = 1.0
+RESTRICTED_ZOOM = True
 ZOOM_MAX_AREA = 0.35
 # cctv-b: a camera with a crowd zone also runs the person model every
 # CROWD_TILES_S seconds on 4 overlapping tiles (2 x 2) of the picture, so far,
-# small people are counted too (0 = off, as before).
-CROWD_TILES_S = 0.0
+# small people are counted too (0 = off, before 25 Dec).
+CROWD_TILES_S = 2.0
 TILE_FRAC = 0.6              # each tile is 60 % of the width / height
 TILE_NMS_IOU = 0.5
 TRACK_MAX_JUMP = 0.25        # normalised distance a centroid may move per frame

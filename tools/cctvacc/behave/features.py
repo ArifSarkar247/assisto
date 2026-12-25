@@ -57,7 +57,7 @@ POSE_MIN_H = 0.12           # share of the frame height
 POSE_MAX_BOXES = 6
 DARK_EVERY = 12             # MEVA: one low-light probe frame every 2 s
 DARK_LEVELS = {"dim": (0.30, 3.0), "dark": (0.14, 4.0), "vdark": (0.07, 5.0)}
-DARK_PRES = ("none", "ship", "gamma", "clahe3", "blur_clahe")
+DARK_PRES = ("none", "clahe", "gamma", "clahe3", "blur_clahe")
 TARGET_FPS = 6.0
 
 
@@ -185,8 +185,8 @@ def pre_variant(img, pre):
     fit = N.fit_side(img)
     if pre == "none":
         return fit
-    if pre == "ship":
-        return N.enhance(fit, N.NIGHT_PRE)
+    if pre == "clahe":
+        return N.enhance(fit, "clahe")
     if pre == "gamma":
         return N.enhance(fit, "gamma")
     if pre == "clahe3":

@@ -6,7 +6,7 @@
   "night_spread_max": 3.0,
   "phone_day_confirm": 2,
   "night_luma_max": 40.0,
-  "night_pre": "clahe",
+  "night_pre": "blur_clahe",
   "night_clahe_clip": 2.0,
   "night_clahe_tiles": 8,
   "night_gamma_target": 0.45,

@@ -224,7 +224,9 @@ def score_events(alerts: List[float], truth: List[Tuple[float, float]], cool: fl
 
 # ------------------------------------------------------------------ intrusion
 INTRUSION_SETTINGS = {
-    "before": {},                                  # main: centroid in zone, 3 frames
+    # main before 25 Dec: box centre in the zone, model only on motion, no zoom
+    "before": {"cfg": {"zone_point": "centroid", "restricted_check_s": 0.0,
+                       "restricted_zoom": False}},
 }
 
 
@@ -279,7 +281,7 @@ def crowd_ns_for(doc, poly) -> List[int]:
     return out
 
 
-CROWD_SETTINGS = {"before": {}}
+CROWD_SETTINGS = {"before": {"cfg": {"crowd_tiles_s": 0.0}}}   # main before 25 Dec
 
 
 def eval_crowd(docs, settings: Dict[str, dict]) -> dict:
@@ -423,6 +425,50 @@ def eval_pocket(shop, meva, settings) -> dict:
     return res
 
 
+# ------------------------------------------------------------------ learned
+def eval_learned(kind: str, clips, x3d: Dict[str, dict], meva, pos: str) -> dict:
+    """learn.Ensemble (cue head + X3D head) fit on the development half;
+    threshold from the development half (precision >= 0.90 on >= 20 alerts);
+    held-out + MEVA false alerts per camera-hour at that threshold."""
+    import numpy as np
+
+    import learn as L
+
+    cue = "flow" if kind == "fight" else "pose"
+    have = [d for d in clips if x3d.get(d["id"], {}).get("windows")]
+    if len(have) < 50:
+        return {"skipped": "X3D features missing (%d clips)" % len(have)}
+    C = np.array([L.flow_vec(d["frames"]) if cue == "flow" else L.pose_vec(d["frames"]) for d in have])
+    K = np.array([np.max([w["l"] for w in x3d[d["id"]]["windows"]], 0) for d in have])
+    y = np.array([d["label"] == pos for d in have]).astype(float)
+    dev = np.array([d["split"] == "dev" for d in have])
+    m = L.Ensemble(0.01, 0.01 if kind == "fight" else 0.1).fit(C[dev], K[dev], y[dev])
+    p = m(C, K)
+    thr = L.choose_thr(p[dev], y[dev])
+    out = {"model": "mean(logistic(%s cues), logistic(X3D-XS Kinetics logits)), fit on dev" % cue,
+           "threshold": thr, "auc_dev": L.auc(p[dev], y[dev]), "auc_held": L.auc(p[~dev], y[~dev])}
+    for name, msk in (("dev", dev), ("held", ~dev)):
+        tp, fp, fn, tn = L.counts(p[msk], y[msk], thr)
+        out[name] = {**pr(tp, fp, fn), "tn": tn}
+    curve = []
+    for t in (0.6, 0.65, 0.7, 0.75, 0.8, 0.85):
+        tp, fp, fn, _ = L.counts(p[~dev], y[~dev], t)
+        curve.append({"thr": t, "held_precision": round(tp / (tp + fp), 3) if tp + fp else None,
+                      "held_recall": round(tp / (tp + fn), 3) if tp + fn else None})
+    out["held_curve"] = curve
+    hours, n_alerts, where = 0.0, 0, []
+    for d in meva:
+        ts = [f["t"] for f in d["frames"]]
+        hours += (ts[-1] - ts[0]) / 3600.0 if ts else 0.0
+        al = L.alerts_from(L.window_scores(m, d, x3d.get(d["id"]), cue, 2.0), thr)
+        n_alerts += len(al)
+        where += [{"id": d["id"], "t": round(t, 1)} for t in al]
+    out["meva_hours"] = round(hours, 2)
+    out["meva_false_per_hour"] = round(n_alerts / hours, 2) if hours else None
+    out["meva_alerts"] = where[:30]
+    return out
+
+
 # ------------------------------------------------------------------ night
 def eval_night(meva, thr: float) -> dict:
     """Share of annotated people (h >= 0.08) found (IoU >= 0.3, score >= thr)
@@ -510,16 +556,25 @@ def table(res: dict) -> str:
                     kind, name, sp, x["precision"], x["p_ci"], x["recall"], x["r_ci"],
                     x["tp"] + x["fp"] + x["fn"] + x["tn"], r.get("meva_conceal_per_hour"),
                     r.get("meva_pocket_per_hour")))
+    for typ in ("fight_learned", "theft_learned"):
+        r = res.get(typ)
+        if not r or "dev" not in r:
+            continue
+        for sp in ("dev", "held"):
+            x = r[sp]
+            L.append("| %s | thr %s (dev P>=0.90) | %s | %s %s | %s %s | AUC %s | MEVA false/h %s |" % (
+                typ, r["threshold"], sp, x["precision"], x["p_ci"], x["recall"], x["r_ci"],
+                r["auc_" + sp], r.get("meva_false_per_hour")))
     if res.get("night"):
         L.append("")
-        L.append("| night level | mean luma | none | ship (CLAHE 2) | gamma | CLAHE 3 | blur+CLAHE |")
+        L.append("| night level | mean luma | none | CLAHE 2 (before) | gamma | CLAHE 3 | blur+CLAHE (after) |")
         L.append("|---|---|---|---|---|---|---|")
         for lvl in ("dim", "dark", "vdark"):
             v = res["night"].get(lvl)
             if not v:
                 continue
-            L.append("| %s | %s | %s |" % (lvl, v.get("ship", {}).get("mean_luma"), " | ".join(
-                str(v.get(p, {}).get("person_recall")) for p in ("none", "ship", "gamma", "clahe3", "blur_clahe"))))
+            L.append("| %s | %s | %s |" % (lvl, v.get("clahe", {}).get("mean_luma"), " | ".join(
+                str(v.get(p, {}).get("person_recall")) for p in ("none", "clahe", "gamma", "clahe3", "blur_clahe"))))
         L.append("| day reference (same frames, not darkened) | | %s |" % res["night"]["day_reference"]["person_recall"])
     return "\n".join(L)
 
@@ -559,6 +614,11 @@ def main(argv=None) -> int:
         res["fight"] = eval_fight(bus, meva, {**FIGHT_SETTINGS, **st.get("fight", {"after": {}})})
     if shop:
         res["pocket"] = eval_pocket(shop, meva, {**POCKET_SETTINGS, **st.get("pocket", {"after": {}})})
+    x3d = load_x3d(a.feats)
+    if bus:
+        res["fight_learned"] = eval_learned("fight", bus, x3d, meva, "fight")
+    if shop:
+        res["theft_learned"] = eval_learned("theft", shop, x3d, meva, "theft")
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     print(json.dumps(res["data"], indent=1))

@@ -166,7 +166,7 @@ def prf(tp, fp, fn, tn):
 # threshold). Each night image is scored as TWO frames: the same scene with
 # independent sensor noise / JPEG (what a still person gives 0.3 s apart);
 # the second frame uses its own RNG so frame 1 is exactly the cctvacc frame.
-PRES = ("none", "gamma", "clahe")
+PRES = ("none", "gamma", "clahe", "blur_clahe")   # cctv-b: + blur_clahe (night.NIGHT_PRE)
 CONFIRMS = (1, 2)
 THRS_N = [0.15] + THRS
 
