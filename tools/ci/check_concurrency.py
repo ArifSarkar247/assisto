@@ -16,6 +16,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WF = ROOT / ".github/workflows"
 BENCH = {"perf2gb.yml", "startspeed.yml", "design-shots.yml"}
+# bench workflows that today live only on their own branches: warn (not fail)
+# when they reach a branch without the shared group, so a merge is not blocked
+BENCH_LATER = ("meshload", "mock-shots", "design-shots")
 
 
 def conc(text):
@@ -56,6 +59,9 @@ for wf in sorted(WF.glob("*.yml")):
         if not cg or "bench-measure" not in cg[0] or cg[1] != "false":
             bad.append("%s: bench must use the shared 'bench-measure' group, cancel-in-progress: false" % wf.name)
         continue
+    if any(k in wf.name for k in BENCH_LATER) and (not cg or "bench-measure" not in cg[0]):
+        print("::warning file=.github/workflows/%s::bench workflow should join the shared 'bench-measure' "
+              "concurrency group (cancel-in-progress: false) - owner order 018" % wf.name)
     if cg and cg[1] != "false" and can_run_protected(t) and "run_id" not in cg[0]:
         if re.fullmatch(r"[A-Za-z0-9_.-]+", cg[0]):
             continue  # one fixed group (uptime): nothing protected to cancel across runs of its own kind
