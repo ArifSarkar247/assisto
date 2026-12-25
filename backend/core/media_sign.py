@@ -168,6 +168,11 @@ def serve_signed(request, name):
         resp["X-Content-Type-Options"] = "nosniff"
         resp["X-Robots-Tag"] = "noindex, noimageindex, noarchive"
         return resp
+    # vault at rest (owner 017): a sealed vault file is opened ONLY by the
+    # owner's authenticated /documents/<id>/file — never by a signed link.
+    from . import vault_at_rest
+    if vault_at_rest.is_sealed_storage_name(name):
+        raise Http404
     root = os.path.realpath(settings.MEDIA_ROOT)
     path = os.path.realpath(os.path.join(root, name))
     if not path.startswith(root + os.sep) or not os.path.isfile(path):

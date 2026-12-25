@@ -669,23 +669,31 @@ class DocumentViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         from . import billing
-        obj = serializer.save(user=self.request.user)
-        if obj.file:
+        from . import vault_at_rest
+        upload = serializer.validated_data.get("file")
+        if upload is not None and not serializer.validated_data.get("e2e"):
+            # vault at rest (owner 017): a normal upload is SEALED (envelope,
+            # random file name) before it touches the disk — the plain bytes
+            # and the user's file name never land on the server's storage.
+            obj = serializer.save(user=self.request.user, file=None)
+            size = vault_at_rest.save_upload(obj, upload)
+        else:
+            # an e2e document is already ciphertext from the phone
+            obj = serializer.save(user=self.request.user)
+            size = obj.file.size if obj.file else 0
+        if size:
             try:
-                billing.add_storage(self.request.user, obj.file.size)
+                billing.add_storage(self.request.user, size)
             except Exception:
                 pass
-        log(self.request.user, "document.create", id=obj.id, title=obj.title)
+        # never a title / file name in the audit log (vault at rest, 017)
+        log(self.request.user, "document.create", id=obj.id)
 
     def perform_destroy(self, instance):
         from . import billing
-        log(self.request.user, "document.delete", title=instance.title)
-        freed = 0
-        try:
-            if instance.file:
-                freed = instance.file.size
-        except Exception:
-            freed = 0
+        from . import vault_at_rest
+        log(self.request.user, "document.delete", id=instance.id)
+        freed = vault_at_rest.accounted_size(instance)
         instance.file.delete(save=False)
         instance.delete()
         if freed:
@@ -698,11 +706,17 @@ class DocumentViewSet(viewsets.ModelViewSet):
 class DocumentFileView(APIView):
     """Owner-only file stream — vault files are never publicly served."""
     def get(self, request, pk):
-        from django.http import FileResponse, Http404
+        from django.http import Http404
+        from . import vault_at_rest
+        # ONLY the owner's own authenticated request: staff, superusers and
+        # every other account get the same 404 (vault at rest, owner 017).
         doc = Document.objects.filter(user=request.user, pk=pk).first()
         if not doc or not doc.file:
             raise Http404()
-        return FileResponse(doc.file.open("rb"))
+        resp = vault_at_rest.response_for(doc)
+        if resp is None:
+            raise Http404()
+        return resp
 
 
 class EmergencyCardView(APIView):
