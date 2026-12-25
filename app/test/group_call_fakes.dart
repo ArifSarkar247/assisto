@@ -249,8 +249,19 @@ class FakeGroupMedia implements GroupMedia {
     peers[legId] = FakePeer();
   }
 
+  /// netswitch: ICE restarts made on a kept peer (legId -> count)
+  final Map<int, int> iceRestarts = {};
+
   @override
-  Future<Map<String, dynamic>> createOffer(int legId) async {
+  Future<Map<String, dynamic>> createOffer(int legId,
+      {bool iceRestart = false}) async {
+    if (iceRestart) {
+      // same peer, new ICE: the path is down until the answer comes back
+      iceRestarts[legId] = (iceRestarts[legId] ?? 0) + 1;
+      peers[legId]!
+        ..up = false
+        ..remote = false;
+    }
     peers[legId]!.local = true;
     return {'type': 'offer', 'sdp': 'o-$uid-$legId-${++_n}'};
   }
@@ -267,8 +278,16 @@ class FakeGroupMedia implements GroupMedia {
     return {'type': 'answer', 'sdp': 'a-$uid-$legId-${++_n}'};
   }
 
+  /// netswitch: the next answer is refused (an ICE-restart answer from a
+  /// different peer: DTLS fingerprint mismatch on a real phone)
+  bool refuseNextAnswer = false;
+
   @override
   Future<void> setAnswer(int legId, Map<String, dynamic> answer) async {
+    if (refuseNextAnswer) {
+      refuseNextAnswer = false;
+      throw StateError('Failed to set remote answer sdp');
+    }
     final p = peers[legId]!;
     p.remote = true;
     p.lastRemoteSdp = '${answer['sdp']}';

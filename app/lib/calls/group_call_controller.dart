@@ -66,7 +66,9 @@ abstract class GroupMedia {
   bool get cameraUnavailable;
   Future<void> addPeer(int legId, List<Map<String, dynamic>> iceServers,
       {required bool video});
-  Future<Map<String, dynamic>> createOffer(int legId);
+  /// [iceRestart]: a re-offer on the SAME peer with fresh ICE credentials
+  /// (new candidates on the phone's current network; DTLS and tracks kept).
+  Future<Map<String, dynamic>> createOffer(int legId, {bool iceRestart = false});
   Future<Map<String, dynamic>> acceptOffer(
       int legId, Map<String, dynamic> offer);
   Future<void> setAnswer(int legId, Map<String, dynamic> answer);
@@ -216,6 +218,10 @@ class _Leg {
 
   /// netswitch: when this phone (offerer) last sent an offer.
   DateTime? lastOfferAt;
+
+  /// netswitch: the gen of the offer that was an ICE restart on the same
+  /// peer (null = a fresh peer) — its answer failing falls back to a rebuild.
+  int? iceRestartGen;
 
   /// netswitch: when this leg's current peer was (re)built for a
   /// negotiation — a peer built after the last network change already
@@ -804,10 +810,13 @@ class GroupCallController extends ChangeNotifier {
   /// leaves the leg to the recover / repair paths.
   static const _maxAsks = 3;
 
-  void _askOffer(_Leg leg, {int tries = 0}) {
+  /// [net]: asked because THIS phone's network changed — the offerer may
+  /// restart ICE on the same peer instead of building a fresh one.
+  void _askOffer(_Leg leg, {int tries = 0, bool net = false}) {
     _log('ask-offer ${leg.callId}${tries > 0 ? ' again' : ''}');
     unawaited(signaling
-        .signal(leg.callId, 'restart_request', {'g': leg.gen})
+        .signal(leg.callId, 'restart_request',
+            {'g': leg.gen, if (net) 'ice': 1})
         .catchError((_) {}));
     // netswitch (gc3_netdrop): an ask sent the moment the network came back
     // can die with the old network's socket — and nothing asked again, so
@@ -821,7 +830,7 @@ class GroupCallController extends ChangeNotifier {
         return;
       }
       if (leg.gen != g0 || tries + 1 >= _maxAsks) return; // an offer came
-      _askOffer(leg, tries: tries + 1);
+      _askOffer(leg, tries: tries + 1, net: net);
     });
   }
 
@@ -836,21 +845,28 @@ class GroupCallController extends ChangeNotifier {
   }
 
   /// Only from inside [_serial] for this leg.
-  Future<void> _sendOfferNow(_Leg leg) async {
+  ///
+  /// [iceRestart] (netswitch): the other phone moved to a new network and
+  /// this leg's peer is negotiated — restart ICE on it (no teardown, no new
+  /// tracks, no new DTLS handshake: seconds less on a busy phone).
+  Future<void> _sendOfferNow(_Leg leg, {bool iceRestart = false}) async {
     if (leg.closed || isEnded) return;
     leg.builtAt = now();
-    if (leg.gen > 0) {
+    if (leg.gen > 0 && !iceRestart) {
       // a fresh peer for every re-offer: no half-renegotiated state
       await _rebuildPeer(leg);
     }
     leg.gen++;
     leg.remoteSet = false;
     leg.pending.clear();
+    leg.iceRestartGen = iceRestart ? leg.gen : null;
     try {
-      final offer = await media.createOffer(leg.callId);
-      await signaling.signal(leg.callId, 'offer', {...offer, 'g': leg.gen});
+      final offer = await media.createOffer(leg.callId, iceRestart: iceRestart);
+      await signaling.signal(leg.callId, 'offer',
+          {...offer, 'g': leg.gen, if (iceRestart) 'r': 1});
       leg.lastOfferAt = now(); // sent (a failed send never blocks an ask)
       _log('offer ${leg.callId} g=${leg.gen}');
+      if (iceRestart) _log('ice restart ${leg.callId} g=${leg.gen}');
     } catch (e) {
       callLog('group_call#8', e);
     }
@@ -972,7 +988,13 @@ class GroupCallController extends ChangeNotifier {
         leg.offerWait?.cancel();
         leg.askWait?.cancel();
         leg.builtAt = now();
-        if (leg.remoteSet) await _rebuildPeer(leg);
+        // netswitch: an ICE restart of the session this peer holds is
+        // answered on the same peer; anything else gets a fresh one
+        final restart = (data['r'] == 1 || data['r'] == true) &&
+            leg.remoteSet &&
+            leg.peerReady &&
+            g == leg.gen + 1;
+        if (leg.remoteSet && !restart) await _rebuildPeer(leg);
         leg.gen = g;
         try {
           final ans = await media.acceptOffer(leg.callId, _sdp(data));
@@ -997,6 +1019,12 @@ class GroupCallController extends ChangeNotifier {
           await _flush(leg);
         } catch (e) {
           callLog('group_call#12', e);
+          // netswitch: the other phone answered the ICE restart from a
+          // different peer -> a fresh peer for both, at once
+          if (leg.iceRestartGen == g && !leg.closed && !isEnded) {
+            _log('ice restart ${leg.callId} refused -> fresh peer');
+            await _sendOfferNow(leg);
+          }
         }
         return;
       case 'ice':
@@ -1024,7 +1052,15 @@ class GroupCallController extends ChangeNotifier {
           _log('ask-offer ${leg.callId} g=$g skipped (offer g=${leg.gen} just sent)');
           return;
         }
-        await _sendOfferNow(leg);
+        // netswitch: the asker's network changed and both hold the session
+        // of my newest offer -> ICE restart on the same peer
+        final ice = data['ice'] == 1 || data['ice'] == true;
+        await _sendOfferNow(leg,
+            iceRestart: ice &&
+                g == leg.gen &&
+                leg.gen > 0 &&
+                leg.remoteSet &&
+                leg.peerReady);
         return;
       default:
         return;
@@ -1134,12 +1170,12 @@ class GroupCallController extends ChangeNotifier {
 
   /// One side re-negotiates a leg: the offerer sends a fresh offer (new
   /// peer, ICE restart), the answerer asks for one.
-  void _renegotiate(_Leg leg) {
+  void _renegotiate(_Leg leg, {bool net = false}) {
     if (leg.closed || isEnded) return;
     if (leg.offerer) {
       unawaited(_serial(leg, () => _sendOfferNow(leg)));
     } else {
-      _askOffer(leg);
+      _askOffer(leg, net: net);
     }
   }
 
@@ -1210,7 +1246,7 @@ class GroupCallController extends ChangeNotifier {
             _log('net fresh leg ${leg.callId}');
             continue;
           }
-          _renegotiate(leg);
+          _renegotiate(leg, net: true);
         }
       });
     }

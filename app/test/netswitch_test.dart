@@ -133,6 +133,8 @@ void main() {
       final ab = b.legIds.firstWhere((l) => b.legPeer(l) == 1);
       final bc = b.legIds.firstWhere((l) => b.legPeer(l) == 3);
       expect(b.legIds.every(b.legConnected), isTrue, reason: b.log.join('\n'));
+      final bcPeerB = hub.medias[2]!.peers[bc];
+      final bcPeerC = hub.medias[3]!.peers[bc];
       hub.clock.tick();
       net.add('cellular'); // the phone moved; the settle timer runs
       await settle(5);
@@ -150,12 +152,52 @@ void main() {
       expect(after.where((l) => l.startsWith('ask-offer $ab')), isEmpty,
           reason: after.join('\n'));
       expect(after, contains('ask-offer $bc'));
+      // B-C: B moved, both hold the session -> C restarts ICE on the SAME
+      // peers (no teardown) and the leg is back
+      expect(hub.medias[3]!.iceRestarts[bc], 1, reason: c.log.join('\n'));
+      expect(c.log, contains('ice restart $bc g=2'));
+      expect(identical(hub.medias[2]!.peers[bc], bcPeerB), isTrue);
+      expect(identical(hub.medias[3]!.peers[bc], bcPeerC), isTrue);
+      expect(b.legConnected(bc) && c.legConnected(bc), isTrue);
       for (final p in [a, b, c]) {
         expect(p.legIds.every(p.legConnected), isTrue,
             reason: '${p.myId}: ${p.log.join('\n')}');
         p.dispose();
       }
       await net.close();
+    });
+  });
+
+  group('group call: ICE restart answered from another peer', () {
+    test('the offerer falls back to a fresh peer at once', () async {
+      final (hub, a, b, c) = await _three();
+      final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
+      hub.medias[1]!.refuseNextAnswer = true;
+      // B's network moved: it asks A for an offer (ICE restart allowed)
+      hub.emit(1, 'call.signal', {
+        'call_id': ab,
+        'kind': 'restart_request',
+        'data': {'g': 1, 'ice': 1},
+      });
+      await settle();
+      expect(a.log, contains('ice restart $ab g=2'));
+      expect(a.log, contains('ice restart $ab refused -> fresh peer'),
+          reason: a.log.join('\n'));
+      expect(a.log, contains('offer $ab g=3'));
+      expect(a.legConnected(ab) && b.legConnected(ab), isTrue,
+          reason: '${a.log.join('\n')}\n--\n${b.log.join('\n')}');
+      // an ask WITHOUT the network flag still gets a fresh peer (proven path)
+      hub.emit(1, 'call.signal', {
+        'call_id': ab,
+        'kind': 'restart_request',
+        'data': {'g': 3},
+      });
+      await settle();
+      expect(a.log, contains('offer $ab g=4'));
+      expect(a.log, isNot(contains('ice restart $ab g=4')));
+      for (final p in [a, b, c]) {
+        p.dispose();
+      }
     });
   });
 
