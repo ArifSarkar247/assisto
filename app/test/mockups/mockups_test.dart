@@ -2113,7 +2113,9 @@ Widget _vaultMoveSheet(BuildContext c, bool bn) {
           Expanded(child: _body(c, text)),
         ]),
       );
-  return Container(
+  return Material(
+    color: Colors.transparent,
+    child: Container(
     decoration: BoxDecoration(
       color: t.card,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
@@ -2154,7 +2156,7 @@ Widget _vaultMoveSheet(BuildContext c, bool bn) {
           expand: true, onPressed: () {}),
       Center(child: TextButton(onPressed: () {}, child: Text(s(bn, 'এখন না', 'Not now')))),
     ]),
-  );
+  ));
 }
 
 Widget _beforeAfterPane(BuildContext c, String label, Widget child) => Expanded(
@@ -2196,7 +2198,9 @@ Widget vaultMovePrompt(BuildContext c, bool bn) => Row(children: [
 Widget _vaultDialog(BuildContext c, {required String title, required List<Widget> body, required List<Widget> actions, IconData? icon}) {
   final t = DsTokens.of(c);
   return Center(
-    child: Container(
+    child: Material(
+      color: Colors.transparent,
+      child: Container(
       margin: const EdgeInsets.symmetric(horizontal: Gap.lg),
       padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, Gap.sm),
       decoration: BoxDecoration(color: t.card, borderRadius: BorderRadius.circular(28)),
@@ -2207,9 +2211,9 @@ Widget _vaultDialog(BuildContext c, {required String title, required List<Widget
         _gap(),
         ...body,
         _gap(Gap.sm),
-        Row(mainAxisAlignment: MainAxisAlignment.end, children: actions),
+        Wrap(alignment: WrapAlignment.end, spacing: Gap.sm, runSpacing: Gap.xs, children: actions),
       ]),
-    ),
+    )),
   );
 }
 
@@ -2230,7 +2234,6 @@ Widget vaultMoveConfirm(BuildContext c, bool bn) => Stack(children: [
           ],
           actions: [
             TextButton(onPressed: () {}, child: Text(s(bn, 'এখন রাখুন', 'Keep for now'))),
-            const SizedBox(width: Gap.sm),
             FilledButton(onPressed: () {}, child: Text(s(bn, 'সার্ভারের কপি মুছুন', 'Delete server copies'))),
           ]),
     ]);
