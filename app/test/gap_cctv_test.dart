@@ -655,7 +655,7 @@ void main() {
       await tester.pumpWidget(_app(CctvClipsScreen(source: src, siteId: 1, owner: true)));
       await _settle(tester);
       expect(find.byKey(const ValueKey('gcv-clips-keep')), findsOneWidget);
-      expect(find.text(en.gcvClipsKeep('24', '30')), findsOneWidget);
+      expect(find.text(en.gcvClipsKeep2('24', '30')), findsOneWidget);
       expect(find.text(en.gcvClipsCamKeep('Cash counter', '30')), findsOneWidget);
       expect(find.byKey(const ValueKey('gcv-clips-upsell')), findsOneWidget);
       expect(find.text(en.gcvReportToday), findsOneWidget);
@@ -678,7 +678,7 @@ void main() {
           CctvClipsScreen(source: GapFakeClips(), siteId: 1, owner: false), lang: 'bn'));
       await _settle(tester);
       expect(find.byKey(const ValueKey('gcv-clips-upsell')), findsNothing);
-      expect(find.text(bn.gcvClipsKeep('২৪', '৩০')), findsOneWidget);
+      expect(find.text(bn.gcvClipsKeep2('২৪', '৩০')), findsOneWidget);
     });
 
     testWidgets('empty: benefit + how-to; failed load: Retry', (tester) async {

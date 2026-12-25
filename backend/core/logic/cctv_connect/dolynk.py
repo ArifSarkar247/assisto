@@ -594,6 +594,31 @@ class DolynkAdapter(B.Provider):
             "beginTime": _local(start_epoch), "endTime": _local(end_epoch), "count": 100}) or {}
         return [r for r in recs.get("records") or [] if isinstance(r, dict)]
 
+    def recordings(self, grant, serial, channel, start_epoch, end_epoch):
+        """cctv-a (owner 24 Dec, "Past clips" for Dahua like Imou): the SD /
+        HDD recordings of ONE device day ("Searching for Local Device
+        Videos", at most 100 a call), newest first, as {"start", "end"}
+        epochs. No recording that day (IDV0016 / IDV0127 ...) = an empty
+        list, not an error. Open ARC shares the same answer shape."""
+        start_epoch, end_epoch = float(start_epoch), float(end_epoch)
+        day0 = (end_epoch + BD.total_seconds()) // 86400 * 86400 - BD.total_seconds()
+        start_epoch = max(start_epoch, day0)
+        try:
+            recs = self._records(self._client(), serial, channel, start_epoch, end_epoch)
+        except B.ConnectError as e:
+            if e.hint != "no_stream":
+                raise
+            recs = []
+        out = []
+        for r in recs:
+            b, e = _epoch(r.get("beginTime")), _epoch(r.get("endTime"))
+            if b is None or e is None or e <= b:
+                continue
+            out.append({"start": b, "end": e,
+                        "type": str(r.get("type") or r.get("streamType") or "")[:16]})
+        out.sort(key=lambda x: -x["start"])
+        return {"segments": out, "more": len(recs) >= 100}
+
     def playback(self, grant, serial, channel, start_epoch, end_epoch):
         """SD / HDD recordings: "Searching for Local Device Videos" lists the
         segments; "Generate HLS Live Stream Based on Device Recordings" plays

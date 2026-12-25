@@ -15154,7 +15154,13 @@
   "vehSharingSection": "Who can see this vehicle",
   "vehSharingBody": "Only you, and the people you add here, can see its location.",
   "vehHistoryKept": "Route history is kept for {days} days, then deleted by itself.",
-  "@vehHistoryKept": {"placeholders": {"days": {"type": "String"}}},
+  "@vehHistoryKept": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "vehHistoryDelete": "Delete route history now",
   "vehHistoryDeleteBody": "Every saved trip and route of this vehicle will be deleted. Live location keeps working. This cannot be undone.",
   "vehHistoryDeleted": "Route history deleted.",
@@ -42361,12 +42367,23 @@
   "g2RemovedButGuardian": "{name}'s trip sharing stopped. {name} stays your guardian — {owner} approved it, and only a guardian can change that.",
   "@g2RemovedButGuardian": {
     "description": "rows-31-49-43: child removed a co-guardian's trip; the approved guardian link stays",
-    "placeholders": {"name": {"type": "String"}, "owner": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
   },
   "g2CoGuardianOnlyGuardian": "Added as a guardian with {name}'s approval — only a guardian can remove them.",
   "@g2CoGuardianOnlyGuardian": {
     "description": "rows-31-49-43: child's Who-can-see-me card for an approved second guardian",
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "g2SrcCoGuardian": "Approved guardian",
   "@g2SrcCoGuardian": {
@@ -55800,7 +55817,7 @@
   },
   "cprivZone": "Privacy area",
   "@cprivZone": {
-    "description": "cctvprivacy: zone type chip \u2014 a privacy mask area"
+    "description": "cctvprivacy: zone type chip — a privacy mask area"
   },
   "cprivSum": "Blacked out in alert photos · no alerts from here",
   "@cprivSum": {
@@ -55811,35 +55828,70 @@
     "description": "cctvprivacy: help under the zone list when a privacy zone exists"
   },
   "itgFind": "Find nearby",
-  "@itgFind": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFind": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderTitle": "Finding {name}",
-  "@itgFinderTitle": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet", "placeholders": {"name": {"type": "String"}}},
+  "@itgFinderTitle": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "itgFinderTip": "Walk slowly and watch the bars. They update every few seconds.",
-  "@itgFinderTip": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderTip": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderNotFound": "Not found yet. The tag is not in Bluetooth reach (about 10–30 m). Walk towards where you last had it.",
-  "@itgFinderNotFound": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderNotFound": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderFar": "Weak signal — it is somewhere around here",
-  "@itgFinderFar": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderFar": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderNear": "Nearby — keep looking",
-  "@itgFinderNear": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderNear": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderClose": "Close — a few metres away",
-  "@itgFinderClose": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderClose": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderVeryClose": "Very close — within about 1–2 m. Ring it now.",
-  "@itgFinderVeryClose": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderVeryClose": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderCloser": "Getting closer",
-  "@itgFinderCloser": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderCloser": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderFarther": "Moving away",
-  "@itgFinderFarther": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderFarther": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderSteady": "About the same",
-  "@itgFinderSteady": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderSteady": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderRing": "Connect and ring",
-  "@itgFinderRing": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderRing": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderPaused": "Search stopped after 3 minutes to save battery.",
-  "@itgFinderPaused": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderPaused": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgFinderHonest": "Walls, bags and people weaken the signal, so use the bars as warmer/colder, not an exact distance.",
-  "@itgFinderHonest": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgFinderHonest": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "itgMapFailed": "Could not open a map app on this phone.",
-  "@itgMapFailed": {"description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"},
+  "@itgMapFailed": {
+    "description": "theft-tag: Bluetooth tag \"Find nearby\" (warmer/colder) sheet"
+  },
   "wmMoreMenu": "More tools",
   "svcLostStatusOn": "Always-on protection is on",
   "svcLostStatusOnBody": "This phone is watched for snatching, SIM change and going offline.",
@@ -55850,7 +55902,16 @@
   "mlpSimCalmTitle": "SIM card",
   "wmAlertNew": "New",
   "wmAlertsSummary": "New: {newN} · Checked: {seenN}",
-  "@wmAlertsSummary": {"placeholders": {"newN": {"type": "String"}, "seenN": {"type": "String"}}},
+  "@wmAlertsSummary": {
+    "placeholders": {
+      "newN": {
+        "type": "String"
+      },
+      "seenN": {
+        "type": "String"
+      }
+    }
+  },
   "wmPhotoOpen": "Open the alert photo",
   "lsmMapLabel": "Map of the phone's last known location",
   "lsmTapHint": "Tap to open the map",
@@ -55863,9 +55924,24 @@
   "jh27ApplySubject": "Subject",
   "jh27ApplyBody": "Message",
   "jh27ApplySubjectText": "Application for the {title} position",
-  "@jh27ApplySubjectText": {"placeholders": {"title": {"type": "String"}}},
+  "@jh27ApplySubjectText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "jh27ApplyBodyText": "Dear Hiring Manager,\n\nI would like to apply for the {title} position at {company}. My CV is attached. I would be glad to come for an interview at a time that suits you.\n\nThank you for your time.\n\nSincerely,",
-  "@jh27ApplyBodyText": {"placeholders": {"title": {"type": "String"}, "company": {"type": "String"}}},
+  "@jh27ApplyBodyText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
   "jh27ApplyYourOrg": "your organisation",
   "jh27ApplyCvHint": "Before sending, attach your CV in the email app (CV Builder → Save as PDF).",
   "jh27ApplyOpen": "Open my email app",
@@ -55877,7 +55953,13 @@
   "jh27ApplySentNo": "Not yet",
   "jh27ApplyMarked": "Marked as applied.",
   "jh27ApplyNote": "Applied by email to {email}",
-  "@jh27ApplyNote": {"placeholders": {"email": {"type": "String"}}},
+  "@jh27ApplyNote": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "jh27ApplySaved": "Saved the employer's email.",
   "jh27History": "History",
   "uw34DirectionsCopied": "No map app opened. The directions link is copied.",
@@ -55907,17 +55989,35 @@
   "dlkSheetBody": "On the new phone open Assisto, tap “Link to my main phone” on the sign-in page, then scan this code.",
   "dlkOrType": "Or type this code on the new phone:",
   "dlkExpiresIn": "Code works for {sec} more seconds",
-  "@dlkExpiresIn": {"placeholders": {"sec": {"type": "int"}}},
+  "@dlkExpiresIn": {
+    "placeholders": {
+      "sec": {
+        "type": "int"
+      }
+    }
+  },
   "dlkExpired": "This code expired.",
   "dlkNewCode": "New code",
   "dlkConfirmTitle": "Link {name}?",
-  "@dlkConfirmTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@dlkConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dlkConfirmBody": "The new phone must show exactly these digits:",
   "dlkConfirmWarn": "Only link your own phone: it will read and send all your My Circle messages. You can log it out here any time.",
   "dlkAllow": "Link this phone",
   "dlkDeny": "Don't link",
   "dlkLinkedOk": "{name} is linked. Messages now arrive on both phones.",
-  "@dlkLinkedOk": {"placeholders": {"name": {"type": "String"}}},
+  "@dlkLinkedOk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dlkUnlinkBody": "This phone is signed out at once and can no longer read or send your messages.",
   "dlkEmptyBody": "No other phone is linked. Link one to read and send your My Circle messages on both — they stay end-to-end encrypted.",
   "dlkThisPhone": "This phone",
@@ -55929,15 +56029,42 @@
   "amkBulkPrice": "Price per unit for a big order (optional)",
   "amkBulkMin": "From how many units",
   "amkBulkOn": "Group price on: {price} per unit (instead of {single})",
-  "@amkBulkOn": {"placeholders": {"price": {"type": "Object"}, "single": {"type": "Object"}}},
+  "@amkBulkOn": {
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      },
+      "single": {
+        "type": "Object"
+      }
+    }
+  },
   "amkBulkNeeded": "{n} more units unlock {price} per unit",
-  "@amkBulkNeeded": {"placeholders": {"n": {"type": "Object"}, "price": {"type": "Object"}}},
+  "@amkBulkNeeded": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
   "lc32PickTitle": "Get a certificate",
   "lc32PickSub": "Pick a course and pass its level test. Then tap Get my certificate.",
   "lc32QuranSub": "Finish every Qaida or Nazera stage to get a certificate.",
   "lc32NeedPass": "No certificate for this result: a certificate needs a pass. Practise the weak areas and take the test again.",
   "nomineeGraceLeft": "Grace window: {hours} h {minutes} min left. Access cannot open before it ends.",
-  "@nomineeGraceLeft": {"placeholders": {"hours": {"type": "String"}, "minutes": {"type": "String"}}},
+  "@nomineeGraceLeft": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
   "nomineeTriggerNotReady": "Not ready yet — for now choose “I grant it myself”.",
   "shareBotName": "Assisto Share",
   "shareEntry": "Entry",
@@ -55947,13 +56074,49 @@
   "shareSideSell": "Sell",
   "shareDisclaimerDefault": "Not investment advice. Prices can fall as well as rise — decide for yourself and never risk money you cannot afford to lose.",
   "shareDecidedApprove": "Approved by {who} · {when}",
-  "@shareDecidedApprove": {"placeholders": {"who": {"type": "String"}, "when": {"type": "String"}}},
+  "@shareDecidedApprove": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "shareDecidedReject": "Rejected by {who} · {when}",
-  "@shareDecidedReject": {"placeholders": {"who": {"type": "String"}, "when": {"type": "String"}}},
+  "@shareDecidedReject": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "shareDecidedEdit": "Edited and approved by {who} · {when}",
-  "@shareDecidedEdit": {"placeholders": {"who": {"type": "String"}, "when": {"type": "String"}}},
+  "@shareDecidedEdit": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "shareDecidedOther": "Decided by {who} · {when}",
-  "@shareDecidedOther": {"placeholders": {"who": {"type": "String"}, "when": {"type": "String"}}},
+  "@shareDecidedOther": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "shareAnAdmin": "an admin",
   "shareActApprove": "Approve",
   "shareActEdit": "Edit",
@@ -55971,10 +56134,22 @@
   "shareAlreadyDecided": "This was already decided.",
   "shareVipActive": "Your VIP is active.",
   "shareVipActiveUntil": "VIP active until {date}",
-  "@shareVipActiveUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@shareVipActiveUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "shareVipNotActive": "You are not a VIP member yet.",
   "shareVipEnded": "Your VIP ended on {date}.",
-  "@shareVipEnded": {"placeholders": {"date": {"type": "String"}}},
+  "@shareVipEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "shareVipPriceNotSet": "Price not set yet",
   "shareVipDoneTitle": "You are VIP now",
   "shareVipOpenGroup": "Open VIP group",
@@ -56002,5 +56177,138 @@
   "dzFoodProtein": "Protein",
   "dzFoodFat": "Fat",
   "dzFoodCarb": "Carbs",
-  "dzBkPickServiceHint": "Choose a service to see the free times."
+  "dzBkPickServiceHint": "Choose a service to see the free times.",
+  "gcvPbEntrySubBrand": "Play back the camera's SD card recording through {brand}",
+  "@gcvPbEntrySubBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbIntroBrand": "Pick a day and an hour. Assisto plays the camera's own recording through {brand}: from its SD card or the recorder's disk.",
+  "@gcvPbIntroBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbFromCloudBrand": "Playing from {brand} cloud storage.",
+  "@gcvPbFromCloudBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNoRecordingBrand": "No recording for this hour. Recordings need an SD card in the camera (or a disk in the recorder) — check in the {app} app that recording is on.",
+  "@gcvPbNoRecordingBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbSdkOnlyBrand": "The camera has recordings for this hour, but they cannot be sent to other apps. Watch them in the {app} app.",
+  "@gcvPbSdkOnlyBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNotConfiguredBrand": "{brand} recordings are not switched on in Assisto yet.",
+  "@gcvPbNotConfiguredBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNetworkBrand": "Could not reach {brand} right now. Check the internet and try again.",
+  "@gcvPbNetworkBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvClipsKeep2": "Alert clips are kept {hours} hours, or {days} days with Premium AI. Watching never deletes them — only the owner can delete one early. Tap a clip and \"Save to phone\" to keep your own copy.",
+  "@gcvClipsKeep2": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilOwner": "Kept on our server until {time}. Watching does not delete it. Save it to your phone, or delete it now.",
+  "@cgClipKeptUntilOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilViewer": "Kept until {time}. Only the owner can delete it early.",
+  "@cgClipKeptUntilViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptOwner": "Kept on our server until its keep time ends. Watching does not delete it.",
+  "@cgClipKeptOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipKeptViewer": "Kept until its keep time ends. Only the owner can delete it early.",
+  "@cgClipKeptViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavePhone": "Save to phone",
+  "@cgClipSavePhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavedPhone": "Saved to your phone's gallery (Pictures/Assisto).",
+  "@cgClipSavedPhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSaveFailed": "Could not save the clip. Please try again.",
+  "@cgClipSaveFailed": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteServer": "Delete from server",
+  "@cgClipDeleteServer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteAsk": "Delete this clip from our server now? The photo stays. If you may need it as evidence, save it to your phone first.",
+  "@cgClipDeleteAsk": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteKeep": "Keep it",
+  "@cgClipDeleteKeep": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteYes": "Delete",
+  "@cgClipDeleteYes": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipOwnerDeleted": "The owner deleted this clip from the server. The photo stays.",
+  "@cgClipOwnerDeleted": {
+    "description": "cctv-a: alert card, clip deleted early by the owner"
+  }
 }

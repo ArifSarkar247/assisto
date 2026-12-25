@@ -19,6 +19,9 @@ the request/response shapes follow EZVIZ's public HTTP API docs:
              pageSize -> data [{alarmId, alarmType, alarmName, alarmTime,
              alarmPicUrl, isEncrypt, channelNo}]
   capture    POST <areaDomain>/api/lapp/device/capture -> data {picUrl}
+  records    POST <areaDomain>/api/lapp/video/by/time  accessToken,
+             deviceSerial, channelNo, startTime/endTime (ms, one day),
+             recType (2 = local SD / disk) -> data [{startTime, endTime, recType}]
 
 Real-time PUSH needs a separate EZVIZ approval ("message subscription",
 applied for by work order) — until then the server POLLS the alarm list once
@@ -209,6 +212,21 @@ class EzvizClient:
         url = data.get("url") if isinstance(data, dict) else ""
         return url if isinstance(url, str) and _domain_ok(url) else ""
 
+
+    def records_by_time(self, serial, channel, start_ms, end_ms, rec_type=2):
+        """cctv-a (owner 24 Dec, "Past clips" for EZVIZ): the stored video
+        list of ONE device day — /api/lapp/video/by/time with deviceSerial,
+        channelNo, startTime / endTime (epoch ms; EZVIZ refuses a window
+        crossing midnight) and recType (0 = cloud first then local, 1 =
+        cloud, 2 = the camera's own SD card / DVR disk). -> data [{startTime,
+        endTime (ms), recType, ...}]; an empty day comes back as data null
+        or []. Never streams anything."""
+        data = self.call("/api/lapp/video/by/time", {
+            "deviceSerial": serial, "channelNo": int(channel or 1),
+            "startTime": int(start_ms), "endTime": int(end_ms), "recType": int(rec_type)})
+        if isinstance(data, dict):        # tolerate a wrapped list (version 2.0 paging)
+            data = data.get("files") or data.get("list") or []
+        return [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
 
     def live_address(self, serial, channel=1, hd=False, expire_s=600):
         """cctvguard (order G): an HLS live address — quality 2 (fluent/SD)
