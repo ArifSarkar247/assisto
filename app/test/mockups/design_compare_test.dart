@@ -28,26 +28,28 @@ final _out = Platform.environment['ASSISTO_MOCKUP_DIR'];
 
 /// One owner mockup: [id] (file stem) from gallery shot [shot].
 class Cmp {
-  const Cmp(this.id, this.shot, this.bn, this.en);
+  const Cmp(this.id, this.shot, this.bn, this.en,
+      {this.beforeShot, this.leftBn, this.leftEn, this.rightBn, this.rightEn});
   final String id;
   final String shot;
   final String bn;
   final String en;
+
+  /// 28b mock: the LEFT half is this shot from the AFTER run (two states of
+  /// one design side by side) instead of [shot] from the BEFORE run.
+  final String? beforeShot;
+  final String? leftBn, leftEn, rightBn, rightEn;
 }
 
 const cmps = <Cmp>[
-  // 27 — row 6, notifications
-  Cmp('27_notif_reminders', 'notification_centre', 'নোটিফিকেশন — রিমাইন্ডার', 'Notifications — reminders'),
-  Cmp('27_notif_feed', 'notif_feed', 'নোটিফিকেশন — সব খবর', 'Notifications — feed'),
-  Cmp('27_notif_settings', 'push_settings', 'নোটিফিকেশন — সেটিংস', 'Notifications — settings'),
-  // 28 — row 55, app start
-  Cmp('28_start_loading', 'app_loading', 'অ্যাপ চালু — খোলার মুহূর্ত', 'App start — opening'),
-  Cmp('28_start_safe', 'app_loading_safe', 'অ্যাপ চালু — গতবার ঠিকমতো খোলেনি', 'App start — after a failed start'),
-  Cmp('28_start_language', 'language_picker', 'অ্যাপ চালু — ভাষা বাছাই', 'App start — language'),
-  Cmp('28_start_login', 'login', 'অ্যাপ চালু — লগইন', 'App start — sign in'),
-  Cmp('28_start_signup', 'login_register', 'অ্যাপ চালু — নতুন অ্যাকাউন্ট', 'App start — create account'),
-  Cmp('28_start_login_error', 'login_error', 'অ্যাপ চালু — লগইন হয়নি', 'App start — sign-in failed'),
-  Cmp('28_start_onboarding', 'onboarding', 'অ্যাপ চালু — প্রথম পরিচয়', 'App start — welcome steps'),
+  // 28b — row 55 start screen, owner decision (mock branch, never merged)
+  Cmp('28b_start_flat', 'app_loading', 'অ্যাপ চালু — খোলার পাতা: ঢেউ-রং বনাম এক রং', 'App start — gradient vs one flat colour',
+      leftBn: 'এখন অনুমোদিত (ঢেউ-রং)', leftEn: 'Approved now (gradient)', rightBn: 'প্রস্তাব ১ (এক নীল রং)', rightEn: 'Option 1 (flat blue)'),
+  Cmp('28b_start_flat_safe', 'app_loading_safe', 'অ্যাপ চালু — গতবার ঠিকমতো খোলেনি', 'App start — after a failed start',
+      leftBn: 'এখন অনুমোদিত (ঢেউ-রং)', leftEn: 'Approved now (gradient)', rightBn: 'প্রস্তাব ১ (এক নীল রং)', rightEn: 'Option 1 (flat blue)'),
+  Cmp('28b_start_bar_delay', 'app_loading', 'অ্যাপ চালু — লোডিং দাগ ৭০০ ms পরে', 'App start — loading bar after 700 ms',
+      beforeShot: 'app_loading_fast',
+      leftBn: 'সাধারণ চালু: দাগ নেই', leftEn: 'Normal start: no bar', rightBn: '৭০০ ms-এর বেশি লাগলে: দাগ', rightEn: 'Slower than 700 ms: bar'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {
@@ -118,7 +120,9 @@ void main() {
         if (after == null) {
           fail('no AFTER shot $file');
         }
-        final before = await _load(tester, '$_before/$file');
+        final before = m.beforeShot == null
+            ? await _load(tester, '$_before/$file')
+            : await _load(tester, '$_after/${m.beforeShot}_${lang}_${dark ? 'dark' : 'light'}.png');
         final bn = lang == 'bn';
         const size = Size(760, 912);
         await tester.binding.setSurfaceSize(size);
@@ -160,12 +164,12 @@ void main() {
                                 _half(
                                   c,
                                   bn,
-                                  bn ? 'আগে (এখন অ্যাপে)' : 'Before (in the app today)',
+                                  bn ? (m.leftBn ?? 'আগে (এখন অ্যাপে)') : (m.leftEn ?? 'Before (in the app today)'),
                                   before,
                                   after: false,
                                 ),
                                 const SizedBox(width: 16),
-                                _half(c, bn, bn ? 'পরে (প্রস্তাব)' : 'After (proposed)', after, after: true),
+                                _half(c, bn, bn ? (m.rightBn ?? 'পরে (প্রস্তাব)') : (m.rightEn ?? 'After (proposed)'), after, after: true),
                               ],
                             ),
                           ],
