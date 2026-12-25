@@ -228,6 +228,9 @@ void registerRideFoodProofFlows() {
                 of: find.byKey(const ValueKey('ride-provider-uber')),
                 matching: find.text(_bn.rideFoodNotInstalled)),
             'Uber: not detected -> website');
+        // design-1-batch-d: the empty recent-trips hint now sits under the
+        // providers (it no longer pushes them off the first screen)
+        await f.scrollToBuilt(find.text(_bn.rideFoodNoTrips), what: 'no recent trips hint');
         f.expectVisible(find.text(_bn.rideFoodNoTrips), 'no recent trips yet');
         await f.shot('ride-open-bn');
         await _top(f);
