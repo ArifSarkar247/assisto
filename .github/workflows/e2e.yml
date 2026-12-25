@@ -35,12 +35,26 @@ on:
         type: choice
         options: ['33', '26', '34', '35']
         default: '33'
+      testlab_bucket:
+        description: "Test Lab only (G3): gs:// results bucket (empty = repo variable TESTLAB_BUCKET, else Test Lab's default bucket; \"default\" = always the default)"
+        type: string
+        default: ''
+      testlab_dry_run:
+        description: "Test Lab only: plan only — show the flows + the quota decision, build nothing, start NO matrix"
+        type: boolean
+        default: false
+      testlab_groups:
+        description: "Test Lab only (G1): groups for the phones, space separated (e.g. start+payproof start+bizasst) or rotate; empty = the group above"
+        type: string
+        default: ''
   schedule:
     - cron: "0 21 * * *"   # nightly, 03:00 Asia/Dhaka (after reality.yml)
   # (no push trigger: runners are shared — lead 9 Nov; dispatch by hand or nightly)
 
 concurrency:
-  group: e2e-${{ github.ref }}-${{ inputs.group || github.event_name }}   # linkchan: two groups by hand no longer cancel each other
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: e2e-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}-${{ inputs.group || github.event_name }}   # linkchan: two groups by hand no longer cancel each other
   cancel-in-progress: true
 
 permissions:
@@ -268,10 +282,25 @@ jobs:
       proof: start+lk2emu
 
   testlab:
-    # real phones: manual (input testlab) or nightly; never on the agent push
+    # real phones: manual (input testlab) or nightly; never on the agent push.
+    # tl-gaps (owner_actions/TESTLAB_RUN_PLAN.md §7):
+    #   G1 the `group` input is honoured (nightly: repo variable TESTLAB_BUNDLE,
+    #      empty = "e2e", "rotate" = 5-night rotation; tools/testlab/tl_group.py);
+    #      emulator-only groups are NOT RUN with the reason, never red.
+    #   G2 off-switch: repo variable TESTLAB_NIGHTLY=off stops the NIGHTLY leg
+    #      (by hand still runs); daily quota guard shared with testlab.yml.
+    #   G3 results bucket: input testlab_bucket, else variable TESTLAB_BUCKET.
+    #   G8 summary with run link + board rows (job summary + 14-day artifact).
+    # No GCP_TESTLAB_SA = clean NOT RUN with the owner step (green).
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.testlab)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 130   # build ~35 + instrumentation up to 45 min + queue/setup
+    permissions:
+      contents: read
+      actions: read   # quota guard reads both Test Lab workflows' runs
+    concurrency:
+      group: testlab-quota   # shared with testlab.yml: one Test Lab spender at a time
+      cancel-in-progress: false
     services:
       postgres:
         image: postgres:16
@@ -288,27 +317,76 @@ jobs:
       ASSISTO_CI_PG_PASSWORD: ci-reality-throwaway
       REALITY_OUT: ${{ github.workspace }}/reality_out
       E2E_OUTBOX: ${{ github.workspace }}/reality_out/outbox.jsonl
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # used only when the live catalog query fails (BD-common brands first)
       STATIC_PHYSICAL: >-
         model=a10,version=29,locale=en,orientation=portrait
         model=oriole,version=33,locale=en,orientation=portrait
     steps:
       - uses: actions/checkout@v4
-      - name: Secret present? (else NOT RUN, with the owner's exact step)
-        id: pre
+      - name: Which flows go to the phones (G1; group input / nightly TESTLAB_BUNDLE)
+        id: grp
+        env:
+          EVENT: ${{ github.event_name }}
+          GROUP: ${{ inputs.group }}
+          BUNDLE: ${{ github.event_name == 'schedule' && vars.TESTLAB_BUNDLE || inputs.testlab_groups }}
+        run: |
+          python3 tools/testlab/tl_group.py --event "$EVENT" --group "${GROUP:-e2e}" --bundle "$BUNDLE" \
+            --doy "$((10#$(date -u +%j)))" --github-output "$GITHUB_OUTPUT" --github-env "$GITHUB_ENV"
+      - name: Secret present?
+        id: sec
         env:
           SA: ${{ secrets.GCP_TESTLAB_SA }}
         run: |
-          if [ -z "$SA" ]; then
+          if [ -n "$SA" ]; then echo "has=true" >> "$GITHUB_OUTPUT"; else echo "has=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Daily quota guard (G2; both Test Lab workflows, last 24 h; 3 physical max)
+        id: quota
+        if: steps.grp.outputs.ok == 'true' && !(github.event_name == 'schedule' && vars.TESTLAB_NIGHTLY == 'off')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN: ${{ vars.TESTLAB_PLAN }}
+          CAP_P: ${{ vars.TESTLAB_PHYSICAL_PER_DAY }}
+          CAP_V: ${{ vars.TESTLAB_VIRTUAL_PER_DAY }}
+        run: |
+          python3 tools/testlab/quota_guard.py --want-physical 3 --want-virtual 0 \
+            --plan "${PLAN:-spark}" --cap-physical "${CAP_P:-5}" --cap-virtual "${CAP_V:-10}"
+      - name: Run on Test Lab? (else NOT RUN with the reason — never red)
+        id: pre
+        env:
+          HAS_SA: ${{ steps.sec.outputs.has }}
+          NIGHTLY_OFF: ${{ github.event_name == 'schedule' && vars.TESTLAB_NIGHTLY == 'off' }}
+          GRP_OK: ${{ steps.grp.outputs.ok }}
+          GRP_WHY: ${{ steps.grp.outputs.reason }}
+          TL_FLOWS: ${{ steps.grp.outputs.groups }}
+          QUOTA_OK: ${{ steps.quota.outputs.ok }}
+          QUOTA_WHY: ${{ steps.quota.outputs.why }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.testlab_dry_run }}
+        run: |
+          why=""
+          if [ "$HAS_SA" != "true" ]; then
+            why="GCP_TESTLAB_SA not set — owner step: owner_actions/TESTLAB_SETUP.md steps 1, 3, 4 (enable 2 APIs, make the service-account JSON key, add it as repository secret GCP_TESTLAB_SA). Free Spark plan only."
+          elif [ "$NIGHTLY_OFF" = "true" ]; then
+            why="nightly Test Lab leg switched off (repo variable TESTLAB_NIGHTLY=off). By hand: e2e.yml with testlab=true."
+          elif [ "$GRP_OK" != "true" ]; then
+            why="group cannot run on Test Lab phones — $GRP_WHY. It stays on the emulator job."
+          elif [ "$DRY" = "true" ]; then
+            why="DRY RUN (testlab_dry_run): would build REALITY_ONLY=$TL_ONLY (extra seeds: ${E2E_EXTRA_SEED:-none}) and run it on up to 3 physical phones; quota decision: ${QUOTA_OK:-?} — $QUOTA_WHY."
+          elif [ "$QUOTA_OK" != "true" ]; then
+            why="daily quota guard — $QUOTA_WHY"
+          fi
+          if [ -n "$why" ]; then
             {
               echo "### Firebase Test Lab — NOT RUN"
-              echo "The GitHub secret **GCP_TESTLAB_SA** does not exist yet."
-              echo "Owner: follow owner_actions/TESTLAB_SETUP.md steps 1, 3, 4 (enable 2 APIs, make the"
-              echo "service-account JSON key, add it as repository secret GCP_TESTLAB_SA). Free Spark plan only."
+              echo "Flows: $TL_FLOWS"
+              echo ""
+              echo "$why"
+              echo ""
+              echo "Nothing was sent to Test Lab; no quota used."
             } | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Test Lab NOT RUN: secret GCP_TESTLAB_SA missing (owner_actions/E2E_PROOF_BN.md)"
+            echo "::notice::Test Lab NOT RUN: $why"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
+            echo "Test Lab: flows $TL_FLOWS (REALITY_ONLY=$TL_ONLY, extra seeds: ${E2E_EXTRA_SEED:-none})"
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
@@ -335,7 +413,13 @@ jobs:
           [ -n "$URL" ] || { echo "::error::no tunnel URL"; cat "$REALITY_OUT/tunnel.log"; exit 1; }
           echo "E2E_BASE=$URL" >> "$GITHUB_ENV"
           echo "E2E_PUBLIC_HOST=${URL#https://}" >> "$GITHUB_ENV"
-      - name: Throw-away backend with CI fakes
+      - name: Photo Studio phone models (photofood only; public sha-pinned weights -> ONNX)
+        if: steps.pre.outputs.run == 'true' && env.E2E_PHOTO_MODELS == '1'
+        run: |
+          python -m pip install -q onnx==1.16.2
+          python tools/photo_model/convert_realesrgan.py --out backend/core/photo_models
+          python tools/photo_model/install_d1_models.py --dir backend/core/photo_models
+      - name: Throw-away backend with CI fakes (+ the group's seeds, G1)
         if: steps.pre.outputs.run == 'true'
         run: |
           bash tools/e2e/backend_up.sh
@@ -376,7 +460,7 @@ jobs:
           timeout 1800 flutter build apk --debug \
             --target=integration_test/reality_all_test.dart \
             --dart-define=REALITY_API_BASE="$E2E_BASE" \
-            --dart-define=REALITY_ONLY=e2e \
+            --dart-define=REALITY_ONLY="$TL_ONLY" \
             --dart-define=REALITY_SHOT_MODE=inapp
           (cd android && timeout 1200 ./gradlew app:assembleAndroidTest -q)
           ls -la build/app/outputs/flutter-apk/ build/app/outputs/apk/androidTest/debug/
@@ -389,6 +473,7 @@ jobs:
         with:
           project_id: assisto-247
       - name: Pick 3 real phones popular in Bangladesh (live catalog, Spark caps)
+        id: devs
         if: steps.pre.outputs.run == 'true'
         run: |
           set -uo pipefail
@@ -400,19 +485,35 @@ jobs:
           fi
           head -3 phys.txt > p && mv p phys.txt
           echo "devices:"; cat phys.txt
-      - name: Run the 8 proof flows on the phones (instrumentation)
+          echo "np=$(grep -c . phys.txt || true)" >> "$GITHUB_OUTPUT"
+      # The "[quota nP+0V]" marker in this NAME is what quota_guard.py counts.
+      - name: Run the proof flows on the phones (instrumentation) [quota ${{ steps.devs.outputs.np }}P+0V]
         if: steps.pre.outputs.run == 'true'
+        env:
+          BUCKET_IN: ${{ inputs.testlab_bucket }}
+          BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
         run: |
           set -uo pipefail
           args=()
           while read -r d; do [ -n "$d" ] && args+=(--device "$d"); done < phys.txt
+          # G3: input, else repo variable, else Test Lab's default bucket
+          BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
+          extra=()
+          [ -n "$BUCKET" ] && extra+=(--results-bucket "$BUCKET")
+          echo "results bucket: ${BUCKET:-Test Lab default}"
+          # G1: 45 min = the per-test maximum on physical devices (was 25m)
+          # bash -e: keep going on gcloud's "some failed" (10) so results are still copied
+          rc=0
           gcloud firebase test android run --type instrumentation \
             --app app/build/app/outputs/flutter-apk/app-debug.apk \
             --test app/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
-            "${args[@]}" --timeout 25m --num-flaky-test-attempts 0 \
+            "${args[@]}" --timeout 45m --num-flaky-test-attempts 0 \
             --directories-to-pull /sdcard/Android/data/com.assisto.assisto/files \
-            --format=json > tl_out.json 2> tl_log.txt
-          echo "gcloud exit $?"; cat tl_log.txt | tail -40
+            --results-dir "tl-e2e-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --client-details "matrixLabel=assisto-e2e" \
+            "${extra[@]}" \
+            --format=json > tl_out.json 2> tl_log.txt || rc=$?
+          echo "gcloud exit $rc"; tail -40 tl_log.txt
           URL=$(grep -oE 'https://console\.(developers|cloud)\.google\.com/storage/browser/[^] ]+' tl_log.txt | head -1 || true)
           if [ -n "$URL" ]; then
             GS="gs://${URL#*storage/browser/}"; GS="${GS%/}"
@@ -420,19 +521,57 @@ jobs:
             gcloud storage cp -r "$GS/*" "$REALITY_OUT/testlab/" 2>/dev/null || true
           fi
           cp tl_out.json tl_log.txt "$REALITY_OUT/" || true
-      - name: Proof per phone
+      - name: Proof per phone (per group; run link + board rows, G8)
         if: always() && steps.pre.outputs.run == 'true'
         run: |
           rc=0
+          {
+            echo "## Test Lab instrumentation — run $RUN_URL"
+            echo ""
+            echo "Flows: $TL_GROUPS (REALITY_ONLY=$TL_ONLY), commit ${GITHUB_SHA:0:9}, $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo "Devices:"; sed 's/^/- /' phys.txt 2>/dev/null || true
+            echo ""
+            echo "A row may use this as Test Lab evidence only when its flows are green on EVERY phone"
+            echo "below; write the run link into the row today (TESTLAB_RUN_PLAN.md §5)."
+            echo ""
+          } > tl-summary.md
+          n=0
           for d in "$REALITY_OUT"/testlab/*/; do
             [ -d "$d" ] || continue
+            n=$((n + 1))
             r=$(find "$d" -name results.json -path '*reality*' | head -1)
-            [ -n "$r" ] || { echo "no results.json from $d"; rc=1; continue; }
+            if [ -z "$r" ]; then
+              echo "no results.json from $d"; rc=1
+              echo "- **$(basename "$d")**: no results.json (see TESTLAB_RUN_PLAN.md G7)" >> tl-summary.md
+              continue
+            fi
             mkdir -p "$d/device/reality" && cp "$r" "$d/device/reality/results.json"
-            python3 tools/e2e/proof.py "$d" "$E2E_OUTBOX" "Test Lab $(basename "$d")" || rc=1
+            for g in $TL_GROUPS; do
+              REALITY_ONLY="$g" python3 tools/e2e/proof.py "$d" "$E2E_OUTBOX" "Test Lab $(basename "$d") [$g]" || rc=1
+              cp "$d/e2e_proof.json" "$d/e2e_proof_${g//+/_}.json" 2>/dev/null || true
+              cat "$d/e2e_proof.md" >> tl-summary.md 2>/dev/null || true
+              echo "" >> tl-summary.md
+            done
           done
-          [ -s "$REALITY_OUT/tl_out.json" ] && cat "$REALITY_OUT/tl_out.json" | head -40
+          if [ "$n" = 0 ]; then
+            echo "**No per-phone results came back** (Test Lab log in the 2-day artifact)." >> tl-summary.md
+            rc=1
+          fi
+          cp tl-summary.md "$REALITY_OUT/" || true
+          [ -s "$REALITY_OUT/tl_out.json" ] && head -40 "$REALITY_OUT/tl_out.json"
           exit $rc
+      - name: Upload Test Lab summary (14 days, small)
+        continue-on-error: true  # ghstore: storage quota never fails a green build
+        if: always() && steps.pre.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-testlab-summary
+          path: |
+            tl-summary.md
+            reality_out/testlab/*/e2e_proof*.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload Test Lab evidence
         continue-on-error: true  # ghstore: storage quota never fails a green build
         if: always() && steps.pre.outputs.run == 'true'

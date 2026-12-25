@@ -249,7 +249,24 @@ class _CvBuilderScreenState extends State<CvBuilderScreen> {
     }
   }
 
-  Future<void> _save() async {
+  // h3-rel row 28: ONE save at a time. A second save while one runs (Save,
+  // then Export / Back -> Save before the answer came) joins the running one
+  // — before, both found no row yet and made TWO CVs on the server.
+  Future<void>? _saveRun;
+
+  // h3-rel row 28: the Idempotency-Key of this screen's first create, so a
+  // create whose answer was lost and is sent again is the same row.
+  final String _createKey = 'cv-${DateTime.now().microsecondsSinceEpoch}';
+
+  Future<void> _save() {
+    final running = _saveRun;
+    if (running != null) return running;
+    final run = _saveOnce();
+    _saveRun = run;
+    return run.whenComplete(() => _saveRun = null);
+  }
+
+  Future<void> _saveOnce() async {
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
     final body = _toBody();
@@ -265,7 +282,7 @@ class _CvBuilderScreenState extends State<CvBuilderScreen> {
       if (_recordId != null) {
         await api.updateItem(_cvPath, _recordId!, body);
       } else {
-        final row = await api.createItem(_cvPath, body);
+        final row = await api.createItemOnce(_cvPath, body, _createKey);
         _recordId = (row['id'] as num?)?.toInt();
       }
       _dirty = false;

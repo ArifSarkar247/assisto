@@ -840,6 +840,12 @@ def _produce_reply(user, session, text, lang, history, credout=False, mode=None,
             # earlier turn gets the same tokens every time (prompt cache).
             from .agentcore import trust as _T
             vault = _T.Vault()
+            if user is not None:
+                # h3-rel row 1: the account holder's own name never reaches a
+                # provider either (the profile line, the user's own text, the
+                # Brain summary and earlier turns carry ⟦NAME_n⟧; the reply
+                # gets the real name back)
+                vault.add_names(getattr(user, "name", ""))
             history = vault.mask_request(history=history)[2]
             prev_seen = continued_texts(session) if follow == "continue" else []
             if live is not None:
@@ -1277,8 +1283,39 @@ class ChatSessionDetailView(APIView):
 
     def delete(self, request, sid):
         s = self._get(request, sid)
+        _forget_photo_answers(request.user, s)
         s.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _forget_photo_answers(user, session):
+    """h3-rel row 1: a deleted chat takes its photo answers with it. The
+    chat-vision job of a photo asked in this chat kept the TEXT answer (what
+    Assisto saw in the photo): GET /chat-vision/jobs/<id> still showed it and
+    a new chat sending photo_job=<id> got the deleted photo back into the AI's
+    context. The money fields (funding, credits, cost) stay for the ledger."""
+    try:
+        from .models import PhotoStudioJob
+        ids = set()
+        for meta in session.messages.values_list("meta", flat=True):
+            try:
+                pk = int((meta or {}).get("photo_job") or 0)
+            except (TypeError, ValueError, AttributeError):
+                pk = 0
+            if pk > 0:
+                ids.add(pk)
+        if not ids:
+            return 0
+        n = 0
+        for job in PhotoStudioJob.objects.filter(user=user, pk__in=ids):
+            job.options = {"deleted": True}
+            job.prompt = ""
+            job.save(update_fields=["options", "prompt"])
+            n += 1
+        return n
+    except Exception:  # noqa: BLE001 — never blocks the delete itself
+        log.exception("chat: could not forget the photo answers of a deleted chat")
+        return 0
 
 
 # ---------------------------------------------------------------------------

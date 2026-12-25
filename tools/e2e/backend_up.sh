@@ -19,17 +19,19 @@ if d["failed_critical"]:
     print("::error::e2e seed self-check failed: %s" % d["failed_critical"]); sys.exit(1)
 print("seed_e2e OK")
 PY
-# camflows: a feature E2E may add its own seed (+ self-check) here
-if [ -n "${E2E_EXTRA_SEED:-}" ]; then
-  timeout 300 python manage.py "$E2E_EXTRA_SEED" $S --out "$REALITY_OUT/$E2E_EXTRA_SEED.json"
-  python3 - "$REALITY_OUT/$E2E_EXTRA_SEED.json" <<'PY2'
+# camflows: a feature E2E may add its own seed (+ self-check) here.
+# tl-gaps G1: a Test Lab bundle passes several, comma separated (one name = as before).
+_seeds="${E2E_EXTRA_SEED:-}"
+for EXTRA_SEED in ${_seeds//,/ }; do
+  timeout 300 python manage.py "$EXTRA_SEED" $S --out "$REALITY_OUT/$EXTRA_SEED.json"
+  python3 - "$REALITY_OUT/$EXTRA_SEED.json" <<'PY2'
 import json, sys
 d = json.load(open(sys.argv[1]))
 if d["failed_critical"]:
     print("::error::%s self-check failed: %s" % (sys.argv[1], d["failed_critical"])); sys.exit(1)
 print("extra seed OK")
 PY2
-fi
+done
 # e2e-22-37: the Photo Studio worker process, like production (assisto-photo-worker)
 if [ "${PHOTO_WORKER:-}" = "1" ]; then
   nohup python manage.py photo_worker $S --idle 0.5 > "$REALITY_OUT/photo_worker.log" 2>&1 &

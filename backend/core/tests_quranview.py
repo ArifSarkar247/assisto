@@ -66,6 +66,8 @@ class FakeHttp:
         if "/recitations/" in url and "/by_ayah/" in url:
             return _R(200, {"audio_files": [{"verse_key": "1:1",
                                              "url": "Alafasy/mp3/001001.mp3"}]})
+        if url.endswith("/chapters"):   # qfkeys: the Owner Admin Test lists chapters
+            return _R(200, {"chapters": [{"id": i} for i in range(1, 115)]})
         if url.endswith("/resources/recitations"):
             return _R(200, {"recitations": [
                 {"id": 7, "reciter_name": "Mishari Rashid al-`Afasy", "style": None,

@@ -74,3 +74,10 @@ HALALADZ_API_BASE = "https://hz.invalid"
 # and Django cache (process state outlives the rolled-back rows; with
 # --parallel the tests sharing a worker change from run to run).
 TEST_RUNNER = "core.suite_runner.AssistoTestRunner"
+
+# ops-alerts (24 Dec): tests never probe the live box (API / tracker port /
+# real disk) and never ping the owner's Healthchecks.io URL or email him —
+# tests opt in with override_settings(OPS_LIVE_PROBES=True) + mocked probes.
+OPS_LIVE_PROBES = False
+for _k in ("OPS_DEADMAN_URL", "OWNER_ALERT_EMAIL"):
+    _os.environ.pop(_k, None)
