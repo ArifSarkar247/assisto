@@ -204,6 +204,9 @@ class PriceBeforeUseTests(_Base):
         # Bangla message in the Bangla app
         d = self.post({"text": CONTRACT_BN, "expected_credits": 1}, client=self.c, status=409)
         self.assertIn("দাম বদলেছে", d["message"])
+        self.assertNotRegex(d["message"], r"[0-9]")             # Bangla digits in Bangla text
+        self.assertIn(str(d["credits_needed"]).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")),
+                      d["message"])
 
     def test_short_balance_402_before_any_ai_call(self):
         poor = mk("01711359002", "Poor")

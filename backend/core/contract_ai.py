@@ -102,6 +102,7 @@ _STATES = {
 _STATES["pdf_no_text"] = (OCR_LATER["bn"], OCR_LATER["en"])   # a scan / photo
 
 _BN = re.compile(r"[ঀ-৿]")
+_BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 
 
 class ContractAIError(Exception):
@@ -114,9 +115,11 @@ def message(code, lang, **kw):
     bn, en = _STATES.get(code, _STATES["busy"])
     text = en if lang == "en" else bn
     try:
-        return text % kw if kw else text.replace("%%", "%")
+        out = text % kw if kw else text.replace("%%", "%")
     except (KeyError, TypeError, ValueError):
         return text
+    # Bangla messages carry Bangla digits (১৫ ক্রেডিট, not 15)
+    return out if lang == "en" else out.translate(_BN_DIGITS)
 
 
 # ------------------------------------------------------------ price
@@ -419,7 +422,7 @@ def analyze(user, text, pages, lang, source="text", cont="", dry_run=False, expe
     try:
         with ai.private_logs():
             out, _cost = ai.generate(task=_task(lang, rules, cont), data=text, tier="medium",
-                                     feature=FEATURE, max_tokens=_max_tokens(q["pages"]),
+                                     feature="contract.ai", max_tokens=_max_tokens(q["pages"]),
                                      user=None, pii=True, out_meta=meta)
     except ai.AIUnavailable as e:
         _refund(user, res, "contract_" + e.reason)
