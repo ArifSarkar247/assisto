@@ -243,6 +243,9 @@ JOBS = (
     Job("city_tick", MIN, "* * * * *", via="minute_jobs"),
     # messv2: night-before bazar turn reminder (gated 20:00+, once per turn)
     Job("mess_tick", MIN, "* * * * *", via="minute_jobs"),
+    # vision-5: evening-before push for the owner's official Ramadan start
+    # (gated 16:00 -> quiet hours, once per start); idle = one indexed read
+    Job("ramadan_tick", MIN, "* * * * *", via="minute_jobs"),
     # livemon: read-only daily live health (Play vitals, crashes, 5xx, signups,
     # payments) -> logs/live_monitor_*.{json,txt}; gated: once a day from 06:00
     Job("live_monitor", MIN, "* * * * *", via="minute_jobs"),
@@ -281,6 +284,7 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                # citydata: after nearby; idle = two small reads
                ("city_tick", {"quiet": True}),
                ("mess_tick", {"quiet": True}),   # messv2
+               ("ramadan_tick", {"quiet": True}),   # vision-5
                # geminioff: Gemini 24 h breaker — one check a day while off
                ("gemini_probe", {"quiet": True}),
                # aimoney: ads per AI answer, once a day; idle = one read

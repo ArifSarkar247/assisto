@@ -848,6 +848,57 @@ BN.update({
     "er_link": "খরচ-হিসাবের রেট",
 })
 # ---- /p2plan ----
+# ---- vision-3-5-8 ---- owner panel (Daily info and services): official
+# Ramadan dates + official market prices (TCB / DAM, CSV paste)
+EN.update({
+    "rm_title": "Ramadan — official dates (entered by you)",
+    "rm_note": "On the evening the National Moon Sighting Committee announces it, type the first day of Ramadan (the first fast) and, when known, Eid-ul-Fitr. Until you do, the app shows the dates as \"approximate\". After you save, every phone shows the official date and the 29/30-day sehri-iftar table, and the evening before the first fast (from 16:00 Dhaka until quiet hours) users get one notification. Every change is in the audit log.",
+    "rm_start": "1 Ramadan (first fast)", "rm_eid": "Eid-ul-Fitr (optional)",
+    "rm_src": "Source (e.g. committee announcement, date)",
+    "rm_now": "Users see now:", "rm_official": "official", "rm_approx": "approximate",
+    "ramadan_bad_date": "That is not a valid date.",
+    "ramadan_need_start": "Enter the first day of Ramadan before Eid.",
+    "ramadan_past": "That Ramadan is already over — enter this year's date.",
+    "ramadan_too_far": "That date is too far ahead — please check the year.",
+    "ramadan_eid_range": "Eid must be 29 or 30 days after the first fast.",
+    "op_title": "Official market prices — TCB / DAM (entered by you)",
+    "op_note": "Copy the prices TCB (daily Dhaka retail list) or DAM published and paste them here, one line per item: source,item,unit,min,max,date[,code][,market]. Example: TCB,Rice coarse,per kg,50,55,2026-12-24,rice_coarse,Dhaka. Bangla digits are fine; max may be blank. Codes the cost estimator uses: rice_coarse, lentil, soybean_oil_loose, onion_local, potato, sugar. Never scraped — only what you paste. The price radar and the cost estimator show each price with its source and date; TCB older than 4 days and DAM older than 7 days show as \"may be old\". Every change is in the audit log.",
+    "op_csv": "Paste lines (CSV)", "op_save": "Save prices", "op_list": "Saved prices (newest first)",
+    "op_item": "Item", "op_unit": "Unit", "op_range": "Price (৳)", "op_date": "Date",
+    "op_code": "Code", "op_stale": "may be old", "op_delete": "Delete", "op_none": "No prices entered yet.",
+    "op_line": "Line %d:", "op_saved_n": "lines saved; fix the rest and paste them again.",
+    "op_empty": "Nothing to save — paste at least one line.",
+    "op_bad_source": "the source must be TCB or DAM.", "op_no_item": "the item name is missing.",
+    "op_bad_price": "the price must be a number above 0.", "op_bad_range": "min is higher than max.",
+    "op_bad_date": "the date must look like 2026-12-24.", "op_future_date": "the date is in the future.",
+    "op_too_old": "the date is more than 2 years old.", "op_bad_code": "the code may use only a-z, 0-9 and _.",
+    "op_too_many": "too many lines at once (400 max).", "op_too_few_cells": "it needs at least 6 cells.",
+})
+BN.update({
+    "rm_title": "রমজান — অফিসিয়াল তারিখ (আপনার লেখা)",
+    "rm_note": "জাতীয় চাঁদ দেখা কমিটি যেদিন সন্ধ্যায় ঘোষণা দেবে, সেদিন রমজানের প্রথম দিন (প্রথম রোজা) এবং জানা থাকলে ঈদুল ফিতরের তারিখ লিখুন। না লেখা পর্যন্ত অ্যাপ তারিখকে \"আনুমানিক\" দেখাবে। সেভ করলে সবার ফোনে অফিসিয়াল তারিখ ও ২৯/৩০ দিনের সেহরি-ইফতারের টেবিল আসবে, এবং প্রথম রোজার আগের সন্ধ্যায় (ঢাকা সময় বিকেল ৪টা থেকে চুপ থাকার সময় শুরুর আগে) একবার নোটিফিকেশন যাবে। প্রতিটি পরিবর্তন অডিট লগে থাকে।",
+    "rm_start": "১ রমজান (প্রথম রোজা)", "rm_eid": "ঈদুল ফিতর (ঐচ্ছিক)",
+    "rm_src": "উৎস (যেমন কমিটির ঘোষণা, তারিখ)",
+    "rm_now": "ব্যবহারকারী এখন দেখছেন:", "rm_official": "অফিসিয়াল", "rm_approx": "আনুমানিক",
+    "ramadan_bad_date": "তারিখটি সঠিক নয়।",
+    "ramadan_need_start": "ঈদের আগে রমজানের প্রথম দিন লিখুন।",
+    "ramadan_past": "এই রমজান শেষ হয়ে গেছে — এ বছরের তারিখ দিন।",
+    "ramadan_too_far": "তারিখটি অনেক দূরের — সালটি মিলিয়ে দেখুন।",
+    "ramadan_eid_range": "ঈদ প্রথম রোজার ২৯ বা ৩০ দিন পরে হতে হবে।",
+    "op_title": "অফিসিয়াল বাজারদর — টিসিবি / ডিএএম (আপনার লেখা)",
+    "op_note": "টিসিবি (ঢাকার দৈনিক খুচরা দর) বা ডিএএম যে দাম প্রকাশ করেছে তা কপি করে এখানে পেস্ট করুন, প্রতি লাইনে একটি পণ্য: source,item,unit,min,max,date[,code][,market]। উদাহরণ: TCB,চাল (মোটা),প্রতি কেজি,50,55,2026-12-24,rice_coarse,ঢাকা। বাংলা অঙ্কও চলবে; max খালি রাখা যায়। খরচ-হিসাবে ব্যবহৃত কোড: rice_coarse, lentil, soybean_oil_loose, onion_local, potato, sugar। কোনো সাইট থেকে স্ক্র্যাপ নয় — শুধু আপনি যা পেস্ট করবেন। দাম-রাডার ও খরচ-হিসাব প্রতিটি দাম উৎস ও তারিখসহ দেখায়; ৪ দিনের বেশি পুরোনো টিসিবি ও ৭ দিনের বেশি পুরোনো ডিএএম দামে \"পুরোনো হতে পারে\" লেখা থাকে। প্রতিটি পরিবর্তন অডিট লগে থাকে।",
+    "op_csv": "লাইন পেস্ট করুন (CSV)", "op_save": "দাম সেভ করুন", "op_list": "সেভ করা দাম (নতুনগুলো আগে)",
+    "op_item": "পণ্য", "op_unit": "একক", "op_range": "দাম (৳)", "op_date": "তারিখ",
+    "op_code": "কোড", "op_stale": "পুরোনো হতে পারে", "op_delete": "মুছুন", "op_none": "এখনো কোনো দাম লেখা হয়নি।",
+    "op_line": "লাইন %d:", "op_saved_n": "টি লাইন সেভ হয়েছে; বাকিগুলো ঠিক করে আবার পেস্ট করুন।",
+    "op_empty": "সেভ করার কিছু নেই — অন্তত একটি লাইন পেস্ট করুন।",
+    "op_bad_source": "উৎস হতে হবে TCB বা DAM।", "op_no_item": "পণ্যের নাম নেই।",
+    "op_bad_price": "দাম ০-এর বেশি একটি সংখ্যা হতে হবে।", "op_bad_range": "min, max-এর চেয়ে বেশি।",
+    "op_bad_date": "তারিখ এমন হবে: 2026-12-24।", "op_future_date": "তারিখটি ভবিষ্যতের।",
+    "op_too_old": "তারিখটি ২ বছরের বেশি পুরোনো।", "op_bad_code": "কোডে শুধু a-z, 0-9 ও _ চলবে।",
+    "op_too_many": "একবারে অনেক বেশি লাইন (সর্বোচ্চ ৪০০)।", "op_too_few_cells": "অন্তত ৬টি ঘর লাগবে।",
+})
+# ---- /vision-3-5-8 ----
 
 # ---- d1-photo v2: Owner Admin → Photo Studio ----
 EN.update({

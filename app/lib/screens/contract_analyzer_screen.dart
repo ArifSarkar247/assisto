@@ -554,8 +554,9 @@ class _ContractAnalyzerScreenState extends State<ContractAnalyzerScreen>
           )),
 
       const SizedBox(height: Gap.xl),
-      // key-gated deeper analysis state (honest)
-      const _DeeperAiCard(),
+      // vision-3: the real AI read (server /contract/ai); still behind the
+      // key-seam gate until the owner says yes to the result-card mockup
+      _DeeperAiCard(textOf: () => _text.text.trim()),
       const SizedBox(height: Gap.lg),
       // never-legal-advice disclaimer
       Container(
@@ -660,32 +661,123 @@ class _HonestMarker extends StatelessWidget {
   }
 }
 
-class _DeeperAiCard extends StatelessWidget {
-  const _DeeperAiCard();
+/// vision-3: the DEEPER AI read — POST /contract/ai (core/contract_ai.py).
+/// Tap -> a free price quote (dry_run) -> confirm -> the AI reply with the
+/// server's "not legal advice" line on top. A cut reply shows its complete
+/// part (not charged) + Continue from the cut point. Every failure state is
+/// the server's own honest message (no credits used). Photo / scan OCR is
+/// not offered (the card text says it comes later). Still hidden behind
+/// [kShowKeySeams] — the visible result card waits for the owner's yes.
+class _DeeperAiCard extends StatefulWidget {
+  const _DeeperAiCard({required this.textOf});
+  final String Function() textOf;
+  @override
+  State<_DeeperAiCard> createState() => _DeeperAiCardState();
+}
+
+class _DeeperAiCardState extends State<_DeeperAiCard> {
+  bool _busy = false;
+  String? _answer, _note, _continueAfter;
+
+  Future<Map<String, dynamic>> _post(Map<String, dynamic> body) =>
+      context.read<AppState>().api.postJson('/contract/ai', body);
+
+  Future<void> _run({String? continueAfter}) async {
+    final t = AppLocalizations.of(context);
+    final text = widget.textOf();
+    if (text.isEmpty) return;
+    setState(() => _busy = true);
+    try {
+      if (continueAfter == null) {
+        final q = await _post({'text': text, 'dry_run': true});
+        if (!mounted) return;
+        if (q['ai_state'] != 'quote') {
+          setState(() => _note = '${q['message'] ?? ''}');
+          return;
+        }
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            scrollable: true,
+            title: Text(t.caDeeperTitle),
+            content: Text(t.caAiRun(ld(context, '${q['credits_needed'] ?? ''}'))),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t.cancel)),
+              DsButton(onPressed: () => Navigator.pop(ctx, true), label: t.continueLabel),
+            ],
+          ),
+        );
+        if (ok != true || !mounted) return;
+      }
+      final r = await _post({
+        'text': text,
+        if (continueAfter != null) 'continue_after': continueAfter,
+      });
+      if (!mounted) return;
+      final state = '${r['ai_state'] ?? ''}';
+      final body = '${r['text'] ?? ''}';
+      setState(() {
+        if (state == 'used' || state == 'cut') {
+          _answer = continueAfter == null ? body : '${_answer ?? ''}\n\n$body';
+          _continueAfter = state == 'cut' ? '${r['continue_after'] ?? ''}' : null;
+          _note = state == 'cut' ? '${r['message'] ?? ''}' : null;
+        } else {
+          _note = '${r['message'] ?? ''}';
+        }
+      });
+    } catch (e) {
+      if (mounted) setState(() => _note = serverFailText(t, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!kShowKeySeams) return const SizedBox.shrink(); // truth: no key dead end
     final t = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(Gap.md),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Radii.sm),
-        border: Border.all(color: scheme.ds.border),
-      ),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(Icons.lock_outline_rounded, size: 18, color: scheme.primary),
-        const SizedBox(width: Gap.sm),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t.caDeeperTitle,
-                style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700, height: 1.4)),
-            const SizedBox(height: Gap.xxs),
-            Text(t.caDeeperBody,
-                style: AType.bodySmall.copyWith(color: scheme.ds.muted, height: 1.4)),
-          ]),
+    return InkWell(
+      key: const Key('ca-deeper-ai'),
+      borderRadius: BorderRadius.circular(Radii.sm),
+      onTap: _busy || _answer != null ? null : () => _run(),
+      child: Container(
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Radii.sm),
+          border: Border.all(color: scheme.ds.border),
         ),
-      ]),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.auto_awesome_rounded, size: 18, color: scheme.primary),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.caDeeperTitle,
+                  style: AType.titleSmall.copyWith(fontWeight: FontWeight.w700, height: 1.4)),
+              const SizedBox(height: Gap.xxs),
+              if (_answer != null)
+                SelectableText(_answer!,
+                    key: const Key('ca-deeper-answer'),
+                    style: AType.bodySmall.copyWith(height: 1.5))
+              else
+                Text(_busy ? t.caAiWorking : t.caDeeperBody,
+                    style: AType.bodySmall.copyWith(color: scheme.ds.muted, height: 1.4)),
+              if (_note != null && _note!.isNotEmpty) ...[
+                const SizedBox(height: Gap.xs),
+                Text(_note!,
+                    key: const Key('ca-deeper-note'),
+                    style: AType.bodySmall.copyWith(color: scheme.ds.muted, height: 1.4)),
+              ],
+              if (_continueAfter != null && !_busy)
+                TextButton(
+                  key: const Key('ca-deeper-continue'),
+                  onPressed: () => _run(continueAfter: _continueAfter),
+                  child: Text(t.continueLabel),
+                ),
+            ]),
+          ),
+        ]),
+      ),
     );
   }
 }
