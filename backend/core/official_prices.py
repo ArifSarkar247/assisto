@@ -212,8 +212,13 @@ def merged_view(base, today=None):
         stale = (today - date.fromisoformat(top)).days > STALE_DAYS["TCB" if tcb_dates else "DAM"]
     except ValueError:
         stale = True
+    # 019: every price carries "সূত্র: <body>, <date>" (its own body + date)
+    from . import tcb_prices
+    sl = tcb_prices.source_lines("TCB" if (tcb_dates or base.get("connected")) else "DAM", top)
     out.update({"connected": True, "date": top, "stale": stale,
-                "items": owner_items + file_items, "owner_entries": len(owner_items)})
+                "source_line_bn": sl["bn"], "source_line_en": sl["en"],
+                "items": tcb_prices.with_source_lines(owner_items, "TCB", top) + file_items,
+                "owner_entries": len(owner_items)})
     return out
 
 

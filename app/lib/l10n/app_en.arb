@@ -40306,7 +40306,19 @@
       }
     }
   },
-  "p2CeRateOfficial": "Official price · {source} · {date}",
+  "officialSourceDate": "Source: {source}, {date}",
+  "@officialSourceDate": {
+    "description": "019 TCB/DAM: the source + date line under every official price shown",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "p2CeRateOfficial": "Official price · Source: {source}, {date}",
   "@p2CeRateOfficial": {
     "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
     "placeholders": {
@@ -40318,7 +40330,7 @@
       }
     }
   },
-  "p2CeRateOfficialStale": "Official price · {source} · {date} — may be old",
+  "p2CeRateOfficialStale": "Official price · Source: {source}, {date} — may be old",
   "@p2CeRateOfficialStale": {
     "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
     "placeholders": {

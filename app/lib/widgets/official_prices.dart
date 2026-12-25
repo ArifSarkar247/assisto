@@ -118,6 +118,17 @@ String mbOfficialLine(BuildContext context, OfficialItem o) {
   return t.mbTcbMatchLine(officialRange(o), o.unit, o.name);
 }
 
+/// 019 (owner): every official price shown carries "সূত্র: TCB, <date>" /
+/// "Source: TCB, <date>". An owner-entered price names its own source + date;
+/// a TCB file item takes the list's date ([listDate]). Empty when no date is
+/// known (never a made-up date).
+String officialSourceLine(BuildContext context, OfficialItem o, {String? listDate}) {
+  final date = o.date ?? listDate;
+  if (date == null || date.trim().isEmpty) return '';
+  return AppLocalizations.of(context)
+      .officialSourceDate(o.source ?? 'TCB', officialDate(context, date));
+}
+
 /// The card on the price radar. [data] null = could not load (offline / old
 /// server) — the card then only offers TCB's page, honestly.
 class OfficialPricesCard extends StatelessWidget {
@@ -245,6 +256,12 @@ class _OfficialPricesScreenState extends State<OfficialPricesScreen> {
                         color: ch > 0 ? scheme.error : scheme.onSurfaceVariant,
                         fontWeight: FontWeight.w700)),
             ]),
+            if (officialSourceLine(context, it, listDate: d.date) case final src
+                when src.isNotEmpty) ...[
+              const SizedBox(height: Gap.xxs),
+              Text(src,
+                  style: AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
+            ],
           ]),
         ),
       ));

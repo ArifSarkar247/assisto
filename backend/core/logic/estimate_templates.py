@@ -208,6 +208,13 @@ def _rate(rates, key):
     return {"value": v, "source": str(r["source"]).strip()[:200], "date": str(r["date"])}
 
 
+def _source_line(source, iso_date):
+    """019: "সূত্র: TCB, <date>" / "Source: TCB, <date>" for an official rate."""
+    from core.tcb_prices import source_lines
+    sl = source_lines(source, iso_date)
+    return {"source_line_bn": sl["bn"], "source_line_en": sl["en"]}
+
+
 def compute(tid, inputs, rates=None, lang="bn", official=None):
     """Build the template's lines for these answers.
 
@@ -247,8 +254,9 @@ def compute(tid, inputs, rates=None, lang="bn", official=None):
             "minutes": int(round(t["value"])) if t else None,
             "rate_src": ({"kind": "owner", "source": c["source"], "date": c["date"]}
                          if c else
-                         {"kind": "official", "source": off["source"], "date": off["date"],
-                          "min": off["min"], "max": off["max"], "stale": off["stale"]}
+                         dict({"kind": "official", "source": off["source"], "date": off["date"],
+                               "min": off["min"], "max": off["max"], "stale": off["stale"]},
+                              **_source_line(off["source"], off["date"]))
                          if off else {"kind": "none"}),
             "time_src": ({"kind": "owner", "source": t["source"], "date": t["date"]}
                          if t else {"kind": "none"}),

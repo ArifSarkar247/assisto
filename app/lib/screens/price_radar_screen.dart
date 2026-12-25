@@ -288,6 +288,11 @@ class _PriceRadarScreenState extends State<PriceRadarScreen> {
                 key: ValueKey('mb-official-match-${item.item}'),
                 style: AType.bodySmall.copyWith(
                     fontWeight: FontWeight.w600, color: scheme.ds.muted)),
+            if (officialSourceLine(context, o, listDate: _official?.date) case final src
+                when src.isNotEmpty)
+              Text(src,
+                  key: ValueKey('mb-official-source-${item.item}'),
+                  style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
           ],
           if (item.mixedUnits) ...[
             const SizedBox(height: Gap.sm),

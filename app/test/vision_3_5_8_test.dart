@@ -173,6 +173,27 @@ void main() {
       expect(fileLine, contains('TCB'));
       expect(fileLine, contains('Rice coarse'));
     });
+
+    testWidgets('019: every official price carries "Source: <body>, <date>"', (tester) async {
+      final dam = OfficialItem.fromJson({
+        'name': 'Potato', 'unit': 'per kg', 'group': '', 'min': 25, 'max': 28,
+        'source': 'DAM', 'date': '2026-12-20',
+      })!;
+      final file = OfficialItem.fromJson(
+          {'name': 'Rice coarse', 'unit': 'per kg', 'group': '', 'min': 50, 'max': 55})!;
+      late String damSrc, fileSrc, noDate;
+      await tester.pumpWidget(_wrap(Builder(builder: (c) {
+        damSrc = officialSourceLine(c, dam, listDate: '2026-12-24');
+        fileSrc = officialSourceLine(c, file, listDate: '2026-12-24');
+        noDate = officialSourceLine(c, file);
+        return const SizedBox();
+      })));
+      expect(damSrc, startsWith('Source: DAM, '));
+      expect(damSrc, contains('Dec 20'));   // the row's own date, not the list's
+      expect(fileSrc, startsWith('Source: TCB, '));
+      expect(fileSrc, contains('Dec 24'));
+      expect(noDate, isEmpty);              // never a made-up date
+    });
   });
 
   group('N-3 contract AI card (key-seam gated)', () {
