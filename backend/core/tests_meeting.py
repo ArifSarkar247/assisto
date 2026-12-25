@@ -646,3 +646,41 @@ class MeetingHandTests(_Base):
                                                 topic="meeting.hand").exists())
         self.assertEqual(self.hand(3, mid).status_code, 404)   # outsider
         self.assertEqual(self.hand(1, mid, up=False).json()["up"], False)
+
+
+class MeshCapProofTests(SimpleTestCase):
+    """Owner 24 Dec (mockup 05): the participant cap is the one the headless
+    WebRTC mesh load test PROVED (tools/meshload, meshload.yml), never more.
+    The committed evidence is tools/meshload/RESULT.json (artifact of the
+    named CI run)."""
+
+    def result(self):
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[2] / "tools" / "meshload" / "RESULT.json"
+        if not p.exists():
+            self.fail("tools/meshload/RESULT.json missing (the cap needs its proof)")
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    def test_cap_never_above_the_measured_proof(self):
+        from core.logic import group_call as GC
+        r = self.result()
+        proven = int(r["proven_cap"])
+        self.assertGreaterEqual(proven, 2)
+        self.assertTrue(str(r.get("run") or "").isdigit(), "evidence names its CI run")
+        self.assertLessEqual(GC.MAX_PEOPLE, proven)
+        self.assertLessEqual(M.MAX_PEOPLE, proven)
+        by = {int(x["people"]): x for x in r["results"]}
+        for n, row in by.items():
+            if n <= M.MAX_PEOPLE:
+                self.assertTrue(row["pass"], (n, row.get("fails")))
+        # the full-call texts name the same number
+        self.assertIn(str(GC.MAX_PEOPLE), GC.FULL_EN)
+        bn = str(GC.MAX_PEOPLE).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+        self.assertIn(bn, GC.FULL_BN)
+
+    def test_evidence_used_the_apps_media_and_a_weak_link(self):
+        r = self.result()
+        self.assertLessEqual(r["net"]["up_kbit"], 1500)
+        rows = {int(x["people"]): x for x in r["results"]}
+        self.assertEqual(rows[4]["video_kbps_per_leg"], 150)
+        self.assertEqual(rows[6]["video_kbps_per_leg"], 80)
