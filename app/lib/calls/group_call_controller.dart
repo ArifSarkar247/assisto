@@ -301,6 +301,7 @@ class GroupCallController extends ChangeNotifier {
     this.repairAfter = const Duration(seconds: 10),
     this.quickRepairAfter = const Duration(seconds: 2),
     this.recoverAfter = const Duration(seconds: 4),
+    this.netSettle = const Duration(milliseconds: 1500),
     this.maxRestarts = 3,
   }) : now = now ?? DateTime.now;
 
@@ -342,6 +343,19 @@ class GroupCallController extends ChangeNotifier {
   /// A leg stuck in "disconnected" this long is re-negotiated (ICE restart
   /// with a fresh peer) — poor network / Wi-Fi <-> data, not a dead call.
   final Duration recoverAfter;
+
+  /// h1-nightly (calls2emu run 51623788349, gc3_netdrop 45.8 s > 30 s): when
+  /// a phone comes back from a total drop its radios come up one by one and
+  /// the OS reports cellular -> Wi-Fi -> cellular -> Wi-Fi within seconds.
+  /// Each report re-negotiated EVERY leg at once, so every fresh offer /
+  /// answer was thrown away by the next report before ICE could finish
+  /// (answers g=1, g=2, g=3 all stuck "connecting") and only the 10 s full
+  /// repair got the call back. Now the legs are re-negotiated ONCE, when the
+  /// network has stopped changing for this long (a single switch costs at
+  /// most this much extra).
+  final Duration netSettle;
+  Timer? _netTimer;
+  bool _netBackPending = false;
   final int maxRestarts;
 
   GroupCallPhase phase = GroupCallPhase.joining;
@@ -1071,12 +1085,21 @@ class GroupCallController extends ChangeNotifier {
     // path is gone; re-negotiate them all NOW (the 1:1 call does the same)
     // instead of a 10-30 s silent freeze until ICE gives up.
     if (changed && isLive) {
-      for (final leg in _legs.values.toList()) {
-        // a fresh network = a fresh budget: restarts spent while offline
-        // (every attempt failed to even leave the phone) do not count
-        if (back) leg.restarts = 0;
-        _renegotiate(leg);
-      }
+      _netBackPending = _netBackPending || back;
+      _netTimer?.cancel();
+      _netTimer = Timer(netSettle, () {
+        _netTimer = null;
+        final wasBack = _netBackPending;
+        _netBackPending = false;
+        if (_netLost || !isLive || isEnded || _disposed) return;
+        log.add('net settled ${_netKind ?? ''}');
+        for (final leg in _legs.values.toList()) {
+          // a fresh network = a fresh budget: restarts spent while offline
+          // (every attempt failed to even leave the phone) do not count
+          if (wasBack) leg.restarts = 0;
+          _renegotiate(leg);
+        }
+      });
     }
     _notify();
   }
@@ -1173,6 +1196,7 @@ class GroupCallController extends ChangeNotifier {
     endReason = reason;
     log.add('end ${reason.name}');
     _quickRepair?.cancel();
+    _netTimer?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     await _evSub?.cancel();
@@ -1208,6 +1232,7 @@ class GroupCallController extends ChangeNotifier {
     if (!isEnded) unawaited(leave());
     _disposed = true;
     _quickRepair?.cancel();
+    _netTimer?.cancel();
     _poll?.cancel();
     _statsTimer?.cancel();
     super.dispose();

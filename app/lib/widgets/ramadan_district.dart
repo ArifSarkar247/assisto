@@ -24,6 +24,18 @@ class RamadanDistrict {
   String name(BuildContext c) => _bn(c) ? bn : en;
 }
 
+/// h1-nightly (run 51623774187, qr3): the server's times and month table are
+/// dated by the BANGLADESH calendar day (Asia/Dhaka, UTC+6, no DST). The
+/// offline fallback used the phone's own local date, so on a phone whose
+/// clock zone is not Dhaka (a CI emulator on UTC, a traveller, a phone with a
+/// wrong zone) between 18:00 UTC and midnight UTC the saved table had no row
+/// for "today" and the screen showed "couldn't fetch" instead of the saved
+/// times. This is that Dhaka calendar day for [now] (default: the clock).
+DateTime ramadanDhakaToday([DateTime? now]) {
+  final d = (now ?? DateTime.now()).toUtc().add(const Duration(hours: 6));
+  return DateTime(d.year, d.month, d.day);
+}
+
 /// Phone-side cache. Everything is the server's own answer, saved as-is.
 class RamadanCache {
   static const _kDistrict = 'ramadan_district_v1';
@@ -100,6 +112,7 @@ class RamadanCache {
 
   /// Offline fallback: today's row of the saved month table (same district),
   /// else the last saved answer. Null when nothing was ever saved.
+  /// [today] is the Bangladesh calendar day (see [ramadanDhakaToday]).
   static Future<Map<String, dynamic>?> offlineTimes(DateTime today) async {
     final iso = DateFormat('yyyy-MM-dd').format(today);
     final m = await month();
@@ -320,7 +333,7 @@ Future<void> showRamadanMonth(
       .whereType<Map>()
       .toList();
   final name = _bn(context) ? '${month['name_bn'] ?? ''}' : '${month['name_en'] ?? ''}';
-  final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  final today = DateFormat('yyyy-MM-dd').format(ramadanDhakaToday()); // h1-nightly: the server's Dhaka day
   return showAppSheet<void>(
     context: context,
     isScrollControlled: true,

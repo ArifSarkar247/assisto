@@ -124,6 +124,7 @@ BOARD = {
     # restore (row 50) (e2e.yml group=start+chanlink)
     "cx1_channels": [48], "cx2_view_once": [48], "cx3_linked_devices": [50],
     "cx4_backup_restore": [50],
+    "cx5_community_join": [48],   # h1-nightly: community join by invite link + admin approval
     # linkchan: the same rows on TWO emulators, the real app on both
     # (linkchan2emu.yml; e2e.yml group=start+lk2emu)
     "lk2_link": [50], "lk2_unlink": [50], "lk2_channels": [48],
