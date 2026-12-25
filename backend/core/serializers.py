@@ -389,7 +389,7 @@ class DocumentSerializer(serializers.ModelSerializer):
             sealed = bool(attrs.get("e2e"))
         if sealed:
             req = self.context.get("request")
-            if inst is None and not vault_e2e.enabled(getattr(req, "user", None)):
+            if inst is None and not vault_e2e.sealed_upload_ok(getattr(req, "user", None)):
                 raise serializers.ValidationError({"e2e": ["not switched on"]})
             err = vault_e2e.validate_sealed(attrs, creating=inst is None)
             if err:

@@ -24,6 +24,12 @@ import '../vault/vault_e2e_screen.dart';
 import '../vault/vault_share_sheet.dart';
 import '../feature_flags.dart' show FeatureFlags;
 import '../vault/vault_lock.dart';
+import '../vault/vault_backup.dart';
+import '../vault/vault_local.dart';
+import '../vault/vault_move.dart';
+import '../vault/vault_move_sheet.dart';
+import '../vault/vault_reminders.dart';
+import '../notifications.dart' show Notifications;
 import '../vault/vault_lock_view.dart';
 import '../vault/vault_offline.dart';
 import '../vault/vault_recovery_screen.dart';
@@ -43,6 +49,24 @@ int vaultDaysLeft(DateTime expiry, DateTime now) =>
         .difference(DateTime.utc(now.year, now.month, now.day))
         .inDays;
 
+/// design-1-batch-c (owner 43): (expired, ending within 90 days) from the
+/// papers the phone already has — no server call, so the "Needs renewing"
+/// card also shows from the offline copy.
+(int, int) vaultRenewCounts(List<Map<String, dynamic>> docs, DateTime now) {
+  var expired = 0, soon = 0;
+  for (final d in docs) {
+    final e = DateTime.tryParse('${d['expiry_date'] ?? ''}');
+    if (e == null) continue;
+    final left = vaultDaysLeft(e, now);
+    if (left < 0) {
+      expired++;
+    } else if (left <= 90) {
+      soon++;
+    }
+  }
+  return (expired, soon);
+}
+
 /// rel-39: why adding a document failed, in the user's words (no internet /
 /// storage full / our server / could not save) — never the raw exception.
 String vaultUploadFailText(AppLocalizations t, Object e) {
@@ -61,6 +85,15 @@ class VaultScreen extends StatefulWidget {
   final VaultBackend? backend;
   final OtpBackend? otpBackend;
   final SecureScreen secure;
+
+  /// vault-phone-first (owner 017) seams: null = the feature switch
+  /// `vault_phone_first` decides; tests force it and inject fakes.
+  final bool? phoneFirst;
+  final VaultLocal? local;
+  final VaultMoveBackend? moveBackend;
+  final VaultBackupBackend? backupBackend;
+  final VaultBackup? backup;
+  final VaultReminderSink? reminderSink;
   const VaultScreen(
       {super.key,
       this.previewUnlocked = false,
@@ -68,7 +101,13 @@ class VaultScreen extends StatefulWidget {
       this.offline,
       this.backend,
       this.otpBackend,
-      this.secure = const ChannelSecureScreen()});
+      this.secure = const ChannelSecureScreen(),
+      this.phoneFirst,
+      this.local,
+      this.moveBackend,
+      this.backupBackend,
+      this.backup,
+      this.reminderSink});
   static int _handoffs = 0;
 
   /// rel-39: a camera / gallery / share / open-with hand-off started from the
@@ -103,6 +142,25 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
   VaultE2EBackend get _e2eBackend =>
       _e2eCache ??= ApiVaultE2EBackend(context.read<AppState>().api);
   bool get _e2eFlag => FeatureFlags.instance.isOn('vault_e2e');
+
+  // vault-phone-first (owner 017): the documents live encrypted ON THIS
+  // PHONE; the server is only asked about old copies to move and, when the
+  // user turned it on, the end-to-end backup.
+  bool get _phoneFirst => widget.phoneFirst ?? FeatureFlags.instance.isOn('vault_phone_first');
+  late final VaultLocal _local = widget.local ?? VaultLocal.instance;
+  late final VaultBackup _backup = widget.backup ?? VaultBackup.instance;
+  VaultMoveBackend? _moveCache;
+  VaultMoveBackend get _moveBackend =>
+      _moveCache ??= widget.moveBackend ?? ApiVaultMoveBackend(context.read<AppState>().api);
+  VaultBackupBackend? _backupCache;
+  VaultBackupBackend get _backupBackend =>
+      _backupCache ??= widget.backupBackend ?? ApiVaultBackupBackend(context.read<AppState>().api);
+  VaultMove get _move => VaultMove(local: _local, backend: _moveBackend);
+  List<Map<String, dynamic>> _serverPending = const [];
+  int _remoteBackups = 0;
+  bool _backupOn = false;
+  bool _movePromptShown = false;
+  bool _moving = false;
 
   _Gate _gateState = _Gate.checking;
   String? _gateNotice;
@@ -201,6 +259,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       _offline.index().timeout(_localWait, onTimeout: () => <int, OfflineEntry>{});
 
   Future<void> _load() async {
+    if (_phoneFirst) return _loadLocal();
     setState(() {
       _loading = true;
       _error = false;
@@ -241,6 +300,228 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
     }
     if (mounted) setState(() => _loading = false);
     unawaited(_refreshLocal());
+  }
+
+  // ------------------------------------------------------------ phone-first
+  /// vault-phone-first: the list is the phone's own encrypted store — it
+  /// shows with no internet, and nothing is fetched to draw it.
+  Future<void> _loadLocal({bool quiet = false}) async {
+    if (!quiet) {
+      setState(() {
+        _loading = true;
+        _error = false;
+      });
+    }
+    try {
+      _docs = await _local.list();
+    } catch (_) {
+      _docs = [];
+    }
+    _offlineMode = false;
+    _backupOn = await _backup.isOn();
+    if (!mounted) return;
+    setState(() => _loading = false);
+    unawaited(_applyReminders());
+    if (!quiet && !widget.previewUnlocked) unawaited(_checkServer());
+  }
+
+  /// Renewal reminders: planned here, on the phone, from the phone's copy;
+  /// the phone's own alarms fire them (no internet, no server).
+  Future<void> _applyReminders() async {
+    if (!mounted) return;
+    final t = AppLocalizations.of(context);
+    String days(int n) => fmtInt(context, n);
+    try {
+      await VaultReminders(sink: widget.reminderSink ?? const _NotifReminderSink())
+          .apply(_docs, (r) {
+        final type = vaultTypeOf(r.docType).label(t);
+        return (
+          title: t.vpfRemindTitle,
+          body: r.stage == 0 ? t.vpfRemindToday(type) : t.vpfRemindBody(type, days(r.stage)),
+        );
+      });
+    } catch (_) {}
+  }
+
+  /// Old server copies waiting to move + backup copies (online only; a
+  /// failure just means "ask next time").
+  Future<void> _checkServer() async {
+    try {
+      final all = await _moveBackend.serverDocs();
+      if (!mounted) return;
+      setState(() {
+        _serverPending = [for (final d in all) if (d['e2e'] != true && d['id'] is int) d];
+        _remoteBackups = all.where((d) => d['e2e'] == true).length;
+      });
+    } catch (_) {
+      return;
+    }
+    if (_backupOn) {
+      final n = await _backup.sync(_local, _backupBackend);
+      if (n > 0 && mounted) unawaited(_loadLocal(quiet: true));
+    }
+    if (_serverPending.isNotEmpty && !_movePromptShown && mounted) {
+      _movePromptShown = true;
+      await _offerMove();
+    }
+  }
+
+  /// "Move my documents to this phone": copy (checked) -> the user's own
+  /// confirm -> the server deletes its copy -> we say so.
+  Future<void> _offerMove() async {
+    if (_moving || _serverPending.isEmpty) return;
+    final t = AppLocalizations.of(context);
+    final pend = List<Map<String, dynamic>>.from(_serverPending);
+    var allHere = true;
+    for (final d in pend) {
+      final have = await _local.bySource(d['id'] as int);
+      if (have == null) allHere = false;
+    }
+    if (!mounted) return;
+    _moving = true;
+    try {
+      List<int> copied;
+      var failed = 0;
+      if (!allHere) {
+        final choice = await showVaultMoveSheet(context, count: pend.length, backupOn: _backupOn);
+        if (choice == null || !mounted) return;
+        if (choice.backup && !_backupOn) await _turnOnBackup();
+        if (!mounted) return;
+        final res = await runVaultMoveProgress(
+            context, pend.length, (p) => _move.copyAll(pend, onProgress: p));
+        copied = res.copied;
+        failed = res.failed.length;
+        await _loadLocal(quiet: true);
+      } else {
+        copied = [for (final d in pend) d['id'] as int];
+      }
+      if (!mounted || copied.isEmpty) {
+        if (mounted && failed > 0) _snack(t.vpfMoveFailedSome(fmtInt(context, failed)));
+        return;
+      }
+      if (_backupOn) await _backup.sync(_local, _backupBackend);
+      if (!mounted) return;
+      final yes = await showVaultDeleteServerDialog(context, count: copied.length, backupOn: _backupOn);
+      if (!mounted) return;
+      if (!yes) {
+        _snack(t.vpfKeptNote);
+        return;
+      }
+      final deleted = await _move.deleteServerCopies(copied, userConfirmed: true);
+      for (final sid in deleted) {
+        await _offline.remove(sid);          // the old "available offline" copy goes too
+      }
+      if (!mounted) return;
+      setState(() => _serverPending = [
+            for (final d in _serverPending) if (!deleted.contains(d['id'])) d
+          ]);
+      await showVaultMovedDoneDialog(context,
+          deleted: deleted.length, backupOn: _backupOn, failed: failed + copied.length - deleted.length);
+    } finally {
+      _moving = false;
+      if (mounted) unawaited(_loadLocal(quiet: true));
+    }
+  }
+
+  Future<bool> _turnOnBackup() async {
+    final t = AppLocalizations.of(context);
+    final pass = await showVaultPassphraseDialog(context);
+    if (pass == null || !mounted) return false;
+    try {
+      await _backup.turnOn(pass, _backupBackend);
+    } catch (_) {
+      if (mounted) _snack(t.vpfBackupFailed);
+      return false;
+    }
+    if (!mounted) return true;
+    setState(() => _backupOn = true);
+    unawaited(_backup.sync(_local, _backupBackend).then((_) => _loadLocal(quiet: true)));
+    return true;
+  }
+
+  Future<void> _setBackup(bool on) async {
+    if (on) {
+      await _turnOnBackup();
+      return;
+    }
+    final del = await showVaultBackupOffDialog(context);
+    if (del == null || !mounted) return;
+    try {
+      await _backup.turnOff(_local, _backupBackend, deleteServerCopies: del);
+    } catch (e) {
+      if (mounted) _snack(honestFailText(AppLocalizations.of(context), e));
+    }
+    if (mounted) await _loadLocal(quiet: true);
+  }
+
+  Future<void> _restore() async {
+    final t = AppLocalizations.of(context);
+    final pass = await showVaultPassphraseDialog(context, restore: true);
+    if (pass == null || !mounted) return;
+    final r = await _backup.restore(pass, _local, _backupBackend);
+    if (!mounted) return;
+    switch (r.outcome) {
+      case VaultRestoreOutcome.restored:
+        _snack(t.vpfRestored(fmtInt(context, r.restored)));
+      case VaultRestoreOutcome.wrongPassphrase:
+        _snack(t.vpfRestoreWrong);
+      case VaultRestoreOutcome.noBackup:
+      case VaultRestoreOutcome.failed:
+        _snack(t.checkInternetRetry);
+    }
+    await _loadLocal(quiet: true);
+  }
+
+  List<Widget> _phoneFirstCards(AppLocalizations t) {
+    final ds = Theme.of(context).colorScheme.ds;
+    return [
+      if (_serverPending.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.sm),
+          child: DsCard(
+            key: const Key('vault_move_pending'),
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(Icons.cloud_download_rounded, color: ds.primaryInk),
+              title: Text(t.vpfPendingCard(fmtInt(context, _serverPending.length))),
+              subtitle: Text(t.vpfMoveTitle),
+              trailing: TextButton(
+                  key: const Key('vault_move_pending_go'),
+                  onPressed: _moving ? null : _offerMove,
+                  child: Text(t.vpfPendingMove)),
+            ),
+          ),
+        ),
+      if (_docs.isEmpty && _remoteBackups > 0 && !_backupOn)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Gap.sm),
+          child: DsCard(
+            key: const Key('vault_restore_card'),
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(Icons.settings_backup_restore_rounded, color: ds.primaryInk),
+              title: Text(t.vpfRestoreCard),
+              trailing: TextButton(onPressed: _restore, child: Text(t.vpfRestoreNow)),
+            ),
+          ),
+        ),
+      Padding(
+        padding: const EdgeInsets.only(bottom: Gap.sm),
+        child: DsCard(
+          key: const Key('vault_backup_card'),
+          padding: EdgeInsets.zero,
+          child: SwitchListTile(
+            key: const Key('vault_backup_switch'),
+            secondary: Icon(_backupOn ? Icons.cloud_done_rounded : Icons.phone_android_rounded,
+                color: ds.primaryInk),
+            title: Text(t.vpfBackupTitle),
+            subtitle: Text(_backupOn ? t.vpfBackupOn : t.vpfBackupOff),
+            value: _backupOn,
+            onChanged: widget.previewUnlocked ? null : _setBackup,
+          ),
+        ),
+      ),
+    ];
   }
 
   /// Offline badges + the recovery-code nudge: local reads AFTER the list is
@@ -332,6 +613,11 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
 
   Future<File?> _downloadFile(Map<String, dynamic> doc) async {
     final id = doc['id'] as int;
+    if (_phoneFirst) {
+      final local = await _local.openFile(id);
+      if (local == null) return null;
+      return VaultTemp.write('vault_share_$id', local, sniffMime(local));
+    }
     final raw = await context.read<AppState>().api.getBytes('/documents/$id/file');
     final bytes = await _plainBytes(doc, raw); // p3docs: decrypt a sealed one
     if (bytes == null) return null;
@@ -351,6 +637,17 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
     final id = doc['id'] as int;
     final nav = Navigator.of(context);
     final title = '${doc['title'] ?? ''}';
+    if (_phoneFirst) {
+      final bytes = await _local.openFile(id);
+      if (!mounted) return;
+      if (bytes == null) {
+        _snack(t.vaultNoFileAttached);
+        return;
+      }
+      nav.push(MaterialPageRoute(
+          builder: (_) => VaultViewer(bytes: bytes, title: title, fromOfflineCopy: true)));
+      return;
+    }
     if (_offlineIds.contains(id)) {
       final saved = await _offline.openFile(id);
       final bytes = saved == null ? null : await _plainBytes(doc, saved);
@@ -416,6 +713,20 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
 
   Future<void> _setAlerts(Map<String, dynamic> doc, bool on) async {
     final t = AppLocalizations.of(context);
+    if (_phoneFirst) {
+      final ok = await _local.update(doc['id'] as int, {
+        'expiry_alerts': on,
+        if (doc['backup_id'] != null) 'backup_stale': true,
+      });
+      if (!mounted) return;
+      if (!ok) {
+        _snack(t.vpfSaveFailed);
+        return;
+      }
+      setState(() => doc['expiry_alerts'] = on);
+      unawaited(_applyReminders());
+      return;
+    }
     try {
       final meta = doc['_sealed'];
       if (doc['e2e'] == true && meta is Map && meta['expiry'] != null) {
@@ -450,6 +761,21 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       ),
     );
     if (ok != true || !mounted) return;
+    if (_phoneFirst) {
+      await _local.remove(doc['id'] as int);
+      final b = doc['backup_id'];
+      if (b is int) {
+        // the user deleted the document: its backup copy goes too (later,
+        // when there is internet)
+        try {
+          await _backupBackend.deleteDoc(b);
+        } catch (_) {
+          await _backup.queueDelete(b);
+        }
+      }
+      if (mounted) await _loadLocal(quiet: true);
+      return;
+    }
     try {
       await context.read<AppState>().api.deleteDocument(doc['id'] as int);
       await _offline.remove(doc['id'] as int);
@@ -476,7 +802,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
     DateTime? expiry;
     String? filePath;
     // p3docs: end-to-end lock this document (default ON once the lock is open)
-    final canSeal = _e2eFlag && VaultE2E.instance.unlocked;
+    final canSeal = !_phoneFirst && _e2eFlag && VaultE2E.instance.unlocked;
     var seal = canSeal;
     final details = <String, TextEditingController>{};
     final detailDates = <String, DateTime?>{};
@@ -613,6 +939,31 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       final noteStr = free.text.trim();
       try {
         final expiryStr = expiry != null ? DateFormat('yyyy-MM-dd').format(expiry!) : null;
+        if (_phoneFirst) {
+          // vault-phone-first: encrypted on THIS phone; nothing is uploaded
+          // unless the user turned the end-to-end backup on.
+          final fp = filePath;
+          final bytes = fp == null ? null : await File(fp).readAsBytes();
+          final saved = await _local.add({
+            'title': title.text.trim(),
+            'doc_type': type,
+            'expiry_date': expiryStr,
+            'details': cleaned,
+            'note': noteStr,
+            'expiry_alerts': true,
+          }, bytes);
+          await VaultTemp.discardPicked(filePath);
+          if (!mounted) return;
+          if (saved == null) {
+            _snack(AppLocalizations.of(context).vpfSaveFailed);
+            return;
+          }
+          await _loadLocal(quiet: true);
+          if (_backupOn) {
+            unawaited(_backup.sync(_local, _backupBackend).then((_) => _loadLocal(quiet: true)));
+          }
+          return;
+        }
         if (seal && VaultE2E.instance.unlocked) {
           // p3docs: sealed on THIS phone; the server gets ciphertext only.
           final fp = filePath;
@@ -721,6 +1072,16 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
             Text(decoded.note),
           ],
           const SizedBox(height: Gap.md),
+          // vault-phone-first: every document already lives on this phone
+          if (_phoneFirst)
+            ListTile(
+              key: const Key('vault_on_phone_row'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.offline_pin_rounded),
+              title: Text(t.vpfOnPhone),
+              subtitle: Text(t.vpfOnPhoneSub),
+            )
+          else
           // vault100: keep an encrypted copy on this phone (opens offline)
           SwitchListTile(
             key: const Key('vault_offline_switch'),
@@ -760,7 +1121,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
                 key: const Key('vault_view'),
                 onPressed: () { Navigator.pop(ctx); _viewFile(doc); },
                 icon: const Icon(Icons.visibility_rounded), label: Text(t.view)),
-            if (_e2eFlag && doc['file_url'] != null)
+            if (_e2eFlag && !_phoneFirst && doc['file_url'] != null)
               FilledButton.tonalIcon(
                 key: const Key('vault_share_link'),
                 onPressed: () {
@@ -963,6 +1324,45 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
       child: Text(t, style: AType.labelSmall.copyWith(color: Brand.onTint(context, c))));
   }
 
+  /// design-1-batch-c: one line at the top when papers need renewing —
+  /// expired, or ending within 90 days (before, only a small pale badge on
+  /// each row said so).
+  Widget? _renewCard(AppLocalizations t) {
+    final (expired, soon) = vaultRenewCounts(_docs, DateTime.now());
+    if (expired == 0 && soon == 0) return null;
+    final ds = Theme.of(context).colorScheme.ds;
+    final danger = expired > 0;
+    final ink = danger ? ds.dangerInk : Brand.warnInk(context);
+    final lines = [
+      if (expired > 0) t.dbcVaultExpiredN(fmtInt(context, expired)),
+      if (soon > 0) t.dbcVaultSoonN(fmtInt(context, soon)),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: Container(
+        key: const Key('vault_renew_card'),
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          color: danger ? ds.dangerBg : Brand.warning.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: Border.all(color: danger ? ds.dangerBorder : Brand.warning.withValues(alpha: 0.5)),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.event_busy_rounded, color: ink),
+          const SizedBox(width: Gap.sm),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.dbcVaultRenewTitle,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(color: ink, fontWeight: FontWeight.w800)),
+              Text(lines.join(' · '),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: ds.text)),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+
   // ------------------------------------------------------------------ build
   /// p3docs: the end-to-end lock's state at the top of the list.
   Widget _e2eCard(AppLocalizations t) {
@@ -1066,8 +1466,15 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
           ? const SkeletonList()
           : _error
               ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.cloud_off_rounded, danger: true, title: t.loadFailed, benefit: honestFailText(t, _failCause, otherwise: t.checkInternetRetry), actionLabel: t.retry, onAction: _load)])
+              : _docs.isEmpty && _phoneFirst
+                  ? ListView(padding: const EdgeInsets.all(Gap.lg), children: [
+                      ..._phoneFirstCards(t),
+                      DsEmptyState(icon: Icons.folder_open_rounded, title: t.vaultEmptyTitle, benefit: t.vaultEmptyMessage, actionLabel: t.dbcVaultAddFirst, onAction: _add, actionKey: const Key('vault_add_first')),
+                    ])
               : _docs.isEmpty
-                  ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.folder_open_rounded, title: t.vaultEmptyTitle, benefit: t.vaultEmptyMessage, actionLabel: _e2eFlag ? t.vaultE2eTitle : null, onAction: _e2eFlag ? _openE2E : null, actionKey: const Key('vault_e2e_empty'))])
+                  // design-1-batch-c: with the end-to-end lock off the empty
+                  // vault had no button at all — now "Add your first paper"
+                  ? ListView(shrinkWrap: true, padding: const EdgeInsets.all(Gap.lg), children: [DsEmptyState(icon: Icons.folder_open_rounded, title: t.vaultEmptyTitle, benefit: t.vaultEmptyMessage, actionLabel: _e2eFlag ? t.vaultE2eTitle : t.dbcVaultAddFirst, onAction: _e2eFlag ? _openE2E : (_offlineMode ? () => _snack(t.vaultNeedInternet) : _add), actionKey: _e2eFlag ? const Key('vault_e2e_empty') : const Key('vault_add_first'))])
                   : RefreshIndicator(
                       onRefresh: _load,
                       child: ListView(
@@ -1082,21 +1489,40 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
                             )),
                         if (!_offlineMode && !_hasRecoveryCode && !_nudgeDismissed && !widget.previewUnlocked)
                           _nudge(t),
-                        if (_e2eFlag && !_offlineMode) _e2eCard(t),
+                        if (_e2eFlag && !_offlineMode && !_phoneFirst) _e2eCard(t),
+                        if (_phoneFirst) ..._phoneFirstCards(t),
+                        if (_query.isEmpty) ...[_renewCard(t)].whereType<Widget>(),
                         for (final doc in filtered)
-                          DsCard(padding: EdgeInsets.zero, child: ListTile(
-                            minVerticalPadding: Gap.sm,
+                          Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(padding: EdgeInsets.zero, child: ListTile(
+                            minVerticalPadding: Gap.md,
                             onTap: () => _openDoc(doc),
-                            leading: Icon(doc['_e2e_locked'] == true
-                                ? Icons.lock_rounded
-                                : vaultTypeOf(doc['doc_type']).icon),
+                            // design-1-batch-c: the paper's symbol on a tinted
+                            // square (a bare grey icon before)
+                            leading: Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).colorScheme.ds.primarySoft,
+                                borderRadius: BorderRadius.circular(DsRadius.card),
+                              ),
+                              child: Icon(
+                                  doc['_e2e_locked'] == true
+                                      ? Icons.lock_rounded
+                                      : vaultTypeOf(doc['doc_type']).icon,
+                                  color: Theme.of(context).colorScheme.ds.primaryInk),
+                            ),
                             title: Text(doc['_e2e_locked'] == true
                                 ? t.vaultE2eLockedTitle
-                                : '${doc['title'] ?? ''}'),
+                                : '${doc['title'] ?? ''}',
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                             subtitle: Wrap(spacing: Gap.sm, runSpacing: Gap.xs,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                Text(vaultTypeOf(doc['doc_type']).label(t)),
+                                // design-1-batch-c: the kind only when it says
+                                // more than the name ("Passport / Passport")
+                                if (vaultTypeOf(doc['doc_type']).label(t).trim().toLowerCase() !=
+                                    '${doc['title'] ?? ''}'.trim().toLowerCase())
+                                  Text(vaultTypeOf(doc['doc_type']).label(t)),
                                 if (_expiryBadge(doc['expiry_date']) != null)
                                   _expiryBadge(doc['expiry_date'])!,
                                 if (doc['e2e'] == true)
@@ -1111,9 +1537,20 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
                                   ),
                               ]),
                             trailing: const Icon(Icons.chevron_right_rounded),
-                          )),
+                          ))),
                       ],
                     )),
     );
   }
+}
+
+
+/// vault-phone-first: the phone's own alarms (core Notifications).
+class _NotifReminderSink implements VaultReminderSink {
+  const _NotifReminderSink();
+  @override
+  Future<void> schedule(String localId, String title, String body, DateTime when) =>
+      Notifications.schedule(localId, title, body, when);
+  @override
+  Future<void> cancel(String localId) => Notifications.cancel(localId);
 }

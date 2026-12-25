@@ -159,6 +159,7 @@ const Map<String, bool> kFeatureDefaults = {
   'booking': false,
   // p3docs (3 Nov): Documents end-to-end lock + expiring share links.
   'vault_e2e': false,
+  'vault_phone_first': false,
   // safeplans (3 Nov): Child / Safe Family / School Safe plans.
   'safe_plans': false,
   // carecall (4 Nov): Care Call - family care reminder call, LIVE for 8 Nov.

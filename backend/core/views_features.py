@@ -26,6 +26,10 @@ MIN_BUILD = {
     # testing only — builds newer than production 10439 — until the owner
     # promotes a build to production.
     "career_plus": 10440,
+    # owner 017 (25 Dec): the phone-first vault ships to internal + closed
+    # testing first — the first build with its app code (lead: bump to the
+    # real first build number when the branch merges).
+    "vault_phone_first": 10446,
 }
 
 

@@ -1563,6 +1563,11 @@ final mocks = <Mock>[
   const Mock('22_share_signal_wide', shareSignalNew,
       variants: [('bn', Brightness.light), ('en', Brightness.dark)],
       size: Size(1000, 760)),
+  // 77: vault-phone-first (owner 017) — "move my documents to this phone"
+  // (before | after), the user's own delete confirm, the done note.
+  const Mock('77_vault_move_prompt', vaultMovePrompt, size: Size(720, 800)),
+  const Mock('77_vault_move_confirm', vaultMoveConfirm),
+  const Mock('77_vault_move_done', vaultMoveDone),
 ];
 
 // ---------------------------------------------------------- 19 family ledger
@@ -2034,3 +2039,212 @@ void main() {
     }
   }
 }
+
+
+// ---------------------------------------------------------- 77 vault phone-first
+
+Widget _vaultDocCard(BuildContext c, IconData icon, String title, String sub, Widget? badge) {
+  final t = DsTokens.of(c);
+  return Padding(
+    padding: const EdgeInsets.only(bottom: Gap.sm),
+    child: DsCard(
+      padding: const EdgeInsets.all(Gap.md),
+      child: Row(children: [
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(DsRadius.card)),
+          child: Icon(icon, color: t.primaryInk),
+        ),
+        const SizedBox(width: Gap.md),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title,
+                style: Theme.of(c).textTheme.titleMedium?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Wrap(spacing: Gap.sm, runSpacing: Gap.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              _body(c, sub, muted: true, small: true),
+              if (badge != null) badge,
+            ]),
+          ]),
+        ),
+        Icon(Icons.chevron_right_rounded, color: t.muted),
+      ]),
+    ),
+  );
+}
+
+List<Widget> _vaultDocs(BuildContext c, bool bn) => [
+      _vaultDocCard(c, Icons.flight_rounded, s(bn, 'পাসপোর্ট (নমুনা)', 'Passport (sample)'),
+          s(bn, 'মেয়াদ ১ ফেব ২০২৭', 'Expires 1 Feb 2027'), _pill(c, s(bn, '৩৮ দিন বাকি', '38 days left'), tone: 'warn')),
+      _vaultDocCard(c, Icons.badge_rounded, s(bn, 'জাতীয় পরিচয়পত্র', 'National ID'), 'NID', null),
+      _vaultDocCard(c, Icons.receipt_long_rounded, s(bn, 'TIN সার্টিফিকেট', 'TIN certificate'),
+          s(bn, 'সার্টিফিকেট', 'Certificate'), null),
+    ];
+
+Widget _vaultList(BuildContext c, bool bn, {required List<Widget> top}) => _page(c, bn,
+    title: s(bn, 'ডকুমেন্টস', 'Documents'),
+    actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.search_rounded)),
+      IconButton(onPressed: () {}, icon: const Icon(Icons.shield_outlined))],
+    children: [...top, ..._vaultDocs(c, bn)]);
+
+Widget _vaultBackupRow(BuildContext c, bool bn, bool on) => Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: _group(c, [
+        DsListRow(
+          leading: _bubble(c, on ? Icons.cloud_done_rounded : Icons.phone_android_rounded),
+          title: s(bn, 'এনক্রিপ্টেড ব্যাকআপ', 'Encrypted backup'),
+          subtitle: on
+              ? s(bn, 'চালু: এন্ড-টু-এন্ড এনক্রিপ্টেড, শুধু আপনিই খুলতে পারবেন',
+                  'On: end-to-end encrypted, only you can open it')
+              : s(bn, 'বন্ধ: কিছুই এই ফোনের বাইরে যায় না', 'Off: nothing leaves this phone'),
+          trailing: Switch(value: on, onChanged: (_) {}),
+        ),
+      ]),
+    );
+
+Widget _vaultMoveSheet(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  Widget point(IconData i, String text) => Padding(
+        padding: const EdgeInsets.only(top: Gap.xs),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(i, size: 18, color: t.primaryInk),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: _body(c, text)),
+        ]),
+      );
+  return Container(
+    decoration: BoxDecoration(
+      color: t.card,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.lg, Gap.lg),
+    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Center(
+        child: Container(width: 32, height: 4,
+            decoration: BoxDecoration(color: t.border, borderRadius: BorderRadius.circular(2))),
+      ),
+      _gap(),
+      Row(children: [
+        _bubble(c, Icons.phone_android_rounded, size: 44),
+        const SizedBox(width: Gap.md),
+        Expanded(
+          child: Text(s(bn, 'আমার কাগজ এই ফোনে আনুন', 'Move my documents to this phone'),
+              style: Theme.of(c).textTheme.titleLarge?.copyWith(color: t.text, fontWeight: FontWeight.w800)),
+        ),
+      ]),
+      _gap(Gap.sm),
+      _body(c, s(bn, 'আপনার ৩টি কাগজ Assisto-র সার্ভারে রাখা আছে। এই ফোনে আনুন:',
+          "3 of your documents are kept on Assisto's server. Move them to this phone:")),
+      point(Icons.lock_rounded, s(bn, 'এই ফোনে এনক্রিপ্ট করে রাখা হবে।', 'They are encrypted on this phone.')),
+      point(Icons.wifi_off_rounded,
+          s(bn, 'নেট ছাড়াও খুলবে, নবায়নের সতর্কতাও আসবে।', 'They open and remind you even without internet.')),
+      point(Icons.verified_user_rounded, s(bn, 'আপনি না বললে সার্ভার থেকে কিছুই মোছা হবে না।',
+          'Nothing is deleted from the server until you say so.')),
+      _gap(Gap.sm),
+      DsListRow(
+        leading: Icon(Icons.cloud_off_rounded, color: t.muted),
+        title: s(bn, 'একটি এনক্রিপ্টেড ব্যাকআপও রাখুন', 'Also keep an encrypted backup'),
+        subtitle: s(bn, 'শুধু আপনিই খুলতে পারবেন, আপনার পাসফ্রেজ দিয়ে। বন্ধ থাকলে কিছুই এই ফোনের বাইরে যায় না।',
+            'Only you can open it, with your passphrase. Off: nothing leaves this phone.'),
+        trailing: Switch(value: false, onChanged: (_) {}),
+      ),
+      _gap(Gap.sm),
+      DsButton(label: s(bn, 'এই ফোনে আনুন', 'Move to this phone'), icon: Icons.download_rounded,
+          expand: true, onPressed: () {}),
+      Center(child: TextButton(onPressed: () {}, child: Text(s(bn, 'এখন না', 'Not now')))),
+    ]),
+  );
+}
+
+Widget _beforeAfterPane(BuildContext c, String label, Widget child) => Expanded(
+      child: Column(children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          color: DsTokens.of(c).cardAlt,
+          child: Text(label, textAlign: TextAlign.center,
+              style: Theme.of(c).textTheme.labelLarge?.copyWith(color: DsTokens.of(c).text, fontWeight: FontWeight.w700)),
+        ),
+        Expanded(child: child),
+      ]),
+    );
+
+/// 77 (before | after): today the vault opens the server's list; after, the
+/// first open on the phone-first build offers to move the old server copies.
+Widget vaultMovePrompt(BuildContext c, bool bn) => Row(children: [
+      _beforeAfterPane(
+          c,
+          s(bn, 'আগে', 'Before'),
+          _vaultList(c, bn, top: [
+            _note(c, Icons.cloud_rounded,
+                s(bn, 'কাগজ সার্ভার থেকে আসে; নেট না থাকলে শুধু সেভ করা কপি।',
+                    'Documents load from the server; no internet = only saved copies.')),
+            _gap(Gap.sm),
+          ])),
+      VerticalDivider(width: 1, color: DsTokens.of(c).border),
+      _beforeAfterPane(
+          c,
+          s(bn, 'পরে', 'After'),
+          Stack(children: [
+            _vaultList(c, bn, top: [_vaultBackupRow(c, bn, false)]),
+            Positioned.fill(child: Container(color: Colors.black.withValues(alpha: 0.45))),
+            Align(alignment: Alignment.bottomCenter, child: _vaultMoveSheet(c, bn)),
+          ])),
+    ]);
+
+Widget _vaultDialog(BuildContext c, {required String title, required List<Widget> body, required List<Widget> actions, IconData? icon}) {
+  final t = DsTokens.of(c);
+  return Center(
+    child: Container(
+      margin: const EdgeInsets.symmetric(horizontal: Gap.lg),
+      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, Gap.sm),
+      decoration: BoxDecoration(color: t.card, borderRadius: BorderRadius.circular(28)),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (icon != null) Center(child: Icon(icon, color: t.successInk, size: 28)),
+        if (icon != null) _gap(Gap.sm),
+        Text(title, style: Theme.of(c).textTheme.headlineSmall?.copyWith(color: t.text)),
+        _gap(),
+        ...body,
+        _gap(Gap.sm),
+        Row(mainAxisAlignment: MainAxisAlignment.end, children: actions),
+      ]),
+    ),
+  );
+}
+
+/// 77: nothing is deleted until the user says so — the confirm.
+Widget vaultMoveConfirm(BuildContext c, bool bn) => Stack(children: [
+      _vaultList(c, bn, top: [_vaultBackupRow(c, bn, false)]),
+      Positioned.fill(child: Container(color: Colors.black.withValues(alpha: 0.45))),
+      _vaultDialog(c,
+          title: s(bn, 'সার্ভারের পুরোনো কপি মুছবেন?', 'Delete the old server copies?'),
+          body: [
+            _body(c, s(bn, '৩টি কাগজ এখন এই ফোনে নিরাপদে আছে (মিলিয়ে দেখা হয়েছে)। Assisto-র সার্ভার থেকে পুরোনো কপিগুলো মুছবেন? মুছলে আর ফেরত আসবে না।',
+                "3 documents are now safely on this phone (checked). Delete their old copies from Assisto's server? This cannot be undone.")),
+            _gap(Gap.sm),
+            _note(c, Icons.info_outline_rounded,
+                s(bn, 'ব্যাকআপ ছাড়া ফোন হারালে এই কাগজগুলোও হারাবে।',
+                    'Without a backup, losing this phone means losing these documents.'),
+                tone: 'warn'),
+          ],
+          actions: [
+            TextButton(onPressed: () {}, child: Text(s(bn, 'এখন রাখুন', 'Keep for now'))),
+            const SizedBox(width: Gap.sm),
+            FilledButton(onPressed: () {}, child: Text(s(bn, 'সার্ভারের কপি মুছুন', 'Delete server copies'))),
+          ]),
+    ]);
+
+/// 77: after the server said "deleted" — said plainly; the backup row.
+Widget vaultMoveDone(BuildContext c, bool bn) => Stack(children: [
+      _vaultList(c, bn, top: [_vaultBackupRow(c, bn, true)]),
+      Positioned.fill(child: Container(color: Colors.black.withValues(alpha: 0.45))),
+      _vaultDialog(c,
+          icon: Icons.check_circle_rounded,
+          title: s(bn, 'এই ফোনে আনা হয়েছে', 'Moved to this phone'),
+          body: [
+            _body(c, s(bn, 'সার্ভারের পুরোনো কপি মোছা হয়েছে (৩টি)। আপনার কাগজ এই ফোনে আছে, সাথে এমন এনক্রিপ্টেড ব্যাকআপ যা শুধু আপনিই খুলতে পারবেন।',
+                'Deleted the old server copies (3). Your documents are on this phone, with an encrypted backup only you can open.')),
+          ],
+          actions: [FilledButton(onPressed: () {}, child: const Text('OK'))]),
+    ]);
