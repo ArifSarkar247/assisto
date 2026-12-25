@@ -110,7 +110,9 @@ Future<T> safetyRetry<T>(Future<T> Function() send,
     });
     final why = await done.future;
     timer.cancel();
-    await sub.cancel();
+    // not awaited: a broadcast cancel answers with a root-zone future that a
+    // fake clock (widget tests) never completes — the request would hang
+    unawaited(sub.cancel());
     if (why == _Why.done) {
       final e = err;
       if (e == null) return value as T;

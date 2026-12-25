@@ -43,12 +43,14 @@ class _Api extends ApiClient {
   _Api(this.server);
   final _Server server;
   final List<Object? Function(int n)> script = [];
+  final sent = <Map<String, dynamic>>[]; // every try, as it leaves the phone
   int calls = 0;
 
   @override
   Future<Map<String, dynamic>> postJson(String path,
       [Map<String, dynamic> body = const {}]) async {
     final n = calls++;
+    sent.add(Map.of(body));
     final s = n < script.length ? script[n](n) : null;
     if (s is Completer<void>) {
       await s.future; // the old network: the answer comes late (or never)
@@ -84,7 +86,7 @@ void main() {
       final r = await res.timeout(const Duration(seconds: 2));
       expect(r['sent'], 2, reason: 'answered by the fresh try');
       expect(api.calls, 2);
-      expect(server.posts.map((p) => p.$2['client_id']).toSet(), {'press-1'});
+      expect(api.sent.map((b) => b['client_id']).toList(), ['press-1', 'press-1']);
       stuck.complete(); // the old try finally reaches the server
       await _spin();
       expect(server.rung, {'press-1'});
@@ -100,7 +102,7 @@ void main() {
       await _spin();
       NetSwitch.instance.report('cellular');
       await res.timeout(const Duration(seconds: 2));
-      final ids = server.posts.map((p) => p.$2['client_id']).toList();
+      final ids = api.sent.map((b) => b['client_id']).toList();
       expect(ids, hasLength(2));
       expect(ids[0], isNotNull);
       expect(ids[0], ids[1]);
