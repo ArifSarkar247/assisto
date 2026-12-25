@@ -775,7 +775,8 @@ class _NoMedia implements GroupMedia {
           {required bool video}) async =>
       throw StateError('webrtc unavailable');
   @override
-  Future<Map<String, dynamic>> createOffer(int legId) async =>
+  Future<Map<String, dynamic>> createOffer(int legId,
+          {bool iceRestart = false}) async =>
       throw StateError('webrtc unavailable');
   @override
   Future<Map<String, dynamic>> acceptOffer(

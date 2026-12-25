@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart' show IOClient;
 
 /// offline1st — ONE honest answer to "can this phone reach Assisto right
 /// now?", fed by every real API call (no extra traffic while online).
@@ -172,10 +173,60 @@ class NetTimeoutException extends http.ClientException {
 ///   * once the answer started, it may not stall longer than [idleTimeout]
 ///     between two chunks.
 class NetWatchClient extends http.BaseClient {
-  NetWatchClient(this._inner, {NetStatus? status})
-      : _status = status ?? NetStatus.instance;
-  final http.Client _inner;
+  /// [fresh] (optional) makes a new inner client for [resetConnections];
+  /// without it (tests' fixed clients) a reset does nothing.
+  NetWatchClient(this._inner, {NetStatus? status, this.fresh})
+      : _status = status ?? NetStatus.instance {
+    if (fresh != null) {
+      _all.removeWhere((w) => w.target == null);
+      _all.add(WeakReference(this));
+    }
+  }
+
+  /// netswitch: every app pool that can be reset (weak: a dropped ApiClient
+  /// is never kept alive by this list).
+  static final List<WeakReference<NetWatchClient>> _all = [];
+
+  /// netswitch: the phone's default network changed — every app pool drops
+  /// the old network's sockets ([NetSwitch] calls this app-wide).
+  static int resetAll() {
+    var n = 0;
+    for (final w in List.of(_all)) {
+      final c = w.target;
+      if (c == null) {
+        _all.remove(w);
+        continue;
+      }
+      if (c.resetConnections()) n++;
+    }
+    return n;
+  }
+  http.Client _inner;
   final NetStatus _status;
+  final http.Client Function()? fresh;
+
+  /// netswitch: how many times the connection pool was dropped (tests).
+  int resets = 0;
+
+  /// netswitch (nightly-h6c gc3_netdrop run 51717257380, e2e9b run
+  /// 51688951212): the phone's default network changed (mobile data <->
+  /// Wi-Fi, or back from no network). Keep-alive sockets opened on the old
+  /// network look idle-and-fine to Dart, but a request written on one gets
+  /// no answer until the 30 s / 75 s bound. New requests now go through a
+  /// fresh pool; the old pool closes its IDLE sockets at once and lets the
+  /// requests still running finish (an AI answer on the still-lingering old
+  /// network is never cut — and never sent twice).
+  bool resetConnections() {
+    final f = fresh;
+    if (f == null) return false;
+    final old = _inner;
+    _inner = f();
+    resets++;
+    try {
+      old.close();
+    } catch (_) {}
+    return true;
+  }
 
   static const readHeadTimeout = Duration(seconds: 30);
   static const writeHeadTimeout = Duration(seconds: 75);
@@ -201,6 +252,9 @@ class NetWatchClient extends http.BaseClient {
           ? await f
           : await f.timeout(head,
               onTimeout: () => throw NetTimeoutException('answer', request.url));
+      // netswitch: back from an offline spell = most likely a NEW network;
+      // sockets pooled before / during it are not trusted any more
+      if (!_status.online.value) resetConnections();
       _status.reportAnswer();
       // linkchan (row 50): a 401 on a signed-in request -> AppState checks
       // /me and signs out at once when the server revoked this session
@@ -273,4 +327,46 @@ class NetWatchClient extends http.BaseClient {
 
   @override
   void close() => _inner.close();
+}
+
+/// netswitch: the app's real HTTP pool — dart:io's HttpClient with a
+/// bounded CONNECT (a SYN into a dead route fails in [connectTimeout], not
+/// after the 30 s / 75 s answer bound), and a GRACEFUL [close]: idle sockets
+/// go at once, running requests finish ([IOClient.close] would abort them).
+class PooledHttpClient extends http.BaseClient {
+  PooledHttpClient({Duration connectTimeout = const Duration(seconds: 12)})
+      : _io = HttpClient() {
+    try {
+      _io.connectionTimeout = connectTimeout;
+    } catch (_) {} // a test's stand-in HttpClient may refuse every call
+    _c = IOClient(_io);
+  }
+  final HttpClient _io;
+  late final IOClient _c;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      _c.send(request);
+
+  @override
+  void close() {
+    try {
+      _io.close();
+    } catch (_) {}
+  }
+
+  /// The app's pool factory, bound to the zone it is made in: a test's
+  /// `http.runWithClient` override keeps working (also for the pools made
+  /// later by [NetWatchClient.resetConnections]); only the plain default
+  /// client is swapped for this one.
+  static http.Client Function() factoryForZone() {
+    final zone = Zone.current;
+    return () {
+      final c = zone.run(http.Client.new);
+      // the plain default: dropped unused (it opened no socket; closing it
+      // would only call into a test's stand-in HttpClient)
+      if (c is IOClient) return PooledHttpClient();
+      return c;
+    };
+  }
 }

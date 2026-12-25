@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../offline/net_switch.dart'; // netswitch
+
 /// gap-sos (P0): an SOS that could not reach the server keeps trying even
 /// after its screen is closed.
 ///
@@ -24,6 +26,11 @@ class SosRetry {
   static void Function(Map<String, dynamic> result)? _onSent;
   static int _tries = 0;
   static bool _busy = false;
+  static StreamSubscription<String>? _netSub;
+  static Timer? _soon;
+
+  /// netswitch: a new network -> try within this, not at the next 15 s tick
+  static const afterNetwork = Duration(milliseconds: 300);
 
   /// 15 s x 120 = 30 minutes of trying.
   static const maxTries = 120;
@@ -47,6 +54,12 @@ class SosRetry {
     _onSent = onSent;
     _tries = 0;
     _timer = Timer.periodic(every, (_) => _tick());
+    // netswitch (e2e9b): the phone found a network (airplane off, Wi-Fi
+    // back) -> send NOW with the same press id instead of waiting up to 15 s
+    _netSub = NetSwitch.instance.changes.listen((_) {
+      _soon?.cancel();
+      _soon = Timer(afterNetwork, () => unawaited(_tick()));
+    });
     trying.value = true;
   }
 
@@ -74,6 +87,10 @@ class SosRetry {
   static void stop() {
     _timer?.cancel();
     _timer = null;
+    _soon?.cancel();
+    _soon = null;
+    unawaited(_netSub?.cancel());
+    _netSub = null;
     _clientId = null;
     _send = null;
     _onSent = null;

@@ -213,8 +213,20 @@ class GroupMeshMedia
   }
 
   @override
-  Future<Map<String, dynamic>> createOffer(int legId) async {
+  Future<Map<String, dynamic>> createOffer(int legId,
+      {bool iceRestart = false}) async {
     final p = _peer(legId);
+    // netswitch: the same ICE restart the 1:1 call uses (webrtc_media.dart,
+    // calls2emu 44272508208): flutter_webrtc on Android ignores a top-level
+    // 'iceRestart' — restartIce() + the legacy mandatory constraint give new
+    // ICE credentials, so fresh candidates are gathered on the new network.
+    if (iceRestart) {
+      try {
+        await p.pc.restartIce();
+      } catch (e) {
+        callLog('group_mesh#12', e);
+      }
+    }
     if (offerNeedsRecvOnlyVideo(
         videoCall: _video,
         hasLocalVideo: p.video != null,
@@ -233,6 +245,8 @@ class GroupMeshMedia
     final offer = await p.pc.createOffer({
       'offerToReceiveAudio': true,
       'offerToReceiveVideo': _video,
+      if (iceRestart) 'iceRestart': true,
+      if (iceRestart) 'mandatory': {'IceRestart': 'true'},
     });
     final tuned = _tuned(offer);
     await p.pc.setLocalDescription(tuned);

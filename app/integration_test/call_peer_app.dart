@@ -55,22 +55,43 @@ class _Silent implements CallSounds {
   Future<void> setProximity(bool on) async {}
 }
 
-final _http = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+HttpClient _newHttp() =>
+    HttpClient()..connectionTimeout = const Duration(seconds: 10);
+var _http = _newHttp();
 
-Future<Map<String, dynamic>> _req(String method, String path, [Map<String, dynamic>? body]) async {
-  final rq = await _http.openUrl(method, Uri.parse('$_ctl$path')).timeout(const Duration(seconds: 15));
-  if (body != null) {
-    // calls-2emu run 44173136049: without a length HttpClient sends the body
-    // chunked and the control channel read nothing.
-    final bytes = utf8.encode(jsonEncode(body));
-    rq.headers.contentType = ContentType.json;
-    rq.contentLength = bytes.length;
-    rq.add(bytes);
+/// [answer]: how long the control server may take to answer.
+Future<Map<String, dynamic>> _req(String method, String path,
+    [Map<String, dynamic>? body,
+    Duration answer = const Duration(seconds: 30)]) async {
+  final http = _http;
+  try {
+    final rq = await http.openUrl(method, Uri.parse('$_ctl$path')).timeout(const Duration(seconds: 15));
+    if (body != null) {
+      // calls-2emu run 44173136049: without a length HttpClient sends the body
+      // chunked and the control channel read nothing.
+      final bytes = utf8.encode(jsonEncode(body));
+      rq.headers.contentType = ContentType.json;
+      rq.contentLength = bytes.length;
+      rq.add(bytes);
+    }
+    final rs = await rq.close().timeout(answer);
+    final txt = await rs.transform(utf8.decoder).join().timeout(answer);
+    final j = jsonDecode(txt.isEmpty ? '{}' : txt);
+    return j is Map<String, dynamic> ? j : <String, dynamic>{};
+  } catch (_) {
+    // netswitch (e2e 51772043348): gc3_netdrop switches THIS emulator's
+    // network; the control channel's keep-alive sockets from before the
+    // switch never answer — B's next-command poll hung 30 s and A's
+    // "groupState" timed out although the call was back. A failed request
+    // drops the whole pool; the next one connects on the current network.
+    if (identical(http, _http)) {
+      _http = _newHttp();
+      try {
+        http.close(force: true);
+      } catch (_) {}
+    }
+    rethrow;
   }
-  final rs = await rq.close().timeout(const Duration(seconds: 30));
-  final txt = await rs.transform(utf8.decoder).join();
-  final j = jsonDecode(txt.isEmpty ? '{}' : txt);
-  return j is Map<String, dynamic> ? j : <String, dynamic>{};
 }
 
 void _log(String line) {
@@ -362,6 +383,11 @@ class Peer extends ChangeNotifier {
           ],
           // gcall-net: B's own controller log (net lost / re-offers) as evidence
           'log': g.log.length > 40 ? g.log.sublist(g.log.length - 40) : g.log,
+          // netswitch: the same with B's clock (HH:MM:SS.mmm) for the
+          // step-by-step reading next to logcat / A's timeline
+          'timeline': g.timeline.length > 60
+              ? g.timeline.sublist(g.timeline.length - 60)
+              : g.timeline,
         };
       }
       case 'groupStats': { // per leg: what B RECEIVES from each person + evidence
@@ -493,7 +519,9 @@ Future<void> _loop(Peer p) async {
   for (;;) {
     Map<String, dynamic> c;
     try {
-      c = await _req('GET', '/next?after=$after&wait=8');
+      // the server holds this poll up to 8 s: no answer in 12 s = a dead socket
+      c = await _req('GET', '/next?after=$after&wait=8', null,
+          const Duration(seconds: 12));
     } catch (_) {
       await Future<void>.delayed(const Duration(seconds: 1));
       continue;

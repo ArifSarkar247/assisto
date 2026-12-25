@@ -72,6 +72,7 @@ class PollRealtimeTransport {
     Duration? boostInterval,
     this.quietInterval,
     this.burstFor = const Duration(seconds: 3),
+    this.callPollTimeout = const Duration(seconds: 10),
     DateTime Function()? now,
   })  : _get = get,
         _post = post,
@@ -101,6 +102,14 @@ class PollRealtimeTransport {
   /// circle2: after an event / a send in a steady call, poll fast this long.
   final Duration burstFor;
 
+  /// netswitch (nightly-h6c gc3_netdrop, run 51717257380): while a call is
+  /// on ([setFast]) one poll may wait at most this long for its answer. The
+  /// server answers a poll at once (~0.1-1 s), so a poll still open after
+  /// this sits on a socket a network switch killed — the next poll opens a
+  /// fresh connection instead of waiting out the 30 s HTTP bound (B's queue
+  /// was silent 7 s after its Wi-Fi came up, so the offers reached it late).
+  final Duration callPollTimeout;
+
   final DateTime Function() _now;
 
   final _controller = StreamController<RealtimeEvent>.broadcast();
@@ -122,6 +131,11 @@ class PollRealtimeTransport {
   int polls = 0;
   Timer? _timer;
   bool _inFlight = false;
+
+  /// netswitch: bumped when the network changes; a poll from an older
+  /// generation is abandoned (its answer, if it ever comes, is dropped — the
+  /// next poll asks again from the same [seq], so nothing is lost).
+  int _gen = 0;
 
   /// c3-msg presence heartbeat rides THIS poll (`&online=1`) while a My
   /// Circle screen is visible — set by RealtimeChannel, no extra request.
@@ -192,9 +206,18 @@ class PollRealtimeTransport {
 
   /// circle2: the phone's network changed (Wi-Fi <-> mobile data) or came
   /// back: forget the error backoff and poll NOW.
+  ///
+  /// netswitch: a poll already in flight was most likely sent on the OLD
+  /// network and may never get an answer (its socket died with that
+  /// network) — it no longer blocks the loop: it is abandoned and a fresh
+  /// poll goes out at once.
   Future<void> networkChanged() async {
     if (!_running || _paused) return;
     _burst();
+    if (_inFlight) {
+      _gen++;
+      _inFlight = false;
+    }
     await reconnect();
   }
 
@@ -246,12 +269,16 @@ class PollRealtimeTransport {
   Future<void> _tick() async {
     if (!_running || _paused || _inFlight) return;
     _inFlight = true;
+    final gen = _gen;
     var more = false;
     try {
       final q = (_topics.isEmpty ? '' : '&topics=${_topics.join(',')}') +
           (heartbeat ? '&online=1' : '');
       polls++;
-      final r = await _get('/rt/events?after=$_seq$q');
+      var req = _get('/rt/events?after=$_seq$q');
+      if (_fast > 0) req = req.timeout(callPollTimeout);
+      final r = await req;
+      if (gen != _gen) return; // abandoned by a network change
       final evs = _parse(r);
       final latest = (r['seq'] as num?)?.toInt() ?? _seq;
       if (_primed) {
@@ -269,11 +296,13 @@ class PollRealtimeTransport {
       _failures = 0;
       connected.value = true;
     } catch (_) {
+      if (gen != _gen) return;
       _failures++;
       connected.value = false;
     } finally {
-      _inFlight = false;
+      if (gen == _gen) _inFlight = false;
     }
+    if (gen != _gen) return;
     _schedule(more ? Duration.zero : null);
   }
 
