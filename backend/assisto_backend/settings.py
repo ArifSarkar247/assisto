@@ -22,6 +22,16 @@ if os.access(_secrets, os.R_OK):
 _share_env = os.getenv("ASSISTO_SHARE_ENV", "/home/ubuntu/.assisto_share.env")
 if os.access(_share_env, os.R_OK):
     load_dotenv(_share_env, override=False)
+# ops-alerts (owner 24 Dec): the owner's alert email + Healthchecks.io
+# dead-man URL live in their OWN chmod-600 file, written only by the owner
+# with migration/set_alert_contacts.sh. The owner's latest answer wins over an
+# older (maybe empty) line in backend/.env, so only these two keys override.
+_ops_env = os.getenv("ASSISTO_OPS_ENV", "/home/ubuntu/.assisto_ops.env")
+if os.access(_ops_env, os.R_OK):
+    from dotenv import dotenv_values as _dv
+    for _k, _v in (_dv(_ops_env) or {}).items():
+        if _k in ("OWNER_ALERT_EMAIL", "OPS_DEADMAN_URL") and (_v or "").strip():
+            os.environ[_k] = _v.strip()
 
 
 def env_bool(key, default=False):
@@ -72,6 +82,9 @@ WEBSITE_APK_FILE = os.getenv("WEBSITE_APK_FILE", "")
 WEBSITE_APK_URL = os.getenv("WEBSITE_APK_URL", "")
 
 SMS_ENABLED = env_bool("SMS_ENABLED", False)            # OTP designed, off until a provider exists
+# legacy-inactivity (row 60, owner yes 24 Dec on mockups 06): the digital-legacy
+# "if I stop responding" rule. ON by default; env "0" is the kill switch.
+LEGACY_INACTIVITY_ENABLED = env_bool("LEGACY_INACTIVITY_ENABLED", True)
 # AI is ON automatically when a key is present (ANTHROPIC_API_KEY preferred).
 AI_API_KEY = os.getenv("ANTHROPIC_API_KEY", "") or os.getenv("AI_API_KEY", "")
 AI_ENABLED = bool(AI_API_KEY)
@@ -125,6 +138,18 @@ MAP_TILE_URL = os.getenv("MAP_TILE_URL", "")
 MAP_TILE_ATTRIBUTION = os.getenv("MAP_TILE_ATTRIBUTION",
                                  "© MapTiler © OpenStreetMap contributors")
 MAP_TILE_MAX_ZOOM = int(os.getenv("MAP_TILE_MAX_ZOOM", "19"))
+
+# tracker-wizard (mockup 29, owner inbox 013): the address the "Add a tracker"
+# wizard puts in the server SMS. The DNS name is used ONLY for models that
+# accept a domain AND only after the lead has checked that the A record
+# exists (`manage.py tracker_dns_check`) and set TRACKER_DNS_READY=1 in the
+# server env; until then every model gets the IP. Both reach the SAME
+# listener (`python -m tracker`, TRACKER_PUBLIC_PORT). Owner step:
+# owner_actions/TRACKER_DNS_OWNER_STEP_BN.md.
+TRACKER_PUBLIC_IP = os.getenv("TRACKER_PUBLIC_IP", "16.4.105.173")
+TRACKER_PUBLIC_PORT = int(os.getenv("TRACKER_PUBLIC_PORT", "5023"))
+TRACKER_DNS_HOST = os.getenv("TRACKER_DNS_HOST", "gps.lifeassisto.com")
+TRACKER_DNS_READY = env_bool("TRACKER_DNS_READY", False)
 
 # ---- halaladz ---- HalalAdz partner integration (core/halaladz.py). The shared
 # HMAC secret lives ONLY in the server's secrets env file (never in git). Empty

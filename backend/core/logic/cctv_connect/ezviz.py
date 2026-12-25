@@ -89,6 +89,32 @@ class EzvizAdapter(B.Provider):
         return {"url": url, "proto": "hls", "expires_s": 300, "token": "",
                 "source": "device_storage"}
 
+    def recordings(self, grant, serial, channel, start_epoch, end_epoch):
+        """cctv-a (owner 24 Dec, "Past clips" for EZVIZ like Imou): the SD
+        card / DVR disk recordings of ONE device day, newest first, as
+        {"start", "end"} epochs (/api/lapp/video/by/time, recType 2 =
+        local). A window crossing the device's midnight starts at 00:00 of
+        the end day (EZVIZ refuses a two-day window). "more" when the list
+        looks capped (EZVIZ answers at most 100 rows per call)."""
+        start_epoch, end_epoch = float(start_epoch), float(end_epoch)
+        day0 = (end_epoch + LOCAL_OFFSET_S) // 86400 * 86400 - LOCAL_OFFSET_S
+        start_epoch = max(start_epoch, day0)
+        rows = self._call(self.client().records_by_time, serial, int(channel or 1),
+                          int(start_epoch * 1000), int(end_epoch * 1000), 2) or []
+        out = []
+        for r in rows:
+            try:
+                sb = float(r.get("startTime")) / 1000.0
+                se = float(r.get("endTime")) / 1000.0
+            except (TypeError, ValueError):
+                continue
+            if se <= sb:
+                continue
+            out.append({"start": sb, "end": se, "type": str(r.get("type") or r.get("recType")
+                                                            or "")[:16]})
+        out.sort(key=lambda x: -x["start"])
+        return {"segments": out[:100], "more": len(rows) >= 100}
+
     def events(self, grant, serial, since_epoch, channels=None):
         from .. import cctv_rules as CR
         rows = self._call(self.client().alarms, serial, int(since_epoch * 1000),

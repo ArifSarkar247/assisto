@@ -3765,9 +3765,13 @@ class ShopEventClip(models.Model):
     CIPHERTEXT ONLY. The edge cuts it from the local stream and seals it with
     a per-event key wrapped for the owner's / viewers' X25519 public keys
     (core/logic/cash_guard.py), so this server cannot open it. Kept at most
-    24 h (`expires_at`) or until the site owner has watched it; then the
-    bytes are deleted and only this tombstone row (no media) remains."""
-    STATUS = [("ready", "ready"), ("viewed", "viewed"), ("expired", "expired")]
+    24 h (`expires_at`, longer with the add-on / Premium AI) or until the
+    site owner deletes it; then the bytes are deleted and only this tombstone
+    row (no media) remains. Watching never deletes it."""
+    # cctv-a (owner decision 016): "deleted" = the owner deleted it early;
+    # "viewed" is only an old tombstone (a watch no longer deletes)
+    STATUS = [("ready", "ready"), ("viewed", "viewed"), ("expired", "expired"),
+              ("deleted", "deleted")]
     event = models.OneToOneField(ShopEvent, on_delete=models.CASCADE,
                                  related_name="clip")
     blob = models.FileField(upload_to="shop/clip/", null=True, blank=True,
@@ -4110,6 +4114,42 @@ class FamGoalGift(models.Model):
         constraints = [models.UniqueConstraint(
             fields=["added_by", "client_ref"], condition=~models.Q(client_ref=""),
             name="core_famgift_client_ref_uniq")]
+
+
+class FamLedgerEvent(models.Model):
+    """mock19 (board row 10): APPEND-ONLY audit of a SHARED family ledger —
+    one row per add / edit / delete / settle-up, written in the same
+    transaction as the change. `before` / `after` are snapshots of the spend
+    ({note, total, payer, category, date, by}) so the history can show what
+    changed even after the row itself was edited again or removed. Names are
+    NOT stored: each viewer's history resolves them as that viewer sees them
+    (nicknames). A row is never updated or deleted by the app (save/delete
+    refuse); it goes only with the family (CASCADE)."""
+    KINDS = [("added", "added"), ("edited", "edited"), ("removed", "removed"),
+             ("settled", "settled")]
+    family = models.ForeignKey("FcFamily", on_delete=models.CASCADE,
+                               related_name="ledger_events")
+    expense = models.ForeignKey(FamExpense, null=True, blank=True,
+                                on_delete=models.SET_NULL, related_name="+")
+    kind = models.CharField(max_length=10, choices=KINDS)
+    actor = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                              related_name="+")
+    at = models.DateTimeField(default=timezone.now)
+    amount_poisha = models.BigIntegerField(default=0)
+    before = models.JSONField(default=dict, blank=True)
+    after = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        ordering = ["-at", "-id"]
+        indexes = [models.Index(fields=["family", "at"], name="core_famlev_fam_at_idx")]
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None and not self._state.adding:
+            raise ValueError("FamLedgerEvent is append-only")
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("FamLedgerEvent is append-only")
 
 
 class FamPool(models.Model):
@@ -5989,6 +6029,32 @@ class WorldAdminValue(models.Model):
     updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
                                    blank=True, related_name="+")
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class OfficialPrice(models.Model):
+    """vision-8 (24 Dec): an official market price the OWNER typed in Owner
+    Admin (CSV paste) — TCB's daily Dhaka retail list or DAM (Department of
+    Agricultural Marketing). Never scraped: the owner copies the published
+    figure. Read by GET /prices/official (price radar) and the cost
+    estimator's "official price" rate, always with source + date. One row per
+    (source, item, unit, as_of): history is kept, readers take the newest."""
+    SOURCES = [("TCB", "TCB"), ("DAM", "DAM")]
+    source = models.CharField(max_length=8, choices=SOURCES)
+    item = models.CharField(max_length=80)
+    unit = models.CharField(max_length=40, blank=True, default="")
+    code = models.CharField(max_length=32, blank=True, default="")
+    market = models.CharField(max_length=80, blank=True, default="")
+    price_min = models.DecimalField(max_digits=10, decimal_places=2)
+    price_max = models.DecimalField(max_digits=10, decimal_places=2)
+    as_of = models.DateField()
+    updated_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
+                                   blank=True, related_name="+")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("source", "item", "unit", "as_of"),
+                                               name="core_official_price_uniq")]
+        indexes = [models.Index(fields=["source", "-as_of"], name="core_offprice_src_asof")]
 
 
 class WorldPrefs(models.Model):
@@ -8311,7 +8377,8 @@ class CctvWatchBlock(models.Model):
 # (target_kind mkt_need / mkt_bid / mkt_seller).
 class MarketSeller(models.Model):
     """Seller verification v1 = an existing BusinessProfile + a MANUAL Owner
-    Admin approve. No documents are collected (owner decision pending)."""
+    Admin approve. mock08-20: optional 4-step documents (MarketSellerDoc) give
+    the public "verified" badge (verify_level 3; licence = extra badge)."""
     STATUSES = ("pending", "approved", "suspended", "rejected")
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="market_seller")
     business = models.ForeignKey("BusinessProfile", null=True, blank=True,
@@ -8326,6 +8393,13 @@ class MarketSeller(models.Model):
     decided_at = models.DateTimeField(null=True, blank=True)
     decided_by = models.ForeignKey(User, null=True, blank=True,
                                    on_delete=models.SET_NULL, related_name="+")
+    # mock08-20: how many of the three REQUIRED verification steps (NID, live
+    # shop photo, wallet number) the owner approved (core.market_verify keeps
+    # it in step); buyers see only "verified" (3).
+    verify_level = models.PositiveSmallIntegerField(default=0)
+    # owner 24 Dec: the trade licence is OPTIONAL; approved -> an extra
+    # "licence verified" badge
+    licence_verified = models.BooleanField(default=False)
 
     class Meta:
         indexes = [models.Index(fields=["status"], name="mkt_seller_status")]
@@ -9668,6 +9742,13 @@ class TrainPointLedger(models.Model):
     points = models.IntegerField()
     reason = models.CharField(max_length=24, default="checkin_match")
     created_at = models.DateTimeField(auto_now_add=True)
+    # mock-01 (owner mockup 01_train_points): the rider's OWN "how you earned
+    # them" line — {no, name_bn, name_en, st_bn, st_en, min, why}. Only the
+    # owner of the row ever sees it; wiped to {} after DETAIL_KEEP_DAYS
+    # (train_points.purge_details), so no lasting train/station trail.
+    detail = models.JSONField(default=dict, blank=True)
+    # idempotency of one award / redeem (e.g. "share:41") — never a location
+    ref = models.CharField(max_length=40, blank=True, default="")
 
     class Meta:
         indexes = [models.Index(fields=["user", "created_at"], name="core_trainpts_user_idx")]
@@ -10082,3 +10163,404 @@ class ShareVipPurchase(models.Model):
         constraints = [models.UniqueConstraint(fields=["user", "idem"],
                                                name="share_vip_purchase_uniq")]
 # ---- /share ----
+
+
+# ---- mock08-20 ---- (owner mockups 08 + 20; board rows 23 / 24)
+# Prochar OFFER CODES: a shop's own code (e.g. SHEET50) with optional
+# per-post variants (SHEET50-WA for a WhatsApp status). Codes are unique per
+# shop (DB constraint). An order counts for a code ONLY when the code was
+# entered on it in the shop's own ledger (a POS sale or an order the owner
+# applied it to) — one OfferRedemption per sale / order (one-to-one, so a
+# sale can never be counted twice), never a guessed number.
+class OfferCode(models.Model):
+    KINDS = ("flat", "percent")
+    CHANNELS = ("facebook", "whatsapp", "instagram", "sms", "poster", "other")
+    business = models.ForeignKey("BusinessProfile", on_delete=models.CASCADE,
+                                 related_name="offer_codes")
+    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE,
+                               related_name="variants")
+    code = models.CharField(max_length=12)            # A-Z 0-9 and '-', upper case
+    kind = models.CharField(max_length=8, default="flat")
+    amount = models.BigIntegerField(default=0)        # flat: poisha; percent: 1..90
+    max_discount = models.BigIntegerField(default=0)  # percent cap, poisha (0 = none)
+    min_order = models.BigIntegerField(default=0)     # poisha
+    expires_at = models.DateTimeField(null=True, blank=True)
+    once_per_customer = models.BooleanField(default=True)
+    max_uses = models.PositiveIntegerField(default=0)  # 0 = no limit
+    channel = models.CharField(max_length=12, blank=True, default="")
+    post_item_id = models.CharField(max_length=64, blank=True, default="")
+    post_title = models.CharField(max_length=120, blank=True, default="")
+    active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["business", "code"],
+                                               name="offer_code_uniq_shop")]
+
+
+class OfferRedemption(models.Model):
+    """One ledger order that used an offer code. `offer` is the exact code
+    typed (a variant = the post that brought it); `root` is the main code.
+    Only a hash of the customer's phone is kept (once-per-customer check)."""
+    offer = models.ForeignKey(OfferCode, on_delete=models.CASCADE, related_name="redemptions")
+    root = models.ForeignKey(OfferCode, on_delete=models.CASCADE, related_name="+")
+    business = models.ForeignKey("BusinessProfile", on_delete=models.CASCADE, related_name="+")
+    sale = models.OneToOneField("Sale", null=True, blank=True, on_delete=models.CASCADE,
+                                related_name="offer_redemption")
+    order = models.OneToOneField("Order", null=True, blank=True, on_delete=models.CASCADE,
+                                 related_name="offer_redemption")
+    customer_key = models.CharField(max_length=64, blank=True, default="")
+    subtotal = models.BigIntegerField(default=0)      # poisha
+    discount = models.BigIntegerField(default=0)      # poisha, what was really given
+    total = models.BigIntegerField(default=0)         # poisha
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["root", "created_at"], name="offer_red_root_at"),
+                   models.Index(fields=["root", "customer_key"], name="offer_red_root_cust")]
+
+
+# Market SELLER VERIFICATION (mockup 08): four steps per seller — national
+# ID (both sides), trade licence, a live shop photo (camera only), the
+# bKash / Nagad number (an SMS code proves the number; without the SMS
+# gateway the step stays honestly "pending_sms"). Files are Fernet-ENCRYPTED
+# at rest (core.market_verify), read only by the Owner Admin review page,
+# never by buyers or other users; deleted 90 days after the review or at
+# once when the seller asks. Buyers only ever see the badge level.
+class MarketSellerDoc(models.Model):
+    STEPS = ("nid", "trade", "shop_photo", "wallet")
+    STATES = ("submitted", "approved", "rejected", "pending_sms")
+    seller = models.ForeignKey("MarketSeller", on_delete=models.CASCADE, related_name="docs")
+    step = models.CharField(max_length=12)
+    state = models.CharField(max_length=12, default="submitted")
+    file1 = models.FileField(upload_to="mktverify/", blank=True, default="")
+    file2 = models.FileField(upload_to="mktverify/", blank=True, default="")
+    mime1 = models.CharField(max_length=40, blank=True, default="")
+    mime2 = models.CharField(max_length=40, blank=True, default="")
+    wallet_provider = models.CharField(max_length=8, blank=True, default="")
+    wallet_number_enc = models.TextField(blank=True, default="")
+    wallet_last4 = models.CharField(max_length=4, blank=True, default="")
+    wallet_proven_at = models.DateTimeField(null=True, blank=True)
+    note = models.CharField(max_length=300, blank=True, default="")
+    submitted_at = models.DateTimeField(default=timezone.now)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    reviewed_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                                    related_name="+")
+    purged_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["seller", "step"],
+                                               name="mkt_seller_doc_step")]
+        indexes = [models.Index(fields=["state", "submitted_at"], name="mkt_doc_state_at")]
+# ---- /mock08-20 ----
+
+# ---- legacy-inactivity (row 60, digital legacy "if I don't respond") ----
+# The server engine for mockups 06_legacy_inactivity / 06_legacy_nominee_view
+# (owner yes 24 Dec; settings LEGACY_INACTIVITY_ENABLED kill switch, ON by
+# default). Logic: core/legacy_inactivity.py. Additive tables only (migration
+# 0202_legacy_inactivity, after 0195_rel1718_create_idem_key).
+class LegacyRule(models.Model):
+    """One per account: "if I don't respond for N days" ladder before the
+    chosen nominees may VIEW the chosen parts. Ladder states (server-only):
+    watching -> push -> sms_call -> trusted -> final_wait -> released.
+    `off` = the owner has not switched the rule on."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE,
+                                related_name="legacy_rule")
+    enabled = models.BooleanField(default=False)
+    window_days = models.PositiveSmallIntegerField(default=60)   # 30|60|90
+    nominee_ids = models.JSONField(default=list, blank=True)     # Nominee pks (own)
+    trusted_user_ids = models.JSONField(default=list, blank=True)  # 2 users
+    wishes = models.TextField(blank=True, default="")             # "wishes" scope
+    state = models.CharField(max_length=12, default="off")
+    cycle = models.PositiveIntegerField(default=0)                # ladder episode
+    step_since = models.DateTimeField(null=True, blank=True)
+    ladder_started_at = models.DateTimeField(null=True, blank=True)
+    armed_at = models.DateTimeField(null=True, blank=True)        # last (re)arm
+    trusted_confirmed = models.JSONField(default=list, blank=True)
+    halted_reason = models.CharField(max_length=40, blank=True, default="")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["enabled", "state"])]
+
+
+class LegacyGrant(models.Model):
+    """View-only access a released ladder gave ONE nominee to the scopes the
+    owner chose on that Nominee row. Revocable; every view is audited."""
+    rule = models.ForeignKey(LegacyRule, on_delete=models.CASCADE,
+                             related_name="grants")
+    nominee = models.ForeignKey(Nominee, on_delete=models.CASCADE,
+                                related_name="legacy_grants")
+    grantee = models.ForeignKey(User, on_delete=models.CASCADE,
+                                related_name="legacy_grants_received")
+    scopes = models.JSONField(default=list, blank=True)
+    cycle = models.PositiveIntegerField(default=0)
+    released_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    revoked_reason = models.CharField(max_length=40, blank=True, default="")
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=["rule", "nominee", "cycle"], name="legacy_grant_once")]
+
+
+class LegacyEvent(models.Model):
+    """Honest audit log of the ladder: every step, send (and its real result),
+    cancel, confirmation, release, view and revoke. `dedupe` (unique, null for
+    plain log lines) is claimed BEFORE a send so overlapping cron runs can
+    never send the same step twice."""
+    rule = models.ForeignKey(LegacyRule, on_delete=models.CASCADE, null=True,
+                             blank=True, related_name="events")  # null = engine
+    cycle = models.PositiveIntegerField(default=0)
+    kind = models.CharField(max_length=24)
+    actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
+                              blank=True, related_name="+")
+    detail = models.JSONField(default=dict, blank=True)
+    dedupe = models.CharField(max_length=120, null=True, blank=True, unique=True)
+    at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-at", "-id"]
+        indexes = [models.Index(fields=["rule", "at"])]
+
+
+class LegacyEngineState(models.Model):
+    """Singleton (pk=1): when the ladder job ran. A gap longer than the
+    allowed tick gap is an OUTAGE and is never counted against any user."""
+    first_tick_at = models.DateTimeField(null=True, blank=True)
+    last_tick_at = models.DateTimeField(null=True, blank=True)
+
+
+class LegacyOutage(models.Model):
+    """A period the ladder job did not run (or the clock jumped forward):
+    subtracted from every inactivity window and every waiting period."""
+    start = models.DateTimeField()
+    end = models.DateTimeField()
+    reason = models.CharField(max_length=24, default="job_gap")
+
+    class Meta:
+        ordering = ["start"]
+
+# ---- mock-01 travel shared (owner mockup 01_travel_shared, row 41) ----
+# A trip plan several people edit together. Members are real users from the
+# creator's My Circle. Every change is one SharedTripChange row (who, what,
+# before / after) so anyone can see who changed what and undo it. Money is
+# INTEGER POISHA. Logic + API: core/travel_shared.py.
+class SharedTrip(models.Model):
+    creator = models.ForeignKey(User, on_delete=models.CASCADE, related_name="shared_trips_created")
+    title = models.CharField(max_length=80)
+    start = models.DateField(null=True, blank=True)
+    end = models.DateField(null=True, blank=True)
+    source_trip_id = models.IntegerField(null=True, blank=True)   # creator's own travel/trips row
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at", "-id"]
+
+
+class SharedTripMember(models.Model):
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="members")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="shared_trip_memberships")
+    name = models.CharField(max_length=120, blank=True, default="")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    status = models.CharField(max_length=8, default="active")     # active | left
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [models.UniqueConstraint(fields=["trip", "user"],
+                                               name="core_sharedtrip_member_once")]
+
+
+class SharedTripItem(models.Model):
+    """One plan line: day + time + what (bus / hotel / beach ...)."""
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="items")
+    day = models.DateField()
+    time = models.CharField(max_length=5, blank=True, default="")  # HH:MM (Dhaka)
+    title = models.CharField(max_length=120)
+    kind = models.CharField(max_length=10, default="other")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    deleted = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["day", "time", "id"]
+
+
+class SharedTripCost(models.Model):
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="costs")
+    label = models.CharField(max_length=80)
+    amount = models.BigIntegerField()                               # poisha
+    paid_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    added_by = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    deleted = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+
+class SharedTripChange(models.Model):
+    """Append-only: who changed what. target = item | cost | member;
+    action = add | edit | delete | undo. `seen_by` = user ids that tapped OK."""
+    trip = models.ForeignKey(SharedTrip, on_delete=models.CASCADE, related_name="changes")
+    actor = models.ForeignKey(User, null=True, on_delete=models.SET_NULL, related_name="+")
+    target = models.CharField(max_length=8)
+    target_id = models.IntegerField(null=True, blank=True)
+    action = models.CharField(max_length=8)
+    before = models.JSONField(default=dict, blank=True)
+    after = models.JSONField(default=dict, blank=True)
+    undo_of = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL,
+                                related_name="+")
+    undone = models.BooleanField(default=False)
+    seen_by = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-id"]
+        indexes = [models.Index(fields=["trip", "id"], name="core_sharedtrip_chg_idx")]
+# ---- /mock-01 travel shared ----
+
+# ---- remote-support ---- "help on your phone" (row 60, P2 #14; mockup 04,
+# held for the owner's yes). A CONSENT record over an ordinary 1:1 Circle
+# call: the screen picture travels on that call (in-call screen share), the
+# server never sees or records it. Only the two people can read a session;
+# the helped person alone reads its audit trail (views_remote_support).
+class RemoteSupportSession(models.Model):
+    STATES = [("asking", "asking"), ("consent", "consent"), ("live", "live"),
+              ("closed", "closed")]
+    helped = models.ForeignKey(User, on_delete=models.CASCADE,
+                               related_name="support_helped")
+    # null until someone uses her code
+    helper = models.ForeignKey(User, null=True, blank=True,
+                               on_delete=models.CASCADE,
+                               related_name="support_helping")
+    asked_by = models.CharField(max_length=6, default="helper")  # helper|helped
+    via = models.CharField(max_length=6, default="circle")       # circle|code
+    # one-time 6-digit code (cleared when used or when the session closes)
+    code = models.CharField(max_length=6, null=True, blank=True, db_index=True)
+    state = models.CharField(max_length=8, choices=STATES, default="asking")
+    end_reason = models.CharField(max_length=12, blank=True, default="")
+    ended_by = models.CharField(max_length=6, blank=True, default="")
+    # view + pointer + talk only: NO control field, ever (permanent owner
+    # rule 24 Dec; CI guard core.tests_remote_support.NoControlGuardTests)
+    # the app reports a private page is covered right now (never which one)
+    covered = models.BooleanField(default=False)
+    # owner 016 (24 Dec): the screen call ran under the free exception (no
+    # video plan; her -> this helper, live session only) and the TURN relay
+    # minutes booked to Profit Guard for it (worst-case estimate)
+    free_call = models.BooleanField(default=False)
+    relay_min = models.PositiveIntegerField(default=0)
+    max_minutes = models.PositiveSmallIntegerField(default=30)
+    call = models.ForeignKey("CallRecord", null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(null=True, blank=True)   # ask/code/consent
+    accepted_at = models.DateTimeField(null=True, blank=True)  # her yes = live
+    live_until = models.DateTimeField(null=True, blank=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["helped", "state"], name="rs_helped_state"),
+                   models.Index(fields=["helper", "state"], name="rs_helper_state")]
+
+
+class RemoteSupportLog(models.Model):
+    """The helped person's audit trail: who, when, what (never screen data)."""
+    session = models.ForeignKey(RemoteSupportSession, on_delete=models.CASCADE,
+                                related_name="log")
+    what = models.CharField(max_length=16)
+    by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                           related_name="+")
+    at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["at", "id"]
+# ---- /remote-support ----
+# ---- meetings ---- office / team meetings (row 60, P2 #14; mockup 05, held
+# for the owner's yes). A THIN layer over GroupCall: the meeting keeps the
+# title, host, time, join code, waiting room, admitted list and the AI-notes
+# switch; the live call is an ordinary GroupCall room (views_meetings).
+class TeamMeeting(models.Model):
+    KINDS = [("voice", "voice"), ("video", "video")]
+    host = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name="meetings_hosted")
+    title = models.CharField(max_length=120)
+    kind = models.CharField(max_length=8, choices=KINDS, default="video")
+    scheduled_at = models.DateTimeField(null=True, blank=True)
+    duration_min = models.PositiveSmallIntegerField(default=45)
+    code = models.CharField(max_length=8, unique=True)
+    waiting_room = models.BooleanField(default=True)
+    ai_notes = models.BooleanField(default=False)
+    state = models.CharField(max_length=10, default="scheduled")
+    room = models.ForeignKey(GroupCall, null=True, blank=True,
+                             on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    started_at = models.DateTimeField(null=True, blank=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["host", "state"], name="mt_host_state")]
+
+
+class TeamMeetingParticipant(models.Model):
+    STATES = [("host", "host"), ("waiting", "waiting"),
+              ("admitted", "admitted"), ("denied", "denied"),
+              ("removed", "removed")]
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="people")
+    user = models.ForeignKey(User, on_delete=models.CASCADE,
+                             related_name="meeting_seats")
+    state = models.CharField(max_length=10, choices=STATES, default="waiting")
+    in_call = models.BooleanField(default=False)
+    # when this person was shown the AI-notes notice (their notes count only
+    # after it)
+    told_ai_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    admitted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        unique_together = [("meeting", "user")]
+        ordering = ["created_at", "id"]
+
+
+class TeamMeetingNote(models.Model):
+    """One sentence a participant's OWN phone transcribed (never audio)."""
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="note_lines")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
+    text = models.CharField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+
+class TeamMeetingMinutes(models.Model):
+    """AI minutes of one meeting in one language (charged once to the host;
+    refunded when the answer is cut or unusable)."""
+    meeting = models.ForeignKey(TeamMeeting, on_delete=models.CASCADE,
+                                related_name="minutes")
+    lang = models.CharField(max_length=2, default="bn")
+    status = models.CharField(max_length=8, default="pending")  # pending|ready|failed
+    body = models.JSONField(default=dict, blank=True)
+    edited = models.BooleanField(default=False)
+    charged = models.PositiveIntegerField(default=0)
+    created_by = models.ForeignKey(User, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("meeting", "lang")]
+# ---- /meetings ----

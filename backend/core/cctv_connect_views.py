@@ -679,6 +679,9 @@ def link_of_camera(cam):
 
 
 STREAM_KINDS = ("live", "playback", "clip", "snapshot", "cloud")
+# cctv-a: camera brand -> the brand cloud whose free monthly quota a stream
+# counts against (logic/cctv_connect/quota.FREE)
+QUOTA_PROVIDER = {"imou": "imou", "ezviz": "ezviz", "dahua": "dolynk"}
 
 
 def stream_for(cam, kind="live", hd=False, start=None, end=None, task=None):
@@ -729,7 +732,8 @@ class CameraStreamView(WMV._OwnerBase):
         from .logic import cctv_realtest as RT
         t0 = time.monotonic()
         step = "playback" if kind in ("playback", "clip") else ("live" if kind == "live" else None)
-        metered = kind == "playback" and cam.vendor in ("imou", "ezviz")
+        # cctv-a: Dahua (DoLynk) recordings are cloud video too
+        metered = kind == "playback" and cam.vendor in ("imou", "ezviz", "dahua")
         if metered:
             # imou-rt (7 Dec): recording playback is cloud video like live —
             # the same monthly data cap applies (live: VendorLiveStartView)
@@ -764,13 +768,19 @@ class CameraStreamView(WMV._OwnerBase):
         if role != "owner":
             CTV.log_access(cam.site, kind if kind == "live" else "live", user=request.user,
                            camera_id=cam.id)
-        if cam.vendor == "imou" and out.get("proto") in ("hls", "rtsp"):
-            # ESTIMATE for the free 2 GB: one address = up to 5 min of the
-            # sub-stream (~512 kbit/s) ~ 19 MB; HD counts 4x
+        qp = QUOTA_PROVIDER.get(cam.vendor or "")
+        meter_open = metered and out.get("proto") == "hls" and bool(out.get("url"))
+        # a metered playback is counted once at its end (vendor_live/<id>/end
+        # with the watched seconds) — no up-front estimate on top
+        if qp and out.get("proto") in ("hls", "rtsp") and not meter_open:
+            # ESTIMATE for the brand cloud's free monthly traffic (Imou 2 GB,
+            # EZVIZ / DoLynk 1 GB — cctv-a: all three counted, not only
+            # Imou): one address = up to 5 min of the sub-stream
+            # (~512 kbit/s) ~ 19 MB; HD counts 4x
             from .logic.cctv_connect import quota as Q
-            Q.bump("imou", mb=19.0 * (4 if SV._coerce_bool(request.data.get("hd")) else 1))
+            Q.bump(qp, mb=19.0 * (4 if SV._coerce_bool(request.data.get("hd")) else 1))
         extra = {}
-        if metered and out.get("proto") == "hls" and out.get("url"):
+        if meter_open:
             # the watched seconds land in the owner's monthly meter: the app
             # touches .../vendor_live/<id>/touch while playing and sends
             # .../end with the seconds when it stops (the same path as live)
@@ -909,6 +919,11 @@ def ingest_cloud_event(link, ev, now=None, fetch=None):
     etype = CA.vendor_type(etype, {"kind": ev.get("kind")})
     decision, row = SV._ingest_event(link.site, cam, {"type": etype, "at": ev["at"],
                                                       "signals": sig}, now, snap)
+    # cctv-a: one line in the owner's own real-test log (EZVIZ / Dahua too)
+    from .logic import cctv_realtest as RT
+    RT.record_alert(link.site, CC.CAMERA_VENDOR.get(link.provider, link.provider), decision, row,
+                    ev.get("at"), now.timestamp(), ev.get("serial"), cam.id, sig.get("human"),
+                    snap is not None)
     # flag-cctv-e2e: a repeat inside the group window comes back WITH the
     # earlier alert row — it was merged (count +1, no new push), not raised
     if decision.get("grouped"):

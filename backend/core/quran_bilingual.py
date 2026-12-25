@@ -54,6 +54,11 @@ QE_BOOKS = {
 }
 
 QE_TTL = 24 * 3600          # re-check the publisher's version daily
+# speed-slow3 (row 31): a surah's text is keyed on the publisher's VERSION, so
+# it stays valid until that version changes (still checked daily, above). It
+# used to expire after 24 h too: the first reader of a surah each day waited
+# for a fresh 1.3 MB download of a text that had not changed.
+QE_SURA_TTL = 30 * 24 * 3600
 QF_MAX_AGE = 6 * 24 * 3600  # < 7 days (QF developer terms, section 3)
 
 QF_SLUG = "quran_foundation"
@@ -118,7 +123,7 @@ def _disk():
         return c
 
 
-def _two_tier_get(ck):
+def _two_tier_get(ck, ttl=QE_TTL):
     v = cache.get(ck)
     if v:
         return v
@@ -127,23 +132,24 @@ def _two_tier_get(ck):
         return None
     try:
         w = dc.get(ck)
-        left = QE_TTL - (time.time() - w["at"]) if w else 0
+        left = ttl - (time.time() - w["at"]) if w else 0
         v = w["v"] if left > 1 else None
     except Exception:  # noqa: BLE001 — a broken disk copy is just a miss
         return None
     if v:
         # back into the process cache for what is LEFT of its 24 h (the
         # publisher check stays daily, counted from the original fetch)
-        cache.set(ck, v, int(left))
+        # (the process copy never longer than a day: memory stays as before)
+        cache.set(ck, v, int(min(left, QE_TTL)))
     return v
 
 
-def _two_tier_set(ck, v):
-    cache.set(ck, v, QE_TTL)
+def _two_tier_set(ck, v, ttl=QE_TTL):
+    cache.set(ck, v, min(ttl, QE_TTL))
     dc = _disk()
     if dc is not None:
         try:
-            dc.set(ck, {"at": time.time(), "v": v}, QE_TTL)
+            dc.set(ck, {"at": time.time(), "v": v}, ttl)
         except Exception:  # noqa: BLE001 — disk full / read-only: memory still works
             pass
 
@@ -155,10 +161,12 @@ def reset_process_caches():
 
 
 # ---------------------------------------------------------------- QuranEnc
-def qe_version(key, http=None):
-    """Publisher's current version of a translation (cached 24 h)."""
+def qe_version(key, http=None, fresh=False):
+    """Publisher's current version of a translation (cached 24 h).
+    [fresh]: ask the publisher now (core.quran_prepare renews the check
+    before it runs out, so no reader waits for it)."""
     ck = "qv:ver:%s" % key
-    v = _two_tier_get(ck)
+    v = None if fresh else _two_tier_get(ck)
     if v:
         return v
     try:
@@ -181,7 +189,7 @@ def qe_sura(key, surah, http=None):
         raise SourceError("bad_ref")
     ver = qe_version(key, http=http)
     ck = "qv:qe:%s:%s:%s" % (key, ver["version"], surah)
-    hit = _two_tier_get(ck)
+    hit = _two_tier_get(ck, QE_SURA_TTL)
     if hit:
         return hit
     try:
@@ -197,7 +205,7 @@ def qe_sura(key, surah, http=None):
               "footnotes": x.get("footnotes") or ""} for x in rows]
     out = {"key": key, "version": ver["version"], "last_update": ver["last_update"],
            "items": items}
-    _two_tier_set(ck, out)
+    _two_tier_set(ck, out, QE_SURA_TTL)
     return out
 
 
@@ -375,30 +383,64 @@ def qf_config():
     return cfg, (env if env in QF_API else "production")
 
 
+QF_SCOPE_LEGACY = "content"   # credentials that hold the broad `content` scope
+QF_TOKEN_EARLY_S = 60         # re-request the token this long before it expires
+# qfkeys: the credit QF's developer terms ask for ("credits Quran Foundation in
+# a reasonably accessible place"; audio: Quran Foundation AND the reciter).
+QF_ATTRIBUTION = {"name": "Quran Foundation", "url": "https://quran.foundation",
+                  "text_bn": "তিলাওয়াতের অডিও, শব্দে শব্দে অর্থ ও উচ্চারণ: Quran Foundation (quran.foundation)।",
+                  "text_en": "Recitation audio, word-by-word meaning and transliteration: "
+                             "Quran Foundation (quran.foundation)."}
+
+
+def _qf_token_key(cfg, env):
+    return "qv:qf:tok:%s:%s" % (env, cfg.get("client_id"))
+
+
 def qf_token(cfg, env, http=None, force=False):
-    ck = "qv:qf:tok:%s:%s" % (env, cfg.get("client_id"))
+    """OAuth2 client-credentials token (HTTP Basic client auth, form body), as
+    the QF quickstart says. Cached until QF_TOKEN_EARLY_S before expiry (QF:
+    3600 s, no refresh token). Never logged, never returned to a client."""
+    ck = _qf_token_key(cfg, env)
     tok = None if force else cache.get(ck)
     if tok:
         return tok
-    try:
-        r = (http or _http()).post(
-            QF_OAUTH[env], data={"grant_type": "client_credentials", "scope": QF_SCOPE},
-            auth=(cfg["client_id"], cfg["client_secret"]), timeout=10)
-        d = r.json() if r.status_code == 200 else {}
-    except Exception as e:  # noqa: BLE001
-        raise SourceError("qf_unreachable") from e
-    tok = d.get("access_token")
+    h = http or _http()
+    d = {}
+    for scope in (QF_SCOPE, QF_SCOPE_LEGACY):
+        try:
+            r = h.post(QF_OAUTH[env], data={"grant_type": "client_credentials", "scope": scope},
+                       auth=(cfg["client_id"], cfg["client_secret"]), timeout=10)
+        except Exception as e:  # noqa: BLE001
+            raise SourceError("qf_unreachable") from e
+        try:
+            d = r.json() or {}
+        except Exception:  # noqa: BLE001
+            d = {}
+        if r.status_code == 200:
+            break
+        # QF: a key that holds the broad `content` scope answers invalid_scope
+        # to the granular scopes -> ask once more with `content`
+        if not (r.status_code == 400 and d.get("error") == "invalid_scope"):
+            d = {}
+            break
+        d = {}
+    tok = d.get("access_token") if isinstance(d, dict) else None
     if not tok:
+        cache.delete(ck)
         raise SourceError("qf_auth_failed")
-    cache.set(ck, tok, max(60, int(d.get("expires_in") or 3600) - 60))
+    try:
+        ttl = int(d.get("expires_in") or 3600)
+    except (TypeError, ValueError):
+        ttl = 3600
+    cache.set(ck, tok, max(30, ttl - QF_TOKEN_EARLY_S))
     return tok
 
 
-def _qf_get(path, params=None, http=None):
-    c = qf_config()
-    if not c:
-        raise SourceError("qf_not_connected")
-    cfg, env = c
+def _qf_call(cfg, env, path, params=None, http=None):
+    """GET a Content API path with x-auth-token + x-client-id. On a 401 the
+    cached token is dropped and ONE new token is requested; a second 401 is
+    an honest failure (QF: "retry the request once. Don't retry further")."""
     h = http or _http()
     for attempt in (0, 1):
         tok = qf_token(cfg, env, http=h, force=bool(attempt))
@@ -407,12 +449,26 @@ def _qf_get(path, params=None, http=None):
                       headers={"x-auth-token": tok, "x-client-id": cfg["client_id"]})
         except Exception as e:  # noqa: BLE001
             raise SourceError("qf_unreachable") from e
-        if r.status_code == 401 and not attempt:
-            continue
+        if r.status_code == 401:
+            cache.delete(_qf_token_key(cfg, env))
+            if not attempt:
+                continue
+            raise SourceError("qf_auth_failed")
         if r.status_code != 200:
             raise SourceError("qf_http_%s" % r.status_code)
-        return r.json()
+        try:
+            return r.json()
+        except Exception as e:  # noqa: BLE001
+            raise SourceError("qf_bad_json") from e
     raise SourceError("qf_auth_failed")
+
+
+def _qf_get(path, params=None, http=None):
+    c = qf_config()
+    if not c:
+        raise SourceError("qf_not_connected")
+    cfg, env = c
+    return _qf_call(cfg, env, path, params=params, http=http)
 
 
 _TAG = re.compile(r"<[^>]+>")
@@ -475,7 +531,8 @@ def qf_ayah(surah, ayah, reciter=None, http=None):
     out = {"ok": True, "enabled": True, "surah": surah, "ayah": ayah,
            "translit": translit, "words": [words[k] for k in sorted(words)],
            "audio_url": url, "reciter_id": rec, "fetched_at": int(time.time()),
-           "max_age_days": QF_MAX_AGE // 86400, "source": "Quran Foundation"}
+           "max_age_days": QF_MAX_AGE // 86400, "source": "Quran Foundation",
+           "attribution": dict(QF_ATTRIBUTION)}
     cache.set(ck, out, QF_MAX_AGE)
     return out
 
@@ -493,19 +550,32 @@ def qf_reciters(http=None):
         if r.get("id") and name:
             items.append({"id": int(r["id"]), "name": name, "style": r.get("style") or ""})
     out = {"ok": True, "enabled": True, "items": items,
-           "default_id": QF_DEFAULT_RECITER, "source": "Quran Foundation"}
+           "default_id": QF_DEFAULT_RECITER, "source": "Quran Foundation",
+           "attribution": dict(QF_ATTRIBUTION)}
     cache.set("qv:qf:reciters", out, QF_MAX_AGE)
     return out
 
 
+def qf_env(cfg):
+    env = (cfg.get("env") or "production").strip().lower()
+    return env if env in QF_API else "production"
+
+
 def test_connection(cfg, http=None):
-    """Owner Admin 'Test': an OAuth2 client-credentials token proves the keys."""
+    """Owner Admin 'Test' (qfkeys): a FRESH client-credentials token, then the
+    chapter list with it. Detail = ok/failure + the chapter count only —
+    never the token, never the secret. Nothing is kept from the list."""
     if not (cfg.get("client_id") or "").strip() or not (cfg.get("client_secret") or "").strip():
         return False, "Quran Foundation: Client ID and Client Secret are both needed"
-    env = (cfg.get("env") or "production").strip().lower()
-    env = env if env in QF_API else "production"
+    cfg = {"client_id": cfg["client_id"].strip(), "client_secret": cfg["client_secret"].strip(),
+           "env": cfg.get("env")}
+    env = qf_env(cfg)
     try:
         qf_token(cfg, env, http=http, force=True)
+        d = _qf_call(cfg, env, "/chapters", {"language": "en"}, http=http)
     except SourceError as e:
-        return False, "Quran Foundation: %s" % e
-    return True, "Quran Foundation token OK (%s)" % env
+        return False, "Quran Foundation (%s): %s" % (env, e)
+    chapters = d.get("chapters") if isinstance(d, dict) else None
+    if not isinstance(chapters, list) or not chapters:
+        return False, "Quran Foundation (%s): qf_no_chapters" % env
+    return True, "Quran Foundation OK (%s) · token OK · %d chapters" % (env, len(chapters))

@@ -848,6 +848,57 @@ BN.update({
     "er_link": "খরচ-হিসাবের রেট",
 })
 # ---- /p2plan ----
+# ---- vision-3-5-8 ---- owner panel (Daily info and services): official
+# Ramadan dates + official market prices (TCB / DAM, CSV paste)
+EN.update({
+    "rm_title": "Ramadan — official dates (entered by you)",
+    "rm_note": "On the evening the National Moon Sighting Committee announces it, type the first day of Ramadan (the first fast) and, when known, Eid-ul-Fitr. Until you do, the app shows the dates as \"approximate\". After you save, every phone shows the official date and the 29/30-day sehri-iftar table, and the evening before the first fast (from 16:00 Dhaka until quiet hours) users get one notification. Every change is in the audit log.",
+    "rm_start": "1 Ramadan (first fast)", "rm_eid": "Eid-ul-Fitr (optional)",
+    "rm_src": "Source (e.g. committee announcement, date)",
+    "rm_now": "Users see now:", "rm_official": "official", "rm_approx": "approximate",
+    "ramadan_bad_date": "That is not a valid date.",
+    "ramadan_need_start": "Enter the first day of Ramadan before Eid.",
+    "ramadan_past": "That Ramadan is already over — enter this year's date.",
+    "ramadan_too_far": "That date is too far ahead — please check the year.",
+    "ramadan_eid_range": "Eid must be 29 or 30 days after the first fast.",
+    "op_title": "Official market prices — TCB / DAM (entered by you)",
+    "op_note": "Copy the prices TCB (daily Dhaka retail list) or DAM published and paste them here, one line per item: source,item,unit,min,max,date[,code][,market]. Example: TCB,Rice coarse,per kg,50,55,2026-12-24,rice_coarse,Dhaka. Bangla digits are fine; max may be blank. Codes the cost estimator uses: rice_coarse, lentil, soybean_oil_loose, onion_local, potato, sugar. Never scraped — only what you paste. The price radar and the cost estimator show each price with its source and date; TCB older than 4 days and DAM older than 7 days show as \"may be old\". Every change is in the audit log.",
+    "op_csv": "Paste lines (CSV)", "op_save": "Save prices", "op_list": "Saved prices (newest first)",
+    "op_item": "Item", "op_unit": "Unit", "op_range": "Price (৳)", "op_date": "Date",
+    "op_code": "Code", "op_stale": "may be old", "op_delete": "Delete", "op_none": "No prices entered yet.",
+    "op_line": "Line %d:", "op_saved_n": "lines saved; fix the rest and paste them again.",
+    "op_empty": "Nothing to save — paste at least one line.",
+    "op_bad_source": "the source must be TCB or DAM.", "op_no_item": "the item name is missing.",
+    "op_bad_price": "the price must be a number above 0.", "op_bad_range": "min is higher than max.",
+    "op_bad_date": "the date must look like 2026-12-24.", "op_future_date": "the date is in the future.",
+    "op_too_old": "the date is more than 2 years old.", "op_bad_code": "the code may use only a-z, 0-9 and _.",
+    "op_too_many": "too many lines at once (400 max).", "op_too_few_cells": "it needs at least 6 cells.",
+})
+BN.update({
+    "rm_title": "রমজান — অফিসিয়াল তারিখ (আপনার লেখা)",
+    "rm_note": "জাতীয় চাঁদ দেখা কমিটি যেদিন সন্ধ্যায় ঘোষণা দেবে, সেদিন রমজানের প্রথম দিন (প্রথম রোজা) এবং জানা থাকলে ঈদুল ফিতরের তারিখ লিখুন। না লেখা পর্যন্ত অ্যাপ তারিখকে \"আনুমানিক\" দেখাবে। সেভ করলে সবার ফোনে অফিসিয়াল তারিখ ও ২৯/৩০ দিনের সেহরি-ইফতারের টেবিল আসবে, এবং প্রথম রোজার আগের সন্ধ্যায় (ঢাকা সময় বিকেল ৪টা থেকে চুপ থাকার সময় শুরুর আগে) একবার নোটিফিকেশন যাবে। প্রতিটি পরিবর্তন অডিট লগে থাকে।",
+    "rm_start": "১ রমজান (প্রথম রোজা)", "rm_eid": "ঈদুল ফিতর (ঐচ্ছিক)",
+    "rm_src": "উৎস (যেমন কমিটির ঘোষণা, তারিখ)",
+    "rm_now": "ব্যবহারকারী এখন দেখছেন:", "rm_official": "অফিসিয়াল", "rm_approx": "আনুমানিক",
+    "ramadan_bad_date": "তারিখটি সঠিক নয়।",
+    "ramadan_need_start": "ঈদের আগে রমজানের প্রথম দিন লিখুন।",
+    "ramadan_past": "এই রমজান শেষ হয়ে গেছে — এ বছরের তারিখ দিন।",
+    "ramadan_too_far": "তারিখটি অনেক দূরের — সালটি মিলিয়ে দেখুন।",
+    "ramadan_eid_range": "ঈদ প্রথম রোজার ২৯ বা ৩০ দিন পরে হতে হবে।",
+    "op_title": "অফিসিয়াল বাজারদর — টিসিবি / ডিএএম (আপনার লেখা)",
+    "op_note": "টিসিবি (ঢাকার দৈনিক খুচরা দর) বা ডিএএম যে দাম প্রকাশ করেছে তা কপি করে এখানে পেস্ট করুন, প্রতি লাইনে একটি পণ্য: source,item,unit,min,max,date[,code][,market]। উদাহরণ: TCB,চাল (মোটা),প্রতি কেজি,50,55,2026-12-24,rice_coarse,ঢাকা। বাংলা অঙ্কও চলবে; max খালি রাখা যায়। খরচ-হিসাবে ব্যবহৃত কোড: rice_coarse, lentil, soybean_oil_loose, onion_local, potato, sugar। কোনো সাইট থেকে স্ক্র্যাপ নয় — শুধু আপনি যা পেস্ট করবেন। দাম-রাডার ও খরচ-হিসাব প্রতিটি দাম উৎস ও তারিখসহ দেখায়; ৪ দিনের বেশি পুরোনো টিসিবি ও ৭ দিনের বেশি পুরোনো ডিএএম দামে \"পুরোনো হতে পারে\" লেখা থাকে। প্রতিটি পরিবর্তন অডিট লগে থাকে।",
+    "op_csv": "লাইন পেস্ট করুন (CSV)", "op_save": "দাম সেভ করুন", "op_list": "সেভ করা দাম (নতুনগুলো আগে)",
+    "op_item": "পণ্য", "op_unit": "একক", "op_range": "দাম (৳)", "op_date": "তারিখ",
+    "op_code": "কোড", "op_stale": "পুরোনো হতে পারে", "op_delete": "মুছুন", "op_none": "এখনো কোনো দাম লেখা হয়নি।",
+    "op_line": "লাইন %d:", "op_saved_n": "টি লাইন সেভ হয়েছে; বাকিগুলো ঠিক করে আবার পেস্ট করুন।",
+    "op_empty": "সেভ করার কিছু নেই — অন্তত একটি লাইন পেস্ট করুন।",
+    "op_bad_source": "উৎস হতে হবে TCB বা DAM।", "op_no_item": "পণ্যের নাম নেই।",
+    "op_bad_price": "দাম ০-এর বেশি একটি সংখ্যা হতে হবে।", "op_bad_range": "min, max-এর চেয়ে বেশি।",
+    "op_bad_date": "তারিখ এমন হবে: 2026-12-24।", "op_future_date": "তারিখটি ভবিষ্যতের।",
+    "op_too_old": "তারিখটি ২ বছরের বেশি পুরোনো।", "op_bad_code": "কোডে শুধু a-z, 0-9 ও _ চলবে।",
+    "op_too_many": "একবারে অনেক বেশি লাইন (সর্বোচ্চ ৪০০)।", "op_too_few_cells": "অন্তত ৬টি ঘর লাগবে।",
+})
+# ---- /vision-3-5-8 ----
 
 # ---- d1-photo v2: Owner Admin → Photo Studio ----
 EN.update({
@@ -1369,6 +1420,13 @@ EN.update({
     "b2_err_google_error": "Google refused the refund. Try again or use Play Console.",
     "pf_unlock_pct": "Staged unlock: % usable at once", "pf_unlock_hours": "Staged unlock: hours until the rest",
     "pf_refund_window_hours": "Refund window (24 or 48 hours)",
+    # legacy-price: digital legacy SMS/call steps (Profit Guard)
+    "pf_one_time_price_bdt": "Digital legacy one-time price (৳; 0 = SMS/call steps off)",
+    "pf_sms_parts_per_cycle": "Digital legacy: SMS parts per cycle",
+    "pf_calls_per_cycle": "Digital legacy: calls per cycle",
+    "pf_call_cost_bdt": "Digital legacy: worst-case cost of one call (৳)",
+    "pf_cycles_covered": "Digital legacy: cycles the price must cover",
+    "pf_min_margin": "Digital legacy: minimum margin (at least 0.40)",
     "pf_profit_guard_min_bdt": "Profit Guard per user: alert above ৳", "pf_profit_guard_push": "Profit Guard: also push to staff",
     "pf_cost_alert_enabled": "AI cost per credit: alert me when it is above the safe level",
     "pf_cost_alert_budget_pct": "AI cost per credit: AI budget, % of price (40% profit rule = 24)",
@@ -1426,6 +1484,12 @@ BN.update({
     "b2_err_google_error": "Google রিফান্ড নেয়নি। আবার চেষ্টা করুন বা Play Console ব্যবহার করুন।",
     "pf_unlock_pct": "ধাপে আনলক: শুরুতে কত % ব্যবহার করা যাবে", "pf_unlock_hours": "ধাপে আনলক: বাকিটা কত ঘণ্টা পরে",
     "pf_refund_window_hours": "রিফান্ডের সময়সীমা (২৪ বা ৪৮ ঘণ্টা)",
+    "pf_one_time_price_bdt": "ডিজিটাল উত্তরাধিকার: এককালীন দাম (৳; ০ = SMS/কল বন্ধ)",
+    "pf_sms_parts_per_cycle": "ডিজিটাল উত্তরাধিকার: প্রতি দফায় SMS অংশ",
+    "pf_calls_per_cycle": "ডিজিটাল উত্তরাধিকার: প্রতি দফায় কল",
+    "pf_call_cost_bdt": "ডিজিটাল উত্তরাধিকার: একটি কলের সর্বোচ্চ খরচ (৳)",
+    "pf_cycles_covered": "ডিজিটাল উত্তরাধিকার: দাম কয় দফা খরচ ঢাকবে",
+    "pf_min_margin": "ডিজিটাল উত্তরাধিকার: ন্যূনতম লাভ (কমপক্ষে ০.৪০)",
     "pf_profit_guard_min_bdt": "ইউজার-ভিত্তিক Profit Guard: এত ৳-এর বেশি হলে সতর্কতা", "pf_profit_guard_push": "Profit Guard: স্টাফকে পুশও পাঠান",
     "pf_cost_alert_enabled": "প্রতি ক্রেডিটে AI খরচ নিরাপদ সীমা ছাড়ালে আমাকে জানাও",
     "pf_cost_alert_budget_pct": "প্রতি ক্রেডিটে AI খরচ: AI বাজেট, দামের % (৪০% লাভের নিয়মে ২৪)",
@@ -2124,7 +2188,7 @@ BN.update({
 # ---- amarket: Owner Admin -> Market ----
 EN.update({
     "nav_market": "Market",
-    "mkt_intro": "Assisto Market v1 (switch assisto_market). A seller needs a Business account AND your approval here — no documents are collected yet (your decision). Approve only shops you trust. Suspending withdraws their open offers at once. Reports on needs, offers and sellers wait below; 3 different reporters hide a need or offer automatically. Cash on delivery only; Assisto takes no money and no fee.",
+    "mkt_intro": "Assisto Market v1 (switch assisto_market). A seller needs a Business account AND your approval here — verification documents (below) are optional; the \"Verified seller\" badge needs NID + live shop photo + wallet number approved. Approve only shops you trust. Suspending withdraws their open offers at once. Reports on needs, offers and sellers wait below; 3 different reporters hide a need or offer automatically. Cash on delivery only; Assisto takes no money and no fee.",
     "mkt_pending": "Waiting sellers", "mkt_approved": "Approved sellers",
     "mkt_open_needs": "Open needs", "mkt_deals": "Deals / delivered",
     "mkt_sellers": "Seller applications", "mkt_seller": "Seller",
@@ -2135,7 +2199,7 @@ EN.update({
 })
 BN.update({
     "nav_market": "মার্কেট",
-    "mkt_intro": "Assisto Market v1 (সুইচ assisto_market)। বিক্রেতা হতে Business অ্যাকাউন্ট আর এখানে আপনার অনুমোদন লাগে — এখনো কোনো কাগজ নেওয়া হয় না (আপনার সিদ্ধান্ত)। শুধু ভরসার দোকান অনুমোদন দিন। স্থগিত করলে তাঁর খোলা অফার সাথে সাথে বাতিল হয়। চাহিদা, অফার আর বিক্রেতার রিপোর্ট নিচে; ৩ জন আলাদা মানুষ রিপোর্ট করলে চাহিদা বা অফার নিজে থেকেই লুকায়। শুধু ক্যাশ অন ডেলিভারি; Assisto টাকা ধরে না, ফি নেয় না।",
+    "mkt_intro": "Assisto Market v1 (সুইচ assisto_market)। বিক্রেতা হতে Business অ্যাকাউন্ট আর এখানে আপনার অনুমোদন লাগে — যাচাইয়ের কাগজ (নিচে) এখন ঐচ্ছিক; \"যাচাই করা বিক্রেতা\" চিহ্নের জন্য পরিচয়পত্র, দোকানের লাইভ ছবি ও ওয়ালেট নম্বর অনুমোদন লাগে। শুধু ভরসার দোকান অনুমোদন দিন। স্থগিত করলে তাঁর খোলা অফার সাথে সাথে বাতিল হয়। চাহিদা, অফার আর বিক্রেতার রিপোর্ট নিচে; ৩ জন আলাদা মানুষ রিপোর্ট করলে চাহিদা বা অফার নিজে থেকেই লুকায়। শুধু ক্যাশ অন ডেলিভারি; Assisto টাকা ধরে না, ফি নেয় না।",
     "mkt_pending": "অপেক্ষায় বিক্রেতা", "mkt_approved": "অনুমোদিত বিক্রেতা",
     "mkt_open_needs": "খোলা চাহিদা", "mkt_deals": "ডিল / ডেলিভার",
     "mkt_sellers": "বিক্রেতার আবেদন", "mkt_seller": "বিক্রেতা",
@@ -2143,6 +2207,35 @@ BN.update({
     "mkt_approve": "অনুমোদন", "mkt_suspend": "স্থগিত", "mkt_reject": "বাতিল",
     "mkt_no_sellers": "এই তালিকায় কোনো বিক্রেতা নেই।",
     "mkt_reports": "মার্কেট রিপোর্ট", "mkt_no_reports": "কোনো খোলা মার্কেট রিপোর্ট নেই।",
+})
+# ---- mock08-20: Owner Admin -> Market -> seller verification queue ----
+EN.update({
+    "mkt_docs": "Seller verification",
+    "mkt_docs_intro": "Required: national ID (both sides), a live shop photo taken with the camera, and the bKash / Nagad number proven by an SMS code; the trade licence is optional and gives an extra \"licence verified\" badge. Decide within 48 hours (older ones are marked red). Files are encrypted on the server; only you can open them here (every opening is logged). Buyers only ever see the badges. Files are deleted 90 days after your decision, or at once if the seller asks.",
+    "mkt_docs_no_sms": "The SMS gateway is not connected yet, so no wallet number can be proven — the wallet step stays waiting and cannot be approved.",
+    "mkt_doc_step": "Step", "mkt_doc_files": "File",
+    "mkt_doc_nid": "National ID", "mkt_doc_trade": "Trade licence",
+    "mkt_doc_shop": "Live shop photo", "mkt_doc_wallet": "bKash / Nagad number",
+    "mkt_doc_open": "Open", "mkt_doc_sms_ok": "number proven by SMS code",
+    "mkt_doc_sms_wait": "waiting for the SMS check",
+    "mkt_doc_reason": "Reason (the seller sees it)",
+    "mkt_no_docs": "No documents waiting.",
+    "mkt_doc_wait": "waiting", "mkt_doc_overdue_n": "over 48 h",
+    "mkt_doc_optional": "optional — extra licence badge",
+})
+BN.update({
+    "mkt_docs": "বিক্রেতা যাচাই",
+    "mkt_docs_intro": "বাধ্যতামূলক: জাতীয় পরিচয়পত্র (দুই পাশ), ক্যামেরায় তোলা দোকানের লাইভ ছবি, আর SMS কোডে মেলানো bKash / Nagad নম্বর; ট্রেড লাইসেন্স ঐচ্ছিক — দিলে বাড়তি \"লাইসেন্স যাচাই করা\" চিহ্ন। ৪৮ ঘণ্টার মধ্যে সিদ্ধান্ত দিন (পুরোনোগুলো লাল দাগে)। ফাইলগুলো সার্ভারে এনক্রিপ্ট করা; শুধু আপনি এখানে খুলতে পারেন (প্রতিবার খোলা লেখা থাকে)। ক্রেতারা শুধু চিহ্ন দেখেন। আপনার সিদ্ধান্তের ৯০ দিন পরে, বা বিক্রেতা চাইলে সাথে সাথে, ফাইল মুছে যায়।",
+    "mkt_docs_no_sms": "SMS গেটওয়ে এখনো যুক্ত হয়নি, তাই কোনো ওয়ালেট নম্বর মেলানো যায় না — এই ধাপ অপেক্ষায় থাকে, অনুমোদন দেওয়া যায় না।",
+    "mkt_doc_step": "ধাপ", "mkt_doc_files": "কাগজ",
+    "mkt_doc_nid": "জাতীয় পরিচয়পত্র", "mkt_doc_trade": "ট্রেড লাইসেন্স",
+    "mkt_doc_shop": "দোকানের লাইভ ছবি", "mkt_doc_wallet": "bKash / Nagad নম্বর",
+    "mkt_doc_open": "খুলুন", "mkt_doc_sms_ok": "SMS কোডে নম্বর মিলেছে",
+    "mkt_doc_sms_wait": "SMS যাচাইয়ের অপেক্ষায়",
+    "mkt_doc_reason": "কারণ (বিক্রেতা দেখবেন)",
+    "mkt_no_docs": "কোনো কাগজ অপেক্ষায় নেই।",
+    "mkt_doc_wait": "অপেক্ষা", "mkt_doc_overdue_n": "৪৮ ঘণ্টার বেশি",
+    "mkt_doc_optional": "ঐচ্ছিক — বাড়তি লাইসেন্স চিহ্ন",
 })
 # ---- /amarket ----
 

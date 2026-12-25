@@ -312,6 +312,19 @@ void registerQuranProofFlows() {
       await f.shot('tracker-kept');
       await f.back();
     });
+    // vision-5: no official date is set on the CI server -> the next-Ramadan
+    // card must say "approximate" + the moon-sighting note (never "official")
+    await f.step('next Ramadan dates labelled approximate until the owner sets them', () async {
+      await f.openRoute('ramadan', settleSeconds: 4);
+      await f.scrollToBuilt(find.byKey(const Key('ramadan-approx')), seconds: 25,
+          what: 'next-Ramadan card');
+      await f.scrollToBuilt(find.text(f.t.rmd2MoonNote), what: 'moon-sighting note');
+      if (find.text(f.t.rmd2OfficialNote).evaluate().isNotEmpty) {
+        throw TestFailure('"official" shown with no official date set');
+      }
+      await f.shot('ramadan-approximate');
+      await f.back();
+    });
     await f.step('backend unreachable: saved times shown with their date', () async {
       await _net(f, 'block');
       try {

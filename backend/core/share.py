@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import ast
 import hmac
 import json
 import logging
@@ -495,11 +496,44 @@ def _num(x):
 
 
 def fmt(x):
+    """A price / number for a text line: at most 2 decimals, no trailing
+    zeros (fix-25dec: 400.696166 -> "400.7")."""
     v = _num(x)
     if v is None:
         return "—"
-    s = ("%.4f" % v).rstrip("0").rstrip(".")
-    return s
+    s = ("%.2f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def px(x):
+    """fix-25dec: a price inside `levels` / the signal block — a number with
+    at most 2 decimals (400.696166 -> 400.7); None / non-numbers unchanged."""
+    v = _num(x)
+    return round(v, 2) if v is not None else x
+
+
+_LONG_DEC = None
+
+
+def round_prices_in_text(s):
+    """fix-25dec follow-up: Share's own message text (fallback_text, read by
+    older app builds) can carry raw prices like "Stop 400.696"; round every
+    number with 3+ decimals to at most 2 (400.696 -> 400.7). Integers and
+    1-2 decimal numbers are left exactly as sent."""
+    import re
+    global _LONG_DEC
+    if _LONG_DEC is None:
+        _LONG_DEC = re.compile(r"(?<![\d.])(\d+\.\d{3,})(?![\d.])")
+    return _LONG_DEC.sub(lambda m: fmt(m.group(1)), s or "")
+
+
+def disclaimer_in(raw):
+    """fix-25dec: what to STORE for a sent disclaimer — {bn, en} stays a
+    dict (each side capped), anything else the old capped text."""
+    if isinstance(raw, dict):
+        return {"bn": str(raw.get("bn") or "")[:600],
+                "en": str(raw.get("en") or "")[:600]}
+    return str(raw or "")[:600]
 
 
 def pct(x, signed=True):
@@ -547,7 +581,7 @@ def card_from_event(row, group):
     evt = row.payload or {}
     sig = evt.get("signal") if isinstance(evt.get("signal"), dict) else {}
     data = {"event": row.event, "ref": row.ref, "tier": evt.get("tier") or "",
-            "disclaimer": str(evt.get("disclaimer") or "")[:600]}
+            "disclaimer": disclaimer_in(evt.get("disclaimer"))}
     if row.event == "new_signal":
         kind = "signal"
         data.update({k: sig.get(k) for k in (
@@ -601,8 +635,31 @@ def _badge(channel, lang):
     return None
 
 
+def _disclaimer_pair(raw):
+    """{bn, en} when Share sent the disclaimer per language: a dict (new
+    cards) or, on cards stored before fix-25dec, the dict saved as its
+    Python text "{'bn': ..., 'en': ...}" (read with ast.literal_eval). A
+    text that was cut off (600-char cap) -> {} (= use our own). None when
+    it is a plain one-language text."""
+    if isinstance(raw, dict):
+        return raw
+    s = str(raw or "").strip()
+    if not s.startswith("{"):
+        return None
+    try:
+        v = ast.literal_eval(s)
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+        v = None
+    return v if isinstance(v, dict) else {}
+
+
 def _disclaimer(d, lang):
-    theirs = str(d.get("disclaimer") or "").strip() or DISCLAIMER_EN
+    raw = d.get("disclaimer")
+    pair = _disclaimer_pair(raw)
+    if pair is not None:     # fix-25dec: only the viewer's language
+        mine = str(pair.get("bn" if lang == "bn" else "en") or "").strip()
+        return mine or (DISCLAIMER_BN if lang == "bn" else DISCLAIMER_EN)
+    theirs = str(raw or "").strip() or DISCLAIMER_EN
     return (DISCLAIMER_BN + "\n" + theirs) if lang == "bn" else theirs
 
 
@@ -642,12 +699,13 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
     if d.get("v2"):        # sharehook: envelope cards (share_v2)
         from . import share_v2 as V2
         V2.render(card, out, d, lang)
-        out["fallback_text"] = (out["fallback_text"] + "\n" + out["disclaimer"]).strip()
+        out["fallback_text"] = round_prices_in_text(
+            (out["fallback_text"] + "\n" + out["disclaimer"]).strip())
         return out
 
     def levels(values):
-        return {"side": d.get("side") or "buy", "entry": values.get("entry"),
-                "stop_loss": values.get("stop_loss"), "target": values.get("target"),
+        return {"side": d.get("side") or "buy", "entry": px(values.get("entry")),
+                "stop_loss": px(values.get("stop_loss")), "target": px(values.get("target")),
                 "currency": "৳"}
 
     code = str(d.get("code") or "").strip() or "—"
@@ -701,7 +759,8 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
         out["title"] = d.get("title") or "Assisto Share"
         out["text"] = d.get("text") or ""
         out["fallback_text"] = out["text"] or out["title"]
-    out["fallback_text"] = (out["fallback_text"] + "\n" + out["disclaimer"]).strip()
+    out["fallback_text"] = round_prices_in_text(
+        (out["fallback_text"] + "\n" + out["disclaimer"]).strip())
     return out
 
 
@@ -724,8 +783,9 @@ def _review(card, out, d, viewer, lang, role, c):
             "style": "muted"})
     if d.get("note"):
         out["lines"].append({"text": pick(lang, "নোট: ", "Note: ") + d["note"], "style": "muted"})
-    out["levels"] = {"side": side, "entry": cur.get("entry"), "stop_loss": cur.get("stop_loss"),
-                     "target": cur.get("target"), "currency": "৳"}
+    out["levels"] = {"side": side, "entry": px(cur.get("entry")),
+                     "stop_loss": px(cur.get("stop_loss")),
+                     "target": px(cur.get("target")), "currency": "৳"}
     if card.image:
         out["chart"] = {"image_url": _abs(_api("cards/%d/image" % card.id))}
         out["image"] = None

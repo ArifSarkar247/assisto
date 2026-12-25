@@ -39,6 +39,15 @@ abstract class ScreenShareMedia {
   bool get screenSharing;
 }
 
+/// remote support (mockup 04): the shared screen can be BLACKED OUT without
+/// stopping the share — a disabled video track sends black frames, so a
+/// money / bank app in front never reaches the helper (ScreenGuard decides).
+abstract class ScreenCoverMedia {
+  /// true = black frames, false = the screen again. Never throws.
+  Future<void> setScreenCovered(bool covered);
+  bool get screenCovered;
+}
+
 /// The other person's video drawn UNCROPPED (contain) — a shared screen
 /// must show every edge (text, buttons), never cover-cropped.
 abstract class ScreenShareSurface {

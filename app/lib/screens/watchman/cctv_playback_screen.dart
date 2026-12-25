@@ -58,6 +58,21 @@ class ApiCctvPlaybackSource
           {'kind': 'playback', 'start': startEpoch, 'end': endEpoch});
 }
 
+/// cctv-a: the display name of a recordings brand other than Imou ("" for
+/// Imou / unknown — the screen then keeps its Imou words).
+String pbBrandName(String brand) => switch (brand) {
+      'ezviz' => 'EZVIZ',
+      'dahua' => 'Dahua',
+      _ => '',
+    };
+
+/// cctv-a: the brand's own phone app (where recording is switched on).
+String pbBrandApp(String brand) => switch (brand) {
+      'ezviz' => 'EZVIZ',
+      'dahua' => 'DMSS',
+      _ => 'Imou Life',
+    };
+
 /// What one hour of the day turned out to hold (after the owner asked).
 enum PbHour { unknown, recorded, empty }
 
@@ -86,10 +101,20 @@ class CctvPlaybackScreen extends StatefulWidget {
   final String cameraName;
   final CctvPlaybackSource? source;
 
+  /// cctv-a: whose cloud plays the recording — "imou" (or "" from an older
+  /// server: the Imou words), "ezviz" or "dahua" (the words name THAT brand
+  /// and its own app, never Imou).
+  final String brand;
+
   /// Tests: "now" (the timeline never offers the future).
   final DateTime Function()? clock;
   const CctvPlaybackScreen(
-      {super.key, required this.cameraId, this.cameraName = '', this.source, this.clock});
+      {super.key,
+      required this.cameraId,
+      this.cameraName = '',
+      this.source,
+      this.clock,
+      this.brand = ''});
 
   @override
   State<CctvPlaybackScreen> createState() => _CctvPlaybackScreenState();
@@ -301,12 +326,19 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
     return wmDigits(lang, '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}');
   }
 
+  /// cctv-a: a brand other than Imou (EZVIZ / Dahua) gets its own words.
+  bool get _otherBrand => pbBrandName(widget.brand).isNotEmpty;
+  String get _brand => pbBrandName(widget.brand);
+  String get _brandApp => pbBrandApp(widget.brand);
+
   String _problemText(AppLocalizations t) => switch (_problem) {
-        PbProblem.noRecording => t.gcvPbNoRecording,
-        PbProblem.sdkOnly => t.gcvPbSdkOnly,
-        PbProblem.notConfigured => t.gcvPbNotConfigured,
+        PbProblem.noRecording =>
+          _otherBrand ? t.gcvPbNoRecordingBrand(_brandApp) : t.gcvPbNoRecording,
+        PbProblem.sdkOnly => _otherBrand ? t.gcvPbSdkOnlyBrand(_brandApp) : t.gcvPbSdkOnly,
+        PbProblem.notConfigured =>
+          _otherBrand ? t.gcvPbNotConfiguredBrand(_brand) : t.gcvPbNotConfigured,
         PbProblem.revoked => t.gcvPbRevoked,
-        PbProblem.network => t.gcvPbNetwork,
+        PbProblem.network => _otherBrand ? t.gcvPbNetworkBrand(_brand) : t.gcvPbNetwork,
         PbProblem.offline => t.gcvPbOffline,
         // the server's own words (bn / en) about the monthly data limit
         PbProblem.cap => _capText.isEmpty ? t.gcvPbNetwork : _capText,
@@ -328,7 +360,7 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
       body: ListView(
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(16, 8, 16, 32)),
         children: [
-          Text(t.gcvPbIntro),
+          Text(_otherBrand ? t.gcvPbIntroBrand(_brand) : t.gcvPbIntro),
           const SizedBox(height: 4),
           Text(t.gcvPbLowData, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 12),
@@ -437,7 +469,10 @@ class _CctvPlaybackScreenState extends State<CctvPlaybackScreen> {
           if (ctl != null && _source.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(_source == 'cloud' ? t.gcvPbFromCloud : t.gcvPbFromSd,
+              child: Text(
+                  _source == 'cloud'
+                      ? (_otherBrand ? t.gcvPbFromCloudBrand(_brand) : t.gcvPbFromCloud)
+                      : t.gcvPbFromSd,
                   style: Theme.of(context).textTheme.bodySmall),
             ),
           if (_playErr)

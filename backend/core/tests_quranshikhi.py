@@ -574,6 +574,27 @@ class QuranTeachApiTests(TestCase):
             self.assertEqual(it["audio"]["kind"], "qf_ayah")
             self.assertEqual(sorted(it["tiles"]), sorted(Q.tiles(self.b["items"][it["id"]])))
 
+    def test_quran_free_in_full_while_languages_keep_free_first_level(self, _f):
+        """Both plan rules at once: Quran Shikhi is free in full (every level, no
+        daily limit, owner 3 Nov); a language course keeps main's 'free = the
+        first level' (a higher level needs Premium, vision doc I)."""
+        from core import lp_teach as T
+        qur = C.bundle("qur")["course"]
+        de = C.bundle("de")["course"]
+        for lvl in ("Q1", "Q2", "Q3", "Q4"):
+            self.assertFalse(T.level_needs_premium(qur, lvl), lvl)
+        self.assertFalse(T.level_needs_premium(de, de["levels"][0]))
+        self.assertTrue(T.level_needs_premium(de, de["levels"][1]))
+        # a free-plan learner opens a Q4 (last level) lesson: no Premium wall
+        p = self.c.get(V + "/path/qur/Q4").json()
+        self.assertFalse(p["gates"]["level_premium"])
+        self.assertTrue(all(not lv["locked"] for lv in p["levels"]))
+        self.assertEqual(self.c.get(V + "/lesson/qur-q4-u01-l01").status_code, 200)
+        # the German second level stays Premium for the same learner
+        if de["levels"][1] in C.live_levels("de"):
+            p = self.c.get(V + "/path/de/%s" % de["levels"][1]).json()
+            self.assertTrue(p["gates"]["level_premium"])
+
     def test_another_learner_sees_nothing(self, _f):
         self._finish("qur-q1-u01-l01")
         other = _api(_learner(2))

@@ -168,6 +168,8 @@ urlpatterns = [
     path("market", MKT.market),                                          # amarket
     path("market/sellers/<int:pk>/act", MKT.market_seller_act),          # amarket
     path("market/reports/<int:pk>/act", MKT.market_report_act),          # amarket
+    path("market/docs/<int:pk>/act", MKT.market_doc_act),                # mock08-20
+    path("market/docs/<int:pk>/file/<int:n>", MKT.market_doc_file),      # mock08-20
     path("system", OPS.system_health),                           # ops-watch
     path("vitals/crash-rate", OPS.crash_rate_page),              # ops-watch
     path("agent-runs", AGR.agent_runs),                          # agent-core

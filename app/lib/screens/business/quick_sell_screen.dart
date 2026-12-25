@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../theme.dart';
 import '../../ds/ds.dart';
+import '../../api.dart' show ApiException;
 import '../../business_selling_api.dart';
 import '../../widgets/skeleton.dart';
 import '../../l10n/app_localizations.dart';
@@ -672,6 +673,12 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
 
   final _custName = TextEditingController();
   final _custPhone = TextEditingController();
+  // mock08-20: a Prochar offer code typed at the till (checked on the
+  // server; the sale then counts for the post that brought the customer)
+  final _offer = TextEditingController();
+  Map<String, dynamic>? _offerOk; // {code, discount (poisha), once_per_customer}
+  String? _offerErr;
+  bool _offerNeedsPhone = false;
   // bizbar: the discount the server actually allows (clamped to the floor),
   // for the text it was previewed with
   int? _previewDisc;
@@ -688,7 +695,8 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
     return d.clamp(0, _subtotal);
   }
 
-  int get _total => _subtotal - _disc;
+  int get _offerDisc => (_offerOk?['discount'] as num?)?.toInt() ?? 0;
+  int get _total => (_subtotal - _disc - _offerDisc).clamp(0, 1 << 62);
   int get _paidPoisha {
     if (_method == 'due') return 0;
     final v = parseTaka(_paid.text);
@@ -705,7 +713,41 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
     _discount.dispose();
     _custName.dispose();
     _custPhone.dispose();
+    _offer.dispose();
     super.dispose();
+  }
+
+  bool get _phoneShown => _method == 'due' || _offerNeedsPhone;
+
+  Future<void> _checkOffer() async {
+    final code = _offer.text.trim();
+    if (code.isEmpty) {
+      showNeedInput(context);
+      return;
+    }
+    try {
+      final r = await sellApi(context).offerCheck(
+          code: code,
+          subtotalPoisha: _subtotal,
+          businessId: widget.businessId,
+          customerPhone: _custPhone.text.trim());
+      if (!mounted) return;
+      setState(() {
+        _offerOk = r;
+        _offerErr = null;
+        _offerNeedsPhone = r['once_per_customer'] == true;
+      });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      final why = '${e.body?['reason'] ?? ''}';
+      setState(() {
+        _offerOk = null;
+        _offerErr = '${e.body?['detail'] ?? e.message}';
+        if (why == 'need_phone') _offerNeedsPhone = true;
+      });
+    } catch (e) {
+      if (mounted) showApiError(context, e);
+    }
   }
 
   Future<void> _previewDiscount() async {
@@ -751,7 +793,8 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
         paidTaka: _method == 'due' ? null : parseTaka(_paid.text),
         discountTaka: disc,
         customerName: _method == 'due' ? _custName.text.trim() : null,
-        customerPhone: _method == 'due' ? _custPhone.text.trim() : null,
+        customerPhone: _phoneShown ? _custPhone.text.trim() : null,
+        offerCode: _offerOk == null ? null : '${_offerOk!['code']}',
       );
       if (!mounted) return;
       // the quick-sell screen shows "sale done" with the More action
@@ -816,6 +859,57 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
                   Expanded(child: Text(t.biz_discount_clamped)),
                 ]),
               ),
+            // mock08-20: offer code (Prochar) — server-checked
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: TextField(
+                  key: const ValueKey('ofc-till-code'),
+                  controller: _offer,
+                  enabled: _offerOk == null,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: InputDecoration(
+                      labelText: t.ofcTill,
+                      prefixIcon: const Icon(Icons.local_offer_outlined),
+                      errorText: _offerErr,
+                      errorMaxLines: 3),
+                  onChanged: (_) => setState(() => _offerErr = null),
+                ),
+              ),
+              const SizedBox(width: Gap.sm),
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xs),
+                child: _offerOk == null
+                    ? TextButton(
+                        key: const ValueKey('ofc-till-apply'),
+                        onPressed: _checkOffer,
+                        child: Text(t.ofcApply))
+                    : TextButton(
+                        key: const ValueKey('ofc-till-remove'),
+                        onPressed: () => setState(() {
+                              _offerOk = null;
+                              _offerNeedsPhone = false;
+                            }),
+                        child: Text(t.ofcRemove)),
+              ),
+            ]),
+            if (_offerOk != null)
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.xs),
+                child: Text(t.ofcApplied('${_offerOk!['code']}', _offerDisc.takaIn(context)),
+                    key: const ValueKey('ofc-till-applied'),
+                    style: AType.bodyMedium.copyWith(color: AssistoTokens.of(context).success)),
+              ),
+            if (_offerNeedsPhone && _method != 'due') ...[
+              const SizedBox(height: Gap.sm),
+              TextField(
+                key: const ValueKey('ofc-till-phone'),
+                controller: _custPhone,
+                keyboardType: TextInputType.phone,
+                decoration: InputDecoration(
+                    labelText: t.ofcNeedPhone,
+                    prefixIcon: const Icon(Icons.call_rounded)),
+              ),
+            ],
             const SizedBox(height: Gap.md),
             if (_method != 'due')
               MoneyField(
@@ -857,6 +951,7 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
               child: Column(children: [
                 MoneyRow(t.biz_subtotal, _subtotal),
                 if (_disc > 0) MoneyRow(t.biz_discount, _disc),
+                if (_offerDisc > 0) MoneyRow(t.ofcTill, _offerDisc),
                 const Divider(),
                 MoneyRow(t.biz_total, _total, strong: true),
                 if (_method != 'due')

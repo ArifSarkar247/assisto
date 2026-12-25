@@ -25,7 +25,12 @@ PAID_GATES = {
     "shop_quote": {"unlock": "premium", "files": ["crm/plan_gate.py"]},
     "ledger_ai_addons": {"unlock": "premium", "files": ["core/business_views.py"]},
     "video_call": {"unlock": "premium", "files": ["core/views_c2_calls.py", "core/logic/circle_calls.py",
-                                                  "core/views_group_calls.py"]},  # group-calls
+                                                  "core/views_group_calls.py",
+                                                  # meetings: a video meeting is a
+                                                  # video group call (same gate);
+                                                  # its other 402 is AI minutes
+                                                  # out of credits (credits sheet)
+                                                  "core/views_meetings.py"]},  # group-calls
     "call_link": {"unlock": "premium", "files": ["core/views_messenger.py"]},
     "chat_themes": {"unlock": "premium", "files": ["core/chat_decor.py"]},
     "ad_free": {"unlock": "premium", "files": ["core/sponsor_service.py"]},

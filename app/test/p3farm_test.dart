@@ -180,4 +180,44 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const ValueKey('farm_dz_result_gourd_fruit_fly')), findsOneWidget);
   });
+
+  // owner decision inbox 020: every disease description shows its official
+  // source and the line to confirm it with the Upazila Agriculture Officer.
+  for (final lang in ['bn', 'en']) {
+    testWidgets('Disease: every description has its source + the officer line ($lang)',
+        (tester) async {
+      final t = lookupAppLocalizations(Locale(lang));
+      tester.view.physicalSize = const Size(1080, 6000);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      for (final g in kFarmProblems.entries) {
+        for (final p in g.value) {
+          await tester.pumpWidget(_app(
+              FarmDiseaseScreen(
+                  key: ValueKey('${g.key}-${p.id}'),
+                  worldApi: FakeWorldApi(lang: lang, photoReady: false),
+                  initialGroup: g.key,
+                  initialProblem: p.id),
+              lang: lang));
+          await tester.pumpAndSettle();
+          final result = find.byKey(ValueKey('farm_dz_result_${p.id}'));
+          expect(result, findsOneWidget, reason: p.id);
+          expect(
+              find.descendant(
+                  of: result,
+                  matching: find.text(t.farmDzSourceLine(farmSourceLabel(t, p.source)))),
+              findsOneWidget,
+              reason: '${p.id} source');
+          expect(find.descendant(of: result, matching: find.text(t.farmDzAskOfficer)),
+              findsOneWidget,
+              reason: '${p.id} officer line');
+          // the photo check stays honestly "not yet"
+          expect(find.byKey(const ValueKey('farm_dz_photo')), findsNothing);
+        }
+      }
+      if (lang == 'bn') {
+        expect(t.farmDzAskOfficer, contains('নিশ্চিত হতে উপজেলা কৃষি অফিসারের সাথে কথা বলুন'));
+      }
+    });
+  }
 }

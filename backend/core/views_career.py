@@ -93,10 +93,11 @@ class CvPrintLinkView(APIView):
         off = _off(request)
         if off:
             return off
-        if S.cv_row(request.user) is None:
+        item = S.cv_item(request.user)
+        if item is None:
             return Response({"detail": "no_cv"}, status=404)
         lang = "bn" if request.data.get("lang") == "bn" else "en"
-        token = S.print_token(request.user, lang)
+        token = S.print_token(request.user, lang, row_id=item.pk)
         return Response({"url": request.build_absolute_uri("/api/v1/career/cv/print/" + token),
                          "path": "/career/cv/print/" + token,
                          "expires_in": S.PRINT_TTL_S})
@@ -105,9 +106,12 @@ class CvPrintLinkView(APIView):
 def cv_print_page(request, token):
     """Plain Django view: the signed token is the only credential."""
     from .models import User
-    uid, lang = S.read_print_token(token)
+    uid, lang, rid = S.read_print_token_row(token)
     user = User.objects.filter(pk=uid, is_active=True).first() if uid else None
-    row = S.cv_row(user) if user is not None else None
+    row = None
+    if user is not None:
+        # h3-rel row 28: that exact CV; deleted -> expired, never another one
+        row = S.cv_row_by_id(user.pk, rid) if rid else S.cv_row(user)
     if user is None or row is None or not S.flag_on(user):
         return HttpResponse("Link expired / লিংকের মেয়াদ শেষ", status=410,
                             content_type="text/plain; charset=utf-8")
@@ -211,3 +215,66 @@ class InterviewFeedbackView(APIView):
         if out is None:
             return Response({"detail": "unknown_question"}, status=404)
         return Response(out)
+
+
+# ---- mock07: job alerts (owner mockup 07_job_alerts; core/career_alerts.py)
+_ALERT_ERRORS = {
+    "alerts_limit": ("একসাথে সর্বোচ্চ ৫টি খোঁজে সতর্কতা চালু রাখা যায়। আগে একটি বন্ধ করুন।",
+                     "Up to 5 searches can have alerts on at once. Turn one off first."),
+    "searches_limit": ("সর্বোচ্চ ২০টি খোঁজ সেভ রাখা যায়। পুরনো একটি মুছুন।",
+                       "You can keep up to 20 saved searches. Delete an old one."),
+    "q_required": ("আগে পদের নাম বা দক্ষতা লিখুন।", "Write a job title or skill first."),
+}
+
+
+def _alert_error(request, code):
+    bn, en = _ALERT_ERRORS.get(code, ("ঠিক হয়নি।", "That did not work."))
+    return Response({"detail": pick(req_lang(request), bn, en), "error": code}, status=400)
+
+
+class JobAlertsView(APIView):
+    """GET  career/alerts            the user's saved searches + alert state + prefs
+    POST career/alerts {q, loc, freq} a new saved search with its alert ON"""
+
+    def get(self, request):
+        from . import career_alerts as A
+        return _off(request) or Response(A.list_alerts(request.user))
+
+    def post(self, request):
+        from . import career_alerts as A
+        off = _off(request)
+        if off:
+            return off
+        d = request.data or {}
+        try:
+            row = A.create_search(request.user, d.get("q"), d.get("loc", ""), str(d.get("freq") or "daily"))
+        except ValueError as e:
+            return _alert_error(request, str(e))
+        return Response(row, status=201)
+
+
+class JobAlertView(APIView):
+    """PATCH career/alerts/<id> {alert?: bool, freq?: daily|weekly} — owner only."""
+
+    def patch(self, request, pk):
+        from . import career_alerts as A
+        off = _off(request)
+        if off:
+            return off
+        d = request.data or {}
+        alert = d.get("alert") if isinstance(d.get("alert"), bool) else None
+        freq = d.get("freq") if d.get("freq") in A.FREQS else None
+        try:
+            return Response(A.set_alert(request.user, int(pk), alert=alert, freq=freq))
+        except LookupError:
+            return Response({"detail": "not_found"}, status=404)
+        except ValueError as e:
+            return _alert_error(request, str(e))
+
+
+class JobAlertPrefsView(APIView):
+    """POST career/alerts/prefs {deadline_remind?: bool, quiet?: bool}"""
+
+    def post(self, request):
+        from . import career_alerts as A
+        return _off(request) or Response(A.set_prefs(request.user, request.data or {}))

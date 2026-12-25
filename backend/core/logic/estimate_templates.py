@@ -1,7 +1,7 @@
 """
 estimate_templates.py — ready-made templates for the COST & TIME ESTIMATOR
 (owner PART 2) for common Bangladesh jobs: home repair/paint, an event, a
-trip, a small-business start-up, private tutoring.
+trip, a small-business start-up, private tutoring, the monthly bazar.
 
 A template = a few QUESTIONS the user answers (sq ft, guests, nights …) and
 LINES whose quantity is derived from those answers. Every line's unit RATE
@@ -11,6 +11,10 @@ the result always says which:
   * "owner" — a rate the OWNER typed in Owner Admin with its SOURCE and DATE
               (e.g. "PWD Schedule of Rates 2022, rev. Feb 2023");
   * "user"  — the user's own number (edited in the app);
+  * "official" — vision-8: an OFFICIAL market price (TCB / DAM) the owner
+              entered in Owner Admin (or TCB's own published list), for the
+              grocery lines of the "bazar" template — the mid-point of the
+              published min–max, shown with its source + date;
   * "none"  — no rate yet: shown as "enter your rate", NEVER a made-up price.
 
 There are NO built-in market prices in this file on purpose (owner rule: never
@@ -105,6 +109,42 @@ TEMPLATES = {
          ("class", "পড়ার সময় (ক্লাস)", "Study sessions", "ক্লাস", "sessions",
           lambda a: int(math.ceil(a.get("sessions", 0) * a.get("months", 0) * 52 / 12)))],
     ),
+    # vision-8 (24 Dec): monthly bazar — the quantities are the user's own;
+    # the rate is the owner's, else the OFFICIAL price (TCB / DAM, see
+    # OFFICIAL_LINES), else "enter your rate".
+    "bazar": (
+        "মাসের বাজার", "Monthly groceries", "shopping_basket",
+        [("rice_kg", "কত কেজি চাল?", "How many kg of rice?", "কেজি", "kg", 0),
+         ("lentil_kg", "কত কেজি মসুর ডাল?", "How many kg of lentils?", "কেজি", "kg", 0),
+         ("oil_l", "কত লিটার সয়াবিন তেল?", "How many litres of soybean oil?", "লিটার", "litre", 0),
+         ("onion_kg", "কত কেজি পেঁয়াজ?", "How many kg of onions?", "কেজি", "kg", 0),
+         ("potato_kg", "কত কেজি আলু?", "How many kg of potatoes?", "কেজি", "kg", 0),
+         ("sugar_kg", "কত কেজি চিনি?", "How many kg of sugar?", "কেজি", "kg", 0)],
+        [("rice", "চাল (মোটা)", "Rice (coarse)", "কেজি", "kg", _q("rice_kg")),
+         ("lentil", "মসুর ডাল", "Lentils (masoor)", "কেজি", "kg", _q("lentil_kg")),
+         ("oil", "সয়াবিন তেল (খোলা)", "Soybean oil (loose)", "লিটার", "litre", _q("oil_l")),
+         ("onion", "পেঁয়াজ (দেশি)", "Onion (local)", "কেজি", "kg", _q("onion_kg")),
+         ("potato", "আলু", "Potato", "কেজি", "kg", _q("potato_kg")),
+         ("sugar", "চিনি", "Sugar", "কেজি", "kg", _q("sugar_kg"))],
+    ),
+}
+
+# vision-8: template line -> (owner CSV code, lowercase name keywords bn+en,
+# unit words). The owner tags a pasted row with the code (exact); otherwise a
+# keyword must appear in the official item name AND the unit must name the
+# same measure — no match = "enter your rate", never a guess.
+_KG = ("কেজি", "kg")
+_LITRE = ("লিটার", "litre", "liter")
+OFFICIAL_LINES = {
+    ("bazar", "rice"): ("rice_coarse", ("চাল (মোটা", "মোটা চাল", "rice (coarse", "coarse rice",
+                                        "rice coarse"), _KG),
+    ("bazar", "lentil"): ("lentil", ("মসুর", "lentil"), _KG),
+    ("bazar", "oil"): ("soybean_oil_loose", ("সয়াবিন তেল (খোলা", "সয়াবিন তেল (লুজ",
+                                             "soybean oil (loose", "loose soybean"), _LITRE),
+    ("bazar", "onion"): ("onion_local", ("পেঁয়াজ (দেশী", "পেঁয়াজ (দেশি", "onion (local",
+                                         "local onion"), _KG),
+    ("bazar", "potato"): ("potato", ("আলু", "potato"), _KG),
+    ("bazar", "sugar"): ("sugar", ("চিনি", "sugar"), _KG),
 }
 
 
@@ -168,14 +208,25 @@ def _rate(rates, key):
     return {"value": v, "source": str(r["source"]).strip()[:200], "date": str(r["date"])}
 
 
-def compute(tid, inputs, rates=None, lang="bn"):
+def _source_line(source, iso_date):
+    """019: "সূত্র: TCB, <date>" / "Source: TCB, <date>" for an official rate."""
+    from core.tcb_prices import source_lines
+    sl = source_lines(source, iso_date)
+    return {"source_line_bn": sl["bn"], "source_line_en": sl["en"]}
+
+
+def compute(tid, inputs, rates=None, lang="bn", official=None):
     """Build the template's lines for these answers.
 
     Returns {template, title, inputs, lines:[{id, name, unit, qty, unit_cost,
     minutes, rate_src:{kind, source, date}, time_src:{...}}], missing_rates,
     estimate:True, note}. unit_cost/minutes are None when no rate exists — the
     app shows "enter your rate" and adds 0 to the total until the user does.
-    Lines with qty 0 are dropped (the user did not ask for them)."""
+    Lines with qty 0 are dropped (the user did not ask for them).
+
+    vision-8: `official(code, keywords, unit_words)` (core.official_prices.
+    resolver) fills a line listed in OFFICIAL_LINES that has no owner rate:
+    rate_src = {kind: "official", source: "TCB"|"DAM", date, min, max, stale}."""
     if tid not in TEMPLATES:
         raise KeyError(tid)
     tb, te, _icon, _qs, lines = TEMPLATES[tid]
@@ -190,15 +241,23 @@ def compute(tid, inputs, rates=None, lang="bn"):
             continue
         c = _rate(rates, rate_key(tid, lid, "c"))
         t = _rate(rates, rate_key(tid, lid, "t"))
-        if c is None:
+        off = None
+        if c is None and official is not None and (tid, lid) in OFFICIAL_LINES:
+            code, kws, units = OFFICIAL_LINES[(tid, lid)]
+            off = official(code, kws, units)
+        if c is None and off is None:
             missing += 1
         out.append({
             "id": lid, "name": _pick(lang, b, e), "unit": _pick(lang, ub, ue),
             "qty": qty,
-            "unit_cost": c["value"] if c else None,
+            "unit_cost": c["value"] if c else (off["value"] if off else None),
             "minutes": int(round(t["value"])) if t else None,
             "rate_src": ({"kind": "owner", "source": c["source"], "date": c["date"]}
-                         if c else {"kind": "none"}),
+                         if c else
+                         dict({"kind": "official", "source": off["source"], "date": off["date"],
+                               "min": off["min"], "max": off["max"], "stale": off["stale"]},
+                              **_source_line(off["source"], off["date"]))
+                         if off else {"kind": "none"}),
             "time_src": ({"kind": "owner", "source": t["source"], "date": t["date"]}
                          if t else {"kind": "none"}),
         })

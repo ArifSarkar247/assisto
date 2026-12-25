@@ -25,7 +25,9 @@ on:
     - cron: '0 20 * * 0'
 
 concurrency:
-  group: ios-check-${{ github.ref }}
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: ios-check-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}
   cancel-in-progress: true
 
 jobs:

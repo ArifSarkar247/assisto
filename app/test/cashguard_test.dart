@@ -354,7 +354,8 @@ void main() {
       expect(cash.calls, contains('clip:201'));
     });
 
-    testWidgets('clip player: decrypts on the phone, plays, owner watch deletes', (tester) async {
+    testWidgets('clip player: decrypts on the phone, plays, owner watch is noted (never deletes)',
+        (tester) async {
       _phone(tester);
       final rng = Random(5);
       final owner = SoftwareE2E(rng).generateIdentity();
@@ -373,7 +374,13 @@ void main() {
       expect(cash.calls, containsAll(['clip:201', 'download']));
       expect(find.text(en.cgClipSeconds('4')), findsOneWidget);
       expect(cash.calls, contains('viewed:201'));
-      expect(find.text(en.cgClipDeletedNow), findsOneWidget);
+      // cctv-a (owner decision 016): evidence is kept until its keep time
+      expect(find.text(en.cgClipDeletedNow), findsNothing);
+      expect(cash.calls.where((c) => c.startsWith('delete:')), isEmpty);
+      final note = tester.widget<Text>(find.byKey(const ValueKey('cg-clip-keep-note')));
+      // "Kept on our server until <time>. ..." — the part before the time
+      expect(note.data, startsWith(en.cgClipKeptUntilOwner('@').split('@').first));
+      expect(note.data, isNot(en.cgClipKeptUntilOwner('')));       // a real time is shown
     });
 
     testWidgets('a deleted clip says so honestly', (tester) async {

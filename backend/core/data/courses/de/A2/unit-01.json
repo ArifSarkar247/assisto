@@ -1,0 +1,1696 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 1,
+ "id": "de-a2-u01",
+ "version": 1,
+ "title": {
+  "bn": "আমার জীবন, আমার গল্প",
+  "en": "My life, my story"
+ },
+ "can_do": {
+  "bn": "নিজের জীবনের গল্প বলতে পারবেন: কোথায় জন্মেছেন ও বড় হয়েছেন, স্কুল, পড়াশোনা আর কাজ; war/hatte আর Perfekt দিয়ে অতীতের কথা বলতে ও লিখতে পারবেন, আর জার্মান সিভির জন্য বাক্যে তথ্য সাজাতে পারবেন।",
+  "en": "Tell your life story: where you were born and grew up, school, studies and work; talk and write about the past with war/hatte and the Perfekt, and put together the information for a German CV."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u01-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: স্কুল, পড়াশোনা ও সিভি",
+    "en": "Words: school, studies and CV"
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lebenslauf",
+     "pron_bn": "ডের লেবেন্সলাউফ",
+     "bn": "জীবনবৃত্তান্ত, সিভি",
+     "en": "CV, résumé",
+     "gender": "m",
+     "plural": "die Lebensläufe",
+     "example": {
+      "target": "Für die Bewerbung brauche ich einen Lebenslauf auf Deutsch.",
+      "bn": "আবেদনের জন্য আমার জার্মান ভাষায় একটা সিভি লাগবে।",
+      "en": "For the application I need a CV in German."
+     }
+    },
+    {
+     "id": "de-a2-u01-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schule",
+     "pron_bn": "ডি শুলে",
+     "bn": "স্কুল",
+     "en": "school",
+     "gender": "f",
+     "plural": "die Schulen",
+     "example": {
+      "target": "Als Kind war ich gern in der Schule.",
+      "bn": "ছোটবেলায় আমি স্কুলে যেতে ভালোবাসতাম।",
+      "en": "As a child I liked being at school."
+     }
+    },
+    {
+     "id": "de-a2-u01-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Grundschule",
+     "pron_bn": "ডি গ্রুন্টশুলে",
+     "bn": "প্রাথমিক বিদ্যালয়",
+     "en": "primary school",
+     "gender": "f",
+     "plural": "die Grundschulen",
+     "example": {
+      "target": "Meine Grundschule war in Sylhet.",
+      "bn": "আমার প্রাথমিক বিদ্যালয় ছিল সিলেটে।",
+      "en": "My primary school was in Sylhet."
+     }
+    },
+    {
+     "id": "de-a2-u01-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schüler",
+     "pron_bn": "ডের শুলার",
+     "bn": "ছাত্র (স্কুলের)",
+     "en": "pupil, school student",
+     "gender": "m",
+     "plural": "die Schüler",
+     "example": {
+      "target": "Damals war ich Schüler in Sylhet.",
+      "bn": "তখন আমি সিলেটে স্কুলের ছাত্র ছিলাম।",
+      "en": "Back then I was a pupil in Sylhet."
+     },
+     "note": {
+      "bn": "মেয়ে হলে: die Schülerin।",
+      "en": "For a girl: die Schülerin."
+     }
+    },
+    {
+     "id": "de-a2-u01-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Klasse",
+     "pron_bn": "ডি ক্লাসে",
+     "bn": "ক্লাস, শ্রেণি",
+     "en": "class, grade",
+     "gender": "f",
+     "plural": "die Klassen",
+     "example": {
+      "target": "In der Klasse waren wir vierzig Schüler.",
+      "bn": "ক্লাসে আমরা চল্লিশজন ছাত্র ছিলাম।",
+      "en": "There were forty pupils in the class."
+     }
+    },
+    {
+     "id": "de-a2-u01-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Prüfung",
+     "pron_bn": "ডি প্রুফুং",
+     "bn": "পরীক্ষা",
+     "en": "exam",
+     "gender": "f",
+     "plural": "die Prüfungen",
+     "example": {
+      "target": "Die Prüfung war am Montag, und ich habe sie bestanden.",
+      "bn": "পরীক্ষাটা ছিল সোমবারে, আর আমি পাস করেছি।",
+      "en": "The exam was on Monday, and I passed it."
+     }
+    },
+    {
+     "id": "de-a2-u01-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zeugnis",
+     "pron_bn": "ডাস ৎসয়গনিস",
+     "bn": "সনদ, মার্কশিট",
+     "en": "certificate, school report",
+     "gender": "n",
+     "plural": "die Zeugnisse",
+     "example": {
+      "target": "Heute habe ich mein Zeugnis bekommen.",
+      "bn": "আজ আমি আমার সনদ পেয়েছি।",
+      "en": "Today I got my certificate."
+     }
+    },
+    {
+     "id": "de-a2-u01-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Universität",
+     "pron_bn": "ডি উনিভেরজিটেট",
+     "bn": "বিশ্ববিদ্যালয়",
+     "en": "university",
+     "gender": "f",
+     "plural": "die Universitäten",
+     "example": {
+      "target": "Mein Bruder hat an der Universität in Dhaka studiert.",
+      "bn": "আমার ভাই ঢাকার বিশ্ববিদ্যালয়ে পড়েছে।",
+      "en": "My brother studied at the university in Dhaka."
+     }
+    },
+    {
+     "id": "de-a2-u01-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Studium",
+     "pron_bn": "ডাস শটুডিউম",
+     "bn": "(বিশ্ববিদ্যালয়ের) পড়াশোনা",
+     "en": "university studies",
+     "gender": "n",
+     "plural": "die Studien",
+     "example": {
+      "target": "Das Studium hat vier Jahre gedauert.",
+      "bn": "পড়াশোনা চার বছর লেগেছে।",
+      "en": "The studies took four years."
+     }
+    },
+    {
+     "id": "de-a2-u01-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Abschluss",
+     "pron_bn": "ডের আপশ্লুস",
+     "bn": "ডিগ্রি, পাসের সনদ",
+     "en": "degree, qualification",
+     "gender": "m",
+     "plural": "die Abschlüsse",
+     "example": {
+      "target": "Ich habe einen Abschluss als Ingenieur.",
+      "bn": "আমার প্রকৌশলীর ডিগ্রি আছে।",
+      "en": "I have a degree in engineering."
+     }
+    },
+    {
+     "id": "de-a2-u01-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Praktikum",
+     "pron_bn": "ডাস প্রাক্টিকুম",
+     "bn": "ইন্টার্নশিপ, হাতে-কলমে প্রশিক্ষণ",
+     "en": "internship",
+     "gender": "n",
+     "plural": "die Praktika",
+     "example": {
+      "target": "Ich habe ein Praktikum in einem Krankenhaus gemacht.",
+      "bn": "আমি একটা হাসপাতালে ইন্টার্নশিপ করেছি।",
+      "en": "I did an internship in a hospital."
+     }
+    },
+    {
+     "id": "de-a2-u01-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Leben",
+     "pron_bn": "ডাস লেবেন",
+     "bn": "জীবন",
+     "en": "life",
+     "gender": "n",
+     "plural": "die Leben",
+     "example": {
+      "target": "Das Leben in Deutschland ist teuer.",
+      "bn": "জার্মানিতে জীবনযাত্রা ব্যয়বহুল।",
+      "en": "Life in Germany is expensive."
+     }
+    }
+   ],
+   "intro": {
+    "bn": "জার্মানিতে চাকরি বা ভিসার জন্য নিজের পড়াশোনা আর কাজের কথা বলতে হয়। এই শব্দগুলো সিভিতেও লাগবে।",
+    "en": "For a job or visa in Germany you have to talk about your education and work. You also need these words for your CV."
+   }
+  },
+  {
+   "id": "de-a2-u01-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জীবনের ঘটনা ও অতীতের সময়",
+    "en": "Words: life events and past time"
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-n01",
+     "type": "word",
+     "pos": "adj",
+     "target": "geboren",
+     "pron_bn": "গেবোরেন",
+     "bn": "জন্ম নেওয়া, জন্মেছি",
+     "en": "born",
+     "example": {
+      "target": "Ich bin 1998 in Khulna geboren.",
+      "bn": "আমি ১৯৯৮ সালে খুলনায় জন্মেছি।",
+      "en": "I was born in Khulna in 1998."
+     },
+     "note": {
+      "bn": "সবসময় sein দিয়ে: ich bin … geboren।",
+      "en": "Always with sein: ich bin … geboren."
+     }
+    },
+    {
+     "id": "de-a2-u01-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufwachsen",
+     "pron_bn": "আউফভাক্সেন",
+     "bn": "বড় হওয়া",
+     "en": "to grow up",
+     "conj": {
+      "ich": "wachse auf",
+      "du": "wächst auf",
+      "er": "wächst auf",
+      "wir": "wachsen auf",
+      "ihr": "wachst auf",
+      "sie_pl": "wachsen auf"
+     },
+     "example": {
+      "target": "Ich bin in Sylhet aufgewachsen.",
+      "bn": "আমি সিলেটে বড় হয়েছি।",
+      "en": "I grew up in Sylhet."
+     },
+     "forms": [
+      "aufgewachsen"
+     ],
+     "note": {
+      "bn": "Perfekt: ist aufgewachsen।",
+      "en": "Perfekt: ist aufgewachsen."
+     }
+    },
+    {
+     "id": "de-a2-u01-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "anfangen",
+     "pron_bn": "আনফাঙেন",
+     "bn": "শুরু করা",
+     "en": "to begin, to start",
+     "conj": {
+      "ich": "fange an",
+      "du": "fängst an",
+      "er": "fängt an",
+      "wir": "fangen an",
+      "ihr": "fangt an",
+      "sie_pl": "fangen an"
+     },
+     "example": {
+      "target": "2019 habe ich mit dem Studium angefangen.",
+      "bn": "২০১৯ সালে আমি পড়াশোনা শুরু করেছি।",
+      "en": "In 2019 I started my studies."
+     },
+     "forms": [
+      "angefangen"
+     ]
+    },
+    {
+     "id": "de-a2-u01-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "beenden",
+     "pron_bn": "বেএন্ডেন",
+     "bn": "শেষ করা",
+     "en": "to finish, to complete",
+     "conj": {
+      "ich": "beende",
+      "du": "beendest",
+      "er": "beendet",
+      "wir": "beenden",
+      "ihr": "beendet",
+      "sie_pl": "beenden"
+     },
+     "example": {
+      "target": "Ich habe die Schule 2016 beendet.",
+      "bn": "আমি ২০১৬ সালে স্কুল শেষ করেছি।",
+      "en": "I finished school in 2016."
+     }
+    },
+    {
+     "id": "de-a2-u01-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "bestehen",
+     "pron_bn": "বেশটেয়েন",
+     "bn": "(পরীক্ষায়) পাস করা",
+     "en": "to pass (an exam)",
+     "conj": {
+      "ich": "bestehe",
+      "du": "bestehst",
+      "er": "besteht",
+      "wir": "bestehen",
+      "ihr": "besteht",
+      "sie_pl": "bestehen"
+     },
+     "example": {
+      "target": "Hast du die Prüfung bestanden?",
+      "bn": "তুমি কি পরীক্ষায় পাস করেছ?",
+      "en": "Did you pass the exam?"
+     },
+     "forms": [
+      "bestanden"
+     ]
+    },
+    {
+     "id": "de-a2-u01-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "heiraten",
+     "pron_bn": "হাইরাটেন",
+     "bn": "বিয়ে করা",
+     "en": "to marry, to get married",
+     "conj": {
+      "ich": "heirate",
+      "du": "heiratest",
+      "er": "heiratet",
+      "wir": "heiraten",
+      "ihr": "heiratet",
+      "sie_pl": "heiraten"
+     },
+     "example": {
+      "target": "Meine Eltern haben 1995 geheiratet.",
+      "bn": "আমার মা-বাবা ১৯৯৫ সালে বিয়ে করেছেন।",
+      "en": "My parents got married in 1995."
+     },
+     "forms": [
+      "geheiratet"
+     ]
+    },
+    {
+     "id": "de-a2-u01-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "erzählen",
+     "pron_bn": "এয়ারৎসেলেন",
+     "bn": "বলা, গল্প করা",
+     "en": "to tell",
+     "conj": {
+      "ich": "erzähle",
+      "du": "erzählst",
+      "er": "erzählt",
+      "wir": "erzählen",
+      "ihr": "erzählt",
+      "sie_pl": "erzählen"
+     },
+     "example": {
+      "target": "Erzählen Sie bitte von Ihrem Leben.",
+      "bn": "দয়া করে আপনার জীবনের কথা বলুন।",
+      "en": "Please tell me about your life."
+     }
+    },
+    {
+     "id": "de-a2-u01-n08",
+     "type": "word",
+     "pos": "adv",
+     "target": "damals",
+     "pron_bn": "ডামালস",
+     "bn": "তখন, সেই সময়",
+     "en": "back then, at that time",
+     "example": {
+      "target": "Damals hatte ich wenig Geld.",
+      "bn": "তখন আমার কাছে টাকা কম ছিল।",
+      "en": "Back then I had little money."
+     }
+    },
+    {
+     "id": "de-a2-u01-n09",
+     "type": "word",
+     "pos": "adv",
+     "target": "früher",
+     "pron_bn": "ফ্রুয়ার",
+     "bn": "আগে, অতীতে",
+     "en": "in the past, formerly",
+     "example": {
+      "target": "Früher habe ich in Sylhet gewohnt.",
+      "bn": "আগে আমি সিলেটে থাকতাম।",
+      "en": "I used to live in Sylhet."
+     }
+    },
+    {
+     "id": "de-a2-u01-n10",
+     "type": "word",
+     "pos": "adv",
+     "target": "danach",
+     "pron_bn": "ডানাখ",
+     "bn": "তারপর, এর পরে",
+     "en": "after that, afterwards",
+     "example": {
+      "target": "Danach habe ich als Koch gearbeitet.",
+      "bn": "তারপর আমি রাঁধুনি হিসেবে কাজ করেছি।",
+      "en": "After that I worked as a cook."
+     }
+    },
+    {
+     "id": "de-a2-u01-n11",
+     "type": "phrase",
+     "pos": "adv",
+     "target": "letztes Jahr",
+     "pron_bn": "লেৎস্টেস ইয়ার",
+     "bn": "গত বছর",
+     "en": "last year",
+     "example": {
+      "target": "Letztes Jahr war ich in Deutschland.",
+      "bn": "গত বছর আমি জার্মানিতে ছিলাম।",
+      "en": "Last year I was in Germany."
+     }
+    },
+    {
+     "id": "de-a2-u01-n12",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "vor drei Jahren",
+     "pron_bn": "ফোর ড্রাই ইয়ারেন",
+     "bn": "তিন বছর আগে",
+     "en": "three years ago",
+     "example": {
+      "target": "Vor drei Jahren hatte ich noch keine Arbeit.",
+      "bn": "তিন বছর আগে আমার তখনো কোনো কাজ ছিল না।",
+      "en": "Three years ago I had no job yet."
+     },
+     "note": {
+      "bn": "vor + Dativ বহুবচন: vor zwei Jahren, vor einem Monat।",
+      "en": "vor + dative: vor zwei Jahren, vor einem Monat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: অতীতের কথা জিজ্ঞেস করা",
+    "en": "Useful phrases: asking about the past"
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wo sind Sie geboren?",
+     "pron_bn": "ভো জিন্ড জি গেবোরেন",
+     "bn": "আপনি কোথায় জন্মেছেন?",
+     "en": "Where were you born?",
+     "example": {
+      "target": "Wo sind Sie geboren, Herr Rahman?",
+      "bn": "জনাব রহমান, আপনি কোথায় জন্মেছেন?",
+      "en": "Where were you born, Mr Rahman?"
+     }
+    },
+    {
+     "id": "de-a2-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin in … aufgewachsen.",
+     "pron_bn": "ইশ বিন ইন … আউফগেভাক্সেন",
+     "bn": "আমি … -তে বড় হয়েছি।",
+     "en": "I grew up in …",
+     "example": {
+      "target": "Ich bin in Chittagong aufgewachsen.",
+      "bn": "আমি চট্টগ্রামে বড় হয়েছি।",
+      "en": "I grew up in Chittagong."
+     }
+    },
+    {
+     "id": "de-a2-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was haben Sie studiert?",
+     "pron_bn": "ভাস হাবেন জি শটুডিয়ার্ট",
+     "bn": "আপনি কী বিষয়ে পড়াশোনা করেছেন?",
+     "en": "What did you study?",
+     "example": {
+      "target": "Was haben Sie an der Universität studiert?",
+      "bn": "বিশ্ববিদ্যালয়ে আপনি কী বিষয়ে পড়েছেন?",
+      "en": "What did you study at university?"
+     }
+    },
+    {
+     "id": "de-a2-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was hast du am Wochenende gemacht?",
+     "pron_bn": "ভাস হাস্ট ডু আম ভোখেনএন্ডে গেমাখট",
+     "bn": "সপ্তাহান্তে তুমি কী করেছ?",
+     "en": "What did you do at the weekend?",
+     "example": {
+      "target": "Hallo Mina! Was hast du am Wochenende gemacht?",
+      "bn": "হ্যালো মিনা! সপ্তাহান্তে তুমি কী করেছ?",
+      "en": "Hi Mina! What did you do at the weekend?"
+     }
+    },
+    {
+     "id": "de-a2-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie war es?",
+     "pron_bn": "ভি ভার এস",
+     "bn": "কেমন ছিল?",
+     "en": "How was it?",
+     "example": {
+      "target": "Du warst in Berlin? Wie war es?",
+      "bn": "তুমি বার্লিনে ছিলে? কেমন ছিল?",
+      "en": "You were in Berlin? How was it?"
+     }
+    },
+    {
+     "id": "de-a2-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das war sehr schön.",
+     "pron_bn": "ডাস ভার জেয়ার শোন",
+     "bn": "সেটা খুব সুন্দর ছিল।",
+     "en": "That was very nice.",
+     "example": {
+      "target": "Die Hochzeit war sehr schön.",
+      "bn": "বিয়েটা খুব সুন্দর ছিল।",
+      "en": "The wedding was very nice."
+     }
+    },
+    {
+     "id": "de-a2-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "als Kind",
+     "pron_bn": "আলস কিন্ট",
+     "bn": "ছোটবেলায়",
+     "en": "as a child",
+     "example": {
+      "target": "Als Kind hatte ich viele Freunde.",
+      "bn": "ছোটবেলায় আমার অনেক বন্ধু ছিল।",
+      "en": "As a child I had many friends."
+     }
+    },
+    {
+     "id": "de-a2-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Seit wann lernen Sie Deutsch?",
+     "pron_bn": "জাইট ভান লেয়ার্নেন জি ডয়চ",
+     "bn": "কবে থেকে আপনি জার্মান শিখছেন?",
+     "en": "How long have you been learning German?",
+     "example": {
+      "target": "Seit wann lernen Sie Deutsch? – Seit einem Jahr.",
+      "bn": "কবে থেকে জার্মান শিখছেন? – এক বছর ধরে।",
+      "en": "How long have you been learning German? – For a year."
+     }
+    },
+    {
+     "id": "de-a2-u01-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe … Jahre als … gearbeitet.",
+     "pron_bn": "ইশ হাবে … ইয়ারে আলস … গেআর্বাইটেট",
+     "bn": "আমি … বছর … হিসেবে কাজ করেছি।",
+     "en": "I worked as … for … years.",
+     "example": {
+      "target": "Ich habe zwei Jahre als Verkäufer gearbeitet.",
+      "bn": "আমি দুই বছর বিক্রেতা হিসেবে কাজ করেছি।",
+      "en": "I worked as a salesman for two years."
+     }
+    },
+    {
+     "id": "de-a2-u01-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Erzähl mal!",
+     "pron_bn": "এয়ারৎসেল মাল",
+     "bn": "বলো তো শুনি!",
+     "en": "Tell me!",
+     "example": {
+      "target": "Du hast die Prüfung bestanden? Erzähl mal!",
+      "bn": "তুমি পরীক্ষায় পাস করেছ? বলো তো শুনি!",
+      "en": "You passed the exam? Tell me!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: আমার জীবনের গল্প",
+    "en": "Full sentences: my life story"
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin 1999 in Sylhet geboren.",
+     "pron_bn": "ইশ বিন ১৯৯৯ ইন সিলেট গেবোরেন",
+     "bn": "আমি ১৯৯৯ সালে সিলেটে জন্মেছি।",
+     "en": "I was born in Sylhet in 1999.",
+     "example": {
+      "target": "Ich bin 1999 in Sylhet geboren und dort aufgewachsen.",
+      "bn": "আমি ১৯৯৯ সালে সিলেটে জন্মেছি আর সেখানেই বড় হয়েছি।",
+      "en": "I was born in Sylhet in 1999 and grew up there."
+     }
+    },
+    {
+     "id": "de-a2-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Als Kind war ich oft krank.",
+     "pron_bn": "আলস কিন্ট ভার ইশ অফট ক্রাঙ্ক",
+     "bn": "ছোটবেলায় আমি প্রায়ই অসুস্থ থাকতাম।",
+     "en": "As a child I was often ill.",
+     "example": {
+      "target": "Als Kind war ich oft krank, aber heute bin ich gesund.",
+      "bn": "ছোটবেলায় আমি প্রায়ই অসুস্থ থাকতাম, কিন্তু এখন আমি সুস্থ।",
+      "en": "As a child I was often ill, but today I am healthy."
+     }
+    },
+    {
+     "id": "de-a2-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe die Schule mit einem guten Zeugnis beendet.",
+     "pron_bn": "ইশ হাবে ডি শুলে মিট আইনেম গুটেন ৎসয়গনিস বেএন্ডেট",
+     "bn": "আমি ভালো সনদ নিয়ে স্কুল শেষ করেছি।",
+     "en": "I finished school with a good certificate.",
+     "example": {
+      "target": "2016 habe ich die Schule mit einem guten Zeugnis beendet.",
+      "bn": "২০১৬ সালে আমি ভালো সনদ নিয়ে স্কুল শেষ করেছি।",
+      "en": "In 2016 I finished school with a good certificate."
+     }
+    },
+    {
+     "id": "de-a2-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Danach habe ich in Dhaka studiert.",
+     "pron_bn": "ডানাখ হাবে ইশ ইন ঢাকা শটুডিয়ার্ট",
+     "bn": "তারপর আমি ঢাকায় পড়াশোনা করেছি।",
+     "en": "After that I studied in Dhaka.",
+     "example": {
+      "target": "Danach habe ich vier Jahre in Dhaka studiert.",
+      "bn": "তারপর আমি চার বছর ঢাকায় পড়াশোনা করেছি।",
+      "en": "After that I studied in Dhaka for four years."
+     }
+    },
+    {
+     "id": "de-a2-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Früher hatte ich wenig Zeit für Hobbys.",
+     "pron_bn": "ফ্রুয়ার হাটে ইশ ভেনিশ ৎসাইট ফুর হবিস",
+     "bn": "আগে আমার শখের জন্য সময় কম ছিল।",
+     "en": "In the past I had little time for hobbies.",
+     "example": {
+      "target": "Früher hatte ich wenig Zeit, heute spiele ich oft Fußball.",
+      "bn": "আগে আমার সময় কম ছিল, এখন আমি প্রায়ই ফুটবল খেলি।",
+      "en": "I used to have little time; today I often play football."
+     }
+    },
+    {
+     "id": "de-a2-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Letztes Jahr war ich drei Monate in Deutschland.",
+     "pron_bn": "লেৎস্টেস ইয়ার ভার ইশ ড্রাই মোনাটে ইন ডয়চলান্ট",
+     "bn": "গত বছর আমি তিন মাস জার্মানিতে ছিলাম।",
+     "en": "Last year I was in Germany for three months.",
+     "example": {
+      "target": "Letztes Jahr war ich drei Monate in Deutschland, im Sprachkurs.",
+      "bn": "গত বছর আমি তিন মাস জার্মানিতে ছিলাম, ভাষা কোর্সে।",
+      "en": "Last year I was in Germany for three months, at a language course."
+     }
+    },
+    {
+     "id": "de-a2-u01-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir hatten damals keine Wohnung in der Stadt.",
+     "pron_bn": "ভীয়ার হাটেন ডামালস কাইনে ভোনুং ইন ডের শটাট",
+     "bn": "তখন শহরে আমাদের কোনো বাসা ছিল না।",
+     "en": "Back then we had no flat in the city.",
+     "example": {
+      "target": "Wir hatten damals keine Wohnung in der Stadt, wir haben bei meinem Onkel gewohnt.",
+      "bn": "তখন শহরে আমাদের কোনো বাসা ছিল না, আমরা আমার চাচার বাসায় থাকতাম।",
+      "en": "Back then we had no flat in the city; we lived at my uncle's."
+     }
+    },
+    {
+     "id": "de-a2-u01-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gestern hatte ich eine Prüfung und ich habe sie bestanden.",
+     "pron_bn": "গেস্টার্ন হাটে ইশ আইনে প্রুফুং উন্ট ইশ হাবে জি বেশটান্ডেন",
+     "bn": "গতকাল আমার একটা পরীক্ষা ছিল আর আমি পাস করেছি।",
+     "en": "Yesterday I had an exam and I passed it.",
+     "example": {
+      "target": "Gestern hatte ich eine Prüfung und ich habe sie bestanden. Ich bin sehr stolz!",
+      "bn": "গতকাল আমার একটা পরীক্ষা ছিল আর আমি পাস করেছি। আমি খুব গর্বিত!",
+      "en": "Yesterday I had an exam and I passed it. I am very proud!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: war / hatte আর Perfekt পুনরালোচনা",
+    "en": "Grammar: war / hatte and Perfekt review"
+   },
+   "explain": {
+    "bn": "১) sein আর haben-এর অতীত বলতে জার্মানরা সাধারণত Präteritum ব্যবহার করে: ich war (আমি ছিলাম), ich hatte (আমার ছিল)। 'ich bin gewesen' ভুল নয়, কিন্তু কথায় 'ich war' অনেক বেশি স্বাভাবিক।\n২) রূপগুলো মুখস্থ করুন: ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren। একইভাবে: ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie/Sie hatten। খেয়াল করুন: ich আর er-এর রূপ একই।\n৩) অন্য ক্রিয়ার অতীত কথায় বলতে Perfekt: haben/sein (দ্বিতীয় স্থানে) + Partizip (বাক্যের একদম শেষে)। নিয়মিত ক্রিয়া: ge- … -t (arbeiten → gearbeitet, wohnen → gewohnt)। অনিয়মিত ক্রিয়া: ge- … -en, প্রায়ই স্বর বদলায় (schreiben → geschrieben, sprechen → gesprochen, trinken → getrunken)।\n৪) ge- লাগে না: -ieren দিয়ে শেষ ক্রিয়া (studieren → studiert) আর be-/ver-/er- দিয়ে শুরু ক্রিয়া (besuchen → besucht, bestehen → bestanden, erzählen → erzählt)। আলাদা হওয়া ক্রিয়ায় ge মাঝখানে বসে: anfangen → angefangen, aufwachsen → aufgewachsen।\n৫) জায়গা বা অবস্থা বদলালে sein: Ich bin nach Deutschland gekommen. Ich bin in Sylhet aufgewachsen. জন্মের কথা সবসময়: Ich bin … geboren।",
+    "en": "1) For the past of sein and haben, Germans normally use the Präteritum: ich war (I was), ich hatte (I had). 'ich bin gewesen' is not wrong, but 'ich war' is much more natural.\n2) Learn the forms: ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren. Likewise: ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie/Sie hatten. Note: the ich and er forms are the same.\n3) For the spoken past of other verbs use the Perfekt: haben/sein (position 2) + participle (at the very end). Regular verbs: ge- … -t (arbeiten → gearbeitet, wohnen → gewohnt). Irregular verbs: ge- … -en, often with a vowel change (schreiben → geschrieben, sprechen → gesprochen, trinken → getrunken).\n4) No ge-: verbs ending in -ieren (studieren → studiert) and verbs starting with be-/ver-/er- (besuchen → besucht, bestehen → bestanden, erzählen → erzählt). In separable verbs ge goes in the middle: anfangen → angefangen, aufwachsen → aufgewachsen.\n5) A change of place or state takes sein: Ich bin nach Deutschland gekommen. Ich bin in Sylhet aufgewachsen. For birth always: Ich bin … geboren."
+   },
+   "table": [
+    [
+     "",
+     "sein",
+     "haben"
+    ],
+    [
+     "ich",
+     "war",
+     "hatte"
+    ],
+    [
+     "du",
+     "warst",
+     "hattest"
+    ],
+    [
+     "er / sie / es",
+     "war",
+     "hatte"
+    ],
+    [
+     "wir",
+     "waren",
+     "hatten"
+    ],
+    [
+     "ihr",
+     "wart",
+     "hattet"
+    ],
+    [
+     "sie / Sie",
+     "waren",
+     "hatten"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich war · du warst · er/sie war",
+     "pron_bn": "ইশ ভার · ডু ভার্স্ট · এয়ার/জি ভার",
+     "bn": "sein-এর অতীত (Präteritum) — একবচন",
+     "en": "past of sein (Präteritum) — singular",
+     "example": {
+      "target": "Ich war in Dhaka, du warst in Sylhet, und Mina war in Berlin.",
+      "bn": "আমি ঢাকায় ছিলাম, তুমি সিলেটে ছিলে, আর মিনা বার্লিনে ছিল।",
+      "en": "I was in Dhaka, you were in Sylhet, and Mina was in Berlin."
+     }
+    },
+    {
+     "id": "de-a2-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir waren · ihr wart · sie/Sie waren",
+     "pron_bn": "ভীয়ার ভারেন · ঈয়ার ভার্ট · জি ভারেন",
+     "bn": "sein-এর অতীত — বহুবচন ও ভদ্র রূপ",
+     "en": "past of sein — plural and polite form",
+     "example": {
+      "target": "Wir waren im Kino. Wo wart ihr?",
+      "bn": "আমরা সিনেমা হলে ছিলাম। তোমরা কোথায় ছিলে?",
+      "en": "We were at the cinema. Where were you?"
+     }
+    },
+    {
+     "id": "de-a2-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich hatte · du hattest · er/sie hatte",
+     "pron_bn": "ইশ হাটে · ডু হাটেস্ট · এয়ার/জি হাটে",
+     "bn": "haben-এর অতীত (Präteritum) — একবচন",
+     "en": "past of haben (Präteritum) — singular",
+     "example": {
+      "target": "Ich hatte keine Zeit. Hattest du Zeit?",
+      "bn": "আমার সময় ছিল না। তোমার কি সময় ছিল?",
+      "en": "I had no time. Did you have time?"
+     }
+    },
+    {
+     "id": "de-a2-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir hatten · ihr hattet · sie/Sie hatten",
+     "pron_bn": "ভীয়ার হাটেন · ঈয়ার হাটেট · জি হাটেন",
+     "bn": "haben-এর অতীত — বহুবচন ও ভদ্র রূপ",
+     "en": "past of haben — plural and polite form",
+     "example": {
+      "target": "Wir hatten viel Arbeit. Hattet ihr auch viel Arbeit?",
+      "bn": "আমাদের অনেক কাজ ছিল। তোমাদেরও কি অনেক কাজ ছিল?",
+      "en": "We had a lot of work. Did you have a lot of work too?"
+     }
+    },
+    {
+     "id": "de-a2-u01-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "haben + gearbeitet · gelernt · gewohnt · gedauert",
+     "pron_bn": "হাবেন + গেআর্বাইটেট · গেলের্ন্ট · গেভোন্ট · গেডাউয়ার্ট",
+     "bn": "নিয়মিত ক্রিয়ার Perfekt: ge- … -t",
+     "en": "Perfekt of regular verbs: ge- … -t",
+     "example": {
+      "target": "Ich habe in Dhaka gewohnt und dort gearbeitet.",
+      "bn": "আমি ঢাকায় থাকতাম আর সেখানে কাজ করতাম।",
+      "en": "I lived in Dhaka and worked there."
+     }
+    },
+    {
+     "id": "de-a2-u01-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "geschrieben · gesprochen · gegessen · getrunken · studiert · bestanden",
+     "pron_bn": "গেশ্রীবেন · গেশপ্রখেন · গেগেসেন · গেট্রুঙ্কেন · শটুডিয়ার্ট · বেশটান্ডেন",
+     "bn": "অনিয়মিত Perfekt (-en) আর ge- ছাড়া Perfekt",
+     "en": "irregular Perfekt (-en) and Perfekt without ge-",
+     "example": {
+      "target": "Ich habe viel Deutsch gesprochen und die Prüfung bestanden.",
+      "bn": "আমি অনেক জার্মান বলেছি আর পরীক্ষায় পাস করেছি।",
+      "en": "I spoke a lot of German and passed the exam."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u01-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "sein-এর অতীত রূপ লিখুন।",
+      "en": "Write the past form of sein."
+     },
+     "explain": {
+      "bn": "ich-এর সাথে sein-এর অতীত: war।",
+      "en": "With ich, the past of sein is war."
+     },
+     "target": "Als Kind ___ ich sehr ruhig.",
+     "answer": "war"
+    },
+    {
+     "id": "de-a2-u01-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "haben-এর অতীত রূপ লিখুন।",
+      "en": "Write the past form of haben."
+     },
+     "explain": {
+      "bn": "wir-এর সাথে haben-এর অতীত: hatten।",
+      "en": "With wir, the past of haben is hatten."
+     },
+     "target": "Gestern ___ wir keine Zeit.",
+     "answer": "hatten"
+    },
+    {
+     "id": "de-a2-u01-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক Perfekt রূপ বেছে নিন।",
+      "en": "Choose the correct Perfekt form."
+     },
+     "explain": {
+      "bn": "-ieren দিয়ে শেষ হওয়া ক্রিয়ায় ge- লাগে না: studiert।",
+      "en": "Verbs ending in -ieren take no ge-: studiert."
+     },
+     "target": "Meine Schwester hat in Khulna ___.",
+     "options": [
+      "gestudiert",
+      "studiert",
+      "studieren"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u01-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "haben দ্বিতীয় স্থানে, Partizip (beendet) একদম শেষে।",
+      "en": "haben in position 2, the participle (beendet) at the very end."
+     },
+     "answer": [
+      "Ich",
+      "habe",
+      "2016",
+      "die",
+      "Schule",
+      "beendet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: তানভীরের জীবনের গল্প",
+    "en": "Reading: Tanvir's life story"
+   },
+   "text": {
+    "target": "Ich heiße Tanvir Rahman und ich bin 27 Jahre alt. Ich bin in Khulna geboren und dort aufgewachsen. Als Kind war ich sehr ruhig, aber ich hatte viele Freunde. Von 2004 bis 2014 war ich in der Schule. Mein Lieblingsfach war Mathematik. Danach habe ich in Dhaka an der Universität studiert. Das Studium war nicht leicht, und ich hatte oft wenig Geld. Deshalb habe ich am Abend in einem Restaurant gearbeitet. 2020 habe ich meinen Abschluss gemacht. Dann habe ich zwei Jahre als Ingenieur in einer Firma gearbeitet. Seit einem Jahr lerne ich Deutsch. Letzten Monat habe ich die A1-Prüfung bestanden. Ich war sehr stolz! Zurzeit schreibe ich Bewerbungen, denn ich möchte in Deutschland arbeiten. Für das Visum brauche ich gute Zeugnisse und einen Lebenslauf auf Deutsch.",
+    "bn": "আমার নাম তানভীর রহমান, আমার বয়স ২৭ বছর। আমি খুলনায় জন্মেছি আর সেখানেই বড় হয়েছি। ছোটবেলায় আমি খুব শান্ত ছিলাম, কিন্তু আমার অনেক বন্ধু ছিল। ২০০৪ থেকে ২০১৪ পর্যন্ত আমি স্কুলে ছিলাম। আমার প্রিয় বিষয় ছিল গণিত। তারপর আমি ঢাকার বিশ্ববিদ্যালয়ে পড়েছি। পড়াশোনা সহজ ছিল না, আর আমার প্রায়ই টাকা কম থাকত। তাই সন্ধ্যায় আমি একটা রেস্তোরাঁয় কাজ করতাম। ২০২০ সালে আমি ডিগ্রি পেয়েছি। তারপর দুই বছর একটা কোম্পানিতে প্রকৌশলী হিসেবে কাজ করেছি। এক বছর ধরে আমি জার্মান শিখছি। গত মাসে আমি A1 পরীক্ষায় পাস করেছি। আমি খুব গর্বিত ছিলাম! এখন আমি চাকরির আবেদন লিখছি, কারণ আমি জার্মানিতে কাজ করতে চাই। ভিসার জন্য আমার ভালো সনদ আর জার্মান ভাষায় একটা সিভি লাগবে।",
+    "en": "My name is Tanvir Rahman and I am 27 years old. I was born in Khulna and grew up there. As a child I was very quiet, but I had many friends. From 2004 to 2014 I was at school. My favourite subject was maths. After that I studied at the university in Dhaka. The studies were not easy, and I often had little money. So I worked in a restaurant in the evenings. In 2020 I got my degree. Then I worked for two years as an engineer in a company. I have been learning German for a year. Last month I passed the A1 exam. I was very proud! At the moment I am writing job applications, because I want to work in Germany. For the visa I need good certificates and a CV in German."
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bewerbung",
+     "pron_bn": "ডি বেভের্বুং",
+     "bn": "চাকরির আবেদন",
+     "en": "job application",
+     "gender": "f",
+     "plural": "die Bewerbungen",
+     "example": {
+      "target": "Ich schreibe heute zwei Bewerbungen.",
+      "bn": "আমি আজ দুটো চাকরির আবেদন লিখছি।",
+      "en": "I am writing two job applications today."
+     }
+    },
+    {
+     "id": "de-a2-u01-r02",
+     "type": "word",
+     "pos": "adv",
+     "target": "zurzeit",
+     "pron_bn": "ৎসুরৎসাইট",
+     "bn": "এখন, বর্তমানে",
+     "en": "at the moment, currently",
+     "example": {
+      "target": "Zurzeit lerne ich jeden Tag Deutsch.",
+      "bn": "বর্তমানে আমি প্রতিদিন জার্মান শিখছি।",
+      "en": "At the moment I am learning German every day."
+     }
+    },
+    {
+     "id": "de-a2-u01-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "stolz",
+     "pron_bn": "শটলৎস",
+     "bn": "গর্বিত",
+     "en": "proud",
+     "example": {
+      "target": "Meine Eltern waren sehr stolz auf mich.",
+      "bn": "আমার মা-বাবা আমাকে নিয়ে খুব গর্বিত ছিলেন।",
+      "en": "My parents were very proud of me."
+     }
+    },
+    {
+     "id": "de-a2-u01-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Visum",
+     "pron_bn": "ডাস ভীজুম",
+     "bn": "ভিসা",
+     "en": "visa",
+     "gender": "n",
+     "plural": "die Visa",
+     "example": {
+      "target": "Für das Visum brauche ich viele Dokumente.",
+      "bn": "ভিসার জন্য আমার অনেক কাগজপত্র লাগবে।",
+      "en": "For the visa I need many documents."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর ঢাকায় বড় হয়েছেন।",
+      "en": "Tanvir grew up in Dhaka."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: in Khulna geboren und dort aufgewachsen — খুলনায়।",
+      "en": "The text says: in Khulna geboren und dort aufgewachsen — in Khulna."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a2-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পড়াশোনার সময় তানভীর সন্ধ্যায় কোথায় কাজ করতেন?",
+      "en": "Where did Tanvir work in the evenings during his studies?"
+     },
+     "explain": {
+      "bn": "am Abend in einem Restaurant gearbeitet = সন্ধ্যায় রেস্তোরাঁয় কাজ করেছেন।",
+      "en": "am Abend in einem Restaurant gearbeitet = in a restaurant in the evenings."
+     },
+     "options": [
+      "in einem Krankenhaus",
+      "in einem Restaurant",
+      "in einer Schule"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u01-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর A1 পরীক্ষায় পাস করেছেন।",
+      "en": "Tanvir passed the A1 exam."
+     },
+     "explain": {
+      "bn": "Letzten Monat habe ich die A1-Prüfung bestanden — হ্যাঁ, পাস করেছেন।",
+      "en": "Letzten Monat habe ich die A1-Prüfung bestanden — yes, he passed."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: জব সেন্টারে পরামর্শ",
+    "en": "Listening: an advice meeting at the job centre"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Frau Akter, erzählen Sie bitte: Wo sind Sie geboren?",
+     "bn": "মিসেস আক্তার, দয়া করে বলুন: আপনি কোথায় জন্মেছেন?",
+     "en": "Ms Akter, please tell me: where were you born?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich bin in Chittagong geboren. 2012 war ich mit der Schule fertig.",
+     "bn": "আমি চট্টগ্রামে জন্মেছি। ২০১২ সালে আমার স্কুল শেষ হয়েছে।",
+     "en": "I was born in Chittagong. In 2012 I finished school."
+    },
+    {
+     "spk": "A",
+     "text": "Und was haben Sie danach gemacht?",
+     "bn": "আর তারপর আপনি কী করেছেন?",
+     "en": "And what did you do after that?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich habe Pflege studiert und dann drei Jahre in einem Krankenhaus gearbeitet.",
+     "bn": "আমি নার্সিং পড়েছি, তারপর তিন বছর একটা হাসপাতালে কাজ করেছি।",
+     "en": "I studied nursing and then worked in a hospital for three years."
+    },
+    {
+     "spk": "A",
+     "text": "Waren Sie schon einmal in Deutschland?",
+     "bn": "আপনি কি আগে কখনো জার্মানিতে ছিলেন?",
+     "en": "Have you ever been to Germany?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, letztes Jahr war ich vier Wochen in Köln, in einem Sprachkurs.",
+     "bn": "হ্যাঁ, গত বছর আমি চার সপ্তাহ কোলনে ছিলাম, একটা ভাষা কোর্সে।",
+     "en": "Yes, last year I was in Cologne for four weeks, at a language course."
+    },
+    {
+     "spk": "A",
+     "text": "Sehr gut. Haben Sie Ihre Zeugnisse dabei?",
+     "bn": "খুব ভালো। আপনার সনদগুলো কি সাথে আছে?",
+     "en": "Very good. Do you have your certificates with you?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, hier sind meine Zeugnisse und mein Lebenslauf.",
+     "bn": "হ্যাঁ, এই যে আমার সনদ আর আমার সিভি।",
+     "en": "Yes, here are my certificates and my CV."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u01-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Haben Sie … dabei?",
+     "pron_bn": "হাবেন জি … ডাবাই",
+     "bn": "আপনার সাথে কি … আছে?",
+     "en": "Do you have … with you?",
+     "example": {
+      "target": "Haben Sie Ihren Reisepass dabei?",
+      "bn": "আপনার পাসপোর্ট কি সাথে আছে?",
+      "en": "Do you have your passport with you?"
+     }
+    },
+    {
+     "id": "de-a2-u01-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "fertig",
+     "pron_bn": "ফের্টিশ",
+     "bn": "শেষ, তৈরি",
+     "en": "finished, ready",
+     "example": {
+      "target": "Ich bin mit dem Studium fertig.",
+      "bn": "আমার পড়াশোনা শেষ।",
+      "en": "I have finished my studies."
+     }
+    },
+    {
+     "id": "de-a2-u01-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Woche",
+     "pron_bn": "ডি ভোখে",
+     "bn": "সপ্তাহ",
+     "en": "week",
+     "gender": "f",
+     "plural": "die Wochen",
+     "example": {
+      "target": "Der Sprachkurs hat vier Wochen gedauert.",
+      "bn": "ভাষা কোর্সটা চার সপ্তাহ চলেছে।",
+      "en": "The language course lasted four weeks."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিসেস আক্তার কোথায় জন্মেছেন?",
+      "en": "Listen: where was Ms Akter born?"
+     },
+     "explain": {
+      "bn": "তিনি বলেন: Ich bin in Chittagong geboren।",
+      "en": "She says: Ich bin in Chittagong geboren."
+     },
+     "tts": "Ich bin in Chittagong geboren. 2012 war ich mit der Schule fertig.",
+     "options": [
+      "in Dhaka",
+      "in Chittagong",
+      "in Sylhet"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তিনি তিন বছর কোথায় কাজ করেছেন?",
+      "en": "Listen: where did she work for three years?"
+     },
+     "explain": {
+      "bn": "drei Jahre in einem Krankenhaus gearbeitet = হাসপাতালে।",
+      "en": "drei Jahre in einem Krankenhaus gearbeitet = in a hospital."
+     },
+     "tts": "Ich habe Pflege studiert und dann drei Jahre in einem Krankenhaus gearbeitet.",
+     "options": [
+      "in einer Schule",
+      "in einem Büro",
+      "in einem Krankenhaus"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-a2-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তিনি কত দিন কোলনে ছিলেন?",
+      "en": "Listen: how long was she in Cologne?"
+     },
+     "explain": {
+      "bn": "vier Wochen = চার সপ্তাহ।",
+      "en": "vier Wochen = four weeks."
+     },
+     "tts": "Ja, letztes Jahr war ich vier Wochen in Köln, in einem Sprachkurs.",
+     "options": [
+      "vier Wochen",
+      "vier Monate",
+      "vier Jahre"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বাক্যে নিজের সিভি",
+    "en": "Writing: your CV in sentences"
+   },
+   "task": {
+    "bn": "৫-৬টি বাক্যে নিজের জীবনের কথা লিখুন: কোথায় জন্মেছেন, স্কুল, পড়াশোনা বা কাজ, আর এখন কী করছেন। war/hatte আর Perfekt ব্যবহার করুন।",
+    "en": "Write 5–6 sentences about your life: where you were born, school, studies or work, and what you do now. Use war/hatte and the Perfekt."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "geboren"
+     ],
+     "bn": "কোথায় জন্মেছেন লিখেছেন",
+     "en": "You said where you were born"
+    },
+    {
+     "any": [
+      "schule",
+      "grundschule"
+     ],
+     "bn": "স্কুলের কথা লিখেছেন",
+     "en": "You wrote about school"
+    },
+    {
+     "any": [
+      "war ",
+      "waren",
+      "hatte"
+     ],
+     "bn": "war বা hatte ব্যবহার করেছেন",
+     "en": "You used war or hatte"
+    },
+    {
+     "any": [
+      "gearbeitet",
+      "studiert",
+      "gemacht",
+      "gelernt",
+      "beendet",
+      "bestanden"
+     ],
+     "bn": "Perfekt-এ একটা কাজের কথা লিখেছেন",
+     "en": "You described something in the Perfekt"
+    },
+    {
+     "any": [
+      "seit",
+      "zurzeit",
+      "jetzt"
+     ],
+     "bn": "এখনকার কথা লিখেছেন",
+     "en": "You said what you do now"
+    }
+   ],
+   "model": {
+    "target": "Ich bin 1998 in Sylhet geboren. Von 2004 bis 2014 war ich in der Schule. Danach habe ich in Dhaka Englisch studiert. Ich hatte damals wenig Geld, deshalb habe ich am Abend gearbeitet. 2021 habe ich meinen Abschluss gemacht. Seit einem Jahr lerne ich Deutsch, und jetzt suche ich eine Ausbildung in Deutschland.",
+    "bn": "আমি ১৯৯৮ সালে সিলেটে জন্মেছি। ২০০৪ থেকে ২০১৪ পর্যন্ত আমি স্কুলে ছিলাম। তারপর ঢাকায় ইংরেজি পড়েছি। তখন আমার টাকা কম ছিল, তাই সন্ধ্যায় কাজ করতাম। ২০২১ সালে ডিগ্রি পেয়েছি। এক বছর ধরে আমি জার্মান শিখছি, আর এখন জার্মানিতে একটা প্রশিক্ষণ (আউসবিল্ডুং) খুঁজছি।",
+    "en": "I was born in Sylhet in 1998. From 2004 to 2014 I was at school. After that I studied English in Dhaka. Back then I had little money, so I worked in the evenings. In 2021 I got my degree. I have been learning German for a year, and now I am looking for vocational training in Germany."
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Von 2005 bis 2015 war ich in der Schule.",
+     "pron_bn": "ফন ২০০৫ বিস ২০১৫ ভার ইশ ইন ডের শুলে",
+     "bn": "২০০৫ থেকে ২০১৫ পর্যন্ত আমি স্কুলে ছিলাম।",
+     "en": "From 2005 to 2015 I was at school.",
+     "example": {
+      "target": "Von 2005 bis 2015 war ich in der Schule in Khulna.",
+      "bn": "২০০৫ থেকে ২০১৫ পর্যন্ত আমি খুলনার স্কুলে ছিলাম।",
+      "en": "From 2005 to 2015 I was at school in Khulna."
+     }
+    },
+    {
+     "id": "de-a2-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Seit einem Jahr lerne ich Deutsch.",
+     "pron_bn": "জাইট আইনেম ইয়ার লেয়ার্নে ইশ ডয়চ",
+     "bn": "এক বছর ধরে আমি জার্মান শিখছি।",
+     "en": "I have been learning German for a year.",
+     "example": {
+      "target": "Seit einem Jahr lerne ich Deutsch im Sprachkurs.",
+      "bn": "এক বছর ধরে আমি ভাষা কোর্সে জার্মান শিখছি।",
+      "en": "I have been learning German at a language course for a year."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u01-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আপনার জীবনের গল্প বলুন",
+    "en": "Speaking: tell your life story"
+   },
+   "task": {
+    "bn": "মাইক চেপে নিজের জীবনের কথা বলুন: কোথায় জন্মেছেন ও বড় হয়েছেন, ছোটবেলা কেমন ছিল, কী পড়েছেন বা কোথায় কাজ করেছেন, আর গত সপ্তাহান্তে কী করেছেন।",
+    "en": "Hold the mic and talk about your life: where you were born and grew up, what your childhood was like, what you studied or where you worked, and what you did last weekend."
+   },
+   "checks": [
+    {
+     "any": [
+      "geboren",
+      "aufgewachsen"
+     ],
+     "bn": "জন্ম বা বড় হওয়ার জায়গা বলেছেন",
+     "en": "You said where you were born or grew up"
+    },
+    {
+     "any": [
+      "als kind",
+      "früher",
+      "damals"
+     ],
+     "bn": "ছোটবেলা বা আগের কথা বলেছেন",
+     "en": "You talked about your childhood or the past"
+    },
+    {
+     "any": [
+      "war ",
+      "hatte"
+     ],
+     "bn": "war বা hatte বলেছেন",
+     "en": "You used war or hatte"
+    },
+    {
+     "any": [
+      "gearbeitet",
+      "studiert",
+      "gemacht",
+      "gelernt",
+      "besucht",
+      "gegessen"
+     ],
+     "bn": "Perfekt ব্যবহার করেছেন",
+     "en": "You used the Perfekt"
+    },
+    {
+     "any": [
+      "am wochenende"
+     ],
+     "bn": "সপ্তাহান্তের কথা বলেছেন",
+     "en": "You talked about the weekend"
+    }
+   ],
+   "model": {
+    "target": "Ich bin in Khulna geboren und aufgewachsen. Als Kind war ich sehr aktiv und hatte viele Freunde. Ich habe in Dhaka studiert und danach zwei Jahre in einer Firma gearbeitet. Am Wochenende war ich bei meiner Familie. Wir haben zusammen gegessen und viel erzählt.",
+    "bn": "আমি খুলনায় জন্মেছি আর বড় হয়েছি। ছোটবেলায় আমি খুব চঞ্চল ছিলাম আর আমার অনেক বন্ধু ছিল। আমি ঢাকায় পড়াশোনা করেছি, তারপর দুই বছর একটা কোম্পানিতে কাজ করেছি। সপ্তাহান্তে আমি আমার পরিবারের কাছে ছিলাম। আমরা একসাথে খেয়েছি আর অনেক গল্প করেছি।",
+    "en": "I was born and grew up in Khulna. As a child I was very active and had many friends. I studied in Dhaka and then worked in a company for two years. At the weekend I was with my family. We ate together and talked a lot."
+   },
+   "items": [
+    {
+     "id": "de-a2-u01-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin in Khulna aufgewachsen.",
+     "pron_bn": "ইশ বিন ইন খুলনা আউফগেভাক্সেন",
+     "bn": "আমি খুলনায় বড় হয়েছি।",
+     "en": "I grew up in Khulna.",
+     "example": {
+      "target": "Ich bin in Khulna aufgewachsen und habe dort die Schule beendet.",
+      "bn": "আমি খুলনায় বড় হয়েছি আর সেখানেই স্কুল শেষ করেছি।",
+      "en": "I grew up in Khulna and finished school there."
+     }
+    },
+    {
+     "id": "de-a2-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Wochenende war ich bei meiner Familie.",
+     "pron_bn": "আম ভোখেনএন্ডে ভার ইশ বাই মাইনার ফামিলিয়ে",
+     "bn": "সপ্তাহান্তে আমি আমার পরিবারের কাছে ছিলাম।",
+     "en": "At the weekend I was with my family.",
+     "example": {
+      "target": "Am Wochenende war ich bei meiner Familie, wir haben zusammen gegessen.",
+      "bn": "সপ্তাহান্তে আমি আমার পরিবারের কাছে ছিলাম, আমরা একসাথে খেয়েছি।",
+      "en": "At the weekend I was with my family; we ate together."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Lebenslauf' মানে কী?",
+     "en": "What does 'der Lebenslauf' mean?"
+    },
+    "explain": {
+     "bn": "Lebenslauf = সিভি, যেখানে জীবনের পড়াশোনা ও কাজ লেখা থাকে।",
+     "en": "Lebenslauf = CV, listing your education and work."
+    },
+    "options": [
+     "সিভি / CV",
+     "চাকরির আবেদন / job application",
+     "সনদ / certificate"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Ich habe die Prüfung bestanden.' মানে কী?",
+     "en": "What does 'Ich habe die Prüfung bestanden.' mean?"
+    },
+    "explain": {
+     "bn": "bestehen = পরীক্ষায় পাস করা।",
+     "en": "bestehen = to pass an exam."
+    },
+    "options": [
+     "আমি পরীক্ষায় ফেল করেছি। / I failed the exam.",
+     "আমি পরীক্ষায় পাস করেছি। / I passed the exam.",
+     "আমি পরীক্ষা দিয়েছি। / I took the exam."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'damals' মানে কী?",
+     "en": "What does 'damals' mean?"
+    },
+    "explain": {
+     "bn": "damals = তখন, সেই সময় (অতীতে)।",
+     "en": "damals = back then."
+    },
+    "options": [
+     "এখন / now",
+     "পরে / later",
+     "তখন / back then"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a2-u01-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "sein-এর অতীত রূপ লিখুন।",
+     "en": "Write the past form of sein."
+    },
+    "explain": {
+     "bn": "du-এর সাথে: warst।",
+     "en": "With du: warst."
+    },
+    "target": "Wo ___ du gestern?",
+    "answer": "warst"
+   },
+   {
+    "id": "de-a2-u01-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "haben-এর অতীত রূপ লিখুন।",
+     "en": "Write the past form of haben."
+    },
+    "explain": {
+     "bn": "meine Eltern = sie (বহুবচন) → hatten।",
+     "en": "meine Eltern = they → hatten."
+    },
+    "target": "Meine Eltern ___ damals ein kleines Haus.",
+    "answer": "hatten"
+   },
+   {
+    "id": "de-a2-u01-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "aufwachsen মানে অবস্থা বদল → sein: Ich bin … aufgewachsen।",
+     "en": "aufwachsen is a change of state → sein: Ich bin … aufgewachsen."
+    },
+    "options": [
+     "Ich habe in Sylhet aufgewachsen.",
+     "Ich bin in Sylhet aufgewachsen.",
+     "Ich bin in Sylhet aufgewachst."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u01-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক Partizip বেছে নিন: 'Ich habe einen Brief ___.'",
+     "en": "Choose the correct participle: 'Ich habe einen Brief ___.'"
+    },
+    "explain": {
+     "bn": "schreiben অনিয়মিত: geschrieben।",
+     "en": "schreiben is irregular: geschrieben."
+    },
+    "options": [
+     "geschreibt",
+     "geschrieben",
+     "schreibt"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u01-q08",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Von 2010 bis 2014 war Mina in Dhaka. Danach hat sie in Khulna gearbeitet.' — মিনা আগে খুলনায় কাজ করেছে, তারপর ঢাকায় গেছে।",
+     "en": "Read: 'Von 2010 bis 2014 war Mina in Dhaka. Danach hat sie in Khulna gearbeitet.' — Mina worked in Khulna first and then went to Dhaka."
+    },
+    "explain": {
+     "bn": "আগে ঢাকা (2010–2014), danach (তারপর) খুলনা।",
+     "en": "First Dhaka (2010–2014), danach (after that) Khulna."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u01-q09",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ich heiße Karim. Ich habe in Sylhet Englisch studiert. Seit zwei Jahren arbeite ich als Lehrer.' — করিম এখন কী করেন?",
+     "en": "Read: 'Ich heiße Karim. Ich habe in Sylhet Englisch studiert. Seit zwei Jahren arbeite ich als Lehrer.' — What does Karim do now?"
+    },
+    "explain": {
+     "bn": "Seit zwei Jahren arbeite ich als Lehrer = দুই বছর ধরে শিক্ষক।",
+     "en": "Seit zwei Jahren arbeite ich als Lehrer = he has been a teacher for two years."
+    },
+    "options": [
+     "Er studiert Englisch.",
+     "Er arbeitet als Lehrer.",
+     "Er sucht Arbeit."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u01-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তিনি কবে স্কুল শেষ করেছেন?",
+     "en": "Listen: when did she finish school?"
+    },
+    "explain": {
+     "bn": "2012 war ich mit der Schule fertig = ২০১২ সালে।",
+     "en": "2012 war ich mit der Schule fertig = in 2012."
+    },
+    "tts": "Ich bin in Chittagong geboren. 2012 war ich mit der Schule fertig.",
+    "options": [
+     "2002",
+     "2012",
+     "2020"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u01-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: গত সপ্তাহান্তে রাফি কোথায় ছিল?",
+     "en": "Listen: where was Rafi last weekend?"
+    },
+    "explain": {
+     "bn": "Ich war bei meinem Bruder in Hamburg = হামবুর্গে ভাইয়ের কাছে।",
+     "en": "Ich war bei meinem Bruder in Hamburg = at his brother's in Hamburg."
+    },
+    "tts": "Am Wochenende war ich bei meinem Bruder in Hamburg. Das war sehr schön.",
+    "options": [
+     "bei seinem Bruder in Hamburg",
+     "bei seinen Eltern in Dhaka",
+     "im Sprachkurs in Köln"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u01-q12",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি ঢাকায় জন্মেছি।'",
+     "en": "Write in German: 'I was born in Dhaka.'"
+    },
+    "explain": {
+     "bn": "জন্ম = Ich bin … geboren।",
+     "en": "Born = Ich bin … geboren."
+    },
+    "answer": [
+     "Ich bin in Dhaka geboren.",
+     "Ich bin in Dhaka geboren"
+    ]
+   },
+   {
+    "id": "de-a2-u01-q13",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "সময় (Als Kind) প্রথমে, তারপর ক্রিয়া hatte, তারপর ich।",
+     "en": "Time (Als Kind) first, then the verb hatte, then ich."
+    },
+    "answer": [
+     "Als",
+     "Kind",
+     "hatte",
+     "ich",
+     "viele",
+     "Freunde."
+    ]
+   },
+   {
+    "id": "de-a2-u01-q14",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "সিভিতে প্রশিক্ষণের কথা কীভাবে লিখবেন?",
+     "en": "How do you write about an internship in your CV text?"
+    },
+    "explain": {
+     "bn": "Praktikum + machen: Ich habe ein Praktikum gemacht।",
+     "en": "Praktikum goes with machen: Ich habe ein Praktikum gemacht."
+    },
+    "options": [
+     "Ich habe ein Praktikum gemacht.",
+     "Ich bin ein Praktikum gemacht.",
+     "Ich habe ein Praktikum gemachen."
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

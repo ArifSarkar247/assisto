@@ -26,30 +26,103 @@ on:
         type: boolean
         default: false
       group:
-        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held); start+aichat = the AI chat proof flows (aichat-nine); start+itag = Bluetooth tag proof (fake tag behind the platform channel, flow 41i); start+safeplans = safety plans + two guardians (row 49); start+quranproof = Quran / Noorani / Ramadan (row 31); start+agentvoice = Agent Core goals/approvals/offline (row 16) + voice & text actions (row 20); start+photofood = Photo Studio (row 22: on-device models + photo worker + fake image provider) + food photo -> calories (row 37); start+ridefood = ride & food hand-off + food-order diary money/offline (row 43); start+wedfarm = wedding & events + guest RSVP web page (row 42) + farmer mode incl. crop photo (row 44); start+jobtravel = Job Hunter: legal sources (fake job boards), tracker, apply by email (row 27) + Unseen World travel discovery (row 34); start+cvmock = CV builder in Bangla (sections, Bangla digits, AI polish with the never-invent guard, PDF/print, reopen, offline) (row 28) + mock interview (role, answers, Bangla AI feedback, cut reply not charged, history, offline, 200%) (row 29); start+lk2emu = rows 50 + 48 with the REAL app on TWO emulators: phone B links by A's code on its own sign-in page (same 6 digits), sealed messages both ways, A logs B out while B's chat is open -> B signs out by itself within seconds with nothing decrypted left; B as a follower finds/follows a channel, new post pushed + shown, one view per person, one reaction per person, private channel gate + invite (linkchan2emu.yml); start+gcall3 = My Circle 3-person group call on TWO emulators + 1 in-process peer (row 3: all join, audio every pair, mute, leave, late join, call log; + 18wg_core video); start+chanlink = channels (create/post/follower sees it/admin-only/mute/report/200%/leave) + view-once (once, server one-fetch, no forward, no copy left, FLAG_SECURE) (row 48) + link a 2nd phone by code, messages on both, unlink = 401, PIN key backup restore: wrong PIN / offline honest, right PIN old messages open (row 50); start+mktmarket = marketing engine in Bangla (questionnaire -> plan with real prices, AI polish never adds a number or an offer + refunds, share, schedule, honest stats, follow-ups honour STOP, charged once) (row 23) + Assisto Market (need in Bangla digits, sealed bids, group-buy bulk target, COD status, phone privacy, report, cancel rules, offline, 200%) (row 24); start+learncert = learning certificate: level test fail = no certificate, pass -> claim with a Bangla name, Bangla-digit date, PDF/share, public verify page valid / changed code refused / revoked, offline, 200% (row 32); start+adminfeed = Owner Admin: normal user refused on every admin API + no app entry, owner password + 2FA, EVERY panel page in Bangla with no secret, flag switch persists + audited, suspend needs the tick + audited, owner app screens at 200% (row 51) + home Today feed: server values with source + time in Bangla digits, owner-entered gold / BB dollar, fake live sports, failing source keeps the rest, stale labelled with the time, offline last values (row 38); start+row60 = digital inheritance / nominee access: save opens nothing, request needs the second confirmation, grace window (Open now refused), owner cancels at once, release only after the grace + final confirmation, revoke, the nominee's phone sees nothing, offline, 200% (row 60); start+wakeads = Hey Assisto wake word (off by default, Bangla disclosure before the mic prompt, mic FGS + notification, Battery Saver, pause, off at once, detection -> Voice) (row 19) + ads/consent on a faked Mobile Ads channel (UMP form first, no = non-personalised, change in Settings, never on safety/SOS/call/child/Quran/blood/Family Care/payment screens, paid = zero, testers = TEST units, failure never blocks) (row 54); start+homenet = Home on a shaped network: 2G / 10 % packet loss / black-holed / airplane mode — cold start from the phone, no endless spinner, honest offline, auto-recovery, chat never double-sends or loses text (row 5); start+trainproof = Train Tracker 771 on a CI fake clock (tp1-tp7: official times, 3 riders live, freshness ladder, 16318 paste, check-in, airplane-mode pack with official Dhaka times on the UTC emulator + old-name station search, station search -> time AT that station -> get-off alarm with the screen OFF) (row 41); start+bizasst = business assistant (rows 14/15/25/26: AI invents a discount -> held, owner rejects on the phone; double approve sent + billed once; COD on a photo draft takes stock once; booking bot race for the last seat, Dhaka time) via Meta-signed webhooks to a TEST-MODE channel (no Meta App Review needed); start+crmsec = CRM + CRM automation (row 15: first run, 4 tabs + More every tool opens; win-back in the owner's own words with the honest in-app reach, bad bracket refused, the real retention job sends B the words and the STOP customer nothing; daily summary -> one tap opens THAT customer's tagada; SMS stop link -> the real booking-reminder job skips her + the owner's booking screen says so) + Personal secretary (row 17: meetings picked up from messages with clash + next card on the phone's clock; follow-up with a My Circle person overdue -> Remind opens the encrypted chat with the draft, Done; reminder section, offline honest + Try again, Bangla 200%); start+callmoney = row 18 on the REAL notification listener (google_apis): bKash SMS at the modem -> prompt -> real shade tap -> review -> save -> server khata row, duplicate flagged, OTP no prompt; SIM call -> after-call note prompt -> sheet -> name -> server due row; start+kidaudio = row 59 on the child's phone: consent on the real screen, refused without emergency, SOS -> listen push -> visible notice first + ordinary call -> Stop on the notification, resume path, log, safe/off refused; start+bloodguide = reliability rows 40/46/55 (offline honest + nothing lost, one request/answer/notice after double taps and resends, guide offline copy per language, start-up stores on a hung Keystore, crash log sent); start+relrows = reliability of rows 33/36/39: Budget & Remittance money (foreign edit recomputes taka, Bangla digits, bill paid once, past-month spend, offline pending synced once) + task manager / estimator / planner (form Done spawns the repeat once, offline edit never faked, Bangla-digit estimate saved once) + Document vault (re-lock after a REAL Home trip, wrong-PIN lock-out survives reopening, offline add honest + saved once, offline copy labelled, 200%); start+privrows = privacy rows 16/21/26 + reliability 26/30 (Care Call consent on the server: stranger 404, made-up Done slots tell nobody, My Circle block stops the ring; Agent Core approvals only by the owner, 404 cross-account, follow_up IDOR; booking retry = one seat, 404 cross-account, broken ids 4xx; language companion cut reply whole sentences + not charged, offline honest)"
+        description: "Flows: e2e = the proof flows (+ offline proof); offline = only the offline-first proof; start+sjproof = Safe Journey V2 proof (sjproof); start+atproof = anti-theft proof (antitheft-e2e); start+carecall = Care Call main path (gap-carecall); start+recovery = lost phone -> email code -> keys + My Circle back (gap-recovery); start+payproof = plans & credits proof (CI fake gateway, no money); start+aireply = My Circle AI reply (fake AI: suggest chips, full auto + tag, money held); start+aichat = the AI chat proof flows (aichat-nine); start+itag = Bluetooth tag proof (fake tag behind the platform channel, flow 41i); start+safeplans = safety plans + two guardians (row 49); start+quranproof = Quran / Noorani / Ramadan (row 31); start+agentvoice = Agent Core goals/approvals/offline (row 16) + voice & text actions (row 20); start+photofood = Photo Studio (row 22: on-device models + photo worker + fake image provider) + food photo -> calories (row 37); start+ridefood = ride & food hand-off + food-order diary money/offline (row 43); start+wedfarm = wedding & events + guest RSVP web page (row 42) + farmer mode incl. crop photo (row 44); start+jobtravel = Job Hunter: legal sources (fake job boards), tracker, apply by email (row 27), job alerts pushed once + apply with the CV attached + ReliefWeb deadline line (mock07/mock20) + Unseen World travel discovery (row 34); start+cvmock = CV builder in Bangla (sections, Bangla digits, AI polish with the never-invent guard, PDF/print, reopen, offline) (row 28) + mock interview (role, answers, Bangla AI feedback, cut reply not charged, history, offline, 200%) (row 29); start+lk2emu = rows 50 + 48 with the REAL app on TWO emulators: phone B links by A's code on its own sign-in page (same 6 digits), sealed messages both ways, A logs B out while B's chat is open -> B signs out by itself within seconds with nothing decrypted left; B as a follower finds/follows a channel, new post pushed + shown, one view per person, one reaction per person, private channel gate + invite (linkchan2emu.yml); start+gcall3 = My Circle 3-person group call on TWO emulators + 1 in-process peer (row 3: all join, audio every pair, mute, leave, late join, call log; + 18wg_core video); start+chanlink = channels (create/post/follower sees it/admin-only/mute/report/200%/leave) + view-once (once, server one-fetch, no forward, no copy left, FLAG_SECURE) (row 48) + link a 2nd phone by code, messages on both, unlink = 401, PIN key backup restore: wrong PIN / offline honest, right PIN old messages open (row 50); start+mktmarket = marketing engine in Bangla (questionnaire -> plan with real prices, AI polish never adds a number or an offer + refunds, share, schedule, honest stats, follow-ups honour STOP, charged once) (row 23) + Assisto Market (need in Bangla digits, sealed bids, group-buy bulk target, COD status, phone privacy, report, cancel rules, offline, 200%) (row 24); start+learncert = learning certificate: level test fail = no certificate, pass -> claim with a Bangla name, Bangla-digit date, PDF/share, public verify page valid / changed code refused / revoked, offline, 200% (row 32); start+adminfeed = Owner Admin: normal user refused on every admin API + no app entry, owner password + 2FA, EVERY panel page in Bangla with no secret, flag switch persists + audited, suspend needs the tick + audited, owner app screens at 200% (row 51) + home Today feed: server values with source + time in Bangla digits, owner-entered gold / BB dollar, fake live sports, failing source keeps the rest, stale labelled with the time, offline last values (row 38); start+row60 = digital inheritance / nominee access: save opens nothing, request needs the second confirmation, grace window (Open now refused), owner cancels at once, release only after the grace + final confirmation, revoke, the nominee's phone sees nothing, offline, 200% (row 60); start+wakeads = Hey Assisto wake word (off by default, Bangla disclosure before the mic prompt, mic FGS + notification, Battery Saver, pause, off at once, detection -> Voice) (row 19) + ads/consent on a faked Mobile Ads channel (UMP form first, no = non-personalised, change in Settings, never on safety/SOS/call/child/Quran/blood/Family Care/payment screens, paid = zero, testers = TEST units, failure never blocks) (row 54); start+homenet = Home on a shaped network: 2G / 10 % packet loss / black-holed / airplane mode — cold start from the phone, no endless spinner, honest offline, auto-recovery, chat never double-sends or loses text (row 5); start+trainproof = Train Tracker 771 on a CI fake clock (tp1-tp10: official times, 3 riders live, freshness ladder, 16318 paste, check-in, airplane-mode pack with official Dhaka times on the UTC emulator + old-name station search, station search -> time AT that station -> get-off alarm with the screen OFF; tp8-tp10 mock-01-21: as-of line + bold station time, rider points + redeem, a trip plan edited together with undo + split) (row 41); start+bizasst = business assistant (rows 14/15/25/26: AI invents a discount -> held, owner rejects on the phone; double approve sent + billed once; COD on a photo draft takes stock once; booking bot race for the last seat, Dhaka time) via Meta-signed webhooks to a TEST-MODE channel (no Meta App Review needed); start+crmsec = CRM + CRM automation (row 15: first run, 4 tabs + More every tool opens; win-back in the owner's own words with the honest in-app reach, bad bracket refused, the real retention job sends B the words and the STOP customer nothing; daily summary -> one tap opens THAT customer's tagada; SMS stop link -> the real booking-reminder job skips her + the owner's booking screen says so) + Personal secretary (row 17: meetings picked up from messages with clash + next card on the phone's clock; follow-up with a My Circle person overdue -> Remind opens the encrypted chat with the draft, Done; reminder section, offline honest + Try again, Bangla 200%); start+callmoney = row 18 on the REAL notification listener (google_apis): bKash SMS at the modem -> prompt -> real shade tap -> review -> save -> server khata row, duplicate flagged, OTP no prompt; SIM call -> after-call note prompt -> sheet -> name -> server due row; start+kidaudio = row 59 on the child's phone: consent on the real screen, refused without emergency, SOS -> listen push -> visible notice first + ordinary call -> Stop on the notification, resume path, log, safe/off refused; start+bloodguide = reliability rows 40/46/55 (offline honest + nothing lost, one request/answer/notice after double taps and resends, guide offline copy per language, start-up stores on a hung Keystore, crash log sent); start+relrows = reliability of rows 33/36/39: Budget & Remittance money (foreign edit recomputes taka, Bangla digits, bill paid once, past-month spend, offline pending synced once) + task manager / estimator / planner (form Done spawns the repeat once, offline edit never faked, Bangla-digit estimate saved once) + Document vault (re-lock after a REAL Home trip, wrong-PIN lock-out survives reopening, offline add honest + saved once, offline copy labelled, 200%); start+privrows = privacy rows 16/21/26 + reliability 26/30 (Care Call consent on the server: stranger 404, made-up Done slots tell nobody, My Circle block stops the ring; Agent Core approvals only by the owner, 404 cross-account, follow_up IDOR; booking retry = one seat, 404 cross-account, broken ids 4xx; language companion cut reply whole sentences + not charged, offline honest); nightly-h1 / nightly-h6a / nightly-h6b / nightly-h6c = exactly one nightly shard by hand (its groups are listed in job plan)"
         type: choice
-        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply, start+aichat, start+itag, start+safeplans, start+quranproof, start+agentvoice, start+photofood, start+ridefood, start+wedfarm, start+jobtravel, start+cvmock, start+gcall3, start+chanlink, start+lk2emu, start+mktmarket, start+learncert, start+adminfeed, start+row60, start+wakeads, start+homenet, start+trainproof, start+bizasst, start+crmsec, start+callmoney, start+kidaudio, start+bloodguide, start+relrows, start+privrows]
+        options: [e2e, offline, start+sjproof, start+atproof, start+carecall, start+recovery, start+payproof, start+atnine, start+atproof+atnine, start+atbattery, start+aireply, start+aichat, start+itag, start+safeplans, start+quranproof, start+agentvoice, start+photofood, start+ridefood, start+wedfarm, start+jobtravel, start+cvmock, start+gcall3, start+chanlink, start+lk2emu, start+mktmarket, start+learncert, start+adminfeed, start+row60, start+wakeads, start+homenet, start+trainproof, start+bizasst, start+crmsec, start+callmoney, start+kidaudio, start+bloodguide, start+relrows, start+privrows, nightly-h1, nightly-h6a, nightly-h6b, nightly-h6c]
         default: e2e
       api_level:
         description: "antitheft-nine: emulator Android API level (26 = Android 8, 33, 34 = Android 14, 35 = Android 15). atnine/atbattery use the google_apis image (adb root for the FCM wake-up)"
         type: choice
         options: ['33', '26', '34', '35']
         default: '33'
+      testlab_bucket:
+        description: "Test Lab only (G3): gs:// results bucket (empty = repo variable TESTLAB_BUCKET, else Test Lab's default bucket; \"default\" = always the default)"
+        type: string
+        default: ''
+      testlab_dry_run:
+        description: "Test Lab only: plan only — show the flows + the quota decision, build nothing, start NO matrix"
+        type: boolean
+        default: false
+      testlab_groups:
+        description: "Test Lab only (G1): groups for the phones, space separated (e.g. start+payproof start+bizasst) or rotate; empty = the group above"
+        type: string
+        default: ''
   schedule:
-    - cron: "0 21 * * *"   # nightly, 03:00 Asia/Dhaka (after reality.yml)
+    - cron: "0 21 * * *"   # nightly, 03:00 Asia/Dhaka (after reality.yml): e2e + start+chanlink
+    # h1-nightly (24 Dec, OWNER_NEEDS_TO_9 H1 + H6): the already-written proof
+    # groups of the "7-ready" rows run EVERY night on main (3 green nights in
+    # a row = phone 7, E2E_PROOF_BN.md). Four shards at different times so a
+    # night never holds more than 4 emulator runners of this workflow at once
+    # (max-parallel 4 below) and the release gate always finds free runners.
+    # The "plan" job maps each cron line to its groups (one place, below).
+    - cron: "0 22 * * *"   # 04:00 Dhaka  nightly-h1  (rows 7, 15, 17, 25, 28, 29, 32, 38, 51, 52)
+    - cron: "30 23 * * *"  # 05:30 Dhaka  nightly-h6a (rows 16, 20, 21, 23, 24, 26, 27, 30, 31, 34)
+    - cron: "0 1 * * *"    # 07:00 Dhaka  nightly-h6b (rows 3, 18, 42, 43, 44, 49, 54)
+    - cron: "30 2 * * *"   # 08:30 Dhaka  nightly-h6c (rows 3, 2, 48, 50: two-emulator rigs)
   # (no push trigger: runners are shared — lead 9 Nov; dispatch by hand or nightly)
 
 concurrency:
-  group: e2e-${{ github.ref }}-${{ inputs.group || github.event_name }}   # linkchan: two groups by hand no longer cancel each other
+  # ci-throughput 25 Dec: main, ci/merge-* and scheduled runs get a group of their own (never cancelled);
+  # superseded pushes on any other branch cancel the older run.
+  group: e2e-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}-${{ inputs.group || github.event.schedule || github.event_name }}   # linkchan: two groups by hand no longer cancel each other; h1-nightly: nor do the nightly shards
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  plan:
+    # h1-nightly: which groups this run proves. By hand: the one group typed in
+    # "group" (or a whole nightly shard, nightly-h1 ...). Nightly: the shard of
+    # this cron line. Two-emulator groups (gcall3, lk2emu, calls18w) go to
+    # their own rig jobs below, everything else to the emulator matrix.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      emu: ${{ steps.p.outputs.emu }}
+      two: ${{ steps.p.outputs.two }}
+    steps:
+      - id: p
+        env:
+          GROUP: ${{ inputs.group }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          SHARDS = {
+              # 03:00 Dhaka (since linkchan 21 Dec): the 8 main flows (+ offline proof) and channels/link
+              "nightly": ["e2e", "start+chanlink"],
+              # H1: plans & credits (7), CRM + secretary (15, 17), business assistant COD (25 + 14/26),
+              # CV + mock interview (28, 29), learning certificate (32), Owner Admin + Today feed (51, 38),
+              # lost phone -> email code (52)
+              "nightly-h1": ["start+payproof", "start+crmsec", "start+bizasst", "start+cvmock",
+                             "start+learncert", "start+adminfeed", "start+recovery"],
+              # H6 a: Agent Core + voice actions (16, 20), privacy rows (16, 21, 26, 30), marketing +
+              # Market (23, 24), Job Hunter + Unseen World (27, 34), Quran (31)
+              "nightly-h6a": ["start+agentvoice", "start+privrows", "start+mktmarket", "start+jobtravel",
+                              "start+quranproof"],
+              # H6 b: wedding + farmer (42, 44), ride & food (43), safety plans (49), ads/consent (54),
+              # money from notifications + after-call note (18), 1:1 video calls on two emulators (3)
+              "nightly-h6b": ["start+wedfarm", "start+ridefood", "start+safeplans", "start+wakeads",
+                              "start+callmoney", "calls18w"],
+              # H6 c: group call (3), linked phone + channels + community join on two emulators (48, 50)
+              "nightly-h6c": ["start+gcall3", "start+lk2emu"],
+          }
+          CRONS = {"0 21 * * *": "nightly", "0 22 * * *": "nightly-h1", "30 23 * * *": "nightly-h6a",
+                   "0 1 * * *": "nightly-h6b", "30 2 * * *": "nightly-h6c"}
+          cron = os.environ.get("CRON", "")
+          want = CRONS[cron] if cron else (os.environ.get("GROUP") or "e2e")
+          groups = SHARDS.get(want, [want])
+          two = [g for g in groups if "gcall3" in g or "lk2emu" in g or g == "calls18w"]
+          print("emu=" + json.dumps([g for g in groups if g not in two]))
+          print("two=" + ",".join(two))
+          PY
+          cat "$GITHUB_OUTPUT"
+
   emulator:
     # gcall3: the group-call proof needs two emulators -> job "gcall3" below
-    if: ${{ !contains(inputs.group || '', 'gcall3') && !contains(inputs.group || '', 'lk2emu') }}
+    needs: plan
+    if: ${{ needs.plan.outputs.emu != '[]' }}
     runs-on: ubuntu-latest
     # linkchan (lead 21 Dec): the nightly ran ONLY group "e2e", so channels +
     # link-a-second-phone (start+chanlink, rows 48 + 50) had no nightly proof.
@@ -59,8 +132,10 @@ jobs:
     # one group typed in "group".
     strategy:
       fail-fast: false
+      # h1-nightly: at most 4 emulator runners of one shard at a time (release gate keeps runners)
+      max-parallel: 4
       matrix:
-        group: ${{ fromJSON(github.event_name == 'schedule' && '["e2e","start+chanlink"]' || format('["{0}"]', inputs.group || 'e2e')) }}
+        group: ${{ fromJSON(needs.plan.outputs.emu) }}
     # antitheft-nine: the battery hour (start+atbattery) needs ~60 min of screen-off time
     timeout-minutes: ${{ contains(matrix.group, 'atbattery') && 125 || 75 }}
     services:
@@ -125,6 +200,13 @@ jobs:
           python tools/photo_model/convert_realesrgan.py --out backend/core/photo_models
           python tools/photo_model/install_d1_models.py --dir backend/core/photo_models
           ls -la backend/core/photo_models
+      - name: Wake-word test clips (wakeads only; synthetic eSpeak voices, no real person)
+        if: contains(env.E2E_GROUP, 'wakeads')
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng >/dev/null
+          python -m pip install -q numpy scipy
+          python tools/wakeword/proof/make_clips.py "$RUNNER_TEMP/wakeclips"
+          ls "$RUNNER_TEMP/wakeclips" | head -60
       - name: Throw-away backend with CI fakes (migrate, seed_e2e self-check, serve :8700)
         run: bash tools/e2e/backend_up.sh
 
@@ -253,7 +335,8 @@ jobs:
     # gcall3 (15 Dec): My Circle 3-person group call (board row 3) — A runs
     # the flows on emulator 1, B the call-peer app on emulator 2, E in-process
     # on emulator 1: the calls2emu rig, plus e2e_proof.json for these flows.
-    if: ${{ contains(inputs.group || '', 'gcall3') }}
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.two, 'gcall3') }}
     uses: ./.github/workflows/calls2emu.yml
     with:
       ids: 01_language,02_login,03_onboarding,gc3_three_way,gc3_netdrop,18wg_core
@@ -262,16 +345,42 @@ jobs:
   lk2emu:
     # linkchan (21 Dec): linked phone + channels with the REAL app on TWO
     # emulators (rows 50 + 48) — the linkchan2emu rig, plus e2e_proof.json.
-    if: ${{ contains(inputs.group || '', 'lk2emu') }}
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.two, 'lk2emu') }}
     uses: ./.github/workflows/linkchan2emu.yml
     with:
       proof: start+lk2emu
 
+  calls18w:
+    # h1-nightly (H6, row 3): the release gate's 1:1 voice + video call rig
+    # (calls2emu.yml, the four 18w cases) also nightly on main, in shard
+    # nightly-h6b (its own run, so its "calls2emu" artifact never clashes with
+    # the gcall3 one of nightly-h6c).
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.two, 'calls18w') }}
+    uses: ./.github/workflows/calls2emu.yml
+
   testlab:
-    # real phones: manual (input testlab) or nightly; never on the agent push
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.testlab)
+    # real phones: manual (input testlab) or nightly; never on the agent push.
+    # tl-gaps (owner_actions/TESTLAB_RUN_PLAN.md §7):
+    #   G1 the `group` input is honoured (nightly: repo variable TESTLAB_BUNDLE,
+    #      empty = "e2e", "rotate" = 5-night rotation; tools/testlab/tl_group.py);
+    #      emulator-only groups are NOT RUN with the reason, never red.
+    #   G2 off-switch: repo variable TESTLAB_NIGHTLY=off stops the NIGHTLY leg
+    #      (by hand still runs); daily quota guard shared with testlab.yml.
+    #   G3 results bucket: input testlab_bucket, else variable TESTLAB_BUCKET.
+    #   G8 summary with run link + board rows (job summary + 14-day artifact).
+    # No GCP_TESTLAB_SA = clean NOT RUN with the owner step (green).
+    # h1-nightly: only the 03:00 cron line (the free Spark quota is 5 real-phone tests a day)
+    if: github.event.schedule == '0 21 * * *' || (github.event_name == 'workflow_dispatch' && inputs.testlab)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 130   # build ~35 + instrumentation up to 45 min + queue/setup
+    permissions:
+      contents: read
+      actions: read   # quota guard reads both Test Lab workflows' runs
+    concurrency:
+      group: testlab-quota   # shared with testlab.yml: one Test Lab spender at a time
+      cancel-in-progress: false
     services:
       postgres:
         image: postgres:16
@@ -288,27 +397,76 @@ jobs:
       ASSISTO_CI_PG_PASSWORD: ci-reality-throwaway
       REALITY_OUT: ${{ github.workspace }}/reality_out
       E2E_OUTBOX: ${{ github.workspace }}/reality_out/outbox.jsonl
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # used only when the live catalog query fails (BD-common brands first)
       STATIC_PHYSICAL: >-
         model=a10,version=29,locale=en,orientation=portrait
         model=oriole,version=33,locale=en,orientation=portrait
     steps:
       - uses: actions/checkout@v4
-      - name: Secret present? (else NOT RUN, with the owner's exact step)
-        id: pre
+      - name: Which flows go to the phones (G1; group input / nightly TESTLAB_BUNDLE)
+        id: grp
+        env:
+          EVENT: ${{ github.event_name }}
+          GROUP: ${{ inputs.group }}
+          BUNDLE: ${{ github.event_name == 'schedule' && vars.TESTLAB_BUNDLE || inputs.testlab_groups }}
+        run: |
+          python3 tools/testlab/tl_group.py --event "$EVENT" --group "${GROUP:-e2e}" --bundle "$BUNDLE" \
+            --doy "$((10#$(date -u +%j)))" --github-output "$GITHUB_OUTPUT" --github-env "$GITHUB_ENV"
+      - name: Secret present?
+        id: sec
         env:
           SA: ${{ secrets.GCP_TESTLAB_SA }}
         run: |
-          if [ -z "$SA" ]; then
+          if [ -n "$SA" ]; then echo "has=true" >> "$GITHUB_OUTPUT"; else echo "has=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Daily quota guard (G2; both Test Lab workflows, last 24 h; 3 physical max)
+        id: quota
+        if: steps.grp.outputs.ok == 'true' && !(github.event_name == 'schedule' && vars.TESTLAB_NIGHTLY == 'off')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN: ${{ vars.TESTLAB_PLAN }}
+          CAP_P: ${{ vars.TESTLAB_PHYSICAL_PER_DAY }}
+          CAP_V: ${{ vars.TESTLAB_VIRTUAL_PER_DAY }}
+        run: |
+          python3 tools/testlab/quota_guard.py --want-physical 3 --want-virtual 0 \
+            --plan "${PLAN:-spark}" --cap-physical "${CAP_P:-5}" --cap-virtual "${CAP_V:-10}"
+      - name: Run on Test Lab? (else NOT RUN with the reason — never red)
+        id: pre
+        env:
+          HAS_SA: ${{ steps.sec.outputs.has }}
+          NIGHTLY_OFF: ${{ github.event_name == 'schedule' && vars.TESTLAB_NIGHTLY == 'off' }}
+          GRP_OK: ${{ steps.grp.outputs.ok }}
+          GRP_WHY: ${{ steps.grp.outputs.reason }}
+          TL_FLOWS: ${{ steps.grp.outputs.groups }}
+          QUOTA_OK: ${{ steps.quota.outputs.ok }}
+          QUOTA_WHY: ${{ steps.quota.outputs.why }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.testlab_dry_run }}
+        run: |
+          why=""
+          if [ "$HAS_SA" != "true" ]; then
+            why="GCP_TESTLAB_SA not set — owner step: owner_actions/TESTLAB_SETUP.md steps 1, 3, 4 (enable 2 APIs, make the service-account JSON key, add it as repository secret GCP_TESTLAB_SA). Free Spark plan only."
+          elif [ "$NIGHTLY_OFF" = "true" ]; then
+            why="nightly Test Lab leg switched off (repo variable TESTLAB_NIGHTLY=off). By hand: e2e.yml with testlab=true."
+          elif [ "$GRP_OK" != "true" ]; then
+            why="group cannot run on Test Lab phones — $GRP_WHY. It stays on the emulator job."
+          elif [ "$DRY" = "true" ]; then
+            why="DRY RUN (testlab_dry_run): would build REALITY_ONLY=$TL_ONLY (extra seeds: ${E2E_EXTRA_SEED:-none}) and run it on up to 3 physical phones; quota decision: ${QUOTA_OK:-?} — $QUOTA_WHY."
+          elif [ "$QUOTA_OK" != "true" ]; then
+            why="daily quota guard — $QUOTA_WHY"
+          fi
+          if [ -n "$why" ]; then
             {
               echo "### Firebase Test Lab — NOT RUN"
-              echo "The GitHub secret **GCP_TESTLAB_SA** does not exist yet."
-              echo "Owner: follow owner_actions/TESTLAB_SETUP.md steps 1, 3, 4 (enable 2 APIs, make the"
-              echo "service-account JSON key, add it as repository secret GCP_TESTLAB_SA). Free Spark plan only."
+              echo "Flows: $TL_FLOWS"
+              echo ""
+              echo "$why"
+              echo ""
+              echo "Nothing was sent to Test Lab; no quota used."
             } | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Test Lab NOT RUN: secret GCP_TESTLAB_SA missing (owner_actions/E2E_PROOF_BN.md)"
+            echo "::notice::Test Lab NOT RUN: $why"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
+            echo "Test Lab: flows $TL_FLOWS (REALITY_ONLY=$TL_ONLY, extra seeds: ${E2E_EXTRA_SEED:-none})"
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
@@ -335,7 +493,13 @@ jobs:
           [ -n "$URL" ] || { echo "::error::no tunnel URL"; cat "$REALITY_OUT/tunnel.log"; exit 1; }
           echo "E2E_BASE=$URL" >> "$GITHUB_ENV"
           echo "E2E_PUBLIC_HOST=${URL#https://}" >> "$GITHUB_ENV"
-      - name: Throw-away backend with CI fakes
+      - name: Photo Studio phone models (photofood only; public sha-pinned weights -> ONNX)
+        if: steps.pre.outputs.run == 'true' && env.E2E_PHOTO_MODELS == '1'
+        run: |
+          python -m pip install -q onnx==1.16.2
+          python tools/photo_model/convert_realesrgan.py --out backend/core/photo_models
+          python tools/photo_model/install_d1_models.py --dir backend/core/photo_models
+      - name: Throw-away backend with CI fakes (+ the group's seeds, G1)
         if: steps.pre.outputs.run == 'true'
         run: |
           bash tools/e2e/backend_up.sh
@@ -376,7 +540,7 @@ jobs:
           timeout 1800 flutter build apk --debug \
             --target=integration_test/reality_all_test.dart \
             --dart-define=REALITY_API_BASE="$E2E_BASE" \
-            --dart-define=REALITY_ONLY=e2e \
+            --dart-define=REALITY_ONLY="$TL_ONLY" \
             --dart-define=REALITY_SHOT_MODE=inapp
           (cd android && timeout 1200 ./gradlew app:assembleAndroidTest -q)
           ls -la build/app/outputs/flutter-apk/ build/app/outputs/apk/androidTest/debug/
@@ -389,6 +553,7 @@ jobs:
         with:
           project_id: assisto-247
       - name: Pick 3 real phones popular in Bangladesh (live catalog, Spark caps)
+        id: devs
         if: steps.pre.outputs.run == 'true'
         run: |
           set -uo pipefail
@@ -400,19 +565,35 @@ jobs:
           fi
           head -3 phys.txt > p && mv p phys.txt
           echo "devices:"; cat phys.txt
-      - name: Run the 8 proof flows on the phones (instrumentation)
+          echo "np=$(grep -c . phys.txt || true)" >> "$GITHUB_OUTPUT"
+      # The "[quota nP+0V]" marker in this NAME is what quota_guard.py counts.
+      - name: Run the proof flows on the phones (instrumentation) [quota ${{ steps.devs.outputs.np }}P+0V]
         if: steps.pre.outputs.run == 'true'
+        env:
+          BUCKET_IN: ${{ inputs.testlab_bucket }}
+          BUCKET_VAR: ${{ vars.TESTLAB_BUCKET }}
         run: |
           set -uo pipefail
           args=()
           while read -r d; do [ -n "$d" ] && args+=(--device "$d"); done < phys.txt
+          # G3: input, else repo variable, else Test Lab's default bucket
+          BUCKET="${BUCKET_IN:-$BUCKET_VAR}"; [ "$BUCKET" = "default" ] && BUCKET=""
+          extra=()
+          [ -n "$BUCKET" ] && extra+=(--results-bucket "$BUCKET")
+          echo "results bucket: ${BUCKET:-Test Lab default}"
+          # G1: 45 min = the per-test maximum on physical devices (was 25m)
+          # bash -e: keep going on gcloud's "some failed" (10) so results are still copied
+          rc=0
           gcloud firebase test android run --type instrumentation \
             --app app/build/app/outputs/flutter-apk/app-debug.apk \
             --test app/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
-            "${args[@]}" --timeout 25m --num-flaky-test-attempts 0 \
+            "${args[@]}" --timeout 45m --num-flaky-test-attempts 0 \
             --directories-to-pull /sdcard/Android/data/com.assisto.assisto/files \
-            --format=json > tl_out.json 2> tl_log.txt
-          echo "gcloud exit $?"; cat tl_log.txt | tail -40
+            --results-dir "tl-e2e-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --client-details "matrixLabel=assisto-e2e" \
+            "${extra[@]}" \
+            --format=json > tl_out.json 2> tl_log.txt || rc=$?
+          echo "gcloud exit $rc"; tail -40 tl_log.txt
           URL=$(grep -oE 'https://console\.(developers|cloud)\.google\.com/storage/browser/[^] ]+' tl_log.txt | head -1 || true)
           if [ -n "$URL" ]; then
             GS="gs://${URL#*storage/browser/}"; GS="${GS%/}"
@@ -420,19 +601,57 @@ jobs:
             gcloud storage cp -r "$GS/*" "$REALITY_OUT/testlab/" 2>/dev/null || true
           fi
           cp tl_out.json tl_log.txt "$REALITY_OUT/" || true
-      - name: Proof per phone
+      - name: Proof per phone (per group; run link + board rows, G8)
         if: always() && steps.pre.outputs.run == 'true'
         run: |
           rc=0
+          {
+            echo "## Test Lab instrumentation — run $RUN_URL"
+            echo ""
+            echo "Flows: $TL_GROUPS (REALITY_ONLY=$TL_ONLY), commit ${GITHUB_SHA:0:9}, $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo "Devices:"; sed 's/^/- /' phys.txt 2>/dev/null || true
+            echo ""
+            echo "A row may use this as Test Lab evidence only when its flows are green on EVERY phone"
+            echo "below; write the run link into the row today (TESTLAB_RUN_PLAN.md §5)."
+            echo ""
+          } > tl-summary.md
+          n=0
           for d in "$REALITY_OUT"/testlab/*/; do
             [ -d "$d" ] || continue
+            n=$((n + 1))
             r=$(find "$d" -name results.json -path '*reality*' | head -1)
-            [ -n "$r" ] || { echo "no results.json from $d"; rc=1; continue; }
+            if [ -z "$r" ]; then
+              echo "no results.json from $d"; rc=1
+              echo "- **$(basename "$d")**: no results.json (see TESTLAB_RUN_PLAN.md G7)" >> tl-summary.md
+              continue
+            fi
             mkdir -p "$d/device/reality" && cp "$r" "$d/device/reality/results.json"
-            python3 tools/e2e/proof.py "$d" "$E2E_OUTBOX" "Test Lab $(basename "$d")" || rc=1
+            for g in $TL_GROUPS; do
+              REALITY_ONLY="$g" python3 tools/e2e/proof.py "$d" "$E2E_OUTBOX" "Test Lab $(basename "$d") [$g]" || rc=1
+              cp "$d/e2e_proof.json" "$d/e2e_proof_${g//+/_}.json" 2>/dev/null || true
+              cat "$d/e2e_proof.md" >> tl-summary.md 2>/dev/null || true
+              echo "" >> tl-summary.md
+            done
           done
-          [ -s "$REALITY_OUT/tl_out.json" ] && cat "$REALITY_OUT/tl_out.json" | head -40
+          if [ "$n" = 0 ]; then
+            echo "**No per-phone results came back** (Test Lab log in the 2-day artifact)." >> tl-summary.md
+            rc=1
+          fi
+          cp tl-summary.md "$REALITY_OUT/" || true
+          [ -s "$REALITY_OUT/tl_out.json" ] && head -40 "$REALITY_OUT/tl_out.json"
           exit $rc
+      - name: Upload Test Lab summary (14 days, small)
+        continue-on-error: true  # ghstore: storage quota never fails a green build
+        if: always() && steps.pre.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-testlab-summary
+          path: |
+            tl-summary.md
+            reality_out/testlab/*/e2e_proof*.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload Test Lab evidence
         continue-on-error: true  # ghstore: storage quota never fails a green build
         if: always() && steps.pre.outputs.run == 'true'

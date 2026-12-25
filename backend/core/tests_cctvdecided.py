@@ -107,7 +107,9 @@ class CctvFortyPercentTests(SimpleTestCase):
         self.assertEqual(t["ezviz_rows"], 0)
         vendors = {r["vendor"] for r in t["rows"]}
         self.assertNotIn("ezviz", vendors)
-        self.assertEqual(vendors, {"imou", "phone"})
+        # cctv-a (24 Dec): Dahua (DoLynk) joined the cost table — still in the
+        # trial, still >= 40 % (tests_cctv_a.ProfitFortyTests)
+        self.assertEqual(vendors, {"imou", "dahua", "phone"})
         self.assertGreaterEqual(t["min_pct"], 40.0)
 
     def test_check_fails_when_a_row_drops_below_40(self):

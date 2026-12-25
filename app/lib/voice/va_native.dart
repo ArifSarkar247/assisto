@@ -184,6 +184,37 @@ class VaNative {
   static Future<bool> wakeHasNativeChoice() async =>
       (await _call<bool>('wakeHasNativeChoice')) == true;
 
+  // ---- mock-02: wake history, self-test, local tuning (all on this phone) --
+
+  /// Real detections logged by the wake service in the last 7 days:
+  /// [{id, t}] (epoch ms; time only — never audio). Empty when native is
+  /// missing.
+  static Future<List<Map<Object?, Object?>>> wakeLog() async {
+    final r = await _call<List<Object?>>('wakeLog');
+    if (r == null) return const [];
+    return [for (final e in r) if (e is Map) e];
+  }
+
+  static Future<void> wakeLogClear() => _call<void>('wakeLogClear');
+
+  /// Arms "Test the wake word" for [seconds] (0 = off): detections are only
+  /// counted, Assisto Voice does not open. Returns the detection counter.
+  static Future<int?> wakeSelfTest(int seconds) =>
+      _call<int>('wakeSelfTest', {'seconds': seconds});
+
+  /// The local threshold nudge ("I didn't say it"); returns the stored value.
+  static Future<double?> wakeSetBias(double bias) =>
+      _call<double>('wakeSetBias', {'bias': bias});
+
+  /// CI only (debuggable builds; release refuses): feed synthetic clips to
+  /// the real engine instead of the microphone.
+  static Future<String?> wakeDebugFeed(bool on) =>
+      _call<String>('wakeDebugFeed', {'on': on});
+
+  /// CI only: queue one 16 kHz mono int16 LE clip for the real engine.
+  static Future<String?> wakeDebugReplay(Uint8List pcm) =>
+      _call<String>('wakeDebugReplay', {'pcm': pcm});
+
   /// Hex sha256 of a local file (model verification), null on failure.
   static Future<String?> sha256(String path) =>
       _call<String>('sha256', {'path': path});

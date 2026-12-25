@@ -364,6 +364,15 @@ class MainActivity : FlutterFragmentActivity() {
             )
         } catch (e: Throwable) {
         }
+        // remote support (mockup 04): which app is in front while the helped
+        // person shares her screen, so money / bank apps are blacked out
+        // ("com.assisto/foreground_app", Usage access; NO Accessibility).
+        try {
+            com.assisto.assisto.calls.ForegroundAppChannel.register(
+                this, flutterEngine.dartExecutor.binaryMessenger
+            )
+        } catch (e: Throwable) {
+        }
         // CCTV Part 4 Shop Box mode: keep-screen-on + charging state. Handler
         // registration only — nothing runs until Dart calls it (lazy).
         try {
@@ -435,6 +444,14 @@ class MainActivity : FlutterFragmentActivity() {
         // handler only; the Play service is bound when Dart asks (once per install).
         try {
             com.assisto.assisto.growth.InstallReferrerChannel.register(
+                this, flutterEngine.dartExecutor.binaryMessenger
+            )
+        } catch (e: Throwable) {
+        }
+        // mock07: "Apply by email" with the CV PDF attached
+        // ("com.assisto/email_apply"). Handler only — runs on a tap.
+        try {
+            com.assisto.assisto.career.EmailApplyChannel.register(
                 this, flutterEngine.dartExecutor.binaryMessenger
             )
         } catch (e: Throwable) {

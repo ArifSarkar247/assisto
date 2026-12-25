@@ -128,6 +128,11 @@ DE_MISSPELL = {
     "aerztin": "Ärztin", "arzttermin": None,
 }
 DE_ARTICLES = {"der": "m", "die": "f", "das": "n"}
+# finite modal / auxiliary forms (a verb right after "ich" is then an infinitive)
+DE_FINITE_AUX = set("""kann kannst könnt muss musst müsst will willst wollt möchte möchtest möchten darf darfst
+dürft soll sollst sollt konnte konntest konnten musste musstest mussten wollte wolltest durfte durftest sollte
+solltest würde würdest würden könnte könntest könnten hätte hättest hätten wäre wärst wären habe hast hat haben
+habt bin bist ist sind seid werde wirst wird werden werdet""".split())
 DE_NEG = ("nicht", "kein", "keine", "keinen", "keinem", "keiner", "keines",
           "nie", "niemals", "nichts", "niemand", "nein")
 EN_NEG = ("not", "n't", "no", "never", "nothing", "nobody", "none", "neither", "cannot")
@@ -314,6 +319,11 @@ class DeLexicon:
             for j in (i - 1, i + 1):
                 # "Mina und ich lernen" — a compound subject takes the plural
                 if j == i + 1 and i > 0 and toks[i - 1].lower() in ("und", "oder"):
+                    continue
+                # "Wo muss ich unterschreiben?" — the finite verb stands before
+                # the pronoun; the word after it is an infinitive / participle
+                if j == i + 1 and i > 0 and (toks[i - 1].lower() in DE_FINITE_AUX
+                                             or toks[i - 1].lower() in self.verb_forms):
                     continue
                 if 0 <= j < len(toks):
                     f = toks[j].lower()

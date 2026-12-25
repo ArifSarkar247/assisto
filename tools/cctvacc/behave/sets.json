@@ -1,0 +1,58 @@
+{
+ "_doc": "cctv-b: openly licensed behaviour sets for the CCTV smart-alert bench (tools/cctvacc/behave). Nothing is committed: fetch_sets.py downloads each file on the CI runner, checks it (md5 / size + S3 ETag / pinned git commit), and deletes it after the run. Labels come from the dataset authors' own human annotations (never from our models). Licences and credits: SOURCES_BEHAVE.md.",
+ "bus_violence": {
+  "title": "Bus Violence: a large-scale benchmark for video violence detection in public transport",
+  "authors": "Luca Ciampi, Pawel Foszner, Nicola Messina, Michal Staniszewski, Claudio Gennaro, Fabrizio Falchi, Gianluca Serao, Michal Cogiel, Dominik Golba, Agnieszka Szczesna, Giuseppe Amato",
+  "licence": "CC BY 4.0",
+  "page": "https://zenodo.org/records/7044203",
+  "doi": "10.5281/zenodo.7044203",
+  "url": "https://zenodo.org/records/7044203/files/bus-violence.zip?download=1",
+  "md5": "e2cf7e55ac63b20bda485186249f4b60",
+  "size": 449264137,
+  "what": "1,400 short clips (16-48 frames, 25 fps) from 3 cameras inside a moving bus; 700 'Violence' (actors fighting, snatching an object) / 700 'NoViolence'; the authors' train / test lists are our development / held-out split"
+ },
+ "shoplifting": {
+  "title": "Development of Dataset for Detection of Various Events (shoplifting / normal)",
+  "authors": "as listed on the Zenodo record",
+  "licence": "CC BY 4.0",
+  "page": "https://zenodo.org/records/10149996",
+  "doi": "10.5281/zenodo.10149996",
+  "files": [
+   {"name": "shoplifting.rar", "label": "shoplifting", "url": "https://zenodo.org/records/10149996/files/shoplifting.rar?download=1", "md5": "7e31072c26e021551557dd20cc84b517", "size": 519596512},
+   {"name": "normal.rar", "label": "normal", "url": "https://zenodo.org/records/10149996/files/normal.rar?download=1", "md5": "534f5c721b3b1284d2d94683cacf7976", "size": 423159784}
+  ],
+  "what": "staged shop videos (phones and IP cameras, 352x640): shoplifting (items hidden in clothes / pockets / bags) vs normal shopping; no official split, ours is by a hash of the file name (50 / 50)"
+ },
+ "meva": {
+  "title": "Multiview Extended Video with Activities (MEVA)",
+  "authors": "Kitware Inc. and the Intelligence Advanced Research Projects Activity (IARPA)",
+  "licence": "CC BY 4.0",
+  "page": "https://mevadata.org",
+  "video_base": "https://mevadata-public-01.s3.amazonaws.com/",
+  "ann_base": "https://gitlab.kitware.com/meva/meva-data-repo/-/raw/421841a75577b697c314e952e585aecbb1b99e17/annotation/DIVA-phase-2/MEVA/kitware/",
+  "ann_commit": "421841a75577b697c314e952e585aecbb1b99e17",
+  "what": "real fixed CCTV cameras (school / bus stop / hospital site, 1920x1072, 30 fps), 5-minute clips with Kitware's human person tracks (KPF geom.yml) and activities; development / held-out split BY CAMERA (no camera in both)",
+  "clips": [
+   {"split": "dev", "clip": "2018-03-11.11-20-00.11-25-00.school.G330", "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-20-00.11-25-00.school.G330.r13.avi", "etag": "b3d2c8aeae5eff00aa1542ee26ac0bc6-20", "size": 167734396},
+   {"split": "dev", "clip": "2018-03-07.16-55-00.17-00-00.school.G421", "key": "drops-123-r13/2018-03-07/17/2018-03-07.16-55-00.17-00-00.school.G421.r13.avi", "etag": "f462ee856471d9d8245f1db01c26d8bd-18", "size": 143443980},
+   {"split": "dev", "clip": "2018-03-11.16-35-01.16-40-00.school.G423", "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-35-01.16-40-00.school.G423.r13.avi", "etag": "b7731437b8869306920b0d19e30ad1d7-11", "size": 84726862},
+   {"split": "dev", "clip": "2018-03-07.16-55-06.17-00-06.school.G336", "key": "drops-123-r13/2018-03-07/17/2018-03-07.16-55-06.17-00-06.school.G336.r13.avi", "etag": "029997a37567ee18b491ae2b412d6a1d-21", "size": 172257596},
+   {"split": "dev", "clip": "2018-03-07.17-25-00.17-30-00.bus.G506", "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-25-00.17-30-00.bus.G506.r13.avi", "etag": "610b109b42fb6ef9c45cfcce99eb0e19-20", "size": 166194846},
+   {"split": "dev", "clip": "2018-03-11.16-35-01.16-40-01.school.G638", "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-35-01.16-40-01.school.G638.r13.avi", "etag": "6f771d5b2f3287b717cf6d63a164fa0d-21", "size": 172418174},
+   {"split": "held", "clip": "2018-03-11.11-45-00.11-50-00.school.G299", "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-45-00.11-50-00.school.G299.r13.avi", "etag": "f461d7f907a2de4dd988a0a1ecfe8551-22", "size": 176646716},
+   {"split": "held", "clip": "2018-03-11.16-35-01.16-40-01.school.G420", "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-35-01.16-40-01.school.G420.r13.avi", "etag": "0b48fb2e226ace1f17b5d18eeadeb453-11", "size": 84322368},
+   {"split": "held", "clip": "2018-03-07.17-35-06.17-40-06.school.G339", "key": "drops-123-r13/2018-03-07/17/2018-03-07.17-35-06.17-40-06.school.G339.r13.avi", "etag": "6ee21d6bbfa645972eecbee3a628358e-11", "size": 92092110},
+   {"split": "held", "clip": "2018-03-11.11-15-01.11-20-01.school.G424", "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-15-01.11-20-01.school.G424.r13.avi", "etag": "2fb55df4dc83fb3d3215a97141844d6f-16", "size": 129939520},
+   {"split": "held", "clip": "2018-03-11.16-35-08.16-40-08.hospital.G436", "key": "drops-123-r13/2018-03-11/16/2018-03-11.16-35-08.16-40-08.hospital.G436.r13.avi", "etag": "20af5b26c788a45f40ae10c8ba51fd4d-21", "size": 174860646},
+   {"split": "held", "clip": "2018-03-11.11-15-00.11-20-00.school.G328", "key": "drops-123-r13/2018-03-11/11/2018-03-11.11-15-00.11-20-00.school.G328.r13.avi", "etag": "af65aeee85ee12b2bb61c670ec14621f-13", "size": 104261846}
+  ]
+ },
+ "pose_model": {
+  "title": "RTMPose-t (body7, 256x192) ONNX",
+  "authors": "OpenMMLab MMPose",
+  "licence": "Apache-2.0",
+  "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-t_simcc-body7_pt-body7_420e-256x192-026a1439_20230504.zip",
+  "zip_sha256": "937003a70832d9cc34ea16927f504792f3133e92dda1b9c626236bbbe9e805cb",
+  "onnx_sha256": "a6c2f6a3896a4d51131d14d7a80a3d08b50f559af5a58a45d5b098aef510a70f"
+ }
+}

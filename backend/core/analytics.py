@@ -256,6 +256,43 @@ def _day_span(events):
     return min(days), max(days)
 
 
+_ACTIVE_EVENTS = ("app_open", "session_start", "onboarding_complete")
+
+
+def active_from_days(pairs, today, window_days=30):
+    """DAU / WAU / MAU + a dense daily series from the server's own record of
+    use: (day, user_id) pairs from ActiveDay (one row per user per Dhaka day
+    the account used the API — written by growth.touch on token auth, so a
+    user who signed up and used the app today is in it). Windows end TODAY,
+    not on the last day that happens to have data. Distinct users only."""
+    by_day = {}
+    for d, uid in pairs:
+        if d is None or uid is None:
+            continue
+        if isinstance(d, datetime):
+            d = d.date()
+        if isinstance(d, str):
+            d = date.fromisoformat(d)
+        if d > today:
+            continue
+        by_day.setdefault(d, set()).add(uid)
+
+    def _window(n):
+        seen = set()
+        for i in range(n):
+            seen |= by_day.get(today - timedelta(days=i), set())
+        return len(seen)
+
+    if not by_day:
+        return {"dau": 0, "wau": 0, "mau": 0, "series": []}
+    series = []
+    for i in range(window_days - 1, -1, -1):
+        d = today - timedelta(days=i)
+        series.append({"day": d.isoformat(), "users": len(by_day.get(d, set()))})
+    return {"dau": len(by_day.get(today, set())), "wau": _window(7),
+            "mau": _window(30), "series": series}
+
+
 def active_users(events, window_days=30):
     """DAU / WAU / MAU plus a dense daily-active-users trend series.
 
@@ -269,10 +306,12 @@ def active_users(events, window_days=30):
     return zeros and an empty series so the client shows a "no data yet" state
     rather than a fabricated line."""
     evs = _as_dicts(events)
-    # uid_hash active on each day.
+    # uid_hash active on each day. design-1-batch-e (owner 017): finishing
+    # onboarding is activity too — a new user seen today counts in DAU (before,
+    # new_users counted onboarding_complete but DAU did not: "0 DAU, 34 new").
     by_day = {}
     for e in evs:
-        if e["name"] not in ("app_open", "session_start"):
+        if e["name"] not in _ACTIVE_EVENTS:
             continue
         if not e["uid_hash"] or not e["day"]:
             continue

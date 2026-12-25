@@ -410,8 +410,11 @@ class ExpiryNoPushTests(TestCase):
     def test_cron_line_uses_flock(self):
         job = [j for j in ops_health.JOBS if j.name == "vault_expiry_alerts"][0]
         line = job.cron_line()
-        self.assertTrue(line.startswith("20 * * * * ubuntu cd /home/ubuntu/assisto/backend && "
-                                        "flock -n /tmp/assisto-vault-expiry-alerts.lock "))
+        # minfold: every recurring line starts with its fixed `sleep N && ` offset
+        self.assertTrue(line.startswith("20 * * * * ubuntu sleep %d && cd /home/ubuntu/assisto/backend && "
+                                        "flock -n /tmp/assisto-vault-expiry-alerts.lock "
+                                        % ops_health.start_offset("vault_expiry_alerts")))
+        self.assertEqual(ops_health.start_offset("vault_expiry_alerts"), 39)
         self.assertIn("manage.py vault_expiry_alerts --quiet", line)
 
 

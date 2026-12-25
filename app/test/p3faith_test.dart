@@ -245,6 +245,22 @@ void main() {
       expect(await RamadanCache.offlineTimes(DateTime(2027, 5, 1)), isNull);
     });
 
+    test('offline: "today" is the Dhaka day the server uses, whatever the phone zone', () async {
+      // 19:00 UTC on 9 Feb = 01:00 on 10 Feb in Dhaka (a UTC phone still says 9 Feb)
+      expect(ramadanDhakaToday(DateTime.utc(2027, 2, 9, 19)), DateTime(2027, 2, 10));
+      expect(ramadanDhakaToday(DateTime.utc(2027, 2, 9, 17, 59)), DateTime(2027, 2, 9));
+      SharedPreferences.setMockInitialValues({});
+      await RamadanCache.saveMonth({
+        'district': 'gazipur', 'name_bn': 'x', 'name_en': 'Gazipur',
+        'days': [
+          {'date': '2027-02-10', 'sehri_end': '05:14', 'iftar': '17:52',
+           'fajr': '05:17', 'maghrib': '17:49'},
+        ],
+      });
+      final t = await RamadanCache.offlineTimes(ramadanDhakaToday(DateTime.utc(2027, 2, 9, 19)));
+      expect(t!['sehri_end'], '05:14');
+    });
+
     test('worship log: json round trip, clamp, 7-day sums, pruning', () async {
       SharedPreferences.setMockInitialValues({});
       final today = DateTime(2027, 2, 20);

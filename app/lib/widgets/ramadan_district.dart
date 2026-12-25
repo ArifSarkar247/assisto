@@ -24,6 +24,18 @@ class RamadanDistrict {
   String name(BuildContext c) => _bn(c) ? bn : en;
 }
 
+/// h1-nightly (run 51623774187, qr3): the server's times and month table are
+/// dated by the BANGLADESH calendar day (Asia/Dhaka, UTC+6, no DST). The
+/// offline fallback used the phone's own local date, so on a phone whose
+/// clock zone is not Dhaka (a CI emulator on UTC, a traveller, a phone with a
+/// wrong zone) between 18:00 UTC and midnight UTC the saved table had no row
+/// for "today" and the screen showed "couldn't fetch" instead of the saved
+/// times. This is that Dhaka calendar day for [now] (default: the clock).
+DateTime ramadanDhakaToday([DateTime? now]) {
+  final d = (now ?? DateTime.now()).toUtc().add(const Duration(hours: 6));
+  return DateTime(d.year, d.month, d.day);
+}
+
 /// Phone-side cache. Everything is the server's own answer, saved as-is.
 class RamadanCache {
   static const _kDistrict = 'ramadan_district_v1';
@@ -100,6 +112,7 @@ class RamadanCache {
 
   /// Offline fallback: today's row of the saved month table (same district),
   /// else the last saved answer. Null when nothing was ever saved.
+  /// [today] is the Bangladesh calendar day (see [ramadanDhakaToday]).
   static Future<Map<String, dynamic>?> offlineTimes(DateTime today) async {
     final iso = DateFormat('yyyy-MM-dd').format(today);
     final m = await month();
@@ -264,7 +277,8 @@ String _fmtDate(BuildContext c, String iso, {bool withYear = true}) {
   }
 }
 
-/// "Next Ramadan (approximate) ... confirm with the moon-sighting committee".
+/// "Next Ramadan (approximate) ... confirm with the moon-sighting committee",
+/// or (vision-5) "Next Ramadan (official)" once the owner set the date.
 class RamadanApproxCard extends StatelessWidget {
   final Map<String, dynamic> approx;
   const RamadanApproxCard({super.key, required this.approx});
@@ -275,6 +289,10 @@ class RamadanApproxCard extends StatelessWidget {
     final start = _fmtDate(context, '${approx['start'] ?? ''}');
     final end = _fmtDate(context, '${approx['end'] ?? ''}');
     final during = approx['in_ramadan'] == true;
+    // vision-5: the owner's OFFICIAL date (moon-sighting committee) once set;
+    // the estimate stays labelled "approximate" until then. Old servers send
+    // no `official` key -> approximate (the safe reading).
+    final official = approx['official'] == true && approx['approximate'] == false;
     return Container(
       key: const Key('ramadan-approx'),
       padding: const EdgeInsets.all(Gap.md),
@@ -288,12 +306,16 @@ class RamadanApproxCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-                during
-                    ? t.rmd2InRamadan(start, end)
-                    : t.rmd2NextRamadan(start, end),
+                official
+                    ? (during
+                        ? t.rmd2InRamadanOfficial(start, end)
+                        : t.rmd2NextRamadanOfficial(start, end))
+                    : (during
+                        ? t.rmd2InRamadan(start, end)
+                        : t.rmd2NextRamadan(start, end)),
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: Gap.xxs),
-            Text(t.rmd2MoonNote,
+            Text(official ? t.rmd2OfficialNote : t.rmd2MoonNote,
                 style:
                     AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
           ]),
@@ -311,7 +333,7 @@ Future<void> showRamadanMonth(
       .whereType<Map>()
       .toList();
   final name = _bn(context) ? '${month['name_bn'] ?? ''}' : '${month['name_en'] ?? ''}';
-  final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  final today = DateFormat('yyyy-MM-dd').format(ramadanDhakaToday()); // h1-nightly: the server's Dhaka day
   return showAppSheet<void>(
     context: context,
     isScrollControlled: true,

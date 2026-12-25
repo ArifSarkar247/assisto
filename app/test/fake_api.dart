@@ -7,6 +7,7 @@ import 'fake_fcscreen.dart'; // fcscreen
 import 'fake_psec.dart'; // pssec
 import 'fake_p2plan.dart'; // p2plan
 import 'fake_train.dart'; // train
+import 'fake_travel_shared.dart'; // mock-01
 import 'fake_kidswatch.dart'; // kidswatch
 import 'fake_missing.dart'; // missing
 import 'fake_blood.dart'; // blood
@@ -1823,6 +1824,12 @@ class FakeApi extends ApiClient {
       if (mode == FakeMode.fail) _fail();
       return fc;
     }
+    // mock-01: shared trip plan
+    final tsh = fakeTravelSharedGet(path, bn: _bn, empty: mode == FakeMode.empty);
+    if (tsh != null) {
+      if (mode == FakeMode.fail) _fail();
+      return tsh;
+    }
     // train: Train tracker
     final tr = fakeTrainGet(path, bn: _bn, empty: mode == FakeMode.empty);
     if (tr != null) {
@@ -1878,6 +1885,8 @@ class FakeApi extends ApiClient {
       if (mode == FakeMode.fail) _fail();
       return bp;
     }
+    // legacy (mockups 06): nothing released to this user in the gallery
+    if (path == '/legacy/shared') return {'shared': const <Object>[]};
     return super.getJson(path);
   }
 
@@ -2273,6 +2282,8 @@ class FakeApi extends ApiClient {
   Future<Map<String, dynamic>> postJson(String path, [Map<String, dynamic> body = const {}]) async {
     final trP = fakeTrainPost(path, body); // train-app
     if (trP != null) return trP;
+    final tshP = fakeTravelSharedPost(path, body, bn: _bn); // mock-01
+    if (tshP != null) return tshP;
     final fc3P = fakeFcPost(path, body); // fcscreen
     if (fc3P != null) return fc3P;
     final mapP = fakeCityMapPost(path, body); // mapapp
@@ -2415,7 +2426,7 @@ class FakeApi extends ApiClient {
       return {'ok': false, 'needs_key': true, 'message': _bn ? 'চালু হবে যখন AI key যোগ হবে' : 'Available when an AI key is added'};
     }
     if (path.contains('/onboard/')) {
-      return {'ok': false, 'message': _bn ? 'Axon ERP কানেক্ট হলে হ্যান্ড-অফ চালু হবে।' : 'Hand-off available when Axon ERP is connected.'};
+      return {'ok': false, 'message': _bn ? 'Axon ERP যুক্ত হলে হস্তান্তর চালু হবে।' : 'Hand-off available when Axon ERP is connected.'};
     }
     final c100P = fakeCrm100Post(path, body); // crm100
     if (c100P != null) return c100P;

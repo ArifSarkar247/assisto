@@ -335,7 +335,8 @@ _DICT_SECTIONS = ("guarantees", "limits", "referral", "profit_guard", "shop", "o
                   "retention",   # retention1
                   "billing",     # billing-v2: staged unlock + refund window
                   "plans_v2",    # plans-v2 (own labelled card, not the generic list)
-                  "sms", "email")   # smsotp: SMS routing/caps/cost, email cap
+                  "sms", "email",   # smsotp: SMS routing/caps/cost, email cap
+                  "legacy")   # legacy-price: digital legacy SMS/call cost guard
 
 
 # Plan-row keys the editor never shows or posts. Owner decision: nothing is
@@ -707,15 +708,21 @@ def integrations(request):
                 if not pub:
                     return done("/owner/integrations#i-%s" % slug, "invalid")
                 data["publisher_id"] = pub
+            # qfkeys: a drop-down field only takes one of its listed values
+            for f in I.REGISTRY[slug]["fields"]:
+                if f.get("choices") and f["key"] in data and data[f["key"]].lower() not in f["choices"]:
+                    return done("/owner/integrations#i-%s" % slug, "invalid")
             try:
                 I.save(slug, data)
             except RuntimeError:
                 return done("/owner/integrations", "no_fernet")
             except ValueError:
                 raise Http404
-            secret = {f["key"] for f in I.REGISTRY[slug]["fields"] if f["secret"]}
+            fmeta = {f["key"]: f for f in I.REGISTRY[slug]["fields"]}
+            # qfkeys: a write-only secret leaves not even its last 4 in the audit log
             S.audit(request, request.owner, "integration.save", "integration:%s" % slug,
-                    after={k: ("••••" + v[-4:] if k in secret else v)
+                    after={k: (I.WRITE_ONLY_MASK if (fmeta.get(k) or {}).get("write_only")
+                               else "••••" + v[-4:] if (fmeta.get(k) or {}).get("secret") else v)
                            for k, v in data.items()})
             return done("/owner/integrations#i-%s" % slug)
         if action == "test":

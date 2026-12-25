@@ -162,6 +162,28 @@ class VendorSims:
         if path == "/api/lapp/device/format/status":
             return ok([{"index": 1, "name": "HDD1",
                         "status": {"ok": 0, "error": 1, "unformatted": 2}.get(d.disk, 0)}])
+        if path == "/api/lapp/video/by/time":
+            # cctv-a: the stored video list (EZVIZ "get video files by time"):
+            # two 2-minute local (SD / disk) files from the window's start;
+            # ms epochs; a window crossing midnight is refused (EZVIZ refuses
+            # it; the error code here is the sim's own)
+            if not d.online:
+                return {"code": "20007", "msg": "device offline"}
+            lo, hi = int(f.get("startTime") or 0), int(f.get("endTime") or 0)
+            bd = 6 * 3600 * 1000
+            if (lo + bd) // 86400000 != (hi + bd) // 86400000:
+                return {"code": "49999", "msg": "time span crosses a day"}
+            if getattr(d, "no_records", False):
+                return ok(None)
+            rows = []
+            for k in range(2):
+                b = lo - lo % 120000 + k * 120000
+                if b + 120000 > hi:
+                    break
+                rows.append({"id": "%s-%d" % (s, b), "recType": 2, "startTime": b,
+                             "endTime": b + 120000, "deviceSerial": s,
+                             "channelNo": int(f.get("channelNo") or 1), "type": "ALARM" if k else ""})
+            return ok(rows)
         if path == "/api/lapp/v2/live/address/get":
             if not d.online:
                 return {"code": "20007", "msg": "device offline"}
@@ -598,6 +620,14 @@ class VendorSims:
             return ok({"count": len(rows), "deviceList": rows})
         if path == "/open-api/api-converter/device/setDeviceSnapEnhanced":
             return ok({"url": "https://cloudreadproxy-online-sg.imoulife.com/%s_snap.jpg" % f.get("deviceId")})
+        if path == "/open-api/api-converter/device/queryLocalRecords":
+            # cctv-a: same answer shape as Open IoT's list, for a SHARED device
+            if f.get("deviceId") not in shared:
+                return err("IDV001", "Device not exist")
+            return ok({"records": [{"recordFileName": "/mnt/sd/arc.dav", "fileLength": 1048576,
+                                    "channelId": str(f.get("channelId")), "type": "Event",
+                                    "beginTime": f.get("beginTime"), "endTime": f.get("endTime"),
+                                    "streamType": "main"}]})
         return err("UNK001", "unknown path %s" % path)
 
     # ---------------- Hik-Connect (hccgw)

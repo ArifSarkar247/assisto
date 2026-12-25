@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 import '../../../bizagent_api.dart';
@@ -9,6 +10,7 @@ import '../../../state.dart';
 import '../../../theme.dart';
 import '../../../ds/ds.dart';
 import '../../../widgets/app_sheet.dart' show withNavBarInset;
+import '../../../widgets/bn_day_periods.dart' show appDateLocale;
 import '../../../widgets/business_ui.dart';
 import '../../../widgets/skeleton.dart';
 import 'approvals_screen.dart' show ApprovalsScreen, baRiskLabel;
@@ -262,9 +264,12 @@ class _SellerInboxScreenState extends State<SellerInboxScreen> {
     // One alive DS card per chat: channel bubble, name (wraps, never "…"),
     // a two-line preview, then the status chip + channel.
     // long list: flat bordered rows (no per-row shadow — GPU-light)
+    final attention = status == 'attention';
+    final when = _when('${th['last_at'] ?? ''}');
     return DsSurface(
       flat: true,
-      borderColor: ds.border,
+      // design-14-37: a chat that needs the owner has a coloured edge
+      borderColor: attention ? AssistoTokens.of(context).warning : ds.border,
       padding: const EdgeInsets.all(Gap.md),
       onTap: () async {
         await Navigator.of(context).push(MaterialPageRoute(
@@ -279,32 +284,58 @@ class _SellerInboxScreenState extends State<SellerInboxScreen> {
         const SizedBox(width: Gap.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(bd(context, th['customer_name']),
-                style: AType.bodyLarge.copyWith(
-                    color: ds.text,
-                    fontWeight: unread > 0 ? FontWeight.w800 : FontWeight.w600)),
+            // name + last time on one line; the channel right under the name
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Text(bd(context, th['customer_name']),
+                    style: AType.bodyLarge.copyWith(
+                        color: ds.text,
+                        fontWeight: unread > 0 ? FontWeight.w800 : FontWeight.w600)),
+              ),
+              if (when.isNotEmpty) ...[
+                const SizedBox(width: Gap.sm),
+                Text(when,
+                    style: AType.bodySmall.copyWith(
+                        color: unread > 0 ? ds.primaryInk : ds.muted,
+                        fontWeight: unread > 0 ? FontWeight.w700 : FontWeight.w400)),
+              ],
+            ]),
+            Text(baChannelLabel(t, channel), style: AType.bodySmall.copyWith(color: ds.muted)),
+            const SizedBox(height: Gap.xxs),
             Text(bd(context, '${th['last_text'] ?? ''}'),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AType.bodyMedium.copyWith(color: unread > 0 ? ds.text : ds.muted)),
             const SizedBox(height: Gap.xs),
-            Wrap(
-              spacing: Gap.sm,
-              runSpacing: Gap.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                BizStatusChip(label: bv2StatusLabel(t, status), color: bv2StatusColor(context, status)),
-                Text(baChannelLabel(t, channel), style: AType.bodySmall.copyWith(color: ds.muted)),
+            Row(children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: BizStatusChip(
+                      label: bv2StatusLabel(t, status), color: bv2StatusColor(context, status)),
+                ),
+              ),
+              if (badge > 0) ...[
+                const SizedBox(width: Gap.sm),
+                Badge(label: Text(bd(context, badge))),
               ],
-            ),
+            ]),
           ]),
         ),
-        if (badge > 0) ...[
-          const SizedBox(width: Gap.sm),
-          Badge(label: Text(bd(context, badge))),
-        ],
       ]),
     );
+  }
+
+  /// Last message time: today "11:10", earlier "23 Oct" (Dhaka, Bangla digits).
+  String _when(String iso) {
+    final d = DateTime.tryParse(iso);
+    if (d == null) return '';
+    final l = d.toUtc().add(const Duration(hours: 6));
+    final now = DateTime.now().toUtc().add(const Duration(hours: 6));
+    final loc = appDateLocale(context);
+    final same = l.year == now.year && l.month == now.month && l.day == now.day;
+    return bd(context,
+        same ? DateFormat('HH:mm', loc).format(l) : DateFormat('d MMM', loc).format(l));
   }
 }
 
@@ -538,7 +569,15 @@ class _SellerChatScreenState extends State<SellerChatScreen> {
     final th = (_d['thread'] as Map?) ?? const {};
     return Scaffold(
       appBar: AppBar(
-        title: Text(bd(context, th['customer_name']), maxLines: 1, overflow: TextOverflow.ellipsis),
+        // design-14-37: where this customer writes from, under the name
+        title: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text(bd(context, th['customer_name']), maxLines: 1, overflow: TextOverflow.ellipsis),
+          if ('${th['channel'] ?? ''}'.isNotEmpty)
+            Text(baChannelLabel(t, '${th['channel']}'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted)),
+        ]),
       ),
       body: _body(t, th),
     );

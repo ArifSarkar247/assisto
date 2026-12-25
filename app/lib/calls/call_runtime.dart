@@ -18,6 +18,8 @@ import '../l10n/app_localizations.dart';
 import 'call_sound_prefs.dart';
 import 'call_log.dart';
 import 'call_video.dart';
+import 'media_ext.dart' show ScreenShareSurface; // remote support
+import '../remote_support/remote_support_watcher.dart'; // remote support
 
 /// b1-calls: a live call that left its screen (minimized inside the app).
 class OngoingCall {
@@ -187,6 +189,9 @@ class CallRuntime with WidgetsBindingObserver {
           _ended.add(id);
           unawaited(PushNotifier.cancelCall(id));
         }
+      } else if (e.topic == 'support.state') {
+        // remote support (mockup 04): a session that needs MY step
+        unawaited(RemoteSupportWatcher.instance.onState(e, _app, _nav));
       }
     } catch (e) {
       callLog('call_runtime#2', e);
@@ -209,7 +214,18 @@ class CallRuntime with WidgetsBindingObserver {
 
   /// A foreground FCM ring (PushService routes it here instead of drawing a
   /// notification while we are on screen).
-  void onPushRing(PushPayload p) => onIncoming({
+  void onPushRing(PushPayload p) {
+    // rows-3-11 (privacy): a ring sent with the callee's "show preview" off
+    // names nobody (lock screen). The app is open, so the ringing screen
+    // asks the server who is calling instead of showing a blank name.
+    if (p.callerName.isEmpty && p.data['preview'] == '0') {
+      unawaited(checkIncoming());
+      return;
+    }
+    _ringFromPush(p);
+  }
+
+  void _ringFromPush(PushPayload p) => onIncoming({
         'call_id': p.callId,
         'caller_name': p.callerName,
         'caller_photo': p.callerPhoto,
@@ -438,6 +454,13 @@ class CallRuntime with WidgetsBindingObserver {
     if (o != null && !o.controller.isEnded) return o.controller;
     final c = _screenCall;
     return c == null || c.isEnded ? null : c;
+  }
+
+  /// remote support (mockup 04): the live call's other side's screen,
+  /// drawn uncropped (null when the media cannot draw one).
+  Widget? remoteScreenView() {
+    final s = _currentSurface;
+    return s is ScreenShareSurface ? (s as ScreenShareSurface).remoteScreenView() : null;
   }
 
   CallVideoSurface? get _currentSurface {

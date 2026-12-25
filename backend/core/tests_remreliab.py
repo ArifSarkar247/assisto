@@ -244,3 +244,90 @@ class DoneTests(_Base):
         self.done(r)
         self.assertIn("pushed=0",
                       self.run_cmd(now + timedelta(minutes=15, seconds=20)))
+
+
+# ------------------------------------------------------------ minfold: atomic marker
+class AtomicSentMarkerTests(_Base):
+    """minfold: push_due_reminders runs inside minute_jobs with a hard time
+    limit (SystemExit 124). Its sent-marker file is replaced atomically and
+    saved after every push, so a stop can never leave a half-written file
+    (which used to mean: every reminder in the 5-min window sent again)."""
+
+    def bodies(self):
+        return [p["message"]["data"]["body"] for p in self.fake.sent_payloads()]
+
+    def leftovers(self):
+        import glob
+        d, base = os.path.split(self.state)
+        return glob.glob(os.path.join(d, "." + base + ".*.tmp"))
+
+    def read(self):
+        with open(self.state) as fh:
+            return fh.read()
+
+    def test_stop_between_write_and_replace_keeps_old_marker(self):
+        import json
+        now = timezone.now()
+        Reminder.objects.create(user=self.u, title="A", due_at=now - timedelta(minutes=2))
+        self.assertIn("pushed=1", self.run_cmd(now))
+        old = self.read()
+        self.assertEqual(len(json.loads(old)), 1)
+        Reminder.objects.create(user=self.u, title="B", due_at=now - timedelta(minutes=1))
+        with mock.patch("core.atomic_file.os.replace", side_effect=SystemExit(124)):
+            with self.assertRaises(SystemExit):
+                self.run_cmd(now)
+        self.assertEqual(self.read(), old)            # old marker intact, valid JSON
+        self.assertEqual(self.leftovers(), [])        # temp file cleaned up
+        self.run_cmd(now)
+        # A was in the old marker: never sent again. B (the one push in
+        # flight when the stop came) is the only one that may repeat.
+        self.assertEqual(self.bodies().count("A"), 1)
+        self.assertEqual(self.bodies().count("B"), 2)
+        self.run_cmd(now)
+        self.assertEqual(sorted(self.bodies()), ["A", "B", "B"])   # now both recorded
+
+    def test_stop_while_writing_keeps_old_marker(self):
+        now = timezone.now()
+        Reminder.objects.create(user=self.u, title="A", due_at=now - timedelta(minutes=2))
+        self.run_cmd(now)
+        old = self.read()
+        Reminder.objects.create(user=self.u, title="B", due_at=now - timedelta(minutes=1))
+        with mock.patch("core.atomic_file.os.fsync", side_effect=SystemExit(124)):
+            with self.assertRaises(SystemExit):
+                self.run_cmd(now)
+        self.assertEqual(self.read(), old)
+        self.assertEqual(self.leftovers(), [])
+        self.run_cmd(now)
+        self.assertEqual(self.bodies().count("A"), 1)
+
+    def test_saved_after_every_push(self):
+        now = timezone.now()
+        Reminder.objects.create(user=self.u, title="A", due_at=now - timedelta(minutes=2))
+        Reminder.objects.create(user=self.u, title="B", due_at=now - timedelta(minutes=1))
+        from core import atomic_file
+        real, calls = atomic_file.os.replace, []
+
+        def second_fails(src, dst):
+            calls.append(dst)
+            if len(calls) == 2:
+                raise SystemExit(124)
+            return real(src, dst)
+        with mock.patch("core.atomic_file.os.replace", side_effect=second_fails):
+            with self.assertRaises(SystemExit):
+                self.run_cmd(now)
+        self.run_cmd(now)
+        # the first push was saved before the stop: only the second repeats
+        b = self.bodies()
+        self.assertEqual(len(b), 3)
+        self.assertEqual(len(set(b)), 2)
+        self.assertEqual(self.leftovers(), [])
+
+    def test_lock_is_a_separate_file_and_state_is_private(self):
+        import stat
+        now = timezone.now()
+        Reminder.objects.create(user=self.u, title="A", due_at=now - timedelta(minutes=2))
+        self.run_cmd(now)
+        self.addCleanup(lambda: os.path.exists(self.state + ".lock")
+                        and os.unlink(self.state + ".lock"))
+        self.assertTrue(os.path.exists(self.state + ".lock"))
+        self.assertEqual(stat.S_IMODE(os.stat(self.state).st_mode), 0o600)

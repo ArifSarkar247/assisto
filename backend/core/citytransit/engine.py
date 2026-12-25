@@ -351,10 +351,16 @@ class Network:
         return out
 
     # ---------------------------------------------------------------- search
-    def plan(self, olat, olon, dlat, dlon, minute=None, modes=None, deadline_s=0.45):
-        t0 = _time.time()
+    def plan(self, olat, olon, dlat, dlon, minute=None, modes=None, deadline_s=0.45,
+             clock=None):
+        """`clock` returns epoch seconds; it drives the search deadline, the
+        reported "ms" and the default Dhaka minute. The server passes one built
+        on django.utils.timezone.now (one clock for the whole app, fixed in
+        tests); standalone tools keep time.time."""
+        clock = clock or _time.time
+        t0 = clock()
         if minute is None:
-            lt = _time.localtime(_time.time() + 6 * 3600 - (-_time.timezone))
+            lt = _time.gmtime(t0 + 6 * 3600)          # Dhaka = UTC+6, no DST
             minute = lt.tm_hour * 60 + lt.tm_min
         modes = set(modes or MODES + ("rickshaw",))
         pf = peak_factor(minute)
@@ -373,7 +379,7 @@ class Network:
                 marked.add(i)
         results = []
         for rnd in range(1, MAX_ROUNDS + 1):
-            if not marked or _time.time() - t0 > deadline_s:
+            if not marked or clock() - t0 > deadline_s:
                 break
             queue = {}
             for si in marked:
@@ -433,7 +439,7 @@ class Network:
                                             ("egress",) + eg[3], si))
             marked = new_marked
         return self._answer(results, olat, olon, dlat, dlon, crow, minute, pf,
-                            int((_time.time() - t0) * 1000))
+                            int((clock() - t0) * 1000))
 
     def _lohi(self, mode, km, ca, cb):
         """Fast (low, high) taka for a ride leg — same rules as fares.py,

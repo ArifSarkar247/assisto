@@ -31,7 +31,8 @@ from . import fakes
 JOBS = ("push_due_reminders", "carecall_tick", "journey_sweep",
         "ezviz_poll_alarms", "cctv_connect_tick",  # camflows: the two CCTV cloud jobs
         "retention_run",  # e2e-23-24: marketing follow-ups (STOP / opt-out honoured)
-        "booking_reminders")  # rows-15-17: booking reminders honour a shop-wide STOP
+        "booking_reminders",  # rows-15-17: booking reminders honour a shop-wide STOP
+        "career_alerts_tick")  # mock07: job alerts (new jobs of a saved search pushed once)
 _TICK_LOCK = threading.Lock()
 
 
@@ -359,7 +360,8 @@ class TrainSimView(APIView):
 
     def post(self, request):
         from . import train_sim as TSIM
-        d = request.data or {}
+        d = dict(request.data or {})
+        d["_user_id"] = request.user.pk          # mock-01: ops for the caller
         op = str(d.get("op") or "")
         fn = TSIM.OPS.get(op)
         if fn is None:
@@ -430,3 +432,20 @@ class WorldSimView(APIView):
             return Response({"ok": False, "reason": str(e)[:200]}, status=400)
         fakes.record("world_sim", op=op)
         return Response(dict(out, ok=True))
+
+
+class JobBoardSimView(APIView):
+    """mock07: the fake Greenhouse board "grow-ci" lists `n` openings (0..5),
+    so a flow can make NEW jobs appear between two runs of the alert job."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        d = request.data or {}
+        if str(d.get("board") or "") != "grow-ci":
+            return Response({"ok": False, "reason": "unknown_board"}, status=400)
+        try:
+            n = fakes.grow_set(int(d.get("n")))
+        except (TypeError, ValueError):
+            return Response({"ok": False, "reason": "bad_n"}, status=400)
+        fakes.record("jobboard_sim", board="grow-ci", n=n)
+        return Response({"ok": True, "board": "grow-ci", "n": n})

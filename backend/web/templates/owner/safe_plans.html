@@ -13,9 +13,7 @@
 {% for p in products %}<tr><td>{{ p.type }}</td><td><code>{{ p.product_id }}</code></td><td>{{ p.base_plan_id|default:"—" }}</td><td>{{ p.price_bdt }}</td><td>{% if lang == 'en' %}{{ p.name_en }}{% else %}{{ p.name_bn }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>
 </section>
-<section class="card" id="safe-ads"><h2>{{ L.ads }}</h2>
-<p>{{ L.ads_rev }}: <b>{{ report.ads_verified }}</b> / <b>{{ report.ads_revenue_bdt }}</b></p>
-<p>{{ L.unlocks }}: <b>{{ report.unlocks_day }}</b> / <b>{{ report.unlocks_request }}</b> · {{ L.ucost }}: <b>{{ report.unlock_cost_bdt }}</b>{% if report.ads_profit_pct is not None %} · {{ L.pct }}: <b>{{ report.ads_profit_pct }}%</b>{% endif %}</p>
+<section class="card" id="safe-sales"><h2>{{ L.subs }}</h2>
 <p>{{ L.subs }}: Child <b>{{ report.subs.child }}</b> · Safe Family <b>{{ report.subs.family }}</b> · {{ L.packs }}: <b>{{ report.packs_sold }}</b> (৳{{ report.packs_bdt }})</p>
 </section>
 <section class="card" id="safe-edit"><h2>{{ L.fields }}</h2>

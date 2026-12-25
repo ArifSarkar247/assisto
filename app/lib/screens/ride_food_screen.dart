@@ -229,48 +229,13 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
             ),
           ]),
 
-          // saved places
-          const SizedBox(height: Gap.sm),
-          _subLabel(context, t.rideFoodSavedPlaces),
-          if (_loading)
-            const RideLoading()
-          else if (_places.isEmpty)
-            RideEmpty(icon: Icons.bookmark_border_rounded, message: t.rideFoodNoPlaces)
-          else
-            Wrap(
-              spacing: Gap.xs,
-              runSpacing: Gap.xs,
-              children: [
-                for (final p in _places)
-                  RidePlaceChip(
-                    place: p,
-                    onUse: () => setState(() => _dest.text = p.address),
-                    onRemove: () => _removePlace(p),
-                  ),
-              ],
-            ),
-
-          // recent trips
-          const SizedBox(height: Gap.sm),
-          _subLabel(context, t.rideFoodRecentTrips, onClear: _trips.isEmpty ? null : _clearTrips),
-          if (_loading)
-            const RideLoading()
-          else if (_trips.isEmpty)
-            RideEmpty(icon: Icons.history_rounded, message: t.rideFoodNoTrips)
-          else
-            Wrap(
-              spacing: Gap.xs,
-              runSpacing: Gap.xs,
-              children: [
-                for (final trip in _trips)
-                  RideQuickChip(
-                    label: trip,
-                    icon: Icons.history_rounded,
-                    onUse: () => setState(() => _dest.text = trip),
-                  ),
-              ],
-            ),
-
+          // design-1-batch-d: saved places and recent trips fill the place
+          // box, so when they hold something they sit right under it; the
+          // providers (the main job of this screen) follow at once, and the
+          // empty hints move below the providers instead of pushing them
+          // off the first screen.
+          if (_places.isNotEmpty && !_loading) ..._savedBlock(context, t),
+          if (_trips.isNotEmpty && !_loading) ..._tripsBlock(context, t),
           // fare honesty + providers
           const SizedBox(height: Gap.sm),
           const RideFareNote(),
@@ -284,6 +249,9 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
                 install: _install[p.id] ?? InstallState.unknown,
                 onOpen: () => _openRide(p),
               ),
+
+          if (_places.isEmpty || _loading) ..._savedBlock(context, t),
+          if (_trips.isEmpty || _loading) ..._tripsBlock(context, t),
 
           const SizedBox(height: Gap.lg),
 
@@ -359,6 +327,52 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
     );
   }
 
+  List<Widget> _savedBlock(BuildContext context, AppLocalizations t) => [
+        // saved places
+        const SizedBox(height: Gap.sm),
+        _subLabel(context, t.rideFoodSavedPlaces),
+        if (_loading)
+          const RideLoading()
+        else if (_places.isEmpty)
+          RideEmpty(icon: Icons.bookmark_border_rounded, message: t.rideFoodNoPlaces)
+        else
+          Wrap(
+            spacing: Gap.xs,
+            runSpacing: Gap.xs,
+            children: [
+              for (final p in _places)
+                RidePlaceChip(
+                  place: p,
+                  onUse: () => setState(() => _dest.text = p.address),
+                  onRemove: () => _removePlace(p),
+                ),
+            ],
+          ),
+      ];
+
+  List<Widget> _tripsBlock(BuildContext context, AppLocalizations t) => [
+        // recent trips
+        const SizedBox(height: Gap.sm),
+        _subLabel(context, t.rideFoodRecentTrips, onClear: _trips.isEmpty ? null : _clearTrips),
+        if (_loading)
+          const RideLoading()
+        else if (_trips.isEmpty)
+          RideEmpty(icon: Icons.history_rounded, message: t.rideFoodNoTrips)
+        else
+          Wrap(
+            spacing: Gap.xs,
+            runSpacing: Gap.xs,
+            children: [
+              for (final trip in _trips)
+                RideQuickChip(
+                  label: trip,
+                  icon: Icons.history_rounded,
+                  onUse: () => setState(() => _dest.text = trip),
+                ),
+            ],
+          ),
+      ];
+
   Widget _subLabel(BuildContext context, String text, {VoidCallback? onClear}) {
     final t = AppLocalizations.of(context);
     return Padding(
@@ -366,7 +380,10 @@ class _RideFoodScreenState extends State<RideFoodScreen> {
       child: Row(children: [
         Expanded(
           child: Text(text,
-              style: AType.bodySmall.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.ds.muted)),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.ds.muted)),
         ),
         if (onClear != null)
           TextButton(onPressed: onClear, child: Text(t.rideFoodClear)),

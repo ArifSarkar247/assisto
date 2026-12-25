@@ -20,6 +20,10 @@ on:
         description: "Comma list of cases (message,reminder,sos,family; opt-in: carecall,remsnooze); empty = the four default cases"
         required: false
         default: ""
+  schedule:
+    # h1-nightly (24 Dec, OWNER_NEEDS_TO_9 H6 row 21): every night on main —
+    # the default cases PLUS the opt-in Care Call ring (np5, rows 21 + 6).
+    - cron: "15 0 * * *"   # 06:15 Dhaka
   push:
     branches: ['ci/notifproof**']
     paths:
@@ -28,7 +32,8 @@ on:
       - ".github/workflows/notif-closed.yml"
 
 concurrency:
-  group: notifproof-${{ github.ref }}
+  # ci-throughput rule: main, ci/merge-* and scheduled (nightly) runs get their own group (never cancelled)
+  group: notifproof-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ci/merge-') || github.event_name == 'schedule') && format('run-{0}', github.run_id) || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -59,7 +64,7 @@ jobs:
       E2E_FCM_TOKEN_URI: http://127.0.0.1:18890/token
       E2E_FCM_SEND_URL: http://127.0.0.1:18890/v1/projects/{project_id}/messages:send
       NP_FCM: http://127.0.0.1:18890
-      NP_ONLY: ${{ github.event.inputs.only }}   # gap-carecall
+      NP_ONLY: ${{ github.event_name == 'schedule' && 'message,reminder,sos,family,carecall,alarm,front,reboot' || github.event.inputs.only }}   # gap-carecall; h1-nightly: nightly = default + carecall
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk (the emulator image needs ~8 GB)

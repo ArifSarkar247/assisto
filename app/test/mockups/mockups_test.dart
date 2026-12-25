@@ -12,7 +12,10 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:assisto/assisto_share/share_card.dart';
+import 'package:assisto/assisto_share/share_card_view.dart';
 import 'package:assisto/ds/ds.dart';
+import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -26,9 +29,13 @@ final _outDir = Platform.environment['ASSISTO_MOCKUP_DIR'];
 
 /// One mockup: [id] like `01_train_points`, built for bn / en.
 class Mock {
-  const Mock(this.id, this.build);
+  const Mock(this.id, this.build, {this.variants, this.size = const Size(360, 800)});
   final String id;
   final Widget Function(BuildContext c, bool bn) build;
+
+  /// null = the usual bn, en, bn dark.
+  final List<(String, Brightness)>? variants;
+  final Size size;
 }
 
 // ---------------------------------------------------------------- helpers
@@ -1516,7 +1523,69 @@ Widget jobReliefwebCard(BuildContext c, bool bn) {
 
 // ---------------------------------------------------------------- registry
 
+
+// ---------------------------------------------------------------- 50
+// Row 46, Blood donor — "who sees my number". Text only: the server now shows
+// a donor's chosen-to-show number ONLY to a family whose request the donor
+// answered "I can donate". BEFORE = the text in the app today (main ARB,
+// typed here); AFTER = this branch's ARB (AppLocalizations).
+Widget bloodPhoneTexts(BuildContext c, bool bn) {
+  final l = AppLocalizations.of(c);
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  Widget box(String label, String text, {required bool after}) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: Gap.xs),
+        padding: const EdgeInsets.all(Gap.md),
+        decoration: BoxDecoration(
+          color: after ? t.primarySoft : t.cardAlt,
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          border: Border.all(color: t.border),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              style: tx.labelLarge?.copyWith(color: after ? t.primaryInk : t.muted, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(text, style: tx.bodyMedium?.copyWith(color: t.text)),
+        ]),
+      );
+  Widget pair(String where, String before, String after) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.lg),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(where, style: tx.titleSmall?.copyWith(color: t.text, fontWeight: FontWeight.w800)),
+          box(s(bn, 'আগে (এখন অ্যাপে)', 'Before (in the app today)'), before, after: false),
+          box(s(bn, 'পরে (প্রস্তাব)', 'After (proposed)'), after, after: true),
+        ]),
+      );
+  return _page(c, bn, title: l.bpPhonePublicConfirmTitle, children: [
+    Text(
+        s(bn, '৫০ · রক্তদাতা — নম্বর কে দেখবেন (শুধু লেখা বদল, পাতা একই)',
+            '50 · Blood donor — who sees the number (text only, same screens)'),
+        style: tx.bodySmall?.copyWith(color: t.muted)),
+    _gap(),
+    pair(
+        s(bn, '১. দাতা হওয়ার পাতা — "${l.bpPhonePublic}"-এর নিচের লেখা',
+            '1. Become a donor — under "${l.bpPhonePublic}"'),
+        s(bn, 'বন্ধ (প্রস্তাবিত): মানুষ অ্যাপে বার্তা দেন। চালু: কাছাকাছি আপনার গ্রুপ খোঁজা যে কেউ নম্বর দেখেন।',
+            'Off (recommended): people message you in the app. On: anyone searching your group nearby sees your number.'),
+        l.bpPhonePublicWhoSub),
+    pair(
+        s(bn, '২. নিশ্চিত করার বাক্স — "${l.bpPhonePublicConfirmTitle}"',
+            '2. Confirm box — "${l.bpPhonePublicConfirmTitle}"'),
+        s(bn,
+            'কাছাকাছি আপনার রক্তের গ্রুপ খোঁজা Assisto-র যে কেউ — অচেনা মানুষও — আপনার নম্বর দেখবেন, কল বা SMS করতে পারবেন। "আমি দাতা" ট্যাব থেকে যেকোনো সময় আবার গোপন করতে পারবেন।',
+            'Anyone in Assisto who searches your blood group near you will see your number and can call or SMS you — including people you do not know. You can hide it again any time from the "Me as donor" tab.'),
+        l.bpPhonePublicConfirmBody),
+    pair(
+        s(bn, '৩. "আমি দাতা" ট্যাব — নম্বর খোলা থাকলে', '3. "Me as donor" tab — when the number is shown'),
+        s(bn, 'কাছাকাছি আপনার গ্রুপ খোঁজা Assisto-র যে কেউ নম্বরটি দেখে কল করতে পারেন। গোপন করতে চাপুন।',
+            'Anyone in Assisto who searches your blood group near you can see and call it. Tap to hide it.'),
+        l.bpMePhoneShownSub),
+  ]);
+}
+
 final mocks = <Mock>[
+  const Mock('50_blood_phone_texts', bloodPhoneTexts, size: Size(360, 1180)),
   const Mock('01_train_points', trainPoints),
   const Mock('01_travel_shared', travelShared),
   const Mock('02_wake_test', wakeTest),
@@ -1541,6 +1610,21 @@ final mocks = <Mock>[
   const Mock('20_job_reliefweb_card', jobReliefwebCard),
   const Mock('21_train_asof_line', trainAsofLine),
   const Mock('21_train_station_time', trainStationTime),
+  // 22: Assisto Share cards in the My Circle group (the REAL ShareCardView;
+  // "today" = what build 10422 shows from the same server data).
+  const Mock('22_share_signal_today', shareSignalToday,
+      variants: [('bn', Brightness.light), ('en', Brightness.dark)]),
+  const Mock('22_share_signal_new', shareSignalNew, variants: [
+    ('bn', Brightness.light),
+    ('en', Brightness.light),
+    ('bn', Brightness.dark),
+    ('en', Brightness.dark),
+  ]),
+  const Mock('22_share_signal_tp1', shareSignalTp1),
+  const Mock('22_share_brief', shareBrief),
+  const Mock('22_share_signal_wide', shareSignalNew,
+      variants: [('bn', Brightness.light), ('en', Brightness.dark)],
+      size: Size(1000, 760)),
 ];
 
 // ---------------------------------------------------------- 19 family ledger
@@ -1680,6 +1764,239 @@ Widget famLedgerCardAddedBy(BuildContext c, bool bn) {
       ]);
 }
 
+// ---------------------------------------------------------- 22 Assisto Share
+// The card is the REAL lib/assisto_share/share_card_view.dart. The card JSON
+// is what the server would send (server texts come already in the reader's
+// language). "today" leaves out the v1.1 fields, exactly as build 10422
+// ignores them; "new" adds buy zone, all targets and the score meter.
+
+Map<String, dynamic> _sigCard(bool bn, {bool v11 = true, bool tp1 = false}) => {
+      'kind': 'signal',
+      'channel': 'public',
+      'title': s(bn, 'GP · গ্রামীণফোন', 'GP · Grameenphone'),
+      'subtitle': s(bn, '২২ ডিসেম্বর, দুপুর ১:৩০ · পাবলিক', '22 Dec, 1:30 pm · Public'),
+      'badge': tp1
+          ? {'text': s(bn, 'টার্গেট ১ ছুঁয়েছে', 'Target 1 hit'), 'tone': 'good'}
+          : {'text': s(bn, 'খোলা', 'Open'), 'tone': 'info'},
+      'levels': {
+        'side': 'buy',
+        'entry': 314,
+        'stop_loss': tp1 ? 314 : 300,
+        'target': 330,
+        'currency': '৳',
+        if (v11) ...{
+          'buy_zone_low': 312,
+          'buy_zone_high': 316,
+          'targets': [330, 345],
+          'targets_hit': tp1 ? 1 : 0,
+        },
+      },
+      if (v11) 'score': 78,
+      'lines': [
+        {'text': s(bn, 'কেনার জোন ৳৩১২–৩১৬', 'Buy zone ৳312–316'), 'role': 'zone'},
+        {'text': s(bn, 'টার্গেট ২: ৳৩৪৫', 'Target 2: ৳345'), 'role': 'targets'},
+        {'text': s(bn, 'স্কোর ৭৮/১০০', 'Score 78/100'), 'style': 'bold', 'role': 'score'},
+        if (tp1)
+          {
+            'text': s(bn, 'স্টপ লস এখন এন্ট্রিতে (৳৩১৪)', 'Stop loss moved to entry (৳314)'),
+            'style': 'good'
+          },
+      ],
+      'text': s(
+          bn,
+          'কারণ: ভলিউম গড়ের দ্বিগুণ, দাম ৫০ দিনের গড়ের উপরে বন্ধ হয়েছে।',
+          'Why: volume is twice the average and the price closed above its 50-day average.'),
+      'actions': [
+        {
+          'id': 'chart',
+          'type': 'link',
+          'style': 'secondary',
+          'url': 'https://shareassisto.halaladz.com/analyze/GP',
+          'label_bn': 'চার্ট দেখুন',
+          'label_en': 'Open chart',
+        }
+      ],
+      'disclaimer': s(bn, 'বিনিয়োগ পরামর্শ নয়। দাম কমতেও পারে — নিজে বুঝে সিদ্ধান্ত নিন।',
+          'Not investment advice. Prices can fall — decide for yourself.'),
+    };
+
+/// The My Circle group chat around the cards (announcements-only group).
+Widget _shareChat(BuildContext c, bool bn, List<Widget> items) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  return Scaffold(
+    backgroundColor: t.bg,
+    appBar: AppBar(
+      backgroundColor: t.bg,
+      leading: BackButton(onPressed: () {}),
+      titleSpacing: 0,
+      title: Row(children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: const BoxDecoration(shape: BoxShape.circle, gradient: Brand.gradient),
+          child: const Icon(Icons.show_chart_rounded, color: Colors.white, size: 20),
+        ),
+        const SizedBox(width: Gap.sm),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Assisto Share Market Analysis',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tx.titleMedium?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+            Text(s(bn, '১,২৪০ সদস্য', '1,240 members'),
+                style: tx.bodySmall?.copyWith(color: t.muted)),
+          ]),
+        ),
+      ]),
+      actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.more_vert_rounded))],
+    ),
+    body: ListView(
+      padding: const EdgeInsets.symmetric(vertical: Gap.sm),
+      children: [
+        Center(child: _pill(c, s(bn, 'আজ', 'Today'), tone: 'muted')),
+        const SizedBox(height: Gap.xs),
+        ...items,
+      ],
+    ),
+    bottomNavigationBar: Container(
+      color: t.cardAlt,
+      padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.md),
+      child: Row(children: [
+        Icon(Icons.campaign_rounded, size: 18, color: t.muted),
+        const SizedBox(width: Gap.sm),
+        Expanded(
+            child: Text(s(bn, 'শুধু অ্যাডমিনরা পোস্ট করেন', 'Only admins can post'),
+                style: tx.bodyMedium?.copyWith(color: t.muted))),
+      ]),
+    ),
+  );
+}
+
+/// The bot's short reply bubble (normal group text message with a quote).
+Widget _botReply(BuildContext c, bool bn, {required String quote, required String text, required String time}) {
+  final cs = Theme.of(c).colorScheme;
+  final tx = Theme.of(c).textTheme;
+  return Align(
+    alignment: Alignment.centerLeft,
+    child: Container(
+      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(c).width * 0.8 > 520 ? 520 : MediaQuery.sizeOf(c).width * 0.8),
+      margin: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xs),
+      padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, Gap.sm),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(Radii.md),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Assisto Share',
+            style: tx.labelLarge?.copyWith(color: cs.primary, fontWeight: FontWeight.w700)),
+        const SizedBox(height: Gap.xs),
+        Container(
+          margin: const EdgeInsets.only(bottom: Gap.xs),
+          padding: const EdgeInsets.fromLTRB(Gap.sm, Gap.xs, Gap.sm, Gap.xs),
+          decoration: BoxDecoration(
+            color: cs.primary.withValues(alpha: 0.10),
+            border: Border(left: BorderSide(color: cs.primary, width: 3)),
+            borderRadius: BorderRadius.circular(Radii.sm),
+          ),
+          child: Text(quote,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AType.bodySmall.copyWith(color: cs.onSurface)),
+        ),
+        Text(text, style: tx.bodyLarge?.copyWith(color: cs.onSurface)),
+        Align(
+          alignment: Alignment.centerRight,
+          child: Text(time, style: tx.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
+        ),
+      ]),
+    ),
+  );
+}
+
+Widget _realCard(Map<String, dynamic> j) => ShareCardView(card: ShareCard.fromJson(j));
+
+Widget shareSignalToday(BuildContext c, bool bn) =>
+    _shareChat(c, bn, [_realCard(_sigCard(bn, v11: false))]);
+
+Widget shareSignalNew(BuildContext c, bool bn) =>
+    _shareChat(c, bn, [_realCard(_sigCard(bn))]);
+
+Widget shareSignalTp1(BuildContext c, bool bn) => _shareChat(c, bn, [
+      _realCard(_sigCard(bn, tp1: true)),
+      _botReply(c, bn,
+          quote: s(bn, 'GP · গ্রামীণফোন · কেনার জোন ৳৩১২–৩১৬', 'GP · Grameenphone · Buy zone ৳312–316'),
+          text: s(bn, 'GP টার্গেট ১ ছুঁয়েছে ৳৩৩০-এ। খরচ বাদে নিট +৪.৮%। বাকি অংশের স্টপ লস এখন এন্ট্রিতে (৳৩১৪)।',
+              'GP hit Target 1 at ৳330. Net +4.8% after costs. Stop loss for the rest is now at entry (৳314).'),
+          time: s(bn, 'বিকেল ৩:০৫', '3:05 pm')),
+    ]);
+
+/// A stand-in for the brief's picture (the server sends a real PNG).
+class _BriefChart extends CustomPainter {
+  _BriefChart(this.line, this.grid);
+  final Color line, grid;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final g = Paint()
+      ..color = grid
+      ..strokeWidth = 1;
+    for (var i = 1; i < 4; i++) {
+      final y = size.height * i / 4;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), g);
+    }
+    const v = [0.62, 0.58, 0.64, 0.55, 0.50, 0.53, 0.44, 0.47, 0.40, 0.36, 0.41, 0.33, 0.30, 0.34, 0.27];
+    final path = Path();
+    for (var i = 0; i < v.length; i++) {
+      final o = Offset(size.width * i / (v.length - 1), size.height * v[i]);
+      i == 0 ? path.moveTo(o.dx, o.dy) : path.lineTo(o.dx, o.dy);
+    }
+    canvas.drawPath(
+        path,
+        Paint()
+          ..color = line
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5);
+  }
+
+  @override
+  bool shouldRepaint(_BriefChart o) => false;
+}
+
+Widget shareBrief(BuildContext c, bool bn) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  ShareCardView.debugImage = (_) => Container(
+        color: t.cardAlt,
+        padding: const EdgeInsets.all(Gap.md),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(s(bn, 'ডিএসইএক্স ৬,২১৪  +০.৮%', 'DSEX 6,214  +0.8%'),
+              style: tx.titleMedium?.copyWith(color: t.text, fontWeight: FontWeight.w700)),
+          const SizedBox(height: Gap.sm),
+          Expanded(child: CustomPaint(painter: _BriefChart(t.successInk, t.border), size: Size.infinite)),
+        ]),
+      );
+  return _shareChat(c, bn, [
+    _realCard({
+      'kind': 'brief',
+      'channel': 'public',
+      'title': s(bn, 'আজকের বাজার — ২২ ডিসেম্বর', 'Market today — 22 Dec'),
+      'subtitle': s(bn, 'বিকেল ৩:১৫ · পাবলিক', '3:15 pm · Public'),
+      'badge': {'text': s(bn, 'দৈনিক ব্রিফ', 'Daily brief'), 'tone': 'public'},
+      'image': {'url': 'https://shareassisto.halaladz.com/img/brief.png', 'w': 1200, 'h': 675},
+      'text': s(
+          bn,
+          'ডিএসইএক্স ৪৯ পয়েন্ট বেড়ে ৬,২১৪। লেনদেন ৮৪২ কোটি টাকা।\n'
+              'সবচেয়ে বেশি বেড়েছে: ব্যাংক ও ওষুধ খাত।\n'
+              'আগামীকাল নজরে: GP, BXPHARMA, SQURPHARMA।',
+          'DSEX up 49 points to 6,214. Turnover Tk 842 crore.\n'
+              'Best sectors: banks and pharma.\n'
+              'Watch tomorrow: GP, BXPHARMA, SQURPHARMA.'),
+      'disclaimer': s(bn, 'বিনিয়োগ পরামর্শ নয়। দাম কমতেও পারে — নিজে বুঝে সিদ্ধান্ত নিন।',
+          'Not investment advice. Prices can fall — decide for yourself.'),
+    }),
+  ]);
+}
+
 /// A phone-like status strip carrying the "mockup" tag, so nobody mistakes
 /// a mockup for a shipped screen (and the tag never covers the design).
 Widget _statusStrip(BuildContext c, bool bn) {
@@ -1724,25 +2041,26 @@ void main() {
 
   const variants = [('bn', Brightness.light), ('en', Brightness.light), ('bn', Brightness.dark)];
   for (final m in mocks) {
-    for (final (lang, br) in variants) {
+    for (final (lang, br) in m.variants ?? variants) {
       final name = '${m.id}_$lang${br == Brightness.dark ? '_dark' : ''}';
       testWidgets('mockup $name', (tester) async {
         debugDisableShadows = false;
         DsPerf.debugLite = false;
         try {
-        await tester.binding.setSurfaceSize(const Size(360, 800));
+        await tester.binding.setSurfaceSize(m.size);
         addTearDown(() => tester.binding.setSurfaceSize(null));
         final key = GlobalKey();
         final bn = lang == 'bn';
         await tester.pumpWidget(RepaintBoundary(
           key: key,
           child: MediaQuery(
-            data: const MediaQueryData(size: Size(360, 800)),
+            data: MediaQueryData(size: m.size),
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               locale: Locale(lang),
               supportedLocales: const [Locale('bn'), Locale('en')],
               localizationsDelegates: const [
+                AppLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
@@ -1772,6 +2090,7 @@ void main() {
         } finally {
           debugDisableShadows = true;
           DsPerf.debugLite = null;
+          ShareCardView.debugImage = null;
         }
       });
     }

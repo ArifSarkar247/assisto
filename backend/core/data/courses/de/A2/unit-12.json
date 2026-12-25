@@ -1,0 +1,1709 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A2",
+ "unit": 12,
+ "id": "de-a2-u12",
+ "version": 1,
+ "title": {
+  "bn": "জার্মানিতে জীবন: প্রতিবেশী, স্কুল ও বাচ্চা",
+  "en": "Life in Germany: neighbours, school and children"
+ },
+ "can_do": {
+  "bn": "প্রতিবেশীর সাথে পরিচয় ও ভদ্র অনুরোধ করতে পারবেন, ময়লা ঠিকভাবে আলাদা করতে (Mülltrennung) পারবেন, কিটা ও স্কুলের শিক্ষিকার সাথে যোগাযোগ করতে ও অভিভাবক সভার কথা বুঝতে পারবেন, স্বেচ্ছাসেবী কাজের প্রস্তাব দিতে পারবেন, আর zu + Infinitiv (Ich habe keine Zeit, … zu …; Es ist wichtig, … zu …) ও কথ্য ভাষায় von + Dativ দিয়ে কার জিনিস বলতে পারবেন।",
+  "en": "Introduce yourself to neighbours and make polite requests, separate rubbish correctly (Mülltrennung), deal with nursery and school teachers and understand parents' evenings, offer voluntary help, and use zu + infinitive (Ich habe keine Zeit, … zu …; Es ist wichtig, … zu …) and von + dative in speech to say whose something is."
+ },
+ "lessons": [
+  {
+   "id": "de-a2-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: প্রতিবেশী ও ময়লা আলাদা করা",
+    "en": "Words: neighbours and waste separation"
+   },
+   "intro": {
+    "bn": "জার্মানিতে ভালো প্রতিবেশী হওয়া মানে সালাম দেওয়া, রাতে আস্তে থাকা আর ময়লা ঠিকভাবে আলাদা করা (Mülltrennung)। এই শব্দগুলো প্রতিদিন কাজে লাগবে।",
+    "en": "Being a good neighbour in Germany means saying hello, keeping quiet at night and separating your rubbish correctly (Mülltrennung). You will use these words every day."
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachbarin",
+     "pron_bn": "ডি নাখবারিন",
+     "bn": "প্রতিবেশী (মহিলা)",
+     "en": "neighbour (female)",
+     "gender": "f",
+     "plural": "die Nachbarinnen",
+     "example": {
+      "target": "Meine Nachbarin hilft mir oft.",
+      "bn": "আমার প্রতিবেশী মহিলা প্রায়ই আমাকে সাহায্য করেন।",
+      "en": "My neighbour often helps me."
+     }
+    },
+    {
+     "id": "de-a2-u12-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachbarschaft",
+     "pron_bn": "ডি নাখবারশাফট",
+     "bn": "পাড়া, প্রতিবেশী এলাকা",
+     "en": "neighbourhood",
+     "gender": "f",
+     "plural": "die Nachbarschaften",
+     "example": {
+      "target": "In unserer Nachbarschaft wohnen viele Familien.",
+      "bn": "আমাদের পাড়ায় অনেক পরিবার থাকে।",
+      "en": "Many families live in our neighbourhood."
+     }
+    },
+    {
+     "id": "de-a2-u12-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mülltrennung",
+     "pron_bn": "ডি মুলট্রেনুং",
+     "bn": "ময়লা আলাদা করে ফেলা (রিসাইক্লিং)",
+     "en": "waste separation",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In Deutschland ist Mülltrennung sehr wichtig.",
+      "bn": "জার্মানিতে ময়লা আলাদা করে ফেলা খুব জরুরি।",
+      "en": "In Germany waste separation is very important."
+     }
+    },
+    {
+     "id": "de-a2-u12-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "trennen",
+     "pron_bn": "ট্রেনেন",
+     "bn": "আলাদা করা",
+     "en": "to separate",
+     "conj": {
+      "ich": "trenne",
+      "du": "trennst",
+      "er": "trennt",
+      "wir": "trennen",
+      "ihr": "trennt",
+      "sie_pl": "trennen"
+     },
+     "example": {
+      "target": "Wir trennen Papier und Biomüll.",
+      "bn": "আমরা কাগজ আর জৈব ময়লা আলাদা করি।",
+      "en": "We separate paper and organic waste."
+     }
+    },
+    {
+     "id": "de-a2-u12-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mülltonne",
+     "pron_bn": "ডি মুলটনে",
+     "bn": "ময়লার বড় ডাস্টবিন (বাইরের)",
+     "en": "rubbish bin (outdoor)",
+     "gender": "f",
+     "plural": "die Mülltonnen",
+     "example": {
+      "target": "Die Mülltonnen stehen hinter dem Haus.",
+      "bn": "ময়লার ডাস্টবিনগুলো বাড়ির পেছনে থাকে।",
+      "en": "The rubbish bins are behind the house."
+     }
+    },
+    {
+     "id": "de-a2-u12-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Papier",
+     "pron_bn": "ডাস পাপীয়ার",
+     "bn": "কাগজ",
+     "en": "paper",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Papier kommt in die blaue Mülltonne.",
+      "bn": "কাগজ নীল ডাস্টবিনে যায়।",
+      "en": "Paper goes in the blue bin."
+     }
+    },
+    {
+     "id": "de-a2-u12-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Flasche",
+     "pron_bn": "ডি ফ্লাশে",
+     "bn": "বোতল",
+     "en": "bottle",
+     "gender": "f",
+     "plural": "die Flaschen",
+     "example": {
+      "target": "Ich bringe die Flaschen zum Supermarkt.",
+      "bn": "আমি বোতলগুলো সুপারমার্কেটে নিয়ে যাই।",
+      "en": "I take the bottles to the supermarket."
+     }
+    },
+    {
+     "id": "de-a2-u12-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Pfand",
+     "pron_bn": "ডাস প্ফান্ট",
+     "bn": "বোতলের জমা টাকা (ফেরত পাওয়া যায়)",
+     "en": "deposit (on bottles)",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Für diese Flasche bekomme ich 25 Cent Pfand.",
+      "bn": "এই বোতলের জন্য আমি ২৫ সেন্ট জমা টাকা ফেরত পাই।",
+      "en": "For this bottle I get 25 cents deposit back."
+     }
+    },
+    {
+     "id": "de-a2-u12-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Biomüll",
+     "pron_bn": "ডের বীওমুল",
+     "bn": "জৈব ময়লা (খাবারের উচ্ছিষ্ট)",
+     "en": "organic waste",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Obst und Gemüse kommen in den Biomüll.",
+      "bn": "ফল আর সবজির উচ্ছিষ্ট জৈব ময়লায় যায়।",
+      "en": "Fruit and vegetables go in the organic waste."
+     }
+    },
+    {
+     "id": "de-a2-u12-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "werfen",
+     "pron_bn": "ভেয়ারফেন",
+     "bn": "ফেলা, ছুড়ে ফেলা",
+     "en": "to throw",
+     "conj": {
+      "ich": "werfe",
+      "du": "wirfst",
+      "er": "wirft",
+      "wir": "werfen",
+      "ihr": "werft",
+      "sie_pl": "werfen"
+     },
+     "example": {
+      "target": "Bitte werfen Sie kein Papier in den Biomüll.",
+      "bn": "দয়া করে জৈব ময়লায় কোনো কাগজ ফেলবেন না।",
+      "en": "Please don't throw any paper in the organic waste."
+     }
+    },
+    {
+     "id": "de-a2-u12-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "leise",
+     "pron_bn": "লাইজে",
+     "bn": "আস্তে, শব্দ না করে",
+     "en": "quiet, quietly",
+     "example": {
+      "target": "Bitte seid leise, die Nachbarin schläft.",
+      "bn": "দয়া করে চুপচাপ থাকো, প্রতিবেশী মহিলা ঘুমাচ্ছেন।",
+      "en": "Please be quiet, the neighbour is sleeping."
+     }
+    },
+    {
+     "id": "de-a2-u12-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "grüßen",
+     "pron_bn": "গ্রুসেন",
+     "bn": "সালাম বা শুভেচ্ছা জানানো",
+     "en": "to greet, to say hello",
+     "conj": {
+      "ich": "grüße",
+      "du": "grüßt",
+      "er": "grüßt",
+      "wir": "grüßen",
+      "ihr": "grüßt",
+      "sie_pl": "grüßen"
+     },
+     "example": {
+      "target": "Ich grüße meine Nachbarn im Treppenhaus.",
+      "bn": "সিঁড়িতে আমি প্রতিবেশীদের সালাম দিই।",
+      "en": "I say hello to my neighbours on the stairs."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাচ্চা, কিটা, স্কুল ও স্বেচ্ছাসেবা",
+    "en": "Words: children, nursery, school and volunteering"
+   },
+   "intro": {
+    "bn": "বাচ্চাকে কিটা বা স্কুলে দেওয়া, অভিভাবক সভায় যাওয়া, আর পাড়ায় স্বেচ্ছাসেবী কাজ — জার্মানিতে পরিবার নিয়ে থাকার দরকারি শব্দ।",
+    "en": "Sending your child to nursery or school, going to parents' evenings and doing voluntary work in your neighbourhood — useful words for family life in Germany."
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kita",
+     "pron_bn": "ডি কীটা",
+     "bn": "শিশু দিবাযত্ন কেন্দ্র (কিটা)",
+     "en": "daycare centre, nursery",
+     "gender": "f",
+     "plural": "die Kitas",
+     "example": {
+      "target": "Meine Tochter geht seit Januar in die Kita.",
+      "bn": "আমার মেয়ে জানুয়ারি থেকে কিটায় যায়।",
+      "en": "My daughter has been going to the nursery since January."
+     }
+    },
+    {
+     "id": "de-a2-u12-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kindergarten",
+     "pron_bn": "ডের কিন্ডারগার্টেন",
+     "bn": "কিন্ডারগার্টেন (স্কুলের আগের শিশুকেন্দ্র)",
+     "en": "kindergarten",
+     "gender": "m",
+     "plural": "die Kindergärten",
+     "example": {
+      "target": "Der Kindergarten ist am Samstag zu.",
+      "bn": "শনিবার কিন্ডারগার্টেন বন্ধ থাকে।",
+      "en": "The kindergarten is closed on Saturday."
+     }
+    },
+    {
+     "id": "de-a2-u12-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Elternabend",
+     "pron_bn": "ডের এল্টার্নআবেন্ট",
+     "bn": "অভিভাবক সভা (স্কুল বা কিটায়)",
+     "en": "parents' evening",
+     "gender": "m",
+     "plural": "die Elternabende",
+     "example": {
+      "target": "Am Donnerstag ist Elternabend in der Schule.",
+      "bn": "বৃহস্পতিবার স্কুলে অভিভাবক সভা।",
+      "en": "On Thursday there is a parents' evening at the school."
+     }
+    },
+    {
+     "id": "de-a2-u12-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Hausaufgabe",
+     "pron_bn": "ডি হাউসআউফগাবে",
+     "bn": "বাড়ির কাজ",
+     "en": "homework (task)",
+     "gender": "f",
+     "plural": "die Hausaufgaben",
+     "example": {
+      "target": "Mein Sohn macht jeden Tag seine Hausaufgaben.",
+      "bn": "আমার ছেলে প্রতিদিন তার বাড়ির কাজ করে।",
+      "en": "My son does his homework every day."
+     }
+    },
+    {
+     "id": "de-a2-u12-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erzieherin",
+     "pron_bn": "ডি এয়ারৎসীহেরিন",
+     "bn": "শিশু শিক্ষিকা (কিটায়)",
+     "en": "nursery teacher (female)",
+     "gender": "f",
+     "plural": "die Erzieherinnen",
+     "example": {
+      "target": "Die Erzieherin heißt Frau Wagner.",
+      "bn": "শিশু শিক্ষিকার নাম মিসেস ভাগনার।",
+      "en": "The nursery teacher is called Ms Wagner."
+     }
+    },
+    {
+     "id": "de-a2-u12-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ehrenamt",
+     "pron_bn": "ডাস এয়ারেনআম্ট",
+     "bn": "স্বেচ্ছাসেবী কাজ",
+     "en": "voluntary work",
+     "gender": "n",
+     "plural": "die Ehrenämter",
+     "example": {
+      "target": "Ein Ehrenamt macht mir Spaß.",
+      "bn": "স্বেচ্ছাসেবী কাজ করতে আমার ভালো লাগে।",
+      "en": "I enjoy voluntary work."
+     }
+    },
+    {
+     "id": "de-a2-u12-n07",
+     "type": "word",
+     "pos": "adj",
+     "target": "ehrenamtlich",
+     "pron_bn": "এয়ারেনআম্টলিশ",
+     "bn": "স্বেচ্ছাসেবী হিসেবে (বিনা বেতনে)",
+     "en": "as a volunteer, voluntary",
+     "example": {
+      "target": "Karim arbeitet am Wochenende ehrenamtlich.",
+      "bn": "করিম সপ্তাহান্তে স্বেচ্ছাসেবী হিসেবে কাজ করে।",
+      "en": "Karim works as a volunteer at the weekend."
+     }
+    },
+    {
+     "id": "de-a2-u12-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "mithelfen",
+     "pron_bn": "মিটহেলফেন",
+     "bn": "সাহায্যে হাত লাগানো",
+     "en": "to help out",
+     "conj": {
+      "ich": "helfe mit",
+      "du": "hilfst mit",
+      "er": "hilft mit",
+      "wir": "helfen mit",
+      "ihr": "helft mit",
+      "sie_pl": "helfen mit"
+     },
+     "example": {
+      "target": "Beim Fest in der Schule helfe ich mit.",
+      "bn": "স্কুলের উৎসবে আমি সাহায্যে হাত লাগাই।",
+      "en": "I help out at the party at the school."
+     }
+    },
+    {
+     "id": "de-a2-u12-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "versuchen",
+     "pron_bn": "ফেয়ারজুখেন",
+     "bn": "চেষ্টা করা",
+     "en": "to try",
+     "conj": {
+      "ich": "versuche",
+      "du": "versuchst",
+      "er": "versucht",
+      "wir": "versuchen",
+      "ihr": "versucht",
+      "sie_pl": "versuchen"
+     },
+     "example": {
+      "target": "Ich versuche, pünktlich zu sein.",
+      "bn": "আমি সময়মতো থাকার চেষ্টা করি।",
+      "en": "I try to be on time."
+     }
+    },
+    {
+     "id": "de-a2-u12-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Pflicht",
+     "pron_bn": "ডি প্ফলিশট",
+     "bn": "দায়িত্ব, বাধ্যবাধকতা",
+     "en": "duty, obligation",
+     "gender": "f",
+     "plural": "die Pflichten",
+     "example": {
+      "target": "Die Schule ist in Deutschland Pflicht.",
+      "bn": "জার্মানিতে স্কুলে যাওয়া বাধ্যতামূলক।",
+      "en": "School is compulsory in Germany."
+     }
+    },
+    {
+     "id": "de-a2-u12-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufpassen",
+     "pron_bn": "আউফপাসেন",
+     "bn": "খেয়াল রাখা, দেখে রাখা",
+     "en": "to look after, to watch out",
+     "conj": {
+      "ich": "passe auf",
+      "du": "passt auf",
+      "er": "passt auf",
+      "wir": "passen auf",
+      "ihr": "passt auf",
+      "sie_pl": "passen auf"
+     },
+     "example": {
+      "target": "Kannst du heute auf meine Kinder aufpassen?",
+      "bn": "তুমি কি আজ আমার বাচ্চাদের দেখে রাখতে পারবে?",
+      "en": "Can you look after my children today?"
+     }
+    },
+    {
+     "id": "de-a2-u12-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hausmeister",
+     "pron_bn": "ডের হাউসমাইস্টার",
+     "bn": "বাড়ির তত্ত্বাবধায়ক (কেয়ারটেকার)",
+     "en": "caretaker",
+     "gender": "m",
+     "plural": "die Hausmeister",
+     "example": {
+      "target": "Die Tür ist kaputt, ich rufe den Hausmeister an.",
+      "bn": "দরজাটা ভেঙে গেছে, আমি কেয়ারটেকারকে ফোন করছি।",
+      "en": "The door is broken, I am calling the caretaker."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: প্রতিবেশী, কিটা ও সাহায্য",
+    "en": "Useful phrases: neighbours, nursery and help"
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Herzlich willkommen im Haus!",
+     "pron_bn": "হেয়ারৎসলিশ ভিলকমেন ইম হাউস",
+     "bn": "বাড়িতে আপনাকে আন্তরিক স্বাগত!",
+     "en": "A warm welcome to the building!",
+     "example": {
+      "target": "Sie wohnen jetzt hier? Herzlich willkommen im Haus!",
+      "bn": "আপনি এখন এখানে থাকেন? বাড়িতে আপনাকে আন্তরিক স্বাগত!",
+      "en": "You live here now? A warm welcome to the building!"
+     }
+    },
+    {
+     "id": "de-a2-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin Ihr neuer Nachbar.",
+     "pron_bn": "ইশ বিন ঈয়ার নয়ার নাখবার",
+     "bn": "আমি আপনার নতুন প্রতিবেশী।",
+     "en": "I am your new neighbour.",
+     "example": {
+      "target": "Guten Tag, ich bin Ihr neuer Nachbar. Mein Name ist Rafi Ahmed.",
+      "bn": "শুভ দিন, আমি আপনার নতুন প্রতিবেশী। আমার নাম রাফি আহমেদ।",
+      "en": "Good day, I am your new neighbour. My name is Rafi Ahmed."
+     }
+    },
+    {
+     "id": "de-a2-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie bitte etwas leiser sein?",
+     "pron_bn": "কোনটেন জি বিটে এটভাস লাইজার জাইন",
+     "bn": "আপনি কি দয়া করে একটু আস্তে শব্দ করবেন?",
+     "en": "Could you be a little quieter, please?",
+     "example": {
+      "target": "Es ist schon spät. Könnten Sie bitte etwas leiser sein?",
+      "bn": "অনেক রাত হয়ে গেছে। আপনি কি দয়া করে একটু আস্তে শব্দ করবেন?",
+      "en": "It is already late. Could you be a little quieter, please?"
+     }
+    },
+    {
+     "id": "de-a2-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "In welche Tonne kommt das?",
+     "pron_bn": "ইন ভেলশে টনে কমট ডাস",
+     "bn": "এটা কোন ডাস্টবিনে যাবে?",
+     "en": "Which bin does this go in?",
+     "example": {
+      "target": "Entschuldigung, in welche Tonne kommt das Papier?",
+      "bn": "মাফ করবেন, কাগজটা কোন ডাস্টবিনে যাবে?",
+      "en": "Excuse me, which bin does the paper go in?"
+     }
+    },
+    {
+     "id": "de-a2-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist sehr nett von Ihnen.",
+     "pron_bn": "ডাস ইস্ট জেয়ার নেট ফন ঈনেন",
+     "bn": "আপনি খুব দয়ালু।",
+     "en": "That's very kind of you.",
+     "example": {
+      "target": "Sie helfen mir mit den Kartons? Das ist sehr nett von Ihnen.",
+      "bn": "আপনি আমাকে কার্টনগুলো নিয়ে সাহায্য করবেন? আপনি খুব দয়ালু।",
+      "en": "You are helping me with the boxes? That's very kind of you."
+     }
+    },
+    {
+     "id": "de-a2-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe leider keine Zeit.",
+     "pron_bn": "ইশ হাবে লাইডার কাইনে ৎসাইট",
+     "bn": "দুঃখিত, আমার সময় নেই।",
+     "en": "Sorry, I have no time.",
+     "example": {
+      "target": "Heute habe ich leider keine Zeit. Vielleicht morgen?",
+      "bn": "দুঃখিত, আজ আমার সময় নেই। হয়তো কাল?",
+      "en": "Sorry, I have no time today. Maybe tomorrow?"
+     }
+    },
+    {
+     "id": "de-a2-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mein Sohn ist krank, er kommt heute nicht.",
+     "pron_bn": "মাইন জোন ইস্ট ক্রাংক এয়ার কমট হয়টে নিশট",
+     "bn": "আমার ছেলে অসুস্থ, সে আজ আসবে না।",
+     "en": "My son is ill, he isn't coming today.",
+     "example": {
+      "target": "Guten Morgen, Frau Wagner. Mein Sohn ist krank, er kommt heute nicht.",
+      "bn": "সুপ্রভাত, মিসেস ভাগনার। আমার ছেলে অসুস্থ, সে আজ আসবে না।",
+      "en": "Good morning, Ms Wagner. My son is ill, he isn't coming today."
+     }
+    },
+    {
+     "id": "de-a2-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie geht es Ihren Kindern?",
+     "pron_bn": "ভী গেট এস ঈরেন কিন্ডার্ন",
+     "bn": "আপনার বাচ্চারা কেমন আছে?",
+     "en": "How are your children?",
+     "example": {
+      "target": "Guten Tag, Frau Weber! Wie geht es Ihren Kindern?",
+      "bn": "শুভ দিন, মিসেস ভেবার! আপনার বাচ্চারা কেমন আছে?",
+      "en": "Good day, Ms Weber! How are your children?"
+     }
+    },
+    {
+     "id": "de-a2-u12-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Vergiss nicht, die Flaschen mitzunehmen!",
+     "pron_bn": "ফেয়ারগিস নিশট ডি ফ্লাশেন মিটৎসুনেমেন",
+     "bn": "বোতলগুলো সাথে নিতে ভুলো না!",
+     "en": "Don't forget to take the bottles with you!",
+     "example": {
+      "target": "Wir gehen zum Supermarkt. Vergiss nicht, die Flaschen mitzunehmen!",
+      "bn": "আমরা সুপারমার্কেটে যাচ্ছি। বোতলগুলো সাথে নিতে ভুলো না!",
+      "en": "We are going to the supermarket. Don't forget to take the bottles with you!"
+     }
+    },
+    {
+     "id": "de-a2-u12-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ruf mich an, wenn du Hilfe brauchst.",
+     "pron_bn": "রুফ মিশ আন ভেন ডু হিলফে ব্রাউখস্ট",
+     "bn": "সাহায্য লাগলে আমাকে ফোন কোরো।",
+     "en": "Call me if you need help.",
+     "example": {
+      "target": "Ich bin heute zu Hause. Ruf mich an, wenn du Hilfe brauchst.",
+      "bn": "আমি আজ বাসায় আছি। সাহায্য লাগলে আমাকে ফোন কোরো।",
+      "en": "I am at home today. Call me if you need help."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: দায়িত্ব, সময় আর কার জিনিস",
+    "en": "Full sentences: duties, time and whose things"
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe heute keine Zeit, einkaufen zu gehen.",
+     "pron_bn": "ইশ হাবে হয়টে কাইনে ৎসাইট আইনকাউফেন ৎসু গেয়েন",
+     "bn": "আজ আমার বাজার করতে যাওয়ার সময় নেই।",
+     "en": "I have no time to go shopping today.",
+     "example": {
+      "target": "Ich habe heute keine Zeit, einkaufen zu gehen. Kannst du Brot mitbringen?",
+      "bn": "আজ আমার বাজারে যাওয়ার সময় নেই। তুমি কি রুটি নিয়ে আসতে পারবে?",
+      "en": "I have no time to go shopping today. Can you bring some bread?"
+     }
+    },
+    {
+     "id": "de-a2-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Es ist wichtig, den Müll zu trennen.",
+     "pron_bn": "এস ইস্ট ভিশটিশ ডেন মুল ৎসু ট্রেনেন",
+     "bn": "ময়লা আলাদা করে ফেলা জরুরি।",
+     "en": "It is important to separate the rubbish.",
+     "example": {
+      "target": "In Deutschland ist es sehr wichtig, den Müll zu trennen.",
+      "bn": "জার্মানিতে ময়লা আলাদা করে ফেলা খুব জরুরি।",
+      "en": "In Germany it is very important to separate the rubbish."
+     }
+    },
+    {
+     "id": "de-a2-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Vergessen Sie nicht, Ihr Kind pünktlich abzuholen.",
+     "pron_bn": "ফেয়ারগেসেন জি নিশট ঈয়ার কিন্ট পুংক্টলিশ আপৎসুহোলেন",
+     "bn": "আপনার বাচ্চাকে সময়মতো নিয়ে যেতে ভুলবেন না।",
+     "en": "Don't forget to pick up your child on time.",
+     "example": {
+      "target": "Die Kita ist bis vier Uhr offen. Vergessen Sie nicht, Ihr Kind pünktlich abzuholen.",
+      "bn": "কিটা চারটা পর্যন্ত খোলা। আপনার বাচ্চাকে সময়মতো নিয়ে যেতে ভুলবেন না।",
+      "en": "The nursery is open until four o'clock. Don't forget to pick up your child on time."
+     }
+    },
+    {
+     "id": "de-a2-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich versuche, mit meinen Nachbarn Deutsch zu sprechen.",
+     "pron_bn": "ইশ ফেয়ারজুখে মিট মাইনেন নাখবার্ন ডয়চ ৎসু শপ্রেশেন",
+     "bn": "আমি প্রতিবেশীদের সাথে জার্মান বলার চেষ্টা করি।",
+     "en": "I try to speak German with my neighbours.",
+     "example": {
+      "target": "Jeden Tag versuche ich, mit meinen Nachbarn Deutsch zu sprechen.",
+      "bn": "প্রতিদিন আমি প্রতিবেশীদের সাথে জার্মান বলার চেষ্টা করি।",
+      "en": "Every day I try to speak German with my neighbours."
+     }
+    },
+    {
+     "id": "de-a2-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist das Fahrrad von meinem Nachbarn.",
+     "pron_bn": "ডাস ইস্ট ডাস ফারাট ফন মাইনেম নাখবার্ন",
+     "bn": "এটা আমার প্রতিবেশীর সাইকেল।",
+     "en": "This is my neighbour's bike.",
+     "example": {
+      "target": "Das ist nicht mein Fahrrad, das ist das Fahrrad von meinem Nachbarn.",
+      "bn": "এটা আমার সাইকেল না, এটা আমার প্রতিবেশীর সাইকেল।",
+      "en": "This is not my bike, it is my neighbour's bike."
+     }
+    },
+    {
+     "id": "de-a2-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Lehrerin von meiner Tochter ist sehr nett.",
+     "pron_bn": "ডি লেয়ারারিন ফন মাইনার টখটার ইস্ট জেয়ার নেট",
+     "bn": "আমার মেয়ের শিক্ষিকা খুব ভালো।",
+     "en": "My daughter's teacher is very nice.",
+     "example": {
+      "target": "Die Lehrerin von meiner Tochter ist sehr nett und hilft uns viel.",
+      "bn": "আমার মেয়ের শিক্ষিকা খুব ভালো আর আমাদের অনেক সাহায্য করেন।",
+      "en": "My daughter's teacher is very nice and helps us a lot."
+     }
+    },
+    {
+     "id": "de-a2-u12-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Am Samstag helfe ich ehrenamtlich beim Schulfest.",
+     "pron_bn": "আম জামস্টাক হেলফে ইশ এয়ারেনআম্টলিশ বাইম শুলফেস্ট",
+     "bn": "শনিবার আমি স্বেচ্ছাসেবী হিসেবে স্কুলের উৎসবে সাহায্য করব।",
+     "en": "On Saturday I am helping at the school fair as a volunteer.",
+     "example": {
+      "target": "Am Samstag helfe ich ehrenamtlich beim Schulfest, das macht mir Spaß.",
+      "bn": "শনিবার আমি স্বেচ্ছাসেবী হিসেবে স্কুলের উৎসবে সাহায্য করব, এটা আমার ভালো লাগে।",
+      "en": "On Saturday I am helping at the school fair as a volunteer, I enjoy that."
+     }
+    },
+    {
+     "id": "de-a2-u12-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Hast du Lust, uns beim Fest zu helfen?",
+     "pron_bn": "হাস্ট ডু লুস্ট উন্স বাইম ফেস্ট ৎসু হেলফেন",
+     "bn": "তুমি কি উৎসবে আমাদের সাহায্য করতে চাও?",
+     "en": "Would you like to help us at the party?",
+     "example": {
+      "target": "Am Sonntag feiern wir im Park. Hast du Lust, uns beim Fest zu helfen?",
+      "bn": "রবিবার আমরা পার্কে উৎসব করব। তুমি কি উৎসবে আমাদের সাহায্য করতে চাও?",
+      "en": "On Sunday we are celebrating in the park. Would you like to help us at the party?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: zu + Infinitiv ও কথ্য ভাষায় von + Dativ",
+    "en": "Grammar: zu + infinitive and von + dative in speech"
+   },
+   "explain": {
+    "bn": "১) zu + Infinitiv: কিছু বাক্যাংশের পরে দ্বিতীয় ক্রিয়াটা zu + মূল রূপে (Infinitiv) একদম শেষে যায়। খুব কাজের শুরুগুলো: Ich habe keine Zeit, … zu … / Es ist wichtig, … zu … / Ich versuche, … zu … / Vergiss nicht, … zu … / Hast du Lust, … zu …? উদাহরণ: Ich habe keine Zeit, Deutsch zu lernen = জার্মান শেখার সময় আমার নেই।\n২) প্রথম অংশের পরে কমা দিন। zu + ক্রিয়া একদম শেষে, বাকি সব শব্দ মাঝখানে: Es ist wichtig, den Müll jeden Tag zu trennen।\n৩) আলাদা হওয়া ক্রিয়ায় (abholen, mitnehmen, einkaufen, mithelfen) zu মাঝখানে বসে, সব মিলে এক শব্দ: abzuholen, mitzunehmen, einzukaufen, mitzuhelfen। Vergessen Sie nicht, Ihr Kind abzuholen।\n৪) সাবধান: মোডাল ক্রিয়ার (können, müssen, wollen, möchten, dürfen, sollen) পরে zu বসে না! Ich muss den Müll trennen (zu নয়)। কিন্তু Es ist wichtig, den Müll zu trennen।\n৫) কার জিনিস বলতে কথ্য জার্মানে প্রায়ই von + Dativ: das Fahrrad von meinem Nachbarn (প্রতিবেশীর সাইকেল), die Lehrerin von meiner Tochter (মেয়ের শিক্ষিকা), das Zimmer von den Kindern (বাচ্চাদের ঘর)। মনে রাখুন: von-এর পরে Dativ — mein → meinem (der/das), meine → meiner (die), বহুবচনে den + -n। der Nachbar Dativ-এ হয় dem Nachbarn।\n৬) চিঠি ও বইতে Genitiv দেখবেন (das Fahrrad meines Nachbarn), কিন্তু কথায় von একদম ঠিক। নামের সাথে সবচেয়ে সহজ: নাম + s, কোনো ' ছাড়া: Minas Sohn = der Sohn von Mina, Karims Fahrrad = das Fahrrad von Karim।",
+    "en": "1) zu + infinitive: after certain phrases, the second verb goes to the very end as zu + infinitive. Very useful openings: Ich habe keine Zeit, … zu … / Es ist wichtig, … zu … / Ich versuche, … zu … / Vergiss nicht, … zu … / Hast du Lust, … zu …? Example: Ich habe keine Zeit, Deutsch zu lernen = I have no time to learn German.\n2) Put a comma after the first part. zu + verb goes at the very end, all other words in the middle: Es ist wichtig, den Müll jeden Tag zu trennen.\n3) In separable verbs (abholen, mitnehmen, einkaufen, mithelfen) zu goes in the middle, all written as one word: abzuholen, mitzunehmen, einzukaufen, mitzuhelfen. Vergessen Sie nicht, Ihr Kind abzuholen.\n4) Careful: after modal verbs (können, müssen, wollen, möchten, dürfen, sollen) there is no zu! Ich muss den Müll trennen (not zu). But: Es ist wichtig, den Müll zu trennen.\n5) To say whose something is, spoken German often uses von + dative: das Fahrrad von meinem Nachbarn (my neighbour's bike), die Lehrerin von meiner Tochter (my daughter's teacher), das Zimmer von den Kindern (the children's room). Remember: von takes the dative — mein → meinem (der/das), meine → meiner (die), plural den + -n. der Nachbar becomes dem Nachbarn in the dative.\n6) In letters and books you will see the genitive (das Fahrrad meines Nachbarn), but in speech von is perfectly correct. With names it is easiest: name + s, no apostrophe: Minas Sohn = der Sohn von Mina, Karims Fahrrad = das Fahrrad von Karim."
+   },
+   "table": [
+    [
+     "Anfang",
+     "Mitte",
+     "zu + Infinitiv (Ende)"
+    ],
+    [
+     "Ich habe keine Zeit,",
+     "heute",
+     "einzukaufen."
+    ],
+    [
+     "Es ist wichtig,",
+     "den Müll",
+     "zu trennen."
+    ],
+    [
+     "Ich versuche,",
+     "jeden Tag Deutsch",
+     "zu sprechen."
+    ],
+    [
+     "Vergessen Sie nicht,",
+     "Ihr Kind pünktlich",
+     "abzuholen."
+    ],
+    [
+     "Hast du Lust,",
+     "am Samstag",
+     "mitzuhelfen?"
+    ],
+    [
+     "von + Dativ",
+     "der Nachbar → von meinem Nachbarn",
+     "die Tochter → von meiner Tochter"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a2-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe keine Zeit, … zu …",
+     "pron_bn": "ইশ হাবে কাইনে ৎসাইট … ৎসু …",
+     "bn": "আমার … করার সময় নেই",
+     "en": "I have no time to …",
+     "example": {
+      "target": "Ich habe keine Zeit, heute zu kochen.",
+      "bn": "আজ রান্না করার সময় আমার নেই।",
+      "en": "I have no time to cook today."
+     }
+    },
+    {
+     "id": "de-a2-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es ist wichtig, … zu …",
+     "pron_bn": "এস ইস্ট ভিশটিশ … ৎসু …",
+     "bn": "… করা জরুরি",
+     "en": "It is important to …",
+     "example": {
+      "target": "Es ist wichtig, pünktlich zu sein.",
+      "bn": "সময়মতো থাকা জরুরি।",
+      "en": "It is important to be on time."
+     }
+    },
+    {
+     "id": "de-a2-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich versuche, … zu …",
+     "pron_bn": "ইশ ফেয়ারজুখে … ৎসু …",
+     "bn": "আমি … করার চেষ্টা করি",
+     "en": "I try to …",
+     "example": {
+      "target": "Ich versuche, jeden Tag zehn Wörter zu lernen.",
+      "bn": "আমি প্রতিদিন দশটা শব্দ শেখার চেষ্টা করি।",
+      "en": "I try to learn ten words every day."
+     }
+    },
+    {
+     "id": "de-a2-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "abholen – abzuholen · mitnehmen – mitzunehmen",
+     "pron_bn": "আপহোলেন আপৎসুহোলেন · মিটনেমেন মিটৎসুনেমেন",
+     "bn": "আলাদা হওয়া ক্রিয়ায় zu মাঝখানে বসে",
+     "en": "separable verbs: zu goes in the middle",
+     "example": {
+      "target": "Ich habe keine Zeit, Mina abzuholen.",
+      "bn": "মিনাকে আনতে যাওয়ার সময় আমার নেই।",
+      "en": "I have no time to pick Mina up."
+     }
+    },
+    {
+     "id": "de-a2-u12-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "von meinem Nachbarn · von meiner Tochter",
+     "pron_bn": "ফন মাইনেম নাখবার্ন · ফন মাইনার টখটার",
+     "bn": "আমার প্রতিবেশীর · আমার মেয়ের (কথ্য ভাষায় মালিকানা)",
+     "en": "of my neighbour · of my daughter (possession in speech)",
+     "example": {
+      "target": "Das ist das Auto von meiner Nachbarin.",
+      "bn": "এটা আমার প্রতিবেশী মহিলার গাড়ি।",
+      "en": "This is my neighbour's car."
+     }
+    },
+    {
+     "id": "de-a2-u12-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Minas Sohn · Karims Fahrrad",
+     "pron_bn": "মীনাস জোন · কারীমস ফারাট",
+     "bn": "নাম + s = …র (মিনার ছেলে · করিমের সাইকেল)",
+     "en": "name + s = …'s (Mina's son · Karim's bike)",
+     "example": {
+      "target": "Minas Sohn geht in die Kita.",
+      "bn": "মিনার ছেলে কিটায় যায়।",
+      "en": "Mina's son goes to the nursery."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u12-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শূন্যস্থান পূরণ করুন।",
+      "en": "Fill the gap."
+     },
+     "explain": {
+      "bn": "Es ist wichtig, … zu + Infinitiv।",
+      "en": "Es ist wichtig, … zu + infinitive."
+     },
+     "target": "Es ist wichtig, den Müll ___ trennen.",
+     "answer": "zu"
+    },
+    {
+     "id": "de-a2-u12-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোন বাক্যটা ঠিক?",
+      "en": "Which sentence is correct?"
+     },
+     "explain": {
+      "bn": "müssen মোডাল ক্রিয়া — এর পরে zu বসে না।",
+      "en": "müssen is a modal verb — no zu after it."
+     },
+     "options": [
+      "Ich muss den Müll zu trennen.",
+      "Ich muss den Müll trennen.",
+      "Ich muss zu den Müll trennen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u12-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "abholen দিয়ে শূন্যস্থান পূরণ করুন।",
+      "en": "Fill the gap with abholen."
+     },
+     "explain": {
+      "bn": "আলাদা হওয়া ক্রিয়া: ab + zu + holen = abzuholen।",
+      "en": "Separable verb: ab + zu + holen = abzuholen."
+     },
+     "target": "Vergessen Sie nicht, Ihr Kind ___.",
+     "answer": "abzuholen"
+    },
+    {
+     "id": "de-a2-u12-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান (von + Dativ)।",
+      "en": "Put the words in order (von + dative)."
+     },
+     "explain": {
+      "bn": "von meinem Nachbarn = আমার প্রতিবেশীর।",
+      "en": "von meinem Nachbarn = of my neighbour."
+     },
+     "answer": [
+      "Das",
+      "ist",
+      "das",
+      "Fahrrad",
+      "von",
+      "meinem",
+      "Nachbarn."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: কিটার চিঠি",
+    "en": "Reading: a letter from the nursery"
+   },
+   "text": {
+    "target": "Liebe Eltern, am Donnerstag um 19 Uhr ist Elternabend in der Kita Sonnenschein. Wir sprechen über den Ausflug in den Zoo im Mai und über unser Sommerfest im Juli. Für das Fest brauchen wir Ihre Hilfe: beim Aufbauen, beim Kuchenverkauf und beim Aufräumen. Haben Sie Lust, einen Kuchen zu backen oder ein Essen aus Ihrem Land mitzubringen? Darüber freuen sich die Kinder immer sehr! Noch eine Bitte: Es ist wichtig, Ihr Kind bis 9 Uhr in die Kita zu bringen und pünktlich um 16 Uhr abzuholen. Wenn Ihr Kind krank ist, rufen Sie uns bitte bis 8 Uhr an. Sie haben keine Zeit, zum Elternabend zu kommen? Dann sprechen Sie bitte mit der Erzieherin von Ihrem Kind. Wir freuen uns auf Sie! Viele Grüße, Ihr Kita-Team",
+    "bn": "প্রিয় অভিভাবকগণ, বৃহস্পতিবার সন্ধ্যা ৭টায় কিটা সনেনশাইনে অভিভাবক সভা। আমরা মে মাসে চিড়িয়াখানায় বেড়াতে যাওয়া আর জুলাইয়ের গ্রীষ্ম উৎসব নিয়ে কথা বলব। উৎসবের জন্য আমাদের আপনার সাহায্য দরকার: সাজানো, কেক বিক্রি আর পরে গোছানোর কাজে। আপনি কি একটা কেক বানাতে বা আপনার দেশের কোনো খাবার নিয়ে আসতে চান? এতে বাচ্চারা সবসময় খুব খুশি হয়! আরেকটা অনুরোধ: আপনার বাচ্চাকে সকাল ৯টার মধ্যে কিটায় আনা আর ঠিক বিকেল ৪টায় নিয়ে যাওয়া জরুরি। বাচ্চা অসুস্থ হলে দয়া করে সকাল ৮টার মধ্যে আমাদের ফোন করুন। অভিভাবক সভায় আসার সময় নেই? তাহলে দয়া করে আপনার বাচ্চার শিশু শিক্ষিকার সাথে কথা বলুন। আপনার অপেক্ষায় রইলাম! শুভেচ্ছা, আপনাদের কিটা-টিম",
+    "en": "Dear parents, on Thursday at 7 pm there is a parents' evening at the Sonnenschein nursery. We will talk about the trip to the zoo in May and about our summer party in July. For the party we need your help: setting up, the cake sale and tidying up. Would you like to bake a cake or bring a dish from your country? The children are always very happy about that! One more request: it is important to bring your child to the nursery by 9 o'clock and to pick them up on time at 4 pm. If your child is ill, please call us by 8 o'clock. You have no time to come to the parents' evening? Then please talk to your child's nursery teacher. We look forward to seeing you! Best wishes, your nursery team"
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zoo",
+     "pron_bn": "ডের ৎসো",
+     "bn": "চিড়িয়াখানা",
+     "en": "zoo",
+     "gender": "m",
+     "plural": "die Zoos",
+     "example": {
+      "target": "Im Mai machen die Kinder einen Ausflug in den Zoo.",
+      "bn": "মে মাসে বাচ্চারা চিড়িয়াখানায় বেড়াতে যাবে।",
+      "en": "In May the children are going on a trip to the zoo."
+     }
+    },
+    {
+     "id": "de-a2-u12-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "backen",
+     "pron_bn": "বাকেন",
+     "bn": "(কেক) বানানো, সেঁকা",
+     "en": "to bake",
+     "conj": {
+      "ich": "backe",
+      "du": "backst",
+      "er": "backt",
+      "wir": "backen",
+      "ihr": "backt",
+      "sie_pl": "backen"
+     },
+     "example": {
+      "target": "Für das Fest backe ich einen Kuchen.",
+      "bn": "উৎসবের জন্য আমি একটা কেক বানাচ্ছি।",
+      "en": "I am baking a cake for the party."
+     }
+    },
+    {
+     "id": "de-a2-u12-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufräumen",
+     "pron_bn": "আউফরয়মেন",
+     "bn": "গোছানো, পরিষ্কার করা",
+     "en": "to tidy up",
+     "conj": {
+      "ich": "räume auf",
+      "du": "räumst auf",
+      "er": "räumt auf",
+      "wir": "räumen auf",
+      "ihr": "räumt auf",
+      "sie_pl": "räumen auf"
+     },
+     "example": {
+      "target": "Nach dem Fest räumen wir zusammen auf.",
+      "bn": "উৎসবের পরে আমরা একসাথে গোছাই।",
+      "en": "After the party we tidy up together."
+     }
+    },
+    {
+     "id": "de-a2-u12-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Sommerfest",
+     "pron_bn": "ডাস জমারফেস্ট",
+     "bn": "গ্রীষ্মকালীন উৎসব",
+     "en": "summer party",
+     "gender": "n",
+     "plural": "die Sommerfeste",
+     "example": {
+      "target": "Das Sommerfest ist im Juli.",
+      "bn": "গ্রীষ্ম উৎসব জুলাইয়ে।",
+      "en": "The summer party is in July."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অভিভাবক সভা বৃহস্পতিবার সন্ধ্যায়।",
+      "en": "The parents' evening is on Thursday evening."
+     },
+     "explain": {
+      "bn": "am Donnerstag um 19 Uhr ist Elternabend = বৃহস্পতিবার সন্ধ্যা ৭টায়।",
+      "en": "am Donnerstag um 19 Uhr ist Elternabend = Thursday at 7 pm."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-a2-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সকালে কখনের মধ্যে বাচ্চাকে কিটায় আনতে হবে?",
+      "en": "By what time must the child be brought to the nursery?"
+     },
+     "explain": {
+      "bn": "bis 9 Uhr in die Kita zu bringen = সকাল ৯টার মধ্যে।",
+      "en": "bis 9 Uhr in die Kita zu bringen = by 9 o'clock."
+     },
+     "options": [
+      "bis 8 Uhr",
+      "bis 9 Uhr",
+      "bis 16 Uhr"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a2-u12-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বাচ্চা অসুস্থ হলে সকাল ৯টার মধ্যে ফোন করতে হবে।",
+      "en": "If the child is ill, you have to call by 9 o'clock."
+     },
+     "explain": {
+      "bn": "rufen Sie uns bitte bis 8 Uhr an = ৮টার মধ্যে, ৯টা নয়।",
+      "en": "rufen Sie uns bitte bis 8 Uhr an = by 8, not 9."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: সিঁড়িতে নতুন প্রতিবেশী",
+    "en": "Listening: a new neighbour on the stairs"
+   },
+   "script": [
+    {
+     "spk": "B",
+     "text": "Guten Morgen, Frau Becker! Kann ich Ihnen mit der Tasche helfen?",
+     "bn": "সুপ্রভাত, মিসেস বেকার! আমি কি ব্যাগটা নিয়ে আপনাকে সাহায্য করতে পারি?",
+     "en": "Good morning, Ms Becker! Can I help you with the bag?"
+    },
+    {
+     "spk": "A",
+     "text": "Oh, das ist nett von Ihnen. Danke! Sie sind der neue Nachbar, oder?",
+     "bn": "ওহ, আপনি খুব দয়ালু। ধন্যবাদ! আপনিই তো নতুন প্রতিবেশী, তাই না?",
+     "en": "Oh, that's kind of you. Thank you! You are the new neighbour, aren't you?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, ich bin Rafi. Ich wohne seit zwei Wochen hier. Darf ich Sie etwas fragen?",
+     "bn": "হ্যাঁ, আমি রাফি। আমি দুই সপ্তাহ ধরে এখানে থাকি। আমি কি আপনাকে একটা কথা জিজ্ঞেস করতে পারি?",
+     "en": "Yes, I am Rafi. I have been living here for two weeks. May I ask you something?"
+    },
+    {
+     "spk": "A",
+     "text": "Natürlich.",
+     "bn": "অবশ্যই।",
+     "en": "Of course."
+    },
+    {
+     "spk": "B",
+     "text": "In welche Tonne kommt das Papier?",
+     "bn": "কাগজ কোন ডাস্টবিনে যাবে?",
+     "en": "Which bin does the paper go in?"
+    },
+    {
+     "spk": "A",
+     "text": "Papier kommt in die blaue Tonne. Flaschen mit Pfand bringen Sie zum Supermarkt, die anderen Flaschen zum Container an der Ecke.",
+     "bn": "কাগজ নীল ডাস্টবিনে যায়। জমা টাকার বোতল সুপারমার্কেটে নিয়ে যাবেন, অন্য বোতলগুলো মোড়ের কনটেইনারে।",
+     "en": "Paper goes in the blue bin. You take bottles with a deposit to the supermarket, the other bottles to the container at the corner."
+    },
+    {
+     "spk": "B",
+     "text": "Danke! In Bangladesch trennen wir den Müll nicht so.",
+     "bn": "ধন্যবাদ! বাংলাদেশে আমরা ময়লা এভাবে আলাদা করি না।",
+     "en": "Thank you! In Bangladesh we don't separate rubbish like this."
+    },
+    {
+     "spk": "A",
+     "text": "Das lernt man schnell. Ach, am Samstag ist unser Nachbarschaftsfest. Haben Sie Lust, auch zu kommen?",
+     "bn": "এটা তাড়াতাড়ি শেখা যায়। ও হ্যাঁ, শনিবার আমাদের পাড়ার উৎসব। আপনিও কি আসতে চান?",
+     "en": "You learn that quickly. Oh, on Saturday there is our neighbourhood party. Would you like to come too?"
+    },
+    {
+     "spk": "B",
+     "text": "Sehr gern! Ich kann ein Essen aus Bangladesch mitbringen.",
+     "bn": "খুব আনন্দের সাথে! আমি বাংলাদেশের একটা খাবার নিয়ে আসতে পারি।",
+     "en": "I'd love to! I can bring a dish from Bangladesh."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a2-u12-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darf ich Sie etwas fragen?",
+     "pron_bn": "ডার্ফ ইশ জি এটভাস ফ্রাগেন",
+     "bn": "আমি কি আপনাকে একটা কথা জিজ্ঞেস করতে পারি?",
+     "en": "May I ask you something?",
+     "example": {
+      "target": "Entschuldigung, darf ich Sie etwas fragen?",
+      "bn": "মাফ করবেন, আমি কি আপনাকে একটা কথা জিজ্ঞেস করতে পারি?",
+      "en": "Excuse me, may I ask you something?"
+     }
+    },
+    {
+     "id": "de-a2-u12-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die blaue Tonne",
+     "pron_bn": "ডি ব্লাউয়ে টনে",
+     "bn": "নীল ডাস্টবিন (কাগজের জন্য)",
+     "en": "the blue bin (for paper)",
+     "example": {
+      "target": "Die Zeitungen kommen in die blaue Tonne.",
+      "bn": "পত্রিকাগুলো নীল ডাস্টবিনে যায়।",
+      "en": "The newspapers go in the blue bin."
+     }
+    },
+    {
+     "id": "de-a2-u12-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Container",
+     "pron_bn": "ডের কনটাইনার",
+     "bn": "বড় কনটেইনার (বোতল ইত্যাদির জন্য)",
+     "en": "container (for bottles etc.)",
+     "gender": "m",
+     "plural": "die Container",
+     "example": {
+      "target": "Die Flaschen bringe ich zum Container.",
+      "bn": "বোতলগুলো আমি কনটেইনারে নিয়ে যাই।",
+      "en": "I take the bottles to the container."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a2-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রাফি কে?",
+      "en": "Listen: who is Rafi?"
+     },
+     "explain": {
+      "bn": "Sie sind der neue Nachbar = আপনি নতুন প্রতিবেশী।",
+      "en": "Sie sind der neue Nachbar = you are the new neighbour."
+     },
+     "tts": "Oh, das ist nett von Ihnen. Danke! Sie sind der neue Nachbar, oder?",
+     "options": [
+      "der neue Nachbar",
+      "der Hausmeister",
+      "der Lehrer"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কাগজ কোথায় যাবে?",
+      "en": "Listen: where does the paper go?"
+     },
+     "explain": {
+      "bn": "Papier kommt in die blaue Tonne = নীল ডাস্টবিনে।",
+      "en": "Papier kommt in die blaue Tonne = in the blue bin."
+     },
+     "tts": "In welche Tonne kommt das Papier? Papier kommt in die blaue Tonne.",
+     "options": [
+      "in die blaue Tonne",
+      "in den Biomüll",
+      "zum Supermarkt"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a2-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শনিবার কী আছে?",
+      "en": "Listen: what is on Saturday?"
+     },
+     "explain": {
+      "bn": "am Samstag ist unser Nachbarschaftsfest = পাড়ার উৎসব।",
+      "en": "am Samstag ist unser Nachbarschaftsfest = the neighbourhood party."
+     },
+     "tts": "Ach, am Samstag ist unser Nachbarschaftsfest. Haben Sie Lust, auch zu kommen?",
+     "options": [
+      "ein Elternabend",
+      "ein Nachbarschaftsfest",
+      "ein Fußballspiel"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: কিটার শিক্ষিকাকে ই-মেইল",
+    "en": "Writing: an e-mail to the nursery teacher"
+   },
+   "task": {
+    "bn": "আপনার বাচ্চার কিটার শিক্ষিকা মিসেস ভাগনারকে একটা ছোট ই-মেইল লিখুন: সম্বোধন দিন, বলুন অভিভাবক সভায় আসার সময় নেই আর কেন (keine Zeit, … zu …), জিজ্ঞেস করুন সভায় কী জরুরি ছিল, গ্রীষ্ম উৎসবে সাহায্যের প্রস্তাব দিন (mithelfen, backen, mitbringen), আর শুভেচ্ছা দিয়ে শেষ করুন।",
+    "en": "Write a short e-mail to your child's nursery teacher Ms Wagner: greet her, say that you have no time to come to the parents' evening and why (keine Zeit, … zu …), ask what was important at the meeting, offer to help at the summer party (mithelfen, backen, mitbringen), and close with greetings."
+   },
+   "min_words": 35,
+   "checks": [
+    {
+     "any": [
+      "liebe frau",
+      "sehr geehrte frau",
+      "hallo frau"
+     ],
+     "bn": "সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a greeting"
+    },
+    {
+     "any": [
+      "keine zeit",
+      "nicht kommen",
+      "kann leider nicht"
+     ],
+     "bn": "আসতে পারবেন না বলেছেন",
+     "en": "You said you cannot come"
+    },
+    {
+     "any": [
+      " zu kommen",
+      " zu helfen",
+      "mitzuhelfen",
+      "mitzubringen",
+      " zu backen",
+      " zu sprechen"
+     ],
+     "bn": "zu + Infinitiv ব্যবহার করেছেন",
+     "en": "You used zu + infinitive"
+    },
+    {
+     "any": [
+      "helfe",
+      "mithelfen",
+      "mitzuhelfen",
+      "mitbringen",
+      "mitzubringen",
+      "backe",
+      "backen"
+     ],
+     "bn": "উৎসবে সাহায্যের প্রস্তাব দিয়েছেন",
+     "en": "You offered help for the party"
+    },
+    {
+     "any": [
+      "viele grüße",
+      "liebe grüße",
+      "mit freundlichen grüßen",
+      "mit freundlichen grüssen"
+     ],
+     "bn": "শুভেচ্ছা দিয়ে শেষ করেছেন",
+     "en": "You closed with greetings"
+    }
+   ],
+   "model": {
+    "target": "Liebe Frau Wagner, leider habe ich am Donnerstag keine Zeit, zum Elternabend zu kommen, denn ich habe Spätschicht im Krankenhaus. Es tut mir leid. Könnten Sie mir bitte sagen, was beim Elternabend wichtig war? Für das Sommerfest helfe ich gern mit. Ich habe Lust, ein Essen aus Bangladesch mitzubringen, zum Beispiel Samosas. Viele Grüße, Fatema Akter (die Mutter von Ayesha)",
+    "bn": "প্রিয় মিসেস ভাগনার, দুঃখিত, বৃহস্পতিবার অভিভাবক সভায় আসার সময় আমার নেই, কারণ হাসপাতালে আমার বিকেলের শিফট। আমি দুঃখিত। আপনি কি দয়া করে আমাকে বলবেন সভায় কী কী জরুরি ছিল? গ্রীষ্ম উৎসবে আমি আনন্দের সাথে সাহায্য করব। আমি বাংলাদেশের একটা খাবার নিয়ে আসতে চাই, যেমন সমুচা। শুভেচ্ছা, ফাতেমা আক্তার (আয়েশার মা)",
+    "en": "Dear Ms Wagner, unfortunately I have no time to come to the parents' evening on Thursday, because I have a late shift at the hospital. I am sorry. Could you please tell me what was important at the parents' evening? I am happy to help out at the summer party. I would like to bring a dish from Bangladesh, for example samosas. Best wishes, Fatema Akter (Ayesha's mother)"
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Leider habe ich keine Zeit, zum Elternabend zu kommen.",
+     "pron_bn": "লাইডার হাবে ইশ কাইনে ৎসাইট ৎসুম এল্টার্নআবেন্ট ৎসু কমেন",
+     "bn": "দুঃখিত, অভিভাবক সভায় আসার সময় আমার নেই।",
+     "en": "Unfortunately I have no time to come to the parents' evening.",
+     "example": {
+      "target": "Liebe Frau Wagner, leider habe ich keine Zeit, zum Elternabend zu kommen.",
+      "bn": "প্রিয় মিসেস ভাগনার, দুঃখিত, অভিভাবক সভায় আসার সময় আমার নেই।",
+      "en": "Dear Ms Wagner, unfortunately I have no time to come to the parents' evening."
+     }
+    },
+    {
+     "id": "de-a2-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Für das Sommerfest helfe ich gern mit.",
+     "pron_bn": "ফুয়ার ডাস জমারফেস্ট হেলফে ইশ গেয়ার্ন মিট",
+     "bn": "গ্রীষ্ম উৎসবে আমি আনন্দের সাথে সাহায্য করব।",
+     "en": "I am happy to help out at the summer party.",
+     "example": {
+      "target": "Für das Sommerfest helfe ich gern mit, ich kann einen Kuchen backen.",
+      "bn": "গ্রীষ্ম উৎসবে আমি আনন্দের সাথে সাহায্য করব, আমি একটা কেক বানাতে পারি।",
+      "en": "I am happy to help out at the summer party, I can bake a cake."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a2-u12-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: নতুন প্রতিবেশীর সাথে পরিচয়",
+    "en": "Speaking: meeting a new neighbour"
+   },
+   "task": {
+    "bn": "মাইক চেপে নতুন প্রতিবেশীর সাথে কথা বলুন: সালাম দিন আর নিজের পরিচয় দিন, কতদিন এখানে থাকেন বলুন, ময়লা কোন ডাস্টবিনে ফেলতে হয় জিজ্ঞেস করুন, আর সাহায্যের প্রস্তাব দিন।",
+    "en": "Hold the mic and talk to a new neighbour: greet and introduce yourself, say how long you have lived here, ask which bin the rubbish goes in, and offer your help."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "ich bin",
+      "mein name ist",
+      "ich heiße"
+     ],
+     "bn": "নিজের পরিচয় দিয়েছেন",
+     "en": "You introduced yourself"
+    },
+    {
+     "any": [
+      "seit"
+     ],
+     "bn": "কতদিন এখানে থাকেন বলেছেন",
+     "en": "You said how long you have lived here"
+    },
+    {
+     "any": [
+      "müll",
+      "tonne",
+      "papier",
+      "flaschen"
+     ],
+     "bn": "ময়লা নিয়ে প্রশ্ন করেছেন",
+     "en": "You asked about the rubbish"
+    },
+    {
+     "any": [
+      "helfen",
+      "hilfe",
+      "klingeln"
+     ],
+     "bn": "সাহায্যের প্রস্তাব দিয়েছেন",
+     "en": "You offered help"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag! Ich bin Tanvir, Ihr neuer Nachbar. Ich wohne seit einer Woche hier. Darf ich Sie etwas fragen? In welche Tonne kommt der Biomüll? Es ist mir wichtig, den Müll richtig zu trennen. Und wenn Sie Hilfe brauchen, zum Beispiel mit den Einkäufen, klingeln Sie gern bei mir!",
+    "bn": "শুভ দিন! আমি তানভীর, আপনার নতুন প্রতিবেশী। আমি এক সপ্তাহ ধরে এখানে থাকি। আমি কি আপনাকে একটা কথা জিজ্ঞেস করতে পারি? জৈব ময়লা কোন ডাস্টবিনে যাবে? ময়লা ঠিকভাবে আলাদা করা আমার কাছে জরুরি। আর সাহায্য লাগলে, যেমন বাজারের ব্যাগ নিয়ে, নির্দ্বিধায় আমার দরজায় বেল দেবেন!",
+    "en": "Good day! I am Tanvir, your new neighbour. I have been living here for a week. May I ask you something? Which bin does the organic waste go in? It is important to me to separate the rubbish correctly. And if you need help, for example with the shopping, feel free to ring my bell!"
+   },
+   "items": [
+    {
+     "id": "de-a2-u12-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich wohne seit einer Woche hier.",
+     "pron_bn": "ইশ ভোনে জাইট আইনার ভখে হীয়ার",
+     "bn": "আমি এক সপ্তাহ ধরে এখানে থাকি।",
+     "en": "I have been living here for a week.",
+     "example": {
+      "target": "Ich bin Tanvir. Ich wohne seit einer Woche hier.",
+      "bn": "আমি তানভীর। আমি এক সপ্তাহ ধরে এখানে থাকি।",
+      "en": "I am Tanvir. I have been living here for a week."
+     }
+    },
+    {
+     "id": "de-a2-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn Sie Hilfe brauchen, klingeln Sie gern bei mir.",
+     "pron_bn": "ভেন জি হিলফে ব্রাউখেন ক্লিংগেলন জি গেয়ার্ন বাই মীয়ার",
+     "bn": "সাহায্য লাগলে নির্দ্বিধায় আমার দরজায় বেল দেবেন।",
+     "en": "If you need help, feel free to ring my bell.",
+     "example": {
+      "target": "Ich wohne unter Ihnen. Wenn Sie Hilfe brauchen, klingeln Sie gern bei mir.",
+      "bn": "আমি আপনার নিচের তলায় থাকি। সাহায্য লাগলে নির্দ্বিধায় আমার দরজায় বেল দেবেন।",
+      "en": "I live below you. If you need help, feel free to ring my bell."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a2-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Kita' মানে কী?",
+     "en": "What does 'die Kita' mean?"
+    },
+    "explain": {
+     "bn": "Kita = শিশু দিবাযত্ন কেন্দ্র।",
+     "en": "Kita = daycare centre, nursery."
+    },
+    "options": [
+     "শিশু দিবাযত্ন কেন্দ্র / daycare centre",
+     "স্কুলের পরীক্ষা / school exam",
+     "বাড়ির তত্ত্বাবধায়ক / caretaker"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "খাবারের উচ্ছিষ্ট আর ফলের খোসা কোথায় যাবে?",
+     "en": "Where do food scraps and fruit peel go?"
+    },
+    "explain": {
+     "bn": "খাবারের উচ্ছিষ্ট = Biomüll।",
+     "en": "Food scraps = Biomüll."
+    },
+    "options": [
+     "in den Biomüll",
+     "in die blaue Tonne",
+     "zum Supermarkt"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "বাড়ির দরজা ভেঙে গেছে। কাকে ফোন করবেন?",
+     "en": "The front door is broken. Whom do you call?"
+    },
+    "explain": {
+     "bn": "বাড়ির দেখাশোনা করেন Hausmeister।",
+     "en": "The Hausmeister looks after the building."
+    },
+    "options": [
+     "den Hausmeister",
+     "die Erzieherin",
+     "den Elternabend"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন।",
+     "en": "Fill the gap."
+    },
+    "explain": {
+     "bn": "keine Zeit, … zu + Infinitiv।",
+     "en": "keine Zeit, … zu + infinitive."
+    },
+    "target": "Ich habe keine Zeit, heute ___ kochen.",
+    "answer": "zu"
+   },
+   {
+    "id": "de-a2-u12-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "Es ist wichtig, … zu + Infinitiv (শেষে)।",
+     "en": "Es ist wichtig, … zu + infinitive (at the end)."
+    },
+    "options": [
+     "Ich muss den Müll zu trennen.",
+     "Es ist wichtig, den Müll zu trennen.",
+     "Es ist wichtig, zu den Müll trennen."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u12-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "mitnehmen দিয়ে শূন্যস্থান পূরণ করুন।",
+     "en": "Fill the gap with mitnehmen."
+    },
+    "explain": {
+     "bn": "mit + zu + nehmen = mitzunehmen।",
+     "en": "mit + zu + nehmen = mitzunehmen."
+    },
+    "target": "Vergiss nicht, die Flaschen ___!",
+    "answer": "mitzunehmen"
+   },
+   {
+    "id": "de-a2-u12-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কথ্য জার্মানে 'আমার প্রতিবেশীর সাইকেল' কোনটা?",
+     "en": "In spoken German, which means 'my neighbour's bike'?"
+    },
+    "explain": {
+     "bn": "von + Dativ: von meinem Nachbarn।",
+     "en": "von + dative: von meinem Nachbarn."
+    },
+    "options": [
+     "das Fahrrad von meinem Nachbarn",
+     "das Fahrrad von mein Nachbar",
+     "das Fahrrad zu meinem Nachbarn"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q08",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (von + Dativ, die Tochter)।",
+     "en": "Fill the gap (von + dative, die Tochter)."
+    },
+    "explain": {
+     "bn": "die Tochter → von meiner Tochter।",
+     "en": "die Tochter → von meiner Tochter."
+    },
+    "target": "Das ist die Lehrerin von ___ Tochter.",
+    "answer": "meiner"
+   },
+   {
+    "id": "de-a2-u12-q09",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Hausordnung: Ruhezeit von 22 bis 6 Uhr. Bitte trennen Sie den Müll.' — রাত ২২টার (১০টার) পরে জোরে গান বাজানো যায়।",
+     "en": "Read: 'Hausordnung: Ruhezeit von 22 bis 6 Uhr. Bitte trennen Sie den Müll.' — You may play loud music after 22:00."
+    },
+    "explain": {
+     "bn": "Ruhezeit von 22 bis 6 Uhr = রাত ১০টা থেকে সকাল ৬টা পর্যন্ত চুপ থাকতে হয়।",
+     "en": "Ruhezeit von 22 bis 6 Uhr = quiet time from 10 pm to 6 am."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a2-u12-q10",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Kita Regenbogen: Morgen ist die Kita geschlossen. Bitte holen Sie Ihr Kind heute bis 15 Uhr ab.' — আজ কখনের মধ্যে বাচ্চাকে নিতে হবে?",
+     "en": "Read: 'Kita Regenbogen: Morgen ist die Kita geschlossen. Bitte holen Sie Ihr Kind heute bis 15 Uhr ab.' — By when must you pick up your child today?"
+    },
+    "explain": {
+     "bn": "heute bis 15 Uhr = আজ ১৫টার (বিকেল ৩টার) মধ্যে।",
+     "en": "heute bis 15 Uhr = today by 3 pm."
+    },
+    "options": [
+     "bis 12 Uhr",
+     "bis 15 Uhr",
+     "bis 17 Uhr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a2-u12-q11",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ছেলে আজ কেন কিটায় আসবে না?",
+     "en": "Listen: why isn't the son coming to the nursery today?"
+    },
+    "explain": {
+     "bn": "Mein Sohn ist krank = আমার ছেলে অসুস্থ।",
+     "en": "Mein Sohn ist krank = my son is ill."
+    },
+    "tts": "Guten Morgen, Frau Wagner. Mein Sohn ist krank, er kommt heute nicht in die Kita.",
+    "options": [
+     "Er ist krank.",
+     "Er hat keine Zeit.",
+     "Er ist im Zoo."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q12",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: শিক্ষিকা কী চাইছেন?",
+     "en": "Listen: what is the teacher asking for?"
+    },
+    "explain": {
+     "bn": "Haben Sie Lust, einen Kuchen zu backen? = কেক বানাতে চান কি?",
+     "en": "Haben Sie Lust, einen Kuchen zu backen? = would you like to bake a cake?"
+    },
+    "tts": "Am Samstag ist das Sommerfest. Haben Sie Lust, einen Kuchen zu backen?",
+    "options": [
+     "einen Kuchen backen",
+     "Flaschen mitbringen",
+     "den Müll trennen"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a2-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'ময়লা আলাদা করা জরুরি।'",
+     "en": "Write in German: 'It is important to separate the rubbish.'"
+    },
+    "explain": {
+     "bn": "Es ist wichtig, den Müll zu trennen.",
+     "en": "Es ist wichtig, den Müll zu trennen."
+    },
+    "answer": [
+     "Es ist wichtig, den Müll zu trennen.",
+     "Es ist wichtig den Müll zu trennen.",
+     "Es ist wichtig, den Müll zu trennen",
+     "Es ist wichtig den Müll zu trennen"
+    ]
+   },
+   {
+    "id": "de-a2-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "কমার পরে … zu + Infinitiv একদম শেষে।",
+     "en": "After the comma, … zu + infinitive at the very end."
+    },
+    "answer": [
+     "Ich",
+     "habe",
+     "keine",
+     "Zeit,",
+     "einkaufen",
+     "zu",
+     "gehen."
+    ]
+   }
+  ]
+ }
+}

@@ -174,6 +174,28 @@ object AssistoVoiceChannel {
                         WakeWordService.stop(activity)
                         result.success(null)
                     }
+                    // mock-02: wake history + self-test + "I didn't say it"
+                    // (all on this phone; see WakeLog.kt)
+                    "wakeLog" -> result.success(WakeLog.list(activity))
+                    "wakeLogClear" -> {
+                        WakeLog.clear(activity)
+                        result.success(null)
+                    }
+                    "wakeSelfTest" -> {
+                        WakeLog.selfTest(call.argument<Int>("seconds") ?: 0)
+                        result.success(WakeLog.detections)
+                    }
+                    "wakeSetBias" -> {
+                        WakeLog.setBias(activity, call.argument<Double>("bias") ?: 0.0)
+                        result.success(WakeLog.bias(activity).toDouble())
+                    }
+                    // mock-02: CI-only test audio (refused unless debuggable)
+                    "wakeDebugFeed" -> result.success(
+                        WakeDebugFeed.arm(activity, call.argument<Boolean>("on") ?: false)
+                    )
+                    "wakeDebugReplay" -> result.success(
+                        WakeDebugFeed.replay(activity, call.argument<ByteArray>("pcm") ?: ByteArray(0))
+                    )
                     else -> result.notImplemented()
                 }
             } catch (e: Throwable) {

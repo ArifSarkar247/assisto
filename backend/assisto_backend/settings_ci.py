@@ -23,11 +23,18 @@ from .settings_test import BASE_DIR, REST_FRAMEWORK  # noqa: F401
 # Scrub secrets that settings.py's load_dotenv() may have pulled into the env
 # (modules such as core/integrations.py and core/push.py read os.environ).
 for _k in ("ANTHROPIC_API_KEY", "AI_API_KEY", "FCM_SERVICE_ACCOUNT_FILE",
-           "TURN_STATIC_SECRET", "INTEGRATIONS_FERNET_KEY", "OWNER_ALERT_EMAIL",
+           "TURN_STATIC_SECRET", "INTEGRATIONS_FERNET_KEY", "OWNER_ALERT_EMAIL", "OPS_DEADMAN_URL",
            "DB_PASSWORD", "ANALYTICS_HMAC_KEY"):
     os.environ.pop(_k, None)
 
 DEBUG = False
+
+# speed-slow3: the live server keeps the Quran verse page's answers (QuranEnc
+# texts + pronunciation) in a shared disk copy (settings.QURAN_QE_DISK_DIR);
+# settings_test turns it off. perf2gb opts in so its server is like the live
+# one (the quran_prepare step and the runserver share this folder).
+if os.getenv("ASSISTO_CI_QURAN_DISK"):
+    QURAN_QE_DISK_DIR = os.environ["ASSISTO_CI_QURAN_DISK"]
 
 if os.getenv("ASSISTO_CI_PG_NAME"):
     # rt1: reality.yml runs a throw-away Postgres service container (same

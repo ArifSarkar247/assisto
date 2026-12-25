@@ -14,6 +14,7 @@ import '../l10n/app_localizations.dart';
 import '../state.dart';
 import 'va_native.dart';
 import 'va_wake_logic.dart';
+import 'wake_history.dart';
 
 /// One model file of the on-device wake word (served by the Assisto server,
 /// listed in its manifest: GET /api/v1/voice/config).
@@ -254,6 +255,8 @@ class VaWake {
       await Settings.setBool(disclosureKey, false);
       await setLockedOk(false);
     } catch (_) {}
+    // mock-02: this account's wake history, notes, self-test and tuning
+    await WakeHistory.signOut();
   }
 
   // ---- survival: restart when the app opens ---------------------------------

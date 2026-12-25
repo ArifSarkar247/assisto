@@ -15,7 +15,10 @@ import '../../../widgets/local_digits.dart';
 import '../lp_track.dart' show LpTrackScreen;
 import 'quran/qs_review_screen.dart';
 import 'teach_api.dart';
+import 'teach_exam_screen.dart';
+import 'teach_goal_screen.dart';
 import 'teach_lesson_screen.dart';
+import 'teach_review_screen.dart';
 import 'teach_test_screen.dart';
 
 /// Entry from the Language Partner chip: opens the teaching-engine course when
@@ -108,6 +111,11 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
     if (mounted) _load();
   }
 
+  Future<void> _push(Widget screen) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    if (mounted) _load();
+  }
+
   Future<void> _test(Map<String, dynamic> unit) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
@@ -167,38 +175,97 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
       key: const Key('lt-path'),
       padding: Gap.screen,
       children: [
-        if (widget.levels.length > 1) ...[
-          Wrap(
-            spacing: Gap.sm,
-            children: [
-              for (final lv in widget.levels)
-                ChoiceChip(
-                  key: ValueKey('lt-level-$lv'),
-                  label: Text(names[lv] != null ? tl(context, names[lv]) : lv),
-                  selected: lv == _level,
-                  onSelected: (_) {
-                    if (lv == _level) return;
-                    setState(() {
-                      _level = lv;
-                      _p = null;
-                    });
-                    _load();
-                  },
-                ),
-            ],
-          ),
-          const SizedBox(height: Gap.md),
-        ],
-        _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
+        // owner (inbox 014): the FULL ladder for everyone, never hidden — live
+        // levels open, Premium levels locked for free users, levels not ready
+        // yet shown with that honest state (no date, no promise)
+        _LevelLadder(
+          levels: tList(p['levels']).isNotEmpty
+              ? tList(p['levels'])
+              : [
+                  for (final lv in widget.levels) {'id': lv, 'live': true, 'premium': false, 'locked': false},
+                ],
+          current: _level,
+          names: names,
+          onPick: (lv) {
+            if (lv == _level) return;
+            setState(() {
+              _level = lv;
+              _p = null;
+            });
+            _load();
+          },
+        ),
+        const SizedBox(height: Gap.md),
+        // quranshikhi: the Quran course keeps its own header tools (review /
+        // mistakes / goal on the Quran card — Arabic, no machine voice, no ads)
         if (quran) ...[
+          _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
           const SizedBox(height: Gap.md),
           QsPathTools(lang: widget.lang, summary: tMap(p['summary']), onChanged: _load),
+        ] else ...[
+          InkWell(
+            key: const Key('lt-open-goal'),
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => _push(TeachGoalScreen(lang: widget.lang)),
+            child: _Header(summary: tMap(p['summary']), gates: tMap(p['gates']), done: done, total: total, level: _level),
+          ),
+          const SizedBox(height: Gap.md),
+          // lpteach screens 60 / 61: spaced-repetition review + mistakes notebook
+          Row(
+            children: [
+              Expanded(
+                child: DsButton.secondary(
+                  key: const Key('lt-open-review'),
+                  label: tr.ltReviewDueN(ld(context, tInt(tMap(p['summary'])['due']))),
+                  icon: Icons.replay_rounded,
+                  onPressed: () => _push(TeachReviewScreen(lang: widget.lang)),
+                ),
+              ),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: DsButton.secondary(
+                  key: const Key('lt-open-mistakes'),
+                  label: tr.ltMistakesN(ld(context, tInt(tMap(p['summary'])['mistakes']))),
+                  icon: Icons.error_outline_rounded,
+                  onPressed: () => _push(TeachMistakesScreen(lang: widget.lang)),
+                ),
+              ),
+            ],
+          ),
         ],
         const SizedBox(height: Gap.lg),
         for (final u in units) ...[
           _UnitBlock(unit: u, quran: quran, onLesson: _open, onTest: () => _test(u)),
           const SizedBox(height: Gap.lg),
         ],
+        // lpteach screen 62: the level's practice exam, after every unit test
+        for (final e in tList(p['exams']))
+          DsCard(
+            key: ValueKey('lt-exam-node-${e['id']}'),
+            onTap: () => _push(TeachExamScreen(examId: '${e['id']}')),
+            child: Row(
+              children: [
+                Icon(
+                  e['state'] == 'open' ? Icons.workspace_premium_rounded : Icons.lock_rounded,
+                  color: Theme.of(context).colorScheme.ds.primary,
+                ),
+                const SizedBox(width: Gap.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(tl(context, e['title']), style: AType.titleMedium.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                        e['state'] == 'open' ? tr.ltExamOpenSub : tr.ltExamLocked,
+                        style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Gap.sm),
           child: Text(
@@ -216,6 +283,78 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
           style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
         ),
         const SizedBox(height: Gap.xxl),
+      ],
+    );
+  }
+}
+
+class _LevelLadder extends StatelessWidget {
+  final List<Map<String, dynamic>> levels;
+  final String current;
+  final ValueChanged<String> onPick;
+
+  /// quranshikhi: level names by id ({bn, en}) — chips show the name when given.
+  final Map<String, dynamic> names;
+  const _LevelLadder({required this.levels, required this.current, required this.onPick, this.names = const {}});
+
+  void _note(BuildContext context, String text) => ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(text, key: const Key('lt-level-note'))));
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = AppLocalizations.of(context);
+    final t = Theme.of(context).colorScheme.ds;
+    if (levels.length <= 1) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr.ltLevels,
+          style: AType.labelLarge.copyWith(color: t.muted, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: Gap.xs),
+        Wrap(
+          spacing: Gap.sm,
+          runSpacing: Gap.sm,
+          children: [
+            for (final lv in levels)
+              Builder(
+                builder: (context) {
+                  final id = '${lv['id']}';
+                  final live = lv['live'] == true;
+                  final locked = lv['locked'] == true;
+                  final icon = !live
+                      ? Icons.hourglass_empty_rounded
+                      : locked
+                      ? Icons.lock_rounded
+                      : (id == current ? Icons.check_rounded : Icons.school_outlined);
+                  final state = !live
+                      ? tr.ltLevelStateNotReady
+                      : locked
+                      ? tr.ltLevelStatePremium
+                      : tr.ltLevelStateOpen;
+                  return Semantics(
+                    label: '$id, $state',
+                    excludeSemantics: true,
+                    child: ChoiceChip(
+                      key: ValueKey('lt-level-$id'),
+                      avatar: Icon(icon, size: 16),
+                      label: Text(names[id] != null ? tl(context, names[id]) : id),
+                      selected: id == current,
+                      onSelected: (_) {
+                        if (!live) return _note(context, tr.ltLevelNotReadyNote(id));
+                        if (locked) return _note(context, tr.ltLevelPremiumNote(id));
+                        onPick(id);
+                      },
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: Gap.xs),
+        Text(tr.ltLevelLegend, style: AType.bodySmall.copyWith(color: t.muted)),
       ],
     );
   }

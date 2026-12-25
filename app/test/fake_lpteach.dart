@@ -194,6 +194,11 @@ Map<String, dynamic> fakeLpTeachPath({bool bn = false}) => {
     },
   ],
   'counts': {'units': 12, 'lessons': 111, 'items': 760},
+  'levels': [
+    {'id': 'A1', 'live': true, 'premium': false, 'locked': false},
+    {'id': 'A2', 'live': true, 'premium': true, 'locked': true},
+    for (final l in ['B1', 'B2', 'C1', 'C2']) {'id': l, 'live': false, 'premium': true, 'locked': true},
+  ],
   'summary': fakeLpTeachSummary(),
   'gates': {'premium': true, 'free_lessons_left_today': null},
   'audio': {
@@ -325,6 +330,116 @@ final _test = {
   },
 };
 
+Map<String, dynamic> fakeLpTeachExam({bool open = true, bool done = false}) => {
+  'id': 'de-a1-exam-1',
+  'level': 'A1',
+  'title': {'bn': 'জার্মান A1 প্র্যাকটিস পরীক্ষা ১', 'en': 'German A1 practice exam 1'},
+  'label': {
+    'bn': 'প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়',
+    'en': 'Practice exam — written by Assisto, not an official exam or certificate',
+  },
+  'open': open,
+  'modules': [
+    {
+      'id': 'hoeren',
+      'skill': 'listening',
+      'title': {'bn': 'শোনা', 'en': 'Listening'},
+      'minutes': 20,
+      'parts': 3,
+      'questions': 15,
+      'best_pct': done ? 80 : null,
+      'done': done,
+    },
+    {
+      'id': 'lesen',
+      'skill': 'reading',
+      'title': {'bn': 'পড়া', 'en': 'Reading'},
+      'minutes': 25,
+      'parts': 3,
+      'questions': 15,
+      'best_pct': done ? 73 : null,
+      'done': done,
+    },
+    {
+      'id': 'schreiben',
+      'skill': 'writing',
+      'title': {'bn': 'লেখা', 'en': 'Writing'},
+      'minutes': 20,
+      'parts': 2,
+      'questions': 6,
+      'best_pct': null,
+      'done': false,
+    },
+    {
+      'id': 'sprechen',
+      'skill': 'speaking',
+      'title': {'bn': 'বলা', 'en': 'Speaking'},
+      'minutes': 15,
+      'parts': 3,
+      'questions': 3,
+      'best_pct': null,
+      'done': false,
+    },
+  ],
+  'total_pct': null,
+  'pass_pct': 60,
+  'passed': false,
+  'free_modules_left_week': null,
+  'premium': true,
+  'practice_label': {
+    'en': 'Practice score by Assisto — not an official exam result or certificate.',
+    'bn': 'Assisto-র অনুশীলনের স্কোর — অফিসিয়াল পরীক্ষার ফল বা সার্টিফিকেট নয়।',
+  },
+};
+
+final fakeLpTeachExamRun = {
+  'attempt': 77,
+  'module': 'lesen',
+  'skill': 'reading',
+  'minutes': 25,
+  'expires_at': '2026-12-24T18:45:00+06:00',
+  'label': {'bn': 'প্র্যাকটিস পরীক্ষা — অফিসিয়াল নয়', 'en': 'Practice exam — not official'},
+  'parts': [
+    {
+      'id': 'l1',
+      'instructions': {'bn': 'লেখাটি পড়ুন। ঠিক না ভুল?', 'en': 'Read the text. True or false?'},
+      'text': {'target': 'Liebe Laura, ich komme am Samstag um zehn Uhr. Bis bald, Mina'},
+      'questions': [
+        {
+          'id': 'l1-1',
+          'type': 'tf',
+          'skill': 'reading',
+          'prompt': {'bn': 'মিনা শনিবারে আসে।', 'en': 'Mina comes on Saturday.'},
+        },
+        {
+          'id': 'l1-2',
+          'type': 'mcq',
+          'skill': 'reading',
+          'prompt': {'bn': 'মিনা কখন আসে?', 'en': 'When does Mina come?'},
+          'options': ['um neun Uhr', 'um zehn Uhr', 'um elf Uhr'],
+        },
+      ],
+    },
+    {
+      'id': 's2',
+      'instructions': {'bn': 'ছোট মেসেজ লিখুন।', 'en': 'Write a short message.'},
+      'task': {
+        'bn': 'শিক্ষককে লিখুন: আপনি অসুস্থ, আজ আসবেন না।',
+        'en': 'Write to your teacher: you are ill and cannot come today.',
+      },
+      'checks': [
+        {'bn': 'সম্বোধন', 'en': 'Greeting'},
+        {'bn': 'কারণ', 'en': 'Reason'},
+      ],
+      'questions': const [],
+    },
+  ],
+  'practice_label': {
+    'en': 'Practice score by Assisto — not an official exam result or certificate.',
+    'bn': 'অনুশীলনের স্কোর।',
+  },
+};
+
 Map<String, dynamic>? fakeLpTeachGet(String path, {bool bn = false}) {
   final p = path.startsWith('/') ? path.substring(1) : path;
   if (!p.startsWith('lp/teach/')) return null;
@@ -346,7 +461,8 @@ Map<String, dynamic>? fakeLpTeachGet(String path, {bool bn = false}) {
   if (p.startsWith('lp/teach/path/')) return fakeLpTeachPath(bn: bn);
   if (p.startsWith('lp/teach/lesson/')) return fakeLpTeachLesson(p.split('/').last);
   if (p.startsWith('lp/teach/summary/')) return fakeLpTeachSummary();
-  if (p.startsWith('lp/teach/review/')) return {'items': _items, 'due': 8, 'summary': fakeLpTeachSummary()};
+  if (p.startsWith('lp/teach/review/')) return {'items': _items, 'due': 2, 'summary': fakeLpTeachSummary()};
+  if (p.startsWith('lp/teach/exam/')) return fakeLpTeachExam();
   if (p.startsWith('lp/teach/mistakes/')) {
     return {
       'items': [
@@ -472,6 +588,58 @@ Map<String, dynamic>? fakeLpTeachPost(String path, Map<String, dynamic> body) {
       'pass_pct': 60,
       'items': items,
       'practice_label': _test['practice_label'],
+    };
+  }
+  if (p.startsWith('lp/teach/exam/') && p.endsWith('/start')) return fakeLpTeachExamRun;
+  if (p.startsWith('lp/teach/exam-attempt/')) {
+    final a = (body['answers'] as Map?) ?? {};
+    final r1 = a['l1-1'] == true, r2 = a['l1-2'] == 1;
+    final txt = '${a['s2'] ?? ''}'.toLowerCase();
+    final h = [txt.contains('liebe') || txt.contains('hallo'), txt.contains('krank')];
+    final pts = txt.isEmpty ? 0.0 : 5 * (0.8 * h.where((x) => x).length / 2 + 0.2);
+    final score = (r1 ? 1 : 0) + (r2 ? 1 : 0) + pts;
+    return {
+      'attempt': 77,
+      'score': score,
+      'total': 7,
+      'pct': (100 * score / 7).round(),
+      'passed': score / 7 >= 0.6,
+      'counted': true,
+      'too_fast': false,
+      'late': false,
+      'pass_pct': 60,
+      'items': [
+        {
+          'id': 'l1-1',
+          'ok': r1,
+          'right': 'true',
+          'explain': {'bn': 'Samstag = শনিবার।', 'en': 'Samstag = Saturday.'},
+        },
+        {
+          'id': 'l1-2',
+          'ok': r2,
+          'right': 'um zehn Uhr',
+          'explain': {'bn': 'um zehn Uhr = দশটায়।', 'en': 'um zehn Uhr = at ten.'},
+        },
+        {
+          'id': 's2',
+          'ok': h.every((x) => x),
+          'points': pts,
+          'max': 5,
+          'words': txt.split(' ').length,
+          'estimate': true,
+          'checks': [
+            {'bn': 'সম্বোধন', 'en': 'Greeting', 'ok': h[0]},
+            {'bn': 'কারণ', 'en': 'Reason', 'ok': h[1]},
+          ],
+          'model': {
+            'target': 'Liebe Frau Weber, ich bin krank und komme heute nicht. Viele Grüße, Rafi',
+            'bn': 'প্রিয় মিসেস ভেবার, আমি অসুস্থ, আজ আসব না। শুভেচ্ছা, রাফি',
+            'en': 'Dear Ms Weber, I am ill and will not come today. Best wishes, Rafi',
+          },
+        },
+      ],
+      'practice_label': fakeLpTeachExamRun['practice_label'],
     };
   }
   if (p.startsWith('lp/teach/goal/')) return {...fakeLpTeachSummary(), 'goal': body['goal']};

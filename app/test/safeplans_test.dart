@@ -1,21 +1,18 @@
-// safeplans — Safety plans screen, the "requests used up" sheet and the
-// guardian-only ad unlock page:
+// safeplans — Safety plans screen and the "requests used up" sheet:
 //   * plan cards from the server numbers; the green "safety is always free"
 //     card; the School Safe card never shows a price (Play Payments policy);
 //   * not on sale -> honest text, no dead buy buttons;
-//   * a child account never sees an ads card / watch button;
-//   * the out sheet offers buy / ads / Safe Family only when each works;
-//   * an ad counts only after the server says Google verified it;
+//   * inbox 020: no ads at all — no "watch ads" card, no ad option in the
+//     out sheet, even if an old server still sends ads fields;
+//   * the out sheet offers buy / Safe Family only when each works;
 //   * Bangla: Bangla digits, 200 % text, dark theme render.
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
-import 'package:assisto/ads/ads_bridge.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/models.dart';
-import 'package:assisto/safe_plans/safe_ad_unlock_screen.dart';
 import 'package:assisto/safe_plans/safe_plans_api.dart';
 import 'package:assisto/safe_plans/safe_plans_screen.dart';
 import 'package:assisto/state.dart';
@@ -63,7 +60,6 @@ void main() {
   tearDown(() {
     SafePlansDeps.debugApi = null;
     SafePlansDeps.debugBilling = null;
-    SafeAdUnlockScreen.debugShow = null;
   });
 
   testWidgets('plans screen: cards, always-free card, no school price', (tester) async {
@@ -88,48 +84,32 @@ void main() {
     expect(find.textContaining('Buy for'), findsNothing);
   });
 
-  testWidgets('child account: no ads card', (tester) async {
-    SafePlansDeps.debugApi = FakeSafeApi(safeStatus(adsOk: false, why: 'child_account'));
-    await tester.pumpWidget(_app(const SafePlansScreen()));
-    await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView), const Offset(0, -3000));
-    await tester.pumpAndSettle();
-    expect(find.text(en.spAdsOpen), findsNothing);
+  testWidgets('no ads card for anyone, even if an old server still sends ads fields',
+      (tester) async {
+    // inbox 020: parents can never watch ads to unlock requests / the Child Plan
+    for (final st in [
+      safeStatus(),
+      {...safeStatus(), 'ads': {'eligible': true, 'for_day': 3, 'for_request': 3}},
+    ]) {
+      SafePlansDeps.debugApi = FakeSafeApi(st);
+      await tester.pumpWidget(_app(const SafePlansScreen()));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(find.text(en.spAdsOpen), findsNothing);
+      expect(find.text(en.spAdsTitle), findsNothing);
+      expect(find.byIcon(Icons.play_circle_outline), findsNothing);
+    }
   });
 
-  testWidgets('ad unlock page: child account sees no watch button', (tester) async {
-    final api = FakeSafeApi(safeStatus(adsOk: false, why: 'child_account'));
-    await tester.pumpWidget(_app(SafeAdUnlockScreen(api: api)));
-    await tester.pumpAndSettle();
-    expect(find.text(en.spAdChild), findsOneWidget);
-    expect(find.text(en.spAdWatch), findsNothing);
-    expect(api.tickets, isEmpty);
-  });
-
-  testWidgets('ad unlock page: counts only after Google verified', (tester) async {
-    final api = FakeSafeApi(safeStatus());
-    SafeAdUnlockScreen.debugShow = (_) async => RewardOutcome.earned;
-    await tester.pumpWidget(_app(SafeAdUnlockScreen(api: api)));
-    await tester.pumpAndSettle();
-    expect(find.text(en.spAdProgress('2', '3')), findsOneWidget);
-    await tester.tap(find.text(en.spAdWatch).first);
-    await tester.pumpAndSettle();
-    expect(api.tickets, ['request']);
-    expect(find.text(en.spAdCounted), findsOneWidget);
-
-    api.ticketStatus = 'rejected';
-    SafeAdUnlockScreen.debugShow = (_) async => RewardOutcome.dismissed;
-    await tester.tap(find.text(en.spAdWatch).first);
-    await tester.pumpAndSettle();
-    expect(find.text(en.spAdDismissed), findsOneWidget);
-  });
-
-  testWidgets('out sheet: buy / ads / Safe Family, SOS still works line', (tester) async {
+  testWidgets('out sheet: buy / Safe Family, never an ad option, SOS still works line',
+      (tester) async {
     await tester.pumpWidget(_app(Builder(
         builder: (ctx) => Scaffold(
             body: Center(
                 child: TextButton(
                     onPressed: () => showSafeCreditsOutSheet(ctx, {
+                          // an old server may still send 'ads': true — never shown
                           'options': {'buy': true, 'ads': true, 'upgrade': true},
                           'ads_for_request': 3,
                         }),
@@ -139,7 +119,7 @@ void main() {
     expect(find.text(en.spOutTitle), findsOneWidget);
     expect(find.text(en.spOutBody), findsOneWidget);
     expect(find.text(en.spOutBuy), findsOneWidget);
-    expect(find.text(en.spOutAds('3')), findsOneWidget);
+    expect(find.text(en.spOutAds('3')), findsNothing);
     expect(find.text(en.spOutUpgrade), findsOneWidget);
     await tester.tap(find.text(en.spNotNow));
     await tester.pumpAndSettle();
@@ -152,7 +132,7 @@ void main() {
             body: Center(
                 child: TextButton(
                     onPressed: () => showSafeCreditsOutSheet(ctx, {
-                          'options': {'buy': false, 'ads': false, 'upgrade': false},
+                          'options': {'buy': false, 'ads': true, 'upgrade': false},
                         }),
                     child: const Text('go')))))));
     await tester.tap(find.text('go'));
