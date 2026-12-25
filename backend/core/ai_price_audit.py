@@ -286,15 +286,22 @@ def audit(conf=None, bcfg=None):
 def options(row, conf, bcfg=None):
     """The owner's two options for a row below 40 %: the price that keeps
     40 % on today's models, and the price if its tier ran on a cheaper
-    Anthropic model (Sonnet / Haiku) in the slot that answers it."""
+    Anthropic model (Sonnet / Haiku, only when cheaper than today's) in the
+    slot that answers it."""
     from . import ai_config as C
     if row["id"] == "contract_ai":
         slot = "anthropic_medium"
     else:
         site = next(s for s in SITES if s[0] == row["id"])
         slot = "anthropic_" + C.anthropic_slot(site[3], row["klass"])
+    from .logic import ai_levels as AL
     out = {"raise_to": row["needed"], "slot": slot}
+    prices = conf.get("prices") or {}
+    now = AL.price_of(conf["models"][slot], prices)
     for m in ("claude-sonnet-5-5", "claude-haiku-5-5"):
+        p = AL.price_of(m, prices)
+        if float(p.get("out", 0)) >= float(now.get("out", 0)) or m == conf["models"][slot]:
+            continue          # only a CHEAPER model is an option
         c2 = with_model(conf, slot, m)
         if row["id"] == "contract_ai":
             r2 = next(r for r in own_priced_rows(c2, bcfg) if r["id"] == "contract_ai")

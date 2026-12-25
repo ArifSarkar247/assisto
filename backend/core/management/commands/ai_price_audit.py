@@ -20,8 +20,7 @@ class Command(BaseCommand):
         self.stdout.write("\n%d of %d features below 40 %% in the worst case." % (len(bad), len(rows)))
         for r in bad:
             o = A.options(r, conf)
-            self.stdout.write("- %s: now %s credits; keep the model -> %s credits; %s on "
-                              "Sonnet -> %s, on Haiku -> %s" % (
-                                  r["id"], r["credits"], o["raise_to"], o["slot"],
-                                  o["claude-sonnet-5-5"]["needed"],
-                                  o["claude-haiku-5-5"]["needed"]))
+            alt = ", ".join("%s on %s -> %s" % (o["slot"], m, o[m]["needed"])
+                            for m in ("claude-sonnet-5-5", "claude-haiku-5-5") if m in o)
+            self.stdout.write("- %s: now %s credits; keep the model -> %s credits; %s" % (
+                r["id"], r["credits"], o["raise_to"], alt or "no cheaper Anthropic model"))

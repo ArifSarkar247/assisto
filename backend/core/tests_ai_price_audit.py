@@ -142,8 +142,12 @@ class FortyPercentOnTheRealRouterTests(TestCase):
         for sid in sorted(A.KNOWN_GAPS & set(rows)):
             o = A.options(rows[sid], conf)
             self.assertGreaterEqual(o["raise_to"], rows[sid]["credits"])
-            self.assertLessEqual(o["claude-haiku-5-5"]["needed"], o["raise_to"])
-            self.assertLessEqual(o["claude-sonnet-5-5"]["needed"], o["raise_to"])
+            for m in ("claude-sonnet-5-5", "claude-haiku-5-5"):
+                if m in o:                     # only cheaper models are offered
+                    self.assertLessEqual(o[m]["needed"], o["raise_to"], (sid, m))
+        o = A.options(rows["chat_cheap"], conf)     # Opus slot: both cheaper ones offered
+        self.assertIn("claude-sonnet-5-5", o)
+        self.assertIn("claude-haiku-5-5", o)
 
     def test_management_command_prints_the_table(self):
         from io import StringIO
