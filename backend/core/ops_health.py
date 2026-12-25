@@ -186,6 +186,10 @@ JOBS = (
     # the exact line, which is the honest state.
     # remmeter: prepaid meter low pushes — installed live (15 * * * *)
     Job("meter_low_alerts", HOUR, "15 * * * *", "nice -n15 ionice -c3"),
+    # mock07: job alerts — saved searches checked (daily 09:00 / Friday
+    # 09:00 Dhaka slots), new jobs pushed once (core.career_alerts)
+    Job("career_alerts_tick", HOUR, "40 * * * *", "nice -n15 ionice -c3", lock=True,
+        args="--quiet"),
     # agent-proactive: nudges + morning brief (flag agent_core; UNIQUE per trigger)
     Job("agent_nudges", 15 * MIN, "*/15 * * * *", "nice -n10", args="--quiet"),
     # agentmem: weekly suggestions (Sunday 23:00 Dhaka = 17:00 UTC)

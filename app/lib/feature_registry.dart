@@ -285,6 +285,7 @@ const Map<String, String> kRouteFeature = {
   'agent_approvals': 'agent_core',
   'jobs': 'jobs',
   'cv': 'cv_builder',
+  'job_alerts': 'jobs', // mock07
   'resume': 'cv_builder',
   'inbox': 'ai_inbox',
   'business': 'business',

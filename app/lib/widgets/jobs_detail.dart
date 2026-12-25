@@ -133,7 +133,9 @@ class _JobsDetailSheetState extends State<JobsDetailSheet> {
         title: '${_job['title'] ?? ''}',
         company: '${_job['company'] ?? ''}',
         jd: '${_job['apply_email'] ?? ''} ${_job['jd'] ?? ''}',
-        coverLetter: '${_job['cover_letter'] ?? ''}');
+        coverLetter: '${_job['cover_letter'] ?? ''}',
+        jobId: id,
+        deadline: '${_job['deadline'] ?? ''}');
     if (to == null || !mounted) return;
     final status = (_job['status'] ?? kStageMatched).toString();
     final move = nextStages(status).contains(kStageApplied);

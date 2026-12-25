@@ -1892,6 +1892,10 @@ urlpatterns += [
     path("career/jobs/search", careerv.JobSearchView.as_view()),
     path("career/jobs/sources/test", careerv.JobSourceTestView.as_view()),
     path("career/jobs/deadline", careerv.JobDeadlineView.as_view()),
+    # mock07: job alerts (saved searches checked on a schedule -> push once)
+    path("career/alerts", careerv.JobAlertsView.as_view()),
+    path("career/alerts/prefs", careerv.JobAlertPrefsView.as_view()),
+    path("career/alerts/<int:pk>", careerv.JobAlertView.as_view()),
     path("career/interview/roles", careerv.InterviewRolesView.as_view()),
     path("career/interview/roles/<slug:role>", careerv.InterviewRolesView.as_view()),
     path("career/interview/feedback", careerv.InterviewFeedbackView.as_view()),

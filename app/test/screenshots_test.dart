@@ -28,6 +28,7 @@ import 'package:assisto/screens/otp/otp_verify_screen.dart';
 import 'package:assisto/screens/otp/email_verify_screen.dart'; // emailrel
 import 'package:assisto/screens/otp/otp_login_screen.dart';
 import 'fake_c1_contacts.dart';
+import 'fake_career.dart' show fakeApplyCvPage; // mock07
 import 'fake_m3_circle.dart';
 import 'package:assisto/screens/messenger/m3_add_to_circle_screen.dart';
 import 'package:assisto/screens/messenger/m3_requests_screen.dart';
@@ -167,6 +168,7 @@ import 'package:assisto/screens/blog_writer_screen.dart';
 import 'package:assisto/screens/cv_builder_screen.dart';
 import 'package:assisto/screens/career/cv_export_screen.dart'; // p2career
 import 'package:assisto/screens/career/job_find_screen.dart'; // p2career
+import 'package:assisto/screens/career/job_alerts_screen.dart'; // mock07
 import 'package:assisto/screens/career/interview_role_screen.dart'; // p2career
 import 'package:assisto/screens/doc_scanner_screen.dart';
 import 'package:assisto/screens/transcription_screen.dart';
@@ -869,6 +871,12 @@ Map<String, GallerySpec> gallerySpecs() {
     'crr_cv_export': (build: (_) => const CvExportScreen(recordId: 1), mode: FakeMode.data, full: true),
     'crr_jobs_find': (build: (_) => const JobFindScreen(), mode: FakeMode.data, full: true),
     'crr_jobs_find_empty': (build: (_) => const JobFindScreen(), mode: FakeMode.empty, full: true),
+    // mock07 / mock20 (owner mockups 07_job_alerts, 07_job_apply_cv,
+    // 20_job_reliefweb_card): after-vs-mockup shots (test/mockups/mockup_compare_test.dart)
+    'crr_job_alerts': (build: (_) => const JobAlertsScreen(), mode: FakeMode.data, full: true),
+    'crr_job_alerts_empty': (build: (_) => const JobAlertsScreen(), mode: FakeMode.empty, full: true),
+    'crr_job_apply_cv': (build: (l) => fakeApplyCvPage(bn: l == 'bn'), mode: FakeMode.data, full: true),
+    'crr_jobs_reliefweb': (build: (_) => const JobFindScreen(initialQuery: 'officer'), mode: FakeMode.data, full: true),
     'crr_interview_roles': (build: (_) => const InterviewRoleScreen(), mode: FakeMode.data, full: true),
     'psec_today': (build: (_) => const PsTodayScreen(), mode: FakeMode.data, full: true),
     'psec_today_empty': (build: (_) => const PsTodayScreen(), mode: FakeMode.empty, full: true),
