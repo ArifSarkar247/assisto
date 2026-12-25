@@ -14,7 +14,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:assisto/api.dart' show ApiException;
 import 'package:assisto/feature_gates.dart' show debugShowKeySeams;
+import 'package:assisto/payments/credits_out_sheet.dart' show CreditsOut;
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/models.dart';
 import 'package:assisto/push/push_payload.dart';
@@ -67,7 +69,14 @@ class _CaApi extends FakeApi {
       [Map<String, dynamic> body = const {}]) async {
     if (path == '/contract/ai') {
       bodies.add(body);
-      return replies.removeAt(0);
+      final r = replies.removeAt(0);
+      final st = r['_status'];
+      if (st is int && st >= 400) {
+        // nai-3: the server's 402 / 409 arrive as ApiException with the body
+        final b = Map<String, dynamic>.from(r)..remove('_status');
+        throw ApiException('${r['message'] ?? ''}', st, null, r['reason'] as String?, b);
+      }
+      return r;
     }
     return super.postJson(path, body);
   }
@@ -257,6 +266,7 @@ void main() {
       await _settle(tester);
       expect(api.bodies.length, 2);
       expect(api.bodies[1].containsKey('dry_run'), isFalse);
+      expect(api.bodies[1]['expected_credits'], 10);   // nai-3: never above the shown price
       final answer = tester.widget<SelectableText>(find.byKey(const Key('ca-deeper-answer')));
       expect(answer.data, startsWith(_notice));
     });
@@ -266,7 +276,7 @@ void main() {
       final api = _CaApi([
         {'ai_state': 'quote', 'credits_needed': 10},
         {'ai_state': 'cut', 'charged': 0, 'text': '$_notice\n\nSummary: medium risk.',
-         'continue_after': 'Summary: medium risk.',
+         'continue_after': 'Summary: medium risk.', 'continue_credits': 14,
          'message': 'The answer stopped at its length limit — no credits were used.'},
         {'ai_state': 'used', 'charged': 10, 'text': '## Late fee\nAsk for a cap.'},
       ]);
@@ -283,6 +293,7 @@ void main() {
       await tester.tap(more);
       await _settle(tester);
       expect(api.bodies.last['continue_after'], 'Summary: medium risk.');
+      expect(api.bodies.last['expected_credits'], 14);  // the price the cut message named
       final answer = tester.widget<SelectableText>(find.byKey(const Key('ca-deeper-answer')));
       expect(answer.data, contains('Summary: medium risk.'));
       expect(answer.data, contains('Ask for a cap.'));
@@ -301,6 +312,92 @@ void main() {
       expect(find.text('AI is not connected yet — no credits were used.'), findsOneWidget);
       expect(find.byKey(const Key('ca-deeper-answer')), findsNothing);
       expect(api.bodies.length, 1);
+    });
+
+    // nai-3: price before use — 409 price_changed, 402 / short balance
+    testWidgets('409 price_changed: the server message, no answer, the next tap shows the new price',
+        (tester) async {
+      debugShowKeySeams = true;
+      const changed = 'The price has changed — it now needs 18 credits. No credits were used.';
+      final api = _CaApi([
+        {'ai_state': 'quote', 'credits_needed': 10, 'enough': true},
+        {'_status': 409, 'ai_state': 'price_changed', 'reason': 'price_changed',
+         'credits_needed': 18, 'charged': 0, 'message': changed},
+        {'ai_state': 'quote', 'credits_needed': 18, 'enough': true},
+      ]);
+      await openAndAnalyze(tester, api);
+      final t = lookupAppLocalizations(const Locale('en'));
+      final card = find.byKey(const Key('ca-deeper-ai'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await _settle(tester);
+      await tester.tap(find.text(t.continueLabel));
+      await _settle(tester);
+      expect(api.bodies[1]['expected_credits'], 10);
+      expect(find.text(changed), findsOneWidget);
+      expect(find.byKey(const Key('ca-deeper-answer')), findsNothing);
+      await tester.ensureVisible(card);
+      await tester.tap(card);                          // tap again -> a fresh quote
+      await _settle(tester);
+      expect(api.bodies[2]['dry_run'], isTrue);
+      expect(find.text(t.caAiRun('18')), findsOneWidget);
+    });
+
+    testWidgets('402 credits: the buy-credits sheet, then the quote runs again once',
+        (tester) async {
+      debugShowKeySeams = true;
+      final offers = <String>[];
+      CreditsOut.debugOffer = (context, {required screen, required draftKept}) async {
+        offers.add(screen);
+        return true;                                   // credits landed
+      };
+      addTearDown(() => CreditsOut.debugOffer = null);
+      const short = 'This analysis needs 16 credits — your balance is too low.';
+      final api = _CaApi([
+        {'ai_state': 'quote', 'credits_needed': 16, 'enough': true},
+        {'_status': 402, 'ai_state': 'credits', 'reason': 'credits', 'credits_needed': 16,
+         'charged': 0, 'message': short},
+        {'ai_state': 'quote', 'credits_needed': 16, 'enough': true},
+      ]);
+      await openAndAnalyze(tester, api);
+      final t = lookupAppLocalizations(const Locale('en'));
+      final card = find.byKey(const Key('ca-deeper-ai'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await _settle(tester);
+      await tester.tap(find.text(t.continueLabel));
+      await _settle(tester);
+      expect(offers, ['contract']);
+      expect(api.bodies.length, 3);                    // quoted again after the top-up
+      expect(api.bodies[2]['dry_run'], isTrue);
+      expect(find.text(t.caAiRun('16')), findsOneWidget);
+      expect(find.byKey(const Key('ca-deeper-answer')), findsNothing);
+    });
+
+    testWidgets('quote says the balance is short: no run, the sheet; cancelled = nothing else',
+        (tester) async {
+      debugShowKeySeams = true;
+      var offered = 0;
+      CreditsOut.debugOffer = (context, {required screen, required draftKept}) async {
+        offered++;
+        return false;                                  // the user closed the sheet
+      };
+      addTearDown(() => CreditsOut.debugOffer = null);
+      const short = 'This analysis needs 16 credits — your balance is too low.';
+      final api = _CaApi([
+        {'ai_state': 'quote', 'credits_needed': 16, 'enough': false, 'balance': 3,
+         'message': short},
+      ]);
+      await openAndAnalyze(tester, api);
+      final t = lookupAppLocalizations(const Locale('en'));
+      final card = find.byKey(const Key('ca-deeper-ai'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await _settle(tester);
+      expect(offered, 1);
+      expect(api.bodies.length, 1);                    // never the paid call
+      expect(find.text(t.caAiRun('16')), findsNothing);
+      expect(find.text(short), findsOneWidget);
     });
   });
 }

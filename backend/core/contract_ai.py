@@ -6,17 +6,26 @@ and runs first. The AI read is the paid layer on top:
 * INPUT: pasted text, or the TEXT LAYER of a PDF (pypdf; no OCR). A scanned
   PDF / photo has no text layer -> an honest "photo reading is not available yet"
   state, nothing charged.
-* PRICE (40 % profit rule, worked out in tests_vision_3_5_8): 5 credits per
-  page, at least 10 a document. A "page" of pasted text = 3,000 characters;
-  a PDF page = a real page. At most 20 pages (60,000 characters, the rule
-  engine's own cap).
-* BILLING: credits are taken FIRST through the normal billing path
-  (billing.charge — plan pool, packs, free/rewarded buckets, the family pool),
-  then the model is called with user=None and feature "contract.ai" (listed
-  in ai_levels_service.FREE_EXEMPT: billed here, never twice). Anything we
-  cannot use — no provider, busy, an empty reply — is refunded to the SAME
-  lots. A reply cut at the output limit is shown up to its last full sentence,
-  is NEVER charged (refunded) and offers "Continue" from the cut point.
+* PRICE (owner row NEW-3 + the 40 % worst-case rule): 5 credits per page,
+  at least 10 a document — RAISED to the Profit Guard worst case when that is
+  higher (the dearest model the live router may use for the medium tier,
+  input counted high, every output token + thinking headroom used, >= 40 %
+  profit on the cheapest credit; same method as the meeting minutes). A
+  "page" of pasted text = 3,000 characters; a PDF page = a real page. At most
+  20 pages (60,000 characters, the rule engine's own cap).
+* PRICE BEFORE USE: `dry_run` returns the exact price + the balance. The run
+  sends `expected_credits` (the price the app showed): a higher price now ->
+  409 price_changed, nothing charged; a short balance -> 402 credits BEFORE
+  any AI call (meetings / CV / call-notes pattern).
+* BILLING: right before the call the credits are reserved ATOMICALLY through
+  the normal billing path (billing.charge — plan pool, packs, free/rewarded
+  buckets, the family pool), then the model is called with user=None and
+  feature "contract.ai" (listed in ai_levels_service.FREE_EXEMPT: billed
+  here, never twice). Unless a COMPLETE answer comes back — no provider,
+  busy, an empty reply, a cut reply — the reservation goes back to the SAME
+  lots, so only a complete answer is ever paid. A reply cut at the output
+  limit is shown up to its last full sentence and offers "Continue" from the
+  cut point (priced again before use; the cut part is never charged).
 * ANSWER (owner AI answer-quality rule, CLAUDE.md): a short summary first,
   then every risky clause under its own heading — what it says in plain
   words, why it matters, what to ask or change before signing — Bangladesh
@@ -24,8 +33,11 @@ and runs first. The AI read is the paid layer on top:
   writes Bangla (or the app is in Bangla), English otherwise.
 * NEVER LEGAL ADVICE: the reply always starts with the "this is not legal
   advice" line (server-side, so no client can drop it).
-* PRIVACY: the contract text is not stored; phones / NID / account numbers /
-  e-mails are masked before any provider sees them (ai.generate pii=True).
+* PRIVACY: the contract text is not stored and never logged (no text in
+  any log line, ledger note, usage or audit row; the AI call runs inside
+  ai.private_logs() so a provider error cannot quote it either); phones /
+  NID / account numbers / e-mails are masked before any provider sees them
+  (ai.generate pii=True).
 """
 import io
 import logging
@@ -68,8 +80,10 @@ _STATES = {
             "Today's limit for contract analysis (%(cap)d) is used up — please try again tomorrow."),
     "bad_reply": ("AI-র উত্তর ঠিকমতো আসেনি — কোনো ক্রেডিট কাটা হয়নি। আবার চেষ্টা করুন।",
                   "The AI reply did not come through properly — no credits were used. Please try again."),
-    "cut": ("উত্তরটি দৈর্ঘ্যের সীমায় থেমেছে — যতটুকু পুরো এসেছে দেখানো হলো, এর জন্য কোনো ক্রেডিট কাটা হয়নি। বাকিটা পেতে \"চালিয়ে যান\" চাপুন।",
-            "The answer stopped at its length limit — the complete part is shown and no credits were used for it. Tap \"Continue\" for the rest."),
+    "cut": ("উত্তরটি দৈর্ঘ্যের সীমায় থেমেছে — যতটুকু পুরো এসেছে দেখানো হলো, এর জন্য কোনো ক্রেডিট কাটা হয়নি। বাকিটা পেতে \"চালিয়ে যান\" চাপুন — দাম %(need)d ক্রেডিট, পুরো উত্তর এলে তবেই কাটা হবে।",
+            "The answer stopped at its length limit — the complete part is shown and no credits were used for it. Tap \"Continue\" for the rest — it costs %(need)d credits, taken only when the full answer arrives."),
+    "price_changed": ("দাম বদলেছে — এখন %(need)d ক্রেডিট লাগবে। নতুন দাম দেখে আবার চাপুন। কোনো ক্রেডিট কাটা হয়নি।",
+                      "The price has changed — it now needs %(need)d credits. Check the new price and tap again. No credits were used."),
     "pdf_unavailable": (
         "PDF পড়ার ব্যবস্থা এই সার্ভারে এখনো চালু হয়নি — লেখাটি কপি করে পেস্ট করুন।",
         "PDF reading is not switched on on this server yet — please copy and paste the text."),
@@ -113,14 +127,90 @@ def text_pages(text):
 
 
 def credits_for(pages):
+    """The owner's per-page rule: 5 credits a page, at least 10."""
     return max(MIN_CREDITS, CREDITS_PER_PAGE * max(1, int(pages or 1)))
 
 
-def quote(pages):
+PROMPT_SLACK_TOKENS = 600     # injection guard, PII tokens, <data> wrapping
+
+
+def worst_cost_usd(text, pages, lang, rules=None, cont=""):
+    """USD of the DEAREST call this request can make: every main-class
+    provider's medium-tier model on the live router (unknown model = the
+    dearest price row), input counted high (Bangla 1.25 tokens a character),
+    every output token + the thinking headroom of the configured effort."""
+    from . import ai as AI
+    from . import ai_config as AC
+    from . import ai_prompt as P
+    from . import ai_router as AR
+    from .logic import ai_levels as AL
+    from .logic import meeting as M
+    conf = AR.cfg()
+    prices = conf.get("prices") or {}
+    rules = rules if rules is not None else CA.analyze(str(text or "")[:CA.MAX_TEXT])
+    prompt = _task(lang, rules, cont) + "\n\n<data>\n" + str(text or "") + "\n</data>"
+    in_tok = (M.est_tokens(P.system_prompt(P.PII_TOKEN_NOTE)) + M.est_tokens(prompt)
+              + PROMPT_SLACK_TOKENS)
+    worst = 0.0
+    for prov in AC.ORDER["main"]:
+        model = AC.model_for(conf, prov, "medium", "main")
+        out_tok = _max_tokens(pages)
+        if model in AC.EFFORT_MODELS:
+            eff = AC.effort_for(conf, "medium", "main")
+            out_tok = min(AI._MAX_TOKENS_CAP,
+                          out_tok + AI._THINK_HEADROOM.get(eff, max(AI._THINK_HEADROOM.values())))
+        worst = max(worst, M.job_cost_usd(in_tok, out_tok, AL.price_of(model, prices)))
+    return worst
+
+
+def guard_credits(text, pages, lang, rules=None, cont=""):
+    """Profit Guard credits for the worst case (>= 40 % profit on the
+    cheapest credit, costs at >= 125 taka a dollar)."""
+    from . import billing
+    from .logic import plan_book as BOOK
+    return BOOK.level_credits(worst_cost_usd(text, pages, lang, rules, cont),
+                              billing.cfg().get("usd_bdt"))
+
+
+def quote(pages, text=None, lang="bn", rules=None, cont=""):
+    """The price shown BEFORE use. Without `text` only the per-page rule
+    (the GET price table); with it the real price = max(per-page rule,
+    Profit Guard worst case) for exactly this text / language / continuation."""
     pages = max(1, int(pages or 1))
-    return {"pages": pages, "credits": credits_for(pages), "per_page": CREDITS_PER_PAGE,
-            "min_credits": MIN_CREDITS, "max_pages": MAX_PAGES,
-            "too_many_pages": pages > MAX_PAGES}
+    rule = credits_for(pages)
+    credits = rule
+    if text is not None and pages <= MAX_PAGES:
+        try:
+            credits = max(rule, guard_credits(text, pages, lang, rules, cont))
+        except Exception as e:  # noqa: BLE001 — no safe price = no paid run (never a guess)
+            log.error("contract_ai: price check failed (%s)", type(e).__name__)
+            credits = None
+    return {"pages": pages, "credits": credits, "rule_credits": rule,
+            "per_page": CREDITS_PER_PAGE, "min_credits": MIN_CREDITS,
+            "max_pages": MAX_PAGES, "too_many_pages": pages > MAX_PAGES}
+
+
+def balance_of(user):
+    """Spendable credits now (a paid plan's monthly pool lands first)."""
+    from . import billing
+    try:
+        billing.ensure_monthly_pool(user)
+        user.refresh_from_db(fields=["ai_credits"])
+    except Exception:  # noqa: BLE001 — the price line never breaks the page
+        log.error("contract_ai: balance read failed")
+    return int(getattr(user, "ai_credits", 0) or 0)
+
+
+def can_pay(user, need):
+    """Can `need` credits be taken now (own balance, else the family pool)?
+    Read-only: nothing is charged here."""
+    if balance_of(user) >= need:
+        return True
+    try:
+        from . import probashi_plan as PB
+        return bool(PB.pool_can(user, need))
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def reply_lang(text, asked="", app_lang="bn"):
@@ -134,6 +224,14 @@ def reply_lang(text, asked="", app_lang="bn"):
 
 
 # ------------------------------------------------------------ PDF
+def _quiet_pypdf():
+    """pypdf's own warnings can quote pieces of the file: never logged (a
+    broken file is the user's honest pdf_bad state, not a log line). Its
+    module loggers (pypdf._reader, ...) inherit this level. Only this module
+    uses pypdf."""
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL + 1)
+
+
 def pdf_text(data):
     """PDF bytes -> (text, pages). Text layer only (no OCR). Raises
     ContractAIError(pdf_too_big | pdf_bad | pdf_locked | too_many_pages |
@@ -148,6 +246,7 @@ def pdf_text(data):
         from pypdf import PdfReader
     except ImportError:   # the server has not installed requirements.txt yet
         raise ContractAIError("pdf_unavailable")
+    _quiet_pypdf()
     try:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
@@ -167,8 +266,9 @@ def pdf_text(data):
                 break
     except ContractAIError:
         raise
-    except Exception:  # noqa: BLE001 — a broken file is the user's honest state
-        log.info("contract_ai: unreadable pdf", exc_info=True)
+    except Exception as e:  # noqa: BLE001 — a broken file is the user's honest state
+        # the error TYPE only: a parser message / traceback can quote the file
+        log.info("contract_ai: unreadable pdf (%s)", type(e).__name__)
         raise ContractAIError("pdf_bad")
     text = "\n".join(x.strip() for x in parts if x.strip())[:CA.MAX_TEXT]
     if len(text.strip()) < 40:
@@ -177,31 +277,57 @@ def pdf_text(data):
 
 
 # ------------------------------------------------------------ prompt
+# The headings the answer uses, in the reply language (the owner's answer
+# rule: summary first, numbered clauses, what / why / what to ask, BD
+# context, next step).
+_LABELS = {
+    "bn": {"summary": "সংক্ষেপে", "risks": "ঝুঁকির ধারা", "says": "এতে যা বলা আছে",
+           "why": "কেন ঝুঁকি", "ask": "কী জিজ্ঞেস করবেন বা বদলাতে বলবেন",
+           "missing": "যা চুক্তিতে নেই", "bd": "বাংলাদেশের প্রেক্ষাপট", "next": "পরের ধাপ"},
+    "en": {"summary": "Summary", "risks": "Risky clauses", "says": "What it says",
+           "why": "Why it is risky", "ask": "What to ask or change",
+           "missing": "What is missing", "bd": "Bangladesh context", "next": "Next step"},
+}
+
+
 def _task(lang, rules, cont=""):
     kinds = ", ".join(rules.get("clause_kinds") or []) or "none"
-    target = "Bangla (standard Bangla in Bengali script, Bangla digits)" if lang == "bn" else "English"
+    target = ("Bangla (standard Bangla in Bengali script, Bangla digits)" if lang == "bn"
+              else "English")
+    L = _LABELS["bn" if lang == "bn" else "en"]
     t = (
-        "You review a contract / agreement / lease / loan paper / terms of service for a person "
-        "in Bangladesh who is about to sign it. Write in %s for an ordinary reader (no legal "
-        "jargon; explain any legal word you must use).\n"
-        "Structure:\n"
-        "1. A 2-3 sentence summary first: what this paper is, who the parties are (as written), "
-        "and the overall risk level (low / medium / high) with the main reason.\n"
-        "2. Then EVERY risky or one-sided clause, each under its own short heading with: what it "
-        "says in plain words (quote at most one short phrase), why it matters for this person "
-        "(with a concrete example in taka where the text gives amounts), and exactly what to ask "
-        "or change before signing.\n"
-        "3. Important things that are MISSING (e.g. notice period, refund, who pays repairs, "
-        "dispute process) — only if really missing.\n"
-        "4. Bangladesh context in general terms where it helps (for example: rent advance "
-        "customs, stamp duty and registration in general, bKash / Nagad payment receipts, "
-        "keeping a signed copy, local arbitration or courts) — never cite section numbers you "
-        "are not sure of, never invent laws, amounts or dates that are not in the text.\n"
-        "5. End with one clear next step.\n"
-        "Rules: use ONLY what the text says; if a part is unclear, say so. Do not write a "
-        "'not legal advice' line yourself (the app shows it). No greeting. "
-        "A free rule-based scan already flagged these clause kinds: %s — confirm or correct "
-        "them, and add anything it missed." % (target, kinds))
+        "You review a contract / agreement for a person in Bangladesh who is about to sign "
+        "it — for example a house or shop rent agreement, a job or appointment letter, a loan "
+        "or microcredit paper, a sale or service contract, or an app's terms. Write in %(t)s "
+        "for an ordinary reader: short sentences, no legal jargon (explain any legal word you "
+        "must use).\n"
+        "Structure — short headings, numbered points:\n"
+        "1. '%(summary)s' FIRST, 2-4 sentences: what this paper is, the parties (as written), "
+        "the overall risk level (low / medium / high) and the main reason.\n"
+        "2. '%(risks)s': EVERY risky, unclear or one-sided clause, numbered 1, 2, 3 …, each "
+        "with a short heading and three lines: '%(says)s' (plain words; quote at most one "
+        "short phrase), '%(why)s' (for THIS person, with a concrete example in taka when the "
+        "text gives amounts) and '%(ask)s' (exactly what to ask or change before signing — a "
+        "sample sentence the person can say or write).\n"
+        "3. '%(missing)s': important protections that are really missing (for example a "
+        "notice period, a refund of the advance, who pays repairs, total loan cost, final "
+        "pay on leaving, how a dispute is settled) — skip this part if nothing is missing.\n"
+        "4. '%(bd)s', in general terms only where it helps: under the Contract Act 1872 a "
+        "contract needs free consent and a lawful purpose, and a one-sided penalty may not be "
+        "fully enforceable; rent (advance, monthly receipts, notice before leaving); jobs "
+        "(appointment letter, notice period, final pay, the labour law in general terms); "
+        "loans (the total amount to repay, interest and fees, collateral, what happens on a "
+        "late payment); stamp duty and registration in general; paying by bKash / Nagad / "
+        "bank with a receipt; keeping a signed copy. Never cite section numbers you are not "
+        "sure of; never invent laws, amounts, dates or names that are not in the text.\n"
+        "5. '%(next)s': one clear action for today, and say to talk to a lawyer before "
+        "signing when the money, the period or the risk is big.\n"
+        "Rules: use ONLY what the text says; if a part is unclear, say so. Correct facts, "
+        "no filler, no vague hedging, no greeting. Always end on a complete sentence. Do not "
+        "write a 'not legal advice' line yourself (the app shows it). A free rule-based scan "
+        "already flagged these clause kinds: %(kinds)s — confirm or correct them, and add "
+        "anything it missed (summary first, next step last)."
+        % dict(L, t=target, kinds=kinds))
     if cont:
         t += ("\n\nYour previous answer stopped at its length limit; the user saw it up to the "
               "part inside <shown>…</shown>. Continue EXACTLY from that point — no summary "
@@ -242,15 +368,18 @@ def _refund(user, res, why):
     return charged
 
 
-def analyze(user, text, pages, lang, source="text", cont="", dry_run=False):
-    """MAIN ENTRY. -> response dict (always 200-safe; `ai_state` says what
-    happened): used | cut | no_key | credits | busy | cap | bad_reply |
-    empty_text | too_short | too_many_pages | quote."""
+def analyze(user, text, pages, lang, source="text", cont="", dry_run=False, expected=None):
+    """MAIN ENTRY. -> response dict; `ai_state` says what happened: used |
+    cut | quote | no_key | credits (HTTP 402) | price_changed (HTTP 409) |
+    busy | cap | bad_reply | empty_text | too_short | too_many_pages.
+    `expected` = the price (credits) the app showed before use, or None for
+    an older app (then the server price is charged as before)."""
     from . import ai, billing
     text = str(text or "")[:CA.MAX_TEXT]
     rules = CA.analyze(text)
-    q = quote(pages)
-    base = {"source": source, "pages": q["pages"], "credits_needed": q["credits"],
+    q = quote(pages, text=text, lang=lang, rules=rules, cont=cont)
+    need = q["credits"]
+    base = {"source": source, "pages": q["pages"], "credits_needed": need,
             "price": q, "rules": rules, "lang": lang, "legal_notice": NOTICE[lang],
             "ocr": False, "ocr_note": OCR_LATER[lang], "charged": 0, "refunded": 0,
             "cut": False, "text": ""}
@@ -259,28 +388,46 @@ def analyze(user, text, pages, lang, source="text", cont="", dry_run=False):
     if q["too_many_pages"]:
         return dict(base, ai_state="too_many_pages", message=message("too_many_pages", lang,
                                                                      max=MAX_PAGES))
+    if need is None:          # the Profit Guard price could not be worked out
+        return dict(base, ai_state="busy", message=message("busy", lang))
     if dry_run:
-        return dict(base, ai_state="quote", available=bool(ai.available()))
+        bal = balance_of(user)
+        enough = can_pay(user, need)
+        out = dict(base, ai_state="quote", available=bool(ai.available()),
+                   balance=bal, enough=enough)
+        if not enough:
+            out["message"] = message("credits", lang, need=need)
+        return out
     if not ai.available():
         return dict(base, ai_state="no_key", message=message("no_key", lang))
+    if expected is not None and need > expected:
+        # never more than the price the app showed: show the new one first
+        return dict(base, ai_state="price_changed",
+                    message=message("price_changed", lang, need=need))
+    if not can_pay(user, need):
+        # a short balance is told BEFORE any AI call and before any charge
+        return dict(base, ai_state="credits", balance=balance_of(user),
+                    message=message("credits", lang, need=need))
     if calls_today(user) >= DAILY_CAP:
         return dict(base, ai_state="cap", message=message("cap", lang, cap=DAILY_CAP))
-    res = billing.charge(user, CHARGE_ACTION, qty=1, note=FEATURE, exact=q["credits"])
+    res = billing.charge(user, CHARGE_ACTION, qty=1, note=FEATURE, exact=need)
     if not res.get("ok"):
         st = "busy" if res.get("reason") == "guard_over" else "credits"
-        return dict(base, ai_state=st, message=message(st, lang, need=q["credits"]))
+        return dict(base, ai_state=st, message=message(st, lang, need=need))
     charged = int(res.get("charged") or 0)
     meta = {}
     try:
-        out, _cost = ai.generate(task=_task(lang, rules, cont), data=text, tier="medium",
-                                 feature="contract.ai", max_tokens=_max_tokens(q["pages"]),
-                                 user=None, pii=True, out_meta=meta)
+        with ai.private_logs():
+            out, _cost = ai.generate(task=_task(lang, rules, cont), data=text, tier="medium",
+                                     feature=FEATURE, max_tokens=_max_tokens(q["pages"]),
+                                     user=None, pii=True, out_meta=meta)
     except ai.AIUnavailable as e:
         _refund(user, res, "contract_" + e.reason)
         st = "no_key" if e.reason == "no_key" else "busy"
         return dict(base, ai_state=st, refunded=charged, message=message(st, lang))
-    except Exception:  # noqa: BLE001 — never a 500, never a charge for nothing
-        log.warning("contract_ai: call failed", exc_info=True)
+    except Exception as e:  # noqa: BLE001 — never a 500, never a charge for nothing
+        # the error TYPE only: a message / traceback could quote the contract
+        log.warning("contract_ai: call failed (%s)", type(e).__name__)
         _refund(user, res, "contract_error")
         return dict(base, ai_state="busy", refunded=charged, message=message("busy", lang))
     body = (out or "").strip()
@@ -297,9 +444,11 @@ def analyze(user, text, pages, lang, source="text", cont="", dry_run=False):
         from .views_chat import end_at_sentence
         whole = end_at_sentence(body[:MAX_REPLY_CHARS])
         _refund(user, res, "contract_cut")
+        shown = ((cont + "\n\n") if cont else "") + whole
+        nxt = quote(pages, text=text, lang=lang, rules=rules, cont=shown)["credits"] or need
         return dict(base, ai_state="cut", cut=True, refunded=charged, charged=0,
                     text=("" if cont else NOTICE[lang] + "\n\n") + whole,
-                    continue_after=((cont + "\n\n") if cont else "") + whole,
-                    message=message("cut", lang))
+                    continue_after=shown, continue_credits=nxt,
+                    message=message("cut", lang, need=nxt))
     return dict(base, ai_state="used", charged=charged,
                 text=("" if cont else NOTICE[lang] + "\n\n") + body)
