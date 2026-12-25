@@ -221,8 +221,11 @@ class FightWatch:
     """Feed every analysed frame; returns {"type": "fight", ...} or None.
     `stats` keeps the cost: ms of the flow step per frame, X3D runs and ms."""
 
-    def __init__(self, head: FightHead, x3d: Optional[X3DOnnx]):
+    def __init__(self, head: FightHead, x3d: Optional[X3DOnnx], span: float = SPAN_S,
+                 step: float = STEP_S, gate: Optional[float] = None):
         self.head, self.x3d = head, x3d
+        self.span, self.step_s = span, step
+        self.gate = head.gate if gate is None else gate
         self.prev = None
         self.prev_mag = None
         self.rows: List[dict] = []
@@ -247,14 +250,14 @@ class FightWatch:
         self.stats["flow_ms"] += (time.perf_counter() - t0) * 1000.0
         self.rows.append(row)
         self.frames.append((t, frame, [b for b in boxes if b[4] >= CROP_SCORE]))
-        keep = t - SPAN_S - 1e-6
+        keep = t - self.span - 1e-6
         self.rows = [r for r in self.rows if r["t"] > keep]
         self.frames = [f for f in self.frames if f[0] > keep]
         if self.next_win is None:
-            self.next_win = t + SPAN_S
+            self.next_win = t + self.span
         if t + 1e-6 < self.next_win:
             return None
-        self.next_win = t + STEP_S
+        self.next_win = t + self.step_s
         return self._window(t)
 
     def _window(self, t: float) -> Optional[dict]:
@@ -262,7 +265,7 @@ class FightWatch:
         if len(self.rows) < 3:
             return None
         c = self.head.cue(flow_vec(self.rows))
-        if c < self.head.gate or self.x3d is None:
+        if c < self.gate or self.x3d is None:
             self.stats["gated_out"] += 1
             return None
         idx = np.linspace(0, len(self.frames) - 1, 4).round().astype(int)
@@ -321,67 +324,84 @@ def _wilson(k: int, n: int):
     return [round(max(0.0, (c - r) / d), 3), round(min(1.0, (c + r) / d), 3)]
 
 
-def bench(items_path: str, onnx: str, head_path: str, yolox: str, out: str, split: str = "held") -> dict:
+def bench(items_path: str, onnx: str, head_path: str, yolox: str, out: str, split: str = "held",
+          configs: str = "") -> dict:
     """The edge path on real clips: bus clips of `split` (clip fired = any
-    alert) + MEVA (false alerts per camera-hour); per-frame cost."""
+    alert) + MEVA (false alerts per camera-hour); per-frame cost. `configs`
+    = "span:gate,..." (default: the shipped SPAN_S and the head's gate);
+    every config sees the same frames and person boxes."""
     from .person import YoloxPersonDetector
 
     items = json.load(open(items_path, encoding="utf-8"))
     head = FightHead.load(head_path)
     x3d = X3DOnnx(onnx)
     det = YoloxPersonDetector(yolox, score_thr=0.10, threads=2)
-    tp = fp = fn = tn = 0
-    meva_s, meva_alerts = 0.0, []
-    tot = {"frames": 0, "flow_ms": 0.0, "det_ms": 0.0, "windows": 0, "gated_out": 0,
-           "x3d_runs": 0, "x3d_ms": 0.0, "video_s": 0.0}
+    cfgs = []
+    for c in (configs or "%g:%g" % (SPAN_S, head.gate)).split(","):
+        sp, g = c.split(":")
+        cfgs.append((c, float(sp), float(g)))
+    acc = {c[0]: {"tp": 0, "fp": 0, "fn": 0, "tn": 0, "meva": [], "frames": 0, "flow_ms": 0.0,
+                  "windows": 0, "gated_out": 0, "x3d_runs": 0, "x3d_ms": 0.0} for c in cfgs}
+    meva_s, det_ms, n_frames, video_s = 0.0, 0.0, 0, 0.0
     t_start = time.time()
     for n, it in enumerate(items):
         bus = it["set"] == "bus"
         if bus and it.get("split") != split:
             continue
-        w = FightWatch(head, x3d)
-        fired, last_t = [], 0.0
+        ws = {name: FightWatch(head, x3d, span=sp, gate=g) for name, sp, g in cfgs}
+        fired = {name: [] for name in ws}
+        last_t = 0.0
         for t, f in _frames_of(it["path"], bus):
             t0 = time.perf_counter()
             boxes = [[d.x1, d.y1, d.x2, d.y2, d.score] for d in det.detect(f, score_thr=0.10)]
-            tot["det_ms"] += (time.perf_counter() - t0) * 1000.0
-            hit = w.step(t, f, boxes)
-            if hit:
-                fired.append(round(t, 1))
+            det_ms += (time.perf_counter() - t0) * 1000.0
+            n_frames += 1
+            for name, w in ws.items():
+                if w.step(t, f, boxes):
+                    fired[name].append(round(t, 1))
             last_t = t
-        for k in ("frames", "flow_ms", "windows", "gated_out", "x3d_runs", "x3d_ms"):
-            tot[k] += w.stats[k]
-        tot["video_s"] += last_t
-        if bus:
-            pos = it.get("label") == "fight"
-            got = bool(fired)
-            tp += got and pos; fp += got and not pos
-            fn += (not got) and pos; tn += (not got) and not pos
-        else:
+        video_s += last_t
+        for name, w in ws.items():
+            # a clip shorter than the window: one window on what there is
+            # (the bench's clip-level look); never happens on a live camera
+            if w.stats["windows"] == 0 and w.rows:
+                if w._window(last_t):
+                    fired[name].append(round(last_t, 1))
+        if not bus:
             meva_s += last_t
-            meva_alerts += [{"id": it["id"], "t": t} for t in fired]
+        for name, w in ws.items():
+            a = acc[name]
+            for k in ("frames", "flow_ms", "windows", "gated_out", "x3d_runs", "x3d_ms"):
+                a[k] += w.stats[k]
+            if bus:
+                pos = it.get("label") == "fight"
+                got = bool(fired[name])
+                a["tp"] += got and pos; a["fp"] += got and not pos
+                a["fn"] += (not got) and pos; a["tn"] += (not got) and not pos
+            else:
+                a["meva"] += [{"id": it["id"], "t": t} for t in fired[name]]
         if n % 50 == 0:
             print("%d/%d %s (%.0fs)" % (n + 1, len(items), it["id"], time.time() - t_start), flush=True)
-    fr = max(1, tot["frames"])
-    res = {
-        "split": split, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-        "precision": round(tp / (tp + fp), 3) if tp + fp else None, "p_ci": _wilson(tp, tp + fp),
-        "recall": round(tp / (tp + fn), 3) if tp + fn else None, "r_ci": _wilson(tp, tp + fn),
-        "meva_hours": round(meva_s / 3600.0, 2),
-        "meva_false_per_hour": round(len(meva_alerts) / (meva_s / 3600.0), 2) if meva_s else None,
-        "meva_alerts": meva_alerts[:30],
-        "cost": {"frames": tot["frames"], "video_s": round(tot["video_s"], 1),
-                 "flow_ms_per_frame": round(tot["flow_ms"] / fr, 2),
-                 "person_model_ms_per_frame": round(tot["det_ms"] / fr, 2),
-                 "windows": tot["windows"], "gated_out": tot["gated_out"],
-                 "x3d_runs": tot["x3d_runs"],
-                 "x3d_ms_per_run": round(tot["x3d_ms"] / max(1, tot["x3d_runs"]), 1),
-                 "x3d_ms_per_frame": round(tot["x3d_ms"] / fr, 2)},
-        "head": head.meta,
-    }
+    res = {"split": split, "head": head.meta, "meva_hours": round(meva_s / 3600.0, 2),
+           "frames": n_frames, "video_s": round(video_s, 1),
+           "person_model_ms_per_frame": round(det_ms / max(1, n_frames), 2), "configs": {}}
+    for name, sp, g in cfgs:
+        a = acc[name]
+        tp, fp, fn, tn = a["tp"], a["fp"], a["fn"], a["tn"]
+        fr = max(1, a["frames"])
+        res["configs"][name] = {
+            "span_s": sp, "gate": g, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "precision": round(tp / (tp + fp), 3) if tp + fp else None, "p_ci": _wilson(tp, tp + fp),
+            "recall": round(tp / (tp + fn), 3) if tp + fn else None, "r_ci": _wilson(tp, tp + fn),
+            "meva_false_per_hour": round(len(a["meva"]) / (meva_s / 3600.0), 2) if meva_s else None,
+            "meva_alerts": a["meva"][:20],
+            "cost": {"flow_ms_per_frame": round(a["flow_ms"] / fr, 2), "windows": a["windows"],
+                     "gated_out": a["gated_out"], "x3d_runs": a["x3d_runs"],
+                     "x3d_ms_per_run": round(a["x3d_ms"] / max(1, a["x3d_runs"]), 1),
+                     "x3d_ms_per_frame": round(a["x3d_ms"] / fr, 2)}}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
-    print(json.dumps({k: v for k, v in res.items() if k != "meva_alerts"}, indent=1))
+    print(json.dumps(res, indent=1)[:6000])
     return res
 
 
@@ -429,13 +449,14 @@ def main(argv=None) -> int:
     ap.add_argument("--yolox", default="")
     ap.add_argument("--out", default="fight_edge.json")
     ap.add_argument("--split", default="held")
+    ap.add_argument("--configs", default="", help='"span:gate,..." (default: shipped)')
     a = ap.parse_args(argv)
     if a.cmd == "cost":
         r = cost(a.onnx, a.head)
         with open(a.out, "w", encoding="utf-8") as f:
             json.dump(r, f, indent=1)
         return 0
-    bench(a.items, a.onnx, a.head, a.yolox, a.out, a.split)
+    bench(a.items, a.onnx, a.head, a.yolox, a.out, a.split, a.configs)
     return 0
 
 

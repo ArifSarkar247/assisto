@@ -271,7 +271,7 @@ jobs:
           python -c "import json;json.dump(json.load(open('bus.json'))+json.load(open('meva.json')),open('items.json','w'))"
           cd edge/shopbox && python -m shopbox.fight bench --onnx ../../onnx/x3d_xs.onnx \
             --head ../../res/fight_head.json --items ../../items.json \
-            --yolox models/yolox_nano.onnx --out ../../fight_edge.json | tail -60
+            --yolox models/yolox_nano.onnx --configs "1.6:0.6,1.6:0,4:0,6:0" --out ../../fight_edge.json | tail -80
       - name: Delete the media
         if: always()
         run: rm -rf "$RUNNER_TEMP/media"
