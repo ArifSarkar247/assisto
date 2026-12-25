@@ -809,6 +809,7 @@ class GroupCallController extends ChangeNotifier {
   /// netswitch: how many times the answerer asks for one offer before it
   /// leaves the leg to the recover / repair paths.
   static const _maxAsks = 3;
+  static const _netReask = Duration(milliseconds: 1500);
 
   /// [net]: asked because THIS phone's network changed — the offerer may
   /// restart ICE on the same peer instead of building a fresh one.
@@ -824,7 +825,13 @@ class GroupCallController extends ChangeNotifier {
     // [offerWait] -> ask again (bounded).
     leg.askWait?.cancel();
     final g0 = leg.gen;
-    leg.askWait = Timer(offerWait, () {
+    // netswitch (e2e 51779100301): the first ask after a network change
+    // goes out on a brand-new connection over the just-up network and took
+    // 4.2 s to arrive (the re-ask on the warm connection: 0.2 s) -> a
+    // network-change ask is repeated sooner. The offerer drops a repeat of
+    // an ask it has just answered (the 2 s rule), so this never doubles work.
+    final wait = net && offerWait > _netReask ? _netReask : offerWait;
+    leg.askWait = Timer(wait, () {
       leg.askWait = null;
       if (leg.closed || leg.connected || isEnded || _disposed || _netLost) {
         return;
