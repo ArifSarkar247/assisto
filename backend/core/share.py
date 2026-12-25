@@ -512,6 +512,21 @@ def px(x):
     return round(v, 2) if v is not None else x
 
 
+_LONG_DEC = None
+
+
+def round_prices_in_text(s):
+    """fix-25dec follow-up: Share's own message text (fallback_text, read by
+    older app builds) can carry raw prices like "Stop 400.696"; round every
+    number with 3+ decimals to at most 2 (400.696 -> 400.7). Integers and
+    1-2 decimal numbers are left exactly as sent."""
+    import re
+    global _LONG_DEC
+    if _LONG_DEC is None:
+        _LONG_DEC = re.compile(r"(?<![\d.])(\d+\.\d{3,})(?![\d.])")
+    return _LONG_DEC.sub(lambda m: fmt(m.group(1)), s or "")
+
+
 def disclaimer_in(raw):
     """fix-25dec: what to STORE for a sent disclaimer — {bn, en} stays a
     dict (each side capped), anything else the old capped text."""
@@ -684,7 +699,8 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
     if d.get("v2"):        # sharehook: envelope cards (share_v2)
         from . import share_v2 as V2
         V2.render(card, out, d, lang)
-        out["fallback_text"] = (out["fallback_text"] + "\n" + out["disclaimer"]).strip()
+        out["fallback_text"] = round_prices_in_text(
+            (out["fallback_text"] + "\n" + out["disclaimer"]).strip())
         return out
 
     def levels(values):
@@ -743,7 +759,8 @@ def card_dict(card, viewer=None, lang="bn", role=None, c=None, snapshot=False):
         out["title"] = d.get("title") or "Assisto Share"
         out["text"] = d.get("text") or ""
         out["fallback_text"] = out["text"] or out["title"]
-    out["fallback_text"] = (out["fallback_text"] + "\n" + out["disclaimer"]).strip()
+    out["fallback_text"] = round_prices_in_text(
+        (out["fallback_text"] + "\n" + out["disclaimer"]).strip())
     return out
 
 

@@ -16,6 +16,7 @@ from unittest import mock
 
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
+from django.test import SimpleTestCase
 from rest_framework.authtoken.models import Token
 
 from core import b2_badges as B2
@@ -283,3 +284,16 @@ class DeployCheckCommandTests(WebhookBase):
         self.assertIn("RESULT: PASS", txt, txt)
         self.assertNotIn("FAIL", txt, txt)
         self.assertEqual((User.objects.count(), Community.objects.count()), (users, comms))
+
+
+class FallbackTextPriceRoundingTests(SimpleTestCase):
+    """fix-25dec follow-up: the deploy check found card 9's fallback_text
+    still carrying Share's raw "Stop 400.696 · Target 491.206"."""
+
+    def test_long_decimals_rounded_short_ones_untouched(self):
+        from core.share import round_prices_in_text as r
+        self.assertEqual(r("Entry 436.9 · Stop 400.696 · Target 491.206"),
+                         "Entry 436.9 · Stop 400.7 · Target 491.21")
+        self.assertEqual(r("score 50 · 12.5% · 400.70 · 1,234"), "score 50 · 12.5% · 400.70 · 1,234")
+        self.assertEqual(r(""), "")
+        self.assertEqual(r(None), "")
