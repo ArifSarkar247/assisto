@@ -1,0 +1,1943 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 5,
+ "id": "de-b1-u05",
+ "version": 1,
+ "title": {
+  "bn": "বাসা, ভাড়ার চুক্তি আর প্রতিবেশী",
+  "en": "Home, tenancy and neighbours"
+ },
+ "can_do": {
+  "bn": "ভাড়ার চুক্তি আর বাড়ির নিয়ম বুঝতে পারবেন; বাসায় কিছু নষ্ট হলে বাড়িওয়ালা বা হাউসমাইস্টারকে জানাতে পারবেন; প্রতিবেশীর সাথে সমস্যা ভদ্রভাবে মেটাতে পারবেন; Passiv (wird repariert, muss bezahlt werden) দিয়ে কী করা হয় তা বলতে পারবেন।",
+  "en": "Understand a tenancy agreement and house rules; report something broken to the landlord or caretaker; solve problems with neighbours politely; say what is done using the passive (wird repariert, muss bezahlt werden)."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u05-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: চুক্তি আর খরচ",
+    "en": "Words: contract and costs"
+   },
+   "intro": {
+    "bn": "জার্মানিতে বাসা ভাড়ার চুক্তি লম্বা আর আইনি ভাষায় লেখা। সেখানে প্রায়ই Passiv থাকে: 'Die Miete wird am Monatsanfang bezahlt.' এই ইউনিটে চুক্তির দরকারি শব্দ আর Passiv একসাথে শিখবেন।",
+    "en": "In Germany tenancy agreements are long and written in legal language. They often use the passive: 'Die Miete wird am Monatsanfang bezahlt.' In this unit you learn the key contract words together with the passive."
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mietvertrag",
+     "pron_bn": "ডের মীটফেয়ারট্রাগ",
+     "bn": "ভাড়ার চুক্তি",
+     "en": "tenancy agreement, lease",
+     "gender": "m",
+     "plural": "die Mietverträge",
+     "example": {
+      "target": "Der Mietvertrag wurde für zwei Jahre abgeschlossen.",
+      "bn": "ভাড়ার চুক্তিটা দুই বছরের জন্য করা হয়েছিল।",
+      "en": "The tenancy agreement was signed for two years."
+     }
+    },
+    {
+     "id": "de-b1-u05-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kaltmiete",
+     "pron_bn": "ডি কাল্টমীটে",
+     "bn": "মূল ভাড়া (বিদ্যুৎ-পানি-হিটিং ছাড়া)",
+     "en": "basic rent (without utilities)",
+     "gender": "f",
+     "plural": "die Kaltmieten",
+     "example": {
+      "target": "Die Kaltmiete beträgt 600 Euro im Monat.",
+      "bn": "মূল ভাড়া মাসে ৬০০ ইউরো।",
+      "en": "The basic rent is 600 euros a month."
+     }
+    },
+    {
+     "id": "de-b1-u05-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Warmmiete",
+     "pron_bn": "ডি ভার্মমীটে",
+     "bn": "মোট ভাড়া (হিটিং ও অন্যান্য খরচসহ)",
+     "en": "total rent (including heating and utilities)",
+     "gender": "f",
+     "plural": "die Warmmieten",
+     "example": {
+      "target": "Mit Heizung und Wasser beträgt die Warmmiete 780 Euro.",
+      "bn": "হিটিং আর পানিসহ মোট ভাড়া ৭৮০ ইউরো।",
+      "en": "With heating and water the total rent is 780 euros."
+     }
+    },
+    {
+     "id": "de-b1-u05-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Strom",
+     "pron_bn": "ডের শট্রোম",
+     "bn": "বিদ্যুৎ",
+     "en": "electricity",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Strom ist nicht in der Miete enthalten.",
+      "bn": "বিদ্যুৎ ভাড়ার মধ্যে ধরা নেই।",
+      "en": "Electricity is not included in the rent."
+     }
+    },
+    {
+     "id": "de-b1-u05-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Heizung",
+     "pron_bn": "ডি হাইৎসুং",
+     "bn": "হিটার, ঘর গরমের ব্যবস্থা",
+     "en": "heating",
+     "gender": "f",
+     "plural": "die Heizungen",
+     "example": {
+      "target": "Im Winter läuft die Heizung fast den ganzen Tag.",
+      "bn": "শীতে হিটার প্রায় সারাদিন চলে।",
+      "en": "In winter the heating runs almost all day."
+     }
+    },
+    {
+     "id": "de-b1-u05-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Abrechnung",
+     "pron_bn": "ডি আপরেশনুং",
+     "bn": "হিসাবের বিবরণী (বছরের খরচের)",
+     "en": "statement, bill (annual)",
+     "gender": "f",
+     "plural": "die Abrechnungen",
+     "example": {
+      "target": "Mit der Abrechnung müssen wir noch 120 Euro bezahlen.",
+      "bn": "হিসাবের বিবরণী অনুযায়ী আমাদের আরও ১২০ ইউরো দিতে হবে।",
+      "en": "According to the statement we still have to pay 120 euros."
+     }
+    },
+    {
+     "id": "de-b1-u05-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schaden",
+     "pron_bn": "ডের শাডেন",
+     "bn": "ক্ষতি, নষ্ট হওয়া",
+     "en": "damage",
+     "gender": "m",
+     "plural": "die Schäden",
+     "example": {
+      "target": "Der Schaden in der Küche muss sofort gemeldet werden.",
+      "bn": "রান্নাঘরের ক্ষতির কথা সাথে সাথে জানাতে হবে।",
+      "en": "The damage in the kitchen must be reported immediately."
+     }
+    },
+    {
+     "id": "de-b1-u05-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Reparatur",
+     "pron_bn": "ডি রেপারাটুর",
+     "bn": "মেরামত",
+     "en": "repair",
+     "gender": "f",
+     "plural": "die Reparaturen",
+     "example": {
+      "target": "Die Reparatur wird vom Vermieter bezahlt.",
+      "bn": "মেরামতের খরচ বাড়িওয়ালা দেন।",
+      "en": "The repair is paid for by the landlord."
+     }
+    },
+    {
+     "id": "de-b1-u05-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Handwerker",
+     "pron_bn": "ডের হান্টভের্কার",
+     "bn": "মিস্ত্রি, কারিগর",
+     "en": "tradesman, workman",
+     "gender": "m",
+     "plural": "die Handwerker",
+     "example": {
+      "target": "Morgen kommt ein Handwerker und repariert das Fenster.",
+      "bn": "কাল একজন মিস্ত্রি এসে জানালাটা মেরামত করবেন।",
+      "en": "Tomorrow a workman is coming to repair the window."
+     }
+    },
+    {
+     "id": "de-b1-u05-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wohnungsübergabe",
+     "pron_bn": "ডি ভোনুংসঊবারগাবে",
+     "bn": "বাসা বুঝিয়ে দেওয়া/বুঝে নেওয়া",
+     "en": "handover of a flat",
+     "gender": "f",
+     "plural": "die Wohnungsübergaben",
+     "example": {
+      "target": "Bei der Wohnungsübergabe wird ein Protokoll geschrieben.",
+      "bn": "বাসা বুঝিয়ে দেওয়ার সময় একটা লিখিত বিবরণী তৈরি করা হয়।",
+      "en": "A report is written at the handover of the flat."
+     }
+    },
+    {
+     "id": "de-b1-u05-v11",
+     "type": "word",
+     "pos": "verb",
+     "target": "kündigen",
+     "pron_bn": "ক্যুন্ডিগেন",
+     "bn": "(চুক্তি) বাতিল করা, ছেড়ে দেওয়ার নোটিশ দেওয়া",
+     "en": "to give notice, to cancel",
+     "conj": {
+      "ich": "kündige",
+      "du": "kündigst",
+      "er": "kündigt",
+      "wir": "kündigen",
+      "ihr": "kündigt",
+      "sie_pl": "kündigen"
+     },
+     "forms": [
+      "gekündigt"
+     ],
+     "example": {
+      "target": "Wir müssen die Wohnung drei Monate vorher kündigen.",
+      "bn": "তিন মাস আগে বাসা ছাড়ার নোটিশ দিতে হবে।",
+      "en": "We have to give three months' notice on the flat."
+     }
+    },
+    {
+     "id": "de-b1-u05-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "enthalten",
+     "pron_bn": "এন্টহাল্টেন",
+     "bn": "অন্তর্ভুক্ত, ধরা আছে",
+     "en": "included",
+     "example": {
+      "target": "Ist das Internet in der Miete enthalten?",
+      "bn": "ইন্টারনেট কি ভাড়ার মধ্যে ধরা আছে?",
+      "en": "Is the internet included in the rent?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সমস্যা আর মেরামত",
+    "en": "Words: problems and repairs"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Rohr",
+     "pron_bn": "ডাস রোর",
+     "bn": "পাইপ",
+     "en": "pipe",
+     "gender": "n",
+     "plural": "die Rohre",
+     "example": {
+      "target": "Das Rohr in der Küche ist undicht.",
+      "bn": "রান্নাঘরের পাইপটা ফুটো।",
+      "en": "The pipe in the kitchen is leaking."
+     }
+    },
+    {
+     "id": "de-b1-u05-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schimmel",
+     "pron_bn": "ডের শিমেল",
+     "bn": "ছত্রাক, স্যাঁতসেঁতে দাগ",
+     "en": "mould",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Im Bad ist Schimmel an der Wand.",
+      "bn": "বাথরুমের দেয়ালে ছত্রাক জমেছে।",
+      "en": "There is mould on the wall in the bathroom."
+     }
+    },
+    {
+     "id": "de-b1-u05-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Steckdose",
+     "pron_bn": "ডি শটেকডোজে",
+     "bn": "বৈদ্যুতিক সকেট",
+     "en": "socket",
+     "gender": "f",
+     "plural": "die Steckdosen",
+     "example": {
+      "target": "Die Steckdose im Flur funktioniert nicht mehr.",
+      "bn": "করিডোরের সকেটটা আর কাজ করছে না।",
+      "en": "The socket in the hallway doesn't work any more."
+     }
+    },
+    {
+     "id": "de-b1-u05-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lärm",
+     "pron_bn": "ডের লেয়ার্ম",
+     "bn": "শব্দ, কোলাহল",
+     "en": "noise",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Lärm von der Baustelle beginnt schon um sieben Uhr.",
+      "bn": "নির্মাণস্থলের শব্দ সকাল সাতটা থেকেই শুরু হয়।",
+      "en": "The noise from the building site starts at seven o'clock."
+     }
+    },
+    {
+     "id": "de-b1-u05-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Wäsche",
+     "pron_bn": "ডি ভেশে",
+     "bn": "কাপড় (ধোয়ার)",
+     "en": "laundry",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Wäsche darf nicht im Treppenhaus hängen.",
+      "bn": "সিঁড়িঘরে কাপড় ঝোলানো যাবে না।",
+      "en": "Laundry may not hang in the stairwell."
+     }
+    },
+    {
+     "id": "de-b1-u05-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Hof",
+     "pron_bn": "ডের হোফ",
+     "bn": "উঠান",
+     "en": "courtyard",
+     "gender": "m",
+     "plural": "die Höfe",
+     "example": {
+      "target": "Die Fahrräder werden im Hof abgestellt.",
+      "bn": "সাইকেলগুলো উঠানে রাখা হয়।",
+      "en": "The bicycles are parked in the courtyard."
+     }
+    },
+    {
+     "id": "de-b1-u05-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "reparieren",
+     "pron_bn": "রেপারীরেন",
+     "bn": "মেরামত করা",
+     "en": "to repair",
+     "conj": {
+      "ich": "repariere",
+      "du": "reparierst",
+      "er": "repariert",
+      "wir": "reparieren",
+      "ihr": "repariert",
+      "sie_pl": "reparieren"
+     },
+     "forms": [
+      "repariert"
+     ],
+     "example": {
+      "target": "Wann wird die Heizung repariert?",
+      "bn": "হিটার কবে মেরামত করা হবে?",
+      "en": "When will the heating be repaired?"
+     }
+    },
+    {
+     "id": "de-b1-u05-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "melden",
+     "pron_bn": "মেল্ডেন",
+     "bn": "জানানো, রিপোর্ট করা",
+     "en": "to report",
+     "conj": {
+      "ich": "melde",
+      "du": "meldest",
+      "er": "meldet",
+      "wir": "melden",
+      "ihr": "meldet",
+      "sie_pl": "melden"
+     },
+     "forms": [
+      "gemeldet"
+     ],
+     "example": {
+      "target": "Ich habe den Schaden sofort beim Hausmeister gemeldet.",
+      "bn": "আমি ক্ষতির কথা সাথে সাথে হাউসমাইস্টারকে জানিয়েছি।",
+      "en": "I reported the damage to the caretaker immediately."
+     }
+    },
+    {
+     "id": "de-b1-u05-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "lüften",
+     "pron_bn": "ল্যুফটেন",
+     "bn": "জানালা খুলে বাতাস ঢোকানো",
+     "en": "to air, to ventilate",
+     "conj": {
+      "ich": "lüfte",
+      "du": "lüftest",
+      "er": "lüftet",
+      "wir": "lüften",
+      "ihr": "lüftet",
+      "sie_pl": "lüften"
+     },
+     "forms": [
+      "gelüftet"
+     ],
+     "example": {
+      "target": "Gegen Schimmel sollte man dreimal am Tag lüften.",
+      "bn": "ছত্রাক ঠেকাতে দিনে তিনবার জানালা খুলে বাতাস ঢোকানো উচিত।",
+      "en": "To prevent mould you should air the rooms three times a day."
+     }
+    },
+    {
+     "id": "de-b1-u05-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "stören",
+     "pron_bn": "শ্ট্যোরেন",
+     "bn": "বিরক্ত করা",
+     "en": "to disturb",
+     "conj": {
+      "ich": "störe",
+      "du": "störst",
+      "er": "stört",
+      "wir": "stören",
+      "ihr": "stört",
+      "sie_pl": "stören"
+     },
+     "forms": [
+      "gestört"
+     ],
+     "example": {
+      "target": "Entschuldigung, störe ich?",
+      "bn": "দুঃখিত, বিরক্ত করছি না তো?",
+      "en": "Sorry, am I disturbing you?"
+     }
+    },
+    {
+     "id": "de-b1-u05-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich ärgern",
+     "pron_bn": "জিশ এয়ার্গার্ন",
+     "bn": "রাগ করা, বিরক্ত হওয়া",
+     "en": "to be annoyed",
+     "conj": {
+      "ich": "ärgere mich",
+      "du": "ärgerst dich",
+      "er": "ärgert sich",
+      "wir": "ärgern uns",
+      "ihr": "ärgert euch",
+      "sie_pl": "ärgern sich"
+     },
+     "forms": [
+      "geärgert"
+     ],
+     "example": {
+      "target": "Ich ärgere mich über den Lärm in der Nacht.",
+      "bn": "রাতের শব্দে আমি বিরক্ত।",
+      "en": "I am annoyed about the noise at night."
+     }
+    },
+    {
+     "id": "de-b1-u05-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "undicht",
+     "pron_bn": "উনডিশট",
+     "bn": "ফুটো, পানি চুইয়ে পড়ে এমন",
+     "en": "leaking",
+     "example": {
+      "target": "Das Fenster ist undicht, deshalb ist es im Zimmer kalt.",
+      "bn": "জানালাটা ফাঁকা, তাই রুমে ঠান্ডা লাগে।",
+      "en": "The window lets in air, so it is cold in the room."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাসার আরও শব্দ",
+    "en": "Words: more home words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Baustelle",
+     "pron_bn": "ডি বাউশটেলে",
+     "bn": "নির্মাণস্থল",
+     "en": "building site",
+     "gender": "f",
+     "plural": "die Baustellen",
+     "example": {
+      "target": "Vor unserem Haus ist seit Monaten eine Baustelle.",
+      "bn": "আমাদের বাড়ির সামনে কয়েক মাস ধরে নির্মাণকাজ চলছে।",
+      "en": "There has been a building site in front of our house for months."
+     }
+    },
+    {
+     "id": "de-b1-u05-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Haustier",
+     "pron_bn": "ডাস হাউসটীর",
+     "bn": "পোষা প্রাণী",
+     "en": "pet",
+     "gender": "n",
+     "plural": "die Haustiere",
+     "example": {
+      "target": "In unserer Wohnung sind Haustiere erlaubt.",
+      "bn": "আমাদের বাসায় পোষা প্রাণী রাখা যায়।",
+      "en": "Pets are allowed in our flat."
+     }
+    },
+    {
+     "id": "de-b1-u05-e03",
+     "type": "word",
+     "pos": "verb",
+     "target": "betragen",
+     "pron_bn": "বেট্রাগেন",
+     "bn": "(পরিমাণ) হওয়া",
+     "en": "to amount to",
+     "conj": {
+      "ich": "betrage",
+      "du": "beträgst",
+      "er": "beträgt",
+      "wir": "betragen",
+      "ihr": "betragt",
+      "sie_pl": "betragen"
+     },
+     "forms": [
+      "betragen"
+     ],
+     "example": {
+      "target": "Die Miete beträgt 700 Euro im Monat.",
+      "bn": "ভাড়া মাসে ৭০০ ইউরো।",
+      "en": "The rent is 700 euros a month."
+     }
+    },
+    {
+     "id": "de-b1-u05-e04",
+     "type": "word",
+     "pos": "verb",
+     "target": "renovieren",
+     "pron_bn": "রেনোভীরেন",
+     "bn": "মেরামত করে নতুন করা",
+     "en": "to renovate",
+     "conj": {
+      "ich": "renoviere",
+      "du": "renovierst",
+      "er": "renoviert",
+      "wir": "renovieren",
+      "ihr": "renoviert",
+      "sie_pl": "renovieren"
+     },
+     "forms": [
+      "renoviert"
+     ],
+     "example": {
+      "target": "Wir renovieren im Sommer die Küche.",
+      "bn": "গ্রীষ্মে আমরা রান্নাঘরটা নতুন করে সাজাব।",
+      "en": "We are renovating the kitchen in the summer."
+     }
+    },
+    {
+     "id": "de-b1-u05-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "tropfen",
+     "pron_bn": "ট্রোপ্ফেন",
+     "bn": "টপটপ করে পড়া",
+     "en": "to drip",
+     "conj": {
+      "ich": "tropfe",
+      "du": "tropfst",
+      "er": "tropft",
+      "wir": "tropfen",
+      "ihr": "tropft",
+      "sie_pl": "tropfen"
+     },
+     "forms": [
+      "getropft"
+     ],
+     "example": {
+      "target": "Das Rohr tropft schon wieder.",
+      "bn": "পাইপটা আবার টপটপ করছে।",
+      "en": "The pipe is dripping again."
+     }
+    },
+    {
+     "id": "de-b1-u05-e06",
+     "type": "word",
+     "pos": "verb",
+     "target": "ändern",
+     "pron_bn": "এন্ডার্ন",
+     "bn": "বদলানো",
+     "en": "to change",
+     "conj": {
+      "ich": "ändere",
+      "du": "änderst",
+      "er": "ändert",
+      "wir": "ändern",
+      "ihr": "ändert",
+      "sie_pl": "ändern"
+     },
+     "forms": [
+      "geändert"
+     ],
+     "example": {
+      "target": "Der Vermieter will die Hausordnung ändern.",
+      "bn": "বাড়িওয়ালা বাড়ির নিয়ম বদলাতে চান।",
+      "en": "The landlord wants to change the house rules."
+     }
+    },
+    {
+     "id": "de-b1-u05-e07",
+     "type": "word",
+     "pos": "verb",
+     "target": "benutzen",
+     "pron_bn": "বেনুৎসেন",
+     "bn": "ব্যবহার করা",
+     "en": "to use",
+     "conj": {
+      "ich": "benutze",
+      "du": "benutzt",
+      "er": "benutzt",
+      "wir": "benutzen",
+      "ihr": "benutzt",
+      "sie_pl": "benutzen"
+     },
+     "forms": [
+      "benutzt"
+     ],
+     "example": {
+      "target": "Darf ich kurz Ihr Telefon benutzen?",
+      "bn": "আমি কি একটু আপনার ফোনটা ব্যবহার করতে পারি?",
+      "en": "May I use your phone for a moment?"
+     }
+    },
+    {
+     "id": "de-b1-u05-e08",
+     "type": "word",
+     "pos": "verb",
+     "target": "bauen",
+     "pron_bn": "বাউয়েন",
+     "bn": "তৈরি করা, বানানো",
+     "en": "to build",
+     "conj": {
+      "ich": "baue",
+      "du": "baust",
+      "er": "baut",
+      "wir": "bauen",
+      "ihr": "baut",
+      "sie_pl": "bauen"
+     },
+     "forms": [
+      "gebaut"
+     ],
+     "example": {
+      "target": "Die Stadt baut neue Wohnungen für Familien.",
+      "bn": "শহর কর্তৃপক্ষ পরিবারদের জন্য নতুন বাসা বানাচ্ছে।",
+      "en": "The city is building new flats for families."
+     }
+    },
+    {
+     "id": "de-b1-u05-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "neu",
+     "pron_bn": "নয়",
+     "bn": "নতুন",
+     "en": "new",
+     "example": {
+      "target": "Wir haben eine neue Wohnung im Zentrum.",
+      "bn": "শহরের কেন্দ্রে আমাদের একটা নতুন বাসা আছে।",
+      "en": "We have a new flat in the centre."
+     }
+    },
+    {
+     "id": "de-b1-u05-e10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "in Ordnung",
+     "pron_bn": "ইন অর্ডনুং",
+     "bn": "ঠিকঠাক, ঠিক আছে",
+     "en": "all right, in order",
+     "example": {
+      "target": "Bei der Wohnungsübergabe war alles in Ordnung.",
+      "bn": "বাসা বুঝিয়ে দেওয়ার সময় সব ঠিকঠাক ছিল।",
+      "en": "At the handover of the flat everything was in order."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: বাড়িওয়ালা আর প্রতিবেশীর সাথে",
+    "en": "Phrases: with the landlord and neighbours"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte einen Schaden melden.",
+     "pron_bn": "ইশ ম্যোশটে আইনেন শাডেন মেল্ডেন",
+     "bn": "আমি একটা ক্ষতির কথা জানাতে চাই।",
+     "en": "I would like to report some damage.",
+     "example": {
+      "target": "Guten Tag, ich möchte einen Schaden in meiner Wohnung melden.",
+      "bn": "শুভ দিন, আমি আমার বাসার একটা ক্ষতির কথা জানাতে চাই।",
+      "en": "Hello, I would like to report some damage in my flat."
+     }
+    },
+    {
+     "id": "de-b1-u05-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann kann jemand vorbeikommen?",
+     "pron_bn": "ভান কান ইয়েমান্ট ফোরবাইকমেন",
+     "bn": "কখন কেউ আসতে পারবেন?",
+     "en": "When can someone come by?",
+     "example": {
+      "target": "Die Heizung ist kaputt. Wann kann jemand vorbeikommen?",
+      "bn": "হিটারটা নষ্ট। কখন কেউ আসতে পারবেন?",
+      "en": "The heating is broken. When can someone come by?"
+     }
+    },
+    {
+     "id": "de-b1-u05-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das muss dringend repariert werden.",
+     "pron_bn": "ডাস মুস ড্রিঙেন্ট রেপারীর্ট ভের্ডেন",
+     "bn": "এটা জরুরিভাবে মেরামত করতে হবে।",
+     "en": "This has to be repaired urgently.",
+     "example": {
+      "target": "Das Rohr ist undicht, das muss dringend repariert werden.",
+      "bn": "পাইপটা ফুটো, এটা জরুরিভাবে মেরামত করতে হবে।",
+      "en": "The pipe is leaking; it has to be repaired urgently."
+     }
+    },
+    {
+     "id": "de-b1-u05-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie die Musik bitte leiser machen?",
+     "pron_bn": "ক্যোন্টেন জি ডী মুজীক বিটে লাইজার মাখেন",
+     "bn": "দয়া করে গানটা একটু আস্তে করবেন?",
+     "en": "Could you please turn the music down?",
+     "example": {
+      "target": "Es ist schon elf Uhr. Könnten Sie die Musik bitte leiser machen?",
+      "bn": "রাত এগারোটা বাজে। দয়া করে গানটা একটু আস্তে করবেন?",
+      "en": "It's already eleven o'clock. Could you please turn the music down?"
+     }
+    },
+    {
+     "id": "de-b1-u05-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich wollte mich vorstellen.",
+     "pron_bn": "ইশ ভোল্টে মিশ ফোরশটেলেন",
+     "bn": "আমি নিজের পরিচয় দিতে চেয়েছিলাম।",
+     "en": "I wanted to introduce myself.",
+     "example": {
+      "target": "Hallo, ich bin neu im Haus und wollte mich vorstellen.",
+      "bn": "হ্যালো, আমি এই বাড়িতে নতুন, নিজের পরিচয় দিতে চেয়েছিলাম।",
+      "en": "Hello, I'm new in the building and wanted to introduce myself."
+     }
+    },
+    {
+     "id": "de-b1-u05-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist mir sehr unangenehm.",
+     "pron_bn": "ডাস ইস্ট মীর জের উনআনগেনেম",
+     "bn": "এটা আমার জন্য খুব লজ্জার/অস্বস্তির।",
+     "en": "I'm very embarrassed about this.",
+     "example": {
+      "target": "Entschuldigung für den Lärm gestern, das ist mir sehr unangenehm.",
+      "bn": "গতকালের শব্দের জন্য দুঃখিত, এটা আমার জন্য খুব লজ্জার।",
+      "en": "Sorry about the noise yesterday; I'm very embarrassed about it."
+     }
+    },
+    {
+     "id": "de-b1-u05-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wir feiern am Samstag eine Party.",
+     "pron_bn": "ভীর ফাইয়ার্ন আম জামস্টাগ আইনে পার্টি",
+     "bn": "শনিবার আমরা একটা পার্টি করছি।",
+     "en": "We are having a party on Saturday.",
+     "example": {
+      "target": "Wir feiern am Samstag eine Party und bitten um Verständnis.",
+      "bn": "শনিবার আমরা একটা পার্টি করছি, আশা করি আপনারা বুঝবেন।",
+      "en": "We are having a party on Saturday and ask for your understanding."
+     }
+    },
+    {
+     "id": "de-b1-u05-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darf ich das Paket für Sie annehmen?",
+     "pron_bn": "ডার্ফ ইশ ডাস পাকেট ফ্যুর জি আননেমেন",
+     "bn": "আমি কি আপনার পার্সেলটা রেখে দিতে পারি?",
+     "en": "May I take the parcel for you?",
+     "example": {
+      "target": "Sie waren nicht da. Darf ich das Paket für Sie annehmen?",
+      "bn": "আপনি বাসায় ছিলেন না। আমি কি আপনার পার্সেলটা রেখে দিতে পারি?",
+      "en": "You weren't in. May I take the parcel for you?"
+     }
+    },
+    {
+     "id": "de-b1-u05-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wer ist für die Reinigung zuständig?",
+     "pron_bn": "ভের ইস্ট ফ্যুর ডী রাইনিগুং ৎসুশটেন্ডিগ",
+     "bn": "পরিষ্কারের দায়িত্বে কে?",
+     "en": "Who is responsible for the cleaning?",
+     "example": {
+      "target": "Das Treppenhaus ist schmutzig. Wer ist für die Reinigung zuständig?",
+      "bn": "সিঁড়িঘরটা নোংরা। পরিষ্কারের দায়িত্বে কে?",
+      "en": "The stairwell is dirty. Who is responsible for the cleaning?"
+     }
+    },
+    {
+     "id": "de-b1-u05-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das steht im Mietvertrag.",
+     "pron_bn": "ডাস শটেট ইম মীটফেয়ারট্রাগ",
+     "bn": "এটা ভাড়ার চুক্তিতে লেখা আছে।",
+     "en": "That is in the tenancy agreement.",
+     "example": {
+      "target": "Haustiere sind nicht erlaubt, das steht im Mietvertrag.",
+      "bn": "পোষা প্রাণী রাখা নিষেধ, এটা ভাড়ার চুক্তিতে লেখা আছে।",
+      "en": "Pets are not allowed; that is in the tenancy agreement."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: কী করা হয় — Passiv",
+    "en": "Sentences: what is done — the passive"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Müll wird jeden Dienstag abgeholt.",
+     "pron_bn": "ডের ম্যুল ভির্ট ইয়েডেন ডীনস্টাগ আপগেহোল্ট",
+     "bn": "প্রতি মঙ্গলবার ময়লা নিয়ে যাওয়া হয়।",
+     "en": "The rubbish is collected every Tuesday.",
+     "example": {
+      "target": "Der Müll wird jeden Dienstag früh abgeholt.",
+      "bn": "প্রতি মঙ্গলবার সকালে ময়লা নিয়ে যাওয়া হয়।",
+      "en": "The rubbish is collected early every Tuesday."
+     }
+    },
+    {
+     "id": "de-b1-u05-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Miete wird am Anfang des Monats bezahlt.",
+     "pron_bn": "ডী মীটে ভির্ট আম আনফাং ডেস মোনাটস বেৎসাল্ট",
+     "bn": "ভাড়া মাসের শুরুতে দেওয়া হয়।",
+     "en": "The rent is paid at the beginning of the month.",
+     "example": {
+      "target": "Die Miete wird am Anfang des Monats per Dauerauftrag bezahlt.",
+      "bn": "ভাড়া মাসের শুরুতে স্থায়ী নির্দেশে দেওয়া হয়।",
+      "en": "The rent is paid by standing order at the beginning of the month."
+     }
+    },
+    {
+     "id": "de-b1-u05-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Treppenhaus wird einmal pro Woche geputzt.",
+     "pron_bn": "ডাস ট্রেপেনহাউস ভির্ট আইনমাল প্রো ভোখে গেপুৎস্ট",
+     "bn": "সিঁড়িঘর সপ্তাহে একবার পরিষ্কার করা হয়।",
+     "en": "The stairwell is cleaned once a week.",
+     "example": {
+      "target": "Das Treppenhaus wird einmal pro Woche von einer Firma geputzt.",
+      "bn": "একটা কোম্পানি সপ্তাহে একবার সিঁড়িঘর পরিষ্কার করে।",
+      "en": "The stairwell is cleaned once a week by a company."
+     }
+    },
+    {
+     "id": "de-b1-u05-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Hier darf nicht geraucht werden.",
+     "pron_bn": "হীর ডার্ফ নিশট গেরাউখট ভের্ডেন",
+     "bn": "এখানে ধূমপান করা যাবে না।",
+     "en": "Smoking is not allowed here.",
+     "example": {
+      "target": "Im Haus und auf dem Balkon darf nicht geraucht werden.",
+      "bn": "বাড়ির ভেতরে আর বারান্দায় ধূমপান করা যাবে না।",
+      "en": "Smoking is not allowed in the building or on the balcony."
+     }
+    },
+    {
+     "id": "de-b1-u05-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Heizung muss vor dem Winter geprüft werden.",
+     "pron_bn": "ডী হাইৎসুং মুস ফোর ডেম ভিন্টার গেপ্র্যুফ্ট ভের্ডেন",
+     "bn": "শীতের আগে হিটার পরীক্ষা করতে হবে।",
+     "en": "The heating must be checked before the winter.",
+     "example": {
+      "target": "Die Heizung muss jedes Jahr vor dem Winter geprüft werden.",
+      "bn": "প্রতি বছর শীতের আগে হিটার পরীক্ষা করতে হবে।",
+      "en": "The heating must be checked every year before the winter."
+     }
+    },
+    {
+     "id": "de-b1-u05-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Zwischen 22 und 6 Uhr ist Nachtruhe.",
+     "pron_bn": "ৎসভিশেন ২২ উন্ট ৬ উর ইস্ট নাখটরুয়ে",
+     "bn": "রাত ২২টা থেকে সকাল ৬টা পর্যন্ত রাতের নীরবতা।",
+     "en": "Night-time quiet hours are from 22 to 6 o'clock.",
+     "example": {
+      "target": "Bitte denken Sie daran: Zwischen 22 und 6 Uhr ist Nachtruhe.",
+      "bn": "দয়া করে মনে রাখবেন: রাত ২২টা থেকে সকাল ৬টা পর্যন্ত রাতের নীরবতা।",
+      "en": "Please remember: night-time quiet hours are from 22 to 6 o'clock."
+     }
+    },
+    {
+     "id": "de-b1-u05-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Unsere Nachbarn haben sich über die Musik beschwert.",
+     "pron_bn": "উনজেরে নাখবার্ন হাবেন জিশ ঊবার ডী মুজীক বেশভের্ট",
+     "bn": "আমাদের প্রতিবেশীরা গান নিয়ে অভিযোগ করেছেন।",
+     "en": "Our neighbours complained about the music.",
+     "example": {
+      "target": "Unsere Nachbarn haben sich gestern über die laute Musik beschwert.",
+      "bn": "আমাদের প্রতিবেশীরা গতকাল জোরে গান নিয়ে অভিযোগ করেছেন।",
+      "en": "Our neighbours complained yesterday about the loud music."
+     }
+    },
+    {
+     "id": "de-b1-u05-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Kaution bekommen Sie nach dem Auszug zurück.",
+     "pron_bn": "ডী কাউৎসিওন বেকমেন জি নাখ ডেম আউসৎসুগ ৎসুর্যুক",
+     "bn": "বাসা ছাড়ার পরে আপনি জামানত ফেরত পাবেন।",
+     "en": "You get the deposit back after moving out.",
+     "example": {
+      "target": "Die Kaution bekommen Sie nach dem Auszug zurück, wenn alles in Ordnung ist.",
+      "bn": "সব ঠিক থাকলে বাসা ছাড়ার পরে আপনি জামানত ফেরত পাবেন।",
+      "en": "You get the deposit back after moving out if everything is in order."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Passiv Präsens — wird + Partizip",
+    "en": "Grammar: present passive — wird + participle"
+   },
+   "explain": {
+    "bn": "১) Aktiv-এ কর্তা কাজ করে: Der Hausmeister repariert die Heizung। Passiv-এ কাজটাই মূল — কে করছে, তা জরুরি নয়: Die Heizung wird repariert। (হিটার মেরামত করা হচ্ছে।)\n২) গঠন: werden (২ নম্বর স্থানে) + Partizip II (শেষে)। ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden: Die Fenster werden geputzt।\n৩) কে করছে বলতে চাইলে von + Dativ: Die Heizung wird vom Hausmeister repariert। জিনিস বা কারণ হলে durch: Das Haus wird durch den Sturm beschädigt।\n৪) মোডাল ক্রিয়ার সাথে: মোডাল (২ নম্বর স্থানে) + Partizip + werden (শেষে): Das Rohr muss repariert werden। Hier darf nicht geraucht werden। নিয়ম আর নির্দেশনায় এটা খুব বেশি দেখা যায়।\n৫) ভাড়ার চুক্তি, বাড়ির নিয়ম আর অফিসের চিঠিতে Passiv-ই বেশি থাকে, কারণ সেখানে কাজটা জরুরি, মানুষ নয়।",
+    "en": "1) In the active the subject does the action: Der Hausmeister repariert die Heizung. In the passive the action is the focus — who does it does not matter: Die Heizung wird repariert. (The heating is being repaired.)\n2) Form: werden (position 2) + past participle (at the end). ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden: Die Fenster werden geputzt.\n3) To say who does it, use von + dative: Die Heizung wird vom Hausmeister repariert. For a thing or cause, use durch: Das Haus wird durch den Sturm beschädigt.\n4) With modal verbs: modal (position 2) + participle + werden (at the end): Das Rohr muss repariert werden. Hier darf nicht geraucht werden. This is very common in rules and instructions.\n5) Tenancy agreements, house rules and official letters use the passive a lot, because the action matters there, not the person."
+   },
+   "table": [
+    [
+     "Aktiv",
+     "Passiv"
+    ],
+    [
+     "Der Hausmeister repariert die Heizung.",
+     "Die Heizung wird repariert."
+    ],
+    [
+     "Man putzt die Fenster.",
+     "Die Fenster werden geputzt."
+    ],
+    [
+     "Man muss das Rohr reparieren.",
+     "Das Rohr muss repariert werden."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u05-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wird + Partizip",
+     "pron_bn": "ভির্ট + পার্টিৎসিপ",
+     "bn": "কাজের বাক্য: wird, আর Partizip বাক্যের একদম শেষে",
+     "en": "passive: wird … + participle at the end",
+     "example": {
+      "target": "Die Wohnung wird jedes Jahr renoviert.",
+      "bn": "বাসাটা প্রতি বছর নতুন করে সাজানো হয়।",
+      "en": "The flat is renovated every year."
+     }
+    },
+    {
+     "id": "de-b1-u05-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "werden + Partizip (Plural)",
+     "pron_bn": "ভের্ডেন + পার্টিৎসিপ (প্লুরাল)",
+     "bn": "বহুবচনে werden ব্যবহার হয়",
+     "en": "plural: werden",
+     "example": {
+      "target": "Die Mülltonnen werden am Montag abgeholt.",
+      "bn": "ময়লার ড্রামগুলো সোমবার নিয়ে যাওয়া হয়।",
+      "en": "The bins are collected on Monday."
+     }
+    },
+    {
+     "id": "de-b1-u05-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "von + Dativ (wer?)",
+     "pron_bn": "ফোন + ডাটিফ (ভের)",
+     "bn": "কে কাজটা করছে, তা বলতে von আর Dativ",
+     "en": "who does it: von + dative",
+     "example": {
+      "target": "Das Fenster wird von einem Handwerker repariert.",
+      "bn": "জানালাটা একজন মিস্ত্রি মেরামত করছেন।",
+      "en": "The window is being repaired by a workman."
+     }
+    },
+    {
+     "id": "de-b1-u05-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "muss … werden",
+     "pron_bn": "মুস … ভের্ডেন",
+     "bn": "মোডাল ক্রিয়ার সাথে কাজের বাক্য: শেষে Partizip আর werden",
+     "en": "modal + participle + werden",
+     "example": {
+      "target": "Die Kaution muss vor dem Umzug bezahlt werden.",
+      "bn": "বাসায় ওঠার আগে জামানত দিতে হবে।",
+      "en": "The deposit must be paid before the move."
+     }
+    },
+    {
+     "id": "de-b1-u05-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "darf nicht … werden",
+     "pron_bn": "ডার্ফ নিশট … ভের্ডেন",
+     "bn": "নিষেধ বোঝাতে darf nicht, আর শেষে Partizip ও werden",
+     "en": "not allowed: darf nicht + participle + werden",
+     "example": {
+      "target": "Im Hof darf nicht gegrillt werden.",
+      "bn": "উঠানে বারবিকিউ করা যাবে না।",
+      "en": "Barbecuing is not allowed in the courtyard."
+     }
+    },
+    {
+     "id": "de-b1-u05-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "man putzt – es wird geputzt",
+     "pron_bn": "মান পুৎস্ট - এস ভির্ট গেপুৎস্ট",
+     "bn": "কর্তার বাক্য (man) থেকে কাজের বাক্য (wird + Partizip)",
+     "en": "from active (man) to passive (wird + participle)",
+     "example": {
+      "target": "Die Tür wird jeden Abend um zehn Uhr abgeschlossen.",
+      "bn": "প্রতি সন্ধ্যায় দশটায় দরজা তালা দেওয়া হয়।",
+      "en": "The door is locked at ten o'clock every evening."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u05-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "werden-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of werden."
+     },
+     "explain": {
+      "bn": "die Heizung (একবচন) → wird।",
+      "en": "die Heizung (singular) → wird."
+     },
+     "target": "Die Heizung ___ morgen repariert.",
+     "answer": "wird"
+    },
+    {
+     "id": "de-b1-u05-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "werden-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of werden."
+     },
+     "explain": {
+      "bn": "die Fenster (বহুবচন) → werden।",
+      "en": "die Fenster (plural) → werden."
+     },
+     "target": "Die Fenster ___ einmal im Monat geputzt.",
+     "answer": "werden"
+    },
+    {
+     "id": "de-b1-u05-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক বাক্যটি বেছে নিন।",
+      "en": "Choose the correct sentence."
+     },
+     "explain": {
+      "bn": "মোডাল + Partizip + werden শেষে।",
+      "en": "modal + participle + werden at the end."
+     },
+     "options": [
+      "Die Miete muss pünktlich bezahlt werden.",
+      "Die Miete muss werden pünktlich bezahlt.",
+      "Die Miete wird pünktlich bezahlen müssen."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u05-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "wird (২ নম্বর স্থানে) + abgeholt (শেষে)।",
+      "en": "wird (position 2) + abgeholt (at the end)."
+     },
+     "answer": [
+      "Der",
+      "Müll",
+      "wird",
+      "am",
+      "Montag",
+      "abgeholt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u05-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: বাড়ির নিয়ম",
+    "en": "Reading: house rules"
+   },
+   "text": {
+    "target": "Hausordnung – Haus Lindenstraße 12\n1. Ruhezeiten: Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit. In dieser Zeit darf keine laute Musik gespielt werden. Auch Waschmaschinen sollten nachts nicht benutzt werden.\n2. Treppenhaus: Das Treppenhaus wird jeden Freitag von einer Firma geputzt. Fahrräder, Schuhe und Kinderwagen dürfen dort nicht abgestellt werden, weil der Weg im Notfall frei sein muss.\n3. Müll: Der Müll wird getrennt. Papier, Plastik und Biomüll kommen in die richtigen Tonnen im Hof. Große Möbel werden nur nach Anmeldung bei der Stadt abgeholt.\n4. Schäden: Schäden in der Wohnung oder im Haus müssen sofort beim Hausmeister, Herrn Krüger, gemeldet werden. Bei Wasserschäden am Wochenende rufen Sie bitte die Notrufnummer im Eingang an.\n5. Grillen: Auf den Balkonen darf nicht mit Holzkohle gegrillt werden. Ein Elektrogrill ist erlaubt.\nVielen Dank für Ihre Rücksicht – so wohnen alle gut zusammen!",
+    "bn": "বাড়ির নিয়ম – লিন্ডেনস্ট্রাসে ১২ নম্বর বাড়ি\n১. নীরবতার সময়: রাত ২২টা থেকে সকাল ৬টা আর রবিবার নীরবতার সময়। এই সময়ে জোরে গান বাজানো যাবে না। রাতে ওয়াশিং মেশিনও না চালানো উচিত।\n২. সিঁড়িঘর: প্রতি শুক্রবার একটা কোম্পানি সিঁড়িঘর পরিষ্কার করে। সেখানে সাইকেল, জুতা আর বাচ্চার গাড়ি রাখা যাবে না, কারণ জরুরি অবস্থায় পথ খালি থাকতে হবে।\n৩. ময়লা: ময়লা আলাদা করা হয়। কাগজ, প্লাস্টিক আর জৈব ময়লা উঠানের সঠিক ড্রামে যায়। বড় আসবাব শুধু শহর কর্তৃপক্ষের কাছে নাম লেখানোর পরে নিয়ে যাওয়া হয়।\n৪. ক্ষতি: বাসায় বা বাড়িতে কোনো ক্ষতি হলে সাথে সাথে হাউসমাইস্টার হের ক্রুগারকে জানাতে হবে। সপ্তাহান্তে পানির ক্ষতি হলে দয়া করে প্রবেশপথে লেখা জরুরি নম্বরে ফোন করুন।\n৫. বারবিকিউ: বারান্দায় কাঠকয়লা দিয়ে বারবিকিউ করা যাবে না। বৈদ্যুতিক গ্রিল চলবে।\nঅন্যের কথা ভাবার জন্য অনেক ধন্যবাদ – এভাবে সবাই মিলে ভালো থাকি!",
+    "en": "House rules – Lindenstraße 12\n1. Quiet hours: from 22:00 to 6:00 and on Sundays are quiet hours. During this time no loud music may be played. Washing machines should not be used at night either.\n2. Stairwell: the stairwell is cleaned every Friday by a company. Bicycles, shoes and prams may not be left there, because the way must be clear in an emergency.\n3. Rubbish: rubbish is separated. Paper, plastic and organic waste go into the right bins in the courtyard. Large furniture is only collected after registering with the city.\n4. Damage: damage in the flat or the building must be reported immediately to the caretaker, Mr Krüger. For water damage at the weekend please call the emergency number in the entrance.\n5. Barbecues: no charcoal barbecues on the balconies. An electric grill is allowed.\nThank you for your consideration – this way everyone lives well together!"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rücksicht",
+     "pron_bn": "ডি র্যুকজিশট",
+     "bn": "অন্যের কথা ভাবা, বিবেচনা",
+     "en": "consideration",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Bitte nehmen Sie Rücksicht auf die Nachbarn.",
+      "bn": "দয়া করে প্রতিবেশীদের কথা ভাবুন।",
+      "en": "Please be considerate towards the neighbours."
+     }
+    },
+    {
+     "id": "de-b1-u05-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Notrufnummer",
+     "pron_bn": "ডি নোটরুফনুমার",
+     "bn": "জরুরি ফোন নম্বর",
+     "en": "emergency number",
+     "gender": "f",
+     "plural": "die Notrufnummern",
+     "example": {
+      "target": "Die Notrufnummer hängt im Eingang.",
+      "bn": "জরুরি ফোন নম্বরটা প্রবেশপথে টাঙানো আছে।",
+      "en": "The emergency number is on the wall in the entrance."
+     }
+    },
+    {
+     "id": "de-b1-u05-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "abstellen",
+     "pron_bn": "আপশটেলেন",
+     "bn": "(কোথাও) রেখে দেওয়া, পার্ক করা",
+     "en": "to put down, to park",
+     "conj": {
+      "ich": "stelle ab",
+      "du": "stellst ab",
+      "er": "stellt ab",
+      "wir": "stellen ab",
+      "ihr": "stellt ab",
+      "sie_pl": "stellen ab"
+     },
+     "forms": [
+      "abgestellt"
+     ],
+     "example": {
+      "target": "Wo kann ich mein Fahrrad abstellen?",
+      "bn": "আমার সাইকেলটা কোথায় রাখতে পারি?",
+      "en": "Where can I leave my bicycle?"
+     }
+    },
+    {
+     "id": "de-b1-u05-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "grillen",
+     "pron_bn": "গ্রিলেন",
+     "bn": "বারবিকিউ করা",
+     "en": "to barbecue",
+     "conj": {
+      "ich": "grille",
+      "du": "grillst",
+      "er": "grillt",
+      "wir": "grillen",
+      "ihr": "grillt",
+      "sie_pl": "grillen"
+     },
+     "forms": [
+      "gegrillt"
+     ],
+     "example": {
+      "target": "Im Sommer grillen wir oft im Park.",
+      "bn": "গ্রীষ্মে আমরা প্রায়ই পার্কে বারবিকিউ করি।",
+      "en": "In summer we often have barbecues in the park."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u05-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "শুক্রবার বাসিন্দারা নিজেরাই সিঁড়িঘর পরিষ্কার করেন।",
+      "en": "On Fridays the residents clean the stairwell themselves."
+     },
+     "explain": {
+      "bn": "wird jeden Freitag von einer Firma geputzt — একটা কোম্পানি করে।",
+      "en": "wird jeden Freitag von einer Firma geputzt — a company does it."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u05-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সিঁড়িঘরে সাইকেল রাখা যাবে না কেন?",
+      "en": "Why may bicycles not be left in the stairwell?"
+     },
+     "explain": {
+      "bn": "weil der Weg im Notfall frei sein muss।",
+      "en": "weil der Weg im Notfall frei sein muss."
+     },
+     "options": [
+      "Weil sie schmutzig sind.",
+      "Weil der Weg im Notfall frei sein muss.",
+      "Weil die Firma dort putzt."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u05-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বারান্দায় কী চলবে?",
+      "en": "What is allowed on the balcony?"
+     },
+     "explain": {
+      "bn": "Ein Elektrogrill ist erlaubt।",
+      "en": "Ein Elektrogrill ist erlaubt."
+     },
+     "options": [
+      "ein Holzkohlegrill",
+      "ein Elektrogrill",
+      "laute Musik am Sonntag"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u05-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: হাউসমাইস্টারকে ফোন",
+    "en": "Listening: calling the caretaker"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Krüger, Hausverwaltung, guten Tag.",
+     "bn": "ক্রুগার, বাড়ি ব্যবস্থাপনা, শুভ দিন।",
+     "en": "Krüger, property management, hello."
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag, Herr Krüger, hier ist Ruma Begum aus dem dritten Stock. In meiner Küche tropft Wasser von der Decke.",
+     "bn": "শুভ দিন, হের ক্রুগার, আমি চারতলার রুমা বেগম। আমার রান্নাঘরে ছাদ থেকে পানি টপটপ করে পড়ছে।",
+     "en": "Hello, Mr Krüger, this is Ruma Begum from the third floor. Water is dripping from the ceiling in my kitchen."
+    },
+    {
+     "spk": "A",
+     "text": "Oh, das ist dringend. Wahrscheinlich ist ein Rohr in der Wohnung über Ihnen undicht.",
+     "bn": "ওহ, এটা জরুরি। সম্ভবত আপনার ওপরের বাসায় একটা পাইপ ফুটো।",
+     "en": "Oh, that's urgent. Probably a pipe in the flat above you is leaking."
+    },
+    {
+     "spk": "B",
+     "text": "Was soll ich jetzt machen?",
+     "bn": "আমি এখন কী করব?",
+     "en": "What should I do now?"
+    },
+    {
+     "spk": "A",
+     "text": "Stellen Sie bitte einen Eimer unter die Stelle und schalten Sie in der Küche den Strom aus. Ich komme in einer halben Stunde vorbei.",
+     "bn": "দয়া করে জায়গাটার নিচে একটা বালতি রাখুন আর রান্নাঘরের বিদ্যুৎ বন্ধ করে দিন। আমি আধা ঘণ্টার মধ্যে আসছি।",
+     "en": "Please put a bucket under the spot and switch off the electricity in the kitchen. I'll come by in half an hour."
+    },
+    {
+     "spk": "B",
+     "text": "Vielen Dank! Muss ich die Reparatur bezahlen?",
+     "bn": "অনেক ধন্যবাদ! মেরামতের খরচ কি আমাকে দিতে হবে?",
+     "en": "Thank you very much! Do I have to pay for the repair?"
+    },
+    {
+     "spk": "A",
+     "text": "Nein, keine Sorge. Das wird von der Versicherung bezahlt.",
+     "bn": "না, চিন্তা করবেন না। এটা বিমা থেকে দেওয়া হবে।",
+     "en": "No, don't worry. That will be paid by the insurance."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u05-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Decke",
+     "pron_bn": "ডি ডেকে",
+     "bn": "ছাদ (ঘরের ভেতরের); কম্বল",
+     "en": "ceiling; blanket",
+     "gender": "f",
+     "plural": "die Decken",
+     "example": {
+      "target": "Von der Decke tropft Wasser.",
+      "bn": "ছাদ থেকে পানি পড়ছে।",
+      "en": "Water is dripping from the ceiling."
+     }
+    },
+    {
+     "id": "de-b1-u05-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Eimer",
+     "pron_bn": "ডের আইমার",
+     "bn": "বালতি",
+     "en": "bucket",
+     "gender": "m",
+     "plural": "die Eimer",
+     "example": {
+      "target": "Stellen Sie einen Eimer unter das Rohr.",
+      "bn": "পাইপের নিচে একটা বালতি রাখুন।",
+      "en": "Put a bucket under the pipe."
+     }
+    },
+    {
+     "id": "de-b1-u05-h03",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausschalten",
+     "pron_bn": "আউসশাল্টেন",
+     "bn": "বন্ধ করা (সুইচ)",
+     "en": "to switch off",
+     "conj": {
+      "ich": "schalte aus",
+      "du": "schaltest aus",
+      "er": "schaltet aus",
+      "wir": "schalten aus",
+      "ihr": "schaltet aus",
+      "sie_pl": "schalten aus"
+     },
+     "forms": [
+      "ausgeschaltet"
+     ],
+     "example": {
+      "target": "Bitte schalten Sie das Licht aus, wenn Sie gehen.",
+      "bn": "যাওয়ার সময় দয়া করে বাতি বন্ধ করে দিন।",
+      "en": "Please switch off the light when you leave."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u05-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রুমা বেগমের সমস্যা কী?",
+      "en": "Listen: what is Ruma Begum's problem?"
+     },
+     "explain": {
+      "bn": "Wasser tropft von der Decke = ছাদ থেকে পানি পড়ছে।",
+      "en": "Wasser tropft von der Decke = water is dripping from the ceiling."
+     },
+     "tts": "In meiner Küche tropft Wasser von der Decke.",
+     "options": [
+      "Die Heizung ist kalt.",
+      "Wasser tropft von der Decke.",
+      "Der Strom ist weg."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u05-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হাউসমাইস্টার কী করতে বলছেন?",
+      "en": "Listen: what does the caretaker tell her to do?"
+     },
+     "explain": {
+      "bn": "একটা বালতি রাখুন আর বিদ্যুৎ বন্ধ করুন।",
+      "en": "Put a bucket under it and switch off the electricity."
+     },
+     "tts": "Stellen Sie bitte einen Eimer unter die Stelle und schalten Sie in der Küche den Strom aus.",
+     "options": [
+      "Die Polizei anrufen.",
+      "Einen Eimer hinstellen und den Strom ausschalten.",
+      "Die Wohnung verlassen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u05-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মেরামতের খরচ কে দেবে?",
+      "en": "Listen: who will pay for the repair?"
+     },
+     "explain": {
+      "bn": "von der Versicherung = বিমা।",
+      "en": "von der Versicherung = the insurance."
+     },
+     "tts": "Nein, keine Sorge. Das wird von der Versicherung bezahlt.",
+     "options": [
+      "Frau Begum",
+      "der Nachbar",
+      "die Versicherung"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u05-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বাড়িওয়ালাকে ক্ষতির খবর",
+    "en": "Writing: reporting damage to the landlord"
+   },
+   "task": {
+    "bn": "আপনার বাসার বাথরুমে ছত্রাক জমেছে আর জানালা ঠিকমতো বন্ধ হয় না। বাড়িওয়ালাকে চিঠি লিখুন (৭০–৯০ শব্দ): (১) কী সমস্যা আর কবে থেকে, (২) আপনি নিজে কী করেছেন, (৩) কী করা দরকার (Passiv দিয়ে: muss repariert werden), (৪) কখন মিস্ত্রি আসতে পারেন।",
+    "en": "There is mould in your bathroom and the window doesn't close properly. Write to your landlord (70–90 words): (1) what the problem is and since when, (2) what you have done yourself, (3) what needs to be done (with the passive: muss repariert werden), (4) when a workman can come."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "sehr geehrter"
+     ],
+     "bn": "সম্মানসূচক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "schimmel",
+      "fenster",
+      "undicht",
+      "schaden"
+     ],
+     "bn": "সমস্যার কথা লিখেছেন",
+     "en": "You described the problem"
+    },
+    {
+     "any": [
+      "seit"
+     ],
+     "bn": "কবে থেকে লিখেছেন",
+     "en": "You said since when"
+    },
+    {
+     "any": [
+      "gelüftet",
+      "lüfte",
+      "geputzt",
+      "versucht"
+     ],
+     "bn": "নিজে কী করেছেন লিখেছেন",
+     "en": "You said what you have done"
+    },
+    {
+     "any": [
+      "repariert werden",
+      "gemacht werden",
+      "geprüft werden",
+      "erneuert werden"
+     ],
+     "bn": "Passiv ব্যবহার করেছেন",
+     "en": "You used the passive"
+    },
+    {
+     "any": [
+      "vormittag",
+      "nachmittag",
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "jederzeit",
+      "zu hause"
+     ],
+     "bn": "মিস্ত্রি কখন আসতে পারেন লিখেছেন",
+     "en": "You said when a workman can come"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrter Herr Schneider, seit drei Wochen ist im Badezimmer Schimmel an der Wand. Ich lüfte jeden Tag dreimal und habe die Wand schon geputzt, aber der Schimmel kommt immer wieder. Außerdem schließt das Fenster im Schlafzimmer nicht richtig, deshalb ist es nachts sehr kalt. Ich glaube, das Fenster muss repariert werden, und die Wand muss von einem Fachmann geprüft werden. Ein Handwerker kann gern am Dienstag oder Donnerstag nachmittags kommen, da bin ich zu Hause. Mit freundlichen Grüßen, Habib Rahman",
+    "bn": "সম্মানিত হের শ্নাইডার, তিন সপ্তাহ ধরে বাথরুমের দেয়ালে ছত্রাক জমেছে। আমি প্রতিদিন তিনবার জানালা খুলে বাতাস ঢোকাই আর দেয়ালটা পরিষ্কারও করেছি, কিন্তু ছত্রাক বারবার ফিরে আসে। তাছাড়া শোবার ঘরের জানালা ঠিকমতো বন্ধ হয় না, তাই রাতে খুব ঠান্ডা লাগে। আমার মনে হয় জানালাটা মেরামত করা দরকার, আর দেয়ালটা একজন বিশেষজ্ঞকে দিয়ে পরীক্ষা করানো দরকার। মঙ্গল বা বৃহস্পতিবার বিকেলে একজন মিস্ত্রি আসতে পারেন, তখন আমি বাসায় থাকি। শুভেচ্ছাসহ, হাবিব রহমান",
+    "en": "Dear Mr Schneider, for three weeks there has been mould on the bathroom wall. I air the room three times a day and have already cleaned the wall, but the mould keeps coming back. In addition, the bedroom window doesn't close properly, so it is very cold at night. I think the window needs to be repaired, and the wall needs to be checked by a specialist. A workman is welcome to come on Tuesday or Thursday afternoon; I am at home then. Kind regards, Habib Rahman"
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Seit drei Wochen ist Schimmel im Bad.",
+     "pron_bn": "জাইট ড্রাই ভোখেন ইস্ট শিমেল ইম বাড",
+     "bn": "তিন সপ্তাহ ধরে বাথরুমে ছত্রাক।",
+     "en": "There has been mould in the bathroom for three weeks.",
+     "example": {
+      "target": "Seit drei Wochen ist Schimmel im Bad, obwohl ich jeden Tag lüfte.",
+      "bn": "প্রতিদিন বাতাস ঢোকালেও তিন সপ্তাহ ধরে বাথরুমে ছত্রাক।",
+      "en": "There has been mould in the bathroom for three weeks, although I air it every day."
+     }
+    },
+    {
+     "id": "de-b1-u05-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein Handwerker kann gern am Dienstag kommen.",
+     "pron_bn": "আইন হান্টভের্কার কান গের্ন আম ডীনস্টাগ কমেন",
+     "bn": "একজন মিস্ত্রি মঙ্গলবার আসতে পারেন।",
+     "en": "A workman is welcome to come on Tuesday.",
+     "example": {
+      "target": "Ein Handwerker kann gern am Dienstag nach drei Uhr kommen.",
+      "bn": "একজন মিস্ত্রি মঙ্গলবার তিনটার পরে আসতে পারেন।",
+      "en": "A workman is welcome to come on Tuesday after three o'clock."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u05-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: প্রতিবেশীর সাথে সমস্যা মেটানো",
+    "en": "Speaking: solving a problem with a neighbour"
+   },
+   "task": {
+    "bn": "আপনার প্রতিবেশী প্রায় প্রতি রাতে দেরিতে জোরে গান বাজান। মাইক চেপে তাঁর সাথে ভদ্রভাবে কথা বলুন: (১) নিজের পরিচয় দিন, (২) সমস্যাটা বলুন, (৩) কেন এটা আপনার জন্য কঠিন (weil …), (৪) একটা সমাধান প্রস্তাব করুন।",
+    "en": "Your neighbour plays loud music late almost every night. Hold the mic and talk to them politely: (1) introduce yourself, (2) explain the problem, (3) why it is hard for you (weil …), (4) suggest a solution."
+   },
+   "checks": [
+    {
+     "any": [
+      "ich wohne",
+      "ich bin",
+      "nachbar",
+      "nachbarin"
+     ],
+     "bn": "নিজের পরিচয় দিয়েছেন",
+     "en": "You introduced yourself"
+    },
+    {
+     "any": [
+      "musik",
+      "laut",
+      "lärm"
+     ],
+     "bn": "সমস্যাটা বলেছেন",
+     "en": "You explained the problem"
+    },
+    {
+     "any": [
+      "weil",
+      "denn"
+     ],
+     "bn": "কারণ বলেছেন",
+     "en": "You gave a reason"
+    },
+    {
+     "any": [
+      "könnten sie",
+      "vielleicht",
+      "wäre es möglich",
+      "leiser"
+     ],
+     "bn": "সমাধান/অনুরোধ করেছেন",
+     "en": "You suggested a solution or asked politely"
+    }
+   ],
+   "model": {
+    "target": "Guten Abend, entschuldigen Sie die Störung. Ich bin Ihre Nachbarin aus dem zweiten Stock. Ich wollte Sie freundlich bitten: In den letzten Tagen war die Musik nachts oft sehr laut. Das ist für mich schwierig, weil ich um fünf Uhr aufstehen muss. Könnten Sie die Musik nach zehn Uhr bitte etwas leiser machen? Am Wochenende ist das natürlich nicht so schlimm.",
+    "bn": "শুভ সন্ধ্যা, বিরক্ত করার জন্য দুঃখিত। আমি তিনতলায় আপনার প্রতিবেশী। আপনাকে বিনীতভাবে একটা অনুরোধ করতে চেয়েছিলাম: গত কয়েক দিন রাতে গান প্রায়ই খুব জোরে ছিল। এটা আমার জন্য কঠিন, কারণ আমাকে ভোর পাঁচটায় উঠতে হয়। দয়া করে দশটার পরে গানটা একটু আস্তে করবেন? সপ্তাহান্তে অবশ্য এটা অত সমস্যা নয়।",
+    "en": "Good evening, sorry to disturb you. I am your neighbour from the second floor. I wanted to ask you kindly: over the last few days the music has often been very loud at night. That is difficult for me because I have to get up at five o'clock. Could you please turn the music down a little after ten o'clock? At the weekend it's of course not so bad."
+   },
+   "items": [
+    {
+     "id": "de-b1-u05-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Entschuldigen Sie die Störung.",
+     "pron_bn": "এন্টশুল্ডিগেন জি ডী শ্ট্যোরুং",
+     "bn": "বিরক্ত করার জন্য দুঃখিত।",
+     "en": "Sorry to disturb you.",
+     "example": {
+      "target": "Entschuldigen Sie die Störung, haben Sie kurz Zeit?",
+      "bn": "বিরক্ত করার জন্য দুঃখিত, একটু সময় হবে?",
+      "en": "Sorry to disturb you; do you have a moment?"
+     }
+    },
+    {
+     "id": "de-b1-u05-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist für mich schwierig, weil ich früh aufstehen muss.",
+     "pron_bn": "ডাস ইস্ট ফ্যুর মিশ শ্ভীরিশ, ভাইল ইশ ফ্র্যু আউফশটেয়েন মুস",
+     "bn": "এটা আমার জন্য কঠিন, কারণ আমাকে সকালে উঠতে হয়।",
+     "en": "That is difficult for me because I have to get up early.",
+     "example": {
+      "target": "Das ist für mich schwierig, weil ich jeden Tag früh aufstehen muss.",
+      "bn": "এটা আমার জন্য কঠিন, কারণ আমাকে প্রতিদিন সকালে উঠতে হয়।",
+      "en": "That is difficult for me because I have to get up early every day."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u05-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Warmmiete' মানে কী?",
+     "en": "What does 'die Warmmiete' mean?"
+    },
+    "explain": {
+     "bn": "Warmmiete = হিটিং ও অন্যান্য খরচসহ মোট ভাড়া।",
+     "en": "Warmmiete = total rent including heating and utilities."
+    },
+    "options": [
+     "মোট ভাড়া / total rent",
+     "জামানত / deposit",
+     "বিদ্যুৎ বিল / electricity bill"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u05-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Das Rohr ist undicht.' মানে কী?",
+     "en": "What does 'Das Rohr ist undicht.' mean?"
+    },
+    "explain": {
+     "bn": "undicht = ফুটো।",
+     "en": "undicht = leaking."
+    },
+    "options": [
+     "পাইপটা নতুন। / The pipe is new.",
+     "পাইপটা ফুটো। / The pipe is leaking.",
+     "পাইপটা পরিষ্কার। / The pipe is clean."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'lüften' মানে কী?",
+     "en": "What does 'lüften' mean?"
+    },
+    "explain": {
+     "bn": "lüften = জানালা খুলে বাতাস ঢোকানো।",
+     "en": "lüften = to air a room."
+    },
+    "options": [
+     "বাতাস ঢোকানো / to air a room",
+     "পরিষ্কার করা / to clean",
+     "রং করা / to paint"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u05-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "werden-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of werden."
+    },
+    "explain": {
+     "bn": "der Müll (একবচন) → wird।",
+     "en": "der Müll (singular) → wird."
+    },
+    "target": "Der Müll ___ jeden Montag abgeholt.",
+    "answer": "wird"
+   },
+   {
+    "id": "de-b1-u05-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Partizip লিখুন (reparieren)।",
+     "en": "Write the participle (reparieren)."
+    },
+    "explain": {
+     "bn": "-ieren ক্রিয়ায় ge- নেই: repariert।",
+     "en": "-ieren verbs take no ge-: repariert."
+    },
+    "target": "Die Heizung muss bald ___ werden.",
+    "answer": "repariert"
+   },
+   {
+    "id": "de-b1-u05-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Passiv-এ কোনটা ঠিক? 'Man putzt das Treppenhaus.'",
+     "en": "Which is the correct passive? 'Man putzt das Treppenhaus.'"
+    },
+    "explain": {
+     "bn": "das Treppenhaus wird + Partizip।",
+     "en": "das Treppenhaus wird + participle."
+    },
+    "options": [
+     "Das Treppenhaus wird geputzt.",
+     "Das Treppenhaus ist putzen.",
+     "Das Treppenhaus putzt man werden."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u05-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Hier ___ nicht geraucht werden.' — কোনটা ঠিক?",
+     "en": "'Hier ___ nicht geraucht werden.' — which is correct?"
+    },
+    "explain": {
+     "bn": "নিষেধ: darf nicht … werden।",
+     "en": "Not allowed: darf nicht … werden."
+    },
+    "options": [
+     "wird",
+     "darf",
+     "hat"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "প্রতিবেশীকে ভদ্রভাবে আস্তে করতে বলবেন কীভাবে?",
+     "en": "How do you politely ask a neighbour to be quieter?"
+    },
+    "explain": {
+     "bn": "Könnten Sie … = ভদ্র অনুরোধ।",
+     "en": "Könnten Sie … = a polite request."
+    },
+    "options": [
+     "Ruhe jetzt!",
+     "Könnten Sie bitte etwas leiser sein?",
+     "Ich rufe die Polizei."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মিস্ত্রি কবে আসবেন?",
+     "en": "Listen: when is the workman coming?"
+    },
+    "explain": {
+     "bn": "am Mittwoch zwischen acht und zwölf।",
+     "en": "am Mittwoch zwischen acht und zwölf."
+    },
+    "tts": "Der Handwerker kommt am Mittwoch zwischen acht und zwölf Uhr. Bitte seien Sie zu Hause.",
+    "options": [
+     "Montag ab acht",
+     "Mittwoch zwischen acht und zwölf",
+     "Freitag nachmittags"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মোট ভাড়া কত?",
+     "en": "Listen: how much is the total rent?"
+    },
+    "explain": {
+     "bn": "warm 850 Euro।",
+     "en": "warm 850 Euro."
+    },
+    "tts": "Die Kaltmiete beträgt 690 Euro, warm sind es 850 Euro im Monat.",
+    "options": [
+     "690 Euro",
+     "850 Euro",
+     "950 Euro"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Kaution beträgt drei Kaltmieten und wird auf ein extra Konto gezahlt.' — জামানত তিন মাসের মূল ভাড়া।",
+     "en": "Read: 'Die Kaution beträgt drei Kaltmieten und wird auf ein extra Konto gezahlt.' — The deposit is three months' basic rent."
+    },
+    "explain": {
+     "bn": "drei Kaltmieten = তিন মাসের মূল ভাড়া।",
+     "en": "drei Kaltmieten = three months' basic rent."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-b1-u05-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Sperrmüll wird nur nach Anmeldung abgeholt. Termine unter Telefon 0228 7700.' — বড় আসবাব ফেলতে কী করবেন?",
+     "en": "Read: 'Sperrmüll wird nur nach Anmeldung abgeholt. Termine unter Telefon 0228 7700.' — What do you do to get rid of large furniture?"
+    },
+    "explain": {
+     "bn": "nur nach Anmeldung = আগে ফোন করে নাম লেখাতে হবে।",
+     "en": "nur nach Anmeldung = you must register first by phone."
+    },
+    "options": [
+     "Einfach auf die Straße stellen.",
+     "Vorher anrufen und einen Termin machen.",
+     "In die Papiertonne werfen."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u05-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'এটা জরুরিভাবে মেরামত করতে হবে।'",
+     "en": "Write in German: 'This has to be repaired urgently.'"
+    },
+    "explain": {
+     "bn": "muss + Partizip + werden।",
+     "en": "muss + participle + werden."
+    },
+    "answer": [
+     "Das muss dringend repariert werden.",
+     "Das muss dringend repariert werden",
+     "Es muss dringend repariert werden."
+    ]
+   },
+   {
+    "id": "de-b1-u05-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Passiv: wird … bezahlt।",
+     "en": "Passive: wird … bezahlt."
+    },
+    "answer": [
+     "Die",
+     "Miete",
+     "wird",
+     "pünktlich",
+     "bezahlt."
+    ]
+   }
+  ]
+ }
+}

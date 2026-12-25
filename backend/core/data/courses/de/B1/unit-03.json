@@ -1,0 +1,1906 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 3,
+ "id": "de-b1-u03",
+ "version": 1,
+ "title": {
+  "bn": "স্বাস্থ্য ও সুস্থ জীবন",
+  "en": "Health and healthy living"
+ },
+ "can_do": {
+  "bn": "ডাক্তার বা হাসপাতালে লক্ষণ, চিকিৎসা আর পরীক্ষার কথা বিস্তারিত বলতে ও বুঝতে পারবেন; চাপ, ঘুম আর খাবার নিয়ে পরামর্শ দিতে পারবেন; Relativsatz-এ dem/der/denen আর প্রিপোজিশন (mit dem, bei der) ব্যবহার করতে পারবেন।",
+  "en": "Describe and understand symptoms, treatment and tests at the doctor's or in hospital in detail; give advice on stress, sleep and food; use dem/der/denen and prepositions (mit dem, bei der) in relative clauses."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u03-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: চিকিৎসা ও হাসপাতাল",
+    "en": "Words: treatment and hospital"
+   },
+   "intro": {
+    "bn": "A2-তে আপনি বলতে শিখেছেন কোথায় ব্যথা। B1-এ আপনি কতদিন ধরে, কেমন ব্যথা, কোন চিকিৎসা হয়েছে আর হাসপাতালে কী হবে — এসব বুঝবেন ও বলবেন।",
+    "en": "At A2 you learned to say where it hurts. At B1 you understand and say for how long, what kind of pain, which treatment you had and what will happen in hospital."
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Patient",
+     "pron_bn": "ডের পাৎসিয়েন্ট",
+     "bn": "রোগী",
+     "en": "patient",
+     "gender": "m",
+     "plural": "die Patienten",
+     "example": {
+      "target": "Der Patient wartet schon seit einer Stunde.",
+      "bn": "রোগী এক ঘণ্টা ধরে অপেক্ষা করছেন।",
+      "en": "The patient has been waiting for an hour."
+     },
+     "note": {
+      "bn": "n-Deklination: den Patienten, dem Patienten। নারী: die Patientin।",
+      "en": "n-declension: den Patienten, dem Patienten. Female: die Patientin."
+     }
+    },
+    {
+     "id": "de-b1-u03-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Patientin",
+     "pron_bn": "ডি পাৎসিয়েন্টিন",
+     "bn": "(নারী) রোগী",
+     "en": "patient (female)",
+     "gender": "f",
+     "plural": "die Patientinnen",
+     "example": {
+      "target": "Die Patientin, mit der ich gesprochen habe, darf morgen nach Hause.",
+      "bn": "যে রোগীর সাথে আমি কথা বলেছি, তিনি কাল বাড়ি যেতে পারবেন।",
+      "en": "The patient I spoke to may go home tomorrow."
+     }
+    },
+    {
+     "id": "de-b1-u03-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Symptom",
+     "pron_bn": "ডাস জ্যুম্পটোম",
+     "bn": "লক্ষণ, উপসর্গ",
+     "en": "symptom",
+     "gender": "n",
+     "plural": "die Symptome",
+     "example": {
+      "target": "Welche Symptome haben Sie seit gestern?",
+      "bn": "গতকাল থেকে আপনার কী কী লক্ষণ আছে?",
+      "en": "What symptoms have you had since yesterday?"
+     }
+    },
+    {
+     "id": "de-b1-u03-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Behandlung",
+     "pron_bn": "ডি বেহান্ডলুং",
+     "bn": "চিকিৎসা",
+     "en": "treatment",
+     "gender": "f",
+     "plural": "die Behandlungen",
+     "example": {
+      "target": "Die Behandlung dauert ungefähr drei Wochen.",
+      "bn": "চিকিৎসা প্রায় তিন সপ্তাহ চলবে।",
+      "en": "The treatment takes about three weeks."
+     }
+    },
+    {
+     "id": "de-b1-u03-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Untersuchung",
+     "pron_bn": "ডি উন্টারজুখুং",
+     "bn": "পরীক্ষা (শারীরিক বা ল্যাবের)",
+     "en": "examination, check-up",
+     "gender": "f",
+     "plural": "die Untersuchungen",
+     "example": {
+      "target": "Vor der Untersuchung dürfen Sie nichts essen.",
+      "bn": "পরীক্ষার আগে আপনি কিছু খেতে পারবেন না।",
+      "en": "You may not eat anything before the examination."
+     }
+    },
+    {
+     "id": "de-b1-u03-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Operation",
+     "pron_bn": "ডি অপেরাৎসিওন",
+     "bn": "অস্ত্রোপচার, অপারেশন",
+     "en": "operation, surgery",
+     "gender": "f",
+     "plural": "die Operationen",
+     "example": {
+      "target": "Nach der Operation muss er eine Woche im Krankenhaus bleiben.",
+      "bn": "অপারেশনের পরে তাঁকে এক সপ্তাহ হাসপাতালে থাকতে হবে।",
+      "en": "After the operation he has to stay in hospital for a week."
+     }
+    },
+    {
+     "id": "de-b1-u03-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Spritze",
+     "pron_bn": "ডি শপ্রিৎসে",
+     "bn": "ইনজেকশন",
+     "en": "injection",
+     "gender": "f",
+     "plural": "die Spritzen",
+     "example": {
+      "target": "Die Ärztin hat mir eine Spritze gegen die Schmerzen gegeben.",
+      "bn": "ডাক্তার আমাকে ব্যথার জন্য একটা ইনজেকশন দিয়েছেন।",
+      "en": "The doctor gave me an injection for the pain."
+     }
+    },
+    {
+     "id": "de-b1-u03-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Blut",
+     "pron_bn": "ডাস ব্লুট",
+     "bn": "রক্ত",
+     "en": "blood",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Morgen früh nehmen wir Ihnen Blut ab.",
+      "bn": "কাল সকালে আমরা আপনার রক্ত নেব।",
+      "en": "Tomorrow morning we will take a blood sample from you."
+     }
+    },
+    {
+     "id": "de-b1-u03-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Blutdruck",
+     "pron_bn": "ডের ব্লুটড্রুক",
+     "bn": "রক্তচাপ",
+     "en": "blood pressure",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Mein Vater muss jeden Tag seinen Blutdruck messen.",
+      "bn": "আমার বাবাকে প্রতিদিন রক্তচাপ মাপতে হয়।",
+      "en": "My father has to measure his blood pressure every day."
+     }
+    },
+    {
+     "id": "de-b1-u03-v10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "eine Überweisung zum Facharzt",
+     "pron_bn": "আইনে ঊবারভাইজুং ৎসুম ফাখআর্ৎস্ট",
+     "bn": "বিশেষজ্ঞের কাছে যাওয়ার রেফারাল",
+     "en": "a referral to a specialist",
+     "example": {
+      "target": "Für eine Überweisung zum Facharzt gehen Sie bitte zuerst zum Hausarzt.",
+      "bn": "বিশেষজ্ঞের কাছে যাওয়ার রেফারালের জন্য দয়া করে আগে হাউসআর্ৎস্টের কাছে যান।",
+      "en": "For a referral to a specialist please go to your family doctor first."
+     },
+     "note": {
+      "bn": "একই শব্দের দুই অর্থ — ডাক্তারের কাছে 'রেফারাল', ব্যাংকে 'টাকা পাঠানো'।",
+      "en": "One word, two meanings — at the doctor's 'referral', at the bank 'transfer'."
+     }
+    },
+    {
+     "id": "de-b1-u03-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankschreibung",
+     "pron_bn": "ডি ক্রাঙ্কশ্রাইবুং",
+     "bn": "অসুস্থতার সনদ (কাজে না যাওয়ার জন্য)",
+     "en": "sick note",
+     "gender": "f",
+     "plural": "die Krankschreibungen",
+     "example": {
+      "target": "Die Krankschreibung muss ich spätestens nach drei Tagen beim Arbeitgeber abgeben.",
+      "bn": "অসুস্থতার সনদ আমাকে সর্বোচ্চ তিন দিনের মধ্যে নিয়োগকর্তার কাছে জমা দিতে হবে।",
+      "en": "I have to hand in the sick note to my employer within three days at the latest."
+     }
+    },
+    {
+     "id": "de-b1-u03-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "chronisch",
+     "pron_bn": "ক্রোনিশ",
+     "bn": "দীর্ঘস্থায়ী (রোগ)",
+     "en": "chronic",
+     "example": {
+      "target": "Meine Mutter hat eine chronische Krankheit und braucht jeden Tag Tabletten.",
+      "bn": "আমার মায়ের একটা দীর্ঘস্থায়ী রোগ আছে, প্রতিদিন ট্যাবলেট লাগে।",
+      "en": "My mother has a chronic illness and needs tablets every day."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সুস্থ জীবন আর মন",
+    "en": "Words: healthy living and mind"
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Krankheit",
+     "pron_bn": "ডি ক্রাঙ্কহাইট",
+     "bn": "রোগ, অসুস্থতা",
+     "en": "illness, disease",
+     "gender": "f",
+     "plural": "die Krankheiten",
+     "example": {
+      "target": "Diabetes ist eine Krankheit, die viele Menschen in Bangladesch haben.",
+      "bn": "ডায়াবেটিস এমন একটা রোগ, যা বাংলাদেশে অনেক মানুষের আছে।",
+      "en": "Diabetes is an illness that many people in Bangladesh have."
+     }
+    },
+    {
+     "id": "de-b1-u03-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Stress",
+     "pron_bn": "ডের শট্রেস",
+     "bn": "মানসিক চাপ",
+     "en": "stress",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Zu viel Stress ist schlecht für das Herz.",
+      "bn": "বেশি মানসিক চাপ হৃদ্‌যন্ত্রের জন্য খারাপ।",
+      "en": "Too much stress is bad for the heart."
+     }
+    },
+    {
+     "id": "de-b1-u03-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Herz",
+     "pron_bn": "ডাস হের্ৎস",
+     "bn": "হৃদ্‌যন্ত্র, হৃদয়",
+     "en": "heart",
+     "gender": "n",
+     "plural": "die Herzen",
+     "example": {
+      "target": "Sport ist gut für das Herz.",
+      "bn": "খেলাধুলা হৃদ্‌যন্ত্রের জন্য ভালো।",
+      "en": "Sport is good for the heart."
+     }
+    },
+    {
+     "id": "de-b1-u03-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Schlaf",
+     "pron_bn": "ডের শ্লাফ",
+     "bn": "ঘুম",
+     "en": "sleep",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Schlaf ist so wichtig wie Essen und Sport.",
+      "bn": "ঘুম খাবার আর খেলাধুলার মতোই জরুরি।",
+      "en": "Sleep is as important as food and exercise."
+     }
+    },
+    {
+     "id": "de-b1-u03-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Gewicht",
+     "pron_bn": "ডাস গেভিশট",
+     "bn": "ওজন",
+     "en": "weight",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Der Arzt hat gesagt, ich soll auf mein Gewicht achten.",
+      "bn": "ডাক্তার বলেছেন, আমার ওজনের দিকে খেয়াল রাখা উচিত।",
+      "en": "The doctor said I should watch my weight."
+     }
+    },
+    {
+     "id": "de-b1-u03-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Vorsorge",
+     "pron_bn": "ডি ফোরজোর্গে",
+     "bn": "প্রতিরোধমূলক স্বাস্থ্য পরীক্ষা",
+     "en": "preventive care, check-up",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die Krankenkasse bezahlt die Vorsorge einmal im Jahr.",
+      "bn": "স্বাস্থ্যবিমা বছরে একবার প্রতিরোধমূলক পরীক্ষার খরচ দেয়।",
+      "en": "The health insurance pays for a check-up once a year."
+     }
+    },
+    {
+     "id": "de-b1-u03-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Impfung",
+     "pron_bn": "ডি ইম্পফুং",
+     "bn": "টিকা",
+     "en": "vaccination",
+     "gender": "f",
+     "plural": "die Impfungen",
+     "example": {
+      "target": "Vor der Reise brauche ich noch eine Impfung.",
+      "bn": "ভ্রমণের আগে আমার আরেকটা টিকা লাগবে।",
+      "en": "I still need a vaccination before the trip."
+     }
+    },
+    {
+     "id": "de-b1-u03-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ursache",
+     "pron_bn": "ডি উরজাখে",
+     "bn": "কারণ",
+     "en": "cause",
+     "gender": "f",
+     "plural": "die Ursachen",
+     "example": {
+      "target": "Die Ärzte suchen noch die Ursache für die Schmerzen.",
+      "bn": "ডাক্তাররা এখনো ব্যথার কারণ খুঁজছেন।",
+      "en": "The doctors are still looking for the cause of the pain."
+     }
+    },
+    {
+     "id": "de-b1-u03-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich erholen",
+     "pron_bn": "জিশ এয়ারহোলেন",
+     "bn": "সেরে ওঠা, বিশ্রাম নিয়ে চাঙ্গা হওয়া",
+     "en": "to recover, to rest",
+     "conj": {
+      "ich": "erhole mich",
+      "du": "erholst dich",
+      "er": "erholt sich",
+      "wir": "erholen uns",
+      "ihr": "erholt euch",
+      "sie_pl": "erholen sich"
+     },
+     "forms": [
+      "erholt"
+     ],
+     "example": {
+      "target": "Nach der Operation hat sie sich schnell erholt.",
+      "bn": "অপারেশনের পরে তিনি দ্রুত সেরে উঠেছেন।",
+      "en": "After the operation she recovered quickly."
+     }
+    },
+    {
+     "id": "de-b1-u03-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "achten auf",
+     "pron_bn": "আখটেন আউফ",
+     "bn": "খেয়াল রাখা",
+     "en": "to pay attention to",
+     "conj": {
+      "ich": "achte",
+      "du": "achtest",
+      "er": "achtet",
+      "wir": "achten",
+      "ihr": "achtet",
+      "sie_pl": "achten"
+     },
+     "forms": [
+      "geachtet"
+     ],
+     "example": {
+      "target": "Achten Sie auf genug Schlaf und viel Wasser.",
+      "bn": "যথেষ্ট ঘুম আর বেশি পানির দিকে খেয়াল রাখুন।",
+      "en": "Make sure you get enough sleep and plenty of water."
+     }
+    },
+    {
+     "id": "de-b1-u03-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "vermeiden",
+     "pron_bn": "ফেয়ারমাইডেন",
+     "bn": "এড়িয়ে চলা",
+     "en": "to avoid",
+     "conj": {
+      "ich": "vermeide",
+      "du": "vermeidest",
+      "er": "vermeidet",
+      "wir": "vermeiden",
+      "ihr": "vermeidet",
+      "sie_pl": "vermeiden"
+     },
+     "forms": [
+      "vermieden"
+     ],
+     "example": {
+      "target": "Sie sollten Zucker und süße Getränke vermeiden.",
+      "bn": "আপনার চিনি আর মিষ্টি পানীয় এড়িয়ে চলা উচিত।",
+      "en": "You should avoid sugar and sweet drinks."
+     }
+    },
+    {
+     "id": "de-b1-u03-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "zunehmen",
+     "pron_bn": "ৎসুনেমেন",
+     "bn": "ওজন বাড়া",
+     "en": "to put on weight",
+     "conj": {
+      "ich": "nehme zu",
+      "du": "nimmst zu",
+      "er": "nimmt zu",
+      "wir": "nehmen zu",
+      "ihr": "nehmt zu",
+      "sie_pl": "nehmen zu"
+     },
+     "forms": [
+      "zugenommen"
+     ],
+     "example": {
+      "target": "Im Winter nehme ich immer ein bisschen zu.",
+      "bn": "শীতকালে আমার সবসময় একটু ওজন বাড়ে।",
+      "en": "In winter I always put on a little weight."
+     },
+     "note": {
+      "bn": "বিপরীত: abnehmen (ওজন কমা)।",
+      "en": "Opposite: abnehmen (to lose weight)."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শরীর ও স্বাস্থ্যের আরও শব্দ",
+    "en": "Words: more body and health words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Knie",
+     "pron_bn": "ডাস ক্নী",
+     "bn": "হাঁটু",
+     "en": "knee",
+     "gender": "n",
+     "plural": "die Knie",
+     "example": {
+      "target": "Beim Fußball habe ich mich am Knie verletzt.",
+      "bn": "ফুটবল খেলতে গিয়ে হাঁটুতে আঘাত পেয়েছি।",
+      "en": "I hurt my knee playing football."
+     }
+    },
+    {
+     "id": "de-b1-u03-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Diabetes",
+     "pron_bn": "ডের ডিয়াবেটেস",
+     "bn": "ডায়াবেটিস",
+     "en": "diabetes",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Mein Onkel hat Diabetes und darf keinen Zucker essen.",
+      "bn": "আমার চাচার ডায়াবেটিস আছে, তিনি চিনি খেতে পারেন না।",
+      "en": "My uncle has diabetes and is not allowed to eat sugar."
+     }
+    },
+    {
+     "id": "de-b1-u03-e03",
+     "type": "word",
+     "pos": "verb",
+     "target": "messen",
+     "pron_bn": "মেসেন",
+     "bn": "মাপা",
+     "en": "to measure",
+     "conj": {
+      "ich": "messe",
+      "du": "misst",
+      "er": "misst",
+      "wir": "messen",
+      "ihr": "messt",
+      "sie_pl": "messen"
+     },
+     "forms": [
+      "gemessen"
+     ],
+     "example": {
+      "target": "Die Ärztin misst meinen Blutdruck.",
+      "bn": "ডাক্তার আমার রক্তচাপ মাপছেন।",
+      "en": "The doctor is measuring my blood pressure."
+     }
+    },
+    {
+     "id": "de-b1-u03-e04",
+     "type": "word",
+     "pos": "verb",
+     "target": "abgeben",
+     "pron_bn": "আপগেবেন",
+     "bn": "জমা দেওয়া",
+     "en": "to hand in",
+     "conj": {
+      "ich": "gebe ab",
+      "du": "gibst ab",
+      "er": "gibt ab",
+      "wir": "geben ab",
+      "ihr": "gebt ab",
+      "sie_pl": "geben ab"
+     },
+     "forms": [
+      "abgegeben"
+     ],
+     "example": {
+      "target": "Das Formular können Sie an der Rezeption abgeben.",
+      "bn": "ফর্মটা আপনি রিসেপশনে জমা দিতে পারেন।",
+      "en": "You can hand in the form at reception."
+     }
+    },
+    {
+     "id": "de-b1-u03-e05",
+     "type": "word",
+     "pos": "verb",
+     "target": "drücken",
+     "pron_bn": "ড্র্যুকেন",
+     "bn": "চাপ দেওয়া",
+     "en": "to press",
+     "conj": {
+      "ich": "drücke",
+      "du": "drückst",
+      "er": "drückt",
+      "wir": "drücken",
+      "ihr": "drückt",
+      "sie_pl": "drücken"
+     },
+     "forms": [
+      "gedrückt"
+     ],
+     "example": {
+      "target": "Drücken Sie hier, dann geht die Tür auf.",
+      "bn": "এখানে চাপ দিন, তাহলে দরজা খুলবে।",
+      "en": "Press here and the door opens."
+     }
+    },
+    {
+     "id": "de-b1-u03-e06",
+     "type": "word",
+     "pos": "verb",
+     "target": "husten",
+     "pron_bn": "হুস্টেন",
+     "bn": "কাশা",
+     "en": "to cough",
+     "conj": {
+      "ich": "huste",
+      "du": "hustest",
+      "er": "hustet",
+      "wir": "husten",
+      "ihr": "hustet",
+      "sie_pl": "husten"
+     },
+     "forms": [
+      "gehustet"
+     ],
+     "example": {
+      "target": "Mein Sohn hustet seit drei Tagen.",
+      "bn": "আমার ছেলে তিন দিন ধরে কাশছে।",
+      "en": "My son has been coughing for three days."
+     }
+    },
+    {
+     "id": "de-b1-u03-e07",
+     "type": "word",
+     "pos": "adv",
+     "target": "spätestens",
+     "pron_bn": "শপেটেস্টেন্স",
+     "bn": "সবচেয়ে দেরি হলেও, সর্বোচ্চ",
+     "en": "at the latest",
+     "example": {
+      "target": "Bitte kommen Sie spätestens um acht Uhr.",
+      "bn": "দয়া করে সবচেয়ে দেরি হলেও আটটার মধ্যে আসুন।",
+      "en": "Please come at eight o'clock at the latest."
+     }
+    },
+    {
+     "id": "de-b1-u03-e08",
+     "type": "word",
+     "pos": "adv",
+     "target": "genug",
+     "pron_bn": "গেনুগ",
+     "bn": "যথেষ্ট",
+     "en": "enough",
+     "example": {
+      "target": "Trinken Sie genug Wasser, besonders im Sommer.",
+      "bn": "যথেষ্ট পানি পান করুন, বিশেষ করে গ্রীষ্মে।",
+      "en": "Drink enough water, especially in summer."
+     }
+    },
+    {
+     "id": "de-b1-u03-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "freundlich",
+     "pron_bn": "ফ্রয়েন্টলিশ",
+     "bn": "বন্ধুসুলভ, ভদ্র",
+     "en": "friendly",
+     "example": {
+      "target": "Die Krankenpfleger hier sind sehr freundlich.",
+      "bn": "এখানকার নার্সরা খুব বন্ধুসুলভ।",
+      "en": "The nurses here are very friendly."
+     }
+    },
+    {
+     "id": "de-b1-u03-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "geschlossen",
+     "pron_bn": "গেশ্লোসেন",
+     "bn": "বন্ধ",
+     "en": "closed",
+     "example": {
+      "target": "Am Sonntag ist die Apotheke geschlossen.",
+      "bn": "রবিবার ফার্মেসি বন্ধ থাকে।",
+      "en": "The pharmacy is closed on Sunday."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ডাক্তারের সাথে কথা",
+    "en": "Phrases: talking to the doctor"
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Seit wann haben Sie die Beschwerden?",
+     "pron_bn": "জাইট ভান হাবেন জি ডী বেশভের্ডেন",
+     "bn": "কবে থেকে আপনার এই সমস্যা?",
+     "en": "Since when have you had these complaints?",
+     "example": {
+      "target": "Seit wann haben Sie die Beschwerden im Rücken?",
+      "bn": "কবে থেকে আপনার পিঠে এই সমস্যা?",
+      "en": "Since when have you had the back pain?"
+     }
+    },
+    {
+     "id": "de-b1-u03-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe seit drei Tagen Fieber.",
+     "pron_bn": "ইশ হাবে জাইট ড্রাই টাগেন ফীবার",
+     "bn": "তিন দিন ধরে আমার জ্বর।",
+     "en": "I have had a fever for three days.",
+     "example": {
+      "target": "Ich habe seit drei Tagen Fieber und kann nicht schlafen.",
+      "bn": "তিন দিন ধরে আমার জ্বর, আর ঘুমাতে পারছি না।",
+      "en": "I have had a fever for three days and can't sleep."
+     }
+    },
+    {
+     "id": "de-b1-u03-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es tut hier weh, wenn ich drücke.",
+     "pron_bn": "এস টুট হীর ভে, ভেন ইশ ড্র্যুকে",
+     "bn": "চাপ দিলে এখানে ব্যথা করে।",
+     "en": "It hurts here when I press.",
+     "example": {
+      "target": "Es tut hier links weh, wenn ich drücke.",
+      "bn": "চাপ দিলে এখানে বাঁ দিকে ব্যথা করে।",
+      "en": "It hurts here on the left when I press."
+     }
+    },
+    {
+     "id": "de-b1-u03-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin allergisch gegen …",
+     "pron_bn": "ইশ বিন আলের্গিশ গেগেন …",
+     "bn": "… -এ আমার অ্যালার্জি আছে।",
+     "en": "I am allergic to …",
+     "example": {
+      "target": "Ich bin allergisch gegen Milch.",
+      "bn": "দুধে আমার অ্যালার্জি আছে।",
+      "en": "I am allergic to milk."
+     }
+    },
+    {
+     "id": "de-b1-u03-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie oft muss ich die Tabletten nehmen?",
+     "pron_bn": "ভী অফট মুস ইশ ডী টাবলেটেন নেমেন",
+     "bn": "ট্যাবলেট কতবার খেতে হবে?",
+     "en": "How often do I have to take the tablets?",
+     "example": {
+      "target": "Wie oft muss ich die Tabletten nehmen, vor oder nach dem Essen?",
+      "bn": "ট্যাবলেট কতবার খেতে হবে, খাওয়ার আগে না পরে?",
+      "en": "How often do I have to take the tablets, before or after meals?"
+     }
+    },
+    {
+     "id": "de-b1-u03-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Werden Sie bald wieder gesund!",
+     "pron_bn": "ভের্ডেন জি বাল্ট ভীডার গেজুন্ট",
+     "bn": "শিগগির সুস্থ হয়ে উঠুন!",
+     "en": "Get well soon!",
+     "example": {
+      "target": "Herr Klein, ich habe gehört, Sie sind krank. Werden Sie bald wieder gesund!",
+      "bn": "হের ক্লাইন, শুনলাম আপনি অসুস্থ। শিগগির সুস্থ হয়ে উঠুন!",
+      "en": "Mr Klein, I heard you are ill. Get well soon!"
+     }
+    },
+    {
+     "id": "de-b1-u03-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte eine zweite Meinung hören.",
+     "pron_bn": "ইশ ম্যোশটে আইনে ৎসভাইটে মাইনুং হ্যোরেন",
+     "bn": "আমি আরেকজন ডাক্তারের মত শুনতে চাই।",
+     "en": "I would like to hear a second opinion.",
+     "example": {
+      "target": "Vor der Operation möchte ich eine zweite Meinung hören.",
+      "bn": "অপারেশনের আগে আমি আরেকজন ডাক্তারের মত শুনতে চাই।",
+      "en": "Before the operation I would like to hear a second opinion."
+     }
+    },
+    {
+     "id": "de-b1-u03-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Muss ich nüchtern kommen?",
+     "pron_bn": "মুস ইশ ন্যুশটার্ন কমেন",
+     "bn": "আমাকে কি খালি পেটে আসতে হবে?",
+     "en": "Do I have to come on an empty stomach?",
+     "example": {
+      "target": "Muss ich zur Untersuchung nüchtern kommen?",
+      "bn": "পরীক্ষার জন্য কি খালি পেটে আসতে হবে?",
+      "en": "Do I have to come for the examination on an empty stomach?"
+     }
+    },
+    {
+     "id": "de-b1-u03-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich brauche einen Dolmetscher.",
+     "pron_bn": "ইশ ব্রাউখে আইনেন ডোলমেচার",
+     "bn": "আমার একজন দোভাষী লাগবে।",
+     "en": "I need an interpreter.",
+     "example": {
+      "target": "Für das Gespräch mit dem Arzt brauche ich einen Dolmetscher.",
+      "bn": "ডাক্তারের সাথে কথা বলার জন্য আমার একজন দোভাষী লাগবে।",
+      "en": "I need an interpreter for the conversation with the doctor."
+     }
+    },
+    {
+     "id": "de-b1-u03-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir ist übel.",
+     "pron_bn": "মীর ইস্ট ঊবেল",
+     "bn": "আমার বমি বমি লাগছে।",
+     "en": "I feel sick.",
+     "example": {
+      "target": "Mir ist übel, und ich habe Kopfschmerzen.",
+      "bn": "আমার বমি বমি লাগছে, আর মাথাব্যথা করছে।",
+      "en": "I feel sick and I have a headache."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: লক্ষণ আর পরামর্শ",
+    "en": "Sentences: symptoms and advice"
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Arzt, bei dem ich war, hat mir Ruhe verschrieben.",
+     "pron_bn": "ডের আর্ৎস্ট, বাই ডেম ইশ ভার, হাট মীর রুয়ে ফেয়ারশ্রীবেন",
+     "bn": "যে ডাক্তারের কাছে আমি গিয়েছিলাম, তিনি আমাকে বিশ্রাম নিতে বলেছেন।",
+     "en": "The doctor I went to prescribed rest.",
+     "example": {
+      "target": "Der Arzt, bei dem ich gestern war, hat mir eine Woche Ruhe verschrieben.",
+      "bn": "গতকাল যে ডাক্তারের কাছে গিয়েছিলাম, তিনি আমাকে এক সপ্তাহ বিশ্রাম নিতে বলেছেন।",
+      "en": "The doctor I went to yesterday prescribed a week of rest."
+     }
+    },
+    {
+     "id": "de-b1-u03-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist die Klinik, in der meine Schwester arbeitet.",
+     "pron_bn": "ডাস ইস্ট ডী ক্লীনিক, ইন ডের মাইনে শ্ভেস্টার আর্বাইটেট",
+     "bn": "এটা সেই ক্লিনিক, যেখানে আমার বোন কাজ করে।",
+     "en": "This is the clinic where my sister works.",
+     "example": {
+      "target": "Das ist die Klinik, in der meine Schwester als Krankenpflegerin arbeitet.",
+      "bn": "এটা সেই ক্লিনিক, যেখানে আমার বোন নার্স হিসেবে কাজ করে।",
+      "en": "This is the clinic where my sister works as a nurse."
+     }
+    },
+    {
+     "id": "de-b1-u03-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Medikamente, die ich nehme, machen mich müde.",
+     "pron_bn": "ডী মেডিকামেন্টে, ডী ইশ নেমে, মাখেন মিশ ম্যুডে",
+     "bn": "যে ওষুধগুলো আমি খাই, সেগুলো আমাকে ক্লান্ত করে।",
+     "en": "The medicines I take make me tired.",
+     "example": {
+      "target": "Die Medikamente, die ich gegen die Allergie nehme, machen mich müde.",
+      "bn": "অ্যালার্জির জন্য যে ওষুধগুলো খাই, সেগুলো আমাকে ক্লান্ত করে।",
+      "en": "The medicines I take for the allergy make me tired."
+     }
+    },
+    {
+     "id": "de-b1-u03-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du solltest weniger Zucker essen.",
+     "pron_bn": "ডু জোল্টেস্ট ভেনিগার ৎসুকার এসেন",
+     "bn": "তোমার কম চিনি খাওয়া উচিত।",
+     "en": "You should eat less sugar.",
+     "example": {
+      "target": "Du solltest weniger Zucker essen und mehr zu Fuß gehen.",
+      "bn": "তোমার কম চিনি খাওয়া আর বেশি হাঁটা উচিত।",
+      "en": "You should eat less sugar and walk more."
+     }
+    },
+    {
+     "id": "de-b1-u03-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wegen der Grippe konnte ich nicht zur Arbeit gehen.",
+     "pron_bn": "ভেগেন ডের গ্রিপে কোন্টে ইশ নিশট ৎসুর আর্বাইট গেয়েন",
+     "bn": "ফ্লুর কারণে আমি কাজে যেতে পারিনি।",
+     "en": "Because of the flu I couldn't go to work.",
+     "example": {
+      "target": "Wegen der Grippe konnte ich eine Woche nicht zur Arbeit gehen.",
+      "bn": "ফ্লুর কারণে আমি এক সপ্তাহ কাজে যেতে পারিনি।",
+      "en": "Because of the flu I couldn't go to work for a week."
+     }
+    },
+    {
+     "id": "de-b1-u03-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich schlafe schlecht, weil ich so viel Stress habe.",
+     "pron_bn": "ইশ শ্লাফে শ্লেশট, ভাইল ইশ জো ফীল শট্রেস হাবে",
+     "bn": "আমার এত চাপ যে ঘুম ভালো হয় না।",
+     "en": "I sleep badly because I have so much stress.",
+     "example": {
+      "target": "Ich schlafe seit Wochen schlecht, weil ich bei der Arbeit so viel Stress habe.",
+      "bn": "কাজে এত চাপ যে কয়েক সপ্তাহ ধরে আমার ঘুম ভালো হয় না।",
+      "en": "I have been sleeping badly for weeks because I have so much stress at work."
+     }
+    },
+    {
+     "id": "de-b1-u03-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ihre Werte sind zum Glück normal.",
+     "pron_bn": "ঈরে ভের্টে জিন্ড ৎসুম গ্ল্যুক নরমাল",
+     "bn": "সৌভাগ্যবশত আপনার পরীক্ষার ফল স্বাভাবিক।",
+     "en": "Fortunately your results are normal.",
+     "example": {
+      "target": "Wir haben Ihr Blut untersucht, Ihre Werte sind zum Glück normal.",
+      "bn": "আমরা আপনার রক্ত পরীক্ষা করেছি, সৌভাগ্যবশত ফল স্বাভাবিক।",
+      "en": "We have tested your blood; fortunately your results are normal."
+     }
+    },
+    {
+     "id": "de-b1-u03-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich muss mich operieren lassen.",
+     "pron_bn": "ইশ মুস মিশ অপেরীরেন লাসেন",
+     "bn": "আমাকে অপারেশন করাতে হবে।",
+     "en": "I have to have an operation.",
+     "example": {
+      "target": "Im Mai muss ich mich am Knie operieren lassen.",
+      "bn": "মে মাসে আমাকে হাঁটুর অপারেশন করাতে হবে।",
+      "en": "In May I have to have an operation on my knee."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Relativsatz — dem, der, denen আর প্রিপোজিশন",
+    "en": "Grammar: relative clauses — dem, der, denen and prepositions"
+   },
+   "explain": {
+    "bn": "১) কিছু ক্রিয়া Dativ চায় (helfen, danken, gefallen, gehören)। Relativsatz-এ তখন Dativ-এর Relativpronomen: পুং ও ক্লীব dem, স্ত্রী der, বহুবচন denen। Der Arzt hilft mir. → der Arzt, der mir hilft (কর্তা)। Ich helfe dem Patienten. → der Patient, dem ich helfe (Dativ)।\n২) খেয়াল করুন: বহুবচনের Dativ হলো denen — 'den' নয়! die Kinder, denen ich helfe।\n৩) প্রিপোজিশন (mit, bei, von, zu, in, über, für …) থাকলে সেটা Relativpronomen-এর ঠিক আগে বসে। কারক ঠিক করে প্রিপোজিশন: mit/bei/von/zu + Dativ: der Arzt, bei dem ich war; die Kollegin, mit der ich spreche। für/über + Akkusativ: das Problem, über das wir sprechen; der Kollege, für den ich arbeite।\n৪) জায়গার জন্য: in dem / in der, অথবা সহজে wo: die Stadt, in der ich wohne = die Stadt, wo ich wohne।\n৫) কীভাবে বানাবেন: দ্বিতীয় বাক্যে প্রিপোজিশন + বিশেষ্য খুঁজুন (Ich war bei dem Arzt)। তারপর bei dem Arzt → bei dem, আর ক্রিয়া শেষে: der Arzt, bei dem ich war।",
+    "en": "1) Some verbs need the dative (helfen, danken, gefallen, gehören). In a relative clause you then use the dative relative pronoun: masculine and neuter dem, feminine der, plural denen. Der Arzt hilft mir. → der Arzt, der mir hilft (subject). Ich helfe dem Patienten. → der Patient, dem ich helfe (dative).\n2) Note: the plural dative is denen — not 'den'! die Kinder, denen ich helfe.\n3) A preposition (mit, bei, von, zu, in, über, für …) comes right before the relative pronoun. The preposition decides the case: mit/bei/von/zu + dative: der Arzt, bei dem ich war; die Kollegin, mit der ich spreche. für/über + accusative: das Problem, über das wir sprechen; der Kollege, für den ich arbeite.\n4) For places: in dem / in der, or simply wo: die Stadt, in der ich wohne = die Stadt, wo ich wohne.\n5) How to build it: find the preposition + noun in the second sentence (Ich war bei dem Arzt). Then bei dem Arzt → bei dem, and the verb at the end: der Arzt, bei dem ich war."
+   },
+   "table": [
+    [
+     "; পুং / m",
+     "স্ত্রী / f",
+     "ক্লীব / n",
+     "বহু / pl"
+    ],
+    [
+     "Nominativ",
+     "der",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Akkusativ",
+     "den",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Dativ",
+     "dem",
+     "der",
+     "dem",
+     "denen"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u03-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Patient, dem ich helfe",
+     "pron_bn": "ডের পাৎসিয়েন্ট, ডেম ইশ হেল্ফে",
+     "bn": "Dativ-এ পুংলিঙ্গের সম্বন্ধবাচক সর্বনাম: dem",
+     "en": "dative masculine: dem",
+     "example": {
+      "target": "Der Mann, dem ich den Weg gezeigt habe, war sehr freundlich.",
+      "bn": "যে লোকটাকে আমি রাস্তা দেখিয়েছি, তিনি খুব বন্ধুসুলভ ছিলেন।",
+      "en": "The man I showed the way to was very friendly."
+     }
+    },
+    {
+     "id": "de-b1-u03-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Kinder, denen ich helfe",
+     "pron_bn": "ডী কিন্ডার, ডেনেন ইশ হেল্ফে",
+     "bn": "Dativ বহুবচন: denen",
+     "en": "dative plural: denen",
+     "example": {
+      "target": "Die Nachbarn, denen ich beim Umzug geholfen habe, haben mich eingeladen.",
+      "bn": "যে প্রতিবেশীদের আমি বাসা বদলে সাহায্য করেছি, তাঁরা আমাকে দাওয়াত দিয়েছেন।",
+      "en": "The neighbours I helped with the move have invited me."
+     }
+    },
+    {
+     "id": "de-b1-u03-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "der Arzt, bei dem ich war",
+     "pron_bn": "ডের আর্ৎস্ট, বাই ডেম ইশ ভার",
+     "bn": "প্রিপোজিশন + dem",
+     "en": "preposition + dem",
+     "example": {
+      "target": "Die Praxis, bei der ich heute war, ist am Mittwoch geschlossen.",
+      "bn": "আজ যে চেম্বারে গিয়েছিলাম, সেটা বুধবার বন্ধ থাকে।",
+      "en": "The surgery I went to today is closed on Wednesdays."
+     }
+    },
+    {
+     "id": "de-b1-u03-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Kollegin, mit der ich spreche",
+     "pron_bn": "ডী কোলেগিন, মিট ডের ইশ শপ্রেখে",
+     "bn": "mit + der (স্ত্রী Dativ)",
+     "en": "mit + der (feminine dative)",
+     "example": {
+      "target": "Die Ärztin, mit der ich gesprochen habe, kommt aus Indien.",
+      "bn": "যে ডাক্তারের সাথে আমি কথা বলেছি, তিনি ভারত থেকে এসেছেন।",
+      "en": "The doctor I spoke to comes from India."
+     }
+    },
+    {
+     "id": "de-b1-u03-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "das Problem, über das wir sprechen",
+     "pron_bn": "ডাস প্রোব্লেম, ঊবার ডাস ভীর শপ্রেখেন",
+     "bn": "über-এর পরে কর্মকারক (Akkusativ)",
+     "en": "über + accusative",
+     "example": {
+      "target": "Das Thema, über das wir heute sprechen, ist gesunder Schlaf.",
+      "bn": "আজ যে বিষয়ে আমরা কথা বলছি, তা হলো সুস্থ ঘুম।",
+      "en": "The topic we are talking about today is healthy sleep."
+     }
+    },
+    {
+     "id": "de-b1-u03-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "die Stadt, in der ich wohne",
+     "pron_bn": "ডী শটাট, ইন ডের ইশ ভোনে",
+     "bn": "জায়গা: in der = wo",
+     "en": "place: in der = wo",
+     "example": {
+      "target": "Die Stadt, in der ich wohne, hat ein sehr großes Krankenhaus.",
+      "bn": "যে শহরে আমি থাকি, সেখানে খুব বড় একটা হাসপাতাল আছে।",
+      "en": "The town I live in has a very big hospital."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u03-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক Relativpronomen লিখুন।",
+      "en": "Write the correct relative pronoun."
+     },
+     "explain": {
+      "bn": "helfen + Dativ, die Kinder (বহু) → denen।",
+      "en": "helfen takes the dative, die Kinder (plural) → denen."
+     },
+     "target": "Die Kinder, ___ ich bei den Hausaufgaben helfe, sind sehr nett.",
+     "answer": "denen"
+    },
+    {
+     "id": "de-b1-u03-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক Relativpronomen লিখুন।",
+      "en": "Write the correct relative pronoun."
+     },
+     "explain": {
+      "bn": "bei + Dativ, der Zahnarzt (পুং) → dem।",
+      "en": "bei + dative, der Zahnarzt (m) → dem."
+     },
+     "target": "Der Zahnarzt, bei ___ ich war, ist sehr gut.",
+     "answer": "dem"
+    },
+    {
+     "id": "de-b1-u03-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপটি বেছে নিন: 'Die Kollegin, ___ ich oft spreche, ist krank.'",
+      "en": "Choose the right form: 'Die Kollegin, ___ ich oft spreche, ist krank.'"
+     },
+     "explain": {
+      "bn": "sprechen mit + Dativ, স্ত্রী → mit der।",
+      "en": "sprechen mit + dative, feminine → mit der."
+     },
+     "options": [
+      "mit die",
+      "mit der",
+      "mit dem"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u03-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "in + der (die Stadt), ক্রিয়া (wohne) শেষে।",
+      "en": "in + der (die Stadt), verb (wohne) at the end."
+     },
+     "answer": [
+      "Das",
+      "ist",
+      "die",
+      "Stadt,",
+      "in",
+      "der",
+      "ich",
+      "wohne."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u03-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: স্বাস্থ্য পত্রিকা — কাজের চাপ আর ঘুম",
+    "en": "Reading: health magazine — work stress and sleep"
+   },
+   "text": {
+    "target": "Immer müde? Tipps für einen gesunden Schlaf\nViele Menschen, die in Schichten arbeiten, schlafen schlecht. Das ist nicht nur unangenehm, sondern auch gefährlich: Wer zu wenig schläft, macht mehr Fehler und hat öfter Unfälle. Auf Dauer kann schlechter Schlaf auch zu Krankheiten wie Bluthochdruck oder Diabetes führen. Die Ärztin Dr. Petra Lange, mit der wir gesprochen haben, gibt einige einfache Tipps. Erstens: Gehen Sie möglichst immer zur gleichen Zeit ins Bett, auch am Wochenende. Zweitens: Benutzen Sie eine Stunde vor dem Schlafen kein Handy, denn das helle Licht hält wach. Drittens: Trinken Sie am Abend keinen Kaffee und keinen schwarzen Tee. Viertens: Ein kurzer Spaziergang nach dem Abendessen hilft vielen Menschen beim Einschlafen. „Patienten, denen diese Tipps nicht helfen, sollten zum Hausarzt gehen“, sagt Dr. Lange. „Manchmal steckt eine Krankheit hinter dem schlechten Schlaf, die man behandeln kann.“",
+    "bn": "সবসময় ক্লান্ত? সুস্থ ঘুমের পরামর্শ\nশিফটে কাজ করা অনেক মানুষের ঘুম ভালো হয় না। এটা শুধু অস্বস্তিকর নয়, বিপজ্জনকও: যে কম ঘুমায়, সে বেশি ভুল করে আর বেশি দুর্ঘটনায় পড়ে। দীর্ঘ সময় ধরে খারাপ ঘুম উচ্চ রক্তচাপ বা ডায়াবেটিসের মতো রোগও ডেকে আনতে পারে। ডাক্তার পেত্রা লাঙ্গে, যাঁর সাথে আমরা কথা বলেছি, কয়েকটা সহজ পরামর্শ দিয়েছেন। প্রথমত: সম্ভব হলে সবসময় একই সময়ে বিছানায় যান, সপ্তাহান্তেও। দ্বিতীয়ত: ঘুমানোর এক ঘণ্টা আগে মোবাইল ব্যবহার করবেন না, কারণ উজ্জ্বল আলো জাগিয়ে রাখে। তৃতীয়ত: সন্ধ্যায় কফি বা কালো চা খাবেন না। চতুর্থত: রাতের খাবারের পরে অল্প হাঁটা অনেকের ঘুম আসতে সাহায্য করে। „যে রোগীদের এই পরামর্শে কাজ হয় না, তাঁদের হাউসআর্ৎস্টের কাছে যাওয়া উচিত“, বলেন ডা. লাঙ্গে। „কখনো কখনো খারাপ ঘুমের পেছনে এমন রোগ থাকে, যার চিকিৎসা করা যায়।“",
+    "en": "Always tired? Tips for healthy sleep\nMany people who work in shifts sleep badly. That is not only unpleasant but also dangerous: people who sleep too little make more mistakes and have more accidents. In the long term, poor sleep can also lead to illnesses such as high blood pressure or diabetes. The doctor Dr Petra Lange, whom we spoke to, gives some simple tips. First: if possible, always go to bed at the same time, even at weekends. Second: do not use your phone for an hour before sleeping, because the bright light keeps you awake. Third: do not drink coffee or black tea in the evening. Fourth: a short walk after dinner helps many people fall asleep. \"Patients whom these tips do not help should go to their family doctor,\" says Dr Lange. \"Sometimes there is an illness behind poor sleep that can be treated.\""
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-r01",
+     "type": "word",
+     "pos": "adj",
+     "target": "gefährlich",
+     "pron_bn": "গেফেয়ারলিশ",
+     "bn": "বিপজ্জনক",
+     "en": "dangerous",
+     "example": {
+      "target": "Zu wenig Schlaf ist beim Fahren sehr gefährlich.",
+      "bn": "গাড়ি চালানোর সময় কম ঘুম খুব বিপজ্জনক।",
+      "en": "Too little sleep is very dangerous when driving."
+     }
+    },
+    {
+     "id": "de-b1-u03-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "führen zu",
+     "pron_bn": "ফ্যুরেন ৎসু",
+     "bn": "(কোনো ফলের) দিকে নিয়ে যাওয়া",
+     "en": "to lead to",
+     "conj": {
+      "ich": "führe",
+      "du": "führst",
+      "er": "führt",
+      "wir": "führen",
+      "ihr": "führt",
+      "sie_pl": "führen"
+     },
+     "forms": [
+      "geführt"
+     ],
+     "example": {
+      "target": "Zu viel Zucker kann zu Diabetes führen.",
+      "bn": "বেশি চিনি ডায়াবেটিস ডেকে আনতে পারে।",
+      "en": "Too much sugar can lead to diabetes."
+     }
+    },
+    {
+     "id": "de-b1-u03-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "behandeln",
+     "pron_bn": "বেহান্ডেল্ন",
+     "bn": "চিকিৎসা করা; আচরণ করা",
+     "en": "to treat",
+     "conj": {
+      "ich": "behandle",
+      "du": "behandelst",
+      "er": "behandelt",
+      "wir": "behandeln",
+      "ihr": "behandelt",
+      "sie_pl": "behandeln"
+     },
+     "forms": [
+      "behandelt"
+     ],
+     "example": {
+      "target": "Die Ärztin behandelt viele Patienten aus Asien.",
+      "bn": "ডাক্তার এশিয়া থেকে আসা অনেক রোগীর চিকিৎসা করেন।",
+      "en": "The doctor treats many patients from Asia."
+     }
+    },
+    {
+     "id": "de-b1-u03-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "wach",
+     "pron_bn": "ভাখ",
+     "bn": "জেগে থাকা",
+     "en": "awake",
+     "example": {
+      "target": "Nach der Nachtschicht bin ich oft noch lange wach.",
+      "bn": "রাতের শিফটের পরে আমি প্রায়ই অনেকক্ষণ জেগে থাকি।",
+      "en": "After the night shift I am often awake for a long time."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u03-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখা অনুযায়ী, কম ঘুম দুর্ঘটনার ঝুঁকি বাড়ায়।",
+      "en": "According to the text, too little sleep increases the risk of accidents."
+     },
+     "explain": {
+      "bn": "Wer zu wenig schläft, … hat öfter Unfälle — হ্যাঁ।",
+      "en": "Wer zu wenig schläft, … hat öfter Unfälle — yes."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-b1-u03-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ঘুমের আগে মোবাইল কেন ব্যবহার করা উচিত নয়?",
+      "en": "Why shouldn't you use your phone before sleeping?"
+     },
+     "explain": {
+      "bn": "das helle Licht hält wach = উজ্জ্বল আলো জাগিয়ে রাখে।",
+      "en": "das helle Licht hält wach = the bright light keeps you awake."
+     },
+     "options": [
+      "Weil es zu teuer ist.",
+      "Weil das helle Licht wach hält.",
+      "Weil man dann zu viel isst."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u03-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন রোগীদের ডাক্তারের কাছে যাওয়া উচিত?",
+      "en": "Which patients should go to the doctor?"
+     },
+     "explain": {
+      "bn": "Patienten, denen diese Tipps nicht helfen।",
+      "en": "Patienten, denen diese Tipps nicht helfen."
+     },
+     "options": [
+      "Alle Schichtarbeiter.",
+      "Patienten, denen die Tipps nicht helfen.",
+      "Nur Kinder."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u03-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: হাসপাতালে ভর্তি",
+    "en": "Listening: admission to hospital"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Morgen, Herr Hossain. Ich bin Schwester Klara. Ich erkläre Ihnen kurz den Ablauf für heute.",
+     "bn": "সুপ্রভাত, হের হোসেন। আমি নার্স ক্লারা। আজকের কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি।",
+     "en": "Good morning, Mr Hossain. I'm Nurse Klara. I'll briefly explain today's procedure to you."
+    },
+    {
+     "spk": "B",
+     "text": "Guten Morgen. Wann ist die Operation?",
+     "bn": "সুপ্রভাত। অপারেশন কখন?",
+     "en": "Good morning. When is the operation?"
+    },
+    {
+     "spk": "A",
+     "text": "Die Operation ist morgen um acht Uhr. Heute machen wir nur noch ein paar Untersuchungen. Um elf nehmen wir Blut ab.",
+     "bn": "অপারেশন কাল সকাল আটটায়। আজ আমরা শুধু আরও কয়েকটা পরীক্ষা করব। এগারোটায় রক্ত নেব।",
+     "en": "The operation is tomorrow at eight o'clock. Today we'll only do a few more tests. At eleven we'll take blood."
+    },
+    {
+     "spk": "B",
+     "text": "Darf ich heute noch etwas essen?",
+     "bn": "আজ কি আমি আর কিছু খেতে পারব?",
+     "en": "May I still eat something today?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, bis zum Abendessen ist alles erlaubt. Ab zehn Uhr abends dürfen Sie aber nichts mehr essen und trinken.",
+     "bn": "হ্যাঁ, রাতের খাবার পর্যন্ত সব চলবে। তবে রাত দশটার পরে আর কিছু খাওয়া বা পান করা যাবে না।",
+     "en": "Yes, everything is allowed until dinner. But from ten o'clock in the evening you may not eat or drink anything."
+    },
+    {
+     "spk": "B",
+     "text": "Und kann meine Frau mich besuchen?",
+     "bn": "আর আমার স্ত্রী কি আমাকে দেখতে আসতে পারবেন?",
+     "en": "And can my wife visit me?"
+    },
+    {
+     "spk": "A",
+     "text": "Natürlich. Die Besuchszeit ist von zwei bis sieben Uhr. Wenn Sie Schmerzen haben, drücken Sie einfach die Klingel neben dem Bett.",
+     "bn": "অবশ্যই। দেখা করার সময় দুইটা থেকে সাতটা। ব্যথা হলে শুধু বিছানার পাশের বেলটা চাপুন।",
+     "en": "Of course. Visiting hours are from two to seven o'clock. If you are in pain, just press the bell next to the bed."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u03-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Besuchszeit",
+     "pron_bn": "ডি বেজুখসৎসাইট",
+     "bn": "দেখা করার সময় (হাসপাতালে)",
+     "en": "visiting hours",
+     "gender": "f",
+     "plural": "die Besuchszeiten",
+     "example": {
+      "target": "Die Besuchszeit im Krankenhaus endet um sieben Uhr.",
+      "bn": "হাসপাতালে দেখা করার সময় সাতটায় শেষ হয়।",
+      "en": "Visiting hours at the hospital end at seven o'clock."
+     }
+    },
+    {
+     "id": "de-b1-u03-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Klingel",
+     "pron_bn": "ডি ক্লিঙেল",
+     "bn": "বেল, ঘণ্টি",
+     "en": "bell, buzzer",
+     "gender": "f",
+     "plural": "die Klingeln",
+     "example": {
+      "target": "Drücken Sie die Klingel, wenn Sie Hilfe brauchen.",
+      "bn": "সাহায্য লাগলে বেলটা চাপুন।",
+      "en": "Press the bell if you need help."
+     }
+    },
+    {
+     "id": "de-b1-u03-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich erkläre Ihnen kurz den Ablauf.",
+     "pron_bn": "ইশ এয়ারক্লেরে ঈনেন কুর্ৎস ডেন আপলাউফ",
+     "bn": "কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি।",
+     "en": "I'll briefly explain the procedure to you.",
+     "example": {
+      "target": "Guten Morgen, ich erkläre Ihnen kurz den Ablauf.",
+      "bn": "সুপ্রভাত, কাজের ধারাটা আপনাকে সংক্ষেপে বুঝিয়ে দিচ্ছি।",
+      "en": "Good morning, I'll briefly explain the procedure to you."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u03-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অপারেশন কখন?",
+      "en": "Listen: when is the operation?"
+     },
+     "explain": {
+      "bn": "morgen um acht Uhr = কাল সকাল আটটায়।",
+      "en": "morgen um acht Uhr = tomorrow at eight."
+     },
+     "tts": "Die Operation ist morgen um acht Uhr. Heute machen wir nur noch ein paar Untersuchungen.",
+     "options": [
+      "heute um elf",
+      "morgen um acht",
+      "morgen um zehn"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u03-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কখন থেকে আর কিছু খাওয়া যাবে না?",
+      "en": "Listen: from when may he not eat anything?"
+     },
+     "explain": {
+      "bn": "Ab zehn Uhr abends = রাত দশটা থেকে।",
+      "en": "Ab zehn Uhr abends = from ten in the evening."
+     },
+     "tts": "Ja, bis zum Abendessen ist alles erlaubt. Ab zehn Uhr abends dürfen Sie aber nichts mehr essen und trinken.",
+     "options": [
+      "ab acht Uhr morgens",
+      "ab dem Mittagessen",
+      "ab zehn Uhr abends"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b1-u03-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: দেখা করার সময় কখন?",
+      "en": "Listen: what are the visiting hours?"
+     },
+     "explain": {
+      "bn": "von zwei bis sieben Uhr = দুইটা থেকে সাতটা।",
+      "en": "von zwei bis sieben Uhr = from two to seven."
+     },
+     "tts": "Die Besuchszeit ist von zwei bis sieben Uhr.",
+     "options": [
+      "von zwei bis sieben",
+      "von acht bis elf",
+      "den ganzen Tag"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u03-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বসকে অসুস্থতার খবর",
+    "en": "Writing: telling your boss you are ill"
+   },
+   "task": {
+    "bn": "আপনার বসকে ইমেইল লিখুন (৬০–৮০ শব্দ): (১) আপনি অসুস্থ — কী লক্ষণ, (২) ডাক্তার কী বলেছেন আর কতদিন কাজে আসতে পারবেন না, (৩) অসুস্থতার সনদ কখন পাঠাবেন, (৪) আপনার জরুরি কাজ কে দেখতে পারে।",
+    "en": "Write an email to your boss (60–80 words): (1) you are ill — which symptoms, (2) what the doctor said and how long you can't come to work, (3) when you will send the sick note, (4) who can take care of your urgent work."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "krank",
+      "fieber",
+      "grippe",
+      "schmerzen",
+      "erkältung"
+     ],
+     "bn": "অসুস্থতা বা লক্ষণের কথা লিখেছেন",
+     "en": "You described your illness or symptoms"
+    },
+    {
+     "any": [
+      "arzt",
+      "ärztin",
+      "praxis"
+     ],
+     "bn": "ডাক্তারের কথা লিখেছেন",
+     "en": "You mentioned the doctor"
+    },
+    {
+     "any": [
+      "bis",
+      "tage",
+      "woche"
+     ],
+     "bn": "কতদিন অনুপস্থিত থাকবেন লিখেছেন",
+     "en": "You said how long you will be away"
+    },
+    {
+     "any": [
+      "krankschreibung",
+      "bescheinigung",
+      "krankmeldung"
+     ],
+     "bn": "অসুস্থতার সনদের কথা লিখেছেন",
+     "en": "You mentioned the sick note"
+    },
+    {
+     "any": [
+      "vertreten",
+      "übernehmen",
+      "kümmern",
+      "kollege",
+      "kollegin"
+     ],
+     "bn": "কাজ কে দেখবে লিখেছেন",
+     "en": "You said who can take over"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Frau Weber, leider bin ich krank. Ich habe seit gestern hohes Fieber und starke Halsschmerzen. Heute Morgen war ich bei meiner Hausärztin, die mich bis Freitag krankgeschrieben hat. Die Krankschreibung schicke ich Ihnen heute noch per Post. Den Bericht, der bis Mittwoch fertig sein muss, kann meine Kollegin Shila übernehmen. Sie hat alle Unterlagen. Ich hoffe, dass ich am Montag wieder arbeiten kann. Mit freundlichen Grüßen, Imran Ahmed",
+    "bn": "সম্মানিত ফ্রাউ ভেবার, দুঃখের সাথে জানাচ্ছি, আমি অসুস্থ। গতকাল থেকে আমার খুব জ্বর আর গলায় প্রচণ্ড ব্যথা। আজ সকালে আমি আমার হাউসআর্ৎস্টিনের কাছে গিয়েছিলাম, তিনি আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন। অসুস্থতার সনদ আমি আজই ডাকে পাঠাচ্ছি। যে রিপোর্টটা বুধবারের মধ্যে শেষ করতে হবে, সেটা আমার সহকর্মী শিলা নিতে পারেন। সব কাগজ তাঁর কাছে আছে। আশা করি সোমবার আবার কাজ করতে পারব। শুভেচ্ছাসহ, ইমরান আহমেদ",
+    "en": "Dear Ms Weber, unfortunately I am ill. Since yesterday I have had a high fever and a very sore throat. This morning I went to my family doctor, who has signed me off sick until Friday. I will post the sick note to you today. My colleague Shila can take over the report that has to be finished by Wednesday. She has all the documents. I hope that I can work again on Monday. Kind regards, Imran Ahmed"
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Ärztin hat mich bis Freitag krankgeschrieben.",
+     "pron_bn": "মাইনে এয়ার্ৎসটিন হাট মিশ বিস ফ্রাইটাগ ক্রাঙ্কগেশ্রীবেন",
+     "bn": "আমার ডাক্তার আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন।",
+     "en": "My doctor has signed me off sick until Friday.",
+     "example": {
+      "target": "Meine Ärztin hat mich bis Freitag krankgeschrieben, ich soll viel schlafen.",
+      "bn": "আমার ডাক্তার আমাকে শুক্রবার পর্যন্ত অসুস্থতার ছুটি দিয়েছেন, আমাকে বেশি ঘুমাতে বলেছেন।",
+      "en": "My doctor has signed me off sick until Friday; I should sleep a lot."
+     }
+    },
+    {
+     "id": "de-b1-u03-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich hoffe, dass ich bald wieder arbeiten kann.",
+     "pron_bn": "ইশ হফে, ডাস ইশ বাল্ট ভীডার আর্বাইটেন কান",
+     "bn": "আশা করি শিগগিরই আবার কাজ করতে পারব।",
+     "en": "I hope that I can work again soon.",
+     "example": {
+      "target": "Ich hoffe, dass ich am Montag wieder arbeiten kann.",
+      "bn": "আশা করি সোমবার আবার কাজ করতে পারব।",
+      "en": "I hope that I can work again on Monday."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u03-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: বন্ধুকে স্বাস্থ্যের পরামর্শ",
+    "en": "Speaking: health advice for a friend"
+   },
+   "task": {
+    "bn": "আপনার এক বন্ধু সবসময় ক্লান্ত, তার কাজের চাপ বেশি আর সে কম ঘুমায়। মাইক চেপে তাকে অন্তত তিনটা পরামর্শ দিন (du solltest …), কারণ বলুন (weil …), আর একজন ডাক্তারের কথা বলুন, যাঁর কাছে সে যেতে পারে (Relativsatz দিয়ে)।",
+    "en": "A friend of yours is always tired, has a lot of stress at work and sleeps little. Hold the mic and give at least three pieces of advice (du solltest …), give reasons (weil …), and mention a doctor he could go to (with a relative clause)."
+   },
+   "checks": [
+    {
+     "any": [
+      "du solltest",
+      "solltest du",
+      "du musst"
+     ],
+     "bn": "পরামর্শ দিয়েছেন (du solltest)",
+     "en": "You gave advice (du solltest)"
+    },
+    {
+     "any": [
+      "schlaf",
+      "schlafen",
+      "bett"
+     ],
+     "bn": "ঘুম নিয়ে কথা বলেছেন",
+     "en": "You talked about sleep"
+    },
+    {
+     "any": [
+      "weil",
+      "denn"
+     ],
+     "bn": "কারণ বলেছেন",
+     "en": "You gave a reason"
+    },
+    {
+     "any": [
+      "bei dem",
+      "bei der",
+      "zu dem",
+      "zu der",
+      "den ich",
+      "die ich"
+     ],
+     "bn": "Relativsatz দিয়ে ডাক্তারের কথা বলেছেন",
+     "en": "You mentioned a doctor with a relative clause"
+    }
+   ],
+   "model": {
+    "target": "Du siehst wirklich müde aus. Du solltest jeden Abend zur gleichen Zeit ins Bett gehen, weil dein Körper dann besser schläft. Außerdem solltest du am Abend keinen Kaffee trinken. Und vielleicht solltest du nach der Arbeit kurz spazieren gehen. Wenn das nicht hilft, geh zu Dr. Klein. Das ist die Ärztin, bei der ich letztes Jahr war. Sie hat mir sehr geholfen.",
+    "bn": "তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে। প্রতিদিন সন্ধ্যায় একই সময়ে তোমার শুতে যাওয়া উচিত, কারণ তাহলে তোমার শরীর ভালো ঘুমায়। তাছাড়া সন্ধ্যায় তোমার কফি খাওয়া উচিত নয়। আর হয়তো কাজের পরে একটু হাঁটা উচিত। এতে কাজ না হলে ডা. ক্লাইনের কাছে যাও। ইনি সেই ডাক্তার, যাঁর কাছে আমি গত বছর গিয়েছিলাম। তিনি আমাকে অনেক সাহায্য করেছেন।",
+    "en": "You really look tired. You should go to bed at the same time every evening because your body sleeps better then. Also you shouldn't drink coffee in the evening. And maybe you should go for a short walk after work. If that doesn't help, go to Dr Klein. She is the doctor I went to last year. She helped me a lot."
+   },
+   "items": [
+    {
+     "id": "de-b1-u03-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du siehst wirklich müde aus.",
+     "pron_bn": "ডু জীস্ট ভির্কলিশ ম্যুডে আউস",
+     "bn": "তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে।",
+     "en": "You really look tired.",
+     "example": {
+      "target": "Du siehst wirklich müde aus, hast du wieder nachts gearbeitet?",
+      "bn": "তোমাকে সত্যিই ক্লান্ত দেখাচ্ছে, আবার রাতে কাজ করেছ?",
+      "en": "You really look tired; did you work at night again?"
+     }
+    },
+    {
+     "id": "de-b1-u03-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Geh doch mal zum Arzt!",
+     "pron_bn": "গে ডখ মাল ৎসুম আর্ৎস্ট",
+     "bn": "একবার ডাক্তারের কাছে যাও!",
+     "en": "Go and see a doctor!",
+     "example": {
+      "target": "Du hustest seit Wochen. Geh doch mal zum Arzt!",
+      "bn": "তুমি কয়েক সপ্তাহ ধরে কাশছ। একবার ডাক্তারের কাছে যাও না!",
+      "en": "You have been coughing for weeks. Go and see a doctor!"
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u03-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Überweisung' ডাক্তারের কাছে কী?",
+     "en": "What is 'die Überweisung' at the doctor's?"
+    },
+    "explain": {
+     "bn": "ডাক্তারের কাছে Überweisung = বিশেষজ্ঞের কাছে পাঠানোর কাগজ।",
+     "en": "At the doctor's, Überweisung = a referral to a specialist."
+    },
+    "options": [
+     "রেফারাল / referral",
+     "প্রেসক্রিপশন / prescription",
+     "বিল / bill"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u03-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Mir ist übel.' মানে কী?",
+     "en": "What does 'Mir ist übel.' mean?"
+    },
+    "explain": {
+     "bn": "übel = বমি বমি ভাব।",
+     "en": "übel = feeling sick (nausea)."
+    },
+    "options": [
+     "আমার ঠান্ডা লাগছে। / I am cold.",
+     "আমার বমি বমি লাগছে। / I feel sick.",
+     "আমি ক্লান্ত। / I am tired."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u03-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich erholen' মানে কী?",
+     "en": "What does 'sich erholen' mean?"
+    },
+    "explain": {
+     "bn": "sich erholen = সেরে ওঠা, বিশ্রাম নিয়ে চাঙ্গা হওয়া।",
+     "en": "sich erholen = to recover."
+    },
+    "options": [
+     "সেরে ওঠা / to recover",
+     "ওজন বাড়া / to put on weight",
+     "এড়িয়ে চলা / to avoid"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u03-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক Relativpronomen লিখুন।",
+     "en": "Write the correct relative pronoun."
+    },
+    "explain": {
+     "bn": "danken + Dativ, die Ärzte (বহু) → denen।",
+     "en": "danken takes the dative, die Ärzte (plural) → denen."
+    },
+    "target": "Die Ärzte, ___ ich danken möchte, arbeiten auf Station drei.",
+    "answer": "denen"
+   },
+   {
+    "id": "de-b1-u03-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক Relativpronomen লিখুন।",
+     "en": "Write the correct relative pronoun."
+    },
+    "explain": {
+     "bn": "mit + Dativ, die Ärztin (স্ত্রী) → der।",
+     "en": "mit + dative, die Ärztin (f) → der."
+    },
+    "target": "Die Ärztin, mit ___ ich gesprochen habe, kommt aus Syrien.",
+    "answer": "der"
+   },
+   {
+    "id": "de-b1-u03-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক রূপটি বেছে নিন: 'Das Krankenhaus, in ___ ich arbeite, ist sehr groß.'",
+     "en": "Choose the right form: 'Das Krankenhaus, in ___ ich arbeite, ist sehr groß.'"
+    },
+    "explain": {
+     "bn": "in (কোথায়?) + Dativ, ক্লীব → dem।",
+     "en": "in (where?) + dative, neuter → dem."
+    },
+    "options": [
+     "das",
+     "dem",
+     "den"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u03-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "über + Akkusativ, das Thema (ক্লীব) → über das।",
+     "en": "über + accusative, das Thema (n) → über das."
+    },
+    "options": [
+     "Das Thema, über das wir sprechen, ist wichtig.",
+     "Das Thema, über dem wir sprechen, ist wichtig.",
+     "Das Thema, das wir über sprechen, ist wichtig."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u03-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "বন্ধু অসুস্থ। মেসেজে কী লিখবেন?",
+     "en": "Your friend is ill. What do you write in a message?"
+    },
+    "explain": {
+     "bn": "Gute Besserung = দ্রুত সেরে ওঠো।",
+     "en": "Gute Besserung = get well soon."
+    },
+    "options": [
+     "Herzlichen Glückwunsch!",
+     "Gute Besserung!",
+     "Guten Appetit!"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u03-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ট্যাবলেট কতবার খেতে হবে?",
+     "en": "Listen: how often must you take the tablets?"
+    },
+    "explain": {
+     "bn": "dreimal am Tag nach dem Essen = দিনে তিনবার খাওয়ার পরে।",
+     "en": "dreimal am Tag nach dem Essen = three times a day after meals."
+    },
+    "tts": "Nehmen Sie die Tabletten dreimal am Tag, immer nach dem Essen.",
+    "options": [
+     "einmal am Tag",
+     "zweimal am Tag",
+     "dreimal am Tag"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u03-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: রক্ত পরীক্ষার জন্য কীভাবে আসতে হবে?",
+     "en": "Listen: how should you come for the blood test?"
+    },
+    "explain": {
+     "bn": "nüchtern = খালি পেটে।",
+     "en": "nüchtern = on an empty stomach."
+    },
+    "tts": "Für die Blutabnahme kommen Sie bitte morgen früh nüchtern, also ohne Frühstück.",
+    "options": [
+     "nach dem Frühstück",
+     "nüchtern, ohne Frühstück",
+     "am Abend"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u03-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Praxis Dr. Schmidt — Sprechzeiten: Mo–Fr 8–12 Uhr, Di und Do auch 15–18 Uhr.' — বুধবার বিকেলে চেম্বার খোলা।",
+     "en": "Read: 'Praxis Dr. Schmidt — Sprechzeiten: Mo–Fr 8–12 Uhr, Di und Do auch 15–18 Uhr.' — The surgery is open on Wednesday afternoon."
+    },
+    "explain": {
+     "bn": "বিকেলে শুধু Di (মঙ্গল) আর Do (বৃহস্পতি)।",
+     "en": "Afternoons only on Di (Tuesday) and Do (Thursday)."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u03-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Bitte bringen Sie zur Vorsorge Ihre Gesundheitskarte und Ihren Impfpass mit.' — কী আনতে হবে?",
+     "en": "Read: 'Bitte bringen Sie zur Vorsorge Ihre Gesundheitskarte und Ihren Impfpass mit.' — What must you bring?"
+    },
+    "explain": {
+     "bn": "Gesundheitskarte und Impfpass।",
+     "en": "Gesundheitskarte und Impfpass."
+    },
+    "options": [
+     "Gesundheitskarte und Impfpass",
+     "Reisepass und Foto",
+     "Geld und Rezept"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u03-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'তিন দিন ধরে আমার জ্বর।'",
+     "en": "Write in German: 'I have had a fever for three days.'"
+    },
+    "explain": {
+     "bn": "seit + Dativ: seit drei Tagen।",
+     "en": "seit + dative: seit drei Tagen."
+    },
+    "answer": [
+     "Ich habe seit drei Tagen Fieber.",
+     "Ich habe seit drei Tagen Fieber",
+     "Seit drei Tagen habe ich Fieber."
+    ]
+   },
+   {
+    "id": "de-b1-u03-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "bei + dem (der Arzt), ক্রিয়া (war) শেষে।",
+     "en": "bei + dem (der Arzt), verb (war) at the end."
+    },
+    "answer": [
+     "Das",
+     "ist",
+     "der",
+     "Arzt,",
+     "bei",
+     "dem",
+     "ich",
+     "war."
+    ]
+   }
+  ]
+ }
+}

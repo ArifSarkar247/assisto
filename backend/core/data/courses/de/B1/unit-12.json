@@ -1,0 +1,1828 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 12,
+ "id": "de-b1-u12",
+ "version": 1,
+ "title": {
+  "bn": "একসাথে বাস: সংস্কৃতি, উৎসব আর স্মৃতি",
+  "en": "Living together: culture, festivals and memories"
+ },
+ "can_do": {
+  "bn": "জার্মানি আর বাংলাদেশের উৎসব, রীতিনীতি আর দৈনন্দিন জীবনের তুলনা করতে পারবেন; নিজের অভিজ্ঞতা আর স্মৃতির কথা ঘটনার ক্রম মেনে বলতে পারবেন; als, wenn, nachdem, bevor, seit, bis আর Plusquamperfekt (hatte gemacht, war gekommen) ব্যবহার করতে পারবেন।",
+  "en": "Compare festivals, customs and everyday life in Germany and Bangladesh; tell about your experiences and memories in the right order of events; use als, wenn, nachdem, bevor, seit, bis and the Plusquamperfekt (hatte gemacht, war gekommen)."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সংস্কৃতি আর রীতি",
+    "en": "Words: culture and customs"
+   },
+   "intro": {
+    "bn": "নতুন দেশে প্রথম মাসগুলো অনেক নতুন অভিজ্ঞতায় ভরা — কিছু মজার, কিছু কঠিন। এই শেষ ইউনিটে আপনি নিজের গল্প বলবেন: কখন কী হয়েছিল, আগে কী ছিল, পরে কী হলো।",
+    "en": "The first months in a new country are full of new experiences — some funny, some hard. In this last unit you tell your own story: when what happened, what came before and what came after."
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kultur",
+     "pron_bn": "ডি কুল্টুর",
+     "bn": "সংস্কৃতি",
+     "en": "culture",
+     "gender": "f",
+     "plural": "die Kulturen",
+     "example": {
+      "target": "Ich interessiere mich sehr für die deutsche Kultur.",
+      "bn": "জার্মান সংস্কৃতিতে আমার অনেক আগ্রহ।",
+      "en": "I am very interested in German culture."
+     }
+    },
+    {
+     "id": "de-b1-u12-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Tradition",
+     "pron_bn": "ডি ট্রাডিৎসিওন",
+     "bn": "ঐতিহ্য",
+     "en": "tradition",
+     "gender": "f",
+     "plural": "die Traditionen",
+     "example": {
+      "target": "Das Zuckerfest ist eine wichtige Tradition in Bangladesch.",
+      "bn": "ঈদুল ফিতর বাংলাদেশের একটা গুরুত্বপূর্ণ ঐতিহ্য।",
+      "en": "Eid al-Fitr is an important tradition in Bangladesh."
+     }
+    },
+    {
+     "id": "de-b1-u12-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Brauch",
+     "pron_bn": "ডের ব্রাউখ",
+     "bn": "রীতি, প্রথা",
+     "en": "custom",
+     "gender": "m",
+     "plural": "die Bräuche",
+     "example": {
+      "target": "In Deutschland gibt es an Ostern viele alte Bräuche.",
+      "bn": "জার্মানিতে ইস্টারে অনেক পুরোনো রীতি আছে।",
+      "en": "In Germany there are many old customs at Easter."
+     }
+    },
+    {
+     "id": "de-b1-u12-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Feiertag",
+     "pron_bn": "ডের ফাইয়ারটাগ",
+     "bn": "ছুটির দিন (উৎসব বা সরকারি)",
+     "en": "public holiday",
+     "gender": "m",
+     "plural": "die Feiertage",
+     "example": {
+      "target": "Am Feiertag sind alle Geschäfte geschlossen.",
+      "bn": "ছুটির দিনে সব দোকান বন্ধ থাকে।",
+      "en": "On a public holiday all the shops are closed."
+     }
+    },
+    {
+     "id": "de-b1-u12-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Religion",
+     "pron_bn": "ডি রেলিগিওন",
+     "bn": "ধর্ম",
+     "en": "religion",
+     "gender": "f",
+     "plural": "die Religionen",
+     "example": {
+      "target": "In Deutschland leben Menschen mit verschiedenen Religionen zusammen.",
+      "bn": "জার্মানিতে বিভিন্ন ধর্মের মানুষ একসাথে বাস করে।",
+      "en": "In Germany people of different religions live together."
+     }
+    },
+    {
+     "id": "de-b1-u12-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Vorurteil",
+     "pron_bn": "ডাস ফোরউরটাইল",
+     "bn": "পূর্বধারণা, কুসংস্কার",
+     "en": "prejudice",
+     "gender": "n",
+     "plural": "die Vorurteile",
+     "example": {
+      "target": "Wir sollten Menschen kennenlernen, statt Vorurteile zu haben.",
+      "bn": "পূর্বধারণা না রেখে বরং মানুষকে চেনা উচিত।",
+      "en": "We should get to know people instead of having prejudices."
+     }
+    },
+    {
+     "id": "de-b1-u12-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Erlebnis",
+     "pron_bn": "ডাস এয়ারলেপনিস",
+     "bn": "স্মরণীয় অভিজ্ঞতা, ঘটনা",
+     "en": "experience, event",
+     "gender": "n",
+     "plural": "die Erlebnisse",
+     "example": {
+      "target": "Der erste Schnee war für mich ein großes Erlebnis.",
+      "bn": "প্রথম তুষার আমার জন্য একটা বড় অভিজ্ঞতা ছিল।",
+      "en": "The first snow was a big experience for me."
+     }
+    },
+    {
+     "id": "de-b1-u12-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Erinnerung",
+     "pron_bn": "ডি এয়ারইনেরুং",
+     "bn": "স্মৃতি",
+     "en": "memory",
+     "gender": "f",
+     "plural": "die Erinnerungen",
+     "example": {
+      "target": "Ich habe schöne Erinnerungen an meine Kindheit in Khulna.",
+      "bn": "খুলনায় ছোটবেলার আমার সুন্দর স্মৃতি আছে।",
+      "en": "I have lovely memories of my childhood in Khulna."
+     }
+    },
+    {
+     "id": "de-b1-u12-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kindheit",
+     "pron_bn": "ডি কিন্টহাইট",
+     "bn": "শৈশব, ছোটবেলা",
+     "en": "childhood",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In meiner Kindheit haben wir jeden Tag draußen gespielt.",
+      "bn": "ছোটবেলায় আমরা প্রতিদিন বাইরে খেলতাম।",
+      "en": "In my childhood we played outside every day."
+     }
+    },
+    {
+     "id": "de-b1-u12-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Heimweh",
+     "pron_bn": "ডাস হাইমভে",
+     "bn": "দেশের জন্য মন কেমন করা",
+     "en": "homesickness",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Am Anfang hatte ich oft Heimweh.",
+      "bn": "শুরুতে প্রায়ই আমার দেশের জন্য মন কেমন করত।",
+      "en": "At the beginning I was often homesick."
+     }
+    },
+    {
+     "id": "de-b1-u12-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Missverständnis",
+     "pron_bn": "ডাস মিসফেয়ারশটেন্ডনিস",
+     "bn": "ভুল বোঝাবুঝি",
+     "en": "misunderstanding",
+     "gender": "n",
+     "plural": "die Missverständnisse",
+     "example": {
+      "target": "Das war nur ein Missverständnis, jetzt ist alles gut.",
+      "bn": "ওটা শুধু একটা ভুল বোঝাবুঝি ছিল, এখন সব ঠিক আছে।",
+      "en": "That was just a misunderstanding; now everything is fine."
+     }
+    },
+    {
+     "id": "de-b1-u12-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "fremd",
+     "pron_bn": "ফ্রেম্ট",
+     "bn": "অচেনা, বিদেশি",
+     "en": "foreign, strange",
+     "example": {
+      "target": "Am Anfang war mir hier alles fremd.",
+      "bn": "শুরুতে এখানকার সবকিছু আমার অচেনা লাগত।",
+      "en": "At the beginning everything here was strange to me."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সময় আর ঘটনার ক্রম",
+    "en": "Words: time and order of events"
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-n01",
+     "type": "word",
+     "pos": "conj",
+     "target": "als",
+     "pron_bn": "আলস",
+     "bn": "যখন (অতীতে একবার)",
+     "en": "when (once in the past)",
+     "example": {
+      "target": "Als ich nach Deutschland kam, konnte ich kaum Deutsch.",
+      "bn": "আমি যখন জার্মানিতে এলাম, তখন প্রায় জার্মান পারতাম না।",
+      "en": "When I came to Germany, I could hardly speak German."
+     }
+    },
+    {
+     "id": "de-b1-u12-n02",
+     "type": "word",
+     "pos": "conj",
+     "target": "nachdem",
+     "pron_bn": "নাখডেম",
+     "bn": "… করার পরে",
+     "en": "after",
+     "example": {
+      "target": "Nachdem ich die Prüfung bestanden hatte, habe ich gefeiert.",
+      "bn": "পরীক্ষায় পাস করার পরে আমি উদ্‌যাপন করেছি।",
+      "en": "After I had passed the exam, I celebrated."
+     }
+    },
+    {
+     "id": "de-b1-u12-n03",
+     "type": "word",
+     "pos": "conj",
+     "target": "bevor",
+     "pron_bn": "বেফোর",
+     "bn": "… করার আগে",
+     "en": "before",
+     "example": {
+      "target": "Bevor ich nach Deutschland kam, habe ich in Dhaka gearbeitet.",
+      "bn": "জার্মানিতে আসার আগে আমি ঢাকায় কাজ করতাম।",
+      "en": "Before I came to Germany, I worked in Dhaka."
+     }
+    },
+    {
+     "id": "de-b1-u12-n04",
+     "type": "word",
+     "pos": "conj",
+     "target": "während",
+     "pron_bn": "ভেরেন্ট",
+     "bn": "যখন, যে সময়ে (একই সময়ে)",
+     "en": "while",
+     "example": {
+      "target": "Während ich koche, hört mein Mann Musik.",
+      "bn": "আমি যখন রান্না করি, তখন আমার স্বামী গান শোনেন।",
+      "en": "While I cook, my husband listens to music."
+     }
+    },
+    {
+     "id": "de-b1-u12-n05",
+     "type": "word",
+     "pos": "conj",
+     "target": "seit",
+     "pron_bn": "জাইট",
+     "bn": "যখন থেকে",
+     "en": "since",
+     "example": {
+      "target": "Seit ich hier wohne, fahre ich jeden Tag Fahrrad.",
+      "bn": "এখানে থাকা শুরু করার পর থেকে আমি প্রতিদিন সাইকেল চালাই।",
+      "en": "Since I have been living here, I cycle every day."
+     }
+    },
+    {
+     "id": "de-b1-u12-n06",
+     "type": "word",
+     "pos": "conj",
+     "target": "bis",
+     "pron_bn": "বিস",
+     "bn": "যতক্ষণ না",
+     "en": "until",
+     "example": {
+      "target": "Ich warte hier, bis du fertig bist.",
+      "bn": "তুমি শেষ না করা পর্যন্ত আমি এখানে অপেক্ষা করছি।",
+      "en": "I'll wait here until you are ready."
+     }
+    },
+    {
+     "id": "de-b1-u12-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich gewöhnen an",
+     "pron_bn": "জিশ গেভ্যোনেন আন",
+     "bn": "অভ্যস্ত হওয়া",
+     "en": "to get used to",
+     "conj": {
+      "ich": "gewöhne mich",
+      "du": "gewöhnst dich",
+      "er": "gewöhnt sich",
+      "wir": "gewöhnen uns",
+      "ihr": "gewöhnt euch",
+      "sie_pl": "gewöhnen sich"
+     },
+     "forms": [
+      "gewöhnt"
+     ],
+     "example": {
+      "target": "An das kalte Wetter habe ich mich langsam gewöhnt.",
+      "bn": "ঠান্ডা আবহাওয়ায় আমি ধীরে ধীরে অভ্যস্ত হয়েছি।",
+      "en": "I have slowly got used to the cold weather."
+     }
+    },
+    {
+     "id": "de-b1-u12-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich erinnern an",
+     "pron_bn": "জিশ এয়ারইনার্ন আন",
+     "bn": "মনে পড়া, স্মরণ করা",
+     "en": "to remember",
+     "conj": {
+      "ich": "erinnere mich",
+      "du": "erinnerst dich",
+      "er": "erinnert sich",
+      "wir": "erinnern uns",
+      "ihr": "erinnert euch",
+      "sie_pl": "erinnern sich"
+     },
+     "forms": [
+      "erinnert"
+     ],
+     "example": {
+      "target": "Ich erinnere mich gut an meinen ersten Tag in Berlin.",
+      "bn": "বার্লিনে আমার প্রথম দিনটা আমার ভালো মনে আছে।",
+      "en": "I remember my first day in Berlin well."
+     }
+    },
+    {
+     "id": "de-b1-u12-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "kennenlernen",
+     "pron_bn": "কেনেনলেয়ার্নেন",
+     "bn": "পরিচিত হওয়া",
+     "en": "to get to know",
+     "conj": {
+      "ich": "lerne kennen",
+      "du": "lernst kennen",
+      "er": "lernt kennen",
+      "wir": "lernen kennen",
+      "ihr": "lernt kennen",
+      "sie_pl": "lernen kennen"
+     },
+     "forms": [
+      "kennengelernt"
+     ],
+     "example": {
+      "target": "Im Sprachkurs habe ich viele nette Menschen kennengelernt.",
+      "bn": "ভাষা কোর্সে আমি অনেক ভালো মানুষের সাথে পরিচিত হয়েছি।",
+      "en": "In the language course I got to know a lot of nice people."
+     }
+    },
+    {
+     "id": "de-b1-u12-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich wohlfühlen",
+     "pron_bn": "জিশ ভোলফ্যুলেন",
+     "bn": "ভালো লাগা, স্বস্তি বোধ করা",
+     "en": "to feel comfortable",
+     "conj": {
+      "ich": "fühle mich wohl",
+      "du": "fühlst dich wohl",
+      "er": "fühlt sich wohl",
+      "wir": "fühlen uns wohl",
+      "ihr": "fühlt euch wohl",
+      "sie_pl": "fühlen sich wohl"
+     },
+     "forms": [
+      "wohlgefühlt"
+     ],
+     "example": {
+      "target": "Inzwischen fühle ich mich hier sehr wohl.",
+      "bn": "এখন আমার এখানে খুব ভালো লাগে।",
+      "en": "By now I feel very comfortable here."
+     }
+    },
+    {
+     "id": "de-b1-u12-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "inzwischen",
+     "pron_bn": "ইনৎসভিশেন",
+     "bn": "এর মধ্যে, এখন পর্যন্ত",
+     "en": "meanwhile, by now",
+     "example": {
+      "target": "Inzwischen spreche ich fast jeden Tag Deutsch.",
+      "bn": "এখন আমি প্রায় প্রতিদিন জার্মান বলি।",
+      "en": "By now I speak German almost every day."
+     }
+    },
+    {
+     "id": "de-b1-u12-n12",
+     "type": "word",
+     "pos": "adv",
+     "target": "vorher",
+     "pron_bn": "ফোরহের",
+     "bn": "আগে",
+     "en": "before, beforehand",
+     "example": {
+      "target": "Vorher hatte ich noch nie Schnee gesehen.",
+      "bn": "এর আগে আমি কখনো তুষার দেখিনি।",
+      "en": "I had never seen snow before."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: উৎসব আর জীবনের আরও শব্দ",
+    "en": "Words: more words on festivals and life"
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-e01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "an Ostern",
+     "pron_bn": "আন ওস্টার্ন",
+     "bn": "ইস্টারে",
+     "en": "at Easter",
+     "example": {
+      "target": "An Ostern haben die Kinder zwei Wochen frei.",
+      "bn": "ইস্টারে বাচ্চাদের দুই সপ্তাহ ছুটি থাকে।",
+      "en": "At Easter the children have two weeks off."
+     }
+    },
+    {
+     "id": "de-b1-u12-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Geschäft",
+     "pron_bn": "ডাস গেশেফ্ট",
+     "bn": "দোকান; ব্যবসা",
+     "en": "shop; business",
+     "gender": "n",
+     "plural": "die Geschäfte",
+     "example": {
+      "target": "Am Sonntag sind die Geschäfte geschlossen.",
+      "bn": "রবিবার দোকানপাট বন্ধ থাকে।",
+      "en": "On Sunday the shops are closed."
+     }
+    },
+    {
+     "id": "de-b1-u12-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Begrüßung",
+     "pron_bn": "ডি বেগ্র্যুসুং",
+     "bn": "অভিবাদন",
+     "en": "greeting",
+     "gender": "f",
+     "plural": "die Begrüßungen",
+     "example": {
+      "target": "Zur Begrüßung gibt man sich in Deutschland die Hand.",
+      "bn": "জার্মানিতে অভিবাদনে হাত মেলানো হয়।",
+      "en": "In Germany people shake hands as a greeting."
+     }
+    },
+    {
+     "id": "de-b1-u12-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Flugzeug",
+     "pron_bn": "ডাস ফ্লুগৎসয়গ",
+     "bn": "বিমান, উড়োজাহাজ",
+     "en": "aeroplane",
+     "gender": "n",
+     "plural": "die Flugzeuge",
+     "example": {
+      "target": "Das Flugzeug nach Dhaka hat zwei Stunden Verspätung.",
+      "bn": "ঢাকাগামী বিমানটা দুই ঘণ্টা দেরিতে।",
+      "en": "The plane to Dhaka is two hours late."
+     }
+    },
+    {
+     "id": "de-b1-u12-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Feuerwerk",
+     "pron_bn": "ডাস ফয়ারভের্ক",
+     "bn": "আতশবাজি",
+     "en": "fireworks",
+     "gender": "n",
+     "plural": "die Feuerwerke",
+     "example": {
+      "target": "An Silvester gibt es in der Stadt ein großes Feuerwerk.",
+      "bn": "নববর্ষের রাতে শহরে বড় আতশবাজি হয়।",
+      "en": "On New Year's Eve there is a big firework display in the town."
+     }
+    },
+    {
+     "id": "de-b1-u12-e06",
+     "type": "word",
+     "pos": "verb",
+     "target": "hören",
+     "pron_bn": "হ্যোরেন",
+     "bn": "শোনা",
+     "en": "to hear, to listen",
+     "conj": {
+      "ich": "höre",
+      "du": "hörst",
+      "er": "hört",
+      "wir": "hören",
+      "ihr": "hört",
+      "sie_pl": "hören"
+     },
+     "forms": [
+      "gehört"
+     ],
+     "example": {
+      "target": "Ich höre jeden Abend Musik.",
+      "bn": "আমি প্রতি সন্ধ্যায় গান শুনি।",
+      "en": "I listen to music every evening."
+     }
+    },
+    {
+     "id": "de-b1-u12-e07",
+     "type": "word",
+     "pos": "verb",
+     "target": "reden",
+     "pron_bn": "রেডেন",
+     "bn": "কথা বলা, গল্প করা",
+     "en": "to talk",
+     "conj": {
+      "ich": "rede",
+      "du": "redest",
+      "er": "redet",
+      "wir": "reden",
+      "ihr": "redet",
+      "sie_pl": "reden"
+     },
+     "forms": [
+      "geredet"
+     ],
+     "example": {
+      "target": "Wir haben lange über die Familie geredet.",
+      "bn": "আমরা অনেকক্ষণ পরিবার নিয়ে গল্প করেছি।",
+      "en": "We talked about the family for a long time."
+     }
+    },
+    {
+     "id": "de-b1-u12-e08",
+     "type": "word",
+     "pos": "adv",
+     "target": "kaum",
+     "pron_bn": "কাউম",
+     "bn": "প্রায় … নয়, খুব কমই",
+     "en": "hardly",
+     "example": {
+      "target": "Am Anfang habe ich kaum etwas verstanden.",
+      "bn": "শুরুতে আমি প্রায় কিছুই বুঝিনি।",
+      "en": "At the beginning I hardly understood anything."
+     }
+    },
+    {
+     "id": "de-b1-u12-e09",
+     "type": "word",
+     "pos": "adv",
+     "target": "morgens",
+     "pron_bn": "মোর্গেন্স",
+     "bn": "সকালে",
+     "en": "in the morning",
+     "example": {
+      "target": "Morgens trinke ich immer Tee.",
+      "bn": "সকালে আমি সবসময় চা খাই।",
+      "en": "In the morning I always drink tea."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অভিজ্ঞতা আর তুলনা",
+    "en": "Phrases: experiences and comparisons"
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bei uns in Bangladesch …",
+     "pron_bn": "বাই উন্স ইন বাংলাডেশ …",
+     "bn": "আমাদের বাংলাদেশে …",
+     "en": "Back home in Bangladesh …",
+     "example": {
+      "target": "Bei uns in Bangladesch feiert man Hochzeiten mit sehr vielen Gästen.",
+      "bn": "আমাদের বাংলাদেশে বিয়েতে অনেক অতিথি নিয়ে উৎসব হয়।",
+      "en": "Back home in Bangladesh weddings are celebrated with a great many guests."
+     }
+    },
+    {
+     "id": "de-b1-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist bei uns ganz anders.",
+     "pron_bn": "ডাস ইস্ট বাই উন্স গান্ৎস আন্ডার্স",
+     "bn": "আমাদের ওখানে এটা একেবারে আলাদা।",
+     "en": "That's completely different where I come from.",
+     "example": {
+      "target": "Pünktlichkeit? Das ist bei uns ganz anders.",
+      "bn": "সময়ানুবর্তিতা? আমাদের ওখানে এটা একেবারে আলাদা।",
+      "en": "Punctuality? That's completely different where I come from."
+     }
+    },
+    {
+     "id": "de-b1-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Am Anfang fand ich es seltsam, dass …",
+     "pron_bn": "আম আনফাং ফান্ট ইশ এস জেল্টজাম, ডাস …",
+     "bn": "শুরুতে আমার অদ্ভুত লেগেছিল যে …",
+     "en": "At first I found it strange that …",
+     "example": {
+      "target": "Am Anfang fand ich es seltsam, dass man sich zur Begrüßung die Hand gibt.",
+      "bn": "শুরুতে আমার অদ্ভুত লেগেছিল যে দেখা হলে হাত মেলানো হয়।",
+      "en": "At first I found it strange that people shake hands when they greet each other."
+     }
+    },
+    {
+     "id": "de-b1-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe mich daran gewöhnt.",
+     "pron_bn": "ইশ হাবে মিশ ডারান গেভ্যোন্ট",
+     "bn": "আমি এতে অভ্যস্ত হয়ে গেছি।",
+     "en": "I've got used to it.",
+     "example": {
+      "target": "Früher war es schwer, aber inzwischen habe ich mich daran gewöhnt.",
+      "bn": "আগে কঠিন ছিল, কিন্তু এখন আমি অভ্যস্ত হয়ে গেছি।",
+      "en": "It used to be hard, but by now I've got used to it."
+     }
+    },
+    {
+     "id": "de-b1-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was mir hier besonders gefällt, ist …",
+     "pron_bn": "ভাস মীর হীর বেজোন্ডার্স গেফেল্ট, ইস্ট …",
+     "bn": "এখানে আমার বিশেষ করে যা ভালো লাগে, তা হলো …",
+     "en": "What I especially like here is …",
+     "example": {
+      "target": "Was mir hier besonders gefällt, ist die Ruhe am Sonntag.",
+      "bn": "এখানে আমার বিশেষ করে যা ভালো লাগে, তা হলো রবিবারের শান্তি।",
+      "en": "What I especially like here is the peace on Sundays."
+     }
+    },
+    {
+     "id": "de-b1-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was ich vermisse, ist …",
+     "pron_bn": "ভাস ইশ ফেয়ারমিসে, ইস্ট …",
+     "bn": "আমি যা মিস করি, তা হলো …",
+     "en": "What I miss is …",
+     "example": {
+      "target": "Was ich vermisse, ist das Essen von meiner Mutter.",
+      "bn": "আমি যা মিস করি, তা হলো মায়ের রান্না।",
+      "en": "What I miss is my mother's cooking."
+     }
+    },
+    {
+     "id": "de-b1-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Frohes Fest!",
+     "pron_bn": "ফ্রোয়েস ফেস্ট",
+     "bn": "উৎসবের শুভেচ্ছা!",
+     "en": "Happy holidays!",
+     "example": {
+      "target": "Ich wünsche dir und deiner Familie ein frohes Fest!",
+      "bn": "তোমাকে আর তোমার পরিবারকে উৎসবের শুভেচ্ছা!",
+      "en": "I wish you and your family happy holidays!"
+     }
+    },
+    {
+     "id": "de-b1-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Eid Mubarak!",
+     "pron_bn": "ঈদ মুবারক",
+     "bn": "ঈদ মোবারক!",
+     "en": "Eid Mubarak!",
+     "example": {
+      "target": "Eid Mubarak! Kommt ihr heute Abend zum Essen?",
+      "bn": "ঈদ মোবারক! তোমরা কি আজ রাতে খেতে আসছ?",
+      "en": "Eid Mubarak! Are you coming to dinner tonight?"
+     }
+    },
+    {
+     "id": "de-b1-u12-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie feiert man das bei euch?",
+     "pron_bn": "ভী ফাইয়ার্ট মান ডাস বাই অয়শ",
+     "bn": "তোমাদের ওখানে এটা কীভাবে পালন করা হয়?",
+     "en": "How do you celebrate that where you're from?",
+     "example": {
+      "target": "Weihnachten ist bald. Wie feiert man das bei euch in Bangladesch?",
+      "bn": "শিগগিরই বড়দিন। তোমাদের বাংলাদেশে এটা কীভাবে পালন করা হয়?",
+      "en": "Christmas is soon. How do you celebrate that in Bangladesh?"
+     }
+    },
+    {
+     "id": "de-b1-u12-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das hat mich sehr überrascht.",
+     "pron_bn": "ডাস হাট মিশ জের ঊবাররাশ্ট",
+     "bn": "এটা আমাকে খুব অবাক করেছে।",
+     "en": "That surprised me very much.",
+     "example": {
+      "target": "Dass alle Geschäfte am Sonntag zu sind, hat mich sehr überrascht.",
+      "bn": "রবিবার সব দোকান বন্ধ থাকে, এটা আমাকে খুব অবাক করেছে।",
+      "en": "That all the shops are closed on Sundays surprised me very much."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: গল্পের ক্রম",
+    "en": "Sentences: order in a story"
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Als ich klein war, haben wir jedes Jahr bei meinen Großeltern gefeiert.",
+     "pron_bn": "আলস ইশ ক্লাইন ভার, হাবেন ভীর ইয়েডেস ইয়ার বাই মাইনেন গ্রোসএল্টার্ন গেফাইয়ার্ট",
+     "bn": "আমি যখন ছোট ছিলাম, আমরা প্রতি বছর দাদা-দাদির বাড়িতে উৎসব করতাম।",
+     "en": "When I was little, we celebrated at my grandparents' every year.",
+     "example": {
+      "target": "Als ich klein war, haben wir das Zuckerfest jedes Jahr bei meinen Großeltern gefeiert.",
+      "bn": "আমি যখন ছোট ছিলাম, আমরা প্রতি বছর দাদা-দাদির বাড়িতে ঈদ উদ্‌যাপন করতাম।",
+      "en": "When I was little, we celebrated Eid every year at my grandparents'."
+     }
+    },
+    {
+     "id": "de-b1-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Nachdem wir gegessen hatten, sind wir spazieren gegangen.",
+     "pron_bn": "নাখডেম ভীর গেগেসেন হাটেন, জিন্ড ভীর শপাৎসীরেন গেগাঙেন",
+     "bn": "খাওয়ার পরে আমরা হাঁটতে গেলাম।",
+     "en": "After we had eaten, we went for a walk.",
+     "example": {
+      "target": "Nachdem wir gegessen hatten, sind wir noch am Fluss spazieren gegangen.",
+      "bn": "খাওয়ার পরে আমরা নদীর ধারে আরও হাঁটতে গেলাম।",
+      "en": "After we had eaten, we went for a walk by the river."
+     }
+    },
+    {
+     "id": "de-b1-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bevor ich nach Deutschland kam, hatte ich noch nie Schnee gesehen.",
+     "pron_bn": "বেফোর ইশ নাখ ডয়চলান্ট কাম, হাটে ইশ নখ নী শ্নে গেজেয়েন",
+     "bn": "জার্মানিতে আসার আগে আমি কখনো তুষার দেখিনি।",
+     "en": "Before I came to Germany, I had never seen snow.",
+     "example": {
+      "target": "Bevor ich nach Deutschland kam, hatte ich noch nie Schnee gesehen, deshalb war der erste Winter ein Erlebnis.",
+      "bn": "জার্মানিতে আসার আগে আমি কখনো তুষার দেখিনি, তাই প্রথম শীতটা একটা দারুণ অভিজ্ঞতা ছিল।",
+      "en": "Before I came to Germany, I had never seen snow, so the first winter was quite an experience."
+     }
+    },
+    {
+     "id": "de-b1-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wenn wir Besuch haben, koche ich immer Biryani.",
+     "pron_bn": "ভেন ভীর বেজুখ হাবেন, কোখে ইশ ইমার বিরিয়ানি",
+     "bn": "আমাদের বাসায় অতিথি এলে আমি সবসময় বিরিয়ানি রাঁধি।",
+     "en": "Whenever we have visitors, I always cook biryani.",
+     "example": {
+      "target": "Wenn wir am Wochenende Besuch haben, koche ich immer Biryani.",
+      "bn": "সপ্তাহান্তে আমাদের বাসায় অতিথি এলে আমি সবসময় বিরিয়ানি রাঁধি।",
+      "en": "Whenever we have visitors at the weekend, I always cook biryani."
+     }
+    },
+    {
+     "id": "de-b1-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Seit ich hier wohne, habe ich viele Freunde gefunden.",
+     "pron_bn": "জাইট ইশ হীর ভোনে, হাবে ইশ ফীলে ফ্রয়েন্ডে গেফুন্ডেন",
+     "bn": "এখানে থাকা শুরুর পর থেকে আমি অনেক বন্ধু পেয়েছি।",
+     "en": "Since I have been living here, I have found many friends.",
+     "example": {
+      "target": "Seit ich in dieser Stadt wohne, habe ich viele neue Freunde gefunden.",
+      "bn": "এই শহরে থাকা শুরুর পর থেকে আমি অনেক নতুন বন্ধু পেয়েছি।",
+      "en": "Since I have been living in this town, I have found many new friends."
+     }
+    },
+    {
+     "id": "de-b1-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Während die Kinder spielten, haben wir Tee getrunken.",
+     "pron_bn": "ভেরেন্ট ডী কিন্ডার শপীল্টেন, হাবেন ভীর টে গেট্রুঙ্কেন",
+     "bn": "বাচ্চারা যখন খেলছিল, আমরা চা খেলাম।",
+     "en": "While the children were playing, we drank tea.",
+     "example": {
+      "target": "Während die Kinder im Garten spielten, haben wir Tee getrunken und geredet.",
+      "bn": "বাচ্চারা যখন বাগানে খেলছিল, আমরা চা খেলাম আর গল্প করলাম।",
+      "en": "While the children were playing in the garden, we drank tea and talked."
+     }
+    },
+    {
+     "id": "de-b1-u12-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich hatte die Einladung vergessen, deshalb kam ich zu spät.",
+     "pron_bn": "ইশ হাটে ডী আইনলাডুং ফেয়ারগেসেন, ডেসহাল্প কাম ইশ ৎসু শপেট",
+     "bn": "আমি দাওয়াতটা ভুলে গিয়েছিলাম, তাই দেরিতে এলাম।",
+     "en": "I had forgotten the invitation, so I came late.",
+     "example": {
+      "target": "Ich hatte die Einladung zum Fest vergessen, deshalb kam ich viel zu spät.",
+      "bn": "আমি উৎসবের দাওয়াতটা ভুলে গিয়েছিলাম, তাই অনেক দেরিতে এলাম।",
+      "en": "I had forgotten the invitation to the celebration, so I came much too late."
+     }
+    },
+    {
+     "id": "de-b1-u12-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Inzwischen fühle ich mich in Deutschland zu Hause.",
+     "pron_bn": "ইনৎসভিশেন ফ্যুলে ইশ মিশ ইন ডয়চলান্ট ৎসু হাউজে",
+     "bn": "এখন আমার জার্মানিতে নিজের বাড়ির মতো লাগে।",
+     "en": "By now I feel at home in Germany.",
+     "example": {
+      "target": "Es war nicht immer leicht, aber inzwischen fühle ich mich in Deutschland zu Hause.",
+      "bn": "সবসময় সহজ ছিল না, কিন্তু এখন আমার জার্মানিতে নিজের বাড়ির মতো লাগে।",
+      "en": "It wasn't always easy, but by now I feel at home in Germany."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: সময়ের পার্শ্ববাক্য আর Plusquamperfekt",
+    "en": "Grammar: time clauses and the Plusquamperfekt"
+   },
+   "explain": {
+    "bn": "১) als = যখন (অতীতে একবার বা একটা সময়কাল): Als ich ankam, regnete es। Als ich ein Kind war, … । wenn = যখন/যখনই (বারবার, বা বর্তমান-ভবিষ্যৎ): Wenn ich Zeit habe, lese ich। Immer wenn wir Besuch hatten, … ।\n২) nachdem = … করার পরে; bevor = … করার আগে; während = একই সময়ে; seit = যখন থেকে; bis = যতক্ষণ না। সবগুলো পার্শ্ববাক্য শুরু করে — ক্রিয়া শেষে।\n৩) Plusquamperfekt (অতীতের আগের অতীত): hatte / war (Präteritum) + Partizip: Ich hatte gegessen. Wir waren angekommen। যখন অতীতের দুটো ঘটনা থাকে, আর একটা অন্যটার আগে হয়েছে, তখন আগেরটা Plusquamperfekt-এ।\n৪) nachdem-এর সাথে প্রায়ই Plusquamperfekt: Nachdem ich gegessen hatte, ging ich spazieren। (প্রথমে খাওয়া, তারপর হাঁটা।)\n৫) haben না sein? Perfekt-এর মতোই: চলাচল বা অবস্থার পরিবর্তন হলে war (Ich war gekommen), বাকিগুলোতে hatte (Ich hatte gearbeitet)।",
+    "en": "1) als = when (once in the past, or a period in the past): Als ich ankam, regnete es. Als ich ein Kind war, …. wenn = when/whenever (repeated, or present/future): Wenn ich Zeit habe, lese ich. Immer wenn wir Besuch hatten, ….\n2) nachdem = after; bevor = before; während = while; seit = since; bis = until. All of them start a subordinate clause — verb at the end.\n3) The Plusquamperfekt (past before the past): hatte / war (Präteritum) + participle: Ich hatte gegessen. Wir waren angekommen. When there are two past events and one happened before the other, the earlier one is in the Plusquamperfekt.\n4) nachdem often goes with the Plusquamperfekt: Nachdem ich gegessen hatte, ging ich spazieren. (First eating, then walking.)\n5) haben or sein? Just like the Perfekt: movement or change of state takes war (Ich war gekommen), the rest takes hatte (Ich hatte gearbeitet)."
+   },
+   "table": [
+    [
+     "; একবার (অতীত) / once (past)",
+     "বারবার / repeated"
+    ],
+    [
+     "যখন / when",
+     "als",
+     "wenn (immer wenn)"
+    ],
+    [
+     "উদাহরণ / example",
+     "Als ich ankam, …",
+     "Wenn ich Zeit hatte, …"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "als (einmal, Vergangenheit)",
+     "pron_bn": "আলস (আইনমাল, ফেয়ারগাঙেনহাইট)",
+     "bn": "als: অতীতে একবার হলে",
+     "en": "als: once in the past",
+     "example": {
+      "target": "Als ich zum ersten Mal Schnee sah, war ich sehr glücklich.",
+      "bn": "প্রথমবার তুষার দেখে আমি খুব খুশি হয়েছিলাম।",
+      "en": "When I saw snow for the first time, I was very happy."
+     }
+    },
+    {
+     "id": "de-b1-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wenn (immer, oft)",
+     "pron_bn": "ভেন (ইমার, অফট)",
+     "bn": "wenn: বারবার বা সবসময় হলে",
+     "en": "wenn: repeated or always",
+     "example": {
+      "target": "Wenn meine Mutter anruft, sprechen wir immer eine Stunde.",
+      "bn": "মা যখনই ফোন করেন, আমরা সবসময় এক ঘণ্টা কথা বলি।",
+      "en": "Whenever my mother calls, we always talk for an hour."
+     }
+    },
+    {
+     "id": "de-b1-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "nachdem + Plusquamperfekt",
+     "pron_bn": "নাখডেম + প্লুসকোয়ামপের্ফেক্ট",
+     "bn": "nachdem-এর পরে আগের ঘটনা: hatte/war + Partizip",
+     "en": "after nachdem the earlier event: hatte/war + participle",
+     "example": {
+      "target": "Nachdem er die Wohnung gefunden hatte, kam seine Familie nach Deutschland.",
+      "bn": "বাসা খুঁজে পাওয়ার পরে তাঁর পরিবার জার্মানিতে এলো।",
+      "en": "After he had found the flat, his family came to Germany."
+     }
+    },
+    {
+     "id": "de-b1-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "bevor + Verb am Ende",
+     "pron_bn": "বেফোর + ভের্প আম এন্ডে",
+     "bn": "bevor: কিছু করার আগে, ক্রিয়া শেষে",
+     "en": "bevor: before doing something, verb at the end",
+     "example": {
+      "target": "Bevor ich gehe, mache ich das Licht aus.",
+      "bn": "যাওয়ার আগে আমি বাতি নিভিয়ে দিই।",
+      "en": "Before I go, I turn off the light."
+     }
+    },
+    {
+     "id": "de-b1-u12-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ich hatte … gemacht",
+     "pron_bn": "ইশ হাটে … গেমাখট",
+     "bn": "আগের অতীত: hatte, আর বাক্যের শেষে Partizip",
+     "en": "Plusquamperfekt: hatte with the participle at the end",
+     "example": {
+      "target": "Ich hatte schon gegessen, als mein Bruder kam.",
+      "bn": "আমার ভাই যখন এলো, তার আগেই আমি খেয়ে ফেলেছিলাম।",
+      "en": "I had already eaten when my brother came."
+     }
+    },
+    {
+     "id": "de-b1-u12-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir waren … gekommen",
+     "pron_bn": "ভীর ভারেন … গেকমেন",
+     "bn": "চলাচলে war + Partizip",
+     "en": "movement: war + participle",
+     "example": {
+      "target": "Wir waren gerade angekommen, als der Regen kam.",
+      "bn": "আমরা সবে পৌঁছেছিলাম, তখনই বৃষ্টি এলো।",
+      "en": "We had just arrived when the rain came."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u12-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "als না wenn? লিখুন।",
+      "en": "als or wenn? Write it."
+     },
+     "explain": {
+      "bn": "অতীতের একটা সময়কাল (ছোটবেলা) — als।",
+      "en": "A period in the past (childhood) — als."
+     },
+     "target": "___ ich ein Kind war, wohnten wir in Barisal.",
+     "answer": "Als"
+    },
+    {
+     "id": "de-b1-u12-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Plusquamperfekt সম্পূর্ণ করুন (haben)।",
+      "en": "Complete the Plusquamperfekt (haben)."
+     },
+     "explain": {
+      "bn": "essen → hatte gegessen।",
+      "en": "essen → hatte gegessen."
+     },
+     "target": "Nachdem wir gegessen ___, gingen wir ins Kino.",
+     "answer": "hatten"
+    },
+    {
+     "id": "de-b1-u12-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'যখনই সময় পাই, আমি পড়ি' — কোনটা?",
+      "en": "'Whenever I have time, I read' — which one?"
+     },
+     "explain": {
+      "bn": "বারবার → wenn।",
+      "en": "Repeated → wenn."
+     },
+     "options": [
+      "Als ich Zeit habe, lese ich.",
+      "Wenn ich Zeit habe, lese ich.",
+      "Nachdem ich Zeit habe, lese ich."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u12-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Bevor-বাক্যে ক্রিয়া (kam) শেষে, তারপর মূলবাক্য ক্রিয়া (habe) দিয়ে শুরু।",
+      "en": "Verb (kam) at the end of the bevor clause, then the main clause starts with the verb (habe)."
+     },
+     "answer": [
+      "Bevor",
+      "ich",
+      "kam,",
+      "habe",
+      "ich",
+      "Deutsch",
+      "gelernt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u12-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: প্রথম বছরের স্মৃতি",
+    "en": "Reading: memories of the first year"
+   },
+   "text": {
+    "target": "Mein erstes Jahr in Deutschland – ein Rückblick von Fatema Khatun\nAls ich vor vier Jahren in Frankfurt landete, war es Januar und minus fünf Grad. Ich hatte zwar eine warme Jacke gekauft, aber so eine Kälte hatte ich vorher nie erlebt. In den ersten Wochen hatte ich oft Heimweh. Ich vermisste meine Familie, den Lärm auf den Straßen von Dhaka und das Essen meiner Mutter. Vieles war fremd: Nachdem ich einmal am Sonntag einkaufen gehen wollte, lernte ich, dass alle Geschäfte geschlossen sind. Und als mich eine Kollegin zum ersten Mal zu Hause besuchte, war ich überrascht, dass sie pünktlich auf die Minute kam – bei uns kommen Gäste oft eine Stunde später. Es gab auch lustige Missverständnisse. Bevor ich meinen Deutschkurs abgeschlossen hatte, sagte ich zu meinem Chef „Du“ statt „Sie“. Er lachte nur. Was hat mir geholfen? Ich habe mich in einem Verein für Frauen engagiert, und dort habe ich meine beste Freundin Sabine kennengelernt. Inzwischen feiern wir zusammen Weihnachten und Eid. Seit ich hier Freunde habe, fühle ich mich zu Hause – auch wenn ich Bangladesch nie vergessen werde.",
+    "bn": "জার্মানিতে আমার প্রথম বছর – ফাতেমা খাতুনের স্মৃতিচারণ\nচার বছর আগে আমি যখন ফ্রাঙ্কফুর্টে নামলাম, তখন জানুয়ারি আর তাপমাত্রা মাইনাস পাঁচ ডিগ্রি। আমি অবশ্য একটা গরম জ্যাকেট কিনেছিলাম, কিন্তু এমন ঠান্ডা আগে কখনো অনুভব করিনি। প্রথম কয়েক সপ্তাহ প্রায়ই দেশের জন্য মন কেমন করত। আমি পরিবার, ঢাকার রাস্তার কোলাহল আর মায়ের রান্না মিস করতাম। অনেক কিছুই অচেনা ছিল: একবার রবিবার কেনাকাটা করতে যেতে চাওয়ার পরে জানলাম, সব দোকান বন্ধ থাকে। আর একজন সহকর্মী যখন প্রথমবার আমার বাসায় এলেন, আমি অবাক হলাম যে তিনি ঠিক মিনিট মেপে সময়মতো এলেন – আমাদের দেশে অতিথিরা প্রায়ই এক ঘণ্টা পরে আসেন। মজার ভুল বোঝাবুঝিও হয়েছে। জার্মান কোর্স শেষ করার আগে আমি বসকে „Sie“-র বদলে „Du“ বলেছিলাম। তিনি শুধু হেসেছিলেন। কী আমাকে সাহায্য করেছে? আমি নারীদের একটা সংগঠনে যুক্ত হয়েছি, আর সেখানে আমার সবচেয়ে কাছের বান্ধবী সাবিনের সাথে পরিচয়। এখন আমরা একসাথে বড়দিন আর ঈদ পালন করি। এখানে বন্ধু হওয়ার পর থেকে আমার নিজের বাড়ির মতো লাগে – যদিও বাংলাদেশকে আমি কখনো ভুলব না।",
+    "en": "My first year in Germany – a look back by Fatema Khatun\nWhen I landed in Frankfurt four years ago, it was January and minus five degrees. I had bought a warm jacket, but I had never experienced such cold before. In the first weeks I was often homesick. I missed my family, the noise on the streets of Dhaka and my mother's cooking. A lot was strange: after I once wanted to go shopping on a Sunday, I learned that all the shops are closed. And when a colleague visited me at home for the first time, I was surprised that she came on time to the minute – back home guests often come an hour later. There were also funny misunderstandings. Before I had finished my German course, I said \"Du\" instead of \"Sie\" to my boss. He just laughed. What helped me? I got involved in a women's association, and there I met my best friend Sabine. Now we celebrate Christmas and Eid together. Since I have had friends here, I feel at home – even though I will never forget Bangladesh."
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "landen",
+     "pron_bn": "লান্ডেন",
+     "bn": "(বিমান) নামা",
+     "en": "to land",
+     "conj": {
+      "ich": "lande",
+      "du": "landest",
+      "er": "landet",
+      "wir": "landen",
+      "ihr": "landet",
+      "sie_pl": "landen"
+     },
+     "forms": [
+      "gelandet"
+     ],
+     "example": {
+      "target": "Das Flugzeug ist pünktlich in Frankfurt gelandet.",
+      "bn": "বিমানটা ঠিক সময়ে ফ্রাঙ্কফুর্টে নেমেছে।",
+      "en": "The plane landed in Frankfurt on time."
+     }
+    },
+    {
+     "id": "de-b1-u12-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "erleben",
+     "pron_bn": "এয়ারলেবেন",
+     "bn": "অভিজ্ঞতা লাভ করা, দেখা",
+     "en": "to experience",
+     "conj": {
+      "ich": "erlebe",
+      "du": "erlebst",
+      "er": "erlebt",
+      "wir": "erleben",
+      "ihr": "erlebt",
+      "sie_pl": "erleben"
+     },
+     "forms": [
+      "erlebt"
+     ],
+     "example": {
+      "target": "Auf der Reise haben wir viel Schönes erlebt.",
+      "bn": "ভ্রমণে আমরা অনেক সুন্দর কিছু দেখেছি।",
+      "en": "We experienced a lot of lovely things on the trip."
+     }
+    },
+    {
+     "id": "de-b1-u12-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "überrascht",
+     "pron_bn": "ঊবাররাশ্ট",
+     "bn": "অবাক",
+     "en": "surprised",
+     "example": {
+      "target": "Ich war überrascht, wie freundlich die Nachbarn sind.",
+      "bn": "প্রতিবেশীরা কত বন্ধুসুলভ, দেখে আমি অবাক হয়েছিলাম।",
+      "en": "I was surprised how friendly the neighbours are."
+     }
+    },
+    {
+     "id": "de-b1-u12-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "zwar",
+     "pron_bn": "ৎসভার",
+     "bn": "অবশ্য, যদিও (… কিন্তু)",
+     "en": "admittedly (… but)",
+     "example": {
+      "target": "Die Wohnung ist zwar klein, aber sehr hell.",
+      "bn": "বাসাটা অবশ্য ছোট, কিন্তু খুব আলো-ঝলমলে।",
+      "en": "The flat is admittedly small, but very bright."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ফাতেমা জানুয়ারিতে জার্মানিতে এসেছিলেন।",
+      "en": "Fatema came to Germany in January."
+     },
+     "explain": {
+      "bn": "es war Januar — হ্যাঁ।",
+      "en": "es war Januar — yes."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-b1-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সহকর্মীর কোন জিনিসটা ফাতেমাকে অবাক করেছিল?",
+      "en": "What surprised Fatema about her colleague?"
+     },
+     "explain": {
+      "bn": "sie kam pünktlich auf die Minute — ঠিক সময়ে।",
+      "en": "She came exactly on time."
+     },
+     "options": [
+      "Sie kam eine Stunde zu spät.",
+      "Sie kam genau pünktlich.",
+      "Sie kam nicht."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u12-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কী ফাতেমাকে সবচেয়ে বেশি সাহায্য করেছে?",
+      "en": "What helped Fatema most?"
+     },
+     "explain": {
+      "bn": "নারীদের সংগঠনে যুক্ত হওয়া আর বন্ধু পাওয়া।",
+      "en": "Getting involved in a women's association and finding friends."
+     },
+     "options": [
+      "ein neuer Job",
+      "ein Verein und neue Freunde",
+      "eine warme Jacke"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u12-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: উৎসব নিয়ে দুই সহকর্মীর কথা",
+    "en": "Listening: two colleagues talk about festivals"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Sag mal, Rafi, was hast du am Wochenende gemacht? Du siehst so zufrieden aus.",
+     "bn": "বলো তো রাফি, সপ্তাহান্তে কী করলে? তোমাকে খুব খুশি দেখাচ্ছে।",
+     "en": "Tell me, Rafi, what did you do at the weekend? You look so content."
+    },
+    {
+     "spk": "B",
+     "text": "Wir haben Eid gefeiert. Nachdem wir einen Monat gefastet hatten, war das ein großes Fest. Morgens waren wir in der Moschee, danach haben wir Freunde besucht.",
+     "bn": "আমরা ঈদ পালন করেছি। এক মাস রোজা রাখার পরে এটা ছিল বড় উৎসব। সকালে আমরা মসজিদে ছিলাম, তারপর বন্ধুদের বাসায় গেলাম।",
+     "en": "We celebrated Eid. After we had fasted for a month, it was a big celebration. In the morning we were at the mosque, then we visited friends."
+    },
+    {
+     "spk": "A",
+     "text": "Schön! Gibt es da auch Geschenke, so wie bei uns an Weihnachten?",
+     "bn": "সুন্দর! ওখানে কি উপহারও থাকে, যেমন আমাদের বড়দিনে?",
+     "en": "Lovely! Are there presents too, like at Christmas for us?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, die Kinder bekommen neue Kleidung und ein bisschen Geld. Und alle essen zusammen Semai, das ist eine süße Speise mit Milch.",
+     "bn": "হ্যাঁ, বাচ্চারা নতুন কাপড় আর কিছু টাকা পায়। আর সবাই একসাথে সেমাই খায়, এটা দুধ দিয়ে বানানো মিষ্টি খাবার।",
+     "en": "Yes, the children get new clothes and a bit of money. And everyone eats semai together; that's a sweet dish with milk."
+    },
+    {
+     "spk": "A",
+     "text": "Das klingt lecker. Bringst du mir nächstes Jahr etwas mit?",
+     "bn": "শুনে মজার লাগছে। আগামী বছর আমার জন্য একটু নিয়ে আসবে?",
+     "en": "That sounds delicious. Will you bring me some next year?"
+    },
+    {
+     "spk": "B",
+     "text": "Natürlich! Und an Weihnachten erklärst du mir, warum ihr einen Baum ins Wohnzimmer stellt.",
+     "bn": "অবশ্যই! আর বড়দিনে তুমি আমাকে বুঝিয়ে বলবে, তোমরা কেন বসার ঘরে একটা গাছ রাখো।",
+     "en": "Of course! And at Christmas you'll explain to me why you put a tree in your living room."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u12-h01",
+     "type": "word",
+     "pos": "verb",
+     "target": "fasten",
+     "pron_bn": "ফাস্টেন",
+     "bn": "রোজা রাখা, উপবাস করা",
+     "en": "to fast",
+     "conj": {
+      "ich": "faste",
+      "du": "fastest",
+      "er": "fastet",
+      "wir": "fasten",
+      "ihr": "fastet",
+      "sie_pl": "fasten"
+     },
+     "forms": [
+      "gefastet"
+     ],
+     "example": {
+      "target": "Im Ramadan fasten viele Menschen von morgens bis abends.",
+      "bn": "রমজানে অনেক মানুষ সকাল থেকে সন্ধ্যা পর্যন্ত রোজা রাখেন।",
+      "en": "During Ramadan many people fast from morning to evening."
+     }
+    },
+    {
+     "id": "de-b1-u12-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "zufrieden",
+     "pron_bn": "ৎসুফ্রীডেন",
+     "bn": "সন্তুষ্ট, খুশি",
+     "en": "content, satisfied",
+     "example": {
+      "target": "Mit meiner neuen Wohnung bin ich sehr zufrieden.",
+      "bn": "নতুন বাসা নিয়ে আমি খুব সন্তুষ্ট।",
+      "en": "I am very satisfied with my new flat."
+     }
+    },
+    {
+     "id": "de-b1-u12-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Speise",
+     "pron_bn": "ডি শপাইজে",
+     "bn": "খাবার, পদ",
+     "en": "dish, food",
+     "gender": "f",
+     "plural": "die Speisen",
+     "example": {
+      "target": "Das ist eine süße Speise, die man an Eid isst.",
+      "bn": "এটা একটা মিষ্টি খাবার, যা ঈদে খাওয়া হয়।",
+      "en": "This is a sweet dish that people eat at Eid."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রাফি সপ্তাহান্তে কী পালন করেছেন?",
+      "en": "Listen: what did Rafi celebrate at the weekend?"
+     },
+     "explain": {
+      "bn": "Wir haben Eid gefeiert।",
+      "en": "We celebrated Eid."
+     },
+     "tts": "Wir haben Eid gefeiert. Nachdem wir einen Monat gefastet hatten, war das ein großes Fest.",
+     "options": [
+      "Weihnachten",
+      "Eid",
+      "einen Geburtstag"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বাচ্চারা কী পায়?",
+      "en": "Listen: what do the children get?"
+     },
+     "explain": {
+      "bn": "neue Kleidung und ein bisschen Geld।",
+      "en": "new clothes and a little money."
+     },
+     "tts": "Ja, die Kinder bekommen neue Kleidung und ein bisschen Geld.",
+     "options": [
+      "Spielzeug",
+      "neue Kleidung und Geld",
+      "einen Baum"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সেমাই কী?",
+      "en": "Listen: what is semai?"
+     },
+     "explain": {
+      "bn": "eine süße Speise mit Milch।",
+      "en": "a sweet dish with milk."
+     },
+     "tts": "Und alle essen zusammen Semai, das ist eine süße Speise mit Milch.",
+     "options": [
+      "eine scharfe Suppe",
+      "eine süße Speise mit Milch",
+      "ein Getränk"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u12-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: জার্মান বন্ধুকে একটা উৎসবের বর্ণনা",
+    "en": "Writing: describing a festival to a German friend"
+   },
+   "task": {
+    "bn": "আপনার জার্মান বন্ধু জানতে চেয়েছেন বাংলাদেশে একটা বড় উৎসব (ঈদ, পহেলা বৈশাখ, দুর্গাপূজা, বড়দিন …) কেমন হয়। তাঁকে ইমেইল লিখুন (৮০–১০০ শব্দ): উৎসবটা কী আর কখন, মানুষ কী করে, আপনার ছোটবেলার একটা স্মৃতি (als …), আর জার্মানির কোনো উৎসবের সাথে একটা তুলনা।",
+    "en": "Your German friend wants to know what a big festival in Bangladesh is like (Eid, Pohela Boishakh, Durga Puja, Christmas …). Write an email (80–100 words): what the festival is and when, what people do, a childhood memory (als …), and a comparison with a German festival."
+   },
+   "min_words": 80,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "hallo"
+     ],
+     "bn": "সম্বোধন",
+     "en": "Greeting"
+    },
+    {
+     "any": [
+      "fest",
+      "feiern",
+      "feiert",
+      "feiertag"
+     ],
+     "bn": "উৎসবের কথা লিখেছেন",
+     "en": "You wrote about the festival"
+    },
+    {
+     "any": [
+      "als ich"
+     ],
+     "bn": "als দিয়ে স্মৃতি লিখেছেন",
+     "en": "You wrote a memory with als"
+    },
+    {
+     "any": [
+      "wie",
+      "anders",
+      "ähnlich",
+      "als bei"
+     ],
+     "bn": "জার্মানির সাথে তুলনা করেছেন",
+     "en": "You made a comparison with Germany"
+    },
+    {
+     "any": [
+      "grüße",
+      "bis bald"
+     ],
+     "bn": "সমাপ্তি",
+     "en": "Closing"
+    }
+   ],
+   "model": {
+    "target": "Liebe Sabine, du hast nach Pohela Boishakh gefragt. Das ist unser Neujahrsfest, es ist immer am 14. April. An diesem Tag tragen viele Frauen weiße Saris mit roten Rändern, und überall gibt es Musik, Märkte und gutes Essen. Als ich ein Kind war, bin ich mit meinem Vater früh morgens in den Park gegangen, um die Lieder zu hören. Danach haben wir zu Hause Panta Bhat mit Fisch gegessen. Das Fest ist ein bisschen wie Silvester bei euch, aber am Tag und ohne Feuerwerk. Viele Grüße, Ayesha",
+    "bn": "প্রিয় সাবিনে, তুমি পহেলা বৈশাখের কথা জানতে চেয়েছ। এটা আমাদের নববর্ষের উৎসব, সবসময় ১৪ এপ্রিল। এই দিনে অনেক নারী লাল পাড়ের সাদা শাড়ি পরেন, আর সবখানে গান, মেলা আর ভালো খাবার থাকে। আমি যখন ছোট ছিলাম, বাবার সাথে খুব সকালে পার্কে যেতাম গান শুনতে। তারপর বাসায় মাছ দিয়ে পান্তাভাত খেতাম। উৎসবটা কিছুটা তোমাদের নববর্ষের রাতের মতো, তবে দিনের বেলায় আর আতশবাজি ছাড়া। শুভেচ্ছা, আয়শা",
+    "en": "Dear Sabine, you asked about Pohela Boishakh. It's our New Year festival, always on 14 April. On this day many women wear white saris with red borders, and everywhere there is music, fairs and good food. When I was a child, I went to the park with my father early in the morning to hear the songs. Afterwards we ate panta bhat with fish at home. The festival is a bit like New Year's Eve for you, but during the day and without fireworks. Best wishes, Ayesha"
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Als ich ein Kind war, bin ich mit meinem Vater in den Park gegangen.",
+     "pron_bn": "আলস ইশ আইন কিন্ট ভার, বিন ইশ মিট মাইনেম ফাটার ইন ডেন পার্ক গেগাঙেন",
+     "bn": "আমি যখন ছোট ছিলাম, বাবার সাথে পার্কে যেতাম।",
+     "en": "When I was a child, I went to the park with my father.",
+     "example": {
+      "target": "Als ich ein Kind war, bin ich mit meinem Vater früh morgens in den Park gegangen.",
+      "bn": "আমি যখন ছোট ছিলাম, বাবার সাথে খুব সকালে পার্কে যেতাম।",
+      "en": "When I was a child, I went to the park with my father early in the morning."
+     }
+    },
+    {
+     "id": "de-b1-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Fest ist ein bisschen wie Silvester bei euch.",
+     "pron_bn": "ডাস ফেস্ট ইস্ট আইন বিসশেন ভী জিল্ভেস্টার বাই অয়শ",
+     "bn": "উৎসবটা কিছুটা তোমাদের নববর্ষের রাতের মতো।",
+     "en": "The festival is a bit like New Year's Eve for you.",
+     "example": {
+      "target": "Das Fest ist ein bisschen wie Silvester bei euch, aber ohne Feuerwerk.",
+      "bn": "উৎসবটা কিছুটা তোমাদের নববর্ষের রাতের মতো, তবে আতশবাজি ছাড়া।",
+      "en": "The festival is a bit like New Year's Eve for you, but without fireworks."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u12-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: জার্মানিতে আপনার গল্প",
+    "en": "Speaking: your story in Germany"
+   },
+   "task": {
+    "bn": "মাইক চেপে আপনার গল্প বলুন (বা কল্পনা করুন, যদি এখনো জার্মানিতে না থাকেন): (১) আসার আগে কী ভেবেছিলেন (bevor …), (২) প্রথম দিনে কী হয়েছিল (als …), (৩) কী অবাক করেছিল বা কী কঠিন ছিল, (৪) এখন কেমন লাগে (inzwischen / seit …)।",
+    "en": "Hold the mic and tell your story (or imagine it, if you are not in Germany yet): (1) what you thought before coming (bevor …), (2) what happened on the first day (als …), (3) what surprised you or was hard, (4) how you feel now (inzwischen / seit …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "bevor"
+     ],
+     "bn": "bevor ব্যবহার করেছেন",
+     "en": "You used bevor"
+    },
+    {
+     "any": [
+      "als ich"
+     ],
+     "bn": "als দিয়ে অতীতের ঘটনা বলেছেন",
+     "en": "You told a past event with als"
+    },
+    {
+     "any": [
+      "überrascht",
+      "seltsam",
+      "schwer",
+      "schwierig",
+      "fremd",
+      "heimweh"
+     ],
+     "bn": "কী অবাক করেছে বা কঠিন ছিল বলেছেন",
+     "en": "You said what surprised you or was hard"
+    },
+    {
+     "any": [
+      "inzwischen",
+      "seit",
+      "jetzt"
+     ],
+     "bn": "এখনকার অনুভূতি বলেছেন",
+     "en": "You said how you feel now"
+    }
+   ],
+   "model": {
+    "target": "Bevor ich nach Deutschland kam, hatte ich viele Videos über Berlin gesehen. Als ich am ersten Tag aus dem Flughafen kam, war es sehr kalt und dunkel, obwohl es erst vier Uhr nachmittags war. Überrascht hat mich, wie ruhig die Busse und die Straßen sind. Schwierig war am Anfang die Sprache, weil alle so schnell gesprochen haben. Inzwischen habe ich Arbeit und Freunde, und seit ich gut Deutsch spreche, fühle ich mich hier wohl.",
+    "bn": "জার্মানিতে আসার আগে আমি বার্লিন নিয়ে অনেক ভিডিও দেখেছিলাম। প্রথম দিন যখন বিমানবন্দর থেকে বের হলাম, তখন খুব ঠান্ডা আর অন্ধকার, যদিও মাত্র বিকেল চারটা। আমাকে অবাক করেছিল বাস আর রাস্তাগুলো কত শান্ত। শুরুতে ভাষা কঠিন ছিল, কারণ সবাই খুব দ্রুত কথা বলত। এখন আমার কাজ আর বন্ধু আছে, আর ভালো জার্মান বলতে শেখার পর থেকে এখানে আমার ভালো লাগে।",
+    "en": "Before I came to Germany, I had watched many videos about Berlin. When I came out of the airport on the first day, it was very cold and dark, although it was only four o'clock in the afternoon. What surprised me was how quiet the buses and the streets are. At the beginning the language was hard because everyone spoke so fast. By now I have work and friends, and since I have been speaking good German, I feel good here."
+   },
+   "items": [
+    {
+     "id": "de-b1-u12-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bevor ich nach Deutschland kam, hatte ich viele Videos gesehen.",
+     "pron_bn": "বেফোর ইশ নাখ ডয়চলান্ট কাম, হাটে ইশ ফীলে ভিডেওস গেজেয়েন",
+     "bn": "জার্মানিতে আসার আগে আমি অনেক ভিডিও দেখেছিলাম।",
+     "en": "Before I came to Germany, I had watched many videos.",
+     "example": {
+      "target": "Bevor ich nach Deutschland kam, hatte ich viele Videos über Berlin gesehen.",
+      "bn": "জার্মানিতে আসার আগে আমি বার্লিন নিয়ে অনেক ভিডিও দেখেছিলাম।",
+      "en": "Before I came to Germany, I had watched many videos about Berlin."
+     }
+    },
+    {
+     "id": "de-b1-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Überrascht hat mich, wie ruhig die Straßen sind.",
+     "pron_bn": "ঊবাররাশ্ট হাট মিশ, ভী রুইশ ডী শট্রাসেন জিন্ড",
+     "bn": "আমাকে অবাক করেছে রাস্তাগুলো কত শান্ত।",
+     "en": "What surprised me is how quiet the streets are.",
+     "example": {
+      "target": "Überrascht hat mich am Anfang, wie ruhig die Straßen am Sonntag sind.",
+      "bn": "শুরুতে আমাকে অবাক করেছে রবিবারে রাস্তাগুলো কত শান্ত থাকে।",
+      "en": "At the beginning what surprised me was how quiet the streets are on Sundays."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'das Heimweh' মানে কী?",
+     "en": "What does 'das Heimweh' mean?"
+    },
+    "explain": {
+     "bn": "Heimweh = দেশের জন্য মন কেমন করা।",
+     "en": "Heimweh = homesickness."
+    },
+    "options": [
+     "দেশের জন্য মন কেমন / homesickness",
+     "মাথাব্যথা / headache",
+     "বাড়ির কাজ / housework"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich gewöhnen an' মানে কী?",
+     "en": "What does 'sich gewöhnen an' mean?"
+    },
+    "explain": {
+     "bn": "sich gewöhnen an = অভ্যস্ত হওয়া।",
+     "en": "sich gewöhnen an = to get used to."
+    },
+    "options": [
+     "মনে পড়া / to remember",
+     "অভ্যস্ত হওয়া / to get used to",
+     "পরিচিত হওয়া / to get to know"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'das Missverständnis' মানে কী?",
+     "en": "What does 'das Missverständnis' mean?"
+    },
+    "explain": {
+     "bn": "Missverständnis = ভুল বোঝাবুঝি।",
+     "en": "Missverständnis = misunderstanding."
+    },
+    "options": [
+     "ভুল বোঝাবুঝি / misunderstanding",
+     "ঝগড়া / quarrel",
+     "বন্ধুত্ব / friendship"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u12-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "als না wenn? লিখুন।",
+     "en": "als or wenn? Write it."
+    },
+    "explain": {
+     "bn": "বারবার (immer) — wenn।",
+     "en": "Repeated (immer) — wenn."
+    },
+    "target": "Immer ___ ich nach Hause komme, koche ich Tee.",
+    "answer": "wenn"
+   },
+   {
+    "id": "de-b1-u12-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Plusquamperfekt সম্পূর্ণ করুন (sein)।",
+     "en": "Complete the Plusquamperfekt (sein)."
+    },
+    "explain": {
+     "bn": "ankommen চলাচল → war angekommen।",
+     "en": "ankommen is movement → war angekommen."
+    },
+    "target": "Als der Film begann, ___ wir schon angekommen.",
+    "answer": "waren"
+   },
+   {
+    "id": "de-b1-u12-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "nachdem + Plusquamperfekt (আগের ঘটনা)।",
+     "en": "nachdem + Plusquamperfekt (the earlier event)."
+    },
+    "options": [
+     "Nachdem ich gegessen hatte, ging ich spazieren.",
+     "Nachdem ich esse, ging ich spazieren.",
+     "Nachdem ich gegessen hatte, gehe ich gestern spazieren."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u12-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'যাওয়ার আগে বাতি নিভিয়ে দাও' — কোনটা?",
+     "en": "'Turn off the light before you go' — which one?"
+    },
+    "explain": {
+     "bn": "bevor = … করার আগে।",
+     "en": "bevor = before."
+    },
+    "options": [
+     "Nachdem du gehst, mach das Licht aus.",
+     "Bevor du gehst, mach das Licht aus.",
+     "Seit du gehst, mach das Licht aus."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u12-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "বন্ধুকে ঈদের শুভেচ্ছা কীভাবে জানাবেন?",
+     "en": "How do you wish a friend a happy Eid?"
+    },
+    "explain": {
+     "bn": "Eid Mubarak = ঈদ মোবারক।",
+     "en": "Eid Mubarak = happy Eid."
+    },
+    "options": [
+     "Eid Mubarak!",
+     "Gute Besserung!",
+     "Herzliches Beileid!"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u12-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কবে থেকে বনে থাকেন?",
+     "en": "Listen: since when has the man lived in Bonn?"
+    },
+    "explain": {
+     "bn": "seit 2019।",
+     "en": "since 2019."
+    },
+    "tts": "Ich wohne seit 2019 in Bonn, vorher war ich drei Jahre in Leipzig.",
+    "options": [
+     "seit drei Jahren",
+     "seit 2019",
+     "seit 2009"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u12-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটার কী অবাক লেগেছিল?",
+     "en": "Listen: what surprised the woman?"
+    },
+    "explain": {
+     "bn": "dass man im Restaurant getrennt bezahlt।",
+     "en": "that people pay separately in restaurants."
+    },
+    "tts": "Am Anfang hat mich überrascht, dass man im Restaurant oft getrennt bezahlt.",
+    "options": [
+     "dass alle pünktlich sind",
+     "dass man getrennt bezahlt",
+     "dass es kalt ist"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u12-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Am 3. Oktober ist in ganz Deutschland Feiertag, die meisten Geschäfte haben geschlossen.' — ৩ অক্টোবর বেশির ভাগ দোকান খোলা।",
+     "en": "Read: 'Am 3. Oktober ist in ganz Deutschland Feiertag, die meisten Geschäfte haben geschlossen.' — On 3 October most shops are open."
+    },
+    "explain": {
+     "bn": "geschlossen = বন্ধ।",
+     "en": "geschlossen = closed."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u12-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Nachdem wir den Baum geschmückt hatten, gab es Abendessen und dann die Geschenke.' — শেষে কী হয়েছিল?",
+     "en": "Read: 'Nachdem wir den Baum geschmückt hatten, gab es Abendessen und dann die Geschenke.' — What happened last?"
+    },
+    "explain": {
+     "bn": "ক্রম: গাছ সাজানো → রাতের খাবার → উপহার।",
+     "en": "Order: decorating the tree → dinner → presents."
+    },
+    "options": [
+     "den Baum schmücken",
+     "das Abendessen",
+     "die Geschenke"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি এতে অভ্যস্ত হয়ে গেছি।'",
+     "en": "Write in German: 'I've got used to it.'"
+    },
+    "explain": {
+     "bn": "sich gewöhnen an → Ich habe mich daran gewöhnt.",
+     "en": "sich gewöhnen an → Ich habe mich daran gewöhnt."
+    },
+    "answer": [
+     "Ich habe mich daran gewöhnt.",
+     "Ich habe mich daran gewöhnt",
+     "Ich habe mich dran gewöhnt."
+    ]
+   },
+   {
+    "id": "de-b1-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Als-বাক্যে ক্রিয়া (kam) শেষে, তারপর মূলবাক্য ক্রিয়া (war) দিয়ে শুরু।",
+     "en": "Verb (kam) at the end of the als clause, then the main clause starts with the verb (war)."
+    },
+    "answer": [
+     "Als",
+     "ich",
+     "ankam,",
+     "war",
+     "es",
+     "sehr",
+     "kalt."
+    ]
+   }
+  ]
+ }
+}

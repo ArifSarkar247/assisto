@@ -1,0 +1,1948 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 7,
+ "id": "de-b1-u07",
+ "version": 1,
+ "title": {
+  "bn": "মত প্রকাশ আর আলোচনা",
+  "en": "Giving opinions and discussing"
+ },
+ "can_do": {
+  "bn": "কোনো বিষয়ে নিজের মত যুক্তি দিয়ে বলতে পারবেন; একমত বা দ্বিমত ভদ্রভাবে প্রকাশ করতে পারবেন; Konjunktiv II (würde, könnte, sollte, hätte, wäre) দিয়ে পরামর্শ, প্রস্তাব আর বিনীত অনুরোধ করতে পারবেন।",
+  "en": "Give your opinion on a topic with reasons; agree or disagree politely; make suggestions, give advice and ask politely with Konjunktiv II (würde, könnte, sollte, hätte, wäre)."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u07-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আলোচনা আর যুক্তি",
+    "en": "Words: discussion and arguments"
+   },
+   "intro": {
+    "bn": "B1 পরীক্ষা আর দৈনন্দিন জীবনে আপনাকে প্রায়ই মত দিতে হয়: বাসা কি শহরে ভালো না গ্রামে? বাচ্চারা কি স্কুলে মোবাইল নেবে? এই ইউনিটে যুক্তি সাজানো আর ভদ্রভাবে দ্বিমত করার ভাষা শিখবেন।",
+    "en": "In the B1 exam and in everyday life you often have to give your opinion: is it better to live in the city or the country? Should children take phones to school? In this unit you learn to build arguments and to disagree politely."
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vorteil",
+     "pron_bn": "ডের ফোরটাইল",
+     "bn": "সুবিধা, ভালো দিক",
+     "en": "advantage",
+     "gender": "m",
+     "plural": "die Vorteile",
+     "example": {
+      "target": "Ein großer Vorteil der Stadt sind die guten Verbindungen.",
+      "bn": "শহরের একটা বড় সুবিধা হলো ভালো যোগাযোগ ব্যবস্থা।",
+      "en": "A big advantage of the city is the good transport links."
+     }
+    },
+    {
+     "id": "de-b1-u07-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Nachteil",
+     "pron_bn": "ডের নাখটাইল",
+     "bn": "অসুবিধা, খারাপ দিক",
+     "en": "disadvantage",
+     "gender": "m",
+     "plural": "die Nachteile",
+     "example": {
+      "target": "Der Nachteil ist, dass die Mieten sehr hoch sind.",
+      "bn": "অসুবিধা হলো, ভাড়া খুব বেশি।",
+      "en": "The disadvantage is that the rents are very high."
+     }
+    },
+    {
+     "id": "de-b1-u07-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Argument",
+     "pron_bn": "ডাস আর্গুমেন্ট",
+     "bn": "যুক্তি",
+     "en": "argument, point",
+     "gender": "n",
+     "plural": "die Argumente",
+     "example": {
+      "target": "Das ist ein starkes Argument, aber ich sehe es anders.",
+      "bn": "এটা একটা জোরালো যুক্তি, কিন্তু আমি অন্যভাবে দেখি।",
+      "en": "That's a strong argument, but I see it differently."
+     }
+    },
+    {
+     "id": "de-b1-u07-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Diskussion",
+     "pron_bn": "ডি ডিস্কুসিওন",
+     "bn": "আলোচনা, বিতর্ক",
+     "en": "discussion",
+     "gender": "f",
+     "plural": "die Diskussionen",
+     "example": {
+      "target": "Nach der Sendung gab es eine lange Diskussion.",
+      "bn": "অনুষ্ঠানের পরে দীর্ঘ আলোচনা হলো।",
+      "en": "After the programme there was a long discussion."
+     }
+    },
+    {
+     "id": "de-b1-u07-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lösung",
+     "pron_bn": "ডি ল্যোজুং",
+     "bn": "সমাধান",
+     "en": "solution",
+     "gender": "f",
+     "plural": "die Lösungen",
+     "example": {
+      "target": "Wir müssen zusammen eine Lösung finden.",
+      "bn": "আমাদের একসাথে একটা সমাধান খুঁজে বের করতে হবে।",
+      "en": "We have to find a solution together."
+     }
+    },
+    {
+     "id": "de-b1-u07-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Vorschlag",
+     "pron_bn": "ডের ফোরশ্লাগ",
+     "bn": "প্রস্তাব",
+     "en": "suggestion, proposal",
+     "gender": "m",
+     "plural": "die Vorschläge",
+     "example": {
+      "target": "Ich habe einen Vorschlag: Wir treffen uns am Samstag.",
+      "bn": "আমার একটা প্রস্তাব আছে: আমরা শনিবার দেখা করি।",
+      "en": "I have a suggestion: let's meet on Saturday."
+     }
+    },
+    {
+     "id": "de-b1-u07-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kompromiss",
+     "pron_bn": "ডের কোম্প্রোমিস",
+     "bn": "আপস",
+     "en": "compromise",
+     "gender": "m",
+     "plural": "die Kompromisse",
+     "example": {
+      "target": "Am Ende haben wir einen Kompromiss gefunden.",
+      "bn": "শেষে আমরা একটা আপসে পৌঁছেছি।",
+      "en": "In the end we found a compromise."
+     }
+    },
+    {
+     "id": "de-b1-u07-v08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "auf dem Land",
+     "pron_bn": "আউফ ডেম লান্ট",
+     "bn": "গ্রামে, গ্রামাঞ্চলে (শহরের বিপরীতে)",
+     "en": "in the countryside",
+     "example": {
+      "target": "Viele Familien leben lieber auf dem Land, weil es dort ruhiger ist.",
+      "bn": "অনেক পরিবার গ্রামে থাকতে পছন্দ করে, কারণ সেখানে শান্ত।",
+      "en": "Many families prefer to live in the countryside because it's quieter there."
+     },
+     "note": {
+      "bn": "শব্দটার অর্থ 'দেশ'-ও: Bangladesch ist ein schönes Land। auf dem Land = গ্রামে।",
+      "en": "The word also means 'country': Bangladesch ist ein schönes Land. auf dem Land = in the countryside."
+     }
+    },
+    {
+     "id": "de-b1-u07-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Umgebung",
+     "pron_bn": "ডি উমগেবুং",
+     "bn": "আশপাশের এলাকা",
+     "en": "surroundings, area",
+     "gender": "f",
+     "plural": "die Umgebungen",
+     "example": {
+      "target": "In der Umgebung gibt es viele Parks und Seen.",
+      "bn": "আশপাশে অনেক পার্ক আর লেক আছে।",
+      "en": "There are many parks and lakes in the area."
+     }
+    },
+    {
+     "id": "de-b1-u07-v10",
+     "type": "word",
+     "pos": "adj",
+     "target": "überzeugt",
+     "pron_bn": "ঊবারৎসয়গ্ট",
+     "bn": "নিশ্চিত, দৃঢ় বিশ্বাসী",
+     "en": "convinced",
+     "example": {
+      "target": "Ich bin überzeugt, dass das eine gute Lösung ist.",
+      "bn": "আমি নিশ্চিত, এটা একটা ভালো সমাধান।",
+      "en": "I am convinced that this is a good solution."
+     }
+    },
+    {
+     "id": "de-b1-u07-v11",
+     "type": "word",
+     "pos": "adj",
+     "target": "sinnvoll",
+     "pron_bn": "জিনফোল",
+     "bn": "যুক্তিসংগত, অর্থবহ",
+     "en": "sensible, useful",
+     "example": {
+      "target": "Ich finde es sinnvoll, mit dem Fahrrad zur Arbeit zu fahren.",
+      "bn": "আমার মনে হয় সাইকেলে কাজে যাওয়াটা যুক্তিসংগত।",
+      "en": "I think it makes sense to cycle to work."
+     }
+    },
+    {
+     "id": "de-b1-u07-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "unterschiedlich",
+     "pron_bn": "উন্টারশীডলিশ",
+     "bn": "ভিন্ন ভিন্ন",
+     "en": "different, varying",
+     "example": {
+      "target": "Zu diesem Thema gibt es ganz unterschiedliche Meinungen.",
+      "bn": "এই বিষয়ে একেবারে ভিন্ন ভিন্ন মত আছে।",
+      "en": "There are very different opinions on this topic."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মত প্রকাশের ক্রিয়া",
+    "en": "Words: verbs for opinions"
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "zustimmen",
+     "pron_bn": "ৎসুশটিমেন",
+     "bn": "একমত হওয়া, সমর্থন করা",
+     "en": "to agree",
+     "conj": {
+      "ich": "stimme zu",
+      "du": "stimmst zu",
+      "er": "stimmt zu",
+      "wir": "stimmen zu",
+      "ihr": "stimmt zu",
+      "sie_pl": "stimmen zu"
+     },
+     "forms": [
+      "zugestimmt"
+     ],
+     "example": {
+      "target": "Da stimme ich dir ganz zu.",
+      "bn": "এখানে আমি তোমার সাথে পুরোপুরি একমত।",
+      "en": "I completely agree with you there."
+     }
+    },
+    {
+     "id": "de-b1-u07-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "widersprechen",
+     "pron_bn": "ভীডারশপ্রেখেন",
+     "bn": "দ্বিমত করা, বিরোধিতা করা",
+     "en": "to contradict, to disagree",
+     "conj": {
+      "ich": "widerspreche",
+      "du": "widersprichst",
+      "er": "widerspricht",
+      "wir": "widersprechen",
+      "ihr": "widersprecht",
+      "sie_pl": "widersprechen"
+     },
+     "forms": [
+      "widersprochen"
+     ],
+     "example": {
+      "target": "Da muss ich Ihnen leider widersprechen.",
+      "bn": "দুঃখিত, এখানে আমাকে আপনার সাথে দ্বিমত করতে হচ্ছে।",
+      "en": "I'm afraid I have to disagree with you there."
+     }
+    },
+    {
+     "id": "de-b1-u07-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "überzeugen",
+     "pron_bn": "ঊবারৎসয়গেন",
+     "bn": "রাজি করানো, বিশ্বাস করানো",
+     "en": "to convince",
+     "conj": {
+      "ich": "überzeuge",
+      "du": "überzeugst",
+      "er": "überzeugt",
+      "wir": "überzeugen",
+      "ihr": "überzeugt",
+      "sie_pl": "überzeugen"
+     },
+     "forms": [
+      "überzeugt"
+     ],
+     "example": {
+      "target": "Dein Argument hat mich überzeugt.",
+      "bn": "তোমার যুক্তি আমাকে বিশ্বাস করিয়েছে।",
+      "en": "Your argument has convinced me."
+     }
+    },
+    {
+     "id": "de-b1-u07-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "vorschlagen",
+     "pron_bn": "ফোরশ্লাগেন",
+     "bn": "প্রস্তাব করা",
+     "en": "to suggest",
+     "conj": {
+      "ich": "schlage vor",
+      "du": "schlägst vor",
+      "er": "schlägt vor",
+      "wir": "schlagen vor",
+      "ihr": "schlagt vor",
+      "sie_pl": "schlagen vor"
+     },
+     "forms": [
+      "vorgeschlagen"
+     ],
+     "example": {
+      "target": "Ich schlage vor, dass wir zuerst die Preise vergleichen.",
+      "bn": "আমি প্রস্তাব করছি, আমরা আগে দামগুলো তুলনা করি।",
+      "en": "I suggest that we compare the prices first."
+     }
+    },
+    {
+     "id": "de-b1-u07-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "vergleichen",
+     "pron_bn": "ফেয়ারগ্লাইশেন",
+     "bn": "তুলনা করা",
+     "en": "to compare",
+     "conj": {
+      "ich": "vergleiche",
+      "du": "vergleichst",
+      "er": "vergleicht",
+      "wir": "vergleichen",
+      "ihr": "vergleicht",
+      "sie_pl": "vergleichen"
+     },
+     "forms": [
+      "verglichen"
+     ],
+     "example": {
+      "target": "Man kann das Leben in Dhaka nicht mit dem Leben in Bonn vergleichen.",
+      "bn": "ঢাকার জীবনকে বনের জীবনের সাথে তুলনা করা যায় না।",
+      "en": "You can't compare life in Dhaka with life in Bonn."
+     }
+    },
+    {
+     "id": "de-b1-u07-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich etwas vorstellen",
+     "pron_bn": "জিশ এটভাস ফোরশটেলেন",
+     "bn": "কিছু কল্পনা করা",
+     "en": "to imagine something",
+     "conj": {
+      "ich": "stelle mir vor",
+      "du": "stellst dir vor",
+      "er": "stellt sich vor",
+      "wir": "stellen uns vor",
+      "ihr": "stellt euch vor",
+      "sie_pl": "stellen sich vor"
+     },
+     "forms": [
+      "vorgestellt"
+     ],
+     "example": {
+      "target": "Ich kann mir gut vorstellen, auf dem Land zu leben.",
+      "bn": "গ্রামে থাকার কথা আমি ভালোভাবে কল্পনা করতে পারি।",
+      "en": "I can easily imagine living in the countryside."
+     },
+     "note": {
+      "bn": "সাথে Dativ: ich stelle mir vor। (Akkusativ-এ 'sich vorstellen' মানে পরিচয় দেওয়া।)",
+      "en": "With the dative: ich stelle mir vor. (With the accusative, 'sich vorstellen' means to introduce yourself.)"
+     }
+    },
+    {
+     "id": "de-b1-u07-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "diskutieren",
+     "pron_bn": "ডিস্কুটীরেন",
+     "bn": "আলোচনা করা, তর্ক করা",
+     "en": "to discuss",
+     "conj": {
+      "ich": "diskutiere",
+      "du": "diskutierst",
+      "er": "diskutiert",
+      "wir": "diskutieren",
+      "ihr": "diskutiert",
+      "sie_pl": "diskutieren"
+     },
+     "forms": [
+      "diskutiert"
+     ],
+     "example": {
+      "target": "Im Kurs haben wir lange über das Thema Arbeit diskutiert.",
+      "bn": "কোর্সে আমরা কাজ বিষয়টা নিয়ে অনেকক্ষণ আলোচনা করেছি।",
+      "en": "In the course we discussed the topic of work for a long time."
+     },
+     "note": {
+      "bn": "'Was meinst du?' (তোমার কী মনে হয়?) — এটাও আলোচনায় খুব কাজে লাগে।",
+      "en": "'Was meinst du?' (What do you think?) is also very useful in discussions."
+     }
+    },
+    {
+     "id": "de-b1-u07-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "halten von",
+     "pron_bn": "হাল্টেন ফোন",
+     "bn": "(কোনো বিষয়ে) মত রাখা",
+     "en": "to think of",
+     "conj": {
+      "ich": "halte",
+      "du": "hältst",
+      "er": "hält",
+      "wir": "halten",
+      "ihr": "haltet",
+      "sie_pl": "halten"
+     },
+     "forms": [
+      "gehalten"
+     ],
+     "example": {
+      "target": "Was hältst du von der neuen Regel?",
+      "bn": "নতুন নিয়মটা সম্পর্কে তোমার মত কী?",
+      "en": "What do you think of the new rule?"
+     }
+    },
+    {
+     "id": "de-b1-u07-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich streiten",
+     "pron_bn": "জিশ শট্রাইটেন",
+     "bn": "ঝগড়া করা",
+     "en": "to argue, to quarrel",
+     "conj": {
+      "ich": "streite mich",
+      "du": "streitest dich",
+      "er": "streitet sich",
+      "wir": "streiten uns",
+      "ihr": "streitet euch",
+      "sie_pl": "streiten sich"
+     },
+     "forms": [
+      "gestritten"
+     ],
+     "example": {
+      "target": "Meine Geschwister streiten sich oft über das Fernsehen.",
+      "bn": "আমার ভাইবোনেরা প্রায়ই টিভি নিয়ে ঝগড়া করে।",
+      "en": "My siblings often argue about the TV."
+     }
+    },
+    {
+     "id": "de-b1-u07-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich lohnen",
+     "pron_bn": "জিশ লোনেন",
+     "bn": "লাভজনক হওয়া, মূল্য থাকা",
+     "en": "to be worth it",
+     "conj": {
+      "ich": "lohne mich",
+      "du": "lohnst dich",
+      "er": "lohnt sich",
+      "wir": "lohnen uns",
+      "ihr": "lohnt euch",
+      "sie_pl": "lohnen sich"
+     },
+     "forms": [
+      "gelohnt"
+     ],
+     "example": {
+      "target": "Ein Sprachkurs lohnt sich immer.",
+      "bn": "ভাষা কোর্স সবসময়ই লাভজনক।",
+      "en": "A language course is always worth it."
+     }
+    },
+    {
+     "id": "de-b1-u07-n11",
+     "type": "word",
+     "pos": "adv",
+     "target": "eigentlich",
+     "pron_bn": "আইগেন্টলিশ",
+     "bn": "আসলে",
+     "en": "actually",
+     "example": {
+      "target": "Eigentlich wollte ich heute zu Hause bleiben.",
+      "bn": "আসলে আমি আজ বাসায় থাকতে চেয়েছিলাম।",
+      "en": "Actually I wanted to stay at home today."
+     }
+    },
+    {
+     "id": "de-b1-u07-n12",
+     "type": "word",
+     "pos": "adv",
+     "target": "außerdem",
+     "pron_bn": "আউসারডেম",
+     "bn": "তাছাড়া",
+     "en": "besides, in addition",
+     "example": {
+      "target": "Die Wohnung ist günstig, außerdem ist sie nah an der Arbeit.",
+      "bn": "বাসাটা সস্তা, তাছাড়া কাজের জায়গার কাছে।",
+      "en": "The flat is cheap; besides, it's close to work."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আলোচনার আরও শব্দ",
+    "en": "Words: more words for discussions"
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verbindung",
+     "pron_bn": "ডি ফেয়ারবিন্ডুং",
+     "bn": "সংযোগ, যোগাযোগ ব্যবস্থা",
+     "en": "connection, transport link",
+     "gender": "f",
+     "plural": "die Verbindungen",
+     "example": {
+      "target": "Von hier gibt es eine gute Verbindung nach Köln.",
+      "bn": "এখান থেকে কোলনে যাওয়ার ভালো সংযোগ আছে।",
+      "en": "From here there is a good connection to Cologne."
+     }
+    },
+    {
+     "id": "de-b1-u07-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Verbot",
+     "pron_bn": "ডাস ফেয়ারবোট",
+     "bn": "নিষেধাজ্ঞা",
+     "en": "ban",
+     "gender": "n",
+     "plural": "die Verbote",
+     "example": {
+      "target": "In der Schule gibt es ein Verbot für Handys.",
+      "bn": "স্কুলে মোবাইলের ওপর নিষেধাজ্ঞা আছে।",
+      "en": "At school there is a ban on phones."
+     }
+    },
+    {
+     "id": "de-b1-u07-e03",
+     "type": "word",
+     "pos": "verb",
+     "target": "fragen",
+     "pron_bn": "ফ্রাগেন",
+     "bn": "জিজ্ঞেস করা",
+     "en": "to ask",
+     "conj": {
+      "ich": "frage",
+      "du": "fragst",
+      "er": "fragt",
+      "wir": "fragen",
+      "ihr": "fragt",
+      "sie_pl": "fragen"
+     },
+     "forms": [
+      "gefragt"
+     ],
+     "example": {
+      "target": "Die Kinder fragen viel, wenn sie etwas nicht verstehen.",
+      "bn": "বাচ্চারা কিছু না বুঝলে অনেক প্রশ্ন করে।",
+      "en": "Children ask a lot when they don't understand something."
+     }
+    },
+    {
+     "id": "de-b1-u07-e04",
+     "type": "word",
+     "pos": "verb",
+     "target": "verkaufen",
+     "pron_bn": "ফেয়ারকাউফেন",
+     "bn": "বিক্রি করা",
+     "en": "to sell",
+     "conj": {
+      "ich": "verkaufe",
+      "du": "verkaufst",
+      "er": "verkauft",
+      "wir": "verkaufen",
+      "ihr": "verkauft",
+      "sie_pl": "verkaufen"
+     },
+     "forms": [
+      "verkauft"
+     ],
+     "example": {
+      "target": "Wir verkaufen unser altes Auto.",
+      "bn": "আমরা আমাদের পুরোনো গাড়িটা বিক্রি করছি।",
+      "en": "We are selling our old car."
+     }
+    },
+    {
+     "id": "de-b1-u07-e05",
+     "type": "word",
+     "pos": "adj",
+     "target": "verschieden",
+     "pron_bn": "ফেয়ারশীডেন",
+     "bn": "বিভিন্ন, আলাদা",
+     "en": "different, various",
+     "example": {
+      "target": "In unserem Kurs sind Menschen aus verschiedenen Ländern.",
+      "bn": "আমাদের কোর্সে বিভিন্ন দেশের মানুষ আছে।",
+      "en": "In our course there are people from different countries."
+     }
+    },
+    {
+     "id": "de-b1-u07-e06",
+     "type": "word",
+     "pos": "adj",
+     "target": "persönlich",
+     "pron_bn": "পের্জ্যোনলিশ",
+     "bn": "ব্যক্তিগত, নিজে",
+     "en": "personal(ly)",
+     "example": {
+      "target": "Ich möchte persönlich mit dem Chef sprechen.",
+      "bn": "আমি নিজে বসের সাথে কথা বলতে চাই।",
+      "en": "I would like to speak to the boss personally."
+     }
+    },
+    {
+     "id": "de-b1-u07-e07",
+     "type": "word",
+     "pos": "adj",
+     "target": "unbekannt",
+     "pron_bn": "উনবেকান্ট",
+     "bn": "অচেনা, অজানা",
+     "en": "unknown",
+     "example": {
+      "target": "Ich gebe unbekannten Personen nie mein Passwort.",
+      "bn": "অচেনা মানুষকে আমি কখনো আমার পাসওয়ার্ড দিই না।",
+      "en": "I never give my password to unknown people."
+     }
+    },
+    {
+     "id": "de-b1-u07-e08",
+     "type": "word",
+     "pos": "adv",
+     "target": "selten",
+     "pron_bn": "জেল্টেন",
+     "bn": "কদাচিৎ, খুব কম",
+     "en": "rarely",
+     "example": {
+      "target": "Ich esse nur selten Fleisch.",
+      "bn": "আমি খুব কমই মাংস খাই।",
+      "en": "I only rarely eat meat."
+     }
+    },
+    {
+     "id": "de-b1-u07-e09",
+     "type": "word",
+     "pos": "adv",
+     "target": "öfter",
+     "pron_bn": "অ্যোফটার",
+     "bn": "আরও প্রায়ই",
+     "en": "more often",
+     "example": {
+      "target": "Ich möchte öfter Deutsch sprechen.",
+      "bn": "আমি আরও প্রায়ই জার্মান বলতে চাই।",
+      "en": "I want to speak German more often."
+     }
+    },
+    {
+     "id": "de-b1-u07-e10",
+     "type": "word",
+     "pos": "pron",
+     "target": "beide",
+     "pron_bn": "বাইডে",
+     "bn": "দুজনেই, দুটোই",
+     "en": "both",
+     "example": {
+      "target": "Wir arbeiten beide im Krankenhaus.",
+      "bn": "আমরা দুজনেই হাসপাতালে কাজ করি।",
+      "en": "We both work in the hospital."
+     }
+    },
+    {
+     "id": "de-b1-u07-e11",
+     "type": "word",
+     "pos": "pron",
+     "target": "niemand",
+     "pron_bn": "নীমান্ট",
+     "bn": "কেউ না",
+     "en": "nobody",
+     "example": {
+      "target": "Am Sonntag war niemand im Büro.",
+      "bn": "রবিবার অফিসে কেউ ছিল না।",
+      "en": "Nobody was in the office on Sunday."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: একমত, দ্বিমত, প্রস্তাব",
+    "en": "Phrases: agreeing, disagreeing, suggesting"
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Meiner Meinung nach …",
+     "pron_bn": "মাইনার মাইনুং নাখ …",
+     "bn": "আমার মতে …",
+     "en": "In my opinion …",
+     "example": {
+      "target": "Meiner Meinung nach ist das Leben auf dem Land gesünder.",
+      "bn": "আমার মতে গ্রামের জীবন বেশি স্বাস্থ্যকর।",
+      "en": "In my opinion life in the countryside is healthier."
+     }
+    },
+    {
+     "id": "de-b1-u07-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Da bin ich ganz deiner Meinung.",
+     "pron_bn": "ডা বিন ইশ গান্ৎস ডাইনার মাইনুং",
+     "bn": "এখানে আমি তোমার সাথে পুরোপুরি একমত।",
+     "en": "I completely agree with you there.",
+     "example": {
+      "target": "Da bin ich ganz deiner Meinung, die Preise sind zu hoch.",
+      "bn": "এখানে আমি তোমার সাথে পুরোপুরি একমত, দাম খুব বেশি।",
+      "en": "I completely agree with you there; the prices are too high."
+     }
+    },
+    {
+     "id": "de-b1-u07-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das sehe ich anders.",
+     "pron_bn": "ডাস জেয়ে ইশ আন্ডার্স",
+     "bn": "আমি এটা অন্যভাবে দেখি।",
+     "en": "I see that differently.",
+     "example": {
+      "target": "Das sehe ich anders, die Stadt hat auch viele Vorteile.",
+      "bn": "আমি এটা অন্যভাবে দেখি, শহরেরও অনেক সুবিধা আছে।",
+      "en": "I see that differently; the city also has many advantages."
+     }
+    },
+    {
+     "id": "de-b1-u07-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Da hast du recht, aber …",
+     "pron_bn": "ডা হাস্ট ডু রেশট, আবার …",
+     "bn": "এখানে তুমি ঠিক, কিন্তু …",
+     "en": "You're right there, but …",
+     "example": {
+      "target": "Da hast du recht, aber auf dem Land gibt es wenig Arbeit.",
+      "bn": "এখানে তুমি ঠিক, কিন্তু গ্রামে কাজ কম।",
+      "en": "You're right there, but there is little work in the countryside."
+     }
+    },
+    {
+     "id": "de-b1-u07-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie wäre es, wenn …",
+     "pron_bn": "ভী ভেয়ারে এস, ভেন …",
+     "bn": "যদি … তাহলে কেমন হয়?",
+     "en": "How about if …",
+     "example": {
+      "target": "Wie wäre es, wenn wir am Wochenende zusammen kochen?",
+      "bn": "সপ্তাহান্তে আমরা একসাথে রান্না করলে কেমন হয়?",
+      "en": "How about if we cook together at the weekend?"
+     }
+    },
+    {
+     "id": "de-b1-u07-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "An deiner Stelle würde ich …",
+     "pron_bn": "আন ডাইনার শটেলে ভ্যুর্ডে ইশ …",
+     "bn": "তোমার জায়গায় আমি হলে …",
+     "en": "If I were you, I would …",
+     "example": {
+      "target": "An deiner Stelle würde ich zuerst mit dem Chef sprechen.",
+      "bn": "তোমার জায়গায় আমি হলে আগে বসের সাথে কথা বলতাম।",
+      "en": "If I were you, I would talk to the boss first."
+     }
+    },
+    {
+     "id": "de-b1-u07-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das kommt darauf an.",
+     "pron_bn": "ডাস কম্ট ডারাউফ আন",
+     "bn": "সেটা নির্ভর করে।",
+     "en": "It depends.",
+     "example": {
+      "target": "Ob ich umziehe? Das kommt darauf an, wo ich Arbeit finde.",
+      "bn": "আমি বাসা বদলাব কিনা? সেটা নির্ভর করে কোথায় কাজ পাই তার ওপর।",
+      "en": "Whether I'll move? It depends on where I find work."
+     }
+    },
+    {
+     "id": "de-b1-u07-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin dafür. / Ich bin dagegen.",
+     "pron_bn": "ইশ বিন ডাফ্যুর / ইশ বিন ডাগেগেন",
+     "bn": "আমি পক্ষে। / আমি বিপক্ষে।",
+     "en": "I'm for it. / I'm against it.",
+     "example": {
+      "target": "Ein Verbot für Handys in der Schule? Ich bin dafür.",
+      "bn": "স্কুলে মোবাইল নিষেধ? আমি পক্ষে।",
+      "en": "A ban on phones at school? I'm for it."
+     }
+    },
+    {
+     "id": "de-b1-u07-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist ein wichtiger Punkt.",
+     "pron_bn": "ডাস ইস্ট আইন ভিশটিগার পুঙ্কট",
+     "bn": "এটা একটা জরুরি বিষয়।",
+     "en": "That's an important point.",
+     "example": {
+      "target": "Das ist ein wichtiger Punkt, den wir nicht vergessen dürfen.",
+      "bn": "এটা একটা জরুরি বিষয়, যা আমরা ভুলতে পারি না।",
+      "en": "That's an important point that we mustn't forget."
+     }
+    },
+    {
+     "id": "de-b1-u07-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Lass uns einen Kompromiss finden.",
+     "pron_bn": "লাস উন্স আইনেন কোম্প্রোমিস ফিন্ডেন",
+     "bn": "চলো একটা আপসে আসি।",
+     "en": "Let's find a compromise.",
+     "example": {
+      "target": "Wir haben verschiedene Meinungen. Lass uns einen Kompromiss finden.",
+      "bn": "আমাদের মত আলাদা। চলো একটা আপসে আসি।",
+      "en": "We have different opinions. Let's find a compromise."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: পরামর্শ আর প্রস্তাব",
+    "en": "Sentences: advice and suggestions"
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Du solltest mehr Pausen machen.",
+     "pron_bn": "ডু জোল্টেস্ট মেয়ার পাউজেন মাখেন",
+     "bn": "তোমার আরও বেশি বিরতি নেওয়া উচিত।",
+     "en": "You should take more breaks.",
+     "example": {
+      "target": "Du arbeitest zu viel. Du solltest mehr Pausen machen.",
+      "bn": "তুমি খুব বেশি কাজ করো। তোমার আরও বেশি বিরতি নেওয়া উচিত।",
+      "en": "You work too much. You should take more breaks."
+     }
+    },
+    {
+     "id": "de-b1-u07-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir könnten zusammen einen Plan machen.",
+     "pron_bn": "ভীর ক্যোন্টেন ৎসুজামেন আইনেন প্লান মাখেন",
+     "bn": "আমরা একসাথে একটা পরিকল্পনা করতে পারি।",
+     "en": "We could make a plan together.",
+     "example": {
+      "target": "Wir könnten am Montag zusammen einen Plan für das Fest machen.",
+      "bn": "আমরা সোমবার একসাথে উৎসবের একটা পরিকল্পনা করতে পারি।",
+      "en": "We could make a plan for the celebration together on Monday."
+     }
+    },
+    {
+     "id": "de-b1-u07-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Würden Sie mir bitte helfen?",
+     "pron_bn": "ভ্যুর্ডেন জি মীর বিটে হেল্ফেন",
+     "bn": "দয়া করে আমাকে সাহায্য করবেন?",
+     "en": "Would you help me, please?",
+     "example": {
+      "target": "Würden Sie mir bitte beim Ausfüllen des Formulars helfen?",
+      "bn": "দয়া করে ফর্মটা পূরণ করতে আমাকে সাহায্য করবেন?",
+      "en": "Would you help me fill in the form, please?"
+     }
+    },
+    {
+     "id": "de-b1-u07-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich hätte gern mehr Zeit für meine Familie.",
+     "pron_bn": "ইশ হেটে গের্ন মেয়ার ৎসাইট ফ্যুর মাইনে ফামীলিয়ে",
+     "bn": "আমি পরিবারের জন্য আরও সময় পেতে চাই।",
+     "en": "I would like more time for my family.",
+     "example": {
+      "target": "Ich hätte gern mehr Zeit für meine Familie, aber ich arbeite sechs Tage pro Woche.",
+      "bn": "আমি পরিবারের জন্য আরও সময় পেতে চাই, কিন্তু সপ্তাহে ছয় দিন কাজ করি।",
+      "en": "I would like more time for my family, but I work six days a week."
+     }
+    },
+    {
+     "id": "de-b1-u07-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Es wäre besser, wenn wir früher losfahren.",
+     "pron_bn": "এস ভেয়ারে বেসার, ভেন ভীর ফ্র্যুয়ার লোসফারেন",
+     "bn": "আমরা আগে রওনা দিলে ভালো হতো।",
+     "en": "It would be better if we set off earlier.",
+     "example": {
+      "target": "Es wäre besser, wenn wir früher losfahren, sonst stehen wir im Stau.",
+      "bn": "আমরা আগে রওনা দিলে ভালো হতো, নইলে যানজটে আটকাব।",
+      "en": "It would be better if we set off earlier; otherwise we'll be stuck in traffic."
+     }
+    },
+    {
+     "id": "de-b1-u07-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In der Stadt ist das Leben teurer, aber interessanter.",
+     "pron_bn": "ইন ডের শটাট ইস্ট ডাস লেবেন টয়রার, আবার ইন্টেরেসান্টার",
+     "bn": "শহরে জীবন বেশি খরচের, তবে বেশি মজার।",
+     "en": "Life in the city is more expensive but more interesting.",
+     "example": {
+      "target": "In der Stadt ist das Leben teurer, aber auch interessanter als auf dem Land.",
+      "bn": "শহরে জীবন গ্রামের চেয়ে বেশি খরচের, তবে বেশি মজারও।",
+      "en": "Life in the city is more expensive but also more interesting than in the countryside."
+     }
+    },
+    {
+     "id": "de-b1-u07-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Viele Leute sind der Meinung, dass Kinder zu wenig draußen spielen.",
+     "pron_bn": "ফীলে লয়টে জিন্ড ডের মাইনুং, ডাস কিন্ডার ৎসু ভেনিশ ড্রাউসেন শপীলেন",
+     "bn": "অনেকের মত, বাচ্চারা বাইরে খুব কম খেলে।",
+     "en": "Many people think that children play outside too little.",
+     "example": {
+      "target": "Viele Leute sind der Meinung, dass Kinder heute zu wenig draußen spielen.",
+      "bn": "অনেকের মত, আজকাল বাচ্চারা বাইরে খুব কম খেলে।",
+      "en": "Many people think that children today play outside too little."
+     }
+    },
+    {
+     "id": "de-b1-u07-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich gebe zu, dass das schwierig ist.",
+     "pron_bn": "ইশ গেবে ৎসু, ডাস ডাস শ্ভীরিশ ইস্ট",
+     "bn": "আমি মানছি যে এটা কঠিন।",
+     "en": "I admit that this is difficult.",
+     "example": {
+      "target": "Ich gebe zu, dass das schwierig ist, trotzdem sollten wir es versuchen.",
+      "bn": "আমি মানছি যে এটা কঠিন, তবুও আমাদের চেষ্টা করা উচিত।",
+      "en": "I admit that this is difficult; nevertheless we should try."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Konjunktiv II — পরামর্শ, প্রস্তাব আর ভদ্রতা",
+    "en": "Grammar: Konjunktiv II — advice, suggestions and politeness"
+   },
+   "explain": {
+    "bn": "১) Konjunktiv II দিয়ে আমরা বাস্তব নয় এমন বা ভদ্র কথা বলি। সবচেয়ে সহজ রূপ: würde + Infinitiv (শেষে): Ich würde gern reisen। (আমি ভ্রমণ করতে চাইতাম।) রূপ: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden।\n২) কয়েকটা ক্রিয়ার নিজস্ব রূপ বেশি ব্যবহার হয়: sein → wäre, haben → hätte, können → könnte, müssen → müsste, sollen → sollte, dürfen → dürfte। এদের সাথে würde লাগে না।\n৩) পরামর্শ: Du solltest … / An deiner Stelle würde ich …। প্রস্তাব: Wir könnten … / Wie wäre es, wenn …?\n৪) ভদ্র অনুরোধ: Könnten Sie …? Würden Sie …? Hätten Sie …? — 'Können Sie' থেকে অনেক বেশি বিনীত শোনায়।\n৫) ইচ্ছা: Ich hätte gern … / Ich würde gern …। দোকান, অফিস আর ফোনে এগুলোই সবচেয়ে স্বাভাবিক।",
+    "en": "1) Konjunktiv II is used for things that are not real and for polite speech. The easiest form is würde + infinitive (at the end): Ich würde gern reisen. (I would like to travel.) Forms: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden.\n2) Some verbs mostly use their own form: sein → wäre, haben → hätte, können → könnte, müssen → müsste, sollen → sollte, dürfen → dürfte. They don't need würde.\n3) Advice: Du solltest … / An deiner Stelle würde ich …. Suggestions: Wir könnten … / Wie wäre es, wenn …?\n4) Polite requests: Könnten Sie …? Würden Sie …? Hätten Sie …? — they sound much more polite than 'Können Sie'.\n5) Wishes: Ich hätte gern … / Ich würde gern …. These are the most natural forms in shops, offices and on the phone."
+   },
+   "table": [
+    [
+     "; werden",
+     "haben",
+     "sein",
+     "können"
+    ],
+    [
+     "ich",
+     "würde",
+     "hätte",
+     "wäre",
+     "könnte"
+    ],
+    [
+     "du",
+     "würdest",
+     "hättest",
+     "wärst",
+     "könntest"
+    ],
+    [
+     "er/sie/es",
+     "würde",
+     "hätte",
+     "wäre",
+     "könnte"
+    ],
+    [
+     "wir",
+     "würden",
+     "hätten",
+     "wären",
+     "könnten"
+    ],
+    [
+     "sie/Sie",
+     "würden",
+     "hätten",
+     "wären",
+     "könnten"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u07-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "würde + Infinitiv",
+     "pron_bn": "ভ্যুর্ডে + ইনফিনিটিফ",
+     "bn": "würde আর বাক্যের শেষে মূল ক্রিয়া",
+     "en": "würde with the main verb at the end",
+     "example": {
+      "target": "Ich würde gern einen Kurs in Buchhaltung machen.",
+      "bn": "আমি হিসাবরক্ষণের একটা কোর্স করতে চাইতাম।",
+      "en": "I would like to do a course in bookkeeping."
+     }
+    },
+    {
+     "id": "de-b1-u07-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "du solltest …",
+     "pron_bn": "ডু জোল্টেস্ট …",
+     "bn": "পরামর্শ: তোমার … উচিত",
+     "en": "advice: you should …",
+     "example": {
+      "target": "Du solltest öfter mit deinen Kollegen Deutsch sprechen.",
+      "bn": "তোমার সহকর্মীদের সাথে আরও বেশি জার্মান বলা উচিত।",
+      "en": "You should speak German with your colleagues more often."
+     }
+    },
+    {
+     "id": "de-b1-u07-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wir könnten …",
+     "pron_bn": "ভীর ক্যোন্টেন …",
+     "bn": "প্রস্তাব: আমরা … পারি",
+     "en": "suggestion: we could …",
+     "example": {
+      "target": "Wir könnten am Sonntag in den Park gehen.",
+      "bn": "আমরা রবিবার পার্কে যেতে পারি।",
+      "en": "We could go to the park on Sunday."
+     }
+    },
+    {
+     "id": "de-b1-u07-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie …?",
+     "pron_bn": "ক্যোন্টেন জি …?",
+     "bn": "ভদ্র অনুরোধ: আপনি কি … পারবেন?",
+     "en": "polite request: could you …?",
+     "example": {
+      "target": "Könnten Sie mir sagen, wo das Bürgeramt ist?",
+      "bn": "আপনি কি বলতে পারবেন, নাগরিক অফিসটা কোথায়?",
+      "en": "Could you tell me where the citizens' office is?"
+     }
+    },
+    {
+     "id": "de-b1-u07-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hätten Sie …?",
+     "pron_bn": "হেটেন জি …?",
+     "bn": "ভদ্র প্রশ্ন: আপনার কাছে কি … আছে?",
+     "en": "polite question: would you have …?",
+     "example": {
+      "target": "Hätten Sie morgen Vormittag einen Termin frei?",
+      "bn": "কাল সকালে কি আপনার একটা সময় খালি আছে?",
+      "en": "Would you have an appointment free tomorrow morning?"
+     }
+    },
+    {
+     "id": "de-b1-u07-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es wäre schön, wenn …",
+     "pron_bn": "এস ভেয়ারে শ্যোন, ভেন …",
+     "bn": "… হলে ভালো হতো",
+     "en": "it would be nice if …",
+     "example": {
+      "target": "Es wäre schön, wenn du am Wochenende kommst.",
+      "bn": "তুমি সপ্তাহান্তে এলে ভালো হতো।",
+      "en": "It would be nice if you came at the weekend."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u07-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv II লিখুন (sollen, du)।",
+      "en": "Write the Konjunktiv II (sollen, du)."
+     },
+     "explain": {
+      "bn": "পরামর্শে du solltest।",
+      "en": "For advice: du solltest."
+     },
+     "target": "Du ___ mehr Wasser trinken.",
+     "answer": "solltest"
+    },
+    {
+     "id": "de-b1-u07-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Konjunktiv II লিখুন (haben, ich)।",
+      "en": "Write the Konjunktiv II (haben, ich)."
+     },
+     "explain": {
+      "bn": "ইচ্ছা: ich hätte gern।",
+      "en": "Wish: ich hätte gern."
+     },
+     "target": "Ich ___ gern ein Glas Wasser.",
+     "answer": "hätte"
+    },
+    {
+     "id": "de-b1-u07-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সবচেয়ে ভদ্র অনুরোধ কোনটা?",
+      "en": "Which is the most polite request?"
+     },
+     "explain": {
+      "bn": "Könnten Sie … বিনীত।",
+      "en": "Könnten Sie … is polite."
+     },
+     "options": [
+      "Machen Sie das Fenster zu!",
+      "Könnten Sie bitte das Fenster schließen?",
+      "Fenster zu!"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u07-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "würde (২ নম্বর স্থানে) + reisen (শেষে)।",
+      "en": "würde (position 2) + reisen (at the end)."
+     },
+     "answer": [
+      "An",
+      "deiner",
+      "Stelle",
+      "würde",
+      "ich",
+      "mehr",
+      "reisen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u07-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: পাঠকের চিঠি — শহর না গ্রাম?",
+    "en": "Reading: readers' letters — city or countryside?"
+   },
+   "text": {
+    "target": "Thema der Woche: Wo lebt man besser – in der Stadt oder auf dem Land?\nTanvir, 31, Pflegefachkraft in Frankfurt: „Für mich ist die Stadt ideal. Ich arbeite im Schichtdienst, und die U-Bahn fährt auch nachts. Außerdem gibt es hier Geschäfte mit Lebensmitteln aus Bangladesch und eine große Gemeinde. Natürlich sind die Mieten sehr hoch. Ich würde gern eine größere Wohnung haben, aber die könnte ich nicht bezahlen.“\nPetra, 45, Lehrerin in einem Dorf bei Kassel: „Ich bin vor zehn Jahren aufs Land gezogen und habe es nie bereut. Meine Kinder können draußen spielen, und wir kennen alle Nachbarn. Ein Nachteil ist der Bus: Er fährt nur jede Stunde, deshalb braucht man ein Auto. Wenn junge Leute mich fragen, sage ich: Probiert es aus!“\nAli, 23, Student in Leipzig: „Ich verstehe beide Seiten. Im Moment brauche ich die Stadt wegen der Uni und der Jobs. Aber wenn ich später Kinder habe, könnte ich mir gut vorstellen, in einer kleinen Stadt zu leben – nicht zu groß, nicht zu klein.“",
+    "bn": "এই সপ্তাহের বিষয়: কোথায় থাকা ভালো – শহরে না গ্রামে?\nতানভীর, ৩১, ফ্রাঙ্কফুর্টে নার্স: „আমার জন্য শহরই আদর্শ। আমি শিফটে কাজ করি, আর উ-বান রাতেও চলে। তাছাড়া এখানে বাংলাদেশি খাবারের দোকান আর একটা বড় কমিউনিটি আছে। অবশ্য ভাড়া খুব বেশি। আমি একটা বড় বাসা চাইতাম, কিন্তু সেটার ভাড়া দিতে পারতাম না।“\nপেত্রা, ৪৫, কাসেলের কাছে এক গ্রামের শিক্ষিকা: „দশ বছর আগে আমি গ্রামে চলে এসেছি, আর কখনো আফসোস করিনি। আমার বাচ্চারা বাইরে খেলতে পারে, আর আমরা সব প্রতিবেশীকে চিনি। একটা অসুবিধা হলো বাস: এটা শুধু প্রতি ঘণ্টায় চলে, তাই গাড়ি লাগে। তরুণরা আমাকে জিজ্ঞেস করলে আমি বলি: চেষ্টা করে দেখো!“\nআলী, ২৩, লাইপজিগে ছাত্র: „আমি দুই পক্ষই বুঝি। এখন বিশ্ববিদ্যালয় আর কাজের জন্য আমার শহর দরকার। কিন্তু পরে বাচ্চা হলে আমি একটা ছোট শহরে থাকার কথা ভালোভাবে কল্পনা করতে পারি – খুব বড়ও না, খুব ছোটও না।“",
+    "en": "Topic of the week: where is life better – in the city or in the countryside?\nTanvir, 31, nurse in Frankfurt: \"For me the city is ideal. I work shifts, and the underground runs at night too. There are also shops with food from Bangladesh and a large community here. Of course the rents are very high. I would like a bigger flat, but I couldn't afford it.\"\nPetra, 45, teacher in a village near Kassel: \"I moved to the countryside ten years ago and have never regretted it. My children can play outside, and we know all the neighbours. One disadvantage is the bus: it only runs once an hour, so you need a car. When young people ask me, I say: try it!\"\nAli, 23, student in Leipzig: \"I understand both sides. At the moment I need the city because of university and jobs. But when I have children later, I can well imagine living in a small town – not too big, not too small.\""
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Dorf",
+     "pron_bn": "ডাস ডোর্ফ",
+     "bn": "গ্রাম",
+     "en": "village",
+     "gender": "n",
+     "plural": "die Dörfer",
+     "example": {
+      "target": "Meine Großeltern leben in einem kleinen Dorf bei Sylhet.",
+      "bn": "আমার দাদা-দাদি সিলেটের কাছে একটা ছোট গ্রামে থাকেন।",
+      "en": "My grandparents live in a small village near Sylhet."
+     }
+    },
+    {
+     "id": "de-b1-u07-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gemeinde",
+     "pron_bn": "ডি গেমাইন্ডে",
+     "bn": "সম্প্রদায়, কমিউনিটি; পৌর এলাকা",
+     "en": "community; municipality",
+     "gender": "f",
+     "plural": "die Gemeinden",
+     "example": {
+      "target": "Die bengalische Gemeinde in Berlin ist sehr groß.",
+      "bn": "বার্লিনের বাঙালি কমিউনিটি খুব বড়।",
+      "en": "The Bengali community in Berlin is very big."
+     }
+    },
+    {
+     "id": "de-b1-u07-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "bereuen",
+     "pron_bn": "বেরয়েন",
+     "bn": "আফসোস করা",
+     "en": "to regret",
+     "conj": {
+      "ich": "bereue",
+      "du": "bereust",
+      "er": "bereut",
+      "wir": "bereuen",
+      "ihr": "bereut",
+      "sie_pl": "bereuen"
+     },
+     "forms": [
+      "bereut"
+     ],
+     "example": {
+      "target": "Ich habe den Umzug nach Deutschland nie bereut.",
+      "bn": "জার্মানিতে আসা নিয়ে আমি কখনো আফসোস করিনি।",
+      "en": "I have never regretted moving to Germany."
+     }
+    },
+    {
+     "id": "de-b1-u07-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausprobieren",
+     "pron_bn": "আউসপ্রোবীরেন",
+     "bn": "চেষ্টা করে দেখা",
+     "en": "to try out",
+     "conj": {
+      "ich": "probiere aus",
+      "du": "probierst aus",
+      "er": "probiert aus",
+      "wir": "probieren aus",
+      "ihr": "probiert aus",
+      "sie_pl": "probieren aus"
+     },
+     "forms": [
+      "ausprobiert"
+     ],
+     "example": {
+      "target": "Ich möchte gern das neue Restaurant ausprobieren.",
+      "bn": "আমি নতুন রেস্তোরাঁটা চেখে দেখতে চাই।",
+      "en": "I'd like to try out the new restaurant."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u07-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "তানভীর বড় বাসায় থাকেন।",
+      "en": "Tanvir lives in a big flat."
+     },
+     "explain": {
+      "bn": "Ich würde gern eine größere Wohnung haben, aber die könnte ich nicht bezahlen — তাঁর বড় বাসা নেই।",
+      "en": "He would like a bigger flat but can't afford it."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u07-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পেত্রার মতে গ্রামের অসুবিধা কী?",
+      "en": "According to Petra, what is the disadvantage of the countryside?"
+     },
+     "explain": {
+      "bn": "Der Bus fährt nur jede Stunde — তাই গাড়ি লাগে।",
+      "en": "The bus only runs once an hour, so you need a car."
+     },
+     "options": [
+      "Die Nachbarn sind unfreundlich.",
+      "Der Bus fährt selten, man braucht ein Auto.",
+      "Die Mieten sind hoch."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u07-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "আলী ভবিষ্যতে কোথায় থাকার কথা ভাবেন?",
+      "en": "Where does Ali imagine living in the future?"
+     },
+     "explain": {
+      "bn": "in einer kleinen Stadt = ছোট শহরে।",
+      "en": "in einer kleinen Stadt = in a small town."
+     },
+     "options": [
+      "in einer Großstadt",
+      "in einem Dorf",
+      "in einer kleinen Stadt"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u07-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: পরিবারের আলোচনা — ছুটি কোথায়?",
+    "en": "Listening: a family discussion — where to go on holiday?"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Ich finde, wir sollten diesen Sommer nach Bangladesch fliegen. Oma und Opa haben wir seit drei Jahren nicht gesehen.",
+     "bn": "আমার মনে হয়, এই গ্রীষ্মে আমাদের বাংলাদেশে যাওয়া উচিত। তিন বছর ধরে আমরা দাদা-দাদিকে দেখিনি।",
+     "en": "I think we should fly to Bangladesh this summer. We haven't seen Grandma and Grandpa for three years."
+    },
+    {
+     "spk": "B",
+     "text": "Da hast du recht, aber die Flüge sind im Sommer sehr teuer. Und es ist Regenzeit.",
+     "bn": "এখানে তুমি ঠিক, কিন্তু গ্রীষ্মে ফ্লাইট খুব দামি। আর তখন বর্ষাকাল।",
+     "en": "You're right, but flights are very expensive in summer. And it's the rainy season."
+    },
+    {
+     "spk": "A",
+     "text": "Wie wäre es dann mit Dezember? Da ist das Wetter angenehm.",
+     "bn": "তাহলে ডিসেম্বর হলে কেমন হয়? তখন আবহাওয়া আরামদায়ক।",
+     "en": "Then how about December? The weather is pleasant then."
+    },
+    {
+     "spk": "B",
+     "text": "Im Dezember habe ich aber nur eine Woche Urlaub. Das lohnt sich für so eine weite Reise nicht.",
+     "bn": "কিন্তু ডিসেম্বরে আমার মাত্র এক সপ্তাহ ছুটি। এত দূরের যাত্রার জন্য এটা পোষায় না।",
+     "en": "But in December I only have one week off. That isn't worth it for such a long journey."
+    },
+    {
+     "spk": "A",
+     "text": "Und wenn du zwei Wochen nimmst und eine Woche unbezahlten Urlaub dazu?",
+     "bn": "আর যদি দুই সপ্তাহ নাও, সাথে এক সপ্তাহ বিনা বেতনে ছুটি?",
+     "en": "And what if you take two weeks plus one week of unpaid leave?"
+    },
+    {
+     "spk": "B",
+     "text": "Hm, das könnte ich meinen Chef fragen. Gut, das ist ein Kompromiss: Wir fliegen im Dezember, für drei Wochen.",
+     "bn": "হুম, এটা বসকে জিজ্ঞেস করতে পারি। ঠিক আছে, এটা একটা আপস: আমরা ডিসেম্বরে যাব, তিন সপ্তাহের জন্য।",
+     "en": "Hm, I could ask my boss. OK, that's a compromise: we'll fly in December, for three weeks."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u07-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Regenzeit",
+     "pron_bn": "ডি রেগেনৎসাইট",
+     "bn": "বর্ষাকাল",
+     "en": "rainy season",
+     "gender": "f",
+     "plural": "die Regenzeiten",
+     "example": {
+      "target": "In Bangladesch beginnt die Regenzeit im Sommer.",
+      "bn": "বাংলাদেশে বর্ষাকাল গ্রীষ্মে শুরু হয়।",
+      "en": "In Bangladesh the rainy season starts in summer."
+     }
+    },
+    {
+     "id": "de-b1-u07-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "angenehm",
+     "pron_bn": "আনগেনেম",
+     "bn": "আরামদায়ক, মনোরম",
+     "en": "pleasant",
+     "example": {
+      "target": "Im Frühling ist das Wetter sehr angenehm.",
+      "bn": "বসন্তে আবহাওয়া খুব মনোরম।",
+      "en": "In spring the weather is very pleasant."
+     }
+    },
+    {
+     "id": "de-b1-u07-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "unbezahlt",
+     "pron_bn": "উনবেৎসাল্ট",
+     "bn": "বিনা বেতনের",
+     "en": "unpaid",
+     "example": {
+      "target": "Ich nehme eine Woche unbezahlten Urlaub.",
+      "bn": "আমি এক সপ্তাহ বিনা বেতনে ছুটি নিচ্ছি।",
+      "en": "I am taking a week of unpaid leave."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u07-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: গ্রীষ্মে যেতে না চাওয়ার একটা কারণ কী?",
+      "en": "Listen: what is one reason not to go in summer?"
+     },
+     "explain": {
+      "bn": "die Flüge sind im Sommer sehr teuer।",
+      "en": "Flights are very expensive in summer."
+     },
+     "tts": "Da hast du recht, aber die Flüge sind im Sommer sehr teuer. Und es ist Regenzeit.",
+     "options": [
+      "Es ist zu kalt.",
+      "Die Flüge sind teuer.",
+      "Die Großeltern sind nicht da."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u07-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ডিসেম্বরে বাবার কত দিন ছুটি আছে?",
+      "en": "Listen: how much holiday does he have in December?"
+     },
+     "explain": {
+      "bn": "nur eine Woche Urlaub।",
+      "en": "only one week."
+     },
+     "tts": "Im Dezember habe ich aber nur eine Woche Urlaub. Das lohnt sich für so eine weite Reise nicht.",
+     "options": [
+      "eine Woche",
+      "zwei Wochen",
+      "drei Wochen"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u07-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: শেষে তারা কী ঠিক করল?",
+      "en": "Listen: what do they decide in the end?"
+     },
+     "explain": {
+      "bn": "Wir fliegen im Dezember, für drei Wochen।",
+      "en": "We fly in December for three weeks."
+     },
+     "tts": "Gut, das ist ein Kompromiss: Wir fliegen im Dezember, für drei Wochen.",
+     "options": [
+      "im Sommer, zwei Wochen",
+      "im Dezember, drei Wochen",
+      "gar nicht"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u07-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: বন্ধুকে পরামর্শ",
+    "en": "Writing: advice for a friend"
+   },
+   "task": {
+    "bn": "আপনার বন্ধু মিনা লিখেছেন: „আমি ঠিক করতে পারছি না — বার্লিনে একটা ভালো চাকরি পেয়েছি, কিন্তু আমার পরিবার মিউনিখে। কী করব?“ তাঁকে উত্তর লিখুন (৭০–৯০ শব্দ): তাঁর অবস্থা বুঝেছেন বলুন, দুই দিকের সুবিধা-অসুবিধা লিখুন, আর Konjunktiv II দিয়ে পরামর্শ দিন (An deiner Stelle würde ich … / Du könntest …)।",
+    "en": "Your friend Mina writes: \"I can't decide — I've got a good job in Berlin, but my family is in Munich. What should I do?\" Write a reply (70–90 words): show you understand, list pros and cons of both sides, and give advice with Konjunktiv II (An deiner Stelle würde ich … / Du könntest …)."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "hallo"
+     ],
+     "bn": "সম্বোধন দিয়েছেন",
+     "en": "You used a greeting"
+    },
+    {
+     "any": [
+      "verstehe",
+      "schwierig",
+      "schwere entscheidung"
+     ],
+     "bn": "বোঝার কথা বলেছেন",
+     "en": "You showed you understand"
+    },
+    {
+     "any": [
+      "vorteil",
+      "nachteil",
+      "einerseits",
+      "andererseits"
+     ],
+     "bn": "সুবিধা/অসুবিধা লিখেছেন",
+     "en": "You wrote about pros and cons"
+    },
+    {
+     "any": [
+      "an deiner stelle würde ich",
+      "du könntest",
+      "du solltest",
+      "würde ich"
+     ],
+     "bn": "Konjunktiv II দিয়ে পরামর্শ দিয়েছেন",
+     "en": "You gave advice with Konjunktiv II"
+    },
+    {
+     "any": [
+      "grüße",
+      "bis bald",
+      "alles gute"
+     ],
+     "bn": "সমাপ্তি দিয়েছেন",
+     "en": "You closed the message"
+    }
+   ],
+   "model": {
+    "target": "Liebe Mina, ich verstehe dich gut, das ist eine schwere Entscheidung. Einerseits ist die Stelle in Berlin eine große Chance für deine Karriere, und du würdest mehr verdienen. Andererseits ist deine Familie in München, und am Anfang wärst du in Berlin ziemlich allein. An deiner Stelle würde ich die Stelle trotzdem annehmen. Du könntest jeden Monat nach Hause fahren, mit dem Zug dauert es nur vier Stunden. Und wenn es dir nicht gefällt, kannst du später zurück. Alles Gute und viele Grüße, Sumi",
+    "bn": "প্রিয় মিনা, আমি তোমাকে ভালো বুঝি, এটা একটা কঠিন সিদ্ধান্ত। একদিকে বার্লিনের চাকরিটা তোমার ক্যারিয়ারের জন্য বড় সুযোগ, আর তুমি বেশি আয় করবে। অন্যদিকে তোমার পরিবার মিউনিখে, আর শুরুতে বার্লিনে তুমি বেশ একা থাকবে। তোমার জায়গায় আমি হলে তবুও চাকরিটা নিতাম। তুমি প্রতি মাসে বাড়ি যেতে পারো, ট্রেনে মাত্র চার ঘণ্টা লাগে। আর ভালো না লাগলে পরে ফিরে আসতে পারবে। শুভকামনা ও শুভেচ্ছা, সুমি",
+    "en": "Dear Mina, I understand you well; it's a difficult decision. On the one hand the job in Berlin is a big chance for your career, and you would earn more. On the other hand your family is in Munich, and at first you would be quite alone in Berlin. If I were you, I would still take the job. You could go home every month; it only takes four hours by train. And if you don't like it, you can go back later. All the best and best wishes, Sumi"
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das ist eine schwere Entscheidung.",
+     "pron_bn": "ডাস ইস্ট আইনে শ্ভেরে এন্টশাইডুং",
+     "bn": "এটা একটা কঠিন সিদ্ধান্ত।",
+     "en": "That's a difficult decision.",
+     "example": {
+      "target": "Ich verstehe dich gut, das ist eine schwere Entscheidung.",
+      "bn": "আমি তোমাকে ভালো বুঝি, এটা একটা কঠিন সিদ্ধান্ত।",
+      "en": "I understand you well; that's a difficult decision."
+     }
+    },
+    {
+     "id": "de-b1-u07-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "An deiner Stelle würde ich die Stelle annehmen.",
+     "pron_bn": "আন ডাইনার শটেলে ভ্যুর্ডে ইশ ডী শটেলে আননেমেন",
+     "bn": "তোমার জায়গায় আমি হলে চাকরিটা নিতাম।",
+     "en": "If I were you, I would take the job.",
+     "example": {
+      "target": "An deiner Stelle würde ich die Stelle annehmen, so eine Chance kommt selten.",
+      "bn": "তোমার জায়গায় আমি হলে চাকরিটা নিতাম, এমন সুযোগ খুব কম আসে।",
+      "en": "If I were you, I would take the job; a chance like that rarely comes."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u07-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আলোচনায় অংশ নিন",
+    "en": "Speaking: take part in a discussion"
+   },
+   "task": {
+    "bn": "বিষয়: „স্কুলে কি মোবাইল নিষিদ্ধ করা উচিত?“ মাইক চেপে নিজের মত বলুন: অন্তত দুটো যুক্তি দিন, একটা বিপরীত যুক্তি মেনে নিন (Da hast du recht, aber …), আর শেষে একটা আপস বা প্রস্তাব দিন (Wir könnten … / Wie wäre es, wenn …)।",
+    "en": "Topic: \"Should phones be banned at school?\" Hold the mic and give your opinion: at least two arguments, accept one counter-argument (Da hast du recht, aber …), and end with a compromise or suggestion (Wir könnten … / Wie wäre es, wenn …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich bin dafür",
+      "ich bin dagegen"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "weil",
+      "denn",
+      "außerdem"
+     ],
+     "bn": "যুক্তি দিয়েছেন",
+     "en": "You gave reasons"
+    },
+    {
+     "any": [
+      "da hast du recht",
+      "das stimmt",
+      "das ist richtig"
+     ],
+     "bn": "বিপরীত যুক্তি মেনেছেন",
+     "en": "You accepted a counter-argument"
+    },
+    {
+     "any": [
+      "wir könnten",
+      "wie wäre es",
+      "man könnte",
+      "kompromiss"
+     ],
+     "bn": "প্রস্তাব/আপস দিয়েছেন",
+     "en": "You made a suggestion or compromise"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach sollte man Handys im Unterricht verbieten, weil die Schüler sonst nicht aufpassen. Außerdem gibt es weniger Streit, wenn niemand Fotos machen kann. Da hast du recht, dass Eltern ihre Kinder manchmal erreichen müssen. Aber das geht auch über das Sekretariat. Wie wäre es mit einem Kompromiss? Wir könnten die Handys in der Pause erlauben und im Unterricht verbieten.",
+    "bn": "আমার মতে ক্লাসে মোবাইল নিষিদ্ধ করা উচিত, কারণ নইলে ছাত্রছাত্রীরা মনোযোগ দেয় না। তাছাড়া কেউ ছবি তুলতে না পারলে ঝগড়াও কম হয়। এখানে তুমি ঠিক যে মা-বাবার কখনো কখনো বাচ্চাদের সাথে যোগাযোগ করতে হয়। কিন্তু সেটা অফিসের মাধ্যমেও করা যায়। একটা আপস হলে কেমন হয়? বিরতিতে মোবাইল চলবে, ক্লাসে নিষেধ — এমনটা করতে পারি।",
+    "en": "In my opinion phones should be banned in lessons, because otherwise pupils don't pay attention. Also there are fewer quarrels if nobody can take photos. You're right that parents sometimes need to reach their children. But that also works through the school office. How about a compromise? We could allow phones during breaks and ban them in lessons."
+   },
+   "items": [
+    {
+     "id": "de-b1-u07-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin dafür, weil die Schüler sonst nicht aufpassen.",
+     "pron_bn": "ইশ বিন ডাফ্যুর, ভাইল ডী শ্যুলার জোন্স্ট নিশট আউফপাসেন",
+     "bn": "আমি পক্ষে, কারণ নইলে ছাত্রছাত্রীরা মনোযোগ দেয় না।",
+     "en": "I'm for it because otherwise the pupils don't pay attention.",
+     "example": {
+      "target": "Ich bin für das Verbot, weil die Schüler sonst im Unterricht nicht aufpassen.",
+      "bn": "আমি নিষেধের পক্ষে, কারণ নইলে ছাত্রছাত্রীরা ক্লাসে মনোযোগ দেয় না।",
+      "en": "I'm for the ban because otherwise the pupils don't pay attention in class."
+     }
+    },
+    {
+     "id": "de-b1-u07-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie wäre es mit einem Kompromiss?",
+     "pron_bn": "ভী ভেয়ারে এস মিট আইনেম কোম্প্রোমিস",
+     "bn": "একটা আপস হলে কেমন হয়?",
+     "en": "How about a compromise?",
+     "example": {
+      "target": "Wir haben beide gute Argumente. Wie wäre es mit einem Kompromiss?",
+      "bn": "আমাদের দুজনেরই ভালো যুক্তি আছে। একটা আপস হলে কেমন হয়?",
+      "en": "We both have good arguments. How about a compromise?"
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u07-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Nachteil' মানে কী?",
+     "en": "What does 'der Nachteil' mean?"
+    },
+    "explain": {
+     "bn": "Nachteil = খারাপ দিক; বিপরীত: Vorteil।",
+     "en": "Nachteil = disadvantage; opposite: Vorteil."
+    },
+    "options": [
+     "অসুবিধা / disadvantage",
+     "সমাধান / solution",
+     "প্রস্তাব / suggestion"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u07-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Das sehe ich anders.' মানে কী?",
+     "en": "What does 'Das sehe ich anders.' mean?"
+    },
+    "explain": {
+     "bn": "ভদ্রভাবে দ্বিমত।",
+     "en": "A polite way to disagree."
+    },
+    "options": [
+     "আমি একমত। / I agree.",
+     "আমি অন্যভাবে দেখি। / I see it differently.",
+     "আমি দেখতে পাচ্ছি না। / I can't see."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich lohnen' মানে কী?",
+     "en": "What does 'sich lohnen' mean?"
+    },
+    "explain": {
+     "bn": "sich lohnen = মূল্য থাকা, পোষানো।",
+     "en": "sich lohnen = to be worth it."
+    },
+    "options": [
+     "মূল্য থাকা / to be worth it",
+     "ঝগড়া করা / to argue",
+     "তুলনা করা / to compare"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u07-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv II লিখুন (können, wir)।",
+     "en": "Write the Konjunktiv II (können, wir)."
+    },
+    "explain": {
+     "bn": "প্রস্তাব: wir könnten।",
+     "en": "Suggestion: wir könnten."
+    },
+    "target": "Wir ___ am Samstag ins Kino gehen.",
+    "answer": "könnten"
+   },
+   {
+    "id": "de-b1-u07-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Konjunktiv II লিখুন (sein, es)।",
+     "en": "Write the Konjunktiv II (sein, es)."
+    },
+    "explain": {
+     "bn": "es wäre …",
+     "en": "es wäre …"
+    },
+    "target": "Es ___ besser, wenn wir den Zug nehmen.",
+    "answer": "wäre"
+   },
+   {
+    "id": "de-b1-u07-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'An deiner Stelle ___ ich mit dem Arzt sprechen.'",
+     "en": "'An deiner Stelle ___ ich mit dem Arzt sprechen.'"
+    },
+    "explain": {
+     "bn": "würde + Infinitiv (sprechen) শেষে।",
+     "en": "würde + infinitive (sprechen) at the end."
+    },
+    "options": [
+     "werde",
+     "würde",
+     "wurde"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা পরামর্শ?",
+     "en": "Which one is advice?"
+    },
+    "explain": {
+     "bn": "du solltest = তোমার উচিত।",
+     "en": "du solltest = you should."
+    },
+    "options": [
+     "Du solltest früher schlafen gehen.",
+     "Du schläfst früh.",
+     "Du bist früh schlafen gegangen."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u07-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "দ্বিমত করার আগে অন্যের যুক্তি মেনে নিতে কী বলবেন?",
+     "en": "What do you say to accept the other person's point before disagreeing?"
+    },
+    "explain": {
+     "bn": "Da hast du recht, aber …",
+     "en": "Da hast du recht, aber …"
+    },
+    "options": [
+     "Das ist falsch.",
+     "Da hast du recht, aber …",
+     "Egal."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা কী প্রস্তাব করছে?",
+     "en": "Listen: what does she suggest?"
+    },
+    "explain": {
+     "bn": "Wir könnten zusammen kochen।",
+     "en": "Wir könnten zusammen kochen."
+    },
+    "tts": "Ich habe eine Idee: Wir könnten am Freitag zusammen kochen, statt ins Restaurant zu gehen.",
+    "options": [
+     "ins Restaurant gehen",
+     "zusammen kochen",
+     "ins Kino gehen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কেন শহরে থাকতে চায়?",
+     "en": "Listen: why does the man want to live in the city?"
+    },
+    "explain": {
+     "bn": "wegen der Arbeit und der guten Verbindungen।",
+     "en": "because of work and good transport."
+    },
+    "tts": "Ich bleibe lieber in der Stadt, wegen der Arbeit und der guten Verbindungen.",
+    "options": [
+     "wegen der Natur",
+     "wegen der Arbeit und der Verbindungen",
+     "wegen der billigen Mieten"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: '68 % der Befragten würden lieber auf dem Land leben, wenn sie dort Arbeit finden könnten.' — বেশির ভাগ মানুষ কাজ পেলে গ্রামে থাকতে চাইত।",
+     "en": "Read: '68 % der Befragten würden lieber auf dem Land leben, wenn sie dort Arbeit finden könnten.' — Most people would rather live in the countryside if they could find work there."
+    },
+    "explain": {
+     "bn": "৬৮% = বেশির ভাগ।",
+     "en": "68 % = most."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-b1-u07-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Lieber Kemal, an deiner Stelle würde ich nicht sofort kündigen. Sprich zuerst mit deinem Chef.' — পরামর্শ কী?",
+     "en": "Read: 'Lieber Kemal, an deiner Stelle würde ich nicht sofort kündigen. Sprich zuerst mit deinem Chef.' — What is the advice?"
+    },
+    "explain": {
+     "bn": "আগে বসের সাথে কথা বলো, সাথে সাথে চাকরি ছেড়ো না।",
+     "en": "Talk to the boss first; don't quit right away."
+    },
+    "options": [
+     "sofort kündigen",
+     "zuerst mit dem Chef sprechen",
+     "eine neue Stelle suchen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u07-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'তোমার আরও বেশি বিরতি নেওয়া উচিত।'",
+     "en": "Write in German: 'You should take more breaks.'"
+    },
+    "explain": {
+     "bn": "du solltest + Infinitiv শেষে।",
+     "en": "du solltest + infinitive at the end."
+    },
+    "answer": [
+     "Du solltest mehr Pausen machen.",
+     "Du solltest mehr Pausen machen",
+     "Du solltest mehr Pause machen."
+    ]
+   },
+   {
+    "id": "de-b1-u07-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Könnten Sie … ভদ্র অনুরোধ, Infinitiv শেষে।",
+     "en": "Könnten Sie … polite request, infinitive at the end."
+    },
+    "answer": [
+     "Könnten",
+     "Sie",
+     "mir",
+     "bitte",
+     "helfen?"
+    ]
+   }
+  ]
+ }
+}

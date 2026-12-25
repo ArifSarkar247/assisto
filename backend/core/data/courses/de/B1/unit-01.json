@@ -1,0 +1,1897 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 1,
+ "id": "de-b1-u01",
+ "version": 1,
+ "title": {
+  "bn": "কাজ ও ক্যারিয়ার: নতুন চাকরির পথে",
+  "en": "Work and career: on the way to a new job"
+ },
+ "can_do": {
+  "bn": "চাকরির ইন্টারভিউতে নিজের দক্ষতা, অভিজ্ঞতা আর লক্ষ্য গুছিয়ে বলতে পারবেন; চুক্তির মূল শর্ত (প্রবেশন, নোটিশ পিরিয়ড, বেতন) বুঝতে পারবেন; obwohl, trotzdem, deshalb দিয়ে কারণ আর বিপরীত কথা জুড়তে পারবেন।",
+  "en": "Talk clearly about your skills, experience and goals in a job interview; understand the main terms of a contract (probation, notice period, pay); link reasons and contrasts with obwohl, trotzdem and deshalb."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u01-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ক্যারিয়ার আর দক্ষতা",
+    "en": "Words: career and skills"
+   },
+   "intro": {
+    "bn": "B1-এ আপনি শুধু 'আমি কাজ করি' বলবেন না — কেন এই কাজ চান, কী পারেন আর ভবিষ্যতে কী করতে চান, সেটাও বলবেন। এই শব্দগুলো ইন্টারভিউ আর আবেদনপত্রে বারবার লাগে।",
+    "en": "At B1 you do not just say 'I work' — you explain why you want the job, what you can do and what you plan for the future. You need these words again and again in interviews and applications."
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Karriere",
+     "pron_bn": "ডি কারিয়েরে",
+     "bn": "ক্যারিয়ার, পেশাজীবনে উন্নতি",
+     "en": "career",
+     "gender": "f",
+     "plural": "die Karrieren",
+     "example": {
+      "target": "In Deutschland möchte ich als Pflegefachkraft Karriere machen.",
+      "bn": "জার্মানিতে আমি নার্স হিসেবে ক্যারিয়ার গড়তে চাই।",
+      "en": "In Germany I want to build a career as a nurse."
+     }
+    },
+    {
+     "id": "de-b1-u01-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fähigkeit",
+     "pron_bn": "ডি ফেইগকাইট",
+     "bn": "দক্ষতা, সামর্থ্য",
+     "en": "ability, skill",
+     "gender": "f",
+     "plural": "die Fähigkeiten",
+     "example": {
+      "target": "Welche Fähigkeiten sind für diese Stelle wichtig?",
+      "bn": "এই পদের জন্য কোন দক্ষতাগুলো জরুরি?",
+      "en": "Which skills are important for this job?"
+     }
+    },
+    {
+     "id": "de-b1-u01-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kenntnisse",
+     "pron_bn": "ডি কেন্টনিসে",
+     "bn": "জ্ঞান (কোনো বিষয়ে)",
+     "en": "knowledge (of a subject)",
+     "gender": "f",
+     "plural": "die Kenntnisse",
+     "plural_only": true,
+     "example": {
+      "target": "Ich habe gute Kenntnisse in Buchhaltung und Englisch.",
+      "bn": "হিসাবরক্ষণ আর ইংরেজিতে আমার ভালো জ্ঞান আছে।",
+      "en": "I have good knowledge of bookkeeping and English."
+     },
+     "note": {
+      "bn": "সাধারণত বহুবচনেই বলা হয়: Deutschkenntnisse, Computerkenntnisse।",
+      "en": "Usually used in the plural: Deutschkenntnisse, Computerkenntnisse."
+     }
+    },
+    {
+     "id": "de-b1-u01-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Stärke",
+     "pron_bn": "ডি শটেয়ার্কে",
+     "bn": "শক্তির দিক, ভালো গুণ",
+     "en": "strength",
+     "gender": "f",
+     "plural": "die Stärken",
+     "example": {
+      "target": "Meine Stärke ist, dass ich ruhig bleibe, wenn es stressig wird.",
+      "bn": "আমার শক্তির দিক হলো, চাপ বাড়লেও আমি শান্ত থাকি।",
+      "en": "My strength is that I stay calm when things get stressful."
+     }
+    },
+    {
+     "id": "de-b1-u01-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schwäche",
+     "pron_bn": "ডি শ্ভেশে",
+     "bn": "দুর্বলতা",
+     "en": "weakness",
+     "gender": "f",
+     "plural": "die Schwächen",
+     "example": {
+      "target": "Eine Schwäche von mir ist, dass ich manchmal zu schnell arbeite.",
+      "bn": "আমার একটা দুর্বলতা হলো, মাঝে মাঝে আমি খুব তাড়াহুড়ো করে কাজ করি।",
+      "en": "One weakness of mine is that I sometimes work too fast."
+     }
+    },
+    {
+     "id": "de-b1-u01-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Probezeit",
+     "pron_bn": "ডি প্রোবেৎসাইট",
+     "bn": "প্রবেশনকাল (চাকরির শুরুর পরীক্ষামূলক সময়)",
+     "en": "probation period",
+     "gender": "f",
+     "plural": "die Probezeiten",
+     "example": {
+      "target": "Die Probezeit dauert sechs Monate.",
+      "bn": "প্রবেশনকাল ছয় মাস চলে।",
+      "en": "The probation period lasts six months."
+     }
+    },
+    {
+     "id": "de-b1-u01-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kündigungsfrist",
+     "pron_bn": "ডি কুন্ডিগুংসফ্রিস্ট",
+     "bn": "নোটিশ পিরিয়ড (চাকরি ছাড়ার আগে জানানোর সময়)",
+     "en": "notice period",
+     "gender": "f",
+     "plural": "die Kündigungsfristen",
+     "example": {
+      "target": "In der Probezeit ist die Kündigungsfrist nur zwei Wochen.",
+      "bn": "প্রবেশনকালে নোটিশ পিরিয়ড মাত্র দুই সপ্তাহ।",
+      "en": "During probation the notice period is only two weeks."
+     }
+    },
+    {
+     "id": "de-b1-u01-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arbeitsvertrag",
+     "pron_bn": "ডের আর্বাইটসফেয়ারট্রাগ",
+     "bn": "চাকরির চুক্তি",
+     "en": "employment contract",
+     "gender": "m",
+     "plural": "die Arbeitsverträge",
+     "example": {
+      "target": "Lesen Sie den Arbeitsvertrag genau, bevor Sie unterschreiben.",
+      "bn": "সই করার আগে চাকরির চুক্তিটা ভালো করে পড়ুন।",
+      "en": "Read the employment contract carefully before you sign."
+     }
+    },
+    {
+     "id": "de-b1-u01-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Weiterbildung",
+     "pron_bn": "ডি ভাইটারবিল্ডুং",
+     "bn": "চাকরির পাশাপাশি প্রশিক্ষণ, আরও শেখা",
+     "en": "further training",
+     "gender": "f",
+     "plural": "die Weiterbildungen",
+     "example": {
+      "target": "Die Firma bezahlt mir eine Weiterbildung zum Teamleiter.",
+      "bn": "কোম্পানি আমাকে টিম লিডার হওয়ার একটা প্রশিক্ষণের খরচ দিচ্ছে।",
+      "en": "The company is paying for my training to become a team leader."
+     }
+    },
+    {
+     "id": "de-b1-u01-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ziel",
+     "pron_bn": "ডাস ৎসীল",
+     "bn": "লক্ষ্য",
+     "en": "goal",
+     "gender": "n",
+     "plural": "die Ziele",
+     "example": {
+      "target": "Mein Ziel ist eine feste Stelle in einem Krankenhaus.",
+      "bn": "আমার লক্ষ্য একটা হাসপাতালে স্থায়ী চাকরি।",
+      "en": "My goal is a permanent job in a hospital."
+     }
+    },
+    {
+     "id": "de-b1-u01-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verantwortung",
+     "pron_bn": "ডি ফেয়ারআন্টভোর্টুং",
+     "bn": "দায়িত্ব",
+     "en": "responsibility",
+     "gender": "f",
+     "plural": "die Verantwortungen",
+     "example": {
+      "target": "In meiner letzten Stelle hatte ich Verantwortung für fünf Mitarbeiter.",
+      "bn": "আমার আগের চাকরিতে পাঁচজন কর্মীর দায়িত্ব আমার ছিল।",
+      "en": "In my last job I was responsible for five employees."
+     }
+    },
+    {
+     "id": "de-b1-u01-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "selbstständig",
+     "pron_bn": "জেল্বস্টশটেন্ডিগ",
+     "bn": "নিজে নিজে (কারও সাহায্য ছাড়া); স্বনির্ভর",
+     "en": "independent(ly)",
+     "example": {
+      "target": "Ich kann gut selbstständig arbeiten, aber auch im Team.",
+      "bn": "আমি নিজে নিজে ভালো কাজ করতে পারি, দলেও পারি।",
+      "en": "I can work well independently, but also in a team."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ইন্টারভিউ ও আবেদন",
+    "en": "Words: interview and application"
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Voraussetzung",
+     "pron_bn": "ডি ফোরআউসজেৎসুং",
+     "bn": "শর্ত, যোগ্যতা (যা লাগবেই)",
+     "en": "requirement",
+     "gender": "f",
+     "plural": "die Voraussetzungen",
+     "example": {
+      "target": "Gute Kenntnisse in Deutsch sind eine Voraussetzung für die Stelle.",
+      "bn": "এই পদের জন্য ভালো জার্মান জানা একটা শর্ত।",
+      "en": "Good knowledge of German is a requirement for the job."
+     }
+    },
+    {
+     "id": "de-b1-u01-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Anerkennung",
+     "pron_bn": "ডি আনএয়ারকেনুং",
+     "bn": "স্বীকৃতি (বিদেশি সনদের)",
+     "en": "recognition (of foreign qualifications)",
+     "gender": "f",
+     "plural": "die Anerkennungen",
+     "example": {
+      "target": "Für die Anerkennung meines Abschlusses brauche ich Kopien meiner Zeugnisse.",
+      "bn": "আমার ডিগ্রির স্বীকৃতির জন্য আমার সনদগুলোর কপি লাগবে।",
+      "en": "For the recognition of my degree I need copies of my certificates."
+     }
+    },
+    {
+     "id": "de-b1-u01-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lohn",
+     "pron_bn": "ডের লোন",
+     "bn": "মজুরি, বেতন (সাধারণত ঘণ্টা বা মাস হিসেবে)",
+     "en": "wage",
+     "gender": "m",
+     "plural": "die Löhne",
+     "example": {
+      "target": "Der Lohn kommt am Ende des Monats auf das Konto.",
+      "bn": "মজুরি মাসের শেষে অ্যাকাউন্টে আসে।",
+      "en": "The wage arrives in the account at the end of the month."
+     }
+    },
+    {
+     "id": "de-b1-u01-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Mindestlohn",
+     "pron_bn": "ডের মিন্ডেস্টলোন",
+     "bn": "ন্যূনতম মজুরি (আইনে ঠিক করা)",
+     "en": "minimum wage",
+     "gender": "m",
+     "plural": "die Mindestlöhne",
+     "example": {
+      "target": "In Deutschland gibt es einen gesetzlichen Mindestlohn.",
+      "bn": "জার্মানিতে আইনে ঠিক করা ন্যূনতম মজুরি আছে।",
+      "en": "In Germany there is a legal minimum wage."
+     }
+    },
+    {
+     "id": "de-b1-u01-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Gehaltsvorstellung",
+     "pron_bn": "ডি গেহাল্টসফোরশটেলুং",
+     "bn": "প্রত্যাশিত বেতন",
+     "en": "salary expectation",
+     "gender": "f",
+     "plural": "die Gehaltsvorstellungen",
+     "example": {
+      "target": "Was ist Ihre Gehaltsvorstellung?",
+      "bn": "আপনি কত বেতন আশা করেন?",
+      "en": "What are your salary expectations?"
+     }
+    },
+    {
+     "id": "de-b1-u01-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Branche",
+     "pron_bn": "ডি ব্রাংশে",
+     "bn": "খাত, শিল্প (যেমন আইটি, পোশাক)",
+     "en": "industry, sector",
+     "gender": "f",
+     "plural": "die Branchen",
+     "example": {
+      "target": "In dieser Branche werden viele Fachkräfte gesucht.",
+      "bn": "এই খাতে অনেক দক্ষ কর্মী খোঁজা হচ্ছে।",
+      "en": "Many skilled workers are wanted in this sector."
+     }
+    },
+    {
+     "id": "de-b1-u01-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fachkraft",
+     "pron_bn": "ডি ফাখক্রাফ্ট",
+     "bn": "দক্ষ কর্মী (প্রশিক্ষণপ্রাপ্ত)",
+     "en": "skilled worker",
+     "gender": "f",
+     "plural": "die Fachkräfte",
+     "example": {
+      "target": "Deutschland braucht mehr Fachkräfte aus dem Ausland.",
+      "bn": "জার্মানির বিদেশ থেকে আরও দক্ষ কর্মী দরকার।",
+      "en": "Germany needs more skilled workers from abroad."
+     }
+    },
+    {
+     "id": "de-b1-u01-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Arbeitsplatz",
+     "pron_bn": "ডের আর্বাইটসপ্লাৎস",
+     "bn": "কর্মস্থল; চাকরি",
+     "en": "workplace; job",
+     "gender": "m",
+     "plural": "die Arbeitsplätze",
+     "example": {
+      "target": "Mein Arbeitsplatz ist nur zehn Minuten von meiner Wohnung entfernt.",
+      "bn": "আমার কর্মস্থল বাসা থেকে মাত্র দশ মিনিট দূরে।",
+      "en": "My workplace is only ten minutes from my flat."
+     }
+    },
+    {
+     "id": "de-b1-u01-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich entscheiden",
+     "pron_bn": "জিশ এন্টশাইডেন",
+     "bn": "সিদ্ধান্ত নেওয়া",
+     "en": "to decide",
+     "conj": {
+      "ich": "entscheide mich",
+      "du": "entscheidest dich",
+      "er": "entscheidet sich",
+      "wir": "entscheiden uns",
+      "ihr": "entscheidet euch",
+      "sie_pl": "entscheiden sich"
+     },
+     "forms": [
+      "entschieden",
+      "entschied"
+     ],
+     "example": {
+      "target": "Ich habe mich für die Stelle in Hamburg entschieden.",
+      "bn": "আমি হামবুর্গের চাকরিটা নেওয়ার সিদ্ধান্ত নিয়েছি।",
+      "en": "I have decided on the job in Hamburg."
+     }
+    },
+    {
+     "id": "de-b1-u01-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich kümmern",
+     "pron_bn": "জিশ ক্যুমার্ন",
+     "bn": "দেখাশোনা করা, খেয়াল রাখা",
+     "en": "to take care of",
+     "conj": {
+      "ich": "kümmere mich",
+      "du": "kümmerst dich",
+      "er": "kümmert sich",
+      "wir": "kümmern uns",
+      "ihr": "kümmert euch",
+      "sie_pl": "kümmern sich"
+     },
+     "forms": [
+      "gekümmert"
+     ],
+     "example": {
+      "target": "In meinem Praktikum habe ich mich um ältere Patienten gekümmert.",
+      "bn": "ইন্টার্নশিপে আমি বয়স্ক রোগীদের দেখাশোনা করেছি।",
+      "en": "During my internship I took care of elderly patients."
+     },
+     "note": {
+      "bn": "সাথে সবসময় um + Akkusativ: sich um die Kinder kümmern।",
+      "en": "Always with um + accusative: sich um die Kinder kümmern."
+     }
+    },
+    {
+     "id": "de-b1-u01-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "verbessern",
+     "pron_bn": "ফেয়ারবেসার্ন",
+     "bn": "উন্নত করা",
+     "en": "to improve",
+     "conj": {
+      "ich": "verbessere",
+      "du": "verbesserst",
+      "er": "verbessert",
+      "wir": "verbessern",
+      "ihr": "verbessert",
+      "sie_pl": "verbessern"
+     },
+     "forms": [
+      "verbessert"
+     ],
+     "example": {
+      "target": "Ich möchte mein Deutsch im Beruf weiter verbessern.",
+      "bn": "আমি কাজের মাধ্যমে আমার জার্মান আরও উন্নত করতে চাই।",
+      "en": "I want to keep improving my German at work."
+     }
+    },
+    {
+     "id": "de-b1-u01-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "erreichen",
+     "pron_bn": "এয়াররাইশেন",
+     "bn": "অর্জন করা, পৌঁছানো",
+     "en": "to reach, to achieve",
+     "conj": {
+      "ich": "erreiche",
+      "du": "erreichst",
+      "er": "erreicht",
+      "wir": "erreichen",
+      "ihr": "erreicht",
+      "sie_pl": "erreichen"
+     },
+     "forms": [
+      "erreicht"
+     ],
+     "example": {
+      "target": "In zwei Jahren will ich das Niveau B2 erreichen.",
+      "bn": "দুই বছরে আমি B2 স্তরে পৌঁছাতে চাই।",
+      "en": "In two years I want to reach level B2."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: আরও কিছু কাজের শব্দ",
+    "en": "Words: more useful work words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Buchhaltung",
+     "pron_bn": "ডি বুখহাল্টুং",
+     "bn": "হিসাবরক্ষণ",
+     "en": "bookkeeping, accounts",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In der Buchhaltung arbeiten drei Kolleginnen.",
+      "bn": "হিসাবরক্ষণে তিনজন সহকর্মী কাজ করেন।",
+      "en": "Three colleagues work in accounts."
+     }
+    },
+    {
+     "id": "de-b1-u01-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Ausland",
+     "pron_bn": "ডাস আউসলান্ট",
+     "bn": "বিদেশ",
+     "en": "abroad, foreign countries",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Viele Fachkräfte kommen aus dem Ausland.",
+      "bn": "অনেক দক্ষ কর্মী বিদেশ থেকে আসেন।",
+      "en": "Many skilled workers come from abroad."
+     }
+    },
+    {
+     "id": "de-b1-u01-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Fabrik",
+     "pron_bn": "ডি ফাব্রীক",
+     "bn": "কারখানা",
+     "en": "factory",
+     "gender": "f",
+     "plural": "die Fabriken",
+     "example": {
+      "target": "Mein Vater hat lange in einer Fabrik gearbeitet.",
+      "bn": "আমার বাবা অনেক দিন একটা কারখানায় কাজ করেছেন।",
+      "en": "My father worked in a factory for a long time."
+     }
+    },
+    {
+     "id": "de-b1-u01-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Niveau",
+     "pron_bn": "ডাস নিভো",
+     "bn": "স্তর",
+     "en": "level",
+     "gender": "n",
+     "plural": "die Niveaus",
+     "example": {
+      "target": "Für die Ausbildung brauche ich Deutsch auf dem Niveau B1.",
+      "bn": "প্রশিক্ষণের জন্য আমার B1 স্তরের জার্মান লাগবে।",
+      "en": "For the training I need German at level B1."
+     }
+    },
+    {
+     "id": "de-b1-u01-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kopie",
+     "pron_bn": "ডি কোপী",
+     "bn": "কপি, প্রতিলিপি",
+     "en": "copy",
+     "gender": "f",
+     "plural": "die Kopien",
+     "example": {
+      "target": "Bitte schicken Sie uns eine Kopie von Ihrem Zeugnis.",
+      "bn": "দয়া করে আপনার সনদের একটা কপি পাঠান।",
+      "en": "Please send us a copy of your certificate."
+     }
+    },
+    {
+     "id": "de-b1-u01-e06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ein paar",
+     "pron_bn": "আইন পার",
+     "bn": "কয়েকটা",
+     "en": "a few",
+     "example": {
+      "target": "Ich habe noch ein paar Fragen zum Vertrag.",
+      "bn": "চুক্তি নিয়ে আমার আরও কয়েকটা প্রশ্ন আছে।",
+      "en": "I have a few more questions about the contract."
+     }
+    },
+    {
+     "id": "de-b1-u01-e07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ältere Menschen",
+     "pron_bn": "এল্টেরে মেন্শেন",
+     "bn": "বয়স্ক মানুষ",
+     "en": "older people",
+     "example": {
+      "target": "In der Pflege kümmere ich mich um ältere Menschen.",
+      "bn": "সেবার কাজে আমি বয়স্ক মানুষদের দেখাশোনা করি।",
+      "en": "In care work I look after older people."
+     }
+    },
+    {
+     "id": "de-b1-u01-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "stressig",
+     "pron_bn": "শট্রেসিশ",
+     "bn": "চাপের, ক্লান্তিকর",
+     "en": "stressful",
+     "example": {
+      "target": "Die Arbeit im Restaurant ist am Wochenende sehr stressig.",
+      "bn": "সপ্তাহান্তে রেস্তোরাঁর কাজ খুব চাপের।",
+      "en": "Work in the restaurant is very stressful at the weekend."
+     }
+    },
+    {
+     "id": "de-b1-u01-e09",
+     "type": "word",
+     "pos": "adj",
+     "target": "niedrig",
+     "pron_bn": "নীড্রিশ",
+     "bn": "কম, নিচু",
+     "en": "low",
+     "example": {
+      "target": "Das Gehalt ist niedrig, aber die Arbeit gefällt mir.",
+      "bn": "বেতন কম, কিন্তু কাজটা আমার ভালো লাগে।",
+      "en": "The pay is low, but I like the work."
+     }
+    },
+    {
+     "id": "de-b1-u01-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "gesetzlich",
+     "pron_bn": "গেজেৎসলিশ",
+     "bn": "আইনগত, আইনে নির্ধারিত",
+     "en": "legal, statutory",
+     "example": {
+      "target": "Die gesetzliche Krankenkasse bezahlt den Arzt.",
+      "bn": "সরকারি স্বাস্থ্যবিমা ডাক্তারের খরচ দেয়।",
+      "en": "The statutory health insurance pays for the doctor."
+     }
+    },
+    {
+     "id": "de-b1-u01-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "entfernt",
+     "pron_bn": "এন্টফের্ন্ট",
+     "bn": "দূরে",
+     "en": "away, distant",
+     "example": {
+      "target": "Die Schule ist nur fünf Minuten entfernt.",
+      "bn": "স্কুলটা মাত্র পাঁচ মিনিট দূরে।",
+      "en": "The school is only five minutes away."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ইন্টারভিউতে কথা বলা",
+    "en": "Phrases: speaking in an interview"
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe mich auf Ihre Stellenanzeige beworben.",
+     "pron_bn": "ইশ হাবে মিশ আউফ ঈরে শটেলেনআনৎসাইগে বেভোর্বেন",
+     "bn": "আমি আপনাদের চাকরির বিজ্ঞাপনে আবেদন করেছি।",
+     "en": "I applied for your job advertisement.",
+     "example": {
+      "target": "Guten Tag, ich habe mich auf Ihre Stellenanzeige als Verkäufer beworben.",
+      "bn": "শুভ দিন, আমি আপনাদের বিক্রয়কর্মীর বিজ্ঞাপনে আবেদন করেছি।",
+      "en": "Hello, I applied for your advertisement for a sales assistant."
+     }
+    },
+    {
+     "id": "de-b1-u01-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich interessiere mich für diese Stelle, weil …",
+     "pron_bn": "ইশ ইন্টেরেসীরে মিশ ফ্যুর ডীজে শটেলে, ভাইল …",
+     "bn": "আমি এই পদে আগ্রহী, কারণ …",
+     "en": "I am interested in this job because …",
+     "example": {
+      "target": "Ich interessiere mich für diese Stelle, weil ich gern mit Menschen arbeite.",
+      "bn": "আমি এই পদে আগ্রহী, কারণ আমি মানুষের সাথে কাজ করতে ভালোবাসি।",
+      "en": "I am interested in this job because I like working with people."
+     }
+    },
+    {
+     "id": "de-b1-u01-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bringe viel Erfahrung mit.",
+     "pron_bn": "ইশ ব্রিঙে ফীল এয়ারফারুং মিট",
+     "bn": "আমার অনেক অভিজ্ঞতা আছে (সাথে নিয়ে আসছি)।",
+     "en": "I bring a lot of experience.",
+     "example": {
+      "target": "Ich bringe viel Erfahrung in der Pflege mit.",
+      "bn": "সেবার কাজে আমার অনেক অভিজ্ঞতা আছে।",
+      "en": "I bring a lot of experience in care work."
+     }
+    },
+    {
+     "id": "de-b1-u01-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Darf ich eine Frage zur Arbeitszeit stellen?",
+     "pron_bn": "ডার্ফ ইশ আইনে ফ্রাগে ৎসুর আর্বাইটসৎসাইট শটেলেন",
+     "bn": "কাজের সময় নিয়ে একটা প্রশ্ন করতে পারি?",
+     "en": "May I ask a question about the working hours?",
+     "example": {
+      "target": "Darf ich noch eine Frage zur Arbeitszeit stellen, bevor wir fertig sind?",
+      "bn": "শেষ হওয়ার আগে কাজের সময় নিয়ে আর একটা প্রশ্ন করতে পারি?",
+      "en": "May I ask one more question about the working hours before we finish?"
+     }
+    },
+    {
+     "id": "de-b1-u01-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann könnte ich anfangen?",
+     "pron_bn": "ভান ক্যোন্টে ইশ আনফাঙেন",
+     "bn": "আমি কবে থেকে শুরু করতে পারব?",
+     "en": "When could I start?",
+     "example": {
+      "target": "Wann könnte ich anfangen, wenn Sie sich für mich entscheiden?",
+      "bn": "আপনারা আমাকে বেছে নিলে আমি কবে থেকে শুরু করতে পারব?",
+      "en": "When could I start if you decide on me?"
+     }
+    },
+    {
+     "id": "de-b1-u01-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich kann gut im Team arbeiten.",
+     "pron_bn": "ইশ কান গুট ইম টীম আর্বাইটেন",
+     "bn": "আমি দলে ভালো কাজ করতে পারি।",
+     "en": "I can work well in a team.",
+     "example": {
+      "target": "Ich kann gut im Team arbeiten, aber ich kann auch allein Verantwortung übernehmen.",
+      "bn": "আমি দলে ভালো কাজ করতে পারি, কিন্তু একা দায়িত্বও নিতে পারি।",
+      "en": "I can work well in a team, but I can also take responsibility alone."
+     }
+    },
+    {
+     "id": "de-b1-u01-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin bereit, Neues zu lernen.",
+     "pron_bn": "ইশ বিন বেরাইট, নয়েস ৎসু লেয়ার্নেন",
+     "bn": "আমি নতুন কিছু শিখতে প্রস্তুত।",
+     "en": "I am ready to learn new things.",
+     "example": {
+      "target": "Ich bin bereit, Neues zu lernen und mehr Verantwortung zu übernehmen.",
+      "bn": "আমি নতুন কিছু শিখতে আর আরও দায়িত্ব নিতে প্রস্তুত।",
+      "en": "I am ready to learn new things and take on more responsibility."
+     }
+    },
+    {
+     "id": "de-b1-u01-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das hängt davon ab, ob …",
+     "pron_bn": "ডাস হেঙ্ট ডাফোন আপ, ওপ …",
+     "bn": "সেটা নির্ভর করে … কিনা তার ওপর।",
+     "en": "That depends on whether …",
+     "example": {
+      "target": "Das hängt davon ab, ob ich ein Visum bekomme.",
+      "bn": "সেটা নির্ভর করে আমি ভিসা পাই কিনা তার ওপর।",
+      "en": "That depends on whether I get a visa."
+     }
+    },
+    {
+     "id": "de-b1-u01-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie das bitte genauer erklären?",
+     "pron_bn": "ক্যোন্টেন জি ডাস বিটে গেনাওয়ার এয়ারক্লেরেন",
+     "bn": "দয়া করে কি এটা আরেকটু বিস্তারিত বুঝিয়ে বলবেন?",
+     "en": "Could you please explain that in more detail?",
+     "example": {
+      "target": "Könnten Sie die Aufgaben in der Nachtschicht bitte genauer erklären?",
+      "bn": "দয়া করে রাতের শিফটের কাজগুলো আরেকটু বিস্তারিত বুঝিয়ে বলবেন?",
+      "en": "Could you please explain the tasks on the night shift in more detail?"
+     }
+    },
+    {
+     "id": "de-b1-u01-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Vielen Dank für das nette Gespräch.",
+     "pron_bn": "ফীলেন ডাঙ্ক ফ্যুর ডাস নেটে গেশপ্রেখ",
+     "bn": "সুন্দর আলাপের জন্য অনেক ধন্যবাদ।",
+     "en": "Thank you very much for the pleasant conversation.",
+     "example": {
+      "target": "Vielen Dank für das nette Gespräch, ich freue mich auf Ihre Antwort.",
+      "bn": "সুন্দর আলাপের জন্য অনেক ধন্যবাদ, আপনার উত্তরের অপেক্ষায় থাকলাম।",
+      "en": "Thank you very much for the pleasant conversation; I look forward to your answer."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: নিজের কথা গুছিয়ে বলা",
+    "en": "Sentences: presenting yourself clearly"
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Obwohl ich noch keine Erfahrung in Deutschland habe, kenne ich die Arbeit sehr gut.",
+     "pron_bn": "ওপভোল ইশ নখ কাইনে এয়ারফারুং ইন ডয়চলান্ট হাবে, কেনে ইশ ডী আর্বাইট জের গুট",
+     "bn": "জার্মানিতে আমার এখনো অভিজ্ঞতা না থাকলেও কাজটা আমি খুব ভালো জানি।",
+     "en": "Although I have no experience in Germany yet, I know the work very well.",
+     "example": {
+      "target": "Obwohl ich noch keine Erfahrung in Deutschland habe, kenne ich die Pflege aus meiner Arbeit in Dhaka.",
+      "bn": "জার্মানিতে আমার এখনো অভিজ্ঞতা না থাকলেও ঢাকায় কাজের কারণে আমি সেবার কাজ জানি।",
+      "en": "Although I have no experience in Germany yet, I know care work from my job in Dhaka."
+     }
+    },
+    {
+     "id": "de-b1-u01-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe fünf Jahre als Buchhalterin gearbeitet.",
+     "pron_bn": "ইশ হাবে ফ্যুন্ফ ইয়ারে আলস বুখহাল্টেরিন গেআর্বাইটেট",
+     "bn": "আমি পাঁচ বছর হিসাবরক্ষক হিসেবে কাজ করেছি।",
+     "en": "I worked as a bookkeeper for five years.",
+     "example": {
+      "target": "Ich habe fünf Jahre als Buchhalterin in einer großen Firma in Dhaka gearbeitet.",
+      "bn": "আমি পাঁচ বছর ঢাকার একটা বড় কোম্পানিতে হিসাবরক্ষক হিসেবে কাজ করেছি।",
+      "en": "I worked as a bookkeeper in a big company in Dhaka for five years."
+     }
+    },
+    {
+     "id": "de-b1-u01-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Deshalb möchte ich mich beruflich weiterentwickeln.",
+     "pron_bn": "ডেসহাল্প ম্যোশটে ইশ মিশ বেরুফলিশ ভাইটারএন্টভিকেল্ন",
+     "bn": "তাই আমি পেশাগতভাবে আরও এগোতে চাই।",
+     "en": "That is why I want to develop further professionally.",
+     "example": {
+      "target": "Ich lerne jeden Tag, deshalb möchte ich mich beruflich weiterentwickeln.",
+      "bn": "আমি প্রতিদিন শিখি, তাই পেশাগতভাবে আরও এগোতে চাই।",
+      "en": "I learn every day, so I want to develop further professionally."
+     }
+    },
+    {
+     "id": "de-b1-u01-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Arbeit war hart, trotzdem hat sie mir Spaß gemacht.",
+     "pron_bn": "ডী আর্বাইট ভার হার্ট, ট্রোৎসডেম হাট জি মীর শপাস গেমাখট",
+     "bn": "কাজটা কঠিন ছিল, তবুও আমার ভালো লেগেছে।",
+     "en": "The work was hard; nevertheless I enjoyed it.",
+     "example": {
+      "target": "Die Arbeit in der Fabrik war hart, trotzdem hat sie mir Spaß gemacht.",
+      "bn": "কারখানার কাজটা কঠিন ছিল, তবুও আমার ভালো লেগেছে।",
+      "en": "The work in the factory was hard; nevertheless I enjoyed it."
+     }
+    },
+    {
+     "id": "de-b1-u01-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich suche eine Stelle mit festen Arbeitszeiten.",
+     "pron_bn": "ইশ জুখে আইনে শটেলে মিট ফেস্টেন আর্বাইটসৎসাইটেন",
+     "bn": "আমি নির্দিষ্ট কাজের সময়ওয়ালা একটা চাকরি খুঁজছি।",
+     "en": "I am looking for a job with fixed working hours.",
+     "example": {
+      "target": "Weil ich zwei Kinder habe, suche ich eine Stelle mit festen Arbeitszeiten.",
+      "bn": "আমার দুটো বাচ্চা আছে, তাই আমি নির্দিষ্ট কাজের সময়ওয়ালা চাকরি খুঁজছি।",
+      "en": "Because I have two children, I am looking for a job with fixed working hours."
+     }
+    },
+    {
+     "id": "de-b1-u01-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Abschluss aus Bangladesch wird gerade anerkannt.",
+     "pron_bn": "মাইন আপশ্লুস আউস বাংলাডেশ ভির্ট গেরাডে আনএয়ারকান্ট",
+     "bn": "বাংলাদেশের আমার ডিগ্রিটা এখন স্বীকৃতির প্রক্রিয়ায় আছে।",
+     "en": "My degree from Bangladesh is being recognised right now.",
+     "example": {
+      "target": "Mein Abschluss aus Bangladesch wird gerade anerkannt, das dauert ein paar Monate.",
+      "bn": "বাংলাদেশের আমার ডিগ্রিটা এখন স্বীকৃতির প্রক্রিয়ায় আছে, এতে কয়েক মাস লাগে।",
+      "en": "My degree from Bangladesh is being recognised right now; that takes a few months."
+     }
+    },
+    {
+     "id": "de-b1-u01-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe gelernt, unter Zeitdruck ruhig zu bleiben.",
+     "pron_bn": "ইশ হাবে গেলের্ন্ট, উন্টার ৎসাইটড্রুক রুইশ ৎসু ব্লাইবেন",
+     "bn": "আমি সময়ের চাপে শান্ত থাকতে শিখেছি।",
+     "en": "I have learned to stay calm under time pressure.",
+     "example": {
+      "target": "Im Krankenhaus habe ich gelernt, unter Zeitdruck ruhig zu bleiben.",
+      "bn": "হাসপাতালে আমি সময়ের চাপে শান্ত থাকতে শিখেছি।",
+      "en": "At the hospital I learned to stay calm under time pressure."
+     }
+    },
+    {
+     "id": "de-b1-u01-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "In fünf Jahren sehe ich mich als Teamleiter.",
+     "pron_bn": "ইন ফ্যুন্ফ ইয়ারেন জেয়ে ইশ মিশ আলস টীমলাইটার",
+     "bn": "পাঁচ বছর পর আমি নিজেকে টিম লিডার হিসেবে দেখি।",
+     "en": "In five years I see myself as a team leader.",
+     "example": {
+      "target": "In fünf Jahren sehe ich mich als Teamleiter in einer großen Firma.",
+      "bn": "পাঁচ বছর পর আমি নিজেকে একটা বড় কোম্পানির টিম লিডার হিসেবে দেখি।",
+      "en": "In five years I see myself as a team leader in a big company."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: obwohl, trotzdem, deshalb — কারণ আর বিপরীত",
+    "en": "Grammar: obwohl, trotzdem, deshalb — reasons and contrasts"
+   },
+   "explain": {
+    "bn": "১) weil = কারণ (যা আশা করা যায়): Ich lerne Deutsch, weil ich in Deutschland arbeiten will। obwohl = যদিও/সত্ত্বেও (যা আশা করা যায় না): Ich gehe zur Arbeit, obwohl ich müde bin।\n২) weil, obwohl, dass, wenn — এগুলো পার্শ্ববাক্য (Nebensatz) শুরু করে। পার্শ্ববাক্যে ক্রিয়া (verb) একদম শেষে যায়: …, obwohl es heute regnet। দুটো ক্রিয়া থাকলে বদলানো রূপটা (finite verb) শেষে: …, obwohl ich heute arbeiten muss।\n৩) পার্শ্ববাক্য আগে এলে মূলবাক্যের ক্রিয়া সাথে সাথে কমার পরে বসে: Obwohl ich müde bin, gehe ich zur Arbeit। (ক্রিয়া + ক্রিয়া, মাঝে কমা)\n৪) deshalb (তাই) আর trotzdem (তবুও) পার্শ্ববাক্য নয় — এরা মূলবাক্যের প্রথম স্থানে বসে, তাই ক্রিয়া দ্বিতীয় স্থানে: Ich bin müde, trotzdem gehe ich zur Arbeit। Es regnet, deshalb nehme ich den Bus।\n৫) মনে রাখার সহজ উপায়: weil ↔ deshalb (কারণ ↔ ফল), obwohl ↔ trotzdem (যদিও ↔ তবুও)। অর্থ এক, কিন্তু ক্রিয়ার স্থান আলাদা।",
+    "en": "1) weil = because (an expected reason): Ich lerne Deutsch, weil ich in Deutschland arbeiten will. obwohl = although (something unexpected): Ich gehe zur Arbeit, obwohl ich müde bin.\n2) weil, obwohl, dass, wenn start a subordinate clause (Nebensatz). In it the verb goes to the very end: …, obwohl es heute regnet. With two verbs the conjugated one is last: …, obwohl ich heute arbeiten muss.\n3) If the subordinate clause comes first, the main clause starts with its verb right after the comma: Obwohl ich müde bin, gehe ich zur Arbeit. (verb, comma, verb)\n4) deshalb (so, therefore) and trotzdem (nevertheless) do not start a subordinate clause — they take position 1 of a main clause, so the verb is in position 2: Ich bin müde, trotzdem gehe ich zur Arbeit. Es regnet, deshalb nehme ich den Bus.\n5) Easy memory aid: weil ↔ deshalb (reason ↔ result), obwohl ↔ trotzdem (although ↔ nevertheless). Same meaning, different verb position."
+   },
+   "table": [
+    [
+     "; পার্শ্ববাক্য (ক্রিয়া শেষে)",
+     "মূলবাক্য (ক্রিয়া ২য় স্থানে)"
+    ],
+    [
+     "কারণ / reason",
+     "…, weil ich müde bin.",
+     "…, deshalb schlafe ich."
+    ],
+    [
+     "বিপরীত / contrast",
+     "…, obwohl ich müde bin.",
+     "…, trotzdem arbeite ich."
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u01-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "obwohl + Verb am Ende",
+     "pron_bn": "ওপভোল + ভের্প আম এন্ডে",
+     "bn": "obwohl (যদিও) — ক্রিয়া বাক্যের শেষে",
+     "en": "obwohl (although) — verb at the end",
+     "example": {
+      "target": "Ich arbeite heute, obwohl ich krank bin.",
+      "bn": "আমি অসুস্থ হলেও আজ কাজ করছি।",
+      "en": "I am working today although I am ill."
+     }
+    },
+    {
+     "id": "de-b1-u01-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "trotzdem + Verb auf Position 2",
+     "pron_bn": "ট্রোৎসডেম + ভের্প আউফ পোজিৎসিওন ৎসভাই",
+     "bn": "trotzdem (তবুও) — ক্রিয়া ২ নম্বর স্থানে",
+     "en": "trotzdem (nevertheless) — verb in position 2",
+     "example": {
+      "target": "Ich bin krank, trotzdem arbeite ich heute.",
+      "bn": "আমি অসুস্থ, তবুও আজ কাজ করছি।",
+      "en": "I am ill; nevertheless I am working today."
+     }
+    },
+    {
+     "id": "de-b1-u01-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "deshalb + Verb auf Position 2",
+     "pron_bn": "ডেসহাল্প + ভের্প আউফ পোজিৎসিওন ৎসভাই",
+     "bn": "deshalb (তাই) — ক্রিয়া ২ নম্বর স্থানে",
+     "en": "deshalb (so) — verb in position 2",
+     "example": {
+      "target": "Der Bus ist ausgefallen, deshalb komme ich zu spät.",
+      "bn": "বাসটা বাতিল হয়েছে, তাই আমার দেরি হবে।",
+      "en": "The bus was cancelled, so I will be late."
+     }
+    },
+    {
+     "id": "de-b1-u01-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Obwohl …, + Verb + Subjekt",
+     "pron_bn": "ওপভোল …, + ভের্প + জুবইয়েক্ট",
+     "bn": "Obwohl দিয়ে শুরু হলে মূলবাক্যে আগে ক্রিয়া",
+     "en": "Starting with obwohl: the main clause begins with the verb",
+     "example": {
+      "target": "Obwohl das Gehalt niedrig ist, nehme ich die Stelle.",
+      "bn": "বেতন কম হলেও আমি চাকরিটা নিচ্ছি।",
+      "en": "Although the pay is low, I am taking the job."
+     }
+    },
+    {
+     "id": "de-b1-u01-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "…, obwohl ich heute arbeiten muss.",
+     "pron_bn": "…, ওপভোল ইশ হয়টে আর্বাইটেন মুস",
+     "bn": "দুই ক্রিয়ায়: বদলানো ক্রিয়া (muss) একদম শেষে",
+     "en": "With two verbs: the conjugated verb (muss) comes last",
+     "example": {
+      "target": "Ich gehe heute zum Kurs, obwohl ich am Abend noch arbeiten muss.",
+      "bn": "সন্ধ্যায় আরও কাজ করতে হলেও আজ আমি কোর্সে যাচ্ছি।",
+      "en": "I am going to the course today although I still have to work in the evening."
+     }
+    },
+    {
+     "id": "de-b1-u01-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "weil ↔ deshalb, obwohl ↔ trotzdem",
+     "pron_bn": "ভাইল ↔ ডেসহাল্প, ওপভোল ↔ ট্রোৎসডেম",
+     "bn": "কারণ ↔ তাই, যদিও ↔ তবুও",
+     "en": "because ↔ so, although ↔ nevertheless",
+     "example": {
+      "target": "Er spricht gut Deutsch, deshalb hat er die Stelle bekommen.",
+      "bn": "সে ভালো জার্মান বলে, তাই চাকরিটা পেয়েছে।",
+      "en": "He speaks good German, so he got the job."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u01-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন: obwohl না deshalb?",
+      "en": "Write the right word: obwohl or deshalb?"
+     },
+     "explain": {
+      "bn": "ক্রিয়া (hatte) শেষে, আর অর্থ বিপরীত — তাই obwohl।",
+      "en": "The verb (hatte) is at the end and the meaning is a contrast — so obwohl."
+     },
+     "target": "Sie hat die Stelle bekommen, ___ sie wenig Erfahrung hatte.",
+     "answer": "obwohl"
+    },
+    {
+     "id": "de-b1-u01-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক বাক্যটি বেছে নিন।",
+      "en": "Choose the correct sentence."
+     },
+     "explain": {
+      "bn": "trotzdem-এর পরে ক্রিয়া দ্বিতীয় স্থানে: trotzdem gehe ich।",
+      "en": "After trotzdem the verb is in position 2: trotzdem gehe ich."
+     },
+     "options": [
+      "Ich bin müde, trotzdem ich gehe zur Arbeit.",
+      "Ich bin müde, trotzdem gehe ich zur Arbeit.",
+      "Ich bin müde, trotzdem zur Arbeit ich gehe."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u01-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন (তাই)।",
+      "en": "Write the right word (so / therefore)."
+     },
+     "explain": {
+      "bn": "ফল বোঝাতে deshalb, আর ক্রিয়া (lerne) সরাসরি পরে।",
+      "en": "deshalb shows the result, and the verb (lerne) follows directly."
+     },
+     "target": "Ich möchte in Deutschland arbeiten, ___ lerne ich jeden Tag Deutsch.",
+     "answer": "deshalb"
+    },
+    {
+     "id": "de-b1-u01-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "Obwohl দিয়ে শুরু, ক্রিয়া (regnet) শেষে, তারপর কমা আর মূলবাক্যের ক্রিয়া (fahre)।",
+      "en": "Start with Obwohl, verb (regnet) at the end, then a comma and the main verb (fahre)."
+     },
+     "answer": [
+      "Obwohl",
+      "es",
+      "regnet,",
+      "fahre",
+      "ich",
+      "mit",
+      "dem",
+      "Fahrrad."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u01-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নাদিয়ার নতুন চাকরি",
+    "en": "Reading: Nadia's new job"
+   },
+   "text": {
+    "target": "Nadia Hossain kommt aus Rajshahi und lebt seit zwei Jahren in Stuttgart. In Bangladesch hat sie Informatik studiert und vier Jahre bei einer Softwarefirma gearbeitet. Obwohl sie viel Erfahrung hatte, war der Anfang in Deutschland schwer. Ihr Abschluss musste zuerst anerkannt werden, und ihr Deutsch war noch nicht gut genug für Gespräche mit Kunden. Deshalb hat sie zuerst ein Jahr lang einen Deutschkurs besucht und am Wochenende in einem Supermarkt gearbeitet. Im Herbst hat sie sich bei zwölf Firmen beworben. Sie hat viele Absagen bekommen, trotzdem hat sie nicht aufgegeben. Im Januar hatte sie endlich ein Vorstellungsgespräch bei einer kleinen IT-Firma. Der Chef hat nach ihren Stärken und Schwächen gefragt und wollte wissen, warum sie gerade bei dieser Firma arbeiten möchte. Nadia hat ehrlich geantwortet: „Ich kann gut Probleme lösen, aber mein Deutsch muss ich noch verbessern.“ Eine Woche später kam der Anruf: Sie hat die Stelle bekommen! Die Probezeit dauert sechs Monate, und die Firma bezahlt ihr einen Deutschkurs B2. Nadias Ziel ist klar: In drei Jahren möchte sie ein eigenes Team leiten.",
+    "bn": "নাদিয়া হোসেন রাজশাহীর মানুষ, দুই বছর ধরে স্টুটগার্টে থাকেন। বাংলাদেশে তিনি কম্পিউটার বিজ্ঞান পড়েছেন আর চার বছর একটা সফটওয়্যার কোম্পানিতে কাজ করেছেন। অনেক অভিজ্ঞতা থাকা সত্ত্বেও জার্মানিতে শুরুটা কঠিন ছিল। আগে তাঁর ডিগ্রির স্বীকৃতি নিতে হয়েছে, আর তাঁর জার্মান তখনো গ্রাহকদের সাথে কথা বলার মতো যথেষ্ট ভালো ছিল না। তাই তিনি প্রথমে এক বছর জার্মান কোর্স করেছেন আর সপ্তাহান্তে একটা সুপারমার্কেটে কাজ করেছেন। শরৎকালে তিনি বারোটা কোম্পানিতে আবেদন করেছেন। অনেক না-সূচক উত্তর এসেছে, তবুও তিনি হাল ছাড়েননি। জানুয়ারিতে অবশেষে একটা ছোট আইটি কোম্পানিতে তাঁর ইন্টারভিউ হলো। বস তাঁর শক্তি আর দুর্বলতা জানতে চাইলেন, আর জিজ্ঞেস করলেন কেন তিনি ঠিক এই কোম্পানিতেই কাজ করতে চান। নাদিয়া সৎভাবে বললেন: „আমি ভালো সমস্যা সমাধান করতে পারি, কিন্তু আমার জার্মান আরও উন্নত করতে হবে।“ এক সপ্তাহ পরে ফোন এলো: চাকরিটা তিনি পেয়েছেন! প্রবেশনকাল ছয় মাস, আর কোম্পানি তাঁকে B2 জার্মান কোর্সের খরচ দিচ্ছে। নাদিয়ার লক্ষ্য পরিষ্কার: তিন বছরের মধ্যে তিনি নিজের একটা দল পরিচালনা করতে চান।",
+    "en": "Nadia Hossain is from Rajshahi and has been living in Stuttgart for two years. In Bangladesh she studied computer science and worked for a software company for four years. Although she had a lot of experience, the start in Germany was hard. Her degree first had to be recognised, and her German was not yet good enough for conversations with customers. So she first attended a German course for a year and worked in a supermarket at weekends. In the autumn she applied to twelve companies. She received many rejections; nevertheless she did not give up. In January she finally had an interview at a small IT company. The boss asked about her strengths and weaknesses and wanted to know why she wanted to work for this company in particular. Nadia answered honestly: \"I am good at solving problems, but I still have to improve my German.\" A week later the call came: she got the job! The probation period lasts six months, and the company is paying for a B2 German course. Nadia's goal is clear: in three years she wants to lead her own team."
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Absage",
+     "pron_bn": "ডি আপজাগে",
+     "bn": "না-সূচক উত্তর, প্রত্যাখ্যান",
+     "en": "rejection, refusal",
+     "gender": "f",
+     "plural": "die Absagen",
+     "example": {
+      "target": "Nach dem Gespräch habe ich leider eine Absage bekommen.",
+      "bn": "ইন্টারভিউর পরে দুঃখজনকভাবে আমি না-সূচক উত্তর পেয়েছি।",
+      "en": "After the interview I unfortunately got a rejection."
+     }
+    },
+    {
+     "id": "de-b1-u01-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufgeben",
+     "pron_bn": "আউফগেবেন",
+     "bn": "হাল ছেড়ে দেওয়া",
+     "en": "to give up",
+     "conj": {
+      "ich": "gebe auf",
+      "du": "gibst auf",
+      "er": "gibt auf",
+      "wir": "geben auf",
+      "ihr": "gebt auf",
+      "sie_pl": "geben auf"
+     },
+     "forms": [
+      "aufgegeben",
+      "gib",
+      "gab"
+     ],
+     "example": {
+      "target": "Gib nicht auf, du findest bestimmt eine Stelle!",
+      "bn": "হাল ছেড়ো না, তুমি নিশ্চয়ই একটা চাকরি পাবে!",
+      "en": "Don't give up, you will surely find a job!"
+     }
+    },
+    {
+     "id": "de-b1-u01-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "lösen",
+     "pron_bn": "ল্যোজেন",
+     "bn": "সমাধান করা",
+     "en": "to solve",
+     "conj": {
+      "ich": "löse",
+      "du": "löst",
+      "er": "löst",
+      "wir": "lösen",
+      "ihr": "löst",
+      "sie_pl": "lösen"
+     },
+     "forms": [
+      "gelöst"
+     ],
+     "example": {
+      "target": "Wir haben das Problem zusammen gelöst.",
+      "bn": "আমরা একসাথে সমস্যাটার সমাধান করেছি।",
+      "en": "We solved the problem together."
+     }
+    },
+    {
+     "id": "de-b1-u01-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "leiten",
+     "pron_bn": "লাইটেন",
+     "bn": "পরিচালনা করা, নেতৃত্ব দেওয়া",
+     "en": "to lead, to manage",
+     "conj": {
+      "ich": "leite",
+      "du": "leitest",
+      "er": "leitet",
+      "wir": "leiten",
+      "ihr": "leitet",
+      "sie_pl": "leiten"
+     },
+     "forms": [
+      "geleitet"
+     ],
+     "example": {
+      "target": "Frau Weber leitet die Abteilung seit drei Jahren.",
+      "bn": "ফ্রাউ ভেবার তিন বছর ধরে বিভাগটি পরিচালনা করছেন।",
+      "en": "Ms Weber has been running the department for three years."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u01-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাদিয়ার জার্মানিতে আসার পরপরই চাকরি হয়েছে।",
+      "en": "Nadia got a job right after coming to Germany."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: der Anfang in Deutschland war schwer — আগে কোর্স আর সুপারমার্কেটে কাজ, পরে চাকরি।",
+      "en": "The text says the start was hard — first a course and supermarket work, the job came later."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u01-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ইন্টারভিউতে নাদিয়া নিজের দুর্বলতা হিসেবে কী বলেছেন?",
+      "en": "What did Nadia name as her weakness in the interview?"
+     },
+     "explain": {
+      "bn": "„mein Deutsch muss ich noch verbessern“ — তাঁর জার্মান।",
+      "en": "\"mein Deutsch muss ich noch verbessern\" — her German."
+     },
+     "options": [
+      "Sie kann keine Probleme lösen.",
+      "Ihr Deutsch ist noch nicht gut genug.",
+      "Sie hat keine Erfahrung."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u01-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোম্পানি নাদিয়ার জন্য কী করছে?",
+      "en": "What is the company doing for Nadia?"
+     },
+     "explain": {
+      "bn": "die Firma bezahlt ihr einen Deutschkurs B2 = B2 কোর্সের খরচ দিচ্ছে।",
+      "en": "die Firma bezahlt ihr einen Deutschkurs B2 = it pays for a B2 course."
+     },
+     "options": [
+      "Sie bezahlt einen Deutschkurs.",
+      "Sie bezahlt die Wohnung.",
+      "Sie gibt ihr ein Auto."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u01-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ফোনে ইন্টারভিউর দাওয়াত",
+    "en": "Listening: an interview invitation by phone"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag, hier spricht Sabine Klein von der Firma Becker Logistik. Spreche ich mit Herrn Rahim?",
+     "bn": "শুভ দিন, আমি বেকার লজিস্টিক কোম্পানির সাবিনে ক্লাইন বলছি। আমি কি জনাব রহিমের সাথে কথা বলছি?",
+     "en": "Hello, this is Sabine Klein from Becker Logistik. Am I speaking with Mr Rahim?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, guten Tag, Frau Klein. Hier ist Rahim.",
+     "bn": "জি, শুভ দিন, ফ্রাউ ক্লাইন। আমি রহিম বলছি।",
+     "en": "Yes, hello, Ms Klein. This is Rahim."
+    },
+    {
+     "spk": "A",
+     "text": "Wir haben Ihre Bewerbung als Lagerarbeiter bekommen und möchten Sie gern zu einem Gespräch einladen.",
+     "bn": "আমরা গুদামকর্মী পদে আপনার আবেদন পেয়েছি আর আপনাকে একটা ইন্টারভিউতে ডাকতে চাই।",
+     "en": "We have received your application as a warehouse worker and would like to invite you to an interview."
+    },
+    {
+     "spk": "B",
+     "text": "Das freut mich sehr! Wann passt es Ihnen?",
+     "bn": "খুব খুশি হলাম! আপনার কখন সুবিধা?",
+     "en": "I'm very pleased! When suits you?"
+    },
+    {
+     "spk": "A",
+     "text": "Ginge es am Donnerstag um zehn Uhr? Bitte bringen Sie Ihre Zeugnisse und Ihren Ausweis mit.",
+     "bn": "বৃহস্পতিবার দশটায় হলে চলবে? দয়া করে আপনার সনদ আর পরিচয়পত্র সাথে আনবেন।",
+     "en": "Would Thursday at ten o'clock work? Please bring your certificates and your ID."
+    },
+    {
+     "spk": "B",
+     "text": "Am Donnerstag habe ich leider noch Unterricht. Wäre auch Freitag möglich?",
+     "bn": "দুঃখিত, বৃহস্পতিবার আমার ক্লাস আছে। শুক্রবার কি সম্ভব?",
+     "en": "Unfortunately I still have class on Thursday. Would Friday also be possible?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, dann Freitag um neun. Das Gespräch dauert etwa eine Stunde, und Sie lernen auch das Lager kennen.",
+     "bn": "হ্যাঁ, তাহলে শুক্রবার নয়টায়। ইন্টারভিউ প্রায় এক ঘণ্টা চলবে, আর আপনি গুদামটাও দেখে নেবেন।",
+     "en": "Yes, then Friday at nine. The interview takes about an hour, and you will also get to know the warehouse."
+    },
+    {
+     "spk": "B",
+     "text": "Vielen Dank, ich komme gern.",
+     "bn": "অনেক ধন্যবাদ, আমি আসব।",
+     "en": "Thank you very much, I'll be glad to come."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u01-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Lager",
+     "pron_bn": "ডাস লাগার",
+     "bn": "গুদাম",
+     "en": "warehouse",
+     "gender": "n",
+     "plural": "die Lager",
+     "example": {
+      "target": "Im Lager arbeiten zwanzig Mitarbeiter in zwei Schichten.",
+      "bn": "গুদামে দুই শিফটে বিশজন কর্মী কাজ করেন।",
+      "en": "Twenty employees work in two shifts in the warehouse."
+     }
+    },
+    {
+     "id": "de-b1-u01-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann passt es Ihnen?",
+     "pron_bn": "ভান পাস্ট এস ঈনেন",
+     "bn": "আপনার কখন সুবিধা?",
+     "en": "When suits you?",
+     "example": {
+      "target": "Ich möchte gern einen Termin machen. Wann passt es Ihnen?",
+      "bn": "আমি একটা সময় ঠিক করতে চাই। আপনার কখন সুবিধা?",
+      "en": "I would like to make an appointment. When suits you?"
+     }
+    },
+    {
+     "id": "de-b1-u01-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wäre auch … möglich?",
+     "pron_bn": "ভেয়ারে আউখ … ম্যোগলিশ",
+     "bn": "… কি সম্ভব হবে?",
+     "en": "Would … also be possible?",
+     "example": {
+      "target": "Wäre auch ein Termin am Nachmittag möglich?",
+      "bn": "বিকেলে একটা সময় কি সম্ভব হবে?",
+      "en": "Would an appointment in the afternoon also be possible?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u01-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রহিম কোন পদে আবেদন করেছেন?",
+      "en": "Listen: what job did Rahim apply for?"
+     },
+     "explain": {
+      "bn": "Bewerbung als Lagerarbeiter = গুদামকর্মী।",
+      "en": "Bewerbung als Lagerarbeiter = warehouse worker."
+     },
+     "tts": "Wir haben Ihre Bewerbung als Lagerarbeiter bekommen und möchten Sie gern zu einem Gespräch einladen.",
+     "options": [
+      "als Fahrer",
+      "als Lagerarbeiter",
+      "als Koch"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u01-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: বৃহস্পতিবার রহিম কেন পারবেন না?",
+      "en": "Listen: why can't Rahim come on Thursday?"
+     },
+     "explain": {
+      "bn": "noch Unterricht = তাঁর ক্লাস আছে।",
+      "en": "noch Unterricht = he has class."
+     },
+     "tts": "Am Donnerstag habe ich leider noch Unterricht. Wäre auch Freitag möglich?",
+     "options": [
+      "Er arbeitet.",
+      "Er hat Unterricht.",
+      "Er ist krank."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u01-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ইন্টারভিউ শেষ পর্যন্ত কবে?",
+      "en": "Listen: when is the interview in the end?"
+     },
+     "explain": {
+      "bn": "Freitag um neun = শুক্রবার নয়টায়।",
+      "en": "Freitag um neun = Friday at nine."
+     },
+     "tts": "Ja, dann Freitag um neun. Das Gespräch dauert etwa eine Stunde, und Sie lernen auch das Lager kennen.",
+     "options": [
+      "Donnerstag um zehn",
+      "Freitag um neun",
+      "Freitag um zehn"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u01-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ইমেইলে আবেদন",
+    "en": "Writing: an application by email"
+   },
+   "task": {
+    "bn": "একটা বিজ্ঞাপনের উত্তরে ছোট আবেদন ইমেইল লিখুন (৬০–৮০ শব্দ): কোন পদে আবেদন, আপনার অভিজ্ঞতা আর দক্ষতা, কেন এই কাজ চান, আর কবে শুরু করতে পারেন। অন্তত একবার obwohl বা deshalb ব্যবহার করুন।",
+    "en": "Write a short application email answering an advert (60–80 words): which job, your experience and skills, why you want it, and when you can start. Use obwohl or deshalb at least once."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "guten tag"
+     ],
+     "bn": "সম্মানসূচক সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You opened with a formal greeting"
+    },
+    {
+     "any": [
+      "bewerbe",
+      "beworben",
+      "bewerbung"
+     ],
+     "bn": "কোন পদে আবেদন করছেন লিখেছেন",
+     "en": "You said which job you are applying for"
+    },
+    {
+     "any": [
+      "erfahrung",
+      "gearbeitet",
+      "jahre"
+     ],
+     "bn": "অভিজ্ঞতার কথা লিখেছেন",
+     "en": "You wrote about your experience"
+    },
+    {
+     "any": [
+      "obwohl",
+      "deshalb",
+      "trotzdem"
+     ],
+     "bn": "obwohl / deshalb / trotzdem ব্যবহার করেছেন",
+     "en": "You used obwohl / deshalb / trotzdem"
+    },
+    {
+     "any": [
+      "anfangen",
+      "beginnen",
+      "ab sofort",
+      "ab dem"
+     ],
+     "bn": "কবে শুরু করতে পারেন লিখেছেন",
+     "en": "You said when you can start"
+    },
+    {
+     "any": [
+      "freundlichen grüßen",
+      "viele grüße"
+     ],
+     "bn": "ভদ্র সমাপ্তি দিয়েছেন",
+     "en": "You closed politely"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Frau Klein, hiermit bewerbe ich mich als Lagerarbeiter bei Ihrer Firma. Ich habe drei Jahre in einem Lager in Dhaka gearbeitet und kenne die Arbeit mit Scannern und Listen. Obwohl mein Deutsch noch nicht perfekt ist, kann ich mich im Alltag gut verständigen. Ich arbeite gern im Team und bin zuverlässig, deshalb passe ich gut zu Ihrer Stelle. Ich könnte ab dem ersten März anfangen. Mit freundlichen Grüßen, Rahim Ahmed",
+    "bn": "সম্মানিত ফ্রাউ ক্লাইন, আমি আপনার কোম্পানিতে গুদামকর্মী পদে আবেদন করছি। আমি ঢাকায় তিন বছর একটা গুদামে কাজ করেছি, স্ক্যানার আর তালিকা নিয়ে কাজ জানি। আমার জার্মান এখনো নিখুঁত না হলেও দৈনন্দিন জীবনে আমি ভালোভাবে কথা বোঝাতে পারি। আমি দলে কাজ করতে ভালোবাসি আর নির্ভরযোগ্য, তাই আপনার পদের সাথে আমি ভালো মানাব। আমি পয়লা মার্চ থেকে শুরু করতে পারি। শুভেচ্ছাসহ, রহিম আহমেদ",
+    "en": "Dear Ms Klein, I am hereby applying as a warehouse worker at your company. I worked in a warehouse in Dhaka for three years and know how to work with scanners and lists. Although my German is not perfect yet, I can communicate well in everyday life. I like working in a team and I am reliable, so I am a good fit for your job. I could start on the first of March. Kind regards, Rahim Ahmed"
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Hiermit bewerbe ich mich um die Stelle als Verkäuferin.",
+     "pron_bn": "হীরমিট বেভের্বে ইশ মিশ উম ডী শটেলে আলস ফেয়ারকয়ফেরিন",
+     "bn": "এতদ্বারা আমি বিক্রয়কর্মী পদের জন্য আবেদন করছি।",
+     "en": "I hereby apply for the position of sales assistant.",
+     "example": {
+      "target": "Hiermit bewerbe ich mich um die Stelle als Verkäuferin in Ihrem Geschäft.",
+      "bn": "এতদ্বারা আমি আপনার দোকানে বিক্রয়কর্মী পদের জন্য আবেদন করছি।",
+      "en": "I hereby apply for the position of sales assistant in your shop."
+     }
+    },
+    {
+     "id": "de-b1-u01-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich könnte ab sofort anfangen.",
+     "pron_bn": "ইশ ক্যোন্টে আপ জোফোর্ট আনফাঙেন",
+     "bn": "আমি এখনই শুরু করতে পারি।",
+     "en": "I could start immediately.",
+     "example": {
+      "target": "Ich habe keine Kündigungsfrist und könnte ab sofort anfangen.",
+      "bn": "আমার কোনো নোটিশ পিরিয়ড নেই, আমি এখনই শুরু করতে পারি।",
+      "en": "I have no notice period and could start immediately."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u01-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ইন্টারভিউর প্রশ্নের উত্তর",
+    "en": "Speaking: answering interview questions"
+   },
+   "task": {
+    "bn": "মাইক চেপে ইন্টারভিউর তিনটি প্রশ্নের উত্তর দিন: (১) নিজের সম্পর্কে বলুন আর অভিজ্ঞতা, (২) আপনার একটা শক্তি আর একটা দুর্বলতা, (৩) পাঁচ বছর পর নিজেকে কোথায় দেখেন। obwohl বা trotzdem ব্যবহার করুন।",
+    "en": "Hold the mic and answer three interview questions: (1) tell us about yourself and your experience, (2) one strength and one weakness, (3) where you see yourself in five years. Use obwohl or trotzdem."
+   },
+   "checks": [
+    {
+     "any": [
+      "gearbeitet",
+      "erfahrung",
+      "jahre"
+     ],
+     "bn": "অভিজ্ঞতার কথা বলেছেন",
+     "en": "You talked about your experience"
+    },
+    {
+     "any": [
+      "stärke",
+      "ich kann gut"
+     ],
+     "bn": "একটা শক্তির কথা বলেছেন",
+     "en": "You named a strength"
+    },
+    {
+     "any": [
+      "schwäche",
+      "muss ich noch"
+     ],
+     "bn": "একটা দুর্বলতার কথা বলেছেন",
+     "en": "You named a weakness"
+    },
+    {
+     "any": [
+      "in fünf jahren",
+      "mein ziel",
+      "möchte ich"
+     ],
+     "bn": "ভবিষ্যতের লক্ষ্য বলেছেন",
+     "en": "You talked about your future goal"
+    },
+    {
+     "any": [
+      "obwohl",
+      "trotzdem"
+     ],
+     "bn": "obwohl বা trotzdem ব্যবহার করেছেন",
+     "en": "You used obwohl or trotzdem"
+    }
+   ],
+   "model": {
+    "target": "Ich heiße Karim und komme aus Khulna. Ich habe sechs Jahre als Elektriker gearbeitet. Meine Stärke ist, dass ich sehr genau arbeite. Eine Schwäche ist mein Deutsch, obwohl ich jeden Tag lerne. Trotzdem kann ich die Arbeit gut erklären. In fünf Jahren möchte ich meinen Meister machen und ein Team leiten.",
+    "bn": "আমার নাম করিম, আমি খুলনা থেকে এসেছি। আমি ছয় বছর ইলেকট্রিশিয়ান হিসেবে কাজ করেছি। আমার শক্তির দিক হলো, আমি খুব নিখুঁতভাবে কাজ করি। একটা দুর্বলতা আমার জার্মান, যদিও আমি প্রতিদিন শিখি। তবুও আমি কাজটা ভালো বুঝিয়ে বলতে পারি। পাঁচ বছর পর আমি মাস্টার (উচ্চতর পেশাগত সনদ) করতে আর একটা দল পরিচালনা করতে চাই।",
+    "en": "My name is Karim and I come from Khulna. I worked as an electrician for six years. My strength is that I work very precisely. One weakness is my German, although I learn every day. Nevertheless I can explain the work well. In five years I want to do my master craftsman qualification and lead a team."
+   },
+   "items": [
+    {
+     "id": "de-b1-u01-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine größte Stärke ist meine Geduld.",
+     "pron_bn": "মাইনে গ্র্যোস্টে শটেয়ার্কে ইস্ট মাইনে গেডুল্ট",
+     "bn": "আমার সবচেয়ে বড় শক্তির দিক হলো ধৈর্য।",
+     "en": "My greatest strength is my patience.",
+     "example": {
+      "target": "Meine größte Stärke ist meine Geduld mit Kindern und alten Menschen.",
+      "bn": "আমার সবচেয়ে বড় শক্তির দিক হলো শিশু আর বয়স্কদের সাথে ধৈর্য।",
+      "en": "My greatest strength is my patience with children and old people."
+     }
+    },
+    {
+     "id": "de-b1-u01-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich möchte mich in diesem Bereich weiterbilden.",
+     "pron_bn": "ইশ ম্যোশটে মিশ ইন ডীজেম বেরাইশ ভাইটারবিল্ডেন",
+     "bn": "আমি এই ক্ষেত্রে আরও প্রশিক্ষণ নিতে চাই।",
+     "en": "I would like to train further in this field.",
+     "example": {
+      "target": "Nach der Probezeit möchte ich mich in diesem Bereich weiterbilden.",
+      "bn": "প্রবেশনকালের পরে আমি এই ক্ষেত্রে আরও প্রশিক্ষণ নিতে চাই।",
+      "en": "After the probation period I would like to train further in this field."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u01-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Probezeit' মানে কী?",
+     "en": "What does 'die Probezeit' mean?"
+    },
+    "explain": {
+     "bn": "Probezeit = চাকরির শুরুর পরীক্ষামূলক সময়।",
+     "en": "Probezeit = the trial period at the start of a job."
+    },
+    "options": [
+     "প্রবেশনকাল / probation period",
+     "নোটিশ পিরিয়ড / notice period",
+     "ছুটি / holiday"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u01-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Fähigkeit' মানে কী?",
+     "en": "What does 'die Fähigkeit' mean?"
+    },
+    "explain": {
+     "bn": "Fähigkeit = দক্ষতা, যা আপনি পারেন।",
+     "en": "Fähigkeit = something you are able to do."
+    },
+    "options": [
+     "দায়িত্ব / responsibility",
+     "দক্ষতা / ability",
+     "লক্ষ্য / goal"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Ich habe eine Absage bekommen.' মানে কী?",
+     "en": "What does 'Ich habe eine Absage bekommen.' mean?"
+    },
+    "explain": {
+     "bn": "Absage = না-সূচক উত্তর।",
+     "en": "Absage = a rejection."
+    },
+    "options": [
+     "আমি চাকরিটা পেয়েছি। / I got the job.",
+     "আমি না-সূচক উত্তর পেয়েছি। / I got a rejection.",
+     "আমি দাওয়াত পেয়েছি। / I got an invitation."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "obwohl, deshalb না trotzdem? লিখুন।",
+     "en": "obwohl, deshalb or trotzdem? Write it."
+    },
+    "explain": {
+     "bn": "ক্রিয়া (ist) শেষে আর অর্থ বিপরীত: obwohl।",
+     "en": "The verb (ist) is at the end and the meaning is a contrast: obwohl."
+    },
+    "target": "Ich nehme die Stelle, ___ der Weg weit ist.",
+    "answer": "obwohl"
+   },
+   {
+    "id": "de-b1-u01-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "পার্শ্ববাক্য আগে এলে মূলবাক্যে ক্রিয়া আগে: …, gehe ich।",
+     "en": "If the subordinate clause comes first, the main clause starts with the verb: …, gehe ich."
+    },
+    "options": [
+     "Obwohl ich krank bin, ich gehe zur Arbeit.",
+     "Obwohl ich krank bin, gehe ich zur Arbeit.",
+     "Obwohl bin ich krank, gehe ich zur Arbeit."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক শব্দ লিখুন (তবুও)।",
+     "en": "Write the right word (nevertheless)."
+    },
+    "explain": {
+     "bn": "বিপরীত ফল, ক্রিয়া (habe) সরাসরি পরে: trotzdem।",
+     "en": "Unexpected result with the verb (habe) right after it: trotzdem."
+    },
+    "target": "Das Gespräch war schwer, ___ habe ich die Stelle bekommen.",
+    "answer": "trotzdem"
+   },
+   {
+    "id": "de-b1-u01-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক: '… weil ich heute …'?",
+     "en": "Which is correct: '… weil ich heute …'?"
+    },
+    "explain": {
+     "bn": "weil-বাক্যে বদলানো ক্রিয়া (muss) একদম শেষে।",
+     "en": "In a weil clause the conjugated verb (muss) is last."
+    },
+    "options": [
+     "…, weil ich heute arbeiten muss.",
+     "…, weil ich muss heute arbeiten.",
+     "…, weil muss ich heute arbeiten."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u01-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইন্টারভিউর শেষে ভদ্রভাবে কী বলবেন?",
+     "en": "What do you say politely at the end of an interview?"
+    },
+    "explain": {
+     "bn": "Vielen Dank für das Gespräch = কথা বলার জন্য ধন্যবাদ।",
+     "en": "Vielen Dank für das Gespräch = thank you for the interview."
+    },
+    "options": [
+     "Tschüss, bis bald!",
+     "Vielen Dank für das Gespräch.",
+     "Wann bekomme ich das Geld?"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: প্রবেশনকাল কত দিন?",
+     "en": "Listen: how long is the probation period?"
+    },
+    "explain": {
+     "bn": "sechs Monate = ছয় মাস।",
+     "en": "sechs Monate = six months."
+    },
+    "tts": "Die Probezeit dauert sechs Monate, danach bekommen Sie einen unbefristeten Vertrag.",
+    "options": [
+     "drei Monate",
+     "sechs Monate",
+     "ein Jahr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ইন্টারভিউতে কী আনতে হবে?",
+     "en": "Listen: what must you bring to the interview?"
+    },
+    "explain": {
+     "bn": "Zeugnisse und Ausweis = সনদ আর পরিচয়পত্র।",
+     "en": "Zeugnisse und Ausweis = certificates and ID."
+    },
+    "tts": "Bitte bringen Sie Ihre Zeugnisse und Ihren Ausweis mit.",
+    "options": [
+     "Zeugnisse und Ausweis",
+     "ein Foto",
+     "den Arbeitsvertrag"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u01-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Wir suchen eine Pflegefachkraft in Teilzeit. Voraussetzung: Deutsch B1.' — এটা পূর্ণকালীন (ফুলটাইম) চাকরি।",
+     "en": "Read: 'Wir suchen eine Pflegefachkraft in Teilzeit. Voraussetzung: Deutsch B1.' — This is a full-time job."
+    },
+    "explain": {
+     "bn": "in Teilzeit = খণ্ডকালীন, পূর্ণকালীন নয়।",
+     "en": "in Teilzeit = part-time, not full-time."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u01-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Kündigungsfrist in der Probezeit: zwei Wochen, danach: ein Monat.' — প্রবেশনকালের পরে নোটিশ পিরিয়ড কত?",
+     "en": "Read: 'Kündigungsfrist in der Probezeit: zwei Wochen, danach: ein Monat.' — What is the notice period after probation?"
+    },
+    "explain": {
+     "bn": "danach: ein Monat = পরে এক মাস।",
+     "en": "danach: ein Monat = one month after that."
+    },
+    "options": [
+     "zwei Wochen",
+     "ein Monat",
+     "drei Monate"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u01-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি এখনই শুরু করতে পারি।'",
+     "en": "Write in German: 'I could start immediately.'"
+    },
+    "explain": {
+     "bn": "Ich könnte ab sofort anfangen.",
+     "en": "Ich könnte ab sofort anfangen."
+    },
+    "answer": [
+     "Ich könnte ab sofort anfangen.",
+     "Ich könnte ab sofort anfangen",
+     "Ich kann ab sofort anfangen.",
+     "Ich kann sofort anfangen."
+    ]
+   },
+   {
+    "id": "de-b1-u01-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Ich + ক্রিয়া, তারপর obwohl-বাক্যে ক্রিয়া (habe) শেষে।",
+     "en": "Ich + verb, then in the obwohl clause the verb (habe) is last."
+    },
+    "answer": [
+     "Ich",
+     "bewerbe",
+     "mich,",
+     "obwohl",
+     "ich",
+     "wenig",
+     "Erfahrung",
+     "habe."
+    ]
+   }
+  ]
+ }
+}

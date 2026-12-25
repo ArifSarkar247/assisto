@@ -1,0 +1,1937 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 6,
+ "id": "de-b1-u06",
+ "version": 1,
+ "title": {
+  "bn": "মিডিয়া, ইন্টারনেট আর খবর",
+  "en": "Media, the internet and the news"
+ },
+ "can_do": {
+  "bn": "সংবাদ, সোশ্যাল মিডিয়া আর ইন্টারনেটের ভালো-মন্দ নিয়ে কথা বলতে পারবেন; ভুয়া খবর চিনতে আর নিজের তথ্য সুরক্ষার সহজ নিয়ম বলতে পারবেন; Passiv-এর অতীত (wurde gebaut, ist gestohlen worden) দিয়ে খবরের ঘটনা বুঝতে ও বলতে পারবেন।",
+  "en": "Talk about the news, social media and the pros and cons of the internet; recognise fake news and name simple rules for protecting your data; understand and report events from the news with the past passive (wurde gebaut, ist gestohlen worden)."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u06-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: সংবাদ আর মিডিয়া",
+    "en": "Words: news and media"
+   },
+   "intro": {
+    "bn": "জার্মান খবরের শিরোনাম আর প্রতিবেদনে Passiv-এর অতীত খুব বেশি থাকে: 'Ein Mann wurde verletzt.' এই ইউনিট পড়ার পরে আপনি সহজ খবর নিজে পড়ে বুঝতে পারবেন।",
+    "en": "German headlines and news reports use the past passive a lot: 'Ein Mann wurde verletzt.' After this unit you will be able to read and understand simple news by yourself."
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachrichten",
+     "pron_bn": "ডি নাখরিশটেন",
+     "bn": "খবর, সংবাদ (রেডিও/টিভি)",
+     "en": "the news",
+     "gender": "f",
+     "plural": "die Nachrichten",
+     "plural_only": true,
+     "example": {
+      "target": "Ich höre jeden Morgen die Nachrichten im Radio.",
+      "bn": "আমি প্রতিদিন সকালে রেডিওতে খবর শুনি।",
+      "en": "I listen to the news on the radio every morning."
+     }
+    },
+    {
+     "id": "de-b1-u06-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Artikel",
+     "pron_bn": "ডের আর্টিকেল",
+     "bn": "প্রবন্ধ, প্রতিবেদন",
+     "en": "article",
+     "gender": "m",
+     "plural": "die Artikel",
+     "example": {
+      "target": "Hast du den Artikel über die neuen Mieten gelesen?",
+      "bn": "নতুন ভাড়া নিয়ে প্রতিবেদনটা পড়েছ?",
+      "en": "Have you read the article about the new rents?"
+     }
+    },
+    {
+     "id": "de-b1-u06-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Schlagzeile",
+     "pron_bn": "ডি শ্লাগৎসাইলে",
+     "bn": "শিরোনাম",
+     "en": "headline",
+     "gender": "f",
+     "plural": "die Schlagzeilen",
+     "example": {
+      "target": "Die Schlagzeile klingt spannend, aber der Artikel ist langweilig.",
+      "bn": "শিরোনামটা আকর্ষণীয় শোনায়, কিন্তু প্রতিবেদনটা একঘেয়ে।",
+      "en": "The headline sounds exciting, but the article is boring."
+     }
+    },
+    {
+     "id": "de-b1-u06-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Quelle",
+     "pron_bn": "ডি ক্ভেলে",
+     "bn": "উৎস",
+     "en": "source",
+     "gender": "f",
+     "plural": "die Quellen",
+     "example": {
+      "target": "Prüfen Sie immer die Quelle einer Nachricht.",
+      "bn": "সবসময় খবরের উৎস যাচাই করুন।",
+      "en": "Always check the source of a piece of news."
+     }
+    },
+    {
+     "id": "de-b1-u06-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Werbung",
+     "pron_bn": "ডি ভের্বুং",
+     "bn": "বিজ্ঞাপন",
+     "en": "advertising, advert",
+     "gender": "f",
+     "plural": "die Werbungen",
+     "example": {
+      "target": "Vor dem Video kommt immer Werbung.",
+      "bn": "ভিডিওর আগে সবসময় বিজ্ঞাপন আসে।",
+      "en": "There is always an advert before the video."
+     }
+    },
+    {
+     "id": "de-b1-u06-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Bildschirm",
+     "pron_bn": "ডের বিল্টশির্ম",
+     "bn": "পর্দা, স্ক্রিন",
+     "en": "screen",
+     "gender": "m",
+     "plural": "die Bildschirme",
+     "example": {
+      "target": "Kinder sollten nicht zu lange vor dem Bildschirm sitzen.",
+      "bn": "শিশুদের বেশিক্ষণ স্ক্রিনের সামনে বসে থাকা উচিত নয়।",
+      "en": "Children shouldn't sit in front of a screen for too long."
+     }
+    },
+    {
+     "id": "de-b1-u06-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Netzwerk",
+     "pron_bn": "ডাস নেৎসভের্ক",
+     "bn": "নেটওয়ার্ক",
+     "en": "network",
+     "gender": "n",
+     "plural": "die Netzwerke",
+     "example": {
+      "target": "In sozialen Netzwerken teilen viele Menschen private Fotos.",
+      "bn": "সামাজিক নেটওয়ার্কে অনেক মানুষ ব্যক্তিগত ছবি শেয়ার করে।",
+      "en": "Many people share private photos on social networks."
+     }
+    },
+    {
+     "id": "de-b1-u06-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Datenschutz",
+     "pron_bn": "ডের ডাটেনশুৎস",
+     "bn": "তথ্য সুরক্ষা",
+     "en": "data protection, privacy",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Datenschutz ist in Deutschland ein wichtiges Thema.",
+      "bn": "জার্মানিতে তথ্য সুরক্ষা একটা গুরুত্বপূর্ণ বিষয়।",
+      "en": "Data protection is an important issue in Germany."
+     }
+    },
+    {
+     "id": "de-b1-u06-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Daten",
+     "pron_bn": "ডি ডাটেন",
+     "bn": "তথ্য, ডেটা",
+     "en": "data",
+     "gender": "f",
+     "plural": "die Daten",
+     "plural_only": true,
+     "example": {
+      "target": "Die App sammelt viele persönliche Daten.",
+      "bn": "অ্যাপটা অনেক ব্যক্তিগত তথ্য জমা করে।",
+      "en": "The app collects a lot of personal data."
+     }
+    },
+    {
+     "id": "de-b1-u06-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Meinung",
+     "pron_bn": "ডি মাইনুং",
+     "bn": "মতামত",
+     "en": "opinion",
+     "gender": "f",
+     "plural": "die Meinungen",
+     "example": {
+      "target": "Im Internet schreibt jeder seine Meinung.",
+      "bn": "ইন্টারনেটে সবাই নিজের মতামত লেখে।",
+      "en": "On the internet everyone writes their opinion."
+     }
+    },
+    {
+     "id": "de-b1-u06-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Zuschauer",
+     "pron_bn": "ডের ৎসুশাওয়ার",
+     "bn": "দর্শক",
+     "en": "viewer, spectator",
+     "gender": "m",
+     "plural": "die Zuschauer",
+     "example": {
+      "target": "Die Sendung hatte gestern sehr viele Zuschauer.",
+      "bn": "গতকাল অনুষ্ঠানটার অনেক দর্শক ছিল।",
+      "en": "The programme had a lot of viewers yesterday."
+     }
+    },
+    {
+     "id": "de-b1-u06-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sendung",
+     "pron_bn": "ডি জেন্ডুং",
+     "bn": "(টিভি/রেডিও) অনুষ্ঠান",
+     "en": "programme, broadcast",
+     "gender": "f",
+     "plural": "die Sendungen",
+     "example": {
+      "target": "Diese Sendung läuft jeden Sonntag um acht.",
+      "bn": "এই অনুষ্ঠানটা প্রতি রবিবার আটটায় চলে।",
+      "en": "This programme is on every Sunday at eight."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ইন্টারনেটে কাজ",
+    "en": "Words: online actions"
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "teilen",
+     "pron_bn": "টাইলেন",
+     "bn": "ভাগ করা, শেয়ার করা",
+     "en": "to share",
+     "conj": {
+      "ich": "teile",
+      "du": "teilst",
+      "er": "teilt",
+      "wir": "teilen",
+      "ihr": "teilt",
+      "sie_pl": "teilen"
+     },
+     "forms": [
+      "geteilt"
+     ],
+     "example": {
+      "target": "Teile keine Nachricht, wenn du die Quelle nicht kennst!",
+      "bn": "উৎস না জানলে কোনো খবর শেয়ার কোরো না!",
+      "en": "Don't share a piece of news if you don't know the source!"
+     }
+    },
+    {
+     "id": "de-b1-u06-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "posten",
+     "pron_bn": "পোস্টেন",
+     "bn": "পোস্ট করা",
+     "en": "to post",
+     "conj": {
+      "ich": "poste",
+      "du": "postest",
+      "er": "postet",
+      "wir": "posten",
+      "ihr": "postet",
+      "sie_pl": "posten"
+     },
+     "forms": [
+      "gepostet"
+     ],
+     "example": {
+      "target": "Er postet jeden Tag Fotos von seinem Essen.",
+      "bn": "সে প্রতিদিন তার খাবারের ছবি পোস্ট করে।",
+      "en": "He posts photos of his food every day."
+     }
+    },
+    {
+     "id": "de-b1-u06-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "löschen",
+     "pron_bn": "ল্যোশেন",
+     "bn": "মুছে ফেলা",
+     "en": "to delete",
+     "conj": {
+      "ich": "lösche",
+      "du": "löschst",
+      "er": "löscht",
+      "wir": "löschen",
+      "ihr": "löscht",
+      "sie_pl": "löschen"
+     },
+     "forms": [
+      "gelöscht"
+     ],
+     "example": {
+      "target": "Ich habe das Foto sofort wieder gelöscht.",
+      "bn": "আমি ছবিটা সাথে সাথে আবার মুছে ফেলেছি।",
+      "en": "I deleted the photo again immediately."
+     }
+    },
+    {
+     "id": "de-b1-u06-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "speichern",
+     "pron_bn": "শপাইশার্ন",
+     "bn": "সংরক্ষণ করা, সেভ করা",
+     "en": "to save",
+     "conj": {
+      "ich": "speichere",
+      "du": "speicherst",
+      "er": "speichert",
+      "wir": "speichern",
+      "ihr": "speichert",
+      "sie_pl": "speichern"
+     },
+     "forms": [
+      "gespeichert"
+     ],
+     "example": {
+      "target": "Vergiss nicht, die Datei zu speichern!",
+      "bn": "ফাইলটা সেভ করতে ভুলো না!",
+      "en": "Don't forget to save the file!"
+     }
+    },
+    {
+     "id": "de-b1-u06-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "informieren",
+     "pron_bn": "ইনফোর্মীরেন",
+     "bn": "জানানো, তথ্য দেওয়া",
+     "en": "to inform",
+     "conj": {
+      "ich": "informiere",
+      "du": "informierst",
+      "er": "informiert",
+      "wir": "informieren",
+      "ihr": "informiert",
+      "sie_pl": "informieren"
+     },
+     "forms": [
+      "informiert"
+     ],
+     "example": {
+      "target": "Ich informiere mich jeden Tag über die Nachrichten aus Bangladesch.",
+      "bn": "আমি প্রতিদিন বাংলাদেশের খবর জেনে নিই।",
+      "en": "I keep myself informed about the news from Bangladesh every day."
+     }
+    },
+    {
+     "id": "de-b1-u06-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "berichten",
+     "pron_bn": "বেরিশটেন",
+     "bn": "রিপোর্ট করা, জানানো (খবরে)",
+     "en": "to report",
+     "conj": {
+      "ich": "berichte",
+      "du": "berichtest",
+      "er": "berichtet",
+      "wir": "berichten",
+      "ihr": "berichtet",
+      "sie_pl": "berichten"
+     },
+     "forms": [
+      "berichtet"
+     ],
+     "example": {
+      "target": "Die Zeitung berichtet über den Unfall auf der Autobahn.",
+      "bn": "পত্রিকাটা মহাসড়কের দুর্ঘটনার খবর দিচ্ছে।",
+      "en": "The newspaper is reporting on the accident on the motorway."
+     }
+    },
+    {
+     "id": "de-b1-u06-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "klicken",
+     "pron_bn": "ক্লিকেন",
+     "bn": "ক্লিক করা",
+     "en": "to click",
+     "conj": {
+      "ich": "klicke",
+      "du": "klickst",
+      "er": "klickt",
+      "wir": "klicken",
+      "ihr": "klickt",
+      "sie_pl": "klicken"
+     },
+     "forms": [
+      "geklickt"
+     ],
+     "example": {
+      "target": "Klicken Sie nie auf Links in E-Mails von unbekannten Personen.",
+      "bn": "অচেনা মানুষের ইমেইলের লিংকে কখনো ক্লিক করবেন না।",
+      "en": "Never click on links in emails from unknown people."
+     }
+    },
+    {
+     "id": "de-b1-u06-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "stehlen",
+     "pron_bn": "শটেলেন",
+     "bn": "চুরি করা",
+     "en": "to steal",
+     "conj": {
+      "ich": "stehle",
+      "du": "stiehlst",
+      "er": "stiehlt",
+      "wir": "stehlen",
+      "ihr": "stehlt",
+      "sie_pl": "stehlen"
+     },
+     "forms": [
+      "gestohlen",
+      "stahl"
+     ],
+     "example": {
+      "target": "Mein Passwort wurde gestohlen.",
+      "bn": "আমার পাসওয়ার্ড চুরি হয়েছে।",
+      "en": "My password was stolen."
+     }
+    },
+    {
+     "id": "de-b1-u06-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Sicherheit",
+     "pron_bn": "ডি জিশারহাইট",
+     "bn": "নিরাপত্তা",
+     "en": "security, safety",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Für mehr Sicherheit benutze ich zwei Passwörter.",
+      "bn": "বেশি নিরাপত্তার জন্য আমি দুটো পাসওয়ার্ড ব্যবহার করি।",
+      "en": "For more security I use two passwords."
+     }
+    },
+    {
+     "id": "de-b1-u06-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Betrug",
+     "pron_bn": "ডের বেট্রুগ",
+     "bn": "প্রতারণা",
+     "en": "fraud, scam",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Diese E-Mail ist Betrug, löschen Sie sie sofort.",
+      "bn": "এই ইমেইলটা প্রতারণা, সাথে সাথে মুছে ফেলুন।",
+      "en": "This email is a scam; delete it immediately."
+     }
+    },
+    {
+     "id": "de-b1-u06-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "falsch",
+     "pron_bn": "ফাল্শ",
+     "bn": "ভুল, মিথ্যা",
+     "en": "wrong, false",
+     "example": {
+      "target": "In der Nachricht gab es viele falsche Informationen.",
+      "bn": "খবরটায় অনেক ভুল তথ্য ছিল।",
+      "en": "There was a lot of false information in the news item."
+     }
+    },
+    {
+     "id": "de-b1-u06-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "süchtig",
+     "pron_bn": "জ্যুশটিশ",
+     "bn": "আসক্ত",
+     "en": "addicted",
+     "example": {
+      "target": "Viele Kinder sind fast süchtig nach ihrem Handy.",
+      "bn": "অনেক শিশু মোবাইলে প্রায় আসক্ত।",
+      "en": "Many children are almost addicted to their phones."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: মিডিয়ার আরও শব্দ",
+    "en": "Words: more media words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Radio",
+     "pron_bn": "ডাস রাডিও",
+     "bn": "রেডিও",
+     "en": "radio",
+     "gender": "n",
+     "plural": "die Radios",
+     "example": {
+      "target": "Im Auto höre ich immer Radio.",
+      "bn": "গাড়িতে আমি সবসময় রেডিও শুনি।",
+      "en": "In the car I always listen to the radio."
+     }
+    },
+    {
+     "id": "de-b1-u06-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Telefon",
+     "pron_bn": "ডাস টেলেফোন",
+     "bn": "টেলিফোন, ফোন",
+     "en": "telephone",
+     "gender": "n",
+     "plural": "die Telefone",
+     "example": {
+      "target": "Am Telefon spreche ich lieber Englisch.",
+      "bn": "ফোনে আমি বরং ইংরেজি বলি।",
+      "en": "On the phone I prefer to speak English."
+     }
+    },
+    {
+     "id": "de-b1-u06-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Datei",
+     "pron_bn": "ডি ডা-টাই",
+     "bn": "ফাইল (কম্পিউটারের)",
+     "en": "file (computer)",
+     "gender": "f",
+     "plural": "die Dateien",
+     "example": {
+      "target": "Ich schicke dir die Datei per E-Mail.",
+      "bn": "আমি তোমাকে ফাইলটা ইমেইলে পাঠাচ্ছি।",
+      "en": "I'll send you the file by email."
+     }
+    },
+    {
+     "id": "de-b1-u06-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Information",
+     "pron_bn": "ডি ইনফোর্মাৎসিওন",
+     "bn": "তথ্য",
+     "en": "information",
+     "gender": "f",
+     "plural": "die Informationen",
+     "example": {
+      "target": "Mehr Informationen finden Sie im Internet.",
+      "bn": "আরও তথ্য ইন্টারনেটে পাবেন।",
+      "en": "You can find more information on the internet."
+     }
+    },
+    {
+     "id": "de-b1-u06-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Autobahn",
+     "pron_bn": "ডি আউটোবান",
+     "bn": "মহাসড়ক",
+     "en": "motorway",
+     "gender": "f",
+     "plural": "die Autobahnen",
+     "example": {
+      "target": "Auf der Autobahn gibt es heute viel Verkehr.",
+      "bn": "আজ মহাসড়কে অনেক যানবাহন।",
+      "en": "There is a lot of traffic on the motorway today."
+     }
+    },
+    {
+     "id": "de-b1-u06-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fahrer",
+     "pron_bn": "ডের ফারার",
+     "bn": "চালক",
+     "en": "driver",
+     "gender": "m",
+     "plural": "die Fahrer",
+     "example": {
+      "target": "Der Fahrer hat uns bis zum Hotel gebracht.",
+      "bn": "চালক আমাদের হোটেল পর্যন্ত পৌঁছে দিয়েছেন।",
+      "en": "The driver took us all the way to the hotel."
+     }
+    },
+    {
+     "id": "de-b1-u06-e07",
+     "type": "word",
+     "pos": "verb",
+     "target": "klingen",
+     "pron_bn": "ক্লিঙেন",
+     "bn": "শোনানো, (কিছু) মনে হওয়া",
+     "en": "to sound",
+     "conj": {
+      "ich": "klinge",
+      "du": "klingst",
+      "er": "klingt",
+      "wir": "klingen",
+      "ihr": "klingt",
+      "sie_pl": "klingen"
+     },
+     "forms": [
+      "geklungen"
+     ],
+     "example": {
+      "target": "Das klingt gut, ich komme gern mit.",
+      "bn": "শুনে ভালো লাগছে, আমি সাথে যাব।",
+      "en": "That sounds good, I'd love to come along."
+     }
+    },
+    {
+     "id": "de-b1-u06-e08",
+     "type": "word",
+     "pos": "verb",
+     "target": "prüfen",
+     "pron_bn": "প্র্যুফেন",
+     "bn": "পরীক্ষা করা, যাচাই করা",
+     "en": "to check",
+     "conj": {
+      "ich": "prüfe",
+      "du": "prüfst",
+      "er": "prüft",
+      "wir": "prüfen",
+      "ihr": "prüft",
+      "sie_pl": "prüfen"
+     },
+     "forms": [
+      "geprüft"
+     ],
+     "example": {
+      "target": "Bitte prüfen Sie Ihre Daten noch einmal.",
+      "bn": "দয়া করে আপনার তথ্য আরেকবার যাচাই করুন।",
+      "en": "Please check your details once more."
+     }
+    },
+    {
+     "id": "de-b1-u06-e09",
+     "type": "word",
+     "pos": "verb",
+     "target": "sammeln",
+     "pron_bn": "জামেল্ন",
+     "bn": "সংগ্রহ করা, জমানো",
+     "en": "to collect",
+     "conj": {
+      "ich": "sammle",
+      "du": "sammelst",
+      "er": "sammelt",
+      "wir": "sammeln",
+      "ihr": "sammelt",
+      "sie_pl": "sammeln"
+     },
+     "forms": [
+      "gesammelt"
+     ],
+     "example": {
+      "target": "Mein Sohn sammelt Briefmarken.",
+      "bn": "আমার ছেলে ডাকটিকিট জমায়।",
+      "en": "My son collects stamps."
+     }
+    },
+    {
+     "id": "de-b1-u06-e10",
+     "type": "word",
+     "pos": "adj",
+     "target": "langweilig",
+     "pron_bn": "লাংভাইলিশ",
+     "bn": "একঘেয়ে",
+     "en": "boring",
+     "example": {
+      "target": "Der Film war leider sehr langweilig.",
+      "bn": "দুঃখজনকভাবে সিনেমাটা খুব একঘেয়ে ছিল।",
+      "en": "Unfortunately the film was very boring."
+     }
+    },
+    {
+     "id": "de-b1-u06-e11",
+     "type": "word",
+     "pos": "adj",
+     "target": "privat",
+     "pron_bn": "প্রিভাট",
+     "bn": "ব্যক্তিগত",
+     "en": "private",
+     "example": {
+      "target": "Das ist eine private Nachricht, bitte nicht teilen.",
+      "bn": "এটা একটা ব্যক্তিগত বার্তা, দয়া করে শেয়ার কোরো না।",
+      "en": "This is a private message; please don't share it."
+     }
+    },
+    {
+     "id": "de-b1-u06-e12",
+     "type": "word",
+     "pos": "adj",
+     "target": "sozial",
+     "pron_bn": "জোৎসিয়াল",
+     "bn": "সামাজিক",
+     "en": "social",
+     "example": {
+      "target": "Sie arbeitet in einem sozialen Beruf.",
+      "bn": "তিনি একটা সামাজিক পেশায় কাজ করেন।",
+      "en": "She works in a social profession."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: মিডিয়া নিয়ে মত",
+    "en": "Phrases: views on media"
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe gelesen, dass …",
+     "pron_bn": "ইশ হাবে গেলেজেন, ডাস …",
+     "bn": "আমি পড়েছি যে …",
+     "en": "I read that …",
+     "example": {
+      "target": "Ich habe gelesen, dass die Mieten in Berlin wieder steigen.",
+      "bn": "আমি পড়েছি যে বার্লিনে ভাড়া আবার বাড়ছে।",
+      "en": "I read that rents in Berlin are rising again."
+     }
+    },
+    {
+     "id": "de-b1-u06-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Laut der Zeitung …",
+     "pron_bn": "লাউট ডের ৎসাইটুং …",
+     "bn": "পত্রিকা অনুযায়ী …",
+     "en": "According to the newspaper …",
+     "example": {
+      "target": "Laut der Zeitung wurde die Brücke gestern geschlossen.",
+      "bn": "পত্রিকা অনুযায়ী গতকাল সেতুটা বন্ধ করা হয়েছে।",
+      "en": "According to the newspaper the bridge was closed yesterday."
+     }
+    },
+    {
+     "id": "de-b1-u06-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das ist eine Falschmeldung.",
+     "pron_bn": "ডাস ইস্ট আইনে ফাল্শমেল্ডুং",
+     "bn": "এটা একটা ভুয়া খবর।",
+     "en": "That is a fake news item.",
+     "example": {
+      "target": "Pass auf, das ist eine Falschmeldung, die schon oft geteilt wurde.",
+      "bn": "সাবধান, এটা একটা ভুয়া খবর, যা অনেকবার শেয়ার হয়েছে।",
+      "en": "Careful, that is a fake news item that has been shared many times."
+     }
+    },
+    {
+     "id": "de-b1-u06-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin mir nicht sicher, ob das stimmt.",
+     "pron_bn": "ইশ বিন মীর নিশট জিশার, ওপ ডাস শটিম্ট",
+     "bn": "আমি নিশ্চিত নই এটা সত্যি কিনা।",
+     "en": "I'm not sure whether that's true.",
+     "example": {
+      "target": "Ich bin mir nicht sicher, ob das stimmt. Woher hast du das?",
+      "bn": "আমি নিশ্চিত নই এটা সত্যি কিনা। তুমি এটা কোথা থেকে পেলে?",
+      "en": "I'm not sure whether that's true. Where did you get it from?"
+     }
+    },
+    {
+     "id": "de-b1-u06-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich verbringe zu viel Zeit am Handy.",
+     "pron_bn": "ইশ ফেয়ারব্রিঙে ৎসু ফীল ৎসাইট আম হেন্ডি",
+     "bn": "আমি মোবাইলে বেশি সময় কাটাই।",
+     "en": "I spend too much time on my phone.",
+     "example": {
+      "target": "Ich verbringe zu viel Zeit am Handy, deshalb lege ich es abends weg.",
+      "bn": "আমি মোবাইলে বেশি সময় কাটাই, তাই সন্ধ্যায় এটা সরিয়ে রাখি।",
+      "en": "I spend too much time on my phone, so I put it away in the evenings."
+     }
+    },
+    {
+     "id": "de-b1-u06-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Das hat Vor- und Nachteile.",
+     "pron_bn": "ডাস হাট ফোর- উন্ট নাখটাইলে",
+     "bn": "এর ভালো-মন্দ দুটোই আছে।",
+     "en": "That has advantages and disadvantages.",
+     "example": {
+      "target": "Soziale Netzwerke haben Vor- und Nachteile.",
+      "bn": "সামাজিক নেটওয়ার্কের ভালো-মন্দ দুটোই আছে।",
+      "en": "Social networks have advantages and disadvantages."
+     }
+    },
+    {
+     "id": "de-b1-u06-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Einerseits …, andererseits …",
+     "pron_bn": "আইনারজাইটস …, আন্ডেরারজাইটস …",
+     "bn": "একদিকে …, অন্যদিকে …",
+     "en": "On the one hand …, on the other hand …",
+     "example": {
+      "target": "Einerseits ist das Internet praktisch, andererseits kostet es viel Zeit.",
+      "bn": "একদিকে ইন্টারনেট কাজের, অন্যদিকে এতে অনেক সময় যায়।",
+      "en": "On the one hand the internet is practical; on the other hand it takes a lot of time."
+     }
+    },
+    {
+     "id": "de-b1-u06-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Woher weißt du das?",
+     "pron_bn": "ভোহের ভাইস্ট ডু ডাস",
+     "bn": "তুমি এটা কীভাবে জানলে?",
+     "en": "How do you know that?",
+     "example": {
+      "target": "Woher weißt du das? Hast du das in der Zeitung gelesen?",
+      "bn": "তুমি এটা কীভাবে জানলে? পত্রিকায় পড়েছ?",
+      "en": "How do you know that? Did you read it in the newspaper?"
+     }
+    },
+    {
+     "id": "de-b1-u06-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin nicht auf Social Media.",
+     "pron_bn": "ইশ বিন নিশট আউফ সোশাল মিডিয়া",
+     "bn": "আমি সোশ্যাল মিডিয়ায় নেই।",
+     "en": "I'm not on social media.",
+     "example": {
+      "target": "Ich bin nicht auf Social Media, ich lese lieber Zeitung.",
+      "bn": "আমি সোশ্যাল মিডিয়ায় নেই, আমি বরং পত্রিকা পড়ি।",
+      "en": "I'm not on social media; I prefer reading the newspaper."
+     }
+    },
+    {
+     "id": "de-b1-u06-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mein Konto wurde gehackt.",
+     "pron_bn": "মাইন কোন্টো ভুর্ডে গেহেক্ট",
+     "bn": "আমার অ্যাকাউন্ট হ্যাক হয়েছে।",
+     "en": "My account was hacked.",
+     "example": {
+      "target": "Mein Konto wurde gehackt, ich ändere sofort das Passwort.",
+      "bn": "আমার অ্যাকাউন্ট হ্যাক হয়েছে, আমি সাথে সাথে পাসওয়ার্ড বদলাচ্ছি।",
+      "en": "My account was hacked; I'm changing the password immediately."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: খবরের ভাষা",
+    "en": "Sentences: the language of the news"
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bei dem Unfall wurden drei Personen verletzt.",
+     "pron_bn": "বাই ডেম উনফাল ভুর্ডেন ড্রাই পের্জোনেন ফেয়ারলেৎস্ট",
+     "bn": "দুর্ঘটনায় তিনজন আহত হয়েছেন।",
+     "en": "Three people were injured in the accident.",
+     "example": {
+      "target": "Bei dem Unfall auf der Autobahn wurden drei Personen verletzt.",
+      "bn": "মহাসড়কের দুর্ঘটনায় তিনজন আহত হয়েছেন।",
+      "en": "Three people were injured in the accident on the motorway."
+     }
+    },
+    {
+     "id": "de-b1-u06-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die neue Brücke wurde im März eröffnet.",
+     "pron_bn": "ডী নয়ে ব্র্যুকে ভুর্ডে ইম মের্ৎস এয়ারঅফনেট",
+     "bn": "নতুন সেতুটা মার্চে উদ্বোধন করা হয়েছে।",
+     "en": "The new bridge was opened in March.",
+     "example": {
+      "target": "Die neue Brücke wurde im März vom Bürgermeister eröffnet.",
+      "bn": "মার্চে মেয়র নতুন সেতুটা উদ্বোধন করেছেন।",
+      "en": "The new bridge was opened by the mayor in March."
+     }
+    },
+    {
+     "id": "de-b1-u06-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Gesetz ist letzte Woche geändert worden.",
+     "pron_bn": "ডাস গেজেৎস ইস্ট লেৎসটে ভোখে গেএন্ডার্ট ভোর্ডেন",
+     "bn": "আইনটা গত সপ্তাহে বদলানো হয়েছে।",
+     "en": "The law was changed last week.",
+     "example": {
+      "target": "Das Gesetz ist letzte Woche geändert worden, es ist ab Januar gültig.",
+      "bn": "আইনটা গত সপ্তাহে বদলানো হয়েছে, জানুয়ারি থেকে কার্যকর।",
+      "en": "The law was changed last week; it is valid from January."
+     }
+    },
+    {
+     "id": "de-b1-u06-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Viele Daten werden im Internet gesammelt.",
+     "pron_bn": "ফীলে ডাটেন ভের্ডেন ইম ইন্টারনেট গেজামেল্ট",
+     "bn": "ইন্টারনেটে অনেক তথ্য জমা করা হয়।",
+     "en": "A lot of data is collected on the internet.",
+     "example": {
+      "target": "Viele Daten werden im Internet gesammelt, ohne dass wir es merken.",
+      "bn": "ইন্টারনেটে অনেক তথ্য জমা করা হয়, আমরা টেরও পাই না।",
+      "en": "A lot of data is collected on the internet without us noticing."
+     }
+    },
+    {
+     "id": "de-b1-u06-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lese die Nachrichten meistens online.",
+     "pron_bn": "ইশ লেজে ডী নাখরিশটেন মাইস্টেন্স অনলাইন",
+     "bn": "আমি খবর বেশির ভাগ সময় অনলাইনে পড়ি।",
+     "en": "I mostly read the news online.",
+     "example": {
+      "target": "Ich lese die Nachrichten meistens online, weil das kostenlos ist.",
+      "bn": "আমি খবর বেশির ভাগ সময় অনলাইনে পড়ি, কারণ সেটা বিনামূল্যে।",
+      "en": "I mostly read the news online because it's free."
+     }
+    },
+    {
+     "id": "de-b1-u06-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ohne Internet könnte ich nicht arbeiten.",
+     "pron_bn": "ওনে ইন্টারনেট ক্যোন্টে ইশ নিশট আর্বাইটেন",
+     "bn": "ইন্টারনেট ছাড়া আমি কাজ করতে পারতাম না।",
+     "en": "I couldn't work without the internet.",
+     "example": {
+      "target": "Ohne Internet könnte ich nicht arbeiten und meine Familie nicht sehen.",
+      "bn": "ইন্টারনেট ছাড়া আমি কাজ করতে পারতাম না, পরিবারকেও দেখতে পারতাম না।",
+      "en": "Without the internet I couldn't work or see my family."
+     }
+    },
+    {
+     "id": "de-b1-u06-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Benutzen Sie für jedes Konto ein anderes Passwort.",
+     "pron_bn": "বেনুৎসেন জি ফ্যুর ইয়েডেস কোন্টো আইন আন্ডেরেস পাসভোর্ট",
+     "bn": "প্রতিটা অ্যাকাউন্টের জন্য আলাদা পাসওয়ার্ড ব্যবহার করুন।",
+     "en": "Use a different password for every account.",
+     "example": {
+      "target": "Benutzen Sie für jedes Konto ein anderes Passwort, das niemand kennt.",
+      "bn": "প্রতিটা অ্যাকাউন্টের জন্য এমন আলাদা পাসওয়ার্ড ব্যবহার করুন, যা কেউ জানে না।",
+      "en": "Use a different password for every account, one that nobody knows."
+     }
+    },
+    {
+     "id": "de-b1-u06-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Kinder dürfen nur eine Stunde am Tag fernsehen.",
+     "pron_bn": "মাইনে কিন্ডার ড্যুর্ফেন নুর আইনে শটুন্ডে আম টাগ ফের্নজেয়েন",
+     "bn": "আমার বাচ্চারা দিনে মাত্র এক ঘণ্টা টিভি দেখতে পারে।",
+     "en": "My children may only watch TV for one hour a day.",
+     "example": {
+      "target": "Meine Kinder dürfen nur eine Stunde am Tag fernsehen oder mit dem Handy spielen.",
+      "bn": "আমার বাচ্চারা দিনে মাত্র এক ঘণ্টা টিভি দেখতে বা মোবাইলে খেলতে পারে।",
+      "en": "My children may only watch TV or play on the phone for one hour a day."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Passiv-এর অতীত — wurde / ist … worden",
+    "en": "Grammar: the past passive — wurde / ist … worden"
+   },
+   "explain": {
+    "bn": "১) Passiv Präteritum: wurde (২ নম্বর স্থানে) + Partizip (শেষে): Die Brücke wurde gebaut। (সেতুটা তৈরি করা হয়েছিল।) রূপ: ich wurde, du wurdest, er/sie/es wurde, wir wurden, ihr wurdet, sie wurden।\n২) খবর আর প্রতিবেদনে এই রূপটাই সবচেয়ে বেশি: Zwei Personen wurden verletzt. Der Dieb wurde gefasst।\n৩) Passiv Perfekt: sein + Partizip + worden (শেষে): Die Brücke ist gebaut worden। খেয়াল করুন: এখানে 'geworden' নয়, শুধু 'worden'!\n৪) কথায় দুটোই চলে; Präteritum (wurde) ছোট আর সহজ, তাই বেশি ব্যবহার হয়।\n৫) Passiv বাক্যে কর্তা না বললেও চলে — কে করেছে জানা না থাকলে বা জরুরি না হলে: Mein Fahrrad wurde gestohlen। (কে চুরি করেছে, জানি না।)",
+    "en": "1) Past passive (Präteritum): wurde (position 2) + participle (at the end): Die Brücke wurde gebaut. (The bridge was built.) Forms: ich wurde, du wurdest, er/sie/es wurde, wir wurden, ihr wurdet, sie wurden.\n2) News and reports use this form most: Zwei Personen wurden verletzt. Der Dieb wurde gefasst.\n3) Perfekt passive: sein + participle + worden (at the end): Die Brücke ist gebaut worden. Note: here it is not 'geworden', only 'worden'!\n4) Both are used in speech; the Präteritum (wurde) is shorter and simpler, so it is more common.\n5) A passive sentence does not need to name who did it — when it is unknown or unimportant: Mein Fahrrad wurde gestohlen. (I don't know who stole it.)"
+   },
+   "table": [
+    [
+     "; Präsens",
+     "Präteritum",
+     "Perfekt"
+    ],
+    [
+     "er/sie/es",
+     "wird gebaut",
+     "wurde gebaut",
+     "ist gebaut worden"
+    ],
+    [
+     "sie (Plural)",
+     "werden gebaut",
+     "wurden gebaut",
+     "sind gebaut worden"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u06-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wurde + Partizip",
+     "pron_bn": "ভুর্ডে + পার্টিৎসিপ",
+     "bn": "কাজের বাক্যের অতীত, একবচনে wurde",
+     "en": "past passive (singular)",
+     "example": {
+      "target": "Das Rathaus wurde vor hundert Jahren gebaut.",
+      "bn": "পৌরভবনটা একশো বছর আগে তৈরি করা হয়েছিল।",
+      "en": "The town hall was built a hundred years ago."
+     }
+    },
+    {
+     "id": "de-b1-u06-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "wurden + Partizip",
+     "pron_bn": "ভুর্ডেন + পার্টিৎসিপ",
+     "bn": "কাজের বাক্যের অতীত, বহুবচনে wurden",
+     "en": "past passive (plural)",
+     "example": {
+      "target": "Gestern wurden in der Stadt zwei neue Schulen eröffnet.",
+      "bn": "গতকাল শহরে দুটো নতুন স্কুল উদ্বোধন করা হয়েছে।",
+      "en": "Yesterday two new schools were opened in the town."
+     }
+    },
+    {
+     "id": "de-b1-u06-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ist … worden",
+     "pron_bn": "ইস্ট … ভোর্ডেন",
+     "bn": "কাজের বাক্যের Perfekt: শেষে worden বসে",
+     "en": "Perfekt passive: worden at the end",
+     "example": {
+      "target": "Mein Handy ist im Bus gestohlen worden.",
+      "bn": "আমার মোবাইল বাসে চুরি হয়েছে।",
+      "en": "My phone was stolen on the bus."
+     }
+    },
+    {
+     "id": "de-b1-u06-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sind … worden",
+     "pron_bn": "জিন্ড … ভোর্ডেন",
+     "bn": "বহুবচনে কাজের বাক্যের Perfekt: sind আর শেষে worden",
+     "en": "Perfekt passive plural",
+     "example": {
+      "target": "Alle Fotos sind gelöscht worden.",
+      "bn": "সব ছবি মুছে ফেলা হয়েছে।",
+      "en": "All the photos have been deleted."
+     }
+    },
+    {
+     "id": "de-b1-u06-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "worden, nicht geworden",
+     "pron_bn": "ভোর্ডেন, নিশট গেভোর্ডেন",
+     "bn": "কাজের বাক্যে শুধু worden, geworden নয়",
+     "en": "in the passive: worden, not geworden",
+     "example": {
+      "target": "Er ist Arzt geworden, aber das Haus ist verkauft worden.",
+      "bn": "তিনি ডাক্তার হয়েছেন, আর বাড়িটা বিক্রি করা হয়েছে।",
+      "en": "He became a doctor, and the house has been sold."
+     }
+    },
+    {
+     "id": "de-b1-u06-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "von + Dativ",
+     "pron_bn": "ফোন + ডাটিফ",
+     "bn": "কে কাজটা করেছে, তা বলতে von আর Dativ",
+     "en": "who did it: von + dative",
+     "example": {
+      "target": "Der Artikel wurde von einem Kollegen aus Berlin geschrieben.",
+      "bn": "প্রতিবেদনটা বার্লিনের একজন সহকর্মী লিখেছেন।",
+      "en": "The article was written by a colleague from Berlin."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u06-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "werden-এর Präteritum রূপ লিখুন।",
+      "en": "Write the Präteritum form of werden."
+     },
+     "explain": {
+      "bn": "die Brücke (একবচন) → wurde।",
+      "en": "die Brücke (singular) → wurde."
+     },
+     "target": "Die Brücke ___ 1990 gebaut.",
+     "answer": "wurde"
+    },
+    {
+     "id": "de-b1-u06-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Passiv Perfekt সম্পূর্ণ করুন।",
+      "en": "Complete the Perfekt passive."
+     },
+     "explain": {
+      "bn": "Passiv Perfekt-এ শেষে worden।",
+      "en": "In the Perfekt passive, worden comes at the end."
+     },
+     "target": "Mein Fahrrad ist gestern gestohlen ___.",
+     "answer": "worden"
+    },
+    {
+     "id": "de-b1-u06-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক বাক্যটি বেছে নিন।",
+      "en": "Choose the correct sentence."
+     },
+     "explain": {
+      "bn": "বহুবচন (zwei Personen) → wurden।",
+      "en": "Plural (zwei Personen) → wurden."
+     },
+     "options": [
+      "Zwei Personen wurde verletzt.",
+      "Zwei Personen wurden verletzt.",
+      "Zwei Personen werden verletzt worden."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u06-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "wurde (২ নম্বর স্থানে) + eröffnet (শেষে)।",
+      "en": "wurde (position 2) + eröffnet (at the end)."
+     },
+     "answer": [
+      "Das",
+      "Museum",
+      "wurde",
+      "im",
+      "Mai",
+      "eröffnet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u06-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: স্থানীয় পত্রিকার খবর",
+    "en": "Reading: local newspaper report"
+   },
+   "text": {
+    "target": "Betrug am Telefon: Rentnerin verliert 5000 Euro\nBonn – Eine 78-jährige Frau aus Bonn ist am Dienstag am Telefon betrogen worden. Ein Mann rief sie an und sagte, er sei Polizist. Er erzählte, dass in ihrer Straße eingebrochen wurde und dass ihr Geld zu Hause nicht sicher sei. Ein „Kollege“ sollte das Geld abholen. Am Nachmittag wurden ihm an der Haustür 5000 Euro übergeben. Erst am Abend merkte die Frau, dass sie betrogen worden war, und rief die echte Polizei. Der Täter wurde bis jetzt nicht gefunden. Die Polizei warnt: „Die Polizei ruft niemals an und fragt nach Geld oder Wertsachen. Legen Sie sofort auf und rufen Sie selbst die 110 an.“ Besonders ältere Menschen werden immer wieder Opfer solcher Anrufe. Die Polizei bittet deshalb alle, mit ihren Eltern und Großeltern über diese Tricks zu sprechen.",
+    "bn": "টেলিফোনে প্রতারণা: অবসরপ্রাপ্ত নারী হারালেন ৫০০০ ইউরো\nবন – মঙ্গলবার বনের ৭৮ বছর বয়সী এক নারী টেলিফোনে প্রতারণার শিকার হয়েছেন। একজন লোক তাঁকে ফোন করে বলে, সে পুলিশ। সে বলে, তাঁর রাস্তায় চুরি হয়েছে আর বাসায় তাঁর টাকা নিরাপদ নয়। একজন „সহকর্মী“ টাকা নিতে আসবে। বিকেলে দরজায় তাকে ৫০০০ ইউরো দেওয়া হয়। শুধু সন্ধ্যায় নারীটি বুঝতে পারেন যে তিনি প্রতারিত হয়েছেন, আর আসল পুলিশকে ফোন করেন। অপরাধীকে এখনো খুঁজে পাওয়া যায়নি। পুলিশ সতর্ক করছে: „পুলিশ কখনো ফোন করে টাকা বা দামি জিনিস চায় না। সাথে সাথে ফোন রেখে দিন আর নিজে ১১০-এ ফোন করুন।“ বিশেষ করে বয়স্ক মানুষরা বারবার এমন ফোনের শিকার হন। তাই পুলিশ সবাইকে অনুরোধ করছে, নিজের মা-বাবা আর দাদা-দাদি, নানা-নানির সাথে এই কৌশলগুলো নিয়ে কথা বলতে।",
+    "en": "Phone scam: pensioner loses 5000 euros\nBonn – A 78-year-old woman from Bonn was cheated on the phone on Tuesday. A man called her and said he was a police officer. He said that there had been a break-in in her street and that her money at home was not safe. A \"colleague\" would come to collect the money. In the afternoon 5000 euros were handed over to him at the front door. Only in the evening did the woman realise that she had been cheated, and she called the real police. The criminal has not been found so far. The police warn: \"The police never call and ask for money or valuables. Hang up immediately and call 110 yourself.\" Older people in particular become victims of such calls again and again. The police therefore ask everyone to talk to their parents and grandparents about these tricks."
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-r01",
+     "type": "word",
+     "pos": "verb",
+     "target": "betrügen",
+     "pron_bn": "বেট্র্যুগেন",
+     "bn": "প্রতারণা করা",
+     "en": "to cheat, to defraud",
+     "conj": {
+      "ich": "betrüge",
+      "du": "betrügst",
+      "er": "betrügt",
+      "wir": "betrügen",
+      "ihr": "betrügt",
+      "sie_pl": "betrügen"
+     },
+     "forms": [
+      "betrogen"
+     ],
+     "example": {
+      "target": "Viele Menschen werden im Internet betrogen.",
+      "bn": "অনেক মানুষ ইন্টারনেটে প্রতারিত হন।",
+      "en": "Many people are cheated on the internet."
+     }
+    },
+    {
+     "id": "de-b1-u06-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "warnen",
+     "pron_bn": "ভার্নেন",
+     "bn": "সতর্ক করা",
+     "en": "to warn",
+     "conj": {
+      "ich": "warne",
+      "du": "warnst",
+      "er": "warnt",
+      "wir": "warnen",
+      "ihr": "warnt",
+      "sie_pl": "warnen"
+     },
+     "forms": [
+      "gewarnt"
+     ],
+     "example": {
+      "target": "Die Bank warnt vor falschen E-Mails.",
+      "bn": "ব্যাংক ভুয়া ইমেইল নিয়ে সতর্ক করছে।",
+      "en": "The bank is warning about fake emails."
+     }
+    },
+    {
+     "id": "de-b1-u06-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "auflegen",
+     "pron_bn": "আউফলেগেন",
+     "bn": "ফোন রেখে দেওয়া",
+     "en": "to hang up",
+     "conj": {
+      "ich": "lege auf",
+      "du": "legst auf",
+      "er": "legt auf",
+      "wir": "legen auf",
+      "ihr": "legt auf",
+      "sie_pl": "legen auf"
+     },
+     "forms": [
+      "aufgelegt"
+     ],
+     "example": {
+      "target": "Wenn jemand nach Ihrem Passwort fragt, legen Sie sofort auf.",
+      "bn": "কেউ আপনার পাসওয়ার্ড চাইলে সাথে সাথে ফোন রেখে দিন।",
+      "en": "If someone asks for your password, hang up immediately."
+     }
+    },
+    {
+     "id": "de-b1-u06-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Opfer",
+     "pron_bn": "ডাস অপ্ফার",
+     "bn": "শিকার, ক্ষতিগ্রস্ত ব্যক্তি",
+     "en": "victim",
+     "gender": "n",
+     "plural": "die Opfer",
+     "example": {
+      "target": "Er wurde Opfer eines Betrugs im Internet.",
+      "bn": "তিনি ইন্টারনেটে প্রতারণার শিকার হয়েছেন।",
+      "en": "He became the victim of an internet scam."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u06-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "অপরাধীকে পুলিশ ধরে ফেলেছে।",
+      "en": "The police have caught the criminal."
+     },
+     "explain": {
+      "bn": "Der Täter wurde bis jetzt nicht gefunden — এখনো পাওয়া যায়নি।",
+      "en": "Der Täter wurde bis jetzt nicht gefunden — not found yet."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u06-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লোকটা ফোনে নিজেকে কী বলে পরিচয় দিয়েছিল?",
+      "en": "Who did the man claim to be on the phone?"
+     },
+     "explain": {
+      "bn": "er sei Polizist = সে পুলিশ।",
+      "en": "er sei Polizist = a police officer."
+     },
+     "options": [
+      "ein Arzt",
+      "ein Polizist",
+      "ein Nachbar"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u06-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "পুলিশের পরামর্শ কী?",
+      "en": "What does the police advise?"
+     },
+     "explain": {
+      "bn": "Legen Sie sofort auf und rufen Sie selbst die 110 an।",
+      "en": "Hang up immediately and call 110 yourself."
+     },
+     "options": [
+      "Das Geld zur Bank bringen.",
+      "Sofort auflegen und selbst die 110 anrufen.",
+      "Dem Anrufer Fragen stellen."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u06-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: রেডিওর খবর",
+    "en": "Listening: radio news"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Und hier die Nachrichten. In Köln ist gestern ein neuer Radweg eröffnet worden. Er ist zwölf Kilometer lang und führt vom Zentrum bis zum Flughafen.",
+     "bn": "এবার খবর। গতকাল কোলনে একটা নতুন সাইকেল পথ উদ্বোধন করা হয়েছে। এটা বারো কিলোমিটার লম্বা, শহরের কেন্দ্র থেকে বিমানবন্দর পর্যন্ত।",
+     "en": "And now the news. A new cycle path was opened in Cologne yesterday. It is twelve kilometres long and runs from the centre to the airport."
+    },
+    {
+     "spk": "A",
+     "text": "In Hamburg wurden heute Morgen bei einem Brand in einem Wohnhaus zwei Personen leicht verletzt. Die Feuerwehr war nach wenigen Minuten vor Ort.",
+     "bn": "আজ সকালে হামবুর্গে একটা আবাসিক ভবনে আগুনে দুজন সামান্য আহত হয়েছেন। দমকল কয়েক মিনিটের মধ্যেই ঘটনাস্থলে পৌঁছায়।",
+     "en": "In Hamburg two people were slightly injured this morning in a fire in a residential building. The fire brigade was on the scene within a few minutes."
+    },
+    {
+     "spk": "A",
+     "text": "Und nun das Wetter: Morgen bleibt es im Norden bewölkt, im Süden scheint die Sonne bei bis zu 25 Grad.",
+     "bn": "এবার আবহাওয়া: কাল উত্তরে মেঘলা থাকবে, দক্ষিণে রোদ, ২৫ ডিগ্রি পর্যন্ত।",
+     "en": "And now the weather: tomorrow it stays cloudy in the north; in the south the sun shines with up to 25 degrees."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u06-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Brand",
+     "pron_bn": "ডের ব্রান্ট",
+     "bn": "অগ্নিকাণ্ড",
+     "en": "fire (accident)",
+     "gender": "m",
+     "plural": "die Brände",
+     "example": {
+      "target": "Bei dem Brand wurde zum Glück niemand verletzt.",
+      "bn": "অগ্নিকাণ্ডে ভাগ্য ভালো কেউ আহত হয়নি।",
+      "en": "Fortunately nobody was injured in the fire."
+     }
+    },
+    {
+     "id": "de-b1-u06-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Feuerwehr",
+     "pron_bn": "ডি ফয়ারভের",
+     "bn": "দমকল বাহিনী",
+     "en": "fire brigade",
+     "gender": "f",
+     "plural": "die Feuerwehren",
+     "example": {
+      "target": "Rufen Sie bei einem Brand sofort die Feuerwehr unter 112 an.",
+      "bn": "আগুন লাগলে সাথে সাথে ১১২ নম্বরে দমকলকে ফোন করুন।",
+      "en": "In case of fire call the fire brigade on 112 immediately."
+     }
+    },
+    {
+     "id": "de-b1-u06-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "verletzt",
+     "pron_bn": "ফেয়ারলেৎস্ট",
+     "bn": "আহত",
+     "en": "injured",
+     "example": {
+      "target": "Der Fahrer wurde bei dem Unfall schwer verletzt.",
+      "bn": "চালক দুর্ঘটনায় গুরুতর আহত হয়েছেন।",
+      "en": "The driver was seriously injured in the accident."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u06-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোলনে কী উদ্বোধন করা হয়েছে?",
+      "en": "Listen: what was opened in Cologne?"
+     },
+     "explain": {
+      "bn": "ein neuer Radweg = নতুন সাইকেল পথ।",
+      "en": "ein neuer Radweg = a new cycle path."
+     },
+     "tts": "In Köln ist gestern ein neuer Radweg eröffnet worden. Er ist zwölf Kilometer lang und führt vom Zentrum bis zum Flughafen.",
+     "options": [
+      "ein Flughafen",
+      "ein Radweg",
+      "eine Brücke"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u06-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: হামবুর্গে কতজন আহত হয়েছেন?",
+      "en": "Listen: how many people were injured in Hamburg?"
+     },
+     "explain": {
+      "bn": "zwei Personen leicht verletzt।",
+      "en": "zwei Personen leicht verletzt."
+     },
+     "tts": "In Hamburg wurden heute Morgen bei einem Brand in einem Wohnhaus zwei Personen leicht verletzt.",
+     "options": [
+      "niemand",
+      "zwei Personen",
+      "zwölf Personen"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u06-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কাল দক্ষিণে আবহাওয়া কেমন?",
+      "en": "Listen: what will the weather be like in the south tomorrow?"
+     },
+     "explain": {
+      "bn": "im Süden scheint die Sonne।",
+      "en": "im Süden scheint die Sonne."
+     },
+     "tts": "Morgen bleibt es im Norden bewölkt, im Süden scheint die Sonne bei bis zu 25 Grad.",
+     "options": [
+      "bewölkt",
+      "sonnig",
+      "Regen"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u06-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ফোরামে মতামত",
+    "en": "Writing: an opinion in a forum"
+   },
+   "task": {
+    "bn": "একটা অনলাইন ফোরামে প্রশ্ন: „বাচ্চাদের কি নিজের স্মার্টফোন থাকা উচিত?“ আপনার মতামত লিখুন (৮০–১০০ শব্দ): একদিকে ভালো দিক, অন্যদিকে খারাপ দিক, আপনার নিজের অভিজ্ঞতা, আর আপনার উপসংহার।",
+    "en": "An online forum asks: \"Should children have their own smartphone?\" Write your opinion (80–100 words): advantages on the one hand, disadvantages on the other, your own experience, and your conclusion."
+   },
+   "min_words": 80,
+   "checks": [
+    {
+     "any": [
+      "einerseits",
+      "auf der einen seite",
+      "vorteil"
+     ],
+     "bn": "ভালো দিক লিখেছেন",
+     "en": "You named an advantage"
+    },
+    {
+     "any": [
+      "andererseits",
+      "auf der anderen seite",
+      "nachteil"
+     ],
+     "bn": "খারাপ দিক লিখেছেন",
+     "en": "You named a disadvantage"
+    },
+    {
+     "any": [
+      "meiner meinung nach",
+      "ich finde",
+      "ich denke",
+      "ich glaube"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    },
+    {
+     "any": [
+      "mein sohn",
+      "meine tochter",
+      "meine kinder",
+      "ich habe",
+      "als kind"
+     ],
+     "bn": "নিজের অভিজ্ঞতা লিখেছেন",
+     "en": "You wrote about your own experience"
+    },
+    {
+     "any": [
+      "deshalb",
+      "deswegen",
+      "zum schluss",
+      "insgesamt"
+     ],
+     "bn": "উপসংহার টেনেছেন",
+     "en": "You drew a conclusion"
+    }
+   ],
+   "model": {
+    "target": "Meiner Meinung nach sollten Kinder erst mit zwölf Jahren ein eigenes Smartphone bekommen. Einerseits ist ein Handy praktisch: Die Kinder können ihre Eltern anrufen, wenn es ein Problem gibt. Andererseits verbringen viele Kinder zu viel Zeit am Bildschirm und schlafen schlecht. Außerdem werden im Internet viele Daten gesammelt, und Kinder erkennen Betrug nicht so schnell. Mein Sohn ist zehn. Er hat ein einfaches Handy ohne Internet, das reicht im Moment. Deshalb finde ich: Ein Smartphone ja, aber nicht zu früh und mit klaren Regeln.",
+    "bn": "আমার মতে, শিশুদের বারো বছর বয়সের আগে নিজের স্মার্টফোন পাওয়া উচিত নয়। একদিকে মোবাইল কাজের জিনিস: কোনো সমস্যা হলে বাচ্চারা মা-বাবাকে ফোন করতে পারে। অন্যদিকে অনেক বাচ্চা স্ক্রিনের সামনে বেশি সময় কাটায় আর ভালো ঘুমায় না। তাছাড়া ইন্টারনেটে অনেক তথ্য জমা করা হয়, আর বাচ্চারা প্রতারণা অত তাড়াতাড়ি চিনতে পারে না। আমার ছেলের বয়স দশ। তার ইন্টারনেট ছাড়া একটা সাধারণ মোবাইল আছে, এখনকার জন্য সেটাই যথেষ্ট। তাই আমার মত: স্মার্টফোন হ্যাঁ, তবে খুব আগে নয় আর পরিষ্কার নিয়মসহ।",
+    "en": "In my opinion children should only get their own smartphone at the age of twelve. On the one hand a phone is practical: children can call their parents if there is a problem. On the other hand many children spend too much time in front of a screen and sleep badly. In addition, a lot of data is collected on the internet, and children don't recognise scams so quickly. My son is ten. He has a simple phone without internet; that is enough for now. So I think: a smartphone yes, but not too early and with clear rules."
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meiner Meinung nach sollten Kinder nicht zu früh ein Handy haben.",
+     "pron_bn": "মাইনার মাইনুং নাখ জোল্টেন কিন্ডার নিশট ৎসু ফ্র্যু আইন হেন্ডি হাবেন",
+     "bn": "আমার মতে, শিশুদের খুব আগে মোবাইল থাকা উচিত নয়।",
+     "en": "In my opinion children shouldn't have a phone too early.",
+     "example": {
+      "target": "Meiner Meinung nach sollten Kinder nicht zu früh ein Handy haben, weil sie dann weniger spielen.",
+      "bn": "আমার মতে, শিশুদের খুব আগে মোবাইল থাকা উচিত নয়, কারণ তখন তারা কম খেলে।",
+      "en": "In my opinion children shouldn't have a phone too early because they then play less."
+     }
+    },
+    {
+     "id": "de-b1-u06-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ein Handy ist praktisch, wenn es ein Problem gibt.",
+     "pron_bn": "আইন হেন্ডি ইস্ট প্রাক্টিশ, ভেন এস আইন প্রোব্লেম গিপ্ট",
+     "bn": "কোনো সমস্যা হলে মোবাইল কাজে লাগে।",
+     "en": "A phone is useful if there is a problem.",
+     "example": {
+      "target": "Ein Handy ist praktisch, wenn es auf dem Weg zur Schule ein Problem gibt.",
+      "bn": "স্কুলে যাওয়ার পথে কোনো সমস্যা হলে মোবাইল কাজে লাগে।",
+      "en": "A phone is useful if there is a problem on the way to school."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u06-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: একটা খবর বলুন",
+    "en": "Speaking: report a news story"
+   },
+   "task": {
+    "bn": "মাইক চেপে সম্প্রতি পড়া বা শোনা একটা খবর বলুন (বাংলাদেশ বা জার্মানি থেকে): কী হয়েছে, কোথায়, কখন, আর এ নিয়ে আপনার মত। অন্তত দুবার Passiv-এর অতীত (wurde/wurden … বা ist … worden) ব্যবহার করুন।",
+    "en": "Hold the mic and report a news story you read or heard recently (from Bangladesh or Germany): what happened, where, when, and your opinion. Use the past passive (wurde/wurden … or ist … worden) at least twice."
+   },
+   "checks": [
+    {
+     "any": [
+      "wurde",
+      "wurden",
+      "worden"
+     ],
+     "bn": "Passiv-এর অতীত ব্যবহার করেছেন",
+     "en": "You used the past passive"
+    },
+    {
+     "any": [
+      "gestern",
+      "letzte woche",
+      "am montag",
+      "am dienstag",
+      "am mittwoch",
+      "am donnerstag",
+      "am freitag",
+      "am samstag",
+      "am sonntag",
+      "vor"
+     ],
+     "bn": "কখন বলেছেন",
+     "en": "You said when"
+    },
+    {
+     "any": [
+      "in",
+      "aus"
+     ],
+     "bn": "কোথায় বলেছেন",
+     "en": "You said where"
+    },
+    {
+     "any": [
+      "ich finde",
+      "meiner meinung nach",
+      "ich denke",
+      "ich glaube"
+     ],
+     "bn": "নিজের মত বলেছেন",
+     "en": "You gave your opinion"
+    }
+   ],
+   "model": {
+    "target": "Letzte Woche habe ich in der Zeitung gelesen, dass in Dhaka eine neue Metro-Linie eröffnet wurde. Die Linie ist schon seit Jahren geplant worden. Jetzt fahren die Züge alle zehn Minuten, und viele Menschen sparen jeden Tag eine Stunde Zeit. Ich finde das sehr gut, weil der Verkehr in Dhaka sehr schlimm ist.",
+    "bn": "গত সপ্তাহে আমি পত্রিকায় পড়েছি যে ঢাকায় একটা নতুন মেট্রো লাইন উদ্বোধন করা হয়েছে। লাইনটার পরিকল্পনা বহু বছর ধরে চলছিল। এখন প্রতি দশ মিনিটে ট্রেন চলে, আর অনেক মানুষ প্রতিদিন এক ঘণ্টা সময় বাঁচায়। আমার মনে হয় এটা খুব ভালো, কারণ ঢাকার যানজট খুব খারাপ।",
+    "en": "Last week I read in the newspaper that a new metro line was opened in Dhaka. The line had been planned for years. Now the trains run every ten minutes, and many people save an hour every day. I think that's very good because the traffic in Dhaka is very bad."
+   },
+   "items": [
+    {
+     "id": "de-b1-u06-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe in der Zeitung gelesen, dass eine neue Linie eröffnet wurde.",
+     "pron_bn": "ইশ হাবে ইন ডের ৎসাইটুং গেলেজেন, ডাস আইনে নয়ে লীনিয়ে এয়ারঅফনেট ভুর্ডে",
+     "bn": "আমি পত্রিকায় পড়েছি যে একটা নতুন লাইন উদ্বোধন করা হয়েছে।",
+     "en": "I read in the newspaper that a new line was opened.",
+     "example": {
+      "target": "Ich habe in der Zeitung gelesen, dass in Dhaka eine neue Linie eröffnet wurde.",
+      "bn": "আমি পত্রিকায় পড়েছি যে ঢাকায় একটা নতুন লাইন উদ্বোধন করা হয়েছে।",
+      "en": "I read in the newspaper that a new line was opened in Dhaka."
+     }
+    },
+    {
+     "id": "de-b1-u06-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das finde ich eine sehr gute Nachricht.",
+     "pron_bn": "ডাস ফিন্ডে ইশ আইনে জের গুটে নাখরিশট",
+     "bn": "আমার মতে এটা খুব ভালো খবর।",
+     "en": "I think that's very good news.",
+     "example": {
+      "target": "Das finde ich eine sehr gute Nachricht für alle, die jeden Tag zur Arbeit fahren.",
+      "bn": "আমার মতে যাঁরা প্রতিদিন কাজে যান, তাঁদের সবার জন্য এটা খুব ভালো খবর।",
+      "en": "I think that's very good news for everyone who travels to work every day."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u06-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Quelle' মানে কী?",
+     "en": "What does 'die Quelle' mean?"
+    },
+    "explain": {
+     "bn": "Quelle = যেখান থেকে খবর বা তথ্য এসেছে।",
+     "en": "Quelle = where news or information comes from."
+    },
+    "options": [
+     "উৎস / source",
+     "শিরোনাম / headline",
+     "বিজ্ঞাপন / advert"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'löschen' মানে কী?",
+     "en": "What does 'löschen' mean?"
+    },
+    "explain": {
+     "bn": "löschen = মুছে ফেলা।",
+     "en": "löschen = to delete."
+    },
+    "options": [
+     "সেভ করা / to save",
+     "মুছে ফেলা / to delete",
+     "শেয়ার করা / to share"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u06-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Das ist eine Falschmeldung.' মানে কী?",
+     "en": "What does 'Das ist eine Falschmeldung.' mean?"
+    },
+    "explain": {
+     "bn": "Falschmeldung = ভুয়া খবর।",
+     "en": "Falschmeldung = fake news item."
+    },
+    "options": [
+     "এটা ভুয়া খবর। / That is fake news.",
+     "এটা পুরোনো খবর। / That is old news.",
+     "এটা ভালো খবর। / That is good news."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "werden-এর Präteritum লিখুন।",
+     "en": "Write the Präteritum of werden."
+    },
+    "explain": {
+     "bn": "die Schulen (বহুবচন) → wurden।",
+     "en": "die Schulen (plural) → wurden."
+    },
+    "target": "Letztes Jahr ___ zwei neue Schulen gebaut.",
+    "answer": "wurden"
+   },
+   {
+    "id": "de-b1-u06-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Passiv Perfekt সম্পূর্ণ করুন।",
+     "en": "Complete the Perfekt passive."
+    },
+    "explain": {
+     "bn": "sein + Partizip + worden।",
+     "en": "sein + participle + worden."
+    },
+    "target": "Das Paket ist heute geliefert ___.",
+    "answer": "worden"
+   },
+   {
+    "id": "de-b1-u06-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Man hat mein Auto gestohlen.' — Passiv-এ?",
+     "en": "'Man hat mein Auto gestohlen.' — in the passive?"
+    },
+    "explain": {
+     "bn": "Perfekt Passiv: ist … gestohlen worden।",
+     "en": "Perfekt passive: ist … gestohlen worden."
+    },
+    "options": [
+     "Mein Auto ist gestohlen worden.",
+     "Mein Auto ist gestohlen geworden.",
+     "Mein Auto hat gestohlen worden."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটি ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "wurde (২ নম্বর স্থানে) + Partizip (শেষে)।",
+     "en": "wurde (position 2) + participle (at the end)."
+    },
+    "options": [
+     "Der Artikel wurde gestern geschrieben.",
+     "Der Artikel wurde geschrieben gestern.",
+     "Der Artikel gestern wurde geschrieben."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "মত দেওয়ার সময় কীভাবে শুরু করবেন?",
+     "en": "How do you start when giving your opinion?"
+    },
+    "explain": {
+     "bn": "Meiner Meinung nach … = আমার মতে …।",
+     "en": "Meiner Meinung nach … = in my opinion …."
+    },
+    "options": [
+     "Meiner Meinung nach …",
+     "Laut der Zeitung …",
+     "Gute Besserung …"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কী চুরি হয়েছে?",
+     "en": "Listen: what was stolen?"
+    },
+    "explain": {
+     "bn": "mein Fahrrad = আমার সাইকেল।",
+     "en": "mein Fahrrad = my bicycle."
+    },
+    "tts": "Stell dir vor, gestern ist vor dem Supermarkt mein Fahrrad gestohlen worden!",
+    "options": [
+     "mein Handy",
+     "mein Fahrrad",
+     "mein Auto"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u06-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: অনুষ্ঠানটা কখন?",
+     "en": "Listen: when is the programme on?"
+    },
+    "explain": {
+     "bn": "jeden Donnerstag um 20 Uhr।",
+     "en": "jeden Donnerstag um 20 Uhr."
+    },
+    "tts": "Die Sendung über Bangladesch läuft jeden Donnerstag um 20 Uhr im dritten Programm.",
+    "options": [
+     "Dienstag um 20 Uhr",
+     "Donnerstag um 20 Uhr",
+     "Donnerstag um 22 Uhr"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u06-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Ihre Bank fragt Sie nie per E-Mail nach Ihrer Geheimzahl.' — ব্যাংক কখনো ইমেইলে পিন চায় না।",
+     "en": "Read: 'Ihre Bank fragt Sie nie per E-Mail nach Ihrer Geheimzahl.' — The bank never asks for your PIN by email."
+    },
+    "explain": {
+     "bn": "nie = কখনো না।",
+     "en": "nie = never."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-b1-u06-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Nach einem Stromausfall wurde der Bahnverkehr in Bonn für zwei Stunden unterbrochen.' — কী হয়েছে?",
+     "en": "Read: 'Nach einem Stromausfall wurde der Bahnverkehr in Bonn für zwei Stunden unterbrochen.' — What happened?"
+    },
+    "explain": {
+     "bn": "Bahnverkehr unterbrochen = ট্রেন চলাচল বন্ধ ছিল।",
+     "en": "Bahnverkehr unterbrochen = trains were stopped."
+    },
+    "options": [
+     "Die Züge fuhren zwei Stunden nicht.",
+     "Ein neuer Bahnhof wurde gebaut.",
+     "Die Tickets wurden billiger."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u06-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার অ্যাকাউন্ট হ্যাক হয়েছে।'",
+     "en": "Write in German: 'My account was hacked.'"
+    },
+    "explain": {
+     "bn": "Passiv Präteritum: wurde gehackt।",
+     "en": "Past passive: wurde gehackt."
+    },
+    "answer": [
+     "Mein Konto wurde gehackt.",
+     "Mein Konto wurde gehackt",
+     "Mein Konto ist gehackt worden."
+    ]
+   },
+   {
+    "id": "de-b1-u06-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "Passiv Perfekt: ist … gestohlen worden।",
+     "en": "Perfekt passive: ist … gestohlen worden."
+    },
+    "answer": [
+     "Mein",
+     "Handy",
+     "ist",
+     "gestohlen",
+     "worden."
+    ]
+   }
+  ]
+ }
+}

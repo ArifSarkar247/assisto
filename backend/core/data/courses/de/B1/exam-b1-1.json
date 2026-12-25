@@ -1,0 +1,1625 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "de-b1-exam-1",
+ "lang": "de",
+ "level": "B1",
+ "version": 1,
+ "title": {
+  "bn": "জার্মান B1 প্র্যাকটিস পরীক্ষা ১",
+  "en": "German B1 practice exam 1"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়",
+  "en": "Practice exam — written by Assisto, not an official exam or certificate"
+ },
+ "pass_pct": 60,
+ "modules": [
+  {
+   "id": "lesen",
+   "skill": "reading",
+   "minutes": 65,
+   "title": {
+    "bn": "পড়া",
+    "en": "Reading"
+   },
+   "parts": [
+    {
+     "id": "l1",
+     "instructions": {
+      "bn": "একটা ব্লগ লেখা পড়ুন। প্রতিটি বাক্য লেখার সাথে মেলে কিনা (ঠিক/ভুল) বলুন।",
+      "en": "Read a blog post. Decide whether each statement matches the text (true/false)."
+     },
+     "text": {
+      "target": "Mein Umzug aufs Land\nVor einem Jahr habe ich etwas gemacht, was viele Freunde verrückt fanden: Ich bin mit meinem Mann und unseren zwei Kindern von Köln in ein kleines Dorf in der Eifel gezogen. In Köln hatten wir eine Dreizimmerwohnung im vierten Stock ohne Aufzug, und die Miete wurde jedes Jahr teurer. Hier haben wir für fast das gleiche Geld ein altes Haus mit Garten gemietet. Natürlich war nicht alles einfach. Der Bus fährt nur viermal am Tag, deshalb mussten wir ein zweites Auto kaufen. Mein Mann arbeitet weiter in Köln, aber nur noch zwei Tage pro Woche im Büro, die anderen Tage im Homeoffice. Ich habe eine Teilzeitstelle in der Bäckerei im Nachbardorf gefunden. Am Anfang hatten die Kinder Angst vor der neuen Schule, aber schon nach ein paar Wochen hatten sie neue Freunde. Was mir am meisten fehlt, sind die Kinos und die kleinen Restaurants in unserem alten Viertel. Trotzdem würde ich nicht zurückgehen. Wenn ich abends im Garten sitze und es ganz still ist, weiß ich, dass die Entscheidung richtig war.",
+      "bn": "গ্রামে আমার বাসা বদল\nএক বছর আগে আমি এমন একটা কাজ করেছি, যা অনেক বন্ধুর কাছে পাগলামি মনে হয়েছিল: আমি স্বামী আর দুই সন্তানকে নিয়ে কোলন থেকে আইফেল অঞ্চলের একটা ছোট গ্রামে চলে এসেছি। কোলনে আমাদের পাঁচতলায় লিফট ছাড়া তিন রুমের একটা বাসা ছিল, আর ভাড়া প্রতি বছর বাড়ত। এখানে প্রায় একই টাকায় আমরা বাগানসহ একটা পুরোনো বাড়ি ভাড়া নিয়েছি। অবশ্যই সবকিছু সহজ ছিল না। বাস দিনে মাত্র চারবার চলে, তাই আমাদের দ্বিতীয় একটা গাড়ি কিনতে হয়েছে। আমার স্বামী এখনো কোলনে কাজ করেন, কিন্তু সপ্তাহে মাত্র দুই দিন অফিসে, বাকি দিনগুলো বাসা থেকে। আমি পাশের গ্রামের বেকারিতে একটা খণ্ডকালীন কাজ পেয়েছি। শুরুতে বাচ্চারা নতুন স্কুল নিয়ে ভয় পেত, কিন্তু কয়েক সপ্তাহের মধ্যেই তাদের নতুন বন্ধু হয়েছে। আমি সবচেয়ে বেশি মিস করি আমাদের পুরোনো এলাকার সিনেমা হল আর ছোট রেস্তোরাঁগুলো। তবুও আমি ফিরে যেতাম না। সন্ধ্যায় যখন বাগানে বসি আর চারদিক একদম নিঃশব্দ থাকে, তখন বুঝি সিদ্ধান্তটা ঠিক ছিল।",
+      "en": "My move to the countryside\nA year ago I did something that many friends thought was crazy: I moved with my husband and our two children from Cologne to a small village in the Eifel. In Cologne we had a three-room flat on the fourth floor without a lift, and the rent got more expensive every year. Here we have rented an old house with a garden for almost the same money. Of course not everything was easy. The bus only runs four times a day, so we had to buy a second car. My husband still works in Cologne, but only two days a week in the office and the other days from home. I found a part-time job in the bakery in the next village. At first the children were afraid of the new school, but after just a few weeks they had new friends. What I miss most are the cinemas and the small restaurants in our old neighbourhood. Nevertheless I wouldn't go back. When I sit in the garden in the evening and it is completely quiet, I know the decision was right."
+     },
+     "questions": [
+      {
+       "id": "l1-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখিকার বন্ধুরা প্রথমে তাঁর সিদ্ধান্ত ভালো ভেবেছিলেন।",
+        "en": "The writer's friends thought her decision was good at first."
+       },
+       "explain": {
+        "bn": "viele Freunde fanden es verrückt — পাগলামি মনে করেছিলেন।",
+        "en": "Many friends thought it was crazy."
+       },
+       "answer": false
+      },
+      {
+       "id": "l1-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "গ্রামের বাড়ির ভাড়া কোলনের বাসার প্রায় সমান।",
+        "en": "The rent for the village house is about the same as for the flat in Cologne."
+       },
+       "explain": {
+        "bn": "für fast das gleiche Geld = প্রায় একই টাকায়।",
+        "en": "für fast das gleiche Geld = for almost the same money."
+       },
+       "answer": true
+      },
+      {
+       "id": "l1-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "পরিবারটার এখন দুটো গাড়ি আছে।",
+        "en": "The family now has two cars."
+       },
+       "explain": {
+        "bn": "wir mussten ein zweites Auto kaufen — দ্বিতীয় গাড়ি।",
+        "en": "They had to buy a second car."
+       },
+       "answer": true
+      },
+      {
+       "id": "l1-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "স্বামী এখন পুরোপুরি বাসা থেকে কাজ করেন।",
+        "en": "The husband now works entirely from home."
+       },
+       "explain": {
+        "bn": "zwei Tage pro Woche im Büro — পুরোপুরি নয়।",
+        "en": "Two days a week in the office — not entirely."
+       },
+       "answer": false
+      },
+      {
+       "id": "l1-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "বাচ্চাদের নতুন বন্ধু পেতে অনেক মাস লেগেছে।",
+        "en": "It took the children many months to find new friends."
+       },
+       "explain": {
+        "bn": "nach ein paar Wochen — কয়েক সপ্তাহে।",
+        "en": "After a few weeks."
+       },
+       "answer": false
+      },
+      {
+       "id": "l1-6",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখিকা শহরের সিনেমা আর রেস্তোরাঁ মিস করেন।",
+        "en": "The writer misses the cinemas and restaurants of the city."
+       },
+       "explain": {
+        "bn": "Was mir am meisten fehlt, sind die Kinos …",
+        "en": "Was mir am meisten fehlt, sind die Kinos …"
+       },
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "instructions": {
+      "bn": "পত্রিকার দুটো লেখা পড়ুন আর প্রতিটি প্রশ্নের সঠিক উত্তর বেছে নিন।",
+      "en": "Read two newspaper texts and choose the correct answer to each question."
+     },
+     "text": {
+      "target": "Text 1: Mehr Ausbildungsplätze für junge Menschen aus dem Ausland\nDie Industrie- und Handelskammer in Nürnberg hat ein neues Programm gestartet: Junge Menschen aus Ländern außerhalb der EU sollen leichter einen Ausbildungsplatz in Bayern finden. Im ersten Jahr nehmen 120 Betriebe teil, vor allem aus der Pflege, der Gastronomie und dem Handwerk. Die Teilnehmer bekommen vor dem Start einen sechsmonatigen Deutschkurs, der vom Programm bezahlt wird. Außerdem hat jeder Azubi einen Paten im Betrieb, der bei Fragen hilft. „Viele Firmen finden keine Azubis mehr“, sagt Projektleiterin Andrea Wolf. „Gleichzeitig wollen viele junge Menschen aus Asien oder Afrika eine Ausbildung in Deutschland machen. Wir bringen beide Seiten zusammen.“ Bewerben kann man sich ab Februar online, Voraussetzung sind Deutschkenntnisse auf Niveau A2.\nText 2: Stadtbibliothek öffnet auch am Sonntag\nSeit Anfang des Monats ist die Stadtbibliothek in Kassel auch sonntags von 11 bis 17 Uhr geöffnet. Am Sonntag gibt es kein Personal an der Ausleihe; die Besucher leihen Bücher selbst an Automaten aus. Die Idee kommt aus Skandinavien und war dort sehr erfolgreich. Schon am ersten Sonntag kamen über 800 Besucher, viele davon Familien mit Kindern. Besonders beliebt war die Ecke mit Brettspielen. Kritik kommt von der Gewerkschaft: Sie befürchtet, dass die Stadt in Zukunft Stellen sparen will. Die Stadt sagt, dass niemand seinen Arbeitsplatz verliert.",
+      "bn": "লেখা ১: বিদেশি তরুণদের জন্য আরও প্রশিক্ষণের সুযোগ\nনুরেমবার্গের শিল্প ও বাণিজ্য চেম্বার একটা নতুন প্রকল্প শুরু করেছে: ইইউ-র বাইরের দেশের তরুণরা যাতে বাভারিয়ায় সহজে প্রশিক্ষণের জায়গা পায়। প্রথম বছরে ১২০টা প্রতিষ্ঠান অংশ নিচ্ছে, বিশেষ করে সেবা খাত, রেস্তোরাঁ খাত আর কারিগরি পেশা থেকে। অংশগ্রহণকারীরা শুরুর আগে ছয় মাসের একটা জার্মান কোর্স পায়, যার খরচ প্রকল্প দেয়। তাছাড়া প্রতিটা প্রশিক্ষণার্থীর প্রতিষ্ঠানে একজন অভিভাবক-সহকর্মী থাকেন, যিনি প্রশ্ন থাকলে সাহায্য করেন। প্রকল্প প্রধান আন্দ্রেয়া ভোল্ফ বলেন, „অনেক কোম্পানি আর প্রশিক্ষণার্থী পায় না। একই সময়ে এশিয়া বা আফ্রিকার অনেক তরুণ জার্মানিতে প্রশিক্ষণ নিতে চায়। আমরা দুই পক্ষকে মিলিয়ে দিচ্ছি।“ ফেব্রুয়ারি থেকে অনলাইনে আবেদন করা যাবে, শর্ত হলো A2 স্তরের জার্মান।\nলেখা ২: নগর গ্রন্থাগার রবিবারেও খোলা\nএই মাসের শুরু থেকে কাসেলের নগর গ্রন্থাগার রবিবারেও ১১টা থেকে ১৭টা পর্যন্ত খোলা থাকে। রবিবার বই ধার দেওয়ার কাউন্টারে কোনো কর্মী থাকেন না; দর্শনার্থীরা মেশিনে নিজেরাই বই ধার নেন। ধারণাটা স্ক্যান্ডিনেভিয়া থেকে এসেছে, আর সেখানে খুব সফল হয়েছিল। প্রথম রবিবারেই ৮০০-র বেশি দর্শনার্থী এসেছিলেন, তাঁদের অনেকে বাচ্চাসহ পরিবার। বোর্ড গেমের কোণটা বিশেষ জনপ্রিয় ছিল। শ্রমিক ইউনিয়ন সমালোচনা করছে: তাদের ভয়, শহর কর্তৃপক্ষ ভবিষ্যতে পদ কমাতে চায়। শহর কর্তৃপক্ষ বলছে, কেউ চাকরি হারাবে না।",
+      "en": "Text 1: More training places for young people from abroad\nThe Chamber of Industry and Commerce in Nuremberg has started a new programme: young people from countries outside the EU should find a training place in Bavaria more easily. In the first year 120 companies are taking part, mainly from care, the restaurant sector and the trades. Before starting, participants get a six-month German course paid for by the programme. In addition every trainee has a mentor in the company who helps with questions. \"Many companies can no longer find trainees,\" says project manager Andrea Wolf. \"At the same time many young people from Asia or Africa want to do vocational training in Germany. We bring both sides together.\" Applications can be made online from February; German at level A2 is required.\nText 2: City library now also open on Sundays\nSince the beginning of the month the city library in Kassel has also been open on Sundays from 11:00 to 17:00. On Sundays there are no staff at the lending desk; visitors borrow books themselves at machines. The idea comes from Scandinavia, where it was very successful. On the very first Sunday more than 800 visitors came, many of them families with children. The corner with board games was especially popular. Criticism comes from the trade union: it fears that the city wants to cut jobs in future. The city says that nobody will lose their job."
+     },
+     "questions": [
+      {
+       "id": "l2-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ১: প্রকল্পটা কাদের জন্য?",
+        "en": "Text 1: who is the programme for?"
+       },
+       "explain": {
+        "bn": "aus Ländern außerhalb der EU = ইইউ-র বাইরের দেশের তরুণ।",
+        "en": "young people from outside the EU."
+       },
+       "options": [
+        "für alle Schüler in Bayern",
+        "für junge Menschen aus Ländern außerhalb der EU",
+        "für ältere Fachkräfte"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l2-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ১: শুরুর আগে অংশগ্রহণকারীরা কী পায়?",
+        "en": "Text 1: what do participants get before starting?"
+       },
+       "explain": {
+        "bn": "einen sechsmonatigen Deutschkurs, der bezahlt wird।",
+        "en": "a paid six-month German course."
+       },
+       "options": [
+        "ein Auto",
+        "einen bezahlten Deutschkurs",
+        "eine Wohnung"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l2-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ১: আবেদনের শর্ত কী?",
+        "en": "Text 1: what is required to apply?"
+       },
+       "explain": {
+        "bn": "Deutschkenntnisse auf Niveau A2।",
+        "en": "German at level A2."
+       },
+       "options": [
+        "Deutsch auf Niveau A2",
+        "ein Studium",
+        "Erfahrung in Bayern"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "l2-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ২: রবিবার কীভাবে বই ধার নেওয়া হয়?",
+        "en": "Text 2: how do people borrow books on Sundays?"
+       },
+       "explain": {
+        "bn": "an Automaten, selbst।",
+        "en": "themselves at machines."
+       },
+       "options": [
+        "beim Personal",
+        "selbst an Automaten",
+        "gar nicht"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l2-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ২: প্রথম রবিবার কী বিশেষ জনপ্রিয় ছিল?",
+        "en": "Text 2: what was especially popular on the first Sunday?"
+       },
+       "explain": {
+        "bn": "die Ecke mit Brettspielen।",
+        "en": "the board-game corner."
+       },
+       "options": [
+        "das Café",
+        "die Ecke mit Brettspielen",
+        "die Computer"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l2-6",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেখা ২: ইউনিয়ন কেন সমালোচনা করছে?",
+        "en": "Text 2: why is the union critical?"
+       },
+       "explain": {
+        "bn": "sie befürchtet, dass die Stadt Stellen sparen will।",
+        "en": "it fears job cuts."
+       },
+       "options": [
+        "wegen der Öffnungszeiten",
+        "weil sie Stellenabbau befürchtet",
+        "weil zu wenige Besucher kommen"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "instructions": {
+      "bn": "সাতজন মানুষ কিছু খুঁজছেন। প্রতিটি মানুষের জন্য সবচেয়ে মানানসই বিজ্ঞাপন বেছে নিন।",
+      "en": "Seven people are looking for something. Choose the most suitable advert for each person."
+     },
+     "questions": [
+      {
+       "id": "l3-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "করিম সপ্তাহান্তে টাকা আয় করতে চান; সপ্তাহের দিনে তিনি ক্লাস করেন। কোন বিজ্ঞাপন?",
+        "en": "Karim wants to earn money at weekends; on weekdays he has classes. Which advert?"
+       },
+       "explain": {
+        "bn": "শুধু সপ্তাহান্তের কাজ দ্বিতীয় বিজ্ঞাপনে।",
+        "en": "Only the second ad offers weekend work."
+       },
+       "options": [
+        "Bürokraft gesucht, Mo–Fr 8–16 Uhr, Vollzeit.",
+        "Aushilfe für Sa und So im Café am Markt, 13 € pro Stunde.",
+        "Nachhilfelehrer gesucht, dienstags nachmittags."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l3-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লায়লা তাঁর জার্মান উচ্চারণ ভালো করতে চান, কিন্তু টাকা খরচ করতে চান না। কোন বিজ্ঞাপন?",
+        "en": "Laila wants to improve her German pronunciation but doesn't want to spend money. Which advert?"
+       },
+       "explain": {
+        "bn": "বিনামূল্যে কথা বলার আড্ডা — তৃতীয়টা।",
+        "en": "A free conversation meetup — the third one."
+       },
+       "options": [
+        "Privatunterricht Deutsch, 35 € pro Stunde.",
+        "Grammatikbuch B1, neu, 20 €.",
+        "Sprachcafé: jeden Donnerstag Deutsch sprechen mit Muttersprachlern, kostenlos."
+       ],
+       "answer": 2
+      },
+      {
+       "id": "l3-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "তানিয়া ও তাঁর স্বামী একটা ছোট বাচ্চাসহ শহরের কেন্দ্রের কাছে দুই রুমের বাসা খুঁজছেন। কোন বিজ্ঞাপন?",
+        "en": "Tania and her husband with a small child are looking for a two-room flat near the centre. Which advert?"
+       },
+       "explain": {
+        "bn": "২ রুম, কেন্দ্রের কাছে, শিশুসহ পরিবার স্বাগত।",
+        "en": "2 rooms, near the centre, families welcome."
+       },
+       "options": [
+        "2-Zimmer-Wohnung, 5 Minuten zum Zentrum, Familien mit Kind willkommen.",
+        "WG-Zimmer für Studentin, nur Nichtraucher.",
+        "4-Zimmer-Haus auf dem Land, großer Garten."
+       ],
+       "answer": 0
+      },
+      {
+       "id": "l3-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "হাবিব পুরোনো একটা সাইকেল সস্তায় কিনতে চান। কোন বিজ্ঞাপন?",
+        "en": "Habib wants to buy a cheap used bicycle. Which advert?"
+       },
+       "explain": {
+        "bn": "ব্যবহৃত সাইকেল ৬০ ইউরো।",
+        "en": "used bicycle for 60 euros."
+       },
+       "options": [
+        "Neue E-Bikes ab 1999 €.",
+        "Fahrradreparatur in 24 Stunden.",
+        "Verkaufe gebrauchtes Damenfahrrad, gut erhalten, 60 €."
+       ],
+       "answer": 2
+      },
+      {
+       "id": "l3-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সুমি নার্স হিসেবে প্রশিক্ষণ নিতে চান আর তথ্য খুঁজছেন। কোন বিজ্ঞাপন?",
+        "en": "Sumi wants to train as a nurse and is looking for information. Which advert?"
+       },
+       "explain": {
+        "bn": "নার্সিং প্রশিক্ষণের তথ্য দিবস।",
+        "en": "an information day about nursing training."
+       },
+       "options": [
+        "Infotag Pflegeausbildung: Samstag, 10 Uhr, Klinikum Nord.",
+        "Kochkurs: Indische Küche.",
+        "Erste-Hilfe-Kurs für Führerschein."
+       ],
+       "answer": 0
+      },
+      {
+       "id": "l3-6",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "পল তাঁর পুরোনো আসবাব বিনামূল্যে কাউকে দিতে চান। কোন বিজ্ঞাপন সাহায্য করবে?",
+        "en": "Paul wants to give away his old furniture for free. Which advert helps?"
+       },
+       "explain": {
+        "bn": "\"zu verschenken\" পোস্ট করার প্ল্যাটফর্ম।",
+        "en": "A platform for \"free to give away\" posts."
+       },
+       "options": [
+        "Möbelhaus: 20 % Rabatt auf Sofas.",
+        "Tauschbörse: Hier können Sie Möbel und Kleidung kostenlos verschenken.",
+        "Umzugsfirma: Transport ab 99 €."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l3-7",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "নাদিয়া সন্ধ্যায় তাঁর বাচ্চাদের জন্য কম্পিউটার কোর্স খুঁজছেন। কোন বিজ্ঞাপন?",
+        "en": "Nadia is looking for an evening computer course for her children. Which advert?"
+       },
+       "explain": {
+        "bn": "শিশুদের কম্পিউটার কোর্স, সন্ধ্যা ৫টায়।",
+        "en": "children's computer course at 5 pm."
+       },
+       "options": [
+        "Computerkurs für Senioren, vormittags.",
+        "Programmieren für Kinder von 10 bis 14, montags 17 Uhr.",
+        "Laptop zu verkaufen."
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "l4",
+     "instructions": {
+      "bn": "একটা অনলাইন পত্রিকায় প্রশ্ন: „শহরের কেন্দ্রে কি গাড়ি নিষিদ্ধ করা উচিত?“ পাঠকদের সাতটা মত পড়ুন। প্রতিটি মানুষ নিষেধের পক্ষে কিনা বলুন (ঠিক = পক্ষে)।",
+      "en": "An online newspaper asks: \"Should cars be banned from the city centre?\" Read seven readers' comments. Decide for each person whether they are for the ban (true = for)."
+     },
+     "text": {
+      "target": "1. Lena: Endlich! Die Luft in der Innenstadt ist furchtbar, und meine Kinder können nicht sicher Fahrrad fahren. Ein Verbot wäre ein großer Fortschritt.\n2. Tanvir: Ich habe ein kleines Geschäft im Zentrum. Wenn die Kunden nicht mehr mit dem Auto kommen können, verliere ich Geld. Ich bin klar dagegen.\n3. Monika: In Kopenhagen funktioniert es sehr gut. Man braucht nur gute Busse und Radwege. Ich bin dafür.\n4. Herr Krause: Ich bin 78 und kann nicht mehr weit laufen. Für Menschen wie mich ist das Auto notwendig. So ein Verbot finde ich unfair.\n5. Ayesha: Am Wochenende ohne Autos – das wäre schön. Aber ein Verbot an allen Tagen geht zu weit. Deshalb bin ich gegen ein komplettes Verbot.\n6. Jonas: Weniger Autos bedeuten weniger Lärm und mehr Platz für Bänke und Bäume. Ich würde sofort zustimmen.\n7. Frau Becker: Die Busse sind schon jetzt zu voll. Solange das nicht besser wird, darf man die Autos nicht verbieten.",
+      "bn": "১. লেনা: অবশেষে! শহরের কেন্দ্রের বাতাস ভয়ংকর, আর আমার বাচ্চারা নিরাপদে সাইকেল চালাতে পারে না। নিষেধাজ্ঞা হলে বড় অগ্রগতি হতো।\n২. তানভীর: শহরের কেন্দ্রে আমার একটা ছোট দোকান আছে। গ্রাহকরা গাড়ি নিয়ে আসতে না পারলে আমার টাকা লোকসান হবে। আমি স্পষ্টভাবে বিপক্ষে।\n৩. মোনিকা: কোপেনহেগেনে এটা খুব ভালো চলে। শুধু ভালো বাস আর সাইকেল পথ দরকার। আমি পক্ষে।\n৪. হের ক্রাউজে: আমার বয়স ৭৮, আর বেশি দূর হাঁটতে পারি না। আমার মতো মানুষের জন্য গাড়ি দরকার। এমন নিষেধাজ্ঞা আমার কাছে অন্যায্য।\n৫. আয়শা: সপ্তাহান্তে গাড়ি ছাড়া – সেটা সুন্দর হতো। কিন্তু সব দিনে নিষেধাজ্ঞা বাড়াবাড়ি। তাই আমি পুরোপুরি নিষেধের বিপক্ষে।\n৬. ইয়োনাস: কম গাড়ি মানে কম শব্দ আর বেঞ্চ ও গাছের জন্য বেশি জায়গা। আমি সাথে সাথে রাজি হতাম।\n৭. ফ্রাউ বেকার: বাস এখনই খুব ভিড়। যতদিন এটা ভালো না হয়, ততদিন গাড়ি নিষিদ্ধ করা যায় না।",
+      "en": "1. Lena: Finally! The air in the city centre is terrible, and my children can't cycle safely. A ban would be a big step forward.\n2. Tanvir: I have a small shop in the centre. If customers can't come by car any more, I'll lose money. I am clearly against it.\n3. Monika: In Copenhagen it works very well. You just need good buses and cycle paths. I'm for it.\n4. Mr Krause: I'm 78 and can't walk far any more. For people like me the car is necessary. I think such a ban is unfair.\n5. Ayesha: No cars at the weekend – that would be nice. But a ban on all days goes too far. So I am against a complete ban.\n6. Jonas: Fewer cars mean less noise and more space for benches and trees. I would agree immediately.\n7. Ms Becker: The buses are already too full. As long as that doesn't improve, you can't ban cars."
+     },
+     "questions": [
+      {
+       "id": "l4-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লেনা নিষেধের পক্ষে।",
+        "en": "Lena is for the ban."
+       },
+       "explain": {
+        "bn": "Ein Verbot wäre ein großer Fortschritt — পক্ষে।",
+        "en": "She is for it."
+       },
+       "answer": true
+      },
+      {
+       "id": "l4-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "তানভীর নিষেধের পক্ষে।",
+        "en": "Tanvir is for the ban."
+       },
+       "explain": {
+        "bn": "Ich bin klar dagegen — বিপক্ষে।",
+        "en": "He is against it."
+       },
+       "answer": false
+      },
+      {
+       "id": "l4-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "মোনিকা নিষেধের পক্ষে।",
+        "en": "Monika is for the ban."
+       },
+       "explain": {
+        "bn": "Ich bin dafür — পক্ষে।",
+        "en": "She is for it."
+       },
+       "answer": true
+      },
+      {
+       "id": "l4-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "হের ক্রাউজে নিষেধের পক্ষে।",
+        "en": "Mr Krause is for the ban."
+       },
+       "explain": {
+        "bn": "unfair — বিপক্ষে।",
+        "en": "He finds it unfair — against."
+       },
+       "answer": false
+      },
+      {
+       "id": "l4-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আয়শা পুরোপুরি নিষেধের পক্ষে।",
+        "en": "Ayesha is for a complete ban."
+       },
+       "explain": {
+        "bn": "gegen ein komplettes Verbot — বিপক্ষে।",
+        "en": "Against a complete ban."
+       },
+       "answer": false
+      },
+      {
+       "id": "l4-6",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ইয়োনাস নিষেধের পক্ষে।",
+        "en": "Jonas is for the ban."
+       },
+       "explain": {
+        "bn": "Ich würde sofort zustimmen — পক্ষে।",
+        "en": "He would agree — for."
+       },
+       "answer": true
+      },
+      {
+       "id": "l4-7",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ফ্রাউ বেকার এখনই নিষেধের পক্ষে।",
+        "en": "Ms Becker is for a ban right now."
+       },
+       "explain": {
+        "bn": "darf man die Autos nicht verbieten — এখন বিপক্ষে।",
+        "en": "Against it for now."
+       },
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "l5",
+     "instructions": {
+      "bn": "একটা ভাষা স্কুলের নিয়ম পড়ুন আর প্রশ্নের উত্তর দিন।",
+      "en": "Read the rules of a language school and answer the questions."
+     },
+     "text": {
+      "target": "Teilnahmebedingungen – Sprachschule Lingua\nAnmeldung: Die Anmeldung ist erst gültig, wenn die Kursgebühr vollständig bezahlt ist. Die Zahlung in zwei Raten ist möglich, wenn der Kurs länger als acht Wochen dauert.\nRücktritt: Bis 14 Tage vor Kursbeginn können Sie kostenlos zurücktreten. Danach behalten wir 50 Prozent der Gebühr. Ab dem ersten Kurstag ist keine Rückzahlung möglich.\nFehlzeiten: Wer mehr als 20 Prozent des Unterrichts verpasst, bekommt am Ende keine Teilnahmebestätigung.\nKursausfall: Wenn weniger als sechs Personen angemeldet sind, kann der Kurs ausfallen. In diesem Fall bekommen Sie die ganze Gebühr zurück.",
+      "bn": "অংশগ্রহণের শর্ত – লিঙ্গুয়া ভাষা স্কুল\nভর্তি: কোর্সের ফি পুরোপুরি পরিশোধ হলে তবেই ভর্তি বৈধ। কোর্স আট সপ্তাহের বেশি হলে দুই কিস্তিতে দেওয়া যায়।\nনাম প্রত্যাহার: কোর্স শুরুর ১৪ দিন আগে পর্যন্ত বিনা খরচে নাম প্রত্যাহার করা যায়। এরপর আমরা ফির ৫০ শতাংশ রেখে দিই। কোর্সের প্রথম দিন থেকে কোনো টাকা ফেরত হয় না।\nঅনুপস্থিতি: যে ক্লাসের ২০ শতাংশের বেশি বাদ দেয়, সে শেষে অংশগ্রহণের সনদ পায় না।\nকোর্স বাতিল: ছয়জনের কম ভর্তি হলে কোর্স বাতিল হতে পারে। সেক্ষেত্রে পুরো ফি ফেরত দেওয়া হয়।",
+      "en": "Terms of participation – Lingua language school\nRegistration: registration is only valid once the course fee has been paid in full. Payment in two instalments is possible if the course lasts longer than eight weeks.\nWithdrawal: you can withdraw free of charge up to 14 days before the course starts. After that we keep 50 per cent of the fee. From the first day of the course no refund is possible.\nAbsences: anyone who misses more than 20 per cent of the lessons will not receive a certificate of attendance at the end.\nCourse cancellation: if fewer than six people have registered, the course may be cancelled. In this case you get the whole fee back."
+     },
+     "questions": [
+      {
+       "id": "l5-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ভর্তি কখন বৈধ?",
+        "en": "When is the registration valid?"
+       },
+       "explain": {
+        "bn": "wenn die Kursgebühr vollständig bezahlt ist।",
+        "en": "when the fee is paid in full."
+       },
+       "options": [
+        "nach dem Einstufungstest",
+        "wenn die Gebühr ganz bezahlt ist",
+        "am ersten Kurstag"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l5-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কোর্স শুরুর ১০ দিন আগে নাম প্রত্যাহার করলে কী হবে?",
+        "en": "What happens if you withdraw 10 days before the start?"
+       },
+       "explain": {
+        "bn": "১৪ দিনের পরে: ৫০ শতাংশ রেখে দেওয়া হয়।",
+        "en": "After the 14-day limit: 50 per cent is kept."
+       },
+       "options": [
+        "Man bekommt alles zurück.",
+        "Man bekommt die Hälfte zurück.",
+        "Man bekommt nichts zurück."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l5-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কখন অংশগ্রহণের সনদ পাওয়া যায় না?",
+        "en": "When do you not get a certificate of attendance?"
+       },
+       "explain": {
+        "bn": "mehr als 20 Prozent verpasst।",
+        "en": "if you miss more than 20 per cent."
+       },
+       "options": [
+        "wenn man die Prüfung nicht macht",
+        "wenn man mehr als 20 Prozent verpasst",
+        "wenn man in Raten zahlt"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "l5-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "কোর্স বাতিল হলে কী হয়?",
+        "en": "What happens if the course is cancelled?"
+       },
+       "explain": {
+        "bn": "die ganze Gebühr zurück।",
+        "en": "full refund."
+       },
+       "options": [
+        "Man bekommt die ganze Gebühr zurück.",
+        "Man bekommt 50 Prozent zurück.",
+        "Man muss einen anderen Kurs nehmen."
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hoeren",
+   "skill": "listening",
+   "minutes": 40,
+   "title": {
+    "bn": "শোনা",
+    "en": "Listening"
+   },
+   "parts": [
+    {
+     "id": "h1",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটা ছোট লেখা শুনবেন (ঘোষণা, রেডিও, ফোন মেসেজ)। প্রতিটা দুবার শোনা যাবে। প্রতিটা লেখার দুটো প্রশ্নের উত্তর দিন।",
+      "en": "You will hear five short texts (announcements, radio, phone messages). You hear each twice. Answer two questions about each text."
+     },
+     "questions": [
+      {
+       "id": "h1-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ১: ফোন মেসেজটা কে রেখেছেন?",
+        "en": "Text 1: who left the phone message?"
+       },
+       "explain": {
+        "bn": "Praxis Dr. Hartmann = ডাক্তারের চেম্বার।",
+        "en": "the doctor's surgery."
+       },
+       "tts": "Guten Tag, Frau Rahman, hier ist die Praxis Dr. Hartmann. Ihr Termin am Donnerstag um zehn Uhr muss leider ausfallen, weil die Ärztin krank ist. Wir können Ihnen Freitag um halb neun oder Montag um elf anbieten. Bitte rufen Sie uns zurück.",
+       "options": [
+        "eine Apotheke",
+        "eine Arztpraxis",
+        "ein Krankenhaus"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ১: ফ্রাউ রহমানকে কী করতে হবে?",
+        "en": "Text 1: what must Ms Rahman do?"
+       },
+       "explain": {
+        "bn": "Bitte rufen Sie uns zurück = ফোন করতে হবে।",
+        "en": "call back."
+       },
+       "tts": "Guten Tag, Frau Rahman, hier ist die Praxis Dr. Hartmann. Ihr Termin am Donnerstag um zehn Uhr muss leider ausfallen, weil die Ärztin krank ist. Wir können Ihnen Freitag um halb neun oder Montag um elf anbieten. Bitte rufen Sie uns zurück.",
+       "options": [
+        "am Donnerstag kommen",
+        "zurückrufen",
+        "eine E-Mail schreiben"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ২: কোন ট্রেন বাতিল?",
+        "en": "Text 2: which train is cancelled?"
+       },
+       "explain": {
+        "bn": "der Regionalexpress nach Koblenz।",
+        "en": "the regional express to Koblenz."
+       },
+       "tts": "Achtung, eine Durchsage zu Gleis 7: Der Regionalexpress nach Koblenz, planmäßige Abfahrt 14 Uhr 12, fällt heute aus. Reisende nach Koblenz nehmen bitte den Intercity um 14 Uhr 40 von Gleis 9.",
+       "options": [
+        "nach Köln",
+        "nach Koblenz",
+        "nach Kassel"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ২: যাত্রীদের কোন প্ল্যাটফর্মে যেতে হবে?",
+        "en": "Text 2: which platform should passengers go to?"
+       },
+       "explain": {
+        "bn": "von Gleis 9।",
+        "en": "platform 9."
+       },
+       "tts": "Achtung, eine Durchsage zu Gleis 7: Der Regionalexpress nach Koblenz, planmäßige Abfahrt 14 Uhr 12, fällt heute aus. Reisende nach Koblenz nehmen bitte den Intercity um 14 Uhr 40 von Gleis 9.",
+       "options": [
+        "Gleis 7",
+        "Gleis 9",
+        "Gleis 12"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৩: আগামীকালের আবহাওয়া কেমন হবে?",
+        "en": "Text 3: what will the weather be like tomorrow?"
+       },
+       "explain": {
+        "bn": "Regen und Wind, bis 8 Grad।",
+        "en": "rain and wind, up to 8 degrees."
+       },
+       "tts": "Und nun das Wetter für morgen: Im ganzen Land wird es regnerisch und windig, die Temperaturen erreichen höchstens acht Grad. Erst am Wochenende wird es freundlicher, mit Sonne und bis zu fünfzehn Grad.",
+       "options": [
+        "sonnig und warm",
+        "Regen und Wind",
+        "Schnee"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৩: কবে আবহাওয়া ভালো হবে?",
+        "en": "Text 3: when will the weather get better?"
+       },
+       "explain": {
+        "bn": "erst am Wochenende।",
+        "en": "only at the weekend."
+       },
+       "tts": "Und nun das Wetter für morgen: Im ganzen Land wird es regnerisch und windig, die Temperaturen erreichen höchstens acht Grad. Erst am Wochenende wird es freundlicher, mit Sonne und bis zu fünfzehn Grad.",
+       "options": [
+        "morgen Nachmittag",
+        "am Wochenende",
+        "nächste Woche"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-7",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৪: সুপারমার্কেটে আজ কী ছাড়?",
+        "en": "Text 4: what is on offer in the supermarket today?"
+       },
+       "explain": {
+        "bn": "alle Obst- und Gemüsesorten 30 Prozent billiger।",
+        "en": "all fruit and vegetables 30 % cheaper."
+       },
+       "tts": "Liebe Kundinnen und Kunden, heute bis 20 Uhr: Alle Obst- und Gemüsesorten sind 30 Prozent billiger. Und vergessen Sie nicht: Ab nächster Woche öffnen wir schon um sieben Uhr morgens.",
+       "options": [
+        "Fleisch",
+        "Obst und Gemüse",
+        "Getränke"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-8",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৪: আগামী সপ্তাহ থেকে কী বদলাবে?",
+        "en": "Text 4: what changes from next week?"
+       },
+       "explain": {
+        "bn": "Ab nächster Woche öffnen wir um sieben Uhr।",
+        "en": "it opens at seven."
+       },
+       "tts": "Liebe Kundinnen und Kunden, heute bis 20 Uhr: Alle Obst- und Gemüsesorten sind 30 Prozent billiger. Und vergessen Sie nicht: Ab nächster Woche öffnen wir schon um sieben Uhr morgens.",
+       "options": [
+        "Der Markt schließt früher.",
+        "Der Markt öffnet schon um sieben Uhr.",
+        "Der Markt ist sonntags offen."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-9",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৫: মারিয়া কেন ফোন করেছে?",
+        "en": "Text 5: why did Maria call?"
+       },
+       "explain": {
+        "bn": "Kino heute ausfallen, sie muss arbeiten।",
+        "en": "the cinema plan is off; she has to work."
+       },
+       "tts": "Hallo Rafi, hier ist Maria. Leider klappt es heute Abend mit dem Kino nicht, ich muss für eine Kollegin die Spätschicht übernehmen. Hast du am Samstag Zeit? Dann können wir den neuen Film sehen und danach essen gehen.",
+       "options": [
+        "Sie ist krank.",
+        "Sie muss arbeiten.",
+        "Sie hat keine Lust."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h1-10",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "লেখা ৫: মারিয়া কী প্রস্তাব করছে?",
+        "en": "Text 5: what does Maria suggest?"
+       },
+       "explain": {
+        "bn": "am Samstag Kino und danach essen।",
+        "en": "cinema on Saturday and then a meal."
+       },
+       "tts": "Hallo Rafi, hier ist Maria. Leider klappt es heute Abend mit dem Kino nicht, ich muss für eine Kollegin die Spätschicht übernehmen. Hast du am Samstag Zeit? Dann können wir den neuen Film sehen und danach essen gehen.",
+       "options": [
+        "am Sonntag zu Hause kochen",
+        "am Samstag Kino und essen",
+        "nächste Woche telefonieren"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "plays": 1,
+     "instructions": {
+      "bn": "একটা জাদুঘর ভ্রমণে গাইডের কথা শুনবেন। একবার শোনা যাবে। প্রশ্নের উত্তর দিন।",
+      "en": "You will hear a guide on a museum tour. You hear it once. Answer the questions."
+     },
+     "questions": [
+      {
+       "id": "h2-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "গাইডেড ট্যুর কতক্ষণ চলবে?",
+        "en": "How long does the tour last?"
+       },
+       "explain": {
+        "bn": "etwa anderthalb Stunden।",
+        "en": "about one and a half hours."
+       },
+       "tts": "Herzlich willkommen im Haus der Geschichte! Unsere Führung dauert etwa anderthalb Stunden. Wir beginnen im Erdgeschoss mit der Zeit nach dem Krieg.",
+       "options": [
+        "eine halbe Stunde",
+        "anderthalb Stunden",
+        "drei Stunden"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h2-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "কোথায় ট্যুর শুরু হবে?",
+        "en": "Where does the tour start?"
+       },
+       "explain": {
+        "bn": "im Erdgeschoss।",
+        "en": "on the ground floor."
+       },
+       "tts": "Herzlich willkommen im Haus der Geschichte! Unsere Führung dauert etwa anderthalb Stunden. Wir beginnen im Erdgeschoss mit der Zeit nach dem Krieg.",
+       "options": [
+        "im Erdgeschoss",
+        "im ersten Stock",
+        "im Garten"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "h2-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "কোথায় ছবি তোলা যাবে না?",
+        "en": "Where may you not take photos?"
+       },
+       "explain": {
+        "bn": "in der Ausstellung im zweiten Stock।",
+        "en": "in the exhibition on the second floor."
+       },
+       "tts": "Fotografieren ist überall erlaubt, nur nicht in der Sonderausstellung im zweiten Stock, weil die Bilder dort sehr empfindlich sind.",
+       "options": [
+        "im Erdgeschoss",
+        "im zweiten Stock",
+        "im Café"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h2-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ব্যাগ কোথায় রাখতে হবে?",
+        "en": "Where must you leave your bags?"
+       },
+       "explain": {
+        "bn": "in den Schließfächern neben der Kasse।",
+        "en": "in the lockers next to the ticket desk."
+       },
+       "tts": "Große Taschen und Rucksäcke lassen Sie bitte in den Schließfächern neben der Kasse. Dafür brauchen Sie eine Ein-Euro-Münze.",
+       "options": [
+        "an der Garderobe",
+        "in den Schließfächern neben der Kasse",
+        "im Bus"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h2-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ট্যুরের পরে কী করা যায়?",
+        "en": "What can you do after the tour?"
+       },
+       "explain": {
+        "bn": "im Restaurant des Museums günstiger essen।",
+        "en": "eat in the museum restaurant with a discount."
+       },
+       "tts": "Nach der Führung können Sie im Restaurant des Museums mit Ihrer Eintrittskarte zehn Prozent günstiger essen und trinken.",
+       "options": [
+        "einen Film sehen",
+        "im Restaurant günstiger essen",
+        "ein Buch kaufen"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "plays": 1,
+     "instructions": {
+      "bn": "দুই বন্ধু ট্রেনে কথা বলছে। একবার শোনা যাবে। প্রতিটি প্রশ্নের সঠিক উত্তর বেছে নিন।",
+      "en": "Two friends are talking on the train. You hear it once. Choose the correct answer to each question."
+     },
+     "questions": [
+      {
+       "id": "h3-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ইমরান কোথা থেকে ফিরছেন?",
+        "en": "Where is Imran coming back from?"
+       },
+       "explain": {
+        "bn": "aus Hamburg, vom Vorstellungsgespräch।",
+        "en": "from a job interview in Hamburg."
+       },
+       "tts": "Na, Imran, wie war dein Vorstellungsgespräch in Hamburg? – Ehrlich gesagt, ich bin ganz zufrieden. Das Gespräch hat fast zwei Stunden gedauert.",
+       "options": [
+        "aus dem Urlaub",
+        "von einem Vorstellungsgespräch",
+        "von seiner Familie"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ইন্টারভিউ কতক্ষণ চলেছে?",
+        "en": "How long did the interview last?"
+       },
+       "explain": {
+        "bn": "fast zwei Stunden।",
+        "en": "almost two hours."
+       },
+       "tts": "Na, Imran, wie war dein Vorstellungsgespräch in Hamburg? – Ehrlich gesagt, ich bin ganz zufrieden. Das Gespräch hat fast zwei Stunden gedauert.",
+       "options": [
+        "eine halbe Stunde",
+        "fast zwei Stunden",
+        "einen ganzen Tag"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "চাকরিটা কোন ধরনের?",
+        "en": "What kind of job is it?"
+       },
+       "explain": {
+        "bn": "Logistik, Lager organisieren।",
+        "en": "logistics, organising a warehouse."
+       },
+       "tts": "Es ist eine Stelle in der Logistik. Ich soll das Lager organisieren und ein kleines Team leiten.",
+       "options": [
+        "Koch",
+        "Logistik und Lager",
+        "Verkäufer"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ইমরানের কোন বিষয়ে চিন্তা?",
+        "en": "What is Imran worried about?"
+       },
+       "explain": {
+        "bn": "die Wohnungssuche in Hamburg।",
+        "en": "finding a flat in Hamburg."
+       },
+       "tts": "Das Einzige, was mir Sorgen macht, ist die Wohnungssuche. In Hamburg sind die Mieten sehr hoch, und es gibt kaum freie Wohnungen.",
+       "options": [
+        "das Gehalt",
+        "die Wohnungssuche",
+        "die Kollegen"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "মিনা কী প্রস্তাব দিচ্ছেন?",
+        "en": "What does Mina suggest?"
+       },
+       "explain": {
+        "bn": "bei ihrem Cousin wohnen, am Anfang।",
+        "en": "stay with her cousin at first."
+       },
+       "tts": "Mein Cousin wohnt in Hamburg und hat ein freies Zimmer. Am Anfang könntest du bei ihm wohnen, bis du etwas findest.",
+       "options": [
+        "ein Hotel buchen",
+        "bei ihrem Cousin wohnen",
+        "täglich pendeln"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "কোম্পানি কবে সিদ্ধান্ত জানাবে?",
+        "en": "When will the company decide?"
+       },
+       "explain": {
+        "bn": "bis Ende nächster Woche।",
+        "en": "by the end of next week."
+       },
+       "tts": "Die Firma will sich bis Ende nächster Woche entscheiden. Dann muss ich schnell sein, weil ich im April anfangen soll.",
+       "options": [
+        "morgen",
+        "bis Ende nächster Woche",
+        "im April"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h3-7",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "চাকরি পেলে ইমরান কবে শুরু করবেন?",
+        "en": "When would Imran start if he gets the job?"
+       },
+       "explain": {
+        "bn": "im April।",
+        "en": "in April."
+       },
+       "tts": "Die Firma will sich bis Ende nächster Woche entscheiden. Dann muss ich schnell sein, weil ich im April anfangen soll.",
+       "options": [
+        "im Februar",
+        "im März",
+        "im April"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "plays": 2,
+     "instructions": {
+      "bn": "রেডিওতে একটা আলোচনা শুনবেন: „কাজ আর পরিবার — দুটো একসাথে কীভাবে?“ উপস্থাপক কথা বলছেন ফ্রাউ ইলমাজ (দুই সন্তানের মা, নার্স) আর হের ভাগনারের (একটা কোম্পানির প্রধান) সাথে। দুবার শোনা যাবে।",
+      "en": "You will hear a radio discussion: \"Work and family — how do they fit together?\" The presenter talks to Ms Yilmaz (mother of two, nurse) and Mr Wagner (head of a company). You hear it twice."
+     },
+     "questions": [
+      {
+       "id": "h4-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ফ্রাউ ইলমাজের সবচেয়ে বড় সমস্যা কী?",
+        "en": "What is Ms Yilmaz's biggest problem?"
+       },
+       "explain": {
+        "bn": "Schichtdienst und Kita-Zeiten passen nicht।",
+        "en": "shift work and nursery hours don't fit."
+       },
+       "tts": "Frau Yilmaz, was ist für Sie am schwierigsten? – Ganz klar: Ich arbeite im Schichtdienst, aber die Kita schließt um halb fünf. Das passt einfach nicht zusammen.",
+       "options": [
+        "das Gehalt",
+        "Schichtdienst und Kita-Zeiten",
+        "der lange Weg"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "হের ভাগনারের কোম্পানি কী সুযোগ দেয়?",
+        "en": "What does Mr Wagner's company offer?"
+       },
+       "explain": {
+        "bn": "flexible Arbeitszeiten und Homeoffice।",
+        "en": "flexible hours and working from home."
+       },
+       "tts": "Herr Wagner, was tun Sie in Ihrer Firma? – Bei uns können alle ihre Arbeitszeit flexibel planen, und zwei Tage pro Woche ist Homeoffice möglich.",
+       "options": [
+        "eine eigene Kita",
+        "flexible Zeiten und Homeoffice",
+        "mehr Urlaub"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "হের ভাগনার কেন এটা করেন?",
+        "en": "Why does Mr Wagner do this?"
+       },
+       "explain": {
+        "bn": "sonst verliert er gute Mitarbeiter।",
+        "en": "otherwise he loses good staff."
+       },
+       "tts": "Das mache ich nicht nur aus Freundlichkeit. Wenn ich das nicht anbiete, verliere ich gute Mitarbeiter an andere Firmen.",
+       "options": [
+        "weil es Gesetz ist",
+        "damit er gute Mitarbeiter behält",
+        "weil es billiger ist"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ফ্রাউ ইলমাজের মতে হাসপাতালে কী সম্ভব নয়?",
+        "en": "According to Ms Yilmaz, what isn't possible in a hospital?"
+       },
+       "explain": {
+        "bn": "Homeoffice geht in der Pflege nicht।",
+        "en": "working from home isn't possible in care."
+       },
+       "tts": "Das klingt schön, aber in der Pflege geht Homeoffice natürlich nicht. Ich kann Patienten nicht von zu Hause versorgen.",
+       "options": [
+        "Teilzeit",
+        "Homeoffice",
+        "Nachtschicht"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ফ্রাউ ইলমাজ কী চান?",
+        "en": "What does Ms Yilmaz want?"
+       },
+       "explain": {
+        "bn": "Kitas mit längeren Öffnungszeiten।",
+        "en": "nurseries with longer opening hours."
+       },
+       "tts": "Was ich mir wünsche, sind Kitas mit längeren Öffnungszeiten, vielleicht bis acht Uhr abends, gerade für Eltern im Schichtdienst.",
+       "options": [
+        "mehr Geld",
+        "Kitas mit längeren Öffnungszeiten",
+        "weniger Arbeit"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "হের ভাগনার কোন বিষয়ে একমত?",
+        "en": "What does Mr Wagner agree with?"
+       },
+       "explain": {
+        "bn": "Da stimme ich Ihnen zu — längere Kita-Zeiten।",
+        "en": "longer nursery hours."
+       },
+       "tts": "Da stimme ich Ihnen zu. Die Städte müssten mehr Geld in Kitas investieren, das hilft am Ende auch der Wirtschaft.",
+       "options": [
+        "weniger Steuern",
+        "längere Kita-Zeiten",
+        "mehr Homeoffice in der Pflege"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-7",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "ফ্রাউ ইলমাজের স্বামী কীভাবে সাহায্য করেন?",
+        "en": "How does Ms Yilmaz's husband help?"
+       },
+       "explain": {
+        "bn": "er arbeitet Teilzeit।",
+        "en": "he works part-time."
+       },
+       "tts": "Zum Glück arbeitet mein Mann seit letztem Jahr Teilzeit. Er holt die Kinder ab, wenn ich Spätschicht habe.",
+       "options": [
+        "Er kocht jeden Tag.",
+        "Er arbeitet Teilzeit und holt die Kinder ab.",
+        "Er arbeitet nachts."
+       ],
+       "answer": 1
+      },
+      {
+       "id": "h4-8",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "prompt": {
+        "bn": "উপস্থাপকের শেষ কথা কী?",
+        "en": "What is the presenter's final point?"
+       },
+       "explain": {
+        "bn": "eine gute Lösung braucht Firmen, Städte und Familien।",
+        "en": "a good solution needs companies, cities and families."
+       },
+       "tts": "Vielen Dank Ihnen beiden. Wir sehen: Eine gute Lösung braucht die Firmen, die Städte und die Familien zusammen.",
+       "options": [
+        "Nur die Firmen müssen etwas tun.",
+        "Alle müssen zusammen eine Lösung finden.",
+        "Es gibt keine Lösung."
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreiben",
+   "skill": "writing",
+   "minutes": 60,
+   "title": {
+    "bn": "লেখা",
+    "en": "Writing"
+   },
+   "parts": [
+    {
+     "id": "s1",
+     "instructions": {
+      "bn": "একটা ব্যক্তিগত ইমেইল লিখুন (প্রায় ৮০ শব্দ)। তিনটা বিষয়ই লিখুন।",
+      "en": "Write a personal email (about 80 words). Cover all three points."
+     },
+     "task": {
+      "bn": "আপনি গত সপ্তাহে নতুন বাসায় উঠেছেন। আপনার বন্ধু কামাল তখন সাহায্য করতে পারেননি। তাঁকে লিখুন: (১) নতুন বাসাটা কেমন আর আগের চেয়ে কী ভালো, (২) বাসা বদলের দিন কী হয়েছিল, (৩) তাঁকে একটা ছোট উৎসবে দাওয়াত দিন আর দিন-সময় প্রস্তাব করুন।",
+      "en": "You moved into a new flat last week. Your friend Kamal couldn't help at the time. Write to him: (1) what the new flat is like and what is better than before, (2) what happened on moving day, (3) invite him to a small party and suggest a day and time."
+     },
+     "min_words": 80,
+     "checks": [
+      {
+       "any": [
+        "wohnung",
+        "zimmer",
+        "balkon",
+        "größer",
+        "heller",
+        "ruhiger"
+       ],
+       "bn": "নতুন বাসার বর্ণনা দিয়েছেন",
+       "en": "You described the new flat"
+      },
+      {
+       "any": [
+        "umzug",
+        "umgezogen",
+        "getragen",
+        "kartons",
+        "geholfen"
+       ],
+       "bn": "বাসা বদলের দিনের কথা লিখেছেন",
+       "en": "You wrote about moving day"
+      },
+      {
+       "any": [
+        "einladen",
+        "einladung",
+        "party",
+        "feier",
+        "kommst du",
+        "hast du zeit"
+       ],
+       "bn": "দাওয়াত দিয়েছেন",
+       "en": "You invited him"
+      },
+      {
+       "any": [
+        "samstag",
+        "sonntag",
+        "freitag",
+        "uhr",
+        "abend"
+       ],
+       "bn": "দিন/সময় প্রস্তাব করেছেন",
+       "en": "You suggested a day or time"
+      }
+     ],
+     "model": {
+      "target": "Lieber Kamal, endlich wohne ich in der neuen Wohnung! Sie hat drei Zimmer und einen Balkon, und sie ist viel heller und ruhiger als die alte. Der Umzug war anstrengend: Der Aufzug war kaputt, deshalb mussten wir alle Kartons in den vierten Stock tragen. Zum Glück haben mir zwei Kollegen geholfen. Am Samstag, den 12., möchte ich eine kleine Einweihungsparty machen. Hast du ab 19 Uhr Zeit? Ich koche Biryani! Viele Grüße, Arif",
+      "bn": "প্রিয় কামাল, অবশেষে আমি নতুন বাসায় থাকছি! এতে তিনটা রুম আর একটা বারান্দা আছে, আর এটা পুরোনোটার চেয়ে অনেক বেশি আলো-ঝলমলে আর শান্ত। বাসা বদলটা ক্লান্তিকর ছিল: লিফট নষ্ট ছিল, তাই সব কার্টন পাঁচতলায় বয়ে নিতে হয়েছে। ভাগ্য ভালো, দুজন সহকর্মী আমাকে সাহায্য করেছেন। শনিবার, ১২ তারিখে আমি একটা ছোট গৃহপ্রবেশের পার্টি করতে চাই। তোমার কি ১৯টা থেকে সময় হবে? আমি বিরিয়ানি রাঁধব! শুভেচ্ছা, আরিফ",
+      "en": "Dear Kamal, at last I'm living in the new flat! It has three rooms and a balcony, and it is much brighter and quieter than the old one. The move was exhausting: the lift was broken, so we had to carry all the boxes up to the fourth floor. Luckily two colleagues helped me. On Saturday the 12th I'd like to have a small housewarming party. Are you free from 7 pm? I'm cooking biryani! Best wishes, Arif"
+     }
+    },
+    {
+     "id": "s2",
+     "instructions": {
+      "bn": "একটা অনলাইন আলোচনায় আপনার মত লিখুন (প্রায় ৮০ শব্দ)।",
+      "en": "Write your opinion in an online discussion (about 80 words)."
+     },
+     "task": {
+      "bn": "একটা টিভি অনুষ্ঠানের অতিথি বইয়ের পাতায় প্রশ্ন: „শিশুদের কি স্কুলে প্রতিদিন এক ঘণ্টা খেলাধুলা করা উচিত?“ আপনার মত লিখুন: পক্ষে বা বিপক্ষে যুক্তি, নিজের অভিজ্ঞতা, আর আপনার উপসংহার।",
+      "en": "A TV programme's guestbook asks: \"Should children do one hour of sport at school every day?\" Write your opinion: arguments for or against, your own experience, and your conclusion."
+     },
+     "min_words": 80,
+     "checks": [
+      {
+       "any": [
+        "meiner meinung nach",
+        "ich finde",
+        "ich bin dafür",
+        "ich bin dagegen"
+       ],
+       "bn": "নিজের মত বলেছেন",
+       "en": "You gave your opinion"
+      },
+      {
+       "any": [
+        "weil",
+        "denn",
+        "deshalb"
+       ],
+       "bn": "যুক্তি দিয়েছেন",
+       "en": "You gave reasons"
+      },
+      {
+       "any": [
+        "als ich",
+        "in meiner schule",
+        "mein sohn",
+        "meine tochter",
+        "bei uns"
+       ],
+       "bn": "নিজের অভিজ্ঞতা লিখেছেন",
+       "en": "You wrote about your experience"
+      },
+      {
+       "any": [
+        "andererseits",
+        "aber",
+        "allerdings"
+       ],
+       "bn": "অন্য দিকটা দেখেছেন",
+       "en": "You considered the other side"
+      }
+     ],
+     "model": {
+      "target": "Meiner Meinung nach ist eine Stunde Sport pro Tag eine sehr gute Idee. Viele Kinder sitzen heute stundenlang vor dem Bildschirm und bewegen sich zu wenig. Wer Sport macht, kann sich danach besser konzentrieren. Als ich in Bangladesch zur Schule ging, haben wir jeden Tag in der Pause Cricket gespielt, und das war für mich die schönste Zeit. Andererseits haben die Schulen oft zu wenig Lehrer und keine Sporthalle. Deshalb müsste der Staat zuerst mehr Geld investieren.",
+      "bn": "আমার মতে প্রতিদিন এক ঘণ্টা খেলাধুলা খুব ভালো ধারণা। আজকাল অনেক বাচ্চা ঘণ্টার পর ঘণ্টা স্ক্রিনের সামনে বসে থাকে আর খুব কম নড়াচড়া করে। যে খেলাধুলা করে, সে পরে ভালো মনোযোগ দিতে পারে। আমি যখন বাংলাদেশে স্কুলে পড়তাম, আমরা প্রতিদিন বিরতিতে ক্রিকেট খেলতাম, আর সেটা আমার সবচেয়ে সুন্দর সময় ছিল। অন্যদিকে স্কুলগুলোতে প্রায়ই শিক্ষক কম আর খেলার হল নেই। তাই সরকারকে আগে আরও টাকা বিনিয়োগ করতে হবে।",
+      "en": "In my opinion an hour of sport a day is a very good idea. Many children today sit in front of a screen for hours and move too little. People who do sport can concentrate better afterwards. When I went to school in Bangladesh, we played cricket every day in the break, and that was the best time for me. On the other hand, schools often have too few teachers and no sports hall. So the state would first have to invest more money."
+     }
+    },
+    {
+     "id": "s3",
+     "instructions": {
+      "bn": "একটা আনুষ্ঠানিক ছোট ইমেইল লিখুন (প্রায় ৪০ শব্দ)।",
+      "en": "Write a short formal email (about 40 words)."
+     },
+     "task": {
+      "bn": "আপনার জার্মান কোর্সের শিক্ষিকা ফ্রাউ ব্রাউন আগামী সপ্তাহে আপনার সাথে একটা আলোচনার সময় ঠিক করেছিলেন। আপনি যেতে পারবেন না। তাঁকে লিখুন: দুঃখ প্রকাশ, কারণ, আর নতুন একটা সময় প্রস্তাব।",
+      "en": "Your German teacher Ms Braun arranged a meeting with you next week. You can't go. Write to her: apologise, give the reason, and suggest a new time."
+     },
+     "min_words": 40,
+     "checks": [
+      {
+       "any": [
+        "sehr geehrte"
+       ],
+       "bn": "সম্মানসূচক সম্বোধন",
+       "en": "Formal greeting"
+      },
+      {
+       "any": [
+        "leider",
+        "tut mir leid",
+        "entschuldigen"
+       ],
+       "bn": "দুঃখ প্রকাশ করেছেন",
+       "en": "You apologised"
+      },
+      {
+       "any": [
+        "weil",
+        "denn"
+       ],
+       "bn": "কারণ লিখেছেন",
+       "en": "You gave a reason"
+      },
+      {
+       "any": [
+        "montag",
+        "dienstag",
+        "mittwoch",
+        "donnerstag",
+        "freitag",
+        "uhr",
+        "möglich"
+       ],
+       "bn": "নতুন সময় প্রস্তাব করেছেন",
+       "en": "You suggested a new time"
+      },
+      {
+       "any": [
+        "freundlichen grüßen"
+       ],
+       "bn": "ভদ্র সমাপ্তি",
+       "en": "Polite closing"
+      }
+     ],
+     "model": {
+      "target": "Sehr geehrte Frau Braun, leider kann ich am Dienstag nicht zu unserem Gespräch kommen, weil ich an diesem Tag zur Ausländerbehörde muss. Wäre es auch am Donnerstag nach dem Unterricht möglich? Vielen Dank für Ihr Verständnis. Mit freundlichen Grüßen, Mehedi Hasan",
+      "bn": "সম্মানিত ফ্রাউ ব্রাউন, দুঃখিত, মঙ্গলবার আমি আমাদের আলোচনায় আসতে পারব না, কারণ সেদিন আমাকে বিদেশি নাগরিক অফিসে যেতে হবে। বৃহস্পতিবার ক্লাসের পরে কি সম্ভব হবে? বোঝার জন্য অনেক ধন্যবাদ। শুভেচ্ছাসহ, মেহেদী হাসান",
+      "en": "Dear Ms Braun, unfortunately I can't come to our meeting on Tuesday because I have to go to the immigration office that day. Would Thursday after class also be possible? Thank you for your understanding. Kind regards, Mehedi Hasan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sprechen",
+   "skill": "speaking",
+   "minutes": 15,
+   "title": {
+    "bn": "বলা",
+    "en": "Speaking"
+   },
+   "parts": [
+    {
+     "id": "k1",
+     "instructions": {
+      "bn": "একসাথে কিছু পরিকল্পনা করুন। সঙ্গীর সাথে প্রস্তাব দিন, প্রস্তাবে সাড়া দিন, আর একসাথে সিদ্ধান্ত নিন।",
+      "en": "Plan something together. Make suggestions with your partner, respond to suggestions and decide together."
+     },
+     "task": {
+      "bn": "আপনার কোর্সের একজন সহপাঠী হাসপাতালে আছেন। আপনারা একসাথে তাঁকে দেখতে যেতে চান। পরিকল্পনা করুন: কখন যাবেন? কী উপহার নেবেন? কীভাবে যাবেন? আর কে কে যাবে?",
+      "en": "A classmate from your course is in hospital. You want to visit together. Plan: when will you go? What present will you take? How will you get there? Who else will come?"
+     },
+     "checks": [
+      {
+       "any": [
+        "wie wäre es",
+        "wir könnten",
+        "ich schlage vor",
+        "sollen wir"
+       ],
+       "bn": "প্রস্তাব দিয়েছেন",
+       "en": "You made suggestions"
+      },
+      {
+       "any": [
+        "gute idee",
+        "einverstanden",
+        "das geht leider nicht",
+        "lieber"
+       ],
+       "bn": "প্রস্তাবে সাড়া দিয়েছেন",
+       "en": "You responded to suggestions"
+      },
+      {
+       "any": [
+        "blumen",
+        "geschenk",
+        "buch",
+        "schokolade",
+        "obst"
+       ],
+       "bn": "উপহারের কথা বলেছেন",
+       "en": "You talked about a present"
+      },
+      {
+       "any": [
+        "uhr",
+        "samstag",
+        "sonntag",
+        "nachmittag",
+        "besuchszeit"
+       ],
+       "bn": "সময়ের কথা বলেছেন",
+       "en": "You talked about the time"
+      }
+     ],
+     "model": {
+      "target": "Wie wäre es, wenn wir am Samstag zu Nadia ins Krankenhaus fahren? Die Besuchszeit ist von zwei bis sieben. – Gute Idee, aber am Samstag arbeite ich bis drei. Können wir um vier Uhr gehen? – Einverstanden. Was nehmen wir mit? Blumen sind im Krankenhaus manchmal nicht erlaubt. – Dann kaufen wir lieber Obst und ein Buch. Wir könnten mit dem Bus fahren, die Linie 5 hält direkt vor dem Krankenhaus. – Super, und ich frage noch Karim, ob er mitkommt.",
+      "bn": "শনিবার আমরা হাসপাতালে নাদিয়াকে দেখতে গেলে কেমন হয়? দেখা করার সময় দুইটা থেকে সাতটা। – ভালো প্রস্তাব, কিন্তু শনিবার আমি তিনটা পর্যন্ত কাজ করি। চারটায় যেতে পারি? – রাজি। কী নিয়ে যাব? হাসপাতালে মাঝে মাঝে ফুল নেওয়া নিষেধ। – তাহলে বরং ফল আর একটা বই কিনি। আমরা বাসে যেতে পারি, ৫ নম্বর লাইন হাসপাতালের ঠিক সামনে থামে। – দারুণ, আর আমি করিমকেও জিজ্ঞেস করি সে আসবে কিনা।",
+      "en": "How about going to see Nadia in hospital on Saturday? Visiting hours are from two to seven. – Good idea, but on Saturday I work until three. Can we go at four? – Agreed. What shall we take? Flowers are sometimes not allowed in hospital. – Then let's buy fruit and a book instead. We could take the bus; line 5 stops right in front of the hospital. – Great, and I'll ask Karim whether he's coming too."
+     }
+    },
+    {
+     "id": "k2",
+     "instructions": {
+      "bn": "একটা বিষয় উপস্থাপন করুন (প্রায় ৩–৪ মিনিট): বিষয়ের পরিচয়, নিজের অভিজ্ঞতা, আপনার দেশের পরিস্থিতি, সুবিধা-অসুবিধা আর আপনার মত, শেষে উপসংহার।",
+      "en": "Present a topic (about 3–4 minutes): introduce the topic, your own experience, the situation in your country, pros and cons with your opinion, and a conclusion."
+     },
+     "task": {
+      "bn": "বিষয়: „অনলাইনে কেনাকাটা — ভালো না খারাপ?“ উপস্থাপনার কাঠামো: (১) বিষয়ের পরিচয়, (২) আপনার নিজের অভিজ্ঞতা, (৩) বাংলাদেশে পরিস্থিতি, (৪) সুবিধা ও অসুবিধা, (৫) উপসংহার আর ধন্যবাদ।",
+      "en": "Topic: \"Online shopping — good or bad?\" Structure of the presentation: (1) introduce the topic, (2) your own experience, (3) the situation in Bangladesh, (4) advantages and disadvantages, (5) conclusion and thanks."
+     },
+     "checks": [
+      {
+       "any": [
+        "mein thema",
+        "ich spreche über",
+        "heute möchte ich"
+       ],
+       "bn": "বিষয়ের পরিচয় দিয়েছেন",
+       "en": "You introduced the topic"
+      },
+      {
+       "any": [
+        "ich kaufe",
+        "ich habe",
+        "meine erfahrung"
+       ],
+       "bn": "নিজের অভিজ্ঞতা বলেছেন",
+       "en": "You talked about your own experience"
+      },
+      {
+       "any": [
+        "in bangladesch",
+        "bei uns"
+       ],
+       "bn": "দেশের পরিস্থিতি বলেছেন",
+       "en": "You described the situation in your country"
+      },
+      {
+       "any": [
+        "vorteil",
+        "nachteil",
+        "einerseits",
+        "andererseits"
+       ],
+       "bn": "সুবিধা-অসুবিধা বলেছেন",
+       "en": "You named pros and cons"
+      },
+      {
+       "any": [
+        "zum schluss",
+        "zusammenfassend",
+        "vielen dank"
+       ],
+       "bn": "উপসংহার দিয়েছেন",
+       "en": "You gave a conclusion"
+      }
+     ],
+     "model": {
+      "target": "Heute möchte ich über das Thema Online-Einkaufen sprechen. Ich selbst kaufe vor allem Kleidung und Bücher online, weil es bequem ist und ich keine Zeit verliere. In Bangladesch kaufen inzwischen auch viele Menschen online ein, man bezahlt oft bei der Lieferung bar oder mit dem Handy. Ein Vorteil ist, dass man Preise schnell vergleichen kann. Ein Nachteil ist, dass kleine Geschäfte Kunden verlieren und dass es viel Verpackungsmüll gibt. Zum Schluss: Ich finde Online-Einkaufen praktisch, aber man sollte auch die Läden in der Nähe unterstützen. Vielen Dank fürs Zuhören.",
+      "bn": "আজ আমি অনলাইনে কেনাকাটা বিষয়ে কথা বলতে চাই। আমি নিজে বিশেষ করে কাপড় আর বই অনলাইনে কিনি, কারণ এটা আরামদায়ক আর সময় নষ্ট হয় না। বাংলাদেশেও এখন অনেকে অনলাইনে কেনাকাটা করেন, প্রায়ই পণ্য হাতে পেয়ে নগদে বা মোবাইলে টাকা দেওয়া হয়। একটা সুবিধা হলো দ্রুত দাম তুলনা করা যায়। একটা অসুবিধা হলো ছোট দোকানগুলো গ্রাহক হারায় আর অনেক মোড়কের ময়লা হয়। উপসংহারে: আমার মতে অনলাইনে কেনাকাটা কাজের, তবে কাছের দোকানগুলোকেও সমর্থন করা উচিত। শোনার জন্য অনেক ধন্যবাদ।",
+      "en": "Today I would like to talk about online shopping. I myself mainly buy clothes and books online because it's convenient and I don't lose time. In Bangladesh many people now shop online too; you often pay cash on delivery or by phone. One advantage is that you can compare prices quickly. One disadvantage is that small shops lose customers and that there is a lot of packaging waste. To conclude: I find online shopping practical, but we should also support the shops nearby. Thank you for listening."
+     }
+    },
+    {
+     "id": "k3",
+     "instructions": {
+      "bn": "সঙ্গীর উপস্থাপনার পরে প্রতিক্রিয়া দিন আর একটা প্রশ্ন করুন; তারপর আপনার উপস্থাপনা নিয়ে করা প্রশ্নের উত্তর দিন।",
+      "en": "After your partner's presentation, give feedback and ask a question; then answer a question about your own presentation."
+     },
+     "task": {
+      "bn": "আপনার সঙ্গী „ঘরে বসে কাজ (Homeoffice)“ নিয়ে উপস্থাপনা করেছেন। (১) তাঁর উপস্থাপনা নিয়ে একটা ছোট প্রতিক্রিয়া দিন, (২) একটা প্রশ্ন করুন, (৩) আপনাকে করা এই প্রশ্নের উত্তর দিন: „আপনি নিজে কি অনলাইনে খাবার অর্ডার করেন?“",
+      "en": "Your partner gave a presentation on \"working from home\". (1) Give short feedback on the presentation, (2) ask a question, (3) answer this question put to you: \"Do you yourself order food online?\""
+     },
+     "checks": [
+      {
+       "any": [
+        "vielen dank",
+        "interessant",
+        "gut gefallen"
+       ],
+       "bn": "প্রতিক্রিয়া দিয়েছেন",
+       "en": "You gave feedback"
+      },
+      {
+       "any": [
+        "?"
+       ],
+       "bn": "প্রশ্ন করেছেন",
+       "en": "You asked a question"
+      },
+      {
+       "any": [
+        "essen",
+        "bestelle",
+        "bestellt",
+        "lieferung"
+       ],
+       "bn": "খাবার অর্ডারের প্রশ্নের উত্তর দিয়েছেন",
+       "en": "You answered the question about ordering food"
+      }
+     ],
+     "model": {
+      "target": "Vielen Dank für deinen Vortrag, das Thema finde ich sehr interessant. Besonders gut hat mir dein Beispiel mit dem kleinen Kind gefallen. Ich habe eine Frage: Fühlst du dich im Homeoffice nicht manchmal allein? – Zu deiner Frage: Ja, ich bestelle manchmal Essen online, vor allem am Wochenende, wenn ich müde bin. Aber meistens koche ich selbst, weil es billiger und gesünder ist.",
+      "bn": "তোমার উপস্থাপনার জন্য অনেক ধন্যবাদ, বিষয়টা আমার খুব আকর্ষণীয় লেগেছে। বিশেষ করে ছোট বাচ্চার উদাহরণটা আমার খুব ভালো লেগেছে। আমার একটা প্রশ্ন আছে: বাসা থেকে কাজ করার সময় কি মাঝে মাঝে একা লাগে না? – তোমার প্রশ্নের উত্তরে: হ্যাঁ, আমি মাঝে মাঝে অনলাইনে খাবার অর্ডার করি, বিশেষ করে সপ্তাহান্তে, যখন ক্লান্ত থাকি। তবে বেশির ভাগ সময় নিজেই রাঁধি, কারণ এটা সস্তা আর স্বাস্থ্যকর।",
+      "en": "Thank you for your presentation; I find the topic very interesting. I especially liked your example with the small child. I have a question: don't you sometimes feel alone when working from home? – To your question: yes, I sometimes order food online, especially at weekends when I'm tired. But mostly I cook myself because it's cheaper and healthier."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1882 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 9,
+ "id": "de-b1-u09",
+ "version": 1,
+ "title": {
+  "bn": "শেখা, প্রশিক্ষণ আর পড়াশোনা",
+  "en": "Learning, training and studying"
+ },
+ "can_do": {
+  "bn": "জার্মানির শিক্ষা ও প্রশিক্ষণ ব্যবস্থা (Ausbildung, Studium, Weiterbildung) নিয়ে কথা বলতে পারবেন; নিজের শেখার কৌশল আর লক্ষ্য বলতে পারবেন; um … zu আর damit দিয়ে উদ্দেশ্য বোঝাতে পারবেন; কোর্সের তথ্য জানতে ইমেইল লিখতে পারবেন।",
+  "en": "Talk about Germany's education and training system (Ausbildung, Studium, Weiterbildung); describe your learning strategies and goals; express purpose with um … zu and damit; write an email asking for course information."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শিক্ষা ব্যবস্থা",
+    "en": "Words: the education system"
+   },
+   "intro": {
+    "bn": "জার্মানিতে অনেক পেশার জন্য বিশ্ববিদ্যালয় নয়, বরং Ausbildung (হাতে-কলমে প্রশিক্ষণ) লাগে: সপ্তাহে কয়েক দিন কোম্পানিতে কাজ, কয়েক দিন স্কুলে। এর সাথে বেতনও পাওয়া যায়। এই ইউনিটে শিক্ষার শব্দ আর 'কেন/কী উদ্দেশ্যে' বলার নিয়ম শিখবেন।",
+    "en": "In Germany many jobs need not university but an Ausbildung (vocational training): a few days a week in a company and a few days at school. You also get paid. In this unit you learn education words and how to say 'why/for what purpose'."
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Berufsschule",
+     "pron_bn": "ডি বেরুফসশুলে",
+     "bn": "বৃত্তিমূলক স্কুল (প্রশিক্ষণের তত্ত্বীয় অংশ)",
+     "en": "vocational school",
+     "gender": "f",
+     "plural": "die Berufsschulen",
+     "example": {
+      "target": "Zwei Tage pro Woche gehe ich in die Berufsschule.",
+      "bn": "সপ্তাহে দুই দিন আমি বৃত্তিমূলক স্কুলে যাই।",
+      "en": "Two days a week I go to vocational school."
+     }
+    },
+    {
+     "id": "de-b1-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Betrieb",
+     "pron_bn": "ডের বেট্রীপ",
+     "bn": "প্রতিষ্ঠান, কারখানা, কোম্পানি",
+     "en": "company, business",
+     "gender": "m",
+     "plural": "die Betriebe",
+     "example": {
+      "target": "Im Betrieb lerne ich die praktische Arbeit.",
+      "bn": "প্রতিষ্ঠানে আমি হাতে-কলমে কাজ শিখি।",
+      "en": "In the company I learn the practical work."
+     }
+    },
+    {
+     "id": "de-b1-u09-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Azubi",
+     "pron_bn": "ডের আৎসুবি",
+     "bn": "প্রশিক্ষণার্থী",
+     "en": "trainee, apprentice",
+     "gender": "m",
+     "plural": "die Azubis",
+     "example": {
+      "target": "Unser Azubi kommt aus Bangladesch und lernt sehr schnell.",
+      "bn": "আমাদের প্রশিক্ষণার্থী বাংলাদেশ থেকে এসেছে আর খুব দ্রুত শেখে।",
+      "en": "Our trainee comes from Bangladesh and learns very quickly."
+     },
+     "note": {
+      "bn": "Auszubildender শব্দের ছোট রূপ। নারী: die Azubi।",
+      "en": "Short for Auszubildender. Female: die Azubi."
+     }
+    },
+    {
+     "id": "de-b1-u09-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Fach",
+     "pron_bn": "ডাস ফাখ",
+     "bn": "বিষয় (পড়ার)",
+     "en": "subject",
+     "gender": "n",
+     "plural": "die Fächer",
+     "example": {
+      "target": "Welches Fach magst du am liebsten?",
+      "bn": "তোমার কোন বিষয় সবচেয়ে প্রিয়?",
+      "en": "Which subject do you like best?"
+     }
+    },
+    {
+     "id": "de-b1-u09-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Unterricht",
+     "pron_bn": "ডের উন্টাররিশট",
+     "bn": "ক্লাস, পাঠদান",
+     "en": "lessons, teaching",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Der Unterricht beginnt um acht und endet um eins.",
+      "bn": "ক্লাস আটটায় শুরু হয়ে একটায় শেষ হয়।",
+      "en": "Lessons start at eight and finish at one."
+     }
+    },
+    {
+     "id": "de-b1-u09-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Student",
+     "pron_bn": "ডের শটুডেন্ট",
+     "bn": "(বিশ্ববিদ্যালয়ের) ছাত্র",
+     "en": "(university) student",
+     "gender": "m",
+     "plural": "die Studenten",
+     "example": {
+      "target": "Als Student habe ich in einem Supermarkt gearbeitet.",
+      "bn": "ছাত্র থাকার সময় আমি একটা সুপারমার্কেটে কাজ করেছি।",
+      "en": "As a student I worked in a supermarket."
+     },
+     "note": {
+      "bn": "n-Deklination: den Studenten, dem Studenten। নারী: die Studentin।",
+      "en": "n-declension: den Studenten, dem Studenten. Female: die Studentin."
+     }
+    },
+    {
+     "id": "de-b1-u09-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Stipendium",
+     "pron_bn": "ডাস শটিপেন্ডিউম",
+     "bn": "বৃত্তি",
+     "en": "scholarship",
+     "gender": "n",
+     "plural": "die Stipendien",
+     "example": {
+      "target": "Sie hat ein Stipendium für ihr Studium in Bonn bekommen.",
+      "bn": "বনে পড়ার জন্য তিনি একটা বৃত্তি পেয়েছেন।",
+      "en": "She got a scholarship for her studies in Bonn."
+     }
+    },
+    {
+     "id": "de-b1-u09-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Integrationskurs",
+     "pron_bn": "ডের ইন্টেগ্রাৎসিওন্সকুর্স",
+     "bn": "ইন্টিগ্রেশন কোর্স (ভাষা ও সমাজ পরিচিতি)",
+     "en": "integration course",
+     "gender": "m",
+     "plural": "die Integrationskurse",
+     "example": {
+      "target": "Im Integrationskurs lernt man Deutsch und viel über Deutschland.",
+      "bn": "ইন্টিগ্রেশন কোর্সে জার্মান আর জার্মানি সম্পর্কে অনেক কিছু শেখা যায়।",
+      "en": "In the integration course you learn German and a lot about Germany."
+     }
+    },
+    {
+     "id": "de-b1-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Kursgebühr",
+     "pron_bn": "ডি কুর্সগেব্যুর",
+     "bn": "কোর্সের ফি",
+     "en": "course fee",
+     "gender": "f",
+     "plural": "die Kursgebühren",
+     "example": {
+      "target": "Die Kursgebühr beträgt 2,29 Euro pro Stunde.",
+      "bn": "কোর্সের ফি প্রতি ঘণ্টা ২,২৯ ইউরো।",
+      "en": "The fee for the course is 2.29 euros per hour."
+     }
+    },
+    {
+     "id": "de-b1-u09-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Nachhilfe",
+     "pron_bn": "ডি নাখহিল্ফে",
+     "bn": "প্রাইভেট পড়া, অতিরিক্ত সাহায্য",
+     "en": "private tutoring",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Mein Sohn bekommt Nachhilfe in Deutsch und Englisch.",
+      "bn": "আমার ছেলে জার্মান আর ইংরেজিতে প্রাইভেট পড়ে।",
+      "en": "My son gets private tutoring in German and English."
+     }
+    },
+    {
+     "id": "de-b1-u09-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fortschritt",
+     "pron_bn": "ডের ফোর্টশ্রিট",
+     "bn": "অগ্রগতি",
+     "en": "progress",
+     "gender": "m",
+     "plural": "die Fortschritte",
+     "example": {
+      "target": "Du hast in den letzten Monaten große Fortschritte gemacht.",
+      "bn": "গত কয়েক মাসে তুমি অনেক এগিয়েছ।",
+      "en": "You have made great progress in the last few months."
+     }
+    },
+    {
+     "id": "de-b1-u09-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "fleißig",
+     "pron_bn": "ফ্লাইসিশ",
+     "bn": "পরিশ্রমী",
+     "en": "hard-working",
+     "example": {
+      "target": "Sie ist sehr fleißig und lernt jeden Abend zwei Stunden.",
+      "bn": "তিনি খুব পরিশ্রমী, প্রতি সন্ধ্যায় দুই ঘণ্টা পড়েন।",
+      "en": "She is very hard-working and studies for two hours every evening."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: শেখার ক্রিয়া",
+    "en": "Words: verbs for learning"
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich einschreiben",
+     "pron_bn": "জিশ আইনশ্রাইবেন",
+     "bn": "ভর্তি হওয়া (বিশ্ববিদ্যালয় বা কোর্সে)",
+     "en": "to enrol",
+     "conj": {
+      "ich": "schreibe mich ein",
+      "du": "schreibst dich ein",
+      "er": "schreibt sich ein",
+      "wir": "schreiben uns ein",
+      "ihr": "schreibt euch ein",
+      "sie_pl": "schreiben sich ein"
+     },
+     "forms": [
+      "eingeschrieben"
+     ],
+     "example": {
+      "target": "Ich habe mich an der Universität in Bonn eingeschrieben.",
+      "bn": "আমি বনের বিশ্ববিদ্যালয়ে ভর্তি হয়েছি।",
+      "en": "I have enrolled at the university in Bonn."
+     }
+    },
+    {
+     "id": "de-b1-u09-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "wiederholen",
+     "pron_bn": "ভীডারহোলেন",
+     "bn": "আবার করা, পুনরাবৃত্তি করা",
+     "en": "to repeat, to revise",
+     "conj": {
+      "ich": "wiederhole",
+      "du": "wiederholst",
+      "er": "wiederholt",
+      "wir": "wiederholen",
+      "ihr": "wiederholt",
+      "sie_pl": "wiederholen"
+     },
+     "forms": [
+      "wiederholt"
+     ],
+     "example": {
+      "target": "Vor der Prüfung wiederhole ich jeden Tag die Grammatik.",
+      "bn": "পরীক্ষার আগে আমি প্রতিদিন ব্যাকরণ আবার পড়ি।",
+      "en": "Before the exam I revise the grammar every day."
+     }
+    },
+    {
+     "id": "de-b1-u09-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich konzentrieren",
+     "pron_bn": "জিশ কোন্ৎসেন্ট্রীরেন",
+     "bn": "মনোযোগ দেওয়া",
+     "en": "to concentrate",
+     "conj": {
+      "ich": "konzentriere mich",
+      "du": "konzentrierst dich",
+      "er": "konzentriert sich",
+      "wir": "konzentrieren uns",
+      "ihr": "konzentriert euch",
+      "sie_pl": "konzentrieren sich"
+     },
+     "forms": [
+      "konzentriert"
+     ],
+     "example": {
+      "target": "Bei Lärm kann ich mich nicht konzentrieren.",
+      "bn": "শব্দ হলে আমি মনোযোগ দিতে পারি না।",
+      "en": "I can't concentrate when it's noisy."
+     }
+    },
+    {
+     "id": "de-b1-u09-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "üben",
+     "pron_bn": "ঊবেন",
+     "bn": "অনুশীলন করা",
+     "en": "to practise",
+     "conj": {
+      "ich": "übe",
+      "du": "übst",
+      "er": "übt",
+      "wir": "üben",
+      "ihr": "übt",
+      "sie_pl": "üben"
+     },
+     "forms": [
+      "geübt"
+     ],
+     "example": {
+      "target": "Ich übe das Sprechen jeden Tag mit einer App.",
+      "bn": "আমি প্রতিদিন একটা অ্যাপে কথা বলা অনুশীলন করি।",
+      "en": "I practise speaking every day with an app."
+     }
+    },
+    {
+     "id": "de-b1-u09-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "nachschlagen",
+     "pron_bn": "নাখশ্লাগেন",
+     "bn": "(অভিধানে) খুঁজে দেখা",
+     "en": "to look up",
+     "conj": {
+      "ich": "schlage nach",
+      "du": "schlägst nach",
+      "er": "schlägt nach",
+      "wir": "schlagen nach",
+      "ihr": "schlagt nach",
+      "sie_pl": "schlagen nach"
+     },
+     "forms": [
+      "nachgeschlagen"
+     ],
+     "example": {
+      "target": "Neue Wörter schlage ich sofort im Wörterbuch nach.",
+      "bn": "নতুন শব্দ আমি সাথে সাথে অভিধানে খুঁজে দেখি।",
+      "en": "I look up new words in the dictionary right away."
+     }
+    },
+    {
+     "id": "de-b1-u09-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich merken",
+     "pron_bn": "জিশ মের্কেন",
+     "bn": "মনে রাখা",
+     "en": "to remember, to memorise",
+     "conj": {
+      "ich": "merke mir",
+      "du": "merkst dir",
+      "er": "merkt sich",
+      "wir": "merken uns",
+      "ihr": "merkt euch",
+      "sie_pl": "merken sich"
+     },
+     "forms": [
+      "gemerkt"
+     ],
+     "example": {
+      "target": "Mit Bildern kann ich mir neue Wörter besser merken.",
+      "bn": "ছবি দিয়ে আমি নতুন শব্দ ভালো মনে রাখতে পারি।",
+      "en": "I can remember new words better with pictures."
+     }
+    },
+    {
+     "id": "de-b1-u09-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "durchfallen",
+     "pron_bn": "ডুর্শফালেন",
+     "bn": "(পরীক্ষায়) ফেল করা",
+     "en": "to fail (an exam)",
+     "conj": {
+      "ich": "falle durch",
+      "du": "fällst durch",
+      "er": "fällt durch",
+      "wir": "fallen durch",
+      "ihr": "fallt durch",
+      "sie_pl": "fallen durch"
+     },
+     "forms": [
+      "durchgefallen",
+      "fiel",
+      "durch"
+     ],
+     "example": {
+      "target": "Beim ersten Mal bin ich durch die Prüfung gefallen.",
+      "bn": "প্রথমবার আমি পরীক্ষায় ফেল করেছিলাম।",
+      "en": "The first time I failed the exam."
+     }
+    },
+    {
+     "id": "de-b1-u09-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "sich vorbereiten auf",
+     "pron_bn": "জিশ ফোরবেরাইটেন আউফ",
+     "bn": "(কিছুর জন্য) প্রস্তুতি নেওয়া",
+     "en": "to prepare for",
+     "conj": {
+      "ich": "bereite mich vor",
+      "du": "bereitest dich vor",
+      "er": "bereitet sich vor",
+      "wir": "bereiten uns vor",
+      "ihr": "bereitet euch vor",
+      "sie_pl": "bereiten sich vor"
+     },
+     "forms": [
+      "vorbereitet"
+     ],
+     "example": {
+      "target": "Ich bereite mich mit alten Prüfungen auf die Prüfung vor.",
+      "bn": "আমি পুরোনো পরীক্ষার প্রশ্ন দিয়ে পরীক্ষার প্রস্তুতি নিচ্ছি।",
+      "en": "I am preparing for the exam with old exam papers."
+     }
+    },
+    {
+     "id": "de-b1-u09-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "teilnehmen",
+     "pron_bn": "টাইলনেমেন",
+     "bn": "অংশ নেওয়া",
+     "en": "to take part",
+     "conj": {
+      "ich": "nehme teil",
+      "du": "nimmst teil",
+      "er": "nimmt teil",
+      "wir": "nehmen teil",
+      "ihr": "nehmt teil",
+      "sie_pl": "nehmen teil"
+     },
+     "forms": [
+      "teilgenommen"
+     ],
+     "example": {
+      "target": "Am Kurs nehmen Menschen aus zwölf Ländern teil.",
+      "bn": "কোর্সে বারোটা দেশের মানুষ অংশ নিচ্ছে।",
+      "en": "People from twelve countries are taking part in the course."
+     }
+    },
+    {
+     "id": "de-b1-u09-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "verstehen",
+     "pron_bn": "ফেয়ারশটেয়েন",
+     "bn": "বোঝা",
+     "en": "to understand",
+     "conj": {
+      "ich": "verstehe",
+      "du": "verstehst",
+      "er": "versteht",
+      "wir": "verstehen",
+      "ihr": "versteht",
+      "sie_pl": "verstehen"
+     },
+     "forms": [
+      "verstanden",
+      "verstand"
+     ],
+     "example": {
+      "target": "Ich verstehe fast alles, wenn langsam gesprochen wird.",
+      "bn": "আস্তে বললে আমি প্রায় সব বুঝি।",
+      "en": "I understand almost everything when people speak slowly."
+     }
+    },
+    {
+     "id": "de-b1-u09-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "fließend",
+     "pron_bn": "ফ্লীসেন্ট",
+     "bn": "সাবলীল",
+     "en": "fluent",
+     "example": {
+      "target": "Meine Kollegin spricht fließend Englisch und Deutsch.",
+      "bn": "আমার সহকর্মী সাবলীল ইংরেজি আর জার্মান বলেন।",
+      "en": "My colleague speaks fluent English and German."
+     }
+    },
+    {
+     "id": "de-b1-u09-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "regelmäßig",
+     "pron_bn": "রেগেলমেসিশ",
+     "bn": "নিয়মিত",
+     "en": "regular(ly)",
+     "example": {
+      "target": "Wer regelmäßig lernt, vergisst weniger.",
+      "bn": "যে নিয়মিত শেখে, সে কম ভোলে।",
+      "en": "People who study regularly forget less."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: পড়াশোনার আরও শব্দ",
+    "en": "Words: more study words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Grammatik",
+     "pron_bn": "ডি গ্রামাটিক",
+     "bn": "ব্যাকরণ",
+     "en": "grammar",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "Die deutsche Grammatik ist nicht leicht.",
+      "bn": "জার্মান ব্যাকরণ সহজ নয়।",
+      "en": "German grammar isn't easy."
+     }
+    },
+    {
+     "id": "de-b1-u09-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Wörterbuch",
+     "pron_bn": "ডাস ভ্যোর্টারবুখ",
+     "bn": "অভিধান",
+     "en": "dictionary",
+     "gender": "n",
+     "plural": "die Wörterbücher",
+     "example": {
+      "target": "Ich habe ein Wörterbuch auf dem Handy.",
+      "bn": "আমার মোবাইলে একটা অভিধান আছে।",
+      "en": "I have a dictionary on my phone."
+     }
+    },
+    {
+     "id": "de-b1-u09-e03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Anfänger",
+     "pron_bn": "ডের আনফেঙার",
+     "bn": "নতুন শিক্ষার্থী",
+     "en": "beginner",
+     "gender": "m",
+     "plural": "die Anfänger",
+     "example": {
+      "target": "Der Kurs ist nur für Anfänger.",
+      "bn": "কোর্সটা শুধু নতুনদের জন্য।",
+      "en": "The course is only for beginners."
+     }
+    },
+    {
+     "id": "de-b1-u09-e04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Zertifikat",
+     "pron_bn": "ডাস ৎসের্টিফিকাট",
+     "bn": "সনদপত্র (কোর্স শেষের)",
+     "en": "certificate",
+     "gender": "n",
+     "plural": "die Zertifikate",
+     "example": {
+      "target": "Nach dem Kurs bekommen alle Teilnehmer ein Zertifikat.",
+      "bn": "কোর্স শেষে সব অংশগ্রহণকারী একটা সনদপত্র পায়।",
+      "en": "After the course all participants get a certificate."
+     }
+    },
+    {
+     "id": "de-b1-u09-e05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Note",
+     "pron_bn": "ডি নোটে",
+     "bn": "নম্বর, গ্রেড",
+     "en": "grade, mark",
+     "gender": "f",
+     "plural": "die Noten",
+     "example": {
+      "target": "In Deutsch habe ich eine gute Note bekommen.",
+      "bn": "জার্মানে আমি ভালো নম্বর পেয়েছি।",
+      "en": "I got a good grade in German."
+     }
+    },
+    {
+     "id": "de-b1-u09-e06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Lehrer",
+     "pron_bn": "ডের লেরার",
+     "bn": "শিক্ষক",
+     "en": "teacher",
+     "gender": "m",
+     "plural": "die Lehrer",
+     "example": {
+      "target": "Unser Lehrer erklärt die Grammatik sehr gut.",
+      "bn": "আমাদের শিক্ষক ব্যাকরণ খুব ভালো বুঝিয়ে বলেন।",
+      "en": "Our teacher explains the grammar very well."
+     }
+    },
+    {
+     "id": "de-b1-u09-e07",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mathematik",
+     "pron_bn": "ডি মাটেমাটীক",
+     "bn": "গণিত",
+     "en": "mathematics",
+     "gender": "f",
+     "plural": "-",
+     "example": {
+      "target": "In Mathematik war ich in der Schule sehr gut.",
+      "bn": "স্কুলে গণিতে আমি খুব ভালো ছিলাম।",
+      "en": "I was very good at maths at school."
+     }
+    },
+    {
+     "id": "de-b1-u09-e08",
+     "type": "word",
+     "pos": "adj",
+     "target": "praktisch",
+     "pron_bn": "প্রাক্টিশ",
+     "bn": "ব্যবহারিক, কাজের",
+     "en": "practical",
+     "example": {
+      "target": "Die Ausbildung ist sehr praktisch.",
+      "bn": "প্রশিক্ষণটা খুব হাতে-কলমে।",
+      "en": "The training is very practical."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: কোর্স আর পড়াশোনা",
+    "en": "Phrases: courses and studying"
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte mich für den Kurs anmelden.",
+     "pron_bn": "ইশ ম্যোশটে মিশ ফ্যুর ডেন কুর্স আনমেল্ডেন",
+     "bn": "আমি কোর্সটায় নাম লেখাতে চাই।",
+     "en": "I would like to sign up for the course.",
+     "example": {
+      "target": "Ich möchte mich für den Kurs am Abend anmelden.",
+      "bn": "আমি সন্ধ্যার কোর্সটায় নাম লেখাতে চাই।",
+      "en": "I would like to sign up for the evening course."
+     }
+    },
+    {
+     "id": "de-b1-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann beginnt der nächste Kurs?",
+     "pron_bn": "ভান বেগিন্ট ডের নেখস্টে কুর্স",
+     "bn": "পরের কোর্স কবে শুরু হবে?",
+     "en": "When does the next course start?",
+     "example": {
+      "target": "Wann beginnt der nächste Kurs für Anfänger?",
+      "bn": "নতুনদের পরের কোর্স কবে শুরু হবে?",
+      "en": "When does the next course for beginners start?"
+     }
+    },
+    {
+     "id": "de-b1-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Gibt es einen Einstufungstest?",
+     "pron_bn": "গিপ্ট এস আইনেন আইনশটুফুংসটেস্ট",
+     "bn": "স্তর নির্ধারণী পরীক্ষা আছে কি?",
+     "en": "Is there a placement test?",
+     "example": {
+      "target": "Gibt es einen Einstufungstest, bevor der Kurs beginnt?",
+      "bn": "কোর্স শুরুর আগে কি স্তর নির্ধারণী পরীক্ষা আছে?",
+      "en": "Is there a placement test before the course starts?"
+     }
+    },
+    {
+     "id": "de-b1-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie viele Teilnehmer sind in einer Gruppe?",
+     "pron_bn": "ভী ফীলে টাইলনেমার জিন্ড ইন আইনার গ্রুপে",
+     "bn": "একটা দলে কতজন অংশগ্রহণকারী থাকে?",
+     "en": "How many participants are there in a group?",
+     "example": {
+      "target": "Wie viele Teilnehmer sind in einer Gruppe, zehn oder zwölf?",
+      "bn": "একটা দলে কতজন থাকে, দশ না বারো?",
+      "en": "How many participants are there in a group, ten or twelve?"
+     }
+    },
+    {
+     "id": "de-b1-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann man das Kursgeld in Raten zahlen?",
+     "pron_bn": "কান মান ডাস কুর্সগেল্ট ইন রাটেন ৎসালেন",
+     "bn": "কোর্সের টাকা কি কিস্তিতে দেওয়া যায়?",
+     "en": "Can you pay the course fee in instalments?",
+     "example": {
+      "target": "Kann man das Kursgeld in Raten zahlen, zum Beispiel monatlich?",
+      "bn": "কোর্সের টাকা কি কিস্তিতে দেওয়া যায়, যেমন মাসে মাসে?",
+      "en": "Can you pay the course fee in instalments, for example monthly?"
+     }
+    },
+    {
+     "id": "de-b1-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich habe die Prüfung bestanden!",
+     "pron_bn": "ইশ হাবে ডী প্র্যুফুং বেশটান্ডেন",
+     "bn": "আমি পরীক্ষায় পাস করেছি!",
+     "en": "I passed the exam!",
+     "example": {
+      "target": "Endlich! Ich habe die Prüfung mit gut bestanden!",
+      "bn": "অবশেষে! আমি ভালো নম্বর নিয়ে পরীক্ষায় পাস করেছি!",
+      "en": "Finally! I passed the exam with a good grade!"
+     }
+    },
+    {
+     "id": "de-b1-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wie lernst du am besten?",
+     "pron_bn": "ভী লেয়ার্নস্ট ডু আম বেস্টেন",
+     "bn": "তুমি কীভাবে সবচেয়ে ভালো শেখো?",
+     "en": "How do you learn best?",
+     "example": {
+      "target": "Wie lernst du am besten neue Wörter?",
+      "bn": "তুমি কীভাবে নতুন শব্দ সবচেয়ে ভালো শেখো?",
+      "en": "How do you learn new words best?"
+     }
+    },
+    {
+     "id": "de-b1-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+     "pron_bn": "ইশ লেয়ার্নে ডয়চ, উম ইন ডয়চলান্ট ৎসু আর্বাইটেন",
+     "bn": "আমি জার্মানিতে কাজ করার জন্য জার্মান শিখছি।",
+     "en": "I am learning German in order to work in Germany.",
+     "example": {
+      "target": "Ich lerne Deutsch, um in Deutschland als Krankenpfleger zu arbeiten.",
+      "bn": "আমি জার্মানিতে নার্স হিসেবে কাজ করার জন্য জার্মান শিখছি।",
+      "en": "I am learning German in order to work in Germany as a nurse."
+     }
+    },
+    {
+     "id": "de-b1-u09-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Übung macht den Meister.",
+     "pron_bn": "ঊবুং মাখট ডেন মাইস্টার",
+     "bn": "অনুশীলনেই দক্ষতা আসে।",
+     "en": "Practice makes perfect.",
+     "example": {
+      "target": "Du sprichst schon viel besser. Übung macht den Meister!",
+      "bn": "তুমি এখনই অনেক ভালো বলছ। অনুশীলনেই দক্ষতা আসে!",
+      "en": "You already speak much better. Practice makes perfect!"
+     }
+    },
+    {
+     "id": "de-b1-u09-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Könnten Sie das bitte langsamer sagen?",
+     "pron_bn": "ক্যোন্টেন জি ডাস বিটে লাংজামার জাগেন",
+     "bn": "দয়া করে একটু আস্তে বলবেন?",
+     "en": "Could you please say that more slowly?",
+     "example": {
+      "target": "Entschuldigung, könnten Sie das bitte langsamer sagen?",
+      "bn": "দুঃখিত, দয়া করে একটু আস্তে বলবেন?",
+      "en": "Sorry, could you please say that more slowly?"
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: উদ্দেশ্য — কেন শিখছি",
+    "en": "Sentences: purpose — why I am learning"
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich mache eine Ausbildung, um später einen sicheren Job zu haben.",
+     "pron_bn": "ইশ মাখে আইনে আউসবিল্ডুং, উম শপেটার আইনেন জিশেরেন জব ৎসু হাবেন",
+     "bn": "পরে একটা নিরাপদ চাকরি পাওয়ার জন্য আমি প্রশিক্ষণ নিচ্ছি।",
+     "en": "I am doing vocational training in order to have a secure job later.",
+     "example": {
+      "target": "Ich mache eine Ausbildung als Elektriker, um später einen sicheren Job zu haben.",
+      "bn": "পরে একটা নিরাপদ চাকরি পাওয়ার জন্য আমি ইলেকট্রিশিয়ানের প্রশিক্ষণ নিচ্ছি।",
+      "en": "I am training as an electrician in order to have a secure job later."
+     }
+    },
+    {
+     "id": "de-b1-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich spreche langsam, damit mich alle verstehen.",
+     "pron_bn": "ইশ শপ্রেখে লাংজাম, ডামিট মিশ আলে ফেয়ারশটেয়েন",
+     "bn": "আমি আস্তে বলি, যাতে সবাই আমাকে বোঝে।",
+     "en": "I speak slowly so that everyone understands me.",
+     "example": {
+      "target": "Im Kurs spreche ich langsam, damit mich alle gut verstehen.",
+      "bn": "কোর্সে আমি আস্তে বলি, যাতে সবাই আমাকে ভালো বোঝে।",
+      "en": "In the course I speak slowly so that everyone understands me well."
+     }
+    },
+    {
+     "id": "de-b1-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Meine Eltern haben viel gespart, damit ich an der Uni studieren kann.",
+     "pron_bn": "মাইনে এল্টার্ন হাবেন ফীল গেশপার্ট, ডামিট ইশ আন ডের উনি শটুডীরেন কান",
+     "bn": "আমি যাতে বিশ্ববিদ্যালয়ে পড়তে পারি, সেজন্য মা-বাবা অনেক টাকা জমিয়েছেন।",
+     "en": "My parents saved a lot so that I can study at university.",
+     "example": {
+      "target": "Meine Eltern haben lange gespart, damit ich in Deutschland studieren kann.",
+      "bn": "আমি যাতে জার্মানিতে পড়তে পারি, সেজন্য মা-বাবা অনেক দিন ধরে টাকা জমিয়েছেন।",
+      "en": "My parents saved for a long time so that I can study in Germany."
+     }
+    },
+    {
+     "id": "de-b1-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich höre deutsche Podcasts, um mein Hörverstehen zu verbessern.",
+     "pron_bn": "ইশ হ্যোরে ডয়চে পডকাস্টস, উম মাইন হ্যোরফেয়ারশটেয়েন ৎসু ফেয়ারবেসার্ন",
+     "bn": "শোনার দক্ষতা বাড়াতে আমি জার্মান পডকাস্ট শুনি।",
+     "en": "I listen to German podcasts in order to improve my listening.",
+     "example": {
+      "target": "Im Bus höre ich deutsche Podcasts, um mein Hörverstehen zu verbessern.",
+      "bn": "বাসে আমি শোনার দক্ষতা বাড়াতে জার্মান পডকাস্ট শুনি।",
+      "en": "On the bus I listen to German podcasts in order to improve my listening."
+     }
+    },
+    {
+     "id": "de-b1-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ohne zu lernen, kann man die Prüfung nicht bestehen.",
+     "pron_bn": "ওনে ৎসু লেয়ার্নেন, কান মান ডী প্র্যুফুং নিশট বেশটেয়েন",
+     "bn": "না পড়ে পরীক্ষায় পাস করা যায় না।",
+     "en": "You can't pass the exam without studying.",
+     "example": {
+      "target": "Ohne regelmäßig zu lernen, kann man die Prüfung nicht bestehen.",
+      "bn": "নিয়মিত না পড়ে পরীক্ষায় পাস করা যায় না।",
+      "en": "You can't pass the exam without studying regularly."
+     }
+    },
+    {
+     "id": "de-b1-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Statt fernzusehen, lese ich jeden Abend zehn Seiten.",
+     "pron_bn": "শটাট ফের্নৎসুজেয়েন, লেজে ইশ ইয়েডেন আবেন্ট ৎসেন জাইটেন",
+     "bn": "টিভি দেখার বদলে আমি প্রতি সন্ধ্যায় দশ পাতা পড়ি।",
+     "en": "Instead of watching TV, I read ten pages every evening.",
+     "example": {
+      "target": "Statt fernzusehen, lese ich jeden Abend zehn Seiten auf Deutsch.",
+      "bn": "টিভি দেখার বদলে আমি প্রতি সন্ধ্যায় জার্মানে দশ পাতা পড়ি।",
+      "en": "Instead of watching TV, I read ten pages in German every evening."
+     }
+    },
+    {
+     "id": "de-b1-u09-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Ausbildung dauert drei Jahre.",
+     "pron_bn": "ডী আউসবিল্ডুং ডাউয়ার্ট ড্রাই ইয়ারে",
+     "bn": "প্রশিক্ষণ তিন বছর চলে।",
+     "en": "The training lasts three years.",
+     "example": {
+      "target": "Die Ausbildung zur Pflegefachkraft dauert drei Jahre.",
+      "bn": "নার্সিং প্রশিক্ষণ তিন বছর চলে।",
+      "en": "The training as a nurse lasts three years."
+     }
+    },
+    {
+     "id": "de-b1-u09-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Während der Ausbildung bekommt man ein Gehalt.",
+     "pron_bn": "ভেরেন্ট ডের আউসবিল্ডুং বেকম্ট মান আইন গেহাল্ট",
+     "bn": "প্রশিক্ষণের সময় বেতন পাওয়া যায়।",
+     "en": "During the training you get paid.",
+     "example": {
+      "target": "Während der Ausbildung bekommt man jeden Monat ein kleines Gehalt.",
+      "bn": "প্রশিক্ষণের সময় প্রতি মাসে কিছু বেতন পাওয়া যায়।",
+      "en": "During the training you get a small salary every month."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: উদ্দেশ্য — um … zu আর damit",
+    "en": "Grammar: purpose — um … zu and damit"
+   },
+   "explain": {
+    "bn": "১) উদ্দেশ্য বোঝাতে (কী জন্য? Wozu?) দুটো উপায়: um … zu + Infinitiv, আর damit + পার্শ্ববাক্য।\n২) um … zu: যখন দুই অংশের কর্তা একই। Ich lerne Deutsch. Ich will in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten। zu + Infinitiv একদম শেষে; আলাদা হওয়া ক্রিয়ায় zu মাঝখানে: um früh aufzustehen।\n৩) damit: যখন কর্তা আলাদা: Ich spreche langsam, damit mich alle verstehen। (আমি বলি, কিন্তু বোঝে অন্যরা।) damit-বাক্যে ক্রিয়া শেষে। কর্তা একই হলেও damit চলে, কিন্তু um … zu বেশি স্বাভাবিক।\n৪) সতর্কতা: um … zu বাক্যে মোডাল ক্রিয়া (wollen, möchten) বসে না: Ich lerne, um die Prüfung zu bestehen (ঠিক) — 'um … bestehen zu wollen' ভুল।\n৫) একই ধাঁচে: ohne … zu (… না করে): Er ging, ohne Tschüss zu sagen। statt … zu (… না করে বরং): Statt zu warten, rief ich an।",
+    "en": "1) To express purpose (what for? Wozu?) there are two ways: um … zu + infinitive, and damit + a subordinate clause.\n2) um … zu: when both parts have the same subject. Ich lerne Deutsch. Ich will in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten. zu + infinitive goes at the very end; with separable verbs zu goes in the middle: um früh aufzustehen.\n3) damit: when the subjects are different: Ich spreche langsam, damit mich alle verstehen. (I speak, but the others understand.) In the damit clause the verb goes to the end. damit also works with the same subject, but um … zu is more natural.\n4) Careful: no modal verb (wollen, möchten) in an um … zu clause: Ich lerne, um die Prüfung zu bestehen (correct) — 'um … bestehen zu wollen' is wrong.\n5) Same pattern: ohne … zu (without doing): Er ging, ohne Tschüss zu sagen. statt … zu (instead of doing): Statt zu warten, rief ich an."
+   },
+   "table": [
+    [
+     "; একই কর্তা / same subject",
+     "ভিন্ন কর্তা / different subject"
+    ],
+    [
+     "উদ্দেশ্য / purpose",
+     "…, um Deutsch zu lernen.",
+     "…, damit mein Sohn Deutsch lernt."
+    ],
+    [
+     "শব্দক্রম / word order",
+     "zu + Infinitiv শেষে",
+     "ক্রিয়া শেষে"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "um … zu + Infinitiv",
+     "pron_bn": "উম … ৎসু + ইনফিনিটিফ",
+     "bn": "একই কর্তা: um, আর শেষে zu + মূল ক্রিয়া",
+     "en": "same subject: um, with zu + infinitive at the end",
+     "example": {
+      "target": "Ich stehe früh auf, um vor der Arbeit zu lernen.",
+      "bn": "কাজের আগে পড়ার জন্য আমি সকালে উঠি।",
+      "en": "I get up early in order to study before work."
+     }
+    },
+    {
+     "id": "de-b1-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "damit + Verb am Ende",
+     "pron_bn": "ডামিট + ভের্প আম এন্ডে",
+     "bn": "ভিন্ন কর্তা: damit, ক্রিয়া শেষে",
+     "en": "different subject: damit, verb at the end",
+     "example": {
+      "target": "Ich erkläre es noch einmal, damit du es verstehst.",
+      "bn": "তুমি যাতে বোঝো, সেজন্য আমি আবার বুঝিয়ে বলছি।",
+      "en": "I'll explain it again so that you understand it."
+     }
+    },
+    {
+     "id": "de-b1-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "um früh aufzustehen",
+     "pron_bn": "উম ফ্র্যু আউফৎসুশটেয়েন",
+     "bn": "আলাদা হওয়া ক্রিয়া: zu মাঝখানে",
+     "en": "separable verb: zu in the middle",
+     "example": {
+      "target": "Ich gehe früh ins Bett, um morgen früh aufzustehen.",
+      "bn": "কাল সকালে উঠতে আমি তাড়াতাড়ি শুতে যাই।",
+      "en": "I go to bed early in order to get up early tomorrow."
+     }
+    },
+    {
+     "id": "de-b1-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ohne … zu",
+     "pron_bn": "ওনে … ৎসু",
+     "bn": "কিছু না করে",
+     "en": "without doing",
+     "example": {
+      "target": "Er hat das Formular unterschrieben, ohne es zu lesen.",
+      "bn": "তিনি না পড়েই ফর্মে সই করেছেন।",
+      "en": "He signed the form without reading it."
+     }
+    },
+    {
+     "id": "de-b1-u09-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "statt … zu",
+     "pron_bn": "শটাট … ৎসু",
+     "bn": "কিছু না করে বরং",
+     "en": "instead of doing",
+     "example": {
+      "target": "Statt den Bus zu nehmen, fahre ich mit dem Fahrrad.",
+      "bn": "বাসে না গিয়ে বরং আমি সাইকেলে যাই।",
+      "en": "Instead of taking the bus, I cycle."
+     }
+    },
+    {
+     "id": "de-b1-u09-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wozu?",
+     "pron_bn": "ভোৎসু",
+     "bn": "কী জন্য? কোন উদ্দেশ্যে?",
+     "en": "What for?",
+     "example": {
+      "target": "Wozu brauchst du das Zertifikat? – Um mich zu bewerben.",
+      "bn": "সনদটা তোমার কী জন্য লাগবে? – আবেদন করার জন্য।",
+      "en": "What do you need the certificate for? – To apply for jobs."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন: um না damit?",
+      "en": "Write the right word: um or damit?"
+     },
+     "explain": {
+      "bn": "কর্তা একই (ich … ich), আর শেষে zu + Infinitiv — তাই um।",
+      "en": "Same subject (ich … ich) and zu + infinitive at the end — so um."
+     },
+     "target": "Ich spare Geld, ___ ein Auto zu kaufen.",
+     "answer": "um"
+    },
+    {
+     "id": "de-b1-u09-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক শব্দ লিখুন: um না damit?",
+      "en": "Write the right word: um or damit?"
+     },
+     "explain": {
+      "bn": "কর্তা আলাদা (ich … meine Kinder) — তাই damit।",
+      "en": "Different subjects (ich … meine Kinder) — so damit."
+     },
+     "target": "Ich arbeite viel, ___ meine Kinder studieren können.",
+     "answer": "damit"
+    },
+    {
+     "id": "de-b1-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক বাক্যটি বেছে নিন।",
+      "en": "Choose the correct sentence."
+     },
+     "explain": {
+      "bn": "আলাদা হওয়া ক্রিয়ায় zu মাঝখানে: anzurufen।",
+      "en": "With a separable verb zu goes in the middle: anzurufen."
+     },
+     "options": [
+      "Ich gehe nach Hause, um meine Mutter zu anrufen.",
+      "Ich gehe nach Hause, um meine Mutter anzurufen.",
+      "Ich gehe nach Hause, um anzurufen meine Mutter."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u09-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "um … zu + Infinitiv (bestehen) একদম শেষে।",
+      "en": "um … zu + infinitive (bestehen) at the very end."
+     },
+     "answer": [
+      "Ich",
+      "lerne",
+      "viel,",
+      "um",
+      "die",
+      "Prüfung",
+      "zu",
+      "bestehen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u09-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: Ausbildung নাকি Studium?",
+    "en": "Reading: vocational training or university?"
+   },
+   "text": {
+    "target": "Ausbildung oder Studium? Zwei Wege zum Beruf\nIn Deutschland gibt es zwei wichtige Wege zu einem Beruf: die Ausbildung und das Studium. Eine Ausbildung dauert meistens zwei bis dreieinhalb Jahre. Die Azubis arbeiten in einem Betrieb und gehen ein oder zwei Tage pro Woche in die Berufsschule. Der große Vorteil: Man verdient schon während der Ausbildung Geld. Viele Firmen übernehmen ihre Azubis nach der Prüfung. Für ein Studium an einer Universität braucht man normalerweise das Abitur oder einen gleichwertigen Abschluss. An staatlichen Universitäten zahlt man fast keine Studiengebühren, aber man muss Miete und Essen selbst finanzieren. Viele Studenten arbeiten deshalb neben dem Studium. Für Menschen aus dem Ausland ist die Ausbildung oft eine gute Chance, weil Fachkräfte zum Beispiel in der Pflege, im Handwerk und in der Gastronomie dringend gesucht werden. Wichtig ist aber: Um eine Ausbildung zu beginnen, braucht man meistens Deutschkenntnisse auf Niveau B1 oder B2.",
+    "bn": "Ausbildung নাকি Studium? পেশায় যাওয়ার দুটো পথ\nজার্মানিতে পেশায় যাওয়ার দুটো গুরুত্বপূর্ণ পথ আছে: Ausbildung (হাতে-কলমে প্রশিক্ষণ) আর Studium (বিশ্ববিদ্যালয়ে পড়া)। Ausbildung সাধারণত দুই থেকে সাড়ে তিন বছর চলে। প্রশিক্ষণার্থীরা একটা প্রতিষ্ঠানে কাজ করে আর সপ্তাহে এক বা দুই দিন বৃত্তিমূলক স্কুলে যায়। বড় সুবিধা: প্রশিক্ষণের সময়ই টাকা আয় করা যায়। অনেক কোম্পানি পরীক্ষার পরে তাদের প্রশিক্ষণার্থীদের চাকরিতে রেখে দেয়। বিশ্ববিদ্যালয়ে পড়তে সাধারণত Abitur (উচ্চ মাধ্যমিকের সমমানের সনদ) বা সমমানের ডিগ্রি লাগে। সরকারি বিশ্ববিদ্যালয়ে প্রায় কোনো টিউশন ফি নেই, কিন্তু ভাড়া আর খাবারের খরচ নিজেকে চালাতে হয়। তাই অনেক ছাত্রছাত্রী পড়ার পাশাপাশি কাজ করে। বিদেশ থেকে আসা মানুষদের জন্য Ausbildung প্রায়ই ভালো সুযোগ, কারণ যেমন সেবা খাত, কারিগরি কাজ আর রেস্তোরাঁ খাতে জরুরিভাবে দক্ষ কর্মী খোঁজা হচ্ছে। তবে জরুরি কথা: Ausbildung শুরু করতে সাধারণত B1 বা B2 স্তরের জার্মান লাগে।",
+    "en": "Vocational training or university? Two paths to a profession\nIn Germany there are two important paths to a profession: vocational training (Ausbildung) and university studies (Studium). Vocational training usually lasts two to three and a half years. Trainees work in a company and go to vocational school one or two days a week. The big advantage: you already earn money during the training. Many companies keep their trainees on after the exam. For university studies you normally need the Abitur or an equivalent qualification. At state universities you pay almost no tuition fees, but you have to pay for rent and food yourself. That is why many students work alongside their studies. For people from abroad, vocational training is often a good chance, because skilled workers are urgently needed, for example in care, the trades and the restaurant sector. But it is important: to start vocational training you usually need German at level B1 or B2."
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Handwerk",
+     "pron_bn": "ডাস হান্টভের্ক",
+     "bn": "কারিগরি পেশা",
+     "en": "trade, craft",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Im Handwerk gibt es viele freie Stellen.",
+      "bn": "কারিগরি পেশায় অনেক খালি পদ আছে।",
+      "en": "There are many vacancies in the trades."
+     }
+    },
+    {
+     "id": "de-b1-u09-r02",
+     "type": "word",
+     "pos": "verb",
+     "target": "finanzieren",
+     "pron_bn": "ফিনান্ৎসীরেন",
+     "bn": "অর্থ জোগান দেওয়া",
+     "en": "to finance",
+     "conj": {
+      "ich": "finanziere",
+      "du": "finanzierst",
+      "er": "finanziert",
+      "wir": "finanzieren",
+      "ihr": "finanziert",
+      "sie_pl": "finanzieren"
+     },
+     "forms": [
+      "finanziert"
+     ],
+     "example": {
+      "target": "Ich finanziere mein Studium mit einem Job am Wochenende.",
+      "bn": "সপ্তাহান্তের একটা কাজ দিয়ে আমি পড়ার খরচ চালাই।",
+      "en": "I finance my studies with a job at the weekend."
+     }
+    },
+    {
+     "id": "de-b1-u09-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "staatlich",
+     "pron_bn": "শটাটলিশ",
+     "bn": "সরকারি, রাষ্ট্রীয়",
+     "en": "state, public",
+     "example": {
+      "target": "An staatlichen Schulen ist der Unterricht kostenlos.",
+      "bn": "সরকারি স্কুলে পড়াশোনা বিনামূল্যে।",
+      "en": "Lessons are free at state schools."
+     }
+    },
+    {
+     "id": "de-b1-u09-r04",
+     "type": "word",
+     "pos": "adv",
+     "target": "normalerweise",
+     "pron_bn": "নরমালারভাইজে",
+     "bn": "সাধারণত",
+     "en": "normally, usually",
+     "example": {
+      "target": "Normalerweise lerne ich am Abend, aber heute bin ich zu müde.",
+      "bn": "সাধারণত আমি সন্ধ্যায় পড়ি, কিন্তু আজ খুব ক্লান্ত।",
+      "en": "Normally I study in the evening, but today I'm too tired."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "Ausbildung-এর সময় কোনো টাকা পাওয়া যায় না।",
+      "en": "You don't get any money during vocational training."
+     },
+     "explain": {
+      "bn": "Man verdient schon während der Ausbildung Geld — টাকা পাওয়া যায়।",
+      "en": "You already earn money during the training."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-b1-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "সরকারি বিশ্ববিদ্যালয়ে কী নিজেকে দিতে হয়?",
+      "en": "What do you have to pay yourself at a state university?"
+     },
+     "explain": {
+      "bn": "Miete und Essen selbst finanzieren।",
+      "en": "You pay rent and food yourself."
+     },
+     "options": [
+      "hohe Studiengebühren",
+      "Miete und Essen",
+      "nichts"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u09-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "Ausbildung শুরু করতে সাধারণত কী লাগে?",
+      "en": "What do you usually need to start vocational training?"
+     },
+     "explain": {
+      "bn": "Deutschkenntnisse auf Niveau B1 oder B2।",
+      "en": "German at level B1 or B2."
+     },
+     "options": [
+      "das Abitur",
+      "Deutsch auf B1 oder B2",
+      "ein Stipendium"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u09-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ভাষা স্কুলে ফোন",
+    "en": "Listening: calling a language school"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Sprachschule Lingua, guten Tag. Was kann ich für Sie tun?",
+     "bn": "লিঙ্গুয়া ভাষা স্কুল, শুভ দিন। আপনার জন্য কী করতে পারি?",
+     "en": "Lingua language school, hello. What can I do for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag. Ich interessiere mich für einen B1-Kurs. Ich arbeite tagsüber, deshalb suche ich einen Abendkurs.",
+     "bn": "শুভ দিন। আমি একটা B1 কোর্সে আগ্রহী। আমি দিনে কাজ করি, তাই সন্ধ্যার কোর্স খুঁজছি।",
+     "en": "Hello. I'm interested in a B1 course. I work during the day, so I'm looking for an evening course."
+    },
+    {
+     "spk": "A",
+     "text": "Da haben wir einen Kurs am Montag und Mittwoch von 18 bis 21 Uhr. Er beginnt am 4. März und dauert drei Monate.",
+     "bn": "সেক্ষেত্রে আমাদের সোম আর বুধবার ১৮টা থেকে ২১টা পর্যন্ত একটা কোর্স আছে। এটা ৪ মার্চ শুরু হয়ে তিন মাস চলবে।",
+     "en": "We have a course on Monday and Wednesday from 18:00 to 21:00. It starts on 4 March and lasts three months."
+    },
+    {
+     "spk": "B",
+     "text": "Was kostet der Kurs?",
+     "bn": "কোর্সটার খরচ কত?",
+     "en": "What does the course cost?"
+    },
+    {
+     "spk": "A",
+     "text": "480 Euro, das Buch kostet extra 30 Euro. Sie können auch in drei Raten zahlen.",
+     "bn": "৪৮০ ইউরো, বইয়ের জন্য আলাদা ৩০ ইউরো। আপনি তিন কিস্তিতেও দিতে পারেন।",
+     "en": "480 euros; the book costs an extra 30 euros. You can also pay in three instalments."
+    },
+    {
+     "spk": "B",
+     "text": "Gut. Muss ich vorher einen Test machen?",
+     "bn": "ঠিক আছে। আগে কি একটা পরীক্ষা দিতে হবে?",
+     "en": "Good. Do I have to take a test beforehand?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, damit wir wissen, ob B1 das richtige Niveau für Sie ist, machen Sie bitte online einen kurzen Einstufungstest.",
+     "bn": "হ্যাঁ, B1 আপনার জন্য সঠিক স্তর কিনা জানার জন্য দয়া করে অনলাইনে একটা ছোট স্তর নির্ধারণী পরীক্ষা দিন।",
+     "en": "Yes, so that we know whether B1 is the right level for you, please take a short placement test online."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u09-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Abendkurs",
+     "pron_bn": "ডের আবেন্টকুর্স",
+     "bn": "সন্ধ্যার কোর্স",
+     "en": "evening course",
+     "gender": "m",
+     "plural": "die Abendkurse",
+     "example": {
+      "target": "Weil ich tagsüber arbeite, besuche ich einen Abendkurs.",
+      "bn": "দিনে কাজ করি বলে আমি সন্ধ্যার কোর্স করি।",
+      "en": "Because I work during the day, I attend an evening course."
+     }
+    },
+    {
+     "id": "de-b1-u09-h02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Rate",
+     "pron_bn": "ডি রাটে",
+     "bn": "কিস্তি",
+     "en": "instalment",
+     "gender": "f",
+     "plural": "die Raten",
+     "example": {
+      "target": "Ich bezahle das Handy in zwölf Raten.",
+      "bn": "আমি মোবাইলটার দাম বারো কিস্তিতে দিচ্ছি।",
+      "en": "I'm paying for the phone in twelve instalments."
+     }
+    },
+    {
+     "id": "de-b1-u09-h03",
+     "type": "word",
+     "pos": "adv",
+     "target": "tagsüber",
+     "pron_bn": "টাগসঊবার",
+     "bn": "দিনের বেলায়",
+     "en": "during the day",
+     "example": {
+      "target": "Tagsüber arbeite ich, abends lerne ich Deutsch.",
+      "bn": "দিনে আমি কাজ করি, সন্ধ্যায় জার্মান শিখি।",
+      "en": "During the day I work; in the evening I learn German."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: সন্ধ্যার কোর্স কোন দিনগুলোতে?",
+      "en": "Listen: on which days is the evening course?"
+     },
+     "explain": {
+      "bn": "am Montag und Mittwoch।",
+      "en": "Monday and Wednesday."
+     },
+     "tts": "Da haben wir einen Kurs am Montag und Mittwoch von 18 bis 21 Uhr. Er beginnt am 4. März und dauert drei Monate.",
+     "options": [
+      "Montag und Mittwoch",
+      "Dienstag und Donnerstag",
+      "nur Samstag"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোর্সের খরচ কত (বই ছাড়া)?",
+      "en": "Listen: how much is the course (without the book)?"
+     },
+     "explain": {
+      "bn": "480 Euro।",
+      "en": "480 euros."
+     },
+     "tts": "480 Euro, das Buch kostet extra 30 Euro. Sie können auch in drei Raten zahlen.",
+     "options": [
+      "30 Euro",
+      "480 Euro",
+      "510 Euro"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: পরীক্ষাটা কেন দিতে হবে?",
+      "en": "Listen: why does she have to take a test?"
+     },
+     "explain": {
+      "bn": "damit wir wissen, ob B1 das richtige Niveau ist।",
+      "en": "to check whether B1 is the right level."
+     },
+     "tts": "Ja, damit wir wissen, ob B1 das richtige Niveau für Sie ist, machen Sie bitte online einen kurzen Einstufungstest.",
+     "options": [
+      "um einen Rabatt zu bekommen",
+      "um das richtige Niveau zu finden",
+      "um ein Zertifikat zu bekommen"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u09-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: কোর্সের তথ্য জানতে ইমেইল",
+    "en": "Writing: an email asking about a course"
+   },
+   "task": {
+    "bn": "আপনি একটা ভাষা স্কুলের বিজ্ঞাপন দেখেছেন। স্কুলকে ইমেইল লিখুন (৭০–৯০ শব্দ): আপনি কে আর কেন জার্মান শিখছেন (um … zu), কোন স্তরের কোর্স চান আর কখন সময় পান, আর অন্তত দুটো প্রশ্ন (খরচ, শুরুর তারিখ, পরীক্ষা …)।",
+    "en": "You have seen an advert for a language school. Write an email to the school (70–90 words): who you are and why you are learning German (um … zu), which level you want and when you are free, and at least two questions (cost, start date, exam …)."
+   },
+   "min_words": 70,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte",
+      "guten tag"
+     ],
+     "bn": "সম্মানসূচক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "um",
+      "damit"
+     ],
+     "bn": "um … zu বা damit দিয়ে উদ্দেশ্য লিখেছেন",
+     "en": "You gave a purpose with um … zu or damit"
+    },
+    {
+     "any": [
+      "kurs",
+      "niveau",
+      "b1",
+      "b2",
+      "a2"
+     ],
+     "bn": "কোন কোর্স চান লিখেছেন",
+     "en": "You said which course you want"
+    },
+    {
+     "any": [
+      "abends",
+      "vormittags",
+      "wochenende",
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "zeit"
+     ],
+     "bn": "কখন সময় পান লিখেছেন",
+     "en": "You said when you are free"
+    },
+    {
+     "any": [
+      "?"
+     ],
+     "bn": "প্রশ্ন করেছেন",
+     "en": "You asked questions"
+    },
+    {
+     "any": [
+      "freundlichen grüßen"
+     ],
+     "bn": "ভদ্র সমাপ্তি",
+     "en": "Polite closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, ich heiße Nusrat Jahan und komme aus Bangladesch. Ich lerne Deutsch, um eine Ausbildung als Pflegefachkraft zu machen. Im Moment habe ich das Niveau A2 und möchte jetzt einen B1-Kurs besuchen. Weil ich vormittags arbeite, suche ich einen Kurs am Nachmittag oder Abend. Wann beginnt der nächste Kurs, und wie viel kostet er? Kann man die Prüfung auch bei Ihnen machen? Über eine Antwort würde ich mich sehr freuen. Mit freundlichen Grüßen, Nusrat Jahan",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, আমার নাম নুসরাত জাহান, আমি বাংলাদেশ থেকে এসেছি। নার্সিং প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি। এখন আমার স্তর A2, আর এখন আমি একটা B1 কোর্স করতে চাই। সকালে কাজ করি বলে আমি বিকেল বা সন্ধ্যার কোর্স খুঁজছি। পরের কোর্স কবে শুরু হবে, আর খরচ কত? আপনাদের ওখানে কি পরীক্ষাও দেওয়া যায়? উত্তর পেলে খুব খুশি হব। শুভেচ্ছাসহ, নুসরাত জাহান",
+    "en": "Dear Sir or Madam, my name is Nusrat Jahan and I come from Bangladesh. I am learning German in order to do vocational training as a nurse. At the moment I am at level A2 and would now like to attend a B1 course. Because I work in the mornings, I am looking for an afternoon or evening course. When does the next course start, and how much does it cost? Can you also take the exam with you? I would be very pleased to receive an answer. Kind regards, Nusrat Jahan"
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Über eine Antwort würde ich mich sehr freuen.",
+     "pron_bn": "ঊবার আইনে আন্টভোর্ট ভ্যুর্ডে ইশ মিশ জের ফ্রয়েন",
+     "bn": "উত্তর পেলে খুব খুশি হব।",
+     "en": "I would be very pleased to receive an answer.",
+     "example": {
+      "target": "Über eine schnelle Antwort würde ich mich sehr freuen.",
+      "bn": "দ্রুত উত্তর পেলে খুব খুশি হব।",
+      "en": "I would be very pleased to receive a quick answer."
+     }
+    },
+    {
+     "id": "de-b1-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lerne Deutsch, um eine Ausbildung zu machen.",
+     "pron_bn": "ইশ লেয়ার্নে ডয়চ, উম আইনে আউসবিল্ডুং ৎসু মাখেন",
+     "bn": "প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি।",
+     "en": "I am learning German in order to do vocational training.",
+     "example": {
+      "target": "Ich lerne Deutsch, um in Bonn eine Ausbildung zu machen.",
+      "bn": "বনে প্রশিক্ষণ নেওয়ার জন্য আমি জার্মান শিখছি।",
+      "en": "I am learning German in order to do vocational training in Bonn."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u09-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: আমার শেখার কৌশল",
+    "en": "Speaking: my learning strategies"
+   },
+   "task": {
+    "bn": "মাইক চেপে বলুন আপনি কীভাবে জার্মান শেখেন: অন্তত তিনটা কৌশল, প্রতিটার উদ্দেশ্য (um … zu / damit), কী কঠিন লাগে, আর একজন নতুন শিক্ষার্থীকে একটা পরামর্শ।",
+    "en": "Hold the mic and explain how you learn German: at least three strategies, the purpose of each (um … zu / damit), what you find difficult, and one tip for a new learner."
+   },
+   "checks": [
+    {
+     "any": [
+      "um",
+      "damit"
+     ],
+     "bn": "উদ্দেশ্য বলেছেন (um … zu / damit)",
+     "en": "You gave a purpose (um … zu / damit)"
+    },
+    {
+     "any": [
+      "app",
+      "podcast",
+      "buch",
+      "film",
+      "serie",
+      "wörter",
+      "kurs"
+     ],
+     "bn": "কোনো কৌশলের কথা বলেছেন",
+     "en": "You named a strategy"
+    },
+    {
+     "any": [
+      "schwer",
+      "schwierig",
+      "problem"
+     ],
+     "bn": "কী কঠিন লাগে বলেছেন",
+     "en": "You said what is difficult"
+    },
+    {
+     "any": [
+      "du solltest",
+      "tipp",
+      "mein tipp",
+      "wichtig"
+     ],
+     "bn": "পরামর্শ দিয়েছেন",
+     "en": "You gave a tip"
+    }
+   ],
+   "model": {
+    "target": "Ich lerne jeden Tag zwanzig Minuten mit einer App, um neue Wörter zu üben. Im Bus höre ich deutsche Podcasts, damit mein Hörverstehen besser wird. Am Wochenende sehe ich Serien mit deutschen Untertiteln. Schwierig finde ich die Artikel – der, die, das. Mein Tipp für neue Lerner: Du solltest jeden Tag ein bisschen lernen, statt einmal pro Woche fünf Stunden.",
+    "bn": "আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি, নতুন শব্দ অনুশীলনের জন্য। বাসে আমি জার্মান পডকাস্ট শুনি, যাতে আমার শোনার দক্ষতা ভালো হয়। সপ্তাহান্তে আমি জার্মান সাবটাইটেলসহ সিরিজ দেখি। আমার কাছে আর্টিকেল – der, die, das – কঠিন লাগে। নতুন শিক্ষার্থীদের জন্য আমার পরামর্শ: সপ্তাহে একবার পাঁচ ঘণ্টার বদলে প্রতিদিন একটু করে শেখা উচিত।",
+    "en": "I study for twenty minutes every day with an app in order to practise new words. On the bus I listen to German podcasts so that my listening gets better. At the weekend I watch series with German subtitles. I find the articles difficult – der, die, das. My tip for new learners: you should learn a little every day instead of five hours once a week."
+   },
+   "items": [
+    {
+     "id": "de-b1-u09-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich lerne jeden Tag zwanzig Minuten mit einer App.",
+     "pron_bn": "ইশ লেয়ার্নে ইয়েডেন টাগ ৎসভান্ৎসিশ মিনুটেন মিট আইনার এপ",
+     "bn": "আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি।",
+     "en": "I study for twenty minutes every day with an app.",
+     "example": {
+      "target": "Ich lerne jeden Tag zwanzig Minuten mit einer App, um neue Wörter zu üben.",
+      "bn": "নতুন শব্দ অনুশীলনের জন্য আমি প্রতিদিন বিশ মিনিট একটা অ্যাপে শিখি।",
+      "en": "I study for twenty minutes every day with an app in order to practise new words."
+     }
+    },
+    {
+     "id": "de-b1-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Mein Tipp: lieber jeden Tag ein bisschen lernen.",
+     "pron_bn": "মাইন টিপ: লীবার ইয়েডেন টাগ আইন বিসশেন লেয়ার্নেন",
+     "bn": "আমার পরামর্শ: বরং প্রতিদিন একটু করে শেখো।",
+     "en": "My tip: better to learn a little every day.",
+     "example": {
+      "target": "Mein Tipp: lieber jeden Tag ein bisschen lernen als einmal pro Woche sehr lange.",
+      "bn": "আমার পরামর্শ: সপ্তাহে একবার অনেকক্ষণ না পড়ে বরং প্রতিদিন একটু করে শেখো।",
+      "en": "My tip: better to learn a little every day than for a very long time once a week."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'der Azubi' কে?",
+     "en": "Who is 'der Azubi'?"
+    },
+    "explain": {
+     "bn": "Azubi = প্রশিক্ষণার্থী (Auszubildender)।",
+     "en": "Azubi = trainee (Auszubildender)."
+    },
+    "options": [
+     "প্রশিক্ষণার্থী / trainee",
+     "শিক্ষক / teacher",
+     "বস / boss"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'sich merken' মানে কী?",
+     "en": "What does 'sich merken' mean?"
+    },
+    "explain": {
+     "bn": "sich merken = মনে রাখা।",
+     "en": "sich merken = to remember."
+    },
+    "options": [
+     "ভুলে যাওয়া / to forget",
+     "মনে রাখা / to remember",
+     "লিখে রাখা / to write down"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'durchfallen' মানে কী?",
+     "en": "What does 'durchfallen' mean?"
+    },
+    "explain": {
+     "bn": "durchfallen = পরীক্ষায় ফেল করা।",
+     "en": "durchfallen = to fail an exam."
+    },
+    "options": [
+     "পাস করা / to pass",
+     "ফেল করা / to fail",
+     "ভর্তি হওয়া / to register"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "um না damit? লিখুন।",
+     "en": "um or damit? Write it."
+    },
+    "explain": {
+     "bn": "কর্তা একই, শেষে zu + Infinitiv — um।",
+     "en": "Same subject, zu + infinitive at the end — um."
+    },
+    "target": "Ich fahre nach Berlin, ___ meine Tante zu besuchen.",
+    "answer": "um"
+   },
+   {
+    "id": "de-b1-u09-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "um না damit? লিখুন।",
+     "en": "um or damit? Write it."
+    },
+    "explain": {
+     "bn": "কর্তা আলাদা (ich … du) — damit।",
+     "en": "Different subjects (ich … du) — damit."
+    },
+    "target": "Ich gebe dir mein Buch, ___ du lernen kannst.",
+    "answer": "damit"
+   },
+   {
+    "id": "de-b1-u09-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "আলাদা হওয়া ক্রিয়া: aufzustehen।",
+     "en": "Separable verb: aufzustehen."
+    },
+    "options": [
+     "um früh zu aufstehen",
+     "um früh aufzustehen",
+     "um früh aufstehen zu"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "'Er ging, ___ Tschüss zu sagen.' (বিদায় না বলে)",
+     "en": "'Er ging, ___ Tschüss zu sagen.' (without saying goodbye)"
+    },
+    "explain": {
+     "bn": "ohne … zu = কিছু না করে।",
+     "en": "ohne … zu = without doing."
+    },
+    "options": [
+     "um",
+     "ohne",
+     "damit"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "কোর্সে নাম লেখাতে চাইলে কী বলবেন?",
+     "en": "What do you say if you want to sign up for a course?"
+    },
+    "explain": {
+     "bn": "sich anmelden = নাম লেখানো।",
+     "en": "sich anmelden = to sign up."
+    },
+    "options": [
+     "Ich möchte mich für den Kurs anmelden.",
+     "Ich möchte den Kurs kündigen.",
+     "Ich habe den Kurs bestanden."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: Ausbildung কত দিন চলে?",
+     "en": "Listen: how long does the training last?"
+    },
+    "explain": {
+     "bn": "drei Jahre = তিন বছর।",
+     "en": "drei Jahre = three years."
+    },
+    "tts": "Die Ausbildung zum Mechatroniker dauert drei Jahre, davon ein Tag pro Woche in der Berufsschule.",
+    "options": [
+     "zwei Jahre",
+     "drei Jahre",
+     "vier Jahre"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটা কেন জার্মান শিখছে?",
+     "en": "Listen: why is she learning German?"
+    },
+    "explain": {
+     "bn": "um in Deutschland Medizin zu studieren।",
+     "en": "to study medicine in Germany."
+    },
+    "tts": "Ich lerne Deutsch, um in Deutschland Medizin zu studieren.",
+    "options": [
+     "um zu arbeiten",
+     "um Medizin zu studieren",
+     "um zu reisen"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Anmeldung für den Integrationskurs: Bitte bringen Sie Ihren Pass und Ihre Meldebescheinigung mit.' — ভর্তি হতে পাসপোর্ট লাগবে।",
+     "en": "Read: 'Anmeldung für den Integrationskurs: Bitte bringen Sie Ihren Pass und Ihre Meldebescheinigung mit.' — You need your passport to register."
+    },
+    "explain": {
+     "bn": "Pass mitbringen = পাসপোর্ট আনতে হবে।",
+     "en": "Pass mitbringen = bring your passport."
+    },
+    "answer": true
+   },
+   {
+    "id": "de-b1-u09-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Kurs B1 intensiv: Mo–Fr 9–13 Uhr, Beginn 2. Mai, Gebühr 590 €, Ratenzahlung möglich.' — কোনটা ঠিক?",
+     "en": "Read: 'Kurs B1 intensiv: Mo–Fr 9–13 Uhr, Beginn 2. Mai, Gebühr 590 €, Ratenzahlung möglich.' — Which is correct?"
+    },
+    "explain": {
+     "bn": "Ratenzahlung möglich = কিস্তিতে দেওয়া যায়।",
+     "en": "Ratenzahlung möglich = you can pay in instalments."
+    },
+    "options": [
+     "Der Kurs ist am Abend.",
+     "Man kann in Raten zahlen.",
+     "Der Kurs ist kostenlos."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u09-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'জার্মানিতে কাজ করার জন্য আমি জার্মান শিখছি।'",
+     "en": "Write in German: 'I am learning German in order to work in Germany.'"
+    },
+    "explain": {
+     "bn": "um … zu + Infinitiv শেষে।",
+     "en": "um … zu + infinitive at the end."
+    },
+    "answer": [
+     "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+     "Ich lerne Deutsch, um in Deutschland zu arbeiten",
+     "Ich lerne Deutsch um in Deutschland zu arbeiten."
+    ]
+   },
+   {
+    "id": "de-b1-u09-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "damit-বাক্যে ক্রিয়া (verstehen) শেষে।",
+     "en": "In the damit clause the verb (verstehen) is last."
+    },
+    "answer": [
+     "Ich",
+     "spreche",
+     "langsam,",
+     "damit",
+     "alle",
+     "mich",
+     "verstehen."
+    ]
+   }
+  ]
+ }
+}
