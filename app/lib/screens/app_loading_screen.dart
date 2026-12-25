@@ -16,8 +16,10 @@ import '../theme.dart' show Brand;
 /// set-up is skipped). The user now sees one honest line about it instead of
 /// a slower start with no explanation.
 ///
-/// Launch path: no network, no plugin call, one small decoded image
-/// (cacheWidth), one indeterminate bar — never slower than the old spinner.
+/// Launch path: no network, no plugin call, one indeterminate bar, and one
+/// SMALL logo (assets/branding/splash_logo_small.png, 384 px, 8 KB — the
+/// 1152 px splash logo cost a full decode on every warm start; startspeed
+/// 2 GB warm_offline +58 ms) — never slower than the old spinner.
 class AppLoadingScreen extends StatefulWidget {
   const AppLoadingScreen({super.key, this.safeMode});
 
@@ -64,10 +66,9 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
                     label: 'Assisto',
                     image: true,
                     child: Image.asset(
-                      'assets/branding/splash_logo.png',
+                      'assets/branding/splash_logo_small.png',
                       width: 112,
                       height: 112,
-                      cacheWidth: 336,
                       excludeFromSemantics: true,
                     ),
                   ),
