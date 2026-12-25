@@ -60,4 +60,4 @@ the cap — a money decision, not taken.
 
 ## Proof
 
-(filled in below after the proof pushes)
+Before (25 Dec 01:31 UTC, live snapshot): 48 runs open, **21 jobs running, 87 jobs queued**.
