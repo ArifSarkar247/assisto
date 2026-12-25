@@ -8625,7 +8625,10 @@ class VaultKeyWrap(models.Model):
     under a key stretched from the 16-character recovery code (the server
     never sees the code). kind=helper: sealed to a trusted My Circle
     person's E2E public key (only their phone can open it)."""
-    KINDS = [("recovery", "recovery code"), ("helper", "trusted person")]
+    # vault-phone-first (owner 017): kind=backup — sealed under
+    # scrypt(backup passphrase) on the phone (optional encrypted backup).
+    KINDS = [("recovery", "recovery code"), ("helper", "trusted person"),
+             ("backup", "backup passphrase")]
     user = models.ForeignKey(User, on_delete=models.CASCADE,
                              related_name="vault_key_wraps")
     kind = models.CharField(max_length=12, choices=KINDS)

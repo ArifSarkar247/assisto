@@ -107,12 +107,16 @@ urlpatterns = [
     path("actions/log", views.ActionLogView.as_view()),
     path("sources", views.SourcePermissionView.as_view()),
     path("documents/<int:pk>/file", views.DocumentFileView.as_view()),
+    # vault-phone-first (owner 017): the phone holds a verified copy -> the
+    # old server copy goes, only with the user's own confirm
+    path("documents/<int:pk>/moved", views.DocumentMovedView.as_view()),
     # vault100: forgotten-PIN recovery (verification only; the PIN stays on the phone)
     path("vault/recovery/status", vaultrec.VaultRecoveryStatusView.as_view()),
     path("vault/recovery/verify", vaultrec.VaultRecoveryVerifyView.as_view()),
     # p3docs: end-to-end key wraps, trusted-person recovery, share links
     path("vault/e2e/state", vaulte2e.VaultE2EStateView.as_view()),
     path("vault/e2e/recovery", vaulte2e.VaultRecoveryWrapView.as_view()),
+    path("vault/e2e/backup-key", vaulte2e.VaultBackupKeyView.as_view()),  # phone-first
     path("vault/e2e/helpers", vaulte2e.VaultHelperView.as_view()),
     path("vault/e2e/helpers/<int:pk>", vaulte2e.VaultHelperDeleteView.as_view()),
     path("vault/e2e/help/request", vaulte2e.VaultHelpRequestView.as_view()),
