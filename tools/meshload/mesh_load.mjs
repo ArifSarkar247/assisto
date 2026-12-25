@@ -202,35 +202,37 @@ async function runSize(n) {
       const wrap = path.join(OUT, `chrome${k}.sh`);
       fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/s${n}p${k}/cgroup.procs\n` +
         `exec ip netns exec s${n}p${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
-      // a launch inside a fresh namespace sometimes never answers: 40 s
-      // timeout, up to 3 tries (logged), then the size fails honestly
-      let b = null;
-      for (let tryN = 1; tryN <= 3 && !b; tryN++) {
+      // starting a browser inside a fresh namespace sometimes stalls at
+      // random (launch, new page, goto): each phone gets 45 s, up to 3
+      // logged tries, then the size fails honestly
+      let got = null;
+      for (let tryN = 1; tryN <= 3 && !got; tryN++) {
+        let br = null;
         try {
-          b = await launchOne(wrap);
+          got = await Promise.race([
+            (async () => {
+              br = await launchOne(wrap);
+              const ctx = await br.newContext();
+              const pg = await ctx.newPage();
+              pg.on('crash', () => log(`phone ${k}: page crashed`));
+              await pg.goto('file://' + PEER_HTML, { waitUntil: 'domcontentloaded', timeout: 20000 });
+              await pg.addScriptTag({ content: PAGE });
+              const ok = await pg.evaluate(() => window.ready.then(() => 'ok', (e) => 'gum error: ' + e));
+              if (ok !== 'ok') throw new Error(ok);
+              return { br, pg };
+            })(),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('stalled 45 s')), 45000)),
+          ]);
         } catch (e) {
-          log(`mesh ${n}: phone ${k} launch try ${tryN} failed: ${String(e.message).split('\n')[0]}`);
-          try { sh('bash', '-c', `for p in $(cat /sys/fs/cgroup/s${n}p${k}/cgroup.procs); do kill -9 $p; done`); } catch { /* */ }
+          log(`mesh ${n}: phone ${k} try ${tryN} failed: ${String(e.message).split('\n')[0]}`);
+          try { if (br) await Promise.race([br.close(), new Promise(r => setTimeout(r, 5000))]); } catch { /* */ }
+          try { sh('bash', '-c', `for p in $(cat /sys/fs/cgroup/s${n}p${k}/cgroup.procs); do kill -9 $p; done; true`); } catch { /* */ }
         }
       }
-      if (!b) throw new Error(`phone ${k}: browser would not start (3 tries)`);
-      browsers.push(b);
-      log(`mesh ${n}: phone ${k} browser up`);
-      const ctx = await b.newContext();
-      const pg = await ctx.newPage();
-      pg.on('console', (m) => log(`phone ${k} console: ${m.text()}`.slice(0, 300)));
-      pg.on('crash', () => log(`phone ${k}: page crashed`));
-      // a file:// page is a secure context (getUserMedia needs one)
-      await pg.goto('file://' + PEER_HTML);
-      await pg.addScriptTag({ content: PAGE });
-      log(`mesh ${n}: phone ${k} page up; asking camera + mic`);
-      const ok = await Promise.race([
-        pg.evaluate(() => window.ready.then(() => 'ok', (e) => 'gum error: ' + e)),
-        new Promise((r) => setTimeout(() => r('gum timeout 45 s'), 45000)),
-      ]);
-      log(`mesh ${n}: phone ${k} media: ${ok}`);
-      if (ok !== 'ok') throw new Error(`phone ${k}: ${ok}`);
-      pages.push(pg);
+      if (!got) throw new Error(`phone ${k}: browser would not start (3 tries)`);
+      browsers.push(got.br);
+      pages.push(got.pg);
+      log(`mesh ${n}: phone ${k} ready`);
     }
     // full mesh: peer i offers to every j > i (one leg per pair, like the app)
     for (let i = 0; i < n; i++) {
