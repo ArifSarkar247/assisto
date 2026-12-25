@@ -707,12 +707,12 @@
       "en": "⁨ر⁩ (Ra) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
       "দুই ঠোঁট / the lips",
-      "জিহ্বার আগা / the tip of the tongue",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+      "জিহ্বার আগা / the tip of the tongue"
      ],
-     "answer": 2,
+     "answer": 3,
      "explain": {
       "bn": "রা-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Ra: the tip of the tongue."
@@ -727,12 +727,12 @@
       "en": "⁨ز⁩ (Zay) — where does its sound come from (makhraj)?"
      },
      "options": [
+      "জিহ্বার আগা / the tip of the tongue",
       "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-      "দুই ঠোঁট / the lips",
-      "জিহ্বার আগা / the tip of the tongue"
+      "দুই ঠোঁট / the lips"
      ],
-     "answer": 3,
+     "answer": 0,
      "explain": {
       "bn": "যা-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Zay: the tip of the tongue."
@@ -865,12 +865,12 @@
      "en": "What is this letter called? ⁨د⁩"
     },
     "options": [
+     "নূন / Nun",
      "দাল / Dal",
      "লাম / Lam",
-     "মীম / Mim",
-     "নূন / Nun"
+     "মীম / Mim"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": {
      "bn": "⁨د⁩ = দাল।",
      "en": "⁨د⁩ = Dal."
@@ -885,12 +885,12 @@
      "en": "What is this letter called? ⁨ذ⁩"
     },
     "options": [
+     "যা / Zay",
      "দাল / Dal",
      "যাল / Dhal",
-     "রা / Ra",
-     "যা / Zay"
+     "রা / Ra"
     ],
-    "answer": 1,
+    "answer": 2,
     "explain": {
      "bn": "⁨ذ⁩ = যাল।",
      "en": "⁨ذ⁩ = Dhal."
@@ -905,12 +905,12 @@
      "en": "What is this letter called? ⁨ر⁩"
     },
     "options": [
-     "লাম / Lam",
-     "মীম / Mim",
      "রা / Ra",
-     "নূন / Nun"
+     "নূন / Nun",
+     "লাম / Lam",
+     "মীম / Mim"
     ],
-    "answer": 2,
+    "answer": 0,
     "explain": {
      "bn": "⁨ر⁩ = রা।",
      "en": "⁨ر⁩ = Ra."
@@ -925,12 +925,12 @@
      "en": "What is this letter called? ⁨ز⁩"
     },
     "options": [
-     "দাল / Dal",
-     "যাল / Dhal",
      "রা / Ra",
-     "যা / Zay"
+     "যা / Zay",
+     "দাল / Dal",
+     "যাল / Dhal"
     ],
-    "answer": 3,
+    "answer": 1,
     "explain": {
      "bn": "⁨ز⁩ = যা।",
      "en": "⁨ز⁩ = Zay."
@@ -945,12 +945,12 @@
      "en": "What is this letter called? ⁨س⁩"
     },
     "options": [
-     "সীন / Sin",
-     "লাম / Lam",
      "মীম / Mim",
-     "নূন / Nun"
+     "নূন / Nun",
+     "সীন / Sin",
+     "লাম / Lam"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "⁨س⁩ = সীন।",
      "en": "⁨س⁩ = Sin."
@@ -965,12 +965,12 @@
      "en": "⁨س⁩ (Sin) — where does its sound come from (makhraj)?"
     },
     "options": [
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "দুই ঠোঁট / the lips",
-     "জিহ্বার আগা / the tip of the tongue",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     "জিহ্বার আগা / the tip of the tongue"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "সীন-এর মাখরাজ: জিহ্বার আগা।",
      "en": "The makhraj of Sin: the tip of the tongue."
@@ -985,12 +985,12 @@
      "en": "⁨ش⁩ (Shin) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "জিহ্বার আগা / the tip of the tongue",
      "দুই ঠোঁট / the lips",
-     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate"
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars"
     ],
-    "answer": 3,
+    "answer": 2,
     "explain": {
      "bn": "শীন-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
      "en": "The makhraj of Shin: the middle of the tongue and the hard palate."
@@ -1025,12 +1025,12 @@
      "en": "Which is Dal — at the end of a word?"
     },
     "options": [
-     "ـذ",
-     "ـد",
      "ـر",
-     "ـز"
+     "ـز",
+     "ـذ",
+     "ـد"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "দাল শব্দের শেষে: ⁨ـد⁩",
      "en": "Dal at the end of a word: ⁨ـد⁩"
@@ -1045,12 +1045,12 @@
      "en": "Which is Dhal — at the end of a word?"
     },
     "options": [
-     "ـر",
      "ـز",
      "ـذ",
-     "ـس"
+     "ـس",
+     "ـر"
     ],
-    "answer": 2,
+    "answer": 1,
     "explain": {
      "bn": "যাল শব্দের শেষে: ⁨ـذ⁩",
      "en": "Dhal at the end of a word: ⁨ـذ⁩"
