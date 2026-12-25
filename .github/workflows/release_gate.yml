@@ -54,9 +54,10 @@ on:
       - 'tools/relgate/**'
 
 concurrency:
-  # a newer main build supersedes an older gate; hand-started gates never cancel each other
-  group: relgate-${{ github.event_name == 'workflow_run' && 'main' || github.run_id }}
-  cancel-in-progress: true
+  # ci-throughput 25 Dec (owner order 018): a release gate is NEVER cancelled by another run —
+  # every gate (main build or hand-started) has a group of its own and runs to the end.
+  group: relgate-${{ github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
