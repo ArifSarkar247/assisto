@@ -16,9 +16,10 @@ on:
     paths: ['tools/meshload/**', '.github/workflows/meshload.yml']
   workflow_dispatch:
 
+# owner order 018: measurement workflows share ONE group, never cancelled
 concurrency:
-  group: meshload-${{ github.ref }}
-  cancel-in-progress: true
+  group: bench-measure
+  cancel-in-progress: false
 
 permissions:
   contents: read
