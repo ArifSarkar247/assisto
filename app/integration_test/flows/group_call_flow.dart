@@ -210,6 +210,16 @@ void registerGroupCallFlows() {
     }
 
     /// Every leg of every phone: inbound audio packets AND bytes grow >= 6 s.
+    ///
+    /// flakecall (Release gate 51562047799 attempt 1, "A<-5 audio pkts
+    /// null->49"): ICE "connected" comes before the first RTP packet, and
+    /// libwebrtc creates the inbound-rtp report only when that packet lands,
+    /// so a baseline read straight after "connected" could be null (no report
+    /// yet) and the leg was judged silent although 49 packets arrived in the
+    /// window. Now (1) wait (deadline) until EVERY leg has a real inbound audio
+    /// baseline, (2) the window is still >= 7 s from that baseline and packets
+    /// AND bytes must strictly grow on every leg; the window ends when all legs
+    /// have grown (deadline) instead of at one fixed-time sample.
     Future<void> proveAllPairs(String kase, Map<String, GroupCallController> phones,
         int legsEach) async {
       for (final p in phones.entries) {
@@ -219,28 +229,49 @@ void registerGroupCallFlows() {
         }, seconds: 60);
       }
       final first = <String, LegStats>{};
-      for (final p in phones.entries) {
-        for (final l in p.value.legIds) {
-          first['${p.key}:$l'] = await f.net(() => p.value.media.stats(l));
+      final firstAt = <String, DateTime>{};
+      await f.eventually('every leg reports inbound audio (baseline)', () async {
+        for (final p in phones.entries) {
+          for (final l in p.value.legIds) {
+            final k = '${p.key}:$l';
+            if (first.containsKey(k)) continue;
+            final s = await p.value.media.stats(l);
+            if (s.audioPacketsIn != null && s.audioBytesIn != null) {
+              first[k] = s;
+              firstAt[k] = DateTime.now();
+            }
+          }
         }
-      }
+        return phones.entries.every(
+            (p) => p.value.legIds.every((l) => first.containsKey('${p.key}:$l')));
+      }, seconds: 30);
       await f.pumpFor(const Duration(seconds: 7));
-      final lines = <String>[];
-      final bad = <String>[];
-      for (final p in phones.entries) {
-        for (final l in p.value.legIds) {
-          final s1 = first['${p.key}:$l'];
-          final s2 = await f.net(() => p.value.media.stats(l));
-          final peer = p.value.legPeer(l);
-          final line = '${p.key}<-$peer audio pkts ${s1?.audioPacketsIn}->${s2.audioPacketsIn} '
-              'bytes ${s1?.audioBytesIn}->${s2.audioBytesIn}';
-          lines.add(line);
-          final ok = s1 != null &&
-              (s1.audioPacketsIn ?? -1) >= 0 &&
-              (s2.audioPacketsIn ?? 0) > (s1.audioPacketsIn ?? 0) &&
-              (s2.audioBytesIn ?? 0) > (s1.audioBytesIn ?? 0);
-          if (!ok) bad.add(line);
+      final end = DateTime.now().add(const Duration(seconds: 20));
+      var lines = <String>[], bad = <String>[];
+      while (true) {
+        lines = <String>[];
+        bad = <String>[];
+        for (final p in phones.entries) {
+          for (final l in p.value.legIds) {
+            final k = '${p.key}:$l';
+            final s1 = first[k];
+            final s2 = await f.net(() => p.value.media.stats(l));
+            final peer = p.value.legPeer(l);
+            final at = firstAt[k];
+            final secs = at == null ? 0.0 : DateTime.now().difference(at).inMilliseconds / 1000;
+            final line = '${p.key}<-$peer audio pkts ${s1?.audioPacketsIn}->${s2.audioPacketsIn} '
+                'bytes ${s1?.audioBytesIn}->${s2.audioBytesIn} over ${secs.toStringAsFixed(1)} s';
+            lines.add(line);
+            final ok = s1 != null &&
+                (s1.audioPacketsIn ?? -1) >= 0 &&
+                secs >= 6 &&
+                (s2.audioPacketsIn ?? 0) > (s1.audioPacketsIn ?? 0) &&
+                (s2.audioBytesIn ?? 0) > (s1.audioBytesIn ?? 0);
+            if (!ok) bad.add(line);
+          }
         }
+        if (bad.isEmpty || DateTime.now().isAfter(end)) break;
+        await f.pumpFor(const Duration(seconds: 1));
       }
       f.note('$kase: ${lines.join('; ')}');
       if (bad.isNotEmpty) {

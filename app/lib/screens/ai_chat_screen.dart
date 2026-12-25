@@ -16,6 +16,7 @@ import '../widgets/ai_generated_label.dart';
 import '../widgets/ai_level_picker.dart';
 import '../widgets/ai_markdown.dart';
 import '../widgets/chat_cards.dart';
+import '../widgets/chat_session_actions.dart'; // h3-rel row 1
 import '../widgets/ladder_common.dart' show fmtInt;
 import '../widgets/voice_input.dart';
 import 'package:assisto/widgets/app_sheet.dart';
@@ -179,7 +180,8 @@ class _AiChatScreenState extends State<AiChatScreen>
 
   /// aivoice: offline copies kept per chat (last N messages).
   static const offlineKeep = 60;
-  static String offlineKey(String sessionId) => 'aichat_cache_v1_$sessionId';
+  static String offlineKey(String sessionId) =>
+      ChatSessionActions.offlineKey(sessionId);
 
   @override
   void initState() {
@@ -266,7 +268,13 @@ class _AiChatScreenState extends State<AiChatScreen>
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _HistorySheet(activeId: _active?.id),
+      builder: (_) => _HistorySheet(
+          activeId: _active?.id,
+          // h3-rel row 1: the open chat was deleted -> nothing of it stays
+          // on screen (a next message would have gone to a deleted chat)
+          onDeleted: (id) {
+            if (mounted && _active?.id == id) _newChat();
+          }),
     );
     // A null result means "dismissed"; a sentinel with empty id means New chat.
     if (picked == null || !mounted) return;
@@ -325,7 +333,18 @@ class _AiChatScreenState extends State<AiChatScreen>
       });
       _toBottom();
       _saveOffline();
-    } catch (_) {
+    } catch (e) {
+      // h3-rel row 1: the server says this chat no longer exists (deleted on
+      // another phone) -> its offline copy is deleted too, never shown
+      if (e is ApiException && e.status == 404) {
+        await ChatSessionActions.forgetLocalCopy(s.id);
+        if (!mounted) return;
+        setState(() {
+          _loadingThread = false;
+          _threadError = true;
+        });
+        return;
+      }
       // aivoice: no network -> show this phone's copy of the chat, honestly
       // labelled, instead of only an error.
       final cached = await _readOffline(s.id);
@@ -1729,7 +1748,10 @@ class _TypingDotsState extends State<_TypingDots>
 /// delete. Returns the chosen [_Session] (empty id = New chat), or null.
 class _HistorySheet extends StatefulWidget {
   final String? activeId;
-  const _HistorySheet({this.activeId});
+
+  /// h3-rel row 1: told the id of each chat deleted from this sheet.
+  final void Function(String id)? onDeleted;
+  const _HistorySheet({this.activeId, this.onDeleted});
   @override
   State<_HistorySheet> createState() => _HistorySheetState();
 }
@@ -1865,6 +1887,8 @@ class _HistorySheetState extends State<_HistorySheet> {
     if (ok != true) return;
     try {
       await _api.chatDeleteSession(s.id);
+      await ChatSessionActions.forgetLocalCopy(s.id); // h3-rel row 1
+      widget.onDeleted?.call(s.id);
       if (mounted) setState(() => _sessions.remove(s));
     } catch (e) {
       showActionFailed(context, 'aichat.delete', e); // db1

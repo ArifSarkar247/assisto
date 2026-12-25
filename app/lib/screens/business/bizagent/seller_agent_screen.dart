@@ -252,14 +252,26 @@ class _SellerAgentScreenState extends State<SellerAgentScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               value: aiOn,
-              title: Text(t.baAiSwitch),
+              // design-14-37: the title says the real state (it read "on"
+              // while the switch was off)
+              title: Text(aiOn ? t.baAiSwitch : t.dzAiOffTitle,
+                  style: AType.bodyLarge.copyWith(fontWeight: FontWeight.w700)),
               subtitle: Text(baAiSwitchSub(t, aiOn, _setup)),
               onChanged: _busy ? null : _toggleAi,
             ),
             const SizedBox(height: Gap.sm),
-            if (connected.isEmpty)
-              BizNote(text: t.baNoChannelNote, icon: Icons.link_off_rounded, tint: AssistoTokens.of(context).warning)
-            else
+            if (connected.isEmpty) ...[
+              BizNote(text: t.baNoChannelNote, icon: Icons.link_off_rounded, tint: AssistoTokens.of(context).warning),
+              // design-14-37: the next step is a button, not only a sentence
+              const SizedBox(height: Gap.sm),
+              FilledButton.icon(
+                key: const ValueKey('dz-connect-channel'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                onPressed: () => _open(const SellerSetupScreen()),
+                icon: const Icon(Icons.add_link_rounded),
+                label: Text(t.s2InboxConnect),
+              ),
+            ] else
               Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
                 for (final c in channels)
                   BizStatusChip(
@@ -273,8 +285,18 @@ class _SellerAgentScreenState extends State<SellerAgentScreen> {
               const SizedBox(height: Gap.sm),
               BizNote(text: t.baMetaPendingNote, icon: Icons.hourglass_top_rounded),
             ],
-            const SizedBox(height: Gap.sm),
-            BizNote(text: t.baHonestNote, icon: Icons.verified_user_rounded),
+            const SizedBox(height: Gap.md),
+            // design-14-37: the safety promise as a quiet line (it was a
+            // third boxed note competing with the real warnings)
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.verified_user_rounded, size: 18, color: Theme.of(context).colorScheme.ds.successInk),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(t.baHonestNote,
+                    style: AType.bodySmall.copyWith(
+                        color: Theme.of(context).colorScheme.ds.muted, height: 1.4)),
+              ),
+            ]),
           ]),
         ),
         const SizedBox(height: Gap.md),

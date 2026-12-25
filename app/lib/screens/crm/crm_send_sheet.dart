@@ -134,7 +134,8 @@ class _CrmSendSheetState extends State<CrmSendSheet> {
       _did = true;
       try {
         await Crm100Api.of(context).sendLog(widget.target, channel, _text.text.trim(),
-            business: widget.business, purpose: widget.purpose, lead: widget.lead);
+            business: widget.business, purpose: widget.purpose, lead: widget.lead,
+            clientId: _sendId(channel));
       } catch (e) {
         reportNonFatal('crm100.sendLog', e); // the message itself still went
       }
@@ -148,7 +149,13 @@ class _CrmSendSheetState extends State<CrmSendSheet> {
     });
   }
 
+  /// h3-rel row 15: one send id per (this sheet, way, exact text): Try again
+  /// after a lost answer is the same send; an edited text is a new one.
+  final String _sheetId = Crm100Api.newClientId('one');
+  String _sendId(String way) => '$_sheetId-$way-${_text.text.trim().hashCode.toUnsigned(32)}';
+
   Future<void> _assisto(Map<String, dynamic> sms) async {
+    if (_busy) return; // h3-rel row 15: no second confirm on a double tap
     final t = AppLocalizations.of(context);
     final credits = (sms['credits'] as num?)?.toInt() ?? 1;
     final bal = (sms['balance'] as num?)?.toInt() ?? 0;
@@ -168,7 +175,8 @@ class _CrmSendSheetState extends State<CrmSendSheet> {
     setState(() => _busy = true);
     try {
       final r = await Crm100Api.of(context).sendSms(widget.target, _text.text.trim(), credits,
-          business: widget.business, lang: _lang, lead: widget.lead);
+          business: widget.business, lang: _lang, lead: widget.lead,
+          clientId: _sendId('sms'));
       if (!mounted) return;
       _did = true;
       setState(() {

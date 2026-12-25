@@ -2394,7 +2394,7 @@ class FakeApi extends ApiClient {
       return {'ok': false, 'needs_key': true, 'message': _bn ? 'চালু হবে যখন AI key যোগ হবে' : 'Available when an AI key is added'};
     }
     if (path.contains('/onboard/')) {
-      return {'ok': false, 'message': _bn ? 'Axon ERP কানেক্ট হলে হ্যান্ড-অফ চালু হবে।' : 'Hand-off available when Axon ERP is connected.'};
+      return {'ok': false, 'message': _bn ? 'Axon ERP যুক্ত হলে হস্তান্তর চালু হবে।' : 'Hand-off available when Axon ERP is connected.'};
     }
     final c100P = fakeCrm100Post(path, body); // crm100
     if (c100P != null) return c100P;

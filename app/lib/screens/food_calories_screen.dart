@@ -96,9 +96,7 @@ class FoodDish {
       note: '${j['note'] ?? ''}',
       portions: [
         for (final x in (j['portions'] is List ? j['portions'] as List : const []))
-          if (x is Map)
-            FoodPortion('${x['id']}', '${x['label'] ?? ''}',
-                _d(x['g']) ?? 0, x['approx'] == true),
+          if (x is Map) FoodPortion('${x['id']}', '${x['label'] ?? ''}', _d(x['g']) ?? 0, x['approx'] == true),
       ],
     );
   }
@@ -129,8 +127,7 @@ class FoodMath {
     if (!d.hasValue || k == null || grams <= 0 || grams > maxGrams) return null;
     return {
       'kcal': (k * grams / 100).round(),
-      for (final n in nutrients.skip(1))
-        n: d.per100[n] == null ? null : _r1(d.per100[n]! * grams / 100),
+      for (final n in nutrients.skip(1)) n: d.per100[n] == null ? null : _r1(d.per100[n]! * grams / 100),
     };
   }
 
@@ -157,14 +154,7 @@ class FoodMath {
       f += g('fat');
       c += g('carb');
     }
-    return {
-      'kcal': kcal.round(),
-      'protein': _r1(p),
-      'fat': _r1(f),
-      'carb': _r1(c),
-      'count': count,
-      'unknown': unknown,
-    };
+    return {'kcal': kcal.round(), 'protein': _r1(p), 'fat': _r1(f), 'carb': _r1(c), 'count': count, 'unknown': unknown};
   }
 
   static int? cleanGoal(String raw) {
@@ -201,9 +191,7 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
 
   int get _goal {
     final v = _goalRow?['kcal'];
-    return v is num && v >= FoodMath.goalMin && v <= FoodMath.goalMax
-        ? v.toInt()
-        : FoodMath.goalDefault;
+    return v is num && v >= FoodMath.goalMin && v <= FoodMath.goalMax ? v.toInt() : FoodMath.goalDefault;
   }
 
   @override
@@ -297,11 +285,15 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
     try {
       final saved = await context.read<AppState>().api.createItem(foodLogPath, row);
       if (!mounted) return;
-      setState(() => _rows = [..._rows, {...row, ...saved}]);
+      setState(
+        () => _rows = [
+          ..._rows,
+          {...row, ...saved},
+        ],
+      );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
     }
   }
 
@@ -315,8 +307,7 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
     final t = AppLocalizations.of(context);
     final req = ChatPhotoRequest(bytes, t.foodPhotoQuestion);
     final c = CvController(
-      backend: widget.cvBackend ??
-          ApiCvBackend(context.read<AppState>().api, purpose: 'food'),
+      backend: widget.cvBackend ?? ApiCvBackend(context.read<AppState>().api, purpose: 'food'),
       bytes: bytes,
       question: req.question,
     );
@@ -339,8 +330,7 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
       setState(() => _rows = _rows.where((r) => r['id'] != id).toList());
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
     }
   }
 
@@ -365,8 +355,7 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
       }
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.foodSaveFail)));
     }
   }
 
@@ -381,10 +370,12 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
     final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(t.foodTitle)),
-      body: Column(children: [
-        const HealthDisclaimerBar(),
-        Expanded(child: _body(t)),
-      ]),
+      body: Column(
+        children: [
+          const HealthDisclaimerBar(),
+          Expanded(child: _body(t)),
+        ],
+      ),
     );
   }
 
@@ -400,9 +391,13 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
       child: ListView(
         padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
         children: [
-          if (_rows.isEmpty && _photos.isEmpty) _empty(t) else _todayCard(t),
-          const SizedBox(height: Gap.md),
-          _actions(t),
+          if (_rows.isEmpty && _photos.isEmpty)
+            _empty(t)
+          else ...[
+            _todayCard(t),
+            const SizedBox(height: Gap.md),
+            _actions(t),
+          ],
           for (final p in _photos) ..._photoTurn(t, p),
           if (todays.isNotEmpty) ...[
             const SizedBox(height: Gap.lg),
@@ -425,13 +420,15 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
 
   Widget _message(String text, {required bool retry}) {
     final t = AppLocalizations.of(context);
+    // design-14-37: a failed load reads as a short title + the honest reason
+    // + a calm (not red) retry button; red stays for destructive actions.
     return ListView(
       padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),
       children: [
         DsEmptyState(
           icon: retry ? Icons.cloud_off_rounded : Icons.lock_clock_rounded,
-          title: text,
-          danger: retry,
+          title: retry ? t.loadFailed : text,
+          benefit: retry ? text : null,
           actionLabel: retry ? t.foodRetry : null,
           onAction: retry ? _load : null,
         ),
@@ -440,44 +437,97 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
   }
 
   Widget _header(String s) => Padding(
-        padding: const EdgeInsets.only(bottom: Gap.sm),
-        child: Semantics(
-          header: true,
-          child: Text(s,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: Gap.sm),
+    child: Semantics(
+      header: true,
+      child: Text(s, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+    ),
+  );
 
+  /// design-14-37: first run = ONE hero with the two real ways to add food
+  /// (photo first when the photo AI is on, else the list) — the separate
+  /// button row below is not repeated, so no button appears twice.
   Widget _empty(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
-    return DsHeroCard(key: const Key('food-empty'), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.restaurant_rounded, size: 40, color: scheme.ds.primaryInk),
-          const SizedBox(height: Gap.sm),
-          Text(t.foodEmptyBenefit,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: scheme.ds.text, fontWeight: FontWeight.w700)),
-          const SizedBox(height: Gap.xs),
-          Text(t.foodEmptyHow,
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
-          const SizedBox(height: Gap.md),
-          SizedBox(
-            width: double.infinity,
-            child: DsButton(
-              buttonKey: const Key('food-empty-cta'),
-              expand: true,
-              onPressed: _photoReady ? _photo : _pickFromList,
-              icon: _photoReady
-                  ? Icons.photo_camera_rounded
-                  : Icons.list_alt_rounded,
-              label: t.foodEmptyCta,
-            ),
+    final primary = _photoReady
+        ? FilledButton.icon(
+            key: const Key('food-photo'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+            onPressed: _photo,
+            icon: const Icon(Icons.photo_camera_rounded),
+            label: Text(t.foodPhotoBtn),
+          )
+        : FilledButton.icon(
+            key: const Key('food-pick'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+            onPressed: _pickFromList,
+            icon: const Icon(Icons.list_alt_rounded),
+            label: Text(t.foodPickBtn),
+          );
+    return DsHeroCard(
+      key: const Key('food-empty'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: const BoxDecoration(gradient: Brand.gradient, shape: BoxShape.circle),
+                child: const Icon(Icons.restaurant_rounded, size: 26, color: Colors.white),
+              ),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: Text(
+                  t.foodEmptyBenefit,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w700, height: 1.35),
+                ),
+              ),
+            ],
           ),
-        ]));
+          const SizedBox(height: Gap.sm),
+          Text(t.foodEmptyHow, style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
+          const SizedBox(height: Gap.lg),
+          KeyedSubtree(key: const Key('food-empty-cta'), child: primary),
+          const SizedBox(height: Gap.sm),
+          if (_photoReady)
+            OutlinedButton.icon(
+              key: const Key('food-pick'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52), foregroundColor: scheme.ds.primaryInk),
+              onPressed: _pickFromList,
+              icon: const Icon(Icons.list_alt_rounded),
+              label: Text(t.foodPickBtn),
+            )
+          else
+            _notReadyLine(t),
+        ],
+      ),
+    );
   }
 
+  Widget _notReadyLine(AppLocalizations t) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.info_outline_rounded, size: 18, color: scheme.ds.muted),
+        const SizedBox(width: Gap.sm),
+        Expanded(
+          child: Text(
+            t.foodPhotoNotReady,
+            key: const Key('food-photo-not-ready'),
+            style: AType.bodySmall.copyWith(color: scheme.ds.muted, height: 1.4),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// design-14-37: today at a glance — the eaten number big inside a goal
+  /// ring, what is left in colour, then protein / fat / carbs as three tiles
+  /// (was one grey sentence).
   Widget _todayCard(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
     final d = FoodMath.day(_rows, _today);
@@ -485,39 +535,121 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
     final goal = _goal;
     final left = goal - eaten;
     final ratio = (eaten / goal).clamp(0.0, 1.0);
-    return DsCard(key: const Key('food-today'), padding: const EdgeInsets.all(Gap.lg), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.foodToday, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: Gap.xs),
-          Text(t.foodEatenOfGoal(_d(eaten), _d(goal)),
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: Gap.sm),
-          Semantics(
-            label: t.foodEatenOfGoal(_d(eaten), _d(goal)),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: ratio,
-                minHeight: 10,
-                color: left < 0 ? scheme.error : scheme.primary,
-                backgroundColor: scheme.surfaceContainerHighest,
-              ),
+    final over = left < 0;
+    final big = MediaQuery.textScalerOf(context).scale(10) > 14;
+    Widget macro(String label, num grams) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+      decoration: BoxDecoration(color: scheme.ds.cardAlt, borderRadius: BorderRadius.circular(DsRadius.card)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              t.foodGramsValue(_n(grams)),
+              maxLines: 1,
+              style: AType.bodyLarge.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(height: Gap.sm),
-          Text(left >= 0 ? t.foodLeft(_d(left)) : t.foodOver(_d(-left)),
-              style: AType.bodyMedium.copyWith(
-                  color: left < 0 ? scheme.error : scheme.ds.muted,
-                  fontWeight: FontWeight.w600)),
-          const SizedBox(height: Gap.xs),
-          Text(t.foodMacros(_n(d['protein']!), _n(d['fat']!), _n(d['carb']!)),
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+        ],
+      ),
+    );
+    final macros = [
+      macro(t.dzFoodProtein, d['protein']!),
+      macro(t.dzFoodFat, d['fat']!),
+      macro(t.dzFoodCarb, d['carb']!),
+    ];
+    return DsCard(
+      key: const Key('food-today'),
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Semantics(
+                label: t.foodEatenOfGoal(_d(eaten), _d(goal)),
+                excludeSemantics: true,
+                child: SizedBox(
+                  width: 104,
+                  height: 104,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox.expand(
+                        child: CircularProgressIndicator(
+                          value: ratio,
+                          strokeWidth: 10,
+                          strokeCap: StrokeCap.round,
+                          color: over ? scheme.error : scheme.primary,
+                          backgroundColor: scheme.surfaceContainerHighest,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(Gap.md + 2),
+                        child: FittedBox(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _d(eaten),
+                                style: Theme.of(context).textTheme.headlineSmall
+                                    ?.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w800),
+                              ),
+                              Text(t.dzFoodKcalUnit, style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: Gap.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.foodToday, style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+                    Text(
+                      t.foodEatenOfGoal(_d(eaten), _d(goal)),
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(color: scheme.ds.text, fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: Gap.xs),
+                    Text(
+                      left >= 0 ? t.foodLeft(_d(left)) : t.foodOver(_d(-left)),
+                      style: AType.bodyMedium.copyWith(
+                        color: over ? scheme.error : scheme.ds.successInk,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Gap.md),
+          if (big)
+            for (final m in macros)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Gap.xs),
+                child: SizedBox(width: double.infinity, child: m),
+              )
+          else
+            Row(
+              children: [
+                for (var i = 0; i < macros.length; i++) ...[
+                  if (i > 0) const SizedBox(width: Gap.sm),
+                  Expanded(child: macros[i]),
+                ],
+              ],
+            ),
           if (d['unknown']! > 0) ...[
-            const SizedBox(height: Gap.xs),
-            Text(t.foodUnknownCount(_d(d['unknown']!)),
-                style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+            const SizedBox(height: Gap.sm),
+            Text(t.foodUnknownCount(_d(d['unknown']!)), style: AType.bodySmall.copyWith(color: scheme.ds.muted)),
           ],
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -529,36 +661,48 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
               label: Text(t.foodSetGoal),
             ),
           ),
-        ]));
+        ],
+      ),
+    );
   }
 
   Widget _actions(AppLocalizations t) {
-    final scheme = Theme.of(context).colorScheme;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (_photoReady)
-        FilledButton.icon(
-          key: const Key('food-photo'),
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-          onPressed: _photo,
-          icon: const Icon(Icons.photo_camera_rounded),
-          label: Text(t.foodPhotoBtn),
-        )
-      else
-        Padding(
-          padding: const EdgeInsets.only(bottom: Gap.xs),
-          child: Text(t.foodPhotoNotReady,
-              key: const Key('food-photo-not-ready'),
-              style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-        ),
-      const SizedBox(height: Gap.sm),
-      OutlinedButton.icon(
-        key: const Key('food-pick'),
-        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
-        onPressed: _pickFromList,
-        icon: const Icon(Icons.list_alt_rounded),
-        label: Text(t.foodPickBtn),
-      ),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_photoReady) ...[
+          FilledButton.icon(
+            key: const Key('food-photo'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+            onPressed: _photo,
+            icon: const Icon(Icons.photo_camera_rounded),
+            label: Text(t.foodPhotoBtn),
+          ),
+          const SizedBox(height: Gap.sm),
+        ],
+        // design-14-37: without the photo AI the list IS the main way in, so
+        // it is the filled button and the "not connected" line sits under it
+        if (_photoReady)
+          OutlinedButton.icon(
+            key: const Key('food-pick'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
+            onPressed: _pickFromList,
+            icon: const Icon(Icons.list_alt_rounded),
+            label: Text(t.foodPickBtn),
+          )
+        else ...[
+          FilledButton.icon(
+            key: const Key('food-pick'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+            onPressed: _pickFromList,
+            icon: const Icon(Icons.list_alt_rounded),
+            label: Text(t.foodPickBtn),
+          ),
+          const SizedBox(height: Gap.sm),
+          _notReadyLine(t),
+        ],
+      ],
+    );
   }
 
   List<Widget> _photoTurn(AppLocalizations t, _PhotoTurn p) {
@@ -574,17 +718,23 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
       ChatPhotoTurn(key: ObjectKey(p), request: p.request, controller: c),
       if (job != null && job.done) ...[
         const SizedBox(height: Gap.sm),
-        Text(found.isEmpty ? t.foodRecognisedNone : t.foodRecognised,
-            style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+        Text(
+          found.isEmpty ? t.foodRecognisedNone : t.foodRecognised,
+          style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600),
+        ),
         const SizedBox(height: Gap.xs),
-        Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-          for (final d in found)
-            ActionChip(
-              avatar: const Icon(Icons.add_rounded, size: 18),
-              label: Text(d.name),
-              onPressed: () => _portion(d, via: 'photo'),
-            ),
-        ]),
+        Wrap(
+          spacing: Gap.sm,
+          runSpacing: Gap.sm,
+          children: [
+            for (final d in found)
+              ActionChip(
+                avatar: const Icon(Icons.add_rounded, size: 18),
+                label: Text(d.name),
+                onPressed: () => _portion(d, via: 'photo'),
+              ),
+          ],
+        ),
       ],
     ];
   }
@@ -600,50 +750,74 @@ class _FoodCaloriesScreenState extends State<FoodCaloriesScreen> {
       if (e['self'] == true) t.foodSelfTag,
       if (src.isNotEmpty && e['self'] != true) t.foodSourceLine(_d(src)),
     ];
-    return Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: DsCard(padding: EdgeInsets.zero, child: ListTile(
-        minVerticalPadding: Gap.sm,
-        title: Text(_entryName(e)),
-        subtitle: Text(sub.join(' · '), style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-        trailing: IconButton(
-          tooltip: t.delete,
-          icon: const Icon(Icons.delete_outline_rounded),
-          onPressed: () => _delete(e),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: DsCard(
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          minVerticalPadding: Gap.sm,
+          title: Text(_entryName(e)),
+          subtitle: Text(sub.join(' · '), style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+          trailing: IconButton(
+            tooltip: t.delete,
+            icon: const Icon(Icons.delete_outline_rounded),
+            onPressed: () => _delete(e),
+          ),
         ),
-      )));
+      ),
+    );
   }
 
   Widget _hints(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
     final hints = _table['hints'] is List ? _table['hints'] as List : const [];
-    return DsCard(padding: const EdgeInsets.all(Gap.lg), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return DsCard(
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           _header(t.foodHintsTitle),
           for (final h in hints)
             if (h is Map)
               Padding(
                 padding: const EdgeInsets.only(bottom: Gap.sm),
-                child: Text(_d('• ${h['text'] ?? ''}\n   (${h['src'] ?? ''})'),
-                    style: AType.bodyMedium.copyWith(color: scheme.onSecondaryContainer, height: 1.4)),
+                child: Text(
+                  _d('• ${h['text'] ?? ''}\n   (${h['src'] ?? ''})'),
+                  style: AType.bodyMedium.copyWith(color: scheme.onSecondaryContainer, height: 1.4),
+                ),
               ),
-          Text('${_table['disclaimer'] ?? ''}',
-              style: AType.bodyMedium.copyWith(
-                  color: scheme.onSecondaryContainer, fontWeight: FontWeight.w600)),
-        ]));
+          Text(
+            '${_table['disclaimer'] ?? ''}',
+            style: AType.bodyMedium.copyWith(color: scheme.onSecondaryContainer, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _sources(AppLocalizations t) {
     final scheme = Theme.of(context).colorScheme;
     final src = _table['sources'] is Map ? _table['sources'] as Map : const {};
-    return DsCard(key: const Key('food-sources'), padding: const EdgeInsets.all(Gap.lg), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return DsCard(
+      key: const Key('food-sources'),
+      padding: const EdgeInsets.all(Gap.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           _header(t.foodSourcesTitle),
           Text(t.foodSourcesBody, style: AType.bodyMedium.copyWith(height: 1.4)),
           for (final s in src.values)
             if (s is Map)
               Padding(
                 padding: const EdgeInsets.only(top: Gap.sm),
-                child: SelectableText(_d('${s['short']}: ${s['cite']}'),
-                    style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
+                child: SelectableText(
+                  _d('${s['short']}: ${s['cite']}'),
+                  style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4),
+                ),
               ),
-        ]));
+        ],
+      ),
+    );
   }
 }
 
@@ -665,20 +839,20 @@ class _DishPickerState extends State<_DishPicker> {
   }
 
   static String _groupLabel(AppLocalizations t, String g) => switch (g) {
-        'rice' => t.foodGroupRice,
-        'bread' => t.foodGroupBread,
-        'dal' => t.foodGroupDal,
-        'curry' => t.foodGroupCurry,
-        'veg' => t.foodGroupVeg,
-        'fish' => t.foodGroupFish,
-        'meat' => t.foodGroupMeat,
-        'egg' => t.foodGroupEgg,
-        'snack' => t.foodGroupSnack,
-        'sweet' => t.foodGroupSweet,
-        'drink' => t.foodGroupDrink,
-        'fruit' => t.foodGroupFruit,
-        _ => t.foodGroupExtra,
-      };
+    'rice' => t.foodGroupRice,
+    'bread' => t.foodGroupBread,
+    'dal' => t.foodGroupDal,
+    'curry' => t.foodGroupCurry,
+    'veg' => t.foodGroupVeg,
+    'fish' => t.foodGroupFish,
+    'meat' => t.foodGroupMeat,
+    'egg' => t.foodGroupEgg,
+    'snack' => t.foodGroupSnack,
+    'sweet' => t.foodGroupSweet,
+    'drink' => t.foodGroupDrink,
+    'fruit' => t.foodGroupFruit,
+    _ => t.foodGroupExtra,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -690,57 +864,63 @@ class _DishPickerState extends State<_DishPicker> {
     for (final d in list) {
       if (d.group != last) {
         last = d.group;
-        kids.add(Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xs),
-          child: Semantics(
-            header: true,
-            child: Text(_groupLabel(t, d.group),
-                style: AType.bodyMedium.copyWith(color: scheme.primary, fontWeight: FontWeight.w700)),
+        kids.add(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xs),
+            child: Semantics(
+              header: true,
+              child: Text(
+                _groupLabel(t, d.group),
+                style: AType.bodyMedium.copyWith(color: scheme.primary, fontWeight: FontWeight.w700),
+              ),
+            ),
           ),
-        ));
+        );
       }
-      kids.add(ListTile(
-        minVerticalPadding: Gap.sm,
-        title: Text(d.name),
-        subtitle: Text(
+      kids.add(
+        ListTile(
+          minVerticalPadding: Gap.sm,
+          title: Text(d.name),
+          subtitle: Text(
             d.hasValue
                 ? t.foodSourceLine(toLocalDigits(d.source, Localizations.localeOf(context).languageCode == 'bn'))
                 : t.foodNoValueTag,
-            style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => Navigator.pop(context, d),
-      ));
+            style: AType.bodyMedium.copyWith(color: scheme.ds.muted),
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.pop(context, d),
+        ),
+      );
     }
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.85,
-      child: Column(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
-          child: TextField(
-            key: const Key('food-search'),
-            controller: _q,
-            maxLength: 40,
-            buildCounter: localCounter,
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search_rounded),
-              hintText: t.foodSearchHint,
-              border: const OutlineInputBorder(),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+            child: TextField(
+              key: const Key('food-search'),
+              controller: _q,
+              maxLength: 40,
+              buildCounter: localCounter,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search_rounded),
+                hintText: t.foodSearchHint,
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (_) => setState(() {}),
             ),
-            onChanged: (_) => setState(() {}),
           ),
-        ),
-        Expanded(
-          child: list.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.all(Gap.xl),
-                  child: Text(t.foodNoMatch, textAlign: TextAlign.center),
-                )
-              : ListView(
-                  padding: withNavBarInset(context, EdgeInsets.zero),
-                  children: kids,
-                ),
-        ),
-      ]),
+          Expanded(
+            child: list.isEmpty
+                ? Padding(
+                    padding: const EdgeInsets.all(Gap.xl),
+                    child: Text(t.foodNoMatch, textAlign: TextAlign.center),
+                  )
+                : ListView(padding: withNavBarInset(context, EdgeInsets.zero), children: kids),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -754,8 +934,7 @@ class _PortionSheet extends StatefulWidget {
 }
 
 class _PortionSheetState extends State<_PortionSheet> {
-  late FoodPortion? _p =
-      widget.dish.portions.isEmpty ? null : widget.dish.portions.first;
+  late FoodPortion? _p = widget.dish.portions.isEmpty ? null : widget.dish.portions.first;
   double _qty = 1;
   final _grams = TextEditingController();
   final _self = TextEditingController();
@@ -800,139 +979,141 @@ class _PortionSheetState extends State<_PortionSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(d.name,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-          if (d.hasValue)
-            Text(t.foodSourceLine(_d(d.source)),
-                key: const Key('food-source-line'),
-                style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-          if (d.note.isNotEmpty) ...[
-            const SizedBox(height: Gap.xs),
-            Text(d.note, style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
-          ],
-          if (d.hasValue) ...[
-            const SizedBox(height: Gap.md),
-            Text(t.foodPortion, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
-            const SizedBox(height: Gap.xs),
-            Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-              for (final p in d.portions)
-                ChoiceChip(
-                  label: Text(
-                      '${p.label} · ${t.foodGramsValue(_n(p.grams))}${p.approx ? ' (${t.foodApprox})' : ''}'),
-                  selected: !_gramsEdited && _p?.id == p.id,
-                  onSelected: (_) => setState(() {
-                    _p = p;
-                    _gramsEdited = false;
-                    _grams.clear();
-                  }),
-                ),
-            ]),
-            const SizedBox(height: Gap.md),
-            Row(children: [
-              Expanded(
-                  child: Text(t.foodQty,
-                      style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600))),
-              IconButton(
-                tooltip: t.foodQtyLess,
-                onPressed: _qty > 0.5
-                    ? () => setState(() {
-                          _qty -= 0.5;
-                          _gramsEdited = false;
-                        })
-                    : null,
-                icon: const Icon(Icons.remove_circle_outline_rounded),
-              ),
-              Text(_n(_qty), style: Theme.of(context).textTheme.titleMedium),
-              IconButton(
-                tooltip: t.foodQtyMore,
-                onPressed: _qty < 10
-                    ? () => setState(() {
-                          _qty += 0.5;
-                          _gramsEdited = false;
-                        })
-                    : null,
-                icon: const Icon(Icons.add_circle_outline_rounded),
-              ),
-            ]),
-            TextField(
-              key: const Key('food-grams'),
-              controller: _grams,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              maxLength: 5,
-              buildCounter: localCounter,
-              decoration: InputDecoration(
-                labelText: t.foodGrams,
-                hintText: _n(g),
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (v) => setState(() => _gramsEdited = v.trim().isNotEmpty),
-            ),
-            const SizedBox(height: Gap.sm),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                n == null ? '—' : t.foodKcalValue(_d(n['kcal']!)),
-                key: const Key('food-kcal'),
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w800),
-              ),
-            ),
-            if (n != null)
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(d.name, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            if (d.hasValue)
               Text(
-                  t.foodMacros(_n(n['protein'] ?? 0), _n(n['fat'] ?? 0),
-                      _n(n['carb'] ?? 0)),
-                  style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
-          ] else ...[
-            const SizedBox(height: Gap.md),
-            TextField(
-              key: const Key('food-self-kcal'),
-              controller: _self,
-              keyboardType: TextInputType.number,
-              maxLength: 4,
-              buildCounter: localCounter,
-              decoration: InputDecoration(
-                labelText: t.foodSelfKcal,
-                border: const OutlineInputBorder(),
+                t.foodSourceLine(_d(d.source)),
+                key: const Key('food-source-line'),
+                style: AType.bodyMedium.copyWith(color: scheme.ds.muted),
               ),
-              onChanged: (_) => setState(() {}),
+            if (d.note.isNotEmpty) ...[
+              const SizedBox(height: Gap.xs),
+              Text(d.note, style: AType.bodyMedium.copyWith(color: scheme.ds.muted, height: 1.4)),
+            ],
+            if (d.hasValue) ...[
+              const SizedBox(height: Gap.md),
+              Text(t.foodPortion, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+              const SizedBox(height: Gap.xs),
+              Wrap(
+                spacing: Gap.sm,
+                runSpacing: Gap.sm,
+                children: [
+                  for (final p in d.portions)
+                    ChoiceChip(
+                      label: Text(
+                        '${p.label} · ${t.foodGramsValue(_n(p.grams))}${p.approx ? ' (${t.foodApprox})' : ''}',
+                      ),
+                      selected: !_gramsEdited && _p?.id == p.id,
+                      onSelected: (_) => setState(() {
+                        _p = p;
+                        _gramsEdited = false;
+                        _grams.clear();
+                      }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: Gap.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(t.foodQty, style: AType.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+                  ),
+                  IconButton(
+                    tooltip: t.foodQtyLess,
+                    onPressed: _qty > 0.5
+                        ? () => setState(() {
+                            _qty -= 0.5;
+                            _gramsEdited = false;
+                          })
+                        : null,
+                    icon: const Icon(Icons.remove_circle_outline_rounded),
+                  ),
+                  Text(_n(_qty), style: Theme.of(context).textTheme.titleMedium),
+                  IconButton(
+                    tooltip: t.foodQtyMore,
+                    onPressed: _qty < 10
+                        ? () => setState(() {
+                            _qty += 0.5;
+                            _gramsEdited = false;
+                          })
+                        : null,
+                    icon: const Icon(Icons.add_circle_outline_rounded),
+                  ),
+                ],
+              ),
+              TextField(
+                key: const Key('food-grams'),
+                controller: _grams,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                maxLength: 5,
+                buildCounter: localCounter,
+                decoration: InputDecoration(
+                  labelText: t.foodGrams,
+                  hintText: _n(g),
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: (v) => setState(() => _gramsEdited = v.trim().isNotEmpty),
+              ),
+              const SizedBox(height: Gap.sm),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  n == null ? '—' : t.foodKcalValue(_d(n['kcal']!)),
+                  key: const Key('food-kcal'),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              if (n != null)
+                Text(
+                  t.foodMacros(_n(n['protein'] ?? 0), _n(n['fat'] ?? 0), _n(n['carb'] ?? 0)),
+                  style: AType.bodyMedium.copyWith(color: scheme.ds.muted),
+                ),
+            ] else ...[
+              const SizedBox(height: Gap.md),
+              TextField(
+                key: const Key('food-self-kcal'),
+                controller: _self,
+                keyboardType: TextInputType.number,
+                maxLength: 4,
+                buildCounter: localCounter,
+                decoration: InputDecoration(labelText: t.foodSelfKcal, border: const OutlineInputBorder()),
+                onChanged: (_) => setState(() {}),
+              ),
+            ],
+            const SizedBox(height: Gap.md),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('food-add'),
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                onPressed: canAdd
+                    ? () {
+                        final selfVal = selfOk ? selfK!.round() : null;
+                        Navigator.pop(context, <String, dynamic>{
+                          'dish': d.id,
+                          'name_bn': d.nameBn,
+                          'name_en': d.nameEn,
+                          'portion': _gramsEdited ? 'grams' : (_p?.id ?? ''),
+                          'qty': _gramsEdited ? null : _qty,
+                          'grams': d.hasValue ? g : null,
+                          if (n != null) ...n,
+                          if (n == null) 'kcal': selfVal,
+                          'self': n == null && selfVal != null,
+                          'src': d.hasValue ? d.src : '',
+                          'code': d.code,
+                          'source': d.hasValue ? d.source : '',
+                        });
+                      }
+                    : null,
+                icon: const Icon(Icons.add_rounded),
+                label: Text(t.foodAdd),
+              ),
             ),
           ],
-          const SizedBox(height: Gap.md),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              key: const Key('food-add'),
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-              onPressed: canAdd
-                  ? () {
-                      final selfVal = selfOk ? selfK!.round() : null;
-                      Navigator.pop(context, <String, dynamic>{
-                        'dish': d.id,
-                        'name_bn': d.nameBn,
-                        'name_en': d.nameEn,
-                        'portion': _gramsEdited ? 'grams' : (_p?.id ?? ''),
-                        'qty': _gramsEdited ? null : _qty,
-                        'grams': d.hasValue ? g : null,
-                        if (n != null) ...n,
-                        if (n == null) 'kcal': selfVal,
-                        'self': n == null && selfVal != null,
-                        'src': d.hasValue ? d.src : '',
-                        'code': d.code,
-                        'source': d.hasValue ? d.source : '',
-                      });
-                    }
-                  : null,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(t.foodAdd),
-            ),
-          ),
-        ]),
+        ),
       ),
     );
   }
@@ -965,47 +1146,48 @@ class _GoalSheetState extends State<_GoalSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         padding: withNavBarInset(context, const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.foodGoalTitle, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: Gap.xs),
-          Text(t.foodGoalHelp(d(FoodMath.goalMin), d(FoodMath.goalMax))),
-          const SizedBox(height: Gap.md),
-          TextField(
-            key: const Key('food-goal-field'),
-            controller: _c,
-            keyboardType: TextInputType.number,
-            maxLength: 4,
-            buildCounter: localCounter,
-            decoration: InputDecoration(
-              hintText: d(widget.initial),
-              errorText: _err,
-              border: const OutlineInputBorder(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(t.foodGoalTitle, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: Gap.xs),
+            Text(t.foodGoalHelp(d(FoodMath.goalMin), d(FoodMath.goalMax))),
+            const SizedBox(height: Gap.md),
+            TextField(
+              key: const Key('food-goal-field'),
+              controller: _c,
+              keyboardType: TextInputType.number,
+              maxLength: 4,
+              buildCounter: localCounter,
+              decoration: InputDecoration(
+                hintText: d(widget.initial),
+                errorText: _err,
+                border: const OutlineInputBorder(),
+              ),
             ),
-          ),
-          const SizedBox(height: Gap.sm),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              key: const Key('food-goal-save'),
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-              onPressed: () {
-                final b = StringBuffer();
-                for (final c in _c.text.trim().codeUnits) {
-                  b.writeCharCode(
-                      c >= 0x09E6 && c <= 0x09EF ? 0x30 + (c - 0x09E6) : c);
-                }
-                final v = FoodMath.cleanGoal(b.toString());
-                if (v == null) {
-                  setState(() => _err =
-                      t.foodGoalInvalid(d(FoodMath.goalMin), d(FoodMath.goalMax)));
-                  return;
-                }
-                Navigator.pop(context, v);
-              },
-              child: Text(t.foodSave),
+            const SizedBox(height: Gap.sm),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                key: const Key('food-goal-save'),
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                onPressed: () {
+                  final b = StringBuffer();
+                  for (final c in _c.text.trim().codeUnits) {
+                    b.writeCharCode(c >= 0x09E6 && c <= 0x09EF ? 0x30 + (c - 0x09E6) : c);
+                  }
+                  final v = FoodMath.cleanGoal(b.toString());
+                  if (v == null) {
+                    setState(() => _err = t.foodGoalInvalid(d(FoodMath.goalMin), d(FoodMath.goalMax)));
+                    return;
+                  }
+                  Navigator.pop(context, v);
+                },
+                child: Text(t.foodSave),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
       ),
     );
   }
@@ -1028,34 +1210,43 @@ class _WeekChart extends StatelessWidget {
     final kcal = [for (final d in days) FoodMath.day(rows, foodDateKey(d))['kcal']!.toInt()];
     final top = [goal, ...kcal].reduce((a, b) => a > b ? a : b).toDouble();
     final fmt = DateFormat.E(appDateLocale(context));
-    return DsCard(key: const Key('food-week'), padding: const EdgeInsets.all(Gap.lg), child: SizedBox(
-          height: 160,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+    return DsCard(
+      key: const Key('food-week'),
+      padding: const EdgeInsets.all(Gap.lg),
+      child: SizedBox(
+        height: 160,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
             for (var i = 0; i < 7; i++)
               Expanded(
                 child: Semantics(
                   label: t.foodWeekA11y(fmt.format(days[i]), toLocalDigits('${kcal[i]}', bn)),
                   excludeSemantics: true,
-                  child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                    FittedBox(
-                      child: Text(toLocalDigits('${kcal[i]}', bn),
-                          style: AType.labelSmall.copyWith(fontSize: 11)),
-                    ),
-                    const SizedBox(height: Gap.xxs),
-                    Container(
-                      height: top <= 0 ? 0 : 100 * kcal[i] / top,
-                      margin: const EdgeInsets.symmetric(horizontal: Gap.xs),
-                      decoration: BoxDecoration(
-                        color: kcal[i] > goal ? scheme.error : scheme.primary,
-                        borderRadius: BorderRadius.circular(4),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      FittedBox(
+                        child: Text(toLocalDigits('${kcal[i]}', bn), style: AType.labelSmall.copyWith(fontSize: 11)),
                       ),
-                    ),
-                    const SizedBox(height: Gap.xxs),
-                    FittedBox(child: Text(fmt.format(days[i]))),
-                  ]),
+                      const SizedBox(height: Gap.xxs),
+                      Container(
+                        height: top <= 0 ? 0 : 100 * kcal[i] / top,
+                        margin: const EdgeInsets.symmetric(horizontal: Gap.xs),
+                        decoration: BoxDecoration(
+                          color: kcal[i] > goal ? scheme.error : scheme.primary,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      const SizedBox(height: Gap.xxs),
+                      FittedBox(child: Text(fmt.format(days[i]))),
+                    ],
+                  ),
                 ),
               ),
-          ]),
-        ));
+          ],
+        ),
+      ),
+    );
   }
 }
