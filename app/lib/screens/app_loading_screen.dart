@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,10 +23,18 @@ import '../theme.dart' show Brand;
 /// 1152 px splash logo cost a full decode on every warm start; startspeed
 /// 2 GB warm_offline +58 ms) — never slower than the old spinner.
 class AppLoadingScreen extends StatefulWidget {
-  const AppLoadingScreen({super.key, this.safeMode});
+  const AppLoadingScreen({
+    super.key,
+    this.safeMode,
+    this.barAfter = const Duration(milliseconds: 700),
+  });
 
   /// null = ask [StartupGuard] (the app); true/false = fixed (gallery/tests).
   final bool? safeMode;
+
+  /// The progress bar shows only when opening takes longer than this
+  /// (Duration.zero = at once; the gallery).
+  final Duration barAfter;
 
   /// The native splash's blue -> green ([Brand.splash]).
   static const gradient = Brand.splash;
@@ -35,15 +45,28 @@ class AppLoadingScreen extends StatefulWidget {
 
 class _AppLoadingScreenState extends State<AppLoadingScreen> {
   late bool _safe = widget.safeMode ?? false;
+  late bool _bar = widget.barAfter == Duration.zero;
+  Timer? _barTimer;
 
   @override
   void initState() {
     super.initState();
+    if (!_bar) {
+      _barTimer = Timer(widget.barAfter, () {
+        if (mounted) setState(() => _bar = true);
+      });
+    }
     if (widget.safeMode == null) {
       StartupGuard.isSafeMode().then((v) {
         if (mounted && v != _safe) setState(() => _safe = v);
       }, onError: (_) {});
     }
+  }
+
+  @override
+  void dispose() {
+    _barTimer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -82,19 +105,29 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  Semantics(
-                    label: t.startOpeningLabel,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: const SizedBox(
-                        width: 132,
-                        child: LinearProgressIndicator(
-                          minHeight: 4,
-                          color: Colors.white,
-                          backgroundColor: Brand.splashTrack,
-                        ),
-                      ),
-                    ),
+                  // perf (startspeed 2 GB): the bar appears only if opening
+                  // takes longer than [AppLoadingScreen.barAfter]; a normal
+                  // start paints this screen once instead of re-drawing the
+                  // full-screen gradient every frame for an animation. Own
+                  // layer, no clip.
+                  SizedBox(
+                    width: 132,
+                    height: 4,
+                    child: _bar
+                        ? Semantics(
+                            label: t.startOpeningLabel,
+                            child: const RepaintBoundary(
+                              child: LinearProgressIndicator(
+                                minHeight: 4,
+                                color: Colors.white,
+                                backgroundColor: Brand.splashTrack,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(4),
+                                ),
+                              ),
+                            ),
+                          )
+                        : Semantics(label: t.startOpeningLabel),
                   ),
                   const Spacer(flex: 6),
                   if (_safe)

@@ -650,8 +650,8 @@ Map<String, GallerySpec> gallerySpecs() {
     'login': (build: (_) => const LoginScreen(), mode: FakeMode.data, full: true),
     // design-1-6-55 (row 55): the start-up screen while the saved sign-in is
     // read, and the same after a start that never reached home (safe mode).
-    'app_loading': (build: (_) => const AppLoadingScreen(safeMode: false), mode: FakeMode.data, full: true),
-    'app_loading_safe': (build: (_) => const AppLoadingScreen(safeMode: true), mode: FakeMode.data, full: true),
+    'app_loading': (build: (_) => const AppLoadingScreen(safeMode: false, barAfter: Duration.zero), mode: FakeMode.data, full: true),
+    'app_loading_safe': (build: (_) => const AppLoadingScreen(safeMode: true, barAfter: Duration.zero), mode: FakeMode.data, full: true),
     'language_picker': (build: (_) => const LanguagePickerScreen(), mode: FakeMode.data, full: true),
     'home_welcome': (build: (_) => const HomeScreen(), mode: FakeMode.data, full: true),
     'notification_centre': (build: (_) => const NotificationCentreScreen(), mode: FakeMode.data, full: true),
