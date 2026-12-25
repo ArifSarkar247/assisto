@@ -179,6 +179,16 @@ async function waitFor(fn, ms, what) {
 
 function d(a, b, k) { return (b?.[k] ?? 0) - (a?.[k] ?? 0); }
 
+function launchOne(wrap) {
+  return chromium.launch({
+    executablePath: wrap, headless: true, chromiumSandbox: false, timeout: 40000,
+    args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
+      '--autoplay-policy=no-user-gesture-required',
+      '--disable-features=WebRtcHideLocalIpsWithMdns',
+      '--force-fieldtrials=WebRTC-Video-MinVideoBitrate/Disabled/'],
+  });
+}
+
 async function runSize(n) {
   CUR_N = n;
   log(sh('bash', path.join(here, 'net.sh'), 'up', String(n), String(NET.up_kbit),
@@ -192,14 +202,20 @@ async function runSize(n) {
       const wrap = path.join(OUT, `chrome${k}.sh`);
       fs.writeFileSync(wrap, `#!/bin/bash\necho $$ > /sys/fs/cgroup/s${n}p${k}/cgroup.procs\n` +
         `exec ip netns exec s${n}p${k} "${CHROME}" "$@"\n`, { mode: 0o755 });
-      const b = await chromium.launch({
-        executablePath: wrap, headless: true, chromiumSandbox: false,
-        args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
-          '--autoplay-policy=no-user-gesture-required',
-          '--disable-features=WebRtcHideLocalIpsWithMdns',
-          '--force-fieldtrials=WebRTC-Video-MinVideoBitrate/Disabled/'],
-      });
+      // a launch inside a fresh namespace sometimes never answers: 40 s
+      // timeout, up to 3 tries (logged), then the size fails honestly
+      let b = null;
+      for (let tryN = 1; tryN <= 3 && !b; tryN++) {
+        try {
+          b = await launchOne(wrap);
+        } catch (e) {
+          log(`mesh ${n}: phone ${k} launch try ${tryN} failed: ${String(e.message).split('\n')[0]}`);
+          try { sh('bash', '-c', `for p in $(cat /sys/fs/cgroup/s${n}p${k}/cgroup.procs); do kill -9 $p; done`); } catch { /* */ }
+        }
+      }
+      if (!b) throw new Error(`phone ${k}: browser would not start (3 tries)`);
       browsers.push(b);
+      log(`mesh ${n}: phone ${k} browser up`);
       const ctx = await b.newContext();
       const pg = await ctx.newPage();
       pg.on('console', (m) => log(`phone ${k} console: ${m.text()}`.slice(0, 300)));
