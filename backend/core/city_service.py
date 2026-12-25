@@ -144,6 +144,11 @@ def where(lat, lon):
     return out
 
 
+def _clock_s():
+    """Epoch seconds from the app's one clock (django.utils.timezone.now)."""
+    return timezone.now().timestamp()
+
+
 def local_minute(at=""):
     if at:
         try:
@@ -185,7 +190,8 @@ def plan(olat, olon, dlat, dlon, at="", modes=None):
     mset = [m for m in (modes or []) if m in allowed] or None
     if mset == ["women"]:             # women-only buses on top of the usual modes
         mset = list(E.MODES) + ["rickshaw", "women"]
-    ans = nw.plan(olat, olon, dlat, dlon, minute=local_minute(at), modes=mset)
+    ans = nw.plan(olat, olon, dlat, dlon, minute=local_minute(at), modes=mset,
+                  clock=_clock_s)
     ans.update({"city": city, "attribution": ATTRIBUTION, "copyright_url": COPYRIGHT_URL,
                 "data_version": token(ds), "complaint": complaint(_overrides(ds)),
                 "google_maps": google_maps(olat, olon, dlat, dlon)})
