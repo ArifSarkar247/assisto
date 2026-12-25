@@ -311,7 +311,10 @@ class NetWatchClient extends http.BaseClient {
 /// go at once, running requests finish ([IOClient.close] would abort them).
 class PooledHttpClient extends http.BaseClient {
   PooledHttpClient({Duration connectTimeout = const Duration(seconds: 15)})
-      : _io = HttpClient()..connectionTimeout = connectTimeout {
+      : _io = HttpClient() {
+    try {
+      _io.connectionTimeout = connectTimeout;
+    } catch (_) {} // a test's stand-in HttpClient may refuse every call
     _c = IOClient(_io);
   }
   final HttpClient _io;
@@ -322,7 +325,11 @@ class PooledHttpClient extends http.BaseClient {
       _c.send(request);
 
   @override
-  void close() => _io.close();
+  void close() {
+    try {
+      _io.close();
+    } catch (_) {}
+  }
 
   /// The app's pool factory, bound to the zone it is made in: a test's
   /// `http.runWithClient` override keeps working (also for the pools made
@@ -332,10 +339,9 @@ class PooledHttpClient extends http.BaseClient {
     final zone = Zone.current;
     return () {
       final c = zone.run(http.Client.new);
-      if (c is IOClient) {
-        c.close(); // nothing ran on it
-        return PooledHttpClient();
-      }
+      // the plain default: dropped unused (it opened no socket; closing it
+      // would only call into a test's stand-in HttpClient)
+      if (c is IOClient) return PooledHttpClient();
       return c;
     };
   }
