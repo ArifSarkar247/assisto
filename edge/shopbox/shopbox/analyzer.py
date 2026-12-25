@@ -53,6 +53,7 @@ from .config import CameraConfig, DetectionConfig
 from .hours import Hours, Schedule, get_tz
 from .motion import MotionDetector, MotionResult
 from .night import NIGHT_SPREAD_MAX, NightConfirm, frame_stats, model_input
+from .zoomtile import TILE_FRAC, tile_boxes, zone_crop  # noqa: F401 (re-exported)
 from .zone import (SENSITIVITY_MULT, box_centroid, box_zone_overlap,
                    normalize_polygon, point_in_polygon, segments_cross, zone_mask)
 
@@ -76,7 +77,6 @@ ZOOM_MAX_AREA = 0.35
 # found on the held-out cameras but many more false crowds on the
 # development cameras, so it stays OFF (an option, not the default).
 CROWD_TILES_S = 0.0
-TILE_FRAC = 0.6              # each tile is 60 % of the width / height
 TILE_NMS_IOU = 0.5
 TILE_CONTAIN = 0.6           # a tile box this much inside a kept box = the same person
 TILE_MAX_H = 1.0             # only tile boxes up to this tall are added
@@ -178,34 +178,6 @@ def downscale(frame, width: int):
         return frame
     return cv2.resize(frame, (width, max(1, int(round(h * width / w)))),
                       interpolation=cv2.INTER_AREA)
-
-
-def zone_crop(frame, poly, pad: float = 0.15):
-    """(crop, (x1, y1, x2, y2) normalised) of a zone's bounding box plus
-    `pad` on each side — the zoomed second look (post / gate / restricted)."""
-    x1, y1, x2, y2 = DR.poly_bbox(poly)
-    px, py = (x2 - x1) * pad, (y2 - y1) * pad
-    x1, y1 = max(0.0, x1 - px), max(0.0, y1 - py)
-    x2, y2 = min(1.0, x2 + px), min(1.0, y2 + py)
-    h, w = frame.shape[:2]
-    crop = frame[int(y1 * h):max(int(y1 * h) + 2, int(y2 * h)),
-                 int(x1 * w):max(int(x1 * w) + 2, int(x2 * w))]
-    return crop, (x1, y1, x2, y2)
-
-
-def tile_boxes(detector, frame, score_thr: float) -> List[list]:
-    """Person boxes of the 4 overlapping 2 x 2 tiles (each TILE_FRAC of the
-    picture), in full-frame coordinates: [x1, y1, x2, y2, score]."""
-    h, w = frame.shape[:2]
-    out = []
-    for ty in (0.0, 1.0 - TILE_FRAC):
-        for tx in (0.0, 1.0 - TILE_FRAC):
-            crop = frame[int(ty * h):int((ty + TILE_FRAC) * h), int(tx * w):int((tx + TILE_FRAC) * w)]
-            img, _night = model_input(crop)
-            for d in detector.detect(img, score_thr=score_thr):
-                out.append([tx + d.x1 * TILE_FRAC, ty + d.y1 * TILE_FRAC,
-                            tx + d.x2 * TILE_FRAC, ty + d.y2 * TILE_FRAC, d.score])
-    return out
 
 
 def merge_boxes(a: List[list], b: List[list], iou_thr: Optional[float] = None) -> List[list]:

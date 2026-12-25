@@ -335,12 +335,12 @@ def process(item, det, pose, out_dir):
             fr30 = int(round(t * 30.0))
             row["g"] = gt.get(fr30) or gt.get(fr30 + 1) or gt.get(fr30 - 1) or []
             if k % 6 == 0:                # crowd tiles (analyzer.tile_boxes), once a second
-                from shopbox.analyzer import tile_boxes
+                from shopbox.zoomtile import tile_boxes
 
                 row["pt"] = [[r4(b[0]), r4(b[1]), r4(b[2]), r4(b[3]), round(b[4], 3)]
                              for b in tile_boxes(det, f, CACHE_THR)]
             if zone and k % 2 == 0:       # the restricted zone's zoomed second look
-                from shopbox.analyzer import zone_crop
+                from shopbox.zoomtile import zone_crop
 
                 crop, (cx1, cy1, cx2, cy2) = zone_crop(f, zone)
                 img, _ = N.model_input(crop)

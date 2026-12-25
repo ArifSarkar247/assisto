@@ -48,7 +48,7 @@ jobs:
           echo "name=$(echo "$P" | tr ':/' '__')" >> "$GITHUB_OUTPUT"
           H=$(cat tools/cctvacc/behave/features.py tools/cctvacc/behave/fetch_sets.py tools/cctvacc/behave/sets.json tools/cctvacc/behave/gtzone.py \
                 edge/shopbox/shopbox/night.py edge/shopbox/shopbox/person.py edge/shopbox/shopbox/motion.py \
-                edge/shopbox/shopbox/motion_gate.py edge/shopbox/shopbox/analyzer.py \
+                edge/shopbox/shopbox/motion_gate.py edge/shopbox/shopbox/zoomtile.py \
                 edge/shopbox/shopbox/model_fetch.py | sha256sum | cut -c1-16)
           echo "hash=$H" >> "$GITHUB_OUTPUT"
       - name: Restore cached features
