@@ -238,6 +238,38 @@ void main() {
       b.dispose();
     });
 
+    // speed-slow3 (gc3_netdrop): the leg's backlog read failed while the
+    // network switched — the offer that came before the leg was lost
+    test('a failed backlog read is retried', () async {
+      final hub = Hub();
+      final a = phoneFor(hub, 1);
+      await a.start(initial: hub.hostStart(1, [2]));
+      final sig = _FailFirstBacklog(hub, 2);
+      const long = Duration(hours: 1);
+      final b = GroupCallController(
+        media: FakeGroupMedia(hub, 2),
+        signaling: sig,
+        roomId: 1,
+        myId: 2,
+        answerCallId: 9001,
+        now: hub.clock.now,
+        pollEvery: long,
+        statsEvery: long,
+        offerWait: long,
+        repairAfter: long,
+        recoverAfter: long,
+        quickRepairAfter: long,
+      );
+      await b.start();
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      await settle();
+      expect(sig.backlogCalls, greaterThanOrEqualTo(2));
+      final ab = a.legIds.single;
+      expect(b.legConnected(ab), isTrue, reason: b.log.join('\n'));
+      a.dispose();
+      b.dispose();
+    });
+
     test('a failed leg re-offers (new generation) and reconnects', () async {
       final (hub, a, b, c) = await threeInCall();
       final ab = a.legIds.firstWhere((l) => a.legPeer(l) == 2);
@@ -590,5 +622,18 @@ class _FailFirstAnswer extends FakeGroupSignaling {
       throw StateError('network flap');
     }
     return super.signal(legId, kind, data);
+  }
+}
+
+/// speed-slow3: the first backlog read fails (network switch).
+class _FailFirstBacklog extends FakeGroupSignaling {
+  _FailFirstBacklog(super.hub, super.uid);
+  int backlogCalls = 0;
+
+  @override
+  Future<List<Map<String, dynamic>>> backlog(int legId) async {
+    backlogCalls++;
+    if (backlogCalls == 1) throw StateError('network switched');
+    return super.backlog(legId);
   }
 }

@@ -27,4 +27,14 @@ void main() {
     });
     expect(leaked, isNull);
   });
+
+  // speed-slow3: a failed backlog read must not look like an empty queue
+  test('a failed backlog read throws (the controller reads again)', () async {
+    final rt = PollRealtimeTransport(
+      get: (_) async => throw StateError('network switched'),
+      post: (_, __) async => <String, dynamic>{},
+    );
+    final s = ApiGroupSignaling(GroupCallApi(ApiClient()), rt);
+    await expectLater(s.backlog(7), throwsA(isA<StateError>()));
+  });
 }

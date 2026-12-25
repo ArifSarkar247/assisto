@@ -129,6 +129,19 @@ def _days(stops):
     return out
 
 
+@lru_cache(maxsize=8192)
+def _seg_steps(a, b, drop_first):
+    """speed-slow3 (row 51): one segment's points as a train path takes them
+    (without its first point when the path already has one) and the
+    distances between consecutive points. 322 trains share the same few
+    hundred segments; the distances were computed again for every train
+    (~0.5 s of trigonometry on a fresh worker). Same floats, same order."""
+    seg = segment_path(a, b)
+    pts = seg[1:] if drop_first and seg else seg
+    return tuple(pts), tuple(haversine_m(p[0], p[1], q[0], q[1])
+                             for p, q in zip(pts, pts[1:]))
+
+
 def _build(t):
     stops = []
     for s, (ad, dd) in zip(t["stops"], _days(t["stops"])):
@@ -139,14 +152,15 @@ def _build(t):
     if stops:
         stops[0]["ch"] = 0.0
     for a, b in zip(stops, stops[1:]):
-        seg = segment_path(a["st"], b["st"])
         if segment_low_quality(a["st"], b["st"]):
             lowq.append([a["ch"], None])
-        seg = seg[1:] if path and seg else seg
-        for p in seg:
+        pts, steps = _seg_steps(a["st"], b["st"], bool(path))
+        if pts:
             if path:
-                ch += haversine_m(path[-1][0], path[-1][1], p[0], p[1])
-            path.append(p)
+                ch += haversine_m(path[-1][0], path[-1][1], pts[0][0], pts[0][1])
+            for h in steps:     # the same additions in the same order as before
+                ch += h
+            path.extend(pts)
         b["ch"] = ch            # metres along THIS path (the engine's chainage)
         if lowq and lowq[-1][1] is None:
             lowq[-1][1] = ch

@@ -755,12 +755,22 @@ class GroupCallController extends ChangeNotifier {
       return;
     }
     // an offer / ICE sent before this phone listened
-    try {
-      for (final e in await signaling.backlog(id)) {
-        await _onEvent(e);
+    for (var attempt = 0; attempt < 3 && !leg.closed && !isEnded; attempt++) {
+      try {
+        for (final e in await signaling.backlog(id)) {
+          await _onEvent(e);
+        }
+        break;
+      } catch (e) {
+        // speed-slow3 (gc3_netdrop 51705427138): this read failing while the
+        // network switched lost the offer that came before the leg (the
+        // other side only re-offered ~12 s later, and the server swept the
+        // leg). Try again shortly; the live poll keeps running meanwhile.
+        callLog('group_call#7', e);
+        if (attempt < 2) {
+          await Future<void>.delayed(Duration(milliseconds: 500 * (attempt + 1)));
+        }
       }
-    } catch (e) {
-      callLog('group_call#7', e);
     }
     if (leg.closed) return;
     if (offerer) {
