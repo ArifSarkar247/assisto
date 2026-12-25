@@ -1630,6 +1630,16 @@ final mocks = <Mock>[
   const Mock('77_vault_move_prompt', vaultMovePrompt, size: Size(720, 800)),
   const Mock('77_vault_move_confirm', vaultMoveConfirm),
   const Mock('77_vault_move_done', vaultMoveDone),
+  // 79-84: REMAINING_WORK new-7 / new-1 / new-2 / new-4 / new-6 / new-11
+  // (owner order 029 #6) — before | after, nothing built until yes.
+  const Mock('79_task_calendar', taskCalendar, size: Size(720, 800)),
+  const Mock('79_task_calendar_week', taskCalendarWeek),
+  const Mock('80_offers_coupon', offersCoupon, size: Size(720, 800)),
+  const Mock('80_offer_shop_post', offerShopPost),
+  const Mock('81_sales_setup_interview', salesSetup, size: Size(720, 860)),
+  const Mock('82_ps_suggest', psSuggest, size: Size(720, 800)),
+  const Mock('83_farmer_feed', farmerFeed, size: Size(720, 900)),
+  const Mock('84_vehicle_safe_sale', vehicleSell, size: Size(720, 860)),
 ];
 
 // ---------------------------------------------------------- 19 family ledger
@@ -2330,3 +2340,419 @@ Widget vaultMoveDone(BuildContext c, bool bn) => Stack(children: [
           ],
           actions: [FilledButton(onPressed: () {}, child: const Text('OK'))]),
     ]);
+
+
+// ------------------------------------------- 79-84 remaining-work mockups
+// owner order 029 #6: the open-for-us rows of REMAINING_WORK_BN.md that need
+// a new screen (new-7, new-1, new-2, new-4, new-6, new-11). Before | after,
+// drawn with the app theme; nothing is built until the owner's yes.
+
+const _bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+String _n(bool bn, int v) =>
+    bn ? '$v'.split('').map((d) => _bnDigits[int.parse(d)]).join() : '$v';
+
+Widget _baRow(BuildContext c, bool bn, Widget before, Widget after) => Row(children: [
+      _beforeAfterPane(c, s(bn, 'আগে (এখন)', 'Before (today)'), before),
+      VerticalDivider(width: 1, color: DsTokens.of(c).border),
+      _beforeAfterPane(c, s(bn, 'পরে (নকশা)', 'After (design)'), after),
+    ]);
+
+Widget _taskRow(BuildContext c, bool bn, String title, String due, String status, {String tone = 'info'}) =>
+    _row(c, title,
+        sub: due,
+        leading: _bubble(c, Icons.check_circle_outline_rounded, size: 36),
+        trailing: _pill(c, status, tone: tone));
+
+// ---------------------------------------------------------- 79 task calendar
+
+Widget _taskListToday(BuildContext c, bool bn, {Widget? header}) => _page(c, bn,
+        title: s(bn, 'বাসা বদল', 'House move'),
+        children: [
+          if (header != null) ...[header, _gap(Gap.sm)],
+          _group(c, [
+            _taskRow(c, bn, s(bn, 'ভ্যান ঠিক করা', 'Book the van'), s(bn, 'শেষ তারিখ: ৮ জানু', 'Due: 8 Jan'), s(bn, 'চলছে', 'Doing')),
+            _taskRow(c, bn, s(bn, 'বাড়িওয়ালাকে জানানো', 'Tell the landlord'), s(bn, 'শেষ তারিখ: ৫ জানু', 'Due: 5 Jan'), s(bn, 'বাকি', 'To do'), tone: 'warn'),
+            _taskRow(c, bn, s(bn, 'বাক্স কেনা', 'Buy boxes'), s(bn, 'শেষ তারিখ: ৩ জানু · রিনা', 'Due: 3 Jan · Rina'), s(bn, 'শেষ', 'Done'), tone: 'ok'),
+            _taskRow(c, bn, s(bn, 'গ্যাস লাইন বন্ধের আবেদন', 'Gas line close request'), s(bn, 'শেষ তারিখ: ১২ জানু', 'Due: 12 Jan'), s(bn, 'বাকি', 'To do'), tone: 'warn'),
+          ]),
+        ],
+        bottom: DsButton(label: s(bn, 'নতুন টাস্ক', 'New task'), icon: Icons.add_rounded, onPressed: () {}, expand: true));
+
+Widget _viewSwitch(BuildContext c, bool bn, bool calendar) => SegmentedButton<int>(
+      segments: [
+        ButtonSegment(value: 0, icon: const Icon(Icons.view_list_rounded), label: Text(s(bn, 'তালিকা', 'List'))),
+        ButtonSegment(value: 1, icon: const Icon(Icons.calendar_month_rounded), label: Text(s(bn, 'ক্যালেন্ডার', 'Calendar'))),
+      ],
+      selected: {calendar ? 1 : 0},
+      onSelectionChanged: (_) {},
+    );
+
+Widget _monthGrid(BuildContext c, bool bn, {required Map<int, int> dots, required int picked}) {
+  final t = DsTokens.of(c);
+  final tx = Theme.of(c).textTheme;
+  final heads = bn ? ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'] : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  // January 2027 starts on a Friday (col 6 with a Saturday-first week).
+  const firstCol = 6;
+  final cells = <Widget>[];
+  for (var i = 0; i < 42; i++) {
+    final day = i - firstCol + 1;
+    if (day < 1 || day > 31) {
+      cells.add(const SizedBox(height: 40));
+      continue;
+    }
+    final sel = day == picked;
+    final n = dots[day] ?? 0;
+    cells.add(SizedBox(
+      height: 40,
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Container(
+          width: 28,
+          height: 24,
+          alignment: Alignment.center,
+          decoration: sel ? BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(12)) : null,
+          child: Text(_n(bn, day),
+              style: tx.bodySmall?.copyWith(color: sel ? t.onPrimary : t.text, fontWeight: sel ? FontWeight.w700 : null)),
+        ),
+        const SizedBox(height: 2),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (var k = 0; k < n.clamp(0, 3); k++)
+            Container(
+                width: 5,
+                height: 5,
+                margin: const EdgeInsets.symmetric(horizontal: 1),
+                decoration: BoxDecoration(color: k == 0 ? t.primary : t.successInk, shape: BoxShape.circle)),
+        ]),
+      ]),
+    ));
+  }
+  return DsCard(
+    padding: const EdgeInsets.all(Gap.sm),
+    child: Column(children: [
+      Row(children: [
+        IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_left_rounded)),
+        Expanded(child: Text(s(bn, 'জানুয়ারি ২০২৭', 'January 2027'), textAlign: TextAlign.center, style: tx.titleSmall?.copyWith(color: t.text, fontWeight: FontWeight.w700))),
+        IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_right_rounded)),
+      ]),
+      Row(children: [
+        for (final h in heads)
+          Expanded(child: Text(h, textAlign: TextAlign.center, style: tx.labelSmall?.copyWith(color: t.muted))),
+      ]),
+      for (var r = 0; r < 6; r++)
+        Row(children: [for (var k = 0; k < 7; k++) Expanded(child: cells[r * 7 + k])]),
+    ]),
+  );
+}
+
+Widget taskCalendar(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _taskListToday(c, bn),
+    _page(c, bn,
+        title: s(bn, 'বাসা বদল', 'House move'),
+        children: [
+          _viewSwitch(c, bn, true),
+          _gap(Gap.sm),
+          _monthGrid(c, bn, dots: const {3: 1, 5: 1, 8: 2, 12: 1, 20: 1}, picked: 8),
+          _gap(Gap.sm),
+          _title(c, s(bn, 'শুক্রবার, ৮ জানুয়ারি — ২টি টাস্ক', 'Friday, 8 January — 2 tasks')),
+          _gap(Gap.xs),
+          _group(c, [
+            _taskRow(c, bn, s(bn, 'ভ্যান ঠিক করা', 'Book the van'), s(bn, 'আমার', 'Mine'), s(bn, 'চলছে', 'Doing')),
+            _taskRow(c, bn, s(bn, 'চাবি হস্তান্তর', 'Hand over keys'), s(bn, 'শেয়ার করা · রিনা', 'Shared · Rina'), s(bn, 'বাকি', 'To do'), tone: 'warn'),
+          ]),
+          _gap(Gap.sm),
+          _body(c, s(bn, 'বিন্দু = সেদিন শেষ-তারিখের টাস্ক (নীল = আমার, সবুজ = শেয়ার করা)। শেষ-তারিখ ছাড়া টাস্ক তালিকায় থাকে।',
+              'Dot = a task due that day (blue = mine, green = shared). Tasks without a due date stay in the list.'), muted: true, small: true),
+        ],
+        bottom: DsButton(label: s(bn, '৮ জানুয়ারিতে নতুন টাস্ক', 'New task on 8 January'), icon: Icons.add_rounded, onPressed: () {}, expand: true)));
+
+Widget taskCalendarWeek(BuildContext c, bool bn) {
+  final days = bn
+      ? ['শনি ২', 'রবি ৩', 'সোম ৪', 'মঙ্গল ৫', 'বুধ ৬', 'বৃহঃ ৭', 'শুক্র ৮']
+      : ['Sat 2', 'Sun 3', 'Mon 4', 'Tue 5', 'Wed 6', 'Thu 7', 'Fri 8'];
+  final items = <int, List<String>>{
+    1: [s(bn, 'বাক্স কেনা ✓', 'Buy boxes ✓')],
+    3: [s(bn, 'বাড়িওয়ালাকে জানানো', 'Tell the landlord')],
+    6: [s(bn, 'ভ্যান ঠিক করা', 'Book the van'), s(bn, 'চাবি হস্তান্তর', 'Hand over keys')],
+  };
+  return _page(c, bn, title: s(bn, 'বাসা বদল', 'House move'), children: [
+    _viewSwitch(c, bn, true),
+    _gap(Gap.sm),
+    Row(children: [
+      Expanded(child: _title(c, s(bn, 'এই সপ্তাহ', 'This week'))),
+      _pill(c, s(bn, 'মাস', 'Month'), tone: 'muted'),
+      const SizedBox(width: Gap.xs),
+      _pill(c, s(bn, 'সপ্তাহ', 'Week')),
+    ]),
+    _gap(Gap.sm),
+    _group(c, [
+      for (var i = 0; i < 7; i++)
+        _row(c, days[i],
+            sub: (items[i] ?? []).isEmpty ? s(bn, 'কোনো টাস্ক নেই', 'No tasks') : items[i]!.join(' · '),
+            leading: _bubble(c, (items[i] ?? []).isEmpty ? Icons.event_available_rounded : Icons.event_note_rounded, size: 32)),
+    ]),
+  ]);
+}
+
+// ---------------------------------------------------------- 80 offers + coupons
+
+Widget _offerCard(BuildContext c, bool bn, String brand, String title, {String? code, String? until, String? src}) {
+  final t = DsTokens.of(c);
+  return Padding(
+    padding: const EdgeInsets.only(bottom: Gap.sm),
+    child: DsCard(
+      padding: const EdgeInsets.all(Gap.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          _bubble(c, Icons.local_offer_rounded, size: 32),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: Text(brand, style: Theme.of(c).textTheme.labelLarge?.copyWith(color: t.muted))),
+          if (until != null) _pill(c, until, tone: 'warn'),
+        ]),
+        _gap(Gap.sm),
+        _title(c, title),
+        if (code != null) ...[
+          _gap(Gap.sm),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+            decoration: BoxDecoration(border: Border.all(color: t.primary), borderRadius: BorderRadius.circular(DsRadius.small)),
+            child: Row(children: [
+              Expanded(child: Text(code, style: Theme.of(c).textTheme.titleSmall?.copyWith(color: t.text, fontWeight: FontWeight.w700, letterSpacing: 1.2))),
+              Icon(Icons.copy_rounded, size: 18, color: t.primaryInk),
+              const SizedBox(width: 4),
+              Text(s(bn, 'কপি', 'Copy'), style: Theme.of(c).textTheme.labelLarge?.copyWith(color: t.primaryInk)),
+            ]),
+          ),
+        ],
+        if (src != null) ...[_gap(Gap.xs), _body(c, src, muted: true, small: true)],
+      ]),
+    ),
+  );
+}
+
+Widget offersCoupon(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _page(c, bn, title: s(bn, 'অফার', 'Offers'), children: [
+      _offerCard(c, bn, s(bn, 'একটি সুপারশপ', 'A supershop'), s(bn, 'সব সবজিতে ১০% ছাড়', '10% off all vegetables')),
+      _offerCard(c, bn, s(bn, 'একটি ফোন-দোকান', 'A phone shop'), s(bn, 'চার্জার কিনলে কেবল ফ্রি', 'Free cable with a charger')),
+      _body(c, s(bn, 'কোড, শেষ তারিখ বা উৎস দেখা যায় না।', 'No code, end date or source is shown.'), muted: true, small: true),
+    ]),
+    _page(c, bn, title: s(bn, 'অফার', 'Offers'), children: [
+      Wrap(spacing: Gap.xs, runSpacing: Gap.xs, children: [
+        _pill(c, s(bn, 'সব', 'All')),
+        _pill(c, s(bn, 'কাছের দোকান', 'Nearby shops'), tone: 'muted'),
+        _pill(c, s(bn, 'কোড আছে', 'Has a code'), tone: 'muted'),
+      ]),
+      _gap(Gap.sm),
+      _offerCard(c, bn, s(bn, 'রহিম স্টোর · মিরপুর ১০', 'Rahim Store · Mirpur 10'), s(bn, 'সব সবজিতে ১০% ছাড়', '10% off all vegetables'),
+          code: 'RAHIM10', until: s(bn, 'শেষ ৩১ জানু', 'Ends 31 Jan'),
+          src: s(bn, 'দোকানের নিজের অফার · যাচাই ২৬ ডিসে', "Shop's own offer · checked 26 Dec")),
+      _offerCard(c, bn, s(bn, 'একটি ফোন-দোকান', 'A phone shop'), s(bn, 'চার্জার কিনলে কেবল ফ্রি', 'Free cable with a charger'),
+          until: s(bn, 'শেষ ১০ জানু', 'Ends 10 Jan'), src: s(bn, 'ব্র্যান্ডের ঘোষণা · যাচাই ২৪ ডিসে', 'Brand notice · checked 24 Dec')),
+      _note(c, Icons.near_me_rounded,
+          s(bn, 'কাছের অফার শুধু অ্যাপ খোলা থাকলে দেখায় (মোটা এলাকা, সঠিক ঠিকানা নয়)। দিনে সর্বোচ্চ ২টি নোটিফিকেশন।',
+              'Nearby offers show only while the app is open (rough area, never your exact address). At most 2 notifications a day.')),
+    ]));
+
+Widget offerShopPost(BuildContext c, bool bn) => _page(c, bn,
+        title: s(bn, 'দোকানের অফার দিন', 'Post a shop offer'),
+        children: [
+          _field(c, s(bn, 'অফার', 'Offer'), s(bn, 'সব সবজিতে ১০% ছাড়', '10% off all vegetables')),
+          _field(c, s(bn, 'কুপন কোড (ঐচ্ছিক)', 'Coupon code (optional)'), 'RAHIM10'),
+          _field(c, s(bn, 'শেষ তারিখ', 'Ends on'), s(bn, '৩১ জানুয়ারি ২০২৭', '31 January 2027'), icon: Icons.event_rounded),
+          _field(c, s(bn, 'বিভাগ', 'Category'), s(bn, 'বাজার ও মুদি', 'Groceries')),
+          _group(c, [
+            _toggleRow(c, s(bn, 'বুস্ট — বেশি মানুষকে দেখান', 'Boost — show to more people'),
+                s(bn, '৭ দিন · Business ক্রেডিট থেকে (দাম আপনার প্ল্যানে লেখা)', '7 days · from Business credits (price shown in your plan)'), false),
+          ]),
+          _gap(Gap.sm),
+          _note(c, Icons.verified_user_rounded,
+              s(bn, 'শুধু যাচাই-করা দোকান অফার দিতে পারে। ভুয়া বা মেয়াদ-পেরোনো অফার নিজে থেকে সরে যায়।',
+                  'Only verified shops can post. Fake or expired offers are removed automatically.'),
+              tone: 'ok'),
+        ],
+        bottom: DsButton(label: s(bn, 'অফার প্রকাশ করুন', 'Publish offer'), onPressed: () {}, expand: true));
+
+// ---------------------------------------------------------- 81 AI sales setup
+
+Widget salesSetup(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _page(c, bn, title: s(bn, 'AI সেলস সেটিংস', 'AI sales settings'), children: [
+      _group(c, [
+        _row(c, s(bn, 'পণ্যের তালিকা', 'Products'), sub: s(bn, '১২টি পণ্য', '12 products'), leading: _bubble(c, Icons.inventory_2_rounded, size: 36)),
+        _row(c, s(bn, 'ডেলিভারি চার্জ', 'Delivery charge'), sub: s(bn, 'দেওয়া হয়নি', 'Not set'), leading: _bubble(c, Icons.local_shipping_rounded, size: 36)),
+        _row(c, s(bn, 'প্রশ্ন-উত্তর (FAQ)', 'Questions (FAQ)'), sub: s(bn, '৪টি', '4'), leading: _bubble(c, Icons.quiz_rounded, size: 36)),
+      ]),
+      _gap(Gap.sm),
+      _note(c, Icons.info_outline_rounded,
+          s(bn, 'দোকানের ঠিকানার আলাদা ঘর নেই — AI FAQ থেকে আন্দাজ করে।', 'No separate shop-address field — the AI guesses from the FAQ.'),
+          tone: 'warn'),
+    ]),
+    _page(c, bn, title: s(bn, '৫ মিনিটে দোকান সেটআপ', '5-minute shop setup'), children: [
+      LinearProgressIndicator(value: 0.6, borderRadius: BorderRadius.circular(4)),
+      _gap(Gap.xs),
+      _body(c, s(bn, 'প্রশ্ন ৩/৫', 'Question 3 of 5'), muted: true, small: true),
+      _gap(Gap.sm),
+      _note(c, Icons.smart_toy_rounded,
+          s(bn, 'ঢাকার ভেতরে আর বাইরে ডেলিভারি চার্জ কত? জানা না থাকলে "পরে" লিখুন — তখন ক্রেতাকে বলব "দোকান নিশ্চিত করে জানাবে", কখনো ৳০ নয়।',
+              'What is your delivery charge inside and outside Dhaka? Not sure? Write "later" — then buyers hear "the shop will confirm", never ৳0.')),
+      _gap(Gap.sm),
+      _field(c, s(bn, 'ঢাকার ভেতরে', 'Inside Dhaka'), s(bn, '৳৬০', '৳60')),
+      _field(c, s(bn, 'ঢাকার বাইরে', 'Outside Dhaka'), s(bn, '৳১২০', '৳120')),
+      _group(c, [
+        _row(c, s(bn, 'দোকানের ঠিকানা', 'Shop address'), sub: s(bn, 'বাড়ি ১২, রোড ৩, মিরপুর ১০ ✓', 'House 12, Road 3, Mirpur 10 ✓'), leading: _bubble(c, Icons.storefront_rounded, size: 36)),
+        _row(c, s(bn, 'বাকি', 'Next'), sub: s(bn, 'খোলার সময় · পেমেন্ট (বিকাশ/নগদ/COD) · ফেরত-নীতি', 'Opening hours · payment (bKash/Nagad/COD) · returns'), leading: _bubble(c, Icons.pending_actions_rounded, size: 36)),
+      ]),
+      _gap(Gap.sm),
+      _body(c, s(bn, 'প্রতিটি উত্তর আপনি দেখে "সেভ" চাপলে তবেই কাজে লাগে।', 'Each answer is used only after you review it and tap "Save".'), muted: true, small: true),
+    ]));
+
+// ---------------------------------------------------------- 82 PS suggestions
+
+Widget _phoneNotif(BuildContext c, bool bn, {required String app, required String title, required String text, List<String> actions = const []}) {
+  final t = DsTokens.of(c);
+  return DsCard(
+    padding: const EdgeInsets.all(Gap.md),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Icon(Icons.assistant_rounded, size: 16, color: t.primaryInk),
+        const SizedBox(width: 6),
+        Expanded(child: Text(app, style: Theme.of(c).textTheme.labelMedium?.copyWith(color: t.muted))),
+      ]),
+      _gap(Gap.xs),
+      _title(c, title),
+      _body(c, text),
+      if (actions.isNotEmpty) ...[
+        _gap(Gap.sm),
+        Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
+          for (var i = 0; i < actions.length; i++)
+            i == 0
+                ? DsButton(label: actions[i], onPressed: () {})
+                : DsButton.secondary(label: actions[i], onPressed: () {}),
+        ]),
+      ],
+    ]),
+  );
+}
+
+Widget psSuggest(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _page(c, bn, title: s(bn, 'পিএস — আজ', 'PS — today'), children: [
+      _note(c, Icons.content_paste_rounded,
+          s(bn, 'মেসেজ থেকে কাজ তুলতে এখন লেখা কপি করে এখানে পেস্ট করতে হয়।', 'To turn a message into a task you copy the text and paste it here.')),
+      _gap(Gap.sm),
+      _field(c, s(bn, 'মেসেজ পেস্ট করুন', 'Paste a message'), s(bn, 'শুক্রবার বিকেল ৩টায় অফিসে মিটিং', 'Meeting at the office Friday 3 pm')),
+      DsButton.secondary(label: s(bn, 'তারিখ খুঁজুন', 'Find the date'), onPressed: () {}),
+    ]),
+    _page(c, bn, title: s(bn, 'পিএস প্রস্তাব', 'PS suggestions'), children: [
+      _phoneNotif(c, bn,
+          app: s(bn, 'Assisto পিএস · এই ফোনেই পড়া', 'Assisto PS · read on this phone only'),
+          title: s(bn, 'শুক্রবার ৩:০০ — অফিসে মিটিং', 'Friday 3:00 pm — office meeting'),
+          text: s(bn, 'রাশেদের মেসেজে পাওয়া। রিমাইন্ডার দেব?', "Found in Rashed's message. Add a reminder?"),
+          actions: [s(bn, 'হ্যাঁ, যোগ করুন', 'Yes, add'), s(bn, 'না', 'No')]),
+      _gap(Gap.md),
+      _group(c, [
+        _toggleRow(c, s(bn, 'চ্যাট থেকে পিএস প্রস্তাব', 'PS suggestions from chats'),
+            s(bn, 'শুধু যে অ্যাপগুলো আপনি বেছেছেন; ডিফল্ট বন্ধ', 'Only the apps you pick; off by default'), true),
+        _row(c, s(bn, 'কোন অ্যাপ', 'Which apps'), sub: s(bn, '২টি চ্যাট অ্যাপ বাছা', '2 chat apps picked'), trailing: const Icon(Icons.chevron_right_rounded)),
+      ]),
+      _gap(Gap.sm),
+      _note(c, Icons.lock_rounded,
+          s(bn, 'মেসেজের লেখা কখনো সার্ভারে যায় না। ব্যাংক, OTP, টাকা-পাঠানো ও SOS মেসেজ কখনো পড়া হয় না। আপনি "হ্যাঁ" না বললে কিছু সেভ হয় না।',
+              'Message text never leaves the phone. Bank, OTP, money-transfer and SOS messages are never read. Nothing is saved until you say "Yes".'),
+          tone: 'ok'),
+    ]));
+
+// ---------------------------------------------------------- 83 farmer feed/prices/listing
+
+Widget farmerFeed(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _page(c, bn, title: s(bn, 'কৃষক মোড', 'Farmer mode'), children: [
+      _group(c, [
+        _row(c, s(bn, 'ফসলের ক্যালেন্ডার', 'Crop calendar'), leading: _bubble(c, Icons.grass_rounded, size: 36)),
+        _row(c, s(bn, 'টিকার সময়', 'Vaccine schedule'), leading: _bubble(c, Icons.vaccines_rounded, size: 36)),
+        _row(c, s(bn, 'বাজারদর (DAM সাইট খোলে)', 'Market prices (opens the DAM site)'), leading: _bubble(c, Icons.open_in_new_rounded, size: 36)),
+      ]),
+      _gap(Gap.sm),
+      _body(c, s(bn, 'গবাদিপশুর খাবারের হিসাব নেই; দাম অ্যাপে দেখায় না।', 'No livestock feed calculator; prices are not shown in the app.'), muted: true, small: true),
+    ]),
+    _page(c, bn, title: s(bn, 'গবাদিপশুর খাবার', 'Livestock feed'), children: [
+      Wrap(spacing: Gap.xs, runSpacing: Gap.xs, children: [
+        _pill(c, s(bn, 'গরু (দুধেল)', 'Cow (milking)')),
+        _pill(c, s(bn, 'ষাঁড়/মোটাতাজা', 'Bull/fattening'), tone: 'muted'),
+        _pill(c, s(bn, 'ছাগল', 'Goat'), tone: 'muted'),
+      ]),
+      _gap(Gap.sm),
+      Row(children: [
+        Expanded(child: _field(c, s(bn, 'ওজন (কেজি)', 'Weight (kg)'), s(bn, '৩০০', '300'))),
+        const SizedBox(width: Gap.sm),
+        Expanded(child: _field(c, s(bn, 'দুধ/দিন (লি.)', 'Milk/day (L)'), s(bn, '৮', '8'))),
+      ]),
+      DsCard(
+        padding: const EdgeInsets.all(Gap.md),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _title(c, s(bn, 'দিনে আনুমানিক', 'About per day')),
+          _gap(Gap.xs),
+          _body(c, s(bn, 'কাঁচা ঘাস: [নির্দেশিকা থেকে] কেজি', 'Green grass: [from guideline] kg')),
+          _body(c, s(bn, 'খড়: [নির্দেশিকা থেকে] কেজি', 'Straw: [from guideline] kg')),
+          _body(c, s(bn, 'দানাদার মিশ্রণ: [নির্দেশিকা থেকে] কেজি', 'Concentrate mix: [from guideline] kg')),
+          _gap(Gap.xs),
+          _body(c, s(bn, 'সূত্র: প্রাণিসম্পদ অধিদপ্তরের প্রকাশিত নির্দেশিকা · তারিখসহ', 'Source: Department of Livestock Services guideline · with date'), muted: true, small: true),
+        ]),
+      ),
+      _gap(Gap.sm),
+      _group(c, [
+        _row(c, s(bn, 'আজকের বাজারদর', "Today's market prices"), sub: s(bn, 'মোটা চাল, আলু, পেঁয়াজ… · সূত্র ও তারিখসহ', 'Coarse rice, potato, onion… · with source and date'), leading: _bubble(c, Icons.price_change_rounded, size: 36)),
+        _row(c, s(bn, 'কৃষক ও পশুর তালিকা', 'Farmers & animals list'), sub: s(bn, 'যোগাযোগ শুধু অনুরোধে — নম্বর সরাসরি দেখায় না', 'Contact by request only — numbers never shown directly'), leading: _bubble(c, Icons.groups_rounded, size: 36)),
+      ]),
+      _gap(Gap.sm),
+      _note(c, Icons.medical_services_rounded,
+          s(bn, 'এটি সাধারণ হিসাব। অসুস্থ বা গর্ভবতী পশুর জন্য উপজেলা প্রাণিসম্পদ কর্মকর্তার সাথে কথা বলুন।',
+              'This is a general estimate. For a sick or pregnant animal, talk to the upazila livestock officer.'),
+          tone: 'warn'),
+    ]));
+
+// ---------------------------------------------------------- 84 vehicle safe sale
+
+Widget vehicleSell(BuildContext c, bool bn) => _baRow(
+    c,
+    bn,
+    _page(c, bn, title: s(bn, 'আমার গাড়ি', 'My vehicles'), children: [
+      _group(c, [
+        _row(c, s(bn, 'ঢাকা মেট্রো গ-১২৩৪', 'Dhaka Metro Ga-1234'), sub: s(bn, 'ট্র্যাকার চালু · শেষ দেখা ২ মিনিট আগে', 'Tracker on · last seen 2 min ago'), leading: _bubble(c, Icons.directions_car_rounded, size: 36)),
+      ]),
+      _gap(Gap.sm),
+      _note(c, Icons.info_outline_rounded,
+          s(bn, 'গাড়ি বিক্রি করলে ট্র্যাকার নতুন মালিককে দেওয়ার কোনো ধাপ নেই — পুরোনো মালিকের অ্যাকাউন্টেই থেকে যায়।',
+              "Selling a vehicle has no step to hand the tracker to the new owner — it stays in the old owner's account."),
+          tone: 'warn'),
+    ]),
+    _page(c, bn, title: s(bn, 'গাড়ি নিরাপদে বিক্রি', 'Sell vehicle safely'), children: [
+      Center(
+        child: Container(
+          width: 148,
+          height: 148,
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(DsRadius.card), border: Border.all(color: DsTokens.of(c).border)),
+          child: const Icon(Icons.qr_code_2_rounded, size: 132, color: Colors.black),
+        ),
+      ),
+      _gap(Gap.sm),
+      Center(child: Text('K7P-4QX', style: Theme.of(c).textTheme.headlineSmall?.copyWith(color: DsTokens.of(c).text, fontWeight: FontWeight.w700, letterSpacing: 2))),
+      Center(child: _body(c, s(bn, 'ক্রেতা Assisto-তে এই কোড দেবেন · ২৪ ঘণ্টা বৈধ', 'The buyer enters this code in Assisto · valid 24 hours'), muted: true, small: true)),
+      _gap(Gap.md),
+      _group(c, [
+        _row(c, s(bn, 'ক্রেতা পাবেন', 'The buyer gets'), sub: s(bn, 'গাড়ি, ট্র্যাকার, লাইভ লোকেশন — আজ থেকে', 'Vehicle, tracker, live location — from today'), leading: _bubble(c, Icons.check_rounded, size: 32)),
+        _row(c, s(bn, 'ক্রেতা পাবেন না', 'The buyer does not get'), sub: s(bn, 'আপনার আগের যাত্রা, ড্রাইভার, রিপোর্ট', 'Your past trips, drivers, reports'), leading: _bubble(c, Icons.block_rounded, size: 32)),
+        _row(c, s(bn, 'ইঞ্জিন-বন্ধ ক্ষমতা', 'Engine cut-off'), sub: s(bn, 'ক্রেতার কাছে আবার যাচাইয়ের পর চালু', 'Turned on again only after the buyer re-verifies'), leading: _bubble(c, Icons.power_settings_new_rounded, size: 32)),
+      ]),
+      _gap(Gap.sm),
+      _note(c, Icons.shield_rounded,
+          s(bn, 'চুরির রিপোর্ট খোলা থাকলে বা গত ৭ দিনে চুরির সংকেত থাকলে হস্তান্তর আটকে থাকবে।',
+              'The transfer is blocked while a theft report is open or after a theft signal in the last 7 days.'),
+          tone: 'ok'),
+    ],
+        bottom: DsButton(label: s(bn, 'কোড ক্রেতাকে দেখান', 'Show the code to the buyer'), icon: Icons.qr_code_rounded, onPressed: () {}, expand: true)));
