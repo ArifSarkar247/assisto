@@ -125,6 +125,8 @@ void main() {
       expect(find.byKey(ValueKey('lt-example-listen-${c.id}')), findsNothing);
 
       // press Check (a wrong try still counts as "checked")
+      await _top(t);
+      await _show(t, find.byKey(ValueKey('lt-type-${c.id}')));
       await t.enterText(find.byKey(ValueKey('lt-type-${c.id}')), c.wrong);
       await _show(t, find.byKey(ValueKey('lt-type-check-${c.id}')));
       await t.tap(find.byKey(ValueKey('lt-type-check-${c.id}')));
