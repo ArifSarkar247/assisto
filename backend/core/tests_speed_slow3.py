@@ -128,7 +128,9 @@ class SpeedSlow3TrainTests(OwnerBase):
             print("SPEEDSLOW3-GOLDEN %s %s" % (name, json.dumps(self.out, sort_keys=True)))
             return
         gold = json.loads(GOLDEN.read_text(encoding="utf-8"))[name]
-        self.assertEqual(self.out, gold, name)
+        # on a mismatch print the full new values, so a by-design page change
+        # (e.g. a new Owner Admin menu link) can be re-recorded from the CI log
+        self.assertEqual(self.out, gold, "%s got=%s" % (name, json.dumps(self.out, sort_keys=True)))
         for k, (max_sql, max_reads) in (CEILINGS.get(name) or {}).items():
             self.assertLessEqual(self.sql[k], max_sql, "%s %s SQL" % (name, k))
             self.assertLessEqual(self.reads[k], max_reads, "%s %s file parses" % (name, k))
