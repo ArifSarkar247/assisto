@@ -45,9 +45,20 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
   late bool _bar = widget.barAfter == Duration.zero;
   Timer? _barTimer;
 
+  /// perf (startspeed 2 GB, cold): the FIRST frame is the flat colour only —
+  /// the same as main's old first frame cost (no font load, no text, no image
+  /// decode before the first picture). Logo + name follow on the next frame
+  /// (the logo was never in the first frame anyway: images decode async).
+  /// When start-up finishes before that, the next screen replaces this one
+  /// and the fonts load there, exactly as on main.
+  bool _content = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _content = true);
+    });
     if (!_bar) {
       _barTimer = Timer(widget.barAfter, () {
         if (mounted) setState(() => _bar = true);
@@ -82,96 +93,98 @@ class _AppLoadingScreenState extends State<AppLoadingScreen> {
         body: ColoredBox(
           color: Brand.splashMid,
           child: SizedBox.expand(
-            child: SafeArea(
-              child: Column(
-                children: [
-                  const Spacer(flex: 5),
-                  Semantics(
-                    label: 'Assisto',
-                    image: true,
-                    child: Image.asset(
-                      'assets/branding/splash_logo_small.png',
-                      width: 112,
-                      height: 112,
-                      excludeFromSemantics: true,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'Assisto',
-                    style: tx.headlineMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.4,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  // perf (startspeed 2 GB): the bar appears only if opening
-                  // takes longer than [AppLoadingScreen.barAfter]; a normal
-                  // start paints this screen once instead of re-drawing the
-                  // full-screen gradient every frame for an animation. Own
-                  // layer, no clip.
-                  SizedBox(
-                    width: 132,
-                    height: 4,
-                    child: _bar
-                        ? Semantics(
-                            label: t.startOpeningLabel,
-                            child: const RepaintBoundary(
-                              child: LinearProgressIndicator(
-                                minHeight: 4,
-                                color: Colors.white,
-                                backgroundColor: Brand.splashTrack,
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(4),
+            child: !_content
+                ? const SizedBox.shrink()
+                : SafeArea(
+                    child: Column(
+                      children: [
+                        const Spacer(flex: 5),
+                        Semantics(
+                          label: 'Assisto',
+                          image: true,
+                          child: Image.asset(
+                            'assets/branding/splash_logo_small.png',
+                            width: 112,
+                            height: 112,
+                            excludeFromSemantics: true,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          'Assisto',
+                          style: tx.headlineMedium?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.4,
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        // perf (startspeed 2 GB): the bar appears only if opening
+                        // takes longer than [AppLoadingScreen.barAfter]; a normal
+                        // start paints this screen once instead of re-drawing the
+                        // full-screen gradient every frame for an animation. Own
+                        // layer, no clip.
+                        SizedBox(
+                          width: 132,
+                          height: 4,
+                          child: _bar
+                              ? Semantics(
+                                  label: t.startOpeningLabel,
+                                  child: const RepaintBoundary(
+                                    child: LinearProgressIndicator(
+                                      minHeight: 4,
+                                      color: Colors.white,
+                                      backgroundColor: Brand.splashTrack,
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(4),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : Semantics(label: t.startOpeningLabel),
+                        ),
+                        const Spacer(flex: 6),
+                        if (_safe)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Container(
+                                key: const ValueKey('app_loading_safe_note'),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Brand.splashScrim,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Icon(
+                                      Icons.health_and_safety_rounded,
+                                      color: Colors.white,
+                                      size: 22,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        t.startSafeModeNote,
+                                        style: tx.bodyMedium?.copyWith(
+                                          color: Colors.white,
+                                          height: 1.4,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                          )
-                        : Semantics(label: t.startOpeningLabel),
-                  ),
-                  const Spacer(flex: 6),
-                  if (_safe)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Container(
-                          key: const ValueKey('app_loading_safe_note'),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
                           ),
-                          decoration: BoxDecoration(
-                            color: Brand.splashScrim,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.health_and_safety_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  t.startSafeModeNote,
-                                  style: tx.bodyMedium?.copyWith(
-                                    color: Colors.white,
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      ],
                     ),
-                ],
-              ),
-            ),
+                  ),
           ),
         ),
       ),
