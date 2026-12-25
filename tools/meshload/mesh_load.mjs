@@ -202,10 +202,18 @@ async function runSize(n) {
       browsers.push(b);
       const ctx = await b.newContext();
       const pg = await ctx.newPage();
+      pg.on('console', (m) => log(`phone ${k} console: ${m.text()}`.slice(0, 300)));
+      pg.on('crash', () => log(`phone ${k}: page crashed`));
       // a file:// page is a secure context (getUserMedia needs one)
       await pg.goto('file://' + PEER_HTML);
       await pg.addScriptTag({ content: PAGE });
-      await pg.evaluate(() => window.ready);
+      log(`mesh ${n}: phone ${k} page up; asking camera + mic`);
+      const ok = await Promise.race([
+        pg.evaluate(() => window.ready.then(() => 'ok', (e) => 'gum error: ' + e)),
+        new Promise((r) => setTimeout(() => r('gum timeout 45 s'), 45000)),
+      ]);
+      log(`mesh ${n}: phone ${k} media: ${ok}`);
+      if (ok !== 'ok') throw new Error(`phone ${k}: ${ok}`);
       pages.push(pg);
     }
     // full mesh: peer i offers to every j > i (one leg per pair, like the app)
