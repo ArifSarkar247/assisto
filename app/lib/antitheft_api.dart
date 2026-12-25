@@ -1,4 +1,5 @@
 import 'api.dart';
+import 'offline/net_switch.dart'; // netswitch
 
 /// b6-antitheft — HTTP surface for the native always-on Lost/Stolen engine.
 ///
@@ -57,7 +58,10 @@ extension AntiTheftApi on ApiClient {
   /// owner answered "I need help" on "Are you OK?": the held grab goes to
   /// the trusted contacts now. -> {ok, escalated, recipients}.
   Future<Map<String, dynamic>> engineEscalate({String reason = 'not_ok'}) =>
-      postJsonRaw('/security/engine/escalate', {'reason': reason});
+      // netswitch: re-sent at once on a new network; the server escalates
+      // only grabs still held, so a repeat alerts nobody twice
+      safetyRetry(
+          () => postJsonRaw('/security/engine/escalate', {'reason': reason}));
 
   /// POST security/engine/settings {pin, ...} -> {ok, config, alert_members}.
   /// antitheft2: [nightGuard]; [homeWifi] 'save_current' (with [wifiHash]

@@ -176,7 +176,31 @@ class NetWatchClient extends http.BaseClient {
   /// [fresh] (optional) makes a new inner client for [resetConnections];
   /// without it (tests' fixed clients) a reset does nothing.
   NetWatchClient(this._inner, {NetStatus? status, this.fresh})
-      : _status = status ?? NetStatus.instance;
+      : _status = status ?? NetStatus.instance {
+    if (fresh != null) {
+      _all.removeWhere((w) => w.target == null);
+      _all.add(WeakReference(this));
+    }
+  }
+
+  /// netswitch: every app pool that can be reset (weak: a dropped ApiClient
+  /// is never kept alive by this list).
+  static final List<WeakReference<NetWatchClient>> _all = [];
+
+  /// netswitch: the phone's default network changed — every app pool drops
+  /// the old network's sockets ([NetSwitch] calls this app-wide).
+  static int resetAll() {
+    var n = 0;
+    for (final w in List.of(_all)) {
+      final c = w.target;
+      if (c == null) {
+        _all.remove(w);
+        continue;
+      }
+      if (c.resetConnections()) n++;
+    }
+    return n;
+  }
   http.Client _inner;
   final NetStatus _status;
   final http.Client Function()? fresh;
@@ -310,7 +334,7 @@ class NetWatchClient extends http.BaseClient {
 /// after the 30 s / 75 s answer bound), and a GRACEFUL [close]: idle sockets
 /// go at once, running requests finish ([IOClient.close] would abort them).
 class PooledHttpClient extends http.BaseClient {
-  PooledHttpClient({Duration connectTimeout = const Duration(seconds: 15)})
+  PooledHttpClient({Duration connectTimeout = const Duration(seconds: 12)})
       : _io = HttpClient() {
     try {
       _io.connectionTimeout = connectTimeout;

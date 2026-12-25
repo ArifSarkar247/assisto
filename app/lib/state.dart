@@ -31,6 +31,8 @@ import 'vault/vault_temp.dart' show VaultTemp;
 import 'halaladz/managed_switch.dart'; // hzteam
 import 'perf/perf_marks.dart'; // faststart: startup step marks (CI-only define)
 import 'offline/net_status.dart'; // offline1st
+import 'offline/net_switch.dart'; // netswitch
+import 'calls/call_native.dart' show CallNative; // netswitch
 import 'crypto/plain_cache.dart'; // linkchan
 import 'messaging/preview_cache.dart'; // linkchan
 import 'offline/offline_store.dart'; // offline1st
@@ -462,6 +464,12 @@ class AppState extends ChangeNotifier {
     // a pending timer would fail them).
     if (!Platform.environment.containsKey('FLUTTER_TEST')) {
       ns.probe = () => api.health();
+      // netswitch: the default network is watched for the life of the app
+      // (not only in a call): a new network drops every HTTP pool's old
+      // sockets and re-sends a safety request (SOS) caught in flight
+      try {
+        NetSwitch.instance.attach(CallNative.networkChanges());
+      } catch (_) {}
       try {
         // probe only while the app is on screen (no background data/battery)
         _netLife = AppLifecycleListener(onResume: ns.resume, onPause: ns.pause);
