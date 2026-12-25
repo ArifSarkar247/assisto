@@ -532,7 +532,13 @@ def eval_pocket(shop, meva, settings) -> dict:
 
 
 # ------------------------------------------------------------------ learned
-def eval_learned(kind: str, clips, x3d: Dict[str, dict], meva, pos: str) -> dict:
+def _lr_dict(m) -> dict:
+    return {"mu": [round(float(v), 6) for v in m.mu], "sd": [round(float(v), 6) for v in m.sd],
+            "w": [round(float(v), 6) for v in m.w], "b": round(float(m.b), 6)}
+
+
+def eval_learned(kind: str, clips, x3d: Dict[str, dict], meva, pos: str,
+                 head_out: str = "") -> dict:
     """learn.Ensemble (cue head + X3D head) fit on the development half;
     threshold from the development half (precision >= 0.90 on >= 20 alerts);
     held-out + MEVA false alerts per camera-hour at that threshold."""
@@ -553,6 +559,18 @@ def eval_learned(kind: str, clips, x3d: Dict[str, dict], meva, pos: str) -> dict
     thr = L.choose_thr(p[dev], y[dev])
     out = {"model": "mean(logistic(%s cues), logistic(X3D-XS Kinetics logits)), fit on dev" % cue,
            "threshold": thr, "auc_dev": L.auc(p[dev], y[dev]), "auc_held": L.auc(p[~dev], y[~dev])}
+    if head_out:
+        # cctv-c: the heads for the Shop Box (shopbox/fight.py). The flow
+        # gate = the lowest cue-head score of a DEVELOPMENT true positive
+        # (X3D then runs only on windows that could still alert).
+        ca = m.a(C)
+        tps = [float(ca[i]) for i in range(len(have)) if dev[i] and y[i] == 1 and p[i] >= thr]
+        gate = math.floor(min(tps) * 100) / 100.0 if tps else 0.0
+        out["gate"] = gate
+        with open(head_out, "w", encoding="utf-8") as f:
+            json.dump({"kind": kind, "cue": _lr_dict(m.a), "x3d": _lr_dict(m.b), "thr": thr,
+                       "gate": gate, "fit": "Bus Violence development half (CC BY 4.0), tools/cctvacc/behave/learn.py",
+                       "run": os.environ.get("GITHUB_RUN_ID", "local")}, f)
     for name, msk in (("dev", dev), ("held", ~dev)):
         tp, fp, fn, tn = L.counts(p[msk], y[msk], thr)
         out[name] = {**pr(tp, fp, fn), "tn": tn}
@@ -706,6 +724,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--settings", default=os.path.join(HERE, "settings.json"))
     ap.add_argument("--dart", default="", help="dart executable: run the phone replay")
+    ap.add_argument("--fight-head", default="", help="write the fight heads (shopbox/fight.py) here")
     a = ap.parse_args(argv)
     docs = load(a.feats)
     meva = [d for d in docs if d["set"] == "meva"]
@@ -730,7 +749,7 @@ def main(argv=None) -> int:
         res["pocket"] = eval_pocket(shop, meva, {**POCKET_SETTINGS, **st.get("pocket", {"naive": {}})})
     x3d = load_x3d(a.feats)
     if bus:
-        res["fight_learned"] = eval_learned("fight", bus, x3d, meva, "fight")
+        res["fight_learned"] = eval_learned("fight", bus, x3d, meva, "fight", head_out=a.fight_head)
     if shop:
         res["theft_learned"] = eval_learned("theft", shop, x3d, meva, "theft")
     with open(a.out, "w", encoding="utf-8") as f:
