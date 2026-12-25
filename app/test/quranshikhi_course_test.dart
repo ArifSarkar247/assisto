@@ -238,7 +238,7 @@ void main() {
       await _show(t, find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-0')));
       await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-0')));
       await t.pumpAndSettle();
-      expect(find.text('Not this one — read the Arabic again and try once more.'), findsOneWidget);
+      expect(find.byKey(const Key('qs-try-again')), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('lt-check-qur-q1-u01-ba-2')));
       await t.pumpAndSettle();
       await _top(t);

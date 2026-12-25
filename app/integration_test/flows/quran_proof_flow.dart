@@ -34,6 +34,7 @@ import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
+import 'package:assisto/ds/ds.dart' show DsButton;
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/l10n/quran_sura_names_bn.dart' show suraNameBn;
 import 'package:assisto/quran/quran_asset.dart';
@@ -504,9 +505,9 @@ void registerQuranProofFlows() {
         final mark = f.httpMark;
         await f.tap(opt, settleSeconds: 2);
         f.expectHttp('POST', '/lp/teach/card', since: mark);
-        if (find.text(f.t.qsTryAgain).evaluate().isEmpty) break;
+        if (find.byKey(const Key('qs-try-again')).evaluate().isEmpty) break;
       }
-      expect(find.text(f.t.qsTryAgain), findsNothing);
+      expect(find.byKey(const Key('qs-try-again')), findsNothing);
       await _qsTo(f, find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')));
       expect(find.byKey(const ValueKey('qs-pron-qur-q1-u01-alif')), findsOneWidget);
     });
@@ -561,14 +562,15 @@ void registerQuranProofFlows() {
           return (((l['progress'] as Map?)?['speak_unchecked'] as num?) ?? 0) >= 1;
         });
         // ... and the card says so, just below the microphone
-        await _qsTo(f, find.textContaining(f.t.ltSpeakNotChecked), upFirst: false);
+        await _qsTo(f, find.byKey(const Key('qs-speak-skipped')), upFirst: false);
       }
       await f.shot('qs-card-checked');
     });
     await f.step('Next only after the server passed the card; counted for today', () async {
       final next = find.byKey(const ValueKey('lt-next-qur-q1-u01-alif'));
       await _qsTo(f, next);
-      await f.waitFor(find.descendant(of: next, matching: find.text(f.t.ltNext)), what: 'Next enabled');
+      // keys, not words: the app may run in Bangla
+      await f.eventually('Next enabled (the server passed the card)', () async => f.tester.widget<DsButton>(next).onPressed != null);
       await f.tap(next, settleSeconds: 2);
       await f.waitFor(find.byKey(const ValueKey('qs-target-qur-q1-u01-ba')), what: 'the ba card');
       final api = ApiClient.detached(f.app.api.token ?? '');

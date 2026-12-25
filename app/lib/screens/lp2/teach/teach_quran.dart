@@ -463,7 +463,11 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
         if (_speakSkipped)
           Padding(
             padding: const EdgeInsets.only(top: Gap.xs),
-            child: Text(tr.ltSpeakNotChecked, style: AType.bodySmall.copyWith(color: t.muted)),
+            child: Text(
+              tr.qsReciteNotChecked,
+              key: const Key('qs-speak-skipped'),
+              style: AType.bodySmall.copyWith(color: t.muted),
+            ),
           ),
         if (widget.speakNote.isNotEmpty) ...[
           const SizedBox(height: Gap.xs),
@@ -500,7 +504,7 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
         const SizedBox(height: Gap.md),
         // ---- quick check
         Text(
-          tr.ltQuickCheck,
+          tr.qsQuickCheck,
           style: AType.titleMedium.copyWith(fontWeight: FontWeight.w700, color: t.text),
         ),
         if (it['check_prompt'] != null) QsBoth(pair: it['check_prompt'], style: AType.bodyMedium),
@@ -517,7 +521,11 @@ class _QuranTeachCardState extends State<QuranTeachCard> {
             ),
           ),
         if (_choiceOk == false)
-          Text(tr.qsTryAgain, style: AType.bodyMedium.copyWith(color: Brand.onTint(context, Brand.danger))),
+          Text(
+            tr.qsTryAgain,
+            key: const Key('qs-try-again'),
+            style: AType.bodyMedium.copyWith(color: Brand.onTint(context, Brand.danger)),
+          ),
         const SizedBox(height: Gap.md),
         if (!_review)
           _QsChecklist(check: _checkOk, write: _writeOk, speak: _speakOk, speakSkipped: _speakSkipped, trace: trace),
@@ -563,7 +571,7 @@ class _QsChecklist extends StatelessWidget {
       children: [
         row(check, tr.qsStepCheck),
         row(write, trace ? tr.qsStepTrace : tr.qsStepBuild),
-        row(speak || speakSkipped, speakSkipped ? tr.ltStepSpeakSkipped : tr.qsStepRecite),
+        row(speak || speakSkipped, speakSkipped ? tr.qsStepReciteSkipped : tr.qsStepRecite),
       ],
     );
   }

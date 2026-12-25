@@ -56409,5 +56409,11 @@
   "qsPathTitle": "{course} · {level}",
   "@qsPathTitle": {"description": "quranshikhi: Quran Shikhi course on the teaching engine", "placeholders": {"course": {"type": "String"}, "level": {"type": "String"}}},
   "qsRuleNeedsTeacher": "Rule text under review — it needs a qualified teacher's sign-off before this tag is removed.",
-  "@qsRuleNeedsTeacher": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"}
+  "@qsRuleNeedsTeacher": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"},
+  "qsReciteNotChecked": "Recitation was not checked on this card (the phone cannot hear Arabic) — your progress shows this honestly.",
+  "@qsReciteNotChecked": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"},
+  "qsStepReciteSkipped": "Recitation not checked (the phone cannot hear Arabic)",
+  "@qsStepReciteSkipped": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"},
+  "qsQuickCheck": "Quick check",
+  "@qsQuickCheck": {"description": "quranshikhi: Quran Shikhi course on the teaching engine"}
 }
