@@ -18,6 +18,8 @@ import '../l10n/app_localizations.dart';
 import 'call_sound_prefs.dart';
 import 'call_log.dart';
 import 'call_video.dart';
+import 'media_ext.dart' show ScreenShareSurface; // remote support
+import '../remote_support/remote_support_watcher.dart'; // remote support
 
 /// b1-calls: a live call that left its screen (minimized inside the app).
 class OngoingCall {
@@ -187,6 +189,9 @@ class CallRuntime with WidgetsBindingObserver {
           _ended.add(id);
           unawaited(PushNotifier.cancelCall(id));
         }
+      } else if (e.topic == 'support.state') {
+        // remote support (mockup 04): a session that needs MY step
+        unawaited(RemoteSupportWatcher.instance.onState(e, _app, _nav));
       }
     } catch (e) {
       callLog('call_runtime#2', e);
@@ -449,6 +454,13 @@ class CallRuntime with WidgetsBindingObserver {
     if (o != null && !o.controller.isEnded) return o.controller;
     final c = _screenCall;
     return c == null || c.isEnded ? null : c;
+  }
+
+  /// remote support (mockup 04): the live call's other side's screen,
+  /// drawn uncropped (null when the media cannot draw one).
+  Widget? remoteScreenView() {
+    final s = _currentSurface;
+    return s is ScreenShareSurface ? (s as ScreenShareSurface).remoteScreenView() : null;
   }
 
   CallVideoSurface? get _currentSurface {

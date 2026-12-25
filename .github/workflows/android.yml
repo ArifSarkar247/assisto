@@ -376,6 +376,18 @@ jobs:
                   ' android:foregroundServiceType="mediaProjection"'
                   ' android:exported="false"/>\n    </application>', 1)
           # ---- /circle-screenshare ----
+          # ---- remote-support ---- (mockup 04 yes, owner 24 Dec) while the
+          # helped person shares her screen, money / bank apps in front are
+          # blacked out: the front app comes from UsageStatsManager (the
+          # user-granted "Usage access" special permission; NO Accessibility
+          # — CI guard remote_support_no_control_guard_test.dart). Declared
+          # in owner_actions/PLAY_DECL_REMOTE_SUPPORT_BN.md.
+          if 'PACKAGE_USAGE_STATS' not in s:
+              s = re.sub(r'(<manifest[^>]*>)', r'\1' +
+                  '\n    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"'
+                  ' tools:ignore="ProtectedPermissions"/>\n',
+                  s, count=1)
+          # ---- /remote-support ----
           queries = (
               '\n    <queries>'
               '\n      <intent><action android:name="android.intent.action.DIAL"/>'

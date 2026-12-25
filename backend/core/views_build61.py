@@ -1004,6 +1004,18 @@ class CirclePlaceCallView(APIView):
                                 status=status.HTTP_200_OK)
         caller = _caller_dict(request.user, m)
         gate = CC.can_place_call(caller, _callee_dict(m), kind)
+        if (not gate["allowed"] and gate.get("upgrade_required")
+                and kind == "video"):
+            # remote support (mockup 04): the video call that carries HER
+            # screen to her helper during a live session needs no video plan
+            from . import views_remote_support as RSV
+            try:
+                if RSV.screen_call_allowed(request.user,
+                                           PUSH.member_peer_user(m)):
+                    gate = dict(gate, allowed=True, upgrade_required=False,
+                                reason="remote_support")
+            except Exception:
+                pass
         if not gate["allowed"]:
             lang = req_lang(request)
             body = {"allowed": False, "kind": kind,

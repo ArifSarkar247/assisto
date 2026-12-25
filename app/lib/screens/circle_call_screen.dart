@@ -15,6 +15,7 @@ import '../calls/call_data_prefs.dart'; // callsbar
 import '../calls/call_rating.dart'; // callsbar
 import '../ads/after_call_ad.dart' show AfterCallReviewAd; // adwire
 import '../calls/call_keepalive.dart';
+import '../calls/call_log.dart' show callLog; // remote support
 import '../calls/call_launch.dart'; // calls-a
 import '../calls/call_mini_bar.dart' show CallPipLayout; // callpip
 import '../calls/call_pip.dart' show showPipOffHint, looksLikePip; // callpip
@@ -46,6 +47,10 @@ import '../widgets/paywall_sheet.dart'; // circle2
 import 'referral_screen.dart'; // circle2
 import 'package:assisto/widgets/app_sheet.dart';
 import 'package:assisto/safety/ad_block_context.dart' show AdBlockedState;
+import '../remote_support/guide_marks.dart'; // remote support (mockup 04)
+import '../remote_support/remote_call_bridge.dart'; // remote support
+import '../remote_support/remote_support_api.dart'; // remote support
+import '../remote_support/remote_helper_screen.dart'; // remote support
 import '../widgets/notif_models.dart' show notifLocalizeDigits; // qa1
 
 /// My Circle 1:1 voice / video call — REAL media (c2-calls).
@@ -99,6 +104,13 @@ class CircleCallScreen extends StatefulWidget {
   /// ([afterCallAdAllowed]).
   final String origin;
 
+  /// remote support (mockup 04): this call carries HER screen for the
+  /// remote-support session [remoteSupportId] (she placed it after her
+  /// "Yes, show"): the share starts by itself once live, money / bank apps
+  /// are blacked out, the helper's arrows are drawn here. See + point + talk
+  /// only.
+  final int? remoteSupportId;
+
   const CircleCallScreen({
     super.key,
     required this.member,
@@ -113,6 +125,7 @@ class CircleCallScreen extends StatefulWidget {
     this.previewAskRating = false,
     this.previewPipOff = false,
     this.origin = 'circle',
+    this.remoteSupportId,
   });
 
   /// circle2 test seam: the video gate's navigation ('voice' | 'video' |
@@ -178,6 +191,8 @@ class _CircleCallScreenState extends State<CircleCallScreen>
   int _ssNoticeSeq = 0;
   ScreenShareNotice _ssNoticeShown = ScreenShareNotice.none;
   Timer? _ssNoticeTimer;
+  RemoteCallBridge? _rb; // remote support (mockup 04)
+  bool _rsChecked = false; // remote support: helper view looked up once
 
   /// Direction of the CURRENT controller: an incoming call that failed can
   /// be called back ("Call again" places a new outgoing call).
@@ -410,6 +425,10 @@ class _CircleCallScreenState extends State<CircleCallScreen>
       return;
     }
     _syncNotice(c);
+    if (c.isLive && !_rsChecked && widget.remoteSupportId == null) {
+      _rsChecked = true;
+      unawaited(_openHelperViewIfAny(c));
+    }
     if (_owns) {
       // b1: video mode keeps the screen on and allows Home -> PiP
       final screenOn = c.videoOn && !c.isEnded;
@@ -537,6 +556,7 @@ class _CircleCallScreenState extends State<CircleCallScreen>
     _noticeTimer?.cancel();
     _ssNoticeTimer?.cancel(); // circle-screenshare
     _ss?.removeListener(_onScreenShare);
+    _rb?.removeListener(_onChange); // remote support (the bridge lives on)
     _surface?.hasRemoteVideo.removeListener(_onChange);
     final c = _c;
     if (_handedOff) {
@@ -811,6 +831,10 @@ class _CircleCallScreenState extends State<CircleCallScreen>
               : Stack(fit: StackFit.expand, children: [
                   if (dim != null) dim,
                   column,
+                  // remote support: the helper's arrows (also in the PiP
+                  // window, scaled — where on her screen to tap)
+                  if (_rb != null && _rb!.marks.isNotEmpty)
+                    Positioned.fill(child: GuideMarksLayer(marks: _rb!.marks)),
                   // callpip: over the video (never pushes the controls off
                   // screen at 200 % text); scrolls if it is long
                   if (live &&
@@ -1077,9 +1101,67 @@ class _CircleCallScreenState extends State<CircleCallScreen>
     _ss?.removeListener(_onScreenShare);
     final ss = ScreenShareController.of(c);
     _ss = ss;
+    _attachRemoteSupport(c, ss);
     if (ss == null) return;
     ss.addListener(_onScreenShare);
     _ssNoticeSeq = ss.noticeSeq;
+  }
+
+  /// remote support (mockup 04), HELPER side: the person on this call is
+  /// showing me her screen in a live session -> open the helper page (her
+  /// screen + arrows + talk + end) over this call screen, once.
+  Future<void> _openHelperViewIfAny(CallController c) async {
+    final memberId = widget.member['id'];
+    if (memberId == null) return;
+    try {
+      final api = RemoteSupportApi(context.read<AppState>().api);
+      final open = await api.open();
+      for (final s in open) {
+        final other = (s['other'] as Map?) ?? const {};
+        if ('${s['state']}' == 'live' &&
+            '${s['my_side']}' == 'helper' &&
+            '${other['member_id']}' == '$memberId') {
+          if (!mounted || c.isEnded) return;
+          final surface = _surface;
+          await Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => RemoteHelperScreen(
+                    sessionId: (s['session_id'] as num).toInt(),
+                    api: api,
+                    initial: s,
+                    screenView: surface is ScreenShareSurface
+                        ? () => (surface as ScreenShareSurface).remoteScreenView()
+                        : null,
+                  )));
+          return;
+        }
+      }
+    } catch (e) {
+      callLog('circle_call#rs2', e);
+    }
+  }
+
+  /// remote support: the call's bridge (created once when this screen was
+  /// opened for a session; found again after minimize / re-open).
+  void _attachRemoteSupport(CallController c, ScreenShareController? ss) {
+    var rb = RemoteCallBridge.of(c);
+    final sid = widget.remoteSupportId;
+    if (rb == null && sid != null) {
+      try {
+        final app = context.read<AppState>();
+        rb = RemoteCallBridge.register(c,
+            sessionId: sid,
+            api: RemoteSupportApi(app.api),
+            transport: CallRuntime.instance.transportFor(app));
+      } catch (e) {
+        callLog('circle_call#rs1', e);
+      }
+    }
+    if (!identical(rb, _rb)) {
+      _rb?.removeListener(_onChange);
+      _rb = rb;
+      rb?.addListener(_onChange);
+    }
+    rb?.attachShare(ss);
   }
 
   void _onScreenShare() {
@@ -1093,7 +1175,9 @@ class _CircleCallScreenState extends State<CircleCallScreen>
         if (mounted) setState(() => _ssNoticeShown = ScreenShareNotice.none);
       });
     }
-    if (ss.state == ScreenShareState.consent && !_ssSheetOpen) {
+    // remote support: her "Yes, show" was the consent page — the bridge
+    // confirms straight away (Android's own dialog still asks)
+    if (ss.state == ScreenShareState.consent && !_ssSheetOpen && _rb == null) {
       unawaited(_showScreenShareConsent(ss));
     }
     setState(() {});

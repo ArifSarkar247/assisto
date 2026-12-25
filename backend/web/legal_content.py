@@ -229,6 +229,24 @@ PERMISSIONS = [
                    "Tap Stop in the notification or the call screen; it also stops when the call ends."),
     },
     {
+        "id": "usage_access_remote_support",   # remote support (mockup 04): hide money / bank apps
+        "perm": "PACKAGE_USAGE_STATS",
+        "name": ("ইউসেজ অ্যাক্সেস (ফোনে সাহায্যের সময়)", "Usage access (during help on the phone)"),
+        "why": ("\"ফোনে সাহায্য\"-এ আপনি পরিবারের কাউকে স্ক্রিন দেখালে, সামনে কোন অ্যাপ খোলা শুধু সেটা দেখা হয়, যাতে "
+                "bKash, Nagad, ব্যাংক, কার্ড বা পাসওয়ার্ডের অ্যাপ খুললেই তাঁর ফোনে ছবি কালো হয়ে যায়। অ্যাপের নাম আপনার "
+                "ফোনের বাইরে কখনো যায় না; কিছু জমা বা পাঠানো হয় না। সাহায্যকারী কখনো আপনার ফোনে কিছু চাপতে পারেন না।",
+                "When you show your screen to a family member in \"Help on the phone\", Assisto only checks which app "
+                "is in front, so the picture goes black on their phone as soon as a bKash, Nagad, bank, card or password "
+                "app opens. The app name never leaves your phone; nothing is stored or sent. The helper can never tap "
+                "anything on your phone."),
+        "when": ("শুধু তখনই, যখন আপনি নিজে Settings-এ Assisto-র জন্য \"ইউসেজ অ্যাক্সেস\" চালু করেন, আর শুধু স্ক্রিন দেখানোর "
+                 "সময় পড়া হয়। চালু না করলে Assisto থেকে বের হলেই আপনার স্ক্রিন ঢাকা থাকে।",
+                 "Only if you turn on \"Usage access\" for Assisto in Settings yourself, and it is read only while you "
+                 "share your screen. Without it, your screen is covered whenever you leave Assisto."),
+        "revoke": ("Android সেটিংস → অ্যাপ → বিশেষ অ্যাপ অ্যাক্সেস → ইউসেজ অ্যাক্সেস → Assisto → বন্ধ।",
+                   "Android Settings → Apps → Special app access → Usage access → Assisto → off."),
+    },
+    {
         "id": "fgs",
         "perm": "FOREGROUND_SERVICE, FOREGROUND_SERVICE_MICROPHONE, FOREGROUND_SERVICE_LOCATION",
         "name": ("ফোরগ্রাউন্ড সার্ভিস (মাইক্রোফোন, লোকেশন)", "Foreground service (microphone, location)"),

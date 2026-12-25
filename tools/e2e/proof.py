@@ -141,6 +141,13 @@ BOARD = {
     "nr1_save_request_grace_cancel": [60], "nr2_release_after_grace_revoke": [60],
     "nr3_nominee_sees_nothing_offline_bn200": [60],
     "nr4_legacy_rule_honest_sms_bn": [60],   # merge-03-06: mockup 06 rule page
+
+    # meet05: team meetings (mockup 05) in the same row60 group
+    "mt1_lobby_cap_create_start_end": [60],
+    "mt2_minutes_price_before_use_no_charge": [60],
+    # remote support (mockup 04) in the same row60 group
+    "rs1_offer_consent_no_control_decline": [60],
+    "rs2_code_yes_live_pointer_end": [60],
     # e2e-19-54: Hey Assisto wake word + ads/consent (e2e.yml group=start+wakeads)
     "wk1_off_default_disclosure_mic_denied": [19], "wk2_on_fgs_saver_pause_off_detect": [19],
     # mock-02: self-test from real detections + wake history (rows 19/20)
@@ -292,8 +299,10 @@ def expected():
         pat = r"realityFlow\(\s*'(lc\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "row60" in os.environ.get("REALITY_ONLY", "").split("+"):
         # e2e-60: digital inheritance / nominee access (e2e.yml group=start+row60)
-        files = ["app/integration_test/flows/nominee_row60_flow.dart"]
-        pat = r"realityFlow\(\s*'(nr\d[^']*)',\s*'[^']*',\s*'([^']*)'"
+        files = ["app/integration_test/flows/nominee_row60_flow.dart",
+                 "app/integration_test/flows/meeting_row60_flow.dart",  # meet05
+                 "app/integration_test/flows/remote_row60_flow.dart"]  # remote support
+        pat = r"realityFlow\(\s*'((?:nr|mt|rs)\d[^']*)',\s*'[^']*',\s*'([^']*)'"
     if "wakeads" in os.environ.get("REALITY_ONLY", "").split("+"):
         # e2e-19-54: wake word + ads/consent (e2e.yml group=start+wakeads)
         files = ["app/integration_test/flows/wake_ads_proof_flow.dart"]

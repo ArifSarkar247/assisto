@@ -39,6 +39,8 @@ import 'm3_requests_screen.dart';
 import 'messenger_settings_screen.dart';
 import 'starred_messages_screen.dart';
 import '../../widgets/circle_badges.dart';
+import '../../feature_flags.dart' show FeatureFlags; // remote support
+import '../../remote_support/remote_support_hub_screen.dart'; // remote support
 
 /// The Assisto Messenger hub — the home of everything chat. Opened from the
 /// "Messages" entry at the top of the sidebar and from the `messages` ChatNav
@@ -263,6 +265,10 @@ class _MessengerHomeScreenState extends State<MessengerHomeScreen> {
         Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const LinkedDevicesScreen()));
         break;
+      case 'phone_help':
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => const RemoteSupportHubScreen()));
+        break;
       case 'starred':
         Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => StarredMessagesScreen(
@@ -380,6 +386,13 @@ class _MessengerHomeScreenState extends State<MessengerHomeScreen> {
                   value: 'broadcast', child: Text(t.msgrHubBroadcastLists)),
               PopupMenuItem(
                   value: 'linked', child: Text(t.msgrHubLinkedDevices)),
+              // remote support (mockup 04): codes, open sessions, who saw
+              // my screen — see + draw arrows + talk only
+              if (FeatureFlags.instance.isOn('remote_support'))
+                PopupMenuItem(
+                    key: const Key('m3-menu-phone-help'),
+                    value: 'phone_help',
+                    child: Text(t.rsHubTitle)),
               PopupMenuItem(value: 'starred', child: Text(t.msgrHubStarred)),
               PopupMenuItem(value: 'read_all', child: Text(t.msgrHubReadAll)),
               const PopupMenuDivider(),

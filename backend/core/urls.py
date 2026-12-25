@@ -1266,6 +1266,37 @@ urlpatterns += [
     path("circle/group-calls/group/<int:gid>", gcalls.GroupLiveCallView.as_view()),
 # ---- /group-calls ----
 ]
+# ---- remote-support ---- "help on your phone" engine (row 60; mockup 04, held)
+from . import views_remote_support as rsupport  # noqa: E402
+urlpatterns += [
+    path("remote-support", rsupport.SupportListView.as_view()),
+    path("remote-support/code", rsupport.SupportCodeView.as_view()),
+    path("remote-support/join-code", rsupport.SupportJoinCodeView.as_view()),
+    path("remote-support/history", rsupport.SupportHistoryView.as_view()),
+    path("remote-support/<int:pk>", rsupport.SupportDetailView.as_view()),
+    path("remote-support/<int:pk>/accept", rsupport.SupportAcceptView.as_view()),
+    path("remote-support/<int:pk>/decline", rsupport.SupportDeclineView.as_view()),
+    path("remote-support/<int:pk>/end", rsupport.SupportEndView.as_view()),
+    path("remote-support/<int:pk>/call", rsupport.SupportCallView.as_view()),
+]
+# ---- /remote-support ----
+# ---- meetings ---- office / team meetings engine (row 60; mockup 05, held)
+from . import views_meetings as meetings  # noqa: E402
+urlpatterns += [
+    path("meetings", meetings.MeetingsView.as_view()),
+    path("meetings/join-code", meetings.MeetingJoinCodeView.as_view()),
+    path("meetings/<int:pk>", meetings.MeetingDetailView.as_view()),
+    path("meetings/<int:pk>/admit", meetings.MeetingAdmitView.as_view()),
+    path("meetings/<int:pk>/deny", meetings.MeetingDenyView.as_view()),
+    path("meetings/<int:pk>/remove", meetings.MeetingRemoveView.as_view()),
+    path("meetings/<int:pk>/enter", meetings.MeetingEnterView.as_view()),
+    path("meetings/<int:pk>/leave", meetings.MeetingLeaveView.as_view()),
+    path("meetings/<int:pk>/end", meetings.MeetingEndView.as_view()),
+    path("meetings/<int:pk>/notes", meetings.MeetingNotesView.as_view()),
+    path("meetings/<int:pk>/minutes", meetings.MeetingMinutesView.as_view()),
+    path("meetings/<int:pk>/minutes/send", meetings.MeetingMinutesSendView.as_view()),
+]
+# ---- /meetings ----
 # ---- /c2-calls ----
 # ---- b2-badges ---- bell / Reminders-tab badge watermark (opening clears
 # the badge; items stay unread until tapped; SOS/family alerts keep counting)
