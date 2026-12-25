@@ -199,9 +199,33 @@ def accept(buyer, code="", token="", now=None):
     return sale, None
 
 
+FLAG = "vehicle_safe_sale"
+
+
+def switch_on_for(user_id):
+    """Is vehicle_safe_sale on for this owner? Reads ONLY the process-cached
+    switch rows (no query on a warm worker, no user fetch)."""
+    if not user_id:
+        return False
+    try:
+        from . import feature_flags as FF
+        r = FF.rows().get(FLAG)
+        if not r:
+            return False
+        if r["enabled_all"] and FF.in_rollout(FLAG, user_id, r["rollout_pct"]):
+            return True
+        return user_id in (r.get("allow_user_ids") or ()) or user_id in FF.preview_testers()
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def cut_needs_reverify(tracker):
-    """True when this tracker changed hands and the new owner has not yet
-    re-verified the device label (engine cut-off stays off until then)."""
+    """True when this tracker changed hands through a VehicleSale and the new
+    owner has not yet re-verified the device label (engine cut-off stays off
+    until then). Switch off (today) -> False with NO database query, so the
+    engine-cut path is exactly main's."""
+    if not switch_on_for(tracker.owner_id):
+        return False
     last = _m().VehicleSale.objects.filter(tracker=tracker, state="accepted") \
         .order_by("-accepted_at").first()
     return bool(last and last.buyer_id == tracker.owner_id and last.cut_verified_at is None)

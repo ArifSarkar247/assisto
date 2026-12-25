@@ -184,3 +184,41 @@ class VehicleSaleTests(TestCase):
 
     def test_no_sale_no_change_to_cutoff(self):
         self.assertFalse(VSALE.cut_needs_reverify(self.t))
+
+
+class SwitchOffKeepsEngineCutPathTests(TestCase):
+    """Lead 26 Dec: with vehicle_safe_sale OFF the engine-cut path does no
+    sale lookup at all (same queries as main), even for a vehicle that was
+    handed over while the switch was on."""
+
+    def setUp(self):
+        self.owner = _user("Owner")
+        self.t = VehicleTracker.objects.create(owner=self.owner, imei=IMEI, state="paired")
+
+    def tearDown(self):
+        FF.invalidate()
+
+    def test_no_query_and_false_when_off(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        _flag("vehicle_safe_sale", on=False)
+        VehicleSale.objects.create(tracker=self.t, seller=_user("Old"), buyer=self.owner, code="ABCDEFGH",
+                                   token="t" * 32, state="accepted", accepted_at=timezone.now(),
+                                   expires_at=timezone.now())
+        FF.rows()   # warm per-process cache, as on a live worker
+        with CaptureQueriesContext(connection) as q:
+            self.assertFalse(VSALE.cut_needs_reverify(self.t))
+        self.assertEqual(len(q), 0)
+
+    def test_engine_cut_request_not_refused_for_reverify_when_off(self):
+        _flag("vehicle_safe_sale", on=False)
+        VehicleSale.objects.create(tracker=self.t, seller=_user("Old2"), buyer=self.owner, code="HGFEDCBA",
+                                   token="u" * 32, state="accepted", accepted_at=timezone.now(),
+                                   expires_at=timezone.now())
+        with mock.patch("core.views_vehicle.engine_cut_on", return_value=True):
+            r = _api(self.owner).post("%s/%d/commands" % (T, self.t.pk), {"kind": "engine_cut"}, format="json")
+        self.assertNotEqual(r.data.get("reason"), "cut_reverify")
+
+    def test_on_but_never_sold_is_false(self):
+        _flag("vehicle_safe_sale")
+        self.assertFalse(VSALE.cut_needs_reverify(self.t))
