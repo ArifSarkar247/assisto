@@ -38,7 +38,8 @@ class Command(BaseCommand):
             raise CommandError("No account can enter Owner Admin.")
         self.stdout.write("Accounts that can sign in to Owner Admin:")
         for i, (u, role) in enumerate(rows, 1):
-            self.stdout.write("  %d) %s  %s  (%s)" % (i, u.username, u.email or "-", role))
+            extra = "" if u.email in ("", u.username) else "  " + u.email
+            self.stdout.write("  %d) %s%s  (%s)" % (i, u.username, extra, role))
         pick = input("Which one? Type the number: ").strip()
         if not pick.isdigit() or not 1 <= int(pick) <= len(rows):
             raise CommandError("No change made (not a number from the list).")
