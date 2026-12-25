@@ -216,9 +216,6 @@ class _Leg {
   /// again (a restart_request / offer lost on a dying network).
   Timer? askWait;
 
-  /// netswitch: when this phone (offerer) last sent an offer.
-  DateTime? lastOfferAt;
-
   /// netswitch: the gen of the offer that was an ICE restart on the same
   /// peer (null = a fresh peer) — its answer failing falls back to a rebuild.
   int? iceRestartGen;
@@ -227,6 +224,11 @@ class _Leg {
   /// negotiation — a peer built after the last network change already
   /// gathers on the new network.
   DateTime? builtAt;
+
+  /// speed-slow3: when this phone's current offer was sent, and the timer
+  /// of a deferred re-offer (see 'restart_request').
+  DateTime? offeredAt;
+  Timer? reofferLater;
 
   /// disconnected (ICE) for [GroupCallController.recoverAfter] -> recover
   /// at once instead of waiting ~30 s for "failed".
@@ -550,6 +552,7 @@ class GroupCallController extends ChangeNotifier {
       return;
     }
     if (_disposed || isEnded) return;
+    _log('media-open'); // speed-slow3: setup timeline
     cameraOn = video && !media.cameraUnavailable;
     speakerOn = video;
     _netSub = networkEvents?.listen(_onNetwork, onError: (_) {});
@@ -559,6 +562,7 @@ class GroupCallController extends ChangeNotifier {
       if (snap == null || adoptCallId != null || answerCallId != null) {
         startTicket = _ticket();
         snap = await signaling.join(roomId, callId: answerCallId);
+        _log('joined'); // speed-slow3: setup timeline
       }
     } catch (e) {
       callLog('group_call#3', e);
@@ -776,19 +780,36 @@ class GroupCallController extends ChangeNotifier {
     _log('leg+$id peer=$peer ${offerer ? 'offer' : 'answer'}');
     try {
       await media.addPeer(id, _ice, video: isVideo);
+      if (leg.closed || isEnded) {
+        // speed-slow3: the leg was closed while its peer was being made
+        // (legs now open side by side) — never leave a live peer (mic /
+        // camera tracks) behind for it
+        await media.closePeer(id);
+        return;
+      }
       leg.peerReady = true;
+      _log('peer $id'); // speed-slow3: setup timeline
     } catch (e) {
       callLog('group_call#6', e);
       return;
     }
-    if (leg.closed) return;
     // an offer / ICE sent before this phone listened
-    try {
-      for (final e in await signaling.backlog(id)) {
-        await _onEvent(e);
+    for (var attempt = 0; attempt < 3 && !leg.closed && !isEnded; attempt++) {
+      try {
+        for (final e in await signaling.backlog(id)) {
+          await _onEvent(e);
+        }
+        break;
+      } catch (e) {
+        // speed-slow3 (gc3_netdrop 51705427138): this read failing while the
+        // network switched lost the offer that came before the leg (the
+        // other side only re-offered ~12 s later, and the server swept the
+        // leg). Try again shortly; the live poll keeps running meanwhile.
+        callLog('group_call#7', e);
+        if (attempt < 2) {
+          await Future<void>.delayed(Duration(milliseconds: 500 * (attempt + 1)));
+        }
       }
-    } catch (e) {
-      callLog('group_call#7', e);
     }
     if (leg.closed) return;
     if (offerer) {
@@ -871,7 +892,7 @@ class GroupCallController extends ChangeNotifier {
       final offer = await media.createOffer(leg.callId, iceRestart: iceRestart);
       await signaling.signal(leg.callId, 'offer',
           {...offer, 'g': leg.gen, if (iceRestart) 'r': 1});
-      leg.lastOfferAt = now(); // sent (a failed send never blocks an ask)
+      leg.offeredAt = now(); // sent (a failed send never blocks an ask)
       _log('offer ${leg.callId} g=${leg.gen}');
       if (iceRestart) _log('ice restart ${leg.callId} g=${leg.gen}');
     } catch (e) {
@@ -904,6 +925,7 @@ class GroupCallController extends ChangeNotifier {
     leg.closed = true;
     leg.offerWait?.cancel();
     leg.askWait?.cancel();
+    leg.reofferLater?.cancel();
     leg.recover?.cancel();
     _log('leg-$id');
     try {
@@ -969,11 +991,11 @@ class GroupCallController extends ChangeNotifier {
     final data = (p['data'] is Map)
         ? (p['data'] as Map).cast<String, dynamic>()
         : const <String, dynamic>{};
-    // netswitch (e2e 51750713061: an answer reached E 11 s late, the leg hit
-    // the server's 20 s connect deadline): every signal of every leg went
-    // through ONE awaited chain, so leg 13's answer waited behind leg 12's
-    // whole offer -> answer -> ICE work. Order per leg is kept by [_serial]
-    // (enqueued right here, in arrival order); legs never wait for each other.
+    // speed-slow3: queued on THIS leg's own strict order (_serial keeps the
+    // arrival order), not awaited here — the one event chain of all legs
+    // used to wait for this leg's slow step (an offer being made, an answer
+    // being set up), so the other person's offer / ICE sat behind it (CI: an
+    // offer answered ~5 s after it arrived).
     unawaited(_onSignal(leg, kind, data));
   }
 
@@ -994,6 +1016,7 @@ class GroupCallController extends ChangeNotifier {
         if (g != 0 && g == leg.gen && leg.remoteSet) return;
         leg.offerWait?.cancel();
         leg.askWait?.cancel();
+        _log('offer-in ${leg.callId} g=$g'); // speed-slow3: setup timeline
         leg.builtAt = now();
         // netswitch: an ICE restart of the session this peer holds is
         // answered on the same peer; anything else gets a fresh one
@@ -1006,12 +1029,19 @@ class GroupCallController extends ChangeNotifier {
         try {
           final ans = await media.acceptOffer(leg.callId, _sdp(data));
           leg.remoteSet = true;
-          // netswitch: the answer's POST no longer holds this leg's queued
-          // ICE candidates (the offerer drops an answer of an older g)
-          unawaited(signaling
-              .signal(leg.callId, 'answer', {...ans, 'g': g})
-              .then((_) => _log('answer ${leg.callId} g=$g'),
-                  onError: (Object e) => callLog('group_call#11', e)));
+          final body = {...ans, 'g': g};
+          try {
+            await signaling.signal(leg.callId, 'answer', body);
+            _log('answer ${leg.callId} g=$g');
+          } catch (e) {
+            // speed-slow3 (gc3_netdrop): a failed answer send (the network
+            // flapping right after it came back) was dropped silently — the
+            // offerer waited for an answer that never came until a re-offer
+            // (+8 s), and the offer's early ICE was never applied (the flush
+            // below was skipped). Resend it; apply the ICE either way.
+            callLog('group_call#23', e);
+            _resendAnswer(leg, body, g);
+          }
           await _flush(leg);
         } catch (e) {
           callLog('group_call#11', e);
@@ -1020,6 +1050,7 @@ class GroupCallController extends ChangeNotifier {
       case 'answer':
       case 'restart_answer':
         if (!leg.offerer || g != leg.gen || leg.remoteSet) return;
+        _log('answer-in ${leg.callId} g=$g'); // speed-slow3: setup timeline
         try {
           await media.setAnswer(leg.callId, _sdp(data));
           leg.remoteSet = true;
@@ -1048,11 +1079,35 @@ class GroupCallController extends ChangeNotifier {
         return;
       case 'restart_request':
         if (!leg.offerer) return;
+        // speed-slow3: the asker had not yet seen the offer this phone just
+        // sent (its generation is older) — the offer is on its way. A handed-
+        // over leg asks after 1.5 s, and making + sending the first offer
+        // took ~3.6 s on the CI emulator: the re-offer rebuilt the peer and
+        // started the whole negotiation again (+~2.5 s). Give the sent offer
+        // the same wait an answerer gives an offer ([offerWait]); re-offer
+        // only if no answer came by then. A real failure (same generation,
+        // or an answer already set) still re-offers at once. The wait is
+        // 3x [offerWait]: on a busy 2-core phone the asker can need ~10 s to
+        // set up its answer (calls2emu 51755483674: re-offered after 4 s ->
+        // the answerer started over and the server swept the leg at 20 s);
+        // a truly lost offer is still re-sent well before that sweep.
+        final sent = leg.offeredAt;
+        if (g < leg.gen && !leg.remoteSet && sent != null &&
+            now().difference(sent) < offerWait) {
+          _log('reoffer-later ${leg.callId} g=${leg.gen}');
+          final gen = leg.gen;
+          leg.reofferLater?.cancel();
+          leg.reofferLater = Timer(offerWait * 3, () {
+            if (leg.closed || isEnded || leg.remoteSet || leg.gen != gen) return;
+            unawaited(_serial(leg, () => _sendOfferNow(leg)));
+          });
+          return;
+        }
         // netswitch: the asker had not seen my newest offer yet (its g is
         // older) and that offer is only moments old: it is on its way —
         // a second fresh peer now would only kill it (the asker asks again
         // after [offerWait] if it really got lost).
-        final last = leg.lastOfferAt;
+        final last = leg.offeredAt;
         if (g < leg.gen &&
             last != null &&
             now().difference(last) < const Duration(seconds: 2)) {
@@ -1072,6 +1127,26 @@ class GroupCallController extends ChangeNotifier {
       default:
         return;
     }
+  }
+
+  /// speed-slow3: resend an answer whose send failed (0.7 / 1.4 / 2.1 s),
+  /// outside the leg's queue. A duplicate is harmless: the offerer ignores an
+  /// answer once one of that generation is set. Stops when the leg is gone,
+  /// a newer offer came, or the pair is connected.
+  void _resendAnswer(_Leg leg, Map<String, dynamic> body, int g,
+      [int attempt = 0]) {
+    if (attempt >= 3) return;
+    Timer(Duration(milliseconds: 700 * (attempt + 1)), () {
+      if (leg.closed || isEnded || _disposed || leg.gen != g || leg.connected) {
+        return;
+      }
+      _log('resend answer ${leg.callId} g=$g');
+      signaling.signal(leg.callId, 'answer', body).then((_) {},
+          onError: (Object e) {
+        callLog('group_call#24', e);
+        _resendAnswer(leg, body, g, attempt + 1);
+      });
+    });
   }
 
   static Map<String, dynamic> _sdp(Map<String, dynamic> d) =>
@@ -1172,7 +1247,7 @@ class GroupCallController extends ChangeNotifier {
     leg.reportedConnected = false;
     _log('reconnect ${leg.callId}');
     unawaited(signaling.event(leg.callId, 'reconnect').then((_) {},
-        onError: (Object e) => callLog('group_call#23', e)));
+        onError: (Object e) => callLog('group_call#25', e)));
   }
 
   /// One side re-negotiates a leg: the offerer sends a fresh offer (new

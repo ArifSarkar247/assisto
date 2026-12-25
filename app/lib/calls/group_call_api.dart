@@ -145,12 +145,12 @@ class ApiGroupSignaling implements GroupSignaling, GroupNetworkHints {
 
   @override
   Future<List<Map<String, dynamic>>> backlog(int legId) async {
-    try {
-      final evs = await transport.backlog(topics: 'call.signal', callId: legId);
-      return evs.map(_env).toList();
-    } catch (_) {
-      return const [];
-    }
+    // speed-slow3: a failed read THROWS (it returned "nothing" before, so
+    // the controller could not tell a lost read from an empty queue and the
+    // offer sent before the leg existed was lost); the controller catches
+    // it and reads again.
+    final evs = await transport.backlog(topics: 'call.signal', callId: legId);
+    return evs.map(_env).toList();
   }
 
   @override

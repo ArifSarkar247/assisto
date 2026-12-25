@@ -1083,7 +1083,12 @@ class _LogTap {
   final lines = <String>[];
   Timer? _t;
 
-  void start() => _t = Timer.periodic(const Duration(milliseconds: 150), (_) => take());
+  // speed-slow3: the wall clock at the start (lines up with the server's
+  // CITIMING epoch ms) + the test's own marks (source 'T', [gnetMarks])
+  void start() {
+    lines.add('0ms epoch ${DateTime.now().millisecondsSinceEpoch}');
+    _t = Timer.periodic(const Duration(milliseconds: 150), (_) => take());
+  }
 
   void take() {
     for (final e in sources.entries) {
@@ -1111,6 +1116,10 @@ class _LogTap {
     return lines.join(' | ');
   }
 }
+
+/// speed-slow3: test-side marks of the group-call setup (ring tapped, group
+/// screen up, E rang, E started, B adopted) for the gnet setup timeline.
+final gnetMarks = <String>[];
 
 class _Third {
   late ApiClient api;
@@ -1177,10 +1186,13 @@ extension _Group on _TwoEmu {
     await f.waitFor(row, seconds: 15, what: 'E in the My Circle picker');
     await f.tap(row, settleSeconds: 1);
     ringTapped = Stopwatch()..start();
+    gnetMarks.add('ring-tap');
     await f.tap(find.byKey(const Key('gcall-pick-ring')), settleSeconds: 3);
     await f.waitFor(find.byType(GroupCallScreen), seconds: 25, what: 'A on the group call screen');
+    gnetMarks.add('group-screen');
     await f.eventually('E got a ring into the group call',
         () async => e.incoming.any((r) => r['room_id'] != null), seconds: 25);
+    gnetMarks.add('E-rang');
     return (e.incoming.lastWhere((r) => r['room_id'] != null)['room_id'] as num).toInt();
   }
 
@@ -1306,11 +1318,14 @@ Future<void> _gnetSetup(RFlow f, _TwoEmu e, _Third third) async {
         video: true,
         answerCallId: (ring['call_id'] as num).toInt(),
       );
+      gnetMarks.add('E-start');
       unawaited(g.start());
     });
     await e.result(adopt, 'B adopts the group call', seconds: 90);
+    gnetMarks.add('B-adopted');
     await e.allConnected(third, 2);
     final group = e.ringTapped!.elapsedMilliseconds;
+    gnetMarks.add('all-connected');
     final line = 'setup: 1:1 video call button tap -> connected (B answers at once) $oneToOne ms; '
         'Ring tapped -> E answers -> all 3 pairs connected (6 legs) $group ms';
     f.note(line);
@@ -1589,7 +1604,9 @@ void registerGroupCallsTwoEmuFlows() {
       var dropped = false;
       try {
         await f.step('setup: A video-calls B (B answers at once), A adds E, E answers -> all pairs connected', () async {
+          gnetMarks.clear();
           final tap = _LogTap({
+            'T': () => gnetMarks,
             'A1': () => CallRuntime.instance.currentCall?.log,
             'A': () => GroupCallScreen.live?.log,
             'E': () => third.g?.log,

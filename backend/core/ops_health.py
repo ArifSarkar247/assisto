@@ -213,6 +213,10 @@ JOBS = (
     # share: Assisto Share backstop (stuck events, decision delivery retry,
     # VIP reminders / expiry, re-seal for new members); idle = a few reads
     Job("share_tick", MIN, "* * * * *", via="minute_jobs"),
+    # speed-slow3: Quran verse page answers prepared ahead (QuranEnc version
+    # check renewed early, every surah's meaning + pronunciation on disk);
+    # idle = ~342 small file checks, a few seconds of work a minute at most
+    Job("quran_prepare", MIN, "* * * * *", via="minute_jobs"),
     # geminioff: idle = one indexed read; ONE Gemini request a day while off
     Job("gemini_probe", MIN, "* * * * *", via="minute_jobs"),
     # aimoney: ads per AI answer recomputed once a local day (idle = one read)
@@ -287,6 +291,8 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                ("train_engine_tick", {"quiet": True}),
                # share: Assisto Share backstop; idle = a few indexed reads
                ("share_tick", {"quiet": True}),
+               # speed-slow3: after the safety jobs; bounded (3 s budget)
+               ("quran_prepare", {"quiet": True}),
                # flagprep: LAST, 20 s budget — never delays the safety jobs above
                ("agent_core_run", {"seconds": 20.0}))
 
