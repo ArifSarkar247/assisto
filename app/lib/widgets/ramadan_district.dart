@@ -125,9 +125,10 @@ class RamadanCache {
           'method': 'ifb',
           // new-5: an official row keeps its source line; anything else is
           // the calculation (labelled)
-          'table': d['kind'] == 'official'
-              ? m?['table']
-              : (m?['calculated_label'] ?? {'kind': 'calculated'}),
+          'table': (d['kind'] == 'official')
+              ? (m == null ? null : m['table'])
+              : ((m == null ? null : m['calculated_label']) ??
+                  {'kind': 'calculated'}),
           'sehri_end': d['sehri_end'],
           'iftar': d['iftar'],
           'fajr': d['fajr'],
