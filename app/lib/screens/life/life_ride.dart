@@ -99,14 +99,28 @@ class FoodLogCard extends StatelessWidget {
   }
 }
 
-const List<String> kFoodProviders = ['foodpanda', 'pathao_food', 'restaurant', 'other'];
+/// Owner decision inbox 020: provider names appear ONLY on their own "open in
+/// app" buttons, so the diary's "from" picker offers generic choices; the
+/// optional free-text "where from" field lets the user record their own
+/// source. Old records keep showing exactly what they stored.
+const List<String> kFoodProviders = ['app', 'restaurant', 'home'];
 
 String foodProviderLabel(AppLocalizations t, String k) => switch (k) {
-      'foodpanda' => 'foodpanda',
+      'app' => t.p3lFoodApp,
+      'restaurant' => t.p3lFoodShop,
+      'home' => t.p3lFoodHome,
+      'other' => t.p3lFoodOther,
+      // records saved before inbox 020 keep their old display, untouched
       'pathao_food' => 'Pathao Food',
-      'restaurant' => t.p3lFoodRestaurant,
-      _ => t.p3lFoodOther,
+      _ => k,
     };
+
+/// What a diary row says it came from: the user's own "where from" text
+/// as typed, else the label of the picked choice.
+String foodSourceOf(AppLocalizations t, Map<String, dynamic> r) {
+  final where = '${r['where'] ?? ''}'.trim();
+  return where.isNotEmpty ? where : foodProviderLabel(t, '${r['provider'] ?? 'other'}');
+}
 
 const String _kBudget = 'food_budget_poisha_v1';
 
@@ -147,7 +161,12 @@ class _FoodLogScreenState extends State<FoodLogScreen> {
     final t = AppLocalizations.of(context);
     final ds = DsTokens.of(context);
     final tt = Theme.of(context).textTheme;
-    final m = foodMonth(rows, monthKey(DateTime.now()), _budget);
+    // group the month by what the user sees: their own "where from" text
+    // when they typed one, else the picked choice
+    final m = foodMonth([
+      for (final r in rows)
+        if ('${r['where'] ?? ''}'.trim().isNotEmpty) {...r, 'provider': '${r['where']}'.trim()} else r
+    ], monthKey(DateTime.now()), _budget);
     final over = m.left != null && m.left! < 0;
     final frac = (_budget == null || _budget == 0) ? null : (m.spent / _budget!).clamp(0.0, 1.0);
     return Container(
@@ -245,6 +264,7 @@ class _FoodLogScreenState extends State<FoodLogScreen> {
           LifeField('provider', t.p3lFoodFrom, kind: LifeFieldKind.choice, options: [
             for (final k in kFoodProviders) (k, foodProviderLabel(t, k)),
           ]),
+          LifeField('where', t.p3lFoodWhere, maxLength: 40),
           LifeField('what', t.p3lFoodWhat, maxLength: 80),
           LifeField('amount', t.p3lFoodAmount, kind: LifeFieldKind.money, maxLength: 12, required: true),
         ],
@@ -257,7 +277,7 @@ class _FoodLogScreenState extends State<FoodLogScreen> {
               contentPadding: const EdgeInsets.fromLTRB(Gap.md, Gap.xs, Gap.xs, Gap.xs),
               leading: const Icon(Icons.fastfood_rounded),
               title: Text(ld(context,
-                  '${fmtTaka(poishaOf(r['amount']))} · ${foodProviderLabel(t, '${r['provider'] ?? 'other'}')}')),
+                  '${fmtTaka(poishaOf(r['amount']))} · ${foodSourceOf(t, r)}')),
               subtitle: Text([
                 if (date.isNotEmpty) tvNiceDate(context, date),
                 if (what.isNotEmpty) what,

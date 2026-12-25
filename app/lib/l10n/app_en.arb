@@ -41614,6 +41614,10 @@
   "p3lFoodAmount": "Amount",
   "p3lFoodRestaurant": "Restaurant",
   "p3lFoodOther": "Other",
+  "p3lFoodApp": "App order",
+  "p3lFoodShop": "Shop or restaurant",
+  "p3lFoodHome": "Home-cooked",
+  "p3lFoodWhere": "Where from (write your own)",
   "p3lFoodThisMonth": "This month",
   "p3lFoodOrders": "{count} orders",
   "@p3lFoodOrders": {
