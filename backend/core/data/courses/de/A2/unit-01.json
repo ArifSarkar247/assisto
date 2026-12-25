@@ -1056,11 +1056,11 @@
       "en": "am Abend in einem Restaurant gearbeitet = in a restaurant in the evenings."
      },
      "options": [
-      "in einem Krankenhaus",
       "in einem Restaurant",
-      "in einer Schule"
+      "in einer Schule",
+      "in einem Krankenhaus"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u01-r-x3",
@@ -1196,11 +1196,11 @@
      },
      "tts": "Ich bin in Chittagong geboren. 2012 war ich mit der Schule fertig.",
      "options": [
-      "in Dhaka",
       "in Chittagong",
-      "in Sylhet"
+      "in Sylhet",
+      "in Dhaka"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u01-h-x2",
@@ -1216,11 +1216,11 @@
      },
      "tts": "Ich habe Pflege studiert und dann drei Jahre in einem Krankenhaus gearbeitet.",
      "options": [
-      "in einer Schule",
       "in einem Büro",
-      "in einem Krankenhaus"
+      "in einem Krankenhaus",
+      "in einer Schule"
      ],
-     "answer": 2
+     "answer": 1
     },
     {
      "id": "de-a2-u01-h-x3",
@@ -1236,11 +1236,11 @@
      },
      "tts": "Ja, letztes Jahr war ich vier Wochen in Köln, in einem Sprachkurs.",
      "options": [
-      "vier Wochen",
       "vier Monate",
-      "vier Jahre"
+      "vier Jahre",
+      "vier Wochen"
      ],
-     "answer": 0
+     "answer": 2
     }
    ]
   },
@@ -1449,11 +1449,11 @@
      "en": "Lebenslauf = CV, listing your education and work."
     },
     "options": [
-     "সিভি / CV",
      "চাকরির আবেদন / job application",
-     "সনদ / certificate"
+     "সনদ / certificate",
+     "সিভি / CV"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u01-q02",
@@ -1468,11 +1468,11 @@
      "en": "bestehen = to pass an exam."
     },
     "options": [
-     "আমি পরীক্ষায় ফেল করেছি। / I failed the exam.",
      "আমি পরীক্ষায় পাস করেছি। / I passed the exam.",
-     "আমি পরীক্ষা দিয়েছি। / I took the exam."
+     "আমি পরীক্ষা দিয়েছি। / I took the exam.",
+     "আমি পরীক্ষায় ফেল করেছি। / I failed the exam."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u01-q03",
@@ -1487,11 +1487,11 @@
      "en": "damals = back then."
     },
     "options": [
-     "এখন / now",
      "পরে / later",
-     "তখন / back then"
+     "তখন / back then",
+     "এখন / now"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u01-q04",
@@ -1536,11 +1536,11 @@
      "en": "aufwachsen is a change of state → sein: Ich bin … aufgewachsen."
     },
     "options": [
-     "Ich habe in Sylhet aufgewachsen.",
      "Ich bin in Sylhet aufgewachsen.",
-     "Ich bin in Sylhet aufgewachst."
+     "Ich bin in Sylhet aufgewachst.",
+     "Ich habe in Sylhet aufgewachsen."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u01-q07",
@@ -1588,11 +1588,11 @@
      "en": "Seit zwei Jahren arbeite ich als Lehrer = he has been a teacher for two years."
     },
     "options": [
+     "Er sucht Arbeit.",
      "Er studiert Englisch.",
-     "Er arbeitet als Lehrer.",
-     "Er sucht Arbeit."
+     "Er arbeitet als Lehrer."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u01-q10",
@@ -1608,11 +1608,11 @@
     },
     "tts": "Ich bin in Chittagong geboren. 2012 war ich mit der Schule fertig.",
     "options": [
+     "2020",
      "2002",
-     "2012",
-     "2020"
+     "2012"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u01-q11",
@@ -1685,11 +1685,11 @@
      "en": "Praktikum goes with machen: Ich habe ein Praktikum gemacht."
     },
     "options": [
+     "Ich habe ein Praktikum gemachen.",
      "Ich habe ein Praktikum gemacht.",
-     "Ich bin ein Praktikum gemacht.",
-     "Ich habe ein Praktikum gemachen."
+     "Ich bin ein Praktikum gemacht."
     ],
-    "answer": 0
+    "answer": 1
    }
   ]
  }

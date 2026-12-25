@@ -1,0 +1,251 @@
+#U 7
+T মত প্রকাশ আর আলোচনা | Giving opinions and discussing
+C কোনো বিষয়ে নিজের মত যুক্তি দিয়ে বলতে পারবেন; একমত বা দ্বিমত ভদ্রভাবে প্রকাশ করতে পারবেন; Konjunktiv II (würde, könnte, sollte, hätte, wäre) দিয়ে পরামর্শ, প্রস্তাব আর বিনীত অনুরোধ করতে পারবেন। | Give your opinion on a topic with reasons; agree or disagree politely; make suggestions, give advice and ask politely with Konjunktiv II (würde, könnte, sollte, hätte, wäre).
+
+#L vocab
+T শব্দ: আলোচনা আর যুক্তি | Words: discussion and arguments
+I B1 পরীক্ষা আর দৈনন্দিন জীবনে আপনাকে প্রায়ই মত দিতে হয়: বাসা কি শহরে ভালো না গ্রামে? বাচ্চারা কি স্কুলে মোবাইল নেবে? এই ইউনিটে যুক্তি সাজানো আর ভদ্রভাবে দ্বিমত করার ভাষা শিখবেন। | In the B1 exam and in everyday life you often have to give your opinion: is it better to live in the city or the country? Should children take phones to school? In this unit you learn to build arguments and to disagree politely.
+n der Vorteil | ডের ফোরটাইল | সুবিধা, ভালো দিক | advantage | m | die Vorteile
+= Ein großer Vorteil der Stadt sind die guten Verbindungen. | শহরের একটা বড় সুবিধা হলো ভালো যোগাযোগ ব্যবস্থা। | A big advantage of the city is the good transport links.
+n der Nachteil | ডের নাখটাইল | অসুবিধা, খারাপ দিক | disadvantage | m | die Nachteile
+= Der Nachteil ist, dass die Mieten sehr hoch sind. | অসুবিধা হলো, ভাড়া খুব বেশি। | The disadvantage is that the rents are very high.
+n das Argument | ডাস আর্গুমেন্ট | যুক্তি | argument, point | n | die Argumente
+= Das ist ein starkes Argument, aber ich sehe es anders. | এটা একটা জোরালো যুক্তি, কিন্তু আমি অন্যভাবে দেখি। | That's a strong argument, but I see it differently.
+n die Diskussion | ডি ডিস্কুসিওন | আলোচনা, বিতর্ক | discussion | f | die Diskussionen
+= Nach der Sendung gab es eine lange Diskussion. | অনুষ্ঠানের পরে দীর্ঘ আলোচনা হলো। | After the programme there was a long discussion.
+n die Lösung | ডি ল্যোজুং | সমাধান | solution | f | die Lösungen
+= Wir müssen zusammen eine Lösung finden. | আমাদের একসাথে একটা সমাধান খুঁজে বের করতে হবে। | We have to find a solution together.
+n der Vorschlag | ডের ফোরশ্লাগ | প্রস্তাব | suggestion, proposal | m | die Vorschläge
+= Ich habe einen Vorschlag: Wir treffen uns am Samstag. | আমার একটা প্রস্তাব আছে: আমরা শনিবার দেখা করি। | I have a suggestion: let's meet on Saturday.
+n der Kompromiss | ডের কোম্প্রোমিস | আপস | compromise | m | die Kompromisse
+= Am Ende haben wir einen Kompromiss gefunden. | শেষে আমরা একটা আপসে পৌঁছেছি। | In the end we found a compromise.
+p auf dem Land | আউফ ডেম লান্ট | গ্রামে, গ্রামাঞ্চলে (শহরের বিপরীতে) | in the countryside
+= Viele Familien leben lieber auf dem Land, weil es dort ruhiger ist. | অনেক পরিবার গ্রামে থাকতে পছন্দ করে, কারণ সেখানে শান্ত। | Many families prefer to live in the countryside because it's quieter there.
+o শব্দটার অর্থ 'দেশ'-ও: Bangladesch ist ein schönes Land। auf dem Land = গ্রামে। | The word also means 'country': Bangladesch ist ein schönes Land. auf dem Land = in the countryside.
+n die Umgebung | ডি উমগেবুং | আশপাশের এলাকা | surroundings, area | f | die Umgebungen
+= In der Umgebung gibt es viele Parks und Seen. | আশপাশে অনেক পার্ক আর লেক আছে। | There are many parks and lakes in the area.
+a überzeugt | ঊবারৎসয়গ্ট | নিশ্চিত, দৃঢ় বিশ্বাসী | convinced
+= Ich bin überzeugt, dass das eine gute Lösung ist. | আমি নিশ্চিত, এটা একটা ভালো সমাধান। | I am convinced that this is a good solution.
+a sinnvoll | জিনফোল | যুক্তিসংগত, অর্থবহ | sensible, useful
+= Ich finde es sinnvoll, mit dem Fahrrad zur Arbeit zu fahren. | আমার মনে হয় সাইকেলে কাজে যাওয়াটা যুক্তিসংগত। | I think it makes sense to cycle to work.
+a unterschiedlich | উন্টারশীডলিশ | ভিন্ন ভিন্ন | different, varying
+= Zu diesem Thema gibt es ganz unterschiedliche Meinungen. | এই বিষয়ে একেবারে ভিন্ন ভিন্ন মত আছে। | There are very different opinions on this topic.
+
+#L vocab
+T শব্দ: মত প্রকাশের ক্রিয়া | Words: verbs for opinions
+v zustimmen | ৎসুশটিমেন | একমত হওয়া, সমর্থন করা | to agree | stimme zu, stimmst zu, stimmt zu, stimmen zu, stimmt zu, stimmen zu | zugestimmt
+= Da stimme ich dir ganz zu. | এখানে আমি তোমার সাথে পুরোপুরি একমত। | I completely agree with you there.
+v widersprechen | ভীডারশপ্রেখেন | দ্বিমত করা, বিরোধিতা করা | to contradict, to disagree | widerspreche, widersprichst, widerspricht, widersprechen, widersprecht, widersprechen | widersprochen
+= Da muss ich Ihnen leider widersprechen. | দুঃখিত, এখানে আমাকে আপনার সাথে দ্বিমত করতে হচ্ছে। | I'm afraid I have to disagree with you there.
+v überzeugen | ঊবারৎসয়গেন | রাজি করানো, বিশ্বাস করানো | to convince | überzeuge, überzeugst, überzeugt, überzeugen, überzeugt, überzeugen | überzeugt
+= Dein Argument hat mich überzeugt. | তোমার যুক্তি আমাকে বিশ্বাস করিয়েছে। | Your argument has convinced me.
+v vorschlagen | ফোরশ্লাগেন | প্রস্তাব করা | to suggest | schlage vor, schlägst vor, schlägt vor, schlagen vor, schlagt vor, schlagen vor | vorgeschlagen
+= Ich schlage vor, dass wir zuerst die Preise vergleichen. | আমি প্রস্তাব করছি, আমরা আগে দামগুলো তুলনা করি। | I suggest that we compare the prices first.
+v vergleichen | ফেয়ারগ্লাইশেন | তুলনা করা | to compare | vergleiche, vergleichst, vergleicht, vergleichen, vergleicht, vergleichen | verglichen
+= Man kann das Leben in Dhaka nicht mit dem Leben in Bonn vergleichen. | ঢাকার জীবনকে বনের জীবনের সাথে তুলনা করা যায় না। | You can't compare life in Dhaka with life in Bonn.
+v sich etwas vorstellen | জিশ এটভাস ফোরশটেলেন | কিছু কল্পনা করা | to imagine something | stelle mir vor, stellst dir vor, stellt sich vor, stellen uns vor, stellt euch vor, stellen sich vor | vorgestellt
+= Ich kann mir gut vorstellen, auf dem Land zu leben. | গ্রামে থাকার কথা আমি ভালোভাবে কল্পনা করতে পারি। | I can easily imagine living in the countryside.
+o সাথে Dativ: ich stelle mir vor। (Akkusativ-এ 'sich vorstellen' মানে পরিচয় দেওয়া।) | With the dative: ich stelle mir vor. (With the accusative, 'sich vorstellen' means to introduce yourself.)
+v diskutieren | ডিস্কুটীরেন | আলোচনা করা, তর্ক করা | to discuss | diskutiere, diskutierst, diskutiert, diskutieren, diskutiert, diskutieren | diskutiert
+= Im Kurs haben wir lange über das Thema Arbeit diskutiert. | কোর্সে আমরা কাজ বিষয়টা নিয়ে অনেকক্ষণ আলোচনা করেছি। | In the course we discussed the topic of work for a long time.
+o 'Was meinst du?' (তোমার কী মনে হয়?) — এটাও আলোচনায় খুব কাজে লাগে। | 'Was meinst du?' (What do you think?) is also very useful in discussions.
+v halten von | হাল্টেন ফোন | (কোনো বিষয়ে) মত রাখা | to think of | halte, hältst, hält, halten, haltet, halten | gehalten
+= Was hältst du von der neuen Regel? | নতুন নিয়মটা সম্পর্কে তোমার মত কী? | What do you think of the new rule?
+v sich streiten | জিশ শট্রাইটেন | ঝগড়া করা | to argue, to quarrel | streite mich, streitest dich, streitet sich, streiten uns, streitet euch, streiten sich | gestritten
+= Meine Geschwister streiten sich oft über das Fernsehen. | আমার ভাইবোনেরা প্রায়ই টিভি নিয়ে ঝগড়া করে। | My siblings often argue about the TV.
+v sich lohnen | জিশ লোনেন | লাভজনক হওয়া, মূল্য থাকা | to be worth it | lohne mich, lohnst dich, lohnt sich, lohnen uns, lohnt euch, lohnen sich | gelohnt
+= Ein Sprachkurs lohnt sich immer. | ভাষা কোর্স সবসময়ই লাভজনক। | A language course is always worth it.
+d eigentlich | আইগেন্টলিশ | আসলে | actually
+= Eigentlich wollte ich heute zu Hause bleiben. | আসলে আমি আজ বাসায় থাকতে চেয়েছিলাম। | Actually I wanted to stay at home today.
+d außerdem | আউসারডেম | তাছাড়া | besides, in addition
+= Die Wohnung ist günstig, außerdem ist sie nah an der Arbeit. | বাসাটা সস্তা, তাছাড়া কাজের জায়গার কাছে। | The flat is cheap; besides, it's close to work.
+
+#L vocab
+T শব্দ: আলোচনার আরও শব্দ | Words: more words for discussions
+n die Verbindung | ডি ফেয়ারবিন্ডুং | সংযোগ, যোগাযোগ ব্যবস্থা | connection, transport link | f | die Verbindungen
+= Von hier gibt es eine gute Verbindung nach Köln. | এখান থেকে কোলনে যাওয়ার ভালো সংযোগ আছে। | From here there is a good connection to Cologne.
+n das Verbot | ডাস ফেয়ারবোট | নিষেধাজ্ঞা | ban | n | die Verbote
+= In der Schule gibt es ein Verbot für Handys. | স্কুলে মোবাইলের ওপর নিষেধাজ্ঞা আছে। | At school there is a ban on phones.
+v fragen | ফ্রাগেন | জিজ্ঞেস করা | to ask | frage, fragst, fragt, fragen, fragt, fragen | gefragt
+= Die Kinder fragen viel, wenn sie etwas nicht verstehen. | বাচ্চারা কিছু না বুঝলে অনেক প্রশ্ন করে। | Children ask a lot when they don't understand something.
+v verkaufen | ফেয়ারকাউফেন | বিক্রি করা | to sell | verkaufe, verkaufst, verkauft, verkaufen, verkauft, verkaufen | verkauft
+= Wir verkaufen unser altes Auto. | আমরা আমাদের পুরোনো গাড়িটা বিক্রি করছি। | We are selling our old car.
+a verschieden | ফেয়ারশীডেন | বিভিন্ন, আলাদা | different, various
+= In unserem Kurs sind Menschen aus verschiedenen Ländern. | আমাদের কোর্সে বিভিন্ন দেশের মানুষ আছে। | In our course there are people from different countries.
+a persönlich | পের্জ্যোনলিশ | ব্যক্তিগত, নিজে | personal(ly)
+= Ich möchte persönlich mit dem Chef sprechen. | আমি নিজে বসের সাথে কথা বলতে চাই। | I would like to speak to the boss personally.
+a unbekannt | উনবেকান্ট | অচেনা, অজানা | unknown
+= Ich gebe unbekannten Personen nie mein Passwort. | অচেনা মানুষকে আমি কখনো আমার পাসওয়ার্ড দিই না। | I never give my password to unknown people.
+d selten | জেল্টেন | কদাচিৎ, খুব কম | rarely
+= Ich esse nur selten Fleisch. | আমি খুব কমই মাংস খাই। | I only rarely eat meat.
+d öfter | অ্যোফটার | আরও প্রায়ই | more often
+= Ich möchte öfter Deutsch sprechen. | আমি আরও প্রায়ই জার্মান বলতে চাই। | I want to speak German more often.
+x beide | বাইডে | দুজনেই, দুটোই | both
+= Wir arbeiten beide im Krankenhaus. | আমরা দুজনেই হাসপাতালে কাজ করি। | We both work in the hospital.
+x niemand | নীমান্ট | কেউ না | nobody
+= Am Sonntag war niemand im Büro. | রবিবার অফিসে কেউ ছিল না। | Nobody was in the office on Sunday.
+
+#L phrases
+T বাক্যাংশ: একমত, দ্বিমত, প্রস্তাব | Phrases: agreeing, disagreeing, suggesting
+p Meiner Meinung nach … | মাইনার মাইনুং নাখ … | আমার মতে … | In my opinion …
+= Meiner Meinung nach ist das Leben auf dem Land gesünder. | আমার মতে গ্রামের জীবন বেশি স্বাস্থ্যকর। | In my opinion life in the countryside is healthier.
+p Da bin ich ganz deiner Meinung. | ডা বিন ইশ গান্ৎস ডাইনার মাইনুং | এখানে আমি তোমার সাথে পুরোপুরি একমত। | I completely agree with you there.
+= Da bin ich ganz deiner Meinung, die Preise sind zu hoch. | এখানে আমি তোমার সাথে পুরোপুরি একমত, দাম খুব বেশি। | I completely agree with you there; the prices are too high.
+p Das sehe ich anders. | ডাস জেয়ে ইশ আন্ডার্স | আমি এটা অন্যভাবে দেখি। | I see that differently.
+= Das sehe ich anders, die Stadt hat auch viele Vorteile. | আমি এটা অন্যভাবে দেখি, শহরেরও অনেক সুবিধা আছে। | I see that differently; the city also has many advantages.
+p Da hast du recht, aber … | ডা হাস্ট ডু রেশট, আবার … | এখানে তুমি ঠিক, কিন্তু … | You're right there, but …
+= Da hast du recht, aber auf dem Land gibt es wenig Arbeit. | এখানে তুমি ঠিক, কিন্তু গ্রামে কাজ কম। | You're right there, but there is little work in the countryside.
+p Wie wäre es, wenn … | ভী ভেয়ারে এস, ভেন … | যদি … তাহলে কেমন হয়? | How about if …
+= Wie wäre es, wenn wir am Wochenende zusammen kochen? | সপ্তাহান্তে আমরা একসাথে রান্না করলে কেমন হয়? | How about if we cook together at the weekend?
+p An deiner Stelle würde ich … | আন ডাইনার শটেলে ভ্যুর্ডে ইশ … | তোমার জায়গায় আমি হলে … | If I were you, I would …
+= An deiner Stelle würde ich zuerst mit dem Chef sprechen. | তোমার জায়গায় আমি হলে আগে বসের সাথে কথা বলতাম। | If I were you, I would talk to the boss first.
+p Das kommt darauf an. | ডাস কম্ট ডারাউফ আন | সেটা নির্ভর করে। | It depends.
+= Ob ich umziehe? Das kommt darauf an, wo ich Arbeit finde. | আমি বাসা বদলাব কিনা? সেটা নির্ভর করে কোথায় কাজ পাই তার ওপর। | Whether I'll move? It depends on where I find work.
+p Ich bin dafür. / Ich bin dagegen. | ইশ বিন ডাফ্যুর / ইশ বিন ডাগেগেন | আমি পক্ষে। / আমি বিপক্ষে। | I'm for it. / I'm against it.
+= Ein Verbot für Handys in der Schule? Ich bin dafür. | স্কুলে মোবাইল নিষেধ? আমি পক্ষে। | A ban on phones at school? I'm for it.
+p Das ist ein wichtiger Punkt. | ডাস ইস্ট আইন ভিশটিগার পুঙ্কট | এটা একটা জরুরি বিষয়। | That's an important point.
+= Das ist ein wichtiger Punkt, den wir nicht vergessen dürfen. | এটা একটা জরুরি বিষয়, যা আমরা ভুলতে পারি না। | That's an important point that we mustn't forget.
+p Lass uns einen Kompromiss finden. | লাস উন্স আইনেন কোম্প্রোমিস ফিন্ডেন | চলো একটা আপসে আসি। | Let's find a compromise.
+= Wir haben verschiedene Meinungen. Lass uns einen Kompromiss finden. | আমাদের মত আলাদা। চলো একটা আপসে আসি। | We have different opinions. Let's find a compromise.
+
+#L sentences
+T বাক্য: পরামর্শ আর প্রস্তাব | Sentences: advice and suggestions
+s Du solltest mehr Pausen machen. | ডু জোল্টেস্ট মেয়ার পাউজেন মাখেন | তোমার আরও বেশি বিরতি নেওয়া উচিত। | You should take more breaks.
+= Du arbeitest zu viel. Du solltest mehr Pausen machen. | তুমি খুব বেশি কাজ করো। তোমার আরও বেশি বিরতি নেওয়া উচিত। | You work too much. You should take more breaks.
+s Wir könnten zusammen einen Plan machen. | ভীর ক্যোন্টেন ৎসুজামেন আইনেন প্লান মাখেন | আমরা একসাথে একটা পরিকল্পনা করতে পারি। | We could make a plan together.
+= Wir könnten am Montag zusammen einen Plan für das Fest machen. | আমরা সোমবার একসাথে উৎসবের একটা পরিকল্পনা করতে পারি। | We could make a plan for the celebration together on Monday.
+s Würden Sie mir bitte helfen? | ভ্যুর্ডেন জি মীর বিটে হেল্ফেন | দয়া করে আমাকে সাহায্য করবেন? | Would you help me, please?
+= Würden Sie mir bitte beim Ausfüllen des Formulars helfen? | দয়া করে ফর্মটা পূরণ করতে আমাকে সাহায্য করবেন? | Would you help me fill in the form, please?
+s Ich hätte gern mehr Zeit für meine Familie. | ইশ হেটে গের্ন মেয়ার ৎসাইট ফ্যুর মাইনে ফামীলিয়ে | আমি পরিবারের জন্য আরও সময় পেতে চাই। | I would like more time for my family.
+= Ich hätte gern mehr Zeit für meine Familie, aber ich arbeite sechs Tage pro Woche. | আমি পরিবারের জন্য আরও সময় পেতে চাই, কিন্তু সপ্তাহে ছয় দিন কাজ করি। | I would like more time for my family, but I work six days a week.
+s Es wäre besser, wenn wir früher losfahren. | এস ভেয়ারে বেসার, ভেন ভীর ফ্র্যুয়ার লোসফারেন | আমরা আগে রওনা দিলে ভালো হতো। | It would be better if we set off earlier.
+= Es wäre besser, wenn wir früher losfahren, sonst stehen wir im Stau. | আমরা আগে রওনা দিলে ভালো হতো, নইলে যানজটে আটকাব। | It would be better if we set off earlier; otherwise we'll be stuck in traffic.
+s In der Stadt ist das Leben teurer, aber interessanter. | ইন ডের শটাট ইস্ট ডাস লেবেন টয়রার, আবার ইন্টেরেসান্টার | শহরে জীবন বেশি খরচের, তবে বেশি মজার। | Life in the city is more expensive but more interesting.
+= In der Stadt ist das Leben teurer, aber auch interessanter als auf dem Land. | শহরে জীবন গ্রামের চেয়ে বেশি খরচের, তবে বেশি মজারও। | Life in the city is more expensive but also more interesting than in the countryside.
+s Viele Leute sind der Meinung, dass Kinder zu wenig draußen spielen. | ফীলে লয়টে জিন্ড ডের মাইনুং, ডাস কিন্ডার ৎসু ভেনিশ ড্রাউসেন শপীলেন | অনেকের মত, বাচ্চারা বাইরে খুব কম খেলে। | Many people think that children play outside too little.
+= Viele Leute sind der Meinung, dass Kinder heute zu wenig draußen spielen. | অনেকের মত, আজকাল বাচ্চারা বাইরে খুব কম খেলে। | Many people think that children today play outside too little.
+s Ich gebe zu, dass das schwierig ist. | ইশ গেবে ৎসু, ডাস ডাস শ্ভীরিশ ইস্ট | আমি মানছি যে এটা কঠিন। | I admit that this is difficult.
+= Ich gebe zu, dass das schwierig ist, trotzdem sollten wir es versuchen. | আমি মানছি যে এটা কঠিন, তবুও আমাদের চেষ্টা করা উচিত। | I admit that this is difficult; nevertheless we should try.
+
+#L grammar
+T ব্যাকরণ: Konjunktiv II — পরামর্শ, প্রস্তাব আর ভদ্রতা | Grammar: Konjunktiv II — advice, suggestions and politeness
+EB ১) Konjunktiv II দিয়ে আমরা বাস্তব নয় এমন বা ভদ্র কথা বলি। সবচেয়ে সহজ রূপ: würde + Infinitiv (শেষে): Ich würde gern reisen। (আমি ভ্রমণ করতে চাইতাম।) রূপ: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden।
+EB ২) কয়েকটা ক্রিয়ার নিজস্ব রূপ বেশি ব্যবহার হয়: sein → wäre, haben → hätte, können → könnte, müssen → müsste, sollen → sollte, dürfen → dürfte। এদের সাথে würde লাগে না।
+EB ৩) পরামর্শ: Du solltest … / An deiner Stelle würde ich …। প্রস্তাব: Wir könnten … / Wie wäre es, wenn …?
+EB ৪) ভদ্র অনুরোধ: Könnten Sie …? Würden Sie …? Hätten Sie …? — 'Können Sie' থেকে অনেক বেশি বিনীত শোনায়।
+EB ৫) ইচ্ছা: Ich hätte gern … / Ich würde gern …। দোকান, অফিস আর ফোনে এগুলোই সবচেয়ে স্বাভাবিক।
+EE 1) Konjunktiv II is used for things that are not real and for polite speech. The easiest form is würde + infinitive (at the end): Ich würde gern reisen. (I would like to travel.) Forms: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden.
+EE 2) Some verbs mostly use their own form: sein → wäre, haben → hätte, können → könnte, müssen → müsste, sollen → sollte, dürfen → dürfte. They don't need würde.
+EE 3) Advice: Du solltest … / An deiner Stelle würde ich …. Suggestions: Wir könnten … / Wie wäre es, wenn …?
+EE 4) Polite requests: Könnten Sie …? Würden Sie …? Hätten Sie …? — they sound much more polite than 'Können Sie'.
+EE 5) Wishes: Ich hätte gern … / Ich würde gern …. These are the most natural forms in shops, offices and on the phone.
+TB  ; werden ; haben ; sein ; können
+TB ich ; würde ; hätte ; wäre ; könnte
+TB du ; würdest ; hättest ; wärst ; könntest
+TB er/sie/es ; würde ; hätte ; wäre ; könnte
+TB wir ; würden ; hätten ; wären ; könnten
+TB sie/Sie ; würden ; hätten ; wären ; könnten
+p würde + Infinitiv | ভ্যুর্ডে + ইনফিনিটিফ | würde আর বাক্যের শেষে মূল ক্রিয়া | würde with the main verb at the end
+= Ich würde gern einen Kurs in Buchhaltung machen. | আমি হিসাবরক্ষণের একটা কোর্স করতে চাইতাম। | I would like to do a course in bookkeeping.
+p du solltest … | ডু জোল্টেস্ট … | পরামর্শ: তোমার … উচিত | advice: you should …
+= Du solltest öfter mit deinen Kollegen Deutsch sprechen. | তোমার সহকর্মীদের সাথে আরও বেশি জার্মান বলা উচিত। | You should speak German with your colleagues more often.
+p wir könnten … | ভীর ক্যোন্টেন … | প্রস্তাব: আমরা … পারি | suggestion: we could …
+= Wir könnten am Sonntag in den Park gehen. | আমরা রবিবার পার্কে যেতে পারি। | We could go to the park on Sunday.
+p Könnten Sie …? | ক্যোন্টেন জি …? | ভদ্র অনুরোধ: আপনি কি … পারবেন? | polite request: could you …?
+= Könnten Sie mir sagen, wo das Bürgeramt ist? | আপনি কি বলতে পারবেন, নাগরিক অফিসটা কোথায়? | Could you tell me where the citizens' office is?
+p Hätten Sie …? | হেটেন জি …? | ভদ্র প্রশ্ন: আপনার কাছে কি … আছে? | polite question: would you have …?
+= Hätten Sie morgen Vormittag einen Termin frei? | কাল সকালে কি আপনার একটা সময় খালি আছে? | Would you have an appointment free tomorrow morning?
+p Es wäre schön, wenn … | এস ভেয়ারে শ্যোন, ভেন … | … হলে ভালো হতো | it would be nice if …
+= Es wäre schön, wenn du am Wochenende kommst. | তুমি সপ্তাহান্তে এলে ভালো হতো। | It would be nice if you came at the weekend.
+X gap grammar | Konjunktiv II লিখুন (sollen, du)। | Write the Konjunktiv II (sollen, du). | পরামর্শে du solltest। | For advice: du solltest. | Du ___ mehr Wasser trinken. | solltest
+X gap grammar | Konjunktiv II লিখুন (haben, ich)। | Write the Konjunktiv II (haben, ich). | ইচ্ছা: ich hätte gern। | Wish: ich hätte gern. | Ich ___ gern ein Glas Wasser. | hätte
+X mcq grammar | সবচেয়ে ভদ্র অনুরোধ কোনটা? | Which is the most polite request? | Könnten Sie … বিনীত। | Könnten Sie … is polite. |  | Machen Sie das Fenster zu! ;; Könnten Sie bitte das Fenster schließen? ;; Fenster zu! | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | würde (২ নম্বর স্থানে) + reisen (শেষে)। | würde (position 2) + reisen (at the end). | An deiner Stelle würde ich mehr reisen.
+
+#L reading
+T পড়া: পাঠকের চিঠি — শহর না গ্রাম? | Reading: readers' letters — city or countryside?
+RT Thema der Woche: Wo lebt man besser – in der Stadt oder auf dem Land?
+RT Tanvir, 31, Pflegefachkraft in Frankfurt: „Für mich ist die Stadt ideal. Ich arbeite im Schichtdienst, und die U-Bahn fährt auch nachts. Außerdem gibt es hier Geschäfte mit Lebensmitteln aus Bangladesch und eine große Gemeinde. Natürlich sind die Mieten sehr hoch. Ich würde gern eine größere Wohnung haben, aber die könnte ich nicht bezahlen.“
+RT Petra, 45, Lehrerin in einem Dorf bei Kassel: „Ich bin vor zehn Jahren aufs Land gezogen und habe es nie bereut. Meine Kinder können draußen spielen, und wir kennen alle Nachbarn. Ein Nachteil ist der Bus: Er fährt nur jede Stunde, deshalb braucht man ein Auto. Wenn junge Leute mich fragen, sage ich: Probiert es aus!“
+RT Ali, 23, Student in Leipzig: „Ich verstehe beide Seiten. Im Moment brauche ich die Stadt wegen der Uni und der Jobs. Aber wenn ich später Kinder habe, könnte ich mir gut vorstellen, in einer kleinen Stadt zu leben – nicht zu groß, nicht zu klein.“
+RB এই সপ্তাহের বিষয়: কোথায় থাকা ভালো – শহরে না গ্রামে?
+RB তানভীর, ৩১, ফ্রাঙ্কফুর্টে নার্স: „আমার জন্য শহরই আদর্শ। আমি শিফটে কাজ করি, আর উ-বান রাতেও চলে। তাছাড়া এখানে বাংলাদেশি খাবারের দোকান আর একটা বড় কমিউনিটি আছে। অবশ্য ভাড়া খুব বেশি। আমি একটা বড় বাসা চাইতাম, কিন্তু সেটার ভাড়া দিতে পারতাম না।“
+RB পেত্রা, ৪৫, কাসেলের কাছে এক গ্রামের শিক্ষিকা: „দশ বছর আগে আমি গ্রামে চলে এসেছি, আর কখনো আফসোস করিনি। আমার বাচ্চারা বাইরে খেলতে পারে, আর আমরা সব প্রতিবেশীকে চিনি। একটা অসুবিধা হলো বাস: এটা শুধু প্রতি ঘণ্টায় চলে, তাই গাড়ি লাগে। তরুণরা আমাকে জিজ্ঞেস করলে আমি বলি: চেষ্টা করে দেখো!“
+RB আলী, ২৩, লাইপজিগে ছাত্র: „আমি দুই পক্ষই বুঝি। এখন বিশ্ববিদ্যালয় আর কাজের জন্য আমার শহর দরকার। কিন্তু পরে বাচ্চা হলে আমি একটা ছোট শহরে থাকার কথা ভালোভাবে কল্পনা করতে পারি – খুব বড়ও না, খুব ছোটও না।“
+RE Topic of the week: where is life better – in the city or in the countryside?
+RE Tanvir, 31, nurse in Frankfurt: "For me the city is ideal. I work shifts, and the underground runs at night too. There are also shops with food from Bangladesh and a large community here. Of course the rents are very high. I would like a bigger flat, but I couldn't afford it."
+RE Petra, 45, teacher in a village near Kassel: "I moved to the countryside ten years ago and have never regretted it. My children can play outside, and we know all the neighbours. One disadvantage is the bus: it only runs once an hour, so you need a car. When young people ask me, I say: try it!"
+RE Ali, 23, student in Leipzig: "I understand both sides. At the moment I need the city because of university and jobs. But when I have children later, I can well imagine living in a small town – not too big, not too small."
+n das Dorf | ডাস ডোর্ফ | গ্রাম | village | n | die Dörfer
+= Meine Großeltern leben in einem kleinen Dorf bei Sylhet. | আমার দাদা-দাদি সিলেটের কাছে একটা ছোট গ্রামে থাকেন। | My grandparents live in a small village near Sylhet.
+n die Gemeinde | ডি গেমাইন্ডে | সম্প্রদায়, কমিউনিটি; পৌর এলাকা | community; municipality | f | die Gemeinden
+= Die bengalische Gemeinde in Berlin ist sehr groß. | বার্লিনের বাঙালি কমিউনিটি খুব বড়। | The Bengali community in Berlin is very big.
+v bereuen | বেরয়েন | আফসোস করা | to regret | bereue, bereust, bereut, bereuen, bereut, bereuen | bereut
+= Ich habe den Umzug nach Deutschland nie bereut. | জার্মানিতে আসা নিয়ে আমি কখনো আফসোস করিনি। | I have never regretted moving to Germany.
+v ausprobieren | আউসপ্রোবীরেন | চেষ্টা করে দেখা | to try out | probiere aus, probierst aus, probiert aus, probieren aus, probiert aus, probieren aus | ausprobiert
+= Ich möchte gern das neue Restaurant ausprobieren. | আমি নতুন রেস্তোরাঁটা চেখে দেখতে চাই। | I'd like to try out the new restaurant.
+X tf reading | তানভীর বড় বাসায় থাকেন। | Tanvir lives in a big flat. | Ich würde gern eine größere Wohnung haben, aber die könnte ich nicht bezahlen — তাঁর বড় বাসা নেই। | He would like a bigger flat but can't afford it. | false
+X mcq reading | পেত্রার মতে গ্রামের অসুবিধা কী? | According to Petra, what is the disadvantage of the countryside? | Der Bus fährt nur jede Stunde — তাই গাড়ি লাগে। | The bus only runs once an hour, so you need a car. |  | Die Nachbarn sind unfreundlich. ;; Der Bus fährt selten, man braucht ein Auto. ;; Die Mieten sind hoch. | 1
+X mcq reading | আলী ভবিষ্যতে কোথায় থাকার কথা ভাবেন? | Where does Ali imagine living in the future? | in einer kleinen Stadt = ছোট শহরে। | in einer kleinen Stadt = in a small town. |  | in einer Großstadt ;; in einem Dorf ;; in einer kleinen Stadt | 2
+
+#L listening
+T শোনা: পরিবারের আলোচনা — ছুটি কোথায়? | Listening: a family discussion — where to go on holiday?
+SL A | Ich finde, wir sollten diesen Sommer nach Bangladesch fliegen. Oma und Opa haben wir seit drei Jahren nicht gesehen. | আমার মনে হয়, এই গ্রীষ্মে আমাদের বাংলাদেশে যাওয়া উচিত। তিন বছর ধরে আমরা দাদা-দাদিকে দেখিনি। | I think we should fly to Bangladesh this summer. We haven't seen Grandma and Grandpa for three years.
+SL B | Da hast du recht, aber die Flüge sind im Sommer sehr teuer. Und es ist Regenzeit. | এখানে তুমি ঠিক, কিন্তু গ্রীষ্মে ফ্লাইট খুব দামি। আর তখন বর্ষাকাল। | You're right, but flights are very expensive in summer. And it's the rainy season.
+SL A | Wie wäre es dann mit Dezember? Da ist das Wetter angenehm. | তাহলে ডিসেম্বর হলে কেমন হয়? তখন আবহাওয়া আরামদায়ক। | Then how about December? The weather is pleasant then.
+SL B | Im Dezember habe ich aber nur eine Woche Urlaub. Das lohnt sich für so eine weite Reise nicht. | কিন্তু ডিসেম্বরে আমার মাত্র এক সপ্তাহ ছুটি। এত দূরের যাত্রার জন্য এটা পোষায় না। | But in December I only have one week off. That isn't worth it for such a long journey.
+SL A | Und wenn du zwei Wochen nimmst und eine Woche unbezahlten Urlaub dazu? | আর যদি দুই সপ্তাহ নাও, সাথে এক সপ্তাহ বিনা বেতনে ছুটি? | And what if you take two weeks plus one week of unpaid leave?
+SL B | Hm, das könnte ich meinen Chef fragen. Gut, das ist ein Kompromiss: Wir fliegen im Dezember, für drei Wochen. | হুম, এটা বসকে জিজ্ঞেস করতে পারি। ঠিক আছে, এটা একটা আপস: আমরা ডিসেম্বরে যাব, তিন সপ্তাহের জন্য। | Hm, I could ask my boss. OK, that's a compromise: we'll fly in December, for three weeks.
+n die Regenzeit | ডি রেগেনৎসাইট | বর্ষাকাল | rainy season | f | die Regenzeiten
+= In Bangladesch beginnt die Regenzeit im Sommer. | বাংলাদেশে বর্ষাকাল গ্রীষ্মে শুরু হয়। | In Bangladesh the rainy season starts in summer.
+a angenehm | আনগেনেম | আরামদায়ক, মনোরম | pleasant
+= Im Frühling ist das Wetter sehr angenehm. | বসন্তে আবহাওয়া খুব মনোরম। | In spring the weather is very pleasant.
+a unbezahlt | উনবেৎসাল্ট | বিনা বেতনের | unpaid
+= Ich nehme eine Woche unbezahlten Urlaub. | আমি এক সপ্তাহ বিনা বেতনে ছুটি নিচ্ছি। | I am taking a week of unpaid leave.
+X listen_mcq listening | শুনুন: গ্রীষ্মে যেতে না চাওয়ার একটা কারণ কী? | Listen: what is one reason not to go in summer? | die Flüge sind im Sommer sehr teuer। | Flights are very expensive in summer. | Da hast du recht, aber die Flüge sind im Sommer sehr teuer. Und es ist Regenzeit. | Es ist zu kalt. ;; Die Flüge sind teuer. ;; Die Großeltern sind nicht da. | 1
+X listen_mcq listening | শুনুন: ডিসেম্বরে বাবার কত দিন ছুটি আছে? | Listen: how much holiday does he have in December? | nur eine Woche Urlaub। | only one week. | Im Dezember habe ich aber nur eine Woche Urlaub. Das lohnt sich für so eine weite Reise nicht. | eine Woche ;; zwei Wochen ;; drei Wochen | 0
+X listen_mcq listening | শুনুন: শেষে তারা কী ঠিক করল? | Listen: what do they decide in the end? | Wir fliegen im Dezember, für drei Wochen। | We fly in December for three weeks. | Gut, das ist ein Kompromiss: Wir fliegen im Dezember, für drei Wochen. | im Sommer, zwei Wochen ;; im Dezember, drei Wochen ;; gar nicht | 1
+
+#L writing
+T লেখা: বন্ধুকে পরামর্শ | Writing: advice for a friend
+K আপনার বন্ধু মিনা লিখেছেন: „আমি ঠিক করতে পারছি না — বার্লিনে একটা ভালো চাকরি পেয়েছি, কিন্তু আমার পরিবার মিউনিখে। কী করব?“ তাঁকে উত্তর লিখুন (৭০–৯০ শব্দ): তাঁর অবস্থা বুঝেছেন বলুন, দুই দিকের সুবিধা-অসুবিধা লিখুন, আর Konjunktiv II দিয়ে পরামর্শ দিন (An deiner Stelle würde ich … / Du könntest …)। | Your friend Mina writes: "I can't decide — I've got a good job in Berlin, but my family is in Munich. What should I do?" Write a reply (70–90 words): show you understand, list pros and cons of both sides, and give advice with Konjunktiv II (An deiner Stelle würde ich … / Du könntest …).
+M 70
+CK liebe; lieber; hallo | সম্বোধন দিয়েছেন | You used a greeting
+CK verstehe; schwierig; schwere entscheidung | বোঝার কথা বলেছেন | You showed you understand
+CK vorteil; nachteil; einerseits; andererseits | সুবিধা/অসুবিধা লিখেছেন | You wrote about pros and cons
+CK an deiner stelle würde ich; du könntest; du solltest; würde ich | Konjunktiv II দিয়ে পরামর্শ দিয়েছেন | You gave advice with Konjunktiv II
+CK grüße; bis bald; alles gute | সমাপ্তি দিয়েছেন | You closed the message
+MO Liebe Mina, ich verstehe dich gut, das ist eine schwere Entscheidung. Einerseits ist die Stelle in Berlin eine große Chance für deine Karriere, und du würdest mehr verdienen. Andererseits ist deine Familie in München, und am Anfang wärst du in Berlin ziemlich allein. An deiner Stelle würde ich die Stelle trotzdem annehmen. Du könntest jeden Monat nach Hause fahren, mit dem Zug dauert es nur vier Stunden. Und wenn es dir nicht gefällt, kannst du später zurück. Alles Gute und viele Grüße, Sumi | প্রিয় মিনা, আমি তোমাকে ভালো বুঝি, এটা একটা কঠিন সিদ্ধান্ত। একদিকে বার্লিনের চাকরিটা তোমার ক্যারিয়ারের জন্য বড় সুযোগ, আর তুমি বেশি আয় করবে। অন্যদিকে তোমার পরিবার মিউনিখে, আর শুরুতে বার্লিনে তুমি বেশ একা থাকবে। তোমার জায়গায় আমি হলে তবুও চাকরিটা নিতাম। তুমি প্রতি মাসে বাড়ি যেতে পারো, ট্রেনে মাত্র চার ঘণ্টা লাগে। আর ভালো না লাগলে পরে ফিরে আসতে পারবে। শুভকামনা ও শুভেচ্ছা, সুমি | Dear Mina, I understand you well; it's a difficult decision. On the one hand the job in Berlin is a big chance for your career, and you would earn more. On the other hand your family is in Munich, and at first you would be quite alone in Berlin. If I were you, I would still take the job. You could go home every month; it only takes four hours by train. And if you don't like it, you can go back later. All the best and best wishes, Sumi
+s Das ist eine schwere Entscheidung. | ডাস ইস্ট আইনে শ্ভেরে এন্টশাইডুং | এটা একটা কঠিন সিদ্ধান্ত। | That's a difficult decision.
+= Ich verstehe dich gut, das ist eine schwere Entscheidung. | আমি তোমাকে ভালো বুঝি, এটা একটা কঠিন সিদ্ধান্ত। | I understand you well; that's a difficult decision.
+s An deiner Stelle würde ich die Stelle annehmen. | আন ডাইনার শটেলে ভ্যুর্ডে ইশ ডী শটেলে আননেমেন | তোমার জায়গায় আমি হলে চাকরিটা নিতাম। | If I were you, I would take the job.
+= An deiner Stelle würde ich die Stelle annehmen, so eine Chance kommt selten. | তোমার জায়গায় আমি হলে চাকরিটা নিতাম, এমন সুযোগ খুব কম আসে। | If I were you, I would take the job; a chance like that rarely comes.
+
+#L speaking
+T বলা: আলোচনায় অংশ নিন | Speaking: take part in a discussion
+K বিষয়: „স্কুলে কি মোবাইল নিষিদ্ধ করা উচিত?“ মাইক চেপে নিজের মত বলুন: অন্তত দুটো যুক্তি দিন, একটা বিপরীত যুক্তি মেনে নিন (Da hast du recht, aber …), আর শেষে একটা আপস বা প্রস্তাব দিন (Wir könnten … / Wie wäre es, wenn …)। | Topic: "Should phones be banned at school?" Hold the mic and give your opinion: at least two arguments, accept one counter-argument (Da hast du recht, aber …), and end with a compromise or suggestion (Wir könnten … / Wie wäre es, wenn …).
+CK meiner meinung nach; ich finde; ich bin dafür; ich bin dagegen | নিজের মত বলেছেন | You gave your opinion
+CK weil; denn; außerdem | যুক্তি দিয়েছেন | You gave reasons
+CK da hast du recht; das stimmt; das ist richtig | বিপরীত যুক্তি মেনেছেন | You accepted a counter-argument
+CK wir könnten; wie wäre es; man könnte; kompromiss | প্রস্তাব/আপস দিয়েছেন | You made a suggestion or compromise
+MO Meiner Meinung nach sollte man Handys im Unterricht verbieten, weil die Schüler sonst nicht aufpassen. Außerdem gibt es weniger Streit, wenn niemand Fotos machen kann. Da hast du recht, dass Eltern ihre Kinder manchmal erreichen müssen. Aber das geht auch über das Sekretariat. Wie wäre es mit einem Kompromiss? Wir könnten die Handys in der Pause erlauben und im Unterricht verbieten. | আমার মতে ক্লাসে মোবাইল নিষিদ্ধ করা উচিত, কারণ নইলে ছাত্রছাত্রীরা মনোযোগ দেয় না। তাছাড়া কেউ ছবি তুলতে না পারলে ঝগড়াও কম হয়। এখানে তুমি ঠিক যে মা-বাবার কখনো কখনো বাচ্চাদের সাথে যোগাযোগ করতে হয়। কিন্তু সেটা অফিসের মাধ্যমেও করা যায়। একটা আপস হলে কেমন হয়? বিরতিতে মোবাইল চলবে, ক্লাসে নিষেধ — এমনটা করতে পারি। | In my opinion phones should be banned in lessons, because otherwise pupils don't pay attention. Also there are fewer quarrels if nobody can take photos. You're right that parents sometimes need to reach their children. But that also works through the school office. How about a compromise? We could allow phones during breaks and ban them in lessons.
+s Ich bin dafür, weil die Schüler sonst nicht aufpassen. | ইশ বিন ডাফ্যুর, ভাইল ডী শ্যুলার জোন্স্ট নিশট আউফপাসেন | আমি পক্ষে, কারণ নইলে ছাত্রছাত্রীরা মনোযোগ দেয় না। | I'm for it because otherwise the pupils don't pay attention.
+= Ich bin für das Verbot, weil die Schüler sonst im Unterricht nicht aufpassen. | আমি নিষেধের পক্ষে, কারণ নইলে ছাত্রছাত্রীরা ক্লাসে মনোযোগ দেয় না। | I'm for the ban because otherwise the pupils don't pay attention in class.
+s Wie wäre es mit einem Kompromiss? | ভী ভেয়ারে এস মিট আইনেম কোম্প্রোমিস | একটা আপস হলে কেমন হয়? | How about a compromise?
+= Wir haben beide gute Argumente. Wie wäre es mit einem Kompromiss? | আমাদের দুজনেরই ভালো যুক্তি আছে। একটা আপস হলে কেমন হয়? | We both have good arguments. How about a compromise?
+
+#TEST
+X mcq vocab | 'der Nachteil' মানে কী? | What does 'der Nachteil' mean? | Nachteil = খারাপ দিক; বিপরীত: Vorteil। | Nachteil = disadvantage; opposite: Vorteil. |  | অসুবিধা / disadvantage ;; সমাধান / solution ;; প্রস্তাব / suggestion | 0
+X mcq vocab | 'Das sehe ich anders.' মানে কী? | What does 'Das sehe ich anders.' mean? | ভদ্রভাবে দ্বিমত। | A polite way to disagree. |  | আমি একমত। / I agree. ;; আমি অন্যভাবে দেখি। / I see it differently. ;; আমি দেখতে পাচ্ছি না। / I can't see. | 1
+X mcq vocab | 'sich lohnen' মানে কী? | What does 'sich lohnen' mean? | sich lohnen = মূল্য থাকা, পোষানো। | sich lohnen = to be worth it. |  | মূল্য থাকা / to be worth it ;; ঝগড়া করা / to argue ;; তুলনা করা / to compare | 0
+X gap grammar | Konjunktiv II লিখুন (können, wir)। | Write the Konjunktiv II (können, wir). | প্রস্তাব: wir könnten। | Suggestion: wir könnten. | Wir ___ am Samstag ins Kino gehen. | könnten
+X gap grammar | Konjunktiv II লিখুন (sein, es)। | Write the Konjunktiv II (sein, es). | es wäre … | es wäre … | Es ___ besser, wenn wir den Zug nehmen. | wäre
+X mcq grammar | 'An deiner Stelle ___ ich mit dem Arzt sprechen.' | 'An deiner Stelle ___ ich mit dem Arzt sprechen.' | würde + Infinitiv (sprechen) শেষে। | würde + infinitive (sprechen) at the end. |  | werde ;; würde ;; wurde | 1
+X mcq grammar | কোনটা পরামর্শ? | Which one is advice? | du solltest = তোমার উচিত। | du solltest = you should. |  | Du solltest früher schlafen gehen. ;; Du schläfst früh. ;; Du bist früh schlafen gegangen. | 0
+X mcq writing | দ্বিমত করার আগে অন্যের যুক্তি মেনে নিতে কী বলবেন? | What do you say to accept the other person's point before disagreeing? | Da hast du recht, aber … | Da hast du recht, aber … |  | Das ist falsch. ;; Da hast du recht, aber … ;; Egal. | 1
+X listen_mcq listening | শুনুন: মেয়েটা কী প্রস্তাব করছে? | Listen: what does she suggest? | Wir könnten zusammen kochen। | Wir könnten zusammen kochen. | Ich habe eine Idee: Wir könnten am Freitag zusammen kochen, statt ins Restaurant zu gehen. | ins Restaurant gehen ;; zusammen kochen ;; ins Kino gehen | 1
+X listen_mcq listening | শুনুন: লোকটা কেন শহরে থাকতে চায়? | Listen: why does the man want to live in the city? | wegen der Arbeit und der guten Verbindungen। | because of work and good transport. | Ich bleibe lieber in der Stadt, wegen der Arbeit und der guten Verbindungen. | wegen der Natur ;; wegen der Arbeit und der Verbindungen ;; wegen der billigen Mieten | 1
+X tf reading | পড়ুন: '68 % der Befragten würden lieber auf dem Land leben, wenn sie dort Arbeit finden könnten.' — বেশির ভাগ মানুষ কাজ পেলে গ্রামে থাকতে চাইত। | Read: '68 % der Befragten würden lieber auf dem Land leben, wenn sie dort Arbeit finden könnten.' — Most people would rather live in the countryside if they could find work there. | ৬৮% = বেশির ভাগ। | 68 % = most. | true
+X mcq reading | পড়ুন: 'Lieber Kemal, an deiner Stelle würde ich nicht sofort kündigen. Sprich zuerst mit deinem Chef.' — পরামর্শ কী? | Read: 'Lieber Kemal, an deiner Stelle würde ich nicht sofort kündigen. Sprich zuerst mit deinem Chef.' — What is the advice? | আগে বসের সাথে কথা বলো, সাথে সাথে চাকরি ছেড়ো না। | Talk to the boss first; don't quit right away. |  | sofort kündigen ;; zuerst mit dem Chef sprechen ;; eine neue Stelle suchen | 1
+X type writing | জার্মানে লিখুন: 'তোমার আরও বেশি বিরতি নেওয়া উচিত।' | Write in German: 'You should take more breaks.' | du solltest + Infinitiv শেষে। | du solltest + infinitive at the end. | Du solltest mehr Pausen machen. ;; Du solltest mehr Pausen machen ;; Du solltest mehr Pause machen.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Könnten Sie … ভদ্র অনুরোধ, Infinitiv শেষে। | Könnten Sie … polite request, infinitive at the end. | Könnten Sie mir bitte helfen?

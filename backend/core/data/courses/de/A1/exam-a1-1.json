@@ -41,11 +41,11 @@
         "en": "Where is the milk in the supermarket?"
        },
        "options": [
+        "an der Kasse",
         "vorne rechts",
-        "hinten links",
-        "an der Kasse"
+        "hinten links"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "কর্মচারী বলেন „dort hinten links“ — পেছনে, বাঁ দিকে। Kasse কথোপকথনে নেই।",
         "en": "The worker says „dort hinten links“ — at the back on the left. The checkout is not mentioned."
@@ -61,11 +61,11 @@
         "en": "Which platform (Gleis) does the train to Hamburg leave from?"
        },
        "options": [
-        "Gleis 7",
         "Gleis 10",
-        "Gleis 15"
+        "Gleis 15",
+        "Gleis 7"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": {
         "bn": "„Von Gleis sieben“ = ৭ নম্বর প্ল্যাটফর্ম। দশ আর পনেরো হলো সময় (১০টা ১৫)।",
         "en": "„Von Gleis sieben“ = platform 7. Ten and fifteen are the time (10:15)."
@@ -101,11 +101,11 @@
         "en": "How much does Mina's German course cost per month?"
        },
        "options": [
+        "210 Euro",
         "112 Euro",
-        "120 Euro",
-        "210 Euro"
+        "120 Euro"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "hundertzwanzig = ১২০। জার্মানে zwanzig (২০) আর zwölf (১২) আলাদা খেয়াল করুন।",
         "en": "hundertzwanzig = 120. Note zwanzig (20) and zwölf (12) are different."
@@ -121,11 +121,11 @@
         "en": "What does the customer buy at the bakery?"
        },
        "options": [
-        "drei Brötchen und einen Tee",
         "zwei Brötchen und einen Kaffee",
-        "drei Brötchen und einen Kaffee"
+        "drei Brötchen und einen Kaffee",
+        "drei Brötchen und einen Tee"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": {
         "bn": "„Drei Brötchen und einen Kaffee“ — তিনটা রুটি আর একটা কফি। চা (Tee) চাওয়া হয়নি।",
         "en": "„Drei Brötchen und einen Kaffee“ — three rolls and a coffee. No tea was ordered."
@@ -141,11 +141,11 @@
         "en": "How many rooms (Zimmer) does the flat have?"
        },
        "options": [
-        "ein Zimmer",
         "zwei Zimmer",
-        "drei Zimmer"
+        "drei Zimmer",
+        "ein Zimmer"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": {
         "bn": "„Sie hat zwei Zimmer, eine Küche und ein Bad“ — দুটো রুম; রান্নাঘর আর বাথরুম আলাদা গোনা হয়।",
         "en": "„Sie hat zwei Zimmer, eine Küche und ein Bad“ — two rooms; kitchen and bathroom are counted separately."
@@ -241,11 +241,11 @@
         "en": "Listen to the voice message. What time does the course start on Monday?"
        },
        "options": [
+        "um elf Uhr",
         "um neun Uhr",
-        "um zehn Uhr",
-        "um elf Uhr"
+        "um zehn Uhr"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "„nicht um neun Uhr, er beginnt um zehn Uhr“ — ৯টায় নয়, ১০টায়। প্রথম শোনা সংখ্যাটাই সবসময় উত্তর নয়।",
         "en": "„nicht um neun Uhr, er beginnt um zehn Uhr“ — not at 9, at 10. The first number you hear is not always the answer."
@@ -261,11 +261,11 @@
         "en": "Listen to the voice message. What should Rafi bring?"
        },
        "options": [
+        "Brot",
         "Reis",
-        "Hähnchen",
-        "Brot"
+        "Hähnchen"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": {
         "bn": "„Kannst du bitte Reis mitbringen?“ — রাফি চাল আনবে। মুরগি (Hähnchen) তানভীর নিজে কিনবে।",
         "en": "„Kannst du bitte Reis mitbringen?“ — Rafi brings rice. Tanvir buys the chicken (Hähnchen) himself."
@@ -281,11 +281,11 @@
         "en": "Listen to the voice message. What should Mr Hossain do?"
        },
        "options": [
+        "eine E-Mail schreiben",
         "am Mittwoch in die Praxis kommen",
-        "die Praxis anrufen",
-        "eine E-Mail schreiben"
+        "die Praxis anrufen"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": {
         "bn": "„Bitte rufen Sie uns an“ = আমাদের ফোন করুন। বুধবারের অ্যাপয়েন্টমেন্ট বাতিল (geht leider nicht)।",
         "en": "„Bitte rufen Sie uns an“ = please call us. The Wednesday appointment does not work (geht leider nicht)."

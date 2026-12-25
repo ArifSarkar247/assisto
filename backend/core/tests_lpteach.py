@@ -13,6 +13,8 @@ Sample learners only (+8801711009NN); no owner account, no network, no AI."""
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 from datetime import timedelta
 from unittest import mock
@@ -295,6 +297,25 @@ class RealCourseTests(SimpleTestCase):
         self.assertGreaterEqual(a2["items"], 600)
         self.assertGreaterEqual(a2["exams"], 1)
 
+    def test_german_b1_files_equal_the_generator_output(self):
+        """The B1 JSON is generated from tools/langcourse/de_b1/src (a hand
+        edit of the JSON would be lost on the next run)."""
+        gen = os.path.join(REPO, "tools", "langcourse", "de_b1", "gen.py")
+        r = subprocess.run([sys.executable, gen, "--check"], capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_language_courses_spread_the_right_answer(self):
+        """No live language level puts the right multiple-choice answer in
+        one option position more than 45 % of the time (the engine does not
+        shuffle options). Every language course is held to it, current and
+        future, the Quran Shikhi course included (its generator spreads the
+        answers, tools/quranshikhi/gen_course.py balance_answers)."""
+        for lang in C.courses():
+            _course, res = CK.check_course(os.path.join(C.ROOT, lang))
+            for lvl, s in res.levels.items():
+                if s["units"]:
+                    self.assertEqual(s.get("warnings"), [], (lang, lvl))
+
     def test_german_b1_is_live_and_fully_validated(self):
         """Owner order 006 (every level, German first): B1 complete — 12
         units, every unit test, a practice exam in the public four-module
@@ -362,6 +383,19 @@ class RealCourseTests(SimpleTestCase):
 
 
 # ----------------------------------------------------------------- pure engine logic
+class AnswerSkewRuleTests(SimpleTestCase):
+    def _q(self, ans, n=3):
+        return {"type": "mcq", "options": ["a", "b", "c"][:n], "answer": ans}
+
+    def test_skew_over_45_percent_is_flagged(self):
+        qs = [self._q(1)] * 12 + [self._q(0)] * 4 + [self._q(2)] * 4
+        self.assertEqual(CK.answer_skew({"questions": qs}), (1, 0.6, 20))
+
+    def test_balanced_or_small_sets_pass(self):
+        self.assertIsNone(CK.answer_skew([self._q(i % 3) for i in range(30)]))
+        self.assertIsNone(CK.answer_skew([self._q(1)] * 10))   # under 20 questions: not judged
+
+
 class EngineLogicTests(SimpleTestCase):
     def test_srs_intervals(self):
         from datetime import date

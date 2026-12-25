@@ -854,12 +854,12 @@
       "en": "⁨م⁩ (Mim) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-      "জিহ্বার আগা / the tip of the tongue",
       "দুই ঠোঁট / the lips",
-      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+      "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
+      "জিহ্বার আগা / the tip of the tongue"
      ],
-     "answer": 2,
+     "answer": 0,
      "explain": {
       "bn": "মীম-এর মাখরাজ: দুই ঠোঁট।",
       "en": "The makhraj of Mim: the lips."
@@ -874,12 +874,12 @@
       "en": "⁨ن⁩ (Nun) — where does its sound come from (makhraj)?"
      },
      "options": [
-      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
-      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
       "দুই ঠোঁট / the lips",
-      "জিহ্বার আগা / the tip of the tongue"
+      "জিহ্বার আগা / the tip of the tongue",
+      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
+      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars"
      ],
-     "answer": 3,
+     "answer": 1,
      "explain": {
       "bn": "নূন-এর মাখরাজ: জিহ্বার আগা।",
       "en": "The makhraj of Nun: the tip of the tongue."
@@ -1019,12 +1019,12 @@
      "en": "What is this letter called? ⁨ك⁩"
     },
     "options": [
-     "কাফ / Kaf",
-     "দাল / Dal",
      "যাল / Dhal",
-     "রা / Ra"
+     "রা / Ra",
+     "কাফ / Kaf",
+     "দাল / Dal"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "⁨ك⁩ = কাফ।",
      "en": "⁨ك⁩ = Kaf."
@@ -1039,12 +1039,12 @@
      "en": "What is this letter called? ⁨ل⁩"
     },
     "options": [
-     "কাফ / Kaf",
-     "লাম / Lam",
      "মীম / Mim",
-     "নূন / Nun"
+     "নূন / Nun",
+     "কাফ / Kaf",
+     "লাম / Lam"
     ],
-    "answer": 1,
+    "answer": 3,
     "explain": {
      "bn": "⁨ل⁩ = লাম।",
      "en": "⁨ل⁩ = Lam."
@@ -1059,12 +1059,12 @@
      "en": "What is this letter called? ⁨م⁩"
     },
     "options": [
+     "রা / Ra",
      "দাল / Dal",
      "যাল / Dhal",
-     "মীম / Mim",
-     "রা / Ra"
+     "মীম / Mim"
     ],
-    "answer": 2,
+    "answer": 3,
     "explain": {
      "bn": "⁨م⁩ = মীম।",
      "en": "⁨م⁩ = Mim."
@@ -1079,12 +1079,12 @@
      "en": "What is this letter called? ⁨ن⁩"
     },
     "options": [
+     "নূন / Nun",
      "কাফ / Kaf",
      "লাম / Lam",
-     "মীম / Mim",
-     "নূন / Nun"
+     "মীম / Mim"
     ],
-    "answer": 3,
+    "answer": 0,
     "explain": {
      "bn": "⁨ن⁩ = নূন।",
      "en": "⁨ن⁩ = Nun."
@@ -1099,12 +1099,12 @@
      "en": "What is this letter called? ⁨و⁩"
     },
     "options": [
-     "ওয়াও / Waw",
-     "দাল / Dal",
      "যাল / Dhal",
-     "রা / Ra"
+     "রা / Ra",
+     "ওয়াও / Waw",
+     "দাল / Dal"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": {
      "bn": "⁨و⁩ = ওয়াও।",
      "en": "⁨و⁩ = Waw."
@@ -1119,12 +1119,12 @@
      "en": "⁨ه⁩ (Ha (light)) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার আগা / the tip of the tongue",
      "দুই ঠোঁট / the lips",
      "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
-     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)"
+     "মুখ ও গলার ফাঁকা জায়গা (জাওফ) / the empty space of mouth and throat (jawf)",
+     "জিহ্বার আগা / the tip of the tongue"
     ],
-    "answer": 2,
+    "answer": 1,
     "explain": {
      "bn": "হা (হা-এ-হাওয়াজ)-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
      "en": "The makhraj of Ha (light): the deepest part of the throat (near the chest)."
@@ -1139,12 +1139,12 @@
      "en": "⁨ء⁩ (Hamza) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
      "জিহ্বার আগা / the tip of the tongue",
      "দুই ঠোঁট / the lips",
-     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)"
+     "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
+     "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars"
     ],
-    "answer": 3,
+    "answer": 2,
     "explain": {
      "bn": "হামযা-এর মাখরাজ: গলার একেবারে ভেতরের অংশ (বুকের কাছে)।",
      "en": "The makhraj of Hamza: the deepest part of the throat (near the chest)."
@@ -1159,12 +1159,12 @@
      "en": "⁨ي⁩ (Ya) — where does its sound come from (makhraj)?"
     },
     "options": [
-     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
      "জিহ্বার গোড়া / the back of the tongue",
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
-     "জিহ্বার আগা / the tip of the tongue"
+     "জিহ্বার আগা / the tip of the tongue",
+     "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": {
      "bn": "ইয়া-এর মাখরাজ: জিহ্বার মাঝখান ও উপরের তালু।",
      "en": "The makhraj of Ya: the middle of the tongue and the hard palate."
@@ -1179,12 +1179,12 @@
      "en": "Which is Kaf — at the start of a word?"
     },
     "options": [
-     "لـ",
      "كـ",
      "مـ",
-     "نـ"
+     "نـ",
+     "لـ"
     ],
-    "answer": 1,
+    "answer": 0,
     "explain": {
      "bn": "কাফ শব্দের শুরুতে: ⁨كـ⁩",
      "en": "Kaf at the start of a word: ⁨كـ⁩"
@@ -1199,12 +1199,12 @@
      "en": "Which is Lam — at the start of a word?"
     },
     "options": [
-     "مـ",
      "نـ",
      "لـ",
-     "ـو"
+     "ـو",
+     "مـ"
     ],
-    "answer": 2,
+    "answer": 1,
     "explain": {
      "bn": "লাম শব্দের শুরুতে: ⁨لـ⁩",
      "en": "Lam at the start of a word: ⁨لـ⁩"

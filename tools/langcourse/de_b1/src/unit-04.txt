@@ -1,0 +1,244 @@
+#U 4
+T ভ্রমণ, পথে সমস্যা আর অভিযোগ | Travel, problems on the way and complaints
+C ভ্রমণের পরিকল্পনা আর বুকিং নিয়ে কথা বলতে পারবেন; পথের সমস্যা (দেরি, হারানো লাগেজ, খারাপ হোটেল) বোঝাতে আর লিখিত অভিযোগ করতে পারবেন; Präteritum-এ (fuhr, kam, ging, sah, nahm …) একটা ভ্রমণের গল্প বলতে ও পড়তে পারবেন। | Talk about planning and booking trips; explain problems on the way (delays, lost luggage, a bad hotel) and make a written complaint; tell and read a travel story in the Präteritum (fuhr, kam, ging, sah, nahm …).
+
+#L vocab
+T শব্দ: পরিকল্পনা আর বুকিং | Words: planning and booking
+I গল্প, খবর আর চিঠিতে জার্মানরা অতীতের কথা প্রায়ই Präteritum-এ লেখে। এই ইউনিটে ভ্রমণের শব্দের সাথে সবচেয়ে দরকারি অনিয়মিত Präteritum রূপগুলো শিখবেন। | In stories, news and letters Germans often write about the past in the Präteritum. In this unit you learn travel words together with the most useful irregular Präteritum forms.
+n die Unterkunft | ডি উন্টারকুন্ফ্ট | থাকার জায়গা | accommodation | f | die Unterkünfte
+= Wir suchen eine günstige Unterkunft in der Nähe vom Bahnhof. | আমরা স্টেশনের কাছে একটা সস্তা থাকার জায়গা খুঁজছি। | We are looking for cheap accommodation near the station.
+n die Buchung | ডি বুখুং | বুকিং | booking | f | die Buchungen
+= Die Buchung habe ich per E-Mail bekommen. | বুকিংটা আমি ইমেইলে পেয়েছি। | I received the booking by email.
+n die Bestätigung | ডি বেশটেটিগুং | নিশ্চিতকরণ | confirmation | f | die Bestätigungen
+= Bitte drucken Sie die Bestätigung aus und bringen Sie sie mit. | দয়া করে নিশ্চিতকরণটা প্রিন্ট করে সাথে আনুন। | Please print the confirmation and bring it with you.
+n der Flughafen | ডের ফ্লুগহাফেন | বিমানবন্দর | airport | m | die Flughäfen
+= Vom Flughafen fahren wir mit dem Zug in die Stadt. | বিমানবন্দর থেকে আমরা ট্রেনে শহরে যাব। | From the airport we will take the train into town.
+n der Flug | ডের ফ্লুগ | ফ্লাইট | flight | m | die Flüge
+= Der Flug nach Dhaka dauert ungefähr zehn Stunden. | ঢাকার ফ্লাইটে প্রায় দশ ঘণ্টা লাগে। | The flight to Dhaka takes about ten hours.
+n der Aufenthalt | ডের আউফএন্টহাল্ট | অবস্থান (কোথাও কিছু সময় থাকা) | stay | m | die Aufenthalte
+= Während meines Aufenthalts in Wien habe ich viel gesehen. | ভিয়েনায় থাকার সময় আমি অনেক কিছু দেখেছি। | During my stay in Vienna I saw a lot.
+n die Sehenswürdigkeit | ডি জেয়েন্সভ্যুর্ডিশকাইট | দর্শনীয় স্থান | sight, place of interest | f | die Sehenswürdigkeiten
+= Das Rathaus in Bremen ist eine berühmte Sehenswürdigkeit. | ব্রেমেনের পৌরভবন একটা বিখ্যাত দর্শনীয় স্থান। | The town hall in Bremen is a famous sight.
+n die Grenze | ডি গ্রেন্ৎসে | সীমান্ত | border | f | die Grenzen
+= An der Grenze mussten wir unsere Ausweise zeigen. | সীমান্তে আমাদের পরিচয়পত্র দেখাতে হয়েছে। | At the border we had to show our ID cards.
+n die Ermäßigung | ডি এয়ারমেসিগুং | ছাড় (দামে) | discount, reduction | f | die Ermäßigungen
+= Studenten bekommen im Museum eine Ermäßigung. | জাদুঘরে ছাত্রছাত্রীরা ছাড় পায়। | Students get a discount at the museum.
+a günstig | গ্যুন্সটিশ | সস্তা, সুবিধাজনক | cheap, good value
+= Mit dem Bus ist die Reise viel günstiger als mit dem Zug. | বাসে ভ্রমণ ট্রেনের চেয়ে অনেক সস্তা। | The trip is much cheaper by bus than by train.
+a ausgebucht | আউসগেবুখট | সব বুক হয়ে গেছে, জায়গা নেই | fully booked
+= Leider ist das Hotel am Wochenende ausgebucht. | দুঃখিত, সপ্তাহান্তে হোটেলে আর জায়গা নেই। | Unfortunately the hotel is fully booked at the weekend.
+a berühmt | বেরুয়েম্ট | বিখ্যাত | famous
+= Dresden ist für seine alten Kirchen berühmt. | ড্রেসডেন তার পুরোনো গির্জাগুলোর জন্য বিখ্যাত। | Dresden is famous for its old churches.
+
+#L vocab
+T শব্দ: Präteritum — দরকারি ক্রিয়া | Words: Präteritum — useful verbs
+v ankommen | আনকমেন | পৌঁছানো | to arrive | komme an, kommst an, kommt an, kommen an, kommt an, kommen an | angekommen kam an
+= Wir kamen erst um Mitternacht in München an. | আমরা মাঝরাতে মিউনিখে পৌঁছালাম। | We only arrived in Munich at midnight.
+o Präteritum: ich kam an, wir kamen an। | Präteritum: ich kam an, wir kamen an.
+v abfahren | আপফারেন | (যানবাহন) ছেড়ে যাওয়া | to depart | fahre ab, fährst ab, fährt ab, fahren ab, fahrt ab, fahren ab | abgefahren fuhr ab
+= Der Zug fuhr pünktlich um sieben Uhr ab. | ট্রেনটা ঠিক সাতটায় ছেড়ে গেল। | The train departed punctually at seven o'clock.
+v verlieren | ফেয়ারলীরেন | হারানো | to lose | verliere, verlierst, verliert, verlieren, verliert, verlieren | verloren verlor
+= Am Flughafen verlor ich meinen Koffer. | বিমানবন্দরে আমি আমার স্যুটকেস হারিয়ে ফেললাম। | At the airport I lost my suitcase.
+v finden | ফিন্ডেন | খুঁজে পাওয়া | to find | finde, findest, findet, finden, findet, finden | gefunden fand fanden
+= Nach zwei Tagen fand die Fluggesellschaft den Koffer. | দুই দিন পরে বিমান সংস্থা স্যুটকেসটা খুঁজে পেল। | After two days the airline found the suitcase.
+v sehen | জেয়েন | দেখা | to see | sehe, siehst, sieht, sehen, seht, sehen | gesehen sah sahen
+= Vom Rathaus sahen wir die Stadt und den Fluss. | পৌরভবন থেকে আমরা শহর আর নদী দেখলাম। | From the town hall we saw the town and the river.
+v gehen (ging, gegangen) | গেয়েন (গিং, গেগাঙেন) | যাওয়া, হাঁটা | to go, to walk | gehe, gehst, geht, gehen, geht, gehen | gegangen ging gingen
+= Am Abend gingen wir am Fluss spazieren. | সন্ধ্যায় আমরা নদীর ধারে হাঁটতে গেলাম। | In the evening we went for a walk by the river.
+v bleiben (blieb, geblieben) | ব্লাইবেন (ব্লীপ, গেব্লীবেন) | থাকা | to stay | bleibe, bleibst, bleibt, bleiben, bleibt, bleiben | geblieben blieb blieben
+= Wegen des Schnees blieben wir noch einen Tag. | তুষারের কারণে আমরা আরও এক দিন থেকে গেলাম। | Because of the snow we stayed one day longer.
+v denken | ডেঙ্কেন | ভাবা | to think | denke, denkst, denkt, denken, denkt, denken | gedacht dachte dachten
+= Zuerst dachte ich, das Hotel ist ganz in der Nähe. | প্রথমে আমি ভেবেছিলাম হোটেলটা একদম কাছে। | At first I thought the hotel was very close.
+v wissen | ভিসেন | জানা | to know (a fact) | weiß, weißt, weiß, wissen, wisst, wissen | gewusst wusste wussten
+= Wir wussten nicht, dass der Zug nicht fährt. | আমরা জানতাম না যে ট্রেনটা চলছে না। | We didn't know that the train wasn't running.
+v laufen | লাউফেন | দৌড়ানো; হাঁটা | to run; to walk | laufe, läufst, läuft, laufen, lauft, laufen | gelaufen lief liefen
+= Wir liefen schnell zum Gleis, aber der Zug war schon weg. | আমরা দৌড়ে প্ল্যাটফর্মে গেলাম, কিন্তু ট্রেন ততক্ষণে চলে গেছে। | We ran quickly to the platform, but the train had already gone.
+v steigen | শটাইগেন | ওঠা (পাহাড়ে বা যানবাহনে) | to climb, to get (on/off) | steige, steigst, steigt, steigen, steigt, steigen | gestiegen stieg stiegen
+= Am Morgen stiegen wir auf einen kleinen Berg. | সকালে আমরা একটা ছোট পাহাড়ে উঠলাম। | In the morning we climbed a small mountain.
+v passieren | পাসীরেন | ঘটা | to happen | passiere, passierst, passiert, passieren, passiert, passieren | passiert passierte
+= Was ist auf der Reise passiert? | ভ্রমণে কী ঘটেছে? | What happened on the trip?
+
+#L vocab
+T শব্দ: ভ্রমণের আরও শব্দ | Words: more travel words
+n die Nähe | ডি নেয়ে | কাছাকাছি জায়গা | vicinity | f | -
+= Gibt es hier in der Nähe eine Apotheke? | এখানে কাছাকাছি কোনো ফার্মেসি আছে? | Is there a pharmacy near here?
+n das Museum | ডাস মুজেউম | জাদুঘর | museum | n | die Museen
+= Am Sonntag gehen wir ins Museum. | রবিবার আমরা জাদুঘরে যাব। | On Sunday we are going to the museum.
+n das Schiff | ডাস শিফ | জাহাজ | ship | n | die Schiffe
+= Mit dem Schiff dauert die Reise zwei Tage. | জাহাজে যাত্রায় দুই দিন লাগে। | By ship the journey takes two days.
+n der Berg | ডের বের্গ | পাহাড় | mountain | m | die Berge
+= Im Sommer wandern wir gern in den Bergen. | গ্রীষ্মে আমরা পাহাড়ে হাঁটতে ভালোবাসি। | In summer we like hiking in the mountains.
+n die Altstadt | ডি আল্টশটাট | পুরোনো শহর | old town | f | die Altstädte
+= Die Altstadt von Bremen ist sehr schön. | ব্রেমেনের পুরোনো শহরটা খুব সুন্দর। | The old town of Bremen is very beautiful.
+v stattfinden | শটাটফিন্ডেন | অনুষ্ঠিত হওয়া | to take place | finde statt, findest statt, findet statt, finden statt, findet statt, finden statt | stattgefunden fand statt
+= Das Fest findet im Park statt. | উৎসবটা পার্কে হবে। | The festival takes place in the park.
+v sitzen | জিৎসেন | বসে থাকা | to sit | sitze, sitzt, sitzt, sitzen, sitzt, sitzen | gesessen saß saßen
+= Im Zug saßen wir neben einer netten Familie. | ট্রেনে আমরা একটা ভালো পরিবারের পাশে বসেছিলাম। | On the train we sat next to a nice family.
+a schmutzig | শ্মুৎসিশ | নোংরা | dirty
+= Das Zimmer war leider sehr schmutzig. | দুঃখজনকভাবে রুমটা খুব নোংরা ছিল। | Unfortunately the room was very dirty.
+a lang | লাং | লম্বা, দীর্ঘ | long
+= Die Fahrt nach Hamburg war sehr lang. | হামবুর্গের যাত্রাটা খুব লম্বা ছিল। | The journey to Hamburg was very long.
+a nah | না | কাছে | near, close
+= Der Bahnhof ist ganz nah, nur zwei Minuten zu Fuß. | স্টেশনটা খুব কাছে, হেঁটে মাত্র দুই মিনিট। | The station is very close, only two minutes on foot.
+
+#L phrases
+T বাক্যাংশ: পথের সমস্যা | Phrases: problems on the way
+p Mein Koffer ist nicht angekommen. | মাইন কফার ইস্ট নিশট আনগেকমেন | আমার স্যুটকেস আসেনি। | My suitcase hasn't arrived.
+= Mein Koffer ist nicht angekommen, wo kann ich das melden? | আমার স্যুটকেস আসেনি, কোথায় জানাতে পারি? | My suitcase hasn't arrived; where can I report it?
+p Ich habe den Anschluss verpasst. | ইশ হাবে ডেন আনশ্লুস ফেয়ারপাস্ট | আমি সংযোগ ট্রেনটা ধরতে পারিনি। | I missed my connection.
+= Wegen der Verspätung habe ich den Anschluss verpasst. | দেরির কারণে আমি সংযোগ ট্রেনটা ধরতে পারিনি। | Because of the delay I missed my connection.
+p Kann ich die Fahrkarte noch benutzen? | কান ইশ ডী ফারকার্টে নখ বেনুৎসেন | আমি কি টিকিটটা এখনো ব্যবহার করতে পারি? | Can I still use the ticket?
+= Mein Zug ist ausgefallen. Kann ich die Fahrkarte noch benutzen? | আমার ট্রেন বাতিল হয়েছে। আমি কি টিকিটটা এখনো ব্যবহার করতে পারি? | My train was cancelled. Can I still use the ticket?
+p Ich möchte mich beschweren. | ইশ ম্যোশটে মিশ বেশভেরেন | আমি একটা অভিযোগ করতে চাই। | I would like to make a complaint.
+= Ich möchte mich über das Zimmer beschweren, es ist sehr schmutzig. | আমি রুমটা নিয়ে অভিযোগ করতে চাই, এটা খুব নোংরা। | I would like to complain about the room; it is very dirty.
+p Die Heizung funktioniert nicht. | ডী হাইৎসুং ফুঙ্কৎসিওনীর্ট নিশট | হিটারটা কাজ করছে না। | The heating isn't working.
+= In meinem Zimmer funktioniert die Heizung nicht. | আমার রুমে হিটারটা কাজ করছে না। | The heating isn't working in my room.
+p Ich hätte gern mein Geld zurück. | ইশ হেটে গের্ন মাইন গেল্ট ৎসুর্যুক | আমি আমার টাকা ফেরত চাই। | I would like my money back.
+= Der Ausflug hat nicht stattgefunden, deshalb hätte ich gern mein Geld zurück. | ভ্রমণটা হয়নি, তাই আমি আমার টাকা ফেরত চাই। | The excursion didn't take place, so I would like my money back.
+p Gibt es eine andere Verbindung? | গিপ্ট এস আইনে আন্ডেরে ফেয়ারবিন্ডুং | অন্য কোনো সংযোগ (রুট) আছে কি? | Is there another connection?
+= Der Zug fällt aus. Gibt es eine andere Verbindung nach Köln? | ট্রেনটা বাতিল। কোলনে যাওয়ার অন্য কোনো সংযোগ আছে কি? | The train is cancelled. Is there another connection to Cologne?
+p Wo ist das Fundbüro? | ভো ইস্ট ডাস ফুন্টব্যুরো | হারানো জিনিসের অফিস কোথায়? | Where is the lost property office?
+= Ich habe meine Tasche im Zug vergessen. Wo ist das Fundbüro? | আমি ট্রেনে ব্যাগ ফেলে এসেছি। হারানো জিনিসের অফিস কোথায়? | I left my bag on the train. Where is the lost property office?
+p Wie war die Reise? | ভী ভার ডী রাইজে | ভ্রমণ কেমন হলো? | How was the trip?
+= Schön, dass du zurück bist! Wie war die Reise? | তুমি ফিরে এসেছ, ভালো লাগছে! ভ্রমণ কেমন হলো? | Nice to have you back! How was the trip?
+p Das war ein Erlebnis! | ডাস ভার আইন এয়ারলেপনিস | সে এক দারুণ অভিজ্ঞতা! | That was quite an experience!
+= Die Fahrt mit dem Schiff war ein Erlebnis! | জাহাজে যাত্রাটা দারুণ এক অভিজ্ঞতা ছিল! | The trip on the ship was quite an experience!
+
+#L sentences
+T বাক্য: ভ্রমণের গল্প | Sentences: a travel story
+s Letzten Sommer fuhren wir mit dem Zug nach Wien. | লেৎসটেন জমার ফুরেন ভীর মিট ডেম ৎসুগ নাখ ভীন | গত গ্রীষ্মে আমরা ট্রেনে ভিয়েনা গেলাম। | Last summer we went to Vienna by train.
+= Letzten Sommer fuhren wir mit dem Zug nach Wien und blieben eine Woche. | গত গ্রীষ্মে আমরা ট্রেনে ভিয়েনা গেলাম আর এক সপ্তাহ থাকলাম। | Last summer we went to Vienna by train and stayed for a week.
+s Der Zug hatte zwei Stunden Verspätung. | ডের ৎসুগ হাটে ৎসভাই শটুন্ডেন ফেয়ারশপেটুং | ট্রেনটা দুই ঘণ্টা দেরিতে ছিল। | The train was two hours late.
+= Der Zug hatte zwei Stunden Verspätung, deshalb kamen wir sehr spät an. | ট্রেনটা দুই ঘণ্টা দেরিতে ছিল, তাই আমরা অনেক রাতে পৌঁছালাম। | The train was two hours late, so we arrived very late.
+s Im Hotel gab es leider kein warmes Wasser. | ইম হোটেল গাপ এস লাইডার কাইন ভার্মেস ভাসার | দুঃখজনকভাবে হোটেলে গরম পানি ছিল না। | Unfortunately there was no hot water in the hotel.
+= Im Hotel gab es leider zwei Tage lang kein warmes Wasser. | দুঃখজনকভাবে হোটেলে দুই দিন গরম পানি ছিল না। | Unfortunately there was no hot water in the hotel for two days.
+s Wir sahen viele alte Kirchen und Museen. | ভীর জান ফীলে আল্টে কির্শেন উন্ট মুজেয়েন | আমরা অনেক পুরোনো গির্জা আর জাদুঘর দেখলাম। | We saw many old churches and museums.
+= In der Altstadt sahen wir viele alte Kirchen und Museen. | পুরোনো শহরে আমরা অনেক পুরোনো গির্জা আর জাদুঘর দেখলাম। | In the old town we saw many old churches and museums.
+s Plötzlich merkte ich, dass mein Pass weg war. | প্ল্যোৎসলিশ মের্কটে ইশ, ডাস মাইন পাস ভেক ভার | হঠাৎ আমি টের পেলাম যে আমার পাসপোর্ট নেই। | Suddenly I noticed that my passport was gone.
+= Plötzlich merkte ich am Bahnhof, dass mein Pass weg war. | স্টেশনে হঠাৎ আমি টের পেলাম যে আমার পাসপোর্ট নেই। | At the station I suddenly noticed that my passport was gone.
+s Zum Glück half uns ein freundlicher Mann. | ৎসুম গ্ল্যুক হাল্ফ উন্স আইন ফ্রয়েন্টলিশার মান | ভাগ্য ভালো, একজন বন্ধুসুলভ লোক আমাদের সাহায্য করলেন। | Luckily a friendly man helped us.
+= Zum Glück half uns ein freundlicher Mann, der auch Englisch spricht. | ভাগ্য ভালো, ইংরেজিও বলেন এমন একজন বন্ধুসুলভ লোক আমাদের সাহায্য করলেন। | Luckily a friendly man who also speaks English helped us.
+s Wir nahmen ein Taxi zum Hotel. | ভীর নামেন আইন টাক্সি ৎসুম হোটেল | আমরা হোটেলে যেতে একটা ট্যাক্সি নিলাম। | We took a taxi to the hotel.
+= Es war schon spät, deshalb nahmen wir ein Taxi zum Hotel. | তখন অনেক রাত, তাই আমরা হোটেলে যেতে একটা ট্যাক্সি নিলাম। | It was already late, so we took a taxi to the hotel.
+s Trotz aller Probleme war es eine schöne Reise. | ট্রোৎস আলার প্রোব্লেমে ভার এস আইনে শ্যোনে রাইজে | এত সমস্যার পরেও ভ্রমণটা সুন্দর ছিল। | Despite all the problems it was a lovely trip.
+= Trotz aller Probleme war es eine schöne Reise, die wir nie vergessen. | এত সমস্যার পরেও ভ্রমণটা সুন্দর ছিল, যা আমরা কখনো ভুলব না। | Despite all the problems it was a lovely trip that we will never forget.
+
+#L grammar
+T ব্যাকরণ: Präteritum — লিখিত অতীত | Grammar: the Präteritum — the written past
+EB ১) কথায় অতীত বলতে জার্মানরা সাধারণত Perfekt বলে (ich bin gefahren)। কিন্তু গল্প, খবর, প্রতিবেদন আর চিঠিতে Präteritum বেশি: ich fuhr। sein, haben আর মোডাল ক্রিয়া (konnte, musste, wollte) কথাতেও Präteritum-এ বলা হয়।
+EB ২) নিয়মিত ক্রিয়া: মূল অংশ + -te: machen → ich machte, wir machten; arbeiten → ich arbeitete (মূল অংশ -t/-d দিয়ে শেষ হলে -ete)।
+EB ৩) অনিয়মিত ক্রিয়ার স্বর বদলায়, আর ich ও er-এর রূপে কোনো শেষাংশ নেই: fahren → fuhr, kommen → kam, gehen → ging, sehen → sah, nehmen → nahm, geben → gab, finden → fand, bleiben → blieb, schreiben → schrieb, sprechen → sprach, helfen → half, laufen → lief।
+EB ৪) মিশ্র ক্রিয়া: স্বর বদলায় আবার -te-ও লাগে: denken → dachte, wissen → wusste, bringen → brachte, kennen → kannte।
+EB ৫) শেষাংশ: ich -, du -st, er -, wir -en, ihr -t, sie -en: ich kam, du kamst, er kam, wir kamen, ihr kamt, sie kamen। আলাদা হওয়া ক্রিয়ায় অংশটা শেষে যায়: Der Zug kam um acht an।
+EE 1) In speech Germans usually use the Perfekt for the past (ich bin gefahren). But in stories, news, reports and letters the Präteritum is more common: ich fuhr. sein, haben and the modal verbs (konnte, musste, wollte) are used in the Präteritum in speech too.
+EE 2) Regular verbs: stem + -te: machen → ich machte, wir machten; arbeiten → ich arbeitete (stems ending in -t/-d take -ete).
+EE 3) Irregular verbs change their vowel, and the ich and er forms have no ending: fahren → fuhr, kommen → kam, gehen → ging, sehen → sah, nehmen → nahm, geben → gab, finden → fand, bleiben → blieb, schreiben → schrieb, sprechen → sprach, helfen → half, laufen → lief.
+EE 4) Mixed verbs change their vowel and also take -te: denken → dachte, wissen → wusste, bringen → brachte, kennen → kannte.
+EE 5) Endings: ich -, du -st, er -, wir -en, ihr -t, sie -en: ich kam, du kamst, er kam, wir kamen, ihr kamt, sie kamen. With separable verbs the prefix goes to the end: Der Zug kam um acht an.
+TB  ; machen ; fahren ; denken
+TB ich ; machte ; fuhr ; dachte
+TB du ; machtest ; fuhrst ; dachtest
+TB er/sie/es ; machte ; fuhr ; dachte
+TB wir ; machten ; fuhren ; dachten
+TB ihr ; machtet ; fuhrt ; dachtet
+TB sie/Sie ; machten ; fuhren ; dachten
+p fahren – fuhr · kommen – kam · gehen – ging | ফারেন - ফুর · কমেন - কাম · গেয়েন - গিং | চলাচলের ক্রিয়ার Präteritum | Präteritum of movement verbs
+= Ich ging zum Bahnhof, aber der Zug kam nicht. | আমি স্টেশনে গেলাম, কিন্তু ট্রেন এলো না। | I went to the station, but the train didn't come.
+p sehen – sah · nehmen – nahm · geben – gab | জেয়েন - জা · নেমেন - নাম · গেবেন - গাপ | আরও অনিয়মিত রূপ | more irregular forms
+= Der Kellner gab mir die Rechnung, und ich nahm meine Jacke. | ওয়েটার আমাকে বিল দিলেন, আর আমি আমার জ্যাকেট নিলাম। | The waiter gave me the bill, and I took my jacket.
+p machen – machte · arbeiten – arbeitete | মাখেন - মাখটে · আর্বাইটেন - আর্বাইটেটে | নিয়মিত ক্রিয়া: -te / -ete | regular verbs: -te / -ete
+= Früher arbeitete sie in einem Hotel, heute macht sie eine Ausbildung. | আগে তিনি একটা হোটেলে কাজ করতেন, এখন প্রশিক্ষণ নিচ্ছেন। | She used to work in a hotel; today she is doing vocational training.
+p denken – dachte · wissen – wusste · bringen – brachte | ডেঙ্কেন - ডাখটে · ভিসেন - ভুস্টে · ব্রিঙেন - ব্রাখটে | মিশ্র ক্রিয়া: স্বর বদল + -te | mixed verbs: vowel change + -te
+= Er brachte uns zum Flughafen, weil er wusste, dass wir viel Gepäck hatten. | তিনি আমাদের বিমানবন্দরে পৌঁছে দিলেন, কারণ জানতেন আমাদের অনেক লাগেজ ছিল। | He took us to the airport because he knew that we had a lot of luggage.
+p ich kam · wir kamen · ihr kamt | ইশ কাম · ভীর কামেন · ঈর কাম্ট | Präteritum-এর শেষাংশ | Präteritum endings
+= Wir kamen am Montag an, und ihr kamt am Dienstag. | আমরা সোমবার পৌঁছালাম, আর তোমরা মঙ্গলবার পৌঁছালে। | We arrived on Monday, and you arrived on Tuesday.
+p Der Zug kam um acht an. | ডের ৎসুগ কাম উম আখট আন | আলাদা হওয়া ক্রিয়া: অংশটা শেষে | separable verbs: the prefix at the end
+= Der Zug fuhr um sechs ab und kam um acht an. | ট্রেনটা ছয়টায় ছেড়ে আটটায় পৌঁছাল। | The train left at six and arrived at eight.
+X gap grammar | বন্ধনীর ক্রিয়াটি Präteritum-এ লিখুন (fahren)। | Write the verb in brackets in the Präteritum (fahren). | fahren → fuhr (wir-এর সাথে fuhren)। | fahren → fuhr (with wir: fuhren). | Letztes Jahr ___ wir nach Italien. | fuhren
+X gap grammar | বন্ধনীর ক্রিয়াটি Präteritum-এ লিখুন (sehen)। | Write the verb in the Präteritum (sehen). | sehen → sah (ich-এর সাথে শেষাংশ নেই)। | sehen → sah (no ending with ich). | Im Museum ___ ich viele alte Bilder. | sah
+X mcq grammar | 'denken'-এর Präteritum কোনটা? | What is the Präteritum of 'denken'? | মিশ্র ক্রিয়া: dachte। | Mixed verb: dachte. |  | denkte ;; dachte ;; dunk | 1
+X order grammar | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | ankommen আলাদা হয়: kam … an। | ankommen separates: kam … an. | Wir kamen spät am Abend an.
+
+#L reading
+T পড়া: একটা ব্লগ — দুর্ভাগ্যের ভ্রমণ | Reading: a blog — the unlucky trip
+RT Mein Wochenende in Hamburg – oder: Was alles schiefgehen kann
+RT Am Freitag wollte ich nach der Arbeit mit dem Zug nach Hamburg fahren, um meinen Cousin Sabbir zu besuchen. Der Zug sollte um 17 Uhr abfahren, aber er kam erst um 18 Uhr. In Hannover verpasste ich deshalb meinen Anschluss und musste eine Stunde auf den nächsten Zug warten. Ich kam erst um Mitternacht in Hamburg an. Sabbir wartete trotzdem am Bahnhof auf mich – das fand ich wirklich nett. Am Samstag regnete es den ganzen Tag. Wir gingen ins Museum und aßen am Abend in einem kleinen Restaurant am Hafen. Das Essen war super, aber auf dem Weg nach Hause merkte ich, dass ich meine Jacke im Restaurant vergessen hatte. Wir liefen zurück, doch das Restaurant war schon geschlossen. Am Sonntag holte ich die Jacke ab und fuhr zurück. Diesmal war der Zug pünktlich! Für die Verspätung am Freitag bekam ich von der Bahn übrigens einen Teil des Geldes zurück. Mein Fazit: Es ging viel schief, trotzdem war es ein schönes Wochenende.
+RB হামবুর্গে আমার সপ্তাহান্ত – অথবা: কত কিছু ভুল হতে পারে
+RB শুক্রবার কাজের পরে আমি আমার কাজিন সাব্বিরের সাথে দেখা করতে ট্রেনে হামবুর্গ যেতে চেয়েছিলাম। ট্রেনটার ১৭টায় ছাড়ার কথা, কিন্তু এলো ১৮টায়। তাই হানোভারে আমি সংযোগ ট্রেন ধরতে পারলাম না, পরের ট্রেনের জন্য এক ঘণ্টা অপেক্ষা করতে হলো। আমি মাঝরাতে হামবুর্গে পৌঁছালাম। তবুও সাব্বির স্টেশনে আমার জন্য অপেক্ষা করছিল – এটা সত্যিই ভালো লেগেছে। শনিবার সারাদিন বৃষ্টি হলো। আমরা জাদুঘরে গেলাম আর সন্ধ্যায় বন্দরের পাশে একটা ছোট রেস্তোরাঁয় খেলাম। খাবার দারুণ ছিল, কিন্তু বাড়ি ফেরার পথে টের পেলাম, জ্যাকেটটা রেস্তোরাঁয় ফেলে এসেছি। আমরা দৌড়ে ফিরে গেলাম, কিন্তু রেস্তোরাঁ ততক্ষণে বন্ধ। রবিবার জ্যাকেটটা নিয়ে আমি ফিরে এলাম। এবার ট্রেন সময়মতো ছিল! শুক্রবারের দেরির জন্য রেলওয়ে আমাকে টাকার একটা অংশ ফেরত দিয়েছে। আমার উপসংহার: অনেক কিছু ভুল হয়েছে, তবুও সপ্তাহান্তটা সুন্দর ছিল।
+RE My weekend in Hamburg – or: everything that can go wrong
+RE On Friday after work I wanted to take the train to Hamburg to visit my cousin Sabbir. The train was supposed to leave at 17:00, but it only came at 18:00. So in Hanover I missed my connection and had to wait an hour for the next train. I only arrived in Hamburg at midnight. Sabbir was waiting for me at the station anyway – I found that really kind. On Saturday it rained all day. We went to the museum and in the evening ate in a small restaurant by the harbour. The food was great, but on the way home I noticed that I had left my jacket in the restaurant. We ran back, but the restaurant was already closed. On Sunday I picked up the jacket and went back. This time the train was on time! By the way, the railway gave me back part of the money for the delay on Friday. My conclusion: a lot went wrong, but it was still a lovely weekend.
+v schiefgehen | শীফগেয়েন | ভুল হওয়া, খারাপভাবে শেষ হওয়া | to go wrong | gehe schief, gehst schief, geht schief, gehen schief, geht schief, gehen schief | schiefgegangen ging schief
+= Auf der Reise ging leider alles schief. | ভ্রমণে দুঃখজনকভাবে সবকিছু ভুল হলো। | Unfortunately everything went wrong on the trip.
+n der Hafen | ডের হাফেন | বন্দর | harbour, port | m | die Häfen
+= Hamburg hat einen sehr großen Hafen. | হামবুর্গে খুব বড় একটা বন্দর আছে। | Hamburg has a very big port.
+n der Teil | ডের টাইল | অংশ | part | m | die Teile
+= Einen Teil der Reise haben wir mit dem Schiff gemacht. | ভ্রমণের একটা অংশ আমরা জাহাজে করেছি। | We did part of the trip by ship.
+n das Fazit | ডাস ফাৎসিট | উপসংহার, সারকথা | conclusion | n | die Fazits
+= Mein Fazit: Die Reise war teuer, aber schön. | আমার সারকথা: ভ্রমণটা দামি, কিন্তু সুন্দর ছিল। | My conclusion: the trip was expensive but lovely.
+X tf reading | শুক্রবার ট্রেনটা সময়মতো ছেড়েছিল। | On Friday the train left on time. | ১৭টায় ছাড়ার কথা, এলো ১৮টায় — এক ঘণ্টা দেরি। | It should have left at 17:00 but came at 18:00 — an hour late. | false
+X mcq reading | শনিবার সন্ধ্যায় কী সমস্যা হলো? | What problem happened on Saturday evening? | ich meine Jacke im Restaurant vergessen hatte = জ্যাকেট রেস্তোরাঁয় ফেলে এসেছেন। | ich meine Jacke im Restaurant vergessen hatte = he left his jacket in the restaurant. |  | Er verlor seinen Pass. ;; Er vergaß seine Jacke im Restaurant. ;; Das Restaurant war voll. | 1
+X mcq reading | রেলওয়ে কী দিয়েছে? | What did the railway give him? | einen Teil des Geldes zurück = টাকার একটা অংশ ফেরত। | einen Teil des Geldes zurück = part of the money back. |  | ein neues Ticket ;; einen Teil des Geldes zurück ;; einen Gutschein für das Restaurant | 1
+
+#L listening
+T শোনা: বিমানবন্দরে হারানো লাগেজ | Listening: lost luggage at the airport
+SL A | Guten Tag, wie kann ich Ihnen helfen? | শুভ দিন, আপনাকে কীভাবে সাহায্য করতে পারি? | Hello, how can I help you?
+SL B | Ich komme gerade aus Dubai, aber mein Koffer ist nicht angekommen. | আমি এইমাত্র দুবাই থেকে এলাম, কিন্তু আমার স্যুটকেস আসেনি। | I have just come from Dubai, but my suitcase hasn't arrived.
+SL A | Das tut mir leid. Wie sieht der Koffer aus? | দুঃখিত। স্যুটকেসটা দেখতে কেমন? | I'm sorry. What does the suitcase look like?
+SL B | Er ist groß und dunkelblau, mit einem roten Band am Griff. | এটা বড় আর গাঢ় নীল, হাতলে একটা লাল ফিতা। | It is big and dark blue, with a red ribbon on the handle.
+SL A | Gut. Bitte füllen Sie dieses Formular aus. Meistens finden wir die Koffer innerhalb von zwei Tagen. Wir bringen ihn dann zu Ihrer Adresse. | ঠিক আছে। দয়া করে এই ফর্মটা পূরণ করুন। বেশির ভাগ সময় আমরা দুই দিনের মধ্যে স্যুটকেস খুঁজে পাই। তখন আমরা এটা আপনার ঠিকানায় পৌঁছে দেব। | Fine. Please fill in this form. We usually find suitcases within two days. We will then bring it to your address.
+SL B | Und was mache ich bis dahin? Meine Medikamente sind im Koffer. | আর ততক্ষণ আমি কী করব? আমার ওষুধ স্যুটকেসে। | And what do I do until then? My medicines are in the suitcase.
+SL A | Bewahren Sie die Quittungen auf. Notwendige Dinge wie Medikamente oder Kleidung bezahlt Ihnen die Fluggesellschaft zurück. | রসিদগুলো রেখে দিন। ওষুধ বা কাপড়ের মতো জরুরি জিনিসের টাকা বিমান সংস্থা ফেরত দেবে। | Keep the receipts. The airline will pay you back for necessary things such as medicines or clothes.
+n die Fluggesellschaft | ডি ফ্লুগগেজেলশাফ্ট | বিমান সংস্থা | airline | f | die Fluggesellschaften
+= Die Fluggesellschaft hat meinen Koffer nach zwei Tagen gebracht. | বিমান সংস্থা দুই দিন পরে আমার স্যুটকেস পৌঁছে দিয়েছে। | The airline brought my suitcase after two days.
+n die Quittung | ডি ক্ভিটুং | রসিদ | receipt | f | die Quittungen
+= Bitte geben Sie mir eine Quittung für das Taxi. | দয়া করে ট্যাক্সির একটা রসিদ দিন। | Please give me a receipt for the taxi.
+v aufbewahren | আউফবেভারেন | রেখে দেওয়া, সংরক্ষণ করা | to keep, to store | bewahre auf, bewahrst auf, bewahrt auf, bewahren auf, bewahrt auf, bewahren auf | aufbewahrt
+= Bewahren Sie die Rechnung gut auf. | বিলটা ভালো করে রেখে দিন। | Keep the bill in a safe place.
+X listen_mcq listening | শুনুন: যাত্রী কোথা থেকে এসেছেন? | Listen: where has the passenger come from? | aus Dubai = দুবাই থেকে। | aus Dubai = from Dubai. | Ich komme gerade aus Dubai, aber mein Koffer ist nicht angekommen. | aus Dhaka ;; aus Dubai ;; aus Istanbul | 1
+X listen_mcq listening | শুনুন: স্যুটকেসটা দেখতে কেমন? | Listen: what does the suitcase look like? | groß und dunkelblau, mit einem roten Band। | groß und dunkelblau, mit einem roten Band. | Er ist groß und dunkelblau, mit einem roten Band am Griff. | klein und schwarz ;; groß und dunkelblau ;; groß und rot | 1
+X listen_mcq listening | শুনুন: রসিদ কেন রাখতে হবে? | Listen: why should he keep the receipts? | বিমান সংস্থা জরুরি জিনিসের টাকা ফেরত দেবে। | The airline will pay back necessary things. | Bewahren Sie die Quittungen auf. Notwendige Dinge wie Medikamente oder Kleidung bezahlt Ihnen die Fluggesellschaft zurück. | Für die Steuer. ;; Weil die Fluggesellschaft das Geld zurückbezahlt. ;; Für das Hotel. | 1
+
+#L writing
+T লেখা: হোটেলে অভিযোগ | Writing: a complaint to a hotel
+K আপনি একটা হোটেলে তিন রাত ছিলেন, আর অনেক সমস্যা হয়েছে। হোটেলকে অভিযোগের ইমেইল লিখুন (৭০–৯০ শব্দ): (১) কবে আর কোন রুমে ছিলেন, (২) কী কী সমস্যা হয়েছে (Präteritum-এ), (৩) আপনি কী চান (টাকা ফেরত বা ছাড়)। | You stayed three nights in a hotel and there were many problems. Write a complaint email to the hotel (70–90 words): (1) when and in which room you stayed, (2) what went wrong (in the Präteritum), (3) what you want (money back or a discount).
+M 70
+CK sehr geehrte; sehr geehrter | সম্মানসূচক সম্বোধন দিয়েছেন | You used a formal greeting
+CK zimmer; nacht; nächte; vom | কবে আর কোথায় ছিলেন লিখেছেন | You said when and where you stayed
+CK war; gab; funktionierte; kam; hatte | Präteritum-এ সমস্যার কথা লিখেছেন | You described problems in the Präteritum
+CK beschweren; leider; ärgerlich; enttäuscht | অভিযোগ/অসন্তোষ প্রকাশ করেছেন | You expressed your complaint
+CK geld zurück; erstatten; ermäßigung; teil des preises; rabatt | কী চান লিখেছেন | You said what you want
+CK freundlichen grüßen | ভদ্র সমাপ্তি দিয়েছেন | You closed politely
+MO Sehr geehrte Damen und Herren, vom 3. bis 6. Mai war ich in Ihrem Hotel, Zimmer 214. Leider war ich sehr enttäuscht. Die Heizung funktionierte nicht, und es gab zwei Tage lang kein warmes Wasser. Außerdem war das Zimmer schmutzig, und es war nachts sehr laut, weil direkt neben meinem Fenster gebaut wurde. Ich sagte es zweimal an der Rezeption, aber niemand kam. Deshalb möchte ich mich beschweren und bitte Sie, mir einen Teil des Preises zurückzuzahlen. Mit freundlichen Grüßen, Farzana Akter | সম্মানিত মহোদয়/মহোদয়া, ৩ থেকে ৬ মে আমি আপনাদের হোটেলের ২১৪ নম্বর রুমে ছিলাম। দুঃখের বিষয়, আমি খুব হতাশ হয়েছি। হিটার কাজ করছিল না, আর দুই দিন গরম পানি ছিল না। তাছাড়া রুমটা নোংরা ছিল, আর রাতে খুব শব্দ হতো, কারণ ঠিক আমার জানালার পাশে নির্মাণকাজ চলছিল। আমি দুবার রিসেপশনে বলেছিলাম, কিন্তু কেউ আসেনি। তাই আমি অভিযোগ করতে চাই আর অনুরোধ করছি, দামের একটা অংশ আমাকে ফেরত দিন। শুভেচ্ছাসহ, ফারজানা আক্তার | Dear Sir or Madam, from 3 to 6 May I stayed in your hotel, room 214. Unfortunately I was very disappointed. The heating didn't work, and there was no hot water for two days. In addition, the room was dirty and it was very loud at night because there was building work right next to my window. I told reception twice, but nobody came. I would therefore like to complain and ask you to refund part of the price. Kind regards, Farzana Akter
+s Leider war ich mit dem Zimmer sehr unzufrieden. | লাইডার ভার ইশ মিট ডেম ৎসিমার জের উনৎসুফ্রীডেন | দুঃখের বিষয়, রুমটা নিয়ে আমি খুব অসন্তুষ্ট ছিলাম। | Unfortunately I was very dissatisfied with the room.
+= Leider war ich mit dem Zimmer und dem Frühstück sehr unzufrieden. | দুঃখের বিষয়, রুম আর নাস্তা নিয়ে আমি খুব অসন্তুষ্ট ছিলাম। | Unfortunately I was very dissatisfied with the room and the breakfast.
+s Ich bitte Sie, mir einen Teil des Preises zurückzuzahlen. | ইশ বিটে জি, মীর আইনেন টাইল ডেস প্রাইজেস ৎসুর্যুকৎসুৎসালেন | অনুরোধ করছি, দামের একটা অংশ আমাকে ফেরত দিন। | I ask you to refund part of the price to me.
+= Wegen der Probleme bitte ich Sie, mir einen Teil des Preises zurückzuzahlen. | সমস্যাগুলোর কারণে অনুরোধ করছি, দামের একটা অংশ আমাকে ফেরত দিন। | Because of the problems I ask you to refund part of the price to me.
+
+#L speaking
+T বলা: একটা ভ্রমণের গল্প বলুন | Speaking: tell the story of a trip
+K মাইক চেপে আপনার একটা ভ্রমণের গল্প বলুন (বাংলাদেশে বা বিদেশে): কোথায় গেলেন, কীভাবে, কী দেখলেন, আর কী সমস্যা হলো। অন্তত চারটা Präteritum রূপ (fuhr, kam, sah, ging, war, hatte …) ব্যবহার করুন। | Hold the mic and tell the story of a trip (in Bangladesh or abroad): where you went, how, what you saw and what went wrong. Use at least four Präteritum forms (fuhr, kam, sah, ging, war, hatte …).
+CK fuhr; fuhren; flog; flogen | কীভাবে গেলেন বলেছেন (fuhr/flog) | You said how you travelled (fuhr/flog)
+CK sah; sahen; besuchte; besuchten | কী দেখলেন বলেছেন | You said what you saw
+CK kam; kamen; ging; gingen; blieb; blieben | আরও Präteritum ব্যবহার করেছেন | You used more Präteritum forms
+CK problem; leider; verspätung; plötzlich | কোনো সমস্যার কথা বলেছেন | You mentioned a problem
+MO Letzten Winter fuhr ich mit meiner Familie nach Cox's Bazar. Wir fuhren mit dem Bus, und die Fahrt dauerte elf Stunden. Leider hatte der Bus eine Panne, deshalb kamen wir erst am Abend an. Am nächsten Tag gingen wir an den Strand und sahen den Sonnenuntergang. Wir blieben vier Tage. Das Hotel war einfach, aber sauber, und das Essen war sehr lecker. | গত শীতে আমি পরিবারের সাথে কক্সবাজার গেলাম। আমরা বাসে গেলাম, আর যাত্রায় এগারো ঘণ্টা লাগল। দুর্ভাগ্যবশত বাসটা নষ্ট হয়ে গেল, তাই আমরা সন্ধ্যায় পৌঁছালাম। পরদিন আমরা সৈকতে গেলাম আর সূর্যাস্ত দেখলাম। আমরা চার দিন থাকলাম। হোটেলটা সাধারণ কিন্তু পরিষ্কার ছিল, আর খাবার খুব সুস্বাদু ছিল। | Last winter I went to Cox's Bazar with my family. We went by bus, and the journey took eleven hours. Unfortunately the bus broke down, so we only arrived in the evening. The next day we went to the beach and watched the sunset. We stayed four days. The hotel was simple but clean, and the food was very tasty.
+s Leider hatte der Bus eine Panne. | লাইডার হাটে ডের বুস আইনে পানে | দুর্ভাগ্যবশত বাসটা নষ্ট হয়ে গেল। | Unfortunately the bus broke down.
+= Leider hatte der Bus eine Panne, und wir mussten drei Stunden warten. | দুর্ভাগ্যবশত বাসটা নষ্ট হয়ে গেল, আর আমাদের তিন ঘণ্টা অপেক্ষা করতে হলো। | Unfortunately the bus broke down, and we had to wait three hours.
+s Am nächsten Tag gingen wir an den Strand. | আম নেখস্টেন টাগ গিঙেন ভীর আন ডেন শট্রান্ট | পরদিন আমরা সৈকতে গেলাম। | The next day we went to the beach.
+= Am nächsten Tag gingen wir an den Strand und sahen den Sonnenuntergang. | পরদিন আমরা সৈকতে গেলাম আর সূর্যাস্ত দেখলাম। | The next day we went to the beach and watched the sunset.
+
+#TEST
+X mcq vocab | 'die Unterkunft' মানে কী? | What does 'die Unterkunft' mean? | Unterkunft = থাকার জায়গা (হোটেল, হোস্টেল…)। | Unterkunft = a place to stay (hotel, hostel …). |  | থাকার জায়গা / accommodation ;; সীমান্ত / border ;; ছাড় / discount | 0
+X mcq vocab | 'ausgebucht' মানে কী? | What does 'ausgebucht' mean? | ausgebucht = সব জায়গা বুক হয়ে গেছে। | ausgebucht = fully booked. |  | সস্তা / cheap ;; জায়গা নেই / fully booked ;; বাতিল / cancelled | 1
+X mcq vocab | 'Wo ist das Fundbüro?' কখন জিজ্ঞেস করবেন? | When do you ask 'Wo ist das Fundbüro?' | Fundbüro = হারানো জিনিসের অফিস। | Fundbüro = lost property office. |  | কিছু হারিয়ে ফেললে / when you have lost something ;; টিকিট কিনতে / to buy a ticket ;; খেতে চাইলে / when you want to eat | 0
+X gap grammar | ক্রিয়াটি Präteritum-এ লিখুন (kommen)। | Write the verb in the Präteritum (kommen). | kommen → kam (ich-এর সাথে)। | kommen → kam (with ich). | Gestern ___ ich sehr spät nach Hause. | kam
+X gap grammar | ক্রিয়াটি Präteritum-এ লিখুন (gehen)। | Write the verb in the Präteritum (gehen). | gehen → ging, wir → gingen। | gehen → ging, with wir → gingen. | Am Abend ___ wir ins Kino. | gingen
+X mcq grammar | 'wissen'-এর Präteritum (ich) কোনটা? | What is the Präteritum (ich) of 'wissen'? | মিশ্র ক্রিয়া: wusste। | Mixed verb: wusste. |  | wisste ;; wusste ;; weißte | 1
+X mcq grammar | কোন বাক্যটি ঠিক? | Which sentence is correct? | abfahren আলাদা হয়: fuhr … ab। | abfahren separates: fuhr … ab. |  | Der Bus abfuhr um neun. ;; Der Bus fuhr um neun ab. ;; Der Bus fahrte um neun ab. | 1
+X mcq writing | হোটেলে হিটার কাজ করছে না। রিসেপশনে কী বলবেন? | The heating in your hotel room isn't working. What do you say at reception? | সমস্যাটা ভদ্রভাবে বলুন। | Say the problem politely. |  | Die Heizung in meinem Zimmer funktioniert leider nicht. ;; Ich möchte ein Taxi. ;; Das Frühstück war sehr gut. | 0
+X listen_mcq listening | শুনুন: ট্রেন কত দেরিতে? | Listen: how late is the train? | etwa 40 Minuten = প্রায় ৪০ মিনিট। | etwa 40 Minuten = about 40 minutes. | Information zum ICE nach Berlin: Der Zug hat heute etwa 40 Minuten Verspätung. | 14 Minuten ;; 40 Minuten ;; 4 Stunden | 1
+X listen_mcq listening | শুনুন: হোটেলে নাস্তা কখন? | Listen: when is breakfast at the hotel? | von halb sieben bis zehn Uhr। | von halb sieben bis zehn Uhr. | Das Frühstück gibt es von halb sieben bis zehn Uhr im ersten Stock. | von sechs bis neun ;; von halb sieben bis zehn ;; ab zehn Uhr | 1
+X tf reading | পড়ুন: 'Kinder unter 6 Jahren fahren kostenlos. Schüler und Studenten erhalten 25 % Ermäßigung.' — ছাত্রছাত্রীরা বিনামূল্যে যায়। | Read: 'Kinder unter 6 Jahren fahren kostenlos. Schüler und Studenten erhalten 25 % Ermäßigung.' — Students travel free. | বিনামূল্যে শুধু ৬ বছরের কম বয়সী শিশু; ছাত্রছাত্রীরা ২৫% ছাড় পায়। | Only children under 6 travel free; students get 25 % off. | false
+X mcq reading | পড়ুন: 'Wegen Bauarbeiten fahren zwischen Köln und Bonn am Wochenende Busse statt Züge.' — সপ্তাহান্তে কী হবে? | Read: 'Wegen Bauarbeiten fahren zwischen Köln und Bonn am Wochenende Busse statt Züge.' — What happens at the weekend? | Busse statt Züge = ট্রেনের বদলে বাস। | Busse statt Züge = buses instead of trains. |  | Es fahren mehr Züge. ;; Es fahren Busse statt Züge. ;; Es fährt nichts. | 1
+X type writing | জার্মানে লিখুন: 'আমার স্যুটকেস আসেনি।' | Write in German: 'My suitcase hasn't arrived.' | ankommen-এর Perfekt: ist angekommen। | Perfekt of ankommen: ist angekommen. | Mein Koffer ist nicht angekommen. ;; Mein Koffer ist nicht angekommen ;; Mein Koffer ist nicht da.
+X order writing | শব্দ সাজিয়ে বাক্য বানান। | Put the words in order. | Präteritum: fuhren, ক্রিয়া ২ নম্বর স্থানে। | Präteritum: fuhren, verb in position 2. | Letztes Jahr fuhren wir nach Wien.

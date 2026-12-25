@@ -907,11 +907,11 @@
       "en": "Asking for permission = dürfen → Darf ich …?"
      },
      "options": [
-      "Darf",
       "Will",
-      "Muss"
+      "Muss",
+      "Darf"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a1-u10-g-x4",
@@ -1043,11 +1043,11 @@
       "en": "Ich bin bis Donnerstag krankgeschrieben."
      },
      "options": [
-      "bis Freitag",
       "bis Donnerstag",
-      "bis Montag"
+      "bis Montag",
+      "bis Freitag"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u10-r-x3",
@@ -1472,11 +1472,11 @@
      "en": "Medicine = Apotheke (pharmacy)."
     },
     "options": [
+     "im Bahnhof",
      "in der Bank",
-     "in der Apotheke",
-     "im Bahnhof"
+     "in der Apotheke"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u10-q03",
@@ -1491,11 +1491,11 @@
      "en": "Krankmeldung = sick note for work."
     },
     "options": [
+     "অসুস্থতার সনদ / sick note",
      "অ্যাপয়েন্টমেন্ট / appointment",
-     "প্রেসক্রিপশন / prescription",
-     "অসুস্থতার সনদ / sick note"
+     "প্রেসক্রিপশন / prescription"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a1-u10-q04",
@@ -1525,11 +1525,11 @@
      "en": "du trinkst → drop -st → Trink!"
     },
     "options": [
-     "Trinkst viel Wasser!",
      "Trinken viel Wasser!",
-     "Trink viel Wasser!"
+     "Trink viel Wasser!",
+     "Trinkst viel Wasser!"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u10-q06",
@@ -1562,11 +1562,11 @@
      "en": "Ich habe Kopfschmerzen (haben)."
     },
     "options": [
-     "habe",
      "bin",
-     "tut"
+     "tut",
+     "habe"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u10-q08",
@@ -1582,11 +1582,11 @@
     },
     "tts": "Mir tun die Augen weh.",
     "options": [
-     "die Ohren",
      "die Augen",
-     "die Füße"
+     "die Füße",
+     "die Ohren"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u10-q09",
@@ -1602,11 +1602,11 @@
     },
     "tts": "Ihr Termin ist am Donnerstag um neun Uhr.",
     "options": [
-     "am Dienstag um neun Uhr",
      "am Donnerstag um zehn Uhr",
-     "am Donnerstag um neun Uhr"
+     "am Donnerstag um neun Uhr",
+     "am Dienstag um neun Uhr"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u10-q10",
@@ -1622,11 +1622,11 @@
     },
     "tts": "Nehmen Sie zweimal täglich eine Tablette.",
     "options": [
-     "zweimal täglich",
      "dreimal täglich",
-     "einmal täglich"
+     "einmal täglich",
+     "zweimal täglich"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u10-q11",
@@ -1655,11 +1655,11 @@
      "en": "bis 20 Uhr = open until 8 pm."
     },
     "options": [
-     "um 8 Uhr",
      "um 18 Uhr",
-     "um 20 Uhr"
+     "um 20 Uhr",
+     "um 8 Uhr"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a1-u10-q13",

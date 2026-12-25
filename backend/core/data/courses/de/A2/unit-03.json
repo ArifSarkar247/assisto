@@ -1085,11 +1085,11 @@
       "en": "Fahrräder stehen im Hof = in the courtyard."
      },
      "options": [
+      "im Keller",
       "im Treppenhaus",
-      "im Hof",
-      "im Keller"
+      "im Hof"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u03-r-x3",
@@ -1221,11 +1221,11 @@
      },
      "tts": "Tanvir, wohin stellen wir das Sofa? Stellen wir es an die Wand, neben die Tür.",
      "options": [
-      "neben das Fenster",
       "an die Wand, neben die Tür",
-      "in den Flur"
+      "in den Flur",
+      "neben das Fenster"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u03-h-x2",
@@ -1241,11 +1241,11 @@
      },
      "tts": "Die Lampe liegt noch im Karton. Der Karton steht im Flur.",
      "options": [
-      "im Karton",
       "auf dem Schrank",
-      "unter dem Sofa"
+      "unter dem Sofa",
+      "im Karton"
      ],
-     "answer": 0
+     "answer": 2
     },
     {
      "id": "de-a2-u03-h-x3",
@@ -1261,11 +1261,11 @@
      },
      "tts": "Ja, genau. Das Regal stellen wir zwischen das Fenster und den Schrank.",
      "options": [
+      "zwischen das Fenster und den Schrank",
       "neben die Tür",
-      "vor das Sofa",
-      "zwischen das Fenster und den Schrank"
+      "vor das Sofa"
      ],
-     "answer": 2
+     "answer": 0
     }
    ]
   },
@@ -1477,11 +1477,11 @@
      "en": "Kaution = rental deposit."
     },
     "options": [
+     "বিজ্ঞাপন / ad",
      "জামানত / deposit",
-     "ভাড়া / rent",
-     "বিজ্ঞাপন / ad"
+     "ভাড়া / rent"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a2-u03-q02",
@@ -1496,11 +1496,11 @@
      "en": "die Besichtigung = viewing."
     },
     "options": [
-     "der Umzug",
      "die Besichtigung",
-     "die Hausordnung"
+     "die Hausordnung",
+     "der Umzug"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u03-q03",
@@ -1515,11 +1515,11 @@
      "en": "Vermieter = the landlord; Mieter = the tenant."
     },
     "options": [
-     "ভাড়াটে / tenant",
      "প্রতিবেশী / neighbour",
-     "বাড়িওয়ালা / landlord"
+     "বাড়িওয়ালা / landlord",
+     "ভাড়াটে / tenant"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u03-q04",
@@ -1564,11 +1564,11 @@
      "en": "liegen = position → dative: auf dem Bett."
     },
     "options": [
+     "Das Handy legt auf dem Bett.",
      "Das Handy liegt auf das Bett.",
-     "Das Handy liegt auf dem Bett.",
-     "Das Handy legt auf dem Bett."
+     "Das Handy liegt auf dem Bett."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u03-q07",
@@ -1583,11 +1583,11 @@
      "en": "Wohin? → accusative: in das (ins) Schlafzimmer."
     },
     "options": [
-     "Im Schlafzimmer.",
      "Ins Schlafzimmer.",
-     "In dem Schlafzimmer."
+     "In dem Schlafzimmer.",
+     "Im Schlafzimmer."
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u03-q08",
@@ -1616,11 +1616,11 @@
      "en": "nur im Keller = only in the basement."
     },
     "options": [
-     "im Treppenhaus",
      "im Hof",
-     "im Keller"
+     "im Keller",
+     "im Treppenhaus"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u03-q10",
@@ -1636,11 +1636,11 @@
     },
     "tts": "Die Lampe liegt noch im Karton. Der Karton steht im Flur.",
     "options": [
-     "im Flur",
      "im Keller",
-     "in der Küche"
+     "in der Küche",
+     "im Flur"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a2-u03-q11",
@@ -1656,11 +1656,11 @@
     },
     "tts": "Die Miete ist 500 Euro warm. Die Kaution ist 1500 Euro.",
     "options": [
+     "1500 Euro",
      "500 Euro",
-     "1000 Euro",
-     "1500 Euro"
+     "1000 Euro"
     ],
-    "answer": 2
+    "answer": 0
    },
    {
     "id": "de-a2-u03-q12",
@@ -1713,11 +1713,11 @@
      "en": "Politely: Ich interessiere mich für die Wohnung."
     },
     "options": [
+     "Die Wohnung gefällt mich.",
      "Ich will die Wohnung sofort!",
-     "Ich interessiere mich für die Wohnung.",
-     "Die Wohnung gefällt mich."
+     "Ich interessiere mich für die Wohnung."
     ],
-    "answer": 1
+    "answer": 2
    }
   ]
  }

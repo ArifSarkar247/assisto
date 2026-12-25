@@ -900,11 +900,11 @@
       "en": "After denn the normal order: denn ich bin müde."
      },
      "options": [
+      "Ich gehe nach Hause, denn bin ich müde.",
       "Ich gehe nach Hause, denn ich müde bin.",
-      "Ich gehe nach Hause, denn ich bin müde.",
-      "Ich gehe nach Hause, denn bin ich müde."
+      "Ich gehe nach Hause, denn ich bin müde."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u06-g-x3",
@@ -934,11 +934,11 @@
       "en": "In a weil clause the modal (will) goes last: weil ich dort leben will."
      },
      "options": [
-      "will dort leben.",
       "dort will leben.",
-      "dort leben will."
+      "dort leben will.",
+      "will dort leben."
      ],
-     "answer": 2
+     "answer": 1
     }
    ]
   },
@@ -1048,11 +1048,11 @@
       "en": "Das bieten wir: … einen kostenlosen Deutschkurs."
      },
      "options": [
-      "ein Auto und einen Führerschein",
       "einen kostenlosen Deutschkurs",
-      "eine Wohnung im Zentrum"
+      "eine Wohnung im Zentrum",
+      "ein Auto und einen Führerschein"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a2-u06-r-x3",
@@ -1194,11 +1194,11 @@
      },
      "tts": "Gern. Ich heiße Nusrat Islam und komme aus Chittagong. In Bangladesch habe ich vier Jahre als Krankenpflegerin gearbeitet.",
      "options": [
+      "sechs Jahre",
       "zwei Jahre",
-      "vier Jahre",
-      "sechs Jahre"
+      "vier Jahre"
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u06-h-x2",
@@ -1214,11 +1214,11 @@
      },
      "tts": "Am Wochenende ja. Nachtschichten sind im Moment schwierig, denn ich besuche am Morgen einen Deutschkurs.",
      "options": [
+      "Sie wohnt sehr weit weg.",
       "Sie hat Kinder.",
-      "Sie hat am Morgen einen Deutschkurs.",
-      "Sie wohnt sehr weit weg."
+      "Sie hat am Morgen einen Deutschkurs."
      ],
-     "answer": 1
+     "answer": 2
     },
     {
      "id": "de-a2-u06-h-x3",
@@ -1234,11 +1234,11 @@
      },
      "tts": "Wir rufen Sie bis Freitag an. Vielen Dank für das Gespräch!",
      "options": [
-      "bis Montag",
       "bis Mittwoch",
-      "bis Freitag"
+      "bis Freitag",
+      "bis Montag"
      ],
-     "answer": 2
+     "answer": 1
     }
    ]
   },
@@ -1519,11 +1519,11 @@
      "en": "weil + subject + … + verb at the end."
     },
     "options": [
+     "Ich lerne Deutsch, weil möchte ich in Berlin studieren.",
      "Ich lerne Deutsch, weil ich möchte in Berlin studieren.",
-     "Ich lerne Deutsch, weil ich in Berlin studieren möchte.",
-     "Ich lerne Deutsch, weil möchte ich in Berlin studieren."
+     "Ich lerne Deutsch, weil ich in Berlin studieren möchte."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u06-q06",
@@ -1538,11 +1538,11 @@
      "en": "The verb is in position 2 (ich brauche) → denn."
     },
     "options": [
-     "weil",
      "dass",
-     "denn"
+     "denn",
+     "weil"
     ],
-    "answer": 2
+    "answer": 1
    },
    {
     "id": "de-a2-u06-q07",
@@ -1572,11 +1572,11 @@
      "en": "Formal letters end with: Mit freundlichen Grüßen."
     },
     "options": [
+     "Bis später!",
      "Liebe Grüße und tschüss!",
-     "Mit freundlichen Grüßen",
-     "Bis später!"
+     "Mit freundlichen Grüßen"
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u06-q09",
@@ -1592,11 +1592,11 @@
     },
     "tts": "Die Stelle ist in Teilzeit, zwanzig Stunden pro Woche.",
     "options": [
-     "zehn Stunden",
      "zwanzig Stunden",
-     "vierzig Stunden"
+     "vierzig Stunden",
+     "zehn Stunden"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u06-q10",
@@ -1612,11 +1612,11 @@
     },
     "tts": "Rafi kündigt im Juni, weil der Weg zur Arbeit zu weit ist.",
     "options": [
+     "Er hat keine Zeit.",
      "Das Gehalt ist zu niedrig.",
-     "Der Weg zur Arbeit ist zu weit.",
-     "Er hat keine Zeit."
+     "Der Weg zur Arbeit ist zu weit."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a2-u06-q11",
@@ -1645,11 +1645,11 @@
      "en": "bis zum 15. Mai = by 15 May."
     },
     "options": [
-     "bis zum 5. Mai",
      "bis zum 15. Mai",
-     "bis zum 15. März"
+     "bis zum 15. März",
+     "bis zum 5. Mai"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a2-u06-q13",

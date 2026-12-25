@@ -1112,11 +1112,11 @@
       "en": "Sie nimmt eine Gemüsesuppe und ein Wasser."
      },
      "options": [
-      "Reis mit Hähnchen",
       "Gemüsesuppe und Wasser",
-      "Cola und Brot"
+      "Cola und Brot",
+      "Reis mit Hähnchen"
      ],
-     "answer": 1
+     "answer": 0
     },
     {
      "id": "de-a1-u04-r-x3",
@@ -1131,11 +1131,11 @@
       "en": "vierzehn Euro fünfzig = €14.50."
      },
      "options": [
+      "40,50 €",
       "4,50 €",
-      "14,50 €",
-      "40,50 €"
+      "14,50 €"
      ],
-     "answer": 1
+     "answer": 2
     }
    ]
   },
@@ -1506,11 +1506,11 @@
      "en": "Hähnchen = chicken."
     },
     "options": [
-     "মুরগির মাংস / chicken",
      "মাছ / fish",
-     "গরুর মাংস / beef"
+     "গরুর মাংস / beef",
+     "মুরগির মাংস / chicken"
     ],
-    "answer": 0
+    "answer": 2
    },
    {
     "id": "de-a1-u04-q02",
@@ -1525,11 +1525,11 @@
      "en": "Schweinefleisch = pork."
     },
     "options": [
-     "das Rindfleisch",
      "das Schweinefleisch",
-     "das Hähnchen"
+     "das Hähnchen",
+     "das Rindfleisch"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u04-q03",
@@ -1612,11 +1612,11 @@
      "en": "Fleisch is a das word, so kein."
     },
     "options": [
+     "Ich esse keinen Fleisch.",
      "Ich esse keine Fleisch.",
-     "Ich esse kein Fleisch.",
-     "Ich esse keinen Fleisch."
+     "Ich esse kein Fleisch."
     ],
-    "answer": 1
+    "answer": 2
    },
    {
     "id": "de-a1-u04-q08",
@@ -1650,11 +1650,11 @@
     },
     "tts": "Ich möchte einen Tee ohne Zucker, bitte.",
     "options": [
+     "চিনি ছাড়া কফি / coffee without sugar",
      "চিনি ছাড়া চা / tea without sugar",
-     "চিনি দিয়ে চা / tea with sugar",
-     "চিনি ছাড়া কফি / coffee without sugar"
+     "চিনি দিয়ে চা / tea with sugar"
     ],
-    "answer": 0
+    "answer": 1
    },
    {
     "id": "de-a1-u04-q10",
@@ -1703,11 +1703,11 @@
      "en": "trinkt gern Tee mit Milch = likes tea with milk."
     },
     "options": [
-     "Kaffee",
      "Tee mit Milch",
-     "Wasser"
+     "Wasser",
+     "Kaffee"
     ],
-    "answer": 1
+    "answer": 0
    },
    {
     "id": "de-a1-u04-q13",
