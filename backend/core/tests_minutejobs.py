@@ -26,6 +26,15 @@ class _Base(TestCase):
                        lambda name: os.path.join(self.tmp.name, name + ".lock"))
         p.start()
         self.addCleanup(p.stop)
+        # minfold: turn_monitor rides minute_jobs — no real ss / STUN probe /
+        # coturn log / state file from a test run
+        for target, kw in (("core.turn_monitor.run_once",
+                            {"return_value": (mock.Mock(), [], {})}),
+                           ("core.turn_monitor.load_state", {"return_value": {}}),
+                           ("core.turn_monitor.save_state", {})):
+            q = mock.patch(target, **kw)
+            q.start()
+            self.addCleanup(q.stop)
 
     def hb(self, name):
         return JobHeartbeat.objects.filter(name=name).first()
@@ -44,10 +53,13 @@ class MinuteJobsTests(_Base):
                            wraps=call_command) as cc:
             self.run_cmd()
         self.assertEqual([c.args[0] for c in cc.call_args_list],
-                         ["journey_sweep", "antitheft_escalate", "school_mode_tick", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "agent_core_run"])
-        self.assertTrue(cc.call_args_list[0].kwargs["quiet"])
+                         ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "agent_core_run"])
+        # minfold: calls_sweep now runs first; journey_sweep keeps --quiet
+        self.assertTrue(cc.call_args_list[1].kwargs["quiet"])
         # every job's heartbeat recorded OK, as from its own cron line
-        for name in ("journey_sweep", "antitheft_escalate", "school_mode_tick", "agent_core_run"):
+        for name in ("journey_sweep", "antitheft_escalate", "school_mode_tick", "agent_core_run",
+                     "calls_sweep", "shop_guard_tick", "push_due_reminders",
+                     "bizagent_process", "turn_monitor"):
             hb = self.hb(name)
             self.assertIsNotNone(hb, name)
             self.assertEqual(hb.last_rc, 0)
@@ -150,11 +162,13 @@ class OpsWatchCronTests(TestCase):
         new = H.minute_jobs_cron_line()
         for n in ("journey_sweep", "antitheft_escalate"):
             self.assertTrue(H.is_scheduled(H.JOB_BY_NAME[n], new), n)
-        self.assertFalse(H.is_scheduled(H.JOB_BY_NAME["calls_sweep"], new))
+        # minfold: calls_sweep rides minute_jobs now — tagada_sweep (*/5,
+        # own line) is the job the minute_jobs line must NOT schedule
+        self.assertFalse(H.is_scheduled(H.JOB_BY_NAME["tagada_sweep"], new))
         missing = [j.name for j, _ in H.missing_cron(new)]
         self.assertNotIn("journey_sweep", missing)
         self.assertNotIn("antitheft_escalate", missing)
-        self.assertIn("calls_sweep", missing)
+        self.assertIn("tagada_sweep", missing)
 
     def test_both_old_and_new_during_switch(self):
         text = self.OLD + "\n" + H.minute_jobs_cron_line()
@@ -168,12 +182,12 @@ class OpsWatchCronTests(TestCase):
     def test_exact_new_line(self):
         self.assertEqual(
             H.minute_jobs_cron_line(),
-            "* * * * * ubuntu cd /home/ubuntu/assisto/backend && nice -n10 "
+            "* * * * * ubuntu sleep 3 && cd /home/ubuntu/assisto/backend && nice -n10 "
             "/home/ubuntu/assisto/.venv/bin/python manage.py minute_jobs --log-dir "
             "/home/ubuntu/assisto/backend/logs >> /home/ubuntu/assisto/backend/logs/"
             "minute_jobs.log 2>&1")
         self.assertEqual(H.lock_path("journey_sweep"), "/tmp/assisto-journey-sweep.lock")
-        self.assertEqual([n for n, _ in H.MINUTE_JOBS], ["journey_sweep", "antitheft_escalate", "school_mode_tick", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "agent_core_run"])
+        self.assertEqual([n for n, _ in H.MINUTE_JOBS], ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "agent_core_run"])
 
     def test_snapshot_no_false_not_scheduled(self):
         snap = H.snapshot(cron_text=H.minute_jobs_cron_line(),
@@ -247,3 +261,144 @@ class BizaiGatedJobsTests(TestCase):
         import os
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.assertFalse(os.path.exists(os.path.join(root, "deploy", "bizai", "bizai.cron")))
+
+
+# ====================================================================== minfold
+class MinuteFoldTests(_Base):
+    """minfold (25 Dec): push_due_reminders, calls_sweep, turn_monitor,
+    shop_guard_tick, bizagent_process ride minute_jobs — calls_sweep first,
+    isolation, per-job lock, per-job time budget, whole run bounded, one
+    timing line per run."""
+
+    FOLDED = ("push_due_reminders", "calls_sweep", "turn_monitor", "shop_guard_tick",
+              "bizagent_process")
+
+    def test_folded_jobs_are_via_minute_jobs_calls_sweep_first(self):
+        self.assertEqual(H.MINUTE_JOB_NAMES[0], "calls_sweep")
+        self.assertEqual(H.MINUTE_JOB_NAMES[-1], "agent_core_run")
+        for n in self.FOLDED:
+            self.assertIn(n, H.MINUTE_JOB_NAMES)
+            self.assertEqual(H.JOB_BY_NAME[n].via, "minute_jobs", n)
+            self.assertEqual(H.JOB_BY_NAME[n].recommended_line(), H.minute_jobs_cron_line())
+        # the safety jobs keep running before the folded background jobs
+        idx = H.MINUTE_JOB_NAMES.index
+        self.assertLess(idx("antitheft_escalate"), idx("shop_guard_tick"))
+        self.assertLess(idx("shop_guard_tick"), idx("push_due_reminders"))
+        self.assertLess(idx("push_due_reminders"), idx("bizagent_process"))
+
+    def test_budgets_fit_the_minute(self):
+        self.assertLessEqual(H.MINUTE_JOBS_OFFSET_S + H.MINUTE_JOBS_DEADLINE_S, 50)
+        for n in H.MINUTE_JOB_NAMES:
+            self.assertGreater(H.minute_job_budget(n), 0, n)
+            self.assertLessEqual(H.minute_job_budget(n), H.MINUTE_JOBS_DEADLINE_S, n)
+        self.assertEqual(H.minute_job_budget("calls_sweep"), 10)
+
+    def test_calls_sweep_failure_never_stops_the_others(self):
+        with mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.views_c2_calls.sweep_all", side_effect=RuntimeError("db")):
+            with self.assertRaises(SystemExit) as cm:
+                self.run_cmd()
+        self.assertEqual(cm.exception.code, 1)
+        self.assertEqual(self.hb("calls_sweep").last_rc, 1)
+        for n in ("journey_sweep", "shop_guard_tick", "push_due_reminders",
+                  "bizagent_process", "turn_monitor", "agent_core_run"):
+            self.assertEqual(self.hb(n).last_rc, 0, n)
+
+    def test_slow_job_is_stopped_at_its_budget_and_the_next_runs(self):
+        import time as _t
+        jobs = (("calls_sweep", {}), ("turn_monitor", {}))
+        with mock.patch.object(H, "MINUTE_JOBS", jobs), \
+                mock.patch.dict(H.MINUTE_JOB_BUDGET_S, {"calls_sweep": 0.3}), \
+                mock.patch("core.views_c2_calls.sweep_all",
+                           side_effect=lambda: _t.sleep(5) or {}):
+            t0 = _t.monotonic()
+            with self.assertRaises(SystemExit) as cm:
+                out, err = self.run_cmd()
+            self.assertLess(_t.monotonic() - t0, 3)
+        self.assertEqual(cm.exception.code, 1)
+        hb = self.hb("calls_sweep")
+        self.assertEqual(hb.last_rc, 124)
+        self.assertIn("time limit", hb.last_error)
+        self.assertFalse(hb.running)
+        self.assertEqual(self.hb("turn_monitor").last_rc, 0)
+        # the timer never outlives the job
+        import signal as _s
+        self.assertEqual(_s.getitimer(_s.ITIMER_REAL), (0.0, 0.0))
+
+    def test_deadline_skips_late_jobs_for_next_minute(self):
+        jobs = (("calls_sweep", {}), ("turn_monitor", {}))
+        with mock.patch.object(H, "MINUTE_JOBS", jobs), \
+                mock.patch.object(H, "MINUTE_JOBS_DEADLINE_S", 0):
+            out, err = self.run_cmd()          # a skip is not a failure
+        self.assertEqual(err, "")
+        self.assertIsNone(self.hb("calls_sweep"))
+        self.assertIn("calls_sweep=0ms:late", out)
+        self.assertIn("turn_monitor=0ms:late", out)
+
+    def test_own_soft_budget_never_exceeds_the_time_left(self):
+        jobs = (("agent_core_run", {"seconds": 20.0}),)
+        with mock.patch.object(H, "MINUTE_JOBS", jobs), \
+                mock.patch.object(H, "MINUTE_JOBS_DEADLINE_S", 10), \
+                mock.patch("core.management.commands.minute_jobs.call_command") as cc:
+            self.run_cmd()
+        self.assertLessEqual(cc.call_args.kwargs["seconds"], 8.0)
+        self.assertEqual(dict(H.MINUTE_JOBS)["agent_core_run"], {"seconds": 20.0})
+
+    def test_shop_guard_keeps_its_cron_flock(self):
+        # the very file the old `flock -n /tmp/assisto-shop-guard-tick.lock`
+        # line used: an old line still running (switch-over minute) -> skip
+        self.assertEqual(H.lock_path("shop_guard_tick"), os.path.join(
+            self.tmp.name, "shop_guard_tick.lock"))
+        with mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.cctvx_views.tick", return_value={}) as tick:
+            with minute_jobs.job_lock("shop_guard_tick") as got:
+                self.assertTrue(got)
+                out, err = self.run_cmd()
+            self.assertFalse(tick.called)
+            self.assertIn("shop_guard_tick=", out)
+            self.assertIn(":locked", out)
+            self.assertEqual(self.hb("calls_sweep").last_rc, 0)
+            self.run_cmd()
+            self.assertTrue(tick.called)
+
+    def test_timing_line_goes_to_its_own_log_not_stdout(self):
+        d = self.tmp.name
+        with mock.patch("core.journey_watch.sweep", return_value={}), \
+                mock.patch("core.management.commands.minute_jobs.write_syslog") as sl:
+            out, _ = self.run_cmd("--log-dir", d)
+        self.assertEqual(out, "")
+        txt = Path(d, "minute_jobs_timing.log").read_text()
+        self.assertIn("minute_jobs total=", txt)
+        for n in H.MINUTE_JOB_NAMES:
+            self.assertRegex(txt, r"\b%s=\d+ms" % n)
+        self.assertIn("minute_jobs total=", sl.call_args.args[0])
+
+    def test_time_budget_restores_previous_handler(self):
+        import signal as _s
+        before = _s.getsignal(_s.SIGALRM)
+        with minute_jobs.time_budget(5):
+            self.assertIs(_s.getsignal(_s.SIGALRM), minute_jobs._on_alarm)
+        self.assertIs(_s.getsignal(_s.SIGALRM), before)
+        self.assertEqual(_s.getitimer(_s.ITIMER_REAL), (0.0, 0.0))
+
+
+class AtomicStateFileTests(SimpleTestCase):
+    """minfold: the folded jobs' state files (turn_monitor, push marker) are
+    rewritten atomically — a stop mid-write keeps the old file whole."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = os.path.join(self.tmp.name, "turn_monitor_state.json")
+
+    def test_turn_monitor_state_survives_a_stop(self):
+        from core import turn_monitor as M
+        M.save_state(self.path, {"ts": 1, "off": 10})
+        for target in ("core.atomic_file.os.replace", "core.atomic_file.os.fsync"):
+            with mock.patch(target, side_effect=SystemExit(124)):
+                with self.assertRaises(SystemExit):
+                    M.save_state(self.path, {"ts": 2, "off": 99})
+            self.assertEqual(M.load_state(self.path), {"ts": 1, "off": 10}, target)
+            self.assertEqual(sorted(os.listdir(self.tmp.name)), ["turn_monitor_state.json"])
+        M.save_state(self.path, {"ts": 3})
+        self.assertEqual(M.load_state(self.path), {"ts": 3})
