@@ -295,6 +295,37 @@ class RealCourseTests(SimpleTestCase):
         self.assertGreaterEqual(a2["items"], 600)
         self.assertGreaterEqual(a2["exams"], 1)
 
+    def test_german_b1_is_live_and_fully_validated(self):
+        """Owner order 006 (every level, German first): B1 complete — 12
+        units, every unit test, a practice exam in the public four-module
+        shape (Lesen 5 parts / 30 q, Hören 4 parts / 30 q, Schreiben 3 tasks,
+        Sprechen 3 tasks), zero failing items. Still Premium (not the first
+        level), and the practice label never claims a certificate."""
+        course, res = CK.check_course(REAL)
+        b1 = res.levels["B1"]
+        self.assertTrue(b1["complete"], b1["errors"][:10])
+        self.assertEqual(b1["fail"], 0)
+        self.assertGreaterEqual(b1["units"], 12)
+        self.assertGreaterEqual(b1["items"], 600)
+        self.assertGreaterEqual(b1["exams"], 1)
+        self.assertTrue(T.level_needs_premium(course, "B1"))
+        files = CK.course_files(REAL)
+        exam = files["levels"]["B1"]["exams"][0]
+        self.assertIn("practice", exam["label"]["en"].lower())
+        mods = {m["id"]: m for m in exam["modules"]}
+        self.assertEqual(sorted(mods), ["hoeren", "lesen", "schreiben", "sprechen"])
+        nq = {mid: sum(len(p.get("questions") or []) for p in m["parts"]) for mid, m in mods.items()}
+        self.assertEqual((len(mods["lesen"]["parts"]), nq["lesen"]), (5, 30))
+        self.assertEqual((len(mods["hoeren"]["parts"]), nq["hoeren"]), (4, 30))
+        self.assertEqual(len(mods["schreiben"]["parts"]), 3)
+        self.assertEqual(len(mods["sprechen"]["parts"]), 3)
+        # the B1 grammar of the public CEFR B1 profile is taught (one grammar lesson per unit)
+        grammar = " ".join(les["title"]["en"] for u in files["levels"]["B1"]["units"]
+                           for les in u["lessons"] if les["kind"] == "grammar").lower()
+        for topic in ("obwohl", "relative", "präteritum", "passive", "konjunktiv ii",
+                      "um … zu", "genitive", "n-declension", "plusquamperfekt"):
+            self.assertIn(topic, grammar)
+
     def test_every_item_has_every_field(self):
         files = CK.course_files(REAL)
         n = 0

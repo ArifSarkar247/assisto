@@ -1,0 +1,1824 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "B1",
+ "unit": 11,
+ "id": "de-b1-u11",
+ "version": 1,
+ "title": {
+  "bn": "টাকা, চুক্তি আর গ্রাহকের অধিকার",
+  "en": "Money, contracts and consumer rights"
+ },
+ "can_do": {
+  "bn": "ব্যাংক, বিমা আর চুক্তি নিয়ে দরকারি কথা বুঝতে ও বলতে পারবেন; ভুল বিল বা সতর্কতা চিঠি (Mahnung) পেলে কী করবেন জানবেন; চুক্তি বাতিল বা অভিযোগের চিঠি লিখতে পারবেন; n-Deklination (den Kunden, dem Kollegen, Herrn) ঠিকভাবে ব্যবহার করতে পারবেন।",
+  "en": "Understand and talk about banks, insurance and contracts; know what to do with a wrong bill or a reminder letter (Mahnung); write a letter cancelling a contract or making a complaint; use the n-declension correctly (den Kunden, dem Kollegen, Herrn)."
+ },
+ "lessons": [
+  {
+   "id": "de-b1-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: টাকা আর বিমা",
+    "en": "Words: money and insurance"
+   },
+   "intro": {
+    "bn": "জার্মানিতে চিঠির মাধ্যমে অনেক কাজ হয়: বিল, চুক্তি, বিমা, সতর্কতা। সময়মতো উত্তর না দিলে খরচ বেড়ে যায়। এই ইউনিটে এমন চিঠি বোঝা আর নিজের অধিকার রক্ষার ভাষা শিখবেন।",
+    "en": "In Germany a lot happens by letter: bills, contracts, insurance, reminders. If you don't answer in time, costs go up. In this unit you learn to understand such letters and to stand up for your rights."
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kunde",
+     "pron_bn": "ডের কুন্ডে",
+     "bn": "গ্রাহক",
+     "en": "customer",
+     "gender": "m",
+     "plural": "die Kunden",
+     "example": {
+      "target": "Der Verkäufer hat dem Kunden einen günstigen Vertrag angeboten.",
+      "bn": "বিক্রেতা গ্রাহককে একটা সস্তা চুক্তির প্রস্তাব দিয়েছেন।",
+      "en": "The salesman offered the customer a cheap contract."
+     },
+     "note": {
+      "bn": "n-Deklination: den Kunden, dem Kunden, des Kunden।",
+      "en": "n-declension: den Kunden, dem Kunden, des Kunden."
+     }
+    },
+    {
+     "id": "de-b1-u11-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Haftpflichtversicherung",
+     "pron_bn": "ডি হাফ্টপ্ফ্লিশটফেয়ারজিশেরুং",
+     "bn": "দায় বিমা (অন্যের ক্ষতি হলে)",
+     "en": "personal liability insurance",
+     "gender": "f",
+     "plural": "die Haftpflichtversicherungen",
+     "example": {
+      "target": "Die Haftpflichtversicherung bezahlt, wenn ich aus Versehen etwas kaputt mache.",
+      "bn": "ভুল করে কিছু নষ্ট করলে দায় বিমা খরচ দেয়।",
+      "en": "The liability insurance pays if I break something by accident."
+     }
+    },
+    {
+     "id": "de-b1-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Beitrag",
+     "pron_bn": "ডের বাইট্রাগ",
+     "bn": "(নিয়মিত) চাঁদা, প্রিমিয়াম",
+     "en": "contribution, premium",
+     "gender": "m",
+     "plural": "die Beiträge",
+     "example": {
+      "target": "Der Beitrag für die Versicherung wird jeden Monat abgebucht.",
+      "bn": "বিমার প্রিমিয়াম প্রতি মাসে অ্যাকাউন্ট থেকে কেটে নেওয়া হয়।",
+      "en": "The insurance premium is debited every month."
+     }
+    },
+    {
+     "id": "de-b1-u11-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Mahnung",
+     "pron_bn": "ডি মানুং",
+     "bn": "সতর্কতা চিঠি (বিল না দিলে)",
+     "en": "payment reminder",
+     "gender": "f",
+     "plural": "die Mahnungen",
+     "example": {
+      "target": "Ich habe eine Mahnung bekommen, weil ich die Rechnung vergessen habe.",
+      "bn": "বিল দিতে ভুলে যাওয়ায় আমি একটা সতর্কতা চিঠি পেয়েছি।",
+      "en": "I got a reminder because I forgot the bill."
+     }
+    },
+    {
+     "id": "de-b1-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Betrag",
+     "pron_bn": "ডের বেট্রাগ",
+     "bn": "পরিমাণ (টাকার)",
+     "en": "amount",
+     "gender": "m",
+     "plural": "die Beträge",
+     "example": {
+      "target": "Bitte überweisen Sie den Betrag bis zum 15. Mai.",
+      "bn": "দয়া করে ১৫ মে-র মধ্যে টাকাটা পাঠান।",
+      "en": "Please transfer the amount by 15 May."
+     }
+    },
+    {
+     "id": "de-b1-u11-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Steuer",
+     "pron_bn": "ডি শটয়ার",
+     "bn": "কর, ট্যাক্স",
+     "en": "tax",
+     "gender": "f",
+     "plural": "die Steuern",
+     "example": {
+      "target": "Von meinem Gehalt gehen fast dreißig Prozent für Steuern weg.",
+      "bn": "আমার বেতনের প্রায় ত্রিশ শতাংশ কর হিসেবে চলে যায়।",
+      "en": "Almost thirty per cent of my salary goes on tax."
+     }
+    },
+    {
+     "id": "de-b1-u11-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Kredit",
+     "pron_bn": "ডের ক্রেডীট",
+     "bn": "ঋণ",
+     "en": "loan, credit",
+     "gender": "m",
+     "plural": "die Kredite",
+     "example": {
+      "target": "Für das Auto haben wir einen Kredit von der Bank bekommen.",
+      "bn": "গাড়ির জন্য আমরা ব্যাংক থেকে ঋণ পেয়েছি।",
+      "en": "We got a loan from the bank for the car."
+     }
+    },
+    {
+     "id": "de-b1-u11-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Zinsen",
+     "pron_bn": "ডি ৎসিন্জেন",
+     "bn": "সুদ",
+     "en": "interest",
+     "gender": "f",
+     "plural": "die Zinsen",
+     "plural_only": true,
+     "example": {
+      "target": "Bei diesem Kredit sind die Zinsen sehr hoch.",
+      "bn": "এই ঋণে সুদ খুব বেশি।",
+      "en": "The interest on this loan is very high."
+     }
+    },
+    {
+     "id": "de-b1-u11-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Onlinebanking",
+     "pron_bn": "ডাস অনলাইনব্যাংকিং",
+     "bn": "অনলাইন ব্যাংকিং",
+     "en": "online banking",
+     "gender": "n",
+     "plural": "-",
+     "example": {
+      "target": "Mit Onlinebanking kann ich jederzeit Geld überweisen.",
+      "bn": "অনলাইন ব্যাংকিংয়ে আমি যেকোনো সময় টাকা পাঠাতে পারি।",
+      "en": "With online banking I can transfer money at any time."
+     }
+    },
+    {
+     "id": "de-b1-u11-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Dauerauftrag",
+     "pron_bn": "ডের ডাউয়ারআউফট্রাগ",
+     "bn": "স্থায়ী নির্দেশ (প্রতি মাসে স্বয়ংক্রিয় পেমেন্ট)",
+     "en": "standing order",
+     "gender": "m",
+     "plural": "die Daueraufträge",
+     "example": {
+      "target": "Die Miete bezahle ich mit einem Dauerauftrag.",
+      "bn": "আমি ভাড়া একটা স্থায়ী নির্দেশ দিয়ে দিই।",
+      "en": "I pay the rent by standing order."
+     }
+    },
+    {
+     "id": "de-b1-u11-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Lastschrift",
+     "pron_bn": "ডি লাস্টশ্রিফ্ট",
+     "bn": "ডেবিট (প্রতিষ্ঠান অ্যাকাউন্ট থেকে টাকা কেটে নেয়)",
+     "en": "direct debit",
+     "gender": "f",
+     "plural": "die Lastschriften",
+     "example": {
+      "target": "Der Handyvertrag wird per Lastschrift bezahlt.",
+      "bn": "মোবাইলের চুক্তির টাকা ডেবিটে কেটে নেওয়া হয়।",
+      "en": "The mobile contract is paid by direct debit."
+     }
+    },
+    {
+     "id": "de-b1-u11-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "monatlich",
+     "pron_bn": "মোনাটলিশ",
+     "bn": "মাসিক",
+     "en": "monthly",
+     "example": {
+      "target": "Die monatlichen Kosten für Strom sind gestiegen.",
+      "bn": "বিদ্যুতের মাসিক খরচ বেড়েছে।",
+      "en": "The monthly costs for electricity have gone up."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: চুক্তি আর অধিকার",
+    "en": "Words: contracts and rights"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Widerruf",
+     "pron_bn": "ডের ভীডাররুফ",
+     "bn": "চুক্তি প্রত্যাহার (নির্দিষ্ট সময়ের মধ্যে)",
+     "en": "withdrawal, cancellation (within a period)",
+     "gender": "m",
+     "plural": "die Widerrufe",
+     "example": {
+      "target": "Wenn Sie online kaufen, haben Sie ein Recht auf Widerruf innerhalb von 14 Tagen.",
+      "bn": "অনলাইনে কিনলে ১৪ দিনের মধ্যে প্রত্যাহারের অধিকার আছে।",
+      "en": "If you buy online, you have a right of withdrawal within 14 days."
+     }
+    },
+    {
+     "id": "de-b1-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Recht",
+     "pron_bn": "ডাস রেশট",
+     "bn": "অধিকার; আইন",
+     "en": "right; law",
+     "gender": "n",
+     "plural": "die Rechte",
+     "example": {
+      "target": "Als Mieter haben Sie viele Rechte.",
+      "bn": "ভাড়াটে হিসেবে আপনার অনেক অধিকার আছে।",
+      "en": "As a tenant you have many rights."
+     }
+    },
+    {
+     "id": "de-b1-u11-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Laufzeit",
+     "pron_bn": "ডি লাউফৎসাইট",
+     "bn": "(চুক্তির) মেয়াদ",
+     "en": "term, duration (of a contract)",
+     "gender": "f",
+     "plural": "die Laufzeiten",
+     "example": {
+      "target": "Der Vertrag hat eine Laufzeit von 24 Monaten.",
+      "bn": "চুক্তিটার মেয়াদ ২৪ মাস।",
+      "en": "The contract has a term of 24 months."
+     }
+    },
+    {
+     "id": "de-b1-u11-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Bedingung",
+     "pron_bn": "ডি বেডিঙ্গুং",
+     "bn": "শর্ত",
+     "en": "condition",
+     "gender": "f",
+     "plural": "die Bedingungen",
+     "example": {
+      "target": "Lesen Sie die Bedingungen genau, bevor Sie unterschreiben.",
+      "bn": "সই করার আগে শর্তগুলো ভালো করে পড়ুন।",
+      "en": "Read the conditions carefully before you sign."
+     }
+    },
+    {
+     "id": "de-b1-u11-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Verbraucherzentrale",
+     "pron_bn": "ডি ফেয়ারব্রাউখারৎসেন্ট্রালে",
+     "bn": "ভোক্তা পরামর্শ কেন্দ্র",
+     "en": "consumer advice centre",
+     "gender": "f",
+     "plural": "die Verbraucherzentralen",
+     "example": {
+      "target": "Die Verbraucherzentrale hat mir bei dem Problem mit dem Vertrag geholfen.",
+      "bn": "চুক্তির সমস্যায় ভোক্তা পরামর্শ কেন্দ্র আমাকে সাহায্য করেছে।",
+      "en": "The consumer advice centre helped me with the contract problem."
+     }
+    },
+    {
+     "id": "de-b1-u11-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Fehler",
+     "pron_bn": "ডের ফেলার",
+     "bn": "ভুল",
+     "en": "mistake, error",
+     "gender": "m",
+     "plural": "die Fehler",
+     "example": {
+      "target": "In der Rechnung ist ein Fehler: Ich habe nur ein Paket bestellt.",
+      "bn": "বিলে একটা ভুল আছে: আমি মাত্র একটা পার্সেল অর্ডার করেছি।",
+      "en": "There is a mistake in the bill: I only ordered one parcel."
+     }
+    },
+    {
+     "id": "de-b1-u11-n07",
+     "type": "word",
+     "pos": "verb",
+     "target": "abschließen",
+     "pron_bn": "আপশ্লীসেন",
+     "bn": "(চুক্তি) করা; তালা দেওয়া",
+     "en": "to sign (a contract); to lock",
+     "conj": {
+      "ich": "schließe ab",
+      "du": "schließt ab",
+      "er": "schließt ab",
+      "wir": "schließen ab",
+      "ihr": "schließt ab",
+      "sie_pl": "schließen ab"
+     },
+     "forms": [
+      "abgeschlossen"
+     ],
+     "example": {
+      "target": "Ich habe online eine neue Versicherung abgeschlossen.",
+      "bn": "আমি অনলাইনে একটা নতুন বিমা করেছি।",
+      "en": "I took out a new insurance policy online."
+     }
+    },
+    {
+     "id": "de-b1-u11-n08",
+     "type": "word",
+     "pos": "verb",
+     "target": "widerrufen",
+     "pron_bn": "ভীডাররুফেন",
+     "bn": "প্রত্যাহার করা",
+     "en": "to withdraw, to revoke",
+     "conj": {
+      "ich": "widerrufe",
+      "du": "widerrufst",
+      "er": "widerruft",
+      "wir": "widerrufen",
+      "ihr": "widerruft",
+      "sie_pl": "widerrufen"
+     },
+     "forms": [
+      "widerrufen"
+     ],
+     "example": {
+      "target": "Ich möchte den Vertrag widerrufen, den ich gestern abgeschlossen habe.",
+      "bn": "গতকাল যে চুক্তি করেছি, সেটা আমি প্রত্যাহার করতে চাই।",
+      "en": "I would like to withdraw from the contract that I signed yesterday."
+     }
+    },
+    {
+     "id": "de-b1-u11-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "abbuchen",
+     "pron_bn": "আপবুখেন",
+     "bn": "(অ্যাকাউন্ট থেকে) কেটে নেওয়া",
+     "en": "to debit",
+     "conj": {
+      "ich": "buche ab",
+      "du": "buchst ab",
+      "er": "bucht ab",
+      "wir": "buchen ab",
+      "ihr": "bucht ab",
+      "sie_pl": "buchen ab"
+     },
+     "forms": [
+      "abgebucht"
+     ],
+     "example": {
+      "target": "Die Firma hat 30 Euro zu viel von meinem Konto abgebucht.",
+      "bn": "কোম্পানি আমার অ্যাকাউন্ট থেকে ৩০ ইউরো বেশি কেটে নিয়েছে।",
+      "en": "The company debited 30 euros too much from my account."
+     }
+    },
+    {
+     "id": "de-b1-u11-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "erstatten",
+     "pron_bn": "এয়ারশটাটেন",
+     "bn": "ফেরত দেওয়া (টাকা)",
+     "en": "to refund",
+     "conj": {
+      "ich": "erstatte",
+      "du": "erstattest",
+      "er": "erstattet",
+      "wir": "erstatten",
+      "ihr": "erstattet",
+      "sie_pl": "erstatten"
+     },
+     "forms": [
+      "erstattet"
+     ],
+     "example": {
+      "target": "Die Krankenkasse erstattet einen Teil der Kosten.",
+      "bn": "স্বাস্থ্যবিমা খরচের একটা অংশ ফেরত দেয়।",
+      "en": "The health insurance refunds part of the costs."
+     }
+    },
+    {
+     "id": "de-b1-u11-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "reklamieren",
+     "pron_bn": "রেক্লামীরেন",
+     "bn": "(ত্রুটি নিয়ে) অভিযোগ করা",
+     "en": "to complain about, to return as faulty",
+     "conj": {
+      "ich": "reklamiere",
+      "du": "reklamierst",
+      "er": "reklamiert",
+      "wir": "reklamieren",
+      "ihr": "reklamiert",
+      "sie_pl": "reklamieren"
+     },
+     "forms": [
+      "reklamiert"
+     ],
+     "example": {
+      "target": "Ich habe den kaputten Fernseher im Geschäft reklamiert.",
+      "bn": "আমি নষ্ট টিভিটা নিয়ে দোকানে অভিযোগ করেছি।",
+      "en": "I complained about the broken TV at the shop."
+     }
+    },
+    {
+     "id": "de-b1-u11-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "schriftlich",
+     "pron_bn": "শ্রিফ্টলিশ",
+     "bn": "লিখিতভাবে",
+     "en": "in writing",
+     "example": {
+      "target": "Die Kündigung muss schriftlich sein, eine E-Mail reicht nicht immer.",
+      "bn": "চুক্তি বাতিলের নোটিশ লিখিত হতে হবে, ইমেইল সবসময় যথেষ্ট নয়।",
+      "en": "The notice must be in writing; an email is not always enough."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l03",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: টাকার আরও শব্দ",
+    "en": "Words: more money words"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-e01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Prozent",
+     "pron_bn": "ডাস প্রোৎসেন্ট",
+     "bn": "শতাংশ",
+     "en": "per cent",
+     "gender": "n",
+     "plural": "die Prozente",
+     "example": {
+      "target": "Im Sommer gibt es zwanzig Prozent Rabatt.",
+      "bn": "গ্রীষ্মে বিশ শতাংশ ছাড় থাকে।",
+      "en": "In summer there is a twenty per cent discount."
+     }
+    },
+    {
+     "id": "de-b1-u11-e02",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Rabatt",
+     "pron_bn": "ডের রাবাট",
+     "bn": "ছাড়",
+     "en": "discount",
+     "gender": "m",
+     "plural": "die Rabatte",
+     "example": {
+      "target": "Mit der Karte bekommen Sie zehn Prozent Rabatt.",
+      "bn": "কার্ড দিয়ে আপনি দশ শতাংশ ছাড় পাবেন।",
+      "en": "With the card you get ten per cent off."
+     }
+    },
+    {
+     "id": "de-b1-u11-e03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "aus Versehen",
+     "pron_bn": "আউস ফেয়ারজেয়েন",
+     "bn": "ভুল করে, অনিচ্ছায়",
+     "en": "by accident",
+     "example": {
+      "target": "Ich habe aus Versehen die falsche Datei gelöscht.",
+      "bn": "আমি ভুল করে ভুল ফাইলটা মুছে ফেলেছি।",
+      "en": "I deleted the wrong file by accident."
+     }
+    },
+    {
+     "id": "de-b1-u11-e04",
+     "type": "word",
+     "pos": "adv",
+     "target": "jederzeit",
+     "pron_bn": "ইয়েডারৎসাইট",
+     "bn": "যেকোনো সময়",
+     "en": "at any time",
+     "example": {
+      "target": "Sie können mich jederzeit anrufen.",
+      "bn": "আপনি আমাকে যেকোনো সময় ফোন করতে পারেন।",
+      "en": "You can call me at any time."
+     }
+    },
+    {
+     "id": "de-b1-u11-e05",
+     "type": "word",
+     "pos": "adv",
+     "target": "mindestens",
+     "pron_bn": "মিন্ডেস্টেন্স",
+     "bn": "অন্তত",
+     "en": "at least",
+     "example": {
+      "target": "Ich lerne jeden Tag mindestens eine Stunde.",
+      "bn": "আমি প্রতিদিন অন্তত এক ঘণ্টা পড়ি।",
+      "en": "I study for at least one hour every day."
+     }
+    },
+    {
+     "id": "de-b1-u11-e06",
+     "type": "word",
+     "pos": "adj",
+     "target": "kostenlos",
+     "pron_bn": "কোস্টেনলোস",
+     "bn": "বিনামূল্যে",
+     "en": "free of charge",
+     "example": {
+      "target": "Das Konto ist kostenlos.",
+      "bn": "অ্যাকাউন্টটা বিনা খরচে।",
+      "en": "The account is free of charge."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l04",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ব্যাংক আর গ্রাহক সেবায়",
+    "en": "Phrases: at the bank and customer service"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte ein Girokonto eröffnen.",
+     "pron_bn": "ইশ ম্যোশটে আইন জিরোকোন্টো এয়ারঅফনেন",
+     "bn": "আমি একটা চলতি হিসাব খুলতে চাই।",
+     "en": "I would like to open a current account.",
+     "example": {
+      "target": "Guten Tag, ich möchte ein kostenloses Girokonto eröffnen.",
+      "bn": "শুভ দিন, আমি একটা বিনা খরচের চলতি হিসাব খুলতে চাই।",
+      "en": "Hello, I would like to open a free current account."
+     }
+    },
+    {
+     "id": "de-b1-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "In meiner Rechnung ist ein Fehler.",
+     "pron_bn": "ইন মাইনার রেশনুং ইস্ট আইন ফেলার",
+     "bn": "আমার বিলে একটা ভুল আছে।",
+     "en": "There is a mistake in my bill.",
+     "example": {
+      "target": "In meiner Rechnung ist ein Fehler, der Betrag ist zu hoch.",
+      "bn": "আমার বিলে একটা ভুল আছে, টাকার পরিমাণ খুব বেশি।",
+      "en": "There is a mistake in my bill; the amount is too high."
+     }
+    },
+    {
+     "id": "de-b1-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte meine Mitgliedschaft kündigen.",
+     "pron_bn": "ইশ ম্যোশটে মাইনে মিটগ্লীডশাফ্ট ক্যুন্ডিগেন",
+     "bn": "আমি আমার সদস্যপদ বাতিল করতে চাই।",
+     "en": "I would like to cancel my membership.",
+     "example": {
+      "target": "Ich möchte meine Mitgliedschaft im Fitnessstudio kündigen.",
+      "bn": "আমি ফিটনেস স্টুডিওর সদস্যপদ বাতিল করতে চাই।",
+      "en": "I would like to cancel my membership at the gym."
+     }
+    },
+    {
+     "id": "de-b1-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bitte bestätigen Sie mir die Kündigung schriftlich.",
+     "pron_bn": "বিটে বেশটেটিগেন জি মীর ডী ক্যুন্ডিগুং শ্রিফ্টলিশ",
+     "bn": "দয়া করে বাতিলের বিষয়টা আমাকে লিখিতভাবে নিশ্চিত করুন।",
+     "en": "Please confirm the cancellation to me in writing.",
+     "example": {
+      "target": "Bitte bestätigen Sie mir die Kündigung schriftlich per Post.",
+      "bn": "দয়া করে বাতিলের বিষয়টা ডাকে লিখিতভাবে নিশ্চিত করুন।",
+      "en": "Please confirm the cancellation to me in writing by post."
+     }
+    },
+    {
+     "id": "de-b1-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Welche Unterlagen brauchen Sie?",
+     "pron_bn": "ভেল্শে উন্টারলাগেন ব্রাউখেন জি",
+     "bn": "আপনার কোন কাগজপত্র লাগবে?",
+     "en": "Which documents do you need?",
+     "example": {
+      "target": "Welche Unterlagen brauchen Sie, um das Konto zu eröffnen?",
+      "bn": "অ্যাকাউন্ট খুলতে আপনার কোন কাগজপত্র লাগবে?",
+      "en": "Which documents do you need to open the account?"
+     }
+    },
+    {
+     "id": "de-b1-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Diese Bestellung ist nicht von mir.",
+     "pron_bn": "ডীজে বেশটেলুং ইস্ট নিশট ফোন মীর",
+     "bn": "এই অর্ডারটা আমার নয়।",
+     "en": "This order isn't mine.",
+     "example": {
+      "target": "Diese Bestellung ist nicht von mir, bitte buchen Sie das Geld zurück.",
+      "bn": "এই অর্ডারটা আমার নয়, দয়া করে টাকাটা ফেরত দিন।",
+      "en": "This order isn't mine; please refund the money."
+     }
+    },
+    {
+     "id": "de-b1-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte mit Ihrem Vorgesetzten sprechen.",
+     "pron_bn": "ইশ ম্যোশটে মিট ঈরেম ফোরগেজেৎসটেন শপ্রেখেন",
+     "bn": "আমি আপনার ঊর্ধ্বতনের সাথে কথা বলতে চাই।",
+     "en": "I would like to speak to your supervisor.",
+     "example": {
+      "target": "Das Problem ist immer noch da. Ich möchte mit Ihrem Vorgesetzten sprechen.",
+      "bn": "সমস্যাটা এখনো রয়ে গেছে। আমি আপনার ঊর্ধ্বতনের সাথে কথা বলতে চাই।",
+      "en": "The problem is still there. I would like to speak to your supervisor."
+     }
+    },
+    {
+     "id": "de-b1-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Kann ich das in Raten bezahlen?",
+     "pron_bn": "কান ইশ ডাস ইন রাটেন বেৎসালেন",
+     "bn": "আমি কি এটা কিস্তিতে দিতে পারি?",
+     "en": "Can I pay this in instalments?",
+     "example": {
+      "target": "Die Rechnung ist sehr hoch. Kann ich das in Raten bezahlen?",
+      "bn": "বিলটা অনেক বেশি। আমি কি এটা কিস্তিতে দিতে পারি?",
+      "en": "The bill is very high. Can I pay this in instalments?"
+     }
+    },
+    {
+     "id": "de-b1-u11-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mir wurde zu viel berechnet.",
+     "pron_bn": "মীর ভুর্ডে ৎসু ফীল বেরেশনেট",
+     "bn": "আমার কাছ থেকে বেশি টাকা নেওয়া হয়েছে।",
+     "en": "I was overcharged.",
+     "example": {
+      "target": "Mir wurde im letzten Monat zu viel berechnet.",
+      "bn": "গত মাসে আমার কাছ থেকে বেশি টাকা নেওয়া হয়েছে।",
+      "en": "I was overcharged last month."
+     }
+    },
+    {
+     "id": "de-b1-u11-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich lege eine Kopie bei.",
+     "pron_bn": "ইশ লেগে আইনে কোপী বাই",
+     "bn": "আমি একটা কপি সাথে দিচ্ছি।",
+     "en": "I am enclosing a copy.",
+     "example": {
+      "target": "Ich lege eine Kopie der Rechnung bei.",
+      "bn": "আমি বিলের একটা কপি সাথে দিচ্ছি।",
+      "en": "I am enclosing a copy of the bill."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l05",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: n-Deklination ব্যবহারে",
+    "en": "Sentences: using the n-declension"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe gestern mit Herrn Schmidt telefoniert.",
+     "pron_bn": "ইশ হাবে গেস্টার্ন মিট হের্ন শ্মিট টেলেফোনীর্ট",
+     "bn": "আমি গতকাল হের শ্মিটের সাথে ফোনে কথা বলেছি।",
+     "en": "I spoke to Mr Schmidt on the phone yesterday.",
+     "example": {
+      "target": "Ich habe gestern mit Herrn Schmidt von der Versicherung telefoniert.",
+      "bn": "আমি গতকাল বিমা কোম্পানির হের শ্মিটের সাথে ফোনে কথা বলেছি।",
+      "en": "Yesterday I spoke on the phone to Mr Schmidt from the insurance company."
+     }
+    },
+    {
+     "id": "de-b1-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Kennst du meinen Kollegen aus Polen?",
+     "pron_bn": "কেন্স্ট ডু মাইনেন কোলেগেন আউস পোলেন",
+     "bn": "তুমি কি পোল্যান্ড থেকে আসা আমার সহকর্মীকে চেনো?",
+     "en": "Do you know my colleague from Poland?",
+     "example": {
+      "target": "Kennst du meinen Kollegen aus Polen? Er spricht auch Englisch.",
+      "bn": "তুমি কি পোল্যান্ড থেকে আসা আমার সহকর্মীকে চেনো? সে ইংরেজিও বলে।",
+      "en": "Do you know my colleague from Poland? He also speaks English."
+     }
+    },
+    {
+     "id": "de-b1-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Der Polizist hat dem Touristen den Weg gezeigt.",
+     "pron_bn": "ডের পোলিৎসিস্ট হাট ডেম টুরিস্টেন ডেন ভেগ গেৎসাইগ্ট",
+     "bn": "পুলিশ পর্যটককে রাস্তা দেখিয়েছেন।",
+     "en": "The police officer showed the tourist the way.",
+     "example": {
+      "target": "Der Polizist hat dem Touristen den Weg zum Bahnhof gezeigt.",
+      "bn": "পুলিশ পর্যটককে স্টেশনের রাস্তা দেখিয়েছেন।",
+      "en": "The police officer showed the tourist the way to the station."
+     }
+    },
+    {
+     "id": "de-b1-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wir helfen unserem Nachbarn beim Umzug.",
+     "pron_bn": "ভীর হেল্ফেন উনজেরেম নাখবার্ন বাইম উমৎসুগ",
+     "bn": "আমরা প্রতিবেশীকে বাসা বদলে সাহায্য করছি।",
+     "en": "We are helping our neighbour with the move.",
+     "example": {
+      "target": "Am Samstag helfen wir unserem Nachbarn beim Umzug.",
+      "bn": "শনিবার আমরা প্রতিবেশীকে বাসা বদলে সাহায্য করছি।",
+      "en": "On Saturday we are helping our neighbour with the move."
+     }
+    },
+    {
+     "id": "de-b1-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Bank hat dem Kunden einen Kredit gegeben.",
+     "pron_bn": "ডী ব্যাংক হাট ডেম কুন্ডেন আইনেন ক্রেডীট গেগেবেন",
+     "bn": "ব্যাংক গ্রাহককে ঋণ দিয়েছে।",
+     "en": "The bank gave the customer a loan.",
+     "example": {
+      "target": "Die Bank hat dem Kunden einen Kredit mit niedrigen Zinsen gegeben.",
+      "bn": "ব্যাংক গ্রাহককে কম সুদে ঋণ দিয়েছে।",
+      "en": "The bank gave the customer a loan with low interest."
+     }
+    },
+    {
+     "id": "de-b1-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Wie ist Ihr Name, bitte?",
+     "pron_bn": "ভী ইস্ট ঈর নামে, বিটে",
+     "bn": "আপনার নাম কী, দয়া করে?",
+     "en": "What is your name, please?",
+     "example": {
+      "target": "Wie ist Ihr Name, bitte? Ich finde Ihren Vertrag nicht.",
+      "bn": "আপনার নাম কী, দয়া করে? আমি আপনার চুক্তিটা খুঁজে পাচ্ছি না।",
+      "en": "What is your name, please? I can't find your contract."
+     }
+    },
+    {
+     "id": "de-b1-u11-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe die Rechnung pünktlich bezahlt.",
+     "pron_bn": "ইশ হাবে ডী রেশনুং প্যুঙ্কটলিশ বেৎসাল্ট",
+     "bn": "আমি বিলটা সময়মতো দিয়েছি।",
+     "en": "I paid the bill on time.",
+     "example": {
+      "target": "Ich habe die Rechnung pünktlich bezahlt, trotzdem habe ich eine Mahnung bekommen.",
+      "bn": "আমি বিলটা সময়মতো দিয়েছি, তবুও একটা সতর্কতা চিঠি পেয়েছি।",
+      "en": "I paid the bill on time; nevertheless I got a reminder."
+     }
+    },
+    {
+     "id": "de-b1-u11-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Die Versicherung übernimmt die Kosten für den Schaden.",
+     "pron_bn": "ডী ফেয়ারজিশেরুং ঊবারনিম্ট ডী কোস্টেন ফ্যুর ডেন শাডেন",
+     "bn": "বিমা ক্ষতির খরচ বহন করে।",
+     "en": "The insurance covers the costs of the damage.",
+     "example": {
+      "target": "Die Versicherung übernimmt die Kosten für den Schaden am Auto.",
+      "bn": "বিমা গাড়ির ক্ষতির খরচ বহন করে।",
+      "en": "The insurance covers the costs of the damage to the car."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l06",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: n-Deklination",
+    "en": "Grammar: the n-declension"
+   },
+   "explain": {
+    "bn": "১) কিছু পুংলিঙ্গ বিশেষ্য Nominativ ছাড়া সব কারকে -n বা -en নেয়। এদের বলে n-Deklination: der Kunde → den Kunden, dem Kunden, des Kunden।\n২) কোন শব্দগুলো? (ক) -e দিয়ে শেষ হওয়া পুংলিঙ্গ মানুষ বা প্রাণী: der Kunde, der Kollege, der Junge, der Neffe, der Löwe। (খ) -ent, -ant, -ist দিয়ে শেষ হওয়া: der Student, der Patient, der Praktikant, der Polizist, der Tourist, der Journalist। (গ) কিছু বিশেষ শব্দ: der Mensch, der Nachbar, der Herr (→ Herrn), der Bauer।\n৩) উদাহরণ: Ich frage den Kollegen। Ich helfe dem Patienten। Das ist das Auto des Nachbarn। Sehr geehrter Herr Klein → Ich schreibe Herrn Klein।\n৪) বিশেষ: der Name → den Namen, dem Namen, কিন্তু Genitiv des Namens। একইভাবে der Buchstabe, der Gedanke।\n৫) চিঠির ঠিকানা আর সম্বোধনে খেয়াল করুন: An Herrn Rahman (Herr নয়!)।",
+    "en": "1) Some masculine nouns add -n or -en in every case except the nominative. This is called the n-declension: der Kunde → den Kunden, dem Kunden, des Kunden.\n2) Which words? (a) Masculine people or animals ending in -e: der Kunde, der Kollege, der Junge, der Neffe, der Löwe. (b) Nouns ending in -ent, -ant, -ist: der Student, der Patient, der Praktikant, der Polizist, der Tourist, der Journalist. (c) Some special words: der Mensch, der Nachbar, der Herr (→ Herrn), der Bauer.\n3) Examples: Ich frage den Kollegen. Ich helfe dem Patienten. Das ist das Auto des Nachbarn. Sehr geehrter Herr Klein → Ich schreibe Herrn Klein.\n4) Special: der Name → den Namen, dem Namen, but genitive des Namens. Likewise der Buchstabe, der Gedanke.\n5) Watch out in addresses: An Herrn Rahman (not Herr!)."
+   },
+   "table": [
+    [
+     "; der Kunde",
+     "der Student",
+     "der Herr"
+    ],
+    [
+     "Nominativ",
+     "der Kunde",
+     "der Student",
+     "der Herr"
+    ],
+    [
+     "Akkusativ",
+     "den Kunden",
+     "den Studenten",
+     "den Herrn"
+    ],
+    [
+     "Dativ",
+     "dem Kunden",
+     "dem Studenten",
+     "dem Herrn"
+    ],
+    [
+     "Genitiv",
+     "des Kunden",
+     "des Studenten",
+     "des Herrn"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-b1-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den Kunden · dem Kunden",
+     "pron_bn": "ডেন কুন্ডেন · ডেম কুন্ডেন",
+     "bn": "-e দিয়ে শেষ পুংলিঙ্গ: -n যোগ হয়",
+     "en": "masculine ending in -e: add -n",
+     "example": {
+      "target": "Der Verkäufer hilft dem Kunden sehr freundlich.",
+      "bn": "বিক্রেতা গ্রাহককে খুব বন্ধুসুলভভাবে সাহায্য করছেন।",
+      "en": "The salesman helps the customer very kindly."
+     }
+    },
+    {
+     "id": "de-b1-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den Studenten · dem Patienten",
+     "pron_bn": "ডেন শটুডেন্টেন · ডেম পাৎসিয়েন্টেন",
+     "bn": "যেসব শব্দের শেষে -ent, -ant বা -ist, সেগুলোতে -en যোগ হয়",
+     "en": "-ent/-ant/-ist: add -en",
+     "example": {
+      "target": "Die Ärztin gibt dem Patienten ein Rezept.",
+      "bn": "ডাক্তার রোগীকে একটা প্রেসক্রিপশন দিচ্ছেন।",
+      "en": "The doctor gives the patient a prescription."
+     }
+    },
+    {
+     "id": "de-b1-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den Nachbarn · den Menschen",
+     "pron_bn": "ডেন নাখবার্ন · ডেন মেন্শেন",
+     "bn": "বিশেষ কিছু শব্দ, যেমন Nachbar আর Mensch-ও এভাবে বদলায়",
+     "en": "special words: Nachbar, Mensch",
+     "example": {
+      "target": "Ich kenne den Nachbarn aus der ersten Etage noch nicht.",
+      "bn": "দোতলার প্রতিবেশীকে আমি এখনো চিনি না।",
+      "en": "I don't know the neighbour from the first floor yet."
+     }
+    },
+    {
+     "id": "de-b1-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Herrn Klein",
+     "pron_bn": "হের্ন ক্লাইন",
+     "bn": "প্রথম কারক ছাড়া সব কারকে Herrn",
+     "en": "Herr → Herrn (except nominative)",
+     "example": {
+      "target": "Ich habe Herrn Klein eine E-Mail geschrieben.",
+      "bn": "আমি হের ক্লাইনকে একটা ইমেইল লিখেছি।",
+      "en": "I wrote Mr Klein an email."
+     }
+    },
+    {
+     "id": "de-b1-u11-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "den Namen · des Namens",
+     "pron_bn": "ডেন নামেন · ডেস নামেন্স",
+     "bn": "Name শব্দটার ষষ্ঠী কারকে শেষে -ns যোগ হয়",
+     "en": "Name: genitive -ns",
+     "example": {
+      "target": "Ich habe den Namen des Kunden vergessen.",
+      "bn": "আমি গ্রাহকের নামটা ভুলে গেছি।",
+      "en": "I have forgotten the customer's name."
+     }
+    },
+    {
+     "id": "de-b1-u11-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "An Herrn …",
+     "pron_bn": "আন হের্ন …",
+     "bn": "চিঠির ঠিকানায় Herrn",
+     "en": "in an address: Herrn",
+     "example": {
+      "target": "Den Brief schicke ich an Herrn Karim Ahmed in Bonn.",
+      "bn": "চিঠিটা আমি বনে হের করিম আহমেদের কাছে পাঠাচ্ছি।",
+      "en": "I am sending the letter to Mr Karim Ahmed in Bonn."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u11-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপ লিখুন (der Kollege)।",
+      "en": "Write the correct form (der Kollege)."
+     },
+     "explain": {
+      "bn": "helfen + Dativ: dem Kollegen।",
+      "en": "helfen + dative: dem Kollegen."
+     },
+     "target": "Ich helfe dem ___ bei der Arbeit.",
+     "answer": "Kollegen"
+    },
+    {
+     "id": "de-b1-u11-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপ লিখুন (der Herr)।",
+      "en": "Write the correct form (der Herr)."
+     },
+     "explain": {
+      "bn": "Akkusativ: Herrn।",
+      "en": "Accusative: Herrn."
+     },
+     "target": "Ich rufe ___ Schneider morgen an.",
+     "answer": "Herrn"
+    },
+    {
+     "id": "de-b1-u11-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "সঠিক রূপটি বেছে নিন।",
+      "en": "Choose the correct form."
+     },
+     "explain": {
+      "bn": "der Student → den Studenten (Akkusativ)।",
+      "en": "der Student → den Studenten (accusative)."
+     },
+     "options": [
+      "Ich kenne den Student.",
+      "Ich kenne den Studenten.",
+      "Ich kenne der Studenten."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-b1-u11-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order."
+     },
+     "explain": {
+      "bn": "dem Patienten (Dativ) + ein Medikament (Akkusativ)।",
+      "en": "dem Patienten (dative) + ein Medikament (accusative)."
+     },
+     "answer": [
+      "Die",
+      "Ärztin",
+      "gibt",
+      "dem",
+      "Patienten",
+      "ein",
+      "Medikament."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u11-l07",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ভোক্তা পরামর্শ — ফোনে চুক্তির ফাঁদ",
+    "en": "Reading: consumer advice — contract traps on the phone"
+   },
+   "text": {
+    "target": "Verbraucher-Tipp: Vorsicht bei Verträgen am Telefon\nHerr Rahim aus Köln bekam letzten Monat einen Anruf. Eine freundliche Frau bot ihm einen neuen Stromvertrag an: „Sie sparen jedes Jahr 200 Euro!“ Herr Rahim sagte am Telefon „ja“, weil er dachte, er bekommt zuerst Informationen per Post. Zwei Wochen später kam ein Brief: Sein alter Vertrag war gekündigt, und der neue Vertrag hatte eine Laufzeit von zwei Jahren – mit höheren Preisen. Was kann man in so einem Fall tun? Die Verbraucherzentrale erklärt: Bei Verträgen am Telefon oder im Internet hat der Kunde ein Widerrufsrecht. Innerhalb von 14 Tagen kann man den Vertrag ohne Grund widerrufen. Die Frist beginnt erst, wenn der Kunde die Vertragsunterlagen bekommen hat. Am besten schickt man den Widerruf schriftlich, per Einschreiben oder per E-Mail, und hebt eine Kopie auf. Herr Rahim hat genau das gemacht. Nach einer Woche bekam er eine Bestätigung, und sein alter Vertrag läuft weiter. Unser Tipp: Sagen Sie am Telefon nie sofort „ja“. Lassen Sie sich alle Angebote schriftlich schicken.",
+    "bn": "ভোক্তা পরামর্শ: ফোনে চুক্তির ব্যাপারে সাবধান\nকোলনের হের রহিম গত মাসে একটা ফোন পেলেন। একজন বন্ধুসুলভ মহিলা তাঁকে বিদ্যুতের নতুন চুক্তির প্রস্তাব দিলেন: „আপনি প্রতি বছর ২০০ ইউরো বাঁচাবেন!“ হের রহিম ফোনে „হ্যাঁ“ বললেন, কারণ তিনি ভেবেছিলেন আগে ডাকে তথ্য পাবেন। দুই সপ্তাহ পরে একটা চিঠি এলো: তাঁর পুরোনো চুক্তি বাতিল হয়ে গেছে, আর নতুন চুক্তির মেয়াদ দুই বছর – বেশি দামে। এমন ক্ষেত্রে কী করা যায়? ভোক্তা পরামর্শ কেন্দ্র বুঝিয়ে বলছে: ফোনে বা ইন্টারনেটে করা চুক্তিতে গ্রাহকের প্রত্যাহারের অধিকার আছে। ১৪ দিনের মধ্যে কোনো কারণ ছাড়াই চুক্তি প্রত্যাহার করা যায়। সময়সীমা শুরু হয় তখনই, যখন গ্রাহক চুক্তির কাগজপত্র হাতে পান। সবচেয়ে ভালো হলো লিখিতভাবে, রেজিস্টার্ড ডাকে বা ইমেইলে প্রত্যাহারের চিঠি পাঠানো আর একটা কপি রেখে দেওয়া। হের রহিম ঠিক তাই করেছেন। এক সপ্তাহ পরে তিনি একটা নিশ্চিতকরণ পেলেন, আর তাঁর পুরোনো চুক্তি চলছে। আমাদের পরামর্শ: ফোনে কখনো সাথে সাথে „হ্যাঁ“ বলবেন না। সব প্রস্তাব লিখিতভাবে পাঠাতে বলুন।",
+    "en": "Consumer tip: be careful with contracts on the phone\nMr Rahim from Cologne got a call last month. A friendly woman offered him a new electricity contract: \"You'll save 200 euros every year!\" Mr Rahim said \"yes\" on the phone because he thought he would first receive information by post. Two weeks later a letter came: his old contract had been cancelled, and the new contract had a term of two years – with higher prices. What can you do in such a case? The consumer advice centre explains: with contracts made by phone or on the internet the customer has a right of withdrawal. Within 14 days you can withdraw from the contract without giving a reason. The period only begins when the customer has received the contract documents. It is best to send the withdrawal in writing, by registered post or by email, and keep a copy. Mr Rahim did exactly that. After a week he received a confirmation, and his old contract continues. Our tip: never say \"yes\" straight away on the phone. Have all offers sent to you in writing."
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Angebot",
+     "pron_bn": "ডাস আনগেবোট",
+     "bn": "প্রস্তাব, অফার",
+     "en": "offer",
+     "gender": "n",
+     "plural": "die Angebote",
+     "example": {
+      "target": "Das Angebot klingt gut, aber ich möchte es zuerst schriftlich sehen.",
+      "bn": "প্রস্তাবটা ভালো শোনাচ্ছে, কিন্তু আমি আগে লিখিতভাবে দেখতে চাই।",
+      "en": "The offer sounds good, but I want to see it in writing first."
+     }
+    },
+    {
+     "id": "de-b1-u11-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Einschreiben",
+     "pron_bn": "ডাস আইনশ্রাইবেন",
+     "bn": "রেজিস্টার্ড ডাক",
+     "en": "registered letter",
+     "gender": "n",
+     "plural": "die Einschreiben",
+     "example": {
+      "target": "Die Kündigung schicke ich per Einschreiben.",
+      "bn": "বাতিলের নোটিশ আমি রেজিস্টার্ড ডাকে পাঠাই।",
+      "en": "I send the notice of cancellation by registered post."
+     }
+    },
+    {
+     "id": "de-b1-u11-r03",
+     "type": "word",
+     "pos": "verb",
+     "target": "anbieten",
+     "pron_bn": "আনবীটেন",
+     "bn": "প্রস্তাব দেওয়া",
+     "en": "to offer",
+     "conj": {
+      "ich": "biete an",
+      "du": "bietest an",
+      "er": "bietet an",
+      "wir": "bieten an",
+      "ihr": "bietet an",
+      "sie_pl": "bieten an"
+     },
+     "forms": [
+      "angeboten",
+      "bot",
+      "an"
+     ],
+     "example": {
+      "target": "Die Firma bietet den Mitarbeitern einen Sprachkurs an.",
+      "bn": "কোম্পানি কর্মীদের ভাষা কোর্সের সুযোগ দেয়।",
+      "en": "The company offers the employees a language course."
+     }
+    },
+    {
+     "id": "de-b1-u11-r04",
+     "type": "word",
+     "pos": "verb",
+     "target": "aufheben",
+     "pron_bn": "আউফহেবেন",
+     "bn": "রেখে দেওয়া; তুলে নেওয়া",
+     "en": "to keep; to pick up",
+     "conj": {
+      "ich": "hebe auf",
+      "du": "hebst auf",
+      "er": "hebt auf",
+      "wir": "heben auf",
+      "ihr": "hebt auf",
+      "sie_pl": "heben auf"
+     },
+     "forms": [
+      "aufgehoben"
+     ],
+     "example": {
+      "target": "Heben Sie alle Rechnungen mindestens zwei Jahre auf.",
+      "bn": "সব বিল অন্তত দুই বছর রেখে দিন।",
+      "en": "Keep all bills for at least two years."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "হের রহিম ভেবেছিলেন তিনি আগে ডাকে তথ্য পাবেন।",
+      "en": "Mr Rahim thought he would first receive information by post."
+     },
+     "explain": {
+      "bn": "weil er dachte, er bekommt zuerst Informationen per Post — হ্যাঁ।",
+      "en": "Yes, that is what he thought."
+     },
+     "answer": true
+    },
+    {
+     "id": "de-b1-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "প্রত্যাহারের সময়সীমা কখন শুরু হয়?",
+      "en": "When does the withdrawal period begin?"
+     },
+     "explain": {
+      "bn": "wenn der Kunde die Vertragsunterlagen bekommen hat।",
+      "en": "when the customer has received the contract documents."
+     },
+     "options": [
+      "wenn der Kunde die Unterlagen bekommen hat",
+      "nach einem Monat",
+      "am Tag des Anrufs"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u11-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "লেখার শেষ পরামর্শ কী?",
+      "en": "What is the final tip in the text?"
+     },
+     "explain": {
+      "bn": "কখনো সাথে সাথে „ja“ বলবেন না; প্রস্তাব লিখিতভাবে চান।",
+      "en": "Never say \"yes\" immediately; ask for offers in writing."
+     },
+     "options": [
+      "Nie Strom sparen.",
+      "Am Telefon sofort ja sagen.",
+      "Angebote schriftlich schicken lassen."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u11-l08",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ব্যাংকে অ্যাকাউন্ট খোলা",
+    "en": "Listening: opening a bank account"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag, Sie möchten ein Konto eröffnen? Nehmen Sie bitte Platz.",
+     "bn": "শুভ দিন, আপনি অ্যাকাউন্ট খুলতে চান? দয়া করে বসুন।",
+     "en": "Hello, you'd like to open an account? Please take a seat."
+    },
+    {
+     "spk": "B",
+     "text": "Ja, ein Girokonto. Ich habe eine neue Stelle, und mein Arbeitgeber braucht meine Kontonummer.",
+     "bn": "হ্যাঁ, একটা চলতি হিসাব। আমি নতুন চাকরি পেয়েছি, আর আমার নিয়োগকর্তার আমার অ্যাকাউন্ট নম্বর দরকার।",
+     "en": "Yes, a current account. I have a new job, and my employer needs my account number."
+    },
+    {
+     "spk": "A",
+     "text": "Gern. Ich brauche Ihren Pass, Ihre Meldebescheinigung und Ihre Steuer-ID.",
+     "bn": "অবশ্যই। আমার আপনার পাসপোর্ট, ঠিকানা নিবন্ধনের সনদ আর কর শনাক্তকরণ নম্বর লাগবে।",
+     "en": "Certainly. I need your passport, your registration certificate and your tax ID."
+    },
+    {
+     "spk": "B",
+     "text": "Die Steuer-ID habe ich leider nicht dabei. Kann ich sie später nachreichen?",
+     "bn": "দুঃখিত, কর শনাক্তকরণ নম্বরটা সাথে নেই। পরে কি জমা দিতে পারি?",
+     "en": "Unfortunately I don't have my tax ID with me. Can I hand it in later?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, das ist kein Problem. Das Konto kostet im Monat vier Euro. Wenn jeden Monat mindestens 700 Euro Gehalt eingehen, ist es kostenlos.",
+     "bn": "হ্যাঁ, সমস্যা নেই। অ্যাকাউন্টের খরচ মাসে চার ইউরো। প্রতি মাসে অন্তত ৭০০ ইউরো বেতন এলে এটা বিনা খরচে।",
+     "en": "Yes, that's no problem. The account costs four euros a month. If at least 700 euros of salary come in every month, it is free."
+    },
+    {
+     "spk": "B",
+     "text": "Das ist gut. Und bekomme ich auch eine Karte für den Geldautomaten?",
+     "bn": "ভালো। আর আমি কি এটিএম-এর জন্য একটা কার্ডও পাব?",
+     "en": "Good. And will I also get a card for the cash machine?"
+    },
+    {
+     "spk": "A",
+     "text": "Ja, die Karte und die Geheimzahl schicken wir Ihnen getrennt per Post, in etwa einer Woche.",
+     "bn": "হ্যাঁ, কার্ড আর পিন আমরা আলাদাভাবে ডাকে পাঠাব, প্রায় এক সপ্তাহের মধ্যে।",
+     "en": "Yes, we'll send you the card and the PIN separately by post, in about a week."
+    }
+   ],
+   "items": [
+    {
+     "id": "de-b1-u11-h01",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Girokonto",
+     "pron_bn": "ডাস জিরোকোন্টো",
+     "bn": "চলতি হিসাব",
+     "en": "current account",
+     "gender": "n",
+     "plural": "die Girokonten",
+     "example": {
+      "target": "Für das Gehalt braucht man in Deutschland ein Girokonto.",
+      "bn": "জার্মানিতে বেতনের জন্য একটা চলতি হিসাব লাগে।",
+      "en": "In Germany you need a current account for your salary."
+     }
+    },
+    {
+     "id": "de-b1-u11-h02",
+     "type": "word",
+     "pos": "verb",
+     "target": "nachreichen",
+     "pron_bn": "নাখরাইশেন",
+     "bn": "পরে জমা দেওয়া",
+     "en": "to hand in later",
+     "conj": {
+      "ich": "reiche nach",
+      "du": "reichst nach",
+      "er": "reicht nach",
+      "wir": "reichen nach",
+      "ihr": "reicht nach",
+      "sie_pl": "reichen nach"
+     },
+     "forms": [
+      "nachgereicht"
+     ],
+     "example": {
+      "target": "Das Zeugnis kann ich nächste Woche nachreichen.",
+      "bn": "সনদটা আমি আগামী সপ্তাহে জমা দিতে পারি।",
+      "en": "I can hand in the certificate next week."
+     }
+    },
+    {
+     "id": "de-b1-u11-h03",
+     "type": "word",
+     "pos": "adj",
+     "target": "getrennt",
+     "pron_bn": "গেট্রেন্ট",
+     "bn": "আলাদাভাবে",
+     "en": "separately",
+     "example": {
+      "target": "Wir bezahlen getrennt, bitte.",
+      "bn": "আমরা আলাদা আলাদা দেব, দয়া করে।",
+      "en": "We'll pay separately, please."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-b1-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কোন কাগজটা সাথে নেই?",
+      "en": "Listen: which document doesn't he have with him?"
+     },
+     "explain": {
+      "bn": "Die Steuer-ID habe ich leider nicht dabei।",
+      "en": "He doesn't have his tax ID."
+     },
+     "tts": "Die Steuer-ID habe ich leider nicht dabei. Kann ich sie später nachreichen?",
+     "options": [
+      "den Pass",
+      "die Meldebescheinigung",
+      "die Steuer-ID"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "de-b1-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অ্যাকাউন্ট কখন বিনা খরচে?",
+      "en": "Listen: when is the account free?"
+     },
+     "explain": {
+      "bn": "mindestens 700 Euro Gehalt im Monat।",
+      "en": "at least 700 euros of salary a month."
+     },
+     "tts": "Das Konto kostet im Monat vier Euro. Wenn jeden Monat mindestens 700 Euro Gehalt eingehen, ist es kostenlos.",
+     "options": [
+      "ab 700 Euro Gehalt im Monat",
+      "nie",
+      "immer"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-b1-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কার্ড কীভাবে আসবে?",
+      "en": "Listen: how will the card arrive?"
+     },
+     "explain": {
+      "bn": "per Post, getrennt von der Geheimzahl।",
+      "en": "by post, separately from the PIN."
+     },
+     "tts": "Ja, die Karte und die Geheimzahl schicken wir Ihnen getrennt per Post, in etwa einer Woche.",
+     "options": [
+      "sofort am Schalter",
+      "per Post in etwa einer Woche",
+      "per E-Mail"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "de-b1-u11-l09",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: চুক্তি বাতিলের চিঠি",
+    "en": "Writing: a letter cancelling a contract"
+   },
+   "task": {
+    "bn": "আপনি ফিটনেস স্টুডিওর সদস্যপদ বাতিল করতে চান, কারণ আপনি অন্য শহরে চলে যাচ্ছেন। স্টুডিওকে চিঠি লিখুন (৬০–৮০ শব্দ): আপনার নাম আর সদস্য নম্বর, কোন তারিখে বাতিল চান, কারণ, আর লিখিত নিশ্চিতকরণের অনুরোধ।",
+    "en": "You want to cancel your gym membership because you are moving to another city. Write to the gym (60–80 words): your name and membership number, from which date you want to cancel, the reason, and a request for written confirmation."
+   },
+   "min_words": 60,
+   "checks": [
+    {
+     "any": [
+      "sehr geehrte"
+     ],
+     "bn": "সম্মানসূচক সম্বোধন",
+     "en": "Formal greeting"
+    },
+    {
+     "any": [
+      "kündige",
+      "kündigung",
+      "kündigen"
+     ],
+     "bn": "বাতিলের কথা স্পষ্ট লিখেছেন",
+     "en": "You clearly stated the cancellation"
+    },
+    {
+     "any": [
+      "nummer",
+      "mitgliedsnummer",
+      "kundennummer"
+     ],
+     "bn": "সদস্য নম্বর লিখেছেন",
+     "en": "You gave your membership number"
+    },
+    {
+     "any": [
+      "weil",
+      "da",
+      "umzug",
+      "ziehe"
+     ],
+     "bn": "কারণ লিখেছেন",
+     "en": "You gave a reason"
+    },
+    {
+     "any": [
+      "bestätigen",
+      "bestätigung",
+      "schriftlich"
+     ],
+     "bn": "নিশ্চিতকরণ চেয়েছেন",
+     "en": "You asked for confirmation"
+    },
+    {
+     "any": [
+      "freundlichen grüßen"
+     ],
+     "bn": "ভদ্র সমাপ্তি",
+     "en": "Polite closing"
+    }
+   ],
+   "model": {
+    "target": "Sehr geehrte Damen und Herren, hiermit kündige ich meine Mitgliedschaft in Ihrem Studio zum 31. März. Meine Mitgliedsnummer ist 40518. Ich kündige, weil ich wegen einer neuen Stelle nach Hamburg ziehe. Laut Vertrag beträgt die Kündigungsfrist einen Monat. Bitte buchen Sie ab April keine Beiträge mehr von meinem Konto ab. Ich bitte Sie, mir die Kündigung schriftlich zu bestätigen. Mit freundlichen Grüßen, Shirin Akter",
+    "bn": "সম্মানিত মহোদয়/মহোদয়া, এতদ্বারা আমি ৩১ মার্চ থেকে আপনাদের স্টুডিওর সদস্যপদ বাতিল করছি। আমার সদস্য নম্বর ৪০৫১৮। নতুন চাকরির কারণে আমি হামবুর্গে চলে যাচ্ছি বলে বাতিল করছি। চুক্তি অনুযায়ী নোটিশ পিরিয়ড এক মাস। দয়া করে এপ্রিল থেকে আমার অ্যাকাউন্ট থেকে আর কোনো চাঁদা কাটবেন না। অনুরোধ করছি, বাতিলের বিষয়টা আমাকে লিখিতভাবে নিশ্চিত করুন। শুভেচ্ছাসহ, শিরিন আক্তার",
+    "en": "Dear Sir or Madam, I hereby cancel my membership of your gym as of 31 March. My membership number is 40518. I am cancelling because I am moving to Hamburg for a new job. According to the contract the notice period is one month. Please do not debit any more contributions from my account from April. I ask you to confirm the cancellation to me in writing. Kind regards, Shirin Akter"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Hiermit kündige ich meinen Vertrag.",
+     "pron_bn": "হীরমিট ক্যুন্ডিগে ইশ মাইনেন ফেয়ারট্রাগ",
+     "bn": "এতদ্বারা আমি আমার চুক্তি বাতিল করছি।",
+     "en": "I hereby cancel my contract.",
+     "example": {
+      "target": "Hiermit kündige ich meinen Vertrag zum 31. März.",
+      "bn": "এতদ্বারা আমি ৩১ মার্চ থেকে আমার চুক্তি বাতিল করছি।",
+      "en": "I hereby cancel my contract as of 31 March."
+     }
+    },
+    {
+     "id": "de-b1-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bitte buchen Sie keine Beiträge mehr ab.",
+     "pron_bn": "বিটে বুখেন জি কাইনে বাইট্রেগে মেয়ার আপ",
+     "bn": "দয়া করে আর কোনো চাঁদা কাটবেন না।",
+     "en": "Please do not debit any more contributions.",
+     "example": {
+      "target": "Bitte buchen Sie ab Mai keine Beiträge mehr von meinem Konto ab.",
+      "bn": "দয়া করে মে থেকে আমার অ্যাকাউন্ট থেকে আর কোনো চাঁদা কাটবেন না।",
+      "en": "Please do not debit any more contributions from my account from May."
+     }
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "id": "de-b1-u11-l10",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: গ্রাহক সেবায় অভিযোগ",
+    "en": "Speaking: complaining to customer service"
+   },
+   "task": {
+    "bn": "আপনার মোবাইল কোম্পানি এই মাসে ভুল করে ৮০ ইউরো বেশি কেটেছে। মাইক চেপে গ্রাহক সেবায় ফোন করুন: (১) নাম আর গ্রাহক নম্বর বলুন, (২) সমস্যাটা ব্যাখ্যা করুন, (৩) কী চান বলুন (টাকা ফেরত), (৪) লিখিত নিশ্চিতকরণ চান।",
+    "en": "Your mobile company wrongly charged you 80 euros extra this month. Hold the mic and call customer service: (1) give your name and customer number, (2) explain the problem, (3) say what you want (a refund), (4) ask for written confirmation."
+   },
+   "checks": [
+    {
+     "any": [
+      "mein name",
+      "ich heiße",
+      "kundennummer"
+     ],
+     "bn": "নাম/গ্রাহক নম্বর বলেছেন",
+     "en": "You gave your name or customer number"
+    },
+    {
+     "any": [
+      "rechnung",
+      "abgebucht",
+      "zu viel",
+      "fehler"
+     ],
+     "bn": "সমস্যাটা বলেছেন",
+     "en": "You explained the problem"
+    },
+    {
+     "any": [
+      "zurück",
+      "erstatten",
+      "zurückbuchen"
+     ],
+     "bn": "টাকা ফেরত চেয়েছেন",
+     "en": "You asked for a refund"
+    },
+    {
+     "any": [
+      "schriftlich",
+      "bestätigung",
+      "bestätigen"
+     ],
+     "bn": "লিখিত নিশ্চিতকরণ চেয়েছেন",
+     "en": "You asked for written confirmation"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, mein Name ist Liton Das, meine Kundennummer ist 7731. Ich rufe an, weil in meiner Rechnung ein Fehler ist. Normalerweise zahle ich 25 Euro im Monat, aber diesen Monat haben Sie 105 Euro abgebucht. Ich habe keine Extras bestellt. Bitte erstatten Sie mir die 80 Euro zurück. Und könnten Sie mir das bitte schriftlich bestätigen?",
+    "bn": "শুভ দিন, আমার নাম লিটন দাস, আমার গ্রাহক নম্বর ৭৭৩১। আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে। সাধারণত আমি মাসে ২৫ ইউরো দিই, কিন্তু এই মাসে আপনারা ১০৫ ইউরো কেটেছেন। আমি কোনো বাড়তি সেবা অর্ডার করিনি। দয়া করে আমাকে ৮০ ইউরো ফেরত দিন। আর দয়া করে এটা আমাকে লিখিতভাবে নিশ্চিত করবেন?",
+    "en": "Hello, my name is Liton Das; my customer number is 7731. I'm calling because there is a mistake in my bill. Normally I pay 25 euros a month, but this month you debited 105 euros. I didn't order any extras. Please refund the 80 euros to me. And could you please confirm that to me in writing?"
+   },
+   "items": [
+    {
+     "id": "de-b1-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich rufe an, weil in meiner Rechnung ein Fehler ist.",
+     "pron_bn": "ইশ রুফে আন, ভাইল ইন মাইনার রেশনুং আইন ফেলার ইস্ট",
+     "bn": "আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে।",
+     "en": "I'm calling because there is a mistake in my bill.",
+     "example": {
+      "target": "Guten Tag, ich rufe an, weil in meiner Rechnung ein Fehler ist.",
+      "bn": "শুভ দিন, আমি ফোন করছি, কারণ আমার বিলে একটা ভুল আছে।",
+      "en": "Hello, I'm calling because there is a mistake in my bill."
+     }
+    },
+    {
+     "id": "de-b1-u11-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bitte erstatten Sie mir das Geld zurück.",
+     "pron_bn": "বিটে এয়ারশটাটেন জি মীর ডাস গেল্ট ৎসুর্যুক",
+     "bn": "দয়া করে আমাকে টাকাটা ফেরত দিন।",
+     "en": "Please refund the money to me.",
+     "example": {
+      "target": "Bitte erstatten Sie mir das Geld so schnell wie möglich zurück.",
+      "bn": "দয়া করে যত দ্রুত সম্ভব আমাকে টাকাটা ফেরত দিন।",
+      "en": "Please refund the money to me as quickly as possible."
+     }
+    }
+   ],
+   "exercises": []
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-b1-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Mahnung' কী?",
+     "en": "What is 'die Mahnung'?"
+    },
+    "explain": {
+     "bn": "Mahnung = বিল না দিলে সতর্কতা চিঠি।",
+     "en": "Mahnung = a reminder when a bill is unpaid."
+    },
+    "options": [
+     "বেতনের স্লিপ / payslip",
+     "দাওয়াত / invitation",
+     "সতর্কতা চিঠি / payment reminder"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'schriftlich' মানে কী?",
+     "en": "What does 'schriftlich' mean?"
+    },
+    "explain": {
+     "bn": "schriftlich = লিখিতভাবে।",
+     "en": "schriftlich = in writing."
+    },
+    "options": [
+     "দ্রুত / quickly",
+     "মুখে / orally",
+     "লিখিতভাবে / in writing"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'die Laufzeit' একটা চুক্তিতে কী?",
+     "en": "What is 'die Laufzeit' in a contract?"
+    },
+    "explain": {
+     "bn": "Laufzeit = চুক্তির মেয়াদ।",
+     "en": "Laufzeit = the term of the contract."
+    },
+    "options": [
+     "মেয়াদ / term",
+     "দাম / price",
+     "সই / signature"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u11-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক রূপ লিখুন (der Kunde)।",
+     "en": "Write the correct form (der Kunde)."
+    },
+    "explain": {
+     "bn": "Akkusativ: den Kunden।",
+     "en": "Accusative: den Kunden."
+    },
+    "target": "Die Verkäuferin begrüßt den ___.",
+    "answer": "Kunden"
+   },
+   {
+    "id": "de-b1-u11-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "সঠিক রূপ লিখুন (der Nachbar)।",
+     "en": "Write the correct form (der Nachbar)."
+    },
+    "explain": {
+     "bn": "Dativ: dem Nachbarn।",
+     "en": "Dative: dem Nachbarn."
+    },
+    "target": "Ich gebe dem ___ den Schlüssel.",
+    "answer": "Nachbarn"
+   },
+   {
+    "id": "de-b1-u11-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "চিঠির ঠিকানায় কোনটা ঠিক?",
+     "en": "Which is correct in a letter address?"
+    },
+    "explain": {
+     "bn": "ঠিকানায় Herrn।",
+     "en": "In an address: Herrn."
+    },
+    "options": [
+     "An Herrn Müller",
+     "An Herren Müller",
+     "An Herr Müller"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন শব্দ n-Deklination নয়?",
+     "en": "Which word does not follow the n-declension?"
+    },
+    "explain": {
+     "bn": "der Tisch সাধারণ বিশেষ্য: den Tisch।",
+     "en": "der Tisch is a normal noun: den Tisch."
+    },
+    "options": [
+     "der Kollege",
+     "der Tisch",
+     "der Student"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-b1-u11-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "চুক্তি বাতিলের চিঠি কীভাবে শুরু করবেন?",
+     "en": "How do you start a cancellation letter?"
+    },
+    "explain": {
+     "bn": "Hiermit kündige ich …",
+     "en": "Hiermit kündige ich …"
+    },
+    "options": [
+     "Hiermit kündige ich meinen Vertrag.",
+     "Ich liebe meinen Vertrag.",
+     "Bitte schicken Sie mir einen Vertrag."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u11-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: বিলটা কবের মধ্যে দিতে হবে?",
+     "en": "Listen: by when must the bill be paid?"
+    },
+    "explain": {
+     "bn": "bis zum 20. Juni।",
+     "en": "by 20 June."
+    },
+    "tts": "Bitte überweisen Sie den Betrag von 89 Euro bis zum 20. Juni.",
+    "options": [
+     "bis zum 20. Juli",
+     "bis zum 2. Juni",
+     "bis zum 20. Juni"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u11-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: প্রত্যাহারের জন্য কত দিন সময়?",
+     "en": "Listen: how many days do you have to withdraw?"
+    },
+    "explain": {
+     "bn": "14 Tage।",
+     "en": "14 days."
+    },
+    "tts": "Sie können den Vertrag innerhalb von 14 Tagen ohne Grund widerrufen.",
+    "options": [
+     "30 Tage",
+     "7 Tage",
+     "14 Tage"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-b1-u11-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Die Kündigung muss spätestens drei Monate vor Ende der Laufzeit schriftlich bei uns eingehen.' — ফোন করেই বাতিল করা যাবে।",
+     "en": "Read: 'Die Kündigung muss spätestens drei Monate vor Ende der Laufzeit schriftlich bei uns eingehen.' — You can cancel by phone."
+    },
+    "explain": {
+     "bn": "schriftlich = লিখিত; ফোনে নয়।",
+     "en": "schriftlich = in writing; not by phone."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-b1-u11-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: '2. Mahnung: Bitte zahlen Sie 45 € plus 5 € Mahngebühr bis 10.07.' — মোট কত দিতে হবে?",
+     "en": "Read: '2. Mahnung: Bitte zahlen Sie 45 € plus 5 € Mahngebühr bis 10.07.' — How much must you pay in total?"
+    },
+    "explain": {
+     "bn": "৪৫ + ৫ = ৫০ ইউরো।",
+     "en": "45 + 5 = 50 euros."
+    },
+    "options": [
+     "50 €",
+     "5 €",
+     "45 €"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-b1-u11-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমার বিলে একটা ভুল আছে।'",
+     "en": "Write in German: 'There is a mistake in my bill.'"
+    },
+    "explain": {
+     "bn": "In meiner Rechnung ist ein Fehler.",
+     "en": "In meiner Rechnung ist ein Fehler."
+    },
+    "answer": [
+     "In meiner Rechnung ist ein Fehler.",
+     "In meiner Rechnung ist ein Fehler",
+     "Meine Rechnung hat einen Fehler."
+    ]
+   },
+   {
+    "id": "de-b1-u11-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "helfen + Dativ: dem Kollegen।",
+     "en": "helfen + dative: dem Kollegen."
+    },
+    "answer": [
+     "Ich",
+     "helfe",
+     "dem",
+     "Kollegen",
+     "bei",
+     "der",
+     "Arbeit."
+    ]
+   }
+  ]
+ }
+}
