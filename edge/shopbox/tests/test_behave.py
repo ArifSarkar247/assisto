@@ -91,3 +91,21 @@ def test_pocket_needs_hold_and_a_hand_that_was_out():
     assert _run([BODY_L, POCKET_L, BODY_L, POCKET_L, BODY_L]) == []   # never held
     hits = _run([BODY_L, POCKET_L, POCKET_L] * 3)        # repeated: quiet per person
     assert len(hits) == 1
+
+
+def test_a_behaviour_label_ships_only_above_its_measured_bar():
+    import json
+    import os
+
+    p = os.path.join(os.path.dirname(B.__file__), "cctv_thresholds.json")
+    spec = json.load(open(p, encoding="utf-8"))["behave"]
+    bar = spec["bar_precision"]
+    assert bar >= 0.9
+    for name in ("fight", "theft_concealment", "hand_to_pocket"):
+        lab = spec[name]
+        m = lab["measured"]
+        assert m["run"] and 0.0 <= m["precision"] <= 1.0
+        if lab["enabled"]:                 # the LOWER 95 % bound must clear the bar
+            assert m["p_ci"][0] >= bar, name
+    # measured today: all three stay off (honest, see CCTV_BENCH_24DEC_BN.md)
+    assert not any(spec[n]["enabled"] for n in ("fight", "theft_concealment", "hand_to_pocket"))

@@ -12,51 +12,23 @@
    "cfg": {
     "restricted_zoom": false
    }
-  },
-  "after_c2": {
-   "cfg": {
-    "confirm_frames": 2
-   }
   }
  },
  "crowd": {
   "after": {},
-  "t_iou3": {
-   "mod": {
-    "shopbox.analyzer.TILE_NMS_IOU": 0.3
-   }
-  },
-  "t_small": {
-   "mod": {
-    "shopbox.analyzer.TILE_MAX_H": 0.15
-   }
-  },
-  "t_iou3_small": {
-   "mod": {
-    "shopbox.analyzer.TILE_NMS_IOU": 0.3,
-    "shopbox.analyzer.TILE_MAX_H": 0.15
-   }
-  },
-  "t_iou3_small_c5": {
-   "mod": {
-    "shopbox.analyzer.TILE_NMS_IOU": 0.3,
-    "shopbox.analyzer.TILE_MAX_H": 0.15,
-    "shopbox.analyzer.TILE_CONTAIN": 0.5
-   }
-  },
-  "tiles_off": {
+  "tiles2": {
    "cfg": {
-    "crowd_tiles_s": 0.0
+    "crowd_tiles_s": 2.0
    }
   }
  },
  "fight": {
-  "after": {},
-  "after6": {
+  "naive": {},
+  "naive6": {
    "fps": 6
   }
  },
  "pocket": {
-  "after": {}
+  "naive": {}
  }
 }

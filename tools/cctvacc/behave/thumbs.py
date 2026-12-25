@@ -39,46 +39,52 @@ def main(argv=None) -> int:
     ap.add_argument("--result", required=True)
     ap.add_argument("--items", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--setting", default="after")
+    ap.add_argument("--settings", default="before,after")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     res = json.load(open(a.result, encoding="utf-8"))
     items = {i["id"]: i for i in json.load(open(a.items, encoding="utf-8"))}
     index = []
+    gts = {}
     for typ in ("intrusion", "crowd"):
         r = res.get(typ, {})
-        st = a.setting if a.setting in r else "before"
-        cells = []
-        for c in r.get(st, {}).get("clips", []):
-            it = items.get(c["id"])
-            if not it:
-                continue
-            gt = meva_gt(it, it.get("w") or 1920, it.get("h") or 1072)
-            for t in c.get("fp_times", []):
-                f = frame_at(it["path"], t)
-                if f is None:
+        for st in [x for x in a.settings.split(",") if x in r]:
+            cells = []
+            for c in r[st].get("clips", []):
+                it = items.get(c["id"])
+                if not it:
                     continue
-                h, w = f.shape[:2]
-                if c.get("zone"):
-                    pts = np.array([[int(x * w), int(y * h)] for x, y in c["zone"]], np.int32)
-                    cv2.polylines(f, [pts], True, (0, 255, 255), 2)
-                for g in gt.get(int(round(t * 30))) or []:
-                    cv2.rectangle(f, (int(g[0] * w), int(g[1] * h)), (int(g[2] * w), int(g[3] * h)),
-                                  (0, 255, 0), 1)
-                n = len(cells)
-                cv2.putText(f, "%s #%d %s t=%.1f" % (typ, n, c["id"][-14:], t), (6, 18),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2)
-                cells.append(cv2.resize(f, (480, int(480 * h / w))))
-                index.append({"type": typ, "n": n, "id": c["id"], "t": t})
-        for s in range(0, len(cells), 12):
-            chunk = cells[s:s + 12]
-            hh = max(c.shape[0] for c in chunk)
-            chunk = [cv2.copyMakeBorder(c, 0, hh - c.shape[0], 0, 0, cv2.BORDER_CONSTANT) for c in chunk]
-            while len(chunk) % 3:
-                chunk.append(np.zeros_like(chunk[0]))
-            rows = [np.hstack(chunk[i:i + 3]) for i in range(0, len(chunk), 3)]
-            cv2.imwrite(os.path.join(a.out, "%s_%02d.jpg" % (typ, s // 12)), np.vstack(rows),
-                        [cv2.IMWRITE_JPEG_QUALITY, 80])
+                if c["id"] not in gts:
+                    gts[c["id"]] = meva_gt(it, it.get("w") or 1920, it.get("h") or 1072)
+                gt = gts[c["id"]]
+                for t in c.get("fp_times", []):
+                    f = frame_at(it["path"], t)
+                    if f is None:
+                        continue
+                    h, w = f.shape[:2]
+                    if c.get("zone"):
+                        pts = np.array([[int(x * w), int(y * h)] for x, y in c["zone"]], np.int32)
+                        cv2.polylines(f, [pts], True, (0, 255, 255), 2)
+                    for g in gt.get(int(round(t * 30))) or []:
+                        cv2.rectangle(f, (int(g[0] * w), int(g[1] * h)),
+                                      (int(g[2] * w), int(g[3] * h)), (0, 255, 0), 1)
+                    n = len(cells)
+                    cv2.putText(f, "%s %s #%d %s t=%.1f" % (typ, st, n, c["id"][-14:], t), (6, 18),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2)
+                    cells.append(cv2.resize(f, (480, int(480 * h / w))))
+                    index.append({"type": typ, "setting": st, "n": n, "id": c["id"],
+                                  "split": c.get("split"), "t": t,
+                                  "crowd_n": c.get("crowd_n")})
+            for s0 in range(0, len(cells), 12):
+                chunk = cells[s0:s0 + 12]
+                hh = max(c.shape[0] for c in chunk)
+                chunk = [cv2.copyMakeBorder(c, 0, hh - c.shape[0], 0, 0, cv2.BORDER_CONSTANT)
+                         for c in chunk]
+                while len(chunk) % 3:
+                    chunk.append(np.zeros_like(chunk[0]))
+                rows = [np.hstack(chunk[i:i + 3]) for i in range(0, len(chunk), 3)]
+                cv2.imwrite(os.path.join(a.out, "%s_%s_%02d.jpg" % (typ, st, s0 // 12)),
+                            np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 80])
     json.dump(index, open(os.path.join(a.out, "index.json"), "w"), indent=1)
     print("thumbs: %d false alerts drawn" % len(index))
     return 0

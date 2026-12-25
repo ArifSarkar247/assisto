@@ -611,9 +611,9 @@ def main(argv=None) -> int:
         res["crowd"] = eval_crowd(meva, {**CROWD_SETTINGS, **st.get("crowd", {})})
         res["night"] = eval_night(meva, PERSON_SCORE_NIGHT)
     if bus:
-        res["fight"] = eval_fight(bus, meva, {**FIGHT_SETTINGS, **st.get("fight", {"after": {}})})
+        res["fight"] = eval_fight(bus, meva, {**FIGHT_SETTINGS, **st.get("fight", {"naive": {}})})
     if shop:
-        res["pocket"] = eval_pocket(shop, meva, {**POCKET_SETTINGS, **st.get("pocket", {"after": {}})})
+        res["pocket"] = eval_pocket(shop, meva, {**POCKET_SETTINGS, **st.get("pocket", {"naive": {}})})
     x3d = load_x3d(a.feats)
     if bus:
         res["fight_learned"] = eval_learned("fight", bus, x3d, meva, "fight")
