@@ -17,7 +17,7 @@ false alerts per camera-hour) are then scored with that fixed threshold.
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 
