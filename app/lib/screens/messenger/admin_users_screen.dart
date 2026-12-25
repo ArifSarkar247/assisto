@@ -269,7 +269,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                       ),
                     Badge(
                       isLabelVisible: activeFilters > 0,
-                      label: Text('$activeFilters'),
+                      label: Text(_digits('$activeFilters', t.localeName)),
                       child: IconButton(
                         tooltip: t.msgrModFiltersTitle,
                         icon: const Icon(Icons.tune_rounded),
@@ -319,7 +319,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                   icon: Icons.cloud_off_rounded,
                   title: t.msgrModErrorTitle,
                   message: t.msgrModErrorBody,
-                  tint: Brand.danger,
+                  tint: scheme.ds.muted, // a load error is not a delete (red)
                   action: DsButton(
                       onPressed: _load, icon: Icons.refresh_rounded, label: t.msgrModRetry),
                 ),
@@ -637,18 +637,19 @@ class _UserCard extends StatelessWidget {
     final pill = _statusPill(t, status, scheme);
 
     // a flat bordered DS surface (long admin lists stay GPU-light);
-    // reported users keep the amber edge
+    // design-1-batch-e: the name gets the full width (status pill under it),
+    // reports > 0 is a red line of its own, and the other facts are two calm
+    // lines instead of five tiny grey bits wrapping anywhere.
     final card = DsSurface(
       flat: true,
       padding: const EdgeInsets.all(Gap.md),
-      borderColor: reports > 0 && dense
-          ? Brand.warning.withValues(alpha: 0.4)
-          : scheme.ds.border,
+      borderColor: reports > 0 && dense ? scheme.ds.dangerBorder : scheme.ds.border,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CircleAvatar(
                 radius: 22,
@@ -670,46 +671,57 @@ class _UserCard extends StatelessWidget {
                   children: [
                     Text(
                       name.isEmpty ? t.msgrModUserNoName : name,
-                      style: AType.titleMedium.copyWith(
-                          fontWeight: FontWeight.w800, ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: scheme.ds.text, fontWeight: FontWeight.w800),
                     ),
                     if (phone.isNotEmpty)
                       Text(_digits(phone, loc),
-                          style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: scheme.ds.muted)),
+                    const SizedBox(height: Gap.xs + Gap.xxs),
+                    Wrap(spacing: Gap.sm, runSpacing: Gap.xs, children: [
+                      MsgrModStatusPill(
+                          label: pill.label, color: pill.color, icon: pill.icon),
+                      if (plan.isNotEmpty)
+                        MsgrModStatusPill(
+                            label: t.msgrModUserPlan(plan),
+                            color: scheme.ds.primaryInk,
+                            icon: Icons.workspace_premium_rounded),
+                    ]),
                   ],
                 ),
               ),
-              MsgrModStatusPill(
-                  label: pill.label, color: pill.color, icon: pill.icon),
               if (onTap != null) ...[
-                const SizedBox(width: 4),
+                const SizedBox(width: Gap.xs),
                 Icon(Icons.chevron_right_rounded, color: scheme.ds.muted),
               ],
             ],
           ),
           const SizedBox(height: Gap.sm),
-          Wrap(
-            spacing: Gap.md,
-            runSpacing: 4,
-            children: [
-              if (plan.isNotEmpty)
-                _meta(scheme, Icons.workspace_premium_rounded,
-                    t.msgrModUserPlan(plan)),
-              _meta(
-                  scheme,
-                  Icons.flag_rounded,
-                  t.msgrModReportsCount(_digits(reports.toString(), loc))),
-              if (signup.isNotEmpty)
-                _meta(scheme, Icons.event_rounded,
-                    t.msgrModUserSignup(_digits(signup, loc))),
-              if (lastActive.isNotEmpty)
-                _meta(scheme, Icons.schedule_rounded,
-                    t.msgrModUserLastActive(_digits(lastActive, loc))),
-              if (appVersion.isNotEmpty)
-                _meta(scheme, Icons.phone_android_rounded,
-                    t.msgrModUserAppVersion(_digits(appVersion, loc))),
-            ],
-          ),
+          Row(children: [
+            Icon(Icons.flag_rounded,
+                size: 16, color: reports > 0 ? scheme.ds.dangerInk : scheme.ds.muted),
+            const SizedBox(width: Gap.xs),
+            Flexible(
+              child: Text(
+                t.msgrModReportsCount(_digits(reports.toString(), loc)),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: reports > 0 ? scheme.ds.dangerInk : scheme.ds.muted,
+                    fontWeight: reports > 0 ? FontWeight.w700 : null),
+              ),
+            ),
+          ]),
+          if (signup.isNotEmpty || lastActive.isNotEmpty || appVersion.isNotEmpty) ...[
+            const SizedBox(height: Gap.xxs),
+            Text(
+              [
+                if (lastActive.isNotEmpty) t.msgrModUserLastActive(_digits(lastActive, loc)),
+                if (signup.isNotEmpty) t.msgrModUserSignup(_digits(signup, loc)),
+                if (appVersion.isNotEmpty) t.msgrModUserAppVersion(_digits(appVersion, loc)),
+              ].join(' · '),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.ds.muted),
+            ),
+          ],
         ],
       ),
     );
@@ -717,17 +729,6 @@ class _UserCard extends StatelessWidget {
     return card;
   }
 
-  Widget _meta(ColorScheme scheme, IconData icon, String text) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: scheme.ds.muted),
-        const SizedBox(width: 4),
-        Text(text,
-            style: AType.bodySmall.copyWith(color: scheme.ds.muted, )),
-      ],
-    );
-  }
 }
 
 class _PublicRow extends StatelessWidget {

@@ -301,27 +301,23 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
     );
   }
 
+  // design-1-batch-e: the passphrase warning is one calm line with a key
+  // icon right above the button (it was a big red box before the form —
+  // red is the colour of "delete", and it pushed the button off screen).
   Widget _passphraseWarning() {
-    final cs = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: Gap.lg),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: cs.ds.dangerBg.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(Radii.md),
-        border: Border.all(color: cs.error.withValues(alpha: 0.5)),
-      ),
+    final ds = Theme.of(context).colorScheme.ds;
+    return Padding(
+      padding: const EdgeInsets.only(top: Gap.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.warning_amber_rounded, color: cs.error),
-          const SizedBox(width: 10),
+          Icon(Icons.key_rounded, size: 20, color: ds.dangerInk),
+          const SizedBox(width: Gap.sm),
           Expanded(
             child: Text(
               t.bkPassWarning,
-              style: AType.bodyMedium.copyWith(
-                  color: cs.ds.dangerInk, fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: ds.dangerInk, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -340,8 +336,7 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
           title: t.bkBackupHeroTitle,
           body: t.bkBackupHeroBody,
         ),
-        const SizedBox(height: Gap.lg),
-        _passphraseWarning(),
+        const SizedBox(height: Gap.xl),
         if (result == null) ...[
           Text(t.bkChoosePass, style: _sectionStyle()),
           const SizedBox(height: Gap.sm),
@@ -368,8 +363,11 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
             const SizedBox(height: Gap.md),
             _errorLine(_error!),
           ],
-          const SizedBox(height: 20),
+          _passphraseWarning(),
+          const SizedBox(height: Gap.lg),
           FilledButton.icon(
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(kMinTap + 4)),
             onPressed: _busy ? null : _createBackup,
             icon: _busy
                 ? const SizedBox(
@@ -379,8 +377,11 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
                 : const Icon(Icons.enhanced_encryption_rounded),
             label: Text(_busy ? t.bkEncrypting : t.bkCreateBtn),
           ),
-        ] else
+        ] else ...[
+          _passphraseWarning(),
+          const SizedBox(height: Gap.lg),
           _backupResultCard(result),
+        ],
       ],
     );
   }
@@ -623,26 +624,23 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
   // ---------------------------------------------------------- shared UI
   Widget _heroCard(
       {required IconData icon, required String title, required String body}) {
-    final cs = Theme.of(context).colorScheme;
-    return Container(
+    final ds = Theme.of(context).colorScheme.ds;
+    final tx = Theme.of(context).textTheme;
+    return DsHeroCard(
       padding: const EdgeInsets.all(Gap.lg),
-      decoration: BoxDecoration(
-        color: cs.ds.primarySoft.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(Radii.lg),
-      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: cs.primary, size: 30),
+          DsAvatar(size: 44, child: Icon(icon, color: ds.primaryInk, size: 24)),
           const SizedBox(width: Gap.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: AType.titleMedium.copyWith(fontWeight: FontWeight.bold)),
-                const SizedBox(height: 6),
-                Text(body, style: AType.bodyMedium.copyWith(color: cs.ds.muted)),
+                    style: tx.titleMedium?.copyWith(color: ds.text, fontWeight: FontWeight.w700)),
+                const SizedBox(height: Gap.xs + Gap.xxs),
+                Text(body, style: tx.bodyMedium?.copyWith(color: ds.text)),
               ],
             ),
           ),
@@ -651,20 +649,15 @@ class _EncryptedBackupScreenState extends State<EncryptedBackupScreen>
     );
   }
 
+  // design-1-batch-e: DS step number (Bangla digits in Bangla, readable
+  // ink on a soft disc — it was white "1" on the brand colour in English digits)
   Widget _step(int n, String text) {
-    final cs = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: Gap.md),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CircleAvatar(
-            radius: 13,
-            backgroundColor: cs.primary,
-            child: Text('$n',
-                style: AType.titleSmall.copyWith(color: Colors.white,
-                    fontWeight: FontWeight.bold)),
-          ),
+          DsStepNumber(n),
           const SizedBox(width: Gap.md),
           Expanded(child: Text(text)),
         ],

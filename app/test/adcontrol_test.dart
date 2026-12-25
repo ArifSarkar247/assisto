@@ -199,9 +199,15 @@ void main() {
           isNull);
       expect(AdControl.kindFor('sos', _cfg(sendControl: false), loggedIn: true), isNull);
       final on = _cfg(control: {
+        'placements': {'timed_test': _row(true, 'banner')}
+      });
+      expect(AdControl.kindFor('timed_test', on, loggedIn: true), AdKind.banner);
+      // owner 017: SOS and the rest of the never-list stay ad-free even
+      // when the server says on
+      final sosOn = _cfg(control: {
         'placements': {'sos': _row(true, 'banner')}
       });
-      expect(AdControl.kindFor('sos', on, loggedIn: true), AdKind.banner);
+      expect(AdControl.kindFor('sos', sosOn, loggedIn: true), isNull);
     });
 
     test('the owner type choice is honoured; a type that does not fit -> none', () {

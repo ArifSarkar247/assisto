@@ -437,7 +437,24 @@ class AnalyticsDashboardView(APIView):
         if not request.user.is_staff:
             return Response({"detail": "owner only"}, status=status.HTTP_403_FORBIDDEN)
         rows = list(AnalyticsEvent.objects.all())
-        return Response(analytics.dashboard(rows))
+        out = analytics.dashboard(rows)
+        # design-1-batch-e (owner 017): active users come from the server's
+        # own per-day record of use (ActiveDay), so a new user who used the
+        # app today is in DAU / WAU / MAU even when the phone sent no
+        # analytics event (the app has no analytics consent flow yet).
+        try:
+            from datetime import timedelta as _td
+            from django.utils import timezone as _tz
+            from .models import ActiveDay
+            today = _tz.localdate()
+            pairs = (ActiveDay.objects
+                     .filter(day__gte=today - _td(days=29), day__lte=today,
+                             user__is_superuser=False)
+                     .values_list("day", "user_id"))
+            out["active"] = analytics.active_from_days(pairs, today)
+        except Exception:
+            pass
+        return Response(out)
 
 
 # ===========================================================================

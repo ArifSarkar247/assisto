@@ -51777,6 +51777,8 @@
   "@adGateNotNow": {
     "description": "adcontrol rewarded gate"
   },
+  "adGateNoAd": "Continue without the ad",
+  "@adGateNoAd": {"description": "owner 017: safety-related features always work without the ad"},
   "adGateWhatTrain": "to see this train's live location",
   "@adGateWhatTrain": {
     "description": "adcontrol rewarded gate"
@@ -56020,6 +56022,15 @@
   "dlkEmptyBody": "No other phone is linked. Link one to read and send your My Circle messages on both — they stay end-to-end encrypted.",
   "dlkThisPhone": "This phone",
   "dlkUnnamedPhone": "Phone",
+  "dlkListHeader": "Linked phones ({n})",
+  "@dlkListHeader": {"placeholders": {"n": {"type": "String"}}},
+  "dlkLinkedAgo": "Linked {ago}",
+  "@dlkLinkedAgo": {"placeholders": {"ago": {"type": "String"}}},
+  "dlkActiveNow": "Active now",
+  "dlkHowTitle": "How to link a phone",
+  "dlkHow1": "On the other phone, install and open Assisto.",
+  "dlkHow2": "On its sign-in page, tap “Link to my main phone”.",
+  "dlkHow3": "Here, tap “Link a device” above and scan the code it shows.",
   "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
   "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
   "cm29AiAgain": "Try AI feedback again",

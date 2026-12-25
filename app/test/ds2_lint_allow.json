@@ -6,7 +6,7 @@
   "lib/family_v3/fc_member_card.dart"
  ],
  "textStyle": {
-  "lib/ads/ad_banner_slot.dart": 2,
+  "lib/ads/ad_banner_slot.dart": 0,
   "lib/ads/sponsor_widgets.dart": 12,
   "lib/billing/cctv_plan_screen.dart": 3,
   "lib/billing/plan_status_panel.dart": 1,
@@ -166,7 +166,7 @@
   "lib/screens/market/market_screen.dart": 1,
   "lib/screens/market/market_widgets.dart": 2,
   "lib/screens/messenger/connection_requests_screen.dart": 1,
-  "lib/screens/messenger/linked_devices_screen.dart": 2,
+  "lib/screens/messenger/linked_devices_screen.dart": 0,
   "lib/screens/messenger/messenger_profile_screen.dart": 2,
   "lib/screens/messenger/messenger_settings_screen.dart": 1,
   "lib/screens/messenger/msgr_set_account_screen.dart": 1,
@@ -338,7 +338,7 @@
   "lib/widgets/msgr_community_request_tile.dart": 1,
   "lib/widgets/msgr_connect_sheet.dart": 3,
   "lib/widgets/msgr_hub_chat_list.dart": 10,
-  "lib/widgets/msgr_mod_action_dialog.dart": 3,
+  "lib/widgets/msgr_mod_action_dialog.dart": 2,
   "lib/widgets/msgr_mod_report_sheet.dart": 4,
   "lib/widgets/msgr_set_tiles.dart": 4,
   "lib/widgets/nameabout_checklist.dart": 4,

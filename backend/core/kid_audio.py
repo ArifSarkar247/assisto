@@ -6,11 +6,11 @@ live audio around their under-18 child — so they can send the right help.
 Flag `child_emergency_audio` (default OFF).
 
 THE RULES (each one has a test in core/tests_kidaudio.py):
-  * ACTIVE EMERGENCY ONLY (active_emergency): the child pressed SOS (or a
-    fall alert went out) in the last EMERGENCY_WINDOW_S and has not said
-    "I'm safe"; OR a Safe Journey went late, the child got "Are you OK?"
-    ("ঠিক আছো?") and did NOT answer, and the family was alerted; OR the
-    child's paired kids watch raised SOS. Never in normal times.
+  * ACTIVE EMERGENCY ONLY (active_emergency): the child pressed SOS on the
+    phone in the last EMERGENCY_WINDOW_S and has not said "I'm safe", or the
+    child's paired kids watch raised SOS. Owner 017: a fall alert or a missed
+    "Are you OK?" ("ঠিক আছো?") does NOT count until the child's device proves
+    it showed that check on screen first. Never in normal times.
   * VERIFIED PARENT ONLY (is_guardian -> core.guardianship.verified_parent,
     the one rule shared with the missing-person alert; finish1): both
     My Circle edges agree parent/child (guardian -> child = "child", child ->
@@ -36,6 +36,10 @@ THE RULES (each one has a test in core/tests_kidaudio.py):
     (tracker.protocols.watch FORBIDDEN stays). The parent's own phone dials
     the watch's SIM number; the watch rings and shows the call. We queue only
     an on-screen MESSAGE ("parent calling") — an allowed, visible command.
+  * NEVER RECORDED, NO AI (owner 017): the audio is only the live call; no
+    model field holds audio, a recording or a transcript, and nothing here
+    calls an AI / speech service. The child's phone also plays a short tone
+    when the audio starts (lib/calls/kid_audio_child.dart).
   * Safety is free on every plan (nothing here charges).
 """
 import logging
@@ -57,6 +61,15 @@ CHILD_EDGE = "child"
 PARENT_EDGES = ("father", "mother", "parent")
 LIVE_KEY = "kidaudio:live:%s"
 LIVE_KEY_TTL = 15 * 60
+
+# owner 017 (no covert listening) — what may open audio: the child's own SOS
+# (phone) and the child's own watch SOS. NOT a fall alert or a late-journey
+# "Are you OK?" until the child's device proves it showed the check first.
+EMERGENCY_ALERT_KINDS = ("sos",)
+MISSED_CHECK_COUNTS = False
+# never recorded or stored, no AI on the audio: the audio is a live Circle
+# call (WebRTC, phone to phone); no session field holds audio or a transcript.
+NO_AUDIO_STORED = True
 
 REASONS = ("flag_off", "not_guardian", "adult", "no_consent", "no_emergency",
            "session_cap", "busy", "no_watch", "no_child_phone")
@@ -93,6 +106,22 @@ def is_guardian(guardian, child):
     return guardianship.verified_parent(guardian, child)
 
 
+def my_children(user):
+    """ids of the people `user` is a VERIFIED parent of (core.guardianship)."""
+    from .models import CircleMember
+    if user is None or not getattr(user, "pk", None):
+        return []
+    ids = (CircleMember.objects.filter(user=user, state="accepted", blocked=False,
+                                       relation=CHILD_EDGE, peer_user__isnull=False)
+           .values_list("peer_user_id", flat=True)[:20])
+    from .models import User
+    out = []
+    for kid in User.objects.filter(pk__in=list(ids)):
+        if is_guardian(user, kid):
+            out.append(kid.pk)
+    return out
+
+
 def is_minor(birth_year, now=None):
     """Conservative: the child counts as an adult from 1 Jan of the year
     they turn 18 (never a day late)."""
@@ -121,7 +150,7 @@ def active_emergency(child, now=None, watch=None):
     since = now - timedelta(seconds=EMERGENCY_WINDOW_S)
     found = []
     last = (FamilyAlertDelivery.objects
-            .filter(sender=child, kind__in=("sos", "fall"), created_at__gte=since)
+            .filter(sender=child, kind__in=EMERGENCY_ALERT_KINDS, created_at__gte=since)
             .order_by("-created_at").first())
     if last is not None:
         resolved = FamilyAlertDelivery.objects.filter(
@@ -129,14 +158,20 @@ def active_emergency(child, now=None, watch=None):
         if not resolved:
             found.append({"kind": last.kind, "ref": "fa:%s" % last.event_key[:60],
                           "since": last.created_at})
-    for j in (Journey.objects.filter(traveller=child, status="active",
-                                     ask_sent_at__isnull=False,
-                                     escalated_at__gte=since)
-              .order_by("-escalated_at")[:3]):
-        if j.responded_at is None or j.responded_at < j.ask_sent_at:
-            found.append({"kind": "journey_late", "ref": "j:%d" % j.pk,
-                          "since": j.escalated_at})
-            break
+    # owner 017 rule (1): audio only after the child's SOS, or after a missed
+    # "Are you OK?" that the child's device VISIBLY announced first. The late-
+    # journey ask is a push today and nothing proves it was on the child's
+    # screen, so it does NOT open audio (MISSED_CHECK_COUNTS stays False until
+    # the phone reports "ask shown"). Same for a fall alert.
+    if MISSED_CHECK_COUNTS:  # pragma: no cover - off by the owner's rule
+        for j in (Journey.objects.filter(traveller=child, status="active",
+                                         ask_sent_at__isnull=False,
+                                         escalated_at__gte=since)
+                  .order_by("-escalated_at")[:3]):
+            if j.responded_at is None or j.responded_at < j.ask_sent_at:
+                found.append({"kind": "journey_late", "ref": "j:%d" % j.pk,
+                              "since": j.escalated_at})
+                break
     watches = [watch] if watch is not None else list(
         KidsWatch.objects.filter(child_user=child, state="paired")[:3])
     for w in watches:
@@ -514,7 +549,8 @@ def session_row(s, viewer, lang="bn"):
         secs = int(((s.ended_at or timezone.now()) - s.started_at).total_seconds())
         secs = max(0, min(secs, s.limit_s)) if s.channel == "phone" else None
     return {"id": s.id, "channel": s.channel, "status": s.status, "reason": s.reason,
-            "role": "guardian" if viewer.pk == s.guardian_id else "child",
+            "role": ("guardian" if viewer.pk == s.guardian_id
+                     else "child" if viewer.pk == s.child_id else "co_guardian"),
             "guardian_name": _name(viewer, s.guardian), "child_name": _name(viewer, s.child),
             "emergency_kind": s.emergency_kind, "requested_at": _iso(s.created_at),
             "started_at": _iso(s.started_at), "ended_at": _iso(s.ended_at),
