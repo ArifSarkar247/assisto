@@ -410,7 +410,12 @@ void main() {
 
     testWidgets('tiles: dashed "1" + Video / Voice, sender "Opened <time>", group count, expired',
         (tester) async {
-      final at = DateTime.now().subtract(const Duration(minutes: 5));
+      // "Opened <time>" is the SAME-day form (another day shows the date
+      // first). 5 minutes ago crossed midnight on a run at 00:02 (checks
+      // 51665260903) -> pin an opening time that is always earlier today.
+      final now = DateTime.now();
+      final fiveAgo = now.subtract(const Duration(minutes: 5));
+      final at = fiveAgo.day == now.day ? fiveAgo : DateTime(now.year, now.month, now.day);
       var taps = 0;
       await tester.pumpWidget(_app(Column(children: [
         ViewOnceTile(
