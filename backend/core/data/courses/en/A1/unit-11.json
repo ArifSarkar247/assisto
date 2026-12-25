@@ -1,0 +1,1753 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 11,
+ "id": "en-a1-u11",
+ "version": 1,
+ "title": {
+  "bn": "ফর্ম, ব্যক্তিগত তথ্য ও ডাক্তারের অ্যাপয়েন্টমেন্ট",
+  "en": "Forms, personal details and appointments"
+ },
+ "can_do": {
+  "bn": "সহজ ফর্মে নিজের নাম, পদবি, জন্মতারিখ, ঠিকানা, জাতীয়তা, পেশা ও সই লিখতে পারবেন; ফর্মের প্রশ্ন বুঝে মুখে উত্তর দিতে পারবেন; ডাক্তারের অ্যাপয়েন্টমেন্ট নিতে ও সহজ অসুখের কথা বলতে পারবেন; can / can't দিয়ে কী পারেন, কী পারেন না বলতে, অনুরোধ ও অনুমতি চাইতে পারবেন।",
+  "en": "Fill in a simple form with your name, surname, date of birth, address, nationality, job and signature; understand and answer form questions aloud; make a doctor's appointment and say what is wrong; use can / can't for what you can and cannot do, for requests and for permission."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u11-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ফর্মের ঘর",
+    "en": "Words: boxes on a form"
+   },
+   "intro": {
+    "bn": "ব্যাংক, স্কুল, ক্লিনিক, ভিসা — সব জায়গায় ইংরেজি ফর্ম। প্রথমে ঘরগুলোর নাম চিনুন। মনে রাখুন: first name = নিজের নাম, surname = পদবি বা পারিবারিক নাম; ফর্মে প্রায়ই BLOCK CAPITALS (সব বড় হাতের অক্ষর) চাওয়া হয়।",
+    "en": "Banks, schools, clinics, visas — English forms are everywhere. First learn the names of the boxes. Remember: first name = your own name, surname = your family name; forms often ask for BLOCK CAPITALS."
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "application form",
+     "pron_bn": "অ্যাপ্লিকেশন ফর্ম",
+     "bn": "আবেদনপত্র, আবেদনের ফর্ম",
+     "en": "a form you fill in to ask for a job, a place or a service",
+     "plural": "application forms",
+     "example": {
+      "target": "Please fill in this application form.",
+      "bn": "দয়া করে এই আবেদনের ফর্মটা পূরণ করুন।",
+      "en": "Write your details on this paper to apply, please."
+     }
+    },
+    {
+     "id": "en-a1-u11-v02",
+     "type": "word",
+     "pos": "verb",
+     "target": "fill in",
+     "pron_bn": "ফিল ইন",
+     "bn": "পূরণ করা (ফর্ম)",
+     "en": "to write the answers in the boxes",
+     "conj": {
+      "base": "fill in",
+      "s3": "fills in",
+      "ing": "filling in",
+      "past": "filled in"
+     },
+     "example": {
+      "target": "I fill in the form at the clinic.",
+      "bn": "আমি ক্লিনিকে ফর্মটা পূরণ করি।",
+      "en": "At the clinic I write my details on the paper."
+     }
+    },
+    {
+     "id": "en-a1-u11-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "first name",
+     "pron_bn": "ফার্স্ট নেম",
+     "bn": "নিজের নাম (প্রথম নাম)",
+     "en": "your own name, the one before the family name",
+     "plural": "first names",
+     "example": {
+      "target": "My first name is Rafi.",
+      "bn": "আমার প্রথম নাম রাফি।",
+      "en": "Rafi is my given name."
+     }
+    },
+    {
+     "id": "en-a1-u11-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "surname",
+     "pron_bn": "সারনেম",
+     "bn": "পদবি, পারিবারিক নাম",
+     "en": "your family name, the last part of your name",
+     "plural": "surnames",
+     "example": {
+      "target": "My surname is Hossain.",
+      "bn": "আমার পদবি হোসেন।",
+      "en": "Hossain is my family name."
+     }
+    },
+    {
+     "id": "en-a1-u11-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "date of birth",
+     "pron_bn": "ডেট অভ বার্থ",
+     "bn": "জন্মতারিখ",
+     "en": "the day, month and year you were born",
+     "plural": "dates of birth",
+     "example": {
+      "target": "My date of birth is 12 March 2001.",
+      "bn": "আমার জন্মতারিখ ১২ মার্চ ২০০১।",
+      "en": "I was born on 12 March 2001."
+     }
+    },
+    {
+     "id": "en-a1-u11-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "home address",
+     "pron_bn": "হোম অ্যাড্রেস",
+     "bn": "বাসার ঠিকানা",
+     "en": "the place where you live, written for letters",
+     "plural": "home addresses",
+     "example": {
+      "target": "My home address is Mirpur 10, Dhaka.",
+      "bn": "আমার বাসার ঠিকানা মিরপুর ১০, ঢাকা।",
+      "en": "I live in Mirpur 10, Dhaka."
+     }
+    },
+    {
+     "id": "en-a1-u11-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "nationality",
+     "pron_bn": "ন্যাশনালিটি",
+     "bn": "জাতীয়তা",
+     "en": "the country you belong to as a citizen",
+     "plural": "nationalities",
+     "example": {
+      "target": "My nationality is Bangladeshi.",
+      "bn": "আমার জাতীয়তা বাংলাদেশি।",
+      "en": "I am a citizen of Bangladesh."
+     }
+    },
+    {
+     "id": "en-a1-u11-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "occupation",
+     "pron_bn": "অকুপেশন",
+     "bn": "পেশা",
+     "en": "your job or work, a formal word used on forms",
+     "plural": "occupations",
+     "example": {
+      "target": "Occupation: teacher.",
+      "bn": "পেশা: শিক্ষক।",
+      "en": "Job: teaching."
+     }
+    },
+    {
+     "id": "en-a1-u11-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "signature",
+     "pron_bn": "সিগনেচার",
+     "bn": "সই, স্বাক্ষর",
+     "en": "your name written in your own special way",
+     "plural": "signatures",
+     "example": {
+      "target": "Write your signature here.",
+      "bn": "এখানে আপনার সই দিন।",
+      "en": "Put your special name mark in this place."
+     }
+    },
+    {
+     "id": "en-a1-u11-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "sign",
+     "pron_bn": "সাইন",
+     "bn": "সই করা",
+     "en": "to write your signature",
+     "conj": {
+      "base": "sign",
+      "s3": "signs",
+      "ing": "signing",
+      "past": "signed"
+     },
+     "example": {
+      "target": "Please sign the form.",
+      "bn": "দয়া করে ফর্মে সই করুন।",
+      "en": "Write your signature on the paper, please."
+     }
+    },
+    {
+     "id": "en-a1-u11-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "marital status",
+     "pron_bn": "ম্যারিটাল স্ট্যাটাস",
+     "bn": "বৈবাহিক অবস্থা",
+     "en": "the form box that asks if you are married or single",
+     "plural": "-",
+     "example": {
+      "target": "Marital status: single.",
+      "bn": "বৈবাহিক অবস্থা: অবিবাহিত।",
+      "en": "Form box: the person is single."
+     }
+    },
+    {
+     "id": "en-a1-u11-v12",
+     "type": "word",
+     "pos": "adj",
+     "target": "single",
+     "pron_bn": "সিঙ্গেল",
+     "bn": "অবিবাহিত",
+     "en": "without a husband or a wife",
+     "example": {
+      "target": "My brother is single.",
+      "bn": "আমার ভাই অবিবাহিত।",
+      "en": "My brother lives without a wife."
+     }
+    },
+    {
+     "id": "en-a1-u11-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "capital letter",
+     "pron_bn": "ক্যাপিটাল লেটার",
+     "bn": "বড় হাতের অক্ষর",
+     "en": "a big letter like A, B or C",
+     "plural": "capital letters",
+     "example": {
+      "target": "Write your name with a capital letter.",
+      "bn": "আপনার নাম বড় হাতের অক্ষর দিয়ে লিখুন।",
+      "en": "Make the first letter of your name big."
+     }
+    },
+    {
+     "id": "en-a1-u11-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "block capitals",
+     "pron_bn": "ব্লক ক্যাপিটালস",
+     "bn": "সব বড় হাতের অক্ষরে লেখা",
+     "en": "writing every letter big, like RAFI",
+     "plural": "-",
+     "example": {
+      "target": "Write your name in block capitals.",
+      "bn": "আপনার নাম সব বড় হাতের অক্ষরে লিখুন।",
+      "en": "Write every letter of your name big."
+     }
+    },
+    {
+     "id": "en-a1-u11-v15",
+     "type": "word",
+     "pos": "noun",
+     "target": "NID number",
+     "pron_bn": "এনআইডি নাম্বার",
+     "bn": "জাতীয় পরিচয়পত্র (এনআইডি) নম্বর",
+     "en": "the number on your Bangladesh national ID card",
+     "plural": "NID numbers",
+     "example": {
+      "target": "Write your NID number on the form.",
+      "bn": "ফর্মে আপনার এনআইডি নম্বর লিখুন।",
+      "en": "Put your national ID card number on the paper."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অসুখ, ডাক্তার ও যা পারি",
+    "en": "Words: health, the doctor and things I can do"
+   },
+   "intro": {
+    "bn": "ডাক্তারের কাছে ছোট কথাই যথেষ্ট: I have a headache. I have a fever. বাংলায় 'আমার মাথাব্যথা' — ইংরেজিতে have লাগে, আর headache-এর আগে a। শেষে কিছু কাজের শব্দ (swim, drive, ride) — can দিয়ে বলবেন কী পারেন।",
+    "en": "At the doctor's, short sentences are enough: I have a headache. I have a fever. Bangla says 'amar mathabyatha' — English needs have, and a before headache. At the end: action words (swim, drive, ride) to say what you can do."
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "headache",
+     "pron_bn": "হেডেক",
+     "bn": "মাথাব্যথা",
+     "en": "a pain in your head",
+     "plural": "headaches",
+     "example": {
+      "target": "I have a headache today.",
+      "bn": "আজ আমার মাথাব্যথা।",
+      "en": "My head hurts today."
+     }
+    },
+    {
+     "id": "en-a1-u11-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "fever",
+     "pron_bn": "ফিভার",
+     "bn": "জ্বর",
+     "en": "a high body temperature when you are ill",
+     "plural": "fevers",
+     "example": {
+      "target": "My friend has a fever.",
+      "bn": "আমার বন্ধুর জ্বর।",
+      "en": "My friend is hot and ill."
+     }
+    },
+    {
+     "id": "en-a1-u11-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "cough",
+     "pron_bn": "কফ",
+     "bn": "কাশি",
+     "en": "the noise when air comes out of your chest hard",
+     "plural": "coughs",
+     "example": {
+      "target": "I have a bad cough.",
+      "bn": "আমার খুব কাশি।",
+      "en": "I cough a lot."
+     }
+    },
+    {
+     "id": "en-a1-u11-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "cold",
+     "pron_bn": "কোল্ড",
+     "bn": "সর্দি, ঠান্ডা লাগা",
+     "en": "a small illness with a wet nose",
+     "plural": "colds",
+     "example": {
+      "target": "She has a cold.",
+      "bn": "ওর সর্দি লেগেছে।",
+      "en": "Her nose is running."
+     }
+    },
+    {
+     "id": "en-a1-u11-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "medicine",
+     "pron_bn": "মেডিসিন",
+     "bn": "ওষুধ",
+     "en": "something you take to get well",
+     "plural": "medicines",
+     "example": {
+      "target": "This medicine is for your cough.",
+      "bn": "এই ওষুধটা আপনার কাশির জন্য।",
+      "en": "This drug will help your cough."
+     }
+    },
+    {
+     "id": "en-a1-u11-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "appointment",
+     "pron_bn": "অ্যাপয়েন্টমেন্ট",
+     "bn": "অ্যাপয়েন্টমেন্ট, সাক্ষাতের সময়",
+     "en": "a fixed time to see a doctor or an officer",
+     "plural": "appointments",
+     "example": {
+      "target": "I have an appointment at ten.",
+      "bn": "দশটায় আমার অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "I must see the doctor at ten."
+     }
+    },
+    {
+     "id": "en-a1-u11-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "clinic",
+     "pron_bn": "ক্লিনিক",
+     "bn": "ক্লিনিক",
+     "en": "a small place where doctors see sick people",
+     "plural": "clinics",
+     "example": {
+      "target": "The clinic is in Mohammadpur.",
+      "bn": "ক্লিনিকটা মোহাম্মদপুরে।",
+      "en": "The small medical centre is in Mohammadpur."
+     }
+    },
+    {
+     "id": "en-a1-u11-n08",
+     "type": "word",
+     "pos": "adj",
+     "target": "sick",
+     "pron_bn": "সিক",
+     "bn": "অসুস্থ",
+     "en": "ill, unwell",
+     "example": {
+      "target": "I am sick today.",
+      "bn": "আজ আমি অসুস্থ।",
+      "en": "I am ill today."
+     }
+    },
+    {
+     "id": "en-a1-u11-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "hurt",
+     "pron_bn": "হার্ট",
+     "bn": "ব্যথা করা",
+     "en": "to give pain",
+     "conj": {
+      "base": "hurt",
+      "s3": "hurts",
+      "ing": "hurting",
+      "past": "hurt"
+     },
+     "example": {
+      "target": "It hurts here.",
+      "bn": "এখানে ব্যথা করছে।",
+      "en": "I have pain in this place."
+     }
+    },
+    {
+     "id": "en-a1-u11-n10",
+     "type": "word",
+     "pos": "verb",
+     "target": "help",
+     "pron_bn": "হেল্প",
+     "bn": "সাহায্য করা",
+     "en": "to make something easier for someone",
+     "conj": {
+      "base": "help",
+      "s3": "helps",
+      "ing": "helping",
+      "past": "helped"
+     },
+     "example": {
+      "target": "Can you help me, please?",
+      "bn": "আপনি কি আমাকে একটু সাহায্য করবেন?",
+      "en": "Could you do something for me, please?"
+     }
+    },
+    {
+     "id": "en-a1-u11-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "come",
+     "pron_bn": "কাম",
+     "bn": "আসা",
+     "en": "to move to the place where the speaker is",
+     "conj": {
+      "base": "come",
+      "s3": "comes",
+      "ing": "coming",
+      "past": "came"
+     },
+     "example": {
+      "target": "Can I come tomorrow?",
+      "bn": "আমি কি কাল আসতে পারি?",
+      "en": "Is the next day all right for my visit?"
+     }
+    },
+    {
+     "id": "en-a1-u11-n12",
+     "type": "word",
+     "pos": "verb",
+     "target": "swim",
+     "pron_bn": "সুইম",
+     "bn": "সাঁতার কাটা",
+     "en": "to move through water with your arms and legs",
+     "conj": {
+      "base": "swim",
+      "s3": "swims",
+      "ing": "swimming",
+      "past": "swam"
+     },
+     "example": {
+      "target": "Can you swim? Yes, I can.",
+      "bn": "তুমি কি সাঁতার কাটতে পারো? হ্যাঁ, পারি।",
+      "en": "Are you able to swim? Yes."
+     }
+    },
+    {
+     "id": "en-a1-u11-n13",
+     "type": "word",
+     "pos": "verb",
+     "target": "carry",
+     "pron_bn": "ক্যারি",
+     "bn": "বহন করা, বয়ে নেওয়া",
+     "en": "to hold something and take it with you",
+     "conj": {
+      "base": "carry",
+      "s3": "carries",
+      "ing": "carrying",
+      "past": "carried"
+     },
+     "example": {
+      "target": "Can you carry this box?",
+      "bn": "তুমি কি এই বাক্সটা বয়ে নিতে পারবে?",
+      "en": "Are you able to take this box in your hands?"
+     }
+    },
+    {
+     "id": "en-a1-u11-n14",
+     "type": "word",
+     "pos": "verb",
+     "target": "ride",
+     "pron_bn": "রাইড",
+     "bn": "চালানো (সাইকেল, মোটরসাইকেল)",
+     "en": "to sit on and control a bicycle or a motorbike",
+     "conj": {
+      "base": "ride",
+      "s3": "rides",
+      "ing": "riding",
+      "past": "rode"
+     },
+     "example": {
+      "target": "Can you ride a bicycle?",
+      "bn": "তুমি কি সাইকেল চালাতে পারো?",
+      "en": "Are you able to use a bicycle?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ফর্ম ও অ্যাপয়েন্টমেন্ট",
+    "en": "Phrases: forms and appointments"
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you spell that, please?",
+     "pron_bn": "ক্যান ইউ স্পেল দ্যাট, প্লিজ",
+     "bn": "দয়া করে বানানটা বলবেন?",
+     "en": "Please say the letters of that word?",
+     "example": {
+      "target": "Hossain? Can you spell that, please?",
+      "bn": "হোসেন? দয়া করে বানানটা বলবেন?",
+      "en": "Hossain? Could you give me the letters, please?"
+     }
+    },
+    {
+     "id": "en-a1-u11-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What is your date of birth?",
+     "pron_bn": "হোয়াট ইজ ইওর ডেট অভ বার্থ",
+     "bn": "আপনার জন্মতারিখ কত?",
+     "en": "On which day were you born?",
+     "example": {
+      "target": "Thank you. What is your date of birth?",
+      "bn": "ধন্যবাদ। আপনার জন্মতারিখ কত?",
+      "en": "Thanks. On which day were you born?"
+     }
+    },
+    {
+     "id": "en-a1-u11-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please write in block capitals.",
+     "pron_bn": "প্লিজ রাইট ইন ব্লক ক্যাপিটালস",
+     "bn": "দয়া করে সব বড় হাতের অক্ষরে লিখুন।",
+     "en": "Use only big letters, please.",
+     "example": {
+      "target": "Please write in block capitals, like RAFI.",
+      "bn": "দয়া করে সব বড় হাতের অক্ষরে লিখুন, যেমন RAFI।",
+      "en": "Use big letters only, for example RAFI."
+     }
+    },
+    {
+     "id": "en-a1-u11-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sign here, please.",
+     "pron_bn": "সাইন হিয়ার, প্লিজ",
+     "bn": "দয়া করে এখানে সই করুন।",
+     "en": "Put your signature in this place.",
+     "example": {
+      "target": "Thank you. Sign here, please.",
+      "bn": "ধন্যবাদ। দয়া করে এখানে সই করুন।",
+      "en": "Thanks. Put your signature in this place."
+     }
+    },
+    {
+     "id": "en-a1-u11-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'd like to make an appointment.",
+     "pron_bn": "আইড লাইক টু মেক অ্যান অ্যাপয়েন্টমেন্ট",
+     "bn": "আমি একটা অ্যাপয়েন্টমেন্ট নিতে চাই।",
+     "en": "I want a time to see the doctor.",
+     "example": {
+      "target": "Hello, I'd like to make an appointment.",
+      "bn": "হ্যালো, আমি একটা অ্যাপয়েন্টমেন্ট নিতে চাই।",
+      "en": "Hi, I want to book a time with the doctor."
+     }
+    },
+    {
+     "id": "en-a1-u11-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I see the doctor today?",
+     "pron_bn": "ক্যান আই সি দ্য ডক্টর টুডে",
+     "bn": "আমি কি আজ ডাক্তার দেখাতে পারি?",
+     "en": "Is a visit to the doctor possible today?",
+     "example": {
+      "target": "Excuse me, can I see the doctor today?",
+      "bn": "শুনছেন, আমি কি আজ ডাক্তার দেখাতে পারি?",
+      "en": "Sorry, is a visit to the doctor possible today?"
+     }
+    },
+    {
+     "id": "en-a1-u11-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What's the matter?",
+     "pron_bn": "হোয়াটস দ্য ম্যাটার",
+     "bn": "কী সমস্যা?",
+     "en": "What is wrong with you?",
+     "example": {
+      "target": "Are you sick? What's the matter?",
+      "bn": "তুমি কি অসুস্থ? কী সমস্যা?",
+      "en": "Are you ill? What is wrong?"
+     }
+    },
+    {
+     "id": "en-a1-u11-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I have a headache.",
+     "pron_bn": "আই হ্যাভ আ হেডেক",
+     "bn": "আমার মাথাব্যথা করছে।",
+     "en": "My head hurts.",
+     "example": {
+      "target": "I have a headache and a fever.",
+      "bn": "আমার মাথাব্যথা আর জ্বর।",
+      "en": "My head hurts and my body is hot."
+     }
+    },
+    {
+     "id": "en-a1-u11-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please take a seat.",
+     "pron_bn": "প্লিজ টেক আ সিট",
+     "bn": "দয়া করে বসুন।",
+     "en": "Sit down, please.",
+     "example": {
+      "target": "Good morning. Please take a seat.",
+      "bn": "শুভ সকাল। দয়া করে বসুন।",
+      "en": "Hello. Sit down, please."
+     }
+    },
+    {
+     "id": "en-a1-u11-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sorry, I can't.",
+     "pron_bn": "সরি, আই কান্ট",
+     "bn": "দুঃখিত, আমি পারব না।",
+     "en": "I am afraid I am not able to.",
+     "example": {
+      "target": "Can you come today? Sorry, I can't.",
+      "bn": "তুমি কি আজ আসতে পারবে? দুঃখিত, আমি পারব না।",
+      "en": "Are you free to come today? I am afraid I am not able to."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: তথ্য দেওয়া ও যা পারি",
+    "en": "Sentences: giving details and saying what I can do"
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My surname is Akter.",
+     "pron_bn": "মাই সারনেম ইজ আক্তার",
+     "bn": "আমার পদবি আক্তার।",
+     "en": "Akter is my family name.",
+     "example": {
+      "target": "My first name is Mitu and my surname is Akter.",
+      "bn": "আমার নাম মিতু, পদবি আক্তার।",
+      "en": "I am Mitu, and my family name is Akter."
+     }
+    },
+    {
+     "id": "en-a1-u11-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am a nurse by occupation.",
+     "pron_bn": "আই অ্যাম আ নার্স বাই অকুপেশন",
+     "bn": "পেশায় আমি একজন নার্স।",
+     "en": "My job is nursing.",
+     "example": {
+      "target": "I am a nurse by occupation and I work in a clinic.",
+      "bn": "পেশায় আমি নার্স, একটা ক্লিনিকে কাজ করি।",
+      "en": "My job is nursing at a clinic."
+     }
+    },
+    {
+     "id": "en-a1-u11-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My phone number is 01711-000000.",
+     "pron_bn": "মাই ফোন নাম্বার ইজ ০১৭১১-০০০০০০",
+     "bn": "আমার ফোন নম্বর 01711-000000।",
+     "en": "You can call me on 01711-000000.",
+     "example": {
+      "target": "Here is my number. My phone number is 01711-000000.",
+      "bn": "এই যে আমার নম্বর। আমার ফোন নম্বর 01711-000000।",
+      "en": "Please ring me on 01711-000000."
+     }
+    },
+    {
+     "id": "en-a1-u11-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I can speak Bangla and English.",
+     "pron_bn": "আই ক্যান স্পিক বাংলা অ্যান্ড ইংলিশ",
+     "bn": "আমি বাংলা আর ইংরেজি বলতে পারি।",
+     "en": "I am able to talk in Bangla and English.",
+     "example": {
+      "target": "I can speak Bangla and English, but I can't drive.",
+      "bn": "আমি বাংলা আর ইংরেজি বলতে পারি, কিন্তু গাড়ি চালাতে পারি না।",
+      "en": "I talk in Bangla and English, but I am not able to drive."
+     }
+    },
+    {
+     "id": "en-a1-u11-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My sister can't drive.",
+     "pron_bn": "মাই সিস্টার কান্ট ড্রাইভ",
+     "bn": "আমার বোন গাড়ি চালাতে পারে না।",
+     "en": "My sister is not able to drive a car.",
+     "example": {
+      "target": "My sister can't drive, but she can swim.",
+      "bn": "আমার বোন গাড়ি চালাতে পারে না, কিন্তু সাঁতার কাটতে পারে।",
+      "en": "My sister does not drive a car, but she is able to swim."
+     }
+    },
+    {
+     "id": "en-a1-u11-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Can you help me with this form?",
+     "pron_bn": "ক্যান ইউ হেল্প মি উইথ দিস ফর্ম",
+     "bn": "এই ফর্মটায় আমাকে একটু সাহায্য করবেন?",
+     "en": "Could you show me how to fill in this paper?",
+     "example": {
+      "target": "Excuse me, can you help me with this form?",
+      "bn": "শুনছেন, এই ফর্মটায় আমাকে একটু সাহায্য করবেন?",
+      "en": "Sorry, could you show me how to fill in this paper?"
+     }
+    },
+    {
+     "id": "en-a1-u11-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The doctor can see you at four.",
+     "pron_bn": "দ্য ডক্টর ক্যান সি ইউ অ্যাট ফোর",
+     "bn": "ডাক্তার আপনাকে চারটায় দেখতে পারবেন।",
+     "en": "Your time with the doctor is at four o'clock.",
+     "example": {
+      "target": "Yes, the doctor can see you at four today.",
+      "bn": "জি, ডাক্তার আজ চারটায় আপনাকে দেখতে পারবেন।",
+      "en": "Yes, your time with the doctor is at four o'clock today."
+     }
+    },
+    {
+     "id": "en-a1-u11-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I can't come to class today.",
+     "pron_bn": "আই কান্ট কাম টু ক্লাস টুডে",
+     "bn": "আমি আজ ক্লাসে আসতে পারব না।",
+     "en": "I am not able to be in class today.",
+     "example": {
+      "target": "I am sick, so I can't come to class today.",
+      "bn": "আমি অসুস্থ, তাই আজ ক্লাসে আসতে পারব না।",
+      "en": "I am ill and not able to be in class today."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: can / can't আর প্রশ্নের শব্দ",
+    "en": "Grammar: can / can't and question words"
+   },
+   "explain": {
+    "bn": "১) can মানে 'পারা' — কোনো কাজ করার ক্ষমতা: I can swim. (আমি সাঁতার কাটতে পারি।) না-বোধক: can't = cannot — I can't drive.\n২) can-এর পরে ক্রিয়ার মূল রূপ, সাথে কিছু যোগ হয় না: I can swim — 'I can swimming' বা 'I can to swim' ভুল।\n৩) can সব কর্তার সাথে একই থাকে: I can, he can, she can, they can। 'He cans' বা 'He can drives' ভুল — he/she-এর -s নিয়ম can-এ খাটে না।\n৪) প্রশ্ন: can কর্তার আগে — Can you help me? (অনুরোধ) Can I come in? (অনুমতি)। 'Can I to come in?' ভুল। ছোট উত্তর: Yes, I can. / No, I can't.\n৫) প্রশ্নের শব্দ (wh-) বাক্যের শুরুতে: What (কী), Where (কোথায়), When (কখন), Who (কে), How old (বয়স কত), How many (কয়টা)। বাংলায় প্রশ্নের শব্দ মাঝে বসে ('তোমার নাম কী?'), ইংরেজিতে প্রথমে: What is your name?\n৬) ফর্মের প্রশ্ন প্রায়ই এরকম: What is your surname? When is your date of birth? Where do you live? How many children do you have?",
+    "en": "1) can means ability, being able to do something: I can swim. Negative: can't = cannot — I can't drive.\n2) After can use the base verb with nothing added: I can swim — 'I can swimming' and 'I can to swim' are wrong.\n3) can is the same for every subject: I can, he can, she can, they can. 'He cans' and 'He can drives' are wrong — the he/she -s rule does not work with can.\n4) Questions: can comes before the subject — Can you help me? (a request) Can I come in? (permission). 'Can I to come in?' is wrong. Short answers: Yes, I can. / No, I can't.\n5) Question words come first: What, Where, When, Who, How old, How many. Bangla puts the question word in the middle ('tomar nam ki?'), English puts it first: What is your name?\n6) Form questions often look like this: What is your surname? When is your date of birth? Where do you live? How many children do you have?"
+   },
+   "table": [
+    [
+     "I / you / he / she / we / they",
+     "can swim",
+     "can't swim",
+     "Can you swim?"
+    ],
+    [
+     "What",
+     "কী",
+     "What is your name?",
+     ""
+    ],
+    [
+     "Where",
+     "কোথায়",
+     "Where do you live?",
+     ""
+    ],
+    [
+     "When",
+     "কখন",
+     "When can you come?",
+     ""
+    ],
+    [
+     "Who",
+     "কে",
+     "Who is your doctor?",
+     ""
+    ],
+    [
+     "How old · How many",
+     "বয়স কত · কয়টা",
+     "How old are you? How many children do you have?",
+     ""
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u11-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I can · she can · they can",
+     "pron_bn": "আই ক্যান · শি ক্যান · দে ক্যান",
+     "bn": "পারি · পারে · পারে (can সবার জন্য একই)",
+     "en": "can is the same for every subject",
+     "example": {
+      "target": "I can cook and she can sing.",
+      "bn": "আমি রান্না করতে পারি আর ও গান গাইতে পারে।",
+      "en": "Cooking is easy for me and singing is easy for her."
+     }
+    },
+    {
+     "id": "en-a1-u11-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I can't · he can't",
+     "pron_bn": "আই কান্ট · হি কান্ট",
+     "bn": "না-বোধক: পারি না · পারে না",
+     "en": "the negative: cannot",
+     "example": {
+      "target": "I can't swim and he can't drive.",
+      "bn": "আমি সাঁতার কাটতে পারি না আর সে গাড়ি চালাতে পারে না।",
+      "en": "I am not able to swim and he is not able to drive."
+     }
+    },
+    {
+     "id": "en-a1-u11-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "can + verb: can swim",
+     "pron_bn": "ক্যান + ভার্ব: ক্যান সুইম",
+     "bn": "can-এর পরে ক্রিয়ার মূল রূপ (to বা -ing নয়)",
+     "en": "after can, only the base verb",
+     "example": {
+      "target": "My friend Rafi can swim.",
+      "bn": "আমার বন্ধু রাফি সাঁতার কাটতে পারে।",
+      "en": "Rafi, a friend of mine, is able to swim."
+     }
+    },
+    {
+     "id": "en-a1-u11-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you …? · Can I …?",
+     "pron_bn": "ক্যান ইউ · ক্যান আই",
+     "bn": "অনুরোধ ও অনুমতি: আপনি কি … করবেন? · আমি কি … পারি?",
+     "en": "a request or asking for permission: Can you help? Can I go?",
+     "example": {
+      "target": "Can you help me? Can I come in?",
+      "bn": "আপনি কি আমাকে সাহায্য করবেন? আমি কি ভেতরে আসতে পারি?",
+      "en": "Will you help me? Is it all right to enter?"
+     }
+    },
+    {
+     "id": "en-a1-u11-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What · Where · When · Who",
+     "pron_bn": "হোয়াট · হোয়্যার · হোয়েন · হু",
+     "bn": "কী · কোথায় · কখন · কে",
+     "en": "question words for thing, place, time and person",
+     "example": {
+      "target": "Who is your doctor and where is the clinic?",
+      "bn": "আপনার ডাক্তার কে, আর ক্লিনিকটা কোথায়?",
+      "en": "Which doctor do you see, and in which place is the clinic?"
+     }
+    },
+    {
+     "id": "en-a1-u11-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How old · How many",
+     "pron_bn": "হাউ ওল্ড · হাউ মেনি",
+     "bn": "বয়স কত · কয়টা / কতজন",
+     "en": "question words for age and for number",
+     "example": {
+      "target": "How old are you and how many children do you have?",
+      "bn": "আপনার বয়স কত, আর আপনার কয়টা সন্তান?",
+      "en": "What is your age, and what is the number of your kids?"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u11-g-x1",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "can-এর পরে শুধু মূল রূপ: Can I come in?",
+      "en": "After can, only the base verb: Can I come in?"
+     },
+     "options": [
+      "Can I to come in?",
+      "Can I come in?",
+      "Can I coming in?"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u11-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "can সবার জন্য একই, আর পরের ক্রিয়ায় -s নেই: He can drive।",
+      "en": "can never changes and the verb after it has no -s: He can drive."
+     },
+     "options": [
+      "He cans drive.",
+      "He can drives.",
+      "He can drive."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u11-g-x3",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "রাফি রোজ সাঁতার কাটে। can বা can't লিখুন।",
+      "en": "Rafi swims every day. Write can or can't."
+     },
+     "explain": {
+      "bn": "রোজ সাঁতার কাটে, মানে সে পারে: Rafi can swim।",
+      "en": "He swims every day, so he is able to: Rafi can swim."
+     },
+     "target": "Rafi ___ swim.",
+     "answer": [
+      "can"
+     ]
+    },
+    {
+     "id": "en-a1-u11-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে অনুরোধ বানান।",
+      "en": "Put the words in order to make a request."
+     },
+     "explain": {
+      "bn": "অনুরোধে can প্রথমে, তারপর কর্তা (you), তারপর ক্রিয়া (help)।",
+      "en": "In a request can comes first, then the subject (you), then the verb (help)."
+     },
+     "answer": [
+      "Can",
+      "you",
+      "help",
+      "me?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: ক্লিনিকের নোটিশ ও ফর্ম",
+    "en": "Reading: a clinic notice and form"
+   },
+   "text": {
+    "target": "CITY CLINIC, MOHAMMADPUR\nNew patients: please fill in the form at the front desk. Write your name in block capitals. Our receptionist can help you. The doctor can see patients from Saturday to Thursday. The clinic is closed on Friday.\nPATIENT FORM\nFirst name: RUPA\nSurname: BEGUM\nDate of birth: 4 June 1990\nOccupation: shop owner\nProblem: I have a fever and a bad cough. I can't sleep at night.\nSignature: Rupa Begum",
+    "bn": "সিটি ক্লিনিক, মোহাম্মদপুর\nনতুন রোগী: দয়া করে সামনের ডেস্কে ফর্মটা পূরণ করুন। নাম সব বড় হাতের অক্ষরে লিখুন। আমাদের রিসেপশনিস্ট আপনাকে সাহায্য করতে পারবেন। ডাক্তার শনিবার থেকে বৃহস্পতিবার রোগী দেখেন। শুক্রবার ক্লিনিক বন্ধ।\nরোগীর ফর্ম\nনিজের নাম: রুপা\nপদবি: বেগম\nজন্মতারিখ: ৪ জুন ১৯৯০\nপেশা: দোকানের মালিক\nসমস্যা: আমার জ্বর আর খুব কাশি। রাতে ঘুমাতে পারি না।\nসই: রুপা বেগম",
+    "en": "A clinic notice says new patients fill in a form in big letters; the doctor works Saturday to Thursday and the clinic is shut on Friday. Rupa Begum, a shop owner born on 4 June 1990, has a fever and a cough and cannot sleep."
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "patient",
+     "pron_bn": "পেশেন্ট",
+     "bn": "রোগী",
+     "en": "a person a doctor looks after",
+     "plural": "patients",
+     "example": {
+      "target": "The doctor can see ten patients today.",
+      "bn": "ডাক্তার আজ দশজন রোগী দেখতে পারবেন।",
+      "en": "Today the doctor has time for ten sick people."
+     }
+    },
+    {
+     "id": "en-a1-u11-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "receptionist",
+     "pron_bn": "রিসেপশনিস্ট",
+     "bn": "রিসেপশনিস্ট, অভ্যর্থনাকর্মী",
+     "en": "the person at the front desk who helps visitors",
+     "plural": "receptionists",
+     "example": {
+      "target": "The receptionist can help you with the form.",
+      "bn": "রিসেপশনিস্ট আপনাকে ফর্মে সাহায্য করতে পারবেন।",
+      "en": "The front-desk worker will show you how to fill in the paper."
+     }
+    },
+    {
+     "id": "en-a1-u11-r03",
+     "type": "word",
+     "pos": "noun",
+     "target": "pain",
+     "pron_bn": "পেইন",
+     "bn": "ব্যথা",
+     "en": "the feeling when a part of your body hurts",
+     "plural": "pains",
+     "example": {
+      "target": "I have a pain here.",
+      "bn": "আমার এখানে ব্যথা।",
+      "en": "It hurts in this place."
+     }
+    },
+    {
+     "id": "en-a1-u11-r04",
+     "type": "word",
+     "pos": "adj",
+     "target": "closed",
+     "pron_bn": "ক্লোজড",
+     "bn": "বন্ধ",
+     "en": "shut, the opposite of open",
+     "example": {
+      "target": "The clinic is closed on Friday.",
+      "bn": "শুক্রবার ক্লিনিক বন্ধ থাকে।",
+      "en": "On Friday the clinic is shut."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u11-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নতুন রোগীরা ফর্মে নাম সব বড় হাতের অক্ষরে লেখেন।",
+      "en": "New patients write their name in block capitals."
+     },
+     "explain": {
+      "bn": "নোটিশে আছে: Write your name in block capitals।",
+      "en": "The notice says: Write your name in block capitals."
+     },
+     "answer": true
+    },
+    {
+     "id": "en-a1-u11-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "কোন দিন ক্লিনিক বন্ধ?",
+      "en": "On which day is the clinic closed?"
+     },
+     "explain": {
+      "bn": "The clinic is closed on Friday = শুক্রবার বন্ধ।",
+      "en": "The clinic is closed on Friday."
+     },
+     "options": [
+      "Saturday",
+      "Thursday",
+      "Friday"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u11-r-x3",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "রুপার সমস্যা কী?",
+      "en": "What is Rupa's problem?"
+     },
+     "explain": {
+      "bn": "ফর্মে আছে: I have a fever and a bad cough।",
+      "en": "The form says: I have a fever and a bad cough."
+     },
+     "options": [
+      "a headache",
+      "a fever and a cough",
+      "a cold"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: ফোনে অ্যাপয়েন্টমেন্ট",
+    "en": "Listening: an appointment on the phone"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning, City Clinic. How can I help you?",
+     "bn": "শুভ সকাল, সিটি ক্লিনিক। কীভাবে সাহায্য করতে পারি?",
+     "en": "Hello, this is City Clinic. What do you need?"
+    },
+    {
+     "spk": "B",
+     "text": "Good morning. I'd like to make an appointment, please.",
+     "bn": "শুভ সকাল। আমি একটা অ্যাপয়েন্টমেন্ট নিতে চাই।",
+     "en": "Hello. I want a time to see the doctor."
+    },
+    {
+     "spk": "A",
+     "text": "Of course. What's your name?",
+     "bn": "অবশ্যই। আপনার নাম কী?",
+     "en": "Sure. Tell me your name?"
+    },
+    {
+     "spk": "B",
+     "text": "Jamal Sarkar.",
+     "bn": "জামাল সরকার।",
+     "en": "My name is Jamal Sarkar."
+    },
+    {
+     "spk": "A",
+     "text": "Sarkar? Can you spell that, please?",
+     "bn": "সরকার? দয়া করে বানানটা বলবেন?",
+     "en": "Sarkar? Please give me the letters?"
+    },
+    {
+     "spk": "B",
+     "text": "S, A, R, K, A, R.",
+     "bn": "S, A, R, K, A, R।",
+     "en": "The letters are S, A, R, K, A, R."
+    },
+    {
+     "spk": "A",
+     "text": "Thank you. What's the matter, Mr Sarkar?",
+     "bn": "ধন্যবাদ। কী সমস্যা, জনাব সরকার?",
+     "en": "Thanks. What is wrong, Mr Sarkar?"
+    },
+    {
+     "spk": "B",
+     "text": "I have a bad headache and a fever.",
+     "bn": "আমার খুব মাথাব্যথা আর জ্বর।",
+     "en": "My head hurts a lot and my body is hot."
+    },
+    {
+     "spk": "A",
+     "text": "The doctor can see you today at five.",
+     "bn": "ডাক্তার আজ পাঁচটায় আপনাকে দেখতে পারবেন।",
+     "en": "Your time with the doctor is today at five."
+    },
+    {
+     "spk": "B",
+     "text": "Five is fine. Thank you very much.",
+     "bn": "পাঁচটা ঠিক আছে। অনেক ধন্যবাদ।",
+     "en": "That time is good for me. Thanks a lot."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u11-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Five is fine.",
+     "pron_bn": "ফাইভ ইজ ফাইন",
+     "bn": "পাঁচটা ঠিক আছে।",
+     "en": "That time works for me.",
+     "example": {
+      "target": "Can you come at five? Five is fine.",
+      "bn": "আপনি কি পাঁচটায় আসতে পারবেন? পাঁচটা ঠিক আছে।",
+      "en": "Is five o'clock possible? Yes, that time works."
+     }
+    },
+    {
+     "id": "en-a1-u11-h02",
+     "type": "word",
+     "pos": "adj",
+     "target": "bad",
+     "pron_bn": "ব্যাড",
+     "bn": "খারাপ, বেশি (ব্যথা বা অসুখ)",
+     "en": "the opposite of good; also strong, when you talk about pain",
+     "example": {
+      "target": "I have a bad cold.",
+      "bn": "আমার খুব সর্দি লেগেছে।",
+      "en": "My cold is strong."
+     }
+    },
+    {
+     "id": "en-a1-u11-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Thank you very much.",
+     "pron_bn": "থ্যাংক ইউ ভেরি মাচ",
+     "bn": "অনেক ধন্যবাদ।",
+     "en": "thanks a lot",
+     "example": {
+      "target": "Thank you very much, doctor.",
+      "bn": "অনেক ধন্যবাদ, ডাক্তার সাহেব।",
+      "en": "Thanks a lot, doctor."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u11-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রোগীর পদবির বানান কী?",
+      "en": "Listen: how do you spell the patient's surname?"
+     },
+     "explain": {
+      "bn": "বানান S, A, R, K, A, R = SARKAR।",
+      "en": "The spelling S, A, R, K, A, R = SARKAR."
+     },
+     "tts": "S, A, R, K, A, R.",
+     "options": [
+      "SARKER",
+      "SARKAR",
+      "SIRKAR"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u11-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: জনাব সরকারের কী সমস্যা?",
+      "en": "Listen: what is wrong with Mr Sarkar?"
+     },
+     "explain": {
+      "bn": "headache and a fever = মাথাব্যথা আর জ্বর।",
+      "en": "a headache and a fever."
+     },
+     "tts": "I have a bad headache and a fever.",
+     "options": [
+      "a cough and a cold",
+      "a headache and a fever",
+      "a bad back"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u11-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: অ্যাপয়েন্টমেন্ট কয়টায়?",
+      "en": "Listen: what time is the appointment?"
+     },
+     "explain": {
+      "bn": "today at five = আজ পাঁচটায়।",
+      "en": "today at five."
+     },
+     "tts": "The doctor can see you today at five.",
+     "options": [
+      "at four",
+      "at nine",
+      "at five"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: শিক্ষককে ছোট বার্তা",
+    "en": "Writing: a short message to your teacher"
+   },
+   "task": {
+    "bn": "আপনি অসুস্থ। আপনার ইংরেজি শিক্ষক Mr Hossain-কে ৪–৫ বাক্যের বার্তা লিখুন: সম্ভাষণ, কী অসুখ (I have …), আজ আসতে পারবেন না (I can't …), কাল আসতে পারবেন কি না জিজ্ঞেস করুন (Can I …?), ধন্যবাদ ও নিজের নাম।",
+    "en": "You are sick. Write a 4–5 sentence message to your English teacher, Mr Hossain: a greeting, what is wrong (I have …), that you cannot come today (I can't …), ask if you can come tomorrow (Can I …?), thanks and your name."
+   },
+   "min_words": 20,
+   "checks": [
+    {
+     "any": [
+      "dear",
+      "hello",
+      "good morning"
+     ],
+     "bn": "সম্ভাষণ দিয়েছেন",
+     "en": "You wrote a greeting"
+    },
+    {
+     "any": [
+      "i have a",
+      "i am sick"
+     ],
+     "bn": "অসুখের কথা লিখেছেন",
+     "en": "You wrote what is wrong"
+    },
+    {
+     "any": [
+      "i can't",
+      "i cannot",
+      "i can not"
+     ],
+     "bn": "আসতে পারবেন না লিখেছেন (can't)",
+     "en": "You wrote that you can't come"
+    },
+    {
+     "any": [
+      "can i"
+     ],
+     "bn": "অনুমতি চেয়েছেন (Can I …?)",
+     "en": "You asked for permission (Can I …?)"
+    },
+    {
+     "any": [
+      "thank you",
+      "thanks"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Dear Mr Hossain, I am sick today. I have a fever and a bad cough. I can't come to class today. Can I come tomorrow? Thank you. Mitu Akter",
+    "bn": "প্রিয় জনাব হোসেন, আজ আমি অসুস্থ। আমার জ্বর আর খুব কাশি। আজ আমি ক্লাসে আসতে পারব না। আমি কি কাল আসতে পারি? ধন্যবাদ। মিতু আক্তার",
+    "en": "Mitu tells her teacher she is ill with a fever and a cough, cannot come today, asks to come the next day and says thanks."
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-w01",
+     "type": "word",
+     "pos": "adj",
+     "target": "Dear",
+     "pron_bn": "ডিয়ার",
+     "bn": "প্রিয় (চিঠি বা ই-মেইলের শুরুতে)",
+     "en": "the polite first word of a letter or an email",
+     "example": {
+      "target": "Dear Ms Das, I am sick today.",
+      "bn": "প্রিয় মিস দাস, আজ আমি অসুস্থ।",
+      "en": "To Ms Das: I am ill today."
+     }
+    },
+    {
+     "id": "en-a1-u11-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Can I come tomorrow?",
+     "pron_bn": "ক্যান আই কাম টুমরো",
+     "bn": "আমি কি কাল আসতে পারি?",
+     "en": "Is it all right if I come the next day?",
+     "example": {
+      "target": "I can't come today. Can I come tomorrow?",
+      "bn": "আমি আজ আসতে পারব না। আমি কি কাল আসতে পারি?",
+      "en": "Today is not possible for me. Is the next day all right?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u11-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ক্লিনিকের রিসেপশনে",
+    "en": "Speaking: at the clinic reception"
+   },
+   "task": {
+    "bn": "ক্লিনিকের রিসেপশনে জোরে বলুন: সম্ভাষণ, অ্যাপয়েন্টমেন্ট চান, নিজের নাম ও পদবির বানান, জন্মতারিখ, আর কী সমস্যা (I have …)। শেষে জিজ্ঞেস করুন আজ ডাক্তার দেখাতে পারবেন কি না।",
+    "en": "Say aloud at a clinic reception: a greeting, ask for an appointment, your name and the spelling of your surname, your date of birth and what is wrong (I have …). Finally ask if you can see the doctor today."
+   },
+   "checks": [
+    {
+     "any": [
+      "appointment"
+     ],
+     "bn": "অ্যাপয়েন্টমেন্ট চেয়েছেন",
+     "en": "You asked for an appointment"
+    },
+    {
+     "any": [
+      "my name is",
+      "my surname is",
+      "i am"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "date of birth",
+      "i was born"
+     ],
+     "bn": "জন্মতারিখ বলেছেন",
+     "en": "You said your date of birth"
+    },
+    {
+     "any": [
+      "i have a",
+      "i have"
+     ],
+     "bn": "সমস্যা বলেছেন",
+     "en": "You said what is wrong"
+    },
+    {
+     "any": [
+      "can i see",
+      "can i"
+     ],
+     "bn": "can দিয়ে জিজ্ঞেস করেছেন",
+     "en": "You asked with can"
+    }
+   ],
+   "model": {
+    "target": "Good afternoon. I'd like to make an appointment, please. My name is Shahin Khan. My surname is Khan, K, H, A, N. My date of birth is 2 May 1985. I have a bad cough. Can I see the doctor today?",
+    "bn": "শুভ অপরাহ্ন। আমি একটা অ্যাপয়েন্টমেন্ট নিতে চাই। আমার নাম শাহীন খান। আমার পদবি খান, K, H, A, N। আমার জন্মতারিখ ২ মে ১৯৮৫। আমার খুব কাশি। আমি কি আজ ডাক্তার দেখাতে পারি?",
+    "en": "Shahin Khan, born on 2 May 1985, asks for an appointment, spells his surname, says he has a cough and asks to see the doctor today."
+   },
+   "items": [
+    {
+     "id": "en-a1-u11-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My surname is Khan, K, H, A, N.",
+     "pron_bn": "মাই সারনেম ইজ খান, কে, এইচ, এই, এন",
+     "bn": "আমার পদবি খান — K, H, A, N।",
+     "en": "My family name is Khan; the letters are K, H, A, N.",
+     "example": {
+      "target": "Thank you. My surname is Khan, K, H, A, N.",
+      "bn": "ধন্যবাদ। আমার পদবি খান — K, H, A, N।",
+      "en": "Thanks. My family name, Khan, is spelled K, H, A, N."
+     }
+    },
+    {
+     "id": "en-a1-u11-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I was born on 2 May 1985.",
+     "pron_bn": "আই ওয়াজ বর্ন অন টু মে নাইনটিন এইটি ফাইভ",
+     "bn": "আমার জন্ম ২ মে ১৯৮৫।",
+     "en": "My date of birth is 2 May 1985.",
+     "example": {
+      "target": "My name is Shahin and I was born on 2 May 1985.",
+      "bn": "আমার নাম শাহীন, আমার জন্ম ২ মে ১৯৮৫।",
+      "en": "I am Shahin and my date of birth is 2 May 1985."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u11-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ফর্মে 'surname' মানে কী?",
+     "en": "On a form, what is 'surname'?"
+    },
+    "explain": {
+     "bn": "surname = পদবি, নামের শেষ অংশ।",
+     "en": "surname = family name, the last part of a name."
+    },
+    "options": [
+     "পদবি / family name",
+     "নিজের নাম / first name",
+     "সই / signature"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u11-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'Please write in block capitals.' — কোনটা ঠিক?",
+     "en": "'Please write in block capitals.' — which is right?"
+    },
+    "explain": {
+     "bn": "block capitals = সব বড় হাতের অক্ষর।",
+     "en": "block capitals = every letter big."
+    },
+    "options": [
+     "Rafi Islam",
+     "rafi islam",
+     "RAFI ISLAM"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u11-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'fever' মানে কী?",
+     "en": "What does 'fever' mean?"
+    },
+    "explain": {
+     "bn": "fever = জ্বর।",
+     "en": "fever = a high body temperature."
+    },
+    "options": [
+     "জ্বর / high body temperature",
+     "কাশি / cough",
+     "মাথাব্যথা / headache"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u11-q04",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "can-এর পরে মূল রূপ: I can swim।",
+     "en": "After can, the base verb: I can swim."
+    },
+    "options": [
+     "I can swimming.",
+     "I can swim.",
+     "I can to swim."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u11-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "প্রশ্নের শব্দ লিখুন: বয়স জানতে চান।",
+     "en": "Write the question word: you want to know the age."
+    },
+    "explain": {
+     "bn": "বয়স = How old।",
+     "en": "age = How old."
+    },
+    "target": "How ___ are you?",
+    "answer": [
+     "old"
+    ]
+   },
+   {
+    "id": "en-a1-u11-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "প্রশ্নের শব্দ লিখুন: জায়গা জানতে চান।",
+     "en": "Write the question word: you want to know the place."
+    },
+    "explain": {
+     "bn": "জায়গা = Where (কোথায়)।",
+     "en": "place = Where."
+    },
+    "target": "___ do you live?",
+    "answer": [
+     "Where",
+     "where"
+    ]
+   },
+   {
+    "id": "en-a1-u11-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "অনুমতি চাইতে কোনটা ঠিক?",
+     "en": "Which asks for permission correctly?"
+    },
+    "explain": {
+     "bn": "প্রশ্নে can প্রথমে: Can I sit here?",
+     "en": "In a question can comes first: Can I sit here?"
+    },
+    "options": [
+     "Can I sit here?",
+     "I can sit here?",
+     "Can I to sit here?"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u11-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: মেয়েটির জন্মতারিখ কোনটা?",
+     "en": "Listen: what is the woman's date of birth?"
+    },
+    "explain": {
+     "bn": "fifth of July, nineteen ninety-eight = ৫ জুলাই ১৯৯৮।",
+     "en": "the fifth of July, nineteen ninety-eight = 5 July 1998."
+    },
+    "tts": "My date of birth is the fifth of July, nineteen ninety-eight.",
+    "options": [
+     "5 June 1998",
+     "5 July 1998",
+     "15 July 1989"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u11-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: লোকটা কী পারে না?",
+     "en": "Listen: what can't the man do?"
+    },
+    "explain": {
+     "bn": "I can't drive a car = আমি গাড়ি চালাতে পারি না।",
+     "en": "I can't drive a car."
+    },
+    "tts": "I can ride a motorbike, but I can't drive a car.",
+    "options": [
+     "ride a motorbike",
+     "drive a car",
+     "swim"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u11-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: পদবি কী?",
+     "en": "Listen: what is the surname?"
+    },
+    "explain": {
+     "bn": "My surname is Chowdhury।",
+     "en": "My surname is Chowdhury."
+    },
+    "tts": "My first name is Nabil. My surname is Chowdhury.",
+    "options": [
+     "Nabil",
+     "Chowdhury",
+     "Hossain"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u11-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Name: Liton Das. Married: no.' — লিটন বিবাহিত।",
+     "en": "Read: 'Name: Liton Das. Married: no.' — Liton is married."
+    },
+    "explain": {
+     "bn": "Married: no = বিবাহিত নন, মানে single।",
+     "en": "Married: no = he is single."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u11-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Dr Rahman can see patients on Sunday and Tuesday, from 6 pm.' — ডাক্তার কোন দিন রোগী দেখেন?",
+     "en": "Read: 'Dr Rahman can see patients on Sunday and Tuesday, from 6 pm.' — On which days does he see patients?"
+    },
+    "explain": {
+     "bn": "on Sunday and Tuesday = রবিবার ও মঙ্গলবার।",
+     "en": "on Sunday and Tuesday."
+    },
+    "options": [
+     "Sunday and Tuesday",
+     "Saturday and Monday",
+     "every day"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u11-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমি সাঁতার কাটতে পারি না।'",
+     "en": "Write in English: 'I can't swim.' (Bangla: ami santar katte pari na)"
+    },
+    "explain": {
+     "bn": "I can't swim.",
+     "en": "I can't swim."
+    },
+    "answer": [
+     "I can't swim.",
+     "I cannot swim.",
+     "I can't swim",
+     "I cannot swim"
+    ]
+   },
+   {
+    "id": "en-a1-u11-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "প্রশ্নের শব্দ (What) প্রথমে, তারপর is।",
+     "en": "The question word (What) first, then is."
+    },
+    "answer": [
+     "What",
+     "is",
+     "your",
+     "surname?"
+    ]
+   }
+  ]
+ }
+}

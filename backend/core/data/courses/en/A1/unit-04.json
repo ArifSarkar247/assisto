@@ -1,0 +1,1718 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 4,
+ "id": "en-a1-u04",
+ "version": 1,
+ "title": {
+  "bn": "বাসা ও আশপাশের জিনিস",
+  "en": "Home and things around me"
+ },
+ "can_do": {
+  "bn": "বাসার ঘর ও আসবাবের নাম বলতে পারবেন; কোথায় কী আছে বলতে ও জিজ্ঞেস করতে পারবেন (there is, there are); a, an, the ঠিক জায়গায় ব্যবহার করতে পারবেন; this, that, these, those দিয়ে কাছের ও দূরের জিনিস দেখাতে পারবেন; সহজ বিশেষণ দিয়ে বাসা বর্ণনা করতে পারবেন।",
+  "en": "Name the rooms and furniture in a home; say and ask what is where (there is, there are); use a, an and the in the right places; point to near and far things with this, that, these and those; describe a home with simple adjectives."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u04-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: বাসা ও ঘর",
+    "en": "Words: the home and its rooms"
+   },
+   "intro": {
+    "bn": "ঢাকায় বেশিরভাগ মানুষ ফ্ল্যাটে থাকেন — ইংরেজিতে flat (আমেরিকায় apartment)। বাসার তলা = floor: ground floor হলো নিচতলা, first floor হলো দোতলা (ব্রিটিশ নিয়ম, বাংলাদেশেও এভাবেই বলা হয়)।",
+    "en": "Most people in Dhaka live in a flat (apartment in American English). A storey is a floor: the ground floor is at street level and the first floor is one level up (the British way, also used in Bangladesh)."
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "house",
+     "pron_bn": "হাউস",
+     "bn": "বাড়ি",
+     "en": "a building where a family lives",
+     "plural": "houses",
+     "example": {
+      "target": "Our house is in Bogura.",
+      "bn": "আমাদের বাড়ি বগুড়ায়।",
+      "en": "Our family home is in Bogura."
+     }
+    },
+    {
+     "id": "en-a1-u04-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "flat",
+     "pron_bn": "ফ্ল্যাট",
+     "bn": "ফ্ল্যাট, বাসা (বড় বিল্ডিংয়ের ভেতরে)",
+     "en": "a home on one floor of a big building",
+     "plural": "flats",
+     "example": {
+      "target": "We live in a flat in Mirpur.",
+      "bn": "আমরা মিরপুরে একটা ফ্ল্যাটে থাকি।",
+      "en": "Our home is an apartment in Mirpur."
+     }
+    },
+    {
+     "id": "en-a1-u04-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "room",
+     "pron_bn": "রুম",
+     "bn": "ঘর, রুম",
+     "en": "one part of a home with walls and a door",
+     "plural": "rooms",
+     "example": {
+      "target": "My room is very small.",
+      "bn": "আমার ঘরটা খুব ছোট।",
+      "en": "The space where I sleep is tiny."
+     }
+    },
+    {
+     "id": "en-a1-u04-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "bedroom",
+     "pron_bn": "বেডরুম",
+     "bn": "শোবার ঘর",
+     "en": "a room where you sleep",
+     "plural": "bedrooms",
+     "example": {
+      "target": "There are two bedrooms in our flat.",
+      "bn": "আমাদের ফ্ল্যাটে দুটো শোবার ঘর।",
+      "en": "Our flat has a pair of rooms for sleeping."
+     }
+    },
+    {
+     "id": "en-a1-u04-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "kitchen",
+     "pron_bn": "কিচেন",
+     "bn": "রান্নাঘর",
+     "en": "a room where you cook food",
+     "plural": "kitchens",
+     "example": {
+      "target": "My mother is in the kitchen.",
+      "bn": "আমার মা রান্নাঘরে।",
+      "en": "My mum is in the cooking room."
+     }
+    },
+    {
+     "id": "en-a1-u04-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "bathroom",
+     "pron_bn": "বাথরুম",
+     "bn": "বাথরুম, গোসলখানা",
+     "en": "a room with a toilet and a shower",
+     "plural": "bathrooms",
+     "example": {
+      "target": "Where is the bathroom, please?",
+      "bn": "বাথরুমটা কোথায়, দয়া করে?",
+      "en": "Can you show me the toilet, please?"
+     }
+    },
+    {
+     "id": "en-a1-u04-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "balcony",
+     "pron_bn": "ব্যালকনি",
+     "bn": "বারান্দা",
+     "en": "a small open place outside a flat, above the street",
+     "plural": "balconies",
+     "example": {
+      "target": "I drink tea on the balcony.",
+      "bn": "আমি বারান্দায় বসে চা খাই।",
+      "en": "I have my tea in the small open space outside."
+     }
+    },
+    {
+     "id": "en-a1-u04-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "roof",
+     "pron_bn": "রুফ",
+     "bn": "ছাদ",
+     "en": "the top of a building",
+     "plural": "roofs",
+     "example": {
+      "target": "Children play on the roof.",
+      "bn": "বাচ্চারা ছাদে খেলে।",
+      "en": "The kids play at the top of the building."
+     }
+    },
+    {
+     "id": "en-a1-u04-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "floor",
+     "pron_bn": "ফ্লোর",
+     "bn": "তলা; মেঝে",
+     "en": "one level of a building; also the ground inside a room",
+     "plural": "floors",
+     "example": {
+      "target": "Our flat is on the third floor.",
+      "bn": "আমাদের ফ্ল্যাট চারতলায় (ব্রিটিশ গোনায় third floor)।",
+      "en": "Our home is three levels above the street."
+     }
+    },
+    {
+     "id": "en-a1-u04-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "lift",
+     "pron_bn": "লিফট",
+     "bn": "লিফট",
+     "en": "a small room that carries people up and down a building",
+     "plural": "lifts",
+     "example": {
+      "target": "The lift is next to the door.",
+      "bn": "লিফট দরজার পাশে।",
+      "en": "The elevator is beside the door."
+     }
+    },
+    {
+     "id": "en-a1-u04-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "door",
+     "pron_bn": "ডোর",
+     "bn": "দরজা",
+     "en": "what you open to go into a room or building",
+     "plural": "doors",
+     "example": {
+      "target": "The door is big.",
+      "bn": "দরজাটা বড়।",
+      "en": "The door is large."
+     }
+    },
+    {
+     "id": "en-a1-u04-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "window",
+     "pron_bn": "উইন্ডো",
+     "bn": "জানালা",
+     "en": "a glass opening in a wall to let in light and air",
+     "plural": "windows",
+     "example": {
+      "target": "My room has a big window.",
+      "bn": "আমার ঘরে একটা বড় জানালা আছে।",
+      "en": "Lots of light comes into my room."
+     }
+    },
+    {
+     "id": "en-a1-u04-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "key",
+     "pron_bn": "কি",
+     "bn": "চাবি",
+     "en": "a small metal thing that opens a lock",
+     "plural": "keys",
+     "example": {
+      "target": "Where is the key?",
+      "bn": "চাবিটা কোথায়?",
+      "en": "Have you seen the key?"
+     }
+    },
+    {
+     "id": "en-a1-u04-v14",
+     "type": "word",
+     "pos": "noun",
+     "target": "building",
+     "pron_bn": "বিল্ডিং",
+     "bn": "বিল্ডিং, ভবন",
+     "en": "a structure with walls and a roof, such as a block of flats",
+     "plural": "buildings",
+     "example": {
+      "target": "Our building has ten floors.",
+      "bn": "আমাদের বিল্ডিংটা দশতলা।",
+      "en": "Our block of flats is ten levels high."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: জিনিসপত্র ও বর্ণনা",
+    "en": "Words: things and describing words"
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "table",
+     "pron_bn": "টেবিল",
+     "bn": "টেবিল",
+     "en": "a piece of furniture with a flat top and legs",
+     "plural": "tables",
+     "example": {
+      "target": "The book is on the table.",
+      "bn": "বইটা টেবিলের ওপর।",
+      "en": "The book lies on top of the table."
+     }
+    },
+    {
+     "id": "en-a1-u04-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "chair",
+     "pron_bn": "চেয়ার",
+     "bn": "চেয়ার",
+     "en": "a seat for one person, with a back",
+     "plural": "chairs",
+     "example": {
+      "target": "Please sit on this chair.",
+      "bn": "দয়া করে এই চেয়ারে বসুন।",
+      "en": "Have a seat here, please."
+     }
+    },
+    {
+     "id": "en-a1-u04-n03",
+     "type": "word",
+     "pos": "noun",
+     "target": "bed",
+     "pron_bn": "বেড",
+     "bn": "খাট, বিছানা",
+     "en": "furniture you sleep on",
+     "plural": "beds",
+     "example": {
+      "target": "My bed is very old.",
+      "bn": "আমার খাটটা অনেক পুরনো।",
+      "en": "I have had my bed for many years."
+     }
+    },
+    {
+     "id": "en-a1-u04-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "fan",
+     "pron_bn": "ফ্যান",
+     "bn": "পাখা, ফ্যান",
+     "en": "a machine that moves air to keep you cool",
+     "plural": "fans",
+     "example": {
+      "target": "The fan is on.",
+      "bn": "ফ্যানটা চলছে।",
+      "en": "The fan is running."
+     }
+    },
+    {
+     "id": "en-a1-u04-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "fridge",
+     "pron_bn": "ফ্রিজ",
+     "bn": "ফ্রিজ",
+     "en": "a cold box in the kitchen for food",
+     "plural": "fridges",
+     "example": {
+      "target": "The milk is in the fridge.",
+      "bn": "দুধ ফ্রিজে।",
+      "en": "The milk is in the cold box."
+     }
+    },
+    {
+     "id": "en-a1-u04-n06",
+     "type": "word",
+     "pos": "noun",
+     "target": "TV",
+     "pron_bn": "টিভি",
+     "bn": "টিভি",
+     "en": "a television, a screen for watching programmes",
+     "plural": "TVs",
+     "example": {
+      "target": "There is a TV in the living room.",
+      "bn": "বসার ঘরে একটা টিভি আছে।",
+      "en": "The living room has a television."
+     }
+    },
+    {
+     "id": "en-a1-u04-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "wardrobe",
+     "pron_bn": "ওয়ার্ডরোব",
+     "bn": "আলমারি (কাপড় রাখার)",
+     "en": "a tall cupboard for clothes",
+     "plural": "wardrobes",
+     "example": {
+      "target": "My clothes are in the wardrobe.",
+      "bn": "আমার কাপড় আলমারিতে।",
+      "en": "I keep my clothes in the tall cupboard."
+     }
+    },
+    {
+     "id": "en-a1-u04-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "book",
+     "pron_bn": "বুক",
+     "bn": "বই",
+     "en": "pages with writing that you read",
+     "plural": "books",
+     "example": {
+      "target": "This is my English book.",
+      "bn": "এটা আমার ইংরেজি বই।",
+      "en": "I learn English from this book."
+     }
+    },
+    {
+     "id": "en-a1-u04-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "pen",
+     "pron_bn": "পেন",
+     "bn": "কলম",
+     "en": "a thing you write with",
+     "plural": "pens",
+     "example": {
+      "target": "Can I have a pen, please?",
+      "bn": "আমাকে একটা কলম দেবেন, দয়া করে?",
+      "en": "Could you give me a pen, please?"
+     }
+    },
+    {
+     "id": "en-a1-u04-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "light",
+     "pron_bn": "লাইট",
+     "bn": "বাতি, লাইট",
+     "en": "a lamp that makes a room bright",
+     "plural": "lights",
+     "example": {
+      "target": "The light in the kitchen is new.",
+      "bn": "রান্নাঘরের বাতিটা নতুন।",
+      "en": "The kitchen lamp was bought recently."
+     }
+    },
+    {
+     "id": "en-a1-u04-n11",
+     "type": "word",
+     "pos": "adj",
+     "target": "big",
+     "pron_bn": "বিগ",
+     "bn": "বড়",
+     "en": "large in size",
+     "example": {
+      "target": "Our kitchen is big.",
+      "bn": "আমাদের রান্নাঘর বড়।",
+      "en": "Our kitchen is large."
+     }
+    },
+    {
+     "id": "en-a1-u04-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "small",
+     "pron_bn": "স্মল",
+     "bn": "ছোট",
+     "en": "little in size",
+     "example": {
+      "target": "The bathroom is small.",
+      "bn": "বাথরুমটা ছোট।",
+      "en": "The bathroom is tiny."
+     }
+    },
+    {
+     "id": "en-a1-u04-n13",
+     "type": "word",
+     "pos": "adj",
+     "target": "clean",
+     "pron_bn": "ক্লিন",
+     "bn": "পরিষ্কার",
+     "en": "free of dirt",
+     "example": {
+      "target": "My room is clean.",
+      "bn": "আমার ঘর পরিষ্কার।",
+      "en": "My room is free of dirt."
+     }
+    },
+    {
+     "id": "en-a1-u04-n14",
+     "type": "word",
+     "pos": "adj",
+     "target": "dirty",
+     "pron_bn": "ডার্টি",
+     "bn": "নোংরা, ময়লা",
+     "en": "with dirt on it",
+     "example": {
+      "target": "The floor is dirty.",
+      "bn": "মেঝেটা নোংরা।",
+      "en": "There is dirt on the floor."
+     }
+    },
+    {
+     "id": "en-a1-u04-n15",
+     "type": "word",
+     "pos": "adj",
+     "target": "same",
+     "pron_bn": "সেইম",
+     "bn": "একই",
+     "en": "exactly like another one; identical",
+     "example": {
+      "target": "We are in the same class.",
+      "bn": "আমরা একই ক্লাসে পড়ি।",
+      "en": "We study in one class together."
+     }
+    },
+    {
+     "id": "en-a1-u04-n16",
+     "type": "word",
+     "pos": "adj",
+     "target": "different",
+     "pron_bn": "ডিফারেন্ট",
+     "bn": "আলাদা, ভিন্ন",
+     "en": "unlike another one",
+     "example": {
+      "target": "Our rooms are different.",
+      "bn": "আমাদের ঘরগুলো আলাদা রকম।",
+      "en": "Each of our rooms is unlike the others."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: অতিথি ও বাসার প্রশ্ন",
+    "en": "Phrases: guests and questions about the home"
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Come in, please.",
+     "pron_bn": "কাম ইন, প্লিজ",
+     "bn": "ভেতরে আসুন।",
+     "en": "Please enter the house or room.",
+     "example": {
+      "target": "Hello, Mr Das! Come in, please.",
+      "bn": "আসসালামু আলাইকুম, জনাব দাস! ভেতরে আসুন।",
+      "en": "Hi, Mr Das! Please enter."
+     }
+    },
+    {
+     "id": "en-a1-u04-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please sit down.",
+     "pron_bn": "প্লিজ সিট ডাউন",
+     "bn": "দয়া করে বসুন।",
+     "en": "Take a seat, please.",
+     "example": {
+      "target": "Please sit down. Tea?",
+      "bn": "দয়া করে বসুন। চা খাবেন?",
+      "en": "Take a seat, please. Would you like some tea?"
+     }
+    },
+    {
+     "id": "en-a1-u04-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Your flat is very nice.",
+     "pron_bn": "ইওর ফ্ল্যাট ইজ ভেরি নাইস",
+     "bn": "আপনার ফ্ল্যাটটা খুব সুন্দর।",
+     "en": "I really like your home.",
+     "example": {
+      "target": "Thank you! Your flat is very nice.",
+      "bn": "ধন্যবাদ! আপনার ফ্ল্যাটটা খুব সুন্দর।",
+      "en": "Thanks! I really like your home."
+     }
+    },
+    {
+     "id": "en-a1-u04-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What is this?",
+     "pron_bn": "হোয়াট ইজ দিস",
+     "bn": "এটা কী? (কাছের একটা জিনিস)",
+     "en": "Can you name this thing near me?",
+     "example": {
+      "target": "What is this? Is it a key?",
+      "bn": "এটা কী? চাবি নাকি?",
+      "en": "Can you name this thing? Is it a key?"
+     }
+    },
+    {
+     "id": "en-a1-u04-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "What are these?",
+     "pron_bn": "হোয়াট আর দিজ",
+     "bn": "এগুলো কী? (কাছের একাধিক জিনিস)",
+     "en": "Can you name these things near me?",
+     "example": {
+      "target": "What are these? Are they your books?",
+      "bn": "এগুলো কী? তোমার বই নাকি?",
+      "en": "Can you name these things? Do these books belong to you?"
+     }
+    },
+    {
+     "id": "en-a1-u04-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Is there a lift?",
+     "pron_bn": "ইজ দেয়ার আ লিফট",
+     "bn": "লিফট আছে কি?",
+     "en": "Does the building have an elevator?",
+     "example": {
+      "target": "Your flat is on the fifth floor. Is there a lift?",
+      "bn": "আপনার ফ্ল্যাট ছয়তলায়। লিফট আছে কি?",
+      "en": "Your home is high up. Does the building have an elevator?"
+     }
+    },
+    {
+     "id": "en-a1-u04-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Where is the bathroom?",
+     "pron_bn": "হোয়্যার ইজ দ্য বাথরুম",
+     "bn": "বাথরুমটা কোথায়?",
+     "en": "Which way is the toilet?",
+     "example": {
+      "target": "Excuse me, where is the bathroom?",
+      "bn": "মাফ করবেন, বাথরুমটা কোথায়?",
+      "en": "Sorry, which way is the toilet?"
+     }
+    },
+    {
+     "id": "en-a1-u04-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "It's on the table.",
+     "pron_bn": "ইটস অন দ্য টেবিল",
+     "bn": "ওটা টেবিলের ওপর।",
+     "en": "You can find it on top of the table.",
+     "example": {
+      "target": "Your phone? It's on the table.",
+      "bn": "তোমার ফোন? ওটা টেবিলের ওপর।",
+      "en": "Looking for your phone? You can find it on top of the table."
+     }
+    },
+    {
+     "id": "en-a1-u04-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please close the door.",
+     "pron_bn": "প্লিজ ক্লোজ দ্য ডোর",
+     "bn": "দয়া করে দরজাটা বন্ধ করুন।",
+     "en": "Shut the door, please.",
+     "example": {
+      "target": "It's cold. Please close the door.",
+      "bn": "ঠান্ডা লাগছে। দয়া করে দরজাটা বন্ধ করুন।",
+      "en": "I feel cold; shut the door, please."
+     }
+    },
+    {
+     "id": "en-a1-u04-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Turn off the light, please.",
+     "pron_bn": "টার্ন অফ দ্য লাইট, প্লিজ",
+     "bn": "বাতিটা নিভিয়ে দিন, দয়া করে।",
+     "en": "Switch the lamp off, please.",
+     "example": {
+      "target": "Good night! Turn off the light, please.",
+      "bn": "শুভ রাত্রি! বাতিটা নিভিয়ে দিন, দয়া করে।",
+      "en": "Sleep well! Switch the lamp off, please."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: আমার বাসা",
+    "en": "Sentences: my home"
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There is a big fridge in the kitchen.",
+     "pron_bn": "দেয়ার ইজ আ বিগ ফ্রিজ ইন দ্য কিচেন",
+     "bn": "রান্নাঘরে একটা বড় ফ্রিজ আছে।",
+     "en": "The kitchen has a large fridge.",
+     "example": {
+      "target": "There is a big fridge in the kitchen, and it is new.",
+      "bn": "রান্নাঘরে একটা বড় ফ্রিজ আছে, আর সেটা নতুন।",
+      "en": "The kitchen has a large, recently bought fridge."
+     }
+    },
+    {
+     "id": "en-a1-u04-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There are three rooms in our flat.",
+     "pron_bn": "দেয়ার আর থ্রি রুমস ইন আওয়ার ফ্ল্যাট",
+     "bn": "আমাদের ফ্ল্যাটে তিনটা ঘর।",
+     "en": "Our flat has three rooms.",
+     "example": {
+      "target": "There are three rooms in our flat and one balcony.",
+      "bn": "আমাদের ফ্ল্যাটে তিনটা ঘর আর একটা বারান্দা।",
+      "en": "Our flat has three rooms and a balcony."
+     }
+    },
+    {
+     "id": "en-a1-u04-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "This is my bedroom and that is my brother's room.",
+     "pron_bn": "দিস ইজ মাই বেডরুম অ্যান্ড দ্যাট ইজ মাই ব্রাদার্স রুম",
+     "bn": "এটা আমার শোবার ঘর আর ওটা আমার ভাইয়ের ঘর।",
+     "en": "Here is where I sleep, and over there is where my brother sleeps.",
+     "example": {
+      "target": "Look! This is my bedroom and that is my brother's room.",
+      "bn": "দেখো! এটা আমার শোবার ঘর আর ওটা আমার ভাইয়ের ঘর।",
+      "en": "See? I sleep here, and my brother sleeps over there."
+     }
+    },
+    {
+     "id": "en-a1-u04-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "These chairs are new, but that table is old.",
+     "pron_bn": "দিজ চেয়ার্স আর নিউ, বাট দ্যাট টেবিল ইজ ওল্ড",
+     "bn": "এই চেয়ারগুলো নতুন, কিন্তু ওই টেবিলটা পুরনো।",
+     "en": "We bought the chairs here recently; the table over there is many years old.",
+     "example": {
+      "target": "These chairs are new, but that table is old and dirty.",
+      "bn": "এই চেয়ারগুলো নতুন, কিন্তু ওই টেবিলটা পুরনো আর ময়লা।",
+      "en": "The chairs here are recent; the table there is old and has dirt on it."
+     }
+    },
+    {
+     "id": "en-a1-u04-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Our flat is on the fifth floor.",
+     "pron_bn": "আওয়ার ফ্ল্যাট ইজ অন দ্য ফিফথ ফ্লোর",
+     "bn": "আমাদের ফ্ল্যাট ছয়তলায় (ব্রিটিশ গোনায় fifth floor)।",
+     "en": "Our home is five levels above the ground floor.",
+     "example": {
+      "target": "Our flat is on the fifth floor, and there is a lift.",
+      "bn": "আমাদের ফ্ল্যাট ছয়তলায়, আর লিফট আছে।",
+      "en": "Our home is high up, and the building has an elevator."
+     }
+    },
+    {
+     "id": "en-a1-u04-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There isn't a lift in our building.",
+     "pron_bn": "দেয়ার ইজন্ট আ লিফট ইন আওয়ার বিল্ডিং",
+     "bn": "আমাদের বিল্ডিংয়ে লিফট নেই।",
+     "en": "Our building has no elevator.",
+     "example": {
+      "target": "There isn't a lift in our building, and it has ten floors.",
+      "bn": "আমাদের বিল্ডিংয়ে লিফট নেই, আর বিল্ডিংটা দশতলা।",
+      "en": "Our building has no elevator, and it is ten levels high."
+     }
+    },
+    {
+     "id": "en-a1-u04-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "The kitchen is small but clean.",
+     "pron_bn": "দ্য কিচেন ইজ স্মল বাট ক্লিন",
+     "bn": "রান্নাঘরটা ছোট, কিন্তু পরিষ্কার।",
+     "en": "The cooking room is tiny, yet it is free of dirt.",
+     "example": {
+      "target": "The kitchen is small but clean and nice.",
+      "bn": "রান্নাঘরটা ছোট, কিন্তু পরিষ্কার আর সুন্দর।",
+      "en": "The cooking room is tiny, yet it is tidy and pleasant."
+     }
+    },
+    {
+     "id": "en-a1-u04-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "We have the same TV.",
+     "pron_bn": "উই হ্যাভ দ্য সেইম টিভি",
+     "bn": "আমাদের দুজনের একই টিভি।",
+     "en": "Our televisions are exactly alike.",
+     "example": {
+      "target": "Rafi and I have the same TV.",
+      "bn": "রাফি আর আমার একই টিভি।",
+      "en": "Rafi's television and mine are exactly alike."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: a, an, the · this, that · there is, there are",
+    "en": "Grammar: a, an, the · this, that · there is, there are"
+   },
+   "explain": {
+    "bn": "১) বাংলায় আর্টিকেল নেই ('আমার একটা বাসা আছে' বা শুধু 'বাসা আছে')। ইংরেজিতে একটা গোনা যায় এমন জিনিসের আগে সবসময় a বা an লাগে: I live in a flat। 'I live in flat' ভুল — এটাই বাংলাভাষীদের সবচেয়ে বড় ভুল।\n২) a না an — বানান নয়, প্রথম ধ্বনি দেখুন: ব্যঞ্জনধ্বনির আগে a (a book, a university), স্বরধ্বনির আগে an (an egg, an old chair, an hour)।\n৩) the = নির্দিষ্ট জিনিস, যেটা আমরা দুজনেই চিনি বা যেটা একটাই: There is a fan in my room. The fan is new। the sun, the kitchen (আমাদের বাসার রান্নাঘর)।\n৪) কাছে একটা: this; দূরে একটা: that; কাছে একাধিক: these; দূরে একাধিক: those। 'this chairs' ভুল — these chairs।\n৫) কিছু আছে বলতে: একটা হলে there is (There is a TV), একাধিক হলে there are (There are two beds)। না-বোধক: there isn't / there aren't; প্রশ্ন: Is there …? Are there …?\n৬) বাংলার মতো 'My room has a fan' বলা যায়, কিন্তু 'In my room have a fan' ভুল — বলুন There is a fan in my room।",
+    "en": "1) Bangla has no articles. In English one countable thing always needs a or an: I live in a flat. 'I live in flat' is wrong — this is the biggest mistake Bangla speakers make.\n2) a or an depends on the first sound, not the spelling: a before a consonant sound (a book, a university), an before a vowel sound (an egg, an old chair, an hour).\n3) the = the one we both know, or the only one: There is a fan in my room. The fan is new. the sun, the kitchen (in our home).\n4) One near: this; one far: that; more near: these; more far: those. 'this chairs' is wrong — these chairs.\n5) To say something exists: one thing — there is (There is a TV); more — there are (There are two beds). Negative: there isn't / there aren't; question: Is there …? Are there …?\n6) 'My room has a fan' is fine, but 'In my room have a fan' (word for word from Bangla) is wrong — say There is a fan in my room."
+   },
+   "table": [
+    [
+     "",
+     "one",
+     "more than one"
+    ],
+    [
+     "near",
+     "this chair",
+     "these chairs"
+    ],
+    [
+     "far",
+     "that chair",
+     "those chairs"
+    ],
+    [
+     "exists",
+     "there is a chair",
+     "there are two chairs"
+    ],
+    [
+     "consonant sound",
+     "a chair",
+     "—"
+    ],
+    [
+     "vowel sound",
+     "an old chair",
+     "—"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u04-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "a table · an old table",
+     "pron_bn": "আ টেবিল · অ্যান ওল্ড টেবিল",
+     "bn": "একটা টেবিল · একটা পুরনো টেবিল — স্বরধ্বনির আগে an",
+     "en": "a before a consonant sound, an before a vowel sound",
+     "example": {
+      "target": "I have a table and an old chair.",
+      "bn": "আমার একটা টেবিল আর একটা পুরনো চেয়ার আছে।",
+      "en": "I own one table and one chair that is many years old."
+     }
+    },
+    {
+     "id": "en-a1-u04-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "the kitchen · the sun",
+     "pron_bn": "দ্য কিচেন · দ্য সান",
+     "bn": "রান্নাঘরটা (আমাদের) · সূর্য — the = নির্দিষ্ট বা একটাই",
+     "en": "the: the one we both know, or the only one",
+     "example": {
+      "target": "There is a fan in the kitchen. The fan is new.",
+      "bn": "রান্নাঘরে একটা ফ্যান আছে। ফ্যানটা নতুন।",
+      "en": "The kitchen has a fan, and that fan was bought recently."
+     }
+    },
+    {
+     "id": "en-a1-u04-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "this book · that book",
+     "pron_bn": "দিস বুক · দ্যাট বুক",
+     "bn": "এই বই (কাছে) · ওই বই (দূরে)",
+     "en": "this: one thing near me; that: one thing far from me",
+     "example": {
+      "target": "This book is mine and that book is yours.",
+      "bn": "এই বইটা আমার আর ওই বইটা তোমার।",
+      "en": "The book here belongs to me; the one over there belongs to you."
+     }
+    },
+    {
+     "id": "en-a1-u04-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "these pens · those pens",
+     "pron_bn": "দিজ পেনস · দৌজ পেনস",
+     "bn": "এই কলমগুলো (কাছে) · ওই কলমগুলো (দূরে)",
+     "en": "more than one: these (near), those (far)",
+     "example": {
+      "target": "These pens are new, but those pens are old.",
+      "bn": "এই কলমগুলো নতুন, কিন্তু ওই কলমগুলো পুরনো।",
+      "en": "The pens here are recent; the pens over there are old."
+     }
+    },
+    {
+     "id": "en-a1-u04-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "There is a bed.",
+     "pron_bn": "দেয়ার ইজ আ বেড",
+     "bn": "একটা খাট আছে। (একটা জিনিস)",
+     "en": "One bed is in the room.",
+     "example": {
+      "target": "There is a bed in my room.",
+      "bn": "আমার ঘরে একটা খাট আছে।",
+      "en": "My room has one bed."
+     }
+    },
+    {
+     "id": "en-a1-u04-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "There are two beds.",
+     "pron_bn": "দেয়ার আর টু বেডস",
+     "bn": "দুটো খাট আছে। (একাধিক জিনিস)",
+     "en": "The room has a pair of beds.",
+     "example": {
+      "target": "There are two beds in our bedroom.",
+      "bn": "আমাদের শোবার ঘরে দুটো খাট আছে।",
+      "en": "Our bedroom has a pair of beds."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u04-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "a, an বা the লিখুন।",
+      "en": "Write a, an or the."
+     },
+     "explain": {
+      "bn": "একটা ফ্ল্যাট, প্রথমবার বলছি, ব্যঞ্জনধ্বনি f — তাই a।",
+      "en": "One flat, said for the first time, starting with a consonant sound — a."
+     },
+     "target": "I live in ___ flat in Badda.",
+     "answer": [
+      "a"
+     ]
+    },
+    {
+     "id": "en-a1-u04-g-x2",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "is বা are লিখুন।",
+      "en": "Write is or are."
+     },
+     "explain": {
+      "bn": "two windows = একাধিক, তাই there are।",
+      "en": "two windows = more than one, so there are."
+     },
+     "target": "There ___ two windows in my room.",
+     "answer": [
+      "are"
+     ]
+    },
+    {
+     "id": "en-a1-u04-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কাছের দুটো চেয়ার দেখিয়ে — কোনটা ঠিক?",
+      "en": "Pointing at two chairs near you — which is correct?"
+     },
+     "explain": {
+      "bn": "কাছে একাধিক = these, আর chairs বহুবচন।",
+      "en": "More than one near = these, and chairs is plural."
+     },
+     "options": [
+      "This chairs are new.",
+      "These chairs are new.",
+      "These chair are new."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u04-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+      "en": "Put the words in order to make a sentence."
+     },
+     "explain": {
+      "bn": "There is + a + জিনিস + জায়গা। 'In the kitchen have a fan' ভুল।",
+      "en": "There is + a + thing + place. 'In the kitchen have a fan' is wrong."
+     },
+     "answer": [
+      "There",
+      "is",
+      "a",
+      "fan",
+      "in",
+      "the",
+      "kitchen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: টু-লেট বিজ্ঞাপন",
+    "en": "Reading: a To-Let notice"
+   },
+   "text": {
+    "target": "TO-LET. A nice flat in Dhanmondi, Road 8. The flat is on the fourth floor, and there is a lift. There are three bedrooms, two bathrooms, a big kitchen and a living room. There is also a small balcony. The rooms are clean and bright. There is gas and water all day. The rent is 35,000 taka a month. Families only, please. Call Mr Habib: 01712 345678.",
+    "bn": "টু-লেট। ধানমন্ডি ৮ নম্বর রোডে একটা সুন্দর ফ্ল্যাট। ফ্ল্যাটটা পাঁচতলায় (ব্রিটিশ গোনায় fourth floor), লিফট আছে। তিনটা শোবার ঘর, দুটো বাথরুম, একটা বড় রান্নাঘর আর একটা বসার ঘর। একটা ছোট বারান্দাও আছে। ঘরগুলো পরিষ্কার আর আলো-ঝলমলে। সারাদিন গ্যাস ও পানি থাকে। ভাড়া মাসে ৩৫,০০০ টাকা। শুধু পরিবারের জন্য। যোগাযোগ: জনাব হাবিব, 01712 345678।",
+    "en": "A notice for a flat to rent in Dhanmondi: fourth floor with a lift, three bedrooms, two bathrooms, a big kitchen, a living room and a small balcony. The rent is 35,000 taka a month, for families only; call Mr Habib."
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "To-Let",
+     "pron_bn": "টু-লেট",
+     "bn": "ভাড়া দেওয়া হবে (বাসার গায়ে টাঙানো সাইনবোর্ড)",
+     "en": "a sign that says a home is free to rent (used in Bangladesh)",
+     "example": {
+      "target": "There is a To-Let sign on that building.",
+      "bn": "ওই বিল্ডিংয়ে একটা টু-লেট সাইনবোর্ড আছে।",
+      "en": "That building shows a sign: a flat for rent."
+     }
+    },
+    {
+     "id": "en-a1-u04-r02",
+     "type": "word",
+     "pos": "noun",
+     "target": "rent",
+     "pron_bn": "রেন্ট",
+     "bn": "বাসাভাড়া",
+     "en": "the money you pay every month to live in a home",
+     "plural": "rents",
+     "example": {
+      "target": "The rent is 20,000 taka.",
+      "bn": "ভাড়া ২০,০০০ টাকা।",
+      "en": "You pay 20,000 taka a month for the home."
+     }
+    },
+    {
+     "id": "en-a1-u04-r03",
+     "type": "word",
+     "pos": "adj",
+     "target": "bright",
+     "pron_bn": "ব্রাইট",
+     "bn": "আলো-ঝলমলে",
+     "en": "full of light",
+     "example": {
+      "target": "My room is bright and clean.",
+      "bn": "আমার ঘর আলো-ঝলমলে আর পরিষ্কার।",
+      "en": "My room has lots of light and is free of dirt."
+     }
+    },
+    {
+     "id": "en-a1-u04-r04",
+     "type": "word",
+     "pos": "noun",
+     "target": "gas",
+     "pron_bn": "গ্যাস",
+     "bn": "গ্যাস (রান্নার)",
+     "en": "the fuel for cooking that comes by pipe or in a cylinder",
+     "plural": "-",
+     "example": {
+      "target": "There is gas in the kitchen all day.",
+      "bn": "রান্নাঘরে সারাদিন গ্যাস থাকে।",
+      "en": "You can cook at any hour; the fuel is there all the time."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u04-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ফ্ল্যাটে দুটো শোবার ঘর।",
+      "en": "The flat has two bedrooms."
+     },
+     "explain": {
+      "bn": "লেখায় আছে three bedrooms — তিনটা।",
+      "en": "The text says three bedrooms."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u04-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "ভাড়া কত?",
+      "en": "How much is the rent?"
+     },
+     "explain": {
+      "bn": "The rent is 35,000 taka a month।",
+      "en": "The rent is 35,000 taka a month."
+     },
+     "options": [
+      "3,500 taka",
+      "35,000 taka",
+      "53,000 taka"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u04-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "বিল্ডিংয়ে লিফট আছে।",
+      "en": "There is a lift in the building."
+     },
+     "explain": {
+      "bn": "লেখায় আছে there is a lift।",
+      "en": "The text says there is a lift."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: বন্ধুর নতুন ফ্ল্যাট",
+    "en": "Listening: a friend's new flat"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Welcome to my new flat! Come in, please.",
+     "bn": "আমার নতুন ফ্ল্যাটে স্বাগতম! ভেতরে আসো।",
+     "en": "I am happy you are here in my new home! Please enter."
+    },
+    {
+     "spk": "B",
+     "text": "Thank you. Wow, it's very big!",
+     "bn": "ধন্যবাদ। বাহ, অনেক বড়!",
+     "en": "Thanks. It is so large!"
+    },
+    {
+     "spk": "A",
+     "text": "Yes, there are three rooms. This is the living room.",
+     "bn": "হ্যাঁ, তিনটা ঘর। এটা বসার ঘর।",
+     "en": "Right, it has three rooms. Here we sit and relax."
+    },
+    {
+     "spk": "B",
+     "text": "Is that your bedroom?",
+     "bn": "ওটা কি তোমার শোবার ঘর?",
+     "en": "Do you sleep in that room?"
+    },
+    {
+     "spk": "A",
+     "text": "No, that's my sister's room. My room is here, next to the kitchen.",
+     "bn": "না, ওটা আমার বোনের ঘর। আমার ঘর এখানে, রান্নাঘরের পাশে।",
+     "en": "That one belongs to my sister; mine is here, beside the kitchen."
+    },
+    {
+     "spk": "B",
+     "text": "Your room is very clean!",
+     "bn": "তোমার ঘর তো খুব পরিষ্কার!",
+     "en": "There is no dirt at all in your room!"
+    },
+    {
+     "spk": "A",
+     "text": "Thanks. Look, there is a small balcony too.",
+     "bn": "ধন্যবাদ। দেখো, একটা ছোট বারান্দাও আছে।",
+     "en": "Thanks. See, the flat also has a little balcony."
+    },
+    {
+     "spk": "B",
+     "text": "Nice! Is there a lift in the building?",
+     "bn": "সুন্দর! বিল্ডিংয়ে লিফট আছে?",
+     "en": "Lovely! Does the building have an elevator?"
+    },
+    {
+     "spk": "A",
+     "text": "Yes, there is. We are on the sixth floor.",
+     "bn": "হ্যাঁ, আছে। আমরা সাততলায়।",
+     "en": "It does. Our home is six levels above the ground floor."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u04-h01",
+     "type": "word",
+     "pos": "interj",
+     "target": "Welcome!",
+     "pron_bn": "ওয়েলকাম",
+     "bn": "স্বাগতম!",
+     "en": "a word to greet a guest who arrives",
+     "example": {
+      "target": "Welcome to our house!",
+      "bn": "আমাদের বাড়িতে স্বাগতম!",
+      "en": "We are glad you have come to our home!"
+     }
+    },
+    {
+     "id": "en-a1-u04-h02",
+     "type": "word",
+     "pos": "interj",
+     "target": "Wow!",
+     "pron_bn": "ওয়াও",
+     "bn": "বাহ! (অবাক হলে)",
+     "en": "a word you say when you are surprised or impressed",
+     "example": {
+      "target": "Wow! Your flat is very big!",
+      "bn": "বাহ! তোমার ফ্ল্যাটটা অনেক বড়!",
+      "en": "Amazing, your home is so large!"
+     }
+    },
+    {
+     "id": "en-a1-u04-h03",
+     "type": "word",
+     "pos": "noun",
+     "target": "living room",
+     "pron_bn": "লিভিং রুম",
+     "bn": "বসার ঘর",
+     "en": "the room where a family sits, talks and watches TV",
+     "plural": "living rooms",
+     "example": {
+      "target": "We watch TV in the living room.",
+      "bn": "আমরা বসার ঘরে টিভি দেখি।",
+      "en": "We see programmes on the television in the sitting room."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u04-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ফ্ল্যাটে কয়টা ঘর?",
+      "en": "Listen: how many rooms are in the flat?"
+     },
+     "explain": {
+      "bn": "there are three rooms = তিনটা ঘর।",
+      "en": "there are three rooms."
+     },
+     "tts": "Yes, there are three rooms. This is the living room.",
+     "options": [
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u04-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: রান্নাঘরের পাশে কার ঘর?",
+      "en": "Listen: whose room is next to the kitchen?"
+     },
+     "explain": {
+      "bn": "My room is here, next to the kitchen — তার নিজের ঘর।",
+      "en": "My room is here, next to the kitchen — his own room."
+     },
+     "tts": "No, that's my sister's room. My room is here, next to the kitchen.",
+     "options": [
+      "his sister's room",
+      "his own room",
+      "his mother's room"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u04-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: ফ্ল্যাটটা কততলায়?",
+      "en": "Listen: which floor is the flat on?"
+     },
+     "explain": {
+      "bn": "sixth floor = ব্রিটিশ গোনায় ষষ্ঠ তলা (আমাদের সাততলা)।",
+      "en": "the sixth floor."
+     },
+     "tts": "Yes, there is. We are on the sixth floor.",
+     "options": [
+      "the fourth floor",
+      "the fifth floor",
+      "the sixth floor"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: আমার বাসার বর্ণনা",
+    "en": "Writing: describe my home"
+   },
+   "task": {
+    "bn": "আপনার বাসা বা ফ্ল্যাট নিয়ে ৫-৬টি বাক্য লিখুন: কোথায়, কততলায়, কয়টা ঘর (there are), কোন ঘরে কী আছে (there is), আর বিশেষণ দিয়ে বর্ণনা (big, small, clean …)। a, an, the ভুলবেন না।",
+    "en": "Write 5-6 sentences about your home or flat: where it is, which floor, how many rooms (there are), what is in a room (there is), and describe it with adjectives (big, small, clean …). Do not forget a, an, the."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "i live in",
+      "my home",
+      "my house",
+      "my flat",
+      "our flat",
+      "our house"
+     ],
+     "bn": "বাসা কোথায় লিখেছেন",
+     "en": "You wrote where your home is"
+    },
+    {
+     "any": [
+      "there is",
+      "there's"
+     ],
+     "bn": "there is ব্যবহার করেছেন",
+     "en": "You used there is"
+    },
+    {
+     "any": [
+      "there are"
+     ],
+     "bn": "there are ব্যবহার করেছেন",
+     "en": "You used there are"
+    },
+    {
+     "any": [
+      "big",
+      "small",
+      "clean",
+      "new",
+      "old",
+      "nice",
+      "bright"
+     ],
+     "bn": "বিশেষণ দিয়ে বর্ণনা করেছেন",
+     "en": "You described with adjectives"
+    },
+    {
+     "any": [
+      "the kitchen",
+      "the bedroom",
+      "the living room",
+      "the bathroom",
+      "my room",
+      "my bedroom",
+      "the balcony"
+     ],
+     "bn": "একটা ঘরের কথা লিখেছেন",
+     "en": "You wrote about a room"
+    }
+   ],
+   "model": {
+    "target": "I live in a flat in Mohammadpur. Our flat is on the second floor. There are three rooms and a small kitchen. There is a big window in my room, so it is very bright. The living room is small but clean.",
+    "bn": "আমি মোহাম্মদপুরে একটা ফ্ল্যাটে থাকি। আমাদের ফ্ল্যাট তিনতলায় (second floor)। তিনটা ঘর আর একটা ছোট রান্নাঘর আছে। আমার ঘরে একটা বড় জানালা আছে, তাই ঘরটা খুব আলো-ঝলমলে। বসার ঘরটা ছোট, কিন্তু পরিষ্কার।",
+    "en": "A second-floor flat in Mohammadpur with three rooms and a small kitchen; the writer's room has a big window, and the living room is small but clean."
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My room is small but bright.",
+     "pron_bn": "মাই রুম ইজ স্মল বাট ব্রাইট",
+     "bn": "আমার ঘরটা ছোট, কিন্তু আলো-ঝলমলে।",
+     "en": "My room is tiny, yet it has lots of light.",
+     "example": {
+      "target": "My room is small but bright, with a big window.",
+      "bn": "আমার ঘরটা ছোট, কিন্তু বড় জানালার জন্য আলো-ঝলমলে।",
+      "en": "My room is tiny, yet a large window gives it lots of light."
+     }
+    },
+    {
+     "id": "en-a1-u04-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "There is a TV in the living room.",
+     "pron_bn": "দেয়ার ইজ আ টিভি ইন দ্য লিভিং রুম",
+     "bn": "বসার ঘরে একটা টিভি আছে।",
+     "en": "The sitting room has a television.",
+     "example": {
+      "target": "There is a TV in the living room and a fan.",
+      "bn": "বসার ঘরে একটা টিভি আর একটা ফ্যান আছে।",
+      "en": "The sitting room has a television and a fan."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u04-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ভিডিও কলে নিজের ঘর দেখান",
+    "en": "Speaking: show your room on a video call"
+   },
+   "task": {
+    "bn": "ভিডিও কলে একজন বন্ধুকে আপনার ঘর দেখাচ্ছেন — জোরে বলুন: এটা কোন ঘর, ঘরে কী কী আছে (there is, there are), this/that/these দিয়ে জিনিস দেখান, আর ঘরটা কেমন (big, small, clean …)।",
+    "en": "You are showing your room to a friend on a video call. Say aloud: which room it is, what is in it (there is, there are), point to things with this/that/these, and say what the room is like (big, small, clean …)."
+   },
+   "checks": [
+    {
+     "any": [
+      "this is my"
+     ],
+     "bn": "ঘরের পরিচয় দিয়েছেন (This is my …)",
+     "en": "You named the room (This is my …)"
+    },
+    {
+     "any": [
+      "there is",
+      "there's"
+     ],
+     "bn": "there is বলেছেন",
+     "en": "You said there is"
+    },
+    {
+     "any": [
+      "there are"
+     ],
+     "bn": "there are বলেছেন",
+     "en": "You said there are"
+    },
+    {
+     "any": [
+      "these",
+      "those",
+      "that"
+     ],
+     "bn": "these/those/that দিয়ে দেখিয়েছেন",
+     "en": "You pointed with these/those/that"
+    },
+    {
+     "any": [
+      "big",
+      "small",
+      "clean",
+      "new",
+      "old",
+      "same",
+      "different",
+      "bright"
+     ],
+     "bn": "ঘরের বর্ণনা দিয়েছেন",
+     "en": "You described the room"
+    }
+   ],
+   "model": {
+    "target": "Look, this is my room. It is small but very clean. There is a bed, a table and a chair. There are two windows. These books are for my English class, and that is my wardrobe.",
+    "bn": "দেখো, এটা আমার ঘর। ছোট, কিন্তু খুব পরিষ্কার। একটা খাট, একটা টেবিল আর একটা চেয়ার আছে। দুটো জানালা আছে। এই বইগুলো আমার ইংরেজি ক্লাসের, আর ওটা আমার আলমারি।",
+    "en": "The speaker shows a small, clean room with a bed, a table, a chair and two windows, English books and a wardrobe."
+   },
+   "items": [
+    {
+     "id": "en-a1-u04-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Look, this is my room.",
+     "pron_bn": "লুক, দিস ইজ মাই রুম",
+     "bn": "দেখো, এটা আমার ঘর।",
+     "en": "See, here is the place where I sleep and study.",
+     "example": {
+      "target": "Look, this is my room. It is small.",
+      "bn": "দেখো, এটা আমার ঘর। ছোট।",
+      "en": "See, here is my room; it is tiny."
+     }
+    },
+    {
+     "id": "en-a1-u04-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "These two chairs are the same.",
+     "pron_bn": "দিজ টু চেয়ার্স আর দ্য সেইম",
+     "bn": "এই দুটো চেয়ার একই রকম।",
+     "en": "The pair of chairs here look exactly alike.",
+     "example": {
+      "target": "These two chairs are the same, but the tables are different.",
+      "bn": "এই দুটো চেয়ার একই রকম, কিন্তু টেবিলগুলো আলাদা।",
+      "en": "The chairs here are alike, but the tables are unlike each other."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u04-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'kitchen' মানে কী?",
+     "en": "What does 'kitchen' mean?"
+    },
+    "explain": {
+     "bn": "kitchen = রান্নাঘর।",
+     "en": "kitchen = a room for cooking."
+    },
+    "options": [
+     "রান্নাঘর / a room for cooking",
+     "শোবার ঘর / a room for sleeping",
+     "বারান্দা / a small open place outside"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u04-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "কাপড় রাখার আলমারি ইংরেজিতে কী?",
+     "en": "What is a tall cupboard for clothes called?"
+    },
+    "explain": {
+     "bn": "wardrobe = কাপড়ের আলমারি।",
+     "en": "wardrobe = a tall cupboard for clothes."
+    },
+    "options": [
+     "fridge",
+     "wardrobe",
+     "balcony"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u04-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'clean'-এর উল্টো কোনটা?",
+     "en": "What is the opposite of 'clean'?"
+    },
+    "explain": {
+     "bn": "clean (পরিষ্কার) ↔ dirty (নোংরা)।",
+     "en": "clean ↔ dirty."
+    },
+    "options": [
+     "dirty",
+     "bright",
+     "small"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u04-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "a বা an লিখুন।",
+     "en": "Write a or an."
+    },
+    "explain": {
+     "bn": "old স্বরধ্বনি দিয়ে শুরু, তাই an।",
+     "en": "old starts with a vowel sound, so an."
+    },
+    "target": "There is ___ old fan in my room.",
+    "answer": [
+     "an"
+    ]
+   },
+   {
+    "id": "en-a1-u04-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "is বা are লিখুন।",
+     "en": "Write is or are."
+    },
+    "explain": {
+     "bn": "একটা ফ্রিজ, তাই there is।",
+     "en": "One fridge, so there is."
+    },
+    "target": "There ___ a big fridge in the kitchen.",
+    "answer": [
+     "is"
+    ]
+   },
+   {
+    "id": "en-a1-u04-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "একটা ফ্ল্যাট = a flat; আর্টিকেল বাদ দেওয়া যাবে না।",
+     "en": "One flat = a flat; the article cannot be left out."
+    },
+    "options": [
+     "I live in flat.",
+     "I live in a flat.",
+     "I live in an flat."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u04-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "দূরের কয়েকটা বই দেখিয়ে — কোনটা ঠিক?",
+     "en": "Pointing at some books far from you — which is correct?"
+    },
+    "explain": {
+     "bn": "দূরে একাধিক = those।",
+     "en": "More than one, far away = those."
+    },
+    "options": [
+     "Those books are mine.",
+     "That books are mine.",
+     "These book are mine."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u04-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কয়টা বাথরুম?",
+     "en": "Listen: how many bathrooms are there?"
+    },
+    "explain": {
+     "bn": "one bathroom = একটা বাথরুম।",
+     "en": "one bathroom."
+    },
+    "tts": "There are two bedrooms and one bathroom in my flat.",
+    "options": [
+     "one",
+     "two",
+     "three"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u04-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: চাবিটা কোথায়?",
+     "en": "Listen: where is the key?"
+    },
+    "explain": {
+     "bn": "on the table = টেবিলের ওপর।",
+     "en": "on the table."
+    },
+    "tts": "Your key? It's on the table in the kitchen.",
+    "options": [
+     "on the bed",
+     "on the table",
+     "in the wardrobe"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u04-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ঘরটা কেমন?",
+     "en": "Listen: what is the room like?"
+    },
+    "explain": {
+     "bn": "big and very bright = বড় আর আলো-ঝলমলে।",
+     "en": "big and very bright."
+    },
+    "tts": "My new room is big and very bright.",
+    "options": [
+     "small and dark",
+     "big and bright",
+     "old and dirty"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u04-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Flat for rent in Uttara. Two bedrooms, no lift, 18,000 taka.' — ফ্ল্যাটে লিফট আছে।",
+     "en": "Read: 'Flat for rent in Uttara. Two bedrooms, no lift, 18,000 taka.' — The flat has a lift."
+    },
+    "explain": {
+     "bn": "no lift = লিফট নেই।",
+     "en": "no lift."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u04-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Our flat has three rooms. My room is next to the balcony.' — ফ্ল্যাটে কয়টা ঘর?",
+     "en": "Read: 'Our flat has three rooms. My room is next to the balcony.' — How many rooms are in the flat?"
+    },
+    "explain": {
+     "bn": "three rooms = তিনটা ঘর।",
+     "en": "three rooms."
+    },
+    "options": [
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u04-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'আমার ঘরে একটা ফ্যান আছে।' (There is দিয়ে)",
+     "en": "Write in English with There is: 'My room has a fan.'"
+    },
+    "explain": {
+     "bn": "There is a fan in my room.",
+     "en": "There is a fan in my room."
+    },
+    "answer": [
+     "There is a fan in my room.",
+     "There is a fan in my room"
+    ]
+   },
+   {
+    "id": "en-a1-u04-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+     "en": "Put the words in order to make a question."
+    },
+    "explain": {
+     "bn": "প্রশ্নে is আগে: Is there …?",
+     "en": "In a question is comes first: Is there …?"
+    },
+    "answer": [
+     "Is",
+     "there",
+     "a",
+     "lift?"
+    ]
+   }
+  ]
+ }
+}

@@ -436,6 +436,19 @@ def _quran_plugin():
 LANG_RULES["qur"] = _quran_plugin()
 
 
+def _english_plugin():
+    """English for Bangla speakers (lp_course_en) — also when this file runs as a script."""
+    try:
+        from . import lp_course_en as E
+    except ImportError:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lp_course_en as E  # noqa: E402
+    return E.rules()
+
+
+LANG_RULES["en"] = _english_plugin()
+
+
 # --------------------------------------------------------------------------
 # meaning consistency (bn <-> en <-> target)
 # --------------------------------------------------------------------------

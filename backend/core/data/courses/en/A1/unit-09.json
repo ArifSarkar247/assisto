@@ -1,0 +1,1684 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "en",
+ "level": "A1",
+ "unit": 9,
+ "id": "en-a1-u09",
+ "version": 1,
+ "title": {
+  "bn": "ফোন, ই-মেইল ও মেসেজ",
+  "en": "Phone, email and messages"
+ },
+ "can_do": {
+  "bn": "ফোনে নিজের পরিচয় দিয়ে কারো সাথে কথা বলতে চাইতে পারবেন, পরে ফোন করতে অনুরোধ করতে ও নম্বর দিতে পারবেন; ই-মেইল ঠিকানা জোরে বানান করে বলতে পারবেন; ছোট ই-মেইল ও মেসেজ লিখতে ও উত্তর দিতে পারবেন; এখন কী করছেন (am/is/are + -ing) আর প্রতিদিন কী করেন — দুটো আলাদা করে বলতে পারবেন।",
+  "en": "Say who you are on the phone and ask to speak to someone, ask them to call back and give your number; spell an email address aloud; write and answer short emails and messages; tell what you are doing now (am/is/are + -ing) apart from what you do every day."
+ },
+ "lessons": [
+  {
+   "id": "en-a1-u09-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ফোন ও মেসেজ",
+    "en": "Words: phone and messages"
+   },
+   "intro": {
+    "bn": "ফোন আর মেসেজের শব্দ — অফিস, দোকান, ডাক্তারের চেম্বার সব জায়গায় লাগে। call মানে ফোন করা, text মানে লিখে মেসেজ পাঠানো।",
+    "en": "Words for phones and messages — you need them at the office, at a shop and at the doctor's. call means to phone; text means to send a written message."
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-v01",
+     "type": "word",
+     "pos": "verb",
+     "target": "call",
+     "pron_bn": "কল",
+     "bn": "ফোন করা",
+     "en": "to phone someone",
+     "conj": {
+      "base": "call",
+      "s3": "calls",
+      "ing": "calling",
+      "past": "called"
+     },
+     "example": {
+      "target": "Call me at eight.",
+      "bn": "আমাকে আটটায় ফোন করো।",
+      "en": "Phone me at eight o'clock."
+     }
+    },
+    {
+     "id": "en-a1-u09-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "message",
+     "pron_bn": "মেসেজ",
+     "bn": "বার্তা, মেসেজ",
+     "en": "a short piece of writing you send to someone",
+     "plural": "messages",
+     "example": {
+      "target": "I have a message from my boss.",
+      "bn": "আমার বসের কাছ থেকে একটা মেসেজ এসেছে।",
+      "en": "My boss wrote something to me."
+     }
+    },
+    {
+     "id": "en-a1-u09-v03",
+     "type": "word",
+     "pos": "verb",
+     "target": "send",
+     "pron_bn": "সেন্ড",
+     "bn": "পাঠানো",
+     "en": "to make something go to another person",
+     "conj": {
+      "base": "send",
+      "s3": "sends",
+      "ing": "sending",
+      "past": "sent"
+     },
+     "example": {
+      "target": "Send me a message, please.",
+      "bn": "আমাকে একটা মেসেজ পাঠাও, দয়া করে।",
+      "en": "Please write to me on the phone."
+     }
+    },
+    {
+     "id": "en-a1-u09-v04",
+     "type": "word",
+     "pos": "verb",
+     "target": "reply",
+     "pron_bn": "রিপ্লাই",
+     "bn": "উত্তর দেওয়া (মেসেজ বা চিঠির)",
+     "en": "to answer a message or a letter",
+     "conj": {
+      "base": "reply",
+      "s3": "replies",
+      "ing": "replying",
+      "past": "replied"
+     },
+     "example": {
+      "target": "Please reply today.",
+      "bn": "আজই দয়া করে উত্তর দিন।",
+      "en": "Write back to me today, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "mobile number",
+     "pron_bn": "মোবাইল নাম্বার",
+     "bn": "মোবাইল নম্বর",
+     "en": "the digits you use to phone someone's mobile",
+     "plural": "mobile numbers",
+     "example": {
+      "target": "My mobile number is new.",
+      "bn": "আমার মোবাইল নম্বরটা নতুন।",
+      "en": "I have got a different phone number now."
+     }
+    },
+    {
+     "id": "en-a1-u09-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "voice message",
+     "pron_bn": "ভয়েস মেসেজ",
+     "bn": "ভয়েস মেসেজ (রেকর্ড করা কথা)",
+     "en": "a short recording you leave for someone",
+     "plural": "voice messages",
+     "example": {
+      "target": "She sends a voice message.",
+      "bn": "সে একটা ভয়েস মেসেজ পাঠায়।",
+      "en": "She records her words and sends them."
+     }
+    },
+    {
+     "id": "en-a1-u09-v07",
+     "type": "word",
+     "pos": "verb",
+     "target": "answer",
+     "pron_bn": "আনসার",
+     "bn": "(ফোন) ধরা, উত্তর দেওয়া",
+     "en": "to pick up a phone call or to say something back",
+     "conj": {
+      "base": "answer",
+      "s3": "answers",
+      "ing": "answering",
+      "past": "answered"
+     },
+     "example": {
+      "target": "He doesn't answer the phone.",
+      "bn": "সে ফোন ধরে না।",
+      "en": "He never picks up when I phone."
+     }
+    },
+    {
+     "id": "en-a1-u09-v08",
+     "type": "word",
+     "pos": "adj",
+     "target": "busy",
+     "pron_bn": "বিজি",
+     "bn": "ব্যস্ত (ফোনের লাইনও)",
+     "en": "having a lot to do; for a phone, someone is already talking on it",
+     "example": {
+      "target": "Sorry, I am busy now.",
+      "bn": "দুঃখিত, আমি এখন ব্যস্ত।",
+      "en": "Sorry, I have a lot to do at the moment."
+     }
+    },
+    {
+     "id": "en-a1-u09-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "battery",
+     "pron_bn": "ব্যাটারি",
+     "bn": "ব্যাটারি, চার্জ",
+     "en": "the part that gives a phone its power",
+     "plural": "batteries",
+     "example": {
+      "target": "My phone has no battery.",
+      "bn": "আমার ফোনে চার্জ নেই।",
+      "en": "My phone has no power left."
+     }
+    },
+    {
+     "id": "en-a1-u09-v10",
+     "type": "word",
+     "pos": "verb",
+     "target": "charge",
+     "pron_bn": "চার্জ",
+     "bn": "চার্জ দেওয়া",
+     "en": "to fill a phone battery with power",
+     "conj": {
+      "base": "charge",
+      "s3": "charges",
+      "ing": "charging",
+      "past": "charged"
+     },
+     "example": {
+      "target": "I charge my phone at night.",
+      "bn": "আমি রাতে ফোন চার্জ দিই।",
+      "en": "My phone gets its power late in the day."
+     }
+    },
+    {
+     "id": "en-a1-u09-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "contact",
+     "pron_bn": "কন্টাক্ট",
+     "bn": "ফোনে রাখা নাম ও নম্বর (কন্টাক্ট)",
+     "en": "a person's name and number saved in your phone",
+     "plural": "contacts",
+     "example": {
+      "target": "Mina is in my contacts.",
+      "bn": "মিনার নম্বর আমার ফোনে সেভ করা আছে।",
+      "en": "Mina's name and number are saved in my phone."
+     }
+    },
+    {
+     "id": "en-a1-u09-v12",
+     "type": "word",
+     "pos": "verb",
+     "target": "text",
+     "pron_bn": "টেক্সট",
+     "bn": "লিখে মেসেজ পাঠানো",
+     "en": "to send a short written message by phone",
+     "conj": {
+      "base": "text",
+      "s3": "texts",
+      "ing": "texting",
+      "past": "texted"
+     },
+     "example": {
+      "target": "Text me after class.",
+      "bn": "ক্লাসের পরে আমাকে মেসেজ দিও।",
+      "en": "Write to me on the phone when class ends."
+     }
+    },
+    {
+     "id": "en-a1-u09-v13",
+     "type": "word",
+     "pos": "noun",
+     "target": "phone call",
+     "pron_bn": "ফোন কল",
+     "bn": "ফোনকল",
+     "en": "a talk with someone on the phone",
+     "plural": "phone calls",
+     "example": {
+      "target": "I have a phone call at ten.",
+      "bn": "দশটায় আমার একটা ফোনকল আছে।",
+      "en": "Someone is going to phone me at ten."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ই-মেইল",
+    "en": "Words: email"
+   },
+   "intro": {
+    "bn": "ই-মেইল ঠিকানা জোরে বলার নিয়ম: @ = at, . = dot। যেমন mina.akter@mail.com বলুন: mina dot akter at mail dot com। সব অক্ষর ছোট হাতের হলে বলতে পারেন 'all small letters'।",
+    "en": "How to say an email address aloud: @ = at, . = dot. For mina.akter@mail.com say: mina dot akter at mail dot com. If all letters are small you can say 'all small letters'."
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-n01",
+     "type": "word",
+     "pos": "noun",
+     "target": "email",
+     "pron_bn": "ইমেইল",
+     "bn": "ই-মেইল",
+     "en": "a message you send on the internet",
+     "plural": "emails",
+     "example": {
+      "target": "I read my emails every morning.",
+      "bn": "আমি প্রতিদিন সকালে ই-মেইল পড়ি।",
+      "en": "Each morning I look at the messages in my inbox."
+     }
+    },
+    {
+     "id": "en-a1-u09-n02",
+     "type": "word",
+     "pos": "noun",
+     "target": "email address",
+     "pron_bn": "ইমেইল অ্যাড্রেস",
+     "bn": "ই-মেইল ঠিকানা",
+     "en": "the name you use to get emails, with @ in it",
+     "plural": "email addresses",
+     "example": {
+      "target": "Please write your email address here.",
+      "bn": "দয়া করে এখানে আপনার ই-মেইল ঠিকানা লিখুন।",
+      "en": "Put the address for your emails in this box."
+     }
+    },
+    {
+     "id": "en-a1-u09-n03",
+     "type": "word",
+     "pos": "prep",
+     "target": "at",
+     "pron_bn": "অ্যাট",
+     "bn": "@ চিহ্নের ইংরেজি নাম (ই-মেইল ঠিকানায়)",
+     "en": "the word you say for the @ sign in an email address",
+     "example": {
+      "target": "We say at for @.",
+      "bn": "@-এর জন্য আমরা বলি at।",
+      "en": "The sign @ is read as 'at'."
+     }
+    },
+    {
+     "id": "en-a1-u09-n04",
+     "type": "word",
+     "pos": "noun",
+     "target": "dot",
+     "pron_bn": "ডট",
+     "bn": "ডট (ই-মেইল ঠিকানার বিন্দু)",
+     "en": "the small point in an email address, said aloud",
+     "plural": "dots",
+     "example": {
+      "target": "Mina's address has two dots.",
+      "bn": "মিনার ঠিকানায় দুটো ডট আছে।",
+      "en": "There are two points in Mina's address."
+     }
+    },
+    {
+     "id": "en-a1-u09-n05",
+     "type": "word",
+     "pos": "noun",
+     "target": "subject line",
+     "pron_bn": "সাবজেক্ট লাইন",
+     "bn": "ই-মেইলের বিষয়ের লাইন (শিরোনাম)",
+     "en": "the short title at the top of an email",
+     "plural": "subject lines",
+     "example": {
+      "target": "Write the subject line first.",
+      "bn": "আগে বিষয়ের লাইনটা লিখুন।",
+      "en": "Begin with the short title of the email."
+     }
+    },
+    {
+     "id": "en-a1-u09-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "attach",
+     "pron_bn": "অ্যাটাচ",
+     "bn": "সংযুক্ত করা (ফাইল বা ছবি)",
+     "en": "to add a file or a photo to an email",
+     "conj": {
+      "base": "attach",
+      "s3": "attaches",
+      "ing": "attaching",
+      "past": "attached"
+     },
+     "example": {
+      "target": "Please attach your photo.",
+      "bn": "দয়া করে আপনার ছবি সংযুক্ত করুন।",
+      "en": "Add a picture of yourself to the email, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "document",
+     "pron_bn": "ডকুমেন্ট",
+     "bn": "কাগজপত্র, ডকুমেন্ট",
+     "en": "a paper or file with important writing on it",
+     "plural": "documents",
+     "example": {
+      "target": "Please attach the document.",
+      "bn": "দয়া করে ডকুমেন্টটা সংযুক্ত করুন।",
+      "en": "Add the important paper to the email, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "file",
+     "pron_bn": "ফাইল",
+     "bn": "ফাইল",
+     "en": "a document or picture saved on a computer or phone",
+     "plural": "files",
+     "example": {
+      "target": "I attach the file to my email.",
+      "bn": "আমি ফাইলটা ই-মেইলের সাথে সংযুক্ত করি।",
+      "en": "I add the document to my email."
+     }
+    },
+    {
+     "id": "en-a1-u09-n09",
+     "type": "word",
+     "pos": "verb",
+     "target": "check",
+     "pron_bn": "চেক",
+     "bn": "দেখা, যাচাই করা",
+     "en": "to look at something to see if it is right or new",
+     "conj": {
+      "base": "check",
+      "s3": "checks",
+      "ing": "checking",
+      "past": "checked"
+     },
+     "example": {
+      "target": "I check my email every morning.",
+      "bn": "আমি প্রতিদিন সকালে ই-মেইল দেখি।",
+      "en": "Each morning I look at my inbox."
+     }
+    },
+    {
+     "id": "en-a1-u09-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "internet",
+     "pron_bn": "ইন্টারনেট",
+     "bn": "ইন্টারনেট",
+     "en": "the network that links computers and phones all over the world",
+     "plural": "-",
+     "example": {
+      "target": "I check the internet every day.",
+      "bn": "আমি প্রতিদিন ইন্টারনেট দেখি।",
+      "en": "Daily, I go online."
+     }
+    },
+    {
+     "id": "en-a1-u09-n11",
+     "type": "word",
+     "pos": "verb",
+     "target": "say",
+     "pron_bn": "সে",
+     "bn": "বলা (কোনো কথা বা শব্দ)",
+     "en": "to speak words",
+     "conj": {
+      "base": "say",
+      "s3": "says",
+      "ing": "saying",
+      "past": "said"
+     },
+     "example": {
+      "target": "How do you say @ in English?",
+      "bn": "ইংরেজিতে @ কীভাবে বলে?",
+      "en": "What is the English word for @?"
+     }
+    },
+    {
+     "id": "en-a1-u09-n12",
+     "type": "word",
+     "pos": "noun",
+     "target": "computer",
+     "pron_bn": "কম্পিউটার",
+     "bn": "কম্পিউটার",
+     "en": "a machine for writing, the internet and work",
+     "plural": "computers",
+     "example": {
+      "target": "I send emails from my computer.",
+      "bn": "আমি কম্পিউটার থেকে ই-মেইল পাঠাই।",
+      "en": "My emails go out from my computer."
+     }
+    },
+    {
+     "id": "en-a1-u09-n13",
+     "type": "word",
+     "pos": "noun",
+     "target": "password",
+     "pron_bn": "পাসওয়ার্ড",
+     "bn": "পাসওয়ার্ড, গোপন শব্দ",
+     "en": "a secret word that keeps your account safe",
+     "plural": "passwords",
+     "example": {
+      "target": "Never send your password to a friend.",
+      "bn": "কখনো বন্ধুকেও আপনার পাসওয়ার্ড পাঠাবেন না।",
+      "en": "Do not share your password, not even with a friend."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "বাক্যাংশ: ফোনে কথা বলা",
+    "en": "Phrases: on the phone"
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Hello, this is Rafi.",
+     "pron_bn": "হ্যালো, দিস ইজ রাফি",
+     "bn": "হ্যালো, আমি রাফি বলছি।",
+     "en": "Hi, Rafi speaking on the phone.",
+     "example": {
+      "target": "Hello, this is Rafi from the office.",
+      "bn": "হ্যালো, আমি অফিস থেকে রাফি বলছি।",
+      "en": "Hi, Rafi from the office speaking."
+     }
+    },
+    {
+     "id": "en-a1-u09-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can I speak to Mr Rahman, please?",
+     "pron_bn": "ক্যান আই স্পিক টু মিস্টার রহমান, প্লিজ",
+     "bn": "জনাব রহমানের সাথে কি একটু কথা বলতে পারি?",
+     "en": "Is Mr Rahman there for me to talk to?",
+     "example": {
+      "target": "Good morning. Can I speak to Mr Rahman, please?",
+      "bn": "শুভ সকাল। জনাব রহমানের সাথে কি একটু কথা বলতে পারি?",
+      "en": "Hello. Is Mr Rahman there for me to talk to?"
+     }
+    },
+    {
+     "id": "en-a1-u09-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Please call me back.",
+     "pron_bn": "প্লিজ কল মি ব্যাক",
+     "bn": "দয়া করে আমাকে পরে ফোন করবেন।",
+     "en": "Phone me again later, please.",
+     "example": {
+      "target": "I am busy now. Please call me back.",
+      "bn": "আমি এখন ব্যস্ত। দয়া করে পরে ফোন করবেন।",
+      "en": "I have a lot to do now, so phone me again later."
+     }
+    },
+    {
+     "id": "en-a1-u09-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sorry, wrong number.",
+     "pron_bn": "সরি, রং নাম্বার",
+     "bn": "দুঃখিত, ভুল নম্বর।",
+     "en": "You phoned the wrong person by mistake.",
+     "example": {
+      "target": "Is this Karim? Sorry, wrong number.",
+      "bn": "এটা কি করিম? দুঃখিত, ভুল নম্বর।",
+      "en": "Are you Karim? Sorry, I phoned the wrong person."
+     }
+    },
+    {
+     "id": "en-a1-u09-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Just a moment, please.",
+     "pron_bn": "জাস্ট আ মোমেন্ট, প্লিজ",
+     "bn": "এক মিনিট, দয়া করে।",
+     "en": "Wait a short time, please.",
+     "example": {
+      "target": "Mr Rahman? Just a moment, please.",
+      "bn": "জনাব রহমান? এক মিনিট, দয়া করে।",
+      "en": "You want Mr Rahman? Wait a short time, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you hear me?",
+     "pron_bn": "ক্যান ইউ হিয়ার মি",
+     "bn": "আমার কথা শুনতে পাচ্ছেন?",
+     "en": "Is my voice clear to you?",
+     "example": {
+      "target": "Hello? Can you hear me?",
+      "bn": "হ্যালো? আমার কথা শুনতে পাচ্ছেন?",
+      "en": "Hello? Is my voice clear to you?"
+     }
+    },
+    {
+     "id": "en-a1-u09-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you speak slowly, please?",
+     "pron_bn": "ক্যান ইউ স্পিক স্লোলি, প্লিজ",
+     "bn": "একটু আস্তে বলবেন, দয়া করে?",
+     "en": "Could you talk more slowly?",
+     "example": {
+      "target": "Sorry, can you speak slowly, please?",
+      "bn": "দুঃখিত, একটু আস্তে বলবেন, দয়া করে?",
+      "en": "Sorry, could you talk more slowly?"
+     }
+    },
+    {
+     "id": "en-a1-u09-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I'll send you an email.",
+     "pron_bn": "আইল সেন্ড ইউ অ্যান ইমেইল",
+     "bn": "আমি আপনাকে একটা ই-মেইল পাঠাব।",
+     "en": "You will get an email from me.",
+     "example": {
+      "target": "Thank you. I'll send you an email today.",
+      "bn": "ধন্যবাদ। আজ আপনাকে একটা ই-মেইল পাঠাব।",
+      "en": "Thanks. You will get an email from me today."
+     }
+    },
+    {
+     "id": "en-a1-u09-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Thanks for your message.",
+     "pron_bn": "থ্যাংকস ফর ইওর মেসেজ",
+     "bn": "আপনার মেসেজের জন্য ধন্যবাদ।",
+     "en": "I am happy you wrote to me.",
+     "example": {
+      "target": "Hi Nadia, thanks for your message.",
+      "bn": "হাই নাদিয়া, তোমার মেসেজের জন্য ধন্যবাদ।",
+      "en": "Hello Nadia, I am happy you wrote to me."
+     }
+    },
+    {
+     "id": "en-a1-u09-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Talk to you later.",
+     "pron_bn": "টক টু ইউ লেটার",
+     "bn": "পরে কথা হবে।",
+     "en": "We will speak again soon.",
+     "example": {
+      "target": "OK, bye. Talk to you later.",
+      "bn": "আচ্ছা, বাই। পরে কথা হবে।",
+      "en": "Fine, goodbye. We will speak again soon."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "বাক্য: ফোন ও ই-মেইলে",
+    "en": "Sentences: on the phone and by email"
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Please write my email address on the form.",
+     "pron_bn": "প্লিজ রাইট মাই ইমেইল অ্যাড্রেস অন দ্য ফর্ম",
+     "bn": "দয়া করে ফর্মে আমার ই-মেইল ঠিকানা লিখুন।",
+     "en": "Put my email address in the box on the form, please.",
+     "example": {
+      "target": "Please write my email address on the form today.",
+      "bn": "দয়া করে আজ ফর্মে আমার ই-মেইল ঠিকানা লিখুন।",
+      "en": "Put my email address on the form today, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am calling about the meeting.",
+     "pron_bn": "আই অ্যাম কলিং অ্যাবাউট দ্য মিটিং",
+     "bn": "আমি মিটিংয়ের ব্যাপারে ফোন করছি।",
+     "en": "The reason for my phone call is the meeting.",
+     "example": {
+      "target": "Hello, I am calling about the meeting on Monday.",
+      "bn": "হ্যালো, আমি সোমবারের মিটিংয়ের ব্যাপারে ফোন করছি।",
+      "en": "Hi, the reason for my phone call is the Monday meeting."
+     }
+    },
+    {
+     "id": "en-a1-u09-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "She is not answering her phone.",
+     "pron_bn": "শি ইজ নট আনসারিং হার ফোন",
+     "bn": "সে ফোন ধরছে না।",
+     "en": "She does not pick up my calls now.",
+     "example": {
+      "target": "She is not answering her phone. She is busy.",
+      "bn": "সে ফোন ধরছে না। সে ব্যস্ত।",
+      "en": "She does not pick up now; she has a lot to do."
+     }
+    },
+    {
+     "id": "en-a1-u09-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am sending the file now.",
+     "pron_bn": "আই অ্যাম সেন্ডিং দ্য ফাইল নাউ",
+     "bn": "আমি এখন ফাইলটা পাঠাচ্ছি।",
+     "en": "The file is on its way to you.",
+     "example": {
+      "target": "I am sending the file now. Please check it.",
+      "bn": "আমি এখন ফাইলটা পাঠাচ্ছি। দয়া করে দেখে নিন।",
+      "en": "The file is on its way; please look at it."
+     }
+    },
+    {
+     "id": "en-a1-u09-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Please reply to my email today.",
+     "pron_bn": "প্লিজ রিপ্লাই টু মাই ইমেইল টুডে",
+     "bn": "দয়া করে আজই আমার ই-মেইলের উত্তর দিন।",
+     "en": "Write back to me before tonight, please.",
+     "example": {
+      "target": "Please reply to my email today, Mr Hossain.",
+      "bn": "জনাব হোসেন, দয়া করে আজই আমার ই-মেইলের উত্তর দিন।",
+      "en": "Mr Hossain, write back to me before tonight, please."
+     }
+    },
+    {
+     "id": "en-a1-u09-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My phone battery is low.",
+     "pron_bn": "মাই ফোন ব্যাটারি ইজ লো",
+     "bn": "আমার ফোনের চার্জ কম।",
+     "en": "My phone needs power soon.",
+     "example": {
+      "target": "My phone battery is low, so I am charging it.",
+      "bn": "আমার ফোনের চার্জ কম, তাই চার্জ দিচ্ছি।",
+      "en": "My phone needs power, so it is on the charger."
+     }
+    },
+    {
+     "id": "en-a1-u09-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I check my messages in the morning.",
+     "pron_bn": "আই চেক মাই মেসেজেস ইন দ্য মর্নিং",
+     "bn": "আমি সকালে মেসেজ দেখি।",
+     "en": "Every morning I look at my messages.",
+     "example": {
+      "target": "I check my messages in the morning and at night.",
+      "bn": "আমি সকালে আর রাতে মেসেজ দেখি।",
+      "en": "I look at my messages early and late in the day."
+     }
+    },
+    {
+     "id": "en-a1-u09-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "He is talking on the phone right now.",
+     "pron_bn": "হি ইজ টকিং অন দ্য ফোন রাইট নাউ",
+     "bn": "তিনি এখন ফোনে কথা বলছেন।",
+     "en": "At this moment he is in a phone call.",
+     "example": {
+      "target": "Mr Habib is talking on the phone right now.",
+      "bn": "জনাব হাবিব এখন ফোনে কথা বলছেন।",
+      "en": "At this moment Mr Habib is in a phone call."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: এখন চলছে — am/is/are + -ing",
+    "en": "Grammar: happening now — am/is/are + -ing"
+   },
+   "explain": {
+    "bn": "১) বাংলায় 'করি' আর 'করছি' আলাদা। ইংরেজিতেও তাই: প্রতিদিন বা সবসময় যা করেন — সাধারণ বর্তমান (I call my mother every day); ঠিক এখন যা চলছে — am/is/are + ক্রিয়া-ing (I am calling my mother now)।\n২) দুটো অংশই লাগবে: be (am, is, are) আর -ing। 'I am work now' (-ing নেই) আর 'I working now' (am নেই) দুটোই ভুল। ঠিক: I am working now।\n৩) -ing বানানের নিয়ম: বেশিরভাগ ক্রিয়ায় শুধু -ing (call → calling); শেষে e থাকলে e বাদ (write → writing); ছোট শব্দে শেষ ব্যঞ্জন দুবার (sit → sitting); study → studying (y থাকে)।\n৪) না-বোধক: I'm not calling, she isn't calling, they aren't calling। প্রশ্ন: be আগে — Are you working? Is she sending the file?\n৫) know, like, want, understand — এগুলো মনের অবস্থা বোঝায়, সাধারণত -ing হয় না। 'I am knowing his number' ভুল — I know his number। বাংলায় 'আমি জানছি' বলি না, ইংরেজিতেও না।",
+    "en": "1) Bangla has 'kori' (I do) and 'korchhi' (I am doing). English is the same: for every day or always use the present simple (I call my mother every day); for right now use am/is/are + verb-ing (I am calling my mother now).\n2) You need both parts: be (am, is, are) and -ing. 'I am work now' (no -ing) and 'I working now' (no am) are both wrong. Correct: I am working now.\n3) -ing spelling: most verbs just add -ing (call → calling); drop a final e (write → writing); double the last consonant in short words (sit → sitting); study → studying (keep the y).\n4) Negative: I'm not calling, she isn't calling, they aren't calling. Question: be first — Are you working? Is she sending the file?\n5) know, like, want, understand describe the mind and usually take no -ing. 'I am knowing his number' is wrong — I know his number."
+   },
+   "table": [
+    [
+     "I",
+     "am calling",
+     "I'm not calling",
+     "Am I calling?"
+    ],
+    [
+     "he / she / it",
+     "is calling",
+     "isn't calling",
+     "Is she calling?"
+    ],
+    [
+     "you / we / they",
+     "are calling",
+     "aren't calling",
+     "Are they calling?"
+    ]
+   ],
+   "items": [
+    {
+     "id": "en-a1-u09-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am calling · she is calling",
+     "pron_bn": "আই অ্যাম কলিং · শি ইজ কলিং",
+     "bn": "এখন চলছে: am/is/are + ক্রিয়া-ing (ফোন করছি, ফোন করছে)",
+     "en": "happening now: am, is or are + the verb with -ing",
+     "example": {
+      "target": "I am calling my mother now.",
+      "bn": "আমি এখন মাকে ফোন করছি।",
+      "en": "At this moment I am on the phone to my mother."
+     }
+    },
+    {
+     "id": "en-a1-u09-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "they are texting",
+     "pron_bn": "দে আর টেক্সটিং",
+     "bn": "তারা এখন মেসেজ লিখছে",
+     "en": "a group doing something at this moment",
+     "example": {
+      "target": "They are texting their friends.",
+      "bn": "তারা বন্ধুদের মেসেজ লিখছে।",
+      "en": "At the moment they are writing to their friends."
+     }
+    },
+    {
+     "id": "en-a1-u09-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I am not working · he isn't working",
+     "pron_bn": "আই অ্যাম নট ওয়ার্কিং · হি ইজন্ট ওয়ার্কিং",
+     "bn": "না-বোধক: আমি এখন কাজ করছি না, সে কাজ করছে না — am not / isn't + -ing",
+     "en": "negative: am not or is not + the verb with -ing",
+     "example": {
+      "target": "I am not working today.",
+      "bn": "আজ আমি কাজ করছি না।",
+      "en": "Today I am not at work."
+     }
+    },
+    {
+     "id": "en-a1-u09-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Are you working? · Is she sending …?",
+     "pron_bn": "আর ইউ ওয়ার্কিং · ইজ শি সেন্ডিং",
+     "bn": "প্রশ্ন: Am/Is/Are আগে — তুমি কি কাজ করছ?",
+     "en": "questions: am, is or are comes first — Are you working?",
+     "example": {
+      "target": "Are you working now? Is she sending the file?",
+      "bn": "তুমি কি এখন কাজ করছ? সে কি ফাইলটা পাঠাচ্ছে?",
+      "en": "Are you at work at the moment? Is the file coming from her?"
+     }
+    },
+    {
+     "id": "en-a1-u09-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "every day · now",
+     "pron_bn": "এভরি ডে · নাউ",
+     "bn": "প্রতিদিন (সাধারণ বর্তমান) আর এখন (-ing)",
+     "en": "present simple for habits, -ing for this moment",
+     "example": {
+      "target": "I call my mother every day, but now I am calling my boss.",
+      "bn": "আমি প্রতিদিন মাকে ফোন করি, কিন্তু এখন বসকে ফোন করছি।",
+      "en": "My mother gets a call from me daily; at this moment I am phoning my boss."
+     }
+    },
+    {
+     "id": "en-a1-u09-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "I know · I like · I want",
+     "pron_bn": "আই নো · আই লাইক · আই ওয়ান্ট",
+     "bn": "এই ক্রিয়াগুলো সাধারণত -ing হয় না: I know (আমি জানি) — 'I am knowing' ভুল",
+     "en": "verbs like know, like and want usually stay in the simple form",
+     "example": {
+      "target": "I know her email address.",
+      "bn": "আমি তার ই-মেইল ঠিকানা জানি।",
+      "en": "Her email address is known to me."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u09-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "write-এর সঠিক রূপ লিখুন।",
+      "en": "Write the correct form of write."
+     },
+     "explain": {
+      "bn": "is-এর পরে -ing; write-এর e বাদ দিয়ে writing।",
+      "en": "After is use -ing; drop the e: writing."
+     },
+     "target": "Rafi is ___ an email now.",
+     "answer": [
+      "writing"
+     ]
+    },
+    {
+     "id": "en-a1-u09-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "am + work-ing দুটোই লাগবে।",
+      "en": "You need both am and work-ing."
+     },
+     "options": [
+      "I am work now.",
+      "I working now.",
+      "I am working now."
+     ],
+     "answer": 2
+    },
+    {
+     "id": "en-a1-u09-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "know সাধারণত -ing হয় না: I know।",
+      "en": "know usually takes no -ing: I know."
+     },
+     "options": [
+      "I am knowing his number.",
+      "I know his number.",
+      "I knowing his number."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "en-a1-u09-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "প্রশ্নে be (Are) প্রথমে, তারপর কর্তা, তারপর -ing।",
+      "en": "In a question be (Are) comes first, then the subject, then -ing."
+     },
+     "answer": [
+      "Are",
+      "you",
+      "sending",
+      "the",
+      "file?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: নাদিয়ার ই-মেইল",
+    "en": "Reading: Nadia's email"
+   },
+   "text": {
+    "target": "Subject: Meeting on Monday\nDear Mr Hossain,\nThank you for your message. I am sorry, but I am not in the office today. I am working at the Gazipur factory this week. I can come to the meeting on Monday at ten o'clock. I am attaching the file with the new prices. Please check it and reply to me. My mobile number is 01711 234567. You can call me after five.\nBest wishes,\nNadia Islam",
+    "bn": "বিষয়: সোমবারের মিটিং\nপ্রিয় জনাব হোসেন,\nআপনার মেসেজের জন্য ধন্যবাদ। দুঃখিত, আজ আমি অফিসে নেই। এই সপ্তাহে আমি গাজীপুরের কারখানায় কাজ করছি। সোমবার দশটার মিটিংয়ে আমি আসতে পারব। নতুন দামের ফাইলটা সংযুক্ত করছি। দয়া করে দেখে আমাকে উত্তর দিন। আমার মোবাইল নম্বর 01711 234567। পাঁচটার পরে আমাকে ফোন করতে পারেন।\nশুভেচ্ছান্তে,\nনাদিয়া ইসলাম",
+    "en": "Nadia is at the Gazipur factory this week, so she is not in the office. She can come to the Monday meeting at ten, attaches a file with new prices and gives her number, 01711 234567, for calls after five."
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-r01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Dear Mr Hossain,",
+     "pron_bn": "ডিয়ার মিস্টার হোসেন",
+     "bn": "প্রিয় জনাব হোসেন, (চিঠি বা ই-মেইলের শুরু)",
+     "en": "a polite way to begin an email to Mr Hossain",
+     "example": {
+      "target": "Dear Mr Hossain, thank you for your email.",
+      "bn": "প্রিয় জনাব হোসেন, আপনার ই-মেইলের জন্য ধন্যবাদ।",
+      "en": "Mr Hossain, thanks for writing to me."
+     }
+    },
+    {
+     "id": "en-a1-u09-r02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Best wishes,",
+     "pron_bn": "বেস্ট উইশেস",
+     "bn": "শুভেচ্ছান্তে, (ই-মেইলের শেষে, নামের আগে)",
+     "en": "a friendly way to end an email before your name",
+     "example": {
+      "target": "Best wishes, Nadia.",
+      "bn": "শুভেচ্ছান্তে, নাদিয়া।",
+      "en": "Kind regards from Nadia."
+     }
+    },
+    {
+     "id": "en-a1-u09-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "this week",
+     "pron_bn": "দিস উইক",
+     "bn": "এই সপ্তাহে",
+     "en": "during the seven days we are in now",
+     "example": {
+      "target": "I am working in Gazipur this week.",
+      "bn": "এই সপ্তাহে আমি গাজীপুরে কাজ করছি।",
+      "en": "For these seven days my work is in Gazipur."
+     }
+    },
+    {
+     "id": "en-a1-u09-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "after five",
+     "pron_bn": "আফটার ফাইভ",
+     "bn": "পাঁচটার পরে",
+     "en": "later than five o'clock",
+     "example": {
+      "target": "You can call me after five.",
+      "bn": "পাঁচটার পরে আমাকে ফোন করতে পারেন।",
+      "en": "Phone me later than five o'clock."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u09-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাদিয়া আজ অফিসে আছেন।",
+      "en": "Nadia is in the office today."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: I am not in the office today।",
+      "en": "The text says: I am not in the office today."
+     },
+     "answer": false
+    },
+    {
+     "id": "en-a1-u09-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মিটিং কবে, কয়টায়?",
+      "en": "When is the meeting?"
+     },
+     "explain": {
+      "bn": "the meeting on Monday at ten o'clock = সোমবার ১০টা।",
+      "en": "the meeting on Monday at ten o'clock."
+     },
+     "options": [
+      "Monday at 10",
+      "Sunday at 10",
+      "Monday at 5"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u09-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "নাদিয়া একটা ফাইল পাঠাচ্ছেন।",
+      "en": "Nadia is sending a file."
+     },
+     "explain": {
+      "bn": "I am attaching the file — তিনি ফাইল সংযুক্ত করছেন।",
+      "en": "I am attaching the file."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: অফিসে ফোন",
+    "en": "Listening: a call to an office"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Good morning, Star Computers. How can I help you?",
+     "bn": "শুভ সকাল, স্টার কম্পিউটার্স। কীভাবে সাহায্য করতে পারি?",
+     "en": "Hello, Star Computers here. What do you need?"
+    },
+    {
+     "spk": "B",
+     "text": "Hello, this is Arif Ahmed. Can I speak to Ms Begum, please?",
+     "bn": "হ্যালো, আমি আরিফ আহমেদ বলছি। মিস বেগমের সাথে কি কথা বলতে পারি?",
+     "en": "Hi, Arif Ahmed speaking. Is Ms Begum there for me to talk to?"
+    },
+    {
+     "spk": "A",
+     "text": "Sorry, she is in a meeting right now.",
+     "bn": "দুঃখিত, তিনি এখন মিটিংয়ে আছেন।",
+     "en": "Sorry, at this moment she is in a meeting."
+    },
+    {
+     "spk": "B",
+     "text": "OK. Can she call me back, please?",
+     "bn": "আচ্ছা। তিনি কি আমাকে পরে ফোন করতে পারবেন?",
+     "en": "Fine. Could she phone me later?"
+    },
+    {
+     "spk": "A",
+     "text": "Yes, of course. What is your number?",
+     "bn": "হ্যাঁ, অবশ্যই। আপনার নম্বর কত?",
+     "en": "Certainly. Which number can she use?"
+    },
+    {
+     "spk": "B",
+     "text": "It's 01819 456123.",
+     "bn": "নম্বর 01819 456123।",
+     "en": "My number is 01819 456123."
+    },
+    {
+     "spk": "A",
+     "text": "Sorry, can you say that again slowly?",
+     "bn": "দুঃখিত, আবার একটু আস্তে বলবেন?",
+     "en": "Sorry, could you repeat it more slowly?"
+    },
+    {
+     "spk": "B",
+     "text": "Zero one eight one nine, four five six, one two three.",
+     "bn": "শূন্য এক আট এক নয়, চার পাঁচ ছয়, এক দুই তিন।",
+     "en": "The digits again, one by one."
+    },
+    {
+     "spk": "A",
+     "text": "Thank you, Mr Ahmed. She is free after two o'clock.",
+     "bn": "ধন্যবাদ, জনাব আহমেদ। দুইটার পরে তিনি ফ্রি থাকবেন।",
+     "en": "Thanks, Mr Ahmed. She has time later than two."
+    }
+   ],
+   "items": [
+    {
+     "id": "en-a1-u09-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "How can I help you?",
+     "pron_bn": "হাউ ক্যান আই হেল্প ইউ",
+     "bn": "কীভাবে সাহায্য করতে পারি?",
+     "en": "What do you need from me?",
+     "example": {
+      "target": "Good morning. How can I help you?",
+      "bn": "শুভ সকাল। কীভাবে সাহায্য করতে পারি?",
+      "en": "Hello. What do you need from me?"
+     }
+    },
+    {
+     "id": "en-a1-u09-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "right now",
+     "pron_bn": "রাইট নাউ",
+     "bn": "ঠিক এখন",
+     "en": "at this exact moment",
+     "example": {
+      "target": "She is in a meeting right now.",
+      "bn": "তিনি ঠিক এখন মিটিংয়ে আছেন।",
+      "en": "At this exact moment she is in a meeting."
+     }
+    },
+    {
+     "id": "en-a1-u09-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "of course",
+     "pron_bn": "অফ কোর্স",
+     "bn": "অবশ্যই",
+     "en": "yes, certainly",
+     "example": {
+      "target": "Can you help me? Yes, of course.",
+      "bn": "আমাকে সাহায্য করবেন? হ্যাঁ, অবশ্যই।",
+      "en": "Will you help me? Yes, certainly."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "en-a1-u09-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: আরিফ কার সাথে কথা বলতে চান?",
+      "en": "Listen: who does Arif want to speak to?"
+     },
+     "explain": {
+      "bn": "Can I speak to Ms Begum — মিস বেগমের সাথে।",
+      "en": "Can I speak to Ms Begum."
+     },
+     "tts": "Hello, this is Arif Ahmed. Can I speak to Ms Begum, please?",
+     "options": [
+      "Ms Begum",
+      "Ms Das",
+      "Mr Rahman"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u09-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: মিস বেগম এখন কোথায়?",
+      "en": "Listen: where is Ms Begum now?"
+     },
+     "explain": {
+      "bn": "she is in a meeting = তিনি মিটিংয়ে।",
+      "en": "she is in a meeting."
+     },
+     "tts": "Sorry, she is in a meeting right now.",
+     "options": [
+      "in a meeting",
+      "at home",
+      "on a bus"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "en-a1-u09-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: আরিফের নম্বর কোনটা?",
+      "en": "Listen: which is Arif's number?"
+     },
+     "explain": {
+      "bn": "zero one eight one nine, four five six, one two three = 01819 456123।",
+      "en": "zero one eight one nine, four five six, one two three = 01819 456123."
+     },
+     "tts": "Zero one eight one nine, four five six, one two three.",
+     "options": [
+      "01819 456123",
+      "01918 456123",
+      "01819 465123"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: শিক্ষক বা বসকে ছোট ই-মেইল",
+    "en": "Writing: a short email to a teacher or boss"
+   },
+   "task": {
+    "bn": "আপনার শিক্ষক বা বসকে একটা ছোট ই-মেইল লিখুন (প্রায় ৩০ শব্দ): Dear … দিয়ে শুরু করুন, আজ কেন আসতে পারছেন না বলুন, এখন কী করছেন (-ing দিয়ে) লিখুন, উত্তর দিতে বা ফোন করতে অনুরোধ করুন, আর Best wishes দিয়ে শেষ করুন।",
+    "en": "Write a short email (about 30 words) to your teacher or boss: start with Dear …, say why you cannot come today, say what you are doing now (with -ing), ask them to reply or call, and end with Best wishes."
+   },
+   "min_words": 30,
+   "checks": [
+    {
+     "any": [
+      "dear"
+     ],
+     "bn": "Dear দিয়ে শুরু করেছেন",
+     "en": "You started with Dear"
+    },
+    {
+     "any": [
+      "i am sending",
+      "i am attaching",
+      "i am writing",
+      "i'm writing",
+      "i am working",
+      "i'm working",
+      "i am staying",
+      "i'm staying",
+      "i am sending",
+      "i'm sending"
+     ],
+     "bn": "এখন কী করছেন লিখেছেন (-ing)",
+     "en": "You wrote what you are doing now (-ing)"
+    },
+    {
+     "any": [
+      "please reply",
+      "please call",
+      "call me",
+      "reply to me"
+     ],
+     "bn": "উত্তর বা ফোন করতে বলেছেন",
+     "en": "You asked for a reply or a call"
+    },
+    {
+     "any": [
+      "best wishes",
+      "thank you",
+      "thanks"
+     ],
+     "bn": "শেষে শুভেচ্ছা দিয়েছেন",
+     "en": "You ended politely"
+    }
+   ],
+   "model": {
+    "target": "Dear Ms Das,\nI am sorry, but I am not coming to class today. I am staying at home because I am ill. I am sending my homework with this email. Please reply and tell me the new lesson.\nBest wishes,\nRupa",
+    "bn": "প্রিয় মিস দাস,\nদুঃখিত, আজ আমি ক্লাসে আসছি না। অসুস্থ বলে বাসায় আছি। এই ই-মেইলের সাথে আমার বাড়ির কাজ পাঠাচ্ছি। দয়া করে উত্তর দিয়ে নতুন পাঠটা জানাবেন।\nশুভেচ্ছান্তে,\nরুপা",
+    "en": "Rupa tells her teacher she is ill and at home, sends her homework and asks for the new lesson."
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am writing to you about my class.",
+     "pron_bn": "আই অ্যাম রাইটিং টু ইউ অ্যাবাউট মাই ক্লাস",
+     "bn": "আমার ক্লাসের ব্যাপারে আপনাকে লিখছি।",
+     "en": "This email is about my class.",
+     "example": {
+      "target": "Dear Ms Das, I am writing to you about my class.",
+      "bn": "প্রিয় মিস দাস, আমার ক্লাসের ব্যাপারে আপনাকে লিখছি।",
+      "en": "Ms Das, this email is about my class."
+     }
+    },
+    {
+     "id": "en-a1-u09-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "I am attaching my photo.",
+     "pron_bn": "আই অ্যাম অ্যাটাচিং মাই ফটো",
+     "bn": "আমি আমার ছবি সংযুক্ত করছি।",
+     "en": "My picture comes with this email.",
+     "example": {
+      "target": "I am attaching my photo and my CV.",
+      "bn": "আমি আমার ছবি আর সিভি সংযুক্ত করছি।",
+      "en": "My picture and my CV come with this email."
+     }
+    }
+   ]
+  },
+  {
+   "id": "en-a1-u09-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: অফিসে ফোন করে মেসেজ রাখুন",
+    "en": "Speaking: phone an office and leave a message"
+   },
+   "task": {
+    "bn": "জোরে বলুন, যেন অফিসে ফোন করছেন: নিজের পরিচয় দিন (This is …), কারো সাথে কথা বলতে চান, তিনি না থাকলে পরে ফোন করতে বলুন, নিজের নম্বর দিন, শেষে ধন্যবাদ দিয়ে বিদায় নিন।",
+    "en": "Say aloud, as if you are phoning an office: say who you are (This is …), ask to speak to someone, ask them to call you back, give your number, and say thank you and goodbye."
+   },
+   "checks": [
+    {
+     "any": [
+      "this is"
+     ],
+     "bn": "পরিচয় দিয়েছেন (This is …)",
+     "en": "You said who you are (This is …)"
+    },
+    {
+     "any": [
+      "can i speak to",
+      "may i speak to"
+     ],
+     "bn": "কথা বলতে চেয়েছেন",
+     "en": "You asked to speak to someone"
+    },
+    {
+     "any": [
+      "call me back",
+      "call back"
+     ],
+     "bn": "পরে ফোন করতে বলেছেন",
+     "en": "You asked for a call back"
+    },
+    {
+     "any": [
+      "my number is",
+      "number is"
+     ],
+     "bn": "নম্বর দিয়েছেন",
+     "en": "You gave your number"
+    },
+    {
+     "any": [
+      "thank you",
+      "thanks",
+      "bye",
+      "goodbye"
+     ],
+     "bn": "ধন্যবাদ বা বিদায় বলেছেন",
+     "en": "You said thank you or goodbye"
+    }
+   ],
+   "model": {
+    "target": "Hello, this is Sohel Rana. Can I speak to Mr Karim, please? Oh, he is busy. Can you ask him to call me back? My number is 01712 345678. Thank you. Goodbye.",
+    "bn": "হ্যালো, আমি সোহেল রানা বলছি। জনাব করিমের সাথে কি কথা বলতে পারি? ও, তিনি ব্যস্ত। তাঁকে কি আমাকে পরে ফোন করতে বলবেন? আমার নম্বর 01712 345678। ধন্যবাদ। বিদায়।",
+    "en": "Sohel Rana phones for Mr Karim, who is busy, asks for a call back on 01712 345678 and says goodbye."
+   },
+   "items": [
+    {
+     "id": "en-a1-u09-k01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Can you ask him to call me back?",
+     "pron_bn": "ক্যান ইউ আস্ক হিম টু কল মি ব্যাক",
+     "bn": "আপনি কি তাঁকে আমাকে পরে ফোন করতে বলবেন?",
+     "en": "Could you tell him to phone me later?",
+     "example": {
+      "target": "He is busy? Can you ask him to call me back?",
+      "bn": "তিনি ব্যস্ত? তাঁকে কি আমাকে পরে ফোন করতে বলবেন?",
+      "en": "He has a lot to do now? Could you tell him to phone me later?"
+     }
+    },
+    {
+     "id": "en-a1-u09-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "My number is 01712 345678.",
+     "pron_bn": "মাই নাম্বার ইজ ০১৭১২ ৩৪৫৬৭৮",
+     "bn": "আমার নম্বর 01712 345678।",
+     "en": "You can reach me on 01712 345678.",
+     "example": {
+      "target": "Please call me back. My number is 01712 345678.",
+      "bn": "দয়া করে পরে ফোন করবেন। আমার নম্বর 01712 345678।",
+      "en": "Phone me later, please, on 01712 345678."
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "en-a1-u09-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ই-মেইল ঠিকানায় @ কীভাবে বলে?",
+     "en": "How do you say @ in an email address?"
+    },
+    "explain": {
+     "bn": "@ = at, . = dot।",
+     "en": "@ = at, . = dot."
+    },
+    "options": [
+     "dot",
+     "at",
+     "and"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "en-a1-u09-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "'reply' মানে কী?",
+     "en": "What does 'reply' mean?"
+    },
+    "explain": {
+     "bn": "reply = মেসেজ বা চিঠির উত্তর দেওয়া।",
+     "en": "reply = to answer a message or a letter."
+    },
+    "options": [
+     "উত্তর দেওয়া / to answer a message",
+     "পাঠানো / to send",
+     "চার্জ দেওয়া / to charge"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ফোনে চার্জ নেই। ইংরেজিতে কোনটা?",
+     "en": "Your phone has no power. Which word is it about?"
+    },
+    "explain": {
+     "bn": "battery = ব্যাটারি, চার্জ।",
+     "en": "battery = the part that gives a phone its power."
+    },
+    "options": [
+     "battery",
+     "password",
+     "subject line"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "be-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of be."
+    },
+    "explain": {
+     "bn": "she + is + -ing।",
+     "en": "she + is + -ing."
+    },
+    "target": "She ___ sending a message now.",
+    "answer": [
+     "is"
+    ]
+   },
+   {
+    "id": "en-a1-u09-q05",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "call-এর সঠিক রূপ লিখুন।",
+     "en": "Write the correct form of call."
+    },
+    "explain": {
+     "bn": "am-এর পরে -ing: calling।",
+     "en": "After am use -ing: calling."
+    },
+    "target": "I am ___ my boss now.",
+    "answer": [
+     "calling"
+    ]
+   },
+   {
+    "id": "en-a1-u09-q06",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোনটা ঠিক?",
+     "en": "Which is correct?"
+    },
+    "explain": {
+     "bn": "are + text-ing দুটোই লাগবে।",
+     "en": "You need both are and text-ing."
+    },
+    "options": [
+     "They are text now.",
+     "They texting now.",
+     "They are texting now."
+    ],
+    "answer": 2
+   },
+   {
+    "id": "en-a1-u09-q07",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "প্রতিদিনের অভ্যাস বোঝাতে কোনটা ঠিক?",
+     "en": "Which sentence is about every day?"
+    },
+    "explain": {
+     "bn": "প্রতিদিনের কাজে সাধারণ বর্তমান: I check।",
+     "en": "For a habit use the present simple: I check."
+    },
+    "options": [
+     "I check my email every morning.",
+     "I am checking my email every morning.",
+     "I checking my email every morning."
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q08",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কে ফোন করছেন?",
+     "en": "Listen: who is calling?"
+    },
+    "explain": {
+     "bn": "this is Mehedi = আমি মেহেদি বলছি।",
+     "en": "this is Mehedi."
+    },
+    "tts": "Hello, this is Mehedi from the bank. Can I speak to Mr Das?",
+    "options": [
+     "Mehedi",
+     "Mr Das",
+     "Rafi"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: ই-মেইল ঠিকানাটা কোনটা?",
+     "en": "Listen: which is the email address?"
+    },
+    "explain": {
+     "bn": "dot = . আর at = @।",
+     "en": "dot = . and at = @."
+    },
+    "tts": "My email is rina dot das at mail dot com.",
+    "options": [
+     "rina.das@mail.com",
+     "rinadas@mail.com",
+     "rina@das.mail.com"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: তিনি কী চান?",
+     "en": "Listen: what does she want?"
+    },
+    "explain": {
+     "bn": "call me back after six = ছয়টার পরে ফোন।",
+     "en": "call me back after six."
+    },
+    "tts": "I am busy now. Please call me back after six.",
+    "options": [
+     "a call back after six",
+     "an email now",
+     "a voice message"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Hi Rafi, I am at the doctor's now. I can't answer the phone. Text me. Mina' — মিনা এখন ফোন ধরতে পারবে।",
+     "en": "Read: 'Hi Rafi, I am at the doctor's now. I can't answer the phone. Text me. Mina' — Mina can answer the phone now."
+    },
+    "explain": {
+     "bn": "I can't answer the phone = এখন ফোন ধরতে পারবে না।",
+     "en": "I can't answer the phone."
+    },
+    "answer": false
+   },
+   {
+    "id": "en-a1-u09-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Subject: New prices. Dear Ms Rahman, I am attaching the file with the new prices.' — ফাইলে কী আছে?",
+     "en": "Read: 'Subject: New prices. Dear Ms Rahman, I am attaching the file with the new prices.' — What is in the file?"
+    },
+    "explain": {
+     "bn": "the file with the new prices = নতুন দামের ফাইল।",
+     "en": "the file with the new prices."
+    },
+    "options": [
+     "the new prices",
+     "a photo",
+     "a password"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "en-a1-u09-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ইংরেজিতে লিখুন: 'দয়া করে আমাকে পরে ফোন করবেন।'",
+     "en": "Write in English: 'Please phone me later.' (use call … back)"
+    },
+    "explain": {
+     "bn": "Please call me back.",
+     "en": "Please call me back."
+    },
+    "answer": [
+     "Please call me back.",
+     "Please call me back",
+     "Call me back, please."
+    ]
+   },
+   {
+    "id": "en-a1-u09-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order to make a sentence."
+    },
+    "explain": {
+     "bn": "কর্তা + am + -ing + বাকিটা।",
+     "en": "Subject + am + -ing + the rest."
+    },
+    "answer": [
+     "I",
+     "am",
+     "sending",
+     "the",
+     "file",
+     "now."
+    ]
+   }
+  ]
+ }
+}
