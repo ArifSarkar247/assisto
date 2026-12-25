@@ -53,7 +53,7 @@ class MinuteJobsTests(_Base):
                            wraps=call_command) as cc:
             self.run_cmd()
         self.assertEqual([c.args[0] for c in cc.call_args_list],
-                         ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "agent_core_run"])
+                         ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "quran_prepare", "agent_core_run"])
         # minfold: calls_sweep now runs first; journey_sweep keeps --quiet
         self.assertTrue(cc.call_args_list[1].kwargs["quiet"])
         # every job's heartbeat recorded OK, as from its own cron line
@@ -187,7 +187,7 @@ class OpsWatchCronTests(TestCase):
             "/home/ubuntu/assisto/backend/logs >> /home/ubuntu/assisto/backend/logs/"
             "minute_jobs.log 2>&1")
         self.assertEqual(H.lock_path("journey_sweep"), "/tmp/assisto-journey-sweep.lock")
-        self.assertEqual([n for n, _ in H.MINUTE_JOBS], ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "agent_core_run"])
+        self.assertEqual([n for n, _ in H.MINUTE_JOBS], ["calls_sweep", "journey_sweep", "antitheft_escalate", "school_mode_tick", "shop_guard_tick", "push_due_reminders", "ezviz_poll_alarms", "vault_share_purge", "view_once_purge", "carecall_tick", "family_brain_tick", "ai_usage_purge", "ai_exam", "market_pool_sweep", "bizai_weekly", "cctv_connect_tick", "nearby_import", "city_tick", "mess_tick", "ramadan_tick", "gemini_probe", "ad_money_tick", "email_bounces", "live_monitor", "train_engine_tick", "share_tick", "bizagent_process", "turn_monitor", "quran_prepare", "agent_core_run"])
 
     def test_snapshot_no_false_not_scheduled(self):
         snap = H.snapshot(cron_text=H.minute_jobs_cron_line(),
