@@ -985,14 +985,18 @@ class GroupCallController extends ChangeNotifier {
         // started the whole negotiation again (+~2.5 s). Give the sent offer
         // the same wait an answerer gives an offer ([offerWait]); re-offer
         // only if no answer came by then. A real failure (same generation,
-        // or an answer already set) still re-offers at once.
+        // or an answer already set) still re-offers at once. The wait is
+        // 3x [offerWait]: on a busy 2-core phone the asker can need ~10 s to
+        // set up its answer (calls2emu 51755483674: re-offered after 4 s ->
+        // the answerer started over and the server swept the leg at 20 s);
+        // a truly lost offer is still re-sent well before that sweep.
         final sent = leg.offeredAt;
         if (g < leg.gen && !leg.remoteSet && sent != null &&
             now().difference(sent) < offerWait) {
           log.add('reoffer-later ${leg.callId} g=${leg.gen}');
           final gen = leg.gen;
           leg.reofferLater?.cancel();
-          leg.reofferLater = Timer(offerWait, () {
+          leg.reofferLater = Timer(offerWait * 3, () {
             if (leg.closed || isEnded || leg.remoteSet || leg.gen != gen) return;
             unawaited(_serial(leg, () => _sendOfferNow(leg)));
           });
