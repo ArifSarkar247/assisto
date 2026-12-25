@@ -136,5 +136,66 @@
     "union": true,
     "coco_score": 0.35,
     "person_iou": 1.0
+  },
+  "_doc_behave": "cctv-b (25 Dec): behaviour alerts measured on openly licensed sets by tools/cctvacc/behave (CI, cctv-behave.yml; sources + licences in tools/cctvacc/behave/SOURCES_BEHAVE.md). A label whose measured precision on the HELD-OUT half is below bar_precision stays OFF in the product (enabled false): the alert is never sent and nothing is shown. Numbers: held-out precision / recall [95% Wilson interval].",
+  "behave": {
+    "bar_precision": 0.9,
+    "fight": {
+      "enabled": false,
+      "measured": {
+        "set": "Bus Violence held-out (280 clips) + MEVA 1 camera-hour",
+        "precision": 1.0,
+        "p_ci": [
+          0.832,
+          1.0
+        ],
+        "recall": 0.136,
+        "r_ci": [
+          0.089,
+          0.202
+        ],
+        "meva_false_per_hour": 0.0,
+        "run": "51741304585",
+        "model": "bench only: optical-flow head + X3D-XS head, threshold picked on dev; recall too low to ship"
+      }
+    },
+    "theft_concealment": {
+      "enabled": false,
+      "measured": {
+        "set": "shoplifting held-out (392 clips) + MEVA 1 camera-hour",
+        "precision": 0.818,
+        "p_ci": [
+          0.697,
+          0.898
+        ],
+        "recall": 0.208,
+        "r_ci": [
+          0.16,
+          0.267
+        ],
+        "meva_false_per_hour": 2.0,
+        "run": "51741304585",
+        "model": "bench only: pose head + X3D-XS head, threshold picked on dev"
+      }
+    },
+    "hand_to_pocket": {
+      "enabled": false,
+      "measured": {
+        "set": "shoplifting held-out (392 clips) + MEVA 1 camera-hour",
+        "precision": 0.636,
+        "p_ci": [
+          0.58,
+          0.689
+        ],
+        "recall": 0.866,
+        "r_ci": [
+          0.814,
+          0.905
+        ],
+        "meva_per_hour": 264.0,
+        "run": "51741304585",
+        "note": "hands go to pockets all the time: 264 times per camera-hour on ordinary CCTV"
+      }
+    }
   }
 }

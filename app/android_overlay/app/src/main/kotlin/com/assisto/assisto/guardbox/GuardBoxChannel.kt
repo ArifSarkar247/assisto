@@ -28,7 +28,7 @@ import java.util.concurrent.Executors
  *     dark photo uses thrNight; the same rule + values as the Shop Box
  *     (edge/shopbox/shopbox/night.py), measured on the bitmap scaled for
  *     the model. Without them (older Dart) only `thr` is used.
- *     cctvacc2: optional nightPre ("clahe" | "gamma" | "none") / claheClip /
+ *     cctvacc2: optional nightPre ("clahe" | "blur_clahe" | "gamma" | "none") / claheClip /
  *     claheTiles / gammaTarget — a night bitmap is enhanced before the model
  *     with the SAME integer / double maths as night.py enhance().
  *                                        normalised 0..1, COCO class 0 only
@@ -142,15 +142,16 @@ object GuardBoxChannel {
     /** cctvacc2: night.py enhance() — new luma Y' (CLAHE or gamma), then each
      *  channel c -> min(255, floor(c * (Y'+1) / (Y+1) + 0.5)). In place. */
     private fun enhanceNight(px: IntArray, w: Int, h: Int, rule: NightRule) {
-        if (rule.pre != "clahe" && rule.pre != "gamma") return
+        if (rule.pre != "clahe" && rule.pre != "gamma" && rule.pre != "blur_clahe") return
         if (w < 1 || h < 1 || px.size < w * h) return
+        if (rule.pre == "blur_clahe") boxBlur3(px, w, h)
         val n = w * h
         val y = IntArray(n)
         for (i in 0 until n) {
             val c = px[i]
             y[i] = (299 * ((c shr 16) and 0xff) + 587 * ((c shr 8) and 0xff) + 114 * (c and 0xff) + 500) / 1000
         }
-        val y2 = if (rule.pre == "clahe") clahe(y, w, h, rule.clip, maxOf(1, rule.tiles))
+        val y2 = if (rule.pre != "gamma") clahe(y, w, h, rule.clip, maxOf(1, rule.tiles))
                  else gammaCurve(y, rule.gammaTarget)
         for (i in 0 until n) {
             val c = px[i]
@@ -159,6 +160,23 @@ object GuardBoxChannel {
             val g = minOf(255, Math.floor(((c shr 8) and 0xff) * k + 0.5).toInt())
             val b = minOf(255, Math.floor((c and 0xff) * k + 0.5).toInt())
             px[i] = (c and -0x1000000) or (r shl 16) or (g shl 8) or b
+        }
+    }
+
+    /** cctv-b: night.py box_blur3 — 3 x 3 box blur per channel, edges
+     *  replicated, (sum + 4) / 9 (integer). In place. */
+    private fun boxBlur3(px: IntArray, w: Int, h: Int) {
+        val src = px.copyOf(w * h)
+        for (y in 0 until h) for (x in 0 until w) {
+            var r = 0; var g = 0; var b = 0
+            for (dy in -1..1) for (dx in -1..1) {
+                val yy = minOf(h - 1, maxOf(0, y + dy))
+                val xx = minOf(w - 1, maxOf(0, x + dx))
+                val c = src[yy * w + xx]
+                r += (c shr 16) and 0xff; g += (c shr 8) and 0xff; b += c and 0xff
+            }
+            px[y * w + x] = (src[y * w + x] and -0x1000000) or
+                (((r + 4) / 9) shl 16) or (((g + 4) / 9) shl 8) or ((b + 4) / 9)
         }
     }
 
