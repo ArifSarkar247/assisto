@@ -940,7 +940,12 @@ class GroupCallController extends ChangeNotifier {
     final data = (p['data'] is Map)
         ? (p['data'] as Map).cast<String, dynamic>()
         : const <String, dynamic>{};
-    await _onSignal(leg, kind, data);
+    // netswitch (e2e 51750713061: an answer reached E 11 s late, the leg hit
+    // the server's 20 s connect deadline): every signal of every leg went
+    // through ONE awaited chain, so leg 13's answer waited behind leg 12's
+    // whole offer -> answer -> ICE work. Order per leg is kept by [_serial]
+    // (enqueued right here, in arrival order); legs never wait for each other.
+    unawaited(_onSignal(leg, kind, data));
   }
 
   Future<void> _onSignal(_Leg leg, String kind, Map<String, dynamic> data) =>
@@ -965,8 +970,12 @@ class GroupCallController extends ChangeNotifier {
         try {
           final ans = await media.acceptOffer(leg.callId, _sdp(data));
           leg.remoteSet = true;
-          await signaling.signal(leg.callId, 'answer', {...ans, 'g': g});
-          _log('answer ${leg.callId} g=$g');
+          // netswitch: the answer's POST no longer holds this leg's queued
+          // ICE candidates (the offerer drops an answer of an older g)
+          unawaited(signaling
+              .signal(leg.callId, 'answer', {...ans, 'g': g})
+              .then((_) => _log('answer ${leg.callId} g=$g'),
+                  onError: (Object e) => callLog('group_call#11', e)));
           await _flush(leg);
         } catch (e) {
           callLog('group_call#11', e);
