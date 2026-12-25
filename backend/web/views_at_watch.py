@@ -77,6 +77,11 @@ def phone_page(request, token):
             escalate_at__isnull=False, alerted=False)[:30]:
         if (ev.data or {}).get("false_alarm"):
             continue
+        # rows-3-11 (privacy): the contact's web page lists exactly what the
+        # app's timeline does for them — never the owner's own test alarm,
+        # a silent "online" ping or an event nobody was told about.
+        if not atv.family_sees(ev):
+            continue
         lab = KIND_LABELS.get(ev.kind, (ev.kind, ev.kind))
         evloc = atv.best_location(phone, eng, ev) if ev.lat is not None else None
         rows.append({

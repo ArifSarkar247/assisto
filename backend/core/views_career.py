@@ -215,3 +215,66 @@ class InterviewFeedbackView(APIView):
         if out is None:
             return Response({"detail": "unknown_question"}, status=404)
         return Response(out)
+
+
+# ---- mock07: job alerts (owner mockup 07_job_alerts; core/career_alerts.py)
+_ALERT_ERRORS = {
+    "alerts_limit": ("একসাথে সর্বোচ্চ ৫টি খোঁজে সতর্কতা চালু রাখা যায়। আগে একটি বন্ধ করুন।",
+                     "Up to 5 searches can have alerts on at once. Turn one off first."),
+    "searches_limit": ("সর্বোচ্চ ২০টি খোঁজ সেভ রাখা যায়। পুরনো একটি মুছুন।",
+                       "You can keep up to 20 saved searches. Delete an old one."),
+    "q_required": ("আগে পদের নাম বা দক্ষতা লিখুন।", "Write a job title or skill first."),
+}
+
+
+def _alert_error(request, code):
+    bn, en = _ALERT_ERRORS.get(code, ("ঠিক হয়নি।", "That did not work."))
+    return Response({"detail": pick(req_lang(request), bn, en), "error": code}, status=400)
+
+
+class JobAlertsView(APIView):
+    """GET  career/alerts            the user's saved searches + alert state + prefs
+    POST career/alerts {q, loc, freq} a new saved search with its alert ON"""
+
+    def get(self, request):
+        from . import career_alerts as A
+        return _off(request) or Response(A.list_alerts(request.user))
+
+    def post(self, request):
+        from . import career_alerts as A
+        off = _off(request)
+        if off:
+            return off
+        d = request.data or {}
+        try:
+            row = A.create_search(request.user, d.get("q"), d.get("loc", ""), str(d.get("freq") or "daily"))
+        except ValueError as e:
+            return _alert_error(request, str(e))
+        return Response(row, status=201)
+
+
+class JobAlertView(APIView):
+    """PATCH career/alerts/<id> {alert?: bool, freq?: daily|weekly} — owner only."""
+
+    def patch(self, request, pk):
+        from . import career_alerts as A
+        off = _off(request)
+        if off:
+            return off
+        d = request.data or {}
+        alert = d.get("alert") if isinstance(d.get("alert"), bool) else None
+        freq = d.get("freq") if d.get("freq") in A.FREQS else None
+        try:
+            return Response(A.set_alert(request.user, int(pk), alert=alert, freq=freq))
+        except LookupError:
+            return Response({"detail": "not_found"}, status=404)
+        except ValueError as e:
+            return _alert_error(request, str(e))
+
+
+class JobAlertPrefsView(APIView):
+    """POST career/alerts/prefs {deadline_remind?: bool, quiet?: bool}"""
+
+    def post(self, request):
+        from . import career_alerts as A
+        return _off(request) or Response(A.set_prefs(request.user, request.data or {}))

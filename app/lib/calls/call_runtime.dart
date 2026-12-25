@@ -209,7 +209,18 @@ class CallRuntime with WidgetsBindingObserver {
 
   /// A foreground FCM ring (PushService routes it here instead of drawing a
   /// notification while we are on screen).
-  void onPushRing(PushPayload p) => onIncoming({
+  void onPushRing(PushPayload p) {
+    // rows-3-11 (privacy): a ring sent with the callee's "show preview" off
+    // names nobody (lock screen). The app is open, so the ringing screen
+    // asks the server who is calling instead of showing a blank name.
+    if (p.callerName.isEmpty && p.data['preview'] == '0') {
+      unawaited(checkIncoming());
+      return;
+    }
+    _ringFromPush(p);
+  }
+
+  void _ringFromPush(PushPayload p) => onIncoming({
         'call_id': p.callId,
         'caller_name': p.callerName,
         'caller_photo': p.callerPhoto,

@@ -10111,7 +10111,7 @@
   "caCheckData": "Who your data is shared with and why",
   "caCheckPrice": "Price-increase terms and advance notice",
   "caDeeperTitle": "Deeper AI analysis",
-  "caDeeperBody": "A clause-by-clause read of the full contract needs an AI key the owner can add in Integrations. The rule-based analysis above works fully without a key.",
+  "caDeeperBody": "Tap for a clause-by-clause AI read in plain words — from pasted text or a PDF that has text. You see the credit price first; a cut answer is never charged. Photos and scanned pages (OCR) cannot be read yet — paste their text instead. Not legal advice.",
   "caDisclaimer": "This is not legal advice. It only flags common risk clauses; consult a lawyer or professional before deciding.",
   "caUntitled": "Untitled",
   "caSaved": "Analysis saved",
@@ -40257,6 +40257,104 @@
   "@rmd2MoonNote": {
     "description": "p3faith (Ramadan tracker / Quran)"
   },
+  "rmd2InRamadanOfficial": "Ramadan (official dates): {start} – {end}",
+  "@rmd2InRamadanOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "rmd2NextRamadanOfficial": "Next Ramadan (official): {start} – {end}",
+  "@rmd2NextRamadanOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "rmd2OfficialNote": "Official date announced by the National Moon Sighting Committee.",
+  "@rmd2OfficialNote": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)"
+  },
+  "mbOfficialMatchLine": "Govt. price ({source}, {date}): {range} {unit} — {name}",
+  "@mbOfficialMatchLine": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "officialSourceDate": "Source: {source}, {date}",
+  "@officialSourceDate": {
+    "description": "019 TCB/DAM: the source + date line under every official price shown",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "p2CeRateOfficial": "Official price · Source: {source}, {date}",
+  "@p2CeRateOfficial": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "p2CeRateOfficialStale": "Official price · Source: {source}, {date} — may be old",
+  "@p2CeRateOfficialStale": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caAiWorking": "Reading your contract…",
+  "@caAiWorking": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)"
+  },
+  "caAiRun": "Deeper AI read · {credits} credits",
+  "@caAiRun": {
+    "description": "vision-3-5-8 (official Ramadan dates / official prices / contract AI)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
   "rmd2MethodIfb": "Islamic Foundation Bangladesh method: sehri ends 3 minutes before dawn (Subh-e-Sadiq), iftar is 3 minutes after sunset. These are calculated times — if your district's Islamic Foundation timetable differs, follow it.",
   "@rmd2MethodIfb": {
     "description": "p3faith (Ramadan tracker / Quran)"
@@ -51679,6 +51777,8 @@
   "@adGateNotNow": {
     "description": "adcontrol rewarded gate"
   },
+  "adGateNoAd": "Continue without the ad",
+  "@adGateNoAd": {"description": "owner 017: safety-related features always work without the ad"},
   "adGateWhatTrain": "to see this train's live location",
   "@adGateWhatTrain": {
     "description": "adcontrol rewarded gate"
@@ -53612,7 +53712,7 @@
   "@bpMePhoneShown": {
     "description": "gap-quranblood (17 Nov): Blood Me tab: phone visibility row (public)"
   },
-  "bpMePhoneShownSub": "Anyone in Assisto who searches your blood group near you can see and call it. Tap to hide it.",
+  "bpMePhoneShownSub": "Only a family whose request you said \"I can donate\" to can see and call it. Tap to hide it.",
   "@bpMePhoneShownSub": {
     "description": "gap-quranblood (17 Nov): Blood Me tab: phone visibility row sub (public)"
   },
@@ -53628,7 +53728,7 @@
   "@bpPhonePublicConfirmTitle": {
     "description": "gap-quranblood (17 Nov): Blood: confirm making the number public"
   },
-  "bpPhonePublicConfirmBody": "Anyone in Assisto who searches your blood group near you will see your number and can call or SMS you — including people you do not know. You can hide it again any time from the \"Me as donor\" tab.",
+  "bpPhonePublicConfirmBody": "Only a family whose blood request you answer with \"I can donate\" will see your number and can call or SMS you. Nobody sees it in the donor search. You can hide it again any time from the \"Me as donor\" tab.",
   "@bpPhonePublicConfirmBody": {
     "description": "gap-quranblood (17 Nov): Blood: confirm making the number public (who sees it)"
   },
@@ -53640,7 +53740,7 @@
   "@bpPhoneKeepPrivate": {
     "description": "gap-quranblood (17 Nov): Blood: keep the number private"
   },
-  "bpPhonePublicWhoSub": "Off (recommended): people message you in the app. On: anyone searching your group nearby sees your number.",
+  "bpPhonePublicWhoSub": "Off (recommended): people message you in the app. On: only a family whose request you answer with \"I can donate\" sees your number.",
   "@bpPhonePublicWhoSub": {
     "description": "gap-quranblood (17 Nov): Blood setup: phone switch sub-line (who sees it)"
   },
@@ -55922,6 +56022,15 @@
   "dlkEmptyBody": "No other phone is linked. Link one to read and send your My Circle messages on both — they stay end-to-end encrypted.",
   "dlkThisPhone": "This phone",
   "dlkUnnamedPhone": "Phone",
+  "dlkListHeader": "Linked phones ({n})",
+  "@dlkListHeader": {"placeholders": {"n": {"type": "String"}}},
+  "dlkLinkedAgo": "Linked {ago}",
+  "@dlkLinkedAgo": {"placeholders": {"ago": {"type": "String"}}},
+  "dlkActiveNow": "Active now",
+  "dlkHowTitle": "How to link a phone",
+  "dlkHow1": "On the other phone, install and open Assisto.",
+  "dlkHow2": "On its sign-in page, tap “Link to my main phone”.",
+  "dlkHow3": "Here, tap “Link a device” above and scan the code it shows.",
   "cm29CvSaveFailed": "CV not saved — no or weak internet. Nothing you typed is lost; tap Try again when you are online.",
   "cm29InterviewFailed": "Your answer could not be sent — no or weak internet. Your answer is kept; tap Try again.",
   "cm29AiAgain": "Try AI feedback again",
@@ -56002,5 +56111,1683 @@
   "dzFoodProtein": "Protein",
   "dzFoodFat": "Fat",
   "dzFoodCarb": "Carbs",
-  "dzBkPickServiceHint": "Choose a service to see the free times."
+  "dzBkPickServiceHint": "Choose a service to see the free times.",
+  "amkGuideSafety": "Stay safe: check the goods before you pay, and never send money in advance by bKash or Nagad. The seller is responsible for the goods and their quality; Assisto only connects you. If something is wrong, tap Report — you can also complain to the consumer rights hotline 16121.",
+  "svfTitle": "Seller verification",
+  "svfSteps": "4 steps",
+  "svfNid": "National ID",
+  "svfNidSub": "Photo of both sides",
+  "svfTrade": "Trade licence",
+  "svfTradeSub": "Photo — camera or gallery",
+  "svfShop": "Live shop photo",
+  "svfShopSub": "Taken now, with the signboard",
+  "svfWallet": "Match bKash / Nagad number",
+  "svfWalletSub": "A number in your own name",
+  "svfDone": "Done",
+  "svfInReview": "In review",
+  "svfRedo": "Redo",
+  "svfWaitSms": "Waiting for SMS",
+  "svfBuyersSee": "Once verified, buyers see:",
+  "svfBadge": "Verified seller",
+  "svfPrivacy": "Documents are used only to verify you. Buyers never see them. Deleted {days} days after review. Answer within 48 hours.",
+  "@svfPrivacy": {"placeholders": {"days": {"type": "Object"}}},
+  "svfNextNid": "Next: national ID",
+  "svfNextTrade": "Next: trade licence",
+  "svfNextShop": "Next: shop photo",
+  "svfNextWallet": "Next: bKash / Nagad number",
+  "svfAllSent": "All steps sent — you will be told when they are checked.",
+  "svfVerifiedNow": "You are a verified seller.",
+  "svfNidFront": "Front side",
+  "svfNidBack": "Back side",
+  "svfTakePhoto": "Take photo",
+  "svfFromGallery": "From gallery",
+  "svfSend": "Send",
+  "svfNidHow": "Take a clear photo of each side. Only the Assisto owner sees it, to check you.",
+  "svfTradeHow": "A clear photo of your trade licence (the whole page).",
+  "svfShopHow": "Stand outside and take the photo now — the signboard must show. Gallery photos are not accepted.",
+  "svfWalletHow": "A code is sent by SMS to this number. Type it here to prove the number is yours.",
+  "svfNumber": "Number (01…)",
+  "svfSendCode": "Send code",
+  "svfCode": "6-digit code",
+  "svfConfirm": "Confirm",
+  "svfCodeSent": "Code sent to the number ending {last4}.",
+  "@svfCodeSent": {"placeholders": {"last4": {"type": "Object"}}},
+  "svfNoSms": "SMS checking is not connected yet. Your number is saved; this step waits until it is — it is never marked done without the code.",
+  "svfDeleteAll": "Delete my documents",
+  "svfDeleteAsk": "Delete every document and the number now? The verified badge goes too.",
+  "svfDeleteYes": "Delete now",
+  "svfDeleted": "Your documents were deleted.",
+  "svfCancel": "Cancel",
+  "svfSent": "Sent — the owner will check it.",
+  "svfEntry": "Get the verified badge",
+  "svfEntrySub": "{n} of 4 steps done",
+  "@svfEntrySub": {"placeholders": {"n": {"type": "Object"}}},
+  "svfReason": "Reason: {note}",
+  "@svfReason": {"placeholders": {"note": {"type": "Object"}}},
+  "ofcTitle": "Offer codes",
+  "ofcLive": "Live",
+  "ofcExpired": "Expired",
+  "ofcStopped": "Stopped",
+  "ofcResults": "Results (from your ledger)",
+  "ofcOrders": "Orders",
+  "ofcSales": "Sales",
+  "ofcDiscount": "Discount given",
+  "ofcCount": "{n}",
+  "@ofcCount": {"placeholders": {"n": {"type": "Object"}}},
+  "ofcWhichPost": "Which post brought them",
+  "ofcHonest": "Only orders where the code was entered are counted. No guessed numbers.",
+  "ofcNew": "New offer code",
+  "ofcChFacebook": "Facebook post",
+  "ofcChWhatsapp": "WhatsApp status",
+  "ofcChInstagram": "Instagram post",
+  "ofcChSms": "SMS message",
+  "ofcChPoster": "Poster or leaflet",
+  "ofcChOther": "Other",
+  "ofcCodeLine": "Code {code}",
+  "@ofcCodeLine": {"placeholders": {"code": {"type": "Object"}}},
+  "ofcEmptyTitle": "No offer codes yet",
+  "ofcEmptyBody": "Make a code like SHEET50, put it in your post, and see how many orders each post brings.",
+  "ofcFormCode": "Code (capital letters and digits)",
+  "ofcFormFlat": "Taka off",
+  "ofcFormPercent": "Percent off",
+  "ofcFormAmount": "Discount",
+  "ofcFormMin": "Only for orders over (taka, optional)",
+  "ofcFormUntil": "Valid until",
+  "ofcFormNoEnd": "No end date",
+  "ofcFormOnce": "Once per customer",
+  "ofcFormWhere": "Where will you post it?",
+  "ofcFormPostTitle": "Post name (optional)",
+  "ofcSave": "Make code",
+  "ofcAddPost": "Add another post",
+  "ofcAddPostHow": "Each post gets its own code (like {code}-WA), so you see which post sold.",
+  "@ofcAddPostHow": {"placeholders": {"code": {"type": "Object"}}},
+  "ofcStop": "Stop code",
+  "ofcCopied": "Code copied",
+  "ofcNoOrdersYet": "No orders with this code yet.",
+  "ofcTill": "Offer code",
+  "ofcApply": "Apply",
+  "ofcApplied": "{code}: {amount} off",
+  "@ofcApplied": {"placeholders": {"code": {"type": "Object"}, "amount": {"type": "Object"}}},
+  "ofcRemove": "Remove",
+  "ofcNeedPhone": "Customer phone (this code is once per customer)",
+  "ofcMoreCodes": "Other codes",
+  "svfOptional": "Optional",
+  "svfLicenceBadge": "Licence verified",
+  "svfTradeOptionalNote": "Optional — gives an extra \"Licence verified\" badge.",
+  "vaWtTitle": "Test the wake word",
+  "vaWtSayNow": "Now say: “Hey Assisto”",
+  "vaWtTry": "Try {n} of {total}",
+  "@vaWtTry": {"placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "vaWtHeard": "Heard",
+  "vaWtMissed": "Missed",
+  "vaWtDistance": "Distance",
+  "vaWtMeters": "{m} m",
+  "@vaWtMeters": {"placeholders": {"m": {"type": "String"}}},
+  "vaWtDistanceHint": "Distance from the phone. Tap to change.",
+  "vaWtTip": "Next, put the phone on a table and say it from 2 m away with the fan or TV on. Many misses? Raise \"sensitivity\" in settings.",
+  "vaWtPrivacy": "Test audio stays on this phone and is never sent anywhere.",
+  "vaWtStop": "Stop test",
+  "vaWtResultTitle": "Heard {heard} of {total}",
+  "@vaWtResultTitle": {"placeholders": {"heard": {"type": "String"}, "total": {"type": "String"}}},
+  "vaWtResultGood": "Works well. Next, try from 2 m away with the fan or TV on.",
+  "vaWtResultOk": "A few misses. Say it a little louder, or raise \"sensitivity\" in settings.",
+  "vaWtResultBad": "Many misses. Raise \"sensitivity\", come closer, and check that nothing covers the microphone.",
+  "vaWtAgain": "Test again",
+  "vaWtDone": "Done",
+  "vaWtNeedsOn": "Turn on “Hey Assisto” first, then test it here.",
+  "vaWtBackToSettings": "Back to settings",
+  "vaWtPaused": "The test goes on by itself when it listens again.",
+  "vaWtOpen": "Test the wake word",
+  "vaWtLast": "Last test: heard {heard} of {total} from {m} m",
+  "@vaWtLast": {"placeholders": {"heard": {"type": "String"}, "total": {"type": "String"}, "m": {"type": "String"}}},
+  "vaWhOpen": "Wake history",
+  "vaWhTitle": "Wake history",
+  "vaWhTimes": "{n}×",
+  "@vaWhTimes": {"placeholders": {"n": {"type": "String"}}},
+  "vaWhWokeToday": "Woke today",
+  "vaWhMaybeWrong": "Maybe wrong",
+  "vaWhBattery": "Battery (est.)",
+  "vaWhBatteryHow": "An estimate, not a measurement: it listened about {time} today, and on-device listening costs about 0.4% battery per hour on most phones. Yours may differ.",
+  "@vaWhBatteryHow": {"placeholders": {"time": {"type": "String"}}},
+  "vaWhHoursMinutes": "{h} h {m} min",
+  "@vaWhHoursMinutes": {"placeholders": {"h": {"type": "String"}, "m": {"type": "String"}}},
+  "vaWhMinutes": "{m} min",
+  "@vaWhMinutes": {"placeholders": {"m": {"type": "String"}}},
+  "vaWhToday": "Today",
+  "vaWhYesterday": "Yesterday",
+  "vaWhSaid": "You said → \"{said}\"",
+  "@vaWhSaid": {"placeholders": {"said": {"type": "String"}}},
+  "vaWhDoneCall": "(you called)",
+  "vaWhDoneAlarm": "(alarm set)",
+  "vaWhDoneTimer": "(timer set)",
+  "vaWhNothing": "Woke but heard nothing — maybe the TV",
+  "vaWhNotMe": "I didn't say it",
+  "vaWhYesMe": "Yes, me",
+  "vaWhMarkedNotMe": "You didn't say it — the phone will wake a little less for sounds like this.",
+  "vaWhMarkedMe": "You said it, but nothing came after. Say your request right after the beep.",
+  "vaWhPrivacy": "Only the time and your request are kept — never a recording. Deleted after 7 days. \"I didn't say it\" teaches the phone to wake less for that sound.",
+  "vaWhClear": "Clear history",
+  "vaWhClearTitle": "Clear the wake history?",
+  "vaWhClearBody": "The list of wake-ups and what you said is deleted from this phone. Your sensitivity stays as it is.",
+  "vaWhCleared": "Wake history cleared",
+  "vaWhEmpty": "No wake-ups in the last 7 days",
+  "vaWhEmptyBody": "When “Hey Assisto” wakes up, the time and your request show here.",
+  "vaWhCancel": "Cancel",
+  "faHistory": "Ledger history",
+  "faHistoryIntro": "{family} — everyone sees this same list. Even a removed entry stays here.",
+  "@faHistoryIntro": {"placeholders": {"family": {"type": "String"}}},
+  "faHistoryPrivacy": "Only members of this family see it. Someone who leaves loses access at once; their old entries stay, with their name.",
+  "faHistToday": "Today",
+  "faHistYesterday": "Yesterday",
+  "faHistYou": "You",
+  "faHistAdded": "{name} added",
+  "@faHistAdded": {"placeholders": {"name": {"type": "String"}}},
+  "faHistEdited": "{name} changed",
+  "@faHistEdited": {"placeholders": {"name": {"type": "String"}}},
+  "faHistRemoved": "{name} removed",
+  "@faHistRemoved": {"placeholders": {"name": {"type": "String"}}},
+  "faHistItemPaid": "{item} {amount} — paid by {payer}",
+  "@faHistItemPaid": {"placeholders": {"item": {"type": "String"}, "amount": {"type": "String"}, "payer": {"type": "String"}}},
+  "faHistItemWritten": "{item} {amount} (written by {name})",
+  "@faHistItemWritten": {"placeholders": {"item": {"type": "String"}, "amount": {"type": "String"}, "name": {"type": "String"}}},
+  "faHistWas": "Before: {old}",
+  "@faHistWas": {"placeholders": {"old": {"type": "String"}}},
+  "faHistSettledTo": "Paid {name} back {amount}",
+  "@faHistSettledTo": {"placeholders": {"name": {"type": "String"}, "amount": {"type": "String"}}},
+  "faHistSettledToYou": "Paid you back {amount}",
+  "@faHistSettledToYou": {"placeholders": {"amount": {"type": "String"}}},
+  "faHistGoalGift": "Gave {amount} to \"{goal}\"",
+  "@faHistGoalGift": {"placeholders": {"amount": {"type": "String"}, "goal": {"type": "String"}}},
+  "faHistEmpty": "Nothing here yet",
+  "faHistEmptySub": "Every spend, change, delete and pay-back in this family's ledger will be listed here, with who did it and when.",
+  "faHistNotCounted": "Removed — not counted in the totals",
+  "faAddedBy": "Added by {name}",
+  "@faAddedBy": {"placeholders": {"name": {"type": "String"}}},
+  "cdrEntry": "Hikvision / Dahua on this Wi-Fi — no cloud account",
+  "cdrScanTitle": "Add a DVR / NVR",
+  "cdrSearching": "Searching your Wi-Fi…",
+  "cdrSearchingOn": "Searching your Wi-Fi… ({net})",
+  "@cdrSearchingOn": {"placeholders": {"net": {"type": "String"}}},
+  "cdrFound": "Found {n}",
+  "@cdrFound": {"placeholders": {"n": {"type": "String"}}},
+  "cdrNothingFound": "Nothing found on this Wi-Fi yet. Check that the DVR is on, then search deeper or type its IP.",
+  "cdrSearchDeeper": "Search deeper (about 10 seconds)",
+  "cdrNotOnWifi": "This phone is not on Wi-Fi. Join the same Wi-Fi as the DVR, then search again.",
+  "cdrSearchAgain": "Search again",
+  "cdrUnknownCamera": "Unknown camera (ONVIF)",
+  "cdrBrandUnknown": "brand not detected",
+  "cdrNotActivatedShort": "not activated yet",
+  "cdrNoCloud": "No Hik-Connect or DMSS account needed. This phone talks to your DVR directly.",
+  "cdrGatewayLine": "The phone must be on the same Wi-Fi as the DVR. To watch from outside, keep an old phone on a charger at home as the \"gateway\".",
+  "cdrTypeIp": "Can't find it? Type the IP",
+  "cdrIpLabel": "DVR address (IP)",
+  "cdrIpHint": "For example 192.168.0.64",
+  "cdrIpBad": "Type an address like 192.168.0.64",
+  "cdrNext": "Next",
+  "cdrCancel": "Cancel",
+  "cdrOnPhone": "Already on this phone",
+  "cdrOnPhoneSub": "{n} cameras · opens straight from the DVR",
+  "@cdrOnPhoneSub": {"placeholders": {"n": {"type": "String"}}},
+  "cdrUser": "Username",
+  "cdrPass": "DVR password",
+  "cdrShowPass": "Show password",
+  "cdrPassLocal": "The password stays locked on this phone. It never goes to Assisto servers.",
+  "cdrConnect": "Show the cameras",
+  "cdrWhich": "Which cameras? ({n} picked)",
+  "@cdrWhich": {"placeholders": {"n": {"type": "String"}}},
+  "cdrCh": "Ch {no} · {name}",
+  "@cdrCh": {"placeholders": {"no": {"type": "String"}, "name": {"type": "String"}}},
+  "cdrChNoName": "Ch {no}",
+  "@cdrChNoName": {"placeholders": {"no": {"type": "String"}}},
+  "cdrNoSignal": "No signal",
+  "cdrCostLine": "Your plan includes {included} cameras. Each extra one costs {cost} credits per {days} days.",
+  "@cdrCostLine": {"placeholders": {"included": {"type": "String"}, "cost": {"type": "String"}, "days": {"type": "String"}}},
+  "cdrAddN": "Add {n} cameras",
+  "@cdrAddN": {"placeholders": {"n": {"type": "String"}}},
+  "cdrPickOne": "Pick at least one camera.",
+  "cdrAdding": "Adding {done} of {n}…",
+  "@cdrAdding": {"placeholders": {"done": {"type": "String"}, "n": {"type": "String"}}},
+  "cdrErrWrongPass": "Wrong username or password.",
+  "cdrErrWrongPassLeft": "Wrong username or password. The DVR allows {n} more tries.",
+  "@cdrErrWrongPassLeft": {"placeholders": {"n": {"type": "String"}}},
+  "cdrErrLocked": "Too many wrong passwords: the DVR has locked logins for a while. Wait, then try again.",
+  "cdrErrLockedFor": "Too many wrong passwords: the DVR has locked logins. Try again in {min} minutes.",
+  "@cdrErrLockedFor": {"placeholders": {"min": {"type": "String"}}},
+  "cdrErrFirmware": "This DVR's software is too old for a direct link. Update the DVR's firmware, or use its brand cloud instead.",
+  "cdrErrApiOff": "The DVR's network API is switched off. On the DVR: Configuration → Network → Advanced → turn on ISAPI (Hikvision) or CGI (Dahua).",
+  "cdrErrNotOnWifi": "That address is not on the Wi-Fi this phone is on. Join the DVR's Wi-Fi first.",
+  "cdrErrOffline": "Nothing answers at that address. Check that the DVR is on and its cable is in.",
+  "cdrErrNotHikDahua": "This is not a Hikvision or Dahua recorder. Add it as an IP camera instead.",
+  "cdrErrNotActivated": "This DVR was never activated. Set its password once on the DVR screen, then try again.",
+  "cdrErrNoChannels": "The DVR answered but lists no camera.",
+  "cdrErrGeneric": "Could not talk to the DVR. Try again.",
+  "cdrResultTitle": "Check result",
+  "cdrLiveN": "{n} cameras are live",
+  "@cdrLiveN": {"placeholders": {"n": {"type": "String"}}},
+  "cdrLiveNone": "No camera sent a picture",
+  "cdrChkVideo": "Video opens",
+  "cdrChkVideoSub": "{ok} of {n} cameras sent a picture",
+  "@cdrChkVideoSub": {"placeholders": {"ok": {"type": "String"}, "n": {"type": "String"}}},
+  "cdrChkLight": "Light stream for the grid",
+  "cdrChkLightOk": "Small stream — {n} at once on little data",
+  "@cdrChkLightOk": {"placeholders": {"n": {"type": "String"}}},
+  "cdrChkLightNo": "Some cameras have no small stream, so they use more data",
+  "cdrChkAlerts": "DVR motion alerts",
+  "cdrChkAlertsOn": "On — the DVR sends its alerts to Assisto, which checks for a person or vehicle",
+  "cdrChkAlertsNo": "Not from this DVR yet — the gateway phone checks the pictures instead",
+  "cdrChkPlayback": "Playback",
+  "cdrChkPlaybackSub": "Recordings stay on the DVR's hard disk. Playing them in Assisto is not ready yet.",
+  "cdrChkOutside": "Watching from outside",
+  "cdrChkOutsideOk": "The gateway phone at home is on",
+  "cdrChkOutsideNo": "Needs a gateway phone at home — not set up yet",
+  "cdrOutsideHowTitle": "Watch from outside",
+  "cdrOutsideHowBody": "Keep an old Android phone at home on the same Wi-Fi, on a charger. In Home & shop watchman, open this place and tap \"Connect gateway\". That phone then carries the alerts and the pictures when you are away.",
+  "cdrClose": "Close",
+  "cdrOpenCameras": "Open cameras",
+  "lgcEntry": "If I stop responding",
+  "lgcEntrySub": "Your nominees get only what you chose — after a long silence, with 2 people's yes",
+  "lgcRuleTitle": "If I stop responding",
+  "lgcAsk": "After how long without any activity in Assisto should these steps start?",
+  "lgcDays": "{n} days",
+  "@lgcDays": {"placeholders": {"n": {"type": "String"}}},
+  "lgcWhatFirst": "What happens first",
+  "lgcDay": "Day {n}",
+  "@lgcDay": {"placeholders": {"n": {"type": "String"}}},
+  "lgcStepPush": "A notification on your phone and an email: \"Are you OK?\"",
+  "lgcStepSms": "An SMS and a call",
+  "lgcStepSmsOnly": "An SMS (calls are not available yet)",
+  "lgcStepSmsOffGateway": "SMS and call: skipped for now — the SMS service is not set up yet. The notification and email still go.",
+  "lgcStepSmsOffCost": "SMS and call: skipped for now — they are not included in the price yet. The notification and email still go.",
+  "lgcStepTrusted": "We ask your 2 trusted people",
+  "lgcStepFinal": "After both say yes: a {n}-day wait, then your nominees can view only the parts you chose. Opening the app once cancels it.",
+  "@lgcStepFinal": {"placeholders": {"n": {"type": "String"}}},
+  "lgcTwoPeople": "Needs 2 people to agree",
+  "lgcTwoNames": "{a} and {b} — both must say yes",
+  "@lgcTwoNames": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}},
+  "lgcTwoPick": "Pick 2 people from My Circle — both must say yes",
+  "lgcTwoAlways": "Always on — it never opens with one person's word",
+  "lgcChoose": "Choose",
+  "lgcPickTitle": "Pick 2 trusted people",
+  "lgcPickNone": "No one in My Circle yet. Add family in My Circle first.",
+  "lgcPickCount": "{n} of 2 picked",
+  "@lgcPickCount": {"placeholders": {"n": {"type": "String"}}},
+  "lgcDone": "Done",
+  "lgcNominees": "Nominees",
+  "lgcNomineesSub": "{names} — each sees only the parts you chose for them",
+  "@lgcNomineesSub": {"placeholders": {"names": {"type": "String"}}},
+  "lgcNoNominee": "No nominee yet. Add one first.",
+  "lgcAddNominee": "Add a nominee",
+  "lgcNeverSilent": "Never opens on its own or silently. You are told at every step.",
+  "lgcSave": "Save",
+  "lgcSaved": "Saved. The rule is on.",
+  "lgcTurnOff": "Turn the rule off",
+  "lgcTurnedOff": "The rule is off.",
+  "lgcIsOn": "The rule is on",
+  "lgcErrNominee": "Add at least one nominee first.",
+  "lgcErrTwo": "Pick exactly 2 trusted people.",
+  "lgcErrGeneric": "Could not save. Check the internet and try again.",
+  "lgcLoadFail": "Could not load. Check the internet and try again.",
+  "lgcRetry": "Try again",
+  "lgcRunningTitle": "Your rule has started",
+  "lgcRunningBody": "You did not open Assisto for a long time, so the steps began. Tap below to stop them now.",
+  "lgcImHere": "I'm here — stop it",
+  "lgcStopped": "Stopped. Nothing was opened.",
+  "lgcSharedTitle": "{name}'s shared info",
+  "@lgcSharedTitle": {"placeholders": {"name": {"type": "String"}}},
+  "lgcSharedListTitle": "Shared with you",
+  "lgcNamedYou": "Named you as nominee",
+  "lgcOpenedOn": "Opened on {date} — after the {days}-day wait and confirmation by {n} people.",
+  "@lgcOpenedOn": {"placeholders": {"date": {"type": "String"}, "days": {"type": "String"}, "n": {"type": "String"}}},
+  "lgcOpenedForYou": "Opened for you",
+  "lgcNotOpened": "Not opened",
+  "lgcNotShared": "Not shared",
+  "lgcSubEmergency": "Blood group, medicines, emergency contacts",
+  "lgcSubDocuments": "List only — names and dates, no files",
+  "lgcSubAccounts": "Names and types only — never numbers or PINs",
+  "lgcSubInsurance": "Insurance details",
+  "lgcSubWishes": "A letter written for you",
+  "lgcPasswords": "Passwords",
+  "lgcChats": "Chats & photos",
+  "lgcViewOnly": "View only — nothing can be changed. Every opening is recorded.",
+  "lgcNothingShared": "Nothing is shared with you.",
+  "lgcViewEmpty": "Nothing was saved here.",
+  "lgcBlood": "Blood group",
+  "lgcAllergies": "Allergies",
+  "lgcMedicines": "Medicines",
+  "lgcConditions": "Health conditions",
+  "lgcContacts": "Emergency contacts",
+  "lgcExpires": "Expires {date}",
+  "@lgcExpires": {"placeholders": {"date": {"type": "String"}}},
+  "lgcRevoked": "This was closed by its owner.",
+  "twS1Title": "Add a tracker",
+  "twStepOf": "Step {n} of {total}",
+  "@twStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "twContinue": "Continue",
+  "twS1Hero": "Set it up yourself in about 10 minutes",
+  "twS1HeroBody": "Pick your tracker below. Only models we have tested with Assisto are listed.",
+  "twS1Supported": "Supported trackers",
+  "twSpecLine": "GPS · {network} · {form}",
+  "@twSpecLine": {
+    "placeholders": {
+      "network": {
+        "type": "String"
+      },
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "twFormBikeCar": "bike / car",
+  "twFormCar": "car",
+  "twFormPortable": "portable",
+  "twStatusTesting": "Testing",
+  "twStatusEarly": "Early testing",
+  "twStatusComing": "Coming",
+  "twEarlyLine": "Early testing — setup works, not yet tried on a real unit",
+  "twItag": "iTag Bluetooth tag",
+  "twOtherModel": "Another model, or not sure",
+  "twOtherModelSub": "Pair it by its ID; we find the right settings",
+  "twTestingMeans": "\"Testing\" = it works with Assisto in our tests; we are still checking it on more roads and SIMs.",
+  "twS2Title": "Your tracker",
+  "twS2Need": "What you need",
+  "twNeedSim": "A SIM with a data pack",
+  "twNeedSimSub": "GP, Robi, Airtel, Banglalink or Teletalk — put it in the tracker before you start",
+  "twNeedPower": "Tracker connected to power",
+  "twNeedPowerSub": "The light should blink",
+  "twNeedId": "The tracker ID (on the label)",
+  "twNeedId10": "SinoTrack: the 10-digit ID, not the 15-digit IMEI",
+  "twNeedImei": "The 15-digit IMEI on the label or the box",
+  "twS3Title": "Tracker ID",
+  "twScan": "Scan the barcode",
+  "twScanTitle": "Point the camera at the label's barcode",
+  "twScanHint": "Hold the phone steady, about a hand away. Barcode or QR both work.",
+  "twScanNoCamera": "The camera did not open. Type the ID instead.",
+  "twScanNoId": "That code has no tracker ID for this model. Type it instead.",
+  "twOrType": "or type it",
+  "twIdHelper10": "10 digits for SinoTrack — checked as you type",
+  "twIdHelper15": "15 digits — checked as you type",
+  "twIdCount10": "{count} of 10 digits",
+  "@twIdCount10": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twIdCount15": "{count} of 15 digits",
+  "@twIdCount15": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "twIdIsImei": "That is the 15-digit IMEI. SinoTrack needs the 10-digit ID next to \"ID\" on the label.",
+  "twIdBadCheck": "One digit looks wrong — the last digit does not match. Check the label again.",
+  "twIdWhere10": "Where is it? On the tracker's label, next to \"ID\". The long 15-digit IMEI is a different number — a common mistake.",
+  "twIdWhere15": "Where is it? On the tracker's label or box, next to \"IMEI\" — 15 digits.",
+  "twS4Title": "The tracker's SIM",
+  "twS4Which": "Which SIM is in the tracker?",
+  "twOpGp": "Grameenphone",
+  "twOpGpShort": "GP",
+  "twOpRobi": "Robi",
+  "twOpAirtel": "Airtel",
+  "twOpBanglalink": "Banglalink",
+  "twOpTeletalk": "Teletalk",
+  "twApnWillUse": "Internet setting (APN) for this SIM: {apn} ({op})",
+  "@twApnWillUse": {
+    "placeholders": {
+      "apn": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSimLabel": "The tracker SIM's phone number",
+  "twSimHelper": "We send the setup SMS to this number",
+  "twSimBad": "Enter an 11-digit mobile number, like 01700000000",
+  "twSimMismatch": "This number looks like a {op} number. If the SIM was moved to another operator, keep your choice.",
+  "@twSimMismatch": {
+    "placeholders": {
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSimNeeds": "This SIM needs: no PIN lock, a data pack (about 12–20 MB a month) and a little balance for the \"OK\" replies.",
+  "twS5Title": "Send the setup SMS",
+  "twSmsIntro": "{count} short messages, in order. Each button opens your SMS app with the message ready — you only tap Send. Wait for the \"{reply}\" reply before the next one.",
+  "@twSmsIntro": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "twSmsApn": "Internet (APN)",
+  "twSmsServer": "Assisto server",
+  "twSmsGprs": "Turn on GPRS",
+  "twSmsInterval": "Update every 10 seconds",
+  "twSmsReset": "Start setup mode",
+  "twSmsSent": "Sent",
+  "twSmsOpen": "Open SMS app",
+  "twSmsNoApp": "No SMS app opened. The message is copied — paste it in a new SMS to the tracker's number.",
+  "twSmsNever": "Assisto never reads or sends SMS by itself.",
+  "twSmsAllSent": "I sent them — next",
+  "twApnUsed": "APN used: {apn} ({op})",
+  "@twApnUsed": {
+    "placeholders": {
+      "apn": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twServerDns": "Server address: {host} (our own name)",
+  "@twServerDns": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "twServerIp": "Server address: {host} (IP)",
+  "@twServerIp": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "twPwChanged": "Changed the tracker's password?",
+  "twPwTitle": "Tracker password",
+  "twPwLabel": "Password",
+  "twPwDefault": "The factory password is {pw}. If you never changed it, leave it.",
+  "@twPwDefault": {
+    "placeholders": {
+      "pw": {
+        "type": "String"
+      }
+    }
+  },
+  "twPwNoDefault": "This model has no password by default. Enter one only if you set it.",
+  "twPwSave": "Use this password",
+  "twS6Title": "Connecting…",
+  "twWaitLine": "Waiting for the first location from your tracker",
+  "twWaitBody": "Usually 1–5 minutes after the last SMS; the first GPS fix outdoors can take up to 5 more. Pairing stays open for 10 minutes.",
+  "twWaitConnectedNoFix": "Tracker connected — waiting for its GPS position",
+  "twWaitConnectedNoFixBody": "It reached our server. Take it outdoors under open sky; the first position usually comes within 5 minutes.",
+  "twWaitExpired": "The 10 minutes are over and the tracker has not connected",
+  "twWaitExpiredBody": "Check the list below, then tap Try again — it opens pairing for 10 more minutes.",
+  "twWaitCheck": "While you wait, check",
+  "twChkSky": "Tracker is outdoors or near a window",
+  "twChkSkySub": "GPS needs open sky the first time",
+  "twChkData": "SIM has balance and a data pack",
+  "twChkOk": "Each SMS got an \"OK\" reply",
+  "twChkOkSub": "Most missed: the last one ({sms})",
+  "@twChkOkSub": {
+    "placeholders": {
+      "sms": {
+        "type": "String"
+      }
+    }
+  },
+  "twChkPower": "Power: red to +, black to ground, yellow to the key line",
+  "twGetHelp": "Not connecting? Get help",
+  "twS7Title": "Tracker connected",
+  "twDoneTitle": "Your vehicle is on the map",
+  "twDoneBody": "First location received · setup took {minutes} min · {model} · {op}",
+  "@twDoneBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      }
+    }
+  },
+  "twSeeLive": "See it live",
+  "twShareFamily": "Share with family",
+  "twNextIfYouWant": "Next, if you want",
+  "twNextGeofence": "Safe area alert (geofence)",
+  "twNextSpeed": "Speed alert",
+  "twHelpTitle": "Tracker help",
+  "twHelpAsk": "Ask Assisto — it knows your tracker",
+  "twHelpAskBody": "Your model, SIM, APN and the tracker's current status are already written in the question, so it walks you through the fix.",
+  "twHelpAskBtn": "Ask in chat",
+  "twHelpCommon": "Common problems",
+  "twProbGeneral": "It is not connecting",
+  "twProbNoOk": "No \"OK\" reply to the SMS",
+  "twProbOffline": "Connected once, then offline",
+  "twProbFar": "Location is far from the vehicle",
+  "twProbPassword": "Forgot the tracker password",
+  "twFixNoOk1": "Check the number: it must be the number of the SIM inside the tracker, not your own.",
+  "twFixNoOk2": "The tracker SIM needs a little balance to send the reply SMS.",
+  "twFixNoOk3": "The tracker must be on (the light blinks). Wait 2 minutes after power-on, then send again.",
+  "twFixNoOk4": "If you changed the tracker password, enter it on the SMS step — the messages carry it.",
+  "twFixOffline1": "Check the data pack on the tracker SIM — it may have expired.",
+  "twFixOffline2": "Turn off the SIM PIN lock (put the SIM in a phone to do it).",
+  "twFixOffline3": "Send the last setup SMS again; check the power wire is tight.",
+  "twFixFar1": "Indoors the tracker may report a rough mobile-tower position. Take it outside for 5 minutes.",
+  "twFixFar2": "Fit it with the label side facing up to the sky, not under metal.",
+  "twFixFar3": "If it stays far for an hour outdoors, ask in chat — the unit may be faulty.",
+  "twFixPw2": "Try the factory password first; most trackers are never changed.",
+  "twFixPw3": "If it was changed and nobody knows it, the seller can reset the tracker — talk to a person below.",
+  "twHelpPerson": "Still stuck? Talk to a person",
+  "twHelpPersonBody": "A person helps with hard cases (a broken unit, wiring). Chat answers most problems at once.",
+  "twUnknown": "not known",
+  "twChatDraft": "Help me set up my GPS tracker. Model: {model}. SIM: {op} (APN {apn}). Server address in the setup SMS: {server}. Status now: {state}. Problem: {problem}. Tell me step by step what to check and fix.",
+  "@twChatDraft": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "op": {
+        "type": "String"
+      },
+      "apn": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "mk07ApplyTitle": "Apply by email",
+  "mk07ApplyDeadline": "Deadline {date}",
+  "@mk07ApplyDeadline": {"description": "mock07/mock20", "placeholders": {"date": {"type": "String"}}},
+  "mk07ApplyTo": "To",
+  "mk07ApplySubject": "Subject",
+  "mk07ApplyLetter": "Letter",
+  "mk07ApplyPolish": "AI polish",
+  "mk07ApplyPolished": "AI polished the letter — read it once before sending.",
+  "mk07CvAttachLine": "Your CV · {size} KB · will be attached",
+  "@mk07CvAttachLine": {"description": "mock07/mock20", "placeholders": {"size": {"type": "String"}}},
+  "mk07CvPreparing": "Preparing your CV PDF…",
+  "mk07CvNoneTitle": "No CV yet",
+  "mk07CvNone": "The email goes without a CV. Make one in 5 minutes and it is attached by itself next time.",
+  "mk07CvMake": "Make my CV",
+  "mk07CvFailedTitle": "CV PDF not ready",
+  "mk07CvFailed": "A network or server problem. The email can still go — attach your CV yourself.",
+  "mk07ApplyNoteGmail": "Assisto sends nothing itself. Your Gmail opens with everything filled in — you press \"Send\".",
+  "mk07ApplyNoteApp": "Assisto sends nothing itself. Your email app opens with everything filled in — you press \"Send\".",
+  "mk07ApplyOpenGmail": "Open in Gmail",
+  "mk07ApplyOpenApp": "Open in email app",
+  "mk07ApplyNoEmailApp": "No email app was found on this phone. The letter is copied — install Gmail, or share the CV PDF and paste the letter.",
+  "mk07ShareCv": "Share CV PDF",
+  "mk07AlertsTitle": "Job alerts",
+  "mk07PreviewTime": "9:00 AM",
+  "mk07NewJobsTitle": "{count} new {what} jobs",
+  "@mk07NewJobsTitle": {"description": "mock07/mock20", "placeholders": {"count": {"type": "String"}, "what": {"type": "String"}}},
+  "mk07PreviewBody": "One closes on {date}",
+  "@mk07PreviewBody": {"description": "mock07/mock20", "placeholders": {"date": {"type": "String"}}},
+  "mk07PreviewCaption": "This is how the notification will look",
+  "mk07MySearches": "My searches",
+  "mk07New": "+ New",
+  "mk07AnyPlace": "anywhere",
+  "mk07FreqDaily": "Every day at 9 AM",
+  "mk07FreqWeekly": "Once a week, Friday",
+  "mk07NewToday": "{count} new today",
+  "@mk07NewToday": {"description": "mock07/mock20", "placeholders": {"count": {"type": "String"}}},
+  "mk07LastChecked": "checked {when}",
+  "@mk07LastChecked": {"description": "mock07/mock20", "placeholders": {"when": {"type": "String"}}},
+  "mk07Today": "today {time}",
+  "@mk07Today": {"description": "mock07/mock20", "placeholders": {"time": {"type": "String"}}},
+  "mk07NotChecked": "first check within the hour",
+  "mk07SourceFailed": "sources could not be read last time",
+  "mk07Off": "Off",
+  "mk07DeadlineRemind": "Remind me before the deadline",
+  "mk07DeadlineRemindSub": "3 days before and on the last day",
+  "mk07Quiet": "Quiet time",
+  "mk07QuietSub": "No notifications 10 PM – 8 AM",
+  "mk07SourcesNote": "Only approved sources: companies' own job boards, RSS and official job APIs. Every job shows its source.",
+  "mk07Empty": "No saved searches yet. Add one — we will tell you when new jobs come.",
+  "mk07AddTitle": "New job alert",
+  "mk07HowOften": "How often to check",
+  "mk07SearchNow": "Search now",
+  "mk07AlertOnToast": "Alert on — we will tell you when new jobs come.",
+  "mk07AlertOffToast": "Alert off",
+  "mk07AlertMe": "Alert me",
+  "mk20Deadline": "Deadline: {date}",
+  "@mk20Deadline": {"description": "mock07/mock20", "placeholders": {"date": {"type": "String"}}},
+  "mk20DeadlineTrackHint": "Deadline: {date} — track it and the reminder is set for this date",
+  "@mk20DeadlineTrackHint": {"description": "mock07/mock20", "placeholders": {"date": {"type": "String"}}},
+  "mk20LinkOnly": "Shows only the title, organisation, city and deadline; the full post opens on ReliefWeb.",
+  "ltCourseTitle": "Language course",
+  "@ltCourseTitle": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltPathTitle": "{course} {level}",
+  "@ltPathTitle": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"course": {"type": "String"}, "level": {"type": "String"}}},
+  "ltRetry": "Try again",
+  "@ltRetry": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLevelProgress": "{done} of {total} lessons done",
+  "@ltLevelProgress": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "ltStreakDays": "{n}-day streak",
+  "@ltStreakDays": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}}},
+  "ltGoalToday": "Today {today}/{goal} cards",
+  "@ltGoalToday": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"today": {"type": "String"}, "goal": {"type": "String"}}},
+  "ltFreeLeft": "{n} free lessons left today",
+  "@ltFreeLeft": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}}},
+  "ltUnitN": "Unit {n} · {title}",
+  "@ltUnitN": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "title": {"type": "String"}}},
+  "ltLessonSub": "{kind} · {n} cards",
+  "@ltLessonSub": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"kind": {"type": "String"}, "n": {"type": "String"}}},
+  "ltUnitTest": "Unit test",
+  "@ltUnitTest": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestSub": "{n} questions · pass mark {pct}%",
+  "@ltTestSub": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "pct": {"type": "String"}}},
+  "ltTestPassed": "Passed · best {pct}%",
+  "@ltTestPassed": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"pct": {"type": "String"}}},
+  "ltStateDone": "Done",
+  "@ltStateDone": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStateNow": "Open now",
+  "@ltStateNow": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStateLocked": "Locked",
+  "@ltStateLocked": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLockedHint": "Finish the step before this one first. Lessons open one after another.",
+  "@ltLockedHint": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStart": "Start",
+  "@ltStart": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltContinue": "Continue",
+  "@ltContinue": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltHonestLine": "Your progress is checked by the server: a card counts only when you chose the right meaning, typed it and said it; a test counts only when you answered it yourself in time.",
+  "@ltHonestLine": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindLetters": "Letters and sounds",
+  "@ltKindLetters": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindVocab": "Words",
+  "@ltKindVocab": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindPhrases": "Phrases",
+  "@ltKindPhrases": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindSentences": "Sentences",
+  "@ltKindSentences": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindGrammar": "Grammar",
+  "@ltKindGrammar": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindReading": "Reading",
+  "@ltKindReading": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindListening": "Listening",
+  "@ltKindListening": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindWriting": "Writing",
+  "@ltKindWriting": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltKindSpeaking": "Speaking",
+  "@ltKindSpeaking": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltNoVoice": "This phone has no German voice yet. Install it in the speech settings.",
+  "@ltNoVoice": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltDailyLimit": "Today's free lessons are done. Review and tests stay free; new lessons open again tomorrow, or every day with Premium.",
+  "@ltDailyLimit": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLocked": "This step is not open yet. Finish the steps before it first.",
+  "@ltLocked": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltNotReady": "This level is not ready yet. It opens only when every lesson and test is complete and checked.",
+  "@ltNotReady": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltFeatureOff": "Language courses are switched off right now.",
+  "@ltFeatureOff": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLoadFailed": "Could not load. Check the internet and try again.",
+  "@ltLoadFailed": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStepOf": "Step {n} of {total}",
+  "@ltStepOf": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltBackToPath": "Back to the course",
+  "@ltBackToPath": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltGrammarInBangla": "Explained in Bangla",
+  "@ltGrammarInBangla": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltListen": "Listen",
+  "@ltListen": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSlow": "Slow",
+  "@ltSlow": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltShowMeaning": "Show meaning",
+  "@ltShowMeaning": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltHideMeaning": "Hide meaning",
+  "@ltHideMeaning": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltListenFirst": "Listen to the conversation first, then read along if you need to.",
+  "@ltListenFirst": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltPlayDialogue": "Play conversation",
+  "@ltPlayDialogue": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltShowText": "Show text",
+  "@ltShowText": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltHideText": "Hide text",
+  "@ltHideText": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStartPractice": "Start practice",
+  "@ltStartPractice": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltCardOf": "Card {n} of {total}",
+  "@ltCardOf": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltAutoChecked": "Checked by the automatic checks; a human teacher review is still to come.",
+  "@ltAutoChecked": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypeLetter": "Letter",
+  "@ltTypeLetter": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypeSound": "Sound",
+  "@ltTypeSound": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypeWord": "Word",
+  "@ltTypeWord": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypePhrase": "Phrase",
+  "@ltTypePhrase": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypeSentence": "Sentence",
+  "@ltTypeSentence": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltGenderM": "der · masculine",
+  "@ltGenderM": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltGenderF": "die · feminine",
+  "@ltGenderF": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltGenderN": "das · neuter",
+  "@ltGenderN": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltPluralOnly": "plural only",
+  "@ltPluralOnly": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltHiddenWhileWriting": "Hidden while you write it",
+  "@ltHiddenWhileWriting": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltPlural": "Plural: {plural}",
+  "@ltPlural": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"plural": {"type": "String"}}},
+  "ltSayBn": "Sounds like: {pron}",
+  "@ltSayBn": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"pron": {"type": "String"}}},
+  "ltBangla": "Bangla",
+  "@ltBangla": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltEnglish": "English",
+  "@ltEnglish": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWrite": "Write",
+  "@ltWrite": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltHoldToSpeak": "Hold and say it",
+  "@ltHoldToSpeak": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltNoGermanSpeech": "My phone cannot hear German (speaking will be marked not checked)",
+  "@ltNoGermanSpeech": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSpeakNotChecked": "Speaking was not checked on this card — your progress shows this honestly.",
+  "@ltSpeakNotChecked": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWriteFromMemory": "Listen, then type it from memory (the word is hidden).",
+  "@ltWriteFromMemory": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTypeHint": "Type in German",
+  "@ltTypeHint": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltCheck": "Check",
+  "@ltCheck": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltExample": "Example",
+  "@ltExample": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltListenExample": "Listen to the example",
+  "@ltListenExample": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltQuickCheck": "Quick check: what does it mean?",
+  "@ltQuickCheck": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTryAgain": "Not this one — look at the meaning again and try once more.",
+  "@ltTryAgain": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltNext": "Next",
+  "@ltNext": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltFinishCardFirst": "Meaning, write and speak first",
+  "@ltFinishCardFirst": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSaidWell": "Well said!",
+  "@ltSaidWell": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSayAgain": "Say it again — listen in slow mode first.",
+  "@ltSayAgain": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltPronEstimate": "Estimate from what the phone heard — not a sound-by-sound analysis.",
+  "@ltPronEstimate": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWriteExact": "Exactly right!",
+  "@ltWriteExact": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWriteUmlaut": "Accepted. Real spelling: {target}",
+  "@ltWriteUmlaut": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"target": {"type": "String"}}},
+  "ltWriteCapital": "Accepted. Watch the capital letters: {target}",
+  "@ltWriteCapital": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"target": {"type": "String"}}},
+  "ltWriteAlmost": "Almost — check one or two letters.",
+  "@ltWriteAlmost": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWriteWrong": "Not yet. Listen again and try once more.",
+  "@ltWriteWrong": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStepMeaning": "Meaning chosen right",
+  "@ltStepMeaning": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStepWrite": "Written right",
+  "@ltStepWrite": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStepSpeak": "Said it clearly enough",
+  "@ltStepSpeak": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStepSpeakSkipped": "Speaking not checked (phone cannot hear German)",
+  "@ltStepSpeakSkipped": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltExercise": "Exercise",
+  "@ltExercise": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltRight": "Right!",
+  "@ltRight": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWrongAnswer": "Not right. Answer: {right}",
+  "@ltWrongAnswer": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"right": {"type": "String"}}},
+  "ltWriteTask": "Writing task",
+  "@ltWriteTask": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSpeakTask": "Speaking task",
+  "@ltSpeakTask": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSpokenHere": "What the phone heard appears here (you can correct it)",
+  "@ltSpokenHere": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWriteHere": "Write your answer in German",
+  "@ltWriteHere": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTaskPassed": "Done — you covered the points.",
+  "@ltTaskPassed": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTaskNotYet": "Not yet — add the points that are still open.",
+  "@ltTaskNotYet": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltWordsCount": "{n} words (at least {min})",
+  "@ltWordsCount": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "min": {"type": "String"}}},
+  "ltModelAnswer": "Model answer",
+  "@ltModelAnswer": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLessonDone": "Lesson complete!",
+  "@ltLessonDone": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLessonNotDone": "Lesson not finished yet",
+  "@ltLessonNotDone": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltCardsPassed": "{n} of {total} cards passed",
+  "@ltCardsPassed": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltExercisesRight": "{n} of {total} exercises right on the first try",
+  "@ltExercisesRight": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltSpeakUncheckedN": "{n} cards: speaking not checked",
+  "@ltSpeakUncheckedN": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}}},
+  "ltRedoExercises": "Do the exercises again",
+  "@ltRedoExercises": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltFinishAllCards": "Finish every card and exercise to complete the lesson.",
+  "@ltFinishAllCards": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTrue": "It's true",
+  "@ltTrue": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltFalse": "It's false",
+  "@ltFalse": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltOrderHint": "Tap the words in the right order",
+  "@ltOrderHint": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltGapHint": "The missing word",
+  "@ltGapHint": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltUmlautHint": "No ä ö ü ß on the keyboard? ae oe ue ss also work.",
+  "@ltUmlautHint": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltUnitTestOf": "Test: {title}",
+  "@ltUnitTestOf": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"title": {"type": "String"}}},
+  "ltUnansweredWarn": "{n} questions have no answer. Unanswered questions count as wrong.",
+  "@ltUnansweredWarn": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}}},
+  "ltKeepAnswering": "Keep answering",
+  "@ltKeepAnswering": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSubmitAnyway": "Submit anyway",
+  "@ltSubmitAnyway": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltQuestionOf": "Question {n} of {total}",
+  "@ltQuestionOf": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltBack": "Back",
+  "@ltBack": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSubmit": "Submit",
+  "@ltSubmit": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSkippedWrong": "Skipped questions count as wrong. The server marks the test.",
+  "@ltSkippedWrong": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestIntroTitle": "Unit test",
+  "@ltTestIntroTitle": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestRule1": "Answer every question yourself — the server marks it.",
+  "@ltTestRule1": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestRule2": "30 minutes. A test sent in a few seconds, or late, is not counted.",
+  "@ltTestRule2": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestRule3": "Pass mark 60%. You can try again; every try is kept.",
+  "@ltTestRule3": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltStartTest": "Start the test",
+  "@ltStartTest": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltScorePct": "{pct}%",
+  "@ltScorePct": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"pct": {"type": "String"}}},
+  "ltScoreOf": "{score} of {total} right",
+  "@ltScoreOf": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"score": {"type": "String"}, "total": {"type": "String"}}},
+  "ltNotCountedFast": "Not counted: sent too fast to be a real try. Take the test again calmly.",
+  "@ltNotCountedFast": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltNotCountedLate": "Not counted: sent after the time limit.",
+  "@ltNotCountedLate": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestPassedMsg": "Passed! The next unit is open.",
+  "@ltTestPassedMsg": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltTestFailedMsg": "Not passed yet — you need {pct}%. Review the red questions and try again.",
+  "@ltTestFailedMsg": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"pct": {"type": "String"}}},
+  "ltQuestionN": "Question {n}",
+  "@ltQuestionN": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"n": {"type": "String"}}},
+  "ltRightAnswer": "Right answer: {answer}",
+  "@ltRightAnswer": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"answer": {"type": "String"}}},
+  "ltTryTestAgain": "Take the test again",
+  "@ltTryTestAgain": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltSayWord": "Now say: {word}",
+  "@ltSayWord": {"description": "lpteach: teaching engine (course path, lesson card, unit test)", "placeholders": {"word": {"type": "String"}}},
+  "ltLevelPremium": "This level is part of Premium. The first level stays free with a daily lesson.",
+  "@ltLevelPremium": {"description": "lpteach: teaching engine (course path, lesson card, unit test)"},
+  "ltLevels": "Levels",
+  "@ltLevels": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStateOpen": "open",
+  "@ltLevelStateOpen": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStatePremium": "Premium",
+  "@ltLevelStatePremium": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelStateNotReady": "not ready yet",
+  "@ltLevelStateNotReady": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltLevelPremiumNote": "{level} is part of Premium: every lesson, unit test and the practice exam of {level} and the higher levels. A1 stays free with a daily lesson.",
+  "@ltLevelPremiumNote": {"description": "lpteach: full level ladder (owner inbox 014)", "placeholders": {"level": {"type": "String"}}},
+  "ltLevelNotReadyNote": "{level} is not ready yet. A level opens only when every lesson, test and its practice exam are complete and checked.",
+  "@ltLevelNotReadyNote": {"description": "lpteach: full level ladder (owner inbox 014)", "placeholders": {"level": {"type": "String"}}},
+  "ltLevelLegend": "🔒 Premium · ⏳ not ready yet (opens only when complete and checked)",
+  "@ltLevelLegend": {"description": "lpteach: full level ladder (owner inbox 014)"},
+  "ltReviewTitle": "Review · {n} due",
+  "@ltReviewTitle": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltReviewDueN": "Review ({n})",
+  "@ltReviewDueN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltReviewNothingDue": "Nothing to review right now",
+  "@ltReviewNothingDue": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltReviewHow": "Cards you learned come back after 1, 2, 4, 7, 15, 30 and 60 days. A wrong answer brings the card back today.",
+  "@ltReviewHow": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltReviewDone": "{n} cards reviewed",
+  "@ltReviewDone": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltPracticeMistakes": "Practise mistakes",
+  "@ltPracticeMistakes": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltPracticeMistakesN": "Practise these {n} cards now",
+  "@ltPracticeMistakesN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltMistakesTitle": "Mistakes notebook",
+  "@ltMistakesTitle": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltMistakesN": "Mistakes ({n})",
+  "@ltMistakesN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltMistakesEmpty": "No mistakes to fix — well done!",
+  "@ltMistakesEmpty": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltMistakesHow": "Every card you got wrong stays here until you get it right 3 reviews in a row.",
+  "@ltMistakesHow": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltMistakeMeaning": "Wrong meaning chosen",
+  "@ltMistakeMeaning": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltMistakeWrite": "You wrote",
+  "@ltMistakeWrite": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltMistakeSpeak": "The phone heard",
+  "@ltMistakeSpeak": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltFixesLeft": "Right in a row: {n} of {total}",
+  "@ltFixesLeft": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}, "total": {"type": "String"}}},
+  "ltPracticeExam": "Practice exam",
+  "@ltPracticeExam": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltExamHow": "Four parts, each with its own timer. Pass mark {pct}% overall. Writing and speaking are scored by rules (an estimate).",
+  "@ltExamHow": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"pct": {"type": "String"}}},
+  "ltExamTotal": "Total {pct}% · pass mark {pass}%",
+  "@ltExamTotal": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"pct": {"type": "String"}, "pass": {"type": "String"}}},
+  "ltExamLocked": "Opens after you pass every unit test of this level.",
+  "@ltExamLocked": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltExamOpenSub": "Listening, reading, writing, speaking",
+  "@ltExamOpenSub": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltExamFreeLeft": "Free plan: {n} part left this week",
+  "@ltExamFreeLeft": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltExamWeekUsed": "This week's free exam part is used. Next week it opens again, or every part now with Premium.",
+  "@ltExamWeekUsed": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltExamModuleSub": "{min} min · {parts} parts · {q} questions",
+  "@ltExamModuleSub": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"min": {"type": "String"}, "parts": {"type": "String"}, "q": {"type": "String"}}},
+  "ltExamPassed": "Practice exam passed!",
+  "@ltExamPassed": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltPracticeCertificate": "Get the practice certificate",
+  "@ltPracticeCertificate": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltExamLeaveWarn": "Leaving now submits your answers. Unanswered questions count as wrong.",
+  "@ltExamLeaveWarn": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltTimeLeft": "{m}:{s}",
+  "@ltTimeLeft": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"m": {"type": "String"}, "s": {"type": "String"}}},
+  "ltPartN": "Part {n}",
+  "@ltPartN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltTaskPoints": "Task: {n} of {max} points",
+  "@ltTaskPoints": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}, "max": {"type": "String"}}},
+  "ltEstimateNote": "Rule-based estimate: points covered and length — not a teacher's mark.",
+  "@ltEstimateNote": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltBackToExam": "Back to the exam",
+  "@ltBackToExam": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltGoalTitle": "Daily goal and streak",
+  "@ltGoalTitle": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltGoalMet": "Today's goal done!",
+  "@ltGoalMet": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltGoalLeft": "{n} more cards for today's goal",
+  "@ltGoalLeft": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltBestStreak": "Best: {n} days",
+  "@ltBestStreak": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltLast7Days": "Last 7 days",
+  "@ltLast7Days": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltChooseGoal": "Your daily goal",
+  "@ltChooseGoal": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltGoalCards": "{n} cards",
+  "@ltGoalCards": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltGoalHow": "Only cards the server checked count — a day counts for the streak when you reach the goal.",
+  "@ltGoalHow": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)"},
+  "ltLearnedN": "{n} learned",
+  "@ltLearnedN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "ltDueN": "{n} due",
+  "@ltDueN": {"description": "lpteach: review, mistakes notebook, practice exam, daily goal (mockups 60-63)", "placeholders": {"n": {"type": "String"}}},
+  "mtpTitle": "My rider points",
+  "@mtpTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpPoints": "{n} points",
+  "@mtpPoints": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpMonth": "+{n} this month",
+  "@mtpMonth": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpThanks": "Your true updates help other riders see where the train is. Thank you!",
+  "@mtpThanks": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRate": "{points} points = {credits} AI credits",
+  "@mtpRate": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpRedeem": "Redeem for credits",
+  "@mtpRedeem": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRedeemNeed": "You can redeem once you have {n} points.",
+  "@mtpRedeemNeed": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpRedeemDone": "{credits} AI credits added",
+  "@mtpRedeemDone": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpHowTitle": "How you earned them",
+  "@mtpHowTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpLive": "{train} — live share",
+  "@mtpLive": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "train": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpCheckin": "Station check-in (confirmed)",
+  "@mtpCheckin": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpText": "16318 reply shared",
+  "@mtpText": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpNotCounted": "Check-in not counted",
+  "@mtpNotCounted": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpNotCountedFar": "Too far from the station, nobody confirmed",
+  "@mtpNotCountedFar": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpRedeemRow": "Redeemed for {credits} AI credits",
+  "@mtpRedeemRow": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpEarlier": "Points for a confirmed report",
+  "@mtpEarlier": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpDurHm": "{h} h {m} min",
+  "@mtpDurHm": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpDurM": "{m} min",
+  "@mtpDurM": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpEmpty": "No points yet. Share live from the train or check in at a station — when another rider confirms it, you get points.",
+  "@mtpEmpty": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpTrust": "Points only for confirmed, true updates. No points for fake locations. Other riders never see your name.",
+  "@mtpTrust": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtpOpenSub": "Points for true train updates",
+  "@mtpOpenSub": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "maoGps": "As of {time} · GPS from {n} riders",
+  "@maoGps": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "maoGpsOne": "As of {time} · GPS from 1 rider",
+  "@maoGpsOne": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoCell": "As of {time} · riders' mobile towers",
+  "@maoCell": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoCheckin": "As of {time} · a station report",
+  "@maoCheckin": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoText": "As of {time} · a shared 16318 reply or post",
+  "@maoText": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "maoPredicted": "Estimate · the usual delay on this day, not live",
+  "@maoPredicted": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "maoTimetable": "Estimate · the official timetable, not live",
+  "@maoTimetable": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "trAtStationTime": "At {station}: {time}",
+  "@trAtStationTime": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsEditing": "{n} people editing together",
+  "@mtsEditing": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsDays": "{n} days",
+  "@mtsDays": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsDayOne": "1 day",
+  "@mtsDayOne": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsChanged": "{name} changed: {what}",
+  "@mtsChanged": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsAdded": "{name} added: {what}",
+  "@mtsAdded": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsRemoved": "{name} removed: {what}",
+  "@mtsRemoved": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsUndid": "{name} undid a change: {what}",
+  "@mtsUndid": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostAdded": "{name} added a cost: {what}",
+  "@mtsCostAdded": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostRemoved": "{name} removed a cost: {what}",
+  "@mtsCostRemoved": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsUndo": "Undo",
+  "@mtsUndo": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsOk": "OK",
+  "@mtsOk": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsDay": "Day {n} · {date}",
+  "@mtsDay": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsAddedByMe": "Added by me",
+  "@mtsAddedByMe": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddedBy": "Added by {name}",
+  "@mtsAddedBy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsCostTitle": "Cost split",
+  "@mtsCostTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsTotal": "Total",
+  "@mtsTotal": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsEach": "Each",
+  "@mtsEach": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsGets": "{name} gets",
+  "@mtsGets": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mtsYouGet": "You get",
+  "@mtsYouGet": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsSettled": "All settled",
+  "@mtsSettled": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPrivacy": "Only the people you add can see and change this. Every change shows who made it.",
+  "@mtsPrivacy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddPerson": "Add a person",
+  "@mtsAddPerson": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddPersonSub": "Only people in your My Circle can be added.",
+  "@mtsAddPersonSub": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddLine": "Add to plan",
+  "@mtsAddLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsAddCost": "Add a cost",
+  "@mtsAddCost": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsEditLine": "Change this",
+  "@mtsEditLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsDeleteLine": "Remove",
+  "@mtsDeleteLine": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldWhat": "What",
+  "@mtsFieldWhat": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldTime": "Time (24 h, e.g. 07:30)",
+  "@mtsFieldTime": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldDay": "Day",
+  "@mtsFieldDay": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsFieldKind": "Type",
+  "@mtsFieldKind": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindBus": "Bus",
+  "@mtsKindBus": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindTrain": "Train",
+  "@mtsKindTrain": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindLaunch": "Launch",
+  "@mtsKindLaunch": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindAir": "Flight",
+  "@mtsKindAir": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindCar": "Car",
+  "@mtsKindCar": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindHotel": "Hotel",
+  "@mtsKindHotel": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindFood": "Food",
+  "@mtsKindFood": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindBeach": "Beach",
+  "@mtsKindBeach": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindPlace": "Place",
+  "@mtsKindPlace": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsKindOther": "Other",
+  "@mtsKindOther": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsCostLabel": "For what",
+  "@mtsCostLabel": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsCostAmount": "Amount (৳)",
+  "@mtsCostAmount": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPaidBy": "Who paid",
+  "@mtsPaidBy": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsMe": "Me",
+  "@mtsMe": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsSave": "Save",
+  "@mtsSave": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPlanTogether": "Plan together",
+  "@mtsPlanTogether": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsTogetherTitle": "Planned together",
+  "@mtsTogetherTitle": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsNothingYet": "Nothing planned yet. Add the first line — everyone in the plan sees it.",
+  "@mtsNothingYet": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)"
+  },
+  "mtsPeopleN": "{n} people",
+  "@mtsPeopleN": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mtpCapReached": "You have redeemed the most for this month ({n} AI credits). More next month.",
+  "@mtpCapReached": {
+    "description": "mock-01-21 (owner mockups 01 + 21, row 41)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dbcMoreNearbyTip": "More: nearby places and a tip",
+  "dbcLess": "Show less",
+  "dbcQtStepTool": "1. Pick what to do",
+  "dbcQtStepText": "2. Add your text",
+  "dbcVaultAddFirst": "Add your first paper",
+  "dbcVaultRenewTitle": "Needs renewing",
+  "dbcVaultExpiredN": "Expired: {n}",
+  "@dbcVaultExpiredN": {"placeholders": {"n": {"type": "String"}}},
+  "dbcVaultSoonN": "Ending within 90 days: {n}",
+  "@dbcVaultSoonN": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuideSteps": "Steps: {n}",
+  "@dbcGuideSteps": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuidePapers": "Papers: {n}",
+  "@dbcGuidePapers": {"placeholders": {"n": {"type": "String"}}},
+  "dbcGuidePapersReady": "Papers ready: {done} of {total}",
+  "@dbcGuidePapersReady": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "dbcStudentOffline": "No internet — showing what you saw last time. Changes will not save until you are back online.",
+  "dbcToday": "Today",
+  "dbcWedGuestAnswers": "Guest answers ({n} invited)",
+  "@dbcWedGuestAnswers": {"placeholders": {"n": {"type": "String"}}},
+  "dbcWedNextJobs": "Next jobs",
+  "gcvPbEntrySubBrand": "Play back the camera's SD card recording through {brand}",
+  "@gcvPbEntrySubBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbIntroBrand": "Pick a day and an hour. Assisto plays the camera's own recording through {brand}: from its SD card or the recorder's disk.",
+  "@gcvPbIntroBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbFromCloudBrand": "Playing from {brand} cloud storage.",
+  "@gcvPbFromCloudBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNoRecordingBrand": "No recording for this hour. Recordings need an SD card in the camera (or a disk in the recorder) — check in the {app} app that recording is on.",
+  "@gcvPbNoRecordingBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbSdkOnlyBrand": "The camera has recordings for this hour, but they cannot be sent to other apps. Watch them in the {app} app.",
+  "@gcvPbSdkOnlyBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNotConfiguredBrand": "{brand} recordings are not switched on in Assisto yet.",
+  "@gcvPbNotConfiguredBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvPbNetworkBrand": "Could not reach {brand} right now. Check the internet and try again.",
+  "@gcvPbNetworkBrand": {
+    "description": "cctv-a: past clips for a brand other than Imou (EZVIZ / Dahua)",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "gcvClipsKeep2": "Alert clips are kept {hours} hours, or {days} days with Premium AI. Watching never deletes them — only the owner can delete one early. Tap a clip and \"Save to phone\" to keep your own copy.",
+  "@gcvClipsKeep2": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilOwner": "Kept on our server until {time}. Watching does not delete it. Save it to your phone, or delete it now.",
+  "@cgClipKeptUntilOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptUntilViewer": "Kept until {time}. Only the owner can delete it early.",
+  "@cgClipKeptUntilViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cgClipKeptOwner": "Kept on our server until its keep time ends. Watching does not delete it.",
+  "@cgClipKeptOwner": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipKeptViewer": "Kept until its keep time ends. Only the owner can delete it early.",
+  "@cgClipKeptViewer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavePhone": "Save to phone",
+  "@cgClipSavePhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSavedPhone": "Saved to your phone's gallery (Pictures/Assisto).",
+  "@cgClipSavedPhone": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipSaveFailed": "Could not save the clip. Please try again.",
+  "@cgClipSaveFailed": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteServer": "Delete from server",
+  "@cgClipDeleteServer": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteAsk": "Delete this clip from our server now? The photo stays. If you may need it as evidence, save it to your phone first.",
+  "@cgClipDeleteAsk": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteKeep": "Keep it",
+  "@cgClipDeleteKeep": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipDeleteYes": "Delete",
+  "@cgClipDeleteYes": {
+    "description": "cctv-a (owner decision 016): clips kept until expiry or owner delete; save to phone"
+  },
+  "cgClipOwnerDeleted": "The owner deleted this clip from the server. The photo stays.",
+  "@cgClipOwnerDeleted": {
+    "description": "cctv-a: alert card, clip deleted early by the owner"
+  }
 }

@@ -17,12 +17,19 @@
 //   nr3  Offline: the screen with NO network -> honest error + Try again ->
 //        online -> the list; Request release offline -> the internet line,
 //        nothing changed on the server; Bangla 200%: list, add form, sheet
+//   nr4  merge-03-06 (owner yes 24 Dec, mockup 06_legacy_inactivity): the
+//        nominee screen -> "If I stop responding" on the REAL server: default
+//        60 days selected; the SMS/call step shows the server's honest reason
+//        (no SMS gateway / cost not covered on CI) while the free steps are
+//        listed; Save with fewer than 2 trusted people is refused before it
+//        is sent (server rule unchanged); Bangla 200% without layout errors
 import 'dart:io';
 
 import 'package:assisto/api.dart';
 import 'package:assisto/config.dart';
 import 'package:assisto/l10n/app_localizations.dart';
 import 'package:assisto/screens/nominee_screen.dart';
+import 'package:assisto/legacy/legacy_screens.dart';
 import 'package:assisto/widgets/nominee_release_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -173,6 +180,59 @@ Future<void> _confirmDialog(RFlow f, String label) async {
 }
 
 void registerNomineeRow60Flows() {
+  // ------------------------------------------------------------ nr4
+  realityFlow('nr4_legacy_rule_honest_sms_bn', 'Digital inheritance',
+      'If I stop responding (mockup 06): default 60 days from the server; the SMS/call step says honestly why it is skipped (no SMS gateway or cost not covered) while push + email are listed; Save without 2 trusted people refused before sending, server rule unchanged; Bangla 200%',
+      (f) async {
+    await f.home();
+    await _online(f);
+    await _bangla(f);
+    final api = _apiA(f);
+    final before = await f.net(() => api.getJson('/legacy/rule'));
+    if (before['window_days'] != 60 || before['window_default'] != 60) {
+      throw TestFailure('server rule: $before');
+    }
+    final sms = ((before['paid_steps'] as Map)['sms'] as Map);
+    if (sms['on'] == true) throw TestFailure('SMS must stay off on CI (no gateway / no legacy price): $sms');
+    final honest =
+        sms['why'] == 'sms_gateway_not_set' ? _bn.lgcStepSmsOffGateway : _bn.lgcStepSmsOffCost;
+    await f.step('নমিনি পাতা -> সাড়া না দিলে', () async {
+      await _openNominees(f);
+      final row = find.byKey(const ValueKey('nominee-legacy-rule'));
+      await f.scrollToBuilt(row, what: 'If I stop responding row');
+      await f.tap(row, settleSeconds: 3);
+      await f.waitFor(find.byType(LegacyRuleScreen), seconds: 20, what: 'rule page');
+      await f.waitFor(find.text(_bn.lgcAsk), seconds: 20, what: 'the question');
+      final chip = f.tester.widget<ChoiceChip>(find.descendant(
+          of: find.byKey(const ValueKey('lgc-window-60')), matching: find.byType(ChoiceChip)));
+      if (!chip.selected) throw TestFailure('60 days is not the selected default');
+      await f.waitFor(find.text(_bn.lgcStepPush), what: 'free push + email step');
+      await f.waitFor(find.text(honest), what: 'the honest SMS/call line');
+      await f.shot('nr4-rule');
+    });
+    await f.step('৩০ দিন + Save without 2 trusted -> refused, server unchanged', () async {
+      await f.tap(find.byKey(const ValueKey('lgc-window-30')), settleSeconds: 1);
+      await f.tap(find.byKey(const ValueKey('lgc-save')), settleSeconds: 2);
+      await f.waitFor(find.text(_bn.lgcErrTwo), what: 'pick 2 trusted people');
+      final after = await f.net(() => api.getJson('/legacy/rule'));
+      if (after['window_days'] != 60 || after['enabled'] == true) {
+        throw TestFailure('a refused save changed the server: $after');
+      }
+      await f.shot('nr4-refused');
+    });
+    await f.step('Bangla 200%: the rule page', () async {
+      f.tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      try {
+        await f.pumpFor(const Duration(seconds: 2));
+        _noLayoutError(f, 'legacy rule');
+        await f.shot('nr4-200');
+      } finally {
+        f.tester.platformDispatcher.clearTextScaleFactorTestValue();
+      }
+      await f.backToHome();
+    });
+  });
+
   // ------------------------------------------------------------ nr1
   realityFlow('nr1_save_request_grace_cancel', 'Digital inheritance',
       'Add a nominee in Bangla (emergency + final wishes) -> armed, nothing opens; Request release needs a second confirmation -> pending with grace time left, Open now disabled + refused by the server; owner cancels at once -> armed',

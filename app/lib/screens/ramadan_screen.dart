@@ -156,7 +156,8 @@ class _RamadanScreenState extends State<RamadanScreen> {
       _syncAlarms(save: false); // f6: follow the day's new times
       if (code.isNotEmpty) _loadMonth(code);
     } catch (_) {
-      final cached = await RamadanCache.offlineTimes(DateTime.now());
+      // h1-nightly: the server dates rows by the Dhaka day, not the phone's zone
+      final cached = await RamadanCache.offlineTimes(ramadanDhakaToday());
       final at = await RamadanCache.savedAt();
       final month = await RamadanCache.month();
       if (mounted) {
@@ -223,6 +224,14 @@ class _RamadanScreenState extends State<RamadanScreen> {
   // Mirror ramadan._shift_hhmm for the offset previews.
   String _shift(String hhmm, int deltaMin) => ramadanShiftHhmm(hhmm, deltaMin);
 
+  /// vision-5: the official 1 Ramadan (owner-set, moon-sighting committee)
+  /// from /ramadan/times — null while only the estimate exists.
+  DateTime? _officialStart() {
+    final a = _times?['approx_ramadan'];
+    if (a is! Map || a['official'] != true || a['approximate'] != false) return null;
+    return DateTime.tryParse('${a['start'] ?? ''}');
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
@@ -280,8 +289,9 @@ class _RamadanScreenState extends State<RamadanScreen> {
                 ),
                 const SizedBox(height: Gap.md),
 
-                // Ramadan calendar — day N of 30 (user-supplied start).
-                const RamadanCalendar(),
+                // Ramadan calendar — day N of 30 (user-supplied start;
+                // vision-5: else the owner's OFFICIAL start).
+                RamadanCalendar(officialStart: _officialStart()),
                 const SizedBox(height: Gap.md),
 
                 // Fasting tracker (user-marked, local).

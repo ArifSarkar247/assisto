@@ -1,0 +1,17 @@
+{
+  "code": "200",
+  "success": true,
+  "msg": "Operation is successful.",
+  "data": {
+    "records": [
+      {"recordFileName": "/mnt/sd/2027-01-01/001/dav/10/10.30.00-10.35.00[M][0@0][0].dav",
+       "fileLength": 5354930, "channelId": "0", "type": "Event",
+       "beginTime": "2027-01-01 10:30:00", "endTime": "2027-01-01 10:35:00", "streamType": "main"},
+      {"recordFileName": "/mnt/sd/2027-01-01/001/dav/11/11.30.00-12.00.00[R][0@0][0].dav",
+       "fileLength": 31457280, "channelId": "0", "type": "All",
+       "beginTime": "2027-01-01 11:30:00", "endTime": "2027-01-01 12:00:00", "streamType": "main"},
+      {"recordFileName": "/mnt/sd/bad.dav", "fileLength": 0, "channelId": "0",
+       "beginTime": "not a time", "endTime": "2027-01-01 12:00:00"}
+    ]
+  }
+}

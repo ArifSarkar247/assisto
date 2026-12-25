@@ -529,7 +529,12 @@ class _WatchmanAlertsScreenState extends State<WatchmanAlertsScreen> {
                   onPressed: () => _openClip(e),
                 )
               else
-                Text(clipSt == 'viewed' ? t.cgClipWatchedGone : t.gcvClipExpiredGone, // gap-cctv: not always 24 h
+                Text(
+                    clipSt == 'viewed'
+                        ? t.cgClipWatchedGone // an old tombstone (before 24 Dec)
+                        : clipSt == 'deleted'
+                            ? t.cgClipOwnerDeleted // cctv-a: the owner's own delete
+                            : t.gcvClipExpiredGone, // gap-cctv: not always 24 h
                     style: Theme.of(context).textTheme.bodySmall),
             ],
             const SizedBox(height: 8),

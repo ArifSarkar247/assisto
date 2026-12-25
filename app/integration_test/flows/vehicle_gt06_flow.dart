@@ -228,6 +228,11 @@ void registerVehicleGt06Flows() {
       final cta = find.text(f.t.vehPairCta);
       await f.waitFor(cta, what: 'pair button');
       await f.tap(cta.first, settleSeconds: 2);
+      // tracker-wizard: the CTA opens the 7-step wizard; this flow pairs by ID
+      // through "Another model, or not sure" (the same sheet as before).
+      final other = find.byKey(const ValueKey('tw-other-model'));
+      await f.waitFor(other, what: 'wizard: another model / not sure');
+      await f.tap(other, settleSeconds: 2);
       final brand = find.byKey(const ValueKey('veh-brand-concox'));
       await f.waitFor(brand, what: 'Concox brand chip');
       await f.tester.ensureVisible(brand);

@@ -36,28 +36,9 @@ class Cmp {
 }
 
 const cmps = <Cmp>[
-  // 23 — row 14, AI sales assistant
-  Cmp('23_bizsales_home', 'p1_agent_home', 'সেলস সহকারী — মূল পাতা', 'Sales assistant — home'),
-  Cmp('23_bizsales_first_run', 'p1_agent_first_run', 'সেলস সহকারী — প্রথমবার', 'Sales assistant — first run'),
-  Cmp('23_bizsales_inbox', 'p1_agent_inbox', 'সেলস সহকারী — ইনবক্স', 'Sales assistant — inbox'),
-  Cmp('23_bizsales_chat', 'p1_agent_chat', 'সেলস সহকারী — গ্রাহকের চ্যাট', 'Sales assistant — customer chat'),
-  // 24 — row 22, Photo Studio
-  Cmp('24_photo_studio_empty', 'photo_studio_free_empty', 'ফটো স্টুডিও — শুরু', 'Photo Studio — start'),
-  Cmp(
-    '24_photo_studio_enhanced',
-    'photo_studio_free_enhanced',
-    'ফটো স্টুডিও — ঠিক করার পর',
-    'Photo Studio — after enhance',
-  ),
-  Cmp('24_photo_studio_cards', 'photo_studio_pb_cards', 'ফটো স্টুডিও — ছবি বাছার পর', 'Photo Studio — photo picked'),
-  // 25 — row 26, appointment booking bot
-  Cmp('25_booking_first_run', 'bkg_first_run', 'বুকিং — প্রথমবার', 'Bookings — first run'),
-  Cmp('25_booking_today', 'bkg_today', 'বুকিং — আজ', 'Bookings — today'),
-  Cmp('25_booking_customer_pick', 'bkg_book_pick', 'বুকিং — গ্রাহক সময় বাছেন', 'Bookings — customer picks a time'),
-  // 26 — row 37, food photo -> calories
-  Cmp('26_food_cal_today', 'food_cal', 'খাবারের ক্যালরি — আজ', 'Food calories — today'),
-  Cmp('26_food_cal_empty', 'food_cal_empty', 'খাবারের ক্যালরি — প্রথমবার', 'Food calories — first run'),
-  Cmp('26_food_cal_fail', 'food_cal_fail', 'খাবারের ক্যালরি — লোড হয়নি', 'Food calories — load failed'),
+  // 50 — row 46, Blood donor: who sees a donor's number (text only; the
+  // number is now revealed only after the donor says "I can donate")
+  Cmp('50_blood_phone_setup', 'blood_setup', 'রক্তদাতা — নম্বর কে দেখবেন', 'Blood donor — who sees the number'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

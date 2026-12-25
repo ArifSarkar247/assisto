@@ -1,0 +1,993 @@
+{
+ "format": "assisto.lp.exam/1",
+ "id": "de-a1-exam-1",
+ "lang": "de",
+ "level": "A1",
+ "version": 1,
+ "title": {
+  "bn": "জার্মান A1 প্র্যাকটিস পরীক্ষা ১",
+  "en": "German A1 practice exam 1"
+ },
+ "label": {
+  "bn": "প্র্যাকটিস পরীক্ষা — Assisto-র নিজের লেখা, অফিসিয়াল পরীক্ষা বা সার্টিফিকেট নয়",
+  "en": "Practice exam — written by Assisto, not an official exam or certificate"
+ },
+ "pass_pct": 60,
+ "modules": [
+  {
+   "id": "hoeren",
+   "skill": "listening",
+   "minutes": 20,
+   "title": {
+    "bn": "শোনা",
+    "en": "Listening"
+   },
+   "parts": [
+    {
+     "id": "h1",
+     "plays": 2,
+     "instructions": {
+      "bn": "ছয়টা ছোট কথোপকথন শুনবেন, প্রতিটা দুইবার। প্রতিটা প্রশ্নে সঠিক উত্তরটা বেছে নিন।",
+      "en": "You will hear six short conversations, each twice. Choose the correct answer for each question."
+     },
+     "questions": [
+      {
+       "id": "h1-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Entschuldigung, wo ist die Milch?\nB: Die Milch ist dort hinten links.\nA: Hinten links? Danke schön!\nB: Bitte!",
+       "prompt": {
+        "bn": "সুপারমার্কেটে দুধ কোথায়?",
+        "en": "Where is the milk in the supermarket?"
+       },
+       "options": [
+        "vorne rechts",
+        "hinten links",
+        "an der Kasse"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "কর্মচারী বলেন „dort hinten links“ — পেছনে, বাঁ দিকে। Kasse কথোপকথনে নেই।",
+        "en": "The worker says „dort hinten links“ — at the back on the left. The checkout is not mentioned."
+       }
+      },
+      {
+       "id": "h1-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Guten Tag, wann fährt der Zug nach Hamburg?\nB: Um zehn Uhr fünfzehn.\nA: Und von welchem Gleis?\nB: Von Gleis sieben.",
+       "prompt": {
+        "bn": "হামবুর্গের ট্রেন কোন প্ল্যাটফর্ম (Gleis) থেকে ছাড়ে?",
+        "en": "Which platform (Gleis) does the train to Hamburg leave from?"
+       },
+       "options": [
+        "Gleis 7",
+        "Gleis 10",
+        "Gleis 15"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "„Von Gleis sieben“ = ৭ নম্বর প্ল্যাটফর্ম। দশ আর পনেরো হলো সময় (১০টা ১৫)।",
+        "en": "„Von Gleis sieben“ = platform 7. Ten and fifteen are the time (10:15)."
+       }
+      },
+      {
+       "id": "h1-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Praxis Dr. Weber, guten Tag.\nB: Guten Tag, hier ist Karim Rahman. Ich brauche bitte einen Termin.\nA: Geht es am Donnerstag um neun Uhr?\nB: Ja, Donnerstag um neun ist gut. Danke!",
+       "prompt": {
+        "bn": "করিমের ডাক্তারের অ্যাপয়েন্টমেন্ট কবে?",
+        "en": "When is Karim's doctor's appointment?"
+       },
+       "options": [
+        "Dienstag, 9 Uhr",
+        "Donnerstag, 9 Uhr",
+        "Donnerstag, 10 Uhr"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Donnerstag = বৃহস্পতিবার, neun Uhr = ৯টা। Dienstag (মঙ্গলবার) নয় — দুটো শব্দ শুনতে কাছাকাছি।",
+        "en": "Donnerstag = Thursday, neun Uhr = 9 o'clock. Not Dienstag (Tuesday) — the two words sound similar."
+       }
+      },
+      {
+       "id": "h1-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Mina, wie viel kostet dein Deutschkurs?\nB: Er kostet hundertzwanzig Euro im Monat.\nA: Das ist nicht teuer.\nB: Nein, das finde ich auch.",
+       "prompt": {
+        "bn": "মিনার জার্মান কোর্সের খরচ মাসে কত?",
+        "en": "How much does Mina's German course cost per month?"
+       },
+       "options": [
+        "112 Euro",
+        "120 Euro",
+        "210 Euro"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "hundertzwanzig = ১২০। জার্মানে zwanzig (২০) আর zwölf (১২) আলাদা খেয়াল করুন।",
+        "en": "hundertzwanzig = 120. Note zwanzig (20) and zwölf (12) are different."
+       }
+      },
+      {
+       "id": "h1-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Guten Morgen! Was möchten Sie?\nB: Drei Brötchen und einen Kaffee, bitte.\nA: Gern. Das macht vier Euro zwanzig.\nB: Bitte schön.",
+       "prompt": {
+        "bn": "বেকারিতে গ্রাহক কী কেনেন?",
+        "en": "What does the customer buy at the bakery?"
+       },
+       "options": [
+        "drei Brötchen und einen Tee",
+        "zwei Brötchen und einen Kaffee",
+        "drei Brötchen und einen Kaffee"
+       ],
+       "answer": 2,
+       "explain": {
+        "bn": "„Drei Brötchen und einen Kaffee“ — তিনটা রুটি আর একটা কফি। চা (Tee) চাওয়া হয়নি।",
+        "en": "„Drei Brötchen und einen Kaffee“ — three rolls and a coffee. No tea was ordered."
+       }
+      },
+      {
+       "id": "h1-6",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "A: Wie ist die Wohnung?\nB: Sie ist schön und hell. Sie hat zwei Zimmer, eine Küche und ein Bad.\nA: Und was kostet sie?\nB: Sechshundert Euro warm.",
+       "prompt": {
+        "bn": "ফ্ল্যাটে কয়টা রুম (Zimmer)?",
+        "en": "How many rooms (Zimmer) does the flat have?"
+       },
+       "options": [
+        "ein Zimmer",
+        "zwei Zimmer",
+        "drei Zimmer"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "„Sie hat zwei Zimmer, eine Küche und ein Bad“ — দুটো রুম; রান্নাঘর আর বাথরুম আলাদা গোনা হয়।",
+        "en": "„Sie hat zwei Zimmer, eine Küche und ein Bad“ — two rooms; kitchen and bathroom are counted separately."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "plays": 1,
+     "instructions": {
+      "bn": "চারটা ঘোষণা শুনবেন (স্টেশন, দোকান, এয়ারপোর্ট), প্রতিটা একবার। বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "You will hear four public announcements (station, shop, airport), each once. Say whether the sentence is true or false."
+     },
+     "questions": [
+      {
+       "id": "h2-1",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Achtung an Gleis drei: Der Zug nach München hat heute zwanzig Minuten Verspätung. Wir bitten um Entschuldigung.",
+       "prompt": {
+        "bn": "ঘোষণা শুনুন। সত্য না মিথ্যা: মিউনিখের ট্রেন আজ সময়মতো আসছে।",
+        "en": "Listen to the announcement. True or false: the train to Munich is on time today."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "„zwanzig Minuten Verspätung“ = ২০ মিনিট দেরি। তাই ট্রেন সময়মতো নয় — মিথ্যা।",
+        "en": "„zwanzig Minuten Verspätung“ = 20 minutes late. So the train is not on time — false."
+       }
+      },
+      {
+       "id": "h2-2",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Liebe Kundinnen und Kunden, heute kosten alle Äpfel nur einen Euro das Kilo. Das Angebot finden Sie am Eingang.",
+       "prompt": {
+        "bn": "ঘোষণা শুনুন। সত্য না মিথ্যা: আজ আপেল সস্তা।",
+        "en": "Listen to the announcement. True or false: apples are cheap today."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "„nur einen Euro das Kilo“ — কেজি মাত্র এক ইউরো, এটা অফার (Angebot)। তাই সত্য।",
+        "en": "„nur einen Euro das Kilo“ — only one euro a kilo, a special offer (Angebot). So it is true."
+       }
+      },
+      {
+       "id": "h2-3",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Information für den Flug nach Dubai: Bitte gehen Sie jetzt zu Ausgang B zwölf. Der Flug ist pünktlich.",
+       "prompt": {
+        "bn": "এয়ারপোর্টের ঘোষণা শুনুন। সত্য না মিথ্যা: দুবাইয়ের যাত্রীরা গেট A12-এ যাবেন।",
+        "en": "Listen to the airport announcement. True or false: passengers for Dubai go to gate A12."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "ঘোষণায় বলা হয় „Ausgang B zwölf“ — গেট B12, A12 নয়। তাই মিথ্যা।",
+        "en": "The announcement says „Ausgang B zwölf“ — gate B12, not A12. So it is false."
+       }
+      },
+      {
+       "id": "h2-4",
+       "type": "tf",
+       "skill": "listening",
+       "tts": "Liebe Kunden, unser Geschäft schließt in fünfzehn Minuten. Bitte kommen Sie jetzt zur Kasse. Vielen Dank für Ihren Einkauf.",
+       "prompt": {
+        "bn": "দোকানের ঘোষণা শুনুন। সত্য না মিথ্যা: দোকান একটু পরেই বন্ধ হবে।",
+        "en": "Listen to the shop announcement. True or false: the shop closes soon."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "„schließt in fünfzehn Minuten“ = ১৫ মিনিট পরে বন্ধ হয়। তাই সত্য।",
+        "en": "„schließt in fünfzehn Minuten“ = closes in 15 minutes. So it is true."
+       }
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "plays": 2,
+     "instructions": {
+      "bn": "পাঁচটা ফোন/ভয়েস মেসেজ শুনবেন, প্রতিটা দুইবার। সঠিক উত্তরটা বেছে নিন।",
+      "en": "You will hear five phone or voice messages, each twice. Choose the correct answer."
+     },
+     "questions": [
+      {
+       "id": "h3-1",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Frau Akter, hier ist die Sprachschule Lingua. Der Kurs am Montag beginnt nicht um neun Uhr, er beginnt um zehn Uhr. Bis Montag!",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। সোমবার কোর্স কয়টায় শুরু হবে?",
+        "en": "Listen to the voice message. What time does the course start on Monday?"
+       },
+       "options": [
+        "um neun Uhr",
+        "um zehn Uhr",
+        "um elf Uhr"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "„nicht um neun Uhr, er beginnt um zehn Uhr“ — ৯টায় নয়, ১০টায়। প্রথম শোনা সংখ্যাটাই সবসময় উত্তর নয়।",
+        "en": "„nicht um neun Uhr, er beginnt um zehn Uhr“ — not at 9, at 10. The first number you hear is not always the answer."
+       }
+      },
+      {
+       "id": "h3-2",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Rafi, hier ist Tanvir. Wir kochen heute Abend zusammen. Kannst du bitte Reis mitbringen? Ich kaufe das Hähnchen. Bis später!",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। রাফি কী নিয়ে আসবে?",
+        "en": "Listen to the voice message. What should Rafi bring?"
+       },
+       "options": [
+        "Reis",
+        "Hähnchen",
+        "Brot"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "„Kannst du bitte Reis mitbringen?“ — রাফি চাল আনবে। মুরগি (Hähnchen) তানভীর নিজে কিনবে।",
+        "en": "„Kannst du bitte Reis mitbringen?“ — Rafi brings rice. Tanvir buys the chicken (Hähnchen) himself."
+       }
+      },
+      {
+       "id": "h3-3",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Guten Tag, Herr Hossain, hier ist die Praxis Dr. Schmidt. Ihr Termin am Mittwoch geht leider nicht. Bitte rufen Sie uns an. Unsere Nummer ist null drei null, vier fünf, sechs sieben, acht neun.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। হোসেন সাহেবকে কী করতে হবে?",
+        "en": "Listen to the voice message. What should Mr Hossain do?"
+       },
+       "options": [
+        "am Mittwoch in die Praxis kommen",
+        "die Praxis anrufen",
+        "eine E-Mail schreiben"
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "„Bitte rufen Sie uns an“ = আমাদের ফোন করুন। বুধবারের অ্যাপয়েন্টমেন্ট বাতিল (geht leider nicht)।",
+        "en": "„Bitte rufen Sie uns an“ = please call us. The Wednesday appointment does not work (geht leider nicht)."
+       }
+      },
+      {
+       "id": "h3-4",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Frau Islam, hier spricht Peter Braun, Ihr Vermieter. Morgen um acht Uhr kommt ein Techniker. Er repariert die Heizung. Bitte seien Sie zu Hause.",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। টেকনিশিয়ান কী ঠিক করবেন?",
+        "en": "Listen to the voice message. What will the technician repair?"
+       },
+       "options": [
+        "die Heizung",
+        "die Dusche",
+        "das Fenster"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "„Er repariert die Heizung“ — তিনি হিটার (Heizung) মেরামত করবেন। জার্মানিতে শীতে এটা খুব জরুরি।",
+        "en": "„Er repariert die Heizung“ — he repairs the heating. In a German winter this is very important."
+       }
+      },
+      {
+       "id": "h3-5",
+       "type": "listen_mcq",
+       "skill": "listening",
+       "tts": "Hallo Nusrat, hier ist Sabine vom Restaurant. Kannst du am Samstag arbeiten? Von vierzehn bis zweiundzwanzig Uhr. Bitte schreib mir eine SMS. Danke!",
+       "prompt": {
+        "bn": "ভয়েস মেসেজ শুনুন। নুসরাতকে কবে কাজ করতে বলা হচ্ছে?",
+        "en": "Listen to the voice message. When is Nusrat asked to work?"
+       },
+       "options": [
+        "Samstag, 14 bis 22 Uhr",
+        "Sonntag, 14 bis 22 Uhr",
+        "Samstag, 12 bis 20 Uhr"
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "Samstag = শনিবার; vierzehn = ১৪, zweiundzwanzig = ২২ (জার্মানে আগে একক, পরে দশক: zwei-und-zwanzig)।",
+        "en": "Samstag = Saturday; vierzehn = 14, zweiundzwanzig = 22 (German says the ones first: zwei-und-zwanzig)."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lesen",
+   "skill": "reading",
+   "minutes": 25,
+   "title": {
+    "bn": "পড়া",
+    "en": "Reading"
+   },
+   "parts": [
+    {
+     "id": "l1",
+     "instructions": {
+      "bn": "দুটো ছোট ই-মেইল পড়ুন। প্রতিটা বাক্য সত্য না মিথ্যা বলুন।",
+      "en": "Read the two short e-mails. Say whether each sentence is true or false."
+     },
+     "text": {
+      "target": "Liebe Laura,\nmorgen habe ich keinen Deutschkurs. Meine Lehrerin ist krank. Am Vormittag gehe ich zum Jobcenter. Am Nachmittag habe ich Zeit. Möchtest du um 15 Uhr mit mir Kaffee trinken? Die Bäckerei ist am Bahnhof.\nViele Grüße\nMina\nHallo Mina,\nja, gern! Aber um 15 Uhr arbeite ich noch. Geht es um 16 Uhr? Ich bringe auch meinen Bruder Jonas mit. Er lernt Bengalisch!\nBis morgen\nLaura",
+      "bn": "প্রিয় লরা,\nকাল আমার জার্মান কোর্স নেই। আমার শিক্ষিকা অসুস্থ। সকালে আমি জবসেন্টারে যাব। বিকেলে আমার সময় আছে। তুমি কি ৩টায় আমার সাথে কফি খেতে চাও? বেকারিটা স্টেশনের কাছে।\nশুভেচ্ছা\nমিনা\nহ্যালো মিনা,\nহ্যাঁ, অবশ্যই! কিন্তু ৩টায় আমি তখনো কাজ করি। ৪টায় হবে? আমি আমার ভাই ইয়োনাসকেও নিয়ে আসব। সে বাংলা শিখছে!\nকাল দেখা হবে\nলরা",
+      "en": "Dear Laura,\ntomorrow I have no German course. My teacher is ill. In the morning I am going to the job centre. In the afternoon I have time. Would you like to have coffee with me at 3 pm? The bakery is at the station.\nBest wishes\nMina\nHi Mina,\nyes, gladly! But at 3 pm I am still working. Is 4 pm OK? I am also bringing my brother Jonas. He is learning Bengali!\nSee you tomorrow\nLaura"
+     },
+     "questions": [
+      {
+       "id": "l1-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: কাল মিনার জার্মান ক্লাস নেই।",
+        "en": "True or false: Mina has no German class tomorrow."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "„morgen habe ich keinen Deutschkurs“ — শিক্ষিকা অসুস্থ, তাই কাল ক্লাস নেই।",
+        "en": "„morgen habe ich keinen Deutschkurs“ — the teacher is ill, so there is no class tomorrow."
+       }
+      },
+      {
+       "id": "l1-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: মিনা বিকেলে জবসেন্টারে যায়।",
+        "en": "True or false: Mina goes to the job centre in the afternoon."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "„Am Vormittag gehe ich zum Jobcenter“ — Vormittag = সকাল/দুপুরের আগে। বিকেলে (Nachmittag) তার সময় আছে।",
+        "en": "„Am Vormittag gehe ich zum Jobcenter“ — Vormittag = morning. In the afternoon (Nachmittag) she is free."
+       }
+      },
+      {
+       "id": "l1-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: বেকারিটা স্টেশনের কাছে।",
+        "en": "True or false: the bakery is at the station."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "„Die Bäckerei ist am Bahnhof“ — Bahnhof = রেলস্টেশন। জার্মান বেকারিতে কফিও পাওয়া যায়।",
+        "en": "„Die Bäckerei ist am Bahnhof“ — Bahnhof = train station. German bakeries also sell coffee."
+       }
+      },
+      {
+       "id": "l1-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: লরার ৩টায় সময় আছে।",
+        "en": "True or false: Laura has time at 3 pm."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "„um 15 Uhr arbeite ich noch“ — লরা ৩টায় কাজ করে, তাই সে ৪টা (16 Uhr) প্রস্তাব করে।",
+        "en": "„um 15 Uhr arbeite ich noch“ — Laura works at 3 pm, so she suggests 4 pm (16 Uhr)."
+       }
+      },
+      {
+       "id": "l1-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সত্য না মিথ্যা: লরার ভাইও আসবে।",
+        "en": "True or false: Laura's brother is coming too."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "„Ich bringe auch meinen Bruder Jonas mit“ — লরা তার ভাই ইয়োনাসকে নিয়ে আসবে।",
+        "en": "„Ich bringe auch meinen Bruder Jonas mit“ — Laura is bringing her brother Jonas."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "instructions": {
+      "bn": "পাঁচটা পরিস্থিতি। প্রতিটার জন্য দুটো ছোট বিজ্ঞাপন পড়ুন এবং ঠিকটা বেছে নিন।",
+      "en": "Five situations. For each, read the two small ads and choose the right one."
+     },
+     "questions": [
+      {
+       "id": "l2-1",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি দিনে কাজ করেন, তাই সন্ধ্যায় জার্মান শিখতে চান। কোন বিজ্ঞাপনটা আপনার জন্য?",
+        "en": "You work during the day, so you want to learn German in the evening. Which ad is for you?"
+       },
+       "options": [
+        "Deutschkurs A1: Montag bis Freitag, 8.30 bis 12.30 Uhr.",
+        "Deutschkurs A1 am Abend: Dienstag und Donnerstag, 18 bis 21 Uhr."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "am Abend = সন্ধ্যায়, ১৮–২১টা। প্রথমটা সকাল ৮.৩০–১২.৩০ — কাজের সময়ের সাথে মেলে না।",
+        "en": "am Abend = in the evening, 18–21 h. The first is 8.30–12.30 in the morning — it clashes with work."
+       }
+      },
+      {
+       "id": "l2-2",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি ছাত্র, ইউনিভার্সিটির কাছে একটা সস্তা রুম খুঁজছেন। কোনটা?",
+        "en": "You are a student looking for a cheap room near the university. Which one?"
+       },
+       "options": [
+        "Zimmer in WG, 15 m², 350 Euro warm, 5 Minuten zur Uni.",
+        "Schöne 3-Zimmer-Wohnung, 95 m², 1200 Euro, mit Garten."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "WG-র রুম ৩৫০ ইউরো (warm = হিটিংসহ), ইউনিভার্সিটি থেকে ৫ মিনিট। দ্বিতীয়টা বড় আর দামি।",
+        "en": "The WG room is 350 euros (warm = heating included), 5 minutes to the university. The second is big and expensive."
+       }
+      },
+      {
+       "id": "l2-3",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "রবিবার, আপনার ওষুধ লাগবে। কোন ফার্মেসিতে যাবেন?",
+        "en": "It is Sunday and you need medicine. Which pharmacy do you go to?"
+       },
+       "options": [
+        "Apotheke am Markt: Montag bis Freitag 8 bis 18 Uhr, Samstag 9 bis 13 Uhr.",
+        "Notdienst heute, Sonntag: Bahnhof-Apotheke, 8 bis 20 Uhr."
+       ],
+       "answer": 1,
+       "explain": {
+        "bn": "Notdienst = জরুরি সার্ভিস, আজ রবিবার (Sonntag) খোলা। প্রথমটা রবিবার বন্ধ।",
+        "en": "Notdienst = emergency service, open today, Sunday (Sonntag). The first is closed on Sunday."
+       }
+      },
+      {
+       "id": "l2-4",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "আপনি কম দামে একটা পুরনো সাইকেল কিনতে চান। কোন বিজ্ঞাপন?",
+        "en": "You want to buy a used bicycle cheaply. Which ad?"
+       },
+       "options": [
+        "Fahrrad zu verkaufen, gebraucht, sehr gut, 80 Euro. Tel. 0176 2345678.",
+        "Fahrrad kaputt? Wir reparieren schnell und billig! Werkstatt Wolf."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "„zu verkaufen“ = বিক্রি হবে, gebraucht = ব্যবহৃত। দ্বিতীয়টা শুধু মেরামতের দোকান।",
+        "en": "„zu verkaufen“ = for sale, gebraucht = used. The second is only a repair shop."
+       }
+      },
+      {
+       "id": "l2-5",
+       "type": "mcq",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সপ্তাহে আপনার কোর্স আছে; আপনি শুধু শনি-রবিবার কাজ খুঁজছেন। কোনটা?",
+        "en": "You have your course during the week; you want a job only on Saturday and Sunday. Which one?"
+       },
+       "options": [
+        "Wir suchen eine Aushilfe für Samstag und Sonntag im Supermarkt. Infos an der Kasse.",
+        "Bürokraft gesucht: Montag bis Freitag, 9 bis 17 Uhr."
+       ],
+       "answer": 0,
+       "explain": {
+        "bn": "Samstag und Sonntag = শনি ও রবিবার। দ্বিতীয়টা সোম–শুক্র, কোর্সের সময়ের সাথে মেলে না।",
+        "en": "Samstag und Sonntag = Saturday and Sunday. The second is Monday to Friday and clashes with the course."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "instructions": {
+      "bn": "পাঁচটা সাইন বা নোটিশ পড়ুন। বাক্যটা সত্য না মিথ্যা বলুন।",
+      "en": "Read the five signs or notices. Say whether the sentence is true or false."
+     },
+     "questions": [
+      {
+       "id": "l3-1",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ভাষা স্কুলের সাইন: „Anmeldung: 2. Stock, Zimmer 204“। সত্য না মিথ্যা: ভর্তির অফিস নিচতলায়।",
+        "en": "Sign at a language school: „Anmeldung: 2. Stock, Zimmer 204“. True or false: registration is on the ground floor."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "2. Stock = তিনতলা (জার্মানিতে নিচতলা = Erdgeschoss, তার ওপরে 1. Stock)। তাই মিথ্যা।",
+        "en": "2. Stock = second floor (in Germany the ground floor is Erdgeschoss, then 1. Stock). So it is false."
+       }
+      },
+      {
+       "id": "l3-2",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "ডাক্তারখানার দরজায়: „Mittwochnachmittag geschlossen“। সত্য না মিথ্যা: বুধবার বিকেল ৩টায় আপনি ডাক্তার দেখাতে পারবেন।",
+        "en": "On a doctor's door: „Mittwochnachmittag geschlossen“. True or false: you can see the doctor on Wednesday at 3 pm."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "geschlossen = বন্ধ; Mittwochnachmittag = বুধবার বিকেল। তাই বুধবার বিকেলে যাওয়া যাবে না।",
+        "en": "geschlossen = closed; Mittwochnachmittag = Wednesday afternoon. So you cannot go on Wednesday afternoon."
+       }
+      },
+      {
+       "id": "l3-3",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "লাইব্রেরিতে: „Bitte leise sein. Essen und Trinken verboten.“ সত্য না মিথ্যা: লাইব্রেরিতে কফি খাওয়া যায়।",
+        "en": "In the library: „Bitte leise sein. Essen und Trinken verboten.“ True or false: you may drink coffee in the library."
+       },
+       "answer": false,
+       "explain": {
+        "bn": "verboten = নিষিদ্ধ। খাওয়া ও পান করা — দুটোই নিষেধ, তাই কফিও না।",
+        "en": "verboten = forbidden. Eating and drinking are both not allowed, so no coffee either."
+       }
+      },
+      {
+       "id": "l3-4",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "স্টেশনে: „Fahrkarten bitte vor der Fahrt am Automaten kaufen.“ সত্য না মিথ্যা: যাত্রার আগে টিকিট কিনতে হবে।",
+        "en": "At the station: „Fahrkarten bitte vor der Fahrt am Automaten kaufen.“ True or false: you buy the ticket before the trip."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "vor der Fahrt = যাত্রার আগে, am Automaten = মেশিন থেকে। টিকিট ছাড়া উঠলে জরিমানা হতে পারে।",
+        "en": "vor der Fahrt = before the trip, am Automaten = at the machine. Riding without a ticket can mean a fine."
+       }
+      },
+      {
+       "id": "l3-5",
+       "type": "tf",
+       "skill": "reading",
+       "prompt": {
+        "bn": "সুপারমার্কেটে: „Heute alle Getränke 20 % billiger!“ সত্য না মিথ্যা: আজ পানীয়ের দাম কম।",
+        "en": "In the supermarket: „Heute alle Getränke 20 % billiger!“ True or false: drinks cost less today."
+       },
+       "answer": true,
+       "explain": {
+        "bn": "billiger = আরও সস্তা; Getränke = পানীয়। আজ সব পানীয় ২০% কম দামে।",
+        "en": "billiger = cheaper; Getränke = drinks. Today all drinks are 20% cheaper."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreiben",
+   "skill": "writing",
+   "minutes": 20,
+   "title": {
+    "bn": "লেখা",
+    "en": "Writing"
+   },
+   "parts": [
+    {
+     "id": "s1",
+     "instructions": {
+      "bn": "টেক্সটটা পড়ুন। তানভীরের জন্য ভাষা স্কুলের ভর্তি ফর্মের পাঁচটা ঘর পূরণ করুন।",
+      "en": "Read the text. Fill in five boxes of the language school registration form for Tanvir."
+     },
+     "text": {
+      "target": "Tanvir Ahmed kommt aus Bangladesch. Er ist 27 Jahre alt und wohnt jetzt in Köln, Bergstraße 12. Seine Handynummer ist 0157 3829416. Er spricht Bengalisch und Englisch. Tanvir arbeitet am Tag in einem Lager. Er möchte einen Deutschkurs am Abend machen.",
+      "bn": "তানভীর আহমেদ বাংলাদেশ থেকে এসেছেন। তার বয়স ২৭ বছর, এখন তিনি কোলোনে থাকেন, Bergstraße 12। তার মোবাইল নম্বর 0157 3829416। তিনি বাংলা আর ইংরেজি বলেন। তানভীর দিনে একটা গুদামে কাজ করেন। তিনি সন্ধ্যায় একটা জার্মান কোর্স করতে চান।",
+      "en": "Tanvir Ahmed comes from Bangladesh. He is 27 years old and now lives in Cologne, Bergstraße 12. His mobile number is 0157 3829416. He speaks Bengali and English. Tanvir works in a warehouse during the day. He wants to take a German course in the evening."
+     },
+     "questions": [
+      {
+       "id": "s1-1",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Familienname (পারিবারিক নাম/পদবি) — কী লিখবেন?",
+        "en": "Form: Familienname (family name) — what do you write?"
+       },
+       "answer": [
+        "Ahmed"
+       ],
+       "explain": {
+        "bn": "Familienname = পদবি, শেষ নাম: Ahmed। Vorname (প্রথম নাম) হলো Tanvir।",
+        "en": "Familienname = surname: Ahmed. The Vorname (first name) is Tanvir."
+       }
+      },
+      {
+       "id": "s1-2",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Herkunftsland (কোন দেশ থেকে) — কী লিখবেন?",
+        "en": "Form: Herkunftsland (country of origin) — what do you write?"
+       },
+       "answer": [
+        "Bangladesch",
+        "Bangladesh"
+       ],
+       "explain": {
+        "bn": "„kommt aus Bangladesch“ — দেশের জার্মান নাম Bangladesch (sch দিয়ে)।",
+        "en": "„kommt aus Bangladesch“ — the German name of the country is Bangladesch (with sch)."
+       }
+      },
+      {
+       "id": "s1-3",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Telefon (মোবাইল নম্বর) — কী লিখবেন?",
+        "en": "Form: Telefon (mobile number) — what do you write?"
+       },
+       "answer": [
+        "0157 3829416",
+        "01573829416",
+        "0157-3829416",
+        "0157/3829416"
+       ],
+       "explain": {
+        "bn": "টেক্সটে „Seine Handynummer ist 0157 3829416“। Handy = মোবাইল ফোন।",
+        "en": "The text says „Seine Handynummer ist 0157 3829416“. Handy = mobile phone."
+       }
+      },
+      {
+       "id": "s1-4",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Sprachen (কোন কোন ভাষা বলেন) — কী লিখবেন?",
+        "en": "Form: Sprachen (languages spoken) — what do you write?"
+       },
+       "answer": [
+        "Bengalisch und Englisch",
+        "Bengalisch, Englisch",
+        "Englisch und Bengalisch",
+        "Englisch, Bengalisch",
+        "Bengali und Englisch",
+        "Bangla und Englisch",
+        "Bangla, Englisch"
+       ],
+       "explain": {
+        "bn": "„Er spricht Bengalisch und Englisch“ — জার্মানে ভাষার নাম বড় হাতের অক্ষরে শুরু হয়।",
+        "en": "„Er spricht Bengalisch und Englisch“ — in German, language names start with a capital letter."
+       }
+      },
+      {
+       "id": "s1-5",
+       "type": "type",
+       "skill": "writing",
+       "prompt": {
+        "bn": "ফর্ম: Kurszeit — vormittags না abends? কী লিখবেন?",
+        "en": "Form: Kurszeit (course time) — vormittags or abends? What do you write?"
+       },
+       "answer": [
+        "abends",
+        "am Abend",
+        "Abend",
+        "Abendkurs"
+       ],
+       "explain": {
+        "bn": "তানভীর দিনে কাজ করেন, তাই „einen Deutschkurs am Abend“ — abends (সন্ধ্যায়)।",
+        "en": "Tanvir works during the day, so „einen Deutschkurs am Abend“ — abends (in the evening)."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "instructions": {
+      "bn": "একটা ছোট ই-মেইল লিখুন (প্রায় ৩০ শব্দ)। তিনটা বিষয়ই লিখতে হবে। শুরুতে সম্বোধন আর শেষে শুভেচ্ছা দিন।",
+      "en": "Write a short e-mail (about 30 words). Cover all three points. Start with a greeting and end with a closing."
+     },
+     "task": {
+      "bn": "আপনি অসুস্থ, কাল জার্মান কোর্সে যেতে পারবেন না। আপনার শিক্ষিকা Frau Wagner-কে লিখুন: (১) কেন আসতে পারবেন না, (২) হোমওয়ার্ক কী জানতে চান, (৩) কবে আবার আসবেন।",
+      "en": "You are ill and cannot come to your German course tomorrow. Write to your teacher, Frau Wagner: (1) why you cannot come, (2) ask about the homework, (3) when you will come back."
+     },
+     "min_words": 30,
+     "checks": [
+      {
+       "any": [
+        "liebe frau wagner",
+        "sehr geehrte frau wagner",
+        "hallo frau wagner",
+        "guten tag, frau wagner",
+        "guten tag frau wagner"
+       ],
+       "bn": "শিক্ষিকাকে ভদ্রভাবে সম্বোধন (Liebe Frau Wagner,)",
+       "en": "Polite greeting to the teacher (Liebe Frau Wagner,)"
+      },
+      {
+       "any": [
+        "krank",
+        "fieber",
+        "kopfschmerzen",
+        "nicht kommen",
+        "kann nicht",
+        "komme nicht"
+       ],
+       "bn": "কেন আসতে পারবেন না (krank / nicht kommen)",
+       "en": "Why you cannot come (krank / nicht kommen)"
+      },
+      {
+       "any": [
+        "hausaufgabe",
+        "hausaufgaben"
+       ],
+       "bn": "হোমওয়ার্ক নিয়ে প্রশ্ন (Hausaufgaben)",
+       "en": "A question about the homework (Hausaufgaben)"
+      },
+      {
+       "any": [
+        "am montag",
+        "am dienstag",
+        "am mittwoch",
+        "am donnerstag",
+        "am freitag",
+        "übermorgen",
+        "nächste woche",
+        "komme ich wieder",
+        "wieder da",
+        "wieder im kurs",
+        "komme wieder"
+       ],
+       "bn": "কবে আবার আসবেন (Am Donnerstag komme ich wieder.)",
+       "en": "When you will come back (Am Donnerstag komme ich wieder.)"
+      }
+     ],
+     "model": {
+      "target": "Liebe Frau Wagner,\nleider bin ich krank. Ich habe Fieber und kann morgen nicht zum Kurs kommen. Was sind die Hausaufgaben? Bitte schreiben Sie mir. Am Donnerstag komme ich wieder.\nViele Grüße\nNusrat Islam",
+      "bn": "প্রিয় ফ্রাউ ভাগনার,\nদুঃখিত, আমি অসুস্থ। আমার জ্বর, তাই কাল কোর্সে আসতে পারব না। হোমওয়ার্ক কী? দয়া করে আমাকে লিখে জানাবেন। বৃহস্পতিবার আমি আবার আসব।\nশুভেচ্ছা\nনুসরাত ইসলাম",
+      "en": "Dear Ms Wagner,\nunfortunately I am ill. I have a fever and cannot come to the course tomorrow. What is the homework? Please write to me. I will be back on Thursday.\nBest wishes\nNusrat Islam"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sprechen",
+   "skill": "speaking",
+   "minutes": 15,
+   "title": {
+    "bn": "বলা",
+    "en": "Speaking"
+   },
+   "parts": [
+    {
+     "id": "k1",
+     "instructions": {
+      "bn": "নিজের পরিচয় দিন। পরীক্ষক শুনছেন — স্পষ্ট করে, পুরো বাক্যে বলুন।",
+      "en": "Introduce yourself. The examiner is listening — speak clearly, in full sentences."
+     },
+     "task": {
+      "bn": "এই বিষয়গুলো বলুন: নাম, বয়স, দেশ, শহর (কোথায় থাকেন), ভাষা, পেশা, শখ।",
+      "en": "Talk about: name, age, country, city (where you live), languages, job, hobby."
+     },
+     "checks": [
+      {
+       "any": [
+        "ich heiße",
+        "ich heisse",
+        "mein name ist",
+        "ich bin"
+       ],
+       "bn": "নাম বলা (Ich heiße …)",
+       "en": "Says the name (Ich heiße …)"
+      },
+      {
+       "any": [
+        "jahre alt"
+       ],
+       "bn": "বয়স বলা (Ich bin … Jahre alt.)",
+       "en": "Says the age (Ich bin … Jahre alt.)"
+      },
+      {
+       "any": [
+        "ich komme aus",
+        "ich wohne in",
+        "aus bangladesch",
+        "wohne jetzt in"
+       ],
+       "bn": "দেশ আর শহর বলা (Ich komme aus … / Ich wohne in …)",
+       "en": "Says country and city (Ich komme aus … / Ich wohne in …)"
+      },
+      {
+       "any": [
+        "ich spreche",
+        "spreche"
+       ],
+       "bn": "ভাষা বলা (Ich spreche …)",
+       "en": "Says the languages (Ich spreche …)"
+      },
+      {
+       "any": [
+        "von beruf",
+        "ich arbeite",
+        "ich lerne",
+        "ich studiere",
+        "mein hobby",
+        "meine hobbys",
+        "in meiner freizeit",
+        "ich spiele"
+       ],
+       "bn": "পেশা বা শখ বলা (Ich bin … von Beruf. / Mein Hobby ist …)",
+       "en": "Says job or hobby (Ich bin … von Beruf. / Mein Hobby ist …)"
+      }
+     ],
+     "model": {
+      "target": "Guten Tag! Ich heiße Rafi Hossain. Ich bin 26 Jahre alt. Ich komme aus Bangladesch, aus Sylhet. Jetzt wohne ich in Leipzig. Ich spreche Bengalisch, Englisch und ein bisschen Deutsch. Ich bin Koch von Beruf und arbeite in einem Restaurant. Mein Hobby ist Kricket.",
+      "bn": "শুভ দিন! আমার নাম রাফি হোসেন। আমার বয়স ২৬ বছর। আমি বাংলাদেশের সিলেট থেকে এসেছি। এখন আমি লাইপজিগে থাকি। আমি বাংলা, ইংরেজি আর একটু জার্মান বলি। পেশায় আমি রাঁধুনি, একটা রেস্টুরেন্টে কাজ করি। আমার শখ ক্রিকেট।",
+      "en": "Good day! My name is Rafi Hossain. I am 26 years old. I come from Bangladesh, from Sylhet. Now I live in Leipzig. I speak Bengali, English and a little German. I am a cook by profession and work in a restaurant. My hobby is cricket."
+     }
+    },
+    {
+     "id": "k2",
+     "instructions": {
+      "bn": "বিষয়: „Essen und Trinken“। কার্ডের শব্দ দিয়ে সঙ্গীকে প্রশ্ন করুন, তারপর সঙ্গীর প্রশ্নের উত্তর দিন।",
+      "en": "Topic: „Essen und Trinken“. Ask your partner a question with each word card, then answer your partner's question."
+     },
+     "task": {
+      "bn": "শব্দ কার্ড: Frühstück · Lieblingsessen · kochen · Supermarkt · Getränk। অন্তত দুটো প্রশ্ন করুন আর দুটো উত্তর দিন।",
+      "en": "Word cards: Frühstück · Lieblingsessen · kochen · Supermarkt · Getränk. Ask at least two questions and give two answers."
+     },
+     "checks": [
+      {
+       "any": [
+        "was isst",
+        "was trinkst",
+        "was essen",
+        "was trinken",
+        "wo kaufst",
+        "wo kaufen",
+        "kochst du",
+        "kochen sie",
+        "isst du",
+        "trinkst du",
+        "was ist dein lieblingsessen",
+        "was ist ihr lieblingsessen"
+       ],
+       "bn": "কার্ডের শব্দ দিয়ে প্রশ্ন করা (Was isst du zum Frühstück?)",
+       "en": "Asks a question with a card word (Was isst du zum Frühstück?)"
+      },
+      {
+       "any": [
+        "ich esse",
+        "ich trinke",
+        "ich koche",
+        "zum frühstück"
+       ],
+       "bn": "পুরো বাক্যে উত্তর (Ich esse … / Ich trinke …)",
+       "en": "Answers in a full sentence (Ich esse … / Ich trinke …)"
+      },
+      {
+       "any": [
+        "gern",
+        "lieblingsessen",
+        "mag",
+        "schmeckt"
+       ],
+       "bn": "পছন্দ বলা (gern / Lieblingsessen)",
+       "en": "Says what they like (gern / Lieblingsessen)"
+      },
+      {
+       "any": [
+        "im supermarkt",
+        "auf dem markt",
+        "im restaurant",
+        "zu hause",
+        "beim bäcker"
+       ],
+       "bn": "জায়গা বলা (im Supermarkt / zu Hause)",
+       "en": "Names a place (im Supermarkt / zu Hause)"
+      }
+     ],
+     "model": {
+      "target": "Was isst du zum Frühstück? – Zum Frühstück esse ich Brot mit Ei und trinke Tee. Kochst du gern? – Ja, ich koche gern. Mein Lieblingsessen ist Reis mit Fisch. Wo kaufst du ein? – Ich kaufe im Supermarkt ein. Der Reis ist dort billig.",
+      "bn": "তুমি নাশতায় কী খাও? – নাশতায় আমি ডিম দিয়ে রুটি খাই আর চা খাই। তুমি কি রান্না করতে পছন্দ করো? – হ্যাঁ, আমি রান্না করতে ভালোবাসি। আমার প্রিয় খাবার মাছ-ভাত। তুমি কোথায় বাজার করো? – আমি সুপারমার্কেটে বাজার করি। সেখানে চাল সস্তা।",
+      "en": "What do you eat for breakfast? – For breakfast I eat bread with egg and drink tea. Do you like cooking? – Yes, I like cooking. My favourite food is rice with fish. Where do you shop? – I shop at the supermarket. Rice is cheap there."
+     }
+    },
+    {
+     "id": "k3",
+     "instructions": {
+      "bn": "ছবির কার্ড দেখে ভদ্রভাবে অনুরোধ করুন। সঙ্গী উত্তর দেবেন; আপনিও সঙ্গীর অনুরোধের উত্তর দিন।",
+      "en": "Look at the picture cards and make polite requests. Your partner answers; you also answer your partner's request."
+     },
+     "task": {
+      "bn": "ছবির কার্ড: জানালা খোলা · কলম দেওয়া · আবার বলা · আস্তে বলা। „Können Sie bitte …?“ দিয়ে অনুরোধ করুন, উত্তর দিন, ধন্যবাদ দিন।",
+      "en": "Picture cards: open the window · give a pen · say it again · speak slowly. Ask with „Können Sie bitte …?“, answer, and say thank you."
+     },
+     "checks": [
+      {
+       "any": [
+        "können sie bitte",
+        "kannst du bitte",
+        "könnten sie bitte",
+        "können sie mir bitte",
+        "kannst du mir bitte"
+       ],
+       "bn": "ভদ্র অনুরোধ (Können Sie bitte …?)",
+       "en": "Polite request (Können Sie bitte …?)"
+      },
+      {
+       "any": [
+        "ja, gern",
+        "ja gern",
+        "natürlich",
+        "kein problem",
+        "ja, klar",
+        "ja klar",
+        "hier bitte",
+        "tut mir leid"
+       ],
+       "bn": "অনুরোধের উত্তর (Ja, gern. / Natürlich.)",
+       "en": "Answers a request (Ja, gern. / Natürlich.)"
+      },
+      {
+       "any": [
+        "danke",
+        "vielen dank"
+       ],
+       "bn": "ধন্যবাদ দেওয়া (Danke! / Vielen Dank!)",
+       "en": "Says thank you (Danke! / Vielen Dank!)"
+      }
+     ],
+     "model": {
+      "target": "Können Sie bitte das Fenster öffnen? – Ja, natürlich. Kannst du mir bitte einen Kuli geben? – Ja, gern. Hier, bitte. Können Sie das bitte noch einmal sagen? Und bitte langsam. – Natürlich. Vielen Dank!",
+      "bn": "আপনি কি দয়া করে জানালাটা খুলবেন? – হ্যাঁ, অবশ্যই। তুমি কি আমাকে একটা কলম দেবে? – হ্যাঁ, সানন্দে। এই নাও। আপনি কি এটা আরেকবার বলবেন? আর দয়া করে আস্তে। – অবশ্যই। অনেক ধন্যবাদ!",
+      "en": "Could you please open the window? – Yes, of course. Can you please give me a pen? – Yes, gladly. Here you are. Could you please say that again? And slowly, please. – Of course. Thank you very much!"
+     }
+    }
+   ]
+  }
+ ]
+}

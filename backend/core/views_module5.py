@@ -234,7 +234,9 @@ class RamadanTimesView(APIView):
         out["district"] = code
         row = ramadan.district_row(code)
         out["name_bn"], out["name_en"] = (row[2], row[1]) if row else ("", "")
-        out["approx_ramadan"] = ramadan.approx_next_ramadan(d)
+        # vision-5: the owner's OFFICIAL dates when set, else the estimate
+        from . import ramadan_official
+        out["approx_ramadan"] = ramadan_official.info(d)
         return Response(out)
 
 
@@ -248,14 +250,17 @@ class RamadanDistrictsView(APIView):
 class RamadanMonthView(APIView):
     """p3faith: `?district=<code>&start=YYYY-MM-DD&days=30` — day-by-day
     IFB-method sehri/iftar (the app caches it for offline use). `start`
-    defaults to the approximate (tabular) Ramadan start, or today when
-    Ramadan is under way."""
+    defaults to the OFFICIAL start the owner set in Owner Admin (vision-5;
+    `days` then defaults to the official 29/30 when Eid is set), else the
+    approximate (tabular) Ramadan start."""
 
     def get(self, request):
         qp = request.query_params
         code = (qp.get("district") or "").strip().lower()
         today = timezone.localdate()
-        approx = ramadan.approx_next_ramadan(today)
+        # vision-5: official start (Owner Admin) when set, else the estimate
+        from . import ramadan_official
+        approx = ramadan_official.info(today)
         raw = (qp.get("start") or "").strip()
         if raw:
             try:
@@ -265,7 +270,9 @@ class RamadanMonthView(APIView):
                                 status=status.HTTP_400_BAD_REQUEST)
         else:
             start = date.fromisoformat(approx["start"])
-        tbl = ramadan.district_month(code, start, qp.get("days") or 30)
+        days = qp.get("days") or (approx.get("days") if approx.get("official") and not raw
+                                  else None) or 30
+        tbl = ramadan.district_month(code, start, days)
         if tbl is None:
             return Response({"error": "unknown_district"},
                             status=status.HTTP_400_BAD_REQUEST)
@@ -430,7 +437,24 @@ class AnalyticsDashboardView(APIView):
         if not request.user.is_staff:
             return Response({"detail": "owner only"}, status=status.HTTP_403_FORBIDDEN)
         rows = list(AnalyticsEvent.objects.all())
-        return Response(analytics.dashboard(rows))
+        out = analytics.dashboard(rows)
+        # design-1-batch-e (owner 017): active users come from the server's
+        # own per-day record of use (ActiveDay), so a new user who used the
+        # app today is in DAU / WAU / MAU even when the phone sent no
+        # analytics event (the app has no analytics consent flow yet).
+        try:
+            from datetime import timedelta as _td
+            from django.utils import timezone as _tz
+            from .models import ActiveDay
+            today = _tz.localdate()
+            pairs = (ActiveDay.objects
+                     .filter(day__gte=today - _td(days=29), day__lte=today,
+                             user__is_superuser=False)
+                     .values_list("day", "user_id"))
+            out["active"] = analytics.active_from_days(pairs, today)
+        except Exception:
+            pass
+        return Response(out)
 
 
 # ===========================================================================

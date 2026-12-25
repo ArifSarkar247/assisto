@@ -568,7 +568,7 @@ class _OfflineSheetState extends State<_OfflineSheet> {
   Widget build(BuildContext context) {
     final t = widget.t;
     final s = Theme.of(context).colorScheme;
-    final mb = _m == null ? 0 : (CityMapStyle.packBytes(_m!) / (1024 * 1024)).ceil();
+    final mb = _m == null ? 0 : (CityMapStyle.packBytesShown(_m!) / (1024 * 1024)).ceil();
     return Padding(
       key: const ValueKey('city_map_offline_sheet'),
       padding: withNavBarInset(context, const EdgeInsets.all(Gap.lg)),

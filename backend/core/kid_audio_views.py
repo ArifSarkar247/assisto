@@ -196,7 +196,9 @@ class SessionEventView(APIView):
 
 
 class LogView(APIView):
-    """GET — every session row where I am the parent OR the child."""
+    """GET — every session row where I am the parent OR the child, AND (owner
+    017) every session about a child I am a verified parent of — so the other
+    parent in the family sees each listen too, not only the one who asked."""
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
@@ -205,7 +207,8 @@ class LogView(APIView):
         from . import req_memo
         me = request.user
         KA.enforce(me)
-        rows = (KidAudioSession.objects.filter(Q(guardian=me) | Q(child=me))
+        kids = KA.my_children(me)
+        rows = (KidAudioSession.objects.filter(Q(guardian=me) | Q(child=me) | Q(child_id__in=kids))
                 .select_related("guardian", "child")[:100])
         # speed359: each person's name read once per request (was twice per row)
         with req_memo.scope():

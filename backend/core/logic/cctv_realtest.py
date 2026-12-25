@@ -107,6 +107,31 @@ def record(site, step, ok, code="", vendor="imou", serial="", camera_id=None, no
         return None
 
 
+def record_alert(site, vendor, decision, row, at_epoch=None, now_epoch=None, serial="",
+                 camera_id=None, human=False, photo=False):
+    """cctv-a: the "alert" line for a brand-cloud alarm that did NOT come
+    through the Imou callback (EZVIZ poll, DoLynk push / poll, an Imou OAuth
+    poll, Hik-Connect), so the owner's real-test checklist turns green for
+    EZVIZ and Dahua too. `decision` / `row` are SV._ingest_event's answer.
+    Latency = when Assisto had it minus the camera's own event time.
+    Never raises."""
+    try:
+        decision = decision or {}
+        grouped = bool(decision.get("grouped"))
+        why = ("raised" if row is not None and not grouped else "grouped" if grouped else
+               str(decision.get("reason") or decision.get("why") or "not_raised"))
+        ok = row is not None or grouped
+        lat = None
+        if at_epoch:
+            now_epoch = float(now_epoch if now_epoch is not None else time.time())
+            lat = round(max(0.0, now_epoch - float(at_epoch)), 1)
+        return record(site, "alert", ok, "" if ok else why, vendor=vendor, serial=serial,
+                      camera_id=camera_id, latency_s=lat, human=bool(human),
+                      photo=bool(photo), decision=why)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def site_for_serial(provider, serial):
     """The owner's / admin's site whose link holds this device serial (a push
     for a camera that is not imported yet), else None — never a customer's."""

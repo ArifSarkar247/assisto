@@ -20,8 +20,15 @@ String _localeNum(BuildContext context, int n) {
 /// (moon-sighting varies by country, so we never hard-code it). Highlights the
 /// current day ("day N of 30"). Mirrors `core.logic.ramadan.ramadan_calendar`.
 /// The start date is kept locally (SharedPreferences); nothing is invented.
+///
+/// vision-5: when the user has NOT picked a start, the OFFICIAL start the
+/// owner set (moon-sighting committee, served by /ramadan/times) is used —
+/// never the tabular estimate. The user's own pick always wins.
 class RamadanCalendar extends StatefulWidget {
-  const RamadanCalendar({super.key});
+  const RamadanCalendar({super.key, this.officialStart});
+
+  /// The official 1 Ramadan from the server, or null (not announced yet).
+  final DateTime? officialStart;
   @override
   State<RamadanCalendar> createState() => _RamadanCalendarState();
 }
@@ -53,7 +60,7 @@ class _RamadanCalendarState extends State<RamadanCalendar> {
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: _start ?? now,
+      initialDate: _effectiveStart ?? now,
       firstDate: DateTime(now.year - 1),
       lastDate: DateTime(now.year + 2),
     );
@@ -65,10 +72,14 @@ class _RamadanCalendarState extends State<RamadanCalendar> {
     if (mounted) setState(() => _start = picked);
   }
 
+  /// The user's pick, else the official start (vision-5), else none.
+  DateTime? get _effectiveStart => _start ?? widget.officialStart;
+
   int? _currentDay() {
-    if (_start == null) return null;
+    final s = _effectiveStart;
+    if (s == null) return null;
     final today = DateUtils.dateOnly(DateTime.now());
-    final start = DateUtils.dateOnly(_start!);
+    final start = DateUtils.dateOnly(s);
     final diff = today.difference(start).inDays;
     if (diff < 0 || diff >= _length) return null;
     return diff + 1;
@@ -100,10 +111,10 @@ class _RamadanCalendarState extends State<RamadanCalendar> {
             TextButton(
               onPressed: _pickStart,
               child:
-                  Text(_start == null ? t.ramadanSetStart : t.ramadanChangeStart),
+                  Text(_effectiveStart == null ? t.ramadanSetStart : t.ramadanChangeStart),
             ),
           ]),
-          if (_start == null)
+          if (_effectiveStart == null)
             Padding(
               padding: const EdgeInsets.only(top: Gap.xs),
               child: Text(t.ramadanSetStartHint,

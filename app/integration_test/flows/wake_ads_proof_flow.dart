@@ -24,6 +24,13 @@
 //        Bangla notification; Battery Saver pauses it (mic released) and
 //        resumes it; Pause 1 h / Resume; OFF stops the service + notification
 //        at once; a detection opens Assisto Voice
+//   wk3  (mock-02) "Test the wake word": 10 tries counted from REAL
+//        detections (synthetic eSpeak clips fed to the real engine by the
+//        service's CI-only debug audio), near-misses missed, no Voice/no
+//        history during the test, result saved; a detection outside the
+//        test opens Assisto Voice and is logged (time only) as "heard
+//        nothing"; "I didn't say it" nudges the threshold on the phone;
+//        Clear history empties it
 //   ad1  EEA user: Google's consent form shows BEFORE any ad request (and
 //        before the SDK starts); "Do not consent" -> non-personalised only
 //        (even though the owner allows personalised ads); the form closed
@@ -40,6 +47,7 @@
 //   ad5  a paid plan (Premium trial) -> zero ad requests anywhere
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:assisto/ads/ad_placements.dart' show BannerPacer;
 import 'package:assisto/ads/ad_rules.dart';
@@ -76,6 +84,9 @@ import 'package:assisto/screens/voice_sos_screen.dart';
 import 'package:assisto/screens/wake_disclosure_screen.dart';
 import 'package:assisto/voice/va_native.dart';
 import 'package:assisto/voice/va_wake.dart';
+import 'package:assisto/voice/wake_history.dart';
+import 'package:assisto/screens/wake_history_screen.dart';
+import 'package:assisto/screens/wake_test_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -516,6 +527,207 @@ void registerWakeAdsProofFlows() {
     }
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 7));
+
+  // mock-02 (rows 19/20): "Test the wake word" + wake history on the REAL
+  // wake service. The CI emulator has no voice, so the service's CI-only
+  // debug audio (WakeDebugFeed.kt; refused by release builds) feeds
+  // synthetic eSpeak clips (tools/wakeword/proof/make_clips.py) to the REAL
+  // engine + detector in place of the microphone — every count on the page
+  // is a real detection of the shipped model.
+  realityFlow('wk3_selftest_history_false_wake', 'Hey Assisto',
+      'Test the wake word: 10 tries counted from REAL detections (synthetic clips into the real engine) - positives heard, 2 near-miss phrases missed, no Assisto Voice and nothing in the history during the test, result saved on the card; a detection outside the test opens Assisto Voice and lands in the wake history as heard nothing; the not-me answer nudges the threshold on the phone; Clear history empties it',
+      (f) async {
+    await f.home();
+    await _bangla(f);
+    final pos = <(String, Uint8List)>[];
+    final neg = <(String, Uint8List)>[];
+    await f.step('the synthetic clips reach the phone (eSpeak voices, no real person)', () async {
+      final kv = await _host(f, 'wake_clips', seconds: 90);
+      f.note('clips pushed: ${kv['pushed']}');
+      final files = await f.net(() async {
+        final d = Directory('${(await f.h.outDir()).path}/wakeclips');
+        if (!await d.exists()) return <File>[];
+        final l = d.listSync().whereType<File>().where((x) => x.path.endsWith('.raw')).toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+        return l;
+      });
+      for (final x in files) {
+        final name = x.uri.pathSegments.last;
+        final bytes = await f.net(() => x.readAsBytes());
+        if (name.startsWith('pos_') && pos.length < 8) pos.add((name, bytes));
+        if (name.startsWith('neg_') && neg.length < 2) neg.add((name, bytes));
+      }
+      if (pos.length < 8 || neg.length < 2) {
+        throw TestFailure('need 8 positive + 2 negative clips, got ${pos.length} + ${neg.length}');
+      }
+    });
+    final sw = find.byKey(const Key('va-wake-switch'));
+    Future<void> openSettings() async {
+      await f.openRoute('voice_settings');
+      await f.waitFor(find.byType(VoiceAssistantSettingsScreen), what: 'voice settings');
+      await f.scrollToBuilt(sw, seconds: 30, what: 'the Hey Assisto switch');
+      await f.tester.ensureVisible(sw);
+      await f.pumpFor(const Duration(milliseconds: 500));
+    }
+
+    Future<Map<Object?, Object?>> status() async =>
+        (await f.net<Map<Object?, Object?>?>(VaNative.wakeStatus)) ?? const {};
+    int detections(Map<Object?, Object?> s) => s['detections'] is int ? s['detections'] as int : -1;
+    String bnNum(int n) => String.fromCharCodes('$n'.codeUnits.map((c) => 0x09E6 + c - 0x30));
+    int shown(String key) {
+      final txt = find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text)).first;
+      final s = f.tester.widget<Text>(txt).data ?? '';
+      final latin = String.fromCharCodes(
+          s.codeUnits.map((c) => c >= 0x09E6 && c <= 0x09EF ? c - 0x09E6 + 0x30 : c));
+      return int.tryParse(latin.replaceAll(RegExp(r'[^0-9]'), '')) ?? -1;
+    }
+
+    var heardPos = 0;
+    final heardClips = <Uint8List>[];
+    try {
+      await f.step('CI test audio on (debuggable build), "Hey Assisto" ON at the default sensitivity', () async {
+        final armed = await f.net(() => VaNative.wakeDebugFeed(true));
+        if (armed != 'ok') throw TestFailure('the CI test audio was refused: $armed');
+        if (!await f.net(VaWake.disclosureAccepted)) await f.net(VaWake.acceptDisclosure);
+        await openSettings();
+        if (!f.tester.widget<Switch>(sw).value) await f.tap(sw, settleSeconds: 2);
+        await f.eventually('the wake service listens (model downloaded + checked on the phone)', () async {
+          final s = await VaNative.wakeStatus();
+          return '${s?['state']}' == 'listening';
+        }, seconds: 90);
+      });
+      final before = await f.net(WakeHistory.load);
+      late int startCount;
+      await f.step('Settings -> Test the wake word: the page arms the self-test on the service', () async {
+        await openSettings();
+        final open = find.byKey(const Key('va-wake-test'));
+        await f.scrollToBuilt(open, what: 'the Test the wake word button');
+        await f.tester.ensureVisible(open);
+        await f.tap(open, settleSeconds: 2);
+        await f.waitFor(find.byType(WakeTestScreen), what: 'the self-test page');
+        f.expectVisible(_sees(_bn.vaWtSayNow), 'Bangla "Now say: Hey Assisto"');
+        f.expectVisible(_sees(_bn.vaWtPrivacy), 'test audio stays on the phone');
+        await f.eventually('the service knows a self-test runs', () async {
+          final s = await VaNative.wakeStatus();
+          return s?['selfTest'] == true;
+        }, seconds: 10);
+        startCount = detections(await status());
+        if (startCount < 0) throw TestFailure('the service reports no detection counter');
+      });
+      await f.step('10 tries: 8 positive clips then 2 near-miss phrases, each counted from the engine', () async {
+        final clips = [...pos, ...neg];
+        for (var i = 0; i < 10; i++) {
+          await f.waitFor(
+              find.text(_bn.vaWtTry(bnNum(i + 1), bnNum(10))),
+              seconds: 25,
+              what: 'try ${i + 1} of 10');
+          await f.pumpFor(const Duration(milliseconds: 1600)); // the try is armed
+          final c0 = detections(await status());
+          final r = await f.net(() => VaNative.wakeDebugReplay(clips[i].$2));
+          if (r == null || !r.startsWith('queued')) throw TestFailure('clip ${clips[i].$1} not queued: $r');
+          final end = DateTime.now().add(const Duration(seconds: 25));
+          while (DateTime.now().isBefore(end) &&
+              shown('wake-test-heard') + shown('wake-test-missed') < i + 1) {
+            await f.tester.pump(const Duration(milliseconds: 250));
+          }
+          final h = shown('wake-test-heard'), m = shown('wake-test-missed');
+          if (h + m != i + 1) throw TestFailure('try ${i + 1} never resolved (heard $h, missed $m)');
+          final heardNow = detections(await status()) > c0;
+          f.note('${clips[i].$1}: ${heardNow ? 'heard' : 'missed'}');
+          if (i < 8 && heardNow) {
+            heardPos++;
+            heardClips.add(clips[i].$2);
+          }
+          if (i >= 8 && heardNow) throw TestFailure('a near-miss phrase woke it: ${clips[i].$1}');
+          if (i == 6) await f.shot('wk3-selftest-running');
+          if (find.byType(VoiceAssistantScreen).evaluate().isNotEmpty) {
+            throw TestFailure('Assisto Voice opened during the self-test');
+          }
+        }
+      });
+      await f.step('result: the page counts = the engine counts; saved; nothing in the history', () async {
+        await f.waitFor(find.byKey(const Key('wake-test-result')), what: 'the result');
+        final h = shown('wake-test-heard'), m = shown('wake-test-missed');
+        final delta = detections(await status()) - startCount;
+        f.note('self-test: heard $h, missed $m, engine detections $delta, positives heard $heardPos/8');
+        if (h != delta) throw TestFailure('page says heard $h but the engine detected $delta');
+        if (h + m != 10) throw TestFailure('not 10 tries: $h + $m');
+        if (heardPos < 5) throw TestFailure('only $heardPos of 8 positive clips detected');
+        f.expectVisible(_sees(_bn.vaWtResultTitle(bnNum(h), bnNum(10))), 'Bangla result line');
+        await f.shot('wk3-selftest-result');
+        final last = await f.net(WakeHistory.lastSelfTest);
+        if (last == null || last.heard != h || last.total != 10) throw TestFailure('result not saved: $last');
+        final after = await f.net(WakeHistory.load);
+        if (after.length != before.length) throw TestFailure('self-test detections went into the history');
+        await f.tap(find.byKey(const Key('wake-test-done')), settleSeconds: 2);
+        await f.waitFor(find.byType(VoiceAssistantSettingsScreen), what: 'back on settings');
+        await f.scrollToBuilt(find.byKey(const Key('va-wake-last-test')), what: 'the last-test line');
+        if ((await status())['selfTest'] == true) throw TestFailure('self-test still armed after leaving the page');
+      });
+      late int wakeId;
+      await f.step('a detection outside the test opens Assisto Voice and is logged (time only)', () async {
+        await f.backToHome();
+        final r = await f.net(() => VaNative.wakeDebugReplay(heardClips.first));
+        if (r == null || !r.startsWith('queued')) throw TestFailure('clip not queued: $r');
+        await f.waitFor(find.byType(VoiceAssistantScreen), seconds: 30, what: 'Assisto Voice after the wake word');
+        await f.pumpFor(const Duration(seconds: 3));
+        await f.shot('wk3-voice-after-wake');
+        await f.backToHome(); // nothing said -> "woke but heard nothing"
+        await f.pumpFor(const Duration(seconds: 2));
+        final ev = await f.net(WakeHistory.load);
+        if (ev.length != before.length + 1) throw TestFailure('history has ${ev.length}, want ${before.length + 1}');
+        final e = ev.first;
+        wakeId = e.id;
+        if (e.heardSomething || !e.asks) throw TestFailure('the wake-up should be "heard nothing", unanswered: ${e.said}');
+        final raw = await f.net(VaNative.wakeLog);
+        if (raw.any((m) => m.keys.any((k) => !{'id', 't'}.contains(k)))) {
+          throw TestFailure('the native log keeps more than the time: $raw');
+        }
+      });
+      await f.step('Wake history: today 1, maybe wrong 1, battery labelled estimate; the not-me answer nudges the threshold', () async {
+        final bias0 = ((await status())['bias'] as num?)?.toDouble() ?? -1;
+        await openSettings();
+        final open = find.byKey(const Key('va-wake-history'));
+        await f.scrollToBuilt(open, what: 'the Wake history button');
+        await f.tester.ensureVisible(open);
+        await f.tap(open, settleSeconds: 2);
+        await f.waitFor(find.byType(WakeHistoryScreen), what: 'wake history');
+        await f.waitFor(find.byKey(ValueKey('wake-history-item-$wakeId')), what: 'the wake-up row');
+        f.expectVisible(_sees(_bn.vaWhNothing), 'Bangla "woke but heard nothing"');
+        f.expectVisible(_sees(_bn.vaWhBattery), 'battery labelled (estimate)');
+        if (shown('wake-history-woke') < 1) throw TestFailure('woke today shows ${shown('wake-history-woke')}');
+        if (shown('wake-history-wrong') < 1) throw TestFailure('maybe wrong shows ${shown('wake-history-wrong')}');
+        await f.shot('wk3-history');
+        await f.tap(find.byKey(ValueKey('wake-history-notme-$wakeId')), settleSeconds: 2);
+        await f.waitFor(_sees(_bn.vaWhMarkedNotMe), what: 'the answer is shown');
+        await f.eventually('the threshold nudge is stored on the phone', () async {
+          final s = await VaNative.wakeStatus();
+          final b = (s?['bias'] as num?)?.toDouble() ?? -1;
+          return b > bias0 && b <= 0.0301;
+        }, seconds: 10);
+        final ev = await f.net(WakeHistory.load);
+        if (ev.first.verdict != WakeVerdict.notMe) throw TestFailure('answer not saved');
+        await f.shot('wk3-history-not-me');
+      });
+      await f.step('Clear history -> confirm -> empty (native log + notes)', () async {
+        await f.tap(find.byKey(const Key('wake-history-clear')), settleSeconds: 1);
+        await f.tap(find.byKey(const Key('wake-history-clear-yes')), settleSeconds: 2);
+        await f.waitFor(_sees(_bn.vaWhEmpty), what: 'the empty history');
+        final ev = await f.net(WakeHistory.load);
+        if (ev.isNotEmpty) throw TestFailure('history not cleared: ${ev.length}');
+        await f.shot('wk3-history-cleared');
+      });
+    } finally {
+      try {
+        await f.net(() => VaNative.wakeDebugFeed(false));
+        await f.net(() => VaNative.wakeSelfTest(0));
+        await f.net(() => VaNative.wakeSetBias(0));
+      } catch (_) {}
+      if ('${(await status())['state']}' != 'stopped') await f.net(VaWake.stop);
+      await f.backToHome();
+    }
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 10));
 
   // ============================================================ ads + consent
   realityFlow('ad1_eea_form_first_no_means_npa', 'Ads and consent',

@@ -209,7 +209,11 @@ class SearchTests(Base):
         byid = {x["id"]: x for x in rows}
         self.assertIsNone(byid[near_ok.id]["phone"])
         self.assertIsNone(byid[near_ok.id]["email"])
-        self.assertTrue(byid[pub.id]["phone"])
+        # city-blood-best (privacy, stricter): even a donor who chose to show
+        # the number is never revealed in a stranger's search — only after
+        # the donor accepts that person's request (BloodPhoneRevealTests)
+        self.assertIsNone(byid[pub.id]["phone"])
+        self.assertIsNone(byid[pub.id]["email"])
         self.assertFalse(byid[near_late.id]["eligible"])
         self.assertTrue(byid[near_late.id]["next_date"])
         r = c.get("/api/v1/blood-panel/donors", {"group": "A+", "lat": MIRPUR[0], "lng": MIRPUR[1],
@@ -408,6 +412,15 @@ class ThreadTests(Base):
         a, d = self.donor("Ahad", "A+", NEAR, phone_public=True)
         r = self.api(self.req_user).post("/api/v1/blood-panel/donors/%d/message" % d.id, {"text": "hi there"},
                                          format="json")
+        tid = r.json()["thread"]["id"]
+        # city-blood-best (stricter): a first message from the seeker never
+        # reveals it ...
+        self.assertIsNone(r.json()["thread"]["phone"])
+        # ... the donor accepting the seeker's request does (donor chose it)
+        rid = self.post_req().json()["request"]["id"]
+        self.api(a).post("/api/v1/blood-panel/requests/%d/respond" % rid, {"answer": "can"},
+                         format="json")
+        r = self.api(self.req_user).get("/api/v1/blood-panel/threads/%d" % tid)
         self.assertEqual(r.json()["thread"]["phone"], a.phone)
 
 

@@ -37,6 +37,7 @@ from . import probashi_plan as _PB   # probashi-plan
 from .. import ai_config as _AIR      # ai-router: models, caps, prices
 from . import pricing_40 as _P40      # pricing-40: chat modes (default OFF)
 from . import cctv_plan as _CCTV     # cctvprice: CCTV plan (Play), cost guards
+from . import legacy_price as _LGP   # legacy-price: digital legacy SMS/call guard
 from . import ai_levels as _AIL     # aifinal PART 3
 from . import safe_plans as _SAFE    # safeplans: Child / Safe Family / School Safe
 from . import plan_book as _BOOK     # plansprep: the one source of plan numbers
@@ -756,6 +757,7 @@ def DEFAULTS():
         "referral": dict(_REFERRAL_DEFAULTS),
         "shop": dict(_SHOP_DEFAULTS),
         "cctv_plan": _CCTV.defaults(),     # cctvprice
+        "legacy": _LGP.defaults(),         # legacy-price (owner 24 Dec)
         "safe_plans": _SAFE.defaults(),    # safeplans
         # o1-otp: OTP limits (admin-editable)
         "otp": dict(_OTP_DEFAULTS),
@@ -947,6 +949,7 @@ def _normalize(data):
         "referral": _norm_referral(d.get("referral"), base["referral"]),
         "shop": _norm_shop(d.get("shop"), base["shop"]),
         "cctv_plan": _CCTV.normalize_cfg(d.get("cctv_plan")),   # cctvprice
+        "legacy": _LGP.normalize_cfg(d.get("legacy")),   # legacy-price
         "safe_plans": _SAFE.normalize_cfg(d.get("safe_plans")),   # safeplans
         "otp": _norm_otp(d.get("otp"), base["otp"]),
         "sms": sms_block,                                     # smsotp
@@ -1494,6 +1497,17 @@ def margin_warnings(cfg):
             out.append({"code": "cctv_below_40", "plan": "cctv", "period": "mo",
                         "min_pct": cp["min_pct"],
                         "per_camera_cost": cp["per_camera_cost"]})
+    except Exception:
+        pass
+    # cctv-a: the same for the 7-day free trial (per camera brand, the
+    # trial's cost carried by the trials that convert) — e.g. a real DoLynk
+    # price typed in Owner Admin that the trial cannot carry
+    try:
+        tr = _CCTV.trial_profit_rows((cfg or {}).get("cctv_plan"))
+        if not tr["ok"]:
+            out.append({"code": "cctv_trial_below_40", "plan": "cctv", "period": "trial",
+                        "below": ["%s:%s" % b for b in tr["below"]],
+                        "min_pct": min(r["pct"] for r in tr["rows"])})
     except Exception:
         pass
     # safeplans: an owner edit that drops a safety plan below 40 % worst case

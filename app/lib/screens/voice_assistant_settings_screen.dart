@@ -12,7 +12,11 @@ import 'package:assisto/widgets/app_sheet.dart';
 import '../voice/va_native.dart';
 import '../voice/va_wake.dart';
 import '../voice/va_wake_logic.dart';
+import '../voice/wake_history.dart';
+import '../widgets/ladder_common.dart' show fmtInt;
 import 'wake_disclosure_screen.dart';
+import 'wake_history_screen.dart';
+import 'wake_test_screen.dart';
 import 'wake_oem_guide_screen.dart';
 
 /// Assisto Voice settings: make Assisto the phone's default digital
@@ -59,6 +63,7 @@ class _VoiceAssistantSettingsScreenState
   bool _busy = false;
   String _music = 'auto';
   List<String> _installed = const [];
+  WakeSelfTestResult? _lastTest; // mock-02
 
   AppLocalizations get t => AppLocalizations.of(context);
 
@@ -92,6 +97,7 @@ class _VoiceAssistantSettingsScreenState
     final music = await Settings.getString(VaExecutor.musicPrefKey) ?? 'auto';
     final level = await VaWake.level();
     final lockedOk = await VaWake.lockedOk();
+    final lastTest = await WakeHistory.lastSelfTest();
     if (widget.debugStatic) {
       if (mounted) {
         setState(() {
@@ -100,6 +106,7 @@ class _VoiceAssistantSettingsScreenState
           _music = music;
           _level = level;
           _lockedOk = lockedOk;
+          _lastTest = lastTest;
           _loaded = true;
           _engine = true;
           _cfg = widget.debugModel
@@ -127,6 +134,7 @@ class _VoiceAssistantSettingsScreenState
       _wake = st;
       _level = level;
       _lockedOk = lockedOk;
+      _lastTest = lastTest;
       _engine = native && st.run != WakeRun.engineMissing && st.run != WakeRun.unknown;
       _loaded = true;
     });
@@ -510,7 +518,42 @@ class _VoiceAssistantSettingsScreenState
                       icon: const Icon(Icons.pause_rounded),
                       label: Text(t.vaWkPause1h)),
             ),
+            // mock-02: "Test the wake word" (10 tries, real detections)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('va-wake-test'),
+                onPressed: _openTest,
+                icon: const Icon(Icons.fact_check_rounded),
+                label: Text(t.vaWtOpen),
+              ),
+            ),
+            if (_lastTest != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: Gap.md, bottom: Gap.xs),
+                child: Text(
+                    t.vaWtLast(fmtInt(context, _lastTest!.heard),
+                        fmtInt(context, _lastTest!.total), fmtInt(context, _lastTest!.meters)),
+                    key: const Key('va-wake-last-test'),
+                    style: AType.bodyMedium.copyWith(color: scheme.ds.muted)),
+              ),
           ],
+          // mock-02: when it woke up (last 7 days, on this phone only)
+          if (on || !blocked)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('va-wake-history'),
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => widget.debugStatic
+                            ? const WakeHistoryScreen(debugEvents: [])
+                            : const WakeHistoryScreen())),
+                icon: const Icon(Icons.history_rounded),
+                label: Text(t.vaWhOpen),
+              ),
+            ),
           if (!blocked) ...[
             const SizedBox(height: Gap.md),
             Text(t.vaWkSensitivity,
@@ -563,6 +606,17 @@ class _VoiceAssistantSettingsScreenState
             ),
           ),
         ]);
+  }
+
+  Future<void> _openTest() async {
+    await Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => widget.debugStatic
+                ? const WakeTestScreen(debugStatus: WakeStatus(WakeRun.listening, wanted: true))
+                : const WakeTestScreen()));
+    final last = await WakeHistory.lastSelfTest();
+    if (mounted) setState(() => _lastTest = last);
   }
 
   Widget _ttsCard(ColorScheme scheme) {

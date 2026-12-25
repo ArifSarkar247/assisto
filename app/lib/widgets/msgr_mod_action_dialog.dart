@@ -144,13 +144,13 @@ class MsgrModStatusPill extends StatelessWidget {
             Icon(icon, size: 13, color: color),
             const SizedBox(width: 4),
           ],
+          // design-1-batch-e: the label is in the text colour (amber / green
+          // text on its own pale tint failed WCAG AA); the icon + edge keep
+          // the status colour.
           Text(
             label,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: DsTokens.of(context).text, fontWeight: FontWeight.w700),
           ),
         ],
       ),

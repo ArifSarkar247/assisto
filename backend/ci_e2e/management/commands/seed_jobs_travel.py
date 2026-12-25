@@ -42,7 +42,10 @@ class Command(BaseCommand):
         FF.invalidate()
         JobApplication.objects.filter(user=a).delete()
         PaCollectionItem.objects.filter(
-            user=a, collection__in=["jobs/meta", "career/searches", "career/sources"]).delete()
+            user=a, collection__in=["jobs/meta", "career/searches", "career/sources",
+                                    # mock07: job alerts state + prefs; A starts with NO
+                                    # CV (jh3 = the no-CV mailto path; jh6 adds one)
+                                    "career/alert_state", "career/alert_prefs", "cv"]).delete()
         Reminder.objects.filter(user=a, link__type="career_deadline").delete()
         try:
             gh = len(S.fetch_source({"kind": "greenhouse", "value": "acme-ci", "label": "Acme"}))
@@ -61,6 +64,11 @@ class Command(BaseCommand):
             rw = len(S.reliefweb_jobs("officer") or [])
         except Exception as e:  # noqa: BLE001
             rw = "error: %s" % e
+        try:
+            fakes.grow_set(1)
+            grow = len(S.fetch_source({"kind": "greenhouse", "value": "grow-ci", "label": "Grow"}))
+        except Exception as e:  # noqa: BLE001
+            grow = "error: %s" % e
         comp = unseen.companion("bn")
         checks = [
             ("jobs on for A", FF.is_on("jobs", a, False)),
@@ -70,11 +78,13 @@ class Command(BaseCommand):
             ("fake Greenhouse board acme-ci: 3 jobs", gh == 3),
             ("ReliefWeb connected (CI appname)", S.reliefweb_ready()),
             ("fake ReliefWeb: 2 officer jobs", rw == 2),
+            ("fake Greenhouse board grow-ci: 1 job (mock07 alerts)", grow == 1),
             ("travel companion attribution", "তথ্যসূত্র" in (comp.get("attribution") or "")),
         ]
         failed = [n for n, ok in checks if not ok]
         out = {"checks": [{"name": n, "ok": bool(ok)} for n, ok in checks],
-               "failed_critical": failed, "greenhouse": gh, "reliefweb": rw}
+               "failed_critical": failed, "greenhouse": gh, "reliefweb": rw,
+               "grow": grow}
         with open(opts["out"], "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=1, default=str, ensure_ascii=False)
         self.stdout.write(json.dumps(out, default=str, ensure_ascii=False))

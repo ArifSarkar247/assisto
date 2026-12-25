@@ -62,14 +62,18 @@ class _Sheet {
   final Widget Function()? screen;
   final Finder Function()? tap;
   final void Function(BuildContext)? open;
-  const _Sheet({this.screen, this.tap, this.open});
+  /// tracker-wizard: a second tap on the way to the sheet (host -> wizard ->
+  /// "Another model, or not sure" -> the pair-by-ID sheet).
+  final Finder Function()? thenTap;
+  const _Sheet({this.screen, this.tap, this.open, this.thenTap});
 }
 
 final Map<String, _Sheet> _sheets = {
   // the bug the owner hit: Vehicle tracking -> Add tracker (FAB) -> sheet
   'veh_add_tracker': _Sheet(
       screen: () => const VehicleTrackingScreen(),
-      tap: () => find.byIcon(Icons.add_link_rounded)),
+      tap: () => find.byIcon(Icons.add_link_rounded),
+      thenTap: () => find.byKey(const ValueKey('tw-other-model'))),
   'checkout': _Sheet(
       open: (c) => CheckoutSheet.show(c, 'premium_monthly',
           backend: FakePaymentsBackend(), flavour: 'web')),
@@ -288,6 +292,12 @@ void main() {
           await _settle(tester);
           await tester.tap(spec.tap != null ? spec.tap!() : find.text('open-sheet'));
           await _settle(tester);
+          if (spec.thenTap != null) {
+            await tester.ensureVisible(spec.thenTap!());
+            await _settle(tester);
+            await tester.tap(spec.thenTap!());
+            await _settle(tester);
+          }
           expect(find.byType(BottomSheet), findsWidgets,
               reason: '${s.key}: the sheet did not open');
           await _scrollSheetToEnd(tester);

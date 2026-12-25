@@ -30,6 +30,7 @@ class Command(BaseCommand):
 
     @track_job("storage_recompute")
     def handle(self, *args, **opts):
+        from core import vault_at_rest as VAR
         from core.models import (User, Document, CircleStatus, ChatBackup,
                                   StorageUsage)
         now = timezone.now()
@@ -38,7 +39,12 @@ class Command(BaseCommand):
             total = 0
             # vault documents
             for d in Document.objects.filter(user=u).only("file"):
-                total += _file_size(getattr(d, "file", None))
+                n = _file_size(getattr(d, "file", None))
+                # vault at rest: a sealed copy (random name *.avr) counts its
+                # PLAIN size — the envelope overhead is never charged
+                if n and str(getattr(d.file, "name", "")).endswith(VAR.SUFFIX):
+                    n = max(0, n - VAR.HEADER - 16)
+                total += n
             # avatar
             u_full = User.objects.filter(pk=u.pk).only("photo").first()
             if u_full is not None:

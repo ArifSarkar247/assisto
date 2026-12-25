@@ -14,6 +14,8 @@
   GET  /train/offline/meta                          {version, size_bytes, updated_at}
   GET  /train/offline/pack?have=<version>           gzip JSON {version, trains, towers}
   GET  /train/points                                my helper points (not money)
+  GET  /train/points/mine                           mock-01: "My rider points" page
+  POST /train/points/redeem                         mock-01: whole blocks -> AI credits
 """
 import gzip
 import json
@@ -207,3 +209,24 @@ class PointsView(APIView):
     def get(self, request):
         return R({"ok": True, "points": TE.points_balance(request.user),
                   "money": False})
+
+
+class PointsMineView(APIView):
+    """mock-01 (owner mockup 01_train_points): balance, this month, the rate,
+    and the rider's OWN "how you earned them" lines (0 = not counted)."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        from . import train_points as TP
+        return R(TP.page(request.user))
+
+
+class PointsRedeemView(APIView):
+    """mock-01: points -> AI credits (whole blocks; a double tap redeems once)."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        from . import train_points as TP
+        from .i18n import req_lang
+        code, body = TP.redeem(request.user, lang=req_lang(request))
+        return R(body, status=code)

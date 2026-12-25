@@ -1,0 +1,67 @@
+# mock07/mock20 (owner rule: a screen built from an approved owner mockup is
+# shown next to that mockup before it reaches main). Renders the gallery
+# shots of the built screens (test/screenshots_test.dart) on this branch and
+# joins each with its owner mockup (owner_actions/mockups/<id>_*.png) into one
+# MOCKUP | BUILT image (test/mockups/mockup_vs_after_test.dart).
+# Artifact: mockup-vs-built. Never deploys anything.
+name: mockup-shots
+
+on:
+  push:
+    branches: ['ci/mock-*']
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: 'mockup id = gallery shot, comma separated (empty = the list in the test)'
+        required: false
+        default: ''
+
+concurrency:
+  group: mockup-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PAIRS: ${{ github.event.inputs.pairs || '07_job_alerts=crr_job_alerts,07_job_apply_cv=crr_job_apply_cv,20_job_reliefweb_card=crr_jobs_reliefweb' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'  # tools/ci/flutter_version.txt
+          channel: stable
+          cache: true
+      - name: built screens — gallery shots
+        working-directory: app
+        env:
+          ASSISTO_SHOT_DIR: ${{ runner.temp }}/after
+        run: |
+          SHOTS=$(python3 -c "import os; print(','.join(p.split('=')[1].strip() for p in os.environ['PAIRS'].split(',') if '=' in p))")
+          flutter pub get && flutter gen-l10n
+          ASSISTO_SHOT_ONLY="$SHOTS" flutter test --no-pub test/screenshots_test.dart
+      - name: join mockup | built
+        working-directory: app
+        env:
+          ASSISTO_CMP_AFTER: ${{ runner.temp }}/after
+          ASSISTO_MOCKUP_DIR: ${{ runner.temp }}/mockups
+          ASSISTO_CMP_PAIRS: ${{ env.PAIRS }}
+        run: flutter test --no-pub test/mockups/mockup_vs_after_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mockup-vs-built
+          path: ${{ runner.temp }}/mockups
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mockup-shots-raw
+          path: ${{ runner.temp }}/after
+          if-no-files-found: ignore
+          retention-days: 7

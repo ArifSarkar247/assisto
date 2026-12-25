@@ -31,6 +31,10 @@
 //                 screen: wrong PIN → honest "wrong PIN, N tries left" and NO
 //                 key; no internet → honest "check the internet" and NO key;
 //                 right PIN → same key → an old message opens
+//   cx5 community B's community: A pastes the invite link → preview → ask to
+//                 join → "waiting" list → B approves → A is a member, the
+//                 community opens; B resets the link → A's old link = honest
+//                 "cannot open" (h1-nightly, row 48)
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -794,4 +798,125 @@ void registerCircleExtrasFlows() {
     }
     await f.step('back to English', () => _english(f));
   }, timeout: const Duration(minutes: 8));
+
+  // ------------------------------------------------------------ cx5 community
+  // h1-nightly (OWNER_NEEDS_TO_9 H6 row 48: "community (group / join) emulator
+  // proof"): B runs a community; A joins it the way a person does — paste
+  // B's invite link in "Join with a link or code" -> preview -> "Ask to join"
+  // -> waiting list; B (admin) approves on the server -> A is a member, the
+  // community opens; B makes a NEW link -> A's old link is refused honestly.
+  realityFlow('cx5_community_join', 'My Circle',
+      'Community (Bangla): paste invite link -> preview -> ask to join -> waiting -> admin approves -> member, opens; old link after a reset = honest "cannot open"',
+      (f) async {
+    await f.home();
+    await _online(f);
+    await _bangla(f);
+    final apiB = await f.h.backend(userB: true);
+    final apiA = await f.h.backend();
+    final name = 'CX পাড়া কমিউনিটি $_tag';
+    late int cid;
+    late String code;
+    try {
+      await f.step('B creates a community and shares its invite link', () async {
+        final made = await f.net(() => apiB.postJson('/community/create',
+            {'name': name, 'description': 'মিরপুর ১০ — বাজার ও নিরাপত্তা'}));
+        cid = (((made['community'] as Map?) ?? made)['id'] as num).toInt();
+        final inv = await f.net(() => apiB.getJson('/community/$cid/invite'));
+        code = '${inv['code']}';
+        if (code.length < 6 || '${inv['url']}'.endsWith('/cm/$code') != true) {
+          throw TestFailure('invite: $inv');
+        }
+      });
+      await f.step('A pastes the link in "join with a link or code" -> preview with the name', () async {
+        await f.openRoute('communities', settleSeconds: 4);
+        if (await f.appears(find.byKey(const Key('bbl2-later')), seconds: 4)) {
+          await f.tap(find.byKey(const Key('bbl2-later')), settleSeconds: 2);
+        }
+        await f.shot('communities-tab');
+        // the list's top row, or the empty state's button (no community yet)
+        final tile = find.byKey(const Key('chx-community-join')).hitTestable();
+        if (tile.evaluate().isNotEmpty) {
+          await f.tap(tile, settleSeconds: 2);
+        } else {
+          await f.tap(find.text(_bn.chxJoinWithLink).hitTestable().last, settleSeconds: 2);
+        }
+        await f.tester.enterText(find.byKey(const Key('chx-join-link-field')),
+            'https://lifeassisto.com/cm/$code');
+        await f.pumpFor(const Duration(milliseconds: 500));
+        await f.shot('join-sheet');
+        await f.tap(find.text(_bn.chxOpenLink).hitTestable().last, settleSeconds: 4);
+        await f.waitFor(find.text(name), seconds: 20, what: 'the community preview (name)');
+        f.expectVisible(find.byKey(const Key('chx-ask-join')), '"ask to join" on the preview');
+        await f.shot('preview');
+      });
+      await f.step('A asks to join -> honest "request sent"; server: pending, A not a member yet', () async {
+        await f.tap(find.byKey(const Key('chx-ask-join')), settleSeconds: 4);
+        f.expectHttp('POST', '/communities/join');
+        await f.waitFor(find.text(_bn.chxRequestSentWait), seconds: 20, what: 'request-sent line');
+        await f.shot('requested');
+        final pre = await f.net(() => apiA.getJson('/communities/preview?code=$code'));
+        if (pre['state'] != 'requested') throw TestFailure('server state for A: ${pre['state']}');
+        final mine = await f.net(() => apiA.getJson('/communities'));
+        if (_rows(mine).any((c) => c['id'] == cid)) {
+          throw TestFailure('A is listed as a member before any approval');
+        }
+      });
+      await f.step('A\'s communities list shows it under "waiting for approval"', () async {
+        await f.backToHome();
+        await f.openRoute('communities', settleSeconds: 4);
+        await f.waitFor(find.text(_bn.chxWaitingApproval), seconds: 15, what: 'waiting section');
+        f.expectVisible(find.text(name), 'the community in the waiting list');
+        f.expectVisible(find.text(_bn.communityRequested), '"request sent" chip');
+        await f.shot('waiting-list');
+      });
+      await f.step('B (admin) sees A\'s request and approves it -> server: A is a member', () async {
+        final ok = await f.net(() async {
+          final g = await apiB.getJson('/community/$cid/groups');
+          final reqs = ((g['join_requests'] ?? const []) as List).whereType<Map>().toList();
+          if (reqs.length != 1) return 'join requests: ${reqs.length}';
+          final r = await apiB.postJson('/community/join-request/${reqs.first['id']}/approve');
+          if (r['state'] != 'approved') return 'approve: $r';
+          final mem = _rows(await apiB.getJson('/community/$cid/members'));
+          return mem.length == 2 ? 'ok' : 'members: ${mem.length}';
+        });
+        if (ok != 'ok') throw TestFailure(ok);
+      });
+      await f.step('A: the community is now in "my communities" and opens', () async {
+        await f.backToHome();
+        await f.openRoute('communities', settleSeconds: 4);
+        await f.waitFor(find.text(name), seconds: 15, what: 'the community in my list');
+        if (find.text(_bn.chxWaitingApproval).evaluate().isNotEmpty) {
+          throw TestFailure('still shown as waiting after the approval');
+        }
+        await f.shot('member-list');
+        await f.tap(find.text(name).hitTestable().first, settleSeconds: 4);
+        await f.waitFor(find.byType(AppBar), seconds: 10, what: 'community page');
+        f.expectVisible(find.descendant(of: find.byType(AppBar), matching: find.text(name)),
+            'the community page title');
+        await f.shot('community-open');
+        final pre = await f.net(() => apiA.getJson('/communities/preview?code=$code'));
+        if (pre['state'] != 'member') throw TestFailure('server state for A: ${pre['state']}');
+      });
+      await f.step('B makes a new link -> A\'s OLD link opens an honest "cannot open" page', () async {
+        final inv = await f.net(() => apiB.postJson('/community/$cid/invite'));
+        if ('${inv['code']}' == code) throw TestFailure('the link did not change');
+        await f.backToHome();
+        await f.openRoute('communities', settleSeconds: 4);
+        await f.tap(find.byKey(const Key('chx-community-join')).hitTestable(), settleSeconds: 2);
+        await f.tester.enterText(find.byKey(const Key('chx-join-link-field')),
+            'https://lifeassisto.com/cm/$code');
+        await f.pumpFor(const Duration(milliseconds: 500));
+        await f.tap(find.text(_bn.chxOpenLink).hitTestable().last, settleSeconds: 4);
+        await f.waitFor(find.text(_bn.chxNotFoundTitle), seconds: 20, what: 'honest not-found page');
+        f.expectVisible(find.text(_bn.chxNotFoundBody), 'why it cannot open');
+        if (find.byKey(const Key('chx-ask-join')).evaluate().isNotEmpty) {
+          throw TestFailure('the old link still offers "ask to join"');
+        }
+        await f.shot('old-link-refused');
+      });
+    } finally {
+      await f.backToHome();
+    }
+    await f.step('back to English', () => _english(f));
+  }, timeout: const Duration(minutes: 6));
 }

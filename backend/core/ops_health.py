@@ -186,6 +186,10 @@ JOBS = (
     # the exact line, which is the honest state.
     # remmeter: prepaid meter low pushes — installed live (15 * * * *)
     Job("meter_low_alerts", HOUR, "15 * * * *", "nice -n15 ionice -c3"),
+    # mock07: job alerts — saved searches checked (daily 09:00 / Friday
+    # 09:00 Dhaka slots), new jobs pushed once (core.career_alerts)
+    Job("career_alerts_tick", HOUR, "40 * * * *", "nice -n15 ionice -c3", lock=True,
+        args="--quiet"),
     # agent-proactive: nudges + morning brief (flag agent_core; UNIQUE per trigger)
     Job("agent_nudges", 15 * MIN, "*/15 * * * *", "nice -n10", args="--quiet"),
     # agentmem: weekly suggestions (Sunday 23:00 Dhaka = 17:00 UTC)
@@ -197,6 +201,9 @@ JOBS = (
     Job("calls_delivery_snapshot", DAY, "10 0 * * *"),
     # pricing-40: monthly real AI usage report to the owner (once per month)
     Job("ai_usage_monthly", 31 * DAY, "10 4 1 * *", grace=3 * DAY),
+    # design-1-batch-c (owner 44): monthly read-only check that every Service
+    # guide link (official .gov.bd pages) still opens
+    Job("guide_link_check", 31 * DAY, "50 4 2 * *", grace=3 * DAY),
     # cashguard: EZVIZ alarm poll (does nothing until EZVIZ keys + a camera)
     Job("ezviz_poll_alarms", MIN, "* * * * *", via="minute_jobs"),   # owner 2 Nov: no own process
     # flagprep: Agent Core worker (queued runs / deadlines; flag agent_core)
@@ -240,6 +247,9 @@ JOBS = (
     Job("city_tick", MIN, "* * * * *", via="minute_jobs"),
     # messv2: night-before bazar turn reminder (gated 20:00+, once per turn)
     Job("mess_tick", MIN, "* * * * *", via="minute_jobs"),
+    # vision-5: evening-before push for the owner's official Ramadan start
+    # (gated 16:00 -> quiet hours, once per start); idle = one indexed read
+    Job("ramadan_tick", MIN, "* * * * *", via="minute_jobs"),
     # livemon: read-only daily live health (Play vitals, crashes, 5xx, signups,
     # payments) -> logs/live_monitor_*.{json,txt}; gated: once a day from 06:00
     Job("live_monitor", MIN, "* * * * *", via="minute_jobs"),
@@ -278,6 +288,7 @@ MINUTE_JOBS = (("journey_sweep", {"quiet": True}), ("antitheft_escalate", {}),
                # citydata: after nearby; idle = two small reads
                ("city_tick", {"quiet": True}),
                ("mess_tick", {"quiet": True}),   # messv2
+               ("ramadan_tick", {"quiet": True}),   # vision-5
                # geminioff: Gemini 24 h breaker — one check a day while off
                ("gemini_probe", {"quiet": True}),
                # aimoney: ads per AI answer, once a day; idle = one read

@@ -149,10 +149,11 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
             icon: Icons.cloud_off_rounded,
             title: t.analyticsErrorTitle,
             message: t.analyticsErrorBody,
-            tint: Brand.danger,
-            action: FilledButton.tonal(
+            tint: Theme.of(context).colorScheme.ds.muted,
+            action: FilledButton.icon(
               onPressed: _load,
-              child: Text(t.analyticsRetry),
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(t.analyticsRetry),
             ),
           ),
         _Status.ok => _body(context, t),
@@ -215,17 +216,17 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.xl),
         children: [
-          _Header(title: t.analyticsTitle, subtitle: t.analyticsSubtitle),
-          const SizedBox(height: Gap.md),
-
-          // Actual data window (honest) + privacy reassurance.
-          if (rangeStart.isNotEmpty && rangeEnd.isNotEmpty)
-            Text(
-              '${t.analyticsDataRange}: '
-              '${_digits(rangeStart, loc)} - ${_digits(rangeEnd, loc)}',
-              style: AType.bodySmall.copyWith(color: Theme.of(context).colorScheme.ds.muted),
-            ),
-          const SizedBox(height: Gap.md),
+          // design-1-batch-e: the app bar already says "Analytics" — the
+          // hero carries the privacy promise and the real data window (the
+          // window was a small grey line floating under it).
+          _Header(
+            subtitle: t.analyticsSubtitle,
+            range: rangeStart.isNotEmpty && rangeEnd.isNotEmpty
+                ? '${t.analyticsDataRange}: '
+                    '${_digits(rangeStart, loc)} - ${_digits(rangeEnd, loc)}'
+                : null,
+          ),
+          const SizedBox(height: Gap.lg),
 
           // ---- Date-range picker (scopes the trend charts only) ----
           RangeChips(
@@ -614,36 +615,49 @@ class _EstimateBadge extends StatelessWidget {
 /// Brand-gradient header band (chat-first hero surface), matching the hub
 /// screens. Uses onPrimary-ish text on the gradient for WCAG contrast.
 class _Header extends StatelessWidget {
-  final String title;
   final String subtitle;
-  const _Header({required this.title, required this.subtitle});
+  final String? range;
+  const _Header({required this.subtitle, this.range});
 
   @override
   Widget build(BuildContext context) {
     final ds = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(top: Gap.md),
       child: DsHeroCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Icon(Icons.insights_rounded, color: ds.primaryInk),
-            const SizedBox(width: Gap.sm),
-            Expanded(
-              child: Text(
-                title,
-                style: AType.titleLarge.copyWith(color: ds.text, fontWeight: FontWeight.w800),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.verified_user_outlined, color: ds.primaryInk, size: 22),
+              const SizedBox(width: Gap.sm),
+              Expanded(
+                child: Text(subtitle,
+                    style: tx.bodyMedium?.copyWith(color: ds.text, height: 1.35)),
               ),
-            ),
-          ]),
-          const SizedBox(height: Gap.xs),
-          Text(
-            subtitle,
-            style: AType.bodyMedium.copyWith(color: ds.muted, height: 1.35),
-          ),
-        ],
-      ),
+            ]),
+            if (range != null) ...[
+              const SizedBox(height: Gap.md),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.xs + Gap.xxs),
+                decoration: BoxDecoration(
+                  color: ds.card,
+                  borderRadius: BorderRadius.circular(DsRadius.chip),
+                  border: Border.all(color: ds.border),
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.calendar_today_rounded, size: 16, color: ds.primaryInk),
+                  const SizedBox(width: Gap.xs + Gap.xxs),
+                  Flexible(
+                    child: Text(range!,
+                        style: tx.labelLarge?.copyWith(color: ds.text)),
+                  ),
+                ]),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -680,25 +694,30 @@ class _SectionTitle extends StatelessWidget {
 }
 
 /// Responsive grid of metric cards (two columns on phones, more on wide).
+/// design-1-batch-e: rows of equal-width tiles that grow with the text, so a
+/// long Bangla label is never cut ("…") at large font sizes.
 class _MetricGrid extends StatelessWidget {
   final List<_Metric> cards;
   const _MetricGrid({required this.cards});
 
   @override
   Widget build(BuildContext context) {
-    final w = MediaQuery.of(context).size.width;
-    final cols = w >= 720 ? 4 : 2;
-    return GridView.count(
-      crossAxisCount: cols,
-      mainAxisSpacing: Gap.md,
-      crossAxisSpacing: Gap.md,
-      // qa1: taller tiles at large font (fixed ratio overflowed at 2.0x)
-      childAspectRatio:
-          1.55 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.9),
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      children: cards,
-    );
+    return LayoutBuilder(builder: (context, box) {
+      final cols = box.maxWidth >= 720 ? 4 : 2;
+      final rows = <Widget>[];
+      for (var i = 0; i < cards.length; i += cols) {
+        if (i > 0) rows.add(const SizedBox(height: Gap.md));
+        rows.add(IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var j = 0; j < cols; j++) ...[
+              if (j > 0) const SizedBox(width: Gap.md),
+              Expanded(child: i + j < cards.length ? cards[i + j] : const SizedBox()),
+            ],
+          ]),
+        ));
+      }
+      return Column(children: rows);
+    });
   }
 }
 
@@ -714,34 +733,34 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final ds = DsTokens.of(context);
+    final tx = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(Gap.md),
       decoration: BoxDecoration(
-        color: scheme.ds.cardHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(Radii.md),
-        border: Border.all(color: scheme.ds.border.withValues(alpha: 0.5)),
+        color: ds.card,
+        borderRadius: BorderRadius.circular(DsRadius.card),
+        border: Border.all(color: ds.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Icon(icon, size: 20, color: scheme.primary),
-          const Spacer(),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, size: 18, color: ds.primaryInk),
+            const SizedBox(width: Gap.xs + Gap.xxs),
+            Expanded(
+              child: Text(label,
+                  style: tx.bodyMedium?.copyWith(color: ds.muted, height: 1.25)),
+            ),
+          ]),
+          const SizedBox(height: Gap.sm),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: AType.headlineSmall.copyWith(fontWeight: FontWeight.w800),
+              style: tx.headlineSmall?.copyWith(color: ds.text, fontWeight: FontWeight.w800),
             ),
-          ),
-          const SizedBox(height: Gap.xxs),
-          Text(
-            label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AType.bodySmall.copyWith(color: scheme.ds.muted, height: 1.2),
           ),
         ],
       ),

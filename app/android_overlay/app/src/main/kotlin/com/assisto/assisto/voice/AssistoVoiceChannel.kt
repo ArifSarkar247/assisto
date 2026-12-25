@@ -80,7 +80,9 @@ object AssistoVoiceChannel {
                         activity.applicationContext,
                         call.argument<String>("text") ?: "",
                         call.argument<String>("lang") ?: "en",
-                        result
+                        result,
+                        // lpteach: optional speaking rate (1.0 normal, 0.5 slow)
+                        (call.argument<Double>("rate") ?: 1.0).toFloat().coerceIn(0.3f, 1.5f)
                     )
                     "stopSpeaking" -> {
                         try { tts?.stop() } catch (ignored: Exception) {}
@@ -172,6 +174,28 @@ object AssistoVoiceChannel {
                         WakeWordService.stop(activity)
                         result.success(null)
                     }
+                    // mock-02: wake history + self-test + "I didn't say it"
+                    // (all on this phone; see WakeLog.kt)
+                    "wakeLog" -> result.success(WakeLog.list(activity))
+                    "wakeLogClear" -> {
+                        WakeLog.clear(activity)
+                        result.success(null)
+                    }
+                    "wakeSelfTest" -> {
+                        WakeLog.selfTest(call.argument<Int>("seconds") ?: 0)
+                        result.success(WakeLog.detections)
+                    }
+                    "wakeSetBias" -> {
+                        WakeLog.setBias(activity, call.argument<Double>("bias") ?: 0.0)
+                        result.success(WakeLog.bias(activity).toDouble())
+                    }
+                    // mock-02: CI-only test audio (refused unless debuggable)
+                    "wakeDebugFeed" -> result.success(
+                        WakeDebugFeed.arm(activity, call.argument<Boolean>("on") ?: false)
+                    )
+                    "wakeDebugReplay" -> result.success(
+                        WakeDebugFeed.replay(activity, call.argument<ByteArray>("pcm") ?: ByteArray(0))
+                    )
                     else -> result.notImplemented()
                 }
             } catch (e: Throwable) {
@@ -452,7 +476,7 @@ object AssistoVoiceChannel {
         return null
     }
 
-    private fun speak(ctx: Context, text: String, lang: String, result: MethodChannel.Result) {
+    private fun speak(ctx: Context, text: String, lang: String, result: MethodChannel.Result, rate: Float = 1.0f) {
         if (text.isBlank()) { result.success("ok"); return }
         val doSpeak: () -> Unit = {
             try {
@@ -465,6 +489,7 @@ object AssistoVoiceChannel {
                         result.success("no_voice")
                     } else {
                         t.language = loc
+                        try { t.setSpeechRate(rate) } catch (ignored: Exception) {}
                         // Answer Dart only when the utterance has finished (or
                         // was flushed), so the confirm sheet can listen for a
                         // spoken "yes" without hearing its own question.

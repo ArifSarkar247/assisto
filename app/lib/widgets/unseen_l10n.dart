@@ -63,3 +63,11 @@ String uwMoney(int v, bool bn) {
   }
   return toLocalDigits(b.toString(), bn);
 }
+
+/// design-1-batch-c (owner 41): an approximate cost range, always printed
+/// low-high ("৳4,000-7,000") whatever order the two numbers come in.
+String uwCostRange(AppLocalizations t, int a, int b, bool bn) {
+  final lo = a <= b ? a : b;
+  final hi = a <= b ? b : a;
+  return t.unseenCostRange(uwMoney(lo, bn), uwMoney(hi, bn));
+}

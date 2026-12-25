@@ -373,21 +373,33 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 }
 
+/// design-1-batch-c: a soft box with an "info" mark and upright text —
+/// before: a green "verified" tick (it said the opposite: please verify) and
+/// slanted Bangla, which is hard to read.
 class _DisclaimerStrip extends StatelessWidget {
   final String text;
   final ColorScheme scheme;
   const _DisclaimerStrip({required this.text, required this.scheme});
   @override
   Widget build(BuildContext context) {
-    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Icon(Icons.verified_rounded, size: 15, color: scheme.tertiary),
-      const SizedBox(width: Gap.xs + Gap.xxs),
-      Expanded(
-        child: Text(text,
-            style: AType.bodySmall.copyWith(height: 1.35,
-                fontStyle: FontStyle.italic,
-                color: scheme.ds.muted)),
+    final ds = scheme.ds;
+    return Container(
+      padding: const EdgeInsets.all(Gap.sm + Gap.xxs),
+      decoration: BoxDecoration(
+        color: ds.cardAlt,
+        borderRadius: BorderRadius.circular(DsRadius.card),
+        border: Border.all(color: ds.border),
       ),
-    ]);
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(Icons.info_outline_rounded, size: 16, color: ds.primaryInk),
+        ),
+        const SizedBox(width: Gap.sm),
+        Expanded(
+          child: Text(text, style: AType.bodySmall.copyWith(color: ds.text)),
+        ),
+      ]),
+    );
   }
 }

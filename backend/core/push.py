@@ -128,7 +128,11 @@ KINDS = ("message", "call", "call_cancel", "reminder", "family_alert", "sos",
          "carecall", "carecall_invite", "carecall_status",
          # halaladz: a HalalAdz notice (opens a safe https url) or a reply in
          # the HalalAdz support chat. A NOTIFICATION push (alerts channel).
-         "halaladz")
+         "halaladz",
+         # mock07: a saved Job Hunter search has NEW jobs (core.career_alerts:
+         # once per job, max 3/user/day, quiet hours). A NOTIFICATION push
+         # with the search + count only. Opens Job alerts.
+         "job_alert")
 # Kinds that must ALWAYS be data-only + high priority (app draws the UI).
 # c3-msg: "message" is data-only too, so the DEVICE draws the WhatsApp-style
 # MessagingStyle notification (decrypted on device), acks delivery and offers
@@ -155,7 +159,7 @@ TTL_S = {"call": 30, "call_cancel": 60, "sos": 600, "message": 86400,
          "community_join": 86400, "market": 86400,
          # carecall: a ring older than 10 min is replaced by the retry
          "carecall": 600, "carecall_invite": 86400, "carecall_status": 86400,
-         "halaladz": 86400}
+         "halaladz": 86400, "job_alert": 12 * 3600}
 # Android notification channel ids the app must create.
 CHANNELS = {"message": "messages", "call": "calls", "call_cancel": "calls",
             "reminder": "reminders", "family_alert": "alerts", "sos": "sos",
@@ -169,7 +173,8 @@ CHANNELS = {"message": "messages", "call": "calls", "call_cancel": "calls",
             "budget_alert": "alerts", "channel_post": "messages",
             "community_join": "messages", "market": "alerts",
             "carecall": "calls", "carecall_invite": "alerts",
-            "carecall_status": "alerts", "halaladz": "alerts"}
+            "carecall_status": "alerts", "halaladz": "alerts",
+            "job_alert": "alerts"}
 # qcircle: build 302 (circlebub) replaced the phone-side 'messages' channel
 # with 'chat_msg_v2' (Assisto pop, user's mute/vibrate carried over) and
 # DELETED 'messages'. A NOTIFICATION push (message_request, channel_post,
@@ -1059,11 +1064,14 @@ def hook_call_placed(caller, member, call, attempt=0):
         if callee is None or callee.pk == caller.pk:
             return False
         edge = _reverse_edge(callee, caller)
-        if edge is not None and getattr(edge, "blocked", False):
+        # a group-chat ring (member None) is the group's business: only a
+        # block stops it there, a declined 1:1 request does not
+        if edge_refuses(edge, declined=member is not None):
             return False
         # m1-messenger: callee prefs — call notifications off, or "silence
         # unknown callers" and the caller is not in their accepted circle.
-        if not _m1_notif(callee).get("calls", True):
+        prefs = _m1_notif(callee)
+        if not prefs.get("calls", True):
             return False
         try:
             from .views_m1_messenger import call_prefs
@@ -1072,18 +1080,29 @@ def hook_call_placed(caller, member, call, attempt=0):
                 return False
         except Exception:
             pass
-        name = seen_name(callee, caller)  # cde-chat: the callee's nickname
         video = getattr(call, "kind", "voice") == "video"
-        return safe_push(callee, "call",
-                         "%s কল করছেন" % name, "%s is calling" % name,
+        # rows-3-11 (privacy): "show preview" off -> the ring names nobody
+        # and carries no photo (the lock screen shows only "Incoming call");
+        # the app shows who it is once it is open.
+        preview = prefs.get("show_preview", True)
+        if preview:
+            name = seen_name(callee, caller)  # cde-chat: the callee's nickname
+            tb, te = "%s কল করছেন" % name, "%s is calling" % name
+            photo = _x1_photo(caller)
+        else:
+            name, photo = "", ""
+            tb, te = (("ভিডিও কল আসছে", "Incoming video call") if video
+                      else ("ভয়েস কল আসছে", "Incoming voice call"))
+        return safe_push(callee, "call", tb, te,
                          "ভিডিও কল" if video else "ভয়েস কল",
                          "Video call" if video else "Voice call",
                          data={"call_id": call.id, "caller_id": caller.id,
                                "caller_name": name, "video": video,
+                               "preview": "1" if preview else "0",
                                "chat_id": edge.id if edge is not None else "",
                                # x1-calls A3: caller photo for the full-screen
                                # ring + notification large icon
-                               "caller_photo": _x1_photo(caller),
+                               "caller_photo": photo,
                                "ack_sig": _ack_sig(call),
                                "attempt": int(attempt or 0),
                                # group-calls: ring into a group call
@@ -1091,6 +1110,17 @@ def hook_call_placed(caller, member, call, attempt=0):
                                "route": "circle/call"})
     except Exception:
         return False
+
+
+def edge_refuses(edge, declined=True):
+    """rows-3-11 (privacy): the recipient's own edge to the sender says "no
+    calls / alerts from this person" — blocked by the flag or by the edge
+    state, or (declined=True) declined / removed."""
+    if edge is None:
+        return False
+    bad = ("blocked", "declined") if declined else ("blocked",)
+    return bool(getattr(edge, "blocked", False)) or getattr(
+        edge, "state", "") in bad
 
 
 def _ack_sig(call):

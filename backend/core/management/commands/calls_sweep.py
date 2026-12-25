@@ -30,3 +30,10 @@ class Command(BaseCommand):
         gone = prune_events()
         if gone:
             self.stdout.write("calls_sweep: pruned %d old rt events" % gone)
+        # rows-3-11 (privacy): call metadata retention, at most once an hour
+        from core.views_c2_calls import privacy_retention
+        kept = privacy_retention()
+        if kept["sessions"] or kept["quality"]:
+            self.stdout.write("calls_sweep: retention blanked %d session(s), "
+                              "deleted %d rating(s)" % (kept["sessions"],
+                                                        kept["quality"]))

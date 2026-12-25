@@ -20,5 +20,7 @@
  "imou_callback_sdcard_abnormal.json": "Imou Open Platform callback for an SD-card status change (msgType sdcardStatus); the status field name/value is our assumption - replace with the owner's real capture",
  "imou_callback_vehicle_hypothetical.json": "HYPOTHETICAL Imou vehicle alarm following the e_multiVideoAi*Area naming of imou_callback_aiper.json - not documented publicly; replace with a real capture",
  "ezviz_alarm_types.json": "EZVIZ Open Platform alarm/device/list rows with numeric alarmType codes from the public EZVIZ/Ys7 alarm-type table (10011 cover, 10013 line crossing, 10020 scene change, 10022 audio exception, 10027 loitering) plus text types; NOT verified on a real EZVIZ camera",
- "ezviz_storage_status.json": "EZVIZ Open Platform /api/lapp/device/format/status response (storage medium status: 0 normal, 1 error, 2 not formatted, 3 formatting); NOT verified on a real EZVIZ camera"
+ "ezviz_storage_status.json": "EZVIZ Open Platform /api/lapp/device/format/status response (storage medium status: 0 normal, 1 error, 2 not formatted, 3 formatting); NOT verified on a real EZVIZ camera",
+ "ezviz_video_by_time.json": "cctv-a (24 Dec): EZVIZ Open Platform HTTP API 'get video files by time' (/api/lapp/video/by/time; startTime/endTime epoch ms, recType 2 = local SD/disk); values synthetic, one zero-length row the adapter must skip",
+ "dolynk_query_local_records.json": "cctv-a (24 Dec): Dahua DoLynk Developer Doc Center 'Searching for Local Device Videos' (/open-api/api-iot/device/queryLocalRecords; device-local 'YYYY-MM-DD HH:MM:SS' times, records[]); values synthetic, one unparsable row the adapter must skip"
 }

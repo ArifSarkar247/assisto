@@ -1,0 +1,1696 @@
+{
+ "format": "assisto.lp.unit/1",
+ "lang": "de",
+ "level": "A1",
+ "unit": 12,
+ "id": "de-a1-u12",
+ "version": 1,
+ "title": {
+  "bn": "অফিস, ফর্ম ও বার্তা",
+  "en": "Offices, forms and messages"
+ },
+ "can_do": {
+  "bn": "নাগরিক সেবা অফিস ও বিদেশি নাগরিক অফিসে ফর্মের শব্দ বুঝে ফর্ম পূরণ করতে পারবেন, বন্ধু ও অফিসকে সঠিক সম্বোধনে ছোট বার্তা বা ই-মেইল লিখতে পারবেন, ক্ষমা চেয়ে অ্যাপয়েন্টমেন্ট বাতিল করতে পারবেন, আর sein দিয়ে Perfekt-এ কোথায় গিয়েছিলেন বলতে পারবেন।",
+  "en": "Understand form words and fill in forms at the citizens' office and immigration office, write short messages and e-mails to friends and offices with the right greeting, apologise and cancel an appointment, and say where you went using the Perfekt with sein."
+ },
+ "lessons": [
+  {
+   "id": "de-a1-u12-l01",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: অফিস ও ফর্ম",
+    "en": "Words: offices and forms"
+   },
+   "intro": {
+    "bn": "জার্মানিতে পৌঁছানোর পর প্রথম কাজগুলোর একটি হলো ঠিকানা নিবন্ধন (Anmeldung) আর বিদেশি নাগরিক অফিসে যাওয়া। ফর্মের এই শব্দগুলো চিনলে নিজেই ফর্ম পূরণ করতে পারবেন।",
+    "en": "One of your first tasks in Germany is registering your address (Anmeldung) and visiting the immigration office. Knowing these form words lets you fill in forms yourself."
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-v01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Anmeldung",
+     "pron_bn": "ডি আনমেল্ডুং",
+     "bn": "ঠিকানা নিবন্ধন (রেজিস্ট্রেশন)",
+     "en": "registration (of address)",
+     "gender": "f",
+     "plural": "die Anmeldungen",
+     "example": {
+      "target": "Für die Anmeldung brauche ich meinen Reisepass.",
+      "bn": "নিবন্ধনের জন্য আমার পাসপোর্ট লাগবে।",
+      "en": "For the registration I need my passport."
+     }
+    },
+    {
+     "id": "de-a1-u12-v02",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Ausländerbehörde",
+     "pron_bn": "ডি আউসলেন্ডারবেহোর্ডে",
+     "bn": "বিদেশি নাগরিক অফিস (ভিসা অফিস)",
+     "en": "immigration office",
+     "gender": "f",
+     "plural": "die Ausländerbehörden",
+     "example": {
+      "target": "Morgen gehe ich zur Ausländerbehörde.",
+      "bn": "কাল আমি বিদেশি নাগরিক অফিসে যাব।",
+      "en": "Tomorrow I am going to the immigration office."
+     }
+    },
+    {
+     "id": "de-a1-u12-v03",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Bürgeramt",
+     "pron_bn": "ডাস বুর্গারআম্ট",
+     "bn": "নাগরিক সেবা অফিস",
+     "en": "citizens' office",
+     "gender": "n",
+     "plural": "die Bürgerämter",
+     "example": {
+      "target": "Das Bürgeramt ist im Zentrum.",
+      "bn": "নাগরিক সেবা অফিসটা শহরের কেন্দ্রে।",
+      "en": "The citizens' office is in the centre."
+     },
+     "note": {
+      "bn": "এখানে ঠিকানা নিবন্ধন (Anmeldung) হয়।",
+      "en": "This is where you register your address."
+     }
+    },
+    {
+     "id": "de-a1-u12-v04",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Formular",
+     "pron_bn": "ডাস ফরমুলার",
+     "bn": "ফর্ম",
+     "en": "form",
+     "gender": "n",
+     "plural": "die Formulare",
+     "example": {
+      "target": "Ich brauche ein Formular, bitte.",
+      "bn": "আমার একটা ফর্ম লাগবে, প্লিজ।",
+      "en": "I need a form, please."
+     }
+    },
+    {
+     "id": "de-a1-u12-v05",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Geburtsdatum",
+     "pron_bn": "ডাস গেবুর্টসডাটুম",
+     "bn": "জন্মতারিখ",
+     "en": "date of birth",
+     "gender": "n",
+     "plural": "die Geburtsdaten",
+     "example": {
+      "target": "Wie ist Ihr Geburtsdatum?",
+      "bn": "আপনার জন্মতারিখ কী?",
+      "en": "What is your date of birth?"
+     }
+    },
+    {
+     "id": "de-a1-u12-v06",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Geburtsort",
+     "pron_bn": "ডের গেবুর্টসঅর্ট",
+     "bn": "জন্মস্থান",
+     "en": "place of birth",
+     "gender": "m",
+     "plural": "die Geburtsorte",
+     "example": {
+      "target": "Mein Geburtsort ist Chittagong.",
+      "bn": "আমার জন্মস্থান চট্টগ্রাম।",
+      "en": "My place of birth is Chittagong."
+     }
+    },
+    {
+     "id": "de-a1-u12-v07",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Familienstand",
+     "pron_bn": "ডের ফামিলিয়েনশটান্ট",
+     "bn": "বৈবাহিক অবস্থা",
+     "en": "marital status",
+     "gender": "m",
+     "plural": "-",
+     "example": {
+      "target": "Familienstand: Bitte schreiben Sie hier ledig oder verheiratet.",
+      "bn": "বৈবাহিক অবস্থা: দয়া করে এখানে অবিবাহিত বা বিবাহিত লিখুন।",
+      "en": "Marital status: please write single or married here."
+     }
+    },
+    {
+     "id": "de-a1-u12-v08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Meldebescheinigung",
+     "pron_bn": "ডি মেল্ডেবেশাইনিগুং",
+     "bn": "ঠিকানা নিবন্ধনের সনদ",
+     "en": "registration certificate",
+     "gender": "f",
+     "plural": "die Meldebescheinigungen",
+     "example": {
+      "target": "Die Meldebescheinigung brauchen Sie für die Bank.",
+      "bn": "ব্যাংকের জন্য আপনার নিবন্ধন সনদ লাগবে।",
+      "en": "You need the registration certificate for the bank."
+     }
+    },
+    {
+     "id": "de-a1-u12-v09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Antrag",
+     "pron_bn": "ডের আন্ট্রাক",
+     "bn": "আবেদন",
+     "en": "application",
+     "gender": "m",
+     "plural": "die Anträge",
+     "example": {
+      "target": "Ich schicke den Antrag heute an die Ausländerbehörde.",
+      "bn": "আমি আজ আবেদনটা বিদেশি নাগরিক অফিসে পাঠাচ্ছি।",
+      "en": "I am sending the application to the immigration office today."
+     }
+    },
+    {
+     "id": "de-a1-u12-v10",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Staatsangehörigkeit",
+     "pron_bn": "ডি শটাটসআনগেহোরিশকাইট",
+     "bn": "নাগরিকত্ব, জাতীয়তা",
+     "en": "nationality",
+     "gender": "f",
+     "plural": "die Staatsangehörigkeiten",
+     "example": {
+      "target": "Bitte schreiben Sie hier Ihre Staatsangehörigkeit.",
+      "bn": "দয়া করে এখানে আপনার নাগরিকত্ব লিখুন।",
+      "en": "Please write your nationality here."
+     }
+    },
+    {
+     "id": "de-a1-u12-v11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Unterschrift",
+     "pron_bn": "ডি উন্টারশ্রিফট",
+     "bn": "স্বাক্ষর, সই",
+     "en": "signature",
+     "gender": "f",
+     "plural": "die Unterschriften",
+     "example": {
+      "target": "Ohne Unterschrift ist das Formular nicht gültig.",
+      "bn": "সই ছাড়া ফর্মটা বৈধ নয়।",
+      "en": "Without a signature the form is not valid."
+     }
+    },
+    {
+     "id": "de-a1-u12-v12",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Reisepass",
+     "pron_bn": "ডের রাইজেপাস",
+     "bn": "পাসপোর্ট",
+     "en": "passport",
+     "gender": "m",
+     "plural": "die Reisepässe",
+     "example": {
+      "target": "Bitte bringen Sie Ihren Reisepass mit.",
+      "bn": "দয়া করে আপনার পাসপোর্ট সাথে আনুন।",
+      "en": "Please bring your passport with you."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l02",
+   "kind": "vocab",
+   "title": {
+    "bn": "শব্দ: ফর্ম পূরণ, বার্তা ও ই-মেইল",
+    "en": "Words: filling in forms, messages and e-mails"
+   },
+   "intro": {
+    "bn": "ফর্ম পূরণ, সই, পাঠানো, বাতিল — অফিস আর ক্লাসের সাথে যোগাযোগের জন্য দরকারি ক্রিয়া ও শব্দ।",
+    "en": "Fill in, sign, send, cancel — the verbs and words you need to deal with offices and your course."
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-n01",
+     "type": "word",
+     "pos": "verb",
+     "target": "ausfüllen",
+     "pron_bn": "আউসফুলেন",
+     "bn": "পূরণ করা (ফর্ম)",
+     "en": "to fill in",
+     "conj": {
+      "ich": "fülle aus",
+      "du": "füllst aus",
+      "er": "füllt aus",
+      "wir": "füllen aus",
+      "ihr": "füllt aus",
+      "sie_pl": "füllen aus"
+     },
+     "example": {
+      "target": "Ich fülle das Formular aus.",
+      "bn": "আমি ফর্মটা পূরণ করছি।",
+      "en": "I am filling in the form."
+     }
+    },
+    {
+     "id": "de-a1-u12-n02",
+     "type": "word",
+     "pos": "verb",
+     "target": "unterschreiben",
+     "pron_bn": "উন্টারশ্রাইবেন",
+     "bn": "সই করা",
+     "en": "to sign",
+     "conj": {
+      "ich": "unterschreibe",
+      "du": "unterschreibst",
+      "er": "unterschreibt",
+      "wir": "unterschreiben",
+      "ihr": "unterschreibt",
+      "sie_pl": "unterschreiben"
+     },
+     "example": {
+      "target": "Bitte unterschreiben Sie das Formular hier.",
+      "bn": "দয়া করে এখানে ফর্মটায় সই করুন।",
+      "en": "Please sign the form here."
+     }
+    },
+    {
+     "id": "de-a1-u12-n03",
+     "type": "word",
+     "pos": "verb",
+     "target": "mitbringen",
+     "pron_bn": "মিটব্রিংগেন",
+     "bn": "সাথে আনা",
+     "en": "to bring along",
+     "conj": {
+      "ich": "bringe mit",
+      "du": "bringst mit",
+      "er": "bringt mit",
+      "wir": "bringen mit",
+      "ihr": "bringt mit",
+      "sie_pl": "bringen mit"
+     },
+     "example": {
+      "target": "Was muss ich zur Anmeldung mitbringen?",
+      "bn": "নিবন্ধনের জন্য আমাকে কী সাথে আনতে হবে?",
+      "en": "What do I have to bring to the registration?"
+     }
+    },
+    {
+     "id": "de-a1-u12-n04",
+     "type": "word",
+     "pos": "verb",
+     "target": "absagen",
+     "pron_bn": "আপজাগেন",
+     "bn": "বাতিল করা (অ্যাপয়েন্টমেন্ট)",
+     "en": "to cancel",
+     "conj": {
+      "ich": "sage ab",
+      "du": "sagst ab",
+      "er": "sagt ab",
+      "wir": "sagen ab",
+      "ihr": "sagt ab",
+      "sie_pl": "sagen ab"
+     },
+     "example": {
+      "target": "Ich sage den Termin heute ab.",
+      "bn": "আমি আজ অ্যাপয়েন্টমেন্টটা বাতিল করছি।",
+      "en": "I am cancelling the appointment today."
+     }
+    },
+    {
+     "id": "de-a1-u12-n05",
+     "type": "word",
+     "pos": "verb",
+     "target": "verschieben",
+     "pron_bn": "ফেয়ারশীবেন",
+     "bn": "পিছিয়ে দেওয়া, সময় বদলানো",
+     "en": "to postpone",
+     "conj": {
+      "ich": "verschiebe",
+      "du": "verschiebst",
+      "er": "verschiebt",
+      "wir": "verschieben",
+      "ihr": "verschiebt",
+      "sie_pl": "verschieben"
+     },
+     "example": {
+      "target": "Können wir den Termin verschieben?",
+      "bn": "আমরা কি অ্যাপয়েন্টমেন্টটা পিছিয়ে দিতে পারি?",
+      "en": "Can we postpone the appointment?"
+     }
+    },
+    {
+     "id": "de-a1-u12-n06",
+     "type": "word",
+     "pos": "verb",
+     "target": "schicken",
+     "pron_bn": "শিকেন",
+     "bn": "পাঠানো",
+     "en": "to send",
+     "conj": {
+      "ich": "schicke",
+      "du": "schickst",
+      "er": "schickt",
+      "wir": "schicken",
+      "ihr": "schickt",
+      "sie_pl": "schicken"
+     },
+     "example": {
+      "target": "Ich schicke Ihnen heute eine E-Mail.",
+      "bn": "আমি আজ আপনাকে একটা ই-মেইল পাঠাচ্ছি।",
+      "en": "I am sending you an e-mail today."
+     }
+    },
+    {
+     "id": "de-a1-u12-n07",
+     "type": "word",
+     "pos": "noun",
+     "target": "das Amt",
+     "pron_bn": "ডাস আম্ট",
+     "bn": "সরকারি অফিস",
+     "en": "public office, authority",
+     "gender": "n",
+     "plural": "die Ämter",
+     "example": {
+      "target": "Ich muss heute zum Amt gehen.",
+      "bn": "আজ আমাকে সরকারি অফিসে যেতে হবে।",
+      "en": "I have to go to the office today."
+     }
+    },
+    {
+     "id": "de-a1-u12-n08",
+     "type": "word",
+     "pos": "noun",
+     "target": "die E-Mail",
+     "pron_bn": "ডি ই-মেইল",
+     "bn": "ই-মেইল",
+     "en": "e-mail",
+     "gender": "f",
+     "plural": "die E-Mails",
+     "example": {
+      "target": "Ich schreibe der Lehrerin eine E-Mail.",
+      "bn": "আমি শিক্ষিকাকে একটা ই-মেইল লিখছি।",
+      "en": "I am writing the teacher an e-mail."
+     }
+    },
+    {
+     "id": "de-a1-u12-n09",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Brief",
+     "pron_bn": "ডের ব্রীফ",
+     "bn": "চিঠি",
+     "en": "letter",
+     "gender": "m",
+     "plural": "die Briefe",
+     "example": {
+      "target": "Die Ausländerbehörde schickt mir einen Brief.",
+      "bn": "বিদেশি নাগরিক অফিস আমাকে একটা চিঠি পাঠায়।",
+      "en": "The immigration office sends me a letter."
+     }
+    },
+    {
+     "id": "de-a1-u12-n10",
+     "type": "word",
+     "pos": "noun",
+     "target": "der Betreff",
+     "pron_bn": "ডের বেট্রেফ",
+     "bn": "বিষয় (ই-মেইলের)",
+     "en": "subject (of an e-mail)",
+     "gender": "m",
+     "plural": "die Betreffe",
+     "example": {
+      "target": "Der Betreff ist: Termin am Dienstag.",
+      "bn": "বিষয় হলো: মঙ্গলবারের অ্যাপয়েন্টমেন্ট।",
+      "en": "The subject is: appointment on Tuesday."
+     }
+    },
+    {
+     "id": "de-a1-u12-n11",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Antwort",
+     "pron_bn": "ডি আন্টভর্ট",
+     "bn": "উত্তর",
+     "en": "answer, reply",
+     "gender": "f",
+     "plural": "die Antworten",
+     "example": {
+      "target": "Danke für Ihre Antwort.",
+      "bn": "আপনার উত্তরের জন্য ধন্যবাদ।",
+      "en": "Thank you for your reply."
+     }
+    },
+    {
+     "id": "de-a1-u12-n12",
+     "type": "word",
+     "pos": "adj",
+     "target": "pünktlich",
+     "pron_bn": "পুঙ্কটলিশ",
+     "bn": "ঠিক সময়ে",
+     "en": "on time",
+     "example": {
+      "target": "Bitte kommen Sie pünktlich zum Termin.",
+      "bn": "দয়া করে অ্যাপয়েন্টমেন্টে ঠিক সময়ে আসুন।",
+      "en": "Please come to the appointment on time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l03",
+   "kind": "phrases",
+   "title": {
+    "bn": "কাজের বাক্যাংশ: চিঠি, ক্ষমা চাওয়া, অফিসে",
+    "en": "Useful phrases: letters, apologising, at the office"
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-p01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Sehr geehrte Damen und Herren,",
+     "pron_bn": "জেয়ার গেয়েয়ার্টে ডামেন উন্ট হেরেন",
+     "bn": "সম্মানিত মহোদয়/মহোদয়া, (নাম না জানলে)",
+     "en": "Dear Sir or Madam, (name unknown)",
+     "example": {
+      "target": "Sehr geehrte Damen und Herren, ich brauche einen neuen Termin.",
+      "bn": "সম্মানিত মহোদয়/মহোদয়া, আমার একটা নতুন অ্যাপয়েন্টমেন্ট দরকার।",
+      "en": "Dear Sir or Madam, I need a new appointment."
+     }
+    },
+    {
+     "id": "de-a1-u12-p02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Lieber Herr Müller,",
+     "pron_bn": "লীবার হের মুলার",
+     "bn": "প্রিয় জনাব মুলার, (পরিচিত পুরুষ)",
+     "en": "Dear Mr Müller, (a man you know)",
+     "example": {
+      "target": "Lieber Herr Müller, danke für Ihre E-Mail.",
+      "bn": "প্রিয় জনাব মুলার, আপনার ই-মেইলের জন্য ধন্যবাদ।",
+      "en": "Dear Mr Müller, thank you for your e-mail."
+     }
+    },
+    {
+     "id": "de-a1-u12-p03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Liebe Nusrat,",
+     "pron_bn": "লীবে নুসরাত",
+     "bn": "প্রিয় নুসরাত, (নারী বা মেয়ে বন্ধু)",
+     "en": "Dear Nusrat, (a woman or girl)",
+     "example": {
+      "target": "Liebe Nusrat, wie geht es dir?",
+      "bn": "প্রিয় নুসরাত, কেমন আছ?",
+      "en": "Dear Nusrat, how are you?"
+     }
+    },
+    {
+     "id": "de-a1-u12-p04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Liebe Grüße",
+     "pron_bn": "লীবে গ্রুসে",
+     "bn": "ভালোবাসা ও শুভেচ্ছা (বন্ধু বা পরিবারকে)",
+     "en": "Love, / Warm wishes (to friends and family)",
+     "example": {
+      "target": "Liebe Grüße an deine Eltern!",
+      "bn": "তোমার বাবা-মাকে শুভেচ্ছা জানিও!",
+      "en": "Warm wishes to your parents!"
+     }
+    },
+    {
+     "id": "de-a1-u12-p05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Mit freundlichen Grüßen",
+     "pron_bn": "মিট ফ্রয়ন্টলিশেন গ্রুসেন",
+     "bn": "বিনীত শুভেচ্ছাসহ (অফিসিয়াল চিঠির শেষে)",
+     "en": "Yours sincerely (formal closing)",
+     "example": {
+      "target": "Am Ende schreibe ich: Mit freundlichen Grüßen, Imran Ahmed.",
+      "bn": "শেষে আমি লিখি: বিনীত শুভেচ্ছাসহ, ইমরান আহমেদ।",
+      "en": "At the end I write: Yours sincerely, Imran Ahmed."
+     }
+    },
+    {
+     "id": "de-a1-u12-p06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Es tut mir leid.",
+     "pron_bn": "এস টুট মীয়ার লাইট",
+     "bn": "আমি দুঃখিত।",
+     "en": "I am sorry.",
+     "example": {
+      "target": "Es tut mir leid, ich bin zu spät.",
+      "bn": "আমি দুঃখিত, আমার দেরি হয়ে গেছে।",
+      "en": "I am sorry, I am late."
+     }
+    },
+    {
+     "id": "de-a1-u12-p07",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich muss den Termin leider absagen.",
+     "pron_bn": "ইশ মুস ডেন টেয়ারমিন লাইডার আপজাগেন",
+     "bn": "দুঃখিত, আমাকে অ্যাপয়েন্টমেন্টটা বাতিল করতে হবে।",
+     "en": "Unfortunately I have to cancel the appointment.",
+     "example": {
+      "target": "Ich bin krank. Ich muss den Termin leider absagen.",
+      "bn": "আমি অসুস্থ। দুঃখিত, আমাকে অ্যাপয়েন্টমেন্টটা বাতিল করতে হবে।",
+      "en": "I am ill. Unfortunately I have to cancel the appointment."
+     }
+    },
+    {
+     "id": "de-a1-u12-p08",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was muss ich mitbringen?",
+     "pron_bn": "ভাস মুস ইশ মিটব্রিংগেন",
+     "bn": "আমাকে কী সাথে আনতে হবে?",
+     "en": "What do I have to bring?",
+     "example": {
+      "target": "Ich habe einen Termin im Bürgeramt. Was muss ich mitbringen?",
+      "bn": "নাগরিক সেবা অফিসে আমার অ্যাপয়েন্টমেন্ট আছে। আমাকে কী সাথে আনতে হবে?",
+      "en": "I have an appointment at the citizens' office. What do I have to bring?"
+     }
+    },
+    {
+     "id": "de-a1-u12-p09",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Bitte unterschreiben Sie hier.",
+     "pron_bn": "বিটে উন্টারশ্রাইবেন জি হীয়ার",
+     "bn": "দয়া করে এখানে সই করুন।",
+     "en": "Please sign here.",
+     "example": {
+      "target": "Hier ist das Formular. Bitte unterschreiben Sie hier.",
+      "bn": "এই যে ফর্মটা। দয়া করে এখানে সই করুন।",
+      "en": "Here is the form. Please sign here."
+     }
+    },
+    {
+     "id": "de-a1-u12-p10",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich möchte mich anmelden.",
+     "pron_bn": "ইশ মোশটে মিশ আনমেল্ডেন",
+     "bn": "আমি (ঠিকানা) নিবন্ধন করতে চাই।",
+     "en": "I would like to register (my address).",
+     "example": {
+      "target": "Guten Tag, ich möchte mich anmelden.",
+      "bn": "শুভ দিন, আমি ঠিকানা নিবন্ধন করতে চাই।",
+      "en": "Good day, I would like to register my address."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l04",
+   "kind": "sentences",
+   "title": {
+    "bn": "পূর্ণ বাক্য: অফিসের কাজ ও অতীতের ঘটনা",
+    "en": "Full sentences: office tasks and past events"
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-t01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin letzte Woche nach Berlin gefahren.",
+     "pron_bn": "ইশ বিন লেৎসটে ভখে নাখ বেরলিন গেফারেন",
+     "bn": "আমি গত সপ্তাহে বার্লিনে গিয়েছি।",
+     "en": "I went to Berlin last week.",
+     "example": {
+      "target": "Ich bin letzte Woche mit dem Zug nach Berlin gefahren.",
+      "bn": "আমি গত সপ্তাহে ট্রেনে করে বার্লিনে গিয়েছি।",
+      "en": "I went to Berlin by train last week."
+     }
+    },
+    {
+     "id": "de-a1-u12-t02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Rafi ist im März nach Deutschland gekommen.",
+     "pron_bn": "রাফি ইস্ট ইম মের্ৎস নাখ ডয়চলান্ট গেকমেন",
+     "bn": "রাফি মার্চ মাসে জার্মানিতে এসেছে।",
+     "en": "Rafi came to Germany in March.",
+     "example": {
+      "target": "Rafi ist im März nach Deutschland gekommen, jetzt lernt er Deutsch.",
+      "bn": "রাফি মার্চ মাসে জার্মানিতে এসেছে, এখন সে জার্মান শিখছে।",
+      "en": "Rafi came to Germany in March, now he is learning German."
+     }
+    },
+    {
+     "id": "de-a1-u12-t03",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Das Formular ist für die Ausländerbehörde.",
+     "pron_bn": "ডাস ফরমুলার ইস্ট ফুয়ার ডি আউসলেন্ডারবেহোর্ডে",
+     "bn": "ফর্মটা বিদেশি নাগরিক অফিসের জন্য।",
+     "en": "The form is for the immigration office.",
+     "example": {
+      "target": "Das Formular ist für die Ausländerbehörde, nicht für das Bürgeramt.",
+      "bn": "ফর্মটা বিদেশি নাগরিক অফিসের জন্য, নাগরিক সেবা অফিসের জন্য নয়।",
+      "en": "The form is for the immigration office, not for the citizens' office."
+     }
+    },
+    {
+     "id": "de-a1-u12-t04",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ohne Reisepass können Sie sich nicht anmelden.",
+     "pron_bn": "ওনে রাইজেপাস কোনেন জি জিশ নিশট আনমেল্ডেন",
+     "bn": "পাসপোর্ট ছাড়া আপনি নিবন্ধন করতে পারবেন না।",
+     "en": "Without a passport you cannot register.",
+     "example": {
+      "target": "Ohne Reisepass können Sie sich nicht anmelden, bitte bringen Sie ihn mit.",
+      "bn": "পাসপোর্ট ছাড়া আপনি নিবন্ধন করতে পারবেন না, দয়া করে সাথে আনুন।",
+      "en": "Without a passport you cannot register, please bring it with you."
+     }
+    },
+    {
+     "id": "de-a1-u12-t05",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Bitte füllen Sie das Formular aus.",
+     "pron_bn": "বিটে ফুলেন জি ডাস ফরমুলার আউস",
+     "bn": "দয়া করে ফর্মটা পূরণ করুন।",
+     "en": "Please fill in the form.",
+     "example": {
+      "target": "Bitte füllen Sie das Formular aus und unterschreiben Sie hier.",
+      "bn": "দয়া করে ফর্মটা পূরণ করুন আর এখানে সই করুন।",
+      "en": "Please fill in the form and sign here."
+     }
+    },
+    {
+     "id": "de-a1-u12-t06",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich bin ledig und habe keine Kinder.",
+     "pron_bn": "ইশ বিন লেডিশ উন্ট হাবে কাইনে কিন্ডার",
+     "bn": "আমি অবিবাহিত, আমার কোনো সন্তান নেই।",
+     "en": "I am single and have no children.",
+     "example": {
+      "target": "Familienstand? Ich bin ledig und habe keine Kinder.",
+      "bn": "বৈবাহিক অবস্থা? আমি অবিবাহিত, আমার কোনো সন্তান নেই।",
+      "en": "Marital status? I am single and have no children."
+     }
+    },
+    {
+     "id": "de-a1-u12-t07",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Gestern bin ich zum Bürgeramt gegangen.",
+     "pron_bn": "গেস্টার্ন বিন ইশ ৎসুম বুর্গারআম্ট গেগাংগেন",
+     "bn": "গতকাল আমি নাগরিক সেবা অফিসে গিয়েছি।",
+     "en": "Yesterday I went to the citizens' office.",
+     "example": {
+      "target": "Gestern bin ich zum Bürgeramt gegangen und habe ein Formular ausgefüllt.",
+      "bn": "গতকাল আমি নাগরিক সেবা অফিসে গিয়ে একটা ফর্ম পূরণ করেছি।",
+      "en": "Yesterday I went to the citizens' office and filled in a form."
+     }
+    },
+    {
+     "id": "de-a1-u12-t08",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Leider kann ich am Montag nicht kommen.",
+     "pron_bn": "লাইডার কান ইশ আম মোনটাক নিশট কমেন",
+     "bn": "দুঃখিত, সোমবারে আমি আসতে পারব না।",
+     "en": "Unfortunately I cannot come on Monday.",
+     "example": {
+      "target": "Leider kann ich am Montag nicht kommen, ich muss arbeiten.",
+      "bn": "দুঃখিত, সোমবারে আমি আসতে পারব না, আমাকে কাজ করতে হবে।",
+      "en": "Unfortunately I cannot come on Monday, I have to work."
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l05",
+   "kind": "grammar",
+   "title": {
+    "bn": "ব্যাকরণ: Perfekt (sein), für/ohne, চিঠির নিয়ম",
+    "en": "Grammar: Perfekt with sein, für/ohne, letter phrases"
+   },
+   "explain": {
+    "bn": "১) Perfekt (অতীত) = haben বা sein-এর রূপ দ্বিতীয় স্থানে + মূল ক্রিয়ার ge-রূপ একদম শেষে। যে ক্রিয়ায় এক জায়গা থেকে আরেক জায়গায় যাওয়া বোঝায় (fahren, gehen, kommen, fliegen), সেখানে sein: Ich bin nach Berlin gefahren। বাকি প্রায় সব ক্রিয়ায় haben: Ich habe das Formular ausgefüllt।\n২) গুরুত্বপূর্ণ ge-রূপ: fahren → gefahren, gehen → gegangen, kommen → gekommen; schicken → geschickt। আলাদা হওয়া ক্রিয়ায় ge মাঝখানে: ausfüllen → ausgefüllt, absagen → abgesagt। unterschreiben-এ ge নেই: unterschrieben।\n৩) für (জন্য) আর ohne (ছাড়া)-এর পরে সবসময় কর্মকারক (Akkusativ): der Termin → für den Termin, ohne den Reisepass। die আর das বদলায় না: für die Anmeldung, für das Formular। ich → mich: für mich, ohne mich।\n৪) চিঠি বা ই-মেইল: বন্ধু বা পরিচিত হলে শুরুতে Liebe (নারী) / Lieber (পুরুষ) + নাম, শেষে Viele Grüße। অফিসে লিখলে Sehr geehrte Frau … / Sehr geehrter Herr …, নাম না জানলে Sehr geehrte Damen und Herren, আর শেষে Mit freundlichen Grüßen।\n৫) সম্বোধনের পরে কমা দিন, আর পরের লাইন ছোট হাতের অক্ষরে শুরু করুন: Liebe Mina, ich kann leider nicht kommen।",
+    "en": "1) Perfekt (past) = the form of haben or sein in position 2 + the ge- form of the main verb at the very end. Verbs of moving from one place to another (fahren, gehen, kommen, fliegen) take sein: Ich bin nach Berlin gefahren. Almost all other verbs take haben: Ich habe das Formular ausgefüllt.\n2) Key ge- forms: fahren → gefahren, gehen → gegangen, kommen → gekommen; schicken → geschickt. In separable verbs ge goes in the middle: ausfüllen → ausgefüllt, absagen → abgesagt. unterschreiben has no ge: unterschrieben.\n3) für (for) and ohne (without) are always followed by the accusative: der Termin → für den Termin, ohne den Reisepass. die and das do not change: für die Anmeldung, für das Formular. ich → mich: für mich, ohne mich.\n4) Letters and e-mails: to a friend or someone you know, start with Liebe (woman) / Lieber (man) + name and end with Viele Grüße. To an office, write Sehr geehrte Frau … / Sehr geehrter Herr …, or Sehr geehrte Damen und Herren if you don't know the name, and end with Mit freundlichen Grüßen.\n5) Put a comma after the greeting and start the next line with a small letter: Liebe Mina, ich kann leider nicht kommen."
+   },
+   "table": [
+    [
+     "Person",
+     "haben",
+     "sein"
+    ],
+    [
+     "ich",
+     "habe … ausgefüllt",
+     "bin … gefahren"
+    ],
+    [
+     "du",
+     "hast … geschickt",
+     "bist … gekommen"
+    ],
+    [
+     "er / sie",
+     "hat … unterschrieben",
+     "ist … gegangen"
+    ],
+    [
+     "wir",
+     "haben … abgesagt",
+     "sind … gefahren"
+    ],
+    [
+     "ihr",
+     "habt … geschickt",
+     "seid … gekommen"
+    ],
+    [
+     "sie / Sie",
+     "haben … ausgefüllt",
+     "sind … gegangen"
+    ],
+    [
+     "für / ohne",
+     "den Termin · die Anmeldung · das Formular",
+     "mich · dich · Sie"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de-a1-u12-g01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "sein + gefahren · gegangen · gekommen",
+     "pron_bn": "জাইন গেফারেন · গেগাংগেন · গেকমেন",
+     "bn": "যাওয়া-আসা বোঝালে Perfekt-এ sein: গিয়েছি (গাড়িতে) · গিয়েছি (হেঁটে) · এসেছি",
+     "en": "movement verbs take sein in the Perfekt: went (by vehicle) · went (on foot) · came",
+     "example": {
+      "target": "Ich bin nach Bonn gefahren, und Mina ist auch gekommen.",
+      "bn": "আমি বনে গিয়েছি, আর মিনাও এসেছে।",
+      "en": "I went to Bonn, and Mina came too."
+     }
+    },
+    {
+     "id": "de-a1-u12-g02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "haben + ausgefüllt · unterschrieben · geschickt",
+     "pron_bn": "হাবেন আউসগেফুল্ট · উন্টারশ্রীবেন · গেশিকট",
+     "bn": "বেশিরভাগ ক্রিয়ায় Perfekt-এ haben: পূরণ করেছি · সই করেছি · পাঠিয়েছি",
+     "en": "most verbs take haben in the Perfekt: filled in · signed · sent",
+     "example": {
+      "target": "Ich habe das Formular ausgefüllt und unterschrieben.",
+      "bn": "আমি ফর্মটা পূরণ করেছি আর সই করেছি।",
+      "en": "I have filled in and signed the form."
+     }
+    },
+    {
+     "id": "de-a1-u12-g03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Wann bist du … gekommen?",
+     "pron_bn": "ভান বিস্ট ডু গেকমেন",
+     "bn": "তুমি কবে … এসেছ? (sein দিয়ে প্রশ্ন)",
+     "en": "When did you come …? (question with sein)",
+     "example": {
+      "target": "Wann bist du nach Deutschland gekommen?",
+      "bn": "তুমি কবে জার্মানিতে এসেছ?",
+      "en": "When did you come to Germany?"
+     }
+    },
+    {
+     "id": "de-a1-u12-g04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "für + Akkusativ: für den Termin · für die Anmeldung · für mich",
+     "pron_bn": "ফুয়ার আকুজাটিফ ফুয়ার ডেন টেয়ারমিন · ফুয়ার ডি আনমেল্ডুং · ফুয়ার মিশ",
+     "bn": "für (জন্য) + কর্মকারক: অ্যাপয়েন্টমেন্টের জন্য · নিবন্ধনের জন্য · আমার জন্য",
+     "en": "für (for) + accusative: for the appointment · for the registration · for me",
+     "example": {
+      "target": "Haben Sie einen Termin für mich?",
+      "bn": "আপনার কাছে কি আমার জন্য একটা অ্যাপয়েন্টমেন্ট আছে?",
+      "en": "Do you have an appointment for me?"
+     }
+    },
+    {
+     "id": "de-a1-u12-g05",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "ohne + Akkusativ: ohne den Reisepass · ohne Unterschrift · ohne mich",
+     "pron_bn": "ওনে আকুজাটিফ ওনে ডেন রাইজেপাস · ওনে উন্টারশ্রিফট · ওনে মিশ",
+     "bn": "ohne (ছাড়া) + কর্মকারক: পাসপোর্ট ছাড়া · সই ছাড়া · আমাকে ছাড়া",
+     "en": "ohne (without) + accusative: without the passport · without a signature · without me",
+     "example": {
+      "target": "Bitte gehen Sie nicht ohne den Reisepass zum Amt.",
+      "bn": "দয়া করে পাসপোর্ট ছাড়া অফিসে যাবেন না।",
+      "en": "Please do not go to the office without the passport."
+     }
+    },
+    {
+     "id": "de-a1-u12-g06",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Liebe … / Viele Grüße ↔ Sehr geehrte … / Mit freundlichen Grüßen",
+     "pron_bn": "লীবে ফীলে গ্রুসে ↔ জেয়ার গেয়েয়ার্টে মিট ফ্রয়ন্টলিশেন গ্রুসেন",
+     "bn": "বন্ধুকে চিঠি ↔ অফিসে চিঠি: শুরু আর শেষের শব্দ",
+     "en": "letter to a friend ↔ letter to an office: opening and closing",
+     "example": {
+      "target": "Sehr geehrte Frau Becker, ich brauche einen Termin. Mit freundlichen Grüßen, Karim Hossain.",
+      "bn": "সম্মানিতা মিসেস বেকার, আমার একটা অ্যাপয়েন্টমেন্ট দরকার। বিনীত শুভেচ্ছাসহ, করিম হোসেন।",
+      "en": "Dear Ms Becker, I need an appointment. Yours sincerely, Karim Hossain."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u12-g-x1",
+     "type": "gap",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "Perfekt: sein না haben? শূন্যস্থান পূরণ করুন।",
+      "en": "Perfekt: sein or haben? Fill the gap."
+     },
+     "explain": {
+      "bn": "fahren (যাওয়া) মানে জায়গা বদল, তাই sein: ich bin gefahren।",
+      "en": "fahren is a movement verb, so it takes sein: ich bin gefahren."
+     },
+     "target": "Ich ___ letzte Woche nach Köln gefahren.",
+     "answer": "bin"
+    },
+    {
+     "id": "de-a1-u12-g-x2",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "কোনটা ঠিক?",
+      "en": "Which is correct?"
+     },
+     "explain": {
+      "bn": "ausfüllen জায়গা বদল নয়, তাই haben: Ich habe … ausgefüllt।",
+      "en": "ausfüllen is not movement, so it takes haben: Ich habe … ausgefüllt."
+     },
+     "options": [
+      "Ich bin das Formular ausgefüllt.",
+      "Ich habe das Formular ausgefüllt.",
+      "Ich habe das Formular ausfüllen."
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u12-g-x3",
+     "type": "mcq",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "'Ich brauche einen Termin ___' — কোনটা ঠিক?",
+      "en": "'Ich brauche einen Termin ___' — which is correct?"
+     },
+     "explain": {
+      "bn": "für-এর পরে কর্মকারক (Akkusativ): die Anmeldung → für die Anmeldung।",
+      "en": "für takes the accusative: die Anmeldung → für die Anmeldung."
+     },
+     "options": [
+      "für die Anmeldung",
+      "für der Anmeldung",
+      "für dem Anmeldung"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u12-g-x4",
+     "type": "order",
+     "skill": "grammar",
+     "prompt": {
+      "bn": "শব্দ সাজিয়ে প্রশ্ন বানান।",
+      "en": "Put the words in order to make a question."
+     },
+     "explain": {
+      "bn": "প্রশ্নশব্দ, তারপর sein-এর রূপ, কর্তা, আর gekommen একদম শেষে।",
+      "en": "Question word, then the form of sein, the subject, and gekommen at the very end."
+     },
+     "answer": [
+      "Wann",
+      "bist",
+      "du",
+      "nach",
+      "Deutschland",
+      "gekommen?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l06",
+   "kind": "reading",
+   "title": {
+    "bn": "পড়া: অ্যাপয়েন্টমেন্ট বাতিলের ই-মেইল",
+    "en": "Reading: an e-mail cancelling an appointment"
+   },
+   "text": {
+    "target": "Sehr geehrte Frau Becker, ich habe am Donnerstag um 9 Uhr einen Termin bei der Ausländerbehörde. Leider muss ich den Termin absagen. Ich bin am Wochenende nach Köln gefahren, und jetzt bin ich krank. Mein Arzt sagt, ich muss drei Tage zu Hause bleiben. Es tut mir sehr leid. Können wir den Termin bitte verschieben? Am Montag oder am Dienstag habe ich Zeit. Das Formular für die Aufenthaltserlaubnis habe ich schon ausgefüllt und unterschrieben. Meine Telefonnummer ist 0176 5544321. Mit freundlichen Grüßen, Mehedi Hossain",
+    "bn": "সম্মানিতা মিসেস বেকার, বৃহস্পতিবার সকাল ৯টায় বিদেশি নাগরিক অফিসে আমার একটা অ্যাপয়েন্টমেন্ট আছে। দুঃখিত, আমাকে অ্যাপয়েন্টমেন্টটা বাতিল করতে হবে। সপ্তাহান্তে আমি কোলনে গিয়েছিলাম, আর এখন আমি অসুস্থ। আমার ডাক্তার বলেছেন, তিন দিন বাসায় থাকতে হবে। আমি খুবই দুঃখিত। আমরা কি অ্যাপয়েন্টমেন্টটা পিছিয়ে দিতে পারি? সোমবার বা মঙ্গলবার আমার সময় আছে। বসবাসের অনুমতির ফর্মটা আমি আগেই পূরণ করে সই করেছি। আমার ফোন নম্বর ০১৭৬ ৫৫৪৪৩২১। বিনীত শুভেচ্ছাসহ, মেহেদী হোসেন",
+    "en": "Dear Ms Becker, I have an appointment at the immigration office on Thursday at 9 o'clock. Unfortunately I have to cancel the appointment. I went to Cologne at the weekend, and now I am ill. My doctor says I have to stay at home for three days. I am very sorry. Can we please postpone the appointment? I have time on Monday or Tuesday. I have already filled in and signed the form for the residence permit. My phone number is 0176 5544321. Yours sincerely, Mehedi Hossain"
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-r01",
+     "type": "word",
+     "pos": "noun",
+     "target": "die Aufenthaltserlaubnis",
+     "pron_bn": "ডি আউফএন্টহাল্টসএয়ারলাউপনিস",
+     "bn": "বসবাসের অনুমতি (রেসিডেন্স পারমিট)",
+     "en": "residence permit",
+     "gender": "f",
+     "plural": "die Aufenthaltserlaubnisse",
+     "example": {
+      "target": "Meine Aufenthaltserlaubnis ist zwei Jahre gültig.",
+      "bn": "আমার বসবাসের অনুমতি দুই বছরের জন্য বৈধ।",
+      "en": "My residence permit is valid for two years."
+     }
+    },
+    {
+     "id": "de-a1-u12-r02",
+     "type": "word",
+     "pos": "adj",
+     "target": "gültig",
+     "pron_bn": "গুল্টিশ",
+     "bn": "বৈধ, চালু",
+     "en": "valid",
+     "example": {
+      "target": "Ist Ihr Reisepass noch gültig?",
+      "bn": "আপনার পাসপোর্ট কি এখনো বৈধ?",
+      "en": "Is your passport still valid?"
+     }
+    },
+    {
+     "id": "de-a1-u12-r03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "zu Hause bleiben",
+     "pron_bn": "ৎসু হাউজে ব্লাইবেন",
+     "bn": "বাসায় থাকা",
+     "en": "to stay at home",
+     "example": {
+      "target": "Ich bin krank und muss zu Hause bleiben.",
+      "bn": "আমি অসুস্থ, বাসায় থাকতে হবে।",
+      "en": "I am ill and have to stay at home."
+     }
+    },
+    {
+     "id": "de-a1-u12-r04",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "bei der Ausländerbehörde",
+     "pron_bn": "বাই ডের আউসলেন্ডারবেহোর্ডে",
+     "bn": "বিদেশি নাগরিক অফিসে",
+     "en": "at the immigration office",
+     "example": {
+      "target": "Ich habe einen Termin bei der Ausländerbehörde.",
+      "bn": "বিদেশি নাগরিক অফিসে আমার অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "I have an appointment at the immigration office."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u12-r-x1",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মেহেদীর অ্যাপয়েন্টমেন্ট শুক্রবারে।",
+      "en": "Mehedi's appointment is on Friday."
+     },
+     "explain": {
+      "bn": "লেখায় আছে: am Donnerstag — বৃহস্পতিবারে।",
+      "en": "The text says: am Donnerstag — on Thursday."
+     },
+     "answer": false
+    },
+    {
+     "id": "de-a1-u12-r-x2",
+     "type": "mcq",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মেহেদী কেন আসতে পারবেন না?",
+      "en": "Why can't Mehedi come?"
+     },
+     "explain": {
+      "bn": "jetzt bin ich krank = এখন আমি অসুস্থ।",
+      "en": "jetzt bin ich krank = now I am ill."
+     },
+     "options": [
+      "Er ist krank.",
+      "Er hat keinen Reisepass.",
+      "Er arbeitet am Donnerstag."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u12-r-x3",
+     "type": "tf",
+     "skill": "reading",
+     "prompt": {
+      "bn": "মেহেদী ফর্মটা আগেই পূরণ করে সই করেছেন।",
+      "en": "Mehedi has already filled in and signed the form."
+     },
+     "explain": {
+      "bn": "Das Formular … habe ich schon ausgefüllt und unterschrieben।",
+      "en": "Das Formular … habe ich schon ausgefüllt und unterschrieben."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l07",
+   "kind": "listening",
+   "title": {
+    "bn": "শোনা: নাগরিক সেবা অফিসে নিবন্ধন",
+    "en": "Listening: registering at the citizens' office"
+   },
+   "script": [
+    {
+     "spk": "A",
+     "text": "Guten Tag. Was kann ich für Sie tun?",
+     "bn": "শুভ দিন। আমি আপনার জন্য কী করতে পারি?",
+     "en": "Good day. What can I do for you?"
+    },
+    {
+     "spk": "B",
+     "text": "Guten Tag. Ich möchte mich anmelden. Ich bin letzte Woche nach Leipzig gezogen.",
+     "bn": "শুভ দিন। আমি ঠিকানা নিবন্ধন করতে চাই। আমি গত সপ্তাহে লাইপজিগে চলে এসেছি।",
+     "en": "Good day. I would like to register. I moved to Leipzig last week."
+    },
+    {
+     "spk": "A",
+     "text": "Haben Sie das Formular schon ausgefüllt?",
+     "bn": "আপনি কি ফর্মটা পূরণ করেছেন?",
+     "en": "Have you already filled in the form?"
+    },
+    {
+     "spk": "B",
+     "text": "Ja, hier ist es. Aber was heißt „Familienstand“?",
+     "bn": "হ্যাঁ, এই যে। কিন্তু „Familienstand“ মানে কী?",
+     "en": "Yes, here it is. But what does „Familienstand“ mean?"
+    },
+    {
+     "spk": "A",
+     "text": "Sind Sie verheiratet oder ledig?",
+     "bn": "আপনি কি বিবাহিত না অবিবাহিত?",
+     "en": "Are you married or single?"
+    },
+    {
+     "spk": "B",
+     "text": "Ich bin ledig.",
+     "bn": "আমি অবিবাহিত।",
+     "en": "I am single."
+    },
+    {
+     "spk": "A",
+     "text": "Gut. Ihren Reisepass, bitte. Und bitte unterschreiben Sie hier unten.",
+     "bn": "ঠিক আছে। আপনার পাসপোর্টটা দিন। আর দয়া করে এখানে নিচে সই করুন।",
+     "en": "Good. Your passport, please. And please sign down here."
+    },
+    {
+     "spk": "B",
+     "text": "Hier, bitte. Vielen Dank!",
+     "bn": "এই নিন। অনেক ধন্যবাদ!",
+     "en": "Here you are. Thank you very much!"
+    }
+   ],
+   "items": [
+    {
+     "id": "de-a1-u12-h01",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Was kann ich für Sie tun?",
+     "pron_bn": "ভাস কান ইশ ফুয়ার জি টুন",
+     "bn": "আমি আপনার জন্য কী করতে পারি?",
+     "en": "What can I do for you?",
+     "example": {
+      "target": "Guten Morgen! Was kann ich für Sie tun?",
+      "bn": "সুপ্রভাত! আমি আপনার জন্য কী করতে পারি?",
+      "en": "Good morning! What can I do for you?"
+     }
+    },
+    {
+     "id": "de-a1-u12-h02",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ich bin ledig.",
+     "pron_bn": "ইশ বিন লেডিশ",
+     "bn": "আমি অবিবাহিত।",
+     "en": "I am single.",
+     "example": {
+      "target": "Sind Sie verheiratet? — Nein, ich bin ledig.",
+      "bn": "আপনি কি বিবাহিত? — না, আমি অবিবাহিত।",
+      "en": "Are you married? — No, I am single."
+     }
+    },
+    {
+     "id": "de-a1-u12-h03",
+     "type": "phrase",
+     "pos": "phrase",
+     "target": "Ihren Reisepass, bitte.",
+     "pron_bn": "ইরেন রাইজেপাস বিটে",
+     "bn": "আপনার পাসপোর্টটা দিন, প্লিজ।",
+     "en": "Your passport, please.",
+     "example": {
+      "target": "Guten Tag. Ihren Reisepass, bitte.",
+      "bn": "শুভ দিন। আপনার পাসপোর্টটা দিন, প্লিজ।",
+      "en": "Good day. Your passport, please."
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "de-a1-u12-h-x1",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: লোকটি অফিসে কেন এসেছেন?",
+      "en": "Listen: why has the man come to the office?"
+     },
+     "explain": {
+      "bn": "Ich möchte mich anmelden = আমি ঠিকানা নিবন্ধন করতে চাই।",
+      "en": "Ich möchte mich anmelden = I would like to register."
+     },
+     "tts": "Guten Tag. Ich möchte mich anmelden. Ich bin letzte Woche nach Leipzig gezogen.",
+     "options": [
+      "Er möchte sich anmelden.",
+      "Er möchte einen Reisepass kaufen.",
+      "Er sucht eine Arbeit."
+     ],
+     "answer": 0
+    },
+    {
+     "id": "de-a1-u12-h-x2",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: তাঁর বৈবাহিক অবস্থা কী?",
+      "en": "Listen: what is his marital status?"
+     },
+     "explain": {
+      "bn": "Ich bin ledig = আমি অবিবাহিত।",
+      "en": "Ich bin ledig = I am single."
+     },
+     "tts": "Sind Sie verheiratet oder ledig? Ich bin ledig.",
+     "options": [
+      "verheiratet",
+      "ledig",
+      "geschieden"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "de-a1-u12-h-x3",
+     "type": "listen_mcq",
+     "skill": "listening",
+     "prompt": {
+      "bn": "শুনুন: কর্মকর্তা কী চাইলেন?",
+      "en": "Listen: what does the officer ask for?"
+     },
+     "explain": {
+      "bn": "Ihren Reisepass, bitte = আপনার পাসপোর্টটা দিন।",
+      "en": "Ihren Reisepass, bitte = your passport, please."
+     },
+     "tts": "Gut. Ihren Reisepass, bitte. Und bitte unterschreiben Sie hier unten.",
+     "options": [
+      "das Geburtsdatum",
+      "die Telefonnummer",
+      "den Reisepass"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l08",
+   "kind": "writing",
+   "title": {
+    "bn": "লেখা: ছোট বার্তায় অ্যাপয়েন্টমেন্ট বাতিল",
+    "en": "Writing: cancel an appointment in a short message"
+   },
+   "task": {
+    "bn": "আপনার ভাষা কোর্সের শিক্ষিকা মিসেস ক্লাইনকে একটা ছোট ই-মেইল লিখুন: সঠিক সম্বোধন দিন, ক্ষমা চান, কেন আসতে পারবেন না বলুন, কবে আসবেন বা নতুন সময় চান, আর সঠিকভাবে শেষ করুন।",
+    "en": "Write a short e-mail to your language-course teacher Ms Klein: use the right greeting, apologise, say why you cannot come, say when you will come or ask for a new time, and close correctly."
+   },
+   "min_words": 25,
+   "checks": [
+    {
+     "any": [
+      "liebe",
+      "lieber",
+      "sehr geehrte",
+      "sehr geehrter"
+     ],
+     "bn": "সঠিক সম্বোধন দিয়ে শুরু করেছেন",
+     "en": "You started with a greeting"
+    },
+    {
+     "any": [
+      "es tut mir leid",
+      "entschuldigung",
+      "leider"
+     ],
+     "bn": "ক্ষমা চেয়েছেন",
+     "en": "You apologised"
+    },
+    {
+     "any": [
+      "nicht kommen",
+      "absagen",
+      "kann nicht"
+     ],
+     "bn": "আসতে পারবেন না বলেছেন",
+     "en": "You said you cannot come"
+    },
+    {
+     "any": [
+      "verschieben",
+      "neuen termin",
+      "am montag",
+      "am dienstag",
+      "am mittwoch",
+      "am donnerstag",
+      "am freitag"
+     ],
+     "bn": "নতুন সময়ের কথা বলেছেন",
+     "en": "You mentioned a new time"
+    },
+    {
+     "any": [
+      "viele grüße",
+      "mit freundlichen grüßen",
+      "liebe grüße"
+     ],
+     "bn": "সঠিকভাবে শেষ করেছেন",
+     "en": "You closed the message correctly"
+    }
+   ],
+   "model": {
+    "target": "Liebe Frau Klein, leider kann ich am Dienstag nicht zum Sprachkurs kommen. Ich habe einen Termin bei der Ausländerbehörde. Es tut mir leid. Am Donnerstag komme ich wieder. Viele Grüße, Rafi",
+    "bn": "প্রিয় মিসেস ক্লাইন, দুঃখিত, মঙ্গলবারে আমি ভাষা কোর্সে আসতে পারব না। বিদেশি নাগরিক অফিসে আমার একটা অ্যাপয়েন্টমেন্ট আছে। আমি দুঃখিত। বৃহস্পতিবারে আমি আবার আসব। শুভেচ্ছা, রাফি",
+    "en": "Dear Ms Klein, unfortunately I cannot come to the language course on Tuesday. I have an appointment at the immigration office. I am sorry. I will be back on Thursday. Best wishes, Rafi"
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-w01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Es tut mir leid, ich kann nicht kommen.",
+     "pron_bn": "এস টুট মীয়ার লাইট ইশ কান নিশট কমেন",
+     "bn": "আমি দুঃখিত, আমি আসতে পারব না।",
+     "en": "I am sorry, I cannot come.",
+     "example": {
+      "target": "Liebe Mina, es tut mir leid, ich kann heute nicht kommen.",
+      "bn": "প্রিয় মিনা, আমি দুঃখিত, আজ আমি আসতে পারব না।",
+      "en": "Dear Mina, I am sorry, I cannot come today."
+     }
+    },
+    {
+     "id": "de-a1-u12-w02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Können wir den Termin verschieben?",
+     "pron_bn": "কোনেন ভীয়ার ডেন টেয়ারমিন ফেয়ারশীবেন",
+     "bn": "আমরা কি অ্যাপয়েন্টমেন্টটা পিছিয়ে দিতে পারি?",
+     "en": "Can we postpone the appointment?",
+     "example": {
+      "target": "Ich bin krank. Können wir den Termin verschieben?",
+      "bn": "আমি অসুস্থ। আমরা কি অ্যাপয়েন্টমেন্টটা পিছিয়ে দিতে পারি?",
+      "en": "I am ill. Can we postpone the appointment?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "de-a1-u12-l09",
+   "kind": "speaking",
+   "title": {
+    "bn": "বলা: ফোনে অ্যাপয়েন্টমেন্ট বাতিল ও নতুন সময়",
+    "en": "Speaking: cancel an appointment by phone and ask for a new one"
+   },
+   "task": {
+    "bn": "মাইক চেপে বিদেশি নাগরিক অফিসে ফোন করুন: সালাম দিন, নাম বলুন, আপনার অ্যাপয়েন্টমেন্টের দিন বলুন, বাতিল করুন, নতুন সময় চান, আর ধন্যবাদ দিন।",
+    "en": "Hold the mic and call the immigration office: greet, say your name, say the day of your appointment, cancel it, ask for a new one and say thank you."
+   },
+   "checks": [
+    {
+     "any": [
+      "guten tag",
+      "guten morgen",
+      "hallo"
+     ],
+     "bn": "সালাম দিয়েছেন",
+     "en": "You greeted"
+    },
+    {
+     "any": [
+      "mein name ist",
+      "ich heiße",
+      "hier ist"
+     ],
+     "bn": "নাম বলেছেন",
+     "en": "You said your name"
+    },
+    {
+     "any": [
+      "absagen",
+      "nicht kommen",
+      "kann nicht"
+     ],
+     "bn": "অ্যাপয়েন্টমেন্ট বাতিল করেছেন",
+     "en": "You cancelled the appointment"
+    },
+    {
+     "any": [
+      "neuen termin",
+      "verschieben"
+     ],
+     "bn": "নতুন সময় চেয়েছেন",
+     "en": "You asked for a new appointment"
+    },
+    {
+     "any": [
+      "danke",
+      "vielen dank"
+     ],
+     "bn": "ধন্যবাদ দিয়েছেন",
+     "en": "You said thank you"
+    }
+   ],
+   "model": {
+    "target": "Guten Tag, mein Name ist Nusrat Islam. Ich habe am Montag einen Termin. Leider muss ich den Termin absagen, ich bin krank. Es tut mir leid. Haben Sie einen neuen Termin für mich? Vielen Dank!",
+    "bn": "শুভ দিন, আমার নাম নুসরাত ইসলাম। সোমবারে আমার একটা অ্যাপয়েন্টমেন্ট আছে। দুঃখিত, আমাকে অ্যাপয়েন্টমেন্টটা বাতিল করতে হবে, আমি অসুস্থ। আমি দুঃখিত। আপনার কাছে কি আমার জন্য নতুন একটা অ্যাপয়েন্টমেন্ট আছে? অনেক ধন্যবাদ!",
+    "en": "Good day, my name is Nusrat Islam. I have an appointment on Monday. Unfortunately I have to cancel it, I am ill. I am sorry. Do you have a new appointment for me? Thank you very much!"
+   },
+   "items": [
+    {
+     "id": "de-a1-u12-k01",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Ich habe am Montag einen Termin.",
+     "pron_bn": "ইশ হাবে আম মোনটাক আইনেন টেয়ারমিন",
+     "bn": "সোমবারে আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+     "en": "I have an appointment on Monday.",
+     "example": {
+      "target": "Ich habe am Montag einen Termin bei der Ausländerbehörde.",
+      "bn": "সোমবারে বিদেশি নাগরিক অফিসে আমার একটা অ্যাপয়েন্টমেন্ট আছে।",
+      "en": "I have an appointment at the immigration office on Monday."
+     }
+    },
+    {
+     "id": "de-a1-u12-k02",
+     "type": "sentence",
+     "pos": "sentence",
+     "target": "Haben Sie einen neuen Termin für mich?",
+     "pron_bn": "হাবেন জি আইনেন নয়েন টেয়ারমিন ফুয়ার মিশ",
+     "bn": "আপনার কাছে কি আমার জন্য নতুন একটা অ্যাপয়েন্টমেন্ট আছে?",
+     "en": "Do you have a new appointment for me?",
+     "example": {
+      "target": "Es tut mir leid. Haben Sie einen neuen Termin für mich?",
+      "bn": "আমি দুঃখিত। আপনার কাছে কি আমার জন্য নতুন একটা অ্যাপয়েন্টমেন্ট আছে?",
+      "en": "I am sorry. Do you have a new appointment for me?"
+     }
+    }
+   ]
+  }
+ ],
+ "test": {
+  "pass_pct": 60,
+  "questions": [
+   {
+    "id": "de-a1-u12-q01",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ফর্মে 'Unterschrift' মানে কী?",
+     "en": "On a form, what does 'Unterschrift' mean?"
+    },
+    "explain": {
+     "bn": "Unterschrift = সই।",
+     "en": "Unterschrift = signature."
+    },
+    "options": [
+     "জন্মতারিখ / date of birth",
+     "সই / signature",
+     "জাতীয়তা / nationality"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u12-q02",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ফর্মে 'Familienstand'-এর ঘরে কী লিখবেন?",
+     "en": "What do you write in the 'Familienstand' box?"
+    },
+    "explain": {
+     "bn": "Familienstand = বৈবাহিক অবস্থা: ledig বা verheiratet।",
+     "en": "Familienstand = marital status: ledig or verheiratet."
+    },
+    "options": [
+     "Dhaka",
+     "ledig",
+     "Bengalisch"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u12-q03",
+    "type": "mcq",
+    "skill": "vocab",
+    "prompt": {
+     "bn": "ঠিকানা নিবন্ধনের (Anmeldung) জন্য কোথায় যাবেন?",
+     "en": "Where do you go to register your address (Anmeldung)?"
+    },
+    "explain": {
+     "bn": "Anmeldung হয় Bürgeramt-এ।",
+     "en": "The Anmeldung is done at the Bürgeramt."
+    },
+    "options": [
+     "zum Bürgeramt",
+     "zum Bahnhof",
+     "zum Supermarkt"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u12-q04",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "Perfekt: শূন্যস্থান পূরণ করুন।",
+     "en": "Perfekt: fill the gap."
+    },
+    "explain": {
+     "bn": "kommen = আসা (জায়গা বদল), তাই sein: er ist gekommen।",
+     "en": "kommen is movement, so sein: er ist gekommen."
+    },
+    "target": "Karim ___ im Mai nach Deutschland gekommen.",
+    "answer": "ist"
+   },
+   {
+    "id": "de-a1-u12-q05",
+    "type": "mcq",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "কোন বাক্যটা ঠিক?",
+     "en": "Which sentence is correct?"
+    },
+    "explain": {
+     "bn": "schicken জায়গা বদল নয় → haben।",
+     "en": "schicken is not movement → haben."
+    },
+    "options": [
+     "Ich bin die E-Mail geschickt.",
+     "Ich habe die E-Mail geschickt.",
+     "Ich habe die E-Mail schicken."
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u12-q06",
+    "type": "gap",
+    "skill": "grammar",
+    "prompt": {
+     "bn": "শূন্যস্থান পূরণ করুন (ohne + Akkusativ)।",
+     "en": "Fill the gap (ohne + accusative)."
+    },
+    "explain": {
+     "bn": "der Reisepass → ohne den Reisepass।",
+     "en": "der Reisepass → ohne den Reisepass."
+    },
+    "target": "Ohne ___ Reisepass geht es nicht.",
+    "answer": [
+     "den"
+    ]
+   },
+   {
+    "id": "de-a1-u12-q07",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "ভিসা অফিসে নাম না জেনে ই-মেইল লিখছেন। কীভাবে শুরু করবেন?",
+     "en": "You write to the immigration office and don't know a name. How do you start?"
+    },
+    "explain": {
+     "bn": "নাম না জানলে: Sehr geehrte Damen und Herren,",
+     "en": "Unknown name: Sehr geehrte Damen und Herren,"
+    },
+    "options": [
+     "Hallo Leute,",
+     "Liebe Ausländerbehörde,",
+     "Sehr geehrte Damen und Herren,"
+    ],
+    "answer": 2
+   },
+   {
+    "id": "de-a1-u12-q08",
+    "type": "mcq",
+    "skill": "writing",
+    "prompt": {
+     "bn": "বন্ধুকে মেসেজের শেষে কী লিখবেন?",
+     "en": "How do you end a message to a friend?"
+    },
+    "explain": {
+     "bn": "বন্ধুকে: Viele Grüße; অফিসে: Mit freundlichen Grüßen।",
+     "en": "To a friend: Viele Grüße; to an office: Mit freundlichen Grüßen."
+    },
+    "options": [
+     "Viele Grüße",
+     "Sehr geehrte Damen und Herren",
+     "Mit freundlichen Grüßen, Ihre Behörde"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u12-q09",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কবে তাঁর অ্যাপয়েন্টমেন্ট ছিল?",
+     "en": "Listen: when was her appointment?"
+    },
+    "explain": {
+     "bn": "am Mittwoch = বুধবারে।",
+     "en": "am Mittwoch = on Wednesday."
+    },
+    "tts": "Ich habe am Mittwoch einen Termin, aber leider muss ich ihn absagen.",
+    "options": [
+     "am Montag",
+     "am Mittwoch",
+     "am Freitag"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u12-q10",
+    "type": "listen_mcq",
+    "skill": "listening",
+    "prompt": {
+     "bn": "শুনুন: কর্মকর্তা কী করতে বললেন?",
+     "en": "Listen: what does the officer ask you to do?"
+    },
+    "explain": {
+     "bn": "Bitte füllen Sie das Formular aus = ফর্মটা পূরণ করুন।",
+     "en": "Bitte füllen Sie das Formular aus = fill in the form."
+    },
+    "tts": "Bitte füllen Sie zuerst das Formular aus.",
+    "options": [
+     "ein Formular ausfüllen",
+     "morgen wiederkommen",
+     "einen Brief schicken"
+    ],
+    "answer": 0
+   },
+   {
+    "id": "de-a1-u12-q11",
+    "type": "tf",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Liebe Mina, ich bin krank. Ich kann heute leider nicht zum Sprachkurs kommen. Viele Grüße, Sumi' — সুমি আজ কোর্সে আসবে।",
+     "en": "Read: 'Liebe Mina, ich bin krank. Ich kann heute leider nicht zum Sprachkurs kommen. Viele Grüße, Sumi' — Sumi will come to the course today."
+    },
+    "explain": {
+     "bn": "ich kann heute leider nicht … kommen = আজ আসতে পারব না।",
+     "en": "ich kann heute leider nicht … kommen = she cannot come today."
+    },
+    "answer": false
+   },
+   {
+    "id": "de-a1-u12-q12",
+    "type": "mcq",
+    "skill": "reading",
+    "prompt": {
+     "bn": "পড়ুন: 'Name: Hossain · Vorname: Arif · Geburtsdatum: 12.03.1999 · Staatsangehörigkeit: bangladeschisch' — আরিফের জাতীয়তা কী?",
+     "en": "Read: 'Name: Hossain · Vorname: Arif · Geburtsdatum: 12.03.1999 · Staatsangehörigkeit: bangladeschisch' — What is Arif's nationality?"
+    },
+    "explain": {
+     "bn": "Staatsangehörigkeit: bangladeschisch = বাংলাদেশি।",
+     "en": "Staatsangehörigkeit: bangladeschisch = Bangladeshi."
+    },
+    "options": [
+     "deutsch / German",
+     "bangladeschisch / Bangladeshi",
+     "indisch / Indian"
+    ],
+    "answer": 1
+   },
+   {
+    "id": "de-a1-u12-q13",
+    "type": "type",
+    "skill": "writing",
+    "prompt": {
+     "bn": "জার্মানে লিখুন: 'আমি বার্লিনে গিয়েছি।' (গাড়ি/ট্রেনে, Perfekt)",
+     "en": "Write in German: 'I went to Berlin.' (by vehicle, Perfekt)"
+    },
+    "explain": {
+     "bn": "fahren → sein + gefahren: Ich bin nach Berlin gefahren.",
+     "en": "fahren → sein + gefahren: Ich bin nach Berlin gefahren."
+    },
+    "answer": [
+     "Ich bin nach Berlin gefahren.",
+     "Ich bin nach Berlin gefahren"
+    ]
+   },
+   {
+    "id": "de-a1-u12-q14",
+    "type": "order",
+    "skill": "writing",
+    "prompt": {
+     "bn": "শব্দ সাজিয়ে বাক্য বানান।",
+     "en": "Put the words in order."
+    },
+    "explain": {
+     "bn": "muss দ্বিতীয় স্থানে, absagen একদম শেষে।",
+     "en": "muss in position 2, absagen at the very end."
+    },
+    "answer": [
+     "Ich",
+     "muss",
+     "den",
+     "Termin",
+     "leider",
+     "absagen."
+    ]
+   }
+  ]
+ }
+}

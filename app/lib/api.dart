@@ -1917,6 +1917,23 @@ class ApiClient {
     }
     _fail(r);
   }
+
+  /// mock08-20: generic multipart POST (text [fields] + byte [files] keyed by
+  /// form name -> (bytes, filename)). Non-2xx -> ApiException.
+  Future<Map<String, dynamic>> postMultipart(String path,
+      {Map<String, String> fields = const {},
+      Map<String, (List<int>, String)> files = const {}}) async {
+    final req = http.MultipartRequest('POST', AppConfig.api(path));
+    req.headers.addAll(_headers(json: false));
+    req.fields.addAll(fields);
+    files.forEach((name, f) =>
+        req.files.add(http.MultipartFile.fromBytes(name, f.$1, filename: f.$2)));
+    final r = await http.Response.fromStream(await _c.send(req));
+    if (r.statusCode >= 200 && r.statusCode < 300) {
+      return r.body.isEmpty ? {} : jsonDecode(r.body) as Map<String, dynamic>;
+    }
+    _fail(r);
+  }
 }
 
 /// speed-53-61: top-level so it can run on a background isolate.
