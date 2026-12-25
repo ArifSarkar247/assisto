@@ -6,20 +6,20 @@
  "id": "qur-q1-u02",
  "version": 1,
  "title": {
-  "bn": "হরফ د–ص",
-  "en": "Letters د–ص"
+  "bn": "হরফ ⁨د⁩–⁨ص⁩",
+  "en": "Letters ⁨د⁩–⁨ص⁩"
  },
  "can_do": {
-  "bn": "د থেকে ص পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
-  "en": "I can recognise, name, trace and place (makhraj) the letters د to ص."
+  "bn": "⁨د⁩ থেকে ⁨ص⁩ পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
+  "en": "I can recognise, name, trace and place (makhraj) the letters ⁨د⁩ to ⁨ص⁩."
  },
  "lessons": [
   {
    "id": "qur-q1-u02-l01",
    "kind": "letters",
    "title": {
-    "bn": "হরফ د থেকে ص",
-    "en": "Letters د to ص"
+    "bn": "হরফ ⁨د⁩ থেকে ⁨ص⁩",
+    "en": "Letters ⁨د⁩ to ⁨ص⁩"
    },
    "intro": {
     "bn": "প্রতিটি হরফ বড় করে দেখুন, নাম ও মাখরাজ পড়ুন, আঙুল দিয়ে হরফটা আঁকুন আর নাম জোরে বলুন। আরবি ডান থেকে বাঁয়ে লেখা ও পড়া হয়।",
@@ -251,8 +251,8 @@
       "medial": "ـصـ"
      },
      "note": {
-      "bn": "মাখরাজ: জিহ্বার আগা। س-এর জায়গা থেকেই, কিন্তু মুখ ভরা মোটা \"স\"।",
-      "en": "Makhraj: the tip of the tongue. Same place as س but heavy - a full-mouth \"s\"."
+      "bn": "মাখরাজ: জিহ্বার আগা। ⁨س⁩-এর জায়গা থেকেই, কিন্তু মুখ ভরা মোটা \"স\"।",
+      "en": "Makhraj: the tip of the tongue. Same place as ⁨س⁩ but heavy - a full-mouth \"s\"."
      },
      "audio": {
       "kind": "none"
@@ -281,8 +281,8 @@
     "en": "Letter shapes — start, middle, end"
    },
    "intro": {
-    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (ـ) দেখায় কোন দিকে জোড়া লাগছে। ا د ذ ر ز و পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
-    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (ـ) shows where it joins. ا د ذ ر ز و never join the next letter, so they only have an end shape."
+    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (⁨ـ⁩) দেখায় কোন দিকে জোড়া লাগছে। ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
+    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (⁨ـ⁩) shows where it joins. ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ never join the next letter, so they only have an end shape."
    },
    "items": [
     {
@@ -477,8 +477,8 @@
     "en": "Makhraj — where each sound comes from"
    },
    "explain": {
-    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার আগা: د ذ ر ز س ص; জিহ্বার মাঝখান ও উপরের তালু: ش। মোটা হরফ (মুখ ভরে পড়ুন): ص। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
-    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the tip of the tongue: د ذ ر ز س ص; the middle of the tongue and the hard palate: ش. Heavy letters (full mouth): ص. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
+    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার আগা: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ص⁩; জিহ্বার মাঝখান ও উপরের তালু: ⁨ش⁩। মোটা হরফ (মুখ ভরে পড়ুন): ⁨ص⁩। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
+    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the tip of the tongue: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ص⁩; the middle of the tongue and the hard palate: ⁨ش⁩. Heavy letters (full mouth): ⁨ص⁩. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
    },
    "items": [
     {
@@ -663,8 +663,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "د (দাল) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "د (Dal) — where does its sound come from (makhraj)?"
+      "bn": "⁨د⁩ (দাল) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨د⁩ (Dal) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার আগা / the tip of the tongue",
@@ -683,8 +683,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ذ (যাল) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ذ (Dhal) — where does its sound come from (makhraj)?"
+      "bn": "⁨ذ⁩ (যাল) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ذ⁩ (Dhal) — where does its sound come from (makhraj)?"
      },
      "options": [
       "দুই ঠোঁট / the lips",
@@ -703,8 +703,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ر (রা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ر (Ra) — where does its sound come from (makhraj)?"
+      "bn": "⁨ر⁩ (রা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ر⁩ (Ra) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -723,8 +723,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ز (যা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ز (Zay) — where does its sound come from (makhraj)?"
+      "bn": "⁨ز⁩ (যা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ز⁩ (Zay) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
@@ -748,8 +748,8 @@
     "en": "Speaking: the letter names in order"
    },
    "task": {
-    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: د ذ ر ز س ش ص",
-    "en": "Hold the mic and say these letter names aloud, in order: د ذ ر ز س ش ص"
+    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ش⁩ ⁨ص⁩",
+    "en": "Hold the mic and say these letter names aloud, in order: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ش⁩ ⁨ص⁩"
    },
    "checks": [
     {
@@ -861,8 +861,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? د",
-     "en": "What is this letter called? د"
+     "bn": "এই হরফের নাম কী? ⁨د⁩",
+     "en": "What is this letter called? ⁨د⁩"
     },
     "options": [
      "দাল / Dal",
@@ -872,8 +872,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "د = দাল।",
-     "en": "د = Dal."
+     "bn": "⁨د⁩ = দাল।",
+     "en": "⁨د⁩ = Dal."
     }
    },
    {
@@ -881,8 +881,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ذ",
-     "en": "What is this letter called? ذ"
+     "bn": "এই হরফের নাম কী? ⁨ذ⁩",
+     "en": "What is this letter called? ⁨ذ⁩"
     },
     "options": [
      "দাল / Dal",
@@ -892,8 +892,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "ذ = যাল।",
-     "en": "ذ = Dhal."
+     "bn": "⁨ذ⁩ = যাল।",
+     "en": "⁨ذ⁩ = Dhal."
     }
    },
    {
@@ -901,8 +901,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ر",
-     "en": "What is this letter called? ر"
+     "bn": "এই হরফের নাম কী? ⁨ر⁩",
+     "en": "What is this letter called? ⁨ر⁩"
     },
     "options": [
      "লাম / Lam",
@@ -912,8 +912,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "ر = রা।",
-     "en": "ر = Ra."
+     "bn": "⁨ر⁩ = রা।",
+     "en": "⁨ر⁩ = Ra."
     }
    },
    {
@@ -921,8 +921,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ز",
-     "en": "What is this letter called? ز"
+     "bn": "এই হরফের নাম কী? ⁨ز⁩",
+     "en": "What is this letter called? ⁨ز⁩"
     },
     "options": [
      "দাল / Dal",
@@ -932,8 +932,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "ز = যা।",
-     "en": "ز = Zay."
+     "bn": "⁨ز⁩ = যা।",
+     "en": "⁨ز⁩ = Zay."
     }
    },
    {
@@ -941,8 +941,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? س",
-     "en": "What is this letter called? س"
+     "bn": "এই হরফের নাম কী? ⁨س⁩",
+     "en": "What is this letter called? ⁨س⁩"
     },
     "options": [
      "সীন / Sin",
@@ -952,8 +952,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "س = সীন।",
-     "en": "س = Sin."
+     "bn": "⁨س⁩ = সীন।",
+     "en": "⁨س⁩ = Sin."
     }
    },
    {
@@ -961,8 +961,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "س (সীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "س (Sin) — where does its sound come from (makhraj)?"
+     "bn": "⁨س⁩ (সীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨س⁩ (Sin) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -981,8 +981,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ش (শীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ش (Shin) — where does its sound come from (makhraj)?"
+     "bn": "⁨ش⁩ (শীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ش⁩ (Shin) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -1001,8 +1001,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ص (সোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ص (Sad) — where does its sound come from (makhraj)?"
+     "bn": "⁨ص⁩ (সোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ص⁩ (Sad) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার আগা / the tip of the tongue",
@@ -1032,8 +1032,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "দাল শব্দের শেষে: ـد",
-     "en": "Dal at the end of a word: ـد"
+     "bn": "দাল শব্দের শেষে: ⁨ـد⁩",
+     "en": "Dal at the end of a word: ⁨ـد⁩"
     }
    },
    {
@@ -1052,8 +1052,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "যাল শব্দের শেষে: ـذ",
-     "en": "Dhal at the end of a word: ـذ"
+     "bn": "যাল শব্দের শেষে: ⁨ـذ⁩",
+     "en": "Dhal at the end of a word: ⁨ـذ⁩"
     }
    },
    {
@@ -1071,8 +1071,8 @@
      "ز"
     ],
     "explain": {
-     "bn": "ক্রম: د ذ ر ز",
-     "en": "Order: د ذ ر ز"
+     "bn": "ক্রম: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩",
+     "en": "Order: ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩"
     }
    },
    {
@@ -1090,8 +1090,8 @@
      "ص"
     ],
     "explain": {
-     "bn": "ক্রম: ز س ش ص",
-     "en": "Order: ز س ش ص"
+     "bn": "ক্রম: ⁨ز⁩ ⁨س⁩ ⁨ش⁩ ⁨ص⁩",
+     "en": "Order: ⁨ز⁩ ⁨س⁩ ⁨ش⁩ ⁨ص⁩"
     }
    }
   ]

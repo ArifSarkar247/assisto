@@ -1359,8 +1359,22 @@ def build():
     return files
 
 
+def _iso(o):
+    """Bidi isolation for Arabic inside Bangla/English text (Q.bidi_iso): a
+    letter range or list keeps its order (ا – خ), a Quran phrase stays one
+    right-to-left unit. Pure Arabic strings (targets, options, answers) are
+    left exactly as they are."""
+    if isinstance(o, str):
+        return Q.bidi_iso(o)
+    if isinstance(o, list):
+        return [_iso(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _iso(v) for k, v in o.items()}
+    return o
+
+
 def dump(obj):
-    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(_iso(obj), ensure_ascii=False, indent=1) + "\n"
 
 
 def main(argv):

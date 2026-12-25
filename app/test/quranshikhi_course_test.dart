@@ -12,6 +12,7 @@
 // copied from the generated course, and the only meaning text is the existing
 // verbatim QuranEnc fixture (Al-Fatiha 1:1).
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -188,7 +189,8 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.text('Quran Shikhi Qaida — letters, shapes, makhraj'), findsOneWidget);
+    expect(find.text('Quran Shikhi · Qaida'), findsOneWidget); // short title, never clipped
+    expect(find.text('Qaida — letters, shapes, makhraj'), findsOneWidget); // full name on the chip
     expect(find.text('Tajweed'), findsOneWidget); // level chip by name, not "Q3"
     expect(find.text('Review (12)'), findsOneWidget);
     expect(find.text('Mistakes (3)'), findsOneWidget);
@@ -401,6 +403,33 @@ void main() {
     expect(find.text('Step-by-step Quran course'), findsOneWidget);
     expect(find.textContaining('tajweed'), findsOneWidget);
     expect(find.textContaining('free, no ads'), findsOneWidget);
+  });
+
+  testWidgets('path at 200 % text in Bangla: the title is short and never clipped, no layout errors', (t) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      _app(
+        const TeachPathScreen(lang: 'qur', level: 'Q1', levels: ['Q1', 'Q2', 'Q3', 'Q4']),
+        FakeApi(mode: FakeMode.data),
+        lang: 'bn',
+        scale: 2,
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    final title = find.byKey(const Key('lt-path-title'));
+    expect(t.widget<Text>(title).data, 'কুরআন শিখি · কায়দা');
+    final rp = t.renderObject<RenderParagraph>(find.descendant(of: title, matching: find.byType(RichText)));
+    expect(rp.didExceedMaxLines, isFalse); // nothing cut off
+  });
+
+  test('Arabic inside Bangla titles is bidi-isolated so a letter range reads ا → خ', () {
+    final path = fakeQsPath();
+    final u = (path['units'] as List).first as Map;
+    final bn = (u['title'] as Map)['bn'] as String;
+    expect(bn, 'হরফ \u2068ا\u2069–\u2068خ\u2069');
   });
 
   test('tracing score: covering the letter = full marks, scribbling off it costs, nothing = 0', () async {

@@ -22,8 +22,8 @@
     "en": "Izhar shafawi"
    },
    "explain": {
-    "bn": "জযমওয়ালা م-এর পরে ب ও م ছাড়া অন্য হরফ এলে م পরিষ্কার — ঠোঁট বন্ধ করে খুলুন, গুন্নাহ লম্বা নয়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "After a م with sukun, before any letter except ب and م, read the م clearly — close and open the lips, no long ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "জযমওয়ালা ⁨م⁩-এর পরে ⁨ب⁩ ও ⁨م⁩ ছাড়া অন্য হরফ এলে ⁨م⁩ পরিষ্কার — ঠোঁট বন্ধ করে খুলুন, গুন্নাহ লম্বা নয়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "After a ⁨م⁩ with sukun, before any letter except ⁨ب⁩ and ⁨م⁩, read the ⁨م⁩ clearly — close and open the lips, no long ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -158,19 +158,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? هُمْ عَن",
-      "en": "Which tajweed rule is here? هُمْ عَن"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨هُمْ عَن⁩",
+      "en": "Which tajweed rule is here? ⁨هُمْ عَن⁩"
      },
      "options": [
       "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
       "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
      ],
      "answer": 0,
      "explain": {
-      "bn": "هُمْ عَن: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
-      "en": "هُمْ عَن: Izhar shafawi — clear mim sakinah."
+      "bn": "⁨هُمْ عَن⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+      "en": "⁨هُمْ عَن⁩: Izhar shafawi — clear mim sakinah."
      }
     },
     {
@@ -178,8 +178,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? لَمْ يَلِدْ",
-      "en": "Which tajweed rule is here? لَمْ يَلِدْ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨لَمْ يَلِدْ⁩",
+      "en": "Which tajweed rule is here? ⁨لَمْ يَلِدْ⁩"
      },
      "options": [
       "চিকন র (তারকীক) / Light ra (tarqiq)",
@@ -189,8 +189,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "لَمْ يَلِدْ: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
-      "en": "لَمْ يَلِدْ: Izhar shafawi — clear mim sakinah."
+      "bn": "⁨لَمْ يَلِدْ⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+      "en": "⁨لَمْ يَلِدْ⁩: Izhar shafawi — clear mim sakinah."
      }
     },
     {
@@ -198,8 +198,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? وَلَمْ يَكُن",
-      "en": "How is it read? وَلَمْ يَكُن"
+      "bn": "কীভাবে পড়বেন? ⁨وَلَمْ يَكُن⁩",
+      "en": "How is it read? ⁨وَلَمْ يَكُن⁩"
      },
      "options": [
       "ওয়ালাম্‌ ইয়াকুন্‌",
@@ -209,8 +209,8 @@
      ],
      "answer": 0,
      "explain": {
-      "bn": "وَلَمْ يَكُن = ওয়ালাম্‌ ইয়াকুন্‌",
-      "en": "وَلَمْ يَكُن = ওয়ালাম্‌ ইয়াকুন্‌"
+      "bn": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌",
+      "en": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌"
      }
     }
    ]
@@ -223,8 +223,8 @@
     "en": "Idgham shafawi"
    },
    "explain": {
-    "bn": "م সাকিনের পরে م এলে দুটো মিশে এক তাশদীদওয়ালা م, দুই মাত্রা গুন্নাহ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "A م with sukun followed by م merges into one doubled م with a two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "⁨م⁩ সাকিনের পরে ⁨م⁩ এলে দুটো মিশে এক তাশদীদওয়ালা ⁨م⁩, দুই মাত্রা গুন্নাহ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A ⁨م⁩ with sukun followed by ⁨م⁩ merges into one doubled ⁨م⁩ with a two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -359,8 +359,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? أَطْعَمَهُم مِّن",
-      "en": "Which tajweed rule is here? أَطْعَمَهُم مِّن"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨أَطْعَمَهُم مِّن⁩",
+      "en": "Which tajweed rule is here? ⁨أَطْعَمَهُم مِّن⁩"
      },
      "options": [
       "চিকন র (তারকীক) / Light ra (tarqiq)",
@@ -370,8 +370,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "أَطْعَمَهُم مِّن: ইদগাম শাফাবি — মীমে মীম মিশে।",
-      "en": "أَطْعَمَهُم مِّن: Idgham shafawi — mim merges into mim."
+      "bn": "⁨أَطْعَمَهُم مِّن⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
+      "en": "⁨أَطْعَمَهُم مِّن⁩: Idgham shafawi — mim merges into mim."
      }
     },
     {
@@ -379,8 +379,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? وَءَامَنَهُم مِّنْ",
-      "en": "Which tajweed rule is here? وَءَامَنَهُم مِّنْ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَءَامَنَهُم مِّنْ⁩",
+      "en": "Which tajweed rule is here? ⁨وَءَامَنَهُم مِّنْ⁩"
      },
      "options": [
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
@@ -390,8 +390,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "وَءَامَنَهُم مِّنْ: ইদগাম শাফাবি — মীমে মীম মিশে।",
-      "en": "وَءَامَنَهُم مِّنْ: Idgham shafawi — mim merges into mim."
+      "bn": "⁨وَءَامَنَهُم مِّنْ⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
+      "en": "⁨وَءَامَنَهُم مِّنْ⁩: Idgham shafawi — mim merges into mim."
      }
     },
     {
@@ -399,8 +399,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? رَبِّهِم مِّن",
-      "en": "How is it read? رَبِّهِم مِّن"
+      "bn": "কীভাবে পড়বেন? ⁨رَبِّهِم مِّن⁩",
+      "en": "How is it read? ⁨رَبِّهِم مِّن⁩"
      },
      "options": [
       "ক্বুলূ-বিহিঁম্‌ মা-",
@@ -410,8 +410,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "رَبِّهِم مِّن = রব্বিহিঁম্‌ মিন্‌",
-      "en": "رَبِّهِم مِّن = রব্বিহিঁম্‌ মিন্‌"
+      "bn": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌",
+      "en": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌"
      }
     }
    ]
@@ -424,8 +424,8 @@
     "en": "Ikhfa shafawi"
    },
    "explain": {
-    "bn": "م সাকিনের পরে ب এলে ঠোঁট আলতো ছুঁয়ে م লুকিয়ে দুই মাত্রা গুন্নাহ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "A م with sukun before ب is hidden with the lips lightly touching, two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "⁨م⁩ সাকিনের পরে ⁨ب⁩ এলে ঠোঁট আলতো ছুঁয়ে ⁨م⁩ লুকিয়ে দুই মাত্রা গুন্নাহ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "A ⁨م⁩ with sukun before ⁨ب⁩ is hidden with the lips lightly touching, two-count ghunnah. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -434,8 +434,8 @@
      "pos": "q",
      "target": "كُنتُم بِهِۦ",
      "pron_bn": "কুংতুঁম্‌ বিহ্‌",
-     "bn": "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে",
-     "en": "Ikhfa shafawi — mim hidden at the lips before ب",
+     "bn": "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে",
+     "en": "Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "quran": {
       "s": 83,
       "a": 17,
@@ -459,8 +459,8 @@
      "pos": "q",
      "target": "تَرْمِيهِم بِحِجَارَةٍ",
      "pron_bn": "তার্‌মী-হিঁম্‌ বিহিজা-রহ্‌",
-     "bn": "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে",
-     "en": "Ikhfa shafawi — mim hidden at the lips before ب",
+     "bn": "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে",
+     "en": "Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "quran": {
       "s": 105,
       "a": 4,
@@ -484,8 +484,8 @@
      "pos": "q",
      "target": "يَعْلَم بِأَنَّ",
      "pron_bn": "ইয়া‘লাঁম্‌ বি’আঁন্‌",
-     "bn": "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে",
-     "en": "Ikhfa shafawi — mim hidden at the lips before ب",
+     "bn": "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে",
+     "en": "Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "quran": {
       "s": 96,
       "a": 14,
@@ -509,8 +509,8 @@
      "pos": "q",
      "target": "رَبَّهُم بِهِمْ",
      "pron_bn": "রব্বাহুঁম্‌ বিহিম্‌",
-     "bn": "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে",
-     "en": "Ikhfa shafawi — mim hidden at the lips before ب",
+     "bn": "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে",
+     "en": "Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "quran": {
       "s": 100,
       "a": 11,
@@ -534,8 +534,8 @@
      "pos": "q",
      "target": "هُم بِٱلسَّاهِرَةِ",
      "pron_bn": "হুঁম্‌ বিস্সা-হিরহ্‌",
-     "bn": "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে",
-     "en": "Ikhfa shafawi — mim hidden at the lips before ب",
+     "bn": "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে",
+     "en": "Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "quran": {
       "s": 79,
       "a": 14,
@@ -560,19 +560,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? كُنتُم بِهِۦ",
-      "en": "Which tajweed rule is here? كُنتُم بِهِۦ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كُنتُم بِهِۦ⁩",
+      "en": "Which tajweed rule is here? ⁨كُنتُم بِهِۦ⁩"
      },
      "options": [
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
       "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-      "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
       "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
      ],
      "answer": 2,
      "explain": {
-      "bn": "كُنتُم بِهِۦ: ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে।",
-      "en": "كُنتُم بِهِۦ: Ikhfa shafawi — mim hidden at the lips before ب."
+      "bn": "كُنتُم بِهِۦ: ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে।",
+      "en": "كُنتُم بِهِۦ: Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩."
      }
     },
     {
@@ -580,19 +580,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? تَرْمِيهِم بِحِجَارَةٍ",
-      "en": "Which tajweed rule is here? تَرْمِيهِم بِحِجَارَةٍ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨تَرْمِيهِم بِحِجَارَةٍ⁩",
+      "en": "Which tajweed rule is here? ⁨تَرْمِيهِم بِحِجَارَةٍ⁩"
      },
      "options": [
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-      "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب"
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩"
      ],
      "answer": 3,
      "explain": {
-      "bn": "تَرْمِيهِم بِحِجَارَةٍ: ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে।",
-      "en": "تَرْمِيهِم بِحِجَارَةٍ: Ikhfa shafawi — mim hidden at the lips before ب."
+      "bn": "تَرْمِيهِم بِحِجَارَةٍ: ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে।",
+      "en": "تَرْمِيهِم بِحِجَارَةٍ: Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩."
      }
     },
     {
@@ -600,8 +600,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? يَعْلَم بِأَنَّ",
-      "en": "How is it read? يَعْلَم بِأَنَّ"
+      "bn": "কীভাবে পড়বেন? ⁨يَعْلَم بِأَنَّ⁩",
+      "en": "How is it read? ⁨يَعْلَم بِأَنَّ⁩"
      },
      "options": [
       "হুম্‌ ‘আন্‌",
@@ -611,8 +611,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "يَعْلَم بِأَنَّ = ইয়া‘লাঁম্‌ বি’আঁন্‌",
-      "en": "يَعْلَم بِأَنَّ = ইয়া‘লাঁম্‌ বি’আঁন্‌"
+      "bn": "⁨يَعْلَم بِأَنَّ⁩ = ইয়া‘লাঁম্‌ বি’আঁন্‌",
+      "en": "⁨يَعْلَم بِأَنَّ⁩ = ইয়া‘লাঁম্‌ বি’আঁন্‌"
      }
     }
    ]
@@ -625,8 +625,8 @@
     "en": "Ghunnah"
    },
    "explain": {
-    "bn": "তাশদীদওয়ালা ن ও م (نّ مّ) পড়ার সময় নাক দিয়ে দুই মাত্রা গুনগুন আওয়াজ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "On a doubled ن or م (نّ مّ) hold a nasal hum for two counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "তাশদীদওয়ালা ⁨ن⁩ ও ⁨م⁩ (⁨نّ⁩ ⁨مّ⁩) পড়ার সময় নাক দিয়ে দুই মাত্রা গুনগুন আওয়াজ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "On a doubled ⁨ن⁩ or ⁨م⁩ (⁨نّ⁩ ⁨مّ⁩) hold a nasal hum for two counts. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -761,19 +761,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? حَمَّالَةَ",
-      "en": "Which tajweed rule is here? حَمَّالَةَ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨حَمَّالَةَ⁩",
+      "en": "Which tajweed rule is here? ⁨حَمَّالَةَ⁩"
      },
      "options": [
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
      ],
      "answer": 3,
      "explain": {
-      "bn": "حَمَّالَةَ: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
-      "en": "حَمَّالَةَ: Ghunnah — doubled nun/mim, 2 counts in the nose."
+      "bn": "⁨حَمَّالَةَ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
+      "en": "⁨حَمَّالَةَ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
      }
     },
     {
@@ -781,19 +781,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْجِنَّةِ",
-      "en": "Which tajweed rule is here? ٱلْجِنَّةِ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱلْجِنَّةِ⁩",
+      "en": "Which tajweed rule is here? ⁨ٱلْجِنَّةِ⁩"
      },
      "options": [
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose",
-      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
       "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
       "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
      ],
      "answer": 0,
      "explain": {
-      "bn": "ٱلْجِنَّةِ: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
-      "en": "ٱلْجِنَّةِ: Ghunnah — doubled nun/mim, 2 counts in the nose."
+      "bn": "⁨ٱلْجِنَّةِ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
+      "en": "⁨ٱلْجِنَّةِ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
      }
     },
     {
@@ -801,8 +801,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? ٱلْخَنَّاسِ",
-      "en": "How is it read? ٱلْخَنَّاسِ"
+      "bn": "কীভাবে পড়বেন? ⁨ٱلْخَنَّاسِ⁩",
+      "en": "How is it read? ⁨ٱلْخَنَّاسِ⁩"
      },
      "options": [
       "ওয়ালাম্‌ ইয়াকুন্‌",
@@ -812,8 +812,8 @@
      ],
      "answer": 3,
      "explain": {
-      "bn": "ٱلْخَنَّاسِ = আল্‌খঁন্না--স্‌",
-      "en": "ٱلْخَنَّاسِ = আল্‌খঁন্না--স্‌"
+      "bn": "⁨ٱلْخَنَّاسِ⁩ = আল্‌খঁন্না--স্‌",
+      "en": "⁨ٱلْخَنَّاسِ⁩ = আল্‌খঁন্না--স্‌"
      }
     }
    ]
@@ -835,28 +835,28 @@
       "هُمْ عَن"
      ],
      "bn": "হুম্‌ ‘আন্‌ পড়েছেন",
-     "en": "You read هُمْ عَن"
+     "en": "You read ⁨هُمْ عَن⁩"
     },
     {
      "any": [
       "لَمْ يَلِدْ"
      ],
      "bn": "লাম্‌ ইয়ালিদ্‌ পড়েছেন",
-     "en": "You read لَمْ يَلِدْ"
+     "en": "You read ⁨لَمْ يَلِدْ⁩"
     },
     {
      "any": [
       "وَلَمْ يَكُن"
      ],
      "bn": "ওয়ালাম্‌ ইয়াকুন্‌ পড়েছেন",
-     "en": "You read وَلَمْ يَكُن"
+     "en": "You read ⁨وَلَمْ يَكُن⁩"
     },
     {
      "any": [
       "أَلَمْ يَجْعَلْ"
      ],
      "bn": "আলাম্‌ ইয়াজ্‌‘আল্‌ পড়েছেন",
-     "en": "You read أَلَمْ يَجْعَلْ"
+     "en": "You read ⁨أَلَمْ يَجْعَلْ⁩"
     }
    ],
    "model": {
@@ -926,19 +926,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? هُمْ عَن",
-     "en": "Which tajweed rule is here? هُمْ عَن"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨هُمْ عَن⁩",
+     "en": "Which tajweed rule is here? ⁨هُمْ عَن⁩"
     },
     "options": [
      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+     "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
     ],
     "answer": 0,
     "explain": {
-     "bn": "هُمْ عَن: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
-     "en": "هُمْ عَن: Izhar shafawi — clear mim sakinah."
+     "bn": "⁨هُمْ عَن⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+     "en": "⁨هُمْ عَن⁩: Izhar shafawi — clear mim sakinah."
     }
    },
    {
@@ -946,8 +946,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? أَطْعَمَهُم مِّن",
-     "en": "Which tajweed rule is here? أَطْعَمَهُم مِّن"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨أَطْعَمَهُم مِّن⁩",
+     "en": "Which tajweed rule is here? ⁨أَطْعَمَهُم مِّن⁩"
     },
     "options": [
      "চিকন র (তারকীক) / Light ra (tarqiq)",
@@ -957,8 +957,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "أَطْعَمَهُم مِّن: ইদগাম শাফাবি — মীমে মীম মিশে।",
-     "en": "أَطْعَمَهُم مِّن: Idgham shafawi — mim merges into mim."
+     "bn": "⁨أَطْعَمَهُم مِّن⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
+     "en": "⁨أَطْعَمَهُم مِّن⁩: Idgham shafawi — mim merges into mim."
     }
    },
    {
@@ -966,19 +966,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? كُنتُم بِهِۦ",
-     "en": "Which tajweed rule is here? كُنتُم بِهِۦ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كُنتُم بِهِۦ⁩",
+     "en": "Which tajweed rule is here? ⁨كُنتُم بِهِۦ⁩"
     },
     "options": [
      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-     "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+     "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
     ],
     "answer": 2,
     "explain": {
-     "bn": "كُنتُم بِهِۦ: ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে।",
-     "en": "كُنتُم بِهِۦ: Ikhfa shafawi — mim hidden at the lips before ب."
+     "bn": "كُنتُم بِهِۦ: ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে।",
+     "en": "كُنتُم بِهِۦ: Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩."
     }
    },
    {
@@ -986,19 +986,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? حَمَّالَةَ",
-     "en": "Which tajweed rule is here? حَمَّالَةَ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨حَمَّالَةَ⁩",
+     "en": "Which tajweed rule is here? ⁨حَمَّالَةَ⁩"
     },
     "options": [
      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
+     "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
     ],
     "answer": 3,
     "explain": {
-     "bn": "حَمَّالَةَ: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
-     "en": "حَمَّالَةَ: Ghunnah — doubled nun/mim, 2 counts in the nose."
+     "bn": "⁨حَمَّالَةَ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
+     "en": "⁨حَمَّالَةَ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
     }
    },
    {
@@ -1006,19 +1006,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? لَمْ يَلِدْ",
-     "en": "Which tajweed rule is here? لَمْ يَلِدْ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨لَمْ يَلِدْ⁩",
+     "en": "Which tajweed rule is here? ⁨لَمْ يَلِدْ⁩"
     },
     "options": [
      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
-     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
     ],
     "answer": 0,
     "explain": {
-     "bn": "لَمْ يَلِدْ: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
-     "en": "لَمْ يَلِدْ: Izhar shafawi — clear mim sakinah."
+     "bn": "⁨لَمْ يَلِدْ⁩: ইযহার শাফাবি — মীম সাকিন পরিষ্কার।",
+     "en": "⁨لَمْ يَلِدْ⁩: Izhar shafawi — clear mim sakinah."
     }
    },
    {
@@ -1026,8 +1026,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? وَءَامَنَهُم مِّنْ",
-     "en": "Which tajweed rule is here? وَءَامَنَهُم مِّنْ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَءَامَنَهُم مِّنْ⁩",
+     "en": "Which tajweed rule is here? ⁨وَءَامَنَهُم مِّنْ⁩"
     },
     "options": [
      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
@@ -1037,8 +1037,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "وَءَامَنَهُم مِّنْ: ইদগাম শাফাবি — মীমে মীম মিশে।",
-     "en": "وَءَامَنَهُم مِّنْ: Idgham shafawi — mim merges into mim."
+     "bn": "⁨وَءَامَنَهُم مِّنْ⁩: ইদগাম শাফাবি — মীমে মীম মিশে।",
+     "en": "⁨وَءَامَنَهُم مِّنْ⁩: Idgham shafawi — mim merges into mim."
     }
    },
    {
@@ -1046,19 +1046,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? تَرْمِيهِم بِحِجَارَةٍ",
-     "en": "Which tajweed rule is here? تَرْمِيهِم بِحِجَارَةٍ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨تَرْمِيهِم بِحِجَارَةٍ⁩",
+     "en": "Which tajweed rule is here? ⁨تَرْمِيهِم بِحِجَارَةٍ⁩"
     },
     "options": [
-     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+     "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
-     "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+     "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
     ],
     "answer": 2,
     "explain": {
-     "bn": "تَرْمِيهِم بِحِجَارَةٍ: ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে।",
-     "en": "تَرْمِيهِم بِحِجَارَةٍ: Ikhfa shafawi — mim hidden at the lips before ب."
+     "bn": "تَرْمِيهِم بِحِجَارَةٍ: ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে।",
+     "en": "تَرْمِيهِم بِحِجَارَةٍ: Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩."
     }
    },
    {
@@ -1066,19 +1066,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْجِنَّةِ",
-     "en": "Which tajweed rule is here? ٱلْجِنَّةِ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱلْجِنَّةِ⁩",
+     "en": "Which tajweed rule is here? ⁨ٱلْجِنَّةِ⁩"
     },
     "options": [
      "ইযহার শাফাবি — মীম সাকিন পরিষ্কার / Izhar shafawi — clear mim sakinah",
      "ইদগাম শাফাবি — মীমে মীম মিশে / Idgham shafawi — mim merges into mim",
-     "ইখফা শাফাবি — ب-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ب",
+     "ইখফা শাফাবি — ⁨ب⁩-এর আগে মীম ঠোঁটে লুকিয়ে / Ikhfa shafawi — mim hidden at the lips before ⁨ب⁩",
      "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
     ],
     "answer": 3,
     "explain": {
-     "bn": "ٱلْجِنَّةِ: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
-     "en": "ٱلْجِنَّةِ: Ghunnah — doubled nun/mim, 2 counts in the nose."
+     "bn": "⁨ٱلْجِنَّةِ⁩: গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা।",
+     "en": "⁨ٱلْجِنَّةِ⁩: Ghunnah — doubled nun/mim, 2 counts in the nose."
     }
    },
    {
@@ -1086,8 +1086,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? وَلَمْ يَكُن",
-     "en": "How is it read? وَلَمْ يَكُن"
+     "bn": "কীভাবে পড়বেন? ⁨وَلَمْ يَكُن⁩",
+     "en": "How is it read? ⁨وَلَمْ يَكُن⁩"
     },
     "options": [
      "ওয়ালাম্‌ ইয়াকুন্‌",
@@ -1097,8 +1097,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "وَلَمْ يَكُن = ওয়ালাম্‌ ইয়াকুন্‌",
-     "en": "وَلَمْ يَكُن = ওয়ালাম্‌ ইয়াকুন্‌"
+     "bn": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌",
+     "en": "⁨وَلَمْ يَكُن⁩ = ওয়ালাম্‌ ইয়াকুন্‌"
     }
    },
    {
@@ -1106,8 +1106,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? رَبِّهِم مِّن",
-     "en": "How is it read? رَبِّهِم مِّن"
+     "bn": "কীভাবে পড়বেন? ⁨رَبِّهِم مِّن⁩",
+     "en": "How is it read? ⁨رَبِّهِم مِّن⁩"
     },
     "options": [
      "ক্বুলূ-বিহিঁম্‌ মা-",
@@ -1117,8 +1117,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "رَبِّهِم مِّن = রব্বিহিঁম্‌ মিন্‌",
-     "en": "رَبِّهِم مِّن = রব্বিহিঁম্‌ মিন্‌"
+     "bn": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌",
+     "en": "⁨رَبِّهِم مِّن⁩ = রব্বিহিঁম্‌ মিন্‌"
     }
    },
    {
@@ -1131,8 +1131,8 @@
     },
     "answer": true,
     "explain": {
-     "bn": "ইযহার শাফাবি: জযমওয়ালা م-এর পরে ب ও م ছাড়া অন্য হরফ এলে م পরিষ্কার — ঠোঁ…",
-     "en": "Izhar shafawi: After a م with sukun, before any letter except ب and م, read…"
+     "bn": "ইযহার শাফাবি: জযমওয়ালা ⁨م⁩-এর পরে ⁨ب⁩ ও ⁨م⁩ ছাড়া অন্য হরফ এলে ⁨م⁩ পরিষ্কার — ঠোঁ…",
+     "en": "Izhar shafawi: After a ⁨م⁩ with sukun, before any letter except ⁨ب⁩ and ⁨م⁩, read…"
     }
    },
    {
@@ -1150,8 +1150,8 @@
      "صَلَاتِهِمْ"
     ],
     "explain": {
-     "bn": "ঠিক ক্রম: ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ",
-     "en": "Right order: ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ"
+     "bn": "ঠিক ক্রম: ⁨ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ⁩",
+     "en": "Right order: ⁨ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ⁩"
     }
    }
   ]

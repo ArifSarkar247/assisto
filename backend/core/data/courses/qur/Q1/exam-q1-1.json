@@ -35,8 +35,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ا",
-        "en": "What is this letter called? ا"
+        "bn": "এই হরফের নাম কী? ⁨ا⁩",
+        "en": "What is this letter called? ⁨ا⁩"
        },
        "options": [
         "আলিফ / Alif",
@@ -46,8 +46,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "ا = আলিফ।",
-        "en": "ا = Alif."
+        "bn": "⁨ا⁩ = আলিফ।",
+        "en": "⁨ا⁩ = Alif."
        }
       },
       {
@@ -55,8 +55,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ت",
-        "en": "What is this letter called? ت"
+        "bn": "এই হরফের নাম কী? ⁨ت⁩",
+        "en": "What is this letter called? ⁨ت⁩"
        },
        "options": [
         "লাম / Lam",
@@ -66,8 +66,8 @@
        ],
        "answer": 1,
        "explain": {
-        "bn": "ت = তা।",
-        "en": "ت = Ta."
+        "bn": "⁨ت⁩ = তা।",
+        "en": "⁨ت⁩ = Ta."
        }
       },
       {
@@ -75,8 +75,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ج",
-        "en": "What is this letter called? ج"
+        "bn": "এই হরফের নাম কী? ⁨ج⁩",
+        "en": "What is this letter called? ⁨ج⁩"
        },
        "options": [
         "তোয়া / Ta (heavy)",
@@ -86,8 +86,8 @@
        ],
        "answer": 2,
        "explain": {
-        "bn": "ج = জীম।",
-        "en": "ج = Jim."
+        "bn": "⁨ج⁩ = জীম।",
+        "en": "⁨ج⁩ = Jim."
        }
       },
       {
@@ -95,8 +95,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? خ",
-        "en": "What is this letter called? خ"
+        "bn": "এই হরফের নাম কী? ⁨خ⁩",
+        "en": "What is this letter called? ⁨خ⁩"
        },
        "options": [
         "যাল / Dhal",
@@ -106,8 +106,8 @@
        ],
        "answer": 3,
        "explain": {
-        "bn": "خ = খা।",
-        "en": "خ = Kha."
+        "bn": "⁨خ⁩ = খা।",
+        "en": "⁨خ⁩ = Kha."
        }
       },
       {
@@ -115,8 +115,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ذ",
-        "en": "What is this letter called? ذ"
+        "bn": "এই হরফের নাম কী? ⁨ذ⁩",
+        "en": "What is this letter called? ⁨ذ⁩"
        },
        "options": [
         "যাল / Dhal",
@@ -126,8 +126,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "ذ = যাল।",
-        "en": "ذ = Dhal."
+        "bn": "⁨ذ⁩ = যাল।",
+        "en": "⁨ذ⁩ = Dhal."
        }
       },
       {
@@ -135,8 +135,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ز",
-        "en": "What is this letter called? ز"
+        "bn": "এই হরফের নাম কী? ⁨ز⁩",
+        "en": "What is this letter called? ⁨ز⁩"
        },
        "options": [
         "লাম / Lam",
@@ -146,8 +146,8 @@
        ],
        "answer": 1,
        "explain": {
-        "bn": "ز = যা।",
-        "en": "ز = Zay."
+        "bn": "⁨ز⁩ = যা।",
+        "en": "⁨ز⁩ = Zay."
        }
       },
       {
@@ -155,8 +155,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ش",
-        "en": "What is this letter called? ش"
+        "bn": "এই হরফের নাম কী? ⁨ش⁩",
+        "en": "What is this letter called? ⁨ش⁩"
        },
        "options": [
         "তোয়া / Ta (heavy)",
@@ -166,8 +166,8 @@
        ],
        "answer": 2,
        "explain": {
-        "bn": "ش = শীন।",
-        "en": "ش = Shin."
+        "bn": "⁨ش⁩ = শীন।",
+        "en": "⁨ش⁩ = Shin."
        }
       },
       {
@@ -175,8 +175,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ض",
-        "en": "What is this letter called? ض"
+        "bn": "এই হরফের নাম কী? ⁨ض⁩",
+        "en": "What is this letter called? ⁨ض⁩"
        },
        "options": [
         "দাল / Dal",
@@ -186,8 +186,8 @@
        ],
        "answer": 3,
        "explain": {
-        "bn": "ض = দোয়াদ।",
-        "en": "ض = Dad."
+        "bn": "⁨ض⁩ = দোয়াদ।",
+        "en": "⁨ض⁩ = Dad."
        }
       }
      ]
@@ -204,8 +204,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? ظ",
-        "en": "What is this letter called? ظ"
+        "bn": "এই হরফের নাম কী? ⁨ظ⁩",
+        "en": "What is this letter called? ⁨ظ⁩"
        },
        "options": [
         "যোয়া / Dha (heavy)",
@@ -215,8 +215,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "ظ = যোয়া।",
-        "en": "ظ = Dha (heavy)."
+        "bn": "⁨ظ⁩ = যোয়া।",
+        "en": "⁨ظ⁩ = Dha (heavy)."
        }
       },
       {
@@ -224,8 +224,8 @@
        "type": "mcq",
        "skill": "vocab",
        "prompt": {
-        "bn": "এই হরফের নাম কী? غ",
-        "en": "What is this letter called? غ"
+        "bn": "এই হরফের নাম কী? ⁨غ⁩",
+        "en": "What is this letter called? ⁨غ⁩"
        },
        "options": [
         "লাম / Lam",
@@ -235,8 +235,8 @@
        ],
        "answer": 1,
        "explain": {
-        "bn": "غ = গাইন।",
-        "en": "غ = Ghain."
+        "bn": "⁨غ⁩ = গাইন।",
+        "en": "⁨غ⁩ = Ghain."
        }
       },
       {
@@ -255,8 +255,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "বা শব্দের শুরুতে: بـ",
-        "en": "Ba at the start of a word: بـ"
+        "bn": "বা শব্দের শুরুতে: ⁨بـ⁩",
+        "en": "Ba at the start of a word: ⁨بـ⁩"
        }
       },
       {
@@ -275,8 +275,8 @@
        ],
        "answer": 1,
        "explain": {
-        "bn": "জীম শব্দের শুরুতে: جـ",
-        "en": "Jim at the start of a word: جـ"
+        "bn": "জীম শব্দের শুরুতে: ⁨جـ⁩",
+        "en": "Jim at the start of a word: ⁨جـ⁩"
        }
       },
       {
@@ -295,8 +295,8 @@
        ],
        "answer": 2,
        "explain": {
-        "bn": "সীন শব্দের শুরুতে: سـ",
-        "en": "Sin at the start of a word: سـ"
+        "bn": "সীন শব্দের শুরুতে: ⁨سـ⁩",
+        "en": "Sin at the start of a word: ⁨سـ⁩"
        }
       },
       {
@@ -315,8 +315,8 @@
        ],
        "answer": 3,
        "explain": {
-        "bn": "আইন শব্দের শুরুতে: عـ",
-        "en": "Ain at the start of a word: عـ"
+        "bn": "আইন শব্দের শুরুতে: ⁨عـ⁩",
+        "en": "Ain at the start of a word: ⁨عـ⁩"
        }
       },
       {
@@ -335,8 +335,8 @@
        ],
        "answer": 0,
        "explain": {
-        "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: هـ",
-        "en": "Ha (light) at the start of a word: هـ"
+        "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: ⁨هـ⁩",
+        "en": "Ha (light) at the start of a word: ⁨هـ⁩"
        }
       }
      ]
@@ -364,8 +364,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ء (হামযা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ء (Hamza) — where does its sound come from (makhraj)?"
+        "bn": "⁨ء⁩ (হামযা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ء⁩ (Hamza) — where does its sound come from (makhraj)?"
        },
        "options": [
         "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
@@ -384,8 +384,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ح (হা (হা-এ-হুত্তি)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ح (Ha (deep)) — where does its sound come from (makhraj)?"
+        "bn": "⁨ح⁩ (হা (হা-এ-হুত্তি)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ح⁩ (Ha (deep)) — where does its sound come from (makhraj)?"
        },
        "options": [
         "দুই ঠোঁট / the lips",
@@ -404,8 +404,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "خ (খা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "خ (Kha) — where does its sound come from (makhraj)?"
+        "bn": "⁨خ⁩ (খা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨خ⁩ (Kha) — where does its sound come from (makhraj)?"
        },
        "options": [
         "জিহ্বার আগা / the tip of the tongue",
@@ -424,8 +424,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ق (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ق (Qaf) — where does its sound come from (makhraj)?"
+        "bn": "⁨ق⁩ (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ق⁩ (Qaf) — where does its sound come from (makhraj)?"
        },
        "options": [
         "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -444,8 +444,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ج (জীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ج (Jim) — where does its sound come from (makhraj)?"
+        "bn": "⁨ج⁩ (জীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ج⁩ (Jim) — where does its sound come from (makhraj)?"
        },
        "options": [
         "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
@@ -473,8 +473,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ض (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ض (Dad) — where does its sound come from (makhraj)?"
+        "bn": "⁨ض⁩ (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ض⁩ (Dad) — where does its sound come from (makhraj)?"
        },
        "options": [
         "গলার উপরের অংশ (মুখের কাছে) / the top of the throat (near the mouth)",
@@ -493,8 +493,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ت (তা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ت (Ta) — where does its sound come from (makhraj)?"
+        "bn": "⁨ت⁩ (তা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ت⁩ (Ta) — where does its sound come from (makhraj)?"
        },
        "options": [
         "গলার মাঝখান / the middle of the throat",
@@ -513,8 +513,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ص (সোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ص (Sad) — where does its sound come from (makhraj)?"
+        "bn": "⁨ص⁩ (সোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ص⁩ (Sad) — where does its sound come from (makhraj)?"
        },
        "options": [
         "গলার একেবারে ভেতরের অংশ (বুকের কাছে) / the deepest part of the throat (near the chest)",
@@ -533,8 +533,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "ف (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "ف (Fa) — where does its sound come from (makhraj)?"
+        "bn": "⁨ف⁩ (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨ف⁩ (Fa) — where does its sound come from (makhraj)?"
        },
        "options": [
         "দুই ঠোঁট / the lips",
@@ -553,8 +553,8 @@
        "type": "mcq",
        "skill": "grammar",
        "prompt": {
-        "bn": "م (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-        "en": "م (Mim) — where does its sound come from (makhraj)?"
+        "bn": "⁨م⁩ (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+        "en": "⁨م⁩ (Mim) — where does its sound come from (makhraj)?"
        },
        "options": [
         "জিহ্বার আগা / the tip of the tongue",
@@ -588,8 +588,8 @@
       "en": "Say the alphabet"
      },
      "task": {
-      "bn": "ا থেকে ي পর্যন্ত সব হরফের নাম ক্রমে বলুন।",
-      "en": "Say all letter names from ا to ي in order."
+      "bn": "⁨ا⁩ থেকে ⁨ي⁩ পর্যন্ত সব হরফের নাম ক্রমে বলুন।",
+      "en": "Say all letter names from ⁨ا⁩ to ⁨ي⁩ in order."
      },
      "checks": [
       {
@@ -809,8 +809,8 @@
       "en": "Say the heavy letters"
      },
      "task": {
-      "bn": "সাতটি মোটা হরফের নাম বলুন: خ ص ض غ ط ق ظ",
-      "en": "Say the seven heavy letters: خ ص ض غ ط ق ظ"
+      "bn": "সাতটি মোটা হরফের নাম বলুন: ⁨خ⁩ ⁨ص⁩ ⁨ض⁩ ⁨غ⁩ ⁨ط⁩ ⁨ق⁩ ⁨ظ⁩",
+      "en": "Say the seven heavy letters: ⁨خ⁩ ⁨ص⁩ ⁨ض⁩ ⁨غ⁩ ⁨ط⁩ ⁨ق⁩ ⁨ظ⁩"
      },
      "checks": [
       {

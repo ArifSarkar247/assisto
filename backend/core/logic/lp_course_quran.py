@@ -63,6 +63,30 @@ _AR_ANY = re.compile(r"[؀-ۿࢠ-ࣿ]")
 _AR_RUN = re.compile(r"[؀-ۿࢠ-ࣿ]+(?: [؀-ۿࢠ-ࣿ]+)*")
 _AR_OK = re.compile(r"^[؀-ۿࢠ-ࣿ ]+$")
 
+# --------------------------------------------------------------------- bidi
+FSI, PDI = "\u2068", "\u2069"   # Unicode first-strong isolate / pop directional isolate
+_LATIN_OR_BN = re.compile(r"[A-Za-z\u0980-\u09FF]")
+_AR_TOKEN_RUN = re.compile(r"[\u0600-\u06FF\u08A0-\u08FF]+(?: [\u0600-\u06FF\u08A0-\u08FF]+)*")
+
+
+def bidi_iso(s):
+    """Arabic inside a Bangla/English sentence, isolated so it keeps its own
+    order: a list or range of single letters (ا – خ, ا د ذ ر) has each letter
+    isolated (reads first -> last, left to right like the sentence); a Quran
+    word or phrase is isolated as one right-to-left unit. The Arabic itself is
+    never changed (validators read the runs between the isolates)."""
+    if not isinstance(s, str) or FSI in s or not _AR_ANY.search(s) or not _LATIN_OR_BN.search(s):
+        return s
+
+    def one(m):
+        run = m.group(0)
+        toks = run.split(" ")
+        if all(len(_AR_LETTER.findall(t)) <= 1 for t in toks) and len(toks) > 1:
+            return " ".join(FSI + t + PDI for t in toks)
+        return FSI + run + PDI
+    return _AR_TOKEN_RUN.sub(one, s)
+
+
 # Fixed labels for Quran WORD cards. A word card's bn/en must be exactly one of
 # these (plus the rule name), so the course can never carry a written Quran
 # meaning. Our own wording.
@@ -125,6 +149,8 @@ PAIR_TIPS = {
     ("ش", "س"): ("ش জিহ্বার মাঝখান তালুর দিকে তুলে 'শ'।", "ش: raise the middle of the tongue towards the palate — sh."),
     ("ج", "ز"): ("ج জিহ্বার মাঝখান তালুতে লাগিয়ে 'জ'।", "ج: middle of the tongue against the palate — j."),
 }
+RULE_LABELS = {k: (bidi_iso(v[0]), bidi_iso(v[1])) for k, v in RULE_LABELS.items()}
+PAIR_TIPS = {k: (bidi_iso(v[0]), bidi_iso(v[1])) for k, v in PAIR_TIPS.items()}
 GENERAL_TIP = ("ধীরে শুনে (যদি অডিও থাকে) আবার পড়ুন; প্রতিটি হরফ নিজের মাখরাজ থেকে স্পষ্ট বলুন।",
                "Listen again slowly (when audio is available) and read again; say each letter clearly from its makhraj.")
 NOTHING_TIP = ("ফোন কিছু চিনতে পারেনি — শান্ত জায়গায়, একটু জোরে ও ধীরে আবার বলুন।",

@@ -123,10 +123,15 @@ class _TeachPathScreenState extends State<TeachPathScreen> {
     final p = _p;
     final name = p == null ? '' : tl(context, tMap(p['course'])['name']);
     final lvName = p == null ? null : tMap(tMap(p['course'])['level_names'])[_level];
+    // quranshikhi: a short title that never clips ("Quran Shikhi · Qaida"); the
+    // level's full name is on its chip below
+    final title = p == null
+        ? tr.ltCourseTitle
+        : lvName != null
+        ? tr.qsPathTitle(name, tl(context, lvName).split(' — ').first)
+        : tr.ltPathTitle(name, _level);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(p == null ? tr.ltCourseTitle : tr.ltPathTitle(name, lvName != null ? tl(context, lvName) : _level)),
-      ),
+      appBar: AppBar(title: Text(title, key: const Key('lt-path-title'), maxLines: 2, softWrap: true)),
       body: _loading && p == null
           ? const Center(child: CircularProgressIndicator())
           : _err != null && p == null

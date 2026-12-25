@@ -154,8 +154,8 @@
   {
    "id": "ص",
    "match": "ص",
-   "bn": "সোয়াদ: س-এর জায়গা থেকেই, কিন্তু মুখ ভরা মোটা \"স\"।",
-   "en": "Sad: Same place as س but heavy - a full-mouth \"s\"."
+   "bn": "সোয়াদ: ⁨س⁩-এর জায়গা থেকেই, কিন্তু মুখ ভরা মোটা \"স\"।",
+   "en": "Sad: Same place as ⁨س⁩ but heavy - a full-mouth \"s\"."
   },
   {
    "id": "ض",
@@ -166,14 +166,14 @@
   {
    "id": "ط",
    "match": "ط",
-   "bn": "তোয়া: ت-এর জায়গা থেকেই, কিন্তু জিহ্বা উঁচু করে মোটা \"ত\"।",
-   "en": "Ta (heavy): Same place as ت with the tongue raised - a heavy \"t\"."
+   "bn": "তোয়া: ⁨ت⁩-এর জায়গা থেকেই, কিন্তু জিহ্বা উঁচু করে মোটা \"ত\"।",
+   "en": "Ta (heavy): Same place as ⁨ت⁩ with the tongue raised - a heavy \"t\"."
   },
   {
    "id": "ظ",
    "match": "ظ",
-   "bn": "যোয়া: ذ-এর জায়গা থেকেই (জিহ্বার আগা দাঁতের মাথায়), কিন্তু মোটা।",
-   "en": "Dha (heavy): Same place as ذ (tongue tip on the teeth edges) but heavy."
+   "bn": "যোয়া: ⁨ذ⁩-এর জায়গা থেকেই (জিহ্বার আগা দাঁতের মাথায়), কিন্তু মোটা।",
+   "en": "Dha (heavy): Same place as ⁨ذ⁩ (tongue tip on the teeth edges) but heavy."
   },
   {
    "id": "ع",
@@ -202,8 +202,8 @@
   {
    "id": "ك",
    "match": "ك",
-   "bn": "কাফ: জিহ্বার গোড়া, ق-এর একটু সামনে — হালকা \"ক\"।",
-   "en": "Kaf: Back of the tongue, a little in front of ق - a light \"k\"."
+   "bn": "কাফ: জিহ্বার গোড়া, ⁨ق⁩-এর একটু সামনে — হালকা \"ক\"।",
+   "en": "Kaf: Back of the tongue, a little in front of ⁨ق⁩ - a light \"k\"."
   },
   {
    "id": "ل",

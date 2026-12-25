@@ -182,16 +182,16 @@ Map<String, dynamic> fakeQsPath() => {
     {
       'id': 'qur-q1-u01',
       'unit': 1,
-      'title': {'bn': 'হরফ ا–خ', 'en': 'Letters ا–خ'},
+      'title': {'bn': 'হরফ \u2068ا\u2069–\u2068خ\u2069', 'en': 'Letters \u2068ا\u2069–\u2068خ\u2069'},
       'can_do': {
-        'bn': 'ا থেকে خ পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।',
-        'en': 'I can recognise, name, trace and place (makhraj) the letters ا to خ.',
+        'bn': '\u2068ا\u2069 থেকে \u2068خ\u2069 পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।',
+        'en': 'I can recognise, name, trace and place (makhraj) the letters \u2068ا\u2069 to \u2068خ\u2069.',
       },
       'lessons': [
         {
           'id': 'qur-q1-u01-l01',
           'kind': 'letters',
-          'title': {'bn': 'হরফ ا থেকে خ', 'en': 'Letters ا to خ'},
+          'title': {'bn': 'হরফ \u2068ا\u2069 থেকে \u2068خ\u2069', 'en': 'Letters \u2068ا\u2069 to \u2068خ\u2069'},
           'items': 7,
           'state': 'done',
           'checked': 7,

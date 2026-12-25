@@ -22,8 +22,8 @@
     "en": "Joining letters"
    },
    "intro": {
-    "bn": "এক রকম আকারের হরফ একসাথে শিখুন; জোড়া লাগলে শুরু ও মাঝে লেজ ছোট হয়ে যায়। লাম আর আলিফ মিলে বিশেষ রূপ (لا)।",
-    "en": "Learn letters of one shape together; when joined, tails shrink at the start and in the middle. Lam and alif make a special shape (لا)."
+    "bn": "এক রকম আকারের হরফ একসাথে শিখুন; জোড়া লাগলে শুরু ও মাঝে লেজ ছোট হয়ে যায়। লাম আর আলিফ মিলে বিশেষ রূপ (⁨لا⁩)।",
+    "en": "Learn letters of one shape together; when joined, tails shrink at the start and in the middle. Lam and alif make a special shape (⁨لا⁩)."
    },
    "items": [
     {
@@ -172,8 +172,8 @@
      "pos": "letter",
      "target": "ج ح خ",
      "pron_bn": "জীম - হা (হা-এ-হুত্তি) - খা",
-     "bn": "নুকতা: ج নিচে, ح নেই, خ উপরে",
-     "en": "Dots: ج below, ح none, خ above",
+     "bn": "নুকতা: ⁨ج⁩ নিচে, ⁨ح⁩ নেই, ⁨خ⁩ উপরে",
+     "en": "Dots: ⁨ج⁩ below, ⁨ح⁩ none, ⁨خ⁩ above",
      "say": "جيم حاء خاء",
      "write_mode": "trace",
      "audio": {
@@ -186,8 +186,8 @@
      "pos": "letter",
      "target": "د ذ",
      "pron_bn": "দাল - যাল",
-     "bn": "ذ-এর উপরে একটি নুকতা",
-     "en": "ذ has one dot above",
+     "bn": "⁨ذ⁩-এর উপরে একটি নুকতা",
+     "en": "⁨ذ⁩ has one dot above",
      "say": "دال ذال",
      "write_mode": "trace",
      "audio": {
@@ -200,8 +200,8 @@
      "pos": "letter",
      "target": "ر ز",
      "pron_bn": "রা - যা",
-     "bn": "ز-এর উপরে একটি নুকতা",
-     "en": "ز has one dot above",
+     "bn": "⁨ز⁩-এর উপরে একটি নুকতা",
+     "en": "⁨ز⁩ has one dot above",
      "say": "راء زاي",
      "write_mode": "trace",
      "audio": {
@@ -214,8 +214,8 @@
      "pos": "letter",
      "target": "س ش",
      "pron_bn": "সীন - শীন",
-     "bn": "ش-এর উপরে তিন নুকতা",
-     "en": "ش has three dots above",
+     "bn": "⁨ش⁩-এর উপরে তিন নুকতা",
+     "en": "⁨ش⁩ has three dots above",
      "say": "سين شين",
      "write_mode": "trace",
      "audio": {
@@ -228,8 +228,8 @@
      "pos": "letter",
      "target": "ص ض",
      "pron_bn": "সোয়াদ - দোয়াদ",
-     "bn": "ض-এর উপরে একটি নুকতা",
-     "en": "ض has one dot above",
+     "bn": "⁨ض⁩-এর উপরে একটি নুকতা",
+     "en": "⁨ض⁩ has one dot above",
      "say": "صاد ضاد",
      "write_mode": "trace",
      "audio": {
@@ -242,8 +242,8 @@
      "pos": "letter",
      "target": "ط ظ",
      "pron_bn": "তোয়া - যোয়া",
-     "bn": "ظ-এর উপরে একটি নুকতা",
-     "en": "ظ has one dot above",
+     "bn": "⁨ظ⁩-এর উপরে একটি নুকতা",
+     "en": "⁨ظ⁩ has one dot above",
      "say": "طاء ظاء",
      "write_mode": "trace",
      "audio": {
@@ -256,8 +256,8 @@
      "pos": "letter",
      "target": "ع غ",
      "pron_bn": "আইন - গাইন",
-     "bn": "غ-এর উপরে একটি নুকতা",
-     "en": "غ has one dot above",
+     "bn": "⁨غ⁩-এর উপরে একটি নুকতা",
+     "en": "⁨غ⁩ has one dot above",
      "say": "عين غين",
      "write_mode": "trace",
      "audio": {
@@ -270,8 +270,8 @@
      "pos": "letter",
      "target": "ف ق",
      "pron_bn": "ফা - ক্বাফ",
-     "bn": "ف-এ উপরে ১, ق-এ উপরে ২ নুকতা",
-     "en": "ف has 1 dot above, ق has 2",
+     "bn": "⁨ف⁩-এ উপরে ১, ⁨ق⁩-এ উপরে ২ নুকতা",
+     "en": "⁨ف⁩ has 1 dot above, ⁨ق⁩ has 2",
      "say": "فاء قاف",
      "write_mode": "trace",
      "audio": {
@@ -295,8 +295,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ب-এর নিচে একটি নুকতা।",
-      "en": "ب has one dot below."
+      "bn": "⁨ب⁩-এর নিচে একটি নুকতা।",
+      "en": "⁨ب⁩ has one dot below."
      }
     },
     {
@@ -314,8 +314,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ش-এর উপরে তিন নুকতা।",
-      "en": "ش has three dots above."
+      "bn": "⁨ش⁩-এর উপরে তিন নুকতা।",
+      "en": "⁨ش⁩ has three dots above."
      }
     },
     {
@@ -333,8 +333,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "خ-এর উপরে একটি নুকতা।",
-      "en": "خ has one dot above."
+      "bn": "⁨خ⁩-এর উপরে একটি নুকতা।",
+      "en": "⁨خ⁩ has one dot above."
      }
     },
     {
@@ -351,8 +351,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ق-এর উপরে দুই নুকতা।",
-      "en": "ق has two dots above."
+      "bn": "⁨ق⁩-এর উপরে দুই নুকতা।",
+      "en": "⁨ق⁩ has two dots above."
      }
     }
    ]
@@ -365,8 +365,8 @@
     "en": "The five makhraj areas"
    },
    "explain": {
-    "bn": "আরবি হরফের আওয়াজ পাঁচটি জায়গা থেকে আসে: মুখ ও গলার ফাঁকা জায়গা, গলা, জিহ্বা, দুই ঠোঁট আর নাক (গুন্নাহ)। হরফগুলো জায়গা অনুযায়ী: মুখ ও গলার ফাঁকা জায়গা (জাওফ) — ا و ي; গলার একেবারে ভেতরের অংশ (বুকের কাছে) — ء ه; গলার মাঝখান — ع ح; গলার উপরের অংশ (মুখের কাছে) — غ خ; জিহ্বার গোড়া — ق ك; জিহ্বার মাঝখান ও উপরের তালু — ج ش ي; জিহ্বার পাশ ও উপরের মাড়ির দাঁত — ض; জিহ্বার আগা — ت د ط ث ذ ظ ر ز س ص ل ن; দুই ঠোঁট — ب م و ف। নিজের মুখে জায়গাটা অনুভব করে পড়ুন; শিক্ষকের কাছে শুনে মিলিয়ে নিন।",
-    "en": "Arabic sounds come from five areas: the empty space of mouth and throat, the throat, the tongue, the lips and the nose (ghunnah). Letters by place: the empty space of mouth and throat (jawf) — ا و ي; the deepest part of the throat (near the chest) — ء ه; the middle of the throat — ع ح; the top of the throat (near the mouth) — غ خ; the back of the tongue — ق ك; the middle of the tongue and the hard palate — ج ش ي; the side of the tongue and the upper molars — ض; the tip of the tongue — ت د ط ث ذ ظ ر ز س ص ل ن; the lips — ب م و ف. Feel the place in your mouth; check with a teacher."
+    "bn": "আরবি হরফের আওয়াজ পাঁচটি জায়গা থেকে আসে: মুখ ও গলার ফাঁকা জায়গা, গলা, জিহ্বা, দুই ঠোঁট আর নাক (গুন্নাহ)। হরফগুলো জায়গা অনুযায়ী: মুখ ও গলার ফাঁকা জায়গা (জাওফ) — ⁨ا⁩ ⁨و⁩ ⁨ي⁩; গলার একেবারে ভেতরের অংশ (বুকের কাছে) — ⁨ء⁩ ⁨ه⁩; গলার মাঝখান — ⁨ع⁩ ⁨ح⁩; গলার উপরের অংশ (মুখের কাছে) — ⁨غ⁩ ⁨خ⁩; জিহ্বার গোড়া — ⁨ق⁩ ⁨ك⁩; জিহ্বার মাঝখান ও উপরের তালু — ⁨ج⁩ ⁨ش⁩ ⁨ي⁩; জিহ্বার পাশ ও উপরের মাড়ির দাঁত — ⁨ض⁩; জিহ্বার আগা — ⁨ت⁩ ⁨د⁩ ⁨ط⁩ ⁨ث⁩ ⁨ذ⁩ ⁨ظ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ص⁩ ⁨ل⁩ ⁨ن⁩; দুই ঠোঁট — ⁨ب⁩ ⁨م⁩ ⁨و⁩ ⁨ف⁩। নিজের মুখে জায়গাটা অনুভব করে পড়ুন; শিক্ষকের কাছে শুনে মিলিয়ে নিন।",
+    "en": "Arabic sounds come from five areas: the empty space of mouth and throat, the throat, the tongue, the lips and the nose (ghunnah). Letters by place: the empty space of mouth and throat (jawf) — ⁨ا⁩ ⁨و⁩ ⁨ي⁩; the deepest part of the throat (near the chest) — ⁨ء⁩ ⁨ه⁩; the middle of the throat — ⁨ع⁩ ⁨ح⁩; the top of the throat (near the mouth) — ⁨غ⁩ ⁨خ⁩; the back of the tongue — ⁨ق⁩ ⁨ك⁩; the middle of the tongue and the hard palate — ⁨ج⁩ ⁨ش⁩ ⁨ي⁩; the side of the tongue and the upper molars — ⁨ض⁩; the tip of the tongue — ⁨ت⁩ ⁨د⁩ ⁨ط⁩ ⁨ث⁩ ⁨ذ⁩ ⁨ظ⁩ ⁨ر⁩ ⁨ز⁩ ⁨س⁩ ⁨ص⁩ ⁨ل⁩ ⁨ن⁩; the lips — ⁨ب⁩ ⁨م⁩ ⁨و⁩ ⁨ف⁩. Feel the place in your mouth; check with a teacher."
    },
    "items": [
     {
@@ -526,8 +526,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ع (আইন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ع (Ain) — where does its sound come from (makhraj)?"
+      "bn": "⁨ع⁩ (আইন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ع⁩ (Ain) — where does its sound come from (makhraj)?"
      },
      "options": [
       "গলার মাঝখান / the middle of the throat",
@@ -546,8 +546,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ق (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ق (Qaf) — where does its sound come from (makhraj)?"
+      "bn": "⁨ق⁩ (ক্বাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ق⁩ (Qaf) — where does its sound come from (makhraj)?"
      },
      "options": [
       "দুই ঠোঁট / the lips",
@@ -566,8 +566,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ض (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ض (Dad) — where does its sound come from (makhraj)?"
+      "bn": "⁨ض⁩ (দোয়াদ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ض⁩ (Dad) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার আগা / the tip of the tongue",
@@ -586,8 +586,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ف (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ف (Fa) — where does its sound come from (makhraj)?"
+      "bn": "⁨ف⁩ (ফা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ف⁩ (Fa) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
@@ -611,8 +611,8 @@
     "en": "Speaking: the whole alphabet"
    },
    "task": {
-    "bn": "মাইক চেপে ا থেকে ي পর্যন্ত সব হরফের নাম ক্রমে বলুন।",
-    "en": "Hold the mic and say all letter names from ا to ي in order."
+    "bn": "মাইক চেপে ⁨ا⁩ থেকে ⁨ي⁩ পর্যন্ত সব হরফের নাম ক্রমে বলুন।",
+    "en": "Hold the mic and say all letter names from ⁨ا⁩ to ⁨ي⁩ in order."
    },
    "checks": [
     {
@@ -880,8 +880,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ث",
-     "en": "What is this letter called? ث"
+     "bn": "এই হরফের নাম কী? ⁨ث⁩",
+     "en": "What is this letter called? ⁨ث⁩"
     },
     "options": [
      "ছা / Tha",
@@ -891,8 +891,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "ث = ছা।",
-     "en": "ث = Tha."
+     "bn": "⁨ث⁩ = ছা।",
+     "en": "⁨ث⁩ = Tha."
     }
    },
    {
@@ -900,8 +900,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ذ",
-     "en": "What is this letter called? ذ"
+     "bn": "এই হরফের নাম কী? ⁨ذ⁩",
+     "en": "What is this letter called? ⁨ذ⁩"
     },
     "options": [
      "দাল / Dal",
@@ -911,8 +911,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "ذ = যাল।",
-     "en": "ذ = Dhal."
+     "bn": "⁨ذ⁩ = যাল।",
+     "en": "⁨ذ⁩ = Dhal."
     }
    },
    {
@@ -920,8 +920,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ظ",
-     "en": "What is this letter called? ظ"
+     "bn": "এই হরফের নাম কী? ⁨ظ⁩",
+     "en": "What is this letter called? ⁨ظ⁩"
     },
     "options": [
      "দোয়াদ / Dad",
@@ -931,8 +931,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "ظ = যোয়া।",
-     "en": "ظ = Dha (heavy)."
+     "bn": "⁨ظ⁩ = যোয়া।",
+     "en": "⁨ظ⁩ = Dha (heavy)."
     }
    },
    {
@@ -940,8 +940,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? غ",
-     "en": "What is this letter called? غ"
+     "bn": "এই হরফের নাম কী? ⁨غ⁩",
+     "en": "What is this letter called? ⁨غ⁩"
     },
     "options": [
      "দাল / Dal",
@@ -951,8 +951,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "غ = গাইন।",
-     "en": "غ = Ghain."
+     "bn": "⁨غ⁩ = গাইন।",
+     "en": "⁨غ⁩ = Ghain."
     }
    },
    {
@@ -960,8 +960,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ح (হা (হা-এ-হুত্তি)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ح (Ha (deep)) — where does its sound come from (makhraj)?"
+     "bn": "⁨ح⁩ (হা (হা-এ-হুত্তি)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ح⁩ (Ha (deep)) — where does its sound come from (makhraj)?"
     },
     "options": [
      "গলার মাঝখান / the middle of the throat",
@@ -980,8 +980,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ش (শীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ش (Shin) — where does its sound come from (makhraj)?"
+     "bn": "⁨ش⁩ (শীন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ش⁩ (Shin) — where does its sound come from (makhraj)?"
     },
     "options": [
      "দুই ঠোঁট / the lips",
@@ -1000,8 +1000,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "م (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "م (Mim) — where does its sound come from (makhraj)?"
+     "bn": "⁨م⁩ (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨م⁩ (Mim) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -1020,8 +1020,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ه (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ه (Ha (light)) — where does its sound come from (makhraj)?"
+     "bn": "⁨ه⁩ (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ه⁩ (Ha (light)) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -1051,8 +1051,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "আইন শব্দের শুরুতে: عـ",
-     "en": "Ain at the start of a word: عـ"
+     "bn": "আইন শব্দের শুরুতে: ⁨عـ⁩",
+     "en": "Ain at the start of a word: ⁨عـ⁩"
     }
    },
    {
@@ -1071,8 +1071,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: هـ",
-     "en": "Ha (light) at the start of a word: هـ"
+     "bn": "হা (হা-এ-হাওয়াজ) শব্দের শুরুতে: ⁨هـ⁩",
+     "en": "Ha (light) at the start of a word: ⁨هـ⁩"
     }
    },
    {
@@ -1090,8 +1090,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "د (দাল) পরের হরফের সাথে জোড়া লাগে না।",
-     "en": "د (Dal) never joins the next letter."
+     "bn": "⁨د⁩ (দাল) পরের হরফের সাথে জোড়া লাগে না।",
+     "en": "⁨د⁩ (Dal) never joins the next letter."
     }
    },
    {
@@ -1109,8 +1109,8 @@
      "ن"
     ],
     "explain": {
-     "bn": "ক্রম: ك ل م ن",
-     "en": "Order: ك ل م ن"
+     "bn": "ক্রম: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩",
+     "en": "Order: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩"
     }
    }
   ]

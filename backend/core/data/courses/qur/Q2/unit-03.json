@@ -18,12 +18,12 @@
    "id": "qur-q2-u03-l01",
    "kind": "letters",
    "title": {
-    "bn": "জযম ( ـْ ) — যবরের পরে",
+    "bn": "জযম ( ⁨ـْ⁩ ) — যবরের পরে",
     "en": "Sukun after fatha"
    },
    "intro": {
-    "bn": "হরফের উপরে ছোট গোল চিহ্ন = জযম। ঐ হরফে স্বর নেই — আগের হরফের সাথে মিলে থেমে যায়: أَبْ = \"আব্\"।",
-    "en": "A small circle above = sukun. The letter has no vowel; it closes the syllable before it: أَبْ = \"ab\"."
+    "bn": "হরফের উপরে ছোট গোল চিহ্ন = জযম। ঐ হরফে স্বর নেই — আগের হরফের সাথে মিলে থেমে যায়: ⁨أَبْ⁩ = \"আব্\"।",
+    "en": "A small circle above = sukun. The letter has no vowel; it closes the syllable before it: ⁨أَبْ⁩ = \"ab\"."
    },
    "items": [
     {
@@ -249,8 +249,8 @@
     "en": "Sukun after kasra and damma"
    },
    "intro": {
-    "bn": "যের বা পেশের পরেও জযম একইভাবে থামায়: إِبْ = \"ইব্\", أُبْ = \"উব্\"।",
-    "en": "After a kasra or damma a sukun closes the syllable the same way: إِبْ = \"ib\", أُبْ = \"ub\"."
+    "bn": "যের বা পেশের পরেও জযম একইভাবে থামায়: ⁨إِبْ⁩ = \"ইব্\", ⁨أُبْ⁩ = \"উব্\"।",
+    "en": "After a kasra or damma a sukun closes the syllable the same way: ⁨إِبْ⁩ = \"ib\", ⁨أُبْ⁩ = \"ub\"."
    },
    "items": [
     {
@@ -375,8 +375,8 @@
     "en": "Sukun in Quran words"
    },
    "explain": {
-    "bn": "জযম মানে থেমে যাওয়া: জযমওয়ালা হরফ আগের হরফের স্বরের সাথে মিলে এক অক্ষর হয়। ق ط ب ج د-এ জযম থাকলে হালকা ধাক্কা (কলকলা)। নিচের শব্দগুলো কুরআনের — আগে হিজ্জে, তারপর একটানা পড়ুন।",
-    "en": "Sukun means a stop: the letter joins the vowel before it into one syllable. On ق ط ب ج د a sukun gives a slight bounce (qalqalah). The words below are from the Quran — spell, then read in one go."
+    "bn": "জযম মানে থেমে যাওয়া: জযমওয়ালা হরফ আগের হরফের স্বরের সাথে মিলে এক অক্ষর হয়। ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম থাকলে হালকা ধাক্কা (কলকলা)। নিচের শব্দগুলো কুরআনের — আগে হিজ্জে, তারপর একটানা পড়ুন।",
+    "en": "Sukun means a stop: the letter joins the vowel before it into one syllable. On ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ a sukun gives a slight bounce (qalqalah). The words below are from the Quran — spell, then read in one go."
    },
    "items": [
     {
@@ -586,8 +586,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? نَعْبُدُ",
-      "en": "How is it read? نَعْبُدُ"
+      "bn": "কীভাবে পড়বেন? ⁨نَعْبُدُ⁩",
+      "en": "How is it read? ⁨نَعْبُدُ⁩"
      },
      "options": [
       "না‘বুদ্‌",
@@ -597,8 +597,8 @@
      ],
      "answer": 0,
      "explain": {
-      "bn": "نَعْبُدُ = না‘বুদ্‌",
-      "en": "نَعْبُدُ = না‘বুদ্‌"
+      "bn": "⁨نَعْبُدُ⁩ = না‘বুদ্‌",
+      "en": "⁨نَعْبُدُ⁩ = না‘বুদ্‌"
      }
     },
     {
@@ -606,8 +606,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? لَمْ",
-      "en": "How is it read? لَمْ"
+      "bn": "কীভাবে পড়বেন? ⁨لَمْ⁩",
+      "en": "How is it read? ⁨لَمْ⁩"
      },
      "options": [
       "না‘বুদ্‌",
@@ -617,8 +617,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "لَمْ = লাম্‌",
-      "en": "لَمْ = লাম্‌"
+      "bn": "⁨لَمْ⁩ = লাম্‌",
+      "en": "⁨لَمْ⁩ = লাম্‌"
      }
     },
     {
@@ -626,8 +626,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? يَلِدْ",
-      "en": "How is it read? يَلِدْ"
+      "bn": "কীভাবে পড়বেন? ⁨يَلِدْ⁩",
+      "en": "How is it read? ⁨يَلِدْ⁩"
      },
      "options": [
       "না‘বুদ্‌",
@@ -637,8 +637,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "يَلِدْ = ইয়ালিদ্‌",
-      "en": "يَلِدْ = ইয়ালিদ্‌"
+      "bn": "⁨يَلِدْ⁩ = ইয়ালিদ্‌",
+      "en": "⁨يَلِدْ⁩ = ইয়ালিদ্‌"
      }
     },
     {
@@ -646,8 +646,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? وَلَمْ",
-      "en": "How is it read? وَلَمْ"
+      "bn": "কীভাবে পড়বেন? ⁨وَلَمْ⁩",
+      "en": "How is it read? ⁨وَلَمْ⁩"
      },
      "options": [
       "না‘বুদ্‌",
@@ -657,8 +657,8 @@
      ],
      "answer": 3,
      "explain": {
-      "bn": "وَلَمْ = ওয়ালাম্‌",
-      "en": "وَلَمْ = ওয়ালাম্‌"
+      "bn": "⁨وَلَمْ⁩ = ওয়ালাম্‌",
+      "en": "⁨وَلَمْ⁩ = ওয়ালাম্‌"
      }
     }
    ]
@@ -680,21 +680,21 @@
       "أَلْ"
      ],
      "bn": "আল্ বলেছেন",
-     "en": "You said أَلْ"
+     "en": "You said ⁨أَلْ⁩"
     },
     {
      "any": [
       "أَمْ"
      ],
      "bn": "আম্ বলেছেন",
-     "en": "You said أَمْ"
+     "en": "You said ⁨أَمْ⁩"
     },
     {
      "any": [
       "أَنْ"
      ],
      "bn": "আন্ বলেছেন",
-     "en": "You said أَنْ"
+     "en": "You said ⁨أَنْ⁩"
     }
    ],
    "model": {
@@ -756,8 +756,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? أَبْ",
-     "en": "How is it read? أَبْ"
+     "bn": "কীভাবে পড়বেন? ⁨أَبْ⁩",
+     "en": "How is it read? ⁨أَبْ⁩"
     },
     "options": [
      "আব্",
@@ -767,8 +767,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "أَبْ = আব্",
-     "en": "أَبْ = আব্"
+     "bn": "⁨أَبْ⁩ = আব্",
+     "en": "⁨أَبْ⁩ = আব্"
     }
    },
    {
@@ -776,8 +776,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? أَرْ",
-     "en": "How is it read? أَرْ"
+     "bn": "কীভাবে পড়বেন? ⁨أَرْ⁩",
+     "en": "How is it read? ⁨أَرْ⁩"
     },
     "options": [
      "আক্ব্",
@@ -787,8 +787,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "أَرْ = আর্",
-     "en": "أَرْ = আর্"
+     "bn": "⁨أَرْ⁩ = আর্",
+     "en": "⁨أَرْ⁩ = আর্"
     }
    },
    {
@@ -796,8 +796,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? أَقْ",
-     "en": "How is it read? أَقْ"
+     "bn": "কীভাবে পড়বেন? ⁨أَقْ⁩",
+     "en": "How is it read? ⁨أَقْ⁩"
     },
     "options": [
      "উব্",
@@ -807,8 +807,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "أَقْ = আক্ব্",
-     "en": "أَقْ = আক্ব্"
+     "bn": "⁨أَقْ⁩ = আক্ব্",
+     "en": "⁨أَقْ⁩ = আক্ব্"
     }
    },
    {
@@ -816,8 +816,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? أَنْ",
-     "en": "How is it read? أَنْ"
+     "bn": "কীভাবে পড়বেন? ⁨أَنْ⁩",
+     "en": "How is it read? ⁨أَنْ⁩"
     },
     "options": [
      "আব্",
@@ -827,8 +827,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "أَنْ = আন্",
-     "en": "أَنْ = আন্"
+     "bn": "⁨أَنْ⁩ = আন্",
+     "en": "⁨أَنْ⁩ = আন্"
     }
    },
    {
@@ -836,8 +836,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? إِمْ",
-     "en": "How is it read? إِمْ"
+     "bn": "কীভাবে পড়বেন? ⁨إِمْ⁩",
+     "en": "How is it read? ⁨إِمْ⁩"
     },
     "options": [
      "ইম্",
@@ -847,8 +847,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "إِمْ = ইম্",
-     "en": "إِمْ = ইম্"
+     "bn": "⁨إِمْ⁩ = ইম্",
+     "en": "⁨إِمْ⁩ = ইম্"
     }
    },
    {
@@ -856,8 +856,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? إِلْ",
-     "en": "How is it read? إِلْ"
+     "bn": "কীভাবে পড়বেন? ⁨إِلْ⁩",
+     "en": "How is it read? ⁨إِلْ⁩"
     },
     "options": [
      "ইব্",
@@ -867,8 +867,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "إِلْ = ইল্",
-     "en": "إِلْ = ইল্"
+     "bn": "⁨إِلْ⁩ = ইল্",
+     "en": "⁨إِلْ⁩ = ইল্"
     }
    },
    {
@@ -876,8 +876,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? نَعْبُدُ",
-     "en": "How is it read? نَعْبُدُ"
+     "bn": "কীভাবে পড়বেন? ⁨نَعْبُدُ⁩",
+     "en": "How is it read? ⁨نَعْبُدُ⁩"
     },
     "options": [
      "লাম্‌",
@@ -887,8 +887,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "نَعْبُدُ = না‘বুদ্‌",
-     "en": "نَعْبُدُ = না‘বুদ্‌"
+     "bn": "⁨نَعْبُدُ⁩ = না‘বুদ্‌",
+     "en": "⁨نَعْبُدُ⁩ = না‘বুদ্‌"
     }
    },
    {
@@ -896,8 +896,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? لَمْ",
-     "en": "How is it read? لَمْ"
+     "bn": "কীভাবে পড়বেন? ⁨لَمْ⁩",
+     "en": "How is it read? ⁨لَمْ⁩"
     },
     "options": [
      "না‘বুদ্‌",
@@ -907,8 +907,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "لَمْ = লাম্‌",
-     "en": "لَمْ = লাম্‌"
+     "bn": "⁨لَمْ⁩ = লাম্‌",
+     "en": "⁨لَمْ⁩ = লাম্‌"
     }
    },
    {
@@ -945,8 +945,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "ق ط ب ج د — কলকলার হরফ।",
-     "en": "ق ط ب ج د are the qalqalah letters."
+     "bn": "⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ — কলকলার হরফ।",
+     "en": "⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ are the qalqalah letters."
     }
    },
    {
@@ -977,8 +977,8 @@
      "أُبْ"
     ],
     "explain": {
-     "bn": "أَبْ আব্, إِبْ ইব্, أُبْ উব্",
-     "en": "أَبْ ab, إِبْ ib, أُبْ ub"
+     "bn": "⁨أَبْ⁩ আব্, ⁨إِبْ⁩ ইব্, ⁨أُبْ⁩ উব্",
+     "en": "⁨أَبْ⁩ ab, ⁨إِبْ⁩ ib, ⁨أُبْ⁩ ub"
     }
    }
   ]

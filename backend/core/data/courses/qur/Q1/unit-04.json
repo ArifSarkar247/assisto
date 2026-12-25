@@ -6,20 +6,20 @@
  "id": "qur-q1-u04",
  "version": 1,
  "title": {
-  "bn": "হরফ ك–ي",
-  "en": "Letters ك–ي"
+  "bn": "হরফ ⁨ك⁩–⁨ي⁩",
+  "en": "Letters ⁨ك⁩–⁨ي⁩"
  },
  "can_do": {
-  "bn": "ك থেকে ي পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
-  "en": "I can recognise, name, trace and place (makhraj) the letters ك to ي."
+  "bn": "⁨ك⁩ থেকে ⁨ي⁩ পর্যন্ত হরফ চিনতে, নাম বলতে, আঁকতে ও মাখরাজ বলতে পারি।",
+  "en": "I can recognise, name, trace and place (makhraj) the letters ⁨ك⁩ to ⁨ي⁩."
  },
  "lessons": [
   {
    "id": "qur-q1-u04-l01",
    "kind": "letters",
    "title": {
-    "bn": "হরফ ك থেকে ي",
-    "en": "Letters ك to ي"
+    "bn": "হরফ ⁨ك⁩ থেকে ⁨ي⁩",
+    "en": "Letters ⁨ك⁩ to ⁨ي⁩"
    },
    "intro": {
     "bn": "প্রতিটি হরফ বড় করে দেখুন, নাম ও মাখরাজ পড়ুন, আঙুল দিয়ে হরফটা আঁকুন আর নাম জোরে বলুন। আরবি ডান থেকে বাঁয়ে লেখা ও পড়া হয়।",
@@ -43,8 +43,8 @@
       "medial": "ـكـ"
      },
      "note": {
-      "bn": "মাখরাজ: জিহ্বার গোড়া। জিহ্বার গোড়া, ق-এর একটু সামনে — হালকা \"ক\"।",
-      "en": "Makhraj: the back of the tongue. Back of the tongue, a little in front of ق - a light \"k\"."
+      "bn": "মাখরাজ: জিহ্বার গোড়া। জিহ্বার গোড়া, ⁨ق⁩-এর একটু সামনে — হালকা \"ক\"।",
+      "en": "Makhraj: the back of the tongue. Back of the tongue, a little in front of ⁨ق⁩ - a light \"k\"."
      },
      "audio": {
       "kind": "none"
@@ -319,8 +319,8 @@
     "en": "Letter shapes — start, middle, end"
    },
    "intro": {
-    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (ـ) দেখায় কোন দিকে জোড়া লাগছে। ا د ذ ر ز و পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
-    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (ـ) shows where it joins. ا د ذ ر ز و never join the next letter, so they only have an end shape."
+    "bn": "শব্দের ভেতরে হরফ পাশের হরফের সাথে জোড়া লাগে, তাই আকার বদলায়। ছোট টান (⁨ـ⁩) দেখায় কোন দিকে জোড়া লাগছে। ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ পরের হরফের সাথে জোড়া লাগে না — তাই এদের শুধু শেষের রূপ আছে।",
+    "en": "Inside a word a letter joins its neighbours, so its shape changes. The small line (⁨ـ⁩) shows where it joins. ⁨ا⁩ ⁨د⁩ ⁨ذ⁩ ⁨ر⁩ ⁨ز⁩ ⁨و⁩ never join the next letter, so they only have an end shape."
    },
    "items": [
     {
@@ -599,8 +599,8 @@
     "en": "Makhraj — where each sound comes from"
    },
    "explain": {
-    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার গোড়া: ك; জিহ্বার আগা: ل ن; দুই ঠোঁট: م و; গলার একেবারে ভেতরের অংশ (বুকের কাছে): ه ء; জিহ্বার মাঝখান ও উপরের তালু: ي। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
-    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the back of the tongue: ك; the tip of the tongue: ل ن; the lips: م و; the deepest part of the throat (near the chest): ه ء; the middle of the tongue and the hard palate: ي. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
+    "bn": "মাখরাজ মানে হরফের আওয়াজ বের হওয়ার জায়গা। একই জায়গার হরফ পাশাপাশি শিখলে পার্থক্য সহজে ধরা যায়। এই পাঠের হরফগুলো: জিহ্বার গোড়া: ⁨ك⁩; জিহ্বার আগা: ⁨ل⁩ ⁨ن⁩; দুই ঠোঁট: ⁨م⁩ ⁨و⁩; গলার একেবারে ভেতরের অংশ (বুকের কাছে): ⁨ه⁩ ⁨ء⁩; জিহ্বার মাঝখান ও উপরের তালু: ⁨ي⁩। নিচের শব্দগুলো কুরআনের (Tanzil উসমানি লেখা) — প্রতিটিতে এই হরফ আছে; হরফটা খুঁজে বের করে পড়ুন।",
+    "en": "Makhraj is the place a letter's sound comes from. Letters from the same place are easier to tell apart when learned together. Letters here: the back of the tongue: ⁨ك⁩; the tip of the tongue: ⁨ل⁩ ⁨ن⁩; the lips: ⁨م⁩ ⁨و⁩; the deepest part of the throat (near the chest): ⁨ه⁩ ⁨ء⁩; the middle of the tongue and the hard palate: ⁨ي⁩. The words below are from the Quran (Tanzil Uthmani text) — each contains one of these letters; find it and read the word."
    },
    "items": [
     {
@@ -810,8 +810,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ك (কাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ك (Kaf) — where does its sound come from (makhraj)?"
+      "bn": "⁨ك⁩ (কাফ) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ك⁩ (Kaf) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার গোড়া / the back of the tongue",
@@ -830,8 +830,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ل (লাম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ل (Lam) — where does its sound come from (makhraj)?"
+      "bn": "⁨ل⁩ (লাম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ل⁩ (Lam) — where does its sound come from (makhraj)?"
      },
      "options": [
       "দুই ঠোঁট / the lips",
@@ -850,8 +850,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "م (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "م (Mim) — where does its sound come from (makhraj)?"
+      "bn": "⁨م⁩ (মীম) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨م⁩ (Mim) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -870,8 +870,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "ن (নূন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-      "en": "ن (Nun) — where does its sound come from (makhraj)?"
+      "bn": "⁨ن⁩ (নূন) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+      "en": "⁨ن⁩ (Nun) — where does its sound come from (makhraj)?"
      },
      "options": [
       "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
@@ -895,8 +895,8 @@
     "en": "Speaking: the letter names in order"
    },
    "task": {
-    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: ك ل م ن و ه ء ي",
-    "en": "Hold the mic and say these letter names aloud, in order: ك ل م ن و ه ء ي"
+    "bn": "মাইক চেপে এই হরফগুলোর নাম ক্রমে জোরে বলুন: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩ ⁨و⁩ ⁨ه⁩ ⁨ء⁩ ⁨ي⁩",
+    "en": "Hold the mic and say these letter names aloud, in order: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩ ⁨و⁩ ⁨ه⁩ ⁨ء⁩ ⁨ي⁩"
    },
    "checks": [
     {
@@ -1015,8 +1015,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ك",
-     "en": "What is this letter called? ك"
+     "bn": "এই হরফের নাম কী? ⁨ك⁩",
+     "en": "What is this letter called? ⁨ك⁩"
     },
     "options": [
      "কাফ / Kaf",
@@ -1026,8 +1026,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "ك = কাফ।",
-     "en": "ك = Kaf."
+     "bn": "⁨ك⁩ = কাফ।",
+     "en": "⁨ك⁩ = Kaf."
     }
    },
    {
@@ -1035,8 +1035,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ل",
-     "en": "What is this letter called? ل"
+     "bn": "এই হরফের নাম কী? ⁨ل⁩",
+     "en": "What is this letter called? ⁨ل⁩"
     },
     "options": [
      "কাফ / Kaf",
@@ -1046,8 +1046,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "ل = লাম।",
-     "en": "ل = Lam."
+     "bn": "⁨ل⁩ = লাম।",
+     "en": "⁨ل⁩ = Lam."
     }
    },
    {
@@ -1055,8 +1055,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? م",
-     "en": "What is this letter called? م"
+     "bn": "এই হরফের নাম কী? ⁨م⁩",
+     "en": "What is this letter called? ⁨م⁩"
     },
     "options": [
      "দাল / Dal",
@@ -1066,8 +1066,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "م = মীম।",
-     "en": "م = Mim."
+     "bn": "⁨م⁩ = মীম।",
+     "en": "⁨م⁩ = Mim."
     }
    },
    {
@@ -1075,8 +1075,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? ن",
-     "en": "What is this letter called? ن"
+     "bn": "এই হরফের নাম কী? ⁨ن⁩",
+     "en": "What is this letter called? ⁨ن⁩"
     },
     "options": [
      "কাফ / Kaf",
@@ -1086,8 +1086,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "ن = নূন।",
-     "en": "ن = Nun."
+     "bn": "⁨ن⁩ = নূন।",
+     "en": "⁨ن⁩ = Nun."
     }
    },
    {
@@ -1095,8 +1095,8 @@
     "type": "mcq",
     "skill": "vocab",
     "prompt": {
-     "bn": "এই হরফের নাম কী? و",
-     "en": "What is this letter called? و"
+     "bn": "এই হরফের নাম কী? ⁨و⁩",
+     "en": "What is this letter called? ⁨و⁩"
     },
     "options": [
      "ওয়াও / Waw",
@@ -1106,8 +1106,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "و = ওয়াও।",
-     "en": "و = Waw."
+     "bn": "⁨و⁩ = ওয়াও।",
+     "en": "⁨و⁩ = Waw."
     }
    },
    {
@@ -1115,8 +1115,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ه (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ه (Ha (light)) — where does its sound come from (makhraj)?"
+     "bn": "⁨ه⁩ (হা (হা-এ-হাওয়াজ)) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ه⁩ (Ha (light)) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার আগা / the tip of the tongue",
@@ -1135,8 +1135,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ء (হামযা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ء (Hamza) — where does its sound come from (makhraj)?"
+     "bn": "⁨ء⁩ (হামযা) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ء⁩ (Hamza) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার পাশ ও উপরের মাড়ির দাঁত / the side of the tongue and the upper molars",
@@ -1155,8 +1155,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "ي (ইয়া) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
-     "en": "ي (Ya) — where does its sound come from (makhraj)?"
+     "bn": "⁨ي⁩ (ইয়া) — আওয়াজ কোথা থেকে বের হয় (মাখরাজ)?",
+     "en": "⁨ي⁩ (Ya) — where does its sound come from (makhraj)?"
     },
     "options": [
      "জিহ্বার মাঝখান ও উপরের তালু / the middle of the tongue and the hard palate",
@@ -1186,8 +1186,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "কাফ শব্দের শুরুতে: كـ",
-     "en": "Kaf at the start of a word: كـ"
+     "bn": "কাফ শব্দের শুরুতে: ⁨كـ⁩",
+     "en": "Kaf at the start of a word: ⁨كـ⁩"
     }
    },
    {
@@ -1206,8 +1206,8 @@
     ],
     "answer": 2,
     "explain": {
-     "bn": "লাম শব্দের শুরুতে: لـ",
-     "en": "Lam at the start of a word: لـ"
+     "bn": "লাম শব্দের শুরুতে: ⁨لـ⁩",
+     "en": "Lam at the start of a word: ⁨لـ⁩"
     }
    },
    {
@@ -1225,8 +1225,8 @@
      "ن"
     ],
     "explain": {
-     "bn": "ক্রম: ك ل م ن",
-     "en": "Order: ك ل م ن"
+     "bn": "ক্রম: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩",
+     "en": "Order: ⁨ك⁩ ⁨ل⁩ ⁨م⁩ ⁨ن⁩"
     }
    },
    {
@@ -1244,8 +1244,8 @@
      "ي"
     ],
     "explain": {
-     "bn": "ক্রম: و ه ء ي",
-     "en": "Order: و ه ء ي"
+     "bn": "ক্রম: ⁨و⁩ ⁨ه⁩ ⁨ء⁩ ⁨ي⁩",
+     "en": "Order: ⁨و⁩ ⁨ه⁩ ⁨ء⁩ ⁨ي⁩"
     }
    }
   ]

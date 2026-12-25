@@ -22,8 +22,8 @@
     "en": "Qalqalah (minor)"
    },
    "explain": {
-    "bn": "ق ط ب ج د-এ শব্দের মাঝে জযম থাকলে আওয়াজ হালকা ধাক্কা দিয়ে ছাড়ুন — প্রতিধ্বনির মতো, স্বর যোগ না করে। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "When ق ط ب ج د carry a sukun inside a word, release them with a slight bounce — like an echo, without adding a vowel. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ শব্দের মাঝে জযম থাকলে আওয়াজ হালকা ধাক্কা দিয়ে ছাড়ুন — প্রতিধ্বনির মতো, স্বর যোগ না করে। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "When ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ carry a sukun inside a word, release them with a slight bounce — like an echo, without adding a vowel. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -32,8 +32,8 @@
      "pos": "q",
      "target": "يَجْعَلْ",
      "pron_bn": "ইয়াজ্‌‘আল্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 105,
       "a": 2,
@@ -57,8 +57,8 @@
      "pos": "q",
      "target": "أَطْعَمَهُم",
      "pron_bn": "আত্ব্‌‘আমাহুম্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 106,
       "a": 4,
@@ -82,8 +82,8 @@
      "pos": "q",
      "target": "ٱلْأَبْتَرُ",
      "pron_bn": "আল্‌’আব্‌তার্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 108,
       "a": 3,
@@ -107,8 +107,8 @@
      "pos": "q",
      "target": "يَدْخُلُونَ",
      "pron_bn": "ইয়াদ্‌খুলূ--ন্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 110,
       "a": 2,
@@ -132,8 +132,8 @@
      "pos": "q",
      "target": "يَلِدْ وَلَمْ",
      "pron_bn": "ইয়ালিদ্‌ ওয়ালাম্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 112,
       "a": 3,
@@ -158,19 +158,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? يَجْعَلْ",
-      "en": "Which tajweed rule is here? يَجْعَلْ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨يَجْعَلْ⁩",
+      "en": "Which tajweed rule is here? ⁨يَجْعَلْ⁩"
      },
      "options": [
-      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
-      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-      "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
       "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
      ],
      "answer": 0,
      "explain": {
-      "bn": "يَجْعَلْ: কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা।",
-      "en": "يَجْعَلْ: Qalqalah — ق ط ب ج د with sukun, a slight bounce."
+      "bn": "يَجْعَلْ: কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা।",
+      "en": "يَجْعَلْ: Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce."
      }
     },
     {
@@ -178,19 +178,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? أَطْعَمَهُم",
-      "en": "Which tajweed rule is here? أَطْعَمَهُم"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨أَطْعَمَهُم⁩",
+      "en": "Which tajweed rule is here? ⁨أَطْعَمَهُم⁩"
      },
      "options": [
       "চিকন র (তারকীক) / Light ra (tarqiq)",
-      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
       "মাদ্দে তাবঈ — স্বাভাবিক টান, ২ মাত্রা / Madd tabii — natural stretch, 2 counts",
       "মাদ্দে মুত্তাসিল — একই শব্দে হামযা, ৪–৫ মাত্রা / Madd muttasil — hamza in the same word, 4-5 counts"
      ],
      "answer": 1,
      "explain": {
-      "bn": "أَطْعَمَهُم: কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা।",
-      "en": "أَطْعَمَهُم: Qalqalah — ق ط ب ج د with sukun, a slight bounce."
+      "bn": "أَطْعَمَهُم: কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা।",
+      "en": "أَطْعَمَهُم: Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce."
      }
     },
     {
@@ -198,8 +198,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? ٱلْأَبْتَرُ",
-      "en": "How is it read? ٱلْأَبْتَرُ"
+      "bn": "কীভাবে পড়বেন? ⁨ٱلْأَبْتَرُ⁩",
+      "en": "How is it read? ⁨ٱلْأَبْتَرُ⁩"
      },
      "options": [
       "আল্‌’আব্‌তার্‌",
@@ -209,8 +209,8 @@
      ],
      "answer": 0,
      "explain": {
-      "bn": "ٱلْأَبْتَرُ = আল্‌’আব্‌তার্‌",
-      "en": "ٱلْأَبْتَرُ = আল্‌’আব্‌তার্‌"
+      "bn": "⁨ٱلْأَبْتَرُ⁩ = আল্‌’আব্‌তার্‌",
+      "en": "⁨ٱلْأَبْتَرُ⁩ = আল্‌’আব্‌তার্‌"
      }
     }
    ]
@@ -223,8 +223,8 @@
     "en": "Qalqalah (major)"
    },
    "explain": {
-    "bn": "আয়াতের শেষে ق ط ب ج د-এ থামলে ধাক্কা আরও স্পষ্ট। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "When you stop on ق ط ب ج د at the end of an ayah the bounce is stronger. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "আয়াতের শেষে ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ থামলে ধাক্কা আরও স্পষ্ট। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "When you stop on ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ at the end of an ayah the bounce is stronger. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -359,8 +359,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? كَسَبَ",
-      "en": "Which tajweed rule is here? كَسَبَ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كَسَبَ⁩",
+      "en": "Which tajweed rule is here? ⁨كَسَبَ⁩"
      },
      "options": [
       "চিকন র (তারকীক) / Light ra (tarqiq)",
@@ -370,8 +370,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "كَسَبَ: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
-      "en": "كَسَبَ: Strong qalqalah — a stronger bounce when stopping."
+      "bn": "⁨كَسَبَ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+      "en": "⁨كَسَبَ⁩: Strong qalqalah — a stronger bounce when stopping."
      }
     },
     {
@@ -379,8 +379,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? مَّسَدٍۭ",
-      "en": "Which tajweed rule is here? مَّسَدٍۭ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨مَّسَدٍۭ⁩",
+      "en": "Which tajweed rule is here? ⁨مَّسَدٍۭ⁩"
      },
      "options": [
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
@@ -390,8 +390,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "مَّسَدٍۭ: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
-      "en": "مَّسَدٍۭ: Strong qalqalah — a stronger bounce when stopping."
+      "bn": "⁨مَّسَدٍۭ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+      "en": "⁨مَّسَدٍۭ⁩: Strong qalqalah — a stronger bounce when stopping."
      }
     },
     {
@@ -399,8 +399,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? وَقَبَ",
-      "en": "How is it read? وَقَبَ"
+      "bn": "কীভাবে পড়বেন? ⁨وَقَبَ⁩",
+      "en": "How is it read? ⁨وَقَبَ⁩"
      },
      "options": [
       "হাসাদ্‌",
@@ -410,8 +410,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "وَقَبَ = ওয়াক্বব্‌",
-      "en": "وَقَبَ = ওয়াক্বব্‌"
+      "bn": "⁨وَقَبَ⁩ = ওয়াক্বব্‌",
+      "en": "⁨وَقَبَ⁩ = ওয়াক্বব্‌"
      }
     }
    ]
@@ -424,8 +424,8 @@
     "en": "Moon letters"
    },
    "explain": {
-    "bn": "ٱلْ-এর পরে চাঁদের হরফ এলে লাম জযমসহ পড়া হয়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
-    "en": "Before a moon letter the lam of ٱلْ is read with a sukun. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
+    "bn": "⁨ٱلْ⁩-এর পরে চাঁদের হরফ এলে লাম জযমসহ পড়া হয়। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "en": "Before a moon letter the lam of ⁨ٱلْ⁩ is read with a sukun. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
     {
@@ -434,8 +434,8 @@
      "pos": "q",
      "target": "ٱلْكَوْثَرَ",
      "pron_bn": "আল্‌কাওছার্‌",
-     "bn": "চাঁদের হরফ — ل পড়া হয়",
-     "en": "Moon letter — the ل is read",
+     "bn": "চাঁদের হরফ — ⁨ل⁩ পড়া হয়",
+     "en": "Moon letter — the ⁨ل⁩ is read",
      "quran": {
       "s": 108,
       "a": 1,
@@ -459,8 +459,8 @@
      "pos": "q",
      "target": "وَٱلْفَتْحُ",
      "pron_bn": "ওয়াল্‌ফাত্‌হ্‌",
-     "bn": "চাঁদের হরফ — ل পড়া হয়",
-     "en": "Moon letter — the ل is read",
+     "bn": "চাঁদের হরফ — ⁨ل⁩ পড়া হয়",
+     "en": "Moon letter — the ⁨ل⁩ is read",
      "quran": {
       "s": 110,
       "a": 1,
@@ -484,8 +484,8 @@
      "pos": "q",
      "target": "ٱلْعَـٰلَمِينَ",
      "pron_bn": "আল্‌‘আ-লামী--ন্‌",
-     "bn": "চাঁদের হরফ — ل পড়া হয়",
-     "en": "Moon letter — the ل is read",
+     "bn": "চাঁদের হরফ — ⁨ل⁩ পড়া হয়",
+     "en": "Moon letter — the ⁨ل⁩ is read",
      "quran": {
       "s": 1,
       "a": 2,
@@ -509,8 +509,8 @@
      "pos": "q",
      "target": "ٱلْمَغْضُوبِ",
      "pron_bn": "আল্‌মাগ্‌দ্বূ--ব্‌",
-     "bn": "চাঁদের হরফ — ل পড়া হয়",
-     "en": "Moon letter — the ل is read",
+     "bn": "চাঁদের হরফ — ⁨ل⁩ পড়া হয়",
+     "en": "Moon letter — the ⁨ل⁩ is read",
      "quran": {
       "s": 1,
       "a": 7,
@@ -534,8 +534,8 @@
      "pos": "q",
      "target": "لِّلْمُصَلِّينَ",
      "pron_bn": "লিল্‌মুছল্লী--ন্‌",
-     "bn": "চাঁদের হরফ — ل পড়া হয়",
-     "en": "Moon letter — the ل is read",
+     "bn": "চাঁদের হরফ — ⁨ل⁩ পড়া হয়",
+     "en": "Moon letter — the ⁨ل⁩ is read",
      "quran": {
       "s": 107,
       "a": 4,
@@ -560,19 +560,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْكَوْثَرَ",
-      "en": "Which tajweed rule is here? ٱلْكَوْثَرَ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱلْكَوْثَرَ⁩",
+      "en": "Which tajweed rule is here? ⁨ٱلْكَوْثَرَ⁩"
      },
      "options": [
       "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
       "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-      "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+      "চাঁদের হরফ — ⁨ل⁩ পড়া হয় / Moon letter — the ⁨ل⁩ is read",
       "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
      ],
      "answer": 2,
      "explain": {
-      "bn": "ٱلْكَوْثَرَ: চাঁদের হরফ — ل পড়া হয়।",
-      "en": "ٱلْكَوْثَرَ: Moon letter — the ل is read."
+      "bn": "ٱلْكَوْثَرَ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+      "en": "ٱلْكَوْثَرَ: Moon letter — the ⁨ل⁩ is read."
      }
     },
     {
@@ -580,19 +580,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱلْفَتْحُ",
-      "en": "Which tajweed rule is here? وَٱلْفَتْحُ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَٱلْفَتْحُ⁩",
+      "en": "Which tajweed rule is here? ⁨وَٱلْفَتْحُ⁩"
      },
      "options": [
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-      "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read"
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "চাঁদের হরফ — ⁨ل⁩ পড়া হয় / Moon letter — the ⁨ل⁩ is read"
      ],
      "answer": 3,
      "explain": {
-      "bn": "وَٱلْفَتْحُ: চাঁদের হরফ — ل পড়া হয়।",
-      "en": "وَٱلْفَتْحُ: Moon letter — the ل is read."
+      "bn": "وَٱلْفَتْحُ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+      "en": "وَٱلْفَتْحُ: Moon letter — the ⁨ل⁩ is read."
      }
     },
     {
@@ -600,8 +600,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? ٱلْعَـٰلَمِينَ",
-      "en": "How is it read? ٱلْعَـٰلَمِينَ"
+      "bn": "কীভাবে পড়বেন? ⁨ٱلْعَـٰلَمِينَ⁩",
+      "en": "How is it read? ⁨ٱلْعَـٰلَمِينَ⁩"
      },
      "options": [
       "ইয়াজ্‌‘আল্‌",
@@ -611,8 +611,8 @@
      ],
      "answer": 2,
      "explain": {
-      "bn": "ٱلْعَـٰلَمِينَ = আল্‌‘আ-লামী--ন্‌",
-      "en": "ٱلْعَـٰلَمِينَ = আল্‌‘আ-লামী--ন্‌"
+      "bn": "⁨ٱلْعَـٰلَمِينَ⁩ = আল্‌‘আ-লামী--ন্‌",
+      "en": "⁨ٱلْعَـٰلَمِينَ⁩ = আল্‌‘আ-লামী--ন্‌"
      }
     }
    ]
@@ -625,7 +625,7 @@
     "en": "Sun letters"
    },
    "explain": {
-    "bn": "ٱلْ-এর পরে সূর্যের হরফ এলে লাম পড়া হয় না; পরের হরফে তাশদীদ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
+    "bn": "⁨ٱلْ⁩-এর পরে সূর্যের হরফ এলে লাম পড়া হয় না; পরের হরফে তাশদীদ। নিচের উদাহরণগুলো কুরআনের (Tanzil উসমানি লেখা); প্রতিটিতে নিয়মটি নিয়মভিত্তিক উচ্চারণ ইঞ্জিন নিজে খুঁজে পেয়েছে। শুনে, পড়ে, তারপর নিয়মের নাম বলুন।",
     "en": "Before a sun letter the lam is silent and the next letter is doubled. The examples below are from the Quran (Tanzil Uthmani text); the rule-based pronunciation engine itself found the rule in each one. Listen, read, then name the rule."
    },
    "items": [
@@ -635,8 +635,8 @@
      "pos": "q",
      "target": "وَٱلنَّاسِ",
      "pron_bn": "ওয়াঁন্না--স্‌",
-     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
-     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "bn": "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "quran": {
       "s": 114,
       "a": 6,
@@ -660,8 +660,8 @@
      "pos": "q",
      "target": "يَوْمِ ٱلدِّينِ",
      "pron_bn": "ইয়াওমিদ্‌ দী--ন্‌",
-     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
-     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "bn": "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "quran": {
       "s": 1,
       "a": 4,
@@ -685,8 +685,8 @@
      "pos": "q",
      "target": "شَرِّ ٱلنَّفَّـٰثَـٰتِ",
      "pron_bn": "শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌",
-     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
-     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "bn": "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "quran": {
       "s": 113,
       "a": 4,
@@ -710,8 +710,8 @@
      "pos": "q",
      "target": "ٱلنَّفَّـٰثَـٰتِ فِى",
      "pron_bn": "আঁন্নাফ্ফা-ছা-তি ফী-",
-     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
-     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "bn": "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "quran": {
       "s": 113,
       "a": 4,
@@ -735,8 +735,8 @@
      "pos": "q",
      "target": "بِرَبِّ ٱلنَّاسِ",
      "pron_bn": "বিরব্বিঁন্‌ না--স্‌",
-     "bn": "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ",
-     "en": "Sun letter — the ل is silent, the next letter doubles",
+     "bn": "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ",
+     "en": "Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "quran": {
       "s": 114,
       "a": 1,
@@ -761,19 +761,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱلنَّاسِ",
-      "en": "Which tajweed rule is here? وَٱلنَّاسِ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَٱلنَّاسِ⁩",
+      "en": "Which tajweed rule is here? ⁨وَٱلنَّاسِ⁩"
      },
      "options": [
       "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-      "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-      "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles"
+      "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+      "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+      "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles"
      ],
      "answer": 3,
      "explain": {
-      "bn": "وَٱلنَّاسِ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
-      "en": "وَٱلنَّاسِ: Sun letter — the ل is silent, the next letter doubles."
+      "bn": "وَٱلنَّاسِ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "وَٱلنَّاسِ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
      }
     },
     {
@@ -781,19 +781,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? يَوْمِ ٱلدِّينِ",
-      "en": "Which tajweed rule is here? يَوْمِ ٱلدِّينِ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨يَوْمِ ٱلدِّينِ⁩",
+      "en": "Which tajweed rule is here? ⁨يَوْمِ ٱلدِّينِ⁩"
      },
      "options": [
-      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
-      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
       "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
       "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
      ],
      "answer": 0,
      "explain": {
-      "bn": "يَوْمِ ٱلدِّينِ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
-      "en": "يَوْمِ ٱلدِّينِ: Sun letter — the ل is silent, the next letter doubles."
+      "bn": "يَوْمِ ٱلدِّينِ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+      "en": "يَوْمِ ٱلدِّينِ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
      }
     },
     {
@@ -801,8 +801,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? شَرِّ ٱلنَّفَّـٰثَـٰتِ",
-      "en": "How is it read? شَرِّ ٱلنَّفَّـٰثَـٰتِ"
+      "bn": "কীভাবে পড়বেন? ⁨شَرِّ ٱلنَّفَّـٰثَـٰتِ⁩",
+      "en": "How is it read? ⁨شَرِّ ٱلنَّفَّـٰثَـٰتِ⁩"
      },
      "options": [
       "আল্‌’আব্‌তার্‌",
@@ -812,8 +812,8 @@
      ],
      "answer": 3,
      "explain": {
-      "bn": "شَرِّ ٱلنَّفَّـٰثَـٰتِ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌",
-      "en": "شَرِّ ٱلنَّفَّـٰثَـٰتِ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌"
+      "bn": "⁨شَرِّ ٱلنَّفَّـٰثَـٰتِ⁩ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌",
+      "en": "⁨شَرِّ ٱلنَّفَّـٰثَـٰتِ⁩ = শার্‌রিঁন্‌ নাফ্ফা-ছা--ত্‌"
      }
     }
    ]
@@ -962,19 +962,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱللَّهُ أَحَدٌ",
-      "en": "Which tajweed rule is here? ٱللَّهُ أَحَدٌ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱللَّهُ أَحَدٌ⁩",
+      "en": "Which tajweed rule is here? ⁨ٱللَّهُ أَحَدٌ⁩"
      },
      "options": [
       "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
-      "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+      "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
       "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
       "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
      ],
      "answer": 0,
      "explain": {
-      "bn": "ٱللَّهُ أَحَدٌ: আল্লাহ শব্দের লাম মোটা।",
-      "en": "ٱللَّهُ أَحَدٌ: Heavy lam in the word Allah."
+      "bn": "⁨ٱللَّهُ أَحَدٌ⁩: আল্লাহ শব্দের লাম মোটা।",
+      "en": "⁨ٱللَّهُ أَحَدٌ⁩: Heavy lam in the word Allah."
      }
     },
     {
@@ -982,8 +982,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱللَّهُ ٱلصَّمَدُ",
-      "en": "Which tajweed rule is here? ٱللَّهُ ٱلصَّمَدُ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱللَّهُ ٱلصَّمَدُ⁩",
+      "en": "Which tajweed rule is here? ⁨ٱللَّهُ ٱلصَّمَدُ⁩"
      },
      "options": [
       "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
@@ -993,8 +993,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "ٱللَّهُ ٱلصَّمَدُ: আল্লাহ শব্দের লাম মোটা।",
-      "en": "ٱللَّهُ ٱلصَّمَدُ: Heavy lam in the word Allah."
+      "bn": "⁨ٱللَّهُ ٱلصَّمَدُ⁩: আল্লাহ শব্দের লাম মোটা।",
+      "en": "⁨ٱللَّهُ ٱلصَّمَدُ⁩: Heavy lam in the word Allah."
      }
     },
     {
@@ -1002,8 +1002,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? ٱللَّهُ",
-      "en": "How is it read? ٱللَّهُ"
+      "bn": "কীভাবে পড়বেন? ⁨ٱللَّهُ⁩",
+      "en": "How is it read? ⁨ٱللَّهُ⁩"
      },
      "options": [
       "আল্লা--হ্‌",
@@ -1013,8 +1013,8 @@
      ],
      "answer": 0,
      "explain": {
-      "bn": "ٱللَّهُ = আল্লা--হ্‌",
-      "en": "ٱللَّهُ = আল্লা--হ্‌"
+      "bn": "⁨ٱللَّهُ⁩ = আল্লা--হ্‌",
+      "en": "⁨ٱللَّهُ⁩ = আল্লা--হ্‌"
      }
     }
    ]
@@ -1163,8 +1163,8 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? دِينِ ٱللَّهِ",
-      "en": "Which tajweed rule is here? دِينِ ٱللَّهِ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨دِينِ ٱللَّهِ⁩",
+      "en": "Which tajweed rule is here? ⁨دِينِ ٱللَّهِ⁩"
      },
      "options": [
       "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
@@ -1174,8 +1174,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "دِينِ ٱللَّهِ: আল্লাহ শব্দের লাম চিকন।",
-      "en": "دِينِ ٱللَّهِ: Light lam in the word Allah."
+      "bn": "⁨دِينِ ٱللَّهِ⁩: আল্লাহ শব্দের লাম চিকন।",
+      "en": "⁨دِينِ ٱللَّهِ⁩: Light lam in the word Allah."
      }
     },
     {
@@ -1183,19 +1183,19 @@
      "type": "mcq",
      "skill": "grammar",
      "prompt": {
-      "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْحَمْدُ لِلَّهِ",
-      "en": "Which tajweed rule is here? ٱلْحَمْدُ لِلَّهِ"
+      "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱلْحَمْدُ لِلَّهِ⁩",
+      "en": "Which tajweed rule is here? ⁨ٱلْحَمْدُ لِلَّهِ⁩"
      },
      "options": [
-      "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+      "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
       "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
       "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah",
       "গুন্নাহ — নূন/মীমে তাশদীদ, নাকে ২ মাত্রা / Ghunnah — doubled nun/mim, 2 counts in the nose"
      ],
      "answer": 2,
      "explain": {
-      "bn": "ٱلْحَمْدُ لِلَّهِ: আল্লাহ শব্দের লাম চিকন।",
-      "en": "ٱلْحَمْدُ لِلَّهِ: Light lam in the word Allah."
+      "bn": "⁨ٱلْحَمْدُ لِلَّهِ⁩: আল্লাহ শব্দের লাম চিকন।",
+      "en": "⁨ٱلْحَمْدُ لِلَّهِ⁩: Light lam in the word Allah."
      }
     },
     {
@@ -1203,8 +1203,8 @@
      "type": "mcq",
      "skill": "reading",
      "prompt": {
-      "bn": "কীভাবে পড়বেন? بِٱللَّهِ",
-      "en": "How is it read? بِٱللَّهِ"
+      "bn": "কীভাবে পড়বেন? ⁨بِٱللَّهِ⁩",
+      "en": "How is it read? ⁨بِٱللَّهِ⁩"
      },
      "options": [
       "ওয়াক্বব্‌",
@@ -1214,8 +1214,8 @@
      ],
      "answer": 1,
      "explain": {
-      "bn": "بِٱللَّهِ = বিল্লা--হ্‌",
-      "en": "بِٱللَّهِ = বিল্লা--হ্‌"
+      "bn": "⁨بِٱللَّهِ⁩ = বিল্লা--হ্‌",
+      "en": "⁨بِٱللَّهِ⁩ = বিল্লা--হ্‌"
      }
     }
    ]
@@ -1237,28 +1237,28 @@
       "يَجْعَلْ"
      ],
      "bn": "ইয়াজ্‌‘আল্‌ পড়েছেন",
-     "en": "You read يَجْعَلْ"
+     "en": "You read ⁨يَجْعَلْ⁩"
     },
     {
      "any": [
       "أَطْعَمَهُم"
      ],
      "bn": "আত্ব্‌‘আমাহুম্‌ পড়েছেন",
-     "en": "You read أَطْعَمَهُم"
+     "en": "You read ⁨أَطْعَمَهُم⁩"
     },
     {
      "any": [
       "ٱلْأَبْتَرُ"
      ],
      "bn": "আল্‌’আব্‌তার্‌ পড়েছেন",
-     "en": "You read ٱلْأَبْتَرُ"
+     "en": "You read ⁨ٱلْأَبْتَرُ⁩"
     },
     {
      "any": [
       "يَدْخُلُونَ"
      ],
      "bn": "ইয়াদ্‌খুলূ--ন্‌ পড়েছেন",
-     "en": "You read يَدْخُلُونَ"
+     "en": "You read ⁨يَدْخُلُونَ⁩"
     }
    ],
    "model": {
@@ -1273,8 +1273,8 @@
      "pos": "q",
      "target": "هُوَ ٱلْأَبْتَرُ",
      "pron_bn": "হুওয়াল্‌ আব্‌তার্‌",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 108,
       "a": 3,
@@ -1298,8 +1298,8 @@
      "pos": "q",
      "target": "يَدْخُلُونَ فِى",
      "pron_bn": "ইয়াদ্‌খুলূ-না ফী-",
-     "bn": "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা",
-     "en": "Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "bn": "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা",
+     "en": "Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "quran": {
       "s": 110,
       "a": 2,
@@ -1328,19 +1328,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? يَجْعَلْ",
-     "en": "Which tajweed rule is here? يَجْعَلْ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨يَجْعَلْ⁩",
+     "en": "Which tajweed rule is here? ⁨يَجْعَلْ⁩"
     },
     "options": [
-     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
-     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-     "ইকলাব — ب-এর আগে নূন হয় মীম / Iqlab — before ب the nun becomes mim",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+     "ইকলাব — ⁨ب⁩-এর আগে নূন হয় মীম / Iqlab — before ⁨ب⁩ the nun becomes mim",
      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose"
     ],
     "answer": 0,
     "explain": {
-     "bn": "يَجْعَلْ: কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা।",
-     "en": "يَجْعَلْ: Qalqalah — ق ط ب ج د with sukun, a slight bounce."
+     "bn": "يَجْعَلْ: কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা।",
+     "en": "يَجْعَلْ: Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce."
     }
    },
    {
@@ -1348,8 +1348,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? كَسَبَ",
-     "en": "Which tajweed rule is here? كَسَبَ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨كَسَبَ⁩",
+     "en": "Which tajweed rule is here? ⁨كَسَبَ⁩"
     },
     "options": [
      "চিকন র (তারকীক) / Light ra (tarqiq)",
@@ -1359,8 +1359,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "كَسَبَ: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
-     "en": "كَسَبَ: Strong qalqalah — a stronger bounce when stopping."
+     "bn": "⁨كَسَبَ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+     "en": "⁨كَسَبَ⁩: Strong qalqalah — a stronger bounce when stopping."
     }
    },
    {
@@ -1368,19 +1368,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱلْكَوْثَرَ",
-     "en": "Which tajweed rule is here? ٱلْكَوْثَرَ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱلْكَوْثَرَ⁩",
+     "en": "Which tajweed rule is here? ⁨ٱلْكَوْثَرَ⁩"
     },
     "options": [
      "মাদ্দে ইওয়াদ — দুই যবরে থামলে আ টান / Madd iwad — stopping on fathatan gives a long a",
      "ছোট সিলাহ — হা-এর পরে ২ মাত্রা / Small silah — 2 counts after the pronoun ha",
-     "চাঁদের হরফ — ل পড়া হয় / Moon letter — the ل is read",
+     "চাঁদের হরফ — ⁨ل⁩ পড়া হয় / Moon letter — the ⁨ل⁩ is read",
      "বড় সিলাহ — হামযার আগে ৪–৫ মাত্রা / Big silah — 4-5 counts before a hamza"
     ],
     "answer": 2,
     "explain": {
-     "bn": "ٱلْكَوْثَرَ: চাঁদের হরফ — ل পড়া হয়।",
-     "en": "ٱلْكَوْثَرَ: Moon letter — the ل is read."
+     "bn": "ٱلْكَوْثَرَ: চাঁদের হরফ — ⁨ل⁩ পড়া হয়।",
+     "en": "ٱلْكَوْثَرَ: Moon letter — the ⁨ل⁩ is read."
     }
    },
    {
@@ -1388,19 +1388,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? وَٱلنَّاسِ",
-     "en": "Which tajweed rule is here? وَٱلنَّاسِ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨وَٱلنَّاسِ⁩",
+     "en": "Which tajweed rule is here? ⁨وَٱلنَّاسِ⁩"
     },
     "options": [
      "ইযহার — নূন সাকিন/তানবীন পরিষ্কার / Izhar — clear nun sakinah/tanween",
-     "ইদগাম গুন্নাহসহ — ي ن م و-এর আগে / Idgham with ghunnah — before ي ن م و",
-     "ইদগাম গুন্নাহ ছাড়া — ل ر-এর আগে / Idgham without ghunnah — before ل ر",
-     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles"
+     "ইদগাম গুন্নাহসহ — ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩-এর আগে / Idgham with ghunnah — before ⁨ي⁩ ⁨ن⁩ ⁨م⁩ ⁨و⁩",
+     "ইদগাম গুন্নাহ ছাড়া — ⁨ل⁩ ⁨ر⁩-এর আগে / Idgham without ghunnah — before ⁨ل⁩ ⁨ر⁩",
+     "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles"
     ],
     "answer": 3,
     "explain": {
-     "bn": "وَٱلنَّاسِ: সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ।",
-     "en": "وَٱلنَّاسِ: Sun letter — the ل is silent, the next letter doubles."
+     "bn": "وَٱلنَّاسِ: সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ।",
+     "en": "وَٱلنَّاسِ: Sun letter — the ⁨ل⁩ is silent, the next letter doubles."
     }
    },
    {
@@ -1408,19 +1408,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? ٱللَّهُ أَحَدٌ",
-     "en": "Which tajweed rule is here? ٱللَّهُ أَحَدٌ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨ٱللَّهُ أَحَدٌ⁩",
+     "en": "Which tajweed rule is here? ⁨ٱللَّهُ أَحَدٌ⁩"
     },
     "options": [
      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
-     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "বড় কলকলা — থামার সময় জোরালো ধাক্কা / Strong qalqalah — a stronger bounce when stopping",
      "মোটা র (তাফখীম) / Heavy ra (tafkhim)"
     ],
     "answer": 0,
     "explain": {
-     "bn": "ٱللَّهُ أَحَدٌ: আল্লাহ শব্দের লাম মোটা।",
-     "en": "ٱللَّهُ أَحَدٌ: Heavy lam in the word Allah."
+     "bn": "⁨ٱللَّهُ أَحَدٌ⁩: আল্লাহ শব্দের লাম মোটা।",
+     "en": "⁨ٱللَّهُ أَحَدٌ⁩: Heavy lam in the word Allah."
     }
    },
    {
@@ -1428,8 +1428,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? دِينِ ٱللَّهِ",
-     "en": "Which tajweed rule is here? دِينِ ٱللَّهِ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨دِينِ ٱللَّهِ⁩",
+     "en": "Which tajweed rule is here? ⁨دِينِ ٱللَّهِ⁩"
     },
     "options": [
      "মাদ্দে আরিদ — থামার কারণে ২/৪/৬ মাত্রা / Madd arid — stopping makes it 2/4/6 counts",
@@ -1439,8 +1439,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "دِينِ ٱللَّهِ: আল্লাহ শব্দের লাম চিকন।",
-     "en": "دِينِ ٱللَّهِ: Light lam in the word Allah."
+     "bn": "⁨دِينِ ٱللَّهِ⁩: আল্লাহ শব্দের লাম চিকন।",
+     "en": "⁨دِينِ ٱللَّهِ⁩: Light lam in the word Allah."
     }
    },
    {
@@ -1448,19 +1448,19 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? أَطْعَمَهُم",
-     "en": "Which tajweed rule is here? أَطْعَمَهُم"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨أَطْعَمَهُم⁩",
+     "en": "Which tajweed rule is here? ⁨أَطْعَمَهُم⁩"
     },
     "options": [
-     "সূর্যের হরফ — ل পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ل is silent, the next letter doubles",
+     "সূর্যের হরফ — ⁨ل⁩ পড়া হয় না, পরের হরফে তাশদীদ / Sun letter — the ⁨ل⁩ is silent, the next letter doubles",
      "আল্লাহ শব্দের লাম মোটা / Heavy lam in the word Allah",
-     "কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা / Qalqalah — ق ط ب ج د with sukun, a slight bounce",
+     "কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা / Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce",
      "আল্লাহ শব্দের লাম চিকন / Light lam in the word Allah"
     ],
     "answer": 2,
     "explain": {
-     "bn": "أَطْعَمَهُم: কলকলা — ق ط ب ج د-এ জযম, হালকা ধাক্কা।",
-     "en": "أَطْعَمَهُم: Qalqalah — ق ط ب ج د with sukun, a slight bounce."
+     "bn": "أَطْعَمَهُم: কলকলা — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ জযম, হালকা ধাক্কা।",
+     "en": "أَطْعَمَهُم: Qalqalah — ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ with sukun, a slight bounce."
     }
    },
    {
@@ -1468,8 +1468,8 @@
     "type": "mcq",
     "skill": "grammar",
     "prompt": {
-     "bn": "এখানে কোন তাজবীদ নিয়ম? مَّسَدٍۭ",
-     "en": "Which tajweed rule is here? مَّسَدٍۭ"
+     "bn": "এখানে কোন তাজবীদ নিয়ম? ⁨مَّسَدٍۭ⁩",
+     "en": "Which tajweed rule is here? ⁨مَّسَدٍۭ⁩"
     },
     "options": [
      "ইখফা — নূন নাকে লুকিয়ে / Ikhfa — the nun hidden in the nose",
@@ -1479,8 +1479,8 @@
     ],
     "answer": 3,
     "explain": {
-     "bn": "مَّسَدٍۭ: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
-     "en": "مَّسَدٍۭ: Strong qalqalah — a stronger bounce when stopping."
+     "bn": "⁨مَّسَدٍۭ⁩: বড় কলকলা — থামার সময় জোরালো ধাক্কা।",
+     "en": "⁨مَّسَدٍۭ⁩: Strong qalqalah — a stronger bounce when stopping."
     }
    },
    {
@@ -1488,8 +1488,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? وَٱلْفَتْحُ",
-     "en": "How is it read? وَٱلْفَتْحُ"
+     "bn": "কীভাবে পড়বেন? ⁨وَٱلْفَتْحُ⁩",
+     "en": "How is it read? ⁨وَٱلْفَتْحُ⁩"
     },
     "options": [
      "ওয়াল্‌ফাত্‌হ্‌",
@@ -1499,8 +1499,8 @@
     ],
     "answer": 0,
     "explain": {
-     "bn": "وَٱلْفَتْحُ = ওয়াল্‌ফাত্‌হ্‌",
-     "en": "وَٱلْفَتْحُ = ওয়াল্‌ফাত্‌হ্‌"
+     "bn": "⁨وَٱلْفَتْحُ⁩ = ওয়াল্‌ফাত্‌হ্‌",
+     "en": "⁨وَٱلْفَتْحُ⁩ = ওয়াল্‌ফাত্‌হ্‌"
     }
    },
    {
@@ -1508,8 +1508,8 @@
     "type": "mcq",
     "skill": "reading",
     "prompt": {
-     "bn": "কীভাবে পড়বেন? يَوْمِ ٱلدِّينِ",
-     "en": "How is it read? يَوْمِ ٱلدِّينِ"
+     "bn": "কীভাবে পড়বেন? ⁨يَوْمِ ٱلدِّينِ⁩",
+     "en": "How is it read? ⁨يَوْمِ ٱلدِّينِ⁩"
     },
     "options": [
      "ওয়াক্বব্‌",
@@ -1519,8 +1519,8 @@
     ],
     "answer": 1,
     "explain": {
-     "bn": "يَوْمِ ٱلدِّينِ = ইয়াওমিদ্‌ দী--ন্‌",
-     "en": "يَوْمِ ٱلدِّينِ = ইয়াওমিদ্‌ দী--ন্‌"
+     "bn": "⁨يَوْمِ ٱلدِّينِ⁩ = ইয়াওমিদ্‌ দী--ন্‌",
+     "en": "⁨يَوْمِ ٱلدِّينِ⁩ = ইয়াওমিদ্‌ দী--ন্‌"
     }
    },
    {
@@ -1533,8 +1533,8 @@
     },
     "answer": true,
     "explain": {
-     "bn": "কলকলা (ছোট): ق ط ب ج د-এ শব্দের মাঝে জযম থাকলে আওয়াজ হালকা ধাক্কা দিয়ে …",
-     "en": "Qalqalah (minor): When ق ط ب ج د carry a sukun inside a word, release them wit…"
+     "bn": "কলকলা (ছোট): ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩-এ শব্দের মাঝে জযম থাকলে আওয়াজ হালকা ধাক্কা দিয়ে …",
+     "en": "Qalqalah (minor): When ⁨ق⁩ ⁨ط⁩ ⁨ب⁩ ⁨ج⁩ ⁨د⁩ carry a sukun inside a word, release them wit…"
     }
    },
    {
@@ -1552,8 +1552,8 @@
      "فِى"
     ],
     "explain": {
-     "bn": "ঠিক ক্রম: أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى",
-     "en": "Right order: أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى"
+     "bn": "ঠিক ক্রম: ⁨أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى⁩",
+     "en": "Right order: ⁨أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى⁩"
     }
    }
   ]
