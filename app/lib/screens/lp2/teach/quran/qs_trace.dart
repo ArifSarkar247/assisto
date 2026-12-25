@@ -199,13 +199,15 @@ class QsTracePadState extends State<QsTracePad> {
                       behavior: HitTestBehavior.opaque,
                       gestures: {
                         _EagerPan: GestureRecognizerFactoryWithHandlers<_EagerPan>(_EagerPan.new, (r) {
-                          r
-                            ..onStart = (d) =>
-                                setState(() => _strokes.add([d.localPosition]))
-                                  ..onUpdate = (d) => setState(() {
-                                    if (_strokes.isEmpty) _strokes.add([]);
-                                    _strokes.last.add(d.localPosition);
-                                  });
+                          r.onStart = (d) {
+                            setState(() => _strokes.add([d.localPosition]));
+                          };
+                          r.onUpdate = (d) {
+                            setState(() {
+                              if (_strokes.isEmpty) _strokes.add([]);
+                              _strokes.last.add(d.localPosition);
+                            });
+                          };
                         }),
                       },
                       child: CustomPaint(
