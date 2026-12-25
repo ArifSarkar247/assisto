@@ -441,6 +441,7 @@ void main() {
               backupBackend: fb,
               backup: newBackup(),
               reminderSink: sink,
+            reminderKv: MemoryKv(),
             ),
           ),
         ),

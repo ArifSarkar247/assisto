@@ -94,6 +94,7 @@ class VaultScreen extends StatefulWidget {
   final VaultBackupBackend? backupBackend;
   final VaultBackup? backup;
   final VaultReminderSink? reminderSink;
+  final VaultKv? reminderKv;
   const VaultScreen(
       {super.key,
       this.previewUnlocked = false,
@@ -107,7 +108,8 @@ class VaultScreen extends StatefulWidget {
       this.moveBackend,
       this.backupBackend,
       this.backup,
-      this.reminderSink});
+      this.reminderSink,
+      this.reminderKv});
   static int _handoffs = 0;
 
   /// rel-39: a camera / gallery / share / open-with hand-off started from the
@@ -332,7 +334,7 @@ class _VaultScreenState extends State<VaultScreen> with WidgetsBindingObserver {
     final t = AppLocalizations.of(context);
     String days(int n) => fmtInt(context, n);
     try {
-      await VaultReminders(sink: widget.reminderSink ?? const _NotifReminderSink())
+      await VaultReminders(sink: widget.reminderSink ?? const _NotifReminderSink(), kv: widget.reminderKv)
           .apply(_docs, (r) {
         final type = vaultTypeOf(r.docType).label(t);
         return (
