@@ -1064,11 +1064,14 @@ def hook_call_placed(caller, member, call, attempt=0):
         if callee is None or callee.pk == caller.pk:
             return False
         edge = _reverse_edge(callee, caller)
-        if edge is not None and getattr(edge, "blocked", False):
+        # a group-chat ring (member None) is the group's business: only a
+        # block stops it there, a declined 1:1 request does not
+        if edge_refuses(edge, declined=member is not None):
             return False
         # m1-messenger: callee prefs — call notifications off, or "silence
         # unknown callers" and the caller is not in their accepted circle.
-        if not _m1_notif(callee).get("calls", True):
+        prefs = _m1_notif(callee)
+        if not prefs.get("calls", True):
             return False
         try:
             from .views_m1_messenger import call_prefs
@@ -1077,18 +1080,29 @@ def hook_call_placed(caller, member, call, attempt=0):
                 return False
         except Exception:
             pass
-        name = seen_name(callee, caller)  # cde-chat: the callee's nickname
         video = getattr(call, "kind", "voice") == "video"
-        return safe_push(callee, "call",
-                         "%s কল করছেন" % name, "%s is calling" % name,
+        # rows-3-11 (privacy): "show preview" off -> the ring names nobody
+        # and carries no photo (the lock screen shows only "Incoming call");
+        # the app shows who it is once it is open.
+        preview = prefs.get("show_preview", True)
+        if preview:
+            name = seen_name(callee, caller)  # cde-chat: the callee's nickname
+            tb, te = "%s কল করছেন" % name, "%s is calling" % name
+            photo = _x1_photo(caller)
+        else:
+            name, photo = "", ""
+            tb, te = (("ভিডিও কল আসছে", "Incoming video call") if video
+                      else ("ভয়েস কল আসছে", "Incoming voice call"))
+        return safe_push(callee, "call", tb, te,
                          "ভিডিও কল" if video else "ভয়েস কল",
                          "Video call" if video else "Voice call",
                          data={"call_id": call.id, "caller_id": caller.id,
                                "caller_name": name, "video": video,
+                               "preview": "1" if preview else "0",
                                "chat_id": edge.id if edge is not None else "",
                                # x1-calls A3: caller photo for the full-screen
                                # ring + notification large icon
-                               "caller_photo": _x1_photo(caller),
+                               "caller_photo": photo,
                                "ack_sig": _ack_sig(call),
                                "attempt": int(attempt or 0),
                                # group-calls: ring into a group call
@@ -1096,6 +1110,17 @@ def hook_call_placed(caller, member, call, attempt=0):
                                "route": "circle/call"})
     except Exception:
         return False
+
+
+def edge_refuses(edge, declined=True):
+    """rows-3-11 (privacy): the recipient's own edge to the sender says "no
+    calls / alerts from this person" — blocked by the flag or by the edge
+    state, or (declined=True) declined / removed."""
+    if edge is None:
+        return False
+    bad = ("blocked", "declined") if declined else ("blocked",)
+    return bool(getattr(edge, "blocked", False)) or getattr(
+        edge, "state", "") in bad
 
 
 def _ack_sig(call):

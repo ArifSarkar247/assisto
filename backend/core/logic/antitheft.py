@@ -12,6 +12,7 @@ HONESTY RULES baked in here:
   * an event delivered late (store-and-forward) says so, with its real time.
 """
 import base64
+import re
 import hashlib
 import secrets
 from datetime import timedelta
@@ -282,6 +283,34 @@ def clean_data(d, limit=40):
     return out
 
 
+# rows-3-11 (privacy): what a trusted contact / circle member may read of an
+# event's device data. IMEIs, SIM serials / subscriber ids and phone numbers
+# are for the owner (police / NEIR forms) — never for the people helping.
+ID_KEYS = frozenset({"imei", "imei1", "imei2", "meid", "serial", "iccid",
+                     "imsi", "msisdn", "number", "phone", "phone_number",
+                     "new_sim", "new_number", "old_number", "sim_number",
+                     "line1", "subscriber_id", "pin", "code"})
+_LONG_DIGITS = re.compile(r"\d[\d \-]{5,}\d")
+
+
+def helper_safe_data(d):
+    """`d` (an event's data dict) without device ids, SIM ids, phone numbers
+    or codes, for anyone but the phone's owner. Pure; never raises."""
+    if not isinstance(d, dict):
+        return {}
+    out = {}
+    for k, v in d.items():
+        kl = str(k).lower()
+        if kl in ID_KEYS or "imei" in kl or "iccid" in kl or "msisdn" in kl:
+            continue
+        if isinstance(v, str) and _LONG_DIGITS.search(v):
+            continue
+        if isinstance(v, (dict, list)):
+            continue   # nested blobs may carry anything — owner only
+        out[k] = v
+    return out
+
+
 # --- encryption at rest (intruder photos) ---------------------------------
 
 def _fernet():
@@ -404,7 +433,7 @@ def alert_text(kind, owner_name, ev_at, data, lat, lng, battery, late, now,
               (w, " এবং Assisto স্ক্রিন লক করে দিয়েছে" if locked else "", loc_bn))
     elif kind == "snatch_cleared":
         te = "Update about %s's phone" % name
-        tb = "%s-এর ফোন সম্পর্কে আপডেট" % name
+        tb = "%s-এর ফোনের নতুন খবর" % name
         be = ("The phone was unlocked with its own screen lock shortly after the "
               "earlier alert, so it was probably a false alarm.")
         bb = ("আগের সতর্কবার্তার কিছুক্ষণ পরেই ফোনটি তার নিজের স্ক্রিন লক দিয়ে খোলা "
