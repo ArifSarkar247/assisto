@@ -49,9 +49,12 @@ void main() {
       final t = lookupAppLocalizations(Locale(lang));
       final providers = [...RideDeepLink.rideProviders, ...RideDeepLink.foodProviders];
       for (final p in providers) {
-        final button = find.descendant(
-            of: find.byKey(ValueKey('ride-provider-${p.id}')),
-            matching: find.widgetWithText(ButtonStyleButton, t.rideFoodOpenIn(p.name)));
+        // FilledButton.tonalIcon is a private subclass: match by `is`
+        final button = find.ancestor(
+            of: find.descendant(
+                of: find.byKey(ValueKey('ride-provider-${p.id}')),
+                matching: find.text(t.rideFoodOpenIn(p.name))),
+            matching: find.byWidgetPredicate((w) => w is ButtonStyleButton));
         expect(button, findsOneWidget, reason: '${p.id}: its own deep-link button');
       }
       // every Text that carries a provider name sits inside a button

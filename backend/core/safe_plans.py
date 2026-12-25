@@ -583,6 +583,130 @@ def on_play_revoked(pp):
 # on_ad_verified / ticket_state) is removed — Safety plans never show an ad.
 
 
+# ---------------------------------------------------------------- School Safe
+def redeem_school(user, code, child_id, now=None):
+    now = _now(now)
+    c = cfg()
+    code = SP.norm_code(code)
+    sc = _school_active(c, code, now)
+    if sc is None:
+        return {"ok": False, "reason": "bad_code"}
+    try:
+        child_id = int(child_id)
+    except (TypeError, ValueError):
+        return {"ok": False, "reason": "pick_child"}
+    if child_id not in _children_ids(user):
+        return {"ok": False, "reason": "not_your_child"}
+    covered = _covered_children(code)
+    if child_id not in covered and len(covered) >= sc["students"]:
+        return {"ok": False, "reason": "school_full"}
+    from .models import CircleMember
+    gids = set(CircleMember.objects.filter(peer_user_id=child_id, relation="child",
+                                           state="accepted", blocked=False)
+               .values_list("user_id", flat=True))
+    if len(gids | {user.pk}) > c["school_guardians"]:
+        return {"ok": False, "reason": "too_many_guardians"}
+    with transaction.atomic():
+        row = _row(user, lock=True)
+        s = dict(row.data or {})
+        s["school"] = {"code": code, "child_id": child_id, "at": _ts(now)}
+        _save(row, s)
+    return {"ok": True, "code": code, "name": sc["name"]}
+
+
+def _school_staff(user, code, now, role="admin_ids"):
+    c = cfg()
+    sc = _school_active(c, code, now)
+    if sc is None or user.pk not in sc[role]:
+        return None
+    return sc
+
+
+def attendance(user, code, now=None):
+    """Gate arrive/leave list for the school (times only, never coordinates)."""
+    now = _now(now)
+    code = SP.norm_code(code)
+    if _school_staff(user, code, now) is None:
+        return None
+    from .models import SchoolPlan, User
+    today = _local(now).date().isoformat()
+    ids = sorted(_covered_children(code))
+    names = dict(User.objects.filter(pk__in=ids).values_list("pk", "name"))
+    rows = []
+    for cid in ids:
+        p = SchoolPlan.objects.filter(child_user_id=cid, enabled=True).first()
+        day = (p.day or {}) if p else {}
+        same = day.get("date") == today
+        rows.append({"child_id": cid, "name": (p.child_name if p else "") or names.get(cid, ""),
+                     "arrived_at": day.get("arrived_school_at") if same else None,
+                     "left_at": day.get("left_school_at") if same else None,
+                     "school_mode": p is not None})
+    rows.sort(key=lambda r: (r["arrived_at"] is not None, r["name"]))
+    return {"date": today, "rows": rows, "students": len(ids)}
+
+
+def broadcast(user, code, text, now=None):
+    now = _now(now)
+    code = SP.norm_code(code)
+    sc = _school_staff(user, code, now)
+    if sc is None:
+        return {"ok": False, "reason": "not_school_staff"}
+    text = " ".join(str(text or "").split())[:300]
+    if not text:
+        return {"ok": False, "reason": "empty"}
+    from django.core.cache import cache
+    key = "safeplans:bc:%s:%s" % (code, SP.day_key(_local(now)))
+    n = int(cache.get(key) or 0)
+    if n >= BROADCASTS_PER_DAY:
+        return {"ok": False, "reason": "capped"}
+    cache.set(key, n + 1, 86400 + 3600)
+    from .models import CircleMember
+    from . import push
+    kids = _covered_children(code)
+    gids = set(CircleMember.objects.filter(peer_user_id__in=kids, relation="child",
+                                           state="accepted", blocked=False)
+               .values_list("user_id", flat=True))
+    from .models import User
+    sent = 0
+    for g in User.objects.filter(pk__in=gids):
+        if push.safe_push(g, "school_broadcast", sc["name"] or "School", sc["name"] or "School",
+                          text, text, data={"route": "safe_plans", "code": code}):
+            sent += 1
+    return {"ok": True, "parents": len(gids), "sent": sent}
+
+
+def bus_post(user, code, lat, lng, now=None):
+    now = _now(now)
+    code = SP.norm_code(code)
+    if (_school_staff(user, code, now, "driver_ids") is None
+            and _school_staff(user, code, now) is None):
+        return {"ok": False, "reason": "not_school_staff"}
+    try:
+        lat, lng = float(lat), float(lng)
+    except (TypeError, ValueError):
+        return {"ok": False, "reason": "bad_location"}
+    if not (-90 <= lat <= 90 and -180 <= lng <= 180):
+        return {"ok": False, "reason": "bad_location"}
+    from django.core.cache import cache
+    # live only: kept 10 minutes in memory, never stored as history
+    cache.set("safeplans:bus:%s" % code, {"lat": round(lat, 5), "lng": round(lng, 5),
+                                          "at": now.isoformat()}, 600)
+    return {"ok": True}
+
+
+def bus_get(user, code, now=None):
+    now = _now(now)
+    code = SP.norm_code(code)
+    c = cfg()
+    if _school_active(c, code, now) is None:
+        return None
+    mine = any(school_for_child(k, now, c) == code for k in _children_ids(user))
+    if not mine and _school_staff(user, code, now) is None:
+        return None
+    from django.core.cache import cache
+    return {"ok": True, "bus": cache.get("safeplans:bus:%s" % code)}
+
+
 # ---------------------------------------------------------------- Owner Admin
 def admin_report(now=None):
     """Numbers only (no names, no places): plan counts, packs sold. Owner
