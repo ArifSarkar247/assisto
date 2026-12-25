@@ -13,8 +13,10 @@ OWNER / VIEWER (Token auth)
   GET  shop/events/<id>/clip          the clip envelope for ME (only my wrap)
                                       + a short-lived signed link to the
                                       ciphertext; 410 once deleted
-  POST shop/events/<id>/clip/viewed   the OWNER watched it -> bytes deleted now
-                                      (a viewer's view is only acknowledged)
+  POST shop/events/<id>/clip/viewed   someone watched it -> noted, NEVER deleted
+                                      (owner decision 016, 24 Dec: evidence must
+                                      not vanish after one view)
+  DELETE shop/events/<id>/clip        the OWNER deletes the server copy now
   GET/PUT shop/sites/<id>/away        owner-away mode {on, hours | until,
                                       schedule}
   GET  shop/cashguard                 plan caps + today's usage + away state +
@@ -23,8 +25,9 @@ OWNER / VIEWER (Token auth)
 
 THE SERVER NEVER SEES A READABLE CLIP: the content key is sealed on the edge
 for the recipients' X25519 public keys; this server stores ciphertext only,
-deletes it after 24 h or once the owner watched it (purge_clips(), hourly
-command shop_clip_purge, and lazily on every clip request).
+deletes it when its keep time ends (24 h, or the paid add-on's / Premium AI's
+days — purge_clips(), hourly command shop_clip_purge, and lazily on every clip
+request) or when the owner deletes it. Watching it never deletes it.
 """
 import hashlib
 import json
@@ -225,6 +228,9 @@ def _event_for(request, pk):
 
 GONE = {"viewed": ("মালিক ক্লিপটি দেখেছেন, তাই মুছে ফেলা হয়েছে। ছবিটি আছে।",
                    "The owner watched this clip, so it was deleted. The photo stays."),
+        # cctv-a (owner decision 016): only the owner's own delete removes it early
+        "deleted": ("মালিক ক্লিপটি সার্ভার থেকে মুছে দিয়েছেন। ছবিটি আছে।",
+                    "The owner deleted this clip from the server. The photo stays."),
         # gap-cctv: the keep time is 24 h, or the add-on's 7 / 30 days
         "expired": ("রাখার সময় শেষ হওয়ায় ক্লিপটি মুছে গেছে। ছবিটি আছে।",
                     "The clip's keep time ended, so it was deleted. The photo stays.")}
@@ -246,6 +252,9 @@ def _phone_extra(request, ev, body, count=0):
 
 
 class EventClipView(_OwnerBase):
+    def delete(self, request, pk):
+        return _clip_delete(self, request, pk)
+
     def get(self, request, pk):
         lang = req_lang(request)
         ev, role = _event_for(request, pk)
@@ -278,11 +287,31 @@ class EventClipView(_OwnerBase):
         body = {"status": "ready", "event_id": ev.id, "role": role,
                 "url": url, "meta": meta, "size": clip.size,
                 "expires_at": SV._iso(clip.expires_at),
-                "delete_on_view": role in ("owner", "shared"),
+                # cctv-a (owner decision 016): watching never deletes it
+                "delete_on_view": False,
+                "can_delete": role == "owner",
                 # cctvx: a shared wrap was made by the owner's phone
                 "shared": role == "shared"}
         _phone_extra(request, ev, body, count=clip.size)
         return Response(body)
+
+
+def _clip_delete(view, request, pk):
+    """cctv-a (owner decision 016): DELETE shop/events/<id>/clip — the OWNER
+    removes the server copy now (bytes + wrapped keys; the photo and the
+    alert stay). Anyone else: 403. Idempotent: a gone clip says so."""
+    lang = req_lang(request)
+    ev, role = _event_for(request, pk)
+    if ev is None or not SV.hasattr_clip(ev):
+        return _err(lang, "পাওয়া যায়নি।", "Not found.", status=404)
+    if role != "owner":
+        return _err(lang, "শুধু মালিক ক্লিপ মুছতে পারেন।", "Only the owner can delete the clip.",
+                    status=403, code="owner_only")
+    clip = _fresh(ev.clip)
+    if clip.status != "ready":
+        return Response({"ok": True, "deleted": False, "status": clip.status})
+    _drop_blob(clip, "deleted")
+    return Response({"ok": True, "deleted": True, "status": clip.status})
 
 
 class EventClipViewedView(_OwnerBase):
@@ -306,8 +335,9 @@ class EventClipViewedView(_OwnerBase):
                 clip.save(update_fields=["viewed_at"])
             return Response({"ok": True, "deleted": False, "status": clip.status,
                              "kept_until": SV._iso(clip.expires_at)})
-        # cctvx: a clip the owner SHARED stays until that person watched it
-        # too (or 24 h); each watcher's own wrapped key goes at once.
+        # cctv-a (owner decision 016, 24 Dec): a watch NEVER deletes the clip —
+        # it stays until its keep time ends or the owner deletes it. The
+        # watch is only noted (owner: viewed_at; a shared person: viewed).
         meta = dict(clip.meta or {})
         share = dict(meta.get("share") or {})
         uid = str(request.user.pk)
@@ -317,38 +347,16 @@ class EventClipViewedView(_OwnerBase):
         else:
             meta["owner_viewed"] = True
         meta["share"] = share
-        waiting = [u for u, r in share.items() if not r.get("viewed")]
-        if clip.status == "ready" and (waiting or (role == "shared" and
-                                                   not meta.get("owner_viewed"))):
-            wraps = dict(meta.get("wraps") or {})
-            wraps.pop(uid, None)
-            meta["wraps"] = wraps
-            clip.meta = meta
-            if role == "owner":
-                clip.viewed_at = timezone.now()
-            clip.save(update_fields=["meta", "viewed_at"])
-            return Response({"ok": True, "deleted": False, "status": clip.status,
-                             "kept_for": len(waiting)})
-        # cctvevidence (W7): with the paid video add-on the owner keeps the
-        # clip for the add-on's days (deleted by the lifecycle purge then).
-        try:
-            from . import cctv_evidence as CE
-            kept = clip.status == "ready" and ev.camera is not None and \
-                CE.active_addon(ev.camera) is not None
-        except Exception:
-            kept = False
-        if kept:
-            clip.meta = meta
-            clip.viewed_at = clip.viewed_at or timezone.now()
-            clip.save(update_fields=["viewed_at", "meta"])
-            return Response({"ok": True, "deleted": False, "status": clip.status,
-                             "kept_until": SV._iso(clip.expires_at)})
         if clip.status == "ready":
             clip.meta = meta
-            clip.viewed_at = clip.viewed_at or timezone.now()
-            clip.save(update_fields=["viewed_at", "meta"])
-            _drop_blob(clip, "viewed")
-        return Response({"ok": True, "deleted": True, "status": clip.status})
+            fields = ["meta"]
+            if role == "owner" and clip.viewed_at is None:
+                clip.viewed_at = timezone.now()
+                fields.append("viewed_at")
+            clip.save(update_fields=fields)
+        return Response({"ok": True, "deleted": False, "status": clip.status,
+                         "kept_until": SV._iso(clip.expires_at),
+                         "kept_for": len([u for u, r in share.items() if not r.get("viewed")])})
 
 
 def away_row(site, now=None):
@@ -613,9 +621,13 @@ def poll_ezviz(client=None, now=None, getter=None):
                 dict({"human": a["human"], "vendor": "ezviz",
                       "alarm_type": "human" if a["human"] else "motion"}, **cls), now)
             etype = CA.vendor_type(etype, cls)
-            SV._ingest_event(cam.site, cam, {"type": etype, "signals": sig,
-                                             "at": a["at_ms"] / 1000.0}, now, snap)
+            decision, row = SV._ingest_event(cam.site, cam, {"type": etype, "signals": sig,
+                                                             "at": a["at_ms"] / 1000.0}, now, snap)
             n += 1
+            # cctv-a: one line in the owner's own real-test log (EZVIZ)
+            from .logic import cctv_realtest as RT
+            RT.record_alert(cam.site, "ezviz", decision, row, a["at_ms"] / 1000.0,
+                            now.timestamp(), serial, cam.id, a["human"], snap is not None)
         # merge into the FRESH compat (cctvalerts state may have changed)
         fresh = ShopCamera.objects.filter(pk=cam.pk).values_list(
             "compat", flat=True).first() or {}

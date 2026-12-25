@@ -214,6 +214,16 @@ DEFAULTS = {
     "ezviz_traffic_usd_gb": 0.4,
     "imou_device_bdt_month": 10.8,
     "imou_traffic_usd_gb": 0.25,
+    # cctv-a (24 Dec): Dahua DoLynk Developer (Open IoT) — its price page is
+    # NOT public (CCTV_DEVICES_COST_BN.md "যাচাই করা যায়নি"). Assumed worst
+    # case until the owner reads the real numbers in the DoLynk console
+    # (Service Packages) and types them in Owner Admin: device fee 3 USD a
+    # year (almost 3x Imou's) and EZVIZ's 0.4 USD/GB, the dearest known
+    # traffic. The 40 % check (tiers AND the 7-day trial) runs on these, so
+    # a real price that breaks 40 % is flagged the moment it is saved.
+    "dolynk_device_usd_year": 3.0,
+    "dolynk_traffic_usd_gb": 0.4,
+    "dolynk_cost_verified": False,
     "turn_bdt_per_gb": 11.0,             # phone camera relayed by our TURN
     "ai_check_usd": 0.002,
     "server_bdt_per_camera": 8.0,
@@ -243,6 +253,7 @@ _INT_BOUNDS = {"relay_mb_per_camera": (0, 5000), "ai_checks_per_camera": (0, 100
 _NUM_BOUNDS = {"usd_bdt": (50.0, 500.0), "ezviz_device_usd_year": (0.0, 100.0),
                "ezviz_traffic_usd_gb": (0.0, 10.0), "imou_device_bdt_month": (0.0, 1000.0),
                "imou_traffic_usd_gb": (0.0, 10.0), "turn_bdt_per_gb": (0.0, 500.0),
+               "dolynk_device_usd_year": (0.0, 100.0), "dolynk_traffic_usd_gb": (0.0, 10.0),
                "ai_check_usd": (0.0, 1.0), "server_bdt_per_camera": (0.0, 500.0),
                "snapshot_bdt_per_camera": (0.0, 100.0), "clip_mb": (0.0, 50.0),
                "storage_usd_gb_month": (0.0, 1.0), "play_fee": (0.0, 0.5),
@@ -291,7 +302,8 @@ def normalize_cfg(raw):
         elif k in _NUM_BOUNDS:
             lo, hi = _NUM_BOUNDS[k]
             out[k] = max(lo, min(hi, _num(v, d)))
-        elif k in ("on_sale", "limits_owner_confirmed", "premium_ai_on_sale"):
+        elif k in ("on_sale", "limits_owner_confirmed", "premium_ai_on_sale",
+                   "dolynk_cost_verified"):
             out[k] = v if isinstance(v, bool) else d
         elif k in ("product_id", "addon_product_id", "premium_ai_product_id"):
             out[k] = _pid(v, d)
@@ -312,7 +324,9 @@ def defaults():
 
 
 # ---------------------------------------------------------------- costs (G7)
-VENDORS = ("ezviz", "imou", "phone")
+# cctv-a: "dahua" = a camera / DVR linked through Dahua DoLynk (a Dahua on
+# the same Wi-Fi through Guard Box / Shop Box costs what "phone" costs)
+VENDORS = ("ezviz", "imou", "dahua", "phone")
 
 
 def net_share(c):
@@ -334,6 +348,9 @@ def camera_cost_bdt(c, vendor):
     elif vendor == "imou":
         dev = c["imou_device_bdt_month"]
         relay = relay_gb * c["imou_traffic_usd_gb"] * usd
+    elif vendor == "dahua":
+        dev = c["dolynk_device_usd_year"] / 12.0 * usd
+        relay = relay_gb * c["dolynk_traffic_usd_gb"] * usd
     elif vendor == "phone":
         dev = 0.0
         relay = relay_gb * c["turn_bdt_per_gb"]
@@ -351,7 +368,7 @@ def worst_camera_cost_bdt(c):
 def _worst_traffic_bdt_gb(c):
     usd = c["usd_bdt"]
     return max(c["ezviz_traffic_usd_gb"] * usd, c["imou_traffic_usd_gb"] * usd,
-               c["turn_bdt_per_gb"])
+               c["dolynk_traffic_usd_gb"] * usd, c["turn_bdt_per_gb"])
 
 
 def addon_cost_bdt(c, days):
@@ -427,7 +444,13 @@ def profit_table(cfg=None, target_pct=40.0):
             "target_pct": target_pct, "ok": low >= target_pct,
             "limits": {"relay_mb_per_camera": c["relay_mb_per_camera"],
                        "ai_checks_per_camera": c["ai_checks_per_camera"],
-                       "owner_confirmed": c["limits_owner_confirmed"]}}
+                       "owner_confirmed": c["limits_owner_confirmed"]},
+            # cctv-a: the worst case above HOLDS only while the caps are
+            # enforced (limits_owner_confirmed) — until then the meter only
+            # counts and shows; and the DoLynk row is an assumption until
+            # the owner confirms its price
+            "worst_case_guaranteed": bool(low >= target_pct and c["limits_owner_confirmed"]),
+            "assumed_costs": [] if c["dolynk_cost_verified"] else ["dahua"]}
 
 
 # ---------------------------------------------------------------- trial cost
@@ -457,6 +480,9 @@ def trial_camera_cost_bdt(c, vendor):
     elif vendor == "imou":
         dev = c["imou_device_bdt_month"] * f
         relay = relay_gb * c["imou_traffic_usd_gb"] * usd
+    elif vendor == "dahua":
+        dev = c["dolynk_device_usd_year"] / 12.0 * usd * f
+        relay = relay_gb * c["dolynk_traffic_usd_gb"] * usd
     elif vendor == "phone":
         dev = 0.0
         relay = relay_gb * c["turn_bdt_per_gb"]

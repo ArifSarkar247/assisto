@@ -1499,6 +1499,17 @@ def margin_warnings(cfg):
                         "per_camera_cost": cp["per_camera_cost"]})
     except Exception:
         pass
+    # cctv-a: the same for the 7-day free trial (per camera brand, the
+    # trial's cost carried by the trials that convert) — e.g. a real DoLynk
+    # price typed in Owner Admin that the trial cannot carry
+    try:
+        tr = _CCTV.trial_profit_rows((cfg or {}).get("cctv_plan"))
+        if not tr["ok"]:
+            out.append({"code": "cctv_trial_below_40", "plan": "cctv", "period": "trial",
+                        "below": ["%s:%s" % b for b in tr["below"]],
+                        "min_pct": min(r["pct"] for r in tr["rows"])})
+    except Exception:
+        pass
     # safeplans: an owner edit that drops a safety plan below 40 % worst case
     try:
         sp = _SAFE.profit_table((cfg or {}).get("safe_plans"))

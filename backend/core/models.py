@@ -3765,9 +3765,13 @@ class ShopEventClip(models.Model):
     CIPHERTEXT ONLY. The edge cuts it from the local stream and seals it with
     a per-event key wrapped for the owner's / viewers' X25519 public keys
     (core/logic/cash_guard.py), so this server cannot open it. Kept at most
-    24 h (`expires_at`) or until the site owner has watched it; then the
-    bytes are deleted and only this tombstone row (no media) remains."""
-    STATUS = [("ready", "ready"), ("viewed", "viewed"), ("expired", "expired")]
+    24 h (`expires_at`, longer with the add-on / Premium AI) or until the
+    site owner deletes it; then the bytes are deleted and only this tombstone
+    row (no media) remains. Watching never deletes it."""
+    # cctv-a (owner decision 016): "deleted" = the owner deleted it early;
+    # "viewed" is only an old tombstone (a watch no longer deletes)
+    STATUS = [("ready", "ready"), ("viewed", "viewed"), ("expired", "expired"),
+              ("deleted", "deleted")]
     event = models.OneToOneField(ShopEvent, on_delete=models.CASCADE,
                                  related_name="clip")
     blob = models.FileField(upload_to="shop/clip/", null=True, blank=True,
