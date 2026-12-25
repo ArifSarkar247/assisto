@@ -90,8 +90,8 @@ String bpStateLabel(AppLocalizations t, String state) {
   }
 }
 
-// gap-quranblood B2: share an open request to WhatsApp / Facebook /
-// Messenger (where most Bangladeshi blood requests travel). The text carries
+// gap-quranblood B2: share an open request through the phone's own share
+// sheet (inbox 020: the UI never names another chat app). The text carries
 // the group, bags, hospital, area and time only — NEVER a phone number, the
 // note (it can hold medical details) or the requester's name.
 const String kBpSiteLink = 'https://lifeassisto.com';

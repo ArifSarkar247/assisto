@@ -25,7 +25,7 @@ jobs:
     env:
       # design-1-batch-d: rows 43 (ride & food), 44 (farmer), 46 (blood donor),
       # 47 (floating chat bubble), 49 (safety plans + two guardians).
-      SHOTS: ride_food,p3l_food,farmer,farm_calendar,farm_dz_picker,blood_hub,blood_request_near,blood_hub_error,bbl2_install_day,bbl2_settings_turn_on,bbl_window_cant_open,spl_free_guardian,spl_family_active,spl_ad_unlock
+      SHOTS: ride_food,p3l_food,farmer,farm_calendar,farm_dz_picker,blood_hub,blood_request_near,blood_hub_error,bbl2_install_day,bbl2_settings_turn_on,bbl_window_cant_open,spl_free_guardian,spl_family_active
     steps:
       - uses: actions/checkout@v4
         with:

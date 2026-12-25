@@ -127,64 +127,41 @@ class RideProviderTile extends StatelessWidget {
     final ds = DsTokens.of(context);
     final tt = Theme.of(context).textTheme;
     final installed = install == InstallState.installed;
-    // design-1-batch-d: the install state is a small coloured pill under the
-    // name (green when the app is on the phone) and the Open button keeps
-    // its own line at large text, so the name is never squeezed.
-    final big = MediaQuery.textScalerOf(context).scale(10) > 14;
+    // design-1-batch-d + owner decision inbox 020: the provider's name is
+    // ONLY on its own deep-link button ("Open Pathao"); under it a small
+    // pill says whether its app is on this phone (green) or the website
+    // opens. No fare is ever shown or guessed here.
     final open = FilledButton.tonalIcon(
-      style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-      icon: const Icon(Icons.open_in_new_rounded, size: 18),
-      label: Text(t.rideFoodOpen),
+      style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(48),
+          alignment: AlignmentDirectional.centerStart),
+      icon: Icon(provider.icon, size: 20),
+      label: Text(t.rideFoodOpenIn(provider.name)),
       onPressed: onOpen,
     );
     final pill = Container(
-      margin: const EdgeInsets.only(top: Gap.xxs),
+      margin: const EdgeInsets.only(top: Gap.xs),
       padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.xxs),
       decoration: BoxDecoration(
         color: installed ? ds.successBg : ds.cardAlt,
         borderRadius: BorderRadius.circular(DsRadius.chip),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (installed) ...[
-          Icon(Icons.check_circle_rounded, size: 14, color: ds.successInk),
-          const SizedBox(width: Gap.xs),
-        ],
+        Icon(installed ? Icons.check_circle_rounded : Icons.open_in_new_rounded,
+            size: 14, color: installed ? ds.successInk : ds.muted),
+        const SizedBox(width: Gap.xs),
         Flexible(
           child: Text(sub,
               style: tt.labelMedium?.copyWith(color: installed ? ds.successInk : ds.muted)),
         ),
       ]),
     );
-    final head = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      CircleAvatar(
-        backgroundColor: ds.primarySoft,
-        child: Icon(provider.icon, color: ds.primaryInk),
-      ),
-      const SizedBox(width: Gap.md),
-      Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(provider.name, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: ds.text)),
-          pill,
-        ]),
-      ),
-      if (!big) ...[const SizedBox(width: Gap.sm), open],
-    ]);
-    return Card(
-      margin: const EdgeInsets.only(bottom: Gap.sm),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onOpen,
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
-          child: big
-              ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  head,
-                  const SizedBox(height: Gap.sm),
-                  open,
-                ])
-              : head,
-        ),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.sm),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        open,
+        Align(alignment: AlignmentDirectional.centerStart, child: pill),
+      ]),
     );
   }
 }

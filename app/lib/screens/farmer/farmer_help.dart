@@ -637,8 +637,15 @@ class _FarmDiseaseScreenState extends State<FarmDiseaseScreen> {
                               size: 26),
                           const SizedBox(width: Gap.sm),
                           Expanded(
-                              child: Text(farmProblemSign(t, p.id),
-                                  style: AType.bodyLarge)),
+                              child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(farmProblemSign(t, p.id), style: AType.bodyLarge),
+                              // inbox 020: the source of every description
+                              Text(t.farmDzSourceLine(farmSourceLabel(t, p.source)),
+                                  style: AType.bodySmall.copyWith(color: scheme.onSurfaceVariant)),
+                            ],
+                          )),
                         ],
                       ),
                     ),
@@ -717,6 +724,12 @@ class _ProblemCard extends StatelessWidget {
                 ),
               ],
             ),
+            // owner decision inbox 020: every disease description says where it
+            // comes from (BRRI / BARI / BJRI official pages) ...
+            Text(t.farmDzSourceLine(farmSourceLabel(t, problem.source)),
+                key: ValueKey('farm_dz_source_${problem.id}'),
+                style: AType.bodyMedium.copyWith(
+                    color: DsTokens.of(context).primaryInk, fontWeight: FontWeight.w600)),
             const SizedBox(height: Gap.xs),
             Text(sign, style: AType.bodyLarge),
             const SizedBox(height: Gap.md),
@@ -724,6 +737,12 @@ class _ProblemCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(care, style: AType.bodyLarge.copyWith(height: 1.35)),
             const SizedBox(height: Gap.md),
+            // ... and to confirm it with the Upazila Agriculture Officer
+            _DzNote(
+                key: ValueKey('farm_dz_officer_${problem.id}'),
+                icon: Icons.person_pin_circle_rounded,
+                text: t.farmDzAskOfficer),
+            const SizedBox(height: Gap.sm),
             Text(t.farmDzNotDiagnosis,
                 style: AType.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
             Align(

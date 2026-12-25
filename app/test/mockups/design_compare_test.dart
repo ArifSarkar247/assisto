@@ -54,7 +54,6 @@ const cmps = <Cmp>[
   // 53 — row 49, safety plans
   Cmp('53_safety_plan_free', 'spl_free_guardian', 'সেফটি প্ল্যান — ফ্রি', 'Safety plans — free'),
   Cmp('53_safety_plan_family', 'spl_family_active', 'সেফটি প্ল্যান — Safe Family চালু', 'Safety plans — Safe Family on'),
-  Cmp('53_safety_ad_unlock', 'spl_ad_unlock', 'সেফটি প্ল্যান — বিজ্ঞাপনে আনলক', 'Safety plans — unlock with an ad'),
 ];
 
 Future<ui.Image?> _load(WidgetTester tester, String path) async {

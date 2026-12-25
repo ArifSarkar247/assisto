@@ -84,13 +84,7 @@ DEFAULTS = {
     "child_product_id": "safe_child",
     "family_product_id": "safe_family",
     "base_plan_id": "monthly",
-    # --- PART 4 rewarded ads
-    "ads_for_day": 3,
-    "ads_for_request": 3,
-    "day_pass_hours": 24,
-    "day_pass_requests": 1,
-    "day_unlocks_per_day": 1,
-    "request_unlocks_per_day": 3,
+    # (PART 4 rewarded-ad unlocks removed — owner decision inbox 020)
     # --- worst-case cost assumptions (for the 40 % table)
     "usd_bdt": 125.0,
     "paid_map_call_usd": 0.005,      # Geocoding / Routes ~5 USD per 1000
@@ -102,7 +96,6 @@ DEFAULTS = {
     "paid_maps_child": 8,            # paid map calls / account / month (cap)
     "paid_maps_family": 30,
     "paid_maps_school": 2,           # per student
-    "ad_value_bdt_low": 0.25,        # worst-case value of one verified rewarded ad
     "invoice_fee": 0.02,             # bank / collection cost on school invoices
     "play_fee": 0.15,
     "vat": 0.15,
@@ -121,15 +114,12 @@ _INT = {"child_price_bdt": (1, 5000), "child_requests": (0, 10000),
         "free_requests": (0, 100), "free_guardians": (1, 10),
         "cost_location_request": (1, 100), "cost_live_trip": (1, 100),
         "pack_valid_days": (1, 365),
-        "ads_for_day": (1, 20), "ads_for_request": (1, 20),
-        "day_pass_hours": (1, 72), "day_pass_requests": (0, 20),
-        "day_unlocks_per_day": (0, 10), "request_unlocks_per_day": (0, 50),
         "sms_per_account": (0, 100), "sms_per_student": (0, 100),
         "paid_maps_child": (0, 1000), "paid_maps_family": (0, 5000),
         "paid_maps_school": (0, 100)}
 _NUM = {"usd_bdt": (1.0, 1000.0), "paid_map_call_usd": (0.0, 1.0),
         "request_server_bdt": (0.0, 50.0), "member_server_bdt": (0.0, 100.0),
-        "sms_bdt": (0.0, 10.0), "ad_value_bdt_low": (0.0, 50.0),
+        "sms_bdt": (0.0, 10.0),
         "invoice_fee": (0.0, 0.5), "play_fee": (0.0, 0.5), "vat": (0.0, 0.5)}
 
 
@@ -431,57 +421,6 @@ def revoke_pack(state, token_hash):
     return hit, s
 
 
-# ---------------------------------------------------------------- rewarded ads
-GOALS = ("day", "request")
-
-
-def ad_progress(state, dkey):
-    a = dict(state.get("ads") or {})
-    if a.get("day") != dkey:
-        a = {"day": dkey, "day_n": 0, "req_n": 0, "day_unlocks": 0, "req_unlocks": 0}
-    return a
-
-
-def ad_can_start(c, state, goal, dkey):
-    a = ad_progress(state, dkey)
-    if goal == "day":
-        return a["day_unlocks"] < c["day_unlocks_per_day"]
-    return a["req_unlocks"] < c["request_unlocks_per_day"]
-
-
-def ad_verified(c, state, goal, now_ts, dkey):
-    """One Google-verified rewarded ad toward `goal`. Returns (new_state,
-    unlocked: None | 'day' | 'request'). Over the daily cap nothing counts."""
-    s = dict(state or {})
-    a = ad_progress(s, dkey)
-    unlocked = None
-    if goal == "day":
-        if a["day_unlocks"] >= c["day_unlocks_per_day"]:
-            return s, None
-        a["day_n"] += 1
-        if a["day_n"] >= c["ads_for_day"]:
-            a["day_n"] = 0
-            a["day_unlocks"] += 1
-            old_until = int(s.get("day_pass_until") or 0)
-            carry = int(s.get("day_pass_left") or 0) if old_until > now_ts else 0
-            s["day_pass_until"] = max(now_ts, old_until) + c["day_pass_hours"] * 3600
-            s["day_pass_left"] = c["day_pass_requests"] + carry
-            s["unlocks_day"] = int(s.get("unlocks_day") or 0) + 1
-            unlocked = "day"
-    else:
-        if a["req_unlocks"] >= c["request_unlocks_per_day"]:
-            return s, None
-        a["req_n"] += 1
-        if a["req_n"] >= c["ads_for_request"]:
-            a["req_n"] = 0
-            a["req_unlocks"] += 1
-            s["ad_requests"] = int(s.get("ad_requests") or 0) + 1
-            s["unlocks_request"] = int(s.get("unlocks_request") or 0) + 1
-            unlocked = "request"
-    s["ads"] = a
-    return s, unlocked
-
-
 # ---------------------------------------------------------------- 40 % table
 def net_share(c):
     """Play: VAT is inside the price, Play's fee comes off the rest."""
@@ -535,13 +474,6 @@ def profit_table(cfg=None, target_pct=40.0):
     for p in c["packs"]:   # pack requests never use paid map calls
         rows.append(_row(p["id"], p["price_bdt"], share,
                          p["requests"] * c["request_server_bdt"], channel="play"))
-    # rewarded ads: the ad revenue must cover what the unlock costs us
-    ad = c["ad_value_bdt_low"]
-    day_cost = ((c["child_children"] + c["child_guardians"]) * c["member_server_bdt"] / 30.0
-                + c["day_pass_requests"] * c["request_server_bdt"])
-    rows.append(_row("ads_day", round(ad * c["ads_for_day"], 2), 1.0, day_cost, channel="ads"))
-    rows.append(_row("ads_request", round(ad * c["ads_for_request"], 2), 1.0,
-                     c["request_server_bdt"], channel="ads"))
     low = min(r["pct"] for r in rows)
     fails = [r["plan"] for r in rows if r["pct"] < target_pct]
     return {"rows": rows, "net_share": round(share, 4),

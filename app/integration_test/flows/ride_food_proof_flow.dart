@@ -35,6 +35,7 @@ import 'package:assisto/screens/journey_start_screen.dart';
 import 'package:assisto/screens/life/life_ride.dart';
 import 'package:assisto/screens/ride_food_screen.dart';
 import 'package:assisto/state.dart' show Settings;
+import 'package:assisto/widgets/ride_deeplink.dart' show RideDeepLink;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,7 +129,12 @@ Future<void> _openRide(RFlow f) async {
 Future<void> _openTile(RFlow f, String id) async {
   final tile = find.byKey(ValueKey('ride-provider-$id'));
   await f.scrollToBuilt(tile, what: '$id tile');
-  await f.tap(find.descendant(of: tile, matching: find.text(_bn.rideFoodOpen)), settleSeconds: 2);
+  // inbox 020: the provider name is only on its own button ("Pathao খুলুন")
+  final name = [...RideDeepLink.rideProviders, ...RideDeepLink.foodProviders]
+      .firstWhere((p) => p.id == id)
+      .name;
+  await f.tap(find.descendant(of: tile, matching: find.text(_bn.rideFoodOpenIn(name))),
+      settleSeconds: 2);
 }
 
 Future<void> _type(RFlow f, String key, String text) async {

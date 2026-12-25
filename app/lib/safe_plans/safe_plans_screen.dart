@@ -7,19 +7,20 @@ import '../l10n/app_localizations.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../ds/ds.dart';
+import '../safety/ad_block_context.dart' show AdBlockedState;
 import '../widgets/app_sheet.dart';
 import '../widgets/chatnav.dart';
 import '../widgets/ladder_common.dart' show fmtInt;
 import '../widgets/local_counter.dart';
-import 'safe_ad_unlock_screen.dart';
 import '../payments/store_billing.dart' show StoreBilling;
 import 'safe_plans_api.dart';
 
 /// safeplans — "Safety plans" screen (route `safe_plans`, switch default
 /// OFF). Follows the existing plans screen: gradient "your plan" card, the
 /// green "safety is always free" card, plan cards with Play's own price.
-/// Never shows an ad (plans/payment screens are fenced); the "watch ads"
-/// card opens [SafeAdUnlockScreen] (screen key `credits`).
+/// Never shows an ad and never offers one: owner decision inbox 020 (25 Dec)
+/// removed the "watch ads to unlock" page — the free plan's monthly
+/// allowance and the paid plans only. Holds AdBlockContext while open.
 class SafePlansScreen extends StatefulWidget {
   final SafePlansApi? api;
   const SafePlansScreen({super.key, this.api});
@@ -28,7 +29,8 @@ class SafePlansScreen extends StatefulWidget {
   State<SafePlansScreen> createState() => _SafePlansScreenState();
 }
 
-class _SafePlansScreenState extends State<SafePlansScreen> {
+class _SafePlansScreenState extends State<SafePlansScreen>
+    with AdBlockedState<SafePlansScreen> {
   Map<String, dynamic>? _st;
   Map<String, String> _prices = const {};
   bool _loading = true, _failed = false, _busy = false;
@@ -135,7 +137,6 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
     final child = spMap(plans['child']), fam = spMap(plans['family']);
     final school = spMap(plans['school']);
     final bal = spMap(st['balance']);
-    final ads = spMap(st['ads']);
     final plan = '${st['plan']}';
     final onSale = st['on_sale'] == true;
     String n(dynamic v) => fmtInt(context, spInt(v));
@@ -148,7 +149,7 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
       _HeaderCard(
         label: t.spCurrentPlan,
         name: planName,
-        badge: st['source'] == 'ads' ? t.spFromAds : null,
+        badge: null,
         line: t.spRequestsLeft(n(bal['total'])),
         note: t.spResetsNote,
       ),
@@ -224,34 +225,8 @@ class _SafePlansScreenState extends State<SafePlansScreen> {
           padding: const EdgeInsets.only(top: Gap.sm),
           child: Text(t.spNotOnSale, style: Theme.of(context).textTheme.bodySmall),
         ),
-      if (ads['eligible'] == true) ...[
-        const SizedBox(height: Gap.lg),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.lg),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.spAdsTitle, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: Gap.xs),
-              Text(t.spAdsDay(n(ads['for_day']))),
-              Text(t.spAdsReq(n(ads['for_request']))),
-              const SizedBox(height: Gap.sm),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  icon: const Icon(Icons.play_circle_outline),
-                  label: Text(t.spAdsOpen),
-                  onPressed: () async {
-                    await Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => SafeAdUnlockScreen(api: _api)));
-                    _load();
-                  },
-                ),
-              ),
-            ]),
-          ),
-        ),
-      ],
+      // inbox 020: no "watch ads to unlock" card — never an ad on a
+      // safety / child screen (test/safe_no_ads_guard_test.dart)
     ];
   }
 
@@ -586,8 +561,8 @@ class _SchoolCodeSheetState extends State<_SchoolCodeSheet> {
   }
 }
 
-/// The approved "requests used up" sheet: buy credits / watch ads / move to
-/// Safe Family. Shown when the server answers 402 `safe_credits_out`.
+/// The approved "requests used up" sheet: buy credits / move to Safe Family
+/// (inbox 020: never an ad option). Shown when the server answers 402 `safe_credits_out`.
 /// SOS and safety alerts are never blocked, and the sheet says so.
 Future<void> showSafeCreditsOutSheet(BuildContext context, Map<String, dynamic>? sheet) {
   final opts = spMap(sheet?['options']);
@@ -602,7 +577,7 @@ Future<void> showSafeCreditsOutSheet(BuildContext context, Map<String, dynamic>?
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
       }
 
-      final any = opts['buy'] == true || opts['ads'] == true || opts['upgrade'] == true;
+      final any = opts['buy'] == true || opts['upgrade'] == true;
       return Padding(
         padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.xs, Gap.lg, Gap.lg),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -612,11 +587,6 @@ Future<void> showSafeCreditsOutSheet(BuildContext context, Map<String, dynamic>?
           const SizedBox(height: Gap.md),
           if (opts['buy'] == true)
             _OutButton(icon: Icons.add_shopping_cart, label: t.spOutBuy, onTap: () => open(const SafePlansScreen())),
-          if (opts['ads'] == true)
-            _OutButton(
-                icon: Icons.play_circle_outline,
-                label: t.spOutAds(fmtInt(ctx, spInt(sheet?['ads_for_request']))),
-                onTap: () => open(const SafeAdUnlockScreen())),
           if (opts['upgrade'] == true)
             _OutButton(icon: Icons.family_restroom, label: t.spOutUpgrade, onTap: () => open(const SafePlansScreen())),
           if (!any) Text(t.spOutNone),
