@@ -264,6 +264,12 @@ REGISTRY = (
     # copies (deleted only after the user's own confirm). Internal + closed
     # first (MIN_BUILD in views_features.py).
     ('vault_phone_first', 'daily_life', 'Documents on this phone (encrypted) + optional E2E backup', 'ডকুমেন্টস এই ফোনে (এনক্রিপ্টেড) + ঐচ্ছিক এন্ড-টু-এন্ড ব্যাকআপ', False, ()),
+    # vehicle-sale (REMAINING_WORK new-11, 26 Dec): sell a vehicle safely —
+    # one-time code/QR, the tracker moves only when the buyer accepts, the
+    # seller's history never reaches the buyer, blocked after a theft-like
+    # signal (7 days), engine cut-off after the new owner re-verifies the
+    # label. OFF until the owner's yes on mockup 84.
+    ('vehicle_safe_sale', 'upcoming', 'Sell a vehicle safely (tracker hand-over)', 'গাড়ি নিরাপদে বিক্রি (ট্র্যাকার হস্তান্তর)', False, ()),
     ('assisto_market', 'upcoming', 'Assisto Market (post a need, verified sellers offer)', 'Assisto Market (চাহিদা দিন, যাচাই করা বিক্রেতারা অফার দেন)', False, ('market',)),
     # The REAL Unseen World (owner 27 Oct): travel discovery — Bangladesh
     # divisions/districts/spots first, then countries. Not built yet; plan:

@@ -1086,6 +1086,7 @@ urlpatterns += [path("email/unsubscribe", emailv.unsubscribe)]
 # 24h route + trips, engine cut (PIN + speed gate + approval), grants, OBD,
 # AI trip summary, Car Mode trips, Business fleet dashboard.
 from . import views_vehicle as veh  # noqa: E402
+from . import views_vehicle_sale as vsale  # noqa: E402  vehicle-sale
 from . import views_vehicle100 as veh100  # noqa: E402
 urlpatterns += [
     path("vehicle/config", veh.VehicleConfigView.as_view()),
@@ -1094,6 +1095,11 @@ urlpatterns += [
     path("vehicle/trackers/<int:pk>/route", veh.TrackerRouteView.as_view()),
     path("vehicle/trackers/<int:pk>/trips", veh.TrackerTripsView.as_view()),
     path("vehicle/trackers/<int:pk>/commands", veh.TrackerCommandView.as_view()),
+    # vehicle-sale (REMAINING_WORK new-11, mockup 84; switch vehicle_safe_sale)
+    path("vehicle/trackers/<int:pk>/sell", vsale.VehicleSellView.as_view()),
+    path("vehicle/trackers/<int:pk>/cut-verify", vsale.VehicleCutVerifyView.as_view()),
+    path("vehicle/sales/accept", vsale.VehicleSaleAcceptView.as_view()),
+    path("vehicle/sales/<int:pk>/cancel", vsale.VehicleSaleCancelView.as_view()),
     path("vehicle/trackers/<int:pk>/audit", veh.TrackerAuditView.as_view()),
     path("vehicle/trackers/<int:pk>/history", veh.TrackerHistoryView.as_view()),
     path("vehicle/trackers/<int:pk>/grants", veh.TrackerGrantsView.as_view()),

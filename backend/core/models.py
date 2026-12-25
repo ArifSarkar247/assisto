@@ -10567,3 +10567,30 @@ class TeamMeetingMinutes(models.Model):
     class Meta:
         unique_together = [("meeting", "lang")]
 # ---- /meetings ----
+# ---- vehicle-sale ---- REMAINING_WORK new-11 (old roadmap Batch 7; mockup
+# 84): sell a vehicle safely — the seller shows a one-time code / QR, the
+# buyer accepts in Assisto and the tracker moves to the buyer's account. The
+# buyer never sees the seller's history (positions, trips, stats, shares,
+# drivers removed; audit rows detached). Blocked while a theft-like signal is
+# fresh (7 days). Engine cut-off for the new owner only after re-verifying
+# the device label. Behind the switch vehicle_safe_sale (core.vehicle_sale).
+class VehicleSale(models.Model):
+    STATES = ("open", "accepted", "cancelled", "expired")
+    tracker = models.ForeignKey(VehicleTracker, on_delete=models.CASCADE, related_name="sales")
+    seller = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                               related_name="vehicle_sales")
+    buyer = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL,
+                              related_name="vehicle_buys")
+    code = models.CharField(max_length=8, db_index=True)       # shown + typed
+    token = models.CharField(max_length=48, unique=True)       # QR payload
+    state = models.CharField(max_length=10, default="open")
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    accepted_at = models.DateTimeField(null=True, blank=True)
+    cut_verified_at = models.DateTimeField(null=True, blank=True)
+    tries = models.PositiveSmallIntegerField(default=0)        # wrong label checks
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["tracker", "state"], name="vehicle_sale_trk_state")]
+# ---- /vehicle-sale ----

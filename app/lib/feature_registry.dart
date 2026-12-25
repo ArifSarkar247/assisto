@@ -168,6 +168,8 @@ const Map<String, bool> kFeatureDefaults = {
   'family_auto_arrival': false,
   // amarket (3 Nov): Assisto Market v1 - hidden until a real pilot.
   'assisto_market': false,
+  // vehicle-sale (26 Dec): sell a vehicle safely (tracker hand-over).
+  'vehicle_safe_sale': false,
   // The REAL Unseen World travel feature (owner 27 Oct) - not built yet.
   'unseen_world': false,
   'home_v2': true,
